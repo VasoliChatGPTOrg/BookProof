@@ -28,5 +28,41 @@ internal sealed partial class GuiSuite
             Check( NavigationSource( studio ) == original, "Undo did not remove the page list" );
             studio.CloseTestSession();
         } );
+
+        Test( "Book cover chooses an existing image or imports a file, keeps the shared image and its text, cancels without edits and undoes",
+            () =>
+        {
+            var book = ContentsBook();
+            book.Resources[ "shared.png" ] = [ .. Convert.FromBase64String( GuiImagePng ) ];
+            var studio = OpenRevision( book );
+            var package = studio.Session.Project.After!.PackagePath!;
+            var original = studio.Session.Project.After!.Resources[ package ].ToArray();
+            BookCoverState? offered = null;
+            studio.DialogAnswers.BookCover = state =>
+            {
+                offered = state;
+                return Task.FromResult<BookCoverChoice?>( null );
+            };
+            Execute( studio, "book-cover" );
+            Check( offered is { Path: null } && offered.Candidates.Contains( "shared.png" ) && studio.Session.Project.After!.Resources[ package ].SequenceEqual( original ),
+                "Cancelling changed the package or the image was not offered" );
+
+            studio.DialogAnswers.BookCover = _ => Task.FromResult<BookCoverChoice?>( new( "shared.png", false ) );
+            Execute( studio, "book-cover" );
+            Check( BookCover.Read( studio.Session.Project.After! ).Path == "shared.png" && studio.GlobalStatus.Text == UiText.Format( UiText.BookCoverChanged, "shared.png" ),
+                "The existing image did not become the cover: " + studio.GlobalStatus.Text );
+
+            var file = Path.Combine( temp, "new-cover.png" );
+            File.WriteAllBytes( file, Convert.FromBase64String( GuiImagePng ) );
+            studio.Files.Pick = ( _, _ ) => Task.FromResult<string?>( file );
+            studio.DialogAnswers.BookCover = _ => Task.FromResult<BookCoverChoice?>( new( null, true ) );
+            Execute( studio, "book-cover" );
+            Check( BookCover.Read( studio.Session.Project.After! ).Path is { } imported && imported != "shared.png" && studio.Session.Project.After!.Resources.ContainsKey( "shared.png" ),
+                "The imported image did not replace the cover while keeping the shared image" );
+            Execute( studio, "undo" );
+            Execute( studio, "undo" );
+            Check( studio.Session.Project.After!.Resources[ package ].SequenceEqual( original ), "Undo did not restore the package" );
+            studio.CloseTestSession();
+        } );
     }
 }

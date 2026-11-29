@@ -6711,4 +6711,31 @@ Revizija: {1}</value>
   <data name="PageListChanged" xml:space="preserve">
     <value>Lista strana je primenjena, strana: {0}.</value>
   </data>
+  <data name="BookCoverImage" xml:space="preserve">
+    <value>Slika naslovne strane</value>
+  </data>
+  <data name="UseAsCover" xml:space="preserve">
+    <value>Koristi kao naslovnu</value>
+  </data>
+  <data name="ImportCoverImage" xml:space="preserve">
+    <value>Uvezi datoteku slike…</value>
+  </data>
+  <data name="BookHasNoCover" xml:space="preserve">
+    <value>Knjiga ne navodi sliku naslovne strane.</value>
+  </data>
+  <data name="CurrentBookCover" xml:space="preserve">
+    <value>Trenutna naslovna: {0}</value>
+  </data>
+  <data name="BookCoverHelp" xml:space="preserve">
+    <value>Izabrana slika dobija EPUB svojstvo naslovne strane; njene druge upotrebe u tekstu i njeni bajtovi ostaju nepromenjeni.</value>
+  </data>
+  <data name="BookCoverContextChanged" xml:space="preserve">
+    <value>Revizija se promenila tokom izbora naslovne strane; izaberite je ponovo.</value>
+  </data>
+  <data name="BookCoverCouldNotBeChanged" xml:space="preserve">
+    <value>Naslovna strana nije mogla da se promeni.</value>
+  </data>
+  <data name="BookCoverChanged" xml:space="preserve">
+    <value>Naslovna strana je postavljena na {0}.</value>
+  </data>
 </root>

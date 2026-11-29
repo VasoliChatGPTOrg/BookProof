@@ -41,4 +41,13 @@ public sealed partial class EditingSession
             ct );
         return result ?? throw new InvalidOperationException( ErrorText.ImageContextChanged );
     }
+
+    /// <summary>Makes an existing image, or an imported copy of <paramref name="asset"/>, the EPUB cover in one undoable transaction.</summary>
+    public Task SetCoverAsync( string? path, ImageAsset? asset, CancellationToken ct = default ) => RevisionTransactionAsync( ( book, _ ) =>
+    {
+        BookCover.Apply( book, asset is null ? path ?? throw new InvalidDataException( ErrorText.ChooseAnImageInThisBook ) : BookImages.Import( book, asset ) );
+        return Task.CompletedTask;
+    },
+        ErrorText.ImageContextChanged,
+        ct );
 }

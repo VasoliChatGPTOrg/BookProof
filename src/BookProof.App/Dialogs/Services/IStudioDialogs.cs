@@ -27,6 +27,8 @@ internal interface IStudioDialogs
 
     Task<UnusedStyleRemoval?> UnusedStylesAsync( Window owner, UnusedStyles unused );
 
+    Task<BookCoverChoice?> BookCoverAsync( Window owner, BookCoverState state );
+
     /// <summary>The edited page list, or null when cancelled.</summary>
     Task<ImmutableArray<PageListEntry>?> PageListAsync( Window owner, PageListDialogRequest request );
 

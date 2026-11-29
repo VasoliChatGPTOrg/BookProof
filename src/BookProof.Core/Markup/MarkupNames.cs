@@ -129,6 +129,7 @@ public static class MarkupAttributes
     public const string FullPath = "full-path";
     public const string Idref = "idref";
     public const string Properties = "properties";
+    public const string Version = "version";
     public const string Poster = "poster";
     public const string Data = "data";
 }
@@ -146,6 +147,7 @@ public static class EpubElements
     public const string Creator = "creator";
     public const string Language = "language";
     public const string Identifier = "identifier";
+    public const string Meta = "meta";
 }
 
 public static class XmlNamespaces

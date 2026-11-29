@@ -146,6 +146,7 @@ internal static class StudioCommandCatalog
         new( "footnote-remove", UiText.RibbonRemoveFootnote, UiText.Footnote, Icon: "trash" ),
         new( "footnote-renumber", UiText.RibbonRenumberFootnotes, UiText.Footnote, Icon: "ordered-list" ),
         new( "page-list", UiText.RibbonPageList, UiText.EPUB, Icon: "bookmark" ),
+        new( "book-cover", UiText.RibbonBookCover, UiText.EPUB, Icon: "image" ),
         new( "mark-unresolved", UiText.RibbonMarkUnresolved, UiText.Compare, Icon: "undo" ),
         new( "accept", UiText.AcceptSelectedRevision, UiText.Compare, Tone: CommandTone.Success, Icon: "accept" ),
         new( "accept-file", UiText.AcceptVisibleInFile, UiText.Compare, Tone: CommandTone.Success, Icon: "accept" ),

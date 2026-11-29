@@ -1394,4 +1394,7 @@ POSLE
   <data name="ThePageListHasNoList" xml:space="preserve">
     <value>Navigacija liste strana nema uređenu listu za uređivanje.</value>
   </data>
+  <data name="CoverMediaTypeNotSupported" xml:space="preserve">
+    <value>Naslovna strana mora biti JPEG, PNG, GIF, WebP ili SVG slika iz ove knjige.</value>
+  </data>
 </root>

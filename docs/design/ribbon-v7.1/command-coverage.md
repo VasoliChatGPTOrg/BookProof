@@ -4,7 +4,7 @@ The native shell exposes 450 recorded placements and aliases across 347 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 305 | 4 | 38 | 42 |
+| 306 | 4 | 37 | 41 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -248,7 +248,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Structure / Page list | `page-list` | Revision | `StudioWindow.Contents` | Implemented [#274](https://github.com/VasoliChatGPTOrg/BookProof/issues/274) |
 | Package / Metadata | `metadata` | Revision, active resource or pending drafts | `StudioWindow.Metadata` | Implemented |
 | Package / Book language | `metadata` | Revision, active resource or pending drafts | `StudioWindow.Metadata` | Implemented |
-| Package / Cover | `book-cover` | Revision | `StudioWindow.Contents` | Missing [#275](https://github.com/VasoliChatGPTOrg/BookProof/issues/275) |
+| Package / Cover | `book-cover` | Revision | `StudioWindow.Contents` | Implemented [#275](https://github.com/VasoliChatGPTOrg/BookProof/issues/275) |
 | Package / Resources | `focus-book` | Revision, active resource or pending drafts | `StudioWindow.Live` | Implemented |
 | Package / Manifest | `edit-manifest` | Revision | `StudioWindow.Contents` | Missing [#276](https://github.com/VasoliChatGPTOrg/BookProof/issues/276) |
 | Package / Identifiers | `metadata` | Revision, active resource or pending drafts | `StudioWindow.Metadata` | Implemented |

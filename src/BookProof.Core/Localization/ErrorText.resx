@@ -1394,4 +1394,7 @@ AFTER
   <data name="ThePageListHasNoList" xml:space="preserve">
     <value>The page-list navigation has no ordered list to edit.</value>
   </data>
+  <data name="CoverMediaTypeNotSupported" xml:space="preserve">
+    <value>The cover must be a JPEG, PNG, GIF, WebP or SVG image in this book.</value>
+  </data>
 </root>

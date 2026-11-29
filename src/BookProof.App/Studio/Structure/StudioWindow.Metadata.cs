@@ -4,7 +4,55 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private void RegisterMetadataCommands() => _commandRouter.Register( "metadata", EditMetadataAsync, MetadataUnavailable );
+    private void RegisterMetadataCommands()
+    {
+        _commandRouter.Register( "metadata", EditMetadataAsync, MetadataUnavailable );
+        _commandRouter.Register( "book-cover", ChooseBookCoverAsync, MetadataUnavailable );
+    }
+
+    /// <summary>
+    /// Makes one of the book's images, or an imported image file, the EPUB cover in one undoable transaction. Content references and
+    /// image bytes stay as they are.
+    /// </summary>
+    private async Task ChooseBookCoverAsync()
+    {
+        if ( MetadataUnavailable() is { } reason )
+        {
+            GlobalStatus.Text = reason;
+            return;
+        }
+
+        var session = Session;
+        var version = session.ChangeVersion;
+        if ( await Dialogs.BookCoverAsync( this, BookCover.Read( session.Project.After! ) ) is not { } choice )
+            return;
+        ImageAsset? asset = null;
+        if ( choice.Import )
+        {
+            if ( await Storage.PickAsync( StorageProvider, UiText.ImportCoverImage, ImageAsset.FilePatterns.ToArray() ) is not { } file )
+                return;
+            asset = await Storage.ReadImageAsync( file, CancellationToken.None );
+        }
+
+        if ( !ReferenceEquals( session, Session ) || session.ChangeVersion != version )
+        {
+            GlobalStatus.Text = UiText.BookCoverContextChanged;
+            return;
+        }
+
+        try
+        {
+            await session.SetCoverAsync( choice.Path, asset );
+        }
+        catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
+        {
+            ShowOperationFailure( error, UiText.RibbonBookCover, UiText.BookCoverCouldNotBeChanged );
+            return;
+        }
+
+        await RefreshLiveAsync();
+        GlobalStatus.Text = UiText.Format( UiText.BookCoverChanged, BookCover.Read( session.Project.After! ).Path );
+    }
 
     private string? MetadataUnavailable()
     {

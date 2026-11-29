@@ -28,6 +28,8 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<UnusedStyleRemoval?> UnusedStylesAsync( Window owner, UnusedStyles unused ) => new UnusedStylesDialog( unused ).ShowDialog<UnusedStyleRemoval?>( owner );
 
+    public Task<BookCoverChoice?> BookCoverAsync( Window owner, BookCoverState state ) => new BookCoverDialog( state ).ShowDialog<BookCoverChoice?>( owner );
+
     public Task<ImmutableArray<PageListEntry>?> PageListAsync( Window owner, PageListDialogRequest request ) => new PageListDialog( request ).ShowDialog<ImmutableArray<PageListEntry>?>( owner );
 
     public Task<ImmutableHashSet<string>?> FootnoteNumberingAsync( Window owner, Func<IReadOnlySet<string>, FootnoteNumberingPreview> preview )

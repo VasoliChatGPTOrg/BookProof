@@ -6711,4 +6711,31 @@ Revision: {1}</value>
   <data name="PageListChanged" xml:space="preserve">
     <value>Page list applied with {0} pages.</value>
   </data>
+  <data name="BookCoverImage" xml:space="preserve">
+    <value>Cover image</value>
+  </data>
+  <data name="UseAsCover" xml:space="preserve">
+    <value>Use as cover</value>
+  </data>
+  <data name="ImportCoverImage" xml:space="preserve">
+    <value>Import image file…</value>
+  </data>
+  <data name="BookHasNoCover" xml:space="preserve">
+    <value>The book names no cover image.</value>
+  </data>
+  <data name="CurrentBookCover" xml:space="preserve">
+    <value>Current cover: {0}</value>
+  </data>
+  <data name="BookCoverHelp" xml:space="preserve">
+    <value>The chosen image gets the EPUB cover property; its other uses in the text and its bytes stay unchanged.</value>
+  </data>
+  <data name="BookCoverContextChanged" xml:space="preserve">
+    <value>The revision changed while choosing the cover; choose it again.</value>
+  </data>
+  <data name="BookCoverCouldNotBeChanged" xml:space="preserve">
+    <value>The cover could not be changed.</value>
+  </data>
+  <data name="BookCoverChanged" xml:space="preserve">
+    <value>Cover set to {0}.</value>
+  </data>
 </root>
