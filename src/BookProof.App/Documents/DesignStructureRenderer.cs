@@ -1,7 +1,7 @@
 using System.Globalization;
 using AngleSharp.Dom;
 using Avalonia.Automation;
-using Avalonia.Layout;
+using HorizontalAlignment = Avalonia.Layout.HorizontalAlignment;
 
 namespace BookProof.App.Documents;
 
