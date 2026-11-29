@@ -2,14 +2,14 @@ namespace BookProof.Core;
 
 public enum ReviewBatchScope
 {
-    SelectedFile, VisibleQueue
+    SelectedFile, VisibleQueue, WholeBook
 }
 
 public sealed record ReviewBatchTarget( TextChange Change, ComparedFile? File, bool AlreadyReviewed );
 
 public sealed record ReviewBatchFile( ComparedFile? File, int Changes, int NewDecisions );
 
-/// <summary>One explicit immutable set of visible hunks; hidden queue entries cannot enter the approved set.</summary>
+/// <summary>One immutable set of hunks captured under the explicitly approved comparison scope.</summary>
 public sealed record ReviewBatchPreview( long Version, CompareOptions Options, ReviewBatchScope Scope, ComparedFile? File,
     int TotalChanges, ImmutableArray<ReviewBatchTarget> Targets )
 {

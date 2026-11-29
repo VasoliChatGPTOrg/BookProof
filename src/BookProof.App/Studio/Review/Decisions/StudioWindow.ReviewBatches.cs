@@ -6,14 +6,16 @@ public sealed partial class StudioWindow
 
     private void RegisterReviewBatchCommands()
     {
-        _commandRouter.Register( "accept-file", () => AcceptReviewBatchAsync( ReviewBatchScope.SelectedFile ), () => ReviewBatchUnavailable( ReviewBatchScope.SelectedFile ) );
-        _commandRouter.Register( "accept-visible", () => AcceptReviewBatchAsync( ReviewBatchScope.VisibleQueue ), () => ReviewBatchUnavailable( ReviewBatchScope.VisibleQueue ) );
+        foreach ( var ( id, scope ) in ReviewBatchCommands )
+        {
+            _commandRouter.Register( id, () => AcceptReviewBatchAsync( scope ), () => ReviewBatchUnavailable( scope ) );
+        }
         _correction.After.TextChanged += ( _, _ ) => UpdateReviewBatchAvailability();
     }
 
     private string? ReviewBatchUnavailable( ReviewBatchScope scope )
     {
-        if ( _liveComparison is null || _navigation.Changes.Results.ItemCount == 0 )
+        if ( _liveComparison is null || _liveComparison.Changes.Count == 0 || scope != ReviewBatchScope.WholeBook && _navigation.Changes.Results.ItemCount == 0 )
             return UiText.NoChangesMatchTheCurrentFilters;
         if ( !_analysis.IsComparisonCurrent( Session.Project ) )
             return UiText.ReviewBatchChanged;
@@ -37,7 +39,9 @@ public sealed partial class StudioWindow
         var preview = session.PreviewAcceptBatch( comparison, visible, scope, file );
         var filter = _navigation.Changes.Filter.SelectedItem;
         var query = _navigation.Changes.Query.Text ?? "";
-        var filters = UiText.Format( UiText.ReviewBatchFilters, filter, string.IsNullOrEmpty( query ) ? UiText.ReviewBatchNoSearch : query, ContentScopeLabel( comparison.Options.Scope ) );
+        var filters = scope == ReviewBatchScope.WholeBook
+            ? UiText.Format( UiText.ReviewBatchWholeBookFilters, ContentScopeLabel( comparison.Options.Scope ), visible.Length )
+            : UiText.Format( UiText.ReviewBatchFilters, filter, string.IsNullOrEmpty( query ) ? UiText.ReviewBatchNoSearch : query, ContentScopeLabel( comparison.Options.Scope ) );
         bool Current() => work.IsCurrent && !_closed && ReferenceEquals( session, Session ) && session.ChangeVersion == preview.Version &&
             ReferenceEquals( comparison, _liveComparison ) && Equals( filter, _navigation.Changes.Filter.SelectedItem ) && query == ( _navigation.Changes.Query.Text ?? "" ) &&
             ( scope != ReviewBatchScope.SelectedFile || _liveChange is { } selected && comparison.FileOf( selected ) == file ) && ReviewBatchUnavailable( scope ) is null;
@@ -82,12 +86,14 @@ public sealed partial class StudioWindow
             UiText.Format( UiText.ReviewBatchAccepted, result.NewDecisions, result.AlreadyReviewed );
     }
 
+    private static readonly ( string Id, ReviewBatchScope Scope )[] ReviewBatchCommands = [
+        ( "accept-file", ReviewBatchScope.SelectedFile ), ( "accept-visible", ReviewBatchScope.VisibleQueue ),
+        ( "batch-whole-book", ReviewBatchScope.WholeBook )
+    ];
+
     private void UpdateReviewBatchAvailability()
     {
-        foreach ( var ( id, scope ) in new[]
-        {
-            ( "accept-file", ReviewBatchScope.SelectedFile ), ( "accept-visible", ReviewBatchScope.VisibleQueue )
-        } )
+        foreach ( var ( id, scope ) in ReviewBatchCommands )
         {
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
             {

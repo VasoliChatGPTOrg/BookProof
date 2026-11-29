@@ -6390,4 +6390,13 @@ Revision: {1}</value>
   <data name="StyleReplaced" xml:space="preserve">
     <value>Replaced {0} references of {1} with {2}; Undo restores them.</value>
   </data>
+  <data name="ChooseLigatureOccurrences" xml:space="preserve">
+    <value>Choose occurrences to expand</value>
+  </data>
+  <data name="ReviewBatchWholeBook" xml:space="preserve">
+    <value>Whole-book review</value>
+  </data>
+  <data name="ReviewBatchWholeBookFilters" xml:space="preserve">
+    <value>Comparison content: {0}. The current queue shows {1} changes. This batch includes changes hidden by queue filters.</value>
+  </data>
 </root>

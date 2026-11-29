@@ -4,7 +4,7 @@ The native shell exposes 449 recorded placements and aliases across 342 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 261 | 6 | 75 | 81 |
+| 263 | 6 | 73 | 79 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -116,7 +116,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Typography / Change case / UPPERCASE | `case-upper` | Selection | `StudioWindow.CharacterFormatting` | Implemented [#242](https://github.com/VasoliChatGPTOrg/BookProof/issues/242) |
 | Typography / Quotes | `typography` | Editable revision selection or block, as required by the command | `StudioWindow.Typography` | Implemented |
 | Typography / Dash | `insert-dash` | Selection | `StudioWindow.CharacterFormatting` | Implemented [#243](https://github.com/VasoliChatGPTOrg/BookProof/issues/243) |
-| Typography / Ligatures | `expand-ligatures` | Selection | `StudioWindow.CharacterFormatting` | Missing [#244](https://github.com/VasoliChatGPTOrg/BookProof/issues/244) |
+| Typography / Ligatures | `expand-ligatures` | Selection | `StudioWindow.CharacterFormatting` | Implemented [#244](https://github.com/VasoliChatGPTOrg/BookProof/issues/244) |
 | Typography / Special character | `insert-symbol` | Selection | `StudioWindow.CharacterFormatting` | Implemented [#245](https://github.com/VasoliChatGPTOrg/BookProof/issues/245) |
 
 ## Styles
@@ -363,7 +363,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Batch / Batch review / Selected changes | `batch-selected` | Comparison | `StudioWindow.Review` | Missing [#323](https://github.com/VasoliChatGPTOrg/BookProof/issues/323) |
 | Batch / Batch review / Visible changes | `accept-visible` | Required sources and current difference for review | `StudioWindow.ReviewBatches` | Implemented |
 | Batch / Batch review / Current section | `accept-file` | Required sources and current difference for review | `StudioWindow.ReviewBatches` | Implemented |
-| Batch / Batch review / Entire book | `batch-whole-book` | Comparison | `StudioWindow.Review` | Missing [#324](https://github.com/VasoliChatGPTOrg/BookProof/issues/324) |
+| Batch / Batch review / Entire book | `batch-whole-book` | Comparison | `StudioWindow.Review` | Implemented [#324](https://github.com/VasoliChatGPTOrg/BookProof/issues/324) |
 | Batch / Review report | `review-report` | Comparison | `StudioWindow.Review` | Missing [#325](https://github.com/VasoliChatGPTOrg/BookProof/issues/325) |
 | Workspace and source lock / Return to editor | `mode-edit` | Visible sources in Compare | `StudioWindow.Sync / StudioWindow.Review` | Implemented |
 | Workspace and source lock / Manual navigation | `sync-manual` | Visible sources in Compare | `StudioWindow.Sync / StudioWindow.Review` | Implemented |

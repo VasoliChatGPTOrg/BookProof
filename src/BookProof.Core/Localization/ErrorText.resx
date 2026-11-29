@@ -1250,4 +1250,7 @@ AFTER
   <data name="NoStyleReferencesToReplace" xml:space="preserve">
     <value>No element in the chosen scope can take the replacement style.</value>
   </data>
+  <data name="ExpandPresentationLigature" xml:space="preserve">
+    <value>Expand presentation ligature</value>
+  </data>
 </root>

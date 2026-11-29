@@ -11,7 +11,6 @@ internal static class RibbonGaps
 {
     internal static RibbonGap[] Create() =>
     [
-        new( "expand-ligatures", UiText.RibbonLigatures, UiText.Home, RibbonEligibility.Selection, 244 ),
         new( "merge-styles", UiText.RibbonMergeSimilarStyles, UiText.Styles, RibbonEligibility.Revision, 249 ),
         new( "import-styles", UiText.RibbonImportStyleLibrary, UiText.Styles, RibbonEligibility.Revision, 253 ),
         new( "export-styles", UiText.RibbonExportStyleLibrary, UiText.Styles, RibbonEligibility.Revision, 254 ),
@@ -81,7 +80,6 @@ internal static class RibbonGaps
         new( "skip-change", UiText.RibbonSkipChange, UiText.Compare, RibbonEligibility.Comparison, 321 ),
         new( "mark-unresolved", UiText.RibbonMarkUnresolved, UiText.Compare, RibbonEligibility.Comparison, 322 ),
         new( "batch-selected", UiText.RibbonReviewSelectedChanges, UiText.Compare, RibbonEligibility.Comparison, 323 ),
-        new( "batch-whole-book", UiText.RibbonReviewChangesInEntireBook, UiText.Compare, RibbonEligibility.Comparison, 324 ),
         new( "review-report", UiText.RibbonComparisonReviewReport, UiText.Compare, RibbonEligibility.Comparison, 325 ),
         new( "panel-issues", UiText.RibbonProofingIssuesPanel, UiText.View, RibbonEligibility.Always, 330 ),
         new( "panel-bookmarks", UiText.RibbonBookmarksPanel, UiText.View, RibbonEligibility.Always, 331 ),

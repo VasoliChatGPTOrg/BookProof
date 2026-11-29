@@ -22,6 +22,19 @@ internal sealed partial class GuiSuite
             };
             Execute( studio, "accept-visible" );
             Check( inspected && studio.Session.Project.Reviewed.Count == 0 && !studio.Session.CanUndo, "Cancellation recorded decisions or history" );
+            Find<TextBox>( studio, "StudioChangeSearch" ).Text = "no matching XHTML path";
+            Dispatcher.UIThread.RunJobs();
+            studio.DialogAnswers.ReviewBatch = request =>
+            {
+                var preview = request.Preview;
+                Check( preview.Scope == ReviewBatchScope.WholeBook && preview.Targets.Length == 2 && preview.ExcludedChanges == 0 );
+                Check( preview.Files.Select( file => file.File?.Path ).ToHashSet().SetEquals( [ "book.xhtml", "second.xhtml" ] ) );
+                return Task.FromResult( true );
+            };
+            Execute( studio, "batch-whole-book" );
+            Check( studio.Session.Project.Reviewed.Count == 2 );
+            Execute( studio, "undo" );
+            Check( studio.Session.Project.Reviewed.Count == 0 );
             studio.CloseTestSession();
         } );
 

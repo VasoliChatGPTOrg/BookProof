@@ -6390,4 +6390,13 @@ Revizija: {1}</value>
   <data name="StyleReplaced" xml:space="preserve">
     <value>Zamenjeno referenci stila {1} stilom {2}: {0}; Poništi ih vraća.</value>
   </data>
+  <data name="ChooseLigatureOccurrences" xml:space="preserve">
+    <value>Izaberite koje ligature želite da razložite</value>
+  </data>
+  <data name="ReviewBatchWholeBook" xml:space="preserve">
+    <value>Pregled cele knjige</value>
+  </data>
+  <data name="ReviewBatchWholeBookFilters" xml:space="preserve">
+    <value>Sadržaj poređenja: {0}. Trenutni red prikazuje {1} izmena. Grupa uključuje i izmene skrivene filterima reda.</value>
+  </data>
 </root>

@@ -16,9 +16,15 @@ internal sealed partial class GuiSuite
             const string html = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Unicode</title></head><body><p>c\u030cita</p></body></html>";
             CheckTextTransform( html, "c\u030c", "ita", "cleanup-unicode", "čita" );
         } );
+        Test( "Ligature preview converts only the selected occurrence and preserves discretionary characters",
+            () =>
+        {
+            const string html = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Ligatures</title></head><body><p>ﬀ <em>ﬁ</em> co\u00adpy</p></body></html>";
+            CheckTextTransform( html, "ﬀ", "ﬁ", "expand-ligatures", "ﬀ fi co\u00adpy", skipFirst: true );
+        } );
     }
 
-    private void CheckTextTransform( string html, string start, string end, string command, string expected )
+    private void CheckTextTransform( string html, string start, string end, string command, string expected, bool skipFirst = false )
     {
         var studio = OpenRevisionSource( html );
         var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", start, 0 );
@@ -28,6 +34,12 @@ internal sealed partial class GuiSuite
         WaitForUi( () => studio.OwnedWindows.OfType<TextTransformDialog>().Any() || operation.IsCompleted );
         var dialog = studio.OwnedWindows.OfType<TextTransformDialog>().Single();
         Check( code.Text == before );
+        if ( skipFirst )
+        {
+            var list = dialog.GetVisualDescendants().OfType<ListBox>().Single();
+            Check( list.SelectedItems?.Count == 2 );
+            list.SelectedItems!.Remove( list.Items[ 0 ] );
+        }
         dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, UiText.Apply ) ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
         Pump( operation );
         Check( XDocument.Parse( code.Text ).Descendants().First( element => element.Name.LocalName == "p" ).Value == expected );

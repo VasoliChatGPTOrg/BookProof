@@ -2,7 +2,7 @@ namespace BookProof.App.Dialogs.Typography;
 
 internal sealed class TextTransformDialog : StudioDialog
 {
-    internal TextTransformDialog( string title, IReadOnlyList<ViewChoice<SourceCleanupPreview>> previews )
+    internal TextTransformDialog( string title, IReadOnlyList<ViewChoice<SourceCleanupPreview>> previews, bool selectOccurrences = false )
     {
         Title = title;
         Classes.Add( "studio-presentation-dialog" );
@@ -14,10 +14,19 @@ internal sealed class TextTransformDialog : StudioDialog
         StudioControls.Describe( choice, title );
         var changes = new ListBox
         {
-            MaxHeight = StudioLayout.Number( "TypographyDialog.RulesHeight" )
+            MaxHeight = StudioLayout.Number( "TypographyDialog.RulesHeight" ),
+            SelectionMode = selectOccurrences ? SelectionMode.Multiple | SelectionMode.Toggle : SelectionMode.Single
         };
         var summary = StudioControls.Text( string.Empty );
-        var apply = PrimaryButton( UiText.Apply, () => Selected() );
+        var apply = PrimaryButton( UiText.Apply,
+            () => selectOccurrences
+            ? Selected().SelectChanges( changes.SelectedItems!.OfType<ViewChoice<int>>().Select( row => row.Value ).ToHashSet() )
+            : Selected() );
+        if ( selectOccurrences )
+        {
+            StudioControls.Describe( changes, UiText.ChooseLigatureOccurrences );
+            changes.SelectionChanged += ( _, _ ) => apply.IsEnabled = changes.SelectedItems!.Count > 0;
+        }
         Content = ScrollingForm( [ DialogTitle( title ) ], apply, new StackPanel
         {
             Classes = { "studio-dialog-form" },
@@ -33,7 +42,12 @@ internal sealed class TextTransformDialog : StudioDialog
             var preview = Selected();
             summary.Text = UiText.Format( UiText.TypographyProposedCount, preview.Changes.Count );
             apply.IsEnabled = preview.Changes.Count > 0;
-            changes.ItemsSource = preview.Changes.Select( change => UiText.Format( UiText.CleanupChangeRow, change.Start, change.Description, change.Before, change.After ) ).ToArray();
+            changes.ItemsSource = preview.Changes.Select( change => new ViewChoice<int>( change.Start,
+                UiText.Format( UiText.CleanupChangeRow, change.Start, change.Description, change.Before, change.After ) ) ).ToArray();
+            if ( selectOccurrences )
+            {
+                changes.SelectAll();
+            }
         }
     }
 }

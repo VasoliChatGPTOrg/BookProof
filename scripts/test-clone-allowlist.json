@@ -1536,8 +1536,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ReviewBatches.cs",
-    "tokens": 65,
-    "code": ", L ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var ( original , revision ) = ReviewBooks ( ) ; var studio = OpenComparison ( original , revision ) ; Find < TextBox > ( studio , L ) . Text = L ; Dispatcher . UIThread . RunJobs ( ) ; var"
+    "tokens": 64,
+    "code": "L ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var ( original , revision ) = ReviewBooks ( ) ; var studio = OpenComparison ( original , revision ) ; Find < TextBox > ( studio , L ) . Text = L ; Dispatcher . UIThread . RunJobs ( ) ; var"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ReviewBatches.cs",

@@ -14,7 +14,7 @@ public sealed partial class EditingSession
             throw new BookOperationRefusedException( ErrorText.ReviewBatchNeedsFile );
         }
 
-        var candidates = visible.DistinctBy( change => change.Fingerprint ).ToArray();
+        var candidates = ( scope == ReviewBatchScope.WholeBook ? comparison.Changes : visible ).DistinctBy( change => change.Fingerprint ).ToArray();
         var known = comparison.Changes.ToDictionary( change => change.Fingerprint, StringComparer.Ordinal );
         if ( comparison.Options != Project.Options || candidates.Any( change => !known.TryGetValue( change.Fingerprint, out var expected ) || expected != change ) )
         {
@@ -23,7 +23,7 @@ public sealed partial class EditingSession
 
         var targets = candidates
             .Select( change => new ReviewBatchTarget( change, comparison.FileOf( change ), Project.Reviewed.Contains( change.Fingerprint ) ) )
-            .Where( target => scope == ReviewBatchScope.VisibleQueue || target.File == file )
+            .Where( target => scope != ReviewBatchScope.SelectedFile || target.File == file )
             .ToImmutableArray();
         return new( ChangeVersion, comparison.Options, scope, scope == ReviewBatchScope.SelectedFile ? file : null, comparison.Changes.Count, targets );
     }
@@ -69,6 +69,10 @@ public sealed partial class EditingSession
     {
         var comparison = await RestoreReviewComparisonAsync( inputs, ct ).ConfigureAwait( false );
         var known = comparison.Changes.ToDictionary( change => change.Fingerprint, StringComparer.Ordinal );
+        if ( preview.Scope == ReviewBatchScope.WholeBook && preview.Targets.Length != known.Count )
+        {
+            throw new BookOperationRefusedException( ErrorText.ReviewBatchIsStale );
+        }
         foreach ( var target in preview.Targets )
         {
             ct.ThrowIfCancellationRequested();

@@ -6,7 +6,7 @@ namespace BookProof.Core;
 
 public enum TextTransform
 {
-    SentenceCase, Lowercase, Uppercase, Compose, Decompose
+    SentenceCase, Lowercase, Uppercase, Compose, Decompose, ExpandLigatures
 }
 
 /// <summary>Previews edits to author text with exact source offsets and untouched inline markup.</summary>
@@ -17,7 +17,12 @@ public static class SourceTextTransform
         SourceStructure.CheckRange( source, anchor, active, ct );
         var ( start, end ) = SourceTextRuns.Bounds( source, anchor, active );
         var groups = TypographyText.Read( source, start, end, "", ct );
-        var description = transform is TextTransform.Compose or TextTransform.Decompose ? ErrorText.CanonicalNormalizationChange : ErrorText.TextCaseChange;
+        var description = transform switch
+        {
+            TextTransform.Compose or TextTransform.Decompose => ErrorText.CanonicalNormalizationChange,
+            TextTransform.ExpandLigatures => ErrorText.ExpandPresentationLigature,
+            _ => ErrorText.TextCaseChange
+        };
         var edits = new List<SourceCleanupChange>();
         foreach ( var group in groups )
         {
@@ -35,6 +40,7 @@ public static class SourceTextTransform
                     TextTransform.SentenceCase => Sentence( original, culture, ref sentenceStart ),
                     TextTransform.Compose => original.Normalize( NormalizationForm.FormC ),
                     TextTransform.Decompose => original.Normalize( NormalizationForm.FormD ),
+                    TextTransform.ExpandLigatures => original.Length == 1 && original[ 0 ] is >= '\ufb00' and <= '\ufb06' ? original.Normalize( NormalizationForm.FormKC ) : original,
                     _ => throw new ArgumentOutOfRangeException( nameof( transform ) )
                 };
                 if ( changed != original )

@@ -101,7 +101,7 @@ public sealed partial class StudioWindow
                 option.Label ) )
             .ToArray() );
 
-    private Task PreviewTextTransformAsync( string command, string title, Func<ContentSelection, CancellationToken, ViewChoice<SourceCleanupPreview>[]> plan ) =>
+    private Task PreviewTextTransformAsync( string command, string title, Func<ContentSelection, CancellationToken, ViewChoice<SourceCleanupPreview>[]> plan, bool selectOccurrences = false ) =>
         RunContentDialogAsync( command,
             async ( context, work ) =>
         {
@@ -109,7 +109,7 @@ public sealed partial class StudioWindow
             bool Current() => work.IsCurrent && CurrentContentDialog( context );
             if ( !Current() )
                 return;
-            var result = await new TextTransformDialog( title, choices ).ShowDialog<SourceCleanupPreview?>( this );
+            var result = await new TextTransformDialog( title, choices, selectOccurrences ).ShowDialog<SourceCleanupPreview?>( this );
             if ( result is null )
                 return;
             if ( !Current() )
@@ -140,8 +140,15 @@ public sealed partial class StudioWindow
                     UiText.Format( UiText.TwoPartDetail, option.Item2, scope ) ) ).ToArray();
         } );
 
+    private Task PreviewLigaturesAsync() => PreviewTextTransformAsync( "expand-ligatures",
+        UiText.RibbonLigatures,
+        ( input, ct ) => [ new( SourceTextTransform.Preview( input.Source.Text, input.Range.Anchor, input.Range.Active, TextTransform.ExpandLigatures, ct: ct ),
+            UiText.OptimizationSelection ) ],
+        selectOccurrences: true );
+
     private void RegisterTypographyCommands()
     {
+        _commandRouter.Register( "expand-ligatures", PreviewLigaturesAsync, InlineFormattingUnavailable );
         _commandRouter.Register( "cleanup-unicode", PreviewNormalizationAsync, ContentEditingUnavailable );
         _commandRouter.Register( [ "change-case", .. CaseCommands.Select( option => option.Id ) ], PreviewCaseAsync, _ => InlineFormattingUnavailable() );
         _commandRouter.Register( "insert-symbol", () => InsertCharacterAsync( "insert-symbol", () => new UnicodeInsertionDialog() ), ContentEditingUnavailable );

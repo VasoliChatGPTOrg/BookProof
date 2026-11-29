@@ -1250,4 +1250,7 @@ POSLE
   <data name="NoStyleReferencesToReplace" xml:space="preserve">
     <value>Nijedan element u izabranom opsegu ne može da dobije zamenski stil.</value>
   </data>
+  <data name="ExpandPresentationLigature" xml:space="preserve">
+    <value>Razloži tipografsku ligaturu</value>
+  </data>
 </root>
