@@ -7042,4 +7042,9 @@ Revision: {1}</value>
   <data name="LiveProofingWaiting" xml:space="preserve">
     <value>Waiting for valid revision text to check.</value>
   </data>
+  <data name="ProofingIssueDetails" xml:space="preserve">
+    <value>{0} · {1} · Language {2}
+{3}
+Suggestion: {4}</value>
+  </data>
 </root>

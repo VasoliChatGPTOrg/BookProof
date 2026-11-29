@@ -1,3 +1,4 @@
+using BookProof.App.Shell.Panels;
 using static BookProof.Core.WorkspaceDockingState;
 
 namespace BookProof.App;
@@ -5,6 +6,7 @@ namespace BookProof.App;
 public sealed partial class StudioWindow
 {
     private readonly ( string Id, string Title, TabItem Tab, DockRegion Region )[] _ribbonToolPanes;
+    private ProofingIssuesPanel? _proofingIssuesPanel;
     private readonly TextBlock _proofContext = ChromeText( string.Empty );
     private readonly TextBlock _proofLanguage = ChromeText( string.Empty );
     private readonly TextBlock _proofSelection = ChromeText( string.Empty );
@@ -36,7 +38,8 @@ public sealed partial class StudioWindow
                 actions.Children.Add( Row( Text( UiText.ToolSourceContext ), _proofContext ) );
                 actions.Children.Add( Row( Text( UiText.ToolSelection ), _proofSelection ) );
                 actions.Children.Add( Row( Text( UiText.Language ), _proofLanguage ) );
-                actions.Children.Add( Text( UiText.ProofingSuggestionsEmpty, "muted" ) );
+                _proofingIssuesPanel = new( _names, Cmd( "proof-issue-reveal", UiText.StyleUsageGoTo, "edit" ), ShowSelectedProofingIssue );
+                actions.Children.Add( _proofingIssuesPanel.Content );
                 foreach ( var id in new[]
                 {
                     "proof-check", "replace-proof-issue", "replace-all-proof", "ignore-once", "ignore-all", "add-project-word", "add-personal-word"

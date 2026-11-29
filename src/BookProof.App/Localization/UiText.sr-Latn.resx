@@ -7042,4 +7042,9 @@ Revizija: {1}</value>
   <data name="LiveProofingWaiting" xml:space="preserve">
     <value>Čeka se ispravan tekst revizije za proveru.</value>
   </data>
+  <data name="ProofingIssueDetails" xml:space="preserve">
+    <value>{0} · {1} · Jezik {2}
+{3}
+Predlog: {4}</value>
+  </data>
 </root>

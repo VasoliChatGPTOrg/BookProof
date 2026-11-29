@@ -16,7 +16,7 @@ public sealed partial class StudioWindow
     private ProofingDiagnostic? _activeProofingIssue;
     private readonly TextBlock _proofingCounter = Text( "", "muted" );
 
-    private static string[] ProofingNavigationCommands => [ "issue-navigation", "proof-issue-previous", "proof-issue-next" ];
+    private static string[] ProofingNavigationCommands => [ "issue-navigation", "proof-issue-previous", "proof-issue-next", "proof-issue-reveal" ];
 
     private ProofingQueue? CurrentProofingQueue => _proofingQueue is { } queue && CurrentProofingQueueRequest( queue.Request ) ? queue : null;
 
@@ -27,6 +27,7 @@ public sealed partial class StudioWindow
     {
         _commandRouter.Register( "issue-navigation", ShowProofingIssuesAsync, ProofingNavigationUnavailable );
         _commandRouter.Register( "proof-issue-previous", () => MoveProofingIssueAsync( - 1 ), ProofingNavigationUnavailable );
+        _commandRouter.Register( "proof-issue-reveal", RevealSelectedProofingIssueAsync, IgnoreProofingUnavailable );
         _commandRouter.Register( "proof-issue-next", () => MoveProofingIssueAsync( 1 ), ProofingNavigationUnavailable );
         _commandRouter.Register( [ "proof-filter-all", "proof-filter-spelling", "proof-filter-grammar", "proof-filter-ocr", "proof-filter-typography", "proof-filter-unresolved" ],
             SetProofingFilter, _ => ProofingOptionsUnavailable() );
@@ -74,6 +75,7 @@ public sealed partial class StudioWindow
         _proofingCounter.Text = UiText.Format( UiText.ChangeIndexTotal, index + 1, visible.Length );
         StudioControls.Describe( _proofingCounter, _proofingCounter.Text );
         UpdateLiveProofingStatus( visible.Length );
+        _proofingIssuesPanel?.Show( visible, _activeProofingIssue, _proofingCounter.Text );
     }
 
     private void SetProofingResults( ProofingScope request, ProofingSettings settings, IReadOnlyList<ProofingDiagnostic> findings, bool live = false )
@@ -107,6 +109,19 @@ public sealed partial class StudioWindow
         var index = _activeProofingIssue is { } active ? visible.IndexOf( active ) : - 1;
         var next = index < 0 ? ( direction < 0 ? visible.Length - 1 : 0 ) : ( index + direction + visible.Length ) % visible.Length;
         await RevealProofingIssueAsync( queue, visible[ next ] );
+    }
+
+    private void ShowSelectedProofingIssue( ProofingDiagnostic? issue )
+    {
+        _activeProofingIssue = issue;
+        UpdateContentCommands();
+    }
+
+    private Task RevealSelectedProofingIssueAsync()
+    {
+        if ( CommandRefused( "proof-issue-reveal" ) || CurrentProofingQueue is not { } queue || _activeProofingIssue is not { } finding )
+            return Task.CompletedTask;
+        return RevealProofingIssueAsync( queue, finding );
     }
 
     private async Task RevealProofingIssueAsync( ProofingQueue queue, ProofingDiagnostic finding )
