@@ -21,7 +21,7 @@ internal sealed class SourceTableDialog : StudioDialog
         Classes.Add( "studio-source-table-dialog" );
         Title = UiText.InsertOrEditTable;
         SizeToContent = SizeToContent.Height;
-        var choices = TableEditingCommands.Actions.Where( action => target.Existing ? action.Operation != TableOperation.Insert : action.Operation == TableOperation.Insert ).ToArray();
+        var choices = TableEditingCommands.Actions.Where( action => target.Existing ? action.Operation is not ( TableOperation.Insert or TableOperation.MergeCells ) : action.Operation == TableOperation.Insert ).ToArray();
         if ( target.Existing && initial == TableOperation.Insert )
         {
             initial = TableOperation.RowBelow;

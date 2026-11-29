@@ -20,6 +20,7 @@ internal static class TableStructure
             TableOperation.HeaderColumn => Headers( grid.Cells.Where( cell => cell.Column <= selected.Column && cell.Column + cell.Width > selected.Column ).Select( cell => cell.Element ),
                 HtmlGrammar.TableRowScope,
                 profile ),
+            TableOperation.SplitCell => TableSpans.Split( grid, selected, profile, ct ),
             _ => throw new ArgumentOutOfRangeException( nameof( operation ) )
         };
     }

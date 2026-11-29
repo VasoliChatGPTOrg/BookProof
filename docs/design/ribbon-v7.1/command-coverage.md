@@ -4,7 +4,7 @@ The native shell exposes 450 recorded placements and aliases across 347 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 302 | 4 | 41 | 45 |
+| 304 | 4 | 39 | 43 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -475,8 +475,8 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Rows & columns / Delete row | `table-delete-row` | Selected table or cell | `StudioWindow.ContextualRibbon` | Implemented |
 | Rows & columns / Insert column | `table-column-after` | Selected table or cell | `StudioWindow.TableEditing` | Implemented |
 | Rows & columns / Delete column | `table-delete-column` | Selected table or cell | `StudioWindow.ContextualRibbon` | Implemented |
-| Cells / Merge cells | `table-merge-cells` | Table | `SourceTables.Apply` | Missing [#335](https://github.com/VasoliChatGPTOrg/BookProof/issues/335) |
-| Cells / Split cell | `table-split-cell` | Table | `SourceTables.Apply` | Missing [#336](https://github.com/VasoliChatGPTOrg/BookProof/issues/336) |
+| Cells / Merge cells | `table-merge-cells` | Table | `SourceTables.Apply` | Implemented [#335](https://github.com/VasoliChatGPTOrg/BookProof/issues/335) |
+| Cells / Split cell | `table-split-cell` | Table | `SourceTables.Apply` | Implemented [#336](https://github.com/VasoliChatGPTOrg/BookProof/issues/336) |
 | Cells / Cell properties | `element-attributes` | Selected table or cell | `StudioWindow.Attributes` | Implemented |
 | Table / Header row | `table-header-row` | Selected table or cell | `StudioWindow.ContextualRibbon` | Implemented |
 | Table / Table properties | `insert-table` | Selected table or cell | `StudioWindow.TableEditing` | Implemented |

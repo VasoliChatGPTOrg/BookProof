@@ -1361,4 +1361,16 @@ POSLE
   <data name="NoNumberedFootnotes" xml:space="preserve">
     <value>Revizija nema numerisane reference napomena za prenumerisanje.</value>
   </data>
+  <data name="SelectTableCellsToMerge" xml:space="preserve">
+    <value>Izaberite tekst preko dve ili više ćelija iste tabele da biste ih spojili.</value>
+  </data>
+  <data name="TableMergeNotRectangular" xml:space="preserve">
+    <value>Spajanje zahteva pravougaonik celih ćelija unutar jedne grupe redova; tabela nije promenjena.</value>
+  </data>
+  <data name="TableMergeHeadersConflict" xml:space="preserve">
+    <value>Izabrane ćelije se razlikuju po vrsti zaglavlja, opsegu ili referencama zaglavlja; tabela nije promenjena.</value>
+  </data>
+  <data name="SelectSpanningTableCell" xml:space="preserve">
+    <value>Postavite kursor u ćeliju koja zauzima više redova ili kolona da biste je podelili.</value>
+  </data>
 </root>

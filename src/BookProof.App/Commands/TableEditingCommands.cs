@@ -17,7 +17,9 @@ internal static class TableEditingCommands
         new( "table-delete-column", TableOperation.DeleteColumn, UiText.DeleteTableColumn ),
         new( "table-header-row", TableOperation.HeaderRow, UiText.ToggleTableHeaderRow ),
         new( "table-header-column", TableOperation.HeaderColumn, UiText.ToggleTableHeaderColumn ),
-        new( "table-caption", TableOperation.Caption, UiText.EditTableCaption )
+        new( "table-caption", TableOperation.Caption, UiText.EditTableCaption ),
+        new( "table-merge-cells", TableOperation.MergeCells, UiText.RibbonMergeCells ),
+        new( "table-split-cell", TableOperation.SplitCell, UiText.RibbonSplitCell )
     ];
 
     internal static ImmutableArray<CommandDefinition> Definitions { get; } = Actions.Select( action => new CommandDefinition( action.Id, action.Title, UiText.Table, Icon: "table" ) ).ToImmutableArray();

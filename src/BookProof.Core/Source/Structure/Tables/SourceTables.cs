@@ -4,7 +4,7 @@ namespace BookProof.Core;
 
 public enum TableOperation
 {
-    Insert, RowAbove, RowBelow, DeleteRow, ColumnBefore, ColumnAfter, DeleteColumn, HeaderRow, HeaderColumn, Caption
+    Insert, RowAbove, RowBelow, DeleteRow, ColumnBefore, ColumnAfter, DeleteColumn, HeaderRow, HeaderColumn, Caption, MergeCells, SplitCell
 }
 
 public sealed record TableEdit( TableOperation Operation, int Rows = 2, int Columns = 2, string Caption = "", bool HeaderRow = true );
@@ -34,6 +34,9 @@ public static class SourceTables
         SourceStructure.CheckRange( source, anchor, active, ct );
         profile.ValidateConfiguration();
         using var tree = new XhtmlSourceEdit( source, ct );
+        // A merge selection spans several cells, so it is resolved before the single-cell context.
+        if ( edit.Operation == TableOperation.MergeCells )
+            return Merge( tree, anchor, active, profile, ct );
         var context = Find( tree, anchor, active, ct );
         if ( edit.Operation == TableOperation.Insert )
             return Insert( tree, anchor, active, edit, profile, ct );
@@ -71,12 +74,39 @@ public static class SourceTables
         return tree.Complete( table, span.Start, span.End, selection, ct );
     }
 
-    private static TableContext? Find( XhtmlSourceEdit tree, int anchor, int active, CancellationToken ct )
+    /// <summary>Merges the rectangle between the cells at the selection's ends inside its innermost table, with the caret placed in the merged cell.</summary>
+    private static SourceStructureResult Merge( XhtmlSourceEdit tree, int anchor, int active, ValidationProfile profile, CancellationToken ct )
+    {
+        var ( start, end, found ) = Locate( tree, anchor, active );
+        var table = found ?? throw new InvalidDataException( ErrorText.SelectTableCellsToMerge );
+        var span = XhtmlSourceEdit.Span( table );
+        var grid = new TableGrid( table, ct );
+        // The cells holding the selection's two ends are opposite corners of the rectangle to merge.
+        TableCell? Corner( int offset ) => grid.Cells.FirstOrDefault( cell => XhtmlSourceEdit.Span( cell.Element ) is { } bounds && bounds.Start <= offset && bounds.End > offset );
+        var first = Corner( start ) ?? throw new InvalidDataException( ErrorText.SelectTableCellsToMerge );
+        var last = Corner( Math.Max( start, end - 1 ) ) ?? throw new InvalidDataException( ErrorText.SelectTableCellsToMerge );
+        var target = TableSpans.Merge( grid, first == last ? [ first ] : [ first, last ], profile, ct );
+        _ = new TableGrid( table, ct );
+        var pointer = new XhtmlSourceEdit.Pointer( target, 0 );
+        return tree.Complete( table, span.Start, span.End, new( pointer, pointer, false ), ct );
+    }
+
+    /// <summary>The ordered selection bounds and the innermost body table that contains them.</summary>
+    private static ( int Start, int End, XElement? Table ) Locate( XhtmlSourceEdit tree, int anchor, int active )
     {
         var start = Math.Min( anchor, active );
         var end = Math.Max( anchor, active );
-        var table = tree.Document.Descendants().Where( element => TableGrid.Is( element, HtmlTags.Table ) && XhtmlSourceEdit.Span( element ) is { InBody: true } span &&
-            span.Start <= start && span.End >= end && ( start != end || start < span.End ) ).MinBy( element => XhtmlSourceEdit.Span( element ).End - XhtmlSourceEdit.Span( element ).Start );
+        return ( start, end, Table( tree, start, end ) );
+    }
+
+    private static XElement? Table( XhtmlSourceEdit tree, int start, int end ) => tree.Document.Descendants()
+        .Where( element => TableGrid.Is( element, HtmlTags.Table ) && XhtmlSourceEdit.Span( element ) is { InBody: true } span &&
+            span.Start <= start && span.End >= end && ( start != end || start < span.End ) )
+        .MinBy( element => XhtmlSourceEdit.Span( element ).End - XhtmlSourceEdit.Span( element ).Start );
+
+    private static TableContext? Find( XhtmlSourceEdit tree, int anchor, int active, CancellationToken ct )
+    {
+        var ( start, end, table ) = Locate( tree, anchor, active );
         if ( table is null )
             return null;
         var grid = new TableGrid( table, ct );

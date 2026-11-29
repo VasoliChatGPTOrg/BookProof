@@ -1361,4 +1361,16 @@ AFTER
   <data name="NoNumberedFootnotes" xml:space="preserve">
     <value>The revision has no numbered note references to renumber.</value>
   </data>
+  <data name="SelectTableCellsToMerge" xml:space="preserve">
+    <value>Select text across two or more cells of one table to merge them.</value>
+  </data>
+  <data name="TableMergeNotRectangular" xml:space="preserve">
+    <value>Merge needs a rectangle of whole cells inside one row group; the table was not changed.</value>
+  </data>
+  <data name="TableMergeHeadersConflict" xml:space="preserve">
+    <value>The selected cells differ in header kind, scope or header references; the table was not changed.</value>
+  </data>
+  <data name="SelectSpanningTableCell" xml:space="preserve">
+    <value>Place the caret in a cell that spans several rows or columns to split it.</value>
+  </data>
 </root>
