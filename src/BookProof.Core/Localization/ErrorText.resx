@@ -1241,4 +1241,7 @@ AFTER
   <data name="CanonicalNormalizationChange" xml:space="preserve">
     <value>Canonical Unicode normalization</value>
   </data>
+  <data name="ExpandPresentationLigature" xml:space="preserve">
+    <value>Expand presentation ligature</value>
+  </data>
 </root>

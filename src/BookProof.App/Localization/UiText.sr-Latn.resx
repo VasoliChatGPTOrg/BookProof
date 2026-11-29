@@ -6360,4 +6360,7 @@ Revizija: {1}</value>
   <data name="NormalizationDecompose" xml:space="preserve">
     <value>NFD · Rastavi znakove</value>
   </data>
+  <data name="ChooseLigatureOccurrences" xml:space="preserve">
+    <value>Izaberite koje ligature želite da razložite</value>
+  </data>
 </root>

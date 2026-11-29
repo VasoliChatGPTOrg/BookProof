@@ -24,6 +24,9 @@ public sealed record SourceCleanupPreview( string Before, string After, IReadOnl
         return new( source, updated, changes );
     }
 
+    public SourceCleanupPreview SelectChanges( IReadOnlySet<int> selectedStarts ) =>
+        Apply( Before, Changes.Where( change => selectedStarts.Contains( change.Start ) ) );
+
     public int MapOffset( int offset )
     {
         var delta = 0;

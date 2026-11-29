@@ -1241,4 +1241,7 @@ POSLE
   <data name="CanonicalNormalizationChange" xml:space="preserve">
     <value>Kanonska Unicode normalizacija</value>
   </data>
+  <data name="ExpandPresentationLigature" xml:space="preserve">
+    <value>Razloži tipografsku ligaturu</value>
+  </data>
 </root>

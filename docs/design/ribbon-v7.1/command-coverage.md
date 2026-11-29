@@ -116,7 +116,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Typography / Change case / UPPERCASE | `case-upper` | Selection | `StudioWindow.CharacterFormatting` | Implemented [#242](https://github.com/VasoliChatGPTOrg/BookProof/issues/242) |
 | Typography / Quotes | `typography` | Editable revision selection or block, as required by the command | `StudioWindow.Typography` | Implemented |
 | Typography / Dash | `insert-dash` | Selection | `StudioWindow.CharacterFormatting` | Implemented [#243](https://github.com/VasoliChatGPTOrg/BookProof/issues/243) |
-| Typography / Ligatures | `expand-ligatures` | Selection | `StudioWindow.CharacterFormatting` | Missing [#244](https://github.com/VasoliChatGPTOrg/BookProof/issues/244) |
+| Typography / Ligatures | `expand-ligatures` | Selection | `StudioWindow.CharacterFormatting` | Implemented [#244](https://github.com/VasoliChatGPTOrg/BookProof/issues/244) |
 | Typography / Special character | `insert-symbol` | Selection | `StudioWindow.CharacterFormatting` | Implemented [#245](https://github.com/VasoliChatGPTOrg/BookProof/issues/245) |
 
 ## Styles
