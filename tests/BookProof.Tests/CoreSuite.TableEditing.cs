@@ -138,6 +138,22 @@ internal sealed partial class CoreSuite
         } );
     }
 
+    private Task TableRemoval() =>
+        Test( "Deleting a table preserves adjacent tables and accepts references contained in the removed subtree",
+            async () =>
+        {
+            var session = await SourceSession();
+            const string kept = "<table><tr><td>Neighbor</td></tr></table>";
+            var buffer = session.Open( BookSide.Revision, "book.xhtml" );
+            var source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Tables</title></head><body>"
+                + "<p>Before</p>" + TableMarkup + kept + "<p>After</p></body></html>";
+            session.UpdateDraft( buffer, source );
+            var start = source.IndexOf( "Alpha", StringComparison.Ordinal );
+            var result = await session.DeleteTableAsync( buffer, start, start );
+            Check( result.Text.Contains( "<p>Before</p>" + kept + "<p>After</p>", StringComparison.Ordinal ) );
+            Check( !result.Text.Contains( "caption-word", StringComparison.Ordinal ) && result.Anchor == result.Active );
+        } );
+
     private const string TableTail = "<p id='outside' data-keep='q'>Unchanged</p></body></html>";
 
     private static string TableSource( string table ) => XhtmlSource( "<p>Before</p>" + table + "<p id='outside' data-keep='q'>Unchanged</p>" );

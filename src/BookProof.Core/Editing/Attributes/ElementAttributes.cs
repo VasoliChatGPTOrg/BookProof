@@ -145,9 +145,9 @@ public static class ElementAttributes
         }
     }
 
-    internal static void RequireUnreferencedId( Book book, string path, string id, CancellationToken ct )
+    internal static void RequireUnreferencedId( Book book, string path, string id, int removedStart, int removedEnd, CancellationToken ct )
     {
-        var count = References( book, path, id, "", ct ).Count();
+        var count = References( book, path, id, "", ct ).Count( reference => reference.Path != path || reference.Edit.Start < removedStart || reference.Edit.Start >= removedEnd );
         if ( count > 0 )
         {
             throw new InvalidDataException( ErrorText.Format( ErrorText.TheIDIsStillReferenced, id, count ) );

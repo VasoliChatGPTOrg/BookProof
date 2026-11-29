@@ -40,7 +40,12 @@ public sealed partial class StudioWindow
     {
         if ( Mockup || !_actionsAttached || Session is null )
             return;
-        foreach ( var id in InlineCommandIds.Concat( CharacterFormattingCommandIds ).Concat( TypographyCommandIds ).Concat( ListCommandIds ).Concat( [ "insert-link", "insert-image", "image-remove", "insert-footnote", "insert-page", "paste" ] ).Concat( TableEditingCommands.Ids ) )
+        foreach ( var id in InlineCommandIds
+            .Concat( CharacterFormattingCommandIds )
+            .Concat( TypographyCommandIds )
+            .Concat( ListCommandIds )
+            .Concat( [ "insert-link", "insert-image", "image-remove", "table-delete", "insert-footnote", "insert-page", "paste" ] )
+            .Concat( TableEditingCommands.Ids ) )
         {
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
             {
@@ -82,6 +87,23 @@ public sealed partial class StudioWindow
             return;
         var context = new ContentDialogContext( CaptureContentSelection(), Session.ChangeVersion, Session.Project.Profile );
         await edit( context, work );
+    } );
+
+    private Task RemoveContentAsync( string command, string name, string title, string message, string stale, string status,
+        Func<SourceBuffer, int, int, CancellationToken, Task<SourceStructureResult>> remove ) => RunContentDialogAsync( command,
+            async ( context, work ) =>
+    {
+        var dialog = new ConfirmationDialog( name, "studio-confirm-changes-dialog", title, message, ( title, ConfirmationChoice.Discard ) );
+        if ( await dialog.ShowDialog<ConfirmationChoice>( this ) != ConfirmationChoice.Discard )
+            return;
+        if ( !work.IsCurrent || !CurrentContentDialog( context ) )
+        {
+            GlobalStatus.Text = stale;
+            return;
+        }
+        var input = context.Selection;
+        var change = await remove( input.Source.Buffer, input.Range.Anchor, input.Range.Active, work.Token );
+        await ShowContentTransactionAsync( input, change, status );
     } );
 
     private bool CurrentContentDialog( ContentDialogContext context ) => CurrentContentSelection( context.Selection ) && context.Version == Session.ChangeVersion;

@@ -5,6 +5,23 @@ public sealed record SourceStructureResult( string Text, int Anchor, int Active 
 /// <summary>Conservative structural commands for exact, well-formed XHTML source ranges.</summary>
 public static class SourceStructure
 {
+    internal static SourceStructureResult RemoveElement( Book book, string path, int anchor, int active, string tag, string selectTarget, CancellationToken ct )
+    {
+        var source = book.GetDocumentSource( path );
+        var elements = ReadRange( source, anchor, active, ct );
+        var target = SourceXml.At( elements.Where( element => element.InBody && element.Namespace == XmlNamespaces.Xhtml && element.Local == tag ), anchor, active )
+            ?? throw new InvalidDataException( selectTarget );
+        foreach ( var member in elements.Where( element => element.Start >= target.Start && element.End <= target.End ) )
+        {
+            if ( member.Id is { Length: > 0 } id )
+            {
+                ElementAttributes.RequireUnreferencedId( book, path, id, target.Start, target.End, ct );
+            }
+        }
+        var updated = SourceText.ApplyEdits( source, [ ( target.Start, target.End - target.Start, "" ) ], ct );
+        return new( updated, target.Start, target.Start );
+    }
+
     public static readonly IReadOnlyList<string> InlineTags = HtmlGrammar.EditableInline;
     public static readonly IReadOnlyList<string> ParagraphTags = HtmlGrammar.Paragraphs;
 

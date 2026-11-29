@@ -4,7 +4,7 @@ The native shell exposes 448 recorded placements and aliases across 339 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 245 | 6 | 88 | 94 |
+| 246 | 6 | 87 | 93 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -478,7 +478,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Cells / Cell properties | `element-attributes` | Selected table or cell | `StudioWindow.Attributes` | Implemented |
 | Table / Header row | `table-header-row` | Selected table or cell | `StudioWindow.ContextualRibbon` | Implemented |
 | Table / Table properties | `insert-table` | Selected table or cell | `StudioWindow.TableEditing` | Implemented |
-| Table / Delete table | `table-delete` | Table | `SourceTables.Apply` | Missing [#337](https://github.com/VasoliChatGPTOrg/BookProof/issues/337) |
+| Table / Delete table | `table-delete` | Table | `StudioWindow.TableEditing / EditingSession.DeleteTableAsync` | Implemented [#337](https://github.com/VasoliChatGPTOrg/BookProof/issues/337) |
 
 ## Image
 

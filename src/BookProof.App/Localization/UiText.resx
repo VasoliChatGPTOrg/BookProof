@@ -6267,4 +6267,10 @@ Revision: {1}</value>
   <data name="StyleInstancesTitle" xml:space="preserve">
     <value>Instances of {0}</value>
   </data>
+  <data name="DeleteSelectedTableConfirmation" xml:space="preserve">
+    <value>Delete the selected table, including its rows and caption?</value>
+  </data>
+  <data name="SelectedTableDeleted" xml:space="preserve">
+    <value>Selected table deleted</value>
+  </data>
 </root>
