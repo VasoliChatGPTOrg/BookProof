@@ -288,6 +288,7 @@ public sealed partial class StudioWindow
         RegisterReviewActionCommands();
         RegisterReviewBatchCommands();
         _commandRouter.Register( SkipChangeCommand, SkipLiveChangeAsync, VisibleChangeUnavailable );
+        _commandRouter.Register( MarkUnresolvedCommand, MarkLiveChangeUnresolved, MarkUnresolvedUnavailable );
         _commandRouter.Register( "reviewed",
             () =>
         {
@@ -344,6 +345,26 @@ public sealed partial class StudioWindow
     private static string ReviewStateLabel( bool reviewed ) => reviewed ? UiText.Reviewed : UiText.Pending;
 
     private const string SkipChangeCommand = "skip-change";
+    private const string MarkUnresolvedCommand = "mark-unresolved";
+
+    private string? MarkUnresolvedUnavailable() => VisibleChangeUnavailable() ?? ( _liveChange is { } change
+        && ( Session.Project.Reviewed.Contains( change.Fingerprint ) || State.SkippedChanges.Contains( change.Fingerprint ) ) ? null : UiText.ChangeAlreadyUnresolved );
+
+    /// <summary>
+    /// Clears the reviewed or skipped decision of the selected difference so it counts as unresolved again. Accepted text
+    /// and every other edit stay in the books; only the decision is removed.
+    /// </summary>
+    private void MarkLiveChangeUnresolved()
+    {
+        if ( _liveChange is not { } change )
+            return;
+        Session.MarkReviewed( change, false );
+        State.SkippedChanges.Remove( change.Fingerprint );
+        FilterLiveChanges();
+        UpdateLiveCorrection();
+        UpdateFileCommands();
+        GlobalStatus.Text = UiText.Format( UiText.ChangeMarkedUnresolved, change.Number );
+    }
 
     /// <summary>
     /// Marks the selected difference as skipped, which is neither reviewed nor pending, and moves to the next visible

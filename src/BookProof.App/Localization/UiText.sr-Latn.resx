@@ -6513,4 +6513,10 @@ Revizija: {1}</value>
   <data name="ChangeSkipped" xml:space="preserve">
     <value>Promena {0} je preskočena; ostaje nepregledana, a knjige su nepromenjene.</value>
   </data>
+  <data name="ChangeAlreadyUnresolved" xml:space="preserve">
+    <value>Izabrana promena nema odluku koja bi se uklonila.</value>
+  </data>
+  <data name="ChangeMarkedUnresolved" xml:space="preserve">
+    <value>Promena {0} je ponovo nerešena; knjige zadržavaju sve izmene.</value>
+  </data>
 </root>

@@ -6513,4 +6513,10 @@ Revision: {1}</value>
   <data name="ChangeSkipped" xml:space="preserve">
     <value>Skipped change {0}; it stays unreviewed and the books are unchanged.</value>
   </data>
+  <data name="ChangeAlreadyUnresolved" xml:space="preserve">
+    <value>The selected change has no decision to clear.</value>
+  </data>
+  <data name="ChangeMarkedUnresolved" xml:space="preserve">
+    <value>Change {0} is unresolved again; the books keep every edit.</value>
+  </data>
 </root>
