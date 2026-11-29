@@ -1,0 +1,82 @@
+using System.Text.Json;
+
+namespace BookProof.Core;
+
+/// <summary>A named color palette carried beside a design: paper, text, heading, accent and link colors.</summary>
+public sealed record BookDesignPalette( string Name, ImmutableArray<string> Colors );
+
+/// <summary>A portable book design: the definition's name and styles, and an independent optional palette.</summary>
+public sealed record BookDesignDocument( string Format, int Version, string Name, ImmutableArray<NamedStyleSnapshot> Styles, BookDesignPalette? Palette );
+
+/// <summary>
+/// Writes and reads portable book design files. The file keeps the definition's CSS declarations as they are and names its format and
+/// version, so a reader refuses a file it does not understand instead of guessing.
+/// </summary>
+public static class BookDesignFile
+{
+    public const string FormatName = "bookproof-book-design";
+    public const int CurrentVersion = 1;
+    public const string FileExtension = ".bpdesign";
+    public const int PaletteColors = 5;
+
+    private static readonly JsonSerializerOptions JsonOptions = new()
+    {
+        WriteIndented = true,
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+    };
+
+    public static string Serialize( BookTheme design, BookDesignPalette? palette )
+    {
+        var valid = BookThemes.Validate( design );
+        return JsonSerializer.Serialize( new BookDesignDocument( FormatName, CurrentVersion, BookThemes.DisplayName( valid ), valid.Styles, Validated( palette ) ), JsonOptions );
+    }
+
+    /// <summary>Reads a design file into a new saved definition with a fresh identity, refusing another format, version or invalid styles.</summary>
+    public static ( BookTheme Design, BookDesignPalette? Palette ) Parse( string json )
+    {
+        BookDesignDocument? document;
+        try
+        {
+            document = JsonSerializer.Deserialize<BookDesignDocument>( json, JsonOptions );
+        }
+        catch ( JsonException error )
+        {
+            throw new InvalidDataException( ErrorText.TheBookDesignFileCannotBeRead, error );
+        }
+
+        if ( document is null || document.Format != FormatName || document.Styles.IsDefault || document.Name is null )
+        {
+            throw new InvalidDataException( ErrorText.TheBookDesignFileCannotBeRead );
+        }
+
+        if ( document.Version != CurrentVersion )
+        {
+            throw new InvalidDataException( ErrorText.Format( ErrorText.UnsupportedBookDesignVersion, document.Version ) );
+        }
+
+        var design = BookThemes.Validate( new BookTheme( BookThemes.NewId(), document.Name, document.Styles ) );
+        return ( design, Validated( document.Palette ) );
+    }
+
+    public static Task WriteAsync( BookTheme design, BookDesignPalette? palette, string destination, IEnumerable<string?> protectedPaths, CancellationToken ct = default )
+        => OutputFile.WriteTextAsync( destination, FileExtension, Serialize( design, palette ), protectedPaths,
+            ErrorText.ChooseBookDesignDestination, ErrorText.TheBookDesignFileMustUseADifferentPath, ct );
+
+    private static bool IsHexColor( string color ) => color is [ '#', .. var digits ] && digits.Length is 3 or 6 && digits.All( Uri.IsHexDigit );
+
+    private static BookDesignPalette? Validated( BookDesignPalette? palette )
+    {
+        if ( palette is null )
+            return null;
+        if ( string.IsNullOrWhiteSpace( palette.Name ) || palette.Colors.IsDefault || palette.Colors.Length != PaletteColors
+            || palette.Colors.Any( color => color is null || !IsHexColor( color ) ) )
+        {
+            throw new InvalidDataException( ErrorText.TheBookDesignPaletteIsInvalid );
+        }
+
+        return palette with
+        {
+            Name = palette.Name.Trim()
+        };
+    }
+}

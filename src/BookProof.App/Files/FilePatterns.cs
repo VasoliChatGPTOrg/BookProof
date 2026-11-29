@@ -22,6 +22,11 @@ internal static class FilePatterns
 
     internal static string StyleLibraryFileName { get; } = "BookProof-styles" + StyleLibrary.FileExtension;
 
+    internal static string BookDesignPattern { get; } = Pattern( BookDesignFile.FileExtension );
+
+    internal static string BookDesignFileName( string name ) => string.Concat( name.Where( character => char.IsLetterOrDigit( character ) || character is '-' or '_' ) ) is { Length: > 0 } stem
+        ? stem + BookDesignFile.FileExtension : "BookProof-design" + BookDesignFile.FileExtension;
+
     internal static string ReviewReportPattern { get; } = Pattern( ComparisonReviewReports.FileExtension );
 
     internal static string ReviewReportFileName { get; } = "BookProof-comparison-review" + ComparisonReviewReports.FileExtension;

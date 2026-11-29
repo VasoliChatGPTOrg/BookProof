@@ -26,5 +26,24 @@ internal sealed partial class GuiSuite
             Check( Renamed( "Classic" ) == "Press style", "A built-in name was accepted" );
             studio.CloseTestSession();
         } );
+
+        Test( "Export book design writes the selected design as a portable file without changing the book",
+            () =>
+        {
+            var studio = OpenRevision( ContentsBook() );
+            var revision = Snapshot( studio.Session.Project.After! );
+            var path = Path.Combine( temp, "exported.bpdesign" );
+            string? offered = null;
+            studio.Files.SavePath = ( name, pattern ) =>
+            {
+                offered = pattern;
+                return Task.FromResult<string?>( path );
+            };
+            Execute( studio, "export-book-design" );
+            var ( design, palette ) = BookDesignFile.Parse( File.ReadAllText( path ) );
+            Check( offered == "*.bpdesign" && design.Name == BookThemes.DisplayName( BookThemes.Presets[ 0 ] ) && palette is null && Preserved( studio.Session.Project.After!, revision ),
+                "The exported design was wrong or the book changed: " + studio.GlobalStatus.Text );
+            studio.CloseTestSession();
+        } );
     }
 }

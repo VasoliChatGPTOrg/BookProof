@@ -1421,4 +1421,19 @@ AFTER
   <data name="BookThemeNameIsBuiltIn" xml:space="preserve">
     <value>A built-in design already uses this name.</value>
   </data>
+  <data name="TheBookDesignFileCannotBeRead" xml:space="preserve">
+    <value>The book design file cannot be read.</value>
+  </data>
+  <data name="UnsupportedBookDesignVersion" xml:space="preserve">
+    <value>Book design files of version {0} are not supported.</value>
+  </data>
+  <data name="ChooseBookDesignDestination" xml:space="preserve">
+    <value>Choose a .bpdesign destination for the book design.</value>
+  </data>
+  <data name="TheBookDesignFileMustUseADifferentPath" xml:space="preserve">
+    <value>The book design file must use a different path from the original, revision, PDF, or project input.</value>
+  </data>
+  <data name="TheBookDesignPaletteIsInvalid" xml:space="preserve">
+    <value>The design's palette needs a name and five hexadecimal colors.</value>
+  </data>
 </root>

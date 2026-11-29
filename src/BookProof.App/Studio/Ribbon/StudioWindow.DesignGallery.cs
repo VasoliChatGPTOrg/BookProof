@@ -16,6 +16,7 @@ public sealed partial class StudioWindow
             () => ChangeDesignAsync( CurrentBookDesign().Id, BookThemeOperation.Delete ),
             () => RevisionUnavailable() ?? ( BookThemes.IsPreset( CurrentBookDesign() ) ? BookProof.Core.Localization.ErrorText.BuiltinBookThemesAreReadOnly : null ) );
         _commandRouter.Register( [ "new-book-design", "edit-book-design", "duplicate-book-design" ], EditDesignDefinitionAsync, _ => RevisionUnavailable() );
+        _commandRouter.Register( "export-book-design", ExportBookDesignAsync, RevisionUnavailable );
         _commandRouter.Register( "rename-book-design", RenameBookDesignAsync,
             () => RevisionUnavailable() ?? ( BookThemes.IsPreset( CurrentBookDesign() ) ? BookProof.Core.Localization.ErrorText.BuiltinBookThemesAreReadOnly : null ) );
         _commandRouter.Register( "preview-book-design",
@@ -37,6 +38,23 @@ public sealed partial class StudioWindow
         await Session.ChangeBookThemeAsync( new( operation, definition ) );
         _candidateDesign = operation == BookThemeOperation.Delete ? null : id;
         await CompleteStyleManagementAsync( context, operation == BookThemeOperation.Delete ? UiText.BookThemeDeleted : UiText.BookThemeApplied );
+    }
+
+    /// <summary>
+    /// Writes the selected design as a portable versioned file. The book has no stored palette yet, so the file carries none; the book
+    /// itself does not change.
+    /// </summary>
+    private async Task ExportBookDesignAsync()
+    {
+        var design = CurrentBookDesign();
+        if ( await SaveLivePathAsync( FilePatterns.BookDesignFileName( BookThemes.DisplayName( design ) ), FilePatterns.BookDesignPattern ) is not { } path )
+            return;
+        await WriteFileAsync( FileWrite.StyleLibrary,
+            async () =>
+        {
+            await Storage.WriteBookDesignAsync( design, null, path, ProtectedFileInputs() );
+            GlobalStatus.Text = UiText.Format( UiText.BookDesignExported, BookThemes.DisplayName( design ), Path.GetFileName( path ) );
+        } );
     }
 
     /// <summary>Renames the selected saved design in one undoable step; its identity, styles, applied state and the book's palette stay.</summary>

@@ -6780,4 +6780,7 @@ Revizija: {1}</value>
   <data name="BookDesignRenamed" xml:space="preserve">
     <value>Dizajn je preimenovan u {0}.</value>
   </data>
+  <data name="BookDesignExported" xml:space="preserve">
+    <value>Dizajn {0} je izvezen u {1}.</value>
+  </data>
 </root>

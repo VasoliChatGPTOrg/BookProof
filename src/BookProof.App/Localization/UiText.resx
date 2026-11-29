@@ -6780,4 +6780,7 @@ Revision: {1}</value>
   <data name="BookDesignRenamed" xml:space="preserve">
     <value>Design renamed to {0}.</value>
   </data>
+  <data name="BookDesignExported" xml:space="preserve">
+    <value>Design {0} exported to {1}.</value>
+  </data>
 </root>

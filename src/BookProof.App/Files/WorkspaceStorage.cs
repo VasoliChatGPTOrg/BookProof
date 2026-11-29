@@ -72,4 +72,7 @@ internal sealed class WorkspaceStorage : IWorkspaceStorage
     public Task WriteStyleLibraryAsync( IReadOnlyList<NamedStyle> styles, string path, IEnumerable<string?> protectedPaths ) => StyleLibrary.WriteAsync( styles, path, protectedPaths );
 
     public Task WriteReviewReportAsync( ComparisonReviewReport report, string path, IEnumerable<string?> protectedPaths ) => ComparisonReviewReports.WriteAsync( report, path, protectedPaths );
+
+    public Task WriteBookDesignAsync( BookTheme design, BookDesignPalette? palette, string path, IEnumerable<string?> protectedPaths )
+        => BookDesignFile.WriteAsync( design, palette, path, protectedPaths );
 }

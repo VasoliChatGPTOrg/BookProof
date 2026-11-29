@@ -149,6 +149,7 @@ internal static class StudioCommandCatalog
         new( "book-cover", UiText.RibbonBookCover, UiText.EPUB, Icon: "image" ),
         new( "edit-manifest", UiText.RibbonManifest, UiText.EPUB, Icon: "list" ),
         new( "rename-book-design", UiText.RibbonRenameBookDesign, UiText.Design, Icon: "edit" ),
+        new( "export-book-design", UiText.RibbonExportBookDesign, UiText.Design, Icon: "upload" ),
         new( "mark-unresolved", UiText.RibbonMarkUnresolved, UiText.Compare, Icon: "undo" ),
         new( "accept", UiText.AcceptSelectedRevision, UiText.Compare, Tone: CommandTone.Success, Icon: "accept" ),
         new( "accept-file", UiText.AcceptVisibleInFile, UiText.Compare, Tone: CommandTone.Success, Icon: "accept" ),

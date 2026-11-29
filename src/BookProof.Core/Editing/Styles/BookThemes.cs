@@ -65,14 +65,17 @@ public static class BookThemes
         .Select( culture => NameKey( ErrorText.Lookup( preset.NameKey, culture ) ) )
         .Append( NameKey( preset.Id ) );
 
+    /// <summary>A fresh identity for a saved design.</summary>
+    public static string NewId() => UserIdPrefix + Guid.NewGuid().ToString( "N" );
+
     public static BookTheme Duplicate( BookTheme theme, string name ) =>
         Validate( theme with
         {
-            Id = UserIdPrefix + Guid.NewGuid().ToString( "N" ),
+            Id = NewId(),
             Name = name
         } );
 
-    public static BookTheme Capture( Book book, string name ) => Validate( new( UserIdPrefix + Guid.NewGuid().ToString( "N" ), name,
+    public static BookTheme Capture( Book book, string name ) => Validate( new( NewId(), name,
         [ .. BookStyles.OwnedCatalog( book ).Select( NamedStyleSnapshot.Capture ) ] ) );
 
     public static BookTheme Validate( BookTheme theme )

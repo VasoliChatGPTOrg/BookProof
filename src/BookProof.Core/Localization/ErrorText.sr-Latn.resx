@@ -1421,4 +1421,19 @@ POSLE
   <data name="BookThemeNameIsBuiltIn" xml:space="preserve">
     <value>Ugrađeni dizajn već koristi ovaj naziv.</value>
   </data>
+  <data name="TheBookDesignFileCannotBeRead" xml:space="preserve">
+    <value>Datoteka dizajna knjige ne može da se pročita.</value>
+  </data>
+  <data name="UnsupportedBookDesignVersion" xml:space="preserve">
+    <value>Datoteke dizajna knjige verzije {0} nisu podržane.</value>
+  </data>
+  <data name="ChooseBookDesignDestination" xml:space="preserve">
+    <value>Izaberite .bpdesign odredište za dizajn knjige.</value>
+  </data>
+  <data name="TheBookDesignFileMustUseADifferentPath" xml:space="preserve">
+    <value>Datoteka dizajna knjige mora koristiti drugu putanju od originala, revizije, PDF-a ili projekta.</value>
+  </data>
+  <data name="TheBookDesignPaletteIsInvalid" xml:space="preserve">
+    <value>Paleta dizajna zahteva naziv i pet heksadecimalnih boja.</value>
+  </data>
 </root>

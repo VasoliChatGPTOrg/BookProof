@@ -37,4 +37,7 @@ internal sealed class ScriptedStorage : IWorkspaceStorage
         => WriteStyleLibrary?.Invoke( styles, path ) ?? _native.WriteStyleLibraryAsync( styles, path, protectedPaths );
 
     public Task WriteReviewReportAsync( ComparisonReviewReport report, string path, IEnumerable<string?> protectedPaths ) => _native.WriteReviewReportAsync( report, path, protectedPaths );
+
+    public Task WriteBookDesignAsync( BookTheme design, BookDesignPalette? palette, string path, IEnumerable<string?> protectedPaths )
+        => _native.WriteBookDesignAsync( design, palette, path, protectedPaths );
 }
