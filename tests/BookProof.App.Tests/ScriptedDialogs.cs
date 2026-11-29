@@ -58,6 +58,11 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     public Task<UnusedStyleRemoval?> UnusedStylesAsync( Window owner, UnusedStyles unused ) => UnusedStyles?.Invoke( unused ) ?? _native.UnusedStylesAsync( owner, unused );
 
+    public Func<Func<IReadOnlySet<string>, FootnoteNumberingPreview>, Task<ImmutableHashSet<string>?>>? FootnoteNumbering { get; set; }
+
+    public Task<ImmutableHashSet<string>?> FootnoteNumberingAsync( Window owner, Func<IReadOnlySet<string>, FootnoteNumberingPreview> preview )
+        => FootnoteNumbering?.Invoke( preview ) ?? _native.FootnoteNumberingAsync( owner, preview );
+
     public Func<NamedStyle, Task<string?>>? RenameStyle { get; set; }
 
     public Task<string?> RenameStyleAsync( Window owner, NamedStyle style ) => RenameStyle?.Invoke( style ) ?? _native.RenameStyleAsync( owner, style );

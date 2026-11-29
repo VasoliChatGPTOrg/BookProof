@@ -55,7 +55,6 @@ internal static class RibbonGaps
         new( "panel-source", UiText.RibbonSourcePanel, UiText.View, RibbonEligibility.Always, 332 ),
         new( "panel-dictionaries", UiText.RibbonDictionariesPanel, UiText.View, RibbonEligibility.Always, 333 ),
         new( "table-merge-cells", UiText.RibbonMergeCells, UiText.Table, RibbonEligibility.Table, 335 ),
-        new( "table-split-cell", UiText.RibbonSplitCell, UiText.Table, RibbonEligibility.Table, 336 ),
-        new( "footnote-renumber", UiText.RibbonRenumberFootnotes, UiText.Footnote, RibbonEligibility.Footnote, 340 )
+        new( "table-split-cell", UiText.RibbonSplitCell, UiText.Table, RibbonEligibility.Table, 336 )
     ];
 }

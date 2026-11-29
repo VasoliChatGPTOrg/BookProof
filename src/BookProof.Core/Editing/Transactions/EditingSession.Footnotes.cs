@@ -36,4 +36,23 @@ public sealed partial class EditingSession
             ct );
         return result ?? throw new InvalidOperationException( ErrorText.FootnoteContextChanged );
     }
+
+    /// <summary>Renumbers the numbered note references and their backlinks in reading order as one Undo step; returns the changed documents.</summary>
+    public async Task<int> RenumberFootnotesAsync( IReadOnlySet<string> excluded, CancellationToken ct = default )
+    {
+        var changed = 0;
+        await RevisionTransactionAsync( async ( book, token ) =>
+        {
+            var documents = FootnoteNumbering.Renumber( FootnoteCatalog.Capture( book ), excluded, token );
+            foreach ( var document in documents )
+            {
+                await book.ReplaceDocumentSourceAsync( document.Path, document.Source, token ).ConfigureAwait( false );
+            }
+
+            changed = documents.Count;
+        },
+            ErrorText.FootnoteContextChanged,
+            ct );
+        return changed;
+    }
 }

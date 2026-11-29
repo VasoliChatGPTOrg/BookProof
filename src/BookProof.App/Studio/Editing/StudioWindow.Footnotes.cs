@@ -45,8 +45,38 @@ public sealed partial class StudioWindow
             : UiText.Format( UiText.RemoveFootnoteReferenceOnly, removal.Label, removal.RemainingReferences );
     } );
 
+    /// <summary>
+    /// Previews renumbered labels from the committed revision, then renumbers with the user's exclusions in one Undo step; a revision
+    /// that changed while the preview was open is refused.
+    /// </summary>
+    private async Task RenumberFootnotesAsync()
+    {
+        var session = Session;
+        var version = session.ChangeVersion;
+        var catalog = FootnoteCatalog.Capture( session );
+        if ( FootnoteNumbering.Preview( catalog, ImmutableHashSet<string>.Empty ).Labels.IsEmpty )
+        {
+            GlobalStatus.Text = Core.Localization.ErrorText.NoNumberedFootnotes;
+            return;
+        }
+
+        var excluded = await Dialogs.FootnoteNumberingAsync( this, keys => FootnoteNumbering.Preview( catalog, keys ) );
+        if ( excluded is null )
+            return;
+        if ( !ReferenceEquals( session, Session ) || session.ChangeVersion != version )
+        {
+            GlobalStatus.Text = UiText.FootnoteEditContextChanged;
+            return;
+        }
+
+        var changed = await session.RenumberFootnotesAsync( excluded );
+        await RefreshLiveAsync();
+        GlobalStatus.Text = UiText.Format( UiText.FootnotesRenumbered, changed );
+    }
+
     private void RegisterFootnoteCommands()
     {
+        _commandRouter.Register( "footnote-renumber", RenumberFootnotesAsync, RevisionUnavailable );
         _commandRouter.Register( "insert-footnote", EditFootnoteAsync, () => ContentEditingUnavailable() );
         _commandRouter.Register( "footnote-remove", RemoveFootnoteAsync, () => ContextUnavailable( StudioRibbonTab.Footnote ) ?? ContentEditingUnavailable() );
     }

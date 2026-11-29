@@ -6663,4 +6663,19 @@ Revizija: {1}</value>
   <data name="SourceScopeEditsInFile" xml:space="preserve">
     <value>{0} ({1} izmena)</value>
   </data>
+  <data name="RenumberFootnotesAction" xml:space="preserve">
+    <value>Prenumeriši</value>
+  </data>
+  <data name="FootnoteNumberingRow" xml:space="preserve">
+    <value>{0}: {1} → {2} (povratnih veza: {3})</value>
+  </data>
+  <data name="FootnoteNumberingSummary" xml:space="preserve">
+    <value>Numerisanih referenci po redosledu čitanja: {0}; menja se oznaka: {1}.</value>
+  </data>
+  <data name="FootnoteNumberingHelp" xml:space="preserve">
+    <value>Brojevi prate redosled čitanja kroz spine; napomena sa više referenci zadržava jedan broj, koji pokazuju i njene povratne veze. Isključite red da biste zadržali njegovu oznaku. Simboli bez cifara se nikad ne menjaju.</value>
+  </data>
+  <data name="FootnotesRenumbered" xml:space="preserve">
+    <value>Fusnote su prenumerisane u dokumentima: {0}.</value>
+  </data>
 </root>

@@ -32,6 +32,9 @@ internal sealed class FootnoteSources : IDisposable
 
     internal string Source( string path ) => _catalog.Sources[ path ];
 
+    /// <summary>The note references of one document in source order.</summary>
+    internal IEnumerable<NoteLocation> ReferencesIn( string path ) => _elements[ path ].Where( IsReference ).Select( element => new NoteLocation( path, element ) );
+
     internal IEnumerable<NoteLocation> References => _elements.SelectMany( document => document.Value.Where( IsReference ).Select( element => new NoteLocation( document.Key, element ) ) );
 
     internal int NoteCount => _elements.Values.Sum( elements => elements.Count( IsNote ) );

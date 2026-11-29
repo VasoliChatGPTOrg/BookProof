@@ -6663,4 +6663,19 @@ Revision: {1}</value>
   <data name="SourceScopeEditsInFile" xml:space="preserve">
     <value>{0} ({1} edits)</value>
   </data>
+  <data name="RenumberFootnotesAction" xml:space="preserve">
+    <value>Renumber</value>
+  </data>
+  <data name="FootnoteNumberingRow" xml:space="preserve">
+    <value>{0}: {1} → {2} ({3} backlinks)</value>
+  </data>
+  <data name="FootnoteNumberingSummary" xml:space="preserve">
+    <value>{0} numbered references in reading order; {1} labels change.</value>
+  </data>
+  <data name="FootnoteNumberingHelp" xml:space="preserve">
+    <value>Numbers follow the reading order of the spine; a note referenced several times keeps one number and its backlinks show it. Clear a row to keep its label. Symbols without digits are never changed.</value>
+  </data>
+  <data name="FootnotesRenumbered" xml:space="preserve">
+    <value>Footnotes renumbered in {0} documents.</value>
+  </data>
 </root>

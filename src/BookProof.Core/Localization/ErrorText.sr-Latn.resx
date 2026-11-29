@@ -1358,4 +1358,7 @@ POSLE
   <data name="SourceTagAttributesFormatted" xml:space="preserve">
     <value>Formatiranje atributa oznake</value>
   </data>
+  <data name="NoNumberedFootnotes" xml:space="preserve">
+    <value>Revizija nema numerisane reference napomena za prenumerisanje.</value>
+  </data>
 </root>

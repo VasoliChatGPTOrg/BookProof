@@ -1358,4 +1358,7 @@ AFTER
   <data name="SourceTagAttributesFormatted" xml:space="preserve">
     <value>Format tag attributes</value>
   </data>
+  <data name="NoNumberedFootnotes" xml:space="preserve">
+    <value>The revision has no numbered note references to renumber.</value>
+  </data>
 </root>
