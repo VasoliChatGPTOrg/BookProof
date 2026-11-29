@@ -11,6 +11,15 @@ public sealed partial class StudioWindow
             _commandRouter.Register( id, () => AcceptReviewBatchAsync( scope ), () => ReviewBatchUnavailable( scope ) );
         }
         _correction.After.TextChanged += ( _, _ ) => UpdateReviewBatchAvailability();
+        _navigation.Changes.Results.SelectionChanged += ( _, _ ) => UpdateReviewBatchAvailability();
+    }
+
+    /// <summary>The selected changes that the current filters still show, in queue order; hidden selections never join a batch.</summary>
+    private ImmutableArray<TextChange> SelectedVisibleChanges()
+    {
+        var results = _navigation.Changes.Results;
+        var selected = ( results.SelectedItems?.OfType<TextChange>() ?? [] ).Select( change => change.Fingerprint ).ToHashSet( StringComparer.Ordinal );
+        return [ .. results.Items.OfType<TextChange>().Where( change => selected.Contains( change.Fingerprint ) ) ];
     }
 
     private string? ReviewBatchUnavailable( ReviewBatchScope scope )
@@ -21,6 +30,8 @@ public sealed partial class StudioWindow
             return UiText.ReviewBatchChanged;
         if ( scope == ReviewBatchScope.SelectedFile && ( _liveChange is null || _liveComparison.FileOf( _liveChange ) is null ) )
             return UiText.ReviewBatchSelectFile;
+        if ( scope == ReviewBatchScope.SelectedChanges && SelectedVisibleChanges().IsEmpty )
+            return UiText.ReviewBatchSelectChanges;
         return _liveChange is not null && _correction.After.Text != _liveChange.AfterText ? UiText.ReviewBatchPendingCorrection : null;
     }
 
@@ -36,7 +47,8 @@ public sealed partial class StudioWindow
         var session = Session;
         var file = _liveChange is { } change ? comparison.FileOf( change ) : null;
         var visible = _navigation.Changes.Results.Items.OfType<TextChange>().ToImmutableArray();
-        var preview = session.PreviewAcceptBatch( comparison, visible, scope, file );
+        var selection = SelectedVisibleChanges();
+        var preview = session.PreviewAcceptBatch( comparison, scope == ReviewBatchScope.SelectedChanges ? selection : visible, scope, file );
         var filter = _navigation.Changes.Filter.SelectedItem;
         var query = _navigation.Changes.Query.Text ?? "";
         var filters = scope == ReviewBatchScope.WholeBook
@@ -44,7 +56,8 @@ public sealed partial class StudioWindow
             : UiText.Format( UiText.ReviewBatchFilters, filter, string.IsNullOrEmpty( query ) ? UiText.ReviewBatchNoSearch : query, ContentScopeLabel( comparison.Options.Scope ) );
         bool Current() => work.IsCurrent && !_closed && ReferenceEquals( session, Session ) && session.ChangeVersion == preview.Version &&
             ReferenceEquals( comparison, _liveComparison ) && Equals( filter, _navigation.Changes.Filter.SelectedItem ) && query == ( _navigation.Changes.Query.Text ?? "" ) &&
-            ( scope != ReviewBatchScope.SelectedFile || _liveChange is { } selected && comparison.FileOf( selected ) == file ) && ReviewBatchUnavailable( scope ) is null;
+            ( scope != ReviewBatchScope.SelectedFile || _liveChange is { } selected && comparison.FileOf( selected ) == file ) &&
+            ( scope != ReviewBatchScope.SelectedChanges || SelectedVisibleChanges().SequenceEqual( selection ) ) && ReviewBatchUnavailable( scope ) is null;
         if ( !await Dialogs.ReviewBatchAsync( this, new( preview, filters, session.CaptureChanges().Drafts.Length ) ) )
             return;
         if ( !Current() )
@@ -88,7 +101,7 @@ public sealed partial class StudioWindow
 
     private static readonly ( string Id, ReviewBatchScope Scope )[] ReviewBatchCommands = [
         ( "accept-file", ReviewBatchScope.SelectedFile ), ( "accept-visible", ReviewBatchScope.VisibleQueue ),
-        ( "batch-whole-book", ReviewBatchScope.WholeBook )
+        ( "batch-whole-book", ReviewBatchScope.WholeBook ), ( "batch-selected", ReviewBatchScope.SelectedChanges )
     ];
 
     private void UpdateReviewBatchAvailability()

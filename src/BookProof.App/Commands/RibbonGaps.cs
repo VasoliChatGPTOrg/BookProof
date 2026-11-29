@@ -62,7 +62,6 @@ internal static class RibbonGaps
         new( "issue-navigation", UiText.RibbonNavigateProofingIssues, UiText.Review, RibbonEligibility.Revision, 313 ),
         new( "replace-proof-issue", UiText.RibbonReplaceProofingSuggestion, UiText.Review, RibbonEligibility.Revision, 314 ),
         new( "replace-all-proof", UiText.RibbonReplaceAllMatchingFindings, UiText.Review, RibbonEligibility.Revision, 315 ),
-        new( "batch-selected", UiText.RibbonReviewSelectedChanges, UiText.Compare, RibbonEligibility.Comparison, 323 ),
         new( "review-report", UiText.RibbonComparisonReviewReport, UiText.Compare, RibbonEligibility.Comparison, 325 ),
         new( "panel-issues", UiText.RibbonProofingIssuesPanel, UiText.View, RibbonEligibility.Always, 330 ),
         new( "panel-bookmarks", UiText.RibbonBookmarksPanel, UiText.View, RibbonEligibility.Always, 331 ),

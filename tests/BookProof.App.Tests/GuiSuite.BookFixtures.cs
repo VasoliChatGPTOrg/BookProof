@@ -4,6 +4,14 @@ using System.Text.Json.Nodes;
 
 internal sealed partial class GuiSuite
 {
+    /// <summary>A studio with only the navigation book loaded as the revision.</summary>
+    private StudioWindow OpenNavigationRevision()
+    {
+        var studio = OpenStudio();
+        Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+        return studio;
+    }
+
     private static TabItem SelectRibbonPage( StudioWindow studio, StudioRibbonTab kind )
     {
         var tab = studio.Ribbon.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, kind ) );

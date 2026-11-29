@@ -2,14 +2,17 @@ internal sealed partial class CoreSuite
 {
     private static readonly CompareOptions CharacterGranularity = new( Granularity: DiffGranularity.Character );
 
+    /// <summary>Original and revision one-chapter books with the given bodies.</summary>
+    private static async Task<( Book Before, Book After )> ChapterPair( string before, string after )
+        => ( await ChapterBook( ( "chapter.xhtml", before ) ), await ChapterBook( ( "chapter.xhtml", after ) ) );
+
     private async Task DiffGranularityChecks()
     {
         await Test( "Character granularity reports grapheme runs inside repeated words and keeps changes that read the same at both granularities stable",
             async () =>
         {
             const string decomposed = "naïve";
-            var before = await ChapterBook( ( "chapter.xhtml", $"<p>cat cat and {decomposed} and colour end</p>" ) );
-            var after = await ChapterBook( ( "chapter.xhtml", "<p>cat cut and naive and color end added</p>" ) );
+            var ( before, after ) = await ChapterPair( $"<p>cat cat and {decomposed} and colour end</p>", "<p>cat cut and naive and color end added</p>" );
             var words = ComparisonEngine.Compare( before, after, new() );
             var characters = ComparisonEngine.Compare( before, after, CharacterGranularity );
             Check( words.Changes.Select( change => change.BeforeText ).SequenceEqual( [ "cat", decomposed, "colour", "" ] ),
@@ -26,8 +29,7 @@ internal sealed partial class CoreSuite
         await Test( "Restore Original at character granularity edits inside the word without adding word boundaries",
             async () =>
         {
-            var before = await ChapterBook( ( "chapter.xhtml", "<p>cat colour end</p>" ) );
-            var after = await ChapterBook( ( "chapter.xhtml", "<p>cut color end</p>" ) );
+            var ( before, after ) = await ChapterPair( "<p>cat colour end</p>", "<p>cut color end</p>" );
             var session = ReviewSession( before, after, CharacterGranularity );
             foreach ( var _ in Enumerable.Range( 0, 2 ) )
             {

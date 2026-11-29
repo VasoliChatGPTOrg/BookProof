@@ -6561,4 +6561,10 @@ Revizija: {1}</value>
   <data name="DiffGranularityCharacters" xml:space="preserve">
     <value>znakovima</value>
   </data>
+  <data name="ReviewBatchSelectedChanges" xml:space="preserve">
+    <value>Opseg: samo promene izabrane na listi promena koje trenutni filteri prikazuju.</value>
+  </data>
+  <data name="ReviewBatchSelectChanges" xml:space="preserve">
+    <value>Izaberite jednu ili više promena na listi promena; Ctrl ili Shift dodaje izboru.</value>
+  </data>
 </root>

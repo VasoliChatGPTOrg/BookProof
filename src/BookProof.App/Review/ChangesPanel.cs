@@ -49,6 +49,8 @@ internal sealed class ChangesPanel : ToolPanel
         Results = Named( "StudioChanges", new ListBox
         {
             SelectedIndex = 0,
+            // Ctrl and Shift extend the selection for a selected-changes batch; a plain click or navigation selects one change.
+            SelectionMode = SelectionMode.Multiple,
             Classes = { "studio-changes" }
         } );
         if ( excerpts is not null )

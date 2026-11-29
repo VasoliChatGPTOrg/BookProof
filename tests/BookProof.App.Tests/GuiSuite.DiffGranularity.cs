@@ -37,8 +37,7 @@ internal sealed partial class GuiSuite
         Test( "Text granularity is unavailable without a comparison and leaves the default option",
             () =>
         {
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
+            var studio = OpenNavigationRevision();
             Check( studio.SearchCommandsFor( "diff-granularity" ).Single( match => match.Id == "diff-granularity" ).DisabledReason is not null, "Granularity was offered without an original" );
             Execute( studio, "diff-granularity" );
             Check( studio.Session.Project.Options.Granularity == DiffGranularity.Word, "An unavailable granularity command changed the option" );

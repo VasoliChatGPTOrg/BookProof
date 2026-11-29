@@ -4,8 +4,7 @@ internal sealed partial class CoreSuite
 {
     private static async Task<( EditingSession Session, Comparison Comparison )> ReviewFixture()
     {
-        var before = await ChapterBook( ( "chapter.xhtml", "<p>Alpha baseline omega</p>" ) );
-        var after = await ChapterBook( ( "chapter.xhtml", "<p>Alpha revised omega</p>" ) );
+        var ( before, after ) = await ChapterPair( "<p>Alpha baseline omega</p>", "<p>Alpha revised omega</p>" );
         var session = ReviewSession( before, after, new() );
         return ( session, ComparisonEngine.Compare( before, after, session.Project.Options ) );
     }

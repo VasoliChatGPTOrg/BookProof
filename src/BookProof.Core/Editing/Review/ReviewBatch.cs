@@ -2,7 +2,7 @@ namespace BookProof.Core;
 
 public enum ReviewBatchScope
 {
-    SelectedFile, VisibleQueue, WholeBook
+    SelectedFile, VisibleQueue, WholeBook, SelectedChanges
 }
 
 public sealed record ReviewBatchTarget( TextChange Change, ComparedFile? File, bool AlreadyReviewed );

@@ -6561,4 +6561,10 @@ Revision: {1}</value>
   <data name="DiffGranularityCharacters" xml:space="preserve">
     <value>characters</value>
   </data>
+  <data name="ReviewBatchSelectedChanges" xml:space="preserve">
+    <value>Scope: only the changes selected in the Changes list that the current filters show.</value>
+  </data>
+  <data name="ReviewBatchSelectChanges" xml:space="preserve">
+    <value>Select one or more changes in the Changes list; Ctrl or Shift adds to the selection.</value>
+  </data>
 </root>

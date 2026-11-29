@@ -33,6 +33,7 @@ internal sealed class ReviewBatchDialog : StudioDialog
                 {
                     ReviewBatchScope.SelectedFile => UiText.Format( UiText.ReviewBatchSelectedFile, FileCaption( preview.File ) ),
                     ReviewBatchScope.WholeBook => UiText.ReviewBatchWholeBook,
+                    ReviewBatchScope.SelectedChanges => UiText.ReviewBatchSelectedChanges,
                     _ => UiText.ReviewBatchVisibleQueue
                 } ) ),
                 Register( "ReviewBatchCounts",

@@ -1990,6 +1990,11 @@
     "code": ") ; studio . UpdateLayout ( ) ; pdf = studio . EditorHost . GetVisualDescendants ( ) . OfType < Control > ( ) . Single ( c => Equals ( c . Tag , L ) ) ; viewport = pdf . GetVisualDescendants ( ) . OfType < ScrollViewer > ( ) . Single ( s => s . Content is Image ) ; Check ( studio . State . PdfView . Zoom == L &&"
   },
   {
+    "path": "tests/BookProof.App.Tests/GuiSuite.ValidationAndFind.cs",
+    "tokens": 77,
+    "code": ") ) ; if ( Environment . GetEnvironmentVariable ( L ) is { Length : > L } captures ) { Directory . CreateDirectory ( captures ) ; studio . CaptureRenderedFrame ( ) ?. Save ( Path . Combine ( captures , L ) , Avalonia . Media . Imaging . PngBitmapEncoderOptions . Default ) ; } studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio ="
+  },
+  {
     "path": "tests/BookProof.App.Tests/GuiSuite.ValidationProfile.cs",
     "tokens": 44,
     "code": ") ; studio . ActivateBookSource ( BookSide . Revision , L ) ; Execute ( studio , L ) ; var editor = studio . Views [ BookSide . Revision ] . Editors [ L ] ; var buffer = studio . Session ."
@@ -2053,11 +2058,6 @@
     "path": "tests/BookProof.Tests/CoreSuite.CharacterFormatting.cs",
     "tokens": 93,
     "code": "result . Text ) ; await session . ApplyDraftsAsync ( ) ; var reloaded = await Book . LoadBytesAsync ( L , await session . Project . After ! . ExportBytesAsync ( ) ) ; Check ( reloaded . GetDocumentSource ( buffer . Path ) == result . Text ) ; Check ( baseline . Where ( entry => entry . Key != buffer . Path ) . All ( entry => reloaded . Resources [ entry . Key ] . SequenceEqual ( entry . Value ) ) ) ; } ) ;"
-  },
-  {
-    "path": "tests/BookProof.Tests/CoreSuite.Classification.cs",
-    "tokens": 41,
-    "code": ", L ) ; } ) ; await Test ( L , async ( ) => { var before = await ChapterBook ( ( L , L ) ) ; var after = await ChapterBook ( ( L , L )"
   },
   {
     "path": "tests/BookProof.Tests/CoreSuite.Contents.cs",

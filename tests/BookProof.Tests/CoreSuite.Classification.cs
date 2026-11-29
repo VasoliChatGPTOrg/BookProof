@@ -111,8 +111,7 @@ internal sealed partial class CoreSuite
         await Test( "CSS and embedded stylesheet observations name source changes without claiming a computed visual error",
             async () =>
         {
-            var before = await ChapterBook( ( "chapter.xhtml", "<style>p { color:red }</style><p>Same text</p>" ) );
-            var after = await ChapterBook( ( "chapter.xhtml", "<style>p { color:blue }</style><p>Same text</p>" ) );
+            var ( before, after ) = await ChapterPair( "<style>p { color:red }</style><p>Same text</p>", "<style>p { color:blue }</style><p>Same text</p>" );
             before.Resources[ "style.css" ] = [ .. Encoding.UTF8.GetBytes( "p { margin:0 }" ) ];
             after.Resources[ "style.css" ] = [ .. Encoding.UTF8.GetBytes( "p { margin: 0 }" ) ];
             var comparison = ComparisonEngine.Compare( before, after, new() );
@@ -159,8 +158,7 @@ internal sealed partial class CoreSuite
         await Test( "Asynchronous type analysis retains captured book inputs while later DOM edits continue",
             async () =>
         {
-            var before = await ChapterBook( ( "chapter.xhtml", "<p>Old wording</p>" ) );
-            var after = await ChapterBook( ( "chapter.xhtml", "<p>New wording</p>" ) );
+            var ( before, after ) = await ChapterPair( "<p>Old wording</p>", "<p>New wording</p>" );
             var comparison = ComparisonEngine.Compare( before, after, new() );
             var captured = after.GetDocumentSource( "chapter.xhtml" );
             var pending = ComparisonClassifier.DescribeAsync( comparison );
