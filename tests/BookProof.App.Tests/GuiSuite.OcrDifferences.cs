@@ -30,7 +30,7 @@ internal sealed partial class GuiSuite
             Check( ReferenceEquals( list.SelectedItem, selected ) && list.ItemCount == changes, "Hiding the marks changed the comparison or the selected change" );
             Execute( studio, "show-ocr-diffs" );
             Check( studio.State.ShowOcrDifferences && DifferenceRuns( studio ) == marked, "Turning OCR difference marks on did not restore them" );
-            Check( Preserved( studio.Session.Project.Before!, original ) && Preserved( studio.Session.Project.After!, revision ) && !studio.Session.HasDrafts,
+            Check( BooksPreserved( studio, original, revision ),
                 "OCR difference marks changed a book" );
 
             Execute( studio, "mode-edit" );

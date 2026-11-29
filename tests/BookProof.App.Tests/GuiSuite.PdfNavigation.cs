@@ -223,9 +223,7 @@ internal sealed partial class GuiSuite
             Check( anchors.ItemCount == 1 && studio.Session.Project.PageMapping.Anchors.Single().MarkerKey == "original.html#page3" );
             Check( details.Text!.Contains( "fallback offset" ) && details.Text.Contains( "Physical PDF page 1" ) && studio.Session.Project.PdfPage == 3 );
             Check( buffer.Draft == draft && buffer.Modified && code.CaretOffset == 80 && original.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && pdf.SequenceEqual( studio.Session.Project.PdfContent ) );
-            var path = Path.Combine( temp, "anchor-manager.bookproof" );
-            Pump( studio.SaveProjectToAsync( path ) );
-            Pump( studio.LoadProjectLiveAsync( path ) );
+            ReopenProject( studio, "anchor-manager.bookproof" );
             markers = Find<ComboBox>( studio, "StudioPdfMarkers" );
             markers.SelectedIndex = 3;
             Dispatcher.UIThread.RunJobs();

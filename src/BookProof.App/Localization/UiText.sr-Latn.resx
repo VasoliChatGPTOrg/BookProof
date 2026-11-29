@@ -6507,4 +6507,10 @@ Revizija: {1}</value>
   <data name="TocHeadingsSkipped" xml:space="preserve">
     <value>{0} Preskočeni naslovi bez ID-a: {1}</value>
   </data>
+  <data name="ChangeSkippedState" xml:space="preserve">
+    <value>Preskočeno</value>
+  </data>
+  <data name="ChangeSkipped" xml:space="preserve">
+    <value>Promena {0} je preskočena; ostaje nepregledana, a knjige su nepromenjene.</value>
+  </data>
 </root>

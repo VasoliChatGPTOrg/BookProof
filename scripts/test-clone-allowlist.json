@@ -1666,11 +1666,6 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Synchronization.cs",
-    "tokens": 111,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( ) ; Pump ( studio . LoadBookAsync ( BookSide . Original , NavigationBook ( ) ) ) ; var revised = Task . Run ( async ( ) => { var book = NavigationBook ( ) ; await book . ReplaceDocumentSourceAsync ( L , book . GetDocumentSource ( L ) . Replace ( L , L ) ) ; return book ; } ) . GetAwaiter ( ) . GetResult ( ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , revised ) ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Synchronization.cs",
     "tokens": 43,
     "code": ") ; var list = Find < ListBox > ( studio , L ) ; list . SelectedIndex = - L ; list . SelectedIndex = L ; Dispatcher . UIThread . RunJobs ( ) ; Pump ( studio . SelectedChangeTask ) ;"
   },
@@ -1686,11 +1681,6 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Synchronization.cs",
-    "tokens": 117,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( ) ; Pump ( studio . LoadBookAsync ( BookSide . Original , NavigationBook ( ) ) ) ; var revised = Task . Run ( async ( ) => { var book = NavigationBook ( ) ; await book . ReplaceDocumentSourceAsync ( L , book . GetDocumentSource ( L ) . Replace ( L , L ) ) ; return book ; } ) . GetAwaiter ( ) . GetResult ( ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , revised ) ) ; studio . ActivateBookSource ( BookSide ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Synchronization.cs",
     "tokens": 70,
     "code": ") ; Execute ( studio , L ) ; studio . Views [ BookSide . Revision ] . Editors [ L ] . TextArea . Focus ( ) ; var list = Find < ListBox > ( studio , L ) ; list . SelectedIndex = - L ; list . SelectedIndex = L ; Dispatcher . UIThread . RunJobs ( ) ; Pump ( studio . SelectedChangeTask ) ;"
   },
@@ -1698,11 +1688,6 @@
     "path": "tests/BookProof.App.Tests/GuiSuite.Synchronization.cs",
     "tokens": 54,
     "code": "var list = Find < ListBox > ( studio , L ) ; Check ( list . ItemCount == L ) ; list . SelectedIndex = - L ; list . SelectedIndex = L ; Dispatcher . UIThread . RunJobs ( ) ; Pump ( studio . SelectedChangeTask ) ; Check ( studio ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Synchronization.cs",
-    "tokens": 139,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( ) ; Pump ( studio . LoadBookAsync ( BookSide . Original , NavigationBook ( ) ) ) ; var revised = Task . Run ( async ( ) => { var book = NavigationBook ( ) ; await book . ReplaceDocumentSourceAsync ( L , book . GetDocumentSource ( L ) . Replace ( L , L ) ) ; await book . ReplaceDocumentSourceAsync ( L , book . GetDocumentSource ( L ) . Replace ( L , L ) ) ; return book ; } ) . GetAwaiter ( ) . GetResult ( ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , revised ) ) ; studio . ActivateBookSource ( BookSide ."
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Synchronization.cs",

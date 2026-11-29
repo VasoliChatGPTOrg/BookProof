@@ -183,7 +183,7 @@ internal sealed partial class GuiSuite
                 .Select( number => new TextChange( number, number % projection.Text.Length, 0, number % projection.Text.Length, 1, "", "x", "dense-" + number ) )
                 .ToArray();
             var panel = new ChangesPanel( new NameScope(), _ => new TextBlock(), null );
-            panel.Refresh( new( projection, projection, hunks ), ImmutableHashSet<string>.Empty, false, null, true );
+            panel.Refresh( new( projection, projection, hunks ), ImmutableHashSet<string>.Empty, ImmutableHashSet<string>.Empty, false, null, true );
             panel.ShowCurrency( changes, false, false );
             studio.Content = panel;
             studio.UpdateLayout();

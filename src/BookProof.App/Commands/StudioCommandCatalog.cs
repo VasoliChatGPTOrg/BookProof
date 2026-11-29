@@ -132,6 +132,7 @@ internal static class StudioCommandCatalog
         new( "previous", UiText.PreviousChange, UiText.Compare, new( Key.Up, ShortcutKeys.Alt ), Tone: CommandTone.Accent, Icon: "previous" ),
         new( "next", UiText.NextChange, UiText.Compare, new( Key.Down, ShortcutKeys.Alt ), Tone: CommandTone.Accent, Icon: "next" ),
         new( "reviewed", UiText.ToggleReviewedStatus, UiText.Compare, Tone: CommandTone.Accent, Icon: "reviewed" ),
+        new( "skip-change", UiText.RibbonSkipChange, UiText.Compare, Icon: "next" ),
         new( "accept", UiText.AcceptSelectedRevision, UiText.Compare, Tone: CommandTone.Success, Icon: "accept" ),
         new( "accept-file", UiText.AcceptVisibleInFile, UiText.Compare, Tone: CommandTone.Success, Icon: "accept" ),
         new( "accept-visible", UiText.AcceptVisibleQueue, UiText.Compare, Tone: CommandTone.Success, Icon: "accept" ),

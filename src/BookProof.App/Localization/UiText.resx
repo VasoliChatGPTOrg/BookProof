@@ -6507,4 +6507,10 @@ Revision: {1}</value>
   <data name="TocHeadingsSkipped" xml:space="preserve">
     <value>{0} Skipped headings without an ID: {1}</value>
   </data>
+  <data name="ChangeSkippedState" xml:space="preserve">
+    <value>Skipped</value>
+  </data>
+  <data name="ChangeSkipped" xml:space="preserve">
+    <value>Skipped change {0}; it stays unreviewed and the books are unchanged.</value>
+  </data>
 </root>

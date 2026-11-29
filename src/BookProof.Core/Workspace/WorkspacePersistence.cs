@@ -64,6 +64,7 @@ public sealed partial class WorkspaceState
         ShowBlockBoundaries = saved?.ShowBlockBoundaries ?? false,
         ShowDirectFormatting = saved?.ShowDirectFormatting ?? false,
         ShowOcrDifferences = saved?.ShowOcrDifferences ?? true,
+        SkippedChanges = [ .. ( saved?.SkippedChanges ?? [] ).Where( fingerprint => !string.IsNullOrEmpty( fingerprint ) ).Distinct( StringComparer.Ordinal ) ],
         ShowFormattingMarks = saved?.ShowFormattingMarks ?? false,
         ShowWhitespace = saved?.ShowWhitespace ?? false,
         DarkPaper = saved?.DarkPaper ?? false,

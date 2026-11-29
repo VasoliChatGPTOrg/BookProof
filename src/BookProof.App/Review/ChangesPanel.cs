@@ -18,6 +18,7 @@ internal sealed class ChangesPanel : ToolPanel
     private readonly ChangeOverviewPanel _overview;
     private Comparison? _comparison;
     private IReadOnlySet<string> _reviewedChanges = ImmutableHashSet<string>.Empty;
+    private IReadOnlySet<string> _skippedChanges = ImmutableHashSet<string>.Empty;
 
     internal TextBox Query { get; }
     internal ComboBox Filter { get; }
@@ -147,7 +148,8 @@ internal sealed class ChangesPanel : ToolPanel
 
         var text = change.Category == ChangeKind.Added ? change.AfterText : change.Category == ChangeKind.Removed ? change.BeforeText : change.BeforeText + " → " + change.AfterText;
         var reviewed = _reviewedChanges.Contains( change.Fingerprint );
-        var state = reviewed ? UiText.ChangeReviewedState : UiText.ChangePendingState;
+        var skipped = !reviewed && _skippedChanges.Contains( change.Fingerprint );
+        var state = reviewed ? UiText.ChangeReviewedState : skipped ? UiText.ChangeSkippedState : UiText.ChangePendingState;
         var border = new Border
         {
             Classes = { "studio-change-card" },
@@ -172,6 +174,7 @@ internal sealed class ChangesPanel : ToolPanel
                 } )
         };
         border.Classes.Set( "reviewed", reviewed );
+        border.Classes.Set( "skipped", skipped );
         var accessibleTitle = UiText.Format( UiText.TwoPartDetail, title, ChangeTypeText.Caption( AssessmentOf( change ).Aspect ) );
         AutomationProperties.SetName( border, UiText.Format( UiText.FourPartDetail, groupLabel, accessibleTitle, state, text ) );
         ToolTip.SetTip( border, groupLabel );
@@ -208,11 +211,12 @@ internal sealed class ChangesPanel : ToolPanel
         return row;
     }
 
-    internal TextChange? Refresh( Comparison? comparison, IReadOnlySet<string> reviewed,
+    internal TextChange? Refresh( Comparison? comparison, IReadOnlySet<string> reviewed, IReadOnlySet<string> skipped,
         bool groupByFile, TextChange? previous, bool selectFirst )
     {
         _comparison = comparison;
         _reviewedChanges = reviewed;
+        _skippedChanges = skipped;
         var filter = ( Filter.SelectedItem as ViewChoice<ChangeFilter> )?.Value ?? ChangeFilter.All;
         var query = Query.Text ?? "";
         var all = _comparison?.Changes ?? [];

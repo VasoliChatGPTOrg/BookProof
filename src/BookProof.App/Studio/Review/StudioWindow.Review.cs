@@ -74,7 +74,7 @@ public sealed partial class StudioWindow
         _rendering = true;
         try
         {
-            _liveChange = _navigation.Changes.Refresh( _liveComparison, Session.Project.Reviewed, State.GroupChangesByFile, _liveChange, selectFirst );
+            _liveChange = _navigation.Changes.Refresh( _liveComparison, Session.Project.Reviewed, State.SkippedChanges.ToHashSet( StringComparer.Ordinal ), State.GroupChangesByFile, _liveChange, selectFirst );
         }
         finally
         {
@@ -287,12 +287,14 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "next", () => MoveLiveChangeAsync( 1 ), ChangeQueueUnavailable );
         RegisterReviewActionCommands();
         RegisterReviewBatchCommands();
+        _commandRouter.Register( SkipChangeCommand, SkipLiveChangeAsync, VisibleChangeUnavailable );
         _commandRouter.Register( "reviewed",
             () =>
         {
             if ( _liveChange is null )
                 return;
             Session.MarkReviewed( _liveChange, !Session.Project.Reviewed.Contains( _liveChange.Fingerprint ) );
+            State.SkippedChanges.Remove( _liveChange.Fingerprint );
             FilterLiveChanges();
             UpdateLiveCorrection();
             UpdateFileCommands();
@@ -340,4 +342,31 @@ public sealed partial class StudioWindow
     private string? VisibleChangeUnavailable() => _liveChange is null ? UiText.SelectAVisibleChangeFirst : null;
 
     private static string ReviewStateLabel( bool reviewed ) => reviewed ? UiText.Reviewed : UiText.Pending;
+
+    private const string SkipChangeCommand = "skip-change";
+
+    /// <summary>
+    /// Marks the selected difference as skipped, which is neither reviewed nor pending, and moves to the next visible
+    /// difference. Skipping never changes either book, and the state is saved with the project's workspace.
+    /// </summary>
+    private async Task SkipLiveChangeAsync()
+    {
+        if ( _liveChange is not { } change )
+            return;
+        if ( Session.Project.Reviewed.Contains( change.Fingerprint ) )
+        {
+            Session.MarkReviewed( change, false );
+        }
+
+        if ( !State.SkippedChanges.Contains( change.Fingerprint ) )
+        {
+            State.SkippedChanges.Add( change.Fingerprint );
+        }
+
+        FilterLiveChanges();
+        UpdateLiveCorrection();
+        UpdateFileCommands();
+        await MoveLiveChangeAsync( 1 );
+        GlobalStatus.Text = UiText.Format( UiText.ChangeSkipped, change.Number );
+    }
 }

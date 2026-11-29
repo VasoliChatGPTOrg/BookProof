@@ -290,15 +290,7 @@ internal sealed partial class GuiSuite
         Test( "Selected change navigates cross-file Design anchors in both flows and both book scopes",
             () =>
         {
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
-            var revised = Task.Run( async () =>
-                    {
-                        var book = NavigationBook();
-                        await book.ReplaceDocumentSourceAsync( "second.xhtml", book.GetDocumentSource( "second.xhtml" ).Replace( "Paragraph 20:", "Paragraph twenty:" ) );
-                        return book;
-                    } ).GetAwaiter().GetResult();
-            Pump( studio.LoadBookAsync( BookSide.Revision, revised ) );
+            var studio = OpenNavigationComparison( ( "second.xhtml", "Paragraph 20:", "Paragraph twenty:" ) );
             Execute( studio, "sync-books" );
             foreach ( var flow in new[] { "pages", "continuous" } )
             {
@@ -361,15 +353,7 @@ internal sealed partial class GuiSuite
         Test( "Selected change retains Code presentation typing focus and active tab across a file boundary",
             () =>
         {
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
-            var revised = Task.Run( async () =>
-                    {
-                        var book = NavigationBook();
-                        await book.ReplaceDocumentSourceAsync( "second.xhtml", book.GetDocumentSource( "second.xhtml" ).Replace( "Paragraph 20:", "Paragraph twenty:" ) );
-                        return book;
-                    } ).GetAwaiter().GetResult();
-            Pump( studio.LoadBookAsync( BookSide.Revision, revised ) );
+            var studio = OpenNavigationComparison( ( "second.xhtml", "Paragraph 20:", "Paragraph twenty:" ) );
             studio.ActivateBookSource( BookSide.Original, "book.xhtml" );
             Execute( studio, "view-code" );
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
@@ -454,16 +438,7 @@ internal sealed partial class GuiSuite
         Test( "Previous Next change shortcuts cross files and scopes respect filters and never edit Code",
             () =>
         {
-            var studio = OpenStudio();
-            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
-            var revised = Task.Run( async () =>
-                    {
-                        var book = NavigationBook();
-                        await book.ReplaceDocumentSourceAsync( "book.xhtml", book.GetDocumentSource( "book.xhtml" ).Replace( "OCR error", "OCR mistake" ) );
-                        await book.ReplaceDocumentSourceAsync( "second.xhtml", book.GetDocumentSource( "second.xhtml" ).Replace( "Paragraph 20:", "Paragraph twenty:" ) );
-                        return book;
-                    } ).GetAwaiter().GetResult();
-            Pump( studio.LoadBookAsync( BookSide.Revision, revised ) );
+            var studio = OpenTwoChangeComparison();
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
             Execute( studio, "view-code" );
             var list = Find<ListBox>( studio, "StudioChanges" );
