@@ -5,7 +5,7 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private static readonly ImmutableArray<string> InlineCommandIds = [ "bold", "italic", "underline", "strikethrough" ];
+    private static readonly ImmutableArray<string> InlineCommandIds = [ "bold", "italic", "underline", "strikethrough", "script-super" ];
 
     private Control InlineFormattingControls() => ContentCommandControls( InlineCommandIds.Concat( CharacterFormattingCommandIds ) );
 
@@ -29,8 +29,13 @@ public sealed partial class StudioWindow
             "bold" => InlineFormat.Bold,
             "italic" => InlineFormat.Italic,
             "underline" => InlineFormat.Underline,
+            "script-super" => InlineFormat.Superscript,
             _ => InlineFormat.Strikethrough
         };
+        if ( format == InlineFormat.Superscript && !Session.Project.Profile.AllowedElements.Contains( HtmlTags.Superscript ) )
+        {
+            throw new InvalidDataException( BookProof.Core.Localization.ErrorText.ProfileDisallowsInlineFormatting );
+        }
         await TransformContentAsync( ( source, anchor, active, ct ) => SourceInlineFormatting.Toggle( source, anchor, active, format, ct ), UiText.InlineFormattingUpdatedDraft );
     }
 

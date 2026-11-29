@@ -149,16 +149,26 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
     internal static bool HasUnrenderedText( IElement block ) => block.QuerySelectorAll( "*" )
         .Any( element => SkipsInlineContent( element ) && element.TextContent.Length > 0 );
 
-    internal static ( FontWeight? Weight, FontStyle? Slant, TextDecorationCollection? Decorations ) InlineTypography( IText text, IElement block )
+    internal static ( FontWeight? Weight, FontStyle? Slant, TextDecorationCollection? Decorations, BaselineAlignment Baseline ) InlineTypography( IText text, IElement block )
     {
         var bold = false;
         var italic = false;
         var marks = InlineFormat.None;
+        var baseline = BaselineAlignment.Baseline;
         for ( var ancestor = text.ParentElement; ancestor is not null; ancestor = ancestor.ParentElement )
         {
             bold |= HtmlGrammar.BoldElements.Contains( ancestor.LocalName );
             italic |= HtmlGrammar.ItalicElements.Contains( ancestor.LocalName );
             marks |= InlineFormats.ForTag( ancestor.LocalName );
+            if ( baseline == BaselineAlignment.Baseline )
+            {
+                baseline = ancestor.LocalName switch
+                {
+                    HtmlTags.Superscript => BaselineAlignment.Superscript,
+                    HtmlTags.Subscript => BaselineAlignment.Subscript,
+                    _ => BaselineAlignment.Baseline
+                };
+            }
             if ( ReferenceEquals( ancestor, block ) )
                 break;
         }
@@ -166,7 +176,7 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
         var decorations = StylePresentation.MergeDecorations(
             marks.HasFlag( InlineFormat.Underline ) ? TextDecorations.Underline : null,
             marks.HasFlag( InlineFormat.Strikethrough ) ? TextDecorations.Strikethrough : null );
-        return ( bold ? FontWeight.Bold : null, italic ? FontStyle.Italic : null, decorations );
+        return ( bold ? FontWeight.Bold : null, italic ? FontStyle.Italic : null, decorations, baseline );
     }
 
     /// <summary>The family, size, color and highlight an inline element gives its text where they differ from its paragraph's.</summary>
@@ -218,7 +228,7 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
 
     private void AddText( InlineCollection target,
         IText node,
-        ( FontWeight? Weight, FontStyle? Slant, TextDecorationCollection? Decorations ) typography,
+        ( FontWeight? Weight, FontStyle? Slant, TextDecorationCollection? Decorations, BaselineAlignment Baseline ) typography,
         InlineFont font,
         IReadOnlyDictionary<IText, int>? positions,
         TextDecorationCollection? inheritedDecorations )
@@ -228,7 +238,10 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
             return;
         void Add( string content, bool changed = false )
         {
-            var run = new Run( content );
+            var run = new Run( content )
+            {
+                BaselineAlignment = typography.Baseline
+            };
             run.TextDecorations = StylePresentation.MergeDecorations( inheritedDecorations, typography.Decorations );
             if ( typography.Weight is { } weight )
             {

@@ -28,6 +28,7 @@ internal static class StudioCommandCatalog
         new( "copy-formatting", UiText.CopyInlineFormatting, UiText.Edit, Icon: "copy" ),
         new( "apply-formatting", UiText.ApplyCopiedInlineFormatting, UiText.Edit, Icon: "typography" ),
         new( "typography", UiText.TypographyCorrections, UiText.Edit, Icon: "quote" ),
+        new( "script-super", UiText.RibbonSuperscript, UiText.Font, Icon: "superscript" ),
         new( "insert-symbol", UiText.RibbonSpecialCharacter, UiText.TypographyGroup, Icon: "symbol" ),
         new( "insert-dash", UiText.RibbonDash, UiText.TypographyGroup, Icon: "dash" ),
         new( "insert-nbsp", UiText.InsertNonbreakingSpace, UiText.Edit, Icon: "typography" ),

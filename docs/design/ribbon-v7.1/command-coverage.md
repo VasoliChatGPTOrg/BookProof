@@ -4,7 +4,7 @@ The native shell exposes 448 recorded placements and aliases across 339 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 252 | 6 | 81 | 87 |
+| 253 | 6 | 80 | 86 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -81,7 +81,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Font / Italic | `italic` | Editable revision selection or block, as required by the command | `StudioWindow.InlineFormatting` | Implemented |
 | Font / Underline | `underline` | Editable revision selection or block, as required by the command | `StudioWindow.InlineFormatting` | Implemented |
 | Font / Strikethrough | `strikethrough` | Editable revision selection or block, as required by the command | `StudioWindow.InlineFormatting` | Implemented |
-| Font / Superscript | `script-super` | Selection | `StudioWindow.CharacterFormatting` | Missing [#240](https://github.com/VasoliChatGPTOrg/BookProof/issues/240) |
+| Font / Superscript | `script-super` | Selection | `StudioWindow.CharacterFormatting` | Implemented [#240](https://github.com/VasoliChatGPTOrg/BookProof/issues/240) |
 | Font / Subscript | `script-sub` | Selection | `StudioWindow.CharacterFormatting` | Missing [#241](https://github.com/VasoliChatGPTOrg/BookProof/issues/241) |
 | Font / Text color / Default | `color-default` | Editable revision selection or block, as required by the command | `StudioWindow.FormatCommands` | Implemented |
 | Font / Text color / Black | `text-color:#000000` | Editable revision selection or block, as required by the command | `StudioWindow.CommandMenus` | Implemented |

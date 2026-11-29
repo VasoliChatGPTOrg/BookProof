@@ -8,7 +8,20 @@ public static class SourceInlineFormatting
     private sealed record InlineRange( int Start, int End, SourceTextRun[] Runs, SourceTextRun[] Selected );
 
     public static SourceStructureResult Toggle( string source, int anchor, int active, InlineFormat format, CancellationToken ct = default )
-        => Change( source, anchor, active, format, false, ct );
+    {
+        var conflicting = format switch
+        {
+            InlineFormat.Superscript => InlineFormat.Subscript,
+            InlineFormat.Subscript => InlineFormat.Superscript,
+            _ => InlineFormat.None
+        };
+        if ( conflicting != InlineFormat.None )
+        {
+            var cleared = Change( source, anchor, active, conflicting, true, ct );
+            return Change( cleared.Text, cleared.Anchor, cleared.Active, format, false, ct );
+        }
+        return Change( source, anchor, active, format, false, ct );
+    }
 
     /// <summary>Copies the direct semantic marks at the first selected text character, or at a text caret.</summary>
     public static InlineFormat Capture( string source, int anchor, int active, CancellationToken ct = default )

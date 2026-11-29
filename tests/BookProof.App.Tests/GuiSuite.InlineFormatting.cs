@@ -10,7 +10,7 @@ internal sealed partial class GuiSuite
             foreach ( var ( command, format ) in new[]
             {
                 ( "bold", InlineFormat.Bold ), ( "italic", InlineFormat.Italic ),
-                ( "underline", InlineFormat.Underline ), ( "strikethrough", InlineFormat.Strikethrough )
+                ( "underline", InlineFormat.Underline ), ( "strikethrough", InlineFormat.Strikethrough ), ( "script-super", InlineFormat.Superscript )
             } )
             {
                 Test( $"{mode} toggles mixed {command} selections through the ribbon and shared draft history",
@@ -132,6 +132,7 @@ internal sealed partial class GuiSuite
         InlineFormat.Bold => run.FontWeight == FontWeight.Bold,
         InlineFormat.Italic => run.FontStyle == FontStyle.Italic,
         InlineFormat.Underline => run.TextDecorations?.Any( decoration => decoration.Location == TextDecorationLocation.Underline ) == true,
+        InlineFormat.Superscript => run.BaselineAlignment == BaselineAlignment.Superscript,
         _ => run.TextDecorations?.Any( decoration => decoration.Location == TextDecorationLocation.Strikethrough ) == true
     };
 
@@ -140,6 +141,7 @@ internal sealed partial class GuiSuite
         InlineFormat.Bold => span.Weight == FontWeight.Bold,
         InlineFormat.Italic => span.Slant == FontStyle.Italic,
         InlineFormat.Underline => span.Decorations?.Any( decoration => decoration.Location == TextDecorationLocation.Underline ) == true,
+        InlineFormat.Superscript => span.Baseline == BaselineAlignment.Superscript,
         _ => span.Decorations?.Any( decoration => decoration.Location == TextDecorationLocation.Strikethrough ) == true
     };
 }
