@@ -42,6 +42,39 @@ public sealed partial class StudioWindow
         await RefreshLiveAsync();
     }
 
+    /// <summary>
+    /// Detaches one book after confirmation. Pending drafts of that book refuse; its views, reading positions and the
+    /// comparison decisions go with it, and the workspace switches to the layout the remaining sources support. The file
+    /// the book was loaded from is not touched.
+    /// </summary>
+    internal async Task RemoveBookAsync( BookSide side )
+    {
+        if ( Session.BookFor( side ) is not { } book )
+            return;
+        var session = Session;
+        var consequence = side == BookSide.Original ? UiText.RemoveOriginalConsequence : UiText.RemoveRevisionConsequence;
+        if ( await Choices.RemoveSourceAsync( this, book.Title ?? SideCaption( side ), consequence ) != ConfirmationChoice.Discard
+            || !ReferenceEquals( session, Session ) || !ReferenceEquals( Session.BookFor( side ), book ) )
+            return;
+        if ( FileWriteInProgress )
+        {
+            throw new BookOperationRefusedException( UiText.WaitForTheFileWriteBeforeReplacingABook );
+        }
+
+        CaptureWorkspaceReading();
+        Session.RemoveBook( side );
+        _bookRevealReads.Remove( side );
+        _pdfFocused = false;
+        if ( Session.Project.Before is null )
+        {
+            State.ThreeWay = false;
+        }
+
+        SetWorkMode( State.Mode );
+        await RefreshLiveAsync();
+        GlobalStatus.Text = UiText.Format( UiText.BookSourceRemoved, SideCaption( side ) );
+    }
+
     private readonly LatestOperation _reviewRefresh = new();
 
     internal Task RefreshLiveAsync( bool captureLocations = true )

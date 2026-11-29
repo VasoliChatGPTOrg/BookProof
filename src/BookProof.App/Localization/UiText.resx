@@ -6537,4 +6537,16 @@ Revision: {1}</value>
   <data name="PdfSourceRemoved" xml:space="preserve">
     <value>Removed the scanned PDF from the project; save to keep the change.</value>
   </data>
+  <data name="RemoveOriginalConsequence" xml:space="preserve">
+    <value>The original leaves the project with its page calibration, and the comparison and its reviewed decisions no longer apply. The revision and the original file on disk stay unchanged.</value>
+  </data>
+  <data name="RemoveRevisionConsequence" xml:space="preserve">
+    <value>The revision leaves the project with its edit history, and the comparison and its reviewed decisions no longer apply. The original and the EPUB file on disk stay unchanged; export or save first to keep edits.</value>
+  </data>
+  <data name="BookSourceRemoved" xml:space="preserve">
+    <value>Removed the {0} from the project; save to keep the change.</value>
+  </data>
+  <data name="ApplyOrDiscardTheBookDraftsBeforeRemovingIt" xml:space="preserve">
+    <value>Apply or discard this book's drafts before removing it.</value>
+  </data>
 </root>

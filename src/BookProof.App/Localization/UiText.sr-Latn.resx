@@ -6537,4 +6537,16 @@ Revizija: {1}</value>
   <data name="PdfSourceRemoved" xml:space="preserve">
     <value>Skenirani PDF je uklonjen iz projekta; sačuvajte da biste zadržali promenu.</value>
   </data>
+  <data name="RemoveOriginalConsequence" xml:space="preserve">
+    <value>Original napušta projekat zajedno sa kalibracijom strana, a poređenje i njegove odluke o pregledu više ne važe. Revizija i originalna datoteka na disku ostaju nepromenjene.</value>
+  </data>
+  <data name="RemoveRevisionConsequence" xml:space="preserve">
+    <value>Revizija napušta projekat zajedno sa istorijom izmena, a poređenje i njegove odluke o pregledu više ne važe. Original i EPUB datoteka na disku ostaju nepromenjeni; izvezite ili sačuvajte pre toga da biste zadržali izmene.</value>
+  </data>
+  <data name="BookSourceRemoved" xml:space="preserve">
+    <value>{0} je uklonjen iz projekta; sačuvajte da biste zadržali promenu.</value>
+  </data>
+  <data name="ApplyOrDiscardTheBookDraftsBeforeRemovingIt" xml:space="preserve">
+    <value>Primenite ili odbacite nacrte ove knjige pre uklanjanja.</value>
+  </data>
 </root>

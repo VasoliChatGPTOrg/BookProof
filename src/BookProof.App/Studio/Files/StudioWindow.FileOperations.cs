@@ -656,6 +656,7 @@ public sealed partial class StudioWindow
             }
         },
             () => BlockingFileIssue() is null ? UiText.NoBlockingSourceOrValidationErrorIsAvailable : null );
+        _commandRouter.Register( "remove-original-source", () => RemoveBookAsync( BookSide.Original ), () => BookRemovalUnavailable( BookSide.Original ) );
         _commandRouter.Register( [ "open-original", "open-revision" ],
             id =>
         {
@@ -672,4 +673,8 @@ public sealed partial class StudioWindow
             path => LoadProjectLiveAsync( path, confirmReplacement: true ) ) );
         _commandRouter.Register( [ "report", "report-html", "report-text" ], ExportValidationReportAsync, _ => ReportUnavailable() );
     }
+
+    private string? BookRemovalUnavailable( BookSide side ) => Session.BookFor( side ) is null ? UiText.NoBookSelected
+        : FileWriteInProgress ? UiText.WaitForTheCurrentFileWriteToFinish
+        : Session.Buffers.Any( buffer => buffer.Side == side && buffer.Modified ) ? UiText.ApplyOrDiscardTheBookDraftsBeforeRemovingIt : null;
 }

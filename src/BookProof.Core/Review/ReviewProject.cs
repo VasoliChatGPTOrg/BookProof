@@ -146,7 +146,7 @@ public sealed partial class ReviewProject
 
     internal void ResetPageMapping() => _pageMapping = new();
 
-    internal void ReplaceBook( BookSide side, Book book )
+    internal void ReplaceBook( BookSide side, Book? book )
     {
         if ( side == BookSide.Original )
         {

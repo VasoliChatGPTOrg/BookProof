@@ -1298,4 +1298,7 @@ AFTER
   <data name="TableOfContentsHeadingSkipped" xml:space="preserve">
     <value>{0}: “{1}” has no ID to link to</value>
   </data>
+  <data name="NoBookToRemove" xml:space="preserve">
+    <value>There is no book on that side to remove.</value>
+  </data>
 </root>

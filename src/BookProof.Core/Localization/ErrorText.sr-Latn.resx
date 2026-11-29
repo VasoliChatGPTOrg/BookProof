@@ -1298,4 +1298,7 @@ POSLE
   <data name="TableOfContentsHeadingSkipped" xml:space="preserve">
     <value>{0}: „{1}” nema ID na koji bi se povezalo</value>
   </data>
+  <data name="NoBookToRemove" xml:space="preserve">
+    <value>Na toj strani nema knjige za uklanjanje.</value>
+  </data>
 </root>

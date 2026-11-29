@@ -44,18 +44,49 @@ public sealed partial class EditingSession
 
     public bool CanEditSource( BookSide side, string path ) => side == BookSide.Revision && BookFor( side )?.CanEditSource( path ) == true;
 
-    public void SetBook( BookSide side, Book book )
+    /// <summary>
+    /// Detaches one book from the project. Its open documents, reading positions and buffers go with it, the comparison
+    /// decisions no longer apply, and an Original's page calibration is reset; the file it was loaded from is not touched.
+    /// </summary>
+    public void RemoveBook( BookSide side )
     {
-        if ( HasDrafts && !CanAttachWithoutReplacement( side ) )
+        if ( BookFor( side ) is null )
+        {
+            throw new BookOperationRefusedException( ErrorText.NoBookToRemove );
+        }
+
+        if ( _buffers.Any( buffer => buffer.Side == side && buffer.Modified ) )
         {
             throw new BookOperationRefusedException( ErrorText.ApplyOrDiscardDraftsBeforeReplacingABook );
         }
 
-        if ( side == BookSide.Revision && !book.IsEpub )
-        {
-            throw new InvalidDataException( ErrorText.TheRevisionMustBeAnEPUB );
-        }
+        ReplaceSide( side, null );
 
+        var remaining = side == BookSide.Original ? BookSide.Revision : BookSide.Original;
+        Workspace.Mode = side == BookSide.Original || Project.Before is null ? WorkMode.Edit : WorkMode.Compare;
+        Workspace.ActiveSide = remaining;
+        Workspace.ActivePath = BookFor( remaining )?.Documents.FirstOrDefault()?.Path;
+        Touch();
+    }
+
+    /// <summary>Installs or removes one side's book after forgetting its views; an Original resets the page calibration, a revision its history.</summary>
+    private void ReplaceSide( BookSide side, Book? book )
+    {
+        ForgetSide( side );
+        Project.ReplaceBook( side, book );
+        if ( side == BookSide.Original )
+        {
+            Project.ResetPageMapping();
+        }
+        else
+        {
+            _history.Clear();
+        }
+    }
+
+    /// <summary>Drops a side's saved document views, reading positions and buffers, and the decisions that compared it.</summary>
+    private void ForgetSide( BookSide side )
+    {
         if ( BookFor( side ) is not null )
         {
             foreach ( var key in Workspace.Documents.Keys.Where( k => k.StartsWith( side + ":", StringComparison.Ordinal ) ).ToArray() )
@@ -68,16 +99,7 @@ public sealed partial class EditingSession
             Workspace.CodeReadingResources.Remove( side );
             Workspace.DesignReadingResources.Remove( side );
         }
-        if ( side == BookSide.Original )
-        {
-            Project.ReplaceBook( BookSide.Original, book );
-            Project.ResetPageMapping();
-        }
-        else
-        {
-            Project.ReplaceBook( BookSide.Revision, book );
-            _history.Clear();
-        }
+
         Workspace.OpenDocuments.Remove( side );
         foreach ( var buffer in _buffers.Where( buffer => buffer.Side == side ) )
         {
@@ -86,14 +108,23 @@ public sealed partial class EditingSession
 
         _buffers.RemoveAll( b => b.Side == side );
         Project.ReplaceReviewed( [] );
-        if ( side == BookSide.Original )
+    }
+
+    public void SetBook( BookSide side, Book book )
+    {
+        if ( HasDrafts && !CanAttachWithoutReplacement( side ) )
         {
-            Workspace.Mode = WorkMode.Compare;
+            throw new BookOperationRefusedException( ErrorText.ApplyOrDiscardDraftsBeforeReplacingABook );
         }
-        else if ( Project.Before is null )
+
+        if ( side == BookSide.Revision && !book.IsEpub )
         {
-            Workspace.Mode = WorkMode.Edit;
+            throw new InvalidDataException( ErrorText.TheRevisionMustBeAnEPUB );
         }
+
+        ReplaceSide( side, book );
+
+        Workspace.Mode = side == BookSide.Original ? WorkMode.Compare : Project.Before is null ? WorkMode.Edit : Workspace.Mode;
         Workspace.ActiveSide = side;
         Workspace.ActivePath = book.Documents.FirstOrDefault()?.Path;
         Touch();
