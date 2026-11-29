@@ -9,13 +9,14 @@ internal enum ConfirmationChoice
 internal sealed class ConfirmationDialog : StudioDialog
 {
     internal ConfirmationDialog( string name, string style, string title, string message,
-        ( string Label, ConfirmationChoice Result ) primary, ( string Label, ConfirmationChoice Result ) secondary, bool fixedHeight = false )
+        ( string Label, ConfirmationChoice Result ) primary, ( string Label, ConfirmationChoice Result )? secondary = null, bool fixedHeight = false )
     {
         Name = name;
         Title = title;
         SizeToContent = fixedHeight ? SizeToContent.Manual : SizeToContent.Height;
         Classes.Add( style );
-        var choices = Row( ChoiceButton( primary ), ChoiceButton( secondary ), ChoiceButton( ( UiText.Cancel, ConfirmationChoice.Cancel ) ) );
+        var cancel = ChoiceButton( ( UiText.Cancel, ConfirmationChoice.Cancel ) );
+        var choices = secondary is { } alternative ? Row( ChoiceButton( primary ), ChoiceButton( alternative ), cancel ) : Row( ChoiceButton( primary ), cancel );
         var content = new Grid
         {
             RowDefinitions = new( "*,Auto" ),

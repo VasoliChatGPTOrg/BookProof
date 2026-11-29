@@ -145,6 +145,15 @@ public static class ElementAttributes
         }
     }
 
+    internal static void RequireUnreferencedId( Book book, string path, string id, CancellationToken ct )
+    {
+        var count = References( book, path, id, "", ct ).Count();
+        if ( count > 0 )
+        {
+            throw new InvalidDataException( ErrorText.Format( ErrorText.TheIDIsStillReferenced, id, count ) );
+        }
+    }
+
     /// <summary>Every link to <paramref name="id"/> in <paramref name="path"/>, and every ID reference to it in that document, rewritten to <paramref name="replacement"/>.</summary>
     private static IEnumerable<( string Path, SourceEdit Edit )> References( Book book, string path, string id, string replacement, CancellationToken ct )
     {

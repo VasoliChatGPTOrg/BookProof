@@ -6216,4 +6216,10 @@ Revizija: {1}</value>
   <data name="StyleUsageDescription" xml:space="preserve">
     <value>Stil {0} koristi pasusa: {1}</value>
   </data>
+  <data name="RemoveSelectedImageConfirmation" xml:space="preserve">
+    <value>Ukloniti izabranu sliku iz ovog dokumenta? Datoteka slike će ostati u knjizi.</value>
+  </data>
+  <data name="SelectedImageRemoved" xml:space="preserve">
+    <value>Izabrana slika je uklonjena</value>
+  </data>
 </root>

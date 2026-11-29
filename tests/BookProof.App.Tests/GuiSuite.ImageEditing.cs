@@ -10,6 +10,7 @@ internal sealed partial class GuiSuite
 
     private void ImageEditing()
     {
+        Test( "Image removal honors Cancel and can be undone after confirmation", CheckRemoveImageConfirmation );
         foreach ( var mode in new[] { "view-code", "view-design" } )
         {
             Test( $"{mode} imports an image with manifest registration and edits accessible attributes through shared draft history",
@@ -146,6 +147,29 @@ internal sealed partial class GuiSuite
             Check( choice is { Asset: { Name: "import.png" }, Image: { Width: 12, Height: null, AlternativeText: "Read diagram", Description: "Detailed diagram" } } );
             studio.CloseTestSession();
         } );
+    }
+
+    private void CheckRemoveImageConfirmation()
+    {
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Images</title></head><body>"
+            + "<p id='lead'>Before<img alt='Keep context' src='diagram.png'/>after</p></body></html>";
+        var studio = OpenRevisionSource( source );
+        var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Keep context", 2 );
+        var original = code.Text;
+        foreach ( var label in new[] { UiText.Cancel, UiText.RibbonRemoveImage } )
+        {
+            var command = studio.ExecuteAsync( "image-remove" );
+            WaitForUi( () => studio.OwnedWindows.Any( window => window.Name == "StudioRemoveImageDialog" ) || command.IsCompleted );
+            var dialog = studio.OwnedWindows.Single( window => window.Name == "StudioRemoveImageDialog" );
+            var choice = dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, label ) );
+            choice.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            Pump( command );
+            var updated = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
+            Check( label == UiText.Cancel ? updated == original : updated.Contains( "Beforeafter", StringComparison.Ordinal ) );
+        }
+        Execute( studio, "undo" );
+        Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == original );
+        studio.CloseTestSession();
     }
 
     private void CheckImageWorkflow( string mode )

@@ -1,3 +1,5 @@
+using BookProof.Core.Localization;
+
 internal sealed partial class CoreSuite
 {
     private const string ImagePng = "iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAIAAAA2iEnWAAAAEElEQVR4nGMwDi0HIgYUCgA9PgX7e7qCYAAAAABJRU5ErkJggg==";
@@ -131,6 +133,41 @@ internal sealed partial class CoreSuite
             }
             Check( rejected && session.HistoryCount == 0 && book.Resources.Count == baseline.Count );
             Check( ReferenceEquals( book, session.Project.After ) && baseline.All( entry => book.Resources[ entry.Key ] == entry.Value ) );
+        } );
+
+        await Test( "Image removal refuses linked IDs and preserves shared resources and captions",
+            async () =>
+        {
+            var session = await SourceSession();
+            var asset = ImageAsset.Create( "diagram.png", Convert.FromBase64String( ImagePng ) );
+            var buffer = session.Open( BookSide.Revision, "book.xhtml" );
+            var selection = buffer.Draft.IndexOf( "Alpha", StringComparison.Ordinal );
+            await session.ImportImageAsync( buffer, selection, selection, new( "", "Diagram" ), asset );
+            const string assetPath = "images/diagram.png";
+            var reference = SourceNavigation.Relative( buffer.Path, assetPath );
+            var xhtml = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Image</title></head><body>"
+                + $"<figure><img id='target' src='{reference}' alt='Selected'/><figcaption>Caption</figcaption></figure>"
+                + $"<p><img src='{reference}' alt='Shared'/></p>";
+            var linked = xhtml + "<p><a href='#target'>See diagram</a></p></body></html>";
+            session.UpdateDraft( buffer, linked );
+            var target = linked.IndexOf( "Selected", StringComparison.Ordinal );
+            var history = session.HistoryCount;
+            var refused = false;
+            try
+            {
+                await session.RemoveImageAsync( buffer, target, target );
+            }
+            catch ( InvalidDataException error )
+            {
+                refused = error.Message == ErrorText.Format( ErrorText.TheIDIsStillReferenced, "target", 1 );
+            }
+            Check( refused && buffer.Draft == linked && session.HistoryCount == history );
+            session.UpdateDraft( buffer, xhtml + "</body></html>" );
+            var result = await session.RemoveImageAsync( buffer, target, target );
+            var document = XDocument.Parse( result.Text );
+            Check( document.Descendants().Single( element => element.Name.LocalName == "img" ).Attribute( "alt" )?.Value == "Shared" );
+            Check( document.Descendants().Single( element => element.Name.LocalName == "figcaption" ).Value == "Caption" );
+            Check( session.Project.After!.Resources[ assetPath ].SequenceEqual( asset.Bytes ) );
         } );
 
         await Test( "Image payloads own their input and normalize filenames while refusing unsupported formats and cancellation",

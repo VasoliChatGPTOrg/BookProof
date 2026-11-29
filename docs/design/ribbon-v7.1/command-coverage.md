@@ -489,7 +489,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Image / Caption | `insert-caption` | Editable | `StudioWindow.TableEditing` | Missing [#263](https://github.com/VasoliChatGPTOrg/BookProof/issues/263) |
 | Layout / Size | `insert-image` | Selected image | `StudioWindow.ImageEditing` | Implemented |
 | Layout / Alignment | `image-align` | Image | `StudioWindow.EditImageAsync` | Missing [#338](https://github.com/VasoliChatGPTOrg/BookProof/issues/338) |
-| Layout / Remove image | `image-remove` | Image | `StudioWindow.EditImageAsync` | Missing [#339](https://github.com/VasoliChatGPTOrg/BookProof/issues/339) |
+| Layout / Remove image | `image-remove` | Editable image in Revision | `StudioWindow.ImageEditing` | Implemented [#339](https://github.com/VasoliChatGPTOrg/BookProof/issues/339) |
 
 ## Footnote
 

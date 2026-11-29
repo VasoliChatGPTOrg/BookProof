@@ -6216,4 +6216,10 @@ Revision: {1}</value>
   <data name="StyleUsageDescription" xml:space="preserve">
     <value>{0} is used by {1} paragraphs</value>
   </data>
+  <data name="RemoveSelectedImageConfirmation" xml:space="preserve">
+    <value>Remove the selected image from this document? The image file will remain in the book.</value>
+  </data>
+  <data name="SelectedImageRemoved" xml:space="preserve">
+    <value>Selected image removed</value>
+  </data>
 </root>
