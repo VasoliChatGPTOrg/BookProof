@@ -6390,8 +6390,8 @@ Revision: {1}</value>
   <data name="StyleReplaced" xml:space="preserve">
     <value>Replaced {0} references of {1} with {2}; Undo restores them.</value>
   </data>
-  <data name="ChooseLigatureOccurrences" xml:space="preserve">
-    <value>Choose occurrences to expand</value>
+  <data name="ChooseTextOccurrences" xml:space="preserve">
+    <value>Choose replacements to apply</value>
   </data>
   <data name="ReviewBatchWholeBook" xml:space="preserve">
     <value>Whole-book review</value>
@@ -6584,5 +6584,83 @@ Revision: {1}</value>
   </data>
   <data name="RemoveFootnoteReferenceOnly" xml:space="preserve">
     <value>Remove reference {0} and its backlink? The note body stays for its {1} other references.</value>
+  </data>
+  <data name="NormalizeWhitespaceKeepNonbreaking" xml:space="preserve">
+    <value>Keep nonbreaking spaces</value>
+  </data>
+  <data name="NormalizeWhitespaceIncludeNonbreaking" xml:space="preserve">
+    <value>Include nonbreaking spaces</value>
+  </data>
+  <data name="LanguageInventoryCount" xml:space="preserve">
+    <value>{0} · {1} text ranges</value>
+  </data>
+  <data name="LanguageInventoryPackage" xml:space="preserve">
+    <value>EPUB package metadata · {0}</value>
+  </data>
+  <data name="LanguageInventoryContent" xml:space="preserve">
+    <value>Content languages</value>
+  </data>
+  <data name="LanguageInventoryMixed" xml:space="preserve">
+    <value>Content uses multiple languages.</value>
+  </data>
+  <data name="LanguageInventoryExcluded" xml:space="preserve">
+    <value>Invalid drafts excluded ({0})</value>
+  </data>
+  <data name="LanguageInventoryRange" xml:space="preserve">
+    <value>{0} · Source offset {1} · Length {2} · {3}</value>
+  </data>
+  <data name="LanguageInventoryDeclared" xml:space="preserve">
+    <value>Declared on element</value>
+  </data>
+  <data name="LanguageInventoryChanged" xml:space="preserve">
+    <value>The book changed. Reopen the language inventory to navigate.</value>
+  </data>
+  <data name="RepeatedTextGoToFirst" xml:space="preserve">
+    <value>Go to first occurrence</value>
+  </data>
+  <data name="RepeatedTextGoToRepeat" xml:space="preserve">
+    <value>Go to repeated passage</value>
+  </data>
+  <data name="RepeatedTextDismiss" xml:space="preserve">
+    <value>Dismiss finding</value>
+  </data>
+  <data name="RepeatedTextFinding" xml:space="preserve">
+    <value>{0} · First offset {1} · Repeated offset {2}</value>
+  </data>
+  <data name="RepeatedTextCount" xml:space="preserve">
+    <value>Possible repeated passages ({0})</value>
+  </data>
+  <data name="RepeatedTextNone" xml:space="preserve">
+    <value>No remaining duplicate findings</value>
+  </data>
+  <data name="ScriptFinding" xml:space="preserve">
+    <value>{0} · Scripts {1} · Suggestion {2} · Source offset {3}</value>
+  </data>
+  <data name="ScriptNoSuggestion" xml:space="preserve">
+    <value>No confident replacement</value>
+  </data>
+  <data name="NoMixedScriptsFound" xml:space="preserve">
+    <value>No mixed-script words found.</value>
+  </data>
+  <data name="MixedScriptSuggestionsHelp" xml:space="preserve">
+    <value>Review each suggestion in context before editing unfamiliar names or terms.</value>
+  </data>
+  <data name="JoinOcrLineWraps" xml:space="preserve">
+    <value>Join likely OCR line wraps</value>
+  </data>
+  <data name="RemoveDiscretionaryHyphens" xml:space="preserve">
+    <value>Remove discretionary hyphens</value>
+  </data>
+  <data name="ImageAlignmentApplied" xml:space="preserve">
+    <value>Image alignment applied.</value>
+  </data>
+  <data name="SelectDraftsToApply" xml:space="preserve">
+    <value>Select the valid source drafts to apply. Unselected drafts will stay pending.</value>
+  </data>
+  <data name="SelectSourceRangeFirst" xml:space="preserve">
+    <value>Select the source range to transform first.</value>
+  </data>
+  <data name="SourceScopeEditsInFile" xml:space="preserve">
+    <value>{0} ({1} edits)</value>
   </data>
 </root>

@@ -4,6 +4,7 @@ internal sealed partial class GuiSuite
 {
     private void PendingChangeStates()
     {
+        Test( "Applying selected drafts leaves unselected invalid drafts intact through Cancel, Apply and Undo", ApplySelectedPendingDrafts );
         Test( "Code Design tab badges and source headers agree on pending drafts while Apply and Save remain separate states",
             () =>
         {
@@ -142,6 +143,49 @@ internal sealed partial class GuiSuite
             Check( shown.GetAwaiter().GetResult() is { Action: PendingDraftAction.Open, Path: DraftStylesheet } && css.Modified && first.Modified );
             studio.CloseTestSession();
         } );
+    }
+
+    private void ApplySelectedPendingDrafts()
+    {
+        var studio = OpenRevision( StylesheetNavigationBook() );
+        Execute( studio, "view-code" );
+        var first = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+        var other = studio.Session.Open( BookSide.Revision, DraftStylesheet );
+        var baseline = first.Draft;
+        var edited = baseline + "<!-- selected draft -->";
+        var editor = studio.Views[ BookSide.Revision ].Editors[ first.Path ];
+        editor.Text = edited;
+        studio.Session.UpdateDraft( other, "p {\ncontent: \"unfinished\n}" );
+        var untouched = other.CaptureEditState();
+        var invalid = other.Draft;
+        var history = studio.Session.HistoryCount;
+        var ( cancelled, preview ) = OpenTextDialog<PendingDraftsDialog>( studio, "apply-selected-drafts" );
+        InvokeTextDialogButton( cancelled, UiText.Cancel, preview );
+        Check( first.Draft == edited && studio.Session.HistoryCount == history && other.CaptureEditState() == untouched );
+
+        var ( dialog, command ) = OpenTextDialog<PendingDraftsDialog>( studio, "apply-selected-drafts" );
+        var drafts = Find<ListBox>( dialog, "PendingDrafts" );
+        var apply = Find<Button>( dialog, "PendingDraftApply" );
+        var invalidRow = drafts.Items.Cast<object>().Single( row => row.ToString()!.Contains( other.Path, StringComparison.Ordinal ) );
+        Check( apply.IsEnabled && drafts.SelectedItems?.Count == 1 );
+        drafts.SelectedItems!.Add( invalidRow );
+        Check( !apply.IsEnabled );
+        drafts.SelectedItems!.Remove( invalidRow );
+        InvokeTextDialogButton( dialog, UiText.RibbonApplySelectedDrafts, command );
+        Check( !first.Modified && studio.Session.HistoryCount == history + 1 );
+        CheckSources( edited );
+
+        Execute( studio, "undo" );
+        CheckSources( baseline );
+        Execute( studio, "redo" );
+        CheckSources( edited );
+        studio.CloseTestSession();
+
+        void CheckSources( string committed )
+        {
+            Check( studio.Session.Project.After!.GetDocumentSource( first.Path ) == committed );
+            Check( other.Draft == invalid && other.CaptureEditState() == untouched );
+        }
     }
 
     private static TabItem PendingTab( StudioWindow studio, string path ) => studio.DocumentTabs.Items.OfType<TabItem>()

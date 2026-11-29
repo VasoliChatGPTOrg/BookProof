@@ -43,8 +43,9 @@ public sealed partial class StudioWindow
         foreach ( var id in InlineCommandIds
             .Concat( CharacterFormattingCommandIds )
             .Concat( TypographyCommandIds )
+            .Concat( [ "cleanup-ligatures", "apply-selected-drafts" ] )
             .Concat( ListCommandIds )
-            .Concat( [ "insert-link", "insert-image", "image-remove", "table-delete", "insert-footnote", "insert-page", "insert-thematic-break", "insert-anchor", "page-auto-increment", "page-from-pdf", "insert-section-break", "paste" ] )
+            .Concat( [ "insert-link", "insert-image", "image-align", "image-remove", "table-delete", "insert-footnote", "insert-page", "insert-thematic-break", "insert-anchor", "page-auto-increment", "page-from-pdf", "insert-section-break", "paste" ] )
             .Concat( TableEditingCommands.Ids ) )
         {
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
@@ -56,6 +57,15 @@ public sealed partial class StudioWindow
     }
 
     private ContentSelection CaptureContentSelection() => ReadContentSelection( CaptureSourceContext );
+
+    private ( string Path, string Text )[] CaptureRevisionTextSources( Book book, string? path = null )
+    {
+        var drafts = Session.Buffers.Where( buffer => buffer.Side == BookSide.Revision ).ToDictionary( buffer => buffer.Path, StringComparer.Ordinal );
+        return book.AllDocuments
+            .Where( document => ( path is null || document.Path == path ) && drafts.GetValueOrDefault( document.Path )?.Error is null )
+            .Select( document => ( document.Path, drafts.GetValueOrDefault( document.Path )?.Draft ?? book.GetDocumentSource( document.Path ) ) )
+            .ToArray();
+    }
 
     /// <summary>The content selection for presentation only: reading it leaves pending navigation running.</summary>
     private ContentSelection PeekContentSelection() => ReadContentSelection( ReadSourceContext );

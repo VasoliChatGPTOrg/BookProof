@@ -24,7 +24,7 @@ internal sealed class TextTransformDialog : StudioDialog
             : Selected() );
         if ( selectOccurrences )
         {
-            StudioControls.Describe( changes, UiText.ChooseLigatureOccurrences );
+            StudioControls.Describe( changes, UiText.ChooseTextOccurrences );
             changes.SelectionChanged += ( _, _ ) => apply.IsEnabled = changes.SelectedItems!.Count > 0;
         }
         Content = ScrollingForm( [ DialogTitle( title ) ], apply, new StackPanel

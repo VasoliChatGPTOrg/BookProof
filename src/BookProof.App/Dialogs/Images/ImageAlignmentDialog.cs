@@ -1,0 +1,15 @@
+namespace BookProof.App.Dialogs.Images;
+
+internal sealed class ImageAlignmentDialog : StudioDialog
+{
+    internal ImageAlignmentDialog()
+    {
+        Title = UiText.RibbonImageAlignment;
+        Name = "StudioImageAlignmentDialog";
+        Classes.Add( "studio-ribbon-notice" );
+        SizeToContent = SizeToContent.WidthAndHeight;
+        var placement = ChoiceField( "ImageAlignment", [ new( "left", UiText.AlignLeft ), new( "center", UiText.AlignCenter ),
+            new( "right", UiText.AlignRight ) ], "center", UiText.Alignment );
+        Content = ScrollingForm( [ DialogTitle( Title ) ], PrimaryButton( UiText.Apply, () => ( placement.SelectedItem as DialogOption<string> )?.Value ), placement );
+    }
+}

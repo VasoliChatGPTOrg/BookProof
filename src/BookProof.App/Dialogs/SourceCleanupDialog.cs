@@ -1,4 +1,5 @@
 using Avalonia.Automation;
+using BookProof.App.Dialogs.Source;
 
 namespace BookProof.App.Dialogs;
 
@@ -8,19 +9,7 @@ internal sealed class SourceCleanupDialog : StudioDialog
     {
         Classes.Add( "studio-source-cleanup-dialog" );
         Title = UiText.PreviewCleanHTML;
-        var empty = new CheckBox
-        {
-            Content = UiText.RemoveEmptyClassAttributes,
-            IsChecked = true
-        };
-        var duplicate = new CheckBox
-        {
-            Content = UiText.RemoveRepeatedClassTokens
-        };
-        var emphasis = new CheckBox
-        {
-            Content = UiText.ConvertBIToSemanticStrongEm
-        };
+        var options = new SourceCleanupOptionsFields();
         var summary = new TextBlock
         {
             TextWrapping = TextWrapping.Wrap
@@ -63,15 +52,13 @@ internal sealed class SourceCleanupDialog : StudioDialog
         SourceCleanupPreview? preview = null;
         void Refresh()
         {
-            preview = SourceCleanup.Preview( source, new( empty.IsChecked == true, duplicate.IsChecked == true, emphasis.IsChecked == true ) );
+            preview = SourceCleanup.Preview( source, options.Options );
             after.Text = preview.After;
             changes.ItemsSource = preview.Changes.Select( c => UiText.Format( UiText.CleanupChangeRow, c.Start, c.Description, c.Before, c.After ) ).ToArray();
             summary.Text = UiText.Format( UiText.ProposedEditsTextNodesUnchangedNoElementsRemovedOr, preview.Changes.Count );
             apply.IsEnabled = preview.Changes.Count > 0;
         }
-        empty.IsCheckedChanged += ( _, _ ) => Refresh();
-        duplicate.IsCheckedChanged += ( _, _ ) => Refresh();
-        emphasis.IsCheckedChanged += ( _, _ ) => Refresh();
+        options.Changed += ( _, _ ) => Refresh();
         apply.Click += ( _, _ ) => Close( preview );
         var panel = new Grid
         {
@@ -84,10 +71,7 @@ internal sealed class SourceCleanupDialog : StudioDialog
             Grid.SetRow( control, row );
             panel.Children.Add( control );
         }
-        Add( new WrapPanel
-        {
-            Children = { empty, duplicate, emphasis }
-        }, 1 );
+        Add( options, 1 );
         Add( summary, 2 );
         Add( changes, 3 );
         Add( columns, 4 );

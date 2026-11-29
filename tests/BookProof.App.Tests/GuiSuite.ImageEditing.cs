@@ -11,6 +11,7 @@ internal sealed partial class GuiSuite
     private void ImageEditing()
     {
         Test( "Image removal honors Cancel and can be undone after confirmation", CheckRemoveImageConfirmation );
+        Test( "Selected image and figure alignment keep authored attributes and restore the original classes on Undo", CheckImageAlignment );
         foreach ( var mode in new[] { "view-code", "view-design" } )
         {
             Test( $"{mode} imports an image with manifest registration and edits accessible attributes through shared draft history",
@@ -147,6 +148,45 @@ internal sealed partial class GuiSuite
             Check( choice is { Asset: { Name: "import.png" }, Image: { Width: 12, Height: null, AlternativeText: "Read diagram", Description: "Detailed diagram" } } );
             studio.CloseTestSession();
         } );
+    }
+
+    private void CheckImageAlignment()
+    {
+        const string figure = "<figure id='illustration' class='original-figure'><a href='#illustration'><img id='diagram' class='original-image' src='diagram.png' alt='Diagram' width='40' height='30'/></a><figcaption>Caption</figcaption></figure>";
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Images</title></head><body><p>Before</p>" + figure + "</body></html>";
+        var studio = OpenRevisionSource( source );
+        var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Before", 2 );
+        Execute( studio, "image-align" );
+        Check( studio.GlobalStatus.Text == UiText.SelectMatchingDocumentObject );
+        foreach ( var ( marker, id, property, value ) in new[]
+        {
+            ( "original-image", "diagram", CssProperties.MarginLeft, "auto" ),
+            ( "original-figure", "illustration", CssProperties.TextAlign, "center" )
+        } )
+        {
+            PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", marker, 2 );
+            foreach ( var label in new[] { UiText.Cancel, UiText.Apply } )
+            {
+                var ( dialog, command ) = OpenTextDialog<ImageAlignmentDialog>( studio, "image-align" );
+                InvokeTextDialogButton( dialog, label, command );
+                var book = studio.Session.Project.After!;
+                if ( label == UiText.Cancel )
+                {
+                    Check( code.Text == source && book.GetDocumentSource( "book.xhtml" ) == source );
+                    continue;
+                }
+                using var design = new DesignDocument( book.GetDocumentSource( "book.xhtml" ), book, "book.xhtml" );
+                var target = design.Body!.QuerySelector( "#" + id )!;
+                var image = design.Body.QuerySelector( "#diagram" )!;
+                Check( target.ClassList.Contains( marker ) && target.ClassList.Length == 3 );
+                Check( DesignDocument.ComputedValue( target, property ) == value );
+                Check( image.GetAttribute( "src" ) == "diagram.png" && image.GetAttribute( "alt" ) == "Diagram" );
+                Check( image.GetAttribute( "width" ) == "40" && image.GetAttribute( "height" ) == "30" && image.ParentElement?.GetAttribute( "href" ) == "#illustration" );
+            }
+            Execute( studio, "undo" );
+            Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
+        }
+        studio.CloseTestSession();
     }
 
     private void CheckRemoveImageConfirmation()

@@ -3,8 +3,8 @@ namespace BookProof.Core;
 /// <summary>
 /// The one policy for pending source drafts when committed Revision content changes. A correction, a structure or style
 /// transaction and Apply commit valid drafts in the same step. An invalid draft, or a draft whose saved source changed under it,
-/// refuses the change and names its file. Undo and Redo of committed changes wait until every draft is applied or discarded,
-/// because restoring a book would replace the source under the drafts; a draft's own edits still undo inside the draft.
+/// refuses the change and names its file. Undo and Redo usually wait for drafts to be resolved; a selected-draft transaction
+/// can restore a snapshot while drafts remain if their baseline sources match on both sides of the history step.
 /// </summary>
 public static class DraftPolicy
 {

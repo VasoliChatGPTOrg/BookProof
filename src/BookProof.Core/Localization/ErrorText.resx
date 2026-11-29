@@ -1307,4 +1307,55 @@ AFTER
   <data name="TheComparisonReviewReportMustUseADifferentPath" xml:space="preserve">
     <value>The comparison review report must use a different path from the original, revision, PDF, or project input.</value>
   </data>
+  <data name="WhitespaceNormalizationChange" xml:space="preserve">
+    <value>Normalize whitespace</value>
+  </data>
+  <data name="InspectionRuleEpubPackageVersion" xml:space="preserve">
+    <value>EPUB package version</value>
+  </data>
+  <data name="InspectionRuleEpubNavigationDocument" xml:space="preserve">
+    <value>EPUB navigation</value>
+  </data>
+  <data name="EpubRulesetPackageMissing" xml:space="preserve">
+    <value>A valid OPF package is required for these EPUB rules.</value>
+  </data>
+  <data name="EpubRulesetVersionMismatch" xml:space="preserve">
+    <value>The selected rules require package version {0}. Found {1}.</value>
+  </data>
+  <data name="Epub3RequiresNavigationItem" xml:space="preserve">
+    <value>EPUB 3 requires exactly one manifest item with the nav property.</value>
+  </data>
+  <data name="Epub3RequiresNavigationToc" xml:space="preserve">
+    <value>The EPUB 3 navigation document must contain a toc navigation element.</value>
+  </data>
+  <data name="Epub2RequiresNcxManifestItem" xml:space="preserve">
+    <value>EPUB 2 requires the spine to point to a manifest NCX item.</value>
+  </data>
+  <data name="Epub2RequiresNcxNavigationMap" xml:space="preserve">
+    <value>The EPUB 2 NCX must contain a navigation map with at least one entry.</value>
+  </data>
+  <data name="Epub2UnsupportedContent" xml:space="preserve">
+    <value>EPUB 2 does not support these XHTML elements: {0}.</value>
+  </data>
+  <data name="InspectionRuleEpubContentCompatibility" xml:space="preserve">
+    <value>EPUB content compatibility</value>
+  </data>
+  <data name="ConfusableScriptChange" xml:space="preserve">
+    <value>{0} · {1} to {2}</value>
+  </data>
+  <data name="SerbianTransliterationChange" xml:space="preserve">
+    <value>Serbian transliteration</value>
+  </data>
+  <data name="JoinOcrLineWrap" xml:space="preserve">
+    <value>Join likely OCR line wrap</value>
+  </data>
+  <data name="RemoveDiscretionaryHyphen" xml:space="preserve">
+    <value>Remove discretionary hyphen</value>
+  </data>
+  <data name="SourceTransformationChanged" xml:space="preserve">
+    <value>The source changed after the preview. Open a new preview before applying edits.</value>
+  </data>
+  <data name="SourceTagAttributesFormatted" xml:space="preserve">
+    <value>Format tag attributes</value>
+  </data>
 </root>

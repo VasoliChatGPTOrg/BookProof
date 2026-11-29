@@ -26,6 +26,14 @@ internal static class DirectFormattingCascade
         Verify( model, indices.Select( index => model.Blocks[ index ] ).ToArray(), path, sheet.Path, style, ct );
     }
 
+    internal static void Image( Book book, string path, string source, int offset, DirectStylesheet sheet, DirectStyle style, CancellationToken ct )
+    {
+        using var model = new DesignDocument( source, book, path );
+        var target = model.Document.All.SingleOrDefault( element => element.ClassList.Contains( style.ClassName ) && model.CurrentSourceOffset( element ) == offset )
+            ?? throw new BookOperationRefusedException( ErrorText.ImageContextChanged );
+        Verify( model, [ target ], path, sheet.Path, style, ct );
+    }
+
     private static void Verify( DesignDocument model, IReadOnlyList<IElement> targets, string path, string stylesheet, DirectStyle style, CancellationToken ct )
     {
         if ( targets.Count == 0 )

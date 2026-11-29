@@ -13,23 +13,36 @@ public sealed partial class EditingSession
         buffer.Update( source, BookFor( buffer.Side )?.IsEpub == true );
     }
 
-    public async Task ApplyDraftsAsync( CancellationToken ct = default )
+    public Task ApplyDraftsAsync( CancellationToken ct = default ) => ApplyDraftsAsync( null, ct );
+
+    public Task ApplySelectedDraftsAsync( IReadOnlySet<string> paths, CancellationToken ct = default ) => ApplyDraftsAsync( paths, ct );
+
+    private async Task ApplyDraftsAsync( IReadOnlySet<string>? selected, CancellationToken ct )
     {
         var modified = Buffers
-            .Where( b => b.Modified )
+            .Where( b => b.Modified && ( selected is null || b.Side == BookSide.Revision && selected.Contains( b.Path ) ) )
             .Select( b => ( Buffer: b, Revision: b.Revision, Draft: b.Draft, Baseline: b.Baseline ) )
             .ToArray();
+        if ( selected is not null && modified.Length != selected.Count )
+        {
+            throw new BookOperationRefusedException( ErrorText.TheRevisionChangedWhileApplyingDraftsRetryWithThe );
+        }
         if ( modified.Length == 0 )
             return;
         var buffered = Buffers.Select( buffer => ( Buffer: buffer, Revision: buffer.Revision ) ).ToArray();
         var after = Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionFirst );
         var revision = BookRevision.Capture( after );
-        var snapshot = Capture( after, ct );
+        var version = ChangeVersion;
+        var snapshot = Capture( after, ct ) with
+        {
+            PreserveUnselectedDrafts = selected is not null
+        };
         var decisions = CaptureReviewDecisions( ct );
         var reviewInputs = decisions.Inputs;
         var inputs = modified.Select( entry =>
             ( Path: entry.Buffer.Path, entry.Draft, MatchesBaseline: after.Resources.ContainsKey( entry.Buffer.Path ) && after.GetResourceSource( entry.Buffer.Path ) == entry.Baseline ) ).ToArray();
         ImmutableArray<DraftStyleInput> styleInputs = [ .. modified.Select( entry => new DraftStyleInput( entry.Buffer.Path, entry.Baseline, entry.Draft ) ) ];
+        string[] unselected = selected is null ? [] : [ .. Buffers.Where( buffer => buffer.Modified && !selected.Contains( buffer.Path ) ).Select( buffer => buffer.Path ) ];
         var profile = Project.Profile;
         var staged = await Task.Run( async () =>
         {
@@ -47,7 +60,16 @@ public sealed partial class EditingSession
             var existing = EditConformance.Findings( book, profile, ct );
             var applied = await book.ApplyTextSourcesAsync( inputs.Select( input => new TextResourceEdit( input.Path, input.Draft ) ), ct ).ConfigureAwait( false );
             EditConformance.ThrowIfIntroduced( existing, applied, profile, ct );
+            foreach ( var path in unselected )
+            {
+                if ( applied.FindResource( path ) is not { IsText: true } || !snapshot.Book.HasSource( path, applied.GetResourceSource( path ) ) )
+                {
+                    throw new BookOperationRefusedException( DraftPolicy.Conflict( path ) );
+                }
+            }
             var raw = await reviewInputs.PrepareAsync( applied, ct ).ConfigureAwait( false );
+            if ( unselected.Length > 0 )
+                return ( Raw: raw, Normalized: raw, Transformations: ImmutableArray<SourceFileTransformation>.Empty );
             var normalized = await DraftStyleNormalization.PrepareAsync( applied, styleInputs, profile, ct ).ConfigureAwait( false );
             if ( !normalized.Transformations.IsEmpty )
             {
@@ -59,7 +81,7 @@ public sealed partial class EditingSession
             ct ).ConfigureAwait( ConfigureAwaitOptions.ContinueOnCapturedContext | ConfigureAwaitOptions.ForceYielding );
 
         ct.ThrowIfCancellationRequested();
-        if ( !revision.MatchesCurrent( Project.After ) || !decisions.IsCurrent( Project ) )
+        if ( !revision.MatchesCurrent( Project.After ) || !decisions.IsCurrent( Project ) || selected is not null && ChangeVersion != version )
         {
             throw new BookOperationRefusedException( ErrorText.TheRevisionChangedWhileApplyingDraftsRetryWithThe );
         }

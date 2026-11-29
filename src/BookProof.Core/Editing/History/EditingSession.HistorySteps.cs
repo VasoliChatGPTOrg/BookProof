@@ -11,9 +11,10 @@ public sealed partial class EditingSession
         }
         if ( active is not null && ( redo ? active.CanRedo : active.CanUndo ) )
             return new( HistoryScope.Draft, active.Path );
-        if ( HasDrafts )
+        var available = redo ? CanRedo : CanUndo;
+        if ( HasDrafts && ( !available || !PreservesDrafts( _history.Peek( redo ) ) ) )
             return new( HistoryScope.PendingDrafts );
-        return new( ( redo ? CanRedo : CanUndo ) ? HistoryScope.Revision : HistoryScope.None );
+        return new( available ? HistoryScope.Revision : HistoryScope.None );
     }
 
     public HistoryOverview CaptureHistory( SourceBuffer? active ) => new( DescribeHistory( active, false ),

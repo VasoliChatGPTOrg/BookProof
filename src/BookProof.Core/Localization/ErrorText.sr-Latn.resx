@@ -1307,4 +1307,55 @@ POSLE
   <data name="TheComparisonReviewReportMustUseADifferentPath" xml:space="preserve">
     <value>Izveštaj o pregledu poređenja mora koristiti drugu putanju od originala, revizije, PDF-a ili projekta.</value>
   </data>
+  <data name="WhitespaceNormalizationChange" xml:space="preserve">
+    <value>Normalizuj razmake</value>
+  </data>
+  <data name="InspectionRuleEpubPackageVersion" xml:space="preserve">
+    <value>Verzija EPUB paketa</value>
+  </data>
+  <data name="InspectionRuleEpubNavigationDocument" xml:space="preserve">
+    <value>EPUB navigacija</value>
+  </data>
+  <data name="EpubRulesetPackageMissing" xml:space="preserve">
+    <value>Za ova EPUB pravila potreban je ispravan OPF paket.</value>
+  </data>
+  <data name="EpubRulesetVersionMismatch" xml:space="preserve">
+    <value>Izabrana pravila zahtevaju verziju paketa {0}. Pronađena je {1}.</value>
+  </data>
+  <data name="Epub3RequiresNavigationItem" xml:space="preserve">
+    <value>EPUB 3 zahteva tačno jednu stavku manifesta sa svojstvom nav.</value>
+  </data>
+  <data name="Epub3RequiresNavigationToc" xml:space="preserve">
+    <value>EPUB 3 navigacioni dokument mora da sadrži element navigacije toc.</value>
+  </data>
+  <data name="Epub2RequiresNcxManifestItem" xml:space="preserve">
+    <value>EPUB 2 zahteva da redosled čitanja pokazuje na NCX stavku u manifestu.</value>
+  </data>
+  <data name="Epub2RequiresNcxNavigationMap" xml:space="preserve">
+    <value>EPUB 2 NCX mora da sadrži navigacionu mapu sa najmanje jednom stavkom.</value>
+  </data>
+  <data name="Epub2UnsupportedContent" xml:space="preserve">
+    <value>EPUB 2 ne podržava sledeće XHTML elemente: {0}.</value>
+  </data>
+  <data name="InspectionRuleEpubContentCompatibility" xml:space="preserve">
+    <value>Kompatibilnost EPUB sadržaja</value>
+  </data>
+  <data name="ConfusableScriptChange" xml:space="preserve">
+    <value>{0} · {1} u {2}</value>
+  </data>
+  <data name="SerbianTransliterationChange" xml:space="preserve">
+    <value>Transliteracija srpskog teksta</value>
+  </data>
+  <data name="JoinOcrLineWrap" xml:space="preserve">
+    <value>Spoji verovatan OCR prelom reda</value>
+  </data>
+  <data name="RemoveDiscretionaryHyphen" xml:space="preserve">
+    <value>Ukloni meku crticu</value>
+  </data>
+  <data name="SourceTransformationChanged" xml:space="preserve">
+    <value>Izvor je promenjen posle pregleda. Otvorite novi pregled pre primene izmena.</value>
+  </data>
+  <data name="SourceTagAttributesFormatted" xml:space="preserve">
+    <value>Formatiranje atributa oznake</value>
+  </data>
 </root>

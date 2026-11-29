@@ -11,9 +11,12 @@ public sealed partial class StudioWindow
 
     private void RegisterRibbonChoices()
     {
-        _commandRouter.Register( "scope-current-xhtml", () => GlobalStatus.Text = UiText.OptimizationCurrentHtml, ContentEditingUnavailable );
         _commandRouter.Register( [ "proof-scope-book", "proof-scope-section", "proof-scope-selection" ],
-            id => _proofScope = id, id => id == "proof-scope-selection" ? InlineFormattingUnavailable() : RevisionUnavailable() );
+            id =>
+            {
+                _proofScope = id;
+                UpdateContentCommands();
+            }, id => id == "proof-scope-selection" ? InlineFormattingUnavailable() : RevisionUnavailable() );
         _commandRouter.Register( [ "review-filter-all", "review-filter-pending", "review-filter-reviewed", "review-filter-skipped", "review-filter-restored" ],
             id =>
         {
@@ -40,7 +43,14 @@ public sealed partial class StudioWindow
             return string.Equals( id[ "review-filter-".Length .. ], selected.Value.ToString(), StringComparison.OrdinalIgnoreCase );
         if ( id == DiffGranularityCommand )
             return Session.Project.Options.Granularity == DiffGranularity.Character;
-        return id == "scope-current-xhtml" ? true : null;
+        return id switch
+        {
+            "validation-epub2" => Session.Project.Profile.Ruleset == EpubRuleset.Epub2,
+            "validation-epub3" => Session.Project.Profile.Ruleset == EpubRuleset.Epub3,
+            "validation-profile" => Session.Project.Profile.Ruleset == EpubRuleset.Custom,
+            CurrentSourceScope or WholeBookSourceScope or SelectionSourceScope => id == ( _sourceScope ?? CurrentSourceScope ),
+            _ => null
+        };
     }
 
     private void RegisterRibbonCommands()

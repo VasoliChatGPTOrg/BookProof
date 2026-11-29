@@ -6390,8 +6390,8 @@ Revizija: {1}</value>
   <data name="StyleReplaced" xml:space="preserve">
     <value>Zamenjeno referenci stila {1} stilom {2}: {0}; Poništi ih vraća.</value>
   </data>
-  <data name="ChooseLigatureOccurrences" xml:space="preserve">
-    <value>Izaberite koje ligature želite da razložite</value>
+  <data name="ChooseTextOccurrences" xml:space="preserve">
+    <value>Izaberite zamene koje želite da primenite</value>
   </data>
   <data name="ReviewBatchWholeBook" xml:space="preserve">
     <value>Pregled cele knjige</value>
@@ -6584,5 +6584,83 @@ Revizija: {1}</value>
   </data>
   <data name="RemoveFootnoteReferenceOnly" xml:space="preserve">
     <value>Ukloniti referencu {0} i njenu povratnu vezu? Telo napomene ostaje zbog ostalih referenci ({1}).</value>
+  </data>
+  <data name="NormalizeWhitespaceKeepNonbreaking" xml:space="preserve">
+    <value>Sačuvaj neprelomive razmake</value>
+  </data>
+  <data name="NormalizeWhitespaceIncludeNonbreaking" xml:space="preserve">
+    <value>Uključi neprelomive razmake</value>
+  </data>
+  <data name="LanguageInventoryCount" xml:space="preserve">
+    <value>{0} · Rasponi teksta ({1})</value>
+  </data>
+  <data name="LanguageInventoryPackage" xml:space="preserve">
+    <value>Metapodaci EPUB paketa · {0}</value>
+  </data>
+  <data name="LanguageInventoryContent" xml:space="preserve">
+    <value>Jezici sadržaja</value>
+  </data>
+  <data name="LanguageInventoryMixed" xml:space="preserve">
+    <value>Sadržaj koristi više jezika.</value>
+  </data>
+  <data name="LanguageInventoryExcluded" xml:space="preserve">
+    <value>Izostavljeni nevažeći nacrti ({0})</value>
+  </data>
+  <data name="LanguageInventoryRange" xml:space="preserve">
+    <value>{0} · Pozicija u izvoru {1} · Dužina {2} · {3}</value>
+  </data>
+  <data name="LanguageInventoryDeclared" xml:space="preserve">
+    <value>Naveden na elementu</value>
+  </data>
+  <data name="LanguageInventoryChanged" xml:space="preserve">
+    <value>Knjiga je izmenjena. Ponovo otvorite popis jezika za navigaciju.</value>
+  </data>
+  <data name="RepeatedTextGoToFirst" xml:space="preserve">
+    <value>Idi na prvo pojavljivanje</value>
+  </data>
+  <data name="RepeatedTextGoToRepeat" xml:space="preserve">
+    <value>Idi na ponovljeni odlomak</value>
+  </data>
+  <data name="RepeatedTextDismiss" xml:space="preserve">
+    <value>Odbaci nalaz</value>
+  </data>
+  <data name="RepeatedTextFinding" xml:space="preserve">
+    <value>{0} · Prva pozicija {1} · Ponovljena pozicija {2}</value>
+  </data>
+  <data name="RepeatedTextCount" xml:space="preserve">
+    <value>Mogući ponovljeni odlomci ({0})</value>
+  </data>
+  <data name="RepeatedTextNone" xml:space="preserve">
+    <value>Nema preostalih nalaza duplikata</value>
+  </data>
+  <data name="ScriptFinding" xml:space="preserve">
+    <value>{0} · Pisma {1} · Predlog {2} · Pozicija u izvoru {3}</value>
+  </data>
+  <data name="ScriptNoSuggestion" xml:space="preserve">
+    <value>Nema pouzdane zamene</value>
+  </data>
+  <data name="NoMixedScriptsFound" xml:space="preserve">
+    <value>Nema reči sa mešovitim pismima.</value>
+  </data>
+  <data name="MixedScriptSuggestionsHelp" xml:space="preserve">
+    <value>Proverite kontekst svakog predloga pre izmene nepoznatih imena ili izraza.</value>
+  </data>
+  <data name="JoinOcrLineWraps" xml:space="preserve">
+    <value>Spoji verovatne OCR prelome redova</value>
+  </data>
+  <data name="RemoveDiscretionaryHyphens" xml:space="preserve">
+    <value>Ukloni meke crtice</value>
+  </data>
+  <data name="ImageAlignmentApplied" xml:space="preserve">
+    <value>Poravnanje slike je primenjeno.</value>
+  </data>
+  <data name="SelectDraftsToApply" xml:space="preserve">
+    <value>Označite ispravne nacrte koje želite da primenite. Ostali će ostati na čekanju.</value>
+  </data>
+  <data name="SelectSourceRangeFirst" xml:space="preserve">
+    <value>Prvo označite opseg izvora za izmenu.</value>
+  </data>
+  <data name="SourceScopeEditsInFile" xml:space="preserve">
+    <value>{0} ({1} izmena)</value>
   </data>
 </root>

@@ -16,6 +16,8 @@ internal sealed class BookSnapshot
 
     internal IEnumerable<ImmutableArray<byte>> Assets => _resources.Values;
 
+    internal bool HasSource( string path, string source ) => _resources.TryGetValue( path, out var bytes ) && Book.Decode( bytes ) == source;
+
     internal IEnumerable<KeyValuePair<string, ImmutableArray<byte>>> StandaloneAssets => _epub ? [] : _resources.Where( entry => entry.Key != _main );
 
     private BookSnapshot( Book book, ImmutableDictionary<string, ImmutableArray<byte>> resources, CancellationToken ct )

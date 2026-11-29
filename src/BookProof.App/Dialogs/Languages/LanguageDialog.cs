@@ -1,6 +1,6 @@
 using Avalonia.Layout;
 
-namespace BookProof.App.Dialogs;
+namespace BookProof.App.Dialogs.Languages;
 
 internal sealed class LanguageDialog : StudioDialog
 {

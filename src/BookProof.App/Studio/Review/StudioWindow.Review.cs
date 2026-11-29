@@ -316,6 +316,12 @@ public sealed partial class StudioWindow
                 await FocusToolAsync( WorkspaceDockingState.ValidationPane );
             } );
         } );
+        _commandRouter.Register( [ "validation-epub2", "validation-epub3" ],
+            id => ChangeValidationProfileAsync( Session.Project.Profile with
+            {
+                Ruleset = id == "validation-epub2" ? EpubRuleset.Epub2 : EpubRuleset.Epub3
+            } ),
+            _ => RevisionUnavailable() );
         _commandRouter.Register( "validation-profile", EditValidationProfileAsync, () => Session.Project.After is null ? UiText.OpenARevisionToValidateIt : null );
     }
 
@@ -327,10 +333,20 @@ public sealed partial class StudioWindow
     {
         var session = Session;
         var current = session.Project.Profile;
-        var changed = await Dialogs.ValidationProfileAsync( this, current );
+        var changed = await Dialogs.ValidationProfileAsync( this, current with
+        {
+            Ruleset = EpubRuleset.Custom
+        } );
         if ( changed is null || !ReferenceEquals( session, Session ) || changed.ToJson() == current.ToJson() )
             return;
-        session.ChangeValidationProfile( changed );
+        await ChangeValidationProfileAsync( changed );
+    }
+
+    private async Task ChangeValidationProfileAsync( ValidationProfile changed )
+    {
+        if ( changed.ToJson() == Session.Project.Profile.ToJson() )
+            return;
+        Session.ChangeValidationProfile( changed );
         await RefreshLiveAsync();
         RenderValidationState();
         UpdateFileCommands();

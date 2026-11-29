@@ -79,6 +79,21 @@ internal sealed partial class GuiSuite
         return OpenRevision( book );
     }
 
+    private StudioWindow OpenTwoChapterRevision( string first, string second )
+    {
+        var book = LinkBook();
+        Pump( book.ReplaceDocumentSourceAsync( "book.xhtml", first ) );
+        Pump( book.ReplaceDocumentSourceAsync( "second.xhtml", second ) );
+        return OpenRevision( book );
+    }
+
+    private void CheckTwoChapterSources( StudioWindow studio, string first, string second )
+    {
+        var book = studio.Session.Project.After!;
+        Check( book.GetDocumentSource( "book.xhtml" ) == first );
+        Check( book.GetDocumentSource( "second.xhtml" ) == second );
+    }
+
     /// <summary>Two navigation books with second.xhtml active in Code on both sides, synchronizing the books in <paramref name="mode"/>.</summary>
     private StudioWindow OpenSecondChapterCode( string mode )
     {

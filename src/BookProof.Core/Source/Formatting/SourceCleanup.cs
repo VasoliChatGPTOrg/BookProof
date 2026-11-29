@@ -46,9 +46,12 @@ public sealed record SourceCleanupPreview( string Before, string After, IReadOnl
 public static class SourceCleanup
 {
     public static SourceCleanupPreview Preview( string source, SourceCleanupOptions options, CancellationToken cancellationToken = default )
+        => Preview( source, options, 0, source.Length, cancellationToken );
+
+    public static SourceCleanupPreview Preview( string source, SourceCleanupOptions options, int start, int end, CancellationToken cancellationToken = default )
     {
-        SourceBuffer.ValidateXhtml( source );
-        var result = SourceCleanupPreview.Apply( source, Changes( source, options, cancellationToken ), cancellationToken );
+        SourceStructure.CheckRange( source, start, end, cancellationToken );
+        var result = SourceCleanupPreview.Apply( source, Changes( source, options, start, end, cancellationToken ), cancellationToken );
         if ( !TextEvents( source ).SequenceEqual( TextEvents( result.After ) ) )
         {
             throw new InvalidDataException( ErrorText.CleanupWouldChangeTextContentSourceWasRetained );
@@ -57,13 +60,13 @@ public static class SourceCleanup
         return result;
     }
 
-    private static IEnumerable<SourceCleanupChange> Changes( string source, SourceCleanupOptions options, CancellationToken cancellationToken )
+    private static IEnumerable<SourceCleanupChange> Changes( string source, SourceCleanupOptions options, int start, int end, CancellationToken cancellationToken )
     {
         foreach ( var element in SourceXml.Read( source, cancellationToken ) )
         {
             if ( element.Namespace != XmlNamespaces.Xhtml )
                 continue;
-            if ( options.SemanticEmphasis && element.Local is HtmlTags.Bold or HtmlTags.Italic )
+            if ( options.SemanticEmphasis && element.Start >= start && element.End <= end && element.Local is HtmlTags.Bold or HtmlTags.Italic )
             {
                 var semantic = element.Local == HtmlTags.Bold ? HtmlTags.Strong : HtmlTags.Emphasis;
                 var prefixEnd = element.Name.IndexOf( ':' ) + 1;
@@ -86,7 +89,7 @@ public static class SourceCleanup
             }
 
             var attribute = element.Attributes.FirstOrDefault( item => item.Name == MarkupAttributes.Class && item.Namespace.Length == 0 );
-            if ( attribute is null )
+            if ( attribute is null || attribute.Start < start || attribute.End > end )
                 continue;
             var parts = attribute.Value.Split( [ ' ', '\t', '\r', '\n' ], StringSplitOptions.RemoveEmptyEntries );
             var unique = parts.Distinct( StringComparer.Ordinal ).ToArray();

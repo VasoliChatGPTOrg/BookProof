@@ -12,6 +12,11 @@ public sealed partial class StudioWindow
     {
         if ( CommandRefused( "format-source" ) )
             return;
+        if ( _sourceScope is not null )
+        {
+            await TransformScopedSourceAsync( "format-source", UiText.FormatSource, false );
+            return;
+        }
         var buffer = Session.Open( BookSide.Revision, State.ActivePath! );
         var result = SourceFormatting.FormatXhtml( buffer.Draft );
         if ( result.Edits.Count == 0 )
@@ -50,6 +55,11 @@ public sealed partial class StudioWindow
     {
         if ( CommandRefused( "clean-html" ) )
             return;
+        if ( _sourceScope is not null )
+        {
+            await TransformScopedSourceAsync( "clean-html", UiText.PreviewCleanHTML, true );
+            return;
+        }
         var snapshot = CaptureSource( Session.Open( BookSide.Revision, State.ActivePath! ) );
         var preview = await Dialogs.CleanupAsync( this, snapshot.Text );
         if ( preview is null || _closed )
@@ -410,6 +420,7 @@ public sealed partial class StudioWindow
         }, id => LanguageUnavailable( id == "document-language" ) );
         _commandRouter.Register( "format-source", FormatSourceAsync, SourceTransformUnavailable );
         _commandRouter.Register( "clean-html", CleanSourceAsync, SourceTransformUnavailable );
+        RegisterScopedSourceCommands();
         _commandRouter.Register( [ "source-toggle-fold", "source-collapse-folds", "source-expand-folds" ], ChangeSourceFolding, _ => SourceFoldingUnavailable() );
         _commandRouter.Register( [ "source-go-line", "source-match-bracket", "source-match-tag", "source-open-reference" ], async id =>
         {

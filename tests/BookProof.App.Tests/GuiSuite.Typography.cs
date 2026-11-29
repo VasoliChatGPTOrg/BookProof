@@ -39,8 +39,8 @@ internal sealed partial class GuiSuite
             var source = code.Text;
             new SourceSelection( code.CaretOffset, code.CaretOffset + "replace".Length ).Restore( code, true );
             var command = studio.ExecuteAsync( "insert-dash" );
-            WaitForUi( () => studio.OwnedWindows.OfType<CharacterInsertionDialog>().Any() || command.IsCompleted );
-            var dialog = studio.OwnedWindows.OfType<CharacterInsertionDialog>().Single();
+            WaitForUi( () => studio.OwnedWindows.OfType<TextChoiceDialog>().Any() || command.IsCompleted );
+            var dialog = studio.OwnedWindows.OfType<TextChoiceDialog>().Single();
             dialog.GetVisualDescendants().OfType<ComboBox>().Single().SelectedIndex = 1;
             dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, UiText.Insert ) ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( command );

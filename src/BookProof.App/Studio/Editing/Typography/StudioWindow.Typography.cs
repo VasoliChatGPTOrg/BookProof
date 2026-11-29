@@ -58,8 +58,8 @@ public sealed partial class StudioWindow
         }
     }
 
-    private Task InsertDashAsync() => InsertCharacterAsync( "insert-dash", () => new CharacterInsertionDialog( UiText.RibbonDash,
-        [ new( "–", UiText.EnDashChoice ), new( "—", UiText.EmDashChoice ) ] ) );
+    private Task InsertDashAsync() => InsertCharacterAsync( "insert-dash", () => new TextChoiceDialog( UiText.RibbonDash,
+        [ new( "–", UiText.EnDashChoice ), new( "—", UiText.EmDashChoice ) ], UiText.Insert ) );
 
     private Task InsertCharacterAsync( string command, Func<StudioDialog> createDialog ) => RunContentDialogAsync( command,
         async ( context, work ) =>
@@ -123,14 +123,16 @@ public sealed partial class StudioWindow
                 Current );
         } );
 
+    private static ( int Start, int End, string Scope ) ReviewTextScope( ContentSelection input ) =>
+        input.Range.Anchor != input.Range.Active
+            ? ( input.Range.Anchor, input.Range.Active, UiText.OptimizationSelection )
+            : ( 0, input.Source.Text.Length, UiText.OptimizationCurrentHtml );
+
     private Task PreviewNormalizationAsync() => PreviewTextTransformAsync( "cleanup-unicode",
         UiText.RibbonUnicodeNormalization,
         ( input, ct ) =>
         {
-            var selected = input.Range.Anchor != input.Range.Active;
-            var start = selected ? input.Range.Anchor : 0;
-            var end = selected ? input.Range.Active : input.Source.Text.Length;
-            var scope = selected ? UiText.OptimizationSelection : UiText.OptimizationCurrentHtml;
+            var ( start, end, scope ) = ReviewTextScope( input );
             return new[]
             {
                 ( TextTransform.Compose, UiText.NormalizationCompose ), ( TextTransform.Decompose, UiText.NormalizationDecompose )
@@ -146,8 +148,96 @@ public sealed partial class StudioWindow
             UiText.OptimizationSelection ) ],
         selectOccurrences: true );
 
+    private Task PreviewWhitespaceAsync() => PreviewTextTransformAsync( "cleanup-whitespace",
+        UiText.RibbonWhitespaceCleanup,
+        ( input, ct ) =>
+        {
+            var ( start, end, scope ) = ReviewTextScope( input );
+            return
+            [
+                Choice( false, UiText.NormalizeWhitespaceKeepNonbreaking ),
+                Choice( true, UiText.NormalizeWhitespaceIncludeNonbreaking )
+            ];
+
+            ViewChoice<SourceCleanupPreview> Choice( bool includeNonbreaking, string caption ) => new(
+                SourceTextTransform.PreviewWhitespace( input.Source.Text, start, end, input.Source.Book, input.Source.Buffer.Path, includeNonbreaking, ct ),
+                UiText.Format( UiText.TwoPartDetail, caption, scope ) );
+        } );
+
+    private Task InspectTextAsync<T>( string command, Func<string, int, int, CancellationToken, ImmutableArray<T>> inspect,
+        Func<ImmutableArray<T>, string, StudioDialog> createDialog ) => RunContentDialogAsync( command,
+            async ( context, work ) =>
+    {
+        var input = context.Selection;
+        var ( start, end, scope ) = ReviewTextScope( input );
+        var findings = await Task.Run( () => inspect( input.Source.Text, start, end, work.Token ), work.Token );
+        bool Current() => work.IsCurrent && CurrentContentDialog( context );
+        if ( !Current() )
+            return;
+        if ( await createDialog( findings, scope ).ShowDialog<SourceTextRange?>( this ) is { } target && Current() )
+        {
+            await OpenExplorerLocationAsync( new DocumentLocation( input.Source.Buffer.Side, input.Source.Buffer.Path )
+            {
+                SourceOffset = target.Offset
+            } );
+        }
+    } );
+
+    private Task PreviewConfusablesAsync() => PreviewTextTransformAsync( "cleanup-confusables",
+        UiText.RibbonConfusableCharacters,
+        ( input, ct ) =>
+        {
+            var ( start, end, scope ) = ReviewTextScope( input );
+            return [ new( ScriptDiagnostics.PreviewConfusables( input.Source.Text, start, end, ct ), scope ) ];
+        },
+        selectOccurrences: true );
+
+    private Task PreviewTransliterationAsync( string command ) => PreviewTextTransformAsync( command,
+        UiText.RibbonTransliterate,
+        ( input, ct ) =>
+        {
+            var ( start, end, scope ) = ReviewTextScope( input );
+            var includeUnspecified = input.Range.Anchor != input.Range.Active ||
+                input.Source.Book.Metadata.Any( item => item.Name == "language" && ( item.Value == "sr" || item.Value.StartsWith( "sr-", StringComparison.OrdinalIgnoreCase ) ) );
+            return new[]
+            {
+                ( Id: "transliterate-to-cyrillic", ToCyrillic: true, Caption: UiText.RibbonLatinCyrillic ),
+                ( Id: "transliterate-to-latin", ToCyrillic: false, Caption: UiText.RibbonCyrillicLatin )
+            }
+                .Where( option => command == "transliterate" || option.Id == command )
+                .Select( option => new ViewChoice<SourceCleanupPreview>( SerbianTransliteration.Preview( input.Source.Text, start, end, option.ToCyrillic, includeUnspecified, ct ),
+                    UiText.Format( UiText.TwoPartDetail, option.Caption, scope ) ) )
+                .ToArray();
+        },
+        selectOccurrences: true );
+
+    private Task PreviewDehyphenationAsync() => PreviewTextTransformAsync( "dehyphenate",
+        UiText.RibbonDehyphenate,
+        ( input, ct ) =>
+        {
+            var ( start, end, scope ) = ReviewTextScope( input );
+            return
+            [
+                Choice( false, UiText.JoinOcrLineWraps ),
+                Choice( true, UiText.RemoveDiscretionaryHyphens )
+            ];
+
+            ViewChoice<SourceCleanupPreview> Choice( bool softHyphens, string caption ) => new(
+                OcrHyphenation.Preview( input.Source.Text, start, end, softHyphens, ct ),
+                UiText.Format( UiText.TwoPartDetail, caption, scope ) );
+        },
+        selectOccurrences: true );
+
     private void RegisterTypographyCommands()
     {
+        _commandRouter.Register( "dehyphenate", PreviewDehyphenationAsync, ContentEditingUnavailable );
+        _commandRouter.Register( [ "transliterate", "transliterate-to-cyrillic", "transliterate-to-latin" ], PreviewTransliterationAsync, _ => ContentEditingUnavailable() );
+        _commandRouter.Register( "cleanup-confusables", PreviewConfusablesAsync, ContentEditingUnavailable );
+        _commandRouter.Register( "cleanup-mixed", () => InspectTextAsync( "cleanup-mixed", ScriptDiagnostics.Inspect, ( findings, scope ) => new ScriptFindingsDialog( findings, scope ) ), ContentEditingUnavailable );
+        _commandRouter.Register( "cleanup-repeated", () => InspectTextAsync( "cleanup-repeated", RepeatedText.Inspect, ( findings, scope ) => new RepeatedTextDialog( findings, scope ) ), ContentEditingUnavailable );
+        _commandRouter.Register( "book-languages", ShowLanguageInventoryAsync, RevisionUnavailable );
+        _commandRouter.Register( "cleanup-whitespace", PreviewWhitespaceAsync, ContentEditingUnavailable );
+        _commandRouter.Register( "cleanup-ligatures", PreviewProofingLigaturesAsync, ProofingLigaturesUnavailable );
         _commandRouter.Register( "expand-ligatures", PreviewLigaturesAsync, InlineFormattingUnavailable );
         _commandRouter.Register( "cleanup-unicode", PreviewNormalizationAsync, ContentEditingUnavailable );
         _commandRouter.Register( [ "change-case", .. CaseCommands.Select( option => option.Id ) ], PreviewCaseAsync, _ => InlineFormattingUnavailable() );

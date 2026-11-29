@@ -1,10 +1,10 @@
 # StudioWindow V7.1 command coverage
 
-The native shell exposes 449 recorded placements and aliases across 343 distinct command or interaction IDs. Parameterized IDs describe a family of real values. Counts include direct native interactions such as gallery paging and window controls.
+The native shell exposes 450 recorded placements and aliases across 347 distinct command or interaction IDs. Parameterized IDs describe a family of real values. Counts include direct native interactions such as gallery paging and window controls.
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 284 | 5 | 54 | 59 |
+| 301 | 4 | 42 | 46 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -232,11 +232,12 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Source / Edit CSS | `stylesheet` | Revision, active resource or pending drafts | `StudioWindow.SourceEditing` | Implemented |
 | Source / Format source | `format-source` | Revision, active resource or pending drafts | `StudioWindow.SourceEditing` | Implemented |
 | Source / Clean HTML | `clean-html` | Revision, active resource or pending drafts | `StudioWindow.SourceEditing` | Implemented |
-| Source / Source scope / Current XHTML | `scope-current-xhtml` | Revision, active resource or pending drafts | `StudioWindow.RibbonCommands` | Implemented |
-| Source / Source scope / Whole book | `source-scope` | Editable | `StudioWindow.SourceEditing` | Partial [#277](https://github.com/VasoliChatGPTOrg/BookProof/issues/277) |
-| Source / Source scope / Selection | `source-scope` | Editable | `StudioWindow.SourceEditing` | Partial [#277](https://github.com/VasoliChatGPTOrg/BookProof/issues/277) |
+| Source / Source scope / Current XHTML | `scope-current-xhtml` | Editable | `StudioWindow.SetSourceScope` | Implemented |
+| Source / Source scope / Whole book | `scope-source-book` | Editable | `StudioWindow.SetSourceScope` | Implemented |
+| Source / Command search / Source scope | `source-scope` | Editable | `StudioWindow.SelectSourceScopeAsync` | Implemented |
+| Source / Source scope / Selection | `scope-source-selection` | Editable | `StudioWindow.SetSourceScope` | Implemented |
 | Drafts / Apply drafts | `apply-drafts` | Revision, active resource or pending drafts | `StudioWindow.WorkspaceRibbon` | Implemented |
-| Drafts / Apply drafts options / Apply selected | `apply-selected-drafts` | Editable | `StudioWindow.SourceEditing` | Missing [#278](https://github.com/VasoliChatGPTOrg/BookProof/issues/278) |
+| Drafts / Apply drafts options / Apply selected | `apply-selected-drafts` | Editable | `StudioWindow.ApplySelectedSourceDraftsAsync` | Implemented |
 | Drafts / Apply drafts options / Apply all | `apply-drafts` | Revision, active resource or pending drafts | `StudioWindow.WorkspaceRibbon` | Implemented |
 | Drafts / Drafts (3) | `drafts` | Revision, active resource or pending drafts | `StudioWindow.PendingDrafts` | Implemented |
 | Drafts / Discard draft | `discard-draft` | Revision, active resource or pending drafts | `StudioWindow.SourceEditing` | Implemented |
@@ -252,8 +253,8 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Package / Manifest | `edit-manifest` | Revision | `StudioWindow.Contents` | Missing [#276](https://github.com/VasoliChatGPTOrg/BookProof/issues/276) |
 | Package / Identifiers | `metadata` | Revision, active resource or pending drafts | `StudioWindow.Metadata` | Implemented |
 | Validation / Validate EPUB | `validation` | Revision, active resource or pending drafts | `StudioWindow.Review` | Implemented |
-| Validation / Profile / EPUB 3 | `validation-epub3` | Revision | `StudioWindow.ExportValidationReportAsync` | Missing [#280](https://github.com/VasoliChatGPTOrg/BookProof/issues/280) |
-| Validation / Profile / EPUB 2 | `validation-epub2` | Revision | `StudioWindow.ExportValidationReportAsync` | Missing [#279](https://github.com/VasoliChatGPTOrg/BookProof/issues/279) |
+| Validation / Profile / EPUB 3 | `validation-epub3` | Revision | `StudioWindow.ExportValidationReportAsync` | Implemented [#280](https://github.com/VasoliChatGPTOrg/BookProof/issues/280) |
+| Validation / Profile / EPUB 2 | `validation-epub2` | Revision | `StudioWindow.ExportValidationReportAsync` | Implemented [#279](https://github.com/VasoliChatGPTOrg/BookProof/issues/279) |
 | Validation / Profile / Custom… | `validation-profile` | Revision, active resource or pending drafts | `StudioWindow.Review` | Implemented |
 | Validation / Export report / HTML | `report-html` | Revision | `StudioWindow.ExportValidationReportAsync` | Implemented [#281](https://github.com/VasoliChatGPTOrg/BookProof/issues/281) |
 | Validation / Export report / JSON | `report` | Revision, active resource or pending drafts | `StudioWindow.FileOperations` | Implemented |
@@ -278,7 +279,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Language / Selection language | `document-language` | Revision, selected text or active finding | `StudioWindow.Review` | Implemented |
 | Language / Selection language | `proof-no-language` | Revision | `StudioWindow.Validation` | Missing [#294](https://github.com/VasoliChatGPTOrg/BookProof/issues/294) |
 | Language / Detect language | `detect-language` | Revision | `StudioWindow.Validation` | Missing [#291](https://github.com/VasoliChatGPTOrg/BookProof/issues/291) |
-| Language / Book languages | `book-languages` | Revision | `StudioWindow.Validation` | Missing [#292](https://github.com/VasoliChatGPTOrg/BookProof/issues/292) |
+| Language / Book languages | `book-languages` | Revision | `StudioWindow.Validation` | Implemented [#292](https://github.com/VasoliChatGPTOrg/BookProof/issues/292) |
 | Language / Manage languages | `manage-languages` | Revision | `StudioWindow.Validation` | Missing [#293](https://github.com/VasoliChatGPTOrg/BookProof/issues/293) |
 | Dictionaries / Add word / Project dictionary | `add-project-word` | Revision | `StudioWindow.Validation` | Missing [#295](https://github.com/VasoliChatGPTOrg/BookProof/issues/295) |
 | Dictionaries / Add word / Personal dictionary | `add-personal-word` | Revision | `StudioWindow.Validation` | Missing [#296](https://github.com/VasoliChatGPTOrg/BookProof/issues/296) |
@@ -291,17 +292,17 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Dictionaries / AutoCorrect / Replacement lists… | `autocorrect-list` | Revision | `StudioWindow.Validation` | Missing [#303](https://github.com/VasoliChatGPTOrg/BookProof/issues/303) |
 | Dictionaries / AutoCorrect / AutoCorrect options… | `autocorrect-options` | Revision | `StudioWindow.Validation` | Missing [#304](https://github.com/VasoliChatGPTOrg/BookProof/issues/304) |
 | Text cleanup / Fix OCR errors | `typography` | Revision, selected text or active finding | `StudioWindow.Typography` | Implemented |
-| Text cleanup / Dehyphenate | `dehyphenate` | Revision | `StudioWindow.Validation` | Missing [#305](https://github.com/VasoliChatGPTOrg/BookProof/issues/305) |
+| Text cleanup / Dehyphenate | `dehyphenate` | Revision | `StudioWindow.Validation` | Implemented [#305](https://github.com/VasoliChatGPTOrg/BookProof/issues/305) |
 | Text cleanup / Normalize typography | `typography` | Revision, selected text or active finding | `StudioWindow.Typography` | Implemented |
 | Text cleanup / Cleanup / Unicode normalization | `cleanup-unicode` | Revision | `StudioWindow.Validation` | Implemented [#307](https://github.com/VasoliChatGPTOrg/BookProof/issues/307) |
-| Text cleanup / Cleanup / Whitespace cleanup | `cleanup-whitespace` | Revision | `StudioWindow.Validation` | Missing [#308](https://github.com/VasoliChatGPTOrg/BookProof/issues/308) |
-| Text cleanup / Cleanup / Ligatures | `cleanup-ligatures` | Revision | `StudioWindow.Validation` | Missing [#306](https://github.com/VasoliChatGPTOrg/BookProof/issues/306) |
-| Text cleanup / Cleanup / Mixed alphabets | `cleanup-mixed` | Revision | `StudioWindow.Validation` | Missing [#309](https://github.com/VasoliChatGPTOrg/BookProof/issues/309) |
-| Text cleanup / Cleanup / Repeated text | `cleanup-repeated` | Revision | `StudioWindow.Validation` | Missing [#310](https://github.com/VasoliChatGPTOrg/BookProof/issues/310) |
-| Text cleanup / Cleanup / Confusable characters | `cleanup-confusables` | Revision | `StudioWindow.Validation` | Missing [#311](https://github.com/VasoliChatGPTOrg/BookProof/issues/311) |
-| Text cleanup / Transliterate / Latin → Cyrillic | `transliterate` | Revision | `StudioWindow.Validation` | Missing [#312](https://github.com/VasoliChatGPTOrg/BookProof/issues/312) |
-| Text cleanup / Transliterate / Cyrillic → Latin | `transliterate` | Revision | `StudioWindow.Validation` | Missing [#312](https://github.com/VasoliChatGPTOrg/BookProof/issues/312) |
-| Text cleanup / Transliterate / Options… | `transliterate` | Revision | `StudioWindow.Validation` | Missing [#312](https://github.com/VasoliChatGPTOrg/BookProof/issues/312) |
+| Text cleanup / Cleanup / Whitespace cleanup | `cleanup-whitespace` | Revision | `StudioWindow.Validation` | Implemented [#308](https://github.com/VasoliChatGPTOrg/BookProof/issues/308) |
+| Text cleanup / Cleanup / Ligatures | `cleanup-ligatures` | Revision | `StudioWindow.PreviewProofingLigaturesAsync` | Implemented |
+| Text cleanup / Cleanup / Mixed alphabets | `cleanup-mixed` | Revision | `StudioWindow.Validation` | Implemented [#309](https://github.com/VasoliChatGPTOrg/BookProof/issues/309) |
+| Text cleanup / Cleanup / Repeated text | `cleanup-repeated` | Revision | `StudioWindow.Validation` | Implemented [#310](https://github.com/VasoliChatGPTOrg/BookProof/issues/310) |
+| Text cleanup / Cleanup / Confusable characters | `cleanup-confusables` | Revision | `StudioWindow.Validation` | Implemented [#311](https://github.com/VasoliChatGPTOrg/BookProof/issues/311) |
+| Text cleanup / Transliterate / Latin → Cyrillic | `transliterate-to-cyrillic` | Revision | `StudioWindow.Validation` | Implemented [#312](https://github.com/VasoliChatGPTOrg/BookProof/issues/312) |
+| Text cleanup / Transliterate / Cyrillic → Latin | `transliterate-to-latin` | Revision | `StudioWindow.Validation` | Implemented [#312](https://github.com/VasoliChatGPTOrg/BookProof/issues/312) |
+| Text cleanup / Transliterate / Options… | `transliterate` | Revision | `StudioWindow.Validation` | Implemented [#312](https://github.com/VasoliChatGPTOrg/BookProof/issues/312) |
 | Issues / Previous issue | `issue-navigation` | Revision | `StudioWindow.Validation` | Partial [#313](https://github.com/VasoliChatGPTOrg/BookProof/issues/313) |
 | Issues / Next issue | `issue-navigation` | Revision | `StudioWindow.Validation` | Partial [#313](https://github.com/VasoliChatGPTOrg/BookProof/issues/313) |
 | Issues / Issue filter / All issues | `issue-navigation` | Revision | `StudioWindow.Validation` | Partial [#313](https://github.com/VasoliChatGPTOrg/BookProof/issues/313) |
@@ -489,7 +490,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Image / Alt text | `insert-image` | Selected image | `StudioWindow.ImageEditing` | Implemented |
 | Image / Caption | `insert-caption` | Editable | `StudioWindow.TableEditing` | Missing [#263](https://github.com/VasoliChatGPTOrg/BookProof/issues/263) |
 | Layout / Size | `insert-image` | Selected image | `StudioWindow.ImageEditing` | Implemented |
-| Layout / Alignment | `image-align` | Image | `StudioWindow.EditImageAsync` | Missing [#338](https://github.com/VasoliChatGPTOrg/BookProof/issues/338) |
+| Layout / Alignment | `image-align` | Image | `StudioWindow.AlignImageAsync` | Implemented |
 | Layout / Remove image | `image-remove` | Editable image in Revision | `StudioWindow.ImageEditing` | Implemented [#339](https://github.com/VasoliChatGPTOrg/BookProof/issues/339) |
 
 ## Footnote
@@ -514,7 +515,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Group / control | Stable ID | Eligibility | Production owner | Status and issue |
 | --- | --- | --- | --- | --- |
 | Editing / Format source | `format-source` | Focused source editor | `StudioWindow.SourceEditing` | Implemented |
-| Editing / Apply draft | `apply-selected-drafts` | Editable | `StudioWindow.SourceEditing` | Missing [#278](https://github.com/VasoliChatGPTOrg/BookProof/issues/278) |
+| Editing / Apply draft | `apply-selected-drafts` | Editable | `StudioWindow.ApplySelectedSourceDraftsAsync` | Implemented |
 | Editing / Discard draft | `discard-draft` | Focused source editor | `StudioWindow.SourceEditing` | Implemented |
 | Navigation / Go to line | `source-go-line` | Focused source editor | `StudioWindow.SourceEditing` | Implemented |
 | Navigation / Find in source | `source-find` | Focused source editor | `StudioWindow.SourceEditing` | Implemented |

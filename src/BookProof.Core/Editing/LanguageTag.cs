@@ -60,6 +60,20 @@ public static class LanguageTag
         return IsPrivateUseSingleton( parts[ 0 ] ) ? PrivateUseTag( parts ) : new SubtagReader( parts ).LanguageTag();
     }
 
+    internal static string? NormalizeOrNull( string? value )
+    {
+        if ( string.IsNullOrWhiteSpace( value ) )
+            return null;
+        try
+        {
+            return Normalize( value );
+        }
+        catch ( InvalidDataException )
+        {
+            return null;
+        }
+    }
+
     private static string PrivateUseTag( string[] parts ) => parts.Length < 2 ? throw Invalid() : string.Join( '-', parts.Select( Lower ) );
 
     /// <summary>Reads the RFC 5646 langtag production in subtag order and applies conventional casing.</summary>

@@ -33,6 +33,20 @@ jobs:
       version: ${{ steps.version.outputs.version }}
       runtimes: ${{ steps.version.outputs.runtimes }}
     steps:
+      - name: Recover an abandoned main checkout lock
+        if: ${{ runner.environment == 'self-hosted' && github.ref == 'refs/heads/main' }}
+        shell: bash
+        run: |
+          lock="$GITHUB_WORKSPACE/.git/refs/heads/main.lock"
+          if [[ ! -f "$lock" || -L "$lock" || -z "$(find "$lock" -maxdepth 0 -type f -mmin +1 -print)" ]]; then
+            exit 0
+          fi
+          if pgrep -x git >/dev/null; then
+            exit 0
+          fi
+          # Git is idle and the runner retained this lock from an interrupted checkout.
+          recovered="$(mktemp -d "$RUNNER_TEMP/bookproof-checkout.XXXXXX")"
+          mv -- "$lock" "$recovered/main.lock"
       - uses: actions/checkout@v7
       - name: Generate major.minor.modification.build
         id: version

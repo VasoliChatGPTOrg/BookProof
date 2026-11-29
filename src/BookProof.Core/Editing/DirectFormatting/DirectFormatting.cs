@@ -12,8 +12,53 @@ public static class DirectFormatting
             throw new InvalidDataException( ErrorText.SelectDirectFormattingProperties );
         }
 
-        var probe = new NamedStyle( "direct", "direct", null, "direct", properties.ToDictionary( StringComparer.Ordinal ) );
-        return BookStyles.Validate( probe ).Properties.ToImmutableSortedDictionary( StringComparer.Ordinal );
+        var ordinary = properties.Where( pair => !IsImageLayout( pair ) ).ToDictionary( StringComparer.Ordinal );
+        var probe = new NamedStyle( "direct", "direct", null, "direct", ordinary );
+        return BookStyles.Validate( probe ).Properties.Concat( properties.Where( IsImageLayout ) ).ToImmutableSortedDictionary( StringComparer.Ordinal );
+    }
+
+    private static bool IsImageLayout( KeyValuePair<string, string> pair ) => pair.Key switch
+    {
+        CssProperties.Display => pair.Value == "block",
+        CssProperties.MarginLeft or CssProperties.MarginRight => pair.Value == "auto",
+        _ => false
+    };
+
+    internal static async Task<SourceStructureResult> ImageAsync( Book book, string path, string source, int anchor, int active,
+        string alignment, ValidationProfile profile, CancellationToken ct )
+    {
+        if ( book.GetDocumentSource( path ) != source )
+        {
+            throw new BookOperationRefusedException( ErrorText.ImageContextChanged );
+        }
+        var target = SourceImages.AlignmentTarget( source, anchor, active, ct )
+                    ?? throw new InvalidDataException( ErrorText.PlaceImageCaretOrSelectImage );
+        if ( alignment is not ( "left" or "center" or "right" ) )
+        {
+            throw new InvalidDataException( ErrorText.Format( ErrorText.UnsupportedValue, CssProperties.TextAlign, alignment ) );
+        }
+        var properties = new Dictionary<string, string>( StringComparer.Ordinal );
+        if ( target.Local == HtmlTags.Figure )
+        {
+            properties.Add( CssProperties.TextAlign, alignment );
+        }
+        else
+        {
+            properties.Add( CssProperties.Display, "block" );
+            properties.Add( CssProperties.MarginLeft, alignment == "left" ? "0" : "auto" );
+            properties.Add( CssProperties.MarginRight, alignment == "right" ? "0" : "auto" );
+        }
+        var ( existing, layer, style, legacy ) = Prepare( book, properties, profile, ct );
+        var classes = layer.RewriteClasses( GeneratedStyleNormalization.Tokens( target ), style, legacy );
+        var change = SourceClassEditing.Replace( source, target, classes, ErrorText.InlineFormattingChange );
+        var preview = SourceCleanupPreview.Apply( source, change is null ? [] : [ change ], ct );
+        var link = SourceStylesheetLink.Preview( path, preview.After, layer.Path, ct );
+        int Map( int offset ) => link.MapOffset( preview.MapOffset( offset ) );
+        await book.ReplaceDocumentSourceAsync( path, link.After, ct ).ConfigureAwait( false );
+        layer.Save( book );
+        DirectFormattingCascade.Image( book, path, link.After, Map( target.Start ), layer, style, ct );
+        EditConformance.ThrowIfIntroduced( existing, book, profile, ct );
+        return new( link.After, Map( anchor ), Map( active ) );
     }
 
     internal static async Task<SourceStructureResult> TextAsync( Book book, CharacterTarget target,
