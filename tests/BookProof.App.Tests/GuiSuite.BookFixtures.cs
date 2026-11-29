@@ -87,7 +87,7 @@ internal sealed partial class GuiSuite
         return OpenRevision( book );
     }
 
-    private static void CheckTwoChapterSources( StudioWindow studio, string first, string second )
+    private void CheckTwoChapterSources( StudioWindow studio, string first, string second )
     {
         var book = studio.Session.Project.After!;
         Check( book.GetDocumentSource( "book.xhtml" ) == first );
