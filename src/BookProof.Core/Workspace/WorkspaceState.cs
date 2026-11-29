@@ -193,6 +193,7 @@ public sealed partial class WorkspaceState
     public ProofingSettings Proofing { get; set; } = new();
     public List<ProofingIgnoreRule> ProofingIgnoreRules { get; set; } = [];
     public List<ProofingExclusion> ProofingExclusions { get; set; } = [];
+    public List<ProofingRuleSetting> DisabledProofingRules { get; set; } = [];
     public bool PdfFocused { get; set; }
     public bool InspectorPinned { get; set; }
     public bool InspectorHidden { get; set; }

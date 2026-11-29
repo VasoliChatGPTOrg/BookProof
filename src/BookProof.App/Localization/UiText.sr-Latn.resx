@@ -7014,4 +7014,13 @@ Revizija: {1}</value>
   <data name="ProofingRangeRestored" xml:space="preserve">
     <value>Ovaj opseg ponovo koristi nasleđenu proveru.</value>
   </data>
+  <data name="ProofingRulesAllLanguages" xml:space="preserve">
+    <value>Svi jezici</value>
+  </data>
+  <data name="ProofingRulesHelp" xml:space="preserve">
+    <value>Izaberite dijagnostička pravila za sve jezike ili za određeni jezik u ovom projektu.</value>
+  </data>
+  <data name="ProofingLigatureRule" xml:space="preserve">
+    <value>Tipografske ligature</value>
+  </data>
 </root>

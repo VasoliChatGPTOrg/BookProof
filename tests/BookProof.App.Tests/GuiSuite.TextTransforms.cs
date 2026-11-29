@@ -27,6 +27,7 @@ internal sealed partial class GuiSuite
         }
         Test( "Mixed script suggestions navigate to the original word without editing it", NavigateMixedScript );
         Test( "Dismissing one repeated passage leaves the other finding and the draft intact", DismissRepeatedPassage );
+        Test( "Disabling a proofing rule leaves other current candidates available and persists across reopen", CheckProofingRules );
         Test( "Proofing exclusion persists across reopen without altering author language or nearby findings", CheckProofingExclusion );
         Test( "Manage ignores reveals current source and restores candidates only after confirmed removal", CheckManageProofingIgnores );
         Test( "Ignore all persists a rule and leaves the same OCR word visible in another language", CheckIgnoreMatchingProofingIssues );
@@ -39,6 +40,28 @@ internal sealed partial class GuiSuite
         Test( "Language inventory opens the selected content range without editing the book", NavigateLanguageRange );
         Test( "Review ligatures respect scope and language, and undo accepted edits across files together", ReviewScopedLigatures );
         Test( "Source scope limits formatting to selected tags and previews whole-book cleanup with Cancel and Undo", ScopeSourceChanges );
+    }
+
+    private void CheckProofingRules()
+    {
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Rules</title></head><body><p>ﬀ and exam-\nple.</p></body></html>";
+        var studio = OpenRevisionSource( source );
+        Check( ReadProofingCandidates( studio ).Length == 2 );
+        foreach ( var answer in new[] { UiText.Cancel, UiText.Apply } )
+        {
+            var ( dialog, command ) = OpenTextDialog<ProofingRulesDialog>( studio, "proof-rules" );
+            var rule = dialog.GetVisualDescendants().OfType<CheckBox>().Single( box => Equals( box.Content, UiText.ProofingLigatureRule ) );
+            rule.IsChecked = false;
+            InvokeTextDialogButton( dialog, answer, command );
+            Check( studio.State.DisabledProofingRules.Count == ( answer == UiText.Cancel ? 0 : 1 ) );
+        }
+        Check( ReadProofingCandidates( studio, "issue-navigation" ).Single().OcrArtifact == OcrArtifact.LineWrap );
+        var path = Path.Combine( temp, "proofing-rules.bookproof" );
+        Pump( studio.SaveProjectToAsync( path ) );
+        Pump( studio.LoadProjectLiveAsync( path ) );
+        Check( ReadProofingCandidates( studio ).Single().OcrArtifact == OcrArtifact.LineWrap );
+        Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source && studio.Session.HistoryCount == 0 );
+        studio.CloseTestSession();
     }
 
     private void CheckProofingExclusion()
@@ -98,9 +121,9 @@ internal sealed partial class GuiSuite
         }
     }
 
-    private ProofingDiagnostic[] ReadProofingCandidates( StudioWindow studio )
+    private ProofingDiagnostic[] ReadProofingCandidates( StudioWindow studio, string command = "proof-check" )
     {
-        var ( dialog, check ) = OpenTextDialog<ProofingResultsDialog>( studio, "proof-check" );
+        var ( dialog, check ) = OpenTextDialog<ProofingResultsDialog>( studio, command );
         var candidates = dialog.GetVisualDescendants().OfType<ListBox>().Single().Items.OfType<ViewChoice<ProofingDiagnostic>>().Select( row => row.Value ).ToArray();
         InvokeTextDialogButton( dialog, UiText.Cancel, check );
         return candidates;

@@ -6,13 +6,9 @@ public sealed partial class StudioWindow
 {
     private sealed record IgnoreEntry( string Caption, ProofingIgnoreRule? Rule = null, SuppressedProofingOccurrence? Occurrence = null );
 
-    private Task ManageProofingIgnoresAsync() => _sourceEdits.RunAsync( async work =>
+    private Task ManageProofingIgnoresAsync() => RunProofingProjectDialogAsync( "manage-ignore",
+        async ( session, book, Current, token ) =>
     {
-        if ( CommandRefused( "manage-ignore" ) )
-            return;
-        var session = Session;
-        var version = session.ChangeVersion;
-        var book = session.Project.After!;
         var entries = State.ProofingIgnoreRules
             .Select( rule => new IgnoreEntry( RuleCaption( rule ), Rule: rule ) )
             .Concat(
@@ -27,7 +23,7 @@ public sealed partial class StudioWindow
         {
             if ( selected is not null )
             {
-                await RevealIgnoredProofingSourceAsync( book, selected, Current, work.Token );
+                await RevealIgnoredProofingSourceAsync( book, selected, Current, token );
             }
             return;
         }
@@ -41,9 +37,6 @@ public sealed partial class StudioWindow
         if ( await confirmation.ShowDialog<ConfirmationChoice>( this ) != ConfirmationChoice.Discard || !Current() )
             return;
         RemoveProofingIgnores( all ? entries : [ selected! ] );
-
-        bool Current() => work.IsCurrent && !_closed && ReferenceEquals( session, Session ) && ReferenceEquals( book, Session.Project.After ) &&
-            version == session.ChangeVersion;
     } );
 
     private void RemoveProofingIgnores( IEnumerable<IgnoreEntry> entries )

@@ -7014,4 +7014,13 @@ Revision: {1}</value>
   <data name="ProofingRangeRestored" xml:space="preserve">
     <value>This range follows inherited proofing again.</value>
   </data>
+  <data name="ProofingRulesAllLanguages" xml:space="preserve">
+    <value>All languages</value>
+  </data>
+  <data name="ProofingRulesHelp" xml:space="preserve">
+    <value>Choose which diagnostic rules run for all languages or for a specific language in this project.</value>
+  </data>
+  <data name="ProofingLigatureRule" xml:space="preserve">
+    <value>Presentation ligatures</value>
+  </data>
 </root>

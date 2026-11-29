@@ -10,8 +10,16 @@ public sealed partial class StudioWindow
         if ( CommandRefused( "proof-ocr" ) )
             return;
         var request = CaptureProofingScope();
+        var disabled = State.DisabledProofingRules.ToArray();
+        var language = request.Book.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value;
+        var settings = new ProofingSettings( CheckTypography: false );
         var findings = await Task.Run( () => request.Sources.SelectMany( source =>
-            source.Included( OcrFindings.Read( source.Text, source.Anchor, source.Active, work.Token ), finding => finding.Range ).Select( finding => ( source.Path, Finding: finding ) ) ).ToArray(),
+        {
+            var scanned = ProofingRun.Inspect( source.Path, source.Text, source.Anchor, source.Active, language, settings, work.Token );
+            return source.Included( scanned, finding => finding.Range )
+                .Where( finding => finding.OcrArtifact is not null && !disabled.Any( rule => rule.Blocks( finding ) ) )
+                .Select( finding => ( finding.Path, Finding: new OcrFinding( finding.Range, finding.Evidence, finding.OcrArtifact!.Value ) ) );
+        } ).ToArray(),
             work.Token );
         if ( !Current() )
             return;
