@@ -57,20 +57,7 @@ public static partial class BookPalette
     internal static void Remove( Book book )
     {
         var path = StylesheetPath( book ) ?? throw new BookOperationRefusedException( ErrorText.TheBookHasNoOwnPalette );
-        foreach ( var document in book.AllDocuments )
-        {
-            var href = SourceNavigation.Relative( document.Path, path );
-            if ( document.Dom.Head?.QuerySelectorAll( HtmlTags.Link ).Where( link => link.GetAttribute( MarkupAttributes.Href ) == href ).ToArray() is not { Length: > 0 } links )
-                continue;
-            document.Edit( _ =>
-            {
-                foreach ( var link in links )
-                {
-                    link.Remove();
-                }
-            } );
-        }
-
+        BookStyles.UnlinkEverywhere( book, path );
         BookFiles.Remove( book, path );
     }
 

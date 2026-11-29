@@ -6870,4 +6870,7 @@ Revizija: {1}</value>
   <data name="BookPaletteNameTaken" xml:space="preserve">
     <value>Paleta sa ovim nazivom već postoji.</value>
   </data>
+  <data name="OriginalBookDesignRestored" xml:space="preserve">
+    <value>Originalni stil knjige je vraćen; izmene teksta od tada su zadržane.</value>
+  </data>
 </root>

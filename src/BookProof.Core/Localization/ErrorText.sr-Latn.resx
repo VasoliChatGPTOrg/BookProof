@@ -1463,4 +1463,10 @@ POSLE
   <data name="DamagedBookPalettes" xml:space="preserve">
     <value>Katalog paleta {0} je oštećen.</value>
   </data>
+  <data name="TheBookHasNoOriginalDesign" xml:space="preserve">
+    <value>Od otvaranja knjige u BookProof-u nije primenjen nijedan dizajn, pa nema originalnog dizajna za vraćanje.</value>
+  </data>
+  <data name="DamagedBookDesignOrigin" xml:space="preserve">
+    <value>Zapis originalnog dizajna {0} je oštećen.</value>
+  </data>
 </root>

@@ -1463,4 +1463,10 @@ AFTER
   <data name="DamagedBookPalettes" xml:space="preserve">
     <value>The palette catalog {0} is damaged.</value>
   </data>
+  <data name="TheBookHasNoOriginalDesign" xml:space="preserve">
+    <value>No design has been applied since the book was opened in BookProof, so there is no original design to restore.</value>
+  </data>
+  <data name="DamagedBookDesignOrigin" xml:space="preserve">
+    <value>The original design record {0} is damaged.</value>
+  </data>
 </root>

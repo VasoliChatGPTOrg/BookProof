@@ -175,4 +175,13 @@ public sealed partial class EditingSession
             ErrorText.TheBookChangedBeforeThePaletteWasApplied,
             ct );
     }
+
+    /// <summary>Restores the styling the book had before its first design, keeping every text edit, in one undoable transaction.</summary>
+    public Task RestoreOriginalDesignAsync( CancellationToken ct = default ) => RevisionTransactionAsync( ( book, _ ) =>
+    {
+        BookDesignOrigin.Restore( book );
+        return Task.CompletedTask;
+    },
+        ErrorText.TheBookChangedBeforeThePaletteWasApplied,
+        ct );
 }

@@ -4,7 +4,7 @@ The native shell exposes 450 recorded placements and aliases across 347 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 317 | 2 | 28 | 30 |
+| 318 | 2 | 27 | 29 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -171,7 +171,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Colors / Use design colors | `use-design-colors` | Revision | `BookThemes.Change` | Implemented [#257](https://github.com/VasoliChatGPTOrg/BookProof/issues/257) |
 | Apply / Apply theme | `apply-book-design` | Revision EPUB / editable definition | `StudioWindow.DesignGallery` | Implemented |
 | Apply / Preview | `preview-book-design` | Revision EPUB / editable definition | `StudioWindow.DesignGallery` | Implemented |
-| Apply / Restore original | `restore-book-design` | Revision | `BookThemes.Change` | Missing [#258](https://github.com/VasoliChatGPTOrg/BookProof/issues/258) |
+| Apply / Restore original | `restore-book-design` | Revision | `BookThemes.Change` | Implemented [#258](https://github.com/VasoliChatGPTOrg/BookProof/issues/258) |
 | Theme definitions / New theme | `new-book-design` | Revision EPUB / candidate definition | `StudioWindow.DesignGallery` | Implemented |
 | Theme definitions / Edit theme | `edit-book-design` | Revision EPUB / candidate definition | `StudioWindow.DesignGallery` | Implemented |
 | Theme definitions / Duplicate | `duplicate-book-design` | Revision EPUB / candidate definition | `StudioWindow.DesignGallery` | Implemented |

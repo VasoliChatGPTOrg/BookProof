@@ -241,6 +241,26 @@ public static class BookStyles
         return definition.Path;
     }
 
+    /// <summary>Removes the links to the stylesheet from every XHTML head except those of <paramref name="keep"/>.</summary>
+    internal static void UnlinkEverywhere( Book book, string path, IReadOnlySet<string>? keep = null )
+    {
+        foreach ( var document in book.AllDocuments )
+        {
+            if ( keep?.Contains( document.Path ) == true )
+                continue;
+            var href = SourceNavigation.Relative( document.Path, path );
+            if ( document.Dom.Head?.QuerySelectorAll( HtmlTags.Link ).Where( link => link.GetAttribute( MarkupAttributes.Href ) == href ).ToArray() is not { Length: > 0 } links )
+                continue;
+            document.Edit( _ =>
+            {
+                foreach ( var link in links )
+                {
+                    link.Remove();
+                }
+            } );
+        }
+    }
+
     /// <summary>Links the stylesheet at the end of every XHTML head that does not link it yet, so it follows the stylesheets already there.</summary>
     internal static void LinkEverywhere( Book book, string path )
     {

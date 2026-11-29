@@ -1,0 +1,94 @@
+using System.Text.Json;
+
+namespace BookProof.Core;
+
+/// <summary>
+/// The book's styling before its first design: the named-styles stylesheet (or its absence) with the documents that linked it, and the
+/// palette stylesheet. It is stored in the book, so it survives saving the project, and restoring it changes only stylesheets and their
+/// links, never the text.
+/// </summary>
+public static class BookDesignOrigin
+{
+    private const string Format = "BookProof design origin v1";
+    private const string Stem = "Styles/bookproof-design-origin";
+    private const string ManifestIdStem = "bookproof-design-origin";
+
+    private sealed record Snapshot( string Format, string ManagedPath, string? Managed, ImmutableArray<string> LinkedDocuments, string? PalettePath, string? Palette );
+
+    /// <summary>Whether the book remembers the styling it had before its first design.</summary>
+    public static bool IsAvailable( Book book ) => Read( book ) is not null;
+
+    /// <summary>Records the current styling unless an earlier design already recorded the original one.</summary>
+    internal static void CaptureIfMissing( Book book )
+    {
+        if ( Read( book ) is not null || !book.IsEpub || book.PackagePath is null )
+            return;
+        var managed = BookStyles.ManagedStylesheetPath( book );
+        var exists = book.Resources.TryGetValue( managed, out var managedBytes );
+        var linked = exists
+            ? book.AllDocuments.Where( document => Book.LocalStylesheetPaths( document.Dom, document.Path ).Contains( managed, StringComparer.Ordinal ) ).Select( document => document.Path )
+            : [];
+        var palette = BookPalette.StylesheetPath( book );
+        var snapshot = new Snapshot( Format,
+            managed,
+            exists ? Convert.ToBase64String( managedBytes.AsSpan() ) : null,
+            [ .. linked ],
+            palette,
+            palette is null ? null : Convert.ToBase64String( book.Resources[ palette ].AsSpan() ) );
+        var path = BookAssets.AvailablePath( book, Stem, EpubFormat.JsonExtension );
+        book.Resources[ path ] = [ .. JsonSerializer.SerializeToUtf8Bytes( snapshot ) ];
+        BookAssets.Register( book, path, EpubFormat.Json, ManifestIdStem );
+    }
+
+    /// <summary>Puts the recorded named-styles and palette stylesheets back and forgets the record.</summary>
+    internal static void Restore( Book book )
+    {
+        var ( path, snapshot ) = Read( book ) ?? throw new BookOperationRefusedException( ErrorText.TheBookHasNoOriginalDesign );
+        if ( snapshot.Managed is { } managed )
+        {
+            book.Resources[ snapshot.ManagedPath ] = [ .. Convert.FromBase64String( managed ) ];
+            BookStyles.UnlinkEverywhere( book, snapshot.ManagedPath, snapshot.LinkedDocuments.ToHashSet( StringComparer.Ordinal ) );
+        }
+        else if ( book.Resources.ContainsKey( snapshot.ManagedPath ) )
+        {
+            BookStyles.UnlinkEverywhere( book, snapshot.ManagedPath );
+            BookFiles.Remove( book, snapshot.ManagedPath );
+        }
+
+        if ( snapshot.Palette is { } palette && snapshot.PalettePath is { } palettePath )
+        {
+            if ( BookPalette.StylesheetPath( book ) is { } current && current != palettePath )
+            {
+                BookPalette.Remove( book );
+            }
+
+            book.Resources[ palettePath ] = [ .. Convert.FromBase64String( palette ) ];
+            BookAssets.Register( book, palettePath, EpubFormat.Css, "bookproof-palette" );
+            BookStyles.LinkEverywhere( book, palettePath );
+        }
+        else if ( BookPalette.StylesheetPath( book ) is not null )
+        {
+            BookPalette.Remove( book );
+        }
+
+        BookFiles.Remove( book, path );
+    }
+
+    private static ( string Path, Snapshot Snapshot )? Read( Book book )
+    {
+        foreach ( var ( path, bytes ) in BookAssets.JsonCatalogs( book, "{\"Format\":\"" + Format + "\"," ) )
+        {
+            try
+            {
+                if ( JsonSerializer.Deserialize<Snapshot>( bytes.AsSpan() ) is { Format: Format, ManagedPath: not null, LinkedDocuments.IsDefault: false } snapshot )
+                    return ( path, snapshot );
+            }
+            catch ( Exception error ) when ( error is JsonException or FormatException )
+            {
+                throw new InvalidDataException( ErrorText.Format( ErrorText.DamagedBookDesignOrigin, path ), error );
+            }
+        }
+
+        return null;
+    }
+}

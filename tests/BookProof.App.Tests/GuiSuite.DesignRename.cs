@@ -107,5 +107,22 @@ internal sealed partial class GuiSuite
             Check( BookPalette.Read( studio.Session.Project.After! ) is { Name: "House" } && offered.Any( option => option.Caption == "House" ), "The custom palette was not applied or offered again" );
             UndoRestoresPackage( studio, package, original, 1 );
         } );
+
+        Test( "Restore original design is offered only after a design, restores the pre-design styling and undoes", CheckRestoreOriginalDesign );
+    }
+
+    private void CheckRestoreOriginalDesign()
+    {
+        var ( studio, package, original ) = OpenContentsPackage();
+        Check( studio.SearchCommandsFor( "restore-book-design" ).Single( match => match.Id == "restore-book-design" ).DisabledReason is not null, "Restore was offered before any design" );
+        Execute( studio, "apply-design:" + BookThemes.Presets[ 2 ].Id );
+        Check( BookDesignOrigin.IsAvailable( studio.Session.Project.After! ), "Applying a design did not record the original styling" );
+        Execute( studio, "restore-book-design" );
+        Check( !BookDesignOrigin.IsAvailable( studio.Session.Project.After! ) && studio.Session.Project.After!.Resources[ package ].SequenceEqual( original )
+            && studio.GlobalStatus.Text == UiText.OriginalBookDesignRestored,
+            "The original styling was not restored: " + studio.GlobalStatus.Text );
+        Execute( studio, "undo" );
+        Check( BookDesignOrigin.IsAvailable( studio.Session.Project.After! ), "Undo did not bring the design back" );
+        UndoRestoresPackage( studio, package, original, 1 );
     }
 }

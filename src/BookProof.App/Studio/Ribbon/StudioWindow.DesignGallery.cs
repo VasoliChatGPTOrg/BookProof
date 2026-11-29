@@ -18,6 +18,8 @@ public sealed partial class StudioWindow
             () => RevisionUnavailable() ?? ( BookThemes.IsPreset( CurrentBookDesign() ) ? BookProof.Core.Localization.ErrorText.BuiltinBookThemesAreReadOnly : null ) );
         _commandRouter.Register( [ "new-book-design", "edit-book-design", "duplicate-book-design" ], EditDesignDefinitionAsync, _ => RevisionUnavailable() );
         _commandRouter.Register( "export-book-design", ExportBookDesignAsync, RevisionUnavailable );
+        _commandRouter.Register( "restore-book-design", RestoreOriginalDesignAsync,
+            () => RevisionUnavailable() ?? ( BookDesignOrigin.IsAvailable( Session.Project.After! ) ? null : BookProof.Core.Localization.ErrorText.TheBookHasNoOriginalDesign ) );
         _commandRouter.Register( "import-book-design", ImportBookDesignAsync, RevisionUnavailable );
         _commandRouter.Register( "rename-book-design", RenameBookDesignAsync,
             () => RevisionUnavailable() ?? ( BookThemes.IsPreset( CurrentBookDesign() ) ? BookProof.Core.Localization.ErrorText.BuiltinBookThemesAreReadOnly : null ) );
@@ -40,6 +42,15 @@ public sealed partial class StudioWindow
         await Session.ChangeBookThemeAsync( new( operation, definition ) );
         _candidateDesign = operation == BookThemeOperation.Delete ? null : id;
         await CompleteStyleManagementAsync( context, operation == BookThemeOperation.Delete ? UiText.BookThemeDeleted : UiText.BookThemeApplied );
+    }
+
+    /// <summary>Restores the stylesheets the book had before its first design; text edits made since then stay, and Undo brings the design back.</summary>
+    private async Task RestoreOriginalDesignAsync()
+    {
+        var context = CaptureStyleManagement();
+        await Session.RestoreOriginalDesignAsync();
+        _candidateDesign = null;
+        await CompleteStyleManagementAsync( context, UiText.OriginalBookDesignRestored );
     }
 
     /// <summary>

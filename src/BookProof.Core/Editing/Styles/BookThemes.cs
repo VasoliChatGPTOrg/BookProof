@@ -119,6 +119,7 @@ public static class BookThemes
         switch ( change.Operation )
         {
             case BookThemeOperation.Apply:
+                BookDesignOrigin.CaptureIfMissing( book );
                 Apply( book, theme );
                 break;
             case BookThemeOperation.Save:

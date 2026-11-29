@@ -6870,4 +6870,7 @@ Revision: {1}</value>
   <data name="BookPaletteNameTaken" xml:space="preserve">
     <value>A palette with this name already exists.</value>
   </data>
+  <data name="OriginalBookDesignRestored" xml:space="preserve">
+    <value>The book's original styling was restored; text edits made since then are kept.</value>
+  </data>
 </root>
