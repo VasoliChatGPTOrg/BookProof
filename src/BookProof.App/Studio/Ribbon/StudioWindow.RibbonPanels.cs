@@ -55,7 +55,7 @@ public sealed partial class StudioWindow
                 actions.Children.Add( Cmd( "export-dictionary", UiText.RibbonExport, "upload" ) );
                 break;
             case "history":
-                actions.Children.Add( Cmd( "history", UiText.History, "history" ) );
+                actions.Children.Add( HistoryPanelContent() );
                 break;
         }
         if ( gap is not null )

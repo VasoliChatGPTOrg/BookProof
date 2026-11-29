@@ -4,7 +4,7 @@ The native shell exposes 448 recorded placements and aliases across 339 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 241 | 6 | 92 | 98 |
+| 242 | 6 | 91 | 97 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -463,7 +463,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Dock panels / Show or hide dictionaries panel | `toggle-panel:dictionaries` | Window open | `DockWorkspace / StudioWindow.RibbonPanels` | Implemented |
 | Panel content / Dictionaries panel integration | `panel-dictionaries` | Always | `StudioWindow.PanelToggles` | Missing [#333](https://github.com/VasoliChatGPTOrg/BookProof/issues/333) |
 | Dock panels / Show or hide history panel | `toggle-panel:history` | Window open | `DockWorkspace / StudioWindow.RibbonPanels` | Implemented |
-| Panel content / History panel integration | `panel-history` | Always | `StudioWindow.PanelToggles` | Missing [#334](https://github.com/VasoliChatGPTOrg/BookProof/issues/334) |
+| Panel content / History panel integration | `panel-history` | Always | `StudioWindow.PanelToggles` | Implemented [#334](https://github.com/VasoliChatGPTOrg/BookProof/issues/334) |
 
 ## Table
 

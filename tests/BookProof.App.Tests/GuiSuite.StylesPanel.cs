@@ -13,6 +13,16 @@ internal sealed partial class GuiSuite
         .Select( row => row.Children.OfType<TextBlock>().Single().Text )
         .SingleOrDefault();
 
+    /// <summary>Runs the panel's own ribbon command and checks that it shows and selects the panel with <paramref name="content"/>.</summary>
+    private void ShowPanelByCommand( StudioWindow studio, string pane, Control content )
+    {
+        Execute( studio, "panel-" + pane );
+        studio.UpdateLayout();
+        var dock = studio.ToolDock!;
+        Check( !dock.IsHidden( pane ) && dock.IsSelected( pane ) && dock.ContentFor( pane ).GetLogicalDescendants().Contains( content ),
+            $"The {pane} panel command did not show the panel with its content" );
+    }
+
     private void StylesPanelChecks()
     {
         Test( "The Styles panel lists the book's styles with their use, applies them through the gallery commands and docks apart from the Inspector",
@@ -26,10 +36,7 @@ internal sealed partial class GuiSuite
             Check( dock.IsHidden( "styles" ) && !studio.SearchCommandsFor( "panel-styles" ).Any( match => match.Id == "panel-styles" && match.DisabledReason is not null ),
                 "The Styles panel was not a hidden, available panel at start" );
 
-            Execute( studio, "panel-styles" );
-            studio.UpdateLayout();
-            Check( !dock.IsHidden( "styles" ) && dock.IsSelected( "styles" ) && dock.ContentFor( "styles" ).GetLogicalDescendants().Contains( studio.StylesPanelList ),
-                "The Styles panel command did not show the panel with its style list" );
+            ShowPanelByCommand( studio, "styles", studio.StylesPanelList );
             var bodyUses = BookStyles.Usage( book, BookStyles.Catalog( book ) )[ BookStyles.BodyId ];
             Check( StylesPanelCount( studio, "class:prose" ) == UiText.Format( UiText.StyleParagraphCount, 2 ) && bodyUses >= 1 && StylesPanelCount( studio, BookStyles.BodyId ) == UiText.Format( UiText.StyleParagraphCount, bodyUses ),
                 $"The Styles panel did not count the paragraphs of each style: prose {StylesPanelCount( studio, "class:prose" )}, body {StylesPanelCount( studio, BookStyles.BodyId )}" );

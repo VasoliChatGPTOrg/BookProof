@@ -1,7 +1,16 @@
+using Avalonia.LogicalTree;
 using Avalonia.Automation;
 
 internal sealed partial class GuiSuite
 {
+    /// <summary>The History panel's summary, undo and redo targets and draft rows.</summary>
+    private static ( string? Summary, string? Undo, string? Redo, string[] Drafts ) HistoryPanelTexts( StudioWindow studio )
+    {
+        var children = studio.HistoryPanel.Children;
+        string? Target( int row ) => ( ( StackPanel ) children[ row ] ).Children.OfType<TextBlock>().Last().Text;
+        return ( ( ( TextBlock ) children[ 0 ] ).Text, Target( 1 ), Target( 2 ), [ .. children.OfType<ListBox>().Single().Items.OfType<string>() ] );
+    }
+
     private void TransactionalHistory()
     {
         Test( "The history overview steps the same active draft and committed transaction history as the toolbar",
@@ -150,6 +159,50 @@ internal sealed partial class GuiSuite
             undo.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
             Check( version == studio.Session.ChangeVersion && Preserved( original, bytes ) );
             menu.Close();
+            studio.CloseTestSession();
+        } );
+
+        Test( "The History panel docks the same history as the dialog, follows edits and undo, and hides and reopens without touching drafts",
+            () =>
+        {
+            var studio = OpenRevision( LinkBook() );
+            Execute( studio, "view-code" );
+            var dock = studio.ToolDock!;
+            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+            var code = studio.Views[ BookSide.Revision ].Editors[ buffer.Path ];
+            var book = studio.Session.Project.After!;
+            var baseline = Snapshot( book );
+            var source = buffer.Draft;
+            code.Text += "<!-- panel edit -->";
+            code.CaretOffset = code.Text.Length - 4;
+            var draft = buffer.Draft;
+            Check( dock.IsHidden( "history" ), "The History panel was visible at start" );
+
+            ShowPanelByCommand( studio, "history", studio.HistoryPanel );
+            var ( summary, undo, redo, drafts ) = HistoryPanelTexts( studio );
+            var overview = studio.Session.CaptureHistory( buffer );
+            Check( summary == HistoryPresentation.Summary( overview ) && undo == UiText.Format( UiText.HistoryDraftTarget, buffer.Path ) && redo == HistoryPresentation.Target( overview.Redo )
+                && drafts.SequenceEqual( HistoryPresentation.DraftRows( overview ) ) && drafts.Any( row => row.Contains( buffer.Path ) ),
+                $"The History panel did not show the active draft history: {summary} / {undo} / {redo} / {string.Join( "; ", drafts )}" );
+
+            Execute( studio, "toggle-panel:history" );
+            Check( dock.IsHidden( "history" ) && studio.State.Docking?.Panes[ "history" ].Hidden == true && !dock.IsHidden( "inspector" ), "The View toggle did not hide only the History panel" );
+            Execute( studio, "panel-history" );
+            Check( !dock.IsHidden( "history" ) && buffer.Draft == draft && buffer.Modified && code.CaretOffset == code.Text.Length - 4 && Preserved( book, baseline ),
+                "Showing or hiding the History panel changed the draft, its caret or the book" );
+
+            Execute( studio, "apply-drafts" );
+            ( _, undo, _, _ ) = HistoryPanelTexts( studio );
+            Check( undo == UiText.HistoryRevisionTarget, "The History panel did not follow the committed transaction: " + undo );
+            studio.DialogAnswers.History = shown =>
+            {
+                Check( shown.Undo.Scope == HistoryScope.Revision && shown.UndoTransactions == 1, "The History dialog no longer showed the committed transaction" );
+                return Task.FromResult<HistoryDirection?>( HistoryDirection.Undo );
+            };
+            Execute( studio, "history" );
+            ( _, undo, redo, _ ) = HistoryPanelTexts( studio );
+            Check( buffer.Draft == source && redo == UiText.HistoryRevisionTarget && undo != UiText.HistoryRevisionTarget,
+                $"The History panel did not follow the dialog's undo: {undo} / {redo}" );
             studio.CloseTestSession();
         } );
     }

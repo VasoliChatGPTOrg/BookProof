@@ -137,6 +137,7 @@ public sealed partial class StudioWindow
         {
             control.IsEnabled = CommandUnavailable( "history" ) is null;
         }
+        UpdateHistoryPanel();
         var buffer = ActiveDraftBuffer;
         foreach ( var ( id, draft, draftHelp, committedHelp ) in new[]
         {

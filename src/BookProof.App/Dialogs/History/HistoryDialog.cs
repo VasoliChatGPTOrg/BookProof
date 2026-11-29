@@ -12,15 +12,10 @@ internal sealed class HistoryDialog : StudioDialog
     {
         Classes.Add( "studio-history-dialog" );
         Title = UiText.History;
-        const int BytesPerMebibyte = 1 << 20;
         var drafts = Register( "HistoryDrafts",
             new ListBox
             {
-                ItemsSource = overview.Drafts.Select( draft => UiText.Format( UiText.HistoryDraftRow,
-                    draft.Path,
-                    draft.Modified ? draft.SyntaxValid ? UiText.HistoryValidDraft : UiText.HistoryInvalidDraft : UiText.HistoryCleanSource,
-                    Availability( draft.CanUndo ),
-                    Availability( draft.CanRedo ) ) ).ToArray(),
+                ItemsSource = HistoryPresentation.DraftRows( overview ),
                 Classes = { "studio-history-drafts" }
             },
             UiText.DraftHistory );
@@ -33,9 +28,8 @@ internal sealed class HistoryDialog : StudioDialog
             {
                 DialogTitle( UiText.History ),
                 WrappedText( UiText.HistoryPolicyHelp ),
-                WrappedText( UiText.Format( UiText.HistoryTransactionSummary, overview.UndoTransactions, overview.RedoTransactions,
-                    ( double ) overview.Bytes / BytesPerMebibyte, overview.Trimmed ) ),
-                Pair( UiText.Undo, WrappedText( Target( overview.Undo ) ), UiText.Redo, WrappedText( Target( overview.Redo ) ) ),
+                WrappedText( HistoryPresentation.Summary( overview ) ),
+                Pair( UiText.Undo, WrappedText( HistoryPresentation.Target( overview.Undo ) ), UiText.Redo, WrappedText( HistoryPresentation.Target( overview.Redo ) ) ),
                 drafts,
                 StudioControls.Row( CancelButton(), undo, redo )
             }
@@ -53,14 +47,4 @@ internal sealed class HistoryDialog : StudioDialog
         button.Click += ( _, _ ) => Close( direction );
         return button;
     }
-
-    private static string Availability( bool available ) => available ? UiText.HistoryStepAvailable : UiText.HistoryStepUnavailable;
-
-    private static string Target( HistoryStep step ) => step.Scope switch
-    {
-        HistoryScope.Draft => UiText.Format( UiText.HistoryDraftTarget, step.Path ),
-        HistoryScope.Revision => UiText.HistoryRevisionTarget,
-        HistoryScope.PendingDrafts => UiText.HistoryPendingDrafts,
-        _ => UiText.HistoryEmpty
-    };
 }
