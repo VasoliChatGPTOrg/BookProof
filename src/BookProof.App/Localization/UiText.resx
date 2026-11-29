@@ -6813,4 +6813,7 @@ Revision: {1}</value>
   <data name="ClipboardTableFirstRow" xml:space="preserve">
     <value>First row: {0}</value>
   </data>
+  <data name="EndnoteInserted" xml:space="preserve">
+    <value>Endnote inserted; its body is in {0}.</value>
+  </data>
 </root>

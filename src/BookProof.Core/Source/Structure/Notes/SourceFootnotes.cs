@@ -19,6 +19,9 @@ internal sealed record FootnoteChanges( IReadOnlyList<TextResourceEdit> Document
 /// <summary>Creates and edits reciprocal EPUB note links on private source trees, including notes in other resources.</summary>
 public static class SourceFootnotes
 {
+    private const string EndnotesType = "endnotes";
+    private const string EndnotesRole = "doc-endnotes";
+
     private sealed record NoteContext( NoteLocation Reference, NoteLocation Body, NoteLocation[] Incoming );
 
     public static SourceFootnoteTarget Describe( FootnoteCatalog catalog, string path, int anchor, int active, CancellationToken ct = default )
@@ -37,20 +40,7 @@ public static class SourceFootnotes
     } );
 
     internal static FootnoteChanges Apply( FootnoteCatalog catalog, string path, int anchor, int active, FootnoteEdit edit, ValidationProfile profile, CancellationToken ct )
-    {
-        profile.ValidateConfiguration();
-        if ( string.IsNullOrWhiteSpace( edit.Label ) || string.IsNullOrWhiteSpace( edit.Text ) || string.IsNullOrWhiteSpace( edit.Backlink ) )
-        {
-            throw new InvalidDataException( ErrorText.FootnoteTextRequired );
-        }
-        return InContext( catalog,
-            path,
-            anchor,
-            active,
-            ct,
-            ( sources, context ) =>
-            context is null ? Create( sources, path, anchor, active, edit, profile, ct ) : Update( sources, context, path, anchor, active, edit, profile, ct ) );
-    }
+        => Write( catalog, path, anchor, active, edit, profile, null, ct );
 
     /// <summary>The reference a removal at this range would take out, refusing a range that names no note.</summary>
     public static SourceFootnoteRemoval DescribeRemoval( FootnoteCatalog catalog, string path, int anchor, int active, CancellationToken ct = default )
@@ -136,7 +126,62 @@ public static class SourceFootnotes
         return new( reference, body, sources.Incoming( body ) );
     }
 
-    private static FootnoteChanges Create( FootnoteSources sources, string path, int anchor, int active, FootnoteEdit edit, ValidationProfile profile, CancellationToken ct )
+    /// <summary>
+    /// The document that receives a new endnote: the first in reading order that already holds endnotes or an endnotes section,
+    /// otherwise the last spine document.
+    /// </summary>
+    public static string EndnoteDocument( FootnoteCatalog catalog, CancellationToken ct = default )
+    {
+        foreach ( var path in catalog.ReadingOrder )
+        {
+            ct.ThrowIfCancellationRequested();
+            if ( SourceXml.Read( catalog.Sources[ path ], ct ).Any( element => element.InBody && ( IsEndnote( element ) || IsEndnotesSection( element ) ) ) )
+                return path;
+        }
+
+        return catalog.Spine.LastOrDefault() ?? throw new InvalidDataException( ErrorText.FootnoteTargetInvalid );
+    }
+
+    /// <summary>Inserts a reference at the caret and a new endnote with its backlink in <paramref name="notesPath"/>, possibly another spine document.</summary>
+    internal static FootnoteChanges CreateEndnote( FootnoteCatalog catalog, string path, int anchor, int active, FootnoteEdit edit, string notesPath, ValidationProfile profile, CancellationToken ct )
+    {
+        if ( !catalog.Spine.Contains( notesPath ) )
+        {
+            throw new InvalidDataException( ErrorText.FootnoteTargetInvalid );
+        }
+
+        return Write( catalog, path, anchor, active, edit, profile, notesPath, ct );
+    }
+
+    /// <summary>
+    /// Checks the profile and the label, text and backlink, then creates a note at the caret or edits the one the range names. An endnote
+    /// (<paramref name="endnotes"/> names its document) is only ever created.
+    /// </summary>
+    private static FootnoteChanges Write( FootnoteCatalog catalog, string path, int anchor, int active, FootnoteEdit edit, ValidationProfile profile, string? endnotes,
+        CancellationToken ct )
+    {
+        profile.ValidateConfiguration();
+        if ( string.IsNullOrWhiteSpace( edit.Label ) || string.IsNullOrWhiteSpace( edit.Text ) || string.IsNullOrWhiteSpace( edit.Backlink ) )
+        {
+            throw new InvalidDataException( ErrorText.FootnoteTextRequired );
+        }
+
+        return InContext( catalog,
+            path,
+            anchor,
+            active,
+            ct,
+            ( sources, context ) => context is null ? Create( sources, path, anchor, active, edit, profile, ct, endnotes )
+            : endnotes is null ? Update( sources, context, path, anchor, active, edit, profile, ct )
+            : throw new InvalidDataException( ErrorText.FootnoteCaretRequired ) );
+    }
+
+    private static bool IsEndnote( SourceElement element ) => element.IsNote && ( NoteSemantics.HasType( element.Types, NoteSemantics.Endnote ) || element.Role == NoteSemantics.EndnoteRole );
+
+    private static bool IsEndnotesSection( SourceElement element ) => NoteSemantics.HasType( element.Types, EndnotesType ) || element.Role == EndnotesRole;
+
+    private static FootnoteChanges Create( FootnoteSources sources, string path, int anchor, int active, FootnoteEdit edit, ValidationProfile profile, CancellationToken ct,
+        string? endnotes = null )
     {
         var source = sources.Source( path );
         var elements = SourceStructure.ReadRange( source, anchor, active, ct );
@@ -150,18 +195,42 @@ public static class SourceFootnotes
             throw new InvalidDataException( ErrorText.ThisSourceDeclaresABaseURIUseBookTo );
         }
         Require( profile, [ HtmlTags.Anchor, HtmlTags.Aside, HtmlTags.Paragraph ], [ MarkupAttributes.Id, MarkupAttributes.Href, MarkupAttributes.EpubType, MarkupAttributes.Role, MarkupAttributes.XmlnsEpub ] );
-        var body = elements.Single( element => element.Local == HtmlTags.Body && element.Namespace == XmlNamespaces.Xhtml );
+        var notesPath = endnotes ?? path;
         var noteId = sources.UniqueId( "bookproof-note" );
         var referenceId = sources.UniqueId( "bookproof-ref" );
         var reference = Marked( HtmlTags.Anchor, referenceId, NoteSemantics.Reference, NoteSemantics.ReferenceRole );
-        reference.SetAttributeValue( MarkupAttributes.Href, "#" + noteId );
+        reference.SetAttributeValue( MarkupAttributes.Href, ( notesPath == path ? "" : SourceNavigation.Relative( path, notesPath ) ) + "#" + noteId );
         reference.Value = edit.Label;
-        var note = Marked( HtmlTags.Aside, noteId, NoteSemantics.Footnote, NoteSemantics.FootnoteRole );
+        var note = endnotes is null
+            ? Marked( HtmlTags.Aside, noteId, NoteSemantics.Footnote, NoteSemantics.FootnoteRole )
+            : Marked( HtmlTags.Aside, noteId, NoteSemantics.Endnote, NoteSemantics.EndnoteRole );
         note.Add( new XElement( note.Name.Namespace + HtmlTags.Paragraph, edit.Text ) );
-        note.Add( Backlink( "#" + referenceId, edit.Backlink ) );
-        var updated = SourceText.ApplyEdits( source, [ ( anchor, 0, reference.ToString( SaveOptions.DisableFormatting ) ), ( body.CloseStart, 0, note.ToString( SaveOptions.DisableFormatting ) ) ], ct );
+        note.Add( Backlink( ( notesPath == path ? "" : SourceNavigation.Relative( notesPath, path ) ) + "#" + referenceId, edit.Backlink ) );
+        var referenceEdit = ( anchor, 0, reference.ToString( SaveOptions.DisableFormatting ) );
+        var noteEdit = ( NoteInsertion( notesPath == path ? elements : SourceXml.Read( sources.Source( notesPath ), ct ).ToArray(), endnotes is not null ), 0,
+            note.ToString( SaveOptions.DisableFormatting ) );
+        List<TextResourceEdit> documents = [];
+        string updated;
+        if ( notesPath == path )
+        {
+            updated = SourceText.ApplyEdits( source, [ referenceEdit, noteEdit ], ct );
+        }
+        else
+        {
+            updated = SourceText.ApplyEdits( source, [ referenceEdit ], ct );
+            documents.Add( new( notesPath, SourceText.ApplyEdits( sources.Source( notesPath ), [ noteEdit ], ct ) ) );
+        }
+
+        documents.Insert( 0, new( path, updated ) );
         var span = SourceXml.Read( updated, ct ).Single( element => element.Id == referenceId );
-        return new( [ new( path, updated ) ], new( updated, span.OpenEnd, span.CloseStart ) );
+        return new( documents, new( updated, span.OpenEnd, span.CloseStart ) );
+    }
+
+    /// <summary>Where a new note body goes: inside an endnotes section for an endnote when the document has one, else at the end of the body.</summary>
+    private static int NoteInsertion( IReadOnlyList<SourceElement> elements, bool endnote )
+    {
+        var section = endnote ? elements.Where( element => element.InBody && IsEndnotesSection( element ) && !element.Empty ).MinBy( element => element.Start ) : null;
+        return section?.CloseStart ?? elements.Single( element => element.Local == HtmlTags.Body && element.Namespace == XmlNamespaces.Xhtml ).CloseStart;
     }
 
     private static FootnoteChanges Update( FootnoteSources sources, NoteContext context, string path, int anchor, int active, FootnoteEdit edit, ValidationProfile profile, CancellationToken ct )

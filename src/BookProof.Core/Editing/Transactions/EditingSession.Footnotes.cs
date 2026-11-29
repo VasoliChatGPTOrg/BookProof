@@ -10,6 +10,14 @@ public sealed partial class EditingSession
         return await FootnoteTransactionAsync( ( catalog, token ) => SourceFootnotes.Apply( catalog, buffer.Path, anchor, active, edit, profile, token ), ct );
     }
 
+    /// <summary>Inserts a reference at the caret and a new endnote with its backlink in <paramref name="notesPath"/> as one Undo step.</summary>
+    public Task<SourceStructureResult> InsertEndnoteAsync( SourceBuffer buffer, int anchor, int active, FootnoteEdit edit, string notesPath, CancellationToken ct = default )
+    {
+        RequireRevisionContent( buffer );
+        var profile = Project.Profile;
+        return FootnoteTransactionAsync( ( catalog, token ) => SourceFootnotes.CreateEndnote( catalog, buffer.Path, anchor, active, edit, notesPath, profile, token ), ct );
+    }
+
     /// <summary>Removes the note reference at the range and its returning backlinks, and the body with its last reference, as one Undo step.</summary>
     public Task<SourceStructureResult> RemoveFootnoteAsync( SourceBuffer buffer, int anchor, int active, CancellationToken ct = default )
     {

@@ -9,11 +9,15 @@ public sealed class FootnoteCatalog
     /// <summary>Text documents in reading order: the spine first, then documents outside it.</summary>
     internal ImmutableArray<string> ReadingOrder { get; }
 
+    /// <summary>The spine documents whose sources were captured, in spine order.</summary>
+    internal ImmutableArray<string> Spine { get; }
+
     private FootnoteCatalog( Book book, ImmutableDictionary<string, string> sources )
     {
         Sources = sources.Where( entry => book.FindDocument( entry.Key ) is not null ).ToImmutableDictionary( StringComparer.Ordinal );
         Paths = book.Resources.Keys.ToImmutableHashSet( StringComparer.Ordinal );
         var captured = Sources;
+        Spine = [ .. book.Documents.Select( document => document.Path ).Where( captured.ContainsKey ) ];
         ReadingOrder = [ .. book.Documents
             .Select( document => document.Path )
             .Concat( book.AllDocuments.Select( document => document.Path ) )

@@ -6813,4 +6813,7 @@ Revizija: {1}</value>
   <data name="ClipboardTableFirstRow" xml:space="preserve">
     <value>Prvi red: {0}</value>
   </data>
+  <data name="EndnoteInserted" xml:space="preserve">
+    <value>Endnota je umetnuta; njeno telo je u {0}.</value>
+  </data>
 </root>

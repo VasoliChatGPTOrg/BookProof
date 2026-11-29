@@ -66,6 +66,7 @@ internal sealed partial class CoreSuite
         await DesignRenameChecks();
         await BookDesignFileChecks();
         await ClipboardTableChecks();
+        await EndnoteChecks();
         await FootnoteComparison();
         await StyleUsageChecks();
         await ReviewActions();

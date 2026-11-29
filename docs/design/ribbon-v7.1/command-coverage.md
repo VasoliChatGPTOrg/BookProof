@@ -4,7 +4,7 @@ The native shell exposes 450 recorded placements and aliases across 347 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 311 | 4 | 32 | 36 |
+| 312 | 4 | 31 | 35 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -210,7 +210,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Content / Symbol / Special characters… | `insert-symbol` | Selection | `StudioWindow.CharacterFormatting` | Implemented [#245](https://github.com/VasoliChatGPTOrg/BookProof/issues/245) |
 | Content / Symbol / Unicode… | `insert-symbol` | Selection | `StudioWindow.CharacterFormatting` | Implemented [#245](https://github.com/VasoliChatGPTOrg/BookProof/issues/245) |
 | References / Footnote | `insert-footnote` | Editable revision at a valid caret | `StudioWindow.Footnotes` | Implemented |
-| References / Endnote | `insert-endnote` | Editable | `StudioWindow.TableEditing` | Missing [#264](https://github.com/VasoliChatGPTOrg/BookProof/issues/264) |
+| References / Endnote | `insert-endnote` | Editable | `StudioWindow.TableEditing` | Implemented [#264](https://github.com/VasoliChatGPTOrg/BookProof/issues/264) |
 | References / Cross-reference | `insert-cross-reference` | Editable | `StudioWindow.TableEditing` | Missing [#265](https://github.com/VasoliChatGPTOrg/BookProof/issues/265) |
 | References / Index entry | `insert-index-entry` | Editable | `StudioWindow.TableEditing` | Missing [#266](https://github.com/VasoliChatGPTOrg/BookProof/issues/266) |
 | References / TOC entry | `toc` | Editable revision at a valid caret | `StudioWindow.Contents` | Implemented |

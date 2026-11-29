@@ -2,18 +2,39 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private Task EditFootnoteAsync() => RunContentDialogAsync( "insert-footnote",
+    private Task EditFootnoteAsync() => EditNoteAsync( "insert-footnote", false );
+
+    /// <summary>
+    /// Inserts an endnote: a reference at the caret and a body with its backlink in the document that holds the book's endnotes, or the
+    /// last spine document. Cancelling or a changed context leaves every draft as it was.
+    /// </summary>
+    private Task InsertEndnoteAsync() => EditNoteAsync( "insert-endnote", true );
+
+    /// <summary>Creates or edits a footnote, or creates an endnote, after the note dialog confirms the label, text and backlink.</summary>
+    private Task EditNoteAsync( string command, bool endnote ) => RunContentDialogAsync( command,
         async ( context, work ) =>
     {
         var input = context.Selection;
         var catalog = FootnoteCatalog.Capture( Session );
         var path = input.Source.Buffer.Path;
-        var target = await DescribeContentAsync( input, work, ( _, anchor, active, ct ) => SourceFootnotes.Describe( catalog, path, anchor, active, ct ) );
+        var ( target, notes ) = await DescribeContentAsync( input,
+            work,
+            ( _, anchor, active, ct ) =>
+            ( SourceFootnotes.Describe( catalog, path, anchor, active, ct ), endnote ? SourceFootnotes.EndnoteDocument( catalog, ct ) : null ) );
         if ( !Current() )
             return;
+        if ( endnote && target.Existing )
+        {
+            GlobalStatus.Text = BookProof.Core.Localization.ErrorText.FootnoteCaretRequired;
+            return;
+        }
+
         var canSet = context.Profile.AllowedElements.Contains( HtmlTags.Anchor ) && ( target.Existing ||
             context.Profile.AllowedElements.Contains( HtmlTags.Aside ) && context.Profile.AllowedElements.Contains( HtmlTags.Paragraph ) );
-        var choice = await Dialogs.FootnoteAsync( this, target, canSet );
+        var choice = await Dialogs.FootnoteAsync( this, notes is null ? target : target with
+        {
+            NotePath = notes
+        }, canSet );
         if ( choice is null )
             return;
         if ( !Current() )
@@ -21,8 +42,12 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.FootnoteEditContextChanged;
             return;
         }
-        var result = await Session.EditFootnoteAsync( input.Source.Buffer, input.Range.Anchor, input.Range.Active, choice, work.Token );
-        await ShowContentTransactionAsync( input, result, UiText.FootnoteUpdated );
+
+        var ( anchorOffset, activeOffset ) = ( input.Range.Anchor, input.Range.Active );
+        var result = notes is null
+            ? await Session.EditFootnoteAsync( input.Source.Buffer, anchorOffset, activeOffset, choice, work.Token )
+            : await Session.InsertEndnoteAsync( input.Source.Buffer, anchorOffset, activeOffset, choice, notes, work.Token );
+        await ShowContentTransactionAsync( input, result, notes is null ? UiText.FootnoteUpdated : UiText.Format( UiText.EndnoteInserted, notes ) );
 
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
@@ -78,6 +103,7 @@ public sealed partial class StudioWindow
     {
         _commandRouter.Register( "footnote-renumber", RenumberFootnotesAsync, RevisionUnavailable );
         _commandRouter.Register( "insert-footnote", EditFootnoteAsync, () => ContentEditingUnavailable() );
+        _commandRouter.Register( "insert-endnote", InsertEndnoteAsync, () => ContentEditingUnavailable() );
         _commandRouter.Register( "footnote-remove", RemoveFootnoteAsync, () => ContextUnavailable( StudioRibbonTab.Footnote ) ?? ContentEditingUnavailable() );
     }
 }

@@ -1,5 +1,13 @@
 internal sealed partial class GuiSuite
 {
+    /// <summary>One Undo restores the revision's book.xhtml to the source as opened; the session closes afterwards.</summary>
+    private void UndoRestoresSource( StudioWindow studio, string original )
+    {
+        Execute( studio, "undo" );
+        Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == original, "One Undo did not restore the source" );
+        studio.CloseTestSession();
+    }
+
     private void FootnoteRemovalChecks()
     {
         Test( "Remove footnote confirms and deletes the reference with its only note body and restores both on Undo",
@@ -37,9 +45,27 @@ internal sealed partial class GuiSuite
             Check( renumbered.Contains( "href='#n1'>1</a>" ) && renumbered.Contains( "href='#n2'>2</a>" ) && renumbered.Contains( "href='#r1'>1</a>" ) && renumbered.Contains( "href='#r2'>2</a>" )
                 && studio.GlobalStatus.Text == UiText.Format( UiText.FootnotesRenumbered, 1 ),
                 "References and backlinks were not renumbered together: " + studio.GlobalStatus.Text );
-            Execute( studio, "undo" );
-            Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == original, "One Undo did not restore the labels" );
-            studio.CloseTestSession();
+            UndoRestoresSource( studio, original );
+        } );
+
+        Test( "Insert endnote offers the endnote document, cancels without edits and adds a linked endnote body in one Undo step",
+            () =>
+        {
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Notes</title></head><body><p>Lead paragraph</p></body></html>";
+            var ( studio, code, original ) = OpenSourceAt( source, "paragraph", 0 );
+            SourceFootnoteTarget? offered = null;
+            studio.DialogAnswers.Footnote = ( target, _ ) =>
+            {
+                offered = target;
+                return Task.FromResult<FootnoteEdit?>( null );
+            };
+            Execute( studio, "insert-endnote" );
+            Check( offered is { Existing: false, NotePath: "book.xhtml" } && code.Text == original, "The endnote target was wrong or cancelling changed the source" );
+
+            studio.DialogAnswers.Footnote = ( _, _ ) => Task.FromResult<FootnoteEdit?>( new( "1", "End body" ) );
+            Execute( studio, "insert-endnote" );
+            Check( code.Text.Contains( "epub:type=\"endnote\"" ) && code.Text.Contains( "End body" ) && code.Text.Contains( "epub:type=\"noteref\"" ), "The endnote was not inserted: " + code.Text );
+            UndoRestoresSource( studio, original );
         } );
     }
 }
