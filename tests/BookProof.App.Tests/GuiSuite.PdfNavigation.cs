@@ -1,5 +1,45 @@
 internal sealed partial class GuiSuite
 {
+    /// <summary>The sample original with its second printed page relabelled ii, and the sample revision, in manual synchronization.</summary>
+    private StudioWindow OpenRomanBooks()
+    {
+        var studio = OpenStudio();
+        Execute( studio, "sync-manual" );
+        var source = File.ReadAllText( Path.Combine( root, "samples/original.html" ) ).Replace( "aria-label=\"2\"", "aria-label=\"ii\"" );
+        Pump( studio.LoadBookAsync( BookSide.Original, Task.Run( () => Book.LoadBytesAsync( "roman.html", System.Text.Encoding.UTF8.GetBytes( source ) ) ).GetAwaiter().GetResult() ) );
+        Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+        return studio;
+    }
+
+    /// <summary>Opens the sample scan in three-way comparison and calibrates its second page to the selected printed page.</summary>
+    private void AnchorRomanPdfPage( StudioWindow studio )
+    {
+        Pump( studio.LoadLivePdfAsync( SampleBytes( "source.pdf" ), "source.pdf" ) );
+        Execute( studio, "three-way" );
+        Find<NumericUpDown>( studio, "StudioPdfAlignmentPage" ).Value = 2;
+        Dispatcher.UIThread.RunJobs();
+        Execute( studio, "set-anchor" );
+    }
+
+    /// <summary>Focuses the scan and returns the position status it reports.</summary>
+    private string PdfPositionStatus( StudioWindow studio )
+    {
+        studio.ActivatePdfSource();
+        PumpPosition( studio );
+        return studio.PositionStatus.Text!;
+    }
+
+    /// <summary>Calibrates the first printed page to the same PDF page, so that page has two printed labels.</summary>
+    private static void CalibrateFirstRomanPageToo( StudioWindow studio ) =>
+        studio.Session.Project.PageMapping.Calibrate( TextProjection.Build( studio.Session.Project.Before!, new() ).Pages[ 0 ], 2 );
+
+    /// <summary>Removes every calibration and moves the offset so far that no printed label falls on a PDF page.</summary>
+    private static void UnmapRomanPdfPages( StudioWindow studio )
+    {
+        studio.Session.Project.PageMapping.Anchors.Clear();
+        studio.Session.Project.PageMapping.Offset = - 99;
+    }
+
     private void PdfNavigation()
     {
         Test( "Position status distinguishes printed labels editor sheets physical PDF and paragraph context",
@@ -28,29 +68,16 @@ internal sealed partial class GuiSuite
         Test( "Position status uses calibrated roman labels and refuses ambiguous or missing inverse pages",
             () =>
         {
-            var studio = OpenStudio();
-            Execute( studio, "sync-manual" );
-            var source = File.ReadAllText( Path.Combine( root, "samples/original.html" ) ).Replace( "aria-label=\"2\"", "aria-label=\"ii\"" );
-            Pump( studio.LoadBookAsync( BookSide.Original, Task.Run( () => Book.LoadBytesAsync( "roman.html", System.Text.Encoding.UTF8.GetBytes( source ) ) ).GetAwaiter().GetResult() ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
-            Pump( studio.LoadLivePdfAsync( SampleBytes( "source.pdf" ), "source.pdf" ) );
-            Execute( studio, "three-way" );
-            Find<NumericUpDown>( studio, "StudioPdfAlignmentPage" ).Value = 2;
-            Dispatcher.UIThread.RunJobs();
-            Execute( studio, "set-anchor" );
-            studio.ActivatePdfSource();
-            PumpPosition( studio );
-            Check( studio.PositionStatus.Text!.Contains( "PDF page 2/3" ) && studio.PositionStatus.Text.Contains( "EPUB p. ii" ) && studio.PositionStatus.Text.Contains( "¶3" ), studio.PositionStatus.Text! );
-            var markers = TextProjection.Build( studio.Session.Project.Before!, new() ).Pages;
-            studio.Session.Project.PageMapping.Calibrate( markers[ 0 ], 2 );
-            studio.ActivatePdfSource();
-            PumpPosition( studio );
-            Check( studio.PositionStatus.Text!.Contains( "ambiguous" ) && !studio.PositionStatus.Text.Contains( "¶" ) );
-            studio.Session.Project.PageMapping.Anchors.Clear();
-            studio.Session.Project.PageMapping.Offset = - 99;
-            studio.ActivatePdfSource();
-            PumpPosition( studio );
-            Check( studio.PositionStatus.Text!.Contains( "unmapped" ) && studio.PositionStatus.Text.Contains( "PDF page 2/3" ) && studio.Session.Project.PdfPage == 2 );
+            var studio = OpenRomanBooks();
+            AnchorRomanPdfPage( studio );
+            var status = PdfPositionStatus( studio );
+            Check( status.Contains( "PDF page 2/3" ) && status.Contains( "EPUB p. ii" ) && status.Contains( "¶3" ), status );
+            CalibrateFirstRomanPageToo( studio );
+            status = PdfPositionStatus( studio );
+            Check( status.Contains( "ambiguous" ) && !status.Contains( "¶" ) );
+            UnmapRomanPdfPages( studio );
+            status = PdfPositionStatus( studio );
+            Check( status.Contains( "unmapped" ) && status.Contains( "PDF page 2/3" ) && studio.Session.Project.PdfPage == 2 );
             studio.CloseTestSession();
         } );
         Test( "Position status follows reading separately from the caret and never describes invalid Code as a known page",

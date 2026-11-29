@@ -44,7 +44,7 @@ public sealed partial class StudioWindow
             .Concat( CharacterFormattingCommandIds )
             .Concat( TypographyCommandIds )
             .Concat( ListCommandIds )
-            .Concat( [ "insert-link", "insert-image", "image-remove", "table-delete", "insert-footnote", "insert-page", "insert-thematic-break", "insert-anchor", "page-auto-increment", "paste" ] )
+            .Concat( [ "insert-link", "insert-image", "image-remove", "table-delete", "insert-footnote", "insert-page", "insert-thematic-break", "insert-anchor", "page-auto-increment", "page-from-pdf", "paste" ] )
             .Concat( TableEditingCommands.Ids ) )
         {
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
@@ -55,12 +55,17 @@ public sealed partial class StudioWindow
         UpdateScriptFormattingState();
     }
 
-    private ContentSelection CaptureContentSelection()
+    private ContentSelection CaptureContentSelection() => ReadContentSelection( CaptureSourceContext );
+
+    /// <summary>The content selection for presentation only: reading it leaves pending navigation running.</summary>
+    private ContentSelection PeekContentSelection() => ReadContentSelection( ReadSourceContext );
+
+    private ContentSelection ReadContentSelection( Func<SourceContext> code )
     {
         var buffer = ActiveBuffer!;
         if ( ContentUsesCode )
         {
-            var context = CaptureSourceContext();
+            var context = code();
             return new( context, new( context.Anchor, context.Caret ), null, null );
         }
         var view = State.ViewFor( buffer.Side, buffer.Path );

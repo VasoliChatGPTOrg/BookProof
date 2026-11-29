@@ -1186,18 +1186,18 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.PdfNavigation.cs",
+    "tokens": 70,
+    "code": "= File . ReadAllText ( Path . Combine ( root , L ) ) . Replace ( L , L ) ; Pump ( studio . LoadBookAsync ( BookSide . Original , Task . Run ( ( ) => Book . LoadBytesAsync ( L , System . Text . Encoding . UTF8 . GetBytes ( source ) ) ) . GetAwaiter ( ) . GetResult ( ) ) ) ;"
+  },
+  {
+    "path": "tests/BookProof.App.Tests/GuiSuite.PdfNavigation.cs",
     "tokens": 65,
     "code": "Execute ( studio , L , L ) ; var tree = Find < TreeView > ( studio , L ) ; tree . SelectedItem = TreeNodes ( tree ) . Single ( n => n . Tag is ExplorerHeading { Location : { Side : BookSide . Revision , ElementId : L } } ) ; Dispatcher . UIThread . RunJobs ( ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.PdfNavigation.cs",
-    "tokens": 87,
-    "code": "&& ! studio . Session . HasDrafts ) ; if ( Environment . GetEnvironmentVariable ( L ) is { Length : > L } captures ) { Directory . CreateDirectory ( captures ) ; studio . CaptureRenderedFrame ( ) ?. Save ( Path . Combine ( captures , L ) , Avalonia . Media . Imaging . PngBitmapEncoderOptions . Default ) ; } studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.PdfNavigation.cs",
-    "tokens": 102,
-    "code": "= File . ReadAllText ( Path . Combine ( root , L ) ) . Replace ( L , L ) ; Pump ( studio . LoadBookAsync ( BookSide . Original , Task . Run ( ( ) => Book . LoadBytesAsync ( L , System . Text . Encoding . UTF8 . GetBytes ( source ) ) ) . GetAwaiter ( ) . GetResult ( ) ) ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , Sample ( L ) ) ) ; Pump ( studio . LoadLivePdfAsync ( SampleBytes ( L ) , L ) ) ;"
+    "tokens": 83,
+    "code": "&& ! studio . Session . HasDrafts ) ; if ( Environment . GetEnvironmentVariable ( L ) is { Length : > L } captures ) { Directory . CreateDirectory ( captures ) ; studio . CaptureRenderedFrame ( ) ?. Save ( Path . Combine ( captures , L ) , Avalonia . Media . Imaging . PngBitmapEncoderOptions . Default ) ; } studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio ="
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.PdfNavigation.cs",
@@ -1443,11 +1443,6 @@
     "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
     "tokens": 55,
     "code": "= File . ReadAllText ( Path . Combine ( root , L ) ) . Replace ( L , L ) ; Pump ( studio . LoadBookAsync ( BookSide . Original , Task . Run ( ( ) => Book . LoadBytesAsync ( L , System . Text . Encoding . UTF8 . GetBytes ("
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
-    "tokens": 46,
-    "code": ") ) ) . GetAwaiter ( ) . GetResult ( ) ) ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , Sample ( L ) ) ) ; Pump ( studio . LoadLivePdfAsync ( SampleBytes ( L ) , L ) ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
@@ -2011,8 +2006,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ValidationAndFind.cs",
-    "tokens": 81,
-    "code": ") ) ; if ( Environment . GetEnvironmentVariable ( L ) is { Length : > L } captures ) { Directory . CreateDirectory ( captures ) ; studio . CaptureRenderedFrame ( ) ?. Save ( Path . Combine ( captures , L ) , Avalonia . Media . Imaging . PngBitmapEncoderOptions . Default ) ; } studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( ) ;"
+    "tokens": 77,
+    "code": ") ) ; if ( Environment . GetEnvironmentVariable ( L ) is { Length : > L } captures ) { Directory . CreateDirectory ( captures ) ; studio . CaptureRenderedFrame ( ) ?. Save ( Path . Combine ( captures , L ) , Avalonia . Media . Imaging . PngBitmapEncoderOptions . Default ) ; } studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio ="
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ValidationProfile.cs",

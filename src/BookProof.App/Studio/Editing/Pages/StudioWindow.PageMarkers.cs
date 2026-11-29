@@ -23,6 +23,29 @@ public sealed partial class StudioWindow
     }
 
     private const string PageAutoIncrementCommand = "page-auto-increment";
+    private const string PageFromPdfCommand = "page-from-pdf";
+
+    private string? PageFromPdfUnavailable() => ContentEditingUnavailable() ?? ( Session.Project.PdfContent.IsDefault ? UiText.PageFromPdfRequiresScan : null );
+
+    /// <summary>
+    /// Proposes the printed label that the calibration assigns to the current physical PDF page and inserts it only after
+    /// the user approves it in the marker editor. A page with no label or with several refuses instead of inventing one.
+    /// </summary>
+    private async Task InsertPdfPageMarkerAsync()
+    {
+        var physical = Session.Project.PdfPage;
+        var map = await GetNavigationMapAsync( CancellationToken.None );
+        var page = map.PrintedPagesOn( physical, Session.Project.PageMapping ) switch
+        {
+            [ var only ] => only,
+            [] => throw new BookOperationRefusedException( UiText.Format( UiText.PdfPageHasNoPrintedLabel, physical ) ),
+            _ => throw new BookOperationRefusedException( UiText.Format( UiText.PdfPageLabelAmbiguous, physical ) )
+        };
+        await EditPageMarkerAsync( PageFromPdfCommand, ( _, target ) => target.Existing ? target : target with
+        {
+            Label = page.Label
+        } );
+    }
 
     private Task EditPageMarkerAsync( string command, Func<ContentSelection, SourcePageMarkerTarget, SourcePageMarkerTarget>? propose ) => RunContentDialogAsync( command,
         async ( context, work ) =>
@@ -50,6 +73,7 @@ public sealed partial class StudioWindow
     {
         _commandRouter.Register( "insert-page", EditPageMarkerAsync, () => ContentEditingUnavailable() );
         _commandRouter.Register( PageAutoIncrementCommand, InsertNextPageMarkerAsync, () => ContentEditingUnavailable() );
+        _commandRouter.Register( PageFromPdfCommand, InsertPdfPageMarkerAsync, PageFromPdfUnavailable );
         _commandRouter.Register( ThematicBreakCommand, InsertThematicBreakAsync, () => ContentEditingUnavailable() );
         _commandRouter.Register( AnchorCommand, InsertAnchorAsync, () => ContentEditingUnavailable() );
     }

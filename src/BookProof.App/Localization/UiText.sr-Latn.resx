@@ -6477,4 +6477,13 @@ Revizija: {1}</value>
   <data name="AnchorInserted" xml:space="preserve">
     <value>Sidro {0} je umetnuto u nacrt; veze sada mogu da ga ciljaju.</value>
   </data>
+  <data name="PageFromPdfRequiresScan" xml:space="preserve">
+    <value>Otvorite skenirani PDF i kalibrišite njegove strane pre korišćenja PDF strane za marker.</value>
+  </data>
+  <data name="PdfPageHasNoPrintedLabel" xml:space="preserve">
+    <value>PDF strana {0} nema kalibrisanu štampanu oznaku; kalibrišite je pre umetanja markera sa nje.</value>
+  </data>
+  <data name="PdfPageLabelAmbiguous" xml:space="preserve">
+    <value>Više štampanih oznaka odgovara PDF strani {0}; izaberite oznaku u uređivaču markera.</value>
+  </data>
 </root>

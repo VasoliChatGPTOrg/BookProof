@@ -24,10 +24,17 @@ public sealed partial class StudioWindow
 
     private SourceSnapshot CaptureSource( SourceBuffer buffer ) => new( Session, Session.BookFor( buffer.Side )!, buffer, buffer.Draft, buffer.Revision );
 
+    /// <summary>Captures the active Code source for an edit, which supersedes pending synchronization and change navigation.</summary>
     private SourceContext CaptureSourceContext()
     {
         CancelSynchronization();
         CancelChangeNavigation();
+        return ReadSourceContext();
+    }
+
+    /// <summary>Reads the active Code source and selection without cancelling anything, for presentation such as command state.</summary>
+    private SourceContext ReadSourceContext()
+    {
         var book = Session.BookFor( State.ActiveSide )!;
         var buffer = Session.Open( State.ActiveSide, State.ActivePath! );
         var editor = Views[ buffer.Side ].Editors[ buffer.Path ];

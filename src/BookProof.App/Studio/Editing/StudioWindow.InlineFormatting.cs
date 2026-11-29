@@ -45,7 +45,7 @@ public sealed partial class StudioWindow
         ( InlineFormat Common, InlineFormat Present ) state = default;
         if ( InlineFormattingUnavailable() is null )
         {
-            var input = CaptureContentSelection();
+            var input = PeekContentSelection();
             try
             {
                 state = SourceInlineFormatting.Inspect( input.Source.Text, input.Range.Anchor, input.Range.Active );

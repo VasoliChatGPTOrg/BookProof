@@ -1,5 +1,19 @@
 internal sealed partial class GuiSuite
 {
+    /// <summary>Runs a page marker command at <paramref name="text"/> in Code and returns the target its editor was offered.</summary>
+    private SourcePageMarkerTarget? OfferedPageMarker( StudioWindow studio, string text, string command, Func<SourcePageMarkerTarget, PageMarkerEdit?> answer )
+    {
+        SourcePageMarkerTarget? offered = null;
+        studio.DialogAnswers.PageMarker = ( target, _ ) =>
+        {
+            offered = target;
+            return Task.FromResult( answer( target ) );
+        };
+        PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", text, 0 );
+        Execute( studio, command );
+        return offered;
+    }
+
     private void BreakChecks()
     {
         Test( "Insert thematic break splits the caret's paragraph in the draft, refuses headings and undoes the split and break together",
@@ -89,18 +103,10 @@ internal sealed partial class GuiSuite
                 + "<p>One <span epub:type='pagebreak' role='doc-pagebreak' id='p1' aria-label='xii'></span>two three.</p><p>Plate <span epub:type='pagebreak' role='doc-pagebreak' id='p2' aria-label='Plate A'></span>after.</p></body></html>";
             var studio = OpenRevisionSource( chapter );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            SourcePageMarkerTarget? offered = null;
-            studio.DialogAnswers.PageMarker = ( target, _ ) =>
-            {
-                offered = target;
-                return Task.FromResult<PageMarkerEdit?>( null );
-            };
-            PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", " three", 0 );
-            Execute( studio, "page-auto-increment" );
+            var offered = OfferedPageMarker( studio, " three", "page-auto-increment", _ => null );
             Check( offered is { Existing: false, Label: "xiii" } && buffer.Draft == chapter, "The Roman successor was not proposed or cancelling changed the draft: " + offered );
 
-            PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "after", 0 );
-            Execute( studio, "page-auto-increment" );
+            offered = OfferedPageMarker( studio, "after", "page-auto-increment", _ => null );
             Check( offered is { Label: "" }, "A nonnumeric label was guessed: " + offered );
 
             PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", " three", 0 );
@@ -109,6 +115,30 @@ internal sealed partial class GuiSuite
             Check( buffer.Draft.Contains( "aria-label=\"XIV\"", StringComparison.Ordinal ) && buffer.Draft.Contains( "aria-label='xii'", StringComparison.Ordinal )
                 && System.Text.RegularExpressions.Regex.Matches( buffer.Draft, "doc-pagebreak" ).Count == 3,
                 "The corrected marker was not inserted: " + buffer.Draft );
+            studio.CloseTestSession();
+        } );
+
+        Test( "Use PDF page for marker proposes the calibrated label of the current PDF page and refuses missing or ambiguous labels",
+            () =>
+        {
+            var studio = OpenRomanBooks();
+            PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "OCR", 0 );
+            Check( studio.SearchCommandsFor( "page-from-pdf" ).Single( match => match.Id == "page-from-pdf" ).DisabledReason == UiText.PageFromPdfRequiresScan, "The command was offered without a scan" );
+            AnchorRomanPdfPage( studio );
+            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+            var draft = buffer.Draft;
+            var offered = OfferedPageMarker( studio, "OCR", "page-from-pdf", target => new( target.Label, target.Id ) );
+            Check( offered is { Existing: false, Label: "ii" } && buffer.Draft.Contains( "aria-label=\"ii\"", StringComparison.Ordinal ), "The calibrated label was not proposed and inserted: " + offered );
+
+            CalibrateFirstRomanPageToo( studio );
+            var inserted = buffer.Draft;
+            PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "OCR", 0 );
+            Execute( studio, "page-from-pdf" );
+            Check( buffer.Draft == inserted && studio.GlobalStatus.Text!.Contains( UiText.Format( UiText.PdfPageLabelAmbiguous, 2 ) ), "An ambiguous PDF page invented a label: " + studio.GlobalStatus.Text );
+            UnmapRomanPdfPages( studio );
+            Execute( studio, "page-from-pdf" );
+            Check( buffer.Draft == inserted && studio.GlobalStatus.Text!.Contains( UiText.Format( UiText.PdfPageHasNoPrintedLabel, 2 ) ), "An unmapped PDF page invented a label: " + studio.GlobalStatus.Text );
+            Check( draft != inserted, "The approved marker was not kept" );
             studio.CloseTestSession();
         } );
     }

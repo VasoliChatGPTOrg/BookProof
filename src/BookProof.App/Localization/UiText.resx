@@ -6477,4 +6477,13 @@ Revision: {1}</value>
   <data name="AnchorInserted" xml:space="preserve">
     <value>Inserted the anchor {0} in the draft; links can now target it.</value>
   </data>
+  <data name="PageFromPdfRequiresScan" xml:space="preserve">
+    <value>Open the scanned PDF and calibrate its pages before using a PDF page for a marker.</value>
+  </data>
+  <data name="PdfPageHasNoPrintedLabel" xml:space="preserve">
+    <value>PDF page {0} has no calibrated printed label; calibrate it before inserting a marker from it.</value>
+  </data>
+  <data name="PdfPageLabelAmbiguous" xml:space="preserve">
+    <value>Several printed labels map to PDF page {0}; choose the label in the marker editor instead.</value>
+  </data>
 </root>
