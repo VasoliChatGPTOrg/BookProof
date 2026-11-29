@@ -39,21 +39,26 @@ public static class BookThemes
         } );
 
     /// <summary>
-    /// Refuses a name that a built-in design shows in any interface language, or that another saved design already has, compared
+    /// Whether a name is free: no built-in design shows it in any interface language and no other saved design has it, compared
     /// without case and after Unicode compatibility normalization so visually equivalent spellings collide.
     /// </summary>
+    internal static bool IsAvailableName( BookTheme theme, IEnumerable<BookTheme> saved ) => NameConflict( theme, saved ) is null;
+
     internal static void RequireAvailableName( BookTheme theme, IEnumerable<BookTheme> saved )
     {
-        var key = NameKey( theme.Name );
-        if ( Definitions.Any( preset => NameKeys( preset ).Contains( key ) ) )
+        if ( NameConflict( theme, saved ) is { } conflict )
         {
-            throw new BookOperationRefusedException( ErrorText.BookThemeNameIsBuiltIn );
+            throw new BookOperationRefusedException( conflict );
         }
+    }
 
-        if ( saved.Any( entry => entry.Id != theme.Id && NameKey( entry.Name ) == key ) )
-        {
-            throw new BookOperationRefusedException( ErrorText.BookThemeNameAlreadyExists );
-        }
+    /// <summary>Why the name cannot be used: a built-in design shows it in some language, or another saved design has an equivalent name.</summary>
+    private static string? NameConflict( BookTheme theme, IEnumerable<BookTheme> saved )
+    {
+        var key = NameKey( theme.Name );
+        return Definitions.Any( preset => NameKeys( preset ).Contains( key ) ) ? ErrorText.BookThemeNameIsBuiltIn
+            : saved.Any( entry => entry.Id != theme.Id && NameKey( entry.Name ) == key ) ? ErrorText.BookThemeNameAlreadyExists
+            : null;
     }
 
     private static string NameKey( string name ) => name.Trim().Normalize( System.Text.NormalizationForm.FormKC ).ToUpperInvariant();

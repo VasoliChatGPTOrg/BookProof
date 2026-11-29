@@ -6,6 +6,9 @@ namespace BookProof.Core;
 public sealed record BookDesignPalette( string Name, ImmutableArray<string> Colors );
 
 /// <summary>A portable book design: the definition's name and styles, and an independent optional palette.</summary>
+/// <summary>What importing a design file adds: the definition under a name that collides with nothing, and the name it replaced if any.</summary>
+public sealed record BookDesignImport( BookTheme Design, BookDesignPalette? Palette, string? CollidedName );
+
 public sealed record BookDesignDocument( string Format, int Version, string Name, ImmutableArray<NamedStyleSnapshot> Styles, BookDesignPalette? Palette );
 
 /// <summary>
@@ -56,6 +59,25 @@ public static class BookDesignFile
 
         var design = BookThemes.Validate( new BookTheme( BookThemes.NewId(), document.Name, document.Styles ) );
         return ( design, Validated( document.Palette ) );
+    }
+
+    /// <summary>Previews importing a parsed design into the book: a colliding name gets the first free numbered variant.</summary>
+    public static BookDesignImport PreviewImport( Book book, BookTheme design, BookDesignPalette? palette )
+    {
+        var saved = BookThemes.Catalog( book ).Where( theme => !BookThemes.IsPreset( theme ) ).ToArray();
+        var name = design.Name;
+        for ( var suffix = 2; !BookThemes.IsAvailableName( design with
+        {
+            Name = name
+        }, saved ); suffix ++ )
+        {
+            name = ErrorText.Format( ErrorText.NumberedBookDesignName, design.Name, suffix );
+        }
+
+        return new( design with
+        {
+            Name = name
+        }, palette, name == design.Name ? null : design.Name );
     }
 
     public static Task WriteAsync( BookTheme design, BookDesignPalette? palette, string destination, IEnumerable<string?> protectedPaths, CancellationToken ct = default )

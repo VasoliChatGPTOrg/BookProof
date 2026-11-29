@@ -42,6 +42,9 @@ internal interface IStudioDialogs
 
     Task<string?> RenameBookDesignAsync( Window owner, BookTheme design );
 
+    /// <summary>Whether the previewed design import was confirmed.</summary>
+    Task<bool> ImportBookDesignAsync( Window owner, BookDesignImport import );
+
     Task<int?> TocLevelAsync( Window owner );
 
     Task<string?> AnchorAsync( Window owner, string path, ImmutableHashSet<string> usedIds, string suggested );

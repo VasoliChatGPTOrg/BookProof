@@ -1436,4 +1436,7 @@ AFTER
   <data name="TheBookDesignPaletteIsInvalid" xml:space="preserve">
     <value>The design's palette needs a name and five hexadecimal colors.</value>
   </data>
+  <data name="NumberedBookDesignName" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
 </root>

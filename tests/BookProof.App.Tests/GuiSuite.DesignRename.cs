@@ -27,7 +27,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
-        Test( "Export book design writes the selected design as a portable file without changing the book",
+        Test( "Export and import book design write a portable file without changing the book and import a colliding name only after confirmation",
             () =>
         {
             var studio = OpenRevision( ContentsBook() );
@@ -43,6 +43,21 @@ internal sealed partial class GuiSuite
             var ( design, palette ) = BookDesignFile.Parse( File.ReadAllText( path ) );
             Check( offered == "*.bpdesign" && design.Name == BookThemes.DisplayName( BookThemes.Presets[ 0 ] ) && palette is null && Preserved( studio.Session.Project.After!, revision ),
                 "The exported design was wrong or the book changed: " + studio.GlobalStatus.Text );
+
+            studio.Files.Pick = ( _, _ ) => Task.FromResult<string?>( path );
+            BookDesignImport? previewed = null;
+            studio.DialogAnswers.ImportBookDesign = import =>
+            {
+                previewed = import;
+                return Task.FromResult( false );
+            };
+            Execute( studio, "import-book-design" );
+            Check( previewed is { CollidedName: not null } && Preserved( studio.Session.Project.After!, revision ), "Cancelling the import changed the book or no collision was shown" );
+            studio.DialogAnswers.ImportBookDesign = _ => Task.FromResult( true );
+            Execute( studio, "import-book-design" );
+            Check( BookThemes.Catalog( studio.Session.Project.After! ).Any( theme => theme.Name == previewed!.Design.Name && !BookThemes.IsPreset( theme ) )
+                && studio.GlobalStatus.Text == UiText.Format( UiText.BookDesignImported, previewed!.Design.Name ),
+                "The confirmed import was not saved: " + studio.GlobalStatus.Text );
             studio.CloseTestSession();
         } );
     }

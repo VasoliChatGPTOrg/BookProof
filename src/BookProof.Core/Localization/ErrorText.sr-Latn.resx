@@ -1436,4 +1436,7 @@ POSLE
   <data name="TheBookDesignPaletteIsInvalid" xml:space="preserve">
     <value>Paleta dizajna zahteva naziv i pet heksadecimalnih boja.</value>
   </data>
+  <data name="NumberedBookDesignName" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
 </root>

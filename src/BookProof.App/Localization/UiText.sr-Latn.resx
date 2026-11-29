@@ -6783,4 +6783,22 @@ Revizija: {1}</value>
   <data name="BookDesignExported" xml:space="preserve">
     <value>Dizajn {0} je izvezen u {1}.</value>
   </data>
+  <data name="ImportBookDesignAction" xml:space="preserve">
+    <value>Uvezi dizajn</value>
+  </data>
+  <data name="BookDesignImportSummary" xml:space="preserve">
+    <value>Dizajn „{0}” sa stilova: {1} biće sačuvan kao nova definicija; primenjeni stilovi knjige se ne menjaju.</value>
+  </data>
+  <data name="BookDesignImportPalette" xml:space="preserve">
+    <value>Paleta: {0}</value>
+  </data>
+  <data name="BookDesignImportNoPalette" xml:space="preserve">
+    <value>Datoteka ne sadrži paletu.</value>
+  </data>
+  <data name="BookDesignImportCollision" xml:space="preserve">
+    <value>„{0}” je već u upotrebi, pa se dizajn uvozi kao „{1}”.</value>
+  </data>
+  <data name="BookDesignImported" xml:space="preserve">
+    <value>Dizajn {0} je uvezen.</value>
+  </data>
 </root>

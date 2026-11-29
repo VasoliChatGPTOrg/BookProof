@@ -6783,4 +6783,22 @@ Revision: {1}</value>
   <data name="BookDesignExported" xml:space="preserve">
     <value>Design {0} exported to {1}.</value>
   </data>
+  <data name="ImportBookDesignAction" xml:space="preserve">
+    <value>Import design</value>
+  </data>
+  <data name="BookDesignImportSummary" xml:space="preserve">
+    <value>Design “{0}” with {1} styles will be saved as a new definition; the book's applied styles do not change.</value>
+  </data>
+  <data name="BookDesignImportPalette" xml:space="preserve">
+    <value>Palette: {0}</value>
+  </data>
+  <data name="BookDesignImportNoPalette" xml:space="preserve">
+    <value>The file carries no palette.</value>
+  </data>
+  <data name="BookDesignImportCollision" xml:space="preserve">
+    <value>“{0}” is already used, so the design is imported as “{1}”.</value>
+  </data>
+  <data name="BookDesignImported" xml:space="preserve">
+    <value>Design {0} imported.</value>
+  </data>
 </root>

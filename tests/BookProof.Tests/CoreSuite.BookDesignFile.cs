@@ -29,6 +29,12 @@ internal sealed partial class CoreSuite
             Check( design.Styles.Any( style => style.Properties.GetValueOrDefault( "font-size" ) == "1.2em" && style.Properties.GetValueOrDefault( "color" ) == "#7a2e1f" ),
                 "Relative sizes or author colors were rewritten" );
             Check( book.Resources.All( pair => before[ pair.Key ].SequenceEqual( pair.Value ) ), "Exporting changed the book" );
+            Check( BookDesignFile.PreviewImport( book, design, readPalette ) is { CollidedName: null } fresh && fresh.Design.Name == "Custom", "A free name was changed" );
+            var classic = design with
+            {
+                Name = "Classic"
+            };
+            Check( BookDesignFile.PreviewImport( book, classic, null ) is { CollidedName: "Classic" } numbered && numbered.Design.Name == "Classic (2)", "A built-in name collision was not renamed" );
 
             var json = File.ReadAllText( path );
             foreach ( var damaged in new[]

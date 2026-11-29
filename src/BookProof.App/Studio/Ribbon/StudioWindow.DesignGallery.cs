@@ -17,6 +17,7 @@ public sealed partial class StudioWindow
             () => RevisionUnavailable() ?? ( BookThemes.IsPreset( CurrentBookDesign() ) ? BookProof.Core.Localization.ErrorText.BuiltinBookThemesAreReadOnly : null ) );
         _commandRouter.Register( [ "new-book-design", "edit-book-design", "duplicate-book-design" ], EditDesignDefinitionAsync, _ => RevisionUnavailable() );
         _commandRouter.Register( "export-book-design", ExportBookDesignAsync, RevisionUnavailable );
+        _commandRouter.Register( "import-book-design", ImportBookDesignAsync, RevisionUnavailable );
         _commandRouter.Register( "rename-book-design", RenameBookDesignAsync,
             () => RevisionUnavailable() ?? ( BookThemes.IsPreset( CurrentBookDesign() ) ? BookProof.Core.Localization.ErrorText.BuiltinBookThemesAreReadOnly : null ) );
         _commandRouter.Register( "preview-book-design",
@@ -55,6 +56,25 @@ public sealed partial class StudioWindow
             await Storage.WriteBookDesignAsync( design, null, path, ProtectedFileInputs() );
             GlobalStatus.Text = UiText.Format( UiText.BookDesignExported, BookThemes.DisplayName( design ), Path.GetFileName( path ) );
         } );
+    }
+
+    /// <summary>
+    /// Reads a design file, previews the name it will be saved under and its palette, and saves it as a new definition only after
+    /// confirmation. An unreadable or unsupported file changes nothing.
+    /// </summary>
+    private async Task ImportBookDesignAsync()
+    {
+        var context = CaptureStyleManagement();
+        if ( await PickLiveAsync( UiText.RibbonImportBookDesign, [ FilePatterns.BookDesignPattern ] ) is not { } path )
+            return;
+        var bytes = await Storage.ReadResourceAsync( path, CancellationToken.None );
+        var ( design, palette ) = BookDesignFile.Parse( System.Text.Encoding.UTF8.GetString( bytes.AsSpan() ) );
+        var import = BookDesignFile.PreviewImport( context.Book, design, palette );
+        if ( !await Dialogs.ImportBookDesignAsync( this, import ) || !StyleManagementCurrent( context ) )
+            return;
+        await Session.ChangeBookThemeAsync( new( BookThemeOperation.Save, import.Design ) );
+        _candidateDesign = import.Design.Id;
+        await CompleteStyleManagementAsync( context, UiText.Format( UiText.BookDesignImported, import.Design.Name ) );
     }
 
     /// <summary>Renames the selected saved design in one undoable step; its identity, styles, applied state and the book's palette stay.</summary>

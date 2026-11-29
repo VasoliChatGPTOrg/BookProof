@@ -15,7 +15,6 @@ internal static class RibbonGaps
         new( "custom-book-colors", UiText.RibbonCustomizeBookColors, UiText.Design, RibbonEligibility.Revision, 256 ),
         new( "use-design-colors", UiText.RibbonUseDesignColors, UiText.Design, RibbonEligibility.Revision, 257 ),
         new( "restore-book-design", UiText.RibbonRestoreOriginalBookDesign, UiText.Design, RibbonEligibility.Revision, 258 ),
-        new( "import-book-design", UiText.RibbonImportBookDesign, UiText.Design, RibbonEligibility.Revision, 260 ),
         new( "table-from-clipboard", UiText.RibbonTableFromClipboard, UiText.Insert, RibbonEligibility.Editable, 262 ),
         new( "insert-caption", UiText.RibbonInsertCaption, UiText.Insert, RibbonEligibility.Editable, 263 ),
         new( "insert-endnote", UiText.RibbonEndnote, UiText.Insert, RibbonEligibility.Editable, 264 ),
