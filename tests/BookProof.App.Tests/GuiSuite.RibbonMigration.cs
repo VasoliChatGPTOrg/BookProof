@@ -57,7 +57,8 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenStudio();
-            var cover = RibbonGaps.Create().Single( gap => gap.Id == "book-cover" );
+            // Any operation that is still a gap and needs only a revision; implemented operations leave the list.
+            var cover = RibbonGaps.Create().First( gap => gap.Eligibility == RibbonEligibility.Revision );
             Check( studio.SearchCommandsFor( cover.Id ).Single( match => match.Id == cover.Id ).DisabledReason is not null );
             var book = Sample( "revision.epub" );
             Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
