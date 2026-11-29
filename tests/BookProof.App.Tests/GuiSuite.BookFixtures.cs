@@ -12,7 +12,10 @@ internal sealed partial class GuiSuite
         return tab;
     }
 
-    private static MenuItem ComparisonOption( StudioWindow studio, string command ) => Find<MenuItem>( studio, "StudioComparisonOptions" ).Items.OfType<MenuItem>().Single( item => Equals( item.Tag, command ) );
+    private static MenuItem ComparisonOption( StudioWindow studio, string command ) {
+        var items = Find<MenuItem>( studio, "StudioComparisonOptions" ).Items.OfType<MenuItem>();
+        return items.Concat( items.SelectMany( item => item.Items.OfType<MenuItem>() ) ).Single( item => Equals( item.Tag, command ) );
+    }
 
     private static Button StatusViewButton( StudioWindow studio, string id ) => studio.Commands[ id ].OfType<Button>()
         .Single( button => button.Classes.Contains( "studio-editor-mode" ) );
