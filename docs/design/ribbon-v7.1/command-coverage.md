@@ -1,10 +1,10 @@
 # StudioWindow V7.1 command coverage
 
-The native shell exposes 436 recorded placements and aliases across 334 distinct command or interaction IDs. Parameterized IDs describe a family of real values. Counts include direct native interactions such as gallery paging and window controls.
+The native shell exposes 448 recorded placements and aliases across 339 distinct command or interaction IDs. Parameterized IDs describe a family of real values. Counts include direct native interactions such as gallery paging and window controls.
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 232 | 6 | 96 | 102 |
+| 237 | 6 | 96 | 102 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -55,8 +55,8 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Project and sources / Export EPUB | `export` | File command availability and unsaved-changes guard | `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
 | Project and sources / Project properties | `project-properties` | File command availability and unsaved-changes guard | `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
 | Project and sources / Settings submenu | `settings` | File command availability and unsaved-changes guard | `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
-| Project and sources / Recent project by path | `recent-project:{path}` | File command availability and unsaved-changes guard | `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
-| Project and sources / Recent original, revision or PDF by role and path | `recent-source:{role,path}` | File command availability and unsaved-changes guard | `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
+| Project and sources / Recent project by path | `recent:{kind}:{path}` | File command availability and unsaved-changes guard | `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
+| Project and sources / Recent original, revision or PDF by role and path | `recent:{kind}:{path}` | File command availability and unsaved-changes guard | `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
 | Settings / Follow system language | `interface-language-system` | Window open | `StudioWindow.CommandMenus` | Implemented |
 | Settings / English | `interface-language-english` | Window open | `StudioWindow.CommandMenus` | Implemented |
 | Settings / Serbian Latin | `interface-language-serbian` | Window open | `StudioWindow.CommandMenus` | Implemented |
@@ -122,8 +122,8 @@ A partial operation has working UI or a supported subset and a tracked remaining
 
 | Group / control | Stable ID | Eligibility | Production owner | Status and issue |
 | --- | --- | --- | --- | --- |
-| Style gallery / Previous gallery items | `style-gallery` | Catalog visible | `RibbonGallery` | Implemented |
-| Style gallery / Next gallery items | `style-gallery` | Catalog visible | `RibbonGallery` | Implemented |
+| Style gallery / Previous gallery items | `gallery-previous` | Catalog visible | `RibbonGallery` | Implemented |
+| Style gallery / Next gallery items | `gallery-next` | Catalog visible | `RibbonGallery` | Implemented |
 | Style gallery / Expand gallery | `style-gallery` | Catalog visible | `RibbonGallery` | Implemented |
 | Style gallery / Hover / focus preview | `style-gallery` | Catalog visible | `RibbonGallery` | Implemented |
 | Style gallery / Apply selection | `style-gallery` | Catalog visible | `RibbonGallery` | Implemented |
@@ -151,7 +151,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Expanded gallery and context menu / Duplicate this definition | `duplicate-style:{id}` | Selected revision style or editable revision block | `StudioWindow.Styles / StudioWindow.StyleManagement` | Implemented |
 | Expanded gallery and context menu / Rename this definition | `rename-style` | Revision | `StudioWindow.StyleManagement` | Missing [#246](https://github.com/VasoliChatGPTOrg/BookProof/issues/246) |
 | Expanded gallery and context menu / Delete this definition | `delete-style:{id}` | Selected revision style or editable revision block | `StudioWindow.Styles / StudioWindow.StyleManagement` | Implemented |
-| Expanded gallery and context menu / Update this definition from selection | `update-style-from-selection:{id}` | Selected revision style or editable revision block | `StudioWindow.Styles / StudioWindow.StyleManagement` | Implemented |
+| Expanded gallery and context menu / Update this definition from selection | `update-style:{id}` | Selected revision style or editable revision block | `StudioWindow.Styles / StudioWindow.StyleManagement` | Implemented |
 | Expanded gallery and context menu / Create a style | `new-style` | Selected revision style or editable revision block | `StudioWindow.Styles / StudioWindow.StyleManagement` | Implemented |
 | Expanded gallery and context menu / Manage styles | `modify-style` | Selected revision style or editable revision block | `StudioWindow.Styles / StudioWindow.StyleManagement` | Implemented |
 | Expanded gallery and context menu / Clear direct formatting | `clear-formatting` | Selected revision style or editable revision block | `StudioWindow.Styles / StudioWindow.StyleManagement` | Implemented |
@@ -160,8 +160,8 @@ A partial operation has working UI or a supported subset and a tracked remaining
 
 | Group / control | Stable ID | Eligibility | Production owner | Status and issue |
 | --- | --- | --- | --- | --- |
-| Book theme gallery / Previous gallery items | `design-gallery` | Catalog visible | `RibbonGallery` | Implemented |
-| Book theme gallery / Next gallery items | `design-gallery` | Catalog visible | `RibbonGallery` | Implemented |
+| Book theme gallery / Previous gallery items | `gallery-previous` | Catalog visible | `RibbonGallery` | Implemented |
+| Book theme gallery / Next gallery items | `gallery-next` | Catalog visible | `RibbonGallery` | Implemented |
 | Book theme gallery / Expand gallery | `design-gallery` | Catalog visible | `RibbonGallery` | Implemented |
 | Book theme gallery / Hover / focus preview | `design-gallery` | Catalog visible | `RibbonGallery` | Implemented |
 | Book theme gallery / Apply selection | `design-gallery` | Catalog visible | `RibbonGallery` | Implemented |
@@ -401,21 +401,21 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Display / Direct formatting | `show-formatting` | Book | `StudioWindow.ViewPreferences` | Missing [#327](https://github.com/VasoliChatGPTOrg/BookProof/issues/327) |
 | Display / OCR differences | `show-ocr-diffs` | Book | `StudioWindow.ViewPreferences` | Missing [#328](https://github.com/VasoliChatGPTOrg/BookProof/issues/328) |
 | Panels / Contents | `toggle-panel:book` | Registered tool pane | `StudioWindow.PanelToggles / DockWorkspace` | Implemented |
-| Panels / Styles | `panel-styles` | Always | `StudioWindow.PanelToggles` | Missing [#329](https://github.com/VasoliChatGPTOrg/BookProof/issues/329) |
-| Panels / Issues | `panel-issues` | Always | `StudioWindow.PanelToggles` | Missing [#330](https://github.com/VasoliChatGPTOrg/BookProof/issues/330) |
-| Panels / Bookmarks | `panel-bookmarks` | Always | `StudioWindow.PanelToggles` | Missing [#331](https://github.com/VasoliChatGPTOrg/BookProof/issues/331) |
+| Panels / Styles | `toggle-panel:styles` | Window open | `DockWorkspace / StudioWindow.RibbonPanels` | Implemented |
+| Panels / Issues | `toggle-panel:issues` | Window open | `DockWorkspace / StudioWindow.RibbonPanels` | Implemented |
+| Panels / Bookmarks | `toggle-panel:bookmarks` | Window open | `DockWorkspace / StudioWindow.RibbonPanels` | Implemented |
 | Panels / Search panel | `toggle-panel:find` | Registered tool pane | `StudioWindow.PanelToggles / DockWorkspace` | Implemented |
-| Panels / Source editor | `panel-source` | Always | `StudioWindow.PanelToggles` | Missing [#332](https://github.com/VasoliChatGPTOrg/BookProof/issues/332) |
-| Panels / Dictionaries | `panel-dictionaries` | Always | `StudioWindow.PanelToggles` | Missing [#333](https://github.com/VasoliChatGPTOrg/BookProof/issues/333) |
-| Panels / History | `panel-history` | Always | `StudioWindow.PanelToggles` | Missing [#334](https://github.com/VasoliChatGPTOrg/BookProof/issues/334) |
+| Panels / Source editor | `toggle-panel:source` | Window open | `DockWorkspace / StudioWindow.RibbonPanels` | Implemented |
+| Panels / Dictionaries | `toggle-panel:dictionaries` | Window open | `DockWorkspace / StudioWindow.RibbonPanels` | Implemented |
+| Panels / History | `toggle-panel:history` | Window open | `DockWorkspace / StudioWindow.RibbonPanels` | Implemented |
 | Panels / More panels / Contents | `toggle-panel:book` | Registered tool pane | `StudioWindow.PanelToggles / DockWorkspace` | Implemented |
-| Panels / More panels / Styles | `panel-styles` | Always | `StudioWindow.PanelToggles` | Missing [#329](https://github.com/VasoliChatGPTOrg/BookProof/issues/329) |
-| Panels / More panels / Issues | `panel-issues` | Always | `StudioWindow.PanelToggles` | Missing [#330](https://github.com/VasoliChatGPTOrg/BookProof/issues/330) |
-| Panels / More panels / Bookmarks | `panel-bookmarks` | Always | `StudioWindow.PanelToggles` | Missing [#331](https://github.com/VasoliChatGPTOrg/BookProof/issues/331) |
+| Panels / More panels / Styles | `toggle-panel:styles` | Window open | `DockWorkspace / StudioWindow.RibbonPanels` | Implemented |
+| Panels / More panels / Issues | `toggle-panel:issues` | Window open | `DockWorkspace / StudioWindow.RibbonPanels` | Implemented |
+| Panels / More panels / Bookmarks | `toggle-panel:bookmarks` | Window open | `DockWorkspace / StudioWindow.RibbonPanels` | Implemented |
 | Panels / More panels / Search | `toggle-panel:find` | Registered tool pane | `StudioWindow.PanelToggles / DockWorkspace` | Implemented |
-| Panels / More panels / Source | `panel-source` | Always | `StudioWindow.PanelToggles` | Missing [#332](https://github.com/VasoliChatGPTOrg/BookProof/issues/332) |
-| Panels / More panels / Dictionaries | `panel-dictionaries` | Always | `StudioWindow.PanelToggles` | Missing [#333](https://github.com/VasoliChatGPTOrg/BookProof/issues/333) |
-| Panels / More panels / History | `panel-history` | Always | `StudioWindow.PanelToggles` | Missing [#334](https://github.com/VasoliChatGPTOrg/BookProof/issues/334) |
+| Panels / More panels / Source | `toggle-panel:source` | Window open | `DockWorkspace / StudioWindow.RibbonPanels` | Implemented |
+| Panels / More panels / Dictionaries | `toggle-panel:dictionaries` | Window open | `DockWorkspace / StudioWindow.RibbonPanels` | Implemented |
+| Panels / More panels / History | `toggle-panel:history` | Window open | `DockWorkspace / StudioWindow.RibbonPanels` | Implemented |
 | Workspace / Layout preset / Editing | `layout-edit` | Window, command-specific source or panel | `StudioWindow.WorkspaceLayout` | Implemented |
 | Workspace / Layout preset / Reading | `layout-reading` | Window, command-specific source or panel | `StudioWindow.RibbonCommands` | Implemented |
 | Workspace / Layout preset / Source editing | `layout-source` | Window, command-specific source or panel | `StudioWindow.RibbonCommands` | Implemented |
@@ -452,6 +452,18 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Dock panels / Correction | `toggle-panel:correction` | Registered tool pane | `StudioWindow.PanelToggles / DockWorkspace` | Implemented |
 | Dock panels / PDF alignment | `toggle-panel:pdf-alignment` | Registered tool pane | `StudioWindow.PanelToggles / DockWorkspace` | Implemented |
 | Dock panels / Dock, float, pin, focus or close a tool pane | `tool-docking` | Registered tool pane | `StudioWindow.PanelToggles / DockWorkspace` | Implemented |
+| Dock panels / Show or hide styles panel | `toggle-panel:styles` | Window open | `DockWorkspace / StudioWindow.RibbonPanels` | Implemented |
+| Panel content / Styles panel integration | `panel-styles` | Always | `StudioWindow.PanelToggles` | Missing [#329](https://github.com/VasoliChatGPTOrg/BookProof/issues/329) |
+| Dock panels / Show or hide issues panel | `toggle-panel:issues` | Window open | `DockWorkspace / StudioWindow.RibbonPanels` | Implemented |
+| Panel content / Issues panel integration | `panel-issues` | Always | `StudioWindow.PanelToggles` | Missing [#330](https://github.com/VasoliChatGPTOrg/BookProof/issues/330) |
+| Dock panels / Show or hide bookmarks panel | `toggle-panel:bookmarks` | Window open | `DockWorkspace / StudioWindow.RibbonPanels` | Implemented |
+| Panel content / Bookmarks panel integration | `panel-bookmarks` | Always | `StudioWindow.PanelToggles` | Missing [#331](https://github.com/VasoliChatGPTOrg/BookProof/issues/331) |
+| Dock panels / Show or hide source panel | `toggle-panel:source` | Window open | `DockWorkspace / StudioWindow.RibbonPanels` | Implemented |
+| Panel content / Source panel integration | `panel-source` | Always | `StudioWindow.PanelToggles` | Missing [#332](https://github.com/VasoliChatGPTOrg/BookProof/issues/332) |
+| Dock panels / Show or hide dictionaries panel | `toggle-panel:dictionaries` | Window open | `DockWorkspace / StudioWindow.RibbonPanels` | Implemented |
+| Panel content / Dictionaries panel integration | `panel-dictionaries` | Always | `StudioWindow.PanelToggles` | Missing [#333](https://github.com/VasoliChatGPTOrg/BookProof/issues/333) |
+| Dock panels / Show or hide history panel | `toggle-panel:history` | Window open | `DockWorkspace / StudioWindow.RibbonPanels` | Implemented |
+| Panel content / History panel integration | `panel-history` | Always | `StudioWindow.PanelToggles` | Missing [#334](https://github.com/VasoliChatGPTOrg/BookProof/issues/334) |
 
 ## Table
 

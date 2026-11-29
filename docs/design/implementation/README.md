@@ -1,5 +1,16 @@
 # Native application captures
 
+## StudioWindow V7.1
+
+These captures show the production Avalonia workspace with the sample EPUB. The [approved V7.1 reference](../ribbon-v7.1/BookProof-v7.1.html) defines the ribbon and appearance controls.
+
+- **Home** · [Home light](ribbon-v7.1/home-light.png) · [Home dark](ribbon-v7.1/home-dark.png) · [Home graphite](ribbon-v7.1/home-graphite.png) · [Home warmlight](ribbon-v7.1/home-warmlight.png)
+- **Menus and galleries** · [Application menu](ribbon-v7.1/application-menu.png) · [Styles expanded](ribbon-v7.1/styles-expanded.png) · [Design expanded](ribbon-v7.1/design-expanded.png) · [Book colors](ribbon-v7.1/book-colors.png) · [Appearance](ribbon-v7.1/appearance.png)
+- **Dialogs** · [Style editor](ribbon-v7.1/style-editor.png) · [Design editor](ribbon-v7.1/design-editor.png) · [Reading settings](ribbon-v7.1/reading-settings.png)
+- **Review and comparison** · [Review](ribbon-v7.1/review.png) · [Compare two way](ribbon-v7.1/compare-two-way.png) · [Compare three way](ribbon-v7.1/compare-three-way.png)
+
+## Earlier workspace captures
+
 These images were rendered from the actual Avalonia workspace using Avalonia
 Headless with Skia and the repository's sample book. Original captures date from
 14 November 2026; the dark workspace set was refreshed on 16 November 2026. They
@@ -41,5 +52,5 @@ captures. Unimplemented commands remain tracked in [open design issues](https://
 | Independent PDF/book zoom and restored three-source reading state | [View continuity](three-source-view-continuity.png) |
 | Explicit Find target, readable results and exact source selection | [Find source scopes](find-source-scopes.png) |
 
-The current visual specification is [M08](../mockups/08-compare-contextual-status.png);
+The earlier workspace specification is [M08](../mockups/08-compare-contextual-status.png);
 behavior and remaining work are recorded in [design issues](https://github.com/VasoliChatGPTOrg/BookProof/issues?q=is%3Aissue+label%3Aepic).

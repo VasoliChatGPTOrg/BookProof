@@ -56,8 +56,12 @@ public sealed class WorkspaceDockingState
     public Dictionary<ToolDockRegion, string> Selected { get; set; } = [];
 
     public static ImmutableArray<( string Id, ToolDockRegion Region )> AdditionalPanes { get; } = [
-        ( "styles", ToolDockRegion.Right ), ( "issues", ToolDockRegion.Right ), ( "bookmarks", ToolDockRegion.Left ),
-        ( "source", ToolDockRegion.Bottom ), ( "dictionaries", ToolDockRegion.Right ), ( "history", ToolDockRegion.Bottom ) ];
+        ( "styles", ToolDockRegion.Right ),
+        ( "issues", ToolDockRegion.Right ),
+        ( "bookmarks", ToolDockRegion.Left ),
+        ( "source", ToolDockRegion.Bottom ),
+        ( "dictionaries", ToolDockRegion.Right ),
+        ( "history", ToolDockRegion.Bottom ) ];
 
     public static bool StartsHidden( string id ) => AdditionalPanes.Any( pane => pane.Id == id );
 
@@ -67,7 +71,8 @@ public sealed class WorkspaceDockingState
         ( CorrectionPane, ToolDockRegion.Bottom ),
         ( ValidationPane, ToolDockRegion.Bottom ),
         ( FindPane, ToolDockRegion.Bottom ),
-        ( PdfAlignmentPane, ToolDockRegion.Bottom ), .. AdditionalPanes ];
+        ( PdfAlignmentPane, ToolDockRegion.Bottom ),
+        .. AdditionalPanes ];
 
     public static bool KnownPane( string id ) => Defaults.Any( pane => pane.Id == id );
 

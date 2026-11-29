@@ -12,7 +12,8 @@ internal sealed partial class GuiSuite
         return tab;
     }
 
-    private static MenuItem ComparisonOption( StudioWindow studio, string command ) {
+    private static MenuItem ComparisonOption( StudioWindow studio, string command )
+    {
         var items = Find<MenuItem>( studio, "StudioComparisonOptions" ).Items.OfType<MenuItem>();
         return items.Concat( items.SelectMany( item => item.Items.OfType<MenuItem>() ) ).Single( item => Equals( item.Tag, command ) );
     }

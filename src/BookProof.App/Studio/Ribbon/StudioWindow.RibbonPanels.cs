@@ -36,7 +36,10 @@ public sealed partial class StudioWindow
                 actions.Children.Add( Row( Text( UiText.ToolSelection ), _proofSelection ) );
                 actions.Children.Add( Row( Text( UiText.Language ), _proofLanguage ) );
                 actions.Children.Add( Text( UiText.ProofingSuggestionsEmpty, "muted" ) );
-                foreach ( var id in new[] { "proof-check", "replace-proof-issue", "replace-all-proof", "ignore-once", "ignore-all", "add-project-word", "add-personal-word" } )
+                foreach ( var id in new[]
+                {
+                    "proof-check", "replace-proof-issue", "replace-all-proof", "ignore-once", "ignore-all", "add-project-word", "add-personal-word"
+                } )
                 {
                     actions.Children.Add( Cmd( id, _ribbonGaps[ id ].Title ) );
                 }
@@ -55,6 +58,9 @@ public sealed partial class StudioWindow
                 break;
         }
         actions.Children.Add( Cmd( gap.Id, gap.Title ) );
-        return new ScrollViewer { Content = actions };
+        return new ScrollViewer
+        {
+            Content = actions
+        };
     }
 }

@@ -91,7 +91,8 @@ public sealed partial class StudioWindow
         right.Items.Add( inspector );
         return [ .. navTabs.Select( tab => Pane( tab, DockRegion.Left ) ),
             ( InspectorPane, UiText.Inspector, inspector, DockRegion.Right ),
-            .. bottomTabs.Select( tab => Pane( tab, DockRegion.Bottom ) ), .. _ribbonToolPanes ];
+            .. bottomTabs.Select( tab => Pane( tab, DockRegion.Bottom ) ),
+            .. _ribbonToolPanes ];
 
         static ( string Id, string Title, TabItem Tab, DockRegion Region ) Pane( TabItem tab, DockRegion region )
         {
