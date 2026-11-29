@@ -252,7 +252,7 @@ public sealed partial class StudioWindow
         view.Position = location;
         view.Selection = new( location, location );
         view.SelectionStart = view.SelectionEnd = offset;
-        UpdateContentCommands();
+        UpdateDocumentStatus();
     }
 
     private Control BindDesignParagraph( RenderedDesignDocument document, int blockIndex, IElement element, SelectableTextBlock display,

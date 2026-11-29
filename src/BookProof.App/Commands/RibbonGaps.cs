@@ -107,7 +107,6 @@ internal static class RibbonGaps
         new( "table-split-cell", UiText.RibbonSplitCell, UiText.Table, RibbonEligibility.Table, 336 ),
         new( "table-delete", UiText.RibbonDeleteTable, UiText.Table, RibbonEligibility.Table, 337 ),
         new( "image-align", UiText.RibbonImageAlignment, UiText.Image, RibbonEligibility.Image, 338 ),
-        new( "image-remove", UiText.RibbonRemoveImage, UiText.Image, RibbonEligibility.Image, 339 ),
         new( "footnote-renumber", UiText.RibbonRenumberFootnotes, UiText.Footnote, RibbonEligibility.Footnote, 340 ),
         new( "footnote-remove", UiText.RibbonRemoveFootnote, UiText.Footnote, RibbonEligibility.Footnote, 341 )
     ];

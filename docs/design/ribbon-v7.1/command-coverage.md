@@ -4,7 +4,7 @@ The native shell exposes 448 recorded placements and aliases across 339 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 240 | 6 | 93 | 99 |
+| 241 | 6 | 92 | 98 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -489,7 +489,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Image / Caption | `insert-caption` | Editable | `StudioWindow.TableEditing` | Missing [#263](https://github.com/VasoliChatGPTOrg/BookProof/issues/263) |
 | Layout / Size | `insert-image` | Selected image | `StudioWindow.ImageEditing` | Implemented |
 | Layout / Alignment | `image-align` | Image | `StudioWindow.EditImageAsync` | Missing [#338](https://github.com/VasoliChatGPTOrg/BookProof/issues/338) |
-| Layout / Remove image | `image-remove` | Image | `StudioWindow.EditImageAsync` | Missing [#339](https://github.com/VasoliChatGPTOrg/BookProof/issues/339) |
+| Layout / Remove image | `image-remove` | Editable image in Revision | `StudioWindow.ImageEditing` | Implemented [#339](https://github.com/VasoliChatGPTOrg/BookProof/issues/339) |
 
 ## Footnote
 
