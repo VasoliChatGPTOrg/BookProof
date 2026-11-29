@@ -6582,4 +6582,28 @@ Revision: {1}</value>
   <data name="NormalizeWhitespaceIncludeNonbreaking" xml:space="preserve">
     <value>Include nonbreaking spaces</value>
   </data>
+  <data name="LanguageInventoryCount" xml:space="preserve">
+    <value>{0} · {1} text ranges</value>
+  </data>
+  <data name="LanguageInventoryPackage" xml:space="preserve">
+    <value>EPUB package metadata · {0}</value>
+  </data>
+  <data name="LanguageInventoryContent" xml:space="preserve">
+    <value>Content languages</value>
+  </data>
+  <data name="LanguageInventoryMixed" xml:space="preserve">
+    <value>Content uses multiple languages.</value>
+  </data>
+  <data name="LanguageInventoryExcluded" xml:space="preserve">
+    <value>Invalid drafts excluded ({0})</value>
+  </data>
+  <data name="LanguageInventoryRange" xml:space="preserve">
+    <value>{0} · Source offset {1} · Length {2} · {3}</value>
+  </data>
+  <data name="LanguageInventoryDeclared" xml:space="preserve">
+    <value>Declared on element</value>
+  </data>
+  <data name="LanguageInventoryChanged" xml:space="preserve">
+    <value>The book changed. Reopen the language inventory to navigate.</value>
+  </data>
 </root>

@@ -166,6 +166,7 @@ public sealed partial class StudioWindow
 
     private void RegisterTypographyCommands()
     {
+        _commandRouter.Register( "book-languages", ShowLanguageInventoryAsync, RevisionUnavailable );
         _commandRouter.Register( "cleanup-whitespace", PreviewWhitespaceAsync, ContentEditingUnavailable );
         _commandRouter.Register( "expand-ligatures", PreviewLigaturesAsync, InlineFormattingUnavailable );
         _commandRouter.Register( "cleanup-unicode", PreviewNormalizationAsync, ContentEditingUnavailable );

@@ -4,6 +4,7 @@ internal sealed partial class CoreSuite
     {
         await Test( "Sentence case follows Serbian digraphs across inline tags", CheckSentenceCase );
         await Test( "Canonical normalization preserves IDs links and code examples", CheckNormalization );
+        await Test( "Content language inventory records explicit inherited and unknown text ranges", CheckContentLanguages );
         await Test( "Unicode whitespace cleanup keeps nonbreaking space and CSS-defined preservation when requested", CheckWhitespace );
     }
 
@@ -40,5 +41,15 @@ internal sealed partial class CoreSuite
         Check( keep.After.Contains( preserved, StringComparison.Ordinal ) && keep.After.Contains( "<pre>Keep   code</pre>", StringComparison.Ordinal ) );
         var include = SourceTextTransform.PreviewWhitespace( source, 0, source.Length, book, path, true );
         Check( include.After.Contains( "Join terms on this line", StringComparison.Ordinal ) );
+    }
+
+    private Task CheckContentLanguages()
+    {
+        var source = XhtmlSource( "<p lang='sr-Latn'>Jedan <em>dva</em><span xml:lang='de'>Deutsch</span><i lang=''>Unknown</i></p><p>Plain</p>" );
+        var uses = ContentLanguages.Read( "book.xhtml", source );
+        Check( uses.Select( use => source.Substring( use.Offset, use.Length ).Trim() ).SequenceEqual( [ "Jedan", "dva", "Deutsch", "Unknown", "Plain" ] ) );
+        Check( uses.Select( use => ( use.Language, use.DeclaredOnElement ) ).SequenceEqual( [
+            ( "sr-Latn", true ), ( "sr-Latn", false ), ( "de", true ), ( "", true ), ( null, false ) ] ) );
+        return Task.CompletedTask;
     }
 }

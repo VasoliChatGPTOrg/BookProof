@@ -28,6 +28,7 @@ internal sealed partial class GuiSuite
             const string html = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Whitespace</title></head><body><p>Keep together  now</p></body></html>";
             CheckTextTransform( html, "Keep", "now", "cleanup-whitespace", "Keep together now" );
         } );
+        Test( "Language inventory opens the selected content range without editing the book", NavigateLanguageRange );
     }
 
     private void CheckTextTransform( string html, string start, string end, string command, string expected, bool skipFirst = false )
@@ -51,6 +52,24 @@ internal sealed partial class GuiSuite
         Check( XDocument.Parse( code.Text ).Descendants().First( element => element.Name.LocalName == "p" ).Value == expected );
         Execute( studio, "undo" );
         Check( code.Text == before );
+        studio.CloseTestSession();
+    }
+
+    private void NavigateLanguageRange()
+    {
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Languages</title></head><body><p lang='sr-Latn'>Jedan</p><p lang='de'>Deutsch</p></body></html>";
+        var studio = OpenRevisionSource( source );
+        var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Jedan", 0 );
+        var original = code.Text;
+        var command = studio.ExecuteAsync( "book-languages" );
+        WaitForUi( () => studio.OwnedWindows.OfType<LanguageInventoryDialog>().Any() || command.IsCompleted );
+        var dialog = studio.OwnedWindows.OfType<LanguageInventoryDialog>().Single();
+        var languages = dialog.GetVisualDescendants().OfType<ComboBox>().Single();
+        languages.SelectedItem = languages.Items.OfType<ViewChoice<ContentLanguageUse[]>>().Single( group => group.Value[ 0 ].Language == "de" );
+        dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, UiText.StyleUsageGoTo ) ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        Pump( command );
+        var active = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+        Check( active.CaretOffset == original.IndexOf( "Deutsch", StringComparison.Ordinal ) && active.Text == original && !studio.Session.HasDrafts );
         studio.CloseTestSession();
     }
 }
