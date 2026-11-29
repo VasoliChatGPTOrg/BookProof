@@ -23,7 +23,6 @@ internal static class RibbonGaps
         new( "manage-dictionaries", UiText.RibbonManageDictionaries, UiText.Review, RibbonEligibility.Revision, 297 ),
         new( "import-dictionary", UiText.RibbonImportDictionary, UiText.Review, RibbonEligibility.Revision, 298 ),
         new( "export-dictionary", UiText.RibbonExportDictionary, UiText.Review, RibbonEligibility.Revision, 299 ),
-        new( "ignore-all", UiText.RibbonIgnoreAllOccurrences, UiText.Review, RibbonEligibility.Revision, 301 ),
         new( "manage-ignore", UiText.RibbonManageIgnoreList, UiText.Review, RibbonEligibility.Revision, 302 ),
         new( "autocorrect-list", UiText.RibbonAutocorrectReplacementLists, UiText.Review, RibbonEligibility.Revision, 303 ),
         new( "autocorrect-options", UiText.RibbonAutocorrectOptions, UiText.Review, RibbonEligibility.Revision, 304 ),

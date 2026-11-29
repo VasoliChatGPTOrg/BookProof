@@ -72,6 +72,7 @@ public sealed partial class WorkspaceState
         RibbonCollapsed = saved?.RibbonCollapsed ?? false,
         TypographyCorrections = TypographySettings.Restore( saved?.TypographyCorrections ),
         Proofing = ProofingSettings.Restore( saved?.Proofing ),
+        ProofingIgnoreRules = ProofingIgnoreRule.Restore( saved?.ProofingIgnoreRules ),
         InspectorPinned = saved?.InspectorPinned ?? false,
         NavigatorPinned = saved?.NavigatorPinned ?? false,
         InspectorHidden = saved?.InspectorHidden ?? false,

@@ -6966,4 +6966,10 @@ Revizija: {1}</value>
   <data name="ProofingOccurrenceIgnored" xml:space="preserve">
     <value>Ova pojava je zanemarena u ovoj sesiji.</value>
   </data>
+  <data name="ProofingIgnoreAllConfirmation" xml:space="preserve">
+    <value>Zanemariti odgovarajuće nalaze za „{0}“ na jeziku {1} u opsegu {2}?</value>
+  </data>
+  <data name="ProofingIgnoreRuleSaved" xml:space="preserve">
+    <value>Pravilo zanemarivanja je sačuvano u projektu.</value>
+  </data>
 </root>

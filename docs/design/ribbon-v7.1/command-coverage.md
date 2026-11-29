@@ -4,7 +4,7 @@ The native shell exposes 451 recorded placements and aliases across 355 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 333 | 0 | 22 | 22 |
+| 334 | 0 | 21 | 21 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -287,7 +287,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Dictionaries / Dictionaries / Import… | `import-dictionary` | Revision | `StudioWindow.Validation` | Missing [#298](https://github.com/VasoliChatGPTOrg/BookProof/issues/298) |
 | Dictionaries / Dictionaries / Export… | `export-dictionary` | Revision | `StudioWindow.Validation` | Missing [#299](https://github.com/VasoliChatGPTOrg/BookProof/issues/299) |
 | Dictionaries / Ignore / Ignore once | `ignore-once` | Revision | `StudioWindow.IgnoreProofingOccurrence` | Implemented |
-| Dictionaries / Ignore / Ignore all | `ignore-all` | Revision | `StudioWindow.Validation` | Missing [#301](https://github.com/VasoliChatGPTOrg/BookProof/issues/301) |
+| Dictionaries / Ignore / Ignore all | `ignore-all` | Revision | `StudioWindow.IgnoreMatchingProofingIssuesAsync` | Implemented |
 | Dictionaries / Ignore / Manage ignore list… | `manage-ignore` | Revision | `StudioWindow.Validation` | Missing [#302](https://github.com/VasoliChatGPTOrg/BookProof/issues/302) |
 | Dictionaries / AutoCorrect / Replacement lists… | `autocorrect-list` | Revision | `StudioWindow.Validation` | Missing [#303](https://github.com/VasoliChatGPTOrg/BookProof/issues/303) |
 | Dictionaries / AutoCorrect / AutoCorrect options… | `autocorrect-options` | Revision | `StudioWindow.Validation` | Missing [#304](https://github.com/VasoliChatGPTOrg/BookProof/issues/304) |
@@ -317,7 +317,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Correction panel / Replace current proofing suggestion | `replace-proof-issue` | Revision | `StudioWindow.Validation` | Missing [#314](https://github.com/VasoliChatGPTOrg/BookProof/issues/314) |
 | Correction panel / Replace all matching findings | `replace-all-proof` | Revision | `StudioWindow.Validation` | Missing [#315](https://github.com/VasoliChatGPTOrg/BookProof/issues/315) |
 | Correction panel / Ignore once | `ignore-once` | Revision | `StudioWindow.IgnoreProofingOccurrence` | Implemented |
-| Correction panel / Ignore all | `ignore-all` | Revision | `StudioWindow.Validation` | Missing [#301](https://github.com/VasoliChatGPTOrg/BookProof/issues/301) |
+| Correction panel / Ignore all | `ignore-all` | Revision | `StudioWindow.IgnoreMatchingProofingIssuesAsync` | Implemented |
 | Correction panel / Add to project dictionary | `add-project-word` | Revision | `StudioWindow.Validation` | Missing [#295](https://github.com/VasoliChatGPTOrg/BookProof/issues/295) |
 | Correction panel / Add to personal dictionary | `add-personal-word` | Revision | `StudioWindow.Validation` | Missing [#296](https://github.com/VasoliChatGPTOrg/BookProof/issues/296) |
 | Correction panel / Focus comparison correction editor | `focus-correction` | Selected finding or active comparison | `StudioWindow.Review / CorrectionPanel` | Implemented |

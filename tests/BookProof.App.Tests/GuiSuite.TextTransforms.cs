@@ -27,6 +27,7 @@ internal sealed partial class GuiSuite
         }
         Test( "Mixed script suggestions navigate to the original word without editing it", NavigateMixedScript );
         Test( "Dismissing one repeated passage leaves the other finding and the draft intact", DismissRepeatedPassage );
+        Test( "Ignore all persists a rule and leaves the same OCR word visible in another language", CheckIgnoreMatchingProofingIssues );
         Test( "Ignore once suppresses only the selected finding and expires after its source changes", CheckIgnoreProofingOccurrence );
         Test( "Proofing navigation selects exact cross-chapter ranges and refuses stale findings", CheckProofingNavigation );
         Test( "Check runs available proofing engines and reports missing providers without applying changes", CheckProofingRun );
@@ -36,6 +37,37 @@ internal sealed partial class GuiSuite
         Test( "Language inventory opens the selected content range without editing the book", NavigateLanguageRange );
         Test( "Review ligatures respect scope and language, and undo accepted edits across files together", ReviewScopedLigatures );
         Test( "Source scope limits formatting to selected tags and previews whole-book cleanup with Cancel and Undo", ScopeSourceChanges );
+    }
+
+    private ProofingDiagnostic[] ReadProofingCandidates( StudioWindow studio )
+    {
+        var ( dialog, check ) = OpenTextDialog<ProofingResultsDialog>( studio, "proof-check" );
+        var candidates = dialog.GetVisualDescendants().OfType<ListBox>().Single().Items.OfType<ViewChoice<ProofingDiagnostic>>().Select( row => row.Value ).ToArray();
+        InvokeTextDialogButton( dialog, UiText.Cancel, check );
+        return candidates;
+    }
+
+    private void CheckIgnoreMatchingProofingIssues()
+    {
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Ignore</title></head><body>"
+            + "<p>pаssage pаssage</p><p lang='fr'>pаssage</p></body></html>";
+        var studio = OpenRevisionSource( source );
+        Check( ReadProofingCandidates( studio ).Length == 3 );
+        Execute( studio, "proof-issue-next" );
+        foreach ( var choice in new[] { UiText.Cancel, UiText.RibbonIgnoreAll } )
+        {
+            var ( confirmation, command ) = OpenTextDialog<ConfirmationDialog>( studio, "ignore-all" );
+            InvokeTextDialogButton( confirmation, choice, command );
+            Check( studio.State.ProofingIgnoreRules.Count == ( choice == UiText.Cancel ? 0 : 1 ) );
+        }
+        var path = Path.Combine( temp, "proofing-ignore-rule.bookproof" );
+        Pump( studio.SaveProjectToAsync( path ) );
+        Pump( studio.LoadProjectLiveAsync( path ) );
+        var remaining = ReadProofingCandidates( studio ).Single();
+        Check( remaining.Language == "fr" && remaining.Evidence == "pаssage" );
+        Check( studio.State.ProofingIgnoreRules.Single().Language == "en" );
+        Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
+        studio.CloseTestSession();
     }
 
     private void CheckIgnoreProofingOccurrence()
@@ -55,9 +87,7 @@ internal sealed partial class GuiSuite
 
         void CheckCandidates( int expected )
         {
-            var ( dialog, check ) = OpenTextDialog<ProofingResultsDialog>( studio, "proof-check" );
-            Check( dialog.GetVisualDescendants().OfType<ListBox>().Single().Items.Count == expected );
-            InvokeTextDialogButton( dialog, UiText.Cancel, check );
+            Check( ReadProofingCandidates( studio ).Length == expected );
         }
     }
 

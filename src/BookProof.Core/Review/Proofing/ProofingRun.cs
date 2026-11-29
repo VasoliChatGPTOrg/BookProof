@@ -1,6 +1,9 @@
+using System.Text;
+
 namespace BookProof.Core;
 
-public sealed record ProofingDiagnostic( string Path, SourceTextRange Range, string Evidence, OcrArtifact? OcrArtifact = null );
+public sealed record ProofingDiagnostic( string Path, SourceTextRange Range, string Evidence, OcrArtifact? OcrArtifact = null,
+    string? Language = null, string? MatchText = null );
 
 public static class ProofingRun
 {
@@ -17,8 +20,29 @@ public static class ProofingRun
         {
             findings.AddRange( SourceTextTransform.PreviewProofingLigatures( source, anchor, active, language, ct ).Changes
                 .Select( change => new ProofingDiagnostic( path, new( change.Start, change.Length ),
-                    ErrorText.Format( ErrorText.ProofingTextProposal, change.Before, change.After ) ) ) );
+                    ErrorText.Format( ErrorText.ProofingTextProposal, change.Before, change.After ), MatchText: change.Before ) ) );
         }
-        return [ .. findings.OrderBy( item => item.Range.Offset ) ];
+        if ( findings.Count == 0 )
+            return [];
+        var ranges = ContentLanguages.Read( path, source, ct );
+        var knownLanguage = LanguageTag.NormalizeOrNull( language );
+        var rangeIndex = 0;
+        return [ .. findings.OrderBy( item => item.Range.Offset ).Select( WithLanguage ) ];
+
+        ProofingDiagnostic WithLanguage( ProofingDiagnostic finding )
+        {
+            ct.ThrowIfCancellationRequested();
+            var offset = finding.Range.Offset;
+            while ( rangeIndex < ranges.Length && ranges[ rangeIndex ].Offset + ranges[ rangeIndex ].Length <= offset )
+            {
+                rangeIndex ++;
+            }
+            var declared = rangeIndex < ranges.Length && ranges[ rangeIndex ].Offset <= offset ? ranges[ rangeIndex ].Language : null;
+            return finding with
+            {
+                Language = declared is null ? knownLanguage : LanguageTag.NormalizeOrNull( declared ),
+                MatchText = ( finding.MatchText ?? finding.Evidence ).Normalize( NormalizationForm.FormC )
+            };
+        }
     }
 }

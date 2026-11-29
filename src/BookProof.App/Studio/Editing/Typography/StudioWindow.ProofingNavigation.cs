@@ -75,7 +75,7 @@ public sealed partial class StudioWindow
 
     private void SetProofingResults( ProofingScope request, ProofingSettings settings, IReadOnlyList<ProofingDiagnostic> findings )
     {
-        _proofingQueue = new( request, settings, RetainUnsuppressedFindings( request, findings ) );
+        _proofingQueue = new( request, settings, FilterByIgnoreRules( RetainUnsuppressedFindings( request, findings ) ) );
         _activeProofingIssue = null;
         UpdateContentCommands();
     }
