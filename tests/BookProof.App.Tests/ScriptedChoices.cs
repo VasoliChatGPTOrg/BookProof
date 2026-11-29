@@ -8,6 +8,8 @@ internal sealed class ScriptedChoices : IStudioChoices
     internal Func<Task<ConfirmationChoice>>? ReplacePdf { get; set; }
     internal Func<string, Task<ConfirmationChoice>>? RemoveSource { get; set; }
 
+    internal Action<string>? RemoveSourceConsequence { get; set; }
+
     public Task<ConfirmationChoice> UnsavedProjectAsync( Window owner ) => Unsaved?.Invoke() ?? _native.UnsavedProjectAsync( owner );
 
     public Task<ConfirmationChoice> CloseDocumentAsync( Window owner, DocumentLocation location )
@@ -15,5 +17,9 @@ internal sealed class ScriptedChoices : IStudioChoices
 
     public Task<ConfirmationChoice> ReplacePdfAsync( Window owner ) => ReplacePdf?.Invoke() ?? _native.ReplacePdfAsync( owner );
 
-    public Task<ConfirmationChoice> RemoveSourceAsync( Window owner, string source, string consequence ) => RemoveSource?.Invoke( source ) ?? _native.RemoveSourceAsync( owner, source, consequence );
+    public Task<ConfirmationChoice> RemoveSourceAsync( Window owner, string source, string consequence )
+    {
+        RemoveSourceConsequence?.Invoke( consequence );
+        return RemoveSource?.Invoke( source ) ?? _native.RemoveSourceAsync( owner, source, consequence );
+    }
 }

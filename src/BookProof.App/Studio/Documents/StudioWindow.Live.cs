@@ -52,9 +52,14 @@ public sealed partial class StudioWindow
         if ( Session.BookFor( side ) is not { } book )
             return;
         var session = Session;
-        var consequence = side == BookSide.Original ? UiText.RemoveOriginalConsequence : UiText.RemoveRevisionConsequence;
+        // Only revision drafts may be discarded by the removal itself; the confirmation names how many.
+        var drafts = side == BookSide.Revision ? Session.Buffers.Where( buffer => buffer.Side == side && buffer.Modified ).ToArray() : [];
+        var consequence = side == BookSide.Original ? UiText.RemoveOriginalConsequence
+            : drafts.Length == 0 ? UiText.RemoveRevisionConsequence
+            : UiText.RemoveRevisionConsequence + " " + UiText.Format( UiText.RemoveRevisionDiscardsDrafts, drafts.Length );
         if ( await Choices.RemoveSourceAsync( this, book.Title ?? SideCaption( side ), consequence ) != ConfirmationChoice.Discard
-            || !ReferenceEquals( session, Session ) || !ReferenceEquals( Session.BookFor( side ), book ) )
+            || !ReferenceEquals( session, Session ) || !ReferenceEquals( Session.BookFor( side ), book )
+            || Session.Buffers.Count( buffer => buffer.Side == side && buffer.Modified ) != drafts.Length )
             return;
         if ( FileWriteInProgress )
         {
@@ -62,10 +67,15 @@ public sealed partial class StudioWindow
         }
 
         CaptureWorkspaceReading();
+        foreach ( var draft in drafts )
+        {
+            draft.Discard();
+        }
+
         Session.RemoveBook( side );
         _bookRevealReads.Remove( side );
         _pdfFocused = false;
-        if ( Session.Project.Before is null )
+        if ( Session.Project.Before is null || Session.Project.After is null )
         {
             State.ThreeWay = false;
         }

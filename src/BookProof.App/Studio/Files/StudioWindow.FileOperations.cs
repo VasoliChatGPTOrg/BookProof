@@ -656,7 +656,8 @@ public sealed partial class StudioWindow
             }
         },
             () => BlockingFileIssue() is null ? UiText.NoBlockingSourceOrValidationErrorIsAvailable : null );
-        _commandRouter.Register( "remove-original-source", () => RemoveBookAsync( BookSide.Original ), () => BookRemovalUnavailable( BookSide.Original ) );
+        _commandRouter.Register( [ "remove-original-source", "remove-revision-source" ],
+            id => RemoveBookAsync( RemovedSide( id ) ), id => BookRemovalUnavailable( RemovedSide( id ) ) );
         _commandRouter.Register( [ "open-original", "open-revision" ],
             id =>
         {
@@ -676,5 +677,7 @@ public sealed partial class StudioWindow
 
     private string? BookRemovalUnavailable( BookSide side ) => Session.BookFor( side ) is null ? UiText.NoBookSelected
         : FileWriteInProgress ? UiText.WaitForTheCurrentFileWriteToFinish
-        : Session.Buffers.Any( buffer => buffer.Side == side && buffer.Modified ) ? UiText.ApplyOrDiscardTheBookDraftsBeforeRemovingIt : null;
+        : side == BookSide.Original && Session.Buffers.Any( buffer => buffer.Side == side && buffer.Modified ) ? UiText.ApplyOrDiscardTheBookDraftsBeforeRemovingIt : null;
+
+    private static BookSide RemovedSide( string id ) => id == "remove-original-source" ? BookSide.Original : BookSide.Revision;
 }

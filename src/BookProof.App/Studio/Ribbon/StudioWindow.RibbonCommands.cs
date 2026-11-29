@@ -91,8 +91,6 @@ public sealed partial class StudioWindow
 
     private string? RibbonGapUnavailable( RibbonGap gap )
     {
-        if ( gap.Id is "remove-revision-source" )
-            return Session.Project.After is not null ? null : UiText.NoBookSelected;
         return gap.Eligibility switch
         {
             RibbonEligibility.Book => _pdfFocused || Session.BookFor( State.ActiveSide ) is null ? UiText.NoBookSelected : null,

@@ -135,6 +135,7 @@ internal static class StudioCommandCatalog
         new( "skip-change", UiText.RibbonSkipChange, UiText.Compare, Icon: "next" ),
         new( "remove-pdf-source", UiText.RibbonRemoveScannedPdf, UiText.Compare, Icon: "trash" ),
         new( "remove-original-source", UiText.RibbonRemoveOriginalOcrSource, UiText.Compare, Icon: "trash" ),
+        new( "remove-revision-source", UiText.RibbonRemoveCurrentEpubSource, UiText.Compare, Icon: "trash" ),
         new( "mark-unresolved", UiText.RibbonMarkUnresolved, UiText.Compare, Icon: "undo" ),
         new( "accept", UiText.AcceptSelectedRevision, UiText.Compare, Tone: CommandTone.Success, Icon: "accept" ),
         new( "accept-file", UiText.AcceptVisibleInFile, UiText.Compare, Tone: CommandTone.Success, Icon: "accept" ),

@@ -6549,4 +6549,7 @@ Revision: {1}</value>
   <data name="ApplyOrDiscardTheBookDraftsBeforeRemovingIt" xml:space="preserve">
     <value>Apply or discard this book's drafts before removing it.</value>
   </data>
+  <data name="RemoveRevisionDiscardsDrafts" xml:space="preserve">
+    <value>{0} unapplied revision drafts are discarded.</value>
+  </data>
 </root>

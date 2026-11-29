@@ -6549,4 +6549,7 @@ Revizija: {1}</value>
   <data name="ApplyOrDiscardTheBookDraftsBeforeRemovingIt" xml:space="preserve">
     <value>Primenite ili odbacite nacrte ove knjige pre uklanjanja.</value>
   </data>
+  <data name="RemoveRevisionDiscardsDrafts" xml:space="preserve">
+    <value>Odbacuje se neprimenjenih nacrta revizije: {0}.</value>
+  </data>
 </root>
