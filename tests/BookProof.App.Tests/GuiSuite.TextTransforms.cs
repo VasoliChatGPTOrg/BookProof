@@ -27,6 +27,7 @@ internal sealed partial class GuiSuite
         }
         Test( "Mixed script suggestions navigate to the original word without editing it", NavigateMixedScript );
         Test( "Dismissing one repeated passage leaves the other finding and the draft intact", DismissRepeatedPassage );
+        Test( "Batch proofing rejects a changed draft, then commits the selected cross-chapter matches together", CheckBatchProofingReplacement );
         Test( "Replacing one confirmed proofing suggestion retains markup and the remaining queue", CheckProofingReplacement );
         Test( "Disabling a proofing rule leaves other current candidates available and persists across reopen", CheckProofingRules );
         Test( "Proofing exclusion persists across reopen without altering author language or nearby findings", CheckProofingExclusion );

@@ -66,6 +66,7 @@ internal static class StudioCommandCatalog
         new( "ignore-once", UiText.RibbonIgnoreOnce, UiText.Review, Icon: "skip" ),
         new( "ignore-all", UiText.RibbonIgnoreAll, UiText.Review, Icon: "skip" ),
         new( "replace-proof-issue", UiText.RibbonReplaceProofingSuggestion, UiText.Review, Icon: "replace" ),
+        new( "replace-all-proof", UiText.RibbonReplaceAllMatchingFindings, UiText.Review, Icon: "replace" ),
         new( "manage-ignore", UiText.RibbonManageIgnoreList, UiText.Review, Icon: "skip" ),
         new( "proof-issue-previous", UiText.RibbonPreviousIssue, UiText.Review, Icon: "previous" ),
         new( "proof-issue-next", UiText.RibbonNextIssue, UiText.Review, Icon: "next" ),

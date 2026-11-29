@@ -9,9 +9,30 @@ internal sealed partial class CoreSuite
         await Test( "Mixed-script findings explain exact source ranges and leave foreign words and identifiers untouched", CheckMixedScripts );
         await Test( "Repeated text diagnostics report both adjacent ranges and protect code examples", CheckRepeatedText );
         await Test( "Canonical normalization preserves IDs links and code examples", CheckNormalization );
+        await Test( "Batch proofing replacement refuses overlapping suggestions before applying edits", RefuseOverlappingProofingReplacements );
         await Test( "Ligature proofing accepts untagged text without book metadata and preserves explicit language exceptions", CheckLigatureLanguageFallback );
         await Test( "Content language inventory records explicit inherited and unknown text ranges", CheckContentLanguages );
         await Test( "Unicode whitespace cleanup keeps nonbreaking space and CSS-defined preservation when requested", CheckWhitespace );
+    }
+
+    private Task RefuseOverlappingProofingReplacements()
+    {
+        var source = XhtmlSource( "<p>First ﬀ.</p>" );
+        var diagnostics = ProofingRun.Inspect( "book.xhtml", source, 0, source.Length, "en", new() );
+        var sources = new Dictionary<string, string>
+        {
+            [ "book.xhtml" ] = source
+        };
+        try
+        {
+            ProofingRun.PrepareReplacements( sources, [ diagnostics.Single(), diagnostics.Single() ] );
+            throw new Exception( "Overlapping proofing suggestions were accepted" );
+        }
+        catch ( BookOperationRefusedException )
+        {
+            Check( sources[ "book.xhtml" ] == source );
+        }
+        return Task.CompletedTask;
     }
 
     private Task CheckLigatureLanguageFallback()

@@ -1,3 +1,5 @@
+using BookProof.App.Dialogs.Proofing;
+
 namespace BookProof.App;
 
 public sealed partial class StudioWindow
@@ -7,9 +9,9 @@ public sealed partial class StudioWindow
 
     private Task ReplaceProofingIssueAsync() => _sourceEdits.RunAsync( async work =>
     {
-        if ( CommandRefused( "replace-proof-issue" ) || CurrentProofingQueue is not { } queue ||
-            _activeProofingIssue is not { Suggestion: { } suggestion } finding )
+        if ( CaptureProofingReplacement( "replace-proof-issue" ) is not { } replacement )
             return;
+        var ( queue, finding, suggestion ) = replacement;
         var message = UiText.Format( UiText.ProofingReplaceConfirmation, finding.Path, finding.Range.Offset, suggestion.Before, suggestion.After );
         var dialog = new ConfirmationDialog( "StudioReplaceProofingSuggestion", "studio-confirm-changes-dialog", UiText.RibbonReplaceProofingSuggestion,
             message, ( UiText.Apply, ConfirmationChoice.Discard ) );
@@ -22,6 +24,32 @@ public sealed partial class StudioWindow
         }
         await ApplyProofingReplacementsAsync( queue, [ finding ], work.Token );
     } );
+
+    private Task ReplaceMatchingProofingIssuesAsync() => _sourceEdits.RunAsync( async work =>
+    {
+        if ( CaptureProofingReplacement( "replace-all-proof" ) is not { } replacement )
+            return;
+        var ( queue, active, suggestion ) = replacement;
+        var choices = VisibleProofingIssues().Where( finding => Matches( finding ) ).ToArray();
+        var dialog = new ProofingReplacementSelectionDialog( queue.Request.Label, choices );
+        if ( await dialog.ShowDialog<ProofingDiagnostic[]?>( this ) is not { Length: > 0 } selected )
+            return;
+        if ( !work.IsCurrent || !ReferenceEquals( queue, CurrentProofingQueue ) || _activeProofingIssue != active )
+        {
+            GlobalStatus.Text = UiText.ProofingQueueRequiresCheck;
+            return;
+        }
+        await ApplyProofingReplacementsAsync( queue, selected, work.Token );
+
+        bool Matches( ProofingDiagnostic finding ) => finding.OcrArtifact == active.OcrArtifact &&
+            string.Equals( finding.Language, active.Language, StringComparison.OrdinalIgnoreCase ) &&
+            string.Equals( finding.MatchText, active.MatchText, StringComparison.OrdinalIgnoreCase ) &&
+            finding.Suggestion?.After == suggestion.After;
+    } );
+
+    private ( ProofingQueue Queue, ProofingDiagnostic Finding, SourceCleanupChange Suggestion )? CaptureProofingReplacement( string command ) =>
+        !CommandRefused( command ) && CurrentProofingQueue is { } queue && _activeProofingIssue is { Suggestion: { } suggestion } finding
+            ? ( queue, finding, suggestion ) : null;
 
     private async Task ApplyProofingReplacementsAsync( ProofingQueue queue, IReadOnlyList<ProofingDiagnostic> findings, CancellationToken ct )
     {
