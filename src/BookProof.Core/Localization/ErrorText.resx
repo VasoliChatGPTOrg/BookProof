@@ -1439,4 +1439,10 @@ AFTER
   <data name="NumberedBookDesignName" xml:space="preserve">
     <value>{0} ({1})</value>
   </data>
+  <data name="ClipboardHasNoTable" xml:space="preserve">
+    <value>The clipboard holds no table or tab-separated text.</value>
+  </data>
+  <data name="ClipboardTableHasSpans" xml:space="preserve">
+    <value>The copied table has merged cells; copy a table without row or column spans.</value>
+  </data>
 </root>

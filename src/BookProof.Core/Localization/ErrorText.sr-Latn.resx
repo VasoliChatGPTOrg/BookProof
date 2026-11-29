@@ -1439,4 +1439,10 @@ POSLE
   <data name="NumberedBookDesignName" xml:space="preserve">
     <value>{0} ({1})</value>
   </data>
+  <data name="ClipboardHasNoTable" xml:space="preserve">
+    <value>Klipbord ne sadrži tabelu ni tekst razdvojen tabulatorima.</value>
+  </data>
+  <data name="ClipboardTableHasSpans" xml:space="preserve">
+    <value>Kopirana tabela ima spojene ćelije; kopirajte tabelu bez spajanja redova ili kolona.</value>
+  </data>
 </root>

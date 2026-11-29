@@ -31,15 +31,13 @@ public static class SourceTables
 
     public static SourceStructureResult Apply( string source, int anchor, int active, TableEdit edit, ValidationProfile profile, CancellationToken ct = default )
     {
-        SourceStructure.CheckRange( source, anchor, active, ct );
-        profile.ValidateConfiguration();
-        using var tree = new XhtmlSourceEdit( source, ct );
+        using var tree = OpenTree( source, anchor, active, profile, ct );
         // A merge selection spans several cells, so it is resolved before the single-cell context.
         if ( edit.Operation == TableOperation.MergeCells )
             return Merge( tree, anchor, active, profile, ct );
         var context = Find( tree, anchor, active, ct );
         if ( edit.Operation == TableOperation.Insert )
-            return Insert( tree, anchor, active, edit, profile, ct );
+            return Insert( tree, anchor, active, edit, null, profile, ct );
         if ( context is null )
         {
             throw new InvalidDataException( ErrorText.SelectTableCellFirst );
@@ -119,7 +117,22 @@ public static class SourceTables
         return new( grid, cell ?? grid.At( 0, 0 ) );
     }
 
-    private static SourceStructureResult Insert( XhtmlSourceEdit tree, int anchor, int active, TableEdit edit, ValidationProfile profile, CancellationToken ct )
+    /// <summary>The private source tree of a table command after checking the range and the profile.</summary>
+    private static XhtmlSourceEdit OpenTree( string source, int anchor, int active, ValidationProfile profile, CancellationToken ct )
+    {
+        SourceStructure.CheckRange( source, anchor, active, ct );
+        profile.ValidateConfiguration();
+        return new( source, ct );
+    }
+
+    /// <summary>Inserts a table holding <paramref name="table"/>'s cell text after the block at the caret; the first row may become headers.</summary>
+    public static SourceStructureResult InsertRows( string source, int anchor, int active, ClipboardTable table, bool headerRow, ValidationProfile profile, CancellationToken ct = default )
+    {
+        using var tree = OpenTree( source, anchor, active, profile, ct );
+        return Insert( tree, anchor, active, new( TableOperation.Insert, table.Rows.Length, table.Columns, "", headerRow ), table, profile, ct );
+    }
+
+    private static SourceStructureResult Insert( XhtmlSourceEdit tree, int anchor, int active, TableEdit edit, ClipboardTable? contents, ValidationProfile profile, CancellationToken ct )
     {
         if ( anchor != active || edit.Rows < 1 || edit.Columns < 1 || edit.Rows > TableGeometry.MaximumRows || edit.Columns > TableGeometry.MaximumColumnSpan ||
             ( long ) edit.Rows * edit.Columns > TableGeometry.MaximumGridSlots )
@@ -146,8 +159,13 @@ public static class SourceTables
         for ( var row = 0; row < edit.Rows; row ++ )
         {
             ct.ThrowIfCancellationRequested();
-            body.Add( new XElement( parent.Name.Namespace + HtmlTags.TableRow,
-                Enumerable.Range( 0, edit.Columns ).Select( _ => TableStructure.NewCell( row == 0 && edit.HeaderRow, HtmlGrammar.TableColumnScope, profile ) ) ) );
+            var cells = Enumerable.Range( 0, edit.Columns ).Select( column =>
+            {
+                var cell = TableStructure.NewCell( row == 0 && edit.HeaderRow, HtmlGrammar.TableColumnScope, profile );
+                cell.Value = contents?.Cell( row, column ) ?? "";
+                return cell;
+            } );
+            body.Add( new XElement( parent.Name.Namespace + HtmlTags.TableRow, cells ) );
         }
         var offset = XhtmlSourceEdit.Span( block ).End;
         block.AddAfterSelf( table );

@@ -6801,4 +6801,16 @@ Revizija: {1}</value>
   <data name="BookDesignImported" xml:space="preserve">
     <value>Dizajn {0} je uvezen.</value>
   </data>
+  <data name="ClipboardTableHeaderRow" xml:space="preserve">
+    <value>Koristi prvi red kao zaglavlja kolona</value>
+  </data>
+  <data name="InsertClipboardTable" xml:space="preserve">
+    <value>Umetni tabelu</value>
+  </data>
+  <data name="ClipboardTableSize" xml:space="preserve">
+    <value>Redova: {0} × kolona: {1}</value>
+  </data>
+  <data name="ClipboardTableFirstRow" xml:space="preserve">
+    <value>Prvi red: {0}</value>
+  </data>
 </root>

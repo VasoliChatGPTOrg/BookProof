@@ -39,8 +39,36 @@ public sealed partial class StudioWindow
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
 
+    /// <summary>
+    /// Reads a table from the clipboard, previews its size before insertion and inserts it after the block at the caret as one draft
+    /// change. Cancelling or a changed selection leaves the source and selection as they were.
+    /// </summary>
+    private Task InsertClipboardTableAsync() => RunContentDialogAsync( "table-from-clipboard",
+        async ( context, work ) =>
+    {
+        var content = await ClipboardService.ReadAsync( this, work.Token );
+        if ( !Current() )
+            return;
+        var table = await Task.Run( () => ClipboardTables.Read( content, work.Token ), work.Token );
+        if ( await Dialogs.ClipboardTableAsync( this, table ) is not { } headerRow || !work.IsCurrent )
+            return;
+        if ( !Current() )
+        {
+            GlobalStatus.Text = UiText.PasteContextChanged;
+            return;
+        }
+
+        await TransformContentAsync( context.Selection,
+            ( source, anchor, active, ct ) => SourceTables.InsertRows( source, anchor, active, table, headerRow, context.Profile, ct ),
+            UiText.TableUpdatedDraft,
+            Current );
+
+        bool Current() => work.IsCurrent && CurrentContentDialog( context );
+    } );
+
     private void RegisterPasteCommands()
     {
+        _commandRouter.Register( "table-from-clipboard", InsertClipboardTableAsync, ContentEditingUnavailable );
         _commandRouter.Register( "paste", () => PasteContentAsync(), ContentEditingUnavailable );
         _commandRouter.Register( "paste-plain", () => PasteContentAsync( PasteMode.PlainText ), ContentEditingUnavailable );
     }

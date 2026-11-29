@@ -42,6 +42,9 @@ internal interface IStudioDialogs
 
     Task<string?> RenameBookDesignAsync( Window owner, BookTheme design );
 
+    /// <summary>Whether the first copied row becomes headers, or null when the table is not inserted.</summary>
+    Task<bool?> ClipboardTableAsync( Window owner, ClipboardTable table );
+
     /// <summary>Whether the previewed design import was confirmed.</summary>
     Task<bool> ImportBookDesignAsync( Window owner, BookDesignImport import );
 

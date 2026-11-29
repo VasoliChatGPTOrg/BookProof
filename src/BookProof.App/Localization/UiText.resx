@@ -6801,4 +6801,16 @@ Revision: {1}</value>
   <data name="BookDesignImported" xml:space="preserve">
     <value>Design {0} imported.</value>
   </data>
+  <data name="ClipboardTableHeaderRow" xml:space="preserve">
+    <value>Use the first row as column headers</value>
+  </data>
+  <data name="InsertClipboardTable" xml:space="preserve">
+    <value>Insert table</value>
+  </data>
+  <data name="ClipboardTableSize" xml:space="preserve">
+    <value>{0} rows × {1} columns</value>
+  </data>
+  <data name="ClipboardTableFirstRow" xml:space="preserve">
+    <value>First row: {0}</value>
+  </data>
 </root>
