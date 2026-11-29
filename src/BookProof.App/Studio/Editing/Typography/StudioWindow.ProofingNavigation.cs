@@ -57,8 +57,8 @@ public sealed partial class StudioWindow
     {
         if ( CurrentProofingQueue is not { } queue )
             return [];
-        var enabled = State.DisabledProofingRules.Count == 0 ? queue.Findings
-            : [ .. queue.Findings.Where( finding => !State.DisabledProofingRules.Any( rule => rule.Blocks( finding ) ) ) ];
+        ImmutableArray<ProofingDiagnostic> enabled = [ .. queue.Findings.Where( finding =>
+            !State.DisabledProofingRules.Any( rule => rule.Blocks( finding ) ) && !IsKnownProofingTerm( finding ) ) ];
         return CurrentProofingFilter switch
         {
             ProofingFilter.Ocr => [ .. enabled.Where( finding => finding.OcrArtifact is not null ) ],

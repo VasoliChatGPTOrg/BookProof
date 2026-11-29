@@ -7047,4 +7047,28 @@ Revizija: {1}</value>
 {3}
 Predlog: {4}</value>
   </data>
+  <data name="PersonalDictionaryChanged" xml:space="preserve">
+    <value>Lični rečnik je promenjen. Ponovo ga otvorite pre čuvanja izmena.</value>
+  </data>
+  <data name="ProofingDictionaryScope" xml:space="preserve">
+    <value>Opseg rečnika</value>
+  </data>
+  <data name="ProofingDictionaryTerm" xml:space="preserve">
+    <value>Termin</value>
+  </data>
+  <data name="ProofingDictionaryUpdate" xml:space="preserve">
+    <value>Sačuvaj unos</value>
+  </data>
+  <data name="ProofingDictionaryRemove" xml:space="preserve">
+    <value>Ukloni unos</value>
+  </data>
+  <data name="ProofingDictionaryNew" xml:space="preserve">
+    <value>Novi unos</value>
+  </data>
+  <data name="ProofingDictionaryDuplicate" xml:space="preserve">
+    <value>Ovaj rečnik već sadrži taj termin za označeni jezik.</value>
+  </data>
+  <data name="ProofingProviderDictionariesReadOnly" xml:space="preserve">
+    <value>Rečnici mehanizama za proveru dostupni su samo za čitanje.</value>
+  </data>
 </root>

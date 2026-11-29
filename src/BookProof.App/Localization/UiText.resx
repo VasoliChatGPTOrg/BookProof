@@ -7047,4 +7047,28 @@ Revision: {1}</value>
 {3}
 Suggestion: {4}</value>
   </data>
+  <data name="PersonalDictionaryChanged" xml:space="preserve">
+    <value>The personal dictionary changed. Reopen it before saving edits.</value>
+  </data>
+  <data name="ProofingDictionaryScope" xml:space="preserve">
+    <value>Dictionary scope</value>
+  </data>
+  <data name="ProofingDictionaryTerm" xml:space="preserve">
+    <value>Term</value>
+  </data>
+  <data name="ProofingDictionaryUpdate" xml:space="preserve">
+    <value>Save entry</value>
+  </data>
+  <data name="ProofingDictionaryRemove" xml:space="preserve">
+    <value>Remove entry</value>
+  </data>
+  <data name="ProofingDictionaryNew" xml:space="preserve">
+    <value>New entry</value>
+  </data>
+  <data name="ProofingDictionaryDuplicate" xml:space="preserve">
+    <value>This dictionary already contains that term for the selected language.</value>
+  </data>
+  <data name="ProofingProviderDictionariesReadOnly" xml:space="preserve">
+    <value>Provider dictionaries are read-only.</value>
+  </data>
 </root>

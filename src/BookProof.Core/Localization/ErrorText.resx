@@ -1481,4 +1481,7 @@ AFTER
   <data name="ProofingTextProposal" xml:space="preserve">
     <value>{0} → {1}</value>
   </data>
+  <data name="InvalidProofingTerm" xml:space="preserve">
+    <value>Enter a nonempty term containing letters.</value>
+  </data>
 </root>

@@ -1481,4 +1481,7 @@ POSLE
   <data name="ProofingTextProposal" xml:space="preserve">
     <value>{0} → {1}</value>
   </data>
+  <data name="InvalidProofingTerm" xml:space="preserve">
+    <value>Unesite termin koji sadrži slova.</value>
+  </data>
 </root>

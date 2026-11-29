@@ -240,6 +240,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "proof-options", EditProofingSettingsAsync, ProofingOptionsUnavailable );
         _commandRouter.Register( "proof-live", ToggleLiveProofing, ProofingOptionsUnavailable );
         _commandRouter.Register( "proof-rules", EditProofingRulesAsync, ProofingOptionsUnavailable );
+        _commandRouter.Register( "manage-dictionaries", ManageProofingDictionariesAsync, ProofingOptionsUnavailable );
         RegisterProofingNavigation();
         _commandRouter.Register( "replace-proof-issue", ReplaceProofingIssueAsync, ProofingReplacementUnavailable );
         _commandRouter.Register( "replace-all-proof", ReplaceMatchingProofingIssuesAsync, ProofingReplacementUnavailable );

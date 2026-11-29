@@ -75,6 +75,7 @@ public sealed partial class WorkspaceState
         ProofingIgnoreRules = ProofingIgnoreRule.Restore( saved?.ProofingIgnoreRules ),
         ProofingExclusions = ProofingExclusion.Restore( saved?.ProofingExclusions ),
         DisabledProofingRules = ProofingRuleSetting.Restore( saved?.DisabledProofingRules ),
+        ProjectDictionary = ProofingTerm.Restore( saved?.ProjectDictionary ),
         InspectorPinned = saved?.InspectorPinned ?? false,
         NavigatorPinned = saved?.NavigatorPinned ?? false,
         InspectorHidden = saved?.InspectorHidden ?? false,
