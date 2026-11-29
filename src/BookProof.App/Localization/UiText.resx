@@ -6249,4 +6249,22 @@ Revision: {1}</value>
   <data name="StyleUseOpened" xml:space="preserve">
     <value>Opened the style use in {0}, paragraph {1}.</value>
   </data>
+  <data name="UnusedStyleRow" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="RemoveUnusedStylesAction" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="UnusedStylesHelp" xml:space="preserve">
+    <value>These user styles are not referenced by any XHTML, inline SVG or embedded stylesheet of the book. Only the checked styles are removed, in one step that Undo reverts.</value>
+  </data>
+  <data name="UnusedStylesUncertain" xml:space="preserve">
+    <value>References in {0} could not be read and may still use these styles. They are kept unless you check them.</value>
+  </data>
+  <data name="NoUnusedStyles" xml:space="preserve">
+    <value>The book has no unused user styles.</value>
+  </data>
+  <data name="UnusedStylesRemoved" xml:space="preserve">
+    <value>Removed {0} unused styles; Undo restores them.</value>
+  </data>
 </root>

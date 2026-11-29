@@ -23,5 +23,28 @@ internal sealed partial class CoreSuite
                 && prose[ 1 ].Excerpt == "inline" && prose[ 2 ].SourceOffset is { } offset && source[ offset .. ].StartsWith( "<p class='prose'>", StringComparison.Ordinal ),
                 "Style uses were not located at their elements: " + string.Join( "; ", prose ) );
         } );
+
+        await Test( "Removing unused styles refuses a damaged named stylesheet and leaves every resource unchanged",
+            async () =>
+        {
+            var book = await ChapterBook( ( "one.xhtml", "<p>Body text.</p>" ) );
+            var spare = BookStyles.CreateUserStyle( BookStyles.Defaults[ 0 ], "Spare" );
+            BookStyles.Save( book, spare );
+            Check( BookStyles.FindUnused( book ).Styles.Single().Id == spare.Id, "The saved spare style was not unused" );
+            var path = book.StylesheetPaths.Single( candidate => System.Text.Encoding.UTF8.GetString( book.Resources[ candidate ].AsSpan() ).StartsWith( "/* BookProof named styles", StringComparison.Ordinal ) );
+            book.Resources[ path ] = [ .. book.Resources[ path ], .. System.Text.Encoding.UTF8.GetBytes( "\n.broken { color: red; " ) ];
+            var resources = book.Resources.ToDictionary( pair => pair.Key, pair => pair.Value.ToArray() );
+            var refused = false;
+            try
+            {
+                BookStyles.RemoveUnused( book, [ spare.Id ], false );
+            }
+            catch ( InvalidDataException )
+            {
+                refused = true;
+            }
+
+            Check( refused && resources.All( pair => book.Resources[ pair.Key ].SequenceEqual( pair.Value ) ), "A damaged named stylesheet was rewritten by the removal" );
+        } );
     }
 }

@@ -25,6 +25,8 @@ internal interface IStudioDialogs
 
     Task<StyleUse?> StyleUsageAsync( Window owner, IReadOnlyList<StyleUsageEntry> usage, string? selectedStyleId );
 
+    Task<UnusedStyleRemoval?> UnusedStylesAsync( Window owner, UnusedStyles unused );
+
     Task<PendingDraftChoice?> PendingDraftsAsync( Window owner, PendingChanges changes, string? activePath );
 
     Task<LanguageSetting?> LanguageAsync( Window owner, string path, SourceLanguageTarget target, bool canSet );

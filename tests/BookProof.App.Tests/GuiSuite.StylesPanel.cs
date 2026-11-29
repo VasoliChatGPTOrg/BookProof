@@ -98,5 +98,78 @@ internal sealed partial class GuiSuite
                 "Style usage opened a use whose source changed after counting: " + studio.GlobalStatus.Text );
             studio.CloseTestSession();
         } );
+
+        Test( "Remove unused styles removes only approved unreferenced user styles in one undoable step and keeps uncertain ones unless approved",
+            () =>
+        {
+            var studio = OpenRevisionSource( StylesPanelChapter );
+            var spare = BookStyles.CreateUserStyle( BookStyles.Defaults[ 0 ], "Spare" );
+            var other = BookStyles.CreateUserStyle( BookStyles.Defaults[ 0 ], "Other" );
+            var used = BookStyles.CreateUserStyle( BookStyles.Defaults[ 0 ], "Used" );
+            foreach ( var style in new[] { spare, other, used } )
+            {
+                Pump( studio.Session.ModifyStyleAsync( style ) );
+            }
+
+            Pump( studio.Session.ApplyStyleAsync( new ParagraphSelection( BookSide.Revision, "book.xhtml", 2, studio.Session.Open( BookSide.Revision, "book.xhtml" ).Revision ), used.Id ) );
+            Pump( studio.RefreshLiveAsync() );
+            var book = studio.Session.Project.After!;
+            var baseline = Snapshot( book );
+            var undoDepth = studio.Session.HistoryCount;
+            UnusedStyles? offered = null;
+            studio.DialogAnswers.UnusedStyles = unused =>
+            {
+                offered = unused;
+                return Task.FromResult<UnusedStyleRemoval?>( null );
+            };
+            Execute( studio, "remove-unused-styles" );
+            Check( offered is { UncertainResources.IsEmpty: true } && offered.Styles.Select( style => style.Id ).Order().SequenceEqual( new[] { spare.Id, other.Id }.Order() ),
+                "Remove unused styles did not offer exactly the unreferenced user styles" );
+            Check( Preserved( book, baseline ) && studio.Session.HistoryCount == undoDepth, "Cancelling the removal changed the book or its history" );
+
+            studio.DialogAnswers.UnusedStyles = unused => Task.FromResult<UnusedStyleRemoval?>( new( [ spare.Id ], false ) );
+            Execute( studio, "remove-unused-styles" );
+            var catalog = BookStyles.Catalog( studio.Session.Project.After! ).Select( style => style.Id ).ToArray();
+            Check( !catalog.Contains( spare.Id ) && catalog.Contains( other.Id ) && catalog.Contains( used.Id ) && studio.Session.HistoryCount == undoDepth + 1
+                && studio.GlobalStatus.Text == UiText.Format( UiText.UnusedStylesRemoved, 1 ),
+                "Only the approved style was not removed in one step: " + studio.GlobalStatus.Text );
+            Execute( studio, "undo" );
+            Check( BookStyles.Catalog( studio.Session.Project.After! ).Any( style => style.Id == spare.Id ), "Undo did not restore the removed style" );
+
+            studio.CloseTestSession();
+        } );
+
+        Test( "Remove unused styles names resources with uncertain references and preserves every style unless the removal is approved",
+            () =>
+        {
+            var studio = OpenRevisionSource( StylesPanelChapter.Replace( "</head>", "<script type='text/javascript'>document.body.className = 'x';</script></head>" ) );
+            var spare = BookStyles.CreateUserStyle( BookStyles.Defaults[ 0 ], "Spare" );
+            Pump( studio.Session.ModifyStyleAsync( spare ) );
+            var book = studio.Session.Project.After!;
+            var unused = BookStyles.FindUnused( book );
+            Check( unused is { UncertainResources: [ "book.xhtml" ] } && unused.Styles.Single().Id == spare.Id, "Scripted resources were not reported as uncertain references" );
+            var dialog = new UnusedStylesDialog( unused );
+            Check( !Find<CheckBox>( dialog, "UnusedStyle-" + spare.Id ).IsChecked.GetValueOrDefault() && !Find<Button>( dialog, "UnusedStylesRemove" ).IsEnabled
+                && Find<TextBlock>( dialog, "UnusedStylesUncertain" ).Text!.Contains( "book.xhtml" ),
+                "The dialog did not preserve styles with uncertain references by default" );
+            dialog.Close();
+
+            var baseline = Snapshot( book );
+            var refused = false;
+            try
+            {
+                BookStyles.RemoveUnused( book, [ spare.Id ], false );
+            }
+            catch ( BookOperationRefusedException )
+            {
+                refused = true;
+            }
+
+            Check( refused && Preserved( book, baseline ), "Uncertain references did not refuse an unapproved removal" );
+            studio.DialogAnswers.UnusedStyles = offered => Task.FromResult<UnusedStyleRemoval?>( new( [ spare.Id ], true ) );
+            Execute( studio, "remove-unused-styles" );
+            Check( BookStyles.Catalog( studio.Session.Project.After! ).All( style => style.Id != spare.Id ), "An approved removal with uncertain references did not remove the style" );
+            studio.CloseTestSession();
+        } );
     }
 }

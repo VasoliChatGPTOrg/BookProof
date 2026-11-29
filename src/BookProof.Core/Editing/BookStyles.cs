@@ -42,6 +42,9 @@ public sealed record NamedStyle( string Id, string Name, string? Tag, string Cla
     }
 }
 
+/// <summary>Owned user styles that nothing in the book references, and the resources whose references are uncertain.</summary>
+public sealed record UnusedStyles( ImmutableArray<NamedStyle> Styles, ImmutableArray<string> UncertainResources );
+
 /// <summary>Named styles have one reusable class and one rule in a registered EPUB stylesheet.</summary>
 public static class BookStyles
 {
@@ -316,6 +319,39 @@ public static class BookStyles
             throw new BookOperationRefusedException( ErrorText.StyleIsStillUsed );
         }
         SaveCatalog( book, managed.Where( entry => entry.Id != id ) );
+    }
+
+    /// <summary>
+    /// The owned user styles that no XHTML, inline SVG or embedded stylesheet of the book references, and the resources
+    /// whose references could not be read, which may still use them.
+    /// </summary>
+    public static UnusedStyles FindUnused( Book book )
+    {
+        var references = book.ClassReferences( default );
+        var unused = ReadManaged( book ).Styles
+            .Where( style => IsUserStyle( style ) && !CharacterStyles.Owns( style ) && !references.Counts.ContainsKey( style.ClassName ) )
+            .Select( Copy );
+        return new( [ .. unused ], references.UncertainResources );
+    }
+
+    /// <summary>
+    /// Removes the approved unused styles in one catalog write after finding the unused styles again. Uncertain references
+    /// refuse the removal unless the caller accepted them explicitly.
+    /// </summary>
+    public static void RemoveUnused( Book book, IReadOnlyCollection<string> ids, bool acceptUncertain )
+    {
+        var current = FindUnused( book );
+        if ( !current.UncertainResources.IsEmpty && !acceptUncertain )
+        {
+            throw new BookOperationRefusedException( ErrorText.StyleUsageCannotBeVerified );
+        }
+
+        if ( ids.Count == 0 || ids.Any( id => current.Styles.All( style => style.Id != id ) ) )
+        {
+            throw new BookOperationRefusedException( ErrorText.OnlyUnusedUserStylesCanBeDeleted );
+        }
+
+        SaveCatalog( book, ReadManaged( book ).Styles.Where( style => !ids.Contains( style.Id ) ) );
     }
 
     /// <summary>The stylesheet that holds the named styles, or the path Save will create for it.</summary>

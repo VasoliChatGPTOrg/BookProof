@@ -6249,4 +6249,22 @@ Revizija: {1}</value>
   <data name="StyleUseOpened" xml:space="preserve">
     <value>Otvorena upotreba stila u {0}, pasus {1}.</value>
   </data>
+  <data name="UnusedStyleRow" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="RemoveUnusedStylesAction" xml:space="preserve">
+    <value>Ukloni</value>
+  </data>
+  <data name="UnusedStylesHelp" xml:space="preserve">
+    <value>Ove korisničke stilove ne koristi nijedan XHTML, ugrađeni SVG ni ugrađeni stilski list knjige. Uklanjaju se samo označeni stilovi, u jednom koraku koji Poništi vraća.</value>
+  </data>
+  <data name="UnusedStylesUncertain" xml:space="preserve">
+    <value>Reference u {0} nisu mogle da se pročitaju i možda i dalje koriste ove stilove. Zadržavaju se ako ih ne označite.</value>
+  </data>
+  <data name="NoUnusedStyles" xml:space="preserve">
+    <value>Knjiga nema nekorišćenih korisničkih stilova.</value>
+  </data>
+  <data name="UnusedStylesRemoved" xml:space="preserve">
+    <value>Uklonjeno nekorišćenih stilova: {0}; Poništi ih vraća.</value>
+  </data>
 </root>

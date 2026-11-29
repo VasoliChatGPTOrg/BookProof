@@ -28,6 +28,8 @@
       <x:Double x:Key="Studio.Layout.StyleUsageDialog.Width">640</x:Double>
       <x:Double x:Key="Studio.Layout.StyleUsageDialog.Height">560</x:Double>
       <x:Double x:Key="Studio.Layout.StyleUsageDialog.ListHeight">180</x:Double>
+      <x:Double x:Key="Studio.Layout.UnusedStylesDialog.Width">520</x:Double>
+      <x:Double x:Key="Studio.Layout.UnusedStylesDialog.Height">440</x:Double>
       <x:Double x:Key="Studio.Layout.TypographyDialog.Width">760</x:Double>
       <x:Double x:Key="Studio.Layout.TypographyDialog.Height">690</x:Double>
       <x:Double x:Key="Studio.Layout.TypographyDialog.MinWidth">520</x:Double>
@@ -471,6 +473,10 @@
   <Style Selector="Window.studio-style-usage-dialog">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.StyleUsageDialog.Width}" />
     <Setter Property="Height" Value="{DynamicResource Studio.Layout.StyleUsageDialog.Height}" />
+  </Style>
+  <Style Selector="Window.studio-unused-styles-dialog">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.UnusedStylesDialog.Width}" />
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.UnusedStylesDialog.Height}" />
   </Style>
   <Style Selector="Window.studio-style-usage-dialog ListBox">
     <Setter Property="Height" Value="{DynamicResource Studio.Layout.StyleUsageDialog.ListHeight}" />

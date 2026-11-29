@@ -65,6 +65,10 @@ public sealed partial class EditingSession
     public Task DeleteStyleAsync( string id, CancellationToken ct = default )
         => StyleTransactionAsync( book => BookStyles.Delete( book, id ), ct );
 
+    /// <summary>Removes the approved unused styles as one undoable revision transaction.</summary>
+    public Task RemoveUnusedStylesAsync( ImmutableArray<string> ids, bool acceptUncertain, CancellationToken ct = default )
+        => StyleTransactionAsync( book => BookStyles.RemoveUnused( book, ids, acceptUncertain ), ct );
+
     /// <summary>Applies or manages one immutable theme as a revision transaction, retaining valid draft checkpoints.</summary>
     public Task ChangeBookThemeAsync( BookThemeChange change, CancellationToken ct = default )
     {

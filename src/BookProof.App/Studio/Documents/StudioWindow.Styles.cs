@@ -405,6 +405,7 @@ public sealed partial class StudioWindow
             id => EditNamedStyleAsync( id, _selectedStyleId ), _ => RevisionUnavailable() );
         _commandRouter.Register( DeleteStyleCommand, () => DeleteNamedStyleAsync( _selectedStyleId ), RevisionUnavailable );
         _commandRouter.Register( StyleUsageCommand, ShowStyleUsageAsync, RevisionUnavailable );
+        _commandRouter.Register( "remove-unused-styles", RemoveUnusedStylesAsync, RevisionUnavailable );
         _commandRouter.Register( BookThemesCommand, ManageBookThemesAsync, RevisionUnavailable );
         _commandRouter.Register( OptimizeStylesCommand, OptimizeStylesAsync, RevisionUnavailable );
         _commandRouter.RegisterPrefix( ModifyStylePrefix, id => EditNamedStyleAsync( ModifyStyleCommand, id[ ModifyStylePrefix.Length .. ] ), RevisionUnavailable );

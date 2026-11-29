@@ -58,6 +58,35 @@ public sealed partial class StudioWindow
         await CompleteStyleManagementAsync( context, UiText.NamedStyleDeleted );
     } );
 
+    /// <summary>Removes the unused styles the user approves; uncertain references keep every style unless approved one by one.</summary>
+    private Task RemoveUnusedStylesAsync() => _sourceEdits.RunAsync( async work =>
+    {
+        var context = CaptureStyleManagement();
+        var unused = BookStyles.FindUnused( context.Book );
+        if ( unused.Styles.IsEmpty )
+        {
+            GlobalStatus.Text = UiText.NoUnusedStyles;
+            return;
+        }
+
+        var removal = await Dialogs.UnusedStylesAsync( this, unused );
+        if ( removal is null || removal.Ids.IsEmpty || !work.IsCurrent )
+            return;
+        if ( !StyleManagementCurrent( context ) )
+        {
+            GlobalStatus.Text = UiText.BookStyleTargetChanged;
+            return;
+        }
+
+        await Session.RemoveUnusedStylesAsync( removal.Ids, removal.AcceptUncertain, work.Token );
+        if ( removal.Ids.Contains( _selectedStyleId ) )
+        {
+            _selectedStyleId = BookStyles.BodyId;
+        }
+
+        await CompleteStyleManagementAsync( context, UiText.Format( UiText.UnusedStylesRemoved, removal.Ids.Length ) );
+    } );
+
     private Task ManageBookThemesAsync() => _sourceEdits.RunAsync( async work =>
     {
         var context = CaptureStyleManagement();
