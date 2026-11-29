@@ -24,7 +24,10 @@ public sealed partial class StudioWindow
             SuppressBookRevealReads( State.ActiveSide );
         }
 
-        SelectedChangeTask = NavigateSelectedChangeAsync( _liveComparison, _liveChange, _changeWork.Begin() );
+        // Where typing focus was when the change was requested decides where navigation keeps it, even if focus moves during the delay.
+        var codeFocused = Views.Editors.FirstOrDefault( editor => editor.IsKeyboardFocusWithin )?.Tag as DocumentLocation;
+        var designFocused = _activeText?.IsKeyboardFocusWithin == true;
+        SelectedChangeTask = NavigateSelectedChangeAsync( _liveComparison, _liveChange, codeFocused, designFocused, _changeWork.Begin() );
     }
 
     private void UpdateSelectedChangeDetails( string? navigation = null )
@@ -71,7 +74,7 @@ public sealed partial class StudioWindow
         Describe( label, text );
     }
 
-    private async Task NavigateSelectedChangeAsync( Comparison comparison, TextChange change, LatestOperation.Ticket operation )
+    private async Task NavigateSelectedChangeAsync( Comparison comparison, TextChange change, DocumentLocation? codeFocused, bool designFocused, LatestOperation.Ticket operation )
     {
         using var lifetime = operation;
         var ct = operation.Token;
@@ -91,8 +94,6 @@ public sealed partial class StudioWindow
             comparison = _liveComparison;
             change = _liveChange!;
             var messages = new List<string>();
-            var codeFocused = Views.Editors.FirstOrDefault( e => e.IsKeyboardFocusWithin )?.Tag as DocumentLocation;
-            var designFocused = _activeText?.IsKeyboardFocusWithin == true;
             _applyingChangeNavigation = true;
             _restoringLocations = true;
             try
