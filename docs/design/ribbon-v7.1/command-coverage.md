@@ -4,7 +4,7 @@ The native shell exposes 450 recorded placements and aliases across 347 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 306 | 4 | 37 | 41 |
+| 307 | 4 | 36 | 40 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -250,7 +250,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Package / Book language | `metadata` | Revision, active resource or pending drafts | `StudioWindow.Metadata` | Implemented |
 | Package / Cover | `book-cover` | Revision | `StudioWindow.Contents` | Implemented [#275](https://github.com/VasoliChatGPTOrg/BookProof/issues/275) |
 | Package / Resources | `focus-book` | Revision, active resource or pending drafts | `StudioWindow.Live` | Implemented |
-| Package / Manifest | `edit-manifest` | Revision | `StudioWindow.Contents` | Missing [#276](https://github.com/VasoliChatGPTOrg/BookProof/issues/276) |
+| Package / Manifest | `edit-manifest` | Revision | `StudioWindow.Contents` | Implemented [#276](https://github.com/VasoliChatGPTOrg/BookProof/issues/276) |
 | Package / Identifiers | `metadata` | Revision, active resource or pending drafts | `StudioWindow.Metadata` | Implemented |
 | Validation / Validate EPUB | `validation` | Revision, active resource or pending drafts | `StudioWindow.Review` | Implemented |
 | Validation / Profile / EPUB 3 | `validation-epub3` | Revision | `StudioWindow.ExportValidationReportAsync` | Implemented [#280](https://github.com/VasoliChatGPTOrg/BookProof/issues/280) |

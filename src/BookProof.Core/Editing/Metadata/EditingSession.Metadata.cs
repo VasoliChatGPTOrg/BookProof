@@ -14,4 +14,13 @@ public sealed partial class EditingSession
             ErrorText.TheMetadataChangedBeforeItWasApplied,
             ct );
     }
+
+    /// <summary>Applies manifest ID, media type and property edits with their dependent package references as one undoable transaction.</summary>
+    public Task EditManifestAsync( ManifestForm form, IReadOnlyList<ManifestItem> items, CancellationToken ct = default ) => RevisionTransactionAsync( ( book, _ ) =>
+    {
+        PackageManifest.Apply( book, form, items );
+        return Task.CompletedTask;
+    },
+        ErrorText.TheManifestChangedBeforeItWasApplied,
+        ct );
 }

@@ -6738,4 +6738,31 @@ Revizija: {1}</value>
   <data name="BookCoverChanged" xml:space="preserve">
     <value>Naslovna strana je postavljena na {0}.</value>
   </data>
+  <data name="ApplyManifest" xml:space="preserve">
+    <value>Primeni manifest</value>
+  </data>
+  <data name="ManifestHelp" xml:space="preserve">
+    <value>Uredite ID-jeve, media type-ove i svojstva. Promenjen ID se zamenjuje u spine-u i drugim referencama paketa; preimenujte resurs da biste promenili njegov href.</value>
+  </data>
+  <data name="ManifestId" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="ManifestMediaType" xml:space="preserve">
+    <value>Media type</value>
+  </data>
+  <data name="ManifestProperties" xml:space="preserve">
+    <value>Svojstva</value>
+  </data>
+  <data name="ManifestSummary" xml:space="preserve">
+    <value>Stavki: {0}; sa problemima: {1}.</value>
+  </data>
+  <data name="ManifestUnchanged" xml:space="preserve">
+    <value>Manifest je nepromenjen.</value>
+  </data>
+  <data name="ManifestCouldNotBeChanged" xml:space="preserve">
+    <value>Manifest nije mogao da se promeni.</value>
+  </data>
+  <data name="ManifestChanged" xml:space="preserve">
+    <value>Manifest je ažuriran, promenjenih stavki: {0}.</value>
+  </data>
 </root>

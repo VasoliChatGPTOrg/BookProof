@@ -128,6 +128,7 @@ public static class MarkupAttributes
     public const string MediaType = "media-type";
     public const string FullPath = "full-path";
     public const string Idref = "idref";
+    public const string Toc = "toc";
     public const string Properties = "properties";
     public const string Version = "version";
     public const string Poster = "poster";

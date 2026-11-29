@@ -6738,4 +6738,31 @@ Revision: {1}</value>
   <data name="BookCoverChanged" xml:space="preserve">
     <value>Cover set to {0}.</value>
   </data>
+  <data name="ApplyManifest" xml:space="preserve">
+    <value>Apply manifest</value>
+  </data>
+  <data name="ManifestHelp" xml:space="preserve">
+    <value>Edit IDs, media types and properties. A changed ID is replaced in the spine and other package references; rename a resource to change its href.</value>
+  </data>
+  <data name="ManifestId" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="ManifestMediaType" xml:space="preserve">
+    <value>Media type</value>
+  </data>
+  <data name="ManifestProperties" xml:space="preserve">
+    <value>Properties</value>
+  </data>
+  <data name="ManifestSummary" xml:space="preserve">
+    <value>{0} items; {1} with problems.</value>
+  </data>
+  <data name="ManifestUnchanged" xml:space="preserve">
+    <value>The manifest is unchanged.</value>
+  </data>
+  <data name="ManifestCouldNotBeChanged" xml:space="preserve">
+    <value>The manifest could not be changed.</value>
+  </data>
+  <data name="ManifestChanged" xml:space="preserve">
+    <value>Manifest updated: {0} items changed.</value>
+  </data>
 </root>

@@ -8,6 +8,40 @@ public sealed partial class StudioWindow
     {
         _commandRouter.Register( "metadata", EditMetadataAsync, MetadataUnavailable );
         _commandRouter.Register( "book-cover", ChooseBookCoverAsync, MetadataUnavailable );
+        _commandRouter.Register( "edit-manifest", EditManifestAsync, MetadataUnavailable );
+    }
+
+    /// <summary>Edits manifest IDs, media types and properties; a renamed ID moves its package references in the same undoable transaction.</summary>
+    private async Task EditManifestAsync()
+    {
+        if ( MetadataUnavailable() is { } reason )
+        {
+            GlobalStatus.Text = reason;
+            return;
+        }
+
+        var session = Session;
+        var form = PackageManifest.Read( session.Project.After! );
+        if ( await Dialogs.ManifestAsync( this, form ) is not { } items || !ReferenceEquals( session, Session ) )
+            return;
+        if ( items.SequenceEqual( form.Items ) )
+        {
+            GlobalStatus.Text = UiText.ManifestUnchanged;
+            return;
+        }
+
+        try
+        {
+            await session.EditManifestAsync( form, items );
+        }
+        catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
+        {
+            ShowOperationFailure( error, UiText.RibbonManifest, UiText.ManifestCouldNotBeChanged );
+            return;
+        }
+
+        await RefreshLiveAsync();
+        GlobalStatus.Text = UiText.Format( UiText.ManifestChanged, items.Zip( form.Items ).Count( pair => pair.First != pair.Second ) );
     }
 
     /// <summary>

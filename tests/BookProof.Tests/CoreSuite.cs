@@ -62,6 +62,7 @@ internal sealed partial class CoreSuite
         await TableSpanChecks();
         await PageListChecks();
         await BookCoverChecks();
+        await ManifestChecks();
         await FootnoteComparison();
         await StyleUsageChecks();
         await ReviewActions();

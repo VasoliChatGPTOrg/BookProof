@@ -50,16 +50,8 @@ public static partial class PageList
     public static ImmutableArray<PageListRow> Rows( Book book, string navigationPath, IReadOnlyList<PageListEntry> entries )
     {
         var paths = book.Resources.Keys.ToImmutableHashSet( StringComparer.Ordinal );
-        var labels = entries
-            .GroupBy( entry => entry.Label.Trim(), StringComparer.Ordinal )
-            .Where( group => group.Count() > 1 )
-            .Select( group => group.Key )
-            .ToHashSet( StringComparer.Ordinal );
-        var targets = entries
-            .GroupBy( entry => entry.Href.Trim(), StringComparer.Ordinal )
-            .Where( group => group.Count() > 1 )
-            .Select( group => group.Key )
-            .ToHashSet( StringComparer.Ordinal );
+        var labels = RepeatedKeys.Of( entries, entry => entry.Label );
+        var targets = RepeatedKeys.Of( entries, entry => entry.Href );
         return [ .. entries.Select( entry => new PageListRow( entry,
             entry.Label.Trim().Length == 0 ? ErrorText.EnterAPageListLabel
             : labels.Contains( entry.Label.Trim() ) ? ErrorText.Format( ErrorText.PageListLabelRepeated, entry.Label.Trim() )

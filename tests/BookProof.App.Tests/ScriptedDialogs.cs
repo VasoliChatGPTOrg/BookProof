@@ -64,6 +64,10 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     public Func<BookCoverState, Task<BookCoverChoice?>>? BookCover { get; set; }
 
+    public Func<ManifestForm, Task<ImmutableArray<ManifestItem>?>>? Manifest { get; set; }
+
+    public Task<ImmutableArray<ManifestItem>?> ManifestAsync( Window owner, ManifestForm form ) => Manifest?.Invoke( form ) ?? _native.ManifestAsync( owner, form );
+
     public Task<BookCoverChoice?> BookCoverAsync( Window owner, BookCoverState state ) => BookCover?.Invoke( state ) ?? _native.BookCoverAsync( owner, state );
 
     public Task<ImmutableArray<PageListEntry>?> PageListAsync( Window owner, PageListDialogRequest request ) => PageList?.Invoke( request ) ?? _native.PageListAsync( owner, request );

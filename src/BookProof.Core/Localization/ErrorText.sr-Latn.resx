@@ -1397,4 +1397,25 @@ POSLE
   <data name="CoverMediaTypeNotSupported" xml:space="preserve">
     <value>Naslovna strana mora biti JPEG, PNG, GIF, WebP ili SVG slika iz ove knjige.</value>
   </data>
+  <data name="TheManifestChangedBeforeItWasApplied" xml:space="preserve">
+    <value>Paket se promenio pre primene izmene manifesta; ponovo otvorite manifest.</value>
+  </data>
+  <data name="ManifestItemCannotBeApplied" xml:space="preserve">
+    <value>{0} ne može da se primeni: {1}</value>
+  </data>
+  <data name="ManifestIdInvalid" xml:space="preserve">
+    <value>„{0}” nije ispravan XML ID.</value>
+  </data>
+  <data name="ManifestIdRepeated" xml:space="preserve">
+    <value>ID {0} koristi više od jedne stavke.</value>
+  </data>
+  <data name="ManifestMediaTypeInvalid" xml:space="preserve">
+    <value>„{0}” nije media type.</value>
+  </data>
+  <data name="ManifestNavigationNeedsXhtml" xml:space="preserve">
+    <value>Samo XHTML stavka može biti navigacioni dokument.</value>
+  </data>
+  <data name="ManifestNavigationRepeated" xml:space="preserve">
+    <value>Samo jedna stavka može biti navigacioni dokument.</value>
+  </data>
 </root>

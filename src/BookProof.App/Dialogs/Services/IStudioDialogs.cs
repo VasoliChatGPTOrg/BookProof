@@ -29,6 +29,9 @@ internal interface IStudioDialogs
 
     Task<BookCoverChoice?> BookCoverAsync( Window owner, BookCoverState state );
 
+    /// <summary>The edited manifest items, or null when cancelled.</summary>
+    Task<ImmutableArray<ManifestItem>?> ManifestAsync( Window owner, ManifestForm form );
+
     /// <summary>The edited page list, or null when cancelled.</summary>
     Task<ImmutableArray<PageListEntry>?> PageListAsync( Window owner, PageListDialogRequest request );
 

@@ -1397,4 +1397,25 @@ AFTER
   <data name="CoverMediaTypeNotSupported" xml:space="preserve">
     <value>The cover must be a JPEG, PNG, GIF, WebP or SVG image in this book.</value>
   </data>
+  <data name="TheManifestChangedBeforeItWasApplied" xml:space="preserve">
+    <value>The package changed before the manifest edit was applied; open the manifest again.</value>
+  </data>
+  <data name="ManifestItemCannotBeApplied" xml:space="preserve">
+    <value>{0} cannot be applied: {1}</value>
+  </data>
+  <data name="ManifestIdInvalid" xml:space="preserve">
+    <value>“{0}” is not a valid XML ID.</value>
+  </data>
+  <data name="ManifestIdRepeated" xml:space="preserve">
+    <value>The ID {0} is used by more than one item.</value>
+  </data>
+  <data name="ManifestMediaTypeInvalid" xml:space="preserve">
+    <value>“{0}” is not a media type.</value>
+  </data>
+  <data name="ManifestNavigationNeedsXhtml" xml:space="preserve">
+    <value>Only an XHTML item can be the navigation document.</value>
+  </data>
+  <data name="ManifestNavigationRepeated" xml:space="preserve">
+    <value>Only one item can be the navigation document.</value>
+  </data>
 </root>

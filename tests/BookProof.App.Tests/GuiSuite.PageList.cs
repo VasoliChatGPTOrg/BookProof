@@ -2,6 +2,25 @@ internal sealed partial class GuiSuite
 {
     private static string NavigationSource( StudioWindow studio ) => studio.Session.Project.After!.GetDocumentSource( "nav.xhtml" );
 
+    /// <summary>A dialog answer that reports the request it was opened with and closes without a result.</summary>
+    private static Func<TRequest, Task<TResult>> Cancelled<TRequest, TResult>( Action<TRequest> seen ) => request =>
+    {
+        seen( request );
+        return Task.FromResult( default( TResult )! );
+    };
+
+    /// <summary>Undoes the given number of steps, checks that the package bytes are back and closes the session.</summary>
+    private void UndoRestoresPackage( StudioWindow studio, string package, byte[] original, int steps )
+    {
+        for ( var step = 0; step < steps; step ++ )
+        {
+            Execute( studio, "undo" );
+        }
+
+        Check( studio.Session.Project.After!.Resources[ package ].SequenceEqual( original ), "Undo did not restore the package" );
+        studio.CloseTestSession();
+    }
+
     private void PageListChecks()
     {
         Test( "Page list offers the book's page markers, cancels without edits and applies one undoable page-list nav beside the toc",
@@ -10,11 +29,7 @@ internal sealed partial class GuiSuite
             var studio = OpenRevision( ContentsBook() );
             var original = NavigationSource( studio );
             PageListDialogRequest? offered = null;
-            studio.DialogAnswers.PageList = request =>
-            {
-                offered = request;
-                return Task.FromResult<ImmutableArray<PageListEntry>?>( null );
-            };
+            studio.DialogAnswers.PageList = Cancelled<PageListDialogRequest, ImmutableArray<PageListEntry>?>( request => offered = request );
             Execute( studio, "page-list" );
             Check( offered is { Entries.IsEmpty: true } && offered.Markers.SequenceEqual( [ new PageListEntry( "1", "book.xhtml#page1" ), new( "2", "book.xhtml#page2" ), new( "3", "book.xhtml#page3" ) ] ) && NavigationSource( studio ) == original,
                 "The page list did not offer the marker or changed the navigation on cancel: " + ( offered is null ? studio.GlobalStatus.Text : string.Join( " ", offered.Markers ) ) );
@@ -38,11 +53,7 @@ internal sealed partial class GuiSuite
             var package = studio.Session.Project.After!.PackagePath!;
             var original = studio.Session.Project.After!.Resources[ package ].ToArray();
             BookCoverState? offered = null;
-            studio.DialogAnswers.BookCover = state =>
-            {
-                offered = state;
-                return Task.FromResult<BookCoverChoice?>( null );
-            };
+            studio.DialogAnswers.BookCover = Cancelled<BookCoverState, BookCoverChoice?>( state => offered = state );
             Execute( studio, "book-cover" );
             Check( offered is { Path: null } && offered.Candidates.Contains( "shared.png" ) && studio.Session.Project.After!.Resources[ package ].SequenceEqual( original ),
                 "Cancelling changed the package or the image was not offered" );
@@ -59,10 +70,30 @@ internal sealed partial class GuiSuite
             Execute( studio, "book-cover" );
             Check( BookCover.Read( studio.Session.Project.After! ).Path is { } imported && imported != "shared.png" && studio.Session.Project.After!.Resources.ContainsKey( "shared.png" ),
                 "The imported image did not replace the cover while keeping the shared image" );
-            Execute( studio, "undo" );
-            Execute( studio, "undo" );
-            Check( studio.Session.Project.After!.Resources[ package ].SequenceEqual( original ), "Undo did not restore the package" );
-            studio.CloseTestSession();
+            UndoRestoresPackage( studio, package, original, 2 );
+        } );
+
+        Test( "Manifest editor renames an ID with its spine reference, cancels without edits and undoes",
+            () =>
+        {
+            var studio = OpenRevision( ContentsBook() );
+            var package = studio.Session.Project.After!.PackagePath!;
+            var original = studio.Session.Project.After!.Resources[ package ].ToArray();
+            ManifestForm? offered = null;
+            studio.DialogAnswers.Manifest = Cancelled<ManifestForm, ImmutableArray<ManifestItem>?>( form => offered = form );
+            Execute( studio, "edit-manifest" );
+            Check( offered is { Items.Length: > 0 } && studio.Session.Project.After!.Resources[ package ].SequenceEqual( original ), "Cancelling changed the package" );
+
+            var first = offered!.Items[ 0 ];
+            studio.DialogAnswers.Manifest = form => Task.FromResult<ImmutableArray<ManifestItem>?>( [ .. form.Items.Select( ( item, index ) => index == 0 ? item with
+            {
+                Id = "renamed-first"
+            } : item ) ] );
+            Execute( studio, "edit-manifest" );
+            var opf = System.Text.Encoding.UTF8.GetString( [ .. studio.Session.Project.After!.Resources[ package ] ] );
+            Check( opf.Contains( "\"renamed-first\"" ) && !opf.Contains( "idref=\"" + first.Id + "\"" ) && studio.GlobalStatus.Text == UiText.Format( UiText.ManifestChanged, 1 ),
+                "The renamed ID or its references were not written: " + studio.GlobalStatus.Text );
+            UndoRestoresPackage( studio, package, original, 1 );
         } );
     }
 }
