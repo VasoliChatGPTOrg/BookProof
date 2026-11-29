@@ -62,6 +62,12 @@ public static partial class Inspector
                 InspectDocument( document );
             }
 
+            foreach ( var finding in EpubRulesetInspection.Check( book, side == BookSide.Revision ? profile.Ruleset : EpubRuleset.Custom ) )
+            {
+                Issue( finding.Rule, finding.Message.Invariant(), finding.Path, ErrorSeverity,
+                    source: sourceIndex.Resource( finding.Path ), caption: finding.Message );
+            }
+
             InspectCrossReferences();
             ReportUsage();
             InspectMetadata();

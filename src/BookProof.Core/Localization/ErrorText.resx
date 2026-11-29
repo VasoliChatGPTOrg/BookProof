@@ -1310,4 +1310,22 @@ AFTER
   <data name="WhitespaceNormalizationChange" xml:space="preserve">
     <value>Normalize whitespace</value>
   </data>
+  <data name="InspectionRuleEpubPackageVersion" xml:space="preserve">
+    <value>EPUB package version</value>
+  </data>
+  <data name="InspectionRuleEpubNavigationDocument" xml:space="preserve">
+    <value>EPUB navigation</value>
+  </data>
+  <data name="EpubRulesetPackageMissing" xml:space="preserve">
+    <value>A valid OPF package is required for these EPUB rules.</value>
+  </data>
+  <data name="EpubRulesetVersionMismatch" xml:space="preserve">
+    <value>The selected rules require package version {0}. Found {1}.</value>
+  </data>
+  <data name="Epub3RequiresNavigationItem" xml:space="preserve">
+    <value>EPUB 3 requires exactly one manifest item with the nav property.</value>
+  </data>
+  <data name="Epub3RequiresNavigationToc" xml:space="preserve">
+    <value>The EPUB 3 navigation document must contain a toc navigation element.</value>
+  </data>
 </root>

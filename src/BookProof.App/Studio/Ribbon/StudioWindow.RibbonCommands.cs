@@ -40,7 +40,13 @@ public sealed partial class StudioWindow
             return string.Equals( id[ "review-filter-".Length .. ], selected.Value.ToString(), StringComparison.OrdinalIgnoreCase );
         if ( id == DiffGranularityCommand )
             return Session.Project.Options.Granularity == DiffGranularity.Character;
-        return id == "scope-current-xhtml" ? true : null;
+        return id switch
+        {
+            "validation-epub3" => Session.Project.Profile.Ruleset == EpubRuleset.Epub3,
+            "validation-profile" => Session.Project.Profile.Ruleset == EpubRuleset.Custom,
+            "scope-current-xhtml" => true,
+            _ => null
+        };
     }
 
     private void RegisterRibbonCommands()

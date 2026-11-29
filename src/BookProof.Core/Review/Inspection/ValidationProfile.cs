@@ -7,8 +7,15 @@ namespace BookProof.Core;
 /// <summary>An immutable validation profile; EditingSession replaces the whole profile so every change is versioned.</summary>
 public sealed record ValidationProfile
 {
+    public EpubRuleset Ruleset { get; init; }
+
     public void ValidateConfiguration()
     {
+        if ( !Enum.IsDefined( Ruleset ) )
+        {
+            throw new InvalidDataException( ErrorText.InvalidProfile );
+        }
+
         foreach ( var ( name, values ) in new[]
         {
             ( nameof( AllowedElements ), AllowedElements ),

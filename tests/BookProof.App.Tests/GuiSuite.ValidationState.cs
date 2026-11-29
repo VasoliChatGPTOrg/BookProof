@@ -2,6 +2,24 @@ internal sealed partial class GuiSuite
 {
     private void ValidationStatePresentation()
     {
+        Test( "The EPUB 3 ruleset preserves custom restrictions and persists in the saved project",
+            () =>
+        {
+            var studio = OpenRevision( Sample( "revision.epub" ) );
+            studio.Session.ChangeValidationProfile( studio.Session.Project.Profile with
+            {
+                AllowedClasses = ValidationProfile.Set( [ "custom-class" ] )
+            } );
+            Execute( studio, "validation-epub3" );
+            var profile = studio.Session.Project.Profile;
+            Check( profile.Ruleset == EpubRuleset.Epub3 && profile.AllowedClasses.SetEquals( [ "custom-class" ] ) );
+            var path = Path.Combine( temp, "ruleset-epub3.bookproof" );
+            Pump( studio.SaveProjectToAsync( path ) );
+            var saved = Completed( ReviewProject.LoadAsync( path ) );
+            Check( saved.Profile.Ruleset == EpubRuleset.Epub3 && saved.Profile.AllowedClasses.SetEquals( [ "custom-class" ] ) );
+            studio.CloseTestSession();
+        } );
+
         Test( "Validation presentation distinguishes every phase while retaining committed counts scope and pending draft details",
             () =>
         {

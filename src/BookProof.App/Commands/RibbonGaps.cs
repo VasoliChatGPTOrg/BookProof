@@ -29,7 +29,6 @@ internal static class RibbonGaps
         new( "source-scope", UiText.RibbonSourceOperationScope, UiText.EPUB, RibbonEligibility.Editable, 277 ),
         new( "apply-selected-drafts", UiText.RibbonApplySelectedDrafts, UiText.EPUB, RibbonEligibility.Editable, 278 ),
         new( "validation-epub2", UiText.RibbonEpub2ValidationProfile, UiText.EPUB, RibbonEligibility.Revision, 279 ),
-        new( "validation-epub3", UiText.RibbonEpub3ValidationProfile, UiText.EPUB, RibbonEligibility.Revision, 280 ),
         new( "proof-check", UiText.RibbonCheckProofingScope, UiText.Review, RibbonEligibility.Revision, 283 ),
         new( "proof-live", UiText.RibbonLiveCheck, UiText.Review, RibbonEligibility.Revision, 284 ),
         new( "proof-spelling", UiText.RibbonSpelling, UiText.Review, RibbonEligibility.Revision, 285 ),

@@ -2,6 +2,7 @@ internal sealed partial class CoreSuite
 {
     private async Task ReportsAndPdf()
     {
+        await Test( "EPUB 3 rules report package version and missing navigation with an OPF location", CheckEpub3Ruleset );
         await Test( "Validation reports freeze semantic findings profile scope versions and unvalidated draft metadata",
             async () =>
         {
@@ -143,5 +144,28 @@ internal sealed partial class CoreSuite
             var legacy = System.Text.Json.JsonSerializer.Deserialize<WorkspaceState>( "{\"Version\":1,\"PdfView\":{\"Zoom\":1}}" );
             Check( !WorkspaceState.Restore( legacy, null, book, true ).PdfView.NightColors );
         } );
+    }
+
+    private async Task CheckEpub3Ruleset()
+    {
+        var session = await SourceSession();
+        var book = session.Project.After!;
+        var packagePath = book.PackagePath!;
+        var profile = ValidationProfile.FromJson( new ValidationProfile
+        {
+            Ruleset = EpubRuleset.Epub3
+        }.ToJson() );
+        Check( profile.Ruleset == EpubRuleset.Epub3 );
+        Check( !Inspector.Inspect( book, profile ).Any( issue => issue.Name is "EPUB package version" or "EPUB navigation" ) );
+        var package = XDocument.Parse( Book.Decode( book.Resources[ packagePath ] ) );
+        package.Root!.SetAttributeValue( "version", "2.0" );
+        foreach ( var item in package.Descendants().Where( element => element.Name.LocalName == "item" ) )
+        {
+            item.Attribute( "properties" )?.Remove();
+        }
+        book.Resources[ packagePath ] = [ .. Encoding.UTF8.GetBytes( package.ToString() ) ];
+        var issues = Inspector.Inspect( book, profile ).Where( issue => issue.Source?.Path == packagePath ).ToArray();
+        Check( issues.Any( issue => issue.Value.Contains( "3.0", StringComparison.Ordinal ) && issue.Value.Contains( "2.0", StringComparison.Ordinal ) ) );
+        Check( issues.Any( issue => issue.Value.Contains( "nav property", StringComparison.Ordinal ) ) );
     }
 }

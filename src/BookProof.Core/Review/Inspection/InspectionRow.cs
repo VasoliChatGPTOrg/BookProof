@@ -97,7 +97,9 @@ internal enum InspectionRule
     UnapprovedClass,
     UnapprovedElement,
     UnapprovedMetadata,
-    UnreferencedFootnote
+    UnreferencedFootnote,
+    EpubPackageVersion,
+    EpubNavigationDocument
 }
 
 internal readonly record struct InspectionMessage( string Key, params object?[] Values )

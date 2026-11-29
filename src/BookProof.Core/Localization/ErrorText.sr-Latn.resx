@@ -1310,4 +1310,22 @@ POSLE
   <data name="WhitespaceNormalizationChange" xml:space="preserve">
     <value>Normalizuj razmake</value>
   </data>
+  <data name="InspectionRuleEpubPackageVersion" xml:space="preserve">
+    <value>Verzija EPUB paketa</value>
+  </data>
+  <data name="InspectionRuleEpubNavigationDocument" xml:space="preserve">
+    <value>EPUB navigacija</value>
+  </data>
+  <data name="EpubRulesetPackageMissing" xml:space="preserve">
+    <value>Za ova EPUB pravila potreban je ispravan OPF paket.</value>
+  </data>
+  <data name="EpubRulesetVersionMismatch" xml:space="preserve">
+    <value>Izabrana pravila zahtevaju verziju paketa {0}. Pronađena je {1}.</value>
+  </data>
+  <data name="Epub3RequiresNavigationItem" xml:space="preserve">
+    <value>EPUB 3 zahteva tačno jednu stavku manifesta sa svojstvom nav.</value>
+  </data>
+  <data name="Epub3RequiresNavigationToc" xml:space="preserve">
+    <value>EPUB 3 navigacioni dokument mora da sadrži element navigacije toc.</value>
+  </data>
 </root>
