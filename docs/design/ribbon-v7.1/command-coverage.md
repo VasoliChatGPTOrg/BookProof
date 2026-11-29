@@ -4,7 +4,7 @@ The native shell exposes 449 recorded placements and aliases across 343 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 282 | 5 | 56 | 61 |
+| 283 | 5 | 55 | 60 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -364,7 +364,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Batch / Batch review / Visible changes | `accept-visible` | Required sources and current difference for review | `StudioWindow.ReviewBatches` | Implemented |
 | Batch / Batch review / Current section | `accept-file` | Required sources and current difference for review | `StudioWindow.ReviewBatches` | Implemented |
 | Batch / Batch review / Entire book | `batch-whole-book` | Comparison | `StudioWindow.Review` | Implemented [#324](https://github.com/VasoliChatGPTOrg/BookProof/issues/324) |
-| Batch / Review report | `review-report` | Comparison | `StudioWindow.Review` | Missing [#325](https://github.com/VasoliChatGPTOrg/BookProof/issues/325) |
+| Batch / Review report | `review-report` | Comparison | `StudioWindow.Review` | Implemented [#325](https://github.com/VasoliChatGPTOrg/BookProof/issues/325) |
 | Workspace and source lock / Return to editor | `mode-edit` | Visible sources in Compare | `StudioWindow.Sync / StudioWindow.Review` | Implemented |
 | Workspace and source lock / Manual navigation | `sync-manual` | Visible sources in Compare | `StudioWindow.Sync / StudioWindow.Review` | Implemented |
 | Workspace and source lock / Lock navigation | `sync-locked` | Visible sources in Compare | `StudioWindow.Sync / StudioWindow.Review` | Implemented |

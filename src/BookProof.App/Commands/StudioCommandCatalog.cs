@@ -138,6 +138,7 @@ internal static class StudioCommandCatalog
         new( "remove-revision-source", UiText.RibbonRemoveCurrentEpubSource, UiText.Compare, Icon: "trash" ),
         new( "diff-granularity", UiText.RibbonTextGranularity, UiText.Compare ),
         new( "batch-selected", UiText.RibbonReviewSelectedChanges, UiText.Compare ),
+        new( "review-report", UiText.RibbonComparisonReviewReport, UiText.Compare, Icon: "export-epub" ),
         new( "mark-unresolved", UiText.RibbonMarkUnresolved, UiText.Compare, Icon: "undo" ),
         new( "accept", UiText.AcceptSelectedRevision, UiText.Compare, Tone: CommandTone.Success, Icon: "accept" ),
         new( "accept-file", UiText.AcceptVisibleInFile, UiText.Compare, Tone: CommandTone.Success, Icon: "accept" ),

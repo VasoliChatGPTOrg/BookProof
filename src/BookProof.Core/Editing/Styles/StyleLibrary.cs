@@ -49,25 +49,9 @@ public static class StyleLibrary
         };
     }
 
-    public static async Task WriteAsync( IReadOnlyList<NamedStyle> styles, string destination, IEnumerable<string?> protectedPaths, CancellationToken ct = default )
-    {
-        var inputs = protectedPaths.ToArray();
-        var path = ValidateDestination( destination, inputs );
-        var bytes = System.Text.Encoding.UTF8.GetBytes( Serialize( styles ) );
-        await OutputFile.WriteAsync( path, stream => stream.WriteAsync( bytes, ct ).AsTask(), () => ValidateDestination( path, inputs ), ct );
-    }
-
-    private static string ValidateDestination( string destination, IEnumerable<string?> protectedPaths )
-    {
-        var path = Path.GetFullPath( destination );
-        if ( !Path.GetExtension( path ).Equals( FileExtension, StringComparison.OrdinalIgnoreCase ) )
-        {
-            throw new InvalidDataException( ErrorText.ChooseStyleLibraryDestination );
-        }
-
-        OutputFile.ProtectInputs( path, protectedPaths, ErrorText.TheStyleLibraryMustUseADifferentPath );
-        return path;
-    }
+    public static Task WriteAsync( IReadOnlyList<NamedStyle> styles, string destination, IEnumerable<string?> protectedPaths, CancellationToken ct = default )
+        => OutputFile.WriteTextAsync( destination, FileExtension, Serialize( styles ), protectedPaths,
+            ErrorText.ChooseStyleLibraryDestination, ErrorText.TheStyleLibraryMustUseADifferentPath, ct );
 
     private static NamedStyle[] Validated( IEnumerable<NamedStyle> styles )
     {

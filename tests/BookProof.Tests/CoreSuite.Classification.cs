@@ -158,8 +158,7 @@ internal sealed partial class CoreSuite
         await Test( "Asynchronous type analysis retains captured book inputs while later DOM edits continue",
             async () =>
         {
-            var ( before, after ) = await ChapterPair( "<p>Old wording</p>", "<p>New wording</p>" );
-            var comparison = ComparisonEngine.Compare( before, after, new() );
+            var ( before, after, comparison ) = await ComparedChapters( "<p>Old wording</p>", "<p>New wording</p>" );
             var captured = after.GetDocumentSource( "chapter.xhtml" );
             var pending = ComparisonClassifier.DescribeAsync( comparison );
             after.Documents.Single().Edit( dom => dom.Body!.TextContent = "Later edit" );

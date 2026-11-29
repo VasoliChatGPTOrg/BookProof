@@ -6567,4 +6567,13 @@ Revizija: {1}</value>
   <data name="ReviewBatchSelectChanges" xml:space="preserve">
     <value>Izaberite jednu ili više promena na listi promena; Ctrl ili Shift dodaje izboru.</value>
   </data>
+  <data name="CompareBothBooksBeforeExportingTheReviewReport" xml:space="preserve">
+    <value>Otvorite obe knjige i sačekajte da se poređenje završi pre izvoza izveštaja o pregledu.</value>
+  </data>
+  <data name="ReviewReportComparisonChanged" xml:space="preserve">
+    <value>Poređenje se promenilo tokom izbora odredišta; ponovo izvezite izveštaj o pregledu.</value>
+  </data>
+  <data name="ReviewReportExported" xml:space="preserve">
+    <value>Izveštaj o pregledu je izvezen: {0} razlika ({1} nerešenih, {2} pregledanih, {3} preskočenih, {4} vraćenih).</value>
+  </data>
 </root>

@@ -1301,4 +1301,10 @@ AFTER
   <data name="NoBookToRemove" xml:space="preserve">
     <value>There is no book on that side to remove.</value>
   </data>
+  <data name="ChooseComparisonReviewReportDestination" xml:space="preserve">
+    <value>Choose a .json destination for the comparison review report.</value>
+  </data>
+  <data name="TheComparisonReviewReportMustUseADifferentPath" xml:space="preserve">
+    <value>The comparison review report must use a different path from the original, revision, PDF, or project input.</value>
+  </data>
 </root>

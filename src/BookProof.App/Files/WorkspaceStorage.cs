@@ -70,4 +70,6 @@ internal sealed class WorkspaceStorage : IWorkspaceStorage
     public Task WriteReportAsync( ValidationReportDocument report, string path, IEnumerable<string?> protectedPaths ) => ValidationReportExport.WriteAsync( report, path, protectedPaths );
 
     public Task WriteStyleLibraryAsync( IReadOnlyList<NamedStyle> styles, string path, IEnumerable<string?> protectedPaths ) => StyleLibrary.WriteAsync( styles, path, protectedPaths );
+
+    public Task WriteReviewReportAsync( ComparisonReviewReport report, string path, IEnumerable<string?> protectedPaths ) => ComparisonReviewReports.WriteAsync( report, path, protectedPaths );
 }

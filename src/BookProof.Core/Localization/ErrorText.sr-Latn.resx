@@ -1301,4 +1301,10 @@ POSLE
   <data name="NoBookToRemove" xml:space="preserve">
     <value>Na toj strani nema knjige za uklanjanje.</value>
   </data>
+  <data name="ChooseComparisonReviewReportDestination" xml:space="preserve">
+    <value>Izaberite .json odredište za izveštaj o pregledu poređenja.</value>
+  </data>
+  <data name="TheComparisonReviewReportMustUseADifferentPath" xml:space="preserve">
+    <value>Izveštaj o pregledu poređenja mora koristiti drugu putanju od originala, revizije, PDF-a ili projekta.</value>
+  </data>
 </root>

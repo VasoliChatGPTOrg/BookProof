@@ -6,6 +6,13 @@ internal sealed partial class CoreSuite
     private static async Task<( Book Before, Book After )> ChapterPair( string before, string after )
         => ( await ChapterBook( ( "chapter.xhtml", before ) ), await ChapterBook( ( "chapter.xhtml", after ) ) );
 
+    /// <summary>The chapter pair and its comparison with default options.</summary>
+    private static async Task<( Book Before, Book After, Comparison Comparison )> ComparedChapters( string before, string after )
+    {
+        var ( original, revision ) = await ChapterPair( before, after );
+        return ( original, revision, ComparisonEngine.Compare( original, revision, new() ) );
+    }
+
     private async Task DiffGranularityChecks()
     {
         await Test( "Character granularity reports grapheme runs inside repeated words and keeps changes that read the same at both granularities stable",

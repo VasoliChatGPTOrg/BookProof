@@ -6567,4 +6567,13 @@ Revision: {1}</value>
   <data name="ReviewBatchSelectChanges" xml:space="preserve">
     <value>Select one or more changes in the Changes list; Ctrl or Shift adds to the selection.</value>
   </data>
+  <data name="CompareBothBooksBeforeExportingTheReviewReport" xml:space="preserve">
+    <value>Open both books and let the comparison finish before exporting the review report.</value>
+  </data>
+  <data name="ReviewReportComparisonChanged" xml:space="preserve">
+    <value>The comparison changed while choosing the destination; export the review report again.</value>
+  </data>
+  <data name="ReviewReportExported" xml:space="preserve">
+    <value>Review report exported: {0} differences ({1} unresolved, {2} reviewed, {3} skipped, {4} restored).</value>
+  </data>
 </root>

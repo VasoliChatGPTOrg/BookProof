@@ -55,4 +55,26 @@ internal static class OutputFile
             }
         }
     }
+
+    /// <summary>Writes UTF-8 text to a destination with the required extension that names none of the protected inputs, checked again before replacing it.</summary>
+    internal static async Task WriteTextAsync( string destination, string extension, string text, IEnumerable<string?> protectedPaths,
+        string wrongExtension, string sameAsInput, CancellationToken ct = default )
+    {
+        var inputs = protectedPaths.ToArray();
+        string Validate( string candidate )
+        {
+            var path = Path.GetFullPath( candidate );
+            if ( !Path.GetExtension( path ).Equals( extension, StringComparison.OrdinalIgnoreCase ) )
+            {
+                throw new InvalidDataException( wrongExtension );
+            }
+
+            ProtectInputs( path, inputs, sameAsInput );
+            return path;
+        }
+
+        var target = Validate( destination );
+        var bytes = System.Text.Encoding.UTF8.GetBytes( text );
+        await WriteAsync( target, stream => stream.WriteAsync( bytes, ct ).AsTask(), () => Validate( target ), ct );
+    }
 }
