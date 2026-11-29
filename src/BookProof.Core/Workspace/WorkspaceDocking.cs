@@ -55,13 +55,19 @@ public sealed class WorkspaceDockingState
     public Dictionary<string, DockedToolState> Panes { get; set; } = new( StringComparer.Ordinal );
     public Dictionary<ToolDockRegion, string> Selected { get; set; } = [];
 
+    public static ImmutableArray<( string Id, ToolDockRegion Region )> AdditionalPanes { get; } = [
+        ( "styles", ToolDockRegion.Right ), ( "issues", ToolDockRegion.Right ), ( "bookmarks", ToolDockRegion.Left ),
+        ( "source", ToolDockRegion.Bottom ), ( "dictionaries", ToolDockRegion.Right ), ( "history", ToolDockRegion.Bottom ) ];
+
+    public static bool StartsHidden( string id ) => AdditionalPanes.Any( pane => pane.Id == id );
+
     public static ImmutableArray<( string Id, ToolDockRegion Region )> Defaults { get; } = [ ( ChangesPane, ToolDockRegion.Left ),
         ( BookPane, ToolDockRegion.Left ),
         ( InspectorPane, ToolDockRegion.Right ),
         ( CorrectionPane, ToolDockRegion.Bottom ),
         ( ValidationPane, ToolDockRegion.Bottom ),
         ( FindPane, ToolDockRegion.Bottom ),
-        ( PdfAlignmentPane, ToolDockRegion.Bottom ) ];
+        ( PdfAlignmentPane, ToolDockRegion.Bottom ), .. AdditionalPanes ];
 
     public static bool KnownPane( string id ) => Defaults.Any( pane => pane.Id == id );
 
@@ -83,7 +89,7 @@ public sealed class WorkspaceDockingState
             {
                 Region = source is not null && Enum.IsDefined( source.Region ) ? source.Region : region,
                 Order = Math.Clamp( source?.Order ?? order, 0, MaximumPaneOrder ),
-                Hidden = source?.Hidden ?? false,
+                Hidden = source?.Hidden ?? StartsHidden( id ),
                 Floating = source?.Hidden != true && ( source?.Floating ?? false ),
                 Pinned = source?.Pinned ?? false,
                 Bounds = NormalizeBounds( source?.Bounds )

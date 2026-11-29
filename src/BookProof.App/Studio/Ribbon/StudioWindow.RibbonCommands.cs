@@ -6,6 +6,7 @@ public sealed partial class StudioWindow
 {
     private readonly Dictionary<string, RibbonGap> _ribbonGaps = RibbonGaps.Create().ToDictionary( gap => gap.Id, StringComparer.Ordinal );
 
+    private readonly TextBlock _changePosition = Text( string.Empty, "muted" );
     private string _proofScope = "proof-scope-book";
 
     private void RegisterRibbonChoices()
@@ -196,10 +197,7 @@ public sealed partial class StudioWindow
             if ( id is "layout-proofreading" or "layout-validation" )
             {
                 SelectRibbonTab( id == "layout-proofreading" ? StudioRibbonTab.Proofing : StudioRibbonTab.Epub );
-                if ( id == "layout-validation" )
-                {
-                    await FocusToolAsync( WorkspaceDockingState.ValidationPane );
-                }
+                await FocusToolAsync( id == "layout-proofreading" ? "issues" : WorkspaceDockingState.ValidationPane );
             }
         },
             _ => RevisionUnavailable() );

@@ -58,6 +58,8 @@ internal sealed class RibbonStrip : Panel
 
 internal sealed class RibbonGroup : Border
 {
+    protected override Type StyleKeyOverride => typeof( Border );
+
     private readonly Grid _full;
     private readonly Button _button;
     private readonly Flyout _flyout = new()
@@ -78,6 +80,7 @@ internal sealed class RibbonGroup : Border
         Classes.Add( "studio-group" );
         _full = new Grid
         {
+            Classes = { "studio-ribbon-content" },
             RowDefinitions = StudioLayout.Rows( "Ribbon.GroupRows" )
         };
         _full.Children.Add( commands );

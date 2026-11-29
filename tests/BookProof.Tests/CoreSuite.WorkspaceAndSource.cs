@@ -327,7 +327,7 @@ internal sealed partial class CoreSuite
             state.Selected[ ToolDockRegion.Right ] = "find";
             state.Selected[ ToolDockRegion.Left ] = "book";
             var restored = WorkspaceDockingState.Normalize( state );
-            Check( restored.Panes.Count == 7 && restored.Panes[ "find" ].Region == ToolDockRegion.Right && restored.Panes[ "find" ].Order == 100 && restored.Panes[ "find" ].Floating && restored.Panes[ "find" ].Pinned && restored.Panes[ "find" ].Bounds.X == 0 && restored.Panes[ "find" ].Bounds.Width == 850 && restored.Panes[ "find" ].Bounds.Height == 250 && restored.Panes[ "find" ].Bounds.Scale == 8 && !restored.Selected.ContainsKey( ToolDockRegion.Right ) && restored.Selected[ ToolDockRegion.Left ] == "book" );
+            Check( WorkspaceDockingState.AdditionalPanes.All( pane => restored.Panes[ pane.Id ].Hidden ) && restored.Panes.Count == WorkspaceDockingState.Defaults.Length && restored.Panes[ "find" ].Region == ToolDockRegion.Right && restored.Panes[ "find" ].Order == 100 && restored.Panes[ "find" ].Floating && restored.Panes[ "find" ].Pinned && restored.Panes[ "find" ].Bounds.X == 0 && restored.Panes[ "find" ].Bounds.Width == 850 && restored.Panes[ "find" ].Bounds.Height == 250 && restored.Panes[ "find" ].Bounds.Scale == 8 && !restored.Selected.ContainsKey( ToolDockRegion.Right ) && restored.Selected[ ToolDockRegion.Left ] == "book" );
             restored.Panes[ "find" ].Bounds.X = 40;
             Check( double.IsNaN( state.Panes[ "find" ].Bounds.X ) );
             Check( WorkspaceDockingState.Normalize( new()

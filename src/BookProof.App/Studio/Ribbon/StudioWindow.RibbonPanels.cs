@@ -1,0 +1,60 @@
+using static BookProof.Core.WorkspaceDockingState;
+
+namespace BookProof.App;
+
+public sealed partial class StudioWindow
+{
+    private readonly ( string Id, string Title, TabItem Tab, DockRegion Region )[] _ribbonToolPanes;
+    private readonly TextBlock _proofContext = ChromeText( string.Empty );
+    private readonly TextBlock _proofLanguage = ChromeText( string.Empty );
+    private readonly TextBlock _proofSelection = ChromeText( string.Empty );
+
+    private ( string Id, string Title, TabItem Tab, DockRegion Region )[] BuildRibbonToolPanes() =>
+        [ .. AdditionalPanes.Select( pane => ( pane.Id, ToolTitle( pane.Id ), new TabItem
+        {
+            Tag = pane.Id,
+            Header = ToolTitle( pane.Id ),
+            Content = RibbonToolContent( pane.Id )
+        }, ( DockRegion ) pane.Region ) ) ];
+
+    private Control RibbonToolContent( string pane )
+    {
+        var gap = _ribbonGaps[ "panel-" + pane ];
+        var actions = new StackPanel
+        {
+            Classes = { "studio-dialog-form" }
+        };
+        switch ( pane )
+        {
+            case "styles":
+                actions.Children.Add( Cmd( "new-style", UiText.NewStyle, "plus" ) );
+                actions.Children.Add( Cmd( "modify-style", UiText.ModifyStyle, "edit" ) );
+                actions.Children.Add( Cmd( "stylesheet", UiText.Stylesheet, "stylesheet" ) );
+                break;
+            case "issues":
+                actions.Children.Add( Row( Text( UiText.ToolSourceContext ), _proofContext ) );
+                actions.Children.Add( Row( Text( UiText.ToolSelection ), _proofSelection ) );
+                actions.Children.Add( Row( Text( UiText.Language ), _proofLanguage ) );
+                actions.Children.Add( Text( UiText.ProofingSuggestionsEmpty, "muted" ) );
+                foreach ( var id in new[] { "proof-check", "replace-proof-issue", "replace-all-proof", "ignore-once", "ignore-all", "add-project-word", "add-personal-word" } )
+                {
+                    actions.Children.Add( Cmd( id, _ribbonGaps[ id ].Title ) );
+                }
+                break;
+            case "source":
+                actions.Children.Add( Cmd( "view-code", UiText.RibbonEditHtml, "code" ) );
+                actions.Children.Add( Cmd( "drafts", UiText.RibbonDrafts, "draft" ) );
+                break;
+            case "dictionaries":
+                actions.Children.Add( Cmd( "manage-dictionaries", UiText.RibbonManageDictionaries, "dictionary" ) );
+                actions.Children.Add( Cmd( "import-dictionary", UiText.RibbonImport, "download" ) );
+                actions.Children.Add( Cmd( "export-dictionary", UiText.RibbonExport, "upload" ) );
+                break;
+            case "history":
+                actions.Children.Add( Cmd( "history", UiText.History, "history" ) );
+                break;
+        }
+        actions.Children.Add( Cmd( gap.Id, gap.Title ) );
+        return new ScrollViewer { Content = actions };
+    }
+}

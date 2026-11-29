@@ -96,7 +96,10 @@ public sealed partial class DockWorkspace
                     EnableDrag( handle, pane );
                 }
             };
-            Dock( pane, region );
+            if ( !WorkspaceDockingState.StartsHidden( id ) )
+            {
+                Dock( pane, region );
+            }
         }
         owner.Closed += ( _, _ ) =>
         {
@@ -241,7 +244,12 @@ public sealed partial class DockWorkspace
         {
             foreach ( var id in ids )
             {
-                Dock( _panes[ id ], region );
+                var pane = _panes[ id ];
+                Dock( pane, region );
+                if ( WorkspaceDockingState.StartsHidden( id ) )
+                {
+                    Hide( id );
+                }
             }
         }
     }

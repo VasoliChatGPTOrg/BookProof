@@ -21,6 +21,15 @@ public sealed partial class StudioWindow
         {
             text = UiText.Format( UiText.TwoPartDetail, text, UiText.Format( UiText.StatusProofLanguage, language ) );
         }
+        _proofContext.Text = path ?? UiText.NoDocumentSelected;
+        _proofLanguage.Text = EffectiveLanguage( element ) ?? UiText.NotSpecified;
+        _proofSelection.Text = SelectedTextControl() switch
+        {
+            AvaloniaEdit.TextEditor editor => editor.SelectedText,
+            TextBox box => box.SelectedText,
+            SelectableTextBlock display => display.SelectedText,
+            _ => UiText.NoSelectedText
+        };
         var drafts = Session.Buffers.Count( source => source.Modified );
         if ( drafts > 0 )
         {

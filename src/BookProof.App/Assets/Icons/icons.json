@@ -871,6 +871,306 @@
         "M5 3h10l4 4v14H5ZM15 3v5h4M8 12h8m-8 4h8"
       ],
       "purpose": "Export a validation or semantic-change report."
+    },
+    {
+      "id": "anchor",
+      "label": "Anchor",
+      "group": "ribbon",
+      "paths": [
+        "M10 4a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z",
+        "M12 6v15M7 10h10M3 13v4c5 6 13 6 18 0v-4m-18 0-2 3m20-3 2 3"
+      ],
+      "purpose": "Insert a link destination."
+    },
+    {
+      "id": "bookmark",
+      "label": "Bookmark",
+      "group": "ribbon",
+      "paths": [
+        "M6 3h12v18l-6-5-6 5z"
+      ],
+      "purpose": "Show a marked document position."
+    },
+    {
+      "id": "section-break",
+      "label": "Section break",
+      "group": "ribbon",
+      "paths": [
+        "M3 5h18M3 19h18M3 12h3m3 0h3m3 0h3m3 0h1"
+      ],
+      "purpose": "Insert a break in the document."
+    },
+    {
+      "id": "format-painter",
+      "label": "Format painter",
+      "group": "ribbon",
+      "paths": [
+        "M14 4 6 6-9 9-6-6zM4 15c-3 0-2 5-2 6 4 0 7-1 7-4"
+      ],
+      "purpose": "Copy or apply local formatting."
+    },
+    {
+      "id": "change-case",
+      "label": "Change case",
+      "group": "ribbon",
+      "paths": [
+        "M2 18l5-12 5 12M4 14h6",
+        "M15 11q6-3 6 2v5m0-5q-7-1-7 3q0 4 7 0"
+      ],
+      "purpose": "Change the capitalization of selected text."
+    },
+    {
+      "id": "comment",
+      "label": "Caption",
+      "group": "ribbon",
+      "paths": [
+        "M3 4h18v13H9l-6 4z"
+      ],
+      "purpose": "Describe an item with a caption."
+    },
+    {
+      "id": "dash",
+      "label": "Dash",
+      "group": "ribbon",
+      "paths": [
+        "M3 12h18"
+      ],
+      "purpose": "Insert a dash or thematic break."
+    },
+    {
+      "id": "dictionary",
+      "label": "Dictionary",
+      "group": "ribbon",
+      "paths": [
+        "M4 3h14v18H4zM7 3v18m3-6 3-8 3 8m-5-3h4"
+      ],
+      "purpose": "Manage or select a dictionary."
+    },
+    {
+      "id": "download",
+      "label": "Import",
+      "group": "ribbon",
+      "paths": [
+        "M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"
+      ],
+      "purpose": "Import definitions from a library."
+    },
+    {
+      "id": "eye",
+      "label": "Preview",
+      "group": "ribbon",
+      "paths": [
+        "M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z",
+        "M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z"
+      ],
+      "purpose": "Preview content or presentation."
+    },
+    {
+      "id": "draft",
+      "label": "Draft",
+      "group": "ribbon",
+      "paths": [
+        "M5 3h9l5 5v5M14 3v6h5M5 3v18h9m1-4 5-5 3 3-5 5-4 1z"
+      ],
+      "purpose": "Show working source drafts."
+    },
+    {
+      "id": "first",
+      "label": "First change",
+      "group": "ribbon",
+      "paths": [
+        "M5 5v14m13-14-7 7 7 7"
+      ],
+      "purpose": "Go to the first visible difference."
+    },
+    {
+      "id": "globe",
+      "label": "Language",
+      "group": "ribbon",
+      "paths": [
+        "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z",
+        "M8 12a4 9 0 1 0 8 0a4 9 0 1 0 -8 0Z",
+        "M3 12h18"
+      ],
+      "purpose": "Inspect a language or locale."
+    },
+    {
+      "id": "grammar",
+      "label": "Grammar",
+      "group": "ribbon",
+      "paths": [
+        "M12 17 3 3 7-8",
+        "M3 15l4-11 5 11M5 11h5"
+      ],
+      "purpose": "Check grammar."
+    },
+    {
+      "id": "hyphen",
+      "label": "Dehyphenate",
+      "group": "ribbon",
+      "paths": [
+        "M3 8h7m4 8h7M9 12h6"
+      ],
+      "purpose": "Review hyphenated text."
+    },
+    {
+      "id": "languages",
+      "label": "Languages",
+      "group": "ribbon",
+      "paths": [
+        "M2 5h12M8 2v3m4 0c0 6-4 9-9 12m1-9c2 4 5 6 9 8m1 5 4-11 4 11m-7-3h6"
+      ],
+      "purpose": "Manage the languages associated with content."
+    },
+    {
+      "id": "last",
+      "label": "Last change",
+      "group": "ribbon",
+      "paths": [
+        "M19 5v14M6 5l7 7-7 7"
+      ],
+      "purpose": "Go to the last visible difference."
+    },
+    {
+      "id": "layers",
+      "label": "Layers",
+      "group": "ribbon",
+      "paths": [
+        "M12 3 10 5-10 5L2 8zm-10 9 10 5 10-5M2 16l10 5 10-5"
+      ],
+      "purpose": "Manage a set of definitions or changes."
+    },
+    {
+      "id": "layout",
+      "label": "Layout",
+      "group": "ribbon",
+      "paths": [
+        "M3 4h18v16h-18Z",
+        "M3 9h18m-9 0v11"
+      ],
+      "purpose": "Arrange the workspace or show block boundaries."
+    },
+    {
+      "id": "new-document",
+      "label": "New definition",
+      "group": "ribbon",
+      "paths": [
+        "M5 3h9l5 5v13H5zM14 3v6h5M12 11v7m-3-3h6"
+      ],
+      "purpose": "Create a new definition."
+    },
+    {
+      "id": "refresh",
+      "label": "Update",
+      "group": "ribbon",
+      "paths": [
+        "M20 8a8 8 0 0 0-14-3L3 8m0-5v5h5m-4 8a8 8 0 0 0 14 3l3-3m0 5v-5h-5"
+      ],
+      "purpose": "Update a definition or recompute a result."
+    },
+    {
+      "id": "skip",
+      "label": "Skip",
+      "group": "ribbon",
+      "paths": [
+        "M4 12h16m-6-6 6 6-6 6"
+      ],
+      "purpose": "Skip the current finding or change."
+    },
+    {
+      "id": "sparkle",
+      "label": "Clean up",
+      "group": "ribbon",
+      "paths": [
+        "M12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5zM20 2v4m-2-2h4"
+      ],
+      "purpose": "Clean up source or optimize definitions."
+    },
+    {
+      "id": "spelling",
+      "label": "Spelling",
+      "group": "ribbon",
+      "paths": [
+        "M7 16 4 4 10-10",
+        "M2 10l2-6 2 6m-3-2h2",
+        "M8 4h2q4 1 0 3q5 1 0 3H8z",
+        "M18 4q-6-2-5 3q0 4 5 3"
+      ],
+      "purpose": "Check text for spelling or recognition errors."
+    },
+    {
+      "id": "statistics",
+      "label": "Usage",
+      "group": "ribbon",
+      "paths": [
+        "M4 20V10m6 10V4m6 16v-7m5 7H2"
+      ],
+      "purpose": "Inspect style usage."
+    },
+    {
+      "id": "subscript",
+      "label": "Subscript",
+      "group": "ribbon",
+      "paths": [
+        "M3 4l8 10m0-10L3 14",
+        "M14 15q1-4 4-2q3 2 0 5l-4 3h7"
+      ],
+      "purpose": "Set selected text as subscript."
+    },
+    {
+      "id": "superscript",
+      "label": "Superscript",
+      "group": "ribbon",
+      "paths": [
+        "M3 11l8 10m0-10L3 21",
+        "M14 5q1-4 4-2q3 2 0 5l-4 3h7"
+      ],
+      "purpose": "Set selected text as superscript."
+    },
+    {
+      "id": "symbol",
+      "label": "Special character",
+      "group": "ribbon",
+      "paths": [
+        "M4 20h6v-3a8 8 0 1 1 4 0v3h6"
+      ],
+      "purpose": "Insert a special character."
+    },
+    {
+      "id": "trash",
+      "label": "Delete",
+      "group": "ribbon",
+      "paths": [
+        "M3 6h18M8 6V3h8v3M6 6l1 15h10l1-15M10 10v7m4-7v7"
+      ],
+      "purpose": "Remove the selected item."
+    },
+    {
+      "id": "tree",
+      "label": "Contents",
+      "group": "ribbon",
+      "paths": [
+        "M4 3v17m0-14h5m-5 6h5m-5 6h5m2-12h10m-10 6h10m-10 6h10"
+      ],
+      "purpose": "Show the document contents tree."
+    },
+    {
+      "id": "unicode",
+      "label": "Ligatures",
+      "group": "ribbon",
+      "paths": [
+        "M4 20h6v-3a8 8 0 1 1 4 0v3h6"
+      ],
+      "purpose": "Work with typographic ligatures."
+    },
+    {
+      "id": "upload",
+      "label": "Export",
+      "group": "ribbon",
+      "paths": [
+        "M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6"
+      ],
+      "purpose": "Export definitions to a library."
     }
   ]
 }

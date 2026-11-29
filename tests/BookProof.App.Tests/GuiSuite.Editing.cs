@@ -6,7 +6,7 @@ internal sealed partial class GuiSuite
 
     // Icon arguments of the control helpers, named icon fields and tuple elements, and glyphs placed directly.
     private static readonly System.Text.RegularExpressions.Regex PlacedIconSource = new(
-        "\\b(?:Cmd|IconCommand|OutlineCommand)\\(\\s*\"[^\"]*\",\\s*[^\"()]*,\\s*\"(?<icon>[a-z-]+)\"|\\bGlyph\\(\\s*\"(?<icon>[a-z-]+)\"|\\b\\w*Icon\\s*[:=]\\s*\"(?<icon>[a-z-]+)\"" );
+        "\\b(?:Cmd|IconCommand|OutlineCommand|RibbonSmall|RibbonLarge|RibbonSplit)\\(\\s*\"[^\"]*\",\\s*[^\"()]*,\\s*\"(?<icon>[a-z-]+)\"|\\bRibbon(?:Icon)?Menu\\(\\s*UiText\\.\\w+,\\s*\"(?<icon>[a-z-]+)\"|\\bGlyph\\(\\s*\"(?<icon>[a-z-]+)\"|\\b\\w*Icon\\s*[:=]\\s*\"(?<icon>[a-z-]+)\"" );
 
     private void Editing()
     {
@@ -533,7 +533,7 @@ internal sealed partial class GuiSuite
             using var manifest = System.Text.Json.JsonDocument.Parse( File.ReadAllText( Path.Combine( root, "src/BookProof.App/Assets/Icons/icons.json" ) ) );
             var ids = manifest.RootElement.GetProperty( "icons" ).EnumerateArray().Select( icon => icon.GetProperty( "id" ).GetString()! ).ToHashSet( StringComparer.Ordinal );
             var commandIcons = StudioCommandCatalog.Definitions.Select( definition => definition.Icon ).OfType<string>().ToHashSet( StringComparer.Ordinal );
-            Check( ids.Count == 92 && commandIcons.IsSubsetOf( ids ), "A command names an icon outside the supplied geometry" );
+            Check( ids.Count == manifest.RootElement.GetProperty( "icons" ).GetArrayLength() && commandIcons.IsSubsetOf( ids ), "A command names an icon outside the supplied geometry" );
             var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
             studio.UpdateLayout();
             var placed = studio.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().Select( path => path.Data ).ToHashSet();

@@ -18,6 +18,10 @@ internal sealed partial class GuiSuite
             var studio = StartupDemo();
             ResizeStudio( studio, 1440 );
             Execute( studio, "mode-edit" );
+            studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
+            Execute( studio, "view-design", "continuous" );
+            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+            studio.SelectParagraph( buffer, 1 );
             var initial = Snapshot( studio.Session.Project.After! );
 
             void Frame( TopLevel surface, string name )

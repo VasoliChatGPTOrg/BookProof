@@ -5,7 +5,7 @@ namespace BookProof.App.Status;
 /// <summary>What an announcement reports; each topic is spoken again only when its own text changes.</summary>
 internal enum AnnouncementTopic
 {
-    Save, Validation, Selection
+    Save, Validation, Selection, Appearance
 }
 
 /// <summary>

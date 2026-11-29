@@ -120,6 +120,7 @@ public sealed partial class StudioWindow
         UpdateReviewCommandAvailability();
 
         var list = _navigation.Changes.Results;
+        _changePosition.Text = UiText.Format( UiText.ChangeIndexTotal, list.SelectedIndex + 1, list.ItemCount );
         foreach ( var id in new[] { "previous", "next" } )
         {
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )

@@ -195,6 +195,7 @@ public static class BookStyles
                 CssProperties.FontStyle => value is "normal" or "italic" or "oblique",
                 CssProperties.TextDecoration => value is "none" or "underline" or "line-through" or "underline line-through",
                 CssProperties.TextAlign => value is "left" or "center" or "right" or "justify" or "start" or "end",
+                CssProperties.Color when value == "inherit" => true,
                 CssProperties.Color or CssProperties.BackgroundColor => Regex.IsMatch( value, "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$" ) || value is "transparent" or "black" or "white",
                 CssProperties.LineHeight => positiveLength || value == "normal" || decimal.TryParse( value, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var number ) && number > 0,
                 CssProperties.TextIndent => length,

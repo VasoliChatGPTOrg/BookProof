@@ -376,6 +376,13 @@
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderThickness" Value="0" />
   </Style>
+  <Style Selector="Grid.studio-ribbon-content Button.studio-command:disabled /template/ ContentPresenter, Window.studio Button.studio-icon-command:disabled /template/ ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-ribbon-group-trigger">
+    <Setter Property="Background" Value="{DynamicResource Studio.Source}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
+  </Style>
   <Style Selector="Window.studio Button.studio-primary">
     <Setter Property="Background" Value="{DynamicResource Studio.PrimaryBackground}" />
     <Setter Property="Foreground" Value="{DynamicResource Studio.OnPrimary}" />

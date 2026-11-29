@@ -25,15 +25,16 @@ internal static class RibbonGallery
             cancelPreview();
             menu.Content = null;
         };
-        var previous = Arrow( UiText.RibbonPreviousGalleryItems, "previous" );
-        var next = Arrow( UiText.RibbonNextGalleryItems, "next" );
+        var previous = Arrow( UiText.RibbonPreviousGalleryItems, "chevron-down" );
+        previous.Classes.Add( "studio-gallery-previous" );
+        var next = Arrow( UiText.RibbonNextGalleryItems, "chevron-down" );
         var more = Arrow( title, "chevron-down" );
         more.Flyout = menu;
         previous.Click += ( _, _ ) => viewport.Offset = new( Math.Max( 0, viewport.Offset.X - viewport.Viewport.Width ), 0 );
         next.Click += ( _, _ ) => viewport.Offset = new( Math.Min( Math.Max( 0, viewport.Extent.Width - viewport.Viewport.Width ), viewport.Offset.X + viewport.Viewport.Width ), 0 );
         return StudioControls.Row( viewport, new StackPanel
         {
-            Children = { StudioControls.Row( previous, next ), more }
+            Children = { previous, next, more }
         } );
     }
 
@@ -42,7 +43,7 @@ internal static class RibbonGallery
         var button = new Button
         {
             Content = StudioControls.Glyph( icon ),
-            Classes = { "studio-icon-command" }
+            Classes = { "studio-gallery-arrow", "studio-command" }
         };
         StudioControls.Describe( button, caption );
         return button;

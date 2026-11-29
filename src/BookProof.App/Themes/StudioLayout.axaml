@@ -403,7 +403,7 @@
       <Thickness x:Key="Studio.Layout.Problems.ToolbarInset">8,0,8,4</Thickness>
       <Thickness x:Key="Studio.Layout.Problems.CountsInset">8,7,0,0</Thickness>
     </ResourceDictionary>
-    <x:Double x:Key="Studio.Layout.FontFamilyChoice.Width">210</x:Double>
+    <x:Double x:Key="Studio.Layout.FontFamilyChoice.Width">194</x:Double>
     <x:Double x:Key="Studio.Layout.FontSizeChoice.Width">72</x:Double>
     <x:Double x:Key="Studio.Layout.StyleGallery.Viewport.MaxWidth">300</x:Double>
     <x:Double x:Key="Studio.Layout.BookThemesDialog.Width">720</x:Double>
@@ -1275,6 +1275,30 @@
   <Style Selector="Window.studio Button.studio-ribbon-large Viewbox.studio-glyph, Window.studio SplitButton.studio-ribbon-large Viewbox.studio-glyph">
     <Setter Property="Width" Value="23" />
     <Setter Property="Height" Value="23" />
+  </Style>
+  <Style Selector="Grid.studio-ribbon-content StackPanel.studio-inline-row">
+    <Setter Property="Spacing" Value="4" />
+  </Style>
+  <Style Selector="Grid.studio-ribbon-content Button.studio-icon-command">
+    <Setter Property="Width" Value="24" />
+  </Style>
+  <Style Selector="Grid.studio-ribbon-content Button, Grid.studio-ribbon-content SplitButton, Grid.studio-ribbon-content ComboBox">
+    <Setter Property="FontSize" Value="12" />
+  </Style>
+  <Style Selector="Button.studio-gallery-arrow">
+    <Setter Property="Height" Value="17" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Width" Value="19" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button.studio-gallery-arrow Viewbox.studio-glyph">
+    <Setter Property="Width" Value="12" />
+    <Setter Property="Height" Value="12" />
+  </Style>
+  <Style Selector="Button.studio-gallery-previous Viewbox.studio-glyph">
+    <Setter Property="RenderTransform" Value="rotate(180deg)" />
   </Style>
   <Style Selector="Grid.studio-ribbon-compact Button.studio-ribbon-small TextBlock">
     <Setter Property="IsVisible" Value="False" />

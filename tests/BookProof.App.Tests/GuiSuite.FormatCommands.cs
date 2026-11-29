@@ -18,6 +18,12 @@ internal sealed partial class GuiSuite
             Check( RunColor( run => run.Foreground ) == Color.Parse( "#8b0000" ) && RunColor( run => run.Background ) == Color.Parse( "#fff59d" ),
                 "The selected text was not colored and highlighted: " + studio.GlobalStatus.Text );
 
+            Execute( studio, "color-default" );
+            Check( RunColor( run => run.Foreground ) != Color.Parse( "#8b0000" ) );
+            Check( RunColor( run => run.Background ) == Color.Parse( "#fff59d" ) );
+            Execute( studio, "undo" );
+            Check( RunColor( run => run.Foreground ) == Color.Parse( "#8b0000" ) );
+
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.SelectParagraph( buffer, 1 );
             Execute( studio, "line-spacing:2", "align-right" );

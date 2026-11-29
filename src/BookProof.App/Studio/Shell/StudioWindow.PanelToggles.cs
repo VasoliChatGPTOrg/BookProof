@@ -61,13 +61,18 @@ public sealed partial class StudioWindow
 
     private void UpdatePanelToggles()
     {
-        foreach ( var ( pane, _ ) in ToggledPanels )
+        foreach ( var pane in ToggledPanels.Select( panel => panel.Pane ).Concat( AdditionalPanes.Select( panel => panel.Id ) ) )
         {
             var visible = PanelVisible( pane );
             var action = UiText.Format( UiText.ToolPanelAction, visible ? UiText.Hide : UiText.Show, ToolTitle( pane ).ToLower( System.Globalization.CultureInfo.CurrentUICulture ) );
             foreach ( var control in Commands.GetValueOrDefault( TogglePanelPrefix + pane ) ?? [] )
             {
                 control.Classes.Set( "studio-panel-shown", visible );
+                if ( control is MenuItem item )
+                {
+                    item.ToggleType = MenuItemToggleType.CheckBox;
+                    item.IsChecked = visible;
+                }
                 AutomationProperties.SetName( control, action );
                 ToolTip.SetTip( control, action );
             }

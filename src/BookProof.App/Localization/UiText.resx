@@ -6057,9 +6057,6 @@ Revision: {1}</value>
   <data name="BookPaletteForest" xml:space="preserve">
     <value>Forest</value>
   </data>
-  <data name="BookPaletteWarm" xml:space="preserve">
-    <value>Warm</value>
-  </data>
   <data name="ColorCssValue" xml:space="preserve">
     <value>CSS color (#RRGGBB)</value>
   </data>
@@ -6174,10 +6171,22 @@ Revision: {1}</value>
   <data name="BookDesignAfter" xml:space="preserve">
     <value>Space after</value>
   </data>
-  <data name="BookDesignMargin" xml:space="preserve">
-    <value>Paragraph spacing</value>
-  </data>
   <data name="ChangeIndexTotal" xml:space="preserve">
     <value>{0} of {1}</value>
+  </data>
+  <data name="NoSelectedText" xml:space="preserve">
+    <value>No selected text</value>
+  </data>
+  <data name="ToolSourceContext" xml:space="preserve">
+    <value>Source context</value>
+  </data>
+  <data name="ToolSelection" xml:space="preserve">
+    <value>Selected text</value>
+  </data>
+  <data name="ProofingSuggestionsEmpty" xml:space="preserve">
+    <value>No proofing suggestion selected</value>
+  </data>
+  <data name="NotSpecified" xml:space="preserve">
+    <value>Unspecified</value>
   </data>
 </root>

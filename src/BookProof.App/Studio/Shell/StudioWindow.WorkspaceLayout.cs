@@ -23,6 +23,12 @@ public sealed partial class StudioWindow
         ValidationPane => UiText.Validation,
         FindPane => UiText.FindInEPUB,
         PdfAlignmentPane => UiText.PDFAlignment,
+        "styles" => UiText.Styles,
+        "issues" => UiText.RibbonIssues,
+        "bookmarks" => UiText.RibbonBookmarks,
+        "source" => UiText.RibbonSourceEditor,
+        "dictionaries" => UiText.RibbonDictionaries,
+        "history" => UiText.History,
         _ => id
     };
 
@@ -85,7 +91,7 @@ public sealed partial class StudioWindow
         right.Items.Add( inspector );
         return [ .. navTabs.Select( tab => Pane( tab, DockRegion.Left ) ),
             ( InspectorPane, UiText.Inspector, inspector, DockRegion.Right ),
-            .. bottomTabs.Select( tab => Pane( tab, DockRegion.Bottom ) ) ];
+            .. bottomTabs.Select( tab => Pane( tab, DockRegion.Bottom ) ), .. _ribbonToolPanes ];
 
         static ( string Id, string Title, TabItem Tab, DockRegion Region ) Pane( TabItem tab, DockRegion region )
         {
@@ -707,7 +713,7 @@ public sealed partial class StudioWindow
         {
             var theme = StudioThemes.Choices.Single( choice => choice.Command == id ).Preference;
             Appearance.Choose( theme );
-            GlobalStatus.Text = UiText.Format( UiText.AppearanceLocalProcessing, theme );
+            Announcer.Announce( AnnouncementTopic.Appearance, UiText.Format( UiText.AppearanceLocalProcessing, UiText.Caption( theme ) ) );
         } );
         RegisterInterfaceLanguageCommands();
         _commandRouter.Register( "paper-theme", async () =>

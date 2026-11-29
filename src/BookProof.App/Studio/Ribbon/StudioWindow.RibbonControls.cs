@@ -84,11 +84,15 @@ public sealed partial class StudioWindow
         return menu;
     }
 
-    private Button RibbonMenu( string label, string icon, params ( string Label, string Id )[] options )
+    private Button RibbonMenu( string label, string icon, params ( string Label, string Id )[] options ) => RibbonMenuButton( label, icon, true, options );
+
+    private Button RibbonIconMenu( string label, string icon, params ( string Label, string Id )[] options ) => RibbonMenuButton( label, icon, false, options );
+
+    private Button RibbonMenuButton( string label, string icon, bool showLabel, ( string Label, string Id )[] options )
     {
         var button = new Button
         {
-            Content = Row( Glyph( icon ), ChromeText( label ), Glyph( "chevron-down" ) ),
+            Content = showLabel ? Row( Glyph( icon ), ChromeText( label ), Glyph( "chevron-down" ) ) : Row( Glyph( icon ), Glyph( "chevron-down" ) ),
             Flyout = RibbonChoices( options ),
             Classes = { "studio-command", "studio-ribbon-small" }
         };

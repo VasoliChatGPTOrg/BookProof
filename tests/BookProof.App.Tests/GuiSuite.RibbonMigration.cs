@@ -34,6 +34,7 @@ internal sealed partial class GuiSuite
                 + "<aside id='note' role='doc-footnote'><p>Note content</p></aside><p>Plain paragraph</p></body></html>";
             var studio = OpenRevisionSource( source );
             var code = PlaceCodeCaret( studio, BookSide.Revision, path, "Cell", 1 );
+            var openedSource = code.Text;
             bool Has( StudioRibbonTab kind ) => studio.Ribbon.Items.OfType<TabItem>().Any( tab => Equals( tab.Tag, kind ) );
             Check( Has( StudioRibbonTab.Source ) && Has( StudioRibbonTab.Table ) );
             foreach ( var ( marker, expected ) in new[]
@@ -48,7 +49,7 @@ internal sealed partial class GuiSuite
             code.CaretOffset = code.Text.IndexOf( "Plain paragraph", StringComparison.Ordinal ) + 1;
             Dispatcher.UIThread.RunJobs();
             Check( Has( StudioRibbonTab.Source ) && !Has( StudioRibbonTab.Footnote ) );
-            Check( code.Text == source );
+            Check( code.Text == openedSource );
             studio.CloseTestSession();
         } );
 

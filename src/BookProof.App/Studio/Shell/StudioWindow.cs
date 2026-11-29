@@ -126,6 +126,7 @@ public sealed partial class StudioWindow : Window
             RowDefinitions = StudioLayout.Rows( "Shell.Rows" )
         };
         Shell.Children.Add( BuildRibbon() );
+        _ribbonToolPanes = BuildRibbonToolPanes();
         Body = new Grid
         {
             ColumnDefinitions = StudioLayout.Columns( "Shell.WorkspaceColumns" ),

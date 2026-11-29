@@ -231,6 +231,6 @@ public sealed partial class StudioWindow
             EnsurePdfAlignmentSpace();
         }
 
-        GlobalStatus.Text = UiText.Format( UiText.Opened, pane );
+        GlobalStatus.Text = UiText.Format( UiText.Opened, ToolTitle( pane ) );
     }
 }
