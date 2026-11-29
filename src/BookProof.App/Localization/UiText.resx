@@ -6528,4 +6528,13 @@ Revision: {1}</value>
   <data name="RestoredChangesCount" xml:space="preserve">
     <value>{0} restored to the original text; they no longer differ</value>
   </data>
+  <data name="RemoveSourceTitle" xml:space="preserve">
+    <value>Remove {0} from the project?</value>
+  </data>
+  <data name="RemovePdfConsequence" xml:space="preserve">
+    <value>The scan, its page calibration, rectangles and verifications leave the project and the comparison returns to two books. Both books and the PDF file on disk stay unchanged.</value>
+  </data>
+  <data name="PdfSourceRemoved" xml:space="preserve">
+    <value>Removed the scanned PDF from the project; save to keep the change.</value>
+  </data>
 </root>

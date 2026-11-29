@@ -64,7 +64,6 @@ internal static class RibbonGaps
         new( "replace-all-proof", UiText.RibbonReplaceAllMatchingFindings, UiText.Review, RibbonEligibility.Revision, 315 ),
         new( "remove-original-source", UiText.RibbonRemoveOriginalOcrSource, UiText.Compare, RibbonEligibility.Comparison, 316 ),
         new( "remove-revision-source", UiText.RibbonRemoveCurrentEpubSource, UiText.Compare, RibbonEligibility.Comparison, 317 ),
-        new( "remove-pdf-source", UiText.RibbonRemoveScannedPdf, UiText.Compare, RibbonEligibility.Comparison, 318 ),
         new( "diff-granularity", UiText.RibbonTextGranularity, UiText.Compare, RibbonEligibility.Comparison, 319 ),
         new( "batch-selected", UiText.RibbonReviewSelectedChanges, UiText.Compare, RibbonEligibility.Comparison, 323 ),
         new( "review-report", UiText.RibbonComparisonReviewReport, UiText.Compare, RibbonEligibility.Comparison, 325 ),

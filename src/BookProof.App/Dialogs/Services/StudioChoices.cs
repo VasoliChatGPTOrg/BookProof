@@ -21,4 +21,8 @@ internal sealed class StudioChoices : IStudioChoices
         new ConfirmationDialog( "StudioReplacePdfDialog", "studio-replace-pdf-dialog", UiText.ReplaceSourcePDF,
             UiText.SaveTheCurrentProjectBeforeReplacingThePDFReplace,
             ( UiText.SaveProject, ConfirmationChoice.Save ), ( UiText.ReplacePdfWithoutSaving, ConfirmationChoice.Replace ) ).ShowDialog<ConfirmationChoice>( owner );
+
+    public Task<ConfirmationChoice> RemoveSourceAsync( Window owner, string source, string consequence ) =>
+        new ConfirmationDialog( "StudioRemoveSourceDialog", "studio-confirm-changes-dialog", UiText.Format( UiText.RemoveSourceTitle, source ), consequence,
+            ( UiText.RibbonRemoveSource, ConfirmationChoice.Discard ) ).ShowDialog<ConfirmationChoice>( owner );
 }

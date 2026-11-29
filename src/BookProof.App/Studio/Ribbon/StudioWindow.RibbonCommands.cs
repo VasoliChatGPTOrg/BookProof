@@ -91,7 +91,7 @@ public sealed partial class StudioWindow
 
     private string? RibbonGapUnavailable( RibbonGap gap )
     {
-        if ( gap.Id is "remove-original-source" or "remove-revision-source" or "remove-pdf-source" )
+        if ( gap.Id is "remove-original-source" or "remove-revision-source" )
         {
             var present = gap.Id switch
             {

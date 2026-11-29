@@ -63,6 +63,14 @@ public sealed partial class EditingSession
         }
     }
 
+    /// <summary>Detaches the scan with its calibration, rectangles and verifications; the books are not changed.</summary>
+    public void RemovePdf()
+    {
+        Project.ReplacePdf( default, null, 1 );
+        Project.ResetPdfAlignment();
+        Touch();
+    }
+
     /// <summary>Moves the saved scan page. Navigation is view state, so the session version stays unchanged.</summary>
     public void ShowPdfPage( int page ) => Project.ShowPdfPage( page );
 }

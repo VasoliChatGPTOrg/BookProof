@@ -585,6 +585,34 @@ public sealed partial class StudioWindow
         }
     }
 
+    private const string RemovePdfCommand = "remove-pdf-source";
+
+    /// <summary>
+    /// Detaches the scan after confirmation: pending renders stop, the calibration and verifications go with it and the
+    /// comparison returns to two books. Both books and the PDF file on disk stay as they are.
+    /// </summary>
+    private async Task RemoveLivePdfAsync()
+    {
+        if ( Session.Project.PdfContent.IsDefault )
+            return;
+        var session = Session;
+        if ( await Choices.RemoveSourceAsync( this, Session.Project.PdfName ?? UiText.PDF, UiText.RemovePdfConsequence ) != ConfirmationChoice.Discard
+            || !ReferenceEquals( session, Session ) || Session.Project.PdfContent.IsDefault )
+            return;
+        if ( FileWriteInProgress )
+        {
+            throw new BookOperationRefusedException( UiText.WaitForTheFileWriteBeforeReplacingTheSource );
+        }
+
+        ClearLivePdfData();
+        _pdfFocused = false;
+        State.ThreeWay = false;
+        State.PdfView = new();
+        Session.RemovePdf();
+        await RefreshLiveAsync();
+        GlobalStatus.Text = UiText.PdfSourceRemoved;
+    }
+
     private void ClearLivePdfData()
     {
         _scan.Clear();
@@ -624,6 +652,7 @@ public sealed partial class StudioWindow
     private void RegisterPdfCommands()
     {
         _commandRouter.Register( "pdf-previous", () => MoveLivePdfAsync( - 1 ), PdfUnavailable );
+        _commandRouter.Register( RemovePdfCommand, RemoveLivePdfAsync, () => Session.Project.PdfContent.IsDefault ? UiText.NoPDFLoaded2 : FileWriteInProgress ? UiText.WaitForTheCurrentFileWriteToFinish : null );
         _commandRouter.Register( "pdf-next", () => MoveLivePdfAsync( 1 ), PdfUnavailable );
         _commandRouter.Register( "verify-pdf", () =>
         {

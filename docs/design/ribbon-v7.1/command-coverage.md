@@ -4,7 +4,7 @@ The native shell exposes 449 recorded placements and aliases across 343 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 277 | 5 | 61 | 66 |
+| 278 | 5 | 60 | 65 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -333,7 +333,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Sources / Current EPUB / Remove source | `remove-revision-source` | Comparison | `StudioWindow.Review` | Missing [#317](https://github.com/VasoliChatGPTOrg/BookProof/issues/317) |
 | Sources / Scanned PDF / Choose file… | `open-pdf` | File command availability and unsaved-changes guard | `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
 | Sources / Scanned PDF / Source properties | `project-properties` | File command availability and unsaved-changes guard | `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
-| Sources / Scanned PDF / Remove source | `remove-pdf-source` | Comparison | `StudioWindow.Review` | Missing [#318](https://github.com/VasoliChatGPTOrg/BookProof/issues/318) |
+| Sources / Scanned PDF / Remove source | `remove-pdf-source` | Comparison | `StudioWindow.Review` | Implemented [#318](https://github.com/VasoliChatGPTOrg/BookProof/issues/318) |
 | Sources / Source properties | `project-properties` | File command availability and unsaved-changes guard | `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
 | Comparison / 2-way | `two-way` | Required sources and current difference for review | `StudioWindow.WorkspaceLayout` | Implemented |
 | Comparison / 3-way | `three-way` | Required sources and current difference for review | `StudioWindow.WorkspaceLayout` | Implemented |

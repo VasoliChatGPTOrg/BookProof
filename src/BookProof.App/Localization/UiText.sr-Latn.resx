@@ -6528,4 +6528,13 @@ Revizija: {1}</value>
   <data name="RestoredChangesCount" xml:space="preserve">
     <value>Vraćeno na originalni tekst: {0}; više se ne razlikuju</value>
   </data>
+  <data name="RemoveSourceTitle" xml:space="preserve">
+    <value>Ukloniti {0} iz projekta?</value>
+  </data>
+  <data name="RemovePdfConsequence" xml:space="preserve">
+    <value>Sken, kalibracija strana, pravougaonici i provere napuštaju projekat, a poređenje se vraća na dve knjige. Obe knjige i PDF datoteka na disku ostaju nepromenjeni.</value>
+  </data>
+  <data name="PdfSourceRemoved" xml:space="preserve">
+    <value>Skenirani PDF je uklonjen iz projekta; sačuvajte da biste zadržali promenu.</value>
+  </data>
 </root>
