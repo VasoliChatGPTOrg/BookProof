@@ -1,3 +1,4 @@
+using Avalonia.VisualTree;
 using System.Globalization;
 using BookProof.App.Documents.Guides;
 
@@ -47,7 +48,19 @@ public sealed partial class DocumentFlowPanel : Panel
     public PageBreakDisplay PageBreaks { get; init; }
     public DocumentPresentation Presentation { get; init; } = new();
 
+    [ StyledProperty ]
+    public partial bool ShowBlockBoundaries { get; set; }
+
+    internal const string BoundaryClass = "studio-design-block-boundary";
+    private const int DecoratorCount = 2;
     private readonly PageBackdrop _backdrop;
+    private readonly BlockBoundaryOverlay _boundaries;
+
+    internal IEnumerable<Rect> BlockBoundaries => Children
+        .Skip( DecoratorCount )
+        .SelectMany( child => child.GetSelfAndVisualDescendants().OfType<Control>() )
+        .Where( child => child.IsEffectivelyVisible && child.Classes.Contains( BoundaryClass ) )
+        .Select( BoundsInPaper ).OfType<Rect>().Where( bounds => bounds.Width > 1 && bounds.Height > 1 );
 
     public DocumentFlowPanel()
     {
@@ -55,7 +68,13 @@ public sealed partial class DocumentFlowPanel : Panel
         {
             IsHitTestVisible = false
         };
+        _boundaries = new BlockBoundaryOverlay( this )
+        {
+            IsHitTestVisible = false,
+            ZIndex = 1
+        };
         Children.Add( _backdrop );
+        Children.Add( _boundaries );
     }
 
     private readonly List<Rect> _papers = [];
@@ -98,7 +117,7 @@ public sealed partial class DocumentFlowPanel : Panel
         var start = outerInset;
         var cursor = start + insetTop;
         _sheetLabels.Add( null );
-        foreach ( var child in Children.Skip( 1 ) )
+        foreach ( var child in Children.Skip( DecoratorCount ) )
         {
             child.Measure( new Size( width - insetLeft - insetRight, double.PositiveInfinity ) );
             var h = child.DesiredSize.Height;
@@ -143,10 +162,12 @@ public sealed partial class DocumentFlowPanel : Panel
     protected override Size ArrangeOverride( Size finalSize )
     {
         _backdrop.Arrange( new Rect( finalSize ) );
-        for ( var i = 1; i < Children.Count && i - 1 < _positions.Count; i ++ )
+        _boundaries.Arrange( new Rect( finalSize ) );
+        for ( var i = 0; i < _positions.Count; i ++ )
         {
-            Children[ i ].Arrange( _positions[ i - 1 ] );
+            Children[ i + DecoratorCount ].Arrange( _positions[ i ] );
         }
+        _boundaries.InvalidateVisual();
 
         _backdrop.InvalidateVisual();
         return finalSize;
@@ -158,6 +179,25 @@ public sealed partial class DocumentFlowPanel : Panel
         if ( change.Property == PaperProperty || change.Property == EdgeProperty || change.Property == InkProperty || change.Property == ChangeAccentProperty )
         {
             _backdrop?.InvalidateVisual();
+        }
+        if ( change.Property == InkProperty || change.Property == ShowBlockBoundariesProperty )
+        {
+            _boundaries?.InvalidateVisual();
+        }
+    }
+
+    private sealed class BlockBoundaryOverlay( DocumentFlowPanel owner ) : Control
+    {
+        public override void Render( DrawingContext context )
+        {
+            if ( !owner.ShowBlockBoundaries || owner.Ink is not { } ink )
+                return;
+            using var opacity = context.PushOpacity( .45 );
+            var pen = new Pen( ink, 1, DashStyle.Dot );
+            foreach ( var bounds in owner.BlockBoundaries )
+            {
+                context.DrawRectangle( null, pen, bounds.Deflate( new Thickness( 0.5 ) ) );
+            }
         }
     }
 

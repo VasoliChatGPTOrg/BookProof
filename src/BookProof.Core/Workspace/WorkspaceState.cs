@@ -170,6 +170,8 @@ public sealed partial class WorkspaceState
     public SyncPanes EffectiveSyncGroup => SyncGroup ?? ( FollowPdf ? SyncPanes.All : SyncPanes.Books );
 
     public bool ShowRuler { get; set; }
+    public bool ShowBlockBoundaries { get; set; }
+
     public bool ShowFormattingMarks { get; set; }
     public bool ShowWhitespace { get; set; }
     public bool DarkPaper { get; set; }

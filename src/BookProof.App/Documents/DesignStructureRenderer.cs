@@ -106,7 +106,7 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
                 var row = new Grid
                 {
                     ColumnDefinitions = new( "Auto,*" ),
-                    Classes = { "studio-design-list-item" }
+                    Classes = { "studio-design-list-item", DocumentFlowPanel.BoundaryClass }
                 };
                 row.Children.Add( Text( ordered ? ordinals[ index ].ToString( CultureInfo.InvariantCulture ) + "." : ListBullet ) );
                 var content = Stack( Content( item ) );
@@ -129,7 +129,7 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
             .ToDictionary( group => group.Key, group => group.Last().End );
         var grid = new Grid
         {
-            Classes = { "studio-design-table" }
+            Classes = { "studio-design-table", DocumentFlowPanel.BoundaryClass }
         };
         var takenUntil = new List<int>();
         for ( var row = 0; row < rows.Length; row ++ )
@@ -252,7 +252,7 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
     {
         BorderBrush = text.Edge,
         Child = Stack( content ),
-        Classes = { role }
+        Classes = { role, DocumentFlowPanel.BoundaryClass }
     };
 
     private static StackPanel Stack( IEnumerable<Control> content )

@@ -6189,4 +6189,7 @@ Revizija: {1}</value>
   <data name="NotSpecified" xml:space="preserve">
     <value>Nije navedeno</value>
   </data>
+  <data name="BlockBoundariesRequireDesign" xml:space="preserve">
+    <value>Pređite na Design ili Split da biste prikazali granice blokova.</value>
+  </data>
 </root>

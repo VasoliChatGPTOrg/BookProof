@@ -19,6 +19,7 @@ public sealed partial class StudioWindow
         var flow = new DocumentFlowPanel
         {
             Flow = State.Flow,
+            ShowBlockBoundaries = State.ShowBlockBoundaries,
             PageBreaks = State.PageBreaks,
             Presentation = presentation,
             Paper = renderer.Paper,
@@ -122,6 +123,7 @@ public sealed partial class StudioWindow
             {
                 block = Build();
             }
+            block.Classes.Add( DocumentFlowPanel.BoundaryClass );
             document.Blocks.Add( index, block );
             presented.Add( element, block );
         }

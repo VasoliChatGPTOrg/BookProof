@@ -6189,4 +6189,7 @@ Revision: {1}</value>
   <data name="NotSpecified" xml:space="preserve">
     <value>Unspecified</value>
   </data>
+  <data name="BlockBoundariesRequireDesign" xml:space="preserve">
+    <value>Switch to Design or Split to show block boundaries.</value>
+  </data>
 </root>

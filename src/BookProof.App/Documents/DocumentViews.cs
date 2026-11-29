@@ -16,6 +16,8 @@ internal sealed class DocumentViews
 
     internal Border? PdfHeader { get; set; }
 
+    internal IEnumerable<DocumentFlowPanel> DesignFlows => _panes.Values.Select( pane => pane.DesignFlow ).OfType<DocumentFlowPanel>();
+
     internal IEnumerable<TextEditor> Editors => _panes.Values.SelectMany( pane => pane.Editors.Values );
 
     internal IEnumerable<( ( BookSide Side, string Path, int Index ) Key, Control Value )> Blocks =>

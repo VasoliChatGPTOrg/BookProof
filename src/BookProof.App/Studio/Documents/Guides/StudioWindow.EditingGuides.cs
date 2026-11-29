@@ -4,6 +4,16 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    private void ToggleBlockBoundaries()
+    {
+        State.ShowBlockBoundaries = !State.ShowBlockBoundaries;
+        foreach ( var flow in Views.DesignFlows )
+        {
+            flow.ShowBlockBoundaries = State.ShowBlockBoundaries;
+        }
+        UpdateEditorContext();
+    }
+
     private Task ToggleEditingGuideAsync( string command )
     {
         if ( command == "formatting-marks" )

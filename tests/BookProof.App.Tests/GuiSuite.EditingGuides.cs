@@ -104,7 +104,7 @@ internal sealed partial class GuiSuite
             var original = Snapshot( book );
             Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
             var dirty = studio.Session.Dirty;
-            Execute( studio, "view-split", "whitespace", "formatting-marks", "ruler" );
+            Execute( studio, "view-split", "whitespace", "formatting-marks", "ruler", "show-blocks" );
             Check( studio.EditorHost.GetVisualDescendants().OfType<DocumentRuler>().Any() );
             Check( !studio.Session.HasDrafts && studio.Session.Dirty == dirty );
             var archive = Completed( book.ExportBytesAsync() );
@@ -114,12 +114,43 @@ internal sealed partial class GuiSuite
             Pump( studio.SaveProjectToAsync( path ) );
             var restored = OpenStudio( "edit" );
             Pump( restored.LoadProjectLiveAsync( path ) );
-            Check( restored.State.ShowWhitespace && restored.State.ShowFormattingMarks && restored.State.ShowRuler );
+            Check( restored.State.ShowWhitespace && restored.State.ShowFormattingMarks && restored.State.ShowRuler && restored.State.ShowBlockBoundaries );
             Check( restored.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Options.ShowSpaces
                 && restored.EditorHost.GetVisualDescendants().OfType<DocumentRuler>().Any() );
             Check( Preserved( restored.Session.Project.After!, original ) );
             studio.CloseTestSession();
             restored.CloseTestSession();
+        } );
+
+        Test( "Block boundaries outline nested Design structures without changing zoom geometry or document bytes",
+            () =>
+        {
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Blocks</title></head><body>"
+                + "<ul><li><p>Outer</p><ul><li>Inner</li></ul></li></ul><table><tr><td><p>Cell</p></td></tr></table></body></html>";
+            var studio = OpenRevisionSource( source );
+            Execute( studio, "view-code" );
+            Check( studio.SearchCommandsFor( "show-blocks" ).Single( match => match.Id == "show-blocks" ).DisabledReason == UiText.BlockBoundariesRequireDesign );
+            Execute( studio, "view-design" );
+            var pane = studio.Views[ BookSide.Revision ];
+            var book = studio.Session.Project.After!;
+            var baseline = Snapshot( book );
+            foreach ( var zoom in new[] { 100d, 150d } )
+            {
+                studio.ZoomSlider.Value = zoom;
+                Execute( studio, "zoom-active" );
+                var flow = pane.DesignFlow!;
+                studio.UpdateLayout();
+                var boundaries = flow.BlockBoundaries.ToArray();
+                Check( boundaries.Length >= 4, "Expected nested list rows, a table and a cell" );
+                Execute( studio, "show-blocks" );
+                Check( flow.ShowBlockBoundaries && ReferenceEquals( flow, pane.DesignFlow ) );
+                Check( flow.BlockBoundaries.SequenceEqual( boundaries ) );
+                PaintGuideControl( flow );
+                Execute( studio, "show-blocks" );
+                Check( !flow.ShowBlockBoundaries && flow.BlockBoundaries.SequenceEqual( boundaries ) );
+            }
+            Check( Preserved( book, baseline ) && !studio.Session.HasDrafts );
+            studio.CloseTestSession();
         } );
 
         Test( "Deferred Design paragraphs adopt current guide preferences when first realized",

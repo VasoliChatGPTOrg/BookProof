@@ -4,7 +4,7 @@ The native shell exposes 448 recorded placements and aliases across 339 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 237 | 6 | 96 | 102 |
+| 238 | 6 | 95 | 101 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -395,7 +395,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Appearance / Application theme | `theme-{variant}` | Window, command-specific source or panel | `StudioWindow.WorkspaceRibbon` | Implemented |
 | Appearance / Reading style | `reading-{scheme}` | Window, command-specific source or panel | `StudioWindow.WorkspaceRibbon` | Implemented |
 | Display / Page markers | `toggle-page-markers` | Window, command-specific source or panel | `StudioWindow.RibbonCommands` | Implemented |
-| Display / Block boundaries | `show-blocks` | Book | `StudioWindow.ViewPreferences` | Missing [#326](https://github.com/VasoliChatGPTOrg/BookProof/issues/326) |
+| Display / Block boundaries | `show-blocks` | Active Design or Split book pane | `StudioWindow.EditingGuides / DocumentFlowPanel` | Implemented [#326](https://github.com/VasoliChatGPTOrg/BookProof/issues/326) |
 | Display / Formatting marks | `formatting-marks` | Window, command-specific source or panel | `StudioWindow.EditingGuides` | Implemented |
 | Display / Whitespace | `whitespace` | Window, command-specific source or panel | `StudioWindow.Review` | Implemented |
 | Display / Direct formatting | `show-formatting` | Book | `StudioWindow.ViewPreferences` | Missing [#327](https://github.com/VasoliChatGPTOrg/BookProof/issues/327) |
