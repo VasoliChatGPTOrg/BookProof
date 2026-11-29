@@ -220,12 +220,8 @@ public static class TableOfContents
     /// <summary>The toc nav's top-level list and its entries in document order.</summary>
     private static ( SourceElement List, ImmutableArray<SourceEntry> Entries ) Parse( string source )
     {
-        // The reader yields an element when it closes; entries are listed in document order.
-        var elements = SourceXml.Read( source ).Where( element => element.Namespace == XmlNamespaces.Xhtml ).OrderBy( element => element.Start ).ToArray();
-        var nav = elements.FirstOrDefault( element => element.Local == HtmlTags.Nav && NoteSemantics.HasType( element.Types, TocType ) )
-            ?? throw new InvalidDataException( ErrorText.TheNavigationDocumentHasNoTableOfContents );
-        var list = elements.FirstOrDefault( element => element.Local == HtmlTags.OrderedList && element.Depth == nav.Depth + 1 && Inside( element, nav ) && !element.Empty )
-            ?? throw new InvalidDataException( ErrorText.TheNavigationDocumentHasNoTableOfContents );
+        var ( elements, _, found ) = NavigationLists.Find( source, TocType );
+        var list = found ?? throw new InvalidDataException( ErrorText.TheNavigationDocumentHasNoTableOfContents );
         return ( list, [ .. elements
             .Where( element => element.Local == HtmlTags.ListItem && Inside( element, list ) && ( element.Depth - list.Depth - 1 ) % 2 == 0 )
             .Select( item => Entry( source, elements, list, item ) ) ] );
@@ -239,7 +235,7 @@ public static class TableOfContents
         return new( item, link, ( item.Depth - list.Depth - 1 ) / 2, label, href );
     }
 
-    private static bool Inside( SourceElement element, SourceElement container ) => element.Start > container.Start && element.End <= container.End;
+    private static bool Inside( SourceElement element, SourceElement container ) => NavigationLists.Inside( element, container );
 
     /// <summary>Nested list items for <paramref name="entries"/>, keeping each original item's attributes and unchanged label markup.</summary>
     private static string Markup( string source, SourceElement list, ImmutableArray<SourceEntry> original, IReadOnlyList<TocEntry> entries )

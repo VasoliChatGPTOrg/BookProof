@@ -1373,4 +1373,25 @@ POSLE
   <data name="SelectSpanningTableCell" xml:space="preserve">
     <value>Postavite kursor u ćeliju koja zauzima više redova ili kolona da biste je podelili.</value>
   </data>
+  <data name="EnterAPageListLabel" xml:space="preserve">
+    <value>Unesite oznaku štampane strane.</value>
+  </data>
+  <data name="PageListLabelRepeated" xml:space="preserve">
+    <value>Strana {0} je navedena više puta.</value>
+  </data>
+  <data name="PageListTargetRepeated" xml:space="preserve">
+    <value>{0} je odredište više strana.</value>
+  </data>
+  <data name="PageListTargetIsNotAPageMarker" xml:space="preserve">
+    <value>#{0} u {1} nije oznaka strane.</value>
+  </data>
+  <data name="ThePageListChangedBeforeItWasApplied" xml:space="preserve">
+    <value>Navigacioni dokument se promenio pre primene liste strana; ponovo otvorite listu strana.</value>
+  </data>
+  <data name="PageListEntryCannotBeApplied" xml:space="preserve">
+    <value>Strana {0} ne može da se primeni: {1}</value>
+  </data>
+  <data name="ThePageListHasNoList" xml:space="preserve">
+    <value>Navigacija liste strana nema uređenu listu za uređivanje.</value>
+  </data>
 </root>

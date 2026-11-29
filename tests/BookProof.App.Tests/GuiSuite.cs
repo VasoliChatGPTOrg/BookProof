@@ -137,6 +137,7 @@ internal sealed partial class GuiSuite : IDisposable
         ReviewReportChecks();
         FootnoteRemovalChecks();
         TableSpanChecks();
+        PageListChecks();
         KantCorpusChecks();
         Console.WriteLine( $"\n{passed} GUI checks passed; {failed} failed." );
         return failed == 0 ? 0 : 1;

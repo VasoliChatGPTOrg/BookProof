@@ -27,6 +27,9 @@ internal interface IStudioDialogs
 
     Task<UnusedStyleRemoval?> UnusedStylesAsync( Window owner, UnusedStyles unused );
 
+    /// <summary>The edited page list, or null when cancelled.</summary>
+    Task<ImmutableArray<PageListEntry>?> PageListAsync( Window owner, PageListDialogRequest request );
+
     /// <summary>The reference keys excluded from renumbering, or null when cancelled.</summary>
     Task<ImmutableHashSet<string>?> FootnoteNumberingAsync( Window owner, Func<IReadOnlySet<string>, FootnoteNumberingPreview> preview );
 

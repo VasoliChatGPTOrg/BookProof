@@ -1373,4 +1373,25 @@ AFTER
   <data name="SelectSpanningTableCell" xml:space="preserve">
     <value>Place the caret in a cell that spans several rows or columns to split it.</value>
   </data>
+  <data name="EnterAPageListLabel" xml:space="preserve">
+    <value>Enter the printed page label.</value>
+  </data>
+  <data name="PageListLabelRepeated" xml:space="preserve">
+    <value>Page {0} is listed more than once.</value>
+  </data>
+  <data name="PageListTargetRepeated" xml:space="preserve">
+    <value>{0} is the target of more than one page.</value>
+  </data>
+  <data name="PageListTargetIsNotAPageMarker" xml:space="preserve">
+    <value>#{0} in {1} is not a page marker.</value>
+  </data>
+  <data name="ThePageListChangedBeforeItWasApplied" xml:space="preserve">
+    <value>The navigation document changed before the page list was applied; open the page list again.</value>
+  </data>
+  <data name="PageListEntryCannotBeApplied" xml:space="preserve">
+    <value>Page {0} cannot be applied: {1}</value>
+  </data>
+  <data name="ThePageListHasNoList" xml:space="preserve">
+    <value>The page-list navigation has no ordered list to edit.</value>
+  </data>
 </root>

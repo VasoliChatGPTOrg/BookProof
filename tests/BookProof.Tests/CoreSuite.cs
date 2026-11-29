@@ -60,6 +60,7 @@ internal sealed partial class CoreSuite
         await FootnoteRemovalChecks();
         await FootnoteNumberingChecks();
         await TableSpanChecks();
+        await PageListChecks();
         await FootnoteComparison();
         await StyleUsageChecks();
         await ReviewActions();

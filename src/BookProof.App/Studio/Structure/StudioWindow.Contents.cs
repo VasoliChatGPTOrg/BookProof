@@ -8,6 +8,7 @@ public sealed partial class StudioWindow
     {
         _commandRouter.Register( "toc", () => EditTableOfContentsAsync( null ), ContentsUnavailable );
         _commandRouter.Register( "generate-toc", GenerateTableOfContentsAsync, ContentsUnavailable );
+        _commandRouter.Register( "page-list", EditPageListAsync, ContentsUnavailable );
     }
 
     /// <summary>
@@ -38,6 +39,55 @@ public sealed partial class StudioWindow
         {
             GlobalStatus.Text = UiText.Format( UiText.TocHeadingsSkipped, GlobalStatus.Text, string.Join( "; ", skipped ) );
         }
+    }
+
+    /// <summary>
+    /// Edits the page list of the revision's navigation document against the book's page markers; the applied list is one undoable
+    /// transaction and the table of contents and spine stay as they are.
+    /// </summary>
+    private async Task EditPageListAsync()
+    {
+        if ( ContentsUnavailable() is { } reason )
+        {
+            GlobalStatus.Text = reason;
+            return;
+        }
+
+        var session = Session;
+        var revision = session.Project.After!;
+        PageListForm current;
+        try
+        {
+            current = PageList.Read( revision );
+        }
+        catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
+        {
+            ShowOperationFailure( error, UiText.RibbonPageList, UiText.PageListCouldNotBeChanged );
+            return;
+        }
+
+        var request = new PageListDialogRequest( current.Entries, PageList.Markers( revision, current.NavigationPath ),
+            entries => PageList.Rows( revision, current.NavigationPath, entries ) );
+        if ( await Dialogs.PageListAsync( this, request ) is not { } changed || !ReferenceEquals( session, Session ) )
+            return;
+        if ( changed.SequenceEqual( current.Entries ) )
+        {
+            GlobalStatus.Text = UiText.PageListUnchanged;
+            return;
+        }
+
+        try
+        {
+            await session.EditPageListAsync( current, changed );
+        }
+        catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
+        {
+            ShowOperationFailure( error, UiText.RibbonPageList, UiText.PageListCouldNotBeChanged );
+            return;
+        }
+
+        await RefreshLiveAsync();
+        GlobalStatus.Text = UiText.Format( UiText.PageListChanged, changed.Length );
     }
 
     private string? ContentsUnavailable()

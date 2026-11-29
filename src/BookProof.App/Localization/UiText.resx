@@ -6678,4 +6678,37 @@ Revision: {1}</value>
   <data name="FootnotesRenumbered" xml:space="preserve">
     <value>Footnotes renumbered in {0} documents.</value>
   </data>
+  <data name="ApplyPageList" xml:space="preserve">
+    <value>Apply page list</value>
+  </data>
+  <data name="BuildPageListFromMarkers" xml:space="preserve">
+    <value>Build from page markers</value>
+  </data>
+  <data name="AddPageListEntry" xml:space="preserve">
+    <value>Add page</value>
+  </data>
+  <data name="RemovePageListEntry" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="PageListLabel" xml:space="preserve">
+    <value>Page label</value>
+  </data>
+  <data name="PageListTarget" xml:space="preserve">
+    <value>Page marker link</value>
+  </data>
+  <data name="PageListHelp" xml:space="preserve">
+    <value>Each row names a printed page once and links to its page marker in reading order. The table of contents and spine order are not changed.</value>
+  </data>
+  <data name="PageListSummary" xml:space="preserve">
+    <value>{0} pages; {1} with problems.</value>
+  </data>
+  <data name="PageListCouldNotBeChanged" xml:space="preserve">
+    <value>The page list could not be changed.</value>
+  </data>
+  <data name="PageListUnchanged" xml:space="preserve">
+    <value>The page list is unchanged.</value>
+  </data>
+  <data name="PageListChanged" xml:space="preserve">
+    <value>Page list applied with {0} pages.</value>
+  </data>
 </root>

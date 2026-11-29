@@ -6678,4 +6678,37 @@ Revizija: {1}</value>
   <data name="FootnotesRenumbered" xml:space="preserve">
     <value>Fusnote su prenumerisane u dokumentima: {0}.</value>
   </data>
+  <data name="ApplyPageList" xml:space="preserve">
+    <value>Primeni listu strana</value>
+  </data>
+  <data name="BuildPageListFromMarkers" xml:space="preserve">
+    <value>Napravi iz oznaka strana</value>
+  </data>
+  <data name="AddPageListEntry" xml:space="preserve">
+    <value>Dodaj stranu</value>
+  </data>
+  <data name="RemovePageListEntry" xml:space="preserve">
+    <value>Ukloni</value>
+  </data>
+  <data name="PageListLabel" xml:space="preserve">
+    <value>Oznaka strane</value>
+  </data>
+  <data name="PageListTarget" xml:space="preserve">
+    <value>Veza ka oznaci strane</value>
+  </data>
+  <data name="PageListHelp" xml:space="preserve">
+    <value>Svaki red jednom imenuje štampanu stranu i povezuje je sa njenom oznakom po redosledu čitanja. Sadržaj i redosled spine-a se ne menjaju.</value>
+  </data>
+  <data name="PageListSummary" xml:space="preserve">
+    <value>Strana: {0}; sa problemima: {1}.</value>
+  </data>
+  <data name="PageListCouldNotBeChanged" xml:space="preserve">
+    <value>Lista strana nije mogla da se promeni.</value>
+  </data>
+  <data name="PageListUnchanged" xml:space="preserve">
+    <value>Lista strana je nepromenjena.</value>
+  </data>
+  <data name="PageListChanged" xml:space="preserve">
+    <value>Lista strana je primenjena, strana: {0}.</value>
+  </data>
 </root>
