@@ -2,7 +2,7 @@ internal sealed partial class GuiSuite
 {
     private void ValidationStatePresentation()
     {
-        Test( "The EPUB 3 ruleset preserves custom restrictions and persists in the saved project",
+        Test( "EPUB rulesets preserve custom restrictions and persists in the saved project",
             () =>
         {
             var studio = OpenRevision( Sample( "revision.epub" ) );
@@ -10,13 +10,19 @@ internal sealed partial class GuiSuite
             {
                 AllowedClasses = ValidationProfile.Set( [ "custom-class" ] )
             } );
-            Execute( studio, "validation-epub3" );
-            var profile = studio.Session.Project.Profile;
-            Check( profile.Ruleset == EpubRuleset.Epub3 && profile.AllowedClasses.SetEquals( [ "custom-class" ] ) );
-            var path = Path.Combine( temp, "ruleset-epub3.bookproof" );
-            Pump( studio.SaveProjectToAsync( path ) );
-            var saved = Completed( ReviewProject.LoadAsync( path ) );
-            Check( saved.Profile.Ruleset == EpubRuleset.Epub3 && saved.Profile.AllowedClasses.SetEquals( [ "custom-class" ] ) );
+            foreach ( var ( command, ruleset ) in new[]
+            {
+                ( "validation-epub3", EpubRuleset.Epub3 ), ( "validation-epub2", EpubRuleset.Epub2 )
+            } )
+            {
+                Execute( studio, command );
+                var profile = studio.Session.Project.Profile;
+                Check( profile.Ruleset == ruleset && profile.AllowedClasses.SetEquals( [ "custom-class" ] ) );
+                var path = Path.Combine( temp, $"{command}.bookproof" );
+                Pump( studio.SaveProjectToAsync( path ) );
+                var saved = Completed( ReviewProject.LoadAsync( path ) );
+                Check( saved.Profile.Ruleset == ruleset && saved.Profile.AllowedClasses.SetEquals( [ "custom-class" ] ) );
+            }
             studio.CloseTestSession();
         } );
 

@@ -1328,4 +1328,16 @@ AFTER
   <data name="Epub3RequiresNavigationToc" xml:space="preserve">
     <value>The EPUB 3 navigation document must contain a toc navigation element.</value>
   </data>
+  <data name="Epub2RequiresNcxManifestItem" xml:space="preserve">
+    <value>EPUB 2 requires the spine to point to a manifest NCX item.</value>
+  </data>
+  <data name="Epub2RequiresNcxNavigationMap" xml:space="preserve">
+    <value>The EPUB 2 NCX must contain a navigation map with at least one entry.</value>
+  </data>
+  <data name="Epub2UnsupportedContent" xml:space="preserve">
+    <value>EPUB 2 does not support these XHTML elements: {0}.</value>
+  </data>
+  <data name="InspectionRuleEpubContentCompatibility" xml:space="preserve">
+    <value>EPUB content compatibility</value>
+  </data>
 </root>

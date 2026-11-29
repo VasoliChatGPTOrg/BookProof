@@ -316,10 +316,12 @@ public sealed partial class StudioWindow
                 await FocusToolAsync( WorkspaceDockingState.ValidationPane );
             } );
         } );
-        _commandRouter.Register( "validation-epub3", () => ChangeValidationProfileAsync( Session.Project.Profile with
-        {
-            Ruleset = EpubRuleset.Epub3
-        } ), RevisionUnavailable );
+        _commandRouter.Register( [ "validation-epub2", "validation-epub3" ],
+            id => ChangeValidationProfileAsync( Session.Project.Profile with
+            {
+                Ruleset = id == "validation-epub2" ? EpubRuleset.Epub2 : EpubRuleset.Epub3
+            } ),
+            _ => RevisionUnavailable() );
         _commandRouter.Register( "validation-profile", EditValidationProfileAsync, () => Session.Project.After is null ? UiText.OpenARevisionToValidateIt : null );
     }
 

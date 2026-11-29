@@ -99,7 +99,8 @@ internal enum InspectionRule
     UnapprovedMetadata,
     UnreferencedFootnote,
     EpubPackageVersion,
-    EpubNavigationDocument
+    EpubNavigationDocument,
+    EpubContentCompatibility
 }
 
 internal readonly record struct InspectionMessage( string Key, params object?[] Values )

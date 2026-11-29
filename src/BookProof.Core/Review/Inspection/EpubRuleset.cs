@@ -5,7 +5,7 @@ namespace BookProof.Core;
 
 public enum EpubRuleset
 {
-    Custom, Epub3
+    Custom, Epub3, Epub2
 }
 
 internal sealed record EpubRulesetFinding( InspectionRule Rule, string Path, InspectionMessage Message );
@@ -28,13 +28,56 @@ internal static class EpubRulesetInspection
             yield return new( InspectionRule.EpubPackageVersion, path, new( nameof( ErrorText.EpubRulesetPackageMissing ) ) );
             yield break;
         }
-        if ( ( string? ) package.Root?.Attribute( "version" ) != "3.0" )
+        var expected = ruleset == EpubRuleset.Epub2 ? "2.0" : "3.0";
+        if ( ( string? ) package.Root?.Attribute( "version" ) != expected )
         {
             yield return new( InspectionRule.EpubPackageVersion, path,
-                new( nameof( ErrorText.EpubRulesetVersionMismatch ), "3.0", ( string? ) package.Root?.Attribute( "version" ) ?? "—" ) );
+                new( nameof( ErrorText.EpubRulesetVersionMismatch ), expected, ( string? ) package.Root?.Attribute( "version" ) ?? "—" ) );
         }
 
-        var marked = EpubFormat.PackageChildren( package, EpubElements.Manifest )
+        var manifest = EpubFormat.PackageChildren( package, EpubElements.Manifest ).ToArray();
+        foreach ( var finding in ruleset == EpubRuleset.Epub2 ? CheckEpub2( book, path, package, manifest ) : CheckEpub3( book, path, manifest ) )
+        {
+            yield return finding;
+        }
+    }
+
+    private static IEnumerable<EpubRulesetFinding> CheckEpub2( Book book, string path, XDocument package, XElement[] manifest )
+    {
+        var spine = package.Root?.Elements().FirstOrDefault( element => element.Name.LocalName == EpubElements.Spine );
+        var toc = ( string? ) spine?.Attribute( "toc" );
+        var item = toc is null ? null : manifest.FirstOrDefault( candidate => ( string? ) candidate.Attribute( MarkupAttributes.Id ) == toc );
+        if ( item is null || ( string? ) item.Attribute( "media-type" ) != EpubFormat.MediaTypeFor( EpubFormat.NcxExtension ) ||
+            Resolve( path, ( string? ) item.Attribute( MarkupAttributes.Href ) ) is not { } ncx )
+        {
+            yield return new( InspectionRule.EpubNavigationDocument, path, new( nameof( ErrorText.Epub2RequiresNcxManifestItem ) ) );
+        }
+        else if ( !book.Resources.TryGetValue( ncx, out var bytes ) || Parse( Book.Decode( bytes ) )?.Root is not { } navigation ||
+            navigation.Name != NcxNamespace + "ncx" ||
+            !navigation.Elements( NcxNamespace + "navMap" ).Elements( NcxNamespace + "navPoint" ).Any() )
+        {
+            yield return new( InspectionRule.EpubNavigationDocument, ncx, new( nameof( ErrorText.Epub2RequiresNcxNavigationMap ) ) );
+        }
+
+        foreach ( var document in book.AllDocuments )
+        {
+            var incompatible = document.Dom.All
+                .Select( element => element.LocalName )
+                .Where( tag => tag is HtmlTags.Nav or HtmlTags.Section or HtmlTags.Article or HtmlTags.Aside or HtmlTags.Figure or HtmlTags.FigureCaption )
+                .Distinct( StringComparer.Ordinal ).Order( StringComparer.Ordinal ).ToArray();
+            if ( incompatible.Length > 0 )
+            {
+                yield return new( InspectionRule.EpubContentCompatibility, document.Path,
+                    new( nameof( ErrorText.Epub2UnsupportedContent ), string.Join( ", ", incompatible ) ) );
+            }
+        }
+    }
+
+    private static readonly XNamespace NcxNamespace = "http://www.daisy.org/z3986/2005/ncx/";
+
+    private static IEnumerable<EpubRulesetFinding> CheckEpub3( Book book, string path, XElement[] manifest )
+    {
+        var marked = manifest
             .Where( item => Tokens( ( string? ) item.Attribute( "properties" ) ).Contains( "nav", StringComparer.Ordinal ) ).ToArray();
         if ( marked.Length != 1 || ( string? ) marked[ 0 ].Attribute( "media-type" ) != EpubFormat.Xhtml || Resolve( path, ( string? ) marked[ 0 ].Attribute( MarkupAttributes.Href ) ) is not { } navPath )
         {

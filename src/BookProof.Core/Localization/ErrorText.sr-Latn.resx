@@ -1328,4 +1328,16 @@ POSLE
   <data name="Epub3RequiresNavigationToc" xml:space="preserve">
     <value>EPUB 3 navigacioni dokument mora da sadrži element navigacije toc.</value>
   </data>
+  <data name="Epub2RequiresNcxManifestItem" xml:space="preserve">
+    <value>EPUB 2 zahteva da redosled čitanja pokazuje na NCX stavku u manifestu.</value>
+  </data>
+  <data name="Epub2RequiresNcxNavigationMap" xml:space="preserve">
+    <value>EPUB 2 NCX mora da sadrži navigacionu mapu sa najmanje jednom stavkom.</value>
+  </data>
+  <data name="Epub2UnsupportedContent" xml:space="preserve">
+    <value>EPUB 2 ne podržava sledeće XHTML elemente: {0}.</value>
+  </data>
+  <data name="InspectionRuleEpubContentCompatibility" xml:space="preserve">
+    <value>Kompatibilnost EPUB sadržaja</value>
+  </data>
 </root>
