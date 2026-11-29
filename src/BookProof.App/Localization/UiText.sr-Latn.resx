@@ -6294,4 +6294,13 @@ Revizija: {1}</value>
   <data name="ValidationTextReportExported" xml:space="preserve">
     <value>Izveštaj o validaciji je izvezen kao tekst</value>
   </data>
+  <data name="EnDashChoice" xml:space="preserve">
+    <value>Kratka crta (–)</value>
+  </data>
+  <data name="EmDashChoice" xml:space="preserve">
+    <value>Duga crta (—)</value>
+  </data>
+  <data name="CharacterInserted" xml:space="preserve">
+    <value>Znak je umetnut</value>
+  </data>
 </root>

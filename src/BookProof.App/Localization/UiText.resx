@@ -6294,4 +6294,13 @@ Revision: {1}</value>
   <data name="ValidationTextReportExported" xml:space="preserve">
     <value>Validation report exported as text</value>
   </data>
+  <data name="EnDashChoice" xml:space="preserve">
+    <value>En dash (–)</value>
+  </data>
+  <data name="EmDashChoice" xml:space="preserve">
+    <value>Em dash (—)</value>
+  </data>
+  <data name="CharacterInserted" xml:space="preserve">
+    <value>Character inserted</value>
+  </data>
 </root>

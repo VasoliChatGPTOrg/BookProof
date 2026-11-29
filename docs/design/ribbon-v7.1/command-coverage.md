@@ -4,7 +4,7 @@ The native shell exposes 448 recorded placements and aliases across 339 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 250 | 6 | 83 | 89 |
+| 251 | 6 | 82 | 88 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -114,7 +114,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Typography / Change case / lowercase | `change-case` | Selection | `StudioWindow.CharacterFormatting` | Missing [#242](https://github.com/VasoliChatGPTOrg/BookProof/issues/242) |
 | Typography / Change case / UPPERCASE | `change-case` | Selection | `StudioWindow.CharacterFormatting` | Missing [#242](https://github.com/VasoliChatGPTOrg/BookProof/issues/242) |
 | Typography / Quotes | `typography` | Editable revision selection or block, as required by the command | `StudioWindow.Typography` | Implemented |
-| Typography / Dash | `insert-dash` | Selection | `StudioWindow.CharacterFormatting` | Missing [#243](https://github.com/VasoliChatGPTOrg/BookProof/issues/243) |
+| Typography / Dash | `insert-dash` | Selection | `StudioWindow.CharacterFormatting` | Implemented [#243](https://github.com/VasoliChatGPTOrg/BookProof/issues/243) |
 | Typography / Ligatures | `expand-ligatures` | Selection | `StudioWindow.CharacterFormatting` | Missing [#244](https://github.com/VasoliChatGPTOrg/BookProof/issues/244) |
 | Typography / Special character | `insert-symbol` | Selection | `StudioWindow.CharacterFormatting` | Missing [#245](https://github.com/VasoliChatGPTOrg/BookProof/issues/245) |
 

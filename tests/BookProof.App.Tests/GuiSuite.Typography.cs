@@ -5,6 +5,26 @@ internal sealed partial class GuiSuite
 {
     private void TypographyEditing()
     {
+        Test( "A dash replaces selected text inside its author markup and Undo restores it",
+            () =>
+        {
+            var studio = OpenRevisionSource( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Dash</title></head><body><p>Keep&#160;<em>replace</em> tail</p></body></html>" );
+            var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "replace", 0 );
+            var source = code.Text;
+            new SourceSelection( code.CaretOffset, code.CaretOffset + "replace".Length ).Restore( code, true );
+            var command = studio.ExecuteAsync( "insert-dash" );
+            WaitForUi( () => studio.OwnedWindows.OfType<CharacterInsertionDialog>().Any() || command.IsCompleted );
+            var dialog = studio.OwnedWindows.OfType<CharacterInsertionDialog>().Single();
+            dialog.GetVisualDescendants().OfType<ComboBox>().Single().SelectedIndex = 1;
+            dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, UiText.Insert ) ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            Pump( command );
+            var paragraph = XDocument.Parse( code.Text ).Descendants().Single( element => element.Name.LocalName == "p" );
+            Check( paragraph.Value == "Keep\u00a0— tail" && paragraph.Elements().Single().Value == "—" );
+            Execute( studio, "undo" );
+            Check( code.Text == source );
+            studio.CloseTestSession();
+        } );
+
         foreach ( var view in new[] { "view-code", "view-design" } )
         {
             Test( $"{view} applies a reviewed language-scoped typography preview through shared Undo while preserving Original and other drafts",

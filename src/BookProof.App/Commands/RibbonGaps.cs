@@ -14,7 +14,6 @@ internal static class RibbonGaps
         new( "script-super", UiText.RibbonSuperscript, UiText.Home, RibbonEligibility.Selection, 240 ),
         new( "script-sub", UiText.RibbonSubscript, UiText.Home, RibbonEligibility.Selection, 241 ),
         new( "change-case", UiText.RibbonChangeCase, UiText.Home, RibbonEligibility.Selection, 242 ),
-        new( "insert-dash", UiText.RibbonDash, UiText.Home, RibbonEligibility.Selection, 243 ),
         new( "expand-ligatures", UiText.RibbonLigatures, UiText.Home, RibbonEligibility.Selection, 244 ),
         new( "insert-symbol", UiText.RibbonSpecialCharacter, UiText.Home, RibbonEligibility.Selection, 245 ),
         new( "style-from-selection", UiText.RibbonCreateStyleFromSelection, UiText.Styles, RibbonEligibility.Revision, 247 ),

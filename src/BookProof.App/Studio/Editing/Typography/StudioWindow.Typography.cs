@@ -2,7 +2,7 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private static readonly ImmutableArray<string> TypographyCommandIds = [ "typography", "insert-nbsp", "insert-soft-hyphen" ];
+    private static readonly ImmutableArray<string> TypographyCommandIds = [ "typography", "insert-nbsp", "insert-soft-hyphen", "insert-dash" ];
 
     private Task EditTypographyAsync() => RunContentDialogAsync( "typography",
         async ( context, work ) =>
@@ -58,10 +58,33 @@ public sealed partial class StudioWindow
         }
     }
 
+    private Task InsertDashAsync() => InsertCharacterAsync( "insert-dash", () => new CharacterInsertionDialog( UiText.RibbonDash,
+        [ new( "–", UiText.EnDashChoice ), new( "—", UiText.EmDashChoice ) ] ) );
+
+    private Task InsertCharacterAsync( string command, Func<CharacterInsertionDialog> createDialog ) => RunContentDialogAsync( command,
+        async ( context, work ) =>
+    {
+        if ( await createDialog().ShowDialog<string?>( this ) is not { } character )
+            return;
+        bool Current() => work.IsCurrent && CurrentContentDialog( context );
+        if ( !Current() )
+        {
+            GlobalStatus.Text = UiText.TypographyContextChanged;
+            return;
+        }
+        var input = context.Selection;
+        var range = ContentTextRange( input );
+        await TransformContentAsync( input,
+            ( source, _, _, ct ) => SourcePaste.Apply( source, range.Anchor, range.Active, new( character, null ), PasteMode.MatchTargetStyle, context.Profile, ct ),
+            UiText.CharacterInserted,
+            Current );
+    } );
+
     private Control TypographyControls() => ContentCommandControls( TypographyCommandIds );
 
     private void RegisterTypographyCommands()
     {
+        _commandRouter.Register( "insert-dash", InsertDashAsync, ContentEditingUnavailable );
         _commandRouter.Register( "typography", EditTypographyAsync, ContentEditingUnavailable );
         _commandRouter.Register( [ "insert-nbsp", "insert-soft-hyphen" ], InsertAuthorCharacterAsync, _ => ContentEditingUnavailable() );
     }
