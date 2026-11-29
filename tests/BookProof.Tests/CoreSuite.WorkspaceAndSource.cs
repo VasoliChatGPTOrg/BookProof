@@ -11,7 +11,8 @@ internal sealed partial class CoreSuite
                 ( ToolDockRegion.Bottom, Enum.GetValues<BottomTool>().Select( WorkspaceTabs.PaneId ).ToArray() )
             } )
             {
-                Check( WorkspaceDockingState.Defaults.Where( pane => pane.Region == region && !WorkspaceDockingState.StartsHidden( pane.Id ) ).Select( pane => pane.Id ).SequenceEqual( panes ), region + " tool order diverged from the dock defaults" );
+                Check( WorkspaceDockingState.Defaults.Where( pane => pane.Region == region && !WorkspaceDockingState.StartsHidden( pane.Id ) ).Select( pane => pane.Id ).SequenceEqual( panes ),
+                    region + " tool order diverged from the dock defaults" );
             }
 
             Check( Enum.GetValues<NavigatorTool>().All( tool => WorkspaceTabs.NavigatorFor( WorkspaceTabs.PaneId( tool ) ) == tool ) && WorkspaceTabs.NavigatorFor( WorkspaceDockingState.FindPane ) is null );

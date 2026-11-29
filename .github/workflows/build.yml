@@ -49,6 +49,8 @@ jobs:
 
   test:
     needs: prepare
+    outputs:
+      compiled: ${{ steps.build.outcome }}
     runs-on: ${{ fromJSON(vars.BOOKPROOF_SELF_HOSTED != 'false' && '["self-hosted","Linux","X64","bookproof-linux"]' || '["ubuntu-latest"]') }}
     steps:
       - uses: actions/checkout@v7
@@ -113,14 +115,16 @@ jobs:
 
   desktop:
     needs: [prepare, test, prepare-release]
-    # Runs without a release still package and verify; a failed draft stops packaging.
-    if: ${{ !cancelled() && needs.test.result == 'success' && needs.prepare-release.result != 'failure' }}
+    # A compiled build with failed checks still supplies one Windows executable for manual testing.
+    if: >-
+      ${{ !cancelled() && needs.prepare.result == 'success' && needs.prepare-release.result != 'failure' &&
+          (needs.test.result == 'success' || (needs.test.result == 'failure' && needs.test.outputs.compiled == 'success')) }}
     permissions:
       contents: write
     strategy:
       fail-fast: false
       matrix:
-        rid: ${{ fromJSON(needs.prepare.outputs.runtimes) }}
+        rid: ${{ fromJSON(needs.test.result == 'failure' && '["win-x64"]' || needs.prepare.outputs.runtimes) }}
     runs-on: ${{ fromJSON(vars.BOOKPROOF_SELF_HOSTED != 'false' && (startsWith(matrix.rid, 'win-') && '["self-hosted","Windows","X64"]' || '["self-hosted","Linux","X64","bookproof-linux"]') || (startsWith(matrix.rid, 'win-') && '["windows-latest"]' || '["ubuntu-latest"]')) }}
     steps:
       - uses: actions/checkout@v7
@@ -174,8 +178,15 @@ jobs:
           RELEASE_ID: ${{ needs.prepare-release.outputs.release_id }}
           BUILD_VERSION: ${{ needs.prepare.outputs.version }}
         run: python scripts/publish_release.py upload --runtime ${{ matrix.rid }} --directory artifacts/downloads
+      - name: Publish Windows x64 download for manual testing
+        id: preview
+        if: needs.test.result == 'failure' && github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_VERSION: ${{ needs.prepare.outputs.version }}
+        run: python scripts/publish_release.py preview
       - uses: actions/upload-artifact@v7
-        if: needs.prepare-release.outputs.release_id == '' && github.event_name == 'workflow_dispatch'
+        if: needs.prepare-release.outputs.release_id == '' && steps.preview.outcome == 'skipped' && (needs.test.result == 'failure' || github.event_name == 'workflow_dispatch')
         with:
           name: BookProof-${{ matrix.rid }}
           path: artifacts/downloads/*

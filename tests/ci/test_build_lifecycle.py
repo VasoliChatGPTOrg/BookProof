@@ -10,7 +10,7 @@ from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts'))
 from clean_build_runs import candidates, clean, keep_ids
-from publish_release import asset_names, discard, prepare, publish, release_tag, upload
+from publish_release import asset_names, discard, prepare, publish, publish_preview, release_tag, upload
 from package import RUNTIMES
 from build_github import GitHub
 
@@ -93,6 +93,22 @@ class ReleaseTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 upload(api, release, root, ['file.exe'])
             api.request.assert_not_called()
+
+    def test_manual_preview_publishes_only_the_verified_x64_executable_and_keeps_latest(self):
+        api = Mock()
+        url = 'https://example.test/windows-x64.exe'
+        asset = dict(name='BookProof-1.2.3.4-win-x64.exe', browser_download_url=url)
+        draft = dict(id=42, draft=True, assets=[])
+        with patch('publish_release.prepare', return_value=draft) as prepare_build, patch('publish_release.upload') as upload_build:
+            api.request.return_value = dict(assets=[asset])
+            result = publish_preview(api, '1.2.3.4', 'abc', 'checks', Path('downloads'))
+            prepare_build.assert_called_once_with(api, 'windows-test-1.2.3.4', '1.2.3.4', 'abc', 'checks')
+            upload_build.assert_called_once_with(api, draft, Path('downloads'), [asset['name']])
+            self.assertEqual(url, result)
+            metadata = api.request.call_args.args[2]
+            self.assertTrue(metadata['prerelease'])
+            self.assertEqual('false', metadata['make_latest'])
+            self.assertIn('checks', metadata['body'])
 
     def test_failed_packaging_discards_only_an_unpublished_draft(self):
         api = Mock()

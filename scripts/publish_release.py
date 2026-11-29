@@ -75,9 +75,22 @@ def publish(api, release, version):
     return release['html_url']
 
 
+def publish_preview(api, version, sha, run_url, directory):
+    tag = f'windows-test-{version}'
+    release = prepare(api, tag, version, sha, run_url)
+    upload(api, release, directory, asset_names(version, 'win-x64'))
+    if release['draft']:
+        release = api.request(f"releases/{release['id']}", 'PATCH', {
+            'draft': False, 'prerelease': True, 'make_latest': 'false',
+            'name': f'BookProof {version} Windows x64 manual test',
+            'body': f'Automated checks failed for `{sha}`. [View checks]({run_url}).'
+        })
+    return release['assets'][0]['browser_download_url']
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=('prepare', 'upload', 'publish'))
+    parser.add_argument('action', choices=('prepare', 'upload', 'publish', 'preview'))
     parser.add_argument('--runtime', choices=RUNTIMES)
     parser.add_argument('--directory', type=Path, default=Path('artifacts/downloads'),
                         help='Directory with the verified packages of --runtime')
@@ -85,8 +98,13 @@ def main():
     api = GitHub()
     version = os.environ['BUILD_VERSION']
     tag = release_tag(os.environ['GITHUB_REF'], version)
-    if args.action == 'prepare':
+    if args.action in ('prepare', 'preview'):
         url = f"https://github.com/{api.repository}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
+        if args.action == 'preview':
+            download = publish_preview(api, version, os.environ['GITHUB_SHA'], url, args.directory)
+            with Path(os.environ['GITHUB_STEP_SUMMARY']).open('a', encoding='utf-8') as summary:
+                print(f'[Download Windows x64 for manual testing]({download})', file=summary)
+            return
         release = prepare(api, tag, version, os.environ['GITHUB_SHA'], url)
         with Path(os.environ['GITHUB_OUTPUT']).open('a', encoding='utf-8') as output:
             print(f"release_id={release['id']}", file=output)
