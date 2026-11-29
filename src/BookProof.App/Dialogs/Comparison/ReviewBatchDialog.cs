@@ -28,8 +28,13 @@ internal sealed class ReviewBatchDialog : StudioDialog
         var content = DialogContentGrid( "ReviewBatch.Rows",
             [
                 DialogTitle( UiText.ReviewBatchTitle ),
-                Register( "ReviewBatchScope", WrappedText( preview.Scope == ReviewBatchScope.SelectedFile
-                ? UiText.Format( UiText.ReviewBatchSelectedFile, FileCaption( preview.File ) ) : UiText.ReviewBatchVisibleQueue ) ),
+                Register( "ReviewBatchScope",
+                    WrappedText( preview.Scope switch
+                {
+                    ReviewBatchScope.SelectedFile => UiText.Format( UiText.ReviewBatchSelectedFile, FileCaption( preview.File ) ),
+                    ReviewBatchScope.WholeBook => UiText.ReviewBatchWholeBook,
+                    _ => UiText.ReviewBatchVisibleQueue
+                } ) ),
                 Register( "ReviewBatchCounts",
                     WrappedText( UiText.Format( UiText.ReviewBatchCounts, preview.Targets.Length,
                         preview.NewDecisions, preview.Targets.Length - preview.NewDecisions, preview.Files.Length, preview.ExcludedChanges ) ) ),
