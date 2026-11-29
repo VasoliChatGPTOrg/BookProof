@@ -5,7 +5,7 @@ namespace BookProof.App;
 public sealed partial class StudioWindow
 {
     private Task ManageProofingDictionariesAsync() => RunProofingProjectDialogAsync( "manage-dictionaries",
-        async ( session, _, Current, _ ) =>
+        async ( _, _, Current, _ ) =>
     {
         var project = State.ProjectDictionary.ToArray();
         var personal = _runtime.PersonalDictionary.Refresh();
@@ -18,21 +18,51 @@ public sealed partial class StudioWindow
         }
         if ( !project.SequenceEqual( choice.Project ) )
         {
-            var queue = CurrentProofingQueue;
-            State.ProjectDictionary = [ .. choice.Project ];
-            session.Touch();
-            if ( queue is not null )
-            {
-                _proofingQueue = queue with
-                {
-                    Request = queue.Request with
-                    {
-                        Version = session.ChangeVersion
-                    }
-                };
-            }
+            ReplaceProjectDictionary( choice.Project );
         }
         UpdateContentCommands();
+    } );
+
+    private void ReplaceProjectDictionary( IEnumerable<ProofingTerm> terms )
+    {
+        var queue = CurrentProofingQueue;
+        State.ProjectDictionary = [ .. terms ];
+        Session.Touch();
+        if ( queue is not null )
+        {
+            _proofingQueue = queue with
+            {
+                Request = queue.Request with
+                {
+                    Version = Session.ChangeVersion
+                }
+            };
+        }
+    }
+
+    private string? AddProofingTermUnavailable() => ProofingOptionsUnavailable() ?? InlineFormattingUnavailable();
+
+    private Task AddProjectProofingTermAsync() => RunContentDialogAsync( "add-project-word",
+        async ( context, work ) =>
+    {
+        var input = context.Selection;
+        var fallback = input.Source.Book.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value;
+        var selected = await Task.Run( () => ProofingTerm.CaptureSelection( input.Source.Text, input.Range.Anchor, input.Range.Active, fallback, work.Token ), work.Token );
+        if ( !Current() )
+            return;
+        var dialog = new ProofingTermDialog( UiText.RibbonProjectDictionary, selected.Text, selected.Language );
+        if ( await dialog.ShowDialog<ProofingTerm?>( this ) is not { } term || !Current() )
+            return;
+        if ( State.ProjectDictionary.Any( term.SameAs ) )
+        {
+            GlobalStatus.Text = UiText.ProofingDictionaryDuplicate;
+            return;
+        }
+        ReplaceProjectDictionary( [ .. State.ProjectDictionary, term ] );
+        UpdateContentCommands();
+        GlobalStatus.Text = UiText.ProofingDictionaryTermAdded;
+
+        bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
 
     private bool IsKnownProofingTerm( ProofingDiagnostic finding ) => State.ProjectDictionary.Any( term => term.Accepts( finding ) ) ||

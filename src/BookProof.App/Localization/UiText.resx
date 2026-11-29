@@ -7071,4 +7071,7 @@ Suggestion: {4}</value>
   <data name="ProofingProviderDictionariesReadOnly" xml:space="preserve">
     <value>Provider dictionaries are read-only.</value>
   </data>
+  <data name="ProofingDictionaryTermAdded" xml:space="preserve">
+    <value>Term added to the dictionary.</value>
+  </data>
 </root>

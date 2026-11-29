@@ -1484,4 +1484,7 @@ AFTER
   <data name="InvalidProofingTerm" xml:space="preserve">
     <value>Enter a nonempty term containing letters.</value>
   </data>
+  <data name="SelectOneProofingTerm" xml:space="preserve">
+    <value>Select one term within a single language.</value>
+  </data>
 </root>

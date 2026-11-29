@@ -37,4 +37,35 @@ internal sealed partial class GuiSuite
         InvokeTextDialogButton( unchanged, UiText.Cancel, cancelling );
         second.CloseTestSession();
     }
+
+    private void CheckAddProjectProofingTerm()
+    {
+        const string term = "pаssage";
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Words</title></head><body><p>" + term + "</p></body></html>";
+        var studio = OpenRevisionSource( source );
+        Check( ReadProofingCandidates( studio ).Length == 1 );
+        PickProofingTerm( studio, term );
+        foreach ( var answer in new[] { UiText.Cancel, UiText.Apply } )
+        {
+            var ( dialog, adding ) = OpenTextDialog<ProofingTermDialog>( studio, "add-project-word" );
+            Check( Find<TextBox>( dialog, "ProofingTermLanguage" ).Text == "en" );
+            Check( Find<TextBox>( dialog, "ProofingNewTerm" ).Text == term );
+            InvokeTextDialogButton( dialog, answer, adding );
+            Check( studio.State.ProjectDictionary.Count == ( answer == UiText.Cancel ? 0 : 1 ) );
+        }
+        Check( ReadProofingCandidates( studio, "issue-navigation" ).Length == 0 );
+        Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
+        studio.CloseTestSession();
+
+        var other = OpenRevisionSource( source );
+        Check( other.State.ProjectDictionary.Count == 0 && ReadProofingCandidates( other ).Length == 1 );
+        other.CloseTestSession();
+    }
+
+    private void PickProofingTerm( StudioWindow studio, string term )
+    {
+        var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", term, 0 );
+        var anchor = code.CaretOffset;
+        new SourceSelection( anchor, anchor + term.Length ).Restore( code, true );
+    }
 }

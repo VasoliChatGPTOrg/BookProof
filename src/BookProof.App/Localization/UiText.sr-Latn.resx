@@ -7071,4 +7071,7 @@ Predlog: {4}</value>
   <data name="ProofingProviderDictionariesReadOnly" xml:space="preserve">
     <value>Rečnici mehanizama za proveru dostupni su samo za čitanje.</value>
   </data>
+  <data name="ProofingDictionaryTermAdded" xml:space="preserve">
+    <value>Termin je dodat u rečnik.</value>
+  </data>
 </root>
