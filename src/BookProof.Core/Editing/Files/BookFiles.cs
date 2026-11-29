@@ -44,6 +44,13 @@ public static class BookFiles
         book.Resources.Add( path,
             [ .. Encoding.UTF8.GetBytes( $"<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<html xmlns=\"{XmlNamespaces.Xhtml}\" xmlns:epub=\"{XmlNamespaces.Epub}\"{language}>\n<head>\n<title>{heading}</title>{links}\n</head>\n<body>\n<h1>{heading}</h1>\n</body>\n</html>\n" ) ] );
 
+        AddToSpine( book, package, path, after );
+        return path;
+    }
+
+    /// <summary>Adds a manifest item for a new XHTML document and its spine entry after <paramref name="after"/>, then writes the package.</summary>
+    private static void AddToSpine( Book book, XDocument package, string path, string? after )
+    {
         var root = package.Root!;
         var ns = root.Name.Namespace;
         var ids = package.Descendants().Attributes( MarkupAttributes.Id ).Select( attribute => attribute.Value ).ToHashSet( StringComparer.Ordinal );
@@ -68,8 +75,115 @@ public static class BookFiles
         }
 
         PackageDocument.Write( book, package );
-        return path;
     }
+
+    /// <summary>
+    /// Splits a spine document at a boundary between top-level blocks of its body into a new document named
+    /// <paramref name="name"/> placed after it. The new document keeps the head and body attributes, and every link to an ID
+    /// that moved, including fragment-only links inside either half, is rewritten to the document that now holds it.
+    /// </summary>
+    internal static string Split( Book book, string path, string expectedSource, int offset, string name )
+    {
+        var package = Package( book );
+        RequireChangeable( book, path );
+        _ = SpineEntry( book, package, path ) ?? throw new InvalidDataException( ErrorText.Format( ErrorText.TheDocumentIsNotInTheSpine, path ) );
+        var source = book.GetDocumentSource( path );
+        if ( source != expectedSource )
+        {
+            throw new BookOperationRefusedException( ErrorText.TheFilesChangedBeforeTheOperationWasApplied );
+        }
+
+        if ( !name.EndsWith( DocumentExtension, StringComparison.OrdinalIgnoreCase ) )
+        {
+            throw new InvalidDataException( ErrorText.ANewDocumentMustBeXhtml );
+        }
+
+        var split = SectionBoundary( source, offset );
+        var body = SourceXml.Read( source ).First( element => element.Local == HtmlTags.Body && element.Namespace == XmlNamespaces.Xhtml );
+        var first = source[ .. split ] + source[ body.CloseStart .. ];
+        var second = source[ .. body.OpenEnd ] + source[ split .. ];
+        SourceBuffer.ValidateXhtml( first );
+        SourceBuffer.ValidateXhtml( second );
+        var target = NewPath( book, Folder( path ), name );
+        var moved = BodyIds( second );
+        var kept = BodyIds( first );
+        moved.ExceptWith( kept );
+        var paths = book.Resources.Keys.Append( target ).ToImmutableHashSet( StringComparer.Ordinal );
+        var others = References( book ).Where( reference => !reference.Css && reference.Target == path && reference.From != path && reference.From != book.PackagePath ).ToArray();
+        book.Resources[ path ] = [ .. Encoding.UTF8.GetBytes( RepointHalf( paths, first, path, path, target, moved, kept ) ) ];
+        book.Resources.Add( target, [ .. Encoding.UTF8.GetBytes( RepointHalf( paths, second, target, path, target, moved, kept ) ) ] );
+        foreach ( var group in others.Where( reference => FragmentId( reference.Suffix ) is { } id && moved.Contains( id ) ).GroupBy( reference => reference.From ) )
+        {
+            var text = book.GetResourceSource( group.Key );
+            foreach ( var reference in group.OrderByDescending( reference => reference.Start ) )
+            {
+                text = text[ .. reference.Start ] + SecurityElement.Escape( Link( reference.From, target ) + reference.Suffix ) + text[ ( reference.Start + reference.Length ) .. ];
+            }
+
+            book.Resources[ group.Key ] = [ .. Encoding.UTF8.GetBytes( text ) ];
+        }
+
+        AddToSpine( book, package, target, path );
+        return target;
+    }
+
+    private static string? FragmentId( string suffix ) => suffix.StartsWith( '#' ) ? Uri.UnescapeDataString( suffix[ 1 .. ] ) : null;
+
+    /// <summary>
+    /// Rewrites the links of one half of a split document: a link to an ID of the split document goes to the half that now
+    /// holds the ID, written relative to <paramref name="half"/>.
+    /// </summary>
+    private static string RepointHalf( IReadOnlySet<string> paths, string source, string half, string path, string target, HashSet<string> moved, HashSet<string> kept )
+    {
+        List<( int Start, int Length, string Value )> edits = [];
+        foreach ( var ( start, length, value ) in XmlValues( source ) )
+        {
+            var suffix = value.StartsWith( '#' ) ? value : Resolve( paths, path, value ) is { Target: var resolved, Suffix: var rest } && resolved == path ? rest : null;
+            if ( suffix is null || FragmentId( suffix ) is not { } id )
+                continue;
+            var holder = moved.Contains( id ) ? target : kept.Contains( id ) ? path : null;
+            var current = value.StartsWith( '#' ) ? half : path;
+            if ( holder is not null && holder != current )
+            {
+                edits.Add( ( start, length, Link( half, holder ) + suffix ) );
+            }
+        }
+
+        foreach ( var edit in edits.OrderByDescending( edit => edit.Start ) )
+        {
+            source = source[ .. edit.Start ] + SecurityElement.Escape( edit.Value ) + source[ ( edit.Start + edit.Length ) .. ];
+        }
+
+        return source;
+    }
+
+    /// <summary>The split offset for a caret between top-level body blocks, or at the start or end of one; refuses anything else.</summary>
+    private static int SectionBoundary( string source, int offset )
+    {
+        var elements = SourceXml.Read( source ).ToArray();
+        var body = elements.FirstOrDefault( element => element.Local == HtmlTags.Body && element.Namespace == XmlNamespaces.Xhtml )
+            ?? throw new InvalidDataException( ErrorText.SectionBreaksBelongBetweenTopLevelBlocks );
+        var blocks = elements.Where( element => element.Depth == body.Depth + 1 && element.Start >= body.OpenEnd && element.End <= body.CloseStart ).ToArray();
+        var holder = blocks.FirstOrDefault( block => block.Start < offset && offset < block.End );
+        var split = holder switch
+        {
+            null => offset,
+            { Empty: false } when offset == holder.OpenEnd => holder.Start,
+            { Empty: false } when offset == holder.CloseStart => holder.End,
+            _ => throw new InvalidDataException( ErrorText.SectionBreaksBelongBetweenTopLevelBlocks )
+        };
+        if ( split < body.OpenEnd || split > body.CloseStart || !blocks.Any( block => block.End <= split ) || !blocks.Any( block => block.Start >= split ) )
+        {
+            throw new InvalidDataException( ErrorText.SectionBreaksBelongBetweenTopLevelBlocks );
+        }
+
+        return split;
+    }
+
+    private static HashSet<string> BodyIds( string source ) => SourceXml.Read( source )
+        .Where( element => element.InBody && !string.IsNullOrEmpty( element.Id ) )
+        .Select( element => element.Id! )
+        .ToHashSet( StringComparer.Ordinal );
 
     /// <summary>Renames a file within its folder and rewrites every reference to it; returns the new path.</summary>
     internal static string Rename( Book book, string path, string name )

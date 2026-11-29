@@ -32,6 +32,20 @@ public sealed partial class EditingSession
         return renamed!;
     }
 
+    /// <summary>Splits a spine document at a top-level block boundary into a new document after it, as one undoable transaction.</summary>
+    public async Task<string> SplitDocumentAsync( string path, string expectedSource, int offset, string name, CancellationToken ct = default )
+    {
+        string? created = null;
+        await RevisionTransactionAsync( ( book, _ ) =>
+        {
+            created = BookFiles.Split( book, path, expectedSource, offset, name );
+            return Task.CompletedTask;
+        },
+            ErrorText.TheFilesChangedBeforeTheOperationWasApplied,
+            ct );
+        return created!;
+    }
+
     /// <summary>Removes a file that nothing references as one undoable transaction.</summary>
     public async Task RemoveResourceAsync( string path, CancellationToken ct = default )
     {

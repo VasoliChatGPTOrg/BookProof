@@ -1292,4 +1292,7 @@ POSLE
   <data name="PlaceTheCaretInTextForAnAnchor" xml:space="preserve">
     <value>Postavite kursor u tekst pasusa ili naslova da biste umetnuli sidro.</value>
   </data>
+  <data name="SectionBreaksBelongBetweenTopLevelBlocks" xml:space="preserve">
+    <value>Prelom odeljka ide između blokova najvišeg nivoa u telu, ili na početak ili kraj jednog od njih, sa sadržajem sa obe strane.</value>
+  </data>
 </root>

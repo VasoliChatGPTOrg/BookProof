@@ -1292,4 +1292,7 @@ AFTER
   <data name="PlaceTheCaretInTextForAnAnchor" xml:space="preserve">
     <value>Place the caret in paragraph or heading text to insert an anchor.</value>
   </data>
+  <data name="SectionBreaksBelongBetweenTopLevelBlocks" xml:space="preserve">
+    <value>A section break goes between top-level blocks of the body, or at the start or end of one, with content on both sides.</value>
+  </data>
 </root>

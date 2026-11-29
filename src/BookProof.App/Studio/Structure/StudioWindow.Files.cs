@@ -10,8 +10,45 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "file-rename", RenameSelectedFileAsync, () => FileStructureUnavailable( true ) );
         _commandRouter.Register( "file-remove", () => ChangeSelectedFileAsync( ( session, path ) => session.RemoveResourceAsync( path ), UiText.FileRemoved ), () => FileStructureUnavailable( true ) );
         _commandRouter.Register( "file-move-up", () => ChangeSelectedFileAsync( ( session, path ) => session.MoveInSpineAsync( path, - 1 ), UiText.DocumentMoved ), () => FileStructureUnavailable( true ) );
+        _commandRouter.Register( SectionBreakCommand, InsertSectionBreakAsync, () => ContentEditingUnavailable() ?? FileStructureUnavailable( false ) );
         _commandRouter.Register( "file-move-down", () => ChangeSelectedFileAsync( ( session, path ) => session.MoveInSpineAsync( path, 1 ), UiText.DocumentMoved ), () => FileStructureUnavailable( true ) );
     }
+
+    private const string SectionBreakCommand = "insert-section-break";
+    private const int MaximumSectionNameNumber = 1000;
+
+    /// <summary>
+    /// Splits the active document at the caret into a new spine document after it, named by the user, and opens the new
+    /// document. The caret and source are rechecked after the name is chosen; the split and link updates are one Undo step.
+    /// </summary>
+    private Task InsertSectionBreakAsync() => RunContentDialogAsync( SectionBreakCommand,
+        async ( context, work ) =>
+    {
+        var input = context.Selection;
+        var path = input.Source.Buffer.Path;
+        var book = Session.Project.After!;
+        var extension = Path.GetExtension( path );
+        var stem = Path.GetFileNameWithoutExtension( path );
+        var suggested = Enumerable.Range( 2, MaximumSectionNameNumber )
+            .Select( number => $"{stem}-{number}{extension}" )
+            .First( name => !book.Resources.ContainsKey( BookFiles.Folder( path ) + name ) );
+        var choice = await Dialogs.FileNameAsync( this, new( UiText.Format( UiText.SectionBreakHeading, path ), suggested ) );
+        if ( choice is null )
+            return;
+        if ( !work.IsCurrent || !CurrentContentDialog( context ) )
+        {
+            GlobalStatus.Text = UiText.SectionBreakTargetChanged;
+            return;
+        }
+
+        var caret = Math.Max( input.Range.Anchor, input.Range.Active );
+        if ( await RunFileStructureAsync( session => session.SplitDocumentAsync( path, input.Source.Text, caret, choice.Name, work.Token ) ) is not { } created )
+            return;
+        State.ActiveSide = BookSide.Revision;
+        State.ActivePath = created;
+        await RefreshLiveAsync();
+        GlobalStatus.Text = UiText.Format( UiText.SectionBreakInserted, path, created );
+    } );
 
     /// <summary>The revision file selected in Book, or the document of a selected heading.</summary>
     private string? SelectedRevisionFile() => ( _navigation.Tree.SelectedItem as TreeViewItem )?.Tag switch

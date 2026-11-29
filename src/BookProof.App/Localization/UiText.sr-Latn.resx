@@ -6486,4 +6486,13 @@ Revizija: {1}</value>
   <data name="PdfPageLabelAmbiguous" xml:space="preserve">
     <value>Više štampanih oznaka odgovara PDF strani {0}; izaberite oznaku u uređivaču markera.</value>
   </data>
+  <data name="SectionBreakHeading" xml:space="preserve">
+    <value>Podeli {0} na mestu kursora u novi dokument</value>
+  </data>
+  <data name="SectionBreakTargetChanged" xml:space="preserve">
+    <value>Izvor ili kursor su se promenili dok je novi dokument imenovan; ništa nije podeljeno.</value>
+  </data>
+  <data name="SectionBreakInserted" xml:space="preserve">
+    <value>Dokument {0} je podeljen; ostatak se nastavlja u {1}, odmah posle njega, a veze ka pomerenim ID-ovima ga prate.</value>
+  </data>
 </root>

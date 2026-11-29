@@ -6486,4 +6486,13 @@ Revision: {1}</value>
   <data name="PdfPageLabelAmbiguous" xml:space="preserve">
     <value>Several printed labels map to PDF page {0}; choose the label in the marker editor instead.</value>
   </data>
+  <data name="SectionBreakHeading" xml:space="preserve">
+    <value>Split {0} at the caret into a new document</value>
+  </data>
+  <data name="SectionBreakTargetChanged" xml:space="preserve">
+    <value>The source or caret changed while the new document was being named; nothing was split.</value>
+  </data>
+  <data name="SectionBreakInserted" xml:space="preserve">
+    <value>Split {0}; the rest continues in {1}, after it in reading order, and links to moved IDs follow it.</value>
+  </data>
 </root>

@@ -141,5 +141,41 @@ internal sealed partial class GuiSuite
             Check( draft != inserted, "The approved marker was not kept" );
             studio.CloseTestSession();
         } );
+
+        Test( "Insert section break splits the document into a named spine document after it, keeps note links working and refuses paragraph text",
+            () =>
+        {
+            const string chapter = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Sections</title></head><body>"
+                + "<p id='r'>Text<a id='ref1' href='#n1'>1</a></p><p id='second'>Second part.</p><aside id='n1'><a href='#ref1'>back</a> Note.</aside></body></html>";
+            var studio = OpenRevisionSource( chapter );
+            var documents = studio.Session.Project.After!.Documents.Select( document => document.Path ).ToArray();
+            FileNameRequest? asked = null;
+            studio.DialogAnswers.FileName = request =>
+            {
+                asked = request;
+                return Task.FromResult<FileNameChoice?>( null );
+            };
+            PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "<p id='second'>", 0 );
+            Execute( studio, "insert-section-break" );
+            Check( asked?.Name == "book-2.xhtml" && studio.Session.Project.After!.Documents.Select( document => document.Path ).SequenceEqual( documents ), "Cancelling the section break changed the spine" );
+
+            studio.DialogAnswers.FileName = _ => Task.FromResult<FileNameChoice?>( new( "book-part.xhtml", null ) );
+            PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Second", 3 );
+            Execute( studio, "insert-section-break" );
+            Check( studio.GlobalStatus.Text!.Contains( BookProof.Core.Localization.ErrorText.SectionBreaksBelongBetweenTopLevelBlocks ) && !studio.Session.Project.After!.Resources.ContainsKey( "book-part.xhtml" ),
+                "A section break inside paragraph text was not refused: " + studio.GlobalStatus.Text );
+
+            PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "<p id='second'>", 0 );
+            Execute( studio, "insert-section-break" );
+            var book = studio.Session.Project.After!;
+            var paths = book.Documents.Select( document => document.Path ).ToList();
+            Check( paths.IndexOf( "book-part.xhtml" ) == paths.IndexOf( "book.xhtml" ) + 1 && studio.State.ActivePath == "book-part.xhtml"
+                && book.GetDocumentSource( "book.xhtml" ).Contains( "href='book-part.xhtml#n1'", StringComparison.Ordinal )
+                && book.GetDocumentSource( "book-part.xhtml" ).Contains( "href='book.xhtml#ref1'", StringComparison.Ordinal ),
+                "The split did not place the new document or repoint the note links: " + string.Join( ", ", paths ) );
+            Execute( studio, "undo" );
+            Check( !studio.Session.Project.After!.Resources.ContainsKey( "book-part.xhtml" ) && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == chapter, "Undo did not restore the single document" );
+            studio.CloseTestSession();
+        } );
     }
 }

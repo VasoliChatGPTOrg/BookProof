@@ -23,7 +23,6 @@ internal static class RibbonGaps
         new( "insert-endnote", UiText.RibbonEndnote, UiText.Insert, RibbonEligibility.Editable, 264 ),
         new( "insert-cross-reference", UiText.RibbonCrossReference, UiText.Insert, RibbonEligibility.Editable, 265 ),
         new( "insert-index-entry", UiText.RibbonIndexEntry, UiText.Insert, RibbonEligibility.Editable, 266 ),
-        new( "insert-section-break", UiText.RibbonSectionBreak, UiText.Insert, RibbonEligibility.Editable, 267 ),
         new( "generate-toc", UiText.RibbonGenerateToc, UiText.EPUB, RibbonEligibility.Revision, 273 ),
         new( "page-list", UiText.RibbonPageList, UiText.EPUB, RibbonEligibility.Revision, 274 ),
         new( "book-cover", UiText.RibbonBookCover, UiText.EPUB, RibbonEligibility.Revision, 275 ),
