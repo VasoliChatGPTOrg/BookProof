@@ -11,6 +11,15 @@ internal sealed record SourceTextRun( int Start, int End, SourceElement[] Ancest
 /// <summary>Exact lexical text spans and legal character boundaries shared by formatting and paste.</summary>
 internal static class SourceTextRuns
 {
+    internal static ( int Start, int End ) Bounds( string source, int anchor, int active )
+    {
+        var start = Math.Min( anchor, active );
+        var end = Math.Max( anchor, active );
+        CheckBoundary( source, start );
+        CheckBoundary( source, end );
+        return ( start, end );
+    }
+
     internal static List<SourceTextRun> Read( string source, int start, int end, CancellationToken ct )
         => Read( source, new SourceSpan( start, end - start ), ct );
 

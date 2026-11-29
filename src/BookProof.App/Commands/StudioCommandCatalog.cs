@@ -30,6 +30,7 @@ internal static class StudioCommandCatalog
         new( "typography", UiText.TypographyCorrections, UiText.Edit, Icon: "quote" ),
         new( "script-sub", UiText.RibbonSubscript, UiText.Font, Icon: "subscript" ),
         new( "script-super", UiText.RibbonSuperscript, UiText.Font, Icon: "superscript" ),
+        new( "change-case", UiText.RibbonChangeCase, UiText.TypographyGroup, Icon: "change-case" ),
         new( "insert-symbol", UiText.RibbonSpecialCharacter, UiText.TypographyGroup, Icon: "symbol" ),
         new( "insert-dash", UiText.RibbonDash, UiText.TypographyGroup, Icon: "dash" ),
         new( "insert-nbsp", UiText.InsertNonbreakingSpace, UiText.Edit, Icon: "typography" ),

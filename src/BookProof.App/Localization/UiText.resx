@@ -6336,4 +6336,7 @@ Revision: {1}</value>
   <data name="UnicodeBullet" xml:space="preserve">
     <value>Bullet</value>
   </data>
+  <data name="TypographyProposedCount" xml:space="preserve">
+    <value>{0} proposed changes</value>
+  </data>
 </root>
