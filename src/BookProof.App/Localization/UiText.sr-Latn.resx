@@ -6879,4 +6879,25 @@ Revizija: {1}</value>
   <data name="CaptionApplied" xml:space="preserve">
     <value>Natpis je primenjen.</value>
   </data>
+  <data name="DetectedLanguageStrongEvidence" xml:space="preserve">
+    <value>Visoka pouzdanost</value>
+  </data>
+  <data name="DetectedLanguageModerateEvidence" xml:space="preserve">
+    <value>Umerena pouzdanost</value>
+  </data>
+  <data name="DetectedLanguageMixedScripts" xml:space="preserve">
+    <value>Selekcija sadrži više pisama.</value>
+  </data>
+  <data name="DetectedLanguageInsufficient" xml:space="preserve">
+    <value>Označite duži odlomak da biste prepoznali jezik.</value>
+  </data>
+  <data name="DetectedLanguageAmbiguous" xml:space="preserve">
+    <value>Nema dovoljno jezičkih pokazatelja za predlog.</value>
+  </data>
+  <data name="DetectedLanguageCandidate" xml:space="preserve">
+    <value>{0} ({1}) · {2}</value>
+  </data>
+  <data name="DetectedLanguageApplied" xml:space="preserve">
+    <value>Jezik je upisan za označeni opseg.</value>
+  </data>
 </root>

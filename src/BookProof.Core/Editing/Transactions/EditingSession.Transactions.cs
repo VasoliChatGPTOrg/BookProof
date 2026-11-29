@@ -43,6 +43,20 @@ public sealed partial class EditingSession
         return result ?? throw new InvalidOperationException( staleMessage );
     }
 
+    private Task<SourceStructureResult> EditSelectedXhtmlAsync( SourceBuffer buffer,
+        Func<string, ValidationProfile, CancellationToken, SourceStructureResult> edit, CancellationToken ct )
+        => EditSelectedStructureAsync( buffer,
+            async ( book, source, profile, token ) =>
+        {
+            var result = edit( source, profile, token );
+            var findings = EditConformance.Findings( book, profile, token );
+            await book.ReplaceDocumentSourceAsync( buffer.Path, result.Text, token ).ConfigureAwait( false );
+            EditConformance.ThrowIfIntroduced( findings, book, profile, token );
+            return result;
+        },
+            ErrorText.TheSourceSelectionIsOutOfDate,
+            ct );
+
     private Task RevisionTransactionAsync( Func<Book, CancellationToken, Task<Book>> edit, string staleMessage, CancellationToken ct )
         => RevisionTransactionAsync( async ( book, token ) => new RevisionEdit( await edit( book, token ).ConfigureAwait( false ), [] ), staleMessage, ct );
 

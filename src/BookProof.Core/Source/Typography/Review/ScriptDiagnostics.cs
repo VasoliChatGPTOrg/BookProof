@@ -7,7 +7,7 @@ public sealed record ScriptFinding( string Word, SourceTextRange Range, string S
 /// <summary>Reports mixed-script words and suggests only unambiguous lookalike substitutions.</summary>
 public static partial class ScriptDiagnostics
 {
-    private enum Script
+    internal enum Script
     {
         Other, Latin, Cyrillic, Greek
     }
@@ -105,7 +105,7 @@ public static partial class ScriptDiagnostics
         return new( result );
     }
 
-    private static Script Of( char value ) => value switch
+    internal static Script Of( char value ) => value switch
     {
         >= 'A' and <= 'Z' or >= 'a' and <= 'z' or >= '\u00c0' and <= '\u024f' or >= '\u1e00' and <= '\u1eff' => Script.Latin,
         >= '\u0400' and <= '\u052f' or >= '\ua640' and <= '\ua69f' => Script.Cyrillic,

@@ -56,6 +56,7 @@ internal static class StudioCommandCatalog
         new( "source-find", UiText.FindInCurrentRawSource, UiText.Source, new( Key.F, ShortcutKeys.Command, Scope: ShortcutScope.Source ), Icon: "search" ),
         new( "source-replace", UiText.ReplaceInCurrentRawSource, UiText.Source, new( Key.H, ShortcutKeys.Command, Scope: ShortcutScope.Source ), Icon: "replace" ),
         new( "element-language", UiText.SetSelectedXHTMLElementLanguage, UiText.Language, Icon: "typography" ),
+        new( "detect-language", UiText.RibbonDetectLanguage, UiText.Review, Icon: "globe" ),
         new( "document-language", UiText.SetCurrentHTMLDocumentLanguage, UiText.Language, Icon: "typography" ),
         new( "layout-edit", UiText.LoadSavedEditWorkspaceLayout, UiText.Workspace, Icon: "edit" ),
         new( "layout-compare", UiText.LoadSavedCompareWorkspaceLayout, UiText.Workspace, Icon: "compare" ),

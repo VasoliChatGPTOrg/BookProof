@@ -406,6 +406,7 @@ public sealed partial class StudioWindow
 
     private void RegisterSourceCommands()
     {
+        _commandRouter.Register( "detect-language", DetectLanguageAsync, LanguageDetectionUnavailable );
         _commandRouter.Register( "language",
             () =>
         {

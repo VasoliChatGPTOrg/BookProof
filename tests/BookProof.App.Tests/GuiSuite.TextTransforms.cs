@@ -26,9 +26,34 @@ internal sealed partial class GuiSuite
         }
         Test( "Mixed script suggestions navigate to the original word without editing it", NavigateMixedScript );
         Test( "Dismissing one repeated passage leaves the other finding and the draft intact", DismissRepeatedPassage );
+        Test( "Local language detection requires acceptance and abstains on mixed or short selections", DetectSelectedLanguage );
         Test( "Language inventory opens the selected content range without editing the book", NavigateLanguageRange );
         Test( "Review ligatures respect scope and language, and undo accepted edits across files together", ReviewScopedLigatures );
         Test( "Source scope limits formatting to selected tags and previews whole-book cleanup with Cancel and Undo", ScopeSourceChanges );
+    }
+
+    private void DetectSelectedLanguage()
+    {
+        const string passage = "this is the text that you and their readers would understand";
+        const string mixed = "the text with several речи мешаног писма";
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Languages</title></head><body>"
+            + "<p>Before " + passage + " after</p><p>" + mixed + "</p></body></html>";
+        var studio = OpenRevisionSource( source );
+        foreach ( var selection in new[] { mixed, "Before", passage } )
+        {
+            var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", selection, 0 );
+            var anchor = code.CaretOffset;
+            new SourceSelection( anchor, anchor + selection.Length ).Restore( code, true );
+            var ( dialog, command ) = OpenTextDialog<LanguageDetectionDialog>( studio, "detect-language" );
+            var apply = dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, UiText.Apply ) );
+            Check( apply.IsEnabled == ( selection == passage ) && code.Text == source );
+            InvokeTextDialogButton( dialog, apply.IsEnabled ? UiText.Apply : UiText.Cancel, command );
+        }
+        var result = XDocument.Parse( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) );
+        var target = result.Descendants().Single( node => node.Name.LocalName == HtmlTags.Span );
+        Check( target.Value == passage && target.Attribute( "lang" )?.Value == "en" && target.Attribute( XNamespace.Xml + "lang" )?.Value == "en" );
+        UndoRestoresChapter( studio, source );
+        studio.CloseTestSession();
     }
 
     private void ReviewScopedLigatures()

@@ -6879,4 +6879,25 @@ Revision: {1}</value>
   <data name="CaptionApplied" xml:space="preserve">
     <value>Caption applied.</value>
   </data>
+  <data name="DetectedLanguageStrongEvidence" xml:space="preserve">
+    <value>High confidence</value>
+  </data>
+  <data name="DetectedLanguageModerateEvidence" xml:space="preserve">
+    <value>Moderate confidence</value>
+  </data>
+  <data name="DetectedLanguageMixedScripts" xml:space="preserve">
+    <value>The selection contains more than one writing system.</value>
+  </data>
+  <data name="DetectedLanguageInsufficient" xml:space="preserve">
+    <value>Select a longer passage to identify a language.</value>
+  </data>
+  <data name="DetectedLanguageAmbiguous" xml:space="preserve">
+    <value>There is insufficient evidence to suggest a language.</value>
+  </data>
+  <data name="DetectedLanguageCandidate" xml:space="preserve">
+    <value>{0} ({1}) · {2}</value>
+  </data>
+  <data name="DetectedLanguageApplied" xml:space="preserve">
+    <value>Language applied to the selected range.</value>
+  </data>
 </root>

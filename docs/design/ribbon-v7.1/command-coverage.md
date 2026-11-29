@@ -4,7 +4,7 @@ The native shell exposes 450 recorded placements and aliases across 347 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 319 | 2 | 26 | 28 |
+| 320 | 2 | 25 | 27 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -278,7 +278,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Language / Selection language | `element-language` | Revision, selected text or active finding | `StudioWindow.ParagraphCommands` | Implemented |
 | Language / Selection language | `document-language` | Revision, selected text or active finding | `StudioWindow.Review` | Implemented |
 | Language / Selection language | `proof-no-language` | Revision | `StudioWindow.Validation` | Missing [#294](https://github.com/VasoliChatGPTOrg/BookProof/issues/294) |
-| Language / Detect language | `detect-language` | Revision | `StudioWindow.Validation` | Missing [#291](https://github.com/VasoliChatGPTOrg/BookProof/issues/291) |
+| Language / Detect language | `detect-language` | Revision | `StudioWindow.DetectLanguageAsync` | Implemented |
 | Language / Book languages | `book-languages` | Revision | `StudioWindow.Validation` | Implemented [#292](https://github.com/VasoliChatGPTOrg/BookProof/issues/292) |
 | Language / Manage languages | `manage-languages` | Revision | `StudioWindow.Validation` | Missing [#293](https://github.com/VasoliChatGPTOrg/BookProof/issues/293) |
 | Dictionaries / Add word / Project dictionary | `add-project-word` | Revision | `StudioWindow.Validation` | Missing [#295](https://github.com/VasoliChatGPTOrg/BookProof/issues/295) |
