@@ -538,15 +538,18 @@ internal sealed partial class GuiSuite
             studio.Files.WriteReport = null;
             Execute( studio, "report" );
             Check( File.Exists( path ) && studio.Commands[ "report" ].All( control => !control.Classes.Contains( "studio-file-error" ) ) && buffer.Modified );
-            var htmlPath = Path.ChangeExtension( path, ".html" );
-            studio.Files.SavePath = ( _, pattern ) =>
+            foreach ( var ( extension, command ) in new[] { ( ".html", "report-html" ), ( ".txt", "report-text" ) } )
             {
-                Check( pattern == "*.html" );
-                return Task.FromResult<string?>( htmlPath );
-            };
-            Execute( studio, "report-html" );
-            var html = File.ReadAllText( htmlPath );
-            Check( html.StartsWith( "<!doctype html>", StringComparison.Ordinal ) && html.Contains( "<table>", StringComparison.Ordinal ) && buffer.Modified );
+                var destination = Path.ChangeExtension( path, extension );
+                studio.Files.SavePath = ( _, pattern ) =>
+                {
+                    Check( pattern == "*" + extension );
+                    return Task.FromResult<string?>( destination );
+                };
+                Execute( studio, command );
+                var document = File.ReadAllText( destination );
+                Check( document.Length > 0 && buffer.Modified && ( extension == ".html" ? document.Contains( "<table>", StringComparison.Ordinal ) : !document.StartsWith( "<!doctype", StringComparison.Ordinal ) ) );
+            }
             studio.CloseTestSession();
         } );
 

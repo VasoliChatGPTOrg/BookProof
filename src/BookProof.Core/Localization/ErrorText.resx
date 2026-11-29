@@ -1208,19 +1208,19 @@ AFTER
   <data name="StyleNameAlreadyUsed" xml:space="preserve">
     <value>Another style is already named {0}.</value>
   </data>
-  <data name="ValidationHtmlTitle" xml:space="preserve">
+  <data name="ValidationReportTitle" xml:space="preserve">
     <value>BookProof validation report</value>
   </data>
-  <data name="ValidationHtmlSnapshot" xml:space="preserve">
+  <data name="ValidationReportSnapshot" xml:space="preserve">
     <value>Validated at {0:u} · Checked project version {1} · Exported from version {2}</value>
   </data>
-  <data name="ValidationHtmlSummary" xml:space="preserve">
+  <data name="ValidationReportSummary" xml:space="preserve">
     <value>Errors: {0} · Warnings: {1}</value>
   </data>
-  <data name="ValidationHtmlStale" xml:space="preserve">
+  <data name="ValidationReportStale" xml:space="preserve">
     <value>The committed validation results are stale.</value>
   </data>
-  <data name="ValidationHtmlDrafts" xml:space="preserve">
+  <data name="ValidationReportDrafts" xml:space="preserve">
     <value>Unvalidated drafts excluded from the report</value>
   </data>
   <data name="ValidationHtmlFindings" xml:space="preserve">
@@ -1230,6 +1230,9 @@ AFTER
     <value>Severity|Rule|Location|Message|Details</value>
   </data>
   <data name="ChooseReportDestination" xml:space="preserve">
-    <value>Choose a JSON or HTML destination for the validation report.</value>
+    <value>Choose a JSON, HTML or text destination for the validation report.</value>
+  </data>
+  <data name="ValidationReportNoFindings" xml:space="preserve">
+    <value>No validation findings.</value>
   </data>
 </root>

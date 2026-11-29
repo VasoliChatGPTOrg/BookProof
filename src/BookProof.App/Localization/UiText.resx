@@ -6288,4 +6288,10 @@ Revision: {1}</value>
   <data name="ValidationHtmlReportExported" xml:space="preserve">
     <value>Validation report exported as HTML</value>
   </data>
+  <data name="ExportValidationTextReport" xml:space="preserve">
+    <value>Export text validation report</value>
+  </data>
+  <data name="ValidationTextReportExported" xml:space="preserve">
+    <value>Validation report exported as text</value>
+  </data>
 </root>

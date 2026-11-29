@@ -6288,4 +6288,10 @@ Revizija: {1}</value>
   <data name="ValidationHtmlReportExported" xml:space="preserve">
     <value>Izveštaj o validaciji je izvezen kao HTML</value>
   </data>
+  <data name="ExportValidationTextReport" xml:space="preserve">
+    <value>Izvezi tekstualni izveštaj o validaciji</value>
+  </data>
+  <data name="ValidationTextReportExported" xml:space="preserve">
+    <value>Izveštaj o validaciji je izvezen kao tekst</value>
+  </data>
 </root>

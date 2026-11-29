@@ -9,19 +9,19 @@ internal static class ValidationReportHtml
     internal static string Render( ValidationReportDocument report )
     {
         static string Encode( string? value ) => WebUtility.HtmlEncode( value ?? "" );
-        var title = Encode( ErrorText.ValidationHtmlTitle );
+        var title = Encode( ErrorText.ValidationReportTitle );
         var html = new StringBuilder();
         html.Append( $"<!doctype html><html lang=\"{Encode( CultureInfo.CurrentUICulture.Name )}\"><head><meta charset=\"utf-8\"><title>{title}</title></head><body><h1>{title}</h1>" );
         html.Append( $"<p>{Encode( report.RevisionName )} · {Encode( report.OriginalName )} · {Encode( report.Scope )}</p>" );
-        html.Append( $"<p>{Encode( ErrorText.Format( ErrorText.ValidationHtmlSnapshot, report.ValidatedAtUtc, report.CapturedProjectVersion, report.AtExport.CurrentProjectVersion ) )}</p>" );
-        html.Append( $"<p>{Encode( ErrorText.Format( ErrorText.ValidationHtmlSummary, report.Errors, report.Warnings ) )}</p>" );
+        html.Append( $"<p>{Encode( ErrorText.Format( ErrorText.ValidationReportSnapshot, report.ValidatedAtUtc, report.CapturedProjectVersion, report.AtExport.CurrentProjectVersion ) )}</p>" );
+        html.Append( $"<p>{Encode( ErrorText.Format( ErrorText.ValidationReportSummary, report.Errors, report.Warnings ) )}</p>" );
         if ( report.AtExport.CommittedResultsStale )
         {
-            html.Append( $"<p><strong>{Encode( ErrorText.ValidationHtmlStale )}</strong></p>" );
+            html.Append( $"<p><strong>{Encode( ErrorText.ValidationReportStale )}</strong></p>" );
         }
         if ( report.AtExport.HasUnvalidatedDrafts )
         {
-            html.Append( $"<p>{Encode( ErrorText.ValidationHtmlDrafts )}</p><ul>" );
+            html.Append( $"<p>{Encode( ErrorText.ValidationReportDrafts )}</p><ul>" );
             foreach ( var draft in report.AtExport.UnvalidatedDrafts )
             {
                 html.Append( $"<li>{Encode( draft.Path )}</li>" );

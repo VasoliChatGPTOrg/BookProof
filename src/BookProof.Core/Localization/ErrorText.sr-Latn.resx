@@ -1208,19 +1208,19 @@ POSLE
   <data name="StyleNameAlreadyUsed" xml:space="preserve">
     <value>Drugi stil se već zove {0}.</value>
   </data>
-  <data name="ValidationHtmlTitle" xml:space="preserve">
+  <data name="ValidationReportTitle" xml:space="preserve">
     <value>BookProof izveštaj o validaciji</value>
   </data>
-  <data name="ValidationHtmlSnapshot" xml:space="preserve">
+  <data name="ValidationReportSnapshot" xml:space="preserve">
     <value>Validirano {0:u} · Proverena verzija projekta {1} · Izvezeno iz verzije {2}</value>
   </data>
-  <data name="ValidationHtmlSummary" xml:space="preserve">
+  <data name="ValidationReportSummary" xml:space="preserve">
     <value>Greške: {0} · Upozorenja: {1}</value>
   </data>
-  <data name="ValidationHtmlStale" xml:space="preserve">
+  <data name="ValidationReportStale" xml:space="preserve">
     <value>Rezultati validacije sačuvane verzije su zastareli.</value>
   </data>
-  <data name="ValidationHtmlDrafts" xml:space="preserve">
+  <data name="ValidationReportDrafts" xml:space="preserve">
     <value>Nacrti izostavljeni iz validacije</value>
   </data>
   <data name="ValidationHtmlFindings" xml:space="preserve">
@@ -1230,6 +1230,9 @@ POSLE
     <value>Ozbiljnost|Pravilo|Lokacija|Poruka|Detalji</value>
   </data>
   <data name="ChooseReportDestination" xml:space="preserve">
-    <value>Izaberite JSON ili HTML odredište za izveštaj o validaciji.</value>
+    <value>Izaberite JSON, HTML ili tekstualno odredište za izveštaj o validaciji.</value>
+  </data>
+  <data name="ValidationReportNoFindings" xml:space="preserve">
+    <value>Nema nalaza validacije.</value>
   </data>
 </root>

@@ -95,7 +95,7 @@ public static class ValidationReportExport
     public const string FileExtension = ".json";
     public const string HtmlExtension = ".html";
 
-    public static bool IsHtml( string path ) => string.Equals( Path.GetExtension( path ), HtmlExtension, StringComparison.OrdinalIgnoreCase );
+    public const string TextExtension = ".txt";
 
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
@@ -106,6 +106,47 @@ public static class ValidationReportExport
     public static string ToJson( ValidationReportDocument report ) => JsonSerializer.Serialize( report, JsonOptions );
 
     public static string ToHtml( ValidationReportDocument report ) => ValidationReportHtml.Render( report );
+
+    public static string ToText( ValidationReportDocument report )
+    {
+        var output = new System.Text.StringBuilder();
+        output.AppendLine( ErrorText.ValidationReportTitle );
+        output.AppendLine( $"{report.RevisionName} · {report.Scope}" );
+        output.AppendLine( ErrorText.Format( ErrorText.ValidationReportSnapshot, report.ValidatedAtUtc, report.CapturedProjectVersion, report.AtExport.CurrentProjectVersion ) );
+        output.AppendLine( ErrorText.Format( ErrorText.ValidationReportSummary, report.Errors, report.Warnings ) );
+        if ( report.AtExport.CommittedResultsStale )
+        {
+            output.AppendLine( ErrorText.ValidationReportStale );
+        }
+        if ( report.AtExport.HasUnvalidatedDrafts )
+        {
+            output.AppendLine( ErrorText.ValidationReportDrafts );
+            foreach ( var draft in report.AtExport.UnvalidatedDrafts )
+            {
+                output.AppendLine( draft.Path );
+            }
+        }
+        output.AppendLine();
+        if ( report.Failure is { } failure )
+        {
+            output.AppendLine( failure );
+        }
+        else if ( report.Findings.Count == 0 )
+        {
+            output.AppendLine( ErrorText.ValidationReportNoFindings );
+        }
+        foreach ( var finding in report.Findings )
+        {
+            output.AppendLine( $"{finding.Severity} · {finding.Rule} · {finding.Location}" );
+            output.AppendLine( finding.Message );
+            if ( !string.IsNullOrWhiteSpace( finding.Detail ) )
+            {
+                output.AppendLine( finding.Detail );
+            }
+            output.AppendLine();
+        }
+        return output.ToString();
+    }
 
     public static string ValidateDestination( string destination, IEnumerable<string?> protectedPaths )
     {
@@ -124,7 +165,12 @@ public static class ValidationReportExport
     {
         var inputs = protectedPaths.ToArray();
         var path = ValidateDestination( destination, inputs );
-        var bytes = IsHtml( path ) ? System.Text.Encoding.UTF8.GetBytes( ToHtml( report ) ) : JsonSerializer.SerializeToUtf8Bytes( report, JsonOptions );
+        var bytes = Path.GetExtension( path ).ToLowerInvariant() switch
+        {
+            HtmlExtension => System.Text.Encoding.UTF8.GetBytes( ToHtml( report ) ),
+            TextExtension => System.Text.Encoding.UTF8.GetBytes( ToText( report ) ),
+            _ => JsonSerializer.SerializeToUtf8Bytes( report, JsonOptions )
+        };
         await OutputFile.WriteAsync( path, stream => stream.WriteAsync( bytes, ct ).AsTask(),
             () => ValidateDestination( path, inputs ), ct );
     }

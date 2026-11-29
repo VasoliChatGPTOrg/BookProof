@@ -573,8 +573,13 @@ public sealed partial class StudioWindow
     {
         if ( Refused( ReportUnavailable() ) )
             return;
-        var html = id == "report-html";
-        var path = await SaveLivePathAsync( FilePatterns.ReportFileName( html ), FilePatterns.Report( html ) );
+        var extension = id switch
+        {
+            "report-html" => ValidationReportExport.HtmlExtension,
+            "report-text" => ValidationReportExport.TextExtension,
+            _ => ValidationReportExport.FileExtension
+        };
+        var path = await SaveLivePathAsync( FilePatterns.ReportFileName( extension ), FilePatterns.Report( extension ) );
         if ( path is not null )
         {
             await ExportValidationReportToAsync( path );
@@ -595,9 +600,14 @@ public sealed partial class StudioWindow
             async () =>
         {
             await Storage.WriteReportAsync( report, path, inputs );
-            GlobalStatus.Text = ValidationReportExport.IsHtml( path ) ? UiText.ValidationHtmlReportExported : UiText.Format( UiText.ValidationJSONReportExportedCapturedProjectVersion, report.Scope, report.CapturedProjectVersion,
-                report.AtExport.HasUnvalidatedDrafts ? UiText.ReportExcludedDraftsSuffix : "",
-                report.AtExport.CommittedResultsStale ? UiText.ReportStaleResultsSuffix : "" );
+            GlobalStatus.Text = Path.GetExtension( path ).ToLowerInvariant() switch
+            {
+                ValidationReportExport.HtmlExtension => UiText.ValidationHtmlReportExported,
+                ValidationReportExport.TextExtension => UiText.ValidationTextReportExported,
+                _ => UiText.Format( UiText.ValidationJSONReportExportedCapturedProjectVersion, report.Scope, report.CapturedProjectVersion,
+                    report.AtExport.HasUnvalidatedDrafts ? UiText.ReportExcludedDraftsSuffix : "",
+                    report.AtExport.CommittedResultsStale ? UiText.ReportStaleResultsSuffix : "" )
+            };
         } );
     }
 
@@ -608,7 +618,7 @@ public sealed partial class StudioWindow
         var help = reason ?? ( failure is null ? UiText.ReportExportHelp : UiText.Format( UiText.ReportExportRetryHelp, failure ) );
         foreach ( var ( id, title ) in new[]
         {
-            ( "report", UiText.ExportValidationJSONReport ), ( "report-html", UiText.ExportValidationHtmlReport )
+            ( "report", UiText.ExportValidationJSONReport ), ( "report-html", UiText.ExportValidationHtmlReport ), ( "report-text", UiText.ExportValidationTextReport )
         } )
         {
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
@@ -657,6 +667,6 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "export", () => ExportLiveAsync(), () => FileCommandUnavailable( "export" ) );
         _commandRouter.Register( "open-project", () => PickAndOpenAsync( UiText.OpenProject, [ FilePatterns.Project ],
             path => LoadProjectLiveAsync( path, confirmReplacement: true ) ) );
-        _commandRouter.Register( [ "report", "report-html" ], ExportValidationReportAsync, _ => ReportUnavailable() );
+        _commandRouter.Register( [ "report", "report-html", "report-text" ], ExportValidationReportAsync, _ => ReportUnavailable() );
     }
 }
