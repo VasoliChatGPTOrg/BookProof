@@ -7,11 +7,22 @@ public sealed partial class EditingSession
     {
         RequireRevisionContent( buffer );
         var profile = Project.Profile;
-        var path = buffer.Path;
+        return await FootnoteTransactionAsync( ( catalog, token ) => SourceFootnotes.Apply( catalog, buffer.Path, anchor, active, edit, profile, token ), ct );
+    }
+
+    /// <summary>Removes the note reference at the range and its returning backlinks, and the body with its last reference, as one Undo step.</summary>
+    public Task<SourceStructureResult> RemoveFootnoteAsync( SourceBuffer buffer, int anchor, int active, CancellationToken ct = default )
+    {
+        RequireRevisionContent( buffer );
+        return FootnoteTransactionAsync( ( catalog, token ) => SourceFootnotes.Remove( catalog, buffer.Path, anchor, active, token ), ct );
+    }
+
+    private async Task<SourceStructureResult> FootnoteTransactionAsync( Func<FootnoteCatalog, CancellationToken, FootnoteChanges> plan, CancellationToken ct )
+    {
         SourceStructureResult? result = null;
         await RevisionTransactionAsync( async ( book, token ) =>
         {
-            var changes = SourceFootnotes.Apply( FootnoteCatalog.Capture( book ), path, anchor, active, edit, profile, token );
+            var changes = plan( FootnoteCatalog.Capture( book ), token );
             foreach ( var document in changes.Documents )
             {
                 if ( book.GetDocumentSource( document.Path ) != document.Source )

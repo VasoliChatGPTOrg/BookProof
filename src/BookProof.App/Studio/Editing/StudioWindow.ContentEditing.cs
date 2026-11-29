@@ -95,11 +95,21 @@ public sealed partial class StudioWindow
         await edit( context, work );
     } );
 
-    private Task RemoveContentAsync( string command, string name, string title, string message, string stale, string status,
-        Func<SourceBuffer, int, int, CancellationToken, Task<SourceStructureResult>> remove ) => RunContentDialogAsync( command,
+    /// <summary>Confirms and commits a removal at the content selection; <paramref name="describe"/> may replace the message with a preview of the target.</summary>
+    private Task RemoveContentAsync( string command,
+        string name,
+        string title,
+        string message,
+        string stale,
+        string status,
+        Func<SourceBuffer, int, int, CancellationToken, Task<SourceStructureResult>> remove,
+        Func<ContentSelection, LatestOperation.Ticket, Task<string>>? describe = null ) => RunContentDialogAsync( command,
             async ( context, work ) =>
     {
-        var dialog = new ConfirmationDialog( name, "studio-confirm-changes-dialog", title, message, ( title, ConfirmationChoice.Discard ) );
+        var detail = describe is null ? message : await describe( context.Selection, work );
+        if ( !work.IsCurrent )
+            return;
+        var dialog = new ConfirmationDialog( name, "studio-confirm-changes-dialog", title, detail, ( title, ConfirmationChoice.Discard ) );
         if ( await dialog.ShowDialog<ConfirmationChoice>( this ) != ConfirmationChoice.Discard )
             return;
         if ( !work.IsCurrent || !CurrentContentDialog( context ) )

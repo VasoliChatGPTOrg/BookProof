@@ -6576,4 +6576,13 @@ Revision: {1}</value>
   <data name="ReviewReportExported" xml:space="preserve">
     <value>Review report exported: {0} differences ({1} unresolved, {2} reviewed, {3} skipped, {4} restored).</value>
   </data>
+  <data name="FootnoteRemoved" xml:space="preserve">
+    <value>Footnote reference removed.</value>
+  </data>
+  <data name="RemoveFootnoteAndBody" xml:space="preserve">
+    <value>Remove reference {0}? It is the last reference to its note, so the note body in {1} is deleted too: “{2}”. Undo restores both.</value>
+  </data>
+  <data name="RemoveFootnoteReferenceOnly" xml:space="preserve">
+    <value>Remove reference {0} and its backlink? The note body stays for its {1} other references.</value>
+  </data>
 </root>

@@ -57,6 +57,7 @@ internal sealed partial class CoreSuite
         await ChangeClassification();
         await DiffGranularityChecks();
         await ReviewReportChecks();
+        await FootnoteRemovalChecks();
         await FootnoteComparison();
         await StyleUsageChecks();
         await ReviewActions();

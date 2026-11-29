@@ -50,6 +50,10 @@ internal sealed class FootnoteSources : IDisposable
 
     internal NoteLocation? At( string path, int anchor, int active ) => SourceXml.At( _elements[ path ].Where( element => IsNote( element ) || IsReference( element ) || IsBacklink( element ) ), anchor, active ) is { } span ? new( path, span ) : null;
 
+    /// <summary>The elements nested inside a located element, in source order.</summary>
+    internal IEnumerable<SourceElement> Within( NoteLocation container ) => _elements[ container.Path ]
+        .Where( element => element.Start > container.Span.Start && element.End <= container.Span.End );
+
     internal NoteLocation Resolve( string path, string reference )
     {
         if ( _elements[ path ].Any( SourceNavigation.DeclaresBase ) )

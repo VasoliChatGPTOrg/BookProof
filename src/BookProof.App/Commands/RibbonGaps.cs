@@ -69,7 +69,6 @@ internal static class RibbonGaps
         new( "table-merge-cells", UiText.RibbonMergeCells, UiText.Table, RibbonEligibility.Table, 335 ),
         new( "table-split-cell", UiText.RibbonSplitCell, UiText.Table, RibbonEligibility.Table, 336 ),
         new( "image-align", UiText.RibbonImageAlignment, UiText.Image, RibbonEligibility.Image, 338 ),
-        new( "footnote-renumber", UiText.RibbonRenumberFootnotes, UiText.Footnote, RibbonEligibility.Footnote, 340 ),
-        new( "footnote-remove", UiText.RibbonRemoveFootnote, UiText.Footnote, RibbonEligibility.Footnote, 341 )
+        new( "footnote-renumber", UiText.RibbonRenumberFootnotes, UiText.Footnote, RibbonEligibility.Footnote, 340 )
     ];
 }

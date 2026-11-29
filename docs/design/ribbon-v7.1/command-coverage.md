@@ -4,7 +4,7 @@ The native shell exposes 449 recorded placements and aliases across 343 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 283 | 5 | 55 | 60 |
+| 284 | 5 | 54 | 59 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -499,7 +499,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Footnote / Go to reference | `footnote-go-reference` | Selected note or reference | `StudioWindow.RibbonCommands` | Implemented |
 | Footnote / Renumber | `footnote-renumber` | Footnote | `SourceFootnotes.Describe` | Missing [#340](https://github.com/VasoliChatGPTOrg/BookProof/issues/340) |
 | Footnote / Edit reference | `insert-footnote` | Selected note or reference | `StudioWindow.Footnotes` | Implemented |
-| Footnote / Remove footnote | `footnote-remove` | Footnote | `SourceFootnotes.Describe` | Missing [#341](https://github.com/VasoliChatGPTOrg/BookProof/issues/341) |
+| Footnote / Remove footnote | `footnote-remove` | Footnote | `SourceFootnotes.Describe` | Implemented [#341](https://github.com/VasoliChatGPTOrg/BookProof/issues/341) |
 
 ## Link
 

@@ -6576,4 +6576,13 @@ Revizija: {1}</value>
   <data name="ReviewReportExported" xml:space="preserve">
     <value>Izveštaj o pregledu je izvezen: {0} razlika ({1} nerešenih, {2} pregledanih, {3} preskočenih, {4} vraćenih).</value>
   </data>
+  <data name="FootnoteRemoved" xml:space="preserve">
+    <value>Referenca fusnote je uklonjena.</value>
+  </data>
+  <data name="RemoveFootnoteAndBody" xml:space="preserve">
+    <value>Ukloniti referencu {0}? To je poslednja referenca na napomenu, pa se briše i telo napomene u {1}: „{2}”. Opoziv vraća oboje.</value>
+  </data>
+  <data name="RemoveFootnoteReferenceOnly" xml:space="preserve">
+    <value>Ukloniti referencu {0} i njenu povratnu vezu? Telo napomene ostaje zbog ostalih referenci ({1}).</value>
+  </data>
 </root>

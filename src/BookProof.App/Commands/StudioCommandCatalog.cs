@@ -139,6 +139,7 @@ internal static class StudioCommandCatalog
         new( "diff-granularity", UiText.RibbonTextGranularity, UiText.Compare ),
         new( "batch-selected", UiText.RibbonReviewSelectedChanges, UiText.Compare ),
         new( "review-report", UiText.RibbonComparisonReviewReport, UiText.Compare, Icon: "export-epub" ),
+        new( "footnote-remove", UiText.RibbonRemoveFootnote, UiText.Footnote, Icon: "trash" ),
         new( "mark-unresolved", UiText.RibbonMarkUnresolved, UiText.Compare, Icon: "undo" ),
         new( "accept", UiText.AcceptSelectedRevision, UiText.Compare, Tone: CommandTone.Success, Icon: "accept" ),
         new( "accept-file", UiText.AcceptVisibleInFile, UiText.Compare, Tone: CommandTone.Success, Icon: "accept" ),

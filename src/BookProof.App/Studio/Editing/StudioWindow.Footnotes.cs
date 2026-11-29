@@ -27,5 +27,27 @@ public sealed partial class StudioWindow
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
 
-    private void RegisterFootnoteCommands() => _commandRouter.Register( "insert-footnote", EditFootnoteAsync, () => ContentEditingUnavailable() );
+    /// <summary>Removes the note reference at the caret after previewing whether its body goes with it or stays for other references.</summary>
+    private Task RemoveFootnoteAsync() => RemoveContentAsync( "footnote-remove",
+        "StudioRemoveFootnoteDialog",
+        UiText.RibbonRemoveFootnote,
+        UiText.RibbonRemoveFootnote,
+        UiText.FootnoteEditContextChanged,
+        UiText.FootnoteRemoved,
+        Session.RemoveFootnoteAsync,
+        async ( input, work ) =>
+    {
+        var catalog = FootnoteCatalog.Capture( Session );
+        var path = input.Source.Buffer.Path;
+        var removal = await DescribeContentAsync( input, work, ( _, anchor, active, ct ) => SourceFootnotes.DescribeRemoval( catalog, path, anchor, active, ct ) );
+        return removal.RemovesBody
+            ? UiText.Format( UiText.RemoveFootnoteAndBody, removal.Label, removal.NotePath, removal.Text )
+            : UiText.Format( UiText.RemoveFootnoteReferenceOnly, removal.Label, removal.RemainingReferences );
+    } );
+
+    private void RegisterFootnoteCommands()
+    {
+        _commandRouter.Register( "insert-footnote", EditFootnoteAsync, () => ContentEditingUnavailable() );
+        _commandRouter.Register( "footnote-remove", RemoveFootnoteAsync, () => ContextUnavailable( StudioRibbonTab.Footnote ) ?? ContentEditingUnavailable() );
+    }
 }

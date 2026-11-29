@@ -8,6 +8,12 @@ public sealed record FootnoteEdit( string Label, string Text, string Backlink = 
 
 public sealed record SourceFootnoteTarget( bool Existing, string ReferencePath, string NotePath, string Label, string Text, string Backlink, int References );
 
+/// <summary>What removing one note reference does: the note body goes only when no other reference still needs it.</summary>
+public sealed record SourceFootnoteRemoval( string ReferencePath, string NotePath, string Label, string Text, int RemainingReferences )
+{
+    public bool RemovesBody => RemainingReferences == 0;
+}
+
 internal sealed record FootnoteChanges( IReadOnlyList<TextResourceEdit> Documents, SourceStructureResult Active );
 
 /// <summary>Creates and edits reciprocal EPUB note links on private source trees, including notes in other resources.</summary>
@@ -16,15 +22,19 @@ public static class SourceFootnotes
     private sealed record NoteContext( NoteLocation Reference, NoteLocation Body, NoteLocation[] Incoming );
 
     public static SourceFootnoteTarget Describe( FootnoteCatalog catalog, string path, int anchor, int active, CancellationToken ct = default )
+        => InContext( catalog,
+            path,
+            anchor,
+            active,
+            ct,
+            ( sources, context ) =>
     {
-        using var sources = new FootnoteSources( catalog, path, anchor, active, ct );
-        var context = Context( sources, path, anchor, active );
         if ( context is null )
-            return new( false, path, path, ( sources.NoteCount + 1 ).ToString( CultureInfo.InvariantCulture ), "", NoteSemantics.BacklinkLabel, 0 );
+            return new SourceFootnoteTarget( false, path, path, ( sources.NoteCount + 1 ).ToString( CultureInfo.InvariantCulture ), "", NoteSemantics.BacklinkLabel, 0 );
         var ( reference, body, backlinks ) = Contents( sources, context );
         var text = BodyText( body, backlinks );
         return new( true, context.Reference.Path, context.Body.Path, reference.Value, text, backlinks.FirstOrDefault()?.Value ?? NoteSemantics.BacklinkLabel, context.Incoming.Length );
-    }
+    } );
 
     internal static FootnoteChanges Apply( FootnoteCatalog catalog, string path, int anchor, int active, FootnoteEdit edit, ValidationProfile profile, CancellationToken ct )
     {
@@ -33,10 +43,71 @@ public static class SourceFootnotes
         {
             throw new InvalidDataException( ErrorText.FootnoteTextRequired );
         }
-        using var sources = new FootnoteSources( catalog, path, anchor, active, ct );
-        var context = Context( sources, path, anchor, active );
-        return context is null ? Create( sources, path, anchor, active, edit, profile, ct ) : Update( sources, context, path, anchor, active, edit, profile, ct );
+        return InContext( catalog,
+            path,
+            anchor,
+            active,
+            ct,
+            ( sources, context ) =>
+            context is null ? Create( sources, path, anchor, active, edit, profile, ct ) : Update( sources, context, path, anchor, active, edit, profile, ct ) );
     }
+
+    /// <summary>The reference a removal at this range would take out, refusing a range that names no note.</summary>
+    public static SourceFootnoteRemoval DescribeRemoval( FootnoteCatalog catalog, string path, int anchor, int active, CancellationToken ct = default )
+        => InContext( catalog,
+            path,
+            anchor,
+            active,
+            ct,
+            ( sources, found ) =>
+    {
+        var context = Required( found );
+        var ( reference, body, backlinks ) = Contents( sources, context );
+        return new SourceFootnoteRemoval( context.Reference.Path, context.Body.Path, reference.Value, BodyText( body, backlinks ), context.Incoming.Length - 1 );
+    } );
+
+    /// <summary>
+    /// Deletes the chosen reference and the backlinks that return to it. The note body is deleted with its last reference;
+    /// while other references remain it stays, with their backlinks.
+    /// </summary>
+    internal static FootnoteChanges Remove( FootnoteCatalog catalog, string path, int anchor, int active, CancellationToken ct )
+        => InContext( catalog, path, anchor, active, ct, ( sources, found ) => Remove( sources, Required( found ), path, anchor, ct ) );
+
+    private static FootnoteChanges Remove( FootnoteSources sources, NoteContext context, string path, int anchor, CancellationToken ct )
+    {
+        var reference = context.Reference;
+        List<( string Path, SourceElement Span )> removed = [ ( reference.Path, reference.Span ) ];
+        if ( context.Incoming.Length <= 1 )
+        {
+            removed.Add( ( context.Body.Path, context.Body.Span ) );
+        }
+        else if ( reference.Span.Id is { } id )
+        {
+            removed.AddRange( sources.Within( context.Body )
+                .Where( link => link.Local == HtmlTags.Anchor && sources.Matches( context.Body.Path, link.Attribute( MarkupAttributes.Href, "" ), reference.Path, id ) )
+                .Select( link => ( context.Body.Path, link ) ) );
+        }
+
+        var documents = removed
+            .GroupBy( item => item.Path, StringComparer.Ordinal )
+            .Select( group => new TextResourceEdit( group.Key,
+                SourceText.ApplyEdits( sources.Source( group.Key ),
+                    group.OrderBy( item => item.Span.Start ).Select( item => ( item.Span.Start, item.Span.End - item.Span.Start, "" ) ),
+                    ct ) ) )
+            .ToArray();
+        var activeText = documents.FirstOrDefault( document => document.Path == path )?.Source ?? sources.Source( path );
+        var caret = removed.Where( item => item.Path == path ).Select( item => item.Span.Start ).DefaultIfEmpty( anchor ).Min();
+        return new( documents, new( activeText, caret, caret ) );
+    }
+
+    /// <summary>Opens the note sources for one range and passes the note it names, or null when it names none.</summary>
+    private static T InContext<T>( FootnoteCatalog catalog, string path, int anchor, int active, CancellationToken ct, Func<FootnoteSources, NoteContext?, T> use )
+    {
+        using var sources = new FootnoteSources( catalog, path, anchor, active, ct );
+        return use( sources, Context( sources, path, anchor, active ) );
+    }
+
+    private static NoteContext Required( NoteContext? context ) => context ?? throw new InvalidDataException( ErrorText.FootnoteTargetInvalid );
 
     private static NoteContext? Context( FootnoteSources sources, string path, int anchor, int active )
     {
