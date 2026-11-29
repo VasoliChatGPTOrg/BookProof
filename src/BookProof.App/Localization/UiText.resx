@@ -6918,4 +6918,28 @@ Revision: {1}</value>
   <data name="OcrEvidenceAt" xml:space="preserve">
     <value>{0} · {1} · {2} · {3}</value>
   </data>
+  <data name="ProofingDefaultScope" xml:space="preserve">
+    <value>Default check scope</value>
+  </data>
+  <data name="ProofingOcrProvider" xml:space="preserve">
+    <value>OCR provider</value>
+  </data>
+  <data name="BuiltInOcrProvider" xml:space="preserve">
+    <value>Built-in OCR diagnostics</value>
+  </data>
+  <data name="ProofingProviderDisabled" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="ProofingSettingsProjectScope" xml:space="preserve">
+    <value>These preferences are saved with the project.</value>
+  </data>
+  <data name="ProofingChecksInRun" xml:space="preserve">
+    <value>Checks included in a proofing run</value>
+  </data>
+  <data name="ProofingProviderAvailability" xml:space="preserve">
+    <value>Spelling and grammar are skipped when their providers are unavailable.</value>
+  </data>
+  <data name="OcrProofingProviderUnavailable" xml:space="preserve">
+    <value>Enable the OCR provider in Proofing options to run OCR checks.</value>
+  </data>
 </root>

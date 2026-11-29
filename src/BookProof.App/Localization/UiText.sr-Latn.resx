@@ -6918,4 +6918,28 @@ Revizija: {1}</value>
   <data name="OcrEvidenceAt" xml:space="preserve">
     <value>{0} · {1} · {2} · {3}</value>
   </data>
+  <data name="ProofingDefaultScope" xml:space="preserve">
+    <value>Podrazumevani opseg provere</value>
+  </data>
+  <data name="ProofingOcrProvider" xml:space="preserve">
+    <value>Mehanizam za OCR proveru</value>
+  </data>
+  <data name="BuiltInOcrProvider" xml:space="preserve">
+    <value>Ugrađena OCR dijagnostika</value>
+  </data>
+  <data name="ProofingProviderDisabled" xml:space="preserve">
+    <value>Isključeno</value>
+  </data>
+  <data name="ProofingSettingsProjectScope" xml:space="preserve">
+    <value>Ova podešavanja se čuvaju uz projekat.</value>
+  </data>
+  <data name="ProofingChecksInRun" xml:space="preserve">
+    <value>Provere uključene u pokretanje lekture</value>
+  </data>
+  <data name="ProofingProviderAvailability" xml:space="preserve">
+    <value>Pravopis i gramatika se preskaču kada odgovarajući mehanizmi nisu dostupni.</value>
+  </data>
+  <data name="OcrProofingProviderUnavailable" xml:space="preserve">
+    <value>Uključite mehanizam za OCR u podešavanjima lekture da biste pokrenuli OCR proveru.</value>
+  </data>
 </root>

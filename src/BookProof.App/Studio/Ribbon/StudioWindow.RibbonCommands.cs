@@ -7,16 +7,16 @@ public sealed partial class StudioWindow
     private readonly Dictionary<string, RibbonGap> _ribbonGaps = RibbonGaps.Create().ToDictionary( gap => gap.Id, StringComparer.Ordinal );
 
     private readonly TextBlock _changePosition = Text( string.Empty, "muted" );
-    private string _proofScope = "proof-scope-book";
 
     private void RegisterRibbonChoices()
     {
         _commandRouter.Register( [ "proof-scope-book", "proof-scope-section", "proof-scope-selection" ],
             id =>
             {
-                _proofScope = id;
+                _proofingScopeOverride = ( State, ProofingScopeForCommand( id )!.Value );
                 UpdateContentCommands();
-            }, id => id == "proof-scope-selection" ? InlineFormattingUnavailable() : RevisionUnavailable() );
+            },
+            id => id == "proof-scope-selection" ? InlineFormattingUnavailable() : RevisionUnavailable() );
         _commandRouter.Register( [ "review-filter-all", "review-filter-pending", "review-filter-reviewed", "review-filter-skipped", "review-filter-restored" ],
             id =>
         {
@@ -37,8 +37,8 @@ public sealed partial class StudioWindow
 
     private bool? RibbonChoiceState( string id )
     {
-        if ( id.StartsWith( "proof-scope-", StringComparison.Ordinal ) )
-            return id == _proofScope;
+        if ( ProofingScopeForCommand( id ) is { } scope )
+            return scope == CurrentProofingScopeKind;
         if ( id.StartsWith( "review-filter-", StringComparison.Ordinal ) && _navigation.Changes.Filter.SelectedItem is ViewChoice<ChangeFilter> selected )
             return string.Equals( id[ "review-filter-".Length .. ], selected.Value.ToString(), StringComparison.OrdinalIgnoreCase );
         if ( id == DiffGranularityCommand )

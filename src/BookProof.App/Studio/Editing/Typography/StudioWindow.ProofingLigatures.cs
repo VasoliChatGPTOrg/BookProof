@@ -8,10 +8,10 @@ public sealed partial class StudioWindow
             return UiText.OpenARevisionEPUBFirst;
         if ( Session.Buffers.Any( buffer => buffer.Side == BookSide.Revision && buffer.Error is not null ) )
             return UiText.FixTheInvalidSourceDraftBeforeTransformingIt;
-        return _proofScope switch
+        return CurrentProofingScopeKind switch
         {
-            "proof-scope-selection" => InlineFormattingUnavailable(),
-            "proof-scope-section" => ContentEditingUnavailable(),
+            ProofingScopeKind.Selection => InlineFormattingUnavailable(),
+            ProofingScopeKind.Section => ContentEditingUnavailable(),
             _ => null
         };
     }
@@ -45,23 +45,23 @@ public sealed partial class StudioWindow
 
     private sealed record ScopedProofingSource( string Path, string Text, int Anchor, int Active );
 
-    private sealed record ProofingScope( EditingSession Session, Book Book, long Version, string Id, string? Path,
+    private sealed record ProofingScope( EditingSession Session, Book Book, long Version, ProofingScopeKind Kind, string? Path,
         ContentSelection? Selection, ScopedProofingSource[] Sources, string Label );
 
     private ProofingScope CaptureProofingScope()
     {
         var session = Session;
         var book = session.Project.After!;
-        var scope = _proofScope;
+        var scope = CurrentProofingScopeKind;
         var path = State.ActivePath;
-        var selection = scope == "proof-scope-selection" ? CaptureContentSelection() : null;
-        var sources = CaptureRevisionTextSources( book, scope == "proof-scope-book" ? null : path )
+        var selection = scope == ProofingScopeKind.Selection ? CaptureContentSelection() : null;
+        var sources = CaptureRevisionTextSources( book, scope == ProofingScopeKind.Book ? null : path )
             .Select( source => new ScopedProofingSource( source.Path, source.Text, selection?.Range.Anchor ?? 0, selection?.Range.Active ?? source.Text.Length ) )
             .ToArray();
         var label = scope switch
         {
-            "proof-scope-section" => UiText.RibbonCurrentSection,
-            "proof-scope-selection" => UiText.OptimizationSelection,
+            ProofingScopeKind.Section => UiText.RibbonCurrentSection,
+            ProofingScopeKind.Selection => UiText.OptimizationSelection,
             _ => UiText.RibbonEntireBook
         };
         return new( session, book, session.ChangeVersion, scope, path, selection, sources, label );
@@ -69,7 +69,7 @@ public sealed partial class StudioWindow
 
     private bool CurrentProofingScope( ProofingScope request ) =>
         !_closed && ReferenceEquals( request.Session, Session ) && ReferenceEquals( request.Book, request.Session.Project.After ) &&
-        request.Version == request.Session.ChangeVersion && request.Id == _proofScope &&
-        ( request.Id == "proof-scope-book" || request.Path == State.ActivePath && ContentEditingUnavailable() is null ) &&
+        request.Version == request.Session.ChangeVersion && request.Kind == CurrentProofingScopeKind &&
+        ( request.Kind == ProofingScopeKind.Book || request.Path == State.ActivePath && ContentEditingUnavailable() is null ) &&
         ( request.Selection is null || CurrentContentSelection( request.Selection ) );
 }

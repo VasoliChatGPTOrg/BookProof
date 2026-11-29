@@ -190,6 +190,7 @@ public sealed partial class WorkspaceState
     public bool RibbonCollapsed { get; set; }
     public StudioRibbonTab RibbonTab { get; set; } = StudioRibbonTab.Compare;
     public TypographyOptions TypographyCorrections { get; set; } = new();
+    public ProofingSettings Proofing { get; set; } = new();
     public bool PdfFocused { get; set; }
     public bool InspectorPinned { get; set; }
     public bool InspectorHidden { get; set; }

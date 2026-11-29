@@ -2,6 +2,9 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    private string? OcrProofingUnavailable() => ProofingScopeUnavailable() ??
+        ( State.Proofing.OcrProvider == OcrProofingProvider.Disabled ? UiText.OcrProofingProviderUnavailable : null );
+
     private Task ShowOcrProofingAsync() => _sourceEdits.RunAsync( async work =>
     {
         if ( CommandRefused( "proof-ocr" ) )

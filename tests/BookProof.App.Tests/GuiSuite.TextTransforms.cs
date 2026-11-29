@@ -1,4 +1,5 @@
 using System.Xml.Linq;
+using BookProof.App.Dialogs.Proofing;
 
 internal sealed partial class GuiSuite
 {
@@ -26,11 +27,40 @@ internal sealed partial class GuiSuite
         }
         Test( "Mixed script suggestions navigate to the original word without editing it", NavigateMixedScript );
         Test( "Dismissing one repeated passage leaves the other finding and the draft intact", DismissRepeatedPassage );
+        Test( "Proofing settings persist the chosen scope and engine availability without editing the book", CheckProofingOptions );
         Test( "OCR proofing finds a possible split word in a second chapter without editing either chapter", InspectOcrCandidate );
         Test( "Local language detection requires acceptance and abstains on mixed or short selections", DetectSelectedLanguage );
         Test( "Language inventory opens the selected content range without editing the book", NavigateLanguageRange );
         Test( "Review ligatures respect scope and language, and undo accepted edits across files together", ReviewScopedLigatures );
         Test( "Source scope limits formatting to selected tags and previews whole-book cleanup with Cancel and Undo", ScopeSourceChanges );
+    }
+
+    private void CheckProofingOptions()
+    {
+        var studio = OpenRevision( LinkBook() );
+        var before = studio.State.Proofing;
+        var baseline = Snapshot( studio.Session.Project.After! );
+        foreach ( var action in new[] { UiText.Cancel, UiText.Apply } )
+        {
+            var ( dialog, command ) = OpenTextDialog<ProofingSettingsDialog>( studio, "proof-options" );
+            Find<ComboBox>( dialog, "ProofingDefaultScope" ).SelectedIndex = 1;
+            Find<ComboBox>( dialog, "ProofingOcrProvider" ).SelectedIndex = 1;
+            Find<CheckBox>( dialog, "ProofingGrammarEnabled" ).IsChecked = false;
+            InvokeTextDialogButton( dialog, action, command );
+            if ( action == UiText.Cancel )
+            {
+                Check( studio.State.Proofing == before );
+            }
+        }
+        Check( studio.State.Proofing is { DefaultScope: ProofingScopeKind.Section, OcrProvider: OcrProofingProvider.Disabled, CheckGrammar: false } );
+        Check( Preserved( studio.Session.Project.After!, baseline ) && studio.Session.HistoryCount == 0 );
+        PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Alpha", 1 );
+        Execute( studio, "proof-ocr" );
+        Check( studio.GlobalStatus.Text == UiText.OcrProofingProviderUnavailable );
+        var path = Path.Combine( temp, "proofing-options.bookproof" );
+        Pump( studio.SaveProjectToAsync( path ) );
+        Check( Completed( ReviewProject.LoadAsync( path ) ).Workspace.Proofing == studio.State.Proofing );
+        studio.CloseTestSession();
     }
 
     private void InspectOcrCandidate()

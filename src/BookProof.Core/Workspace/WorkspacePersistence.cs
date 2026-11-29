@@ -71,6 +71,7 @@ public sealed partial class WorkspaceState
         DarkPaper = saved?.DarkPaper ?? false,
         RibbonCollapsed = saved?.RibbonCollapsed ?? false,
         TypographyCorrections = TypographySettings.Restore( saved?.TypographyCorrections ),
+        Proofing = ProofingSettings.Restore( saved?.Proofing ),
         InspectorPinned = saved?.InspectorPinned ?? false,
         NavigatorPinned = saved?.NavigatorPinned ?? false,
         InspectorHidden = saved?.InspectorHidden ?? false,

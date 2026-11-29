@@ -43,7 +43,7 @@ public sealed partial class StudioWindow
         foreach ( var id in InlineCommandIds
             .Concat( CharacterFormattingCommandIds )
             .Concat( TypographyCommandIds )
-            .Concat( [ "cleanup-ligatures", "apply-selected-drafts", "detect-language", "proof-ocr" ] )
+            .Concat( [ "cleanup-ligatures", "apply-selected-drafts", "detect-language", "proof-ocr", "proof-options" ] )
             .Concat( ListCommandIds )
             .Concat( [ "insert-link", "insert-image", "image-align", "image-remove", "insert-caption", "table-delete", "insert-footnote", "insert-endnote", "insert-cross-reference", "insert-index-entry", "footnote-remove", "table-from-clipboard", "insert-page", "insert-thematic-break", "insert-anchor", "page-auto-increment", "page-from-pdf", "insert-section-break", "paste" ] )
             .Concat( TableEditingCommands.Ids ) )
