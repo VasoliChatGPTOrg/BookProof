@@ -427,7 +427,7 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>The source a style use is located in: the valid draft of an open document, else the committed source.</summary>
-    private string LiveStyleSource( Book book, string path ) => Session.FindBuffer( BookSide.Revision, path )?.ValidPreview ?? book.GetDocumentSource( path );
+    private string LiveRevisionSource( Book book, string path ) => Session.FindBuffer( BookSide.Revision, path )?.ValidPreview ?? book.GetDocumentSource( path );
 
     /// <summary>Lists every use of each style and opens the chosen one.</summary>
     private Task ShowStyleUsageAsync() => OpenStyleUseAsync( ( book, usage ) => Dialogs.StyleUsageAsync( this, UiText.RibbonStyleUsage, usage, _selectedStyleId ) );
@@ -449,12 +449,12 @@ public sealed partial class StudioWindow
         var session = Session;
         var book = session.Project.After!;
         var sources = new Dictionary<string, string>( StringComparer.Ordinal );
-        var usage = StyleUsage.Locate( book, BookStyles.Catalog( book ), path => sources[ path ] = LiveStyleSource( book, path ) );
+        var usage = StyleUsage.Locate( book, BookStyles.Catalog( book ), path => sources[ path ] = LiveRevisionSource( book, path ) );
         var use = await choose( book, usage );
         if ( use is null )
             return;
         if ( _closed || !ReferenceEquals( Session, session ) || !ReferenceEquals( book, session.Project.After ) || book.FindDocument( use.Path ) is null
-            || LiveStyleSource( book, use.Path ) != sources[ use.Path ] )
+            || LiveRevisionSource( book, use.Path ) != sources[ use.Path ] )
         {
             GlobalStatus.Text = UiText.StyleUsageContextChanged;
             return;

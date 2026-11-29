@@ -153,5 +153,23 @@ internal sealed partial class CoreSuite
             } ) );
             Check( targets.Suggestions( "one.xhtml" ).Contains( "#mark" ), "The link picker did not offer the anchor" );
         } );
+
+        await Test( "The next printed page label follows the preceding marker: Arabic keeps its width, Roman its case, other labels propose nothing",
+            () =>
+        {
+            Check( PageLabels.Next( "9" ) == "10" && PageLabels.Next( "009" ) == "010" && PageLabels.Next( "xiv" ) == "xv" && PageLabels.Next( "IX" ) == "X"
+                && PageLabels.Next( "Plate" ) is null && PageLabels.Next( "iiii" ) is null && PageLabels.Next( "Xi" ) is null,
+                "A next page label was wrong" );
+            const string head = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>P</title></head><body>";
+            var earlier = head + "<p><span epub:type='pagebreak' role='doc-pagebreak' id='p1' aria-label='xii'></span>Earlier.</p></body></html>";
+            var current = head + "<p>Start <span epub:type='pagebreak' role='doc-pagebreak' id='p2' aria-label='41'></span>then.</p></body></html>";
+            var caret = current.IndexOf( "Start", StringComparison.Ordinal );
+            var fromEarlier = PageLabels.Suggest( [ earlier ], current, caret );
+            var fromCurrent = PageLabels.Suggest( [ earlier ], current, current.IndexOf( "then", StringComparison.Ordinal ) );
+            var first = PageLabels.Suggest( [], head + "<p>None.</p></body></html>", 0 );
+            Check( fromEarlier == new PageLabelSuggestion( "xii", "xiii" ) && fromCurrent == new PageLabelSuggestion( "41", "42" ) && first == new PageLabelSuggestion( null, "1" ),
+                $"The preceding marker was not found in reading order: {fromEarlier} / {fromCurrent} / {first}" );
+            return Task.CompletedTask;
+        } );
     }
 }

@@ -2,11 +2,34 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private Task EditPageMarkerAsync() => RunContentDialogAsync( "insert-page",
+    private Task EditPageMarkerAsync() => EditPageMarkerAsync( "insert-page", null );
+
+    /// <summary>
+    /// Proposes the label after the preceding printed page marker in reading order for a new marker at the caret; a label
+    /// that is neither Arabic nor Roman proposes nothing, so the user enters it.
+    /// </summary>
+    private Task InsertNextPageMarkerAsync()
+    {
+        if ( Session.Project.After is not { } book || ActiveBuffer is not { } buffer )
+            return EditPageMarkerAsync( PageAutoIncrementCommand, null );
+        var path = buffer.Path;
+        string[] preceding = [ .. book.Documents.TakeWhile( document => document.Path != path ).Select( document => LiveRevisionSource( book, document.Path ) ) ];
+        return EditPageMarkerAsync( PageAutoIncrementCommand,
+            ( input, target ) => target.Existing ? target
+            : target with
+            {
+                Label = PageLabels.Suggest( preceding, input.Source.Text, Math.Max( input.Range.Anchor, input.Range.Active ) ).Next ?? ""
+            } );
+    }
+
+    private const string PageAutoIncrementCommand = "page-auto-increment";
+
+    private Task EditPageMarkerAsync( string command, Func<ContentSelection, SourcePageMarkerTarget, SourcePageMarkerTarget>? propose ) => RunContentDialogAsync( command,
         async ( context, work ) =>
     {
         var input = context.Selection;
-        var target = await DescribeContentAsync( input, work, SourcePageMarkers.Describe );
+        var described = await DescribeContentAsync( input, work, SourcePageMarkers.Describe );
+        var target = propose?.Invoke( input, described ) ?? described;
         if ( !Current() )
             return;
         var choice = await Dialogs.PageMarkerAsync( this, target, SourcePageMarkers.Allows( context.Profile, target ) );
@@ -26,6 +49,7 @@ public sealed partial class StudioWindow
     private void RegisterPageMarkerCommands()
     {
         _commandRouter.Register( "insert-page", EditPageMarkerAsync, () => ContentEditingUnavailable() );
+        _commandRouter.Register( PageAutoIncrementCommand, InsertNextPageMarkerAsync, () => ContentEditingUnavailable() );
         _commandRouter.Register( ThematicBreakCommand, InsertThematicBreakAsync, () => ContentEditingUnavailable() );
         _commandRouter.Register( AnchorCommand, InsertAnchorAsync, () => ContentEditingUnavailable() );
     }

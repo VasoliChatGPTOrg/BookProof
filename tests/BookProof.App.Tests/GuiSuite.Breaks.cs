@@ -81,5 +81,35 @@ internal sealed partial class GuiSuite
             Check( buffer.Draft == chapter, "Undo did not remove the anchor" );
             studio.CloseTestSession();
         } );
+
+        Test( "Auto-increment printed page proposes the label after the preceding marker, lets the user correct it and asks for nonnumeric labels",
+            () =>
+        {
+            const string chapter = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Pages</title></head><body>"
+                + "<p>One <span epub:type='pagebreak' role='doc-pagebreak' id='p1' aria-label='xii'></span>two three.</p><p>Plate <span epub:type='pagebreak' role='doc-pagebreak' id='p2' aria-label='Plate A'></span>after.</p></body></html>";
+            var studio = OpenRevisionSource( chapter );
+            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+            SourcePageMarkerTarget? offered = null;
+            studio.DialogAnswers.PageMarker = ( target, _ ) =>
+            {
+                offered = target;
+                return Task.FromResult<PageMarkerEdit?>( null );
+            };
+            PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", " three", 0 );
+            Execute( studio, "page-auto-increment" );
+            Check( offered is { Existing: false, Label: "xiii" } && buffer.Draft == chapter, "The Roman successor was not proposed or cancelling changed the draft: " + offered );
+
+            PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "after", 0 );
+            Execute( studio, "page-auto-increment" );
+            Check( offered is { Label: "" }, "A nonnumeric label was guessed: " + offered );
+
+            PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", " three", 0 );
+            studio.DialogAnswers.PageMarker = ( target, _ ) => Task.FromResult<PageMarkerEdit?>( new( "XIV", target.Id ) );
+            Execute( studio, "page-auto-increment" );
+            Check( buffer.Draft.Contains( "aria-label=\"XIV\"", StringComparison.Ordinal ) && buffer.Draft.Contains( "aria-label='xii'", StringComparison.Ordinal )
+                && System.Text.RegularExpressions.Regex.Matches( buffer.Draft, "doc-pagebreak" ).Count == 3,
+                "The corrected marker was not inserted: " + buffer.Draft );
+            studio.CloseTestSession();
+        } );
     }
 }

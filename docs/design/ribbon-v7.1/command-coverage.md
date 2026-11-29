@@ -4,7 +4,7 @@ The native shell exposes 449 recorded placements and aliases across 342 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 269 | 6 | 67 | 73 |
+| 270 | 6 | 66 | 72 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -216,7 +216,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | References / TOC entry | `toc` | Editable revision at a valid caret | `StudioWindow.Contents` | Implemented |
 | Structure / Page marker | `insert-page` | Editable revision at a valid caret | `StudioWindow.PageMarkers` | Implemented |
 | Structure / Page marker options / Insert marker | `insert-page` | Editable revision at a valid caret | `StudioWindow.PageMarkers` | Implemented |
-| Structure / Page marker options / Auto increment | `page-auto-increment` | Editable | `StudioWindow.TableEditing` | Missing [#271](https://github.com/VasoliChatGPTOrg/BookProof/issues/271) |
+| Structure / Page marker options / Auto increment | `page-auto-increment` | Editable | `StudioWindow.TableEditing` | Implemented [#271](https://github.com/VasoliChatGPTOrg/BookProof/issues/271) |
 | Structure / Page marker options / Use PDF page… | `page-from-pdf` | Editable | `StudioWindow.TableEditing` | Missing [#272](https://github.com/VasoliChatGPTOrg/BookProof/issues/272) |
 | Structure / Section break | `insert-section-break` | Editable | `StudioWindow.TableEditing` | Missing [#267](https://github.com/VasoliChatGPTOrg/BookProof/issues/267) |
 | Structure / Thematic break | `insert-thematic-break` | Editable | `StudioWindow.TableEditing` | Implemented [#268](https://github.com/VasoliChatGPTOrg/BookProof/issues/268) |
