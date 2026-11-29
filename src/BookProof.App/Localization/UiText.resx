@@ -6576,4 +6576,10 @@ Revision: {1}</value>
   <data name="ReviewReportExported" xml:space="preserve">
     <value>Review report exported: {0} differences ({1} unresolved, {2} reviewed, {3} skipped, {4} restored).</value>
   </data>
+  <data name="NormalizeWhitespaceKeepNonbreaking" xml:space="preserve">
+    <value>Keep nonbreaking spaces</value>
+  </data>
+  <data name="NormalizeWhitespaceIncludeNonbreaking" xml:space="preserve">
+    <value>Include nonbreaking spaces</value>
+  </data>
 </root>

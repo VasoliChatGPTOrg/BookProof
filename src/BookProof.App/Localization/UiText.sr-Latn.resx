@@ -6576,4 +6576,10 @@ Revizija: {1}</value>
   <data name="ReviewReportExported" xml:space="preserve">
     <value>Izveštaj o pregledu je izvezen: {0} razlika ({1} nerešenih, {2} pregledanih, {3} preskočenih, {4} vraćenih).</value>
   </data>
+  <data name="NormalizeWhitespaceKeepNonbreaking" xml:space="preserve">
+    <value>Sačuvaj neprelomive razmake</value>
+  </data>
+  <data name="NormalizeWhitespaceIncludeNonbreaking" xml:space="preserve">
+    <value>Uključi neprelomive razmake</value>
+  </data>
 </root>

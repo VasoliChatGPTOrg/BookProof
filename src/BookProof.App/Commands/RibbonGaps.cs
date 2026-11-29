@@ -54,7 +54,6 @@ internal static class RibbonGaps
         new( "autocorrect-options", UiText.RibbonAutocorrectOptions, UiText.Review, RibbonEligibility.Revision, 304 ),
         new( "dehyphenate", UiText.RibbonDehyphenate, UiText.Review, RibbonEligibility.Revision, 305 ),
         new( "cleanup-ligatures", UiText.RibbonCleanUpLigaturesInScope, UiText.Review, RibbonEligibility.Revision, 306 ),
-        new( "cleanup-whitespace", UiText.RibbonWhitespaceCleanup, UiText.Review, RibbonEligibility.Revision, 308 ),
         new( "cleanup-mixed", UiText.RibbonMixedAlphabets, UiText.Review, RibbonEligibility.Revision, 309 ),
         new( "cleanup-repeated", UiText.RibbonRepeatedText, UiText.Review, RibbonEligibility.Revision, 310 ),
         new( "cleanup-confusables", UiText.RibbonConfusableCharacters, UiText.Review, RibbonEligibility.Revision, 311 ),

@@ -22,6 +22,12 @@ internal sealed partial class GuiSuite
             const string html = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Ligatures</title></head><body><p>ﬀ <em>ﬁ</em> co\u00adpy</p></body></html>";
             CheckTextTransform( html, "ﬀ", "ﬁ", "expand-ligatures", "ﬀ fi co\u00adpy", skipFirst: true );
         } );
+        Test( "Whitespace preview collapses selected Unicode spaces and retains nonbreaking spacing",
+            () =>
+        {
+            const string html = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Whitespace</title></head><body><p>Keep together  now</p></body></html>";
+            CheckTextTransform( html, "Keep", "now", "cleanup-whitespace", "Keep together now" );
+        } );
     }
 
     private void CheckTextTransform( string html, string start, string end, string command, string expected, bool skipFirst = false )

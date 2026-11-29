@@ -123,14 +123,16 @@ public sealed partial class StudioWindow
                 Current );
         } );
 
+    private static ( int Start, int End, string Scope ) ReviewTextScope( ContentSelection input ) =>
+        input.Range.Anchor != input.Range.Active
+            ? ( input.Range.Anchor, input.Range.Active, UiText.OptimizationSelection )
+            : ( 0, input.Source.Text.Length, UiText.OptimizationCurrentHtml );
+
     private Task PreviewNormalizationAsync() => PreviewTextTransformAsync( "cleanup-unicode",
         UiText.RibbonUnicodeNormalization,
         ( input, ct ) =>
         {
-            var selected = input.Range.Anchor != input.Range.Active;
-            var start = selected ? input.Range.Anchor : 0;
-            var end = selected ? input.Range.Active : input.Source.Text.Length;
-            var scope = selected ? UiText.OptimizationSelection : UiText.OptimizationCurrentHtml;
+            var ( start, end, scope ) = ReviewTextScope( input );
             return new[]
             {
                 ( TextTransform.Compose, UiText.NormalizationCompose ), ( TextTransform.Decompose, UiText.NormalizationDecompose )
@@ -146,8 +148,25 @@ public sealed partial class StudioWindow
             UiText.OptimizationSelection ) ],
         selectOccurrences: true );
 
+    private Task PreviewWhitespaceAsync() => PreviewTextTransformAsync( "cleanup-whitespace",
+        UiText.RibbonWhitespaceCleanup,
+        ( input, ct ) =>
+        {
+            var ( start, end, scope ) = ReviewTextScope( input );
+            return
+            [
+                Choice( false, UiText.NormalizeWhitespaceKeepNonbreaking ),
+                Choice( true, UiText.NormalizeWhitespaceIncludeNonbreaking )
+            ];
+
+            ViewChoice<SourceCleanupPreview> Choice( bool includeNonbreaking, string caption ) => new(
+                SourceTextTransform.PreviewWhitespace( input.Source.Text, start, end, input.Source.Book, input.Source.Buffer.Path, includeNonbreaking, ct ),
+                UiText.Format( UiText.TwoPartDetail, caption, scope ) );
+        } );
+
     private void RegisterTypographyCommands()
     {
+        _commandRouter.Register( "cleanup-whitespace", PreviewWhitespaceAsync, ContentEditingUnavailable );
         _commandRouter.Register( "expand-ligatures", PreviewLigaturesAsync, InlineFormattingUnavailable );
         _commandRouter.Register( "cleanup-unicode", PreviewNormalizationAsync, ContentEditingUnavailable );
         _commandRouter.Register( [ "change-case", .. CaseCommands.Select( option => option.Id ) ], PreviewCaseAsync, _ => InlineFormattingUnavailable() );

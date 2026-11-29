@@ -4,6 +4,7 @@ internal sealed partial class CoreSuite
     {
         await Test( "Sentence case follows Serbian digraphs across inline tags", CheckSentenceCase );
         await Test( "Canonical normalization preserves IDs links and code examples", CheckNormalization );
+        await Test( "Unicode whitespace cleanup keeps nonbreaking space and CSS-defined preservation when requested", CheckWhitespace );
     }
 
     private Task CheckSentenceCase()
@@ -26,5 +27,18 @@ internal sealed partial class CoreSuite
         var reversed = SourceTextTransform.Preview( composed.After, 0, composed.After.Length, TextTransform.Decompose );
         Check( reversed.After == source );
         return Task.CompletedTask;
+    }
+
+    private async Task CheckWhitespace()
+    {
+        const string preserved = "<p style='white-space:pre-wrap'>keep   exactly</p>";
+        var source = XhtmlSource( "<p>Join&#160;terms   on\nthis line</p>" + preserved + "<pre>Keep   code</pre>" );
+        var book = await Html( "<p>Baseline</p>" );
+        var path = book.AllDocuments.Single().Path;
+        var keep = SourceTextTransform.PreviewWhitespace( source, 0, source.Length, book, path, false );
+        Check( keep.After.Contains( "Join&#160;terms on this line", StringComparison.Ordinal ) );
+        Check( keep.After.Contains( preserved, StringComparison.Ordinal ) && keep.After.Contains( "<pre>Keep   code</pre>", StringComparison.Ordinal ) );
+        var include = SourceTextTransform.PreviewWhitespace( source, 0, source.Length, book, path, true );
+        Check( include.After.Contains( "Join terms on this line", StringComparison.Ordinal ) );
     }
 }

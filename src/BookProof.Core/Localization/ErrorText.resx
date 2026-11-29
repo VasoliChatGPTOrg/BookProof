@@ -1307,4 +1307,7 @@ AFTER
   <data name="TheComparisonReviewReportMustUseADifferentPath" xml:space="preserve">
     <value>The comparison review report must use a different path from the original, revision, PDF, or project input.</value>
   </data>
+  <data name="WhitespaceNormalizationChange" xml:space="preserve">
+    <value>Normalize whitespace</value>
+  </data>
 </root>

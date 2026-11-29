@@ -1307,4 +1307,7 @@ POSLE
   <data name="TheComparisonReviewReportMustUseADifferentPath" xml:space="preserve">
     <value>Izveštaj o pregledu poređenja mora koristiti drugu putanju od originala, revizije, PDF-a ili projekta.</value>
   </data>
+  <data name="WhitespaceNormalizationChange" xml:space="preserve">
+    <value>Normalizuj razmake</value>
+  </data>
 </root>
