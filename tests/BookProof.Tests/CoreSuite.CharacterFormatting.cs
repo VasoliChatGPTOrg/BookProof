@@ -15,6 +15,13 @@ internal sealed partial class CoreSuite
             var source = XhtmlSource( "<p><a id='anchor' href='#anchor'><sub id='original'>ABČ😀D</sub></a></p>" );
             var start = source.IndexOf( "Č😀", StringComparison.Ordinal );
             var result = SourceInlineFormatting.Toggle( source, start, start + "Č😀".Length, InlineFormat.Superscript );
+            var state = SourceInlineFormatting.Inspect( source, start, start + "Č😀".Length );
+            Check( state.Common.HasFlag( InlineFormat.Subscript ) );
+            var mixedSource = XhtmlSource( "<p><sub>low</sub> and <sup>high</sup></p>" );
+            var low = mixedSource.IndexOf( "low", StringComparison.Ordinal );
+            var high = mixedSource.IndexOf( "high", StringComparison.Ordinal ) + "high".Length;
+            var mixed = SourceInlineFormatting.Inspect( mixedSource, low, high );
+            Check( mixed.Common == InlineFormat.None && mixed.Present == ( InlineFormat.Superscript | InlineFormat.Subscript ) );
             var parsed = XDocument.Parse( result.Text );
             Check( parsed.Descendants().Single( element => element.Name.LocalName == "sup" ).Value == "Č😀" );
             Check( parsed.Descendants().Where( element => element.Name.LocalName == "sub" ).Select( element => element.Value ).SequenceEqual( [ "AB", "D" ] ) );

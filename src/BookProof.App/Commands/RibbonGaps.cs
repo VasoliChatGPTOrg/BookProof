@@ -11,7 +11,6 @@ internal static class RibbonGaps
 {
     internal static RibbonGap[] Create() =>
     [
-        new( "script-sub", UiText.RibbonSubscript, UiText.Home, RibbonEligibility.Selection, 241 ),
         new( "change-case", UiText.RibbonChangeCase, UiText.Home, RibbonEligibility.Selection, 242 ),
         new( "expand-ligatures", UiText.RibbonLigatures, UiText.Home, RibbonEligibility.Selection, 244 ),
         new( "style-from-selection", UiText.RibbonCreateStyleFromSelection, UiText.Styles, RibbonEligibility.Revision, 247 ),

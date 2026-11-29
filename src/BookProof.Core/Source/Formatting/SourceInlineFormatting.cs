@@ -30,6 +30,20 @@ public static class SourceInlineFormatting
         return range.Selected[ 0 ].Ancestors.Aggregate( InlineFormat.None, ( formats, element ) => formats | InlineFormats.ForTag( element.Local ) );
     }
 
+    public static ( InlineFormat Common, InlineFormat Present ) Inspect( string source, int anchor, int active, CancellationToken ct = default )
+    {
+        var selection = ReadSelection( source, anchor, active, false, ct );
+        var common = InlineFormats.All;
+        var present = InlineFormat.None;
+        foreach ( var run in selection.Selected )
+        {
+            var formats = run.Ancestors.Aggregate( InlineFormat.None, ( flags, element ) => flags | InlineFormats.ForTag( element.Local ) );
+            common &= formats;
+            present |= formats;
+        }
+        return ( common, present );
+    }
+
     public static SourceStructureResult Clear( string source, int anchor, int active, CancellationToken ct = default )
     {
         var result = new SourceStructureResult( source, anchor, active );

@@ -9,8 +9,12 @@ internal sealed partial class GuiSuite
         {
             foreach ( var ( command, format ) in new[]
             {
-                ( "bold", InlineFormat.Bold ), ( "italic", InlineFormat.Italic ),
-                ( "underline", InlineFormat.Underline ), ( "strikethrough", InlineFormat.Strikethrough ), ( "script-super", InlineFormat.Superscript )
+                ( "bold", InlineFormat.Bold ),
+                ( "italic", InlineFormat.Italic ),
+                ( "underline", InlineFormat.Underline ),
+                ( "strikethrough", InlineFormat.Strikethrough ),
+                ( "script-super", InlineFormat.Superscript ),
+                ( "script-sub", InlineFormat.Subscript )
             } )
             {
                 Test( $"{mode} toggles mixed {command} selections through the ribbon and shared draft history",
@@ -133,6 +137,7 @@ internal sealed partial class GuiSuite
         InlineFormat.Italic => run.FontStyle == FontStyle.Italic,
         InlineFormat.Underline => run.TextDecorations?.Any( decoration => decoration.Location == TextDecorationLocation.Underline ) == true,
         InlineFormat.Superscript => run.BaselineAlignment == BaselineAlignment.Superscript,
+        InlineFormat.Subscript => run.BaselineAlignment == BaselineAlignment.Subscript,
         _ => run.TextDecorations?.Any( decoration => decoration.Location == TextDecorationLocation.Strikethrough ) == true
     };
 
@@ -142,6 +147,7 @@ internal sealed partial class GuiSuite
         InlineFormat.Italic => span.Slant == FontStyle.Italic,
         InlineFormat.Underline => span.Decorations?.Any( decoration => decoration.Location == TextDecorationLocation.Underline ) == true,
         InlineFormat.Superscript => span.Baseline == BaselineAlignment.Superscript,
+        InlineFormat.Subscript => span.Baseline == BaselineAlignment.Subscript,
         _ => span.Decorations?.Any( decoration => decoration.Location == TextDecorationLocation.Strikethrough ) == true
     };
 }
