@@ -6399,4 +6399,22 @@ Revizija: {1}</value>
   <data name="ReviewBatchWholeBookFilters" xml:space="preserve">
     <value>Sadržaj poređenja: {0}. Trenutni red prikazuje {1} izmena. Grupa uključuje i izmene skrivene filterima reda.</value>
   </data>
+  <data name="StyleMergeSurvivor" xml:space="preserve">
+    <value>Stil koji ostaje</value>
+  </data>
+  <data name="StyleMergeMembers" xml:space="preserve">
+    <value>Stilovi koji se spajaju u njega</value>
+  </data>
+  <data name="StyleMergeAction" xml:space="preserve">
+    <value>Spoji</value>
+  </data>
+  <data name="StyleMergeSummary" xml:space="preserve">
+    <value>Referenci prelazi na stil koji ostaje: {0}; definicija napušta katalog: {1}.</value>
+  </data>
+  <data name="StyleMergeHelp" xml:space="preserve">
+    <value>Stilovi koji definišu istu oznaku sa istim svojstvima su unapred označeni. Naslovi, citati i druge uloge ostaju odvojeni ako ih ne označite.</value>
+  </data>
+  <data name="StylesMerged" xml:space="preserve">
+    <value>Spojeno stilova u {1}: {0}; premešteno referenci: {2}, a Poništi ih vraća.</value>
+  </data>
 </root>

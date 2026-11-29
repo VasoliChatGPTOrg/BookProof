@@ -410,6 +410,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "remove-unused-styles", RemoveUnusedStylesAsync, RevisionUnavailable );
         _commandRouter.Register( "find-style-instances", FindStyleInstancesAsync, RevisionUnavailable );
         _commandRouter.Register( "replace-style", ReplaceStyleAsync, RevisionUnavailable );
+        _commandRouter.Register( "merge-styles", MergeStylesAsync, RevisionUnavailable );
         _commandRouter.Register( RenameStyleCommand, () => RenameNamedStyleAsync( _selectedStyleId ), RevisionUnavailable );
         _commandRouter.RegisterPrefix( RenameStylePrefix, id => RenameNamedStyleAsync( id[ RenameStylePrefix.Length .. ] ), RevisionUnavailable );
         _commandRouter.Register( BookThemesCommand, ManageBookThemesAsync, RevisionUnavailable );

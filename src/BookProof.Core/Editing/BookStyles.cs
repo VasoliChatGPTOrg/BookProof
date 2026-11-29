@@ -344,6 +344,9 @@ public static class BookStyles
         return renamed;
     }
 
+    /// <summary>Removes owned definitions whose references the caller has already moved, in one catalog write.</summary>
+    internal static void RemoveDefinitions( Book book, IReadOnlyCollection<string> ids ) => SaveCatalog( book, ReadManaged( book ).Styles.Where( style => !ids.Contains( style.Id ) ) );
+
     /// <summary>Refuses a name that another style of the catalog already shows, ignoring case.</summary>
     internal static void RequireUniqueName( IReadOnlyList<NamedStyle> catalog, string id, string name )
     {

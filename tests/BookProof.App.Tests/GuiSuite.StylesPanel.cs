@@ -31,6 +31,15 @@ internal sealed partial class GuiSuite
         return buffer;
     }
 
+    /// <summary>The Styles chapter open in the Revision with one saved user style named <paramref name="name"/>.</summary>
+    private ( StudioWindow Studio, NamedStyle Style ) OpenWithUserStyle( string name )
+    {
+        var studio = OpenRevisionSource( StylesPanelChapter );
+        var style = BookStyles.CreateUserStyle( BookStyles.Defaults[ 0 ], name );
+        Pump( studio.Session.ModifyStyleAsync( style ) );
+        return ( studio, style );
+    }
+
     private void StylesPanelChecks()
     {
         Test( "The Styles panel lists the book's styles with their use, applies them through the gallery commands and docks apart from the Inspector",
@@ -216,9 +225,7 @@ internal sealed partial class GuiSuite
         Test( "Rename style keeps the style's identity and selector across every spine file, refuses collisions and book classes, and undoes in one step",
             () =>
         {
-            var studio = OpenRevisionSource( StylesPanelChapter );
-            var lead = BookStyles.CreateUserStyle( BookStyles.Defaults[ 0 ], "Lead" );
-            Pump( studio.Session.ModifyStyleAsync( lead ) );
+            var ( studio, lead ) = OpenWithUserStyle( "Lead" );
             Pump( studio.Session.ApplyStyleAsync( new ParagraphSelection( BookSide.Revision, "book.xhtml", 2, studio.Session.Open( BookSide.Revision, "book.xhtml" ).Revision ), lead.Id ) );
             Pump( studio.RefreshLiveAsync() );
             Dictionary<string, string> Documents() => studio.Session.Project.After!.AllDocuments.ToDictionary( document => document.Path, document => studio.Session.Project.After!.GetDocumentSource( document.Path ) );
@@ -298,6 +305,47 @@ internal sealed partial class GuiSuite
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == linked && buffer.Draft.Contains( "Drafted" ) && buffer.Modified
                 && studio.GlobalStatus.Text!.Contains( BookProof.Core.Localization.ErrorText.Format( BookProof.Core.Localization.ErrorText.StyleReplacementBlockedByDrafts, "book.xhtml" ) ),
                 "A replacement went through a document with a pending draft: " + studio.GlobalStatus.Text );
+            studio.CloseTestSession();
+        } );
+
+        Test( "Merge styles proposes only same-tag look-alikes, moves the merged references to the survivor and removes the merged definition in one step",
+            () =>
+        {
+            var ( studio, lead ) = OpenWithUserStyle( "Lead" );
+            var copy = BookStyles.CreateUserStyle( BookStyles.Defaults[ 0 ], "Lead copy" );
+            Pump( studio.Session.ModifyStyleAsync( copy ) );
+            foreach ( var ( style, index ) in new[] { ( lead, 0 ), ( copy, 2 ) } )
+            {
+                Pump( studio.Session.ApplyStyleAsync( new ParagraphSelection( BookSide.Revision, "book.xhtml", index, studio.Session.Open( BookSide.Revision, "book.xhtml" ).Revision ), style.Id ) );
+            }
+
+            Pump( studio.RefreshLiveAsync() );
+            var baseline = Snapshot( studio.Session.Project.After! );
+            var undoDepth = studio.Session.HistoryCount;
+            ImmutableArray<ImmutableArray<NamedStyle>> offered = [];
+            StyleMergePreview? previewed = null;
+            studio.DialogAnswers.StyleMerge = ( candidates, preview ) =>
+            {
+                offered = candidates;
+                previewed = preview( lead.Id, [ copy.Id ] );
+                return Task.FromResult<StyleMergeChoice?>( null );
+            };
+            Execute( studio, "merge-styles" );
+            var group = offered.Single( candidate => candidate.Any( style => style.Id == lead.Id ) );
+            Check( group.Any( style => style.Id == copy.Id ) && group.All( style => style.Tag == lead.Tag ) && offered.All( candidate => candidate.Select( style => style.Tag ).Distinct().Count() == 1 ),
+                "Merge candidates mixed tags or missed the look-alike style" );
+            Check( previewed is { Replaced: 1 } && previewed.Removed.Single().Id == copy.Id && Preserved( studio.Session.Project.After!, baseline ) && studio.Session.HistoryCount == undoDepth,
+                "The merge preview was wrong or cancelling changed the book" );
+
+            studio.DialogAnswers.StyleMerge = ( _, _ ) => Task.FromResult<StyleMergeChoice?>( new( lead.Id, [ copy.Id ] ) );
+            Execute( studio, "merge-styles" );
+            var book = studio.Session.Project.After!;
+            var counts = StyleUsage.Counts( book, BookStyles.Catalog( book ) );
+            Check( counts[ lead.Id ] == 2 && BookStyles.Catalog( book ).All( style => style.Id != copy.Id ) && studio.Session.HistoryCount == undoDepth + 1
+                && studio.GlobalStatus.Text == UiText.Format( UiText.StylesMerged, 1, "Lead", 1 ),
+                "The merge did not move the reference and remove the copy in one step: " + studio.GlobalStatus.Text );
+            Execute( studio, "undo" );
+            Check( Preserved( studio.Session.Project.After!, baseline ), "Undo did not restore the merged style" );
             studio.CloseTestSession();
         } );
     }

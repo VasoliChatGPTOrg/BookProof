@@ -85,6 +85,29 @@ public sealed partial class EditingSession
         return StyleTransactionAsync( book => StyleReplacement.Apply( book, preview ), ct );
     }
 
+    /// <summary>Groups of styles that define the same tag with the same properties.</summary>
+    public ImmutableArray<ImmutableArray<NamedStyle>> StyleMergeCandidates()
+        => StyleMerge.Candidates( Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionEPUBFirst ) );
+
+    /// <summary>Previews merging the chosen styles into the survivor across the book, without changing anything.</summary>
+    public StyleMergePreview PreviewStyleMerge( string survivorId, IReadOnlyCollection<string> mergedIds )
+        => StyleMerge.Preview( Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionEPUBFirst ),
+            survivorId,
+            mergedIds,
+            Buffers.Where( buffer => buffer.Side == BookSide.Revision && buffer.Modified ).Select( buffer => buffer.Path ),
+            ChangeVersion );
+
+    /// <summary>Merges the previewed styles as one undoable transaction after checking that the book did not change since.</summary>
+    public Task MergeStylesAsync( StyleMergePreview preview, CancellationToken ct = default )
+    {
+        if ( preview.Version != ChangeVersion )
+        {
+            throw new BookOperationRefusedException( ErrorText.StyleUpdateTargetChanged );
+        }
+
+        return StyleTransactionAsync( book => StyleMerge.Apply( book, preview ), ct );
+    }
+
     /// <summary>Renames a named style as one undoable revision transaction without changing its selector.</summary>
     public Task RenameStyleAsync( string id, string name, CancellationToken ct = default )
         => StyleTransactionAsync( book => BookStyles.Rename( book, id, name ), ct );

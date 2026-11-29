@@ -61,16 +61,27 @@ internal static class StyleReplacement
 
     internal static void Apply( Book book, StyleReplacementPreview preview )
     {
-        if ( !preview.DraftConflicts.IsEmpty )
+        RequireChange( preview.DraftConflicts, preview.Replaced > 0 );
+        Replace( book, preview );
+    }
+
+    /// <summary>Refuses a replacement or merge whose scope has pending drafts or that would change nothing.</summary>
+    internal static void RequireChange( ImmutableArray<string> draftConflicts, bool changes )
+    {
+        if ( !draftConflicts.IsEmpty )
         {
-            throw new BookOperationRefusedException( ErrorText.Format( ErrorText.StyleReplacementBlockedByDrafts, string.Join( ", ", preview.DraftConflicts ) ) );
+            throw new BookOperationRefusedException( ErrorText.Format( ErrorText.StyleReplacementBlockedByDrafts, string.Join( ", ", draftConflicts ) ) );
         }
 
-        if ( preview.Replaced == 0 )
+        if ( !changes )
         {
             throw new BookOperationRefusedException( ErrorText.NoStyleReferencesToReplace );
         }
+    }
 
+    /// <summary>Changes the previewed class references; callers have already refused drafts and empty replacements.</summary>
+    internal static void Replace( Book book, StyleReplacementPreview preview )
+    {
         foreach ( var document in Scope( book, preview.Path ).Where( document => preview.Matches.Any( match => match.Replaced && match.Path == document.Path ) ) )
         {
             document.Edit( dom =>

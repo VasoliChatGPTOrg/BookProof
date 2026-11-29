@@ -1253,4 +1253,7 @@ AFTER
   <data name="ExpandPresentationLigature" xml:space="preserve">
     <value>Expand presentation ligature</value>
   </data>
+  <data name="ChooseStylesToMerge" xml:space="preserve">
+    <value>Choose at least one style to merge, other than the surviving style.</value>
+  </data>
 </root>

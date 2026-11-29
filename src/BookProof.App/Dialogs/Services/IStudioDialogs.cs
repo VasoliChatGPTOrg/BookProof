@@ -29,7 +29,9 @@ internal interface IStudioDialogs
 
     Task<string?> RenameStyleAsync( Window owner, NamedStyle style );
 
-    Task<StyleReplacementChoice?> StyleReplacementAsync( Window owner, IReadOnlyList<NamedStyle> styles, string? selectedStyleId, string? activePath, Func<string, string, string?, StyleReplacementPreview> preview );
+    Task<StyleMergeChoice?> StyleMergeAsync( Window owner, StyleCatalogRequest catalog, ImmutableArray<ImmutableArray<NamedStyle>> candidates, Func<string, IReadOnlyCollection<string>, StyleMergePreview> preview );
+
+    Task<StyleReplacementChoice?> StyleReplacementAsync( Window owner, StyleCatalogRequest catalog, string? activePath, Func<string, string, string?, StyleReplacementPreview> preview );
 
     Task<StyleFromSelectionChoice?> StyleFromSelectionAsync( Window owner, StyleSeed seed, string suggestedName );
 

@@ -1,0 +1,83 @@
+namespace BookProof.App.Dialogs;
+
+/// <summary>The surviving style and the styles merged into it.</summary>
+internal sealed record StyleMergeChoice( string SurvivorId, ImmutableArray<string> MergedIds );
+
+/// <summary>
+/// Chooses a surviving style and the styles to merge into it. Styles that define the survivor's tag with its properties
+/// start checked; any other style, such as a heading or quotation that only looks alike, is merged only when checked. The
+/// preview counts the moved references and the definitions that leave the catalog.
+/// </summary>
+internal sealed class StyleMergeDialog : StyleCatalogDialog
+{
+    internal StyleMergeDialog( StyleCatalogRequest catalog, ImmutableArray<ImmutableArray<NamedStyle>> candidates, Func<string, IReadOnlyCollection<string>, StyleMergePreview> preview )
+    {
+        var styles = catalog.Styles;
+        Title = UiText.RibbonMergeSimilarStyles;
+        Classes.Add( "studio-style-merge-dialog" );
+        var options = StyleOptions( catalog );
+        var initial = styles.FirstOrDefault( style => style.Id == catalog.SelectedStyleId && candidates.Any( group => group.Any( member => member.Id == style.Id ) ) )
+            ?? candidates.FirstOrDefault().FirstOrDefault() ?? styles[ 0 ];
+        var survivor = ChoiceField( "StyleMergeSurvivor", options, initial, UiText.StyleMergeSurvivor );
+        var merged = new StackPanel
+        {
+            Classes = { "studio-dialog-form" }
+        };
+        var status = Register( "StyleMergeStatus", StudioControls.WrappedText( "" ) );
+        StyleMergeChoice? choice = null;
+        var merge = PrimaryButton( UiText.StyleMergeAction, () => choice );
+        Register( "StyleMergeMerge", merge );
+        CheckBox[] boxes = [];
+        void Refresh()
+        {
+            choice = null;
+            var keep = ( ( DialogOption<NamedStyle> ) survivor.SelectedItem! ).Value;
+            string[] ids = [ .. boxes.Where( box => box.IsChecked == true && ( string ) box.Tag! != keep.Id ).Select( box => ( string ) box.Tag! ) ];
+            try
+            {
+                var result = preview( keep.Id, ids );
+                status.Text = PreviewStatus( result.DraftConflicts, UiText.Format( UiText.StyleMergeSummary, result.Replaced, result.Removed.Length ) );
+                if ( result.DraftConflicts.IsEmpty && ( result.Replaced > 0 || !result.Removed.IsEmpty ) )
+                {
+                    choice = new( keep.Id, [ .. ids ] );
+                }
+            }
+            catch ( BookOperationRefusedException refused )
+            {
+                status.Text = refused.Message;
+            }
+
+            merge.IsEnabled = choice is not null;
+        }
+
+        void Rebuild()
+        {
+            var keep = ( ( DialogOption<NamedStyle> ) survivor.SelectedItem! ).Value;
+            var group = candidates.FirstOrDefault( candidate => candidate.Any( member => member.Id == keep.Id ) );
+            boxes = [ .. styles.Where( style => style.Id != keep.Id ).Select( style => new CheckBox
+            {
+                Content = BookStyles.DisplayName( style ),
+                Tag = style.Id,
+                IsChecked = !group.IsDefault && group.Any( member => member.Id == style.Id )
+            } ) ];
+            merged.Children.Clear();
+            merged.Children.AddRange( boxes );
+            foreach ( var box in boxes )
+            {
+                box.IsCheckedChanged += ( _, _ ) => Refresh();
+            }
+
+            Refresh();
+        }
+
+        survivor.SelectionChanged += ( _, _ ) => Rebuild();
+        Rebuild();
+        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.StyleMergeHelp ), StudioControls.Text( UiText.StyleMergeSurvivor ), survivor ],
+            merge,
+            new StackPanel
+            {
+                Classes = { "studio-dialog-form" },
+                Children = { StudioControls.Text( UiText.StyleMergeMembers ), merged, status }
+            } );
+    }
+}

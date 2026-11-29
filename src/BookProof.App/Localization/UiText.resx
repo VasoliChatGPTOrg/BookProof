@@ -6399,4 +6399,22 @@ Revision: {1}</value>
   <data name="ReviewBatchWholeBookFilters" xml:space="preserve">
     <value>Comparison content: {0}. The current queue shows {1} changes. This batch includes changes hidden by queue filters.</value>
   </data>
+  <data name="StyleMergeSurvivor" xml:space="preserve">
+    <value>Surviving style</value>
+  </data>
+  <data name="StyleMergeMembers" xml:space="preserve">
+    <value>Styles to merge into it</value>
+  </data>
+  <data name="StyleMergeAction" xml:space="preserve">
+    <value>Merge</value>
+  </data>
+  <data name="StyleMergeSummary" xml:space="preserve">
+    <value>{0} references move to the surviving style; {1} definitions leave the catalog.</value>
+  </data>
+  <data name="StyleMergeHelp" xml:space="preserve">
+    <value>Styles that define the same tag with the same properties start checked. Headings, quotations and other roles stay separate unless you check them.</value>
+  </data>
+  <data name="StylesMerged" xml:space="preserve">
+    <value>Merged {0} styles into {1}; {2} references moved, and Undo restores them.</value>
+  </data>
 </root>

@@ -1253,4 +1253,7 @@ POSLE
   <data name="ExpandPresentationLigature" xml:space="preserve">
     <value>Razloži tipografsku ligaturu</value>
   </data>
+  <data name="ChooseStylesToMerge" xml:space="preserve">
+    <value>Izaberite bar jedan stil za spajanje, različit od stila koji ostaje.</value>
+  </data>
 </root>

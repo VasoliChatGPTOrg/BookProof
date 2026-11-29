@@ -62,10 +62,15 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     public Task<string?> RenameStyleAsync( Window owner, NamedStyle style ) => RenameStyle?.Invoke( style ) ?? _native.RenameStyleAsync( owner, style );
 
+    public Func<ImmutableArray<ImmutableArray<NamedStyle>>, Func<string, IReadOnlyCollection<string>, StyleMergePreview>, Task<StyleMergeChoice?>>? StyleMerge { get; set; }
+
+    public Task<StyleMergeChoice?> StyleMergeAsync( Window owner, StyleCatalogRequest catalog, ImmutableArray<ImmutableArray<NamedStyle>> candidates, Func<string, IReadOnlyCollection<string>, StyleMergePreview> preview )
+        => StyleMerge?.Invoke( candidates, preview ) ?? _native.StyleMergeAsync( owner, catalog, candidates, preview );
+
     public Func<Func<string, string, string?, StyleReplacementPreview>, Task<StyleReplacementChoice?>>? StyleReplacement { get; set; }
 
-    public Task<StyleReplacementChoice?> StyleReplacementAsync( Window owner, IReadOnlyList<NamedStyle> styles, string? selectedStyleId, string? activePath, Func<string, string, string?, StyleReplacementPreview> preview )
-        => StyleReplacement?.Invoke( preview ) ?? _native.StyleReplacementAsync( owner, styles, selectedStyleId, activePath, preview );
+    public Task<StyleReplacementChoice?> StyleReplacementAsync( Window owner, StyleCatalogRequest catalog, string? activePath, Func<string, string, string?, StyleReplacementPreview> preview )
+        => StyleReplacement?.Invoke( preview ) ?? _native.StyleReplacementAsync( owner, catalog, activePath, preview );
 
     public Func<StyleSeed, Task<StyleFromSelectionChoice?>>? StyleFromSelection { get; set; }
 

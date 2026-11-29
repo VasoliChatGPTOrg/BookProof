@@ -15,6 +15,23 @@ public sealed partial class StudioWindow
     private bool StyleManagementCurrent( StyleManagementContext context ) => !_closed && ReferenceEquals( Session, context.Session )
         && ReferenceEquals( context.Book, Session.Project.After ) && context.Version == Session.ChangeVersion;
 
+    private StyleCatalogRequest StyleCatalog( StyleManagementContext context ) => new( BookStyles.Catalog( context.Book ), _selectedStyleId );
+
+    /// <summary>The dialog's choice when it is still the latest operation and the book it was made for is still current.</summary>
+    private async Task<T?> CurrentStyleChoiceAsync<T>( LatestOperation.Ticket work, StyleManagementContext context, Task<T?> dialog ) where T : class
+    {
+        var choice = await dialog;
+        if ( choice is null || !work.IsCurrent )
+            return null;
+        if ( !StyleManagementCurrent( context ) )
+        {
+            GlobalStatus.Text = UiText.BookStyleTargetChanged;
+            return null;
+        }
+
+        return choice;
+    }
+
     private static IEnumerable<CommandDefinition> NamedStyleCommands( NamedStyle style )
     {
         var name = BookStyles.DisplayName( style );
@@ -84,18 +101,34 @@ public sealed partial class StudioWindow
     {
         var context = CaptureStyleManagement();
         var activePath = State.ActiveSide == BookSide.Revision && State.ActivePath is { } path && context.Book.FindDocument( path ) is not null ? path : null;
-        var choice = await Dialogs.StyleReplacementAsync( this, BookStyles.Catalog( context.Book ), _selectedStyleId, activePath, Session.PreviewStyleReplacement );
-        if ( choice is null || !work.IsCurrent )
+        var choice = await CurrentStyleChoiceAsync( work, context, Dialogs.StyleReplacementAsync( this, StyleCatalog( context ), activePath, Session.PreviewStyleReplacement ) );
+        if ( choice is null )
             return;
-        if ( !StyleManagementCurrent( context ) )
-        {
-            GlobalStatus.Text = UiText.BookStyleTargetChanged;
-            return;
-        }
 
         var preview = Session.PreviewStyleReplacement( choice.SourceId, choice.TargetId, choice.Path );
         await Session.ReplaceStyleAsync( preview, work.Token );
         await CompleteStyleManagementAsync( context, UiText.Format( UiText.StyleReplaced, preview.Replaced, BookStyles.DisplayName( preview.Source ), BookStyles.DisplayName( preview.Target ) ) );
+    } );
+
+    /// <summary>
+    /// Merges the chosen styles into a survivor across the book: their references move to the survivor and the merged user
+    /// definitions that nothing references any more leave the catalog, in one undoable step.
+    /// </summary>
+    private Task MergeStylesAsync() => _sourceEdits.RunAsync( async work =>
+    {
+        var context = CaptureStyleManagement();
+        var choice = await CurrentStyleChoiceAsync( work, context, Dialogs.StyleMergeAsync( this, StyleCatalog( context ), Session.StyleMergeCandidates(), Session.PreviewStyleMerge ) );
+        if ( choice is null )
+            return;
+
+        var preview = Session.PreviewStyleMerge( choice.SurvivorId, choice.MergedIds );
+        await Session.MergeStylesAsync( preview, work.Token );
+        if ( choice.MergedIds.Contains( _selectedStyleId ) )
+        {
+            _selectedStyleId = choice.SurvivorId;
+        }
+
+        await CompleteStyleManagementAsync( context, UiText.Format( UiText.StylesMerged, choice.MergedIds.Length, BookStyles.DisplayName( preview.Survivor ), preview.Replaced ) );
     } );
 
     /// <summary>Removes the unused styles the user approves; uncertain references keep every style unless approved one by one.</summary>
