@@ -28,6 +28,7 @@ internal sealed partial class GuiSuite
             const string html = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Whitespace</title></head><body><p>Keep together  now</p></body></html>";
             CheckTextTransform( html, "Keep", "now", "cleanup-whitespace", "Keep together now" );
         } );
+        Test( "Dismissing one repeated passage leaves the other finding and the draft intact", DismissRepeatedPassage );
         Test( "Language inventory opens the selected content range without editing the book", NavigateLanguageRange );
     }
 
@@ -70,6 +71,25 @@ internal sealed partial class GuiSuite
         Pump( command );
         var active = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
         Check( active.CaretOffset == original.IndexOf( "Deutsch", StringComparison.Ordinal ) && active.Text == original && !studio.Session.HasDrafts );
+        studio.CloseTestSession();
+    }
+
+    private void DismissRepeatedPassage()
+    {
+        const string paragraph = "<p>An adjacent duplicate passage</p>";
+        var studio = OpenRevisionSource( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Repeat</title></head><body>" + paragraph + paragraph + paragraph + "</body></html>" );
+        var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "adjacent", 0 );
+        var source = code.Text;
+        var command = studio.ExecuteAsync( "cleanup-repeated" );
+        WaitForUi( () => studio.OwnedWindows.OfType<RepeatedTextDialog>().Any() || command.IsCompleted );
+        var dialog = studio.OwnedWindows.OfType<RepeatedTextDialog>().Single();
+        var list = dialog.GetVisualDescendants().OfType<ListBox>().Single();
+        Check( list.ItemCount == 2 );
+        dialog.GetVisualDescendants().OfType<Button>().Single( button => button.Name == "RepeatedDismiss" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        Check( list.ItemCount == 1 && code.Text == source );
+        dialog.Close();
+        Pump( command );
+        Check( !studio.Session.HasDrafts );
         studio.CloseTestSession();
     }
 }

@@ -3,6 +3,7 @@ internal sealed partial class CoreSuite
     private async Task TextTransforms()
     {
         await Test( "Sentence case follows Serbian digraphs across inline tags", CheckSentenceCase );
+        await Test( "Repeated text diagnostics report both adjacent ranges and protect code examples", CheckRepeatedText );
         await Test( "Canonical normalization preserves IDs links and code examples", CheckNormalization );
         await Test( "Content language inventory records explicit inherited and unknown text ranges", CheckContentLanguages );
         await Test( "Unicode whitespace cleanup keeps nonbreaking space and CSS-defined preservation when requested", CheckWhitespace );
@@ -50,6 +51,16 @@ internal sealed partial class CoreSuite
         Check( uses.Select( use => source.Substring( use.Offset, use.Length ).Trim() ).SequenceEqual( [ "Jedan", "dva", "Deutsch", "Unknown", "Plain" ] ) );
         Check( uses.Select( use => ( use.Language, use.DeclaredOnElement ) ).SequenceEqual( [
             ( "sr-Latn", true ), ( "sr-Latn", false ), ( "de", true ), ( "", true ), ( null, false ) ] ) );
+        return Task.CompletedTask;
+    }
+
+    private Task CheckRepeatedText()
+    {
+        const string passage = "An adjacent duplicate passage";
+        var source = XhtmlSource( $"<p>{passage}</p><p>An adjacent <em>duplicate</em> passage</p><p>Different text</p><p>{passage}</p><pre>{passage}\n{passage}</pre>" );
+        var match = RepeatedText.Inspect( source, 0, source.Length ).Single();
+        Check( match.Preview == passage && source.Substring( match.First.Offset, match.First.Length ) == passage );
+        Check( source.Substring( match.Repeated.Offset, match.Repeated.Length ) == "An adjacent <em>duplicate</em> passage" );
         return Task.CompletedTask;
     }
 }

@@ -52,7 +52,6 @@ internal static class RibbonGaps
         new( "dehyphenate", UiText.RibbonDehyphenate, UiText.Review, RibbonEligibility.Revision, 305 ),
         new( "cleanup-ligatures", UiText.RibbonCleanUpLigaturesInScope, UiText.Review, RibbonEligibility.Revision, 306 ),
         new( "cleanup-mixed", UiText.RibbonMixedAlphabets, UiText.Review, RibbonEligibility.Revision, 309 ),
-        new( "cleanup-repeated", UiText.RibbonRepeatedText, UiText.Review, RibbonEligibility.Revision, 310 ),
         new( "cleanup-confusables", UiText.RibbonConfusableCharacters, UiText.Review, RibbonEligibility.Revision, 311 ),
         new( "transliterate", UiText.RibbonTransliterateSerbianText, UiText.Review, RibbonEligibility.Revision, 312 ),
         new( "issue-navigation", UiText.RibbonNavigateProofingIssues, UiText.Review, RibbonEligibility.Revision, 313 ),

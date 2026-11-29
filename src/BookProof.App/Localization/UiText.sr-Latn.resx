@@ -6606,4 +6606,22 @@ Revizija: {1}</value>
   <data name="LanguageInventoryChanged" xml:space="preserve">
     <value>Knjiga je izmenjena. Ponovo otvorite popis jezika za navigaciju.</value>
   </data>
+  <data name="RepeatedTextGoToFirst" xml:space="preserve">
+    <value>Idi na prvo pojavljivanje</value>
+  </data>
+  <data name="RepeatedTextGoToRepeat" xml:space="preserve">
+    <value>Idi na ponovljeni odlomak</value>
+  </data>
+  <data name="RepeatedTextDismiss" xml:space="preserve">
+    <value>Odbaci nalaz</value>
+  </data>
+  <data name="RepeatedTextFinding" xml:space="preserve">
+    <value>{0} · Prva pozicija {1} · Ponovljena pozicija {2}</value>
+  </data>
+  <data name="RepeatedTextCount" xml:space="preserve">
+    <value>Mogući ponovljeni odlomci ({0})</value>
+  </data>
+  <data name="RepeatedTextNone" xml:space="preserve">
+    <value>Nema preostalih nalaza duplikata</value>
+  </data>
 </root>

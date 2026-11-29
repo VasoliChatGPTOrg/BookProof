@@ -164,8 +164,28 @@ public sealed partial class StudioWindow
                 UiText.Format( UiText.TwoPartDetail, caption, scope ) );
         } );
 
+    private Task InspectRepeatedTextAsync() => RunContentDialogAsync( "cleanup-repeated",
+        async ( context, work ) =>
+    {
+        var input = context.Selection;
+        var ( start, end, scope ) = ReviewTextScope( input );
+        var findings = await Task.Run( () => RepeatedText.Inspect( input.Source.Text, start, end, work.Token ), work.Token );
+        bool Current() => work.IsCurrent && CurrentContentDialog( context );
+        if ( !Current() )
+            return;
+        var dialog = new RepeatedTextDialog( findings, scope );
+        if ( await dialog.ShowDialog<SourceTextRange?>( this ) is { } target && Current() )
+        {
+            await OpenExplorerLocationAsync( new DocumentLocation( input.Source.Buffer.Side, input.Source.Buffer.Path )
+            {
+                SourceOffset = target.Offset
+            } );
+        }
+    } );
+
     private void RegisterTypographyCommands()
     {
+        _commandRouter.Register( "cleanup-repeated", InspectRepeatedTextAsync, ContentEditingUnavailable );
         _commandRouter.Register( "book-languages", ShowLanguageInventoryAsync, RevisionUnavailable );
         _commandRouter.Register( "cleanup-whitespace", PreviewWhitespaceAsync, ContentEditingUnavailable );
         _commandRouter.Register( "expand-ligatures", PreviewLigaturesAsync, InlineFormattingUnavailable );

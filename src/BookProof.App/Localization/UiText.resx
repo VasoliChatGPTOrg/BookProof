@@ -6606,4 +6606,22 @@ Revision: {1}</value>
   <data name="LanguageInventoryChanged" xml:space="preserve">
     <value>The book changed. Reopen the language inventory to navigate.</value>
   </data>
+  <data name="RepeatedTextGoToFirst" xml:space="preserve">
+    <value>Go to first occurrence</value>
+  </data>
+  <data name="RepeatedTextGoToRepeat" xml:space="preserve">
+    <value>Go to repeated passage</value>
+  </data>
+  <data name="RepeatedTextDismiss" xml:space="preserve">
+    <value>Dismiss finding</value>
+  </data>
+  <data name="RepeatedTextFinding" xml:space="preserve">
+    <value>{0} · First offset {1} · Repeated offset {2}</value>
+  </data>
+  <data name="RepeatedTextCount" xml:space="preserve">
+    <value>Possible repeated passages ({0})</value>
+  </data>
+  <data name="RepeatedTextNone" xml:space="preserve">
+    <value>No remaining duplicate findings</value>
+  </data>
 </root>
