@@ -1,12 +1,18 @@
 internal sealed partial class GuiSuite
 {
-    /// <summary>One Undo restores the revision's book.xhtml to the source as opened; the session closes afterwards.</summary>
-    private void UndoRestoresSource( StudioWindow studio, string original )
+    /// <summary>The given number of Undo steps restore the revision's book.xhtml to the source as opened; the session closes afterwards.</summary>
+    private void UndoRestoresSource( StudioWindow studio, string original, int steps = 1 )
     {
-        Execute( studio, "undo" );
+        for ( var step = 0; step < steps; step ++ )
+        {
+            Execute( studio, "undo" );
+        }
+
         Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == original, "One Undo did not restore the source" );
         studio.CloseTestSession();
     }
+
+    private const string EndnoteSource = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Notes</title></head><body><p>Lead paragraph</p></body></html>";
 
     private void FootnoteRemovalChecks()
     {
@@ -51,8 +57,7 @@ internal sealed partial class GuiSuite
         Test( "Insert endnote offers the endnote document, cancels without edits and adds a linked endnote body in one Undo step",
             () =>
         {
-            const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Notes</title></head><body><p>Lead paragraph</p></body></html>";
-            var ( studio, code, original ) = OpenSourceAt( source, "paragraph", 0 );
+            var ( studio, code, original ) = OpenSourceAt( EndnoteSource, "paragraph", 0 );
             SourceFootnoteTarget? offered = null;
             studio.DialogAnswers.Footnote = ( target, _ ) =>
             {

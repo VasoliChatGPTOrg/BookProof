@@ -85,6 +85,11 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     public Func<ClipboardTable, Task<bool?>>? ClipboardTable { get; set; }
 
+    public Func<IReadOnlyList<CrossReferenceTarget>, Task<string?>>? CrossReference { get; set; }
+
+    public Task<string?> CrossReferenceAsync( Window owner, IReadOnlyList<CrossReferenceTarget> targets )
+        => CrossReference?.Invoke( targets ) ?? _native.CrossReferenceAsync( owner, targets );
+
     public Task<bool?> ClipboardTableAsync( Window owner, ClipboardTable table ) => ClipboardTable?.Invoke( table ) ?? _native.ClipboardTableAsync( owner, table );
 
     public Task<bool> ImportBookDesignAsync( Window owner, BookDesignImport import ) => ImportBookDesign?.Invoke( import ) ?? _native.ImportBookDesignAsync( owner, import );

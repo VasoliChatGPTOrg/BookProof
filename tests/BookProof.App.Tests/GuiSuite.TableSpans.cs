@@ -8,6 +8,8 @@ internal sealed partial class GuiSuite
         return ( studio, code, code.Text );
     }
 
+    private const string CrossReferenceSource = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Refs</title></head><body><h2 id='method'>Method</h2><p>See the method part</p></body></html>";
+
     private void TableSpanChecks()
     {
         Test( "Merge cells joins the selected cell rectangle in the source editor, split cell restores single cells and Undo restores the table",
@@ -25,10 +27,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Execute( studio, "table-split-cell" );
             Check( code.Text.Contains( ">Ann Bea</td><td></td></tr>" ), "The merged cell was not split: " + code.Text );
-            Execute( studio, "undo" );
-            Execute( studio, "undo" );
-            Check( code.Text == original, "Undo did not restore the original table" );
-            studio.CloseTestSession();
+            UndoRestoresSource( studio, original, 2 );
         } );
 
         Test( "Table from clipboard previews the copied size, cancels without edits and inserts the cells after the caret block",
@@ -49,9 +48,25 @@ internal sealed partial class GuiSuite
             studio.DialogAnswers.ClipboardTable = _ => Task.FromResult<bool?>( false );
             Execute( studio, "table-from-clipboard" );
             Check( code.Text.Contains( "<td>Name</td><td>Year</td>" ) && code.Text.Contains( "<td>Kant</td><td>1781</td>" ), "The copied cells were not inserted: " + code.Text );
-            Execute( studio, "undo" );
-            Check( code.Text == original, "Undo did not remove the table" );
-            studio.CloseTestSession();
+            UndoRestoresSource( studio, original );
+        } );
+
+        Test( "Cross-reference links the selected text to a chosen heading, keeps the text and undoes",
+            () =>
+        {
+            var ( studio, code, original ) = OpenSourceAt( CrossReferenceSource, "the method", 0 );
+            code.Select( code.Text.IndexOf( "the method", StringComparison.Ordinal ), "the method".Length );
+            Dispatcher.UIThread.RunJobs();
+            IReadOnlyList<CrossReferenceTarget>? offered = null;
+            studio.DialogAnswers.CrossReference = targets =>
+            {
+                offered = targets;
+                return Task.FromResult<string?>( targets[ 0 ].Href );
+            };
+            Execute( studio, "insert-cross-reference" );
+            Check( offered is [ { Href: "#method", Label: "Method", Kind: CrossReferenceKind.Heading } ] && code.Text.Contains( "See <a href=\"#method\">the method</a> part" ),
+                "The cross-reference was not inserted: " + code.Text );
+            UndoRestoresSource( studio, original );
         } );
     }
 }

@@ -6816,4 +6816,22 @@ Revision: {1}</value>
   <data name="EndnoteInserted" xml:space="preserve">
     <value>Endnote inserted; its body is in {0}.</value>
   </data>
+  <data name="CrossReferenceTargetRow" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="CrossReferenceTarget" xml:space="preserve">
+    <value>Target</value>
+  </data>
+  <data name="InsertCrossReference" xml:space="preserve">
+    <value>Insert reference</value>
+  </data>
+  <data name="CrossReferenceHelp" xml:space="preserve">
+    <value>The selected text links to the chosen target with a relative internal reference; the text itself does not change.</value>
+  </data>
+  <data name="NoCrossReferenceTargets" xml:space="preserve">
+    <value>The book has no headings, figures, tables or anchors with a unique ID.</value>
+  </data>
+  <data name="CrossReferenceInserted" xml:space="preserve">
+    <value>Cross-reference to {0} added to the draft.</value>
+  </data>
 </root>

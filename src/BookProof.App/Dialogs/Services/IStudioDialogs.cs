@@ -42,6 +42,9 @@ internal interface IStudioDialogs
 
     Task<string?> RenameBookDesignAsync( Window owner, BookTheme design );
 
+    /// <summary>The chosen cross-reference link, or null when cancelled.</summary>
+    Task<string?> CrossReferenceAsync( Window owner, IReadOnlyList<CrossReferenceTarget> targets );
+
     /// <summary>Whether the first copied row becomes headers, or null when the table is not inserted.</summary>
     Task<bool?> ClipboardTableAsync( Window owner, ClipboardTable table );
 

@@ -39,6 +39,8 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<string?> RenameStyleAsync( Window owner, NamedStyle style ) => new RenameStyleDialog( style ).ShowDialog<string?>( owner );
 
+    public Task<string?> CrossReferenceAsync( Window owner, IReadOnlyList<CrossReferenceTarget> targets ) => new CrossReferenceDialog( targets ).ShowDialog<string?>( owner );
+
     public Task<bool?> ClipboardTableAsync( Window owner, ClipboardTable table ) => new ClipboardTableDialog( table ).ShowDialog<bool?>( owner );
 
     public Task<bool> ImportBookDesignAsync( Window owner, BookDesignImport import ) => new BookDesignImportDialog( import ).ShowDialog<bool>( owner );

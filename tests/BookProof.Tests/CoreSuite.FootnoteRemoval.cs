@@ -7,12 +7,15 @@ internal sealed partial class CoreSuite
     /// <summary>A session over a chapter and a notes document with both sources open as buffers.</summary>
     private static async Task<( EditingSession Session, SourceBuffer Chapter, SourceBuffer Notes )> NotesSession( string chapter, string notes )
     {
-        var session = new EditingSession( new ReviewProject
-        {
-            After = await ChapterBook( ( "chapter.xhtml", chapter ), ( "notes.xhtml", notes ) )
-        } );
+        var session = await RevisionSession( ( "chapter.xhtml", chapter ), ( "notes.xhtml", notes ) );
         return ( session, session.Open( BookSide.Revision, "chapter.xhtml" ), session.Open( BookSide.Revision, "notes.xhtml" ) );
     }
+
+    /// <summary>A session whose revision is a book of the given chapters.</summary>
+    private static async Task<EditingSession> RevisionSession( params ( string Path, string Body )[] chapters ) => new( new ReviewProject
+    {
+        After = await ChapterBook( chapters )
+    } );
 
     private async Task FootnoteRemovalChecks()
     {

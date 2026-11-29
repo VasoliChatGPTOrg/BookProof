@@ -153,6 +153,7 @@ internal static class StudioCommandCatalog
         new( "import-book-design", UiText.RibbonImportBookDesign, UiText.Design, Icon: "download" ),
         new( "table-from-clipboard", UiText.RibbonTableFromClipboard, UiText.Insert, Icon: "table" ),
         new( "insert-endnote", UiText.RibbonEndnote, UiText.Insert, Icon: "footnote" ),
+        new( "insert-cross-reference", UiText.RibbonCrossReference, UiText.Insert, Icon: "link" ),
         new( "mark-unresolved", UiText.RibbonMarkUnresolved, UiText.Compare, Icon: "undo" ),
         new( "accept", UiText.AcceptSelectedRevision, UiText.Compare, Tone: CommandTone.Success, Icon: "accept" ),
         new( "accept-file", UiText.AcceptVisibleInFile, UiText.Compare, Tone: CommandTone.Success, Icon: "accept" ),

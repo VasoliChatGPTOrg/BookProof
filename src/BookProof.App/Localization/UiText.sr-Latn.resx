@@ -6816,4 +6816,22 @@ Revizija: {1}</value>
   <data name="EndnoteInserted" xml:space="preserve">
     <value>Endnota je umetnuta; njeno telo je u {0}.</value>
   </data>
+  <data name="CrossReferenceTargetRow" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="CrossReferenceTarget" xml:space="preserve">
+    <value>Odredište</value>
+  </data>
+  <data name="InsertCrossReference" xml:space="preserve">
+    <value>Umetni referencu</value>
+  </data>
+  <data name="CrossReferenceHelp" xml:space="preserve">
+    <value>Izabrani tekst se povezuje sa odredištem relativnom internom referencom; sam tekst se ne menja.</value>
+  </data>
+  <data name="NoCrossReferenceTargets" xml:space="preserve">
+    <value>Knjiga nema naslove, slike, tabele ni sidra sa jedinstvenim ID-jem.</value>
+  </data>
+  <data name="CrossReferenceInserted" xml:space="preserve">
+    <value>Unakrsna referenca na {0} je dodata u nacrt.</value>
+  </data>
 </root>
