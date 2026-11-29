@@ -2,7 +2,7 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private static readonly ImmutableArray<string> TypographyCommandIds = [ "typography", "insert-nbsp", "insert-soft-hyphen", "insert-dash" ];
+    private static readonly ImmutableArray<string> TypographyCommandIds = [ "typography", "insert-nbsp", "insert-soft-hyphen", "insert-dash", "insert-symbol" ];
 
     private Task EditTypographyAsync() => RunContentDialogAsync( "typography",
         async ( context, work ) =>
@@ -61,7 +61,7 @@ public sealed partial class StudioWindow
     private Task InsertDashAsync() => InsertCharacterAsync( "insert-dash", () => new CharacterInsertionDialog( UiText.RibbonDash,
         [ new( "–", UiText.EnDashChoice ), new( "—", UiText.EmDashChoice ) ] ) );
 
-    private Task InsertCharacterAsync( string command, Func<CharacterInsertionDialog> createDialog ) => RunContentDialogAsync( command,
+    private Task InsertCharacterAsync( string command, Func<StudioDialog> createDialog ) => RunContentDialogAsync( command,
         async ( context, work ) =>
     {
         if ( await createDialog().ShowDialog<string?>( this ) is not { } character )
@@ -84,6 +84,7 @@ public sealed partial class StudioWindow
 
     private void RegisterTypographyCommands()
     {
+        _commandRouter.Register( "insert-symbol", () => InsertCharacterAsync( "insert-symbol", () => new UnicodeInsertionDialog() ), ContentEditingUnavailable );
         _commandRouter.Register( "insert-dash", InsertDashAsync, ContentEditingUnavailable );
         _commandRouter.Register( "typography", EditTypographyAsync, ContentEditingUnavailable );
         _commandRouter.Register( [ "insert-nbsp", "insert-soft-hyphen" ], InsertAuthorCharacterAsync, _ => ContentEditingUnavailable() );

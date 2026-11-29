@@ -6303,4 +6303,37 @@ Revizija: {1}</value>
   <data name="CharacterInserted" xml:space="preserve">
     <value>Znak je umetnut</value>
   </data>
+  <data name="UnicodeSearch" xml:space="preserve">
+    <value>Pretraži simbole</value>
+  </data>
+  <data name="UnicodeCodePoint" xml:space="preserve">
+    <value>Unicode kodna tačka</value>
+  </data>
+  <data name="InvalidUnicodeCodePoint" xml:space="preserve">
+    <value>Unesite Unicode kodnu tačku koju XHTML može da sačuva.</value>
+  </data>
+  <data name="UnicodeSection" xml:space="preserve">
+    <value>Znak odeljka</value>
+  </data>
+  <data name="UnicodePilcrow" xml:space="preserve">
+    <value>Znak pasusa</value>
+  </data>
+  <data name="UnicodeCopyright" xml:space="preserve">
+    <value>Znak autorskog prava</value>
+  </data>
+  <data name="UnicodeTrademark" xml:space="preserve">
+    <value>Znak robne marke</value>
+  </data>
+  <data name="UnicodeEllipsis" xml:space="preserve">
+    <value>Trotačka</value>
+  </data>
+  <data name="UnicodeOmega" xml:space="preserve">
+    <value>Grčko veliko omega</value>
+  </data>
+  <data name="UnicodeRightArrow" xml:space="preserve">
+    <value>Strelica nadesno</value>
+  </data>
+  <data name="UnicodeBullet" xml:space="preserve">
+    <value>Oznaka stavke</value>
+  </data>
 </root>

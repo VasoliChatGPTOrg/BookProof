@@ -5,6 +5,32 @@ internal sealed partial class GuiSuite
 {
     private void TypographyEditing()
     {
+        Test( "Unicode picker searches names, rejects isolated surrogates and inserts a supplementary character",
+            () =>
+        {
+            var studio = OpenRevisionSource( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Symbols</title></head><body><p>Before after</p></body></html>" );
+            var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "after", 0 );
+            var command = studio.ExecuteAsync( "insert-symbol" );
+            WaitForUi( () => studio.OwnedWindows.OfType<UnicodeInsertionDialog>().Any() || command.IsCompleted );
+            var dialog = studio.OwnedWindows.OfType<UnicodeInsertionDialog>().Single();
+            var fields = dialog.GetVisualDescendants().OfType<TextBox>().ToArray();
+            fields.Single( box => AutomationProperties.GetName( box ) == UiText.UnicodeSearch ).Text = UiText.UnicodeOmega;
+            var input = fields.Single( box => AutomationProperties.GetName( box ) == UiText.UnicodeCodePoint );
+            Dispatcher.UIThread.RunJobs();
+            Check( dialog.GetVisualDescendants().OfType<ComboBox>().Single().Items.OfType<ViewChoice<string>>().Single().Value == "Ω" );
+            var insert = dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, UiText.Insert ) );
+            input.Text = "U+D800";
+            Dispatcher.UIThread.RunJobs();
+            Check( !insert.IsEnabled && UnicodeInsertionDialog.CodePoint( "U+110000" ) is null );
+            input.Text = "U+1F600";
+            Dispatcher.UIThread.RunJobs();
+            Check( insert.IsEnabled );
+            insert.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            Pump( command );
+            Check( XDocument.Parse( code.Text ).Descendants().Single( element => element.Name.LocalName == "p" ).Value == "Before 😀after" );
+            studio.CloseTestSession();
+        } );
+
         Test( "A dash replaces selected text inside its author markup and Undo restores it",
             () =>
         {
