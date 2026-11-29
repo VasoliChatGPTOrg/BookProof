@@ -97,6 +97,9 @@ public static class ValidationReportExport
 
     public const string TextExtension = ".txt";
 
+    /// <summary>The report formats a destination may name: JSON, standalone HTML and plain text.</summary>
+    private static readonly string[] Extensions = [ FileExtension, HtmlExtension, TextExtension ];
+
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
         WriteIndented = true,
@@ -151,7 +154,7 @@ public static class ValidationReportExport
     public static string ValidateDestination( string destination, IEnumerable<string?> protectedPaths )
     {
         var path = Path.GetFullPath( destination );
-        if ( !Path.GetExtension( path ).Equals( FileExtension, StringComparison.OrdinalIgnoreCase ) )
+        if ( !Extensions.Contains( Path.GetExtension( path ), StringComparer.OrdinalIgnoreCase ) )
         {
             throw new InvalidDataException( ErrorText.ChooseReportDestination );
         }
