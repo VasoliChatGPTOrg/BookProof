@@ -27,6 +27,7 @@ internal sealed partial class GuiSuite
         }
         Test( "Mixed script suggestions navigate to the original word without editing it", NavigateMixedScript );
         Test( "Dismissing one repeated passage leaves the other finding and the draft intact", DismissRepeatedPassage );
+        Test( "Manage ignores reveals current source and restores candidates only after confirmed removal", CheckManageProofingIgnores );
         Test( "Ignore all persists a rule and leaves the same OCR word visible in another language", CheckIgnoreMatchingProofingIssues );
         Test( "Ignore once suppresses only the selected finding and expires after its source changes", CheckIgnoreProofingOccurrence );
         Test( "Proofing navigation selects exact cross-chapter ranges and refuses stale findings", CheckProofingNavigation );
@@ -37,6 +38,35 @@ internal sealed partial class GuiSuite
         Test( "Language inventory opens the selected content range without editing the book", NavigateLanguageRange );
         Test( "Review ligatures respect scope and language, and undo accepted edits across files together", ReviewScopedLigatures );
         Test( "Source scope limits formatting to selected tags and previews whole-book cleanup with Cancel and Undo", ScopeSourceChanges );
+    }
+
+    private void CheckManageProofingIgnores()
+    {
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Ignore</title></head><body><p>ﬀ and ﬃ</p></body></html>";
+        var studio = OpenRevisionSource( source );
+        var editor = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "ﬀ", 0 );
+        studio.State.ProofingIgnoreRules.AddRange( [ new( null, "ﬀ", "en", ProofingScopeKind.Book ), new( null, "ﬃ", "en", ProofingScopeKind.Book ) ] );
+        Check( ReadProofingCandidates( studio ).Length == 0 );
+        var ( locations, reveal ) = OpenTextDialog<ProofingIgnoreDialog>( studio, "manage-ignore" );
+        InvokeTextDialogButton( locations, UiText.StyleUsageGoTo, reveal );
+        Check( editor.CaretOffset == source.IndexOf( 'ﬀ', StringComparison.Ordinal ) );
+
+        Remove( UiText.RemoveProofingIgnore, UiText.Cancel );
+        Check( studio.State.ProofingIgnoreRules.Count == 2 );
+        Remove( UiText.RemoveProofingIgnore, UiText.RemoveProofingIgnore );
+        Check( ReadProofingCandidates( studio ).Length == 1 );
+        Remove( UiText.RemoveAllProofingIgnores, UiText.RemoveAllProofingIgnores );
+        Check( ReadProofingCandidates( studio ).Length == 2 );
+        Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source && studio.Session.HistoryCount == 0 );
+        studio.CloseTestSession();
+
+        void Remove( string command, string confirmation )
+        {
+            var ( dialog, task ) = OpenTextDialog<ProofingIgnoreDialog>( studio, "manage-ignore" );
+            dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, command ) ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            WaitForUi( () => studio.OwnedWindows.OfType<ConfirmationDialog>().Any() || task.IsCompleted );
+            InvokeTextDialogButton( studio.OwnedWindows.OfType<ConfirmationDialog>().Single(), confirmation, task );
+        }
     }
 
     private ProofingDiagnostic[] ReadProofingCandidates( StudioWindow studio )

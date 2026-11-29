@@ -6972,4 +6972,34 @@ Revision: {1}</value>
   <data name="ProofingIgnoreRuleSaved" xml:space="preserve">
     <value>The ignore rule was saved to this project.</value>
   </data>
+  <data name="RemoveProofingIgnore" xml:space="preserve">
+    <value>Remove selected ignore</value>
+  </data>
+  <data name="RemoveAllProofingIgnores" xml:space="preserve">
+    <value>Remove all ignores</value>
+  </data>
+  <data name="NoProofingIgnoreRules" xml:space="preserve">
+    <value>There are no saved or temporary proofing ignores.</value>
+  </data>
+  <data name="ProofingIgnoreListHelp" xml:space="preserve">
+    <value>Select an ignore to find its source or remove it.</value>
+  </data>
+  <data name="ProofingTemporaryIgnore" xml:space="preserve">
+    <value>Session · {0} · {1} at {2}</value>
+  </data>
+  <data name="ProofingSavedIgnore" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3}</value>
+  </data>
+  <data name="ConfirmRemoveAllProofingIgnores" xml:space="preserve">
+    <value>Remove all listed proofing ignores?</value>
+  </data>
+  <data name="ConfirmRemoveOneProofingIgnore" xml:space="preserve">
+    <value>Remove this proofing ignore? {0}</value>
+  </data>
+  <data name="ProofingIgnoresRemoved" xml:space="preserve">
+    <value>The removed findings can reappear on the next check.</value>
+  </data>
+  <data name="IgnoredProofingSourceUnavailable" xml:space="preserve">
+    <value>A current source location could not be found for this ignore.</value>
+  </data>
 </root>

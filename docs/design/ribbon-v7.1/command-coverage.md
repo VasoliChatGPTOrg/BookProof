@@ -4,7 +4,7 @@ The native shell exposes 451 recorded placements and aliases across 355 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 334 | 0 | 21 | 21 |
+| 335 | 0 | 20 | 20 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -288,7 +288,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Dictionaries / Dictionaries / Export… | `export-dictionary` | Revision | `StudioWindow.Validation` | Missing [#299](https://github.com/VasoliChatGPTOrg/BookProof/issues/299) |
 | Dictionaries / Ignore / Ignore once | `ignore-once` | Revision | `StudioWindow.IgnoreProofingOccurrence` | Implemented |
 | Dictionaries / Ignore / Ignore all | `ignore-all` | Revision | `StudioWindow.IgnoreMatchingProofingIssuesAsync` | Implemented |
-| Dictionaries / Ignore / Manage ignore list… | `manage-ignore` | Revision | `StudioWindow.Validation` | Missing [#302](https://github.com/VasoliChatGPTOrg/BookProof/issues/302) |
+| Dictionaries / Ignore / Manage ignore list… | `manage-ignore` | Revision | `StudioWindow.ManageProofingIgnoresAsync` | Implemented |
 | Dictionaries / AutoCorrect / Replacement lists… | `autocorrect-list` | Revision | `StudioWindow.Validation` | Missing [#303](https://github.com/VasoliChatGPTOrg/BookProof/issues/303) |
 | Dictionaries / AutoCorrect / AutoCorrect options… | `autocorrect-options` | Revision | `StudioWindow.Validation` | Missing [#304](https://github.com/VasoliChatGPTOrg/BookProof/issues/304) |
 | Text cleanup / Fix OCR errors | `typography` | Revision, selected text or active finding | `StudioWindow.Typography` | Implemented |

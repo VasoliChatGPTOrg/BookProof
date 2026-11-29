@@ -44,7 +44,7 @@ public sealed partial class StudioWindow
             .Concat( CharacterFormattingCommandIds )
             .Concat( TypographyCommandIds )
             .Concat( ProofingNavigationCommands )
-            .Concat( [ "cleanup-ligatures", "apply-selected-drafts", "detect-language", "proof-ocr", "proof-options", "proof-check", "ignore-once", "ignore-all" ] )
+            .Concat( [ "cleanup-ligatures", "apply-selected-drafts", "detect-language", "proof-ocr", "proof-options", "proof-check", "ignore-once", "ignore-all", "manage-ignore" ] )
             .Concat( ListCommandIds )
             .Concat( [ "insert-link", "insert-image", "image-align", "image-remove", "insert-caption", "table-delete", "insert-footnote", "insert-endnote", "insert-cross-reference", "insert-index-entry", "footnote-remove", "table-from-clipboard", "insert-page", "insert-thematic-break", "insert-anchor", "page-auto-increment", "page-from-pdf", "insert-section-break", "paste" ] )
             .Concat( TableEditingCommands.Ids ) )

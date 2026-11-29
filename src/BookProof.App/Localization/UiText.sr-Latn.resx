@@ -6972,4 +6972,34 @@ Revizija: {1}</value>
   <data name="ProofingIgnoreRuleSaved" xml:space="preserve">
     <value>Pravilo zanemarivanja je sačuvano u projektu.</value>
   </data>
+  <data name="RemoveProofingIgnore" xml:space="preserve">
+    <value>Ukloni izabrano zanemarivanje</value>
+  </data>
+  <data name="RemoveAllProofingIgnores" xml:space="preserve">
+    <value>Ukloni sva zanemarivanja</value>
+  </data>
+  <data name="NoProofingIgnoreRules" xml:space="preserve">
+    <value>Nema sačuvanih ili privremenih zanemarivanja.</value>
+  </data>
+  <data name="ProofingIgnoreListHelp" xml:space="preserve">
+    <value>Označite zanemarivanje da biste pronašli ili uklonili njegov izvor.</value>
+  </data>
+  <data name="ProofingTemporaryIgnore" xml:space="preserve">
+    <value>Sesija · {0} · {1} na poziciji {2}</value>
+  </data>
+  <data name="ProofingSavedIgnore" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3}</value>
+  </data>
+  <data name="ConfirmRemoveAllProofingIgnores" xml:space="preserve">
+    <value>Ukloniti sva prikazana zanemarivanja?</value>
+  </data>
+  <data name="ConfirmRemoveOneProofingIgnore" xml:space="preserve">
+    <value>Ukloniti ovo zanemarivanje? {0}</value>
+  </data>
+  <data name="ProofingIgnoresRemoved" xml:space="preserve">
+    <value>Uklonjeni nalazi se mogu ponovo prikazati pri sledećoj proveri.</value>
+  </data>
+  <data name="IgnoredProofingSourceUnavailable" xml:space="preserve">
+    <value>Nije pronađena trenutna lokacija izvora za ovo zanemarivanje.</value>
+  </data>
 </root>

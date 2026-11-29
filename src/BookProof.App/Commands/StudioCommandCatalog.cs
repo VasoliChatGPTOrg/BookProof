@@ -63,6 +63,7 @@ internal static class StudioCommandCatalog
         new( "issue-navigation", UiText.RibbonNavigateProofingIssues, UiText.Review, Icon: "list" ),
         new( "ignore-once", UiText.RibbonIgnoreOnce, UiText.Review, Icon: "skip" ),
         new( "ignore-all", UiText.RibbonIgnoreAll, UiText.Review, Icon: "skip" ),
+        new( "manage-ignore", UiText.RibbonManageIgnoreList, UiText.Review, Icon: "skip" ),
         new( "proof-issue-previous", UiText.RibbonPreviousIssue, UiText.Review, Icon: "previous" ),
         new( "proof-issue-next", UiText.RibbonNextIssue, UiText.Review, Icon: "next" ),
         new( "document-language", UiText.SetCurrentHTMLDocumentLanguage, UiText.Language, Icon: "typography" ),
