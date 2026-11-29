@@ -14,18 +14,22 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "scope-current-xhtml", () => GlobalStatus.Text = UiText.OptimizationCurrentHtml, ContentEditingUnavailable );
         _commandRouter.Register( [ "proof-scope-book", "proof-scope-section", "proof-scope-selection" ],
             id => _proofScope = id, id => id == "proof-scope-selection" ? InlineFormattingUnavailable() : RevisionUnavailable() );
-        _commandRouter.Register( [ "review-filter-all", "review-filter-pending", "review-filter-reviewed" ],
+        _commandRouter.Register( [ "review-filter-all", "review-filter-pending", "review-filter-reviewed", "review-filter-skipped", "review-filter-restored" ],
             id =>
         {
             var value = id switch
             {
                 "review-filter-pending" => ChangeFilter.Pending,
                 "review-filter-reviewed" => ChangeFilter.Reviewed,
+                "review-filter-skipped" => ChangeFilter.Skipped,
+                "review-filter-restored" => ChangeFilter.Restored,
                 _ => ChangeFilter.All
             };
             _navigation.Changes.Filter.SelectedItem = _navigation.Changes.Filter.Items.OfType<ViewChoice<ChangeFilter>>().Single( item => item.Value == value );
         },
             _ => ComparisonContentUnavailable() );
+        // The status filter's own command opens the same choice the menu entries set.
+        _commandRouter.Register( "change-status-filter", () => _navigation.Changes.Filter.IsDropDownOpen = true, ComparisonContentUnavailable );
     }
 
     private bool? RibbonChoiceState( string id )

@@ -181,6 +181,9 @@ public sealed partial class WorkspaceState
     /// <summary>Fingerprints of the differences the reviewer skipped; skipping leaves the books and the reviewed decisions as they are.</summary>
     public List<string> SkippedChanges { get; set; } = [];
 
+    /// <summary>Fingerprints of the differences restored to the original text, which therefore left the queue.</summary>
+    public List<string> RestoredChanges { get; set; } = [];
+
     public bool ShowFormattingMarks { get; set; }
     public bool ShowWhitespace { get; set; }
     public bool DarkPaper { get; set; }

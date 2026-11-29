@@ -64,7 +64,8 @@ public sealed partial class WorkspaceState
         ShowBlockBoundaries = saved?.ShowBlockBoundaries ?? false,
         ShowDirectFormatting = saved?.ShowDirectFormatting ?? false,
         ShowOcrDifferences = saved?.ShowOcrDifferences ?? true,
-        SkippedChanges = [ .. ( saved?.SkippedChanges ?? [] ).Where( fingerprint => !string.IsNullOrEmpty( fingerprint ) ).Distinct( StringComparer.Ordinal ) ],
+        SkippedChanges = Fingerprints( saved?.SkippedChanges ),
+        RestoredChanges = Fingerprints( saved?.RestoredChanges ),
         ShowFormattingMarks = saved?.ShowFormattingMarks ?? false,
         ShowWhitespace = saved?.ShowWhitespace ?? false,
         DarkPaper = saved?.DarkPaper ?? false,
@@ -219,4 +220,6 @@ public sealed partial class WorkspaceState
         var total = values.Sum();
         return values.Select( v => v / total ).ToList();
     }
+
+    private static List<string> Fingerprints( IEnumerable<string>? saved ) => [ .. ( saved ?? [] ).Where( fingerprint => !string.IsNullOrEmpty( fingerprint ) ).Distinct( StringComparer.Ordinal ) ];
 }

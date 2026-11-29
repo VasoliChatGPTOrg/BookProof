@@ -74,7 +74,8 @@ public sealed partial class StudioWindow
         _rendering = true;
         try
         {
-            _liveChange = _navigation.Changes.Refresh( _liveComparison, Session.Project.Reviewed, State.SkippedChanges.ToHashSet( StringComparer.Ordinal ), State.GroupChangesByFile, _liveChange, selectFirst );
+            _liveChange = _navigation.Changes.Refresh( _liveComparison, Session.Project.Reviewed, State.SkippedChanges.ToHashSet( StringComparer.Ordinal ), State.GroupChangesByFile, _liveChange, selectFirst,
+                State.RestoredChanges.Count );
         }
         finally
         {

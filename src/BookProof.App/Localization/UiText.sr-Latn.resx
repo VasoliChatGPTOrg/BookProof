@@ -6519,4 +6519,13 @@ Revizija: {1}</value>
   <data name="ChangeMarkedUnresolved" xml:space="preserve">
     <value>Promena {0} je ponovo nerešena; knjige zadržavaju sve izmene.</value>
   </data>
+  <data name="SkippedChangesFilter" xml:space="preserve">
+    <value>Preskočene</value>
+  </data>
+  <data name="RestoredChangesFilter" xml:space="preserve">
+    <value>Vraćene</value>
+  </data>
+  <data name="RestoredChangesCount" xml:space="preserve">
+    <value>Vraćeno na originalni tekst: {0}; više se ne razlikuju</value>
+  </data>
 </root>

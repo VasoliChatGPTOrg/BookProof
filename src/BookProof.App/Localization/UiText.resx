@@ -6519,4 +6519,13 @@ Revision: {1}</value>
   <data name="ChangeMarkedUnresolved" xml:space="preserve">
     <value>Change {0} is unresolved again; the books keep every edit.</value>
   </data>
+  <data name="SkippedChangesFilter" xml:space="preserve">
+    <value>Skipped</value>
+  </data>
+  <data name="RestoredChangesFilter" xml:space="preserve">
+    <value>Restored</value>
+  </data>
+  <data name="RestoredChangesCount" xml:space="preserve">
+    <value>{0} restored to the original text; they no longer differ</value>
+  </data>
 </root>

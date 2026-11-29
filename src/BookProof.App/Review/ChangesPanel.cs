@@ -6,7 +6,7 @@ namespace BookProof.App.Review;
 
 internal enum ChangeFilter
 {
-    All, Pending, Reviewed
+    All, Pending, Reviewed, Skipped, Restored
 }
 
 internal sealed class ChangesPanel : ToolPanel
@@ -38,7 +38,12 @@ internal sealed class ChangesPanel : ToolPanel
         Place( this,
             Row( glyph( "filter" ),
                 Filter = Named( "StudioReviewFilter",
-                    Choice( UiText.ReviewFilter, new ViewChoice<ChangeFilter>( ChangeFilter.All, UiText.AllChangesFilter ), new( ChangeFilter.Pending, UiText.PendingChangesFilter ), new( ChangeFilter.Reviewed, UiText.ReviewedChangesFilter ) ) ),
+                    Choice( UiText.ReviewFilter,
+                        new ViewChoice<ChangeFilter>( ChangeFilter.All, UiText.AllChangesFilter ),
+                        new( ChangeFilter.Pending, UiText.PendingChangesFilter ),
+                        new( ChangeFilter.Reviewed, UiText.ReviewedChangesFilter ),
+                        new( ChangeFilter.Skipped, UiText.SkippedChangesFilter ),
+                        new( ChangeFilter.Restored, UiText.RestoredChangesFilter ) ) ),
                 _reviewed = Named( "StudioReviewedCount", Text( mockup ? UiText.Label8Reviewed : "", "muted" ) ) ),
             2 );
         Results = Named( "StudioChanges", new ListBox
@@ -211,8 +216,26 @@ internal sealed class ChangesPanel : ToolPanel
         return row;
     }
 
+    /// <summary>
+    /// Whether a difference has the status the filter shows. Skipped differences are neither reviewed nor pending, and a
+    /// restored difference no longer differs from the original, so the Restored status has no differences in the queue.
+    /// </summary>
+    private bool Matches( ChangeFilter filter, TextChange change )
+    {
+        var reviewed = _reviewedChanges.Contains( change.Fingerprint );
+        var skipped = !reviewed && _skippedChanges.Contains( change.Fingerprint );
+        return filter switch
+        {
+            ChangeFilter.Reviewed => reviewed,
+            ChangeFilter.Skipped => skipped,
+            ChangeFilter.Pending => !reviewed && !skipped,
+            ChangeFilter.Restored => false,
+            _ => true
+        };
+    }
+
     internal TextChange? Refresh( Comparison? comparison, IReadOnlySet<string> reviewed, IReadOnlySet<string> skipped,
-        bool groupByFile, TextChange? previous, bool selectFirst )
+        bool groupByFile, TextChange? previous, bool selectFirst, int restored = 0 )
     {
         _comparison = comparison;
         _reviewedChanges = reviewed;
@@ -221,7 +244,7 @@ internal sealed class ChangesPanel : ToolPanel
         var query = Query.Text ?? "";
         var all = _comparison?.Changes ?? [];
         var visible = all
-            .Where( c => filter == ChangeFilter.All || reviewed.Contains( c.Fingerprint ) == ( filter == ChangeFilter.Reviewed ) )
+            .Where( c => Matches( filter, c ) )
             .Where( c => ( c.BeforeText + " " + c.AfterText + " " + c.Kind + " " + ChangeFile( c ) + " " + _comparison?.Before.BlockAt( c.BeforeStart )?.Document + " " + _comparison?.After.BlockAt( c.AfterStart )?.Document ).Contains( query, StringComparison.OrdinalIgnoreCase ) )
             .ToList();
         _changeGroupHeaders.Clear();
@@ -242,7 +265,7 @@ internal sealed class ChangesPanel : ToolPanel
         UpdateOverviewSelection();
 
         var reviewedCount = all.Count( change => reviewed.Contains( change.Fingerprint ) );
-        _reviewed.Text = UiText.Format( UiText.ReviewedCount, reviewedCount );
+        _reviewed.Text = filter == ChangeFilter.Restored ? UiText.Format( UiText.RestoredChangesCount, restored ) : UiText.Format( UiText.ReviewedCount, reviewedCount );
         _progressText.Text = UiText.Format( UiText.ReviewedProgress, reviewedCount, all.Count );
         _progress.Value = all.Count == 0 ? 0 : Percent * reviewedCount / all.Count;
         return selected;

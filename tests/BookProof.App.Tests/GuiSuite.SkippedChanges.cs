@@ -94,5 +94,33 @@ internal sealed partial class GuiSuite
             Check( studio.State.SkippedChanges.Count == 0 && BooksPreserved( studio, original, revision ), "Mark unresolved did not clear the skipped state" );
             studio.CloseTestSession();
         } );
+
+        Test( "Change status filter shows unresolved, confirmed, skipped and restored differences, keeps the selection and keeps decisions after reopening",
+            () =>
+        {
+            var ( studio, list, first ) = OpenFirstOfTwoChanges();
+            var second = list.Items.OfType<TextChange>().Single( change => change.Fingerprint != first.Fingerprint );
+            Execute( studio, "reviewed" );
+            SelectChange( list, second );
+            Execute( studio, "skip-change" );
+            string[] Visible() => [ .. list.Items.OfType<TextChange>().Select( change => change.Fingerprint ) ];
+            Execute( studio, "review-filter-reviewed" );
+            Check( Visible().SequenceEqual( [ first.Fingerprint ] ) && ( list.SelectedItem as TextChange )?.Fingerprint == first.Fingerprint, "Confirmed did not show the reviewed change" );
+            Execute( studio, "review-filter-skipped" );
+            Check( Visible().SequenceEqual( [ second.Fingerprint ] ), "Skipped did not show the skipped change" );
+            Execute( studio, "review-filter-pending" );
+            Check( Visible().Length == 0, "Unresolved showed a decided change" );
+            Execute( studio, "review-filter-all" );
+            SelectChange( list, second );
+            Execute( studio, "restore" );
+            Execute( studio, "review-filter-restored" );
+            Check( Visible().Length == 0 && studio.State.RestoredChanges.SequenceEqual( [ second.Fingerprint ] )
+                && Find<TextBlock>( studio, "StudioReviewedCount" ).Text == UiText.Format( UiText.RestoredChangesCount, 1 ),
+                "Restored did not count the restored difference" );
+
+            ReopenProject( studio, "statuses.bookproof" );
+            Check( studio.Session.Project.Reviewed.Contains( first.Fingerprint ) && studio.State.RestoredChanges.SequenceEqual( [ second.Fingerprint ] ), "Reopening lost the decisions" );
+            studio.CloseTestSession();
+        } );
     }
 }

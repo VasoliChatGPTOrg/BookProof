@@ -57,6 +57,12 @@ public sealed partial class StudioWindow
             return;
         }
 
+        if ( action == ChangeReviewAction.RestoreOriginal && result.ContentChanged && !State.RestoredChanges.Contains( change.Fingerprint ) )
+        {
+            State.RestoredChanges.Add( change.Fingerprint );
+            FilterLiveChanges();
+        }
+
         GlobalStatus.Text = action == ChangeReviewAction.RestoreOriginal ? UiText.OriginalTextRestored :
             result.ContentChanged ? UiText.CorrectionApplied : UiText.CorrectionUnchanged;
         if ( !advance )
