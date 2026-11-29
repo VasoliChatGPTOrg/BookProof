@@ -6243,9 +6243,6 @@ Revizija: {1}</value>
   <data name="StyleUsageContextChanged" xml:space="preserve">
     <value>Knjiga se promenila dok je upotreba stilova bila otvorena; ponovo otvorite upotrebu stilova.</value>
   </data>
-  <data name="StyleUsageDraftPending" xml:space="preserve">
-    <value>Primenite ili odbacite nacrt datoteke {0} pre otvaranja upotrebe stila u njoj.</value>
-  </data>
   <data name="StyleUseOpened" xml:space="preserve">
     <value>Otvorena upotreba stila u {0}, pasus {1}.</value>
   </data>
@@ -6266,5 +6263,8 @@ Revizija: {1}</value>
   </data>
   <data name="UnusedStylesRemoved" xml:space="preserve">
     <value>Uklonjeno nekorišćenih stilova: {0}; Poništi ih vraća.</value>
+  </data>
+  <data name="StyleInstancesTitle" xml:space="preserve">
+    <value>Primeri stila {0}</value>
   </data>
 </root>

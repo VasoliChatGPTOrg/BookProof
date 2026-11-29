@@ -19,7 +19,6 @@ internal static class RibbonGaps
         new( "insert-symbol", UiText.RibbonSpecialCharacter, UiText.Home, RibbonEligibility.Selection, 245 ),
         new( "rename-style", UiText.RibbonRenameStyle, UiText.Styles, RibbonEligibility.Revision, 246 ),
         new( "style-from-selection", UiText.RibbonCreateStyleFromSelection, UiText.Styles, RibbonEligibility.Revision, 247 ),
-        new( "find-style-instances", UiText.RibbonFindInstances, UiText.Styles, RibbonEligibility.Revision, 248 ),
         new( "merge-styles", UiText.RibbonMergeSimilarStyles, UiText.Styles, RibbonEligibility.Revision, 249 ),
         new( "replace-style", UiText.RibbonReplaceStyle, UiText.Styles, RibbonEligibility.Revision, 250 ),
         new( "import-styles", UiText.RibbonImportStyleLibrary, UiText.Styles, RibbonEligibility.Revision, 253 ),

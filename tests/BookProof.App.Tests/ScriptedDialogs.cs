@@ -51,8 +51,8 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     public Func<IReadOnlyList<StyleUsageEntry>, Task<StyleUse?>>? StyleUsage { get; set; }
 
-    public Task<StyleUse?> StyleUsageAsync( Window owner, IReadOnlyList<StyleUsageEntry> usage, string? selectedStyleId )
-        => StyleUsage?.Invoke( usage ) ?? _native.StyleUsageAsync( owner, usage, selectedStyleId );
+    public Task<StyleUse?> StyleUsageAsync( Window owner, string title, IReadOnlyList<StyleUsageEntry> usage, string? selectedStyleId )
+        => StyleUsage?.Invoke( usage ) ?? _native.StyleUsageAsync( owner, title, usage, selectedStyleId );
 
     public Func<UnusedStyles, Task<UnusedStyleRemoval?>>? UnusedStyles { get; set; }
 

@@ -94,7 +94,7 @@ internal sealed partial class GuiSuite
                 return Task.FromResult<StyleUse?>( usage.Single( entry => entry.Style.Id == "class:prose" ).Uses[ 0 ] );
             };
             Execute( studio, "style-usage" );
-            Check( studio.GlobalStatus.Text == UiText.StyleUsageContextChanged || studio.GlobalStatus.Text == UiText.Format( UiText.StyleUsageDraftPending, "book.xhtml" ),
+            Check( studio.GlobalStatus.Text == UiText.StyleUsageContextChanged,
                 "Style usage opened a use whose source changed after counting: " + studio.GlobalStatus.Text );
             studio.CloseTestSession();
         } );
@@ -169,6 +169,39 @@ internal sealed partial class GuiSuite
             studio.DialogAnswers.UnusedStyles = offered => Task.FromResult<UnusedStyleRemoval?>( new( [ spare.Id ], true ) );
             Execute( studio, "remove-unused-styles" );
             Check( BookStyles.Catalog( studio.Session.Project.After! ).All( style => style.Id != spare.Id ), "An approved removal with uncertain references did not remove the style" );
+            studio.CloseTestSession();
+        } );
+
+        Test( "Find instances lists only elements carrying the selected style's class, in the live draft, and opens one without losing the draft",
+            () =>
+        {
+            const string alike = "<p style='font-style: italic'>Looks like prose.</p>";
+            var studio = OpenRevisionSource( StylesPanelChapter.Replace( "<p>Plain paragraph.</p>", alike + "<p>Plain paragraph.</p>" ) );
+            Execute( studio, "view-design" );
+            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+            var draft = buffer.Draft.Replace( "<p>Plain paragraph.</p>", "<p>Inserted first.</p><p class='prose'>Drafted prose.</p><p>Plain paragraph.</p>" );
+            studio.Session.UpdateDraft( buffer, draft );
+            Pump( studio.RefreshLiveAsync() );
+            studio.SelectParagraph( buffer, 0 );
+            Pump( studio.RefreshLiveAsync() );
+            var baseline = Snapshot( studio.Session.Project.After! );
+            var undoDepth = studio.Session.HistoryCount;
+            IReadOnlyList<StyleUsageEntry>? offered = null;
+            studio.DialogAnswers.StyleUsage = usage =>
+            {
+                offered = usage;
+                return Task.FromResult<StyleUse?>( usage.Single().Uses.Last() );
+            };
+            Execute( studio, "find-style-instances" );
+            var instances = offered?.Single().Uses ?? [];
+            Check( offered?.Single().Style.Id == "class:prose" && instances.Select( use => use.BlockIndex ).SequenceEqual( [ 0, 1, 4 ] ) && instances.All( use => !use.Excerpt.Contains( "Looks like" ) ),
+                "Find instances did not list exactly the drafted class members: " + string.Join( "; ", instances ) );
+            Check( buffer.Draft == draft && buffer.Modified && studio.StyleSelection is { Index: 4 } && Preserved( studio.Session.Project.After!, baseline ) && studio.Session.HistoryCount == undoDepth,
+                $"Opening an instance lost the draft or did not reach it: {studio.StyleSelection}" );
+
+            studio.DialogAnswers.StyleUsage = _ => Task.FromResult<StyleUse?>( null );
+            Execute( studio, "find-style-instances" );
+            Check( buffer.Draft == draft && studio.StyleSelection is { Index: 4 }, "Cancelling Find instances moved the selection or changed the draft" );
             studio.CloseTestSession();
         } );
     }

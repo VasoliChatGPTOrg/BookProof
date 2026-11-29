@@ -23,8 +23,8 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<HistoryDirection?> HistoryAsync( Window owner, HistoryOverview overview ) => new HistoryDialog( overview ).ShowDialog<HistoryDirection?>( owner );
 
-    public Task<StyleUse?> StyleUsageAsync( Window owner, IReadOnlyList<StyleUsageEntry> usage, string? selectedStyleId )
-        => new StyleUsageDialog( usage, selectedStyleId ).ShowDialog<StyleUse?>( owner );
+    public Task<StyleUse?> StyleUsageAsync( Window owner, string title, IReadOnlyList<StyleUsageEntry> usage, string? selectedStyleId )
+        => new StyleUsageDialog( title, usage, selectedStyleId ).ShowDialog<StyleUse?>( owner );
 
     public Task<UnusedStyleRemoval?> UnusedStylesAsync( Window owner, UnusedStyles unused ) => new UnusedStylesDialog( unused ).ShowDialog<UnusedStyleRemoval?>( owner );
 

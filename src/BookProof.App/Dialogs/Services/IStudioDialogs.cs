@@ -23,7 +23,7 @@ internal interface IStudioDialogs
 
     Task<HistoryDirection?> HistoryAsync( Window owner, HistoryOverview overview );
 
-    Task<StyleUse?> StyleUsageAsync( Window owner, IReadOnlyList<StyleUsageEntry> usage, string? selectedStyleId );
+    Task<StyleUse?> StyleUsageAsync( Window owner, string title, IReadOnlyList<StyleUsageEntry> usage, string? selectedStyleId );
 
     Task<UnusedStyleRemoval?> UnusedStylesAsync( Window owner, UnusedStyles unused );
 

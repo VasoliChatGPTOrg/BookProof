@@ -32,13 +32,16 @@ public static class StyleUsage
         return counts;
     }
 
-    /// <summary>Every use of each catalog style, in reading order, with the source position the editor navigates to.</summary>
-    public static ImmutableArray<StyleUsageEntry> Locate( Book book, IReadOnlyList<NamedStyle> catalog )
+    /// <summary>
+    /// Every use of each catalog style, in reading order, with the source position the editor navigates to. A document's
+    /// source comes from <paramref name="sourceOf"/> when given, so positions can follow a valid draft.
+    /// </summary>
+    public static ImmutableArray<StyleUsageEntry> Locate( Book book, IReadOnlyList<NamedStyle> catalog, Func<string, string>? sourceOf = null )
     {
         var uses = catalog.ToDictionary( style => style.Id, _ => ImmutableArray.CreateBuilder<StyleUse>(), StringComparer.Ordinal );
         foreach ( var document in book.AllDocuments )
         {
-            using var model = new DesignDocument( book.GetDocumentSource( document.Path ), book, document.Path );
+            using var model = new DesignDocument( sourceOf?.Invoke( document.Path ) ?? book.GetDocumentSource( document.Path ), book, document.Path );
             foreach ( var ( id, block, element ) in Uses( model.Blocks, catalog ) )
             {
                 uses[ id ].Add( new( document.Path, block, element.LocalName, Excerpt( element ), model.CurrentSourceOffset( element ) ) );

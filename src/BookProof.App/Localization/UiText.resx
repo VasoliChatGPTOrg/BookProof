@@ -6243,9 +6243,6 @@ Revision: {1}</value>
   <data name="StyleUsageContextChanged" xml:space="preserve">
     <value>The book changed while style usage was open; open Style usage again.</value>
   </data>
-  <data name="StyleUsageDraftPending" xml:space="preserve">
-    <value>Apply or discard the draft of {0} before opening a style use in it.</value>
-  </data>
   <data name="StyleUseOpened" xml:space="preserve">
     <value>Opened the style use in {0}, paragraph {1}.</value>
   </data>
@@ -6266,5 +6263,8 @@ Revision: {1}</value>
   </data>
   <data name="UnusedStylesRemoved" xml:space="preserve">
     <value>Removed {0} unused styles; Undo restores them.</value>
+  </data>
+  <data name="StyleInstancesTitle" xml:space="preserve">
+    <value>Instances of {0}</value>
   </data>
 </root>

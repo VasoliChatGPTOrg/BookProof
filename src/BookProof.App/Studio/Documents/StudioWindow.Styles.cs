@@ -406,6 +406,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( DeleteStyleCommand, () => DeleteNamedStyleAsync( _selectedStyleId ), RevisionUnavailable );
         _commandRouter.Register( StyleUsageCommand, ShowStyleUsageAsync, RevisionUnavailable );
         _commandRouter.Register( "remove-unused-styles", RemoveUnusedStylesAsync, RevisionUnavailable );
+        _commandRouter.Register( "find-style-instances", FindStyleInstancesAsync, RevisionUnavailable );
         _commandRouter.Register( BookThemesCommand, ManageBookThemesAsync, RevisionUnavailable );
         _commandRouter.Register( OptimizeStylesCommand, OptimizeStylesAsync, RevisionUnavailable );
         _commandRouter.RegisterPrefix( ModifyStylePrefix, id => EditNamedStyleAsync( ModifyStyleCommand, id[ ModifyStylePrefix.Length .. ] ), RevisionUnavailable );
@@ -416,27 +417,38 @@ public sealed partial class StudioWindow
         _commandRouter.RegisterPrefix( SelectStylePrefix, id => ApplySelectedStyleAsync( id[ SelectStylePrefix.Length .. ] ), () => CanApplyNamedStyle() ? null : UiText.SelectAWritableRevisionParagraphFirst );
     }
 
+    /// <summary>The source a style use is located in: the valid draft of an open document, else the committed source.</summary>
+    private string LiveStyleSource( Book book, string path ) => Session.FindBuffer( BookSide.Revision, path )?.ValidPreview ?? book.GetDocumentSource( path );
+
+    /// <summary>Lists every use of each style and opens the chosen one.</summary>
+    private Task ShowStyleUsageAsync() => OpenStyleUseAsync( ( book, usage ) => Dialogs.StyleUsageAsync( this, UiText.RibbonStyleUsage, usage, _selectedStyleId ) );
+
+    /// <summary>Lists the elements that carry the selected style's class, not elements that merely look alike, and opens the chosen one.</summary>
+    private Task FindStyleInstancesAsync() => OpenStyleUseAsync( ( book, usage ) =>
+    {
+        var selected = usage.FirstOrDefault( entry => entry.Style.Id == _selectedStyleId ) ?? throw new BookOperationRefusedException( Core.Localization.ErrorText.TheNamedStyleNoLongerExists );
+        return Dialogs.StyleUsageAsync( this, UiText.Format( UiText.StyleInstancesTitle, BookStyles.DisplayName( selected.Style ) ), [ selected ], selected.Style.Id );
+    } );
+
     /// <summary>
-    /// Shows every use of each style of the committed book and opens the chosen one. The book and the target's draft are
-    /// rechecked after the dialog closes, because a source offset only holds for the source it was counted in.
+    /// Locates the style uses in the live sources, lets the user choose one and opens it in place, keeping any draft. The
+    /// chosen document's source is rechecked after the dialog closes, because a position only holds for the source it
+    /// was located in.
     /// </summary>
-    private async Task ShowStyleUsageAsync()
+    private async Task OpenStyleUseAsync( Func<Book, IReadOnlyList<StyleUsageEntry>, Task<StyleUse?>> choose )
     {
         var session = Session;
         var book = session.Project.After!;
-        var version = session.ChangeVersion;
-        var use = await Dialogs.StyleUsageAsync( this, StyleUsage.Locate( book, BookStyles.Catalog( book ) ), _selectedStyleId );
+        var sources = new Dictionary<string, string>( StringComparer.Ordinal );
+        var usage = StyleUsage.Locate( book, BookStyles.Catalog( book ), path => sources[ path ] = LiveStyleSource( book, path ) );
+        var use = await choose( book, usage );
         if ( use is null )
             return;
-        if ( _closed || !ReferenceEquals( Session, session ) || session.ChangeVersion != version || book.FindDocument( use.Path ) is null )
+        if ( _closed || !ReferenceEquals( Session, session ) || !ReferenceEquals( book, session.Project.After ) || book.FindDocument( use.Path ) is null
+            || LiveStyleSource( book, use.Path ) != sources[ use.Path ] )
         {
             GlobalStatus.Text = UiText.StyleUsageContextChanged;
             return;
-        }
-
-        if ( session.FindBuffer( BookSide.Revision, use.Path ) is { Modified: true } )
-        {
-            throw new BookOperationRefusedException( UiText.Format( UiText.StyleUsageDraftPending, use.Path ) );
         }
 
         await OpenExplorerLocationAsync( new DocumentLocation( BookSide.Revision, use.Path )

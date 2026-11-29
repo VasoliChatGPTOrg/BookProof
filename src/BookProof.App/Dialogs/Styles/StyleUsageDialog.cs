@@ -3,9 +3,9 @@ namespace BookProof.App.Dialogs;
 /// <summary>Lists each style with its use count and the uses of the chosen style; Go to closes with the chosen use.</summary>
 internal sealed class StyleUsageDialog : StudioDialog
 {
-    internal StyleUsageDialog( IReadOnlyList<StyleUsageEntry> usage, string? selectedStyleId )
+    internal StyleUsageDialog( string title, IReadOnlyList<StyleUsageEntry> usage, string? selectedStyleId )
     {
-        Title = UiText.RibbonStyleUsage;
+        Title = title;
         Classes.Add( "studio-style-usage-dialog" );
         var styles = Register( "StyleUsageStyles",
             new ListBox
