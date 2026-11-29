@@ -30,6 +30,9 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<string?> RenameStyleAsync( Window owner, NamedStyle style ) => new RenameStyleDialog( style ).ShowDialog<string?>( owner );
 
+    public Task<StyleReplacementChoice?> StyleReplacementAsync( Window owner, IReadOnlyList<NamedStyle> styles, string? selectedStyleId, string? activePath, Func<string, string, string?, StyleReplacementPreview> preview )
+        => new StyleReplacementDialog( styles, selectedStyleId, activePath, preview ).ShowDialog<StyleReplacementChoice?>( owner );
+
     public Task<StyleFromSelectionChoice?> StyleFromSelectionAsync( Window owner, StyleSeed seed, string suggestedName )
         => new StyleFromSelectionDialog( seed, suggestedName ).ShowDialog<StyleFromSelectionChoice?>( owner );
 

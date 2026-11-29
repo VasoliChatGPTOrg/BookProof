@@ -13,7 +13,6 @@ internal static class RibbonGaps
     [
         new( "expand-ligatures", UiText.RibbonLigatures, UiText.Home, RibbonEligibility.Selection, 244 ),
         new( "merge-styles", UiText.RibbonMergeSimilarStyles, UiText.Styles, RibbonEligibility.Revision, 249 ),
-        new( "replace-style", UiText.RibbonReplaceStyle, UiText.Styles, RibbonEligibility.Revision, 250 ),
         new( "import-styles", UiText.RibbonImportStyleLibrary, UiText.Styles, RibbonEligibility.Revision, 253 ),
         new( "export-styles", UiText.RibbonExportStyleLibrary, UiText.Styles, RibbonEligibility.Revision, 254 ),
         new( "book-colors", UiText.RibbonApplyBookColors, UiText.Design, RibbonEligibility.Revision, 255 ),

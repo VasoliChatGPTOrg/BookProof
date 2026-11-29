@@ -73,7 +73,8 @@ public static class StyleUsage
         }
     }
 
-    private static string Excerpt( IElement element )
+    /// <summary>The element's text with collapsed whitespace, shortened to a list row.</summary>
+    internal static string Excerpt( IElement element )
     {
         var text = string.Join( ' ', element.TextContent.Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries ) );
         return text.Length <= ExcerptLength ? text : text[ .. ExcerptLength ] + "…";

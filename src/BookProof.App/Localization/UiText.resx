@@ -6360,4 +6360,34 @@ Revision: {1}</value>
   <data name="NormalizationDecompose" xml:space="preserve">
     <value>NFD · Decompose characters</value>
   </data>
+  <data name="StyleReplacementSource" xml:space="preserve">
+    <value>Replace style</value>
+  </data>
+  <data name="StyleReplacementTarget" xml:space="preserve">
+    <value>With style</value>
+  </data>
+  <data name="StyleReplacementDocument" xml:space="preserve">
+    <value>Current document ({0})</value>
+  </data>
+  <data name="StyleReplacementMatches" xml:space="preserve">
+    <value>Matched elements</value>
+  </data>
+  <data name="StyleReplacementAction" xml:space="preserve">
+    <value>Replace</value>
+  </data>
+  <data name="StyleReplacementRow" xml:space="preserve">
+    <value>{0} · paragraph {1} · &lt;{2}&gt; {3}</value>
+  </data>
+  <data name="StyleReplacementSkippedRow" xml:space="preserve">
+    <value>Kept: {0} · paragraph {1} · &lt;{2}&gt; {3} (the replacement style needs another tag)</value>
+  </data>
+  <data name="StyleReplacementSummary" xml:space="preserve">
+    <value>{0} references will be replaced; {1} are kept.</value>
+  </data>
+  <data name="StyleReplacementHelp" xml:space="preserve">
+    <value>Only the chosen style's class changes on each matched element. Other classes, inline styles and local overrides stay, and the replacement is one Undo step.</value>
+  </data>
+  <data name="StyleReplaced" xml:space="preserve">
+    <value>Replaced {0} references of {1} with {2}; Undo restores them.</value>
+  </data>
 </root>

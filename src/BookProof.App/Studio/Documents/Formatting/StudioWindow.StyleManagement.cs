@@ -76,6 +76,28 @@ public sealed partial class StudioWindow
         await CompleteStyleManagementAsync( context, UiText.Format( UiText.StyleRenamed, name.Trim(), style.Selector ) );
     } );
 
+    /// <summary>
+    /// Replaces one style's class with another's on the elements of the book or the active document that the user previewed.
+    /// The preview is computed again on confirmation, and pending drafts in the scope block the replacement.
+    /// </summary>
+    private Task ReplaceStyleAsync() => _sourceEdits.RunAsync( async work =>
+    {
+        var context = CaptureStyleManagement();
+        var activePath = State.ActiveSide == BookSide.Revision && State.ActivePath is { } path && context.Book.FindDocument( path ) is not null ? path : null;
+        var choice = await Dialogs.StyleReplacementAsync( this, BookStyles.Catalog( context.Book ), _selectedStyleId, activePath, Session.PreviewStyleReplacement );
+        if ( choice is null || !work.IsCurrent )
+            return;
+        if ( !StyleManagementCurrent( context ) )
+        {
+            GlobalStatus.Text = UiText.BookStyleTargetChanged;
+            return;
+        }
+
+        var preview = Session.PreviewStyleReplacement( choice.SourceId, choice.TargetId, choice.Path );
+        await Session.ReplaceStyleAsync( preview, work.Token );
+        await CompleteStyleManagementAsync( context, UiText.Format( UiText.StyleReplaced, preview.Replaced, BookStyles.DisplayName( preview.Source ), BookStyles.DisplayName( preview.Target ) ) );
+    } );
+
     /// <summary>Removes the unused styles the user approves; uncertain references keep every style unless approved one by one.</summary>
     private Task RemoveUnusedStylesAsync() => _sourceEdits.RunAsync( async work =>
     {

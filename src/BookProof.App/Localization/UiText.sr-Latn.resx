@@ -6360,4 +6360,34 @@ Revizija: {1}</value>
   <data name="NormalizationDecompose" xml:space="preserve">
     <value>NFD · Rastavi znakove</value>
   </data>
+  <data name="StyleReplacementSource" xml:space="preserve">
+    <value>Zameni stil</value>
+  </data>
+  <data name="StyleReplacementTarget" xml:space="preserve">
+    <value>Stilom</value>
+  </data>
+  <data name="StyleReplacementDocument" xml:space="preserve">
+    <value>Trenutni dokument ({0})</value>
+  </data>
+  <data name="StyleReplacementMatches" xml:space="preserve">
+    <value>Pronađeni elementi</value>
+  </data>
+  <data name="StyleReplacementAction" xml:space="preserve">
+    <value>Zameni</value>
+  </data>
+  <data name="StyleReplacementRow" xml:space="preserve">
+    <value>{0} · pasus {1} · &lt;{2}&gt; {3}</value>
+  </data>
+  <data name="StyleReplacementSkippedRow" xml:space="preserve">
+    <value>Zadržano: {0} · pasus {1} · &lt;{2}&gt; {3} (zamenski stil traži drugu oznaku)</value>
+  </data>
+  <data name="StyleReplacementSummary" xml:space="preserve">
+    <value>Biće zamenjeno referenci: {0}; zadržano: {1}.</value>
+  </data>
+  <data name="StyleReplacementHelp" xml:space="preserve">
+    <value>Na svakom pronađenom elementu menja se samo klasa izabranog stila. Ostale klase, ugrađeni stilovi i lokalna podešavanja ostaju, a zamena je jedan korak poništavanja.</value>
+  </data>
+  <data name="StyleReplaced" xml:space="preserve">
+    <value>Zamenjeno referenci stila {1} stilom {2}: {0}; Poništi ih vraća.</value>
+  </data>
 </root>

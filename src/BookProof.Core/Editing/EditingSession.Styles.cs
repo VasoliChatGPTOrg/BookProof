@@ -65,6 +65,26 @@ public sealed partial class EditingSession
     public Task DeleteStyleAsync( string id, CancellationToken ct = default )
         => StyleTransactionAsync( book => BookStyles.Delete( book, id ), ct );
 
+    /// <summary>Lists the references a style replacement would change in the book or in one document, without changing anything.</summary>
+    public StyleReplacementPreview PreviewStyleReplacement( string sourceId, string targetId, string? path )
+        => StyleReplacement.Preview( Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionEPUBFirst ),
+            sourceId,
+            targetId,
+            path,
+            Buffers.Where( buffer => buffer.Side == BookSide.Revision && buffer.Modified ).Select( buffer => buffer.Path ),
+            ChangeVersion );
+
+    /// <summary>Replaces the previewed references as one undoable transaction after checking that the book did not change since.</summary>
+    public Task ReplaceStyleAsync( StyleReplacementPreview preview, CancellationToken ct = default )
+    {
+        if ( preview.Version != ChangeVersion )
+        {
+            throw new BookOperationRefusedException( ErrorText.StyleUpdateTargetChanged );
+        }
+
+        return StyleTransactionAsync( book => StyleReplacement.Apply( book, preview ), ct );
+    }
+
     /// <summary>Renames a named style as one undoable revision transaction without changing its selector.</summary>
     public Task RenameStyleAsync( string id, string name, CancellationToken ct = default )
         => StyleTransactionAsync( book => BookStyles.Rename( book, id, name ), ct );

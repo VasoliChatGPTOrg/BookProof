@@ -23,6 +23,14 @@ internal sealed partial class GuiSuite
             $"The {pane} panel command did not show the panel with its content" );
     }
 
+    /// <summary>Opens the Revision's book.xhtml and replaces <paramref name="find"/> in its draft, leaving the draft pending.</summary>
+    private static SourceBuffer ReviseDraft( StudioWindow studio, string find, string replacement )
+    {
+        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+        studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( find, replacement ) );
+        return buffer;
+    }
+
     private void StylesPanelChecks()
     {
         Test( "The Styles panel lists the book's styles with their use, applies them through the gallery commands and docks apart from the Inspector",
@@ -245,6 +253,51 @@ internal sealed partial class GuiSuite
                 "The rename changed the style's identity, a document or more than one history step: " + studio.GlobalStatus.Text );
             Execute( studio, "undo" );
             Check( BookStyles.Catalog( studio.Session.Project.After! ).Single( style => style.Id == lead.Id ).Name == "Lead", "Undo did not restore the old name" );
+            studio.CloseTestSession();
+        } );
+
+        Test( "Replace style changes only the chosen class on matched elements, keeps other classes and inline styles, and refuses scopes with drafts",
+            () =>
+        {
+            const string chapter = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Replace</title><style>.prose { font-style: italic; }</style></head><body>"
+                + "<p class='prose extra' style='color: red'>Alpha <span class='prose'>inline</span> words.</p><p class='prose'>Beta paragraph.</p><p>Plain paragraph.</p></body></html>";
+            var studio = OpenRevisionSource( chapter );
+            var lead = BookStyles.CreateUserStyle( BookStyles.Defaults[ 0 ], "Lead" );
+            Pump( studio.Session.ModifyStyleAsync( lead ) );
+            Pump( studio.RefreshLiveAsync() );
+            var baseline = Snapshot( studio.Session.Project.After! );
+            var linked = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
+            var undoDepth = studio.Session.HistoryCount;
+            StyleReplacementPreview? previewed = null;
+            studio.DialogAnswers.StyleReplacement = preview =>
+            {
+                previewed = preview( "class:prose", lead.Id, "book.xhtml" );
+                return Task.FromResult<StyleReplacementChoice?>( null );
+            };
+            Execute( studio, "replace-style" );
+            Check( previewed is { Replaced: 2, DraftConflicts.IsEmpty: true } && previewed.Matches.Single( match => !match.Replaced ).Tag == "span",
+                "The preview did not match the two paragraphs and keep the inline span: " + string.Join( "; ", previewed?.Matches ?? [] ) );
+            Check( Preserved( studio.Session.Project.After!, baseline ) && studio.Session.HistoryCount == undoDepth, "Cancelling the replacement changed the book" );
+
+            studio.DialogAnswers.StyleReplacement = _ => Task.FromResult<StyleReplacementChoice?>( new( "class:prose", lead.Id, "book.xhtml" ) );
+            Execute( studio, "replace-style" );
+            var source = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
+            var replaced = System.Xml.Linq.XDocument.Parse( source ).Descendants().Where( element => element.Name.LocalName is "p" or "span" ).ToArray();
+            string? Classes( int index ) => ( string? ) replaced[ index ].Attribute( "class" );
+            Check( Classes( 0 ) == "extra " + lead.ClassName && ( string? ) replaced[ 0 ].Attribute( "style" ) == "color: red" && Classes( 1 ) == "prose" && Classes( 2 ) == lead.ClassName
+                && studio.Session.HistoryCount == undoDepth + 1 && studio.GlobalStatus.Text == UiText.Format( UiText.StyleReplaced, 2, "prose", "Lead" ),
+                $"The replacement did not change exactly the matched classes: {source} / {studio.GlobalStatus.Text}" );
+            Execute( studio, "undo" );
+            Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == linked, "Undo did not restore the replaced classes" );
+
+            var buffer = ReviseDraft( studio, "Beta", "Drafted" );
+            var blocked = studio.Session.PreviewStyleReplacement( "class:prose", lead.Id, null );
+            Check( blocked.DraftConflicts.SequenceEqual( [ "book.xhtml" ] ), "A pending draft in the scope was not reported" );
+            studio.DialogAnswers.StyleReplacement = _ => Task.FromResult<StyleReplacementChoice?>( new( "class:prose", lead.Id, null ) );
+            Execute( studio, "replace-style" );
+            Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == linked && buffer.Draft.Contains( "Drafted" ) && buffer.Modified
+                && studio.GlobalStatus.Text!.Contains( BookProof.Core.Localization.ErrorText.Format( BookProof.Core.Localization.ErrorText.StyleReplacementBlockedByDrafts, "book.xhtml" ) ),
+                "A replacement went through a document with a pending draft: " + studio.GlobalStatus.Text );
             studio.CloseTestSession();
         } );
     }

@@ -29,6 +29,8 @@ internal interface IStudioDialogs
 
     Task<string?> RenameStyleAsync( Window owner, NamedStyle style );
 
+    Task<StyleReplacementChoice?> StyleReplacementAsync( Window owner, IReadOnlyList<NamedStyle> styles, string? selectedStyleId, string? activePath, Func<string, string, string?, StyleReplacementPreview> preview );
+
     Task<StyleFromSelectionChoice?> StyleFromSelectionAsync( Window owner, StyleSeed seed, string suggestedName );
 
     Task<PendingDraftChoice?> PendingDraftsAsync( Window owner, PendingChanges changes, string? activePath );

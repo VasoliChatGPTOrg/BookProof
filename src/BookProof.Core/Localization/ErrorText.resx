@@ -1241,4 +1241,13 @@ AFTER
   <data name="CanonicalNormalizationChange" xml:space="preserve">
     <value>Canonical Unicode normalization</value>
   </data>
+  <data name="ChooseADifferentReplacementStyle" xml:space="preserve">
+    <value>Choose a replacement style with another class.</value>
+  </data>
+  <data name="StyleReplacementBlockedByDrafts" xml:space="preserve">
+    <value>Apply or discard the drafts of {0} before replacing the style there.</value>
+  </data>
+  <data name="NoStyleReferencesToReplace" xml:space="preserve">
+    <value>No element in the chosen scope can take the replacement style.</value>
+  </data>
 </root>

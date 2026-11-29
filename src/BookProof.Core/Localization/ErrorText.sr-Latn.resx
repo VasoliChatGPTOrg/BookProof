@@ -1241,4 +1241,13 @@ POSLE
   <data name="CanonicalNormalizationChange" xml:space="preserve">
     <value>Kanonska Unicode normalizacija</value>
   </data>
+  <data name="ChooseADifferentReplacementStyle" xml:space="preserve">
+    <value>Izaberite zamenski stil sa drugom klasom.</value>
+  </data>
+  <data name="StyleReplacementBlockedByDrafts" xml:space="preserve">
+    <value>Primenite ili odbacite nacrte datoteka {0} pre zamene stila u njima.</value>
+  </data>
+  <data name="NoStyleReferencesToReplace" xml:space="preserve">
+    <value>Nijedan element u izabranom opsegu ne može da dobije zamenski stil.</value>
+  </data>
 </root>
