@@ -4,7 +4,7 @@ The native shell exposes 450 recorded placements and aliases across 347 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 307 | 4 | 36 | 40 |
+| 308 | 4 | 35 | 39 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -175,7 +175,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Theme definitions / New theme | `new-book-design` | Revision EPUB / candidate definition | `StudioWindow.DesignGallery` | Implemented |
 | Theme definitions / Edit theme | `edit-book-design` | Revision EPUB / candidate definition | `StudioWindow.DesignGallery` | Implemented |
 | Theme definitions / Duplicate | `duplicate-book-design` | Revision EPUB / candidate definition | `StudioWindow.DesignGallery` | Implemented |
-| Theme definitions / Rename | `rename-book-design` | Revision | `BookThemes.Change` | Missing [#259](https://github.com/VasoliChatGPTOrg/BookProof/issues/259) |
+| Theme definitions / Rename | `rename-book-design` | Revision | `BookThemes.Change` | Implemented [#259](https://github.com/VasoliChatGPTOrg/BookProof/issues/259) |
 | Theme definitions / Delete | `delete-book-design` | Revision EPUB / candidate definition | `StudioWindow.DesignGallery` | Implemented |
 | Theme definitions / Theme properties | `book-themes` | Revision EPUB / editable definition | `StudioWindow.StyleManagement` | Implemented |
 | Library / Import theme | `import-book-design` | Revision | `BookThemes.Change` | Missing [#260](https://github.com/VasoliChatGPTOrg/BookProof/issues/260) |
@@ -188,7 +188,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Gallery and context menu / Create book design | `new-book-design` | Revision EPUB / candidate definition | `StudioWindow.DesignGallery` | Implemented |
 | Gallery and context menu / Edit candidate definition | `edit-book-design` | Revision EPUB / candidate definition | `StudioWindow.DesignGallery` | Implemented |
 | Gallery and context menu / Duplicate definition | `duplicate-book-design` | Revision EPUB / candidate definition | `StudioWindow.DesignGallery` | Implemented |
-| Gallery and context menu / Rename definition | `rename-book-design` | Revision | `BookThemes.Change` | Missing [#259](https://github.com/VasoliChatGPTOrg/BookProof/issues/259) |
+| Gallery and context menu / Rename definition | `rename-book-design` | Revision | `BookThemes.Change` | Implemented [#259](https://github.com/VasoliChatGPTOrg/BookProof/issues/259) |
 | Gallery and context menu / Delete custom definition | `delete-book-design` | Revision EPUB / candidate definition | `StudioWindow.DesignGallery` | Implemented |
 | Gallery and context menu / Browse for themes | `import-book-design` | Revision | `BookThemes.Change` | Missing [#260](https://github.com/VasoliChatGPTOrg/BookProof/issues/260) |
 | Gallery and context menu / Save current design as theme | `export-book-design` | Revision | `BookThemes.Change` | Missing [#261](https://github.com/VasoliChatGPTOrg/BookProof/issues/261) |

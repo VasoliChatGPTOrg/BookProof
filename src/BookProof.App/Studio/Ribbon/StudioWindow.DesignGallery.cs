@@ -16,6 +16,8 @@ public sealed partial class StudioWindow
             () => ChangeDesignAsync( CurrentBookDesign().Id, BookThemeOperation.Delete ),
             () => RevisionUnavailable() ?? ( BookThemes.IsPreset( CurrentBookDesign() ) ? BookProof.Core.Localization.ErrorText.BuiltinBookThemesAreReadOnly : null ) );
         _commandRouter.Register( [ "new-book-design", "edit-book-design", "duplicate-book-design" ], EditDesignDefinitionAsync, _ => RevisionUnavailable() );
+        _commandRouter.Register( "rename-book-design", RenameBookDesignAsync,
+            () => RevisionUnavailable() ?? ( BookThemes.IsPreset( CurrentBookDesign() ) ? BookProof.Core.Localization.ErrorText.BuiltinBookThemesAreReadOnly : null ) );
         _commandRouter.Register( "preview-book-design",
             async () =>
         {
@@ -35,6 +37,18 @@ public sealed partial class StudioWindow
         await Session.ChangeBookThemeAsync( new( operation, definition ) );
         _candidateDesign = operation == BookThemeOperation.Delete ? null : id;
         await CompleteStyleManagementAsync( context, operation == BookThemeOperation.Delete ? UiText.BookThemeDeleted : UiText.BookThemeApplied );
+    }
+
+    /// <summary>Renames the selected saved design in one undoable step; its identity, styles, applied state and the book's palette stay.</summary>
+    private async Task RenameBookDesignAsync()
+    {
+        var context = CaptureStyleManagement();
+        var design = CurrentBookDesign();
+        if ( await Dialogs.RenameBookDesignAsync( this, design ) is not { } name || !StyleManagementCurrent( context ) )
+            return;
+        await Session.ChangeBookThemeAsync( new( BookThemeOperation.Save, BookThemes.Rename( design, name ) ) );
+        _candidateDesign = design.Id;
+        await CompleteStyleManagementAsync( context, UiText.Format( UiText.BookDesignRenamed, name.Trim() ) );
     }
 
     private async Task EditDesignDefinitionAsync( string command )

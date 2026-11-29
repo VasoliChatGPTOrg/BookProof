@@ -30,6 +30,41 @@ public static class BookThemes
 
     public static ImmutableArray<BookTheme> Catalog( Book book ) => [ .. Presets, .. BookThemeStore.Read( book ).Themes ];
 
+    /// <summary>The same saved design under a new name; its identity and styles stay, and the name is checked when it is saved.</summary>
+    public static BookTheme Rename( BookTheme theme, string name ) => IsPreset( theme )
+        ? throw new BookOperationRefusedException( ErrorText.BuiltinBookThemesAreReadOnly )
+        : Validate( theme with
+        {
+            Name = name
+        } );
+
+    /// <summary>
+    /// Refuses a name that a built-in design shows in any interface language, or that another saved design already has, compared
+    /// without case and after Unicode compatibility normalization so visually equivalent spellings collide.
+    /// </summary>
+    internal static void RequireAvailableName( BookTheme theme, IEnumerable<BookTheme> saved )
+    {
+        var key = NameKey( theme.Name );
+        if ( Definitions.Any( preset => NameKeys( preset ).Contains( key ) ) )
+        {
+            throw new BookOperationRefusedException( ErrorText.BookThemeNameIsBuiltIn );
+        }
+
+        if ( saved.Any( entry => entry.Id != theme.Id && NameKey( entry.Name ) == key ) )
+        {
+            throw new BookOperationRefusedException( ErrorText.BookThemeNameAlreadyExists );
+        }
+    }
+
+    private static string NameKey( string name ) => name.Trim().Normalize( System.Text.NormalizationForm.FormKC ).ToUpperInvariant();
+
+    private static IEnumerable<string> NameKeys( DesignPreset preset ) => new[]
+    {
+        CultureInfo.InvariantCulture, CultureInfo.GetCultureInfo( "sr-Latn" ), CultureInfo.CurrentUICulture
+    }
+        .Select( culture => NameKey( ErrorText.Lookup( preset.NameKey, culture ) ) )
+        .Append( NameKey( preset.Id ) );
+
     public static BookTheme Duplicate( BookTheme theme, string name ) =>
         Validate( theme with
         {

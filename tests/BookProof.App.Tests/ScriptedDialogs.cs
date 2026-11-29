@@ -79,6 +79,10 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     public Task<string?> RenameStyleAsync( Window owner, NamedStyle style ) => RenameStyle?.Invoke( style ) ?? _native.RenameStyleAsync( owner, style );
 
+    public Func<BookTheme, Task<string?>>? RenameBookDesign { get; set; }
+
+    public Task<string?> RenameBookDesignAsync( Window owner, BookTheme design ) => RenameBookDesign?.Invoke( design ) ?? _native.RenameBookDesignAsync( owner, design );
+
     public Func<Task<int?>>? TocLevel { get; set; }
 
     public Task<int?> TocLevelAsync( Window owner ) => TocLevel?.Invoke() ?? _native.TocLevelAsync( owner );
@@ -132,7 +136,10 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     public Task<string?> ColorAsync( Window owner ) => _native.ColorAsync( owner );
 
-    public Task<BookTheme?> DesignDefinitionAsync( Window owner, BookTheme initial, bool create ) => _native.DesignDefinitionAsync( owner, initial, create );
+    public Func<BookTheme, bool, Task<BookTheme?>>? DesignDefinition { get; set; }
+
+    public Task<BookTheme?> DesignDefinitionAsync( Window owner, BookTheme initial, bool create )
+        => DesignDefinition?.Invoke( initial, create ) ?? _native.DesignDefinitionAsync( owner, initial, create );
 
     public Task<BookThemeChange?> BookThemesAsync( Window owner, BookThemeRequest request )
         => BookThemes?.Invoke( request ) ?? _native.BookThemesAsync( owner, request );

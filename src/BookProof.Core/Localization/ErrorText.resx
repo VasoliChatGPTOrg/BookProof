@@ -1418,4 +1418,7 @@ AFTER
   <data name="ManifestNavigationRepeated" xml:space="preserve">
     <value>Only one item can be the navigation document.</value>
   </data>
+  <data name="BookThemeNameIsBuiltIn" xml:space="preserve">
+    <value>A built-in design already uses this name.</value>
+  </data>
 </root>

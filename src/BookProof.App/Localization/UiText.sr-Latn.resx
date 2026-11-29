@@ -6765,4 +6765,19 @@ Revizija: {1}</value>
   <data name="ManifestChanged" xml:space="preserve">
     <value>Manifest je ažuriran, promenjenih stavki: {0}.</value>
   </data>
+  <data name="RenameBookDesignTitle" xml:space="preserve">
+    <value>Preimenuj dizajn „{0}”</value>
+  </data>
+  <data name="BookDesignName" xml:space="preserve">
+    <value>Naziv dizajna</value>
+  </data>
+  <data name="RenameBookDesignAction" xml:space="preserve">
+    <value>Preimenuj dizajn</value>
+  </data>
+  <data name="RenameBookDesignHelp" xml:space="preserve">
+    <value>Dizajn zadržava identitet, stilove i stanje primene; paleta boja knjige se ne menja.</value>
+  </data>
+  <data name="BookDesignRenamed" xml:space="preserve">
+    <value>Dizajn je preimenovan u {0}.</value>
+  </data>
 </root>

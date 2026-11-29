@@ -184,12 +184,14 @@ public sealed partial class StudioWindow
     private void RefreshDesignGallery()
     {
         var current = Session.Project.After;
+        var themes = DesignCatalog();
+        // A committed edit replaces the revision object; the selection survives while the new revision still has that design.
         if ( !ReferenceEquals( _designBook, current ) )
         {
-            _candidateDesign = null;
+            _candidateDesign = themes.Any( theme => theme.Id == _candidateDesign ) ? _candidateDesign : null;
             _designBook = current;
         }
-        var themes = DesignCatalog();
+
         var cards = Row( [ .. themes.Select( theme => ( Control ) DesignCard( theme ) ) ] );
         _designGallery.Content = RibbonGallery.Create( cards,
             UiText.RibbonMoreThemes,

@@ -47,10 +47,7 @@ internal static class BookThemeStore
             throw new BookOperationRefusedException( ErrorText.BuiltinBookThemesAreReadOnly );
         }
         var current = Read( book );
-        if ( current.Themes.Any( entry => entry.Id != theme.Id && string.Equals( entry.Name, theme.Name, StringComparison.OrdinalIgnoreCase ) ) )
-        {
-            throw new BookOperationRefusedException( ErrorText.BookThemeNameAlreadyExists );
-        }
+        BookThemes.RequireAvailableName( theme, current.Themes );
         Write( book, current.Path, [ .. current.Themes.Where( entry => entry.Id != theme.Id ), theme ] );
     }
 

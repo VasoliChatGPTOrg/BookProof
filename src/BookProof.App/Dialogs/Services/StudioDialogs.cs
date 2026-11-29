@@ -39,6 +39,8 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<string?> RenameStyleAsync( Window owner, NamedStyle style ) => new RenameStyleDialog( style ).ShowDialog<string?>( owner );
 
+    public Task<string?> RenameBookDesignAsync( Window owner, BookTheme design ) => new RenameBookDesignDialog( design ).ShowDialog<string?>( owner );
+
     public Task<int?> TocLevelAsync( Window owner ) => new TocLevelDialog().ShowDialog<int?>( owner );
 
     public Task<string?> AnchorAsync( Window owner, string path, ImmutableHashSet<string> usedIds, string suggested )

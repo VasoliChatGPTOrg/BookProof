@@ -40,6 +40,8 @@ internal interface IStudioDialogs
 
     Task<string?> RenameStyleAsync( Window owner, NamedStyle style );
 
+    Task<string?> RenameBookDesignAsync( Window owner, BookTheme design );
+
     Task<int?> TocLevelAsync( Window owner );
 
     Task<string?> AnchorAsync( Window owner, string path, ImmutableHashSet<string> usedIds, string suggested );

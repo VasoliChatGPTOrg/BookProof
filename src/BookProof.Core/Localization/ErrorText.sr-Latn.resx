@@ -1418,4 +1418,7 @@ POSLE
   <data name="ManifestNavigationRepeated" xml:space="preserve">
     <value>Samo jedna stavka može biti navigacioni dokument.</value>
   </data>
+  <data name="BookThemeNameIsBuiltIn" xml:space="preserve">
+    <value>Ugrađeni dizajn već koristi ovaj naziv.</value>
+  </data>
 </root>

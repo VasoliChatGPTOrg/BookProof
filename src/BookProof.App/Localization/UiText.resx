@@ -6765,4 +6765,19 @@ Revision: {1}</value>
   <data name="ManifestChanged" xml:space="preserve">
     <value>Manifest updated: {0} items changed.</value>
   </data>
+  <data name="RenameBookDesignTitle" xml:space="preserve">
+    <value>Rename design “{0}”</value>
+  </data>
+  <data name="BookDesignName" xml:space="preserve">
+    <value>Design name</value>
+  </data>
+  <data name="RenameBookDesignAction" xml:space="preserve">
+    <value>Rename design</value>
+  </data>
+  <data name="RenameBookDesignHelp" xml:space="preserve">
+    <value>The design keeps its identity, styles and applied state; the book's color palette is not changed.</value>
+  </data>
+  <data name="BookDesignRenamed" xml:space="preserve">
+    <value>Design renamed to {0}.</value>
+  </data>
 </root>
