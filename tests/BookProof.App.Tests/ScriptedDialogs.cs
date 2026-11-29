@@ -62,6 +62,11 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     public Task<string?> RenameStyleAsync( Window owner, NamedStyle style ) => RenameStyle?.Invoke( style ) ?? _native.RenameStyleAsync( owner, style );
 
+    public Func<StyleSeed, Task<StyleFromSelectionChoice?>>? StyleFromSelection { get; set; }
+
+    public Task<StyleFromSelectionChoice?> StyleFromSelectionAsync( Window owner, StyleSeed seed, string suggestedName )
+        => StyleFromSelection?.Invoke( seed ) ?? _native.StyleFromSelectionAsync( owner, seed, suggestedName );
+
     public Func<PendingChanges, string?, Task<PendingDraftChoice?>>? PendingDrafts { get; set; }
 
     public Task<PendingDraftChoice?> PendingDraftsAsync( Window owner, PendingChanges changes, string? activePath ) => PendingDrafts?.Invoke( changes, activePath ) ?? _native.PendingDraftsAsync( owner, changes, activePath );

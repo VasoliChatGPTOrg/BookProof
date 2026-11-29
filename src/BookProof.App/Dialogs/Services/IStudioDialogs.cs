@@ -29,6 +29,8 @@ internal interface IStudioDialogs
 
     Task<string?> RenameStyleAsync( Window owner, NamedStyle style );
 
+    Task<StyleFromSelectionChoice?> StyleFromSelectionAsync( Window owner, StyleSeed seed, string suggestedName );
+
     Task<PendingDraftChoice?> PendingDraftsAsync( Window owner, PendingChanges changes, string? activePath );
 
     Task<LanguageSetting?> LanguageAsync( Window owner, string path, SourceLanguageTarget target, bool canSet );

@@ -43,4 +43,29 @@ public sealed partial class EditingSession
         var profile = Project.Profile;
         return RevisionTransactionAsync( ( book, token ) => StylePromotion.ApplyAsync( book, inputs, changes, profile, token ), ErrorText.StyleUpdateTargetChanged, ct );
     }
+
+    /// <summary>Proposes a new style from the local formatting of the selected paragraphs without changing the book.</summary>
+    public StyleSeed PreviewStyleFromSelection( ParagraphSelection selection, string name, DocumentSelection? range = null, CancellationToken ct = default )
+    {
+        CheckParagraphSelection( selection );
+        return StyleSeeds.Propose( Project.After!, Open( selection.Side, selection.Path ).Draft, selection, range, ChangeVersion, name, ct );
+    }
+
+    /// <summary>
+    /// Saves the proposed style with the chosen local values as one undoable transaction, after checking that the book and the
+    /// paragraph's source are still the ones the proposal was read from. The paragraphs keep their current formatting.
+    /// </summary>
+    public async Task<NamedStyle> CreateStyleFromSelectionAsync( StyleSeed seed, string name, IReadOnlyDictionary<string, string> chosen, CancellationToken ct = default )
+    {
+        var selection = seed.Selection;
+        if ( seed.Version != ChangeVersion || Open( selection.Side, selection.Path ).Revision != selection.Revision || Open( selection.Side, selection.Path ).Draft != seed.Source )
+        {
+            throw new BookOperationRefusedException( ErrorText.StyleUpdateTargetChanged );
+        }
+
+        var values = DirectFormatting.ValidateProperties( chosen );
+        NamedStyle? created = null;
+        await StyleTransactionAsync( book => created = StyleSeeds.Create( book, seed, name, values ), ct );
+        return created!;
+    }
 }

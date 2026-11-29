@@ -417,6 +417,7 @@ public sealed partial class StudioWindow
         _commandRouter.RegisterPrefix( DuplicateStylePrefix, id => EditNamedStyleAsync( DuplicateStyleCommand, id[ DuplicateStylePrefix.Length .. ] ), RevisionUnavailable );
         _commandRouter.RegisterPrefix( DeleteStylePrefix, id => DeleteNamedStyleAsync( id[ DeleteStylePrefix.Length .. ] ), RevisionUnavailable );
         _commandRouter.Register( UpdateStyleCommand, () => UpdateNamedStyleAsync( _selectedStyleId ), () => CanApplyNamedStyle() ? null : UiText.SelectAWritableRevisionParagraphFirst );
+        _commandRouter.Register( StyleFromSelectionCommand, CreateStyleFromSelectionAsync, () => CanApplyNamedStyle() ? null : UiText.SelectAWritableRevisionParagraphFirst );
         _commandRouter.RegisterPrefix( UpdateStylePrefix, id => UpdateNamedStyleAsync( id[ UpdateStylePrefix.Length .. ] ), () => CanApplyNamedStyle() ? null : UiText.SelectAWritableRevisionParagraphFirst );
         _commandRouter.RegisterPrefix( SelectStylePrefix, id => ApplySelectedStyleAsync( id[ SelectStylePrefix.Length .. ] ), () => CanApplyNamedStyle() ? null : UiText.SelectAWritableRevisionParagraphFirst );
     }

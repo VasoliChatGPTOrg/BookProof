@@ -4,7 +4,7 @@ The native shell exposes 448 recorded placements and aliases across 339 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 249 | 6 | 84 | 90 |
+| 250 | 6 | 83 | 89 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -108,7 +108,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Structure / Block properties | `element-attributes` | Editable revision selection or block, as required by the command | `StudioWindow.Attributes` | Implemented |
 | Active style / Active style | `select-style:{id}` | Selected revision style or editable revision block | `StudioWindow.Styles / StudioWindow.StyleManagement` | Implemented |
 | Active style / Update from selection | `update-style-from-selection` | Editable revision selection or block, as required by the command | `StudioWindow.StylePromotion` | Implemented |
-| Active style / Create style | `style-from-selection` | Revision | `StudioWindow.StyleManagement` | Missing [#247](https://github.com/VasoliChatGPTOrg/BookProof/issues/247) |
+| Active style / Create style | `style-from-selection` | Revision | `StudioWindow.StyleManagement` | Implemented [#247](https://github.com/VasoliChatGPTOrg/BookProof/issues/247) |
 | Active style / Clear formatting | `clear-formatting` | Selected revision style or editable revision block | `StudioWindow.Styles / StudioWindow.StyleManagement` | Implemented |
 | Typography / Change case / Sentence case | `change-case` | Selection | `StudioWindow.CharacterFormatting` | Missing [#242](https://github.com/VasoliChatGPTOrg/BookProof/issues/242) |
 | Typography / Change case / lowercase | `change-case` | Selection | `StudioWindow.CharacterFormatting` | Missing [#242](https://github.com/VasoliChatGPTOrg/BookProof/issues/242) |
@@ -132,7 +132,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Definitions / Duplicate | `duplicate-style` | Revision catalog / selected block for apply | `StudioWindow.Styles` | Implemented |
 | Definitions / Rename | `rename-style` | Revision | `StudioWindow.StyleManagement` | Implemented [#246](https://github.com/VasoliChatGPTOrg/BookProof/issues/246) |
 | Definitions / Update from selection | `update-style-from-selection` | Revision catalog / selected block for apply | `StudioWindow.StylePromotion` | Implemented |
-| Definitions / Create from selection | `style-from-selection` | Revision | `StudioWindow.StyleManagement` | Missing [#247](https://github.com/VasoliChatGPTOrg/BookProof/issues/247) |
+| Definitions / Create from selection | `style-from-selection` | Revision | `StudioWindow.StyleManagement` | Implemented [#247](https://github.com/VasoliChatGPTOrg/BookProof/issues/247) |
 | Definitions / Find instances | `find-style-instances` | Revision | `StudioWindow.StyleManagement` | Implemented [#248](https://github.com/VasoliChatGPTOrg/BookProof/issues/248) |
 | Definitions / Delete | `delete-style` | Revision catalog / selected block for apply | `StudioWindow.Styles` | Implemented |
 | Optimization / Optimize styles | `optimize-styles` | Revision catalog / selected block for apply | `StudioWindow.StyleOptimization` | Implemented |

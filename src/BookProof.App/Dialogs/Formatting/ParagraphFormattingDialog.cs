@@ -13,7 +13,8 @@ internal class CssPropertyDialog : StudioDialog
 
     internal ImmutableDictionary<string, string>? Candidate { get; private set; }
 
-    protected CssPropertyDialog( string title, string help, string applyLabel, ImmutableArray<ParagraphFormatField> requestedFields )
+    /// <param name="leading">An optional control shown above the property rows, such as a name the result also needs.</param>
+    protected CssPropertyDialog( string title, string help, string applyLabel, ImmutableArray<ParagraphFormatField> requestedFields, Control? leading = null )
     {
         Classes.Add( "studio-paragraph-formatting-dialog" );
         Title = title;
@@ -23,6 +24,11 @@ internal class CssPropertyDialog : StudioDialog
         {
             Classes = { "studio-paragraph-property-fields" }
         };
+        if ( leading is not null )
+        {
+            fields.Children.Add( leading );
+        }
+
         foreach ( var field in requestedFields )
         {
             var key = field.Property.Replace( '-', '_' );
@@ -49,7 +55,7 @@ internal class CssPropertyDialog : StudioDialog
 
         _error.Classes.Add( "studio-error" );
         fields.Children.Add( _error );
-        _apply = Register( "ParagraphFormattingApply", PrimaryButton( applyLabel, () => Candidate ), applyLabel );
+        _apply = Register( "ParagraphFormattingApply", PrimaryButton( applyLabel, Result ), applyLabel );
         Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( help ) ], _apply, fields );
         foreach ( var ( enabled, value ) in _fields.Values )
         {
@@ -71,6 +77,9 @@ internal class CssPropertyDialog : StudioDialog
 
         Refresh();
     }
+
+    /// <summary>The value the dialog closes with when the user confirms: the checked properties unless a subclass adds more.</summary>
+    protected virtual object? Result() => Candidate;
 
     private void Refresh()
     {

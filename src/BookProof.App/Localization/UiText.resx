@@ -6288,4 +6288,19 @@ Revision: {1}</value>
   <data name="ValidationHtmlReportExported" xml:space="preserve">
     <value>Validation report exported as HTML</value>
   </data>
+  <data name="StyleFromSelectionHelp" xml:space="preserve">
+    <value>The new style {0} starts from {1}. Check the local properties it should define; the selected paragraphs and the other styles stay unchanged.</value>
+  </data>
+  <data name="CreateStyleAction" xml:space="preserve">
+    <value>Create style</value>
+  </data>
+  <data name="StyleSeedOverrides" xml:space="preserve">
+    <value>{0} (the current style uses {1})</value>
+  </data>
+  <data name="StyleFromSelectionName" xml:space="preserve">
+    <value>{0} variant</value>
+  </data>
+  <data name="StyleCreatedFromSelection" xml:space="preserve">
+    <value>Created the style {0} with selector {1}; apply it from the gallery.</value>
+  </data>
 </root>

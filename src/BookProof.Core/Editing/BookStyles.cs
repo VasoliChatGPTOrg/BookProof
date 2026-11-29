@@ -335,17 +335,22 @@ public static class BookStyles
         }
 
         var trimmed = name.Trim();
-        if ( catalog.Any( other => other.Id != id && string.Equals( DisplayName( other ), trimmed, StringComparison.CurrentCultureIgnoreCase ) ) )
-        {
-            throw new BookOperationRefusedException( ErrorText.Format( ErrorText.StyleNameAlreadyUsed, trimmed ) );
-        }
-
+        RequireUniqueName( catalog, id, trimmed );
         var renamed = Validate( style with
         {
             Name = trimmed
         } );
         Save( book, renamed );
         return renamed;
+    }
+
+    /// <summary>Refuses a name that another style of the catalog already shows, ignoring case.</summary>
+    internal static void RequireUniqueName( IReadOnlyList<NamedStyle> catalog, string id, string name )
+    {
+        if ( catalog.Any( other => other.Id != id && string.Equals( DisplayName( other ), name, StringComparison.CurrentCultureIgnoreCase ) ) )
+        {
+            throw new BookOperationRefusedException( ErrorText.Format( ErrorText.StyleNameAlreadyUsed, name ) );
+        }
     }
 
     /// <summary>

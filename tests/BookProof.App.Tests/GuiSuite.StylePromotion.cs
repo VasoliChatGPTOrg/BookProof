@@ -24,6 +24,58 @@ internal sealed partial class GuiSuite
 
     private void StylePromotionGuiChecks()
     {
+        Test( "Create style from selection seeds a new definition from checked local properties, previews its selector and leaves the paragraphs unchanged",
+            () =>
+        {
+            var studio = PromotionWorkspace();
+            var book = studio.Session.Project.After!;
+            var baseline = Snapshot( book );
+            var undoDepth = studio.Session.HistoryCount;
+            var paragraph = studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft;
+            StyleSeed? offered = null;
+            studio.DialogAnswers.StyleFromSelection = seed =>
+            {
+                offered = seed;
+                return Task.FromResult<StyleFromSelectionChoice?>( null );
+            };
+            Execute( studio, "style-from-selection" );
+            Check( offered is { Template.Id: BookStyles.BodyId } && offered.Selector.StartsWith( "p.bp-user-", StringComparison.Ordinal )
+                && offered.Properties.Select( property => property.Property ).Order().SequenceEqual( new[] { CssProperties.Color, CssProperties.FontFamily }.Order() )
+                && offered.Properties.All( property => !property.Mixed ),
+                "The proposal did not offer the paragraph's local properties under a new selector: " + string.Join( ", ", offered?.Properties.Select( property => property.Property ) ?? [] ) );
+            Check( Preserved( book, baseline ) && studio.Session.HistoryCount == undoDepth, "Cancelling the new style changed the book" );
+
+            var body = BookStyles.DisplayName( BookStyles.Catalog( book ).Single( style => style.Id == BookStyles.BodyId ) );
+            studio.DialogAnswers.StyleFromSelection = _ => Task.FromResult<StyleFromSelectionChoice?>( new( body, new Dictionary<string, string>
+            {
+                [ CssProperties.Color ] = "#123456"
+            }.ToImmutableDictionary() ) );
+            Execute( studio, "style-from-selection" );
+            Check( Preserved( studio.Session.Project.After!, baseline ) && studio.GlobalStatus.Text!.Contains( BookProof.Core.Localization.ErrorText.Format( BookProof.Core.Localization.ErrorText.StyleNameAlreadyUsed, body ) ),
+                "A new style could take an existing style's name: " + studio.GlobalStatus.Text );
+
+            studio.DialogAnswers.StyleFromSelection = _ => Task.FromResult<StyleFromSelectionChoice?>( new( "Accent", new Dictionary<string, string>
+            {
+                [ CssProperties.Color ] = "#123456"
+            }.ToImmutableDictionary() ) );
+            Execute( studio, "style-from-selection" );
+            var created = BookStyles.Catalog( studio.Session.Project.After! ).Single( style => style.Name == "Accent" );
+            Check( created.Selector.StartsWith( "p.bp-user-", StringComparison.Ordinal ) && created.Properties[ CssProperties.Color ] == "#123456"
+                && created.Properties.GetValueOrDefault( CssProperties.FontFamily ) == offered!.Template.Properties.GetValueOrDefault( CssProperties.FontFamily )
+                && studio.Session.HistoryCount == undoDepth + 1 && studio.GlobalStatus.Text == UiText.Format( UiText.StyleCreatedFromSelection, "Accent", created.Selector ),
+                "The new style did not hold exactly the checked property in one step: " + studio.GlobalStatus.Text );
+            using ( var model = new DesignDocument( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ), studio.Session.Project.After!, "book.xhtml" ) )
+            {
+                using ( var original = new DesignDocument( paragraph, book, "book.xhtml" ) )
+                {
+                    Check( model.Blocks[ 0 ].OuterHtml == original.Blocks[ 0 ].OuterHtml, "Creating the style changed the selected paragraph" );
+                }
+            }
+            Execute( studio, "undo" );
+            Check( BookStyles.Catalog( studio.Session.Project.After! ).All( style => style.Name != "Accent" ), "Undo did not remove the new style" );
+            studio.CloseTestSession();
+        } );
+
         Test( "Style gallery context update and Styles ribbon command promote the chosen property and refresh other consumers",
             () =>
         {
