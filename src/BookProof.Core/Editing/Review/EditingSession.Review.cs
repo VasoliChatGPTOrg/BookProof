@@ -70,7 +70,7 @@ public sealed partial class EditingSession
             var replacement = action == ChangeReviewAction.RestoreOriginal ? selected.BeforeText : correction;
             if ( replacement == selected.AfterText )
                 return;
-            TextEditor.Replace( fresh.After, selected.AfterStart, selected.AfterLength, replacement );
+            TextEditor.Replace( fresh.After, selected.AfterStart, selected.AfterLength, replacement, options.Granularity );
             changed = true;
         },
             ErrorText.TheSessionChangedWhileCorrectingTheDifferenceYourCurrent,

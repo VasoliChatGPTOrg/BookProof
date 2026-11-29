@@ -9,7 +9,14 @@ public enum TextScope
     MainText, Footnotes, All
 }
 
-public sealed record CompareOptions( bool IgnoreWhitespace = true, bool IgnoreSoftHyphens = true, bool IncludeHidden = false, TextScope Scope = TextScope.MainText );
+/// <summary>How finely a changed word run is reported: whole words, or the user-perceived characters (grapheme clusters) inside it.</summary>
+public enum DiffGranularity
+{
+    Word, Character
+}
+
+public sealed record CompareOptions( bool IgnoreWhitespace = true, bool IgnoreSoftHyphens = true, bool IncludeHidden = false, TextScope Scope = TextScope.MainText,
+    DiffGranularity Granularity = DiffGranularity.Word );
 
 public sealed record TextStyle( bool Bold = false, bool Italic = false, bool Superscript = false, bool Subscript = false );
 

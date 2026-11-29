@@ -6552,4 +6552,13 @@ Revision: {1}</value>
   <data name="RemoveRevisionDiscardsDrafts" xml:space="preserve">
     <value>{0} unapplied revision drafts are discarded.</value>
   </data>
+  <data name="DiffGranularityChanged" xml:space="preserve">
+    <value>Text differences now compare {0}; committed sources and drafts are retained.</value>
+  </data>
+  <data name="DiffGranularityWords" xml:space="preserve">
+    <value>words</value>
+  </data>
+  <data name="DiffGranularityCharacters" xml:space="preserve">
+    <value>characters</value>
+  </data>
 </root>

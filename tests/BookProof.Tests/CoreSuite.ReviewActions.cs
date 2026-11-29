@@ -6,13 +6,16 @@ internal sealed partial class CoreSuite
     {
         var before = await ChapterBook( ( "chapter.xhtml", "<p>Alpha baseline omega</p>" ) );
         var after = await ChapterBook( ( "chapter.xhtml", "<p>Alpha revised omega</p>" ) );
-        var session = new EditingSession( new ReviewProject
-        {
-            Before = before,
-            After = after
-        } );
+        var session = ReviewSession( before, after, new() );
         return ( session, ComparisonEngine.Compare( before, after, session.Project.Options ) );
     }
+
+    private static EditingSession ReviewSession( Book before, Book after, CompareOptions options ) => new( new ReviewProject
+    {
+        Before = before,
+        After = after,
+        Options = options
+    } );
 
     private async Task ReviewActions()
     {

@@ -7,6 +7,7 @@ public sealed partial class StudioWindow
     private const string IgnoreWhitespaceCommand = "ignore-whitespace";
     private const string IgnoreSoftHyphensCommand = "ignore-soft-hyphens";
     private const string IncludeHiddenCommand = "include-hidden";
+    private const string DiffGranularityCommand = "diff-granularity";
     private const string MenuIndicator = " ▾";
     private static readonly ImmutableArray<( string Command, TextScope Scope )> ComparisonScopeCommands = [
         ( "compare-main", TextScope.MainText ),
@@ -135,7 +136,7 @@ public sealed partial class StudioWindow
         }
 
         var parent = _ribbon.ComparisonOptions;
-        var custom = !options.IgnoreWhitespace || !options.IgnoreSoftHyphens || options.IncludeHidden;
+        var custom = !options.IgnoreWhitespace || !options.IgnoreSoftHyphens || options.IncludeHidden || options.Granularity != DiffGranularity.Word;
         parent.Header = ScopeOptionsCaption( scope ) + ( custom ? UiText.CustomOptionsSuffix : "" ) + MenuIndicator;
         var summary = UiText.Format( UiText.ComparisonOptionsSummary,
             ContentScopeLabel( scope ),
@@ -164,6 +165,23 @@ public sealed partial class StudioWindow
         {
             _commandRouter.Register( id, () => SetComparisonContentAsync( scope ), ComparisonContentUnavailable );
         }
+
+        _commandRouter.Register( DiffGranularityCommand, ToggleDiffGranularityAsync, ComparisonContentUnavailable );
+    }
+
+    /// <summary>Switches between word and grapheme differences; decisions on changes that read the same at both granularities stay reviewed.</summary>
+    private async Task ToggleDiffGranularityAsync()
+    {
+        if ( CommandRefused( DiffGranularityCommand ) )
+            return;
+        var options = Session.Project.Options;
+        var granularity = options.Granularity == DiffGranularity.Word ? DiffGranularity.Character : DiffGranularity.Word;
+        Session.ChangeComparisonOptions( options with
+        {
+            Granularity = granularity
+        } );
+        await RefreshLiveAsync();
+        GlobalStatus.Text = UiText.Format( UiText.DiffGranularityChanged, granularity == DiffGranularity.Word ? UiText.DiffGranularityWords : UiText.DiffGranularityCharacters );
     }
 
     private async Task ToggleComparisonOptionAsync( string command )

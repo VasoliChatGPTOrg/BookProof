@@ -6552,4 +6552,13 @@ Revizija: {1}</value>
   <data name="RemoveRevisionDiscardsDrafts" xml:space="preserve">
     <value>Odbacuje se neprimenjenih nacrta revizije: {0}.</value>
   </data>
+  <data name="DiffGranularityChanged" xml:space="preserve">
+    <value>Razlike u tekstu sada se porede po {0}; potvrđeni izvori i nacrti su zadržani.</value>
+  </data>
+  <data name="DiffGranularityWords" xml:space="preserve">
+    <value>rečima</value>
+  </data>
+  <data name="DiffGranularityCharacters" xml:space="preserve">
+    <value>znakovima</value>
+  </data>
 </root>

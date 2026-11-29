@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
 using DiffPlex;
@@ -108,12 +109,10 @@ public static partial class ComparisonEngine
             afterIndex = block.AfterIndex + block.AfterCount;
             var ( ls, ll ) = Range( left, block.BeforeIndex, block.BeforeCount );
             var ( rs, rl ) = Range( right, block.AfterIndex, block.AfterCount );
-            var oldText = left.Text.Substring( ls, ll );
-            var newText = right.Text.Substring( rs, rl );
-            var contextStart = Math.Max( 0, ls - FingerprintContextLength );
-            var context = left.Text[ contextStart .. Math.Min( left.Text.Length, ls + ll + FingerprintContextLength ) ];
-            var fingerprint = Convert.ToHexString( SHA256.HashData( Encoding.UTF8.GetBytes( $"{options.Scope}|{ls}|{oldText}|{newText}|{context}" ) ) );
-            changes.Add( new TextChange( changes.Count + 1, ls, ll, rs, rl, oldText, newText, fingerprint ) );
+            foreach ( var ( start, length, revisionStart, revisionLength ) in Refine( left.Text, ls, ll, right.Text, rs, rl, options.Granularity, ct ) )
+            {
+                changes.Add( Change( left.Text, right.Text, changes.Count + 1, start, length, revisionStart, revisionLength, options ) );
+            }
         }
         if ( beforeIndex < left.Tokens.Count )
         {
@@ -129,6 +128,49 @@ public static partial class ComparisonEngine
         };
     }
 
+    private static TextChange Change( string before, string after, int number, int ls, int ll, int rs, int rl, CompareOptions options )
+    {
+        var oldText = before.Substring( ls, ll );
+        var newText = after.Substring( rs, rl );
+        var contextStart = Math.Max( 0, ls - FingerprintContextLength );
+        var context = before[ contextStart .. Math.Min( before.Length, ls + ll + FingerprintContextLength ) ];
+        // The fingerprint names only the compared text, so a change that is identical at both granularities keeps its review decision.
+        var fingerprint = Convert.ToHexString( SHA256.HashData( Encoding.UTF8.GetBytes( $"{options.Scope}|{ls}|{oldText}|{newText}|{context}" ) ) );
+        return new TextChange( number, ls, ll, rs, rl, oldText, newText, fingerprint );
+    }
+
+    /// <summary>The changed ranges of one word hunk: the hunk itself, or at character granularity its differing grapheme runs.</summary>
+    private static IEnumerable<( int BeforeStart, int BeforeLength, int AfterStart, int AfterLength )> Refine( string before, int ls, int ll, string after, int rs, int rl,
+        DiffGranularity granularity, CancellationToken ct )
+    {
+        if ( granularity == DiffGranularity.Word || ll == 0 || rl == 0 )
+            return [ ( ls, ll, rs, rl ) ];
+        var oldElements = Graphemes( before, ls, ll );
+        var newElements = Graphemes( after, rs, rl );
+        var diff = new Differ().CreateCustomDiffs( before.Substring( ls, ll ), after.Substring( rs, rl ), false, SplitGraphemes );
+        ct.ThrowIfCancellationRequested();
+        return diff.DiffBlocks
+            .Select( block =>
+            {
+                var ( beforeStart, beforeLength ) = Span( oldElements, block.DeleteStartA, block.DeleteCountA );
+                var ( afterStart, afterLength ) = Span( newElements, block.InsertStartB, block.InsertCountB );
+                return ( beforeStart, beforeLength, afterStart, afterLength );
+            } )
+            .ToArray();
+    }
+
+    private static string[] SplitGraphemes( string text )
+    {
+        var starts = StringInfo.ParseCombiningCharacters( text );
+        return [ .. starts.Select( ( start, index ) => text[ start .. ( index + 1 < starts.Length ? starts[ index + 1 ] : text.Length ) ].Normalize( NormalizationForm.FormC ) ) ];
+    }
+
+    /// <summary>Absolute start offsets of the grapheme clusters in a range, followed by the range end.</summary>
+    private static int[] Graphemes( string text, int start, int length ) =>
+        [ .. StringInfo.ParseCombiningCharacters( text.Substring( start, length ) ).Select( offset => start + offset ), start + length ];
+
+    private static ( int Start, int Length ) Span( int[] graphemes, int index, int count ) => ( graphemes[ index ], graphemes[ index + count ] - graphemes[ index ] );
+
     private static ( int Start, int Length ) Range( TextProjection p, int index, int count )
     {
         if ( count == 0 )
@@ -140,7 +182,7 @@ public static partial class ComparisonEngine
 
 public static class TextEditor
 {
-    public static void Replace( TextProjection projection, int start, int length, string replacement )
+    public static void Replace( TextProjection projection, int start, int length, string replacement, DiffGranularity granularity = DiffGranularity.Word )
     {
         if ( start < 0 || length < 0 || start + length > projection.Text.Length )
         {
@@ -164,13 +206,14 @@ public static class TextEditor
                 return;
             }
             var offset = Math.Clamp( start - anchor.Start, 0, anchor.Node.Data.Length );
-            // Token-level insertions must retain a word boundary at the insertion point.
-            if ( replacement.Length > 0 && offset < anchor.Node.Data.Length && char.IsLetterOrDigit( replacement[ ^ 1 ] ) && char.IsLetterOrDigit( anchor.Node.Data[ offset ] ) )
+            // Word-level insertions must retain a word boundary at the insertion point; character-level ones edit inside a word.
+            var padWords = granularity == DiffGranularity.Word && replacement.Length > 0;
+            if ( padWords && offset < anchor.Node.Data.Length && char.IsLetterOrDigit( replacement[ ^ 1 ] ) && char.IsLetterOrDigit( anchor.Node.Data[ offset ] ) )
             {
                 replacement += " ";
             }
 
-            if ( replacement.Length > 0 && offset > 0 && char.IsLetterOrDigit( replacement[ 0 ] ) && char.IsLetterOrDigit( anchor.Node.Data[ offset - 1 ] ) )
+            if ( padWords && offset > 0 && char.IsLetterOrDigit( replacement[ 0 ] ) && char.IsLetterOrDigit( anchor.Node.Data[ offset - 1 ] ) )
             {
                 replacement = " " + replacement;
             }

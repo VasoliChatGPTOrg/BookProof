@@ -38,6 +38,8 @@ public sealed partial class StudioWindow
             return id == _proofScope;
         if ( id.StartsWith( "review-filter-", StringComparison.Ordinal ) && _navigation.Changes.Filter.SelectedItem is ViewChoice<ChangeFilter> selected )
             return string.Equals( id[ "review-filter-".Length .. ], selected.Value.ToString(), StringComparison.OrdinalIgnoreCase );
+        if ( id == DiffGranularityCommand )
+            return Session.Project.Options.Granularity == DiffGranularity.Character;
         return id == "scope-current-xhtml" ? true : null;
     }
 

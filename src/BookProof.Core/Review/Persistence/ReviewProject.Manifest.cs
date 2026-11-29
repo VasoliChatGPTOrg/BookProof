@@ -63,7 +63,7 @@ public sealed partial class ReviewProject
             throw new InvalidDataException( ErrorText.ProjectReviewStateIsMissingOrInvalidOptionsProfile );
         }
 
-        if ( !Enum.IsDefined( manifest.Options.Scope ) )
+        if ( !Enum.IsDefined( manifest.Options.Scope ) || !Enum.IsDefined( manifest.Options.Granularity ) )
         {
             throw new InvalidDataException( ErrorText.ProjectComparisonScopeIsUnsupportedTheProjectHasNot );
         }
