@@ -51,22 +51,8 @@ public sealed partial class StudioWindow
         }
     }
 
-    private Task RemoveImageAsync() => RunContentDialogAsync( "image-remove",
-        async ( context, work ) =>
-    {
-        var dialog = new ConfirmationDialog( "StudioRemoveImageDialog", "studio-confirm-changes-dialog", UiText.RibbonRemoveImage,
-            UiText.RemoveSelectedImageConfirmation, ( UiText.RibbonRemoveImage, ConfirmationChoice.Discard ) );
-        if ( await dialog.ShowDialog<ConfirmationChoice>( this ) != ConfirmationChoice.Discard )
-            return;
-        if ( !work.IsCurrent || !CurrentContentDialog( context ) )
-        {
-            GlobalStatus.Text = UiText.ImageEditContextChanged;
-            return;
-        }
-        var input = context.Selection;
-        var change = await Session.RemoveImageAsync( input.Source.Buffer, input.Range.Anchor, input.Range.Active, work.Token );
-        await ShowContentTransactionAsync( input, change, UiText.SelectedImageRemoved );
-    } );
+    private Task RemoveImageAsync() => RemoveContentAsync( "image-remove", "StudioRemoveImageDialog", UiText.RibbonRemoveImage,
+        UiText.RemoveSelectedImageConfirmation, UiText.ImageEditContextChanged, UiText.SelectedImageRemoved, Session.RemoveImageAsync );
 
     private void RegisterImageCommands()
     {

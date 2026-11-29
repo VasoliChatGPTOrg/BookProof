@@ -6276,4 +6276,10 @@ Revision: {1}</value>
   <data name="StyleRenamed" xml:space="preserve">
     <value>Renamed the style to {0}; its selector {1} is unchanged.</value>
   </data>
+  <data name="DeleteSelectedTableConfirmation" xml:space="preserve">
+    <value>Delete the selected table, including its rows and caption?</value>
+  </data>
+  <data name="SelectedTableDeleted" xml:space="preserve">
+    <value>Selected table deleted</value>
+  </data>
 </root>

@@ -43,19 +43,6 @@ public static class SourceImages
         return new( updated, anchor, active );
     }
 
-    internal static SourceStructureResult Remove( Book book, string path, int anchor, int active, CancellationToken ct )
-    {
-        var source = book.GetDocumentSource( path );
-        var image = At( SourceStructure.ReadRange( source, anchor, active, ct ), anchor, active )
-            ?? throw new InvalidDataException( ErrorText.PlaceImageCaretOrSelectImage );
-        if ( image.Id is { Length: > 0 } id )
-        {
-            ElementAttributes.RequireUnreferencedId( book, path, id, ct );
-        }
-        var updated = SourceText.ApplyEdits( source, [ ( image.Start, image.End - image.Start, "" ) ], ct );
-        return new( updated, image.Start, image.Start );
-    }
-
     private static Dictionary<string, string?> Attributes( ImageEdit edit, BookResource resource, string path, ValidationProfile profile )
     {
         profile.ValidateConfiguration();

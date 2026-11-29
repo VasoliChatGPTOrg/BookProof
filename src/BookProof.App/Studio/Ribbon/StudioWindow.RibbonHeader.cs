@@ -148,6 +148,16 @@ public sealed partial class StudioWindow
             position.BlockIndex is { } index && index >= 0 && index < model.Blocks.Count ? model.Blocks[ index ] : null;
     }
 
+    private bool RibbonElementIsInside( string tag )
+    {
+        for ( var element = RibbonElement(); element is not null; element = element.ParentElement )
+        {
+            if ( element.LocalName == tag )
+                return true;
+        }
+        return false;
+    }
+
     private readonly HashSet<StudioRibbonTab> _availableContexts = [];
 
     private void UpdateRibbonContext( IElement? selected )

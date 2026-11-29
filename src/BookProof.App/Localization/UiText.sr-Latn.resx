@@ -6276,4 +6276,10 @@ Revizija: {1}</value>
   <data name="StyleRenamed" xml:space="preserve">
     <value>Stil je preimenovan u {0}; njegov selektor {1} je nepromenjen.</value>
   </data>
+  <data name="DeleteSelectedTableConfirmation" xml:space="preserve">
+    <value>Obrisati izabranu tabelu, uključujući redove i natpis?</value>
+  </data>
+  <data name="SelectedTableDeleted" xml:space="preserve">
+    <value>Izabrana tabela je obrisana</value>
+  </data>
 </root>

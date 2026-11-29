@@ -153,19 +153,24 @@ internal sealed partial class GuiSuite
     {
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Images</title></head><body>"
             + "<p id='lead'>Before<img alt='Keep context' src='diagram.png'/>after</p></body></html>";
+        CheckContentRemovalConfirmation( source, "Keep context", "image-remove", "StudioRemoveImageDialog", UiText.RibbonRemoveImage, "Beforeafter" );
+    }
+
+    private void CheckContentRemovalConfirmation( string source, string marker, string id, string dialogName, string confirm, string remaining )
+    {
         var studio = OpenRevisionSource( source );
-        var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Keep context", 2 );
+        var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", marker, 2 );
         var original = code.Text;
-        foreach ( var label in new[] { UiText.Cancel, UiText.RibbonRemoveImage } )
+        foreach ( var label in new[] { UiText.Cancel, confirm } )
         {
-            var command = studio.ExecuteAsync( "image-remove" );
-            WaitForUi( () => studio.OwnedWindows.Any( window => window.Name == "StudioRemoveImageDialog" ) || command.IsCompleted );
-            var dialog = studio.OwnedWindows.Single( window => window.Name == "StudioRemoveImageDialog" );
+            var command = studio.ExecuteAsync( id );
+            WaitForUi( () => studio.OwnedWindows.Any( window => window.Name == dialogName ) || command.IsCompleted );
+            var dialog = studio.OwnedWindows.Single( window => window.Name == dialogName );
             var choice = dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, label ) );
             choice.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( command );
             var updated = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
-            Check( label == UiText.Cancel ? updated == original : updated.Contains( "Beforeafter", StringComparison.Ordinal ) );
+            Check( label == UiText.Cancel ? updated == original : updated.Contains( remaining, StringComparison.Ordinal ) && !updated.Contains( marker, StringComparison.Ordinal ) );
         }
         Execute( studio, "undo" );
         Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == original );

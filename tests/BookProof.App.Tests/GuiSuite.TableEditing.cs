@@ -5,6 +5,14 @@ internal sealed partial class GuiSuite
 {
     private void TableEditing()
     {
+        Test( "Delete Table confirms removal of the selected table and restores it on Undo",
+            () =>
+        {
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Tables</title></head><body>"
+                + "<table><tr><td>Remove this cell</td></tr></table><table><tr><td>Keep adjacent table</td></tr></table></body></html>";
+            CheckContentRemovalConfirmation( source, "Remove this cell", "table-delete", "StudioDeleteTableDialog", UiText.RibbonDeleteTable, "Keep adjacent table" );
+        } );
+
         foreach ( var mode in new[] { "view-code", "view-design" } )
         {
             Test( $"{mode} creates semantic tables edits rows columns headers and captions and retains shared Undo and Original bytes",
