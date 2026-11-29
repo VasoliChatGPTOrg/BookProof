@@ -569,11 +569,12 @@ public sealed partial class StudioWindow
         return _analysis.Validation.Report.Export( version, Session.ChangeVersion, state.ContentChanged, state.ProfileChanged, Session.Buffers );
     }
 
-    private async Task ExportValidationReportAsync()
+    private async Task ExportValidationReportAsync( string id )
     {
         if ( Refused( ReportUnavailable() ) )
             return;
-        var path = await SaveLivePathAsync( FilePatterns.ReportFileName, FilePatterns.Report );
+        var html = id == "report-html";
+        var path = await SaveLivePathAsync( FilePatterns.ReportFileName( html ), FilePatterns.Report( html ) );
         if ( path is not null )
         {
             await ExportValidationReportToAsync( path );
@@ -594,7 +595,7 @@ public sealed partial class StudioWindow
             async () =>
         {
             await Storage.WriteReportAsync( report, path, inputs );
-            GlobalStatus.Text = UiText.Format( UiText.ValidationJSONReportExportedCapturedProjectVersion, report.Scope, report.CapturedProjectVersion,
+            GlobalStatus.Text = ValidationReportExport.IsHtml( path ) ? UiText.ValidationHtmlReportExported : UiText.Format( UiText.ValidationJSONReportExportedCapturedProjectVersion, report.Scope, report.CapturedProjectVersion,
                 report.AtExport.HasUnvalidatedDrafts ? UiText.ReportExcludedDraftsSuffix : "",
                 report.AtExport.CommittedResultsStale ? UiText.ReportStaleResultsSuffix : "" );
         } );
@@ -605,11 +606,17 @@ public sealed partial class StudioWindow
         var reason = ReportUnavailable();
         var failure = _fileWrites.FailureFor( FileWrite.Report );
         var help = reason ?? ( failure is null ? UiText.ReportExportHelp : UiText.Format( UiText.ReportExportRetryHelp, failure ) );
-        foreach ( var control in Commands.GetValueOrDefault( "report" ) ?? [] )
+        foreach ( var ( id, title ) in new[]
         {
-            control.IsEnabled = reason is null;
-            control.Classes.Set( "studio-file-error", failure is not null );
-            Describe( control, UiText.ExportValidationJSONReport, help );
+            ( "report", UiText.ExportValidationJSONReport ), ( "report-html", UiText.ExportValidationHtmlReport )
+        } )
+        {
+            foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
+            {
+                control.IsEnabled = reason is null;
+                control.Classes.Set( "studio-file-error", failure is not null );
+                Describe( control, title, help );
+            }
         }
     }
 
@@ -650,6 +657,6 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "export", () => ExportLiveAsync(), () => FileCommandUnavailable( "export" ) );
         _commandRouter.Register( "open-project", () => PickAndOpenAsync( UiText.OpenProject, [ FilePatterns.Project ],
             path => LoadProjectLiveAsync( path, confirmReplacement: true ) ) );
-        _commandRouter.Register( "report", ExportValidationReportAsync, ReportUnavailable );
+        _commandRouter.Register( [ "report", "report-html" ], ExportValidationReportAsync, _ => ReportUnavailable() );
     }
 }

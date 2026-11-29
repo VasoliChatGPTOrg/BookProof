@@ -4,7 +4,7 @@ The native shell exposes 448 recorded placements and aliases across 339 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 246 | 6 | 87 | 93 |
+| 247 | 6 | 86 | 92 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -254,7 +254,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Validation / Profile / EPUB 3 | `validation-epub3` | Revision | `StudioWindow.ExportValidationReportAsync` | Missing [#280](https://github.com/VasoliChatGPTOrg/BookProof/issues/280) |
 | Validation / Profile / EPUB 2 | `validation-epub2` | Revision | `StudioWindow.ExportValidationReportAsync` | Missing [#279](https://github.com/VasoliChatGPTOrg/BookProof/issues/279) |
 | Validation / Profile / Custom… | `validation-profile` | Revision, active resource or pending drafts | `StudioWindow.Review` | Implemented |
-| Validation / Export report / HTML | `report-html` | Revision | `StudioWindow.ExportValidationReportAsync` | Missing [#281](https://github.com/VasoliChatGPTOrg/BookProof/issues/281) |
+| Validation / Export report / HTML | `report-html` | Revision | `StudioWindow.ExportValidationReportAsync` | Implemented [#281](https://github.com/VasoliChatGPTOrg/BookProof/issues/281) |
 | Validation / Export report / JSON | `report` | Revision, active resource or pending drafts | `StudioWindow.FileOperations` | Implemented |
 | Validation / Export report / Text | `report-text` | Revision | `StudioWindow.ExportValidationReportAsync` | Missing [#282](https://github.com/VasoliChatGPTOrg/BookProof/issues/282) |
 

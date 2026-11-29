@@ -93,6 +93,9 @@ public sealed class ValidationReportSnapshot
 public static class ValidationReportExport
 {
     public const string FileExtension = ".json";
+    public const string HtmlExtension = ".html";
+
+    public static bool IsHtml( string path ) => string.Equals( Path.GetExtension( path ), HtmlExtension, StringComparison.OrdinalIgnoreCase );
 
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
@@ -102,12 +105,14 @@ public static class ValidationReportExport
 
     public static string ToJson( ValidationReportDocument report ) => JsonSerializer.Serialize( report, JsonOptions );
 
+    public static string ToHtml( ValidationReportDocument report ) => ValidationReportHtml.Render( report );
+
     public static string ValidateDestination( string destination, IEnumerable<string?> protectedPaths )
     {
         var path = Path.GetFullPath( destination );
         if ( !Path.GetExtension( path ).Equals( FileExtension, StringComparison.OrdinalIgnoreCase ) )
         {
-            throw new InvalidDataException( ErrorText.ChooseAJsonDestinationForTheValidationReport );
+            throw new InvalidDataException( ErrorText.ChooseReportDestination );
         }
 
         OutputFile.ProtectInputs( path, protectedPaths,
@@ -119,7 +124,7 @@ public static class ValidationReportExport
     {
         var inputs = protectedPaths.ToArray();
         var path = ValidateDestination( destination, inputs );
-        var bytes = JsonSerializer.SerializeToUtf8Bytes( report, JsonOptions );
+        var bytes = IsHtml( path ) ? System.Text.Encoding.UTF8.GetBytes( ToHtml( report ) ) : JsonSerializer.SerializeToUtf8Bytes( report, JsonOptions );
         await OutputFile.WriteAsync( path, stream => stream.WriteAsync( bytes, ct ).AsTask(),
             () => ValidateDestination( path, inputs ), ct );
     }

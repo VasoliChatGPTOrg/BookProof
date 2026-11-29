@@ -2,7 +2,7 @@ internal sealed partial class CoreSuite
 {
     private async Task ReportsAndPdf()
     {
-        await Test( "Validation JSON freezes semantic findings profile scope versions and unvalidated draft metadata",
+        await Test( "Validation reports freeze semantic findings profile scope versions and unvalidated draft metadata",
             async () =>
         {
             var book = await Html( "<p id='p'>Text</p>" );
@@ -31,6 +31,10 @@ internal sealed partial class CoreSuite
             Check( !text.Contains( "UNSAVED_SECRET" ) && !text.Contains( "NEWER_SECRET" ) && !text.Contains( "decorated UI" ) && exported.ValidatedAtUtc.Offset == TimeSpan.Zero && exported.GeneratedAtUtc.Offset == TimeSpan.Zero );
             var failed = ValidationReportSnapshot.Capture( book, null, profile, 44, [], "Profile failed" ).Export( "test", 44, false, false, [] );
             Check( !failed.ValidationCompleted && failed.Failure == "Profile failed" && failed.Scope == "Committed revision" && failed.Findings.Count == 0 );
+            var html = ValidationReportExport.ToHtml( exported );
+            Check( html.Contains( "Real &lt;s&gt;content&lt;/s&gt;", StringComparison.Ordinal ) && !html.Contains( "<s>", StringComparison.Ordinal ) );
+            Check( html.Contains( System.Net.WebUtility.HtmlEncode( BookProof.Core.Localization.ErrorText.ValidationHtmlStale ), StringComparison.Ordinal ) && html.Contains( "book.xhtml#ref", StringComparison.Ordinal ) );
+            Check( ValidationReportExport.ToHtml( failed ).Contains( "<tbody></tbody>", StringComparison.Ordinal ) );
         } );
         await Test( "Validation JSON writes atomically protects known inputs and retains prior output on cancellation",
             async () =>

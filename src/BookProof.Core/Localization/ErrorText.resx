@@ -1202,4 +1202,28 @@ AFTER
   <data name="TechnicalBookTheme" xml:space="preserve">
     <value>Technical</value>
   </data>
+  <data name="ValidationHtmlTitle" xml:space="preserve">
+    <value>BookProof validation report</value>
+  </data>
+  <data name="ValidationHtmlSnapshot" xml:space="preserve">
+    <value>Validated at {0:u} · Checked project version {1} · Exported from version {2}</value>
+  </data>
+  <data name="ValidationHtmlSummary" xml:space="preserve">
+    <value>Errors: {0} · Warnings: {1}</value>
+  </data>
+  <data name="ValidationHtmlStale" xml:space="preserve">
+    <value>The committed validation results are stale.</value>
+  </data>
+  <data name="ValidationHtmlDrafts" xml:space="preserve">
+    <value>Unvalidated drafts excluded from the report</value>
+  </data>
+  <data name="ValidationHtmlFindings" xml:space="preserve">
+    <value>Validation findings</value>
+  </data>
+  <data name="ValidationHtmlColumns" xml:space="preserve">
+    <value>Severity|Rule|Location|Message|Details</value>
+  </data>
+  <data name="ChooseReportDestination" xml:space="preserve">
+    <value>Choose a JSON or HTML destination for the validation report.</value>
+  </data>
 </root>
