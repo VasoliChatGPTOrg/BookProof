@@ -57,6 +57,7 @@ internal static class StudioCommandCatalog
         new( "source-replace", UiText.ReplaceInCurrentRawSource, UiText.Source, new( Key.H, ShortcutKeys.Command, Scope: ShortcutScope.Source ), Icon: "replace" ),
         new( "element-language", UiText.SetSelectedXHTMLElementLanguage, UiText.Language, Icon: "typography" ),
         new( "detect-language", UiText.RibbonDetectLanguage, UiText.Review, Icon: "globe" ),
+        new( "proof-no-language", UiText.RibbonExcludeSelectionFromProofing, UiText.Review, Icon: "languages" ),
         new( "proof-ocr", UiText.RibbonOcrChecks, UiText.Review, Icon: "eye" ),
         new( "proof-options", UiText.RibbonProofingOptions, UiText.Review, Icon: "settings" ),
         new( "proof-check", UiText.RibbonCheck, UiText.Review, Icon: "spelling" ),

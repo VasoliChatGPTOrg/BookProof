@@ -11,7 +11,7 @@ public sealed partial class StudioWindow
             return;
         var request = CaptureProofingScope();
         var findings = await Task.Run( () => request.Sources.SelectMany( source =>
-            OcrFindings.Read( source.Text, source.Anchor, source.Active, work.Token ).Select( finding => ( source.Path, Finding: finding ) ) ).ToArray(),
+            source.Included( OcrFindings.Read( source.Text, source.Anchor, source.Active, work.Token ), finding => finding.Range ).Select( finding => ( source.Path, Finding: finding ) ) ).ToArray(),
             work.Token );
         if ( !Current() )
             return;

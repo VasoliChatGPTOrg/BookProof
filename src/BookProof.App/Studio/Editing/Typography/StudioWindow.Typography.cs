@@ -239,6 +239,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "cleanup-whitespace", PreviewWhitespaceAsync, ContentEditingUnavailable );
         _commandRouter.Register( "proof-options", EditProofingSettingsAsync, ProofingOptionsUnavailable );
         RegisterProofingNavigation();
+        _commandRouter.Register( "proof-no-language", EditProofingExclusionAsync, EditProofingExclusionsUnavailable );
         _commandRouter.Register( "ignore-once", IgnoreProofingOccurrence, IgnoreProofingUnavailable );
         _commandRouter.Register( "ignore-all", IgnoreMatchingProofingIssuesAsync, IgnoreProofingUnavailable );
         _commandRouter.Register( "manage-ignore", ManageProofingIgnoresAsync, ProofingOptionsUnavailable );

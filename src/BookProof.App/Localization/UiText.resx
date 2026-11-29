@@ -7002,4 +7002,16 @@ Revision: {1}</value>
   <data name="IgnoredProofingSourceUnavailable" xml:space="preserve">
     <value>A current source location could not be found for this ignore.</value>
   </data>
+  <data name="ProofingExcludeRange" xml:space="preserve">
+    <value>Exclude this range from checks</value>
+  </data>
+  <data name="ProofingRestoreRange" xml:space="preserve">
+    <value>Restore inherited proofing</value>
+  </data>
+  <data name="ProofingRangeExcluded" xml:space="preserve">
+    <value>This range is excluded from proofing in this project.</value>
+  </data>
+  <data name="ProofingRangeRestored" xml:space="preserve">
+    <value>This range follows inherited proofing again.</value>
+  </data>
 </root>

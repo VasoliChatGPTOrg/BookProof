@@ -7002,4 +7002,16 @@ Revizija: {1}</value>
   <data name="IgnoredProofingSourceUnavailable" xml:space="preserve">
     <value>Nije pronađena trenutna lokacija izvora za ovo zanemarivanje.</value>
   </data>
+  <data name="ProofingExcludeRange" xml:space="preserve">
+    <value>Izuzmi ovaj opseg iz provera</value>
+  </data>
+  <data name="ProofingRestoreRange" xml:space="preserve">
+    <value>Vrati nasleđenu proveru</value>
+  </data>
+  <data name="ProofingRangeExcluded" xml:space="preserve">
+    <value>Ovaj opseg je izuzet iz provere u ovom projektu.</value>
+  </data>
+  <data name="ProofingRangeRestored" xml:space="preserve">
+    <value>Ovaj opseg ponovo koristi nasleđenu proveru.</value>
+  </data>
 </root>

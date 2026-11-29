@@ -43,7 +43,14 @@ public sealed partial class StudioWindow
         bool Current() => work.IsCurrent && CurrentProofingScope( request );
     } );
 
-    private sealed record ScopedProofingSource( string Path, string Text, int Anchor, int Active );
+    private sealed record ScopedProofingSource( string Path, string Text, int Anchor, int Active, ProofingExclusion[] Exclusions )
+    {
+        internal IEnumerable<T> Included<T>( IEnumerable<T> findings, Func<T, SourceTextRange> range )
+        {
+            var active = Exclusions.Where( exclusion => exclusion.MatchesSource( Text ) ).ToArray();
+            return active.Length == 0 ? findings : findings.Where( item => !active.Any( exclusion => exclusion.Intersects( range( item ) ) ) );
+        }
+    }
 
     private sealed record ProofingScope( EditingSession Session, Book Book, long Version, ProofingScopeKind Kind, string? Path,
         ContentSelection? Selection, ScopedProofingSource[] Sources, string Label );
@@ -56,7 +63,11 @@ public sealed partial class StudioWindow
         var path = State.ActivePath;
         var selection = scope == ProofingScopeKind.Selection ? CaptureContentSelection() : null;
         var sources = CaptureRevisionTextSources( book, scope == ProofingScopeKind.Book ? null : path )
-            .Select( source => new ScopedProofingSource( source.Path, source.Text, selection?.Range.Anchor ?? 0, selection?.Range.Active ?? source.Text.Length ) )
+            .Select( source => new ScopedProofingSource( source.Path,
+                source.Text,
+                selection?.Range.Anchor ?? 0,
+                selection?.Range.Active ?? source.Text.Length,
+                State.ProofingExclusions.Where( exclusion => exclusion.Path == source.Path ).ToArray() ) )
             .ToArray();
         var label = scope switch
         {
