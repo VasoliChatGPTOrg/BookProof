@@ -10,6 +10,12 @@ internal sealed partial class GuiSuite
             const string html = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Case</title></head><body><p lang='de'><em>Stra</em>ße</p></body></html>";
             CheckTextTransform( html, "Stra", "ße", "case-upper", "STRASSE" );
         } );
+        Test( "Unicode normalization previews selected author text and removes no markup",
+            () =>
+        {
+            const string html = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Unicode</title></head><body><p>c\u030cita</p></body></html>";
+            CheckTextTransform( html, "c\u030c", "ita", "cleanup-unicode", "čita" );
+        } );
     }
 
     private void CheckTextTransform( string html, string start, string end, string command, string expected )

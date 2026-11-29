@@ -1,11 +1,12 @@
 using System.Globalization;
 using System.Security;
+using System.Text;
 
 namespace BookProof.Core;
 
 public enum TextTransform
 {
-    SentenceCase, Lowercase, Uppercase
+    SentenceCase, Lowercase, Uppercase, Compose, Decompose
 }
 
 /// <summary>Previews edits to author text with exact source offsets and untouched inline markup.</summary>
@@ -16,6 +17,7 @@ public static class SourceTextTransform
         SourceStructure.CheckRange( source, anchor, active, ct );
         var ( start, end ) = SourceTextRuns.Bounds( source, anchor, active );
         var groups = TypographyText.Read( source, start, end, "", ct );
+        var description = transform is TextTransform.Compose or TextTransform.Decompose ? ErrorText.CanonicalNormalizationChange : ErrorText.TextCaseChange;
         var edits = new List<SourceCleanupChange>();
         foreach ( var group in groups )
         {
@@ -31,6 +33,8 @@ public static class SourceTextTransform
                     TextTransform.Lowercase => original.ToLower( culture ),
                     TextTransform.Uppercase => Upper( original, culture ),
                     TextTransform.SentenceCase => Sentence( original, culture, ref sentenceStart ),
+                    TextTransform.Compose => original.Normalize( NormalizationForm.FormC ),
+                    TextTransform.Decompose => original.Normalize( NormalizationForm.FormD ),
                     _ => throw new ArgumentOutOfRangeException( nameof( transform ) )
                 };
                 if ( changed != original )
@@ -39,7 +43,7 @@ public static class SourceTextTransform
                     foreach ( var range in group.Ranges( characters.ElementIndex, original.Length ) )
                     {
                         edits.Add( new( range.Offset, range.Length, source.Substring( range.Offset, range.Length ),
-                            first ? SecurityElement.Escape( changed ) : "", ErrorText.TextCaseChange ) );
+                            first ? SecurityElement.Escape( changed ) : "", description ) );
                         first = false;
                     }
                 }

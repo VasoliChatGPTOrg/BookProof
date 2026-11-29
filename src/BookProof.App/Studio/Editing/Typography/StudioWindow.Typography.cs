@@ -123,8 +123,26 @@ public sealed partial class StudioWindow
                 Current );
         } );
 
+    private Task PreviewNormalizationAsync() => PreviewTextTransformAsync( "cleanup-unicode",
+        UiText.RibbonUnicodeNormalization,
+        ( input, ct ) =>
+        {
+            var selected = input.Range.Anchor != input.Range.Active;
+            var start = selected ? input.Range.Anchor : 0;
+            var end = selected ? input.Range.Active : input.Source.Text.Length;
+            var scope = selected ? UiText.OptimizationSelection : UiText.OptimizationCurrentHtml;
+            return new[]
+            {
+                ( TextTransform.Compose, UiText.NormalizationCompose ), ( TextTransform.Decompose, UiText.NormalizationDecompose )
+            }
+                .Select( option => new ViewChoice<SourceCleanupPreview>(
+                    SourceTextTransform.Preview( input.Source.Text, start, end, option.Item1, ct: ct ),
+                    UiText.Format( UiText.TwoPartDetail, option.Item2, scope ) ) ).ToArray();
+        } );
+
     private void RegisterTypographyCommands()
     {
+        _commandRouter.Register( "cleanup-unicode", PreviewNormalizationAsync, ContentEditingUnavailable );
         _commandRouter.Register( [ "change-case", .. CaseCommands.Select( option => option.Id ) ], PreviewCaseAsync, _ => InlineFormattingUnavailable() );
         _commandRouter.Register( "insert-symbol", () => InsertCharacterAsync( "insert-symbol", () => new UnicodeInsertionDialog() ), ContentEditingUnavailable );
         _commandRouter.Register( "insert-dash", InsertDashAsync, ContentEditingUnavailable );

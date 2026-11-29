@@ -4,7 +4,7 @@ The native shell exposes 449 recorded placements and aliases across 342 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 258 | 6 | 78 | 84 |
+| 259 | 6 | 77 | 83 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -293,7 +293,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Text cleanup / Fix OCR errors | `typography` | Revision, selected text or active finding | `StudioWindow.Typography` | Implemented |
 | Text cleanup / Dehyphenate | `dehyphenate` | Revision | `StudioWindow.Validation` | Missing [#305](https://github.com/VasoliChatGPTOrg/BookProof/issues/305) |
 | Text cleanup / Normalize typography | `typography` | Revision, selected text or active finding | `StudioWindow.Typography` | Implemented |
-| Text cleanup / Cleanup / Unicode normalization | `cleanup-unicode` | Revision | `StudioWindow.Validation` | Missing [#307](https://github.com/VasoliChatGPTOrg/BookProof/issues/307) |
+| Text cleanup / Cleanup / Unicode normalization | `cleanup-unicode` | Revision | `StudioWindow.Validation` | Implemented [#307](https://github.com/VasoliChatGPTOrg/BookProof/issues/307) |
 | Text cleanup / Cleanup / Whitespace cleanup | `cleanup-whitespace` | Revision | `StudioWindow.Validation` | Missing [#308](https://github.com/VasoliChatGPTOrg/BookProof/issues/308) |
 | Text cleanup / Cleanup / Ligatures | `cleanup-ligatures` | Revision | `StudioWindow.Validation` | Missing [#306](https://github.com/VasoliChatGPTOrg/BookProof/issues/306) |
 | Text cleanup / Cleanup / Mixed alphabets | `cleanup-mixed` | Revision | `StudioWindow.Validation` | Missing [#309](https://github.com/VasoliChatGPTOrg/BookProof/issues/309) |
