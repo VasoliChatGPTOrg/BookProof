@@ -27,6 +27,7 @@ internal sealed partial class GuiSuite
         }
         Test( "Mixed script suggestions navigate to the original word without editing it", NavigateMixedScript );
         Test( "Dismissing one repeated passage leaves the other finding and the draft intact", DismissRepeatedPassage );
+        Test( "Replacing one confirmed proofing suggestion retains markup and the remaining queue", CheckProofingReplacement );
         Test( "Disabling a proofing rule leaves other current candidates available and persists across reopen", CheckProofingRules );
         Test( "Proofing exclusion persists across reopen without altering author language or nearby findings", CheckProofingExclusion );
         Test( "Manage ignores reveals current source and restores candidates only after confirmed removal", CheckManageProofingIgnores );
@@ -40,6 +41,31 @@ internal sealed partial class GuiSuite
         Test( "Language inventory opens the selected content range without editing the book", NavigateLanguageRange );
         Test( "Review ligatures respect scope and language, and undo accepted edits across files together", ReviewScopedLigatures );
         Test( "Source scope limits formatting to selected tags and previews whole-book cleanup with Cancel and Undo", ScopeSourceChanges );
+    }
+
+    private StudioWindow OpenFirstProofingCandidate( string source, int expectedCount )
+    {
+        var studio = OpenRevisionSource( source );
+        Check( ReadProofingCandidates( studio ).Length == expectedCount );
+        Execute( studio, "proof-issue-next" );
+        return studio;
+    }
+
+    private void CheckProofingReplacement()
+    {
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Proofing</title></head><body>"
+            + "<p><em id='term'>ﬀ</em> and ﬃ</p></body></html>";
+        var studio = OpenFirstProofingCandidate( source, 2 );
+        foreach ( var answer in new[] { UiText.Cancel, UiText.Apply } )
+        {
+            var ( dialog, command ) = OpenTextDialog<ConfirmationDialog>( studio, "replace-proof-issue" );
+            InvokeTextDialogButton( dialog, answer, command );
+            var expected = answer == UiText.Apply ? source.Replace( 'ﬀ'.ToString(), "ff", StringComparison.Ordinal ) : source;
+            Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == expected );
+        }
+        Check( ReadProofingCandidates( studio, "issue-navigation" ).Single().Suggestion is { Before: "ﬃ", After: "ffi" } );
+        UndoRestoresChapter( studio, source );
+        studio.CloseTestSession();
     }
 
     private void CheckProofingRules()
@@ -133,9 +159,7 @@ internal sealed partial class GuiSuite
     {
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Ignore</title></head><body>"
             + "<p>pаssage pаssage</p><p lang='fr'>pаssage</p></body></html>";
-        var studio = OpenRevisionSource( source );
-        Check( ReadProofingCandidates( studio ).Length == 3 );
-        Execute( studio, "proof-issue-next" );
+        var studio = OpenFirstProofingCandidate( source, 3 );
         foreach ( var choice in new[] { UiText.Cancel, UiText.RibbonIgnoreAll } )
         {
             var ( confirmation, command ) = OpenTextDialog<ConfirmationDialog>( studio, "ignore-all" );

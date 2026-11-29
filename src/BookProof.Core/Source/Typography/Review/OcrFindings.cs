@@ -5,14 +5,14 @@ public enum OcrArtifact
     LineWrap, MixedScript, Repetition
 }
 
-public sealed record OcrFinding( SourceTextRange Range, string Evidence, OcrArtifact Artifact );
+public sealed record OcrFinding( SourceTextRange Range, string Evidence, OcrArtifact Artifact, SourceCleanupChange? Suggestion = null );
 
 public static class OcrFindings
 {
     public static ImmutableArray<OcrFinding> Read( string source, int anchor, int active, CancellationToken ct = default )
     {
         var joins = OcrHyphenation.Preview( source, anchor, active, false, ct ).Changes
-            .Select( change => new OcrFinding( new( change.Start, change.Length ), Excerpt( source, change.Start, change.Length ), OcrArtifact.LineWrap ) );
+            .Select( change => new OcrFinding( new( change.Start, change.Length ), Excerpt( source, change.Start, change.Length ), OcrArtifact.LineWrap, change ) );
         var mixed = ScriptDiagnostics.Inspect( source, anchor, active, ct )
             .Where( finding => finding.Suggestion is not null )
             .Select( finding => new OcrFinding( finding.Range, finding.Word, OcrArtifact.MixedScript ) );

@@ -7023,4 +7023,14 @@ Revizija: {1}</value>
   <data name="ProofingLigatureRule" xml:space="preserve">
     <value>Tipografske ligature</value>
   </data>
+  <data name="NoProofingReplacement" xml:space="preserve">
+    <value>Ovaj nalaz nema automatsku zamenu.</value>
+  </data>
+  <data name="ProofingReplaceConfirmation" xml:space="preserve">
+    <value>{0} · {1}
+{2} → {3}</value>
+  </data>
+  <data name="ProofingReplacementsApplied" xml:space="preserve">
+    <value>Broj primenjenih zamena: {0}.</value>
+  </data>
 </root>

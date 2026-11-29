@@ -3,7 +3,7 @@ using System.Text;
 namespace BookProof.Core;
 
 public sealed record ProofingDiagnostic( string Path, SourceTextRange Range, string Evidence, OcrArtifact? OcrArtifact = null,
-    string? Language = null, string? MatchText = null );
+    string? Language = null, string? MatchText = null, SourceCleanupChange? Suggestion = null );
 
 public static class ProofingRun
 {
@@ -14,13 +14,13 @@ public static class ProofingRun
         if ( settings.CheckOcr && settings.OcrProvider == OcrProofingProvider.BuiltIn )
         {
             findings.AddRange( OcrFindings.Read( source, anchor, active, ct )
-                .Select( issue => new ProofingDiagnostic( path, issue.Range, issue.Evidence, issue.Artifact ) ) );
+                .Select( issue => new ProofingDiagnostic( path, issue.Range, issue.Evidence, issue.Artifact, Suggestion: issue.Suggestion ) ) );
         }
         if ( settings.CheckTypography )
         {
             findings.AddRange( SourceTextTransform.PreviewProofingLigatures( source, anchor, active, language, ct ).Changes
                 .Select( change => new ProofingDiagnostic( path, new( change.Start, change.Length ),
-                    ErrorText.Format( ErrorText.ProofingTextProposal, change.Before, change.After ), MatchText: change.Before ) ) );
+                    ErrorText.Format( ErrorText.ProofingTextProposal, change.Before, change.After ), MatchText: change.Before, Suggestion: change ) ) );
         }
         if ( findings.Count == 0 )
             return [];
@@ -44,5 +44,35 @@ public static class ProofingRun
                 MatchText = ( finding.MatchText ?? finding.Evidence ).Normalize( NormalizationForm.FormC )
             };
         }
+    }
+
+    public static ImmutableArray<SourceFileTransformation> PrepareReplacements( IReadOnlyDictionary<string, string> sources,
+        IEnumerable<ProofingDiagnostic> findings, CancellationToken ct = default )
+    {
+        var files = ImmutableArray.CreateBuilder<SourceFileTransformation>();
+        foreach ( var file in findings.GroupBy( finding => finding.Path, StringComparer.Ordinal ) )
+        {
+            if ( !sources.TryGetValue( file.Key, out var source ) )
+            {
+                throw new BookOperationRefusedException( ErrorText.SourceTransformationChanged );
+            }
+            var changes = new List<SourceCleanupChange>();
+            var next = 0;
+            foreach ( var finding in file.OrderBy( finding => finding.Range.Offset ) )
+            {
+                ct.ThrowIfCancellationRequested();
+                if ( finding.Suggestion is not { } change || change.Start != finding.Range.Offset || change.Length != finding.Range.Length ||
+                    change.Start < next || change.Length <= 0 || change.Start > source.Length - change.Length ||
+                    !source.AsSpan( change.Start, change.Length ).SequenceEqual( change.Before ) )
+                {
+                    throw new BookOperationRefusedException( ErrorText.SourceTransformationChanged );
+                }
+                changes.Add( change );
+                next = change.Start + change.Length;
+            }
+            var preview = SourceCleanupPreview.Apply( source, changes, ct );
+            files.Add( new( file.Key, source, preview.After, [ preview ] ) );
+        }
+        return files.ToImmutable();
     }
 }

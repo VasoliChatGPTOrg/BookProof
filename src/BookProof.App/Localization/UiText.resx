@@ -7023,4 +7023,14 @@ Revision: {1}</value>
   <data name="ProofingLigatureRule" xml:space="preserve">
     <value>Presentation ligatures</value>
   </data>
+  <data name="NoProofingReplacement" xml:space="preserve">
+    <value>This finding has no automatic replacement.</value>
+  </data>
+  <data name="ProofingReplaceConfirmation" xml:space="preserve">
+    <value>{0} · {1}
+{2} → {3}</value>
+  </data>
+  <data name="ProofingReplacementsApplied" xml:space="preserve">
+    <value>Applied proofing replacements: {0}.</value>
+  </data>
 </root>
