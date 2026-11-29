@@ -4,7 +4,7 @@ The native shell exposes 448 recorded placements and aliases across 339 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 240 | 6 | 93 | 99 |
+| 241 | 6 | 92 | 98 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -453,7 +453,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Dock panels / PDF alignment | `toggle-panel:pdf-alignment` | Registered tool pane | `StudioWindow.PanelToggles / DockWorkspace` | Implemented |
 | Dock panels / Dock, float, pin, focus or close a tool pane | `tool-docking` | Registered tool pane | `StudioWindow.PanelToggles / DockWorkspace` | Implemented |
 | Dock panels / Show or hide styles panel | `toggle-panel:styles` | Window open | `DockWorkspace / StudioWindow.RibbonPanels` | Implemented |
-| Panel content / Styles panel integration | `panel-styles` | Always | `StudioWindow.PanelToggles` | Missing [#329](https://github.com/VasoliChatGPTOrg/BookProof/issues/329) |
+| Panel content / Styles panel integration | `panel-styles` | Always | `StudioWindow.PanelToggles` | Implemented [#329](https://github.com/VasoliChatGPTOrg/BookProof/issues/329) |
 | Dock panels / Show or hide issues panel | `toggle-panel:issues` | Window open | `DockWorkspace / StudioWindow.RibbonPanels` | Implemented |
 | Panel content / Issues panel integration | `panel-issues` | Always | `StudioWindow.PanelToggles` | Missing [#330](https://github.com/VasoliChatGPTOrg/BookProof/issues/330) |
 | Dock panels / Show or hide bookmarks panel | `toggle-panel:bookmarks` | Window open | `DockWorkspace / StudioWindow.RibbonPanels` | Implemented |

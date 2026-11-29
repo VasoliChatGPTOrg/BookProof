@@ -19,7 +19,7 @@ public sealed partial class StudioWindow
 
     private Control RibbonToolContent( string pane )
     {
-        var gap = _ribbonGaps[ "panel-" + pane ];
+        var gap = _ribbonGaps.GetValueOrDefault( "panel-" + pane );
         var actions = new StackPanel
         {
             Classes = { "studio-dialog-form" }
@@ -27,6 +27,7 @@ public sealed partial class StudioWindow
         switch ( pane )
         {
             case "styles":
+                actions.Children.Add( _stylesPanelList );
                 actions.Children.Add( Cmd( "new-style", UiText.NewStyle, "plus" ) );
                 actions.Children.Add( Cmd( "modify-style", UiText.ModifyStyle, "edit" ) );
                 actions.Children.Add( Cmd( "stylesheet", UiText.Stylesheet, "stylesheet" ) );
@@ -57,7 +58,11 @@ public sealed partial class StudioWindow
                 actions.Children.Add( Cmd( "history", UiText.History, "history" ) );
                 break;
         }
-        actions.Children.Add( Cmd( gap.Id, gap.Title ) );
+        if ( gap is not null )
+        {
+            actions.Children.Add( Cmd( gap.Id, gap.Title ) );
+        }
+
         return new ScrollViewer
         {
             Content = actions

@@ -6210,4 +6210,10 @@ Revizija: {1}</value>
   <data name="OcrDifferencesHelp" xml:space="preserve">
     <value>Označava tekst koji se razlikuje između upoređenih knjiga. Isključivanje oznaka zadržava poređenje, njegove filtere i izabranu promenu; oznake nikada ne ulaze u knjigu.</value>
   </data>
+  <data name="StyleParagraphCount" xml:space="preserve">
+    <value>{0} ¶</value>
+  </data>
+  <data name="StyleUsageDescription" xml:space="preserve">
+    <value>Stil {0} koristi pasusa: {1}</value>
+  </data>
 </root>

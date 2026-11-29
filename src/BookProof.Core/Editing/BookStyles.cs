@@ -123,6 +123,25 @@ public static class BookStyles
         return result;
     }
 
+    /// <summary>
+    /// How many Design paragraphs of the book use each catalog style: a paragraph uses the first style whose class it carries,
+    /// and otherwise the default style of its tag.
+    /// </summary>
+    public static IReadOnlyDictionary<string, int> Usage( Book book, IReadOnlyList<NamedStyle> catalog )
+    {
+        var counts = catalog.ToDictionary( style => style.Id, _ => 0, StringComparer.Ordinal );
+        foreach ( var block in book.AllDocuments.SelectMany( document => DesignDocument.GetBlocks( document.Dom ) ) )
+        {
+            var id = catalog.FirstOrDefault( style => block.ClassList.Contains( style.ClassName ) )?.Id ?? DefaultIdFor( block.LocalName );
+            if ( counts.TryGetValue( id, out var count ) )
+            {
+                counts[ id ] = count + 1;
+            }
+        }
+
+        return counts;
+    }
+
     private static Dictionary<string, Dictionary<string, string>> ReadSimpleRules( Book book )
     {
         var result = new Dictionary<string, Dictionary<string, string>>( StringComparer.Ordinal );

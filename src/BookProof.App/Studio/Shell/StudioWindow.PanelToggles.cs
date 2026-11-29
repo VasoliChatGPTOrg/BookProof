@@ -17,12 +17,25 @@ public sealed partial class StudioWindow
         ( CorrectionPane, "edit" ),
         ( PdfAlignmentPane, "page-anchor" ) ];
 
+    /// <summary>Ribbon commands that name a panel directly; each shares the panel's toggle.</summary>
+    private static readonly ( string Command, string Pane )[] PanelCommandAliases = [ ( "panel-styles", "styles" ) ];
+
     /// <summary>One icon per panel: it shows a hidden panel and hides a visible one, and its marked state follows the panel.</summary>
     private StackPanel PanelToggleControls() => Row( [ .. ToggledPanels.Where( panel => panel.Pane is not ( BookPane or FindPane ) ).Select( panel => ( Control ) IconCommand( TogglePanelPrefix + panel.Pane, ToolTitle( panel.Pane ), panel.Icon ) ) ] );
 
-    private void RegisterPanelToggleCommands() => _commandRouter.RegisterPrefix( TogglePanelPrefix,
-        id => TogglePanelAsync( id[ TogglePanelPrefix.Length .. ] ),
-        () => ToolDock is null ? UiText.WaitForTheCurrentToolOrDocumentOperation : null );
+    private void RegisterPanelToggleCommands()
+    {
+        _commandRouter.RegisterPrefix( TogglePanelPrefix, id => TogglePanelAsync( id[ TogglePanelPrefix.Length .. ] ), PanelToggleUnavailable );
+        foreach ( var ( command, pane ) in PanelCommandAliases )
+        {
+            _commandRouter.Register( command, () => TogglePanelAsync( pane ), PanelToggleUnavailable );
+        }
+    }
+
+    private string? PanelToggleUnavailable() => ToolDock is null ? UiText.WaitForTheCurrentToolOrDocumentOperation : null;
+
+    private IEnumerable<CommandDefinition> PanelAliasDefinitions() =>
+        PanelCommandAliases.Select( alias => new CommandDefinition( alias.Command, ToolTitle( alias.Pane ), UiText.View ) );
 
     /// <summary>
     /// A panel is visible while its tab is selected in a shown dock region or its floating window is open. A panel that is
@@ -65,7 +78,8 @@ public sealed partial class StudioWindow
         {
             var visible = PanelVisible( pane );
             var action = UiText.Format( UiText.ToolPanelAction, visible ? UiText.Hide : UiText.Show, ToolTitle( pane ).ToLower( System.Globalization.CultureInfo.CurrentUICulture ) );
-            foreach ( var control in Commands.GetValueOrDefault( TogglePanelPrefix + pane ) ?? [] )
+            var aliases = PanelCommandAliases.Where( alias => alias.Pane == pane ).Select( alias => alias.Command ).Prepend( TogglePanelPrefix + pane );
+            foreach ( var control in aliases.SelectMany( id => Commands.GetValueOrDefault( id ) ?? [] ) )
             {
                 control.Classes.Set( "studio-panel-shown", visible );
                 if ( control is MenuItem item )

@@ -97,7 +97,6 @@ internal static class RibbonGaps
         new( "batch-selected", UiText.RibbonReviewSelectedChanges, UiText.Compare, RibbonEligibility.Comparison, 323 ),
         new( "batch-whole-book", UiText.RibbonReviewChangesInEntireBook, UiText.Compare, RibbonEligibility.Comparison, 324 ),
         new( "review-report", UiText.RibbonComparisonReviewReport, UiText.Compare, RibbonEligibility.Comparison, 325 ),
-        new( "panel-styles", UiText.RibbonStylesPanel, UiText.View, RibbonEligibility.Always, 329 ),
         new( "panel-issues", UiText.RibbonProofingIssuesPanel, UiText.View, RibbonEligibility.Always, 330 ),
         new( "panel-bookmarks", UiText.RibbonBookmarksPanel, UiText.View, RibbonEligibility.Always, 331 ),
         new( "panel-source", UiText.RibbonSourcePanel, UiText.View, RibbonEligibility.Always, 332 ),

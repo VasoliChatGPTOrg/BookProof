@@ -563,9 +563,12 @@ internal sealed partial class GuiSuite
             studio.DialogAnswers.Style = _ => Task.FromResult<NamedStyle?>( heavy );
             Execute( studio, "modify-style" );
             SelectRibbonPage( studio, StudioRibbonTab.Styles );
-            var cards = studio.Commands[ "select-style:" + BookStyles.BodyId ].OfType<Button>().ToArray();
+            var registered = studio.Commands[ "select-style:" + BookStyles.BodyId ].OfType<Button>().ToArray();
             var gallery = ( ( Control ) Find<ContentControl>( studio, "StudioStyleGallery" ).Content! ).GetLogicalDescendants().ToHashSet();
-            Check( cards.Length == 1 && cards.All( gallery.Contains ), "Replaced gallery controls stayed registered as commands" );
+            var panel = studio.StylesPanelList.GetLogicalDescendants().ToHashSet();
+            var cards = registered.Where( gallery.Contains ).ToArray();
+            Check( cards.Length == 1 && registered.Count( panel.Contains ) == 1 && registered.All( card => gallery.Contains( card ) || panel.Contains( card ) ),
+                "Replaced gallery or Styles panel controls stayed registered as commands" );
             Check( cards.All( card => ( ( StackPanel ) card.Content! ).Children.OfType<TextBlock>().First() is { FontWeight: var weight, FontStyle: var style } && weight == Avalonia.Media.FontWeight.Bold && style == Avalonia.Media.FontStyle.Italic ),
                 "Gallery specimen ignored numeric weight or oblique slant" );
             studio.UpdateLayout();

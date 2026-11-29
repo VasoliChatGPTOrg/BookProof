@@ -8,7 +8,7 @@ public sealed partial class StudioWindow
 
     internal IReadOnlyList<CommandMatch> SearchCommandsFor( string query )
     {
-        var extra = ToolDockCommandDefinitions().Concat( _ribbonGaps.Values.Select( gap => new CommandDefinition( gap.Id, gap.Title, gap.Category ) ) );
+        var extra = ToolDockCommandDefinitions().Concat( PanelAliasDefinitions() ).Concat( _ribbonGaps.Values.Select( gap => new CommandDefinition( gap.Id, gap.Title, gap.Category ) ) );
         if ( Session.Project.After is { } book )
         {
             extra = extra.Concat( BookStyles.Catalog( book ).SelectMany( NamedStyleCommands ) );

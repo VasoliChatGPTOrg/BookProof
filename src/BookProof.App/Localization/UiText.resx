@@ -6210,4 +6210,10 @@ Revision: {1}</value>
   <data name="OcrDifferencesHelp" xml:space="preserve">
     <value>Marks the text that differs between the compared books. Turning the marks off keeps the comparison, its filters and the selected change; the marks never enter the book.</value>
   </data>
+  <data name="StyleParagraphCount" xml:space="preserve">
+    <value>{0} ¶</value>
+  </data>
+  <data name="StyleUsageDescription" xml:space="preserve">
+    <value>{0} is used by {1} paragraphs</value>
+  </data>
 </root>

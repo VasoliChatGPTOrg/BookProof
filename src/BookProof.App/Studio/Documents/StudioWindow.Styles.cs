@@ -26,6 +26,17 @@ public sealed partial class StudioWindow
 
     private bool _updatingStyleControls;
 
+    /// <summary>The Styles panel's live list of the book's styles, with the commands its rows registered.</summary>
+    private readonly StackPanel _stylesPanelList = new()
+    {
+        Name = "StudioStylesPanelList",
+        Classes = { "studio-styles-panel-list" }
+    };
+
+    private List<( string Id, Control Control )> _stylesPanelCommands = [];
+
+    internal StackPanel StylesPanelList => _stylesPanelList;
+
     /// <summary>Retires the previous gallery's command controls, including those built before actions were attached.</summary>
     private void ReplaceStyleGallery( IReadOnlyList<NamedStyle> styles )
     {
@@ -37,6 +48,40 @@ public sealed partial class StudioWindow
         ClearGalleryPreview();
         _ribbon.ReplaceGallery( StyleGallery( styles ) );
         RefreshDesignGallery();
+        ReplaceStylesPanel( styles );
+    }
+
+    /// <summary>
+    /// Lists every style of the book in the Styles panel with its name and paragraph count. A row applies its style through the
+    /// gallery's own command and offers the gallery's style actions in its context menu.
+    /// </summary>
+    private void ReplaceStylesPanel( IReadOnlyList<NamedStyle> styles )
+    {
+        foreach ( var ( id, control ) in _stylesPanelCommands )
+        {
+            Commands.GetValueOrDefault( id )?.Remove( control );
+        }
+
+        List<( string Id, Control Control )> commands = [];
+        var usage = Session?.Project.After is { } book ? BookStyles.Usage( book, styles ) : null;
+        _stylesPanelList.Children.Clear();
+        foreach ( var style in styles )
+        {
+            var command = SelectStyleCommand( style.Id );
+            var name = BookStyles.DisplayName( style );
+            var button = Cmd( command, name );
+            commands.Add( ( command, button ) );
+            button.Content = Row( StyleSpecimenText( style ), Text( name ) );
+            button.ContextMenu = StyleContextMenu( style, commands );
+            button.Classes.Set( "selected", _selectedStyleId == style.Id );
+            button.IsEnabled = Mockup || CanApplyNamedStyle();
+            var uses = usage?.GetValueOrDefault( style.Id ) ?? 0;
+            var count = Text( UiText.Format( UiText.StyleParagraphCount, uses ), "muted" );
+            Avalonia.Automation.AutomationProperties.SetName( count, UiText.Format( UiText.StyleUsageDescription, name, uses ) );
+            _stylesPanelList.Children.Add( Row( button, count ) );
+        }
+
+        _stylesPanelCommands = commands;
     }
 
     private StyleGalleryPresentation StyleGallery( IReadOnlyList<NamedStyle> styles )
