@@ -6267,4 +6267,13 @@ Revizija: {1}</value>
   <data name="StyleInstancesTitle" xml:space="preserve">
     <value>Primeri stila {0}</value>
   </data>
+  <data name="RenameStyleAction" xml:space="preserve">
+    <value>Preimenuj</value>
+  </data>
+  <data name="RenameStyleHelp" xml:space="preserve">
+    <value>Novo ime menja samo prikaz stila u BookProofu. Njegov selektor {0} i sve reference na njega u knjizi ostaju nepromenjeni.</value>
+  </data>
+  <data name="StyleRenamed" xml:space="preserve">
+    <value>Stil je preimenovan u {0}; njegov selektor {1} je nepromenjen.</value>
+  </data>
 </root>

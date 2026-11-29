@@ -1202,4 +1202,10 @@ AFTER
   <data name="TechnicalBookTheme" xml:space="preserve">
     <value>Technical</value>
   </data>
+  <data name="BookClassStylesCannotBeRenamed" xml:space="preserve">
+    <value>{0} is a class of the book's own stylesheets; rename the class in the source instead.</value>
+  </data>
+  <data name="StyleNameAlreadyUsed" xml:space="preserve">
+    <value>Another style is already named {0}.</value>
+  </data>
 </root>

@@ -27,6 +27,8 @@ internal interface IStudioDialogs
 
     Task<UnusedStyleRemoval?> UnusedStylesAsync( Window owner, UnusedStyles unused );
 
+    Task<string?> RenameStyleAsync( Window owner, NamedStyle style );
+
     Task<PendingDraftChoice?> PendingDraftsAsync( Window owner, PendingChanges changes, string? activePath );
 
     Task<LanguageSetting?> LanguageAsync( Window owner, string path, SourceLanguageTarget target, bool canSet );

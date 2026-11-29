@@ -1202,4 +1202,10 @@ POSLE
   <data name="TechnicalBookTheme" xml:space="preserve">
     <value>Tehnički</value>
   </data>
+  <data name="BookClassStylesCannotBeRenamed" xml:space="preserve">
+    <value>{0} je klasa sopstvenih stilskih listova knjige; preimenujte klasu u izvoru.</value>
+  </data>
+  <data name="StyleNameAlreadyUsed" xml:space="preserve">
+    <value>Drugi stil se već zove {0}.</value>
+  </data>
 </root>

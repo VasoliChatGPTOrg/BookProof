@@ -4,7 +4,7 @@ The native shell exposes 448 recorded placements and aliases across 339 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 245 | 6 | 88 | 94 |
+| 246 | 6 | 87 | 93 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -130,7 +130,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Definitions / New style | `new-style` | Selected revision style or editable revision block | `StudioWindow.Styles / StudioWindow.StyleManagement` | Implemented |
 | Definitions / Modify | `modify-style` | Selected revision style or editable revision block | `StudioWindow.Styles / StudioWindow.StyleManagement` | Implemented |
 | Definitions / Duplicate | `duplicate-style` | Revision catalog / selected block for apply | `StudioWindow.Styles` | Implemented |
-| Definitions / Rename | `rename-style` | Revision | `StudioWindow.StyleManagement` | Missing [#246](https://github.com/VasoliChatGPTOrg/BookProof/issues/246) |
+| Definitions / Rename | `rename-style` | Revision | `StudioWindow.StyleManagement` | Implemented [#246](https://github.com/VasoliChatGPTOrg/BookProof/issues/246) |
 | Definitions / Update from selection | `update-style-from-selection` | Revision catalog / selected block for apply | `StudioWindow.StylePromotion` | Implemented |
 | Definitions / Create from selection | `style-from-selection` | Revision | `StudioWindow.StyleManagement` | Missing [#247](https://github.com/VasoliChatGPTOrg/BookProof/issues/247) |
 | Definitions / Find instances | `find-style-instances` | Revision | `StudioWindow.StyleManagement` | Implemented [#248](https://github.com/VasoliChatGPTOrg/BookProof/issues/248) |

@@ -12,6 +12,8 @@ public sealed partial class StudioWindow
     private const string DuplicateStyleCommand = "duplicate-style";
     private const string DeleteStyleCommand = "delete-style";
     private const string StyleUsageCommand = "style-usage";
+    private const string RenameStyleCommand = "rename-style";
+    private const string RenameStylePrefix = RenameStyleCommand + ":";
     private const string ModifyStylePrefix = ModifyStyleCommand + ":";
     private const string DuplicateStylePrefix = DuplicateStyleCommand + ":";
     private const string DeleteStylePrefix = DeleteStyleCommand + ":";
@@ -407,6 +409,8 @@ public sealed partial class StudioWindow
         _commandRouter.Register( StyleUsageCommand, ShowStyleUsageAsync, RevisionUnavailable );
         _commandRouter.Register( "remove-unused-styles", RemoveUnusedStylesAsync, RevisionUnavailable );
         _commandRouter.Register( "find-style-instances", FindStyleInstancesAsync, RevisionUnavailable );
+        _commandRouter.Register( RenameStyleCommand, () => RenameNamedStyleAsync( _selectedStyleId ), RevisionUnavailable );
+        _commandRouter.RegisterPrefix( RenameStylePrefix, id => RenameNamedStyleAsync( id[ RenameStylePrefix.Length .. ] ), RevisionUnavailable );
         _commandRouter.Register( BookThemesCommand, ManageBookThemesAsync, RevisionUnavailable );
         _commandRouter.Register( OptimizeStylesCommand, OptimizeStylesAsync, RevisionUnavailable );
         _commandRouter.RegisterPrefix( ModifyStylePrefix, id => EditNamedStyleAsync( ModifyStyleCommand, id[ ModifyStylePrefix.Length .. ] ), RevisionUnavailable );

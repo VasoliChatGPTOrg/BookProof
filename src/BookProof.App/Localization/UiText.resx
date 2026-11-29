@@ -6267,4 +6267,13 @@ Revision: {1}</value>
   <data name="StyleInstancesTitle" xml:space="preserve">
     <value>Instances of {0}</value>
   </data>
+  <data name="RenameStyleAction" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="RenameStyleHelp" xml:space="preserve">
+    <value>The new name only changes how BookProof shows the style. Its selector {0} and every reference to it in the book stay unchanged.</value>
+  </data>
+  <data name="StyleRenamed" xml:space="preserve">
+    <value>Renamed the style to {0}; its selector {1} is unchanged.</value>
+  </data>
 </root>

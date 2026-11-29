@@ -21,7 +21,7 @@ public sealed partial class StudioWindow
         yield return new( SelectStylePrefix + style.Id, UiText.Format( UiText.ApplyNamedStyleCommand, name ), UiText.Styles );
         yield return new( ModifyStylePrefix + style.Id, UiText.Format( UiText.ModifyNamedStyleAction, name ), UiText.Styles );
         yield return new( DuplicateStylePrefix + style.Id, UiText.Format( UiText.DuplicateNamedStyleAction, name ), UiText.Styles );
-        yield return new( "rename-style:" + style.Id, UiText.Format( UiText.RenameNamedStyleAction, name ), UiText.Styles );
+        yield return new( RenameStylePrefix + style.Id, UiText.Format( UiText.RenameNamedStyleAction, name ), UiText.Styles );
         yield return new( DeleteStylePrefix + style.Id, UiText.Format( UiText.DeleteNamedStyleAction, name ), UiText.Styles );
         yield return new( UpdateStylePrefix + style.Id, UiText.Format( UiText.UpdateStyleToMatchSelection, name ), UiText.Styles );
     }
@@ -56,6 +56,24 @@ public sealed partial class StudioWindow
             _selectedStyleId = BookStyles.BodyId;
         }
         await CompleteStyleManagementAsync( context, UiText.NamedStyleDeleted );
+    } );
+
+    /// <summary>Renames a style after the user confirms its new name; its selector and the book's references stay unchanged.</summary>
+    private Task RenameNamedStyleAsync( string id ) => _sourceEdits.RunAsync( async work =>
+    {
+        var context = CaptureStyleManagement();
+        var style = BookStyles.Catalog( context.Book ).FirstOrDefault( entry => entry.Id == id ) ?? throw new BookOperationRefusedException( ErrorText.TheNamedStyleNoLongerExists );
+        var name = await Dialogs.RenameStyleAsync( this, style );
+        if ( string.IsNullOrWhiteSpace( name ) || !work.IsCurrent )
+            return;
+        if ( !StyleManagementCurrent( context ) )
+        {
+            GlobalStatus.Text = UiText.BookStyleTargetChanged;
+            return;
+        }
+
+        await Session.RenameStyleAsync( id, name, work.Token );
+        await CompleteStyleManagementAsync( context, UiText.Format( UiText.StyleRenamed, name.Trim(), style.Selector ) );
     } );
 
     /// <summary>Removes the unused styles the user approves; uncertain references keep every style unless approved one by one.</summary>

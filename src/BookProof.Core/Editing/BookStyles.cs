@@ -322,6 +322,33 @@ public static class BookStyles
     }
 
     /// <summary>
+    /// Gives a named style a new display name while its identity, class and selector stay the same, so no reference in the
+    /// book changes. Names must stay unique, and classes of the book's own stylesheets are renamed in their source.
+    /// </summary>
+    public static NamedStyle Rename( Book book, string id, string name )
+    {
+        var catalog = Catalog( book );
+        var style = catalog.FirstOrDefault( entry => entry.Id == id ) ?? throw new BookOperationRefusedException( ErrorText.TheNamedStyleNoLongerExists );
+        if ( id.StartsWith( ClassStyleIdPrefix, StringComparison.Ordinal ) )
+        {
+            throw new BookOperationRefusedException( ErrorText.Format( ErrorText.BookClassStylesCannotBeRenamed, style.ClassName ) );
+        }
+
+        var trimmed = name.Trim();
+        if ( catalog.Any( other => other.Id != id && string.Equals( DisplayName( other ), trimmed, StringComparison.CurrentCultureIgnoreCase ) ) )
+        {
+            throw new BookOperationRefusedException( ErrorText.Format( ErrorText.StyleNameAlreadyUsed, trimmed ) );
+        }
+
+        var renamed = Validate( style with
+        {
+            Name = trimmed
+        } );
+        Save( book, renamed );
+        return renamed;
+    }
+
+    /// <summary>
     /// The owned user styles that no XHTML, inline SVG or embedded stylesheet of the book references, and the resources
     /// whose references could not be read, which may still use them.
     /// </summary>

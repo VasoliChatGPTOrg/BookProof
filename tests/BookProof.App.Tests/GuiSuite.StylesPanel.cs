@@ -204,5 +204,48 @@ internal sealed partial class GuiSuite
             Check( buffer.Draft == draft && studio.StyleSelection is { Index: 4 }, "Cancelling Find instances moved the selection or changed the draft" );
             studio.CloseTestSession();
         } );
+
+        Test( "Rename style keeps the style's identity and selector across every spine file, refuses collisions and book classes, and undoes in one step",
+            () =>
+        {
+            var studio = OpenRevisionSource( StylesPanelChapter );
+            var lead = BookStyles.CreateUserStyle( BookStyles.Defaults[ 0 ], "Lead" );
+            Pump( studio.Session.ModifyStyleAsync( lead ) );
+            Pump( studio.Session.ApplyStyleAsync( new ParagraphSelection( BookSide.Revision, "book.xhtml", 2, studio.Session.Open( BookSide.Revision, "book.xhtml" ).Revision ), lead.Id ) );
+            Pump( studio.RefreshLiveAsync() );
+            Dictionary<string, string> Documents() => studio.Session.Project.After!.AllDocuments.ToDictionary( document => document.Path, document => studio.Session.Project.After!.GetDocumentSource( document.Path ) );
+            var documents = Documents();
+            var baseline = Snapshot( studio.Session.Project.After! );
+            var undoDepth = studio.Session.HistoryCount;
+            NamedStyle? asked = null;
+            studio.DialogAnswers.RenameStyle = style =>
+            {
+                asked = style;
+                return Task.FromResult<string?>( null );
+            };
+            Execute( studio, "rename-style:" + lead.Id );
+            Check( asked?.Id == lead.Id && Preserved( studio.Session.Project.After!, baseline ) && studio.Session.HistoryCount == undoDepth, "Cancelling the rename changed the book" );
+
+            var body = BookStyles.DisplayName( BookStyles.Catalog( studio.Session.Project.After! ).Single( style => style.Id == BookStyles.BodyId ) );
+            studio.DialogAnswers.RenameStyle = _ => Task.FromResult<string?>( body.ToUpperInvariant() );
+            Execute( studio, "rename-style:" + lead.Id );
+            Check( studio.GlobalStatus.Text!.Contains( BookProof.Core.Localization.ErrorText.Format( BookProof.Core.Localization.ErrorText.StyleNameAlreadyUsed, body.ToUpperInvariant() ) )
+                && Preserved( studio.Session.Project.After!, baseline ),
+                "A name collision was not refused: " + studio.GlobalStatus.Text );
+            Execute( studio, "rename-style:class:prose" );
+            Check( studio.GlobalStatus.Text!.Contains( BookProof.Core.Localization.ErrorText.Format( BookProof.Core.Localization.ErrorText.BookClassStylesCannotBeRenamed, "prose" ) )
+                && Preserved( studio.Session.Project.After!, baseline ),
+                "A book class was renamed: " + studio.GlobalStatus.Text );
+
+            studio.DialogAnswers.RenameStyle = _ => Task.FromResult<string?>( " Opening paragraph " );
+            Execute( studio, "rename-style:" + lead.Id );
+            var renamed = BookStyles.Catalog( studio.Session.Project.After! ).Single( style => style.Id == lead.Id );
+            Check( renamed.Name == "Opening paragraph" && renamed.ClassName == lead.ClassName && renamed.Selector == lead.Selector && studio.Session.HistoryCount == undoDepth + 1
+                && Documents().SequenceEqual( documents ) && studio.GlobalStatus.Text == UiText.Format( UiText.StyleRenamed, "Opening paragraph", lead.Selector ),
+                "The rename changed the style's identity, a document or more than one history step: " + studio.GlobalStatus.Text );
+            Execute( studio, "undo" );
+            Check( BookStyles.Catalog( studio.Session.Project.After! ).Single( style => style.Id == lead.Id ).Name == "Lead", "Undo did not restore the old name" );
+            studio.CloseTestSession();
+        } );
     }
 }
