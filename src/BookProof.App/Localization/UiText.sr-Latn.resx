@@ -6648,4 +6648,10 @@ Revizija: {1}</value>
   <data name="SelectDraftsToApply" xml:space="preserve">
     <value>Označite ispravne nacrte koje želite da primenite. Ostali će ostati na čekanju.</value>
   </data>
+  <data name="SelectSourceRangeFirst" xml:space="preserve">
+    <value>Prvo označite opseg izvora za izmenu.</value>
+  </data>
+  <data name="SourceScopeEditsInFile" xml:space="preserve">
+    <value>{0} ({1} izmena)</value>
+  </data>
 </root>

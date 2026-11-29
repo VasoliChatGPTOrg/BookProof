@@ -6648,4 +6648,10 @@ Revision: {1}</value>
   <data name="SelectDraftsToApply" xml:space="preserve">
     <value>Select the valid source drafts to apply. Unselected drafts will stay pending.</value>
   </data>
+  <data name="SelectSourceRangeFirst" xml:space="preserve">
+    <value>Select the source range to transform first.</value>
+  </data>
+  <data name="SourceScopeEditsInFile" xml:space="preserve">
+    <value>{0} ({1} edits)</value>
+  </data>
 </root>

@@ -2,7 +2,7 @@ namespace BookProof.Core;
 
 public sealed partial class EditingSession
 {
-    public Task ApplyTextProofingAsync( IReadOnlyList<SourceFileTransformation> previews, CancellationToken ct = default )
+    public Task ApplySourceTransformationsAsync( IReadOnlyList<SourceFileTransformation> previews, CancellationToken ct = default )
     {
         if ( previews.Count == 0 )
             return Task.CompletedTask;
@@ -15,7 +15,7 @@ public sealed partial class EditingSession
                 token.ThrowIfCancellationRequested();
                 if ( book.FindDocument( preview.Path ) is null || book.GetDocumentSource( preview.Path ) != preview.Before )
                 {
-                    throw new BookOperationRefusedException( ErrorText.TextProofingSourceChanged );
+                    throw new BookOperationRefusedException( ErrorText.SourceTransformationChanged );
                 }
                 if ( preview.Before != preview.After )
                 {
@@ -27,7 +27,7 @@ public sealed partial class EditingSession
             EditConformance.ThrowIfIntroduced( findings, updated, profile, token );
             return new RevisionEdit( updated, [ .. edited ] );
         },
-            ErrorText.TextProofingSourceChanged,
+            ErrorText.SourceTransformationChanged,
             ct );
     }
 }

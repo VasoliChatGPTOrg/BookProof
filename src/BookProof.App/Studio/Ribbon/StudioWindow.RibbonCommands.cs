@@ -11,7 +11,6 @@ public sealed partial class StudioWindow
 
     private void RegisterRibbonChoices()
     {
-        _commandRouter.Register( "scope-current-xhtml", () => GlobalStatus.Text = UiText.OptimizationCurrentHtml, ContentEditingUnavailable );
         _commandRouter.Register( [ "proof-scope-book", "proof-scope-section", "proof-scope-selection" ],
             id =>
             {
@@ -49,7 +48,7 @@ public sealed partial class StudioWindow
             "validation-epub2" => Session.Project.Profile.Ruleset == EpubRuleset.Epub2,
             "validation-epub3" => Session.Project.Profile.Ruleset == EpubRuleset.Epub3,
             "validation-profile" => Session.Project.Profile.Ruleset == EpubRuleset.Custom,
-            "scope-current-xhtml" => true,
+            CurrentSourceScope or WholeBookSourceScope or SelectionSourceScope => id == ( _sourceScope ?? CurrentSourceScope ),
             _ => null
         };
     }

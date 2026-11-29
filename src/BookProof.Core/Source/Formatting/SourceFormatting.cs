@@ -39,12 +39,23 @@ public static class SourceFormatting
     private const int MaximumIndentDepth = 24;
     private const int AttributeIndentSize = 2;
 
-    public static FormattedSource FormatXhtml( string source )
+    public static FormattedSource FormatXhtml( string source ) => FormatXhtml( source, 0, source.Length, CancellationToken.None );
+
+    public static SourceCleanupPreview PreviewXhtml( string source, int start, int end, CancellationToken ct = default )
     {
-        SourceBuffer.ValidateXhtml( source );
+        var formatted = FormatXhtml( source, start, end, ct );
+        return new( source,
+            formatted.Text,
+            formatted.Edits.Select( edit => new SourceCleanupChange( edit.Start, edit.Before.Length,
+                edit.Before, edit.After, ErrorText.SourceTagAttributesFormatted ) ).ToArray() );
+    }
+
+    private static FormattedSource FormatXhtml( string source, int start, int end, CancellationToken ct )
+    {
+        SourceStructure.CheckRange( source, start, end, ct );
         var eol = source.Contains( "\r\n", StringComparison.Ordinal ) ? "\r\n" : "\n";
         var edits = new List<SourceFormatEdit>();
-        foreach ( var element in SourceXml.Read( source ).OrderBy( element => element.Start ) )
+        foreach ( var element in SourceXml.Read( source, ct ).Where( element => element.Start >= start && element.OpenEnd <= end ).OrderBy( element => element.Start ) )
         {
             var original = source[ element.Start .. element.OpenEnd ];
             var edit = FormatOpeningTag( source, element, original, eol );
@@ -54,7 +65,7 @@ public static class SourceFormatting
             }
         }
 
-        var result = SourceText.ApplyEdits( source, edits.Select( edit => ( edit.Start, edit.Before.Length, edit.After ) ) );
+        var result = SourceText.ApplyEdits( source, edits.Select( edit => ( edit.Start, edit.Before.Length, edit.After ) ), ct );
         if ( !Equivalent( source, result ) )
         {
             throw new InvalidDataException( ErrorText.FormattingWouldChangeXMLContentSourceWasRetained );

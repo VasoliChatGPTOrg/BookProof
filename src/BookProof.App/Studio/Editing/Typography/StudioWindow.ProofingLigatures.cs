@@ -49,7 +49,7 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.TypographyContextChanged;
             return;
         }
-        await session.ApplyTextProofingAsync( accepted, work.Token );
+        await session.ApplySourceTransformationsAsync( accepted, work.Token );
         await RefreshLiveAsync( false );
         GlobalStatus.Text = UiText.Format( UiText.TypographyApplied, accepted.Sum( file => file.Stages.Sum( preview => preview.Changes.Count ) ) );
 

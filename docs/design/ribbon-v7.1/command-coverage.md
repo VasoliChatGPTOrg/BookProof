@@ -1,10 +1,10 @@
 # StudioWindow V7.1 command coverage
 
-The native shell exposes 449 recorded placements and aliases across 345 distinct command or interaction IDs. Parameterized IDs describe a family of real values. Counts include direct native interactions such as gallery paging and window controls.
+The native shell exposes 450 recorded placements and aliases across 347 distinct command or interaction IDs. Parameterized IDs describe a family of real values. Counts include direct native interactions such as gallery paging and window controls.
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 297 | 5 | 43 | 48 |
+| 300 | 4 | 43 | 47 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -232,9 +232,10 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Source / Edit CSS | `stylesheet` | Revision, active resource or pending drafts | `StudioWindow.SourceEditing` | Implemented |
 | Source / Format source | `format-source` | Revision, active resource or pending drafts | `StudioWindow.SourceEditing` | Implemented |
 | Source / Clean HTML | `clean-html` | Revision, active resource or pending drafts | `StudioWindow.SourceEditing` | Implemented |
-| Source / Source scope / Current XHTML | `scope-current-xhtml` | Revision, active resource or pending drafts | `StudioWindow.RibbonCommands` | Implemented |
-| Source / Source scope / Whole book | `source-scope` | Editable | `StudioWindow.SourceEditing` | Partial [#277](https://github.com/VasoliChatGPTOrg/BookProof/issues/277) |
-| Source / Source scope / Selection | `source-scope` | Editable | `StudioWindow.SourceEditing` | Partial [#277](https://github.com/VasoliChatGPTOrg/BookProof/issues/277) |
+| Source / Source scope / Current XHTML | `scope-current-xhtml` | Editable | `StudioWindow.SetSourceScope` | Implemented |
+| Source / Source scope / Whole book | `scope-source-book` | Editable | `StudioWindow.SetSourceScope` | Implemented |
+| Source / Command search / Source scope | `source-scope` | Editable | `StudioWindow.SelectSourceScopeAsync` | Implemented |
+| Source / Source scope / Selection | `scope-source-selection` | Editable | `StudioWindow.SetSourceScope` | Implemented |
 | Drafts / Apply drafts | `apply-drafts` | Revision, active resource or pending drafts | `StudioWindow.WorkspaceRibbon` | Implemented |
 | Drafts / Apply drafts options / Apply selected | `apply-selected-drafts` | Editable | `StudioWindow.ApplySelectedSourceDraftsAsync` | Implemented |
 | Drafts / Apply drafts options / Apply all | `apply-drafts` | Revision, active resource or pending drafts | `StudioWindow.WorkspaceRibbon` | Implemented |

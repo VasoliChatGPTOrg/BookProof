@@ -72,6 +72,7 @@ internal static class StudioCommandCatalog
         new( "pdf-night-colors", UiText.TogglePDFNightColorsDisplayOnly, UiText.PDF, Icon: "pdf-source" ),
         new( "licenses", UiText.LicensesAndThirdPartyNotices, UiText.Help, Icon: "help" ),
         new( "format-source", UiText.FormatXHTMLAttributesWithoutChangingText, UiText.EPUB, Icon: "format-source" ),
+        new( "source-scope", UiText.RibbonSourceOperationScope, UiText.EPUB, Icon: "document" ),
         new( "clean-html", UiText.PreviewCleanHTMLTransformations, UiText.EPUB, Icon: "clean-html" ),
         new( "source-complete", UiText.CompleteXHTMLNamesClassesIDsLinksAndResources, UiText.EPUB, new( Key.Space, ShortcutKeys.Command, Scope: ShortcutScope.Source ), Icon: "code" ),
         new( "source-wrap", UiText.WrapSourceSelectionInAnInlineTag, UiText.EPUB, Icon: "code" ),

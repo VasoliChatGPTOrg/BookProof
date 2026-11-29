@@ -1352,7 +1352,10 @@ AFTER
   <data name="RemoveDiscretionaryHyphen" xml:space="preserve">
     <value>Remove discretionary hyphen</value>
   </data>
-  <data name="TextProofingSourceChanged" xml:space="preserve">
-    <value>The source changed after the proofing preview. Open a new preview before applying replacements.</value>
+  <data name="SourceTransformationChanged" xml:space="preserve">
+    <value>The source changed after the preview. Open a new preview before applying edits.</value>
+  </data>
+  <data name="SourceTagAttributesFormatted" xml:space="preserve">
+    <value>Format tag attributes</value>
   </data>
 </root>

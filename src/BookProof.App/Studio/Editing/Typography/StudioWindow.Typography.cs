@@ -58,8 +58,8 @@ public sealed partial class StudioWindow
         }
     }
 
-    private Task InsertDashAsync() => InsertCharacterAsync( "insert-dash", () => new CharacterInsertionDialog( UiText.RibbonDash,
-        [ new( "–", UiText.EnDashChoice ), new( "—", UiText.EmDashChoice ) ] ) );
+    private Task InsertDashAsync() => InsertCharacterAsync( "insert-dash", () => new TextChoiceDialog( UiText.RibbonDash,
+        [ new( "–", UiText.EnDashChoice ), new( "—", UiText.EmDashChoice ) ], UiText.Insert ) );
 
     private Task InsertCharacterAsync( string command, Func<StudioDialog> createDialog ) => RunContentDialogAsync( command,
         async ( context, work ) =>
