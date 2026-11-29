@@ -6192,4 +6192,13 @@ Revision: {1}</value>
   <data name="BlockBoundariesRequireDesign" xml:space="preserve">
     <value>Switch to Design or Split to show block boundaries.</value>
   </data>
+  <data name="DirectFormattingRanges" xml:space="preserve">
+    <value>{0} direct formatting ranges</value>
+  </data>
+  <data name="DirectFormattingRequiresDesign" xml:space="preserve">
+    <value>Switch to Design or Split to show direct formatting.</value>
+  </data>
+  <data name="DirectFormattingHelp" xml:space="preserve">
+    <value>Underlines text formatted directly, by a style attribute or a generated formatting class, apart from text that only inherits named styles. The marks never enter the book.</value>
+  </data>
 </root>

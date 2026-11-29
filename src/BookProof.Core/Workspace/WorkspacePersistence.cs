@@ -62,6 +62,7 @@ public sealed partial class WorkspaceState
         SyncMode = saved?.SyncMode is { } syncMode && Enum.IsDefined( syncMode ) ? syncMode : null,
         ShowRuler = saved?.ShowRuler ?? false,
         ShowBlockBoundaries = saved?.ShowBlockBoundaries ?? false,
+        ShowDirectFormatting = saved?.ShowDirectFormatting ?? false,
         ShowFormattingMarks = saved?.ShowFormattingMarks ?? false,
         ShowWhitespace = saved?.ShowWhitespace ?? false,
         DarkPaper = saved?.DarkPaper ?? false,

@@ -172,6 +172,9 @@ public sealed partial class WorkspaceState
     public bool ShowRuler { get; set; }
     public bool ShowBlockBoundaries { get; set; }
 
+    /// <summary>Design marks text with direct formatting apart from text that only inherits named styles.</summary>
+    public bool ShowDirectFormatting { get; set; }
+
     public bool ShowFormattingMarks { get; set; }
     public bool ShowWhitespace { get; set; }
     public bool DarkPaper { get; set; }

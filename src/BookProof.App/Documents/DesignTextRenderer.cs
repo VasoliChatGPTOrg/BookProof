@@ -1,3 +1,4 @@
+using Avalonia.Automation;
 using AngleSharp.Dom;
 using Avalonia.Controls.Documents;
 
@@ -93,13 +94,20 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
         var target = display.Inlines!;
         target.Clear();
         var fonts = new InlineFonts( presentation, bookFaces, ReaderColors, display, element );
+        var markDirect = workspace?.ShowDirectFormatting == true;
+        var directRanges = 0;
         Append( element );
+        // Direct formatting marks are a view decoration: they describe the paragraph to assistive technology and never reach the book.
+        AutomationProperties.SetItemStatus( display, directRanges > 0 ? UiText.Format( UiText.DirectFormattingRanges, directRanges ) : null );
 
         void Append( INode node )
         {
             if ( node is IText text )
             {
-                AddText( target, text, InlineTypography( text, element ), fonts.Of( text ), positions, display.TextDecorations );
+                var direct = markDirect && text.Data.Length > 0 && DirectFormattingMarks.IsDirect( text, element );
+                directRanges += direct ? 1 : 0;
+                AddText( target, text, InlineTypography( text, element ), fonts.Of( text ), positions,
+                    direct ? StylePresentation.MergeDecorations( display.TextDecorations, DirectFormattingMark() ) : display.TextDecorations );
                 return;
             }
             if ( node is IElement el )
@@ -117,6 +125,20 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
             }
         }
     }
+
+    /// <summary>A dotted accent underline under text that carries direct formatting instead of only named styles.</summary>
+    private TextDecorationCollection DirectFormattingMark() =>
+    [
+        new TextDecoration
+        {
+            Location = TextDecorationLocation.Underline,
+            Stroke = theme.FindResource( "Studio.Accent" ) as IBrush ?? Ink,
+            StrokeThickness = StudioLayout.Number( "DirectFormatting.MarkThickness", theme as StyledElement ),
+            StrokeDashArray = [ 1, 2 ],
+            StrokeOffset = StudioLayout.Number( "DirectFormatting.MarkOffset", theme as StyledElement ),
+            StrokeOffsetUnit = TextDecorationUnit.Pixel
+        }
+    ];
 
     internal static bool IsHidden( IElement element ) => element.HasAttribute( MarkupAttributes.Hidden ) || HtmlGrammar.DesignExcludedContainers.Contains( element.LocalName );
 

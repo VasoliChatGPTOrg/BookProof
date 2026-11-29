@@ -6192,4 +6192,13 @@ Revizija: {1}</value>
   <data name="BlockBoundariesRequireDesign" xml:space="preserve">
     <value>Pređite na Design ili Split da biste prikazali granice blokova.</value>
   </data>
+  <data name="DirectFormattingRanges" xml:space="preserve">
+    <value>Opsega sa direktnim formatiranjem: {0}</value>
+  </data>
+  <data name="DirectFormattingRequiresDesign" xml:space="preserve">
+    <value>Pređite na Design ili Split da biste prikazali direktno formatiranje.</value>
+  </data>
+  <data name="DirectFormattingHelp" xml:space="preserve">
+    <value>Podvlači tekst formatiran direktno, atributom style ili generisanom klasom formatiranja, za razliku od teksta koji samo nasleđuje imenovane stilove. Oznake nikada ne ulaze u knjigu.</value>
+  </data>
 </root>

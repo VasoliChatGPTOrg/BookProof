@@ -144,6 +144,7 @@ public sealed partial class StudioWindow
         }
 
         ShowCommandToggle( "show-blocks", State.ShowBlockBoundaries );
+        ShowCommandToggle( "show-formatting", State.ShowDirectFormatting, UiText.DirectFormattingHelp );
         ShowCommandToggle( "ruler", State.ShowRuler );
         ShowCommandToggle( "formatting-marks", State.ShowFormattingMarks, UiText.EditingGuidesHelp );
         ShowCommandToggle( "whitespace", State.ShowWhitespace, UiText.EditingGuidesHelp );
@@ -163,6 +164,7 @@ public sealed partial class StudioWindow
         .. CharacterFormattingCommandIds,
         .. TypographyCommandIds,
         "show-blocks",
+        "show-formatting",
         "formatting-marks",
         "whitespace",
         .. ListCommandIds,

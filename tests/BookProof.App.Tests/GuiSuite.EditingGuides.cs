@@ -1,8 +1,29 @@
+using Avalonia.Automation;
 using Avalonia.Media.Imaging;
 using Avalonia.Input.Platform;
 
 internal sealed partial class GuiSuite
 {
+    /// <summary>Opens the source in Design after checking that Code refuses a Design-only guide with its reason.</summary>
+    private StudioWindow OpenDesignOnlyGuide( string source, string command, string codeReason )
+    {
+        var studio = OpenRevisionSource( source );
+        Execute( studio, "view-code" );
+        Check( studio.SearchCommandsFor( command ).Single( match => match.Id == command ).DisabledReason == codeReason, $"Code offered {command}, which it cannot draw" );
+        Execute( studio, "view-design" );
+        return studio;
+    }
+
+    /// <summary>The Design text runs drawn with the dotted direct formatting underline, in reading order.</summary>
+    private static string[] DirectFormattingRuns( StudioWindow studio ) => studio.Views[ BookSide.Revision ].DesignBlocks
+        .OrderBy( entry => entry.Key.Index )
+        .Select( entry => EditableDesignParagraph.DisplayOf( entry.Value ) )
+        .OfType<SelectableTextBlock>()
+        .SelectMany( display => display.Inlines!.OfType<Avalonia.Controls.Documents.Run>() )
+        .Where( run => run.TextDecorations?.Any( decoration => decoration.StrokeDashArray is { Count: > 0 } ) == true )
+        .Select( run => run.Text ?? "" )
+        .ToArray();
+
     private void EditingGuides()
     {
         Test( "Code whitespace and formatting marks toggle independently without replacing the editor or changing invalid draft history and selection",
@@ -127,10 +148,7 @@ internal sealed partial class GuiSuite
         {
             const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Blocks</title></head><body>"
                 + "<ul><li><p>Outer</p><ul><li>Inner</li></ul></li></ul><table><tr><td><p>Cell</p></td></tr></table></body></html>";
-            var studio = OpenRevisionSource( source );
-            Execute( studio, "view-code" );
-            Check( studio.SearchCommandsFor( "show-blocks" ).Single( match => match.Id == "show-blocks" ).DisabledReason == UiText.BlockBoundariesRequireDesign );
-            Execute( studio, "view-design" );
+            var studio = OpenDesignOnlyGuide( source, "show-blocks", UiText.BlockBoundariesRequireDesign );
             var pane = studio.Views[ BookSide.Revision ];
             var book = studio.Session.Project.After!;
             var baseline = Snapshot( book );
@@ -150,6 +168,32 @@ internal sealed partial class GuiSuite
                 Check( !flow.ShowBlockBoundaries && flow.BlockBoundaries.SequenceEqual( boundaries ) );
             }
             Check( Preserved( book, baseline ) && !studio.Session.HasDrafts );
+            studio.CloseTestSession();
+        } );
+
+        Test( "Direct formatting marks underline only directly formatted text and leave the book and history unchanged",
+            () =>
+        {
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Direct</title></head><body>"
+                + "<p class='bp-body'>Named only.</p><p><span style='color:red'>local</span> inherited</p>"
+                + "<p><span class='bp-d-1234abcd bp-d-1234abcd-1'>generated</span> rest</p></body></html>";
+            var studio = OpenDesignOnlyGuide( source, "show-formatting", UiText.DirectFormattingRequiresDesign );
+            var book = studio.Session.Project.After!;
+            var baseline = Snapshot( book );
+            Execute( studio, "show-formatting" );
+            var marked = DirectFormattingRuns( studio );
+            Check( studio.State.ShowDirectFormatting && MenuChecked( studio, "show-formatting" ) && marked.SequenceEqual( [ "local", "generated" ] ),
+                "Direct formatting marks did not underline exactly the directly formatted text: " + string.Join( ", ", marked ) );
+            var statuses = studio.Views[ BookSide.Revision ].DesignBlocks
+                .OrderBy( entry => entry.Key.Index )
+                .Select( entry => EditableDesignParagraph.DisplayOf( entry.Value ) is { } display ? AutomationProperties.GetItemStatus( display ) : null )
+                .ToArray();
+            Check( statuses.SequenceEqual( [ null, UiText.Format( UiText.DirectFormattingRanges, 1 ), UiText.Format( UiText.DirectFormattingRanges, 1 ) ] ),
+                "Assistive technology did not hear which paragraphs carry direct formatting" );
+            Execute( studio, "show-formatting" );
+            Check( !studio.State.ShowDirectFormatting && DirectFormattingRuns( studio ).Length == 0, "Turning the marks off left them drawn" );
+            Check( Preserved( book, baseline ) && !studio.Session.HasDrafts && !studio.Session.CanUndo && book.GetDocumentSource( "book.xhtml" ) == source,
+                "Direct formatting marks changed the book or its history" );
             studio.CloseTestSession();
         } );
 
