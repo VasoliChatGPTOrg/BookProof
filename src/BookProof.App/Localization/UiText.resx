@@ -6417,4 +6417,19 @@ Revision: {1}</value>
   <data name="StylesMerged" xml:space="preserve">
     <value>Merged {0} styles into {1}; {2} references moved, and Undo restores them.</value>
   </data>
+  <data name="StyleLibraryExportAction" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="StyleLibraryExportHelp" xml:space="preserve">
+    <value>Checked definitions are written with their selectors, units and CSS values to a versioned library that other books can import. The book does not change.</value>
+  </data>
+  <data name="StyleLibraryExported" xml:space="preserve">
+    <value>Exported {0} style definitions to {1}.</value>
+  </data>
+  <data name="StyleLibraryExportFailedMessage" xml:space="preserve">
+    <value>The style library was not written; the destination and the book are unchanged.</value>
+  </data>
+  <data name="WaitForTheStyleLibraryExportToFinish" xml:space="preserve">
+    <value>Wait for the style library export to finish.</value>
+  </data>
 </root>

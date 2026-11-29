@@ -12,7 +12,6 @@ internal static class RibbonGaps
     internal static RibbonGap[] Create() =>
     [
         new( "import-styles", UiText.RibbonImportStyleLibrary, UiText.Styles, RibbonEligibility.Revision, 253 ),
-        new( "export-styles", UiText.RibbonExportStyleLibrary, UiText.Styles, RibbonEligibility.Revision, 254 ),
         new( "book-colors", UiText.RibbonApplyBookColors, UiText.Design, RibbonEligibility.Revision, 255 ),
         new( "custom-book-colors", UiText.RibbonCustomizeBookColors, UiText.Design, RibbonEligibility.Revision, 256 ),
         new( "use-design-colors", UiText.RibbonUseDesignColors, UiText.Design, RibbonEligibility.Revision, 257 ),

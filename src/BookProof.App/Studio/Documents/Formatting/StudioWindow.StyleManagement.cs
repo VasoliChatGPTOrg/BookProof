@@ -131,6 +131,35 @@ public sealed partial class StudioWindow
         await CompleteStyleManagementAsync( context, UiText.Format( UiText.StylesMerged, choice.MergedIds.Length, BookStyles.DisplayName( preview.Survivor ), preview.Replaced ) );
     } );
 
+    /// <summary>
+    /// Writes the chosen definitions to a versioned style library at a picked path. Cancelling either step writes nothing,
+    /// and the book is rechecked before the write so the library holds the definitions the user chose.
+    /// </summary>
+    private async Task ExportStylesAsync()
+    {
+        var context = CaptureStyleManagement();
+        var catalog = BookStyles.Catalog( context.Book );
+        var ids = await Dialogs.StyleExportAsync( this, catalog );
+        if ( ids is not { IsEmpty: false } chosen )
+            return;
+        var path = await SaveLivePathAsync( FilePatterns.StyleLibraryFileName, FilePatterns.StyleLibraryPattern );
+        if ( path is null )
+            return;
+        if ( !StyleManagementCurrent( context ) )
+        {
+            GlobalStatus.Text = UiText.BookStyleTargetChanged;
+            return;
+        }
+
+        NamedStyle[] styles = [ .. catalog.Where( style => chosen.Contains( style.Id ) ) ];
+        await WriteFileAsync( FileWrite.StyleLibrary,
+            async () =>
+        {
+            await Storage.WriteStyleLibraryAsync( styles, path, ProtectedFileInputs() );
+            GlobalStatus.Text = UiText.Format( UiText.StyleLibraryExported, styles.Length, Path.GetFileName( path ) );
+        } );
+    }
+
     /// <summary>Removes the unused styles the user approves; uncertain references keep every style unless approved one by one.</summary>
     private Task RemoveUnusedStylesAsync() => _sourceEdits.RunAsync( async work =>
     {

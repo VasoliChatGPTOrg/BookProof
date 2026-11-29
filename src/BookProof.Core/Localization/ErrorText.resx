@@ -1256,4 +1256,16 @@ AFTER
   <data name="ChooseStylesToMerge" xml:space="preserve">
     <value>Choose at least one style to merge, other than the surviving style.</value>
   </data>
+  <data name="TheStyleLibraryCannotBeRead" xml:space="preserve">
+    <value>The style library cannot be read: it needs uniquely identified definitions with supported CSS.</value>
+  </data>
+  <data name="UnsupportedStyleLibraryVersion" xml:space="preserve">
+    <value>This BookProof reads style library version 1, not version {0}.</value>
+  </data>
+  <data name="ChooseStyleLibraryDestination" xml:space="preserve">
+    <value>Choose a .bpstyles destination for the style library.</value>
+  </data>
+  <data name="TheStyleLibraryMustUseADifferentPath" xml:space="preserve">
+    <value>The style library must use a different path from the original, revision, PDF, or project input.</value>
+  </data>
 </root>

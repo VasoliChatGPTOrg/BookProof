@@ -62,6 +62,10 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     public Task<string?> RenameStyleAsync( Window owner, NamedStyle style ) => RenameStyle?.Invoke( style ) ?? _native.RenameStyleAsync( owner, style );
 
+    public Func<IReadOnlyList<NamedStyle>, Task<ImmutableArray<string>?>>? StyleExport { get; set; }
+
+    public Task<ImmutableArray<string>?> StyleExportAsync( Window owner, IReadOnlyList<NamedStyle> styles ) => StyleExport?.Invoke( styles ) ?? _native.StyleExportAsync( owner, styles );
+
     public Func<ImmutableArray<ImmutableArray<NamedStyle>>, Func<string, IReadOnlyCollection<string>, StyleMergePreview>, Task<StyleMergeChoice?>>? StyleMerge { get; set; }
 
     public Task<StyleMergeChoice?> StyleMergeAsync( Window owner, StyleCatalogRequest catalog, ImmutableArray<ImmutableArray<NamedStyle>> candidates, Func<string, IReadOnlyCollection<string>, StyleMergePreview> preview )

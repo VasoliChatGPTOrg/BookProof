@@ -1256,4 +1256,16 @@ POSLE
   <data name="ChooseStylesToMerge" xml:space="preserve">
     <value>Izaberite bar jedan stil za spajanje, različit od stila koji ostaje.</value>
   </data>
+  <data name="TheStyleLibraryCannotBeRead" xml:space="preserve">
+    <value>Biblioteka stilova ne može da se pročita: potrebne su jedinstveno označene definicije sa podržanim CSS-om.</value>
+  </data>
+  <data name="UnsupportedStyleLibraryVersion" xml:space="preserve">
+    <value>Ovaj BookProof čita biblioteku stilova verzije 1, ne verzije {0}.</value>
+  </data>
+  <data name="ChooseStyleLibraryDestination" xml:space="preserve">
+    <value>Izaberite .bpstyles odredište za biblioteku stilova.</value>
+  </data>
+  <data name="TheStyleLibraryMustUseADifferentPath" xml:space="preserve">
+    <value>Biblioteka stilova mora da koristi drugu putanju od originala, revizije, PDF-a ili projekta.</value>
+  </data>
 </root>

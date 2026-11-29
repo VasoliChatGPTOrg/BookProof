@@ -53,6 +53,7 @@ internal static class FileCommandRules
         FileWrite.Project => UiText.WaitForTheProjectSaveToFinish,
         FileWrite.Revision => UiText.WaitForTheEPUBExportToFinish,
         FileWrite.Report => UiText.WaitForTheReportExportToFinish,
+        FileWrite.StyleLibrary => UiText.WaitForTheStyleLibraryExportToFinish,
         _ => null
     };
 }

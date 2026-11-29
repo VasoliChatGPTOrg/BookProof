@@ -12,6 +12,8 @@ internal sealed class ScriptedStorage : IWorkspaceStorage
     internal Func<Book, string, IEnumerable<string?>, Task>? WriteRevision { get; set; }
     internal Func<ValidationReportDocument, string, IEnumerable<string?>, Task>? WriteReport { get; set; }
 
+    internal Func<IReadOnlyList<NamedStyle>, string, Task>? WriteStyleLibrary { get; set; }
+
     public Task<string?> PickAsync( IStorageProvider storage, string title, string[] patterns )
         => Pick?.Invoke( title, patterns ) ?? _native.PickAsync( storage, title, patterns );
 
@@ -30,4 +32,7 @@ internal sealed class ScriptedStorage : IWorkspaceStorage
 
     public Task WriteReportAsync( ValidationReportDocument report, string path, IEnumerable<string?> protectedPaths )
         => WriteReport?.Invoke( report, path, protectedPaths ) ?? _native.WriteReportAsync( report, path, protectedPaths );
+
+    public Task WriteStyleLibraryAsync( IReadOnlyList<NamedStyle> styles, string path, IEnumerable<string?> protectedPaths )
+        => WriteStyleLibrary?.Invoke( styles, path ) ?? _native.WriteStyleLibraryAsync( styles, path, protectedPaths );
 }

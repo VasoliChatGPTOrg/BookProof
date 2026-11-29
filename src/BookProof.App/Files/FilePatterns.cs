@@ -18,6 +18,10 @@ internal static class FilePatterns
 
     internal static string Report( string extension ) => Pattern( extension );
 
+    internal static string StyleLibraryPattern { get; } = Pattern( StyleLibrary.FileExtension );
+
+    internal static string StyleLibraryFileName { get; } = "BookProof-styles" + StyleLibrary.FileExtension;
+
     internal static string[] OriginalBook { get; } = [ Epub, Pattern( EpubFormat.HtmlExtension ), Pattern( EpubFormat.XhtmlExtension ) ];
 
     internal static string ProjectFileName( ReviewProject project ) =>

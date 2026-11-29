@@ -13,4 +13,36 @@ internal abstract class StyleCatalogDialog : StudioDialog
     protected static string PreviewStatus( ImmutableArray<string> draftConflicts, string summary ) => draftConflicts.IsEmpty
         ? summary
         : Core.Localization.ErrorText.Format( Core.Localization.ErrorText.StyleReplacementBlockedByDrafts, string.Join( ", ", draftConflicts ) );
+
+    /// <summary>One check box per style, named by style ID, that enables <paramref name="action"/> while any box is checked.</summary>
+    protected CheckBox[] StyleCheckList( IEnumerable<NamedStyle> styles, Func<NamedStyle, bool> initiallyChecked, string namePrefix, Button action )
+    {
+        CheckBox[] boxes = [ .. styles.Select( style => Register( namePrefix + style.Id,
+            new CheckBox
+        {
+            Content = UiText.Format( UiText.UnusedStyleRow, BookStyles.DisplayName( style ), style.Selector ),
+            IsChecked = initiallyChecked( style ),
+            Tag = style.Id
+        } ) ) ];
+        void Update() => action.IsEnabled = boxes.Any( box => box.IsChecked == true );
+        foreach ( var box in boxes )
+        {
+            box.IsCheckedChanged += ( _, _ ) => Update();
+        }
+
+        Update();
+        return boxes;
+    }
+
+    protected static ImmutableArray<string> CheckedStyles( IEnumerable<CheckBox> boxes ) => [ .. boxes.Where( box => box.IsChecked == true ).Select( box => ( string ) box.Tag! ) ];
+
+    protected static StackPanel StyleCheckFields( IEnumerable<CheckBox> boxes )
+    {
+        var fields = new StackPanel
+        {
+            Classes = { "studio-dialog-form" }
+        };
+        fields.Children.AddRange( boxes );
+        return fields;
+    }
 }

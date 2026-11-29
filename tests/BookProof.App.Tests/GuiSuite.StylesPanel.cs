@@ -348,5 +348,45 @@ internal sealed partial class GuiSuite
             Check( Preserved( studio.Session.Project.After!, baseline ), "Undo did not restore the merged style" );
             studio.CloseTestSession();
         } );
+
+        Test( "Export style library writes the checked definitions to the picked path and leaves the book and destination intact on cancel or a denied write",
+            () =>
+        {
+            var ( studio, lead ) = OpenWithUserStyle( "Lead" );
+            var baseline = Snapshot( studio.Session.Project.After! );
+            var path = Path.Combine( temp, "styles" + StyleLibrary.FileExtension );
+            File.Delete( path );
+            IReadOnlyList<NamedStyle>? offered = null;
+            studio.DialogAnswers.StyleExport = styles =>
+            {
+                offered = styles;
+                return Task.FromResult<ImmutableArray<string>?>( null );
+            };
+            Execute( studio, "export-styles" );
+            Check( offered is not null && offered.Any( style => style.Id == lead.Id ) && !File.Exists( path ), "Cancelling the style choice wrote a library" );
+
+            studio.DialogAnswers.StyleExport = _ => Task.FromResult<ImmutableArray<string>?>( [ lead.Id, BookStyles.BodyId ] );
+            studio.Files.SavePath = ( _, _ ) => Task.FromResult<string?>( null );
+            Execute( studio, "export-styles" );
+            Check( !File.Exists( path ), "Cancelling the picker wrote a library" );
+
+            studio.Files.SavePath = ( _, pattern ) =>
+            {
+                Check( pattern == "*" + StyleLibrary.FileExtension, "The picker did not offer the style library type" );
+                return Task.FromResult<string?>( path );
+            };
+            studio.Files.WriteStyleLibrary = ( _, _ ) => throw new IOException( "Simulated style library denial" );
+            Execute( studio, "export-styles" );
+            Check( !File.Exists( path ) && studio.GlobalStatus.Text!.Contains( "Simulated style library denial" ), "A denied write did not report its failure: " + studio.GlobalStatus.Text );
+
+            studio.Files.WriteStyleLibrary = null;
+            Execute( studio, "export-styles" );
+            var library = StyleLibrary.Parse( File.ReadAllText( path ) );
+            var catalog = BookStyles.Catalog( studio.Session.Project.After! );
+            Check( library.Styles.Select( style => style.Id ).SequenceEqual( catalog.Where( style => style.Id is var id && ( id == lead.Id || id == BookStyles.BodyId ) ).Select( style => style.Id ) )
+                && library.Styles.All( style => style.Css == catalog.Single( entry => entry.Id == style.Id ).Css ) && Preserved( studio.Session.Project.After!, baseline ) && !studio.Session.HasDrafts,
+                "The exported library did not hold the checked definitions or the export changed the book" );
+            studio.CloseTestSession();
+        } );
     }
 }

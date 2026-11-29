@@ -222,6 +222,8 @@ public sealed partial class StudioWindow
                 throw new BookOperationRefusedException( UiText.WaitForTheEPUBExportBeforeSavingAProject );
             case FileWrite.Report:
                 throw new BookOperationRefusedException( UiText.WaitForTheReportExportBeforeSavingAProject );
+            case FileWrite.StyleLibrary:
+                throw new BookOperationRefusedException( UiText.WaitForTheStyleLibraryExportToFinish );
         }
 
         Session.Project.ValidateSaveDestination( path );
@@ -280,6 +282,7 @@ public sealed partial class StudioWindow
             {
                 FileWrite.Project => UiText.ProjectSaveFailedMessage,
                 FileWrite.Revision => UiText.EPUBExportFailedMessage,
+                FileWrite.StyleLibrary => UiText.StyleLibraryExportFailedMessage,
                 _ => UiText.ReportExportFailedMessage
             };
             ShowOperationFailure( error, kind == FileWrite.Project ? UiText.Save : UiText.ExportEPUB, message );

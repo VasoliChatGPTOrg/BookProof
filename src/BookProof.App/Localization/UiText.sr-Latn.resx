@@ -6417,4 +6417,19 @@ Revizija: {1}</value>
   <data name="StylesMerged" xml:space="preserve">
     <value>Spojeno stilova u {1}: {0}; premešteno referenci: {2}, a Poništi ih vraća.</value>
   </data>
+  <data name="StyleLibraryExportAction" xml:space="preserve">
+    <value>Izvezi</value>
+  </data>
+  <data name="StyleLibraryExportHelp" xml:space="preserve">
+    <value>Označene definicije upisuju se sa selektorima, jedinicama i CSS vrednostima u verzionisanu biblioteku koju druge knjige mogu da uvezu. Knjiga se ne menja.</value>
+  </data>
+  <data name="StyleLibraryExported" xml:space="preserve">
+    <value>Izvezeno definicija stilova u {1}: {0}.</value>
+  </data>
+  <data name="StyleLibraryExportFailedMessage" xml:space="preserve">
+    <value>Biblioteka stilova nije upisana; odredište i knjiga su nepromenjeni.</value>
+  </data>
+  <data name="WaitForTheStyleLibraryExportToFinish" xml:space="preserve">
+    <value>Sačekajte da se izvoz biblioteke stilova završi.</value>
+  </data>
 </root>
