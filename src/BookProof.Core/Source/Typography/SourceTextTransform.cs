@@ -13,10 +13,21 @@ public enum TextTransform
 public static class SourceTextTransform
 {
     public static SourceCleanupPreview Preview( string source, int anchor, int active, TextTransform transform, string? fallbackLanguage = null, CancellationToken ct = default )
+        => Preview( source, anchor, active, transform, fallbackLanguage, null, ct );
+
+    public static SourceCleanupPreview PreviewProofingLigatures( string source, int anchor, int active, string? bookLanguage, CancellationToken ct = default )
+    {
+        var documentLanguage = SourceXml.Read( source, ct ).FirstOrDefault( element => element.Local == HtmlTags.Html && element.Namespace == XmlNamespaces.Xhtml )?.Effective;
+        var language = bookLanguage ?? documentLanguage ?? "";
+        return Preview( source, anchor, active, TextTransform.ExpandLigatures, bookLanguage, LanguageTag.Normalize( language ), ct );
+    }
+
+    private static SourceCleanupPreview Preview( string source, int anchor, int active, TextTransform transform, string? fallbackLanguage,
+        string? proofingLanguage, CancellationToken ct )
     {
         SourceStructure.CheckRange( source, anchor, active, ct );
         var ( start, end ) = SourceTextRuns.Bounds( source, anchor, active );
-        var groups = TypographyText.Read( source, start, end, "", ct );
+        var groups = TypographyText.Read( source, start, end, proofingLanguage ?? "", ct );
         var description = transform switch
         {
             TextTransform.Compose or TextTransform.Decompose => ErrorText.CanonicalNormalizationChange,
@@ -26,6 +37,8 @@ public static class SourceTextTransform
         var edits = new List<SourceCleanupChange>();
         foreach ( var group in groups )
         {
+            if ( proofingLanguage == "" && group.Language.Length > 0 )
+                continue;
             var culture = Culture( group.Language.Length == 0 ? fallbackLanguage : group.Language );
             var sentenceStart = true;
             var characters = StringInfo.GetTextElementEnumerator( group.Text );

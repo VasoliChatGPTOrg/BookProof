@@ -1352,4 +1352,7 @@ POSLE
   <data name="RemoveDiscretionaryHyphen" xml:space="preserve">
     <value>Ukloni meku crticu</value>
   </data>
+  <data name="TextProofingSourceChanged" xml:space="preserve">
+    <value>Izvor je promenjen posle pregleda. Otvorite novi pregled pre primene zamena.</value>
+  </data>
 </root>

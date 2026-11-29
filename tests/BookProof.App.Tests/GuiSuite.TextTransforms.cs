@@ -27,6 +27,37 @@ internal sealed partial class GuiSuite
         Test( "Mixed script suggestions navigate to the original word without editing it", NavigateMixedScript );
         Test( "Dismissing one repeated passage leaves the other finding and the draft intact", DismissRepeatedPassage );
         Test( "Language inventory opens the selected content range without editing the book", NavigateLanguageRange );
+        Test( "Review ligatures respect scope and language, and undo accepted edits across files together", ReviewScopedLigatures );
+    }
+
+    private void ReviewScopedLigatures()
+    {
+        const string chapter = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Text</title></head><body>";
+        const string first = chapter + "<p>ﬀ <em>ﬁ</em> <span lang='fr'>ﬂ</span></p></body></html>";
+        const string second = chapter + "<p>Oﬃce</p></body></html>";
+        var book = LinkBook();
+        Pump( book.ReplaceDocumentSourceAsync( "book.xhtml", first ) );
+        Pump( book.ReplaceDocumentSourceAsync( "second.xhtml", second ) );
+        var studio = OpenRevision( book );
+        var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "ﬀ", 0 );
+        Execute( studio, "proof-scope-section" );
+        var ( section, preview ) = OpenTextDialog<ScopedLigaturesDialog>( studio, "cleanup-ligatures" );
+        Check( section.GetVisualDescendants().OfType<ListBox>().Single().Items.Count == 2 );
+        InvokeTextDialogButton( section, UiText.Cancel, preview );
+        Check( code.Text == first && studio.Session.Project.After!.GetDocumentSource( "second.xhtml" ) == second && !studio.Session.HasDrafts );
+
+        Execute( studio, "proof-scope-book" );
+        var ( whole, command ) = OpenTextDialog<ScopedLigaturesDialog>( studio, "cleanup-ligatures" );
+        var findings = whole.GetVisualDescendants().OfType<ListBox>().Single();
+        Check( findings.SelectedItems?.Count == 3 );
+        findings.SelectedItems!.Remove( findings.Items.Single( item => item!.ToString()!.Contains( 'ﬀ' ) ) );
+        InvokeTextDialogButton( whole, UiText.Apply, command );
+        var updated = studio.Session.Project.After!;
+        Check( updated.GetDocumentSource( "book.xhtml" ) == first.Replace( "<em>ﬁ</em>", "<em>fi</em>", StringComparison.Ordinal ) );
+        Check( updated.GetDocumentSource( "second.xhtml" ) == second.Replace( "Oﬃce", "Office", StringComparison.Ordinal ) );
+        Execute( studio, "undo" );
+        Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == first && studio.Session.Project.After.GetDocumentSource( "second.xhtml" ) == second );
+        studio.CloseTestSession();
     }
 
     private void CheckTextTransform( string body, string start, string end, string command, string expected, bool skipFirst )

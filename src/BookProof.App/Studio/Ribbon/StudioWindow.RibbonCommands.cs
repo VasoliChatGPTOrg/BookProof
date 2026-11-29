@@ -13,7 +13,11 @@ public sealed partial class StudioWindow
     {
         _commandRouter.Register( "scope-current-xhtml", () => GlobalStatus.Text = UiText.OptimizationCurrentHtml, ContentEditingUnavailable );
         _commandRouter.Register( [ "proof-scope-book", "proof-scope-section", "proof-scope-selection" ],
-            id => _proofScope = id, id => id == "proof-scope-selection" ? InlineFormattingUnavailable() : RevisionUnavailable() );
+            id =>
+            {
+                _proofScope = id;
+                UpdateContentCommands();
+            }, id => id == "proof-scope-selection" ? InlineFormattingUnavailable() : RevisionUnavailable() );
         _commandRouter.Register( [ "review-filter-all", "review-filter-pending", "review-filter-reviewed", "review-filter-skipped", "review-filter-restored" ],
             id =>
         {

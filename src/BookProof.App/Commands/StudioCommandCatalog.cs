@@ -35,6 +35,7 @@ internal static class StudioCommandCatalog
         new( "copy-formatting", UiText.CopyInlineFormatting, UiText.Edit, Icon: "copy" ),
         new( "apply-formatting", UiText.ApplyCopiedInlineFormatting, UiText.Edit, Icon: "typography" ),
         new( "typography", UiText.TypographyCorrections, UiText.Edit, Icon: "quote" ),
+        new( "cleanup-ligatures", UiText.RibbonCleanUpLigaturesInScope, UiText.Review, Icon: "typography" ),
         new( "script-sub", UiText.RibbonSubscript, UiText.Font, Icon: "subscript" ),
         new( "script-super", UiText.RibbonSuperscript, UiText.Font, Icon: "superscript" ),
         new( "change-case", UiText.RibbonChangeCase, UiText.TypographyGroup, Icon: "change-case" ),

@@ -49,7 +49,6 @@ internal static class RibbonGaps
         new( "manage-ignore", UiText.RibbonManageIgnoreList, UiText.Review, RibbonEligibility.Revision, 302 ),
         new( "autocorrect-list", UiText.RibbonAutocorrectReplacementLists, UiText.Review, RibbonEligibility.Revision, 303 ),
         new( "autocorrect-options", UiText.RibbonAutocorrectOptions, UiText.Review, RibbonEligibility.Revision, 304 ),
-        new( "cleanup-ligatures", UiText.RibbonCleanUpLigaturesInScope, UiText.Review, RibbonEligibility.Revision, 306 ),
         new( "issue-navigation", UiText.RibbonNavigateProofingIssues, UiText.Review, RibbonEligibility.Revision, 313 ),
         new( "replace-proof-issue", UiText.RibbonReplaceProofingSuggestion, UiText.Review, RibbonEligibility.Revision, 314 ),
         new( "replace-all-proof", UiText.RibbonReplaceAllMatchingFindings, UiText.Review, RibbonEligibility.Revision, 315 ),
