@@ -63,6 +63,7 @@ public sealed partial class WorkspaceState
         ShowRuler = saved?.ShowRuler ?? false,
         ShowBlockBoundaries = saved?.ShowBlockBoundaries ?? false,
         ShowDirectFormatting = saved?.ShowDirectFormatting ?? false,
+        ShowOcrDifferences = saved?.ShowOcrDifferences ?? true,
         ShowFormattingMarks = saved?.ShowFormattingMarks ?? false,
         ShowWhitespace = saved?.ShowWhitespace ?? false,
         DarkPaper = saved?.DarkPaper ?? false,

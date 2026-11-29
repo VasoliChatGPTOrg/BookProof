@@ -74,6 +74,13 @@ internal sealed partial class GuiSuite
         return studio;
     }
 
+    /// <summary>The text runs of the Revision's Design paragraphs, in reading order.</summary>
+    private static IEnumerable<Avalonia.Controls.Documents.Run> RevisionDesignRuns( StudioWindow studio ) => studio.Views[ BookSide.Revision ].DesignBlocks
+        .OrderBy( entry => entry.Key.Index )
+        .Select( entry => EditableDesignParagraph.DisplayOf( entry.Value ) )
+        .OfType<SelectableTextBlock>()
+        .SelectMany( display => display.Inlines!.OfType<Avalonia.Controls.Documents.Run>() );
+
     /// <summary>Whether every menu item of a command shows it checked.</summary>
     private static bool MenuChecked( StudioWindow studio, string id ) => studio.Commands[ id ].OfType<MenuItem>().All( item => item.IsChecked );
 

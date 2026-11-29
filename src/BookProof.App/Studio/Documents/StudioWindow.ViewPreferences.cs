@@ -156,6 +156,15 @@ public sealed partial class StudioWindow
             await RefreshLiveAsync();
         },
             () => BookViewUnavailable() ?? ( Views[ State.ActiveSide ].DesignFlow is null ? UiText.DirectFormattingRequiresDesign : null ) );
+        _commandRouter.Register( "show-ocr-diffs",
+            async () =>
+        {
+            // The selected change and the reading positions stay; only the decorations of the compared text change.
+            State.ShowOcrDifferences = !State.ShowOcrDifferences;
+            await RefreshLiveAsync();
+        },
+            () => BookViewUnavailable() ?? ( State.Mode != WorkMode.Compare ? UiText.OcrDifferencesRequireCompare
+                : Views[ State.ActiveSide ].DesignFlow is null ? UiText.OcrDifferencesRequireDesign : null ) );
         _commandRouter.Register( "show-blocks", ToggleBlockBoundaries,
             () => BookViewUnavailable() ?? ( Views[ State.ActiveSide ].DesignFlow is null ? UiText.BlockBoundariesRequireDesign : null ) );
         _commandRouter.Register( [ "formatting-marks", "whitespace" ], ToggleEditingGuideAsync, _ => BookViewUnavailable() );

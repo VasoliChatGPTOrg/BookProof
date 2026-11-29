@@ -175,6 +175,9 @@ public sealed partial class WorkspaceState
     /// <summary>Design marks text with direct formatting apart from text that only inherits named styles.</summary>
     public bool ShowDirectFormatting { get; set; }
 
+    /// <summary>Design marks the comparison's differences, the OCR evidence, in the compared books; off leaves plain text.</summary>
+    public bool ShowOcrDifferences { get; set; } = true;
+
     public bool ShowFormattingMarks { get; set; }
     public bool ShowWhitespace { get; set; }
     public bool DarkPaper { get; set; }

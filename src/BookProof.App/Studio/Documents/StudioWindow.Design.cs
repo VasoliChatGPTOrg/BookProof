@@ -15,7 +15,14 @@ public sealed partial class StudioWindow
         var pane = Views[ side ];
         var reading = _runtime.Reading.Current;
         var presentation = reading.ApplyTo( State.PresentationFor( side ) );
-        var renderer = new DesignTextRenderer( this, side, State.DarkPaper, State.Mode == WorkMode.Compare ? _liveComparison : null, presentation, State, BookFontFaces.For( Session.BookFor( side ) ), reading );
+        var renderer = new DesignTextRenderer( this,
+            side,
+            State.DarkPaper,
+            State.Mode == WorkMode.Compare && State.ShowOcrDifferences ? _liveComparison : null,
+            presentation,
+            State,
+            BookFontFaces.For( Session.BookFor( side ) ),
+            reading );
         var flow = new DocumentFlowPanel
         {
             Flow = State.Flow,

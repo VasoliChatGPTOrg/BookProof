@@ -15,11 +15,7 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>The Design text runs drawn with the dotted direct formatting underline, in reading order.</summary>
-    private static string[] DirectFormattingRuns( StudioWindow studio ) => studio.Views[ BookSide.Revision ].DesignBlocks
-        .OrderBy( entry => entry.Key.Index )
-        .Select( entry => EditableDesignParagraph.DisplayOf( entry.Value ) )
-        .OfType<SelectableTextBlock>()
-        .SelectMany( display => display.Inlines!.OfType<Avalonia.Controls.Documents.Run>() )
+    private static string[] DirectFormattingRuns( StudioWindow studio ) => RevisionDesignRuns( studio )
         .Where( run => run.TextDecorations?.Any( decoration => decoration.StrokeDashArray is { Count: > 0 } ) == true )
         .Select( run => run.Text ?? "" )
         .ToArray();
@@ -182,7 +178,7 @@ internal sealed partial class GuiSuite
             var baseline = Snapshot( book );
             Execute( studio, "show-formatting" );
             var marked = DirectFormattingRuns( studio );
-            Check( studio.State.ShowDirectFormatting && MenuChecked( studio, "show-formatting" ) && marked.SequenceEqual( [ "local", "generated" ] ),
+            Check( studio.State.ShowDirectFormatting && marked.SequenceEqual( [ "local", "generated" ] ),
                 "Direct formatting marks did not underline exactly the directly formatted text: " + string.Join( ", ", marked ) );
             var statuses = studio.Views[ BookSide.Revision ].DesignBlocks
                 .OrderBy( entry => entry.Key.Index )

@@ -6201,4 +6201,13 @@ Revizija: {1}</value>
   <data name="DirectFormattingHelp" xml:space="preserve">
     <value>Podvlači tekst formatiran direktno, atributom style ili generisanom klasom formatiranja, za razliku od teksta koji samo nasleđuje imenovane stilove. Oznake nikada ne ulaze u knjigu.</value>
   </data>
+  <data name="OcrDifferencesRequireCompare" xml:space="preserve">
+    <value>Oznake OCR razlika prikazuju poređenje; pređite na Poređenje.</value>
+  </data>
+  <data name="OcrDifferencesRequireDesign" xml:space="preserve">
+    <value>Pređite na Design ili Split da biste prikazali oznake OCR razlika.</value>
+  </data>
+  <data name="OcrDifferencesHelp" xml:space="preserve">
+    <value>Označava tekst koji se razlikuje između upoređenih knjiga. Isključivanje oznaka zadržava poređenje, njegove filtere i izabranu promenu; oznake nikada ne ulaze u knjigu.</value>
+  </data>
 </root>

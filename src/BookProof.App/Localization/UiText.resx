@@ -6201,4 +6201,13 @@ Revision: {1}</value>
   <data name="DirectFormattingHelp" xml:space="preserve">
     <value>Underlines text formatted directly, by a style attribute or a generated formatting class, apart from text that only inherits named styles. The marks never enter the book.</value>
   </data>
+  <data name="OcrDifferencesRequireCompare" xml:space="preserve">
+    <value>OCR difference marks show the comparison; switch to Compare.</value>
+  </data>
+  <data name="OcrDifferencesRequireDesign" xml:space="preserve">
+    <value>Switch to Design or Split to show OCR difference marks.</value>
+  </data>
+  <data name="OcrDifferencesHelp" xml:space="preserve">
+    <value>Marks the text that differs between the compared books. Turning the marks off keeps the comparison, its filters and the selected change; the marks never enter the book.</value>
+  </data>
 </root>

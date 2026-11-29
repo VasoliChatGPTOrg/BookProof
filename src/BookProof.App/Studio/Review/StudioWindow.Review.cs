@@ -145,6 +145,7 @@ public sealed partial class StudioWindow
 
         ShowCommandToggle( "show-blocks", State.ShowBlockBoundaries );
         ShowCommandToggle( "show-formatting", State.ShowDirectFormatting, UiText.DirectFormattingHelp );
+        ShowCommandToggle( "show-ocr-diffs", State.ShowOcrDifferences, UiText.OcrDifferencesHelp );
         ShowCommandToggle( "ruler", State.ShowRuler );
         ShowCommandToggle( "formatting-marks", State.ShowFormattingMarks, UiText.EditingGuidesHelp );
         ShowCommandToggle( "whitespace", State.ShowWhitespace, UiText.EditingGuidesHelp );
@@ -165,6 +166,7 @@ public sealed partial class StudioWindow
         .. TypographyCommandIds,
         "show-blocks",
         "show-formatting",
+        "show-ocr-diffs",
         "formatting-marks",
         "whitespace",
         .. ListCommandIds,
