@@ -14,11 +14,8 @@ public sealed partial class StudioWindow
         var findings = await ScanProofingAsync( request, settings, work.Token );
         if ( findings is null || !work.IsCurrent || !CurrentProofingScope( request ) )
             return;
-        var results = new ProofingResultsDialog( request.Label, settings, findings );
-        if ( await results.ShowDialog<DocumentLocation?>( this ) is { } location && work.IsCurrent && CurrentProofingScope( request ) )
-        {
-            await OpenExplorerLocationAsync( location );
-        }
+        SetProofingResults( request, settings, findings );
+        await ShowProofingIssuesAsync();
     } );
 
     private async Task<List<ProofingDiagnostic>?> ScanProofingAsync( ProofingScope request, ProofingSettings settings, CancellationToken ct )

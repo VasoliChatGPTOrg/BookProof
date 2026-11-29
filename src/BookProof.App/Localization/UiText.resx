@@ -6954,4 +6954,10 @@ Revision: {1}</value>
   <data name="GrammarProofingUnavailable" xml:space="preserve">
     <value>Grammar provider is unavailable.</value>
   </data>
+  <data name="ProofingQueueRequiresCheck" xml:space="preserve">
+    <value>Run Check to populate the proofing issues for the current revision.</value>
+  </data>
+  <data name="ProofingFilterEmpty" xml:space="preserve">
+    <value>No proofing findings match this filter.</value>
+  </data>
 </root>

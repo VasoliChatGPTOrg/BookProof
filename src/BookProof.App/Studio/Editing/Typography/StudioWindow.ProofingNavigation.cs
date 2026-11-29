@@ -1,0 +1,128 @@
+using BookProof.App.Dialogs.Proofing;
+
+namespace BookProof.App;
+
+public sealed partial class StudioWindow
+{
+    private enum ProofingFilter
+    {
+        All, Spelling, Grammar, Ocr, Typography
+    }
+
+    private sealed record ProofingQueue( ProofingScope Request, ProofingSettings Settings, ImmutableArray<ProofingDiagnostic> Findings );
+
+    private ( WorkspaceState Workspace, ProofingFilter Filter )? _proofingFilter;
+    private ProofingQueue? _proofingQueue;
+    private ProofingDiagnostic? _activeProofingIssue;
+    private readonly TextBlock _proofingCounter = Text( "", "muted" );
+
+    private static string[] ProofingNavigationCommands => [ "issue-navigation", "proof-issue-previous", "proof-issue-next" ];
+
+    private ProofingQueue? CurrentProofingQueue => _proofingQueue is { } queue && CurrentProofingQueueRequest( queue.Request ) ? queue : null;
+
+    private bool CurrentProofingQueueRequest( ProofingScope request ) => !_closed &&
+        ReferenceEquals( request.Session, Session ) && ReferenceEquals( request.Book, Session.Project.After ) && request.Version == Session.ChangeVersion;
+
+    private void RegisterProofingNavigation()
+    {
+        _commandRouter.Register( "issue-navigation", ShowProofingIssuesAsync, ProofingNavigationUnavailable );
+        _commandRouter.Register( "proof-issue-previous", () => MoveProofingIssueAsync( - 1 ), ProofingNavigationUnavailable );
+        _commandRouter.Register( "proof-issue-next", () => MoveProofingIssueAsync( 1 ), ProofingNavigationUnavailable );
+        _commandRouter.Register( [ "proof-filter-all", "proof-filter-spelling", "proof-filter-grammar", "proof-filter-ocr", "proof-filter-typography", "proof-filter-unresolved" ],
+            SetProofingFilter, _ => ProofingOptionsUnavailable() );
+    }
+
+    private string? ProofingNavigationUnavailable() => ProofingOptionsUnavailable() ??
+        ( CurrentProofingQueue is null ? UiText.ProofingQueueRequiresCheck : null );
+
+    private ProofingFilter CurrentProofingFilter => _proofingFilter is { } chosen && ReferenceEquals( chosen.Workspace, State )
+        ? chosen.Filter : ProofingFilter.All;
+
+    private void SetProofingFilter( string command )
+    {
+        var filter = command switch
+        {
+            "proof-filter-spelling" => ProofingFilter.Spelling,
+            "proof-filter-grammar" => ProofingFilter.Grammar,
+            "proof-filter-ocr" => ProofingFilter.Ocr,
+            "proof-filter-typography" => ProofingFilter.Typography,
+            _ => ProofingFilter.All
+        };
+        _proofingFilter = ( State, filter );
+        UpdateProofingCounter();
+    }
+
+    private ImmutableArray<ProofingDiagnostic> VisibleProofingIssues()
+    {
+        if ( CurrentProofingQueue is not { } queue )
+            return [];
+        return CurrentProofingFilter switch
+        {
+            ProofingFilter.Ocr => [ .. queue.Findings.Where( finding => finding.OcrArtifact is not null ) ],
+            ProofingFilter.Typography => [ .. queue.Findings.Where( finding => finding.OcrArtifact is null ) ],
+            ProofingFilter.All => queue.Findings,
+            _ => []
+        };
+    }
+
+    private void UpdateProofingCounter()
+    {
+        var visible = VisibleProofingIssues();
+        var index = _activeProofingIssue is { } active ? visible.IndexOf( active ) : - 1;
+        _proofingCounter.Text = UiText.Format( UiText.ChangeIndexTotal, index + 1, visible.Length );
+        StudioControls.Describe( _proofingCounter, _proofingCounter.Text );
+    }
+
+    private void SetProofingResults( ProofingScope request, ProofingSettings settings, IReadOnlyList<ProofingDiagnostic> findings )
+    {
+        _proofingQueue = new( request, settings, [ .. findings ] );
+        _activeProofingIssue = null;
+        UpdateContentCommands();
+    }
+
+    private async Task ShowProofingIssuesAsync()
+    {
+        if ( CommandRefused( "issue-navigation" ) || CurrentProofingQueue is not { } queue )
+            return;
+        var dialog = new ProofingResultsDialog( queue.Request.Label, queue.Settings, VisibleProofingIssues() );
+        if ( await dialog.ShowDialog<ProofingDiagnostic?>( this ) is { } finding )
+        {
+            await RevealProofingIssueAsync( queue, finding );
+        }
+    }
+
+    private async Task MoveProofingIssueAsync( int direction )
+    {
+        if ( CommandRefused( direction < 0 ? "proof-issue-previous" : "proof-issue-next" ) || CurrentProofingQueue is not { } queue )
+            return;
+        var visible = VisibleProofingIssues();
+        if ( visible.IsEmpty )
+        {
+            GlobalStatus.Text = UiText.ProofingFilterEmpty;
+            return;
+        }
+        var index = _activeProofingIssue is { } active ? visible.IndexOf( active ) : - 1;
+        var next = index < 0 ? ( direction < 0 ? visible.Length - 1 : 0 ) : ( index + direction + visible.Length ) % visible.Length;
+        await RevealProofingIssueAsync( queue, visible[ next ] );
+    }
+
+    private async Task RevealProofingIssueAsync( ProofingQueue queue, ProofingDiagnostic finding )
+    {
+        if ( !ReferenceEquals( queue, CurrentProofingQueue ) )
+            return;
+        await OpenExplorerLocationAsync( new DocumentLocation( BookSide.Revision, finding.Path )
+        {
+            SourceOffset = finding.Range.Offset
+        } );
+        if ( !ContentUsesCode )
+        {
+            await SetActiveEditorAsync( EditorView.Code );
+        }
+        if ( !ReferenceEquals( queue, CurrentProofingQueue ) ||
+            !Views[ BookSide.Revision ].Editors.TryGetValue( finding.Path, out var editor ) )
+            return;
+        new SourceSelection( finding.Range.Offset, finding.Range.Offset + finding.Range.Length ).Restore( editor, true );
+        _activeProofingIssue = finding;
+        UpdateProofingCounter();
+    }
+}

@@ -43,6 +43,7 @@ public sealed partial class StudioWindow
         foreach ( var id in InlineCommandIds
             .Concat( CharacterFormattingCommandIds )
             .Concat( TypographyCommandIds )
+            .Concat( ProofingNavigationCommands )
             .Concat( [ "cleanup-ligatures", "apply-selected-drafts", "detect-language", "proof-ocr", "proof-options", "proof-check" ] )
             .Concat( ListCommandIds )
             .Concat( [ "insert-link", "insert-image", "image-align", "image-remove", "insert-caption", "table-delete", "insert-footnote", "insert-endnote", "insert-cross-reference", "insert-index-entry", "footnote-remove", "table-from-clipboard", "insert-page", "insert-thematic-break", "insert-anchor", "page-auto-increment", "page-from-pdf", "insert-section-break", "paste" ] )
@@ -54,6 +55,7 @@ public sealed partial class StudioWindow
             }
         }
         UpdateScriptFormattingState();
+        UpdateProofingCounter();
     }
 
     private ContentSelection CaptureContentSelection() => ReadContentSelection( CaptureSourceContext );

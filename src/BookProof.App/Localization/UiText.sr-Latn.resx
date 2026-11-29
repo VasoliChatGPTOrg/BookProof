@@ -6954,4 +6954,10 @@ Revizija: {1}</value>
   <data name="GrammarProofingUnavailable" xml:space="preserve">
     <value>Mehanizam za proveru gramatike nije dostupan.</value>
   </data>
+  <data name="ProofingQueueRequiresCheck" xml:space="preserve">
+    <value>Pokrenite proveru da biste dobili nalaze za trenutnu reviziju.</value>
+  </data>
+  <data name="ProofingFilterEmpty" xml:space="preserve">
+    <value>Nema nalaza koji odgovaraju ovom filteru.</value>
+  </data>
 </root>

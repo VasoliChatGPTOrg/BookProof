@@ -1,20 +1,16 @@
 namespace BookProof.App.Dialogs.Proofing;
 
-internal sealed class ProofingResultsDialog : FindingNavigationDialog<DocumentLocation>
+internal sealed class ProofingResultsDialog : FindingNavigationDialog<ProofingDiagnostic>
 {
     internal ProofingResultsDialog( string scope, ProofingSettings settings, IReadOnlyList<ProofingDiagnostic> diagnostics )
         : base( UiText.RibbonCheck, scope, Summary( settings, diagnostics.Count ), diagnostics.Select( Row ).ToArray() )
     {
     }
 
-    private static ViewChoice<DocumentLocation> Row( ProofingDiagnostic diagnostic )
+    private static ViewChoice<ProofingDiagnostic> Row( ProofingDiagnostic diagnostic )
     {
-        var location = new DocumentLocation( BookSide.Revision, diagnostic.Path )
-        {
-            SourceOffset = diagnostic.Range.Offset
-        };
         var type = diagnostic.OcrArtifact is { } artifact ? OcrFindingsDialog.ArtifactLabel( artifact ) : UiText.TypographyGroup;
-        return new( location, UiText.Format( UiText.OcrEvidenceAt, diagnostic.Path, diagnostic.Range.Offset, type, diagnostic.Evidence ) );
+        return new( diagnostic, UiText.Format( UiText.OcrEvidenceAt, diagnostic.Path, diagnostic.Range.Offset, type, diagnostic.Evidence ) );
     }
 
     private static string Summary( ProofingSettings settings, int count )
