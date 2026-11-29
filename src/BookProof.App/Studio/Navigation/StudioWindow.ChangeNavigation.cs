@@ -84,8 +84,12 @@ public sealed partial class StudioWindow
             var targets = ( leader | ( linked ? State.EffectiveSyncGroup : 0 ) ) & visible;
             var map = await GetNavigationMapAsync( ct );
             ct.ThrowIfCancellationRequested();
-            if ( _liveChange?.Fingerprint != change.Fingerprint || !ReferenceEquals( _liveComparison, comparison ) || leader != ActiveSyncPane )
+            if ( _liveChange?.Fingerprint != change.Fingerprint || _liveComparison is null || leader != ActiveSyncPane )
                 return;
+
+            // A refresh during the delay can replace the comparison while the same change stays selected; follow the current one.
+            comparison = _liveComparison;
+            change = _liveChange!;
             var messages = new List<string>();
             var codeFocused = Views.Editors.FirstOrDefault( e => e.IsKeyboardFocusWithin )?.Tag as DocumentLocation;
             var designFocused = _activeText?.IsKeyboardFocusWithin == true;
