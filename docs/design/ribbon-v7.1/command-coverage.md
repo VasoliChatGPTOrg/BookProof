@@ -293,7 +293,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Text cleanup / Fix OCR errors | `typography` | Revision, selected text or active finding | `StudioWindow.Typography` | Implemented |
 | Text cleanup / Dehyphenate | `dehyphenate` | Revision | `StudioWindow.Validation` | Missing [#305](https://github.com/VasoliChatGPTOrg/BookProof/issues/305) |
 | Text cleanup / Normalize typography | `typography` | Revision, selected text or active finding | `StudioWindow.Typography` | Implemented |
-| Text cleanup / Cleanup / Unicode normalization | `cleanup-unicode` | Revision | `StudioWindow.Validation` | Missing [#307](https://github.com/VasoliChatGPTOrg/BookProof/issues/307) |
+| Text cleanup / Cleanup / Unicode normalization | `cleanup-unicode` | Revision | `StudioWindow.Validation` | Implemented [#307](https://github.com/VasoliChatGPTOrg/BookProof/issues/307) |
 | Text cleanup / Cleanup / Whitespace cleanup | `cleanup-whitespace` | Revision | `StudioWindow.Validation` | Missing [#308](https://github.com/VasoliChatGPTOrg/BookProof/issues/308) |
 | Text cleanup / Cleanup / Ligatures | `cleanup-ligatures` | Revision | `StudioWindow.Validation` | Missing [#306](https://github.com/VasoliChatGPTOrg/BookProof/issues/306) |
 | Text cleanup / Cleanup / Mixed alphabets | `cleanup-mixed` | Revision | `StudioWindow.Validation` | Missing [#309](https://github.com/VasoliChatGPTOrg/BookProof/issues/309) |

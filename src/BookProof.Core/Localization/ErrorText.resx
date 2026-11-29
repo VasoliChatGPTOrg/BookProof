@@ -1238,4 +1238,7 @@ AFTER
   <data name="TextCaseChange" xml:space="preserve">
     <value>Text case change</value>
   </data>
+  <data name="CanonicalNormalizationChange" xml:space="preserve">
+    <value>Canonical Unicode normalization</value>
+  </data>
 </root>

@@ -1238,4 +1238,7 @@ POSLE
   <data name="TextCaseChange" xml:space="preserve">
     <value>Promena velikih i malih slova</value>
   </data>
+  <data name="CanonicalNormalizationChange" xml:space="preserve">
+    <value>Kanonska Unicode normalizacija</value>
+  </data>
 </root>

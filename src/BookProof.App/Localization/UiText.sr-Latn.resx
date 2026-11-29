@@ -6354,4 +6354,10 @@ Revizija: {1}</value>
   <data name="TypographyProposedCount" xml:space="preserve">
     <value>Predložene izmene ({0})</value>
   </data>
+  <data name="NormalizationCompose" xml:space="preserve">
+    <value>NFC · Sastavi znakove</value>
+  </data>
+  <data name="NormalizationDecompose" xml:space="preserve">
+    <value>NFD · Rastavi znakove</value>
+  </data>
 </root>
