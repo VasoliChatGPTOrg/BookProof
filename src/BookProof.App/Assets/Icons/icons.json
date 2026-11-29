@@ -905,7 +905,7 @@
       "label": "Format painter",
       "group": "ribbon",
       "paths": [
-        "M14 4 6 6-9 9-6-6zM4 15c-3 0-2 5-2 6 4 0 7-1 7-4"
+        "M14 4l6 6-9 9-6-6zM4 15c-3 0-2 5-2 6 4 0 7-1 7-4"
       ],
       "purpose": "Copy or apply local formatting."
     },
@@ -999,7 +999,7 @@
       "label": "Grammar",
       "group": "ribbon",
       "paths": [
-        "M12 17 3 3 7-8",
+        "M12 17l3 3 7-8",
         "M3 15l4-11 5 11M5 11h5"
       ],
       "purpose": "Check grammar."
@@ -1036,7 +1036,7 @@
       "label": "Layers",
       "group": "ribbon",
       "paths": [
-        "M12 3 10 5-10 5L2 8zm-10 9 10 5 10-5M2 16l10 5 10-5"
+        "M12 3l10 5-10 5L2 8zm-10 9 10 5 10-5M2 16l10 5 10-5"
       ],
       "purpose": "Manage a set of definitions or changes."
     },
@@ -1082,7 +1082,7 @@
       "label": "Clean up",
       "group": "ribbon",
       "paths": [
-        "M12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5zM20 2v4m-2-2h4"
+        "M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5zM20 2v4m-2-2h4"
       ],
       "purpose": "Clean up source or optimize definitions."
     },
@@ -1091,7 +1091,7 @@
       "label": "Spelling",
       "group": "ribbon",
       "paths": [
-        "M7 16 4 4 10-10",
+        "M7 16l4 4 10-10",
         "M2 10l2-6 2 6m-3-2h2",
         "M8 4h2q4 1 0 3q5 1 0 3H8z",
         "M18 4q-6-2-5 3q0 4 5 3"

@@ -1277,7 +1277,7 @@
     <Setter Property="Height" Value="23" />
   </Style>
   <Style Selector="Grid.studio-ribbon-content StackPanel.studio-inline-row">
-    <Setter Property="Spacing" Value="4" />
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Ribbon.CommandGap}" />
   </Style>
   <Style Selector="Grid.studio-ribbon-content Button.studio-icon-command">
     <Setter Property="Width" Value="24" />
