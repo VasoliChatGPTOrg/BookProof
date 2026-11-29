@@ -7033,4 +7033,13 @@ Revision: {1}</value>
   <data name="ProofingReplacementsApplied" xml:space="preserve">
     <value>Applied proofing replacements: {0}.</value>
   </data>
+  <data name="LiveProofingChangedSource" xml:space="preserve">
+    <value>Live check of the changed source</value>
+  </data>
+  <data name="LiveProofingInvalidDraft" xml:space="preserve">
+    <value>Live check is paused because the draft is invalid.</value>
+  </data>
+  <data name="LiveProofingWaiting" xml:space="preserve">
+    <value>Waiting for valid revision text to check.</value>
+  </data>
 </root>

@@ -194,6 +194,7 @@ public sealed partial class StudioWindow : Window
         Closed += ( _, _ ) =>
         {
             _draftReviewRefresh.Dispose();
+            _liveProofing.Dispose();
             Announcer.Dispose();
             if ( !_handedOver )
             {

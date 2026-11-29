@@ -6,6 +6,7 @@ namespace BookProof.App.Shell.Panels;
 internal sealed class CorrectionPanel
 {
     internal TextBlock Caption { get; }
+    internal TextBlock ProofingStatus { get; }
     internal TextBox Before { get; }
     internal TextBox After { get; }
     internal TabItem Tab { get; }
@@ -32,8 +33,14 @@ internal sealed class CorrectionPanel
         correction.Children.Add( Caption );
         Place( correction, Labeled( UiText.Original, Before ), 1 );
         Place( correction, Labeled( UiText.Revision, After ), 1, 1 );
-        actions.VerticalAlignment = VerticalAlignment.Bottom;
-        Place( correction, actions, 1, 2 );
+        ProofingStatus = RegisterControl( names, "StudioLiveProofingStatus", Text( "", "muted" ) );
+        ProofingStatus.IsVisible = false;
+        var tools = new StackPanel
+        {
+            VerticalAlignment = VerticalAlignment.Bottom,
+            Children = { ProofingStatus, actions }
+        };
+        Place( correction, tools, 1, 2 );
         Tab = RegisterControl( names, "StudioCorrectionTab", new TabItem
         {
             Header = UiText.Correction,

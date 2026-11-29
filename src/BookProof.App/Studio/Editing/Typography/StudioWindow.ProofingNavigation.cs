@@ -9,7 +9,7 @@ public sealed partial class StudioWindow
         All, Spelling, Grammar, Ocr, Typography
     }
 
-    private sealed record ProofingQueue( ProofingScope Request, ProofingSettings Settings, ImmutableArray<ProofingDiagnostic> Findings );
+    private sealed record ProofingQueue( ProofingScope Request, ProofingSettings Settings, ImmutableArray<ProofingDiagnostic> Findings, bool Live );
 
     private ( WorkspaceState Workspace, ProofingFilter Filter )? _proofingFilter;
     private ProofingQueue? _proofingQueue;
@@ -73,11 +73,12 @@ public sealed partial class StudioWindow
         var index = _activeProofingIssue is { } active ? visible.IndexOf( active ) : - 1;
         _proofingCounter.Text = UiText.Format( UiText.ChangeIndexTotal, index + 1, visible.Length );
         StudioControls.Describe( _proofingCounter, _proofingCounter.Text );
+        UpdateLiveProofingStatus( visible.Length );
     }
 
-    private void SetProofingResults( ProofingScope request, ProofingSettings settings, IReadOnlyList<ProofingDiagnostic> findings )
+    private void SetProofingResults( ProofingScope request, ProofingSettings settings, IReadOnlyList<ProofingDiagnostic> findings, bool live = false )
     {
-        _proofingQueue = new( request, settings, FilterByIgnoreRules( RetainUnsuppressedFindings( request, findings ) ) );
+        _proofingQueue = new( request, settings, FilterByIgnoreRules( RetainUnsuppressedFindings( request, findings ) ), live );
         _activeProofingIssue = null;
         UpdateContentCommands();
     }

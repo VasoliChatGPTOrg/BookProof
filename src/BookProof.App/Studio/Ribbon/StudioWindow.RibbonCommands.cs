@@ -45,6 +45,7 @@ public sealed partial class StudioWindow
             return Session.Project.Options.Granularity == DiffGranularity.Character;
         return id switch
         {
+            "proof-live" => State.Proofing.Live,
             "validation-epub2" => Session.Project.Profile.Ruleset == EpubRuleset.Epub2,
             "validation-epub3" => Session.Project.Profile.Ruleset == EpubRuleset.Epub3,
             "validation-profile" => Session.Project.Profile.Ruleset == EpubRuleset.Custom,

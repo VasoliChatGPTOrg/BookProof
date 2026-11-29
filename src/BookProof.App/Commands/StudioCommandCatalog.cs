@@ -60,6 +60,7 @@ internal static class StudioCommandCatalog
         new( "proof-no-language", UiText.RibbonExcludeSelectionFromProofing, UiText.Review, Icon: "languages" ),
         new( "proof-ocr", UiText.RibbonOcrChecks, UiText.Review, Icon: "eye" ),
         new( "proof-options", UiText.RibbonProofingOptions, UiText.Review, Icon: "settings" ),
+        new( "proof-live", UiText.RibbonLiveCheck, UiText.Review, Icon: "accept" ),
         new( "proof-rules", UiText.RibbonProofingRules, UiText.Review, Icon: "list" ),
         new( "proof-check", UiText.RibbonCheck, UiText.Review, Icon: "spelling" ),
         new( "issue-navigation", UiText.RibbonNavigateProofingIssues, UiText.Review, Icon: "list" ),

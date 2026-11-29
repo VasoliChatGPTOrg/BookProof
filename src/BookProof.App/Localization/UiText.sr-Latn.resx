@@ -7033,4 +7033,13 @@ Revizija: {1}</value>
   <data name="ProofingReplacementsApplied" xml:space="preserve">
     <value>Broj primenjenih zamena: {0}.</value>
   </data>
+  <data name="LiveProofingChangedSource" xml:space="preserve">
+    <value>Provera izmenjenog izvora uživo</value>
+  </data>
+  <data name="LiveProofingInvalidDraft" xml:space="preserve">
+    <value>Provera uživo je pauzirana jer nacrt nije ispravan.</value>
+  </data>
+  <data name="LiveProofingWaiting" xml:space="preserve">
+    <value>Čeka se ispravan tekst revizije za proveru.</value>
+  </data>
 </root>

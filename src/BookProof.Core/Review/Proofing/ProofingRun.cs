@@ -46,6 +46,26 @@ public static class ProofingRun
         }
     }
 
+    public static SourceTextRange ChangedScope( string baseline, string source, CancellationToken ct = default )
+    {
+        if ( baseline == source )
+            return new( 0, source.Length );
+        var changed = SourceBuffer.ChangedRange( baseline, source );
+        var start = changed.Offset;
+        var end = start + changed.Length;
+        if ( SourceText.SplitsSurrogate( source, start ) )
+        {
+            start --;
+        }
+        if ( SourceText.SplitsSurrogate( source, end ) )
+        {
+            end ++;
+        }
+        var parent = SourceStructure.FindBodyElement( source, start, end,
+            element => !element.Empty && HtmlGrammar.DesignBlocks.Contains( element.Local ), ct );
+        return parent is null ? new( 0, source.Length ) : new( parent.OpenEnd, parent.CloseStart - parent.OpenEnd );
+    }
+
     public static ImmutableArray<SourceFileTransformation> PrepareReplacements( IReadOnlyDictionary<string, string> sources,
         IEnumerable<ProofingDiagnostic> findings, CancellationToken ct = default )
     {

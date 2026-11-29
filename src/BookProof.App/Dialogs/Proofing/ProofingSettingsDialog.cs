@@ -49,6 +49,7 @@ internal sealed class ProofingSettingsDialog : StudioDialog
             ocr.IsChecked == true,
             spelling.IsChecked == true,
             grammar.IsChecked == true,
-            typography.IsChecked == true );
+            typography.IsChecked == true,
+            current.Live );
     }
 }

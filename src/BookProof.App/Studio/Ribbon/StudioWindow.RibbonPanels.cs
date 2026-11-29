@@ -42,7 +42,7 @@ public sealed partial class StudioWindow
                     "proof-check", "replace-proof-issue", "replace-all-proof", "ignore-once", "ignore-all", "add-project-word", "add-personal-word"
                 } )
                 {
-                    actions.Children.Add( Cmd( id, _ribbonGaps[ id ].Title ) );
+                    actions.Children.Add( Cmd( id, _ribbonGaps.GetValueOrDefault( id )?.Title ?? CommandTitle( id ) ) );
                 }
                 break;
             case "source":

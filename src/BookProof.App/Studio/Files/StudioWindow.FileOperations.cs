@@ -33,6 +33,7 @@ public sealed partial class StudioWindow
         _fileWrites.ClearFailures();
         _analysis.Clear();
         _draftReviewRefresh.Cancel();
+        StopLiveProofing();
         _draftReview = null;
         CancelSourceWork();
         CancelFind();
@@ -61,6 +62,7 @@ public sealed partial class StudioWindow
             ScheduleRecovery();
             QueuePositionStatus();
             QueueDraftReview();
+            QueueLiveProofing();
             if ( ToolPaneSelected( "find" ) )
             {
                 QueueFind( true );

@@ -173,6 +173,10 @@ public sealed partial class StudioWindow
             if ( session.BookFor( location.Side ) is not { } current || !State.CloseOpenDocument( current, location ) )
                 return;
 
+            if ( location.Side == BookSide.Revision )
+            {
+                StopLiveProofing();
+            }
             _focusRestoredDocument = true;
             await RefreshLiveAsync( false );
             GlobalStatus.Text = UiText.Format( UiText.ClosedEPUBResourceRetained, location.Path );
