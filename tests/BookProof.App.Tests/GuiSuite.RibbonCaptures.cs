@@ -79,7 +79,14 @@ internal sealed partial class GuiSuite
             OpenGallery( StudioRibbonTab.View, UiText.Appearance, UiText.ApplicationTheme, "appearance" );
             DialogFrame( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ), "style-editor" );
             DialogFrame( new DesignDefinitionDialog( BookThemes.Presets[ 0 ], false ), "design-editor" );
-            DialogFrame( new ReadingSettingsDialog( new() ), "reading-settings" );
+            var reading = Track( new ReadingSettingsDialog( new() ) );
+            reading.Show( studio );
+            var choices = reading.GetVisualDescendants().OfType<ComboBox>().Single( box => AutomationProperties.GetName( box ) == UiText.RibbonReadingStyle );
+            choices.SelectedItem = choices.Items.OfType<ViewChoice<ReadingScheme>>().Single( choice => choice.Value == ReadingScheme.Sepia );
+            Frame( reading, "reading-settings" );
+            var sample = reading.GetVisualDescendants().OfType<Border>().Single( border => border.Classes.Contains( "studio-design-paper" ) );
+            Check( Equals( sample.Background, reading.FindResource( "Studio.Document.SepiaPaper" ) ) );
+            reading.Close();
             SelectRibbonPage( studio, StudioRibbonTab.Proofing );
             Frame( studio, "review" );
             Execute( studio, "two-way" );

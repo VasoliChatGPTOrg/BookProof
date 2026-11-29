@@ -31,7 +31,7 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
         return ( IBrush ) theme.FindResource( $"Studio.Document.{scheme}{role}" )!;
     }
 
-    internal SelectableTextBlock CreateBlock( IReadOnlyDictionary<string, string> css, IElement element, double zoom )
+    internal SelectableTextBlock CreateBlock( IReadOnlyDictionary<string, string> css, string tag, double zoom )
     {
         zoom *= reading?.Scale ?? 1;
         var proofing = presentation.Typography == DocumentTypography.Proofing;
@@ -54,7 +54,7 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
             Background = ReaderColors ? Brushes.Transparent : StylePresentation.Brush( Value( CssProperties.BackgroundColor ) ),
             TextAlignment = reading?.Alignment ?? StylePresentation.Alignment( Value( CssProperties.TextAlign ) ),
             TextDecorations = StylePresentation.Decorations( Value( CssProperties.TextDecoration ) ),
-            FontWeight = proofing && HtmlGrammar.Headings.Contains( element.LocalName ) ? FontWeight.Bold : StylePresentation.Weight( Value( CssProperties.FontWeight ) ),
+            FontWeight = proofing && HtmlGrammar.Headings.Contains( tag ) ? FontWeight.Bold : StylePresentation.Weight( Value( CssProperties.FontWeight ) ),
             FontStyle = StylePresentation.Slant( Value( CssProperties.FontStyle ) )
         };
     }

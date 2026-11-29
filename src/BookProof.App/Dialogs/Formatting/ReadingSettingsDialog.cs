@@ -10,6 +10,7 @@ internal sealed class ReadingSettingsDialog : StudioDialog
         {
             Classes = { "studio-dialog-form" }
         };
+        Action? refresh = null;
         var scheme = Field( UiText.RibbonReadingStyle,
             value.Scheme,
             ( ReadingScheme.Book, UiText.FollowBookCss ),
@@ -33,10 +34,28 @@ internal sealed class ReadingSettingsDialog : StudioDialog
             ( TextAlignment.Justify, UiText.Justify ),
             ( TextAlignment.Center, UiText.Center ),
             ( TextAlignment.Right, UiText.AlignRight ) );
+        var page = new Border
+        {
+            Classes = { "studio-design-paper" }
+        };
+        ReadingPreferences Choice() => new( scheme(), font(), scale(), leading(), width(), margin(), alignment() );
+        refresh = () =>
+        {
+            var choice = Choice();
+            var paper = choice.ApplyTo( new DocumentPresentation() );
+            var renderer = new DesignTextRenderer( this, BookSide.Revision, false, null, paper, reading: choice );
+            var block = renderer.CreateBlock( ImmutableDictionary<string, string>.Empty, HtmlTags.Paragraph, 1 );
+            block.Text = UiText.FontPreviewSample;
+            page.Background = renderer.Paper;
+            page.Padding = new Thickness( paper.Left, paper.Top, paper.Right, paper.Bottom );
+            page.MaxWidth = paper.Width;
+            page.Child = block;
+        };
+        Opened += ( _, _ ) => refresh();
+        form.Children.Add( page );
         form.Children.Add( ActionButton( "ResetReadingPreferences", UiText.FollowBookCss, () => Close( new ReadingPreferences() ) ) );
         Content = ScrollingForm( [ DialogTitle( Title ) ],
-            PrimaryButton( UiText.Apply, () => new ReadingPreferences(
-                scheme(), font(), scale(), leading(), width(), margin(), alignment() ) ),
+            PrimaryButton( UiText.Apply, Choice ),
             form );
 
         Func<T> Field<T>( string label, T current, params ( T Value, string Caption )[] items )
@@ -47,6 +66,7 @@ internal sealed class ReadingSettingsDialog : StudioDialog
                 ItemsSource = choices,
                 SelectedItem = choices.FirstOrDefault( choice => EqualityComparer<T>.Default.Equals( choice.Value, current ) ) ?? choices[ 0 ]
             };
+            box.SelectionChanged += ( _, _ ) => refresh?.Invoke();
             StudioControls.Describe( box, label );
             form.Children.Add( StudioControls.Row( StudioControls.Text( label ), box ) );
             return () => ( ( ViewChoice<T> ) box.SelectedItem! ).Value;
@@ -61,6 +81,7 @@ internal sealed class ReadingSettingsDialog : StudioDialog
                 Increment = step,
                 Value = ( decimal? ) current
             };
+            input.ValueChanged += ( _, _ ) => refresh?.Invoke();
             StudioControls.Describe( input, label );
             form.Children.Add( StudioControls.Row( StudioControls.Text( label ), input ) );
             return () => ( double? ) input.Value;

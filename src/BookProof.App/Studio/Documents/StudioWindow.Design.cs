@@ -194,7 +194,7 @@ public sealed partial class StudioWindow
         IReadOnlyDictionary<IText, int>? positions, double zoom, IReadOnlyDictionary<string, string> formatting, DocumentLocation location )
     {
         var element = document.Model.Blocks[ index ];
-        var display = renderer.CreateBlock( formatting, element, zoom );
+        var display = renderer.CreateBlock( formatting, element.LocalName, zoom );
         renderer.Fill( display, element, positions );
         display.Tag = location;
         var paragraph = BindDesignParagraph( document, index, element, display, renderer, positions );

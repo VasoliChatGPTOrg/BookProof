@@ -96,7 +96,6 @@ internal sealed class DesignDefinitionDialog : StudioDialog
             line.FontStyle = tag == HtmlTags.Blockquote ? FontStyle.Italic : StylePresentation.Slant( properties.GetValueOrDefault( CssProperties.FontStyle ) );
             line.Foreground = StylePresentation.Brush( properties.GetValueOrDefault( CssProperties.Color ) ) ?? Brushes.Black;
             line.LineHeight = StylePresentation.LineHeight( properties.GetValueOrDefault( CssProperties.LineHeight ), line.FontSize );
-            line.LineHeight = StylePresentation.LineHeight( properties.GetValueOrDefault( CssProperties.LineHeight ), line.FontSize );
             line.Margin = new Thickness( 0, StylePresentation.Length( properties.GetValueOrDefault( CssProperties.MarginTop ), 0 ),
                 0, StylePresentation.Length( properties.GetValueOrDefault( CssProperties.MarginBottom ), 0 ) );
             page.Children.Add( line );
