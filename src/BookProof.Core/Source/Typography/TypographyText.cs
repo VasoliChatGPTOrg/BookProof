@@ -61,12 +61,12 @@ internal sealed record TypographyText( string Text, ImmutableArray<SourceTextRan
                 continue;
             }
             var declared = run.Ancestors.LastOrDefault()?.Effective;
-            if ( declared == "" || language.Length > 0 && declared is not null && !MatchesLanguage( LanguageTag.Normalize( declared ), language ) )
+            var effective = declared is null ? language : LanguageTag.NormalizeOrNull( declared );
+            if ( effective is null || language.Length > 0 && !MatchesLanguage( effective, language ) )
             {
                 current = null;
                 continue;
             }
-            var effective = declared is not null ? LanguageTag.Normalize( declared ) : language;
             var block = run.Ancestors.LastOrDefault( element => HtmlGrammar.DesignBlocks.Contains( element.Local ) ||
                 HtmlGrammar.ProjectionBlocks.Contains( element.Local ) || element.Local == HtmlTags.Body )?.Start;
             if ( block is null )

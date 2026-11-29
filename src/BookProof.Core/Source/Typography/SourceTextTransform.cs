@@ -18,8 +18,8 @@ public static class SourceTextTransform
     public static SourceCleanupPreview PreviewProofingLigatures( string source, int anchor, int active, string? bookLanguage, CancellationToken ct = default )
     {
         var documentLanguage = SourceXml.Read( source, ct ).FirstOrDefault( element => element.Local == HtmlTags.Html && element.Namespace == XmlNamespaces.Xhtml )?.Effective;
-        var language = bookLanguage ?? documentLanguage ?? "";
-        return Preview( source, anchor, active, TextTransform.ExpandLigatures, bookLanguage, LanguageTag.Normalize( language ), ct );
+        var language = LanguageTag.NormalizeOrNull( bookLanguage ) ?? LanguageTag.NormalizeOrNull( documentLanguage ) ?? "";
+        return Preview( source, anchor, active, TextTransform.ExpandLigatures, language, language, ct );
     }
 
     private static SourceCleanupPreview Preview( string source, int anchor, int active, TextTransform transform, string? fallbackLanguage,

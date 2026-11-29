@@ -9,8 +9,18 @@ internal sealed partial class CoreSuite
         await Test( "Mixed-script findings explain exact source ranges and leave foreign words and identifiers untouched", CheckMixedScripts );
         await Test( "Repeated text diagnostics report both adjacent ranges and protect code examples", CheckRepeatedText );
         await Test( "Canonical normalization preserves IDs links and code examples", CheckNormalization );
+        await Test( "Ligature proofing accepts untagged text without book metadata and preserves explicit language exceptions", CheckLigatureLanguageFallback );
         await Test( "Content language inventory records explicit inherited and unknown text ranges", CheckContentLanguages );
         await Test( "Unicode whitespace cleanup keeps nonbreaking space and CSS-defined preservation when requested", CheckWhitespace );
+    }
+
+    private Task CheckLigatureLanguageFallback()
+    {
+        var source = XhtmlSource( "<p>Oﬃce <span lang='fr'>ﬂeur</span> <span lang='bad_tag'>ﬁ</span></p>" );
+        var preview = SourceTextTransform.PreviewProofingLigatures( source, 0, source.Length, null );
+        Check( preview.Changes.Count == 1 );
+        Check( preview.After == source.Replace( "Oﬃce", "Office", StringComparison.Ordinal ) );
+        return Task.CompletedTask;
     }
 
     private Task CheckSentenceCase()
