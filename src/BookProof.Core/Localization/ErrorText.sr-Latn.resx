@@ -1451,4 +1451,7 @@ POSLE
   <data name="ActiveProfileDisallowsIndexEntries" xml:space="preserve">
     <value>Aktivni profil validacije ne dozvoljava elemente potrebne za stavku indeksa.</value>
   </data>
+  <data name="TheBookChangedBeforeThePaletteWasApplied" xml:space="preserve">
+    <value>Knjiga se promenila pre primene boja; ponovo izaberite boje.</value>
+  </data>
 </root>

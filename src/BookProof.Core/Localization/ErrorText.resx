@@ -1451,4 +1451,7 @@ AFTER
   <data name="ActiveProfileDisallowsIndexEntries" xml:space="preserve">
     <value>The active validation profile does not allow the elements an index entry needs.</value>
   </data>
+  <data name="TheBookChangedBeforeThePaletteWasApplied" xml:space="preserve">
+    <value>The book changed before its colors were applied; choose the colors again.</value>
+  </data>
 </root>

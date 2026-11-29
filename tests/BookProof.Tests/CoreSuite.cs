@@ -69,6 +69,7 @@ internal sealed partial class CoreSuite
         await EndnoteChecks();
         await CrossReferenceChecks();
         await IndexEntryChecks();
+        await BookPaletteChecks();
         await FootnoteComparison();
         await StyleUsageChecks();
         await ReviewActions();

@@ -287,7 +287,7 @@ public sealed partial class StudioWindow
             {
                 Background = Brush.Parse( color ), Classes = { "studio-palette-sample" }
             } ) ] );
-            var button = GalleryAction( "book-colors", title, Row( Text( title ), swatches ), flyout );
+            var button = GalleryAction( BookColorsPrefix + key, title, Row( Text( title ), swatches ), flyout );
             PreviewOn( button,
                 () =>
             {

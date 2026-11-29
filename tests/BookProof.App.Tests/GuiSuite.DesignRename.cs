@@ -60,5 +60,25 @@ internal sealed partial class GuiSuite
                 "The confirmed import was not saved: " + studio.GlobalStatus.Text );
             studio.CloseTestSession();
         } );
+
+        Test( "Book colors apply a chosen palette as the book's own stylesheet, cancel without edits and undo",
+            () =>
+        {
+            var ( studio, package, original ) = OpenContentsPackage();
+            IReadOnlyList<ViewChoice<string>>? offered = null;
+            studio.DialogAnswers.BookPalette = palettes =>
+            {
+                offered = palettes;
+                return Task.FromResult<string?>( null );
+            };
+            Execute( studio, "book-colors" );
+            Check( offered is { Count: > 1 } && BookPalette.Read( studio.Session.Project.After! ) is null, "Cancelling applied a palette or none was offered" );
+
+            Execute( studio, "book-colors:" + offered![ 1 ].Value );
+            Check( BookPalette.Read( studio.Session.Project.After! ) is { } palette && palette.Name == offered[ 1 ].Caption
+                && studio.GlobalStatus.Text == UiText.Format( UiText.BookColorsApplied, offered[ 1 ].Caption ),
+                "The palette was not applied: " + studio.GlobalStatus.Text );
+            UndoRestoresPackage( studio, package, original, 1 );
+        } );
     }
 }

@@ -10,6 +10,7 @@ public sealed partial class StudioWindow
 
     private void RegisterBookDesignCommands()
     {
+        RegisterBookColorCommands();
         _commandRouter.RegisterPrefix( "apply-design:", id => ChangeDesignAsync( id[ "apply-design:".Length .. ], BookThemeOperation.Apply ), RevisionUnavailable );
         _commandRouter.Register( "apply-book-design", () => ChangeDesignAsync( CurrentBookDesign().Id, BookThemeOperation.Apply ), RevisionUnavailable );
         _commandRouter.Register( "delete-book-design",

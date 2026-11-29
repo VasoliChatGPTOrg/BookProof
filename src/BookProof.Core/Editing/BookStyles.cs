@@ -237,7 +237,15 @@ public static class BookStyles
     {
         var definition = PrepareCatalog( book, requested, preserveSelectors: false );
         SaveDefinition( book, definition );
-        var path = definition.Path;
+        LinkEverywhere( book, definition.Path );
+        return definition.Path;
+    }
+
+    /// <summary>Links the stylesheet at the end of every XHTML head that does not link it yet, so it follows the stylesheets already there.</summary>
+    internal static void LinkEverywhere( Book book, string path )
+    {
+        // The book palette stays the last stylesheet so a design linked later never overrides its colors.
+        var palette = BookPalette.StylesheetPath( book );
         foreach ( var document in book.AllDocuments )
         {
             if ( document.Dom.Head is not { } head )
@@ -253,10 +261,18 @@ public static class BookStyles
                 link.SetAttribute( MarkupAttributes.Rel, HtmlGrammar.StylesheetRelation );
                 link.SetAttribute( MarkupAttributes.Type, EpubFormat.Css );
                 link.SetAttribute( MarkupAttributes.Href, SourceNavigation.Relative( document.Path, path ) );
-                head.AppendChild( link );
+                var paletteLink = palette is null || palette == path ? null : head.QuerySelectorAll( HtmlTags.Link )
+                    .FirstOrDefault( existing => existing.GetAttribute( MarkupAttributes.Href ) == SourceNavigation.Relative( document.Path, palette ) );
+                if ( paletteLink is null )
+                {
+                    head.AppendChild( link );
+                }
+                else
+                {
+                    head.InsertBefore( link, paletteLink );
+                }
             } );
         }
-        return path;
     }
 
     internal sealed record Definition( string Path, ImmutableArray<byte> Bytes );

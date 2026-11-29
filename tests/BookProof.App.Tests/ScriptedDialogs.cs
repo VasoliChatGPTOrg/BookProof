@@ -89,6 +89,11 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     public Func<SourceIndexTarget, Task<string?>>? IndexEntry { get; set; }
 
+    public Func<IReadOnlyList<ViewChoice<string>>, Task<string?>>? BookPalette { get; set; }
+
+    public Task<string?> ChooseBookPaletteAsync( Window owner, IReadOnlyList<ViewChoice<string>> palettes )
+        => BookPalette?.Invoke( palettes ) ?? _native.ChooseBookPaletteAsync( owner, palettes );
+
     public Task<string?> IndexEntryAsync( Window owner, SourceIndexTarget target ) => IndexEntry?.Invoke( target ) ?? _native.IndexEntryAsync( owner, target );
 
     public Task<string?> CrossReferenceAsync( Window owner, IReadOnlyList<CrossReferenceTarget> targets )

@@ -6849,4 +6849,10 @@ Revision: {1}</value>
   <data name="IndexEntryAdded" xml:space="preserve">
     <value>“{0}” added to the index in {1}.</value>
   </data>
+  <data name="ApplyBookColors" xml:space="preserve">
+    <value>Apply colors</value>
+  </data>
+  <data name="BookColorsApplied" xml:space="preserve">
+    <value>Book colors {0} applied; designs applied later keep them.</value>
+  </data>
 </root>

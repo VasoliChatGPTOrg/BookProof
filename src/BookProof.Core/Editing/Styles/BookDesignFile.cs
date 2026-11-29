@@ -86,6 +86,8 @@ public static class BookDesignFile
 
     private static bool IsHexColor( string color ) => color is [ '#', .. var digits ] && digits.Length is 3 or 6 && digits.All( Uri.IsHexDigit );
 
+    internal static BookDesignPalette? ValidatePalette( BookDesignPalette? palette ) => Validated( palette );
+
     private static BookDesignPalette? Validated( BookDesignPalette? palette )
     {
         if ( palette is null )

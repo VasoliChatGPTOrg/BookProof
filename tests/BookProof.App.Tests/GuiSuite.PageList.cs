@@ -21,6 +21,14 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
     }
 
+    /// <summary>The contents fixture open as the revision, with its package path and package bytes as opened.</summary>
+    private ( StudioWindow Studio, string Package, byte[] Original ) OpenContentsPackage()
+    {
+        var studio = OpenRevision( ContentsBook() );
+        var package = studio.Session.Project.After!.PackagePath!;
+        return ( studio, package, studio.Session.Project.After!.Resources[ package ].ToArray() );
+    }
+
     private void PageListChecks()
     {
         Test( "Page list offers the book's page markers, cancels without edits and applies one undoable page-list nav beside the toc",
@@ -76,9 +84,7 @@ internal sealed partial class GuiSuite
         Test( "Manifest editor renames an ID with its spine reference, cancels without edits and undoes",
             () =>
         {
-            var studio = OpenRevision( ContentsBook() );
-            var package = studio.Session.Project.After!.PackagePath!;
-            var original = studio.Session.Project.After!.Resources[ package ].ToArray();
+            var ( studio, package, original ) = OpenContentsPackage();
             ManifestForm? offered = null;
             studio.DialogAnswers.Manifest = Cancelled<ManifestForm, ImmutableArray<ManifestItem>?>( form => offered = form );
             Execute( studio, "edit-manifest" );

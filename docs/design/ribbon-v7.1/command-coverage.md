@@ -4,7 +4,7 @@ The native shell exposes 450 recorded placements and aliases across 347 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 314 | 4 | 29 | 33 |
+| 315 | 3 | 29 | 32 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -166,7 +166,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Book theme gallery / Expand gallery | `design-gallery` | Catalog visible | `RibbonGallery` | Implemented |
 | Book theme gallery / Hover / focus preview | `design-gallery` | Catalog visible | `RibbonGallery` | Implemented |
 | Book theme gallery / Apply selection | `design-gallery` | Catalog visible | `RibbonGallery` | Implemented |
-| Colors / Colors — book color scheme | `book-colors` | Revision | `BookThemes.Change` | Partial [#255](https://github.com/VasoliChatGPTOrg/BookProof/issues/255) |
+| Colors / Colors — book color scheme | `book-colors` | Revision | `BookThemes.Change` | Implemented [#255](https://github.com/VasoliChatGPTOrg/BookProof/issues/255) |
 | Colors / Customize colors | `edit-book-palette` | Revision EPUB | `StudioWindow.Galleries / BookPaletteDialog` | Implemented |
 | Colors / Use design colors | `use-design-colors` | Revision | `BookThemes.Change` | Missing [#257](https://github.com/VasoliChatGPTOrg/BookProof/issues/257) |
 | Apply / Apply theme | `apply-book-design` | Revision EPUB / editable definition | `StudioWindow.DesignGallery` | Implemented |
@@ -193,7 +193,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Gallery and context menu / Browse for themes | `import-book-design` | Revision | `BookThemes.Change` | Implemented [#260](https://github.com/VasoliChatGPTOrg/BookProof/issues/260) |
 | Gallery and context menu / Save current design as theme | `export-book-design` | Revision | `BookThemes.Change` | Implemented [#261](https://github.com/VasoliChatGPTOrg/BookProof/issues/261) |
 | Colors / Hover preview or leave | `preview-palette:{name}` | Revision EPUB | `StudioWindow.Galleries / BookPaletteDialog` | Implemented |
-| Colors / Choose Office, Classic ink, Slate, Forest, Burgundy, Monochrome, Ocean or Sandstone | `book-colors` | Revision | `BookThemes.Change` | Partial [#255](https://github.com/VasoliChatGPTOrg/BookProof/issues/255) |
+| Colors / Choose Office, Classic ink, Slate, Forest, Burgundy, Monochrome, Ocean or Sandstone | `book-colors` | Revision | `BookThemes.Change` | Implemented [#255](https://github.com/VasoliChatGPTOrg/BookProof/issues/255) |
 | Colors / Customize paper, body, headings, accent and links | `edit-book-palette` | Revision EPUB | `StudioWindow.Galleries / BookPaletteDialog` | Implemented |
 | Colors / Confirm validated custom palette | `custom-book-colors` | Revision | `BookThemes.Change` | Partial [#256](https://github.com/VasoliChatGPTOrg/BookProof/issues/256) |
 | Colors / Use design colors | `use-design-colors` | Revision | `BookThemes.Change` | Missing [#257](https://github.com/VasoliChatGPTOrg/BookProof/issues/257) |

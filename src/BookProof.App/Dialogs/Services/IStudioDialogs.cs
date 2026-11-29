@@ -42,6 +42,9 @@ internal interface IStudioDialogs
 
     Task<string?> RenameBookDesignAsync( Window owner, BookTheme design );
 
+    /// <summary>The chosen book palette key, or null when cancelled.</summary>
+    Task<string?> ChooseBookPaletteAsync( Window owner, IReadOnlyList<ViewChoice<string>> palettes );
+
     /// <summary>The confirmed index term, or null when cancelled.</summary>
     Task<string?> IndexEntryAsync( Window owner, SourceIndexTarget target );
 

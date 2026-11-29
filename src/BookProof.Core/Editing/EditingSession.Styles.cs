@@ -143,4 +143,13 @@ public sealed partial class EditingSession
         edit( book );
         return Task.CompletedTask;
     }, ErrorText.TheDocumentChangedWhileApplyingTheStyleYourDrafts, ct );
+
+    /// <summary>Commits a book palette as its own stylesheet, linked after the design, in one undoable transaction.</summary>
+    public Task ApplyBookPaletteAsync( BookDesignPalette palette, CancellationToken ct = default ) => RevisionTransactionAsync( ( book, _ ) =>
+    {
+        BookPalette.Apply( book, palette );
+        return Task.CompletedTask;
+    },
+        ErrorText.TheBookChangedBeforeThePaletteWasApplied,
+        ct );
 }

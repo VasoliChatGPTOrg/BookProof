@@ -155,6 +155,7 @@ internal static class StudioCommandCatalog
         new( "insert-endnote", UiText.RibbonEndnote, UiText.Insert, Icon: "footnote" ),
         new( "insert-cross-reference", UiText.RibbonCrossReference, UiText.Insert, Icon: "link" ),
         new( "insert-index-entry", UiText.RibbonIndexEntry, UiText.Insert, Icon: "bookmark" ),
+        new( "book-colors", UiText.RibbonApplyBookColors, UiText.Design, Icon: "text-color" ),
         new( "mark-unresolved", UiText.RibbonMarkUnresolved, UiText.Compare, Icon: "undo" ),
         new( "accept", UiText.AcceptSelectedRevision, UiText.Compare, Tone: CommandTone.Success, Icon: "accept" ),
         new( "accept-file", UiText.AcceptVisibleInFile, UiText.Compare, Tone: CommandTone.Success, Icon: "accept" ),
