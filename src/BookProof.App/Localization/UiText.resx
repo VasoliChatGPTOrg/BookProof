@@ -6495,4 +6495,16 @@ Revision: {1}</value>
   <data name="SectionBreakInserted" xml:space="preserve">
     <value>Split {0}; the rest continues in {1}, after it in reading order, and links to moved IDs follow it.</value>
   </data>
+  <data name="TocHeadingLevels" xml:space="preserve">
+    <value>Headings 1 to {0}</value>
+  </data>
+  <data name="TocDeepestLevel" xml:space="preserve">
+    <value>Include headings</value>
+  </data>
+  <data name="TocGenerationHelp" xml:space="preserve">
+    <value>Entries come from the headings in spine order and open in the table of contents editor for review. Labels of existing entries and valid manual entries stay; nothing is written until you apply.</value>
+  </data>
+  <data name="TocHeadingsSkipped" xml:space="preserve">
+    <value>{0} Skipped headings without an ID: {1}</value>
+  </data>
 </root>

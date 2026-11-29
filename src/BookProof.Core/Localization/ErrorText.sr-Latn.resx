@@ -1295,4 +1295,7 @@ POSLE
   <data name="SectionBreaksBelongBetweenTopLevelBlocks" xml:space="preserve">
     <value>Prelom odeljka ide između blokova najvišeg nivoa u telu, ili na početak ili kraj jednog od njih, sa sadržajem sa obe strane.</value>
   </data>
+  <data name="TableOfContentsHeadingSkipped" xml:space="preserve">
+    <value>{0}: „{1}” nema ID na koji bi se povezalo</value>
+  </data>
 </root>

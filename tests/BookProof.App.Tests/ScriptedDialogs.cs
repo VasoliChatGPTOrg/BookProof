@@ -62,6 +62,10 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     public Task<string?> RenameStyleAsync( Window owner, NamedStyle style ) => RenameStyle?.Invoke( style ) ?? _native.RenameStyleAsync( owner, style );
 
+    public Func<Task<int?>>? TocLevel { get; set; }
+
+    public Task<int?> TocLevelAsync( Window owner ) => TocLevel?.Invoke() ?? _native.TocLevelAsync( owner );
+
     public Func<ImmutableHashSet<string>, string, Task<string?>>? Anchor { get; set; }
 
     public Task<string?> AnchorAsync( Window owner, string path, ImmutableHashSet<string> usedIds, string suggested )

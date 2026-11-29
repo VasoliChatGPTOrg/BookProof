@@ -29,6 +29,8 @@ internal interface IStudioDialogs
 
     Task<string?> RenameStyleAsync( Window owner, NamedStyle style );
 
+    Task<int?> TocLevelAsync( Window owner );
+
     Task<string?> AnchorAsync( Window owner, string path, ImmutableHashSet<string> usedIds, string suggested );
 
     Task<ImmutableArray<string>?> StyleExportAsync( Window owner, IReadOnlyList<NamedStyle> styles );

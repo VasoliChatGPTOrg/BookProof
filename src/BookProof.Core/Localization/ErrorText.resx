@@ -1295,4 +1295,7 @@ AFTER
   <data name="SectionBreaksBelongBetweenTopLevelBlocks" xml:space="preserve">
     <value>A section break goes between top-level blocks of the body, or at the start or end of one, with content on both sides.</value>
   </data>
+  <data name="TableOfContentsHeadingSkipped" xml:space="preserve">
+    <value>{0}: “{1}” has no ID to link to</value>
+  </data>
 </root>

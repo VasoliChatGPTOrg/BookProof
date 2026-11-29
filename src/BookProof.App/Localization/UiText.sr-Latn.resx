@@ -6495,4 +6495,16 @@ Revizija: {1}</value>
   <data name="SectionBreakInserted" xml:space="preserve">
     <value>Dokument {0} je podeljen; ostatak se nastavlja u {1}, odmah posle njega, a veze ka pomerenim ID-ovima ga prate.</value>
   </data>
+  <data name="TocHeadingLevels" xml:space="preserve">
+    <value>Naslovi od 1 do {0}</value>
+  </data>
+  <data name="TocDeepestLevel" xml:space="preserve">
+    <value>Uključi naslove</value>
+  </data>
+  <data name="TocGenerationHelp" xml:space="preserve">
+    <value>Stavke nastaju iz naslova redom kojim su u spine-u i otvaraju se u uređivaču sadržaja na pregled. Oznake postojećih stavki i ispravne ručne stavke ostaju; ništa se ne upisuje dok ne primenite.</value>
+  </data>
+  <data name="TocHeadingsSkipped" xml:space="preserve">
+    <value>{0} Preskočeni naslovi bez ID-a: {1}</value>
+  </data>
 </root>

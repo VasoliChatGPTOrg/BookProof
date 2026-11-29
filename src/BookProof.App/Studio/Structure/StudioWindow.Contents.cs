@@ -4,7 +4,41 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private void RegisterContentsCommands() => _commandRouter.Register( "toc", EditTableOfContentsAsync, ContentsUnavailable );
+    private void RegisterContentsCommands()
+    {
+        _commandRouter.Register( "toc", () => EditTableOfContentsAsync( null ), ContentsUnavailable );
+        _commandRouter.Register( "generate-toc", GenerateTableOfContentsAsync, ContentsUnavailable );
+    }
+
+    /// <summary>
+    /// Proposes a table of contents from the headings up to a chosen level in spine order and opens it in the table of
+    /// contents editor, which shows each entry's problems and writes the navigation only when the user applies it.
+    /// </summary>
+    private async Task GenerateTableOfContentsAsync()
+    {
+        if ( ContentsUnavailable() is { } reason )
+        {
+            GlobalStatus.Text = reason;
+            return;
+        }
+
+        if ( await Dialogs.TocLevelAsync( this ) is not { } level )
+            return;
+        ImmutableArray<string> skipped = [];
+        await EditTableOfContentsAsync( current =>
+        {
+            var generation = TableOfContents.Generate( Session.Project.After!, current, level );
+            skipped = generation.Skipped;
+            return current with
+            {
+                Entries = generation.Entries
+            };
+        } );
+        if ( !skipped.IsEmpty )
+        {
+            GlobalStatus.Text = UiText.Format( UiText.TocHeadingsSkipped, GlobalStatus.Text, string.Join( "; ", skipped ) );
+        }
+    }
 
     private string? ContentsUnavailable()
     {
@@ -17,7 +51,7 @@ public sealed partial class StudioWindow
     /// Edits the table of contents of the revision's navigation document. The dialog describes every entry against
     /// the revision as it changes, and the applied table is one undoable transaction.
     /// </summary>
-    private async Task EditTableOfContentsAsync()
+    private async Task EditTableOfContentsAsync( Func<TocForm, TocForm>? propose )
     {
         if ( ContentsUnavailable() is { } reason )
         {
@@ -38,7 +72,8 @@ public sealed partial class StudioWindow
             return;
         }
 
-        var request = new TocDialogRequest( current, entries => TableOfContents.Rows( revision, current, entries ), TableOfContents.Targets( revision, current.NavigationPath ) );
+        var shown = propose?.Invoke( current ) ?? current;
+        var request = new TocDialogRequest( shown, entries => TableOfContents.Rows( revision, current, entries ), TableOfContents.Targets( revision, current.NavigationPath ) );
         var changed = await Dialogs.TableOfContentsAsync( this, request );
         if ( changed is null || !ReferenceEquals( session, Session ) )
             return;

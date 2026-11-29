@@ -21,6 +21,9 @@ public sealed record TocForm( string NavigationPath, string Source, ImmutableArr
 /// </summary>
 public sealed record TocRow( TocEntry Entry, string? Path, int? SpineIndex, bool BeforePreviousInSpine, string? Problem, bool Blocking );
 
+/// <summary>A proposed table of contents and the headings it could not link to, which have no ID.</summary>
+public sealed record TocGeneration( ImmutableArray<TocEntry> Entries, ImmutableArray<string> Skipped );
+
 /// <summary>
 /// Reads and rewrites the toc list of the EPUB 3 navigation document. Only the list inside the toc nav is rebuilt;
 /// the nav's heading and attributes, other navs such as landmarks and page-list, and the rest of the document stay
@@ -68,6 +71,77 @@ public static class TableOfContents
             .Select( element => href + "#" + element.Id )
             .Prepend( href );
     } ) ];
+
+    /// <summary>
+    /// Proposes entries for the headings of levels 1 to <paramref name="deepestLevel"/> in spine order. An entry that the
+    /// table already has for the same link keeps its label and markup, and valid manual entries that no heading produces
+    /// stay after the headings of their document. A heading without an ID links to its document when it opens it and is
+    /// otherwise listed as skipped, because generating navigation never changes the content documents.
+    /// </summary>
+    public static TocGeneration Generate( Book book, TocForm current, int deepestLevel )
+    {
+        var existing = current.Entries.GroupBy( entry => entry.Href, StringComparer.Ordinal ).ToDictionary( group => group.Key, group => group.First(), StringComparer.Ordinal );
+        var currentRows = Rows( book, current, current.Entries );
+        List<( TocEntry Entry, int Spine, int Level )> generated = [];
+        List<string> skipped = [];
+        var spine = 0;
+        foreach ( var document in book.Documents )
+        {
+            if ( document.Path == current.NavigationPath )
+            {
+                spine ++;
+                continue;
+            }
+
+            var href = SourceNavigation.Relative( current.NavigationPath, document.Path );
+            var headings = document.Dom.QuerySelectorAll( string.Join( ",", HtmlGrammar.Headings.Take( Math.Clamp( deepestLevel, 1, HtmlGrammar.Headings.Length ) ) ) );
+            var first = true;
+            foreach ( var heading in headings )
+            {
+                var label = Whitespace.Replace( heading.TextContent, " " ).Trim();
+                var target = !string.IsNullOrEmpty( heading.Id ) ? href + "#" + heading.Id : first ? href : null;
+                first = false;
+                if ( target is null || label.Length == 0 )
+                {
+                    skipped.Add( ErrorText.Format( ErrorText.TableOfContentsHeadingSkipped, document.Path, label ) );
+                    continue;
+                }
+
+                var level = HtmlGrammar.Headings.IndexOf( heading.LocalName ) + 1;
+                var entry = existing.GetValueOrDefault( target ) is { } manual ? manual with
+                {
+                    Depth = level
+                } : new TocEntry( label, target, level );
+                generated.Add( ( entry, spine, level ) );
+            }
+
+            spine ++;
+        }
+
+        var hrefs = generated.Select( item => item.Entry.Href ).ToHashSet( StringComparer.Ordinal );
+        var merged = generated.Select( item => ( item.Entry, item.Spine ) ).ToList();
+        foreach ( var row in currentRows.Where( row => row.Problem is null && row.SpineIndex is not null && !hrefs.Contains( row.Entry.Href ) ) )
+        {
+            var after = merged.FindLastIndex( item => item.Spine <= row.SpineIndex );
+            merged.Insert( after + 1, ( row.Entry with
+            {
+                Depth = int.MaxValue
+            }, row.SpineIndex!.Value ) );
+        }
+
+        var shallowest = generated.Count == 0 ? 1 : generated.Min( item => item.Level );
+        List<TocEntry> entries = [];
+        foreach ( var ( entry, _ ) in merged )
+        {
+            var depth = Math.Max( 0, entry.Depth == int.MaxValue ? ( entries.Count == 0 ? 0 : entries[ ^ 1 ].Depth ) : entry.Depth - shallowest );
+            entries.Add( entry with
+            {
+                Depth = Math.Min( depth, entries.Count == 0 ? 0 : entries[ ^ 1 ].Depth + 1 )
+            } );
+        }
+
+        return new( [ .. entries ], [ .. skipped ] );
+    }
 
     /// <summary>Describes <paramref name="entries"/>; problems that <paramref name="original"/> already had for the same target do not block.</summary>
     public static ImmutableArray<TocRow> Rows( Book book, TocForm original, IReadOnlyList<TocEntry> entries )

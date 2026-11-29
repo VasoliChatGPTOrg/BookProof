@@ -148,6 +148,7 @@ internal static class StudioCommandCatalog
         new( "replace-resource", UiText.ReplaceTheSelectedImageOrFont, UiText.EPUB, Icon: "replace" ),
         new( "metadata", UiText.EditBookMetadata, UiText.EPUB, Icon: "metadata" ),
         new( "toc", UiText.EditTableOfContents, UiText.EPUB, Icon: "outline" ),
+        new( "generate-toc", UiText.RibbonGenerateToc, UiText.EPUB, Icon: "refresh" ),
         new( "element-attributes", UiText.EditAttributesOfTheSelectedElement, UiText.EPUB, Icon: "code" ),
         new( "file-add-document", UiText.AddADocumentAfterTheSelection, UiText.EPUB, Icon: "plus" ),
         new( "file-rename", UiText.RenameTheSelectedFile, UiText.EPUB, Icon: "edit" ),

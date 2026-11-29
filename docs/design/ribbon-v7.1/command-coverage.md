@@ -4,7 +4,7 @@ The native shell exposes 449 recorded placements and aliases across 342 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 272 | 6 | 64 | 70 |
+| 273 | 6 | 63 | 69 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -241,7 +241,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Drafts / Drafts (3) | `drafts` | Revision, active resource or pending drafts | `StudioWindow.PendingDrafts` | Implemented |
 | Drafts / Discard draft | `discard-draft` | Revision, active resource or pending drafts | `StudioWindow.SourceEditing` | Implemented |
 | Structure / Edit TOC | `toc` | Revision, active resource or pending drafts | `StudioWindow.Contents` | Implemented |
-| Structure / Generate TOC | `generate-toc` | Revision | `StudioWindow.Contents` | Missing [#273](https://github.com/VasoliChatGPTOrg/BookProof/issues/273) |
+| Structure / Generate TOC | `generate-toc` | Revision | `StudioWindow.Contents` | Implemented [#273](https://github.com/VasoliChatGPTOrg/BookProof/issues/273) |
 | Structure / Spine order | `file-move-up` | Revision, active resource or pending drafts | `StudioWindow.Files` | Implemented |
 | Structure / Spine order | `file-move-down` | Revision, active resource or pending drafts | `StudioWindow.Files` | Implemented |
 | Structure / Page list | `page-list` | Revision | `StudioWindow.Contents` | Missing [#274](https://github.com/VasoliChatGPTOrg/BookProof/issues/274) |

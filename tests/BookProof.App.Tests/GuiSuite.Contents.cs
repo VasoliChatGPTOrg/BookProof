@@ -11,8 +11,45 @@ internal sealed partial class GuiSuite
         return book;
     }
 
+    /// <summary>Makes the table of contents editor report the request it was opened with and close without changes.</summary>
+    private static void CancelContents( StudioWindow studio, Action<TocDialogRequest> seen ) => studio.DialogAnswers.Contents = request =>
+    {
+        seen( request );
+        return Task.FromResult<TocForm?>( null );
+    };
+
     private void ContentsChecks()
     {
+        Test( "Generate TOC proposes heading entries in spine order for the chosen levels, keeps manual entries and writes only after the editor applies them",
+            () =>
+        {
+            var studio = OpenRevision( ContentsBook() );
+            string Navigation() => studio.Session.Project.After!.GetDocumentSource( "nav.xhtml" );
+            studio.DialogAnswers.TocLevel = () => Task.FromResult<int?>( null );
+            TocDialogRequest? offered = null;
+            CancelContents( studio, request => offered = request );
+            Execute( studio, "generate-toc" );
+            Check( offered is null && Navigation() == ContentsNavigation, "Cancelling the level choice opened the editor" );
+
+            studio.DialogAnswers.TocLevel = () => Task.FromResult<int?>( 2 );
+            Execute( studio, "generate-toc" );
+            var entries = offered?.Current.Entries ?? [];
+            Check( entries.Any( entry => entry.Href == "second.xhtml#start" && entry.Depth == 0 ) && entries.Any( entry => entry.Href == "second.xhtml#target-heading" && entry.Depth == 1 )
+                && entries.Any( entry => entry.Label == "Book" && entry.Href == "book.xhtml" ) && offered!.Describe( entries ).All( row => !row.Blocking ) && Navigation() == ContentsNavigation,
+                "The proposal did not hold the headings and the manual entry: " + string.Join( "; ", entries.Select( entry => $"{entry.Depth} {entry.Label} {entry.Href}" ) ) );
+
+            studio.DialogAnswers.TocLevel = () => Task.FromResult<int?>( 1 );
+            studio.DialogAnswers.Contents = request => Task.FromResult<TocForm?>( request.Current );
+            Execute( studio, "generate-toc" );
+            Check( Navigation().Contains( "<a href=\"second.xhtml#start\">Shared title</a>", StringComparison.Ordinal )
+                && Navigation().Contains( "<a href=\"second.xhtml#target-heading\">Second chapter</a>", StringComparison.Ordinal )
+                && System.Text.RegularExpressions.Regex.Matches( Navigation(), "target-heading" ).Count == 1,
+                "The level 1 proposal did not add the heading and keep the manual entry: " + Navigation() );
+            Execute( studio, "undo" );
+            Check( Navigation() == ContentsNavigation, "Undo did not restore the previous table of contents" );
+            studio.CloseTestSession();
+        } );
+
         Test( "Contents rewrites the table of contents from the dialog as one undoable step, keeps other navs, and leaves Cancel, refusals and a pending navigation draft unchanged",
             () =>
         {
@@ -20,11 +57,7 @@ internal sealed partial class GuiSuite
             string Navigation() => studio.Session.Project.After!.GetDocumentSource( "nav.xhtml" );
             var version = studio.Session.ChangeVersion;
             TocDialogRequest? offered = null;
-            studio.DialogAnswers.Contents = request =>
-            {
-                offered = request;
-                return Task.FromResult<TocForm?>( null );
-            };
+            CancelContents( studio, request => offered = request );
             Execute( studio, "toc" );
             Check( offered is not null && offered.Current.Entries.Select( entry => entry.Label ).SequenceEqual( new[] { "Book", "Second chapter" } )
                 && offered.Targets.SequenceEqual( new[] { "book.xhtml", "second.xhtml", "second.xhtml#start", "second.xhtml#target-heading" } )
