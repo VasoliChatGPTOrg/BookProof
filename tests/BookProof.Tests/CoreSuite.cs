@@ -68,6 +68,7 @@ internal sealed partial class CoreSuite
         await ClipboardTableChecks();
         await EndnoteChecks();
         await CrossReferenceChecks();
+        await IndexEntryChecks();
         await FootnoteComparison();
         await StyleUsageChecks();
         await ReviewActions();

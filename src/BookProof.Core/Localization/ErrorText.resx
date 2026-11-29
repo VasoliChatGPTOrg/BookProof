@@ -1445,4 +1445,10 @@ AFTER
   <data name="ClipboardTableHasSpans" xml:space="preserve">
     <value>The copied table has merged cells; copy a table without row or column spans.</value>
   </data>
+  <data name="SelectAnIndexTerm" xml:space="preserve">
+    <value>Select the term to index.</value>
+  </data>
+  <data name="ActiveProfileDisallowsIndexEntries" xml:space="preserve">
+    <value>The active validation profile does not allow the elements an index entry needs.</value>
+  </data>
 </root>

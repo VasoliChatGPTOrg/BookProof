@@ -1445,4 +1445,10 @@ POSLE
   <data name="ClipboardTableHasSpans" xml:space="preserve">
     <value>Kopirana tabela ima spojene ćelije; kopirajte tabelu bez spajanja redova ili kolona.</value>
   </data>
+  <data name="SelectAnIndexTerm" xml:space="preserve">
+    <value>Izaberite termin za indeks.</value>
+  </data>
+  <data name="ActiveProfileDisallowsIndexEntries" xml:space="preserve">
+    <value>Aktivni profil validacije ne dozvoljava elemente potrebne za stavku indeksa.</value>
+  </data>
 </root>

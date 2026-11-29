@@ -5,9 +5,8 @@ internal sealed partial class CoreSuite
         await Test( "Endnotes link a caret reference to a new body in another spine document with unique IDs and undo both documents together",
             async () =>
         {
-            var ( session, chapter, notes ) = await NotesSession( "<p id='bookproof-ref-1'>Alpha text</p>",
+            var ( session, chapter, notes, chapterSource, notesSource ) = await NotesSession( "<p id='bookproof-ref-1'>Alpha text</p>",
                 "<section xmlns:epub='http://www.idpf.org/2007/ops' epub:type='endnotes'><h2>Notes</h2></section>" );
-            var ( chapterSource, notesSource ) = ( chapter.Draft, notes.Draft );
             Check( SourceFootnotes.EndnoteDocument( FootnoteCatalog.Capture( session ) ) == "notes.xhtml", "The endnotes section was not chosen" );
             var caret = chapterSource.IndexOf( "text", StringComparison.Ordinal );
             await session.InsertEndnoteAsync( chapter, caret, caret, new( "1", "Endnote body" ), "notes.xhtml" );

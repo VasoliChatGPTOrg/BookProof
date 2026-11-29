@@ -16,7 +16,6 @@ internal static class RibbonGaps
         new( "use-design-colors", UiText.RibbonUseDesignColors, UiText.Design, RibbonEligibility.Revision, 257 ),
         new( "restore-book-design", UiText.RibbonRestoreOriginalBookDesign, UiText.Design, RibbonEligibility.Revision, 258 ),
         new( "insert-caption", UiText.RibbonInsertCaption, UiText.Insert, RibbonEligibility.Editable, 263 ),
-        new( "insert-index-entry", UiText.RibbonIndexEntry, UiText.Insert, RibbonEligibility.Editable, 266 ),
         new( "proof-check", UiText.RibbonCheckProofingScope, UiText.Review, RibbonEligibility.Revision, 283 ),
         new( "proof-live", UiText.RibbonLiveCheck, UiText.Review, RibbonEligibility.Revision, 284 ),
         new( "proof-spelling", UiText.RibbonSpelling, UiText.Review, RibbonEligibility.Revision, 285 ),

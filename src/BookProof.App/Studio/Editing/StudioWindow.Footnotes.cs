@@ -52,6 +52,31 @@ public sealed partial class StudioWindow
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
 
+    /// <summary>
+    /// Marks the selected term as an index occurrence with its own ID and links it from the book's index, after the term is confirmed.
+    /// Cancelling leaves the source and selection unchanged.
+    /// </summary>
+    private Task AddIndexEntryAsync() => RunContentDialogAsync( "insert-index-entry",
+        async ( context, work ) =>
+    {
+        var input = context.Selection;
+        var catalog = FootnoteCatalog.Capture( Session );
+        var path = input.Source.Buffer.Path;
+        var target = await DescribeContentAsync( input, work, ( _, anchor, active, ct ) => SourceIndex.Describe( catalog, path, anchor, active, ct ) );
+        if ( !Current() || await Dialogs.IndexEntryAsync( this, target ) is not { } term )
+            return;
+        if ( !Current() )
+        {
+            GlobalStatus.Text = UiText.FootnoteEditContextChanged;
+            return;
+        }
+
+        var result = await Session.AddIndexEntryAsync( input.Source.Buffer, input.Range.Anchor, input.Range.Active, term, work.Token );
+        await ShowContentTransactionAsync( input, result, UiText.Format( UiText.IndexEntryAdded, term, target.IndexPath ) );
+
+        bool Current() => work.IsCurrent && CurrentContentDialog( context );
+    } );
+
     /// <summary>Removes the note reference at the caret after previewing whether its body goes with it or stays for other references.</summary>
     private Task RemoveFootnoteAsync() => RemoveContentAsync( "footnote-remove",
         "StudioRemoveFootnoteDialog",
@@ -104,6 +129,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "footnote-renumber", RenumberFootnotesAsync, RevisionUnavailable );
         _commandRouter.Register( "insert-footnote", EditFootnoteAsync, () => ContentEditingUnavailable() );
         _commandRouter.Register( "insert-endnote", InsertEndnoteAsync, () => ContentEditingUnavailable() );
+        _commandRouter.Register( "insert-index-entry", AddIndexEntryAsync, () => ContentEditingUnavailable() );
         _commandRouter.Register( "footnote-remove", RemoveFootnoteAsync, () => ContextUnavailable( StudioRibbonTab.Footnote ) ?? ContentEditingUnavailable() );
     }
 }

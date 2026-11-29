@@ -5,10 +5,11 @@ internal sealed partial class CoreSuite
         "<a epub:type='backlink' href='chapter.xhtml#r1'>back</a><a epub:type='backlink' href='chapter.xhtml#r2'>back</a></aside><p>After.</p>";
 
     /// <summary>A session over a chapter and a notes document with both sources open as buffers.</summary>
-    private static async Task<( EditingSession Session, SourceBuffer Chapter, SourceBuffer Notes )> NotesSession( string chapter, string notes )
+    private static async Task<( EditingSession Session, SourceBuffer Chapter, SourceBuffer Notes, string ChapterSource, string NotesSource )> NotesSession( string chapter, string notes )
     {
         var session = await RevisionSession( ( "chapter.xhtml", chapter ), ( "notes.xhtml", notes ) );
-        return ( session, session.Open( BookSide.Revision, "chapter.xhtml" ), session.Open( BookSide.Revision, "notes.xhtml" ) );
+        var ( chapterBuffer, notesBuffer ) = ( session.Open( BookSide.Revision, "chapter.xhtml" ), session.Open( BookSide.Revision, "notes.xhtml" ) );
+        return ( session, chapterBuffer, notesBuffer, chapterBuffer.Draft, notesBuffer.Draft );
     }
 
     /// <summary>A session whose revision is a book of the given chapters.</summary>
@@ -22,8 +23,7 @@ internal sealed partial class CoreSuite
         await Test( "Remove footnote deletes a shared note's reference and its backlink, keeps the body until its last reference and undoes linked edits together",
             async () =>
         {
-            var ( session, chapter, notes ) = await NotesSession( RemovalReferences, RemovalNote );
-            var ( chapterSource, notesSource ) = ( chapter.Draft, notes.Draft );
+            var ( session, chapter, notes, chapterSource, notesSource ) = await NotesSession( RemovalReferences, RemovalNote );
             var first = chapterSource.IndexOf( "id='r1'", StringComparison.Ordinal );
             var preview = SourceFootnotes.DescribeRemoval( FootnoteCatalog.Capture( session ), "chapter.xhtml", first, first );
             Check( preview is { RemovesBody: false, RemainingReferences: 1, NotePath: "notes.xhtml", Label: "1" }, "The preview did not keep a shared body" );

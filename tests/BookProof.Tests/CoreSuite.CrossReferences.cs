@@ -5,7 +5,7 @@ internal sealed partial class CoreSuite
         await Test( "Cross-reference targets list unique headings, captioned figures and tables and anchors across files with escaped relative links",
             async () =>
         {
-            var ( session, chapter, _ ) = await NotesSession( "<h1 id='intro'>Intro <em>text</em></h1><p id='dup'>a</p><p id='dup'>b</p><p>Link me</p>",
+            var ( session, chapter, _, _, _ ) = await NotesSession( "<h1 id='intro'>Intro <em>text</em></h1><p id='dup'>a</p><p id='dup'>b</p><p>Link me</p>",
                 "<figure id='fig-1'><img src='x.png' alt=''/><figcaption>Figure &amp; caption</figcaption></figure><table id='t'><caption>Data</caption><tr><td>1</td></tr></table><a id='spot'>Spot</a>" );
             var targets = LinkTargets.Capture( session );
             var found = targets.CrossReferences( "notes.xhtml" );

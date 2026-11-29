@@ -6834,4 +6834,19 @@ Revision: {1}</value>
   <data name="CrossReferenceInserted" xml:space="preserve">
     <value>Cross-reference to {0} added to the draft.</value>
   </data>
+  <data name="IndexTerm" xml:space="preserve">
+    <value>Index term</value>
+  </data>
+  <data name="AddIndexEntry" xml:space="preserve">
+    <value>Add to index</value>
+  </data>
+  <data name="IndexEntryExisting" xml:space="preserve">
+    <value>The index in {0} already lists this term with {1} locators; this occurrence becomes the next one.</value>
+  </data>
+  <data name="IndexEntryNew" xml:space="preserve">
+    <value>A new entry for this term is added to the index in {0}.</value>
+  </data>
+  <data name="IndexEntryAdded" xml:space="preserve">
+    <value>“{0}” added to the index in {1}.</value>
+  </data>
 </root>
