@@ -49,7 +49,7 @@ internal sealed partial class GuiSuite
         static SKColor Pixel( Bitmap bitmap )
         {
             using var png = new MemoryStream();
-            bitmap.Save( png );
+            bitmap.Save( png, PngBitmapEncoderOptions.Default );
             png.Position = 0;
             using var decoded = SKBitmap.Decode( png );
             return decoded.GetPixel( decoded.Width / 2, decoded.Height / 2 );
