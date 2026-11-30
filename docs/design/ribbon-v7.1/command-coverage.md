@@ -4,7 +4,7 @@ The native shell exposes 452 recorded placements and aliases across 356 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 344 | 0 | 12 | 12 |
+| 345 | 0 | 11 | 11 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -281,8 +281,8 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Language / Detect language | `detect-language` | Revision | `StudioWindow.DetectLanguageAsync` | Implemented |
 | Language / Book languages | `book-languages` | Revision | `StudioWindow.Validation` | Implemented [#292](https://github.com/VasoliChatGPTOrg/BookProof/issues/292) |
 | Language / Manage languages | `manage-languages` | Revision | `StudioWindow.Validation` | Missing [#293](https://github.com/VasoliChatGPTOrg/BookProof/issues/293) |
-| Dictionaries / Add word / Project dictionary | `add-project-word` | Revision | `StudioWindow.AddProjectProofingTermAsync` | Implemented |
-| Dictionaries / Add word / Personal dictionary | `add-personal-word` | Revision | `StudioWindow.Validation` | Missing [#296](https://github.com/VasoliChatGPTOrg/BookProof/issues/296) |
+| Dictionaries / Add word / Project dictionary | `add-project-word` | Revision | `StudioWindow.AddProofingTermAsync` | Implemented |
+| Dictionaries / Add word / Personal dictionary | `add-personal-word` | Revision | `StudioWindow.AddProofingTermAsync` | Implemented |
 | Dictionaries / Dictionaries / Manage dictionaries… | `manage-dictionaries` | Revision | `StudioWindow.ManageProofingDictionariesAsync` | Implemented |
 | Dictionaries / Dictionaries / Import… | `import-dictionary` | Revision | `StudioWindow.Validation` | Missing [#298](https://github.com/VasoliChatGPTOrg/BookProof/issues/298) |
 | Dictionaries / Dictionaries / Export… | `export-dictionary` | Revision | `StudioWindow.Validation` | Missing [#299](https://github.com/VasoliChatGPTOrg/BookProof/issues/299) |
@@ -318,8 +318,8 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Correction panel / Replace all matching findings | `replace-all-proof` | Revision | `StudioWindow.ReplaceMatchingProofingIssuesAsync` | Implemented |
 | Correction panel / Ignore once | `ignore-once` | Revision | `StudioWindow.IgnoreProofingOccurrence` | Implemented |
 | Correction panel / Ignore all | `ignore-all` | Revision | `StudioWindow.IgnoreMatchingProofingIssuesAsync` | Implemented |
-| Correction panel / Add to project dictionary | `add-project-word` | Revision | `StudioWindow.AddProjectProofingTermAsync` | Implemented |
-| Correction panel / Add to personal dictionary | `add-personal-word` | Revision | `StudioWindow.Validation` | Missing [#296](https://github.com/VasoliChatGPTOrg/BookProof/issues/296) |
+| Correction panel / Add to project dictionary | `add-project-word` | Revision | `StudioWindow.AddProofingTermAsync` | Implemented |
+| Correction panel / Add to personal dictionary | `add-personal-word` | Revision | `StudioWindow.AddProofingTermAsync` | Implemented |
 | Correction panel / Focus comparison correction editor | `focus-correction` | Selected finding or active comparison | `StudioWindow.Review / CorrectionPanel` | Implemented |
 | Correction panel / Apply manual comparison correction | `apply-next` | Selected finding or active comparison | `StudioWindow.Review / CorrectionPanel` | Implemented |
 

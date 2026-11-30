@@ -62,6 +62,34 @@ internal sealed partial class GuiSuite
         other.CloseTestSession();
     }
 
+    private void CheckAddPersonalProofingTerm()
+    {
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='sr-Latn'><head><title>Words</title></head><body><p>čita čita</p></body></html>";
+        var studio = OpenRevisionSource( source );
+        studio.Session.MarkSaved();
+        foreach ( var ( word, language ) in new[]
+        {
+            ( "čita", "sr-Latn" ), ( "čita", "sr-Latn" ), ( "čita", "sr-Cyrl" )
+        } )
+        {
+            PickProofingTerm( studio, word );
+            var ( dialog, command ) = OpenTextDialog<ProofingTermDialog>( studio, "add-personal-word" );
+            Find<TextBox>( dialog, "ProofingTermLanguage" ).Text = language;
+            InvokeTextDialogButton( dialog, UiText.Apply, command );
+        }
+        Check( !studio.Session.Dirty && studio.State.ProjectDictionary.Count == 0 && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
+        studio.CloseTestSession();
+
+        var other = OpenRevisionSource( source );
+        var ( dictionary, showing ) = OpenTextDialog<ProofingDictionariesDialog>( other, "manage-dictionaries" );
+        Find<ComboBox>( dictionary, "DictionaryScope" ).SelectedIndex = 1;
+        var terms = Find<ListBox>( dictionary, "DictionaryEntries" ).Items.OfType<ViewChoice<ProofingTerm>>().Select( row => row.Value ).ToArray();
+        Check( terms.ToHashSet().SetEquals( [ new( "sr-Latn", "čita" ), new( "sr-Cyrl", "čita" ) ] ) );
+        InvokeTextDialogButton( dictionary, UiText.Cancel, showing );
+        Check( other.State.ProjectDictionary.Count == 0 );
+        other.CloseTestSession();
+    }
+
     private void PickProofingTerm( StudioWindow studio, string term )
     {
         var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", term, 0 );
