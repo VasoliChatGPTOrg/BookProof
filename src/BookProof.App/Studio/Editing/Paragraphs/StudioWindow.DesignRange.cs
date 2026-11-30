@@ -236,7 +236,7 @@ public sealed partial class StudioWindow
             SetDesignRange( buffer, new( Position( 0, 0 ), Position( blocks.Count - 1, blocks[ ^ 1 ].TextContent.Length ) ), true );
             return true;
         }
-        if ( !shift || args.Key is not ( Key.Left or Key.Right or Key.Up or Key.Down or Key.Home or Key.End ) )
+        if ( args.Key is not ( Key.Left or Key.Right or Key.Up or Key.Down or Key.Home or Key.End ) )
             return false;
 
         var active = range.Active;
@@ -244,12 +244,43 @@ public sealed partial class StudioWindow
         var offset = Math.Clamp( active.TextOffset, 0, text.Length );
         var backward = args.Key is Key.Left or Key.Up or Key.Home;
         var across = AcrossDesignBlocks( range );
-        if ( !across && !command && ( backward ? offset > 0 : offset < text.Length ) )
-            return false;
-        if ( command && args.Key is Key.Home or Key.End )
+        if ( !shift )
+        {
+            if ( !across || command )
+                return false;
+            var collapseToAnchor = backward == ( range.Direction == SelectionDirection.Forward );
+            var edge = collapseToAnchor ? range.Anchor : active;
+            args.Handled = true;
+            SetDesignRange( buffer, new( edge, edge ), true );
+            if ( !buffer.ReadOnly && buffer.Error is null )
+            {
+                ResumeContentParagraph( buffer );
+            }
+            return true;
+        }
+        if ( args.Key is Key.Up or Key.Down )
+        {
+            if ( VisualRangeStep( buffer, index, offset, backward, out var row ) )
+            {
+                if ( !across && row.Index == index )
+                    return false;
+                ( index, offset ) = row;
+            }
+            else
+            {
+                return false;
+            }
+        }
+        else if ( command && args.Key is Key.Home or Key.End )
         {
             index = backward ? 0 : blocks.Count - 1;
             offset = backward ? 0 : blocks[ index ].TextContent.Length;
+        }
+        else if ( args.Key is Key.Home or Key.End )
+        {
+            if ( !across )
+                return false;
+            offset = backward ? 0 : text.Length;
         }
         else if ( backward ? offset == 0 : offset == text.Length )
         {
@@ -262,8 +293,9 @@ public sealed partial class StudioWindow
         }
         else
         {
-            var boundaries = StringInfo.ParseCombiningCharacters( text );
-            offset = backward ? boundaries.LastOrDefault( item => item < offset ) : boundaries.FirstOrDefault( item => item > offset, text.Length );
+            if ( !across && !command )
+                return false;
+            offset = HorizontalRangeStep( text, offset, backward, command );
         }
 
         args.Handled = true;
@@ -274,6 +306,40 @@ public sealed partial class StudioWindow
         {
             BlockIndex = block
         };
+    }
+
+    private bool VisualRangeStep( SourceBuffer buffer, int index, int offset, bool backward, out ( int Index, int Offset ) position )
+    {
+        position = ( index, offset );
+        var pane = Views[ buffer.Side ];
+        if ( !pane.TryGetDesignBlock( ( buffer.Path, index ), out var control ) || EditableDesignParagraph.DisplayOf( control ) is not { } display )
+            return false;
+        var layout = display.TextLayout;
+        var caret = layout.HitTestTextPosition( DesignTextSelection.DisplayOffset( display, offset ) );
+        var nextY = caret.Y + caret.Height * ( backward ? - .5 : 1.5 );
+        if ( nextY < 0 || nextY >= layout.Height )
+        {
+            index += backward ? - 1 : 1;
+            if ( !pane.TryGetDesignBlock( ( buffer.Path, index ), out var neighboring ) || EditableDesignParagraph.DisplayOf( neighboring ) is not { } next )
+                return false;
+            display = next;
+            layout = display.TextLayout;
+            nextY = backward ? Math.Max( 0, layout.Height - 1 ) : 0;
+        }
+        var hit = layout.HitTestPoint( new Point( caret.X, nextY ) );
+        position = ( index, DesignTextSelection.TextOffset( display, hit.TextPosition ) );
+        return true;
+    }
+
+    private static int HorizontalRangeStep( string text, int offset, bool backward, bool word )
+    {
+        IEnumerable<int> boundaries = StringInfo.ParseCombiningCharacters( text );
+        if ( word )
+        {
+            boundaries = boundaries.Where( index => char.IsLetterOrDigit( text, index ) &&
+                ( index == 0 || !char.IsLetterOrDigit( text, index - 1 ) ) );
+        }
+        return backward ? boundaries.LastOrDefault( item => item < offset ) : boundaries.FirstOrDefault( item => item > offset, text.Length );
     }
 
     private Task ReplaceDesignRangeAsync( string value ) =>
