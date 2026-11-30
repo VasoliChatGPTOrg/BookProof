@@ -1532,4 +1532,7 @@ POSLE
   <data name="ConflictingAutocorrectRule" xml:space="preserve">
     <value>Reč {0} ima nesaglasne zamene za jezik {1}.</value>
   </data>
+  <data name="AutocorrectTypedWord" xml:space="preserve">
+    <value>Ispravi ukucanu reč</value>
+  </data>
 </root>

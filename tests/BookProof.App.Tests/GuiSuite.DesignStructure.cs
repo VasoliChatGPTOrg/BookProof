@@ -21,8 +21,7 @@ internal sealed partial class GuiSuite
             var buffer = studio.Session.Open( BookSide.Revision, path );
             var other = studio.Session.Open( BookSide.Revision, "nav.xhtml" );
             studio.Session.UpdateDraft( other, "<html" );
-            var paragraph = studio.EditorHost.GetVisualDescendants().OfType<EditableDesignParagraph>()
-                .Single( item => item.Tag is DocumentLocation { ElementId: "before-widget" } );
+            var paragraph = DesignParagraphWithId( studio, "before-widget" );
             paragraph.OpenEditor( 0, 0 );
             paragraph.Editor.Text += " Extra text changes the following source offset.";
             var draft = buffer.Draft;

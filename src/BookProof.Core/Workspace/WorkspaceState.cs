@@ -201,6 +201,7 @@ public sealed partial class WorkspaceState
 
     public List<string> DisabledProofingLanguages { get; set; } = [];
     public List<AutocorrectRule> AutocorrectRules { get; set; } = [];
+    public AutocorrectOptions Autocorrect { get; set; } = new();
     public bool PdfFocused { get; set; }
     public bool InspectorPinned { get; set; }
     public bool InspectorHidden { get; set; }

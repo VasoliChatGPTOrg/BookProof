@@ -1,3 +1,5 @@
+using Avalonia.Input.Platform;
+using Avalonia.Input.TextInput;
 using BookProof.App.Dialogs.Proofing;
 
 internal sealed partial class GuiSuite
@@ -25,5 +27,46 @@ internal sealed partial class GuiSuite
         ReopenProject( studio, "autocorrect-list.bookproof" );
         Check( studio.State.AutocorrectRules.Any( rule => rule is { Language: "sr-Latn", Source: "knjgia", Replacement: "knjiga" } ) );
         studio.CloseTestSession();
+    }
+
+    private void CheckAutocorrectTyping()
+    {
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Typing</title></head><body><p id='typing'>Teh</p></body></html>";
+        var studio = OpenRevisionSource( source );
+        studio.State.AutocorrectRules = [ new( "en", "teh", "the" ) ];
+        var ( dialog, editing ) = OpenTextDialog<AutocorrectOptionsDialog>( studio, "autocorrect-options" );
+        Find<CheckBox>( dialog, "AutocorrectEnabled" ).IsChecked = true;
+        InvokeTextDialogButton( dialog, UiText.Apply, editing );
+        var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Teh", 3 );
+        code.Document.Insert( code.CaretOffset, " " );
+        Check( code.Text.Contains( "Teh ", StringComparison.Ordinal ) );
+        Execute( studio, "undo" );
+        PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Teh", 3 );
+
+        TypeSpace();
+        Check( code.Text.Contains( "The ", StringComparison.Ordinal ) );
+        Execute( studio, "undo" );
+        Check( code.Text == source );
+
+        Execute( studio, "view-design" );
+        var paragraph = DesignParagraphWithId( studio, "typing" );
+        paragraph.OpenEditor( 3, 3 );
+        var request = new TextInputMethodClientRequestedEventArgs
+        {
+            RoutedEvent = InputElement.TextInputMethodClientRequestedEvent
+        };
+        paragraph.Editor.RaiseEvent( request );
+        request.Client!.SetPreeditText( "æ", 1 );
+        TypeSpace();
+        Check( ( paragraph.Editor.Text ?? "" ).StartsWith( "Teh", StringComparison.Ordinal ) );
+        studio.CloseTestSession();
+
+        void TypeSpace()
+        {
+            studio.KeyPress( Key.Space, RawInputModifiers.None, PhysicalKey.Space, " " );
+            studio.KeyTextInput( " " );
+            studio.KeyRelease( Key.Space, RawInputModifiers.None, PhysicalKey.Space, " " );
+            Dispatcher.UIThread.RunJobs();
+        }
     }
 }

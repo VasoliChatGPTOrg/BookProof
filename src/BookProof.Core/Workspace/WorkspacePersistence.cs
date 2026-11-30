@@ -79,6 +79,7 @@ public sealed partial class WorkspaceState
         Bookmarks = BookBookmarks.Restore( saved?.Bookmarks ),
         DisabledProofingLanguages = ProofingLanguages.Restore( saved?.DisabledProofingLanguages ),
         AutocorrectRules = AutocorrectRule.Restore( saved?.AutocorrectRules ),
+        Autocorrect = saved?.Autocorrect ?? new(),
         InspectorPinned = saved?.InspectorPinned ?? false,
         NavigatorPinned = saved?.NavigatorPinned ?? false,
         InspectorHidden = saved?.InspectorHidden ?? false,

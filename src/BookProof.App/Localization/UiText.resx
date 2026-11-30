@@ -7137,4 +7137,16 @@ Suggestion: {4}</value>
   <data name="AutocorrectListInvalidEncoding" xml:space="preserve">
     <value>The imported replacement list must be UTF-8.</value>
   </data>
+  <data name="AutocorrectEnabled" xml:space="preserve">
+    <value>Enable autocorrect for typed words</value>
+  </data>
+  <data name="AutocorrectPreserveCase" xml:space="preserve">
+    <value>Preserve capitalization when matching a word</value>
+  </data>
+  <data name="AutocorrectIncludePunctuation" xml:space="preserve">
+    <value>Also correct before typed punctuation</value>
+  </data>
+  <data name="AutocorrectOptionsHelp" xml:space="preserve">
+    <value>These settings apply to this project and to its explicit replacement list.</value>
+  </data>
 </root>

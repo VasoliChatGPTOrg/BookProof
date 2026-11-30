@@ -367,6 +367,10 @@ public sealed partial class StudioWindow
         Views[ buffer.Side ].Editors[ buffer.Path ] = source;
         AttachCodeActivation( source, buffer );
         AttachCodeDraftSync( source, buffer, state );
+        if ( Session.BookFor( buffer.Side )?.FindDocument( buffer.Path ) is not null )
+        {
+            AttachCodeAutocorrect( source, buffer );
+        }
         return source;
     }
 

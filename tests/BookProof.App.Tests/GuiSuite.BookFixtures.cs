@@ -252,4 +252,7 @@ internal sealed partial class GuiSuite
         using var output = zip.CreateEntry( "project.json" ).Open();
         output.Write( Encoding.UTF8.GetBytes( node.ToJsonString() ) );
     }
+
+    private static EditableDesignParagraph DesignParagraphWithId( StudioWindow studio, string id ) =>
+        studio.EditorHost.GetVisualDescendants().OfType<EditableDesignParagraph>().Single( item => item.Tag is DocumentLocation location && location.ElementId == id );
 }

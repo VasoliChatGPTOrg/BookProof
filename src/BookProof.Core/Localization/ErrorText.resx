@@ -1532,4 +1532,7 @@ AFTER
   <data name="ConflictingAutocorrectRule" xml:space="preserve">
     <value>The word {0} has conflicting replacements for {1}.</value>
   </data>
+  <data name="AutocorrectTypedWord" xml:space="preserve">
+    <value>Correct a typed word</value>
+  </data>
 </root>

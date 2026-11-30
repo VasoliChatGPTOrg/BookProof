@@ -317,6 +317,10 @@ public sealed partial class StudioWindow
         var buffer = document.Buffer;
         var edit = new DesignParagraphTextBox( element, display );
         AttachDraftHistory( edit, buffer, EditorView.Design );
+        if ( element.LocalName != HtmlTags.Preformatted )
+        {
+            AttachDesignAutocorrect( edit, buffer, () => EffectiveLanguage( element ) );
+        }
         AttachDesignDraftMenu( edit, buffer );
         var cell = new EditableDesignParagraph( display, edit, () => document.IsCurrent && document.OwnsControl( blockIndex, edit ) && !edit.IsReadOnly );
 
