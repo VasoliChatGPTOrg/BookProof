@@ -17,8 +17,10 @@ internal sealed class ProofingDictionariesDialog : StudioDialog
         var language = TextField( "DictionaryLanguage", "", UiText.Language );
         var term = TextField( "DictionaryTerm", "", UiText.ProofingDictionaryTerm );
         var status = StudioControls.WrappedText( "" );
+        // The local functions below run only after the buttons exist; Remove is declared first because Display enables it.
+        Button? remove = null;
         var update = ActionButton( "DictionaryUpdate", UiText.ProofingDictionaryUpdate, UpdateEntry );
-        var remove = ActionButton( "DictionaryRemove", UiText.ProofingDictionaryRemove, RemoveEntry );
+        remove = ActionButton( "DictionaryRemove", UiText.ProofingDictionaryRemove, RemoveEntry );
         var add = ActionButton( "DictionaryNew",
             UiText.ProofingDictionaryNew,
             () =>
@@ -65,7 +67,11 @@ internal sealed class ProofingDictionariesDialog : StudioDialog
             var selected = Selected();
             language.Text = selected?.Language ?? "";
             term.Text = selected?.Text ?? "";
-            remove.IsEnabled = selected is not null;
+            if ( remove is not null )
+            {
+                remove.IsEnabled = selected is not null;
+            }
+
             status.Text = "";
         }
 
