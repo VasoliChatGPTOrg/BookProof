@@ -180,8 +180,10 @@ internal sealed partial class GuiSuite
         studio.KeyTextInput( "Next " );
         WaitForUi( () => buffer.Draft.Contains( "<li >Next Two</li>", StringComparison.Ordinal ) );
 
-        ClickDesignText( studio, DesignParagraphWithId( studio, "heading" ).Display, "Heading" );
-        KeyStroke( studio, Key.End, RawInputModifiers.None, PhysicalKey.End, null );
+        var heading = DesignParagraphWithId( studio, "heading" );
+        var headingEnd = heading.Editor.Text!.Length;
+        heading.OpenEditor( headingEnd, headingEnd );
+        Check( heading.Editor.IsKeyboardFocusWithin && heading.Editor.CaretIndex == headingEnd, "The caret did not reach the end of the heading." );
         PressDesignEnter( studio, buffer, "</h2><p></p>" );
         studio.KeyTextInput( "Body" );
         WaitForUi( () => buffer.Draft.Contains( "</h2><p>Body</p>", StringComparison.Ordinal ) );
@@ -226,7 +228,8 @@ internal sealed partial class GuiSuite
         var last = DesignParagraphWithId( studio, "last" ).Display;
         DragDesignText( studio, last, "Tail", first, "Beta" );
         var range = studio.State.ViewFor( BookSide.Revision, buffer.Path ).Selection;
-        Check( range is { Direction: SelectionDirection.Backward, Anchor.ElementId: "last", Active.ElementId: "first" } );
+        Check( range is { Direction: SelectionDirection.Backward, Anchor.ElementId: "last", Active.ElementId: "first" },
+            $"The backward drag produced {range}." );
         Check( first.SelectedText == "Beta" && last.SelectedText == "Last" );
 
         Execute( studio, "copy" );
@@ -255,6 +258,8 @@ internal sealed partial class GuiSuite
         DragDesignText( studio, first, "item", last, "item" );
 
         var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+        var selection = studio.State.ViewFor( BookSide.Revision, buffer.Path ).Selection;
+        Check( selection is { Anchor.ElementId: "first", Active.ElementId: "third" }, $"The drag produced {selection}." );
         XNamespace xhtml = XmlNamespaces.Xhtml;
         PressListButton( "ordered-list" );
         CheckList( HtmlTags.OrderedList );
@@ -278,7 +283,8 @@ internal sealed partial class GuiSuite
         {
             var document = XDocument.Parse( buffer.Draft );
             var list = document.Descendants( xhtml + tag ).Single();
-            Check( list.Elements( xhtml + HtmlTags.ListItem ).Select( item => item.Value ).SequenceEqual( [ "One item", "Two", "Third item" ] ) );
+            var items = list.Elements( xhtml + HtmlTags.ListItem ).Select( item => item.Value ).ToArray();
+            Check( items.SequenceEqual( [ "One item", "Two", "Third item" ] ), $"The list contains {string.Join( ", ", items )}." );
             Check( list.Descendants( xhtml + HtmlTags.Emphasis ).Single().Value == "item" && ( string? ) document.Descendants( xhtml + HtmlTags.Paragraph )
                 .Last().Attribute( "id" ) == "after" );
         }
