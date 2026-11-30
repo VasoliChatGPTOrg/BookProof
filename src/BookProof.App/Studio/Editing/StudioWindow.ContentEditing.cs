@@ -56,6 +56,7 @@ public sealed partial class StudioWindow
         }
         UpdateScriptFormattingState();
         UpdateProofingCounter();
+        _proofingDictionariesPanel?.Show( State.ProjectDictionary, _runtime.PersonalDictionary.Current );
     }
 
     private ContentSelection CaptureContentSelection() => ReadContentSelection( CaptureSourceContext );

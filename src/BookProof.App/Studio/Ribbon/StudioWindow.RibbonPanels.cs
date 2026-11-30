@@ -7,6 +7,7 @@ public sealed partial class StudioWindow
 {
     private readonly ( string Id, string Title, TabItem Tab, DockRegion Region )[] _ribbonToolPanes;
     private ProofingIssuesPanel? _proofingIssuesPanel;
+    private ProofingDictionariesPanel? _proofingDictionariesPanel;
     private readonly TextBlock _proofContext = ChromeText( string.Empty );
     private readonly TextBlock _proofLanguage = ChromeText( string.Empty );
     private readonly TextBlock _proofSelection = ChromeText( string.Empty );
@@ -53,6 +54,8 @@ public sealed partial class StudioWindow
                 actions.Children.Add( Cmd( "drafts", UiText.RibbonDrafts, "draft" ) );
                 break;
             case "dictionaries":
+                _proofingDictionariesPanel = new( _names );
+                actions.Children.Add( _proofingDictionariesPanel.Content );
                 actions.Children.Add( Cmd( "manage-dictionaries", UiText.RibbonManageDictionaries, "dictionary" ) );
                 actions.Children.Add( Cmd( "import-dictionary", UiText.RibbonImport, "download" ) );
                 actions.Children.Add( Cmd( "export-dictionary", UiText.RibbonExport, "upload" ) );
