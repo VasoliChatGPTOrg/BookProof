@@ -6,7 +6,7 @@ namespace BookProof.Core;
 /// <summary>Maps rendered text to literal XHTML ranges without rewriting the surrounding XML.</summary>
 internal sealed class DesignXhtmlSource( string source, IEnumerable<SourceElement> elements )
 {
-    private readonly record struct ElementRange( int OpenEnd, int CloseStart, string? EmptyName );
+    private readonly record struct ElementRange( int OpenEnd, int CloseStart, int End, string? EmptyName );
 
     private sealed record TextRange( int Start, int Length, string Original, string? EmptyName = null )
     {
@@ -20,35 +20,40 @@ internal sealed class DesignXhtmlSource( string source, IEnumerable<SourceElemen
     private sealed record BlockRanges( Dictionary<IText, TextRange> Text, TextRange Insertion );
 
     private readonly Dictionary<int, ElementRange> _elements = elements.ToDictionary( element => element.Start,
-        element => new ElementRange( element.OpenEnd, element.CloseStart, element.Empty ? element.Name : null ) );
+        element => new ElementRange( element.OpenEnd, element.CloseStart, element.End, element.Empty ? element.Name : null ) );
     private readonly Dictionary<IElement, BlockRanges?> _blocks = new( ReferenceEqualityComparer.Instance );
-    private readonly SortedDictionary<int, ( int Length, string Text )> _edits = [];
+    private readonly SortedDictionary<( int Offset, bool Replaces ), ( int Length, string Text )> _edits = [];
 
-    internal string Source => _edits.Count == 0 ? source : SourceText.Splice( source, _edits.Select( pair => ( pair.Key, pair.Value.Length, pair.Value.Text ) ) );
+    internal string Source => _edits.Count == 0 ? source : SourceText.Splice( source, _edits.Select( pair => ( pair.Key.Offset, pair.Value.Length, pair.Value.Text ) ) );
 
     internal bool CanEdit( IElement element ) => RangesFor( element ) is not null;
 
     internal int CurrentOffset( int original ) => original + _edits
-        .TakeWhile( edit => edit.Key < original )
+        .TakeWhile( edit => edit.Key.Offset < original )
         .Sum( edit => edit.Value.Text.Length - edit.Value.Length );
 
-    internal void SetText( IElement element, IText node, string value )
+    internal void SetText( IElement element, IText node, string value, int? insert = null )
     {
         var block = RangesFor( element ) ?? throw new BookOperationRefusedException( ErrorText.DesignMarkupRequiresCodeEditing );
         if ( !block.Text.TryGetValue( node, out var range ) )
         {
-            range = block.Insertion;
+            range = insert is { } offset ? new TextRange( offset, 0, "" ) : block.Insertion;
             block.Text.Add( node, range );
         }
+        var key = ( range.Start, range.Length > 0 );
         if ( value == range.Original )
         {
-            _edits.Remove( range.Start );
+            _edits.Remove( key );
         }
         else
         {
-            _edits[ range.Start ] = ( range.Length, range.Encode( value ) );
+            _edits[ key ] = ( range.Length, range.Encode( value ) );
         }
     }
+
+    internal int EndOf( int original ) => _elements[ original ].End;
+
+    internal void RemoveBreak( int original ) => _edits[ ( original, true ) ] = ( EndOf( original ) - original, "" );
 
     private BlockRanges? RangesFor( IElement element )
     {

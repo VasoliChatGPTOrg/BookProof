@@ -33,6 +33,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Design types at a single click inside styled text beyond a rendered line break", CheckDesignPointerTyping );
+        Test( "Design Enter splits nested markup and Shift-Enter inserts an editable semantic break", CheckDesignParagraphKeys );
 
         Test( "Design edits a cross-inline selection using clipboard and Serbian IME input",
             () =>
@@ -46,7 +47,7 @@ internal sealed partial class GuiSuite
             KeyStroke( studio, Key.F2, RawInputModifiers.None, PhysicalKey.F2, null );
             var editor = paragraph.Editor;
             Check( editor.IsKeyboardFocusWithin, "F2 did not enter the paragraph editor" );
-            Check( editor.SelectedText == "ćžšđЉЊЋ", "The cross-inline selection changed when editing began" );
+            Check( editor.SelectedText == "ćžšđ\nЉЊЋ", "The cross-inline selection changed when editing began" );
 
             var clipboard = studio.Clipboard!;
             KeyStroke( studio, Key.C, RawInputModifiers.Control, PhysicalKey.C, "c" );
@@ -58,7 +59,7 @@ internal sealed partial class GuiSuite
             WaitForUi( () => editor.Text == "Start čЏ finish." );
             var cut = clipboard.TryGetTextAsync();
             Pump( cut );
-            Check( cut.GetAwaiter().GetResult() == "ćžšđЉЊЋ", "Cut lost part of the selected Unicode text" );
+            Check( cut.GetAwaiter().GetResult()?.Replace( "\r\n", "\n", StringComparison.Ordinal ) == "ćžšđ\nЉЊЋ", "Cut lost part of the selected Unicode text" );
 
             Pump( clipboard.SetTextAsync( "Đorđe и Његош" ) );
             ( ( ScriptedClipboard ) studio.ClipboardService ).Read = () => new WorkspaceClipboard().ReadAsync( studio, CancellationToken.None );
@@ -94,7 +95,7 @@ internal sealed partial class GuiSuite
             var source = XDocument.Parse( code.Text );
             Check( source.Descendants( xhtml + HtmlTags.Strong ).Single().Value == "čĐorđe и Његошђ", "Editing changed the strong span" );
             Check( source.Descendants( xhtml + HtmlTags.Emphasis ).Single().Value == "Џ", "Editing changed the remaining emphasis" );
-            Check( source.Descendants( xhtml + HtmlTags.LineBreak ).Count() == 1, "Editing removed the line-break element" );
+            Check( source.Descendants( xhtml + HtmlTags.LineBreak ).Count() == 0, "Cut left the selected line-break element in the paragraph" );
             studio.CloseTestSession();
         } );
 
@@ -124,16 +125,7 @@ internal sealed partial class GuiSuite
     private void CheckDesignPointerTyping()
     {
         var ( studio, buffer, paragraph ) = OpenDesignInput();
-        var display = paragraph.Display;
-        display.BringIntoView();
-        studio.UpdateLayout();
-        var shown = RenderedParagraphText( display );
-        var shownOffset = shown.IndexOf( "Њ", StringComparison.Ordinal );
-        var caret = display.TextLayout.HitTestTextPosition( shownOffset );
-        var position = new Point( caret.X + 0.1, caret.Y + caret.Height / 2 );
-        var pointer = display.TranslatePoint( position, studio )!.Value;
-        studio.MouseDown( pointer, MouseButton.Left );
-        studio.MouseUp( pointer, MouseButton.Left );
+        ClickDesignText( studio, paragraph.Display, "Њ" );
 
         var editor = paragraph.Editor;
         Check( editor.IsKeyboardFocusWithin, "A single click did not focus the paragraph editor" );
@@ -147,6 +139,48 @@ internal sealed partial class GuiSuite
         Check( draft.Descendants( xhtml + HtmlTags.Emphasis ).Single().Value == "Љ ново ЊЋЏ" );
         Check( studio.Views[ BookSide.Revision ].Editors[ buffer.Path ].Text == buffer.Draft );
         studio.CloseTestSession();
+    }
+
+    private void CheckDesignParagraphKeys()
+    {
+        const string paragraphSource = """<p id="typing" class="text" lang="en"><em id="unique">Alphabeta</em></p>""";
+        const string source = """<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Keys</title></head><body>""" + paragraphSource + "</body></html>";
+        var studio = OpenRevisionSource( source );
+        Execute( studio, "current-html", "view-design" );
+        var paragraph = DesignParagraphWithId( studio, "typing" );
+        ClickDesignText( studio, paragraph.Display, "beta" );
+        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+        KeyStroke( studio, Key.Enter, RawInputModifiers.Shift, PhysicalKey.Enter, null );
+        WaitForUi( () => buffer.Draft.Contains( "Alpha<br/>beta", StringComparison.Ordinal ) && DesignParagraphWithId( studio, "typing" ).Editor.IsKeyboardFocusWithin );
+        var lineEditor = DesignParagraphWithId( studio, "typing" ).Editor;
+        Check( lineEditor.Text == "Alpha\nbeta" && lineEditor.CaretIndex == "Alpha\n".Length );
+        studio.KeyTextInput( "Next " );
+        WaitForUi( () => buffer.Draft.Contains( "Alpha<br/>Next beta", StringComparison.Ordinal ) );
+
+        KeyStroke( studio, Key.Enter, RawInputModifiers.None, PhysicalKey.Enter, null );
+        WaitForUi( () => buffer.Draft.Contains( "Next </em></p><p", StringComparison.Ordinal ) );
+        XNamespace xhtml = XmlNamespaces.Xhtml;
+        var paragraphs = XDocument.Parse( buffer.Draft ).Descendants( xhtml + HtmlTags.Paragraph ).ToArray();
+        Check( paragraphs.Length == 2 && paragraphs[ 0 ].Descendants( xhtml + HtmlTags.LineBreak ).Count() == 1 );
+        Check( paragraphs[ 1 ].Attribute( "class" )?.Value == "text" && paragraphs[ 1 ].Attribute( "lang" )?.Value == "en" );
+        Check( paragraphs[ 1 ].Attribute( "id" ) is null && paragraphs[ 1 ].Element( xhtml + HtmlTags.Emphasis )?.Attribute( "id" ) is null );
+        Check( paragraphs[ 1 ].Value == "beta" );
+        Execute( studio, "undo" );
+        Check( buffer.Draft.Contains( "Alpha<br/>Next beta", StringComparison.Ordinal ) );
+        studio.CloseTestSession();
+    }
+
+    private static void ClickDesignText( StudioWindow studio, SelectableTextBlock display, string marker )
+    {
+        display.BringIntoView();
+        studio.UpdateLayout();
+        var shown = RenderedParagraphText( display );
+        var shownOffset = shown.IndexOf( marker, StringComparison.Ordinal );
+        var caret = display.TextLayout.HitTestTextPosition( shownOffset );
+        var position = new Point( caret.X + 0.1, caret.Y + caret.Height / 2 );
+        var pointer = display.TranslatePoint( position, studio )!.Value;
+        studio.MouseDown( pointer, MouseButton.Left );
+        studio.MouseUp( pointer, MouseButton.Left );
     }
 
     private static string RenderedParagraphText( SelectableTextBlock display ) =>

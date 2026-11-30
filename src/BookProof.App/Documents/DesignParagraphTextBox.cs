@@ -30,7 +30,7 @@ internal sealed partial class DesignParagraphTextBox : TextBox
         Classes.Add( "studio-design-paragraph" );
         IsUndoEnabled = false;
         ClearSelectionOnLostFocus = false;
-        Text = element.TextContent;
+        Text = DesignDocument.EditingText( element );
         FontFamily = display.FontFamily;
         FontSize = display.FontSize;
         FontWeight = display.FontWeight;
@@ -44,7 +44,7 @@ internal sealed partial class DesignParagraphTextBox : TextBox
         TextWrapping = display.TextWrapping;
         LineHeight = display.LineHeight;
         Guides = ( display as DesignTextBlock )?.Guides;
-        AcceptsReturn = true;
+        AcceptsReturn = element.LocalName == HtmlTags.Preformatted;
         IsVisible = false;
         RefreshInlineStyles( element );
     }
@@ -52,8 +52,7 @@ internal sealed partial class DesignParagraphTextBox : TextBox
     internal void RefreshInlineStyles( IElement element )
     {
         var spans = new List<DesignInlineSpan>();
-        var start = 0;
-        foreach ( var node in DesignDocument.TextNodes( element ) )
+        foreach ( var ( node, start ) in DesignDocument.EditingTextNodes( element ) )
         {
             var end = start + node.Data.Length;
             if ( start < end )
@@ -61,7 +60,6 @@ internal sealed partial class DesignParagraphTextBox : TextBox
                 var ( weight, slant, decorations, baseline ) = DesignTextRenderer.InlineTypography( node, element );
                 spans.Add( new( start, end, weight, slant, decorations, baseline ) );
             }
-            start = end;
         }
 
         InlineStyles = spans;

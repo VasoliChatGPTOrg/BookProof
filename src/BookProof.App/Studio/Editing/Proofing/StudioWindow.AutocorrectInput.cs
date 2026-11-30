@@ -38,7 +38,7 @@ public sealed partial class StudioWindow
 
     private void AttachDesignAutocorrect( DesignParagraphTextBox editor, SourceBuffer buffer, Func<string?> language ) =>
         AttachTypedAutocorrect( editor,
-            () => editor.GetVisualDescendants().OfType<TextPresenter>().Any( presenter => !string.IsNullOrEmpty( presenter.PreeditText ) ),
+            () => DesignCompositionActive( editor ),
             boundary =>
         {
             if ( _rendering || buffer.Error is not null || buffer.ReadOnly || editor.IsReadOnly || editor.SelectionStart != editor.SelectionEnd )
@@ -52,6 +52,9 @@ public sealed partial class StudioWindow
             editor.CaretIndex = editor.SelectionStart = editor.SelectionEnd = change.Start + change.After.Length;
             return true;
         } );
+
+    private static bool DesignCompositionActive( Control editor ) =>
+        editor.GetVisualDescendants().OfType<TextPresenter>().Any( presenter => !string.IsNullOrEmpty( presenter.PreeditText ) );
 
     private static void AttachTypedAutocorrect( Control editor, Func<bool> composing, Func<string, bool> replace )
     {

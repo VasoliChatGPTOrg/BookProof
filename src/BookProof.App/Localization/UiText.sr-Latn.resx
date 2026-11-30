@@ -7149,4 +7149,10 @@ Predlog: {4}</value>
   <data name="AutocorrectOptionsHelp" xml:space="preserve">
     <value>Ova podešavanja važe za ovaj projekat i njegovu listu zamena.</value>
   </data>
+  <data name="DesignParagraphBreakInserted" xml:space="preserve">
+    <value>Umetnut je prelom pasusa.</value>
+  </data>
+  <data name="DesignSoftBreakInserted" xml:space="preserve">
+    <value>Umetnut je prelom reda.</value>
+  </data>
 </root>

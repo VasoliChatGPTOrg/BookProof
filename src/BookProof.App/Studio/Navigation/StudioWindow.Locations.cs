@@ -51,17 +51,19 @@ public sealed partial class StudioWindow
         new SourceSelection( anchor, active ).Restore( editor );
     }
 
-    private void CaptureDesignSelection( SourceBuffer buffer, int index, string? id, int anchor, int active, int textLength )
+    private void CaptureDesignSelection( SourceBuffer buffer, int index, string? id, int anchor, int active, int textLength, int? anchorSource = null, int? activeSource = null )
     {
         var state = State.ViewFor( buffer.Side, buffer.Path );
         state.ActiveSubview = EditorView.Design;
         state.Selection = new( new( buffer.Side, buffer.Path, string.IsNullOrEmpty( id ) ? null : id, Math.Clamp( anchor, 0, textLength ) )
         {
-            BlockIndex = index
+            BlockIndex = index,
+            SourceOffset = anchorSource
         },
             new( buffer.Side, buffer.Path, string.IsNullOrEmpty( id ) ? null : id, Math.Clamp( active, 0, textLength ) )
             {
-                BlockIndex = index
+                BlockIndex = index,
+                SourceOffset = activeSource
             } );
         state.Position = state.Selection.Active;
         LinkDesignSelection( buffer );

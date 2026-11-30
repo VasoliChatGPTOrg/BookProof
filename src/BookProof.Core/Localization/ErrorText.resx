@@ -1541,4 +1541,7 @@ AFTER
   <data name="AutocorrectTypedWord" xml:space="preserve">
     <value>Correct a typed word</value>
   </data>
+  <data name="DesignParagraphBreakUnavailable" xml:space="preserve">
+    <value>This selection cannot be split or given a line break in Design.</value>
+  </data>
 </root>

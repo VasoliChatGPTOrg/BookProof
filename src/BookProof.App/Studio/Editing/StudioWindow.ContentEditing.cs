@@ -290,6 +290,6 @@ public sealed partial class StudioWindow
         if ( selection?.Active.BlockIndex is not { } index || selection.Anchor.BlockIndex != index ||
             !Views[ buffer.Side ].TryGetDesignBlock( ( buffer.Path, index ), out var control ) || control is not EditableDesignParagraph paragraph )
             return;
-        paragraph.OpenEditor( selection.Anchor.TextOffset, selection.Active.TextOffset );
+        paragraph.OpenEditor( selection.Anchor.TextOffset, selection.Active.TextOffset, selection.Anchor.SourceOffset, selection.Active.SourceOffset );
     }
 }

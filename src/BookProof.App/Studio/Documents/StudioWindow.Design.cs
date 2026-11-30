@@ -322,7 +322,11 @@ public sealed partial class StudioWindow
             AttachDesignAutocorrect( edit, buffer, () => EffectiveLanguage( element ) );
         }
         AttachDesignDraftMenu( edit, buffer );
-        var cell = new EditableDesignParagraph( display, edit, () => buffer.Error is null && document.IsCurrent && document.OwnsControl( blockIndex, edit ) && !edit.IsReadOnly );
+        var cell = new EditableDesignParagraph( display,
+            edit,
+            () => buffer.Error is null && document.IsCurrent && document.OwnsControl( blockIndex, edit ) && !edit.IsReadOnly,
+            ( text, source ) => document.Model.EditingOffset( element, text, source ) );
+        AttachDesignParagraphKeys( edit, document, element );
 
         void RememberEditorSelection()
         {
@@ -331,7 +335,9 @@ public sealed partial class StudioWindow
             var start = Math.Min( edit.SelectionStart, edit.SelectionEnd );
             var end = Math.Max( edit.SelectionStart, edit.SelectionEnd );
             var anchor = start == end ? edit.CaretIndex : edit.CaretIndex <= start ? end : start;
-            CaptureDesignSelection( buffer, blockIndex, element.Id, anchor, edit.CaretIndex, element.TextContent.Length );
+            var first = document.Model.EditingPosition( element, anchor );
+            var last = document.Model.EditingPosition( element, edit.CaretIndex );
+            CaptureDesignSelection( buffer, blockIndex, element.Id, first.TextOffset, last.TextOffset, element.TextContent.Length, first.SourceOffset, last.SourceOffset );
         }
         edit.PropertyChanged += ( _, args ) =>
         {
@@ -371,7 +377,7 @@ public sealed partial class StudioWindow
     private void UpdateDesignDraft( RenderedDesignDocument document, IElement element, DesignParagraphTextBox edit, int blockIndex, Action rememberSelection )
     {
         var text = edit.Text ?? "";
-        if ( !document.IsOpen || !document.OwnsControl( blockIndex, edit ) || _rendering || text == element.TextContent )
+        if ( !document.IsOpen || !document.OwnsControl( blockIndex, edit ) || _rendering || text == DesignDocument.EditingText( element ) )
             return;
         if ( !document.IsCurrent )
         {
@@ -380,7 +386,7 @@ public sealed partial class StudioWindow
             return;
         }
 
-        document.Model.ReplaceBlockText( element, text );
+        document.Model.ReplaceEditingText( element, text );
         edit.RefreshInlineStyles( element );
         _designChanging = document.Buffer;
         try

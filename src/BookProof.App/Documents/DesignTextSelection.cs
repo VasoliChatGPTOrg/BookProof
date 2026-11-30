@@ -5,12 +5,15 @@ namespace BookProof.App.Documents;
 /// <summary>Translates between rendered text positions and XHTML text offsets.</summary>
 internal static class DesignTextSelection
 {
-    internal static int OffsetAt( SelectableTextBlock display, Point point )
+    internal static int EditorOffsetAt( SelectableTextBlock display, Point point )
     {
         var padding = display.Padding;
         var hit = display.TextLayout.HitTestPoint( point - new Point( padding.Left, padding.Top ) );
-        return TextOffset( display, hit.TextPosition );
+        return EditorOffset( display, hit.TextPosition );
     }
+
+    internal static int EditorOffset( SelectableTextBlock display, int offset ) =>
+        offset - LineBreaks( display ).TakeWhile( item => item.Display < offset ).Count() * ( Environment.NewLine.Length - 1 );
 
     internal static int TextOffset( SelectableTextBlock display, int offset ) =>
         offset - LineBreaks( display )

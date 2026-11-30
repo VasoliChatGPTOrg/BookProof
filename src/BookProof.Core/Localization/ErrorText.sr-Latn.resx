@@ -1541,4 +1541,7 @@ POSLE
   <data name="AutocorrectTypedWord" xml:space="preserve">
     <value>Ispravi ukucanu reč</value>
   </data>
+  <data name="DesignParagraphBreakUnavailable" xml:space="preserve">
+    <value>Ovaj izbor nije moguće podeliti niti u njega umetnuti prelom reda u prikazu dizajna.</value>
+  </data>
 </root>

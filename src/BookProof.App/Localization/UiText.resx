@@ -7149,4 +7149,10 @@ Suggestion: {4}</value>
   <data name="AutocorrectOptionsHelp" xml:space="preserve">
     <value>These settings apply to this project and to its explicit replacement list.</value>
   </data>
+  <data name="DesignParagraphBreakInserted" xml:space="preserve">
+    <value>Paragraph break inserted.</value>
+  </data>
+  <data name="DesignSoftBreakInserted" xml:space="preserve">
+    <value>Line break inserted.</value>
+  </data>
 </root>

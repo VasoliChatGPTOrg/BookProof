@@ -6,7 +6,7 @@ using System.Xml;
 namespace BookProof.Core;
 
 /// <summary>Local XHTML editing surface. Text operations retain existing inline nodes and IDs.</summary>
-public sealed class DesignDocument : IDisposable
+public sealed partial class DesignDocument : IDisposable
 {
     private readonly IDocument _document;
     private readonly Dictionary<int, int> _sourceEnds;
@@ -272,10 +272,10 @@ public sealed class DesignDocument : IDisposable
     private int SourceOffsetForText( int start, int end, int wanted, bool preferPrevious )
     {
         var count = 0;
-        var last = start;
+        var last = MarkupEnd( start, end );
         for ( var i = start; i < end; )
         {
-            if ( preferPrevious && count > 0 && count >= wanted )
+            if ( preferPrevious && i >= last && count >= wanted )
                 return i;
             if ( _source[ i ] == '<' )
             {

@@ -48,8 +48,11 @@ internal sealed class EditableDesignParagraph : Grid
     internal SelectableTextBlock Display { get; }
     internal TextBox Editor { get; }
 
-    internal EditableDesignParagraph( SelectableTextBlock display, TextBox editor, Func<bool> canEdit )
+    private readonly Func<int, int?, int> _editingOffset;
+
+    internal EditableDesignParagraph( SelectableTextBlock display, TextBox editor, Func<bool> canEdit, Func<int, int?, int> editingOffset )
     {
+        _editingOffset = editingOffset;
         Display = display;
         Editor = editor;
         Tag = display.Tag;
@@ -65,7 +68,7 @@ internal sealed class EditableDesignParagraph : Grid
         void RememberPress( object? sender, PointerPressedEventArgs args )
         {
             click = args.KeyModifiers == KeyModifiers.None && args.GetCurrentPoint( display ).Properties.IsLeftButtonPressed && canEdit()
-                ? ( args.Pointer, DesignTextSelection.OffsetAt( display, args.GetPosition( display ) ) ) : null;
+                ? ( args.Pointer, DesignTextSelection.EditorOffsetAt( display, args.GetPosition( display ) ) ) : null;
         }
 
         void EditAtPointer( object? sender, PointerReleasedEventArgs args )
@@ -75,10 +78,10 @@ internal sealed class EditableDesignParagraph : Grid
             if ( press is not { } start || start.Pointer != args.Pointer || args.InitialPressMouseButton != MouseButton.Left ||
                 args.KeyModifiers != KeyModifiers.None || display.SelectionStart != display.SelectionEnd || !canEdit() )
                 return;
-            var offset = DesignTextSelection.OffsetAt( display, args.GetPosition( display ) );
+            var offset = DesignTextSelection.EditorOffsetAt( display, args.GetPosition( display ) );
             if ( start.Offset != offset )
                 return;
-            OpenEditor( offset, offset );
+            OpenAtOffsets( offset, offset );
             args.Handled = true;
         }
 
@@ -86,16 +89,19 @@ internal sealed class EditableDesignParagraph : Grid
         {
             if ( args.Key != Key.F2 || args.KeyModifiers != KeyModifiers.None || !canEdit() )
                 return;
-            var anchor = DesignTextSelection.TextOffset( display, display.SelectionStart );
-            var caret = DesignTextSelection.TextOffset( display, display.SelectionEnd );
-            OpenEditor( anchor, caret );
+            var anchor = DesignTextSelection.EditorOffset( display, display.SelectionStart );
+            var caret = DesignTextSelection.EditorOffset( display, display.SelectionEnd );
+            OpenAtOffsets( anchor, caret );
             args.Handled = true;
         }
     }
 
     internal static SelectableTextBlock? DisplayOf( Control? target ) => target is EditableDesignParagraph editable ? editable.Display : target as SelectableTextBlock;
 
-    internal void OpenEditor( int anchor, int caret )
+    internal void OpenEditor( int anchor, int caret, int? anchorSource = null, int? caretSource = null ) =>
+        OpenAtOffsets( _editingOffset( anchor, anchorSource ), _editingOffset( caret, caretSource ) );
+
+    private void OpenAtOffsets( int anchor, int caret )
     {
         Display.IsVisible = false;
         Editor.IsVisible = true;
