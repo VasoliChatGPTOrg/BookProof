@@ -36,6 +36,7 @@ internal sealed partial class GuiSuite
         Test( "The Home list buttons apply one semantic list to a native multi-paragraph selection", CheckDesignListRange );
         Test( "Design pointer selection spans blocks in reverse, copies text and replaces the range atomically", CheckCrossBlockDesignSelection );
         Test( "Design Backspace and Delete join sibling paragraphs and retain the referenced anchor", CheckDesignParagraphMerge );
+        Test( "Design Enter respects an ordered list and creates a paragraph after a heading", CheckContextualDesignEnter );
         Test( "Design Enter splits nested markup and Shift-Enter inserts an editable semantic break", CheckDesignParagraphKeys );
 
         Test( "Design edits a cross-inline selection using clipboard and Serbian IME input",
@@ -148,11 +149,9 @@ internal sealed partial class GuiSuite
     {
         const string paragraphSource = """<p id="typing" class="text" lang="en"><em id="unique">Alphabeta</em></p>""";
         const string source = """<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Keys</title></head><body>""" + paragraphSource + "</body></html>";
-        var studio = OpenRevisionSource( source );
-        Execute( studio, "current-html", "view-design" );
+        var ( studio, buffer ) = OpenDesignChapter( source );
         var paragraph = DesignParagraphWithId( studio, "typing" );
         ClickDesignText( studio, paragraph.Display, "beta" );
-        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
         KeyStroke( studio, Key.Enter, RawInputModifiers.Shift, PhysicalKey.Enter, null );
         WaitForUi( () => buffer.Draft.Contains( "Alpha<br/>beta", StringComparison.Ordinal ) && DesignParagraphWithId( studio, "typing" ).Editor.IsKeyboardFocusWithin );
         var lineEditor = DesignParagraphWithId( studio, "typing" ).Editor;
@@ -160,8 +159,7 @@ internal sealed partial class GuiSuite
         studio.KeyTextInput( "Next " );
         WaitForUi( () => buffer.Draft.Contains( "Alpha<br/>Next beta", StringComparison.Ordinal ) );
 
-        KeyStroke( studio, Key.Enter, RawInputModifiers.None, PhysicalKey.Enter, null );
-        WaitForUi( () => buffer.Draft.Contains( "Next </em></p><p", StringComparison.Ordinal ) );
+        PressDesignEnter( studio, buffer, "Next </em></p><p" );
         XNamespace xhtml = XmlNamespaces.Xhtml;
         var paragraphs = XDocument.Parse( buffer.Draft ).Descendants( xhtml + HtmlTags.Paragraph ).ToArray();
         Check( paragraphs.Length == 2 && paragraphs[ 0 ].Descendants( xhtml + HtmlTags.LineBreak ).Count() == 1 );
@@ -173,12 +171,29 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
     }
 
+    private void CheckContextualDesignEnter()
+    {
+        const string source = """<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Contexts</title></head><body><h2 id="heading">Heading</h2><ol start="4"><li id="item">OneTwo</li></ol></body></html>""";
+        var ( studio, buffer ) = OpenDesignChapter( source );
+        ClickDesignText( studio, DesignParagraphWithId( studio, "item" ).Display, "Two" );
+        PressDesignEnter( studio, buffer, "</li><li >Two" );
+        studio.KeyTextInput( "Next " );
+        WaitForUi( () => buffer.Draft.Contains( "<li >Next Two</li>", StringComparison.Ordinal ) );
+
+        ClickDesignText( studio, DesignParagraphWithId( studio, "heading" ).Display, "Heading" );
+        KeyStroke( studio, Key.End, RawInputModifiers.None, PhysicalKey.End, null );
+        PressDesignEnter( studio, buffer, "</h2><p></p>" );
+        studio.KeyTextInput( "Body" );
+        WaitForUi( () => buffer.Draft.Contains( "</h2><p>Body</p>", StringComparison.Ordinal ) );
+        Execute( studio, "view-split" );
+        Check( studio.Views[ BookSide.Revision ].Editors[ buffer.Path ].Text == buffer.Draft );
+        studio.CloseTestSession();
+    }
+
     private void CheckDesignParagraphMerge()
     {
         const string source = """<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Merge</title></head><body><blockquote><p id="left"><em>Alpha</em></p><p id="right"><strong>Beta</strong></p></blockquote><p><a href="#right">Jump</a></p></body></html>""";
-        var studio = OpenRevisionSource( source );
-        Execute( studio, "current-html", "view-design" );
-        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+        var ( studio, buffer ) = OpenDesignChapter( source );
         var caret = DesignParagraphWithId( studio, "right" );
         ClickDesignText( studio, caret.Display, "Beta" );
         KeyStroke( studio, Key.Back, RawInputModifiers.None, PhysicalKey.Backspace, null );
@@ -267,6 +282,20 @@ internal sealed partial class GuiSuite
             Check( list.Descendants( xhtml + HtmlTags.Emphasis ).Single().Value == "item" && ( string? ) document.Descendants( xhtml + HtmlTags.Paragraph )
                 .Last().Attribute( "id" ) == "after" );
         }
+    }
+
+    private ( StudioWindow Studio, SourceBuffer Buffer ) OpenDesignChapter( string source )
+    {
+        var studio = OpenRevisionSource( source );
+        Execute( studio, "current-html", "view-design" );
+        return ( studio, studio.Session.Open( BookSide.Revision, "book.xhtml" ) );
+    }
+
+    private void PressDesignEnter( StudioWindow studio, SourceBuffer buffer, string result )
+    {
+        KeyStroke( studio, Key.Enter, RawInputModifiers.None, PhysicalKey.Enter, null );
+        WaitForUi( () => buffer.Draft.Contains( result, StringComparison.Ordinal ) &&
+            studio.EditorHost.GetVisualDescendants().OfType<DesignParagraphTextBox>().Any( editor => editor.IsKeyboardFocusWithin ) );
     }
 
     private static void DragDesignText( StudioWindow studio, SelectableTextBlock first, string firstMarker, SelectableTextBlock last, string lastMarker )

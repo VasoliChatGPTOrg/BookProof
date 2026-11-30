@@ -84,10 +84,18 @@ public sealed partial class DesignDocument : IDisposable
         }
     }
 
-    internal static IReadOnlyList<IElement> GetBlocks( IDocument document ) => document.Body?.QuerySelectorAll( HtmlGrammar.DesignBlockSelector )
-        .Where( e => !e.QuerySelectorAll( HtmlGrammar.DesignBlockSelector ).Any() )
-        .Where( e => !e.Ancestors<IElement>().Any( a => HtmlGrammar.DesignExcludedContainers.Contains( a.LocalName ) || a.HasAttribute( MarkupAttributes.Hidden ) ) )
+    private static readonly string ContextBlockSelector = string.Join( ",",
+        HtmlGrammar.ContextTextBlocks.Concat( HtmlGrammar.ContextParagraphContainers ).Distinct( StringComparer.Ordinal ) );
+
+    internal static IReadOnlyList<IElement> GetBlocks( IDocument document ) => document.Body?.QuerySelectorAll( ContextBlockSelector )
+        .Where( RenderedBlock )
+        .Where( element => !element.QuerySelectorAll( ContextBlockSelector ).Any( RenderedBlock ) )
+        .Where( element => !element.Ancestors<IElement>().Any( parent => HtmlGrammar.DesignExcludedContainers.Contains( parent.LocalName ) ||
+            parent.HasAttribute( MarkupAttributes.Hidden ) ) )
         .ToList() ?? [];
+
+    private static bool RenderedBlock( IElement element ) => element.NamespaceUri == XmlNamespaces.Xhtml &&
+        ( HtmlGrammar.ContextTextBlocks.Contains( element.LocalName ) || !string.IsNullOrWhiteSpace( element.TextContent ) );
 
     internal static IElement[] RequireBlocks( IReadOnlyList<IElement> blocks, IEnumerable<int> indices )
     {

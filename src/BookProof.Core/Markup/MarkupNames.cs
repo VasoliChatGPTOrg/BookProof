@@ -58,6 +58,8 @@ public static class HtmlTags
     public const string TableColumn = "col";
     public const string Preformatted = "pre";
     public const string Code = "code";
+    public const string Keyboard = "kbd";
+    public const string Sample = "samp";
     public const string Abbr = "abbr";
     public const string Strikethrough = "s";
     public const string Underline = "u";
@@ -89,6 +91,7 @@ public static class MarkupAttributes
     public const string Src = "src";
     public const string Alt = "alt";
     public const string Title = "title";
+    public const string Direction = "dir";
     public const string Lang = "lang";
     public const string XmlLang = "xml:lang";
     public const string EpubType = "epub:type";

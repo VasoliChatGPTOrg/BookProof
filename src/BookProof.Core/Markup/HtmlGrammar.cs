@@ -14,6 +14,8 @@ public static class HtmlGrammar
         HtmlTags.Underline,
         HtmlTags.Strikethrough,
         HtmlTags.Code,
+        HtmlTags.Keyboard,
+        HtmlTags.Sample,
         HtmlTags.Quote,
         HtmlTags.Superscript,
         HtmlTags.Subscript,
@@ -78,6 +80,9 @@ public static class HtmlGrammar
         HtmlTags.TableHeader
     ] );
     public static ImmutableArray<string> DesignBlocks { get; } = [ .. Headings, HtmlTags.Paragraph, HtmlTags.ListItem, HtmlTags.Blockquote, HtmlTags.Preformatted, HtmlTags.TableCell, HtmlTags.TableHeader, HtmlTags.FigureCaption ];
+    public static ImmutableArray<string> ContextParagraphContainers { get; } = [ HtmlTags.Div, HtmlTags.Section, HtmlTags.Article, HtmlTags.Aside,
+        HtmlTags.Main, HtmlTags.Header, HtmlTags.Footer, HtmlTags.Blockquote, HtmlTags.TableCell, HtmlTags.TableHeader ];
+    public static ImmutableArray<string> ContextTextBlocks { get; } = [ .. DesignBlocks, HtmlTags.DescriptionTerm, HtmlTags.DescriptionDetail, HtmlTags.Caption ];
     public static ImmutableArray<string> StyleBlocks { get; } = [ .. Paragraphs, HtmlTags.Blockquote ];
     public static FrozenSet<string> DesignExcludedContainers { get; } = Set( [ HtmlTags.Script, HtmlTags.Style, HtmlTags.Template ] );
     public static FrozenSet<string> DesignSupportedElements { get; } = Set( [ .. Phrasing,

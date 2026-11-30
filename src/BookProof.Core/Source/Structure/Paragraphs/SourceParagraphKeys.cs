@@ -1,73 +1,68 @@
 namespace BookProof.Core;
 
-/// <summary>Edits paragraph boundaries without serializing untouched XHTML.</summary>
+/// <summary>Edits legal XHTML text units without serializing untouched source.</summary>
 public static partial class SourceParagraphKeys
 {
     public static SourceStructureResult Break( string source, int anchor, int active, bool soft, CancellationToken ct = default )
     {
         SourceStructure.CheckRange( source, anchor, active, ct );
-        var elements = SourceXml.Read( source, ct ).ToArray();
         var ( start, end ) = SourceTextRuns.Bounds( source, anchor, active );
+        var elements = SourceXml.Read( source, ct ).ToArray();
         var block = BlockAt( elements, start );
-        if ( block is not null && end > block.CloseStart )
+        if ( block is null )
+        {
+            throw Refused();
+        }
+        if ( end > block.CloseStart )
         {
             var reduced = ReplaceAcrossBlocks( source, anchor, active, "", ct );
             return Break( reduced.Text, reduced.Anchor, reduced.Active, soft, ct );
         }
-        if ( block is null || !AllowsBreak( block, soft ) || elements.Any( element => element.Start < end && start < element.End &&
-            ( element.IsSemanticReference || element.Namespace != XmlNamespaces.Xhtml ) && element.Depth > block.Depth ) )
-        {
-            throw new InvalidDataException( ErrorText.DesignParagraphBreakUnavailable );
-        }
 
         var runs = SourceTextRuns.Read( source, start, end, ct );
-        var ancestors = InlineAt( elements, block, start );
-        if ( ancestors.Any( element => element.Namespace != XmlNamespaces.Xhtml || element.IsSemanticReference ||
-            !HtmlGrammar.EditableInline.Contains( element.Local ) && element.Local != HtmlTags.Anchor ) )
+        if ( elements.Any( item => item.Depth > block.Depth && item.Start < end && start < item.End &&
+            ( item.IsSemanticReference || item.Namespace != XmlNamespaces.Xhtml || IsIdentityElement( item ) && start <= item.Start && end >= item.End ) ) )
         {
-            throw new InvalidDataException( ErrorText.DesignParagraphBreakUnavailable );
+            throw Refused();
+        }
+        if ( start != end )
+        {
+            var deleted = runs.Where( run => run.Start < end && start < run.End ).Select( run =>
+            {
+                var from = Math.Max( start, run.Start );
+                return ( from, Math.Min( end, run.End ) - from, "" );
+            } );
+            var breaks = elements.Where( item => item.Name == NameIn( block, HtmlTags.LineBreak ) && item.AttributeCount == 0 &&
+                start <= item.Start && item.End <= end ).Select( item => ( item.Start, item.End - item.Start, "" ) );
+            var reduced = SourceText.Splice( source, deleted.Concat( breaks ).OrderBy( edit => edit.Item1 ), ct );
+            return Break( reduced, start, start, soft, ct );
         }
 
-        var deleted = new List<( int Start, int Length, string Text )>();
-        foreach ( var run in runs.Where( run => run.Start < end && start < run.End ) )
+        var inside = InlineAt( elements, block, start );
+        if ( inside.Any( ProtectedInline ) || elements.Any( item => item.Depth < block.Depth && item.IsSemanticReference &&
+            item.OpenEnd <= start && start <= item.CloseStart ) )
         {
-            var first = Math.Max( start, run.Start );
-            deleted.Add( ( first, Math.Min( end, run.End ) - first, "" ) );
+            throw Refused();
         }
-
-        foreach ( var lineBreak in elements.Where( element => element.Local == HtmlTags.LineBreak && element.Namespace == XmlNamespaces.Xhtml &&
-            element.AttributeCount == 0 && start <= element.Start && element.End <= end ) )
-        {
-            deleted.Add( ( lineBreak.Start, lineBreak.End - lineBreak.Start, "" ) );
-        }
-
-        var prefix = block.Name[ .. ( block.Name.IndexOf( ':' ) + 1 ) ];
-        var inserted = soft ? "<" + prefix + HtmlTags.LineBreak + "/>" : SplitMarkup( source, block, ancestors );
-        var edited = SourceText.Splice( source, deleted.OrderBy( change => change.Start ), ct );
-        edited = edited.Insert( start, inserted );
-        SourceBuffer.ValidateXhtml( edited );
-        var caret = start + inserted.Length;
-        return new( edited, caret, caret );
+        return BreakCollapsed( source, elements, block, inside, start, soft, ct );
     }
 
-    private static bool AllowsBreak( SourceElement block, bool soft ) => block.Local == HtmlTags.Paragraph ||
-        soft && block.Local is not ( HtmlTags.Preformatted or HtmlTags.Blockquote );
+    private static bool IsIdentityElement( SourceElement element ) => element.Attributes.Any( IsIdentity );
 
-    private static string SplitMarkup( string source, SourceElement block, SourceElement[] inline )
-    {
-        var lineage = inline.Prepend( block ).ToArray();
-        var closing = string.Concat( lineage.Reverse().Select( item => "</" + item.Name + ">" ) );
-        return closing + string.Concat( lineage.Select( item => Reopen( source, item ) ) );
-    }
+    private static InvalidDataException Refused() => new( ErrorText.DesignParagraphBreakUnavailable );
 
-    private static string Reopen( string source, SourceElement element )
+    private static bool ProtectedInline( SourceElement element ) => element.Namespace != XmlNamespaces.Xhtml || element.IsSemanticReference ||
+        !HtmlGrammar.EditableInline.Contains( element.Local ) && element.Local != HtmlTags.Anchor ||
+        element.Local == HtmlTags.Anchor && element.Attribute( MarkupAttributes.Href, "" ) is null;
+
+    private static string NameIn( SourceElement element, string name ) => element.Name[ .. ( element.Name.IndexOf( ':' ) + 1 ) ] + name;
+
+    private static string Closed( string name ) => "</" + name + ">";
+
+    private static SourceStructureResult InsertAt( string source, int offset, string value, int caret )
     {
-        var opening = source[ element.Start .. element.OpenEnd ];
-        foreach ( var identity in element.Attributes.Where( IsIdentity ).Reverse() )
-        {
-            var start = identity.Start - element.Start;
-            opening = opening.Remove( start, identity.End - identity.Start );
-        }
-        return opening;
+        var output = source.Insert( offset, value );
+        SourceBuffer.ValidateXhtml( output );
+        return new( output, caret, caret );
     }
 }

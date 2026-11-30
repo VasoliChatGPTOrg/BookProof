@@ -218,6 +218,39 @@ internal sealed partial class CoreSuite
             Check( SourceFormatting.FormatLongCss( formatted.Text, options ).Edits.Count == 0 );
             return Task.CompletedTask;
         } );
+        await Test( "Contextual Design breaks preserve local XHTML structure and whitespace",
+            () =>
+        {
+            const string begin = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Contexts</title></head><body>";
+            const string finish = "</body></html>";
+            foreach ( var ( fragment, soft, expected ) in new[]
+            {
+                ( "<h2 id='a'>|Text</h2>", false, "<p></p><h2 id='a'>Text</h2>" ),
+                ( "<h2 id='a'>Text|</h2>", false, "<h2 id='a'>Text</h2><p></p>" ),
+                ( "<h2 id='a'>Te|xt</h2>", false, "<h2 id='a'>Te</h2><h2 >xt</h2>" ),
+                ( "<p><a href='#x'>Te|xt</a></p>", false, "<p><a href='#x'>Te</a></p><p><a href='#x'>xt</a></p>" ),
+                ( "<p><a href='#x'>Text|</a> tail</p>", true, "<p><a href='#x'>Text</a><br/> tail</p>" ),
+                ( "<ol><li>One|Two</li></ol>", false, "<ol><li>One</li><li>Two</li></ol>" ),
+                ( "<ul><li><p>One|Two</p><ul><li>Nested</li></ul></li></ul>", false,
+                    "<ul><li><p>One</p></li><li><p>Two</p><ul><li>Nested</li></ul></li></ul>" ),
+                ( "<ul><li>First</li><li>|</li></ul>", false, "<ul><li>First</li></ul><p></p>" ),
+                ( "<blockquote><p>First</p><p>|</p></blockquote>", false, "<blockquote><p>First</p></blockquote><p></p>" ),
+                ( "<dl><dt>Term|</dt></dl>", false, "<dl><dt>Term</dt><dd></dd></dl>" ),
+                ( "<table><tbody><tr><td>A|B</td></tr></tbody></table>", false, "<table><tbody><tr><td><p>A</p><p>B</p></td></tr></tbody></table>" ),
+                ( "<div>A|B</div>", false, "<div><p>A</p><p>B</p></div>" ),
+                ( "<figure><figcaption>A|B</figcaption></figure>", false, "<figure><figcaption>A<br/>B</figcaption></figure>" ),
+                ( "<pre> A|B</pre>", false, "<pre> A\nB</pre>" )
+            } )
+            {
+                var marked = begin + fragment + finish;
+                var caret = marked.IndexOf( '|' );
+                var clean = marked.Remove( caret, 1 );
+                var result = SourceParagraphKeys.Break( clean, caret, caret, soft );
+                Check( result.Text == begin + expected + finish, result.Text );
+                Check( result.Anchor == result.Active && result.Active < result.Text.Length, result.Text );
+            }
+            return Task.CompletedTask;
+        } );
         await Test( "Cleanup previews enumerate exact opt-in source edits without changing text or foreign markup",
             () =>
         {
