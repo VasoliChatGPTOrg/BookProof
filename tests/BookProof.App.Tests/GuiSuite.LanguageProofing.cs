@@ -41,8 +41,15 @@ internal sealed partial class GuiSuite
         string unsupported )
     {
         var commandName = kind == ProofingDiagnosticKind.Grammar ? "grammar" : "spelling";
+        studio.State.Proofing = studio.State.Proofing with
+        {
+            DefaultScope = ProofingScopeKind.Section
+        };
         var ( dialog, command ) = OpenTextDialog<ProofingResultsDialog>( studio, "proof-" + commandName );
-        var finding = dialog.GetVisualDescendants().OfType<ListBox>().Single().Items.OfType<ViewChoice<ProofingDiagnostic>>().Single().Value;
+        var findings = ReadProofingCandidates( dialog );
+        Check( findings.Length == 1,
+            string.Join( Environment.NewLine, findings.Select( item => $"{item.Path} [{item.Language}]: {item.MatchText}" ) ) );
+        var finding = findings[ 0 ];
         Check( finding.Category == kind && finding.Language == language );
         Check( finding.Suggestion?.After == replacement && finding.Range.Length == original.Length );
         Check( finding.Range.Offset == source.IndexOf( original + "</em>", StringComparison.Ordinal ) );

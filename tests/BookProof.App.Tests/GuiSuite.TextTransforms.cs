@@ -160,10 +160,13 @@ internal sealed partial class GuiSuite
     private ProofingDiagnostic[] ReadProofingCandidates( StudioWindow studio, string command = "proof-check" )
     {
         var ( dialog, check ) = OpenTextDialog<ProofingResultsDialog>( studio, command );
-        var candidates = dialog.GetVisualDescendants().OfType<ListBox>().Single().Items.OfType<ViewChoice<ProofingDiagnostic>>().Select( row => row.Value ).ToArray();
+        var candidates = ReadProofingCandidates( dialog );
         InvokeTextDialogButton( dialog, UiText.Cancel, check );
         return candidates;
     }
+
+    private static ProofingDiagnostic[] ReadProofingCandidates( ProofingResultsDialog dialog ) =>
+        dialog.GetVisualDescendants().OfType<ListBox>().Single().Items.OfType<ViewChoice<ProofingDiagnostic>>().Select( row => row.Value ).ToArray();
 
     private void CheckIgnoreMatchingProofingIssues()
     {

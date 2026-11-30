@@ -41,12 +41,13 @@ internal sealed partial class GuiSuite
         code.Document.Insert( code.CaretOffset, " " );
         Check( code.Text.Contains( "Teh ", StringComparison.Ordinal ) );
         Execute( studio, "undo" );
-        PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Teh", 3 );
+        code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Teh", 3 );
+        Check( studio.State.Autocorrect.ForXhtmlBoundary( code.Text, code.CaretOffset, " ", "en", studio.State.AutocorrectRules )?.After == "The " );
 
         TypeSpace();
-        Check( code.Text.Contains( "The ", StringComparison.Ordinal ) );
+        Check( code.Text.Contains( "The ", StringComparison.Ordinal ), code.Text );
         Execute( studio, "undo" );
-        Check( code.Text == source );
+        Check( studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == source );
 
         Execute( studio, "view-design" );
         var paragraph = DesignParagraphWithId( studio, "typing" );
