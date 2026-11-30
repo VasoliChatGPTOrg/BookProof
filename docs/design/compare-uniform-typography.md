@@ -18,7 +18,8 @@ after an insertion, deletion or structural difference shifts the following conte
 Continuous vertical realignment across those gaps is tracked in
 [#353](https://github.com/VasoliChatGPTOrg/BookProof/issues/353).
 
-The GUI test exercises the real Compare ribbon and checks the measured line breaks
-and geometry with differently styled original and revised XHTML. The
-`compare-typography-captures` Actions artifact contains the production controls
-rendered with the mode on and off.
+The GUI test exercises the real Compare ribbon and checks measured line breaks
+and geometry with differently styled original and revised XHTML. The Linux x64
+release screenshots show the Demo in continuous Compare at unequal pane widths
+with the mode [off](implementation/compare-uniform-typography-off.png) and
+[on](implementation/compare-uniform-typography-on.png).
