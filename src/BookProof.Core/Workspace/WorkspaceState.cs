@@ -178,6 +178,7 @@ public sealed partial class WorkspaceState
 
     /// <summary>Design marks the comparison's differences, the OCR evidence, in the compared books; off leaves plain text.</summary>
     public bool ShowOcrDifferences { get; set; } = true;
+    public UniformComparison UniformComparison { get; set; } = new();
 
     /// <summary>Fingerprints of the differences the reviewer skipped; skipping leaves the books and the reviewed decisions as they are.</summary>
     public List<string> SkippedChanges { get; set; } = [];

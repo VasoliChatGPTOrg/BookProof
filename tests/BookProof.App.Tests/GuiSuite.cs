@@ -57,6 +57,7 @@ internal sealed partial class GuiSuite : IDisposable
         DesignInput();
         DesignVirtualization();
         ReviewAndPresentation();
+        UniformComparisonViews();
         FileCommands();
         ValidationAndFind();
         Synchronization();

@@ -48,6 +48,16 @@ public sealed partial class DocumentFlowPanel : Panel
     public PageBreakDisplay PageBreaks { get; init; }
     public DocumentPresentation Presentation { get; init; } = new();
 
+    private double? _sharedViewportWidth;
+
+    internal void SetSharedViewportWidth( double width )
+    {
+        if ( _sharedViewportWidth == width )
+            return;
+        _sharedViewportWidth = width;
+        InvalidateMeasure();
+    }
+
     [ StyledProperty ]
     public partial bool ShowBlockBoundaries { get; set; }
 
@@ -103,7 +113,9 @@ public sealed partial class DocumentFlowPanel : Panel
         var footer = StudioLayout.Number( "Paper.FooterHeight", this );
         var paragraphGap = _paragraphGap = StudioLayout.Number( "Paper.ParagraphGap", this );
         var pageGap = StudioLayout.Number( "Paper.SheetGap", this );
-        var width = settings.FitToPane ? Math.Min( settings.Width, Math.Max( minimumFitWidth, double.IsFinite( availableSize.Width ) ? availableSize.Width - spreadInset : settings.Width ) ) : settings.Width;
+        var width = _sharedViewportWidth is { } shared
+            ? Math.Min( settings.Width, Math.Max( 1, shared - spreadInset ) )
+            : settings.FitToPane ? Math.Min( settings.Width, Math.Max( minimumFitWidth, double.IsFinite( availableSize.Width ) ? availableSize.Width - spreadInset : settings.Width ) ) : settings.Width;
         var viewport = double.IsFinite( availableSize.Width ) ? Math.Max( width + spreadInset, availableSize.Width ) : width + spreadInset;
         var left = ( viewport - width ) / 2;
         var pageHeight = width * settings.Height / settings.Width;

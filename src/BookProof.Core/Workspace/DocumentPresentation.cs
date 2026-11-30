@@ -10,6 +10,36 @@ public enum ReadingFont
     Book, Serif, SansSerif, Monospace
 }
 
+/// <summary>Shared Design geometry for the two text sources in a comparison.</summary>
+public sealed record UniformComparison
+{
+    public const int MinimumPointSize = 8;
+    public const int MaximumPointSize = 32;
+    public const int MinimumColumnWidth = DocumentPresentation.MinimumDimension;
+    public const int MaximumColumnWidth = 1000;
+    private const double PixelsPerPoint = 96.0 / 72;
+
+    public bool Enabled { get; init; }
+    public ReadingFont Font { get; init; } = ReadingFont.Serif;
+    public int PointSize { get; init; } = 12;
+    public int ColumnWidth { get; init; } = 520;
+    public double Zoom { get; init; } = DocumentViewState.DefaultZoom;
+
+    public double FontPixels() => PointSize * PixelsPerPoint * Zoom;
+
+    internal static UniformComparison Normalize( UniformComparison? value )
+    {
+        var settings = value ?? new();
+        return settings with
+        {
+            Font = settings.Font is ReadingFont.SansSerif or ReadingFont.Monospace ? settings.Font : ReadingFont.Serif,
+            PointSize = Math.Clamp( settings.PointSize, MinimumPointSize, MaximumPointSize ),
+            ColumnWidth = Math.Clamp( settings.ColumnWidth, MinimumColumnWidth, MaximumColumnWidth ),
+            Zoom = DocumentViewState.NormalizeZoom( settings.Zoom )
+        };
+    }
+}
+
 /// <summary>Reading geometry in view pixels; never serialized into book markup or CSS.</summary>
 public sealed class DocumentPresentation
 {

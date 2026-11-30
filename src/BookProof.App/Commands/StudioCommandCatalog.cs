@@ -146,6 +146,8 @@ internal static class StudioCommandCatalog
         new( "mode-compare", UiText.CompareMode, UiText.Workspace, Icon: "compare" ),
         new( "two-way", UiText.TwoWayComparison, UiText.Compare, Icon: "compare" ),
         new( "three-way", UiText.ThreeWayPDFComparison, UiText.Compare, Icon: "three-way" ),
+        new( "uniform-typography", UiText.UniformTypography, UiText.Compare, Icon: "compare" ),
+        new( "uniform-typography-settings", UiText.UniformTypographySettings, UiText.Compare, Icon: "settings" ),
         new( "view-code", UiText.CodeViewHTMLXMLCSS, UiText.View, Icon: "code" ),
         new( "view-split", UiText.SplitViewCodeAndDesign, UiText.View, Icon: "split" ),
         new( "view-design", UiText.DesignView, UiText.View, Icon: "design" ),

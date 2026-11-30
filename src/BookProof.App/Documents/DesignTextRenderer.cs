@@ -4,9 +4,20 @@ using Avalonia.Controls.Documents;
 
 namespace BookProof.App.Documents;
 
-internal sealed class DesignTextRenderer( Control theme, BookSide side, bool darkPaper, Comparison? comparison, DocumentPresentation presentation, WorkspaceState? workspace = null,
-    IReadOnlyDictionary<string, FontFamily>? bookFaces = null, ReadingPreferences? reading = null )
+internal sealed class DesignTextRenderer( Control theme,
+    BookSide side,
+    bool darkPaper,
+    Comparison? comparison,
+    DocumentPresentation presentation,
+    WorkspaceState? workspace = null,
+    IReadOnlyDictionary<string, FontFamily>? bookFaces = null,
+    ReadingPreferences? reading = null,
+    UniformComparison? uniform = null )
 {
+    private const double UniformLeading = 1.5;
+
+    internal bool UsesUniformTypography => uniform is not null;
+
     private readonly TextProjection? _projection = side == BookSide.Original ? comparison?.Before : comparison?.After;
     private readonly ( int Start, int End )[] _changes = comparison?.Changes.Select( change => side == BookSide.Original
         ? ( change.BeforeStart, change.BeforeStart + change.BeforeLength )
@@ -38,7 +49,7 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
         var proofing = presentation.Typography == DocumentTypography.Proofing;
         string? Value( string property ) => proofing ? null : css.GetValueOrDefault( property );
         var fontSize = StylePresentation.Length( Value( CssProperties.FontSize ), StylePresentation.DefaultFontSize );
-        return new DesignTextBlock
+        var block = new DesignTextBlock
         {
             Guides = new( workspace?.ShowWhitespace == true, workspace?.ShowFormattingMarks == true, Ink ),
             FontFamily = presentation.Font switch
@@ -58,6 +69,25 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
             FontWeight = proofing && HtmlGrammar.Headings.Contains( tag ) ? FontWeight.Bold : StylePresentation.Weight( Value( CssProperties.FontWeight ) ),
             FontStyle = StylePresentation.Slant( Value( CssProperties.FontStyle ) )
         };
+        ApplyUniformTypography( block );
+        return block;
+    }
+
+    internal void ApplyUniformTypography( TextBlock block )
+    {
+        if ( uniform is null )
+            return;
+        block.FontFamily = uniform.Font switch
+        {
+            ReadingFont.SansSerif => FontFamily.Default,
+            ReadingFont.Monospace => StudioControls.Mono,
+            _ => StudioControls.Serif
+        };
+        block.FontSize = uniform.FontPixels();
+        block.LineHeight = block.FontSize * UniformLeading;
+        block.FontWeight = FontWeight.Normal;
+        block.FontStyle = FontStyle.Normal;
+        block.TextAlignment = TextAlignment.Left;
     }
 
     internal IReadOnlyDictionary<IText, int>? MapPositions( SourceBuffer buffer, DesignDocument model )
@@ -93,7 +123,7 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
     {
         var target = display.Inlines!;
         target.Clear();
-        var fonts = new InlineFonts( presentation, bookFaces, ReaderColors, display, element );
+        var fonts = uniform is null ? new InlineFonts( presentation, bookFaces, ReaderColors, display, element ) : null;
         var markDirect = workspace?.ShowDirectFormatting == true;
         var directRanges = 0;
         Append( element );
@@ -106,7 +136,11 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
             {
                 var direct = markDirect && text.Data.Length > 0 && DirectFormattingMarks.IsDirect( text, element );
                 directRanges += direct ? 1 : 0;
-                AddText( target, text, InlineTypography( text, element ), fonts.Of( text ), positions,
+                AddText( target,
+                    text,
+                    InlineTypography( text, element, UsesUniformTypography ),
+                    fonts?.Of( text ) ?? default,
+                    positions,
                     direct ? StylePresentation.MergeDecorations( display.TextDecorations, DirectFormattingMark() ) : display.TextDecorations );
                 return;
             }
@@ -149,7 +183,8 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
     internal static bool HasUnrenderedText( IElement block ) => block.QuerySelectorAll( "*" )
         .Any( element => SkipsInlineContent( element ) && element.TextContent.Length > 0 );
 
-    internal static ( FontWeight? Weight, FontStyle? Slant, TextDecorationCollection? Decorations, BaselineAlignment Baseline ) InlineTypography( IText text, IElement block )
+    internal static ( FontWeight? Weight, FontStyle? Slant, TextDecorationCollection? Decorations, BaselineAlignment Baseline ) InlineTypography( IText text,
+        IElement block, bool uniform = false )
     {
         var bold = false;
         var italic = false;
@@ -176,7 +211,8 @@ internal sealed class DesignTextRenderer( Control theme, BookSide side, bool dar
         var decorations = StylePresentation.MergeDecorations(
             marks.HasFlag( InlineFormat.Underline ) ? TextDecorations.Underline : null,
             marks.HasFlag( InlineFormat.Strikethrough ) ? TextDecorations.Strikethrough : null );
-        return ( bold ? FontWeight.Bold : null, italic ? FontStyle.Italic : null, decorations, baseline );
+        return uniform ? ( null, null, decorations, BaselineAlignment.Baseline ) :
+            ( bold ? FontWeight.Bold : null, italic ? FontStyle.Italic : null, decorations, baseline );
     }
 
     /// <summary>The family, size, color and highlight an inline element gives its text where they differ from its paragraph's.</summary>

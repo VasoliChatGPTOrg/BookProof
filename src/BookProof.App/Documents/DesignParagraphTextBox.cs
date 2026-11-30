@@ -23,10 +23,13 @@ internal sealed partial class DesignParagraphTextBox : TextBox
 
     private static IReadOnlyList<DesignInlineSpan> NoInlineStyles => [];
 
+    private readonly bool _uniformTypography;
+
     protected override Type StyleKeyOverride => typeof( TextBox );
 
-    internal DesignParagraphTextBox( IElement element, SelectableTextBlock display )
+    internal DesignParagraphTextBox( IElement element, SelectableTextBlock display, bool uniformTypography )
     {
+        _uniformTypography = uniformTypography;
         Classes.Add( "studio-design-paragraph" );
         IsUndoEnabled = false;
         ClearSelectionOnLostFocus = false;
@@ -57,7 +60,7 @@ internal sealed partial class DesignParagraphTextBox : TextBox
             var end = start + node.Data.Length;
             if ( start < end )
             {
-                var ( weight, slant, decorations, baseline ) = DesignTextRenderer.InlineTypography( node, element );
+                var ( weight, slant, decorations, baseline ) = DesignTextRenderer.InlineTypography( node, element, _uniformTypography );
                 spans.Add( new( start, end, weight, slant, decorations, baseline ) );
             }
         }

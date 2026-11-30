@@ -14,7 +14,8 @@ public sealed partial class StudioWindow
         var ( side, firstPath ) = ( buffers[ 0 ].Side, buffers[ 0 ].Path );
         var pane = Views[ side ];
         var reading = _runtime.Reading.Current;
-        var presentation = reading.ApplyTo( State.PresentationFor( side ) );
+        var uniform = ActiveUniformComparison;
+        var presentation = uniform is null ? reading.ApplyTo( State.PresentationFor( side ) ) : UniformPaper( uniform );
         var renderer = new DesignTextRenderer( this,
             side,
             State.DarkPaper,
@@ -22,7 +23,8 @@ public sealed partial class StudioWindow
             presentation,
             State,
             BookFontFaces.For( Session.BookFor( side ) ),
-            reading );
+            reading,
+            uniform );
         var flow = new DocumentFlowPanel
         {
             Flow = State.Flow,
@@ -54,7 +56,20 @@ public sealed partial class StudioWindow
             Content = flow,
             HorizontalScrollBarVisibility = flow.Presentation.FitToPane ? Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled : Avalonia.Controls.Primitives.ScrollBarVisibility.Auto
         };
-        scroll.ScrollChanged += ( _, _ ) => QueueViewportReading( side, EditorView.Design );
+        if ( uniform is not null )
+        {
+            scroll.VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Visible;
+            scroll.AttachedToVisualTree += ( _, _ ) => QueueUniformComparisonWidth();
+            scroll.DetachedFromVisualTree += ( _, _ ) => QueueUniformComparisonWidth();
+        }
+        scroll.ScrollChanged += ( _, args ) =>
+        {
+            QueueViewportReading( side, EditorView.Design );
+            if ( uniform is not null && args.ViewportDelta.X != 0 )
+            {
+                QueueUniformComparisonWidth();
+            }
+        };
         void ActivateDesign() => ActivateRenderedSubview( side,
             State.DesignReadingResources.GetValueOrDefault( side, firstPath ), EditorView.Design );
         scroll.AddHandler( PointerWheelChangedEvent, ( _, _ ) => ActivateDesign(), RoutingStrategies.Tunnel, true );
@@ -100,7 +115,7 @@ public sealed partial class StudioWindow
         }
 
         var positions = renderer.MapPositions( buffer, document.Model );
-        var zoom = State.ViewFor( buffer.Side, buffer.Path ).Zoom;
+        var zoom = ActiveUniformComparison?.Zoom ?? State.ViewFor( buffer.Side, buffer.Path ).Zoom;
         var presented = new Dictionary<IElement, Control?>( ReferenceEqualityComparer.Instance );
         for ( var index = 0; index < document.Model.Blocks.Count; index ++ )
         {
@@ -319,7 +334,7 @@ public sealed partial class StudioWindow
         DesignTextRenderer renderer, IReadOnlyDictionary<IText, int>? positions, StrongBox<bool> refreshingDisplay )
     {
         var buffer = document.Buffer;
-        var edit = new DesignParagraphTextBox( element, display );
+        var edit = new DesignParagraphTextBox( element, display, renderer.UsesUniformTypography );
         AttachDraftHistory( edit, buffer, EditorView.Design );
         if ( element.LocalName != HtmlTags.Preformatted )
         {

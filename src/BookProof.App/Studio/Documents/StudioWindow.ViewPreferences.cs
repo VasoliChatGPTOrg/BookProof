@@ -100,7 +100,8 @@ public sealed partial class StudioWindow
         try
         {
             var available = State.PdfFocused ? !Session.Project.PdfContent.IsDefault : State.ActivePath is not null && Session.BookFor( State.ActiveSide ) is not null;
-            var zoom = State.PdfFocused ? State.PdfView.Zoom : State.ActivePath is { } path ? State.ViewFor( State.ActiveSide, path ).Zoom : 1;
+            var zoom = State.PdfFocused ? State.PdfView.Zoom :
+                State.ActivePath is { } path ? UniformZoomFor( State.ActiveSide, path ) ?? State.ViewFor( State.ActiveSide, path ).Zoom : 1;
             ZoomSlider.IsEnabled = available && !FileWriteInProgress;
             var maximum = State.PdfFocused ? PdfViewState.MaximumZoom : DocumentViewState.MaximumZoom;
             ZoomSlider.Maximum = Math.Max( maximum * DocumentViewState.PercentScale, Math.Ceiling( zoom * DocumentViewState.PercentScale ) );
@@ -126,9 +127,20 @@ public sealed partial class StudioWindow
         }
         else if ( State.ActivePath is { } path && Session.BookFor( State.ActiveSide ) is { } book )
         {
-            foreach ( var resource in book.GetResourceCatalog().Where( r => r.IsText ) )
+            var normalized = DocumentViewState.NormalizeZoom( zoom );
+            if ( UniformZoomFor( State.ActiveSide, path ) is not null )
             {
-                State.ViewFor( State.ActiveSide, resource.Path ).Zoom = DocumentViewState.NormalizeZoom( zoom );
+                State.UniformComparison = State.UniformComparison with
+                {
+                    Zoom = normalized
+                };
+            }
+            else
+            {
+                foreach ( var resource in book.GetResourceCatalog().Where( r => r.IsText ) )
+                {
+                    State.ViewFor( State.ActiveSide, resource.Path ).Zoom = normalized;
+                }
             }
 
             await RefreshLiveAsync( false );

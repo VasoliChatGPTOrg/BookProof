@@ -7185,4 +7185,25 @@ Predlog: {4}</value>
   <data name="DesignRangeEdited" xml:space="preserve">
     <value>Izabrani blokovi su izmenjeni.</value>
   </data>
+  <data name="UniformTypography" xml:space="preserve">
+    <value>Ujednačena tipografija</value>
+  </data>
+  <data name="UniformTypographyGroup" xml:space="preserve">
+    <value>Čitanje red po red</value>
+  </data>
+  <data name="UniformTypographySettings" xml:space="preserve">
+    <value>Podešavanja ujednačene tipografije</value>
+  </data>
+  <data name="UniformTypographyPointSize" xml:space="preserve">
+    <value>Veličina fonta (pt)</value>
+  </data>
+  <data name="UniformTypographyColumnWidth" xml:space="preserve">
+    <value>Najveća širina teksta (px)</value>
+  </data>
+  <data name="UniformTypographyHelp" xml:space="preserve">
+    <value>Koristi isti font, uvećanje i širinu teksta u oba prikaza Dizajn. Razlike u tekstu i strukturi mogu da pomere naredne redove. Stilovi knjige i PDF zadržavaju svoja podešavanja.</value>
+  </data>
+  <data name="UniformTypographyRequiresCompare" xml:space="preserve">
+    <value>Otvori Poređenje da koristiš ujednačenu tipografiju u oba prikaza Dizajn.</value>
+  </data>
 </root>

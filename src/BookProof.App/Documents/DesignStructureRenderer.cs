@@ -284,12 +284,17 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
         }
     }
 
-    private TextBlock Text( string value ) => new()
+    private TextBlock Text( string value )
     {
-        Text = value,
-        Foreground = text.Ink,
-        TextWrapping = TextWrapping.Wrap
-    };
+        var label = new TextBlock
+        {
+            Text = value,
+            Foreground = text.Ink,
+            TextWrapping = TextWrapping.Wrap
+        };
+        text.ApplyUniformTypography( label );
+        return label;
+    }
 
     private Control Fallback( IElement element, string message )
     {

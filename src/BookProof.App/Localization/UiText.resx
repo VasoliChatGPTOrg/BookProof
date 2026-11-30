@@ -7185,4 +7185,25 @@ Suggestion: {4}</value>
   <data name="DesignRangeEdited" xml:space="preserve">
     <value>The selected blocks were edited.</value>
   </data>
+  <data name="UniformTypography" xml:space="preserve">
+    <value>Uniform typography</value>
+  </data>
+  <data name="UniformTypographyGroup" xml:space="preserve">
+    <value>Line-by-line reading</value>
+  </data>
+  <data name="UniformTypographySettings" xml:space="preserve">
+    <value>Uniform typography settings</value>
+  </data>
+  <data name="UniformTypographyPointSize" xml:space="preserve">
+    <value>Font size (pt)</value>
+  </data>
+  <data name="UniformTypographyColumnWidth" xml:space="preserve">
+    <value>Maximum text width (px)</value>
+  </data>
+  <data name="UniformTypographyHelp" xml:space="preserve">
+    <value>Use the same font, zoom and column width in both Design panes. Differences in text and structure can shift the following lines. Book styles and the PDF keep their own settings.</value>
+  </data>
+  <data name="UniformTypographyRequiresCompare" xml:space="preserve">
+    <value>Open Compare to use uniform typography in both Design panes.</value>
+  </data>
 </root>

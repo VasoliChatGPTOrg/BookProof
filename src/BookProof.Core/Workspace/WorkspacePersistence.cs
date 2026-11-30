@@ -64,6 +64,7 @@ public sealed partial class WorkspaceState
         ShowBlockBoundaries = saved?.ShowBlockBoundaries ?? false,
         ShowDirectFormatting = saved?.ShowDirectFormatting ?? false,
         ShowOcrDifferences = saved?.ShowOcrDifferences ?? true,
+        UniformComparison = BookProof.Core.UniformComparison.Normalize( saved?.UniformComparison ),
         SkippedChanges = Fingerprints( saved?.SkippedChanges ),
         RestoredChanges = Fingerprints( saved?.RestoredChanges ),
         ShowFormattingMarks = saved?.ShowFormattingMarks ?? false,

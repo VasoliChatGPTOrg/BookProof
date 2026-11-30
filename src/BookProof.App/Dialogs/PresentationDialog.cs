@@ -5,6 +5,54 @@ namespace BookProof.App.Dialogs;
 
 internal sealed record PresentationChoice( DocumentPresentation Paper, double Zoom );
 
+internal sealed class UniformComparisonDialog : StudioDialog
+{
+    internal UniformComparisonDialog( UniformComparison current )
+    {
+        Classes.Add( "studio-presentation-dialog" );
+        Title = UiText.UniformTypographySettings;
+        var font = ChoiceField( "UniformComparisonFont",
+            [
+                new( ReadingFont.Serif, UiText.SerifFontFamily ),
+                new( ReadingFont.SansSerif, UiText.SansFontFamily ),
+                new( ReadingFont.Monospace, UiText.MonospaceFontFamily )
+            ],
+            current.Font,
+            UiText.ReadingFont );
+        var size = Number( "UniformComparisonSize", UiText.UniformTypographyPointSize, current.PointSize,
+            UniformComparison.MinimumPointSize, UniformComparison.MaximumPointSize );
+        var width = Number( "UniformComparisonWidth", UiText.UniformTypographyColumnWidth, current.ColumnWidth,
+            UniformComparison.MinimumColumnWidth, UniformComparison.MaximumColumnWidth );
+        var apply = Register( "UniformComparisonApply",
+            PrimaryButton( UiText.ApplyView,
+                () => current with
+                {
+                    Font = ( ( DialogOption<ReadingFont> ) font.SelectedItem! ).Value,
+                    PointSize = ( int ) ( size.Value ?? current.PointSize ),
+                    ColumnWidth = ( int ) ( width.Value ?? current.ColumnWidth )
+                } ) );
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.UniformTypographyHelp ) ],
+            apply,
+            new StackPanel
+            {
+                Classes = { "studio-dialog-form" },
+                Children =
+                {
+                    StudioControls.Text( UiText.ReadingFont ), font,
+                    Pair( UiText.UniformTypographyPointSize, size, UiText.UniformTypographyColumnWidth, width )
+                }
+            } );
+    }
+
+    private NumericUpDown Number( string name, string label, int value, int minimum, int maximum ) => Register( name, new NumericUpDown
+    {
+        Value = value,
+        Minimum = minimum,
+        Maximum = maximum,
+        Increment = 1
+    }, label );
+}
+
 internal sealed class PresentationDialog : StudioDialog
 {
     private const string ZoomField = "Zoom";

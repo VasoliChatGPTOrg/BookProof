@@ -147,6 +147,7 @@ public sealed partial class StudioWindow
         ShowCommandToggle( "show-blocks", State.ShowBlockBoundaries );
         ShowCommandToggle( "show-formatting", State.ShowDirectFormatting, UiText.DirectFormattingHelp );
         ShowCommandToggle( "show-ocr-diffs", State.ShowOcrDifferences, UiText.OcrDifferencesHelp );
+        ShowCommandToggle( UniformTypographyCommand, ActiveUniformComparison is not null, UiText.UniformTypographyHelp );
         ShowCommandToggle( "ruler", State.ShowRuler );
         ShowCommandToggle( "formatting-marks", State.ShowFormattingMarks, UiText.EditingGuidesHelp );
         ShowCommandToggle( "whitespace", State.ShowWhitespace, UiText.EditingGuidesHelp );
@@ -169,6 +170,8 @@ public sealed partial class StudioWindow
         "show-blocks",
         "show-formatting",
         "show-ocr-diffs",
+        UniformTypographyCommand,
+        UniformTypographySettingsCommand,
         "formatting-marks",
         "whitespace",
         .. ListCommandIds,
@@ -293,6 +296,7 @@ public sealed partial class StudioWindow
             FilterLiveChanges();
         } );
         RegisterComparisonOptionCommands();
+        RegisterUniformComparisonCommands();
         DescribeMergeDirections();
         _commandRouter.Register( "previous", () => MoveLiveChangeAsync( - 1 ), ChangeQueueUnavailable );
         _commandRouter.Register( "next", () => MoveLiveChangeAsync( 1 ), ChangeQueueUnavailable );
