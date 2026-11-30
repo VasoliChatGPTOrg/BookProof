@@ -66,7 +66,28 @@ public sealed partial class StudioWindow
                 "import-dictionary",
                 "export-dictionary" ] )
             .Concat( ListCommandIds )
-            .Concat( [ "insert-link", "insert-image", "image-align", "image-remove", "insert-caption", "table-delete", "insert-footnote", "insert-endnote", "insert-cross-reference", "insert-index-entry", "footnote-remove", "table-from-clipboard", "insert-page", "insert-thematic-break", "insert-anchor", "page-auto-increment", "page-from-pdf", "insert-section-break", "paste" ] )
+            .Concat( [ "insert-link",
+                "insert-image",
+                "image-align",
+                "image-remove",
+                "insert-caption",
+                "table-delete",
+                "insert-footnote",
+                "insert-endnote",
+                "insert-cross-reference",
+                "insert-index-entry",
+                "footnote-remove",
+                "table-from-clipboard",
+                "insert-page",
+                "insert-thematic-break",
+                "insert-anchor",
+                "page-auto-increment",
+                "page-from-pdf",
+                "insert-section-break",
+                "paste",
+                "bookmark-add",
+                "bookmark-remove",
+                "bookmark-go" ] )
             .Concat( TableEditingCommands.Ids ) )
         {
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )

@@ -61,6 +61,9 @@ public sealed partial class StudioWindow
                 actions.Children.Add( Cmd( "import-dictionary", UiText.RibbonImport, "download" ) );
                 actions.Children.Add( Cmd( "export-dictionary", UiText.RibbonExport, "upload" ) );
                 break;
+            case "bookmarks":
+                actions.Children.Add( BookmarksPanelContent() );
+                break;
             case "history":
                 actions.Children.Add( HistoryPanelContent() );
                 break;

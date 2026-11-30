@@ -20,7 +20,7 @@ public sealed partial class WorkspaceState
         return paths;
     }
 
-    /// <summary>Follows a renamed resource in the open documents, the active and reading resources and its view state.</summary>
+    /// <summary>Follows a renamed resource in the open documents, the active and reading resources, its view state and bookmarks.</summary>
     public void RenameResource( BookSide side, string from, string to )
     {
         if ( OpenDocuments.GetValueOrDefault( side ) is { } open && open.IndexOf( from ) is var index and >= 0 )
@@ -45,6 +45,8 @@ public sealed partial class WorkspaceState
         {
             Documents[ ViewKey( side, to ) ] = view;
         }
+
+        BookBookmarks.Rename( Bookmarks, side, from, to );
     }
 
     private static string ViewKey( BookSide side, string path ) => $"{side}:{path}";

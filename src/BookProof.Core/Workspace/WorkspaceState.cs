@@ -195,6 +195,10 @@ public sealed partial class WorkspaceState
     public List<ProofingExclusion> ProofingExclusions { get; set; } = [];
     public List<ProofingRuleSetting> DisabledProofingRules { get; set; } = [];
     public List<ProofingTerm> ProjectDictionary { get; set; } = [];
+
+    /// <summary>The project's bookmarks in the order they were added; they follow renamed resources.</summary>
+    public List<BookBookmark> Bookmarks { get; set; } = [];
+
     public List<string> DisabledProofingLanguages { get; set; } = [];
     public bool PdfFocused { get; set; }
     public bool InspectorPinned { get; set; }

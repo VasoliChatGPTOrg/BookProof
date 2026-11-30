@@ -7104,4 +7104,31 @@ Predlog: {4}</value>
   <data name="ProofingDictionaryPanelHeading" xml:space="preserve">
     <value>{0} ({1})</value>
   </data>
+  <data name="RibbonAddBookmark" xml:space="preserve">
+    <value>Dodaj obeleživač</value>
+  </data>
+  <data name="RibbonRemoveBookmark" xml:space="preserve">
+    <value>Ukloni obeleživač</value>
+  </data>
+  <data name="RibbonGoToBookmark" xml:space="preserve">
+    <value>Idi na obeleživač</value>
+  </data>
+  <data name="BookmarkAdded" xml:space="preserve">
+    <value>Obeleživač je dodat: {0}</value>
+  </data>
+  <data name="BookmarkRemoved" xml:space="preserve">
+    <value>Obeleživač je uklonjen: {0}</value>
+  </data>
+  <data name="BookmarkTargetMissing" xml:space="preserve">
+    <value>Obeleženi tekst „{0}“ više nije u {1}.</value>
+  </data>
+  <data name="OpenATextResourceToAddABookmark" xml:space="preserve">
+    <value>Otvorite tekstualni resurs da biste dodali obeleživač.</value>
+  </data>
+  <data name="SelectABookmark" xml:space="preserve">
+    <value>Izaberite obeleživač.</value>
+  </data>
+  <data name="BookmarkListEntry" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
 </root>

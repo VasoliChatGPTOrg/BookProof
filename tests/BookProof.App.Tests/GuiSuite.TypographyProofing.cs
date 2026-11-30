@@ -40,4 +40,35 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
     }
+
+    private void BookmarkPanelChecks()
+    {
+        Test( "Bookmarks panel adds the selected range, keeps Contents independent, survives a project reload and returns to the range",
+            () =>
+        {
+            var ( studio, code, original ) = OpenSourceSelection( ProofingPanelSource, "paragraph", "paragraph".Length );
+            var dock = studio.ToolDock!;
+            var contentsHidden = dock.IsHidden( WorkspaceDockingState.BookPane );
+            Execute( studio, "panel-bookmarks" );
+            Check( !dock.IsHidden( "bookmarks" ) && dock.IsHidden( WorkspaceDockingState.BookPane ) == contentsHidden, "The bookmarks panel was not shown on its own" );
+            Execute( studio, "bookmark-add" );
+            var bookmark = studio.State.Bookmarks.Single();
+            Check( bookmark is { Path: "book.xhtml", Excerpt: "paragraph" } && studio.SelectedBookmark == bookmark && code.Text == original,
+                "The bookmark was not added from the selection or the source changed" );
+
+            ReopenProject( studio, "bookmarks.bookproof" );
+            Check( studio.State.Bookmarks.Single() == bookmark, "The bookmark was not persisted with the project" );
+            var list = Find<ListBox>( studio, "StudioBookmarks" );
+            list.SelectedIndex = 0;
+            PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Lead", 0 );
+            Execute( studio, "bookmark-go" );
+            Dispatcher.UIThread.RunJobs();
+            var reopened = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+            Check( reopened.SelectedText == "paragraph", "Going to the bookmark did not select its range: " + reopened.SelectedText );
+
+            Execute( studio, "bookmark-remove" );
+            Check( studio.State.Bookmarks.Count == 0 && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == original, "Removing the bookmark changed the book" );
+            studio.CloseTestSession();
+        } );
+    }
 }

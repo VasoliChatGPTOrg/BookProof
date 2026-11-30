@@ -1,10 +1,10 @@
 # StudioWindow V7.1 command coverage
 
-The native shell exposes 452 recorded placements and aliases across 356 distinct command or interaction IDs. Parameterized IDs describe a family of real values. Counts include direct native interactions such as gallery paging and window controls.
+The native shell exposes 455 recorded placements and aliases across 359 distinct command or interaction IDs. Parameterized IDs describe a family of real values. Counts include direct native interactions such as gallery paging and window controls.
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 351 | 0 | 5 | 5 |
+| 355 | 0 | 4 | 4 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -461,7 +461,10 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Panel content / Issues panel integration | `panel-issues` | Always | `StudioWindow.PanelToggles` | Implemented |
 | Panel content / Reveal proofing range | `proof-issue-reveal` | Selected finding | `StudioWindow.RevealSelectedProofingIssueAsync` | Implemented |
 | Dock panels / Show or hide bookmarks panel | `toggle-panel:bookmarks` | Window open | `DockWorkspace / StudioWindow.RibbonPanels` | Implemented |
-| Panel content / Bookmarks panel integration | `panel-bookmarks` | Always | `StudioWindow.PanelToggles` | Missing [#331](https://github.com/VasoliChatGPTOrg/BookProof/issues/331) |
+| Panel content / Bookmarks panel integration | `panel-bookmarks` | Always | `StudioWindow.PanelToggles` | Implemented [#331](https://github.com/VasoliChatGPTOrg/BookProof/issues/331) |
+| Panel content / Add bookmark | `bookmark-add` | Active text resource | `StudioWindow.AddBookmark` | Implemented [#331](https://github.com/VasoliChatGPTOrg/BookProof/issues/331) |
+| Panel content / Remove bookmark | `bookmark-remove` | Selected bookmark | `StudioWindow.RemoveSelectedBookmark` | Implemented [#331](https://github.com/VasoliChatGPTOrg/BookProof/issues/331) |
+| Panel content / Go to bookmark | `bookmark-go` | Selected bookmark | `StudioWindow.GoToSelectedBookmarkAsync` | Implemented [#331](https://github.com/VasoliChatGPTOrg/BookProof/issues/331) |
 | Dock panels / Show or hide source panel | `toggle-panel:source` | Window open | `DockWorkspace / StudioWindow.RibbonPanels` | Implemented |
 | Panel content / Source panel integration | `panel-source` | Always | `StudioWindow.PanelToggles` | Implemented [#332](https://github.com/VasoliChatGPTOrg/BookProof/issues/332) |
 | Dock panels / Show or hide dictionaries panel | `toggle-panel:dictionaries` | Window open | `DockWorkspace / StudioWindow.RibbonPanels` | Implemented |
