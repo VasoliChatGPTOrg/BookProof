@@ -8,8 +8,12 @@ public static partial class SourceParagraphKeys
         SourceStructure.CheckRange( source, anchor, active, ct );
         var elements = SourceXml.Read( source, ct ).ToArray();
         var ( start, end ) = SourceTextRuns.Bounds( source, anchor, active );
-        var block = elements.Where( element => element.InBody && element.Namespace == XmlNamespaces.Xhtml &&
-            HtmlGrammar.DesignBlocks.Contains( element.Local ) && element.OpenEnd <= start && end <= element.CloseStart ).MaxBy( element => element.Depth );
+        var block = BlockAt( elements, start );
+        if ( block is not null && end > block.CloseStart )
+        {
+            var reduced = ReplaceAcrossBlocks( source, anchor, active, "", ct );
+            return Break( reduced.Text, reduced.Anchor, reduced.Active, soft, ct );
+        }
         if ( block is null || !AllowsBreak( block, soft ) || elements.Any( element => element.Start < end && start < element.End &&
             ( element.IsSemanticReference || element.Namespace != XmlNamespaces.Xhtml ) && element.Depth > block.Depth ) )
         {
@@ -17,10 +21,7 @@ public static partial class SourceParagraphKeys
         }
 
         var runs = SourceTextRuns.Read( source, start, end, ct );
-        var ancestors = elements
-            .Where( element => element.Depth > block.Depth && !element.Empty && element.OpenEnd <= start && start <= element.CloseStart )
-            .OrderBy( element => element.Depth )
-            .ToArray();
+        var ancestors = InlineAt( elements, block, start );
         if ( ancestors.Any( element => element.Namespace != XmlNamespaces.Xhtml || element.IsSemanticReference ||
             !HtmlGrammar.EditableInline.Contains( element.Local ) && element.Local != HtmlTags.Anchor ) )
         {
@@ -62,8 +63,7 @@ public static partial class SourceParagraphKeys
     private static string Reopen( string source, SourceElement element )
     {
         var opening = source[ element.Start .. element.OpenEnd ];
-        foreach ( var identity in element.Attributes.Where( attribute => attribute.Local == MarkupAttributes.Id &&
-            attribute.Namespace is "" or XmlNamespaces.Xml ).Reverse() )
+        foreach ( var identity in element.Attributes.Where( IsIdentity ).Reverse() )
         {
             var start = identity.Start - element.Start;
             opening = opening.Remove( start, identity.End - identity.Start );

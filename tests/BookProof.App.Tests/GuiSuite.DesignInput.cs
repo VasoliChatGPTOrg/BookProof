@@ -33,6 +33,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Design types at a single click inside styled text beyond a rendered line break", CheckDesignPointerTyping );
+        Test( "Design pointer selection spans blocks in reverse, copies text and replaces the range atomically", CheckCrossBlockDesignSelection );
         Test( "Design Backspace and Delete join sibling paragraphs and retain the referenced anchor", CheckDesignParagraphMerge );
         Test( "Design Enter splits nested markup and Shift-Enter inserts an editable semantic break", CheckDesignParagraphKeys );
 
@@ -198,17 +199,54 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
     }
 
+    private void CheckCrossBlockDesignSelection()
+    {
+        const string source = """<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Range</title></head><body><p id="first">Alpha<em>Beta</em></p><p>Middle</p><p id="last">Last<strong>Tail</strong></p></body></html>""";
+        var studio = OpenRevisionSource( source );
+        Execute( studio, "current-html", "continuous", "view-design" );
+        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+        var before = buffer.Draft;
+        var first = DesignParagraphWithId( studio, "first" ).Display;
+        var last = DesignParagraphWithId( studio, "last" ).Display;
+        var from = DesignTextPoint( studio, last, "Tail" );
+        var to = DesignTextPoint( studio, first, "Beta" );
+        studio.MouseDown( from, MouseButton.Left );
+        studio.MouseMove( to );
+        studio.MouseUp( to, MouseButton.Left );
+        var range = studio.State.ViewFor( BookSide.Revision, buffer.Path ).Selection;
+        Check( range is { Direction: SelectionDirection.Backward, Anchor.ElementId: "last", Active.ElementId: "first" } );
+        Check( first.SelectedText == "Beta" && last.SelectedText == "Last" );
+
+        Execute( studio, "copy" );
+        var copy = studio.Clipboard!.TryGetTextAsync();
+        Pump( copy );
+        Check( copy.GetAwaiter().GetResult()?.Replace( "\r\n", "\n", StringComparison.Ordinal ) == "Beta\nMiddle\nLast" );
+        studio.KeyTextInput( " joined " );
+        WaitForUi( () => buffer.Draft.Contains( " joined ", StringComparison.Ordinal ) );
+        XNamespace xhtml = XmlNamespaces.Xhtml;
+        var merged = XDocument.Parse( buffer.Draft ).Descendants( xhtml + HtmlTags.Paragraph ).Single();
+        Check( merged.Value == "Alpha joined Tail" && merged.Descendants( xhtml + HtmlTags.Strong ).Single().Value == "Tail" );
+        Execute( studio, "view-split" );
+        Check( studio.Views[ BookSide.Revision ].Editors[ buffer.Path ].Text == buffer.Draft );
+        Execute( studio, "undo" );
+        Check( buffer.Draft == before );
+        studio.CloseTestSession();
+    }
+
     private static void ClickDesignText( StudioWindow studio, SelectableTextBlock display, string marker )
+    {
+        var pointer = DesignTextPoint( studio, display, marker );
+        studio.MouseDown( pointer, MouseButton.Left );
+        studio.MouseUp( pointer, MouseButton.Left );
+    }
+
+    private static Point DesignTextPoint( StudioWindow studio, SelectableTextBlock display, string marker )
     {
         display.BringIntoView();
         studio.UpdateLayout();
-        var shown = RenderedParagraphText( display );
-        var shownOffset = shown.IndexOf( marker, StringComparison.Ordinal );
-        var caret = display.TextLayout.HitTestTextPosition( shownOffset );
-        var position = new Point( caret.X + 0.1, caret.Y + caret.Height / 2 );
-        var pointer = display.TranslatePoint( position, studio )!.Value;
-        studio.MouseDown( pointer, MouseButton.Left );
-        studio.MouseUp( pointer, MouseButton.Left );
+        var offset = RenderedParagraphText( display ).IndexOf( marker, StringComparison.Ordinal );
+        var caret = display.TextLayout.HitTestTextPosition( offset );
+        return display.TranslatePoint( new Point( caret.X + display.Padding.Left + 0.1, caret.Y + display.Padding.Top + caret.Height / 2 ), studio )!.Value;
     }
 
     private static string RenderedParagraphText( SelectableTextBlock display ) =>

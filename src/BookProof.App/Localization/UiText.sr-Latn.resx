@@ -7179,4 +7179,10 @@ Predlog: {4}</value>
   <data name="DesignParagraphsMerged" xml:space="preserve">
     <value>Pasusi su spojeni.</value>
   </data>
+  <data name="DesignRangeResourceBoundary" xml:space="preserve">
+    <value>Selekcija mora ostati u jednom XHTML resursu.</value>
+  </data>
+  <data name="DesignRangeEdited" xml:space="preserve">
+    <value>Izabrani blokovi su izmenjeni.</value>
+  </data>
 </root>

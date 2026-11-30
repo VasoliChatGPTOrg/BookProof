@@ -4,7 +4,7 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private void RegisterClipboardCommands() => _commandRouter.Register( [ "cut", "copy" ], id => CopySelectedText( id == "cut" ), id => ClipboardSelectionUnavailable( id == "cut" ) );
+    private void RegisterClipboardCommands() => _commandRouter.Register( [ "cut", "copy" ], id => CopySelectedTextAsync( id == "cut" ), id => ClipboardSelectionUnavailable( id == "cut" ) );
 
     /// <summary>
     /// The control that holds the active text selection: the Code editor, or the Design paragraph's open editor or its display.
@@ -25,18 +25,24 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>Why the selection cannot be copied or cut: nothing is selected, or Cut would change a read-only source or a closed paragraph.</summary>
-    private string? ClipboardSelectionUnavailable( bool cut ) => SelectedTextControl() switch
-    {
-        null => UiText.SelectTextToCopyOrCut,
-        _ when cut && ActiveBuffer is { ReadOnly: true } => UiText.SelectAWritableRevisionXHTMLResourceFirst,
-        SelectableTextBlock when cut => UiText.OpenTheParagraphToCutText,
-        _ => null
-    };
+    private string? ClipboardSelectionUnavailable( bool cut ) =>
+        CurrentDesignRange is not null ? ( cut ? ContentEditingUnavailable() : null ) : SelectedTextControl() switch
+        {
+            null => UiText.SelectTextToCopyOrCut,
+            _ when cut && ActiveBuffer is { ReadOnly: true } => UiText.SelectAWritableRevisionXHTMLResourceFirst,
+            SelectableTextBlock when cut => UiText.OpenTheParagraphToCutText,
+            _ => null
+        };
 
-    private void CopySelectedText( bool cut )
+    private async Task CopySelectedTextAsync( bool cut )
     {
         if ( CommandRefused( cut ? "cut" : "copy" ) )
             return;
+        if ( CurrentDesignRange is { } range && ActiveBuffer is { } buffer )
+        {
+            await CopyDesignRangeAsync( buffer, range, cut );
+            return;
+        }
         switch ( SelectedTextControl() )
         {
             case NativeCodeEditor editor when cut:

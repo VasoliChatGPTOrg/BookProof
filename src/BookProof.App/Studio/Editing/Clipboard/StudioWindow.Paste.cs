@@ -8,7 +8,8 @@ public sealed partial class StudioWindow
     private Task PasteContentAsync( PasteMode? requested = null ) => RunContentDialogAsync( "paste",
         async ( context, work ) =>
     {
-        var resumeEditing = !ContentUsesCode && _activeText?.IsKeyboardFocusWithin == true;
+        var acrossBlocks = AcrossDesignBlocks( context.Selection.Design );
+        var resumeEditing = acrossBlocks || !ContentUsesCode && _activeText?.IsKeyboardFocusWithin == true;
         var content = await ClipboardService.ReadAsync( this, work.Token );
         if ( !Current() )
             return;
@@ -27,6 +28,11 @@ public sealed partial class StudioWindow
             ( source, _, _, ct ) =>
             {
                 var range = ContentTextRange( context.Selection );
+                if ( acrossBlocks )
+                {
+                    var reduced = SourceParagraphKeys.ReplaceAcrossBlocks( source, range.Anchor, range.Active, "", ct );
+                    return SourcePaste.Apply( reduced.Text, reduced.Anchor, reduced.Active, content, mode.Value, context.Profile, ct );
+                }
                 return SourcePaste.Apply( source, range.Anchor, range.Active, content, mode.Value, context.Profile, ct );
             },
             UiText.PasteAddedToDraft,

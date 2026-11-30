@@ -1553,4 +1553,7 @@ AFTER
   <data name="DesignParagraphMergeUnavailable" xml:space="preserve">
     <value>These blocks cannot be joined without losing their structure or attributes.</value>
   </data>
+  <data name="DesignBlockRangeUnavailable" xml:space="preserve">
+    <value>These selected blocks cannot be edited together without losing their structure or identity.</value>
+  </data>
 </root>

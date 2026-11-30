@@ -7179,4 +7179,10 @@ Suggestion: {4}</value>
   <data name="DesignParagraphsMerged" xml:space="preserve">
     <value>Paragraphs joined.</value>
   </data>
+  <data name="DesignRangeResourceBoundary" xml:space="preserve">
+    <value>This selection must stay in one XHTML resource.</value>
+  </data>
+  <data name="DesignRangeEdited" xml:space="preserve">
+    <value>The selected blocks were edited.</value>
+  </data>
 </root>

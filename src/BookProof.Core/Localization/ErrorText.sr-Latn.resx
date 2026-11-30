@@ -1553,4 +1553,7 @@ POSLE
   <data name="DesignParagraphMergeUnavailable" xml:space="preserve">
     <value>Ovi blokovi ne mogu da se spoje uz očuvanje njihove strukture i atributa.</value>
   </data>
+  <data name="DesignBlockRangeUnavailable" xml:space="preserve">
+    <value>Ovi izabrani blokovi ne mogu da se urede zajedno uz očuvanje strukture i identiteta.</value>
+  </data>
 </root>

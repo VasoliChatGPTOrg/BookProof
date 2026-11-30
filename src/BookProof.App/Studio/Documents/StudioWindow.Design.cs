@@ -60,6 +60,7 @@ public sealed partial class StudioWindow
         scroll.AddHandler( PointerWheelChangedEvent, ( _, _ ) => ActivateDesign(), RoutingStrategies.Tunnel, true );
         scroll.AddHandler( PointerPressedEvent, ( _, _ ) => ActivateDesign(), RoutingStrategies.Tunnel, true );
         pane.DesignScroll = scroll;
+        AttachDesignRange( scroll, side );
         if ( flow.DeferredBlocks.Count > 0 )
         {
             var viewport = new DesignViewport( flow, scroll, Options.Design.OverscanViewports );
@@ -214,10 +215,13 @@ public sealed partial class StudioWindow
     private void RestoreDesignSelection( SourceBuffer buffer, int index, SelectableTextBlock display )
     {
         var selection = State.ViewFor( buffer.Side, buffer.Path ).Selection;
-        if ( selection is not null && selection.Anchor.BlockIndex == index && selection.Active.BlockIndex == index )
-        {
-            DesignTextSelection.Select( display, selection.Anchor.TextOffset, selection.Active.TextOffset );
-        }
+        if ( selection?.Anchor.BlockIndex is not { } anchor || selection.Active.BlockIndex is not { } active ||
+            index < Math.Min( anchor, active ) || index > Math.Max( anchor, active ) )
+            return;
+        var reverse = selection.Direction == SelectionDirection.Backward;
+        var first = index == Math.Min( anchor, active ) ? ( reverse ? selection.Active : selection.Anchor ).TextOffset : 0;
+        var last = index == Math.Max( anchor, active ) ? ( reverse ? selection.Anchor : selection.Active ).TextOffset : DesignTextSelection.Length( display );
+        DesignTextSelection.Select( display, reverse ? last : first, reverse ? first : last );
     }
 
     private async Task OpenDesignSourceAsync( RenderedDesignDocument document, IElement element )

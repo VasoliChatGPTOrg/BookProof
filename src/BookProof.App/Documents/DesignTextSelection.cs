@@ -12,6 +12,12 @@ internal static class DesignTextSelection
         return EditorOffset( display, hit.TextPosition );
     }
 
+    internal static int TextOffsetAt( SelectableTextBlock display, Point point )
+    {
+        var padding = display.Padding;
+        return TextOffset( display, display.TextLayout.HitTestPoint( point - new Point( padding.Left, padding.Top ) ).TextPosition );
+    }
+
     internal static int EditorOffset( SelectableTextBlock display, int offset ) =>
         offset - LineBreaks( display ).TakeWhile( item => item.Display < offset ).Count() * ( Environment.NewLine.Length - 1 );
 

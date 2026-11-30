@@ -75,7 +75,7 @@ internal sealed class EditableDesignParagraph : Grid
         {
             var press = click;
             click = null;
-            if ( press is not { } start || start.Pointer != args.Pointer || args.InitialPressMouseButton != MouseButton.Left ||
+            if ( args.Handled || press is not { } start || start.Pointer != args.Pointer || args.InitialPressMouseButton != MouseButton.Left ||
                 args.KeyModifiers != KeyModifiers.None || display.SelectionStart != display.SelectionEnd || !canEdit() )
                 return;
             var offset = DesignTextSelection.EditorOffsetAt( display, args.GetPosition( display ) );
