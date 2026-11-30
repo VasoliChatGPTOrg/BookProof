@@ -2,36 +2,28 @@ using System.Text.RegularExpressions;
 
 namespace BookProof.Core;
 
+/// <summary>The typography rule a proofing finding breaks.</summary>
+public enum TypographyFindingRule
+{
+    StraightDoubleQuote, StraightApostrophe, ThreeDots, HyphenAsDash, SpaceBeforePunctuation, MissingHardSpace, DoubleSpace
+}
+
 /// <summary>
 /// Reports language-aware typography findings in the body text of XHTML sources without changing them: straight quotes and apostrophes,
 /// three dots, a hyphen used as a dash, spaces before punctuation (and the narrow hard space French needs there) and doubled spaces.
-/// Markup, comments, scripts, styles and preformatted text are never read as text.
+/// Markup, comments, scripts, styles and preformatted text are never read as text. Each finding is a proposed source change that a
+/// later, explicit replacement may apply.
 /// </summary>
-/// <summary>Immutable document sources and their reading order, captured for a proofing check.</summary>
-public sealed record ProofingSources( IReadOnlyDictionary<string, string> Sources, ImmutableArray<string> Order );
-
 public static partial class TypographyCheck
 {
-    private const char NarrowHardSpace = ' ';
+    private const char NarrowHardSpace = '\u202F';
     private static readonly HashSet<string> SkippedElements = new( [ HtmlTags.Script, HtmlTags.Style, "pre", "code" ], StringComparer.Ordinal );
 
-    [ GeneratedRegex( @"(?<=\w)'(?=\w)|""|\.\.\.| - |[  ]+(?=[,.;:!?])|(?<=\w)(?=[;:!?])|(?<=\S)  +(?=\S)" ) ]
+    [ GeneratedRegex( @"(?<=\w)'(?=\w)|""|\.\.\.| - |[ \u00A0]+(?=[,.;:!?])|(?<=\w)(?=[;:!?])|(?<=\S)  +(?=\S)" ) ]
     private static partial Regex Candidates();
 
-    /// <summary>The revision's document sources, drafts included, in reading order; safe to check away from the UI thread.</summary>
-    public static ProofingSources Capture( EditingSession session )
-    {
-        var book = session.Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionFirst );
-        return new( session.CaptureRevisionSources(), [ .. book.Documents.Select( document => document.Path ) ] );
-    }
-
-    public static ImmutableArray<ProofingFinding> Run( ProofingSources revision, CancellationToken ct = default ) => Run( revision.Sources, revision.Order, ct );
-
-    /// <summary>The findings of every source in <paramref name="order"/>, in reading order.</summary>
-    public static ImmutableArray<ProofingFinding> Run( IReadOnlyDictionary<string, string> sources, IEnumerable<string> order, CancellationToken ct = default ) =>
-        [ .. order.Where( sources.ContainsKey ).SelectMany( path => Check( path, sources[ path ], ct ) ) ];
-
-    public static IEnumerable<ProofingFinding> Check( string path, string source, CancellationToken ct = default )
+    /// <summary>The typography findings between <paramref name="anchor"/> and <paramref name="active"/>, as proposed changes in source order.</summary>
+    public static IEnumerable<SourceCleanupChange> Check( string source, int anchor, int active, CancellationToken ct = default )
     {
         SourceElement[] elements;
         try
@@ -43,21 +35,35 @@ public static partial class TypographyCheck
             yield break;
         }
 
-        var hash = ProofingFinding.Hash( source );
+        var ( first, last ) = ( Math.Min( anchor, active ), Math.Max( anchor, active ) );
         foreach ( var ( start, end, language ) in TextRuns( source, elements ) )
         {
             ct.ThrowIfCancellationRequested();
+            if ( end <= first || start >= last )
+                continue;
             var text = source[ start .. end ];
             foreach ( Match match in Candidates().Matches( text ) )
             {
-                if ( Suggest( text, match, language ) is not { } finding )
+                var offset = start + match.Index;
+                if ( offset < first || offset + match.Length > last || Suggest( text, match, language ) is not { } finding )
                     continue;
-                yield return new( path, start + match.Index, match.Length, finding.Rule, match.Value, finding.Suggestion, language, hash );
+                yield return new( offset, match.Length, match.Value, finding.Suggestion, RuleText( finding.Rule ) );
             }
         }
     }
 
-    private static ( ProofingRule Rule, string Suggestion )? Suggest( string text, Match match, string language )
+    public static string RuleText( TypographyFindingRule rule ) => rule switch
+    {
+        TypographyFindingRule.StraightDoubleQuote => ErrorText.TypographyStraightQuote,
+        TypographyFindingRule.StraightApostrophe => ErrorText.TypographyStraightApostrophe,
+        TypographyFindingRule.ThreeDots => ErrorText.TypographyThreeDots,
+        TypographyFindingRule.HyphenAsDash => ErrorText.TypographyHyphenAsDash,
+        TypographyFindingRule.SpaceBeforePunctuation => ErrorText.TypographySpaceBeforePunctuation,
+        TypographyFindingRule.MissingHardSpace => ErrorText.TypographyMissingHardSpace,
+        _ => ErrorText.TypographyDoubleSpace
+    };
+
+    private static ( TypographyFindingRule Rule, string Suggestion )? Suggest( string text, Match match, string language )
     {
         var french = language.StartsWith( "fr", StringComparison.OrdinalIgnoreCase );
         var value = match.Value;
@@ -65,26 +71,26 @@ public static partial class TypographyCheck
         {
             case "\"":
                 var opening = match.Index == 0 || char.IsWhiteSpace( text[ match.Index - 1 ] ) || text[ match.Index - 1 ] is '(' or '[' or '—' or '–';
-                return ( ProofingRule.StraightDoubleQuote, Quote( language, opening ) );
+                return ( TypographyFindingRule.StraightDoubleQuote, Quote( language, opening ) );
             case "'":
-                return ( ProofingRule.StraightApostrophe, "’" );
+                return ( TypographyFindingRule.StraightApostrophe, "’" );
             case "...":
-                return ( ProofingRule.ThreeDots, "…" );
+                return ( TypographyFindingRule.ThreeDots, "…" );
             case " - ":
-                return ( ProofingRule.HyphenAsDash, " – " );
+                return ( TypographyFindingRule.HyphenAsDash, " – " );
         }
 
         if ( value.Length == 0 )
-            return french ? ( ProofingRule.MissingHardSpace, NarrowHardSpace.ToString() ) : null;
+            return french ? ( TypographyFindingRule.MissingHardSpace, NarrowHardSpace.ToString() ) : null;
         var next = match.Index + match.Length < text.Length ? text[ match.Index + match.Length ] : '\0';
         if ( value.All( character => character is ' ' or ' ' ) && next is ',' or '.' or ';' or ':' or '!' or '?' )
         {
             if ( french && next is ';' or ':' or '!' or '?' )
-                return ( ProofingRule.MissingHardSpace, NarrowHardSpace.ToString() );
-            return ( ProofingRule.SpaceBeforePunctuation, "" );
+                return ( TypographyFindingRule.MissingHardSpace, NarrowHardSpace.ToString() );
+            return ( TypographyFindingRule.SpaceBeforePunctuation, "" );
         }
 
-        return value.Trim( ' ' ).Length == 0 ? ( ProofingRule.DoubleSpace, " " ) : null;
+        return value.Trim( ' ' ).Length == 0 ? ( TypographyFindingRule.DoubleSpace, " " ) : null;
     }
 
     /// <summary>The quotation mark the language uses: Serbian, Croatian, German and similar „…“, French «…», otherwise “…”.</summary>

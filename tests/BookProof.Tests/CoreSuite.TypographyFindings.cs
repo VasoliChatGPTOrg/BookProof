@@ -1,26 +1,28 @@
 internal sealed partial class CoreSuite
 {
+    private const string TypographySource = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>\"T\"</title></head><body>"
+        + "<p lang='sr-Latn'>Rekao je \"zdravo\" , zar ne...</p><p lang='en'>It's \"fine\" - really  done.</p>"
+        + "<p lang='fr'>Bonjour: oui !</p><pre>\"raw\"  ...</pre><!-- \"note\" --><p class=\"a\">x</p></body></html>";
+
     private async Task TypographyFindingChecks()
     {
-        await Test( "Typography findings follow the text language, skip markup and code, keep the exact source range and become stale after an edit",
+        await Test( "Typography proofing follows the text language, skips markup and code, keeps exact ranges and proposes changes without applying them",
             () =>
         {
-            const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>\"T\"</title></head><body>"
-                + "<p lang='sr-Latn'>Rekao je \"zdravo\" , zar ne...</p><p lang='en'>It's \"fine\" - really  done.</p>"
-                + "<p lang='fr'>Bonjour: oui !</p><pre>\"raw\"  ...</pre><!-- \"note\" --><p class=\"a\">x</p></body></html>";
-            var findings = TypographyCheck.Check( "book.xhtml", source ).ToArray();
-            string Rules() => string.Join( " | ", findings.Select( finding => $"{finding.Rule}:{finding.Text}>{finding.Suggestion}@{finding.Language}" ) );
-            Check( findings.Where( finding => finding.Language == "sr-Latn" ).Select( finding => ( finding.Rule, finding.Suggestion ) ).SequenceEqual( [
-                ( ProofingRule.StraightDoubleQuote, "„" ), ( ProofingRule.StraightDoubleQuote, "“" ), ( ProofingRule.SpaceBeforePunctuation, "" ), ( ProofingRule.ThreeDots, "…" ) ] ),
-                "Serbian findings were wrong: " + Rules() );
-            Check( findings.Where( finding => finding.Language == "en" ).Select( finding => finding.Rule ).SequenceEqual( [
-                ProofingRule.StraightApostrophe, ProofingRule.StraightDoubleQuote, ProofingRule.StraightDoubleQuote, ProofingRule.HyphenAsDash, ProofingRule.DoubleSpace ] ),
-                "English findings were wrong: " + Rules() );
-            Check( findings.Where( finding => finding.Language == "fr" ).All( finding => finding.Rule == ProofingRule.MissingHardSpace ) && findings.Count( finding => finding.Language == "fr" ) == 2,
-                "French hard spaces were not reported: " + Rules() );
-            Check( findings.All( finding => source.Substring( finding.Start, finding.Length ) == finding.Text && finding.IsCurrent( source ) ) && !findings.Any( finding => finding.Text.Contains( "raw" ) ),
+            var changes = TypographyCheck.Check( TypographySource, 0, TypographySource.Length ).ToArray();
+            string Listed() => string.Join( " | ", changes.Select( change => $"{change.Description}:{change.Before}>{change.After}" ) );
+            Check( changes.Take( 4 ).Select( change => change.After ).SequenceEqual( [ "„", "“", "", "…" ] ), "Serbian findings were wrong: " + Listed() );
+            Check( changes.Skip( 4 ).Take( 5 ).Select( change => change.After ).SequenceEqual( [ "’", "“", "”", " – ", " " ] ),
+                "English findings were wrong: " + Listed() );
+            Check( changes.Skip( 9 ).Select( change => change.Description ).SequenceEqual( [ BookProof.Core.Localization.ErrorText.TypographyMissingHardSpace, BookProof.Core.Localization.ErrorText.TypographyMissingHardSpace ] ),
+                "French hard spaces were not reported: " + Listed() );
+            Check( changes.All( change => TypographySource.Substring( change.Start, change.Length ) == change.Before ) && !changes.Any( change => change.Before.Contains( "raw" ) ),
                 "A finding pointed outside its text or read preformatted text" );
-            Check( !findings[ 0 ].IsCurrent( source.Replace( "Rekao", "Kazao" ) ), "A finding stayed current after its source changed" );
+
+            var paragraph = TypographySource.IndexOf( "<p lang='en'>", StringComparison.Ordinal );
+            var scoped = ProofingRun.Inspect( "book.xhtml", TypographySource, paragraph, paragraph + 60, null, new( CheckOcr: false ) );
+            Check( scoped.Length > 0 && scoped.All( finding => finding.Language == "en" && finding.Suggestion is not null && finding.Range.Offset >= paragraph ),
+                "The proofing run did not report scoped typography findings with their language" );
             return Task.CompletedTask;
         } );
     }

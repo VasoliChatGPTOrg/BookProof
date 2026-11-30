@@ -1499,4 +1499,28 @@ POSLE
   <data name="ProofingDictionaryCannotReplaceInput" xml:space="preserve">
     <value>Izaberite odredište različito od projekta i njegovih izvora.</value>
   </data>
+  <data name="TypographyFinding" xml:space="preserve">
+    <value>{0}: „{1}” → „{2}”</value>
+  </data>
+  <data name="TypographyStraightQuote" xml:space="preserve">
+    <value>Ravni navodnik</value>
+  </data>
+  <data name="TypographyStraightApostrophe" xml:space="preserve">
+    <value>Ravni apostrof</value>
+  </data>
+  <data name="TypographyThreeDots" xml:space="preserve">
+    <value>Tri tačke</value>
+  </data>
+  <data name="TypographyHyphenAsDash" xml:space="preserve">
+    <value>Crtica umesto crte</value>
+  </data>
+  <data name="TypographySpaceBeforePunctuation" xml:space="preserve">
+    <value>Razmak ispred interpunkcije</value>
+  </data>
+  <data name="TypographyMissingHardSpace" xml:space="preserve">
+    <value>Nedostaje tvrdi razmak ispred interpunkcije</value>
+  </data>
+  <data name="TypographyDoubleSpace" xml:space="preserve">
+    <value>Dvostruki razmak</value>
+  </data>
 </root>

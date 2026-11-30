@@ -253,6 +253,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "ignore-all", IgnoreMatchingProofingIssuesAsync, IgnoreProofingUnavailable );
         _commandRouter.Register( "manage-ignore", ManageProofingIgnoresAsync, ProofingOptionsUnavailable );
         _commandRouter.Register( "proof-check", RunProofingAsync, ProofingScopeUnavailable );
+        _commandRouter.Register( "proof-typography", RunTypographyProofingAsync, ProofingScopeUnavailable );
         _commandRouter.Register( "proof-ocr", ShowOcrProofingAsync, OcrProofingUnavailable );
         _commandRouter.Register( "cleanup-ligatures", PreviewProofingLigaturesAsync, ProofingScopeUnavailable );
         _commandRouter.Register( "expand-ligatures", PreviewLigaturesAsync, InlineFormattingUnavailable );

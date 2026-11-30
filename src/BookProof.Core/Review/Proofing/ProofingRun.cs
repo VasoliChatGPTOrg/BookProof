@@ -18,6 +18,11 @@ public static class ProofingRun
         }
         if ( settings.CheckTypography )
         {
+            findings.AddRange( TypographyCheck.Check( source, anchor, active, ct ).Select( change => new ProofingDiagnostic( path,
+                new( change.Start, change.Length ),
+                ErrorText.Format( ErrorText.TypographyFinding, change.Description, change.Before, change.After ),
+                MatchText: change.Before,
+                Suggestion: change ) ) );
             findings.AddRange( SourceTextTransform.PreviewProofingLigatures( source, anchor, active, language, ct ).Changes
                 .Select( change => new ProofingDiagnostic( path, new( change.Start, change.Length ),
                     ErrorText.Format( ErrorText.ProofingTextProposal, change.Before, change.After ), MatchText: change.Before, Suggestion: change ) ) );

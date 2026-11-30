@@ -5,12 +5,26 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private Task RunProofingAsync() => _sourceEdits.RunAsync( async work =>
+    private Task RunProofingAsync() => RunProofingAsync( "proof-check", settings => settings );
+
+    /// <summary>
+    /// Reports only language-aware typography findings for the proofing scope: the same queue, navigation and explicit replacement as a full
+    /// check, with no text changed until a suggestion is applied.
+    /// </summary>
+    private Task RunTypographyProofingAsync() => RunProofingAsync( "proof-typography", settings => settings with
     {
-        if ( CommandRefused( "proof-check" ) )
+        CheckOcr = false,
+        CheckSpelling = false,
+        CheckGrammar = false,
+        CheckTypography = true
+    } );
+
+    private Task RunProofingAsync( string command, Func<ProofingSettings, ProofingSettings> configure ) => _sourceEdits.RunAsync( async work =>
+    {
+        if ( CommandRefused( command ) )
             return;
         var request = CaptureProofingScope();
-        var settings = State.Proofing;
+        var settings = configure( State.Proofing );
         var findings = await ScanProofingAsync( request, settings, work.Token );
         if ( findings is null || !work.IsCurrent || !CurrentProofingScope( request ) )
             return;

@@ -1499,4 +1499,28 @@ AFTER
   <data name="ProofingDictionaryCannotReplaceInput" xml:space="preserve">
     <value>Choose a dictionary destination different from the project and its inputs.</value>
   </data>
+  <data name="TypographyFinding" xml:space="preserve">
+    <value>{0}: “{1}” → “{2}”</value>
+  </data>
+  <data name="TypographyStraightQuote" xml:space="preserve">
+    <value>Straight quotation mark</value>
+  </data>
+  <data name="TypographyStraightApostrophe" xml:space="preserve">
+    <value>Straight apostrophe</value>
+  </data>
+  <data name="TypographyThreeDots" xml:space="preserve">
+    <value>Three dots</value>
+  </data>
+  <data name="TypographyHyphenAsDash" xml:space="preserve">
+    <value>Hyphen used as a dash</value>
+  </data>
+  <data name="TypographySpaceBeforePunctuation" xml:space="preserve">
+    <value>Space before punctuation</value>
+  </data>
+  <data name="TypographyMissingHardSpace" xml:space="preserve">
+    <value>Missing hard space before punctuation</value>
+  </data>
+  <data name="TypographyDoubleSpace" xml:space="preserve">
+    <value>Double space</value>
+  </data>
 </root>
