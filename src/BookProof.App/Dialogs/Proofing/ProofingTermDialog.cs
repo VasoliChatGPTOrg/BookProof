@@ -22,9 +22,17 @@ internal sealed class ProofingTermDialog : StudioDialog
                     StudioControls.Text( UiText.ProofingDictionaryTerm ), term, StudioControls.Text( UiText.Language ), language, validation
                 }
             } );
-        term.TextChanged += ( _, _ ) => Validate();
-        language.TextChanged += ( _, _ ) => Validate();
+        term.PropertyChanged += ValidateText;
+        language.PropertyChanged += ValidateText;
         Validate();
+
+        void ValidateText( object? sender, Avalonia.AvaloniaPropertyChangedEventArgs change )
+        {
+            if ( change.Property == TextBox.TextProperty )
+            {
+                Validate();
+            }
+        }
 
         void Validate()
         {
