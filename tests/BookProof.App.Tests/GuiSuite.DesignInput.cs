@@ -33,6 +33,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Design types at a single click inside styled text beyond a rendered line break", CheckDesignPointerTyping );
+        Test( "Design Backspace and Delete join sibling paragraphs and retain the referenced anchor", CheckDesignParagraphMerge );
         Test( "Design Enter splits nested markup and Shift-Enter inserts an editable semantic break", CheckDesignParagraphKeys );
 
         Test( "Design edits a cross-inline selection using clipboard and Serbian IME input",
@@ -167,6 +168,33 @@ internal sealed partial class GuiSuite
         Check( paragraphs[ 1 ].Value == "beta" );
         Execute( studio, "undo" );
         Check( buffer.Draft.Contains( "Alpha<br/>Next beta", StringComparison.Ordinal ) );
+        studio.CloseTestSession();
+    }
+
+    private void CheckDesignParagraphMerge()
+    {
+        const string source = """<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Merge</title></head><body><blockquote><p id="left"><em>Alpha</em></p><p id="right"><strong>Beta</strong></p></blockquote><p><a href="#right">Jump</a></p></body></html>""";
+        var studio = OpenRevisionSource( source );
+        Execute( studio, "current-html", "view-design" );
+        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+        var caret = DesignParagraphWithId( studio, "right" );
+        ClickDesignText( studio, caret.Display, "Beta" );
+        KeyStroke( studio, Key.Back, RawInputModifiers.None, PhysicalKey.Backspace, null );
+        const string joined = """<p id="left"><em>Alpha</em><span id="right"></span><strong>Beta</strong></p>""";
+        WaitForUi( () => buffer.Draft.Contains( joined, StringComparison.Ordinal ) && DesignParagraphWithId( studio, "left" ).Editor.IsKeyboardFocusWithin );
+        studio.KeyTextInput( "!" );
+        WaitForUi( () => buffer.Draft.Contains( "<em>Alpha!</em>", StringComparison.Ordinal ) );
+        Execute( studio, "undo", "undo" );
+        Check( buffer.Draft == source );
+
+        caret = DesignParagraphWithId( studio, "left" );
+        ClickDesignText( studio, caret.Display, "Alpha" );
+        KeyStroke( studio, Key.End, RawInputModifiers.None, PhysicalKey.End, null );
+        KeyStroke( studio, Key.Delete, RawInputModifiers.None, PhysicalKey.Delete, null );
+        WaitForUi( () => buffer.Draft.Contains( joined, StringComparison.Ordinal ) );
+        Execute( studio, "undo", "redo", "view-split" );
+        Check( studio.Views[ BookSide.Revision ].Editors[ buffer.Path ].Text == buffer.Draft );
+        Check( buffer.Draft.Contains( joined, StringComparison.Ordinal ) && buffer.Draft.Contains( "href=\"#right\"", StringComparison.Ordinal ) );
         studio.CloseTestSession();
     }
 

@@ -7176,4 +7176,7 @@ Suggestion: {4}</value>
   <data name="SourceFormattingLongLines" xml:space="preserve">
     <value>Lines still longer than {1} columns after formatting: {0}.</value>
   </data>
+  <data name="DesignParagraphsMerged" xml:space="preserve">
+    <value>Paragraphs joined.</value>
+  </data>
 </root>

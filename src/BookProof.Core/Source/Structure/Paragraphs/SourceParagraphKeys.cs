@@ -1,7 +1,7 @@
 namespace BookProof.Core;
 
 /// <summary>Edits paragraph boundaries without serializing untouched XHTML.</summary>
-public static class SourceParagraphKeys
+public static partial class SourceParagraphKeys
 {
     public static SourceStructureResult Break( string source, int anchor, int active, bool soft, CancellationToken ct = default )
     {

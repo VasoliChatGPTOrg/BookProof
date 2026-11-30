@@ -1550,4 +1550,7 @@ POSLE
   <data name="FormattingWouldChangeCssContent" xml:space="preserve">
     <value>CSS nije moguće bezbedno formatirati. Izvor je sačuvan.</value>
   </data>
+  <data name="DesignParagraphMergeUnavailable" xml:space="preserve">
+    <value>Ovi blokovi ne mogu da se spoje uz očuvanje njihove strukture i atributa.</value>
+  </data>
 </root>

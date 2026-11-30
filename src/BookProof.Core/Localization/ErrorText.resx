@@ -1550,4 +1550,7 @@ AFTER
   <data name="FormattingWouldChangeCssContent" xml:space="preserve">
     <value>The CSS could not be safely formatted. The source was retained.</value>
   </data>
+  <data name="DesignParagraphMergeUnavailable" xml:space="preserve">
+    <value>These blocks cannot be joined without losing their structure or attributes.</value>
+  </data>
 </root>

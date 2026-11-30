@@ -13,9 +13,11 @@ public sealed partial class StudioWindow
         editor.AddHandler( KeyDownEvent,
             async ( _, args ) =>
         {
-            if ( args.Key != Key.Enter || args.KeyModifiers is not ( KeyModifiers.None or KeyModifiers.Shift ) )
-                return;
-            if ( DesignCompositionActive( editor ) )
+            var enter = args.Key == Key.Enter && args.KeyModifiers is KeyModifiers.None or KeyModifiers.Shift;
+            var backward = args.Key == Key.Back;
+            var merge = args.KeyModifiers == KeyModifiers.None && ( backward || args.Key == Key.Delete ) &&
+                editor.SelectionStart == editor.SelectionEnd && editor.CaretIndex == ( backward ? 0 : editor.Text?.Length );
+            if ( ( !enter && !merge ) || DesignCompositionActive( editor ) )
                 return;
 
             args.Handled = true;
@@ -29,10 +31,12 @@ public sealed partial class StudioWindow
             {
                 range = ContentTextRange( input );
             }
-            SourceStructureResult result;
+            SourceStructureResult? result;
             try
             {
-                result = SourceParagraphKeys.Break( document.Buffer.Draft, range.Anchor, range.Active, soft );
+                result = merge
+                    ? document.Model.CurrentSourceOffset( element ) is { } opening ? SourceParagraphKeys.Merge( document.Buffer.Draft, opening, backward ) : null
+                    : SourceParagraphKeys.Break( document.Buffer.Draft, range.Anchor, range.Active, soft );
             }
             catch ( InvalidDataException error )
             {
@@ -40,10 +44,10 @@ public sealed partial class StudioWindow
                 return;
             }
 
-            if ( await ApplyContentResultAsync( input, result ) )
+            if ( result is not null && await ApplyContentResultAsync( input, result ) )
             {
                 ResumeContentParagraph( document.Buffer );
-                GlobalStatus.Text = soft ? UiText.DesignSoftBreakInserted : UiText.DesignParagraphBreakInserted;
+                GlobalStatus.Text = merge ? UiText.DesignParagraphsMerged : soft ? UiText.DesignSoftBreakInserted : UiText.DesignParagraphBreakInserted;
             }
         },
             RoutingStrategies.Tunnel );
