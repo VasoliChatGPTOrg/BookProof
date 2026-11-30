@@ -52,5 +52,7 @@ public sealed partial class StudioWindow
         Group( UiText.RibbonNavigation,
             1,
             Column( RibbonSmall( "source-go-line", UiText.GoToLine, "ordered-list" ), RibbonSmall( "source-find", UiText.RibbonFindInSource, "search" ) ),
-            RibbonLarge( "validate-active-source", UiText.RibbonValidateSource, "validation" ) ) );
+            RibbonLarge( "validate-active-source", UiText.RibbonValidateSource, "validation" ) ),
+        Group( UiText.View, 2,
+            RibbonSmall( SourceWordWrapCommand, UiText.SourceWordWrapCommand, "align-left", checkable: true ) ) );
 }

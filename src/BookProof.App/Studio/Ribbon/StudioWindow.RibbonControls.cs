@@ -36,9 +36,9 @@ public sealed partial class StudioWindow
         };
     }
 
-    private Button RibbonSmall( string id, string label, string icon )
+    private Button RibbonSmall( string id, string label, string icon, bool checkable = false )
     {
-        var button = Cmd( id, label, icon );
+        var button = Cmd( id, label, icon, checkable: checkable );
         button.Classes.Add( "studio-ribbon-small" );
         return button;
     }

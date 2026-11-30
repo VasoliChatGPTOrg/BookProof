@@ -150,6 +150,7 @@ public sealed partial class StudioWindow
         ShowCommandToggle( "ruler", State.ShowRuler );
         ShowCommandToggle( "formatting-marks", State.ShowFormattingMarks, UiText.EditingGuidesHelp );
         ShowCommandToggle( "whitespace", State.ShowWhitespace, UiText.EditingGuidesHelp );
+        ShowCommandToggle( SourceWordWrapCommand, State.ActivePath is { } source && State.ViewFor( State.ActiveSide, source ).SourceWordWrap );
         foreach ( var ( id, display ) in PageBreakCommands )
         {
             ShowCommandToggle( id, State.PageBreaks == display, UiText.PageBreaksHelp );
@@ -182,6 +183,7 @@ public sealed partial class StudioWindow
         "format-source",
         "clean-html",
         "source-view-preferences",
+        SourceWordWrapCommand,
         "document-view-preferences",
         "reset-document-view",
         "current-html",
@@ -192,13 +194,20 @@ public sealed partial class StudioWindow
 
     private void ShowCommandToggle( string id, bool isChecked, string? tip = null )
     {
-        foreach ( var item in ( Commands.GetValueOrDefault( id ) ?? [] ).OfType<MenuItem>() )
+        foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
         {
-            item.ToggleType = MenuItemToggleType.CheckBox;
-            item.IsChecked = isChecked;
+            if ( control is MenuItem item )
+            {
+                item.ToggleType = MenuItemToggleType.CheckBox;
+                item.IsChecked = isChecked;
+            }
+            else if ( control is Avalonia.Controls.Primitives.ToggleButton toggle )
+            {
+                toggle.IsChecked = isChecked;
+            }
             if ( tip is not null )
             {
-                ToolTip.SetTip( item, tip );
+                ToolTip.SetTip( control, tip );
             }
         }
     }

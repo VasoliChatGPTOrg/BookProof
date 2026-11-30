@@ -502,14 +502,13 @@ internal sealed partial class GuiSuite
             Check( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Options.IndentationSize == 4 && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Options.ConvertTabsToSpaces && !studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).SourceFolding );
             studio.CloseTestSession();
         } );
-        Test( "Source layout preferences expose bounded choices and word wrap works in whole EPUB Code without altering flow or scope",
+        Test( "The Source Word Wrap command changes visual rows without changing the draft, caret, history, flow or scope",
             () =>
         {
             var studio = OpenStudio( "edit" );
             var book = NavigationBook();
             Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
             var state = studio.State.ViewFor( BookSide.Revision, "book.xhtml" );
-            state.SourceWordWrap = true;
             state.SourceFolding = true;
             state.SourceIndentationGuides = true;
             state.SourceMatchBrackets = false;
@@ -518,9 +517,24 @@ internal sealed partial class GuiSuite
             Execute( studio, "view-code" );
             var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             editor.Text = editor.Text.Replace( "judgement", new string( 'w', 800 ) );
+            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+            var draft = buffer.Draft;
+            var canUndo = buffer.CanUndo;
+            var dirty = studio.Session.Dirty;
+            editor.CaretOffset = editor.Text.IndexOf( "www", StringComparison.Ordinal ) + 3;
+            var caret = editor.CaretOffset;
+            var wrap = studio.Commands[ "source-word-wrap" ].OfType<Avalonia.Controls.Primitives.ToggleButton>().Single();
+            Check( wrap.IsEnabled && wrap.IsChecked == false && !editor.WordWrap );
+            wrap.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            Pump( studio.CommandTask );
             studio.UpdateLayout();
             editor.TextArea.TextView.EnsureVisualLines();
-            Check( editor.WordWrap && editor.TextArea.TextView.VisualLines.Any( line => line.TextLines.Count > 1 ) && studio.State.Flow == DocumentFlow.Continuous && studio.State.Scope == BookViewScope.EntireEpub );
+            Check( wrap.IsChecked == true && editor.WordWrap && editor.TextArea.TextView.VisualLines.Any( line => line.TextLines.Count > 1 ) );
+            Check( buffer.Draft == draft && editor.CaretOffset == caret && buffer.CanUndo == canUndo && studio.Session.Dirty == dirty );
+            Check( studio.State.Flow == DocumentFlow.Continuous && studio.State.Scope == BookViewScope.EntireEpub );
+            Execute( studio, "view-split", "source-word-wrap" );
+            Check( !state.SourceWordWrap && !studio.Views[ BookSide.Revision ].Editors[ buffer.Path ].WordWrap );
+            Execute( studio, "source-word-wrap" );
             var dialog = new SourceViewDialog( new( 13, 1, false, WordWrap: true, IndentationSize: 8, TabsToSpaces: false, Folding: true, Guides: true, MatchBrackets: false ) );
             dialog.Show( studio );
             Check( Find<CheckBox>( dialog, "SourceWordWrap" ).IsChecked == true && Find<ComboBox>( dialog, "SourceIndentationSize" ).SelectedItem is 8 && Find<CheckBox>( dialog, "SourceFolding" ).IsChecked == true && Find<CheckBox>( dialog, "SourceMatchBrackets" ).IsChecked == false && dialog.Content is Grid && dialog.GetVisualDescendants().OfType<ScrollViewer>().Any() );

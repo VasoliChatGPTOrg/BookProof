@@ -3581,6 +3581,9 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="WrapSelectionHelp" xml:space="preserve">
     <value>Obuhvata potpun frazni sadržaj unutar XHTML tela. Tekst i postojeće oznake se zadržavaju. Nova semantička oznaka može promeniti stil.</value>
   </data>
+  <data name="SourceWordWrapCommand" xml:space="preserve">
+    <value>Prelamanje redova</value>
+  </data>
   <data name="WrapSourceLines" xml:space="preserve">
     <value>Prelamaj redove izvora</value>
   </data>

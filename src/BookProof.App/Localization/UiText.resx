@@ -3581,6 +3581,9 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="WrapSelectionHelp" xml:space="preserve">
     <value>Wrap complete phrasing content inside the XHTML body. Text and existing markup are retained. The new semantic tag can change styling.</value>
   </data>
+  <data name="SourceWordWrapCommand" xml:space="preserve">
+    <value>Word Wrap</value>
+  </data>
   <data name="WrapSourceLines" xml:space="preserve">
     <value>Wrap source lines</value>
   </data>

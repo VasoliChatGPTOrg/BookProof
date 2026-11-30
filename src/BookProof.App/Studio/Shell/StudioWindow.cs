@@ -467,14 +467,13 @@ public sealed partial class StudioWindow : Window
         return button;
     }
 
-    internal Button Cmd( string id, string label, string? icon = null, bool primary = false )
+    internal Button Cmd( string id, string label, string? icon = null, bool primary = false, bool checkable = false )
     {
-        var button = new Button
-        {
-            Tag = id,
-            VerticalAlignment = VerticalAlignment.Center,
-            Classes = { "studio-command-surface", primary ? "studio-primary" : "studio-command" }
-        };
+        Button button = checkable ? new Avalonia.Controls.Primitives.ToggleButton() : new Button();
+        button.Tag = id;
+        button.VerticalAlignment = VerticalAlignment.Center;
+        button.Classes.Add( "studio-command-surface" );
+        button.Classes.Add( primary ? "studio-primary" : "studio-command" );
         var tone = StudioCommandCatalog.ToneOf( id ) switch
         {
             CommandTone.Accent => "studio-accent-command",
