@@ -7131,4 +7131,10 @@ Predlog: {4}</value>
   <data name="BookmarkListEntry" xml:space="preserve">
     <value>{0} — {1}</value>
   </data>
+  <data name="AutocorrectListHelp" xml:space="preserve">
+    <value>Unesite po jedno pravilo u svakom redu. Jezik, izvornu reč i zamenu razdvojte tabulatorom.</value>
+  </data>
+  <data name="AutocorrectListInvalidEncoding" xml:space="preserve">
+    <value>Uvezena lista zamena mora biti u UTF-8 kodiranju.</value>
+  </data>
 </root>

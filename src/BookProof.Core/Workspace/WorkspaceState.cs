@@ -200,6 +200,7 @@ public sealed partial class WorkspaceState
     public List<BookBookmark> Bookmarks { get; set; } = [];
 
     public List<string> DisabledProofingLanguages { get; set; } = [];
+    public List<AutocorrectRule> AutocorrectRules { get; set; } = [];
     public bool PdfFocused { get; set; }
     public bool InspectorPinned { get; set; }
     public bool InspectorHidden { get; set; }

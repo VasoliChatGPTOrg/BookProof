@@ -1523,4 +1523,13 @@ POSLE
   <data name="TypographyDoubleSpace" xml:space="preserve">
     <value>Dvostruki razmak</value>
   </data>
+  <data name="AutocorrectListNeedsThreeColumns" xml:space="preserve">
+    <value>Svaki red zamene mora imati tačno tri kolone razdvojene tabulatorom.</value>
+  </data>
+  <data name="InvalidAutocorrectRule" xml:space="preserve">
+    <value>Unesite ispravan jezik, jednu izvornu reč i ispravnu zamenu.</value>
+  </data>
+  <data name="ConflictingAutocorrectRule" xml:space="preserve">
+    <value>Reč {0} ima nesaglasne zamene za jezik {1}.</value>
+  </data>
 </root>

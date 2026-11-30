@@ -4,6 +4,7 @@ namespace BookProof.App.Files;
 internal static class FilePatterns
 {
     internal const string PdfExtension = ".pdf";
+    internal const string AutocorrectListPattern = "*.tsv";
     private const string ReviewedBookSuffix = ".reviewed";
     private const string EditedBookSuffix = ".edited";
     private const string DefaultProjectName = "book";

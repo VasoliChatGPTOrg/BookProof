@@ -1523,4 +1523,13 @@ AFTER
   <data name="TypographyDoubleSpace" xml:space="preserve">
     <value>Double space</value>
   </data>
+  <data name="AutocorrectListNeedsThreeColumns" xml:space="preserve">
+    <value>Each replacement row needs exactly three tab-separated columns.</value>
+  </data>
+  <data name="InvalidAutocorrectRule" xml:space="preserve">
+    <value>Enter a valid language, one source word and a usable replacement.</value>
+  </data>
+  <data name="ConflictingAutocorrectRule" xml:space="preserve">
+    <value>The word {0} has conflicting replacements for {1}.</value>
+  </data>
 </root>

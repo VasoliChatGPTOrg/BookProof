@@ -27,6 +27,7 @@ internal sealed partial class GuiSuite
         }
         Test( "Mixed script suggestions navigate to the original word without editing it", NavigateMixedScript );
         Test( "Dismissing one repeated passage leaves the other finding and the draft intact", DismissRepeatedPassage );
+        Test( "Editing and importing autocorrect lists is explicit, rejects duplicate conflicts and preserves author text", CheckAutocorrectList );
         Test( "Dictionary panels show both lexicons and retain independent docking from proofing issues", CheckProofingDictionariesPanel );
         Test( "Proofing language variants list dictionary entries and persist exclusions without rewriting the book", CheckProofingLanguages );
         Test( "Dictionary export round trips the selected language and excludes personal terms and other languages", CheckExportProofingDictionary );
