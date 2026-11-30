@@ -9,7 +9,7 @@ public sealed partial class StudioWindow
         All, Spelling, Grammar, Ocr, Typography
     }
 
-    private sealed record ProofingQueue( ProofingScope Request, ProofingSettings Settings, ImmutableArray<ProofingDiagnostic> Findings, bool Live );
+    private sealed record ProofingQueue( ProofingScope Request, ProofingSettings Settings, ImmutableArray<ProofingDiagnostic> Findings, bool Live, IReadOnlyCollection<string>? GrammarUnsupported );
 
     private ( WorkspaceState Workspace, ProofingFilter Filter )? _proofingFilter;
     private ProofingQueue? _proofingQueue;
@@ -61,11 +61,14 @@ public sealed partial class StudioWindow
             !State.DisabledProofingRules.Any( rule => rule.Blocks( finding ) ) && !ProofingLanguages.Excludes( State.DisabledProofingLanguages, finding ) && !IsKnownProofingTerm( finding ) ) ];
         return CurrentProofingFilter switch
         {
-            ProofingFilter.Ocr => [ .. enabled.Where( finding => finding.OcrArtifact is not null ) ],
-            ProofingFilter.Typography => [ .. enabled.Where( finding => finding.OcrArtifact is null ) ],
+            ProofingFilter.Ocr => OfKind( ProofingDiagnosticKind.Ocr ),
+            ProofingFilter.Typography => OfKind( ProofingDiagnosticKind.Typography ),
+            ProofingFilter.Grammar => OfKind( ProofingDiagnosticKind.Grammar ),
             ProofingFilter.All => enabled,
             _ => []
         };
+
+        ImmutableArray<ProofingDiagnostic> OfKind( ProofingDiagnosticKind kind ) => [ .. enabled.Where( finding => finding.Category == kind ) ];
     }
 
     private void UpdateProofingCounter()
@@ -78,9 +81,10 @@ public sealed partial class StudioWindow
         _proofingIssuesPanel?.Show( visible, _activeProofingIssue, _proofingCounter.Text );
     }
 
-    private void SetProofingResults( ProofingScope request, ProofingSettings settings, IReadOnlyList<ProofingDiagnostic> findings, bool live = false )
+    private void SetProofingResults( ProofingScope request, ProofingSettings settings, IReadOnlyList<ProofingDiagnostic> findings, bool live = false,
+        IReadOnlyCollection<string>? grammarUnsupported = null )
     {
-        _proofingQueue = new( request, settings, FilterByIgnoreRules( RetainUnsuppressedFindings( request, findings ) ), live );
+        _proofingQueue = new( request, settings, FilterByIgnoreRules( RetainUnsuppressedFindings( request, findings ) ), live, grammarUnsupported );
         _activeProofingIssue = null;
         UpdateContentCommands();
     }
@@ -89,7 +93,7 @@ public sealed partial class StudioWindow
     {
         if ( CommandRefused( "issue-navigation" ) || CurrentProofingQueue is not { } queue )
             return;
-        var dialog = new ProofingResultsDialog( queue.Request.Label, queue.Settings, VisibleProofingIssues() );
+        var dialog = new ProofingResultsDialog( queue.Request.Label, queue.Settings, VisibleProofingIssues(), queue.GrammarUnsupported );
         if ( await dialog.ShowDialog<ProofingDiagnostic?>( this ) is { } finding )
         {
             await RevealProofingIssueAsync( queue, finding );
@@ -132,14 +136,25 @@ public sealed partial class StudioWindow
         {
             SourceOffset = finding.Range.Offset
         } );
-        if ( !ContentUsesCode )
+        var end = finding.Range.Offset + finding.Range.Length;
+        if ( finding.Category == ProofingDiagnosticKind.Grammar && !ContentUsesCode && ReferenceEquals( queue, CurrentProofingQueue ) &&
+            Session.FindBuffer( BookSide.Revision, finding.Path ) is { } buffer &&
+            SourceLocation( buffer, finding.Range.Offset ).BlockIndex is { } block && SourceLocation( buffer, end ).BlockIndex == block )
         {
-            await SetActiveEditorAsync( EditorView.Code );
+            SetContentSelection( buffer, new( buffer.Draft, finding.Range.Offset, end ) );
+            HighlightDesignSelection( buffer, true, expandCaretElement: false );
         }
-        if ( !ReferenceEquals( queue, CurrentProofingQueue ) ||
-            !Views[ BookSide.Revision ].Editors.TryGetValue( finding.Path, out var editor ) )
-            return;
-        new SourceSelection( finding.Range.Offset, finding.Range.Offset + finding.Range.Length ).Restore( editor, true );
+        else
+        {
+            if ( !ContentUsesCode )
+            {
+                await SetActiveEditorAsync( EditorView.Code );
+            }
+            if ( !ReferenceEquals( queue, CurrentProofingQueue ) ||
+                !Views[ BookSide.Revision ].Editors.TryGetValue( finding.Path, out var editor ) )
+                return;
+            new SourceSelection( finding.Range.Offset, end ).Restore( editor, true );
+        }
         _activeProofingIssue = finding;
         UpdateContentCommands();
     }

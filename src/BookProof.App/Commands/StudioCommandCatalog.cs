@@ -59,6 +59,7 @@ internal static class StudioCommandCatalog
         new( "detect-language", UiText.RibbonDetectLanguage, UiText.Review, Icon: "globe" ),
         new( "proof-no-language", UiText.RibbonExcludeSelectionFromProofing, UiText.Review, Icon: "languages" ),
         new( "proof-ocr", UiText.RibbonOcrChecks, UiText.Review, Icon: "eye" ),
+        new( "proof-grammar", UiText.RibbonGrammar, UiText.Review, Icon: "grammar" ),
         new( "proof-typography", UiText.RibbonTypographyChecks, UiText.Review, Icon: "change-case" ),
         new( "proof-options", UiText.RibbonProofingOptions, UiText.Review, Icon: "settings" ),
         new( "proof-live", UiText.RibbonLiveCheck, UiText.Review, Icon: "accept" ),

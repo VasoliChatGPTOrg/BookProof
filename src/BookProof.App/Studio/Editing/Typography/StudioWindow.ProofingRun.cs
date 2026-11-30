@@ -7,16 +7,16 @@ public sealed partial class StudioWindow
 {
     private Task RunProofingAsync() => RunProofingAsync( "proof-check", settings => settings );
 
-    /// <summary>
-    /// Reports only language-aware typography findings for the proofing scope: the same queue, navigation and explicit replacement as a full
-    /// check, with no text changed until a suggestion is applied.
-    /// </summary>
-    private Task RunTypographyProofingAsync() => RunProofingAsync( "proof-typography", settings => settings with
+    private Task RunTypographyProofingAsync() => RunSingleProofingProviderAsync( "proof-typography", ProofingDiagnosticKind.Typography );
+
+    private Task RunGrammarProofingAsync() => RunSingleProofingProviderAsync( "proof-grammar", ProofingDiagnosticKind.Grammar );
+
+    private Task RunSingleProofingProviderAsync( string command, ProofingDiagnosticKind kind ) => RunProofingAsync( command, settings => settings with
     {
         CheckOcr = false,
         CheckSpelling = false,
-        CheckGrammar = false,
-        CheckTypography = true
+        CheckGrammar = kind == ProofingDiagnosticKind.Grammar,
+        CheckTypography = kind == ProofingDiagnosticKind.Typography
     } );
 
     private Task RunProofingAsync( string command, Func<ProofingSettings, ProofingSettings> configure ) => _sourceEdits.RunAsync( async work =>
@@ -25,14 +25,15 @@ public sealed partial class StudioWindow
             return;
         var request = CaptureProofingScope();
         var settings = configure( State.Proofing );
-        var findings = await ScanProofingAsync( request, settings, work.Token );
+        var unsupported = new SortedSet<string>( StringComparer.OrdinalIgnoreCase );
+        var findings = await ScanProofingAsync( request, settings, unsupported, work.Token );
         if ( findings is null || !work.IsCurrent || !CurrentProofingScope( request ) )
             return;
-        SetProofingResults( request, settings, findings );
+        SetProofingResults( request, settings, findings, grammarUnsupported: unsupported );
         await ShowProofingIssuesAsync();
     } );
 
-    private async Task<List<ProofingDiagnostic>?> ScanProofingAsync( ProofingScope request, ProofingSettings settings, CancellationToken ct )
+    private async Task<List<ProofingDiagnostic>?> ScanProofingAsync( ProofingScope request, ProofingSettings settings, ISet<string> unsupported, CancellationToken ct )
     {
         using var cancellation = CancellationTokenSource.CreateLinkedTokenSource( ct );
         var token = cancellation.Token;
@@ -72,7 +73,7 @@ public sealed partial class StudioWindow
             foreach ( var source in request.Sources )
             {
                 token.ThrowIfCancellationRequested();
-                var inspected = ProofingRun.Inspect( source.Path, source.Text, source.Anchor, source.Active, language, settings, token );
+                var inspected = ProofingRun.Inspect( source.Path, source.Text, source.Anchor, source.Active, language, settings, token, unsupported );
                 findings.AddRange( source.Included( inspected, finding => finding.Range ) );
                 var count = ++ completed;
                 Dispatcher.UIThread.Post( () => progress.Report( count ) );

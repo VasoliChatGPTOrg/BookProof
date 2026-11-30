@@ -41,7 +41,7 @@ public sealed partial class StudioWindow
         }
         await ApplyProofingReplacementsAsync( queue, selected, work.Token );
 
-        bool Matches( ProofingDiagnostic finding ) => finding.OcrArtifact == active.OcrArtifact &&
+        bool Matches( ProofingDiagnostic finding ) => finding.Category == active.Category && finding.OcrArtifact == active.OcrArtifact &&
             string.Equals( finding.Language, active.Language, StringComparison.OrdinalIgnoreCase ) &&
             string.Equals( finding.MatchText, active.MatchText, StringComparison.OrdinalIgnoreCase ) &&
             finding.Suggestion?.After == suggestion.After;
@@ -80,7 +80,7 @@ public sealed partial class StudioWindow
             ct );
         if ( CurrentProofingQueueRequest( updated ) )
         {
-            SetProofingResults( updated, queue.Settings, updated.Sources.SelectMany( source => recounted[ source.Path ] ).ToArray() );
+            SetProofingResults( updated, queue.Settings, updated.Sources.SelectMany( source => recounted[ source.Path ] ).ToArray(), grammarUnsupported: queue.GrammarUnsupported );
             await RefreshLiveAsync( false );
             GlobalStatus.Text = UiText.Format( UiText.ProofingReplacementsApplied, findings.Count );
         }

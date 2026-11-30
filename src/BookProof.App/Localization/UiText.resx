@@ -6952,7 +6952,7 @@ Revision: {1}</value>
     <value>Spelling provider is unavailable.</value>
   </data>
   <data name="GrammarProofingUnavailable" xml:space="preserve">
-    <value>Grammar provider is unavailable.</value>
+    <value>Grammar provider is unavailable for {0}.</value>
   </data>
   <data name="ProofingQueueRequiresCheck" xml:space="preserve">
     <value>Run Check to populate the proofing issues for the current revision.</value>

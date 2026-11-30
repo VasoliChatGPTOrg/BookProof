@@ -1499,6 +1499,9 @@ POSLE
   <data name="ProofingDictionaryCannotReplaceInput" xml:space="preserve">
     <value>Izaberite odredište različito od projekta i njegovih izvora.</value>
   </data>
+  <data name="GrammarAgreement" xml:space="preserve">
+    <value>Slaganje subjekta i glagola u „{0}“. Predloženi glagol „{1}“.</value>
+  </data>
   <data name="TypographyFinding" xml:space="preserve">
     <value>{0}: „{1}” → „{2}”</value>
   </data>

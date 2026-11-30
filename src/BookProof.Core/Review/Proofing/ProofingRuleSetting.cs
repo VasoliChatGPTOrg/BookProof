@@ -10,12 +10,12 @@ public sealed record ProofingRuleSetting( ProofingRuleKind Rule, string? Languag
     public bool Blocks( ProofingDiagnostic finding ) => Rule == RuleOf( finding ) &&
         ( Language is null || string.Equals( Language, finding.Language, StringComparison.OrdinalIgnoreCase ) );
 
-    private static ProofingRuleKind RuleOf( ProofingDiagnostic finding ) => finding.OcrArtifact switch
+    private static ProofingRuleKind? RuleOf( ProofingDiagnostic finding ) => finding.OcrArtifact switch
     {
         OcrArtifact.LineWrap => ProofingRuleKind.OcrLineWrap,
         OcrArtifact.MixedScript => ProofingRuleKind.OcrLookalike,
         OcrArtifact.Repetition => ProofingRuleKind.OcrRepetition,
-        _ => ProofingRuleKind.PresentationLigature
+        _ => finding.Category == ProofingDiagnosticKind.Typography ? ProofingRuleKind.PresentationLigature : null
     };
 
     internal static List<ProofingRuleSetting> Restore( IEnumerable<ProofingRuleSetting>? stored ) =>

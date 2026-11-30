@@ -6952,7 +6952,7 @@ Revizija: {1}</value>
     <value>Mehanizam za proveru pravopisa nije dostupan.</value>
   </data>
   <data name="GrammarProofingUnavailable" xml:space="preserve">
-    <value>Mehanizam za proveru gramatike nije dostupan.</value>
+    <value>Gramatička provera je nedostupna za {0}.</value>
   </data>
   <data name="ProofingQueueRequiresCheck" xml:space="preserve">
     <value>Pokrenite proveru da biste dobili nalaze za trenutnu reviziju.</value>

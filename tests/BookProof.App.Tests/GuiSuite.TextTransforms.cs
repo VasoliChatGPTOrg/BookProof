@@ -232,12 +232,12 @@ internal sealed partial class GuiSuite
 
     private void CheckProofingRun()
     {
-        const string text = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Proofing</title></head><body><p>Oﬃce.</p></body></html>";
+        const string text = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Proofing</title></head><body><p>Oﬃce.</p><p lang='fr'>Bonjour.</p></body></html>";
         var studio = OpenRevisionSource( text );
         var originalVersion = studio.Session.ChangeVersion;
         var ( dialog, command ) = OpenTextDialog<ProofingResultsDialog>( studio, "proof-check" );
         var summary = dialog.GetVisualDescendants().OfType<TextBlock>().FirstOrDefault( block => block.Text?.Contains( UiText.SpellingProofingUnavailable, StringComparison.Ordinal ) == true );
-        Check( summary?.Text?.Contains( UiText.GrammarProofingUnavailable, StringComparison.Ordinal ) == true );
+        Check( summary?.Text?.Contains( UiText.Format( UiText.GrammarProofingUnavailable, "fr" ), StringComparison.Ordinal ) == true );
         var candidates = dialog.GetVisualDescendants().OfType<ListBox>().Single().Items.OfType<ViewChoice<ProofingDiagnostic>>();
         Check( candidates.Single().Value.Range.Offset == text.IndexOf( 'ﬃ', StringComparison.Ordinal ) );
         InvokeTextDialogButton( dialog, UiText.Cancel, command );

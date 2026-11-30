@@ -12,7 +12,7 @@ public sealed partial class StudioWindow
         int? start = range is { } selected ? Math.Min( selected.Anchor, selected.Active ) : null;
         int? end = range is { } selection ? Math.Max( selection.Anchor, selection.Active ) : null;
         var rule = new ProofingIgnoreRule( issue.OcrArtifact, text, issue.Language, request.Kind,
-            request.Kind == ProofingScopeKind.Book ? null : issue.Path, start, end );
+            request.Kind == ProofingScopeKind.Book ? null : issue.Path, start, end, issue.Kind );
         var message = UiText.Format( UiText.ProofingIgnoreAllConfirmation, text, issue.Language ?? UiText.NotSpecified, request.Label );
         var dialog = new ConfirmationDialog( "StudioIgnoreMatchingProofingIssues", "studio-confirm-changes-dialog", UiText.RibbonIgnoreAll,
             message, ( UiText.RibbonIgnoreAll, ConfirmationChoice.Discard ) );

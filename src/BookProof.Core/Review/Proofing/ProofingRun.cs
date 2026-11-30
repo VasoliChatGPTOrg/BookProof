@@ -2,13 +2,21 @@ using System.Text;
 
 namespace BookProof.Core;
 
+public enum ProofingDiagnosticKind
+{
+    Typography, Ocr, Grammar
+}
+
 public sealed record ProofingDiagnostic( string Path, SourceTextRange Range, string Evidence, OcrArtifact? OcrArtifact = null,
-    string? Language = null, string? MatchText = null, SourceCleanupChange? Suggestion = null );
+    string? Language = null, string? MatchText = null, SourceCleanupChange? Suggestion = null, ProofingDiagnosticKind Kind = ProofingDiagnosticKind.Typography )
+{
+    public ProofingDiagnosticKind Category => OcrArtifact is null ? Kind : ProofingDiagnosticKind.Ocr;
+}
 
 public static class ProofingRun
 {
     public static ImmutableArray<ProofingDiagnostic> Inspect( string path, string source, int anchor, int active, string? language, ProofingSettings settings,
-        CancellationToken ct = default )
+        CancellationToken ct = default, ISet<string>? grammarUnsupported = null )
     {
         var findings = new List<ProofingDiagnostic>();
         if ( settings.CheckOcr && settings.OcrProvider == OcrProofingProvider.BuiltIn )
@@ -26,6 +34,25 @@ public static class ProofingRun
             findings.AddRange( SourceTextTransform.PreviewProofingLigatures( source, anchor, active, language, ct ).Changes
                 .Select( change => new ProofingDiagnostic( path, new( change.Start, change.Length ),
                     ErrorText.Format( ErrorText.ProofingTextProposal, change.Before, change.After ), MatchText: change.Before, Suggestion: change ) ) );
+        }
+        if ( settings.CheckGrammar )
+        {
+            var fallback = LanguageTag.NormalizeOrNull( language ) ?? "";
+            foreach ( var text in TypographyText.ReadSelection( source, anchor, active, ct ) )
+            {
+                var tag = text.Language.Length > 0 ? text.Language : fallback;
+                if ( tag.Equals( "en", StringComparison.OrdinalIgnoreCase ) || tag.StartsWith( "en-", StringComparison.OrdinalIgnoreCase ) )
+                {
+                    ProofingGrammar.Inspect( path, source, text with
+                    {
+                        Language = tag
+                    }, findings, ct );
+                }
+                else if ( text.Text.Any( char.IsLetter ) )
+                {
+                    grammarUnsupported?.Add( tag );
+                }
+            }
         }
         if ( findings.Count == 0 )
             return [];
@@ -45,7 +72,7 @@ public static class ProofingRun
             var declared = rangeIndex < ranges.Length && ranges[ rangeIndex ].Offset <= offset ? ranges[ rangeIndex ].Language : null;
             return finding with
             {
-                Language = declared is null ? knownLanguage : LanguageTag.NormalizeOrNull( declared ),
+                Language = finding.Language ?? ( declared is null ? knownLanguage : LanguageTag.NormalizeOrNull( declared ) ),
                 MatchText = ( finding.MatchText ?? finding.Evidence ).Normalize( NormalizationForm.FormC )
             };
         }
