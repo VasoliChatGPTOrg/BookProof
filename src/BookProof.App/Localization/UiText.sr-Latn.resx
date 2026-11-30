@@ -7095,4 +7095,10 @@ Predlog: {4}</value>
   <data name="ProofingDictionaryExportFailed" xml:space="preserve">
     <value>Izvoz rečnika nije uspeo.</value>
   </data>
+  <data name="ProofingLanguageDictionaryCounts" xml:space="preserve">
+    <value>{0} · Unosi u projektu: {1} · Lični unosi: {2}</value>
+  </data>
+  <data name="ProofingLanguagesHelp" xml:space="preserve">
+    <value>Izaberite oznake jezika koje će biti uključene u automatsku proveru ovog projekta.</value>
+  </data>
 </root>

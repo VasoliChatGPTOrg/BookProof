@@ -11,13 +11,14 @@ public sealed partial class StudioWindow
             return;
         var request = CaptureProofingScope();
         var disabled = State.DisabledProofingRules.ToArray();
+        var excluded = State.DisabledProofingLanguages.ToArray();
         var language = request.Book.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value;
         var settings = new ProofingSettings( CheckTypography: false );
         var findings = await Task.Run( () => request.Sources.SelectMany( source =>
         {
             var scanned = ProofingRun.Inspect( source.Path, source.Text, source.Anchor, source.Active, language, settings, work.Token );
             return source.Included( scanned, finding => finding.Range )
-                .Where( finding => finding.OcrArtifact is not null && !disabled.Any( rule => rule.Blocks( finding ) ) )
+                .Where( finding => finding.OcrArtifact is not null && !disabled.Any( rule => rule.Blocks( finding ) ) && !ProofingLanguages.Excludes( excluded, finding ) )
                 .Select( finding => ( finding.Path, Finding: new OcrFinding( finding.Range, finding.Evidence, finding.OcrArtifact!.Value ) ) );
         } ).ToArray(),
             work.Token );

@@ -5,8 +5,7 @@ internal sealed partial class GuiSuite
     private void CheckProofingDictionaries()
     {
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Words</title></head><body><p>pаssage</p></body></html>";
-        var studio = OpenRevisionSource( source );
-        studio.State.ProjectDictionary.Add( ProofingTerm.Create( "en", "pаssage" ) );
+        var studio = OpenRevisionWithProofingTerm( source, "en", "pаssage" );
         Check( ReadProofingCandidates( studio ).Length == 0 );
         var ( dialog, saving ) = OpenTextDialog<ProofingDictionariesDialog>( studio, "manage-dictionaries" );
         Find<ListBox>( dialog, "DictionaryEntries" ).SelectedIndex = 0;
@@ -95,5 +94,12 @@ internal sealed partial class GuiSuite
         var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", term, 0 );
         var anchor = code.CaretOffset;
         new SourceSelection( anchor, anchor + term.Length ).Restore( code, true );
+    }
+
+    private StudioWindow OpenRevisionWithProofingTerm( string source, string language, string term )
+    {
+        var studio = OpenRevisionSource( source );
+        studio.State.ProjectDictionary.Add( ProofingTerm.Create( language, term ) );
+        return studio;
     }
 }

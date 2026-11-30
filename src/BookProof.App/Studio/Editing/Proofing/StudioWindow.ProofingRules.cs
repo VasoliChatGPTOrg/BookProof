@@ -5,7 +5,7 @@ namespace BookProof.App;
 public sealed partial class StudioWindow
 {
     private Task EditProofingRulesAsync() => RunProofingProjectDialogAsync( "proof-rules",
-        async ( session, book, Current, token ) =>
+        async ( _, book, Current, token ) =>
     {
         var sources = CaptureRevisionTextSources( book );
         var metadata = book.Metadata.Where( item => item.Name == "language" ).Select( item => item.Value ).ToArray();
@@ -25,19 +25,7 @@ public sealed partial class StudioWindow
         var choice = await new ProofingRulesDialog( languages, rules ).ShowDialog<ProofingRuleSetting[]?>( this );
         if ( choice is null || !Current() || rules.ToHashSet().SetEquals( choice ) )
             return;
-        var queue = CurrentProofingQueue;
-        State.DisabledProofingRules = [ .. choice ];
-        session.Touch();
-        if ( queue is not null )
-        {
-            _proofingQueue = queue with
-            {
-                Request = queue.Request with
-                {
-                    Version = session.ChangeVersion
-                }
-            };
-        }
+        ChangeProofingSettings( () => State.DisabledProofingRules = [ .. choice ] );
         UpdateContentCommands();
     } );
 
@@ -54,4 +42,21 @@ public sealed partial class StudioWindow
             bool Current() => work.IsCurrent && !_closed && ReferenceEquals( session, Session ) && ReferenceEquals( book, Session.Project.After ) &&
                 version == session.ChangeVersion;
         } );
+
+    private void ChangeProofingSettings( Action change )
+    {
+        var queue = CurrentProofingQueue;
+        change();
+        Session.Touch();
+        if ( queue is not null )
+        {
+            _proofingQueue = queue with
+            {
+                Request = queue.Request with
+                {
+                    Version = Session.ChangeVersion
+                }
+            };
+        }
+    }
 }

@@ -27,6 +27,7 @@ internal sealed partial class GuiSuite
         }
         Test( "Mixed script suggestions navigate to the original word without editing it", NavigateMixedScript );
         Test( "Dismissing one repeated passage leaves the other finding and the draft intact", DismissRepeatedPassage );
+        Test( "Proofing language variants list dictionary entries and persist exclusions without rewriting the book", CheckProofingLanguages );
         Test( "Dictionary export round trips the selected language and excludes personal terms and other languages", CheckExportProofingDictionary );
         Test( "Dictionary import previews encoding and duplicates and rejects a malformed file without changes", CheckImportProofingDictionary );
         Test( "The personal dictionary deduplicates canonical Unicode and retains distinct script tags across projects", CheckAddPersonalProofingTerm );
@@ -90,9 +91,7 @@ internal sealed partial class GuiSuite
             Check( studio.State.DisabledProofingRules.Count == ( answer == UiText.Cancel ? 0 : 1 ) );
         }
         Check( ReadProofingCandidates( studio, "issue-navigation" ).Single().OcrArtifact == OcrArtifact.LineWrap );
-        var path = Path.Combine( temp, "proofing-rules.bookproof" );
-        Pump( studio.SaveProjectToAsync( path ) );
-        Pump( studio.LoadProjectLiveAsync( path ) );
+        ReopenProject( studio, "proofing-rules.bookproof" );
         Check( ReadProofingCandidates( studio ).Single().OcrArtifact == OcrArtifact.LineWrap );
         Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source && studio.Session.HistoryCount == 0 );
         studio.CloseTestSession();

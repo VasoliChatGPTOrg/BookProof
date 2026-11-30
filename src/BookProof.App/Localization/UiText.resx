@@ -7095,4 +7095,10 @@ Suggestion: {4}</value>
   <data name="ProofingDictionaryExportFailed" xml:space="preserve">
     <value>Dictionary export failed.</value>
   </data>
+  <data name="ProofingLanguageDictionaryCounts" xml:space="preserve">
+    <value>{0} · Project entries: {1} · Personal entries: {2}</value>
+  </data>
+  <data name="ProofingLanguagesHelp" xml:space="preserve">
+    <value>Select the language tags to include in automatic proofing for this project.</value>
+  </data>
 </root>

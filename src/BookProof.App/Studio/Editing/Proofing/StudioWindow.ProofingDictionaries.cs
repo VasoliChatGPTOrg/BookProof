@@ -23,22 +23,8 @@ public sealed partial class StudioWindow
         UpdateContentCommands();
     } );
 
-    private void ReplaceProjectDictionary( IEnumerable<ProofingTerm> terms )
-    {
-        var queue = CurrentProofingQueue;
-        State.ProjectDictionary = [ .. terms ];
-        Session.Touch();
-        if ( queue is not null )
-        {
-            _proofingQueue = queue with
-            {
-                Request = queue.Request with
-                {
-                    Version = Session.ChangeVersion
-                }
-            };
-        }
-    }
+    private void ReplaceProjectDictionary( IEnumerable<ProofingTerm> terms ) =>
+        ChangeProofingSettings( () => State.ProjectDictionary = [ .. terms ] );
 
     private string? AddProofingTermUnavailable() => ProofingOptionsUnavailable() ?? InlineFormattingUnavailable();
 
