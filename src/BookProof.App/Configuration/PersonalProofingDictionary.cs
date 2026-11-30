@@ -6,6 +6,8 @@ internal sealed class PersonalProofingDictionary( string path )
 {
     private static readonly Lock Gate = new();
 
+    internal string SettingsPath => path;
+
     internal IReadOnlyList<ProofingTerm> Current { get; private set; } = LoadBestEffort( path );
 
     internal IReadOnlyList<ProofingTerm> Refresh() => Current = Load( path );

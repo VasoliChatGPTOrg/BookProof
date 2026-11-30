@@ -7083,4 +7083,16 @@ Predlog: {4}</value>
   <data name="ProofingDictionaryImported" xml:space="preserve">
     <value>Broj uvezenih unosa: {0}.</value>
   </data>
+  <data name="ProofingDictionaryExportEmpty" xml:space="preserve">
+    <value>Ovaj rečnik nema unose za izvoz.</value>
+  </data>
+  <data name="ProofingDictionaryExportCount" xml:space="preserve">
+    <value>Broj unosa za izvoz: {0}.</value>
+  </data>
+  <data name="ProofingDictionaryExported" xml:space="preserve">
+    <value>Rečnik je izvezen u {0}.</value>
+  </data>
+  <data name="ProofingDictionaryExportFailed" xml:space="preserve">
+    <value>Izvoz rečnika nije uspeo.</value>
+  </data>
 </root>

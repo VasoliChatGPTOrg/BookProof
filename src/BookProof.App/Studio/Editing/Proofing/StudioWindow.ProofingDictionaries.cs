@@ -106,6 +106,30 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = UiText.Format( UiText.ProofingDictionaryImported, changes.Length - before.Count );
     } );
 
+    private string? ProofingDictionaryExportUnavailable() => FileWriteInProgress ? UiText.WaitForTheCurrentFileWriteToFinish : ProofingOptionsUnavailable();
+
+    private Task ExportProofingDictionaryAsync() => RunProofingProjectDialogAsync( "export-dictionary",
+        async ( _, _, Current, token ) =>
+    {
+        var project = State.ProjectDictionary.ToArray();
+        var personal = _runtime.PersonalDictionary.Refresh();
+        var dialog = new ProofingDictionaryExportDialog( project, personal );
+        if ( await dialog.ShowDialog<ProofingDictionaryExportChoice?>( this ) is not { } choice || !Current() )
+            return;
+        var name = "BookProof-" + choice.Language + ProofingDictionaryFile.FileExtension;
+        if ( await SaveLivePathAsync( name, FilePatterns.ProofingDictionaryPattern ) is not { } path || !Current() || FileWriteInProgress )
+            return;
+        var entries = choice.Scope == ProofingDictionaryScope.Project ? project : personal;
+        var protectedPaths = ProtectedFileInputs().Append( _runtime.PersonalDictionary.SettingsPath );
+        token.ThrowIfCancellationRequested();
+        await WriteFileAsync( FileWrite.ProofingDictionary,
+            async () =>
+        {
+            await Storage.WriteProofingDictionaryAsync( path, choice.Language, entries, protectedPaths );
+            GlobalStatus.Text = UiText.Format( UiText.ProofingDictionaryExported, Path.GetFileName( path ) );
+        } );
+    } );
+
     private bool IsKnownProofingTerm( ProofingDiagnostic finding ) => State.ProjectDictionary.Any( term => term.Accepts( finding ) ) ||
         _runtime.PersonalDictionary.Current.Any( term => term.Accepts( finding ) );
 }

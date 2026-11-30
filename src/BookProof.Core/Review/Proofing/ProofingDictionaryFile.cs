@@ -8,6 +8,7 @@ public sealed record ProofingDictionaryImport( string Language, string Encoding,
 /// <summary>Reads and validates the portable versioned dictionary before proposing any changes.</summary>
 public static class ProofingDictionaryFile
 {
+    public const string FileExtension = ".bookproofdict";
     private const int CurrentVersion = 1;
     private const int MaximumBytes = 4 * 1024 * 1024;
     private static readonly JsonSerializerOptions Json = new( JsonSerializerDefaults.Web );
@@ -16,6 +17,25 @@ public static class ProofingDictionaryFile
     private static readonly UnicodeEncoding Utf16Be = new( true, true, true );
 
     private sealed record Document( int Version, string? Language, string?[]? Terms );
+
+    public static Task WriteAsync( string destination, string language, IEnumerable<ProofingTerm> dictionary,
+        IEnumerable<string?> protectedPaths, CancellationToken ct = default )
+    {
+        var tag = LanguageTag.Normalize( language );
+        var terms = dictionary
+            .Where( entry => entry.Language.Equals( tag, StringComparison.OrdinalIgnoreCase ) )
+            .Select( entry => ProofingTerm.Create( tag, entry.Text ).Text )
+            .Distinct( StringComparer.OrdinalIgnoreCase )
+            .Order( StringComparer.Ordinal )
+            .ToArray();
+        var text = JsonSerializer.Serialize( new Document( CurrentVersion, tag, terms ), Json );
+        if ( Utf8.GetByteCount( text ) > MaximumBytes )
+        {
+            throw new InvalidDataException( ErrorText.ProofingDictionaryFileSize );
+        }
+        return OutputFile.WriteTextAsync( destination, FileExtension, text, protectedPaths,
+            ErrorText.ChooseProofingDictionaryFile, ErrorText.ProofingDictionaryCannotReplaceInput, ct );
+    }
 
     public static ProofingDictionaryImport Parse( ReadOnlySpan<byte> bytes )
     {

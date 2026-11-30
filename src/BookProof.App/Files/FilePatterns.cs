@@ -3,7 +3,6 @@ namespace BookProof.App.Files;
 /// <summary>Storage picker patterns and default names composed from the owners of each file format.</summary>
 internal static class FilePatterns
 {
-    internal const string ProofingDictionaryPattern = "*.bookproofdict";
     internal const string PdfExtension = ".pdf";
     private const string ReviewedBookSuffix = ".reviewed";
     private const string EditedBookSuffix = ".edited";
@@ -14,6 +13,8 @@ internal static class FilePatterns
     internal static string Epub { get; } = Pattern( EpubFormat.Extension );
 
     internal static string Pdf { get; } = Pattern( PdfExtension );
+
+    internal static string ProofingDictionaryPattern { get; } = Pattern( ProofingDictionaryFile.FileExtension );
 
     internal static string Project { get; } = Pattern( ReviewProject.FileExtension );
 

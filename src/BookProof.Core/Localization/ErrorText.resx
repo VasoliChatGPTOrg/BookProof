@@ -1493,4 +1493,10 @@ AFTER
   <data name="ProofingDictionaryFileSize" xml:space="preserve">
     <value>The dictionary file is empty or exceeds the size limit.</value>
   </data>
+  <data name="ChooseProofingDictionaryFile" xml:space="preserve">
+    <value>Choose a destination ending in .bookproofdict.</value>
+  </data>
+  <data name="ProofingDictionaryCannotReplaceInput" xml:space="preserve">
+    <value>Choose a dictionary destination different from the project and its inputs.</value>
+  </data>
 </root>

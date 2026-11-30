@@ -1493,4 +1493,10 @@ POSLE
   <data name="ProofingDictionaryFileSize" xml:space="preserve">
     <value>Fajl rečnika je prazan ili prelazi ograničenje veličine.</value>
   </data>
+  <data name="ChooseProofingDictionaryFile" xml:space="preserve">
+    <value>Izaberite odredište čiji je nastavak .bookproofdict.</value>
+  </data>
+  <data name="ProofingDictionaryCannotReplaceInput" xml:space="preserve">
+    <value>Izaberite odredište različito od projekta i njegovih izvora.</value>
+  </data>
 </root>

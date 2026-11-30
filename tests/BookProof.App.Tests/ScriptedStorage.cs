@@ -40,4 +40,7 @@ internal sealed class ScriptedStorage : IWorkspaceStorage
 
     public Task WriteBookDesignAsync( BookTheme design, BookDesignPalette? palette, string path, IEnumerable<string?> protectedPaths )
         => _native.WriteBookDesignAsync( design, palette, path, protectedPaths );
+
+    public Task WriteProofingDictionaryAsync( string path, string language, IReadOnlyList<ProofingTerm> entries, IEnumerable<string?> protectedPaths )
+        => _native.WriteProofingDictionaryAsync( path, language, entries, protectedPaths );
 }

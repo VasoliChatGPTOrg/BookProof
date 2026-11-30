@@ -2,7 +2,7 @@ namespace BookProof.App.Files;
 
 internal enum FileWrite
 {
-    Project, Revision, Report, StyleLibrary
+    Project, Revision, Report, StyleLibrary, ProofingDictionary
 }
 
 /// <summary>

@@ -75,4 +75,7 @@ internal sealed class WorkspaceStorage : IWorkspaceStorage
 
     public Task WriteBookDesignAsync( BookTheme design, BookDesignPalette? palette, string path, IEnumerable<string?> protectedPaths )
         => BookDesignFile.WriteAsync( design, palette, path, protectedPaths );
+
+    public Task WriteProofingDictionaryAsync( string path, string language, IReadOnlyList<ProofingTerm> entries, IEnumerable<string?> protectedPaths )
+        => ProofingDictionaryFile.WriteAsync( path, language, entries, protectedPaths );
 }

@@ -27,4 +27,33 @@ internal sealed partial class GuiSuite
         Check( studio.State.ProjectDictionary.Any( term => term.Text == "čita" ) && studio.Session.HistoryCount == 0 );
         studio.CloseTestSession();
     }
+
+    private void CheckExportProofingDictionary()
+    {
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='sr-Latn'><head><title>Words</title></head><body><p>Poverljivo</p></body></html>";
+        var studio = OpenRevisionSource( source );
+        PickProofingTerm( studio, "Poverljivo" );
+        var ( personal, add ) = OpenTextDialog<ProofingTermDialog>( studio, "add-personal-word" );
+        InvokeTextDialogButton( personal, UiText.Apply, add );
+        studio.State.ProjectDictionary.AddRange( [ ProofingTerm.Create( "sr-Latn", "čita" ), ProofingTerm.Create( "sr-Cyrl", "књига" ) ] );
+        var path = Path.Combine( temp, "export.bookproofdict" );
+        File.WriteAllText( path, "previous contents" );
+        studio.Files.SavePath = ( _, _ ) => Task.FromResult<string?>( null );
+        Choose();
+        Check( File.ReadAllText( path ) == "previous contents" );
+
+        studio.Files.SavePath = ( _, pattern ) => Task.FromResult<string?>( pattern == "*.bookproofdict" ? path : null );
+        Choose();
+        var exported = ProofingDictionaryFile.Parse( File.ReadAllBytes( path ) );
+        Check( exported.Language == "sr-Latn" && exported.Encoding == "UTF-8" && exported.Terms.Single().Text == "čita" );
+        Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source && studio.Session.HistoryCount == 0 );
+        studio.CloseTestSession();
+
+        void Choose()
+        {
+            var ( dialog, command ) = OpenTextDialog<ProofingDictionaryExportDialog>( studio, "export-dictionary" );
+            Find<ComboBox>( dialog, "DictionaryExportLanguage" ).SelectedItem = "sr-Latn";
+            InvokeTextDialogButton( dialog, UiText.RibbonExport, command );
+        }
+    }
 }
