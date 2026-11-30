@@ -33,6 +33,7 @@ internal sealed partial class GuiSuite
         } );
 
         Test( "Design types at a single click inside styled text beyond a rendered line break", CheckDesignPointerTyping );
+        Test( "The Home list buttons apply one semantic list to a native multi-paragraph selection", CheckDesignListRange );
         Test( "Design pointer selection spans blocks in reverse, copies text and replaces the range atomically", CheckCrossBlockDesignSelection );
         Test( "Design Backspace and Delete join sibling paragraphs and retain the referenced anchor", CheckDesignParagraphMerge );
         Test( "Design Enter splits nested markup and Shift-Enter inserts an editable semantic break", CheckDesignParagraphKeys );
@@ -208,11 +209,7 @@ internal sealed partial class GuiSuite
         var before = buffer.Draft;
         var first = DesignParagraphWithId( studio, "first" ).Display;
         var last = DesignParagraphWithId( studio, "last" ).Display;
-        var from = DesignTextPoint( studio, last, "Tail" );
-        var to = DesignTextPoint( studio, first, "Beta" );
-        studio.MouseDown( from, MouseButton.Left );
-        studio.MouseMove( to );
-        studio.MouseUp( to, MouseButton.Left );
+        DragDesignText( studio, last, "Tail", first, "Beta" );
         var range = studio.State.ViewFor( BookSide.Revision, buffer.Path ).Selection;
         Check( range is { Direction: SelectionDirection.Backward, Anchor.ElementId: "last", Active.ElementId: "first" } );
         Check( first.SelectedText == "Beta" && last.SelectedText == "Last" );
@@ -231,6 +228,54 @@ internal sealed partial class GuiSuite
         Execute( studio, "undo" );
         Check( buffer.Draft == before );
         studio.CloseTestSession();
+    }
+
+    private void CheckDesignListRange()
+    {
+        const string source = """<html xmlns="http://www.w3.org/1999/xhtml"><head><title>List</title></head><body><p id="first">One <em>item</em></p><p id="second">Two</p><p id="third">Third item</p><p id="after">After</p></body></html>""";
+        var studio = OpenRevisionSource( source );
+        Execute( studio, "current-html", "continuous", "view-design" );
+        var first = DesignParagraphWithId( studio, "first" ).Display;
+        var last = DesignParagraphWithId( studio, "third" ).Display;
+        DragDesignText( studio, first, "item", last, "item" );
+
+        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+        XNamespace xhtml = XmlNamespaces.Xhtml;
+        PressListButton( "ordered-list" );
+        CheckList( HtmlTags.OrderedList );
+        PressListButton( "ordered-list" );
+        Check( !XDocument.Parse( buffer.Draft ).Descendants( xhtml + HtmlTags.ListItem ).Any() );
+        PressListButton( "list" );
+        CheckList( HtmlTags.UnorderedList );
+        Execute( studio, "undo", "redo" );
+        CheckList( HtmlTags.UnorderedList );
+        studio.CloseTestSession();
+
+        void PressListButton( string command )
+        {
+            var button = studio.Commands[ command ].OfType<Avalonia.Controls.Primitives.ToggleButton>().First( item => item.IsEffectivelyVisible );
+            button.Focus();
+            button.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            Pump( studio.CommandTask );
+        }
+
+        void CheckList( string tag )
+        {
+            var document = XDocument.Parse( buffer.Draft );
+            var list = document.Descendants( xhtml + tag ).Single();
+            Check( list.Elements( xhtml + HtmlTags.ListItem ).Select( item => item.Value ).SequenceEqual( [ "One item", "Two", "Third item" ] ) );
+            Check( list.Descendants( xhtml + HtmlTags.Emphasis ).Single().Value == "item" && ( string? ) document.Descendants( xhtml + HtmlTags.Paragraph )
+                .Last().Attribute( "id" ) == "after" );
+        }
+    }
+
+    private static void DragDesignText( StudioWindow studio, SelectableTextBlock first, string firstMarker, SelectableTextBlock last, string lastMarker )
+    {
+        var from = DesignTextPoint( studio, first, firstMarker );
+        var to = DesignTextPoint( studio, last, lastMarker );
+        studio.MouseDown( from, MouseButton.Left );
+        studio.MouseMove( to );
+        studio.MouseUp( to, MouseButton.Left );
     }
 
     private static void ClickDesignText( StudioWindow studio, SelectableTextBlock display, string marker )

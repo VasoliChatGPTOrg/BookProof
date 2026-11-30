@@ -98,6 +98,7 @@ public sealed partial class StudioWindow
             }
         }
         UpdateScriptFormattingState();
+        UpdateListToggleState();
         UpdateProofingCounter();
         _proofingDictionariesPanel?.Show( State.ProjectDictionary, _runtime.PersonalDictionary.Current );
     }

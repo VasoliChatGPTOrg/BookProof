@@ -193,14 +193,14 @@ public sealed partial class StudioWindow
         .. PageBreakCommands.Select( command => command.Id )
     ];
 
-    private void ShowCommandToggle( string id, bool isChecked, string? tip = null )
+    private void ShowCommandToggle( string id, bool? isChecked, string? tip = null )
     {
         foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
         {
             if ( control is MenuItem item )
             {
                 item.ToggleType = MenuItemToggleType.CheckBox;
-                item.IsChecked = isChecked;
+                item.IsChecked = isChecked == true;
             }
             else if ( control is Avalonia.Controls.Primitives.ToggleButton toggle )
             {

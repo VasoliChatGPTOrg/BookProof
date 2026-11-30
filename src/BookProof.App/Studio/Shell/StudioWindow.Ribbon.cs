@@ -79,9 +79,9 @@ public sealed partial class StudioWindow
 
     private Control BuildStyleGallery() => _ribbon.Gallery;
 
-    private Button IconCommand( string id, string label, string icon, string surface = "studio-icon-command" )
+    private Button IconCommand( string id, string label, string icon, string surface = "studio-icon-command", bool checkable = false )
     {
-        var button = Cmd( id, label, icon );
+        var button = Cmd( id, label, icon, checkable: checkable );
         button.Content = Glyph( icon );
         button.Classes.Add( surface );
         return button;
