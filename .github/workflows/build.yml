@@ -171,6 +171,7 @@ jobs:
       - name: Package versioned download
         run: python scripts/package.py --runtime ${{ matrix.rid }} --publish-dir artifacts/publish/${{ matrix.rid }} --output-dir artifacts/downloads --version ${{ needs.prepare.outputs.version }}
       - name: Verify the standalone Windows executable
+        id: verify-windows
         if: matrix.rid == 'win-x64' || matrix.rid == 'win-x86'
         shell: pwsh
         env:
@@ -208,7 +209,11 @@ jobs:
           BUILD_VERSION: ${{ needs.prepare.outputs.version }}
         run: python scripts/publish_release.py preview
       - uses: actions/upload-artifact@v7
-        if: needs.prepare-release.outputs.release_id == '' && steps.preview.outcome == 'skipped' && (needs.test.result == 'failure' || github.event_name == 'workflow_dispatch')
+        # A release API refusal must still leave a verified Windows download on the run.
+        if: >-
+          ${{ !cancelled() && needs.prepare-release.outputs.release_id == '' &&
+              ((needs.test.result == 'failure' && steps.verify-windows.outcome == 'success' && steps.preview.outcome != 'success') ||
+               (success() && github.event_name == 'workflow_dispatch' && steps.preview.outcome == 'skipped')) }}
         with:
           name: BookProof-${{ matrix.rid }}
           path: artifacts/downloads/*

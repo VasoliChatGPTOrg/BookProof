@@ -119,6 +119,16 @@ class ReleaseTests(unittest.TestCase):
             discard(api, {'id': 13, 'draft': False, 'tag_name': 'build-0.2.0.16'})
         api.request.assert_not_called()
 
+    def test_verified_windows_preview_remains_downloadable_when_release_publication_fails(self):
+        workflow = (Path(__file__).resolve().parents[2] / '.github/workflows/build.yml').read_text(encoding='utf-8')
+        verification = workflow.split('- name: Verify the standalone Windows executable', 1)[1].split('- name:', 1)[0]
+        self.assertIn('id: verify-windows', verification)
+        preview = workflow.split('- name: Publish Windows x64 download for manual testing', 1)[1]
+        artifact = preview.split('- uses: actions/upload-artifact', 1)[1].split('\n  release:', 1)[0]
+        self.assertIn("needs.test.result == 'failure' && steps.verify-windows.outcome == 'success'", artifact)
+        self.assertIn("steps.preview.outcome != 'success'", artifact)
+        self.assertIn('path: artifacts/downloads/*', artifact)
+
 
 class GitHubRequestTests(unittest.TestCase):
     def test_refused_requests_report_github_explanation_and_keep_their_status(self):
