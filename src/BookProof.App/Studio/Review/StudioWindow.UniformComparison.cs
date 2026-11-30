@@ -1,5 +1,4 @@
 using Avalonia.Threading;
-using Avalonia.VisualTree;
 using BookProof.App.Dialogs;
 
 namespace BookProof.App;
@@ -39,7 +38,7 @@ public sealed partial class StudioWindow
                 return;
             var panes = TextComparisonSides
                 .Select( side => ( Side: side, Scroll: Views[ side ].DesignScroll ) )
-                .Where( pane => pane.Scroll is { Viewport.Width: > 0, Content: DocumentFlowPanel } && pane.Scroll.GetVisualRoot() is not null )
+                .Where( pane => pane.Scroll is { Viewport.Width: > 0, Content: DocumentFlowPanel } && TopLevel.GetTopLevel( pane.Scroll ) is not null )
                 .ToArray();
             if ( panes.Length == 0 )
                 return;
