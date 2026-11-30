@@ -1487,4 +1487,10 @@ POSLE
   <data name="SelectOneProofingTerm" xml:space="preserve">
     <value>Označite jedan termin unutar jednog jezika.</value>
   </data>
+  <data name="InvalidProofingDictionaryFile" xml:space="preserve">
+    <value>Izaberite podržani BookProof fajl rečnika.</value>
+  </data>
+  <data name="ProofingDictionaryFileSize" xml:space="preserve">
+    <value>Fajl rečnika je prazan ili prelazi ograničenje veličine.</value>
+  </data>
 </root>

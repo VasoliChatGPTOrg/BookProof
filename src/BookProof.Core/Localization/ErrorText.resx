@@ -1487,4 +1487,10 @@ AFTER
   <data name="SelectOneProofingTerm" xml:space="preserve">
     <value>Select one term within a single language.</value>
   </data>
+  <data name="InvalidProofingDictionaryFile" xml:space="preserve">
+    <value>Choose a supported BookProof dictionary file.</value>
+  </data>
+  <data name="ProofingDictionaryFileSize" xml:space="preserve">
+    <value>The dictionary file is empty or exceeds the size limit.</value>
+  </data>
 </root>

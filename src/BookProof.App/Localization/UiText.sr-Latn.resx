@@ -7074,4 +7074,13 @@ Predlog: {4}</value>
   <data name="ProofingDictionaryTermAdded" xml:space="preserve">
     <value>Termin je dodat u rečnik.</value>
   </data>
+  <data name="ProofingDictionaryImportSummary" xml:space="preserve">
+    <value>Jezik {0} · {1} · broj unosa {2}</value>
+  </data>
+  <data name="ProofingDictionaryImportDuplicates" xml:space="preserve">
+    <value>Duplikati u fajlu: {0}. Postojeći unosi: {1}. Novi unosi: {2}.</value>
+  </data>
+  <data name="ProofingDictionaryImported" xml:space="preserve">
+    <value>Broj uvezenih unosa: {0}.</value>
+  </data>
 </root>

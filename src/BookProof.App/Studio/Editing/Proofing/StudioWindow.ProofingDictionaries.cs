@@ -76,6 +76,36 @@ public sealed partial class StudioWindow
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
 
+    private Task ImportProofingDictionaryAsync() => RunProofingProjectDialogAsync( "import-dictionary",
+        async ( _, _, Current, token ) =>
+    {
+        if ( await PickLiveAsync( UiText.RibbonImport, [ FilePatterns.ProofingDictionaryPattern ] ) is not { } path || !Current() )
+            return;
+        var bytes = await Storage.ReadResourceAsync( path, token );
+        var import = await Task.Run( () => ProofingDictionaryFile.Parse( bytes.AsSpan() ), token );
+        if ( !Current() )
+            return;
+        var project = State.ProjectDictionary.ToArray();
+        var personal = _runtime.PersonalDictionary.Refresh();
+        var selected = await new ProofingDictionaryImportDialog( import, project, personal ).ShowDialog<ProofingDictionaryScope?>( this );
+        if ( selected is not { } scope || !Current() )
+            return;
+        var before = scope == ProofingDictionaryScope.Project ? project : personal;
+        var known = before.Where( term => term.Language.Equals( import.Language, StringComparison.OrdinalIgnoreCase ) )
+            .Select( term => term.Text ).ToHashSet( StringComparer.OrdinalIgnoreCase );
+        ProofingTerm[] changes = [ .. before, .. import.Terms.Where( term => known.Add( term.Text ) ) ];
+        if ( scope == ProofingDictionaryScope.Project )
+        {
+            ReplaceProjectDictionary( changes );
+        }
+        else
+        {
+            _runtime.PersonalDictionary.Replace( before, changes );
+        }
+        UpdateContentCommands();
+        GlobalStatus.Text = UiText.Format( UiText.ProofingDictionaryImported, changes.Length - before.Count );
+    } );
+
     private bool IsKnownProofingTerm( ProofingDiagnostic finding ) => State.ProjectDictionary.Any( term => term.Accepts( finding ) ) ||
         _runtime.PersonalDictionary.Current.Any( term => term.Accepts( finding ) );
 }

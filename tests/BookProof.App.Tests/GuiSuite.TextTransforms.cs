@@ -27,6 +27,7 @@ internal sealed partial class GuiSuite
         }
         Test( "Mixed script suggestions navigate to the original word without editing it", NavigateMixedScript );
         Test( "Dismissing one repeated passage leaves the other finding and the draft intact", DismissRepeatedPassage );
+        Test( "Dictionary import previews encoding and duplicates and rejects a malformed file without changes", CheckImportProofingDictionary );
         Test( "The personal dictionary deduplicates canonical Unicode and retains distinct script tags across projects", CheckAddPersonalProofingTerm );
         Test( "Adding an accepted term only updates the selected project dictionary and its findings", CheckAddProjectProofingTerm );
         Test( "Dictionary management edits project terms and keeps personal dictionary entries across projects", CheckProofingDictionaries );

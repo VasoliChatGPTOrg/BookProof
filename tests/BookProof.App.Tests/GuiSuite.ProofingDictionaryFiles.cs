@@ -1,0 +1,30 @@
+using System.Text;
+using BookProof.App.Dialogs.Proofing;
+
+internal sealed partial class GuiSuite
+{
+    private void CheckImportProofingDictionary()
+    {
+        var studio = OpenRevision( LinkBook() );
+        const string valid = """{"version":1,"language":"sr-Latn","terms":["čita","čita","knjiga"]}""";
+        var path = Path.Combine( temp, "serbian.bookproofdict" );
+        var encoding = Encoding.Unicode;
+        studio.Files.Pick = ( _, patterns ) => Task.FromResult<string?>( patterns.Contains( "*.bookproofdict" ) ? path : null );
+        studio.State.ProjectDictionary.Add( ProofingTerm.Create( "sr-Latn", "knjiga" ) );
+        File.WriteAllText( path, """{"version":1,"language":"sr-Latn","terms":["new",42]}""", encoding );
+        Execute( studio, "import-dictionary" );
+        Check( studio.State.ProjectDictionary.Count == 1 && !studio.OwnedWindows.OfType<ProofingDictionaryImportDialog>().Any() );
+        File.WriteAllText( path, valid, encoding );
+        foreach ( var answer in new[] { UiText.Cancel, UiText.RibbonImport } )
+        {
+            var ( dialog, importing ) = OpenTextDialog<ProofingDictionaryImportDialog>( studio, "import-dictionary" );
+            var preview = dialog.GetVisualDescendants().OfType<TextBlock>().Select( block => block.Text ).ToArray();
+            Check( preview.Contains( UiText.Format( UiText.ProofingDictionaryImportSummary, "sr-Latn", "UTF-16", 3 ) ) );
+            Check( preview.Contains( UiText.Format( UiText.ProofingDictionaryImportDuplicates, 1, 1, 1 ) ) );
+            InvokeTextDialogButton( dialog, answer, importing );
+            Check( studio.State.ProjectDictionary.Count == ( answer == UiText.Cancel ? 1 : 2 ) );
+        }
+        Check( studio.State.ProjectDictionary.Any( term => term.Text == "čita" ) && studio.Session.HistoryCount == 0 );
+        studio.CloseTestSession();
+    }
+}

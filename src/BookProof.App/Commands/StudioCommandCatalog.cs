@@ -63,6 +63,7 @@ internal static class StudioCommandCatalog
         new( "proof-live", UiText.RibbonLiveCheck, UiText.Review, Icon: "accept" ),
         new( "proof-rules", UiText.RibbonProofingRules, UiText.Review, Icon: "list" ),
         new( "manage-dictionaries", UiText.RibbonManageDictionaries, UiText.Review, Icon: "dictionary" ),
+        new( "import-dictionary", UiText.RibbonImport, UiText.RibbonDictionaries, Icon: "download" ),
         new( "add-project-word", UiText.RibbonProjectDictionary, UiText.Review, Icon: "plus" ),
         new( "add-personal-word", UiText.RibbonPersonalDictionary, UiText.Review, Icon: "plus" ),
         new( "proof-check", UiText.RibbonCheck, UiText.Review, Icon: "spelling" ),
