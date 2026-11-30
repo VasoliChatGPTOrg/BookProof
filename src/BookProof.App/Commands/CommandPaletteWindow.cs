@@ -6,7 +6,10 @@ using Avalonia.Layout;
 
 namespace BookProof.App.Commands;
 
-internal sealed record CommandMatch( string Id, string Title, string Category, string? Shortcut, string? DisabledReason, string? Icon = null );
+internal sealed record CommandMatch( string Id, string Title, string Category, string? Shortcut, string? DisabledReason, string? Icon = null )
+{
+    internal bool? Checked { get; init; }
+}
 
 /// <summary>Finds the places of one Search Everywhere category, or of all of them, for a query; it owns its own debounce.</summary>
 internal delegate Task<IReadOnlyList<PlaceMatch>> PlaceSearch( string query, SearchCategory category, CancellationToken ct );
@@ -201,7 +204,11 @@ internal sealed class CommandPaletteWindow : StudioDialog
 
     private static Control BuildRow( object? item, INameScope _ ) => item switch
     {
-        CommandMatch command => ResultRow( command.Icon, command.Title, command.DisabledReason ?? command.Category, command.Shortcut, command.DisabledReason is not null ),
+        CommandMatch command => ResultRow( command.Icon,
+            command.Title,
+            command.DisabledReason ?? command.Category,
+            command.Checked is { } enabled ? enabled ? UiText.On : UiText.Off : command.Shortcut,
+            command.DisabledReason is not null ),
         PlaceMatch place => ResultRow( PlaceIcon( place.Category ), place.Title, place.Detail, SearchEverywhere.CategoryName( place.Category ), false ),
         _ => new TextBlock()
     };

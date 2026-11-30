@@ -50,12 +50,13 @@ public sealed partial class DocumentFlowPanel : Panel
 
     private double? _sharedViewportWidth;
 
-    internal void SetSharedViewportWidth( double width )
+    internal bool SetSharedViewportWidth( double width )
     {
         if ( _sharedViewportWidth == width )
-            return;
+            return false;
         _sharedViewportWidth = width;
         InvalidateMeasure();
+        return true;
     }
 
     [ StyledProperty ]

@@ -46,6 +46,7 @@ internal sealed partial class GuiSuite
         Pump( revision.ReplaceDocumentSourceAsync( path, second ) );
         var studio = OpenBooks( original, revision );
         studio.State.TwoWayPaneWeights = [ 2, 3 ];
+        studio.State.SyncMode = SynchronizationMode.Manual;
         studio.State.ViewFor( BookSide.Original, path ).Zoom = 1.15;
         studio.State.ViewFor( BookSide.Revision, path ).Zoom = 1.3;
         Execute( studio, "two-way" );
@@ -60,11 +61,13 @@ internal sealed partial class GuiSuite
         var revisionBuffer = studio.Session.Open( BookSide.Revision, path );
         Check( originalBuffer.ReadOnly && !revisionBuffer.ReadOnly );
         Check( Block( BookSide.Original, "reading" ).FontSize != Block( BookSide.Revision, "reading" ).FontSize );
+        Check( studio.SearchCommandsFor( UiText.UniformTypography ).Single( match => match.Id == UniformToggle ).Checked == false );
         Capture( "off" );
 
         ClickCommandButton( studio, UniformToggle );
         Settle( studio );
         Check( toggle.IsChecked == true && studio.State.UniformComparison.Enabled );
+        Check( studio.SearchCommandsFor( UiText.UniformTypography ).Single( match => match.Id == UniformToggle ).Checked == true );
         WaitForUi( MatchingLayout );
         Capture( "on" );
 
@@ -84,6 +87,7 @@ internal sealed partial class GuiSuite
         Check( original.GetDocumentSource( path ) == first && revision.GetDocumentSource( path ) == second );
         Check( originalBuffer.Draft == first && revisionBuffer.Draft == second && studio.Session.Dirty == dirty && studio.Session.CanUndo == undo );
         Check( studio.Session.Project.Reviewed.SequenceEqual( reviewed ) );
+        Check( studio.State.EffectiveSyncMode == SynchronizationMode.Manual );
 
         var projectPath = Path.Combine( temp, "uniform-comparison.bookproof" );
         Pump( studio.Session.Project.SaveAsync( projectPath ) );
@@ -94,6 +98,14 @@ internal sealed partial class GuiSuite
         Pump( restored.LoadProjectLiveAsync( projectPath ) );
         Check( restored.State.UniformComparison.Enabled && restored.State.UniformComparison.PointSize == 17 && restored.State.UniformComparison.ColumnWidth == 280 );
         Check( restored.State.UniformComparison.Zoom == 1.25 && restored.Session.Project.After!.GetDocumentSource( path ) == second );
+        var reading = DesignParagraphWithId( restored, "reading" );
+        reading.OpenEditor( 1, 1 );
+        var editor = ( DesignParagraphTextBox ) reading.Editor;
+        Check( editor.IsKeyboardFocusWithin && editor.CaretIndex == 1 && editor.InlineStyles.All( span => span.Weight is null && span.Slant is null ) );
+        restored.KeyTextInput( "x" );
+        var edited = restored.Session.Open( BookSide.Revision, path );
+        WaitForUi( () => edited.Draft.Contains( "Čxitanje", StringComparison.Ordinal ) );
+        Check( edited.Draft.Contains( "font-size:90%", StringComparison.Ordinal ) && restored.Session.Open( BookSide.Original, path ).Draft == first );
         studio.CloseTestSession();
         restored.CloseTestSession();
 

@@ -9,6 +9,7 @@ public sealed partial class StudioWindow
     private const string UniformTypographyCommand = "uniform-typography";
     private const string UniformTypographySettingsCommand = "uniform-typography-settings";
     private const int UniformPaperInset = 16;
+    private static readonly BookSide[] TextComparisonSides = [ BookSide.Original, BookSide.Revision ];
     private bool _uniformWidthQueued;
 
     private UniformComparison? ActiveUniformComparison =>
@@ -36,19 +37,36 @@ public sealed partial class StudioWindow
             _uniformWidthQueued = false;
             if ( _closed || ActiveUniformComparison is null )
                 return;
-            var panes = new[]
-            {
-                Views[ BookSide.Original ].DesignScroll, Views[ BookSide.Revision ].DesignScroll
-            }
-                .OfType<ScrollViewer>()
-                .Where( scroll => scroll is { Viewport.Width: > 0, Content: DocumentFlowPanel } && scroll.GetVisualRoot() is not null )
+            var panes = TextComparisonSides
+                .Select( side => ( Side: side, Scroll: Views[ side ].DesignScroll ) )
+                .Where( pane => pane.Scroll is { Viewport.Width: > 0, Content: DocumentFlowPanel } && pane.Scroll.GetVisualRoot() is not null )
                 .ToArray();
             if ( panes.Length == 0 )
                 return;
-            var width = Math.Floor( panes.Min( scroll => scroll.Viewport.Width ) );
-            foreach ( var pane in panes )
+            var width = Math.Floor( panes.Min( pane => pane.Scroll!.Viewport.Width ) );
+            var anchors = new List<ReadingPosition>();
+            foreach ( var ( side, scroll ) in panes )
             {
-                ( ( DocumentFlowPanel ) pane.Content! ).SetSharedViewportWidth( width );
+                var flow = ( DocumentFlowPanel ) scroll!.Content!;
+                if ( flow.SetSharedViewportWidth( width ) && scroll.Offset.Y > 0 && ReadDesignViewport( side ) is { } anchor )
+                {
+                    anchors.Add( anchor );
+                }
+            }
+            if ( anchors.Count == 0 || _restoringLocations || _rendering )
+                return;
+            _restoringLocations = true;
+            try
+            {
+                UpdateLayout();
+                foreach ( var anchor in anchors )
+                {
+                    RestoreDesignViewport( anchor.Location.Side, anchor );
+                }
+            }
+            finally
+            {
+                _restoringLocations = false;
             }
         },
             DispatcherPriority.Loaded );

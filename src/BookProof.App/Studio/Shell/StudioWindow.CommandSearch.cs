@@ -22,7 +22,11 @@ public sealed partial class StudioWindow
                 .FirstOrDefault( label => !string.IsNullOrWhiteSpace( label ) );
             return title is null ? null : new CommandDefinition( entry.Key, title, UiText.Ribbon );
         } ).OfType<CommandDefinition>();
-        return _commandRouter.Search( query, extra.Concat( additional ) );
+        return [ .. _commandRouter.Search( query, extra.Concat( additional ) ).Select( match =>
+            match.Id == UniformTypographyCommand ? match with
+            {
+                Checked = ActiveUniformComparison is not null
+            } : match ) ];
     }
 
     private string? CommandUnavailable( string id ) => _commandRouter.Unavailable( id );

@@ -145,24 +145,30 @@ public sealed partial class StudioWindow
 
     private void CaptureDesignReading( BookSide side )
     {
-        if ( _rendering || _restoringLocations ||
-             Views[ side ].DesignScroll is not { Content: DocumentFlowPanel flow } scroll || scroll.Bounds.Height <= 0 )
-            return;
+        if ( !_rendering && !_restoringLocations && ReadDesignViewport( side ) is { } reading )
+        {
+            PublishReading( reading, EditorView.Design );
+        }
+    }
+
+    private ReadingPosition? ReadDesignViewport( BookSide side )
+    {
+        if ( Views[ side ].DesignScroll is not { Content: DocumentFlowPanel flow } scroll || scroll.Bounds.Height <= 0 )
+            return null;
         var target = Views[ side ].DesignBlocks
             .Where( entry => entry.Value.GetVisualAncestors().Contains( flow ) )
             .Select( entry => ( entry.Key, Control: entry.Value, Top: entry.Value.TranslatePoint( default, flow )?.Y ?? 0 ) )
             .Where( entry => entry.Top + entry.Control.Bounds.Height >= scroll.Offset.Y )
             .OrderBy( entry => entry.Top ).FirstOrDefault();
         if ( target.Control is null )
-            return;
+            return null;
         var location = ( DocumentLocation ) target.Control.Tag!;
-        var reading = new ReadingPosition( location with
+        return new( location with
         {
             BlockIndex = target.Key.Index,
             SourceOffset = null
         },
             Math.Clamp( ( scroll.Offset.Y - target.Top ) / Math.Max( 1, target.Control.Bounds.Height ), 0, 1 ) );
-        PublishReading( reading, EditorView.Design );
     }
 
     private void CaptureCodeReading( BookSide side )

@@ -64,11 +64,12 @@ public sealed partial class StudioWindow
         }
         scroll.ScrollChanged += ( _, args ) =>
         {
-            QueueViewportReading( side, EditorView.Design );
             if ( uniform is not null && args.ViewportDelta.X != 0 )
             {
                 QueueUniformComparisonWidth();
+                return;
             }
+            QueueViewportReading( side, EditorView.Design );
         };
         void ActivateDesign() => ActivateRenderedSubview( side,
             State.DesignReadingResources.GetValueOrDefault( side, firstPath ), EditorView.Design );
