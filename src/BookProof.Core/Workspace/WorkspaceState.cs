@@ -124,6 +124,7 @@ public sealed class DocumentViewState
     public double SourceFontSize { get; set; } = DefaultFontSize;
     public bool ShowSourceOverview { get; set; }
     public bool SourceWordWrap { get; set; }
+    public SourceLineFormat? SourceFormat { get; set; }
     public int SourceIndentationSize { get; set; } = DefaultIndentation;
     public bool SourceTabsToSpaces { get; set; } = true;
     public bool SourceFolding { get; set; }

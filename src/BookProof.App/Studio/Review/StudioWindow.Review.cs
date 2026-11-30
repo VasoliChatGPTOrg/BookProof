@@ -181,6 +181,7 @@ public sealed partial class StudioWindow
         "element-language",
         "document-language",
         "format-source",
+        "source-format-options",
         "clean-html",
         "source-view-preferences",
         SourceWordWrapCommand,

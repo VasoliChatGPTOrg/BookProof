@@ -121,6 +121,7 @@ public static class MarkupAttributes
     public const string Reversed = "reversed";
     public const string Value = "value";
     public const string Style = "style";
+    public const string Space = "space";
     public const string Hidden = "hidden";
     public const string DataPage = "data-page";
     public const string XmlBase = "xml:base";

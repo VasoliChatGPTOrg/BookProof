@@ -1544,4 +1544,10 @@ POSLE
   <data name="DesignParagraphBreakUnavailable" xml:space="preserve">
     <value>Ovaj izbor nije moguće podeliti niti u njega umetnuti prelom reda u prikazu dizajna.</value>
   </data>
+  <data name="SourceLineFormattingChange" xml:space="preserve">
+    <value>Formatiraj granicu reda izvora.</value>
+  </data>
+  <data name="FormattingWouldChangeCssContent" xml:space="preserve">
+    <value>CSS nije moguće bezbedno formatirati. Izvor je sačuvan.</value>
+  </data>
 </root>

@@ -111,6 +111,7 @@ internal static class StudioCommandCatalog
         new( "group-changes-file", UiText.ToggleChangesGroupingByFile, UiText.Compare, Icon: "filter" ),
         new( "source-diff", UiText.CompareXhtmlAndCssSources, UiText.Compare, Icon: "code" ),
         new( "change-types", UiText.ChangeTypes, UiText.Compare, Icon: "validation" ),
+        new( "source-format-options", UiText.SourceFormattingOptions, UiText.Source, Icon: "settings" ),
         new( "source-word-wrap", UiText.SourceWordWrapCommand, UiText.Source, Icon: "align-left" ),
         new( "source-view-preferences", UiText.CodeAndSplitPreferences2, UiText.View, Icon: "settings" ),
         new( "document-view-preferences", UiText.DocumentViewPreferences2, UiText.View, Icon: "settings" ),

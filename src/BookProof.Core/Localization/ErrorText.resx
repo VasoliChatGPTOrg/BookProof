@@ -1544,4 +1544,10 @@ AFTER
   <data name="DesignParagraphBreakUnavailable" xml:space="preserve">
     <value>This selection cannot be split or given a line break in Design.</value>
   </data>
+  <data name="SourceLineFormattingChange" xml:space="preserve">
+    <value>Format source line boundary.</value>
+  </data>
+  <data name="FormattingWouldChangeCssContent" xml:space="preserve">
+    <value>The CSS could not be safely formatted. The source was retained.</value>
+  </data>
 </root>

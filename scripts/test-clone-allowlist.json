@@ -2631,16 +2631,6 @@
   },
   {
     "path": "tests/BookProof.Tests/CoreSuite.SourceTransforms.cs",
-    "tokens": 43,
-    "code": ") ; throw new Exception ( L ) ; } catch ( System . Xml . XmlException ) { } return Task . CompletedTask ; } ) ; await Test ( L , ( ) => { var source = L ; var"
-  },
-  {
-    "path": "tests/BookProof.Tests/CoreSuite.SourceTransforms.cs",
-    "tokens": 43,
-    "code": ") ; throw new Exception ( L ) ; } catch ( System . Xml . XmlException ) { } return Task . CompletedTask ; } ) ; await Test ( L , ( ) => { var source = L ; var"
-  },
-  {
-    "path": "tests/BookProof.Tests/CoreSuite.SourceTransforms.cs",
     "tokens": 45,
     "code": ") ; Check ( At ( L ) ! . Entries . Any ( e => e . Text == L ) ) ; Check ( At ( L ) ! . Entries . Single ( ) . Text == L ) ; Check ("
   },

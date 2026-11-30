@@ -25,9 +25,7 @@ internal sealed partial class GuiSuite
         foreach ( var action in new[] { UiText.Cancel, UiText.Apply } )
         {
             var ( options, cleaning ) = OpenTextDialog<ScopedSourceCleanupOptionsDialog>( studio, "clean-html" );
-            options.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, UiText.Preview ) ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            WaitForUi( () => studio.OwnedWindows.OfType<ScopedSourcePreviewDialog>().Any() || cleaning.IsCompleted );
-            var preview = studio.OwnedWindows.OfType<ScopedSourcePreviewDialog>().Single();
+            var preview = OpenSourceTransformPreview( studio, options, cleaning );
             Check( preview.GetVisualDescendants().OfType<ListBox>().Single().Items.Count == 2 );
             InvokeTextDialogButton( preview, action, cleaning );
             var current = studio.Session.Project.After!;
@@ -38,5 +36,43 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
 
         static string Expected( string source, string action ) => action == UiText.Cancel ? source : source.Replace( "class=''", "", StringComparison.Ordinal );
+    }
+
+    private void CheckConfiguredSourceFormatting()
+    {
+        const string prose = "Words in this paragraph fit on shorter physical lines when ordinary whitespace is collapsed by the XHTML renderer.";
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Format</title></head><body><section><p id='one' class='prose'>" + prose
+            + "</p><pre> A   B </pre></section></body></html>";
+        var studio = OpenRevisionSource( source );
+        var editor = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "paragraph", 0 );
+        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+        var ( options, configuring ) = OpenTextDialog<SourceFormatOptionsDialog>( studio, "source-format-options" );
+        Find<NumericUpDown>( options, "SourceFormatWidth" ).Value = 52;
+        Find<NumericUpDown>( options, "SourceFormatIndentation" ).Value = 3;
+        var firstPreview = OpenSourceTransformPreview( studio, options, configuring );
+        InvokeTextDialogButton( firstPreview, UiText.Cancel, configuring );
+        Check( buffer.Draft == source && !buffer.CanUndo );
+
+        var ( preview, formatting ) = OpenTextDialog<ScopedSourcePreviewDialog>( studio, "format-source" );
+        InvokeTextDialogButton( preview, UiText.Apply, formatting );
+        var formatted = buffer.Draft;
+        var paragraph = System.Xml.Linq.XDocument.Parse( formatted ).Descendants( System.Xml.Linq.XName.Get( HtmlTags.Paragraph, XmlNamespaces.Xhtml ) ).Single();
+        Check( paragraph.Attribute( "id" )?.Value == "one" && paragraph.Value.Contains( '\n' ) );
+        Check( string.Join( ' ', paragraph.Value.Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries ) ) == prose );
+        Check( formatted.Contains( "<pre> A   B </pre>", StringComparison.Ordinal ) &&
+            editor.Text.AsSpan( editor.CaretOffset ).StartsWith( "paragraph", StringComparison.Ordinal ) );
+        Execute( studio, "undo" );
+        Check( buffer.Draft == source );
+        Execute( studio, "redo" );
+        Check( buffer.Draft == formatted );
+        studio.CloseTestSession();
+    }
+
+    private ScopedSourcePreviewDialog OpenSourceTransformPreview( StudioWindow studio, Window options, Task operation )
+    {
+        options.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, UiText.Preview ) )
+            .RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        WaitForUi( () => studio.OwnedWindows.OfType<ScopedSourcePreviewDialog>().Any() || operation.IsCompleted );
+        return studio.OwnedWindows.OfType<ScopedSourcePreviewDialog>().Single();
     }
 }

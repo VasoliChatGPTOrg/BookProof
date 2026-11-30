@@ -7158,4 +7158,22 @@ Suggestion: {4}</value>
   <data name="DesignSoftBreakInserted" xml:space="preserve">
     <value>Line break inserted.</value>
   </data>
+  <data name="SourceFormattingOptions" xml:space="preserve">
+    <value>Format Source Options</value>
+  </data>
+  <data name="SourceFormattingWidth" xml:space="preserve">
+    <value>Preferred line width in columns</value>
+  </data>
+  <data name="SourceFormattingUseTabs" xml:space="preserve">
+    <value>Indent with tabs</value>
+  </data>
+  <data name="SourceFormattingReflow" xml:space="preserve">
+    <value>Break long source lines</value>
+  </data>
+  <data name="SourceFormattingHelp" xml:space="preserve">
+    <value>Review changes before applying. Prose in documents with author styles and other whitespace-sensitive content stays intact.</value>
+  </data>
+  <data name="SourceFormattingLongLines" xml:space="preserve">
+    <value>Lines still longer than {1} columns after formatting: {0}.</value>
+  </data>
 </root>

@@ -12,12 +12,23 @@ public sealed partial class StudioWindow
     {
         if ( CommandRefused( "format-source" ) )
             return;
+        var buffer = ActiveBuffer ?? Session.Open( BookSide.Revision, State.ActivePath! );
+        var settings = State.ViewFor( buffer.Side, buffer.Path ).SourceFormat;
+        if ( ActiveSourceIsCss )
+        {
+            await FormatConfiguredSourceAsync( buffer, settings ?? new(), true );
+            return;
+        }
         if ( _sourceScope is not null )
         {
             await TransformScopedSourceAsync( "format-source", UiText.FormatSource, false );
             return;
         }
-        var buffer = Session.Open( BookSide.Revision, State.ActivePath! );
+        if ( settings is not null )
+        {
+            await FormatConfiguredSourceAsync( buffer, settings, false );
+            return;
+        }
         var result = SourceFormatting.FormatXhtml( buffer.Draft );
         if ( result.Edits.Count == 0 )
         {
@@ -419,7 +430,8 @@ public sealed partial class StudioWindow
             LanguageTask = EditLanguageAsync( id == "document-language" );
             await LanguageTask;
         }, id => LanguageUnavailable( id == "document-language" ) );
-        _commandRouter.Register( "format-source", FormatSourceAsync, SourceTransformUnavailable );
+        _commandRouter.Register( "format-source", FormatSourceAsync, FormatSourceUnavailable );
+        _commandRouter.Register( "source-format-options", ConfigureSourceFormattingAsync, FormatSourceUnavailable );
         _commandRouter.Register( "clean-html", CleanSourceAsync, SourceTransformUnavailable );
         RegisterScopedSourceCommands();
         _commandRouter.Register( [ "source-toggle-fold", "source-collapse-folds", "source-expand-folds" ], ChangeSourceFolding, _ => SourceFoldingUnavailable() );

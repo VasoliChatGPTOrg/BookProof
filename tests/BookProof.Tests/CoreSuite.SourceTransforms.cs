@@ -202,6 +202,22 @@ internal sealed partial class CoreSuite
             }
             return Task.CompletedTask;
         } );
+        await Test( "Configured source formatting preserves whitespace-sensitive XHTML and CSS tokens",
+            () =>
+        {
+            const string prose = "<p>Do not change whitespace in this paragraph because its author style inherits a whitespace-sensitive mode.</p>";
+            const string xhtml = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Styles</title><style>body { white-space: pre-wrap; }</style></head>"
+                + "<body>" + prose + "</body></html>";
+            var options = new SourceLineFormat( 48, 3 );
+            Check( SourceFormatting.FormatLongXhtml( xhtml, 0, xhtml.Length, options ).Text.Contains( prose, StringComparison.Ordinal ) );
+
+            const string url = "url('images/some-long-source-image-name;raw.png')";
+            const string css = ".demo{background-image:" + url + ";color:red;outline:0;opacity:1}";
+            var formatted = SourceFormatting.FormatLongCss( css, options );
+            Check( formatted.Text.Contains( url, StringComparison.Ordinal ) && formatted.Text.Contains( "\n   color:red", StringComparison.Ordinal ) );
+            Check( SourceFormatting.FormatLongCss( formatted.Text, options ).Edits.Count == 0 );
+            return Task.CompletedTask;
+        } );
         await Test( "Cleanup previews enumerate exact opt-in source edits without changing text or foreign markup",
             () =>
         {

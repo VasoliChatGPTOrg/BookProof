@@ -52,6 +52,7 @@ internal sealed partial class GuiSuite
         Test( "Local language detection requires acceptance and abstains on mixed or short selections", DetectSelectedLanguage );
         Test( "Language inventory opens the selected content range without editing the book", NavigateLanguageRange );
         Test( "Review ligatures respect scope and language, and undo accepted edits across files together", ReviewScopedLigatures );
+        Test( "Format Source options preview safe physical line breaks and preserve the draft on Cancel and Undo", CheckConfiguredSourceFormatting );
         Test( "Source scope limits formatting to selected tags and previews whole-book cleanup with Cancel and Undo", ScopeSourceChanges );
     }
 

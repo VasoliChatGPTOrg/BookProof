@@ -5,6 +5,7 @@ namespace BookProof.Core.Markup;
 /// <summary>Lexical XML markers shared by tolerant source scanners; parsers keep their own exact rules.</summary>
 internal static class XmlSyntax
 {
+    internal const string StylesheetInstruction = "<?xml-stylesheet";
     internal const string CommentStart = "<!--";
     internal const string CommentEnd = "-->";
     internal const string CDataStart = "<![CDATA[";

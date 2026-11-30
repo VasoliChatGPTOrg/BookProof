@@ -56,14 +56,17 @@ public sealed partial class StudioWindow
             return;
         }
         var files = CaptureRevisionTextSources( input.Source.Book, scope == WholeBookSourceScope ? null : input.Source.Buffer.Path );
+        var format = clean ? null : State.ViewFor( input.Source.Buffer.Side, input.Source.Buffer.Path ).SourceFormat;
         var options = clean ? await new ScopedSourceCleanupOptionsDialog().ShowDialog<SourceCleanupOptions?>( this ) : null;
         if ( clean && options is null || !Current() )
             return;
-        var changes = await Task.Run( () => files.Select( file => Preview( file.Path, file.Text ) ).Where( file => file.Before != file.After ).ToArray(),
-            work.Token );
+        var previews = await Task.Run( () => files.Select( file => Preview( file.Path, file.Text ) ).ToArray(), work.Token );
         if ( !Current() )
             return;
-        var preview = new ScopedSourcePreviewDialog( title, SourceScopes.Single( option => option.Value == scope ).Caption, changes );
+        var changes = previews.Where( file => file.Before != file.After ).ToArray();
+        var report = format is null ? null : UiText.Format( UiText.SourceFormattingLongLines,
+            previews.Sum( change => SourceFormatting.CountLongLines( change.After, format ) ), format.Width );
+        var preview = new ScopedSourcePreviewDialog( title, SourceScopes.Single( option => option.Value == scope ).Caption, changes, report );
         if ( await preview.ShowDialog<bool>( this ) != true )
             return;
         if ( !Current() )
@@ -80,7 +83,9 @@ public sealed partial class StudioWindow
         {
             var start = range is { } selected ? Math.Min( selected.Anchor, selected.Active ) : 0;
             var end = range is { } limited ? Math.Max( limited.Anchor, limited.Active ) : source.Length;
-            var edited = options is null ? SourceFormatting.PreviewXhtml( source, start, end, work.Token ) : SourceCleanup.Preview( source, options, start, end, work.Token );
+            var edited = options is not null ? SourceCleanup.Preview( source, options, start, end, work.Token )
+                : format is null ? SourceFormatting.PreviewXhtml( source, start, end, work.Token )
+                : FormatLinePreview( source, SourceFormatting.FormatLongXhtml( source, start, end, format, work.Token ) );
             return new( path, source, edited.After, [ edited ] );
         }
     } );

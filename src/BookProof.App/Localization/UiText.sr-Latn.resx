@@ -7158,4 +7158,22 @@ Predlog: {4}</value>
   <data name="DesignSoftBreakInserted" xml:space="preserve">
     <value>Umetnut je prelom reda.</value>
   </data>
+  <data name="SourceFormattingOptions" xml:space="preserve">
+    <value>Opcije formatiranja izvora</value>
+  </data>
+  <data name="SourceFormattingWidth" xml:space="preserve">
+    <value>Željena širina reda u kolonama</value>
+  </data>
+  <data name="SourceFormattingUseTabs" xml:space="preserve">
+    <value>Uvlači tabulatorima</value>
+  </data>
+  <data name="SourceFormattingReflow" xml:space="preserve">
+    <value>Prelomi duge redove izvora</value>
+  </data>
+  <data name="SourceFormattingHelp" xml:space="preserve">
+    <value>Pregledajte izmene pre primene. Prozni tekst u dokumentima sa autorskim stilovima i drugi sadržaj osetljiv na razmake ostaju sačuvani.</value>
+  </data>
+  <data name="SourceFormattingLongLines" xml:space="preserve">
+    <value>Broj redova koji posle formatiranja imaju više od {1} kolona: {0}.</value>
+  </data>
 </root>

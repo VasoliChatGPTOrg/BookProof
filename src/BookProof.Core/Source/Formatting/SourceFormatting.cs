@@ -34,7 +34,7 @@ public sealed record FormattedSource( string Text, IReadOnlyList<SourceFormatEdi
 }
 
 /// <summary>Format tag attributes only. Text, mixed-content whitespace and opaque XML sections stay exact.</summary>
-public static class SourceFormatting
+public static partial class SourceFormatting
 {
     private const int MaximumIndentDepth = 24;
     private const int AttributeIndentSize = 2;
@@ -50,7 +50,7 @@ public static class SourceFormatting
                 edit.Before, edit.After, ErrorText.SourceTagAttributesFormatted ) ).ToArray() );
     }
 
-    private static FormattedSource FormatXhtml( string source, int start, int end, CancellationToken ct )
+    private static FormattedSource FormatXhtml( string source, int start, int end, CancellationToken ct, SourceLineFormat? options = null )
     {
         SourceStructure.CheckRange( source, start, end, ct );
         var eol = source.Contains( "\r\n", StringComparison.Ordinal ) ? "\r\n" : "\n";
@@ -58,7 +58,7 @@ public static class SourceFormatting
         foreach ( var element in SourceXml.Read( source, ct ).Where( element => element.Start >= start && element.OpenEnd <= end ).OrderBy( element => element.Start ) )
         {
             var original = source[ element.Start .. element.OpenEnd ];
-            var edit = FormatOpeningTag( source, element, original, eol );
+            var edit = FormatOpeningTag( source, element, original, eol, options );
             if ( original != edit.After )
             {
                 edits.Add( edit );
@@ -74,14 +74,14 @@ public static class SourceFormatting
         return new( result, edits.AsReadOnly() );
     }
 
-    private static SourceFormatEdit FormatOpeningTag( string source, SourceElement element, string original, string eol )
+    private static SourceFormatEdit FormatOpeningTag( string source, SourceElement element, string original, string eol, SourceLineFormat? options )
     {
         var nameEnd = element.Name.Length + 1;
         var tail = element.Empty ? "/>" : ">";
         var formatted = new StringBuilder( original[ .. nameEnd ] );
         var tokens = new List<SourceFormatToken> { new( 0, 0, nameEnd ) };
         var separator = element.Attributes.Length > 1
-            ? eol + new string( ' ', Math.Min( element.Depth + 1, MaximumIndentDepth ) * AttributeIndentSize ) : " ";
+            ? eol + LineIndent( element.Depth + 1, options ?? new( Indentation: AttributeIndentSize ) ) : " ";
         foreach ( var attribute in element.Attributes )
         {
             formatted.Append( separator );
@@ -143,13 +143,13 @@ public static class SourceFormatting
         throw new InvalidDataException( ErrorText.AnXMLTagIsIncomplete );
     }
 
-    private static bool Equivalent( string before, string after )
+    private static bool Equivalent( string before, string after, bool collapsedWhitespace = false )
     {
         using var left = SourceText.ReadXml( before );
         using var right = SourceText.ReadXml( after );
-        while ( left.Read() )
+        while ( ReadEvent( left ) )
         {
-            if ( !right.Read() || left.NodeType != right.NodeType || left.Name != right.Name || left.NamespaceURI != right.NamespaceURI || left.Value != right.Value || left.AttributeCount != right.AttributeCount || left.IsEmptyElement != right.IsEmptyElement )
+            if ( !ReadEvent( right ) || left.NodeType != right.NodeType || left.Name != right.Name || left.NamespaceURI != right.NamespaceURI || !EqualValue() || left.AttributeCount != right.AttributeCount || left.IsEmptyElement != right.IsEmptyElement )
                 return false;
             var count = left.AttributeCount;
             for ( var i = 0; i < count; i ++ )
@@ -165,6 +165,19 @@ public static class SourceFormatting
                 right.MoveToElement();
             }
         }
-        return !right.Read();
+        return !ReadEvent( right );
+
+        bool ReadEvent( System.Xml.XmlReader reader )
+        {
+            while ( reader.Read() )
+            {
+                if ( !collapsedWhitespace || reader.NodeType != System.Xml.XmlNodeType.Whitespace )
+                    return true;
+            }
+            return false;
+        }
+
+        bool EqualValue() => left.Value == right.Value || collapsedWhitespace && left.NodeType == System.Xml.XmlNodeType.Text &&
+            CollapseHtmlSpaces( left.Value ) == CollapseHtmlSpaces( right.Value );
     }
 }

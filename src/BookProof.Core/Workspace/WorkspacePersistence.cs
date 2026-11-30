@@ -205,6 +205,7 @@ public sealed partial class WorkspaceState
             SourceFontSize = DocumentViewState.NormalizeFontSize( view.SourceFontSize ),
             ShowSourceOverview = view.ShowSourceOverview,
             SourceWordWrap = view.SourceWordWrap,
+            SourceFormat = view.SourceFormat?.Normalize(),
             SourceIndentationSize = DocumentViewState.NormalizeIndentation( view.SourceIndentationSize ),
             SourceTabsToSpaces = view.SourceTabsToSpaces,
             SourceFolding = view.SourceFolding,
