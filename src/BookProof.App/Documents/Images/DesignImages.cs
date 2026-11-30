@@ -6,24 +6,27 @@ namespace BookProof.App.Documents.Images;
 /// <summary>Owns decoded images for one rendered Design document.</summary>
 internal sealed class DesignImages( Book? book, string documentPath ) : IDisposable
 {
-    private readonly Dictionary<string, Task<Bitmap?>> _images = new( StringComparer.Ordinal );
+    private readonly Dictionary<( string Key, double Scale ), Task<Bitmap?>> _images = [];
+    private ImmutableDictionary<string, ImmutableArray<byte>>? _resources;
     private readonly List<Bitmap> _owned = [];
     private bool _disposed;
 
-    internal Task<Bitmap?> FindAsync( string source )
+    internal Task<Bitmap?> FindAsync( string source, double zoom = 1 )
     {
         if ( _disposed || book is null || string.IsNullOrWhiteSpace( source ) || Uri.TryCreate( source, UriKind.Absolute, out _ ) || Book.IsRemote( source ) )
             return Task.FromResult<Bitmap?>( null );
         try
         {
             var path = Book.ResolvePath( documentPath, source );
-            if ( !_images.TryGetValue( path, out var image ) )
-            {
-                image = book.FindResource( path )?.Group == ResourceGroup.Images && book.Resources.TryGetValue( path, out var bytes )
-                    ? DecodeAsync( bytes ) : Task.FromResult<Bitmap?>( null );
-                _images.Add( path, image );
-            }
-            return image;
+            if ( book.FindResource( path ) is not { Group: ResourceGroup.Images } resource || !book.Resources.TryGetValue( path, out var bytes ) )
+                return Task.FromResult<Bitmap?>( null );
+            if ( !resource.IsSvg )
+                return Get( path, 1, () => Decode( bytes ) );
+            if ( bytes.Length > BookSvg.MaximumXmlCharacters * 4 )
+                return Task.FromResult<Bitmap?>( null );
+            var hash = source.IndexOf( '#' );
+            var fragment = hash < 0 ? null : Uri.UnescapeDataString( source[ ( hash + 1 ) .. ] );
+            return FindSvg( source, Book.Decode( bytes ), path, fragment, zoom );
         }
         catch ( InvalidDataException )
         {
@@ -31,9 +34,31 @@ internal sealed class DesignImages( Book? book, string documentPath ) : IDisposa
         }
     }
 
-    private async Task<Bitmap?> DecodeAsync( ImmutableArray<byte> bytes )
+    internal Task<Bitmap?> FindInlineSvgAsync( string markup, double zoom ) => FindSvg( markup, markup, documentPath, null, zoom );
+
+    private Task<Bitmap?> FindSvg( string key, string markup, string path, string? fragment, double zoom )
     {
-        var image = await Task.Run( () => Decode( bytes ) );
+        if ( _disposed )
+            return Task.FromResult<Bitmap?>( null );
+        var resources = _resources ??= book?.Resources.ToImmutableDictionary( StringComparer.Ordinal ) ?? ImmutableDictionary<string, ImmutableArray<byte>>.Empty;
+        const double maximumScale = 8;
+        var scale = Math.Clamp( zoom, .1, maximumScale );
+        return Get( key, scale, () => BookSvg.Render( markup, path, fragment, resources, scale ) );
+    }
+
+    private Task<Bitmap?> Get( string key, double scale, Func<Bitmap?> decode )
+    {
+        if ( !_images.TryGetValue( ( key, scale ), out var image ) )
+        {
+            image = DecodeAsync( decode );
+            _images.Add( ( key, scale ), image );
+        }
+        return image;
+    }
+
+    private async Task<Bitmap?> DecodeAsync( Func<Bitmap?> decode )
+    {
+        var image = await Task.Run( decode );
         if ( image is null )
             return null;
         if ( _disposed )

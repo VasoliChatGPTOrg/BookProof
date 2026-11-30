@@ -22,6 +22,7 @@ public static class EpubFormat
     internal const string Html = "text/html";
     internal const string Xhtml = "application/xhtml+xml";
     internal const string Css = "text/css";
+    internal const string Svg = "image/svg+xml";
     internal const string Xml = "application/xml";
     internal const string Json = "application/json";
     internal const string Utf8Parameter = "; charset=utf-8";
@@ -40,7 +41,7 @@ public static class EpubFormat
         [ LegacyHtmlExtension ] = Html,
         [ XhtmlExtension ] = Xhtml,
         [ CssExtension ] = Css,
-        [ SvgExtension ] = "image/svg+xml",
+        [ SvgExtension ] = Svg,
         [ ".png" ] = "image/png",
         [ ".jpg" ] = "image/jpeg",
         [ ".jpeg" ] = "image/jpeg",

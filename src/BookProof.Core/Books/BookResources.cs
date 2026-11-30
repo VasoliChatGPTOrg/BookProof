@@ -7,7 +7,10 @@ public enum ResourceGroup
     Text, Styles, Images, Fonts, Package, Other
 }
 
-public sealed record BookResource( string Path, ResourceGroup Group, string MediaType, long ByteLength, int? SpineIndex, bool IsText, bool IsContent );
+public sealed record BookResource( string Path, ResourceGroup Group, string MediaType, long ByteLength, int? SpineIndex, bool IsText, bool IsContent )
+{
+    public bool IsSvg => MediaType == EpubFormat.Svg;
+}
 
 public sealed partial class Book
 {

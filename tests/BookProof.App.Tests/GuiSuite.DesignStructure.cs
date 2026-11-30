@@ -128,11 +128,12 @@ internal sealed partial class GuiSuite
             Check( cellEditors.Any( paragraph => paragraph.Tag is DocumentLocation { ElementId: "table-text" } ), "The table lost its editable paragraph" );
 
             WaitForUi( () => flow.GetVisualDescendants().OfType<Image>().Any( image => image.Source is not null ) );
-            var diagram = flow.GetVisualDescendants().OfType<Image>().Single( image => image.Source is not null );
+            var diagram = flow.GetVisualDescendants().OfType<Image>().Single( image => image.Source is not null && Avalonia.Automation.AutomationProperties.GetName( image ) == imageName );
             Check( Avalonia.Automation.AutomationProperties.GetName( diagram ) == imageName, "The picture lost its alternate text" );
             var fallbacks = flow.GetVisualDescendants().OfType<TextBlock>().Select( item => item.Text ).ToArray();
             Check( fallbacks.Contains( UiText.Format( UiText.DesignImageOpenInCode, missingImage ) ) );
-            Check( fallbacks.Contains( UiText.Format( UiText.DesignMediaOpenInCode, HtmlTags.Svg ) ) );
+            WaitForUi( () => flow.GetVisualDescendants().OfType<Image>().Any( image => image.Source is not null &&
+                Avalonia.Automation.AutomationProperties.GetName( image ) == UiText.DesignBookImage ) );
             var mixed = flow.GetVisualDescendants().OfType<SelectableTextBlock>()
                 .Single( item => item.Tag is DocumentLocation { ElementId: "mixed-media" } );
             Check( mixed.Parent is not EditableDesignParagraph, "An editor exposed text that Design could not display" );

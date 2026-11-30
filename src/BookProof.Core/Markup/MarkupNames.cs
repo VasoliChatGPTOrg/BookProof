@@ -158,6 +158,7 @@ public static class XmlNamespaces
     public const string Xml = "http://www.w3.org/XML/1998/namespace";
     public const string Xmlns = "http://www.w3.org/2000/xmlns/";
     public const string Epub = "http://www.idpf.org/2007/ops";
+    public const string Svg = "http://www.w3.org/2000/svg";
     public const string Xlink = "http://www.w3.org/1999/xlink";
     public const string DublinCore = "http://purl.org/dc/elements/1.1/";
     public const string DublinCorePrefix = "dc";

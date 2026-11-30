@@ -23,6 +23,14 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
         {
             yield break;
         }
+        if ( element.NamespaceUri == XmlNamespaces.Svg && element.LocalName == HtmlTags.Svg )
+        {
+            if ( IsMediaVisible( element ) )
+            {
+                yield return Image( element, inlineSvg: true );
+            }
+            yield break;
+        }
         switch ( element.LocalName )
         {
             case HtmlTags.OrderedList or HtmlTags.UnorderedList:
@@ -178,10 +186,11 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
         return !CssProperties.HidesContent( css.GetValueOrDefault( CssProperties.Display ), css.GetValueOrDefault( CssProperties.Visibility ) );
     }
 
-    private Control Image( IElement element )
+    private Control Image( IElement element, bool inlineSvg = false )
     {
         var source = element.GetAttribute( MarkupAttributes.Src )?.Trim() ?? "";
-        var alt = element.GetAttribute( MarkupAttributes.Alt );
+        var alt = element.GetAttribute( MarkupAttributes.Alt ) ??
+            ( inlineSvg ? element.Children.FirstOrDefault( child => child.LocalName == HtmlTags.Title )?.TextContent : null );
         var label = string.IsNullOrWhiteSpace( alt ) ? source : alt;
         var image = new Image
         {
@@ -190,14 +199,10 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
         };
         AutomationProperties.SetName( image, alt ?? UiText.DesignBookImage );
         AutomationProperties.SetHelpText( image, element.GetAttribute( MarkupAttributes.Title ) ?? "" );
-        if ( Integer( element, MarkupAttributes.Width ) is { } width && width > 0 )
-        {
-            image.MaxWidth = width * zoom;
-        }
-        if ( Integer( element, MarkupAttributes.Height ) is { } height && height > 0 )
-        {
-            image.MaxHeight = height * zoom;
-        }
+        var maximumWidth = ImageLimit( element, CssProperties.Width, CssProperties.MaxWidth, MarkupAttributes.Width );
+        var maximumHeight = ImageLimit( element, CssProperties.Height, CssProperties.MaxHeight, MarkupAttributes.Height );
+        image.MaxWidth = maximumWidth * zoom;
+        image.MaxHeight = maximumHeight * zoom;
         var host = new Button
         {
             Content = image,
@@ -211,12 +216,19 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
         {
             if ( ReferenceEquals( args.Source, host ) )
             {
-                selectImage( element );
+                if ( inlineSvg )
+                {
+                    _ = openCode( element );
+                }
+                else
+                {
+                    selectImage( element );
+                }
             }
         };
         host.Loaded += async ( _, _ ) =>
         {
-            var bitmap = await document.Images.FindAsync( source );
+            var bitmap = inlineSvg ? await document.Images.FindInlineSvgAsync( element.OuterHtml, zoom ) : await document.Images.FindAsync( source, zoom );
             if ( !document.IsOpen )
                 return;
             if ( bitmap is null )
@@ -227,6 +239,17 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
             image.Source = bitmap;
         };
         return host;
+    }
+
+    private static double ImageLimit( IElement element, string dimension, string maximum, string attribute )
+    {
+        var size = Integer( element, attribute );
+        var width = CssPixels( DesignDocument.ComputedValue( element, dimension ) ) ?? ( size is > 0 ? size.Value : double.PositiveInfinity );
+        return Math.Min( width, CssPixels( DesignDocument.ComputedValue( element, maximum ) ) ?? double.PositiveInfinity );
+
+        static double? CssPixels( string? value ) => value is not null && value.EndsWith( "px", StringComparison.OrdinalIgnoreCase ) &&
+            double.TryParse( value.AsSpan( 0, value.Length - 2 ), NumberStyles.Float, CultureInfo.InvariantCulture, out var size ) &&
+            double.IsFinite( size ) && size >= 0 ? size : null;
     }
 
     private static HorizontalAlignment ImageAlignment( IElement element )

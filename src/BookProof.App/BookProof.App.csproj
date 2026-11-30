@@ -33,6 +33,7 @@
     <!-- PDFtoImage 5.3 and later move to SkiaSharp 4, while Avalonia 12.1 is built on SkiaSharp 3.119.
          Mixing them loads a native libSkiaSharp that the managed binding rejects at startup. -->
     <PackageReference Include="PDFtoImage" Version="5.2.1" />
+    <PackageReference Include="Svg.Skia" Version="4.9.1" />
     <PackageReference Include="bblanchon.PDFium.Linux" Version="160.0.8165" />
     <PackageReference Include="bblanchon.PDFium.Win32" Version="160.0.8165" />
     <PackageReference Include="bblanchon.PDFium.macOS" Version="160.0.8165" />
