@@ -15,7 +15,6 @@ internal static class RibbonGaps
         new( "proof-grammar", UiText.RibbonGrammar, UiText.Review, RibbonEligibility.Revision, 286 ),
         new( "autocorrect-list", UiText.RibbonAutocorrectReplacementLists, UiText.Review, RibbonEligibility.Revision, 303 ),
         new( "autocorrect-options", UiText.RibbonAutocorrectOptions, UiText.Review, RibbonEligibility.Revision, 304 ),
-        new( "panel-bookmarks", UiText.RibbonBookmarksPanel, UiText.View, RibbonEligibility.Always, 331 ),
-        new( "panel-source", UiText.RibbonSourcePanel, UiText.View, RibbonEligibility.Always, 332 )
+        new( "panel-bookmarks", UiText.RibbonBookmarksPanel, UiText.View, RibbonEligibility.Always, 331 )
     ];
 }

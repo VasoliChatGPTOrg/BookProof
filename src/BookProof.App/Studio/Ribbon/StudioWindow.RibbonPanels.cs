@@ -50,6 +50,7 @@ public sealed partial class StudioWindow
                 }
                 break;
             case "source":
+                actions.Children.Add( _sourcePanelEditor );
                 actions.Children.Add( Cmd( "view-code", UiText.RibbonEditHtml, "code" ) );
                 actions.Children.Add( Cmd( "drafts", UiText.RibbonDrafts, "draft" ) );
                 break;

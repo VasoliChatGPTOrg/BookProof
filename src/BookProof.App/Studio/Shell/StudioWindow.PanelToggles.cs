@@ -18,7 +18,7 @@ public sealed partial class StudioWindow
         ( PdfAlignmentPane, "page-anchor" ) ];
 
     /// <summary>Ribbon commands that name a panel directly; each shares the panel's toggle.</summary>
-    private static readonly ( string Command, string Pane )[] PanelCommandAliases = [ ( "panel-styles", "styles" ), ( "panel-history", "history" ), ( "panel-issues", "issues" ), ( "panel-dictionaries", "dictionaries" ) ];
+    private static readonly ( string Command, string Pane )[] PanelCommandAliases = [ ( "panel-styles", "styles" ), ( "panel-history", "history" ), ( "panel-issues", "issues" ), ( "panel-dictionaries", "dictionaries" ), ( "panel-source", SourceToolPane ) ];
 
     /// <summary>One icon per panel: it shows a hidden panel and hides a visible one, and its marked state follows the panel.</summary>
     private StackPanel PanelToggleControls() => Row( [ .. ToggledPanels.Where( panel => panel.Pane is not ( BookPane or FindPane ) ).Select( panel => ( Control ) IconCommand( TogglePanelPrefix + panel.Pane, ToolTitle( panel.Pane ), panel.Icon ) ) ] );
