@@ -133,6 +133,15 @@ Windows: `./scripts/publish.ps1 -Runtime win-arm64`, then `scripts/package.py`.
 Packaging requires Python 3.11+. Windows x64/x86 EXEs receive native execution
 checks; ARM64 is cross-published without claiming native execution coverage.
 
+## Local spelling dictionaries
+
+Review → Spelling checks text using installed `.bookproofdict` files. If a
+dictionary is missing, the results name the language and show the installation
+folder. Put the dictionary file in that folder and run Spelling again. You can
+create a portable file with Review → Export Dictionary. Installed dictionaries
+provide the base vocabulary. Project and personal dictionaries add accepted
+terms for their respective scopes.
+
 ## Development
 
 Copyright © 2026 BookProof contributors. BookProof is licensed under the GNU Affero General Public License, version 3 only (SPDX `AGPL-3.0-only`). [License](LICENSE) · [Component and attribution notices](THIRD-PARTY-NOTICES.md)

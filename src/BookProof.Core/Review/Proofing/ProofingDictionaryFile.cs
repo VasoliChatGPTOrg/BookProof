@@ -10,7 +10,7 @@ public static class ProofingDictionaryFile
 {
     public const string FileExtension = ".bookproofdict";
     private const int CurrentVersion = 1;
-    private const int MaximumBytes = 4 * 1024 * 1024;
+    public const int MaximumBytes = 4 * 1024 * 1024;
     private static readonly JsonSerializerOptions Json = new( JsonSerializerDefaults.Web );
     private static readonly UTF8Encoding Utf8 = new( false, true );
     private static readonly UnicodeEncoding Utf16Le = new( false, true, true );

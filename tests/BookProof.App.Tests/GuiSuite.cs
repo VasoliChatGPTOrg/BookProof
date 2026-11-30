@@ -140,7 +140,7 @@ internal sealed partial class GuiSuite : IDisposable
         PageListChecks();
         DesignRenameChecks();
         TypographyProofingChecks();
-        GrammarProofingChecks();
+        LanguageProofingChecks();
         BookmarkPanelChecks();
         KantCorpusChecks();
         Console.WriteLine( $"\n{passed} GUI checks passed; {failed} failed." );

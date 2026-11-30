@@ -1499,6 +1499,9 @@ AFTER
   <data name="ProofingDictionaryCannotReplaceInput" xml:space="preserve">
     <value>Choose a dictionary destination different from the project and its inputs.</value>
   </data>
+  <data name="SpellingUnknownWord" xml:space="preserve">
+    <value>“{0}” is absent from the installed spelling dictionary.</value>
+  </data>
   <data name="GrammarAgreement" xml:space="preserve">
     <value>Subject–verb agreement in “{0}”. Suggested verb “{1}”.</value>
   </data>

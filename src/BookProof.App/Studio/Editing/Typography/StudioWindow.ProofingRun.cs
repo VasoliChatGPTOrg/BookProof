@@ -11,10 +11,12 @@ public sealed partial class StudioWindow
 
     private Task RunGrammarProofingAsync() => RunSingleProofingProviderAsync( "proof-grammar", ProofingDiagnosticKind.Grammar );
 
+    private Task RunSpellingProofingAsync() => RunSingleProofingProviderAsync( "proof-spelling", ProofingDiagnosticKind.Spelling );
+
     private Task RunSingleProofingProviderAsync( string command, ProofingDiagnosticKind kind ) => RunProofingAsync( command, settings => settings with
     {
         CheckOcr = false,
-        CheckSpelling = false,
+        CheckSpelling = kind == ProofingDiagnosticKind.Spelling,
         CheckGrammar = kind == ProofingDiagnosticKind.Grammar,
         CheckTypography = kind == ProofingDiagnosticKind.Typography
     } );
@@ -25,15 +27,15 @@ public sealed partial class StudioWindow
             return;
         var request = CaptureProofingScope();
         var settings = configure( State.Proofing );
-        var unsupported = new SortedSet<string>( StringComparer.OrdinalIgnoreCase );
-        var findings = await ScanProofingAsync( request, settings, unsupported, work.Token );
-        if ( findings is null || !work.IsCurrent || !CurrentProofingScope( request ) )
+        var result = await ScanProofingAsync( request, settings, work.Token );
+        if ( result is null || !work.IsCurrent || !CurrentProofingScope( request ) )
             return;
-        SetProofingResults( request, settings, findings, grammarUnsupported: unsupported );
+        SetProofingResults( request, settings, result.Value.Findings, providers: result.Value.Providers );
         await ShowProofingIssuesAsync();
     } );
 
-    private async Task<List<ProofingDiagnostic>?> ScanProofingAsync( ProofingScope request, ProofingSettings settings, ISet<string> unsupported, CancellationToken ct )
+    private async Task<( List<ProofingDiagnostic> Findings, ProofingProviders Providers )?> ScanProofingAsync( ProofingScope request,
+        ProofingSettings settings, CancellationToken ct )
     {
         using var cancellation = CancellationTokenSource.CreateLinkedTokenSource( ct );
         var token = cancellation.Token;
@@ -66,20 +68,24 @@ public sealed partial class StudioWindow
             await showing;
         }
 
-        List<ProofingDiagnostic> Scan()
+        ( List<ProofingDiagnostic>, ProofingProviders ) Scan()
         {
+            var providers = LoadProofingProviders( settings, token );
             var findings = new List<ProofingDiagnostic>();
             var completed = 0;
             foreach ( var source in request.Sources )
             {
                 token.ThrowIfCancellationRequested();
-                var inspected = ProofingRun.Inspect( source.Path, source.Text, source.Anchor, source.Active, language, settings, token, unsupported );
+                var inspected = ProofingRun.Inspect( source.Path, source.Text, source.Anchor, source.Active, language, settings, token, providers );
                 findings.AddRange( source.Included( inspected, finding => finding.Range ) );
                 var count = ++ completed;
                 Dispatcher.UIThread.Post( () => progress.Report( count ) );
             }
             token.ThrowIfCancellationRequested();
-            return findings;
+            return ( findings, providers );
         }
     }
+
+    private ProofingProviders LoadProofingProviders( ProofingSettings settings, CancellationToken ct ) =>
+        new( settings.CheckSpelling ? _runtime.SpellingDictionaries.Load( ct ) : null );
 }

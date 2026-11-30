@@ -9,8 +9,5 @@ internal sealed record RibbonGap( string Id, string Title, string Category, Ribb
 
 internal static class RibbonGaps
 {
-    internal static RibbonGap[] Create() =>
-    [
-        new( "proof-spelling", UiText.RibbonSpelling, UiText.Review, RibbonEligibility.Revision, 285 ),
-    ];
+    internal static RibbonGap[] Create() => [];
 }

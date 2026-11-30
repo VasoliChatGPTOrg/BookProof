@@ -46,16 +46,17 @@ public sealed partial class StudioWindow
             {
                 var request = new ProofingScope( session, book, version, ProofingScopeKind.Section, buffer.Path, null,
                     [ scanned.Source ], UiText.LiveProofingChangedSource );
-                SetProofingResults( request, settings, scanned.Findings, live: true );
+                SetProofingResults( request, settings, scanned.Findings, live: true, providers: scanned.Providers );
             }
         } );
 
-        ( ScopedProofingSource Source, ProofingDiagnostic[] Findings ) Inspect( CancellationToken ct )
+        ( ScopedProofingSource Source, ProofingDiagnostic[] Findings, ProofingProviders Providers ) Inspect( CancellationToken ct )
         {
             var range = ProofingRun.ChangedScope( baseline, snapshot.Text, ct );
             var source = new ScopedProofingSource( buffer.Path, snapshot.Text, range.Offset, range.Offset + range.Length, exclusions );
-            var findings = ProofingRun.Inspect( source.Path, source.Text, source.Anchor, source.Active, language, settings, ct );
-            return ( source, source.Included( findings, finding => finding.Range ).ToArray() );
+            var providers = LoadProofingProviders( settings, ct );
+            var findings = ProofingRun.Inspect( source.Path, source.Text, source.Anchor, source.Active, language, settings, ct, providers );
+            return ( source, source.Included( findings, finding => finding.Range ).ToArray(), providers );
         }
     }
 

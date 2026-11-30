@@ -6949,7 +6949,7 @@ Revizija: {1}</value>
     <value>Provera izabranog opsega</value>
   </data>
   <data name="SpellingProofingUnavailable" xml:space="preserve">
-    <value>Mehanizam za proveru pravopisa nije dostupan.</value>
+    <value>Rečnik za pravopis nije dostupan za {0}. Stavite .bookproofdict datoteku za taj jezik u {1}.</value>
   </data>
   <data name="GrammarProofingUnavailable" xml:space="preserve">
     <value>Gramatička provera je nedostupna za {0}.</value>

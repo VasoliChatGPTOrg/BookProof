@@ -4,7 +4,7 @@ namespace BookProof.Core;
 
 public enum ProofingDiagnosticKind
 {
-    Typography, Ocr, Grammar
+    Typography, Ocr, Grammar, Spelling
 }
 
 public sealed record ProofingDiagnostic( string Path, SourceTextRange Range, string Evidence, OcrArtifact? OcrArtifact = null,
@@ -16,7 +16,7 @@ public sealed record ProofingDiagnostic( string Path, SourceTextRange Range, str
 public static class ProofingRun
 {
     public static ImmutableArray<ProofingDiagnostic> Inspect( string path, string source, int anchor, int active, string? language, ProofingSettings settings,
-        CancellationToken ct = default, ISet<string>? grammarUnsupported = null )
+        CancellationToken ct = default, ProofingProviders? providers = null )
     {
         var findings = new List<ProofingDiagnostic>();
         if ( settings.CheckOcr && settings.OcrProvider == OcrProofingProvider.BuiltIn )
@@ -35,22 +35,32 @@ public static class ProofingRun
                 .Select( change => new ProofingDiagnostic( path, new( change.Start, change.Length ),
                     ErrorText.Format( ErrorText.ProofingTextProposal, change.Before, change.After ), MatchText: change.Before, Suggestion: change ) ) );
         }
-        if ( settings.CheckGrammar )
+        if ( settings.CheckGrammar || settings.CheckSpelling && providers is not null )
         {
             var fallback = LanguageTag.NormalizeOrNull( language ) ?? "";
             foreach ( var text in TypographyText.ReadSelection( source, anchor, active, ct ) )
             {
-                var tag = text.Language.Length > 0 ? text.Language : fallback;
-                if ( tag.Equals( "en", StringComparison.OrdinalIgnoreCase ) || tag.StartsWith( "en-", StringComparison.OrdinalIgnoreCase ) )
+                var group = text.Language.Length > 0 ? text : text with
                 {
-                    ProofingGrammar.Inspect( path, source, text with
+                    Language = fallback
+                };
+                var tag = group.Language;
+                if ( !group.Text.Any( char.IsLetter ) )
+                    continue;
+                if ( settings.CheckGrammar )
+                {
+                    if ( tag.Equals( "en", StringComparison.OrdinalIgnoreCase ) || tag.StartsWith( "en-", StringComparison.OrdinalIgnoreCase ) )
                     {
-                        Language = tag
-                    }, findings, ct );
+                        ProofingGrammar.Inspect( path, source, group, findings, ct );
+                    }
+                    else
+                    {
+                        providers?.GrammarUnsupported.Add( tag );
+                    }
                 }
-                else if ( text.Text.Any( char.IsLetter ) )
+                if ( settings.CheckSpelling && providers is not null && providers.Lexicons?.Inspect( path, source, group, findings, ct ) != true )
                 {
-                    grammarUnsupported?.Add( tag );
+                    providers.SpellingUnsupported.Add( tag );
                 }
             }
         }

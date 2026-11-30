@@ -55,6 +55,7 @@ public sealed partial class StudioWindow
                 "proof-check",
                 "proof-typography",
                 "proof-grammar",
+                "proof-spelling",
                 "ignore-once",
                 "ignore-all",
                 "manage-ignore",

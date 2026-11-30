@@ -30,13 +30,8 @@ internal static partial class ProofingGrammar
             {
                 expected = char.ToUpperInvariant( expected[ 0 ] ) + expected[ 1 .. ];
             }
-            var ranges = group.Ranges( verb.Index, verb.Length );
-            var start = ranges[ 0 ].Offset;
-            var range = new SourceTextRange( start, ranges[ ^ 1 ].Offset + ranges[ ^ 1 ].Length - start );
             var evidence = ErrorText.Format( ErrorText.GrammarAgreement, match.Value, expected );
-            var suggestion = ranges.Length == 1 ? new SourceCleanupChange( start, range.Length, source.Substring( start, range.Length ), expected, evidence ) : null;
-            findings.Add( new( path, range, evidence, Language: group.Language, MatchText: match.Value, Suggestion: suggestion,
-                Kind: ProofingDiagnosticKind.Grammar ) );
+            findings.Add( group.Diagnostic( path, source, verb.Index, verb.Length, match.Value, evidence, expected, ProofingDiagnosticKind.Grammar ) );
         }
     }
 }

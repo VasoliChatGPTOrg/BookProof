@@ -4,7 +4,7 @@ The native shell exposes 455 recorded placements and aliases across 359 distinct
 
 | Implemented | Partial | Missing | Unique follow-up issues |
 | ---: | ---: | ---: | ---: |
-| 358 | 0 | 1 | 1 |
+| 359 | 0 | 0 | 0 |
 
 A partial operation has working UI or a supported subset and a tracked remaining backend. At an eligible location, the shared feature notice names the operation and issue. Read-only, selection and availability checks use the command router. The release and native verification record is maintained on [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). The layout reference is the [offline V7.1 prototype](BookProof-v7.1.html).
 
@@ -269,7 +269,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Proofing / Check scope / Current section | `proof-scope-section` | Revision, selected text or active finding | `StudioWindow.RibbonCommands` | Implemented |
 | Proofing / Check scope / Selection | `proof-scope-selection` | Revision, selected text or active finding | `StudioWindow.RibbonCommands` | Implemented |
 | Proofing / Live check | `proof-live` | Revision | `StudioWindow.ToggleLiveProofing` | Implemented |
-| Checks / Spelling | `proof-spelling` | Revision | `StudioWindow.Validation` | Missing [#285](https://github.com/VasoliChatGPTOrg/BookProof/issues/285) |
+| Checks / Spelling | `proof-spelling` | Revision | `StudioWindow.ProofingRun` | Implemented [#285](https://github.com/VasoliChatGPTOrg/BookProof/issues/285) |
 | Checks / Grammar | `proof-grammar` | Revision | `StudioWindow.ProofingRun` | Implemented [#286](https://github.com/VasoliChatGPTOrg/BookProof/issues/286) |
 | Checks / Typography | `proof-typography` | Revision | `StudioWindow.Validation` | Implemented [#287](https://github.com/VasoliChatGPTOrg/BookProof/issues/287) |
 | Checks / OCR errors | `proof-ocr` | Revision | `StudioWindow.ShowOcrProofingAsync` | Implemented |

@@ -9,7 +9,7 @@ public sealed partial class StudioWindow
         All, Spelling, Grammar, Ocr, Typography
     }
 
-    private sealed record ProofingQueue( ProofingScope Request, ProofingSettings Settings, ImmutableArray<ProofingDiagnostic> Findings, bool Live, IReadOnlyCollection<string>? GrammarUnsupported );
+    private sealed record ProofingQueue( ProofingScope Request, ProofingSettings Settings, ImmutableArray<ProofingDiagnostic> Findings, bool Live, ProofingProviders? Providers );
 
     private ( WorkspaceState Workspace, ProofingFilter Filter )? _proofingFilter;
     private ProofingQueue? _proofingQueue;
@@ -64,6 +64,7 @@ public sealed partial class StudioWindow
             ProofingFilter.Ocr => OfKind( ProofingDiagnosticKind.Ocr ),
             ProofingFilter.Typography => OfKind( ProofingDiagnosticKind.Typography ),
             ProofingFilter.Grammar => OfKind( ProofingDiagnosticKind.Grammar ),
+            ProofingFilter.Spelling => OfKind( ProofingDiagnosticKind.Spelling ),
             ProofingFilter.All => enabled,
             _ => []
         };
@@ -82,9 +83,9 @@ public sealed partial class StudioWindow
     }
 
     private void SetProofingResults( ProofingScope request, ProofingSettings settings, IReadOnlyList<ProofingDiagnostic> findings, bool live = false,
-        IReadOnlyCollection<string>? grammarUnsupported = null )
+        ProofingProviders? providers = null )
     {
-        _proofingQueue = new( request, settings, FilterByIgnoreRules( RetainUnsuppressedFindings( request, findings ) ), live, grammarUnsupported );
+        _proofingQueue = new( request, settings, FilterByIgnoreRules( RetainUnsuppressedFindings( request, findings ) ), live, providers );
         _activeProofingIssue = null;
         UpdateContentCommands();
     }
@@ -93,7 +94,7 @@ public sealed partial class StudioWindow
     {
         if ( CommandRefused( "issue-navigation" ) || CurrentProofingQueue is not { } queue )
             return;
-        var dialog = new ProofingResultsDialog( queue.Request.Label, queue.Settings, VisibleProofingIssues(), queue.GrammarUnsupported );
+        var dialog = new ProofingResultsDialog( queue.Request.Label, queue.Settings, VisibleProofingIssues(), queue.Providers, _runtime.SpellingDictionaries.Root );
         if ( await dialog.ShowDialog<ProofingDiagnostic?>( this ) is { } finding )
         {
             await RevealProofingIssueAsync( queue, finding );
@@ -137,7 +138,7 @@ public sealed partial class StudioWindow
             SourceOffset = finding.Range.Offset
         } );
         var end = finding.Range.Offset + finding.Range.Length;
-        if ( finding.Category == ProofingDiagnosticKind.Grammar && !ContentUsesCode && ReferenceEquals( queue, CurrentProofingQueue ) &&
+        if ( finding.Category is ( ProofingDiagnosticKind.Grammar or ProofingDiagnosticKind.Spelling ) && !ContentUsesCode && ReferenceEquals( queue, CurrentProofingQueue ) &&
             Session.FindBuffer( BookSide.Revision, finding.Path ) is { } buffer &&
             SourceLocation( buffer, finding.Range.Offset ).BlockIndex is { } block && SourceLocation( buffer, end ).BlockIndex == block )
         {

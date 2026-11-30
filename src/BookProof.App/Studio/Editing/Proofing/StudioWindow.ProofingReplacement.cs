@@ -72,15 +72,16 @@ public sealed partial class StudioWindow
         var language = book.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value;
         var remaining = queue.Findings.Where( finding => !byPath.ContainsKey( finding.Path ) ).ToArray();
         var replacedSources = updated.Sources.Where( source => byPath.ContainsKey( source.Path ) ).ToArray();
+        var providers = new ProofingProviders( queue.Providers?.Lexicons );
         var recounted = await Task.Run( () => replacedSources
             .SelectMany( source =>
-            source.Included( ProofingRun.Inspect( source.Path, source.Text, source.Anchor, source.Active, language, queue.Settings, ct ), finding => finding.Range ) )
+            source.Included( ProofingRun.Inspect( source.Path, source.Text, source.Anchor, source.Active, language, queue.Settings, ct, providers ), finding => finding.Range ) )
             .Concat( remaining )
             .ToLookup( finding => finding.Path, StringComparer.Ordinal ),
             ct );
         if ( CurrentProofingQueueRequest( updated ) )
         {
-            SetProofingResults( updated, queue.Settings, updated.Sources.SelectMany( source => recounted[ source.Path ] ).ToArray(), grammarUnsupported: queue.GrammarUnsupported );
+            SetProofingResults( updated, queue.Settings, updated.Sources.SelectMany( source => recounted[ source.Path ] ).ToArray(), providers: queue.Providers );
             await RefreshLiveAsync( false );
             GlobalStatus.Text = UiText.Format( UiText.ProofingReplacementsApplied, findings.Count );
         }

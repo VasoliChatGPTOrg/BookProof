@@ -236,7 +236,9 @@ internal sealed partial class GuiSuite
         var studio = OpenRevisionSource( text );
         var originalVersion = studio.Session.ChangeVersion;
         var ( dialog, command ) = OpenTextDialog<ProofingResultsDialog>( studio, "proof-check" );
-        var summary = dialog.GetVisualDescendants().OfType<TextBlock>().FirstOrDefault( block => block.Text?.Contains( UiText.SpellingProofingUnavailable, StringComparison.Ordinal ) == true );
+        var folder = Path.Combine( Path.GetDirectoryName( studio.Appearance.SettingsPath )!, InstalledSpellingDictionaries.DirectoryName );
+        var missing = UiText.Format( UiText.SpellingProofingUnavailable, "en, fr", folder );
+        var summary = dialog.GetVisualDescendants().OfType<TextBlock>().FirstOrDefault( block => block.Text?.Contains( missing, StringComparison.Ordinal ) == true );
         Check( summary?.Text?.Contains( UiText.Format( UiText.GrammarProofingUnavailable, "fr" ), StringComparison.Ordinal ) == true );
         var candidates = dialog.GetVisualDescendants().OfType<ListBox>().Single().Items.OfType<ViewChoice<ProofingDiagnostic>>();
         Check( candidates.Single().Value.Range.Offset == text.IndexOf( 'ﬃ', StringComparison.Ordinal ) );

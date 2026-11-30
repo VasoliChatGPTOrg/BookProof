@@ -53,33 +53,6 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
-        Test( "An eligible missing ribbon action identifies its issue and leaves the revision and undo state intact",
-            () =>
-        {
-            var studio = OpenStudio();
-            // Any operation that is still a gap and needs only a revision; implemented operations leave the list.
-            var cover = RibbonGaps.Create().First( gap => gap.Eligibility == RibbonEligibility.Revision );
-            Check( studio.SearchCommandsFor( cover.Id ).Single( match => match.Id == cover.Id ).DisabledReason is not null );
-            var book = Sample( "revision.epub" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            var original = Snapshot( book );
-            var draft = buffer.Draft;
-            var undo = buffer.CanUndo;
-            var action = studio.ExecuteAsync( cover.Id );
-            WaitForUi( () => studio.OwnedWindows.OfType<RibbonNoticeDialog>().Any() || action.IsCompleted );
-            var notice = studio.OwnedWindows.OfType<RibbonNoticeDialog>().Single();
-            Check( notice.Title == UiText.FeatureNotImplemented );
-            var expected = UiText.Format( UiText.FeatureNotImplementedDetail, cover.Title, cover.Issue );
-            Check( notice.GetVisualDescendants().OfType<TextBlock>().Any( text => text.Text == expected ) );
-            notice.KeyPress( Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
-            Dispatcher.UIThread.RunJobs();
-            Pump( action );
-            Check( Preserved( book, original ) );
-            Check( buffer.Draft == draft && buffer.CanUndo == undo );
-            studio.CloseTestSession();
-        } );
-
         Test( "Reading settings survive reopening independently of the document presentation",
             () =>
         {

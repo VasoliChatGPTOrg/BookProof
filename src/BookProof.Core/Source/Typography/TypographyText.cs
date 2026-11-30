@@ -96,6 +96,17 @@ internal sealed record TypographyText( string Text, ImmutableArray<SourceTextRan
         ( element.IsNoteReference || element.IsNoteBacklink || element.Namespace != XmlNamespaces.Xhtml ||
             !HtmlGrammar.EditableInline.Contains( element.Local ) && element.Local is not ( HtmlTags.Anchor or HtmlTags.WordBreak ) );
 
+    internal ProofingDiagnostic Diagnostic( string path, string source, int offset, int length, string match, string evidence,
+        string? replacement, ProofingDiagnosticKind kind )
+    {
+        var ranges = Ranges( offset, length );
+        var start = ranges[ 0 ].Offset;
+        var range = new SourceTextRange( start, ranges[ ^ 1 ].Offset + ranges[ ^ 1 ].Length - start );
+        var suggestion = ranges.Length == 1 && replacement is not null
+            ? new SourceCleanupChange( start, range.Length, source.Substring( start, range.Length ), replacement, evidence ) : null;
+        return new( path, range, evidence, Language: Language, MatchText: match, Suggestion: suggestion, Kind: kind );
+    }
+
     internal ImmutableArray<SourceTextRange> Ranges( int start, int length )
     {
         var result = ImmutableArray.CreateBuilder<SourceTextRange>();

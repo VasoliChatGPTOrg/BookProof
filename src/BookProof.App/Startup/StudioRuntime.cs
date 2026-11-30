@@ -26,6 +26,7 @@ internal sealed class StudioRuntime : IDisposable
     internal ReadingPreferenceStore Reading { get; }
     internal RecentWorkspaceFiles RecentFiles { get; }
     internal PersonalProofingDictionary PersonalDictionary { get; }
+    internal InstalledSpellingDictionaries SpellingDictionaries { get; }
     internal RecoveryLocation Recovery { get; }
     internal CommandFailurePolicy Failures { get; }
     internal DraftStyleOptimizer StyleOptimizer { get; }
@@ -47,6 +48,7 @@ internal sealed class StudioRuntime : IDisposable
         Reading = provider.GetRequiredService<ReadingPreferenceStore>();
         RecentFiles = provider.GetRequiredService<RecentWorkspaceFiles>();
         PersonalDictionary = provider.GetRequiredService<PersonalProofingDictionary>();
+        SpellingDictionaries = provider.GetRequiredService<InstalledSpellingDictionaries>();
         UiLanguage = provider.GetRequiredService<InterfaceLanguageSetting>();
         Recovery = provider.GetRequiredService<RecoveryLocation>();
         Failures = provider.GetRequiredService<CommandFailurePolicy>();
@@ -80,6 +82,7 @@ internal sealed class StudioRuntime : IDisposable
         services.AddSingleton( provider => new ReadingPreferenceStore( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "reading.json" ) ) );
         services.AddSingleton( provider => new RecentWorkspaceFiles( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "recent-files.json" ) ) );
         services.AddSingleton( provider => new PersonalProofingDictionary( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "proofing-dictionary.json" ) ) );
+        services.AddSingleton<InstalledSpellingDictionaries>();
         services.AddSingleton( _ => new RecoveryLocation( RecoveryLocation.DefaultRoot ) );
         configure?.Invoke( services );
         ServiceProvider? provider = null;

@@ -6949,7 +6949,7 @@ Revision: {1}</value>
     <value>Checking the selected scope</value>
   </data>
   <data name="SpellingProofingUnavailable" xml:space="preserve">
-    <value>Spelling provider is unavailable.</value>
+    <value>No spelling dictionary for {0}. Place a .bookproofdict file for that language in {1}.</value>
   </data>
   <data name="GrammarProofingUnavailable" xml:space="preserve">
     <value>Grammar provider is unavailable for {0}.</value>
