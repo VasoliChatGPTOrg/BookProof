@@ -372,12 +372,15 @@
   <Style Selector="Window.studio Path.studio-icon.studio-icon-disabled">
     <Setter Property="Stroke" Value="{DynamicResource Studio.Disabled}" />
   </Style>
-  <Style Selector="Window.studio Button.studio-command">
+  <Style Selector="Window.studio Button.studio-command, Window.studio ToggleButton.studio-command">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderThickness" Value="0" />
   </Style>
-  <Style Selector="Grid.studio-ribbon-content Button.studio-command:disabled /template/ ContentPresenter, Window.studio Button.studio-icon-command:disabled /template/ ContentPresenter">
+  <Style Selector="Grid.studio-ribbon-content Button.studio-command:disabled /template/ ContentPresenter, Window.studio Button.studio-icon-command:disabled /template/ ContentPresenter, Window.studio ToggleButton.studio-command:disabled /template/ ContentPresenter">
     <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="Window.studio ToggleButton.studio-command /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}" />
   </Style>
   <Style Selector="Window.studio Button.studio-ribbon-group-trigger">
     <Setter Property="Background" Value="{DynamicResource Studio.Source}" />
@@ -443,7 +446,15 @@
     <Setter Property="CornerRadius" Value="4" />
     <Setter Property="Cursor" Value="Hand" />
   </Style>
-  <Style Selector="Window.studio Button.studio-command:pointerover /template/ ContentPresenter">
+  <Style Selector="Window.studio Button.studio-command:pointerover /template/ ContentPresenter, Window.studio ToggleButton.studio-command:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Studio.Source}" />
+  </Style>
+  <Style Selector="Window.studio ToggleButton.studio-command:checked /template/ ContentPresenter#PART_ContentPresenter, Window.studio ToggleButton.studio-command:indeterminate /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+  </Style>
+  <Style Selector="Window.studio ToggleButton.studio-command:indeterminate /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Background" Value="{DynamicResource Studio.Source}" />
   </Style>
   <Style Selector="Window.studio Button.studio-outline">
@@ -680,7 +691,7 @@
     <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
     <Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}" />
   </Style>
-  <Style Selector="Window.studio Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+  <Style Selector="Window.studio Button:pressed /template/ ContentPresenter#PART_ContentPresenter, Window.studio ToggleButton.studio-command:pressed /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
     <Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}" />
   </Style>

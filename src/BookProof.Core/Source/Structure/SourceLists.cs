@@ -22,7 +22,14 @@ public static class SourceLists
         SourceStructure.CheckRange( source, anchor, active, ct );
         using var tree = new XhtmlSourceEdit( source, ct );
         var selected = Resolve( tree, Math.Min( anchor, active ), Math.Max( anchor, active ) );
-        var selection = tree.Capture( selected.Items, anchor, active );
+        var unlisting = selected.List?.Name.LocalName switch
+        {
+            HtmlTags.OrderedList => edit == ListEdit.Ordered,
+            HtmlTags.UnorderedList => edit == ListEdit.Unordered,
+            _ => false
+        };
+        var selection = tree.Capture( unlisting ? selected.Items.Select( item => ListStructure.UnwrappedParagraph( item ) ?? item ).ToArray() : selected.Items,
+            anchor, active );
         if ( selected.List is null )
         {
             if ( edit is ListEdit.Indent or ListEdit.Outdent )

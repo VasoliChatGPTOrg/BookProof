@@ -24,6 +24,11 @@ internal sealed partial class CoreSuite
                 using var model = new DesignDocument( result.Text );
                 Check( model.LocationAtSource( BookSide.Revision, "book.xhtml", result.Active ).ElementId == "a" );
                 Check( model.LocationAtSource( BookSide.Revision, "book.xhtml", result.Anchor ).ElementId == "b" );
+                var removed = SourceLists.Apply( result.Text, result.Anchor, result.Active, edit );
+                var unlisted = XDocument.Parse( removed.Text, LoadOptions.PreserveWhitespace );
+                Check( ListElement( unlisted, "a" ).Parent == ListElement( unlisted, "b" ).Parent );
+                Check( removed.Active == removed.Text.IndexOf( "Alpha", StringComparison.Ordinal ) );
+                Check( removed.Anchor == removed.Text.IndexOf( "Beta", StringComparison.Ordinal ) + 4 );
             }
             return Task.CompletedTask;
         } );

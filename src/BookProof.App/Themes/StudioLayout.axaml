@@ -1301,7 +1301,7 @@
   <Style Selector="Window.studio StackPanel.studio-clipboard-actions">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Ribbon.ClipboardGap}" />
   </Style>
-  <Style Selector="Window.studio Button.studio-ribbon-small, Window.studio Button.studio-icon-command">
+  <Style Selector="Window.studio Button.studio-ribbon-small, Window.studio Button.studio-icon-command, Window.studio ToggleButton.studio-ribbon-small, Window.studio ToggleButton.studio-icon-command">
     <Setter Property="Padding" Value="2,0" />
     <Setter Property="MinHeight" Value="24" />
     <Setter Property="Height" Value="24" />
@@ -1317,10 +1317,10 @@
   <Style Selector="Grid.studio-ribbon-content StackPanel.studio-inline-row">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Ribbon.CommandGap}" />
   </Style>
-  <Style Selector="Grid.studio-ribbon-content Button.studio-icon-command">
+  <Style Selector="Grid.studio-ribbon-content Button.studio-icon-command, Grid.studio-ribbon-content ToggleButton.studio-icon-command">
     <Setter Property="Width" Value="24" />
   </Style>
-  <Style Selector="Grid.studio-ribbon-content Button, Grid.studio-ribbon-content SplitButton, Grid.studio-ribbon-content ComboBox">
+  <Style Selector="Grid.studio-ribbon-content Button, Grid.studio-ribbon-content ToggleButton, Grid.studio-ribbon-content SplitButton, Grid.studio-ribbon-content ComboBox">
     <Setter Property="FontSize" Value="12" />
   </Style>
   <Style Selector="Button.studio-gallery-arrow">
@@ -1338,7 +1338,7 @@
   <Style Selector="Button.studio-gallery-previous Viewbox.studio-glyph">
     <Setter Property="RenderTransform" Value="rotate(180deg)" />
   </Style>
-  <Style Selector="Grid.studio-ribbon-compact Button.studio-ribbon-small TextBlock">
+  <Style Selector="Grid.studio-ribbon-compact Button.studio-ribbon-small TextBlock, Grid.studio-ribbon-compact ToggleButton.studio-ribbon-small TextBlock">
     <Setter Property="IsVisible" Value="False" />
   </Style>
   <Style Selector="Grid.studio-ribbon-compact ComboBox">

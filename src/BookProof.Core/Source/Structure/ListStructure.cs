@@ -99,11 +99,7 @@ internal static class ListStructure
         AppendGroup( list, nodes[ .. begin ], name, first > 0 ? ordinals[ 0 ] : null, reversed, type );
         if ( selectedTag is null )
         {
-            foreach ( var item in selected )
-            {
-                UnlistItem( item );
-            }
-            list.Add( nodes[ begin .. finish ] );
+            list.Add( nodes[ begin .. finish ].SelectMany( UnlistNode ) );
         }
         else
         {
@@ -151,14 +147,32 @@ internal static class ListStructure
         return list;
     }
 
-    private static void UnlistItem( XElement item )
+    internal static XElement? UnwrappedParagraph( XElement item )
     {
+        if ( item.Attributes().Any( attribute => attribute.Name != MarkupAttributes.Value ) )
+            return null;
+        var nodes = item.Nodes().Where( node => node is not XText text || !string.IsNullOrWhiteSpace( text.Value ) ).ToArray();
+        return nodes is [ XElement paragraph ] && paragraph.Name == Xhtml + HtmlTags.Paragraph ? paragraph : null;
+    }
+
+    private static IEnumerable<XNode> UnlistNode( XNode node )
+    {
+        if ( node is not XElement item )
+            return [ node ];
+        if ( UnwrappedParagraph( item ) is not null )
+        {
+            var content = item.Nodes().ToArray();
+            item.RemoveNodes();
+            return content;
+        }
         item.SetAttributeValue( MarkupAttributes.Value, null );
         var hasBlocks = item.Elements().Any( element => element.Name.Namespace != Xhtml || !HtmlGrammar.Phrasing.Contains( element.Name.LocalName ) );
         item.Name = Xhtml + ( hasBlocks ? HtmlTags.Div : HtmlTags.Paragraph );
-        if ( !hasBlocks )
-            return;
-        WrapInlineRuns( item );
+        if ( hasBlocks )
+        {
+            WrapInlineRuns( item );
+        }
+        return [ item ];
     }
 
     /// <summary>Keeps a list item's own text editable when another list becomes its block child.</summary>
