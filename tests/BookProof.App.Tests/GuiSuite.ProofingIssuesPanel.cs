@@ -22,10 +22,13 @@ internal sealed partial class GuiSuite
         Check( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectedText == "ﬃ", studio.GlobalStatus.Text ?? "" );
         Check( !studio.Session.HasDrafts );
 
+        Pump( studio.ChangeToolDockAsync( "float", "issues" ) );
+        Check( dock.IsFloating( "issues" ) && list.SelectedItem == choice );
         var path = Path.Combine( temp, "proofing-panel.bookproof" );
         Pump( studio.SaveProjectToAsync( path ) );
         Pump( studio.LoadProjectLiveAsync( path ) );
-        Check( studio.ToolDock!.IsFloating( "issues" ) && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
+        Check( studio.ToolDock!.IsFloating( "issues" ) );
+        Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
         studio.CloseTestSession();
     }
 }
