@@ -48,8 +48,19 @@ internal sealed partial class GuiSuite
         Check( finding.Range.Offset == source.IndexOf( original + "</em>", StringComparison.Ordinal ) );
         Check( dialog.GetVisualDescendants().OfType<TextBlock>().Any( block => block.Text?.Contains( unsupported, StringComparison.Ordinal ) == true ) );
         InvokeTextDialogButton( dialog, UiText.Cancel, command );
-        Execute( studio, "proof-filter-" + commandName, "proof-issue-next" );
+        Execute( studio, "view-design", "proof-filter-" + commandName, "proof-issue-next" );
+        var design = studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Selection;
+        Check( studio.State.Editor == EditorView.Design && design?.Anchor.SourceOffset == finding.Range.Offset );
+        Check( design?.Active.TextOffset - design?.Anchor.TextOffset == original.Length );
+
+        Execute( studio, "view-code", "proof-issue-reveal" );
         var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
         Check( code.SelectedText == original && code.Text == source );
+        var ( confirmation, apply ) = OpenTextDialog<ConfirmationDialog>( studio, "replace-proof-issue" );
+        InvokeTextDialogButton( confirmation, UiText.Apply, apply );
+        var corrected = source.Remove( finding.Range.Offset, finding.Range.Length ).Insert( finding.Range.Offset, replacement );
+        Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == corrected );
+        Execute( studio, "undo" );
+        Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
     }
 }
