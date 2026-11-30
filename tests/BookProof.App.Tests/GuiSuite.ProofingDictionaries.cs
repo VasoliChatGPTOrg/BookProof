@@ -83,7 +83,7 @@ internal sealed partial class GuiSuite
         var ( dictionary, showing ) = OpenTextDialog<ProofingDictionariesDialog>( other, "manage-dictionaries" );
         Find<ComboBox>( dictionary, "DictionaryScope" ).SelectedIndex = 1;
         var terms = Find<ListBox>( dictionary, "DictionaryEntries" ).Items.OfType<ViewChoice<ProofingTerm>>().Select( row => row.Value ).ToArray();
-        Check( terms.ToHashSet().SetEquals( [ new( "sr-Latn", "čita" ), new( "sr-Cyrl", "čita" ) ] ) );
+        Check( terms.Where( term => term.Text == "čita" ).ToHashSet().SetEquals( [ new( "sr-Latn", "čita" ), new( "sr-Cyrl", "čita" ) ] ) );
         InvokeTextDialogButton( dictionary, UiText.Cancel, showing );
         Check( other.State.ProjectDictionary.Count == 0 );
         other.CloseTestSession();

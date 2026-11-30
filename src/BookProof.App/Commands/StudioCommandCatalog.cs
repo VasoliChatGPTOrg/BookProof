@@ -115,7 +115,7 @@ internal static class StudioCommandCatalog
         new( "document-view-preferences", UiText.DocumentViewPreferences2, UiText.View, Icon: "settings" ),
         new( "reset-document-view", UiText.ResetDocumentPaperAndZoom, UiText.View ),
         new( "bookmark-add", UiText.RibbonAddBookmark, UiText.View, Icon: "plus" ),
-        new( "bookmark-remove", UiText.RibbonRemoveBookmark, UiText.View, Icon: "delete" ),
+        new( "bookmark-remove", UiText.RibbonRemoveBookmark, UiText.View, Icon: "trash" ),
         new( "bookmark-go", UiText.RibbonGoToBookmark, UiText.View, Icon: "next" ),
         new( "hide-inspector", UiText.HideInspector, UiText.Panels, Icon: "close" ),
         new( "balance-source-columns", UiText.BalanceSourceColumns, UiText.Workspace, Icon: "split" ),

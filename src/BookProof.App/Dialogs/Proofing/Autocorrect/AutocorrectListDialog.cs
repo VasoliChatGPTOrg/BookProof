@@ -31,7 +31,13 @@ internal sealed class AutocorrectListDialog : StudioDialog
                 Classes = { "studio-dialog-form" },
                 Children = { input, message, import }
             } );
-        input.TextChanged += ( _, _ ) => Validate( null );
+        input.PropertyChanged += ( _, change ) =>
+        {
+            if ( change.Property == TextBox.TextProperty )
+            {
+                Validate( null );
+            }
+        };
         Validate( error );
 
         void Validate( string? currentError )

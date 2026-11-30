@@ -151,10 +151,13 @@ public sealed partial class StudioWindow
             {
                 await SetActiveEditorAsync( EditorView.Code );
             }
-            if ( !ReferenceEquals( queue, CurrentProofingQueue ) ||
+            if ( !ReferenceEquals( queue, CurrentProofingQueue ) || Session.FindBuffer( BookSide.Revision, finding.Path ) is not { } source ||
                 !Views[ BookSide.Revision ].Editors.TryGetValue( finding.Path, out var editor ) )
                 return;
-            new SourceSelection( finding.Range.Offset, end ).Restore( editor, true );
+            editor.TextArea.Focus();
+            new SourceSelection( finding.Range.Offset, end ).Restore( editor );
+            SetContentSelection( source, new( source.Draft, finding.Range.Offset, end ) );
+            RevealCodeCaret( BookSide.Revision, editor );
         }
         _activeProofingIssue = finding;
         UpdateContentCommands();

@@ -26,7 +26,7 @@ public sealed partial class StudioWindow
             UpdateContentCommands,
             Cmd( "bookmark-go", UiText.RibbonGoToBookmark, "next" ),
             Cmd( "bookmark-add", UiText.RibbonAddBookmark, "plus" ),
-            Cmd( "bookmark-remove", UiText.RibbonRemoveBookmark, "delete" ) );
+            Cmd( "bookmark-remove", UiText.RibbonRemoveBookmark, "trash" ) );
         _bookmarksPanel.Show( State.Bookmarks );
         return _bookmarksPanel.Content;
     }

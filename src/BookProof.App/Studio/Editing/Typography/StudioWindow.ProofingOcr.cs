@@ -13,7 +13,7 @@ public sealed partial class StudioWindow
         var disabled = State.DisabledProofingRules.ToArray();
         var excluded = State.DisabledProofingLanguages.ToArray();
         var language = request.Book.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value;
-        var settings = new ProofingSettings( CheckTypography: false );
+        var settings = new ProofingSettings( CheckSpelling: false, CheckGrammar: false, CheckTypography: false );
         var findings = await Task.Run( () => request.Sources.SelectMany( source =>
         {
             var scanned = ProofingRun.Inspect( source.Path, source.Text, source.Anchor, source.Active, language, settings, work.Token );
@@ -27,6 +27,10 @@ public sealed partial class StudioWindow
         var dialog = new OcrFindingsDialog( request.Label, findings );
         if ( await dialog.ShowDialog<DocumentLocation?>( this ) is { } target && Current() )
         {
+            if ( ContentUsesCode )
+            {
+                State.ViewFor( target.Side, target.Path ).Editor = EditorView.Code;
+            }
             await OpenExplorerLocationAsync( target );
         }
 

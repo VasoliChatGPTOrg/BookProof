@@ -19,7 +19,8 @@ internal sealed partial class GuiSuite
         Execute( studio, "panel-issues" );
         Check( !dock.IsHidden( "issues" ) && list.SelectedItem == choice );
         Execute( studio, "proof-issue-reveal" );
-        Check( editor.SelectedText == "ﬃ" && !studio.Session.HasDrafts );
+        Check( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectedText == "ﬃ", studio.GlobalStatus.Text ?? "" );
+        Check( !studio.Session.HasDrafts );
 
         var path = Path.Combine( temp, "proofing-panel.bookproof" );
         Pump( studio.SaveProjectToAsync( path ) );
