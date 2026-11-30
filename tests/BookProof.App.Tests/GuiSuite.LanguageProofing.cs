@@ -41,6 +41,8 @@ internal sealed partial class GuiSuite
         string unsupported )
     {
         var commandName = kind == ProofingDiagnosticKind.Grammar ? "grammar" : "spelling";
+        var marker = original + "</em>";
+        PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", marker, 0 );
         studio.State.Proofing = studio.State.Proofing with
         {
             DefaultScope = ProofingScopeKind.Section
@@ -52,7 +54,7 @@ internal sealed partial class GuiSuite
         var finding = findings[ 0 ];
         Check( finding.Category == kind && finding.Language == language );
         Check( finding.Suggestion?.After == replacement && finding.Range.Length == original.Length );
-        Check( finding.Range.Offset == source.IndexOf( original + "</em>", StringComparison.Ordinal ) );
+        Check( finding.Range.Offset == source.IndexOf( marker, StringComparison.Ordinal ) );
         Check( dialog.GetVisualDescendants().OfType<TextBlock>().Any( block => block.Text?.Contains( unsupported, StringComparison.Ordinal ) == true ) );
         InvokeTextDialogButton( dialog, UiText.Cancel, command );
         Execute( studio, "view-design", "proof-filter-" + commandName, "proof-issue-next" );
