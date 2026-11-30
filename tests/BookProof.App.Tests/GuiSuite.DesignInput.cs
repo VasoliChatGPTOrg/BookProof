@@ -32,30 +32,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
-        Test( "Design places the editing caret at the pointer beyond a rendered line break",
-            () =>
-        {
-            var ( studio, _, paragraph ) = OpenDesignInput();
-            var display = paragraph.Display;
-            display.BringIntoView();
-            studio.UpdateLayout();
-            var shown = display.Inlines?.Text ?? throw new InvalidOperationException( "The Design paragraph has no rendered text" );
-            var shownOffset = shown.IndexOf( "Њ", StringComparison.Ordinal );
-            var caret = display.TextLayout.HitTestTextPosition( shownOffset );
-            var position = new Point( caret.X + 0.1, caret.Y + caret.Height / 2 );
-            var pointer = display.TranslatePoint( position, studio )!.Value;
-            for ( var click = 0; click < 2; click ++ )
-            {
-                studio.MouseDown( pointer, MouseButton.Left );
-                studio.MouseUp( pointer, MouseButton.Left );
-            }
-
-            var editor = paragraph.Editor;
-            Check( editor.IsKeyboardFocusWithin, "Double-click did not enter the paragraph editor" );
-            var offset = editor.Text!.IndexOf( "Њ", StringComparison.Ordinal );
-            Check( editor.CaretIndex == offset, "The editor caret missed the clicked character" );
-            studio.CloseTestSession();
-        } );
+        Test( "Design types at a single click inside styled text beyond a rendered line break", CheckDesignPointerTyping );
 
         Test( "Design edits a cross-inline selection using clipboard and Serbian IME input",
             () =>
@@ -63,7 +40,7 @@ internal sealed partial class GuiSuite
             var ( studio, buffer, paragraph ) = OpenDesignInput();
             var display = paragraph.Display;
             display.Focus();
-            var shown = display.Inlines?.Text ?? throw new InvalidOperationException( "The Design paragraph has no rendered text" );
+            var shown = RenderedParagraphText( display );
             display.SelectionStart = shown.IndexOf( "ć", StringComparison.Ordinal );
             display.SelectionEnd = shown.IndexOf( "Џ", StringComparison.Ordinal );
             KeyStroke( studio, Key.F2, RawInputModifiers.None, PhysicalKey.F2, null );
@@ -143,6 +120,37 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
     }
+
+    private void CheckDesignPointerTyping()
+    {
+        var ( studio, buffer, paragraph ) = OpenDesignInput();
+        var display = paragraph.Display;
+        display.BringIntoView();
+        studio.UpdateLayout();
+        var shown = RenderedParagraphText( display );
+        var shownOffset = shown.IndexOf( "Њ", StringComparison.Ordinal );
+        var caret = display.TextLayout.HitTestTextPosition( shownOffset );
+        var position = new Point( caret.X + 0.1, caret.Y + caret.Height / 2 );
+        var pointer = display.TranslatePoint( position, studio )!.Value;
+        studio.MouseDown( pointer, MouseButton.Left );
+        studio.MouseUp( pointer, MouseButton.Left );
+
+        var editor = paragraph.Editor;
+        Check( editor.IsKeyboardFocusWithin, "A single click did not focus the paragraph editor" );
+        var offset = editor.Text!.IndexOf( "Њ", StringComparison.Ordinal );
+        Check( editor.CaretIndex == offset && editor.SelectionStart == editor.SelectionEnd, "The click missed the insertion position" );
+        studio.KeyTextInput( " " );
+        studio.KeyTextInput( "ново " );
+        Execute( studio, "view-split" );
+        XNamespace xhtml = XmlNamespaces.Xhtml;
+        var draft = XDocument.Parse( buffer.Draft );
+        Check( draft.Descendants( xhtml + HtmlTags.Emphasis ).Single().Value == "Љ ново ЊЋЏ" );
+        Check( studio.Views[ BookSide.Revision ].Editors[ buffer.Path ].Text == buffer.Draft );
+        studio.CloseTestSession();
+    }
+
+    private static string RenderedParagraphText( SelectableTextBlock display ) =>
+        display.Inlines?.Text ?? throw new InvalidOperationException( "The Design paragraph has no rendered text" );
 
     private ( StudioWindow Studio, SourceBuffer Buffer, EditableDesignParagraph Paragraph ) OpenDesignInput()
     {

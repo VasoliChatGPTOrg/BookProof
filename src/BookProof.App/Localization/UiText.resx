@@ -754,7 +754,7 @@
     <value>Edit</value>
   </data>
   <data name="EditDesignParagraphHelp" xml:space="preserve">
-    <value>Double-click where you want to type, or press F2 to edit the selected text.</value>
+    <value>Click where you want to type, or press F2 to edit the selected text.</value>
   </data>
   <data name="EditMode" xml:space="preserve">
     <value>Edit mode</value>

@@ -57,14 +57,27 @@ internal sealed class EditableDesignParagraph : Grid
         Children.Add( editor );
         ToolTip.SetTip( this, UiText.EditDesignParagraphHelp );
         AutomationProperties.SetHelpText( display, UiText.EditDesignParagraphHelp );
-        display.AddHandler( PointerPressedEvent, EditAtPointer, RoutingStrategies.Tunnel, true );
+        ( IPointer Pointer, int Offset )? click = null;
+        display.AddHandler( PointerPressedEvent, RememberPress, RoutingStrategies.Tunnel, true );
+        display.AddHandler( PointerReleasedEvent, EditAtPointer, RoutingStrategies.Bubble, true );
         display.AddHandler( KeyDownEvent, EditSelection, RoutingStrategies.Tunnel, true );
 
-        void EditAtPointer( object? sender, PointerPressedEventArgs args )
+        void RememberPress( object? sender, PointerPressedEventArgs args )
         {
-            if ( args.ClickCount != 2 || !args.GetCurrentPoint( display ).Properties.IsLeftButtonPressed || !canEdit() )
+            click = args.KeyModifiers == KeyModifiers.None && args.GetCurrentPoint( display ).Properties.IsLeftButtonPressed && canEdit()
+                ? ( args.Pointer, DesignTextSelection.OffsetAt( display, args.GetPosition( display ) ) ) : null;
+        }
+
+        void EditAtPointer( object? sender, PointerReleasedEventArgs args )
+        {
+            var press = click;
+            click = null;
+            if ( press is not { } start || start.Pointer != args.Pointer || args.InitialPressMouseButton != MouseButton.Left ||
+                args.KeyModifiers != KeyModifiers.None || display.SelectionStart != display.SelectionEnd || !canEdit() )
                 return;
             var offset = DesignTextSelection.OffsetAt( display, args.GetPosition( display ) );
+            if ( start.Offset != offset )
+                return;
             OpenEditor( offset, offset );
             args.Handled = true;
         }

@@ -754,7 +754,7 @@
     <value>Uređivanje</value>
   </data>
   <data name="EditDesignParagraphHelp" xml:space="preserve">
-    <value>Dvaput kliknite gde želite da kucate ili pritisnite F2 da uredite izabrani tekst.</value>
+    <value>Kliknite gde želite da kucate ili pritisnite F2 da uredite izabrani tekst.</value>
   </data>
   <data name="EditMode" xml:space="preserve">
     <value>Režim uređivanja</value>

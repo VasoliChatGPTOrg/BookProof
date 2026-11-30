@@ -310,7 +310,7 @@ public sealed partial class StudioWindow
         }
     }
 
-    /// <summary>An editable paragraph opens the native text editor on double-click and refills the rendered display when it closes.</summary>
+    /// <summary>An editable paragraph opens the native text editor on a click and refills the rendered display when it closes.</summary>
     private EditableDesignParagraph DesignParagraphEditor( RenderedDesignDocument document, int blockIndex, IElement element, SelectableTextBlock display,
         DesignTextRenderer renderer, IReadOnlyDictionary<IText, int>? positions, StrongBox<bool> refreshingDisplay )
     {
@@ -322,7 +322,7 @@ public sealed partial class StudioWindow
             AttachDesignAutocorrect( edit, buffer, () => EffectiveLanguage( element ) );
         }
         AttachDesignDraftMenu( edit, buffer );
-        var cell = new EditableDesignParagraph( display, edit, () => document.IsCurrent && document.OwnsControl( blockIndex, edit ) && !edit.IsReadOnly );
+        var cell = new EditableDesignParagraph( display, edit, () => buffer.Error is null && document.IsCurrent && document.OwnsControl( blockIndex, edit ) && !edit.IsReadOnly );
 
         void RememberEditorSelection()
         {
