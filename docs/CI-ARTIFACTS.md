@@ -25,9 +25,9 @@ The release links back to its build and commit. Pull requests and ordinary
 branches cannot publish. Follow the final **release** job and the release page
 to confirm delivery.
 
-Packages go from the job workspace straight to GitHub Releases on both the
-VMware and hosted runners, so guests keep no copies and releases do not use the
-private repository's Actions artifact storage quota. Only a manual run on a
+Packages go from the GitHub-hosted job workspace straight to GitHub Releases.
+Standard hosted runners are used for the public repository. Release assets do not
+consume Actions artifact storage. Only a manual run on a
 branch without a release uploads its packages as one-day Actions artifacts.
 The [runner guide](SELF-HOSTED-RUNNERS.md) lists runner labels.
 
