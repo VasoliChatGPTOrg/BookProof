@@ -7,13 +7,15 @@ on Calibre, and the discreet editor switch on Dreamweaver.
 
 ## Current visual reference
 
-**Current ribbon and chrome redesign:** [V7.1 interactive reference](ribbon-v7.1/BookProof-v7.1.html) (download and open locally; includes HTML, CSS, SVG and interaction logic). Tracked in [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). V7.1 supersedes earlier ribbon/header/appearance layouts, while retaining the established document/workspace contracts. All missing backend operations must be inventoried and individually tracked; the mockup is not implementation evidence. The [command coverage matrix](ribbon-v7.1/command-coverage.md) records the native owner, availability and tracked gaps for each placement.
+**Current GUI target: [V8.2 interactive reference](ribbon-v8.2/BookProof-v8.2.html)** (standalone HTML/CSS/SVG/JS; download and open locally). Parent [#354](https://github.com/VasoliChatGPTOrg/BookProof/issues/354) tracks the UI-first redesign and 44 individually specified initial follow-ups. V8.2 supersedes V7.1 for ribbon density, header workspace picker, local editor mode controls, contextual Compare, pane identity/divider controls, dockable workspace, galleries and References. The earlier document/session/preservation contracts remain binding. Zotero and other demo operations are UI specifications, not implementation evidence. Runner must create additional detailed issues for every uncovered missing command and maintain the V8.2 coverage matrix.
+
+**Previous ribbon and chrome redesign:** [V7.1 interactive reference](ribbon-v7.1/BookProof-v7.1.html) (download and open locally; includes HTML, CSS, SVG and interaction logic). Tracked in [#239](https://github.com/VasoliChatGPTOrg/BookProof/issues/239). V7.1 supersedes earlier ribbon/header/appearance layouts, while retaining the established document/workspace contracts. All missing backend operations must be inventoried and individually tracked; the mockup is not implementation evidence. The [command coverage matrix](ribbon-v7.1/command-coverage.md) records the native owner, availability and tracked gaps for each placement.
 
 The primary workspace is the single-book EPUB editor shown in M03 and M04.
 Home opens first. M08 is a useful compact-ribbon visual reference, but its
 separate contextual footer is superseded by the consolidated global status
 bar requirement in [#216](https://github.com/VasoliChatGPTOrg/BookProof/issues/216).
-Compare is the entry point for optional OCR proofing,
+The contextual Compare tab appears after explicitly entering comparison from the editor header, View, B menu or a comparison layout. It is the entry point for optional OCR proofing,
 including the two-source and three-source views shown below. EPUB validation,
 language and editing commands are available while editing a book on its own.
 
