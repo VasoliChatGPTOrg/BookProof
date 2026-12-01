@@ -19,7 +19,8 @@ internal sealed class DesignTextRenderer( Control theme,
     internal bool UsesUniformTypography => uniform is not null;
 
     private readonly TextProjection? _projection = side == BookSide.Original ? comparison?.Before : comparison?.After;
-    private readonly ( int Start, int End )[] _changes = comparison?.Changes.Select( change => side == BookSide.Original
+    private ILookup<string, TextSegment>? _segmentsByPath;
+    private readonly ( int Start, int End )[] _changes = ( workspace?.ShowOcrDifferences == false ? null : comparison )?.Changes.Select( change => side == BookSide.Original
         ? ( change.BeforeStart, change.BeforeStart + change.BeforeLength )
         : ( change.AfterStart, change.AfterStart + change.AfterLength ) ).ToArray() ?? [];
 
@@ -92,14 +93,15 @@ internal sealed class DesignTextRenderer( Control theme,
 
     internal IReadOnlyDictionary<IText, int>? MapPositions( SourceBuffer buffer, DesignDocument model )
     {
-        if ( buffer.Modified || _projection is null || _changes.Length == 0 )
+        if ( buffer.Modified || _projection is null || _changes.Length == 0 && !UsesUniformTypography )
             return null;
         var original = _projection.Book.FindDocument( buffer.Path )?.Dom.Body;
         var copy = model.Blocks.FirstOrDefault()?.Owner?.Body;
         if ( original is null || copy is null )
             return null;
 
-        var segments = _projection.Segments.Where( segment => segment.Document.Path == buffer.Path ).ToDictionary( segment => segment.Node, segment => segment.Start );
+        var byPath = _segmentsByPath ??= _projection.Segments.ToLookup( segment => segment.Document.Path, StringComparer.Ordinal );
+        var segments = byPath[ buffer.Path ].ToDictionary( segment => segment.Node, segment => segment.Start );
         var positions = new Dictionary<IText, int>();
         void Map( INode left, INode right )
         {

@@ -7201,7 +7201,10 @@ Suggestion: {4}</value>
     <value>Maximum text width (px)</value>
   </data>
   <data name="UniformTypographyHelp" xml:space="preserve">
-    <value>Use the same font, zoom and column width in both Design panes. Differences in text and structure can shift the following lines. Book styles and the PDF keep their own settings.</value>
+    <value>Use the same font, zoom and column width in both Design panes. Dotted margins mark unpaired content. Spaces align the next reliable match. Book styles and the PDF keep their own settings.</value>
+  </data>
+  <data name="CompareAlignmentHelp" xml:space="preserve">
+    <value>Vertical dotted lines mark unpaired content. Horizontal dotted lines mark space added to align matching text.</value>
   </data>
   <data name="UniformTypographyRequiresCompare" xml:space="preserve">
     <value>Open Compare to use uniform typography in both Design panes.</value>

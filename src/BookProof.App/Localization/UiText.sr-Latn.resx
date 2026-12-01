@@ -7201,7 +7201,10 @@ Predlog: {4}</value>
     <value>Najveća širina teksta (px)</value>
   </data>
   <data name="UniformTypographyHelp" xml:space="preserve">
-    <value>Koristi isti font, uvećanje i širinu teksta u oba prikaza Dizajn. Razlike u tekstu i strukturi mogu da pomere naredne redove. Stilovi knjige i PDF zadržavaju svoja podešavanja.</value>
+    <value>Koristi isti font, uvećanje i širinu teksta u oba prikaza Dizajn. Tačkaste linije u margini označavaju neupareni sadržaj. Razmaci poravnavaju sledeće pouzdano podudaranje. Stilovi knjige i PDF zadržavaju svoja podešavanja.</value>
+  </data>
+  <data name="CompareAlignmentHelp" xml:space="preserve">
+    <value>Uspravne tačkaste linije označavaju neupareni sadržaj. Vodoravne tačkaste linije označavaju razmak dodat radi poravnanja teksta koji se podudara.</value>
   </data>
   <data name="UniformTypographyRequiresCompare" xml:space="preserve">
     <value>Otvori Poređenje da koristiš ujednačenu tipografiju u oba prikaza Dizajn.</value>

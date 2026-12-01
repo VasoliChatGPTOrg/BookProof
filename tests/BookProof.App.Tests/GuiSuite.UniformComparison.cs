@@ -9,6 +9,7 @@ internal sealed partial class GuiSuite
     private void UniformComparisonViews()
     {
         Test( "Compare uniform typography matches native text layout and preserves book and view state", CheckUniformComparisonLayout );
+        Test( "Uniform Compare realigns unique Design blocks after insertions, deletions, splits and resource boundaries", CheckUniformBlockAlignment );
         Test( "Three-way uniform typography leaves the PDF zoom independent",
             () =>
         {
@@ -23,6 +24,83 @@ internal sealed partial class GuiSuite
             Check( studio.State.PdfView.Zoom == zoom && zoom == 1.3 && studio.State.UniformComparison.Zoom == DocumentViewState.DefaultZoom );
             studio.CloseTestSession();
         } );
+    }
+
+    private void CheckUniformBlockAlignment()
+    {
+        const string opening = "<h2 id='start'>Reading anchors</h2>";
+        const string repeated = "<p class='refrain'>A repeated refrain.</p>";
+        const string moved = "<p id='moved'>This complete passage crosses a resource boundary.</p>";
+        const string end = "<p id='end'>An independent match after both refrains.</p>";
+        const string next = "<p id='next'>The reliable passage after the paragraph split.</p>";
+        const string originalOnly = "<p id='removed'>This paragraph is deleted from the revision.</p>";
+        const string revisedOnly = "<p id='inserted'>A longer independent addition. Additional prose occupies several lines before any reliable correspondence.</p>";
+        const string firstHalf = "The first fragment stays here.";
+        const string secondHalf = "The next fragment becomes a different paragraph.";
+        var original = Completed( Book.LoadBytesAsync( "anchors.html", System.Text.Encoding.UTF8.GetBytes( Xhtml( opening + originalOnly +
+            repeated + "<p id='whole'>" + firstHalf + " " + secondHalf + "</p>" + next + moved + repeated + end ) ) ) );
+        var revision = NavigationBook();
+        Pump( revision.ReplaceDocumentSourceAsync( "book.xhtml", Xhtml( opening + revisedOnly + repeated +
+            "<p id='first-half'>" + firstHalf + "</p><p id='second-half'>" + secondHalf + "</p>" + next ) ) );
+        Pump( revision.ReplaceDocumentSourceAsync( "second.xhtml", Xhtml( "<span role='doc-pagebreak' aria-label='2'></span>" + moved + repeated + end ) ) );
+        var originalBytes = Snapshot( original );
+        var revisionBytes = Snapshot( revision );
+        var studio = OpenComparison( original, revision );
+        studio.State.SyncMode = SynchronizationMode.Manual;
+        Execute( studio, "continuous", "view-design" );
+        var dirty = studio.Session.Dirty;
+        var undo = studio.Session.CanUndo;
+        var tab = SelectRibbonPage( studio, StudioRibbonTab.Compare );
+        OpenRibbonGroup( tab, UiText.UniformTypographyGroup );
+        ClickCommandButton( studio, UniformToggle );
+        Settle( studio );
+        WaitForUi( Aligned );
+        foreach ( var ( side, id ) in new[]
+        {
+            ( BookSide.Original, "removed" ), ( BookSide.Original, "whole" ), ( BookSide.Revision, "first-half" ), ( BookSide.Revision, "inserted" )
+        } )
+        {
+            Check( !Flow( side ).IsComparisonAnchor( Block( side, id ) ), $"Unpaired content became an anchor in {side}: {id}." );
+        }
+        foreach ( var side in new[] { BookSide.Original, BookSide.Revision } )
+        {
+            var flow = Flow( side );
+            var refrains = flow.Children.Where( child => !flow.IsComparisonAnchor( child ) && EditableDesignParagraph.DisplayOf( child )?.Inlines?.Text == "A repeated refrain." );
+            Check( refrains.Count() == 2, $"The repeated refrains became anchors in {side}." );
+        }
+        var counterpart = ( DocumentLocation ) Block( BookSide.Revision, "moved" ).Tag!;
+        Check( counterpart.Path == "second.xhtml" && ( ( DocumentLocation ) Block( BookSide.Original, "moved" ).Tag! ).Path != counterpart.Path );
+        Execute( studio, "pages" );
+        WaitForUi( Aligned );
+        Check( Flow( BookSide.Revision ).PageCount == 2 && studio.State.EffectiveSyncMode == SynchronizationMode.Manual );
+        Check( Preserved( original, originalBytes ) && Preserved( revision, revisionBytes ) && studio.Session.Dirty == dirty && studio.Session.CanUndo == undo );
+        var buffer = studio.Session.Open( BookSide.Revision, counterpart.Path );
+        var draft = buffer.Draft.Replace( "complete passage", "edited passage", StringComparison.Ordinal );
+        studio.Session.UpdateDraft( buffer, draft );
+        WaitForUi( () => !Flow( BookSide.Revision ).IsComparisonAnchor( Block( BookSide.Revision, "moved" ) ) );
+        Execute( studio, UniformToggle );
+        Check( Flow( BookSide.Revision ).ComparisonAlignment is null && buffer.Draft == draft );
+        studio.CloseTestSession();
+
+        static string Xhtml( string body ) => "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Alignment</title></head><body>" + body + "</body></html>";
+
+        DocumentFlowPanel Flow( BookSide side ) => studio.Views[ side ].DesignFlow!;
+
+        Control Block( BookSide side, string id ) => Flow( side ).Children.Single( child => child.Tag is DocumentLocation location && location.ElementId == id );
+
+        bool Aligned()
+        {
+            studio.UpdateLayout();
+            var left = Flow( BookSide.Original );
+            var right = Flow( BookSide.Revision );
+            return new[] { "start", "next", "moved", "end" }.All( id =>
+            {
+                var a = Block( BookSide.Original, id );
+                var b = Block( BookSide.Revision, id );
+                return left.IsComparisonAnchor( a ) && right.IsComparisonAnchor( b ) &&
+                    Math.Abs( ( a.TranslatePoint( default, left )!.Value.Y ) - b.TranslatePoint( default, right )!.Value.Y ) < 1.1;
+            } );
+        }
     }
 
     private void CheckUniformComparisonLayout()

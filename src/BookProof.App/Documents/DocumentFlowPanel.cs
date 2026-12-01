@@ -47,6 +47,11 @@ public sealed partial class DocumentFlowPanel : Panel
     public DocumentFlow Flow { get; init; }
     public PageBreakDisplay PageBreaks { get; init; }
     public DocumentPresentation Presentation { get; init; } = new();
+    internal DesignAlignment? ComparisonAlignment { get; init; }
+
+    internal int FlowItemCount => Children.Count - DecoratorCount;
+
+    internal bool IsComparisonAnchor( Control child ) => ComparisonAlignment?.IsPaired( Children.IndexOf( child ) - DecoratorCount ) == true;
 
     private double? _sharedViewportWidth;
 
@@ -107,6 +112,7 @@ public sealed partial class DocumentFlowPanel : Panel
         _papers.Clear();
         _sheetLabels.Clear();
         _positions.Clear();
+        ComparisonAlignment?.BeginMeasure();
         var settings = DocumentPresentation.Normalize( Presentation );
         var outerInset = StudioLayout.Number( "Paper.OuterInset", this );
         var spreadInset = outerInset * 2;
@@ -147,12 +153,14 @@ public sealed partial class DocumentFlowPanel : Panel
                 _sheetLabels[ ^ 1 ] ??= label;
             }
 
+            ComparisonAlignment?.RecordSheet( _sheetLabels.Count - 1 );
             _positions.Add( new Rect( _columnLeft, cursor, width - insetLeft - insetRight, h ) );
             cursor += h + paragraphGap;
         }
         var lastHeight = Flow == DocumentFlow.Pages ? SheetHeight( start, cursor ) : Math.Max( StudioLayout.Number( "Paper.MinimumContinuousHeight", this ), cursor - start + insetBottom );
         _papers.Add( new Rect( left, start, width, lastHeight ) );
-        return new Size( viewport, start + lastHeight + outerInset );
+        var alignmentHeight = ComparisonAlignment?.Apply( _positions, _papers ) ?? 0;
+        return new Size( viewport, start + lastHeight + outerInset + alignmentHeight );
 
         // A printed page holds all of its content, however tall, and is never shorter than the presentation's sheet.
         double SheetHeight( double top, double end ) => Math.Max( pageHeight, end - top + insetBottom + footer );
@@ -233,6 +241,7 @@ public sealed partial class DocumentFlowPanel : Panel
             var number = new FormattedText( label, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, Typeface.Default, fontSize, Ink );
             context.DrawText( number, new Point( p.X + ( p.Width - number.Width ) / 2, p.Bottom - footer ) );
         }
+        ComparisonAlignment?.Draw( context, _positions, Ink );
 
         // A sheet that opens before its page's first text already shows that page; other markers are drawn where they fall in the text.
         PrintedPageBreakPainter.Draw( context,

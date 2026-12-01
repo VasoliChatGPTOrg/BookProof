@@ -19,7 +19,7 @@ public sealed partial class StudioWindow
         var renderer = new DesignTextRenderer( this,
             side,
             State.DarkPaper,
-            State.Mode == WorkMode.Compare && State.ShowOcrDifferences ? _liveComparison : null,
+            State.Mode == WorkMode.Compare && ( State.ShowOcrDifferences || uniform is not null ) ? _liveComparison : null,
             presentation,
             State,
             BookFontFaces.For( Session.BookFor( side ) ),
@@ -31,6 +31,7 @@ public sealed partial class StudioWindow
             ShowBlockBoundaries = State.ShowBlockBoundaries,
             PageBreaks = State.PageBreaks,
             Presentation = presentation,
+            ComparisonAlignment = uniform is null ? null : new( QueueUniformComparisonWidth ),
             Paper = renderer.Paper,
             Edge = renderer.Edge,
             Ink = renderer.Ink
@@ -38,10 +39,19 @@ public sealed partial class StudioWindow
         flow.Bind( DocumentFlowPanel.ChangeAccentProperty, this.GetResourceObservable( "Studio.Accent" ) );
 
         var documents = buffers.Select( buffer => pane.OpenDesign( buffer, Session.BookFor( side ) ) ).ToArray();
+        void InvalidateAlignment( object? sender, EventArgs args ) => QueueUniformComparisonWidth();
+        if ( flow.ComparisonAlignment is not null )
+        {
+            foreach ( var buffer in buffers )
+            {
+                buffer.Changed += InvalidateAlignment;
+            }
+        }
         flow.DetachedFromVisualTree += ( _, _ ) =>
         {
             foreach ( var document in documents )
             {
+                document.Buffer.Changed -= InvalidateAlignment;
                 pane.ReleaseDesign( document );
             }
         };
@@ -157,8 +167,28 @@ public sealed partial class StudioWindow
             var structure = new DesignStructureRenderer( document, renderer, presented, zoom, element => OpenDesignSourceAsync( document, element ),
                 element => SelectDesignImage( document, element ) );
             var items = structure.Children( body ).ToList();
+            if ( positions is not null && flow.ComparisonAlignment is { } alignment )
+            {
+                RegisterAlignmentAnchors( alignment, flow.FlowItemCount, document, items, positions );
+            }
             flow.Children.AddRange( items );
             AddPrintedPageMarks( flow, document, items );
+        }
+    }
+
+    private static void RegisterAlignmentAnchors( DesignAlignment alignment, int startIndex, RenderedDesignDocument document, IReadOnlyList<Control> items,
+        IReadOnlyDictionary<IText, int> positions )
+    {
+        for ( var index = 0; index < items.Count; index ++ )
+        {
+            if ( items[ index ].Tag is not DocumentLocation { BlockIndex: { } block } )
+                continue;
+            var element = document.Model.Blocks[ block ];
+            if ( DesignDocument.TextNodes( element ).FirstOrDefault( node => node.Data.Length > 0 ) is { } text &&
+                positions.TryGetValue( text, out var start ) )
+            {
+                alignment.Register( startIndex + index, document.Buffer, start, element.LocalName );
+            }
         }
     }
 

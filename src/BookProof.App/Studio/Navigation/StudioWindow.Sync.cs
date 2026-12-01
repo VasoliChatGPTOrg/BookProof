@@ -253,6 +253,7 @@ public sealed partial class StudioWindow
         _syncScroll.StopAll();
         CancelPositionStatus();
         RetireNavigationMap();
+        ResetUniformMatches();
         _syncReading.Clear();
         _bookRevealReads.Clear();
         _syncDetail = null;
