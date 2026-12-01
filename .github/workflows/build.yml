@@ -19,34 +19,18 @@ permissions:
 # One active run finishes. GitHub replaces the single pending run with the newest
 # arrival, whose commit contains the accumulated changes. Every job checks out the
 # run's event commit (github.sha) on its branch, so all jobs build the same SHA
-# and reused runner workspaces never leave a detached checkout behind.
+# on fresh GitHub-hosted runner workspaces.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   prepare:
-    # Personal VMs run trusted main/tag code only, never fork pull requests.
-    if: vars.BOOKPROOF_SELF_HOSTED == 'false' || (github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')))
-    runs-on: ${{ fromJSON(vars.BOOKPROOF_SELF_HOSTED != 'false' && '["self-hosted","Linux","X64","bookproof-linux"]' || '["ubuntu-latest"]') }}
+    runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.version.outputs.version }}
       runtimes: ${{ steps.version.outputs.runtimes }}
     steps:
-      - name: Recover an abandoned main checkout lock
-        if: ${{ runner.environment == 'self-hosted' && github.ref == 'refs/heads/main' }}
-        shell: bash
-        run: |
-          lock="$GITHUB_WORKSPACE/.git/refs/heads/main.lock"
-          if [[ ! -f "$lock" || -L "$lock" || -z "$(find "$lock" -maxdepth 0 -type f -mmin +1 -print)" ]]; then
-            exit 0
-          fi
-          if pgrep -x git >/dev/null; then
-            exit 0
-          fi
-          # Git is idle and the runner retained this lock from an interrupted checkout.
-          recovered="$(mktemp -d "$RUNNER_TEMP/bookproof-checkout.XXXXXX")"
-          mv -- "$lock" "$recovered/main.lock"
       - uses: actions/checkout@v7
       - name: Generate major.minor.modification.build
         id: version
@@ -65,11 +49,10 @@ jobs:
     needs: prepare
     outputs:
       compiled: ${{ steps.build.outcome }}
-    runs-on: ${{ fromJSON(vars.BOOKPROOF_SELF_HOSTED != 'false' && '["self-hosted","Linux","X64","bookproof-linux"]' || '["ubuntu-latest"]') }}
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v6
-        if: vars.BOOKPROOF_SELF_HOSTED == 'false'
         with:
           dotnet-version: |
             11.0.100
@@ -122,7 +105,7 @@ jobs:
     if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
     permissions:
       contents: write
-    runs-on: &linux-runner ${{ fromJSON(vars.BOOKPROOF_SELF_HOSTED != 'false' && '["self-hosted","Linux","X64","bookproof-linux"]' || '["ubuntu-latest"]') }}
+    runs-on: &linux-runner ubuntu-latest
     outputs:
       release_id: ${{ steps.draft.outputs.release_id }}
     steps:
@@ -148,19 +131,17 @@ jobs:
       fail-fast: false
       matrix:
         rid: ${{ fromJSON(needs.test.result == 'failure' && '["win-x64"]' || needs.prepare.outputs.runtimes) }}
-    runs-on: ${{ fromJSON(vars.BOOKPROOF_SELF_HOSTED != 'false' && (startsWith(matrix.rid, 'win-') && '["self-hosted","Windows","X64"]' || '["self-hosted","Linux","X64","bookproof-linux"]') || (startsWith(matrix.rid, 'win-') && '["windows-latest"]' || '["ubuntu-latest"]')) }}
+    runs-on: ${{ startsWith(matrix.rid, 'win-') && 'windows-latest' || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: actions/setup-dotnet@v6
-        if: vars.BOOKPROOF_SELF_HOSTED == 'false'
         with:
           dotnet-version: |
             11.0.100
             10.0.x
       - uses: actions/setup-python@v7
-        if: vars.BOOKPROOF_SELF_HOSTED == 'false'
         with:
           python-version: '3.x'
       - name: Verify runner image checksums with Windows PowerShell
