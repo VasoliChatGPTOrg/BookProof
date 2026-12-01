@@ -15,7 +15,7 @@ concurrency:
 jobs:
   review:
     if: github.ref == 'refs/heads/main'
-    runs-on: ${{ fromJSON(vars.BOOKPROOF_SELF_HOSTED != 'false' && '["self-hosted","Linux","X64","bookproof-linux"]' || '["ubuntu-latest"]') }}
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
