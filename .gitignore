@@ -1,9 +1,0 @@
-**/bin/
-**/obj/
-artifacts/
-*.user
-*.bookproof
-*.reviewed.epub
-.DS_Store
-__pycache__/
-BookProof-crash-*.txt
