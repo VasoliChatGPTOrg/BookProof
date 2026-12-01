@@ -313,11 +313,13 @@ is .NET 10, and nullable analysis and warnings-as-errors are enabled.
 Track each source SHA in Actions. [Run 44440241020](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/44440241020)
 on `f51757a` passed tests, packaged all seven distributions and ran the
 isolated Windows x64 EXE with `--verify-distribution` on the Windows guest.
-The Linux guest runner is active; the Windows guest `bookproof-windows-vm` is offline, and
-Windows jobs run on the organization runner `BP-WIN-RUNNER`, matched by the default
-self-hosted/Windows/X64 labels. Self-hosted mode is the default and
-uploads verified packages from the job workspace straight to GitHub Releases. Setting `BOOKPROOF_SELF_HOSTED` to `false`
-selects GitHub-hosted runners, which remain subject to the account billing limit.
+BookProof is now public. All CI jobs select standard GitHub-hosted runners:
+`ubuntu-latest` for prepare, tests, Linux/macOS cross-publishes and scheduled jobs;
+`windows-latest` for Windows publishes. Native macOS verification already uses
+GitHub-hosted Intel and ARM64 runners. The former `BOOKPROOF_SELF_HOSTED` variable
+has no effect. Release publication and retention are unchanged. Keep personal
+runner registrations and organization runner groups unavailable to this public
+repository. The new hosted build still requires GitHub verification.
 [Guest setup](SELF-HOSTED-RUNNERS.md) · [Checksum repair](RUNNER-MANIFEST-REPAIR.md)
 
 New-chat prompt
