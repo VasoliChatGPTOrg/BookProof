@@ -83,5 +83,6 @@
   its version and direct assets. Record tests and delivery separately if a runner,
   quota or publication error blocks either. Local reproduction is reserved for an
   explicit user request. Work on independent tasks while runners are unavailable.
-- Trusted main/tag builds use the Windows and Linux VMware guest runners by
-  default. The GitHub connector can read runs, jobs and errors for an exact SHA.
+- All builds and scheduled CI jobs use standard GitHub-hosted runners. The GitHub
+  connector can read runs, jobs and errors for an exact SHA. Keep personal runners
+  unavailable to the public repository.
