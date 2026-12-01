@@ -92,7 +92,7 @@ internal sealed class DesignAlignment( Action geometryChanged )
     private bool Update( DocumentFlowPanel flow, Dictionary<int, double> spaces, int[] paired, bool enabled )
     {
         if ( _enabled == enabled && _paired.SequenceEqual( paired ) && _spaces.Count == spaces.Count &&
-            spaces.All( pair => _spaces.TryGetValue( pair.Key, out var height ) && Math.Abs( pair.Value - height ) < LayoutTolerance ) )
+            spaces.All( pair => _spaces.TryGetValue( pair.Key, out var height ) && pair.Value == height ) )
             return false;
         _spaces = spaces;
         _paired = paired;

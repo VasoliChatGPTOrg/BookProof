@@ -70,6 +70,8 @@ internal sealed partial class GuiSuite
         }
         var counterpart = ( DocumentLocation ) Block( BookSide.Revision, "moved" ).Tag!;
         Check( counterpart.Path == "second.xhtml" && ( ( DocumentLocation ) Block( BookSide.Original, "moved" ).Tag! ).Path != counterpart.Path );
+        ResizeStudio( studio, 1040 );
+        WaitForUi( Aligned );
         Execute( studio, "pages" );
         WaitForUi( Aligned );
         Check( Flow( BookSide.Revision ).PageCount == 2 && studio.State.EffectiveSyncMode == SynchronizationMode.Manual );
