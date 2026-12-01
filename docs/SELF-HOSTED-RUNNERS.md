@@ -1,5 +1,8 @@
 # VMware Workstation Pro runners
 
+This guide documents the former private-repository runner setup. BookProof now
+uses standard GitHub-hosted runners; personal runners are not needed for CI.
+
 `scripts/runners/Setup-RunnerVMs.ps1` is one self-contained Windows PowerShell
 5.1+ script. Install and open VMware Workstation Pro first, then run the script
 from an elevated PowerShell console. It creates two new guest VMs, not host runners:
@@ -86,12 +89,13 @@ Windows/Ubuntu installation was not executed in the Linux development environmen
 
 ## Select the runners in GitHub Actions
 
-Trusted main and tag builds run on the VMware guests by default. Create repository
-Actions variable **BOOKPROOF_SELF_HOSTED** with value **false** under Settings →
-Secrets and variables → Actions → Variables to restore hosted runner selection;
-removing the variable returns to the guests.
+The public repository uses GitHub-hosted runners unconditionally. The former
+`BOOKPROOF_SELF_HOSTED` Actions variable has no effect. Remove repository-level
+personal runner registrations and exclude this repository from any organization
+self-hosted runner group before exposing personal machines to public workflows.
+The provisioning scripts below remain available for a separate private setup.
 
-In this mode prepare/tests and Linux/macOS cross-publishes use the Linux VM. Windows
+In the former self-hosted mode prepare/tests and Linux/macOS cross-publishes use the Linux VM. Windows
 publishes and x64/x86 executable checks run on any self-hosted Windows X64 runner
 available to the repository: the Windows VM or the organization runner `BP-WIN-RUNNER`
 that replaces it while the VM is offline. Such a runner needs the guest's preinstalled
