@@ -1,3 +1,4 @@
+using Avalonia.LogicalTree;
 using Avalonia.Automation;
 using BookProof.App.Shell.Ribbon;
 
@@ -23,12 +24,19 @@ internal sealed partial class GuiSuite
 
         Execute( studio, "layout-edit" );
         Check( Shown() == UiText.RibbonEditing && AutomationProperties.GetName( picker ) == UiText.RibbonLayoutPreset, "The picker does not name the editing layout: " + Shown() );
-        var offered = ( ( MenuFlyout ) picker.Flyout! ).Items.OfType<MenuItem>().Select( item => ( string ) item.Tag! ).ToArray();
-        string[] presets = [ "layout-edit", "layout-reading", "layout-source", "layout-proofreading", "layout-compare", "layout-pdf", "layout-validation", "layout-save", "layout-reset", "tool-docking" ];
-        Check( presets.All( offered.Contains ), "The picker lacks a layout command: " + string.Join( ", ", presets.Except( offered ) ) );
+        var panel = ( Flyout ) picker.Flyout!;
+        panel.ShowAt( picker );
+        Dispatcher.UIThread.RunJobs();
+        var rows = ( ( Control ) panel.Content! ).GetLogicalDescendants().OfType<Button>().ToArray();
+        var offered = rows.Select( row => ( string ) row.Tag! ).ToArray();
+        string[] presets = [ "layout-edit", "layout-reading", "layout-source", "layout-proofreading", "layout-compare", "layout-pdf", "layout-validation", "layout-save", "tool-docking", "layout-reset", "maximize-editor" ];
+        Check( presets.SequenceEqual( offered ), "The picker panel does not list the layouts and their actions in the designed order: " + string.Join( ", ", offered ) );
+        Check( rows.Where( row => row.Classes.Contains( "selected" ) ).Select( row => row.Tag ).SequenceEqual( [ "layout-edit" ] ), "The picker panel does not mark exactly the current layout" );
+        Check( rows.Take( 7 ).All( row => row.GetLogicalDescendants().OfType<Border>().Any( part => part.Classes.Contains( "studio-layout-schematic" ) ) ), "A layout row has no schematic" );
+        panel.Hide();
 
         Execute( studio, "layout-compare" );
-        Check( Shown() == UiText.Compare, "The picker kept the previous layout name: " + Shown() );
+        Check( Shown() == UiText.RibbonFullComparison, "The picker kept the previous layout name: " + Shown() );
         Execute( studio, "layout-edit" );
         Check( Shown() == UiText.RibbonEditing );
 

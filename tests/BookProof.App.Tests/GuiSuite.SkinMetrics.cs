@@ -10,8 +10,9 @@ internal sealed partial class GuiSuite
             const double target = 24;
             const double tolerance = .5;
             var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
+            // Gallery paging arrows are the documented exception: the full-size expand button beside them reaches every card.
             static bool Measured( Button button ) => button.IsEffectivelyVisible && button.IsEffectivelyEnabled &&
-                button.TemplatedParent is not TreeViewItem &&
+                button.TemplatedParent is not TreeViewItem && !button.Classes.Contains( "studio-gallery-page" ) &&
                 !button.GetVisualAncestors().Any( ancestor => ancestor is Avalonia.Controls.Primitives.ScrollBar or Slider or AvaloniaEdit.TextEditor or BookProof.App.Documents.DocumentFlowPanel );
             foreach ( var mode in new[] { "mode-edit", "mode-compare" } )
             {

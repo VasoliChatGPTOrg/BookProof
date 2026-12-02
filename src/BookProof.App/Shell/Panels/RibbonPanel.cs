@@ -1,12 +1,14 @@
 namespace BookProof.App.Shell.Panels;
 
-internal sealed record StyleGalleryPresentation( Control Content, ImmutableArray<( string Id, Control Control )> Commands, ComboBox Choice );
+/// <summary>The Styles tab gallery and the Home quick gallery of one style catalog, with every command control they hold.</summary>
+internal sealed record StyleGalleryPresentation( Control Content, Control Quick, ImmutableArray<( string Id, Control Control )> Commands );
 
 /// <summary>Keeps the ribbon and its persistent document chrome together across template changes.</summary>
 internal sealed class RibbonPanel
 {
     internal TabControl Tabs { get; }
     internal ContentControl Gallery { get; }
+    internal ContentControl QuickGallery { get; }
     internal Border Mark { get; }
     internal TextBlock Project { get; }
     internal TextBlock Save { get; }
@@ -24,6 +26,10 @@ internal sealed class RibbonPanel
         Gallery = RegisterControl( names, "StudioStyleGallery", new ContentControl
         {
             Content = gallery.Content
+        } );
+        QuickGallery = RegisterControl( names, "StudioQuickStyleGallery", new ContentControl
+        {
+            Content = gallery.Quick
         } );
         Mark = RegisterControl( names, "StudioBrandMark", BrandMark.Create() );
         Project = RegisterControl( names, "StudioProjectTitle", ChromeText( title ) );
@@ -45,5 +51,6 @@ internal sealed class RibbonPanel
     {
         CurrentGallery = gallery;
         Gallery.Content = gallery.Content;
+        QuickGallery.Content = gallery.Quick;
     }
 }

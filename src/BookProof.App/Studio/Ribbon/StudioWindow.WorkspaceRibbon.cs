@@ -170,30 +170,49 @@ public sealed partial class StudioWindow
 
     private readonly TextBlock _layoutName = ChromeText( "" );
 
+    /// <summary>One workspace layout of the picker with the schematic of the panels and editors it shows.</summary>
+    private sealed record LayoutChoice( string Id, string Title, bool Navigator, int Editors, bool Inspector, bool Bottom );
+
+    private const string EditingLayout = "layout-edit";
+    // The editing workspace has several arrangements; the comparison workspaces are identified by the workspace state.
+    private string _editingLayout = EditingLayout;
+
+    private static LayoutChoice[] LayoutChoices() =>
+    [
+        new( EditingLayout, UiText.RibbonEditing, true, 1, true, false ),
+        new( "layout-reading", UiText.RibbonReading, false, 1, false, false ),
+        new( "layout-source", UiText.RibbonSourceEditing, true, 2, false, false ),
+        new( "layout-proofreading", UiText.RibbonProofreading, false, 1, true, false ),
+        new( "layout-compare", UiText.RibbonFullComparison, false, 2, false, true ),
+        new( "layout-pdf", UiText.RibbonThreeWayComparison, false, 3, false, true ),
+        new( "layout-validation", UiText.Validation, false, 1, false, true )
+    ];
+
+    private string ActiveLayout() => WorkspaceLayouts.Current( State ) switch
+    {
+        WorkspaceLayoutKind.Compare => "layout-compare",
+        WorkspaceLayoutKind.PdfCompare => "layout-pdf",
+        _ => _editingLayout
+    };
+
     /// <summary>
-    /// The header's workspace layout picker: the active layout's name beside its icon, and every preset, Save, Reset and
-    /// Manage in one menu. A narrow header keeps the icon and the chevron.
+    /// The header's workspace layout picker: the active layout's name beside its icon. Its panel lists every layout with
+    /// a schematic and marks the current one, followed by Save, Manage, Reset and Maximize editor. A narrow header keeps
+    /// the icon and the chevron.
     /// </summary>
     private Button WorkspaceLayoutPicker()
     {
+        var panel = new Flyout
+        {
+            Placement = PlacementMode.BottomEdgeAlignedRight,
+            FlyoutPresenterClasses = { "studio-gallery-flyout" }
+        };
+        panel.Opening += ( _, _ ) => panel.Content = LayoutPickerPanel( panel );
+        panel.Closed += ( _, _ ) => panel.Content = null;
         var picker = new Button
         {
             Content = Row( Glyph( "layout" ), _layoutName, Glyph( "chevron-down" ) ),
-            Flyout = RibbonChoices( [
-                ( UiText.RibbonEditing, "layout-edit" ),
-                ( UiText.RibbonReading, "layout-reading" ),
-                ( UiText.RibbonSourceEditing, "layout-source" ),
-                ( UiText.RibbonProofreading, "layout-proofreading" ),
-                ( UiText.RibbonFullComparison, "layout-compare" ),
-                ( UiText.PDF3Way, "layout-pdf" ),
-                ( UiText.Validation, "layout-validation" ),
-                ( UiText.RibbonSaveLayout, "layout-save" ),
-                ( UiText.RibbonResetLayout, "layout-reset" ),
-                ( UiText.RibbonManageLayouts, "tool-docking" ),
-                ( UiText.MaximizeEditor, "maximize-editor" ),
-                ( UiText.AutomaticPanelLayout, "auto-panels" ),
-                ( UiText.ResizeSourceColumns, "focus-source-divider" ),
-                ( UiText.BalanceSourceColumns, "balance-source-columns" ) ] ),
+            Flyout = panel,
             Classes = { "studio-outline", "studio-layout-picker" }
         };
         Describe( picker, UiText.RibbonLayoutPreset );
@@ -201,10 +220,119 @@ public sealed partial class StudioWindow
         return picker;
     }
 
-    private void ShowActiveLayoutName() => _layoutName.Text = WorkspaceLayouts.Current( State ) switch
+    private StackPanel LayoutPickerPanel( Flyout flyout )
     {
-        WorkspaceLayoutKind.Compare => UiText.Compare,
-        WorkspaceLayoutKind.PdfCompare => UiText.PDF3Way,
-        _ => UiText.RibbonEditing
-    };
+        var active = ActiveLayout();
+        var choices = LayoutChoices();
+        var layouts = new StackPanel();
+        foreach ( var choice in choices )
+        {
+            var current = choice.Id == active;
+            var row = GalleryListAction( choice.Id,
+                choice.Title,
+                flyout,
+                new Grid
+                {
+                    ColumnDefinitions = new( "Auto,*,Auto" ),
+                    Children =
+                    {
+                        LayoutSchematic( choice ),
+                        At( Text( choice.Title ), 0, 1 ),
+                        At( new Border
+                    {
+                        Child = Glyph( "accept" ),
+                        IsVisible = current
+                    }, 0, 2 )
+                    }
+                } );
+            row.Classes.Add( "studio-layout-choice" );
+            row.Classes.Set( "selected", current );
+            layouts.Children.Add( row );
+        }
+
+        var actions = new StackPanel
+        {
+            Children =
+            {
+                GalleryListAction( "layout-save", UiText.SaveCurrentLayoutCommand, "save", flyout ),
+                GalleryListAction( "tool-docking", UiText.ManageLayoutsCommand, "settings", flyout ),
+                GalleryListAction( "layout-reset", UiText.RibbonResetLayout, "reset-layout", flyout ),
+                GalleryListAction( "maximize-editor", UiText.MaximizeEditor, "document", flyout )
+            }
+        };
+        return new StackPanel
+        {
+            Classes = { "studio-layout-panel" },
+            Children =
+            {
+                new StackPanel
+                {
+                    Classes = { "studio-gallery-header" },
+                    Children =
+                    {
+                        Text( UiText.WorkspaceLayouts, "strong" ),
+                        Text( string.Format( System.Globalization.CultureInfo.CurrentCulture, UiText.CurrentLayoutFormat, choices.First( choice => choice.Id == active ).Title ), "muted" )
+                    }
+                },
+                layouts,
+                new Border
+                {
+                    Classes = { "studio-gallery-footer" },
+                    Child = actions
+                }
+            }
+        };
+    }
+
+    /// <summary>A small drawing of a layout: the header strip, then the navigator, editors and inspector over the tools.</summary>
+    private static Border LayoutSchematic( LayoutChoice choice )
+    {
+        static Border Block( string kind ) => new()
+        {
+            Classes = { "studio-layout-schematic-" + kind }
+        };
+
+        var columns = new List<string>();
+        var middle = new Grid();
+        void Place( string kind, string width )
+        {
+            columns.Add( width );
+            middle.Children.Add( At( Block( kind ), 0, columns.Count - 1 ) );
+        }
+
+        if ( choice.Navigator )
+        {
+            Place( "panel", "Auto" );
+        }
+        for ( var editor = 0; editor < choice.Editors; editor ++ )
+        {
+            Place( "editor", "*" );
+        }
+        if ( choice.Inspector )
+        {
+            Place( "panel", "Auto" );
+        }
+        middle.ColumnDefinitions = new( string.Join( ',', columns ) );
+
+        var drawing = new Grid
+        {
+            RowDefinitions = new( choice.Bottom ? "Auto,*,Auto" : "Auto,*" ),
+            Children = { Block( "header" ), At( middle, 1 ) }
+        };
+        if ( choice.Bottom )
+        {
+            drawing.Children.Add( At( Block( "tools" ), 2 ) );
+        }
+        return new Border
+        {
+            Child = drawing,
+            Classes = { "studio-layout-schematic" }
+        };
+    }
+
+    private void ShowActiveLayoutName()
+    {
+        var active = ActiveLayout();
+        _layoutName.Text = LayoutChoices().First( choice => choice.Id == active ).Title;
+    }
 }

@@ -575,6 +575,11 @@ public sealed partial class StudioWindow
     {
         if ( Refused( WorkspaceLayoutUnavailable( command ) ) )
             return;
+        if ( command == EditingLayout )
+        {
+            _editingLayout = EditingLayout;
+        }
+
         CaptureWorkspaceReading();
         CancelSynchronization();
         ActiveSourceCompletion?.Close();

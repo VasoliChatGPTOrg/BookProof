@@ -109,7 +109,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
         return small ? new Viewbox
         {
             Child = paper,
-            Height = StudioLayout.Number( "Ribbon.DesignSampleHeight" )
+            Classes = { "studio-design-sample" }
         } : paper;
     }
 }

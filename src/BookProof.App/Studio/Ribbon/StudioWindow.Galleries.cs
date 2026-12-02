@@ -9,10 +9,6 @@ public sealed partial class StudioWindow
 {
     private readonly List<IDisposable> _galleryPreview = [];
     private Button? _previewOwner;
-    private readonly ComboBox _homeStyle = new()
-    {
-        Classes = { "studio-style-gallery-choice" }
-    };
     private readonly ComboBox _homeBlock = new()
     {
         ItemsSource = HtmlGrammar.StyleBlocks,
@@ -33,19 +29,6 @@ public sealed partial class StudioWindow
             }
         };
         return _homeBlock;
-    }
-
-    private ComboBox RibbonStyleChoice()
-    {
-        Describe( _homeStyle, UiText.AllParagraphStyles );
-        _homeStyle.SelectionChanged += ( _, _ ) =>
-        {
-            if ( !_rendering && !_updatingStyleControls && _homeStyle.SelectedItem is NamedStyle style )
-            {
-                _homeStyle.AfterDropDownCloses( async () => await ExecuteAsync( SelectStyleCommand( style.Id ) ) );
-            }
-        };
-        return _homeStyle;
     }
 
     private void ClearGalleryPreview()
@@ -129,48 +112,138 @@ public sealed partial class StudioWindow
         return button;
     }
 
-    private Control ExpandedStyles( IReadOnlyList<NamedStyle> styles, Flyout flyout )
+    /// <summary>Columns of whole cards in an expanded gallery; character styles are few and take wider cards.</summary>
+    private const int GalleryColumns = 5, CharacterStyleColumns = 3;
+
+    /// <summary>
+    /// The frame of an expanded gallery: a titled panel over the strip with the preview hint and a collapse button.
+    /// Sections of whole cards and a list of actions follow it.
+    /// </summary>
+    private StackPanel GalleryPanel( string title, Flyout flyout )
     {
-        var panel = new StackPanel();
-        foreach ( var group in styles.GroupBy( style => style.Tag is null || HtmlGrammar.StyleBlocks.Contains( style.Tag ) ? UiText.Paragraph : UiText.Font ) )
+        var collapse = new Button
         {
-            panel.Children.Add( Text( group.Key, "brand" ) );
-            var grid = new WrapPanel
+            Content = Glyph( "chevron-down" ),
+            Classes =
             {
-                MaxWidth = StudioLayout.Number( "Ribbon.GalleryWidth" )
-            };
-            foreach ( var style in group )
-            {
-                var name = BookStyles.DisplayName( style );
-                var button = GalleryAction( SelectStyleCommand( style.Id ), name, Column( StyleSpecimenText( style ), Text( name ) ), flyout );
-                var menu = new ContextMenu();
-                foreach ( var definition in NamedStyleCommands( style ).Skip( 1 ) )
-                {
-                    var item = new MenuItem
-                    {
-                        Header = definition.Title,
-                        IsEnabled = CommandUnavailable( definition.Id ) is null
-                    };
-                    item.Click += async ( _, _ ) =>
-                    {
-                        flyout.Hide();
-                        await ExecuteAsync( definition.Id );
-                    };
-                    menu.Items.Add( item );
-                }
-                button.ContextMenu = menu;
-                PreviewOn( button, () => PreviewStyle( style ) );
-                grid.Children.Add( button );
+                "studio-command", "studio-icon-command", "studio-gallery-collapse", "studio-gallery-previous"
             }
-            panel.Children.Add( grid );
-        }
-        panel.Children.Add( Row( GalleryAction( NewStyleCommand, UiText.NewStyle, null, flyout ), GalleryAction( ModifyStyleCommand, UiText.ManageStyles, null, flyout ),
-            GalleryAction( "clear-formatting", UiText.RibbonClearFormatting, null, flyout ) ) );
+        };
+        Describe( collapse, UiText.CollapseGallery );
+        collapse.Click += ( _, _ ) => flyout.Hide();
+        return new StackPanel
+        {
+            Classes = { "studio-gallery-panel" },
+            Children =
+            {
+                new Grid
+                {
+                    ColumnDefinitions = new( "*,Auto,Auto" ),
+                    Classes = { "studio-gallery-header" },
+                    Children =
+                    {
+                        Text( title, "strong" ), At( Text( UiText.GalleryHoverHint, "muted" ), 0, 1 ), At( collapse, 0, 2 )
+                    }
+                }
+            }
+        };
+    }
+
+    private static void GallerySection( StackPanel panel, string caption, int columns, IEnumerable<Control> cards )
+    {
+        var grid = new Avalonia.Controls.Primitives.UniformGrid
+        {
+            Columns = columns,
+            Classes = { "studio-gallery-grid" }
+        };
+        grid.Children.AddRange( cards );
+        panel.Children.Add( Text( caption, "gallery-section" ) );
+        panel.Children.Add( grid );
+    }
+
+    private ScrollViewer GalleryWithActions( StackPanel panel, Flyout flyout, params ( string Id, string Title, string Icon )[] actions )
+    {
+        var list = new StackPanel();
+        list.Children.AddRange( actions.Select( action => GalleryListAction( action.Id, action.Title, action.Icon, flyout ) ) );
+        panel.Children.Add( new Border
+        {
+            Classes = { "studio-gallery-footer" },
+            Child = list
+        } );
         return new ScrollViewer
         {
             Content = panel,
-            MaxHeight = StudioLayout.Number( "Ribbon.GalleryWidth" )
+            Classes = { "studio-gallery-scroll" }
         };
+    }
+
+    /// <summary>
+    /// The expanded style gallery: every style as a whole card, grouped as paragraph and character styles, and the style
+    /// actions as a list below. Hovering previews, a click applies and closes.
+    /// </summary>
+    private Control ExpandedStyles( IReadOnlyList<NamedStyle> styles, Flyout flyout )
+    {
+        var panel = GalleryPanel( UiText.Styles, flyout );
+        foreach ( var group in styles.GroupBy( style => style.Tag is null || HtmlGrammar.StyleBlocks.Contains( style.Tag ) ) )
+        {
+            GallerySection( panel,
+                group.Key ? UiText.ParagraphStyles : UiText.CharacterStyles,
+                group.Key ? GalleryColumns : CharacterStyleColumns,
+                group.Select( style => ExpandedStyleCard( style, flyout ) ) );
+        }
+
+        return GalleryWithActions( panel,
+            flyout,
+            ( NewStyleCommand, UiText.CreateAStyle, "plus" ),
+            ( ModifyStyleCommand, UiText.ManageStyles, "layers" ),
+            ( "clear-formatting", UiText.RibbonClearFormatting, "clear-formatting" ) );
+    }
+
+    private Button ExpandedStyleCard( NamedStyle style, Flyout flyout )
+    {
+        var button = GalleryAction( SelectStyleCommand( style.Id ), BookStyles.DisplayName( style ), StyleCardContent( style ), flyout );
+        button.Classes.Set( "selected", _selectedStyleId == style.Id );
+        var menu = new ContextMenu();
+        foreach ( var definition in NamedStyleCommands( style ).Skip( 1 ) )
+        {
+            var item = new MenuItem
+            {
+                Header = definition.Title,
+                IsEnabled = CommandUnavailable( definition.Id ) is null
+            };
+            item.Click += async ( _, _ ) =>
+            {
+                flyout.Hide();
+                await ExecuteAsync( definition.Id );
+            };
+            menu.Items.Add( item );
+        }
+        button.ContextMenu = menu;
+        PreviewOn( button, () => PreviewStyle( style ) );
+        return button;
+    }
+
+    /// <summary>An action row of an expanded gallery: its glyph and label, enabled by the command's real availability.</summary>
+    private Button GalleryListAction( string id, string title, string icon, Flyout flyout ) =>
+        GalleryListAction( id, title, flyout, Row( Glyph( icon ), Text( title ) ) );
+
+    private Button GalleryListAction( string id, string title, Flyout flyout, Control content )
+    {
+        var button = new Button
+        {
+            Tag = id,
+            Content = content,
+            IsEnabled = Mockup || CommandUnavailable( id ) is null,
+            Classes = { "studio-command", "studio-gallery-list-action" }
+        };
+        Describe( button, title );
+        button.Click += async ( _, _ ) =>
+        {
+            ClearGalleryPreview();
+            flyout.Hide();
+            await ExecuteAsync( id );
+        };
+        return button;
     }
 
     private Control BuildDesignGallery()
@@ -193,22 +266,18 @@ public sealed partial class StudioWindow
         }
 
         var cards = Row( [ .. themes.Select( theme => ( Control ) DesignCard( theme ) ) ] );
+        cards.Classes.Add( "studio-design-gallery" );
         _designGallery.Content = RibbonGallery.Create( cards,
             UiText.RibbonMoreThemes,
             flyout =>
         {
-            var grid = new WrapPanel
-            {
-                MaxWidth = StudioLayout.Number( "Ribbon.GalleryWidth" )
-            };
-            foreach ( var theme in themes )
-            {
-                grid.Children.Add( DesignCard( theme, flyout ) );
-            }
-            return Column( grid,
-                Row( GalleryAction( "new-book-design", UiText.RibbonNewTheme, null, flyout ),
-                    GalleryAction( "import-book-design", UiText.RibbonImportTheme, null, flyout ),
-                    GalleryAction( "export-book-design", UiText.RibbonExportTheme, null, flyout ) ) );
+            var panel = GalleryPanel( UiText.RibbonBookDesign, flyout );
+            GallerySection( panel, UiText.RibbonBookDesigns, GalleryColumns, themes.Select( theme => DesignCard( theme, flyout ) ) );
+            return GalleryWithActions( panel,
+                flyout,
+                ( "new-book-design", UiText.CreateBookDesign, "plus" ),
+                ( "import-book-design", UiText.BrowseForThemes, "folder" ),
+                ( "export-book-design", UiText.SaveDesignAsTheme, "save" ) );
         },
             ClearGalleryPreview );
     }
@@ -216,9 +285,25 @@ public sealed partial class StudioWindow
     private Button DesignCard( BookTheme theme, Flyout? flyout = null )
     {
         var name = BookThemes.DisplayName( theme );
-        var button = GalleryAction( "apply-design:" + theme.Id, name, Column( DesignDefinitionDialog.PageSample( theme, true ), Text( name ) ), flyout );
+        var current = _candidateDesign == theme.Id;
+        // The chosen design carries a check mark over its page sample, as well as the selected card frame.
+        var sample = new Panel
+        {
+            Children =
+            {
+                DesignDefinitionDialog.PageSample( theme, true ),
+                new Border
+                {
+                    Child = Glyph( "accept", "selected" ),
+                    IsVisible = current,
+                    Classes = { "studio-gallery-check" }
+                }
+            }
+        };
+        var button = GalleryAction( "apply-design:" + theme.Id, name, Column( sample, Text( name ) ), flyout );
         button.IsEnabled = Mockup || RevisionUnavailable() is null;
-        button.Classes.Set( "selected", _candidateDesign == theme.Id );
+        button.Classes.Add( "studio-design-card" );
+        button.Classes.Set( "selected", current );
         var menu = new ContextMenu();
         foreach ( var ( id, label ) in new[]
         {

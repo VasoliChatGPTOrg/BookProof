@@ -7425,4 +7425,49 @@ Suggestion: {4}</value>
   <data name="IndexGenerated" xml:space="preserve">
     <value>Index regenerated: {0} entries in {1}.</value>
   </data>
+  <data name="CollapseGallery" xml:space="preserve">
+    <value>Collapse gallery</value>
+  </data>
+  <data name="GalleryHoverHint" xml:space="preserve">
+    <value>Hover to preview · Click to apply</value>
+  </data>
+  <data name="ParagraphStyles" xml:space="preserve">
+    <value>Paragraph styles</value>
+  </data>
+  <data name="CharacterStyles" xml:space="preserve">
+    <value>Character styles</value>
+  </data>
+  <data name="CreateAStyle" xml:space="preserve">
+    <value>Create a style</value>
+  </data>
+  <data name="RibbonBookDesign" xml:space="preserve">
+    <value>Book design</value>
+  </data>
+  <data name="RibbonBookDesigns" xml:space="preserve">
+    <value>Book designs</value>
+  </data>
+  <data name="CreateBookDesign" xml:space="preserve">
+    <value>Create book design</value>
+  </data>
+  <data name="BrowseForThemes" xml:space="preserve">
+    <value>Browse for themes…</value>
+  </data>
+  <data name="SaveDesignAsTheme" xml:space="preserve">
+    <value>Save current design as theme…</value>
+  </data>
+  <data name="WorkspaceLayouts" xml:space="preserve">
+    <value>Workspace layouts</value>
+  </data>
+  <data name="CurrentLayoutFormat" xml:space="preserve">
+    <value>{0} · current</value>
+  </data>
+  <data name="ManageLayoutsCommand" xml:space="preserve">
+    <value>Manage layouts…</value>
+  </data>
+  <data name="SaveCurrentLayoutCommand" xml:space="preserve">
+    <value>Save current layout…</value>
+  </data>
+  <data name="RibbonThreeWayComparison" xml:space="preserve">
+    <value>Three-way comparison</value>
+  </data>
 </root>

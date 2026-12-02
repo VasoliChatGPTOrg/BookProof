@@ -468,6 +468,22 @@
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="Padding" Value="8,3" />
   </Style>
+  <Style Selector="Border.studio-layout-schematic">
+    <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
+  </Style>
+  <Style Selector="Border.studio-layout-schematic-header, Border.studio-layout-schematic-panel, Border.studio-layout-schematic-tools">
+    <Setter Property="Background" Value="{DynamicResource Studio.Muted}" />
+    <Setter Property="Opacity" Value="0.55" />
+  </Style>
+  <Style Selector="Border.studio-layout-schematic-editor">
+    <Setter Property="Background" Value="{DynamicResource Studio.Accent}" />
+    <Setter Property="Opacity" Value="0.8" />
+  </Style>
+  <Style Selector="Button.studio-layout-choice.selected">
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
   <Style Selector="Window.studio Button.studio-style-card.selected">
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
     <Setter Property="BorderThickness" Value="2" />

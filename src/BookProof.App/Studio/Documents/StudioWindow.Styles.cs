@@ -90,6 +90,15 @@ public sealed partial class StudioWindow
     private StyleGalleryPresentation StyleGallery( IReadOnlyList<NamedStyle> styles )
     {
         List<( string Id, Control Control )> commands = [];
+        Control Strip( bool quick ) => RibbonGallery.Create( StyleCards( styles, commands ), UiText.RibbonMoreStyles, flyout => ExpandedStyles( styles, flyout ), ClearGalleryPreview, quick );
+        var content = Strip( false );
+        var quick = Strip( true );
+        return new( content, quick, [ .. commands ] );
+    }
+
+    /// <summary>One strip of style cards; every card applies its style, previews it on hover and offers the style's actions.</summary>
+    private StackPanel StyleCards( IReadOnlyList<NamedStyle> styles, List<( string Id, Control Control )> commands )
+    {
         var cards = new StackPanel
         {
             Orientation = Orientation.Horizontal,
@@ -101,19 +110,7 @@ public sealed partial class StudioWindow
             var button = Cmd( command, BookStyles.DisplayName( style ) );
             commands.Add( ( command, button ) );
             button.ContextMenu = StyleContextMenu( style, commands );
-            button.Content = new StackPanel
-            {
-                Classes = { "studio-style-card-content" },
-                Children =
-                {
-                    StyleSpecimenText( style ),
-                    new TextBlock
-                    {
-                        Text = BookStyles.DisplayName( style ),
-                        Classes = { "studio-style-card-name" }
-                    }
-                }
-            };
+            button.Content = StyleCardContent( style );
             button.Classes.Remove( "studio-command" );
             button.Classes.Add( "studio-style-card" );
             button.Classes.Set( "selected", _selectedStyleId == style.Id );
@@ -121,38 +118,23 @@ public sealed partial class StudioWindow
             PreviewOn( button, () => PreviewStyle( style ) );
             cards.Children.Add( button );
         }
-        var choices = new ComboBox
-        {
-            ItemsSource = styles,
-            VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
-            ItemTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<NamedStyle>( ( style, _ ) =>
-                style is null ? new TextBlock() : Row( StyleSpecimenText( style ), Text( BookStyles.DisplayName( style ) ) ) ),
-            SelectedItem = styles.FirstOrDefault( s => s.Id == _selectedStyleId ),
-            Classes = { "studio-style-gallery-choice" },
-            IsEnabled = Mockup || CanApplyNamedStyle()
-        };
-        choices.ContextMenu = StyleContextMenu( choices.SelectedItem as NamedStyle ?? styles[ 0 ], commands );
-        Avalonia.Automation.AutomationProperties.SetName( choices, UiText.AllParagraphStyles );
-        choices.SelectionChanged += ( _, _ ) =>
-        {
-            if ( !_rendering && !_updatingStyleControls && choices.SelectedItem is NamedStyle style )
-            {
-                choices.AfterDropDownCloses( async () => await ExecuteAsync( SelectStyleCommand( style.Id ) ) );
-            }
-        };
-        return new( new StackPanel
-        {
-            Orientation = Orientation.Horizontal,
-            Classes = { "studio-style-gallery-actions" },
-            Children =
-            {
-                RibbonGallery.Create( cards, UiText.RibbonMoreStyles, flyout => ExpandedStyles( styles, flyout ), ClearGalleryPreview ),
-                choices
-            }
-        },
-            [ .. commands ],
-            choices );
+        return cards;
     }
+
+    /// <summary>The specimen above the style's name, as every gallery card shows it.</summary>
+    private static StackPanel StyleCardContent( NamedStyle style ) => new()
+    {
+        Classes = { "studio-style-card-content" },
+        Children =
+        {
+            StyleSpecimenText( style ),
+            new TextBlock
+            {
+                Text = BookStyles.DisplayName( style ),
+                Classes = { "studio-style-card-name" }
+            }
+        }
+    };
 
     private ContextMenu StyleContextMenu( NamedStyle style, List<( string Id, Control Control )> commands )
     {
@@ -273,15 +255,13 @@ public sealed partial class StudioWindow
         try
         {
             var canApply = CanApplyNamedStyle();
-            foreach ( var control in StyleSelectionControls().Select( entry => entry.Control ).Append( _ribbon.CurrentGallery.Choice ).Concat( AlignmentControls ) )
+            foreach ( var control in StyleSelectionControls().Select( entry => entry.Control ).Concat( AlignmentControls ) )
             {
                 control.IsEnabled = canApply;
             }
 
             var choice = _inspector.Style;
             var catalog = CurrentStyleCatalog();
-            _homeStyle.IsEnabled = canApply;
-            _homeStyle.ItemsSource = catalog;
             choice.ItemsSource = catalog;
             choice.SelectedItem = null;
             choice.IsEnabled = false;
@@ -345,10 +325,6 @@ public sealed partial class StudioWindow
     private void SelectParagraphStyle( IReadOnlyList<NamedStyle> catalog, string styleId )
     {
         _selectedStyleId = styleId;
-        _homeStyle.SelectedItem = catalog.FirstOrDefault( s => s.Id == styleId );
-        var all = _ribbon.CurrentGallery.Choice;
-        all.SelectedItem = all.Items.OfType<NamedStyle>().FirstOrDefault( style => style.Id == styleId );
-
         _inspector.Style.SelectedItem = catalog.FirstOrDefault( s => s.Id == styleId );
         var selectedCommand = SelectStyleCommand( styleId );
         foreach ( var ( id, control ) in StyleSelectionControls() )

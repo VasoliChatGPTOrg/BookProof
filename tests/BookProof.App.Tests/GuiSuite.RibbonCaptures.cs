@@ -127,9 +127,17 @@ internal sealed partial class GuiSuite
             {
                 var group = OpenRibbonGroup( SelectRibbonPage( studio, tab ), groupName );
                 var trigger = group.GetVisualDescendants().OfType<Button>()
-                    .First( button => AutomationProperties.GetName( button ) == title && button.Flyout is Flyout );
-                var menu = ( Flyout ) trigger.Flyout!;
-                menu.ShowAt( trigger );
+                    .First( button => AutomationProperties.GetName( button ) == title && ( button.Flyout ?? button.Tag ) is Flyout );
+                // A card gallery opens over its strip from its own button; the other galleries are button flyouts.
+                var menu = ( Flyout ) ( trigger.Flyout ?? trigger.Tag )!;
+                if ( trigger.Flyout is null )
+                {
+                    trigger.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+                }
+                else
+                {
+                    menu.ShowAt( trigger );
+                }
                 Dispatcher.UIThread.RunJobs();
                 FlyoutFrame( ( Control ) menu.Content!, name );
                 menu.Hide();
@@ -152,6 +160,12 @@ internal sealed partial class GuiSuite
             var save = studio.Commands[ "save" ].OfType<Button>().Single( button => !button.Classes.Contains( "studio-icon-command" ) );
             FlyoutFrame( save, "application-menu" );
             KeyStroke( TopLevel.GetTopLevel( save )!, Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
+            var picker = studio.GetVisualDescendants().OfType<Button>().Single( button => button.Classes.Contains( "studio-layout-picker" ) );
+            var layouts = ( Flyout ) picker.Flyout!;
+            layouts.ShowAt( picker );
+            Dispatcher.UIThread.RunJobs();
+            FlyoutFrame( ( Control ) layouts.Content!, "workspace-layouts" );
+            layouts.Hide();
             OpenGallery( StudioRibbonTab.Styles, UiText.RibbonStyleGallery, UiText.RibbonMoreStyles, "styles-expanded" );
             OpenGallery( StudioRibbonTab.Design, UiText.RibbonBookThemeGallery, UiText.RibbonMoreThemes, "design-expanded" );
             OpenGallery( StudioRibbonTab.Design, UiText.RibbonColors, UiText.RibbonColors, "book-colors" );

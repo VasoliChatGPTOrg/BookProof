@@ -17,17 +17,16 @@ internal sealed partial class GuiSuite
             studio.SelectParagraph( buffer, 0 );
             SelectRibbonPage( studio, StudioRibbonTab.Styles );
             studio.UpdateLayout();
-            var previous = StyleGalleryChoice( studio );
+            var previous = StyleGalleryCard( studio, wanted.Id );
             var command = "select-style:" + wanted.Id;
             var registrations = studio.Commands[ command ].Count;
             Pump( studio.RefreshLiveAsync() );
             studio.SelectParagraph( buffer, 0 );
             studio.UpdateLayout();
-            var current = StyleGalleryChoice( studio );
+            var current = StyleGalleryCard( studio, wanted.Id );
             Check( !ReferenceEquals( previous, current ) && current.IsEnabled && studio.Commands[ command ].Count == registrations,
                 "Gallery replacement retained old command controls or disabled the current selector" );
-            current.SelectedItem = current.Items.OfType<NamedStyle>().Single( style => style.Id == wanted.Id );
-            Pump( studio.CommandTask );
+            ClickStyleGalleryCard( studio, wanted.Id );
             var book = studio.Session.Project.After!;
             var applied = BookStyles.Catalog( book ).Single( style => style.Id == wanted.Id );
             var element = XDocument.Parse( book.GetDocumentSource( buffer.Path ) ).Descendants().Single( element => ( string? ) element.Attribute( "id" ) == "a" );

@@ -7425,4 +7425,49 @@ Predlog: {4}</value>
   <data name="IndexGenerated" xml:space="preserve">
     <value>Indeks je ponovo napravljen: {0} odrednica u {1}.</value>
   </data>
+  <data name="CollapseGallery" xml:space="preserve">
+    <value>Skupi galeriju</value>
+  </data>
+  <data name="GalleryHoverHint" xml:space="preserve">
+    <value>Pređite mišem za pregled · Kliknite za primenu</value>
+  </data>
+  <data name="ParagraphStyles" xml:space="preserve">
+    <value>Stilovi pasusa</value>
+  </data>
+  <data name="CharacterStyles" xml:space="preserve">
+    <value>Stilovi znakova</value>
+  </data>
+  <data name="CreateAStyle" xml:space="preserve">
+    <value>Napravi stil</value>
+  </data>
+  <data name="RibbonBookDesign" xml:space="preserve">
+    <value>Dizajn knjige</value>
+  </data>
+  <data name="RibbonBookDesigns" xml:space="preserve">
+    <value>Dizajni knjige</value>
+  </data>
+  <data name="CreateBookDesign" xml:space="preserve">
+    <value>Napravi dizajn knjige</value>
+  </data>
+  <data name="BrowseForThemes" xml:space="preserve">
+    <value>Potraži teme…</value>
+  </data>
+  <data name="SaveDesignAsTheme" xml:space="preserve">
+    <value>Sačuvaj trenutni dizajn kao temu…</value>
+  </data>
+  <data name="WorkspaceLayouts" xml:space="preserve">
+    <value>Rasporedi radnog prostora</value>
+  </data>
+  <data name="CurrentLayoutFormat" xml:space="preserve">
+    <value>{0} · trenutni</value>
+  </data>
+  <data name="ManageLayoutsCommand" xml:space="preserve">
+    <value>Upravljaj rasporedima…</value>
+  </data>
+  <data name="SaveCurrentLayoutCommand" xml:space="preserve">
+    <value>Sačuvaj trenutni raspored…</value>
+  </data>
+  <data name="RibbonThreeWayComparison" xml:space="preserve">
+    <value>Trostrano poređenje</value>
+  </data>
 </root>

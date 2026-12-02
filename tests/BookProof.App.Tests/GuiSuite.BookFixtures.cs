@@ -1,6 +1,7 @@
 using System.IO.Compression;
 using System.Text;
 using System.Text.Json.Nodes;
+using Avalonia.LogicalTree;
 
 internal sealed partial class GuiSuite
 {
@@ -51,11 +52,17 @@ internal sealed partial class GuiSuite
         return group.Child!;
     }
 
-    private static ComboBox StyleGalleryChoice( StudioWindow studio ) =>
-        Find<ContentControl>( studio, "StudioStyleGallery" )
-            .GetVisualDescendants()
-            .OfType<ComboBox>()
-            .Single( choice => choice.Classes.Contains( "studio-style-gallery-choice" ) );
+    /// <summary>The card of one named style in the Styles tab gallery strip.</summary>
+    private static Button StyleGalleryCard( StudioWindow studio, string styleId ) =>
+        studio.Commands[ "select-style:" + styleId ]
+            .OfType<Button>()
+            .Single( ( ( Control ) Find<ContentControl>( studio, "StudioStyleGallery" ).Content! ).GetLogicalDescendants().Contains );
+
+    private static void ClickStyleGalleryCard( StudioWindow studio, string styleId )
+    {
+        StyleGalleryCard( studio, styleId ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        Pump( studio.CommandTask );
+    }
 
     private StudioWindow OpenBooks( Book original, Book revision, string? screen = null )
     {

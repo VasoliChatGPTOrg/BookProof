@@ -565,15 +565,16 @@ internal sealed partial class GuiSuite
             SelectRibbonPage( studio, StudioRibbonTab.Styles );
             var registered = studio.Commands[ "select-style:" + BookStyles.BodyId ].OfType<Button>().ToArray();
             var gallery = ( ( Control ) Find<ContentControl>( studio, "StudioStyleGallery" ).Content! ).GetLogicalDescendants().ToHashSet();
+            var quick = ( ( Control ) Find<ContentControl>( studio, "StudioQuickStyleGallery" ).Content! ).GetLogicalDescendants().ToHashSet();
             var panel = studio.StylesPanelList.GetLogicalDescendants().ToHashSet();
             var cards = registered.Where( gallery.Contains ).ToArray();
-            Check( cards.Length == 1 && registered.Count( panel.Contains ) == 1 && registered.All( card => gallery.Contains( card ) || panel.Contains( card ) ),
+            Check( cards.Length == 1 && registered.Count( quick.Contains ) == 1 && registered.Count( panel.Contains ) == 1 && registered.All( card => gallery.Contains( card ) || quick.Contains( card ) || panel.Contains( card ) ),
                 "Replaced gallery or Styles panel controls stayed registered as commands" );
             Check( cards.All( card => ( ( StackPanel ) card.Content! ).Children.OfType<TextBlock>().First() is { FontWeight: var weight, FontStyle: var style } && weight == Avalonia.Media.FontWeight.Bold && style == Avalonia.Media.FontStyle.Italic ),
                 "Gallery specimen ignored numeric weight or oblique slant" );
             studio.UpdateLayout();
-            var choice = StyleGalleryChoice( studio );
-            Check( cards[ 0 ].MinWidth == StudioLayout.Number( "StyleGallery.Card.MinWidth", studio ) && choice.Width == StudioLayout.Number( "StyleGallery.Choice.Width", studio ),
+            var viewport = cards[ 0 ].FindAncestorOfType<ScrollViewer>()!;
+            Check( cards[ 0 ].Bounds.Width == StudioLayout.Number( "StyleGallery.Card.Width", studio ) && viewport.Bounds.Width == StudioLayout.Number( "StyleGallery.Viewport.Width", studio ),
                 "Style gallery geometry did not come from the theme" );
             Execute( studio, "select-style:" + BookStyles.BodyId );
             Check( !Find<TextBlock>( studio, "StudioParagraphSelection" ).Text!.Contains( UiText.NoNamedClassSuffix, StringComparison.Ordinal ) );
@@ -602,10 +603,8 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Check( studio.StyleSelection is { Side: BookSide.Revision, Index: 1 }, "Design click did not select its paragraph: " + studio.StyleSelection + " at " + point + " bounds " + paragraph.Bounds );
             SelectRibbonPage( studio, StudioRibbonTab.Styles );
-            var gallery = StyleGalleryChoice( studio );
-            Check( gallery.IsEnabled );
-            gallery.SelectedItem = gallery.Items.OfType<NamedStyle>().Single( s => s.Id == "heading-2" );
-            Pump( studio.CommandTask );
+            Check( StyleGalleryCard( studio, "heading-2" ).IsEnabled );
+            ClickStyleGalleryCard( studio, "heading-2" );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             Check( buffer.Draft.Contains( "bp-heading-2" ) );
             Check( Find<TextBlock>( studio, "StudioParagraphTag" ).Text == "h2" );

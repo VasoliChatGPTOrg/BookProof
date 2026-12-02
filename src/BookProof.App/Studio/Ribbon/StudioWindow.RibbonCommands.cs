@@ -202,13 +202,15 @@ public sealed partial class StudioWindow
                 } );
                 return;
             }
-            await ChangeWorkspaceLayoutAsync( "layout-edit" );
+            await ChangeWorkspaceLayoutAsync( EditingLayout );
+            _editingLayout = id;
             await SetActiveEditorAsync( id == "layout-source" ? EditorView.Code : EditorView.Design );
             if ( id is "layout-proofreading" or "layout-validation" )
             {
                 SelectRibbonTab( id == "layout-proofreading" ? StudioRibbonTab.Proofing : StudioRibbonTab.Epub );
                 await FocusToolAsync( id == "layout-proofreading" ? "issues" : WorkspaceDockingState.ValidationPane );
             }
+            ShowActiveLayoutName();
         },
             _ => RevisionUnavailable() );
     }
