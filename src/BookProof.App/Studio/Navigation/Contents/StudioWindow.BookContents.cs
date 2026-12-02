@@ -1,6 +1,7 @@
 using Avalonia.Automation;
 using Avalonia.Interactivity;
 using Avalonia.Controls.Primitives;
+using Avalonia.Input;
 
 namespace BookProof.App;
 
@@ -135,6 +136,12 @@ public sealed partial class StudioWindow
     {
         await FocusToolAsync( BookProof.Core.WorkspaceDockingState.BookPane );
         ShowBookView( false );
-        _contentsList.Focus();
+        // The marked entry takes the focus so the arrow keys continue from the document being read.
+        UpdateLayout();
+        var entry = _contentsList.SelectedItem as ListBoxItem ?? _contentsList.Items.OfType<ListBoxItem>().FirstOrDefault();
+        if ( entry?.Focus( NavigationMethod.Directional ) != true )
+        {
+            _contentsList.Focus();
+        }
     } );
 }

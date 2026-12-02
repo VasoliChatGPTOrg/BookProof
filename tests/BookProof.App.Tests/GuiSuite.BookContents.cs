@@ -46,4 +46,36 @@ internal sealed partial class GuiSuite
         Check( contentsView.IsChecked == true && list.IsEffectivelyVisible && !tree.IsEffectivelyVisible, "The contents command did not return to the contents" );
         studio.CloseTestSession();
     } );
+
+    private void BookContentsKeyboardAndCompare() => Test( "Reading contents move by keyboard and list the book of the active source in a comparison",
+        () =>
+    {
+        var ( studio, booksPreserved ) = OpenTwoNavigationBooks();
+        var list = Find<ListBox>( studio, "StudioContentsList" );
+        var caption = list.GetVisualAncestors().OfType<Grid>().First().Children.OfType<TextBlock>().Single();
+        ContentsTarget? Marked() => ( list.SelectedItem as ListBoxItem )?.Tag as ContentsTarget;
+        BookSide[] Sides() => [ .. list.Items.OfType<ListBoxItem>().Select( item => ( ( ContentsTarget ) item.Tag! ).Location.Side ).Distinct() ];
+
+        Execute( studio, "book-contents" );
+        Check( list.IsKeyboardFocusWithin, "The contents command did not focus the contents" );
+        var first = Marked();
+        Check( first is not null && Sides().SequenceEqual( [ BookSide.Revision ] ), "The editing workspace does not list the revision's contents" );
+        KeyStroke( studio, Key.Down, RawInputModifiers.None, PhysicalKey.ArrowDown, null );
+        Dispatcher.UIThread.RunJobs();
+        Pump( studio.RefreshLiveAsync() );
+        var next = Marked();
+        Check( next is not null && !Equals( next.Location, first!.Location ) && studio.State.ActivePath == next.Location.Path,
+            $"Down did not open the next entry: {next?.Label} · {studio.State.ActivePath}" );
+
+        // A comparison lists the contents of the source being read, named by its file.
+        Execute( studio, "two-way" );
+        Settle( studio );
+        var original = studio.Session.Project.Before!;
+        studio.ActivateBookSource( BookSide.Original, original.Documents[ 0 ].Path );
+        Pump( studio.RefreshLiveAsync() );
+        Check( Sides().SequenceEqual( [ BookSide.Original ] ) && caption.Text == original.Name.ToUpper( System.Globalization.CultureInfo.CurrentUICulture ) && Marked()?.Location.Path == studio.State.ActivePath,
+            $"The comparison does not list the active source: {caption.Text} · {string.Join( ",", Sides() )}" );
+        Check( booksPreserved(), "Reading contents changed a book" );
+        studio.CloseTestSession();
+    } );
 }
