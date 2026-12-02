@@ -50,21 +50,18 @@ internal sealed partial class CoreSuite
         await Test( "Reading contents follow the table of contents into the book and fall back to spine headings with stable anchors",
             async () =>
         {
+            static bool Lists( IEnumerable<ContentsEntry> entries, params ( string Label, string Path, string? ElementId, int Depth )[] expected ) =>
+                entries.Select( entry => ( entry.Label, entry.Path, entry.ElementId, entry.Depth ) ).SequenceEqual( expected );
+
             var listed = BookContents.Read( await ContentsBook( ContentsNavigation ) );
-            Check( listed.Select( entry => ( entry.Label, entry.Path, entry.ElementId, entry.Depth ) ).SequenceEqual( new[]
-            {
-                ( "First chapter", "a.xhtml", ( string? ) null, 0 ), ( "Detail", "a.xhtml", "detail", 1 ), ( "Second chapter", "b.xhtml", null, 0 )
-            } ),
+            Check( Lists( listed, ( "First chapter", "a.xhtml", null, 0 ), ( "Detail", "a.xhtml", "detail", 1 ), ( "Second chapter", "b.xhtml", null, 0 ) ),
                 "The table of contents was not read as reading contents: " + string.Join( "; ", listed ) );
 
             // Without a table of contents the spine documents speak through their headings; other resources are not contents.
             var landmarksOnly = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>N</title></head><body><nav epub:type='landmarks'><ol><li><a href='a.xhtml'>Start</a></li></ol></nav></body></html>";
             var book = await ContentsBook( landmarksOnly );
             var headings = BookContents.Read( book );
-            Check( headings.Select( entry => ( entry.Label, entry.Path, entry.ElementId, entry.Depth ) ).SequenceEqual( new[]
-            {
-                ( "A", "a.xhtml", ( string? ) null, 0 ), ( "B", "b.xhtml", null, 0 ), ( "Section", "b.xhtml", "section", 1 )
-            } ) && headings.All( entry => entry.SourceOffset is not null ) && headings.All( entry => entry.Path != "extra.xhtml" ),
+            Check( Lists( headings, ( "A", "a.xhtml", null, 0 ), ( "B", "b.xhtml", null, 0 ), ( "Section", "b.xhtml", "section", 1 ) ) && headings.All( entry => entry.SourceOffset is not null ) && headings.All( entry => entry.Path != "extra.xhtml" ),
                 "Spine headings were not read as reading contents: " + string.Join( "; ", headings ) );
 
             // Equal heading names stay apart by their position, and a draft preview replaces the committed document.
