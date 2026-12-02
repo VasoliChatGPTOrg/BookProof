@@ -2,6 +2,7 @@ using System.Text;
 using Avalonia.Automation;
 using Avalonia.Media.Imaging;
 using SkiaSharp;
+using BookProof.App.Documents.Images;
 
 internal sealed partial class GuiSuite
 {
@@ -34,7 +35,7 @@ internal sealed partial class GuiSuite
         var studio = OpenRevision( book );
         Execute( studio, "current-html", "view-split", "continuous" );
         var flow = studio.Views[ BookSide.Revision ].DesignFlow!;
-        WaitForUi( () => flow.GetVisualDescendants().OfType<Image>().Count( image => image.Source is Bitmap ) == 3 );
+        WaitForUi( () => flow.GetVisualDescendants().OfType<Image>().Count( image => image.Source is Bitmap ) == 3, DescribeImages );
         var external = FindSvgImage( "External SVG" );
         Check( external.PixelSize.Width == 80 && external.PixelSize.Height == 40 && Pixel( external ).Red > 240 );
         Check( Pixel( FindSvgImage( "Inline gradient" ) ).Green > 150 );
@@ -42,6 +43,25 @@ internal sealed partial class GuiSuite
         WaitForUi( () => flow.GetVisualDescendants().OfType<TextBlock>().Any( label => label.Text == UiText.Format( UiText.DesignImageOpenInCode, "Invalid SVG" ) ) );
         Check( Preserved( book, snapshot ) && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
         studio.CloseTestSession();
+
+        // Names each rendered image and replays one direct render, so a runner-specific failure reports its cause.
+        string DescribeImages()
+        {
+            var images = flow.GetVisualDescendants()
+                .OfType<Image>()
+                .Select( image => ( AutomationProperties.GetName( image ) ?? "unnamed" ) + "=" + ( image.Source?.GetType().Name ?? "none" ) );
+            string direct;
+            try
+            {
+                using var bitmap = BookSvg.Render( red, vectors, null, book.Resources, 1 );
+                direct = bitmap is null ? "null" : bitmap.PixelSize.ToString();
+            }
+            catch ( Exception error )
+            {
+                direct = error.ToString();
+            }
+            return "Images: " + string.Join( ", ", images ) + ". Direct render: " + direct;
+        }
 
         Bitmap FindSvgImage( string title ) => ( Bitmap ) flow.GetVisualDescendants().OfType<Image>()
             .Single( item => AutomationProperties.GetName( item ) == title ).Source!;

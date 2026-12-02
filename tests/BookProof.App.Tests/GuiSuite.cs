@@ -413,7 +413,7 @@ internal sealed partial class GuiSuite : IDisposable
         Dispatcher.UIThread.RunJobs();
     }
 
-    void WaitForUi( Func<bool> ready )
+    void WaitForUi( Func<bool> ready, Func<string>? describeState = null )
     {
         var watch = System.Diagnostics.Stopwatch.StartNew();
         while ( !ready() && watch.Elapsed < TimeSpan.FromSeconds( 20 ) )
@@ -421,6 +421,9 @@ internal sealed partial class GuiSuite : IDisposable
             Dispatcher.UIThread.RunJobs();
             Thread.Sleep( 1 );
         }
-        Check( ready(), "The expected UI state did not arrive." );
+        if ( ready() )
+            return;
+        var state = describeState is null ? "" : " " + describeState();
+        throw new Exception( "The expected UI state did not arrive." + state );
     }
 }
