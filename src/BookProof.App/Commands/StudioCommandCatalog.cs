@@ -239,6 +239,7 @@ internal static class StudioCommandCatalog
         new( "stylesheet", UiText.OpenStylesheetSource, UiText.EPUB, Icon: "stylesheet" ),
         new( "focus-changes", UiText.ChangesPanel, UiText.Panels ),
         new( "focus-book", UiText.BookExplorerPanel, UiText.Panels, Icon: "outline" ),
+        new( "book-contents", UiText.ShowBookContents, UiText.Panels, Icon: "tree" ),
         new( "refresh-outline", UiText.RefreshBookOutline, UiText.Panels, new( Key.F5, Scope: ShortcutScope.Explorer ), Icon: "structure" ),
         new( "focus-inspector", UiText.InspectorPanel, UiText.Panels, Icon: "inspector" ),
         new( "focus-correction", UiText.CorrectionPanel, UiText.Panels, Icon: "edit" ),

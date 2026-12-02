@@ -7521,4 +7521,7 @@ Predlog: {4}</value>
   <data name="StatusReviewedOfTotal" xml:space="preserve">
     <value>Pregledano {0} / {1}</value>
   </data>
+  <data name="ShowBookContents" xml:space="preserve">
+    <value>Sadržaj knjige</value>
+  </data>
 </root>

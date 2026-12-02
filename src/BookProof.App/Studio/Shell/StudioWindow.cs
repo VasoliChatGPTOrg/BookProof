@@ -265,7 +265,7 @@ public sealed partial class StudioWindow : Window
         {
             Header = UiText.Contents,
             Tag = BookPane,
-            Content = tree
+            Content = BookNavigation( tree )
         } );
         SelectTab( tabs, WorkspaceTabs.PaneId( WorkspaceTabs.DefaultNavigator( State.Mode ) ) );
         return Surface( DockRegionFrame( DockRegion.Left, tabs ) );

@@ -45,6 +45,40 @@ internal sealed partial class CoreSuite
         return await Book.LoadBytesAsync( "contents.epub", memory.ToArray() );
     }
 
+    private async Task ReadingContents()
+    {
+        await Test( "Reading contents follow the table of contents into the book and fall back to spine headings with stable anchors",
+            async () =>
+        {
+            var listed = BookContents.Read( await ContentsBook( ContentsNavigation ) );
+            Check( listed.Select( entry => ( entry.Label, entry.Path, entry.ElementId, entry.Depth ) ).SequenceEqual( new[]
+            {
+                ( "First chapter", "a.xhtml", ( string? ) null, 0 ), ( "Detail", "a.xhtml", "detail", 1 ), ( "Second chapter", "b.xhtml", null, 0 )
+            } ),
+                "The table of contents was not read as reading contents: " + string.Join( "; ", listed ) );
+
+            // Without a table of contents the spine documents speak through their headings; other resources are not contents.
+            var landmarksOnly = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>N</title></head><body><nav epub:type='landmarks'><ol><li><a href='a.xhtml'>Start</a></li></ol></nav></body></html>";
+            var book = await ContentsBook( landmarksOnly );
+            var headings = BookContents.Read( book );
+            Check( headings.Select( entry => ( entry.Label, entry.Path, entry.ElementId, entry.Depth ) ).SequenceEqual( new[]
+            {
+                ( "A", "a.xhtml", ( string? ) null, 0 ), ( "B", "b.xhtml", null, 0 ), ( "Section", "b.xhtml", "section", 1 )
+            } ) && headings.All( entry => entry.SourceOffset is not null ) && headings.All( entry => entry.Path != "extra.xhtml" ),
+                "Spine headings were not read as reading contents: " + string.Join( "; ", headings ) );
+
+            // Equal heading names stay apart by their position, and a draft preview replaces the committed document.
+            var draft = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title></head><body><h1>Same</h1><p>One</p><h1>Same</h1><p>no heading text follows</p><h2> </h2></body></html>";
+            var drafted = BookContents.Read( book, path => path == "a.xhtml" ? draft : book.GetDocumentSource( path ) );
+            var same = drafted.Where( entry => entry.Path == "a.xhtml" ).ToArray();
+            Check( same.Length == 2 && same.All( entry => entry.Label == "Same" ) && same[ 0 ].SourceOffset < same[ 1 ].SourceOffset, "Equal headings of a draft were merged or an empty heading was listed" );
+
+            var plain = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title></head><body><p>Text only</p></body></html>";
+            var unnamed = BookContents.Read( book, path => path == "a.xhtml" ? plain : book.GetDocumentSource( path ) );
+            Check( unnamed[ 0 ] is { Label: "a.xhtml", Path: "a.xhtml", ElementId: null, Depth: 0, SourceOffset: null }, "A document without headings is not listed by its file name" );
+        } );
+    }
+
     private async Task TableOfContentsEditing()
     {
         await Test( "The table of contents reads hierarchy, targets and spine order, rewrites only the toc list with original attributes and markup, refuses new broken entries and undoes as one step",

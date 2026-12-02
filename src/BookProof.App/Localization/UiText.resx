@@ -7521,4 +7521,7 @@ Suggestion: {4}</value>
   <data name="StatusReviewedOfTotal" xml:space="preserve">
     <value>{0} / {1} reviewed</value>
   </data>
+  <data name="ShowBookContents" xml:space="preserve">
+    <value>Book contents</value>
+  </data>
 </root>

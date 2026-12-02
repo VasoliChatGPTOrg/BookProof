@@ -63,6 +63,18 @@ public sealed partial class StudioWindow
             selected = null;
         }
 
+        // A document or heading of another document would name the wrong one as focused; the active document replaces it.
+        var remembered = selected switch
+        {
+            DocumentLocation document => document,
+            ExplorerHeading heading => heading.Location,
+            _ => null
+        };
+        if ( remembered is not null && ( remembered.Side != State.ActiveSide || remembered.Path != State.ActivePath ) )
+        {
+            selected = null;
+        }
+
         selected ??= State.ActivePath is null ? null : new DocumentLocation( State.ActiveSide, State.ActivePath );
         tree.Items.Clear();
         foreach ( var ( side, book ) in new[]
@@ -85,6 +97,8 @@ public sealed partial class StudioWindow
         {
             ShowResourceInspection( resourceSelection, false );
         }
+
+        RefreshBookContents();
     }
 
     /// <summary>A book with one folder per resource group, the text group expanded on first fill.</summary>

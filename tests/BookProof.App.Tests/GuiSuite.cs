@@ -58,6 +58,7 @@ internal sealed partial class GuiSuite : IDisposable
         DockHeaders();
         ApplicationMenuSections();
         ViewDisplayChecks();
+        BookContentsPanel();
         ContextualCompareTab();
         PaneEditorModes();
         HomeTypography();

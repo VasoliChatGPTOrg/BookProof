@@ -225,6 +225,12 @@ public sealed partial class StudioWindow
             await RefreshLiveAsync();
         }
         SelectToolPane( pane );
+        // Focusing the book panel by its resources command shows the resources; the contents have their own command.
+        if ( pane == BookPane )
+        {
+            ShowBookView( true );
+        }
+
         if ( pane == FindPane )
         {
             EnsureFindPaneSpace();
