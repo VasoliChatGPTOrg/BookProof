@@ -7269,4 +7269,22 @@ Suggestion: {4}</value>
   <data name="RibbonUnlinkCitations" xml:space="preserve">
     <value>Unlink citations</value>
   </data>
+  <data name="RibbonIncreaseFontSize" xml:space="preserve">
+    <value>Increase font size</value>
+  </data>
+  <data name="RibbonDecreaseFontSize" xml:space="preserve">
+    <value>Decrease font size</value>
+  </data>
+  <data name="RibbonSmallCaps" xml:space="preserve">
+    <value>Small caps</value>
+  </data>
+  <data name="RibbonQuotePairs" xml:space="preserve">
+    <value>Quotation mark pairs…</value>
+  </data>
+  <data name="RibbonDashVariants" xml:space="preserve">
+    <value>Dash variants…</value>
+  </data>
+  <data name="RibbonStyleActions" xml:space="preserve">
+    <value>Style actions</value>
+  </data>
 </root>

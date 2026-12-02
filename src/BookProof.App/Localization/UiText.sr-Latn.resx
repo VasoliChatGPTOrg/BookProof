@@ -7269,4 +7269,22 @@ Predlog: {4}</value>
   <data name="RibbonUnlinkCitations" xml:space="preserve">
     <value>Raskini veze citata</value>
   </data>
+  <data name="RibbonIncreaseFontSize" xml:space="preserve">
+    <value>Povećaj veličinu fonta</value>
+  </data>
+  <data name="RibbonDecreaseFontSize" xml:space="preserve">
+    <value>Smanji veličinu fonta</value>
+  </data>
+  <data name="RibbonSmallCaps" xml:space="preserve">
+    <value>Mala verzalna slova</value>
+  </data>
+  <data name="RibbonQuotePairs" xml:space="preserve">
+    <value>Parovi navodnika…</value>
+  </data>
+  <data name="RibbonDashVariants" xml:space="preserve">
+    <value>Varijante crte…</value>
+  </data>
+  <data name="RibbonStyleActions" xml:space="preserve">
+    <value>Radnje nad stilom</value>
+  </data>
 </root>

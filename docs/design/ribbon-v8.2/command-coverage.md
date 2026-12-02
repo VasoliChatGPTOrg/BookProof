@@ -1,0 +1,83 @@
+# StudioWindow V8.2 command coverage
+
+This matrix records each V8.2 ribbon placement as it is migrated in the native shell ([#354](https://github.com/VasoliChatGPTOrg/BookProof/issues/354)).
+Tabs that are not listed yet still follow the [V7.1 matrix](../ribbon-v7.1/command-coverage.md). A **Missing** command is
+placed and enabled by its real eligibility, opens the shared *Feature not implemented* notice with its issue and
+changes nothing; it is declared in `Commands/RibbonGaps.cs` and leaves that list in the commit that implements it.
+
+| Tab | Migrated | Implemented placements | Missing placements |
+| --- | --- | ---: | ---: |
+| Home | Groups and commands; quick style gallery pending #374 | 38 | 5 |
+| Insert | Complete | 11 | 0 |
+| References | Complete | 7 | 14 |
+
+## Home
+
+| Group / control | Stable ID | Eligibility | Production owner | Status and issue |
+| --- | --- | --- | --- | --- |
+| Clipboard / Paste (split: paste, plain text, special) | `paste`, `paste-plain` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
+| Clipboard / Cut, Copy | `cut`, `copy` | Selection | `StudioWindow.AuthoringRibbon` | Implemented |
+| Clipboard / Format painter (icon menu) | `copy-formatting`, `apply-formatting` | Selection | `StudioWindow.AuthoringRibbon` | Implemented |
+| Font / Family, Size | `font-family:*`, `font-size:*` | Selection | `StudioWindow.FormatCommands` | Implemented |
+| Font / Increase, Decrease size | `font-size-increase`, `font-size-decrease` | Selection | `RibbonGaps` | Missing, #370 |
+| Font / Bold, Italic, Underline, Strikethrough, Superscript, Subscript | `bold`, `italic`, `underline`, `strikethrough`, `script-super`, `script-sub` | Selection | `StudioWindow.FormatCommands` | Implemented |
+| Font / Text color, Highlight | `text-color`, `highlight` and their value menus | Selection | `StudioWindow.FormatCommands` | Implemented |
+| Font / Clear formatting | `clear-formatting` | Selection | `StudioWindow.FormatCommands` | Implemented |
+| Font / Small caps | `small-caps` | Selection | `RibbonGaps` | Missing, #371 |
+| Paragraph / Alignment, line spacing, lists, indentation, spacing | `align-left`, `align-center`, `align-right`, `justify`, `line-spacing`, `list`, `ordered-list`, `outdent-list`, `indent-list`, `paragraph-properties` | Editable | `StudioWindow.FormatCommands` | Implemented |
+| Structure / Block selector | `paragraph-tag:*` | Editable | `StudioWindow.Galleries` | Implemented |
+| Structure / Block properties | `element-attributes` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
+| Active style / Style selector | `select-style:*` | Editable | `StudioWindow.Galleries` | Implemented; quick gallery tracked in #374 |
+| Active style / Style actions (Update from selection, Create style) | `update-style-from-selection`, `style-from-selection` | Selection | `StudioWindow.AuthoringRibbon` | Implemented |
+| Typography / Change case | `case-sentence`, `case-lower`, `case-upper` | Selection | `StudioWindow.AuthoringRibbon` | Implemented |
+| Typography / Quotes: corrections | `typography` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
+| Typography / Quotes: quotation mark pairs | `quote-pairs` | Editable | `RibbonGaps` | Missing, #373 |
+| Typography / Dash: insert | `insert-dash` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
+| Typography / Dash: variants | `dash-variants` | Editable | `RibbonGaps` | Missing, #372 |
+| Typography / Symbol, Ligatures | `insert-symbol`, `expand-ligatures` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
+
+The heading menu left the Home ribbon; headings remain in the block selector and the Inspector.
+
+## Insert
+
+| Group / control | Stable ID | Eligibility | Production owner | Status and issue |
+| --- | --- | --- | --- | --- |
+| Content / Image | `insert-image` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
+| Content / Table (split: insert, from clipboard) | `insert-table`, `table-from-clipboard` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
+| Content / Symbol | `insert-symbol` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
+| Structure / Page marker (split: insert, auto-increment, from PDF page) | `insert-page`, `page-auto-increment`, `page-from-pdf` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
+| Structure / Section break, Page break, Thematic break | `insert-section-break`, `insert-page-break`, `insert-thematic-break` | Editable | `StudioWindow.FormatCommands` | Implemented |
+| Links / Hyperlink, Anchor | `insert-link`, `insert-anchor` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
+
+## References
+
+| Group / control | Stable ID | Eligibility | Production owner | Status and issue |
+| --- | --- | --- | --- | --- |
+| Notes / Footnote | `insert-footnote` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
+| Notes / Endnote | `insert-endnote` | Editable | `StudioWindow.AuthoringRibbon` | Implemented; remaining scope in #264 |
+| Notes / Next note | `next-note` | Book | `RibbonGaps` | Missing, #381 |
+| Notes / Show notes | `show-notes` | Book | `RibbonGaps` | Missing, #382 |
+| Citations / Add citation | `add-citation` | Editable | `RibbonGaps` | Missing, #388 |
+| Citations / Zotero library | `citation-library` | Book | `RibbonGaps` | Missing, #387 |
+| Citations / Edit citation | `edit-citation` | Editable | `RibbonGaps` | Missing, #389 |
+| Citations / Link existing | `link-citation` | Editable | `RibbonGaps` | Missing, #390 |
+| Bibliography / Bibliography | `insert-bibliography` | Editable | `RibbonGaps` | Missing, #393 |
+| Bibliography / Citation style | `citation-style` | Book | `RibbonGaps` | Missing, #392 |
+| Bibliography / Refresh | `refresh-citations` | Editable | `RibbonGaps` | Missing, #394 |
+| Bibliography / Settings | `bibliography-settings` | Book | `RibbonGaps` | Missing, #392 |
+| Navigation / Contents | `generate-toc` | Book | `StudioWindow.AuthoringRibbon` | Implemented |
+| Navigation / TOC entry | `toc` | Book | `StudioWindow.AuthoringRibbon` | Implemented |
+| Navigation / Cross-reference | `insert-cross-reference` | Editable | `StudioWindow.AuthoringRibbon` | Implemented; remaining scope in #265 |
+| Captions & index / Caption | `insert-caption` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
+| Captions & index / Mark index entry | `insert-index-entry` | Editable | `StudioWindow.AuthoringRibbon` | Implemented; remaining scope in #266 |
+| Captions & index / List of figures | `list-of-figures` | Editable | `RibbonGaps` | Missing, #397 |
+| Captions & index / Insert index | `insert-index` | Editable | `RibbonGaps` | Missing, #398 |
+| Zotero / Connect | `zotero-connect` | Always | `RibbonGaps` | Missing, #384 |
+| Zotero / Unlink citations | `unlink-citations` | Editable | `RibbonGaps` | Missing, #395 |
+
+No citation, bibliography or Zotero state is fabricated: the placeholders never report a connection, a library or a result.
+
+## Known presentation gaps
+
+- Collapsed groups still show a truncated caption at narrow widths; the full caption is in the tooltip and accessible name ([#355](https://github.com/VasoliChatGPTOrg/BookProof/issues/355)).
+- New commands reuse existing glyphs until their own are drawn ([#356](https://github.com/VasoliChatGPTOrg/BookProof/issues/356)).

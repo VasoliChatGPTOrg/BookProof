@@ -15,6 +15,11 @@ internal static class RibbonGaps
 {
     internal static RibbonGap[] Create() =>
     [
+        new( "font-size-increase", UiText.RibbonIncreaseFontSize, UiText.Home, RibbonEligibility.Selection, 370 ),
+        new( "font-size-decrease", UiText.RibbonDecreaseFontSize, UiText.Home, RibbonEligibility.Selection, 370 ),
+        new( "small-caps", UiText.RibbonSmallCaps, UiText.Home, RibbonEligibility.Selection, 371 ),
+        new( "dash-variants", UiText.RibbonDashVariants, UiText.Home, RibbonEligibility.Editable, 372 ),
+        new( "quote-pairs", UiText.RibbonQuotePairs, UiText.Home, RibbonEligibility.Editable, 373 ),
         new( "next-note", UiText.RibbonNextNote, UiText.RibbonReferences, RibbonEligibility.Book, 381 ),
         new( "show-notes", UiText.RibbonShowNotes, UiText.RibbonReferences, RibbonEligibility.Book, 382 ),
         new( "add-citation", UiText.RibbonAddCitation, UiText.RibbonReferences, RibbonEligibility.Editable, 388 ),
