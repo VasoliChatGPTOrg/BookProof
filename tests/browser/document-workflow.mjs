@@ -9,6 +9,15 @@ const DRAFT = '<!-- Change to undo -->';
 const EDIT = '<!-- Browser edit persisted -->';
 const OPEN_TIMEOUT_MS = 120_000;
 const COMMAND_TIMEOUT_MS = 15_000;
+const WORKSPACE_PAINT_MS = 4_000;
+const MENU_PAINT_MS = 300;
+const SEARCH_PAINT_MS = 500;
+const DESKTOP = { width: 1440, height: 900 };
+// These controls are on the canvas. Positions refer to the fixed desktop viewport above.
+const APP_MENU = { x: 20, y: 16 };
+const OPEN_EPUB = { x: 80, y: 148 };
+const EXPORT_EPUB = { x: 80, y: 296 };
+const SEARCH = { x: 1290, y: 16 };
 const MIB = 1024 * 1024;
 const LARGE_CHAPTER_COUNT = 40;
 const LARGE_CHAPTER_PARAGRAPHS = 256;
@@ -44,24 +53,33 @@ function xhtml(title, body) {
     return `<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="en"><head><title>${title}</title></head><body>${body}</body></html>`;
 }
 
+async function chooseBookAction(page, action) {
+    await page.mouse.click(APP_MENU.x, APP_MENU.y);
+    await page.waitForTimeout(MENU_PAINT_MS);
+    await page.mouse.click(action.x, action.y);
+}
+
 async function command(page, label) {
-    await page.keyboard.press('Control+Shift+P');
-    await page.keyboard.insertText(label);
-    // The palette ranks and selects matches as its TextBox changes.
-    await page.waitForTimeout(250);
+    await page.mouse.click(SEARCH.x, SEARCH.y);
+    await page.waitForTimeout(SEARCH_PAINT_MS);
+    await page.keyboard.type(label);
+    await page.waitForTimeout(SEARCH_PAINT_MS);
     await page.keyboard.press('Enter');
 }
 
 async function openEpub(page, name, bytes) {
-    const pick = page.waitForEvent('filechooser', { timeout: COMMAND_TIMEOUT_MS });
-    await command(page, 'Open EPUB');
-    await (await pick).setFiles({ name, mimeType: 'application/epub+zip', buffer: bytes });
+    const [picker] = await Promise.all([
+        page.waitForEvent('filechooser', { timeout: COMMAND_TIMEOUT_MS }),
+        chooseBookAction(page, OPEN_EPUB)
+    ]);
+    await picker.setFiles({ name, mimeType: 'application/epub+zip', buffer: bytes });
 }
 
 async function exportEpub(page) {
-    const pending = page.waitForEvent('download', { timeout: OPEN_TIMEOUT_MS });
-    await command(page, 'Export EPUB');
-    const download = await pending;
+    const [download] = await Promise.all([
+        page.waitForEvent('download', { timeout: OPEN_TIMEOUT_MS }),
+        chooseBookAction(page, EXPORT_EPUB)
+    ]);
     assert.equal(await download.failure(), null);
     const stream = await download.createReadStream();
     const chunks = [];
@@ -76,12 +94,11 @@ async function waitForCanvas(page, url) {
     await page.goto(url);
     await page.waitForSelector('canvas', { timeout: OPEN_TIMEOUT_MS });
     // The browser mounts the canvas before the native workspace's first paint.
-    await page.waitForTimeout(4_000);
-    await page.mouse.click(450, 240);
+    await page.waitForTimeout(WORKSPACE_PAINT_MS);
 }
 
 export async function exerciseDocuments(browser, engine, url, shots) {
-    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true });
+    const context = await browser.newContext({ viewport: DESKTOP, acceptDownloads: true });
     await context.addInitScript(() => {
         // Use Avalonia's standard file-input/download fallback so Playwright can drive the chooser.
         delete globalThis.showOpenFilePicker;
@@ -133,6 +150,12 @@ export async function exerciseDocuments(browser, engine, url, shots) {
         assert.deepEqual(errors, [], 'Browser document workflow reported runtime errors');
         assert.deepEqual(uploads, [], 'Browser document workflow made a cross-origin or upload request');
         return { engine, exportedBytes: first.bytes.length, memory };
+    } catch (error) {
+        await page.screenshot({ path: join(shots, `${engine}-document-failure.png`) });
+        if (errors.length) {
+            throw new Error(`Browser runtime reported: ${errors.join(' | ')}`, { cause: error });
+        }
+        throw error;
     } finally {
         await context.close();
     }
