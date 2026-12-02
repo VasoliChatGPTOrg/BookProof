@@ -517,6 +517,10 @@
   <Style Selector="ToggleButton:checked Border.studio-check-box Path">
     <Setter Property="Stroke" Value="{DynamicResource Studio.Surface}" />
   </Style>
+  <Style Selector="Border.studio-choice-value">
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
+    <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
+  </Style>
   <Style Selector="Border.studio-layout-schematic">
     <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />

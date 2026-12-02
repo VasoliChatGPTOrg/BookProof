@@ -35,7 +35,7 @@ public sealed partial class StudioWindow
             button.Click += ( _, _ ) => flyout.Hide();
             tiles.Children.Add( button );
         }
-        return GalleryTrigger( UiText.ApplicationTheme, "system-theme", flyout );
+        return ChoiceTrigger( UiText.ApplicationTheme, flyout, () => UiText.Caption( StudioAppearance.Current ) );
     }
 
     private Button ReadingGallery()
@@ -54,7 +54,7 @@ public sealed partial class StudioWindow
         var settings = Cmd( "reading-settings", UiText.ReadingSettings, "settings" );
         settings.Click += ( _, _ ) => flyout.Hide();
         panel.Children.Add( settings );
-        return GalleryTrigger( UiText.RibbonReadingStyle, "book", flyout );
+        return ChoiceTrigger( UiText.RibbonReadingStyle, flyout, () => ReadingCaption( _runtime.Reading.Current.Scheme ) );
     }
 
     private static readonly ( string Id, ReadingScheme Scheme )[] ReadingSchemes =
@@ -70,6 +70,31 @@ public sealed partial class StudioWindow
         ReadingScheme.Sepia => UiText.ReadingSepia,
         _ => UiText.FollowBookCss
     };
+
+    private readonly List<Action> _choiceValueUpdates = [];
+
+    /// <summary>
+    /// A labelled choice of the ribbon that shows its current value like a drop-down list and opens a gallery of the
+    /// alternatives.
+    /// </summary>
+    private Button ChoiceTrigger( string label, Flyout flyout, Func<string> current )
+    {
+        var value = ChromeText( current() );
+        var trigger = new Button
+        {
+            Content = Row( ChromeText( label, "muted" ), new Border
+            {
+                Child = Row( value, Glyph( "chevron-down" ) ),
+                Classes = { "studio-choice-value" }
+            } ),
+            Flyout = flyout,
+            Classes = { "studio-command", "studio-ribbon-small", "studio-choice-trigger" }
+        };
+        Describe( trigger, label );
+        _choiceValueUpdates.Add( () => value.Text = current() );
+        flyout.Closed += ( _, _ ) => value.Text = current();
+        return trigger;
+    }
 
     private static Button GalleryTrigger( string label, string icon, Flyout flyout )
     {

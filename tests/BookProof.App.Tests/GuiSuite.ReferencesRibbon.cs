@@ -218,6 +218,17 @@ internal sealed partial class GuiSuite
         Check( studio.State.ShowBlockBoundaries == !blocks && Option( "show-blocks" ).IsChecked == !blocks, "Block boundaries did not follow its command" );
         Execute( studio, "toggle-page-markers" );
         Check( Option( "toggle-page-markers" ).IsChecked == ( studio.State.PageBreaks != PageBreakDisplay.Hidden ), "Page markers show a stale state" );
+
+        // The appearance choices read like drop-down lists: their label and the value in use.
+        string Shown( string label ) => studio.Ribbon.GetVisualDescendants().OfType<Button>()
+            .Single( trigger => trigger.Classes.Contains( "studio-choice-trigger" ) && AutomationProperties.GetName( trigger ) == label )
+            .GetVisualDescendants().OfType<Border>().Single( value => value.Classes.Contains( "studio-choice-value" ) )
+            .GetVisualDescendants().OfType<TextBlock>().Single().Text!;
+        Check( Shown( UiText.ApplicationTheme ) == UiText.Caption( StudioAppearance.Current ), "The application theme choice does not show the theme in use: " + Shown( UiText.ApplicationTheme ) );
+        var reading = Shown( UiText.RibbonReadingStyle );
+        Execute( studio, "reading-sepia" );
+        Check( Shown( UiText.RibbonReadingStyle ) != reading && Shown( UiText.RibbonReadingStyle ).Length > 0, "The reading style choice kept its previous value" );
+        Execute( studio, "reading-book" );
         studio.CloseTestSession();
     } );
 
