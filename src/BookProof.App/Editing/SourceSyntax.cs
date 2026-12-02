@@ -8,7 +8,7 @@ namespace BookProof.App.Editing;
 
 internal enum SourceGrammar
 {
-    PlainText, Xml, Css
+    PlainText, Xml, Xhtml, Css
 }
 
 /// <summary>Reuse the editor's bundled grammars with immutable, theme-specific token colors.</summary>
@@ -18,7 +18,9 @@ internal static class SourceSyntax
     internal static readonly string[] Roles = [ "Text", "Comment", "Keyword", "Tag", "Attribute", "String", "Entity", "Error", "Punctuation" ];
 
     internal static SourceGrammar GrammarFor( BookResource resource ) => resource.Group == ResourceGroup.Styles ? SourceGrammar.Css :
-        resource.IsContent || resource.MediaType.EndsWith( "xml", StringComparison.OrdinalIgnoreCase ) ? SourceGrammar.Xml : SourceGrammar.PlainText;
+        resource.IsContent ? SourceGrammar.Xhtml :
+        resource.MediaType.EndsWith( "/xml", StringComparison.OrdinalIgnoreCase ) ||
+        resource.MediaType.EndsWith( "+xml", StringComparison.OrdinalIgnoreCase ) ? SourceGrammar.Xml : SourceGrammar.PlainText;
 
     internal static IHighlightingDefinition Get( SourceGrammar language, IReadOnlyDictionary<string, Color> palette )
     {
@@ -27,25 +29,26 @@ internal static class SourceSyntax
         {
             if ( Cache.TryGetValue( key, out var cached ) )
                 return cached;
-            var resource = language switch
+            var document = ReadGrammar( language == SourceGrammar.Css ? "CSS" : "XML", language );
+            var grammar = document.Root!;
+            if ( language == SourceGrammar.Css )
             {
-                SourceGrammar.Xml => "XML-Mode",
-                SourceGrammar.Css => "CSS-Mode",
-                _ => throw new ArgumentOutOfRangeException( nameof( language ) )
-            };
-            using var stream = typeof( TextEditor ).Assembly.GetManifestResourceStream( "AvaloniaEdit.Highlighting.Resources." + resource + ".xshd" ) ?? throw new InvalidDataException( UiText.Format( UiText.BundledSourceGrammarIsMissing, language.ToString().ToUpperInvariant() ) );
-            var document = XDocument.Load( stream, LoadOptions.PreserveWhitespace );
-            XNamespace ns = "http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008";
-            foreach ( var color in document.Root!.Elements( ns + "Color" ) )
+                EmbeddedSourceSyntax.ExtendCss( grammar );
+            }
+            else
+            {
+                EmbeddedSourceSyntax.ExtendXml( grammar, language == SourceGrammar.Xhtml ? ReadGrammar( "CSS", language ).Root : null );
+            }
+            foreach ( var color in grammar.Elements( grammar.Name.Namespace + "Color" ) )
             {
                 var role = ( string? ) color.Attribute( "name" ) switch
                 {
                     "Comment" => "Comment",
                     "CData" or "AttributeValue" or "String" => "String",
-                    "DocType" or "XmlDeclaration" or "Value" => "Keyword",
-                    "XmlTag" or "Selector" => "Tag",
+                    "DocType" or "XmlDeclaration" or "Value" or "Namespace" => "Keyword",
+                    "XmlTag" or "Selector" or "CssFunction" => "Tag",
                     "AttributeName" or "Property" => "Attribute",
-                    "Entity" or "Class" => "Entity",
+                    "Entity" or "Class" or "CssDimension" => "Entity",
                     "BrokenEntity" => "Error",
                     "CurlyBraces" or "Colon" => "Punctuation",
                     _ => "Text"
@@ -60,5 +63,12 @@ internal static class SourceSyntax
             } );
             return Cache[ key ] = HighlightingLoader.Load( reader, HighlightingManager.Instance );
         }
+    }
+
+    private static XDocument ReadGrammar( string name, SourceGrammar language )
+    {
+        using var stream = typeof( TextEditor ).Assembly.GetManifestResourceStream( $"AvaloniaEdit.Highlighting.Resources.{name}-Mode.xshd" )
+            ?? throw new InvalidDataException( UiText.Format( UiText.BundledSourceGrammarIsMissing, language.ToString().ToUpperInvariant() ) );
+        return XDocument.Load( stream, LoadOptions.PreserveWhitespace );
     }
 }
