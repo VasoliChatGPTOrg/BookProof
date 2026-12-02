@@ -623,7 +623,9 @@ internal sealed partial class CoreSuite
                     output.Write( bytes );
                 }
             }
-            var book = await Book.LoadBytesAsync( "catalog.epub", memory.ToArray() );
+            memory.Position = 0;
+            var book = await Book.LoadStreamAsync( "catalog.epub", memory );
+            Check( book.SourcePath is null && book.OriginalContent.SequenceEqual( memory.ToArray() ), "Stream loading changed the selected EPUB bytes" );
             var catalog = book.GetResourceCatalog();
             Check( catalog.Count == book.Resources.Count && catalog.Select( r => r.Path ).Distinct().Count() == catalog.Count );
             Check( catalog.All( resource => resource == book.GetResource( resource.Path ) ) && book.FindResource( "missing.txt" ) is null );

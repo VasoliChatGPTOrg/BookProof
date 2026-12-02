@@ -98,12 +98,19 @@ and differs in three seams only: `App.Desktop.cs` (lifetime and window chrome), 
 dotnet workload install wasm-tools wasm-tools-net10
 python3 scripts/publish_browser.py --output artifacts/browser      # static site and versioned ZIP
 python3 -m http.server --directory artifacts/browser/site          # then open http://localhost:8000/?demo
-node tests/browser/smoke.mjs artifacts/browser/site                # Chromium at desktop, tablet and phone sizes
+node tests/browser/smoke.mjs artifacts/browser/site                # install Playwright and fflate in tests/browser first
 dotnet run --project tests/BookProof.SingleView.Tests -c Release   # headless single-view checks
 ```
 
 The browser smoke test serves the site under `/BookProof/app/`, as GitHub Pages does, and fails on
 runtime errors, failed or cross-origin requests, a blank canvas or an unresponsive application menu.
-It does not yet edit, save or export a book. `dotnet publish src/BookProof.Android -c Release` needs
+It also uses the browser picker to open a local EPUB, type and undo a draft edit, export the
+committed text as an EPUB download, and reopen it in a fresh workspace. The workflow checks that
+file bytes do not leave the browser, exercises touch input and theme switching, and records a
+separate result for each installed Playwright engine. Engines unavailable on the runner are
+reported as skipped. Chromium records V8 heap and backing-storage use before and after opening and
+exporting a larger EPUB in the `smoke.json` artifact. Those counters describe the JavaScript runtime
+and its backing storage, including memory beyond the JavaScript heap, as reported by Chromium.
+`dotnet publish src/BookProof.Android -c Release` needs
 the `android` workload, a JDK and the Android SDK; `dotnet build src/BookProof.iOS` needs macOS with
 Xcode and the `ios` workload, and a device build additionally needs the owner's signing identity.
