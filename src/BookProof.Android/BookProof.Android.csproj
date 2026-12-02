@@ -13,8 +13,8 @@
     <ApplicationDisplayVersion Condition="'$(BuildVersion)' != ''">$(BuildVersion)</ApplicationDisplayVersion>
     <AndroidPackageFormat>apk</AndroidPackageFormat>
     <RuntimeIdentifiers>android-arm64;android-x64</RuntimeIdentifiers>
-    <!-- Preferences, options binding and some bindings use reflection, so nothing is trimmed away. -->
-    <PublishTrimmed>false</PublishTrimmed>
+    <!-- Preferences, options binding and some bindings use reflection, so only the platform's own assemblies are trimmed. -->
+    <TrimMode>partial</TrimMode>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../BookProof.SingleView/BookProof.SingleView.csproj" />
