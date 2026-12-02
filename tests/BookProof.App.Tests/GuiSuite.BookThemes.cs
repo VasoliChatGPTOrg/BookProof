@@ -76,10 +76,19 @@ internal sealed partial class GuiSuite
             var library = OpenRibbonGroup( styles, UiText.RibbonLibrary );
             Check( new[] { "import-styles", "export-styles" }.All( id => studio.Commands[ id ].Any( control => library.GetLogicalDescendants().Contains( control ) ) ),
                 "The style library lost import or export" );
-            // Promoting a selection is a style action beside the active style; the stylesheet and themes open from EPUB and Design.
+            // Promoting a selection is an action of the shared gallery's footer, not a second control beside the active style.
             var activeStyle = OpenRibbonGroup( SelectRibbonPage( studio, StudioRibbonTab.Home ), UiText.RibbonActiveStyle );
-            var actions = activeStyle.GetLogicalDescendants().OfType<Button>().Single( button => AutomationProperties.GetName( button ) == UiText.RibbonStyleActions );
-            Check( actions.Flyout is MenuFlyout choices && choices.Items.OfType<MenuItem>().Select( item => item.Tag ).SequenceEqual( new[] { "update-style-from-selection", "style-from-selection" } ) );
+            var expand = activeStyle.GetVisualDescendants().OfType<Button>().Single( button => button.Tag is Flyout );
+            var expanded = ( Flyout ) expand.Tag!;
+            expand.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            Dispatcher.UIThread.RunJobs();
+            var footer = ( ( Control ) expanded.Content! ).GetLogicalDescendants().OfType<Button>()
+                .Where( action => action.Classes.Contains( "studio-gallery-list-action" ) )
+                .Select( action => ( string ) action.Tag! )
+                .ToArray();
+            Check( footer.SequenceEqual( [ "new-style", "style-from-selection", "update-style-from-selection", "modify-style", "clear-formatting" ] ), "The gallery footer does not offer the style actions: " + string.Join( ", ", footer ) );
+            expanded.Hide();
+            Check( activeStyle.GetLogicalDescendants().OfType<Button>().All( button => button.Flyout is not MenuFlyout ), "Active style still has a separate style actions menu" );
             SelectRibbonPage( studio, StudioRibbonTab.Home );
             Check( family.Focus(), "The Home font choice could not receive focus" );
             KeyStroke( studio, Key.F, RawInputModifiers.Control, PhysicalKey.F, "f" );

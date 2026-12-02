@@ -148,6 +148,7 @@ public sealed partial class StudioWindow
             }
         }
         ShowCommandToggle( "proof-live", State.Proofing.Live );
+        ShowInspectorTableActions();
         foreach ( var update in _choiceValueUpdates )
         {
             update();

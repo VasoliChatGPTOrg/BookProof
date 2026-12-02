@@ -89,6 +89,24 @@ internal sealed partial class GuiSuite
         } );
     }
 
+    private void InspectorTableActions() => Test( "The Inspector offers table actions only while the selection is inside a table",
+        () =>
+    {
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>T</title></head><body><p>Plain text</p><table><tr><td>Cell text</td></tr></table></body></html>";
+        var studio = OpenRevisionSource( source );
+        var actions = Find<StackPanel>( studio, "StudioInspectorTableActions" );
+        PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Plain text", 2 );
+        Settle( studio );
+        Check( !actions.IsVisible, "Table actions are offered outside a table" );
+        PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Cell text", 2 );
+        Settle( studio );
+        Check( actions.IsVisible && actions.Children.OfType<Button>().All( action => action.IsEnabled ), "Table actions are missing inside a table: " + studio.GlobalStatus.Text );
+        PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Plain text", 2 );
+        Settle( studio );
+        Check( !actions.IsVisible && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source, "Leaving the table kept its actions or changed the document" );
+        studio.CloseTestSession();
+    } );
+
     private void CheckInsertCaption()
     {
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Captions</title></head><body>"

@@ -7524,4 +7524,7 @@ Predlog: {4}</value>
   <data name="ShowBookContents" xml:space="preserve">
     <value>Sadržaj knjige</value>
   </data>
+  <data name="CreateStyleFromSelection" xml:space="preserve">
+    <value>Napravi stil od selekcije</value>
+  </data>
 </root>

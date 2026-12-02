@@ -2,13 +2,19 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private Control TableEditingControls() => new StackPanel
+    private StackPanel? _inspectorTableActions;
+
+    /// <summary>The Inspector's table actions, shown only while the selection is inside a table.</summary>
+    private Control TableEditingControls() => _inspectorTableActions = Named( "StudioInspectorTableActions", new StackPanel
     {
+        IsVisible = false,
         Children =
         {
             Cmd( "table-row-below", UiText.AddTableRowBelow, "table" ), Cmd( "table-column-after", UiText.AddTableColumnAfter, "table" )
         }
-    };
+    } );
+
+    private void ShowInspectorTableActions() => _inspectorTableActions?.IsVisible = ContextUnavailable( StudioRibbonTab.Table ) is null;
 
     private async Task EditTableCommandAsync( string id )
     {

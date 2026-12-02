@@ -42,7 +42,8 @@ public sealed partial class StudioWindow
         Group( UiText.RibbonActiveStyle,
             0,
             _ribbon.QuickGallery,
-            Column( RibbonIconMenu( UiText.RibbonStyleActions, "stylesheet", ( UiText.RibbonUpdateFromSelection, "update-style-from-selection" ), ( UiText.CreateStyle, "style-from-selection" ) ) ) ),
+            // Style actions live in the gallery's own footer and card menus; the group only opens the Styles panel beside it.
+            Column( IconCommand( "toggle-panel:styles", UiText.Styles, "layers" ) ) ),
         Group( UiText.TypographyGroup,
             4,
             Column( Row( RibbonIconMenu( UiText.RibbonChangeCase, "change-case", ( UiText.RibbonSentenceCase, "case-sentence" ), ( UiText.RibbonLowercase, "case-lower" ), ( UiText.RibbonUppercase, "case-upper" ) ),
@@ -57,7 +58,9 @@ public sealed partial class StudioWindow
         Group( UiText.RibbonDefinitions,
             1,
             Column( Row( RibbonSmall( "new-style", UiText.NewStyle, "plus" ), IconCommand( "duplicate-style", UiText.DuplicateStyle, "copy" ), IconCommand( "rename-style", UiText.RibbonRename, "change-case" ) ),
-                Row( RibbonSmall( "modify-style", UiText.RibbonModify, "edit" ), IconCommand( "find-style-instances", UiText.RibbonFindInstances, "search" ), IconCommand( "delete-style", UiText.RibbonDelete, "trash" ) ) ) ),
+                Row( RibbonSmall( "modify-style", UiText.RibbonModify, "edit" ), IconCommand( "find-style-instances", UiText.RibbonFindInstances, "search" ), IconCommand( "delete-style", UiText.RibbonDelete, "trash" ) ) ),
+            // Promotion from the selection is definition work: it stays with the definitions, and in the gallery footer.
+            RibbonIconMenu( UiText.RibbonStyleActions, "stylesheet", ( UiText.RibbonUpdateFromSelection, "update-style-from-selection" ), ( UiText.CreateStyle, "style-from-selection" ) ) ),
         Group( UiText.RibbonOptimization,
             0,
             RibbonLarge( "optimize-styles", UiText.OptimizeStyles, "sparkle" ),

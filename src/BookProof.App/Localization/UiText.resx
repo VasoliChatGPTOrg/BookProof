@@ -7524,4 +7524,7 @@ Suggestion: {4}</value>
   <data name="ShowBookContents" xml:space="preserve">
     <value>Book contents</value>
   </data>
+  <data name="CreateStyleFromSelection" xml:space="preserve">
+    <value>Create a style from the selection</value>
+  </data>
 </root>

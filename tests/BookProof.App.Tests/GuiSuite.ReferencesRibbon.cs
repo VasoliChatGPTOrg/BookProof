@@ -96,6 +96,14 @@ internal sealed partial class GuiSuite
         Choose( BookSide.Revision, EditorView.Split );
         Check( Shown( BookSide.Revision ) == EditorView.Split && Shown( BookSide.Original ) == EditorView.Code, "The panes do not keep independent modes" );
         Check( Enum.GetValues<EditorView>().All( view => AutomationProperties.GetName( Mode( BookSide.Revision, view ) ) is { Length: > 0 } ), "A pane mode has no accessible name" );
+        // The editing workspace keeps the same three icons in its single pane header, exactly one of them checked.
+        Execute( studio, "mode-edit" );
+        Settle( studio );
+        Choose( BookSide.Revision, EditorView.Code );
+        Check( Shown( BookSide.Revision ) == EditorView.Code && studio.State.Editor == EditorView.Code, "The editing pane did not switch from its own header" );
+        Choose( BookSide.Revision, EditorView.Design );
+        Check( Shown( BookSide.Revision ) == EditorView.Design && Enum.GetValues<EditorView>().Count( view => Mode( BookSide.Revision, view ).IsChecked == true ) == 1,
+            "The editing pane shows more than one mode as chosen" );
         Check( booksPreserved(), "Switching a pane mode changed a book" );
         studio.CloseTestSession();
     } );

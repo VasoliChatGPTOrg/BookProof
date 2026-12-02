@@ -206,6 +206,8 @@ public sealed partial class StudioWindow
         return GalleryWithActions( panel,
             flyout,
             ( NewStyleCommand, UiText.CreateAStyle, "plus" ),
+            ( "style-from-selection", UiText.CreateStyleFromSelection, "new-document" ),
+            ( "update-style-from-selection", UiText.UpdateStyleFromSelection, "refresh" ),
             ( ModifyStyleCommand, UiText.ManageStyles, "layers" ),
             ( "clear-formatting", UiText.RibbonClearFormatting, "clear-formatting" ) );
     }
