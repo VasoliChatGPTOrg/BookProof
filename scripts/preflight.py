@@ -159,7 +159,7 @@ class Probes:
         body = json.dumps({'jsonrpc': '2.0', 'id': 1, 'method': 'initialize', 'params': {
             'protocolVersion': '2025-03-26', 'capabilities': {}, 'clientInfo': {'name': 'preflight', 'version': '1'}}}).encode()
         request = urllib.request.Request(DOCS_MCP_URL, data=body, method='POST', headers={
-            'Content-Type': 'application/json', 'Accept': 'application/json, text/event-stream'})
+            'Content-Type': 'application/json', 'Accept': 'application/json, text/event-stream', 'User-Agent': 'mcp-preflight/1'})
         try:
             with urllib.request.urlopen(request, timeout=PROBE_TIMEOUT_SECONDS) as response:
                 answered = 'serverInfo' in response.read(4096).decode('utf-8', 'replace')

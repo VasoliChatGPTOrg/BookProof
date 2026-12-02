@@ -104,7 +104,7 @@ Verified in a Linux cloud container with `python3 scripts/preflight.py --task gu
 | Release build | Working, zero warnings |
 | Headless rendering | Working: real `StudioWindow` captures with manifest and control reports |
 | Native desktop | Unavailable: the container is headless |
-| Avalonia Build MCP | Blocked: `docs-mcp.avaloniaui.net` is not allowed by the container's network policy |
+| Avalonia Build MCP | The server answers `initialize` and lists its eight tools after the owner allowed `docs-mcp.avaloniaui.net`; use through the agent client is unverified until a new session loads `.mcp.json` |
 | Avalonia DevTools MCP | Not installed: paid, awaiting an owner decision |
 
 This table is a dated record, not a claim about any other workspace; run the preflight for the current state.
