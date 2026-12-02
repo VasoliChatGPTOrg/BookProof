@@ -98,6 +98,7 @@ internal sealed partial class GuiSuite : IDisposable
         IdentityAndLayouts();
         LanguageAndSource();
         ThemeAndPdf();
+        MixedSourceSyntax();
         ContrastChecks();
         KeyboardChecks();
         InterfaceLanguageChecks();

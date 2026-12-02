@@ -403,7 +403,13 @@ public sealed partial class StudioWindow
         var book = Session.Project.After;
         if ( book is null )
             return;
-        var path = await SaveLivePathAsync( FilePatterns.ExportBookFileName( book.Name, State.Mode ), FilePatterns.Epub );
+        var name = FilePatterns.ExportBookFileName( book.Name, State.Mode );
+        if ( OperatingSystem.IsBrowser() )
+        {
+            await ExportBrowserBookAsync( name );
+            return;
+        }
+        var path = await SaveLivePathAsync( name, FilePatterns.Epub );
         if ( path is null )
             return;
         await ExportRevisionToAsync( path );

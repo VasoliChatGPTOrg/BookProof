@@ -6,9 +6,10 @@ import { createServer } from 'node:http';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { createRequire } from 'node:module';
+import { exerciseDocuments } from './document-workflow.mjs';
 
 // CommonJS resolution also finds a globally installed Playwright.
-const { chromium, devices } = createRequire(import.meta.url)('playwright');
+const { chromium, firefox, webkit, devices } = createRequire(import.meta.url)('playwright');
 
 const [site, shots = 'artifacts/browser-smoke'] = process.argv.slice(2);
 if (!site) throw new Error('Pass the published site directory.');
@@ -61,7 +62,11 @@ async function visit(name, contextOptions) {
 
     // The application menu button is the first control of the header in every layout; opening it must repaint the view.
     const viewport = page.viewportSize();
-    await page.mouse.click(APPLICATION_MENU.x, APPLICATION_MENU.y);
+    if (contextOptions.hasTouch) {
+        await page.touchscreen.tap(APPLICATION_MENU.x, APPLICATION_MENU.y);
+    } else {
+        await page.mouse.click(APPLICATION_MENU.x, APPLICATION_MENU.y);
+    }
     await page.waitForTimeout(SETTLE_MS);
     const switched = await page.screenshot({ path: join(shots, `${name}-menu.png`) });
 
@@ -80,8 +85,29 @@ const results = [
     await visit('tablet-portrait', { ...devices['iPad Pro 11'] }),
     await visit('phone', { ...devices['Pixel 7'] })
 ];
+const requestedEngines = new Set((process.env.BOOKPROOF_BROWSER_ENGINES ?? 'chromium').split(' '));
+const documentRuns = [];
+for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
+    if (!requestedEngines.has(engine)) {
+        documentRuns.push({ engine, status: 'skipped', reason: 'Playwright engine unavailable or not selected' });
+        console.log(`SKIP ${engine}: Playwright engine unavailable or not selected`);
+        continue;
+    }
+    let browser;
+    try {
+        browser = await type.launch();
+        const result = await exerciseDocuments(browser, engine, `${origin}${BASE}`, shots);
+        documentRuns.push({ status: 'passed', ...result });
+        console.log(`PASS ${engine}: ${JSON.stringify(result)}`);
+    } catch (error) {
+        failures.push(`${engine}: ${error.stack ?? error}`);
+        documentRuns.push({ engine, status: 'failed' });
+    } finally {
+        await browser?.close();
+    }
+}
 server.close();
-await writeFile(join(shots, 'smoke.json'), JSON.stringify({ base: BASE, results, failures }, null, 2));
+await writeFile(join(shots, 'smoke.json'), JSON.stringify({ base: BASE, results, documentRuns, failures }, null, 2));
 for (const failure of failures) console.error('FAIL ' + failure);
 console.log(`${results.length} browser layouts visited; ${failures.length} failures.`);
 process.exit(failures.length ? 1 : 0);

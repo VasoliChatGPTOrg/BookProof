@@ -19,7 +19,7 @@ public sealed partial class StudioWindow
         if ( resource is null )
             return UiText.UseCodeOrSplitInATextualBookResource;
         var grammar = SourceSyntax.GrammarFor( resource );
-        if ( command == "source-match-tag" && grammar != SourceGrammar.Xml || command == "source-match-bracket" && grammar == SourceGrammar.PlainText )
+        if ( command == "source-match-tag" && grammar is not ( SourceGrammar.Xml or SourceGrammar.Xhtml ) || command == "source-match-bracket" && grammar == SourceGrammar.PlainText )
             return UiText.MatchingTagsRequiresXMLOrXHTMLSource;
         if ( command == "source-replace" && Session.Open( State.ActiveSide, State.ActivePath ).ReadOnly )
             return UiText.ThisSourceIsReadOnlyUseFindToInspect;

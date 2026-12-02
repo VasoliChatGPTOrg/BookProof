@@ -1,5 +1,19 @@
 # Verification and architecture checkpoint
 
+## December checkpoint
+
+[Build 706](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/46985315860)
+verified `96d6f4ca` with strict Release, 365 Core, 586 GUI and five single-view
+checks. The browser site and all desktop distributions were published.
+[Windows x64](https://github.com/VasoliChatGPTOrg/BookProof/releases/download/build-0.3.0.706/BookProof-0.3.0.706-win-x64.exe)
+
+#235 and #353 are closed with native and desktop verification respectively.
+The [December review](../quality/2026-12-review.md) records the measured snapshot
+and the two dependency and persistence findings. GitHub Issues owns active
+assignments and verification for later work.
+
+## November checkpoint archive
+
 Active #235 follow-up: 0.3.0.502's native retest confirms the embedded apphost
 signature is not a valid resource seal for the generated app bundle. Replace the
 strict codesign gate with final-file SHA-256 verification, preserving per-copy

@@ -163,8 +163,22 @@ jobs:
           node-version: '22'
       - name: Smoke-test the site under its project path
         run: |
-          (cd tests/browser && npm install --no-save playwright && npx playwright install --with-deps chromium)
-          node tests/browser/smoke.mjs artifacts/browser/site artifacts/browser-smoke
+          (
+            cd tests/browser
+            npm install --no-save playwright fflate@0.8.2
+            npx playwright install --with-deps chromium
+            engines=chromium
+            for engine in firefox webkit; do
+              if npx playwright install --with-deps "$engine"; then
+                engines="$engines $engine"
+              else
+                echo "::notice::Skipping $engine because the Playwright engine or its dependencies are unavailable"
+              fi
+            done
+            echo "BOOKPROOF_BROWSER_ENGINES=$engines" >> "$GITHUB_ENV"
+          )
+      - name: Open, edit, undo and export in the browser
+        run: node tests/browser/smoke.mjs artifacts/browser/site artifacts/browser-smoke
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         continue-on-error: true

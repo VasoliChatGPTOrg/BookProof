@@ -1,3 +1,4 @@
+using System.Buffers;
 using System.IO.Compression;
 using System.Runtime.InteropServices;
 using System.Xml.Linq;
@@ -6,6 +7,7 @@ namespace BookProof.Core;
 
 public sealed partial class Book
 {
+    private const int StreamReadBufferBytes = 80 * 1024;
     private const long MaximumBookBytes = 512L * 1024 * 1024;
     public const long MaximumResourceBytes = 64L * 1024 * 1024;
 
@@ -21,6 +23,32 @@ public sealed partial class Book
         ct.ThrowIfCancellationRequested();
         CheckInputSize( bytes.LongLength );
         return LoadOwnedAsync( name, [ .. bytes ], sourcePath, ct );
+    }
+
+    /// <summary>Loads a selected file when the storage provider exposes a stream without a local path.</summary>
+    public static async Task<Book> LoadStreamAsync( string name, Stream stream, CancellationToken ct = default )
+    {
+        if ( stream.CanSeek )
+        {
+            CheckInputSize( stream.Length - stream.Position );
+        }
+        using var content = new MemoryStream();
+        var buffer = ArrayPool<byte>.Shared.Rent( StreamReadBufferBytes );
+        try
+        {
+            int read;
+            while ( ( read = await stream.ReadAsync( buffer.AsMemory(), ct ).ConfigureAwait( false ) ) > 0 )
+            {
+                CheckInputSize( content.Length + read );
+                content.Write( buffer, 0, read );
+            }
+        }
+        finally
+        {
+            ArrayPool<byte>.Shared.Return( buffer );
+        }
+        ct.ThrowIfCancellationRequested();
+        return await LoadOwnedAsync( name, ImmutableCollectionsMarshal.AsImmutableArray( content.ToArray() ), null, ct ).ConfigureAwait( false );
     }
 
     private static async Task<Book> LoadOwnedAsync( string name, ImmutableArray<byte> bytes, string? sourcePath, CancellationToken ct )

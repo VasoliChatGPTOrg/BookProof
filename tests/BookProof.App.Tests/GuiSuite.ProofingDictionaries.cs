@@ -34,6 +34,23 @@ internal sealed partial class GuiSuite
         Find<ComboBox>( unchanged, "DictionaryScope" ).SelectedIndex = 1;
         Check( Find<ListBox>( unchanged, "DictionaryEntries" ).Items.Count == 1 );
         InvokeTextDialogButton( unchanged, UiText.Cancel, cancelling );
+
+        var buffer = second.Session.Open( BookSide.Revision, "book.xhtml" );
+        const string draft = "<html><p>";
+        second.Session.UpdateDraft( buffer, draft );
+        var version = second.Session.ChangeVersion;
+        var ( stale, editing ) = OpenTextDialog<ProofingDictionariesDialog>( second, "manage-dictionaries" );
+        Find<ComboBox>( stale, "DictionaryScope" ).SelectedIndex = 1;
+        Find<ListBox>( stale, "DictionaryEntries" ).SelectedIndex = 0;
+        Find<Button>( stale, "DictionaryRemove" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        var settings = Path.Combine( Path.GetDirectoryName( second.Appearance.SettingsPath )!, "proofing-dictionary.json" );
+        ProofingTerm[] external = [ new( "fr", "café" ), new( "fr", "livre" ) ];
+        PreferenceFile.WriteJson( settings, external );
+        InvokeTextDialogButton( stale, UiText.Apply, editing );
+        Check( second.GlobalStatus.Text?.Contains( UiText.PersonalDictionaryChanged, StringComparison.Ordinal ) == true );
+        Check( File.ReadAllText( settings ).Contains( "livre", StringComparison.Ordinal ) && second.State.ProjectDictionary.Count == 0 );
+        Check( buffer.Draft == draft && buffer.Error is not null && second.Session.ChangeVersion == version &&
+            second.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
         second.CloseTestSession();
     }
 

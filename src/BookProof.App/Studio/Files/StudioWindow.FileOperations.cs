@@ -182,7 +182,12 @@ public sealed partial class StudioWindow
         }
     }
 
-    internal async Task ExportRevisionToAsync( string path )
+    internal Task ExportRevisionToAsync( string path )
+        => ExportRevisionAsync(
+            ( book, protectedPaths ) => EpubExport.ValidateDestination( book, path, protectedPaths ),
+            ( book, protectedPaths ) => Storage.WriteRevisionAsync( book, path, protectedPaths ) );
+
+    private async Task ExportRevisionAsync( Action<Book, string?[]> validateDestination, Func<Book, string?[], Task> export )
     {
         if ( FileWriteInProgress )
         {
@@ -194,7 +199,7 @@ public sealed partial class StudioWindow
         {
             var book = Session.Project.After ?? throw new BookOperationRefusedException( UiText.OpenARevisionEPUBFirst );
             var protectedPaths = ProtectedFileInputs();
-            EpubExport.ValidateDestination( book, path, protectedPaths );
+            validateDestination( book, protectedPaths );
             await Session.ApplyDraftsAsync();
             book = Session.Project.After!;
             await RefreshLiveAsync();
@@ -210,7 +215,7 @@ public sealed partial class StudioWindow
             }
 
             var version = Session.ChangeVersion;
-            await Storage.WriteRevisionAsync( book, path, protectedPaths );
+            await export( book, protectedPaths );
             GlobalStatus.Text = version == Session.ChangeVersion ? UiText.ReviewedEPUBExportedProjectSaveIsSeparate : UiText.ReviewedEPUBSnapshotExportedNewerChangesRemainUnsaved;
         } );
     }
@@ -442,14 +447,14 @@ public sealed partial class StudioWindow
     }
 
     internal Task OpenBookFromPathAsync( BookSide side, string path )
-        => ReplaceInputAsync( request => OpenBookAsync( side, path, request ) );
+        => ReplaceInputAsync( request => OpenBookAsync( side, token => _files.ReadBookAsync( path, token ), path, request ) );
 
-    private async Task OpenBookAsync( BookSide side, string path, LatestOperation.Ticket request )
+    private async Task OpenBookAsync( BookSide side, Func<CancellationToken, Task<Book>> read, string? path, LatestOperation.Ticket request )
     {
         if ( FileWriteInProgress )
             return;
         var session = Session;
-        var candidate = await _files.ReadBookAsync( path, request.Token );
+        var candidate = await read( request.Token );
         if ( !request.IsCurrent )
             return;
         if ( side == BookSide.Revision && !candidate.IsEpub )
@@ -464,7 +469,10 @@ public sealed partial class StudioWindow
         if ( !request.IsCurrent || !ReplacementSessionCurrent( session ) )
             return;
         await LoadBookAsync( side, candidate );
-        _runtime.RecentFiles.Remember( side == BookSide.Revision ? RecentFileKind.Revision : RecentFileKind.Original, path );
+        if ( path is not null )
+        {
+            _runtime.RecentFiles.Remember( side == BookSide.Revision ? RecentFileKind.Revision : RecentFileKind.Original, path );
+        }
     }
 
     internal Task OpenPdfFromPathAsync( string path )
@@ -670,9 +678,10 @@ public sealed partial class StudioWindow
         {
             var side = id == "open-original" ? BookSide.Original : BookSide.Revision;
             var title = side == BookSide.Revision ? UiText.OpenEpub : UiText.OpenOriginalBook;
-            return PickAndOpenAsync( title,
-                side == BookSide.Original ? FilePatterns.OriginalBook : [ FilePatterns.Epub ],
-                path => OpenBookFromPathAsync( side, path ) );
+            var patterns = side == BookSide.Original ? FilePatterns.OriginalBook : [ FilePatterns.Epub ];
+            return OperatingSystem.IsBrowser()
+                ? OpenBrowserBookAsync( side, title, patterns )
+                : PickAndOpenAsync( title, patterns, path => OpenBookFromPathAsync( side, path ) );
         } );
         _commandRouter.Register( "open-pdf", () => PickAndOpenAsync( UiText.OriginalPDF, [ FilePatterns.Pdf ], OpenPdfFromPathAsync ) );
         _commandRouter.Register( "save", () => SaveLiveAsync(), () => FileCommandUnavailable( "save" ) );

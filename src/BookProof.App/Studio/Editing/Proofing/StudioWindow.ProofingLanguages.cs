@@ -9,7 +9,9 @@ public sealed partial class StudioWindow
     {
         var sources = CaptureRevisionTextSources( book );
         var project = State.ProjectDictionary.ToArray();
-        var personal = _runtime.PersonalDictionary.Refresh();
+        var personal = await _runtime.PersonalDictionary.RefreshAsync( token );
+        if ( !Current() )
+            return;
         var disabled = State.DisabledProofingLanguages.ToArray();
         var packageLanguages = book.Metadata.Where( item => item.Name == "language" ).Select( item => item.Value ).ToArray();
         var languageTags = packageLanguages.Concat( project.Concat( personal ).Select( term => term.Language ) ).Concat( disabled ).ToArray();

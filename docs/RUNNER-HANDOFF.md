@@ -8,6 +8,13 @@ StudioWindow is the only production UI. Commit and push each completed change.
 
 ## Current state
 
+The [December checkpoint](design/LOOP-STATUS.md#december-checkpoint) records
+build 706, the verified Windows x64 download and the December quality review.
+Native Intel and Apple silicon verification closed #235 after checking the
+published 0.3.0.683 archives, and desktop build 703 verified and closed #353.
+
+## Earlier verification
+
 Priority follow-up #235: the user retested 0.3.0.502 on macOS x64. The launcher's
 strict codesign gate failed with `code has no resources but signature indicates
 they must be present`. The .NET apphost signature predates bundle construction;
