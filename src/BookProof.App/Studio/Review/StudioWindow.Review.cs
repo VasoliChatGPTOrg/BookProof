@@ -146,6 +146,7 @@ public sealed partial class StudioWindow
         }
 
         ShowCommandToggle( "show-blocks", State.ShowBlockBoundaries );
+        ShowCommandToggle( "toggle-page-markers", State.PageBreaks != PageBreakDisplay.Hidden );
         ShowCommandToggle( "show-formatting", State.ShowDirectFormatting, UiText.DirectFormattingHelp );
         ShowCommandToggle( "show-ocr-diffs", State.ShowOcrDifferences, UiText.OcrDifferencesHelp );
         ShowCommandToggle( UniformTypographyCommand, ActiveUniformComparison is not null, UiText.UniformTypographyHelp );

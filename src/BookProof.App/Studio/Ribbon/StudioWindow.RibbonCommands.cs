@@ -147,6 +147,7 @@ public sealed partial class StudioWindow
                 }
             }
         }
+        ShowCommandToggle( "proof-live", State.Proofing.Live );
         var count = Session.Buffers.Count( b => b.Modified );
         _status.ShowDrafts( count );
         foreach ( var button in ( Commands.GetValueOrDefault( "drafts" ) ?? [] ).OfType<Button>() )

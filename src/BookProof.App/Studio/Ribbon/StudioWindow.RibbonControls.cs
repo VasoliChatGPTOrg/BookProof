@@ -43,6 +43,19 @@ public sealed partial class StudioWindow
         return button;
     }
 
+    /// <summary>A display option of the ribbon: a check box that shows the option's real state beside its name.</summary>
+    private Button RibbonCheck( string id, string label )
+    {
+        var button = Cmd( id, label, checkable: true );
+        button.Content = Row( new Border
+        {
+            Child = Glyph( "accept" ),
+            Classes = { "studio-check-box" }
+        }, Text( label ) );
+        button.Classes.AddRange( [ "studio-ribbon-small", "studio-ribbon-check" ] );
+        return button;
+    }
+
     private Button RibbonLarge( string id, string label, string icon )
     {
         var button = Cmd( id, label );
@@ -115,7 +128,10 @@ public sealed partial class StudioWindow
         return split;
     }
 
-    private Control PresentationOptionsMenu() => Menu( UiText.Presentation,
+    private Control PresentationOptionsMenu() => RibbonIconMenu( UiText.Presentation,
+        "eye",
+        ( UiText.Continuous, "continuous" ),
+        ( UiText.RibbonPaginated, "pages" ),
         ( UiText.PageBreaksZigzag, "page-breaks-zigzag" ),
         ( UiText.PageBreaksLine, "page-breaks-line" ),
         ( UiText.PageBreaksHidden, "page-breaks-hidden" ),

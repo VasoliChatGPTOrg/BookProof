@@ -107,14 +107,16 @@ internal sealed partial class GuiSuite
             Check( studio.Ribbon.SelectedIndex == ribbonIndex && ReferenceEquals( Focused(), studio.Ribbon.SelectedItem ), "Left did not return to the previous ribbon tab" );
 
             SelectRibbonPage( studio, StudioRibbonTab.View );
-            var menu = studio.Ribbon.GetVisualDescendants().OfType<MenuItem>().First( item => item.ItemCount > 0 && item.IsEffectivelyVisible );
+            // Ribbon menus are buttons with a menu flyout.
+            var menu = studio.Ribbon.GetVisualDescendants().OfType<Button>().First( button => button.Flyout is MenuFlyout && button.IsEffectivelyVisible && button.IsEffectivelyEnabled );
+            var choices = ( MenuFlyout ) menu.Flyout!;
             menu.Focus( NavigationMethod.Tab );
             KeyStroke( studio, Key.Enter, RawInputModifiers.None, PhysicalKey.Enter, null );
             Dispatcher.UIThread.RunJobs();
-            Check( menu.IsSubMenuOpen, "Enter did not open the focused ribbon menu" );
-            KeyStroke( studio, Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
+            Check( choices.IsOpen, "Enter did not open the focused ribbon menu" );
+            KeyStroke( TopLevel.GetTopLevel( choices.Items.OfType<MenuItem>().First() ) ?? studio, Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
             Dispatcher.UIThread.RunJobs();
-            Check( !menu.IsSubMenuOpen && Focused() is Visual back && ( ReferenceEquals( back, menu ) || back.GetVisualAncestors().Contains( menu ) ), "Escape did not close the ribbon menu back to its button" );
+            Check( !choices.IsOpen && ReferenceEquals( Focused(), menu ), "Escape did not close the ribbon menu back to its button" );
             studio.CloseTestSession();
         } );
 

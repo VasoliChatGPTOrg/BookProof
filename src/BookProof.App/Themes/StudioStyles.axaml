@@ -495,6 +495,28 @@
   <Style Selector="StackPanel.studio-application-commands TextBlock.studio-property-section">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Muted}" />
   </Style>
+  <!-- A ribbon check option shows its state in the box, not as a pressed button. -->
+  <Style Selector="Window.studio ToggleButton.studio-ribbon-check:checked /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+  <Style Selector="Border.studio-check-box">
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Muted}" />
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="Border.studio-check-box &gt; Viewbox">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="ToggleButton:checked Border.studio-check-box">
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
+    <Setter Property="Background" Value="{DynamicResource Studio.Accent}" />
+  </Style>
+  <Style Selector="ToggleButton:checked Border.studio-check-box &gt; Viewbox">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+  <Style Selector="ToggleButton:checked Border.studio-check-box Path">
+    <Setter Property="Stroke" Value="{DynamicResource Studio.Surface}" />
+  </Style>
   <Style Selector="Border.studio-layout-schematic">
     <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
@@ -683,6 +705,11 @@
   </Style>
   <Style Selector="Window.studio Button.studio-success-command Path.studio-icon">
     <Setter Property="Stroke" Value="{DynamicResource Studio.Success}" />
+  </Style>
+  <!-- The one confirming action of a ribbon tab is framed in the success colour. -->
+  <Style Selector="Window.studio Button.studio-ribbon-large.studio-success-command /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Success}" />
+    <Setter Property="BorderThickness" Value="1" />
   </Style>
   <Style Selector="Window.studio Button.studio-danger-command Path.studio-icon">
     <Setter Property="Stroke" Value="{DynamicResource Studio.Danger}" />

@@ -202,6 +202,25 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
     } );
 
+    private void ViewDisplayChecks() => Test( "View display options are check boxes that show and change the real document display state",
+        () =>
+    {
+        var studio = OpenNavigationRevision();
+        SelectRibbonPage( studio, StudioRibbonTab.View );
+        Avalonia.Controls.Primitives.ToggleButton Option( string id ) => studio.Commands[ id ].OfType<Avalonia.Controls.Primitives.ToggleButton>().Single( option => option.Classes.Contains( "studio-ribbon-check" ) );
+        string[] options = [ "toggle-page-markers", "show-blocks", "formatting-marks", "whitespace", "show-formatting", "show-ocr-diffs" ];
+        Check( options.All( id => Option( id ).GetVisualDescendants().OfType<Border>().Any( box => box.Classes.Contains( "studio-check-box" ) ) ), "A display option has no check box" );
+
+        Check( Option( "show-blocks" ).IsChecked == studio.State.ShowBlockBoundaries && Option( "toggle-page-markers" ).IsChecked == ( studio.State.PageBreaks != PageBreakDisplay.Hidden ),
+            "The check boxes do not start from the document state" );
+        var blocks = studio.State.ShowBlockBoundaries;
+        Execute( studio, "show-blocks" );
+        Check( studio.State.ShowBlockBoundaries == !blocks && Option( "show-blocks" ).IsChecked == !blocks, "Block boundaries did not follow its command" );
+        Execute( studio, "toggle-page-markers" );
+        Check( Option( "toggle-page-markers" ).IsChecked == ( studio.State.PageBreaks != PageBreakDisplay.Hidden ), "Page markers show a stale state" );
+        studio.CloseTestSession();
+    } );
+
     private void WorkspaceFocus()
     {
         Test( "Maximize editor hides every tool panel and the second use restores the exact previous layout without closing a tab",
