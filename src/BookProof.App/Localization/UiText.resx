@@ -7503,4 +7503,19 @@ Suggestion: {4}</value>
   <data name="CurrentEpubTitle" xml:space="preserve">
     <value>Current EPUB</value>
   </data>
+  <data name="PanelOptions" xml:space="preserve">
+    <value>Panel options</value>
+  </data>
+  <data name="MenuSaveAndExport" xml:space="preserve">
+    <value>Save &amp; export</value>
+  </data>
+  <data name="MenuSources" xml:space="preserve">
+    <value>Sources</value>
+  </data>
+  <data name="MenuApplication" xml:space="preserve">
+    <value>Application</value>
+  </data>
+  <data name="BookProofProject" xml:space="preserve">
+    <value>BookProof project</value>
+  </data>
 </root>

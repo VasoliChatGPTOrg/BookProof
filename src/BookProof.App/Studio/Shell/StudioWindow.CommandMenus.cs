@@ -31,7 +31,8 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>The header's settings button, whose menu holds the appearance, interface language and view preferences.</summary>
-    private Button SettingsCommand() => WithCommandMenu( IconCommand( "settings", UiText.Settings, "settings" ),
+    private static ( string Label, string Id )[] SettingsChoices() =>
+    [
         ( UiText.Format( UiText.SettingsChoice, UiText.Theme, UiText.Light ), "theme-light" ),
         ( UiText.Format( UiText.SettingsChoice, UiText.Theme, UiText.Dark ), "theme-dark" ),
         ( UiText.Format( UiText.SettingsChoice, UiText.Theme, UiText.System ), "theme-system" ),
@@ -39,7 +40,8 @@ public sealed partial class StudioWindow
         ( UiText.Format( UiText.SettingsChoice, UiText.InterfaceLanguageTitle, UiText.EnglishLanguageName ), "interface-language-english" ),
         ( UiText.Format( UiText.SettingsChoice, UiText.InterfaceLanguageTitle, UiText.SerbianLanguageName ), "interface-language-serbian" ),
         ( UiText.DocumentViewPreferences, "document-view-preferences" ),
-        ( UiText.CodeAndSplitPreferences, "source-view-preferences" ) );
+        ( UiText.CodeAndSplitPreferences, "source-view-preferences" )
+    ];
 
     private void RegisterCommandMenus() => _commandRouter.Register( [ "settings", "line-spacing", "heading", "text-color", "highlight" ], OpenCommandMenu );
 }

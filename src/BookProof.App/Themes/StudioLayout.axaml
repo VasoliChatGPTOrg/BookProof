@@ -152,6 +152,18 @@
       <Thickness x:Key="Studio.Layout.Correction.Inset">8,0,8,8</Thickness>
       <Thickness x:Key="Studio.Layout.Panel.HeadingInset">8</Thickness>
       <x:Double x:Key="Studio.Layout.Panel.InlineGap">7</x:Double>
+      <Thickness x:Key="Studio.Layout.ApplicationMenu.Padding">8</Thickness>
+      <x:Double x:Key="Studio.Layout.ApplicationMenu.MinHeight">420</x:Double>
+      <x:Double x:Key="Studio.Layout.ApplicationMenu.CommandsWidth">236</x:Double>
+      <x:Double x:Key="Studio.Layout.ApplicationMenu.RecentWidth">380</x:Double>
+      <x:Double x:Key="Studio.Layout.ApplicationMenu.RecentItemHeight">46</x:Double>
+      <Thickness x:Key="Studio.Layout.ApplicationMenu.DividerMargin">8,0</Thickness>
+      <Thickness x:Key="Studio.Layout.ApplicationMenu.TitleMargin">6,6,0,6</Thickness>
+      <Thickness x:Key="Studio.Layout.ApplicationMenu.EmptyMargin">6,0,0,8</Thickness>
+      <Thickness x:Key="Studio.Layout.ApplicationMenu.SectionMargin">10,8,0,2</Thickness>
+      <Thickness x:Key="Studio.Layout.Dock.HeaderMargin">10,4,4,2</Thickness>
+      <x:Double x:Key="Studio.Layout.Dock.HeaderGap">7</x:Double>
+      <x:Double x:Key="Studio.Layout.Dock.HeaderHeight">28</x:Double>
       <Thickness x:Key="Studio.Layout.Inspector.RowPadding">2,5</Thickness>
       <x:Double x:Key="Studio.Layout.Inspector.RowHeight">28</x:Double>
       <x:Double x:Key="Studio.Layout.Inspector.RowFontSize">12</x:Double>
@@ -792,6 +804,56 @@
   </Style>
   <Style Selector="Window.studio Grid.studio-inspector-field">
     <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.Panel.FieldGap}" />
+  </Style>
+  <Style Selector="Grid.studio-application-menu">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.ApplicationMenu.Padding}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.ApplicationMenu.MinHeight}" />
+  </Style>
+  <Style Selector="StackPanel.studio-application-commands">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.ApplicationMenu.CommandsWidth}" />
+  </Style>
+  <Style Selector="StackPanel.studio-application-recent">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.ApplicationMenu.RecentWidth}" />
+  </Style>
+  <Style Selector="Border.studio-application-divider">
+    <Setter Property="Width" Value="1" />
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.ApplicationMenu.DividerMargin}" />
+  </Style>
+  <Style Selector="Button.studio-application-command, Button.studio-application-recent-item">
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+  </Style>
+  <Style Selector="Button.studio-application-recent-item">
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.ApplicationMenu.RecentItemHeight}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+  </Style>
+  <Style Selector="Button.studio-application-recent-item Grid">
+    <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.Panel.FieldGap}" />
+  </Style>
+  <Style Selector="StackPanel.studio-application-recent &gt; TextBlock.studio-muted">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.ApplicationMenu.EmptyMargin}" />
+  </Style>
+  <Style Selector="TextBlock.studio-application-recent-title">
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.ApplicationMenu.TitleMargin}" />
+  </Style>
+  <Style Selector="StackPanel.studio-application-commands TextBlock.studio-property-section">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.ApplicationMenu.SectionMargin}" />
+    <Setter Property="FontSize" Value="{DynamicResource Studio.Layout.Inspector.SectionFontSize}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Window.studio Grid.studio-dock-header">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Dock.HeaderMargin}" />
+    <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.Dock.HeaderGap}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Dock.HeaderHeight}" />
+  </Style>
+  <Style Selector="Window.studio ToggleButton.studio-dock-action">
+    <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
+  </Style>
+  <Style Selector="Window.studio Grid.studio-dock-header &gt; ContentControl">
+    <Setter Property="VerticalAlignment" Value="Center" />
   </Style>
   <Style Selector="Window.studio Border.studio-property-row">
     <Setter Property="Padding" Value="{DynamicResource Studio.Layout.Inspector.RowPadding}" />

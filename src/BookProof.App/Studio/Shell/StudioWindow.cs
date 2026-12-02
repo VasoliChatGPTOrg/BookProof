@@ -263,12 +263,12 @@ public sealed partial class StudioWindow : Window
         }
         tabs.Items.Add( new TabItem
         {
-            Header = UiText.Book,
+            Header = UiText.Contents,
             Tag = BookPane,
             Content = tree
         } );
         SelectTab( tabs, WorkspaceTabs.PaneId( WorkspaceTabs.DefaultNavigator( State.Mode ) ) );
-        return Surface( tabs );
+        return Surface( DockRegionFrame( DockRegion.Left, tabs ) );
     }
 
     private static TreeViewItem PreviewTree( string header, bool expanded = false, params TreeViewItem[] children ) => new()
@@ -313,7 +313,6 @@ public sealed partial class StudioWindow : Window
     };
 
     private InspectorPanel BuildInspector() => new( _names,
-        InspectorHeader(),
         ParagraphFormattingFields,
         [
             ( UiText.ChangeParagraphTag, ParagraphTagChoice() ),
@@ -342,17 +341,6 @@ public sealed partial class StudioWindow : Window
         Cmd( "stylesheet", UiText.OpenStylesheet, "stylesheet" ),
         _validation.Inspector,
         _pdfInspection.Root );
-
-    private Grid InspectorHeader()
-    {
-        var header = new Grid
-        {
-            ColumnDefinitions = new( "*,Auto" )
-        };
-        header.Children.Add( Heading( UiText.Inspector ) );
-        Place( header, IconCommand( "hide-inspector", UiText.HideInspector, "close" ), 0, 1 );
-        return header;
-    }
 
     private TabControl BuildBottom()
     {

@@ -29,7 +29,6 @@ internal sealed class InspectorPanel
     internal IReadOnlyDictionary<string, TextBlock> Formatting => _formatting;
 
     internal InspectorPanel( INameScope names,
-        Control heading,
         IEnumerable<( string Property, string Label, string Name )> formatting,
         IEnumerable<( string Label, Control Field )> choices,
         IEnumerable<Control> actions,
@@ -126,10 +125,7 @@ internal sealed class InspectorPanel
             Content = new StackPanel
             {
                 Classes = { "studio-inspector-content" },
-                Children =
-                {
-                    heading, ChangeDetails, Tabs, validation, pdf
-                }
+                Children = { ChangeDetails, Tabs, validation, pdf }
             }
         } );
     }

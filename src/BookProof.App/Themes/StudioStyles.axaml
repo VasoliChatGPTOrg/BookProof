@@ -486,6 +486,15 @@
   <Style Selector="Window.studio TextBlock.studio-property-section">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Muted}" />
   </Style>
+  <Style Selector="Border.studio-application-divider">
+    <Setter Property="Background" Value="{DynamicResource Studio.Border}" />
+  </Style>
+  <Style Selector="Button.studio-application-recent-item">
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
+  </Style>
+  <Style Selector="StackPanel.studio-application-commands TextBlock.studio-property-section">
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Muted}" />
+  </Style>
   <Style Selector="Border.studio-layout-schematic">
     <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />

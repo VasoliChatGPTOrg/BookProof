@@ -17,7 +17,7 @@ public sealed partial class StudioWindow
     private static string ToolTitle( string id ) => id switch
     {
         ChangesPane => UiText.Changes,
-        BookPane => UiText.Book,
+        BookPane => UiText.Contents,
         InspectorPane => UiText.Inspector,
         CorrectionPane => UiText.Correction,
         ValidationPane => UiText.Validation,
@@ -87,7 +87,7 @@ public sealed partial class StudioWindow
             Header = UiText.Inspector,
             Content = inspectorContent
         };
-        InspectorHost.Content = Surface( right );
+        InspectorHost.Content = Surface( DockRegionFrame( DockRegion.Right, right ) );
         right.Items.Add( inspector );
         return [ .. navTabs.Select( tab => Pane( tab, DockRegion.Left ) ),
             ( InspectorPane, UiText.Inspector, inspector, DockRegion.Right ),
@@ -175,6 +175,7 @@ public sealed partial class StudioWindow
     {
         if ( ToolDock is null || _restoringDockLayout )
             return;
+        UpdateDockHeaders();
         var selected = ToolDock.LastSelectedId;
         if ( WorkspaceTabs.NavigatorFor( selected ) is { } navigator )
         {

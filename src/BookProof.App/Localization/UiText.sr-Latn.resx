@@ -7503,4 +7503,19 @@ Predlog: {4}</value>
   <data name="CurrentEpubTitle" xml:space="preserve">
     <value>Trenutni EPUB</value>
   </data>
+  <data name="PanelOptions" xml:space="preserve">
+    <value>Opcije panela</value>
+  </data>
+  <data name="MenuSaveAndExport" xml:space="preserve">
+    <value>Čuvanje i izvoz</value>
+  </data>
+  <data name="MenuSources" xml:space="preserve">
+    <value>Izvori</value>
+  </data>
+  <data name="MenuApplication" xml:space="preserve">
+    <value>Aplikacija</value>
+  </data>
+  <data name="BookProofProject" xml:space="preserve">
+    <value>BookProof projekat</value>
+  </data>
 </root>

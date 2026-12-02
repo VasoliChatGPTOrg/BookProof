@@ -143,6 +143,60 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
     } );
 
+    private void DockHeaders() => Test( "Side panels carry a header that names the selected panel and pins, configures and hides it",
+        () =>
+    {
+        var ( studio, booksPreserved ) = OpenTwoNavigationBooks();
+        var dock = studio.ToolDock!;
+        Grid Header( string region ) => Find<Grid>( studio, $"Studio{region}DockHeader" );
+        string Title( string region ) => Header( region ).GetVisualDescendants().OfType<TextBlock>().First().Text!;
+        Control Action( string region, string name ) => Header( region ).GetVisualDescendants().OfType<Control>().Single( action => AutomationProperties.GetName( action ) == name );
+        void Click( Control action ) => action.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+
+        Execute( studio, "focus-book" );
+        Check( Title( "Left" ) == UiText.Contents && Title( "Right" ) == UiText.Inspector, $"Headers name {Title( "Left" )} and {Title( "Right" )}" );
+        Execute( studio, "focus-changes" );
+        Check( Title( "Left" ) == UiText.Changes, "The header did not follow the selected panel: " + Title( "Left" ) );
+
+        var pin = ( Avalonia.Controls.Primitives.ToggleButton ) Action( "Left", UiText.PinPanel );
+        Click( pin );
+        Check( dock.IsPinned( "changes" ) && pin.IsChecked == true && studio.State.NavigatorPinned, "Pin did not pin the selected panel" );
+        Click( pin );
+        Check( !dock.IsPinned( "changes" ) && pin.IsChecked == false, "Pin did not release the selected panel" );
+
+        Click( Action( "Left", UiText.HidePanel ) );
+        Check( dock.IsHidden( "changes" ) && Title( "Left" ) == UiText.Contents, "Hide did not close only the selected panel" );
+        Click( Action( "Right", UiText.HidePanel ) );
+        Dispatcher.UIThread.RunJobs();
+        Check( studio.State.InspectorHidden, "The Inspector header did not hide the Inspector" );
+        Check( booksPreserved(), "Panel headers changed a book" );
+        studio.CloseTestSession();
+    } );
+
+    private void ApplicationMenuSections() => Test( "The application menu groups its commands in captioned sections beside the recent projects and files",
+        () =>
+    {
+        var studio = OpenNavigationRevision();
+        Execute( studio, "application-menu" );
+        Dispatcher.UIThread.RunJobs();
+        var save = studio.Commands[ "save" ].OfType<Button>().Single( button => button.Classes.Contains( "studio-application-command" ) );
+        var commands = ( StackPanel ) save.Parent!;
+        var captions = commands.Children.OfType<TextBlock>().Select( caption => caption.Text ).ToArray();
+        string[] sections = [ UiText.Project, UiText.MenuSaveAndExport, UiText.MenuSources, UiText.MenuApplication, UiText.Workspace ];
+        Check( captions.SequenceEqual( sections.Select( section => section.ToUpper( System.Globalization.CultureInfo.CurrentUICulture ) ) ), "Menu sections: " + string.Join( ", ", captions ) );
+        var offered = commands.Children.OfType<Button>().Select( row => ( string ) row.Tag! ).ToArray();
+        string[] expected = [ "new-project", "open-project", "open-revision", "close-project", "save", "save-project-as", "export", "open-original", "open-pdf", "project-properties", "revert-project", "settings", "mode-compare" ];
+        Check( expected.SequenceEqual( offered ), "Menu commands: " + string.Join( ", ", offered ) );
+        Check( commands.Children.OfType<Button>().All( row => row.GetVisualDescendants().OfType<TextBlock>().Any( label => !string.IsNullOrEmpty( label.Text ) ) ),
+            "A menu row has no label" );
+        Check( save.GetVisualDescendants().OfType<TextBlock>().Count() == 2, "Save does not show its shortcut" );
+
+        var recent = ( ( Grid ) commands.Parent! ).Children.OfType<StackPanel>().Single( column => column.Classes.Contains( "studio-application-recent" ) );
+        Check( recent.Children.OfType<TextBlock>().Select( title => title.Text ).Intersect( [ UiText.RecentProjects, UiText.RecentFiles ] ).Count() == 2, "The recent column lacks its two lists" );
+        Check( recent.TranslatePoint( default, studio )!.Value.X > commands.TranslatePoint( default, studio )!.Value.X, "Recent items are not beside the commands" );
+        studio.CloseTestSession();
+    } );
+
     private void WorkspaceFocus()
     {
         Test( "Maximize editor hides every tool panel and the second use restores the exact previous layout without closing a tab",

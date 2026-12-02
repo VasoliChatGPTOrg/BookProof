@@ -1416,8 +1416,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
-    "tokens": 61,
-    "code": ". Contains ( L ) ) ; if ( Environment . GetEnvironmentVariable ( L ) is { Length : > L } captures ) { Directory . CreateDirectory ( captures ) ; studio . CaptureRenderedFrame ( ) ?. Save ( Path . Combine ( captures , L ) , Avalonia . Media . Imaging . PngBitmapEncoderOptions . Default ) ; }"
+    "tokens": 57,
+    "code": ") ) ; if ( Environment . GetEnvironmentVariable ( L ) is { Length : > L } captures ) { Directory . CreateDirectory ( captures ) ; studio . CaptureRenderedFrame ( ) ?. Save ( Path . Combine ( captures , L ) , Avalonia . Media . Imaging . PngBitmapEncoderOptions . Default ) ; }"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
@@ -1431,8 +1431,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
-    "tokens": 61,
-    "code": ". Contains ( L ) ) ; if ( Environment . GetEnvironmentVariable ( L ) is { Length : > L } captures ) { Directory . CreateDirectory ( captures ) ; studio . CaptureRenderedFrame ( ) ?. Save ( Path . Combine ( captures , L ) , Avalonia . Media . Imaging . PngBitmapEncoderOptions . Default ) ; }"
+    "tokens": 57,
+    "code": ") ) ; if ( Environment . GetEnvironmentVariable ( L ) is { Length : > L } captures ) { Directory . CreateDirectory ( captures ) ; studio . CaptureRenderedFrame ( ) ?. Save ( Path . Combine ( captures , L ) , Avalonia . Media . Imaging . PngBitmapEncoderOptions . Default ) ; }"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
