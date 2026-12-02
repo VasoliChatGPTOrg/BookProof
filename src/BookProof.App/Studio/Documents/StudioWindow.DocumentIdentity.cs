@@ -39,6 +39,12 @@ public sealed partial class StudioWindow
         ];
         var row = Row();
         row.Classes.Add( "studio-pane-modes" );
+        // One open book offers the comparison from its own header; a comparison already shows both.
+        if ( State.Mode == WorkMode.Edit )
+        {
+            row.Children.Add( PaneCommand( "mode-compare", UiText.RibbonStartComparison, "compare" ) );
+        }
+
         foreach ( var ( view, command, label, icon ) in modes )
         {
             var choice = new Avalonia.Controls.Primitives.ToggleButton
@@ -64,7 +70,36 @@ public sealed partial class StudioWindow
             };
             row.Children.Add( choice );
         }
+
+        // Comparison panes are narrow and keep their whole identity; the editing pane has room for its own maximize.
+        if ( State.Mode == WorkMode.Edit )
+        {
+            row.Children.Add( PaneCommand( "maximize-editor", UiText.MaximizeEditor, "document" ) );
+        }
         return row;
+    }
+
+    /// <summary>
+    /// A command in a pane header. Panes are rebuilt with their documents, so these buttons run the command without
+    /// joining its registered controls.
+    /// </summary>
+    private Button PaneCommand( string id, string title, string icon )
+    {
+        var button = new Button
+        {
+            Content = Glyph( icon ),
+            IsEnabled = CommandUnavailable( id ) is null,
+            Classes = { "studio-command", "studio-icon-command", "studio-pane-command" }
+        };
+        Describe( button, title );
+        button.Click += async ( _, _ ) =>
+        {
+            if ( !_closed )
+            {
+                await ExecuteAsync( id );
+            }
+        };
+        return button;
     }
 
     private Control SourcePane( SourcePaneKind kind, string title, string filename, Control content, BookSide? bookSide = null, string? role = null )

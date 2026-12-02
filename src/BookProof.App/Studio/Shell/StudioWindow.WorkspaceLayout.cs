@@ -187,6 +187,8 @@ public sealed partial class StudioWindow
             _lastBottomTool = bottom;
         }
 
+        // A region with one panel is named by its header alone.
+        _navigation.Tabs.Classes.Set( "studio-inspector-only-dock", ToolDock.Count( DockRegion.Left ) == 1 );
         _rightDockTabs?.Classes.Set( "studio-inspector-only-dock", ToolDock.Count( DockRegion.Right ) == 1 && ToolDock.RegionFor( InspectorPane ) == DockRegion.Right && !ToolDock.IsHidden( "inspector" ) && !ToolDock.IsFloating( "inspector" ) );
         var document = ( Grid ) DocumentHost.Content!;
         var hasBottom = ToolDock.Count( DockRegion.Bottom ) > 0;

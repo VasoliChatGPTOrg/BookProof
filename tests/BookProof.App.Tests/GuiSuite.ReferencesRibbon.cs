@@ -126,6 +126,11 @@ internal sealed partial class GuiSuite
         Check( header.GetVisualDescendants().OfType<TextBlock>().First().Text == UiText.CurrentEpubTitle && Label( "Book" ) is { IsVisible: true } bookName && bookName.Text == studio.Session.Project.After!.Name
             && Label( "File" ).Text == "book.xhtml" && Label( "Role" ).FindAncestorOfType<Border>()!.Classes.Contains( "studio-source-badge" ),
             "The editor header does not identify the book, resource and state" );
+        var paneCommands = header.GetVisualDescendants().OfType<Button>()
+            .Where( button => button.Classes.Contains( "studio-pane-command" ) )
+            .Select( button => AutomationProperties.GetName( button ) )
+            .ToArray();
+        Check( paneCommands.SequenceEqual( [ UiText.RibbonStartComparison, UiText.MaximizeEditor ] ), "The editing header lacks its comparison and maximize commands: " + string.Join( ", ", paneCommands ) );
         double Left( string name ) => Label( name ).TranslatePoint( default, studio )!.Value.X;
         Check( Left( "Book" ) < Left( "File" ) && Left( "File" ) < Left( "Role" ), "The header identity is out of order" );
 

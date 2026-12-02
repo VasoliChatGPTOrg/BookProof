@@ -101,7 +101,8 @@ public sealed partial class StudioWindow
     private Button ApplicationMenuCommand( string id, string label )
     {
         var definition = StudioCommandCatalog.Definitions.Single( entry => entry.Id == id );
-        var button = Cmd( id, label, definition.Icon );
+        // Export remains the emphasized action of the menu.
+        var button = Cmd( id, label, definition.Icon, primary: id == "export" );
         button.Classes.Add( "studio-application-command" );
         if ( definition.Shortcut?.ToString() is { Length: > 0 } shortcut )
         {

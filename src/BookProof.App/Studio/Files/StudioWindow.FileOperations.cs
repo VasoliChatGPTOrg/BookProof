@@ -151,6 +151,8 @@ public sealed partial class StudioWindow
             {
                 TextBlock text => text,
                 StackPanel row => row.Children.OfType<TextBlock>().LastOrDefault(),
+                // A menu row keeps its icon and name beside the shortcut.
+                Grid row => row.Children.OfType<StackPanel>().FirstOrDefault()?.Children.OfType<TextBlock>().LastOrDefault(),
                 _ => null
             };
             if ( caption is not null )
