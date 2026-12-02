@@ -1565,4 +1565,16 @@ POSLE
   <data name="TheBookHasNoIndexTerms" xml:space="preserve">
     <value>Knjiga nema nijednu označenu odrednicu indeksa.</value>
   </data>
+  <data name="InvalidCitationLibrary" xml:space="preserve">
+    <value>Biblioteka citata sadrži neispravne ili nepodržane zapise ili veze sa tekstom.</value>
+  </data>
+  <data name="CitationLibraryChanged" xml:space="preserve">
+    <value>Biblioteka citata je izmenjena. Otvorite je ponovo i pokušajte opet.</value>
+  </data>
+  <data name="CitationAnchorDraftPending" xml:space="preserve">
+    <value>Primenite ili odbacite izmene u dokumentu citata pre promene njegove veze sa tekstom.</value>
+  </data>
+  <data name="CitationAnchorChanged" xml:space="preserve">
+    <value>Izabrani opseg citata više ne odgovara tekstu revizije. Izaberite ga ponovo.</value>
+  </data>
 </root>

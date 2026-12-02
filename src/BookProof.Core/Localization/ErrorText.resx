@@ -1565,4 +1565,16 @@ AFTER
   <data name="TheBookHasNoIndexTerms" xml:space="preserve">
     <value>The book has no marked index term.</value>
   </data>
+  <data name="InvalidCitationLibrary" xml:space="preserve">
+    <value>The citation library contains invalid or unsupported records or anchors.</value>
+  </data>
+  <data name="CitationLibraryChanged" xml:space="preserve">
+    <value>The citation library changed. Reopen it and try again.</value>
+  </data>
+  <data name="CitationAnchorDraftPending" xml:space="preserve">
+    <value>Apply or discard edits to the citation’s document before changing its anchor.</value>
+  </data>
+  <data name="CitationAnchorChanged" xml:space="preserve">
+    <value>The selected citation range no longer matches the revision. Select it again.</value>
+  </data>
 </root>

@@ -33,6 +33,7 @@ internal sealed partial class CoreSuite
         await TransactionalHistory();
         await PendingChangeStates();
         await Persistence();
+        await CitationChecks();
         await Recovery();
         await ProfileChanges();
         await ResourceReplacements();

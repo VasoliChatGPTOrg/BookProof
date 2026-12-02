@@ -37,6 +37,7 @@ public sealed partial class ReviewProject
             [ .. PdfRegions ],
             [ .. PdfVerifications ] )
         {
+            Citations = Citations,
             AdditionalSettings = _additionalSettings
         };
         var json = JsonSerializer.SerializeToUtf8Bytes( manifest, ValidationProfile.JsonOptions );
@@ -87,6 +88,7 @@ public sealed partial class ReviewProject
             After = await reader.ReadBookAsync( manifest.AfterName, RevisionEntries, manifest.Version ).ConfigureAwait( false ),
             PdfContent = ImmutableCollectionsMarshal.AsImmutableArray( await reader.ReadAsync( PdfEntry ).ConfigureAwait( false ) )
         };
+        project.ReplaceCitations( manifest.Citations );
         RestoreWorkspace( project, path, manifest.Workspace );
         await reader.ReadAttachmentsAsync( project._additionalEntries ).ConfigureAwait( false );
         cancellationToken.ThrowIfCancellationRequested();
