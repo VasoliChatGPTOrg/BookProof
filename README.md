@@ -8,6 +8,10 @@ the result; and save projects or export edited EPUBs. All book processing
 stays on your computer. Comparison and OCR proofing are integrated features
 of the editor, not prerequisites for using it.
 
+**[Open BookProof in the browser](https://vasolichatgptorg.github.io/BookProof/app/?demo)** — the same
+workspace as a WebAssembly site, verified live on 2 December 2026. It runs entirely in the browser
+tab; PDF scans are not available there yet (see [platforms](docs/PLATFORMS.md)).
+
 ## OCR-to-EPUB reconstruction and verification
 
 One supported use case is a human-reviewed pipeline from scanned books to

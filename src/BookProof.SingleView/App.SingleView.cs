@@ -16,18 +16,28 @@ public partial class App
         // Android can create its activity more than once, so it asks for a view each time; the browser and iOS keep one.
         if ( ApplicationLifetime is IActivityApplicationLifetime activity )
         {
-            activity.MainViewFactory = CreateView;
+            activity.MainViewFactory = CreateSingleView;
         }
         else if ( ApplicationLifetime is ISingleViewApplicationLifetime single )
         {
-            single.MainView = CreateView();
+            single.MainView = CreateSingleView();
         }
     }
 
-    private static Control CreateView()
+    /// <summary>
+    /// The view a platform head shows. The workspace is created when the view joins the platform's visual tree, because
+    /// only then can its constructor resolve the application's resources and styles.
+    /// </summary>
+    internal static SingleViewHost CreateSingleView()
     {
         var host = new SingleViewHost();
-        CreateMainWindow( StartupArguments ).Show();
+        void Start( object? sender, VisualTreeAttachmentEventArgs args )
+        {
+            host.AttachedToVisualTree -= Start;
+            CreateMainWindow( StartupArguments ).Show();
+        }
+
+        host.AttachedToVisualTree += Start;
         return host;
     }
 

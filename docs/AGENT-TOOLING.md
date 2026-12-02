@@ -75,6 +75,13 @@ baselines record the production state of 2 December 2026, not an approval of its
 It cannot show native window chrome, native file dialogs, operating-system input methods or floating
 windows on a real desktop.
 
+### Single-view and browser checks
+
+`tests/BookProof.SingleView.Tests` renders the build that browser, Android and iOS share at tablet,
+phone and browser sizes without a display. `tests/browser/smoke.mjs` loads the published
+WebAssembly site in Chromium through Playwright. See [platforms](PLATFORMS.md) for the commands and
+what each proves.
+
 ### Avalonia Build MCP (free)
 
 A remote HTTP MCP server, `avalonia-docs`, at `https://docs-mcp.avaloniaui.net/mcp`. It searches the
@@ -124,7 +131,7 @@ Verified in a Linux cloud container with `python3 scripts/preflight.py --task gu
 | Release build | Working, zero warnings |
 | Headless rendering | Working: real `StudioWindow` captures with manifest and control reports |
 | Native desktop | Unavailable: the container is headless |
-| Avalonia Build MCP | The server answers `initialize` and lists its eight tools after the owner allowed `docs-mcp.avaloniaui.net`; use through the agent client is unverified until a new session loads `.mcp.json` |
+| Avalonia Build MCP | Working: after the owner allowed `docs-mcp.avaloniaui.net`, a new session loaded `.mcp.json` and the client lists the `avalonia-docs` tools; a documentation search supplied the Avalonia 12 Android lifetime used by the mobile head |
 | Avalonia DevTools MCP | Not installed: paid, awaiting an owner decision |
 
 This table is a dated record, not a claim about any other workspace; run the preflight for the current state.

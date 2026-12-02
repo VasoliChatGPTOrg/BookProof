@@ -57,3 +57,53 @@ platform-specific parts are kept small and named here.
   signature predates the generated bundle and cannot establish its resource seal;
   it is not the launcher's file-integrity gate. Native dialogs, Cmd shortcuts and floating
   windows retain their separate manual platform checks in #63.
+
+## Browser, Android and iOS
+
+The same workspace runs where there are no native windows. `src/BookProof.SingleView` compiles the
+application's own sources a second time with its own `Window` type (`SingleViewWindow.cs`): the
+workspace fills the platform's one view, and dialogs and floating tool windows open as in-app
+layers of `SingleViewHost`, a modal one above a scrim. A surface whose minimum size exceeds the
+view is laid out at that minimum and scaled down. The desktop application keeps the native window
+and differs in three seams only: `App.Desktop.cs` (lifetime and window chrome), `Pdf/PdfRasterizer.cs`
+(native PDF calls) and the platform attributes in `AssemblyInfo.cs`.
+
+| Target | Head project | State on 2 December 2026 |
+|---|---|---|
+| Browser (WebAssembly) | `src/BookProof.Browser` | Built, smoke-tested in Chromium and published by every tested main build; live at <https://vasolichatgptorg.github.io/BookProof/app/> (`?demo` opens the sample book) |
+| Android 12+ (arm64, x64) | `src/BookProof.Android` | A debug-signed APK builds in the mobile workflow; not yet run on an emulator or device |
+| iOS and iPadOS 13.6+ | `src/BookProof.iOS` | Project written; the simulator build has not completed yet |
+| HarmonyOS NEXT / OpenHarmony | none | Blocked, see [#401](https://github.com/VasoliChatGPTOrg/BookProof/issues/401); never part of default builds |
+
+### What differs from the desktop
+
+- **Documents stay local.** The browser site is static files; it makes no request outside its own
+  origin and has no server component. The smoke test fails on any cross-origin request.
+- **PDF scans.** Android and iOS use the native renderer. The browser has no synchronous PDF
+  renderer yet: loading a scan is refused with a localized message and the demo opens without its
+  scan. Compare against a scan needs the desktop or a mobile application until that is implemented.
+- **Windows and docking.** There is one view, so floating tool windows are in-app panels and the
+  workspace draws no minimize, maximize or close buttons.
+- **Size.** The browser and Android builds do not trim the application's own assemblies because
+  preferences, options binding and some bindings use reflection. The site is about 55 MB
+  uncompressed and 21 MB as a ZIP.
+- **Phones.** The workspace is scaled to fit a narrow screen. That keeps every command reachable
+  but is not yet a touch-first layout.
+- **Source and licence.** The published site carries `LICENSE.txt`, `THIRD-PARTY-NOTICES.md` and
+  `SOURCE.txt` with the exact source commit, as AGPL-3.0 requires for network use.
+
+### Building and checking
+
+```sh
+dotnet workload install wasm-tools wasm-tools-net10
+python3 scripts/publish_browser.py --output artifacts/browser      # static site and versioned ZIP
+python3 -m http.server --directory artifacts/browser/site          # then open http://localhost:8000/?demo
+node tests/browser/smoke.mjs artifacts/browser/site                # Chromium at desktop, tablet and phone sizes
+dotnet run --project tests/BookProof.SingleView.Tests -c Release   # headless single-view checks
+```
+
+The browser smoke test serves the site under `/BookProof/app/`, as GitHub Pages does, and fails on
+runtime errors, failed or cross-origin requests, a blank canvas or an unresponsive application menu.
+It does not yet edit, save or export a book. `dotnet publish src/BookProof.Android -c Release` needs
+the `android` workload, a JDK and the Android SDK; `dotnet build src/BookProof.iOS` needs macOS with
+Xcode and the `ios` workload, and a device build additionally needs the owner's signing identity.

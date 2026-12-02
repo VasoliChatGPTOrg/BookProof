@@ -74,7 +74,9 @@ internal sealed class SingleViewSuite( string? output )
 
     private static ( Avalonia.Controls.Window View, SingleViewHost Host, StudioWindow Studio ) Open( int width, int height )
     {
-        var host = new SingleViewHost();
+        // The same entry point the browser, Android and iOS heads use.
+        App.StartupArguments = [ "--demo" ];
+        var host = App.CreateSingleView();
         var view = new Avalonia.Controls.Window
         {
             Width = width,
@@ -82,9 +84,8 @@ internal sealed class SingleViewSuite( string? output )
             Content = host
         };
         view.Show();
-        var studio = ( StudioWindow ) App.CreateMainWindow( [ "--demo" ] );
-        studio.Show();
         Settle( view );
+        var studio = host.Workspace as StudioWindow ?? throw new InvalidOperationException( "The view did not create its workspace when it was attached." );
         var startup = studio.StartupTask;
         while ( startup is { IsCompleted: false } )
         {
