@@ -122,6 +122,7 @@ public sealed partial class StudioWindow
     {
         if ( !_actionsAttached )
             return;
+        ShowActiveLayoutName();
         foreach ( var gap in _ribbonGaps.Values )
         {
             if ( Commands.TryGetValue( gap.Id, out var controls ) )

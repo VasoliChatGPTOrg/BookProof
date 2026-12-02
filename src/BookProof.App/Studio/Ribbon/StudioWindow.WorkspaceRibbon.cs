@@ -165,19 +165,44 @@ public sealed partial class StudioWindow
                 ( UiText.Source, "toggle-panel:source" ),
                 ( UiText.RibbonDictionaries, "toggle-panel:dictionaries" ),
                 ( UiText.History, "toggle-panel:history" ) ),
-            PanelToggleControls() ),
-        Group( UiText.Workspace,
-            1,
-            Column( RibbonMenu( UiText.RibbonLayoutPreset,
-                "layout",
+            PanelToggleControls() ) );
+
+    private readonly TextBlock _layoutName = ChromeText( "" );
+
+    /// <summary>
+    /// The header's workspace layout picker: the active layout's name beside its icon, and every preset, Save, Reset and
+    /// Manage in one menu. A narrow header keeps the icon and the chevron.
+    /// </summary>
+    private Button WorkspaceLayoutPicker()
+    {
+        var picker = new Button
+        {
+            Content = Row( Glyph( "layout" ), _layoutName, Glyph( "chevron-down" ) ),
+            Flyout = RibbonChoices( [
                 ( UiText.RibbonEditing, "layout-edit" ),
                 ( UiText.RibbonReading, "layout-reading" ),
                 ( UiText.RibbonSourceEditing, "layout-source" ),
                 ( UiText.RibbonProofreading, "layout-proofreading" ),
                 ( UiText.RibbonFullComparison, "layout-compare" ),
+                ( UiText.PDF3Way, "layout-pdf" ),
                 ( UiText.Validation, "layout-validation" ),
-                ( UiText.RibbonCustom, "layout-custom" ) ),
-                RibbonSmall( "tool-docking", UiText.RibbonManageLayouts, "layout" ) ),
-            Column( RibbonSmall( "layout-save", UiText.RibbonSaveLayout, "save" ), RibbonSmall( "layout-reset", UiText.RibbonResetLayout, "restore" ) ),
-            WorkspaceOptionsMenu() ) );
+                ( UiText.RibbonSaveLayout, "layout-save" ),
+                ( UiText.RibbonResetLayout, "layout-reset" ),
+                ( UiText.RibbonManageLayouts, "tool-docking" ),
+                ( UiText.AutomaticPanelLayout, "auto-panels" ),
+                ( UiText.ResizeSourceColumns, "focus-source-divider" ),
+                ( UiText.BalanceSourceColumns, "balance-source-columns" ) ] ),
+            Classes = { "studio-outline", "studio-layout-picker" }
+        };
+        Describe( picker, UiText.RibbonLayoutPreset );
+        ShowActiveLayoutName();
+        return picker;
+    }
+
+    private void ShowActiveLayoutName() => _layoutName.Text = WorkspaceLayouts.Current( State ) switch
+    {
+        WorkspaceLayoutKind.Compare => UiText.Compare,
+        WorkspaceLayoutKind.PdfCompare => UiText.PDF3Way,
+        _ => UiText.RibbonEditing
+    };
 }

@@ -3,6 +3,33 @@ using BookProof.App.Shell.Ribbon;
 
 internal sealed partial class GuiSuite
 {
+    private void HeaderLayoutPicker() => Test( "The header layout picker names the active layout, offers every preset and replaces the View workspace group",
+        () =>
+    {
+        var studio = OpenBooks( NavigationBook(), NavigationBook() );
+        ResizeStudio( studio, 1440 );
+        var picker = studio.GetVisualDescendants().OfType<Button>().Single( button => button.Classes.Contains( "studio-layout-picker" ) );
+        string Shown() => picker.GetVisualDescendants().OfType<TextBlock>().Single().Text!;
+
+        Execute( studio, "layout-edit" );
+        Check( Shown() == UiText.RibbonEditing && AutomationProperties.GetName( picker ) == UiText.RibbonLayoutPreset, "The picker does not name the editing layout: " + Shown() );
+        var offered = ( ( MenuFlyout ) picker.Flyout! ).Items.OfType<MenuItem>().Select( item => ( string ) item.Tag! ).ToArray();
+        string[] presets = [ "layout-edit", "layout-reading", "layout-source", "layout-proofreading", "layout-compare", "layout-pdf", "layout-validation", "layout-save", "layout-reset", "tool-docking" ];
+        Check( presets.All( offered.Contains ), "The picker lacks a layout command: " + string.Join( ", ", presets.Except( offered ) ) );
+
+        Execute( studio, "layout-compare" );
+        Check( Shown() == UiText.Compare, "The picker kept the previous layout name: " + Shown() );
+        Execute( studio, "layout-edit" );
+        Check( Shown() == UiText.RibbonEditing );
+
+        var view = ( RibbonStrip ) SelectRibbonPage( studio, StudioRibbonTab.View ).Content!;
+        Check( view.Children.OfType<RibbonGroup>().All( group => AutomationProperties.GetName( group ) != UiText.Workspace ), "View still duplicates the workspace layouts" );
+
+        ResizeStudio( studio, 800 );
+        Check( picker.IsEffectivelyVisible && !picker.GetVisualDescendants().OfType<TextBlock>().Single().IsVisible, "A narrow header does not reduce the picker to its icon" );
+        studio.CloseTestSession();
+    } );
+
     private void ReferencesRibbon() => Test( "References groups notes, citations, bibliography, navigation, captions and Zotero and names the tracked issue of each missing command",
         () =>
     {

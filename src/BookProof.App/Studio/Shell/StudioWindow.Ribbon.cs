@@ -71,8 +71,9 @@ public sealed partial class StudioWindow
         ToolTip.SetTip( search, UiText.Format( UiText.SearchEverywhereWithShortcuts, ShortcutConvention.Current.CommandSearchShortcuts ) );
         var collapse = IconCommand( "collapse-ribbon", UiText.CollapseRibbon, "chevron-down" );
         collapse.Classes.Add( "studio-ribbon-toggle" );
-        _compactingActions = [ search ];
-        var actions = Row( search, collapse );
+        var layouts = WorkspaceLayoutPicker();
+        _compactingActions = [ layouts, search ];
+        var actions = Row( layouts, search, collapse );
         AddWindowButtons( actions );
         return actions;
     }

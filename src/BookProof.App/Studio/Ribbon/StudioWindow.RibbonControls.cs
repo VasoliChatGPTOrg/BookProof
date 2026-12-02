@@ -115,15 +115,6 @@ public sealed partial class StudioWindow
         return split;
     }
 
-    private Control WorkspaceOptionsMenu() => Menu( UiText.Layouts,
-        ( UiText.Edit, "layout-edit" ),
-        ( UiText.Compare, "layout-compare" ),
-        ( UiText.PDF3Way, "layout-pdf" ),
-        ( UiText.AutomaticPanelLayout, "auto-panels" ),
-        ( UiText.ResizeSourceColumns, "focus-source-divider" ),
-        ( UiText.BalanceSourceColumns, "balance-source-columns" ),
-        ( UiText.DockTools, "tool-docking" ) );
-
     private Control PresentationOptionsMenu() => Menu( UiText.Presentation,
         ( UiText.PageBreaksZigzag, "page-breaks-zigzag" ),
         ( UiText.PageBreaksLine, "page-breaks-line" ),

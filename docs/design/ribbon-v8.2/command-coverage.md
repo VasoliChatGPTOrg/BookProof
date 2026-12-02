@@ -7,11 +7,23 @@ changes nothing; it is declared in `Commands/RibbonGaps.cs` and leaves that list
 
 | Tab | Migrated | Implemented placements | Missing placements |
 | --- | --- | ---: | ---: |
+| Header | Workspace layout picker | 13 | 0 |
 | Home | Groups and commands; quick style gallery pending #374 | 38 | 5 |
 | Styles | Groups and commands; gallery behavior pending #374 | 12 | 0 |
 | Design | Groups and commands; Apply and Preview stay until #375 | 13 | 0 |
 | Insert | Complete | 11 | 0 |
 | References | Complete | 7 | 14 |
+
+## Header
+
+| Group / control | Stable ID | Eligibility | Production owner | Status and issue |
+| --- | --- | --- | --- | --- |
+| Workspace layout picker / Editing, Reading, Source editing, Proofreading, Full comparison, PDF 3-way, Validation | `layout-edit`, `layout-reading`, `layout-source`, `layout-proofreading`, `layout-compare`, `layout-pdf`, `layout-validation` | Window open; comparison layouts need their sources | `StudioWindow.WorkspaceRibbon` | Implemented; named reusable presets tracked in #363 |
+| Workspace layout picker / Save layout, Reset layout, Manage layouts | `layout-save`, `layout-reset`, `tool-docking` | Window open | `StudioWindow.WorkspaceRibbon` | Implemented |
+| Workspace layout picker / Automatic panel layout, Resize and Balance source columns | `auto-panels`, `focus-source-divider`, `balance-source-columns` | Window open | `StudioWindow.WorkspaceRibbon` | Implemented |
+
+The picker shows the active layout's name and reduces to its icon in a narrow header. The Workspace group left the View tab.
+The other header controls are unchanged from the V7.1 matrix.
 
 ## Home
 
