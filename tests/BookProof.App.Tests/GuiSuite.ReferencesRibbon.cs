@@ -174,6 +174,14 @@ internal sealed partial class GuiSuite
         Click( Action( "Right", UiText.HidePanel ) );
         Dispatcher.UIThread.RunJobs();
         Check( studio.State.InspectorHidden, "The Inspector header did not hide the Inspector" );
+        // The status bar reports the review progress only while a comparison is open.
+        var reviewed = Find<TextBlock>( studio, "StudioStatusReviewed" );
+        Execute( studio, "two-way" );
+        var total = Find<ListBox>( studio, "StudioChanges" ).ItemCount;
+        Check( reviewed.IsVisible && reviewed.Text == UiText.Format( UiText.StatusReviewedOfTotal, studio.Session.Project.Reviewed.Count, total ),
+            $"Review progress: {reviewed.Text} for {total} changes" );
+        Execute( studio, "mode-edit" );
+        Check( !reviewed.IsVisible, "The editing workspace still shows review progress" );
         Check( booksPreserved(), "Panel headers changed a book" );
         studio.CloseTestSession();
     } );

@@ -12,6 +12,12 @@ internal sealed class StatusPanel
     internal TextBlock SaveState { get; }
     internal Button Drafts { get; }
     internal Button Issues { get; }
+    internal TextBlock Reviewed { get; }
+    internal TextBlock Language { get; }
+
+    private readonly Border _reviewedSeparator = Separator();
+    private readonly Border _languageSeparator = Separator();
+
     internal MenuItem ResetZoom { get; }
     internal Slider ZoomSlider { get; }
     internal TextBlock GlobalStatus { get; }
@@ -48,6 +54,10 @@ internal sealed class StatusPanel
             ColumnDefinitions = new( "Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,*" ),
             Classes = { "studio-status-messages" }
         };
+        Reviewed = RegisterControl( names, "StudioStatusReviewed", Text( "", "status-reviewed" ) );
+        Language = RegisterControl( names, "StudioStatusLanguage", Text( "", "status-language" ) );
+        ShowReviewed( null );
+        ShowLanguage( null );
         Control[] segments = [ SaveState, Drafts, Issues, ValidationStatus ];
         for ( var index = 0; index < segments.Length; index ++ )
         {
@@ -55,8 +65,17 @@ internal sealed class StatusPanel
             Place( messages, Separator(), 0, index * 2 + 1 );
         }
 
-        Place( messages, GlobalStatus, 0, segments.Length * 2 );
-        Place( messages, announcer, 0, segments.Length * 2 );
+        // The review progress follows validation while a comparison is open.
+        var transient = new Grid
+        {
+            ColumnDefinitions = new( "Auto,Auto,*" ),
+            Classes = { "studio-status-messages" },
+            Children =
+            {
+                Reviewed, At( _reviewedSeparator, 0, 1 ), At( GlobalStatus, 0, 2 ), At( announcer, 0, 2 )
+            }
+        };
+        Place( messages, transient, 0, segments.Length * 2 );
         Root.Children.Add( messages );
         DocumentStatus = RegisterControl( names, "StudioDocumentStatus", Text( preview ? UiText.Format( UiText.TwoPartDetail, BookSide.Revision, "Predgovor.xhtml" ) : "", "muted" ) );
         DocumentStatus.TextTrimming = TextTrimming.CharacterEllipsis;
@@ -87,12 +106,36 @@ internal sealed class StatusPanel
         AutomationProperties.SetName( localProcessing, UiText.BookContentIsProcessedLocally );
         ToolTip.SetTip( localProcessing, UiText.ReadingEditingComparisonValidationAndPDFRenderingProcessBook );
         Place( Root,
-            Row( work, localProcessing, Separator(), PositionStatus, Separator(), ZoomStep( "zoom-out", UiText.ZoomOut, - 1 ), ZoomSlider, ZoomStep( "zoom-in", UiText.ZoomIn, 1 ), ZoomLabel ),
+            Row( work,
+                localProcessing,
+                Separator(),
+                Language,
+                _languageSeparator,
+                PositionStatus,
+                Separator(),
+                ZoomStep( "zoom-out", UiText.ZoomOut, - 1 ),
+                ZoomSlider,
+                ZoomStep( "zoom-in", UiText.ZoomIn, 1 ),
+                ZoomLabel ),
             0,
             2 );
     }
 
     internal void ShowDrafts( int count ) => ( ( TextBlock ) Drafts.Content! ).Text = UiText.Format( UiText.StatusDraftCount, count );
+
+    /// <summary>Reviewed changes of the open comparison, or nothing while no comparison is open.</summary>
+    internal void ShowReviewed( ( int Reviewed, int Total )? progress )
+    {
+        Reviewed.Text = progress is { } counts ? UiText.Format( UiText.StatusReviewedOfTotal, counts.Reviewed, counts.Total ) : "";
+        Reviewed.IsVisible = _reviewedSeparator.IsVisible = progress is not null;
+    }
+
+    /// <summary>The language of the text at the caret, or nothing where the book declares none.</summary>
+    internal void ShowLanguage( string? language )
+    {
+        Language.Text = language ?? "";
+        Language.IsVisible = _languageSeparator.IsVisible = language is { Length: > 0 };
+    }
 
     internal void ShowIssues( int count ) => ( ( TextBlock ) Issues.Content! ).Text = UiText.Format( UiText.StatusIssueCount, count );
 

@@ -7518,4 +7518,7 @@ Suggestion: {4}</value>
   <data name="BookProofProject" xml:space="preserve">
     <value>BookProof project</value>
   </data>
+  <data name="StatusReviewedOfTotal" xml:space="preserve">
+    <value>{0} / {1} reviewed</value>
+  </data>
 </root>

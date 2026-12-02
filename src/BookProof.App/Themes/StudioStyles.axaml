@@ -568,8 +568,15 @@
   <Style Selector="Window.studio TextBlock.studio-status-save, Window.studio TextBlock.studio-status-drafts">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Accent}" />
   </Style>
-  <Style Selector="Window.studio TextBlock.studio-status-save, Window.studio TextBlock.studio-status-drafts, Window.studio TextBlock.studio-status-issues">
+  <Style Selector="Window.studio TextBlock.studio-status-save, Window.studio TextBlock.studio-status-drafts, Window.studio TextBlock.studio-status-issues, Window.studio TextBlock.studio-status-reviewed, Window.studio TextBlock.studio-status-language">
     <Setter Property="FontSize" Value="11" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-status-reviewed">
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Muted}" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-status-language">
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Accent}" />
   </Style>
   <Style Selector="Window.studio TextBlock.studio-status-issues">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Warning}" />

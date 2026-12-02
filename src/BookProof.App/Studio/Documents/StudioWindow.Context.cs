@@ -17,6 +17,8 @@ public sealed partial class StudioWindow
             ? DocumentStatusText.Pdf( Session.Project, _scan.PageCount, State.PdfView.NightColors )
             : path is null ? UiText.NoDocumentSelected : DocumentStatusText.Book( State.ActiveSide, path, buffer, State.Editor, scope );
 
+        _status.ShowLanguage( EffectiveLanguage( element ) );
+        _status.ShowReviewed( State.Mode == WorkMode.Compare && _liveComparison is { } comparison ? ( Session.Project.Reviewed.Count, comparison.Changes.Count ) : null );
         if ( EffectiveLanguage( element ) is { Length: > 0 } language )
         {
             text = UiText.Format( UiText.TwoPartDetail, text, UiText.Format( UiText.StatusProofLanguage, language ) );
