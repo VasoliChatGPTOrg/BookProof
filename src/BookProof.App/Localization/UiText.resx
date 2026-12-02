@@ -1717,6 +1717,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="PDFHasNoReadablePages" xml:space="preserve">
     <value>PDF has no readable pages.</value>
   </data>
+  <data name="PdfScansUnavailableInBrowser" xml:space="preserve">
+    <value>PDF scans are not available in the browser yet. Use the desktop or mobile application to compare with a scan.</value>
+  </data>
   <data name="PDFNightColorsDisplayOnlyOriginalPDFUnchanged" xml:space="preserve">
     <value>PDF night colors · display only · original PDF unchanged</value>
   </data>

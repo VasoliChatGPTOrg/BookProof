@@ -120,7 +120,7 @@ internal sealed class PdfPageCache : IDisposable
     private static byte[] RenderPage( ImmutableArray<byte> source, int page, int previewDpi )
     {
         using var stream = new MemoryStream( ImmutableCollectionsMarshal.AsArray( source )!, writable: false );
-        using var bitmap = PDFtoImage.Conversion.ToImage( stream, page: page - 1, options: new PDFtoImage.RenderOptions( Dpi: previewDpi ) );
+        using var bitmap = PdfRasterizer.RenderPage( stream, page - 1, previewDpi );
         using var encoded = bitmap.Encode( SKEncodedImageFormat.Png, quality: LosslessPngQuality );
         return encoded.ToArray();
     }

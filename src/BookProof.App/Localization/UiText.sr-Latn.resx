@@ -1717,6 +1717,9 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   <data name="PDFHasNoReadablePages" xml:space="preserve">
     <value>PDF nema čitljivih strana.</value>
   </data>
+  <data name="PdfScansUnavailableInBrowser" xml:space="preserve">
+    <value>PDF skenovi još nisu dostupni u pregledaču. Za poređenje sa skenom koristite desktop ili mobilnu aplikaciju.</value>
+  </data>
   <data name="PDFNightColorsDisplayOnlyOriginalPDFUnchanged" xml:space="preserve">
     <value>Noćne boje PDF-a · samo prikaz · originalni PDF je nepromenjen</value>
   </data>

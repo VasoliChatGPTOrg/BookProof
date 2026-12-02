@@ -30,7 +30,7 @@ internal sealed class WorkspaceFiles( PdfCacheOptions pdf )
         return Task.Run( () =>
         {
             using var stream = new MemoryStream( ImmutableCollectionsMarshal.AsArray( content )!, writable: false );
-            var count = PDFtoImage.Conversion.GetPageCount( stream );
+            var count = PdfRasterizer.PageCount( stream );
             cancellationToken.ThrowIfCancellationRequested();
             if ( count < 1 )
             {

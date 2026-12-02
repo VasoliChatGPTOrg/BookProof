@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/BookProof.SingleView/BookProof.SingleView.csproj" />
+    <PackageReference Include="Avalonia.Headless" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Skia" Version="$(AvaloniaVersion)" />
+    <Compile Include="../BookProof.App.Tests/GuiCaptureReport.cs" Link="GuiCaptureReport.cs" />
+    <Compile Include="../BookProof.App.Tests/HeadlessApplication.cs" Link="HeadlessApplication.cs" />
+    <Using Include="Avalonia" />
+    <Using Include="Avalonia.Controls" />
+    <Using Include="Avalonia.Headless" />
+    <Using Include="Avalonia.VisualTree" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <!-- The browser head: a static WebAssembly site that hosts the single-view build. Documents never leave the browser. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-browser</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>BookProof.Browser</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Preferences, options binding and some bindings use reflection, so nothing is trimmed away. The download is larger
+         than a trimmed build would be. -->
+    <PublishTrimmed>false</PublishTrimmed>
+    <Version Condition="'$(BuildVersion)' == ''">0.3.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../BookProof.SingleView/BookProof.SingleView.csproj" />
+    <PackageReference Include="Avalonia.Browser" Version="$(AvaloniaVersion)" />
+  </ItemGroup>
+</Project>

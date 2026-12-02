@@ -17,7 +17,7 @@ internal static partial class PdfTextReader
         // Any PDFtoImage call loads and initializes PDFium once per process.
         using ( var probe = new MemoryStream( pdf.ToArray(), false ) )
         {
-            PDFtoImage.Conversion.GetPageCount( probe );
+            PdfRasterizer.PageCount( probe );
         }
 
         var data = Marshal.AllocHGlobal( pdf.Length );

@@ -16,7 +16,7 @@ public sealed partial class StudioWindow
 
     private void ConfigureRibbonTitleBar()
     {
-        if ( OperatingSystem.IsMacOS() )
+        if ( !App.DrawsWindowChrome )
             return;
         WindowDecorations = WindowDecorations.BorderOnly;
         ExtendClientAreaToDecorationsHint = true;
@@ -25,7 +25,7 @@ public sealed partial class StudioWindow
 
     private void AddWindowButtons( Panel actions )
     {
-        if ( OperatingSystem.IsMacOS() )
+        if ( !App.DrawsWindowChrome )
             return;
         WindowDecorationProperties.SetElementRole( _ribbon.DocumentTitle, WindowDecorationsElementRole.TitleBar );
         _ribbon.DocumentTitle.Background = Brushes.Transparent;

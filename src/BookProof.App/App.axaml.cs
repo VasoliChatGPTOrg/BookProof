@@ -1,4 +1,3 @@
-using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -67,10 +66,7 @@ public partial class App : Application
     public override void OnFrameworkInitializationCompleted()
     {
         StudioAppearance.FollowPlatform( this );
-        if ( ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop )
-        {
-            desktop.MainWindow = CreateMainWindow( desktop.Args ?? [] );
-        }
+        ShowMainWindow();
         base.OnFrameworkInitializationCompleted();
     }
 }

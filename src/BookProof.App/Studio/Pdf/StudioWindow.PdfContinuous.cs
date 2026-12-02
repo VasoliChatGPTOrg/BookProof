@@ -14,7 +14,7 @@ public sealed partial class StudioWindow
     private IReadOnlyList<Size> PdfPageSizes( ImmutableArray<byte> pdf )
     {
         var scale = Options.Pdf.PreviewDpi / PdfPointsPerInch;
-        return [ .. PDFtoImage.Conversion.GetPageSizes( pdf.ToArray() ).Select( size => new Size( size.Width * scale, size.Height * scale ) ) ];
+        return [ .. PdfRasterizer.PageSizes( pdf.ToArray() ).Select( size => size * scale ) ];
     }
 
     private Control LivePdfContinuous()

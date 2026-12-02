@@ -1,4 +1,3 @@
-using Avalonia.Controls.ApplicationLifetimes;
 using System.Globalization;
 
 namespace BookProof.App;
@@ -50,10 +49,7 @@ public sealed partial class StudioWindow
         Successor = successor;
         _handedOver = true;
         _liveClosingApproved = true;
-        if ( Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop && ReferenceEquals( desktop.MainWindow, this ) )
-        {
-            desktop.MainWindow = successor;
-        }
+        App.ReplaceMainWindow( this, successor );
         successor.Show();
         successor.AdoptionTask = successor.AdoptWorkspaceAsync( this, language );
         Close();
