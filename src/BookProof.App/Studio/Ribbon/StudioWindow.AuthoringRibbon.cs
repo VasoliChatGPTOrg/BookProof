@@ -82,7 +82,7 @@ public sealed partial class StudioWindow
             RibbonLarge( "restore-book-design", UiText.RestoreOriginal, "restore" ) ),
         Group( UiText.RibbonThemeDefinitions,
             1,
-            Column( Row( IconCommand( "new-book-design", UiText.RibbonNewTheme, "plus" ), IconCommand( "duplicate-book-design", UiText.DuplicateStyle, "copy" ), IconCommand( "delete-book-design", UiText.RibbonDelete, "trash" ) ),
+            Column( Row( IconCommand( "new-book-design", UiText.RibbonNewTheme, "new-document" ), IconCommand( "duplicate-book-design", UiText.DuplicateStyle, "copy" ), IconCommand( "delete-book-design", UiText.RibbonDelete, "trash" ) ),
                 Row( IconCommand( "edit-book-design", UiText.RibbonEditTheme, "edit" ), IconCommand( "rename-book-design", UiText.RibbonRename, "change-case" ), IconCommand( "book-themes", UiText.RibbonThemeProperties, "info" ) ) ) ),
         Group( UiText.RibbonLibrary, 3,
             Column( IconCommand( "import-book-design", UiText.RibbonImportTheme, "download" ), IconCommand( "export-book-design", UiText.RibbonExportTheme, "upload" ) ) ) );

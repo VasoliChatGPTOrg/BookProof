@@ -3,6 +3,16 @@ using BookProof.App.Shell.Ribbon;
 
 internal sealed partial class GuiSuite
 {
+    /// <summary>A 1440 DIP workspace with two navigation books and a check that neither book's bytes changed since.</summary>
+    private ( StudioWindow Studio, Func<bool> BooksPreserved ) OpenTwoNavigationBooks()
+    {
+        var studio = OpenBooks( NavigationBook(), NavigationBook() );
+        ResizeStudio( studio, 1440 );
+        var original = Snapshot( studio.Session.Project.Before! );
+        var revision = Snapshot( studio.Session.Project.After! );
+        return ( studio, () => Preserved( studio.Session.Project.Before!, original ) && Preserved( studio.Session.Project.After!, revision ) );
+    }
+
     private void HeaderLayoutPicker() => Test( "The header layout picker names the active layout, offers every preset and replaces the View workspace group",
         () =>
     {
@@ -33,10 +43,7 @@ internal sealed partial class GuiSuite
     private void ContextualCompareTab() => Test( "The Compare tab exists only in the comparison workspace and Start comparison opens it without changing the books",
         () =>
     {
-        var studio = OpenBooks( NavigationBook(), NavigationBook() );
-        ResizeStudio( studio, 1440 );
-        var original = Snapshot( studio.Session.Project.Before! );
-        var revision = Snapshot( studio.Session.Project.After! );
+        var ( studio, booksPreserved ) = OpenTwoNavigationBooks();
         var compare = studio.Ribbon.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, StudioRibbonTab.Compare ) );
 
         Execute( studio, "mode-edit" );
@@ -51,20 +58,15 @@ internal sealed partial class GuiSuite
 
         Execute( studio, "mode-edit" );
         Check( !compare.IsVisible, "Compare stays after the explicit return to the editor" );
-        Check( Preserved( studio.Session.Project.Before!, original ) && Preserved( studio.Session.Project.After!, revision ), "Switching workspaces changed a book" );
+        Check( booksPreserved(), "Switching workspaces changed a book" );
         studio.CloseTestSession();
     } );
 
     private void PaneEditorModes() => Test( "Each textual pane switches Code, Split and Design from its own header without changing the other pane or its draft",
         () =>
     {
-        var studio = OpenBooks( NavigationBook(), NavigationBook() );
-        ResizeStudio( studio, 1440 );
+        var ( studio, booksPreserved ) = OpenTwoNavigationBooks();
         Execute( studio, "two-way" );
-        studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
-        Execute( studio, "view-design" );
-        var original = Snapshot( studio.Session.Project.Before! );
-        var revision = Snapshot( studio.Session.Project.After! );
 
         Avalonia.Controls.Primitives.ToggleButton Mode( BookSide side, EditorView view ) => studio.GetVisualDescendants()
             .OfType<Avalonia.Controls.Primitives.ToggleButton>()
@@ -86,7 +88,7 @@ internal sealed partial class GuiSuite
         Choose( BookSide.Revision, EditorView.Split );
         Check( Shown( BookSide.Revision ) == EditorView.Split && Shown( BookSide.Original ) == EditorView.Code, "The panes do not keep independent modes" );
         Check( Enum.GetValues<EditorView>().All( view => AutomationProperties.GetName( Mode( BookSide.Revision, view ) ) is { Length: > 0 } ), "A pane mode has no accessible name" );
-        Check( Preserved( studio.Session.Project.Before!, original ) && Preserved( studio.Session.Project.After!, revision ), "Switching a pane mode changed a book" );
+        Check( booksPreserved(), "Switching a pane mode changed a book" );
         studio.CloseTestSession();
     } );
 

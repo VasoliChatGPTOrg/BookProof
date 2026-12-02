@@ -645,6 +645,10 @@
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.IconCommand.MinHeight}" />
     <Setter Property="Padding" Value="{DynamicResource Studio.Layout.IconCommand.Padding}" />
   </Style>
+  <Style Selector="Window.studio ToggleButton.studio-pane-mode">
+    <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
+  </Style>
   <Style Selector="Window.studio Button.studio-editor-mode">
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.EditorMode.MinHeight}" />
     <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.Target.Minimum}" />

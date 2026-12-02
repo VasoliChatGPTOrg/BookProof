@@ -12,6 +12,8 @@ changes nothing; it is declared in `Commands/RibbonGaps.cs` and leaves that list
 | Styles | Groups and commands; gallery behavior pending #374 | 12 | 0 |
 | Design | Groups and commands; Apply and Preview stay until #375 | 13 | 0 |
 | Insert | Complete | 11 | 0 |
+| EPUB | Drafts, Structure and Package as icon grids; Source and Validation as V7.1 | 14 | 0 |
+| Review | Dictionaries and Text cleanup as icon grids; other groups as V7.1 | 19 | 0 |
 | References | Complete | 7 | 14 |
 
 ## Header
@@ -109,6 +111,32 @@ and the theme list from Design (Theme properties); the former Manage styles menu
 | Structure / Page marker (split: insert, auto-increment, from PDF page) | `insert-page`, `page-auto-increment`, `page-from-pdf` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
 | Structure / Section break, Page break, Thematic break | `insert-section-break`, `insert-page-break`, `insert-thematic-break` | Editable | `StudioWindow.FormatCommands` | Implemented |
 | Links / Hyperlink, Anchor | `insert-link`, `insert-anchor` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
+
+## EPUB (migrated groups)
+
+| Group / control | Stable ID | Eligibility | Production owner | Status and issue |
+| --- | --- | --- | --- | --- |
+| Drafts / Apply drafts (split: selected, all) | `apply-drafts`, `apply-selected-drafts` | Drafts exist | `StudioWindow.WorkspaceRibbon` | Implemented |
+| Drafts / Drafts, Discard draft | `drafts`, `discard-draft` | Drafts exist | `StudioWindow.WorkspaceRibbon` | Implemented |
+| Structure / Edit TOC, Generate TOC, Page list | `toc`, `generate-toc`, `page-list` | Book | `StudioWindow.WorkspaceRibbon` | Implemented |
+| Structure / Spine order | `file-move-up`, `file-move-down` | Document selected | `StudioWindow.WorkspaceRibbon` | Implemented |
+| Package / Metadata, Book language, Identifiers | `metadata` | Book | `StudioWindow.WorkspaceRibbon` | Implemented |
+| Package / Cover, Manifest, Resources | `book-cover`, `edit-manifest`, `focus-book` | Book | `StudioWindow.WorkspaceRibbon` | Implemented |
+
+## Review (migrated groups)
+
+| Group / control | Stable ID | Eligibility | Production owner | Status and issue |
+| --- | --- | --- | --- | --- |
+| Dictionaries / Add word | `add-project-word`, `add-personal-word` | Finding selected | `StudioWindow.WorkspaceRibbon` | Implemented |
+| Dictionaries / Ignore | `ignore-once`, `ignore-all`, `manage-ignore` | Finding selected | `StudioWindow.WorkspaceRibbon` | Implemented |
+| Dictionaries / Dictionaries | `manage-dictionaries`, `import-dictionary`, `export-dictionary` | Book | `StudioWindow.WorkspaceRibbon` | Implemented |
+| Dictionaries / Autocorrect | `autocorrect-list`, `autocorrect-options` | Book | `StudioWindow.WorkspaceRibbon` | Implemented |
+| Text cleanup / Fix OCR errors, Normalize typography | `typography` | Editable | `StudioWindow.WorkspaceRibbon` | Implemented; typography checks tracked in #287 |
+| Text cleanup / Dehyphenate | `dehyphenate` | Editable | `StudioWindow.WorkspaceRibbon` | Implemented |
+| Text cleanup / Transliterate | `transliterate-to-cyrillic`, `transliterate-to-latin`, `transliterate` | Editable | `StudioWindow.WorkspaceRibbon` | Implemented |
+| Text cleanup / Cleanup | `cleanup-unicode`, `cleanup-whitespace`, `cleanup-ligatures`, `cleanup-mixed`, `cleanup-repeated`, `cleanup-confusables` | Editable | `StudioWindow.WorkspaceRibbon` | Implemented |
+
+Icon-only commands keep their full label as accessible name and tooltip.
 
 ## References
 
