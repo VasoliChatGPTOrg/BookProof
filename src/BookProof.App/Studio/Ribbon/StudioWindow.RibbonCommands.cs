@@ -48,6 +48,7 @@ public sealed partial class StudioWindow
             "proof-live" => State.Proofing.Live,
             "small-caps" => SmallCapsShown,
             "maximize-editor" => EditorMaximized,
+            "swap-text-panes" => State.TextPanesSwapped,
             "validation-epub2" => Session.Project.Profile.Ruleset == EpubRuleset.Epub2,
             "validation-epub3" => Session.Project.Profile.Ruleset == EpubRuleset.Epub3,
             "validation-profile" => Session.Project.Profile.Ruleset == EpubRuleset.Custom,
@@ -94,6 +95,14 @@ public sealed partial class StudioWindow
             () => ActiveBuffer is null ? UiText.NoDocumentSelected : null );
         RegisterNoteNavigation();
         _commandRouter.Register( "maximize-editor", ToggleEditorMaximized );
+        _commandRouter.Register( "swap-text-panes",
+            async () =>
+        {
+            CaptureWorkspaceReading();
+            State.TextPanesSwapped = !State.TextPanesSwapped;
+            await RefreshLiveAsync( false );
+        },
+            ComparisonContentUnavailable );
         RegisterRibbonChoices();
         RegisterRibbonAppearance();
         RegisterBookDesignCommands();

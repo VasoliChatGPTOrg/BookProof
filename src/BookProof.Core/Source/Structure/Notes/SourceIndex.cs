@@ -111,15 +111,21 @@ public static partial class SourceIndex
     }
 
     /// <summary>Where a new entry goes: the end of the index's entry list, else the end of the index section, else the end of the body.</summary>
-    private static int Container( string source, CancellationToken ct )
+    /// <summary>The index section of a document and its entry list, either of which may be absent.</summary>
+    private static ( SourceElement? Section, SourceElement? List ) IndexParts( string source, CancellationToken ct )
     {
         var elements = SourceXml.Read( source, ct ).Where( element => element.InBody ).ToArray();
         var section = elements.FirstOrDefault( element => NoteSemantics.HasType( element.Types, IndexType ) && !element.Empty );
         var list = section is null ? null : elements.FirstOrDefault( element => element.Start > section.Start && element.End <= section.End && NoteSemantics.HasType( element.Types, EntryListType ) && !element.Empty );
+        return ( section, list );
+    }
+
+    private static int Container( string source, CancellationToken ct )
+    {
+        var ( section, list ) = IndexParts( source, ct );
         return list?.CloseStart ?? section?.CloseStart ?? SourceXml.Read( source, ct ).Single( element => element.Local == HtmlTags.Body && element.Namespace == XmlNamespaces.Xhtml ).CloseStart;
     }
 
-    /// <summary>Inserts markup at an offset, inside a new index section and entry list when the document has no index yet.</summary>
     private static string Insert( string source, int offset, string markup, bool newIndex = false )
     {
         var text = newIndex ? $"<section {EpubNamespace} epub:type=\"{IndexType}\"><ul epub:type=\"{EntryListType}\">{markup}</ul></section>" : markup;

@@ -250,6 +250,8 @@ public sealed partial class StudioWindow
             right.IsEnabled = !FileWriteInProgress && !_closingDocument && index >= 0 && index < paths.Count - 1;
         };
 
+        AttachDocumentTabActions( tab, location );
+
         MenuItem MoveItem( string header, Key key, int direction )
         {
             var item = new MenuItem
@@ -264,6 +266,62 @@ public sealed partial class StudioWindow
             };
             return item;
         }
+    }
+
+    /// <summary>
+    /// The tab's other context actions. Each uses the live document of that tab; Pin, Split and Float name their tracked
+    /// issue until the dock graph can hold documents.
+    /// </summary>
+    private void AttachDocumentTabActions( TabItem tab, DocumentLocation location )
+    {
+        var menu = tab.ContextMenu!;
+        var closeOthers = Item( UiText.CloseOtherTabs, () => CloseOtherDocumentTabsAsync( location ) );
+        menu.Items.Add( new Separator() );
+        menu.Items.Add( closeOthers );
+        menu.Items.Add( Item( UiText.PinTab, () => ExecuteAsync( "pin-document-tab" ) ) );
+        menu.Items.Add( Item( UiText.SplitRight, () => ExecuteAsync( "split-document-right" ) ) );
+        menu.Items.Add( Item( UiText.SplitDown, () => ExecuteAsync( "split-document-down" ) ) );
+        menu.Items.Add( Item( UiText.FloatDocument, () => ExecuteAsync( "float-document" ) ) );
+        menu.Items.Add( Item( UiText.MaximizeEditor, () => ExecuteAsync( "maximize-editor" ) ) );
+        menu.Items.Add( Item( UiText.RevealInResources, async () =>
+        {
+            ActivateBookSource( location.Side, location.Path );
+            await ExecuteAsync( "focus-book" );
+        } ) );
+        menu.Opening += ( _, _ ) =>
+        {
+            var open = Session.BookFor( location.Side ) is { } book ? State.OpenDocumentPathsFor( location.Side, book ).Count : 0;
+            closeOthers.IsEnabled = !FileWriteInProgress && !_closingDocument && open > 1;
+        };
+
+        MenuItem Item( string header, Func<Task> action )
+        {
+            var item = new MenuItem
+            {
+                Header = header
+            };
+            item.Click += async ( _, _ ) =>
+            {
+                DocumentTabActionTask = action();
+                await DocumentTabActionTask;
+            };
+            return item;
+        }
+    }
+
+    /// <summary>Closes every other tab of the same side one at a time, so each pending draft gets its own save, discard or cancel.</summary>
+    private async Task CloseOtherDocumentTabsAsync( DocumentLocation keep )
+    {
+        if ( Session.BookFor( keep.Side ) is not { } book )
+            return;
+        foreach ( var path in State.OpenDocumentPathsFor( keep.Side, book ).Where( path => path != keep.Path ).ToArray() )
+        {
+            await CloseDocumentTabAsync( new( keep.Side, path ) );
+            if ( _closed || Session.BookFor( keep.Side ) is not { } current || State.OpenDocumentPathsFor( keep.Side, current ).Contains( path ) )
+                return;
+        }
+        ActivateBookSource( keep.Side, keep.Path );
+        await RefreshLiveAsync( false );
     }
 
     /// <summary>A click opens the tab; a drag past the threshold that ends inside the tab strip reorders it.</summary>

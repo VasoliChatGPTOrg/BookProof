@@ -1559,4 +1559,10 @@ AFTER
   <data name="SelectTextInOneElementForQuotationMarks" xml:space="preserve">
     <value>Select text inside one element, or place the caret in body text, to add quotation marks.</value>
   </data>
+  <data name="TheBookHasNoCaptionedFigures" xml:space="preserve">
+    <value>The book has no figure with a caption.</value>
+  </data>
+  <data name="TheBookHasNoIndexTerms" xml:space="preserve">
+    <value>The book has no marked index term.</value>
+  </data>
 </root>

@@ -7368,4 +7368,61 @@ Predlog: {4}</value>
   <data name="MaximizeEditor" xml:space="preserve">
     <value>Uvećaj uređivač</value>
   </data>
+  <data name="NoCaptionedFigures" xml:space="preserve">
+    <value>Knjiga nema nijednu sliku sa natpisom, pa nema šta da se navede.</value>
+  </data>
+  <data name="FigureListPreview" xml:space="preserve">
+    <value>Biće navedeno {0} slika sa natpisom, redosledom čitanja.</value>
+  </data>
+  <data name="FigureListPreviewUnlinked" xml:space="preserve">
+    <value>Biće navedeno {0} slika sa natpisom, redosledom čitanja. {1} nema jedinstven identifikator i biće navedeno bez veze.</value>
+  </data>
+  <data name="FigureListPreviewLine" xml:space="preserve">
+    <value>{0}. {1}  ({2})</value>
+  </data>
+  <data name="FigureListGenerated" xml:space="preserve">
+    <value>Napravljen je spisak od {0} slika.</value>
+  </data>
+  <data name="CurrentEpubSourceHeader" xml:space="preserve">
+    <value>TEKUĆI EPUB</value>
+  </data>
+  <data name="OriginalOcrSourceHeader" xml:space="preserve">
+    <value>ORIGINALNI OCR</value>
+  </data>
+  <data name="SourceFileAndResource" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="SwapTextPanes" xml:space="preserve">
+    <value>Zameni mesta tekstualnim panelima</value>
+  </data>
+  <data name="CloseOtherTabs" xml:space="preserve">
+    <value>Zatvori ostale</value>
+  </data>
+  <data name="PinTab" xml:space="preserve">
+    <value>Zakači karticu</value>
+  </data>
+  <data name="SplitRight" xml:space="preserve">
+    <value>Podeli udesno</value>
+  </data>
+  <data name="SplitDown" xml:space="preserve">
+    <value>Podeli nadole</value>
+  </data>
+  <data name="FloatDocument" xml:space="preserve">
+    <value>Izdvoji u prozor</value>
+  </data>
+  <data name="RevealInResources" xml:space="preserve">
+    <value>Prikaži u resursima</value>
+  </data>
+  <data name="NoIndexTerms" xml:space="preserve">
+    <value>Knjiga nema označenih odrednica indeksa. Najpre označite pojmove komandom „Označi odrednicu indeksa”.</value>
+  </data>
+  <data name="IndexPreview" xml:space="preserve">
+    <value>Indeks u {1} imaće {0} odrednica. Dodaje se {2} označenih pojavljivanja, a uklanja {3} lokatora bez pojavljivanja.</value>
+  </data>
+  <data name="IndexPreviewLine" xml:space="preserve">
+    <value>{0}  ({1})</value>
+  </data>
+  <data name="IndexGenerated" xml:space="preserve">
+    <value>Indeks je ponovo napravljen: {0} odrednica u {1}.</value>
+  </data>
 </root>

@@ -72,7 +72,7 @@ internal sealed class DocumentViews
                 continue;
 
             var buffer = session.FindBuffer( side, path );
-            header.Show( book, side, path, !pdfFocused && workspace.ActiveSide == side, buffer );
+            header.Show( book, side, path, !pdfFocused && workspace.ActiveSide == side, buffer, workspace.Mode == WorkMode.Compare );
         }
     }
 
@@ -286,7 +286,7 @@ internal sealed class BookPaneViews
 
 internal sealed record BookPaneHeader( Border Heading, TextBlock File, TextBlock Role, Avalonia.Controls.Shapes.Path? Icon )
 {
-    internal void Show( Book book, BookSide side, string path, bool active, SourceBuffer? buffer )
+    internal void Show( Book book, BookSide side, string path, bool active, SourceBuffer? buffer, bool nameBook )
     {
         var readOnly = buffer?.ReadOnly ?? ( side == BookSide.Original || !book.CanEditSource( path ) );
         if ( Icon is not null )
@@ -295,7 +295,8 @@ internal sealed record BookPaneHeader( Border Heading, TextBlock File, TextBlock
         }
 
         var role = DocumentStatusText.EditState( readOnly, buffer?.Modified == true, buffer?.Error is not null );
-        File.Text = path;
+        // Compare shows which file each role comes from; one open book needs only the resource.
+        File.Text = nameBook && book.Name != path ? UiText.Format( UiText.SourceFileAndResource, book.Name, path ) : path;
         Role.Text = role;
         Heading.Classes.Set( "studio-active-source", active );
         Heading.Classes.Set( "studio-read-only", readOnly );

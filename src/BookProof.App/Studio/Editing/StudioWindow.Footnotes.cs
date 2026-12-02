@@ -56,6 +56,35 @@ public sealed partial class StudioWindow
     /// Marks the selected term as an index occurrence with its own ID and links it from the book's index, after the term is confirmed.
     /// Cancelling leaves the source and selection unchanged.
     /// </summary>
+    /// <summary>Regenerates the index from the marked terms after a preview of its entries, additions and dropped locators.</summary>
+    private Task RegenerateIndexAsync() => RunContentDialogAsync( "insert-index",
+        async ( context, work ) =>
+    {
+        var input = context.Selection;
+        var language = input.Source.Book.Metadata.FirstOrDefault( entry => entry.Name == "language" )?.Value;
+        var catalog = FootnoteCatalog.Capture( Session );
+        var plan = await Task.Run( () => SourceIndex.Plan( catalog, language, work.Token ), work.Token );
+        bool Current() => work.IsCurrent && CurrentContentDialog( context );
+        if ( !Current() )
+            return;
+        if ( plan.Entries.Count == 0 )
+        {
+            await new RibbonNoticeDialog( UiText.RibbonInsertIndex, UiText.NoIndexTerms ).ShowDialog( this );
+            return;
+        }
+        string[] lines = [ .. plan.Entries.Select( entry => UiText.Format( UiText.IndexPreviewLine, entry.Term, entry.Locators ) ) ];
+        var message = UiText.Format( UiText.IndexPreview, plan.Entries.Count, plan.IndexPath, plan.AddedOccurrences, plan.RemovedLocators );
+        if ( !await new BookProof.App.Dialogs.Publication.GeneratedListDialog( UiText.RibbonInsertIndex, message, lines ).ShowDialog<bool>( this ) )
+            return;
+        if ( !Current() )
+        {
+            GlobalStatus.Text = UiText.FootnoteEditContextChanged;
+            return;
+        }
+        var result = await Session.RegenerateIndexAsync( input.Source.Buffer, input.Range.Anchor, input.Range.Active, language, work.Token );
+        await ShowContentTransactionAsync( input, result, UiText.Format( UiText.IndexGenerated, plan.Entries.Count, plan.IndexPath ) );
+    } );
+
     private Task AddIndexEntryAsync() => RunContentDialogAsync( "insert-index-entry",
         async ( context, work ) =>
     {
@@ -130,6 +159,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "insert-footnote", EditFootnoteAsync, () => ContentEditingUnavailable() );
         _commandRouter.Register( "insert-endnote", InsertEndnoteAsync, () => ContentEditingUnavailable() );
         _commandRouter.Register( "insert-index-entry", AddIndexEntryAsync, () => ContentEditingUnavailable() );
+        _commandRouter.Register( "insert-index", RegenerateIndexAsync, ContentEditingUnavailable );
         _commandRouter.Register( "footnote-remove", RemoveFootnoteAsync, () => ContextUnavailable( StudioRibbonTab.Footnote ) ?? ContentEditingUnavailable() );
     }
 }

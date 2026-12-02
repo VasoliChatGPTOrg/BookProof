@@ -125,8 +125,8 @@ internal sealed class RibbonGroup : Border
 
     private const int CollapsedCaptionLines = 2;
 
-    /// <summary>Room for the caption's longest word, or for half of a caption that has to break across two lines.</summary>
-    private const double CollapsedCaptionInset = 10;
+    /// <summary>The trigger's own padding and border around the caption, so that no word has to break inside itself.</summary>
+    private const double CollapsedCaptionInset = 20;
 
     private double _collapsedCaptionWidth;
 

@@ -207,6 +207,9 @@ public sealed partial class WorkspaceState
     public bool PdfFocused { get; set; }
     public bool InspectorPinned { get; set; }
     public bool InspectorHidden { get; set; }
+
+    /// <summary>Whether Compare shows the revision before the original. Only the order changes; each pane keeps its role.</summary>
+    public bool TextPanesSwapped { get; set; }
     public bool NavigatorPinned { get; set; }
     public List<double> TwoWayPaneWeights { get; set; } = [ 1, 1 ];
     public List<double> ThreeWayPaneWeights { get; set; } = [ 1, 1, 1 ];

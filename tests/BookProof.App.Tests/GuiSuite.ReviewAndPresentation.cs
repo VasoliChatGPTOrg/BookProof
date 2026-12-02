@@ -386,7 +386,7 @@ internal sealed partial class GuiSuite
             Check( studio.State.ThreeWay && ( ( Grid ) studio.EditorHost.Content! ).ColumnDefinitions.Count == 5 && !studio.InspectorHost.IsVisible );
             Check( studio.EditorHost.GetVisualDescendants().OfType<Image>().Any( i => i.Source is not null && i.Bounds.Width > 100 ) );
             var headers = studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Select( t => t.Text ).ToArray();
-            Check( headers.Contains( "ORIGINAL PDF" ) && headers.Contains( studio.Session.Project.Before!.IsEpub ? "ORIGINAL EPUB" : "ORIGINAL HTML" ) && headers.Contains( "REVISED EPUB" ) );
+            Check( headers.Contains( "ORIGINAL PDF" ) && headers.Contains( studio.Session.Project.Before!.IsEpub ? UiText.OriginalEpubSourceHeader : UiText.OriginalOcrSourceHeader ) && headers.Contains( UiText.CurrentEpubSourceHeader ) );
             if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
             {
                 Directory.CreateDirectory( captures );

@@ -14,7 +14,7 @@ changes nothing; it is declared in `Commands/RibbonGaps.cs` and leaves that list
 | Insert | Complete | 11 | 0 |
 | EPUB | Drafts, Structure and Package as icon grids; Source and Validation as V7.1 | 14 | 0 |
 | Review | Dictionaries and Text cleanup as icon grids; other groups as V7.1 | 19 | 0 |
-| References | Complete | 9 | 13 |
+| References | Complete | 11 | 11 |
 
 ## Header
 
@@ -36,6 +36,11 @@ The other header controls are unchanged from the V7.1 matrix.
 | Header / Workspace layout picker / Full comparison, PDF 3-way | `layout-compare`, `layout-pdf` | Sources attached | `StudioWindow.WorkspaceRibbon` | Implemented |
 | Compare / Batch / Return to editor | `mode-edit` | Comparison | `StudioWindow.WorkspaceRibbon` | Implemented |
 
+| Compare / Comparison / Swap text panes | `swap-text-panes` | Comparison | `StudioWindow.RibbonCommands` | Implemented |
+
+Compare panes are titled by role (Original OCR or Original EPUB, Current EPUB) with the book's file name and the open
+resource; swapping changes their order only.
+
 The Compare tab is in the header only while the comparison workspace is open; selecting another tab keeps it, and the
 explicit return to the editor removes it. Its groups still follow the V7.1 matrix. The Compare button in the editor
 header, source identity in the pane headers and the divider controls are tracked in #359, #360 and #361.
@@ -47,8 +52,19 @@ header, source identity in the pane headers and the divider controls are tracked
 | Textual pane header / Code, Split, Design | `view-code`, `view-split`, `view-design` for that pane | A resource is open in the pane; Split and Design need an HTML document | `StudioWindow.DocumentIdentity` | Implemented |
 
 Each textual pane carries its own three toggles; a choice activates that pane first and never changes another pane. A
-scanned PDF pane has none. The same choices remain in the status bar and on View until #358 and #369 retire the
-duplicates.
+scanned PDF pane has none. The status bar no longer repeats them; View keeps its three commands.
+
+## Document tabs
+
+| Group / control | Stable ID | Eligibility | Production owner | Status and issue |
+| --- | --- | --- | --- | --- |
+| Tab menu / Close, Move left, Move right | `close-document`, tab move | Tab open | `StudioWindow.DocumentTabs` | Implemented |
+| Tab menu / Close others | tab action | More than one tab | `StudioWindow.DocumentTabs` | Implemented |
+| Tab menu / Maximize editor | `maximize-editor` | Window open | `StudioWindow.WorkspaceLayout` | Implemented |
+| Tab menu / Reveal in Resources | `focus-book` for that tab | Tab open | `StudioWindow.DocumentTabs` | Implemented |
+| Tab menu / Pin tab | `pin-document-tab` | Book | `RibbonGaps` | Missing, #422 |
+| Tab menu / Split right, Split down | `split-document-right`, `split-document-down` | Book | `RibbonGaps` | Missing, #423 |
+| Tab menu / Float | `float-document` | Book | `RibbonGaps` | Missing, #424 |
 
 ## Home
 
@@ -160,8 +176,8 @@ Icon-only commands keep their full label as accessible name and tooltip.
 | Navigation / Cross-reference | `insert-cross-reference` | Editable | `StudioWindow.AuthoringRibbon` | Implemented; remaining scope in #265 |
 | Captions & index / Caption | `insert-caption` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
 | Captions & index / Mark index entry | `insert-index-entry` | Editable | `StudioWindow.AuthoringRibbon` | Implemented; remaining scope in #266 |
-| Captions & index / List of figures | `list-of-figures` | Editable | `RibbonGaps` | Missing, #397 |
-| Captions & index / Insert index | `insert-index` | Editable | `RibbonGaps` | Missing, #398 |
+| Captions & index / List of figures | `list-of-figures` | Editable | `StudioWindow.TableEditing`, `FigureList` | Implemented; figures without a unique identifier are listed without a link |
+| Captions & index / Insert index | `insert-index` | Editable | `StudioWindow.Footnotes`, `SourceIndex` | Implemented; subentries and printed-page locators are not generated |
 | Zotero / Connect | `zotero-connect` | Always | `RibbonGaps` | Missing, #384 |
 | Zotero / Unlink citations | `unlink-citations` | Editable | `RibbonGaps` | Missing, #395 |
 

@@ -58,6 +58,7 @@ internal sealed partial class GuiSuite : IDisposable
         PaneEditorModes();
         HomeTypography();
         WorkspaceFocus();
+        GeneratedLists();
         DocumentViewOwnership();
         DesignStructure();
         DesignSvg();

@@ -73,8 +73,40 @@ public sealed partial class StudioWindow
         await ShowContentTransactionAsync( input, result, UiText.CaptionApplied );
     } );
 
+    /// <summary>
+    /// Generates the list of figures from the book's captions after a preview. Figures without a unique identifier are
+    /// listed without a link and counted in the result, so nothing is linked to a guessed target.
+    /// </summary>
+    private Task GenerateFigureListAsync() => RunContentDialogAsync( "list-of-figures",
+        async ( context, work ) =>
+    {
+        var input = context.Selection;
+        var figures = await Task.Run( () => FigureList.Discover( input.Source.Book, work.Token ), work.Token );
+        bool Current() => work.IsCurrent && CurrentContentDialog( context );
+        if ( !Current() )
+            return;
+        if ( figures.Length == 0 )
+        {
+            await new RibbonNoticeDialog( UiText.RibbonListOfFigures, UiText.NoCaptionedFigures ).ShowDialog( this );
+            return;
+        }
+        var unlinked = figures.Count( figure => figure.Id is null );
+        string[] lines = [ .. figures.Select( ( figure, index ) => UiText.Format( UiText.FigureListPreviewLine, index + 1, figure.Label, figure.Path ) ) ];
+        var message = unlinked == 0 ? UiText.Format( UiText.FigureListPreview, figures.Length ) : UiText.Format( UiText.FigureListPreviewUnlinked, figures.Length, unlinked );
+        if ( !await new BookProof.App.Dialogs.Publication.GeneratedListDialog( UiText.RibbonListOfFigures, message, lines ).ShowDialog<bool>( this ) )
+            return;
+        if ( !Current() )
+        {
+            GlobalStatus.Text = UiText.TableEditContextChanged;
+            return;
+        }
+        var result = await Session.ApplyFigureListAsync( input.Source.Buffer, input.Range.Anchor, input.Range.Active, UiText.RibbonListOfFigures, figures, work.Token );
+        await ShowContentTransactionAsync( input, result, UiText.Format( UiText.FigureListGenerated, figures.Length ) );
+    } );
+
     private void RegisterTableCommands()
     {
+        _commandRouter.Register( "list-of-figures", GenerateFigureListAsync, ContentEditingUnavailable );
         _commandRouter.Register( TableEditingCommands.Ids.ToArray(), EditTableCommandAsync, _ => ContentEditingUnavailable() );
         _commandRouter.Register( "insert-caption", EditCaptionAsync, () => ContentEditingUnavailable() ??
             ( RibbonElementIsInside( HtmlTags.Table ) || RibbonElementIsInside( HtmlTags.Figure ) ? null : UiText.SelectMatchingDocumentObject ) );

@@ -135,7 +135,7 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadBookAsync( BookSide.Revision, revision ) );
             studio.State.ViewFor( BookSide.Original, "book.xhtml" ).Editor = EditorView.Code;
             Execute( studio, "view-code" );
-            Border Header( BookSide side ) => studio.EditorHost.GetVisualDescendants().OfType<Border>().Single( item => item.Name == $"Studio{side}SourceHeader" );
+            Border Header( BookSide side ) => SourceHeader( studio, side );
             studio.Views[ BookSide.Original ].Editors[ "book.xhtml" ].TextArea.Focus();
             Dispatcher.UIThread.RunJobs();
             Check( Header( BookSide.Original ).Classes.Contains( "studio-active-source" ) && !Header( BookSide.Revision ).Classes.Contains( "studio-active-source" ) && Header( BookSide.Original ).Classes.Contains( "studio-read-only" ) );
@@ -461,12 +461,12 @@ internal sealed partial class GuiSuite
             foreach ( var command in new[] { "view-code", "view-split", "view-design" } )
             {
                 Pump( studio.ExecuteAsync( command ) );
-                Check( Label( BookSide.Original, "Role" ).Text == "Read-only" && Label( BookSide.Revision, "Role" ).Text == "Editable" && Label( BookSide.Original, "File" ).Text == "book.xhtml" && Label( BookSide.Revision, "File" ).Text == "book.xhtml" );
+                Check( Label( BookSide.Original, "Role" ).Text == "Read-only" && Label( BookSide.Revision, "Role" ).Text == "Editable" && ShownResource( Label( BookSide.Original, "File" ) ) == "book.xhtml" && ShownResource( Label( BookSide.Revision, "File" ) ) == "book.xhtml" );
                 Check( Avalonia.Automation.AutomationProperties.GetName( Heading( BookSide.Original ) ) == $"Original · {original.Name} · book.xhtml · Read-only" && Avalonia.Automation.AutomationProperties.GetHelpText( Heading( BookSide.Revision ) )!.Contains( "revision draft" ) );
             }
             studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
             Pump( studio.RefreshLiveAsync( false ) );
-            Check( Label( BookSide.Revision, "File" ).Text == "second.xhtml" && Label( BookSide.Original, "File" ).Text == "book.xhtml" );
+            Check( ShownResource( Label( BookSide.Revision, "File" ) ) == "second.xhtml" && ShownResource( Label( BookSide.Original, "File" ) ) == "book.xhtml" );
             var buffer = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- roles retain draft -->" );
             var draft = buffer.Draft;
@@ -474,7 +474,7 @@ internal sealed partial class GuiSuite
             var bytes = SampleBytes( "source.pdf" );
             Pump( studio.LoadLivePdfAsync( bytes, "identity-scan.pdf" ) );
             Execute( studio, "three-way" );
-            Check( studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Count( item => item.Classes.Contains( "studio-source-role" ) ) == 3 && Label( BookSide.Revision, "File" ).Text == "second.xhtml" && Label( BookSide.Original, "File" ).Text == "book.xhtml" );
+            Check( studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Count( item => item.Classes.Contains( "studio-source-role" ) ) == 3 && ShownResource( Label( BookSide.Revision, "File" ) ) == "second.xhtml" && ShownResource( Label( BookSide.Original, "File" ) ) == "book.xhtml" );
             foreach ( var theme in new[] { "theme-light", "theme-dark" } )
             {
                 Pump( studio.ExecuteAsync( theme ) );
@@ -519,7 +519,7 @@ internal sealed partial class GuiSuite
             {
                 studio.ActivateBookSource( BookSide.Revision, resource );
                 Pump( studio.RefreshLiveAsync( false ) );
-                Check( studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single( item => item.Name == "StudioRevisionSourceFile" ).Text == resource && studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single( item => item.Name == "StudioRevisionSourceRole" ).Text == UiText.Editable );
+                Check( studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single( item => item.Name == "StudioRevisionSourceFile" ).Text!.EndsWith( resource, StringComparison.Ordinal ) && studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single( item => item.Name == "StudioRevisionSourceRole" ).Text == UiText.Editable );
             }
             studio.CloseTestSession();
         } );

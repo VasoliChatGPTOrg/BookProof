@@ -231,7 +231,8 @@ public sealed partial class StudioWindow
         {
             panes.Add( LivePdfPane() );
         }
-        foreach ( var side in Enum.GetValues<BookSide>() )
+        BookSide[] order = State.Mode == WorkMode.Compare && State.TextPanesSwapped ? [ BookSide.Revision, BookSide.Original ] : [ BookSide.Original, BookSide.Revision ];
+        foreach ( var side in order )
         {
             if ( State.Mode == WorkMode.Edit && ( side == BookSide.Original || !hasRevision ) )
                 continue;
@@ -268,9 +269,10 @@ public sealed partial class StudioWindow
     private Control LivePane( BookSide side )
     {
         var book = Session.BookFor( side );
-        var title = State.Mode == WorkMode.Edit ? UiText.EPUB : State.ThreeWay
-            ? side == BookSide.Revision ? UiText.RevisedEpubSourceHeader : book?.IsEpub != false ? UiText.OriginalEpubSourceHeader : UiText.OriginalHtmlSourceHeader
-            : SideCaption( side ).ToUpper( System.Globalization.CultureInfo.CurrentUICulture );
+        // A pane is named by its role in the comparison, never by where it stands.
+        var title = State.Mode == WorkMode.Edit ? UiText.EPUB
+            : side == BookSide.Revision ? UiText.CurrentEpubSourceHeader
+            : book?.IsEpub != false ? UiText.OriginalEpubSourceHeader : UiText.OriginalOcrSourceHeader;
         if ( book is null )
         {
             var original = side == BookSide.Original;

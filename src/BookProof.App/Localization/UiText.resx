@@ -7368,4 +7368,61 @@ Suggestion: {4}</value>
   <data name="MaximizeEditor" xml:space="preserve">
     <value>Maximize editor</value>
   </data>
+  <data name="NoCaptionedFigures" xml:space="preserve">
+    <value>The book has no figure with a caption, so there is nothing to list.</value>
+  </data>
+  <data name="FigureListPreview" xml:space="preserve">
+    <value>{0} captioned figures will be listed in reading order.</value>
+  </data>
+  <data name="FigureListPreviewUnlinked" xml:space="preserve">
+    <value>{0} captioned figures will be listed in reading order. {1} have no unique identifier and will be listed without a link.</value>
+  </data>
+  <data name="FigureListPreviewLine" xml:space="preserve">
+    <value>{0}. {1}  ({2})</value>
+  </data>
+  <data name="FigureListGenerated" xml:space="preserve">
+    <value>List of {0} figures generated.</value>
+  </data>
+  <data name="CurrentEpubSourceHeader" xml:space="preserve">
+    <value>CURRENT EPUB</value>
+  </data>
+  <data name="OriginalOcrSourceHeader" xml:space="preserve">
+    <value>ORIGINAL OCR</value>
+  </data>
+  <data name="SourceFileAndResource" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="SwapTextPanes" xml:space="preserve">
+    <value>Swap text panes</value>
+  </data>
+  <data name="CloseOtherTabs" xml:space="preserve">
+    <value>Close others</value>
+  </data>
+  <data name="PinTab" xml:space="preserve">
+    <value>Pin tab</value>
+  </data>
+  <data name="SplitRight" xml:space="preserve">
+    <value>Split right</value>
+  </data>
+  <data name="SplitDown" xml:space="preserve">
+    <value>Split down</value>
+  </data>
+  <data name="FloatDocument" xml:space="preserve">
+    <value>Float</value>
+  </data>
+  <data name="RevealInResources" xml:space="preserve">
+    <value>Reveal in Resources</value>
+  </data>
+  <data name="NoIndexTerms" xml:space="preserve">
+    <value>The book has no marked index term. Mark terms with Mark index entry first.</value>
+  </data>
+  <data name="IndexPreview" xml:space="preserve">
+    <value>The index in {1} will hold {0} entries. {2} marked occurrences are added and {3} locators without an occurrence are removed.</value>
+  </data>
+  <data name="IndexPreviewLine" xml:space="preserve">
+    <value>{0}  ({1})</value>
+  </data>
+  <data name="IndexGenerated" xml:space="preserve">
+    <value>Index regenerated: {0} entries in {1}.</value>
+  </data>
 </root>

@@ -26,8 +26,17 @@ internal sealed partial class GuiSuite
         return items.Concat( items.SelectMany( item => item.Items.OfType<MenuItem>() ) ).Single( item => Equals( item.Tag, command ) );
     }
 
-    private static Button StatusViewButton( StudioWindow studio, string id ) => studio.Commands[ id ].OfType<Button>()
-        .Single( button => button.Classes.Contains( "studio-editor-mode" ) );
+    /// <summary>The active pane's own Code, Split or Design toggle; the status bar no longer repeats them.</summary>
+    private static Button StatusViewButton( StudioWindow studio, string id )
+    {
+        var view = id switch
+        {
+            "view-code" => EditorView.Code,
+            "view-split" => EditorView.Split,
+            _ => EditorView.Design
+        };
+        return studio.GetVisualDescendants().OfType<Avalonia.Controls.Primitives.ToggleButton>().Single( button => button.Name == $"Studio{studio.State.ActiveSide}Mode{view}" );
+    }
 
     private static Control OpenRibbonGroup( TabItem tab, string caption )
     {

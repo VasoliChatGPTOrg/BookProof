@@ -178,7 +178,8 @@ public sealed partial class StudioWindow : Window
         _status = new( _names,
             Mockup,
             Announcer.Region,
-            Row( EditorModeButton( "view-code", UiText.Code ), EditorModeButton( "view-split", UiText.Split ), EditorModeButton( "view-design", UiText.Design ), SyncControl() ),
+            // Code, Split and Design belong to each pane's own header; the status bar keeps synchronization only.
+            Row( SyncControl() ),
             WorkStatus() );
         Track( "validation", _status.ValidationStatus );
         Track( "zoom-reset", _status.ResetZoom );

@@ -26,6 +26,14 @@ public sealed partial class EditingSession
         return FootnoteTransactionAsync( ( catalog, token ) => SourceIndex.Apply( catalog, buffer.Path, anchor, active, term, profile, token ), ct );
     }
 
+    /// <summary>Rebuilds the book's index from its marked occurrences as one Undo step.</summary>
+    public Task<SourceStructureResult> RegenerateIndexAsync( SourceBuffer buffer, int anchor, int active, string? language, CancellationToken ct = default )
+    {
+        RequireRevisionContent( buffer );
+        var profile = Project.Profile;
+        return FootnoteTransactionAsync( ( catalog, token ) => SourceIndex.Regenerate( catalog, buffer.Path, anchor, active, language, profile, token ), ct );
+    }
+
     /// <summary>Removes the note reference at the range and its returning backlinks, and the body with its last reference, as one Undo step.</summary>
     public Task<SourceStructureResult> RemoveFootnoteAsync( SourceBuffer buffer, int anchor, int active, CancellationToken ct = default )
     {

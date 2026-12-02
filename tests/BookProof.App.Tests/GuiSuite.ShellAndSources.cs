@@ -474,11 +474,12 @@ internal sealed partial class GuiSuite
                 "Compare decoration leaked into Edit mode" );
             var documentBottom = studio.DocumentHost.TranslatePoint( default, studio )!.Value.Y + studio.DocumentHost.Bounds.Height;
             var statusBar = studio.GetVisualDescendants().OfType<Grid>().Single( grid => grid.Classes.Contains( "studio-status" ) );
+            Check( statusBar.TranslatePoint( default, studio )!.Value.Y >= documentBottom, "The global status bar is not below the document" );
             foreach ( var id in new[] { "view-code", "view-split", "view-design" } )
             {
                 var button = StatusViewButton( studio, id );
                 var y = button.TranslatePoint( default, studio )!.Value.Y;
-                Check( button.GetVisualAncestors().Contains( statusBar ) && y >= documentBottom && button.Bounds.Height <= 24, "Editor switch left the discreet global status bar" );
+                Check( !button.GetVisualAncestors().Contains( statusBar ) && y < documentBottom && button.Bounds.Height <= 24, "The editor switch is not in its pane's header above the document" );
             }
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Pending edit" ) );
@@ -508,7 +509,7 @@ internal sealed partial class GuiSuite
             Check( studio.State.ActiveSide == BookSide.Original && studio.State.ActivePath == "original.html" );
             Check( studio.DocumentStatus.Text!.Contains( "Original · original.html · Read-only" ) && ToolTip.GetTip( studio.DocumentStatus )?.ToString() == studio.DocumentStatus.Text );
             var statusBar = studio.GetVisualDescendants().OfType<Grid>().Single( grid => grid.Classes.Contains( "studio-status" ) );
-            Control[] documentContext = [ studio.DocumentStatus, studio.SourcePositionStatus, StatusViewButton( studio, "view-code" ), StatusViewButton( studio, "view-design" ) ];
+            Control[] documentContext = [ studio.DocumentStatus, studio.SourcePositionStatus ];
             Check( documentContext.All( control => control.GetVisualAncestors().Contains( statusBar ) ) && ( ( Grid ) studio.DocumentHost.Content! ).RowDefinitions.Count == 4,
                 "The document footer kept its own row instead of joining the global status bar" );
             Check( buffer.Modified && studio.State.ActiveResources[ BookSide.Revision ] == "nav.xhtml" );

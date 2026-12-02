@@ -1559,4 +1559,10 @@ POSLE
   <data name="SelectTextInOneElementForQuotationMarks" xml:space="preserve">
     <value>Izaberite tekst unutar jednog elementa ili postavite kursor u tekst tela da biste dodali navodnike.</value>
   </data>
+  <data name="TheBookHasNoCaptionedFigures" xml:space="preserve">
+    <value>Knjiga nema nijednu sliku sa natpisom.</value>
+  </data>
+  <data name="TheBookHasNoIndexTerms" xml:space="preserve">
+    <value>Knjiga nema nijednu označenu odrednicu indeksa.</value>
+  </data>
 </root>

@@ -92,7 +92,7 @@ public sealed partial class StudioWindow
                 RibbonSmall( "project-properties", UiText.RibbonSourceProperties, "info" ) ) ),
         Group( UiText.Comparison,
             0,
-            Column( Row( RibbonSmall( "two-way", UiText.Label2Way, "compare" ), RibbonSmall( "three-way", UiText.Label3Way, "three-way" ) ),
+            Column( Row( RibbonSmall( "two-way", UiText.Label2Way, "compare" ), RibbonSmall( "three-way", UiText.Label3Way, "three-way" ), IconCommand( "swap-text-panes", UiText.SwapTextPanes, "sync", checkable: true ) ),
                 RibbonMenu( UiText.RibbonDiffOptions, "settings", ( UiText.RibbonTextGranularity, "diff-granularity" ), ( UiText.IgnoreWhitespace, "ignore-whitespace" ), ( UiText.RibbonStyleComparison, "change-types" ), ( UiText.RibbonHtmlStructure, "source-diff" ) ) ),
             CompareOptionsMenu() ),
         Group( UiText.UniformTypographyGroup,

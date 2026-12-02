@@ -233,6 +233,13 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>Marks the active Code, Split or Design command and describes each for assistive technology.</summary>
+    private static string EditorViewHelp( EditorView view ) => view switch
+    {
+        EditorView.Code => UiText.CodeViewHelp,
+        EditorView.Split => UiText.SplitViewHelp,
+        _ => UiText.DesignViewHelp
+    };
+
     private void UpdateEditorViewCommands()
     {
         var hasDocument = !_pdfFocused && State.ActivePath is { } path && Session.BookFor( State.ActiveSide )?.Resources.ContainsKey( path ) == true;
@@ -251,12 +258,7 @@ public sealed partial class StudioWindow
                 control.IsVisible = !_pdfFocused;
                 control.Classes.Set( "studio-editor-active", active );
                 AutomationProperties.SetName( control, UiText.Format( UiText.View2, view, active ? UiText.ActiveViewSuffix : "" ) );
-                var description = view switch
-                {
-                    EditorView.Code => UiText.CodeViewHelp,
-                    EditorView.Split => UiText.SplitViewHelp,
-                    _ => UiText.DesignViewHelp
-                };
+                var description = EditorViewHelp( view );
                 if ( view == EditorView.Design )
                 {
                     ToolTip.SetTip( control, description );

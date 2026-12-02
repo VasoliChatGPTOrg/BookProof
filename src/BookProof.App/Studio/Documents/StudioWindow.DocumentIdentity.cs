@@ -52,7 +52,7 @@ public sealed partial class StudioWindow
                     "studio-command-surface", "studio-command", "studio-icon-command", "studio-pane-mode"
                 }
             };
-            Describe( choice, label );
+            Describe( choice, label, EditorViewHelp( view ) );
             choice.Click += async ( _, _ ) =>
             {
                 // The toggle shows the pane's state; the command decides it and the pane is rebuilt with the result.

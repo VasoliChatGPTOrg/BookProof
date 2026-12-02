@@ -159,6 +159,18 @@ internal sealed partial class GuiSuite
         } );
     }
 
+    /// <summary>Runs a command without an implementation and checks that its notice names the command and its issue.</summary>
+    private void ExpectTrackedNotice( StudioWindow studio, string command, string title, int issue )
+    {
+        var running = studio.ExecuteAsync( command );
+        WaitForUi( () => running.IsCompleted || studio.OwnedWindows.OfType<RibbonNoticeDialog>().Any() );
+        var notice = studio.OwnedWindows.OfType<RibbonNoticeDialog>().Single();
+        var expected = UiText.Format( UiText.FeatureNotImplementedDetail, title, issue );
+        Check( notice.GetVisualDescendants().OfType<TextBlock>().Any( text => text.Text == expected ), command + " does not name its tracked issue" );
+        notice.Close();
+        Pump( running );
+    }
+
     private void ReferencesRibbon() => Test( "References groups notes, citations, bibliography, navigation, captions and Zotero and names the tracked issue of each missing command",
         () =>
     {
@@ -189,13 +201,7 @@ internal sealed partial class GuiSuite
         ];
         foreach ( var ( command, title, issue ) in missing )
         {
-            var running = studio.ExecuteAsync( command );
-            WaitForUi( () => running.IsCompleted || studio.OwnedWindows.OfType<RibbonNoticeDialog>().Any() );
-            var notice = studio.OwnedWindows.OfType<RibbonNoticeDialog>().Single();
-            var expected = UiText.Format( UiText.FeatureNotImplementedDetail, title, issue );
-            Check( notice.GetVisualDescendants().OfType<TextBlock>().Any( text => text.Text == expected ), command + " does not name its tracked issue" );
-            notice.Close();
-            Pump( running );
+            ExpectTrackedNotice( studio, command, title, issue );
         }
 
         Check( Preserved( studio.Session.Project.After!, initial ) && studio.Session.ChangeVersion == version, "A placeholder changed the book" );
