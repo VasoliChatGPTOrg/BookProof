@@ -16,7 +16,7 @@ internal static class EmbeddedSourceSyntax
 
     internal static void ExtendXml( XElement xml, XElement? css )
     {
-        AddColors( xml, "Namespace" );
+        AddColors( xml, "Namespace", "Text" );
         var xmlRules = xml.Element( Xshd + "RuleSet" )!;
         var tag = xmlRules.Elements( Xshd + "Span" ).Single( span => ( string? ) span.Attribute( "color" ) == "XmlTag" );
         var tagRules = tag.Element( Xshd + "RuleSet" )!;
