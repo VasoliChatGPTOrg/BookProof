@@ -10,9 +10,15 @@ import tempfile
 import unittest
 import zipfile
 
-spec = importlib.util.spec_from_file_location("packaging_script", Path(__file__).resolve().parents[2] / "scripts/package.py")
-packaging = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(packaging)
+def load_script(name, path):
+    spec = importlib.util.spec_from_file_location(name, Path(__file__).resolve().parents[2] / "scripts" / path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+packaging = load_script("packaging_script", "package.py")
+macos_verifier = load_script("macos_verifier", "packaging/verify_macos.py")
 
 
 class PackageTests(unittest.TestCase):
@@ -144,22 +150,7 @@ class MacLauncherTests(unittest.TestCase):
         if answer is None:
             return subprocess.run(arguments, env=environment, stdin=subprocess.DEVNULL,
                                   capture_output=True, text=True, encoding="utf-8", timeout=self.PROCESS_TIMEOUT_SECONDS)
-        import pty
-        master, slave = pty.openpty()
-        try:
-            with subprocess.Popen(arguments, env=environment, stdin=slave, stdout=subprocess.PIPE,
-                                  stderr=subprocess.PIPE, text=True, encoding="utf-8") as process:
-                os.write(master, (answer + "\n").encode())
-                try:
-                    stdout, stderr = process.communicate(timeout=self.PROCESS_TIMEOUT_SECONDS)
-                except subprocess.TimeoutExpired:
-                    process.kill()
-                    process.communicate()
-                    raise
-                return subprocess.CompletedProcess(arguments, process.returncode, stdout, stderr)
-        finally:
-            os.close(master)
-            os.close(slave)
+        return macos_verifier.interactive_launch(arguments, answer, env=environment, timeout=self.PROCESS_TIMEOUT_SECONDS)
 
     def assert_not_allowed_or_started(self, result, message):
         self.assertNotEqual(result.returncode, 0)

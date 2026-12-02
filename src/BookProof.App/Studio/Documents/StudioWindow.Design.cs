@@ -184,11 +184,12 @@ public sealed partial class StudioWindow
             if ( items[ index ].Tag is not DocumentLocation { BlockIndex: { } block } )
                 continue;
             var element = document.Model.Blocks[ block ];
-            if ( DesignDocument.TextNodes( element ).FirstOrDefault( node => node.Data.Length > 0 ) is { } text &&
-                positions.TryGetValue( text, out var start ) )
-            {
-                alignment.Register( startIndex + index, document.Buffer, start, element.LocalName );
-            }
+            var text = DesignDocument.TextNodes( element ).Where( node => node.Data.Length > 0 ).ToArray();
+            if ( text.Length == 0 || !text.All( positions.ContainsKey ) )
+                continue;
+            var start = positions[ text[ 0 ] ];
+            var last = text[ ^ 1 ];
+            alignment.Register( startIndex + index, document.Buffer, start, positions[ last ] + last.Data.Length - start, element.LocalName );
         }
     }
 
