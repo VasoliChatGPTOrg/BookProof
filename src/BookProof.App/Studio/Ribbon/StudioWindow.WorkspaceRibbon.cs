@@ -135,7 +135,7 @@ public sealed partial class StudioWindow
         Group( UiText.Document,
             0,
             Column( Row( RibbonSmall( "view-design", UiText.RibbonReading, "book" ), RibbonSmall( "view-code", UiText.Html, "code" ), RibbonSmall( "view-split", UiText.Split, "split" ) ),
-                RibbonSmall( "focus-find", UiText.FindInEPUB, "search" ) ),
+                Row( RibbonSmall( "focus-find", UiText.FindInEPUB, "search" ), RibbonSmall( "mode-compare", UiText.RibbonStartComparison, "compare" ) ) ),
             RibbonMenu( UiText.Presentation, "eye", ( UiText.Continuous, "continuous" ), ( UiText.RibbonPaginated, "pages" ), ( UiText.FitWidth, "reading-fit-width" ) ),
             PresentationOptionsMenu() ),
         Group( UiText.Appearance, 1,

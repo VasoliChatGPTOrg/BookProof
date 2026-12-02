@@ -68,7 +68,7 @@ public sealed partial class StudioWindow
         menu.Opening += ( _, _ ) =>
         {
             menu.Items.Clear();
-            foreach ( var tab in Ribbon.Items.OfType<TabItem>().Where( tab => !tab.IsVisible ) )
+            foreach ( var tab in Ribbon.Items.OfType<TabItem>().Where( tab => !tab.IsVisible && RibbonTabAvailable( tab ) ) )
             {
                 var item = new MenuItem
                 {
@@ -90,6 +90,9 @@ public sealed partial class StudioWindow
         return _tabOverflow;
     }
 
+    /// <summary>Compare is a contextual tab: it exists in the header only while the comparison workspace is open.</summary>
+    private bool RibbonTabAvailable( TabItem tab ) => !Equals( tab.Tag, StudioRibbonTab.Compare ) || State.Mode == WorkMode.Compare;
+
     private void FitRibbonHeader()
     {
         if ( _fittingHeader || Ribbon.Items.Count == 0 )
@@ -103,7 +106,11 @@ public sealed partial class StudioWindow
             var reserved = Math.Max( leftWidth, 120 ) + Math.Max( actionWidth, OperatingSystem.IsMacOS() ? 82 : 180 )
                 + StudioLayout.Number( "Ribbon.HeaderMinimumTitle" );
             var budget = Math.Max( 0, available - reserved );
-            var tabs = Ribbon.Items.OfType<TabItem>().ToArray();
+            foreach ( var hidden in Ribbon.Items.OfType<TabItem>().Where( tab => !RibbonTabAvailable( tab ) ) )
+            {
+                hidden.IsVisible = false;
+            }
+            var tabs = Ribbon.Items.OfType<TabItem>().Where( RibbonTabAvailable ).ToArray();
             foreach ( var tab in tabs.Where( tab => !_tabWidths.ContainsKey( tab ) ) )
             {
                 var text = Text( ( string ) tab.Header! );

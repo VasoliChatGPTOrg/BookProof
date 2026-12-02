@@ -7287,4 +7287,7 @@ Predlog: {4}</value>
   <data name="RibbonStyleActions" xml:space="preserve">
     <value>Radnje nad stilom</value>
   </data>
+  <data name="RibbonStartComparison" xml:space="preserve">
+    <value>Pokreni poređenje</value>
+  </data>
 </root>

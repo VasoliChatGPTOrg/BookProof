@@ -30,6 +30,31 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
     } );
 
+    private void ContextualCompareTab() => Test( "The Compare tab exists only in the comparison workspace and Start comparison opens it without changing the books",
+        () =>
+    {
+        var studio = OpenBooks( NavigationBook(), NavigationBook() );
+        ResizeStudio( studio, 1440 );
+        var original = Snapshot( studio.Session.Project.Before! );
+        var revision = Snapshot( studio.Session.Project.After! );
+        var compare = studio.Ribbon.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, StudioRibbonTab.Compare ) );
+
+        Execute( studio, "mode-edit" );
+        Check( !compare.IsVisible && studio.State.RibbonTab != StudioRibbonTab.Compare, "Compare stays in the header of the editing workspace" );
+        var view = ( RibbonStrip ) SelectRibbonPage( studio, StudioRibbonTab.View ).Content!;
+        Check( studio.Commands[ "mode-compare" ].Any( control => control.GetVisualAncestors().Contains( view ) ), "View has no Start comparison command" );
+
+        Execute( studio, "mode-compare" );
+        Check( compare.IsVisible && studio.State.Mode == WorkMode.Compare && studio.State.RibbonTab == StudioRibbonTab.Compare, "Start comparison did not open the Compare tab" );
+        SelectRibbonPage( studio, StudioRibbonTab.Home );
+        Check( compare.IsVisible, "Compare left the header when another tab was selected" );
+
+        Execute( studio, "mode-edit" );
+        Check( !compare.IsVisible, "Compare stays after the explicit return to the editor" );
+        Check( Preserved( studio.Session.Project.Before!, original ) && Preserved( studio.Session.Project.After!, revision ), "Switching workspaces changed a book" );
+        studio.CloseTestSession();
+    } );
+
     private void ReferencesRibbon() => Test( "References groups notes, citations, bibliography, navigation, captions and Zotero and names the tracked issue of each missing command",
         () =>
     {

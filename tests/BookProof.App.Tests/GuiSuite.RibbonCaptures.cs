@@ -71,6 +71,18 @@ internal sealed partial class GuiSuite
             }
         }
 
+        // The contextual Compare tab exists only in the comparison workspace.
+        Execute( studio, "theme-light", "two-way" );
+        foreach ( var ( size, width ) in CaptureWidths )
+        {
+            ResizeStudio( studio, width );
+            SelectRibbonPage( studio, StudioRibbonTab.Compare );
+            Dispatcher.UIThread.RunJobs();
+            studio.UpdateLayout();
+            report.Add( studio, "ribbon-compare-light-" + size, "ribbon-tab", "light" );
+        }
+        Execute( studio, "mode-edit" );
+
         Check( Preserved( studio.Session.Project.After!, initial ) );
         studio.CloseTestSession();
     } );

@@ -101,7 +101,7 @@ public sealed partial class StudioWindow
     private void SelectRibbonTab( StudioRibbonTab tab )
     {
         tab = WorkspaceTabs.NormalizeRibbon( tab );
-        var selected = Ribbon.Items.OfType<TabItem>().FirstOrDefault( item => Equals( item.Tag, tab ) );
+        var selected = Ribbon.Items.OfType<TabItem>().FirstOrDefault( item => Equals( item.Tag, tab ) && RibbonTabAvailable( item ) );
         if ( selected is null )
         {
             SelectTab( Ribbon, WorkspaceTabs.DefaultRibbon( State.Mode ) );

@@ -25,6 +25,18 @@ changes nothing; it is declared in `Commands/RibbonGaps.cs` and leaves that list
 The picker shows the active layout's name and reduces to its icon in a narrow header. The Workspace group left the View tab.
 The other header controls are unchanged from the V7.1 matrix.
 
+## Compare (contextual) and its entry points
+
+| Group / control | Stable ID | Eligibility | Production owner | Status and issue |
+| --- | --- | --- | --- | --- |
+| View / Document / Start comparison | `mode-compare` | Book | `StudioWindow.WorkspaceRibbon` | Implemented |
+| Header / Workspace layout picker / Full comparison, PDF 3-way | `layout-compare`, `layout-pdf` | Sources attached | `StudioWindow.WorkspaceRibbon` | Implemented |
+| Compare / Batch / Return to editor | `mode-edit` | Comparison | `StudioWindow.WorkspaceRibbon` | Implemented |
+
+The Compare tab is in the header only while the comparison workspace is open; selecting another tab keeps it, and the
+explicit return to the editor removes it. Its groups still follow the V7.1 matrix. The Compare button in the editor
+header, source identity in the pane headers and the divider controls are tracked in #359, #360 and #361.
+
 ## Home
 
 | Group / control | Stable ID | Eligibility | Production owner | Status and issue |

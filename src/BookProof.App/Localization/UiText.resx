@@ -7287,4 +7287,7 @@ Suggestion: {4}</value>
   <data name="RibbonStyleActions" xml:space="preserve">
     <value>Style actions</value>
   </data>
+  <data name="RibbonStartComparison" xml:space="preserve">
+    <value>Start comparison</value>
+  </data>
 </root>
