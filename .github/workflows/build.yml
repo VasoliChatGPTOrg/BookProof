@@ -81,6 +81,17 @@ jobs:
           name: compare-typography-captures
           path: artifacts/compare-captures/*.png
           if-no-files-found: warn
+      # The single-view build that browser, Android and iOS hosts share, at tablet, phone and browser sizes.
+      - name: Run single-view tests
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: dotnet run --project tests/BookProof.SingleView.Tests -c Release --no-build -- --capture artifacts/single-view-captures
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        continue-on-error: true
+        with:
+          name: single-view-captures
+          path: artifacts/single-view-captures
+          if-no-files-found: warn
       # The same real-window captures an agent renders locally: PNG, control report and manifest per surface.
       - name: Render GUI captures
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
@@ -124,6 +135,67 @@ jobs:
         run: |
           git fetch --no-tags --depth=1 origin "$SIZE_BASELINE"
           python3 scripts/measure_codebase.py --baseline "$SIZE_BASELINE"
+
+  # The WebAssembly site: built and smoke-tested in Chromium for every push, published to GitHub Pages from tested main.
+  browser:
+    needs: [prepare, test]
+    if: ${{ !cancelled() && needs.test.outputs.compiled == 'success' }}
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            11.0.100
+            10.0.x
+      - name: Install the WebAssembly workloads
+        run: dotnet workload install wasm-tools wasm-tools-net10
+      - name: Publish the static site and its archive
+        env:
+          BUILD_VERSION: ${{ needs.prepare.outputs.version }}
+        run: python3 scripts/publish_browser.py --version "$BUILD_VERSION" --output artifacts/browser
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Smoke-test the site under its project path
+        run: |
+          (cd tests/browser && npm install --no-save playwright && npx playwright install --with-deps chromium)
+          node tests/browser/smoke.mjs artifacts/browser/site artifacts/browser-smoke
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        with:
+          name: browser-smoke
+          path: artifacts/browser-smoke
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v7
+        with:
+          name: BookProof-${{ needs.prepare.outputs.version }}-browser
+          path: artifacts/browser/BookProof-*-browser.zip
+          if-no-files-found: error
+      # The Pages branch also holds the design prototype, so only its app directory is replaced.
+      - name: Publish the site to GitHub Pages
+        if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.test.result == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          git clone --quiet --depth 1 --branch gh-pages "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" pages
+          rm -rf pages/app
+          cp -r artifacts/browser/site pages/app
+          cd pages
+          git add --all app
+          if git diff --cached --quiet; then
+            echo "The published site is already current."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit --quiet -m "Publish BookProof ${BUILD_VERSION} browser build from ${GITHUB_SHA}"
+          git push --quiet origin gh-pages
 
   prepare-release:
     needs: [prepare, test]

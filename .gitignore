@@ -7,3 +7,5 @@ artifacts/
 .DS_Store
 __pycache__/
 BookProof-crash-*.txt
+node_modules/
+package-lock.json
