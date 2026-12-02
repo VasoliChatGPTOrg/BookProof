@@ -24,6 +24,8 @@ public sealed partial class ReviewProject
 
     public bool RequiresCompatibilityCopy => CompatibilitySourcePath is not null;
 
+    public CitationLibrary Citations { get; private set; } = new();
+
     public string ValidateSaveDestination( string path )
     {
         var full = Path.GetFullPath( path );
@@ -159,6 +161,16 @@ public sealed partial class ReviewProject
     }
 
     internal void ReplaceProfile( ValidationProfile profile ) => _profile = profile;
+
+    internal void ReplaceCitations( CitationLibrary citations )
+    {
+        if ( citations is null )
+        {
+            throw new InvalidDataException( ErrorText.InvalidCitationLibrary );
+        }
+        citations.Validate();
+        Citations = citations;
+    }
 
     internal void ReplaceWorkspace( WorkspaceState workspace ) => _workspace = workspace;
 

@@ -23,7 +23,7 @@ public sealed partial class EditingSession
         await RevisionTransactionAsync( ( book, _ ) =>
         {
             renamed = BookFiles.Rename( book, path, name );
-            return Task.CompletedTask;
+            return Task.FromResult( new RevisionEdit( book, [], ( path, renamed ) ) );
         },
             ErrorText.TheFilesChangedBeforeTheOperationWasApplied,
             ct );
@@ -39,7 +39,7 @@ public sealed partial class EditingSession
         await RevisionTransactionAsync( ( book, _ ) =>
         {
             created = BookFiles.Split( book, path, expectedSource, offset, name );
-            return Task.CompletedTask;
+            return Task.FromResult( new RevisionEdit( book, [], ( path, created ) ) );
         },
             ErrorText.TheFilesChangedBeforeTheOperationWasApplied,
             ct );

@@ -1055,6 +1055,9 @@ internal sealed partial class CoreSuite
                     "string",
                     "null-state",
                     "unknown-state",
+                    "null-citations",
+                    "missing-citation-schema",
+                    "future-citation-schema",
                     "malformed",
                     "duplicate-field",
                     "duplicate-nested",
@@ -1095,6 +1098,18 @@ internal sealed partial class CoreSuite
                         else if ( kind == "unknown-state" )
                         {
                             node[ "Profile" ]![ "FutureRule" ] = true;
+                        }
+                        else if ( kind == "null-citations" )
+                        {
+                            node[ "Citations" ] = null;
+                        }
+                        else if ( kind == "missing-citation-schema" )
+                        {
+                            node[ "Citations" ]!.AsObject().Remove( "SchemaVersion" );
+                        }
+                        else if ( kind == "future-citation-schema" )
+                        {
+                            node[ "Citations" ]![ "SchemaVersion" ] = CitationLibrary.CurrentVersion + 1;
                         }
 
                         var json = node.ToJsonString();

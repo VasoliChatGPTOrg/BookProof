@@ -2,7 +2,8 @@ namespace BookProof.Core;
 
 public sealed partial class EditingSession
 {
-    private sealed record RevisionEdit( Book Book, ImmutableArray<SourceFileTransformation> Transformations );
+    private sealed record RevisionEdit( Book Book, ImmutableArray<SourceFileTransformation> Transformations,
+        ( string From, string To )? ResourceMove = null );
 
     private void RequireRevisionContent( SourceBuffer buffer )
     {
@@ -73,6 +74,7 @@ public sealed partial class EditingSession
         var reviewInputs = decisions.Inputs;
         var modified = buffered.Where( b => b.Modified ).ToArray();
         var profile = Project.Profile;
+        var citations = Project.Citations;
         var prepared = await Task.Run( async () =>
         {
             var staged = await StageRevisionDraftsAsync( before.Book, drafts, profile, ct ).ConfigureAwait( false );
@@ -91,7 +93,9 @@ public sealed partial class EditingSession
             }
 
             var committed = await BookSnapshot.Capture( staged, ct ).RestoreAsync( ct ).ConfigureAwait( false );
-            return ( Revision: await reviewInputs.PrepareAsync( committed, ct ).ConfigureAwait( false ), Checkpoint: checkpoint, Transformations: transformations );
+            var relocated = edited.ResourceMove is { } move ? CitationAnchors.Relocate( citations, committed, move.From, move.To ) : null;
+            return ( Revision: await reviewInputs.PrepareAsync( committed, ct ).ConfigureAwait( false ),
+                Checkpoint: checkpoint, Transformations: transformations, Citations: relocated );
         },
             ct );
         ct.ThrowIfCancellationRequested();
@@ -112,9 +116,13 @@ public sealed partial class EditingSession
         {
             foreach ( var buffer in modified )
             {
-                buffer.Buffer.Accept( prepared.Revision.Book.GetResourceSource( buffer.Buffer.Path ), prepared.Transformations.FirstOrDefault( file => file.Path == buffer.Buffer.Path ) );
+                if ( prepared.Revision.Book.FindResource( buffer.Buffer.Path ) is { IsText: true } )
+                {
+                    buffer.Buffer.Accept( prepared.Revision.Book.GetResourceSource( buffer.Buffer.Path ), prepared.Transformations.FirstOrDefault( file => file.Path == buffer.Buffer.Path ) );
+                }
             }
         },
-            prepared.Transformations );
+            prepared.Transformations,
+            prepared.Citations );
     }
 }

@@ -154,6 +154,7 @@ internal sealed partial class CoreSuite
                         {
                             node[ "Version" ] = 1;
                             node.AsObject().Remove( "Workspace" );
+                            node.AsObject().Remove( "Citations" );
                         }
                         else if ( kind == "future" )
                         {
@@ -171,6 +172,7 @@ internal sealed partial class CoreSuite
                     var loaded = await ReviewProject.LoadAsync( path );
                     Check( loaded.After!.GetDocumentSource( "book.xhtml" ) == project.After.GetDocumentSource( "book.xhtml" ) && loaded.Reviewed.Contains( "retained" ) );
                     Check( loaded.Workspace.Mode == WorkMode.Edit && loaded.Workspace.ActiveSide == BookSide.Revision && loaded.Workspace.ActivePath == "book.xhtml" );
+                    Check( loaded.Citations.Items.IsEmpty && loaded.Citations.Occurrences.IsEmpty );
                     Check( loaded.LoadWarnings.Count == ( kind == "legacy" ? 0 : 2 ) && loaded.RequiresCompatibilityCopy == ( kind != "legacy" ) );
                 }
                 finally
