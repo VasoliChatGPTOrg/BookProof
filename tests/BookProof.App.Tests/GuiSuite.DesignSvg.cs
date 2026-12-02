@@ -33,7 +33,10 @@ internal sealed partial class GuiSuite
         Pump( book.ReplaceDocumentSourceAsync( "book.xhtml", source ) );
         var snapshot = Snapshot( book );
         var studio = OpenRevision( book );
-        Execute( studio, "current-html", "view-split", "continuous" );
+        // Leaving the whole-book scope follows the chapter under the viewport, so the image-only chapter is activated afterwards.
+        Execute( studio, "current-html" );
+        studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
+        Execute( studio, "view-split", "continuous" );
         var flow = studio.Views[ BookSide.Revision ].DesignFlow!;
         WaitForUi( () => flow.GetVisualDescendants().OfType<Image>().Count( image => image.Source is Bitmap ) == 3, DescribeImages );
         var external = FindSvgImage( "External SVG" );
