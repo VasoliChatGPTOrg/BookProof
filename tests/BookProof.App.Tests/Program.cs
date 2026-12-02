@@ -25,6 +25,8 @@ try
     using var suite = new GuiSuite( root, temp );
     if ( args.Length == 2 && args[ 0 ] == "--capture-ribbon" )
         return suite.RenderRibbonCaptures( args[ 1 ] );
+    if ( args.Length == 2 && args[ 0 ] == "--capture-gui" )
+        return suite.RenderGuiCaptures( args[ 1 ] );
     return suite.Run();
 }
 finally

@@ -3,12 +3,59 @@ using Avalonia.Media.Imaging;
 
 internal sealed partial class GuiSuite
 {
+    /// <summary>Ribbon widths that exercise the collapsed, default and fully expanded group layouts.</summary>
+    private static readonly ( string Name, double Width )[] CaptureWidths = [ ( "narrow", 1040 ), ( "normal", 1440 ), ( "wide", 1920 ) ];
+
+    private GuiCaptureReport? _captureReport;
+
     internal int RenderRibbonCaptures( string output )
     {
         Directory.CreateDirectory( output );
         CaptureRibbonSurfaces( output );
         return failed == 0 ? 0 : 1;
     }
+
+    /// <summary>Renders the documented surfaces and every ribbon tab with a manifest and control reports.</summary>
+    internal int RenderGuiCaptures( string output )
+    {
+        _captureReport = new( output );
+        CaptureRibbonSurfaces( output );
+        CaptureRibbonTabs();
+        _captureReport.Save();
+        return failed == 0 ? 0 : 1;
+    }
+
+    private void CaptureRibbonTabs() => Test( "Every visible ribbon tab renders at narrow, normal and wide widths in each application theme",
+        () =>
+    {
+        var report = _captureReport ?? throw new InvalidOperationException( "Ribbon tab captures need a capture report." );
+        var studio = StartupDemo();
+        Execute( studio, "mode-edit" );
+        studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
+        Execute( studio, "view-design", "continuous" );
+        var initial = Snapshot( studio.Session.Project.After! );
+
+        foreach ( var ( command, preference ) in StudioThemes.Choices.Where( choice => choice.Preference != AppearancePreference.System ) )
+        {
+            Execute( studio, command );
+            var theme = preference.ToString().ToLowerInvariant();
+            foreach ( var ( size, width ) in CaptureWidths.Where( item => preference == AppearancePreference.Light || item.Name == "normal" ) )
+            {
+                ResizeStudio( studio, width );
+                foreach ( var tab in studio.Ribbon.Items.OfType<TabItem>().Where( tab => tab.IsVisible && tab.Tag is StudioRibbonTab ) )
+                {
+                    var kind = ( StudioRibbonTab ) tab.Tag!;
+                    SelectRibbonPage( studio, kind );
+                    Dispatcher.UIThread.RunJobs();
+                    studio.UpdateLayout();
+                    report.Add( studio, "ribbon-" + kind.ToString().ToLowerInvariant() + "-" + theme + "-" + size, "ribbon-tab", theme );
+                }
+            }
+        }
+
+        Check( Preserved( studio.Session.Project.After!, initial ) );
+        studio.CloseTestSession();
+    } );
 
     private void CaptureRibbonSurfaces( string? output = null )
     {
@@ -30,6 +77,11 @@ internal sealed partial class GuiSuite
                 surface.UpdateLayout();
                 if ( output is null )
                     return;
+                if ( _captureReport is not null )
+                {
+                    _captureReport.Add( surface, name, surface is StudioWindow ? "workspace" : "popup-or-dialog", StudioAppearance.Current.ToString().ToLowerInvariant() );
+                    return;
+                }
                 using var bitmap = surface.CaptureRenderedFrame() ?? throw new InvalidOperationException( "No rendered frame for " + name );
                 bitmap.Save( Path.Combine( output, name + ".png" ), PngBitmapEncoderOptions.Default );
             }

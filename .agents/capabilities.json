@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "description": "Capabilities an agent workspace needs for BookProof. scripts/preflight.py probes each one; machine-specific results stay in artifacts/preflight/ and are never committed.",
+  "capabilities": [
+    {
+      "id": "git",
+      "scope": "baseline",
+      "required": true,
+      "probe": "git",
+      "purpose": "Read history, commit and push each completed change.",
+      "request": "Install Git and make `git` available on PATH."
+    },
+    {
+      "id": "dotnet-sdk",
+      "scope": "baseline",
+      "required": true,
+      "probe": "dotnet-sdk",
+      "purpose": "Build the solution with the SDK pinned in global.json (C# 15).",
+      "request": "Install the .NET SDK version pinned in global.json from https://dotnet.microsoft.com/download (cloud containers: allow the host builds.dotnet.microsoft.com in the environment's network settings and install the SDK in its setup script), then make `dotnet` available on PATH or set BOOKPROOF_DOTNET.",
+      "cost": "Free."
+    },
+    {
+      "id": "dotnet-runtime",
+      "scope": "baseline",
+      "required": true,
+      "probe": "dotnet-runtime",
+      "purpose": "Run the application and both test programs, which target the .NET 10 runtime.",
+      "request": "Install the .NET 10 runtime (Microsoft.NETCore.App 10.x) next to the pinned SDK.",
+      "cost": "Free."
+    },
+    {
+      "id": "build",
+      "scope": "baseline",
+      "required": true,
+      "probe": "build",
+      "deep": true,
+      "purpose": "Restore NuGet packages and compile the solution with warnings as errors.",
+      "request": "Allow NuGet package restore (api.nuget.org) and fix the reported build error before starting work."
+    },
+    {
+      "id": "github-cli",
+      "scope": "baseline",
+      "required": false,
+      "probe": "gh",
+      "purpose": "Read GitHub Actions runs, jobs and issues for the exact SHA; GitHub owns routine verification.",
+      "request": "Install the GitHub CLI or connect the client's GitHub integration with access to VasoliChatGPTOrg/BookProof."
+    },
+    {
+      "id": "repository-skills",
+      "scope": "baseline",
+      "required": false,
+      "probe": "skills",
+      "purpose": "Apply the checked-in coding-style and GUI workflow skills in .agents/skills.",
+      "request": "Codex reads .agents/skills from the checkout. For Claude Code copy each folder of .agents/skills to .claude/skills/ or ~/.claude/skills/; for Claude and ChatGPT upload the ZIPs listed in docs/CODING-SKILLS.md. Then confirm the skills appear in the client's skill list."
+    },
+    {
+      "id": "headless-rendering",
+      "scope": "gui",
+      "required": true,
+      "probe": "headless-rendering",
+      "deep": true,
+      "purpose": "Render the real StudioWindow to PNG with Avalonia.Headless and Skia, and export the capture manifest and control reports.",
+      "request": "Headless rendering needs only the .NET SDK, the .NET 10 runtime and NuGet restore. Install those, then run `python3 scripts/capture_gui.py`.",
+      "cost": "Free."
+    },
+    {
+      "id": "native-desktop",
+      "scope": "gui",
+      "required": false,
+      "probe": "native-desktop",
+      "purpose": "Open a real desktop window for platform-specific behavior that the headless renderer cannot show: native file dialogs, window chrome, floating tool windows, input methods and DevTools inspection.",
+      "request": "Run the task on a Windows, macOS or Linux desktop session (or attach one to the agent). Report platform-specific behavior as unverified until then."
+    },
+    {
+      "id": "avalonia-docs-mcp",
+      "scope": "gui",
+      "required": false,
+      "probe": "avalonia-docs-mcp",
+      "purpose": "Avalonia Build MCP: search the official Avalonia documentation and API reference for the installed version.",
+      "request": "Claude Code: the repository's .mcp.json declares the server; approve it when prompted, or run `claude mcp add --transport http avalonia-docs https://docs-mcp.avaloniaui.net/mcp` and check `claude mcp list`. Cloud containers must also allow the host docs-mcp.avaloniaui.net. Other clients: add an HTTP MCP server named avalonia-docs with that URL. Details: docs/AGENT-TOOLING.md.",
+      "cost": "Free; no licence key or local installation."
+    },
+    {
+      "id": "avalonia-devtools-mcp",
+      "scope": "gui",
+      "required": false,
+      "probe": "avalonia-devtools-mcp",
+      "purpose": "Avalonia DevTools MCP: attach to a running application for live tree inspection, element screenshots, property changes and input.",
+      "request": "Needs the owner's approval first because it is a paid feature. After approval: `dotnet tool install --global AvaloniaUI.DeveloperTools`, set AVALONIA_TOOLS_LICENSE_KEY outside the repository, and `claude mcp add --scope user avalonia_devtools -- avdt mcp`. Details and the required application changes: docs/AGENT-TOOLING.md.",
+      "cost": "Paid: an Avalonia Plus licence per seat. MCP is not part of the Free or Community licences. Confirm the current price at https://avaloniaui.net/pricing before buying."
+    },
+    {
+      "id": "browser-automation",
+      "scope": "browser",
+      "required": true,
+      "probe": "playwright",
+      "purpose": "Load and screenshot the WebAssembly build in Chromium for browser smoke tests.",
+      "request": "Install Node.js and Playwright with a Chromium build (`npx playwright install chromium`).",
+      "cost": "Free."
+    },
+    {
+      "id": "wasm-workload",
+      "scope": "browser",
+      "required": true,
+      "probe": "workload:wasm-tools",
+      "purpose": "Build the Avalonia.Browser (browser-wasm) target.",
+      "request": "Run `dotnet workload install wasm-tools` with the pinned SDK.",
+      "cost": "Free."
+    },
+    {
+      "id": "android-workload",
+      "scope": "android",
+      "required": true,
+      "probe": "workload:android",
+      "purpose": "Build the Android APK.",
+      "request": "Run `dotnet workload install android` and install a JDK and the Android SDK (ANDROID_HOME).",
+      "cost": "Free."
+    },
+    {
+      "id": "android-sdk",
+      "scope": "android",
+      "required": true,
+      "probe": "android-sdk",
+      "purpose": "Compile, package and run the Android build on an emulator or device.",
+      "request": "Install a JDK (`java` on PATH) and the Android SDK, and set ANDROID_HOME.",
+      "cost": "Free."
+    },
+    {
+      "id": "ios-toolchain",
+      "scope": "ios",
+      "required": true,
+      "probe": "ios-toolchain",
+      "purpose": "Build and run the iOS/iPadOS target in the simulator.",
+      "request": "Use a macOS host with Xcode and run `dotnet workload install ios`. A signed device build additionally needs the owner's Apple signing identity and provisioning profile; never commit them.",
+      "cost": "Xcode is free; device distribution needs a paid Apple Developer membership."
+    }
+  ]
+}

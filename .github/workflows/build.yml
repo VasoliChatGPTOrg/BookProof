@@ -81,6 +81,17 @@ jobs:
           name: compare-typography-captures
           path: artifacts/compare-captures/*.png
           if-no-files-found: warn
+      # The same real-window captures an agent renders locally: PNG, control report and manifest per surface.
+      - name: Render GUI captures
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: python3 scripts/capture_gui.py --no-build --output artifacts/gui-captures
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        continue-on-error: true
+        with:
+          name: gui-captures
+          path: artifacts/gui-captures
+          if-no-files-found: warn
       - name: Run packaging tests
         if: ${{ !cancelled() }}
         run: python3 -m unittest discover -s tests/packaging -v

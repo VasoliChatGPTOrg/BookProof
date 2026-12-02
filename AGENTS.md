@@ -11,6 +11,24 @@
   During test-only refactors leave src unchanged. Measure actual reduction without
   minification, and preserve regression coverage.
 
+## Workspace bootstrap
+
+- Run `python3 scripts/preflight.py` before starting work in every new workspace,
+  worktree, container, VM or cloud session, and again when the environment changes.
+  Use `--task gui` (or `browser`, `android`, `ios`) for that kind of work. Never
+  assume a tool from another session or the owner's workstation is available here.
+- When it prints USER ACTION REQUIRED, ask the user for each listed capability with
+  the printed request, purpose and cost before depending on it. Report optional
+  missing tools and request them only when the assigned work needs them. Obtain
+  approval before paid tools or privileged installation; never commit credentials.
+- State capabilities as the report gives them: working, unverified, misconfigured or
+  unavailable. Do not claim visual verification that was not performed. Continue
+  independent work with the free headless alternatives while a request is pending.
+- For GUI changes follow the `bookproof-gui-workflow` skill and
+  [agent tooling](docs/AGENT-TOOLING.md): build, run the relevant GUI checks, render
+  with `python3 scripts/capture_gui.py`, inspect the captures and control reports,
+  correct and repeat. Compiling is not completion; a person approves subjective design.
+
 ## C# conventions
 
 - Use the pinned .NET 11 SDK and C# 15, including earlier language features where
