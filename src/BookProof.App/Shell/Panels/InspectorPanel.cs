@@ -22,6 +22,8 @@ internal sealed class InspectorPanel
     internal TabControl Tabs { get; }
     internal Border Root { get; }
 
+    private static readonly string[] TypographyProperties = [ CssProperties.FontFamily, CssProperties.FontSize, CssProperties.LineHeight ];
+
     private readonly Dictionary<string, TextBlock> _formatting = [];
 
     internal IReadOnlyDictionary<string, TextBlock> Formatting => _formatting;
@@ -104,7 +106,7 @@ internal sealed class InspectorPanel
             Classes = { "studio-tool-tabs" }
         } );
         Tabs.Items.Add( Tab( UiText.Text, InspectorTab.Text, TextFields( names, formatting, choices, actions ) ) );
-        Tabs.Items.Add( Tab( UiText.Structure, InspectorTab.Structure, new Grid
+        Tabs.Items.Add( Tab( UiText.InspectorDom, InspectorTab.Structure, new Grid
         {
             Classes = { "studio-inspector-detail" },
             Children = { StructurePanel, Resource }
@@ -138,21 +140,36 @@ internal sealed class InspectorPanel
         var fields = new StackPanel
         {
             Classes = { "studio-inspector-text" },
-            Children = { Selection, InspectorField( UiText.Style, Style ) }
+            Children =
+            {
+                Selection, PropertySection( UiText.Typography ), InspectorField( UiText.Style, Style )
+            }
         };
+        var paragraph = false;
         foreach ( var ( property, label, name ) in formatting )
         {
+            // Typography rows come first; the first other property opens the paragraph group.
+            if ( !paragraph && !TypographyProperties.Contains( property ) )
+            {
+                paragraph = true;
+                fields.Children.Add( PropertySection( UiText.Paragraph ) );
+            }
+
             var value = RegisterControl( names, name, Text( NoValue ) );
-            value.TextWrapping = TextWrapping.Wrap;
+            value.TextTrimming = TextTrimming.CharacterEllipsis;
             ToolTip.SetTip( value, UiText.ParagraphFormattingValuesHelp );
             _formatting.Add( property, value );
             fields.Children.Add( InspectorField( label, value ) );
         }
-        fields.Children.Add( InspectorField( UiText.Tag, Tag ) );
+
+        fields.Children.Add( PropertySection( UiText.Semantics ) );
+        fields.Children.Add( InspectorField( UiText.Element, Tag ) );
         foreach ( var ( label, control ) in choices )
         {
             fields.Children.Add( InspectorField( label, control ) );
         }
+
+        fields.Children.Add( PropertySection( UiText.Formatting ) );
         fields.Children.AddRange( actions );
         return fields;
     }

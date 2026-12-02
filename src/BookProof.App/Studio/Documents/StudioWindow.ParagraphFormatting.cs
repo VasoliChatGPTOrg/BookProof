@@ -26,9 +26,9 @@ public sealed partial class StudioWindow
 
     private static ( string Property, string Label, string Name )[] ParagraphFormattingFields =>
     [
-        ( CssProperties.FontFamily, UiText.Font, "StudioParagraphFont" ),
-        ( CssProperties.FontSize, UiText.Size, "StudioParagraphSize" ),
-        ( CssProperties.LineHeight, UiText.LineSpacing, "StudioParagraphSpacing" ),
+        ( CssProperties.FontFamily, UiText.FontFamily, "StudioParagraphFont" ),
+        ( CssProperties.FontSize, UiText.FontSize, "StudioParagraphSize" ),
+        ( CssProperties.LineHeight, UiText.LineHeight, "StudioParagraphSpacing" ),
         ( CssProperties.TextAlign, UiText.Alignment, "StudioParagraphAlignment" ),
         ( CssProperties.MarginLeft, UiText.LeftIndent, "StudioParagraphLeftIndent" ),
         ( CssProperties.MarginRight, UiText.RightIndent, "StudioParagraphRightIndent" ),

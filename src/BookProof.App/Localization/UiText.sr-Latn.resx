@@ -7470,4 +7470,22 @@ Predlog: {4}</value>
   <data name="RibbonThreeWayComparison" xml:space="preserve">
     <value>Trostrano poređenje</value>
   </data>
+  <data name="LineHeight" xml:space="preserve">
+    <value>Visina reda</value>
+  </data>
+  <data name="Element" xml:space="preserve">
+    <value>Element</value>
+  </data>
+  <data name="Typography" xml:space="preserve">
+    <value>Tipografija</value>
+  </data>
+  <data name="Semantics" xml:space="preserve">
+    <value>Semantika</value>
+  </data>
+  <data name="Formatting" xml:space="preserve">
+    <value>Formatiranje</value>
+  </data>
+  <data name="InspectorDom" xml:space="preserve">
+    <value>DOM</value>
+  </data>
 </root>

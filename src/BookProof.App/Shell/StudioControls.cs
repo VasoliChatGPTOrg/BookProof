@@ -159,19 +159,27 @@ internal static class StudioControls
         return box;
     }
 
+    /// <summary>One row of a property grid: the whole label on the left, its value or editor at the right edge, a rule below.</summary>
     internal static Control InspectorField( string label, Control control )
     {
         var row = new Grid
         {
-            ColumnDefinitions = StudioLayout.Columns( "Panel.InspectorFields" ),
+            ColumnDefinitions = new( "Auto,*" ),
             Classes = { "studio-inspector-field" }
         };
         row.Children.Add( Text( label ) );
         NameField( control, label );
-        control.HorizontalAlignment = HorizontalAlignment.Stretch;
+        control.HorizontalAlignment = HorizontalAlignment.Right;
         Place( row, control, 0, 1 );
-        return row;
+        return new Border
+        {
+            Child = row,
+            Classes = { "studio-property-row" }
+        };
     }
+
+    /// <summary>The caption of a group of property rows.</summary>
+    internal static TextBlock PropertySection( string caption ) => Text( caption.ToUpper( System.Globalization.CultureInfo.CurrentUICulture ), "property-section" );
 
     internal static Control Labeled( string label, Control control )
     {

@@ -468,6 +468,12 @@
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="Padding" Value="8,3" />
   </Style>
+  <Style Selector="Window.studio Border.studio-property-row">
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-property-section">
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Muted}" />
+  </Style>
   <Style Selector="Border.studio-layout-schematic">
     <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />

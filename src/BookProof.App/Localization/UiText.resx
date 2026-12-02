@@ -7470,4 +7470,22 @@ Suggestion: {4}</value>
   <data name="RibbonThreeWayComparison" xml:space="preserve">
     <value>Three-way comparison</value>
   </data>
+  <data name="LineHeight" xml:space="preserve">
+    <value>Line height</value>
+  </data>
+  <data name="Element" xml:space="preserve">
+    <value>Element</value>
+  </data>
+  <data name="Typography" xml:space="preserve">
+    <value>Typography</value>
+  </data>
+  <data name="Semantics" xml:space="preserve">
+    <value>Semantics</value>
+  </data>
+  <data name="Formatting" xml:space="preserve">
+    <value>Formatting</value>
+  </data>
+  <data name="InspectorDom" xml:space="preserve">
+    <value>DOM</value>
+  </data>
 </root>

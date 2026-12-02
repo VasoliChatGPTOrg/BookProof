@@ -308,10 +308,19 @@ public sealed partial class StudioWindow : Window
         ParagraphFormattingFields,
         [
             ( UiText.ChangeParagraphTag, ParagraphTagChoice() ),
-            ( UiText.Language, ParagraphLanguageField() ),
-            ( UiText.SelectedTextFont, Row( FontFamilyChoice( "StudioInspectorFontFamily" ), FontSizeChoice( "StudioInspectorFontSize" ) ) )
+            ( UiText.Language, ParagraphLanguageField() )
         ],
         [
+            Labeled( UiText.SelectedTextFont,
+                new Grid
+            {
+                ColumnDefinitions = new( "*,Auto" ),
+                Classes = { "studio-inspector-font" },
+                Children =
+                {
+                    FontFamilyChoice( "StudioInspectorFontFamily" ), At( FontSizeChoice( "StudioInspectorFontSize" ), 0, 1 )
+                }
+            } ),
             Cmd( ModifyStyleCommand, UiText.ModifyStyle, "stylesheet" ),
             Cmd( DirectParagraphCommand, UiText.DirectParagraphFormatting, "settings" ),
             Row( InlineFormattingControls(), CharacterColorControls() ),
