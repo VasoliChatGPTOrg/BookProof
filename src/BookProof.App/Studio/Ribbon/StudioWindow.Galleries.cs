@@ -9,11 +9,22 @@ public sealed partial class StudioWindow
 {
     private readonly List<IDisposable> _galleryPreview = [];
     private Button? _previewOwner;
+    // The block choice names each element as a reader knows it; the command still receives the tag.
     private readonly ComboBox _homeBlock = new()
     {
         ItemsSource = HtmlGrammar.StyleBlocks,
-        Classes = { "studio-choice" }
+        ItemTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<string>( ( tag, _ ) => ChromeText( BlockCaption( tag ) ) ),
+        Classes = { "studio-choice", "studio-block-choice" }
     };
+
+    private static string BlockCaption( string? tag )
+    {
+        if ( tag is null or HtmlTags.Paragraph )
+            return UiText.Paragraph;
+        var style = BookStyles.Defaults.FirstOrDefault( candidate => candidate.Id == BookStyles.DefaultIdFor( tag ) );
+        return style is null ? tag : BookStyles.DisplayName( style );
+    }
+
     private readonly ContentControl _designGallery = new();
     private string? _candidateDesign;
     private Book? _designBook;

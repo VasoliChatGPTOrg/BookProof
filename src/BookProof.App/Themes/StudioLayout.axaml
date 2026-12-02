@@ -162,6 +162,7 @@
       <Thickness x:Key="Studio.Layout.ApplicationMenu.EmptyMargin">6,0,0,8</Thickness>
       <Thickness x:Key="Studio.Layout.ApplicationMenu.SectionMargin">10,8,0,2</Thickness>
       <x:Double x:Key="Studio.Layout.CheckBox.Size">14</x:Double>
+      <x:Double x:Key="Studio.Layout.Ribbon.BlockChoiceWidth">132</x:Double>
       <Thickness x:Key="Studio.Layout.Dock.HeaderMargin">10,4,4,2</Thickness>
       <x:Double x:Key="Studio.Layout.Dock.HeaderGap">7</x:Double>
       <x:Double x:Key="Studio.Layout.Dock.HeaderHeight">28</x:Double>
@@ -850,6 +851,9 @@
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="CornerRadius" Value="2" />
     <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Window.studio ComboBox.studio-block-choice">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.Ribbon.BlockChoiceWidth}" />
   </Style>
   <Style Selector="Window.studio Grid.studio-dock-header">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Dock.HeaderMargin}" />
