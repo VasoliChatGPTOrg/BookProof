@@ -92,6 +92,20 @@ jobs:
           name: gui-captures
           path: artifacts/gui-captures
           if-no-files-found: warn
+      # Baselines change only through an explicit approval; a mismatch publishes actual, expected and difference images.
+      - name: Compare GUI captures with approved baselines
+        id: baselines
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: >-
+          dotnet run --project tests/BookProof.App.Tests -c Release --no-build --
+          --compare-gui artifacts/gui-captures tests/BookProof.App.Tests/Baselines artifacts/gui-differences
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && steps.baselines.outcome == 'failure' }}
+        continue-on-error: true
+        with:
+          name: gui-differences
+          path: artifacts/gui-differences
+          if-no-files-found: warn
       - name: Run packaging tests
         if: ${{ !cancelled() }}
         run: python3 -m unittest discover -s tests/packaging -v

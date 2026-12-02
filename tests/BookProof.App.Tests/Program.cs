@@ -4,6 +4,8 @@
 
 if ( args.Length == 4 && args[ 0 ] == "--crash-probe" ) return CrashReportChecks.Probe( args );
 
+if ( args.Length == 4 && args[ 0 ] == "--compare-gui" ) return GuiBaselineComparison.Run( args[ 1 ], args[ 2 ], args[ 3 ] );
+
 var temp = Path.Combine( Path.GetTempPath(), "bookproof-ui-" + Guid.NewGuid().ToString( "N" ) );
 
 Directory.CreateDirectory( temp );

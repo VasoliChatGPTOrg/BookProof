@@ -64,6 +64,40 @@ internal sealed partial class GuiSuite
             fixture.Close();
         } );
 
+        Test( "Baseline comparison accepts rendering noise, reports a changed region with a marked difference image and rejects a resized frame",
+            () =>
+        {
+            SkiaSharp.SKBitmap Frame( int width, int height )
+            {
+                var frame = new SkiaSharp.SKBitmap( width, height );
+                frame.Erase( SkiaSharp.SKColors.White );
+                return frame;
+            }
+
+            using var expected = Frame( 100, 100 );
+            using var noisy = Frame( 100, 100 );
+            noisy.SetPixel( 5, 5, new( 240, 240, 240 ) );
+            noisy.SetPixel( 6, 5, SkiaSharp.SKColors.Black );
+            var accepted = GuiBaselineComparison.Compare( "noise", expected, noisy, out var none );
+            Check( accepted.Status == "match" && accepted.DifferingPixels == 1 && none is null, "Noise below both tolerances failed the comparison" );
+
+            using var moved = Frame( 100, 100 );
+            for ( var x = 20; x < 40; x ++ )
+            {
+                moved.SetPixel( x, 50, SkiaSharp.SKColors.Black );
+            }
+            var changed = GuiBaselineComparison.Compare( "moved", expected, moved, out var difference );
+            using ( difference )
+            {
+                Check( changed.Status == "pixels" && changed.DifferingPixels == 20 && difference is not null, "A changed region matched its baseline" );
+                Check( difference!.GetPixel( 25, 50 ) == new SkiaSharp.SKColor( 255, 0, 255 ) && difference.GetPixel( 60, 50 ) != new SkiaSharp.SKColor( 255, 0, 255 ),
+                    "The difference image does not mark exactly the changed pixels" );
+            }
+
+            using var resized = Frame( 120, 100 );
+            Check( GuiBaselineComparison.Compare( "resized", expected, resized, out _ ).Status == "size", "A resized frame matched its baseline" );
+        } );
+
         Test( "Every ribbon tab, the comparison workspace and the style editor expose no clipped or unnamed controls",
             () =>
         {

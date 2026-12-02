@@ -57,6 +57,21 @@ comparison layouts and the style editor must have no control clipped by a fixed 
 command or input without an accessible name. A synthetic fixture proves that the report flags a
 clipped command and an unlabeled input and accepts scrolled content.
 
+### Visual regression baselines
+
+`python3 scripts/capture_gui.py --compare` compares the captures with the approved baselines in
+`tests/BookProof.App.Tests/Baselines/<platform>/`. A pixel differs when a channel moves by more than
+24; a capture matches when at most 0.1 % of its pixels differ. A mismatch never rewrites a baseline:
+it writes `<name>.actual.png`, `<name>.expected.png`, `<name>.diff.png` (changed pixels in magenta)
+and `comparison.json` to `artifacts/gui-differences/`, and the test job publishes them as the
+`gui-differences` artifact.
+
+A baseline changes only after a person has reviewed the new capture:
+`python3 scripts/capture_gui.py --approve <name> [<name> ...]`, committed with the change that caused
+it. Baselines are per platform because fonts and rasterization differ between operating systems;
+only `linux` baselines exist, so Windows and macOS runs report the comparison as skipped. The initial
+baselines record the production state of 2 December 2026, not an approval of its design.
+
 It cannot show native window chrome, native file dialogs, operating-system input methods or floating
 windows on a real desktop.
 
