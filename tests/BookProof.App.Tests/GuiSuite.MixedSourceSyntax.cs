@@ -81,7 +81,7 @@ internal sealed partial class GuiSuite
         Check( start >= 0, text );
         var offset = start + within;
         var line = editor.Document.GetLineByOffset( offset );
-        var source = editor.TextArea.TextView.Services.GetService( typeof( IHighlighter ) ) as IHighlighter;
+        var source = editor.TextArea.TextView.GetService( typeof( IHighlighter ) ) as IHighlighter;
         Check( source is not null, "The rendered native editor has no highlighter" );
         var token = source!.HighlightLine( line.LineNumber ).Sections.LastOrDefault( section => section.Offset <= offset && section.Offset + section.Length > offset );
         Check( token is not null && token.Color.Name == role &&
