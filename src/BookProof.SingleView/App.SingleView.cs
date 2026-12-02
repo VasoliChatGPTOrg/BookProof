@@ -13,11 +13,22 @@ public partial class App
 
     private void ShowMainWindow()
     {
-        if ( ApplicationLifetime is not ISingleViewApplicationLifetime single )
-            return;
+        // Android can create its activity more than once, so it asks for a view each time; the browser and iOS keep one.
+        if ( ApplicationLifetime is IActivityApplicationLifetime activity )
+        {
+            activity.MainViewFactory = CreateView;
+        }
+        else if ( ApplicationLifetime is ISingleViewApplicationLifetime single )
+        {
+            single.MainView = CreateView();
+        }
+    }
+
+    private static Control CreateView()
+    {
         var host = new SingleViewHost();
-        single.MainView = host;
         CreateMainWindow( StartupArguments ).Show();
+        return host;
     }
 
     /// <summary>A successor workspace replaces the current one when it is shown; the view itself stays.</summary>

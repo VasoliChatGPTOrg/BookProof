@@ -1,0 +1,70 @@
+name: Build mobile apps
+run-name: BookProof ${{ github.ref_name }} mobile ${{ github.run_number }}
+
+# Android and iOS heads of the single-view build. They are separate from the desktop workflow so that a mobile
+# toolchain problem never blocks desktop builds and releases.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'Directory.Build.props'
+      - 'global.json'
+      - '.github/workflows/mobile.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            11.0.100
+            10.0.x
+      - uses: actions/setup-java@v5
+        with:
+          distribution: microsoft
+          java-version: '21'
+      - name: Install the Android workload
+        run: dotnet workload install android
+      # A debug-signed APK for sideloading and emulator tests; it is not a store build.
+      - name: Build the APK
+        run: dotnet publish src/BookProof.Android -c Release -o artifacts/android -p:BuildVersion=0.3.0.${{ github.run_number }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: BookProof-android-apk
+          path: artifacts/android/*.apk
+          if-no-files-found: error
+
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            11.0.100
+            10.0.x
+      - name: Install the iOS workload
+        run: dotnet workload install ios
+      # An unsigned simulator build; a device IPA needs the owner's signing identity and provisioning profile.
+      - name: Build for the iOS simulator
+        run: dotnet build src/BookProof.iOS -c Release -r iossimulator-arm64 -p:BuildVersion=0.3.0.${{ github.run_number }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: BookProof-ios-simulator-app
+          path: src/BookProof.iOS/bin/Release/net10.0-ios/iossimulator-arm64/*.app
+          if-no-files-found: error

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The iOS and iPadOS head: one scene that hosts the single-view build. A device build needs the owner's signing. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-ios</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>BookProof.iOS</AssemblyName>
+    <SupportedOSPlatformVersion>13.6</SupportedOSPlatformVersion>
+    <ApplicationId>org.bookproof.app</ApplicationId>
+    <ApplicationTitle>BookProof</ApplicationTitle>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>0.3.0</ApplicationDisplayVersion>
+    <!-- Preferences, options binding and some bindings use reflection, so the application's own code is not trimmed. -->
+    <TrimMode>partial</TrimMode>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../BookProof.SingleView/BookProof.SingleView.csproj" />
+    <PackageReference Include="Avalonia.iOS" Version="$(AvaloniaVersion)" />
+  </ItemGroup>
+</Project>
