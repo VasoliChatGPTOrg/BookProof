@@ -188,7 +188,8 @@
       <x:Double x:Key="Studio.Layout.Inspector.CssPropertyGap">2</x:Double>
       <Thickness x:Key="Studio.Layout.Inspector.CssSourcePadding">4,1</Thickness>
       <Thickness x:Key="Studio.Layout.Panel.SurfaceBorder">1</Thickness>
-      <CornerRadius x:Key="Studio.Layout.Panel.SurfaceRadius">4</CornerRadius>
+      <!-- Panels are flat regions divided by their borders and splitters, as in the V8.2 design. -->
+      <CornerRadius x:Key="Studio.Layout.Panel.SurfaceRadius">0</CornerRadius>
       <x:Double x:Key="Studio.Layout.Paper.CornerRadius">3</x:Double>
       <x:Double x:Key="Studio.Layout.Paper.FooterHeight">22</x:Double>
       <x:Double x:Key="Studio.Layout.Paper.MinimumContinuousHeight">100</x:Double>
@@ -255,7 +256,7 @@
       <x:Double x:Key="Studio.Layout.Status.MinHeight">26</x:Double>
       <Thickness x:Key="Studio.Layout.Shell.SidePanelMargin">0</Thickness>
       <x:String x:Key="Studio.Layout.Shell.WorkspaceColumns">260,5,*,5,250</x:String>
-      <Thickness x:Key="Studio.Layout.Shell.WorkspaceMargin">6,4</Thickness>
+      <Thickness x:Key="Studio.Layout.Shell.WorkspaceMargin">0</Thickness>
       <x:String x:Key="Studio.Layout.Changes.Rows">Auto,Auto,Auto,Auto,*,Auto</x:String>
       <x:String x:Key="Studio.Layout.ChangeOverview.PanelRows">Auto,Auto</x:String>
       <x:String x:Key="Studio.Layout.ChangeOverview.Rows">*,*</x:String>
