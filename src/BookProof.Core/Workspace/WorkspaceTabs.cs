@@ -6,7 +6,7 @@ namespace BookProof.Core;
 /// <summary>Persisted ribbon identities. Review is the legacy tab consolidated into Compare.</summary>
 public enum StudioRibbonTab
 {
-    File, Home, Insert, Compare, Review, Epub, View, Styles, Design, Proofing, Table, Image, Footnote, Link, Source
+    File, Home, Insert, Compare, Review, Epub, View, Styles, Design, Proofing, Table, Image, Footnote, Link, Source, References
 }
 
 /// <summary>Left dock tools in display order; workspaces persist their numeric values.</summary>

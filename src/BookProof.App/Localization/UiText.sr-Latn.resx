@@ -7212,4 +7212,61 @@ Predlog: {4}</value>
   <data name="UniformTypographyRequiresCompare" xml:space="preserve">
     <value>Otvori Poređenje da koristiš ujednačenu tipografiju u oba prikaza Dizajn.</value>
   </data>
+  <data name="RibbonNotes" xml:space="preserve">
+    <value>Napomene</value>
+  </data>
+  <data name="RibbonNextNote" xml:space="preserve">
+    <value>Sledeća napomena</value>
+  </data>
+  <data name="RibbonShowNotes" xml:space="preserve">
+    <value>Prikaži napomene</value>
+  </data>
+  <data name="RibbonCitations" xml:space="preserve">
+    <value>Citati</value>
+  </data>
+  <data name="RibbonAddCitation" xml:space="preserve">
+    <value>Dodaj citat</value>
+  </data>
+  <data name="RibbonZoteroLibrary" xml:space="preserve">
+    <value>Zotero biblioteka</value>
+  </data>
+  <data name="RibbonEditCitation" xml:space="preserve">
+    <value>Uredi citat</value>
+  </data>
+  <data name="RibbonLinkExistingCitation" xml:space="preserve">
+    <value>Poveži postojeći</value>
+  </data>
+  <data name="RibbonBibliography" xml:space="preserve">
+    <value>Bibliografija</value>
+  </data>
+  <data name="RibbonCitationStyle" xml:space="preserve">
+    <value>Stil citiranja</value>
+  </data>
+  <data name="RibbonRefreshCitations" xml:space="preserve">
+    <value>Osveži</value>
+  </data>
+  <data name="RibbonBibliographySettings" xml:space="preserve">
+    <value>Podešavanja bibliografije</value>
+  </data>
+  <data name="RibbonCaptionsAndIndex" xml:space="preserve">
+    <value>Natpisi i indeks</value>
+  </data>
+  <data name="RibbonListOfFigures" xml:space="preserve">
+    <value>Spisak slika</value>
+  </data>
+  <data name="RibbonMarkIndexEntry" xml:space="preserve">
+    <value>Označi odrednicu indeksa</value>
+  </data>
+  <data name="RibbonInsertIndex" xml:space="preserve">
+    <value>Umetni indeks</value>
+  </data>
+  <data name="RibbonZotero" xml:space="preserve">
+    <value>Zotero</value>
+  </data>
+  <data name="RibbonConnectZotero" xml:space="preserve">
+    <value>Poveži</value>
+  </data>
+  <data name="RibbonUnlinkCitations" xml:space="preserve">
+    <value>Raskini veze citata</value>
+  </data>
 </root>

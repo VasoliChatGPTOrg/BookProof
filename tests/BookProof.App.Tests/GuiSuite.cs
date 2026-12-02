@@ -52,6 +52,7 @@ internal sealed partial class GuiSuite : IDisposable
         ShellAndSources();
         RibbonMigration();
         LayoutReport();
+        ReferencesRibbon();
         DocumentViewOwnership();
         DesignStructure();
         DesignSvg();

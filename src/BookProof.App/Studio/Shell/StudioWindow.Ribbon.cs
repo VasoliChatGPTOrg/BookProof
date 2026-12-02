@@ -18,7 +18,7 @@ public sealed partial class StudioWindow
         Ribbon.ZIndex = 1;
         foreach ( var tab in new[]
         {
-            HomeRibbonTab(), StylesRibbonTab(), DesignRibbonTab(), InsertRibbonTab(), EpubRibbonTab(), ProofingRibbonTab(), CompareRibbonTab(), ViewRibbonTab()
+            HomeRibbonTab(), StylesRibbonTab(), DesignRibbonTab(), InsertRibbonTab(), ReferencesRibbonTab(), EpubRibbonTab(), ProofingRibbonTab(), CompareRibbonTab(), ViewRibbonTab()
         } )
         {
             Ribbon.Items.Add( tab );
