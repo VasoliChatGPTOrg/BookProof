@@ -515,6 +515,18 @@
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderThickness" Value="0" />
   </Style>
+  <Style Selector="Window.studio Border.studio-status-separator">
+    <Setter Property="Background" Value="{DynamicResource Studio.Border}" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-status-save, Window.studio TextBlock.studio-status-drafts">
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Accent}" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-status-save, Window.studio TextBlock.studio-status-drafts, Window.studio TextBlock.studio-status-issues">
+    <Setter Property="FontSize" Value="11" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-status-issues">
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Warning}" />
+  </Style>
   <Style Selector="Window.studio TextBlock.studio-validation-stale">
     <Setter Property="FontWeight" Value="SemiBold" />
   </Style>

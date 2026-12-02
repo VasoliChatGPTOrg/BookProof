@@ -100,6 +100,40 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
     } );
 
+    private void StatusSegments() => Test( "The status bar shows save state, drafts, issues and validation as separate segments and steps the zoom",
+        () =>
+    {
+        var ( studio, code, _, start ) = OpenHelloInCode();
+        var save = Find<TextBlock>( studio, "StudioStatusSaveState" );
+        var drafts = Find<Button>( studio, "StudioStatusDrafts" );
+        var issues = Find<Button>( studio, "StudioStatusIssues" );
+        string Shown( Button segment ) => ( ( TextBlock ) segment.Content! ).Text!;
+
+        Check( save.Text == studio.SaveLabel.Text && Shown( drafts ) == UiText.Format( UiText.StatusDraftCount, 0 ) && Shown( issues ) == UiText.Format( UiText.StatusIssueCount, 0 ),
+            "The segments do not start from the saved book: " + save.Text + ", " + Shown( drafts ) + ", " + Shown( issues ) );
+        Control[] order = [ save, drafts, issues, Find<Button>( studio, "StudioValidationStatus" ) ];
+        var positions = order.Select( segment => segment.TranslatePoint( default, studio )!.Value.X ).ToArray();
+        Check( positions.SequenceEqual( positions.Order() ) && positions.Distinct().Count() == order.Length, "The segments are not in the designed order" );
+
+        code.Document.Insert( start, "x" );
+        Dispatcher.UIThread.RunJobs();
+        Pump( studio.RefreshLiveAsync() );
+        Check( Shown( drafts ) == UiText.Format( UiText.StatusDraftCount, 1 ) && save.Text == studio.SaveLabel.Text, "A draft did not reach the status segments: " + Shown( drafts ) );
+
+        var zoom = Find<Slider>( studio, "StudioZoom" );
+        var before = zoom.Value;
+        var steps = studio.GetVisualDescendants().OfType<Button>().Where( button => button.Classes.Contains( "studio-status-zoom-step" ) ).ToArray();
+        Check( steps.Length == 2 && steps.Select( step => AutomationProperties.GetName( step ) ).SequenceEqual( [ UiText.ZoomOut, UiText.ZoomIn ] ), "The zoom slider lacks its two named step buttons" );
+        steps[ 1 ].RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        Dispatcher.UIThread.RunJobs();
+        var enlarged = zoom.Value;
+        Check( enlarged > before, "Zoom in did not move the slider" );
+        steps[ 0 ].RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        Dispatcher.UIThread.RunJobs();
+        Check( zoom.Value < enlarged, "Zoom out did not move the slider back: " + zoom.Value + " after " + enlarged );
+        studio.CloseTestSession();
+    } );
+
     private void WorkspaceFocus()
     {
         Test( "Maximize editor hides every tool panel and the second use restores the exact previous layout without closing a tab",

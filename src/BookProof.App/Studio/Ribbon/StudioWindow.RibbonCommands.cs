@@ -148,6 +148,7 @@ public sealed partial class StudioWindow
             }
         }
         var count = Session.Buffers.Count( b => b.Modified );
+        _status.ShowDrafts( count );
         foreach ( var button in ( Commands.GetValueOrDefault( "drafts" ) ?? [] ).OfType<Button>() )
         {
             if ( button.Content is StackPanel row && row.Children.OfType<TextBlock>().LastOrDefault() is { } caption )

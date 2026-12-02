@@ -182,6 +182,15 @@ public sealed partial class StudioWindow : Window
             Row( SyncControl() ),
             WorkStatus() );
         Track( "validation", _status.ValidationStatus );
+        _status.SaveState.Bind( TextBlock.TextProperty, SaveLabel.GetObservable( TextBlock.TextProperty ) );
+        foreach ( var ( id, segment ) in new[]
+        {
+            ( "drafts", _status.Drafts ), ( "toggle-panel:issues", _status.Issues )
+        } )
+        {
+            Track( id, segment );
+            segment.Click += async ( _, _ ) => await ExecuteAsync( id );
+        }
         Track( "zoom-reset", _status.ResetZoom );
         Place( Shell, _status.Root, 2 );
         Content = Shell;

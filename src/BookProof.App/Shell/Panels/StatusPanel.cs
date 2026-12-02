@@ -9,6 +9,9 @@ internal sealed class StatusPanel
     private Grid Messages { get; }
     private Grid Document { get; }
     internal Button ValidationStatus { get; }
+    internal TextBlock SaveState { get; }
+    internal Button Drafts { get; }
+    internal Button Issues { get; }
     internal MenuItem ResetZoom { get; }
     internal Slider ZoomSlider { get; }
     internal TextBlock GlobalStatus { get; }
@@ -22,7 +25,7 @@ internal sealed class StatusPanel
     {
         Root = new Grid
         {
-            ColumnDefinitions = new( "*,2*,Auto" ),
+            ColumnDefinitions = new( "3*,2*,Auto" ),
             RowDefinitions = new( "Auto,Auto" ),
             Classes = { "studio-status" }
         };
@@ -34,14 +37,26 @@ internal sealed class StatusPanel
             Content = ValidationText,
             Classes = { "studio-status-action" }
         } );
+        SaveState = RegisterControl( names, "StudioStatusSaveState", Text( "", "status-save" ) );
+        Drafts = RegisterControl( names, "StudioStatusDrafts", Segment( "status-drafts" ) );
+        Issues = RegisterControl( names, "StudioStatusIssues", Segment( "status-issues" ) );
+        ShowDrafts( 0 );
+        ShowIssues( 0 );
+        // Save state, drafts, issues and validation are separate segments; the transient message takes the rest.
         var messages = Messages = new Grid
         {
-            ColumnDefinitions = new( "Auto,*" ),
+            ColumnDefinitions = new( "Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,*" ),
             Classes = { "studio-status-messages" }
         };
-        messages.Children.Add( ValidationStatus );
-        Place( messages, GlobalStatus, 0, 1 );
-        Place( messages, announcer, 0, 1 );
+        Control[] segments = [ SaveState, Drafts, Issues, ValidationStatus ];
+        for ( var index = 0; index < segments.Length; index ++ )
+        {
+            Place( messages, segments[ index ], 0, index * 2 );
+            Place( messages, Separator(), 0, index * 2 + 1 );
+        }
+
+        Place( messages, GlobalStatus, 0, segments.Length * 2 );
+        Place( messages, announcer, 0, segments.Length * 2 );
         Root.Children.Add( messages );
         DocumentStatus = RegisterControl( names, "StudioDocumentStatus", Text( preview ? UiText.Format( UiText.TwoPartDetail, BookSide.Revision, "Predgovor.xhtml" ) : "", "muted" ) );
         DocumentStatus.TextTrimming = TextTrimming.CharacterEllipsis;
@@ -72,9 +87,37 @@ internal sealed class StatusPanel
         AutomationProperties.SetName( localProcessing, UiText.BookContentIsProcessedLocally );
         ToolTip.SetTip( localProcessing, UiText.ReadingEditingComparisonValidationAndPDFRenderingProcessBook );
         Place( Root,
-            Row( work, localProcessing, Text( "│", "muted" ), PositionStatus, Text( "│", "muted" ), ZoomLabel, ZoomSlider ),
+            Row( work, localProcessing, Separator(), PositionStatus, Separator(), ZoomStep( "zoom-out", UiText.ZoomOut, - 1 ), ZoomSlider, ZoomStep( "zoom-in", UiText.ZoomIn, 1 ), ZoomLabel ),
             0,
             2 );
+    }
+
+    internal void ShowDrafts( int count ) => ( ( TextBlock ) Drafts.Content! ).Text = UiText.Format( UiText.StatusDraftCount, count );
+
+    internal void ShowIssues( int count ) => ( ( TextBlock ) Issues.Content! ).Text = UiText.Format( UiText.StatusIssueCount, count );
+
+    private static Button Segment( string kind ) => new()
+    {
+        Content = Text( "", kind ),
+        Classes = { "studio-status-action" }
+    };
+
+    private static Border Separator() => new()
+    {
+        Classes = { "studio-status-separator" }
+    };
+
+    /// <summary>A button beside the zoom slider that moves it by one of the slider's own steps.</summary>
+    private Button ZoomStep( string icon, string title, int direction )
+    {
+        var button = new Button
+        {
+            Content = Glyph( icon ),
+            Classes = { "studio-command", "studio-icon-command", "studio-status-zoom-step" }
+        };
+        Describe( button, title );
+        button.Click += ( _, _ ) => ZoomSlider.Value = Math.Clamp( ZoomSlider.Value + direction * ZoomSlider.LargeChange, ZoomSlider.Minimum, ZoomSlider.Maximum );
+        return button;
     }
 
     /// <summary>Gives document context its own row when the full status no longer fits on one row.</summary>

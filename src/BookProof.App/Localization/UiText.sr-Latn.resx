@@ -7488,4 +7488,16 @@ Predlog: {4}</value>
   <data name="InspectorDom" xml:space="preserve">
     <value>DOM</value>
   </data>
+  <data name="StatusDraftCount" xml:space="preserve">
+    <value>Nacrta: {0}</value>
+  </data>
+  <data name="StatusIssueCount" xml:space="preserve">
+    <value>Problema: {0}</value>
+  </data>
+  <data name="ZoomIn" xml:space="preserve">
+    <value>Uvećaj</value>
+  </data>
+  <data name="ZoomOut" xml:space="preserve">
+    <value>Umanji</value>
+  </data>
 </root>

@@ -80,6 +80,7 @@ public sealed partial class StudioWindow
         StudioControls.Describe( _proofingCounter, _proofingCounter.Text );
         UpdateLiveProofingStatus( visible.Length );
         _proofingIssuesPanel?.Show( visible, _activeProofingIssue, _proofingCounter.Text );
+        _status.ShowIssues( visible.Length );
     }
 
     private void SetProofingResults( ProofingScope request, ProofingSettings settings, IReadOnlyList<ProofingDiagnostic> findings, bool live = false,
