@@ -25,14 +25,37 @@ internal sealed partial class GuiSuite
         return failed == 0 ? 0 : 1;
     }
 
-    private void CaptureRibbonTabs() => Test( "Every visible ribbon tab renders at narrow, normal and wide widths in each application theme",
-        () =>
+    /// <summary>The demo book's chapter in the continuous Design view of the Edit workspace.</summary>
+    private StudioWindow OpenDemoDesign()
     {
-        var report = _captureReport ?? throw new InvalidOperationException( "Ribbon tab captures need a capture report." );
         var studio = StartupDemo();
         Execute( studio, "mode-edit" );
         studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
         Execute( studio, "view-design", "continuous" );
+        return studio;
+    }
+
+    /// <summary>
+    /// Resizes the workspace and shows each visible ribbon tab in turn, laid out before it is yielded. Visibility is read as the
+    /// walk proceeds because the adaptive tab strip settles over more than one layout pass.
+    /// </summary>
+    private static IEnumerable<StudioRibbonTab> ShowEachRibbonTab( StudioWindow studio, double width )
+    {
+        ResizeStudio( studio, width );
+        foreach ( var kind in studio.Ribbon.Items.OfType<TabItem>().Where( tab => tab.IsVisible ).Select( tab => tab.Tag ).OfType<StudioRibbonTab>() )
+        {
+            SelectRibbonPage( studio, kind );
+            Dispatcher.UIThread.RunJobs();
+            studio.UpdateLayout();
+            yield return kind;
+        }
+    }
+
+    private void CaptureRibbonTabs() => Test( "Every visible ribbon tab renders at narrow, normal and wide widths in each application theme",
+        () =>
+    {
+        var report = _captureReport ?? throw new InvalidOperationException( "Ribbon tab captures need a capture report." );
+        var studio = OpenDemoDesign();
         var initial = Snapshot( studio.Session.Project.After! );
 
         foreach ( var ( command, preference ) in StudioThemes.Choices.Where( choice => choice.Preference != AppearancePreference.System ) )
@@ -41,13 +64,8 @@ internal sealed partial class GuiSuite
             var theme = preference.ToString().ToLowerInvariant();
             foreach ( var ( size, width ) in CaptureWidths.Where( item => preference == AppearancePreference.Light || item.Name == "normal" ) )
             {
-                ResizeStudio( studio, width );
-                foreach ( var tab in studio.Ribbon.Items.OfType<TabItem>().Where( tab => tab.IsVisible && tab.Tag is StudioRibbonTab ) )
+                foreach ( var kind in ShowEachRibbonTab( studio, width ) )
                 {
-                    var kind = ( StudioRibbonTab ) tab.Tag!;
-                    SelectRibbonPage( studio, kind );
-                    Dispatcher.UIThread.RunJobs();
-                    studio.UpdateLayout();
                     report.Add( studio, "ribbon-" + kind.ToString().ToLowerInvariant() + "-" + theme + "-" + size, "ribbon-tab", theme );
                 }
             }
@@ -62,11 +80,8 @@ internal sealed partial class GuiSuite
         Test( "The live StudioWindow renders the ribbon, galleries, appearance and definition editors",
             () =>
         {
-            var studio = StartupDemo();
+            var studio = OpenDemoDesign();
             ResizeStudio( studio, 1440 );
-            Execute( studio, "mode-edit" );
-            studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
-            Execute( studio, "view-design", "continuous" );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.SelectParagraph( buffer, 1 );
             var initial = Snapshot( studio.Session.Project.After! );

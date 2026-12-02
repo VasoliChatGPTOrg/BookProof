@@ -67,10 +67,7 @@ internal sealed partial class GuiSuite
         Test( "Every ribbon tab, the comparison workspace and the style editor expose no clipped or unnamed controls",
             () =>
         {
-            var studio = StartupDemo();
-            Execute( studio, "mode-edit" );
-            studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
-            Execute( studio, "view-design", "continuous" );
+            var studio = OpenDemoDesign();
             studio.SelectParagraph( studio.Session.Open( BookSide.Revision, "book.xhtml" ), 1 );
             var initial = Snapshot( studio.Session.Project.After! );
 
@@ -87,11 +84,9 @@ internal sealed partial class GuiSuite
 
             foreach ( var ( size, width ) in CaptureWidths )
             {
-                ResizeStudio( studio, width );
-                foreach ( var tab in studio.Ribbon.Items.OfType<TabItem>().Where( tab => tab.IsVisible && tab.Tag is StudioRibbonTab ) )
+                foreach ( var kind in ShowEachRibbonTab( studio, width ) )
                 {
-                    SelectRibbonPage( studio, ( StudioRibbonTab ) tab.Tag! );
-                    Clean( studio, tab.Tag + " at the " + size + " width" );
+                    Clean( studio, kind + " at the " + size + " width" );
                 }
             }
 
