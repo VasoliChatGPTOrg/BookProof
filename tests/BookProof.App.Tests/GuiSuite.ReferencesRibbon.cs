@@ -55,6 +55,41 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
     } );
 
+    private void PaneEditorModes() => Test( "Each textual pane switches Code, Split and Design from its own header without changing the other pane or its draft",
+        () =>
+    {
+        var studio = OpenBooks( NavigationBook(), NavigationBook() );
+        ResizeStudio( studio, 1440 );
+        Execute( studio, "two-way" );
+        studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
+        Execute( studio, "view-design" );
+        var original = Snapshot( studio.Session.Project.Before! );
+        var revision = Snapshot( studio.Session.Project.After! );
+
+        Avalonia.Controls.Primitives.ToggleButton Mode( BookSide side, EditorView view ) => studio.GetVisualDescendants()
+            .OfType<Avalonia.Controls.Primitives.ToggleButton>()
+            .Single( button => button.Name == $"Studio{side}Mode{view}" );
+        EditorView Shown( BookSide side ) => Enum.GetValues<EditorView>().Single( view => Mode( side, view ).IsChecked == true );
+        void Choose( BookSide side, EditorView view )
+        {
+            Mode( side, view ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            Pump( studio.CommandTask );
+            Settle( studio );
+        }
+
+        var revisionBefore = Shown( BookSide.Revision );
+        Choose( BookSide.Original, EditorView.Code );
+        Check( Shown( BookSide.Original ) == EditorView.Code, "The Original pane did not switch to Code: " + Shown( BookSide.Original ) );
+        Check( Shown( BookSide.Revision ) == revisionBefore, "Switching the Original pane changed the Revision pane" );
+        Check( studio.State.ActiveSide == BookSide.Original, "The pane whose mode was chosen did not become active" );
+
+        Choose( BookSide.Revision, EditorView.Split );
+        Check( Shown( BookSide.Revision ) == EditorView.Split && Shown( BookSide.Original ) == EditorView.Code, "The panes do not keep independent modes" );
+        Check( Enum.GetValues<EditorView>().All( view => AutomationProperties.GetName( Mode( BookSide.Revision, view ) ) is { Length: > 0 } ), "A pane mode has no accessible name" );
+        Check( Preserved( studio.Session.Project.Before!, original ) && Preserved( studio.Session.Project.After!, revision ), "Switching a pane mode changed a book" );
+        studio.CloseTestSession();
+    } );
+
     private void ReferencesRibbon() => Test( "References groups notes, citations, bibliography, navigation, captions and Zotero and names the tracked issue of each missing command",
         () =>
     {

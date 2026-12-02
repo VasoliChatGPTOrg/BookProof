@@ -37,6 +37,16 @@ The Compare tab is in the header only while the comparison workspace is open; se
 explicit return to the editor removes it. Its groups still follow the V7.1 matrix. The Compare button in the editor
 header, source identity in the pane headers and the divider controls are tracked in #359, #360 and #361.
 
+## Pane header
+
+| Group / control | Stable ID | Eligibility | Production owner | Status and issue |
+| --- | --- | --- | --- | --- |
+| Textual pane header / Code, Split, Design | `view-code`, `view-split`, `view-design` for that pane | A resource is open in the pane; Split and Design need an HTML document | `StudioWindow.DocumentIdentity` | Implemented |
+
+Each textual pane carries its own three toggles; a choice activates that pane first and never changes another pane. A
+scanned PDF pane has none. The same choices remain in the status bar and on View until #358 and #369 retire the
+duplicates.
+
 ## Home
 
 | Group / control | Stable ID | Eligibility | Production owner | Status and issue |

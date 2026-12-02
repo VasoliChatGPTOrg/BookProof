@@ -21,6 +21,52 @@ public sealed partial class StudioWindow
 
     private static string SideSourceCaption( BookSide side ) => SideCaption( side ).ToUpper( System.Globalization.CultureInfo.CurrentUICulture );
 
+    /// <summary>
+    /// Code, Split and Design for one textual pane, in that pane's own header. A choice first makes the pane active, so it
+    /// never changes another pane; a resource without a Design view offers Code only.
+    /// </summary>
+    private StackPanel PaneEditorModes( BookSide side )
+    {
+        var book = Session.BookFor( side );
+        var path = book is null ? null : State.ResourceFor( side, book );
+        var current = path is null ? EditorView.Design : State.ViewFor( side, path ).Editor ?? EditorView.Design;
+        var designable = path is not null && book!.FindDocument( path ) is not null;
+        ( EditorView View, string Command, string Label, string Icon )[] modes =
+        [
+            ( EditorView.Code, "view-code", UiText.CodeViewHTMLXMLCSS, "code" ),
+            ( EditorView.Split, "view-split", UiText.SplitViewCodeAndDesign, "split" ),
+            ( EditorView.Design, "view-design", UiText.DesignView, "design" )
+        ];
+        var row = Row();
+        row.Classes.Add( "studio-pane-modes" );
+        foreach ( var ( view, command, label, icon ) in modes )
+        {
+            var choice = new Avalonia.Controls.Primitives.ToggleButton
+            {
+                Name = $"Studio{side}Mode{view}",
+                Content = Glyph( icon ),
+                IsChecked = path is not null && view == current,
+                IsEnabled = path is not null && ( designable || view == EditorView.Code ),
+                Classes =
+                {
+                    "studio-command-surface", "studio-command", "studio-icon-command", "studio-pane-mode"
+                }
+            };
+            Describe( choice, label );
+            choice.Click += async ( _, _ ) =>
+            {
+                // The toggle shows the pane's state; the command decides it and the pane is rebuilt with the result.
+                choice.IsChecked = view == current;
+                if ( _closed || path is null )
+                    return;
+                ActivateBookSource( side, path );
+                await ExecuteAsync( command );
+            };
+            row.Children.Add( choice );
+        }
+        return row;
+    }
+
     private Control SourcePane( SourcePaneKind kind, string title, string filename, Control content, BookSide? bookSide = null, string? role = null )
     {
         var icon = Glyph( kind switch
@@ -45,7 +91,7 @@ public sealed partial class StudioWindow
         if ( bookSide is not null || role is not null )
         {
             var roleText = SourceHeaderLabel( role ?? "", "studio-source-role" );
-            Place( header, roleText, 0, 2 );
+            Place( header, bookSide is { } pane ? Row( roleText, PaneEditorModes( pane ) ) : roleText, 0, 2 );
             if ( bookSide is { } side )
             {
                 heading.Name = $"Studio{side}SourceHeader";
