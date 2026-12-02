@@ -89,6 +89,7 @@ internal sealed class StyleEditorDialog : StudioDialog
             Classes = { "studio-style-editor-css-preview" },
             TextWrapping = TextWrapping.NoWrap
         } );
+        StudioControls.NameField( _css, UiText.GeneratedCSS );
         var details = new StackPanel
         {
             Classes = { "studio-style-editor-details" },

@@ -52,6 +52,11 @@ on Linux, Windows and macOS. Output in `artifacts/gui-captures/`:
 - `manifest.json` listing every capture with its theme, pixel and logical size, render scaling and the
   number of clipped and unnamed interactive controls.
 
+The GUI suite applies the same report as a regression: every ribbon tab at the three widths, both
+comparison layouts and the style editor must have no control clipped by a fixed ancestor and no
+command or input without an accessible name. A synthetic fixture proves that the report flags a
+clipped command and an unlabeled input and accepts scrolled content.
+
 It cannot show native window chrome, native file dialogs, operating-system input methods or floating
 windows on a real desktop.
 

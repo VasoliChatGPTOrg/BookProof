@@ -144,18 +144,23 @@ internal class StudioDialog : Window
             ColumnDefinitions = new( "*,*" ),
             Classes = { "studio-dialog-pair" }
         };
-        Control Label( string text, Control field ) => new StackPanel
+        Control Label( string text, Control field )
         {
-            Classes = { "studio-dialog-pair-field" },
-            Children =
+            StudioControls.NameField( field, text );
+            return new StackPanel
             {
-                new TextBlock
+                Classes = { "studio-dialog-pair-field" },
+                Children =
                 {
-                    Text = text
-                },
-                field
-            }
-        };
+                    new TextBlock
+                    {
+                        Text = text
+                    },
+                    field
+                }
+            };
+        }
+
         row.Children.Add( Label( left, leftControl ) );
         StudioControls.Place( row, Label( right, rightControl ), 0, 1 );
         return row;

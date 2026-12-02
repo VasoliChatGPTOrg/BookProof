@@ -79,7 +79,8 @@ internal sealed class GuiCaptureReport
 
     private static int Count( JsonArray controls, string flag ) => controls.Count( control => control![ flag ]?.GetValue<bool>() == true );
 
-    private static JsonArray Describe( TopLevel surface )
+    /// <summary>The named and interactive controls of a surface with their bounds, states and layout findings.</summary>
+    internal static JsonArray Describe( TopLevel surface )
     {
         var controls = new JsonArray();
         var reported = surface.GetVisualDescendants()
@@ -109,7 +110,7 @@ internal sealed class GuiCaptureReport
                 [ "clipped" ] = clipped && !scrollable,
                 [ "scrolledOut" ] = clipped && scrollable,
                 [ "clippedBy" ] = clipped ? clippedBy : null,
-                [ "unnamed" ] = IsInteractive( control ) && AccessibleName( control ) is null
+                [ "unnamed" ] = NeedsName( control ) && AccessibleName( control ) is null
             };
             if ( Checked( control ) is { } isChecked )
             {
@@ -119,6 +120,10 @@ internal sealed class GuiCaptureReport
         }
         return controls;
     }
+
+    /// <summary>Commands and inputs need a name of their own; list and tree items speak through their content.</summary>
+    private static bool NeedsName( Control control ) =>
+        control is Button or ToggleButton or MenuItem or ComboBox or TextBox or Slider && control.TemplatedParent is null or SplitButton;
 
     private static bool IsScrollPart( Control control ) => control.TemplatedParent is ScrollBar or Track or Slider;
 
@@ -163,8 +168,8 @@ internal sealed class GuiCaptureReport
     /// <summary>Intersects a control with every clipping ancestor; scroll viewports clip deliberately.</summary>
     private static Rect VisibleBounds( Control control, TopLevel surface, Rect bounds, out string? clippedBy, out bool scrollable )
     {
-        var visible = bounds.Intersect( new Rect( surface.ClientSize ) );
-        clippedBy = visible == bounds ? null : surface.GetType().Name;
+        var visible = bounds;
+        clippedBy = null;
         scrollable = false;
         foreach ( var ancestor in control.GetVisualAncestors().OfType<Control>().Where( ancestor => ancestor.ClipToBounds ) )
         {
@@ -177,7 +182,13 @@ internal sealed class GuiCaptureReport
             clippedBy ??= ancestor.Name ?? ancestor.GetType().Name;
             scrollable |= ancestor is Avalonia.Controls.Presenters.ScrollContentPresenter || ancestor.FindAncestorOfType<ScrollViewer>() is not null;
         }
-        return visible;
+
+        var inside = visible.Intersect( new Rect( surface.ClientSize ) );
+        if ( inside != visible )
+        {
+            clippedBy ??= surface.GetType().Name;
+        }
+        return inside;
     }
 
     private static JsonArray Numbers( Rect bounds ) =>

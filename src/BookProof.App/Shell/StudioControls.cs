@@ -167,16 +167,30 @@ internal static class StudioControls
             Classes = { "studio-inspector-field" }
         };
         row.Children.Add( Text( label ) );
+        NameField( control, label );
         control.HorizontalAlignment = HorizontalAlignment.Stretch;
         Place( row, control, 0, 1 );
         return row;
     }
 
-    internal static Control Labeled( string label, Control control ) => new StackPanel
+    internal static Control Labeled( string label, Control control )
     {
-        Classes = { "studio-field-label" },
-        Children = { Text( label, "muted" ), control }
-    };
+        NameField( control, label );
+        return new StackPanel
+        {
+            Classes = { "studio-field-label" },
+            Children = { Text( label, "muted" ), control }
+        };
+    }
+
+    /// <summary>Gives a field the accessible name of its visible label unless it already has a more specific one.</summary>
+    internal static void NameField( Control field, string label )
+    {
+        if ( string.IsNullOrEmpty( AutomationProperties.GetName( field ) ) )
+        {
+            AutomationProperties.SetName( field, label );
+        }
+    }
 
     internal static WrapPanel Wrap( params Control[] controls )
     {
