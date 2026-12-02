@@ -1,6 +1,7 @@
 """Exercise the released macOS launcher's quarantine flow on a native macOS runner."""
 import argparse
 import json
+import os
 from pathlib import Path
 import platform
 import plistlib
@@ -26,9 +27,13 @@ def distribution_report(path, directory, version):
     return report
 
 
-def approve_launch(command):
-    return subprocess.run(["/usr/bin/script", "-q", "/dev/null", *command], input="y\n",
-                          capture_output=True, text=True, timeout=PROCESS_TIMEOUT_SECONDS)
+def interactive_launch(command, answer, *, env=None, timeout=PROCESS_TIMEOUT_SECONDS):
+    master, slave = os.openpty()
+    with os.fdopen(master, "wb") as console, os.fdopen(slave, "rb") as terminal:
+        console.write((answer + "\n").encode("utf-8"))
+        console.flush()
+        return subprocess.run(command, stdin=terminal, env=env, capture_output=True,
+                              encoding="utf-8", timeout=timeout)
 
 
 def verify(directory, version):
@@ -51,8 +56,8 @@ def verify(directory, version):
         command = ["/bin/sh", str(launcher), "--verify-distribution", str(report_path)]
         try:
             metadata_path.write_bytes(metadata_source + b"\n")
-            approve_launch(command)
-            if report_path.exists() or not has_quarantine(app):
+            tampered = interactive_launch(command, "y")
+            if tampered.returncode == 0 or report_path.exists() or not has_quarantine(app):
                 raise RuntimeError("A modified bundle was allowed despite its integrity failure")
         finally:
             metadata_path.write_bytes(metadata_source)
@@ -60,9 +65,9 @@ def verify(directory, version):
                                  timeout=PROCESS_TIMEOUT_SECONDS)
         if blocked.returncode == 0 or report_path.exists() or not has_quarantine(app):
             raise RuntimeError("A quarantined copy launched without interactive consent")
-        allowed = approve_launch(command)
+        allowed = interactive_launch(command, "y")
         print(allowed.stdout)
-        if not report_path.is_file():
+        if allowed.returncode != 0 or not report_path.is_file():
             raise RuntimeError("Approved native launch did not produce its report: " + allowed.stderr)
         distribution_report(report_path, directory, version)
         if has_quarantine(app):
