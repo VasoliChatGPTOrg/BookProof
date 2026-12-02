@@ -18,9 +18,9 @@ public static class EpubFormat
     internal const string ContainerDirectory = "META-INF/";
     internal const string ContainerPath = ContainerDirectory + "container.xml";
     internal const string MimetypePath = "mimetype";
-    internal const string MimeType = "application/epub+zip";
-    internal const string Html = "text/html";
-    internal const string Xhtml = "application/xhtml+xml";
+    public const string MimeType = "application/epub+zip";
+    public const string Html = "text/html";
+    public const string Xhtml = "application/xhtml+xml";
     internal const string Css = "text/css";
     internal const string Svg = "image/svg+xml";
     internal const string Xml = "application/xml";
