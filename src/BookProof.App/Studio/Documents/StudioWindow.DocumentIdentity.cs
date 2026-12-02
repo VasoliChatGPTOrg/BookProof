@@ -76,12 +76,22 @@ public sealed partial class StudioWindow
             _ => "edit"
         } );
         var file = SourceHeaderLabel( filename, "studio-source-filename" );
+        // The identity reads title, book file, resource and edit state from the left; the pane's own commands stay right.
+        var bookName = SourceHeaderLabel( "", "studio-source-book" );
+        bookName.IsVisible = false;
+        var roleText = SourceHeaderLabel( role ?? "", "studio-source-role" );
+        var badge = new Border
+        {
+            Child = roleText,
+            IsVisible = bookSide is not null || role is not null,
+            Classes = { "studio-source-badge" }
+        };
         var header = new Grid
         {
             ColumnDefinitions = StudioLayout.Columns( "SourcePane.HeaderColumns" ),
             Children = { Row( icon, Text( title, "strong" ) ) }
         };
-        Place( header, file, 0, 1 );
+        Place( header, new TrimmingRow( file, bookName, file, badge ), 0, 1 );
         var heading = new Border
         {
             Classes = { "studio-source" },
@@ -90,14 +100,14 @@ public sealed partial class StudioWindow
         heading.Classes.Set( "studio-revision-header", kind == SourcePaneKind.Revision );
         if ( bookSide is not null || role is not null )
         {
-            var roleText = SourceHeaderLabel( role ?? "", "studio-source-role" );
-            Place( header, bookSide is { } pane ? Row( roleText, PaneEditorModes( pane ) ) : roleText, 0, 2 );
             if ( bookSide is { } side )
             {
+                Place( header, PaneEditorModes( side ), 0, 2 );
                 heading.Name = $"Studio{side}SourceHeader";
+                bookName.Name = $"Studio{side}SourceBook";
                 file.Name = $"Studio{side}SourceFile";
                 roleText.Name = $"Studio{side}SourceRole";
-                Views[ side ].Header = new( heading, file, roleText, icon.Child as Avalonia.Controls.Shapes.Path );
+                Views[ side ].Header = new( heading, bookName, file, roleText, icon.Child as Avalonia.Controls.Shapes.Path );
                 Views.UpdateHeaders( Session, _pdfFocused );
             }
             else

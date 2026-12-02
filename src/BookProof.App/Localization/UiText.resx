@@ -7500,4 +7500,7 @@ Suggestion: {4}</value>
   <data name="ZoomOut" xml:space="preserve">
     <value>Zoom out</value>
   </data>
+  <data name="CurrentEpubTitle" xml:space="preserve">
+    <value>Current EPUB</value>
+  </data>
 </root>

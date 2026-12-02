@@ -194,6 +194,8 @@
       <x:String x:Key="Studio.Layout.SourcePane.Rows">30,*</x:String>
       <Thickness x:Key="Studio.Layout.SourcePane.HeaderPadding">10,5</Thickness>
       <Thickness x:Key="Studio.Layout.SourcePane.LabelInset">8,0,0,0</Thickness>
+      <Thickness x:Key="Studio.Layout.SourcePane.BadgePadding">5,1</Thickness>
+      <x:Double x:Key="Studio.Layout.SourcePane.BookNameMaxWidth">220</x:Double>
       <Thickness x:Key="Studio.Layout.SourcePane.EmptyInset">20</Thickness>
       <x:Double x:Key="Studio.Layout.SourcePane.EmptyGap">12</x:Double>
       <x:Double x:Key="Studio.Layout.PdfViewport.FallbackHeight">600</x:Double>
@@ -977,8 +979,21 @@
   <Style Selector="Window.studio Border.studio-source">
     <Setter Property="Padding" Value="{DynamicResource Studio.Layout.SourcePane.HeaderPadding}" />
   </Style>
-  <Style Selector="Window.studio TextBlock.studio-source-filename, Window.studio TextBlock.studio-source-role">
+  <Style Selector="Window.studio TextBlock.studio-source-filename, Window.studio TextBlock.studio-source-book">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.SourcePane.LabelInset}" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-source-book">
+    <Setter Property="MaxWidth" Value="{DynamicResource Studio.Layout.SourcePane.BookNameMaxWidth}" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-source-badge">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.SourcePane.LabelInset}" />
+    <Setter Property="Padding" Value="{DynamicResource Studio.Layout.SourcePane.BadgePadding}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="3" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-source-badge TextBlock">
+    <Setter Property="FontSize" Value="10" />
   </Style>
   <Style Selector="Window.studio StackPanel.studio-source-placeholder">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.SourcePane.EmptyInset}" />

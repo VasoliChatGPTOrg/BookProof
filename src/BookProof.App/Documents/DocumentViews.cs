@@ -284,7 +284,7 @@ internal sealed class BookPaneViews
     }
 }
 
-internal sealed record BookPaneHeader( Border Heading, TextBlock File, TextBlock Role, Avalonia.Controls.Shapes.Path? Icon )
+internal sealed record BookPaneHeader( Border Heading, TextBlock BookName, TextBlock File, TextBlock Role, Avalonia.Controls.Shapes.Path? Icon )
 {
     internal void Show( Book book, BookSide side, string path, bool active, SourceBuffer? buffer, bool nameBook )
     {
@@ -295,8 +295,10 @@ internal sealed record BookPaneHeader( Border Heading, TextBlock File, TextBlock
         }
 
         var role = DocumentStatusText.EditState( readOnly, buffer?.Modified == true, buffer?.Error is not null );
-        // Compare shows which file each role comes from; one open book needs only the resource.
+        // Compare shows which file each role comes from in one trimmed label; one open book names its file beside the resource.
         File.Text = nameBook && book.Name != path ? UiText.Format( UiText.SourceFileAndResource, book.Name, path ) : path;
+        BookName.Text = book.Name;
+        BookName.IsVisible = !nameBook && book.Name != path;
         Role.Text = role;
         Heading.Classes.Set( "studio-active-source", active );
         Heading.Classes.Set( "studio-read-only", readOnly );

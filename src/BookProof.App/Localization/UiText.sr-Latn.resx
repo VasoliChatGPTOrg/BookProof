@@ -7500,4 +7500,7 @@ Predlog: {4}</value>
   <data name="ZoomOut" xml:space="preserve">
     <value>Umanji</value>
   </data>
+  <data name="CurrentEpubTitle" xml:space="preserve">
+    <value>Trenutni EPUB</value>
+  </data>
 </root>

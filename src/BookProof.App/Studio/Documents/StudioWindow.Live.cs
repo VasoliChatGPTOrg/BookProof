@@ -270,7 +270,7 @@ public sealed partial class StudioWindow
     {
         var book = Session.BookFor( side );
         // A pane is named by its role in the comparison, never by where it stands.
-        var title = State.Mode == WorkMode.Edit ? UiText.EPUB
+        var title = State.Mode == WorkMode.Edit ? UiText.CurrentEpubTitle
             : side == BookSide.Revision ? UiText.CurrentEpubSourceHeader
             : book?.IsEpub != false ? UiText.OriginalEpubSourceHeader : UiText.OriginalOcrSourceHeader;
         if ( book is null )

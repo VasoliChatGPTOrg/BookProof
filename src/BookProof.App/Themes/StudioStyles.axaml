@@ -332,6 +332,18 @@
   <Style Selector="Window.studio Border.studio-source">
     <Setter Property="Background" Value="{DynamicResource Studio.Source}" />
   </Style>
+  <Style Selector="Window.studio Border.studio-source-badge">
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-source-badge TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Accent}" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-read-only Border.studio-source-badge">
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-read-only Border.studio-source-badge TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Muted}" />
+  </Style>
   <Style Selector="Window.studio Border.studio-group">
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
   </Style>

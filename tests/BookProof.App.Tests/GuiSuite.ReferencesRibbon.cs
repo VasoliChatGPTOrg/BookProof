@@ -120,6 +120,15 @@ internal sealed partial class GuiSuite
         Pump( studio.RefreshLiveAsync() );
         Check( Shown( drafts ) == UiText.Format( UiText.StatusDraftCount, 1 ) && save.Text == studio.SaveLabel.Text, "A draft did not reach the status segments: " + Shown( drafts ) );
 
+        // The editor header reads title, book file, resource and edit state from the left.
+        var header = SourceHeader( studio, BookSide.Revision );
+        TextBlock Label( string name ) => header.GetVisualDescendants().OfType<TextBlock>().Single( label => label.Name == "StudioRevisionSource" + name );
+        Check( header.GetVisualDescendants().OfType<TextBlock>().First().Text == UiText.CurrentEpubTitle && Label( "Book" ) is { IsVisible: true } bookName && bookName.Text == studio.Session.Project.After!.Name
+            && Label( "File" ).Text == "book.xhtml" && Label( "Role" ).FindAncestorOfType<Border>()!.Classes.Contains( "studio-source-badge" ),
+            "The editor header does not identify the book, resource and state" );
+        double Left( string name ) => Label( name ).TranslatePoint( default, studio )!.Value.X;
+        Check( Left( "Book" ) < Left( "File" ) && Left( "File" ) < Left( "Role" ), "The header identity is out of order" );
+
         var zoom = Find<Slider>( studio, "StudioZoom" );
         var before = zoom.Value;
         var steps = studio.GetVisualDescendants().OfType<Button>().Where( button => button.Classes.Contains( "studio-status-zoom-step" ) ).ToArray();

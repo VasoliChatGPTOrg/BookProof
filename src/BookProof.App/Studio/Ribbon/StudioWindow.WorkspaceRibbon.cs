@@ -165,7 +165,10 @@ public sealed partial class StudioWindow
                 ( UiText.RibbonSearch, "toggle-panel:find" ),
                 ( UiText.Source, "toggle-panel:source" ),
                 ( UiText.RibbonDictionaries, "toggle-panel:dictionaries" ),
-                ( UiText.History, "toggle-panel:history" ) ),
+                ( UiText.History, "toggle-panel:history" ),
+                ( UiText.AutomaticPanelLayout, "auto-panels" ),
+                ( UiText.ResizeSourceColumns, "focus-source-divider" ),
+                ( UiText.BalanceSourceColumns, "balance-source-columns" ) ),
             PanelToggleControls() ) );
 
     private readonly TextBlock _layoutName = ChromeText( "" );
