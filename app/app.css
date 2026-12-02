@@ -1,0 +1,20 @@
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #f3f3f3;
+  font-family: system-ui, sans-serif;
+}
+
+#out {
+  height: 100%;
+  width: 100%;
+}
+
+#loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #444;
+}
