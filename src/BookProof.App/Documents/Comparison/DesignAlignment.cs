@@ -7,7 +7,7 @@ internal sealed class DesignAlignment( Action geometryChanged )
 {
     private const double LayoutTolerance = .5;
     private const double MarginMarkInset = 6;
-    private readonly Dictionary<( string Path, int Start, string Kind ), Anchor> _anchors = [];
+    private readonly Dictionary<( string Path, int Start, int Length, string Kind ), Anchor> _anchors = [];
     private readonly List<double> _tops = [];
     private readonly List<int> _sheets = [];
     private Dictionary<int, double> _spaces = [];
@@ -16,11 +16,11 @@ internal sealed class DesignAlignment( Action geometryChanged )
 
     private sealed record Anchor( int Index, SourceBuffer Buffer, int Revision );
 
-    internal void Register( int index, SourceBuffer buffer, int start, string kind ) =>
-        _anchors.TryAdd( ( buffer.Path, start, kind ), new( index, buffer, buffer.Revision ) );
+    internal void Register( int index, SourceBuffer buffer, int start, int length, string kind ) =>
+        _anchors.TryAdd( ( buffer.Path, start, length, kind ), new( index, buffer, buffer.Revision ) );
 
     private int? IndexOf( ReadingBlock block ) =>
-        _anchors.TryGetValue( ( block.Document, block.Start, block.Kind ), out var anchor ) &&
+        _anchors.TryGetValue( ( block.Document, block.Start, block.Length, block.Kind ), out var anchor ) &&
         anchor.Buffer.Revision == anchor.Revision && anchor.Index < _tops.Count ? anchor.Index : null;
 
     internal void BeginMeasure() => _sheets.Clear();
