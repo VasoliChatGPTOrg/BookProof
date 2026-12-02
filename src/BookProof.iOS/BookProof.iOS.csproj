@@ -9,8 +9,9 @@
     <ApplicationTitle>BookProof</ApplicationTitle>
     <ApplicationVersion>1</ApplicationVersion>
     <ApplicationDisplayVersion>0.3.0</ApplicationDisplayVersion>
-    <!-- Preferences, options binding and some bindings use reflection, so the application's own code is not trimmed. -->
-    <TrimMode>partial</TrimMode>
+    <!-- Preferences, options binding and some bindings use reflection, so simulator builds are not linked at all. A device
+         build must be linked and therefore waits for trim-safe persistence (issue 406). -->
+    <MtouchLink Condition="$(RuntimeIdentifier.StartsWith('iossimulator'))">None</MtouchLink>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../BookProof.SingleView/BookProof.SingleView.csproj" />
