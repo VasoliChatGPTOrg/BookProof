@@ -8,6 +8,8 @@ changes nothing; it is declared in `Commands/RibbonGaps.cs` and leaves that list
 | Tab | Migrated | Implemented placements | Missing placements |
 | --- | --- | ---: | ---: |
 | Home | Groups and commands; quick style gallery pending #374 | 38 | 5 |
+| Styles | Groups and commands; gallery behavior pending #374 | 12 | 0 |
+| Design | Groups and commands; Apply and Preview stay until #375 | 13 | 0 |
 | Insert | Complete | 11 | 0 |
 | References | Complete | 7 | 14 |
 
@@ -37,6 +39,31 @@ changes nothing; it is declared in `Commands/RibbonGaps.cs` and leaves that list
 | Typography / Symbol, Ligatures | `insert-symbol`, `expand-ligatures` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
 
 The heading menu left the Home ribbon; headings remain in the block selector and the Inspector.
+
+## Styles
+
+| Group / control | Stable ID | Eligibility | Production owner | Status and issue |
+| --- | --- | --- | --- | --- |
+| Style gallery / Cards, paging, expand | `select-style:*` | Editable | `StudioWindow.Galleries` | Implemented |
+| Definitions / New style, Duplicate, Rename | `new-style`, `duplicate-style`, `rename-style` | Book | `StudioWindow.AuthoringRibbon` | Implemented |
+| Definitions / Modify, Find instances, Delete | `modify-style`, `find-style-instances`, `delete-style` | Book | `StudioWindow.AuthoringRibbon` | Implemented |
+| Optimization / Optimize styles, Merge similar, Replace, Remove unused, Style usage | `optimize-styles`, `merge-styles`, `replace-style`, `remove-unused-styles`, `style-usage` | Book | `StudioWindow.AuthoringRibbon` | Implemented |
+| Library / Import, Export | `import-styles`, `export-styles` | Book | `StudioWindow.AuthoringRibbon` | Implemented |
+
+Update from selection and Create style moved to the Style actions menu on Home. The stylesheet opens from EPUB (Edit CSS)
+and the theme list from Design (Theme properties); the former Manage styles menu is gone.
+
+## Design
+
+| Group / control | Stable ID | Eligibility | Production owner | Status and issue |
+| --- | --- | --- | --- | --- |
+| Book theme gallery / Cards, paging, expand | `select-book-design:*` | Book | `StudioWindow.DesignGallery` | Implemented; previews tracked in #375 |
+| Colors / Palette gallery | `book-colors` | Revision | `StudioWindow.BookColors` | Implemented; remaining scope in #255 |
+| Colors / Customize colors, Use design colors | `edit-book-palette`, `use-design-colors` | Revision | `StudioWindow.BookColors` | Implemented; remaining scope in #256, #257 |
+| Apply / Apply theme, Preview | `apply-book-design`, `preview-book-design` | Revision | `StudioWindow.DesignGallery` | Implemented; they leave the ribbon when gallery click and hover cover them (#375) |
+| Original / Restore original | `restore-book-design` | Revision | `StudioWindow.DesignGallery` | Implemented; remaining scope in #258 |
+| Theme definitions / New, Duplicate, Delete, Edit, Rename, Properties | `new-book-design`, `duplicate-book-design`, `delete-book-design`, `edit-book-design`, `rename-book-design`, `book-themes` | Book | `StudioWindow.DesignGallery` | Implemented |
+| Library / Import, Export | `import-book-design`, `export-book-design` | Book | `StudioWindow.DesignGallery` | Implemented |
 
 ## Insert
 

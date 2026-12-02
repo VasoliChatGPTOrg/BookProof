@@ -56,10 +56,8 @@ public sealed partial class StudioWindow
             BuildStyleGallery() ),
         Group( UiText.RibbonDefinitions,
             1,
-            Column( RibbonSmall( "new-style", UiText.NewStyle, "plus" ), RibbonSmall( "modify-style", UiText.RibbonModify, "edit" ) ),
-            Column( RibbonSmall( "duplicate-style", UiText.DuplicateStyle, "copy" ), RibbonSmall( "rename-style", UiText.RibbonRename, "change-case" ) ),
-            Column( RibbonSmall( "update-style-from-selection", UiText.RibbonUpdateFromSelection, "refresh" ), RibbonSmall( "style-from-selection", UiText.RibbonCreateFromSelection, "new-document" ) ),
-            Column( RibbonSmall( "find-style-instances", UiText.RibbonFindInstances, "search" ), RibbonSmall( "delete-style", UiText.RibbonDelete, "trash" ) ) ),
+            Column( Row( RibbonSmall( "new-style", UiText.NewStyle, "plus" ), IconCommand( "duplicate-style", UiText.DuplicateStyle, "copy" ), IconCommand( "rename-style", UiText.RibbonRename, "change-case" ) ),
+                Row( RibbonSmall( "modify-style", UiText.RibbonModify, "edit" ), IconCommand( "find-style-instances", UiText.RibbonFindInstances, "search" ), IconCommand( "delete-style", UiText.RibbonDelete, "trash" ) ) ) ),
         Group( UiText.RibbonOptimization,
             0,
             RibbonLarge( "optimize-styles", UiText.OptimizeStyles, "sparkle" ),
@@ -67,8 +65,7 @@ public sealed partial class StudioWindow
             Column( RibbonSmall( "remove-unused-styles", UiText.RibbonRemoveUnused, "trash" ), RibbonSmall( "style-usage", UiText.RibbonStyleUsage, "statistics" ) ) ),
         Group( UiText.RibbonLibrary,
             4,
-            Column( RibbonSmall( "import-styles", UiText.RibbonImport, "download" ), RibbonSmall( "export-styles", UiText.RibbonExport, "upload" ) ),
-            RibbonMenu( UiText.ManageStyles, "stylesheet", ( UiText.Stylesheet, "stylesheet" ), ( UiText.BookThemes, "book-themes" ) ) ) );
+            Column( IconCommand( "import-styles", UiText.RibbonImport, "download" ), IconCommand( "export-styles", UiText.RibbonExport, "upload" ) ) ) );
 
     private TabItem DesignRibbonTab() => RibbonTab( StudioRibbonTab.Design,
         UiText.Design,
@@ -76,18 +73,19 @@ public sealed partial class StudioWindow
             BuildDesignGallery() ),
         Group( UiText.RibbonColors, 0,
             BookColorsGallery(),
-            Column( RibbonSmall( "edit-book-palette", UiText.RibbonCustomizeColors, "edit" ), RibbonSmall( "use-design-colors", UiText.RibbonUseDesignColors, "restore" ) ) ),
+            Column( IconCommand( "edit-book-palette", UiText.RibbonCustomizeColors, "edit" ), IconCommand( "use-design-colors", UiText.RibbonUseDesignColors, "refresh" ) ) ),
         Group( UiText.ApplyFileName,
             0,
             RibbonLarge( "apply-book-design", UiText.RibbonApplyTheme, "accept" ),
-            Column( RibbonSmall( "preview-book-design", UiText.Preview, "eye" ), RibbonSmall( "restore-book-design", UiText.RestoreOriginal, "restore" ) ) ),
+            Column( IconCommand( "preview-book-design", UiText.Preview, "eye" ) ) ),
+        Group( UiText.Original, 2,
+            RibbonLarge( "restore-book-design", UiText.RestoreOriginal, "restore" ) ),
         Group( UiText.RibbonThemeDefinitions,
             1,
-            Column( RibbonSmall( "new-book-design", UiText.RibbonNewTheme, "plus" ), RibbonSmall( "edit-book-design", UiText.RibbonEditTheme, "edit" ) ),
-            Column( RibbonSmall( "duplicate-book-design", UiText.DuplicateStyle, "copy" ), RibbonSmall( "rename-book-design", UiText.RibbonRename, "change-case" ) ),
-            Column( RibbonSmall( "delete-book-design", UiText.RibbonDelete, "trash" ), RibbonSmall( "book-themes", UiText.RibbonThemeProperties, "info" ) ) ),
+            Column( Row( IconCommand( "new-book-design", UiText.RibbonNewTheme, "plus" ), IconCommand( "duplicate-book-design", UiText.DuplicateStyle, "copy" ), IconCommand( "delete-book-design", UiText.RibbonDelete, "trash" ) ),
+                Row( IconCommand( "edit-book-design", UiText.RibbonEditTheme, "edit" ), IconCommand( "rename-book-design", UiText.RibbonRename, "change-case" ), IconCommand( "book-themes", UiText.RibbonThemeProperties, "info" ) ) ) ),
         Group( UiText.RibbonLibrary, 3,
-            Column( RibbonSmall( "import-book-design", UiText.RibbonImportTheme, "download" ), RibbonSmall( "export-book-design", UiText.RibbonExportTheme, "upload" ) ) ) );
+            Column( IconCommand( "import-book-design", UiText.RibbonImportTheme, "download" ), IconCommand( "export-book-design", UiText.RibbonExportTheme, "upload" ) ) ) );
 
     private TabItem InsertRibbonTab() => RibbonTab( StudioRibbonTab.Insert,
         UiText.Insert,

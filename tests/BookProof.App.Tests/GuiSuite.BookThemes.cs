@@ -68,15 +68,19 @@ internal sealed partial class GuiSuite
             var definitions = OpenRibbonGroup( styles, UiText.RibbonDefinitions );
             foreach ( var id in new[]
             {
-                "new-style", "modify-style", "duplicate-style", "delete-style", "update-style-from-selection"
+                "new-style", "modify-style", "duplicate-style", "rename-style", "find-style-instances", "delete-style"
             } )
             {
                 Check( studio.Commands[ id ].Any( control => definitions.GetLogicalDescendants().Contains( control ) ),
                     "A style management command is absent from its ribbon: " + id );
             }
             var library = OpenRibbonGroup( styles, UiText.RibbonLibrary );
-            var management = library.GetLogicalDescendants().OfType<Button>().Single( button => AutomationProperties.GetName( button ) == UiText.ManageStyles );
-            Check( management.Flyout is MenuFlyout choices && choices.Items.OfType<MenuItem>().Select( item => item.Tag ).SequenceEqual( new[] { "stylesheet", "book-themes" } ) );
+            Check( new[] { "import-styles", "export-styles" }.All( id => studio.Commands[ id ].Any( control => library.GetLogicalDescendants().Contains( control ) ) ),
+                "The style library lost import or export" );
+            // Promoting a selection is a style action beside the active style; the stylesheet and themes open from EPUB and Design.
+            var activeStyle = OpenRibbonGroup( SelectRibbonPage( studio, StudioRibbonTab.Home ), UiText.RibbonActiveStyle );
+            var actions = activeStyle.GetLogicalDescendants().OfType<Button>().Single( button => AutomationProperties.GetName( button ) == UiText.RibbonStyleActions );
+            Check( actions.Flyout is MenuFlyout choices && choices.Items.OfType<MenuItem>().Select( item => item.Tag ).SequenceEqual( new[] { "update-style-from-selection", "style-from-selection" } ) );
             SelectRibbonPage( studio, StudioRibbonTab.Home );
             Check( family.Focus(), "The Home font choice could not receive focus" );
             KeyStroke( studio, Key.F, RawInputModifiers.Control, PhysicalKey.F, "f" );
