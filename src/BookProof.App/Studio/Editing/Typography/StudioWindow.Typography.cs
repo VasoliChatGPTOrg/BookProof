@@ -61,6 +61,53 @@ public sealed partial class StudioWindow
     private Task InsertDashAsync() => InsertCharacterAsync( "insert-dash", () => new TextChoiceDialog( UiText.RibbonDash,
         [ new( "–", UiText.EnDashChoice ), new( "—", UiText.EmDashChoice ) ], UiText.Insert ) );
 
+    private static ViewChoice<string> DashChoice( string character, string name ) =>
+        new( character, UiText.Format( UiText.CharacterChoice, character == SourceDashes.SoftHyphen ? UiText.InvisibleCharacter : character, name, SourceDashes.CodePoint( character ) ) );
+
+    private Task InsertDashVariantAsync() => InsertCharacterAsync( "dash-variants",
+        () => new TextChoiceDialog( UiText.RibbonDash,
+            [
+                DashChoice( SourceDashes.HyphenMinus, UiText.DashHyphenMinus ),
+                DashChoice( SourceDashes.Hyphen, UiText.DashHyphen ),
+                DashChoice( SourceDashes.NonbreakingHyphen, UiText.DashNonbreakingHyphen ),
+                DashChoice( SourceDashes.FigureDash, UiText.DashFigure ),
+                DashChoice( SourceDashes.EnDash, UiText.DashEn ),
+                DashChoice( SourceDashes.EmDash, UiText.DashEm ),
+                DashChoice( SourceDashes.HorizontalBar, UiText.DashHorizontalBar ),
+                DashChoice( SourceDashes.Minus, UiText.DashMinus ),
+                DashChoice( SourceDashes.SoftHyphen, UiText.DashSoftHyphen )
+        ],
+            UiText.Insert ) );
+
+    /// <summary>The author picks a pair by its exact characters; the locale in a label describes common use, not a rule.</summary>
+    private static ViewChoice<string>[] QuotationChoices()
+    {
+        string[] names = [ UiText.QuoteEnglishDouble, UiText.QuoteEnglishSingle, UiText.QuoteLowHighSerbian, UiText.QuoteLowHighCentral, UiText.QuoteGuillemets,
+            UiText.QuoteReversedGuillemets, UiText.QuoteSingleGuillemets, UiText.QuoteStraightDouble, UiText.QuoteStraightSingle ];
+        return [ .. SourceQuotes.Pairs.Select( ( pair, index ) => new ViewChoice<string>( index.ToString( System.Globalization.CultureInfo.InvariantCulture ),
+            UiText.Format( UiText.QuotationChoice, pair.Open, pair.Close, names[ index ] ) ) ) ];
+    }
+
+    private Task WrapInQuotationMarksAsync() => RunContentDialogAsync( "quote-pairs",
+        async ( context, work ) =>
+    {
+        if ( await new TextChoiceDialog( UiText.RibbonQuotes, QuotationChoices(), UiText.Insert ).ShowDialog<string?>( this ) is not { } chosen )
+            return;
+        bool Current() => work.IsCurrent && CurrentContentDialog( context );
+        if ( !Current() )
+        {
+            GlobalStatus.Text = UiText.TypographyContextChanged;
+            return;
+        }
+        var pair = SourceQuotes.Pairs[ int.Parse( chosen, System.Globalization.CultureInfo.InvariantCulture ) ];
+        var input = context.Selection;
+        var range = ContentTextRange( input );
+        await TransformContentAsync( input,
+            ( source, _, _, ct ) => SourceQuotes.Wrap( source, range.Anchor, range.Active, pair, ct ),
+            UiText.QuotationMarksInserted,
+            Current );
+    } );
+
     private Task InsertCharacterAsync( string command, Func<StudioDialog> createDialog ) => RunContentDialogAsync( command,
         async ( context, work ) =>
     {
@@ -265,6 +312,8 @@ public sealed partial class StudioWindow
         _commandRouter.Register( [ "change-case", .. CaseCommands.Select( option => option.Id ) ], PreviewCaseAsync, _ => InlineFormattingUnavailable() );
         _commandRouter.Register( "insert-symbol", () => InsertCharacterAsync( "insert-symbol", () => new UnicodeInsertionDialog() ), ContentEditingUnavailable );
         _commandRouter.Register( "insert-dash", InsertDashAsync, ContentEditingUnavailable );
+        _commandRouter.Register( "dash-variants", InsertDashVariantAsync, ContentEditingUnavailable );
+        _commandRouter.Register( "quote-pairs", WrapInQuotationMarksAsync, ContentEditingUnavailable );
         _commandRouter.Register( "typography", EditTypographyAsync, ContentEditingUnavailable );
         _commandRouter.Register( [ "insert-nbsp", "insert-soft-hyphen" ], InsertAuthorCharacterAsync, _ => ContentEditingUnavailable() );
     }

@@ -46,6 +46,8 @@ public sealed partial class StudioWindow
         return id switch
         {
             "proof-live" => State.Proofing.Live,
+            "small-caps" => SmallCapsShown,
+            "maximize-editor" => EditorMaximized,
             "validation-epub2" => Session.Project.Profile.Ruleset == EpubRuleset.Epub2,
             "validation-epub3" => Session.Project.Profile.Ruleset == EpubRuleset.Epub3,
             "validation-profile" => Session.Project.Profile.Ruleset == EpubRuleset.Custom,
@@ -90,6 +92,8 @@ public sealed partial class StudioWindow
             }
         },
             () => ActiveBuffer is null ? UiText.NoDocumentSelected : null );
+        RegisterNoteNavigation();
+        _commandRouter.Register( "maximize-editor", ToggleEditorMaximized );
         RegisterRibbonChoices();
         RegisterRibbonAppearance();
         RegisterBookDesignCommands();

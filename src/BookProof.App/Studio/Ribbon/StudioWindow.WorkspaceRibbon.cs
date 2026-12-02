@@ -190,6 +190,7 @@ public sealed partial class StudioWindow
                 ( UiText.RibbonSaveLayout, "layout-save" ),
                 ( UiText.RibbonResetLayout, "layout-reset" ),
                 ( UiText.RibbonManageLayouts, "tool-docking" ),
+                ( UiText.MaximizeEditor, "maximize-editor" ),
                 ( UiText.AutomaticPanelLayout, "auto-panels" ),
                 ( UiText.ResizeSourceColumns, "focus-source-divider" ),
                 ( UiText.BalanceSourceColumns, "balance-source-columns" ) ] ),

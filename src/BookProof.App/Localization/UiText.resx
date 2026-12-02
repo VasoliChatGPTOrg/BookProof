@@ -7290,4 +7290,82 @@ Suggestion: {4}</value>
   <data name="RibbonStartComparison" xml:space="preserve">
     <value>Start comparison</value>
   </data>
+  <data name="CharacterChoice" xml:space="preserve">
+    <value>{0}   {1} ({2})</value>
+  </data>
+  <data name="InvisibleCharacter" xml:space="preserve">
+    <value>[invisible]</value>
+  </data>
+  <data name="DashHyphenMinus" xml:space="preserve">
+    <value>Hyphen-minus</value>
+  </data>
+  <data name="DashHyphen" xml:space="preserve">
+    <value>Hyphen</value>
+  </data>
+  <data name="DashNonbreakingHyphen" xml:space="preserve">
+    <value>Non-breaking hyphen</value>
+  </data>
+  <data name="DashFigure" xml:space="preserve">
+    <value>Figure dash</value>
+  </data>
+  <data name="DashEn" xml:space="preserve">
+    <value>En dash</value>
+  </data>
+  <data name="DashEm" xml:space="preserve">
+    <value>Em dash</value>
+  </data>
+  <data name="DashHorizontalBar" xml:space="preserve">
+    <value>Horizontal bar</value>
+  </data>
+  <data name="DashMinus" xml:space="preserve">
+    <value>Minus sign</value>
+  </data>
+  <data name="DashSoftHyphen" xml:space="preserve">
+    <value>Soft hyphen</value>
+  </data>
+  <data name="QuotationChoice" xml:space="preserve">
+    <value>{0} … {1}   {2}</value>
+  </data>
+  <data name="QuoteEnglishDouble" xml:space="preserve">
+    <value>English double</value>
+  </data>
+  <data name="QuoteEnglishSingle" xml:space="preserve">
+    <value>English single</value>
+  </data>
+  <data name="QuoteLowHighSerbian" xml:space="preserve">
+    <value>Low-high (Serbian, German)</value>
+  </data>
+  <data name="QuoteLowHighCentral" xml:space="preserve">
+    <value>Low-high (Central European)</value>
+  </data>
+  <data name="QuoteGuillemets" xml:space="preserve">
+    <value>Guillemets</value>
+  </data>
+  <data name="QuoteReversedGuillemets" xml:space="preserve">
+    <value>Reversed guillemets</value>
+  </data>
+  <data name="QuoteSingleGuillemets" xml:space="preserve">
+    <value>Single guillemets</value>
+  </data>
+  <data name="QuoteStraightDouble" xml:space="preserve">
+    <value>Straight double</value>
+  </data>
+  <data name="QuoteStraightSingle" xml:space="preserve">
+    <value>Straight single</value>
+  </data>
+  <data name="QuotationMarksInserted" xml:space="preserve">
+    <value>Quotation marks inserted.</value>
+  </data>
+  <data name="RibbonPreviousNote" xml:space="preserve">
+    <value>Previous note</value>
+  </data>
+  <data name="NoNextNote" xml:space="preserve">
+    <value>There is no later note reference in this book.</value>
+  </data>
+  <data name="NoPreviousNote" xml:space="preserve">
+    <value>There is no earlier note reference in this book.</value>
+  </data>
+  <data name="MaximizeEditor" xml:space="preserve">
+    <value>Maximize editor</value>
+  </data>
 </root>

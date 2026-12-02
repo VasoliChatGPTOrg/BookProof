@@ -59,7 +59,29 @@ public sealed partial class StudioWindow
         _commandRouter.RegisterPrefix( FontSizeCommandPrefix,
             command => ApplyCharacterStyleAsync( command, CssProperties.FontSize, command[ FontSizeCommandPrefix.Length .. ] ),
             InlineFormattingUnavailable );
+        _commandRouter.Register( [ "font-size-increase", "font-size-decrease" ],
+            async command =>
+        {
+            await ApplyCharacterStyleAsync( command, CssProperties.FontSize, FontSizeSteps.Step( _inspectedCharacters?.GetValueOrDefault( CssProperties.FontSize ), command == "font-size-increase" ) );
+            UpdateStyleInspector();
+        },
+            _ => InlineFormattingUnavailable() );
+        _commandRouter.Register( "small-caps",
+            async () =>
+        {
+            await ApplyCharacterStyleAsync( "small-caps", CssProperties.FontVariantCaps, SmallCapsShown ? "normal" : SmallCapsValue );
+            UpdateStyleInspector();
+        },
+            InlineFormattingUnavailable );
     }
+
+    private const string SmallCapsValue = "small-caps";
+
+    /// <summary>The computed character formatting of the one inspected element; null for no or a mixed selection.</summary>
+    private IReadOnlyDictionary<string, string>? _inspectedCharacters;
+
+    private bool SmallCapsShown => _inspectedCharacters is { } characters &&
+        ( characters.GetValueOrDefault( CssProperties.FontVariantCaps ) == SmallCapsValue || characters.GetValueOrDefault( CssProperties.FontVariant ) == SmallCapsValue );
 
     /// <summary>Applies a picked family or size; a refused or failed pick shows the selection's actual values again.</summary>
     private async Task ApplyChosenCharactersAsync( string command )

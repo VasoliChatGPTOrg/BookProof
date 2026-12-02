@@ -1556,4 +1556,7 @@ AFTER
   <data name="DesignBlockRangeUnavailable" xml:space="preserve">
     <value>These selected blocks cannot be edited together without losing their structure or identity.</value>
   </data>
+  <data name="SelectTextInOneElementForQuotationMarks" xml:space="preserve">
+    <value>Select text inside one element, or place the caret in body text, to add quotation marks.</value>
+  </data>
 </root>

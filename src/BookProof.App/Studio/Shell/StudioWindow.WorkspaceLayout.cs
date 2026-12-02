@@ -403,7 +403,62 @@ public sealed partial class StudioWindow
         Closed += ( _, _ ) => _dockScreenTimer.Stop();
     }
 
+    /// <summary>Height of the divider between the document panes and the bottom tools.</summary>
+    private const double BottomDividerHeight = 5;
+
+    private static void ShowBottomDivider( Grid editor, bool visible )
+    {
+        editor.RowDefinitions[ DocumentToolDividerRow ].Height = new( visible ? BottomDividerHeight : 0 );
+        foreach ( var splitter in editor.Children.OfType<GridSplitter>().Where( splitter => Grid.GetRow( splitter ) == DocumentToolDividerRow ) )
+        {
+            splitter.IsVisible = visible;
+        }
+    }
+
     private bool _restoringToolLayout;
+
+    /// <summary>The tool layout to return to while the editor is maximized; null when it is not.</summary>
+    private WorkspaceToolLayout? _layoutBeforeMaximize;
+
+    internal bool EditorMaximized => _layoutBeforeMaximize is not null;
+
+    /// <summary>
+    /// Gives the whole workspace to the document panes and, on the second use, restores exactly the tool layout that was
+    /// there before. No tab is closed and no document, draft or selection changes.
+    /// </summary>
+    private void ToggleEditorMaximized()
+    {
+        if ( _layoutBeforeMaximize is { } previous )
+        {
+            _layoutBeforeMaximize = null;
+            _restoringToolLayout = true;
+            try
+            {
+                ApplyToolLayout( previous );
+            }
+            finally
+            {
+                _restoringToolLayout = false;
+            }
+            ApplyResponsiveWorkspace();
+            return;
+        }
+
+        _restoringToolLayout = true;
+        try
+        {
+            _layoutBeforeMaximize = CaptureToolLayout();
+        }
+        finally
+        {
+            _restoringToolLayout = false;
+        }
+        var editor = ( Grid ) DocumentHost.Content!;
+        BottomHost.IsVisible = false;
+        editor.RowDefinitions[ DocumentToolRow ].Height = new( 0 );
+        ShowBottomDivider( editor, false );
+        ApplyResponsiveWorkspace();
+    }
 
     private WorkspaceToolLayout CaptureToolLayout()
     {
@@ -419,7 +474,7 @@ public sealed partial class StudioWindow
             InspectorTab = SelectedTab( _inspector.Tabs, InspectorTab.Text ),
             ToolTab = ToolDock is null ? WorkspaceTabs.BottomFor( SelectedPane( _document.Tools ) ) ?? _lastBottomTool : _lastBottomTool
         } );
-        if ( !_restoringToolLayout )
+        if ( !_restoringToolLayout && _layoutBeforeMaximize is null )
         {
             State.ToolLayout = result;
         }
@@ -445,11 +500,7 @@ public sealed partial class StudioWindow
         var editor = ( Grid ) DocumentHost.Content!;
         BottomHost.IsVisible = tools.BottomVisible;
         editor.RowDefinitions[ DocumentToolRow ].Height = new( tools.BottomVisible ? tools.BottomHeight : 0 );
-        editor.RowDefinitions[ DocumentToolDividerRow ].Height = new( tools.BottomVisible ? 5 : 0 );
-        foreach ( var splitter in editor.Children.OfType<GridSplitter>().Where( splitter => Grid.GetRow( splitter ) == DocumentToolDividerRow ) )
-        {
-            splitter.IsVisible = tools.BottomVisible;
-        }
+        ShowBottomDivider( editor, tools.BottomVisible );
 
         ApplyResponsiveWorkspace();
         UpdateLayout();
@@ -476,11 +527,7 @@ public sealed partial class StudioWindow
             editor.RowDefinitions[ DocumentToolRow ].Height = new( State.ToolLayout?.BottomHeight ?? WorkspaceToolLayout.DefaultBottomHeight );
         }
 
-        editor.RowDefinitions[ DocumentToolDividerRow ].Height = new( 5 );
-        foreach ( var splitter in editor.Children.OfType<GridSplitter>().Where( splitter => Grid.GetRow( splitter ) == DocumentToolDividerRow ) )
-        {
-            splitter.IsVisible = true;
-        }
+        ShowBottomDivider( editor, true );
     }
 
     private string? WorkspaceLayoutUnavailable( string command )
@@ -636,8 +683,8 @@ public sealed partial class StudioWindow
         FitRibbonHeader();
         ArrangeGlobalStatus( width );
         var triple = State.Mode == WorkMode.Compare && State.ThreeWay;
-        var hideNavigator = ToolDock?.Count( DockRegion.Left ) == 0 || width < StudioLayout.Number( "Shell.NavigatorHideBelow" ) && !State.NavigatorPinned;
-        var hideInspector = ToolDock?.Count( DockRegion.Right ) == 0 || State.InspectorHidden || ( width < StudioLayout.Number( "Shell.InspectorHideBelow" ) || triple ) && !State.InspectorPinned;
+        var hideNavigator = _layoutBeforeMaximize is not null || ToolDock?.Count( DockRegion.Left ) == 0 || width < StudioLayout.Number( "Shell.NavigatorHideBelow" ) && !State.NavigatorPinned;
+        var hideInspector = _layoutBeforeMaximize is not null || ToolDock?.Count( DockRegion.Right ) == 0 || State.InspectorHidden || ( width < StudioLayout.Number( "Shell.InspectorHideBelow" ) || triple ) && !State.InspectorPinned;
         ConstrainPanelWidths( width, hideNavigator, hideInspector );
         ApplyPanel( LeftHost, 0, 1, hideNavigator, ref _navigatorPanelWidth );
         ApplyPanel( InspectorHost, 4, 3, hideInspector, ref _inspectorPanelWidth );

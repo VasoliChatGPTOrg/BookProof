@@ -1556,4 +1556,7 @@ POSLE
   <data name="DesignBlockRangeUnavailable" xml:space="preserve">
     <value>Ovi izabrani blokovi ne mogu da se urede zajedno uz očuvanje strukture i identiteta.</value>
   </data>
+  <data name="SelectTextInOneElementForQuotationMarks" xml:space="preserve">
+    <value>Izaberite tekst unutar jednog elementa ili postavite kursor u tekst tela da biste dodali navodnike.</value>
+  </data>
 </root>

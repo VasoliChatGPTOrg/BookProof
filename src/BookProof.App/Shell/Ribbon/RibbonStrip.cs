@@ -91,7 +91,11 @@ internal sealed class RibbonGroup : Border
         _full.Children.Add( caption );
         Child = _full;
 
-        _shortLabel = StudioControls.ChromeText( label );
+        // A collapsed group keeps its whole caption: it wraps onto a second line instead of ending in an ellipsis.
+        _shortLabel = StudioControls.Text( label );
+        _shortLabel.TextWrapping = TextWrapping.Wrap;
+        _shortLabel.TextAlignment = TextAlignment.Center;
+        _shortLabel.MaxLines = CollapsedCaptionLines;
         _button = new Button
         {
             Content = new StackPanel
@@ -117,6 +121,31 @@ internal sealed class RibbonGroup : Border
                 Child = _full;
             }
         };
+    }
+
+    private const int CollapsedCaptionLines = 2;
+
+    /// <summary>Room for the caption's longest word, or for half of a caption that has to break across two lines.</summary>
+    private const double CollapsedCaptionInset = 10;
+
+    private double _collapsedCaptionWidth;
+
+    private double CollapsedCaptionWidth()
+    {
+        if ( _collapsedCaptionWidth > 0 )
+            return _collapsedCaptionWidth;
+        var caption = _shortLabel.Text ?? "";
+        var probe = StudioControls.Text( caption );
+        double Measured( string text )
+        {
+            probe.Text = text;
+            probe.Measure( Avalonia.Size.Infinity );
+            return probe.DesiredSize.Width;
+        }
+
+        var longestWord = caption.Split( ' ', StringSplitOptions.RemoveEmptyEntries ).Select( Measured ).DefaultIfEmpty( 0 ).Max();
+        var whole = Measured( caption );
+        return _collapsedCaptionWidth = Math.Ceiling( Math.Max( longestWord, whole / CollapsedCaptionLines ) + CollapsedCaptionInset );
     }
 
     private double MeasureCommands()
@@ -147,7 +176,7 @@ internal sealed class RibbonGroup : Border
         if ( size == RibbonGroupSize.Full )
             return FullWidth;
         if ( size == RibbonGroupSize.Collapsed )
-            return Math.Min( FullWidth, StudioLayout.Number( "Ribbon.CollapsedGroupWidth", this ) );
+            return Math.Min( FullWidth, Math.Max( StudioLayout.Number( "Ribbon.CollapsedGroupWidth", this ), CollapsedCaptionWidth() ) );
         if ( _compactWidth > 0 )
             return _compactWidth;
         _full.Classes.Add( "studio-ribbon-compact" );

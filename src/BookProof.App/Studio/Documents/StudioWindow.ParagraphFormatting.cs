@@ -8,6 +8,7 @@ public sealed partial class StudioWindow
     {
         var formatting = ParagraphFormatting.Read( model, State.ViewFor( selection.Side, selection.Path ).Selection, selection.Index );
         var characters = formatting.Count == 1 ? model.Formatting( inspected ) : null;
+        _inspectedCharacters = characters;
         string? Shown( string property ) => characters is not null ? characters.GetValueOrDefault( property ) : formatting.Count > 1 && formatting.Values[ property ] is { Mixed: false } value ? value.Value : null;
         ShowSelectionCharacters( Session.BookFor( selection.Side ), Shown( CssProperties.FontFamily ), Shown( CssProperties.FontSize ) );
         foreach ( var ( property, control ) in _inspector.Formatting )

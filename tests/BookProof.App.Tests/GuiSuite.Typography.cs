@@ -38,14 +38,8 @@ internal sealed partial class GuiSuite
             var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "replace", 0 );
             var source = code.Text;
             new SourceSelection( code.CaretOffset, code.CaretOffset + "replace".Length ).Restore( code, true );
-            var command = studio.ExecuteAsync( "insert-dash" );
-            WaitForUi( () => studio.OwnedWindows.OfType<TextChoiceDialog>().Any() || command.IsCompleted );
-            var dialog = studio.OwnedWindows.OfType<TextChoiceDialog>().Single();
-            dialog.GetVisualDescendants().OfType<ComboBox>().Single().SelectedIndex = 1;
-            dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, UiText.Insert ) ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            Pump( command );
-            var paragraph = XDocument.Parse( code.Text ).Descendants().Single( element => element.Name.LocalName == "p" );
-            Check( paragraph.Value == "Keep\u00a0— tail" && paragraph.Elements().Single().Value == "—" );
+            InsertTextChoice( studio, "insert-dash", 1 );
+            Check( ReplacedInsideElement( code.Text, "Keep\u00a0— tail", "—" ) );
             Execute( studio, "undo" );
             Check( code.Text == source );
             studio.CloseTestSession();

@@ -196,6 +196,7 @@ public static class BookStyles
                 CssProperties.FontSize => positiveLength && value != "0",
                 CssProperties.FontWeight => value is "normal" or "bold" || Regex.IsMatch( value, "^[1-9]00$" ),
                 CssProperties.FontStyle => value is "normal" or "italic" or "oblique",
+                CssProperties.FontVariantCaps => value is "normal" or "small-caps",
                 CssProperties.TextDecoration => value is "none" or "underline" or "line-through" or "underline line-through",
                 CssProperties.TextAlign => value is "left" or "center" or "right" or "justify" or "start" or "end",
                 CssProperties.Color when value == "inherit" => true,

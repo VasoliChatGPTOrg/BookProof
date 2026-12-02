@@ -27,6 +27,7 @@ public sealed partial class StudioWindow
             ( "export", UiText.ExportEPUB ),
             ( "open-original", UiText.OpenOriginalBook ),
             ( "open-pdf", UiText.OpenOriginalPDF ),
+            ( "mode-compare", UiText.RibbonStartComparison ),
             ( "project-properties", UiText.ProjectProperties ),
             ( "revert-project", UiText.RevertProject )
         } )

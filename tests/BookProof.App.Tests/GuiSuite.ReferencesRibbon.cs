@@ -92,6 +92,73 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
     } );
 
+    private void WorkspaceFocus()
+    {
+        Test( "Maximize editor hides every tool panel and the second use restores the exact previous layout without closing a tab",
+            () =>
+        {
+            var ( studio, booksPreserved ) = OpenTwoNavigationBooks();
+            Execute( studio, "layout-edit" );
+            var body = studio.Body;
+            double[] Widths() => [ .. body.ColumnDefinitions.Select( column => column.Width.Value ) ];
+            var before = Widths();
+            var tabs = studio.State.OpenDocuments.ToDictionary( entry => entry.Key, entry => entry.Value.ToArray() );
+            var layout = studio.State.ToolLayout;
+
+            Execute( studio, "maximize-editor" );
+            Check( studio.EditorMaximized && Widths()[ 0 ] == 0 && Widths()[ 4 ] == 0, "Maximize left a side panel: " + string.Join( ",", Widths() ) );
+            Check( ReferenceEquals( studio.State.ToolLayout, layout ), "The maximized state replaced the saved tool layout" );
+
+            Execute( studio, "maximize-editor" );
+            Check( !studio.EditorMaximized && Widths().SequenceEqual( before ), $"Restore gave {string.Join( ",", Widths() )} instead of {string.Join( ",", before )}" );
+            Check( studio.State.OpenDocuments.All( entry => entry.Value.SequenceEqual( tabs[ entry.Key ] ) ), "Maximize closed or reordered a document tab" );
+            Check( booksPreserved(), "Maximize changed a book" );
+            studio.CloseTestSession();
+        } );
+
+        Test( "Next and previous note move across the book's note references in reading order and report the ends",
+            () =>
+        {
+            var book = Sample( "revision.epub" );
+            const string notes = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Notes</title></head><body>"
+                + "<p id='first'>One<a id='r1' epub:type='noteref' href='#n1'>1</a> and two<a id='r2' epub:type='noteref' href='#n2'>2</a>.</p>"
+                + "<aside id='n1' epub:type='footnote'><p>First note</p></aside><aside id='n2' epub:type='footnote'><p>Second note</p></aside></body></html>";
+            Pump( book.ReplaceDocumentSourceAsync( "book.xhtml", notes ) );
+            var studio = OpenRevision( book );
+            var baseline = Snapshot( studio.Session.Project.After! );
+            var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "One", 0 );
+            string? At() => studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position?.ElementId;
+
+            Execute( studio, "next-note" );
+            Check( At() == "r1", "Next note did not reach the first reference: " + At() );
+            Execute( studio, "next-note" );
+            Check( At() == "r2", "Next note did not reach the second reference: " + At() );
+            Execute( studio, "next-note" );
+            Check( At() == "r2" && studio.GlobalStatus.Text == UiText.NoNextNote, "The end of the notes was not reported: " + studio.GlobalStatus.Text );
+            Execute( studio, "previous-note" );
+            Check( At() == "r1", "Previous note did not return to the first reference: " + At() );
+            Check( Preserved( studio.Session.Project.After!, baseline ) && code.Text.Contains( "First note", StringComparison.Ordinal ), "Note navigation changed the book" );
+            studio.CloseTestSession();
+        } );
+
+        Test( "A collapsed ribbon group shows its whole caption",
+            () =>
+        {
+            var studio = OpenRevision( Sample( "revision.epub" ) );
+            ResizeStudio( studio, 480 );
+            var strip = ( RibbonStrip ) SelectRibbonPage( studio, StudioRibbonTab.Home ).Content!;
+            var collapsed = strip.Children.OfType<RibbonGroup>().Where( group => group.Size == RibbonGroupSize.Collapsed ).ToArray();
+            Check( collapsed.Length > 0, "No Home group collapses at 480 DIP" );
+            foreach ( var group in collapsed )
+            {
+                var caption = group.GetVisualDescendants().OfType<TextBlock>().Single();
+                Check( caption.Text == AutomationProperties.GetName( group ) && caption.TextTrimming == Avalonia.Media.TextTrimming.None && caption.TextLayout.TextLines.All( line => !line.HasCollapsed ),
+                    "A collapsed group truncates its caption: " + caption.Text );
+            }
+            studio.CloseTestSession();
+        } );
+    }
+
     private void ReferencesRibbon() => Test( "References groups notes, citations, bibliography, navigation, captions and Zotero and names the tracked issue of each missing command",
         () =>
     {
@@ -115,7 +182,6 @@ internal sealed partial class GuiSuite
 
         ( string Command, string Title, int Issue )[] missing =
         [
-            ( "next-note", UiText.RibbonNextNote, 381 ),
             ( "show-notes", UiText.RibbonShowNotes, 382 ),
             ( "citation-library", UiText.RibbonZoteroLibrary, 387 ),
             ( "citation-style", UiText.RibbonCitationStyle, 392 ),

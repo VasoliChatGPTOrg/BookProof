@@ -8,19 +8,20 @@ changes nothing; it is declared in `Commands/RibbonGaps.cs` and leaves that list
 | Tab | Migrated | Implemented placements | Missing placements |
 | --- | --- | ---: | ---: |
 | Header | Workspace layout picker | 13 | 0 |
-| Home | Groups and commands; quick style gallery pending #374 | 38 | 5 |
+| Home | Groups and commands; quick style gallery pending #374 | 43 | 0 |
 | Styles | Groups and commands; gallery behavior pending #374 | 12 | 0 |
 | Design | Groups and commands; Apply and Preview stay until #375 | 13 | 0 |
 | Insert | Complete | 11 | 0 |
 | EPUB | Drafts, Structure and Package as icon grids; Source and Validation as V7.1 | 14 | 0 |
 | Review | Dictionaries and Text cleanup as icon grids; other groups as V7.1 | 19 | 0 |
-| References | Complete | 7 | 14 |
+| References | Complete | 9 | 13 |
 
 ## Header
 
 | Group / control | Stable ID | Eligibility | Production owner | Status and issue |
 | --- | --- | --- | --- | --- |
 | Workspace layout picker / Editing, Reading, Source editing, Proofreading, Full comparison, PDF 3-way, Validation | `layout-edit`, `layout-reading`, `layout-source`, `layout-proofreading`, `layout-compare`, `layout-pdf`, `layout-validation` | Window open; comparison layouts need their sources | `StudioWindow.WorkspaceRibbon` | Implemented; named reusable presets tracked in #363 |
+| Workspace layout picker / Maximize editor | `maximize-editor` | Window open | `StudioWindow.WorkspaceLayout` | Implemented |
 | Workspace layout picker / Save layout, Reset layout, Manage layouts | `layout-save`, `layout-reset`, `tool-docking` | Window open | `StudioWindow.WorkspaceRibbon` | Implemented |
 | Workspace layout picker / Automatic panel layout, Resize and Balance source columns | `auto-panels`, `focus-source-divider`, `balance-source-columns` | Window open | `StudioWindow.WorkspaceRibbon` | Implemented |
 
@@ -57,11 +58,11 @@ duplicates.
 | Clipboard / Cut, Copy | `cut`, `copy` | Selection | `StudioWindow.AuthoringRibbon` | Implemented |
 | Clipboard / Format painter (icon menu) | `copy-formatting`, `apply-formatting` | Selection | `StudioWindow.AuthoringRibbon` | Implemented |
 | Font / Family, Size | `font-family:*`, `font-size:*` | Selection | `StudioWindow.FormatCommands` | Implemented |
-| Font / Increase, Decrease size | `font-size-increase`, `font-size-decrease` | Selection | `RibbonGaps` | Missing, #370 |
+| Font / Increase, Decrease size | `font-size-increase`, `font-size-decrease` | Selection | `StudioWindow.Fonts`, `FontSizeSteps` | Implemented |
 | Font / Bold, Italic, Underline, Strikethrough, Superscript, Subscript | `bold`, `italic`, `underline`, `strikethrough`, `script-super`, `script-sub` | Selection | `StudioWindow.FormatCommands` | Implemented |
 | Font / Text color, Highlight | `text-color`, `highlight` and their value menus | Selection | `StudioWindow.FormatCommands` | Implemented |
 | Font / Clear formatting | `clear-formatting` | Selection | `StudioWindow.FormatCommands` | Implemented |
-| Font / Small caps | `small-caps` | Selection | `RibbonGaps` | Missing, #371 |
+| Font / Small caps | `small-caps` | Selection | `StudioWindow.Fonts` | Implemented |
 | Paragraph / Alignment, line spacing, lists, indentation, spacing | `align-left`, `align-center`, `align-right`, `justify`, `line-spacing`, `list`, `ordered-list`, `outdent-list`, `indent-list`, `paragraph-properties` | Editable | `StudioWindow.FormatCommands` | Implemented |
 | Structure / Block selector | `paragraph-tag:*` | Editable | `StudioWindow.Galleries` | Implemented |
 | Structure / Block properties | `element-attributes` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
@@ -69,9 +70,9 @@ duplicates.
 | Active style / Style actions (Update from selection, Create style) | `update-style-from-selection`, `style-from-selection` | Selection | `StudioWindow.AuthoringRibbon` | Implemented |
 | Typography / Change case | `case-sentence`, `case-lower`, `case-upper` | Selection | `StudioWindow.AuthoringRibbon` | Implemented |
 | Typography / Quotes: corrections | `typography` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
-| Typography / Quotes: quotation mark pairs | `quote-pairs` | Editable | `RibbonGaps` | Missing, #373 |
+| Typography / Quotes: quotation mark pairs | `quote-pairs` | Editable | `StudioWindow.Typography`, `SourceQuotes` | Implemented |
 | Typography / Dash: insert | `insert-dash` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
-| Typography / Dash: variants | `dash-variants` | Editable | `RibbonGaps` | Missing, #372 |
+| Typography / Dash: variants | `dash-variants` | Editable | `StudioWindow.Typography`, `SourceDashes` | Implemented |
 | Typography / Symbol, Ligatures | `insert-symbol`, `expand-ligatures` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
 
 The heading menu left the Home ribbon; headings remain in the block selector and the Inspector.
@@ -144,7 +145,7 @@ Icon-only commands keep their full label as accessible name and tooltip.
 | --- | --- | --- | --- | --- |
 | Notes / Footnote | `insert-footnote` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
 | Notes / Endnote | `insert-endnote` | Editable | `StudioWindow.AuthoringRibbon` | Implemented; remaining scope in #264 |
-| Notes / Next note | `next-note` | Book | `RibbonGaps` | Missing, #381 |
+| Notes / Next note, Previous note | `next-note`, `previous-note` | Book | `StudioWindow.NoteNavigation` | Implemented |
 | Notes / Show notes | `show-notes` | Book | `RibbonGaps` | Missing, #382 |
 | Citations / Add citation | `add-citation` | Editable | `RibbonGaps` | Missing, #388 |
 | Citations / Zotero library | `citation-library` | Book | `RibbonGaps` | Missing, #387 |
@@ -168,5 +169,5 @@ No citation, bibliography or Zotero state is fabricated: the placeholders never 
 
 ## Known presentation gaps
 
-- Collapsed groups still show a truncated caption at narrow widths; the full caption is in the tooltip and accessible name ([#355](https://github.com/VasoliChatGPTOrg/BookProof/issues/355)).
+- A collapsed group shows its whole caption on up to two lines.
 - New commands reuse existing glyphs until their own are drawn ([#356](https://github.com/VasoliChatGPTOrg/BookProof/issues/356)).

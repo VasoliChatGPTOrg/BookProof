@@ -7290,4 +7290,82 @@ Predlog: {4}</value>
   <data name="RibbonStartComparison" xml:space="preserve">
     <value>Pokreni poređenje</value>
   </data>
+  <data name="CharacterChoice" xml:space="preserve">
+    <value>{0}   {1} ({2})</value>
+  </data>
+  <data name="InvisibleCharacter" xml:space="preserve">
+    <value>[nevidljiv]</value>
+  </data>
+  <data name="DashHyphenMinus" xml:space="preserve">
+    <value>Crtica-minus</value>
+  </data>
+  <data name="DashHyphen" xml:space="preserve">
+    <value>Crtica</value>
+  </data>
+  <data name="DashNonbreakingHyphen" xml:space="preserve">
+    <value>Neprelomna crtica</value>
+  </data>
+  <data name="DashFigure" xml:space="preserve">
+    <value>Cifarska crta</value>
+  </data>
+  <data name="DashEn" xml:space="preserve">
+    <value>Srednja crta</value>
+  </data>
+  <data name="DashEm" xml:space="preserve">
+    <value>Duga crta</value>
+  </data>
+  <data name="DashHorizontalBar" xml:space="preserve">
+    <value>Vodoravna crta</value>
+  </data>
+  <data name="DashMinus" xml:space="preserve">
+    <value>Znak minus</value>
+  </data>
+  <data name="DashSoftHyphen" xml:space="preserve">
+    <value>Meka crtica</value>
+  </data>
+  <data name="QuotationChoice" xml:space="preserve">
+    <value>{0} … {1}   {2}</value>
+  </data>
+  <data name="QuoteEnglishDouble" xml:space="preserve">
+    <value>Engleski dvostruki</value>
+  </data>
+  <data name="QuoteEnglishSingle" xml:space="preserve">
+    <value>Engleski jednostruki</value>
+  </data>
+  <data name="QuoteLowHighSerbian" xml:space="preserve">
+    <value>Donji-gornji (srpski, nemački)</value>
+  </data>
+  <data name="QuoteLowHighCentral" xml:space="preserve">
+    <value>Donji-gornji (srednjoevropski)</value>
+  </data>
+  <data name="QuoteGuillemets" xml:space="preserve">
+    <value>Ugaoni navodnici</value>
+  </data>
+  <data name="QuoteReversedGuillemets" xml:space="preserve">
+    <value>Obrnuti ugaoni navodnici</value>
+  </data>
+  <data name="QuoteSingleGuillemets" xml:space="preserve">
+    <value>Jednostruki ugaoni navodnici</value>
+  </data>
+  <data name="QuoteStraightDouble" xml:space="preserve">
+    <value>Ravni dvostruki</value>
+  </data>
+  <data name="QuoteStraightSingle" xml:space="preserve">
+    <value>Ravni jednostruki</value>
+  </data>
+  <data name="QuotationMarksInserted" xml:space="preserve">
+    <value>Navodnici su umetnuti.</value>
+  </data>
+  <data name="RibbonPreviousNote" xml:space="preserve">
+    <value>Prethodna napomena</value>
+  </data>
+  <data name="NoNextNote" xml:space="preserve">
+    <value>U knjizi nema kasnije reference na napomenu.</value>
+  </data>
+  <data name="NoPreviousNote" xml:space="preserve">
+    <value>U knjizi nema ranije reference na napomenu.</value>
+  </data>
+  <data name="MaximizeEditor" xml:space="preserve">
+    <value>Uvećaj uređivač</value>
+  </data>
 </root>
