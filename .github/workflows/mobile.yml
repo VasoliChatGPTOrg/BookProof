@@ -58,6 +58,13 @@ jobs:
           dotnet-version: |
             11.0.100
             10.0.x
+      # The .NET 10 iOS SDK is built for Xcode 26.0; the runner image defaults to a newer one.
+      - name: Select the Xcode version of the iOS SDK
+        run: |
+          ls /Applications | grep -i '^Xcode' || true
+          xcode="$(ls -d /Applications/Xcode_26.0*.app | sort | tail -n 1)"
+          sudo xcode-select -s "$xcode"
+          xcodebuild -version
       - name: Install the iOS workload
         run: dotnet workload install ios
       # An unsigned simulator build; a device IPA needs the owner's signing identity and provisioning profile.
