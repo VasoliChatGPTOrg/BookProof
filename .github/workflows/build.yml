@@ -155,6 +155,7 @@ jobs:
       - name: Install the WebAssembly workloads
         run: dotnet workload install wasm-tools wasm-tools-net10
       - name: Publish the static site and its archive
+        id: browser-package
         env:
           BUILD_VERSION: ${{ needs.prepare.outputs.version }}
         run: python3 scripts/publish_browser.py --version "$BUILD_VERSION" --output artifacts/browser
@@ -187,6 +188,7 @@ jobs:
           path: artifacts/browser-smoke
           if-no-files-found: warn
       - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && steps.browser-package.outcome == 'success' }}
         with:
           name: BookProof-${{ needs.prepare.outputs.version }}-browser
           path: artifacts/browser/BookProof-*-browser.zip
