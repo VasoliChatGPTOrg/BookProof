@@ -29,7 +29,7 @@ internal sealed partial class GuiSuite
         Dispatcher.UIThread.RunJobs();
         var rows = ( ( Control ) panel.Content! ).GetLogicalDescendants().OfType<Button>().Where( row => !row.Classes.Contains( "studio-workspace-choice" ) ).ToArray();
         var offered = rows.Select( row => ( string ) row.Tag! ).ToArray();
-        string[] presets = [ "layout-edit", "layout-reading", "layout-source", "layout-proofreading", "layout-compare", "layout-pdf", "layout-validation", "layout-save-as", "layout-manage", "layout-reset", "workspace-import", "workspace-export", "maximize-editor" ];
+        string[] presets = [ "layout-edit", "layout-reading", "layout-source", "layout-proofreading", "layout-compare", "layout-pdf", "layout-validation", "layout-save-as", "layout-manage", "layout-reset", "workspace-customize", "workspace-import", "workspace-export", "maximize-editor" ];
         Check( presets.SequenceEqual( offered ), "The picker panel does not list the layouts and their actions in the designed order: " + string.Join( ", ", offered ) );
         Check( rows.Where( row => row.Classes.Contains( "selected" ) ).Select( row => row.Tag ).SequenceEqual( [ "layout-edit" ] ), "The picker panel does not mark exactly the current layout" );
         Check( rows.Take( 7 ).All( row => row.GetLogicalDescendants().OfType<Border>().Any( part => part.Classes.Contains( "studio-layout-schematic" ) ) ), "A layout row has no schematic" );

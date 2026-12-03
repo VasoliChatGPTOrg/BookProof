@@ -57,6 +57,8 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<string?> LayoutNameAsync( Window owner, LayoutNameRequest request ) => new LayoutNameDialog( request ).ShowDialog<string?>( owner );
 
+    public Task<CustomWorkspace?> WorkspaceDesignAsync( Window owner, WorkspaceDesignRequest request ) => new WorkspaceDesignerDialog( request ).ShowDialog<CustomWorkspace?>( owner );
+
     public Task<string?> BookmarkNameAsync( Window owner, BookBookmark bookmark ) => new BookmarkNameDialog( bookmark ).ShowDialog<string?>( owner );
 
     public Task<int?> SourcePageAsync( Window owner, SourcePageRequest request ) => new SourcePageDialog( request ).ShowDialog<int?>( owner );

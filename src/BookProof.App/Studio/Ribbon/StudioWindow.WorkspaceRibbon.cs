@@ -287,6 +287,7 @@ public sealed partial class StudioWindow
                 GalleryListAction( SaveLayoutAsCommand, UiText.SaveCurrentLayoutCommand, "save", flyout ),
                 GalleryListAction( ManageLayoutsCommand, UiText.ManageLayoutsCommand, "settings", flyout ),
                 GalleryListAction( "layout-reset", UiText.RibbonResetLayout, "reset-layout", flyout ),
+                GalleryListAction( CustomizeWorkspaceCommand, UiText.CustomizeRibbonCommand, "panels", flyout ),
                 GalleryListAction( ImportWorkspaceCommand, UiText.ImportWorkspaceCommand, "open", flyout ),
                 GalleryListAction( ExportWorkspaceCommand, UiText.ExportWorkspaceCommand, "save", flyout ),
                 GalleryListAction( "maximize-editor", UiText.MaximizeEditor, "document", flyout )

@@ -7977,4 +7977,70 @@ Suggestion: {4}</value>
   <data name="UnresolvedWorkspaceCommand" xml:space="preserve">
     <value>Unknown command: {0}</value>
   </data>
+  <data name="CustomizeRibbonTitle" xml:space="preserve">
+    <value>Customize workspace and ribbon</value>
+  </data>
+  <data name="CustomizeRibbonCommand" xml:space="preserve">
+    <value>Customize workspace and ribbon…</value>
+  </data>
+  <data name="WorkspaceName" xml:space="preserve">
+    <value>Workspace name</value>
+  </data>
+  <data name="WorkspaceOpensWith" xml:space="preserve">
+    <value>Opens with</value>
+  </data>
+  <data name="ShowBuiltInTab" xml:space="preserve">
+    <value>Show the {0} tab</value>
+  </data>
+  <data name="WorkspaceOwnTabs" xml:space="preserve">
+    <value>Own tabs, groups and commands</value>
+  </data>
+  <data name="WorkspaceEntryName" xml:space="preserve">
+    <value>Tab or group name</value>
+  </data>
+  <data name="CommandSize" xml:space="preserve">
+    <value>Command size</value>
+  </data>
+  <data name="CommandSizeLarge" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="CommandSizeSmall" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="CommandSizeIcon" xml:space="preserve">
+    <value>Icon only</value>
+  </data>
+  <data name="CommandCatalog" xml:space="preserve">
+    <value>Commands</value>
+  </data>
+  <data name="AddRibbonTab" xml:space="preserve">
+    <value>Add tab</value>
+  </data>
+  <data name="AddRibbonGroup" xml:space="preserve">
+    <value>Add group</value>
+  </data>
+  <data name="PlaceCommand" xml:space="preserve">
+    <value>Place in selected group</value>
+  </data>
+  <data name="MoveEntryEarlier" xml:space="preserve">
+    <value>Move earlier</value>
+  </data>
+  <data name="MoveEntryLater" xml:space="preserve">
+    <value>Move later</value>
+  </data>
+  <data name="NewRibbonTabName" xml:space="preserve">
+    <value>New tab</value>
+  </data>
+  <data name="NewRibbonGroupName" xml:space="preserve">
+    <value>New group</value>
+  </data>
+  <data name="WorkspaceNameTaken" xml:space="preserve">
+    <value>Another kept workspace already has this name.</value>
+  </data>
+  <data name="NewWorkspaceName" xml:space="preserve">
+    <value>My workspace</value>
+  </data>
+  <data name="WorkspaceKept" xml:space="preserve">
+    <value>Workspace {0} is kept and open. Drafts, history and reading positions are unchanged.</value>
+  </data>
 </root>

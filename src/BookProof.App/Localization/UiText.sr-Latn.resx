@@ -7977,4 +7977,70 @@ Predlog: {4}</value>
   <data name="UnresolvedWorkspaceCommand" xml:space="preserve">
     <value>Nepoznata komanda: {0}</value>
   </data>
+  <data name="CustomizeRibbonTitle" xml:space="preserve">
+    <value>Prilagodi radni prostor i traku</value>
+  </data>
+  <data name="CustomizeRibbonCommand" xml:space="preserve">
+    <value>Prilagodi radni prostor i traku…</value>
+  </data>
+  <data name="WorkspaceName" xml:space="preserve">
+    <value>Naziv radnog prostora</value>
+  </data>
+  <data name="WorkspaceOpensWith" xml:space="preserve">
+    <value>Otvara se karticom</value>
+  </data>
+  <data name="ShowBuiltInTab" xml:space="preserve">
+    <value>Prikaži karticu {0}</value>
+  </data>
+  <data name="WorkspaceOwnTabs" xml:space="preserve">
+    <value>Sopstvene kartice, grupe i komande</value>
+  </data>
+  <data name="WorkspaceEntryName" xml:space="preserve">
+    <value>Naziv kartice ili grupe</value>
+  </data>
+  <data name="CommandSize" xml:space="preserve">
+    <value>Veličina komande</value>
+  </data>
+  <data name="CommandSizeLarge" xml:space="preserve">
+    <value>Velika</value>
+  </data>
+  <data name="CommandSizeSmall" xml:space="preserve">
+    <value>Mala</value>
+  </data>
+  <data name="CommandSizeIcon" xml:space="preserve">
+    <value>Samo ikona</value>
+  </data>
+  <data name="CommandCatalog" xml:space="preserve">
+    <value>Komande</value>
+  </data>
+  <data name="AddRibbonTab" xml:space="preserve">
+    <value>Dodaj karticu</value>
+  </data>
+  <data name="AddRibbonGroup" xml:space="preserve">
+    <value>Dodaj grupu</value>
+  </data>
+  <data name="PlaceCommand" xml:space="preserve">
+    <value>Postavi u izabranu grupu</value>
+  </data>
+  <data name="MoveEntryEarlier" xml:space="preserve">
+    <value>Pomeri ranije</value>
+  </data>
+  <data name="MoveEntryLater" xml:space="preserve">
+    <value>Pomeri kasnije</value>
+  </data>
+  <data name="NewRibbonTabName" xml:space="preserve">
+    <value>Nova kartica</value>
+  </data>
+  <data name="NewRibbonGroupName" xml:space="preserve">
+    <value>Nova grupa</value>
+  </data>
+  <data name="WorkspaceNameTaken" xml:space="preserve">
+    <value>Drugi sačuvani radni prostor već ima ovaj naziv.</value>
+  </data>
+  <data name="NewWorkspaceName" xml:space="preserve">
+    <value>Moj radni prostor</value>
+  </data>
+  <data name="WorkspaceKept" xml:space="preserve">
+    <value>Radni prostor {0} je sačuvan i otvoren. Nacrti, istorija i pozicije čitanja nisu izmenjeni.</value>
+  </data>
 </root>

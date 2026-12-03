@@ -266,6 +266,7 @@ internal static class StudioCommandCatalog
         new( "pin-document-tab", UiText.PinTab, UiText.Workspace, Icon: "pin" ),
         new( "layout-save-as", UiText.SaveCurrentLayoutCommand, UiText.Workspace, Icon: "save" ),
         new( "layout-manage", UiText.ManageLayoutsCommand, UiText.Workspace, Icon: "settings" ),
+        new( "workspace-customize", UiText.CustomizeRibbonCommand, UiText.Workspace, Icon: "panels" ),
         new( "workspace-import", UiText.ImportWorkspaceCommand, UiText.Workspace, Icon: "open" ),
         new( "workspace-export", UiText.ExportWorkspaceCommand, UiText.Workspace, Icon: "save" ),
         new( "refresh-outline", UiText.RefreshBookOutline, UiText.Panels, new( Key.F5, Scope: ShortcutScope.Explorer ), Icon: "structure" ),

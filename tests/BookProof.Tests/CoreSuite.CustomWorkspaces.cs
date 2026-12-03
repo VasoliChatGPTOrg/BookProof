@@ -145,6 +145,48 @@ internal sealed partial class CoreSuite
             return Task.CompletedTask;
         } );
 
+        await Test( "Ribbon edits add, place, resize, rename, move and remove entries of a workspace's own tabs without changing the definition they start from",
+            () =>
+        {
+            var start = CustomWorkspaces.Validate( DeskWorkspace(), Known ).Workspace;
+            var json = CustomWorkspaceFile.Serialize( start );
+            var ( added, tab ) = CustomRibbonEditing.AddTab( start, "Second" )!.Value;
+            var ( grouped, group ) = CustomRibbonEditing.AddGroup( added, tab, "Review" )!.Value;
+            var ( placed, command ) = CustomRibbonEditing.AddCommand( grouped, group, "new-style", RibbonCommandSize.Small )!.Value;
+            var ( after, second ) = CustomRibbonEditing.AddCommand( placed, command, "paste", RibbonCommandSize.Icon )!.Value;
+            Check( tab == new RibbonEntry( 1 ) && group == new RibbonEntry( 1, 0 ) && command == new RibbonEntry( 1, 0, 0 ) && second == new RibbonEntry( 1, 0, 1 )
+                && after.Ribbons[ 1 ] is { Id: "tab-1", Name: "Second" } && after.Ribbons[ 1 ].Groups[ 0 ] is { Id: "group-1", Name: "Review" }
+                && after.Ribbons[ 1 ].Groups[ 0 ].Commands.Select( placement => placement.Command ).SequenceEqual( [ "new-style", "paste" ] ),
+                "Adding did not build the tab, its group and its placements in order" );
+            // Paste is intentionally placed in two groups; the same group refuses it twice.
+            Check( CustomRibbonEditing.AddCommand( after, second, "paste", RibbonCommandSize.Large ) is null && CustomRibbonEditing.AddCommand( after, tab, "paste", RibbonCommandSize.Large ) is null
+                && CustomWorkspaces.PlacedCommands( after ).Count( id => id == "paste" ) == 3,
+                "A duplicate inside one group, or a command without a group, was placed" );
+
+            var resized = CustomRibbonEditing.Resize( after, second, RibbonCommandSize.Large )!;
+            var renamed = CustomRibbonEditing.Rename( resized, group, "Checks" )!;
+            Check( resized.Ribbons[ 1 ].Groups[ 0 ].Commands[ 1 ].Size == RibbonCommandSize.Large && renamed.Ribbons[ 1 ].Groups[ 0 ].Name == "Checks"
+                && CustomRibbonEditing.Rename( renamed, second, "x" ) is null && CustomRibbonEditing.Resize( renamed, group, RibbonCommandSize.Icon ) is null,
+                "Resize or rename reached the wrong kind of entry" );
+
+            var ( moved, at ) = CustomRibbonEditing.Move( renamed, second, - 1 )!.Value;
+            var ( tabsMoved, tabAt ) = CustomRibbonEditing.Move( moved, new( 1 ), - 1 )!.Value;
+            Check( at == new RibbonEntry( 1, 0, 0 ) && moved.Ribbons[ 1 ].Groups[ 0 ].Commands[ 0 ].Command == "paste" && CustomRibbonEditing.Move( moved, at, - 1 ) is null
+                && tabAt == new RibbonEntry( 0 ) && tabsMoved.Ribbons.Select( ribbon => ribbon.Id ).SequenceEqual( [ "tab-1", "my-tools" ] ),
+                "Moving did not reorder among siblings or moved past the edge" );
+
+            // Removing the tab the workspace opens with, and hiding a built-in tab, keep the definition valid.
+            var ( removed, next ) = CustomRibbonEditing.Remove( tabsMoved, new( 1 ) )!.Value;
+            Check( next == new RibbonEntry( 0 ) && removed.Ribbons is [ { Id: "tab-1" } ] && removed.InitialTab == nameof( StudioRibbonTab.View ), "Removing the opening tab left a workspace that opens with nothing" );
+            var hidden = CustomRibbonEditing.ShowBuiltIn( removed, StudioRibbonTab.View, false );
+            var shown = CustomRibbonEditing.ShowBuiltIn( hidden, StudioRibbonTab.Epub, true );
+            Check( hidden.Tabs.IsEmpty && hidden.InitialTab == "tab-1" && shown.Tabs.SequenceEqual( [ StudioRibbonTab.Epub ] ) && shown.Optional.IsEmpty
+                && CustomWorkspaces.Validate( shown, Known ).Unresolved.IsEmpty,
+                "Hiding and showing built-in tabs did not keep a valid definition" );
+            Check( CustomWorkspaceFile.Serialize( start ) == json, "An edit changed the definition it started from" );
+            return Task.CompletedTask;
+        } );
+
         await Test( "Importing a workspace is transactional: a collision replaces or keeps both under a numbered name, and a full list refuses without changing",
             () =>
         {

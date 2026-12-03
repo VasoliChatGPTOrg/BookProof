@@ -45,6 +45,9 @@ internal interface IStudioDialogs
     /// <summary>The name for a saved layout, or null when cancelled.</summary>
     Task<string?> LayoutNameAsync( Window owner, LayoutNameRequest request );
 
+    /// <summary>Edits a workspace definition; null when cancelled.</summary>
+    Task<CustomWorkspace?> WorkspaceDesignAsync( Window owner, WorkspaceDesignRequest request );
+
     Task<string?> BookmarkNameAsync( Window owner, BookBookmark bookmark );
 
     /// <summary>The index of the chosen source page, or null when cancelled.</summary>

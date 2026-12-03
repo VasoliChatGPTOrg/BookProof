@@ -106,3 +106,27 @@ The reading contents and the bookmarks belong to every workspace. Navigation nev
 | Contents filter with ancestors, breadcrumb, missing targets, heading fallback, back and forward history | `CoreSuite.Contents`, `GuiSuite.BookContents` |
 | Bookmark states after edits, renaming, filter, reading progress | `CoreSuite.Bookmarks`, `GuiSuite.Bookmarks` |
 | Source pages from the page list and markers, Roman and repeated labels, unresolved entries, next, previous and go to | `CoreSuite.Contents`, `GuiSuite.SourcePages` |
+
+## Ribbon editor
+
+`workspace-customize` (workspace picker, command palette) opens **Customize workspace and ribbon** on the open custom
+workspace, or on a new definition over the open built-in workspace. Every edit is a named control, so nothing needs
+dragging:
+
+| Control | Effect |
+| --- | --- |
+| `WorkspaceDesignerName` | Workspace name; a name another kept workspace uses is refused. |
+| `WorkspaceDesignerTab_<Tab>` | Shows or hides a built-in tab the base workspace offers. |
+| `WorkspaceDesignerInitial` | The built-in or own tab the workspace opens with. |
+| `WorkspaceDesignerAddTab`, `WorkspaceDesignerAddGroup` | Adds an own tab, or a group in the selected tab. |
+| `WorkspaceDesignerSearch`, `WorkspaceDesignerCatalog`, `WorkspaceDesignerAddCommand` | Finds a catalog command and places it in the selected group. |
+| `WorkspaceDesignerEntryName`, `WorkspaceDesignerSize` | Renames the selected tab or group; sets a placement to large, small or icon only. |
+| `WorkspaceDesignerMoveUp`, `WorkspaceDesignerMoveDown`, `WorkspaceDesignerRemove` | Reorders or removes the selected entry. |
+| `WorkspaceDesignerUndo` | Steps back through the edits of this session of the dialog. |
+
+Save is available only while `CustomWorkspaces.Validate` accepts the definition. A saved definition replaces the kept
+one with the same identity (otherwise it is added) and opens at once; Cancel keeps the ribbon and the kept workspaces.
+Placing a command never moves or copies its handler: the custom tab's control is registered for the same command.
+Regression: "The ribbon editor builds a workspace's own tab from the command catalog by buttons alone…".
+
+Still open for #431: dragging entries in the editor and a live ribbon preview inside the dialog.

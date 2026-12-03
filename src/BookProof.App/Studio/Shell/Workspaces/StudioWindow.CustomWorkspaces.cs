@@ -7,6 +7,7 @@ public sealed partial class StudioWindow
     private const string CustomWorkspacePrefix = "workspace-custom:";
     private const string ExportWorkspaceCommand = "workspace-export";
     private const string ImportWorkspaceCommand = "workspace-import";
+    private const string CustomizeWorkspaceCommand = "workspace-customize";
 
     /// <summary>The custom workspace opened last and still shown; its definition is what Export writes.</summary>
     private CustomWorkspace? _customWorkspace;
@@ -242,8 +243,40 @@ public sealed partial class StudioWindow
         };
     }
 
+    /// <summary>
+    /// Opens the ribbon editor on the open custom workspace, or on a new one over the open built-in workspace. A confirmed
+    /// definition is kept with the preferences and shown at once; Cancel keeps the ribbon and the kept workspaces as they were.
+    /// </summary>
+    private async Task CustomizeWorkspaceAsync()
+    {
+        var kept = KeptWorkspaces();
+        var start = _customWorkspace is null
+            ? CaptureWorkspaceDefinition() with
+            {
+                Name = UiText.NewWorkspaceName
+            }
+            : CaptureWorkspaceDefinition();
+        var descriptor = WorkspaceCatalog.For( start.Base );
+        ( StudioRibbonTab, string )[] builtIn = [ .. Ribbon.Items.OfType<TabItem>()
+            .Where( tab => tab.Tag is StudioRibbonTab id && descriptor.Offers( id ) )
+            .Select( tab => ( ( StudioRibbonTab ) tab.Tag!, ( string ) tab.Header! ) ) ];
+        string[] taken = [ .. kept.Where( workspace => workspace.Id != start.Id ).Select( workspace => workspace.Name ) ];
+        if ( await Dialogs.WorkspaceDesignAsync( this, new( start, StudioCommandCatalog.Definitions, builtIn, taken ) ) is not { } designed || _closed )
+            return;
+        ImmutableArray<CustomWorkspace> next = [ .. kept.Where( workspace => workspace.Id != designed.Id ), designed ];
+        if ( next.Length > CustomWorkspaces.MaximumCount || !_runtime.CustomWorkspaces.Write( next ) )
+        {
+            GlobalStatus.Text = UiText.WorkspaceCouldNotBeStored;
+            return;
+        }
+
+        ShowCustomWorkspace( designed );
+        GlobalStatus.Text = UiText.Format( UiText.WorkspaceKept, designed.Name );
+    }
+
     private void RegisterCustomWorkspaces()
     {
+        _commandRouter.Register( CustomizeWorkspaceCommand, CustomizeWorkspaceAsync );
         _commandRouter.Register( ExportWorkspaceCommand, ExportWorkspaceAsync );
         _commandRouter.Register( ImportWorkspaceCommand, ImportWorkspaceAsync );
         _commandRouter.RegisterPrefix( CustomWorkspacePrefix, id => OpenCustomWorkspaceAsync( id[ CustomWorkspacePrefix.Length .. ] ) );

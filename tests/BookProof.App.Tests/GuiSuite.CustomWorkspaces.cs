@@ -122,4 +122,126 @@ internal sealed partial class GuiSuite
         File.Delete( store );
         studio.CloseTestSession();
     } );
+
+    private void WorkspaceDesignerWorkflow() => Test( "The ribbon editor builds a workspace's own tab from the command catalog by buttons alone, undoes an edit, refuses a taken name, and keeps nothing when cancelled",
+        () =>
+    {
+        var ( studio, booksPreserved, store, draft ) = OpenWithoutPreference( "workspaces.json" );
+        bool Untouched() => studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && booksPreserved();
+        static void Press( Button button )
+        {
+            button.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            Dispatcher.UIThread.RunJobs();
+        }
+
+        // Cancel keeps the ribbon and the kept workspaces as they were.
+        Execute( studio, "workspace-edit" );
+        WorkspaceDesignRequest? asked = null;
+        studio.DialogAnswers.WorkspaceDesign = request =>
+        {
+            asked = request;
+            return Task.FromResult<CustomWorkspace?>( null );
+        };
+        Execute( studio, "workspace-customize" );
+        Check( asked is { Workspace: { Base: WorkspaceKind.Edit, Ribbons.Length: 0 }, TakenNames.Count: 0 } && asked.Workspace.Name == UiText.NewWorkspaceName
+            && asked.BuiltIn.Any( tab => tab.Tab == StudioRibbonTab.Home ) && asked.Catalog.Any( command => command.Id == "paste" )
+            && !File.Exists( store ) && !studio.KeptWorkspaceNames().Any() && Untouched(),
+            "A cancelled design changed something, or the editor was not given the open workspace" );
+
+        // The real dialog, driven by its named controls only.
+        string[] structure = [], reordered = [], undone = [];
+        var refusedTaken = false;
+        studio.DialogAnswers.WorkspaceDesign = request =>
+        {
+            var dialog = Track( new WorkspaceDesignerDialog( request with
+            {
+                TakenNames = [ "Taken desk" ]
+            } ) );
+            dialog.Show( studio );
+            Button Action( string id ) => Find<Button>( dialog, "WorkspaceDesigner" + id );
+            var rows = Find<ListBox>( dialog, "WorkspaceDesignerStructure" );
+            var entryName = Find<TextBox>( dialog, "WorkspaceDesignerEntryName" );
+            var catalog = Find<ListBox>( dialog, "WorkspaceDesignerCatalog" );
+            var search = Find<TextBox>( dialog, "WorkspaceDesignerSearch" );
+            string[] Rows() => [ .. rows.Items.OfType<object>().Select( row => row.ToString()!.Trim() ) ];
+            void Place( string command )
+            {
+                search.Text = command;
+                Dispatcher.UIThread.RunJobs();
+                var definition = request.Catalog.Single( entry => entry.Id == command );
+                catalog.SelectedItem = catalog.Items.OfType<object>().Single( option => option.ToString() == UiText.Format( UiText.TwoPartDetail, definition.Title, definition.Category ) );
+                Dispatcher.UIThread.RunJobs();
+                Press( Action( "AddCommand" ) );
+            }
+
+            Check( Action( "Save" ).IsEnabled && !Action( "AddGroup" ).IsEnabled && !Action( "AddCommand" ).IsEnabled && !Action( "Undo" ).IsEnabled && !entryName.IsEnabled,
+                "An empty design offers edits that need a selection" );
+            Press( Action( "AddTab" ) );
+            entryName.Text = "Desk";
+            Dispatcher.UIThread.RunJobs();
+            Press( Action( "AddGroup" ) );
+            entryName.Text = "Clipboard";
+            Dispatcher.UIThread.RunJobs();
+            Place( "paste" );
+            var size = Find<ComboBox>( dialog, "WorkspaceDesignerSize" );
+            size.SelectedItem = size.Items.OfType<object>().Single( option => option.ToString() == UiText.CommandSizeLarge );
+            Dispatcher.UIThread.RunJobs();
+            Place( "new-style" );
+            structure = Rows();
+
+            // Moving the second command earlier swaps the two; Undo puts it back.
+            Press( Action( "MoveUp" ) );
+            reordered = Rows();
+            Check( !Action( "MoveUp" ).IsEnabled && Action( "MoveDown" ).IsEnabled, "The first command of a group can still move earlier" );
+            Press( Action( "Undo" ) );
+            undone = Rows();
+
+            Find<CheckBox>( dialog, "WorkspaceDesignerTab_Home" ).IsChecked = false;
+            var initial = Find<ComboBox>( dialog, "WorkspaceDesignerInitial" );
+            initial.SelectedItem = initial.Items.OfType<object>().Single( option => option.ToString() == "Desk" );
+            var name = Find<TextBox>( dialog, "WorkspaceDesignerName" );
+            name.Text = "taken DESK";
+            Dispatcher.UIThread.RunJobs();
+            refusedTaken = !Action( "Save" ).IsEnabled && Find<TextBlock>( dialog, "WorkspaceDesignerError" ).Text == UiText.WorkspaceNameTaken;
+            name.Text = "Writing desk";
+            Dispatcher.UIThread.RunJobs();
+            Check( Action( "Save" ).IsEnabled, "A valid design cannot be saved: " + Find<TextBlock>( dialog, "WorkspaceDesignerError" ).Text );
+            SaveCapture( dialog, "workspace-designer.png" );
+            var designed = dialog.Candidate();
+            dialog.Close();
+            return Task.FromResult( designed );
+        };
+        Execute( studio, "workspace-customize" );
+        var pasteTitle = asked!.Catalog.Single( command => command.Id == "paste" ).Title;
+        var styleTitle = asked.Catalog.Single( command => command.Id == "new-style" ).Title;
+        string Row( string title, string size ) => UiText.Format( UiText.TwoPartDetail, title, size );
+        Check( structure.SequenceEqual( [ "Desk", "Clipboard", Row( pasteTitle, UiText.CommandSizeLarge ), Row( styleTitle, UiText.CommandSizeSmall ) ] ),
+            "The structure does not list the tab, group and placements: " + string.Join( " | ", structure ) );
+        Check( reordered.SequenceEqual( [ "Desk", "Clipboard", structure[ 3 ], structure[ 2 ] ] ) && undone.SequenceEqual( structure ), "Move earlier and Undo did not reorder and restore the placements" );
+        Check( refusedTaken, "A name another kept workspace uses can be saved" );
+
+        // The saved design is kept, opened at once on its own tab, and Home is hidden while its commands stay the registered ones.
+        studio.UpdateLayout();
+        var own = studio.Ribbon.Items.OfType<TabItem>().Single( tab => tab.Header as string == "Desk" );
+        var placed = own.GetLogicalDescendants().OfType<Button>().ToArray();
+        Check( studio.KeptWorkspaceNames().SequenceEqual( [ "Writing desk" ] ) && File.Exists( store ) && studio.GlobalStatus.Text == UiText.Format( UiText.WorkspaceKept, "Writing desk" )
+            && ReferenceEquals( studio.Ribbon.SelectedItem, own ) && Untouched(),
+            "The design was not kept and opened: " + studio.GlobalStatus.Text + " / opens with " + ( studio.Ribbon.SelectedItem as TabItem )?.Header + " / " + string.Join( ", ", studio.KeptWorkspaceNames() ) );
+        Check( studio.Ribbon.Items.OfType<TabItem>().Where( tab => tab.IsVisible ).All( tab => tab.Tag is not StudioRibbonTab.Home )
+            && placed.Select( button => button.Tag as string ).SequenceEqual( [ "paste", "new-style" ] ) && placed[ 0 ].Classes.Contains( "studio-ribbon-large" )
+            && placed.All( button => studio.Commands[ ( string ) button.Tag! ].Contains( button ) ),
+            "The custom tab does not hold the placed commands in order while Home is hidden" );
+
+        // Customizing the open custom workspace edits it in place: its own name is not taken, and saving replaces it.
+        studio.DialogAnswers.WorkspaceDesign = request =>
+        {
+            asked = request;
+            return Task.FromResult<CustomWorkspace?>( CustomRibbonEditing.Rename( request.Workspace, new( 0 ), "Bench" ) );
+        };
+        Execute( studio, "workspace-customize" );
+        Check( asked.TakenNames.Count == 0 && asked.Workspace is { Name: "Writing desk", Ribbons.Length: 1 } && studio.KeptWorkspaceNames().SequenceEqual( [ "Writing desk" ] )
+            && studio.Ribbon.Items.OfType<TabItem>().Count( tab => tab.Header as string is "Bench" or "Desk" ) == 1 && Untouched(),
+            "Editing the open custom workspace did not replace it in place" );
+        studio.CloseTestSession();
+    } );
 }
