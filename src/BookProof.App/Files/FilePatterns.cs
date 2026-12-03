@@ -27,8 +27,15 @@ internal static class FilePatterns
 
     internal static string BookDesignPattern { get; } = Pattern( BookDesignFile.FileExtension );
 
-    internal static string BookDesignFileName( string name ) => string.Concat( name.Where( character => char.IsLetterOrDigit( character ) || character is '-' or '_' ) ) is { Length: > 0 } stem
-        ? stem + BookDesignFile.FileExtension : "BookProof-design" + BookDesignFile.FileExtension;
+    internal static string WorkspacePattern { get; } = Pattern( CustomWorkspaceFile.FileExtension );
+
+    /// <summary>A file name for something exported under a name: the name's letters and digits, or <paramref name="fallback"/> when none remain.</summary>
+    private static string NamedFile( string name, string fallback, string extension ) =>
+        ( string.Concat( name.Where( character => char.IsLetterOrDigit( character ) || character is '-' or '_' ) ) is { Length: > 0 } stem ? stem : fallback ) + extension;
+
+    internal static string WorkspaceFileName( string name ) => NamedFile( name, "BookProof-workspace", CustomWorkspaceFile.FileExtension );
+
+    internal static string BookDesignFileName( string name ) => NamedFile( name, "BookProof-design", BookDesignFile.FileExtension );
 
     internal static string ReviewReportPattern { get; } = Pattern( ComparisonReviewReports.FileExtension );
 

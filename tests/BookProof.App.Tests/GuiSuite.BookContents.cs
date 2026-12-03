@@ -206,25 +206,34 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
     } );
 
+    /// <summary>Opens two navigation books with a pending draft and without the named preference file left by an earlier test.</summary>
+    private ( StudioWindow Studio, Func<bool> BooksPreserved, string Store, string Draft ) OpenWithoutPreference( string file )
+    {
+        var ( studio, booksPreserved ) = OpenTwoNavigationBooks();
+        var store = Path.Combine( Path.GetDirectoryName( studio.Appearance.SettingsPath )!, file );
+        File.Delete( store );
+        return ( studio, booksPreserved, store, DraftBefore( studio, "<p", " " ) );
+    }
+
+    /// <summary>The rows of one kind that the layout and workspace picker lists when it opens.</summary>
+    private static Button[] LayoutPickerRows( StudioWindow studio, string kind )
+    {
+        var picker = studio.GetVisualDescendants().OfType<Button>().Single( button => button.Classes.Contains( "studio-layout-picker" ) );
+        var panel = ( Flyout ) picker.Flyout!;
+        panel.ShowAt( picker );
+        Dispatcher.UIThread.RunJobs();
+        Button[] rows = [ .. ( ( Control ) panel.Content! ).GetLogicalDescendants().OfType<Button>().Where( row => row.Classes.Contains( kind ) ) ];
+        panel.Hide();
+        return rows;
+    }
+
     private void NamedLayoutsWorkflow() => Test( "Named layouts are saved with the preferences, listed in the picker, applied without touching drafts, protected from built-in names and managed",
         () =>
     {
-        var ( studio, booksPreserved ) = OpenTwoNavigationBooks();
+        var ( studio, booksPreserved, store, draft ) = OpenWithoutPreference( "layouts.json" );
         Execute( studio, "layout-edit" );
-        var store = Path.Combine( Path.GetDirectoryName( studio.Appearance.SettingsPath )!, "layouts.json" );
-        File.Delete( store );
-        var draft = DraftBefore( studio, "<p", " " );
         string[] Saved() => [ .. studio.SavedLayoutNames() ];
-        string[] PickerRows()
-        {
-            var picker = studio.GetVisualDescendants().OfType<Button>().Single( button => button.Classes.Contains( "studio-layout-picker" ) );
-            var panel = ( Flyout ) picker.Flyout!;
-            panel.ShowAt( picker );
-            Dispatcher.UIThread.RunJobs();
-            string[] rows = [ .. ( ( Control ) panel.Content! ).GetLogicalDescendants().OfType<Button>().Where( row => row.Classes.Contains( "studio-saved-layout" ) ).Select( row => ( string ) row.Tag! ) ];
-            panel.Hide();
-            return rows;
-        }
+        string[] PickerRows() => [ .. LayoutPickerRows( studio, "studio-saved-layout" ).Select( row => ( string ) row.Tag! ) ];
 
         // A built-in name is refused and nothing is stored.
         studio.DialogAnswers.LayoutName = _ => Task.FromResult<string?>( UiText.RibbonEditing );

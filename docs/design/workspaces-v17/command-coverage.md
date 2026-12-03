@@ -42,6 +42,24 @@ Contextual ribbons (Table, Image, Footnote, Link, Source) follow the selection i
 names the open workspace, lists the built-in ones above the layouts and marks the open one; Edit and Compare keep
 showing their layout's name.
 
+## Custom workspaces
+
+A custom workspace is a definition over a built-in workspace: the built-in tabs it shows and offers, its own ribbon
+tabs with groups of command placements (stable command ID and size), the tab it opens with, and its arrangement of
+panels, pins and views. It is kept with the preferences, never in a project or a book.
+
+| Control | Stable ID | Eligibility | Production owner | Status and issue |
+| --- | --- | --- | --- | --- |
+| Workspace picker / Export workspace | `workspace-export` | Window open | `StudioWindow.CustomWorkspaces`, `Core/Workspace/Custom/CustomWorkspaceFile` | Implemented, #432 |
+| Workspace picker / Import workspace | `workspace-import` | Window open | `StudioWindow.CustomWorkspaces`, `Core/Workspace/Custom/CustomWorkspaces` | Implemented, #432 |
+| Workspace picker / kept workspace | `workspace-custom:<id>` | Its built-in workspace can open | `StudioWindow.CustomWorkspaces` | Opens the built-in workspace, arrangement and initial built-in tab, #432; its own ribbon tabs are kept and round-tripped but drawn by #431 |
+
+A `.bpworkspace` file names its format and version. Import refuses a malformed, oversized, foreign or newer file, a
+duplicate tab, ribbon, group or placement inside one group, and an initial tab the workspace does not show, each as a
+whole and with the reason. Commands unknown to this application stay in the definition and are reported as unresolved.
+A saved layout written before workspace files is migrated into a workspace over the built-in one it arranged. A
+collision with a kept workspace asks whether to replace it or keep both; cancelling leaves the kept list unchanged.
+
 ## Compare reference sources
 
 The revision is always in view. The original and the scanned PDF are references that are put in or out of view

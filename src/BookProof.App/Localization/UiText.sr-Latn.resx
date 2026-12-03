@@ -7932,4 +7932,46 @@ Predlog: {4}</value>
   <data name="FileReferencesListed" xml:space="preserve">
     <value>Pretraga navodi {1} mesta na kojima Revizija pominje {0}.</value>
   </data>
+  <data name="ImportWorkspaceCommand" xml:space="preserve">
+    <value>Uvezi radni prostor…</value>
+  </data>
+  <data name="ExportWorkspaceCommand" xml:space="preserve">
+    <value>Izvezi radni prostor…</value>
+  </data>
+  <data name="WorkspaceExported" xml:space="preserve">
+    <value>Radni prostor {0} je izvezen u {1}.</value>
+  </data>
+  <data name="WorkspaceImported" xml:space="preserve">
+    <value>Radni prostor {0} je uvezen iz {1}. Otvorite ga iz birača radnih prostora.</value>
+  </data>
+  <data name="WorkspaceMigrated" xml:space="preserve">
+    <value>Sačuvani raspored iz {1} uvezen je kao radni prostor {0}.</value>
+  </data>
+  <data name="WorkspaceImportedUnresolved" xml:space="preserve">
+    <value>Radni prostor {0} je uvezen. {1} komandi ovde nije poznato i ostaje nerazrešeno u definiciji: {2}.</value>
+  </data>
+  <data name="WorkspaceImportRefused" xml:space="preserve">
+    <value>{0} nije uvezen: {1}</value>
+  </data>
+  <data name="WorkspaceImportCancelled" xml:space="preserve">
+    <value>Uvoz {0} je otkazan; sačuvani radni prostori nisu izmenjeni.</value>
+  </data>
+  <data name="WorkspaceCouldNotBeStored" xml:space="preserve">
+    <value>Radni prostor nije mogao da se sačuva uz podešavanja.</value>
+  </data>
+  <data name="WorkspaceNoLongerKept" xml:space="preserve">
+    <value>Taj radni prostor više nije sačuvan.</value>
+  </data>
+  <data name="WorkspaceCollisionQuestion" xml:space="preserve">
+    <value>Radni prostor s nazivom {0}, ili istog identiteta, već je sačuvan. Zameniti ga ili zadržati oba pod numerisanim nazivom?</value>
+  </data>
+  <data name="ReplaceWorkspace" xml:space="preserve">
+    <value>Zameni</value>
+  </data>
+  <data name="KeepBothWorkspaces" xml:space="preserve">
+    <value>Zadrži oba</value>
+  </data>
+  <data name="CustomWorkspaceOpenedRibbonsKept" xml:space="preserve">
+    <value>Radni prostor {0} je otvoren. Njegovih {1} sopstvenih kartica trake čuva se u definiciji i još se ne prikazuje.</value>
+  </data>
 </root>

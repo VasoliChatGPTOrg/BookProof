@@ -1583,4 +1583,43 @@ POSLE
   <data name="ReferenceImportFormat" xml:space="preserve">
     <value>Izaberite datoteku BibTeX (.bib), RIS (.ris) ili CSL JSON (.json).</value>
   </data>
+  <data name="TheWorkspaceFileCannotBeRead" xml:space="preserve">
+    <value>Datoteka radnog prostora ne može da se pročita.</value>
+  </data>
+  <data name="TheWorkspaceFileIsTooLarge" xml:space="preserve">
+    <value>Datoteka radnog prostora je veća od {0} znakova.</value>
+  </data>
+  <data name="UnsupportedWorkspaceVersion" xml:space="preserve">
+    <value>Datoteke radnog prostora verzije {0} nisu podržane.</value>
+  </data>
+  <data name="WorkspaceNameIsInvalid" xml:space="preserve">
+    <value>Radni prostor, kartica trake ili grupa mora imati naziv od najviše {0} znakova.</value>
+  </data>
+  <data name="WorkspaceDuplicateEntry" xml:space="preserve">
+    <value>Radni prostor navodi {0} više puta.</value>
+  </data>
+  <data name="WorkspaceInitialTabNotOffered" xml:space="preserve">
+    <value>Radni prostor se otvara karticom „{0}“, koju ne prikazuje.</value>
+  </data>
+  <data name="WorkspaceEntryIsInvalid" xml:space="preserve">
+    <value>Stavka radnog prostora „{0}“ nije ispravna.</value>
+  </data>
+  <data name="WorkspaceLayoutDoesNotFit" xml:space="preserve">
+    <value>Raspored radnog prostora ne pripada njegovoj vrsti rada.</value>
+  </data>
+  <data name="WorkspaceHasNoTabs" xml:space="preserve">
+    <value>Radni prostor ne prikazuje nijednu karticu trake.</value>
+  </data>
+  <data name="TooManyCustomWorkspaces" xml:space="preserve">
+    <value>Može se čuvati najviše {0} prilagođenih radnih prostora.</value>
+  </data>
+  <data name="ChooseWorkspaceDestination" xml:space="preserve">
+    <value>Izaberite .bpworkspace datoteku za radni prostor.</value>
+  </data>
+  <data name="TheWorkspaceFileMustUseADifferentPath" xml:space="preserve">
+    <value>Datoteka radnog prostora mora koristiti putanju različitu od otvorenih izvora.</value>
+  </data>
+  <data name="NumberedWorkspaceName" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
 </root>

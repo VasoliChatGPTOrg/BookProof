@@ -7932,4 +7932,46 @@ Suggestion: {4}</value>
   <data name="FileReferencesListed" xml:space="preserve">
     <value>Find lists {1} places where the Revision names {0}.</value>
   </data>
+  <data name="ImportWorkspaceCommand" xml:space="preserve">
+    <value>Import workspace…</value>
+  </data>
+  <data name="ExportWorkspaceCommand" xml:space="preserve">
+    <value>Export workspace…</value>
+  </data>
+  <data name="WorkspaceExported" xml:space="preserve">
+    <value>Workspace {0} exported to {1}.</value>
+  </data>
+  <data name="WorkspaceImported" xml:space="preserve">
+    <value>Workspace {0} imported from {1}. Open it from the workspace picker.</value>
+  </data>
+  <data name="WorkspaceMigrated" xml:space="preserve">
+    <value>The saved layout in {1} was imported as workspace {0}.</value>
+  </data>
+  <data name="WorkspaceImportedUnresolved" xml:space="preserve">
+    <value>Workspace {0} imported. {1} commands are unknown here and stay in the definition unresolved: {2}.</value>
+  </data>
+  <data name="WorkspaceImportRefused" xml:space="preserve">
+    <value>{0} was not imported: {1}</value>
+  </data>
+  <data name="WorkspaceImportCancelled" xml:space="preserve">
+    <value>Importing {0} was cancelled; the kept workspaces are unchanged.</value>
+  </data>
+  <data name="WorkspaceCouldNotBeStored" xml:space="preserve">
+    <value>The workspace could not be stored with the preferences.</value>
+  </data>
+  <data name="WorkspaceNoLongerKept" xml:space="preserve">
+    <value>That workspace is no longer kept.</value>
+  </data>
+  <data name="WorkspaceCollisionQuestion" xml:space="preserve">
+    <value>A workspace named {0}, or with the same identity, is already kept. Replace it, or keep both under a numbered name?</value>
+  </data>
+  <data name="ReplaceWorkspace" xml:space="preserve">
+    <value>Replace</value>
+  </data>
+  <data name="KeepBothWorkspaces" xml:space="preserve">
+    <value>Keep both</value>
+  </data>
+  <data name="CustomWorkspaceOpenedRibbonsKept" xml:space="preserve">
+    <value>Workspace {0} opened. Its {1} own ribbon tabs are kept in the definition and are not shown yet.</value>
+  </data>
 </root>

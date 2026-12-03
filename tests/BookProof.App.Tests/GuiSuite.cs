@@ -78,6 +78,7 @@ internal sealed partial class GuiSuite : IDisposable
         NotesPanel();
         PinnedDocumentTabs();
         NamedLayoutsWorkflow();
+        CustomWorkspaceWorkflow();
         LayoutDialogs();
         NotesAcrossResources();
         HomeQuickStyleGallery();

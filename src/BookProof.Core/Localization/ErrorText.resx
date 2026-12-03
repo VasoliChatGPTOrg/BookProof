@@ -1583,4 +1583,43 @@ AFTER
   <data name="ReferenceImportFormat" xml:space="preserve">
     <value>Choose a BibTeX (.bib), RIS (.ris), or CSL JSON (.json) file.</value>
   </data>
+  <data name="TheWorkspaceFileCannotBeRead" xml:space="preserve">
+    <value>The workspace file cannot be read.</value>
+  </data>
+  <data name="TheWorkspaceFileIsTooLarge" xml:space="preserve">
+    <value>The workspace file is larger than {0} characters.</value>
+  </data>
+  <data name="UnsupportedWorkspaceVersion" xml:space="preserve">
+    <value>Workspace files of version {0} are not supported.</value>
+  </data>
+  <data name="WorkspaceNameIsInvalid" xml:space="preserve">
+    <value>A workspace, ribbon tab or group needs a name of at most {0} characters.</value>
+  </data>
+  <data name="WorkspaceDuplicateEntry" xml:space="preserve">
+    <value>The workspace names {0} more than once.</value>
+  </data>
+  <data name="WorkspaceInitialTabNotOffered" xml:space="preserve">
+    <value>The workspace opens with the tab "{0}", which it does not show.</value>
+  </data>
+  <data name="WorkspaceEntryIsInvalid" xml:space="preserve">
+    <value>The workspace entry "{0}" is not valid.</value>
+  </data>
+  <data name="WorkspaceLayoutDoesNotFit" xml:space="preserve">
+    <value>The layout of the workspace does not belong to its kind of work.</value>
+  </data>
+  <data name="WorkspaceHasNoTabs" xml:space="preserve">
+    <value>The workspace shows no ribbon tab.</value>
+  </data>
+  <data name="TooManyCustomWorkspaces" xml:space="preserve">
+    <value>No more than {0} custom workspaces can be kept.</value>
+  </data>
+  <data name="ChooseWorkspaceDestination" xml:space="preserve">
+    <value>Choose a .bpworkspace file for the workspace.</value>
+  </data>
+  <data name="TheWorkspaceFileMustUseADifferentPath" xml:space="preserve">
+    <value>The workspace file must use a different path than the open sources.</value>
+  </data>
+  <data name="NumberedWorkspaceName" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
 </root>
