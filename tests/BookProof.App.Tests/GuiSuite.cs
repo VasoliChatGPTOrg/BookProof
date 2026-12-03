@@ -65,6 +65,7 @@ internal sealed partial class GuiSuite : IDisposable
         ReadingSettingsPreview();
         SharedDialogShell();
         DesignHoverPreview();
+        StyleEditorFields();
         RibbonIconGrid();
         RibbonIconsAndTips();
         NotesPanel();

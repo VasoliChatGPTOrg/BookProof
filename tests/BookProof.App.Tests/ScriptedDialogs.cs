@@ -166,7 +166,13 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
     public Task<PresentationChoice?> PresentationAsync( Window owner, DocumentPresentation paper, double zoom )
         => Presentation?.Invoke( paper, zoom ) ?? _native.PresentationAsync( owner, paper, zoom );
 
-    public Task<NamedStyle?> StyleAsync( Window owner, NamedStyle style, bool create ) => Style?.Invoke( style ) ?? _native.StyleAsync( owner, style, create );
+    internal StyleEditorContext? StyleContext { get; private set; }
+
+    public Task<NamedStyle?> StyleAsync( Window owner, NamedStyle style, bool create, StyleEditorContext? context = null )
+    {
+        StyleContext = context;
+        return Style?.Invoke( style ) ?? _native.StyleAsync( owner, style, create, context );
+    }
 
     public Func<ReadingPreferences, DocumentPresentation, Task<ReadingPreferences?>>? Reading { get; set; }
 

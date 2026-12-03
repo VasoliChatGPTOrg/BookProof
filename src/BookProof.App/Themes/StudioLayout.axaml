@@ -331,6 +331,13 @@
       <Thickness x:Key="Studio.Layout.StyleEditor.PaperPreview.Padding">18</Thickness>
       <Thickness x:Key="Studio.Layout.StyleEditor.Action.Padding">16,8</Thickness>
       <x:Double x:Key="Studio.Layout.StyleEditor.Option.MinWidth">32</x:Double>
+      <x:Double x:Key="Studio.Layout.StyleEditor.HelperGap">4</x:Double>
+      <x:Double x:Key="Studio.Layout.StyleEditor.Helper.Size">28</x:Double>
+      <Thickness x:Key="Studio.Layout.StyleEditor.Helper.Padding">5,2</Thickness>
+      <x:Double x:Key="Studio.Layout.StyleEditor.Swatch.Size">16</x:Double>
+      <x:Double x:Key="Studio.Layout.StyleEditor.Palette.MaxWidth">190</x:Double>
+      <x:Double x:Key="Studio.Layout.StyleEditor.Fonts.MaxHeight">320</x:Double>
+      <x:Double x:Key="Studio.Layout.StyleEditor.Fonts.MinWidth">240</x:Double>
       <Thickness x:Key="Studio.Layout.Pdf.Toolbar.Inset">4</Thickness>
       <Thickness x:Key="Studio.Layout.Pdf.Action.Margin">2</Thickness>
       <x:Double x:Key="Studio.Layout.Pdf.PageInput.Width">62</x:Double>
@@ -1118,6 +1125,34 @@
   </Style>
   <Style Selector="Window.studio Button.studio-style-editor-action">
     <Setter Property="Padding" Value="{DynamicResource Studio.Layout.StyleEditor.Action.Padding}" />
+  </Style>
+  <Style Selector="Window.studio Grid.studio-style-editor-field">
+    <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.StyleEditor.HelperGap}" />
+  </Style>
+  <Style Selector="Window.studio StackPanel.studio-style-editor-helpers">
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.StyleEditor.HelperGap}" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-style-editor-helper">
+    <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.StyleEditor.Helper.Size}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.StyleEditor.Helper.Size}" />
+    <Setter Property="Padding" Value="{DynamicResource Studio.Layout.StyleEditor.Helper.Padding}" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-style-editor-swatch">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.StyleEditor.Swatch.Size}" />
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.StyleEditor.Swatch.Size}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Line}" />
+  </Style>
+  <Style Selector="Window.studio WrapPanel.studio-style-editor-palette">
+    <Setter Property="MaxWidth" Value="{DynamicResource Studio.Layout.StyleEditor.Palette.MaxWidth}" />
+  </Style>
+  <Style Selector="Window.studio ListBox.studio-style-editor-fonts">
+    <Setter Property="MaxHeight" Value="{DynamicResource Studio.Layout.StyleEditor.Fonts.MaxHeight}" />
+    <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.StyleEditor.Fonts.MinWidth}" />
+  </Style>
+  <Style Selector="Window.studio TextBox.studio-field-invalid">
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Danger}" />
   </Style>
   <Style Selector="Window.studio ComboBox.studio-style-editor-option">
     <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.StyleEditor.Option.MinWidth}" />

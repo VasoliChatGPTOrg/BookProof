@@ -7686,4 +7686,25 @@ Suggestion: {4}</value>
   <data name="LocalReferenceLibraryInvalid" xml:space="preserve">
     <value>The local bibliographic library could not be read.</value>
   </data>
+  <data name="StyleNotUsedYet" xml:space="preserve">
+    <value>Not used in this book yet.</value>
+  </data>
+  <data name="StyleUsedByElements" xml:space="preserve">
+    <value>Used by {0} elements in this book; saving changes all of them.</value>
+  </data>
+  <data name="ChooseFontFamily" xml:space="preserve">
+    <value>Choose a font family</value>
+  </data>
+  <data name="IncreaseValue" xml:space="preserve">
+    <value>Increase {0}</value>
+  </data>
+  <data name="DecreaseValue" xml:space="preserve">
+    <value>Decrease {0}</value>
+  </data>
+  <data name="ChooseColorFor" xml:space="preserve">
+    <value>Choose a color: {0}</value>
+  </data>
+  <data name="StyleDeclaredAndInherited" xml:space="preserve">
+    <value>{0} properties declared by this style. Inherited from the book: {1}.</value>
+  </data>
 </root>

@@ -7686,4 +7686,25 @@ Predlog: {4}</value>
   <data name="LocalReferenceLibraryInvalid" xml:space="preserve">
     <value>Lokalnu bibliografsku biblioteku nije moguće pročitati.</value>
   </data>
+  <data name="StyleNotUsedYet" xml:space="preserve">
+    <value>Još se ne koristi u ovoj knjizi.</value>
+  </data>
+  <data name="StyleUsedByElements" xml:space="preserve">
+    <value>Koristi ga {0} elemenata u ovoj knjizi; čuvanje menja sve njih.</value>
+  </data>
+  <data name="ChooseFontFamily" xml:space="preserve">
+    <value>Izaberi porodicu fonta</value>
+  </data>
+  <data name="IncreaseValue" xml:space="preserve">
+    <value>Povećaj: {0}</value>
+  </data>
+  <data name="DecreaseValue" xml:space="preserve">
+    <value>Smanji: {0}</value>
+  </data>
+  <data name="ChooseColorFor" xml:space="preserve">
+    <value>Izaberi boju: {0}</value>
+  </data>
+  <data name="StyleDeclaredAndInherited" xml:space="preserve">
+    <value>Ovaj stil zadaje {0} svojstava. Nasleđeno iz knjige: {1}.</value>
+  </data>
 </root>

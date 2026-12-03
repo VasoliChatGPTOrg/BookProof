@@ -54,7 +54,10 @@ public sealed partial class StudioWindow
         var create = command != ModifyStyleCommand;
         var name = command == DuplicateStyleCommand ? UiText.Format( UiText.NamedStyleCopy, BookStyles.DisplayName( template ) ) : UiText.NewStyle;
         var style = create ? BookStyles.CreateUserStyle( template, name ) : BookStyles.Copy( template );
-        var selected = await Dialogs.StyleAsync( this, style, create );
+        var book = Session.Project.After!;
+        // A new style has no uses yet; an existing one says how many elements its definition changes.
+        int? uses = create ? null : StyleUsage.Locate( book, [ template ], path => LiveRevisionSource( book, path ) ).Sum( entry => entry.Uses.Length );
+        var selected = await Dialogs.StyleAsync( this, style, create, new( book, uses ) );
         if ( selected is null || !work.IsCurrent )
             return;
         if ( !StyleManagementCurrent( context ) )

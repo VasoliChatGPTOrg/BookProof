@@ -90,7 +90,7 @@ internal interface IStudioDialogs
 
     Task<PresentationChoice?> PresentationAsync( Window owner, DocumentPresentation paper, double zoom );
 
-    Task<NamedStyle?> StyleAsync( Window owner, NamedStyle style, bool create );
+    Task<NamedStyle?> StyleAsync( Window owner, NamedStyle style, bool create, StyleEditorContext? context = null );
 
     Task<ReadingPreferences?> ReadingAsync( Window owner, ReadingPreferences current, DocumentPresentation book );
 

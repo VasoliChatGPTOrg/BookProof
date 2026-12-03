@@ -92,7 +92,8 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
     public Task<PresentationChoice?> PresentationAsync( Window owner, DocumentPresentation paper, double zoom )
         => new PresentationDialog( paper, zoom ).ShowDialog<PresentationChoice?>( owner );
 
-    public Task<NamedStyle?> StyleAsync( Window owner, NamedStyle style, bool create ) => new StyleEditorDialog( style, create ).ShowDialog<NamedStyle?>( owner );
+    public Task<NamedStyle?> StyleAsync( Window owner, NamedStyle style, bool create, StyleEditorContext? context = null ) =>
+        new StyleEditorDialog( style, create, context ).ShowDialog<NamedStyle?>( owner );
 
     public Task<ReadingPreferences?> ReadingAsync( Window owner, ReadingPreferences current, DocumentPresentation book ) =>
         new ReadingSettingsDialog( current, book ).ShowDialog<ReadingPreferences?>( owner );
