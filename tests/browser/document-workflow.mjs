@@ -11,13 +11,12 @@ const OPEN_TIMEOUT_MS = 120_000;
 const COMMAND_TIMEOUT_MS = 15_000;
 const WORKSPACE_PAINT_MS = 4_000;
 const MENU_PAINT_MS = 300;
-const SEARCH_PAINT_MS = 500;
+const CONTROL_PAINT_MS = 500;
 const DESKTOP = { width: 1440, height: 900 };
 // These controls are on the canvas. Positions refer to the fixed desktop viewport above.
 const APP_MENU = { x: 20, y: 16 };
 const OPEN_EPUB = { x: 80, y: 148 };
 const EXPORT_EPUB = { x: 80, y: 296 };
-const SEARCH = { x: 1290, y: 16 };
 const CODE_VIEW = { x: 1066, y: 157 };
 const CODE_TEXT = { x: 470, y: 215 };
 const SOURCE_SURFACE = { x: 267, y: 174, width: 900, height: 350 };
@@ -63,14 +62,6 @@ async function chooseBookAction(page, action) {
     await page.mouse.click(action.x, action.y);
 }
 
-async function command(page, label) {
-    await page.mouse.click(SEARCH.x, SEARCH.y);
-    await page.waitForTimeout(SEARCH_PAINT_MS);
-    await page.keyboard.type(label);
-    await page.waitForTimeout(SEARCH_PAINT_MS);
-    await page.keyboard.press('Enter');
-}
-
 async function openEpub(page, name, bytes) {
     const [picker] = await Promise.all([
         page.waitForEvent('filechooser', { timeout: COMMAND_TIMEOUT_MS }),
@@ -112,7 +103,7 @@ async function placeParagraphCaret(page) {
 async function editChapter(page, engine, shots) {
     const design = await page.screenshot({ clip: SOURCE_SURFACE });
     await page.mouse.click(CODE_VIEW.x, CODE_VIEW.y);
-    await page.waitForTimeout(SEARCH_PAINT_MS);
+    await page.waitForTimeout(CONTROL_PAINT_MS);
     const code = await page.screenshot({ clip: SOURCE_SURFACE });
     assert.ok(!design.equals(code), 'The Code view did not open');
 
@@ -127,8 +118,20 @@ async function editChapter(page, engine, shots) {
     await page.keyboard.type(EDIT);
 }
 
+async function checkSystemTheme(page, engine, shots) {
+    const light = await page.screenshot({ clip: HEADER });
+    await page.screenshot({ path: join(shots, `${engine}-document-light.png`) });
+
+    // A fresh workspace uses System appearance and follows the browser's platform color change.
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.waitForTimeout(CONTROL_PAINT_MS);
+    const dark = await page.screenshot({ clip: HEADER });
+    await page.screenshot({ path: join(shots, `${engine}-document-dark.png`) });
+    assert.ok(!light.equals(dark), 'The workspace did not repaint after the system theme changed');
+}
+
 export async function exerciseDocuments(browser, engine, url, shots) {
-    const context = await browser.newContext({ viewport: DESKTOP, acceptDownloads: true });
+    const context = await browser.newContext({ viewport: DESKTOP, acceptDownloads: true, colorScheme: 'light' });
     await context.addInitScript(() => {
         // Use Avalonia's standard file-input/download fallback so Playwright can drive the chooser.
         delete globalThis.showOpenFilePicker;
@@ -161,13 +164,7 @@ export async function exerciseDocuments(browser, engine, url, shots) {
         await page.waitForTimeout(1_500);
         const reopened = await exportEpub(page);
         assert.equal(reopened.chapter, first.chapter, 'The reopened EPUB changed the chapter');
-        await command(page, 'Light theme');
-        const light = await page.screenshot({ clip: HEADER });
-        await page.screenshot({ path: join(shots, `${engine}-document-light.png`) });
-        await command(page, 'Dark theme');
-        const dark = await page.screenshot({ clip: HEADER });
-        await page.screenshot({ path: join(shots, `${engine}-document-dark.png`) });
-        assert.ok(!light.equals(dark), 'Switching the theme did not repaint the document');
+        await checkSystemTheme(page, engine, shots);
 
         const memory = engine === 'chromium' ? await measureLargeBook(context, page, url) : null;
         assert.deepEqual(errors, [], 'Browser document workflow reported runtime errors');
