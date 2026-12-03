@@ -13,6 +13,7 @@ internal sealed partial class GuiSuite
         bool Untouched() => studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && booksPreserved();
         PrintSettingValue Value( string key ) => PrintProfiles.Value( PrintProfileFile.Parse( studio.State.PrintProfile! ), key );
         bool Checked( string id ) => studio.Commands[ id ].OfType<ToggleButton>().All( button => button.IsChecked == true );
+        void OpenRibbon( StudioRibbonTab opened ) => studio.Ribbon.SelectedItem = studio.Ribbon.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, opened ) );
         TabItem PrintTab() => tabs.Items.OfType<TabItem>().Single( tab => tab.Tag is InspectorTab.Print );
 
         // The Print tab is offered by the Print workspace only, so the other workspaces keep their three inspector tabs.
@@ -30,17 +31,17 @@ internal sealed partial class GuiSuite
         }
 
         // The inspector follows the print ribbon that is opened, keeps a category of that ribbon chosen by hand, and stays put while pinned.
-        studio.Ribbon.SelectedItem = studio.Ribbon.Items.OfType<TabItem>().Single( tab => tab.Tag is StudioRibbonTab.Typesetting );
+        OpenRibbon( StudioRibbonTab.Typesetting );
         Check( panel.ShownCategory == PrintSettingCategory.Fonts, "The inspector did not follow the Typography ribbon: " + panel.ShownCategory );
         panel.Reveal( PrintSettingCategory.Css );
-        studio.Ribbon.SelectedItem = studio.Ribbon.Items.OfType<TabItem>().Single( tab => tab.Tag is StudioRibbonTab.View );
-        studio.Ribbon.SelectedItem = studio.Ribbon.Items.OfType<TabItem>().Single( tab => tab.Tag is StudioRibbonTab.Typesetting );
+        OpenRibbon( StudioRibbonTab.View );
+        OpenRibbon( StudioRibbonTab.Typesetting );
         Check( panel.ShownCategory == PrintSettingCategory.Css, "A category of the open ribbon was replaced: " + panel.ShownCategory );
         Find<ToggleButton>( studio, "StudioPrintSettingsKeepCategory" ).IsChecked = true;
-        studio.Ribbon.SelectedItem = studio.Ribbon.Items.OfType<TabItem>().Single( tab => tab.Tag is StudioRibbonTab.PrintOutput );
+        OpenRibbon( StudioRibbonTab.PrintOutput );
         Check( panel.ShownCategory == PrintSettingCategory.Css, "A kept category followed the ribbon" );
         Find<ToggleButton>( studio, "StudioPrintSettingsKeepCategory" ).IsChecked = false;
-        studio.Ribbon.SelectedItem = studio.Ribbon.Items.OfType<TabItem>().Single( tab => tab.Tag is StudioRibbonTab.PageLayout );
+        OpenRibbon( StudioRibbonTab.PageLayout );
         Check( panel.ShownCategory == PrintSettingCategory.PageSetup, "The inspector did not return to Page setup: " + panel.ShownCategory );
 
         // A ribbon command reveals its setting in the inspector and moves the focus there without stating anything.
