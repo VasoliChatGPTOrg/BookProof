@@ -8,9 +8,10 @@ internal sealed record SearchSnapshot( EditingSession Session, IReadOnlyDictiona
     internal bool Complete => !Result.Truncated && Result.Unmapped == 0 && Skipped.Count == 0;
 }
 
-internal sealed class DocumentSearch
+internal sealed class DocumentSearch : IDisposable
 {
-    private readonly SemaphoreSlim _rendered = new( 1, 1 );
+    /// <summary>Rendered searches lay out whole books, so one runs at a time.</summary>
+    private readonly WorkerSlots _rendered = new( 1 );
 
     internal SearchSnapshot? Current { get; set; }
 
@@ -27,14 +28,9 @@ internal sealed class DocumentSearch
         var resources = captured.Resources;
         if ( !request.Rendered )
             return await Task.Run( () => SourceSearch.Find( inputs, request.Query, ct: ct, options: request.Settings ), ct );
-        await _rendered.WaitAsync( ct );
-        try
-        {
-            return await Task.Run( () => SourceSearch.FindRendered( inputs, request.Query, resources, ct: ct, options: request.Settings ), ct );
-        }
-        finally
-        {
-            _rendered.Release();
-        }
+        using var slot = await _rendered.EnterAsync( ct );
+        return await Task.Run( () => SourceSearch.FindRendered( inputs, request.Query, resources, ct: ct, options: request.Settings ), ct );
     }
+
+    public void Dispose() => _rendered.Dispose();
 }

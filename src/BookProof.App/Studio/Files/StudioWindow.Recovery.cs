@@ -17,11 +17,6 @@ public sealed partial class StudioWindow
     private void StartRecovery()
     {
         _recovery = RecoverySession.Start( _runtime.Recovery.Root );
-        Closed += ( _, _ ) =>
-        {
-            _recoveryWork.Dispose();
-            _recovery.Dispose();
-        };
     }
 
     /// <summary>Writes a recovery version once edits pause, so a crash loses at most the latest pause's work.</summary>

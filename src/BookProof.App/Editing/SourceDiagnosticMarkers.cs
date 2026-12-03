@@ -181,7 +181,7 @@ internal sealed class SourceDiagnosticMarkers : IBackgroundRenderer, IDisposable
         if ( _disposed )
             return;
         _disposed = true;
-        _work.Cancel();
+        _work.Dispose();
         _timer.Stop();
         _timer.Tick -= Tick;
         _editor.TextChanged -= Changed;

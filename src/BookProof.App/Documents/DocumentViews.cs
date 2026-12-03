@@ -9,7 +9,7 @@ namespace Vipl.BookProof.App.Documents;
 internal sealed class DocumentViews
 {
     private readonly Dictionary<BookSide, BookPaneViews> _panes = Enum.GetValues<BookSide>().ToDictionary( side => side, _ => new BookPaneViews() );
-    private readonly List<Action> _workspaceCleanup = [];
+    private readonly List<IDisposable> _workspaceCleanup = [];
     private BookPaneViews? _buildingPane;
 
     internal BookPaneViews this[ BookSide side ] => _panes[ side ];
@@ -39,15 +39,19 @@ internal sealed class DocumentViews
 
     internal bool IsCurrent( SourceBuffer buffer, TextEditor editor ) => this[ buffer.Side ].Editors.GetValueOrDefault( buffer.Path ) == editor;
 
-    internal void Register( Action cleanup )
+    /// <summary>Runs a cleanup when the current views are rebuilt or closed.</summary>
+    internal void Register( Action cleanup ) => Own( new Cleanup( cleanup ) );
+
+    /// <summary>Disposes an object the current views own when they are rebuilt or closed.</summary>
+    internal void Own( IDisposable owned )
     {
         if ( _buildingPane is null )
         {
-            _workspaceCleanup.Add( cleanup );
+            _workspaceCleanup.Add( owned );
         }
         else
         {
-            _buildingPane.Register( cleanup );
+            _buildingPane.Own( owned );
         }
     }
 
@@ -83,12 +87,18 @@ internal sealed class DocumentViews
             pane.Retire();
             pane.Book = null;
         }
-        foreach ( var cleanup in _workspaceCleanup )
+        foreach ( var owned in _workspaceCleanup )
         {
-            cleanup();
+            owned.Dispose();
         }
         _workspaceCleanup.Clear();
         PdfHeader = null;
+    }
+
+    /// <summary>A cleanup step that runs, in registration order with the objects the views own, when they retire.</summary>
+    private sealed class Cleanup( Action run ) : IDisposable
+    {
+        public void Dispose() => run();
     }
 }
 
@@ -114,7 +124,7 @@ internal sealed class BookPaneViews
     }
 
     private readonly Dictionary<SourceBuffer, ( int Revision, DesignDocument Model )> _sourceModels = [];
-    private readonly List<Action> _cleanup = [];
+    private readonly List<IDisposable> _cleanup = [];
     internal ScrollViewer? CodeScroll;
     internal ScrollViewer? DesignScroll;
 
@@ -142,7 +152,7 @@ internal sealed class BookPaneViews
         }
     }
 
-    internal void Register( Action cleanup ) => _cleanup.Add( cleanup );
+    internal void Own( IDisposable owned ) => _cleanup.Add( owned );
 
     internal RenderedDesignDocument OpenDesign( SourceBuffer buffer, Book? book )
     {
@@ -254,9 +264,9 @@ internal sealed class BookPaneViews
 
     internal ContentControl? Retire()
     {
-        foreach ( var cleanup in _cleanup )
+        foreach ( var owned in _cleanup )
         {
-            cleanup();
+            owned.Dispose();
         }
         _cleanup.Clear();
         var host = Host;

@@ -209,16 +209,8 @@ public sealed partial class StudioWindow : Window
             AttachActions();
             StartRecovery();
         }
-        Closed += ( _, _ ) =>
-        {
-            _draftReviewRefresh.Dispose();
-            _liveProofing.Dispose();
-            Announcer.Dispose();
-            if ( !_handedOver )
-            {
-                _runtime.Dispose();
-            }
-        };
+        // Registered after the close handlers that AttachActions adds, so the views are cleaned up before their work is released.
+        Closed += ( _, _ ) => Dispose();
     }
 
     private void ArrangeGlobalStatus( double width ) => _status.Arrange( width );

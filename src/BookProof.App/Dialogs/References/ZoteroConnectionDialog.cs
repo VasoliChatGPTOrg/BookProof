@@ -4,10 +4,11 @@ namespace Vipl.BookProof.App.Dialogs.References;
 /// Shows what Zotero Desktop answered and what to do when it cannot be read, and lets the reader connect or
 /// disconnect. It closes with true to connect, false to disconnect and null when nothing was chosen.
 /// </summary>
-internal sealed class ZoteroConnectionDialog : StudioDialog
+internal sealed class ZoteroConnectionDialog : StudioDialog, IDisposable
 {
     private readonly Func<CancellationToken, Task<ReferenceProviderState>> _check;
     private readonly CancellationTokenSource _closing = new();
+    private bool _disposed;
     private readonly TextBlock _status = StudioControls.WrappedText( UiText.ZoteroStatusChecking );
     private readonly TextBlock _instructions = StudioControls.WrappedText( "" );
     private readonly Button _connect;
@@ -31,7 +32,16 @@ internal sealed class ZoteroConnectionDialog : StudioDialog
         disconnect.IsVisible = connected;
         Content = ChoiceForm( [ DialogTitle( Title ), _status, _instructions, StudioControls.WrappedText( UiText.ZoteroReadOnlyNote ) ], null, _again, disconnect, CancelButton(), _connect );
         Opened += ( _, _ ) => Check();
-        Closed += ( _, _ ) => _closing.Cancel();
+    }
+
+    /// <summary>Closing cancels the status check in progress.</summary>
+    public void Dispose()
+    {
+        if ( _disposed )
+            return;
+        _disposed = true;
+        _closing.Cancel();
+        _closing.Dispose();
     }
 
     private void Check() => Checking = CheckAsync();

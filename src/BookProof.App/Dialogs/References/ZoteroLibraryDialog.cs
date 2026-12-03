@@ -5,7 +5,7 @@ namespace Vipl.BookProof.App.Dialogs.References;
 /// starts one search after a pause, a newer request replaces an older one, and nothing in the project changes until
 /// the dialog is confirmed. Records come only from the provider or from what it returned earlier, marked offline.
 /// </summary>
-internal sealed class ZoteroLibraryDialog : StudioDialog
+internal sealed class ZoteroLibraryDialog : StudioDialog, IDisposable
 {
     /// <summary>How long typing must pause before the library is searched.</summary>
     internal static readonly TimeSpan SearchDelay = TimeSpan.FromMilliseconds( 250 );
@@ -21,7 +21,7 @@ internal sealed class ZoteroLibraryDialog : StudioDialog
     private readonly Button _add;
     private readonly List<BibliographicItem> _shown = [];
     private readonly List<BibliographicItem> _chosen = [];
-    private CancellationTokenSource _request = new();
+    private readonly LatestOperation _requests = new();
     private bool _showing;
     private int _total;
 
@@ -53,9 +53,11 @@ internal sealed class ZoteroLibraryDialog : StudioDialog
         _search.TextChanged += ( _, _ ) => Load( true, false );
         _records.SelectionChanged += ( _, _ ) => Choose();
         Opened += ( _, _ ) => Loading = ChangeLibraryAsync();
-        Closed += ( _, _ ) => _request.Cancel();
         Update();
     }
+
+    /// <summary>Closing cancels the request in progress.</summary>
+    public void Dispose() => _requests.Dispose();
 
     private string Library => ( ( DialogOption<string> ) _library.SelectedItem! ).Value;
 
@@ -92,12 +94,7 @@ internal sealed class ZoteroLibraryDialog : StudioDialog
     }
 
     /// <summary>Cancels the request in progress and returns the token of the one that replaces it.</summary>
-    private CancellationToken Replace()
-    {
-        _request.Cancel();
-        _request = new();
-        return _request.Token;
-    }
+    private CancellationToken Replace() => _requests.Begin().Token;
 
     private async Task LoadAsync( bool typed, bool append, CancellationToken token )
     {

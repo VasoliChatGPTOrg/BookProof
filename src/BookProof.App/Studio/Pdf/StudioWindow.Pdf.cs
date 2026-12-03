@@ -352,17 +352,10 @@ public sealed partial class StudioWindow
     /// <summary>Prepares one display bitmap at a time; returns null when the render became stale while it waited.</summary>
     private async Task<Bitmap?> CreatePdfDisplayBitmapAsync( byte[] png, bool night, Func<bool> current, CancellationToken ct )
     {
-        await _pdfDisplayGate.WaitAsync( ct );
-        try
-        {
-            if ( !current() )
-                return null;
-            return await Task.Run( () => PdfDisplayBitmap.Create( png, night ), ct );
-        }
-        finally
-        {
-            _pdfDisplayGate.Release();
-        }
+        using var slot = await _pdfDisplayGate.EnterAsync( ct );
+        if ( !current() )
+            return null;
+        return await Task.Run( () => PdfDisplayBitmap.Create( png, night ), ct );
     }
 
     /// <summary>Swaps the displayed scan, releases the previous raster and restores the PDF reading position on the new page.</summary>

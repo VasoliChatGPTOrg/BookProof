@@ -238,11 +238,6 @@ public sealed partial class StudioWindow
         {
             _closed = true;
             _runtime.StyleOptimizer.Reset();
-            _inputReplacement.Dispose();
-            _reviewRefresh.Dispose();
-            _changeTypesWork.Dispose();
-            _reviewActions.Dispose();
-            _reviewBatches.Dispose();
             CancelSourceWork();
             CancelFind();
             DisposeSynchronization();

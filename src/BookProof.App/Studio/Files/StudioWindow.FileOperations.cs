@@ -167,9 +167,9 @@ public sealed partial class StudioWindow
         _liveProjectPath, Session.Project.CompatibilitySourcePath
     ];
 
-    private void RestoreFileInputs( IDisposable inputs )
+    /// <summary>Returns focus to the editor that was active before the write and performs a close that waited for it.</summary>
+    private void ResumeAfterFileWrite()
     {
-        inputs.Dispose();
         if ( !_closed && !State.PdfFocused && ( State.Editor is EditorView.Code or EditorView.Split ) && State.ActivePath is { } path && Views[ State.ActiveSide ].Editors.TryGetValue( path, out var editor ) )
         {
             editor.TextArea.Focus();
@@ -302,10 +302,14 @@ public sealed partial class StudioWindow
         }
         finally
         {
-            _fileWrites.End();
+            using ( inputs )
+            {
+                _fileWrites.End();
+            }
+
             if ( inputs is not null )
             {
-                RestoreFileInputs( inputs );
+                ResumeAfterFileWrite();
             }
         }
     }

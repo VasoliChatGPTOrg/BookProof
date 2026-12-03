@@ -15,11 +15,7 @@ public sealed partial class StudioWindow
     private void RegisterResourceCommands()
     {
         _commandRouter.Register( "replace-resource", ReplaceInspectedResourceAsync, ResourceReplacementUnavailable );
-        Closed += ( _, _ ) =>
-        {
-            _resourcePreviewWork.Dispose();
-            ShowResourcePreview( null );
-        };
+        Closed += ( _, _ ) => ShowResourcePreview( null );
     }
 
     /// <summary>Shows a binary resource's committed metadata and preview in the inspector; its bytes are only read.</summary>

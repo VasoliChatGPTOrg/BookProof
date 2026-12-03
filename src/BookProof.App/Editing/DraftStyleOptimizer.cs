@@ -71,5 +71,9 @@ internal sealed class DraftStyleOptimizer( IOptions<StudioOptions> options ) : I
         _session = null;
     }
 
-    public void Dispose() => Reset();
+    public void Dispose()
+    {
+        Reset();
+        _work.Dispose();
+    }
 }

@@ -2,7 +2,7 @@ namespace Vipl.BookProof.App.Dialogs.Typography;
 
 internal sealed record TypographyDialogRequest( string Source, int Anchor, int Active, string? Language, TypographyOptions Options );
 
-internal sealed partial class TypographyDialog : StudioDialog
+internal sealed partial class TypographyDialog : StudioDialog, IDisposable
 {
     private readonly TypographyDialogRequest _request;
     private readonly ComboBox _scope, _quotes;
@@ -73,7 +73,6 @@ internal sealed partial class TypographyDialog : StudioDialog
         _apply.Click += ( _, _ ) => Close( _result );
         Content = ScrollingForm( [ DialogTitle( UiText.TypographyCorrections ), WrappedText( UiText.TypographyCorrectionsHelp ) ], _apply, BuildFields() );
         ObserveOptions();
-        Closed += ( _, _ ) => _work.Dispose();
     }
 
     private CheckBox Toggle( string name, string label, bool value ) => Register( name, new CheckBox
@@ -105,4 +104,6 @@ internal sealed partial class TypographyDialog : StudioDialog
             _changes,
             _error );
     }
+
+    public void Dispose() => _work.Dispose();
 }

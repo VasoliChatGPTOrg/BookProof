@@ -14,7 +14,7 @@ public sealed partial class StudioWindow
             SourcePane( SourcePaneKind.Design, DesignSourceCaption, buffers.All( b => b.ReadOnly ) ? UiText.ReadOnlyOriginal : UiText.EditableSharedDraft, preview ),
             ratio => view.SplitRatio = DocumentViewState.NormalizeSplit( ratio ) );
         layout.Grid.Tag = new DocumentLocation( side, path );
-        Views.Register( layout.Dispose );
+        Views.Own( layout );
         return layout.Grid;
     }
 }

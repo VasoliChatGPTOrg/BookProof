@@ -16,6 +16,8 @@ internal class StudioDialog : Window
         NameScope.SetNameScope( this, _names );
         Classes.Add( "studio" );
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        // A dialog that owns background work implements IDisposable; closing is where it is released.
+        Closed += ( _, _ ) => ( this as IDisposable )?.Dispose();
     }
 
     protected T Register<T>( string name, T control, string? label = null ) where T : Control

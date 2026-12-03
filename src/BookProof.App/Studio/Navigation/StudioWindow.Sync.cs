@@ -289,7 +289,7 @@ public sealed partial class StudioWindow
     private string? _syncDetail;
     private readonly Dictionary<BookSide, bool> _syncReading = [];
     private Task<NavigationMap>? _navigationMapBuild;
-    private CancellationTokenSource? _navigationMapWork;
+    private readonly LatestOperation _navigationMapWork = new();
     private NavigationInput? _navigationBefore, _navigationAfter;
     private PdfTextLayer? _navigationPdf;
     internal Task SynchronizationTask = Task.CompletedTask;
@@ -373,6 +373,12 @@ public sealed partial class StudioWindow
     {
         while ( true )
         {
+            // A closed window has retired its map; work that resumes afterwards stops instead of building another.
+            if ( _closed )
+            {
+                throw new OperationCanceledException( ct );
+            }
+
             var build = CurrentNavigationMapBuild();
             if ( !build.IsCompleted && waitingStatus is not null )
             {
@@ -395,11 +401,11 @@ public sealed partial class StudioWindow
             && ReferenceEquals( pdf, _navigationPdf ) )
             return current;
         RetireNavigationMap();
-        var work = _navigationMapWork = new CancellationTokenSource();
+        var work = _navigationMapWork.Begin().Token;
         _navigationBefore = before;
         _navigationAfter = after;
         _navigationPdf = pdf;
-        return _navigationMapBuild = Task.Run( () => new NavigationMap( before, after, work.Token, pdf ), work.Token );
+        return _navigationMapBuild = Task.Run( () => new NavigationMap( before, after, work, pdf ), work );
     }
 
     /// <summary>The navigation map build that synchronization currently waits for, if any.</summary>
@@ -408,23 +414,20 @@ public sealed partial class StudioWindow
     /// <summary>Cancels the current map build and disposes its map once the build has finished; callers waiting for it build again.</summary>
     private void RetireNavigationMap()
     {
-        if ( _navigationMapBuild is not { } build || _navigationMapWork is not { } work )
+        if ( _navigationMapBuild is not { } build )
             return;
-        work.Cancel();
+        _navigationMapWork.Cancel();
         _ = build.ContinueWith( finished =>
         {
             if ( finished.IsCompletedSuccessfully )
             {
                 finished.Result.Dispose();
             }
-
-            work.Dispose();
         },
             CancellationToken.None,
             TaskContinuationOptions.ExecuteSynchronously,
             TaskScheduler.Default );
         _navigationMapBuild = null;
-        _navigationMapWork = null;
         _navigationBefore = _navigationAfter = null;
         _navigationPdf = null;
     }

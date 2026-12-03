@@ -6,7 +6,7 @@ internal sealed record ImageDialogRequest( SourceImageTarget Target, string? Pat
 
 internal sealed record ImageDialogChoice( ImageEdit Image, ImageAsset? Asset = null );
 
-internal sealed class SourceImageDialog : StudioDialog
+internal sealed class SourceImageDialog : StudioDialog, IDisposable
 {
     private readonly IWorkspaceStorage _storage;
     private readonly bool _canSet;
@@ -57,7 +57,6 @@ internal sealed class SourceImageDialog : StudioDialog
             RefreshActions();
         };
         Content = Layout( request.CanSet );
-        Closed += ( _, _ ) => _load.Dispose();
         RefreshActions();
     }
 
@@ -134,4 +133,6 @@ internal sealed class SourceImageDialog : StudioDialog
             return value;
         throw new InvalidDataException( Vipl.BookProof.Core.Localization.ErrorText.ImageDimensionsMustBePositive );
     }
+
+    public void Dispose() => _load.Dispose();
 }

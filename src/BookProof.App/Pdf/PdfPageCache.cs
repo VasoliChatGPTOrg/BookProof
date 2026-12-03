@@ -17,7 +17,7 @@ internal sealed class PdfPageCache : IDisposable
     private readonly Dictionary<int, ( byte[] Bytes, LinkedListNode<int> Node )> _cache = [];
     private readonly LinkedList<int> _recent = [];
     private readonly Dictionary<int, Task<byte[]>> _pending = [];
-    private readonly SemaphoreSlim _workers;
+    private readonly WorkerSlots _workers;
     private ImmutableArray<byte> _source;
     private CancellationTokenSource _queuedRenders = new();
     private int _epoch;
@@ -34,7 +34,7 @@ internal sealed class PdfPageCache : IDisposable
         _render = render ?? ( ( source, page ) => RenderPage( source, page, options.PreviewDpi ) );
         _maxPages = options.CachedPages;
         _maxBytes = options.CacheBytes;
-        _workers = new( options.ConcurrentRenders, options.ConcurrentRenders );
+        _workers = new( options.ConcurrentRenders );
     }
 
     internal void Bind( ImmutableArray<byte> source )
@@ -75,9 +75,8 @@ internal sealed class PdfPageCache : IDisposable
     {
         try
         {
-            await _workers.WaitAsync( cancellationToken );
-            var rendering = Task.Run( () => _render( source, page ), cancellationToken );
-            _ = rendering.ContinueWith( ReleaseWorker, CancellationToken.None, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default );
+            var rendering = RenderInSlotAsync( source, page, cancellationToken );
+            _ = rendering.ContinueWith( ObserveAbandonedFailure, CancellationToken.None, TaskContinuationOptions.OnlyOnFaulted | TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default );
             var png = await rendering.WaitAsync( cancellationToken );
             if ( !_disposed && epoch == _epoch && source == _source && png.LongLength <= _maxBytes )
             {
@@ -110,12 +109,15 @@ internal sealed class PdfPageCache : IDisposable
         }
     }
 
-    /// <summary>Frees the worker slot when native work really ends and observes failures of abandoned renders.</summary>
-    private void ReleaseWorker( Task rendering )
+    /// <summary>Holds a worker slot until the native render really ends, even when its caller stopped waiting.</summary>
+    private async Task<byte[]> RenderInSlotAsync( ImmutableArray<byte> source, int page, CancellationToken cancellationToken )
     {
-        _ = rendering.Exception;
-        _workers.Release();
+        using var worker = await _workers.EnterAsync( cancellationToken );
+        return await Task.Run( () => _render( source, page ), cancellationToken );
     }
+
+    /// <summary>Observes the failure of a render whose caller stopped waiting for it.</summary>
+    private static void ObserveAbandonedFailure( Task rendering ) => _ = rendering.Exception;
 
     private static byte[] RenderPage( ImmutableArray<byte> source, int page, int previewDpi )
     {
@@ -131,6 +133,7 @@ internal sealed class PdfPageCache : IDisposable
             return;
         _disposed = true;
         RetireSource();
+        _workers.Dispose();
     }
 
     private void RetireSource()

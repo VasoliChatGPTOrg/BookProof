@@ -9,7 +9,11 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<LinkEdit?> LinkAsync( Window owner, LinkDialogRequest request ) => new SourceLinkDialog( request ).ShowDialog<LinkEdit?>( owner );
 
-    public Task<ImageDialogChoice?> ImageAsync( Window owner, ImageDialogRequest request ) => new SourceImageDialog( storage, request ).ShowDialog<ImageDialogChoice?>( owner );
+    public async Task<ImageDialogChoice?> ImageAsync( Window owner, ImageDialogRequest request )
+    {
+        using var dialog = new SourceImageDialog( storage, request );
+        return await dialog.ShowDialog<ImageDialogChoice?>( owner );
+    }
 
     public Task<TableEdit?> TableAsync( Window owner, SourceTableTarget target, TableOperation initial ) => new SourceTableDialog( target, initial ).ShowDialog<TableEdit?>( owner );
 
@@ -19,7 +23,11 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<PasteMode?> PasteAsync( Window owner, SanitizedClipboard content ) => new PasteDialog( content ).ShowDialog<PasteMode?>( owner );
 
-    public Task<TypographyPreview?> TypographyAsync( Window owner, TypographyDialogRequest request ) => new TypographyDialog( request ).ShowDialog<TypographyPreview?>( owner );
+    public async Task<TypographyPreview?> TypographyAsync( Window owner, TypographyDialogRequest request )
+    {
+        using var dialog = new TypographyDialog( request );
+        return await dialog.ShowDialog<TypographyPreview?>( owner );
+    }
 
     public Task<HistoryDirection?> HistoryAsync( Window owner, HistoryOverview overview ) => new HistoryDialog( overview ).ShowDialog<HistoryDirection?>( owner );
 

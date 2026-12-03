@@ -10,7 +10,11 @@ internal sealed class ResourcePreview : IDisposable
     private const float FontSampleSize = 28;
     private const float FontSampleInset = 12;
 
-    private ResourcePreview( Bitmap? image, string description ) => ( Image, Description ) = ( image, description );
+    private ResourcePreview( Bitmap? image, string description )
+    {
+        Image = image;
+        Description = description;
+    }
 
     internal Bitmap? Image { get; }
 
@@ -26,9 +30,20 @@ internal sealed class ResourcePreview : IDisposable
 
     private static ResourcePreview ImagePreview( ImmutableArray<byte> bytes )
     {
-        if ( DesignImages.Decode( bytes ) is not { } image )
-            return new( null, UiText.TheseBytesAreNotAReadableImage );
-        return new( image, UiText.Format( UiText.ImagePixelSize, image.PixelSize.Width, image.PixelSize.Height ) );
+        // The preview owns the image once it exists; until then a failure releases it.
+        var image = DesignImages.Decode( bytes );
+        try
+        {
+            if ( image is null )
+                return new( null, UiText.TheseBytesAreNotAReadableImage );
+            var preview = new ResourcePreview( image, UiText.Format( UiText.ImagePixelSize, image.PixelSize.Width, image.PixelSize.Height ) );
+            image = null;
+            return preview;
+        }
+        finally
+        {
+            image?.Dispose();
+        }
     }
 
     private static ResourcePreview FontPreview( ImmutableArray<byte> bytes )
@@ -55,7 +70,7 @@ internal sealed class ResourcePreview : IDisposable
         using var encoded = image.Encode( SKEncodedImageFormat.Png, 100 );
         using var output = encoded.AsStream();
         var style = typeface.FontStyle;
-        return new( new Bitmap( output ), UiText.Format( UiText.FontPreviewDetails, typeface.FamilyName, style.Weight, style.Width, SlantLabel( style.Slant ), typeface.GlyphCount ) );
+        return new ResourcePreview( new Bitmap( output ), UiText.Format( UiText.FontPreviewDetails, typeface.FamilyName, style.Weight, style.Width, SlantLabel( style.Slant ), typeface.GlyphCount ) );
     }
 
     private static string SlantLabel( SKFontStyleSlant slant ) => slant switch

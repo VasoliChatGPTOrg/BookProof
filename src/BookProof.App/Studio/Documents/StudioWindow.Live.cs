@@ -548,6 +548,7 @@ public sealed partial class StudioWindow
     private void AttachSplitPreviewRefresh( SourceBuffer[] buffers, ContentControl preview, TextBlock validity )
     {
         var work = new LatestOperation();
+        Views.Own( work );
         void RefreshPreview( object? sender, EventArgs args )
         {
             if ( ReferenceEquals( sender, _designChanging ) )
@@ -562,7 +563,6 @@ public sealed partial class StudioWindow
 
         Views.Register( () =>
         {
-            work.Dispose();
             foreach ( var buffer in buffers )
             {
                 buffer.Changed -= RefreshPreview;

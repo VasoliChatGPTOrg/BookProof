@@ -18,7 +18,7 @@ internal delegate Task<IReadOnlyList<PlaceMatch>> PlaceSearch( string query, Sea
 /// Command search, and with a place search Search Everywhere: one query lists commands first and then text, structure, file and
 /// change matches, filtered by a category strip that keeps the query. Enter runs a command or returns the chosen place.
 /// </summary>
-internal sealed class CommandPaletteWindow : StudioDialog
+internal sealed class CommandPaletteWindow : StudioDialog, IDisposable
 {
     internal TextBox Query { get; }
     internal ListBox Results { get; }
@@ -79,7 +79,6 @@ internal sealed class CommandPaletteWindow : StudioDialog
             Query.Focus();
             Query.SelectAll();
         };
-        Closed += ( _, _ ) => _placeWork.Cancel();
         Refresh();
     }
 
@@ -265,4 +264,6 @@ internal sealed class CommandPaletteWindow : StudioDialog
         }, 0, 2 );
         return row;
     }
+
+    public void Dispose() => _placeWork.Dispose();
 }

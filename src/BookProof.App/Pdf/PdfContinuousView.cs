@@ -235,10 +235,9 @@ internal sealed class PdfContinuousView : IDisposable
 
     private void Release( int page )
     {
-        if ( _pending.Remove( page, out var work ) )
-        {
-            work.Cancel();
-        }
+        // RenderAsync owns each token source and disposes it when the render ends; releasing a page only cancels it.
+        _pending.GetValueOrDefault( page )?.Cancel();
+        _pending.Remove( page );
 
         if ( _images[ page - 1 ].Source is IDisposable raster )
         {

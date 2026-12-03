@@ -54,6 +54,7 @@ internal sealed partial class GuiSuite : IDisposable
         ShellAndSources();
         RibbonMigration();
         PreferenceStoreChecks();
+        WindowDisposalChecks();
         LayoutReport();
         ReferencesRibbon();
         ImportReferencesChecks();

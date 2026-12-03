@@ -11,7 +11,7 @@ public sealed partial class StudioWindow
     private async Task ConnectZoteroAsync()
     {
         var zotero = _runtime.Zotero;
-        var dialog = new ZoteroConnectionDialog( zotero.Connected, zotero.CheckAsync );
+        using var dialog = new ZoteroConnectionDialog( zotero.Connected, zotero.CheckAsync );
         if ( await dialog.ShowDialog<bool?>( this ) is not { } connect || _closed )
             return;
         zotero.Remember( connect );
@@ -40,7 +40,7 @@ public sealed partial class StudioWindow
         }
 
         var project = session.Project.Citations;
-        var dialog = new ZoteroLibraryDialog( zotero.Reader, libraries, project.Items.Select( item => item.Key ).ToHashSet() );
+        using var dialog = new ZoteroLibraryDialog( zotero.Reader, libraries, project.Items.Select( item => item.Key ).ToHashSet() );
         if ( await dialog.ShowDialog<BibliographicItem[]?>( this ) is not { Length: > 0 } chosen || !Current() )
             return;
         var preview = new ReferenceImport( [ .. chosen ], 0 ).Preview( project, work.Token );

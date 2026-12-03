@@ -175,7 +175,7 @@ public sealed partial class StudioWindow
         _pdfInspection.Retry.IsVisible = loaded && _scan.RenderError is not null;
     }
 
-    private readonly SemaphoreSlim _pdfDisplayGate = new( 1, 1 );
+    private readonly WorkerSlots _pdfDisplayGate = new( 1 );
 
     private MenuItem PdfMenuItem( string id, string label, bool check = false )
     {

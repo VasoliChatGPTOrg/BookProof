@@ -76,3 +76,12 @@ dotnet_naming_rule.visible_members_are_pascal_case.style = pascal_case
 dotnet_naming_rule.visible_members_are_pascal_case.severity = warning
 dotnet_naming_symbols.visible_members.applicable_kinds = method, property, event
 dotnet_naming_symbols.visible_members.applicable_accessibilities = public, internal, protected, protected_internal
+
+# Disposal ownership (TD-38): a type that owns disposable fields disposes them, and a local that is created
+# disposable is disposed or handed to an owner. Passing it to a constructor or a registry transfers ownership.
+[src/BookProof.App/**.cs]
+dotnet_diagnostic.CA1001.severity = warning
+dotnet_diagnostic.CA2000.severity = warning
+dotnet_diagnostic.CA2213.severity = warning
+dotnet_code_quality.CA2000.dispose_ownership_transfer_at_constructor = true
+dotnet_code_quality.CA2000.dispose_ownership_transfer_at_method_call = true

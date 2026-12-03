@@ -90,7 +90,7 @@ public sealed partial class StudioWindow
         if ( flow.DeferredBlocks.Count > 0 )
         {
             var viewport = new DesignViewport( flow, scroll, Options.Design.OverscanViewports );
-            Views.Register( viewport.Dispose );
+            Views.Own( viewport );
         }
 
         if ( !State.ShowRuler )
