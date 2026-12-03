@@ -15,5 +15,9 @@
   <ItemGroup>
     <ProjectReference Include="../BookProof.SingleView/BookProof.SingleView.csproj" />
     <PackageReference Include="Avalonia.iOS" Version="$(AvaloniaVersion)" />
+    <!-- The native graphics and PDF libraries of this platform, at the releases every other head carries. -->
+    <PackageReference Include="SkiaSharp.NativeAssets.iOS" Version="$(SkiaSharpVersion)" />
+    <PackageReference Include="HarfBuzzSharp.NativeAssets.iOS" Version="$(HarfBuzzSharpVersion)" />
+    <PackageReference Include="bblanchon.PDFium.iOS" Version="$(PdfiumVersion)" />
   </ItemGroup>
 </Project>
