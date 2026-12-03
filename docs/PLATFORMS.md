@@ -111,6 +111,16 @@ separate result for each installed Playwright engine. Engines unavailable on the
 reported as skipped. Chromium records V8 heap and backing-storage use before opening a larger EPUB
 and after its title appears in the workspace. The `smoke.json` artifact records those counters
 and both the compressed and uncompressed fixture sizes.
+
+[Build 728](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47077808634/job/144181099963)
+passed the document workflow in Chromium, Firefox and WebKit, plus four viewport checks.
+In Chromium the 41-chapter fixture measured 56,420 bytes compressed and 10,571,367 bytes
+uncompressed. The reported V8 heap was 10 MiB before opening and 11 MiB when the book
+title appeared. Backing storage was 1 MiB at both samples. The values are rounded V8
+counters for the page and its backing storage. Renderer process memory and native allocations
+are outside these counters.
+
+
 `dotnet publish src/BookProof.Android -c Release` needs
 the `android` workload, a JDK and the Android SDK; `dotnet build src/BookProof.iOS` needs macOS with
 Xcode and the `ios` workload, and a device build additionally needs the owner's signing identity.
