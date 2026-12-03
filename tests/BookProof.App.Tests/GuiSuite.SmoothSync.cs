@@ -71,9 +71,68 @@ internal sealed partial class GuiSuite
                 $"The follower waited for the scrolling to stop: moved during scroll {movedDuringScroll}, {follower.Offset.Y:0} vs {FollowerTarget( studio ):0}" );
             studio.CloseTestSession();
         } );
+
+        Test( "Cancelling a smooth synchronization stops its follower where it is and leaves the next synchronization in charge",
+            () =>
+        {
+            var ( studio, leader, follower ) = OpenLockedDesignBooks();
+            var start = follower.Offset.Y;
+            WheelOver( studio, leader );
+            leader.Offset = new( 0, leader.Viewport.Height * 2.5 );
+            PumpFramesUntil( () => Math.Abs( follower.Offset.Y - start ) > 1 );
+            var cancelledAt = follower.Offset.Y;
+            var remaining = Math.Abs( FollowerTarget( studio ) - cancelledAt );
+
+            // Choosing the synchronization group again cancels the running synchronization.
+            Execute( studio, "sync-books" );
+            PumpFramesFor( SmoothSyncCancelObservation );
+            Check( Math.Abs( cancelledAt - start ) > 1 && remaining > 1 && follower.Offset.Y == cancelledAt,
+                $"The cancelled motion kept moving the follower: {start:0} → {cancelledAt:0} at cancel → {follower.Offset.Y:0}, {remaining:0} short of its target" );
+
+            WheelOver( studio, leader );
+            leader.Offset = new( 0, leader.Viewport.Height * .5 );
+            SettleSynchronization( studio );
+            PumpFramesFor( SmoothSyncCancelObservation );
+            Check( Math.Abs( follower.Offset.Y - FollowerTarget( studio ) ) < 1,
+                $"The next synchronization did not decide the follower's position: {follower.Offset.Y:0} vs {FollowerTarget( studio ):0}" );
+            studio.CloseTestSession();
+        } );
     }
 
     /// <summary>Leader scroll steps closer together than the synchronization interval, which only a pause ends when it debounces.</summary>
     private const int SmoothSyncScrollSteps = 16;
     private static readonly TimeSpan SmoothSyncScrollInterval = TimeSpan.FromMilliseconds( 40 );
+
+    /// <summary>How long a cancelled motion is watched for further frames, many times the animator's frame interval.</summary>
+    private static readonly TimeSpan SmoothSyncCancelObservation = TimeSpan.FromMilliseconds( 300 );
+
+    /// <summary>The longest a test waits for a smooth follower to start moving.</summary>
+    private static readonly TimeSpan SmoothSyncStartTimeout = TimeSpan.FromSeconds( 10 );
+
+    /// <summary>Runs animation frames until <paramref name="condition"/> holds; fails after <see cref="SmoothSyncStartTimeout"/>.</summary>
+    private static void PumpFramesUntil( Func<bool> condition )
+    {
+        var watch = System.Diagnostics.Stopwatch.StartNew();
+        while ( !condition() )
+        {
+            if ( watch.Elapsed > SmoothSyncStartTimeout )
+            {
+                throw new TimeoutException( "The smooth synchronization did not start moving its follower." );
+            }
+
+            Dispatcher.UIThread.RunJobs();
+            Thread.Sleep( 1 );
+        }
+    }
+
+    /// <summary>Runs every animation frame that becomes due within <paramref name="duration"/>.</summary>
+    private static void PumpFramesFor( TimeSpan duration )
+    {
+        var watch = System.Diagnostics.Stopwatch.StartNew();
+        while ( watch.Elapsed < duration )
+        {
+            Dispatcher.UIThread.RunJobs();
+            Thread.Sleep( 1 );
+        }
+    }
 }
