@@ -70,6 +70,7 @@ internal sealed partial class GuiSuite : IDisposable
         DesignTextContextMenu();
         DockDropPreview();
         InspectorValueSources();
+        WorkspaceSwitching();
         RibbonIconGrid();
         RibbonIconsAndTips();
         NotesPanel();

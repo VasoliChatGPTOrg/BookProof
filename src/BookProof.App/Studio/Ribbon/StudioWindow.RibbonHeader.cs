@@ -90,8 +90,14 @@ public sealed partial class StudioWindow
         return _tabOverflow;
     }
 
-    /// <summary>Compare is a contextual tab: it exists in the header only while the comparison workspace is open.</summary>
-    private bool RibbonTabAvailable( TabItem tab ) => !Equals( tab.Tag, StudioRibbonTab.Compare ) || State.Mode == WorkMode.Compare;
+    /// <summary>
+    /// The open workspace decides which ribbons exist: Compare, for one, only while the comparison workspace is open.
+    /// Contextual tabs follow the selection in every workspace.
+    /// </summary>
+    private bool RibbonTabAvailable( TabItem tab ) => _contextTabs.Contains( tab ) || tab.Tag is StudioRibbonTab id && ActiveWorkspace.Offers( id );
+
+    /// <summary>Whether the tab has a place in the header; the workspace's other tabs open from More tabs.</summary>
+    private bool RibbonTabPlaced( TabItem tab ) => _contextTabs.Contains( tab ) || tab.Tag is StudioRibbonTab id && ActiveWorkspace.Tabs.Contains( id );
 
     private void FitRibbonHeader()
     {
@@ -117,8 +123,9 @@ public sealed partial class StudioWindow
                 text.Measure( Size.Infinity );
                 _tabWidths[ tab ] = Math.Ceiling( text.DesiredSize.Width + StudioLayout.Metric<Thickness>( "Ribbon.TabPadding" ).Left * 2 + 5 );
             }
-            var total = tabs.Sum( tab => _tabWidths[ tab ] );
-            var overflow = total > budget;
+            bool Shown( TabItem tab ) => RibbonTabPlaced( tab ) || ReferenceEquals( Ribbon.SelectedItem, tab );
+            var total = tabs.Where( Shown ).Sum( tab => _tabWidths[ tab ] );
+            var overflow = total > budget || !tabs.All( Shown );
             if ( overflow )
             {
                 budget -= StudioLayout.Number( "Ribbon.CaptionWidth" );
@@ -127,7 +134,7 @@ public sealed partial class StudioWindow
             foreach ( var tab in tabs )
             {
                 var active = ReferenceEquals( Ribbon.SelectedItem, tab );
-                tab.IsVisible = active || used + _tabWidths[ tab ] <= budget;
+                tab.IsVisible = active || RibbonTabPlaced( tab ) && used + _tabWidths[ tab ] <= budget;
                 if ( tab.IsVisible && !active )
                 {
                     used += _tabWidths[ tab ];
@@ -208,7 +215,7 @@ public sealed partial class StudioWindow
             {
                 if ( ReferenceEquals( tab, Ribbon.SelectedItem ) )
                 {
-                    SelectRibbonTab( WorkspaceTabs.DefaultRibbon( State.Mode ) );
+                    SelectRibbonTab( ActiveWorkspace.First );
                 }
                 Ribbon.Items.Remove( tab );
             }

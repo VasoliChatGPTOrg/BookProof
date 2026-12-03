@@ -7731,4 +7731,58 @@ Suggestion: {4}</value>
   <data name="PropertySourceRule" xml:space="preserve">
     <value>Set by {0} in {1}, line {2}: {3}</value>
   </data>
+  <data name="WorkspaceEditTitle" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="WorkspaceCompareTitle" xml:space="preserve">
+    <value>Compare</value>
+  </data>
+  <data name="WorkspaceReadingTitle" xml:space="preserve">
+    <value>Reading</value>
+  </data>
+  <data name="WorkspacePrintTitle" xml:space="preserve">
+    <value>Print / Typesetting</value>
+  </data>
+  <data name="WorkspaceStructureTitle" xml:space="preserve">
+    <value>Structure</value>
+  </data>
+  <data name="WorkspaceReviewTitle" xml:space="preserve">
+    <value>Review / Proofing</value>
+  </data>
+  <data name="WorkspacePublishingTitle" xml:space="preserve">
+    <value>Publishing</value>
+  </data>
+  <data name="WorkspaceStylesTitle" xml:space="preserve">
+    <value>Styles / Typography</value>
+  </data>
+  <data name="WorkspaceReferencesTitle" xml:space="preserve">
+    <value>References / Research</value>
+  </data>
+  <data name="WorkspaceAccessibilityTitle" xml:space="preserve">
+    <value>Accessibility</value>
+  </data>
+  <data name="WorkspaceAutomationTitle" xml:space="preserve">
+    <value>Automation</value>
+  </data>
+  <data name="WorkspaceDesignerTitle" xml:space="preserve">
+    <value>Workspace Designer</value>
+  </data>
+  <data name="WorkspaceCommandTitle" xml:space="preserve">
+    <value>{0} workspace</value>
+  </data>
+  <data name="Workspaces" xml:space="preserve">
+    <value>Workspaces</value>
+  </data>
+  <data name="CurrentWorkspaceFormat" xml:space="preserve">
+    <value>{0} · current</value>
+  </data>
+  <data name="WorkspaceOpened" xml:space="preserve">
+    <value>{0} workspace opened. Drafts, history and reading positions are unchanged.</value>
+  </data>
+  <data name="WorkspaceAlreadyOpen" xml:space="preserve">
+    <value>The {0} workspace is already open.</value>
+  </data>
+  <data name="WorkspacePickerHelp" xml:space="preserve">
+    <value>Workspace: {0}. Layout: {1}.</value>
+  </data>
 </root>

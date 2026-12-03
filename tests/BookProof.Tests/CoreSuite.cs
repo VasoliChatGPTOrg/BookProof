@@ -77,6 +77,7 @@ internal sealed partial class CoreSuite
         await DesignOriginChecks();
         await TypographyFindingChecks();
         await BookmarkChecks();
+        await WorkspaceCatalogChecks();
         await FootnoteComparison();
         await StyleUsageChecks();
         await ReviewActions();

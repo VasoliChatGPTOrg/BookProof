@@ -13,6 +13,8 @@ public sealed partial class WorkspaceState
 
         var state = RestoreSettings( saved, after, fallbackMode );
         ReconcileModeAndSide( state, before, after );
+        state.Workspace = WorkspaceCatalog.Active( saved?.Workspace, state.Mode );
+        state.Surfaces = WorkspaceCatalog.Normalize( saved?.Surfaces );
         state.PdfView = RestorePdfView( saved?.PdfView, hasPdf );
         var active = state.ActiveSide == BookSide.Original ? before : after;
         if ( active is null || !IsTextResource( active, state.ActivePath ) )

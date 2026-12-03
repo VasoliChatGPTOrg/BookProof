@@ -96,7 +96,7 @@ public sealed partial class StudioWindow
         return button;
     }
 
-    private StudioRibbonTab SelectedRibbonTab => SelectedTab( Ribbon, WorkspaceTabs.DefaultRibbon( State.Mode ) );
+    private StudioRibbonTab SelectedRibbonTab => SelectedTab( Ribbon, ActiveWorkspace.First );
 
     private void SelectRibbonTab( StudioRibbonTab tab )
     {
@@ -104,7 +104,7 @@ public sealed partial class StudioWindow
         var selected = Ribbon.Items.OfType<TabItem>().FirstOrDefault( item => Equals( item.Tag, tab ) && RibbonTabAvailable( item ) );
         if ( selected is null )
         {
-            SelectTab( Ribbon, WorkspaceTabs.DefaultRibbon( State.Mode ) );
+            SelectTab( Ribbon, ActiveWorkspace.First );
             return;
         }
         selected.IsVisible = true;

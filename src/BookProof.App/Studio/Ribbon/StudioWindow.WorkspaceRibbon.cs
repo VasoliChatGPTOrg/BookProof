@@ -1,3 +1,5 @@
+using Avalonia.VisualTree;
+
 namespace BookProof.App;
 
 public sealed partial class StudioWindow
@@ -295,6 +297,16 @@ public sealed partial class StudioWindow
                     Classes = { "studio-gallery-header" },
                     Children =
                     {
+                        Text( UiText.Workspaces, "strong" ),
+                        Text( UiText.Format( UiText.CurrentWorkspaceFormat, WorkspaceTitle( State.ActiveWorkspace ) ), "muted" )
+                    }
+                },
+                WorkspaceChoices( flyout ),
+                new StackPanel
+                {
+                    Classes = { "studio-gallery-header" },
+                    Children =
+                    {
                         Text( UiText.WorkspaceLayouts, "strong" ),
                         Text( string.Format( System.Globalization.CultureInfo.CurrentCulture, UiText.CurrentLayoutFormat, choices.First( choice => choice.Id == active ).Title ), "muted" )
                     }
@@ -358,6 +370,13 @@ public sealed partial class StudioWindow
     private void ShowActiveLayoutName()
     {
         var active = ActiveLayout();
-        _layoutName.Text = LayoutChoices().First( choice => choice.Id == active ).Title;
+        var layout = LayoutChoices().First( choice => choice.Id == active ).Title;
+        var workspace = State.ActiveWorkspace;
+        // Edit and Compare are told apart by their layouts; every other workspace is named itself.
+        _layoutName.Text = workspace is WorkspaceKind.Edit or WorkspaceKind.Compare ? layout : WorkspaceTitle( workspace );
+        if ( _layoutName.GetVisualAncestors().OfType<Button>().FirstOrDefault() is { } picker )
+        {
+            Avalonia.Automation.AutomationProperties.SetHelpText( picker, UiText.Format( UiText.WorkspacePickerHelp, WorkspaceTitle( workspace ), layout ) );
+        }
     }
 }

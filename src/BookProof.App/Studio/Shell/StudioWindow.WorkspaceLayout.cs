@@ -764,6 +764,7 @@ public sealed partial class StudioWindow
     {
         RegisterLayoutAndAppearanceCommands();
         RegisterWorkModeCommands();
+        RegisterWorkspaces();
         RegisterDocumentTabCommands();
         RegisterPanelCommands();
     }
@@ -803,19 +804,26 @@ public sealed partial class StudioWindow
     /// </summary>
     private async Task StartComparisonAsync()
     {
-        if ( Session.Project.After is not null && Session.Project.Before is null && Session.Project.PdfContent.IsDefault )
+        if ( await ComparisonSourcesReadyAsync() )
         {
-            await ChooseBookSourceAsync( BookSide.Original );
-            if ( _closed )
-                return;
-            if ( Session.Project.Before is null )
-            {
-                GlobalStatus.Text = UiText.ComparisonNeedsAnOriginal;
-                return;
-            }
+            await SwitchWorkModeAsync( WorkMode.Compare );
         }
+    }
 
-        await SwitchWorkModeAsync( WorkMode.Compare );
+    /// <summary>Whether there is something to compare the revision with, after asking for the original when there is not.</summary>
+    private async Task<bool> ComparisonSourcesReadyAsync()
+    {
+        if ( Session.Project.After is null || Session.Project.Before is not null || !Session.Project.PdfContent.IsDefault )
+            return true;
+        await ChooseBookSourceAsync( BookSide.Original );
+        if ( _closed )
+            return false;
+        if ( Session.Project.Before is null )
+        {
+            GlobalStatus.Text = UiText.ComparisonNeedsAnOriginal;
+            return false;
+        }
+        return true;
     }
 
     private async Task SwitchWorkModeAsync( WorkMode mode, bool? threeWay = null )

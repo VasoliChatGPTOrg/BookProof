@@ -27,7 +27,7 @@ internal sealed partial class GuiSuite
         var panel = ( Flyout ) picker.Flyout!;
         panel.ShowAt( picker );
         Dispatcher.UIThread.RunJobs();
-        var rows = ( ( Control ) panel.Content! ).GetLogicalDescendants().OfType<Button>().ToArray();
+        var rows = ( ( Control ) panel.Content! ).GetLogicalDescendants().OfType<Button>().Where( row => !row.Classes.Contains( "studio-workspace-choice" ) ).ToArray();
         var offered = rows.Select( row => ( string ) row.Tag! ).ToArray();
         string[] presets = [ "layout-edit", "layout-reading", "layout-source", "layout-proofreading", "layout-compare", "layout-pdf", "layout-validation", "layout-save-as", "layout-manage", "layout-reset", "maximize-editor" ];
         Check( presets.SequenceEqual( offered ), "The picker panel does not list the layouts and their actions in the designed order: " + string.Join( ", ", offered ) );

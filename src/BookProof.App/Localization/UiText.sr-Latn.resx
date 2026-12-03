@@ -7731,4 +7731,58 @@ Predlog: {4}</value>
   <data name="PropertySourceRule" xml:space="preserve">
     <value>Zadaje {0} u {1}, red {2}: {3}</value>
   </data>
+  <data name="WorkspaceEditTitle" xml:space="preserve">
+    <value>Uređivanje</value>
+  </data>
+  <data name="WorkspaceCompareTitle" xml:space="preserve">
+    <value>Poređenje</value>
+  </data>
+  <data name="WorkspaceReadingTitle" xml:space="preserve">
+    <value>Čitanje</value>
+  </data>
+  <data name="WorkspacePrintTitle" xml:space="preserve">
+    <value>Štampa / Prelom</value>
+  </data>
+  <data name="WorkspaceStructureTitle" xml:space="preserve">
+    <value>Struktura</value>
+  </data>
+  <data name="WorkspaceReviewTitle" xml:space="preserve">
+    <value>Pregled / Lektura</value>
+  </data>
+  <data name="WorkspacePublishingTitle" xml:space="preserve">
+    <value>Objavljivanje</value>
+  </data>
+  <data name="WorkspaceStylesTitle" xml:space="preserve">
+    <value>Stilovi / Tipografija</value>
+  </data>
+  <data name="WorkspaceReferencesTitle" xml:space="preserve">
+    <value>Reference / Istraživanje</value>
+  </data>
+  <data name="WorkspaceAccessibilityTitle" xml:space="preserve">
+    <value>Pristupačnost</value>
+  </data>
+  <data name="WorkspaceAutomationTitle" xml:space="preserve">
+    <value>Automatizacija</value>
+  </data>
+  <data name="WorkspaceDesignerTitle" xml:space="preserve">
+    <value>Dizajner radnih prostora</value>
+  </data>
+  <data name="WorkspaceCommandTitle" xml:space="preserve">
+    <value>Radni prostor {0}</value>
+  </data>
+  <data name="Workspaces" xml:space="preserve">
+    <value>Radni prostori</value>
+  </data>
+  <data name="CurrentWorkspaceFormat" xml:space="preserve">
+    <value>{0} · trenutni</value>
+  </data>
+  <data name="WorkspaceOpened" xml:space="preserve">
+    <value>Otvoren je radni prostor {0}. Nacrti, istorija i pozicije čitanja nisu promenjeni.</value>
+  </data>
+  <data name="WorkspaceAlreadyOpen" xml:space="preserve">
+    <value>Radni prostor {0} je već otvoren.</value>
+  </data>
+  <data name="WorkspacePickerHelp" xml:space="preserve">
+    <value>Radni prostor: {0}. Raspored: {1}.</value>
+  </data>
 </root>

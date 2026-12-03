@@ -192,31 +192,31 @@ public sealed partial class StudioWindow
         } );
     }
 
-    private void RegisterRibbonLayouts()
+    private void RegisterRibbonLayouts() =>
+        _commandRouter.Register( [ "layout-reading", "layout-source", "layout-proofreading", "layout-validation", "layout-custom" ], OpenEditingArrangementAsync, _ => RevisionUnavailable() );
+
+    /// <summary>Opens one arrangement of the editing workspace: its panels, its editor view and the tools the task uses.</summary>
+    private async Task OpenEditingArrangementAsync( string id )
     {
-        _commandRouter.Register( [ "layout-reading", "layout-source", "layout-proofreading", "layout-validation", "layout-custom" ],
-            async id =>
+        if ( id == "layout-custom" )
         {
-            if ( id == "layout-custom" )
+            await ChangeWorkspaceLayoutAsync( WorkspaceLayouts.Current( State ) switch
             {
-                await ChangeWorkspaceLayoutAsync( WorkspaceLayouts.Current( State ) switch
-                {
-                    WorkspaceLayoutKind.PdfCompare => "layout-pdf",
-                    WorkspaceLayoutKind.Compare => "layout-compare",
-                    _ => "layout-edit"
-                } );
-                return;
-            }
-            await ChangeWorkspaceLayoutAsync( EditingLayout );
-            RememberEditingArrangement( id );
-            await SetActiveEditorAsync( id == "layout-source" ? EditorView.Code : EditorView.Design );
-            if ( id is "layout-proofreading" or "layout-validation" )
-            {
-                SelectRibbonTab( id == "layout-proofreading" ? StudioRibbonTab.Proofing : StudioRibbonTab.Epub );
-                await FocusToolAsync( id == "layout-proofreading" ? "issues" : WorkspaceDockingState.ValidationPane );
-            }
-            ShowActiveLayoutName();
-        },
-            _ => RevisionUnavailable() );
+                WorkspaceLayoutKind.PdfCompare => "layout-pdf",
+                WorkspaceLayoutKind.Compare => "layout-compare",
+                _ => "layout-edit"
+            } );
+            return;
+        }
+
+        await ChangeWorkspaceLayoutAsync( EditingLayout );
+        RememberEditingArrangement( id );
+        await SetActiveEditorAsync( id == "layout-source" ? EditorView.Code : EditorView.Design );
+        if ( id is "layout-proofreading" or "layout-validation" )
+        {
+            SelectRibbonTab( id == "layout-proofreading" ? StudioRibbonTab.Proofing : StudioRibbonTab.Epub );
+            await FocusToolAsync( id == "layout-proofreading" ? "issues" : WorkspaceDockingState.ValidationPane );
+        }
+        ShowActiveLayoutName();
     }
 }

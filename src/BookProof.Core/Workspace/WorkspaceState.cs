@@ -148,6 +148,15 @@ public sealed partial class WorkspaceState
 
     public int Version { get; set; } = CurrentVersion;
     public WorkMode Mode { get; set; } = WorkMode.Compare;
+
+    /// <summary>The open workspace; projects saved before workspaces existed leave it empty and their work mode names it.</summary>
+    public WorkspaceKind? Workspace { get; set; }
+
+    [ System.Text.Json.Serialization.JsonIgnore ]
+    public WorkspaceKind ActiveWorkspace => WorkspaceCatalog.Active( Workspace, Mode );
+
+    /// <summary>What each workspace last showed, kept while another workspace is open.</summary>
+    public Dictionary<WorkspaceKind, WorkspaceSurfaceState> Surfaces { get; set; } = [];
     public EditorView Editor { get; set; } = EditorView.Design;
     public DocumentFlow Flow { get; set; } = DocumentFlow.Pages;
     public PageBreakDisplay PageBreaks { get; set; } = PageBreakDisplay.Zigzag;
