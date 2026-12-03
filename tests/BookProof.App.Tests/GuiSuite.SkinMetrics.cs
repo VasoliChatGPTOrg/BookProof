@@ -218,13 +218,7 @@ internal sealed partial class GuiSuite
                 Check( actions.HorizontalAlignment == Avalonia.Layout.HorizontalAlignment.Right && buttons[ ^ 1 ].IsDefault && buttons[ ^ 2 ].IsCancel,
                     role + " does not end with Cancel and its primary action at the right." );
                 Check( dialog.GetVisualDescendants().OfType<ScrollViewer>().Any( viewer => viewer.Classes.Contains( "studio-dialog-scroll" ) ), role + " fields do not scroll inside the shell." );
-                if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
-                {
-                    Directory.CreateDirectory( captures );
-                    dialog.UpdateLayout();
-                    using var frame = dialog.CaptureRenderedFrame();
-                    frame?.Save( Path.Combine( captures, "dialog-shell-" + role.Replace( ' ', '-' ) + ".png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
-                }
+                SaveCapture( dialog, "dialog-shell-" + role.Replace( ' ', '-' ) + ".png" );
                 dialog.Close();
             }
             owner.CloseTestSession();

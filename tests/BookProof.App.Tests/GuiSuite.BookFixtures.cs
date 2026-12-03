@@ -336,6 +336,17 @@ internal sealed partial class GuiSuite
     private static EditableDesignParagraph DesignParagraphWithId( StudioWindow studio, string id ) =>
         studio.EditorHost.GetVisualDescendants().OfType<EditableDesignParagraph>().Single( item => item.Tag is DocumentLocation location && location.ElementId == id );
 
+    /// <summary>Saves the window as rendered when a capture directory is configured; otherwise does nothing.</summary>
+    private static void SaveCapture( Window window, string file )
+    {
+        if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is not { Length: > 0 } captures )
+            return;
+        Directory.CreateDirectory( captures );
+        window.UpdateLayout();
+        using var frame = window.CaptureRenderedFrame();
+        frame?.Save( Path.Combine( captures, file ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
+    }
+
     /// <summary>The shared dialog shell's action row and its buttons in reading order.</summary>
     private static ( StackPanel Row, Button[] Buttons ) ShellActions( Window dialog )
     {
