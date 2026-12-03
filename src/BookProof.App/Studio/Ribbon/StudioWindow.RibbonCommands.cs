@@ -20,14 +20,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( [ "review-filter-all", "review-filter-pending", "review-filter-reviewed", "review-filter-skipped", "review-filter-restored" ],
             id =>
         {
-            var value = id switch
-            {
-                "review-filter-pending" => ChangeFilter.Pending,
-                "review-filter-reviewed" => ChangeFilter.Reviewed,
-                "review-filter-skipped" => ChangeFilter.Skipped,
-                "review-filter-restored" => ChangeFilter.Restored,
-                _ => ChangeFilter.All
-            };
+            var value = ReviewFilterFor( id );
             _navigation.Changes.Filter.SelectedItem = _navigation.Changes.Filter.Items.OfType<ViewChoice<ChangeFilter>>().Single( item => item.Value == value );
         },
             _ => ComparisonContentUnavailable() );
@@ -35,12 +28,21 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "change-status-filter", () => _navigation.Changes.Filter.IsDropDownOpen = true, ComparisonContentUnavailable );
     }
 
+    private static ChangeFilter ReviewFilterFor( string id ) => id switch
+    {
+        "review-filter-pending" => ChangeFilter.Pending,
+        "review-filter-reviewed" => ChangeFilter.Reviewed,
+        "review-filter-skipped" => ChangeFilter.Skipped,
+        "review-filter-restored" => ChangeFilter.Restored,
+        _ => ChangeFilter.All
+    };
+
     private bool? RibbonChoiceState( string id )
     {
         if ( ProofingScopeForCommand( id ) is { } scope )
             return scope == CurrentProofingScopeKind;
         if ( id.StartsWith( "review-filter-", StringComparison.Ordinal ) && _navigation.Changes.Filter.SelectedItem is ViewChoice<ChangeFilter> selected )
-            return string.Equals( id[ "review-filter-".Length .. ], selected.Value.ToString(), StringComparison.OrdinalIgnoreCase );
+            return ReviewFilterFor( id ) == selected.Value;
         if ( id == DiffGranularityCommand )
             return Session.Project.Options.Granularity == DiffGranularity.Character;
         if ( PrintCommandState( id ) is { } printed )

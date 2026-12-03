@@ -8,7 +8,7 @@ public sealed partial class StudioWindow
         var existing = DocumentTabs.Items.OfType<TabItem>().ToArray();
         using ( _rendering.Enter() )
         {
-            if ( !existing.Select( tab => tab.Tag ).SequenceEqual( sides.Cast<object>() ) )
+            if ( !existing.Select( tab => tab.Tag as BookSide? ).SequenceEqual( sides.Select( side => ( BookSide? ) side ) ) )
             {
                 var bySide = existing.Where( tab => tab.Tag is BookSide ).ToDictionary( tab => ( BookSide ) tab.Tag! );
                 DocumentTabs.Items.Clear();

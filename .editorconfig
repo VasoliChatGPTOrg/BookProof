@@ -70,6 +70,17 @@ resharper_csharp_space_after_ternary_colon = true
 resharper_csharp_space_before_ternary_quest = true
 resharper_csharp_space_after_ternary_quest = true
 
+# Heap Allocations Viewer (TD-44): the plugin marks every allocation, lambda, closure and boxing conversion. It is a
+# viewer for reading one measured hot path, not a list of defects; the shared profile shows none of it, and a personal
+# layer turns it on while profiling (docs/AGENT-TOOLING.md).
+resharper_heap_view_object_allocation_highlighting = none
+resharper_heap_view_object_allocation_evident_highlighting = none
+resharper_heap_view_object_allocation_possible_highlighting = none
+resharper_heap_view_delegate_allocation_highlighting = none
+resharper_heap_view_closure_allocation_highlighting = none
+resharper_heap_view_boxing_allocation_highlighting = none
+resharper_heap_view_possible_boxing_allocation_highlighting = none
+
 dotnet_naming_rule.types_are_pascal_case.symbols = types
 dotnet_naming_rule.types_are_pascal_case.style = pascal_case
 dotnet_naming_rule.types_are_pascal_case.severity = warning
