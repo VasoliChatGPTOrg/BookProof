@@ -98,6 +98,30 @@
   and packaging. While it runs or waits for a runner, start the next independent
   task. Avoid local test runs, duplicate builds and repeated polling. Inspect the
   failing step and its relevant log lines when GitHub reports a failure.
+- Treat existing tests as executable specifications, not obstacles to a passing build.
+  Before changing, weakening, skipping or deleting a test (including its assertions,
+  fixtures, parameters, timeouts, platform coverage or CI invocation), trace the
+  tested behavior to its original requirement: issue and acceptance criteria,
+  approved design/specification, documented contract, regression report, or the
+  introducing commit and its history. Inspect the actual specification and relevant
+  history; do not infer the intended behavior solely from the current implementation.
+  Identify which invariant the test protects and whether that invariant still holds.
+- A behavioral test change requires an explicit, applicable specification change
+  or evidence that the test itself misrepresents the existing specification.
+  Identify the exact old and new requirement, why the change is authorized, and
+  why the revised test is correct. A failing test, implementation refactoring,
+  a dependency upgrade, or a desire for green CI is not evidence of a changed
+  specification. If the requirement is unchanged, fix the implementation or repair
+  the test mechanics while preserving the original behavioral assertions and coverage.
+  For redundant tests, demonstrate equivalent retained coverage, including negative
+  cases, boundaries and regression scenarios, before removing them.
+- Record this traceability and justification in the owning issue or commit message
+  for every substantive test modification or removal, with links/IDs for the source
+  specification and relevant evidence. New regression tests must also identify the
+  requirement or defect they protect. If the original requirement cannot be recovered,
+  is ambiguous or conflicts with the proposed behavior, preserve the test and request
+  clarification from the user before weakening or removing its coverage. An agent
+  must not silently redefine acceptance criteria to make its implementation pass.
 - Fix a regression as soon as its failure is available and push the correction.
   For coalesced pushes, check that the passing SHA contains the implementation.
   Retain the actual tested SHA, run link and test job result as evidence. At each
