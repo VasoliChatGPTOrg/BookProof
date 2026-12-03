@@ -24,12 +24,20 @@ internal sealed class InterfaceLanguageSetting( string settingsPath )
 
     internal static string DefaultSettingsPath { get; } = Path.Combine( Environment.GetFolderPath( Environment.SpecialFolder.LocalApplicationData ), "BookProof", "interface-language.json" );
 
-    internal string SettingsPath => settingsPath;
+    private readonly PreferenceStore<InterfaceLanguage> _store = PreferenceStore.Choice( settingsPath, InterfaceLanguage.System );
+
+    internal string SettingsPath => _store.FilePath;
 
     /// <summary>The saved language, or System when none is saved or it cannot be read.</summary>
-    internal InterfaceLanguage Saved => PreferenceFile.Read( settingsPath, InterfaceLanguage.System );
+    internal InterfaceLanguage Saved => _store.Current;
 
-    internal void Choose( InterfaceLanguage language ) => PreferenceFile.Write( settingsPath, language );
+    internal Task StartLoading() => _store.StartLoading();
+
+    internal void Choose( InterfaceLanguage language )
+    {
+        PreferenceFile.Validate( language );
+        _store.Write( language );
+    }
 
     /// <summary>
     /// The interface culture of a language. System keeps the operating system's interface language and shows

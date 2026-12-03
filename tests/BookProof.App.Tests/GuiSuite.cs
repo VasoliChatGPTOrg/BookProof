@@ -53,6 +53,7 @@ internal sealed partial class GuiSuite : IDisposable
         SkinMetrics();
         ShellAndSources();
         RibbonMigration();
+        PreferenceStoreChecks();
         LayoutReport();
         ReferencesRibbon();
         ImportReferencesChecks();

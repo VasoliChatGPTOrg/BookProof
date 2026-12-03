@@ -1,69 +1,25 @@
-using System.Text.Json;
-
 namespace Vipl.BookProof.App.Configuration;
 
+/// <summary>
+/// The person's own proofing terms, shared by every project. A missing or damaged file reads as no terms; a replacement is
+/// refused when the file no longer holds the terms the change started from.
+/// </summary>
 internal sealed class PersonalProofingDictionary( string path )
 {
-    private static readonly SemaphoreSlim Gate = new( 1, 1 );
-    private IReadOnlyList<ProofingTerm> _current = LoadBestEffort( path );
+    private readonly PreferenceStore<ImmutableArray<ProofingTerm>> _store = new( path, [], terms => !terms.IsDefault, terms => [ .. ProofingTerm.Restore( terms ) ] );
 
-    internal string SettingsPath => path;
+    internal string SettingsPath => _store.FilePath;
 
-    internal IReadOnlyList<ProofingTerm> Current => Volatile.Read( ref _current );
+    internal IReadOnlyList<ProofingTerm> Current => _store.Current;
 
-    internal Task<IReadOnlyList<ProofingTerm>> RefreshAsync( CancellationToken ct ) => RunAsync( () =>
-    {
-        var terms = Load( path );
-        ct.ThrowIfCancellationRequested();
-        Volatile.Write( ref _current, terms );
-        return terms;
-    }, ct );
+    internal Task StartLoading() => _store.StartLoading();
+
+    internal async Task<IReadOnlyList<ProofingTerm>> RefreshAsync( CancellationToken ct ) => await _store.ReadAsync( ct ).ConfigureAwait( false );
 
     internal Task ReplaceAsync( IReadOnlyList<ProofingTerm> before, IReadOnlyList<ProofingTerm> after, CancellationToken ct )
     {
         var expected = before.ToImmutableArray();
         var updated = after.ToImmutableArray();
-        return RunAsync( () =>
-        {
-            using var edit = PreferenceFile.LockForUpdate( path );
-            if ( !Load( path ).SequenceEqual( expected ) )
-            {
-                throw new InvalidDataException( UiText.PersonalDictionaryChanged );
-            }
-
-            ct.ThrowIfCancellationRequested();
-            PreferenceFile.WriteJson( path, updated );
-            Volatile.Write( ref _current, updated );
-            return updated;
-        },
-            ct );
+        return _store.UpdateAsync( stored => stored.SequenceEqual( expected ) ? updated : throw new InvalidDataException( UiText.PersonalDictionaryChanged ), ct );
     }
-
-    private static async Task<T> RunAsync<T>( Func<T> work, CancellationToken ct )
-    {
-        await Gate.WaitAsync( ct ).ConfigureAwait( false );
-        try
-        {
-            return await Task.Run( work, ct ).ConfigureAwait( false );
-        }
-        finally
-        {
-            Gate.Release();
-        }
-    }
-
-    private static IReadOnlyList<ProofingTerm> LoadBestEffort( string file )
-    {
-        try
-        {
-            return Load( file );
-        }
-        catch ( Exception exception ) when ( exception is IOException or JsonException or UnauthorizedAccessException )
-        {
-            return [];
-        }
-    }
-
-    private static IReadOnlyList<ProofingTerm> Load( string file ) => File.Exists( file )
-        ? ProofingTerm.Restore( JsonSerializer.Deserialize<ProofingTerm[]>( File.ReadAllText( file ) ) ).ToImmutableArray() : ImmutableArray<ProofingTerm>.Empty;
 }

@@ -1,5 +1,3 @@
-using System.Text.Json;
-
 namespace Vipl.BookProof.App.Files;
 
 /// <summary>
@@ -8,39 +6,10 @@ namespace Vipl.BookProof.App.Files;
 /// </summary>
 internal sealed class NamedLayoutStore( string settingsPath )
 {
-    private static readonly object Gate = new();
+    private readonly PreferenceStore<NamedWorkspaceLayout?[]> _store = new( settingsPath, [] );
 
-    internal ImmutableArray<NamedWorkspaceLayout> Read( IEnumerable<string> reserved )
-    {
-        lock ( Gate )
-        {
-            try
-            {
-                if ( !File.Exists( settingsPath ) )
-                    return [];
-                return NamedLayouts.Normalize( JsonSerializer.Deserialize<NamedWorkspaceLayout?[]>( File.ReadAllText( settingsPath ) ), reserved );
-            }
-            catch ( Exception ex ) when ( ex is IOException or JsonException or UnauthorizedAccessException or NotSupportedException )
-            {
-                return [];
-            }
-        }
-    }
+    internal ImmutableArray<NamedWorkspaceLayout> Read( IEnumerable<string> reserved ) => NamedLayouts.Normalize( _store.Read(), reserved );
 
     /// <summary>Replaces the stored list; returns whether it was written.</summary>
-    internal bool Write( IReadOnlyList<NamedWorkspaceLayout> layouts )
-    {
-        lock ( Gate )
-        {
-            try
-            {
-                PreferenceFile.WriteJson( settingsPath, layouts.ToArray() );
-                return true;
-            }
-            catch ( Exception ex ) when ( ex is IOException or UnauthorizedAccessException )
-            {
-                return false;
-            }
-        }
-    }
+    internal bool Write( IReadOnlyList<NamedWorkspaceLayout> layouts ) => _store.TryWrite( [ .. layouts ] );
 }

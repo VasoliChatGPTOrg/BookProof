@@ -1,5 +1,3 @@
-using System.Text.Json;
-
 namespace Vipl.BookProof.App.Files;
 
 internal enum RecentFileKind
@@ -13,42 +11,31 @@ internal sealed record RecentWorkspaceFile( RecentFileKind Kind, string Path );
 internal sealed class RecentWorkspaceFiles( string settingsPath )
 {
     private const int MaximumPerList = 8;
-    private static readonly object Gate = new();
+    private readonly PreferenceStore<RecentWorkspaceFile[]> _store = new( settingsPath, [], normalize: Reopenable );
 
-    internal RecentWorkspaceFile[] Read()
-    {
-        lock ( Gate )
-        {
-            try
-            {
-                if ( !File.Exists( settingsPath ) )
-                    return [];
-                var entries = JsonSerializer.Deserialize<RecentWorkspaceFile?[]>( File.ReadAllText( settingsPath ) ) ?? [];
-                return [ .. entries.OfType<RecentWorkspaceFile>().Where( entry => Enum.IsDefined( entry.Kind ) && Path.IsPathFullyQualified( entry.Path ?? "" ) ) ];
-            }
-            catch ( Exception ex ) when ( ex is IOException or JsonException or UnauthorizedAccessException )
-            {
-                return [];
-            }
-        }
-    }
+    internal RecentWorkspaceFile[] Read() => _store.Read();
 
     internal void Remember( RecentFileKind kind, string path )
     {
-        lock ( Gate )
+        var comparison = OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+        try
         {
-            try
-            {
-                var entry = new RecentWorkspaceFile( kind, Path.GetFullPath( path ) );
-                var comparison = OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
-                var entries = Read().Where( item => item.Kind != kind || !item.Path.Equals( entry.Path, comparison ) ).Prepend( entry )
-                    .GroupBy( item => item.Kind == RecentFileKind.Project ).SelectMany( group => group.Take( MaximumPerList ) );
-                PreferenceFile.WriteJson( settingsPath, entries.ToArray() );
-            }
-            catch ( Exception ex ) when ( ex is IOException or UnauthorizedAccessException )
-            {
-                // A read-only preferences directory does not change the outcome of a successful book open or save.
-            }
+            var entry = new RecentWorkspaceFile( kind, Path.GetFullPath( path ) );
+            _store.Update( entries =>
+            [
+                .. entries.Where( item => item.Kind != kind || !item.Path.Equals( entry.Path, comparison ) )
+                    .Prepend( entry )
+                    .GroupBy( item => item.Kind == RecentFileKind.Project )
+                    .SelectMany( group => group.Take( MaximumPerList ) )
+            ] );
+        }
+        catch ( Exception error ) when ( PreferenceStore.IsUnavailable( error ) )
+        {
+            // A read-only preferences directory does not change the outcome of a successful book open or save.
         }
     }
+
+    /// <summary>The stored entries that name a known role and a fully qualified path.</summary>
+    private static RecentWorkspaceFile[] Reopenable( RecentWorkspaceFile[] entries ) =>
+        [ .. entries.OfType<RecentWorkspaceFile>().Where( entry => Enum.IsDefined( entry.Kind ) && Path.IsPathFullyQualified( entry.Path ?? "" ) ) ];
 }
