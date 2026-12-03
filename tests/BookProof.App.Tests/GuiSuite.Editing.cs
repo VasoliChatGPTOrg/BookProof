@@ -519,7 +519,11 @@ internal sealed partial class GuiSuite
         {
             using var manifest = System.Text.Json.JsonDocument.Parse( File.ReadAllText( Path.Combine( root, "src/BookProof.App/Assets/Icons/icons.json" ) ) );
             var ids = manifest.RootElement.GetProperty( "icons" ).EnumerateArray().Select( icon => icon.GetProperty( "id" ).GetString()! ).ToHashSet( StringComparer.Ordinal );
-            var commandIcons = StudioCommandCatalog.Definitions.Select( definition => definition.Icon ).OfType<string>().ToHashSet( StringComparer.Ordinal );
+            // The print ribbons place their commands from their own catalogue.
+            var commandIcons = StudioCommandCatalog.Definitions.Select( definition => definition.Icon )
+                .OfType<string>()
+                .Concat( PrintRibbonCommands.Create().Select( command => command.Icon ) )
+                .ToHashSet( StringComparer.Ordinal );
             Check( ids.Count == manifest.RootElement.GetProperty( "icons" ).GetArrayLength() && commandIcons.IsSubsetOf( ids ), "A command names an icon outside the supplied geometry" );
             var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
             studio.UpdateLayout();
