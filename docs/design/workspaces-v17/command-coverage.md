@@ -299,3 +299,21 @@ New icons for these ribbons are in the icon manifest (group `print`): `print`, `
 Regression: `GuiSuite.PrintRibbons` "The Print workspace shows the five print ribbons with every print command placed…"
 (tabs per workspace, catalog and placement agree, accessible names and tooltips, distinct neighbouring glyphs, no group
 past the ribbon at 480, 800, 1024 and 1440 DIP, notices name the issue, book and drafts unchanged).
+
+## Print profile model
+
+The settings behind the print ribbons and the inspector are one typed model in `Core/Print`
+([#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444)):
+
+| Concern | Owner | Status |
+| --- | --- | --- |
+| The 138 settings of the V17 reference in 13 categories (the 14th, Transform rules, is the profile's rule list): stable key, kind, default, range and step, choices, unit | `PrintSettingRegistry`, `PrintSettingDefinition` | Implemented |
+| A profile states only what it is told; an explicit zero or empty text is stated, an absent setting inherits; values outside a setting's kind, range, choices or length are refused | `PrintProfile`, `PrintProfiles` | Implemented |
+| Reset of one setting or one category; ordered text, CSS and HTML transform rules | `PrintProfiles.Reset`, `PrintProfiles.WithRules` | Implemented (rules are stored, not yet run: #454–#456) |
+| Field-level precedence: profile, then the book's CSS where the setting can come from there, then the output device, then the default; `docMargins` and `profileSize` hand the decision to the document or device | `PrintSettingResolver` | Implemented; the document and device values are supplied by the engine (#417) |
+| Versioned `.bpprint` file, accepted or refused whole; settings of a newer application are kept and written back | `PrintProfileFile` | Implemented |
+| Kept presets with replace / keep both, duplicate and remove | `PrintProfileLibrary` | Implemented in Core; storage and the profile commands arrive with the inspector (#443) |
+| View state (previewed page, zoom, page count) | workspace state, never the profile | By construction |
+
+Choice values are invariant tokens (`portrait`, `long-edge`, `pdf-a-2b`); font families and paper names are data. The
+mockup's `meta_*` keys are `metaTitle`, `metaAuthorSort` and so on. Regression: `CoreSuite.PrintProfiles`.

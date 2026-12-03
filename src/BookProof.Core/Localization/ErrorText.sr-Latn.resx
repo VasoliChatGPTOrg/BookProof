@@ -1709,4 +1709,31 @@ POSLE
   <data name="AnnotationsChanged" xml:space="preserve">
     <value>Anotacije su se u međuvremenu promenile; pokušajte ponovo.</value>
   </data>
+  <data name="PrintSettingValueNotAccepted" xml:space="preserve">
+    <value>Podešavanje štampe „{0}” ne prihvata vrednost {1}.</value>
+  </data>
+  <data name="ThePrintProfileRulesAreNotValid" xml:space="preserve">
+    <value>Pravila transformacije u profilu štampe nisu ispravna.</value>
+  </data>
+  <data name="ThePrintProfileNameIsNotValid" xml:space="preserve">
+    <value>Profil štampe mora imati naziv od najviše {0} znakova.</value>
+  </data>
+  <data name="ThePrintProfileFileIsTooLarge" xml:space="preserve">
+    <value>Datoteka profila štampe je veća od {0} znakova.</value>
+  </data>
+  <data name="ThePrintProfileFileCannotBeRead" xml:space="preserve">
+    <value>Datoteka nije BookProof profil štampe.</value>
+  </data>
+  <data name="UnsupportedPrintProfileVersion" xml:space="preserve">
+    <value>Datoteke profila štampe verzije {0} nisu podržane.</value>
+  </data>
+  <data name="ChoosePrintProfileDestination" xml:space="preserve">
+    <value>Izaberite .bpprint datoteku za profil štampe.</value>
+  </data>
+  <data name="ThePrintProfileFileMustUseADifferentPath" xml:space="preserve">
+    <value>Profil štampe mora da se sačuva u datoteku različitu od otvorene knjige ili izvora.</value>
+  </data>
+  <data name="TooManyPrintProfiles" xml:space="preserve">
+    <value>Može se čuvati najviše {0} profila štampe.</value>
+  </data>
 </root>

@@ -1,0 +1,123 @@
+using System.Globalization;
+
+namespace Vipl.BookProof.Core;
+
+/// <summary>What a print setting holds; the kind decides which values a profile accepts for it.</summary>
+public enum PrintSettingKind
+{
+    Toggle, Number, Choice, Text, LongText, Paper, Margins, Device, File
+}
+
+/// <summary>The settings inspector's categories in display order. Transform rules are the profile's rule list.</summary>
+public enum PrintSettingCategory
+{
+    PageSetup, Fonts, Paragraphs, Css, TextNormalization, Heuristics, StructureDetection, TransformRules, CoverAndMetadata, ContentsAndIndex, RunningMatter, SheetAndBinding,
+    PdfSettings, Diagnostics
+}
+
+public enum PrintValueKind
+{
+    Toggle, Number, Text
+}
+
+/// <summary>One value of a print setting: a toggle, a number or a text. A choice, paper, preset, device or file is a text.</summary>
+public readonly record struct PrintSettingValue
+{
+    private PrintSettingValue( PrintValueKind kind, bool flag, decimal number, string text )
+    {
+        Kind = kind;
+        Flag = flag;
+        Number = number;
+        Text = text;
+    }
+
+    public PrintValueKind Kind { get; }
+    public bool Flag { get; }
+    public decimal Number { get; }
+    public string Text { get; } = "";
+
+    public static PrintSettingValue Of( bool flag ) => new( PrintValueKind.Toggle, flag, 0, "" );
+
+    public static PrintSettingValue Of( decimal number ) => new( PrintValueKind.Number, false, number, "" );
+
+    public static PrintSettingValue Of( string text ) => new( PrintValueKind.Text, false, 0, text );
+
+    /// <summary>The value as an invariant text, for a file, a log or a comparison shown to a person.</summary>
+    public override string ToString() => Kind switch
+    {
+        PrintValueKind.Toggle => Flag ? "true" : "false",
+        PrintValueKind.Number => Number.ToString( CultureInfo.InvariantCulture ),
+        _ => Text
+    };
+}
+
+/// <summary>
+/// A print setting: its stable key, category, kind, default and the values it accepts. A setting the book's own CSS can
+/// state is marked, and may name the profile toggle that lets the document or the output device decide instead.
+/// </summary>
+public sealed record PrintSettingDefinition( string Key,
+    PrintSettingCategory Category,
+    PrintSettingKind Kind,
+    PrintSettingValue Default,
+    ImmutableArray<string> Choices = default,
+    decimal Minimum = 0,
+    decimal Maximum = 0,
+    decimal Step = 0,
+    string Unit = "",
+    bool DocumentCanSupply = false,
+    string? YieldsToDocumentWhen = null,
+    string? YieldsToDeviceWhen = null )
+{
+    /// <summary>The longest text a profile holds in one setting; a stylesheet or a description fits, a pasted book does not.</summary>
+    public const int MaximumTextLength = 64 * 1024;
+
+    public PrintValueKind ValueKind => Kind switch
+    {
+        PrintSettingKind.Toggle => PrintValueKind.Toggle,
+        PrintSettingKind.Number => PrintValueKind.Number,
+        _ => PrintValueKind.Text
+    };
+
+    /// <summary>Whether the profile may hold the value: the right kind, inside the range, one of the choices, of a bounded length.</summary>
+    public bool Accepts( PrintSettingValue value ) => value.Kind == ValueKind && Kind switch
+    {
+        PrintSettingKind.Number => value.Number >= Minimum && value.Number <= Maximum,
+        PrintSettingKind.Choice => Choices.Contains( value.Text, StringComparer.Ordinal ),
+        PrintSettingKind.Toggle => true,
+        _ => value.Text.Length <= MaximumTextLength
+    };
+}
+
+/// <summary>Where a resolved setting's value comes from, strongest first except where a profile toggle hands the decision over.</summary>
+public enum PrintSettingOrigin
+{
+    Profile, Document, Device, Default
+}
+
+public readonly record struct ResolvedPrintSetting( PrintSettingValue Value, PrintSettingOrigin Origin );
+
+/// <summary>
+/// Decides one setting's effective value. A value the profile states wins, including an explicit zero or empty text;
+/// a setting the profile does not state inherits from the book's CSS where the setting can come from there, then from
+/// the output device, then from the application default. A setting that names a hand-over toggle lets the document or
+/// the device win over the profile while that toggle is on. The same inputs always give the same answer.
+/// </summary>
+public static class PrintSettingResolver
+{
+    public static ResolvedPrintSetting Resolve( PrintProfile profile, PrintSettingDefinition definition, PrintSettingValue? document = null, PrintSettingValue? device = null )
+    {
+        var fromDocument = definition.DocumentCanSupply && document is { } stated && definition.Accepts( stated ) ? stated : ( PrintSettingValue? ) null;
+        var fromDevice = device is { } offered && definition.Accepts( offered ) ? offered : ( PrintSettingValue? ) null;
+        if ( fromDocument is { } documentFirst && HandsOver( profile, definition.YieldsToDocumentWhen ) )
+            return new( documentFirst, PrintSettingOrigin.Document );
+        if ( fromDevice is { } deviceFirst && HandsOver( profile, definition.YieldsToDeviceWhen ) )
+            return new( deviceFirst, PrintSettingOrigin.Device );
+        if ( profile.Values.TryGetValue( definition.Key, out var explicitValue ) )
+            return new( explicitValue, PrintSettingOrigin.Profile );
+        if ( fromDocument is { } inherited )
+            return new( inherited, PrintSettingOrigin.Document );
+        return fromDevice is { } fallback ? new( fallback, PrintSettingOrigin.Device ) : new( definition.Default, PrintSettingOrigin.Default );
+    }
+
+    private static bool HandsOver( PrintProfile profile, string? toggle ) => toggle is not null && PrintProfiles.Value( profile, toggle ).Flag;
+}
