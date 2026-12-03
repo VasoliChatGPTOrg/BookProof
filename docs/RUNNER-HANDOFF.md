@@ -329,6 +329,15 @@ runner registrations and organization runner groups unavailable to this public
 repository. The new hosted build still requires GitHub verification.
 [Guest setup](SELF-HOSTED-RUNNERS.md) · [Checksum repair](RUNNER-MANIFEST-REPAIR.md)
 
+A Rider **Inspect Code** export of 33,503 findings is classified in
+`docs/quality/2026-12-rider-inspection.md`: every inspection type has a decision
+and an issue, TD-43 … TD-65 (#489 – #512), all sub-issues of #200. TD-43 (#489)
+owns the shared inspection profile and the zero gate and closes last; TD-44 … TD-47
+make the report trustworthy and precede the code changes. No source or test file
+was changed by the classification. Four style choices await the owner (object
+creation, local function placement, loops or LINQ, test namespaces); #492 decides
+the last one and names the namespace.
+
 New-chat prompt
 
 > Read AGENTS.md, docs/RUNNER-HANDOFF.md, its linked checkpoint and the open
