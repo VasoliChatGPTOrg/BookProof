@@ -58,6 +58,15 @@ internal sealed partial class GuiSuite
             .OfType<Button>()
             .Single( ( ( Control ) Find<ContentControl>( studio, "StudioStyleGallery" ).Content! ).GetLogicalDescendants().Contains );
 
+    /// <summary>Types into the revision's first document in Code before a marker and returns the resulting draft.</summary>
+    private string DraftBefore( StudioWindow studio, string marker, string typed )
+    {
+        var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", marker, 0 );
+        code.Document.Insert( code.CaretOffset, typed );
+        Dispatcher.UIThread.RunJobs();
+        return studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft;
+    }
+
     /// <summary>Opens the expanded style gallery of Home's Active style group and returns the group, the gallery and its panel.</summary>
     private static ( Control Group, Flyout Gallery, Control Panel ) ExpandHomeStyleGallery( StudioWindow studio )
     {

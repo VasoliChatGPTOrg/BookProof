@@ -26,10 +26,7 @@ internal sealed partial class GuiSuite
         Check( MarkedPath() == studio.State.ActivePath, $"The marked entry {MarkedPath()} is not the active document {studio.State.ActivePath}" );
 
         // A draft in the first chapter survives going to the second one through the contents.
-        var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "hello", 0 );
-        code.Document.Insert( code.CaretOffset, "x" );
-        Dispatcher.UIThread.RunJobs();
-        var draft = studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft;
+        var draft = DraftBefore( studio, "hello", "x" );
         var second = list.Items.OfType<ListBoxItem>().First( item => ( ( ContentsTarget ) item.Tag! ).Location.Path == "second.xhtml" );
         list.SelectedItem = second;
         Dispatcher.UIThread.RunJobs();
@@ -113,6 +110,37 @@ internal sealed partial class GuiSuite
         Check( studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft.Contains( "bp-heading-2", StringComparison.Ordinal ), "The quick gallery did not apply the style: " + studio.GlobalStatus.Text );
         SelectRibbonPage( studio, StudioRibbonTab.Styles );
         Check( StyleGalleryCard( studio, "heading-2" ).Classes.Contains( "selected" ), "The Styles gallery does not show the style applied from Home" );
+        studio.CloseTestSession();
+    } );
+
+    private void NotesAcrossResources() => Test( "Next and previous note cross spine documents in reading order, report the place and a missing note, and keep a draft",
+        () =>
+    {
+        var book = TwoChapterBook( "<p id='p1'>One<a id='r1' epub:type='noteref' href='#n1'>1</a> again<a id='r1b' epub:type='noteref' href='#n1'>1</a>.</p><aside id='n1' epub:type='footnote'><p>Note</p></aside>",
+            "<p>Two<a id='r2' epub:type='noteref' href='book.xhtml#n1'>2</a> and lost<a id='r3' epub:type='noteref' href='#gone'>3</a> and bare<a epub:type='noteref' href='#n1'>4</a>.</p>" );
+        var studio = OpenRevision( book );
+        var draft = DraftBefore( studio, "One", " " );
+        var baseline = Snapshot( studio.Session.Project.After! );
+        ( string? Path, string? Id ) At() => ( studio.State.ActivePath, studio.State.ActivePath is { } path ? studio.State.ViewFor( BookSide.Revision, path ).Position?.ElementId : null );
+        void Move( string command, string path, string id, int place )
+        {
+            Execute( studio, command );
+            Check( At() == ( path, id ) && studio.GlobalStatus.Text!.StartsWith( UiText.Format( UiText.NotePlace, place, 4 ), StringComparison.Ordinal ),
+                $"{command} reached {At()} with \"{studio.GlobalStatus.Text}\" instead of {id} as {place} of 4" );
+        }
+
+        // Two references to the same note are two stops; the reference without an identifier is not a stop.
+        Move( "next-note", "book.xhtml", "r1", 1 );
+        Move( "next-note", "book.xhtml", "r1b", 2 );
+        Move( "next-note", "second.xhtml", "r2", 3 );
+        Check( studio.GlobalStatus.Text == UiText.Format( UiText.NotePlace, 3, 4 ), "A note in another document was reported as missing: " + studio.GlobalStatus.Text );
+        Move( "next-note", "second.xhtml", "r3", 4 );
+        Check( studio.GlobalStatus.Text!.EndsWith( UiText.NoteTargetMissing, StringComparison.Ordinal ), "The missing note was not named: " + studio.GlobalStatus.Text );
+        Execute( studio, "next-note" );
+        Check( At() == ( "second.xhtml", "r3" ) && studio.GlobalStatus.Text == UiText.NoNextNote, "Next note wrapped or moved past the last reference" );
+        Move( "previous-note", "second.xhtml", "r2", 3 );
+        Move( "previous-note", "book.xhtml", "r1b", 2 );
+        Check( studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && Preserved( studio.Session.Project.After!, baseline ), "Note navigation changed a draft or the book" );
         studio.CloseTestSession();
     } );
 }

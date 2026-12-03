@@ -7530,4 +7530,10 @@ Suggestion: {4}</value>
   <data name="ComparisonNeedsAnOriginal" xml:space="preserve">
     <value>Choose an original book or PDF to compare the revision with</value>
   </data>
+  <data name="NotePlace" xml:space="preserve">
+    <value>Note reference {0} of {1}</value>
+  </data>
+  <data name="NoteTargetMissing" xml:space="preserve">
+    <value>its note is not in the book</value>
+  </data>
 </root>

@@ -559,6 +559,80 @@ internal sealed partial class CoreSuite
             Check( mapping.Describe( pages[ 1 ], pages ) is { PdfPage: null, Problem: not null } );
             return Task.CompletedTask;
         } );
+        await Test( "Named layouts keep unique names, protect built-in names, survive damaged entries and change only through new lists",
+            () =>
+        {
+            string[] reserved = [ "Editing", "Reading" ];
+            var preset = new WorkspaceLayoutPreset
+            {
+                InspectorHidden = true
+            };
+            var layouts = NamedLayouts.Save( [], " Proofing desk ", WorkspaceLayoutKind.Edit, preset );
+            layouts = NamedLayouts.Save( layouts, "Wide compare", WorkspaceLayoutKind.Compare, new() );
+            Check( layouts.Select( layout => layout.Name ).SequenceEqual( [ "Wide compare", "Proofing desk" ] ), "Saved layouts are not trimmed and listed newest first" );
+            Check( NamedLayouts.Check( layouts, reserved, " " ) == LayoutNameProblem.Empty && NamedLayouts.Check( layouts, reserved, new string( 'x', NamedLayouts.MaximumNameLength + 1 ) ) == LayoutNameProblem.TooLong
+                && NamedLayouts.Check( layouts, reserved, "editing" ) == LayoutNameProblem.Reserved && NamedLayouts.Check( layouts, reserved, "PROOFING DESK" ) == LayoutNameProblem.Taken
+                && NamedLayouts.Check( layouts, reserved, "proofing desk", "Proofing desk" ) == LayoutNameProblem.None && NamedLayouts.Check( layouts, reserved, "New" ) == LayoutNameProblem.None,
+                "A layout name was checked wrongly" );
+
+            var replaced = NamedLayouts.Save( layouts, "proofing DESK", WorkspaceLayoutKind.Compare, new() );
+            Check( replaced.Length == 2 && replaced[ 0 ] is { Name: "proofing DESK", Kind: WorkspaceLayoutKind.Compare } && layouts.Length == 2 && layouts[ 1 ].Kind == WorkspaceLayoutKind.Edit,
+                "Saving an existing name did not replace exactly that layout in a new list" );
+            var copied = NamedLayouts.Duplicate( NamedLayouts.Duplicate( layouts, reserved, "Proofing desk" ), reserved, "Proofing desk" );
+            Check( copied.Select( layout => layout.Name ).SequenceEqual( [ "Wide compare", "Proofing desk", "Proofing desk (3)", "Proofing desk (2)" ] ) && copied[ 2 ].Preset.InspectorHidden,
+                "Duplicates did not get the first free numbered name: " + string.Join( ", ", copied.Select( layout => layout.Name ) ) );
+            var renamed = NamedLayouts.Rename( copied, "proofing desk (2)", " Evening " );
+            Check( NamedLayouts.Find( renamed, "evening" ) is { Kind: WorkspaceLayoutKind.Edit } && NamedLayouts.Delete( renamed, "EVENING" ).Length == 3 && NamedLayouts.Find( renamed, "missing" ) is null,
+                "Rename, find or delete ignored the name rules" );
+
+            NamedWorkspaceLayout?[] stored =
+            [
+                null,
+                new()
+                {
+                    Name = "  ", Kind = WorkspaceLayoutKind.Edit
+                },
+                new()
+                {
+                    Name = "Reading", Kind = WorkspaceLayoutKind.Edit
+                },
+                new()
+                {
+                    Name = "Kept", Kind = WorkspaceLayoutKind.Edit, Preset = new()
+                {
+                    Version = 0, InspectorHidden = true
+                }
+                },
+                new()
+                {
+                    Name = "kept", Kind = WorkspaceLayoutKind.Compare
+                },
+                new()
+                {
+                    Name = "Unknown kind", Kind = ( WorkspaceLayoutKind ) 42
+                },
+                new()
+                {
+                    Name = "Odd sizes", Kind = WorkspaceLayoutKind.Compare, Preset = new()
+                {
+                    Tools = new()
+                {
+                    NavigatorWidth = double.NaN, BottomHeight = 9999
+                }
+                }
+                }
+            ];
+            var read = NamedLayouts.Normalize( stored, reserved );
+            Check( read.Select( layout => layout.Name ).SequenceEqual( [ "Kept", "Odd sizes" ] ), "Damaged, reserved, duplicate or unknown entries were kept: " + string.Join( ", ", read.Select( layout => layout.Name ) ) );
+            Check( !read[ 0 ].Preset.InspectorHidden && read[ 0 ].Preset.Version == WorkspaceLayoutPreset.CurrentVersion, "A layout of an older version was not reset to the defaults of its kind" );
+            Check( read[ 1 ].Preset.Tools.NavigatorWidth == WorkspaceToolLayout.DefaultNavigatorWidth && read[ 1 ].Preset.Tools.BottomHeight < 9999, "Unusable sizes were kept" );
+            Check( NamedLayouts.Normalize( null, reserved ).IsEmpty && NamedLayouts.Normalize( Enumerable.Repeat( new NamedWorkspaceLayout
+            {
+                Name = "Same",
+                Kind = WorkspaceLayoutKind.Edit
+            }, 3 ), reserved ).Length == 1 );
+            return Task.CompletedTask;
+        } );
         await Test( "Source column weights and explicit Inspector hiding persist with conservative layout defaults",
             async () =>
         {

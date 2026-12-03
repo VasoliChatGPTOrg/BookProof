@@ -29,7 +29,7 @@ public sealed partial class StudioWindow
             : here.LastOrDefault( entry => entry.Offset < caret ).Reference;
         if ( inDocument is not null )
         {
-            await OpenExplorerLocationAsync( NoteLocation( buffer.Side, buffer.Path, inDocument ) );
+            await GoToNoteAsync( book, buffer.Side, buffer.Path, inDocument );
             return;
         }
 
@@ -41,11 +41,47 @@ public sealed partial class StudioWindow
             var references = NoteReferences( book.FindDocument( path )?.Dom ).ToArray();
             if ( ( forward ? references.FirstOrDefault() : references.LastOrDefault() ) is { } reference )
             {
-                await OpenExplorerLocationAsync( NoteLocation( buffer.Side, path, reference ) );
+                await GoToNoteAsync( book, buffer.Side, path, reference );
                 return;
             }
         }
         GlobalStatus.Text = forward ? UiText.NoNextNote : UiText.NoPreviousNote;
+    }
+
+    /// <summary>
+    /// Opens a reference and reports its place among the book's references in reading order. Navigation does not wrap:
+    /// the ends report that there is no further note. A reference whose note is not in the book is still reached and
+    /// named as such.
+    /// </summary>
+    private async Task GoToNoteAsync( Book book, BookSide side, string path, IElement reference )
+    {
+        await OpenExplorerLocationAsync( NoteLocation( side, path, reference ) );
+        var before = 0;
+        var total = 0;
+        foreach ( var document in book.Documents )
+        {
+            var ids = NoteReferences( document.Dom ).Select( candidate => candidate.Id ).ToList();
+            if ( document.Path == path )
+            {
+                before = total + ids.IndexOf( reference.Id );
+            }
+
+            total += ids.Count;
+        }
+
+        var place = UiText.Format( UiText.NotePlace, before + 1, total );
+        GlobalStatus.Text = NoteTargetExists( book, path, reference ) ? place : UiText.Format( UiText.TwoPartDetail, place, UiText.NoteTargetMissing );
+    }
+
+    /// <summary>Whether the reference's link leads to an element of a document in the book.</summary>
+    private static bool NoteTargetExists( Book book, string path, IElement reference )
+    {
+        var href = reference.GetAttribute( MarkupAttributes.Href ) ?? "";
+        var mark = href.IndexOf( '#' );
+        if ( mark < 0 || mark == href.Length - 1 || Book.IsRemote( href ) )
+            return false;
+        var target = mark == 0 ? path : Book.ResolvePath( path, href );
+        return book.FindDocument( target )?.Dom.GetElementById( Uri.UnescapeDataString( href[ ( mark + 1 ) .. ] ) ) is not null;
     }
 
     /// <summary>Note references that can be navigated to; a reference without an identifier has no stable target.</summary>

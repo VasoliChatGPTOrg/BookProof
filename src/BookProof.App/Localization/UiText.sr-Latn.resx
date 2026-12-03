@@ -7530,4 +7530,10 @@ Predlog: {4}</value>
   <data name="ComparisonNeedsAnOriginal" xml:space="preserve">
     <value>Izaberite originalnu knjigu ili PDF sa kojim se revizija poredi</value>
   </data>
+  <data name="NotePlace" xml:space="preserve">
+    <value>Referenca napomene {0} od {1}</value>
+  </data>
+  <data name="NoteTargetMissing" xml:space="preserve">
+    <value>njena napomena nije u knjizi</value>
+  </data>
 </root>

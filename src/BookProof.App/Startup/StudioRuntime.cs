@@ -25,6 +25,7 @@ internal sealed class StudioRuntime : IDisposable
     internal InterfaceLanguageSetting UiLanguage { get; }
     internal ReadingPreferenceStore Reading { get; }
     internal RecentWorkspaceFiles RecentFiles { get; }
+    internal NamedLayoutStore NamedLayouts { get; }
     internal PersonalProofingDictionary PersonalDictionary { get; }
     internal InstalledSpellingDictionaries SpellingDictionaries { get; }
     internal RecoveryLocation Recovery { get; }
@@ -47,6 +48,7 @@ internal sealed class StudioRuntime : IDisposable
         Appearance = provider.GetRequiredService<StudioAppearance>();
         Reading = provider.GetRequiredService<ReadingPreferenceStore>();
         RecentFiles = provider.GetRequiredService<RecentWorkspaceFiles>();
+        NamedLayouts = provider.GetRequiredService<NamedLayoutStore>();
         PersonalDictionary = provider.GetRequiredService<PersonalProofingDictionary>();
         SpellingDictionaries = provider.GetRequiredService<InstalledSpellingDictionaries>();
         UiLanguage = provider.GetRequiredService<InterfaceLanguageSetting>();
@@ -81,6 +83,7 @@ internal sealed class StudioRuntime : IDisposable
         services.AddSingleton( _ => new InterfaceLanguageSetting( InterfaceLanguageSetting.DefaultSettingsPath ) );
         services.AddSingleton( provider => new ReadingPreferenceStore( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "reading.json" ) ) );
         services.AddSingleton( provider => new RecentWorkspaceFiles( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "recent-files.json" ) ) );
+        services.AddSingleton( provider => new NamedLayoutStore( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "layouts.json" ) ) );
         services.AddSingleton( provider => new PersonalProofingDictionary( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "proofing-dictionary.json" ) ) );
         services.AddSingleton<InstalledSpellingDictionaries>();
         services.AddSingleton( _ => new RecoveryLocation( RecoveryLocation.DefaultRoot ) );

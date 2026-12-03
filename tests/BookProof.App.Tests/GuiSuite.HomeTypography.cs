@@ -135,10 +135,12 @@ internal sealed partial class GuiSuite
                 return after.StylesheetPaths.Any( path => Book.Decode( after.Resources[ path ] ).Contains( declaration, StringComparison.Ordinal ) );
             }
 
+            bool CharactersKept() => XDocument.Parse( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) ).Descendants().Single( element => element.Name.LocalName == "p" ).Value == "Say hello now";
+
             SelectHello();
             Execute( studio, "small-caps" );
             Check( Styled( "font-variant-caps: small-caps;" ), "Small caps were not written as a managed rule: " + studio.GlobalStatus.Text );
-            Check( XDocument.Parse( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) ).Descendants().Single( element => element.Name.LocalName == "p" ).Value == "Say hello now",
+            Check( CharactersKept(),
                 "Small caps changed the characters" );
 
             // Design shows the selection in small capitals, the command shows the state and its second use removes them.
@@ -166,6 +168,31 @@ internal sealed partial class GuiSuite
             SelectHello();
             Execute( studio, "font-size-increase" );
             Check( Styled( "font-size: 1.1em;" ), "A larger size relative to the inherited one was not written: " + studio.GlobalStatus.Text );
+
+            // The size choice shows the stepped size, and the next step continues from it on the same range instead of nesting another one.
+            string Paragraph() => XDocument.Parse( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) ).Descendants().Single( element => element.Name.LocalName == "p" ).ToString( SaveOptions.DisableFormatting );
+            int Spans() => XDocument.Parse( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) ).Descendants().Count( element => element.Name.LocalName == "span" );
+            Pump( studio.RefreshLiveAsync() );
+            SelectHello();
+            Settle( studio );
+            var size = Find<ComboBox>( studio, "StudioFontSize" );
+            Check( size.SelectedItem as string == "1.1em", "The size choice does not show the stepped size: " + size.SelectedItem );
+            var wrapped = Spans();
+            Execute( studio, "font-size-increase" );
+            Check( Styled( "font-size: 1.2em;" ) && Spans() == wrapped, $"The second step did not continue on the same range: {Paragraph()}" );
+
+            // A selection that mixes the stepped text with plain text has no single size; a step still formats it without changing characters.
+            Pump( studio.RefreshLiveAsync() );
+            var mixed = InlineParagraph( studio );
+            mixed.Display.Focus();
+            mixed.Display.SelectionStart = 0;
+            mixed.Display.SelectionEnd = "Say hello now".Length;
+            Settle( studio );
+            Check( size.SelectedItem is null, "A mixed selection shows one size: " + size.SelectedItem );
+            Execute( studio, "font-size-decrease" );
+            Check( CharactersKept(),
+                "A step on a mixed selection changed the characters: " + studio.GlobalStatus.Text );
+            Execute( studio, "undo", "undo" );
             UndoRestores( studio, () => Preserved( studio.Session.Project.After!, baseline ), "Undo did not remove the font size step exactly" );
             studio.CloseTestSession();
         } );
