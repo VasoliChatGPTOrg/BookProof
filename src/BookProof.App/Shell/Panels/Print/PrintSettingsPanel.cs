@@ -29,6 +29,12 @@ internal sealed class PrintSettingsPanel
             Classes = { "studio-command-surface", "studio-icon-command" }
         } );
         Describe( ModifiedOnly, UiText.PrintSettingsModifiedOnly );
+        KeepCategory = RegisterControl( names, "StudioPrintSettingsKeepCategory", new ToggleButton
+        {
+            Content = Glyph( "pin" ),
+            Classes = { "studio-command-surface", "studio-icon-command" }
+        } );
+        Describe( KeepCategory, UiText.PrintSettingsKeepCategory );
         Category = RegisterControl( names,
             "StudioPrintSettingsCategory",
             new ComboBox
@@ -55,11 +61,12 @@ internal sealed class PrintSettingsPanel
         ResetCategory.Click += ( _, _ ) => Edit( PrintProfiles.Reset( Profile, ShownCategory ) );
         var top = new Grid
         {
-            ColumnDefinitions = new( "*,Auto" ),
+            ColumnDefinitions = new( "*,Auto,Auto" ),
             Classes = { "studio-print-settings-top" },
             Children = { Search }
         };
         Place( top, ModifiedOnly, 0, 1 );
+        Place( top, KeepCategory, 0, 2 );
         Root = new StackPanel
         {
             Classes = { "studio-inspector-detail", "studio-print-settings" },
@@ -74,6 +81,7 @@ internal sealed class PrintSettingsPanel
     internal Control Root { get; }
     internal TextBox Search { get; }
     internal ToggleButton ModifiedOnly { get; }
+    internal ToggleButton KeepCategory { get; }
     internal ComboBox Category { get; }
     internal TextBlock Status { get; }
     internal Button ResetCategory { get; }
@@ -118,6 +126,17 @@ internal sealed class PrintSettingsPanel
             editor.BringIntoView();
             editor.Focus();
         }
+    }
+
+    /// <summary>
+    /// Follows the print ribbon that was opened: lists the first of its categories unless one of them is listed already,
+    /// the category is kept in place, or a search or filter is narrowing the list.
+    /// </summary>
+    internal void Follow( IReadOnlyList<PrintSettingCategory> categories )
+    {
+        if ( KeepCategory.IsChecked == true || !Category.IsEnabled || categories.Count == 0 || categories.Contains( ShownCategory ) )
+            return;
+        Category.SelectedItem = Category.Items.OfType<ViewChoice<PrintSettingCategory>>().Single( choice => choice.Value == categories[ 0 ] );
     }
 
     private void Edit( PrintProfile edited )

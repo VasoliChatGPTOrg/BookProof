@@ -9555,4 +9555,7 @@ Predlog: {4}</value>
   <data name="PrintProfileNotImported" xml:space="preserve">
     <value>{0} nije moguće uvesti: {1}</value>
   </data>
+  <data name="PrintSettingsKeepCategory" xml:space="preserve">
+    <value>Zadrži ovu kategoriju kada se otvori druga traka za štampu</value>
+  </data>
 </root>

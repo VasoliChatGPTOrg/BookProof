@@ -1,3 +1,5 @@
+using System.Collections.Frozen;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -7,6 +9,16 @@ public sealed partial class StudioWindow
 
     private static readonly PrintSettingCategory[] PreparationCategories =
         [ PrintSettingCategory.TextNormalization, PrintSettingCategory.Heuristics, PrintSettingCategory.StructureDetection ];
+
+    /// <summary>The setting categories each print ribbon works on, first the one the inspector opens for it.</summary>
+    private static readonly FrozenDictionary<StudioRibbonTab, PrintSettingCategory[]> PrintRibbonCategories = new Dictionary<StudioRibbonTab, PrintSettingCategory[]>
+    {
+        [ StudioRibbonTab.PageLayout ] = [ PrintSettingCategory.PageSetup ],
+        [ StudioRibbonTab.Typesetting ] = [ PrintSettingCategory.Fonts, PrintSettingCategory.Paragraphs, PrintSettingCategory.Css ],
+        [ StudioRibbonTab.Preparation ] = [ .. PreparationCategories, PrintSettingCategory.TransformRules ],
+        [ StudioRibbonTab.BookMatter ] = [ PrintSettingCategory.CoverAndMetadata, PrintSettingCategory.ContentsAndIndex, PrintSettingCategory.RunningMatter ],
+        [ StudioRibbonTab.PrintOutput ] = [ PrintSettingCategory.PdfSettings, PrintSettingCategory.SheetAndBinding, PrintSettingCategory.Diagnostics ]
+    }.ToFrozenDictionary();
 
     private PrintSettingsPanel? _printSettings;
 
@@ -27,6 +39,15 @@ public sealed partial class StudioWindow
 
     /// <summary>The stored profile the inspector shows, so that it is shown again only when the project's state carries another one.</summary>
     private string? _shownPrintProfile;
+
+    /// <summary>Lets the settings inspector follow the print ribbon that was opened.</summary>
+    private void FollowPrintRibbon()
+    {
+        if ( PrintRibbonCategories.TryGetValue( SelectedRibbonTab, out var categories ) )
+        {
+            PrintSettings.Follow( categories );
+        }
+    }
 
     private bool _printInspectorTabOffered;
 

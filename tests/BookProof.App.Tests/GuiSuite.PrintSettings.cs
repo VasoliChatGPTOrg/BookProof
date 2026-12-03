@@ -29,6 +29,20 @@ internal sealed partial class GuiSuite
             Check( panel.ShownCategory == category && panel.ShownKeys.SequenceEqual( PrintSettingRegistry.In( category ).Select( definition => definition.Key ) ), category + " does not list its settings" );
         }
 
+        // The inspector follows the print ribbon that is opened, keeps a category of that ribbon chosen by hand, and stays put while pinned.
+        studio.Ribbon.SelectedItem = studio.Ribbon.Items.OfType<TabItem>().Single( tab => tab.Tag is StudioRibbonTab.Typesetting );
+        Check( panel.ShownCategory == PrintSettingCategory.Fonts, "The inspector did not follow the Typography ribbon: " + panel.ShownCategory );
+        panel.Reveal( PrintSettingCategory.Css );
+        studio.Ribbon.SelectedItem = studio.Ribbon.Items.OfType<TabItem>().Single( tab => tab.Tag is StudioRibbonTab.View );
+        studio.Ribbon.SelectedItem = studio.Ribbon.Items.OfType<TabItem>().Single( tab => tab.Tag is StudioRibbonTab.Typesetting );
+        Check( panel.ShownCategory == PrintSettingCategory.Css, "A category of the open ribbon was replaced: " + panel.ShownCategory );
+        Find<ToggleButton>( studio, "StudioPrintSettingsKeepCategory" ).IsChecked = true;
+        studio.Ribbon.SelectedItem = studio.Ribbon.Items.OfType<TabItem>().Single( tab => tab.Tag is StudioRibbonTab.PrintOutput );
+        Check( panel.ShownCategory == PrintSettingCategory.Css, "A kept category followed the ribbon" );
+        Find<ToggleButton>( studio, "StudioPrintSettingsKeepCategory" ).IsChecked = false;
+        studio.Ribbon.SelectedItem = studio.Ribbon.Items.OfType<TabItem>().Single( tab => tab.Tag is StudioRibbonTab.PageLayout );
+        Check( panel.ShownCategory == PrintSettingCategory.PageSetup, "The inspector did not return to Page setup: " + panel.ShownCategory );
+
         // A ribbon command reveals its setting in the inspector and moves the focus there without stating anything.
         Execute( studio, "print-gutter" );
         Dispatcher.UIThread.RunJobs();

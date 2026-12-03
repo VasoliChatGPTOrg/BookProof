@@ -9555,4 +9555,7 @@ Suggestion: {4}</value>
   <data name="PrintProfileNotImported" xml:space="preserve">
     <value>{0} could not be imported: {1}</value>
   </data>
+  <data name="PrintSettingsKeepCategory" xml:space="preserve">
+    <value>Keep this category when another print ribbon opens</value>
+  </data>
 </root>

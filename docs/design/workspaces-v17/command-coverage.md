@@ -305,7 +305,10 @@ past the ribbon at 480, 800, 1024 and 1440 DIP, notices name the issue, book and
 The Inspector's Print tab (`InspectorTab.Print`, `Shell/Panels/Print/PrintSettingsPanel`) lists the 138 settings of the
 Core registry by the fourteen V17 categories; the tab is offered in the Print workspace ([#443](https://github.com/VasoliChatGPTOrg/BookProof/issues/443)). It
 searches labels, help, category names and keys, filters to settings that differ from their default, says for each
-field whether it is inherited, stated or changed, and resets one field or the listed category. Edits are kept in the
+field whether it is inherited, stated or changed, and resets one field or the listed category. It follows the print
+ribbon that is opened (Page Layout: page setup; Typography: fonts, paragraphs, CSS; Preparation: normalization,
+heuristics, structure, rules; Book Matter: cover, contents, running matter; Print Output: PDF, sheet, diagnostics)
+unless one of that ribbon's categories is listed already or the category is pinned. Edits are kept in the
 project's workspace state as a `.bpprint` profile file (`WorkspaceState.PrintProfile`); no book, draft or output
 changes, and the panel says that no print engine applies the values yet
 ([#417](https://github.com/VasoliChatGPTOrg/BookProof/issues/417)).

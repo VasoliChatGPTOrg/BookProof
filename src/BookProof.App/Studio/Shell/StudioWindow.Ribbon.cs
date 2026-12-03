@@ -117,6 +117,7 @@ public sealed partial class StudioWindow
             if ( !ReferenceEquals( e.Source, Ribbon ) )
                 return;
             State.RibbonTab = SelectedRibbonTab;
+            FollowPrintRibbon();
             FitRibbonHeader();
             if ( State.RibbonCollapsed && Ribbon.IsKeyboardFocusWithin )
             {
