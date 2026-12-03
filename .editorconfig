@@ -94,3 +94,12 @@ dotnet_diagnostic.CA1309.severity = warning
 dotnet_diagnostic.CA1310.severity = warning
 dotnet_diagnostic.CA1311.severity = warning
 dotnet_diagnostic.CA1862.severity = warning
+
+# Test policy (TD-47): tests assert exact values that were assigned rather than computed, so float equality is the
+# contract and a tolerance would let a changed size pass; console lines of the runners are developer output in
+# English, not interface text; a test runs once, so the Performance analyzers would only move expected values away
+# from the assertion that reads them. CA1862 stays on through its explicit entry above: it is the culture rule.
+[tests/**.cs]
+resharper_compare_of_floats_by_equality_operator_highlighting = none
+resharper_localizable_element_highlighting = none
+dotnet_analyzer_diagnostic.category-Performance.severity = none
