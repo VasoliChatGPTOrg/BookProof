@@ -1,9 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><Description>EPUB editing, rendering, validation and optional source comparison.</Description></PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="AngleSharp" Version="1.10.5" />
-    <PackageReference Include="AngleSharp.Css" Version="1.5.0" />
-    <PackageReference Include="DiffPlex" Version="1.9.0" />
+    <PackageReference Include="AngleSharp" Version="$(AngleSharpVersion)" />
+    <PackageReference Include="AngleSharp.Css" Version="$(AngleSharpCssVersion)" />
+    <PackageReference Include="DiffPlex" Version="$(DiffPlexVersion)" />
     <ProjectReference Include="../BookProof.Generators/BookProof.Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
     <EmbeddedResource Include="Print/PrintSettings.json" LogicalName="BookProof.PrintSettings.json" />
     <EmbeddedResource Include="Print/Paper/PaperFormats.json" LogicalName="BookProof.PaperFormats.json" />

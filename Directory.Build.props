@@ -16,6 +16,13 @@
     <!-- The native PDFium builds behind PDFtoImage; every platform package must carry the same release. -->
     <PdfiumVersion>160.0.8165</PdfiumVersion>
     <MicrosoftExtensionsVersion>11.0.0</MicrosoftExtensionsVersion>
+    <!-- The compiler of the pinned SDK (11.0.100 carries Roslyn 5.12): the generators load into it and the generator
+         tests compile with the same version, so neither may reference a newer one. -->
+    <RoslynVersion>5.12.0</RoslynVersion>
+    <AngleSharpVersion>1.11.0</AngleSharpVersion>
+    <!-- AngleSharp.Css 1.6 requires AngleSharp 1.11 or later. -->
+    <AngleSharpCssVersion>1.6.0</AngleSharpCssVersion>
+    <DiffPlexVersion>1.9.0</DiffPlexVersion>
     <Deterministic>true</Deterministic>
     <!-- The display version of every mobile head: the four-part build version, or the base release in a local build. -->
     <ApplicationDisplayVersion Condition="'$(BuildVersion)' == ''">0.3.0</ApplicationDisplayVersion>
