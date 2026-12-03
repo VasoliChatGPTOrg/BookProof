@@ -5,8 +5,8 @@ import { createRequire } from 'node:module';
 const { zipSync, unzipSync, strToU8, strFromU8 } = createRequire(import.meta.url)('fflate');
 const TITLE = 'Browser proof fixture';
 const TEXT = 'Proof text stays on this device.';
-const DRAFT = '<!-- Change to undo -->';
-const EDIT = '<!-- Browser edit persisted -->';
+const DRAFT = 'x';
+const EDIT = ' Browser edit persisted.';
 const OPEN_TIMEOUT_MS = 120_000;
 const COMMAND_TIMEOUT_MS = 15_000;
 const WORKSPACE_PAINT_MS = 4_000;
@@ -18,6 +18,10 @@ const APP_MENU = { x: 20, y: 16 };
 const OPEN_EPUB = { x: 80, y: 148 };
 const EXPORT_EPUB = { x: 80, y: 296 };
 const SEARCH = { x: 1290, y: 16 };
+const CODE_VIEW = { x: 1066, y: 157 };
+const CODE_TEXT = { x: 470, y: 215 };
+const SOURCE_SURFACE = { x: 267, y: 174, width: 900, height: 350 };
+const HEADER = { x: 0, y: 0, width: DESKTOP.width, height: 32 };
 const MIB = 1024 * 1024;
 const LARGE_CHAPTER_COUNT = 40;
 const LARGE_CHAPTER_PARAGRAPHS = 256;
@@ -27,7 +31,7 @@ function fixture(large = false) {
     const entries = {
         mimetype: [strToU8('application/epub+zip'), { level: 0 }],
         'META-INF/container.xml': strToU8('<container xmlns="urn:oasis:names:tc:opendocument:xmlns:container" version="1.0"><rootfiles><rootfile full-path="book.opf" media-type="application/oebps-package+xml"/></rootfiles></container>'),
-        'chapter.xhtml': strToU8(xhtml(TITLE, `<h1>${TITLE}</h1><p>${TEXT}</p>`))
+        'chapter.xhtml': strToU8(xhtml(TITLE, `<h1>${TITLE}</h1>\n<p>${TEXT}</p>`))
     };
     if (large) {
         const paragraph = `<p>${TEXT.repeat(32)}</p>`;
@@ -50,7 +54,7 @@ function fixture(large = false) {
 }
 
 function xhtml(title, body) {
-    return `<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="en"><head><title>${title}</title></head><body>${body}</body></html>`;
+    return `<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="en"><head><title>${title}</title></head><body>\n${body}\n</body></html>`;
 }
 
 async function chooseBookAction(page, action) {
@@ -97,6 +101,32 @@ async function waitForCanvas(page, url) {
     await page.waitForTimeout(WORKSPACE_PAINT_MS);
 }
 
+async function placeParagraphCaret(page) {
+    // The fixture's paragraph is the penultimate line. Move just before its closing tag.
+    await page.keyboard.press('Control+End');
+    await page.keyboard.press('ArrowUp');
+    await page.keyboard.press('End');
+    for (const _ of '</p>') await page.keyboard.press('ArrowLeft');
+}
+
+async function editChapter(page, engine, shots) {
+    const design = await page.screenshot({ clip: SOURCE_SURFACE });
+    await page.mouse.click(CODE_VIEW.x, CODE_VIEW.y);
+    await page.waitForTimeout(SEARCH_PAINT_MS);
+    const code = await page.screenshot({ clip: SOURCE_SURFACE });
+    assert.ok(!design.equals(code), 'The Code view did not open');
+
+    await page.mouse.click(CODE_TEXT.x, CODE_TEXT.y);
+    await placeParagraphCaret(page);
+    await page.keyboard.type(DRAFT);
+    const edited = await page.screenshot({ clip: SOURCE_SURFACE, path: join(shots, `${engine}-document-draft.png`) });
+    await page.keyboard.press('Control+Z');
+    const undone = await page.screenshot({ clip: SOURCE_SURFACE, path: join(shots, `${engine}-document-undo.png`) });
+    assert.ok(!edited.equals(undone), 'Undo did not change the rendered editor');
+    await placeParagraphCaret(page);
+    await page.keyboard.type(EDIT);
+}
+
 export async function exerciseDocuments(browser, engine, url, shots) {
     const context = await browser.newContext({ viewport: DESKTOP, acceptDownloads: true });
     await context.addInitScript(() => {
@@ -121,19 +151,10 @@ export async function exerciseDocuments(browser, engine, url, shots) {
         const original = fixture();
         await openEpub(page, 'proof.epub', original.buffer);
         await page.waitForTimeout(1_500);
-        await command(page, 'Code view: HTML XML CSS');
-        await page.waitForTimeout(500);
-        await page.keyboard.press('Control+End');
-        await page.keyboard.insertText(DRAFT);
-        const edited = await page.screenshot();
-        await page.keyboard.press('Control+Z');
-        const undone = await page.screenshot();
-        assert.ok(!edited.equals(undone), 'Undo did not change the rendered editor');
-        await page.keyboard.insertText(EDIT);
+        await editChapter(page, engine, shots);
         const first = await exportEpub(page);
-        assert.ok(first.chapter.includes(TEXT));
-        assert.ok(first.chapter.includes(EDIT), 'The exported chapter is missing the committed browser edit');
-        assert.ok(!first.chapter.includes(DRAFT), 'The exported chapter still contains the undone edit');
+        assert.ok(first.chapter.includes(TEXT + EDIT), 'The exported paragraph is missing the committed browser edit');
+        assert.ok(!first.chapter.includes(TEXT + DRAFT), 'The exported paragraph still contains the undone edit');
 
         await waitForCanvas(page, url);
         await openEpub(page, 'proof.edited.epub', first.bytes);
@@ -141,9 +162,11 @@ export async function exerciseDocuments(browser, engine, url, shots) {
         const reopened = await exportEpub(page);
         assert.equal(reopened.chapter, first.chapter, 'The reopened EPUB changed the chapter');
         await command(page, 'Light theme');
-        const light = await page.screenshot({ path: join(shots, `${engine}-document-light.png`) });
+        const light = await page.screenshot({ clip: HEADER });
+        await page.screenshot({ path: join(shots, `${engine}-document-light.png`) });
         await command(page, 'Dark theme');
-        const dark = await page.screenshot({ path: join(shots, `${engine}-document-dark.png`) });
+        const dark = await page.screenshot({ clip: HEADER });
+        await page.screenshot({ path: join(shots, `${engine}-document-dark.png`) });
         assert.ok(!light.equals(dark), 'Switching the theme did not repaint the document');
 
         const memory = engine === 'chromium' ? await measureLargeBook(context, page, url) : null;
