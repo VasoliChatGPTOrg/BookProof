@@ -1622,4 +1622,37 @@ POSLE
   <data name="NumberedWorkspaceName" xml:space="preserve">
     <value>{0} ({1})</value>
   </data>
+  <data name="CompletionCssProperty" xml:space="preserve">
+    <value>CSS svojstvo</value>
+  </data>
+  <data name="CompletionCssPropertyHelp" xml:space="preserve">
+    <value>CSS svojstvo ili prilagođeno svojstvo; vrednost unesite izričito</value>
+  </data>
+  <data name="CompletionCssValueHelp" xml:space="preserve">
+    <value>Ključna reč koju ovo svojstvo prihvata</value>
+  </data>
+  <data name="CompletionCssVariable" xml:space="preserve">
+    <value>Prilagođeno svojstvo</value>
+  </data>
+  <data name="CompletionCssVariableHelp" xml:space="preserve">
+    <value>Prilagođeno svojstvo deklarisano u stilovima knjige</value>
+  </data>
+  <data name="CompletionCssAtRule" xml:space="preserve">
+    <value>At-pravilo</value>
+  </data>
+  <data name="CompletionCssAtRuleHelp" xml:space="preserve">
+    <value>CSS at-pravilo; uvod i blok dopunite izričito</value>
+  </data>
+  <data name="CompletionCssSelector" xml:space="preserve">
+    <value>Selektor</value>
+  </data>
+  <data name="CompletionCssIdHelp" xml:space="preserve">
+    <value>ID koji se koristi u knjizi</value>
+  </data>
+  <data name="CompletionCssElementHelp" xml:space="preserve">
+    <value>Element koji dozvoljava aktivni profil</value>
+  </data>
+  <data name="CompletionCssResource" xml:space="preserve">
+    <value>Lokalni resurs</value>
+  </data>
 </root>

@@ -9,7 +9,7 @@ namespace BookProof.Core;
 
 public sealed record CompletionTarget( string Path, string Id );
 
-public sealed record SourceCompletionCatalog( string[] Elements, string[] Attributes, string[] Classes, string[] Paths, CompletionTarget[] Targets, string[] Styles )
+public sealed record SourceCompletionCatalog( string[] Elements, string[] Attributes, string[] Classes, string[] Paths, CompletionTarget[] Targets, string[] Styles, bool Stylesheet = false )
 {
     public static SourceCompletionCatalog Capture( Book book, ValidationProfile profile, string path )
     {
@@ -24,8 +24,13 @@ public sealed record SourceCompletionCatalog( string[] Elements, string[] Attrib
                 .Where( r => r.Group == ResourceGroup.Styles )
                 .Select( r => Book.Decode( book.Resources[ r.Path ] ) )
                 .Concat( documents.SelectMany( d => d.Dom.All ).Where( e => e.LocalName == HtmlTags.Style ).Select( e => e.TextContent ) )
-                .ToArray() );
+                .ToArray(),
+            IsStylesheet( book, path ) );
     }
+
+    /// <summary>Whether <paramref name="path"/> is a CSS resource of <paramref name="book"/>, completed as a stylesheet rather than XHTML.</summary>
+    public static bool IsStylesheet( Book book, string path ) =>
+        book.FindResource( path )?.MediaType == EpubFormat.Css || path.EndsWith( EpubFormat.CssExtension, StringComparison.OrdinalIgnoreCase );
 }
 
 public sealed record SourceCompletionEntry( string Text, string Description );
@@ -65,7 +70,9 @@ public static class SourceCompletion
     /// declarations and processing instructions never do. <paramref name="before"/> is the source up to the caret, or
     /// its last <see cref="TypingLookback"/> characters.
     /// </summary>
-    public static bool TypingOffersCompletion( ReadOnlySpan<char> before )
+    public static bool TypingOffersCompletion( ReadOnlySpan<char> before, bool stylesheet = false ) => stylesheet ? CssCompletion.TypingOffersCompletion( before ) : TypingOpensMarkup( before );
+
+    private static bool TypingOpensMarkup( ReadOnlySpan<char> before )
     {
         if ( before.IsEmpty )
             return false;
@@ -95,6 +102,10 @@ public static class SourceCompletion
     {
         if ( caret < 0 || caret > source.Length || SourceText.SplitsSurrogate( source, caret ) )
             return null;
+        if ( catalog.Stylesheet )
+            return CssCompletion.Suggest( catalog, source, path, 0, caret, false, cancellationToken );
+        if ( StyleElementStart( source, caret ) is { } embedded )
+            return CssCompletion.Suggest( catalog, source, path, embedded, caret, false, cancellationToken );
         if ( TagAtCaret( source, caret, cancellationToken ) is not { } tag )
             return null;
         if ( caret <= tag.NameEnd )
@@ -109,6 +120,20 @@ public static class SourceCompletion
         return quoted is null
             ? SuggestAttributeName( catalog, source, caret, tag.NameEnd, namespaces )
             : SuggestAttributeValue( catalog, source, path, caret, tag.Start, quoted, cancellationToken );
+    }
+
+    /// <summary>Where the text of the <c>style</c> element holding the caret starts, or null when the caret is not in one.</summary>
+    private static int? StyleElementStart( string source, int caret )
+    {
+        var before = source.AsSpan( 0, caret );
+        var open = before.LastIndexOf( "<" + HtmlTags.Style, StringComparison.OrdinalIgnoreCase );
+        if ( open < 0 || before[ open .. ].Contains( "</", StringComparison.Ordinal ) )
+            return null;
+        var name = open + 1 + HtmlTags.Style.Length;
+        if ( name < caret && NameCharacter( source[ name ] ) )
+            return null;
+        var end = before[ open .. ].IndexOf( '>' );
+        return end < 0 || before[ open + end - 1 ] == '/' ? null : open + end + 1;
     }
 
     /// <summary>Walks complete tags before the caret; null when one is malformed, closes the wrong element or is opaque at the caret.</summary>
@@ -243,6 +268,8 @@ public static class SourceCompletion
     private static SourceCompletionResult? SuggestAttributeValue( SourceCompletionCatalog catalog, string source, string path, int caret, int tagStart, QuotedValue quoted, CancellationToken cancellationToken )
     {
         var attribute = quoted.Attribute;
+        if ( attribute == MarkupAttributes.Style )
+            return CssCompletion.Suggest( catalog, source, path, quoted.ValueStart, caret, true, cancellationToken );
         if ( attribute is not ( MarkupAttributes.Class or MarkupAttributes.Href or MarkupAttributes.Src or MarkupAttributes.AriaLabelledby or MarkupAttributes.AriaDescribedby or MarkupAttributes.Id ) )
             return null;
         var tokenList = attribute is MarkupAttributes.Class or MarkupAttributes.AriaLabelledby or MarkupAttributes.AriaDescribedby;
@@ -353,7 +380,7 @@ public static class SourceCompletion
         }
     }
 
-    private static SourceCompletionResult Result( int start, int end, string context, string prefix, IEnumerable<string> values, string detail )
+    internal static SourceCompletionResult Result( int start, int end, string context, string prefix, IEnumerable<string> values, string detail )
     {
         var matches = values.Where( v => v.StartsWith( prefix, StringComparison.OrdinalIgnoreCase ) ).Distinct( StringComparer.Ordinal ).OrderBy( v => v, StringComparer.Ordinal ).ToArray();
         return new( start, end, context, matches.Take( MaximumSuggestions ).Select( v => new SourceCompletionEntry( v, detail ) ).ToArray(), matches.Length );

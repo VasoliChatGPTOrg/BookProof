@@ -390,6 +390,72 @@ internal sealed partial class CoreSuite
             var bounded = SourceCompletion.Suggest( many, large, "Text/chapter.xhtml", large.Length )!;
             Check( bounded.Total == 250 && bounded.Entries.Count == 200 );
         } );
+        await Test( "CSS completion offers properties, keywords, custom properties, at-rules, selectors and local resources in stylesheets, style elements and style attributes",
+            async () =>
+        {
+            var page = new SourceCompletionCatalog( Elements: [ "p", "blockquote", "span" ],
+                Attributes: [ "class", "id" ],
+                Classes: [ "book-class", "lead" ],
+                Paths: [ "Text/chapter.xhtml", "styles/site.css", "Images/cover.png", "Fonts/serif.otf" ],
+                Targets: [ new( "Text/notes.xhtml", "note-1" ) ],
+                Styles: [ ":root { --ink: #111; --paper-tone: white; } p { color: var(--ink); }" ] );
+            var sheet = page with
+            {
+                Stylesheet = true
+            };
+            await Task.CompletedTask;
+            string[]? Css( string css, SourceCompletionCatalog? catalog = null, string path = "styles/site.css" )
+            {
+                var mark = css.IndexOf( '|' );
+                var result = SourceCompletion.Suggest( catalog ?? sheet, css.Replace( "|", "" ), path, mark );
+                return result is null ? null : [ result.Start.ToString( System.Globalization.CultureInfo.InvariantCulture ),
+                    result.End.ToString( System.Globalization.CultureInfo.InvariantCulture ),
+                    .. result.Entries.Select( entry => entry.Text ) ];
+            }
+
+            // Property names replace exactly the word at the caret, and custom properties are offered beside them.
+            Check( Css( "p { text-al|ign: left }" )!.SequenceEqual( [ "4", "14", "text-align" ] ), "A property name is not completed over its exact word" );
+            Check( Css( "p { color: red; --|" )!.Skip( 2 ).SequenceEqual( [ "--ink", "--paper-tone" ] ), "Custom properties are not offered as property names" );
+            Check( Css( "p { | }" )!.Length - 2 == CssVocabulary.Properties.Length + 2 );
+
+            // Values: the property's keywords and the global ones; unknown properties and free text offer nothing.
+            Check( Css( "p { text-align: j| }" )!.Skip( 2 ).SequenceEqual( [ "justify" ] ) && Css( "p { TEXT-ALIGN : | }" )!.Contains( "center" ) && Css( "p { break-before: i| }" )!.Skip( 2 ).SequenceEqual( [ "inherit", "initial" ] ) );
+            Check( Css( "p { text-indent: | }" ) is null && Css( "p { content: 'te|xt' }" ) is null && Css( "p { color: red } /* te| */" ) is null );
+            Check( Css( "p { color: var(--|) }" )!.Skip( 2 ).SequenceEqual( [ "--ink", "--paper-tone" ] ) && Css( "p { margin: calc( 1em + var( --p| ) ) }" )!.Skip( 2 ).SequenceEqual( [ "--paper-tone" ] ) );
+
+            // url() offers local resources relative to the stylesheet, inside or outside quotes, never the stylesheet itself.
+            Check( Css( "@font-face { src: url(../F|) }" )!.SequenceEqual( [ "22", "26", "../Fonts/serif.otf" ] ) && Css( "p { background: url('../Im|ages/x.png') }" )!.SequenceEqual( [ "21", "36", "../Images/cover.png" ] ) );
+
+            // Selectors: at-rules, classes, IDs and elements outside declaration blocks, also inside @media.
+            Check( Css( "@me|" )!.SequenceEqual( [ "0", "3", "@media" ] ) && Css( "p.l| { }" )!.Skip( 2 ).SequenceEqual( [ "lead" ] ) && Css( "#n| { }" )!.Skip( 2 ).SequenceEqual( [ "note-1" ] ) );
+            Check( Css( "@media print { .bo| }" )!.Skip( 2 ).SequenceEqual( [ "book-class" ] ) && Css( "@media print { p { disp| } }" )!.Skip( 2 ).SequenceEqual( [ "display" ] ) && Css( "a:ho| { }" ) is null );
+            Check( Css( "p { color: red } block|" )!.Skip( 2 ).SequenceEqual( [ "blockquote" ] ) );
+
+            // The same grammar serves a style attribute (declarations only) and a style element in XHTML.
+            const string head = "<html xmlns='http://www.w3.org/1999/xhtml'><head><style>";
+            Check( Css( head + "p { font-st| }</style></head><body/></html>", page, "Text/chapter.xhtml" )!.Skip( 2 ).SequenceEqual( [ "font-style" ] ) );
+            Check( Css( head + "</style></head><body><p style='font-style: it|'>x</p>", page, "Text/chapter.xhtml" )!.Skip( 2 ).SequenceEqual( [ "italic" ] )
+                && Css( head + "</style></head><body><p style='disp|'>x</p>", page, "Text/chapter.xhtml" )!.Skip( 2 ).SequenceEqual( [ "display" ] )
+                && Css( head + "</style></head><body><p cl|", page, "Text/chapter.xhtml" )!.Skip( 2 ).SequenceEqual( [ "class" ] ),
+                "A style attribute or the markup after a style element is not completed" );
+
+            // Typing in a stylesheet offers completion for an at-rule, a property start and a value, not in selectors or comments.
+            foreach ( var offered in new[]
+            {
+                "@", "p { d", "p { color: red; -", "p { color: ", "@media print { p { m"
+            } )
+            {
+                Check( SourceCompletion.TypingOffersCompletion( offered, true ), "Typing CSS does not offer completion after: " + offered );
+            }
+
+            foreach ( var silent in new[]
+            {
+                "", "p", "p ", "p { color: r", "p { color: red } d", "/* @", "p { di", "p { margin: 0 "
+            } )
+            {
+                Check( !SourceCompletion.TypingOffersCompletion( silent, true ), "Typing CSS offers completion after: " + silent );
+            }
+        } );
         await Test( "Source diagnostics retain exact CRLF Unicode EOF and root ranges and clear only with valid text",
             async () =>
         {

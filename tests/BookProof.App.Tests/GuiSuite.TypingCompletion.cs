@@ -90,4 +90,48 @@ internal sealed partial class GuiSuite
         Check( !studio.State.ManualCompletionOnly && studio.GlobalStatus.Text == UiText.CompletionOfferedWhileTyping && book.GetDocumentSource( "book.xhtml" ) == baseline, "The preference did not switch back, or the committed book changed" );
         studio.CloseTestSession();
     } );
+
+    private void StylesheetCompletion() => Test( "A writable stylesheet completes properties and values by command and while typing through the same popup, with one Undo step and the committed stylesheet unchanged",
+        () =>
+    {
+        var book = StylesheetNavigationBook();
+        var studio = OpenBooks( NavigationBook(), book, "edit" );
+        var committed = book.GetResourceSource( DraftStylesheet );
+        studio.ActivateBookSource( BookSide.Revision, DraftStylesheet );
+        Pump( studio.RefreshLiveAsync() );
+        var editor = studio.Views[ BookSide.Revision ].Editors[ DraftStylesheet ];
+        editor.TextArea.Focus();
+        Check( studio.CommandUnavailable( "source-complete" ) is null, "Completion is unavailable in a writable stylesheet: " + studio.CommandUnavailable( "source-complete" ) );
+
+        // The command completes a property name over its exact word.
+        editor.Text = "p { text-al }";
+        editor.CaretOffset = "p { text-al".Length;
+        Execute( studio, "source-complete" );
+        var popup = studio.ActiveSourceCompletion ?? throw new Exception( "No completion in a stylesheet: " + studio.GlobalStatus.Text );
+        popup.CompletionList.SelectedItem = popup.CompletionList.CompletionData.Single( entry => entry.Text == "text-align" );
+        popup.CompletionList.RequestInsertion( EventArgs.Empty );
+        Dispatcher.UIThread.RunJobs();
+        Check( editor.Text == "p { text-align }" && editor.CaretOffset == "p { text-align".Length, "The property did not replace exactly the typed word: " + editor.Text );
+        KeyStroke( studio, Key.Z, RawInputModifiers.Control, PhysicalKey.Z, "z" );
+        Check( editor.Text == "p { text-al }", "Undo did not restore the stylesheet in one step: " + editor.Text );
+
+        // Typing the value's leading space offers the property's keywords.
+        editor.Text = "p { text-align: }";
+        editor.CaretOffset = "p { text-align:".Length;
+        editor.TextArea.Focus();
+        studio.KeyTextInput( " " );
+        Dispatcher.UIThread.RunJobs();
+        WaitForUi( () => studio.TypingCompletionTask.IsCompleted );
+        Dispatcher.UIThread.RunJobs();
+        popup = studio.ActiveSourceCompletion ?? throw new Exception( "Typing a value offered nothing: " + studio.GlobalStatus.Text );
+        Check( popup.CompletionList.CompletionData.Select( entry => entry.Text ).Contains( "justify" ) && editor.Text == "p { text-align:  }", "The value keywords are not offered, or typing inserted more than the space" );
+        SaveCapture( studio, "stylesheet-completion.png" );
+        popup.Close();
+
+        // The read-only Original stylesheet offers nothing, and the committed Revision stylesheet is untouched.
+        Check( book.GetResourceSource( DraftStylesheet ) == committed, "Completion changed the committed stylesheet" );
+        studio.ActivateBookSource( BookSide.Original, "book.xhtml" );
+        Check( studio.CommandUnavailable( "source-complete" ) is not null, "Completion is offered on the read-only Original" );
+        studio.CloseTestSession();
+    } );
 }

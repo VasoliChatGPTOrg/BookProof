@@ -1622,4 +1622,37 @@ AFTER
   <data name="NumberedWorkspaceName" xml:space="preserve">
     <value>{0} ({1})</value>
   </data>
+  <data name="CompletionCssProperty" xml:space="preserve">
+    <value>CSS property</value>
+  </data>
+  <data name="CompletionCssPropertyHelp" xml:space="preserve">
+    <value>CSS property or custom property; enter its value explicitly</value>
+  </data>
+  <data name="CompletionCssValueHelp" xml:space="preserve">
+    <value>Keyword this property accepts</value>
+  </data>
+  <data name="CompletionCssVariable" xml:space="preserve">
+    <value>Custom property</value>
+  </data>
+  <data name="CompletionCssVariableHelp" xml:space="preserve">
+    <value>Custom property declared in the book’s stylesheets</value>
+  </data>
+  <data name="CompletionCssAtRule" xml:space="preserve">
+    <value>At-rule</value>
+  </data>
+  <data name="CompletionCssAtRuleHelp" xml:space="preserve">
+    <value>CSS at-rule; complete its prelude and block explicitly</value>
+  </data>
+  <data name="CompletionCssSelector" xml:space="preserve">
+    <value>Selector</value>
+  </data>
+  <data name="CompletionCssIdHelp" xml:space="preserve">
+    <value>ID used in the book</value>
+  </data>
+  <data name="CompletionCssElementHelp" xml:space="preserve">
+    <value>Element allowed by the active profile</value>
+  </data>
+  <data name="CompletionCssResource" xml:space="preserve">
+    <value>Local resource</value>
+  </data>
 </root>

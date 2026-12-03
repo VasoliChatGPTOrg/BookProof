@@ -173,6 +173,13 @@ public sealed partial class StudioWindow
 
     private Task CompleteSourceAsync() => _sourceEdits.RunAsync( work => CompleteSourceAsync( work, false ) );
 
+    /// <summary>Whether the active resource is a writable Revision stylesheet open in a source editor.</summary>
+    private bool WritableStylesheetSelected => !_pdfFocused && State.ActiveSide == BookSide.Revision && State.ActivePath is { } path
+        && Views[ BookSide.Revision ].Editors.ContainsKey( path ) && Session.BookFor( BookSide.Revision ) is { } book && SourceCompletionCatalog.IsStylesheet( book, path );
+
+    /// <summary>Completion works in writable XHTML source and in writable stylesheets.</summary>
+    private string? CompletionUnavailable() => WritableStylesheetSelected ? null : SourceStructureUnavailable( false );
+
     private void ToggleAutomaticCompletion()
     {
         State.ManualCompletionOnly = !State.ManualCompletionOnly;
@@ -184,13 +191,14 @@ public sealed partial class StudioWindow
     /// Offers completion after a typed character that opens a tag, a closing tag or an attribute name or value. Typing
     /// in prose, comments or a read-only source, composed input and an open popup (which filters itself) start nothing.
     /// </summary>
-    private void OfferCompletionWhileTyping( AvaloniaEdit.TextEditor editor, string? typed )
+    private void OfferCompletionWhileTyping( AvaloniaEdit.TextEditor editor, SourceBuffer buffer, string? typed )
     {
         if ( State.ManualCompletionOnly || typed is not { Length: 1 } || ActiveSourceCompletion is not null || editor.IsReadOnly )
             return;
         var caret = editor.CaretOffset;
         var start = Math.Max( 0, caret - SourceCompletion.TypingLookback );
-        if ( !SourceCompletion.TypingOffersCompletion( editor.Document.GetText( start, caret - start ) ) || CommandUnavailable( "source-complete" ) is not null )
+        var stylesheet = Session.BookFor( buffer.Side ) is { } book && SourceCompletionCatalog.IsStylesheet( book, buffer.Path );
+        if ( !SourceCompletion.TypingOffersCompletion( editor.Document.GetText( start, caret - start ), stylesheet ) || CommandUnavailable( "source-complete" ) is not null )
             return;
         TypingCompletionTask = _sourceEdits.RunAsync( async work =>
         {
@@ -271,7 +279,7 @@ public sealed partial class StudioWindow
 
     private void AttachSourceCompletion( AvaloniaEdit.TextEditor editor, SourceBuffer buffer )
     {
-        editor.TextArea.TextEntered += ( _, e ) => OfferCompletionWhileTyping( editor, e.Text );
+        editor.TextArea.TextEntered += ( _, e ) => OfferCompletionWhileTyping( editor, buffer, e.Text );
         editor.AddHandler( KeyDownEvent,
             async ( _, e ) =>
         {
@@ -489,7 +497,7 @@ public sealed partial class StudioWindow
         }, SourceNavigationUnavailable );
         _commandRouter.Register( "source-find", () => FindSourceAsync( false ), () => SourceNavigationUnavailable( "source-find" ) );
         _commandRouter.Register( "source-replace", () => FindSourceAsync( true ), () => SourceNavigationUnavailable( "source-replace" ) );
-        _commandRouter.Register( "source-complete", CompleteSourceAsync, () => SourceStructureUnavailable( false ) );
+        _commandRouter.Register( "source-complete", CompleteSourceAsync, CompletionUnavailable );
         _commandRouter.Register( AutomaticCompletionCommand, ToggleAutomaticCompletion );
         _commandRouter.Register( [ "source-wrap", "source-unwrap", "source-rename" ], EditSourceStructureAsync, _ => SourceStructureUnavailable( true ) );
         _commandRouter.Register( FileCommandRules.Apply, ApplySourceDraftsAsync, () => FileCommandUnavailable( FileCommandRules.Apply ) );
