@@ -7,10 +7,13 @@ public sealed partial class StudioWindow
     private DocumentLocation SourceLocation( SourceBuffer buffer, int offset )
     {
         if ( buffer.Error is not null || Session.BookFor( buffer.Side )?.FindDocument( buffer.Path ) is null )
+        {
             return new( buffer.Side, buffer.Path )
             {
                 SourceOffset = Math.Clamp( offset, 0, buffer.Draft.Length )
             };
+        }
+
         return SourceLocationModel( buffer ).LocationAtSource( buffer.Side, buffer.Path, offset );
     }
 

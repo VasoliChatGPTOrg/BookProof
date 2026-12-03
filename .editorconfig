@@ -38,7 +38,11 @@ csharp_space_after_colon_in_inheritance_clause = true
 csharp_space_after_cast = true
 csharp_indent_case_contents = true
 csharp_indent_switch_labels = true
+# Braces (TD-46): the compiler reports a multi-line body without braces. ReSharper reads the same key as its brace
+# style and would also call every braced single statement redundant, which AGENTS.md requires and the style command
+# inserts; the style command owns the exception for a single simple return, break or continue.
 csharp_prefer_braces = when_multiline:warning
+resharper_braces_redundant = false
 csharp_style_namespace_declarations = file_scoped:suggestion
 csharp_style_prefer_primary_constructors = true:suggestion
 csharp_style_pattern_matching_over_is_with_cast_check = true:suggestion
@@ -94,6 +98,16 @@ dotnet_diagnostic.CA1309.severity = warning
 dotnet_diagnostic.CA1310.severity = warning
 dotnet_diagnostic.CA1311.severity = warning
 dotnet_diagnostic.CA1862.severity = warning
+
+# Core keeps one Vipl.BookProof.Core namespace across its responsibility folders (docs/ARCHITECTURE-REVIEW.md), so its
+# folders are not namespace providers; the App's module namespaces follow its folders and stay checked (TD-46).
+[src/BookProof.Core/**.cs]
+resharper_check_namespace_highlighting = none
+
+# The Serbian catalogs hold every entry of the English ones (tests/ci/test_localization.py); brand names, file names,
+# formats and symbols stay the same in both, so an identical value is not an untranslated one (TD-46).
+[*.resx]
+resharper_overridden_with_same_value_highlighting = none
 
 # Test policy (TD-47): tests assert exact values that were assigned rather than computed, so float equality is the
 # contract and a tolerance would let a changed size pass; console lines of the runners are developer output in

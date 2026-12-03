@@ -282,11 +282,14 @@ public sealed partial class StudioWindow
         var book = Session.BookFor( side )!;
         var path = State.ResourceFor( side, book );
         if ( path is null )
+        {
             return SourcePane( BookSourceKind( side ),
                 title,
                 book.Name,
                 SourcePlaceholder( UiText.NoDocumentOpenChooseAResourceFromBook, Cmd( "focus-book", UiText.ChooseADocument, "outline" ) ),
                 role: side == BookSide.Original ? UiText.ReadOnly : UiText.Editable );
+        }
+
         var buffers = State.ScopeFor( side, book ) == BookViewScope.EntireEpub
             ? book.Documents
                 .Concat( book.AuxiliaryDocuments.Where( d => d.Path == path || State.OpenDocuments.GetValueOrDefault( side )?.Contains( d.Path ) == true ) )

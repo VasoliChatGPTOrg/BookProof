@@ -75,8 +75,11 @@ public sealed partial class StudioWindow
     private Control LivePdfPane()
     {
         if ( Session.Project.PdfContent.IsDefault )
+        {
             return SourcePane( SourcePaneKind.Pdf, PdfSourceCaption, UiText.NoPDFLoaded2,
                 SourcePlaceholder( UiText.OpenTheOriginalScannedPDFToCompareAllThree, Cmd( "open-pdf", UiText.OpenPDF, "pdf-source" ) ) );
+        }
+
         var grid = new Grid
         {
             RowDefinitions = new( "Auto,*" )

@@ -39,8 +39,11 @@ internal static class SourceOffsetMapping
         var changed = SourceBuffer.ChangedRange( before, after );
         var oldLength = changed.Length + before.Length - after.Length;
         if ( oldLength + changed.Length <= MaximumCharacterDiffLength )
+        {
             return SourceCleanupPreview.Splice( before, Refine( changed.Offset, before.Substring( changed.Offset, oldLength ),
                 after.Substring( changed.Offset, changed.Length ) ), ct );
+        }
+
         var original = Lines( before, ct );
         var updated = Lines( after, ct );
         var diff = new Differ().CreateCustomDiffs( before, after, false, text => text == before ? original.Tokens : updated.Tokens );

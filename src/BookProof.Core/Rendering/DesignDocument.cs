@@ -208,10 +208,13 @@ public sealed partial class DesignDocument : IDisposable
     {
         var offset = Math.Clamp( sourceOffset, 0, _source.Length );
         if ( BlockAtSourceOffset( offset ) is not { } index )
+        {
             return new( side, path )
             {
                 SourceOffset = offset
             };
+        }
+
         var block = Blocks[ index ];
         var start = block.SourceReference!.Position.Index;
         using var prefix = new HtmlParser().ParseDocument( _source[ start .. offset ] );

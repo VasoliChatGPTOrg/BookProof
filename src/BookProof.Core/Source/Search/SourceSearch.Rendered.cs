@@ -40,11 +40,14 @@ public static partial class SourceSearch
             foreach ( var ( offset, length ) in SearchMatches( text, query, settings, pattern, ct ) )
             {
                 if ( matches.Count + unmapped == limit )
+                {
                     return new( matches, true )
                     {
                         Unmapped = unmapped,
                         SkippedResources = skipped
                     };
+                }
+
                 var range = map.RangeAt( group.Key, offset, length );
                 if ( range is not { Truncated: false, Start.SourceOffset: { } start, End.SourceOffset: { } end } || !byPath.TryGetValue( range.Start.Path, out var document ) || end < start || length > 0 && end == start || end > document.Source.Length )
                 {

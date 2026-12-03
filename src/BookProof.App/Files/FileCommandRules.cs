@@ -24,12 +24,15 @@ internal static class FileCommandRules
         if ( command == Save && project.Before is null && project.After is null && project.PdfContent.IsDefault )
             return UiText.OpenABookOrSourcePDFBeforeSavingA;
         if ( session.Buffers.FirstOrDefault( b => b.Modified && b.Error is not null ) is { } invalid )
+        {
             return UiText.Format( UiText.FixOrDiscardTheInvalidDraftInBefore, invalid.Path, command switch
             {
                 Save => UiText.BeforeSavingFragment,
                 Export => UiText.BeforeExportingFragment,
                 _ => UiText.BeforeApplyingFragment
             } );
+        }
+
         if ( command == Export && !session.HasDrafts && validation.Failure is not null )
             return UiText.Format( UiText.ValidationExportRetryRequired, validation.Failure );
         if ( command == Export && !session.HasDrafts && validation.BlocksExport( project.Profile ) )
