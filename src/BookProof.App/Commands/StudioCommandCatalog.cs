@@ -240,6 +240,7 @@ internal static class StudioCommandCatalog
         new( "focus-changes", UiText.ChangesPanel, UiText.Panels ),
         new( "focus-book", UiText.BookExplorerPanel, UiText.Panels, Icon: "outline" ),
         new( "book-contents", UiText.ShowBookContents, UiText.Panels, Icon: "tree" ),
+        new( "show-notes", UiText.RibbonShowNotes, UiText.RibbonReferences, Icon: "list" ),
         new( "pin-document-tab", UiText.PinTab, UiText.Workspace, Icon: "pin" ),
         new( "layout-save-as", UiText.SaveCurrentLayoutCommand, UiText.Workspace, Icon: "save" ),
         new( "layout-manage", UiText.ManageLayoutsCommand, UiText.Workspace, Icon: "settings" ),

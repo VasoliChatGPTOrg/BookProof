@@ -335,4 +335,75 @@ internal sealed partial class GuiSuite
         Check( !studio.State.IsPinned( BookSide.Revision, "second.xhtml" ) && Open().SequenceEqual( [ "book.xhtml" ] ), "Closing a pinned document kept its pin" );
         studio.CloseTestSession();
     } );
+
+    private void NotesPanel() => Test( "Show notes lists references with their notes across documents, filters and searches them, names problems and navigates without editing",
+        () =>
+    {
+        var book = TwoChapterBook( "<p id='p1'>One<a id='r1' epub:type='noteref' href='#n1'>1</a> lost<a id='r2' epub:type='noteref' href='#gone'>2</a>.</p><aside id='n1' epub:type='footnote'><p>First note</p></aside>",
+            "<p>Two<a id='r3' epub:type='noteref' href='#e1'>3</a>.</p><section><ol><li id='e1' epub:type='endnote'><p>Closing remark</p></li><li id='alone' epub:type='endnote'><p>Unused</p></li></ol></section>" );
+        var studio = OpenRevision( book );
+        var baseline = Snapshot( studio.Session.Project.After! );
+        Execute( studio, "show-notes" );
+        var list = Find<ListBox>( studio, "StudioNotesList" );
+        var search = Find<TextBox>( studio, "StudioNotesSearch" );
+        var filter = Find<ComboBox>( studio, "StudioNotesFilter" );
+        var summary = Find<TextBlock>( studio, "StudioNotesSummary" );
+        NoteEntry[] Listed() => [ .. list.Items.OfType<ListBoxItem>().Select( item => ( NoteEntry ) item.Tag! ) ];
+        void Choose( int index )
+        {
+            filter.SelectedIndex = index;
+            Dispatcher.UIThread.RunJobs();
+        }
+        void Type( string text )
+        {
+            search.Text = text;
+            Dispatcher.UIThread.RunJobs();
+        }
+
+        Check( studio.ToolDock!.IsSelected( "notes" ) && list.IsEffectivelyVisible && search.IsKeyboardFocusWithin, "Show notes did not bring its panel forward with the search focused" );
+        Check( Listed().Select( note => ( note.Label, note.Problem ) ).SequenceEqual( [ ( "1", NoteProblem.None ), ( "2", NoteProblem.MissingNote ), ( "3", NoteProblem.None ), ( "", NoteProblem.Unreferenced ) ] ),
+            "Listed notes: " + string.Join( "; ", Listed().Select( note => note.Label + ":" + note.Problem ) ) );
+        Check( summary.Text == UiText.Format( UiText.NotesSummary, 4, 4, 2 ), "Summary: " + summary.Text );
+        Choose( 1 );
+        Check( Listed().Select( note => note.Label ).SequenceEqual( [ "1" ] ), "The footnote filter lists other notes" );
+        Choose( 2 );
+        Check( Listed().Select( note => note.NoteId ).SequenceEqual( [ "e1", "alone" ] ), "The endnote filter lists other notes" );
+        Choose( 3 );
+        Check( Listed().Select( note => note.Problem ).SequenceEqual( [ NoteProblem.MissingNote, NoteProblem.Unreferenced ] ) && list.Items.OfType<ListBoxItem>().All( item => item.Classes.Contains( "studio-note-problem" ) ),
+            "The problem filter does not list exactly the broken and unreferenced notes" );
+        Choose( 0 );
+        Type( "closing" );
+        Check( Listed().Select( note => note.Label ).SequenceEqual( [ "3" ] ) && summary.Text == UiText.Format( UiText.NotesSummary, 1, 4, 2 ), "Search did not find the note by its text" );
+        Type( "second.xhtml" );
+        Check( Listed().Length == 2, "Search did not find notes by their chapter" );
+        Type( "" );
+
+        // Selecting enables the places the entry has; going there opens the document without a draft.
+        void Go( Button action )
+        {
+            action.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            Dispatcher.UIThread.RunJobs();
+            Pump( studio.RefreshLiveAsync() );
+        }
+        var toReference = Find<Button>( studio, "StudioNoteGoToReference" );
+        var toNote = Find<Button>( studio, "StudioNoteGoToBody" );
+        Check( !toReference.IsEnabled && !toNote.IsEnabled, "Note actions are offered without a selected note" );
+        list.SelectedIndex = 1;
+        Check( toReference.IsEnabled && !toNote.IsEnabled, "A reference to a missing note offers its note" );
+        list.SelectedIndex = 3;
+        Check( !toReference.IsEnabled && toNote.IsEnabled, "An unreferenced note offers a reference" );
+        list.SelectedIndex = 2;
+        Go( toReference );
+        Check( studio.State.ActivePath == "second.xhtml" && studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Position?.ElementId == "r3", "Go to reference did not open the reference: " + studio.GlobalStatus.Text );
+        list.SelectedItem = list.Items.OfType<ListBoxItem>().Single( item => ( ( NoteEntry ) item.Tag! ).Label == "1" );
+        Go( toNote );
+        Check( studio.State.ActivePath == "book.xhtml" && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position?.ElementId == "n1", "Go to note did not open the note" );
+        Check( Preserved( studio.Session.Project.After!, baseline ) && studio.Session.Buffers.All( buffer => !buffer.Modified ), "The notes panel edited the book" );
+
+        // A draft is not guessed at: the list stays the committed one and says so.
+        DraftBefore( studio, "One", " " );
+        Pump( studio.RefreshLiveAsync() );
+        Check( summary.Text!.EndsWith( UiText.NotesDraftsNotListed, StringComparison.Ordinal ) && Listed().Length == 4, "An unapplied draft is not named: " + summary.Text );
+        studio.CloseTestSession();
+    } );
 }

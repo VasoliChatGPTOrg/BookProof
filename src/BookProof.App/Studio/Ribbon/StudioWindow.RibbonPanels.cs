@@ -64,6 +64,9 @@ public sealed partial class StudioWindow
             case "bookmarks":
                 actions.Children.Add( BookmarksPanelContent() );
                 break;
+            case NotesPane:
+                actions.Children.Add( NotesPanelContent() );
+                break;
             case "history":
                 actions.Children.Add( HistoryPanelContent() );
                 break;

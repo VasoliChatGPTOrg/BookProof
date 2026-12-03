@@ -324,6 +324,7 @@ public sealed partial class StudioWindow
         RegisterBookContents();
         RegisterNamedLayouts();
         RegisterDocumentTabPin();
+        RegisterNotesPanel();
         RegisterRibbonCommands();
         RegisterSourceCommands();
         RegisterInlineFormattingCommands();

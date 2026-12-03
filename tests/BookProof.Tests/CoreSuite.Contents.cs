@@ -76,6 +76,31 @@ internal sealed partial class CoreSuite
         } );
     }
 
+    private async Task NotesOfABook()
+    {
+        await Test( "The notes of a book list every reference with its note across documents, name missing notes and unidentified references, and add unreferenced notes",
+            async () =>
+        {
+            var book = await ContentsBook( ContentsNavigation );
+            const string open = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>N</title></head><body>";
+            await book.ReplaceDocumentSourceAsync( "a.xhtml", open + "<p>One<a id='r1' epub:type='noteref' href='#n1'>1</a> lost<a id='r2' epub:type='noteref' href='#gone'>2</a> far<a id='r3' role='doc-noteref' href='b.xhtml#e1'>3</a> bare<a epub:type='noteref' href='#n1'>4</a></p>"
+                + "<aside id='n1' epub:type='footnote'><p>First   note\n text</p></aside><aside id='alone' epub:type='footnote'><p>Nobody refers here</p></aside></body></html>" );
+            await book.ReplaceDocumentSourceAsync( "b.xhtml", open + "<section epub:type='endnotes'><ol><li id='e1' epub:type='endnote'><p>" + new string( 'x', 200 ) + "</p></li></ol></section></body></html>" );
+            var notes = BookNotes.Read( book );
+            Check( notes.Select( note => ( note.Kind, note.Label, note.ReferenceId, note.NotePath, note.NoteId, note.Problem ) ).SequenceEqual( new[]
+            {
+                ( NoteKind.Footnote, "1", "r1", "a.xhtml", "n1", NoteProblem.None ),
+                ( NoteKind.Unknown, "2", "r2", ( string? ) null, ( string? ) null, NoteProblem.MissingNote ),
+                ( NoteKind.Endnote, "3", "r3", "b.xhtml", "e1", NoteProblem.None ),
+                ( NoteKind.Footnote, "4", ( string? ) null, "a.xhtml", "n1", NoteProblem.UnidentifiedReference ),
+                ( NoteKind.Footnote, "", null, "a.xhtml", "alone", NoteProblem.Unreferenced )
+            } ),
+                "Notes: " + string.Join( "; ", notes ) );
+            Check( notes[ 0 ].Text == "First note text" && notes[ 0 ].ReferencePath == "a.xhtml" && notes[ 2 ].Text.Length == 141 && notes[ 2 ].Text.EndsWith( '…' ) && notes[ 4 ].ReferencePath is null,
+                "Note excerpts or positions are wrong" );
+        } );
+    }
+
     private async Task TableOfContentsEditing()
     {
         await Test( "The table of contents reads hierarchy, targets and spine order, rewrites only the toc list with original attributes and markup, refuses new broken entries and undoes as one step",

@@ -29,6 +29,7 @@ public sealed partial class StudioWindow
         "source" => UiText.RibbonSourceEditor,
         "dictionaries" => UiText.RibbonDictionaries,
         "history" => UiText.History,
+        NotesPane => UiText.RibbonNotes,
         _ => id
     };
 

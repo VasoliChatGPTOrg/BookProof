@@ -19,6 +19,7 @@ public sealed partial class StudioWindow
         "source" => "code",
         "dictionaries" => "dictionary",
         "history" => "history",
+        NotesPane => "footnote",
         _ => "panels"
     };
 

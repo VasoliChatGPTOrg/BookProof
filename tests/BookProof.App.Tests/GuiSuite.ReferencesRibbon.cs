@@ -411,7 +411,6 @@ internal sealed partial class GuiSuite
 
         ( string Command, string Title, int Issue )[] missing =
         [
-            ( "show-notes", UiText.RibbonShowNotes, 382 ),
             ( "citation-library", UiText.RibbonZoteroLibrary, 387 ),
             ( "citation-style", UiText.RibbonCitationStyle, 392 ),
             ( "zotero-connect", UiText.RibbonConnectZotero, 384 )

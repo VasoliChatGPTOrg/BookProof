@@ -7593,4 +7593,43 @@ Predlog: {4}</value>
   <data name="PinnedTabHelpPrefix" xml:space="preserve">
     <value>Zakačeno. </value>
   </data>
+  <data name="SearchNotes" xml:space="preserve">
+    <value>Pretraži napomene</value>
+  </data>
+  <data name="NotesFilter" xml:space="preserve">
+    <value>Prikazane napomene</value>
+  </data>
+  <data name="AllNotes" xml:space="preserve">
+    <value>Sve napomene</value>
+  </data>
+  <data name="RibbonEndnotes" xml:space="preserve">
+    <value>Završne napomene</value>
+  </data>
+  <data name="NotesWithProblems" xml:space="preserve">
+    <value>Sa problemima</value>
+  </data>
+  <data name="GoToNoteReference" xml:space="preserve">
+    <value>Idi na referencu</value>
+  </data>
+  <data name="GoToNoteText" xml:space="preserve">
+    <value>Idi na napomenu</value>
+  </data>
+  <data name="NoteProblemMissing" xml:space="preserve">
+    <value>Napomena nije u knjizi</value>
+  </data>
+  <data name="NoteProblemUnidentified" xml:space="preserve">
+    <value>Referenca nema identifikator</value>
+  </data>
+  <data name="NoteProblemUnreferenced" xml:space="preserve">
+    <value>Nijedna referenca ne vodi do ove napomene</value>
+  </data>
+  <data name="NoteWithoutReference" xml:space="preserve">
+    <value>Napomena bez reference</value>
+  </data>
+  <data name="NotesSummary" xml:space="preserve">
+    <value>Prikazano {0} od {1} napomena · {2} sa problemima</value>
+  </data>
+  <data name="NotesDraftsNotListed" xml:space="preserve">
+    <value>neprimenjeni nacrti nisu uključeni</value>
+  </data>
 </root>

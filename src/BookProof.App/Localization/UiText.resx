@@ -7593,4 +7593,43 @@ Suggestion: {4}</value>
   <data name="PinnedTabHelpPrefix" xml:space="preserve">
     <value>Pinned. </value>
   </data>
+  <data name="SearchNotes" xml:space="preserve">
+    <value>Search notes</value>
+  </data>
+  <data name="NotesFilter" xml:space="preserve">
+    <value>Notes shown</value>
+  </data>
+  <data name="AllNotes" xml:space="preserve">
+    <value>All notes</value>
+  </data>
+  <data name="RibbonEndnotes" xml:space="preserve">
+    <value>Endnotes</value>
+  </data>
+  <data name="NotesWithProblems" xml:space="preserve">
+    <value>With problems</value>
+  </data>
+  <data name="GoToNoteReference" xml:space="preserve">
+    <value>Go to reference</value>
+  </data>
+  <data name="GoToNoteText" xml:space="preserve">
+    <value>Go to note</value>
+  </data>
+  <data name="NoteProblemMissing" xml:space="preserve">
+    <value>The note is not in the book</value>
+  </data>
+  <data name="NoteProblemUnidentified" xml:space="preserve">
+    <value>The reference has no identifier</value>
+  </data>
+  <data name="NoteProblemUnreferenced" xml:space="preserve">
+    <value>No reference leads to this note</value>
+  </data>
+  <data name="NoteWithoutReference" xml:space="preserve">
+    <value>Note without a reference</value>
+  </data>
+  <data name="NotesSummary" xml:space="preserve">
+    <value>{0} of {1} notes shown · {2} with problems</value>
+  </data>
+  <data name="NotesDraftsNotListed" xml:space="preserve">
+    <value>unapplied drafts are not listed</value>
+  </data>
 </root>

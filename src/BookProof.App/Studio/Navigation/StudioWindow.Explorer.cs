@@ -99,6 +99,7 @@ public sealed partial class StudioWindow
         }
 
         RefreshBookContents();
+        RefreshNotesPanel();
     }
 
     /// <summary>A book with one folder per resource group, the text group expanded on first fill.</summary>
