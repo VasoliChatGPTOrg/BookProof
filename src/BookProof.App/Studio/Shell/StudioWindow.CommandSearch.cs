@@ -29,7 +29,7 @@ public sealed partial class StudioWindow
             } : match ) ];
     }
 
-    private string? CommandUnavailable( string id ) => _commandRouter.Unavailable( id );
+    internal string? CommandUnavailable( string id ) => _commandRouter.Unavailable( id );
 
     /// <summary>Shows why an action cannot run now and reports whether it was refused.</summary>
     private bool Refused( string? reason )

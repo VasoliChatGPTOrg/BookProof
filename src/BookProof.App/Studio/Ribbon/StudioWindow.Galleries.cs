@@ -71,6 +71,14 @@ public sealed partial class StudioWindow
         button.GotFocus += ( _, _ ) => Begin();
         button.PointerExited += ( _, _ ) => End();
         button.LostFocus += ( _, _ ) => End();
+        // Escape leaves the candidate without choosing it; a flyout still receives the key and closes.
+        button.KeyDown += ( _, e ) =>
+        {
+            if ( e.Key == Avalonia.Input.Key.Escape )
+            {
+                End();
+            }
+        };
         button.DetachedFromVisualTree += ( _, _ ) => End();
     }
 
