@@ -52,7 +52,12 @@ panels, pins and views. It is kept with the preferences, never in a project or a
 | --- | --- | --- | --- | --- |
 | Workspace picker / Export workspace | `workspace-export` | Window open | `StudioWindow.CustomWorkspaces`, `Core/Workspace/Custom/CustomWorkspaceFile` | Implemented, #432 |
 | Workspace picker / Import workspace | `workspace-import` | Window open | `StudioWindow.CustomWorkspaces`, `Core/Workspace/Custom/CustomWorkspaces` | Implemented, #432 |
-| Workspace picker / kept workspace | `workspace-custom:<id>` | Its built-in workspace can open | `StudioWindow.CustomWorkspaces` | Opens the built-in workspace, arrangement and initial built-in tab, #432; its own ribbon tabs are kept and round-tripped but drawn by #431 |
+| Workspace picker / kept workspace | `workspace-custom:<id>` | Its built-in workspace can open | `StudioWindow.CustomWorkspaces` | Opens the built-in workspace and arrangement, shows only the built-in tabs it names and draws its own tabs with the ribbon's command controls, #432, #431 |
+
+A workspace's own tab places commands by their stable ID in one of three sizes. Each placement is the ribbon's own
+control for that command, so it runs the registered handler and follows the command's availability even when the tab
+the command first lived in is hidden. A command unknown to this application keeps its place as a disabled control that
+names it. The visual editor of these tabs is still open in #431.
 
 A `.bpworkspace` file names its format and version. Import refuses a malformed, oversized, foreign or newer file, a
 duplicate tab, ribbon, group or placement inside one group, and an initial tab the workspace does not show, each as a

@@ -7971,7 +7971,10 @@ Predlog: {4}</value>
   <data name="KeepBothWorkspaces" xml:space="preserve">
     <value>Zadrži oba</value>
   </data>
-  <data name="CustomWorkspaceOpenedRibbonsKept" xml:space="preserve">
-    <value>Radni prostor {0} je otvoren. Njegovih {1} sopstvenih kartica trake čuva se u definiciji i još se ne prikazuje.</value>
+  <data name="CustomWorkspaceOpenedUnresolved" xml:space="preserve">
+    <value>Radni prostor {0} je otvoren. {1} njegovih komandi ovde nije poznato i prikazano je onemogućeno.</value>
+  </data>
+  <data name="UnresolvedWorkspaceCommand" xml:space="preserve">
+    <value>Nepoznata komanda: {0}</value>
   </data>
 </root>

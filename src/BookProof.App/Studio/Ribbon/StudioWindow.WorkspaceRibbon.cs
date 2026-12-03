@@ -378,7 +378,7 @@ public sealed partial class StudioWindow
         var layout = LayoutChoices().First( choice => choice.Id == active ).Title;
         var workspace = State.ActiveWorkspace;
         // Edit and Compare are told apart by their layouts; every other workspace is named itself.
-        _layoutName.Text = workspace is WorkspaceKind.Edit or WorkspaceKind.Compare ? layout : WorkspaceTitle( workspace );
+        _layoutName.Text = _customWorkspace?.Name ?? ( workspace is WorkspaceKind.Edit or WorkspaceKind.Compare ? layout : WorkspaceTitle( workspace ) );
         if ( _layoutName.GetVisualAncestors().OfType<Button>().FirstOrDefault() is { } picker )
         {
             Avalonia.Automation.AutomationProperties.SetHelpText( picker, UiText.Format( UiText.WorkspacePickerHelp, WorkspaceTitle( workspace ), layout ) );

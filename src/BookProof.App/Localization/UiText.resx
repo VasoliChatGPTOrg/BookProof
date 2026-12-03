@@ -7971,7 +7971,10 @@ Suggestion: {4}</value>
   <data name="KeepBothWorkspaces" xml:space="preserve">
     <value>Keep both</value>
   </data>
-  <data name="CustomWorkspaceOpenedRibbonsKept" xml:space="preserve">
-    <value>Workspace {0} opened. Its {1} own ribbon tabs are kept in the definition and are not shown yet.</value>
+  <data name="CustomWorkspaceOpenedUnresolved" xml:space="preserve">
+    <value>Workspace {0} opened. {1} of its commands are unknown here and shown disabled.</value>
+  </data>
+  <data name="UnresolvedWorkspaceCommand" xml:space="preserve">
+    <value>Unknown command: {0}</value>
   </data>
 </root>

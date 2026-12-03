@@ -23,7 +23,7 @@ public sealed partial class StudioWindow
     ];
 
     /// <summary>The open workspace's definition: its work mode and the ribbons it offers.</summary>
-    private WorkspaceDescriptor ActiveWorkspace => WorkspaceCatalog.For( State.ActiveWorkspace );
+    private WorkspaceDescriptor ActiveWorkspace => _customDescriptor ?? WorkspaceCatalog.For( State.ActiveWorkspace );
 
     internal static string WorkspaceTitle( WorkspaceKind kind ) => kind switch
     {
@@ -97,7 +97,7 @@ public sealed partial class StudioWindow
         CaptureWorkspaceReading();
         CancelSynchronization();
         ActiveSourceCompletion?.Close();
-        _customWorkspace = null;
+        ShowCustomWorkspace( null );
         State.Surfaces[ current ] = new()
         {
             RibbonTab = SelectedRibbonTab,

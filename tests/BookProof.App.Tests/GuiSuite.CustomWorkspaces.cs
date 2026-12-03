@@ -48,8 +48,25 @@ internal sealed partial class GuiSuite
         Check( studio.State.ActiveWorkspace == WorkspaceKind.Edit && !studio.State.InspectorHidden, "The Edit workspace did not open with its Inspector" );
         Execute( studio, "workspace-custom:desk-1" );
         Check( studio.State.ActiveWorkspace == WorkspaceKind.Review && studio.State.InspectorHidden
-            && studio.GlobalStatus.Text == UiText.Format( UiText.CustomWorkspaceOpenedRibbonsKept, "Proofing desk", 1 ) && Untouched(),
+            && studio.GlobalStatus.Text == UiText.Format( UiText.CustomWorkspaceOpenedUnresolved, "Proofing desk", 1 ) && Untouched(),
             "The kept workspace was not opened over its built-in one: " + studio.GlobalStatus.Text );
+
+        // Its own tab is drawn by the ribbon's command controls: Paste is the registered command although Home is hidden.
+        studio.UpdateLayout();
+        TabItem[] Tabs() => [ .. studio.Ribbon.Items.OfType<TabItem>().Where( tab => tab.IsVisible ) ];
+        var own = studio.Ribbon.Items.OfType<TabItem>().Single( tab => tab.Tag as string == "my-tools" );
+        var placed = own.GetLogicalDescendants().OfType<Button>().ToArray();
+        var paste = placed.Single( button => button.Tag as string == "paste" );
+        Check( ReferenceEquals( studio.Ribbon.SelectedItem, own ) && own.Header as string == "My tools" && Tabs().All( tab => tab.Tag is not StudioRibbonTab.Home )
+            && Tabs().Count( tab => tab.Tag is StudioRibbonTab.Proofing or StudioRibbonTab.View ) == 2,
+            "The header does not show the workspace's own tab beside only the built-in tabs it names: " + string.Join( ", ", Tabs().Select( tab => tab.Header ) ) );
+        Check( paste.Classes.Contains( "studio-ribbon-large" ) && studio.Commands[ "paste" ].Contains( paste ) && paste.IsEnabled == ( studio.CommandUnavailable( "paste" ) is null )
+            && placed.Single( button => button.Classes.Contains( "studio-unresolved-command" ) ) is { IsEnabled: false } missing
+            && ToolTip.GetTip( missing ) as string == UiText.Format( UiText.UnresolvedWorkspaceCommand, "future-command" ),
+            "The placed commands are not the ribbon's own controls, or the unknown command is not shown disabled" );
+        Check( studio.GetVisualDescendants().OfType<Button>().Single( button => button.Classes.Contains( "studio-layout-picker" ) ).GetVisualDescendants().OfType<TextBlock>().Any( text => text.Text == "Proofing desk" ),
+            "The picker does not name the open custom workspace" );
+        SaveCapture( studio, "custom-workspace-ribbon.png" );
 
         // Exporting the open custom workspace keeps its own tab and the unknown command exactly.
         var again = Path.Combine( temp, "desk-again.bpworkspace" );
@@ -59,6 +76,11 @@ internal sealed partial class GuiSuite
         Check( round is { Id: "desk-1", Name: "Proofing desk", InitialTab: "my-tools" } && CustomWorkspaces.PlacedCommands( round ).SequenceEqual( [ "paste", "future-command" ] )
             && round.Ribbons[ 0 ].Groups[ 0 ].Commands[ 1 ].Size == RibbonCommandSize.Icon,
             "The custom tab did not survive opening and exporting" );
+
+        // Leaving the workspace removes its tab and takes its controls out of the command registry.
+        Execute( studio, "workspace-edit" );
+        Check( !studio.Ribbon.Items.Contains( own ) && !studio.Commands[ "paste" ].Contains( paste ) && Tabs().Any( tab => tab.Tag is StudioRibbonTab.Home ),
+            "The custom tab outlived its workspace" );
 
         // A second window of the same person reads the same preferences, as after a restart.
         var other = OpenRevision( NavigationBook() );
