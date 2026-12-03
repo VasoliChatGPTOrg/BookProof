@@ -57,7 +57,7 @@ public sealed partial class StudioWindow
             }
         },
             DockPanes( right ) );
-        ToolDock.CanModifyLayout = () => !_closed && !FileWriteInProgress && !_closingDocument;
+        ToolDock.CanModifyLayout = () => !_closed && !FileWriteInProgress && !_closingDocument.Suppressed;
         _lastNavigatorTool = WorkspaceTabs.DefaultNavigator( State.Mode );
         _lastBottomTool = WorkspaceTabs.DefaultBottom( State.Mode );
         ToolDock.Show( WorkspaceTabs.PaneId( _lastNavigatorTool ), false );
@@ -174,7 +174,7 @@ public sealed partial class StudioWindow
 
     private void UpdateDockRegions()
     {
-        if ( ToolDock is null || _restoringDockLayout )
+        if ( ToolDock is null || _restoringDockLayout.Suppressed )
             return;
         UpdateDockHeaders();
         var selected = ToolDock.LastSelectedId;
@@ -215,7 +215,7 @@ public sealed partial class StudioWindow
 
         ApplyResponsiveWorkspace();
         CaptureToolDockState();
-        if ( !_rendering && !_closed && ToolPaneSelected( FindPane ) )
+        if ( !_rendering.Suppressed && !_closed && ToolPaneSelected( FindPane ) )
         {
             QueueFind();
         }
@@ -318,23 +318,25 @@ public sealed partial class StudioWindow
         menu.Open( anchor );
     }
 
-    private bool _restoringDockLayout, _dockReadingScope, _dockPreviousRestoringLocations;
+    private readonly SuppressionScope _restoringDockLayout = new();
+
+    /// <summary>The reading restore a dock drag holds open from its start until its regions settle.</summary>
+    private IDisposable? _dockReading;
+
     private DispatcherTimer? _dockScreenTimer;
     private string? _dockScreenSignature;
 
     private void BeginDockReadingScope()
     {
-        if ( _dockReadingScope || _rendering || _restoringDockLayout || _restoringToolLayout || _closed )
+        if ( _dockReading is not null || _rendering.Suppressed || _restoringDockLayout.Suppressed || _restoringToolLayout.Suppressed || _closed )
             return;
         CaptureWorkspaceReading();
-        _dockPreviousRestoringLocations = _restoringLocations;
-        _restoringLocations = true;
-        _dockReadingScope = true;
+        _dockReading = _restoringLocations.Enter();
     }
 
     private void EndDockReadingScope()
     {
-        if ( !_dockReadingScope )
+        if ( _dockReading is null )
             return;
         try
         {
@@ -343,14 +345,14 @@ public sealed partial class StudioWindow
         }
         finally
         {
-            _restoringLocations = _dockPreviousRestoringLocations;
-            _dockReadingScope = false;
+            _dockReading.Dispose();
+            _dockReading = null;
         }
     }
 
     private void CaptureToolDockState()
     {
-        if ( ToolDock is not null && !_restoringDockLayout && !_restoringToolLayout )
+        if ( ToolDock is not null && !_restoringDockLayout.Suppressed && !_restoringToolLayout.Suppressed )
         {
             State.Docking = ToolDock.CaptureProjectState();
         }
@@ -360,29 +362,18 @@ public sealed partial class StudioWindow
     {
         if ( ToolDock is null )
             return;
-        _restoringDockLayout = true;
-        try
+        using ( _restoringDockLayout.Enter() )
         {
             ToolDock.RestoreProjectState( saved );
-        }
-        finally
-        {
-            _restoringDockLayout = false;
         }
         UpdateDockRegions();
     }
 
     private void RestoreDockReading()
     {
-        var previous = _restoringLocations;
-        _restoringLocations = true;
-        try
+        using ( _restoringLocations.Enter() )
         {
             RestoreWorkspaceReading();
-        }
-        finally
-        {
-            _restoringLocations = previous;
         }
     }
 
@@ -419,7 +410,7 @@ public sealed partial class StudioWindow
         }
     }
 
-    private bool _restoringToolLayout;
+    private readonly SuppressionScope _restoringToolLayout = new();
 
     /// <summary>The tool layout to return to while the editor is maximized; null when it is not.</summary>
     private WorkspaceToolLayout? _layoutBeforeMaximize;
@@ -435,27 +426,17 @@ public sealed partial class StudioWindow
         if ( _layoutBeforeMaximize is { } previous )
         {
             _layoutBeforeMaximize = null;
-            _restoringToolLayout = true;
-            try
+            using ( _restoringToolLayout.Enter() )
             {
                 ApplyToolLayout( previous );
-            }
-            finally
-            {
-                _restoringToolLayout = false;
             }
             ApplyResponsiveWorkspace();
             return;
         }
 
-        _restoringToolLayout = true;
-        try
+        using ( _restoringToolLayout.Enter() )
         {
             _layoutBeforeMaximize = CaptureToolLayout();
-        }
-        finally
-        {
-            _restoringToolLayout = false;
         }
         var editor = ( Grid ) DocumentHost.Content!;
         BottomHost.IsVisible = false;
@@ -478,7 +459,7 @@ public sealed partial class StudioWindow
             InspectorTab = SelectedTab( _inspector.Tabs, InspectorTab.Text ),
             ToolTab = ToolDock is null ? WorkspaceTabs.BottomFor( SelectedPane( _document.Tools ) ) ?? _lastBottomTool : _lastBottomTool
         } );
-        if ( !_restoringToolLayout && _layoutBeforeMaximize is null )
+        if ( !_restoringToolLayout.Suppressed && _layoutBeforeMaximize is null )
         {
             State.ToolLayout = result;
         }
@@ -605,8 +586,7 @@ public sealed partial class StudioWindow
     /// <summary>Arranges the workspace as a preset describes: panels, source views, tool sizes, docking and the ribbon.</summary>
     private async Task ApplyLayoutPresetAsync( WorkspaceLayoutKind kind, WorkspaceLayoutPreset preset )
     {
-        _restoringToolLayout = true;
-        try
+        using ( _restoringToolLayout.Enter() )
         {
             ApplyLayoutPanels( kind, preset );
             ApplyLayoutSources( preset );
@@ -617,10 +597,6 @@ public sealed partial class StudioWindow
             RestoreDockReading();
             SelectRibbonTab( preset.RibbonTab );
             SetRibbonCollapsed( preset.RibbonCollapsed );
-        }
-        finally
-        {
-            _restoringToolLayout = false;
         }
     }
 
@@ -898,7 +874,7 @@ public sealed partial class StudioWindow
                 await ChangeToolDockAsync( parts[ 1 ], parts[ 2 ] );
             }
         },
-            () => ToolDock is null || _closingDocument ? UiText.WaitForTheCurrentToolOrDocumentOperation : null );
+            () => ToolDock is null || _closingDocument.Suppressed ? UiText.WaitForTheCurrentToolOrDocumentOperation : null );
         _commandRouter.RegisterPrefix( FocusPanelPrefix, id => FocusToolAsync( id[ FocusPanelPrefix.Length .. ] ) );
         RegisterPanelToggleCommands();
     }

@@ -22,7 +22,7 @@ public sealed partial class StudioWindow
         await CompleteStyleManagementAsync( context, UiText.BookUsesDesignColors );
     }
 
-    private static IEnumerable<string> PresetPaletteNames => BookPalettes.Select( palette => UiText.Resources.GetString( palette.Name )! );
+    private static IEnumerable<string> PresetPaletteNames => BookPalettes.Select( palette => UiText.Lookup( palette.Name ) );
 
     /// <summary>
     /// Asks for a named custom palette, saves it in the book's palette catalog and applies it in one undoable step; cancelling leaves
@@ -43,7 +43,7 @@ public sealed partial class StudioWindow
     private async Task ChooseBookColorsAsync()
     {
         var options = BookPalettes
-            .Select( palette => new ViewChoice<string>( palette.Name, UiText.Resources.GetString( palette.Name )! ) )
+            .Select( palette => new ViewChoice<string>( palette.Name, UiText.Lookup( palette.Name ) ) )
             .Concat( BookPalette.CustomPalettes( Session.Project.After! ).Select( palette => new ViewChoice<string>( CustomPalettePrefix + palette.Name, palette.Name ) ) )
             .ToArray();
         if ( await Dialogs.ChooseBookPaletteAsync( this, options ) is { } key )
@@ -61,7 +61,7 @@ public sealed partial class StudioWindow
         var context = CaptureStyleManagement();
         var palette = key.StartsWith( CustomPalettePrefix, StringComparison.Ordinal )
             ? BookPalette.CustomPalettes( context.Book ).FirstOrDefault( entry => entry.Name == key[ CustomPalettePrefix.Length .. ] )
-            : BookPalettes.Where( entry => entry.Name == key ).Select( entry => new BookDesignPalette( UiText.Resources.GetString( entry.Name )!, [ .. entry.Colors ] ) ).FirstOrDefault();
+            : BookPalettes.Where( entry => entry.Name == key ).Select( entry => new BookDesignPalette( UiText.Lookup( entry.Name ), [ .. entry.Colors ] ) ).FirstOrDefault();
         if ( palette is null || !StyleManagementCurrent( context ) )
             return;
         await Session.ApplyBookPaletteAsync( palette );

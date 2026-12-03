@@ -14,7 +14,7 @@ public sealed partial class StudioWindow
     private string? _pdfCalibrationKey;
     private PageCalibration? _pdfSelectedAnchor;
     private Book? _pdfMarkerBook;
-    private bool _updatingPdfMarkers;
+    private readonly SuppressionScope _updatingPdfMarkers = new();
 
     private void AttachPdfAlignmentActions()
     {
@@ -30,7 +30,7 @@ public sealed partial class StudioWindow
         AutomationProperties.SetName( _pdfAlignment.Offset, UiText.FallbackOffsetForNumericEPUBLabels );
         _pdfAlignment.Markers.SelectionChanged += ( _, _ ) =>
         {
-            if ( _updatingPdfMarkers )
+            if ( _updatingPdfMarkers.Suppressed )
                 return;
             var key = ( _pdfAlignment.Markers.SelectedItem as PdfMarkerChoice )?.Marker?.Key;
             _pdfAlignment.Markers.AfterDropDownCloses( async () =>
@@ -43,7 +43,7 @@ public sealed partial class StudioWindow
         };
         _pdfAlignment.Anchors.SelectionChanged += async ( _, _ ) =>
         {
-            if ( _updatingPdfMarkers || _pdfAlignment.Anchors.SelectedItem is not PdfAnchorChoice choice )
+            if ( _updatingPdfMarkers.Suppressed || _pdfAlignment.Anchors.SelectedItem is not PdfAnchorChoice choice )
                 return;
             _pdfSelectedAnchor = choice.Anchor;
             _pdfCalibrationKey = choice.Anchor.MarkerKey;
@@ -56,8 +56,7 @@ public sealed partial class StudioWindow
 
     private void RefreshPdfAnchorChoices()
     {
-        _updatingPdfMarkers = true;
-        try
+        using ( _updatingPdfMarkers.Enter() )
         {
             if ( !ReferenceEquals( _pdfMarkerBook, Session.Project.Before ) )
             {
@@ -100,10 +99,6 @@ public sealed partial class StudioWindow
                     ToolTip.SetTip( control, reason ?? ( id == "set-anchor" ? UiText.PdfAnchorSetHelp : id == "remove-anchor" ? UiText.PdfAnchorRemoveHelp : UiText.PdfAnchorResetHelp ) );
                 }
             }
-        }
-        finally
-        {
-            _updatingPdfMarkers = false;
         }
     }
 

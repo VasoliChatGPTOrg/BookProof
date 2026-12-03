@@ -61,6 +61,19 @@ internal sealed class StudioRuntime : IDisposable
         Recovery = provider.GetRequiredService<RecoveryLocation>();
         Failures = provider.GetRequiredService<CommandFailurePolicy>();
         StyleOptimizer = provider.GetRequiredService<DraftStyleOptimizer>();
+        StartLoadingPreferences();
+    }
+
+    /// <summary>
+    /// Starts reading the preferences the first window shows off the UI thread, so composing a workspace touches no
+    /// preference file; a window that needs one before it arrives waits for that load.
+    /// </summary>
+    private void StartLoadingPreferences()
+    {
+        _ = UiLanguage.StartLoading();
+        _ = Appearance.StartLoading();
+        _ = Reading.StartLoading();
+        _ = PersonalDictionary.StartLoading();
     }
 
     /// <summary>Composes one workspace; <paramref name="configure"/> runs after the defaults so a test can substitute a service.</summary>

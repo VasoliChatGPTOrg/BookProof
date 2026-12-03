@@ -146,6 +146,31 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        Test( "A docking transaction that runs a nested synchronization still restores the reading and selection it captured",
+            () =>
+        {
+            var ( studio, _, _ ) = OpenNavigationBooks();
+            Execute( studio, "sync-manual", "sync-books", "view-code" );
+            var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+            editor.TextArea.Focus();
+            editor.Select( 12, 4 );
+            Dispatcher.UIThread.RunJobs();
+            var reading = studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Reading;
+            using ( studio.ToolDock!.BeginLayoutChange() )
+            {
+                studio.ToolDock.Dock( "find", DockRegion.Left );
+                Execute( studio, "sync-now" );
+                studio.ToolDock.Float( "validation" );
+                studio.UpdateLayout();
+            }
+
+            var restored = studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Reading;
+            Check( ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && editor.SelectionStart == 12 && editor.SelectionLength == 4
+                && restored == reading,
+                $"The nested synchronization ended the docking restore: {editor.SelectionStart}+{editor.SelectionLength}, {reading} → {restored}" );
+            studio.CloseTestSession();
+        } );
+
         Test( "Project and saved workspace layouts restore dock groups hidden pins and floating bounds with retained control instances",
             () =>
         {

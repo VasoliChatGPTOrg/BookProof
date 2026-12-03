@@ -12,7 +12,7 @@ public sealed partial class StudioWindow
     };
 
     private SourceBuffer? _sourcePanelBuffer;
-    private bool _sourcePanelSyncing;
+    private readonly SuppressionScope _sourcePanelSyncing = new();
 
     /// <summary>The editor of the source tool, which shows the active text resource's live draft.</summary>
     internal AvaloniaEdit.TextEditor SourcePanelEditor => _sourcePanelEditor;
@@ -21,13 +21,13 @@ public sealed partial class StudioWindow
     {
         _sourcePanelEditor.TextChanged += ( _, _ ) =>
         {
-            if ( _sourcePanelSyncing || _sourcePanelBuffer is not { ReadOnly: false } buffer || _sourcePanelEditor.Text == buffer.Draft )
+            if ( _sourcePanelSyncing.Suppressed || _sourcePanelBuffer is not { ReadOnly: false } buffer || _sourcePanelEditor.Text == buffer.Draft )
                 return;
             Session.UpdateDraft( buffer, _sourcePanelEditor.Text );
         };
         _sourcePanelEditor.TextArea.Caret.PositionChanged += ( _, _ ) =>
         {
-            if ( _sourcePanelSyncing || _sourcePanelBuffer is not { } buffer || !Views[ buffer.Side ].Editors.TryGetValue( buffer.Path, out var code ) )
+            if ( _sourcePanelSyncing.Suppressed || _sourcePanelBuffer is not { } buffer || !Views[ buffer.Side ].Editors.TryGetValue( buffer.Path, out var code ) )
                 return;
             // The main code view follows the tool's caret without taking focus, so both show the same source position.
             code.CaretOffset = Math.Min( _sourcePanelEditor.CaretOffset, code.Text.Length );
@@ -68,16 +68,11 @@ public sealed partial class StudioWindow
         _sourcePanelEditor.IsReadOnly = _sourcePanelBuffer is not { ReadOnly: false };
         if ( _sourcePanelEditor.Text == text )
             return;
-        _sourcePanelSyncing = true;
-        try
+        using ( _sourcePanelSyncing.Enter() )
         {
             var caret = Math.Min( _sourcePanelEditor.CaretOffset, text.Length );
             _sourcePanelEditor.Text = text;
             _sourcePanelEditor.CaretOffset = caret;
-        }
-        finally
-        {
-            _sourcePanelSyncing = false;
         }
     }
 }

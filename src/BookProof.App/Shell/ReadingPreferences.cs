@@ -1,4 +1,3 @@
-using System.Text.Json;
 using Avalonia.Media;
 
 namespace Vipl.BookProof.App.Shell;
@@ -42,19 +41,11 @@ internal sealed record ReadingPreferences( ReadingScheme Scheme = ReadingScheme.
 
 internal sealed class ReadingPreferenceStore( string path )
 {
-    internal ReadingPreferences Current { get; private set; } = Load( path );
+    private readonly PreferenceStore<ReadingPreferences> _store = new( path, new(), preferences => preferences.Valid );
 
-    private static ReadingPreferences Load( string path )
-    {
-        try
-        {
-            return File.Exists( path ) && JsonSerializer.Deserialize<ReadingPreferences>( File.ReadAllText( path ) ) is { Valid: true } value ? value : new();
-        }
-        catch ( Exception error ) when ( error is IOException or JsonException or UnauthorizedAccessException )
-        {
-            return new();
-        }
-    }
+    internal ReadingPreferences Current => _store.Current;
+
+    internal Task StartLoading() => _store.StartLoading();
 
     internal void Choose( ReadingPreferences value )
     {
@@ -62,7 +53,6 @@ internal sealed class ReadingPreferenceStore( string path )
         {
             throw new ArgumentOutOfRangeException( nameof( value ) );
         }
-        PreferenceFile.WriteJson( path, value );
-        Current = value;
+        _store.Write( value );
     }
 }

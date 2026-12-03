@@ -7,7 +7,7 @@ internal sealed class ProofingIssuesPanel
     private readonly ListBox _findings;
     private readonly TextBlock _count;
     private readonly TextBlock _detail;
-    private bool _refreshing;
+    private readonly SuppressionScope _refreshing = new();
 
     internal Control Content { get; }
 
@@ -27,7 +27,7 @@ internal sealed class ProofingIssuesPanel
         _detail = StudioControls.WrappedText( "" );
         _findings.SelectionChanged += ( _, _ ) =>
         {
-            if ( !_refreshing )
+            if ( !_refreshing.Suppressed )
             {
                 select( ( _findings.SelectedItem as ViewChoice<ProofingDiagnostic> )?.Value );
             }
@@ -41,8 +41,7 @@ internal sealed class ProofingIssuesPanel
 
     internal void Show( ImmutableArray<ProofingDiagnostic> issues, ProofingDiagnostic? active, string counter )
     {
-        _refreshing = true;
-        try
+        using ( _refreshing.Enter() )
         {
             var previous = _findings.ItemsSource as ViewChoice<ProofingDiagnostic>[];
             if ( previous is null || !previous.Select( row => row.Value ).SequenceEqual( issues ) )
@@ -52,10 +51,6 @@ internal sealed class ProofingIssuesPanel
             _findings.SelectedIndex = active is null ? - 1 : issues.IndexOf( active );
             _count.Text = counter;
             _detail.Text = _findings.SelectedIndex >= 0 && active is not null ? Detail( active ) : UiText.ProofingSuggestionsEmpty;
-        }
-        finally
-        {
-            _refreshing = false;
         }
     }
 

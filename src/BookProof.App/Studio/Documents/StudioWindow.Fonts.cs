@@ -13,7 +13,7 @@ public sealed partial class StudioWindow
 
     private Book? _fontChoicesBook;
     private ImmutableArray<FontChoice> _fontChoices = [];
-    private bool _showingSelectionCharacters;
+    private readonly SuppressionScope _showingSelectionCharacters = new();
 
     /// <summary>A font family choice of the ribbon or the Inspector: the book's declared families, the generic families and the installed families.</summary>
     private ComboBox FontFamilyChoice( string name )
@@ -41,7 +41,7 @@ public sealed partial class StudioWindow
         Avalonia.Automation.AutomationProperties.SetName( box, label );
         box.SelectionChanged += ( _, _ ) =>
         {
-            if ( !_showingSelectionCharacters && command( box.SelectedItem ) is { } id )
+            if ( !_showingSelectionCharacters.Suppressed && command( box.SelectedItem ) is { } id )
             {
                 box.AfterDropDownCloses( async () => await ApplyChosenCharactersAsync( id ) );
             }
@@ -125,8 +125,7 @@ public sealed partial class StudioWindow
             _fontChoices = FontCatalog.Choices( book );
         }
         var font = FontCatalog.Selected( _fontChoices, family );
-        _showingSelectionCharacters = true;
-        try
+        using ( _showingSelectionCharacters.Enter() )
         {
             foreach ( var box in _fontFamilyControls )
             {
@@ -136,10 +135,6 @@ public sealed partial class StudioWindow
             {
                 ShowChoice( box, OfferedFontSizes, size, size is not null && !OfferedFontSizes.Contains( size ) );
             }
-        }
-        finally
-        {
-            _showingSelectionCharacters = false;
         }
     }
 

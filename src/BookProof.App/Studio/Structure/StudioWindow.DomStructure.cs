@@ -10,7 +10,8 @@ public sealed partial class StudioWindow
 
     private ( string Source, ImmutableArray<DomNode> Nodes )? _domOutline;
     private ( BookSide Side, string Path, DomNode Node )? _domInspected;
-    private bool _showingDom, _domTreeAttached;
+    private readonly SuppressionScope _showingDom = new();
+    private bool _domTreeAttached;
 
     /// <summary>
     /// Shows the inspected element's path from body as a breadcrumb and as a DOM tree of that path, each level with
@@ -54,15 +55,14 @@ public sealed partial class StudioWindow
             _inspector.DomTree.SelectionChanged += ( _, _ ) =>
             {
                 // Selecting the inspected element again, also when the tree is rebuilt, never navigates.
-                if ( !_showingDom && _inspector.DomTree.SelectedItem is TreeViewItem { Tag: DomNode node } && _domInspected is { } inspected && node != inspected.Node )
+                if ( !_showingDom.Suppressed && _inspector.DomTree.SelectedItem is TreeViewItem { Tag: DomNode node } && _domInspected is { } inspected && node != inspected.Node )
                 {
                     DomStructureTask = SelectDomNodeAsync( inspected.Side, inspected.Path, node );
                 }
             };
         }
 
-        _showingDom = true;
-        try
+        using ( _showingDom.Enter() )
         {
             _inspector.Breadcrumb.Children.Clear();
             foreach ( var node in trail )
@@ -85,10 +85,6 @@ public sealed partial class StudioWindow
 
             _inspector.DomTree.Items.Clear();
             _inspector.DomTree.Items.Add( DomItem( outline.Nodes, trail, 0 ) );
-        }
-        finally
-        {
-            _showingDom = false;
         }
     }
 

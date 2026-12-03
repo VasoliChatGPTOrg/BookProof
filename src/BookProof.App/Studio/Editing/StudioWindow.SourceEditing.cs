@@ -314,7 +314,7 @@ public sealed partial class StudioWindow
 
     private string? LanguageUnavailable( bool document )
     {
-        if ( Mockup || Session is null )
+        if ( Session is null )
             return UiText.OpenALiveRevisionXHTMLResourceFirst;
         if ( _pdfFocused || State.ActiveSide != BookSide.Revision || Session.Project.After is not { IsEpub: true } book || book.FindDocument( State.ActivePath ) is null )
             return UiText.SelectAWritableRevisionXHTMLResourceFirst;

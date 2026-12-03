@@ -282,7 +282,7 @@ public sealed partial class StudioWindow
 
     private readonly LatestOperation _syncWork = new();
     private readonly SyncScrollAnimator _syncScroll = new();
-    private bool _synchronizing;
+    private readonly SuppressionScope _synchronizing = new();
 
     /// <summary>A locked synchronization is waiting for its interval; later scrolls let it take their reading instead of restarting it.</summary>
     private bool _syncWaiting;
@@ -315,7 +315,7 @@ public sealed partial class StudioWindow
 
     private void NavigationChanged( BookSide side, bool reading, bool explicitReveal = false )
     {
-        if ( _rendering || _restoringLocations || _capturingWorkspaceReading || _synchronizing || _applyingChangeNavigation || _closed || FileWriteInProgress || ActiveSyncPane != PaneFor( side ) )
+        if ( _rendering.Suppressed || _restoringLocations.Suppressed || _capturingWorkspaceReading.Suppressed || _synchronizing.Suppressed || _applyingChangeNavigation.Suppressed || _closed || FileWriteInProgress || ActiveSyncPane != PaneFor( side ) )
             return;
         if ( !reading && !explicitReveal )
         {
@@ -335,7 +335,7 @@ public sealed partial class StudioWindow
 
     private void PdfNavigationChanged()
     {
-        if ( _rendering || _restoringLocations || _synchronizing || _closed || FileWriteInProgress )
+        if ( _rendering.Suppressed || _restoringLocations.Suppressed || _synchronizing.Suppressed || _closed || FileWriteInProgress )
             return;
         CancelChangeNavigation();
         ActivatePdfSource();
@@ -520,42 +520,37 @@ public sealed partial class StudioWindow
     private List<Task> ApplySyncTargets( IReadOnlyList<NavigationTarget> targets, double fraction, bool reading, List<string> messages, CancellationToken operation )
     {
         var motions = new List<Task>();
-        _synchronizing = true;
-        _restoringLocations = true;
-        try
+        using ( _synchronizing.Enter() )
         {
-            foreach ( var target in targets )
+            using ( _restoringLocations.Enter() )
             {
-                if ( SynchronizedLocationUnavailable( target.Location ) is { } unavailableLocation )
+                foreach ( var target in targets )
                 {
-                    messages.Add( unavailableLocation );
-                    continue;
-                }
-                var buffer = Session.Open( target.Location.Side, target.Location.Path );
-                var targetView = State.ViewFor( target.Location.Side, target.Location.Path );
-                if ( buffer.Error is not null && ( targetView.Editor is EditorView.Code or EditorView.Split ) )
-                {
-                    messages.Add( UiText.Format( UiText.SyncRetainedInvalidDraft, SideCaption( target.Location.Side ) ) );
-                    continue;
-                }
-                if ( PositionSynchronizedBook( buffer, target.Location, fraction, !reading, operation ) is { } motion )
-                {
-                    motions.Add( motion );
-                }
+                    if ( SynchronizedLocationUnavailable( target.Location ) is { } unavailableLocation )
+                    {
+                        messages.Add( unavailableLocation );
+                        continue;
+                    }
+                    var buffer = Session.Open( target.Location.Side, target.Location.Path );
+                    var targetView = State.ViewFor( target.Location.Side, target.Location.Path );
+                    if ( buffer.Error is not null && ( targetView.Editor is EditorView.Code or EditorView.Split ) )
+                    {
+                        messages.Add( UiText.Format( UiText.SyncRetainedInvalidDraft, SideCaption( target.Location.Side ) ) );
+                        continue;
+                    }
+                    if ( PositionSynchronizedBook( buffer, target.Location, fraction, !reading, operation ) is { } motion )
+                    {
+                        motions.Add( motion );
+                    }
 
-                if ( target.Approximate )
-                {
-                    messages.Add( UiText.Format( UiText.SyncApproximateMatch, SideCaption( target.Location.Side ) ) );
+                    if ( target.Approximate )
+                    {
+                        messages.Add( UiText.Format( UiText.SyncApproximateMatch, SideCaption( target.Location.Side ) ) );
+                    }
                 }
+                UpdateLayout();
             }
-            UpdateLayout();
         }
-        finally
-        {
-            _restoringLocations = false;
-            _synchronizing = false;
-        }
-
         return motions;
     }
 

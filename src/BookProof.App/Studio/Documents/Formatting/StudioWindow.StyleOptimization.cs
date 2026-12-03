@@ -3,7 +3,8 @@ namespace Vipl.BookProof.App;
 public sealed partial class StudioWindow
 {
     private const string OptimizeStylesCommand = "optimize-styles";
-    private bool _optimizingStyles, _applyingDraftStyles;
+    private readonly SuppressionScope _optimizingStyles = new();
+    private readonly SuppressionScope _applyingDraftStyles = new();
 
     internal Task BackgroundStyleTask { get; private set; } = Task.CompletedTask;
 
@@ -24,7 +25,7 @@ public sealed partial class StudioWindow
 
     private bool ApplyDraftStyles( DraftStyleOptimization result )
     {
-        if ( _closed || FileWriteInProgress || _executing || _optimizingStyles || _inputGate.IsLocked )
+        if ( _closed || FileWriteInProgress || _executing || _optimizingStyles.Suppressed || _inputGate.IsLocked )
             return false;
         CaptureWorkspaceReading();
         var buffer = Session.FindBuffer( BookSide.Revision, result.File.Path );
@@ -34,8 +35,7 @@ public sealed partial class StudioWindow
             return false;
         var editor = buffer is null ? null : Views[ BookSide.Revision ].Editors.GetValueOrDefault( buffer.Path );
         var selection = editor is null ? default : SourceSelection.Capture( editor );
-        _applyingDraftStyles = true;
-        try
+        using ( _applyingDraftStyles.Enter() )
         {
             if ( !Session.ApplyDraftStyleOptimization( result ) )
                 return false;
@@ -48,10 +48,6 @@ public sealed partial class StudioWindow
             UpdateDocumentStatus();
             UpdateStyleInspector();
             return true;
-        }
-        finally
-        {
-            _applyingDraftStyles = false;
         }
     }
 
@@ -73,8 +69,7 @@ public sealed partial class StudioWindow
         var content = path is not null && ContentEditingUnavailable() is null ? CaptureContentSelection() : null;
         var selected = content is not null && content.Range.Anchor != content.Range.Active;
         _runtime.StyleOptimizer.Reset();
-        _optimizingStyles = true;
-        try
+        using ( _optimizingStyles.Enter() )
         {
             var settings = await Dialogs.StyleOptimizationOptionsAsync( this, path is not null, selected );
             if ( settings is null || !work.IsCurrent || !StyleManagementCurrent( context ) )
@@ -106,10 +101,6 @@ public sealed partial class StudioWindow
             if ( !work.IsCurrent || _closed || !ReferenceEquals( Session, context.Session ) )
                 return;
             await CompleteStyleManagementAsync( context, UiText.Format( UiText.OptimizationApplied, files.Length ), captureLocations: false );
-        }
-        finally
-        {
-            _optimizingStyles = false;
         }
     } );
 }

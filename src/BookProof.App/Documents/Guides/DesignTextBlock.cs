@@ -11,14 +11,16 @@ internal sealed partial class DesignTextBlock : SelectableTextBlock
 
     internal int MarksDrawn { get; private set; }
 
-    internal bool ReleasingFocus { get; private set; }
+    private readonly SuppressionScope _releasingFocus = new();
+
+    /// <summary>Whether this block is losing focus, while the selection it keeps for a command must not be remembered as a new one.</summary>
+    internal bool ReleasingFocus => _releasingFocus.Suppressed;
 
     protected override void OnLostFocus( FocusChangedEventArgs e )
     {
         var anchor = SelectionStart;
         var active = SelectionEnd;
-        ReleasingFocus = true;
-        try
+        using ( _releasingFocus.Enter() )
         {
             base.OnLostFocus( e );
             if ( anchor != active && ( e.NewFocusedElement is null or TabItem || e.NewFocusedElement is Visual target &&
@@ -27,10 +29,6 @@ internal sealed partial class DesignTextBlock : SelectableTextBlock
                 SetCurrentValue( SelectionStartProperty, anchor );
                 SetCurrentValue( SelectionEndProperty, active );
             }
-        }
-        finally
-        {
-            ReleasingFocus = false;
         }
     }
 

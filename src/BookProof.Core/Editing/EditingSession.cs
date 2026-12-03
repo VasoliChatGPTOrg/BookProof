@@ -21,7 +21,7 @@ public sealed partial class EditingSession
     public bool HasDrafts => Buffers.Any( b => b.Modified );
 
     private readonly TransactionHistory<Snapshot> _history;
-    private bool _acceptingBuffers;
+    private readonly SuppressionScope _acceptingBuffers = new();
 
     public EditingSession( ReviewProject? project = null, WorkspaceState? workspace = null, int historyLimit = DefaultHistoryLimit, long historyByteLimit = DefaultHistoryByteLimit )
     {
@@ -163,7 +163,7 @@ public sealed partial class EditingSession
 
     private void OnBufferChanged( object? sender, EventArgs args )
     {
-        if ( sender is SourceBuffer buffer && ( !_acceptingBuffers || buffer.Modified ) )
+        if ( sender is SourceBuffer buffer && ( !_acceptingBuffers.Suppressed || buffer.Modified ) )
         {
             Touch();
         }

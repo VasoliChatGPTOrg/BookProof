@@ -37,6 +37,7 @@ internal sealed partial class GuiSuite
         Test( "Design types at a single click inside styled text beyond a rendered line break", CheckDesignPointerTyping );
         Test( "The Home list buttons apply one semantic list to a native multi-paragraph selection", CheckDesignListRange );
         Test( "Design pointer selection spans blocks in reverse, copies text and replaces the range atomically", CheckCrossBlockDesignSelection );
+        Test( "A Design drag held below the pane scrolls it, extends the range into the revealed blocks and stops at release", CheckDesignDragAutoscroll );
         Test( "Design Backspace and Delete join sibling paragraphs and retain the referenced anchor", CheckDesignParagraphMerge );
         Test( "Design Enter respects an ordered list and creates a paragraph after a heading", CheckContextualDesignEnter );
         Test( "Design Enter splits nested markup and Shift-Enter inserts an editable semantic break", CheckDesignParagraphKeys );
@@ -249,6 +250,40 @@ internal sealed partial class GuiSuite
         Check( buffer.Draft == before );
         studio.CloseTestSession();
     }
+
+    private void CheckDesignDragAutoscroll()
+    {
+        var paragraphs = string.Concat( Enumerable.Range( 1, DesignAutoscrollParagraphs ).Select( index => $"<p id=\"p{index}\">Paragraph {index}</p>" ) );
+        var studio = OpenRevisionSource( $"""<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Scroll</title></head><body>{paragraphs}</body></html>""" );
+        Execute( studio, "current-html", "continuous", "view-design" );
+        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+        var before = buffer.Draft;
+        var scroll = studio.Views[ BookSide.Revision ].DesignScroll!;
+        DocumentSelection? Range() => studio.State.ViewFor( BookSide.Revision, buffer.Path ).Selection;
+
+        var start = DesignTextPoint( studio, DesignParagraphWithId( studio, "p1" ).Display, "Paragraph" );
+        studio.MouseDown( start, MouseButton.Left );
+        var below = new Point( start.X, scroll.TranslatePoint( new Point( 0, scroll.Bounds.Height + 2 ), studio )!.Value.Y );
+        studio.MouseMove( below );
+        var reached = Range()?.Active.BlockIndex ?? 0;
+        WaitForUi( () => scroll.Offset.Y >= scroll.Viewport.Height && Range()?.Active.BlockIndex > reached,
+            () => $"offset {scroll.Offset.Y:0} of viewport {scroll.Viewport.Height:0}, range {Range()}" );
+        Check( Range() is { Anchor.ElementId: "p1", Direction: SelectionDirection.Forward }, $"The scrolled drag produced {Range()}." );
+
+        studio.MouseUp( below, MouseButton.Left );
+        var released = scroll.Offset.Y;
+        var range = Range();
+        PumpFramesFor( DesignAutoscrollReleaseObservation );
+        Check( scroll.Offset.Y == released && Range() == range && buffer.Draft == before,
+            $"The drag kept scrolling after release: {released:0} → {scroll.Offset.Y:0}" );
+        studio.CloseTestSession();
+    }
+
+    /// <summary>Enough paragraphs that the Design pane scrolls well beyond one viewport.</summary>
+    private const int DesignAutoscrollParagraphs = 120;
+
+    /// <summary>How long a released drag is watched for further scrolling, many autoscroll ticks.</summary>
+    private static readonly TimeSpan DesignAutoscrollReleaseObservation = DragAutoscroll.TickInterval * 8;
 
     private void CheckDesignListRange()
     {

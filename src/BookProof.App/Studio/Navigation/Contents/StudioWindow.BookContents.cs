@@ -40,7 +40,7 @@ public sealed partial class StudioWindow
     private readonly TextBlock _contentsBook = ChromeText( "", "property-section" );
     private readonly ToggleButton _contentsView = BookViewChoice( UiText.Contents );
     private readonly ToggleButton _resourcesView = BookViewChoice( UiText.RibbonResources );
-    private bool _fillingContents;
+    private readonly SuppressionScope _fillingContents = new();
 
     private static ToggleButton BookViewChoice( string title )
     {
@@ -115,7 +115,7 @@ public sealed partial class StudioWindow
 
         _contentsList.SelectionChanged += async ( _, _ ) =>
         {
-            if ( _fillingContents || _rendering || _contentsList.SelectedItem is not ListBoxItem { Tag: ContentsTarget target } )
+            if ( _fillingContents.Suppressed || _rendering.Suppressed || _contentsList.SelectedItem is not ListBoxItem { Tag: ContentsTarget target } )
                 return;
             try
             {
@@ -172,8 +172,7 @@ public sealed partial class StudioWindow
     /// </summary>
     private void FillContents()
     {
-        _fillingContents = true;
-        try
+        using ( _fillingContents.Enter() )
         {
             _contentsList.Items.Clear();
             var entries = _contentsEntries;
@@ -213,10 +212,6 @@ public sealed partial class StudioWindow
             }
             _contentsList.SelectedItem = active;
             ShowContentsBreadcrumb( current );
-        }
-        finally
-        {
-            _fillingContents = false;
         }
     }
 

@@ -32,9 +32,9 @@
     <PackageReference Include="Avalonia.Fonts.Inter" Version="$(AvaloniaVersion)" />
     <PackageReference Include="PDFtoImage" Version="$(PdfToImageVersion)" />
     <PackageReference Include="Svg.Skia" Version="$(SvgSkiaVersion)" />
-    <PackageReference Include="bblanchon.PDFium.Linux" Version="160.0.8165" />
-    <PackageReference Include="bblanchon.PDFium.Win32" Version="160.0.8165" />
-    <PackageReference Include="bblanchon.PDFium.macOS" Version="160.0.8165" />
+    <PackageReference Include="bblanchon.PDFium.Linux" Version="$(PdfiumVersion)" />
+    <PackageReference Include="bblanchon.PDFium.Win32" Version="$(PdfiumVersion)" />
+    <PackageReference Include="bblanchon.PDFium.macOS" Version="$(PdfiumVersion)" />
     <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="$(MicrosoftExtensionsVersion)" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="$(MicrosoftExtensionsVersion)" />
     <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="$(MicrosoftExtensionsVersion)" />

@@ -2,7 +2,6 @@ using System.Globalization;
 using Avalonia.Controls.Presenters;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using Avalonia.Threading;
 using Avalonia.VisualTree;
 
 namespace Vipl.BookProof.App;
@@ -14,148 +13,147 @@ public sealed partial class StudioWindow
     private DocumentSelection? CurrentDesignRange => !ContentUsesCode && ActiveBuffer is { } buffer &&
         State.ViewFor( buffer.Side, buffer.Path ).Selection is { } selection && AcrossDesignBlocks( selection ) ? selection : null;
 
+    /// <summary>
+    /// One Design pane's pointer drag across blocks: the pane, where the drag started, which pointer holds it and whether it has
+    /// crossed into another block.
+    /// </summary>
+    private sealed class DesignRangeDrag( ScrollViewer scroll, BookSide side )
+    {
+        internal ScrollViewer Scroll { get; } = scroll;
+        internal BookSide Side { get; } = side;
+        internal DocumentLocation? Anchor { get; set; }
+        internal IPointer? Pointer { get; set; }
+        internal bool MovedAcross { get; set; }
+
+        internal void Reset()
+        {
+            Anchor = null;
+            Pointer = null;
+            MovedAcross = false;
+        }
+    }
+
     private void AttachDesignRange( ScrollViewer scroll, BookSide side )
     {
-        DocumentLocation? anchor = null;
-        IPointer? pointer = null;
-        Point pointerPosition = default;
-        var movedAcross = false;
-        var timer = new DispatcherTimer
-        {
-            Interval = TimeSpan.FromMilliseconds( 40 )
-        };
-        timer.Tick += ( _, _ ) =>
-        {
-            var height = scroll.Bounds.Height;
-            var delta = pointerPosition.Y < 0 ? - 20 : pointerPosition.Y >= height ? 20 : 0;
-            if ( anchor is null || pointer is null || delta == 0 )
-                return;
-            var y = Math.Clamp( scroll.Offset.Y + delta, 0, Math.Max( 0, scroll.Extent.Height - scroll.Viewport.Height ) );
-            if ( y == scroll.Offset.Y )
-                return;
-            scroll.Offset = new( scroll.Offset.X, y );
-            scroll.UpdateLayout();
-            Extend( pointerPosition, false );
-        };
-        scroll.DetachedFromVisualTree += ( _, _ ) => timer.Stop();
-        scroll.AddHandler( PointerPressedEvent,
-            ( _, args ) =>
-        {
-            timer.Stop();
-            anchor = null;
-            pointer = null;
-            movedAcross = false;
-            if ( !args.GetCurrentPoint( scroll ).Properties.IsLeftButtonPressed ||
-                args.KeyModifiers is not ( KeyModifiers.None or KeyModifiers.Shift ) )
-                return;
-            pointerPosition = args.GetPosition( scroll );
-            var hit = DesignRangeHit( scroll, side, pointerPosition );
-            if ( hit is null )
-                return;
-            pointer = args.Pointer;
-            anchor = args.KeyModifiers == KeyModifiers.Shift ? State.ViewFor( side, hit.Path ).Selection?.Anchor ?? hit : hit;
-            if ( args.KeyModifiers == KeyModifiers.Shift && anchor.BlockIndex != hit.BlockIndex )
-            {
-                Extend( pointerPosition, true );
-                args.Pointer.Capture( scroll );
-                args.Handled = true;
-            }
-            timer.Start();
-        },
-            RoutingStrategies.Tunnel,
-            true );
-        scroll.AddHandler( PointerMovedEvent,
-            ( _, args ) =>
-        {
-            if ( pointer != args.Pointer || anchor is null )
-                return;
-            pointerPosition = args.GetPosition( scroll );
-            movedAcross |= Extend( pointerPosition, false );
-            args.Handled |= movedAcross;
-        },
-            RoutingStrategies.Tunnel,
-            true );
-        scroll.AddHandler( PointerReleasedEvent,
-            ( _, args ) =>
-        {
-            if ( pointer != args.Pointer )
-                return;
-            timer.Stop();
-            if ( movedAcross )
-            {
-                Extend( args.GetPosition( scroll ), true );
-                args.Pointer.Capture( null );
-                args.Handled = true;
-            }
-            pointer = null;
-            anchor = null;
-        },
-            RoutingStrategies.Tunnel,
-            true );
-        scroll.AddHandler( KeyDownEvent,
-            async ( _, args ) =>
-        {
-            if ( args.Handled || ActiveBuffer is not { } buffer || buffer.Side != side || ContentUsesCode ||
-                State.ViewFor( side, buffer.Path ).Selection is not { } range )
-                return;
-            if ( TryExtendDesignRange( buffer, range, args ) )
-                return;
-            if ( !AcrossDesignBlocks( range ) && args.Key != Key.A )
-                return;
+        var drag = new DesignRangeDrag( scroll, side );
+        var autoscroll = new DragAutoscroll( scroll, point => ExtendDesignDrag( drag, point, false ) );
+        scroll.AddHandler( PointerPressedEvent, ( _, args ) => BeginDesignDrag( drag, autoscroll, args ), RoutingStrategies.Tunnel, true );
+        scroll.AddHandler( PointerMovedEvent, ( _, args ) => MoveDesignDrag( drag, autoscroll, args ), RoutingStrategies.Tunnel, true );
+        scroll.AddHandler( PointerReleasedEvent, ( _, args ) => EndDesignDrag( drag, autoscroll, args ), RoutingStrategies.Tunnel, true );
+        scroll.AddHandler( KeyDownEvent, async ( _, args ) => await DesignRangeKeyDownAsync( side, args ), RoutingStrategies.Tunnel );
+        scroll.AddHandler( TextInputEvent, async ( _, args ) => await DesignRangeTextInputAsync( args ), RoutingStrategies.Tunnel );
+    }
 
-            if ( ShortcutConvention.Current.IsCommand( args.KeyModifiers ) && !args.KeyModifiers.HasFlag( KeyModifiers.Shift ) )
-            {
-                var command = args.Key switch
-                {
-                    Key.C => "copy",
-                    Key.X => "cut",
-                    _ => null
-                };
-                if ( command is not null && AcrossDesignBlocks( range ) )
-                {
-                    args.Handled = true;
-                    await ExecuteAsync( command );
-                }
-            }
-            else if ( args.Key == Key.Enter && args.KeyModifiers is KeyModifiers.None or KeyModifiers.Shift )
-            {
-                args.Handled = true;
-                var soft = args.KeyModifiers == KeyModifiers.Shift;
-                await EditDesignRangeAsync( ( source, start, end, token ) => SourceParagraphKeys.Break( source, start, end, soft, token ) );
-            }
-            else if ( args.KeyModifiers == KeyModifiers.None && args.Key is Key.Back or Key.Delete )
-            {
-                args.Handled = true;
-                await ReplaceDesignRangeAsync( "" );
-            }
-        },
-            RoutingStrategies.Tunnel );
-        scroll.AddHandler( TextInputEvent,
-            async ( _, args ) =>
+    private void BeginDesignDrag( DesignRangeDrag drag, DragAutoscroll autoscroll, PointerPressedEventArgs args )
+    {
+        autoscroll.Stop();
+        drag.Reset();
+        if ( !args.GetCurrentPoint( drag.Scroll ).Properties.IsLeftButtonPressed ||
+            args.KeyModifiers is not ( KeyModifiers.None or KeyModifiers.Shift ) )
+            return;
+        var position = args.GetPosition( drag.Scroll );
+        if ( DesignRangeHit( drag.Scroll, drag.Side, position ) is not { } hit )
+            return;
+
+        var extending = args.KeyModifiers == KeyModifiers.Shift;
+        drag.Pointer = args.Pointer;
+        drag.Anchor = extending ? State.ViewFor( drag.Side, hit.Path ).Selection?.Anchor ?? hit : hit;
+        if ( extending && drag.Anchor.BlockIndex != hit.BlockIndex )
         {
-            if ( CurrentDesignRange is null || args.Text is not { Length: > 0 } value || value.Any( char.IsControl ) )
-                return;
+            ExtendDesignDrag( drag, position, true );
+            args.Pointer.Capture( drag.Scroll );
             args.Handled = true;
-            await ReplaceDesignRangeAsync( value );
-        },
-            RoutingStrategies.Tunnel );
-
-        bool Extend( Point point, bool focus )
-        {
-            if ( anchor is not { } start || DesignRangeHit( scroll, side, point ) is not { } end )
-                return false;
-            if ( start.Path != end.Path )
-            {
-                GlobalStatus.Text = UiText.DesignRangeResourceBoundary;
-                return false;
-            }
-            if ( !movedAcross && start.BlockIndex == end.BlockIndex ||
-                Session.FindBuffer( side, start.Path ) is not { } buffer )
-                return false;
-            movedAcross = true;
-            SetDesignRange( buffer, new( start, end ), focus );
-            return true;
         }
+
+        autoscroll.Start( position );
+    }
+
+    private void MoveDesignDrag( DesignRangeDrag drag, DragAutoscroll autoscroll, PointerEventArgs args )
+    {
+        if ( drag.Pointer != args.Pointer || drag.Anchor is null )
+            return;
+        var position = args.GetPosition( drag.Scroll );
+        autoscroll.Track( position );
+        drag.MovedAcross |= ExtendDesignDrag( drag, position, false );
+        args.Handled |= drag.MovedAcross;
+    }
+
+    private void EndDesignDrag( DesignRangeDrag drag, DragAutoscroll autoscroll, PointerReleasedEventArgs args )
+    {
+        if ( drag.Pointer != args.Pointer )
+            return;
+        autoscroll.Stop();
+        if ( drag.MovedAcross )
+        {
+            ExtendDesignDrag( drag, args.GetPosition( drag.Scroll ), true );
+            args.Pointer.Capture( null );
+            args.Handled = true;
+        }
+
+        drag.Reset();
+    }
+
+    /// <summary>Extends the drag's range to the block under <paramref name="point"/>; returns whether the range now crosses blocks.</summary>
+    private bool ExtendDesignDrag( DesignRangeDrag drag, Point point, bool focus )
+    {
+        if ( drag.Anchor is not { } start || DesignRangeHit( drag.Scroll, drag.Side, point ) is not { } end )
+            return false;
+        if ( start.Path != end.Path )
+        {
+            GlobalStatus.Text = UiText.DesignRangeResourceBoundary;
+            return false;
+        }
+        if ( !drag.MovedAcross && start.BlockIndex == end.BlockIndex ||
+            Session.FindBuffer( drag.Side, start.Path ) is not { } buffer )
+            return false;
+        drag.MovedAcross = true;
+        SetDesignRange( buffer, new( start, end ), focus );
+        return true;
+    }
+
+    private async Task DesignRangeKeyDownAsync( BookSide side, KeyEventArgs args )
+    {
+        if ( args.Handled || ActiveBuffer is not { } buffer || buffer.Side != side || ContentUsesCode ||
+            State.ViewFor( side, buffer.Path ).Selection is not { } range )
+            return;
+        if ( TryExtendDesignRange( buffer, range, args ) )
+            return;
+        if ( !AcrossDesignBlocks( range ) && args.Key != Key.A )
+            return;
+
+        if ( ShortcutConvention.Current.IsCommand( args.KeyModifiers ) && !args.KeyModifiers.HasFlag( KeyModifiers.Shift ) )
+        {
+            var command = args.Key switch
+            {
+                Key.C => "copy",
+                Key.X => "cut",
+                _ => null
+            };
+            if ( command is not null && AcrossDesignBlocks( range ) )
+            {
+                args.Handled = true;
+                await ExecuteAsync( command );
+            }
+        }
+        else if ( args.Key == Key.Enter && args.KeyModifiers is KeyModifiers.None or KeyModifiers.Shift )
+        {
+            args.Handled = true;
+            var soft = args.KeyModifiers == KeyModifiers.Shift;
+            await EditDesignRangeAsync( ( source, start, end, token ) => SourceParagraphKeys.Break( source, start, end, soft, token ) );
+        }
+        else if ( args.KeyModifiers == KeyModifiers.None && args.Key is Key.Back or Key.Delete )
+        {
+            args.Handled = true;
+            await ReplaceDesignRangeAsync( "" );
+        }
+    }
+
+    private async Task DesignRangeTextInputAsync( TextInputEventArgs args )
+    {
+        if ( CurrentDesignRange is null || args.Text is not { Length: > 0 } value || value.Any( char.IsControl ) )
+            return;
+        args.Handled = true;
+        await ReplaceDesignRangeAsync( value );
     }
 
     private DocumentLocation? DesignRangeHit( ScrollViewer scroll, BookSide side, Point point )
@@ -206,15 +204,9 @@ public sealed partial class StudioWindow
             if ( focus && Views[ buffer.Side ].TryGetDesignBlock( ( buffer.Path, index ), out var target ) &&
                 EditableDesignParagraph.DisplayOf( target ) is { } display )
             {
-                var restoring = _restoringLocations;
-                _restoringLocations = true;
-                try
+                using ( _restoringLocations.Enter() )
                 {
                     display.Focus();
-                }
-                finally
-                {
-                    _restoringLocations = restoring;
                 }
             }
         }

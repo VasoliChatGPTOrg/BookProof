@@ -3,32 +3,11 @@ using System.Text.Json;
 namespace Vipl.BookProof.App.Infrastructure;
 
 /// <summary>
-/// Reads and atomically replaces one enum preference saved as JSON. A missing, unreadable or unknown value reads as
-/// the caller's fallback, so a damaged settings file never prevents startup.
+/// The file operations preference stores share: an atomic JSON replacement, the cross-process edit lock and the check
+/// that an enum choice is a defined member. <see cref="PreferenceStore{T}"/> owns reading and holding a preference.
 /// </summary>
 internal static class PreferenceFile
 {
-    internal static TPreference Read<TPreference>( string path, TPreference fallback ) where TPreference : struct, Enum
-    {
-        try
-        {
-            if ( !File.Exists( path ) )
-                return fallback;
-            var preference = JsonSerializer.Deserialize<TPreference>( File.ReadAllText( path ) );
-            return Enum.IsDefined( preference ) ? preference : fallback;
-        }
-        catch ( Exception ex ) when ( ex is IOException or JsonException or UnauthorizedAccessException )
-        {
-            return fallback;
-        }
-    }
-
-    internal static void Write<TPreference>( string path, TPreference preference ) where TPreference : struct, Enum
-    {
-        Validate( preference );
-        WriteJson( path, preference );
-    }
-
     internal static FileStream LockForUpdate( string path )
     {
         Directory.CreateDirectory( Path.GetDirectoryName( path )! );

@@ -54,8 +54,7 @@ public sealed partial class StudioWindow
 
     private void NavigateToBookLocation( DocumentLocation location, SourceBuffer buffer )
     {
-        var restoring = _restoringLocations;
-        _restoringLocations = true;
+        var restoring = _restoringLocations.Enter();
         SuppressBookRevealReads( location.Side );
         var found = false;
         var reading = SourceLocation( buffer, ResolveSourceOffset( buffer, location, location.SourceOffset ?? 0 ) );
@@ -92,7 +91,7 @@ public sealed partial class StudioWindow
         }
         finally
         {
-            _restoringLocations = restoring;
+            restoring.Dispose();
         }
         State.ViewFor( location.Side, location.Path ).Position = location;
         if ( found )

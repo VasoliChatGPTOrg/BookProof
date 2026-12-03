@@ -18,23 +18,10 @@ internal sealed partial class GuiSuite
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Original, LinkBook() ) );
             studio.DialogAnswers.PageMarker = ( _, _ ) => throw new Exception( "A protected source opened the page marker editor" );
-            Execute( studio, "insert-page" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, LinkBook() ) );
-            Execute( studio, "view-code" );
-            var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            code.Text = "<html";
-            Execute( studio, "insert-page" );
-            Check( buffer.Draft == "<html" && buffer.Error is not null );
-            Execute( studio, "undo" );
-            code.Select( code.Text.IndexOf( "Alpha", StringComparison.Ordinal ) + 2, 0 );
-            code.TextArea.Focus();
-            var before = buffer.Draft;
-            var profile = studio.Session.Project.Profile;
-            ChangeProfile( studio, current => current with
+            var ( code, buffer, before, profile ) = RefuseOriginalAndInvalidDraft( studio, new( "insert-page", current => current with
             {
                 AllowedAttributes = ValidationProfile.Set( [] )
-            } );
+            } ) );
             studio.DialogAnswers.PageMarker = ( _, canSet ) =>
             {
                 Check( !canSet );

@@ -80,14 +80,7 @@ internal sealed partial class GuiSuite
     private Book StylesheetNavigationBook()
     {
         var book = NavigationBook();
-        book.Resources[ DraftStylesheet ] = [ .. System.Text.Encoding.UTF8.GetBytes( "p { margin: 0 }" ) ];
-        var package = Book.ReadXml( book.Resources[ book.PackagePath! ] );
-        var ns = package.Root!.Name.Namespace;
-        package.Descendants( ns + "manifest" ).Single().Add( new System.Xml.Linq.XElement( ns + "item",
-            new System.Xml.Linq.XAttribute( "id", "style" ),
-            new System.Xml.Linq.XAttribute( "href", DraftStylesheet ),
-            new System.Xml.Linq.XAttribute( "media-type", "text/css" ) ) );
-        book.Resources[ book.PackagePath! ] = [ .. System.Text.Encoding.UTF8.GetBytes( package.ToString() ) ];
+        AddManifestResource( book, "style", DraftStylesheet, "text/css", "p { margin: 0 }" );
         return Completed( Book.LoadBytesAsync( book.Name, Completed( book.ExportBytesAsync() ) ) );
     }
 }

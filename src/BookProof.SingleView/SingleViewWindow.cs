@@ -39,7 +39,7 @@ public class Window : ContentControl
 
     private TaskCompletionSource<object?>? _dialog;
     private object? _result;
-    private bool _closing;
+    private readonly SuppressionScope _closing = new();
 
     public Window()
     {
@@ -114,24 +114,19 @@ public class Window : ContentControl
 
     public void Close( object? result )
     {
-        if ( _closing )
+        if ( _closing.Suppressed )
             return;
         if ( !IsOpen )
         {
             SingleViewHost.Current.Remove( this );
             return;
         }
-        _closing = true;
-        try
+        using ( _closing.Enter() )
         {
             var arguments = new WindowClosingEventArgs();
             Closing?.Invoke( this, arguments );
             if ( arguments.Cancel )
                 return;
-        }
-        finally
-        {
-            _closing = false;
         }
 
         _result = result;

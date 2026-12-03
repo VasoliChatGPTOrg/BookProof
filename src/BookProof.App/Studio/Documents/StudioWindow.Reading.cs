@@ -12,7 +12,9 @@ public sealed partial class StudioWindow
     /// <summary>Readings of one anchor closer than this share of its height come from the same scroll position, differing only by rounding.</summary>
     private const double UnmovedReadingFraction = 1e-6;
 
-    private bool _restoringLocations, _focusRestoredDocument, _capturingWorkspaceReading;
+    private readonly SuppressionScope _restoringLocations = new();
+    private bool _focusRestoredDocument;
+    private readonly SuppressionScope _capturingWorkspaceReading = new();
     private readonly Dictionary<( BookSide Side, EditorView Renderer ), int> _pendingViewportReads = [];
     private readonly HashSet<BookSide> _bookRevealReads = [];
     private int _viewportReadSequence;
@@ -35,7 +37,7 @@ public sealed partial class StudioWindow
 
     private void QueueViewportReading( BookSide side, EditorView renderer )
     {
-        if ( _rendering || _restoringLocations || _capturingWorkspaceReading || _closed || _pdfFocused || _bookRevealReads.Contains( side ) || _caretViewportReads.Contains( side ) || State.ActiveSide != side || ReadingInput( side ) != renderer )
+        if ( _rendering.Suppressed || _restoringLocations.Suppressed || _capturingWorkspaceReading.Suppressed || _closed || _pdfFocused || _bookRevealReads.Contains( side ) || _caretViewportReads.Contains( side ) || State.ActiveSide != side || ReadingInput( side ) != renderer )
             return;
         var key = ( side, renderer );
         if ( _pendingViewportReads.ContainsKey( key ) )
@@ -47,7 +49,7 @@ public sealed partial class StudioWindow
             if ( !_pendingViewportReads.TryGetValue( key, out var pending ) || pending != sequence )
                 return;
             _pendingViewportReads.Remove( key );
-            if ( _closed || _rendering || _restoringLocations || _bookRevealReads.Contains( side ) || ReadingInput( side ) != renderer )
+            if ( _closed || _rendering.Suppressed || _restoringLocations.Suppressed || _bookRevealReads.Contains( side ) || ReadingInput( side ) != renderer )
                 return;
             if ( renderer == EditorView.Code )
             {
@@ -85,17 +87,16 @@ public sealed partial class StudioWindow
 
     private void CaptureWorkspaceReading()
     {
-        if ( _restoringLocations || Mockup )
+        if ( _restoringLocations.Suppressed )
             return;
-        if ( !_restoringToolLayout )
+        if ( !_restoringToolLayout.Suppressed )
         {
             CaptureToolLayout();
         }
 
         CaptureToolDockState();
         _pendingViewportReads.Clear();
-        _capturingWorkspaceReading = true;
-        try
+        using ( _capturingWorkspaceReading.Enter() )
         {
             foreach ( var side in Enum.GetValues<BookSide>() )
             {
@@ -108,10 +109,6 @@ public sealed partial class StudioWindow
                 CaptureDesignReading( side );
             }
             CapturePdfReading();
-        }
-        finally
-        {
-            _capturingWorkspaceReading = false;
         }
     }
 
@@ -145,7 +142,7 @@ public sealed partial class StudioWindow
 
     private void CaptureDesignReading( BookSide side )
     {
-        if ( !_rendering && !_restoringLocations && ReadDesignViewport( side ) is { } reading )
+        if ( !_rendering.Suppressed && !_restoringLocations.Suppressed && ReadDesignViewport( side ) is { } reading )
         {
             PublishReading( reading, EditorView.Design );
         }
@@ -173,7 +170,7 @@ public sealed partial class StudioWindow
 
     private void CaptureCodeReading( BookSide side )
     {
-        if ( _rendering || _restoringLocations )
+        if ( _rendering.Suppressed || _restoringLocations.Suppressed )
             return;
         var editors = Views[ side ].Editors.Values.ToArray();
         if ( editors.Length == 0 )
@@ -254,7 +251,7 @@ public sealed partial class StudioWindow
     {
         if ( _livePdfContinuous is { } continuous )
         {
-            if ( !_rendering && !_restoringLocations && !_restoringPdf )
+            if ( !_rendering.Suppressed && !_restoringLocations.Suppressed && !_restoringPdf.Suppressed )
             {
                 CaptureContinuousPdfReading( continuous );
             }
@@ -262,7 +259,7 @@ public sealed partial class StudioWindow
             return;
         }
 
-        if ( _rendering || _restoringLocations || _restoringPdf || _scan.Rendering || _scan.RenderError is not null || _livePdfViewport is null || _livePdfImage is null || !double.IsFinite( _livePdfImage.Width ) || !double.IsFinite( _livePdfImage.Height ) || _livePdfImage.Width <= 0 || _livePdfImage.Height <= 0 )
+        if ( _rendering.Suppressed || _restoringLocations.Suppressed || _restoringPdf.Suppressed || _scan.Rendering || _scan.RenderError is not null || _livePdfViewport is null || _livePdfImage is null || !double.IsFinite( _livePdfImage.Width ) || !double.IsFinite( _livePdfImage.Height ) || _livePdfImage.Width <= 0 || _livePdfImage.Height <= 0 )
             return;
         var view = State.PdfView;
         view.Page = Session.Project.PdfPage;

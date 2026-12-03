@@ -16,7 +16,8 @@ public sealed partial class StudioWindow
     private TextBlock? _livePdfRenderStatus;
     private Button? _livePdfRetry;
     private readonly LatestOperation _pdfDisplayOperation = new();
-    private bool _pdfRetired, _restoringPdf;
+    private bool _pdfRetired;
+    private readonly SuppressionScope _restoringPdf = new();
 
     private bool _pdfFocused
     {
@@ -57,18 +58,13 @@ public sealed partial class StudioWindow
 
         Session.ReplacePdf( bytes, name, count, preserveMapping, markDirty );
 
-        _restoringPdf = true;
-        try
+        using ( _restoringPdf.Enter() )
         {
             await RenderLivePdfAsync();
             if ( !_pdfRetired && ( bytes == Session.Project.PdfContent ) )
             {
                 await RefreshLiveAsync( false );
             }
-        }
-        finally
-        {
-            _restoringPdf = false;
         }
         if ( replaced )
         {
@@ -217,7 +213,7 @@ public sealed partial class StudioWindow
         }, Avalonia.Interactivity.RoutingStrategies.Tunnel, true );
         pane.GotFocus += ( _, _ ) =>
         {
-            if ( !_rendering && !_restoringLocations && !_synchronizing )
+            if ( !_rendering.Suppressed && !_restoringLocations.Suppressed && !_synchronizing.Suppressed )
             {
                 ActivatePdfSource();
             }
@@ -372,9 +368,7 @@ public sealed partial class StudioWindow
     /// <summary>Swaps the displayed scan, releases the previous raster and restores the PDF reading position on the new page.</summary>
     private void ShowLivePdfPage( int page, Bitmap image )
     {
-        var restoring = _restoringPdf;
-        _restoringPdf = true;
-        try
+        using ( _restoringPdf.Enter() )
         {
             var old = _scan.Show( page, image );
             if ( _livePdfImage is not null )
@@ -397,10 +391,6 @@ public sealed partial class StudioWindow
             UpdateLayout();
             RestorePdfReading();
             UpdateLayout();
-        }
-        finally
-        {
-            _restoringPdf = restoring;
         }
         QueuePositionStatus();
         UpdateSelectedChangeDetails();
@@ -488,7 +478,7 @@ public sealed partial class StudioWindow
         ApplyLivePdfZoom();
     }
 
-    private bool _settingPdfAlignment;
+    private readonly SuppressionScope _settingPdfAlignment = new();
 
     private PageMarker? SelectedLiveSourceMarker()
     {
@@ -527,8 +517,7 @@ public sealed partial class StudioWindow
     private void UpdateLivePdfControls()
     {
         UpdatePdfContinuousControls();
-        _settingPdfAlignment = true;
-        try
+        using ( _settingPdfAlignment.Enter() )
         {
             var page = _pdfAlignment.Page;
             page.Maximum = Math.Max( 1, _scan.PageCount );
@@ -540,10 +529,6 @@ public sealed partial class StudioWindow
             var follow = _pdfAlignment.Follow;
             follow.IsChecked = State.FollowPdf;
             follow.IsEnabled = _scan.PageCount > 0;
-        }
-        finally
-        {
-            _settingPdfAlignment = false;
         }
         RefreshPdfAnchorChoices();
         UpdatePdfVerificationControls();

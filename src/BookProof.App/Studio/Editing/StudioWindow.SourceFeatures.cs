@@ -50,7 +50,7 @@ public sealed partial class StudioWindow
 
     internal void UpdateSourceFeatureContext( TextEditor editor )
     {
-        if ( !_closed && !_rendering && State.ActivePath is { } path && Views[ State.ActiveSide ].Editors.TryGetValue( path, out var active ) && ReferenceEquals( active, editor ) )
+        if ( !_closed && !_rendering.Suppressed && State.ActivePath is { } path && Views[ State.ActiveSide ].Editors.TryGetValue( path, out var active ) && ReferenceEquals( active, editor ) )
         {
             UpdateDocumentStatus();
         }
@@ -87,7 +87,7 @@ public sealed partial class StudioWindow
             buffer,
             line =>
         {
-            if ( _closed || _rendering || FileWriteInProgress || !Session.Buffers.Contains( buffer ) || !Views.IsCurrent( buffer, editor ) )
+            if ( _closed || _rendering.Suppressed || FileWriteInProgress || !Session.Buffers.Contains( buffer ) || !Views.IsCurrent( buffer, editor ) )
                 return;
             ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code );
             var offset = editor.Document.GetLineByNumber( line ).Offset;
@@ -121,7 +121,7 @@ public sealed partial class StudioWindow
         return buffer.Diagnostic is { } diagnostic ? [ diagnostic ] : [];
     }
 
-    private bool _settingSourceDiagnostics;
+    private readonly SuppressionScope _settingSourceDiagnostics = new();
 
     internal Task DiagnosticNavigationTask { get; private set; } = Task.CompletedTask;
 
@@ -130,7 +130,7 @@ public sealed partial class StudioWindow
         var list = _validation.Diagnostics;
         list.SelectionChanged += ( _, _ ) =>
         {
-            if ( !_settingSourceDiagnostics && list.SelectedItem is SourceDiagnosticRow row )
+            if ( !_settingSourceDiagnostics.Suppressed && list.SelectedItem is SourceDiagnosticRow row )
             {
                 DiagnosticNavigationTask = NavigateSourceDiagnosticAsync( row );
             }
@@ -146,15 +146,10 @@ public sealed partial class StudioWindow
             .OrderBy( b => b.Path, StringComparer.Ordinal )
             .SelectMany( b => CurrentFindings( b ).Select( diagnostic => new SourceDiagnosticRow( b, b.Draft, diagnostic, b.Modified ) ) )
             .ToArray();
-        _settingSourceDiagnostics = true;
-        try
+        using ( _settingSourceDiagnostics.Enter() )
         {
             list.ItemsSource = rows;
             list.SelectedItem = rows.FirstOrDefault( r => r == old );
-        }
-        finally
-        {
-            _settingSourceDiagnostics = false;
         }
         _validation.SourceDiagnostics.IsVisible = rows.Length > 0;
     }

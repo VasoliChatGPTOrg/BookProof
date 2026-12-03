@@ -44,6 +44,22 @@ class ArchitectureTests(unittest.TestCase):
                 releases.setdefault('.'.join(version.split('.')[:2]), []).append(key)
         self.assertEqual(1, len(releases), releases)
 
+    def test_every_pdfium_platform_package_uses_the_shared_pdfium_release(self):
+        declared = ET.parse(ROOT / 'Directory.Build.props').getroot().findtext('.//PdfiumVersion')
+        self.assertTrue(declared, 'Directory.Build.props declares no PdfiumVersion')
+        for project in sorted((ROOT / 'src').glob('*/*.csproj')):
+            for reference in ET.parse(project).getroot().iter('PackageReference'):
+                if reference.get('Include', '').startswith('bblanchon.PDFium.'):
+                    self.assertEqual('$(PdfiumVersion)', reference.get('Version'), f'{project.name}: {reference.get("Include")}')
+
+        assets = ROOT / 'src/BookProof.App/obj/project.assets.json'
+        if not assets.exists():
+            self.skipTest('restore the desktop project first')
+        resolved = {key for key in json.loads(assets.read_text(encoding='utf-8'))['libraries']
+                    if key.startswith('bblanchon.PDFium.')}
+        self.assertTrue(resolved, 'The desktop restore contains no PDFium package')
+        self.assertEqual({declared}, {key.split('/')[1] for key in resolved}, resolved)
+
     def test_icons_render_from_native_geometry_and_never_from_the_png_reference_sheet(self):
         for source in (ROOT / 'src').rglob('*'):
             if source.suffix in ('.cs', '.axaml', '.csproj') and not {'obj', 'bin'} & set(source.parts):

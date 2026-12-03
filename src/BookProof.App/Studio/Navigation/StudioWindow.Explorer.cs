@@ -10,15 +10,9 @@ public sealed partial class StudioWindow
 {
     private void RefreshBookOutline()
     {
-        var rendering = _rendering;
-        _rendering = true;
-        try
+        using ( _rendering.Enter() )
         {
             RefreshBookExplorer();
-        }
-        finally
-        {
-            _rendering = rendering;
         }
     }
 

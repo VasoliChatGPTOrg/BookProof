@@ -6,9 +6,7 @@ public sealed partial class StudioWindow
     {
         var sides = Enum.GetValues<BookSide>().Where( side => Session.BookFor( side ) is not null ).ToArray();
         var existing = DocumentTabs.Items.OfType<TabItem>().ToArray();
-        var rendering = _rendering;
-        _rendering = true;
-        try
+        using ( _rendering.Enter() )
         {
             if ( !existing.Select( tab => tab.Tag ).SequenceEqual( sides.Cast<object>() ) )
             {
@@ -19,10 +17,6 @@ public sealed partial class StudioWindow
                     DocumentTabs.Items.Add( bySide.GetValueOrDefault( side ) ?? BookTab( side ) );
                 }
             }
-        }
-        finally
-        {
-            _rendering = rendering;
         }
 
         UpdateBookTabStates();
@@ -43,9 +37,7 @@ public sealed partial class StudioWindow
 
     private void UpdateBookTabStates()
     {
-        var rendering = _rendering;
-        _rendering = true;
-        try
+        using ( _rendering.Enter() )
         {
             foreach ( var tab in DocumentTabs.Items.OfType<TabItem>() )
             {
@@ -56,10 +48,6 @@ public sealed partial class StudioWindow
                 SetDocumentTabState( tab, title, side == BookSide.Original, drafts.Length > 0, drafts.Any( buffer => buffer.Error is not null ) );
                 tab.IsSelected = !_pdfFocused && State.ActiveSide == side;
             }
-        }
-        finally
-        {
-            _rendering = rendering;
         }
     }
 }

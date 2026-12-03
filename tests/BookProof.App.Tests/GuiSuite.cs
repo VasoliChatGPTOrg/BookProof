@@ -53,6 +53,7 @@ internal sealed partial class GuiSuite : IDisposable
         SkinMetrics();
         ShellAndSources();
         RibbonMigration();
+        PreferenceStoreChecks();
         LayoutReport();
         ReferencesRibbon();
         ImportReferencesChecks();
@@ -278,6 +279,34 @@ internal sealed partial class GuiSuite : IDisposable
 
     private static bool Preserved( Book book, Dictionary<string, byte[]> snapshot ) => snapshot.All( pair => book.Resources[ pair.Key ].SequenceEqual( pair.Value ) );
 
+    /// <summary>Parts of a project whose bytes a check requires to be unchanged.</summary>
+    [ Flags ]
+    private enum ProjectPart
+    {
+        Original = 1,
+        Revision = 2,
+        Pdf = 4
+    }
+
+    /// <summary>The bytes of a project's Original, Revision and PDF, captured to show later that a workflow changed none of them.</summary>
+    private sealed record ProjectBytes( Dictionary<string, byte[]> Original, Dictionary<string, byte[]>? Revision, ImmutableArray<byte> Pdf )
+    {
+        internal static ProjectBytes Capture( StudioWindow studio )
+        {
+            var project = studio.Session.Project;
+            return new( Snapshot( project.Before! ), project.After is { } after ? Snapshot( after ) : null, project.PdfContent );
+        }
+
+        /// <summary>Whether every captured byte of <paramref name="parts"/> is still in the studio's project.</summary>
+        internal bool Preserved( StudioWindow studio, ProjectPart parts )
+        {
+            var project = studio.Session.Project;
+            ( ProjectPart Part, Book? Book, Dictionary<string, byte[]>? Snapshot )[] books = [ ( ProjectPart.Original, project.Before, Original ), ( ProjectPart.Revision, project.After, Revision ) ];
+            return books.All( entry => !parts.HasFlag( entry.Part ) || entry.Book is not null && entry.Snapshot is not null && GuiSuite.Preserved( entry.Book, entry.Snapshot ) )
+                && ( !parts.HasFlag( ProjectPart.Pdf ) || Pdf.SequenceEqual( project.PdfContent ) );
+        }
+    }
+
     private static void KeyStroke( TopLevel owner, Key key, RawInputModifiers modifiers, PhysicalKey physical, string? text )
     {
         owner.KeyPress( key, modifiers, physical, text );
@@ -316,19 +345,77 @@ internal sealed partial class GuiSuite : IDisposable
         }
     }
 
+    /// <summary>
+    /// The demo in manual three-way comparison after <paramref name="commands"/>, with the Revision book source active in
+    /// <paramref name="view"/>, with that source's buffer and Code editor.
+    /// </summary>
+    private ( StudioWindow Studio, SourceBuffer Buffer, AvaloniaEdit.TextEditor Code ) StartupThreeWayRevision( string view, params string[] commands )
+    {
+        var studio = StartupDemo();
+        Execute( studio, [ "three-way", "sync-manual", .. commands ] );
+        studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
+        Execute( studio, view );
+        return ( studio, studio.Session.Open( BookSide.Revision, "book.xhtml" ), studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] );
+    }
+
+    /// <summary>Drafts <paramref name="replacement"/> over the demo Revision's OCR error and returns the new draft.</summary>
+    private static string ReplaceDemoError( StudioWindow studio, SourceBuffer buffer, string replacement )
+    {
+        studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", replacement ) );
+        return buffer.Draft;
+    }
+
+    /// <summary>Shows the Revision book source in Code and drafts <paramref name="replacement"/> over its OCR error.</summary>
+    private static ( SourceBuffer Buffer, AvaloniaEdit.TextEditor Code, string Draft ) DraftRevisionCode( StudioWindow studio, string replacement )
+    {
+        Execute( studio, "view-code" );
+        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+        var draft = ReplaceDemoError( studio, buffer, replacement );
+        return ( buffer, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ], draft );
+    }
+
+    /// <summary>Shows the Original source in Code, then makes the Revision source active in <paramref name="revisionView"/>.</summary>
+    private static void ShowSources( StudioWindow studio, string originalPath, string revisionPath, string revisionView = "view-code" )
+    {
+        studio.ActivateBookSource( BookSide.Original, originalPath );
+        Execute( studio, "view-code" );
+        studio.ActivateBookSource( BookSide.Revision, revisionPath );
+        Execute( studio, revisionView );
+    }
+
+    /// <summary>Rewrites the book's package document with <paramref name="edit"/>, which receives the package and its namespace.</summary>
+    private static void EditPackage( Book book, Action<System.Xml.Linq.XDocument, System.Xml.Linq.XNamespace> edit )
+    {
+        var package = Book.ReadXml( book.Resources[ book.PackagePath! ] );
+        edit( package, package.Root!.Name.Namespace );
+        book.Resources[ book.PackagePath! ] = [ .. System.Text.Encoding.UTF8.GetBytes( package.ToString() ) ];
+    }
+
+    /// <summary>Appends a package element with <paramref name="attributes"/> to the package's only <paramref name="parent"/>.</summary>
+    private static void AppendPackageElement( Book book, string parent, string name, params ( string Name, string Value )[] attributes ) =>
+        EditPackage( book,
+            ( package, ns ) => package.Descendants( ns + parent ).Single().Add(
+                new System.Xml.Linq.XElement( ns + name, attributes.Select( attribute => new System.Xml.Linq.XAttribute( attribute.Name, attribute.Value ) ) ) ) );
+
+    /// <summary>Adds a resource with the text <paramref name="content"/> to the book and its manifest.</summary>
+    private static void AddManifestResource( Book book, string id, string href, string mediaType, string content )
+    {
+        AppendPackageElement( book, "manifest", "item", ( "id", id ), ( "href", href ), ( "media-type", mediaType ) );
+        book.Resources[ href ] = [ .. System.Text.Encoding.UTF8.GetBytes( content ) ];
+    }
+
+    /// <summary>Adds an XHTML document with <paramref name="source"/> to the book's manifest and the end of its spine.</summary>
+    private static void AddSpineDocument( Book book, string id, string href, string source )
+    {
+        AddManifestResource( book, id, href, "application/xhtml+xml", source );
+        AppendPackageElement( book, "spine", "itemref", ( "idref", id ) );
+    }
+
     Book NavigationBook() => Task.Run( async () =>
     {
         var book = await Book.LoadAsync( Path.Combine( root, "samples/revision.epub" ) );
-        var package = Book.ReadXml( book.Resources[ book.PackagePath! ] );
-        var ns = package.Root!.Name.Namespace;
-        package.Descendants( ns + "manifest" ).Single().Add( new System.Xml.Linq.XElement( ns + "item",
-            new System.Xml.Linq.XAttribute( "id", "second" ),
-            new System.Xml.Linq.XAttribute( "href", "second.xhtml" ),
-            new System.Xml.Linq.XAttribute( "media-type", "application/xhtml+xml" ) ) );
-        package.Descendants( ns + "spine" ).Single().Add( new System.Xml.Linq.XElement( ns + "itemref", new System.Xml.Linq.XAttribute( "idref", "second" ) ) );
-        book.Resources[ book.PackagePath! ] = [ .. System.Text.Encoding.UTF8.GetBytes( package.ToString() ) ];
         var paragraphs = string.Join( "\n", Enumerable.Range( 0, 45 ).Select( i => $"<p>Paragraph {i}: Enough text to place the target beyond the initial viewport.</p>" ) );
-        book.Resources[ "second.xhtml" ] = [ .. System.Text.Encoding.UTF8.GetBytes( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Navigation</title></head><body>\n<h1 id='start'>Shared title</h1>\n" + paragraphs + "\n<h2 id='target-heading'>Shared title</h2>\n<p id='target-paragraph'>Target <span id='inline-anchor'>inline anchor</span>.</p></body></html>" ) ];
+        AddSpineDocument( book, "second", "second.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Navigation</title></head><body>\n<h1 id='start'>Shared title</h1>\n" + paragraphs + "\n<h2 id='target-heading'>Shared title</h2>\n<p id='target-paragraph'>Target <span id='inline-anchor'>inline anchor</span>.</p></body></html>" );
         book.Resources[ "nav.xhtml" ] = [ .. System.Text.Encoding.UTF8.GetBytes( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Contents</title></head><body><h1 id='toc-heading'>Contents</h1><nav id='contents'><ol><li><a href='second.xhtml#target-heading'>Second chapter</a></li></ol></nav></body></html>" ) ];
         return await Book.LoadBytesAsync( book.Name, await book.ExportBytesAsync() );
     } ).GetAwaiter().GetResult();

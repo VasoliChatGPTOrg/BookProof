@@ -34,7 +34,7 @@ public sealed partial class StudioWindow
         Describe( _homeBlock, UiText.ChangeParagraphTag );
         _homeBlock.SelectionChanged += ( _, _ ) =>
         {
-            if ( !_showingParagraphTag && _homeBlock.SelectedItem is string tag )
+            if ( !_showingParagraphTag.Suppressed && _homeBlock.SelectedItem is string tag )
             {
                 _homeBlock.AfterDropDownCloses( async () => await ExecuteAsync( ParagraphTagPrefix + tag ) );
             }
@@ -118,7 +118,7 @@ public sealed partial class StudioWindow
         {
             Tag = id,
             Content = sample ?? Text( title ),
-            IsEnabled = Mockup || CommandUnavailable( id ) is null,
+            IsEnabled = CommandUnavailable( id ) is null,
             Classes = { "studio-style-card" }
         };
         Describe( button, title );
@@ -251,7 +251,7 @@ public sealed partial class StudioWindow
         {
             Tag = id,
             Content = content,
-            IsEnabled = Mockup || CommandUnavailable( id ) is null,
+            IsEnabled = CommandUnavailable( id ) is null,
             Classes = { "studio-command", "studio-gallery-list-action" }
         };
         Describe( button, title );
@@ -319,7 +319,7 @@ public sealed partial class StudioWindow
             }
         };
         var button = GalleryAction( "apply-design:" + theme.Id, name, Column( sample, Text( name ) ), flyout );
-        button.IsEnabled = Mockup || RevisionUnavailable() is null;
+        button.IsEnabled = RevisionUnavailable() is null;
         button.Classes.Add( "studio-design-card" );
         button.Classes.Set( "selected", current );
         var menu = new ContextMenu();
@@ -385,7 +385,7 @@ public sealed partial class StudioWindow
         };
         foreach ( var ( key, colors ) in BookPalettes )
         {
-            var title = UiText.Resources.GetString( key )!;
+            var title = UiText.Lookup( key );
             var swatches = Row( [ .. colors.Select( color => ( Control ) new Border
             {
                 Background = Brush.Parse( color ), Classes = { "studio-palette-sample" }

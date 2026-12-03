@@ -366,10 +366,7 @@ internal sealed partial class GuiSuite
         Test( "PDF night colors stay independent of app and EPUB paper themes retain drafts and reopen with the project",
             () =>
         {
-            var studio = StartupDemo();
-            Execute( studio, "three-way", "sync-manual" );
-            studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
-            Execute( studio, "view-code" );
+            var ( studio, _, _ ) = StartupThreeWayRevision( "view-code" );
             var bytes = studio.Session.Project.PdfContent;
             var book = studio.Session.Project.After!;
             var baseline = Snapshot( book );

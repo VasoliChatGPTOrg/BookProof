@@ -12,10 +12,46 @@ CYRILLIC = re.compile('[Ѐ-ӿ]')
 SHORTCUT_TEXT = re.compile(r'\b(?:Ctrl|Cmd|Alt)\+\w|Ctrl/Cmd')
 # Brand names, file names, formats and symbols that read the same in both languages.
 MAXIMUM_UNCHANGED_SHARE = 0.12
+IDENTIFIER = re.compile(r'[A-Za-z_][A-Za-z0-9_]*')
+CODE_ROOTS = ('src', 'tests', 'scripts', 'tools')
+CODE_SUFFIXES = {'.cs', '.axaml', '.py', '.sh', '.ps1', '.json'}
+BUILD_OUTPUT = {'bin', 'obj', '__pycache__'}
 
 
 def entries(path):
     return {item.attrib['name']: item.findtext('value') or '' for item in ET.parse(path).getroot().findall('data')}
+
+
+def accessor_references(catalog):
+    """Keys read through the catalog's generated accessors: Catalog.Key anywhere in code, bare names inside the catalog class."""
+    catalogs = {path for entry in CATALOGS for path in entry.parent.glob(f'{entry.name}*.resx')}
+    qualified = re.compile(rf'\b{catalog.name}\.([A-Za-z_][A-Za-z0-9_]*)')
+    names = set(IDENTIFIER.findall(catalog.with_suffix('.cs').read_text(encoding='utf-8')))
+    for root in CODE_ROOTS:
+        for path in (ROOT / root).rglob('*'):
+            if path.suffix in CODE_SUFFIXES and path not in catalogs and not BUILD_OUTPUT & set(path.parts):
+                names.update(qualified.findall(path.read_text(encoding='utf-8', errors='replace')))
+    return names
+
+
+def inspection_rule_keys():
+    """InspectionRow composes each rule caption as "InspectionRule" + the InspectionRule member."""
+    source = (ROOT / 'src/BookProof.Core/Review/Inspection/InspectionRow.cs').read_text(encoding='utf-8')
+    body = re.search(r'enum InspectionRule\s*\{(?P<members>[^}]*)\}', source)['members']
+    return {'InspectionRule' + member for member in IDENTIFIER.findall(re.sub(r'//[^\n]*', '', body))}
+
+
+def launcher_placeholder_keys():
+    """The macOS launcher substitutes @Key_language@ placeholders from the catalogs while packaging."""
+    launcher = (ROOT / 'scripts/packaging/macos-launcher.sh').read_text(encoding='utf-8')
+    return set(re.findall(r'@([A-Za-z][A-Za-z0-9]*)_[a-z]+@', launcher))
+
+
+# Catalog keys that code composes at run time instead of naming their accessor, each with the rule that composes them.
+DYNAMIC_KEY_RULES = {
+    'ErrorText': (inspection_rule_keys,),
+    'UiText': (launcher_placeholder_keys,),
+}
 
 
 class SerbianCatalogTests(unittest.TestCase):
@@ -42,6 +78,13 @@ class SerbianCatalogTests(unittest.TestCase):
             for path in (catalog.with_suffix('.resx'), catalog.with_name(f'{catalog.name}.{SERBIAN_LATIN}.resx')):
                 for key, value in entries(path).items():
                     self.assertIsNone(SHORTCUT_TEXT.search(value), f'{path.name}: {key}')
+
+    def test_every_entry_is_named_by_code_or_composed_by_a_declared_dynamic_key_rule(self):
+        for catalog in CATALOGS:
+            composed = set().union(*(rule() for rule in DYNAMIC_KEY_RULES.get(catalog.name, ())))
+            read = accessor_references(catalog) | composed
+            unreachable = sorted(key for key in entries(catalog.with_suffix('.resx')) if key not in read)
+            self.assertEqual([], unreachable, f'{catalog.name} entries that nothing reads')
 
     def test_control_names_and_protocol_values_stay_out_of_the_catalogs(self):
         for catalog in CATALOGS:

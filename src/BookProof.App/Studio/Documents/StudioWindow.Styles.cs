@@ -27,7 +27,7 @@ public sealed partial class StudioWindow
 
     internal ParagraphSelection? StyleSelection { get; private set; }
 
-    private bool _updatingStyleControls;
+    private readonly SuppressionScope _updatingStyleControls = new();
 
     /// <summary>The Styles panel's live list of the book's styles, with the commands its rows registered.</summary>
     private readonly StackPanel _stylesPanelList = new()
@@ -77,7 +77,7 @@ public sealed partial class StudioWindow
             button.Content = Row( StyleSpecimenText( style ), Text( name ) );
             button.ContextMenu = StyleContextMenu( style, commands );
             button.Classes.Set( "selected", _selectedStyleId == style.Id );
-            button.IsEnabled = Mockup || CanApplyNamedStyle();
+            button.IsEnabled = CanApplyNamedStyle();
             var uses = usage?.GetValueOrDefault( style.Id ) ?? 0;
             var count = Text( UiText.Format( UiText.StyleParagraphCount, uses ), "muted" );
             Avalonia.Automation.AutomationProperties.SetName( count, UiText.Format( UiText.StyleUsageDescription, name, uses ) );
@@ -114,7 +114,7 @@ public sealed partial class StudioWindow
             button.Classes.Remove( "studio-command" );
             button.Classes.Add( "studio-style-card" );
             button.Classes.Set( "selected", _selectedStyleId == style.Id );
-            button.IsEnabled = Mockup || CanApplyNamedStyle();
+            button.IsEnabled = CanApplyNamedStyle();
             PreviewOn( button, () => PreviewStyle( style ) );
             cards.Children.Add( button );
         }
@@ -191,7 +191,7 @@ public sealed partial class StudioWindow
     {
         _inspector.Style.SelectionChanged += ( _, _ ) =>
         {
-            if ( _rendering || _updatingStyleControls || _inspector.Style.SelectedItem is not NamedStyle style )
+            if ( _rendering.Suppressed || _updatingStyleControls.Suppressed || _inspector.Style.SelectedItem is not NamedStyle style )
                 return;
             _inspector.Style.AfterDropDownCloses( async () => await ExecuteAsync( SelectStyleCommand( style.Id ) ) );
         };
@@ -249,10 +249,7 @@ public sealed partial class StudioWindow
 
     private void UpdateStyleInspector()
     {
-        if ( Mockup )
-            return;
-        _updatingStyleControls = true;
-        try
+        using ( _updatingStyleControls.Enter() )
         {
             var canApply = CanApplyNamedStyle();
             foreach ( var control in StyleSelectionControls().Select( entry => entry.Control ).Concat( AlignmentControls ) )
@@ -282,10 +279,6 @@ public sealed partial class StudioWindow
             choice.IsEnabled = selection.Side == BookSide.Revision && buffer.Error is null;
             ShowParagraphDetails( model, selection, element, inspected, style is not null );
             ShowParagraphIdentity( element, inspected, choice.IsEnabled );
-        }
-        finally
-        {
-            _updatingStyleControls = false;
         }
     }
 

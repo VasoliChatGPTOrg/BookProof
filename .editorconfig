@@ -51,6 +51,8 @@ dotnet_style_prefer_collection_expression = when_types_exactly_match:suggestion
 dotnet_style_prefer_auto_properties = true:suggestion
 dotnet_style_prefer_is_null_check_over_reference_equality_method = true:warning
 dotnet_diagnostic.IDE0055.severity = warning
+# Catalog reads and culture-sensitive calls name the culture they mean.
+dotnet_diagnostic.CA1304.severity = warning
 
 # Rider/ReSharper: automatic properties stay inline; executable bodies keep braces.
 resharper_csharp_place_abstract_accessorholder_on_single_line = true

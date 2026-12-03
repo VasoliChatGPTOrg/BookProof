@@ -186,15 +186,8 @@ internal sealed partial class GuiSuite
             var book = NavigationBook();
             var source = book.GetDocumentSource( "second.xhtml" ).Replace( "</body>", "<p id='duplicate-problem'>😀 One</p>\r\n<p id='duplicate-problem' data-check='x'>Two</p><p hidden='hidden'>Hidden</p></body>" );
             const string cssPath = "problem.css";
-            book.Resources[ cssPath ] = [ .. System.Text.Encoding.UTF8.GetBytes( "p.unused-problem{display:none}" ) ];
             source = source.Replace( "</head>", "<link rel='stylesheet' href='problem.css'/></head>" );
-            var package = Book.ReadXml( book.Resources[ book.PackagePath! ] );
-            var ns = package.Root!.Name.Namespace;
-            package.Descendants( ns + "manifest" ).Single().Add( new System.Xml.Linq.XElement( ns + "item",
-                new System.Xml.Linq.XAttribute( "id", "problem-css" ),
-                new System.Xml.Linq.XAttribute( "href", cssPath ),
-                new System.Xml.Linq.XAttribute( "media-type", "text/css" ) ) );
-            book.Resources[ book.PackagePath! ] = [ .. System.Text.Encoding.UTF8.GetBytes( package.ToString() ) ];
+            AddManifestResource( book, "problem-css", cssPath, "text/css", "p.unused-problem{display:none}" );
             Pump( book.ReplaceDocumentSourceAsync( "second.xhtml", source ) );
             Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
             var baseline = Snapshot( book );

@@ -200,7 +200,11 @@ public sealed partial class StudioWindow : Window
         Content = Shell;
         SizeChanged += ( _, _ ) => ApplyResponsiveWorkspace();
         ApplyResponsiveWorkspace();
-        if ( !Mockup )
+        if ( Mockup )
+        {
+            PresentPreview();
+        }
+        else
         {
             AttachActions();
             StartRecovery();

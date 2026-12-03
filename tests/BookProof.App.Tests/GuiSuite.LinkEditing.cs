@@ -21,20 +21,9 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadBookAsync( BookSide.Original, original ) );
             Execute( studio, "view-code" );
             studio.DialogAnswers.Link = _ => throw new Exception( "A protected source must not open the link dialog" );
-            Execute( studio, "insert-link" );
+            var ( code, buffer, _, _ ) = RefuseOriginalAndInvalidDraft( studio, new( "insert-link" ) );
             Check( Preserved( original, baseline ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, LinkBook() ) );
-            Execute( studio, "view-code" );
-            var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            code.Text = "<html";
-            Execute( studio, "insert-link" );
-            Check( buffer.Draft == "<html" && buffer.Error is not null );
-            Execute( studio, "undo" );
-            ChangeProfile( studio, profile => profile with
-            {
-                AllowedElements = ValidationProfile.Set( [] )
-            } );
+            ChangeProfile( studio, NoElementsAllowed );
             code.Select( code.Text.IndexOf( "Alpha", StringComparison.Ordinal ), 5 );
             studio.DialogAnswers.Link = request =>
             {
@@ -187,6 +176,49 @@ internal sealed partial class GuiSuite
         Check( studio.Session.Project.After!.GetDocumentSource( buffer.Path ) == removed && !buffer.Modified );
         Check( baseline.Where( entry => entry.Key != buffer.Path ).All( entry => studio.Session.Project.After!.Resources[ entry.Key ].SequenceEqual( entry.Value ) ) );
         studio.CloseTestSession();
+    }
+
+    /// <summary>A validation profile restriction that allows no elements.</summary>
+    private static ValidationProfile NoElementsAllowed( ValidationProfile current ) => current with
+    {
+        AllowedElements = ValidationProfile.Set( [] )
+    };
+
+    /// <summary>
+    /// A note, table, image or link command whose refusals are checked: <see cref="Restrict"/> narrows the profile once the
+    /// caret is <see cref="AlphaOffset"/> characters into "Alpha".
+    /// </summary>
+    private sealed record InvalidDraftCase( string Command, Func<ValidationProfile, ValidationProfile>? Restrict = null, int AlphaOffset = 2, bool Focus = true,
+        bool RequireError = true );
+
+    /// <summary>
+    /// Runs the command while only the Original is open, then loads a Revision link book and checks that the command keeps an
+    /// invalid Code draft (with its error when required) and undoes it. A restricting case then places the caret, optionally
+    /// focusing Code, and narrows the validation profile. Returns the draft and the profile before any restriction.
+    /// </summary>
+    private ( AvaloniaEdit.TextEditor Code, SourceBuffer Buffer, string Before, ValidationProfile Profile ) RefuseOriginalAndInvalidDraft( StudioWindow studio,
+        InvalidDraftCase refusal )
+    {
+        Execute( studio, refusal.Command );
+        Pump( studio.LoadBookAsync( BookSide.Revision, LinkBook() ) );
+        Execute( studio, "view-code" );
+        var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+        code.Text = "<html";
+        Execute( studio, refusal.Command );
+        Check( buffer.Draft == "<html" && ( !refusal.RequireError || buffer.Error is not null ) );
+        Execute( studio, "undo" );
+        var profile = studio.Session.Project.Profile;
+        if ( refusal.Restrict is null )
+            return ( code, buffer, buffer.Draft, profile );
+        code.Select( code.Text.IndexOf( "Alpha", StringComparison.Ordinal ) + refusal.AlphaOffset, 0 );
+        if ( refusal.Focus )
+        {
+            code.TextArea.Focus();
+        }
+
+        ChangeProfile( studio, refusal.Restrict );
+        return ( code, buffer, buffer.Draft, profile );
     }
 
     private Book LinkBook()

@@ -6,7 +6,7 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private bool _closingDocument;
+    private readonly SuppressionScope _closingDocument = new();
 
     internal Task DocumentTabActionTask { get; private set; } = Task.CompletedTask;
 
@@ -22,9 +22,7 @@ public sealed partial class StudioWindow
         var paths = Session.BookFor( side ) is { } book ? State.OpenDocumentPathsFor( side, book ) : [];
         var existing = DocumentTabs.Items.OfType<TabItem>().ToArray();
         var existingPaths = existing.Select( tab => tab.Tag is DocumentLocation location && location.Side == side ? location.Path : null );
-        var rendering = _rendering;
-        _rendering = true;
-        try
+        using ( _rendering.Enter() )
         {
             if ( !existingPaths.SequenceEqual( paths ) )
             {
@@ -39,10 +37,6 @@ public sealed partial class StudioWindow
 
             DocumentTabs.SelectedItem = DocumentTabs.Items.OfType<TabItem>().FirstOrDefault( tab =>
                 tab.Tag is DocumentLocation location && location.Side == side && location.Path == State.ActivePath );
-        }
-        finally
-        {
-            _rendering = rendering;
         }
         UpdateDocumentTabStates();
     }
@@ -98,7 +92,7 @@ public sealed partial class StudioWindow
         {
             Items = { close }
         };
-        tab.ContextMenu.Opening += ( _, _ ) => close.IsEnabled = !FileWriteInProgress && !_closingDocument;
+        tab.ContextMenu.Opening += ( _, _ ) => close.IsEnabled = !FileWriteInProgress && !_closingDocument.Suppressed;
         AttachDocumentTabOrdering( tab, location );
         Button? closeButton = null;
         async void CloseButtonClicked( object? sender, RoutedEventArgs args )
@@ -125,7 +119,7 @@ public sealed partial class StudioWindow
 
     internal async Task CloseDocumentTabAsync( DocumentLocation location )
     {
-        if ( _closingDocument || FileWriteInProgress )
+        if ( _closingDocument.Suppressed || FileWriteInProgress )
         {
             GlobalStatus.Text = UiText.WaitForTheCurrentDocumentOrFileOperation;
             return;
@@ -134,7 +128,7 @@ public sealed partial class StudioWindow
         var book = session.BookFor( location.Side );
         if ( book is null || !State.OpenDocumentPathsFor( location.Side, book ).Contains( location.Path ) )
             return;
-        _closingDocument = true;
+        var closing = _closingDocument.Enter();
         try
         {
             CaptureWorkspaceReading();
@@ -187,7 +181,7 @@ public sealed partial class StudioWindow
         }
         finally
         {
-            _closingDocument = false;
+            closing.Dispose();
         }
     }
 
@@ -196,7 +190,7 @@ public sealed partial class StudioWindow
 
     internal Task ReorderDocumentTabAsync( DocumentLocation location, int position, bool relative = false )
     {
-        if ( FileWriteInProgress || _closingDocument || Session.BookFor( location.Side ) is not { } book )
+        if ( FileWriteInProgress || _closingDocument.Suppressed || Session.BookFor( location.Side ) is not { } book )
             return Task.CompletedTask;
         var paths = State.OpenDocumentPathsFor( location.Side, book ).ToList();
         var old = paths.IndexOf( location.Path );
@@ -215,7 +209,7 @@ public sealed partial class StudioWindow
 
     internal async Task OpenDocumentTabAsync( DocumentLocation location )
     {
-        if ( FileWriteInProgress || _closingDocument || Session.BookFor( location.Side ) is not { } book || !WorkspaceState.IsTextResource( book, location.Path ) )
+        if ( FileWriteInProgress || _closingDocument.Suppressed || Session.BookFor( location.Side ) is not { } book || !WorkspaceState.IsTextResource( book, location.Path ) )
             return;
         CaptureWorkspaceReading();
         CancelSynchronization();
@@ -246,8 +240,8 @@ public sealed partial class StudioWindow
         {
             var paths = Session.BookFor( location.Side ) is { } book ? State.OpenDocumentPathsFor( location.Side, book ) : [];
             var index = paths.ToList().IndexOf( location.Path );
-            left.IsEnabled = !FileWriteInProgress && !_closingDocument && index > 0;
-            right.IsEnabled = !FileWriteInProgress && !_closingDocument && index >= 0 && index < paths.Count - 1;
+            left.IsEnabled = !FileWriteInProgress && !_closingDocument.Suppressed && index > 0;
+            right.IsEnabled = !FileWriteInProgress && !_closingDocument.Suppressed && index >= 0 && index < paths.Count - 1;
         };
 
         AttachDocumentTabActions( tab, location );
@@ -293,8 +287,8 @@ public sealed partial class StudioWindow
         menu.Opening += ( _, _ ) =>
         {
             var open = Session.BookFor( location.Side ) is { } book ? State.OpenDocumentPathsFor( location.Side, book ).Count : 0;
-            closeOthers.IsEnabled = !FileWriteInProgress && !_closingDocument && open > 1;
-            pin.IsEnabled = !FileWriteInProgress && !_closingDocument;
+            closeOthers.IsEnabled = !FileWriteInProgress && !_closingDocument.Suppressed && open > 1;
+            pin.IsEnabled = !FileWriteInProgress && !_closingDocument.Suppressed;
         };
 
         MenuItem Item( string header, Func<Task> action )
@@ -334,7 +328,7 @@ public sealed partial class StudioWindow
     /// </summary>
     private async Task ToggleDocumentTabPinAsync( DocumentLocation location )
     {
-        if ( FileWriteInProgress || _closingDocument || Session.BookFor( location.Side ) is not { } book )
+        if ( FileWriteInProgress || _closingDocument.Suppressed || Session.BookFor( location.Side ) is not { } book )
             return;
         var pinned = State.TogglePinned( book, location );
         Session.Touch();
@@ -355,7 +349,7 @@ public sealed partial class StudioWindow
         var dragging = false;
         handle.PointerPressed += ( _, e ) =>
         {
-            if ( FileWriteInProgress || _closingDocument || !e.GetCurrentPoint( handle ).Properties.IsLeftButtonPressed )
+            if ( FileWriteInProgress || _closingDocument.Suppressed || !e.GetCurrentPoint( handle ).Properties.IsLeftButtonPressed )
                 return;
             start = e.GetPosition( DocumentTabs );
             dragging = false;

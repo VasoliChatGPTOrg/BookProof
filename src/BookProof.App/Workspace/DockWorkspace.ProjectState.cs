@@ -3,12 +3,12 @@ namespace Vipl.BookProof.App.Workspace;
 public sealed partial class DockWorkspace
 {
     private readonly Dictionary<DockRegion, List<string>> _logicalOrder = [];
-    private bool _restoringProjectLayout;
+    private readonly SuppressionScope _restoringProjectLayout = new();
     private int _layoutMutationDepth;
 
     public IDisposable BeginLayoutChange()
     {
-        var notify = _layoutMutationDepth ++ == 0 && !_restoringProjectLayout;
+        var notify = _layoutMutationDepth ++ == 0 && !_restoringProjectLayout.Suppressed;
         try
         {
             if ( notify )
@@ -26,7 +26,7 @@ public sealed partial class DockWorkspace
 
     private void EndLayoutChange()
     {
-        if ( -- _layoutMutationDepth == 0 && !_restoringProjectLayout )
+        if ( -- _layoutMutationDepth == 0 && !_restoringProjectLayout.Suppressed )
         {
             LayoutMutationCompleted?.Invoke();
         }
@@ -56,7 +56,7 @@ public sealed partial class DockWorkspace
 
     private void NotifyLayoutChanged()
     {
-        if ( !_restoringProjectLayout )
+        if ( !_restoringProjectLayout.Suppressed )
         {
             LayoutChanged?.Invoke();
         }
@@ -151,7 +151,7 @@ public sealed partial class DockWorkspace
         if ( CanModifyLayout?.Invoke() == false )
             return;
         var state = WorkspaceDockingState.Normalize( saved );
-        _restoringProjectLayout = true;
+        var restoring = _restoringProjectLayout.Enter();
         try
         {
             foreach ( var pane in _panes.Values )
@@ -201,7 +201,7 @@ public sealed partial class DockWorkspace
         }
         finally
         {
-            _restoringProjectLayout = false;
+            restoring.Dispose();
             UpdateRegions();
         }
     }

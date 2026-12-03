@@ -79,13 +79,13 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = reset ? UiText.DocumentPaperAndZoomReset : UiText.DocumentViewPreferencesUpdatedEPUBContentUnchanged;
     }
 
-    private bool _updatingZoom;
+    private readonly SuppressionScope _updatingZoom = new();
 
     private void AttachZoomActions()
     {
         ZoomSlider.PropertyChanged += async ( _, e ) =>
         {
-            if ( e.Property == Slider.ValueProperty && !_updatingZoom )
+            if ( e.Property == Slider.ValueProperty && !_updatingZoom.Suppressed )
             {
                 await ExecuteAsync( "zoom-active" );
             }
@@ -94,10 +94,9 @@ public sealed partial class StudioWindow
 
     private void UpdateZoomStatus()
     {
-        if ( Mockup || Session is null )
+        if ( Session is null )
             return;
-        _updatingZoom = true;
-        try
+        using ( _updatingZoom.Enter() )
         {
             var available = State.PdfFocused ? !Session.Project.PdfContent.IsDefault : State.ActivePath is not null && Session.BookFor( State.ActiveSide ) is not null;
             var zoom = State.PdfFocused ? State.PdfView.Zoom :
@@ -110,10 +109,6 @@ public sealed partial class StudioWindow
             var label = UiText.Format( UiText.ZoomDescription, State.PdfFocused ? UiText.PDF : SideCaption( State.ActiveSide ), ZoomLabel.Text );
             Describe( ZoomSlider, label );
             AutomationProperties.SetName( ZoomLabel, label );
-        }
-        finally
-        {
-            _updatingZoom = false;
         }
     }
 

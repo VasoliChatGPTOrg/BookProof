@@ -326,7 +326,7 @@ public sealed partial class StudioWindow
     }
 
     private bool CanRememberDesignSelection( RenderedDesignDocument document, int block, Control control ) =>
-        document.IsCurrent && document.OwnsControl( block, control ) && !_rendering && !_restoringLocations;
+        document.IsCurrent && document.OwnsControl( block, control ) && !_rendering.Suppressed && !_restoringLocations.Suppressed;
 
     private void ActivateDesignParagraph( SourceBuffer buffer, int blockIndex )
     {
@@ -340,7 +340,7 @@ public sealed partial class StudioWindow
         var buffer = document.Buffer;
         display.GotFocus += ( _, _ ) =>
         {
-            if ( document.IsOpen && document.OwnsControl( blockIndex, display ) && !_rendering && !_restoringLocations )
+            if ( document.IsOpen && document.OwnsControl( blockIndex, display ) && !_rendering.Suppressed && !_restoringLocations.Suppressed )
             {
                 ActivateDesignParagraph( buffer, blockIndex );
             }
@@ -429,7 +429,7 @@ public sealed partial class StudioWindow
     private void UpdateDesignDraft( RenderedDesignDocument document, IElement element, DesignParagraphTextBox edit, int blockIndex, Action rememberSelection )
     {
         var text = edit.Text ?? "";
-        if ( !document.IsOpen || !document.OwnsControl( blockIndex, edit ) || _rendering || text == DesignDocument.EditingText( element ) )
+        if ( !document.IsOpen || !document.OwnsControl( blockIndex, edit ) || _rendering.Suppressed || text == DesignDocument.EditingText( element ) )
             return;
         if ( !document.IsCurrent )
         {

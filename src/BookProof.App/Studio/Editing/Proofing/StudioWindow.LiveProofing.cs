@@ -27,7 +27,7 @@ public sealed partial class StudioWindow
         _liveProofing.Cancel();
         LiveProofingTask = Task.CompletedTask;
         var settings = State.Proofing;
-        if ( !settings.Live || !WritableHtmlSelected || _pdfFocused || _closingDocument || ActiveBuffer is not { Error: null, ReadOnly: false } buffer ||
+        if ( !settings.Live || !WritableHtmlSelected || _pdfFocused || _closingDocument.Suppressed || ActiveBuffer is not { Error: null, ReadOnly: false } buffer ||
             Session.Project.After is not { IsEpub: true } book || !State.OpenDocumentPathsFor( BookSide.Revision, book ).Contains( buffer.Path ) )
             return;
         var snapshot = CaptureSource( buffer );

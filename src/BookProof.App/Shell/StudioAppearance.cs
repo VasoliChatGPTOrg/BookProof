@@ -36,15 +36,23 @@ internal sealed class StudioAppearance( string settingsPath )
         }
     }
 
-    internal string SettingsPath => settingsPath;
+    private readonly PreferenceStore<AppearancePreference> _store = PreferenceStore.Choice( settingsPath, AppearancePreference.System );
 
-    /// <summary>Shows the saved preference, or System when none is saved or it cannot be read.</summary>
-    internal void Load() => Show( PreferenceFile.Read( settingsPath, AppearancePreference.System ) );
+    internal string SettingsPath => _store.FilePath;
+
+    /// <summary>The saved preference, or System when none is saved or it cannot be read.</summary>
+    internal AppearancePreference Saved => _store.Current;
+
+    internal Task StartLoading() => _store.StartLoading();
+
+    /// <summary>Shows the saved preference.</summary>
+    internal void Load() => Show( Saved );
 
     /// <summary>Saves the preference atomically and shows it.</summary>
     internal void Choose( AppearancePreference preference )
     {
-        PreferenceFile.Write( settingsPath, preference );
+        PreferenceFile.Validate( preference );
+        _store.Write( preference );
         Show( preference );
     }
 

@@ -24,7 +24,8 @@ internal sealed class PdfContinuousView : IDisposable
     private readonly Border[] _slots;
     private readonly Dictionary<int, CancellationTokenSource> _pending = [];
     private double _zoom = 1;
-    private bool _moving, _disposed;
+    private readonly SuppressionScope _moving = new();
+    private bool _disposed;
 
     internal ScrollViewer Viewport { get; }
 
@@ -65,7 +66,7 @@ internal sealed class PdfContinuousView : IDisposable
             HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,
             VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto
         };
-        Viewport.ScrollChanged += ( _, _ ) => Update( !_moving );
+        Viewport.ScrollChanged += ( _, _ ) => Update( !_moving.Suppressed );
         _zoom = 0;
         SetZoom( 1 );
     }
@@ -102,15 +103,10 @@ internal sealed class PdfContinuousView : IDisposable
         if ( _disposed || _pageSizes.Count == 0 )
             return;
         CurrentPage = Math.Clamp( page, 1, _pageSizes.Count );
-        _moving = true;
-        try
+        using ( _moving.Enter() )
         {
             Viewport.UpdateLayout();
             Viewport.Offset = new( Viewport.Offset.X, Slot( CurrentPage ).Y + Math.Clamp( fraction, 0, 1 ) * Slot( CurrentPage ).Height );
-        }
-        finally
-        {
-            _moving = false;
         }
         Update( false );
     }
@@ -129,14 +125,9 @@ internal sealed class PdfContinuousView : IDisposable
     /// <summary>Moves the column for the window, without reporting a page change.</summary>
     internal void MoveTo( double offset )
     {
-        _moving = true;
-        try
+        using ( _moving.Enter() )
         {
             Viewport.Offset = new( Viewport.Offset.X, offset );
-        }
-        finally
-        {
-            _moving = false;
         }
         Update( false );
     }

@@ -119,16 +119,8 @@ internal sealed partial class GuiSuite
             var book = Task.Run( async () =>
                     {
                         var input = NavigationBook();
-                        var package = Book.ReadXml( input.Resources[ input.PackagePath! ] );
-                        var ns = package.Root!.Name.Namespace;
-                        package.Descendants().First( e => e.Name.LocalName == "title" ).Value = title;
-                        package.Descendants( ns + "manifest" ).Single().Add( new System.Xml.Linq.XElement( ns + "item",
-                            new System.Xml.Linq.XAttribute( "id", "long-chrome" ),
-                            new System.Xml.Linq.XAttribute( "href", path ),
-                            new System.Xml.Linq.XAttribute( "media-type", "application/xhtml+xml" ) ) );
-                        package.Descendants( ns + "spine" ).Single().Add( new System.Xml.Linq.XElement( ns + "itemref", new System.Xml.Linq.XAttribute( "idref", "long-chrome" ) ) );
-                        input.Resources[ input.PackagePath! ] = [ .. System.Text.Encoding.UTF8.GetBytes( package.ToString() ) ];
-                        input.Resources[ path ] = [ .. System.Text.Encoding.UTF8.GetBytes( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Long path</title></head><body><p>Keep this draft intact.</p></body></html>" ) ];
+                        EditPackage( input, ( package, _ ) => package.Descendants().First( e => e.Name.LocalName == "title" ).Value = title );
+                        AddSpineDocument( input, "long-chrome", path, "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Long path</title></head><body><p>Keep this draft intact.</p></body></html>" );
                         return await Book.LoadBytesAsync( name, await input.ExportBytesAsync() );
                     } ).GetAwaiter().GetResult();
             var studio = OpenBooks( Task.Run( () => Book.LoadBytesAsync( "original-" + name, book.OriginalContent.ToArray() ) ).GetAwaiter().GetResult(), book, "edit" );
@@ -382,6 +374,35 @@ internal sealed partial class GuiSuite
             host.Close();
         } );
 
+        Test( "The mockup fixture presents its sample change and available commands while the product reads availability from its session",
+            () =>
+        {
+            var preview = Track( new StudioWindow( ScriptedRuntime(), "compare", mockup: true ) );
+            preview.Show();
+            Dispatcher.UIThread.RunJobs();
+            var product = OpenStudio();
+            Button[] StyleButtons( StudioWindow window ) =>
+            [
+                .. window.Commands
+                    .Where( entry => entry.Key.StartsWith( "select-style:", StringComparison.Ordinal ) )
+                    .SelectMany( entry => entry.Value )
+                    .OfType<Button>()
+            ];
+
+            Check( Find<TextBlock>( preview, "StudioCorrectionCaption" ).Text == UiText.Change1Of24OCRCorrection
+                && Find<TextBox>( preview, "StudioBeforeChange" ).Text is { Length: > 0 } && Find<TextBox>( preview, "StudioAfterChange" ).Text is { Length: > 0 },
+                "The preview did not show its sample change." );
+            var cards = Avalonia.LogicalTree.LogicalExtensions.GetLogicalDescendants( preview ).OfType<Button>().Where( button => button.Classes.Contains( "studio-style-card" ) ).ToArray();
+            Check( preview.Commands.Values.All( controls => controls.All( control => control.IsEnabled ) ) && cards.All( card => card.IsEnabled ),
+                $"The preview left a placed command unavailable: {cards.Count( card => !card.IsEnabled )} of {cards.Length} gallery cards." );
+            Check( Find<TextBlock>( product, "StudioCorrectionCaption" ).Text != UiText.Change1Of24OCRCorrection && Find<TextBox>( product, "StudioBeforeChange" ).Text == "",
+                "The product showed the preview's sample change." );
+            Check( StyleButtons( product ) is { Length: > 0 } styles && styles.All( button => !button.IsEnabled ),
+                "Without a revision the product offered a named style." );
+            preview.Close();
+            product.CloseTestSession();
+        } );
+
         foreach ( var screen in new[]
         {
             "compare",
@@ -560,15 +581,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var book = Sample( "revision.epub" );
-            var package = Book.ReadXml( book.Resources[ book.PackagePath! ] );
-            var ns = package.Root!.Name.Namespace;
-            package.Descendants( ns + "manifest" ).Single().Add( new System.Xml.Linq.XElement( ns + "item",
-                new System.Xml.Linq.XAttribute( "id", "second" ),
-                new System.Xml.Linq.XAttribute( "href", "second.xhtml" ),
-                new System.Xml.Linq.XAttribute( "media-type", "application/xhtml+xml" ) ) );
-            package.Descendants( ns + "spine" ).Single().Add( new System.Xml.Linq.XElement( ns + "itemref", new System.Xml.Linq.XAttribute( "idref", "second" ) ) );
-            book.Resources[ book.PackagePath! ] = [ .. System.Text.Encoding.UTF8.GetBytes( package.ToString() ) ];
-            book.Resources[ "second.xhtml" ] = [ .. System.Text.Encoding.UTF8.GetBytes( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Second</title></head><body><h1>Second chapter</h1><p>Independent source.</p></body></html>" ) ];
+            AddSpineDocument( book, "second", "second.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Second</title></head><body><h1>Second chapter</h1><p>Independent source.</p></body></html>" );
             book = Task.Run( async () => await Book.LoadBytesAsync( book.Name, await book.ExportBytesAsync() ) ).GetAwaiter().GetResult();
             var studio = OpenRevision( book );
             Execute( studio, "continuous", "entire-epub" );

@@ -53,7 +53,7 @@ public sealed partial class StudioWindow
             {
                 changed |= flow.SetSharedViewportWidth( width );
             }
-            if ( !changed || _restoringLocations || _rendering )
+            if ( !changed || _restoringLocations.Suppressed || _rendering.Suppressed )
                 return;
             var anchors = panes.Where( pane => pane.Scroll!.Offset.Y > 0 )
                 .Select( pane => ReadDesignViewport( pane.Side ) )
@@ -61,18 +61,13 @@ public sealed partial class StudioWindow
                 .ToArray();
             if ( anchors.Length == 0 )
                 return;
-            _restoringLocations = true;
-            try
+            using ( _restoringLocations.Enter() )
             {
                 UpdateLayout();
                 foreach ( var anchor in anchors )
                 {
                     RestoreDesignViewport( anchor.Location.Side, anchor );
                 }
-            }
-            finally
-            {
-                _restoringLocations = false;
             }
         },
             DispatcherPriority.Loaded );

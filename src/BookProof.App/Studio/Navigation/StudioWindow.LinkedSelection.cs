@@ -10,7 +10,7 @@ public sealed partial class StudioWindow
 
     private void LinkCodeSelection( SourceBuffer buffer, bool navigate = true )
     {
-        if ( _rendering || _restoringLocations || !CanLinkSelection( buffer ) )
+        if ( _rendering.Suppressed || _restoringLocations.Suppressed || !CanLinkSelection( buffer ) )
             return;
         HighlightDesignSelection( buffer, navigate );
     }
@@ -22,9 +22,7 @@ public sealed partial class StudioWindow
         var selection = State.ViewFor( buffer.Side, buffer.Path ).Selection;
         if ( selection is null )
             return;
-        var restore = _restoringLocations;
-        _restoringLocations = true;
-        try
+        using ( _restoringLocations.Enter() )
         {
             var pane = Views[ buffer.Side ];
             pane.DesignFlow?.SelectElementBlock( null );
@@ -70,15 +68,11 @@ public sealed partial class StudioWindow
 
             UpdateLayout();
         }
-        finally
-        {
-            _restoringLocations = restore;
-        }
     }
 
     private void LinkDesignSelection( SourceBuffer buffer, bool navigate = true )
     {
-        if ( _rendering || _restoringLocations || !CanLinkSelection( buffer ) )
+        if ( _rendering.Suppressed || _restoringLocations.Suppressed || !CanLinkSelection( buffer ) )
             return;
         var view = State.ViewFor( buffer.Side, buffer.Path );
         var selection = view.Selection;
@@ -93,9 +87,7 @@ public sealed partial class StudioWindow
         var active = model.SourceOffsetAtLocation( selection.Active, !backward && selection.Direction != SelectionDirection.None );
         if ( anchor is null || active is null )
             return;
-        var restore = _restoringLocations;
-        _restoringLocations = true;
-        try
+        using ( _restoringLocations.Enter() )
         {
             view.Selection = new( selection.Anchor with
             {
@@ -118,10 +110,6 @@ public sealed partial class StudioWindow
             }
 
             UpdateLayout();
-        }
-        finally
-        {
-            _restoringLocations = restore;
         }
     }
 

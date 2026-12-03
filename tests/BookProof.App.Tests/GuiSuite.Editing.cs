@@ -48,13 +48,8 @@ internal sealed partial class GuiSuite
         Test( "Document view preferences reflow one source preserve drafts and reset independently of PDF",
             () =>
         {
-            var studio = StartupDemo();
-            Execute( studio, "three-way", "sync-manual" );
-            studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
-            Execute( studio, "view-split" );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Geometry draft" ) );
-            var draft = buffer.Draft;
+            var ( studio, buffer, _ ) = StartupThreeWayRevision( "view-split" );
+            var draft = ReplaceDemoError( studio, buffer, "Geometry draft" );
             var original = studio.Session.Project.Before!.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
             var pdf = studio.Session.Project.PdfContent;
             var page = studio.Session.Project.PdfPage;
