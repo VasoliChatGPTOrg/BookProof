@@ -20,8 +20,8 @@ updates:
       - dependency-name: '*'
         update-types: [version-update:semver-major]
 
-  # Versions are named once in Directory.Build.props. The Skia, Svg.Skia and PDFtoImage pins follow Avalonia's
-  # SkiaSharp release (see the comment there), so their SkiaSharp 4 majors are not proposed.
+  # Versions are named once in Directory.Build.props. SkiaSharp and HarfBuzzSharp move as one group with the
+  # packages that render through them (see the comment there).
   - package-ecosystem: nuget
     directory: /
     schedule:
@@ -29,17 +29,13 @@ updates:
     groups:
       avalonia:
         patterns: [Avalonia*]
+      native-graphics:
+        patterns: [SkiaSharp*, HarfBuzzSharp*, Svg.Skia, PDFtoImage, bblanchon.PDFium.*]
       microsoft-extensions:
         patterns: [Microsoft.Extensions.*]
-      pdfium:
-        patterns: [bblanchon.PDFium.*]
       libraries:
         update-types: [minor, patch]
     ignore:
-      - dependency-name: Svg.Skia
-        update-types: [version-update:semver-major]
-      - dependency-name: PDFtoImage
-        versions: ['>= 5.3']
       # The generators load into the compiler of the pinned SDK and move with global.json.
       - dependency-name: Microsoft.CodeAnalysis.CSharp
 

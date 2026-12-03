@@ -31,10 +31,10 @@ Last checked: 3 December 2026.
 | DiffPlex | 1.9.0 | 1.9.0 | Apache-2.0 | NuGet `DiffPlex` |
 | Microsoft.Extensions configuration, DI, options | 11.0.0 | 11.0.0 | MIT | NuGet |
 | Microsoft.CodeAnalysis.CSharp (generators, tests) | 5.12.0 | 5.12.0 | MIT | NuGet; the compiler of SDK 11.0.100 |
-| SkiaSharp (through Avalonia.Skia) | 3.119.4 | 4.159.0 | MIT | NuGet `SkiaSharp` |
-| HarfBuzzSharp (through Avalonia.HarfBuzz) | 8.3.1.3 | 15.0.0.100 | MIT | NuGet `HarfBuzzSharp` |
-| Svg.Skia | 4.9.1 | 5.2.5 | MIT | NuGet `Svg.Skia` |
-| PDFtoImage | 5.2.1 | 5.4.0 | MIT | NuGet `PDFtoImage` |
+| SkiaSharp and its native assets | 4.159.0 | 4.159.0 | MIT | NuGet `SkiaSharp` |
+| HarfBuzzSharp and its native assets | 14.4.0.202 | 15.0.0.100 | MIT | NuGet `HarfBuzzSharp` |
+| Svg.Skia | 5.2.5 | 5.2.5 | MIT | NuGet `Svg.Skia` |
+| PDFtoImage | 5.4.0 | 5.4.0 | MIT | NuGet `PDFtoImage` |
 | PDFium (Linux, Windows, macOS) | 160.0.8193 | 160.0.8193 | Apache-2.0 packaging; PDFium BSD-style | NuGet `bblanchon.PDFium.*` |
 | actions/checkout, setup-dotnet, setup-python, upload-artifact | v7, v6, v7, v7 | v7.0.1, v6.1.0, v7.1.0, v7.0.2 | MIT | github.com/actions |
 | actions/setup-java, setup-node | v6, v7 | v6.3.0, v7.2.0 | MIT | github.com/actions |
@@ -49,19 +49,21 @@ packages' own license files ship under `licenses/` in every desktop package.
 
 ## Exceptions
 
-- **SkiaSharp 4, Svg.Skia 5 and PDFtoImage 5.3 and later.** Avalonia.Skia 12.2.1, the newest Avalonia, requires
-  SkiaSharp 3.119.4 and HarfBuzzSharp 8.3.1.3. Svg.Skia 5.2.5 requires SkiaSharp 4.151.1 and HarfBuzzSharp 14.4.0;
-  PDFtoImage 5.3 and later require SkiaSharp 4.150.1. Taking either would load a second native Skia ABI next to
-  Avalonia's renderer, so Svg.Skia stays on 4.9.1 and PDFtoImage on 5.2.1, their last SkiaSharp 3 releases, until
-  Avalonia moves to SkiaSharp 4. Dependabot ignores those majors.
-- **Two Linux Skia native packages.** Avalonia brings `SkiaSharp.NativeAssets.Linux` 3.119.4 and PDFtoImage
-  `SkiaSharp.NativeAssets.Linux.NoDependencies` 3.119.2. Both contain `libSkiaSharp.so`; the published `linux-x64`
-  application carries the 3.119.4 file, identical to Avalonia's package, so the managed and native Skia versions match.
-- **Transitive packages owned by their parents.** ExCSS (Svg.Skia), Tmds.DBus.Protocol (Avalonia.FreeDesktop) and the
+- **One Skia and HarfBuzz release.** Avalonia 12.2.1 renders its browser head with SkiaSharp 4.151.2 and
+  HarfBuzzSharp 14.2.1.200 while its desktop packages still list SkiaSharp 3.119.4 and HarfBuzzSharp 8.3.1.3 as
+  minimum versions. Svg.Skia 5.2.5 requires SkiaSharp 4.151.1 and HarfBuzzSharp 14.4.0, and PDFtoImage 5.4.0 requires
+  SkiaSharp 4.150.1. Every head therefore names SkiaSharp 4.159.0 and HarfBuzzSharp 14.4.0.202 with all their native
+  assets, so the renderer, SVG images and PDF pages share one native ABI. HarfBuzzSharp 15 is a new major that no
+  Avalonia release uses yet.
+- **Two Linux Skia native packages.** Avalonia lists `SkiaSharp.NativeAssets.Linux` and PDFtoImage the
+  fontconfig-free `SkiaSharp.NativeAssets.Linux.NoDependencies`; both are pinned to 4.159.0 and both contain
+  `libSkiaSharp.so`. The published `linux-x64` application carries the fontconfig build, identical to the file in
+  `SkiaSharp.NativeAssets.Linux` 4.159.0, which is why Linux packages need fontconfig.
+- **Transitive packages owned by their parents.** Tmds.DBus.Protocol (Avalonia.FreeDesktop) and the
   `System.*` and `Microsoft.CodeAnalysis.Analyzers` packages of the netstandard2.0 generators resolve to the versions
   their parents were built and tested with. The report lists their newer releases for review.
 - **Mobile PDFium.** The Android and iOS PDFium packages target only their platform frameworks. Until the mobile heads
-  pin them (#518), those heads receive PDFtoImage's PDFium 147.0.7690.
+  pin them (#518), those heads receive PDFtoImage's PDFium 152.0.7961.
 - **Java 21.** The Android job stays on JDK 21, the version the .NET for Android workload is documented with; JDK 25
   is not validated for it here.
 - **Microsoft.CodeAnalysis.CSharp** moves only with the SDK in `global.json`, because the generators load into that

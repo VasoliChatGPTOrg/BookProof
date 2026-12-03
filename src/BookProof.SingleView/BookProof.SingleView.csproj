@@ -43,11 +43,24 @@
          .NET 10 Emscripten toolchain and is not yet verified with the .NET 11 one. -->
     <PackageReference Include="PDFtoImage" Version="$(PdfToImageVersion)" Condition="'$(TargetFramework)' != 'net11.0-browser'" />
     <PackageReference Include="Svg.Skia" Version="$(SvgSkiaVersion)" />
+    <PackageReference Include="SkiaSharp" Version="$(SkiaSharpVersion)" />
+    <PackageReference Include="HarfBuzzSharp" Version="$(HarfBuzzSharpVersion)" />
+    <!-- The browser's native libraries; Avalonia.Skia and Avalonia.HarfBuzz list them for every head. -->
+    <PackageReference Include="SkiaSharp.NativeAssets.WebAssembly" Version="$(SkiaSharpVersion)" />
+    <PackageReference Include="HarfBuzzSharp.NativeAssets.WebAssembly" Version="$(HarfBuzzSharpVersion)" />
     <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="$(MicrosoftExtensionsVersion)" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="$(MicrosoftExtensionsVersion)" />
     <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="$(MicrosoftExtensionsVersion)" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="$(SkiaSharpVersion)" />
+    <!-- PDFtoImage lists the fontconfig-free Linux build; it stays on the shared release as well. -->
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="$(SkiaSharpVersion)" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Win32" Version="$(SkiaSharpVersion)" />
+    <PackageReference Include="SkiaSharp.NativeAssets.macOS" Version="$(SkiaSharpVersion)" />
+    <PackageReference Include="HarfBuzzSharp.NativeAssets.Linux" Version="$(HarfBuzzSharpVersion)" />
+    <PackageReference Include="HarfBuzzSharp.NativeAssets.Win32" Version="$(HarfBuzzSharpVersion)" />
+    <PackageReference Include="HarfBuzzSharp.NativeAssets.macOS" Version="$(HarfBuzzSharpVersion)" />
     <!-- PDFtoImage alone brings its older PDFium; the desktop-platform build carries the desktop release instead.
          The Android and iOS packages target only their platform frameworks, so those heads pin them (#518). -->
     <PackageReference Include="bblanchon.PDFium.Linux" Version="$(PdfiumVersion)" />

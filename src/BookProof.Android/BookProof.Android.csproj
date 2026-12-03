@@ -17,5 +17,9 @@
   <ItemGroup>
     <ProjectReference Include="../BookProof.SingleView/BookProof.SingleView.csproj" />
     <PackageReference Include="Avalonia.Android" Version="$(AvaloniaVersion)" />
+    <!-- The native graphics and PDF libraries of this platform, at the releases every other head carries. -->
+    <PackageReference Include="SkiaSharp.NativeAssets.Android" Version="$(SkiaSharpVersion)" />
+    <PackageReference Include="HarfBuzzSharp.NativeAssets.Android" Version="$(HarfBuzzSharpVersion)" />
+    <PackageReference Include="bblanchon.PDFium.Android" Version="$(PdfiumVersion)" />
   </ItemGroup>
 </Project>

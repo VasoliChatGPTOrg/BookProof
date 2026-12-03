@@ -63,7 +63,7 @@ internal sealed class ResourcePreview : IDisposable
         ink.Color = SKColors.Black;
         ink.IsAntialias = true;
         surface.Canvas.Clear( SKColors.White );
-        surface.Canvas.DrawText( sample, FontSampleInset, FontSampleInset - font.Metrics.Ascent, font, ink );
+        surface.Canvas.DrawText( sample, FontSampleInset, FontSampleInset - font.Metrics.Ascent, SKTextAlign.Left, font, ink );
         using var image = surface.Snapshot();
         using var encoded = image.Encode( SKEncodedImageFormat.Png, 100 );
         using var output = encoded.AsStream();
