@@ -78,5 +78,35 @@ internal sealed partial class GuiSuite
                 "One Undo did not remove the ID and the link together" );
             studio.CloseTestSession();
         } );
+
+        Test( "Unlink citations previews the selection, document and book scopes, removes only the confirmed links and keeps the text and records",
+            () =>
+        {
+            var ( studio, code, original ) = OpenCitationSelection();
+            var anchor = new CitationAnchor( "book.xhtml", "cited", CitationLinkText, "As shown ".Length );
+            Pump( studio.Session.Project.After!.ReplaceDocumentSourceAsync( "book.xhtml", original.Replace( "<p>", "<p id='cited'>", StringComparison.Ordinal ) ) );
+            var library = studio.Session.Project.Citations;
+            studio.Session.ChangeCitations( library, library with
+            {
+                Occurrences = [ new( Guid.NewGuid(), CitationOwnership.LinkedExisting, anchor, [ new( CitationLinkRecords[ 0 ].Key ) ] ) ]
+            } );
+            var linked = studio.Session.Project.Citations;
+            var source = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
+            var ( cancel, cancelling ) = OpenTextDialog<UnlinkCitationsDialog>( studio, "unlink-citations" );
+            InvokeTextDialogButton( cancel, UiText.Cancel, cancelling );
+            Check( ReferenceEquals( studio.Session.Project.Citations, linked ), "Cancelling the unlink changed the links" );
+
+            var ( dialog, unlinking ) = OpenTextDialog<UnlinkCitationsDialog>( studio, "unlink-citations" );
+            Find<ComboBox>( dialog, "UnlinkCitationsScope" ).SelectedIndex = 2;
+            InvokeTextDialogButton( dialog, UiText.UnlinkCitations, unlinking );
+            Check( studio.Session.Project.Citations.Occurrences.IsEmpty && studio.Session.Project.Citations.Items.Length == CitationLinkRecords.Length
+                && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source,
+                "Unlinking removed records or changed the text: " + studio.GlobalStatus.Text );
+            Check( studio.SearchCommandsFor( "unlink-citations" ).Single( match => match.Id == "unlink-citations" ).DisabledReason == UiText.NoLinkedCitations,
+                "Unlink stayed available without links" );
+            Execute( studio, "undo" );
+            Check( studio.Session.Project.Citations.Occurrences.SequenceEqual( linked.Occurrences ), "Undo did not restore the link" );
+            studio.CloseTestSession();
+        } );
     }
 }

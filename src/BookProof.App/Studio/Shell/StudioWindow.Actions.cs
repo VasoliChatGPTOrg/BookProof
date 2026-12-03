@@ -362,6 +362,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "licenses", () => ShowLicensesAsync() );
         _commandRouter.Register( "import-references", ImportReferencesAsync, () => OperatingSystem.IsBrowser() ? UiText.ReferenceImportDesktopOnly : null );
         _commandRouter.Register( "link-citation", LinkExistingCitationAsync, LinkCitationUnavailable );
+        _commandRouter.Register( "unlink-citations", UnlinkCitationsAsync, UnlinkCitationsUnavailable );
         _commandRouter.Register( "command-search", () => ShowCommandSearchAsync() );
         _commandRouter.Register( "search-everywhere", () => ShowCommandSearchAsync( SearchCategory.All ) );
         _commandRouter.VerifyCatalog( Commands.Keys );

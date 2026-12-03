@@ -7926,4 +7926,31 @@ Suggestion: {4}</value>
   <data name="CitationRecordEdition" xml:space="preserve">
     <value>edition {0}</value>
   </data>
+  <data name="NoLinkedCitations" xml:space="preserve">
+    <value>No citations are linked in this project.</value>
+  </data>
+  <data name="UnlinkCitationsScope" xml:space="preserve">
+    <value>Unlink</value>
+  </data>
+  <data name="UnlinkCitationsSelection" xml:space="preserve">
+    <value>Citations at the selection</value>
+  </data>
+  <data name="UnlinkCitationsDocument" xml:space="preserve">
+    <value>Citations in this document</value>
+  </data>
+  <data name="UnlinkCitationsBook" xml:space="preserve">
+    <value>All citations in the book</value>
+  </data>
+  <data name="UnlinkCitations" xml:space="preserve">
+    <value>Unlink</value>
+  </data>
+  <data name="UnlinkCitationsKeepsText" xml:space="preserve">
+    <value>Only the links to library records are removed. The citation text, bibliography, notes, IDs and records stay as they are.</value>
+  </data>
+  <data name="UnlinkCitationsSummary" xml:space="preserve">
+    <value>{0} citation link(s) will be removed.</value>
+  </data>
+  <data name="CitationsUnlinked" xml:space="preserve">
+    <value>Removed {0} citation link(s); the text is unchanged.</value>
+  </data>
 </root>

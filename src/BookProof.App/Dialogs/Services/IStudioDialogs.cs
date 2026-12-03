@@ -61,6 +61,8 @@ internal interface IStudioDialogs
 
     Task<CitationItem[]?> CitationLinkAsync( Window owner, CitationLinkTarget target, IReadOnlyList<BibliographicItem> records );
 
+    Task<CitationUnlinkScope?> UnlinkCitationsAsync( Window owner, IReadOnlyDictionary<CitationUnlinkScope, ImmutableArray<CitationOccurrence>> scopes, CitationUnlinkScope initial );
+
     /// <summary>The chosen cross-reference link, or null when cancelled.</summary>
     Task<string?> CrossReferenceAsync( Window owner, IReadOnlyList<CrossReferenceTarget> targets );
 

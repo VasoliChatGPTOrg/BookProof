@@ -79,6 +79,7 @@ public sealed partial class StudioWindow
                 "insert-cross-reference",
                 "insert-index-entry",
                 "link-citation",
+                "unlink-citations",
                 "footnote-remove",
                 "table-from-clipboard",
                 "insert-page",

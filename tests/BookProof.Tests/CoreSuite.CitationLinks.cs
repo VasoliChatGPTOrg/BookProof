@@ -147,5 +147,34 @@ internal sealed partial class CoreSuite
             Check( draftRefused && session.HistoryCount == history && session.Project.Citations.Occurrences.IsEmpty && session.Project.After!.GetDocumentSource( CitationChapter ) == source,
                 "A refused link changed the library, the book or the history" );
         } );
+
+        await Test( "Unlinking previews the selection, document and book scopes and removes only the chosen associations, keeping text, records and Undo",
+            async () =>
+        {
+            var book = await ChapterBook( ( "a.xhtml", "<p id='a1'>One (A, 1)</p><p id='a2'>Two (B, 2)</p>" ), ( "b.xhtml", "<p id='b1'>Three (C, 3)</p>" ) );
+            var ( session, buffer, source ) = CitationLinkSession( "a.xhtml", book );
+            var key = session.Project.Citations.Items[ 0 ].Key;
+            CitationOccurrence Cited( string path, string id, string text, int start ) => new( Guid.NewGuid(), CitationOwnership.LinkedExisting, new( path, id, text, start ), [ new( key ) ] );
+            var library = session.Project.Citations with
+            {
+                Occurrences = [ Cited( "a.xhtml", "a1", "(A, 1)", 4 ), Cited( "a.xhtml", "a2", "(B, 2)", 4 ), Cited( "b.xhtml", "b1", "(C, 3)", 6 ) ]
+            };
+            session.ChangeCitations( session.Project.Citations, library );
+            var bytes = session.Project.After!.Resources.ToDictionary( entry => entry.Key, entry => entry.Value.ToArray() );
+            var caret = source.IndexOf( "(A, 1)", StringComparison.Ordinal );
+            int Count( CitationUnlinkScope scope ) => CitationUnlinking.Select( library, session.Project.After!, scope, "a.xhtml", source, caret, caret ).Length;
+            Check( Count( CitationUnlinkScope.Selection ) == 1 && Count( CitationUnlinkScope.Document ) == 2 && Count( CitationUnlinkScope.Book ) == 3,
+                "The unlink scopes did not hold the selection's, the document's and the book's citations" );
+
+            var history = session.HistoryCount;
+            var chosen = CitationUnlinking.Select( library, session.Project.After!, CitationUnlinkScope.Document, "a.xhtml", source, caret, caret );
+            session.ChangeCitations( library, CitationUnlinking.Without( library, chosen ) );
+            Check( session.Project.Citations.Occurrences.Single() == library.Occurrences[ 2 ] && session.Project.Citations.Items.Length == library.Items.Length
+                && session.Project.After!.Resources.All( entry => entry.Value.SequenceEqual( bytes[ entry.Key ] ) ) && session.HistoryCount == history + 1,
+                "Unlinking removed more than the document's associations or changed the book" );
+            await session.UndoAsync();
+            Check( session.Project.Citations.Occurrences.SequenceEqual( library.Occurrences ), "Undo did not restore the associations exactly" );
+            Check( buffer.Draft == source, "Unlinking touched the open source" );
+        } );
     }
 }

@@ -7926,4 +7926,31 @@ Predlog: {4}</value>
   <data name="CitationRecordEdition" xml:space="preserve">
     <value>izdanje {0}</value>
   </data>
+  <data name="NoLinkedCitations" xml:space="preserve">
+    <value>U ovom projektu nema povezanih citata.</value>
+  </data>
+  <data name="UnlinkCitationsScope" xml:space="preserve">
+    <value>Raskini</value>
+  </data>
+  <data name="UnlinkCitationsSelection" xml:space="preserve">
+    <value>Citati na izboru</value>
+  </data>
+  <data name="UnlinkCitationsDocument" xml:space="preserve">
+    <value>Citati u ovom dokumentu</value>
+  </data>
+  <data name="UnlinkCitationsBook" xml:space="preserve">
+    <value>Svi citati u knjizi</value>
+  </data>
+  <data name="UnlinkCitations" xml:space="preserve">
+    <value>Raskini vezu</value>
+  </data>
+  <data name="UnlinkCitationsKeepsText" xml:space="preserve">
+    <value>Uklanjaju se samo veze sa zapisima biblioteke. Tekst citata, bibliografija, napomene, ID-jevi i zapisi ostaju nepromenjeni.</value>
+  </data>
+  <data name="UnlinkCitationsSummary" xml:space="preserve">
+    <value>Biće uklonjeno veza citata: {0}.</value>
+  </data>
+  <data name="CitationsUnlinked" xml:space="preserve">
+    <value>Uklonjeno veza citata: {0}; tekst je nepromenjen.</value>
+  </data>
 </root>

@@ -14,7 +14,7 @@ changes nothing; it is declared in `Commands/RibbonGaps.cs` and leaves that list
 | Insert | Complete | 11 | 0 |
 | EPUB | Drafts, Structure and Package as icon grids; Source and Validation as V7.1 | 14 | 0 |
 | Review | Dictionaries and Text cleanup as icon grids; other groups as V7.1 | 19 | 0 |
-| References | Complete | 12 | 10 |
+| References | Complete | 13 | 9 |
 
 ## Header
 
@@ -180,7 +180,7 @@ Icon-only commands keep their full label as accessible name and tooltip.
 | Captions & index / List of figures | `list-of-figures` | Editable | `StudioWindow.TableEditing`, `FigureList` | Implemented; figures without a unique identifier are listed without a link |
 | Captions & index / Insert index | `insert-index` | Editable | `StudioWindow.Footnotes`, `SourceIndex` | Implemented; subentries and printed-page locators are not generated |
 | Zotero / Connect | `zotero-connect` | Always | `RibbonGaps` | Missing, #384 |
-| Zotero / Unlink citations | `unlink-citations` | Editable | `RibbonGaps` | Missing, #395 |
+| Zotero / Unlink citations | `unlink-citations` | Editable | `StudioWindow.CitationUnlinking` | Implemented, #395 |
 
 The citation, bibliography and Zotero placeholders report their unavailable status.
 
