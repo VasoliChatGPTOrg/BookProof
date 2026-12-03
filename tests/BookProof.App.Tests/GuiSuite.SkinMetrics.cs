@@ -211,7 +211,8 @@ internal sealed partial class GuiSuite
                 ( "image", () => new SourceImageDialog( owner.Storage, new( new( false, "", "", "", "", "" ), null, [], true ) ) ),
                 ( "validation profile", () => new ValidationProfileDialog( new() ) ),
                 ( "clean HTML", () => new SourceCleanupDialog( ShellSource ) ),
-                ( "typography", () => new Vipl.BookProof.App.Dialogs.Typography.TypographyDialog( new( ShellSource, 0, 0, "en", new() ) ) )
+                ( "typography", () => new Vipl.BookProof.App.Dialogs.Typography.TypographyDialog( new( ShellSource, 0, 0, "en", new() ) ) ),
+                ( "style editor", () => new StyleEditorDialog( BookStyles.Defaults[ 0 ] ) )
             ];
             // Shows a dialog over the window; its shell's action row is right-aligned and holds the returned buttons.
             ( Window Dialog, Button[] Buttons ) ShownShell( Func<Window> create )

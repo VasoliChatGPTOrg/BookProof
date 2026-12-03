@@ -38,12 +38,7 @@ internal sealed class StyleEditorDialog : StudioDialog
         _original = BookStyles.Copy( style );
         Title = create ? UiText.CreateStyle : UiText.ModifyStyle2;
         CanResize = true;
-        var root = new Grid
-        {
-            RowDefinitions = new( "Auto,*,Auto" ),
-            Classes = { "studio-dialog-panel", "studio-dialog-panel-loose" }
-        };
-        root.Children.Add( new StackPanel
+        var header = new StackPanel
         {
             Classes = { "studio-style-editor-header" },
             Children =
@@ -69,7 +64,7 @@ internal sealed class StyleEditorDialog : StudioDialog
                     Classes = { "studio-muted" }
                 } )
             }
-        } );
+        };
         var form = new StackPanel
         {
             Classes = { "studio-style-editor-form" }
@@ -167,7 +162,6 @@ internal sealed class StyleEditorDialog : StudioDialog
             Content = details,
             HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled
         }, 0, 2 );
-        StudioControls.Place( root, content, 1 );
         _error = Register( "StyleError", new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
@@ -176,11 +170,9 @@ internal sealed class StyleEditorDialog : StudioDialog
         _apply = Register( "StyleApply", new Button
         {
             Content = create ? UiText.CreateStyle : UiText.SaveStyle,
-            Classes = { "studio-primary", "studio-style-editor-action" },
+            Classes = { "studio-primary" },
             IsDefault = true
         } );
-        var cancel = CancelButton();
-        cancel.Classes.Add( "studio-style-editor-action" );
         _apply.Click += ( _, _ ) =>
         {
             if ( Candidate is not null )
@@ -188,14 +180,11 @@ internal sealed class StyleEditorDialog : StudioDialog
                 Close( Candidate );
             }
         };
-        var footer = new Grid
+        Content = PreviewForm( [ header ], _apply, new DockPanel
         {
-            ColumnDefinitions = new( "*,Auto" )
-        };
-        footer.Children.Add( _error );
-        StudioControls.Place( footer, StudioControls.Row( cancel, _apply ), 0, 1 );
-        StudioControls.Place( root, footer, 2 );
-        Content = root;
+            Classes = { "studio-dialog-detail-list" },
+            Children = { Docked( _error, Avalonia.Controls.Dock.Bottom ), content }
+        } );
         _name.TextChanged += ( _, _ ) => Refresh();
         _tag.SelectionChanged += ( _, _ ) => Refresh();
         foreach ( var field in _values.Values )
