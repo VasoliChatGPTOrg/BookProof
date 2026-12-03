@@ -94,8 +94,8 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<NamedStyle?> StyleAsync( Window owner, NamedStyle style, bool create ) => new StyleEditorDialog( style, create ).ShowDialog<NamedStyle?>( owner );
 
-    public Task<ReadingPreferences?> ReadingAsync( Window owner, ReadingPreferences current ) =>
-        new ReadingSettingsDialog( current ).ShowDialog<ReadingPreferences?>( owner );
+    public Task<ReadingPreferences?> ReadingAsync( Window owner, ReadingPreferences current, DocumentPresentation book ) =>
+        new ReadingSettingsDialog( current, book ).ShowDialog<ReadingPreferences?>( owner );
 
     public Task<string?> ColorAsync( Window owner ) => new RibbonColorDialog().ShowDialog<string?>( owner );
 

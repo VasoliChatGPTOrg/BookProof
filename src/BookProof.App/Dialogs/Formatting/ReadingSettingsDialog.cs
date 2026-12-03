@@ -1,34 +1,49 @@
 namespace BookProof.App.Dialogs.Formatting;
 
+/// <summary>
+/// Reading preferences change how the book is shown on this computer and never the book. Every numeric field shows the
+/// value in use: the book's own while the field follows the book, and the reader's once it is edited.
+/// </summary>
 internal sealed class ReadingSettingsDialog : StudioDialog
 {
-    internal ReadingSettingsDialog( ReadingPreferences value )
+    // The line height a book gets when its CSS names none.
+    private const double BookLeading = 1.5;
+
+    private readonly List<Action> _followBook = [];
+
+    internal ReadingSettingsDialog( ReadingPreferences value, DocumentPresentation? book = null )
     {
         Title = UiText.ReadingSettings;
         Classes.Add( "studio-presentation-dialog" );
-        var form = new StackPanel
+        Classes.Add( "studio-reading-dialog" );
+        var bookPaper = DocumentPresentation.Normalize( book );
+        var fields = new Grid
         {
-            Classes = { "studio-dialog-form" }
+            ColumnDefinitions = new( "Auto,*,Auto" ),
+            Classes = { "studio-reading-fields" }
         };
         Action? refresh = null;
         var scheme = Field( UiText.RibbonReadingStyle,
             value.Scheme,
+            ReadingScheme.Book,
             ( ReadingScheme.Book, UiText.FollowBookCss ),
             ( ReadingScheme.Light, UiText.Light ),
             ( ReadingScheme.Sepia, UiText.ReadingSepia ),
             ( ReadingScheme.Dark, UiText.Dark ) );
         var font = Field( UiText.Font,
             value.Font,
+            ReadingFont.Book,
             ( ReadingFont.Book, UiText.FollowBookCss ),
             ( ReadingFont.Serif, UiText.ReadingSerif ),
             ( ReadingFont.SansSerif, UiText.ReadingSans ),
             ( ReadingFont.Monospace, UiText.ReadingMono ) );
-        var scale = Field( UiText.Zoom, value.Scale, ( .8, "80%" ), ( 1d, "100%" ), ( 1.2, "120%" ), ( 1.5, "150%" ), ( 2d, "200%" ) );
-        var leading = Number( UiText.LineSpacing, value.Leading, 1, 3, .1m );
-        var width = Number( UiText.PaperWidth, value.Width, DocumentPresentation.MinimumDimension, DocumentPresentation.MaximumWidth, 10 );
-        var margin = Number( UiText.ReadingMargins, value.Margin, 0, 150, 5 );
+        var scale = Field( UiText.Zoom, value.Scale, 1d, ( .8, "80%" ), ( 1d, "100%" ), ( 1.2, "120%" ), ( 1.5, "150%" ), ( 2d, "200%" ) );
+        var leading = Number( UiText.LineSpacing, value.Leading, BookLeading, 1, 3, .1m, "0.0" );
+        var width = Number( UiText.PaperWidth, value.Width, bookPaper.Width, DocumentPresentation.MinimumDimension, DocumentPresentation.MaximumWidth, 10, "0" );
+        var margin = Number( UiText.ReadingMargins, value.Margin, bookPaper.Left, 0, 150, 5, "0" );
         var alignment = Field<TextAlignment?>( UiText.Alignment,
             value.Alignment,
+            null,
             ( null, UiText.FollowBookCss ),
             ( TextAlignment.Left, UiText.AlignLeft ),
             ( TextAlignment.Justify, UiText.Justify ),
@@ -42,50 +57,139 @@ internal sealed class ReadingSettingsDialog : StudioDialog
         refresh = () =>
         {
             var choice = Choice();
-            var paper = choice.ApplyTo( new DocumentPresentation() );
+            var paper = choice.ApplyTo( bookPaper );
             var renderer = new DesignTextRenderer( this, BookSide.Revision, false, null, paper, reading: choice );
-            var block = renderer.CreateBlock( ImmutableDictionary<string, string>.Empty, HtmlTags.Paragraph, 1 );
-            block.Text = UiText.FontPreviewSample;
             page.Background = renderer.Paper;
             page.Padding = new Thickness( paper.Left, paper.Top, paper.Right, paper.Bottom );
             page.MaxWidth = paper.Width;
-            page.Child = block;
+            page.Child = SamplePage( renderer );
         };
         Opened += ( _, _ ) => refresh();
-        form.Children.Add( page );
-        form.Children.Add( ActionButton( "ResetReadingPreferences", UiText.FollowBookCss, () => Close( new ReadingPreferences() ) ) );
+        var reset = ActionButton( "ResetReadingPreferences", UiText.FollowBookCss, () =>
+        {
+            foreach ( var follow in _followBook )
+            {
+                follow();
+            }
+
+            refresh();
+        } );
+        reset.Classes.Add( "studio-reading-reset" );
+        var form = new StackPanel
+        {
+            Classes = { "studio-dialog-form", "studio-reading-form" },
+            Children = { fields, reset, page }
+        };
         Content = ScrollingForm( [ DialogTitle( Title ) ],
             PrimaryButton( UiText.Apply, Choice ),
             form );
 
-        Func<T> Field<T>( string label, T current, params ( T Value, string Caption )[] items )
+        void AddRow( string label, Control field, Control? state = null )
+        {
+            var row = fields.RowDefinitions.Count;
+            fields.RowDefinitions.Add( new( GridLength.Auto ) );
+            StudioControls.Describe( field, label );
+            fields.Children.Add( StudioControls.At( StudioControls.Text( label ), row ) );
+            fields.Children.Add( StudioControls.At( field, row, 1 ) );
+            if ( state is not null )
+            {
+                fields.Children.Add( StudioControls.At( state, row, 2 ) );
+            }
+        }
+
+        Func<T> Field<T>( string label, T current, T followed, params ( T Value, string Caption )[] items )
         {
             var choices = items.Select( item => new ViewChoice<T>( item.Value, item.Caption ) ).ToArray();
+            ViewChoice<T> Find( T wanted ) => choices.FirstOrDefault( choice => EqualityComparer<T>.Default.Equals( choice.Value, wanted ) ) ?? choices[ 0 ];
             var box = new ComboBox
             {
                 ItemsSource = choices,
-                SelectedItem = choices.FirstOrDefault( choice => EqualityComparer<T>.Default.Equals( choice.Value, current ) ) ?? choices[ 0 ]
+                SelectedItem = Find( current )
             };
             box.SelectionChanged += ( _, _ ) => refresh?.Invoke();
-            StudioControls.Describe( box, label );
-            form.Children.Add( StudioControls.Row( StudioControls.Text( label ), box ) );
+            _followBook.Add( () => box.SelectedItem = Find( followed ) );
+            AddRow( label, box );
             return () => ( ( ViewChoice<T> ) box.SelectedItem! ).Value;
         }
 
-        Func<double?> Number( string label, double? current, decimal min, decimal max, decimal step )
+        Func<double?> Number( string label, double? current, double followed, decimal min, decimal max, decimal step, string format )
         {
             var input = new NumericUpDown
             {
                 Minimum = min,
                 Maximum = max,
                 Increment = step,
-                Value = ( decimal? ) current
+                FormatString = format,
+                Value = ( decimal ) ( current ?? followed )
             };
-            input.ValueChanged += ( _, _ ) => refresh?.Invoke();
-            StudioControls.Describe( input, label );
-            form.Children.Add( StudioControls.Row( StudioControls.Text( label ), input ) );
-            return () => ( double? ) input.Value;
+            var follows = new CheckBox
+            {
+                Content = UiText.FollowBookCss,
+                IsChecked = current is null
+            };
+            StudioControls.Describe( follows, UiText.Format( UiText.TwoPartDetail, label, UiText.FollowBookCss ) );
+            var restoring = false;
+            void Follow()
+            {
+                restoring = true;
+                input.Value = ( decimal ) followed;
+                follows.IsChecked = true;
+                restoring = false;
+            }
+
+            // An edited value is the reader's own; following the book again shows the book's value.
+            input.ValueChanged += ( _, _ ) =>
+            {
+                if ( !restoring )
+                {
+                    follows.IsChecked = false;
+                }
+
+                refresh?.Invoke();
+            };
+            follows.IsCheckedChanged += ( _, _ ) =>
+            {
+                if ( follows.IsChecked == true && !restoring )
+                {
+                    Follow();
+                }
+
+                refresh?.Invoke();
+            };
+            _followBook.Add( Follow );
+            AddRow( label, input, follows );
+            return () => follows.IsChecked == true || input.Value is null ? null : ( double ) input.Value;
         }
+    }
+
+    /// <summary>A heading, two paragraphs and a footnote, so that size, spacing, measure and alignment are all visible.</summary>
+    private static StackPanel SamplePage( DesignTextRenderer renderer )
+    {
+        var sample = new StackPanel
+        {
+            Classes = { "studio-reading-sample" }
+        };
+        ( string Tag, string Text, Dictionary<string, string> Css )[] blocks =
+        [
+            ( HtmlTags.Heading1, UiText.ReadingSampleTitle, new()
+            {
+                [ CssProperties.FontSize ] = "24px", [ CssProperties.FontWeight ] = "bold"
+            } ),
+            ( HtmlTags.Paragraph, UiText.ReadingSampleFirst, [] ),
+            ( HtmlTags.Paragraph, UiText.ReadingSampleSecond, [] ),
+            ( HtmlTags.Paragraph, UiText.ReadingSampleNote, new()
+            {
+                [ CssProperties.FontSize ] = "13px"
+            } )
+        ];
+        foreach ( var ( tag, text, css ) in blocks )
+        {
+            var block = renderer.CreateBlock( css, tag, 1 );
+            block.Text = text;
+            sample.Children.Add( block );
+        }
+
+        return sample;
     }
 }
 

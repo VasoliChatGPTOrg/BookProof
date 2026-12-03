@@ -7644,4 +7644,16 @@ Predlog: {4}</value>
   <data name="UniformTypographyMark" xml:space="preserve">
     <value>A=A</value>
   </data>
+  <data name="ReadingSampleTitle" xml:space="preserve">
+    <value>Mera jedne stranice</value>
+  </data>
+  <data name="ReadingSampleFirst" xml:space="preserve">
+    <value>Čitalac bira veličinu, razmak i širinu teksta, a da pritom ne promeni nijedan bajt knjige.</value>
+  </data>
+  <data name="ReadingSampleSecond" xml:space="preserve">
+    <value>Drugi pasus pokazuje razmak između pasusa i prelom redova pri izabranoj širini i poravnanju.</value>
+  </data>
+  <data name="ReadingSampleNote" xml:space="preserve">
+    <value>1 Fusnota se slaže sitnije od osnovnog teksta.</value>
+  </data>
 </root>

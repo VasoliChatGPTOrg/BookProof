@@ -92,7 +92,7 @@ internal interface IStudioDialogs
 
     Task<NamedStyle?> StyleAsync( Window owner, NamedStyle style, bool create );
 
-    Task<ReadingPreferences?> ReadingAsync( Window owner, ReadingPreferences current );
+    Task<ReadingPreferences?> ReadingAsync( Window owner, ReadingPreferences current, DocumentPresentation book );
 
     Task<string?> ColorAsync( Window owner );
 

@@ -61,6 +61,7 @@ internal sealed partial class GuiSuite : IDisposable
         ViewDisplayChecks();
         BookContentsPanel();
         DividerUniformTypography();
+        ReadingSettingsPreview();
         RibbonIconGrid();
         RibbonIconsAndTips();
         NotesPanel();

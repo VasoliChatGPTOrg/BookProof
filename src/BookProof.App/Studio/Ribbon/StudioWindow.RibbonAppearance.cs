@@ -183,9 +183,10 @@ public sealed partial class StudioWindow
                 Scheme = scheme
             } ) );
         }
-        _commandRouter.Register( "reading-settings", async () =>
+        _commandRouter.Register( "reading-settings",
+            async () =>
         {
-            if ( await Dialogs.ReadingAsync( this, _runtime.Reading.Current ) is { } choice )
+            if ( await Dialogs.ReadingAsync( this, _runtime.Reading.Current, State.PresentationFor( State.ActiveSide ) ) is { } choice )
             {
                 await ChooseReadingAsync( choice );
             }
