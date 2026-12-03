@@ -16,10 +16,9 @@ public sealed partial class StudioWindow
     {
         Ribbon.VerticalAlignment = VerticalAlignment.Top;
         Ribbon.ZIndex = 1;
-        foreach ( var tab in new[]
-        {
-            HomeRibbonTab(), StylesRibbonTab(), DesignRibbonTab(), InsertRibbonTab(), ReferencesRibbonTab(), EpubRibbonTab(), ProofingRibbonTab(), CompareRibbonTab(), ViewRibbonTab()
-        } )
+        TabItem[] tabs = [ HomeRibbonTab(), StylesRibbonTab(), DesignRibbonTab(), InsertRibbonTab(), ReferencesRibbonTab(), EpubRibbonTab(), ProofingRibbonTab(), .. PrintRibbonTabs(),
+            CompareRibbonTab(), ViewRibbonTab() ];
+        foreach ( var tab in tabs )
         {
             Ribbon.Items.Add( tab );
         }

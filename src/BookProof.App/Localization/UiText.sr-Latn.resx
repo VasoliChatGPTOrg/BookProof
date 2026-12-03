@@ -8232,4 +8232,499 @@ Predlog: {4}</value>
   <data name="WorkspaceRibbonPreview" xml:space="preserve">
     <value>Pregled ribona za izabranu karticu</value>
   </data>
+  <data name="PrintCommandProfile" xml:space="preserve">
+    <value>Profil štampe</value>
+  </data>
+  <data name="PrintCommandProfileSave" xml:space="preserve">
+    <value>Sačuvaj profil štampe</value>
+  </data>
+  <data name="PrintCommandProfileNew" xml:space="preserve">
+    <value>Novi profil štampe</value>
+  </data>
+  <data name="PrintCommandProfileDuplicate" xml:space="preserve">
+    <value>Dupliraj profil štampe</value>
+  </data>
+  <data name="PrintCommandProfileExport" xml:space="preserve">
+    <value>Izvezi profil štampe</value>
+  </data>
+  <data name="PrintCommandPaper" xml:space="preserve">
+    <value>Format papira</value>
+  </data>
+  <data name="PrintCommandMargins" xml:space="preserve">
+    <value>Margine</value>
+  </data>
+  <data name="PrintCommandOrientation" xml:space="preserve">
+    <value>Orijentacija</value>
+  </data>
+  <data name="PrintCommandPageSetup" xml:space="preserve">
+    <value>Napredno podešavanje strane</value>
+  </data>
+  <data name="PrintCommandSections" xml:space="preserve">
+    <value>Prelomi poglavlja i odeljaka</value>
+  </data>
+  <data name="PrintCommandBindingEdge" xml:space="preserve">
+    <value>Ivica poveza</value>
+  </data>
+  <data name="PrintCommandGutter" xml:space="preserve">
+    <value>Unutrašnja margina poveza</value>
+  </data>
+  <data name="PrintCommandColumns" xml:space="preserve">
+    <value>Kolone</value>
+  </data>
+  <data name="PrintCommandColumnGap" xml:space="preserve">
+    <value>Razmak kolona</value>
+  </data>
+  <data name="PrintCommandViewSingle" xml:space="preserve">
+    <value>Jedna strana</value>
+  </data>
+  <data name="PrintCommandViewFacing" xml:space="preserve">
+    <value>Naspramne strane</value>
+  </data>
+  <data name="PrintCommandViewMultiple" xml:space="preserve">
+    <value>Više strana</value>
+  </data>
+  <data name="PrintCommandFitPage" xml:space="preserve">
+    <value>Uklopi stranu</value>
+  </data>
+  <data name="PrintCommandPreviousPage" xml:space="preserve">
+    <value>Prethodna štampana strana</value>
+  </data>
+  <data name="PrintCommandNextPage" xml:space="preserve">
+    <value>Sledeća štampana strana</value>
+  </data>
+  <data name="PrintCommandActualSize" xml:space="preserve">
+    <value>Stvarna veličina</value>
+  </data>
+  <data name="PrintCommandMarginGuides" xml:space="preserve">
+    <value>Vodilice margina</value>
+  </data>
+  <data name="PrintCommandPageOffsets" xml:space="preserve">
+    <value>Pomeraji strane</value>
+  </data>
+  <data name="PrintCommandInspector" xml:space="preserve">
+    <value>Inspektor podešavanja štampe</value>
+  </data>
+  <data name="PrintCommandFontFamily" xml:space="preserve">
+    <value>Font za štampu</value>
+  </data>
+  <data name="PrintCommandFontSize" xml:space="preserve">
+    <value>Veličina fonta za štampu</value>
+  </data>
+  <data name="PrintCommandFontGrow" xml:space="preserve">
+    <value>Povećaj font za štampu</value>
+  </data>
+  <data name="PrintCommandFontShrink" xml:space="preserve">
+    <value>Smanji font za štampu</value>
+  </data>
+  <data name="PrintCommandFontOptions" xml:space="preserve">
+    <value>Razmera, porodice i ugradnja fontova</value>
+  </data>
+  <data name="PrintCommandAlignLeft" xml:space="preserve">
+    <value>Poravnanje u štampi: levo</value>
+  </data>
+  <data name="PrintCommandAlignCenter" xml:space="preserve">
+    <value>Poravnanje u štampi: centar</value>
+  </data>
+  <data name="PrintCommandAlignRight" xml:space="preserve">
+    <value>Poravnanje u štampi: desno</value>
+  </data>
+  <data name="PrintCommandAlignJustify" xml:space="preserve">
+    <value>Poravnanje u štampi: obostrano</value>
+  </data>
+  <data name="PrintCommandFirstLineIndent" xml:space="preserve">
+    <value>Uvlaka prvog reda u štampi</value>
+  </data>
+  <data name="PrintCommandParagraphSettings" xml:space="preserve">
+    <value>Podešavanja pasusa za štampu</value>
+  </data>
+  <data name="PrintCommandLineHeight" xml:space="preserve">
+    <value>Prored u štampi</value>
+  </data>
+  <data name="PrintCommandSpaceBefore" xml:space="preserve">
+    <value>Razmak pre pasusa u štampi</value>
+  </data>
+  <data name="PrintCommandSpaceAfter" xml:space="preserve">
+    <value>Razmak posle pasusa u štampi</value>
+  </data>
+  <data name="PrintCommandHyphenation" xml:space="preserve">
+    <value>Rastavljanje reči</value>
+  </data>
+  <data name="PrintCommandKeepWithNext" xml:space="preserve">
+    <value>Zadrži sa sledećim</value>
+  </data>
+  <data name="PrintCommandKeepTogether" xml:space="preserve">
+    <value>Zadrži zajedno</value>
+  </data>
+  <data name="PrintCommandBreakLongWords" xml:space="preserve">
+    <value>Prelomi dugačke reči</value>
+  </data>
+  <data name="PrintCommandWidowsOrphans" xml:space="preserve">
+    <value>Kontrola udovica i siročića</value>
+  </data>
+  <data name="PrintCommandCss" xml:space="preserve">
+    <value>CSS za štampu</value>
+  </data>
+  <data name="PrintCommandSourceStyles" xml:space="preserve">
+    <value>Zadrži izvorne stilove</value>
+  </data>
+  <data name="PrintCommandFilterStyles" xml:space="preserve">
+    <value>Filtriraj stilove</value>
+  </data>
+  <data name="PrintCommandCompare" xml:space="preserve">
+    <value>Pre i posle</value>
+  </data>
+  <data name="PrintCommandPunctuation" xml:space="preserve">
+    <value>Normalizacija interpunkcije</value>
+  </data>
+  <data name="PrintCommandTransliterate" xml:space="preserve">
+    <value>Transliteracija</value>
+  </data>
+  <data name="PrintCommandInputEncoding" xml:space="preserve">
+    <value>Kodna strana ulaza</value>
+  </data>
+  <data name="PrintCommandHeuristics" xml:space="preserve">
+    <value>Heuristička obrada</value>
+  </data>
+  <data name="PrintCommandHeuristicsEnable" xml:space="preserve">
+    <value>Uključi heurističku obradu</value>
+  </data>
+  <data name="PrintCommandUnwrapLines" xml:space="preserve">
+    <value>Spoji prelomljene redove</value>
+  </data>
+  <data name="PrintCommandDehyphenate" xml:space="preserve">
+    <value>Ukloni crtice na kraju reda</value>
+  </data>
+  <data name="PrintCommandDetectHeadings" xml:space="preserve">
+    <value>Prepoznaj naslove</value>
+  </data>
+  <data name="PrintCommandDetectChapters" xml:space="preserve">
+    <value>Prepoznaj poglavlja</value>
+  </data>
+  <data name="PrintCommandPageBreakRules" xml:space="preserve">
+    <value>Pravila preloma strane</value>
+  </data>
+  <data name="PrintCommandFirstImage" xml:space="preserve">
+    <value>Prva slika i alternativni tekst</value>
+  </data>
+  <data name="PrintCommandFakeMargins" xml:space="preserve">
+    <value>Ukloni lažne margine</value>
+  </data>
+  <data name="PrintCommandTextRules" xml:space="preserve">
+    <value>Pravila transformacije teksta</value>
+  </data>
+  <data name="PrintCommandCssRules" xml:space="preserve">
+    <value>Pravila transformacije CSS-a</value>
+  </data>
+  <data name="PrintCommandHtmlRules" xml:space="preserve">
+    <value>Pravila transformacije HTML-a</value>
+  </data>
+  <data name="PrintCommandAddRule" xml:space="preserve">
+    <value>Dodaj pravilo transformacije</value>
+  </data>
+  <data name="PrintCommandAllRules" xml:space="preserve">
+    <value>Sva pravila transformacije</value>
+  </data>
+  <data name="PrintCommandCompareChanges" xml:space="preserve">
+    <value>Uporedi izmene pripreme</value>
+  </data>
+  <data name="PrintCommandInspectChanges" xml:space="preserve">
+    <value>Pregledaj izmene pripreme</value>
+  </data>
+  <data name="PrintCommandResetPreparation" xml:space="preserve">
+    <value>Vrati opcije konverzije</value>
+  </data>
+  <data name="PrintCommandDiagnostics" xml:space="preserve">
+    <value>Dijagnostika konverzije</value>
+  </data>
+  <data name="PrintCommandCover" xml:space="preserve">
+    <value>Korice za štampu</value>
+  </data>
+  <data name="PrintCommandCoverMode" xml:space="preserve">
+    <value>Režim korica</value>
+  </data>
+  <data name="PrintCommandMetadataOverrides" xml:space="preserve">
+    <value>Zamene metapodataka</value>
+  </data>
+  <data name="PrintCommandMetadataPage" xml:space="preserve">
+    <value>Strana sa metapodacima</value>
+  </data>
+  <data name="PrintCommandContents" xml:space="preserve">
+    <value>Štampani sadržaj</value>
+  </data>
+  <data name="PrintCommandTocPlacement" xml:space="preserve">
+    <value>Položaj sadržaja</value>
+  </data>
+  <data name="PrintCommandTocDetection" xml:space="preserve">
+    <value>Prepoznavanje sadržaja</value>
+  </data>
+  <data name="PrintCommandIndex" xml:space="preserve">
+    <value>Štampani registar</value>
+  </data>
+  <data name="PrintCommandHeader" xml:space="preserve">
+    <value>Tekuće zaglavlje</value>
+  </data>
+  <data name="PrintCommandFooter" xml:space="preserve">
+    <value>Tekuće podnožje</value>
+  </data>
+  <data name="PrintCommandRunningTemplates" xml:space="preserve">
+    <value>Šabloni zaglavlja i podnožja</value>
+  </data>
+  <data name="PrintCommandPageNumbering" xml:space="preserve">
+    <value>Numeracija strana</value>
+  </data>
+  <data name="PrintCommandFootnotes" xml:space="preserve">
+    <value>Fusnote u štampi</value>
+  </data>
+  <data name="PrintCommandDocument" xml:space="preserve">
+    <value>Štampaj</value>
+  </data>
+  <data name="PrintCommandExportPdf" xml:space="preserve">
+    <value>Izvezi PDF</value>
+  </data>
+  <data name="PrintCommandPdfFormat" xml:space="preserve">
+    <value>PDF format</value>
+  </data>
+  <data name="PrintCommandPdfOptions" xml:space="preserve">
+    <value>PDF opcije</value>
+  </data>
+  <data name="PrintCommandSheetSize" xml:space="preserve">
+    <value>Format tabaka</value>
+  </data>
+  <data name="PrintCommandImposition" xml:space="preserve">
+    <value>Impozicija</value>
+  </data>
+  <data name="PrintCommandDuplex" xml:space="preserve">
+    <value>Obostrana štampa</value>
+  </data>
+  <data name="PrintCommandSheetOrientation" xml:space="preserve">
+    <value>Orijentacija tabaka</value>
+  </data>
+  <data name="PrintCommandSheetSettings" xml:space="preserve">
+    <value>Podešavanja tabaka</value>
+  </data>
+  <data name="PrintCommandPageRange" xml:space="preserve">
+    <value>Opseg strana</value>
+  </data>
+  <data name="PrintCommandCopies" xml:space="preserve">
+    <value>Broj kopija</value>
+  </data>
+  <data name="PrintCommandCropMarks" xml:space="preserve">
+    <value>Oznake za sečenje</value>
+  </data>
+  <data name="PrintCommandBleed" xml:space="preserve">
+    <value>Napust i margine štampača</value>
+  </data>
+  <data name="PrintCommandViewLogical" xml:space="preserve">
+    <value>Logičke strane</value>
+  </data>
+  <data name="PrintCommandViewSheet" xml:space="preserve">
+    <value>Pregled tabaka</value>
+  </data>
+  <data name="PrintCommandPreflight" xml:space="preserve">
+    <value>Provera pre štampe</value>
+  </data>
+  <data name="PrintCommandConversionReport" xml:space="preserve">
+    <value>Izveštaj o konverziji</value>
+  </data>
+  <data name="PrintCommandMarkLinks" xml:space="preserve">
+    <value>Označi PDF linkove</value>
+  </data>
+  <data name="PrintCommandAdvancedPdf" xml:space="preserve">
+    <value>Napredna PDF podešavanja</value>
+  </data>
+  <data name="PrintGroupProfile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="PrintGroupPageSetup" xml:space="preserve">
+    <value>Podešavanje strane</value>
+  </data>
+  <data name="PrintGroupBinding" xml:space="preserve">
+    <value>Povez</value>
+  </data>
+  <data name="PrintGroupColumns" xml:space="preserve">
+    <value>Kolone</value>
+  </data>
+  <data name="PrintGroupPreview" xml:space="preserve">
+    <value>Pregled</value>
+  </data>
+  <data name="PrintGroupSettings" xml:space="preserve">
+    <value>Podešavanja</value>
+  </data>
+  <data name="PrintGroupFonts" xml:space="preserve">
+    <value>Fontovi</value>
+  </data>
+  <data name="PrintGroupAlignment" xml:space="preserve">
+    <value>Poravnanje</value>
+  </data>
+  <data name="PrintGroupSpacing" xml:space="preserve">
+    <value>Razmaci</value>
+  </data>
+  <data name="PrintGroupTextFlow" xml:space="preserve">
+    <value>Tok teksta</value>
+  </data>
+  <data name="PrintGroupCss" xml:space="preserve">
+    <value>CSS i stilovi</value>
+  </data>
+  <data name="PrintGroupText" xml:space="preserve">
+    <value>Tekst</value>
+  </data>
+  <data name="PrintGroupHeuristics" xml:space="preserve">
+    <value>Heuristike</value>
+  </data>
+  <data name="PrintGroupStructure" xml:space="preserve">
+    <value>Struktura</value>
+  </data>
+  <data name="PrintGroupTransform" xml:space="preserve">
+    <value>Transformacije</value>
+  </data>
+  <data name="PrintGroupReview" xml:space="preserve">
+    <value>Pregled izmena</value>
+  </data>
+  <data name="PrintGroupCover" xml:space="preserve">
+    <value>Korice</value>
+  </data>
+  <data name="PrintGroupContents" xml:space="preserve">
+    <value>Sadržaj i registar</value>
+  </data>
+  <data name="PrintGroupRunning" xml:space="preserve">
+    <value>Tekući elementi</value>
+  </data>
+  <data name="PrintGroupOutput" xml:space="preserve">
+    <value>Izlaz</value>
+  </data>
+  <data name="PrintGroupSheet" xml:space="preserve">
+    <value>Tabak i povez</value>
+  </data>
+  <data name="PrintGroupRange" xml:space="preserve">
+    <value>Opseg izlaza</value>
+  </data>
+  <data name="PrintGroupPreflight" xml:space="preserve">
+    <value>Provera</value>
+  </data>
+  <data name="PrintTabPageLayout" xml:space="preserve">
+    <value>Raspored strane</value>
+  </data>
+  <data name="PrintTabTypesetting" xml:space="preserve">
+    <value>Tipografija</value>
+  </data>
+  <data name="PrintTabPreparation" xml:space="preserve">
+    <value>Priprema</value>
+  </data>
+  <data name="PrintTabBookMatter" xml:space="preserve">
+    <value>Delovi knjige</value>
+  </data>
+  <data name="PrintTabPrintOutput" xml:space="preserve">
+    <value>Izlaz za štampu</value>
+  </data>
+  <data name="PrintCategory" xml:space="preserve">
+    <value>Štampa</value>
+  </data>
+  <data name="PrintLabelSections" xml:space="preserve">
+    <value>Odeljci</value>
+  </data>
+  <data name="PrintLabelBindingEdge" xml:space="preserve">
+    <value>Ivica</value>
+  </data>
+  <data name="PrintLabelInspector" xml:space="preserve">
+    <value>Inspektor</value>
+  </data>
+  <data name="PrintLabelPageOffsets" xml:space="preserve">
+    <value>Pomeraji</value>
+  </data>
+  <data name="PrintLabelFontFamily" xml:space="preserve">
+    <value>Font</value>
+  </data>
+  <data name="PrintLabelFontSize" xml:space="preserve">
+    <value>Veličina</value>
+  </data>
+  <data name="PrintLabelFontOptions" xml:space="preserve">
+    <value>Opcije fonta</value>
+  </data>
+  <data name="PrintLabelFirstLineIndent" xml:space="preserve">
+    <value>Uvlaka</value>
+  </data>
+  <data name="PrintLabelLineHeight" xml:space="preserve">
+    <value>Prored</value>
+  </data>
+  <data name="PrintLabelKeepWithNext" xml:space="preserve">
+    <value>Sa sledećim</value>
+  </data>
+  <data name="PrintLabelSourceStyles" xml:space="preserve">
+    <value>Izvorni stilovi</value>
+  </data>
+  <data name="PrintLabelPunctuation" xml:space="preserve">
+    <value>Interpunkcija</value>
+  </data>
+  <data name="PrintLabelTransliterate" xml:space="preserve">
+    <value>Transliteruj</value>
+  </data>
+  <data name="PrintLabelHeuristics" xml:space="preserve">
+    <value>Heuristike</value>
+  </data>
+  <data name="PrintLabelHeuristicsEnable" xml:space="preserve">
+    <value>Uključi</value>
+  </data>
+  <data name="PrintLabelUnwrapLines" xml:space="preserve">
+    <value>Spoji redove</value>
+  </data>
+  <data name="PrintLabelDehyphenate" xml:space="preserve">
+    <value>Bez crtica</value>
+  </data>
+  <data name="PrintLabelDetectHeadings" xml:space="preserve">
+    <value>Naslovi</value>
+  </data>
+  <data name="PrintLabelDetectChapters" xml:space="preserve">
+    <value>Poglavlja</value>
+  </data>
+  <data name="PrintLabelPageBreakRules" xml:space="preserve">
+    <value>Prelomi</value>
+  </data>
+  <data name="PrintLabelTextRules" xml:space="preserve">
+    <value>Tekst</value>
+  </data>
+  <data name="PrintLabelCssRules" xml:space="preserve">
+    <value>CSS</value>
+  </data>
+  <data name="PrintLabelHtmlRules" xml:space="preserve">
+    <value>HTML</value>
+  </data>
+  <data name="PrintLabelAddRule" xml:space="preserve">
+    <value>Dodaj pravilo</value>
+  </data>
+  <data name="PrintLabelCompareChanges" xml:space="preserve">
+    <value>Uporedi izmene</value>
+  </data>
+  <data name="PrintLabelCover" xml:space="preserve">
+    <value>Korice</value>
+  </data>
+  <data name="PrintLabelMetadataOverrides" xml:space="preserve">
+    <value>Metapodaci</value>
+  </data>
+  <data name="PrintLabelContents" xml:space="preserve">
+    <value>Sadržaj</value>
+  </data>
+  <data name="PrintLabelTocPlacement" xml:space="preserve">
+    <value>Položaj</value>
+  </data>
+  <data name="PrintLabelTocDetection" xml:space="preserve">
+    <value>Prepoznavanje</value>
+  </data>
+  <data name="PrintLabelHeader" xml:space="preserve">
+    <value>Zaglavlje</value>
+  </data>
+  <data name="PrintLabelFooter" xml:space="preserve">
+    <value>Podnožje</value>
+  </data>
+  <data name="PrintLabelRunningTemplates" xml:space="preserve">
+    <value>Šabloni</value>
+  </data>
+  <data name="PrintLabelPaper" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="PrintLabelSheetOrientation" xml:space="preserve">
+    <value>Orijentacija</value>
+  </data>
+  <data name="PrintLabelHyphenation" xml:space="preserve">
+    <value>Rastavljanje</value>
+  </data>
 </root>

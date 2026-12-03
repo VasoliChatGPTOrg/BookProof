@@ -489,15 +489,9 @@ internal sealed partial class GuiSuite
         foreach ( var ( tab, group ) in RibbonGroupsAt( studio, 1440 ) )
         {
             // An icon-only control shows one glyph and no text; a menu button adds its chevron and is told apart by it.
-            var glyphs = group.GetVisualDescendants().OfType<Button>()
-                .Where( button => button.IsVisible && button.GetVisualDescendants().OfType<TextBlock>().All( text => !text.IsVisible || string.IsNullOrEmpty( text.Text ) ) )
-                .Select( button => ( Name: AutomationProperties.GetName( button ), Glyphs: string.Join( "|", button.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().Select( path => System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode( path.Data ) ) ) ) )
-                .Where( entry => entry.Glyphs.Length > 0 )
-                .ToArray();
-            repeated.AddRange( glyphs
-                .GroupBy( entry => entry.Glyphs )
-                .Where( same => same.Select( entry => entry.Name ).Distinct().Count() > 1 )
-                .Select( same => $"{tab}/{AutomationProperties.GetName( group )}: {string.Join( " = ", same.Select( entry => entry.Name ).Distinct() )}" ) );
+            var iconOnly = group.GetVisualDescendants().OfType<Button>()
+                .Where( button => button.IsVisible && button.GetVisualDescendants().OfType<TextBlock>().All( text => !text.IsVisible || string.IsNullOrEmpty( text.Text ) ) );
+            repeated.AddRange( SharedGlyphs( iconOnly ).Select( same => $"{tab}/{AutomationProperties.GetName( group )}: {same}" ) );
         }
         Check( repeated.Count == 0, "Neighbouring icon-only commands share a glyph: " + string.Join( "; ", repeated ) );
 

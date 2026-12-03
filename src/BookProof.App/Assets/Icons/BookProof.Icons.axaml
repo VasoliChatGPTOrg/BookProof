@@ -130,4 +130,24 @@
   <StreamGeometry x:Key="BookProof.Icon.ThematicBreak">M3 12h5m8 0h5 M12 9l3 3-3 3-3-3Z</StreamGeometry>
   <StreamGeometry x:Key="BookProof.Icon.ChevronUp">M6 15l6-6 6 6</StreamGeometry>
   <StreamGeometry x:Key="BookProof.Icon.GalleryExpand">M5 6h14 M6 11l6 6 6-6</StreamGeometry>
+  <StreamGeometry x:Key="BookProof.Icon.Print">M7 8V3h10v5 M7 17H4V9a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v8h-3 M7 14h10v7H7Z</StreamGeometry>
+  <StreamGeometry x:Key="BookProof.Icon.PdfExport">M12 21H6V3h8l4 4v6 M14 3v4h4 M17 15v6m-3-3 3 3 3-3</StreamGeometry>
+  <StreamGeometry x:Key="BookProof.Icon.PrintProfile">M5 3h14v18H5Z M8 9h8m-8 6h8 M10 7.5v3m4 3v3</StreamGeometry>
+  <StreamGeometry x:Key="BookProof.Icon.PrintPaper">M8 3h11v18H8Z M4 5v14 M2.5 6.5 4 5l1.5 1.5m-3 11L4 19l1.5-1.5</StreamGeometry>
+  <StreamGeometry x:Key="BookProof.Icon.PrintMargins">M5 3h14v18H5Z M8 3v18m8-18v18M5 7h14M5 17h14</StreamGeometry>
+  <StreamGeometry x:Key="BookProof.Icon.PrintOrientation">M4 3h8v11H4Z M10 14h10v7H10Z</StreamGeometry>
+  <StreamGeometry x:Key="BookProof.Icon.PrintGutter">M3 5h7v14H3Zm11 0h7v14h-7Z M12 3v18</StreamGeometry>
+  <StreamGeometry x:Key="BookProof.Icon.PrintColumns">M4 4h6v16H4Zm10 0h6v16h-6Z M6 8h2m-2 4h2m-2 4h2m8-8h2m-2 4h2m-2 4h2</StreamGeometry>
+  <StreamGeometry x:Key="BookProof.Icon.PrintSingle">M7 3h10v18H7Z M10 8h4m-4 4h4m-4 4h4</StreamGeometry>
+  <StreamGeometry x:Key="BookProof.Icon.PrintSpread">M3 5h9v14H3Zm9 0h9v14h-9Z</StreamGeometry>
+  <StreamGeometry x:Key="BookProof.Icon.PrintGrid">M4 3h6v7H4Zm10 0h6v7h-6ZM4 14h6v7H4Zm10 0h6v7h-6Z</StreamGeometry>
+  <StreamGeometry x:Key="BookProof.Icon.PrintSheet">M3 4h18v16H3Z M12 4v16 M6 8h3m-3 4h3m6-4h3m-3 4h3</StreamGeometry>
+  <StreamGeometry x:Key="BookProof.Icon.PrintSpaceBefore">M4 4h16 M12 7v5m-2-2 2 2 2-2 M6 15h12v5H6Z</StreamGeometry>
+  <StreamGeometry x:Key="BookProof.Icon.PrintSpaceAfter">M6 4h12v5H6Z M12 12v5m-2-2 2 2 2-2 M4 20h16</StreamGeometry>
+  <StreamGeometry x:Key="BookProof.Icon.PrintHeader">M5 3h14v18H5Z M5 8h14 M8 5.5h8</StreamGeometry>
+  <StreamGeometry x:Key="BookProof.Icon.PrintFooter">M5 3h14v18H5Z M5 16h14 M8 18.5h8</StreamGeometry>
+  <StreamGeometry x:Key="BookProof.Icon.PrintPreflight">M5 3h14v18H5Z M8.5 12.5l2.5 2.5 4.5-5</StreamGeometry>
+  <StreamGeometry x:Key="BookProof.Icon.CropMarks">M7 3v4H3M17 3v4h4M7 21v-4H3M17 21v-4h4</StreamGeometry>
+  <StreamGeometry x:Key="BookProof.Icon.PageNumber">M5 3h14v18H5Z M10.5 12.5v6m3-6v6M9 14.5h6m-6 2h6</StreamGeometry>
+  <StreamGeometry x:Key="BookProof.Icon.FitPage">M6 3h12v18H6Z M3 8V4h4M21 8V4h-4M3 16v4h4m14-4v4h-4</StreamGeometry>
 </ResourceDictionary>

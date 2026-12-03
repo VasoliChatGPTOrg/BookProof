@@ -583,9 +583,22 @@ internal sealed partial class GuiSuite
             var inspector = Find<TabControl>( studio, "StudioInspectorTabs" );
             var tools = Find<TabControl>( studio, "StudioToolTabs" );
             Check( inspector.Items.OfType<TabItem>().Select( tab => tab.Tag ).SequenceEqual( Enum.GetValues<InspectorTab>().Cast<object>() ) );
-            Check( studio.Ribbon.Items.OfType<TabItem>().Take( 9 ).Select( tab => tab.Tag ).SequenceEqual( new object[]
+            Check( studio.Ribbon.Items.OfType<TabItem>().Take( 14 ).Select( tab => tab.Tag ).SequenceEqual( new object[]
             {
-                StudioRibbonTab.Home, StudioRibbonTab.Styles, StudioRibbonTab.Design, StudioRibbonTab.Insert, StudioRibbonTab.References, StudioRibbonTab.Epub, StudioRibbonTab.Proofing, StudioRibbonTab.Compare, StudioRibbonTab.View
+                StudioRibbonTab.Home,
+                StudioRibbonTab.Styles,
+                StudioRibbonTab.Design,
+                StudioRibbonTab.Insert,
+                StudioRibbonTab.References,
+                StudioRibbonTab.Epub,
+                StudioRibbonTab.Proofing,
+                StudioRibbonTab.PageLayout,
+                StudioRibbonTab.Typesetting,
+                StudioRibbonTab.Preparation,
+                StudioRibbonTab.BookMatter,
+                StudioRibbonTab.PrintOutput,
+                StudioRibbonTab.Compare,
+                StudioRibbonTab.View
             } ) );
             Check( tools.Items.OfType<TabItem>().Select( tab => tab.Tag as string ).SequenceEqual( Enum.GetValues<BottomTool>().Select( WorkspaceTabs.PaneId ) ) );
             var css = inspector.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, InspectorTab.Css ) );

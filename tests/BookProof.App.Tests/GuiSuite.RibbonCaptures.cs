@@ -106,6 +106,15 @@ internal sealed partial class GuiSuite
         }
     }
 
+    /// <summary>The differently named buttons among <paramref name="buttons"/> that draw the same glyph, one entry per glyph.</summary>
+    private static IEnumerable<string> SharedGlyphs( IEnumerable<Button> buttons ) => buttons
+        .Select( button => ( Name: AutomationProperties.GetName( button ),
+            Glyphs: string.Join( "|", button.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().Select( path => System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode( path.Data ) ) ) ) )
+        .Where( entry => entry.Glyphs.Length > 0 )
+        .GroupBy( entry => entry.Glyphs )
+        .Where( same => same.Select( entry => entry.Name ).Distinct().Count() > 1 )
+        .Select( same => string.Join( " = ", same.Select( entry => entry.Name ).Distinct() ) );
+
     private void CaptureRibbonTabs() => Test( "Every visible ribbon tab renders at narrow, normal and wide widths in each application theme",
         () =>
     {

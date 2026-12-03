@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1766" viewBox="0 0 1120 1766" role="img" aria-labelledby="title desc">
-<title id="title">BookProof Outline — dark — 130 icons</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1958" viewBox="0 0 1120 1958" role="img" aria-labelledby="title desc">
+<title id="title">BookProof Outline — dark — 150 icons</title>
 <desc id="desc">Exact production paths, including theme controls. The same geometry is recolored with theme foreground tokens.</desc>
-<rect width="1120" height="1766" fill="#1C2028"/>
+<rect width="1120" height="1958" fill="#1C2028"/>
 <g fill="#E4E8EF" font-family="sans-serif">
 <text x="28" y="40" font-size="24" font-weight="600">BookProof Outline</text>
-<text x="28" y="65" font-size="13" fill="#B0BAC9">130 icons · Dark · 24 px grid shown at 16, 20, 24 px · 1.75 px stroke · shared geometry</text>
+<text x="28" y="65" font-size="13" fill="#B0BAC9">150 icons · Dark · 24 px grid shown at 16, 20, 24 px · 1.75 px stroke · shared geometry</text>
 <g transform="translate(48 104) scale(0.6667)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v2"/><path d="M3 9h18l-2 11H5Z"/></g>
 <g transform="translate(70 100) scale(0.8333)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v2"/><path d="M3 9h18l-2 11H5Z"/></g>
 <g transform="translate(96 96) scale(1.0000)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v2"/><path d="M3 9h18l-2 11H5Z"/></g>
@@ -525,16 +525,96 @@
 <g transform="translate(206 1636) scale(0.8333)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14"/><path d="M6 11l6 6 6-6"/></g>
 <g transform="translate(232 1632) scale(1.0000)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14"/><path d="M6 11l6 6 6-6"/></g>
 <text x="220" y="1677" text-anchor="middle" font-size="12">Expand gallery</text>
-<rect x="28" y="1738" width="10" height="10" rx="2" fill="#E4E8EF"/>
-<text x="44" y="1748" font-size="11" fill="#B0BAC9">Default #E4E8EF</text>
-<rect x="198" y="1738" width="10" height="10" rx="2" fill="#80B4FF"/>
-<text x="214" y="1748" font-size="11" fill="#B0BAC9">Selected #80B4FF</text>
-<rect x="368" y="1738" width="10" height="10" rx="2" fill="#78D99E"/>
-<text x="384" y="1748" font-size="11" fill="#B0BAC9">Accept #78D99E</text>
-<rect x="538" y="1738" width="10" height="10" rx="2" fill="#FF949E"/>
-<text x="554" y="1748" font-size="11" fill="#B0BAC9">Reject #FF949E</text>
-<rect x="708" y="1738" width="10" height="10" rx="2" fill="#F3C06B"/>
-<text x="724" y="1748" font-size="11" fill="#B0BAC9">Warning #F3C06B</text>
-<rect x="878" y="1738" width="10" height="10" rx="2" fill="#7B8494"/>
-<text x="894" y="1748" font-size="11" fill="#B0BAC9">Disabled #7B8494</text>
+<g transform="translate(320 1640) scale(0.6667)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5"/><path d="M7 17H4V9a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v8h-3"/><path d="M7 14h10v7H7Z"/></g>
+<g transform="translate(342 1636) scale(0.8333)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5"/><path d="M7 17H4V9a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v8h-3"/><path d="M7 14h10v7H7Z"/></g>
+<g transform="translate(368 1632) scale(1.0000)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5"/><path d="M7 17H4V9a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v8h-3"/><path d="M7 14h10v7H7Z"/></g>
+<text x="356" y="1677" text-anchor="middle" font-size="12">Print</text>
+<g transform="translate(456 1640) scale(0.6667)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21H6V3h8l4 4v6"/><path d="M14 3v4h4"/><path d="M17 15v6m-3-3 3 3 3-3"/></g>
+<g transform="translate(478 1636) scale(0.8333)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21H6V3h8l4 4v6"/><path d="M14 3v4h4"/><path d="M17 15v6m-3-3 3 3 3-3"/></g>
+<g transform="translate(504 1632) scale(1.0000)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21H6V3h8l4 4v6"/><path d="M14 3v4h4"/><path d="M17 15v6m-3-3 3 3 3-3"/></g>
+<text x="492" y="1677" text-anchor="middle" font-size="12">Export PDF</text>
+<g transform="translate(592 1640) scale(0.6667)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5Z"/><path d="M8 9h8m-8 6h8"/><path d="M10 7.5v3m4 3v3"/></g>
+<g transform="translate(614 1636) scale(0.8333)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5Z"/><path d="M8 9h8m-8 6h8"/><path d="M10 7.5v3m4 3v3"/></g>
+<g transform="translate(640 1632) scale(1.0000)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5Z"/><path d="M8 9h8m-8 6h8"/><path d="M10 7.5v3m4 3v3"/></g>
+<text x="628" y="1677" text-anchor="middle" font-size="12">Print profile</text>
+<g transform="translate(728 1640) scale(0.6667)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h11v18H8Z"/><path d="M4 5v14"/><path d="M2.5 6.5 4 5l1.5 1.5m-3 11L4 19l1.5-1.5"/></g>
+<g transform="translate(750 1636) scale(0.8333)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h11v18H8Z"/><path d="M4 5v14"/><path d="M2.5 6.5 4 5l1.5 1.5m-3 11L4 19l1.5-1.5"/></g>
+<g transform="translate(776 1632) scale(1.0000)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h11v18H8Z"/><path d="M4 5v14"/><path d="M2.5 6.5 4 5l1.5 1.5m-3 11L4 19l1.5-1.5"/></g>
+<text x="764" y="1677" text-anchor="middle" font-size="12">Paper size</text>
+<g transform="translate(864 1640) scale(0.6667)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5Z"/><path d="M8 3v18m8-18v18M5 7h14M5 17h14"/></g>
+<g transform="translate(886 1636) scale(0.8333)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5Z"/><path d="M8 3v18m8-18v18M5 7h14M5 17h14"/></g>
+<g transform="translate(912 1632) scale(1.0000)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5Z"/><path d="M8 3v18m8-18v18M5 7h14M5 17h14"/></g>
+<text x="900" y="1677" text-anchor="middle" font-size="12">Margins</text>
+<g transform="translate(1000 1640) scale(0.6667)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h8v11H4Z"/><path d="M10 14h10v7H10Z"/></g>
+<g transform="translate(1022 1636) scale(0.8333)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h8v11H4Z"/><path d="M10 14h10v7H10Z"/></g>
+<g transform="translate(1048 1632) scale(1.0000)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h8v11H4Z"/><path d="M10 14h10v7H10Z"/></g>
+<text x="1036" y="1677" text-anchor="middle" font-size="12">Orientation</text>
+<g transform="translate(48 1736) scale(0.6667)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h7v14H3Zm11 0h7v14h-7Z"/><path d="M12 3v18"/></g>
+<g transform="translate(70 1732) scale(0.8333)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h7v14H3Zm11 0h7v14h-7Z"/><path d="M12 3v18"/></g>
+<g transform="translate(96 1728) scale(1.0000)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h7v14H3Zm11 0h7v14h-7Z"/><path d="M12 3v18"/></g>
+<text x="84" y="1773" text-anchor="middle" font-size="12">Gutter</text>
+<g transform="translate(184 1736) scale(0.6667)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v16H4Zm10 0h6v16h-6Z"/><path d="M6 8h2m-2 4h2m-2 4h2m8-8h2m-2 4h2m-2 4h2"/></g>
+<g transform="translate(206 1732) scale(0.8333)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v16H4Zm10 0h6v16h-6Z"/><path d="M6 8h2m-2 4h2m-2 4h2m8-8h2m-2 4h2m-2 4h2"/></g>
+<g transform="translate(232 1728) scale(1.0000)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v16H4Zm10 0h6v16h-6Z"/><path d="M6 8h2m-2 4h2m-2 4h2m8-8h2m-2 4h2m-2 4h2"/></g>
+<text x="220" y="1773" text-anchor="middle" font-size="12">Columns</text>
+<g transform="translate(320 1736) scale(0.6667)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v18H7Z"/><path d="M10 8h4m-4 4h4m-4 4h4"/></g>
+<g transform="translate(342 1732) scale(0.8333)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v18H7Z"/><path d="M10 8h4m-4 4h4m-4 4h4"/></g>
+<g transform="translate(368 1728) scale(1.0000)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v18H7Z"/><path d="M10 8h4m-4 4h4m-4 4h4"/></g>
+<text x="356" y="1773" text-anchor="middle" font-size="12">Single page</text>
+<g transform="translate(456 1736) scale(0.6667)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h9v14H3Zm9 0h9v14h-9Z"/></g>
+<g transform="translate(478 1732) scale(0.8333)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h9v14H3Zm9 0h9v14h-9Z"/></g>
+<g transform="translate(504 1728) scale(1.0000)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h9v14H3Zm9 0h9v14h-9Z"/></g>
+<text x="492" y="1773" text-anchor="middle" font-size="12">Facing pages</text>
+<g transform="translate(592 1736) scale(0.6667)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h6v7H4Zm10 0h6v7h-6ZM4 14h6v7H4Zm10 0h6v7h-6Z"/></g>
+<g transform="translate(614 1732) scale(0.8333)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h6v7H4Zm10 0h6v7h-6ZM4 14h6v7H4Zm10 0h6v7h-6Z"/></g>
+<g transform="translate(640 1728) scale(1.0000)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h6v7H4Zm10 0h6v7h-6ZM4 14h6v7H4Zm10 0h6v7h-6Z"/></g>
+<text x="628" y="1773" text-anchor="middle" font-size="12">Multiple pages</text>
+<g transform="translate(728 1736) scale(0.6667)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3Z"/><path d="M12 4v16"/><path d="M6 8h3m-3 4h3m6-4h3m-3 4h3"/></g>
+<g transform="translate(750 1732) scale(0.8333)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3Z"/><path d="M12 4v16"/><path d="M6 8h3m-3 4h3m6-4h3m-3 4h3"/></g>
+<g transform="translate(776 1728) scale(1.0000)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3Z"/><path d="M12 4v16"/><path d="M6 8h3m-3 4h3m6-4h3m-3 4h3"/></g>
+<text x="764" y="1773" text-anchor="middle" font-size="12">Sheet</text>
+<g transform="translate(864 1736) scale(0.6667)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16"/><path d="M12 7v5m-2-2 2 2 2-2"/><path d="M6 15h12v5H6Z"/></g>
+<g transform="translate(886 1732) scale(0.8333)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16"/><path d="M12 7v5m-2-2 2 2 2-2"/><path d="M6 15h12v5H6Z"/></g>
+<g transform="translate(912 1728) scale(1.0000)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16"/><path d="M12 7v5m-2-2 2 2 2-2"/><path d="M6 15h12v5H6Z"/></g>
+<text x="900" y="1773" text-anchor="middle" font-size="12">Space before</text>
+<g transform="translate(1000 1736) scale(0.6667)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v5H6Z"/><path d="M12 12v5m-2-2 2 2 2-2"/><path d="M4 20h16"/></g>
+<g transform="translate(1022 1732) scale(0.8333)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v5H6Z"/><path d="M12 12v5m-2-2 2 2 2-2"/><path d="M4 20h16"/></g>
+<g transform="translate(1048 1728) scale(1.0000)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v5H6Z"/><path d="M12 12v5m-2-2 2 2 2-2"/><path d="M4 20h16"/></g>
+<text x="1036" y="1773" text-anchor="middle" font-size="12">Space after</text>
+<g transform="translate(48 1832) scale(0.6667)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5Z"/><path d="M5 8h14"/><path d="M8 5.5h8"/></g>
+<g transform="translate(70 1828) scale(0.8333)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5Z"/><path d="M5 8h14"/><path d="M8 5.5h8"/></g>
+<g transform="translate(96 1824) scale(1.0000)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5Z"/><path d="M5 8h14"/><path d="M8 5.5h8"/></g>
+<text x="84" y="1869" text-anchor="middle" font-size="12">Running header</text>
+<g transform="translate(184 1832) scale(0.6667)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5Z"/><path d="M5 16h14"/><path d="M8 18.5h8"/></g>
+<g transform="translate(206 1828) scale(0.8333)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5Z"/><path d="M5 16h14"/><path d="M8 18.5h8"/></g>
+<g transform="translate(232 1824) scale(1.0000)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5Z"/><path d="M5 16h14"/><path d="M8 18.5h8"/></g>
+<text x="220" y="1869" text-anchor="middle" font-size="12">Running footer</text>
+<g transform="translate(320 1832) scale(0.6667)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5Z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></g>
+<g transform="translate(342 1828) scale(0.8333)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5Z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></g>
+<g transform="translate(368 1824) scale(1.0000)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5Z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></g>
+<text x="356" y="1869" text-anchor="middle" font-size="12">Preflight</text>
+<g transform="translate(456 1832) scale(0.6667)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v4H3M17 3v4h4M7 21v-4H3M17 21v-4h4"/></g>
+<g transform="translate(478 1828) scale(0.8333)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v4H3M17 3v4h4M7 21v-4H3M17 21v-4h4"/></g>
+<g transform="translate(504 1824) scale(1.0000)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v4H3M17 3v4h4M7 21v-4H3M17 21v-4h4"/></g>
+<text x="492" y="1869" text-anchor="middle" font-size="12">Crop marks</text>
+<g transform="translate(592 1832) scale(0.6667)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5Z"/><path d="M10.5 12.5v6m3-6v6M9 14.5h6m-6 2h6"/></g>
+<g transform="translate(614 1828) scale(0.8333)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5Z"/><path d="M10.5 12.5v6m3-6v6M9 14.5h6m-6 2h6"/></g>
+<g transform="translate(640 1824) scale(1.0000)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5Z"/><path d="M10.5 12.5v6m3-6v6M9 14.5h6m-6 2h6"/></g>
+<text x="628" y="1869" text-anchor="middle" font-size="12">Page numbering</text>
+<g transform="translate(728 1832) scale(0.6667)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6Z"/><path d="M3 8V4h4M21 8V4h-4M3 16v4h4m14-4v4h-4"/></g>
+<g transform="translate(750 1828) scale(0.8333)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6Z"/><path d="M3 8V4h4M21 8V4h-4M3 16v4h4m14-4v4h-4"/></g>
+<g transform="translate(776 1824) scale(1.0000)" color="#E4E8EF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6Z"/><path d="M3 8V4h4M21 8V4h-4M3 16v4h4m14-4v4h-4"/></g>
+<text x="764" y="1869" text-anchor="middle" font-size="12">Fit page</text>
+<rect x="28" y="1930" width="10" height="10" rx="2" fill="#E4E8EF"/>
+<text x="44" y="1940" font-size="11" fill="#B0BAC9">Default #E4E8EF</text>
+<rect x="198" y="1930" width="10" height="10" rx="2" fill="#80B4FF"/>
+<text x="214" y="1940" font-size="11" fill="#B0BAC9">Selected #80B4FF</text>
+<rect x="368" y="1930" width="10" height="10" rx="2" fill="#78D99E"/>
+<text x="384" y="1940" font-size="11" fill="#B0BAC9">Accept #78D99E</text>
+<rect x="538" y="1930" width="10" height="10" rx="2" fill="#FF949E"/>
+<text x="554" y="1940" font-size="11" fill="#B0BAC9">Reject #FF949E</text>
+<rect x="708" y="1930" width="10" height="10" rx="2" fill="#F3C06B"/>
+<text x="724" y="1940" font-size="11" fill="#B0BAC9">Warning #F3C06B</text>
+<rect x="878" y="1930" width="10" height="10" rx="2" fill="#7B8494"/>
+<text x="894" y="1940" font-size="11" fill="#B0BAC9">Disabled #7B8494</text>
 </g></svg>

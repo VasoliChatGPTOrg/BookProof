@@ -1231,6 +1231,212 @@
         "M6 11l6 6 6-6"
       ],
       "purpose": "Open the whole gallery under its strip."
+    },
+    {
+      "id": "print",
+      "label": "Print",
+      "group": "print",
+      "paths": [
+        "M7 8V3h10v5",
+        "M7 17H4V9a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v8h-3",
+        "M7 14h10v7H7Z"
+      ],
+      "purpose": "Send the typeset book to a printer."
+    },
+    {
+      "id": "pdf-export",
+      "label": "Export PDF",
+      "group": "print",
+      "paths": [
+        "M12 21H6V3h8l4 4v6",
+        "M14 3v4h4",
+        "M17 15v6m-3-3 3 3 3-3"
+      ],
+      "purpose": "Write the typeset book as a PDF file."
+    },
+    {
+      "id": "print-profile",
+      "label": "Print profile",
+      "group": "print",
+      "paths": [
+        "M5 3h14v18H5Z",
+        "M8 9h8m-8 6h8",
+        "M10 7.5v3m4 3v3"
+      ],
+      "purpose": "Named set of print and conversion settings."
+    },
+    {
+      "id": "print-paper",
+      "label": "Paper size",
+      "group": "print",
+      "paths": [
+        "M8 3h11v18H8Z",
+        "M4 5v14",
+        "M2.5 6.5 4 5l1.5 1.5m-3 11L4 19l1.5-1.5"
+      ],
+      "purpose": "Trim size of the printed page."
+    },
+    {
+      "id": "print-margins",
+      "label": "Margins",
+      "group": "print",
+      "paths": [
+        "M5 3h14v18H5Z",
+        "M8 3v18m8-18v18M5 7h14M5 17h14"
+      ],
+      "purpose": "Page margins around the text block."
+    },
+    {
+      "id": "print-orientation",
+      "label": "Orientation",
+      "group": "print",
+      "paths": [
+        "M4 3h8v11H4Z",
+        "M10 14h10v7H10Z"
+      ],
+      "purpose": "Portrait or landscape page."
+    },
+    {
+      "id": "print-gutter",
+      "label": "Gutter",
+      "group": "print",
+      "paths": [
+        "M3 5h7v14H3Zm11 0h7v14h-7Z",
+        "M12 3v18"
+      ],
+      "purpose": "Inner binding margin between facing pages."
+    },
+    {
+      "id": "print-columns",
+      "label": "Columns",
+      "group": "print",
+      "paths": [
+        "M4 4h6v16H4Zm10 0h6v16h-6Z",
+        "M6 8h2m-2 4h2m-2 4h2m8-8h2m-2 4h2m-2 4h2"
+      ],
+      "purpose": "Text columns on a printed page."
+    },
+    {
+      "id": "print-single",
+      "label": "Single page",
+      "group": "print",
+      "paths": [
+        "M7 3h10v18H7Z",
+        "M10 8h4m-4 4h4m-4 4h4"
+      ],
+      "purpose": "Preview one page at a time."
+    },
+    {
+      "id": "print-spread",
+      "label": "Facing pages",
+      "group": "print",
+      "paths": [
+        "M3 5h9v14H3Zm9 0h9v14h-9Z"
+      ],
+      "purpose": "Preview facing pages as a spread."
+    },
+    {
+      "id": "print-grid",
+      "label": "Multiple pages",
+      "group": "print",
+      "paths": [
+        "M4 3h6v7H4Zm10 0h6v7h-6ZM4 14h6v7H4Zm10 0h6v7h-6Z"
+      ],
+      "purpose": "Preview several pages at once."
+    },
+    {
+      "id": "print-sheet",
+      "label": "Sheet",
+      "group": "print",
+      "paths": [
+        "M3 4h18v16H3Z",
+        "M12 4v16",
+        "M6 8h3m-3 4h3m6-4h3m-3 4h3"
+      ],
+      "purpose": "Physical sheet with imposed pages."
+    },
+    {
+      "id": "print-space-before",
+      "label": "Space before",
+      "group": "print",
+      "paths": [
+        "M4 4h16",
+        "M12 7v5m-2-2 2 2 2-2",
+        "M6 15h12v5H6Z"
+      ],
+      "purpose": "Space above a paragraph."
+    },
+    {
+      "id": "print-space-after",
+      "label": "Space after",
+      "group": "print",
+      "paths": [
+        "M6 4h12v5H6Z",
+        "M12 12v5m-2-2 2 2 2-2",
+        "M4 20h16"
+      ],
+      "purpose": "Space below a paragraph."
+    },
+    {
+      "id": "print-header",
+      "label": "Running header",
+      "group": "print",
+      "paths": [
+        "M5 3h14v18H5Z",
+        "M5 8h14",
+        "M8 5.5h8"
+      ],
+      "purpose": "Running header of printed pages."
+    },
+    {
+      "id": "print-footer",
+      "label": "Running footer",
+      "group": "print",
+      "paths": [
+        "M5 3h14v18H5Z",
+        "M5 16h14",
+        "M8 18.5h8"
+      ],
+      "purpose": "Running footer of printed pages."
+    },
+    {
+      "id": "print-preflight",
+      "label": "Preflight",
+      "group": "print",
+      "paths": [
+        "M5 3h14v18H5Z",
+        "M8.5 12.5l2.5 2.5 4.5-5"
+      ],
+      "purpose": "Check the output before printing or export."
+    },
+    {
+      "id": "crop-marks",
+      "label": "Crop marks",
+      "group": "print",
+      "paths": [
+        "M7 3v4H3M17 3v4h4M7 21v-4H3M17 21v-4h4"
+      ],
+      "purpose": "Trim marks on the printed sheet."
+    },
+    {
+      "id": "page-number",
+      "label": "Page numbering",
+      "group": "print",
+      "paths": [
+        "M5 3h14v18H5Z",
+        "M10.5 12.5v6m3-6v6M9 14.5h6m-6 2h6"
+      ],
+      "purpose": "Printed page numbers."
+    },
+    {
+      "id": "fit-page",
+      "label": "Fit page",
+      "group": "print",
+      "paths": [
+        "M6 3h12v18H6Z",
+        "M3 8V4h4M21 8V4h-4M3 16v4h4m14-4v4h-4"
+      ],
+      "purpose": "Scale the preview so a whole page is visible."
     }
   ]
 }

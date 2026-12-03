@@ -8232,4 +8232,499 @@ Suggestion: {4}</value>
   <data name="WorkspaceRibbonPreview" xml:space="preserve">
     <value>Ribbon preview of the selected tab</value>
   </data>
+  <data name="PrintCommandProfile" xml:space="preserve">
+    <value>Print profile</value>
+  </data>
+  <data name="PrintCommandProfileSave" xml:space="preserve">
+    <value>Save print profile</value>
+  </data>
+  <data name="PrintCommandProfileNew" xml:space="preserve">
+    <value>New print profile</value>
+  </data>
+  <data name="PrintCommandProfileDuplicate" xml:space="preserve">
+    <value>Duplicate print profile</value>
+  </data>
+  <data name="PrintCommandProfileExport" xml:space="preserve">
+    <value>Export print profile</value>
+  </data>
+  <data name="PrintCommandPaper" xml:space="preserve">
+    <value>Paper size</value>
+  </data>
+  <data name="PrintCommandMargins" xml:space="preserve">
+    <value>Margins</value>
+  </data>
+  <data name="PrintCommandOrientation" xml:space="preserve">
+    <value>Orientation</value>
+  </data>
+  <data name="PrintCommandPageSetup" xml:space="preserve">
+    <value>Advanced page setup</value>
+  </data>
+  <data name="PrintCommandSections" xml:space="preserve">
+    <value>Chapter and section breaks</value>
+  </data>
+  <data name="PrintCommandBindingEdge" xml:space="preserve">
+    <value>Binding edge</value>
+  </data>
+  <data name="PrintCommandGutter" xml:space="preserve">
+    <value>Gutter</value>
+  </data>
+  <data name="PrintCommandColumns" xml:space="preserve">
+    <value>Columns</value>
+  </data>
+  <data name="PrintCommandColumnGap" xml:space="preserve">
+    <value>Column gap</value>
+  </data>
+  <data name="PrintCommandViewSingle" xml:space="preserve">
+    <value>Single page</value>
+  </data>
+  <data name="PrintCommandViewFacing" xml:space="preserve">
+    <value>Facing pages</value>
+  </data>
+  <data name="PrintCommandViewMultiple" xml:space="preserve">
+    <value>Multiple pages</value>
+  </data>
+  <data name="PrintCommandFitPage" xml:space="preserve">
+    <value>Fit page</value>
+  </data>
+  <data name="PrintCommandPreviousPage" xml:space="preserve">
+    <value>Previous printed page</value>
+  </data>
+  <data name="PrintCommandNextPage" xml:space="preserve">
+    <value>Next printed page</value>
+  </data>
+  <data name="PrintCommandActualSize" xml:space="preserve">
+    <value>Actual size</value>
+  </data>
+  <data name="PrintCommandMarginGuides" xml:space="preserve">
+    <value>Margin guides</value>
+  </data>
+  <data name="PrintCommandPageOffsets" xml:space="preserve">
+    <value>Page offsets</value>
+  </data>
+  <data name="PrintCommandInspector" xml:space="preserve">
+    <value>Print settings inspector</value>
+  </data>
+  <data name="PrintCommandFontFamily" xml:space="preserve">
+    <value>Print font</value>
+  </data>
+  <data name="PrintCommandFontSize" xml:space="preserve">
+    <value>Print font size</value>
+  </data>
+  <data name="PrintCommandFontGrow" xml:space="preserve">
+    <value>Increase print font size</value>
+  </data>
+  <data name="PrintCommandFontShrink" xml:space="preserve">
+    <value>Decrease print font size</value>
+  </data>
+  <data name="PrintCommandFontOptions" xml:space="preserve">
+    <value>Font scale, families and embedding</value>
+  </data>
+  <data name="PrintCommandAlignLeft" xml:space="preserve">
+    <value>Print alignment: left</value>
+  </data>
+  <data name="PrintCommandAlignCenter" xml:space="preserve">
+    <value>Print alignment: center</value>
+  </data>
+  <data name="PrintCommandAlignRight" xml:space="preserve">
+    <value>Print alignment: right</value>
+  </data>
+  <data name="PrintCommandAlignJustify" xml:space="preserve">
+    <value>Print alignment: justify</value>
+  </data>
+  <data name="PrintCommandFirstLineIndent" xml:space="preserve">
+    <value>Print first-line indent</value>
+  </data>
+  <data name="PrintCommandParagraphSettings" xml:space="preserve">
+    <value>Print paragraph settings</value>
+  </data>
+  <data name="PrintCommandLineHeight" xml:space="preserve">
+    <value>Print line height</value>
+  </data>
+  <data name="PrintCommandSpaceBefore" xml:space="preserve">
+    <value>Print space before</value>
+  </data>
+  <data name="PrintCommandSpaceAfter" xml:space="preserve">
+    <value>Print space after</value>
+  </data>
+  <data name="PrintCommandHyphenation" xml:space="preserve">
+    <value>Hyphenation</value>
+  </data>
+  <data name="PrintCommandKeepWithNext" xml:space="preserve">
+    <value>Keep with next</value>
+  </data>
+  <data name="PrintCommandKeepTogether" xml:space="preserve">
+    <value>Keep together</value>
+  </data>
+  <data name="PrintCommandBreakLongWords" xml:space="preserve">
+    <value>Break long words</value>
+  </data>
+  <data name="PrintCommandWidowsOrphans" xml:space="preserve">
+    <value>Widow and orphan control</value>
+  </data>
+  <data name="PrintCommandCss" xml:space="preserve">
+    <value>Print CSS</value>
+  </data>
+  <data name="PrintCommandSourceStyles" xml:space="preserve">
+    <value>Preserve source styles</value>
+  </data>
+  <data name="PrintCommandFilterStyles" xml:space="preserve">
+    <value>Filter styles</value>
+  </data>
+  <data name="PrintCommandCompare" xml:space="preserve">
+    <value>Before and after</value>
+  </data>
+  <data name="PrintCommandPunctuation" xml:space="preserve">
+    <value>Punctuation normalization</value>
+  </data>
+  <data name="PrintCommandTransliterate" xml:space="preserve">
+    <value>Transliteration</value>
+  </data>
+  <data name="PrintCommandInputEncoding" xml:space="preserve">
+    <value>Input encoding</value>
+  </data>
+  <data name="PrintCommandHeuristics" xml:space="preserve">
+    <value>Heuristic processing</value>
+  </data>
+  <data name="PrintCommandHeuristicsEnable" xml:space="preserve">
+    <value>Enable heuristic processing</value>
+  </data>
+  <data name="PrintCommandUnwrapLines" xml:space="preserve">
+    <value>Unwrap lines</value>
+  </data>
+  <data name="PrintCommandDehyphenate" xml:space="preserve">
+    <value>Remove line-end hyphens</value>
+  </data>
+  <data name="PrintCommandDetectHeadings" xml:space="preserve">
+    <value>Detect headings</value>
+  </data>
+  <data name="PrintCommandDetectChapters" xml:space="preserve">
+    <value>Detect chapters</value>
+  </data>
+  <data name="PrintCommandPageBreakRules" xml:space="preserve">
+    <value>Page break rules</value>
+  </data>
+  <data name="PrintCommandFirstImage" xml:space="preserve">
+    <value>First image and alternative text</value>
+  </data>
+  <data name="PrintCommandFakeMargins" xml:space="preserve">
+    <value>Remove fake margins</value>
+  </data>
+  <data name="PrintCommandTextRules" xml:space="preserve">
+    <value>Text transform rules</value>
+  </data>
+  <data name="PrintCommandCssRules" xml:space="preserve">
+    <value>CSS transform rules</value>
+  </data>
+  <data name="PrintCommandHtmlRules" xml:space="preserve">
+    <value>HTML transform rules</value>
+  </data>
+  <data name="PrintCommandAddRule" xml:space="preserve">
+    <value>Add transform rule</value>
+  </data>
+  <data name="PrintCommandAllRules" xml:space="preserve">
+    <value>All transform rules</value>
+  </data>
+  <data name="PrintCommandCompareChanges" xml:space="preserve">
+    <value>Compare preparation changes</value>
+  </data>
+  <data name="PrintCommandInspectChanges" xml:space="preserve">
+    <value>Inspect preparation changes</value>
+  </data>
+  <data name="PrintCommandResetPreparation" xml:space="preserve">
+    <value>Reset conversion options</value>
+  </data>
+  <data name="PrintCommandDiagnostics" xml:space="preserve">
+    <value>Conversion diagnostics</value>
+  </data>
+  <data name="PrintCommandCover" xml:space="preserve">
+    <value>Print cover</value>
+  </data>
+  <data name="PrintCommandCoverMode" xml:space="preserve">
+    <value>Cover mode</value>
+  </data>
+  <data name="PrintCommandMetadataOverrides" xml:space="preserve">
+    <value>Metadata overrides</value>
+  </data>
+  <data name="PrintCommandMetadataPage" xml:space="preserve">
+    <value>Metadata page</value>
+  </data>
+  <data name="PrintCommandContents" xml:space="preserve">
+    <value>Printed contents</value>
+  </data>
+  <data name="PrintCommandTocPlacement" xml:space="preserve">
+    <value>Contents placement</value>
+  </data>
+  <data name="PrintCommandTocDetection" xml:space="preserve">
+    <value>Contents detection</value>
+  </data>
+  <data name="PrintCommandIndex" xml:space="preserve">
+    <value>Printed index</value>
+  </data>
+  <data name="PrintCommandHeader" xml:space="preserve">
+    <value>Running header</value>
+  </data>
+  <data name="PrintCommandFooter" xml:space="preserve">
+    <value>Running footer</value>
+  </data>
+  <data name="PrintCommandRunningTemplates" xml:space="preserve">
+    <value>Header and footer templates</value>
+  </data>
+  <data name="PrintCommandPageNumbering" xml:space="preserve">
+    <value>Page numbering</value>
+  </data>
+  <data name="PrintCommandFootnotes" xml:space="preserve">
+    <value>Print footnotes</value>
+  </data>
+  <data name="PrintCommandDocument" xml:space="preserve">
+    <value>Print</value>
+  </data>
+  <data name="PrintCommandExportPdf" xml:space="preserve">
+    <value>Export PDF</value>
+  </data>
+  <data name="PrintCommandPdfFormat" xml:space="preserve">
+    <value>PDF format</value>
+  </data>
+  <data name="PrintCommandPdfOptions" xml:space="preserve">
+    <value>PDF options</value>
+  </data>
+  <data name="PrintCommandSheetSize" xml:space="preserve">
+    <value>Sheet size</value>
+  </data>
+  <data name="PrintCommandImposition" xml:space="preserve">
+    <value>Imposition</value>
+  </data>
+  <data name="PrintCommandDuplex" xml:space="preserve">
+    <value>Duplex</value>
+  </data>
+  <data name="PrintCommandSheetOrientation" xml:space="preserve">
+    <value>Sheet orientation</value>
+  </data>
+  <data name="PrintCommandSheetSettings" xml:space="preserve">
+    <value>Sheet settings</value>
+  </data>
+  <data name="PrintCommandPageRange" xml:space="preserve">
+    <value>Page range</value>
+  </data>
+  <data name="PrintCommandCopies" xml:space="preserve">
+    <value>Copies</value>
+  </data>
+  <data name="PrintCommandCropMarks" xml:space="preserve">
+    <value>Crop marks</value>
+  </data>
+  <data name="PrintCommandBleed" xml:space="preserve">
+    <value>Bleed and printer margins</value>
+  </data>
+  <data name="PrintCommandViewLogical" xml:space="preserve">
+    <value>Logical pages</value>
+  </data>
+  <data name="PrintCommandViewSheet" xml:space="preserve">
+    <value>Sheet preview</value>
+  </data>
+  <data name="PrintCommandPreflight" xml:space="preserve">
+    <value>Preflight</value>
+  </data>
+  <data name="PrintCommandConversionReport" xml:space="preserve">
+    <value>Conversion report</value>
+  </data>
+  <data name="PrintCommandMarkLinks" xml:space="preserve">
+    <value>Mark PDF links</value>
+  </data>
+  <data name="PrintCommandAdvancedPdf" xml:space="preserve">
+    <value>Advanced PDF settings</value>
+  </data>
+  <data name="PrintGroupProfile" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="PrintGroupPageSetup" xml:space="preserve">
+    <value>Page setup</value>
+  </data>
+  <data name="PrintGroupBinding" xml:space="preserve">
+    <value>Binding</value>
+  </data>
+  <data name="PrintGroupColumns" xml:space="preserve">
+    <value>Columns</value>
+  </data>
+  <data name="PrintGroupPreview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="PrintGroupSettings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="PrintGroupFonts" xml:space="preserve">
+    <value>Fonts</value>
+  </data>
+  <data name="PrintGroupAlignment" xml:space="preserve">
+    <value>Alignment</value>
+  </data>
+  <data name="PrintGroupSpacing" xml:space="preserve">
+    <value>Spacing</value>
+  </data>
+  <data name="PrintGroupTextFlow" xml:space="preserve">
+    <value>Text flow</value>
+  </data>
+  <data name="PrintGroupCss" xml:space="preserve">
+    <value>CSS and styles</value>
+  </data>
+  <data name="PrintGroupText" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="PrintGroupHeuristics" xml:space="preserve">
+    <value>Heuristics</value>
+  </data>
+  <data name="PrintGroupStructure" xml:space="preserve">
+    <value>Structure</value>
+  </data>
+  <data name="PrintGroupTransform" xml:space="preserve">
+    <value>Transform</value>
+  </data>
+  <data name="PrintGroupReview" xml:space="preserve">
+    <value>Review</value>
+  </data>
+  <data name="PrintGroupCover" xml:space="preserve">
+    <value>Cover</value>
+  </data>
+  <data name="PrintGroupContents" xml:space="preserve">
+    <value>Contents and index</value>
+  </data>
+  <data name="PrintGroupRunning" xml:space="preserve">
+    <value>Running matter</value>
+  </data>
+  <data name="PrintGroupOutput" xml:space="preserve">
+    <value>Output</value>
+  </data>
+  <data name="PrintGroupSheet" xml:space="preserve">
+    <value>Sheet and binding</value>
+  </data>
+  <data name="PrintGroupRange" xml:space="preserve">
+    <value>Output range</value>
+  </data>
+  <data name="PrintGroupPreflight" xml:space="preserve">
+    <value>Preflight</value>
+  </data>
+  <data name="PrintTabPageLayout" xml:space="preserve">
+    <value>Page Layout</value>
+  </data>
+  <data name="PrintTabTypesetting" xml:space="preserve">
+    <value>Typography</value>
+  </data>
+  <data name="PrintTabPreparation" xml:space="preserve">
+    <value>Preparation</value>
+  </data>
+  <data name="PrintTabBookMatter" xml:space="preserve">
+    <value>Book Matter</value>
+  </data>
+  <data name="PrintTabPrintOutput" xml:space="preserve">
+    <value>Print Output</value>
+  </data>
+  <data name="PrintCategory" xml:space="preserve">
+    <value>Print</value>
+  </data>
+  <data name="PrintLabelSections" xml:space="preserve">
+    <value>Sections</value>
+  </data>
+  <data name="PrintLabelBindingEdge" xml:space="preserve">
+    <value>Edge</value>
+  </data>
+  <data name="PrintLabelInspector" xml:space="preserve">
+    <value>Inspector</value>
+  </data>
+  <data name="PrintLabelPageOffsets" xml:space="preserve">
+    <value>Offsets</value>
+  </data>
+  <data name="PrintLabelFontFamily" xml:space="preserve">
+    <value>Font</value>
+  </data>
+  <data name="PrintLabelFontSize" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="PrintLabelFontOptions" xml:space="preserve">
+    <value>Font options</value>
+  </data>
+  <data name="PrintLabelFirstLineIndent" xml:space="preserve">
+    <value>Indent</value>
+  </data>
+  <data name="PrintLabelLineHeight" xml:space="preserve">
+    <value>Line height</value>
+  </data>
+  <data name="PrintLabelKeepWithNext" xml:space="preserve">
+    <value>Keep next</value>
+  </data>
+  <data name="PrintLabelSourceStyles" xml:space="preserve">
+    <value>Source styles</value>
+  </data>
+  <data name="PrintLabelPunctuation" xml:space="preserve">
+    <value>Punctuation</value>
+  </data>
+  <data name="PrintLabelTransliterate" xml:space="preserve">
+    <value>Transliterate</value>
+  </data>
+  <data name="PrintLabelHeuristics" xml:space="preserve">
+    <value>Heuristics</value>
+  </data>
+  <data name="PrintLabelHeuristicsEnable" xml:space="preserve">
+    <value>Enable</value>
+  </data>
+  <data name="PrintLabelUnwrapLines" xml:space="preserve">
+    <value>Unwrap</value>
+  </data>
+  <data name="PrintLabelDehyphenate" xml:space="preserve">
+    <value>Dehyphenate</value>
+  </data>
+  <data name="PrintLabelDetectHeadings" xml:space="preserve">
+    <value>Headings</value>
+  </data>
+  <data name="PrintLabelDetectChapters" xml:space="preserve">
+    <value>Chapters</value>
+  </data>
+  <data name="PrintLabelPageBreakRules" xml:space="preserve">
+    <value>Breaks</value>
+  </data>
+  <data name="PrintLabelTextRules" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="PrintLabelCssRules" xml:space="preserve">
+    <value>CSS</value>
+  </data>
+  <data name="PrintLabelHtmlRules" xml:space="preserve">
+    <value>HTML</value>
+  </data>
+  <data name="PrintLabelAddRule" xml:space="preserve">
+    <value>Add rule</value>
+  </data>
+  <data name="PrintLabelCompareChanges" xml:space="preserve">
+    <value>Compare changes</value>
+  </data>
+  <data name="PrintLabelCover" xml:space="preserve">
+    <value>Cover</value>
+  </data>
+  <data name="PrintLabelMetadataOverrides" xml:space="preserve">
+    <value>Metadata</value>
+  </data>
+  <data name="PrintLabelContents" xml:space="preserve">
+    <value>Contents</value>
+  </data>
+  <data name="PrintLabelTocPlacement" xml:space="preserve">
+    <value>Placement</value>
+  </data>
+  <data name="PrintLabelTocDetection" xml:space="preserve">
+    <value>Detection</value>
+  </data>
+  <data name="PrintLabelHeader" xml:space="preserve">
+    <value>Header</value>
+  </data>
+  <data name="PrintLabelFooter" xml:space="preserve">
+    <value>Footer</value>
+  </data>
+  <data name="PrintLabelRunningTemplates" xml:space="preserve">
+    <value>Templates</value>
+  </data>
+  <data name="PrintLabelPaper" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="PrintLabelSheetOrientation" xml:space="preserve">
+    <value>Orientation</value>
+  </data>
+  <data name="PrintLabelHyphenation" xml:space="preserve">
+    <value>Hyphenation</value>
+  </data>
 </root>
