@@ -103,6 +103,17 @@ internal sealed partial class GuiSuite
         return ( studio, original, revision );
     }
 
+    /// <summary>The corpus books in Compare with the scan loaded and its text layer read, both for the workspace and for the checks.</summary>
+    private ( StudioWindow Studio, Book Original, Book Revision, PdfTextLayer Scan ) OpenKantCorpusWithScan( string directory, string originalName )
+    {
+        var ( studio, original, revision ) = OpenKantCorpus( directory, originalName );
+        var pdf = File.ReadAllBytes( Path.Combine( directory, KantCorpus[ 2 ].Name ) );
+        var load = studio.LoadLivePdfAsync( pdf, KantCorpus[ 2 ].Name );
+        PumpCorpus( () => load );
+        PumpCorpus( () => studio.PdfTextTask );
+        return ( studio, original, revision, PdfTextReader.Read( [ .. pdf ], default ) );
+    }
+
     /// <summary>The share of a passage's longer words that occur on a scan page or the pages beside it.</summary>
     private static double ScanPageShare( PdfTextLayer scan, int page, string passage )
     {
@@ -248,12 +259,7 @@ internal sealed partial class GuiSuite
             Test( $"Kant corpus: the scan and {name} follow each other by the scan's text layer",
                 () =>
             {
-                var ( studio, original, _ ) = OpenKantCorpus( directory, name );
-                var pdf = File.ReadAllBytes( Path.Combine( directory, KantCorpus[ 2 ].Name ) );
-                var scan = PdfTextReader.Read( [ .. pdf ], default );
-                var load = studio.LoadLivePdfAsync( pdf, KantCorpus[ 2 ].Name );
-                PumpCorpus( () => load );
-                PumpCorpus( () => studio.PdfTextTask );
+                var ( studio, original, _, scan ) = OpenKantCorpusWithScan( directory, name );
                 Execute( studio, "mode-compare", "three-way", "sync-pdf-original", "sync-locked" );
                 foreach ( var share in shares )
                 {
@@ -297,5 +303,7 @@ internal sealed partial class GuiSuite
                 studio.CloseTestSession();
             } );
         }
+
+        KantWorkflowChecks( directory );
     }
 }

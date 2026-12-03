@@ -2,16 +2,31 @@ using System.Globalization;
 
 internal sealed partial class GuiSuite
 {
+    /// <summary>Runs a check that changes the interface language, then restores the thread cultures and removes the saved choice.</summary>
+    private void WithInterfaceLanguageRestored( Action check )
+    {
+        var interfaceCulture = CultureInfo.CurrentUICulture;
+        var defaultInterfaceCulture = CultureInfo.DefaultThreadCurrentUICulture;
+        try
+        {
+            check();
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = interfaceCulture;
+            CultureInfo.DefaultThreadCurrentUICulture = defaultInterfaceCulture;
+            File.Delete( Path.Combine( temp, "interface-language.json" ) );
+        }
+    }
+
     private void InterfaceLanguageChecks()
     {
         Test( "Choosing the interface language shows the open workspace in it at once, keeping its session, drafts and state, and saves the choice for the next start",
             () =>
         {
-            var interfaceCulture = CultureInfo.CurrentUICulture;
-            var defaultInterfaceCulture = CultureInfo.DefaultThreadCurrentUICulture;
             var serbian = CultureInfo.GetCultureInfo( InterfaceLanguageSetting.SerbianLatinTag );
             string Home( StudioWindow window ) => ( string ) window.Ribbon.Items.OfType<TabItem>().Single( item => item.Tag is StudioRibbonTab.Home ).Header!;
-            try
+            WithInterfaceLanguageRestored( () =>
             {
                 var studio = OpenStudio();
                 var setting = studio.UiLanguage;
@@ -38,13 +53,7 @@ internal sealed partial class GuiSuite
                     && ReferenceEquals( english.Session, session ) && buffer.Draft == draft,
                     "The workspace did not return to English with its draft" );
                 english.CloseTestSession();
-            }
-            finally
-            {
-                CultureInfo.CurrentUICulture = interfaceCulture;
-                CultureInfo.DefaultThreadCurrentUICulture = defaultInterfaceCulture;
-                File.Delete( Path.Combine( temp, "interface-language.json" ) );
-            }
+            } );
         } );
 
         Test( "The interface language is saved per user and applies English or Serbian text at the next start without changing the book language or bytes",
