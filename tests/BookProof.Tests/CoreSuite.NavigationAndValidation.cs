@@ -566,10 +566,15 @@ internal sealed partial class CoreSuite
             var saved = new WorkspaceState
             {
                 InspectorHidden = true,
+                EditingArrangement = EditingArrangement.Proofreading,
                 TwoWayPaneWeights = [ 2, 3 ],
                 ThreeWayPaneWeights = [ 1, 2, 3 ]
             };
             var clean = WorkspaceState.Restore( saved, null, book, false );
+            Check( clean.EditingArrangement == EditingArrangement.Proofreading && WorkspaceState.Restore( new()
+            {
+                EditingArrangement = ( EditingArrangement ) 99
+            }, null, book, false ).EditingArrangement == EditingArrangement.Editing, "The editing arrangement was not kept or an unknown one was accepted" );
             Check( clean.InspectorHidden && Math.Abs( clean.TwoWayPaneWeights[ 0 ] - .4 ) < 1e-9 && Math.Abs( clean.ThreeWayPaneWeights[ 2 ] - .5 ) < 1e-9 );
             var project = new ReviewProject
             {
@@ -581,6 +586,7 @@ internal sealed partial class CoreSuite
             {
                 await project.SaveAsync( path );
                 var loaded = await ReviewProject.LoadAsync( path );
+                Check( loaded.Workspace.EditingArrangement == EditingArrangement.Proofreading, "The editing arrangement did not survive the project file" );
                 Check( loaded.Workspace.InspectorHidden && loaded.Workspace.TwoWayPaneWeights.SequenceEqual( clean.TwoWayPaneWeights ) && loaded.Workspace.ThreeWayPaneWeights.SequenceEqual( clean.ThreeWayPaneWeights ) );
                 saved.TwoWayPaneWeights = [ double.NaN, 1 ];
                 saved.ThreeWayPaneWeights = [ 0, - 1, 2 ];

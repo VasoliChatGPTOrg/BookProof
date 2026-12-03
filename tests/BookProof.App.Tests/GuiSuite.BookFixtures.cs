@@ -58,6 +58,18 @@ internal sealed partial class GuiSuite
             .OfType<Button>()
             .Single( ( ( Control ) Find<ContentControl>( studio, "StudioStyleGallery" ).Content! ).GetLogicalDescendants().Contains );
 
+    /// <summary>Opens the expanded style gallery of Home's Active style group and returns the group, the gallery and its panel.</summary>
+    private static ( Control Group, Flyout Gallery, Control Panel ) ExpandHomeStyleGallery( StudioWindow studio )
+    {
+        var group = OpenRibbonGroup( SelectRibbonPage( studio, StudioRibbonTab.Home ), UiText.RibbonActiveStyle );
+        studio.UpdateLayout();
+        var expand = group.GetVisualDescendants().OfType<Button>().Single( button => button.Tag is Flyout );
+        var gallery = ( Flyout ) expand.Tag!;
+        expand.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        Dispatcher.UIThread.RunJobs();
+        return ( group, gallery, ( Control ) gallery.Content! );
+    }
+
     private static void ClickStyleGalleryCard( StudioWindow studio, string styleId )
     {
         StyleGalleryCard( studio, styleId ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );

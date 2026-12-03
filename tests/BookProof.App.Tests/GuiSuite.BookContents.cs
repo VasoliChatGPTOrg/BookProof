@@ -1,3 +1,4 @@
+using Avalonia.LogicalTree;
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 
@@ -76,6 +77,42 @@ internal sealed partial class GuiSuite
         Check( Sides().SequenceEqual( [ BookSide.Original ] ) && caption.Text == original.Name.ToUpper( System.Globalization.CultureInfo.CurrentUICulture ) && Marked()?.Location.Path == studio.State.ActivePath,
             $"The comparison does not list the active source: {caption.Text} · {string.Join( ",", Sides() )}" );
         Check( booksPreserved(), "Reading contents changed a book" );
+        studio.CloseTestSession();
+    } );
+
+    private void HomeQuickStyleGallery() => Test( "The Home quick gallery previews a style without editing, rolls the preview back and applies the chosen style like the Styles gallery",
+        () =>
+    {
+        var studio = OpenRevision( Sample( "revision.epub" ) );
+        studio.SelectParagraph( studio.Session.Open( BookSide.Revision, "book.xhtml" ), 1 );
+        var ( home, expanded, panel ) = ExpandHomeStyleGallery( studio );
+        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+        expanded.Hide();
+        Dispatcher.UIThread.RunJobs();
+        var quick = ( Control ) Find<ContentControl>( studio, "StudioQuickStyleGallery" ).Content!;
+        var cards = quick.GetLogicalDescendants().OfType<Button>().Where( card => card.Classes.Contains( "studio-style-card" ) ).ToArray();
+        var viewport = cards[ 0 ].FindAncestorOfType<ScrollViewer>()!;
+        Check( home.GetVisualDescendants().Contains( viewport ) && viewport.Bounds.Width == StudioLayout.Number( "StyleGallery.Quick.Width", studio ), "Home does not show the quick gallery at its whole-card width" );
+
+        // Focusing a card of the expanded gallery previews it on the selected paragraph; closing without a choice restores it.
+        SelectableTextBlock Paragraph() => studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().ElementAt( 1 );
+        var size = Paragraph().FontSize;
+        var draft = buffer.Draft;
+        ( _, expanded, panel ) = ExpandHomeStyleGallery( studio );
+        var heading = panel.GetLogicalDescendants().OfType<Button>().Single( card => card.Tag as string == "select-style:heading-2" );
+        Check( heading.Focus(), "A gallery card cannot take the focus" );
+        Dispatcher.UIThread.RunJobs();
+        Check( Paragraph().FontSize > size && buffer.Draft == draft && !buffer.Modified, "The preview did not show on the paragraph or it edited the document" );
+        expanded.Hide();
+        Dispatcher.UIThread.RunJobs();
+        Check( Paragraph().FontSize == size && buffer.Draft == draft, "Closing the gallery without a choice left the preview" );
+
+        // The quick card applies the same command as the Styles gallery card.
+        cards.Single( card => studio.Commands[ "select-style:heading-2" ].Contains( card ) ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        Pump( studio.CommandTask );
+        Check( studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft.Contains( "bp-heading-2", StringComparison.Ordinal ), "The quick gallery did not apply the style: " + studio.GlobalStatus.Text );
+        SelectRibbonPage( studio, StudioRibbonTab.Styles );
+        Check( StyleGalleryCard( studio, "heading-2" ).Classes.Contains( "selected" ), "The Styles gallery does not show the style applied from Home" );
         studio.CloseTestSession();
     } );
 }

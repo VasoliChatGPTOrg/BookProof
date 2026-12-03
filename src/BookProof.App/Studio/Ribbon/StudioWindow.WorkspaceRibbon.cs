@@ -180,8 +180,16 @@ public sealed partial class StudioWindow
     private sealed record LayoutChoice( string Id, string Title, bool Navigator, int Editors, bool Inspector, bool Bottom );
 
     private const string EditingLayout = "layout-edit";
-    // The editing workspace has several arrangements; the comparison workspaces are identified by the workspace state.
-    private string _editingLayout = EditingLayout;
+
+    // The editing workspace has several arrangements, kept with the project; comparisons are identified by their sources.
+    private static readonly ( EditingArrangement Arrangement, string Command )[] EditingArrangements =
+    [
+        ( EditingArrangement.Editing, EditingLayout ), ( EditingArrangement.Reading, "layout-reading" ), ( EditingArrangement.SourceEditing, "layout-source" ),
+        ( EditingArrangement.Proofreading, "layout-proofreading" ), ( EditingArrangement.Validation, "layout-validation" )
+    ];
+
+    private void RememberEditingArrangement( string command ) =>
+        State.EditingArrangement = EditingArrangements.FirstOrDefault( entry => entry.Command == command ).Arrangement;
 
     private static LayoutChoice[] LayoutChoices() =>
     [
@@ -198,7 +206,7 @@ public sealed partial class StudioWindow
     {
         WorkspaceLayoutKind.Compare => "layout-compare",
         WorkspaceLayoutKind.PdfCompare => "layout-pdf",
-        _ => _editingLayout
+        _ => EditingArrangements.FirstOrDefault( entry => entry.Arrangement == State.EditingArrangement ).Command ?? EditingLayout
     };
 
     /// <summary>

@@ -656,6 +656,16 @@ public sealed partial class StudioWindow
         }
     }
 
+    /// <summary>Asks for the book of one source and opens it; cancelling the choice changes nothing.</summary>
+    private Task ChooseBookSourceAsync( BookSide side )
+    {
+        var title = side == BookSide.Revision ? UiText.OpenEpub : UiText.OpenOriginalBook;
+        var patterns = side == BookSide.Original ? FilePatterns.OriginalBook : [ FilePatterns.Epub ];
+        return OperatingSystem.IsBrowser()
+            ? OpenBrowserBookAsync( side, title, patterns )
+            : PickAndOpenAsync( title, patterns, path => OpenBookFromPathAsync( side, path ) );
+    }
+
     private void RegisterFileCommands()
     {
         _commandRouter.Register( "show-blocking-error",
@@ -676,12 +686,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( [ "open-original", "open-revision" ],
             id =>
         {
-            var side = id == "open-original" ? BookSide.Original : BookSide.Revision;
-            var title = side == BookSide.Revision ? UiText.OpenEpub : UiText.OpenOriginalBook;
-            var patterns = side == BookSide.Original ? FilePatterns.OriginalBook : [ FilePatterns.Epub ];
-            return OperatingSystem.IsBrowser()
-                ? OpenBrowserBookAsync( side, title, patterns )
-                : PickAndOpenAsync( title, patterns, path => OpenBookFromPathAsync( side, path ) );
+            return ChooseBookSourceAsync( id == "open-original" ? BookSide.Original : BookSide.Revision );
         } );
         _commandRouter.Register( "open-pdf", () => PickAndOpenAsync( UiText.OriginalPDF, [ FilePatterns.Pdf ], OpenPdfFromPathAsync ) );
         _commandRouter.Register( "save", () => SaveLiveAsync(), () => FileCommandUnavailable( "save" ) );

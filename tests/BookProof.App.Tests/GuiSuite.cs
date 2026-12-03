@@ -55,10 +55,12 @@ internal sealed partial class GuiSuite : IDisposable
         ReferencesRibbon();
         HeaderLayoutPicker();
         StatusSegments();
+        StartComparisonChoosesOriginal();
         DockHeaders();
         ApplicationMenuSections();
         ViewDisplayChecks();
         BookContentsPanel();
+        HomeQuickStyleGallery();
         BookContentsKeyboardAndCompare();
         InspectorTableActions();
         ContextualCompareTab();

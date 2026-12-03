@@ -210,6 +210,9 @@ public sealed partial class WorkspaceState
 
     /// <summary>Whether Compare shows the revision before the original. Only the order changes; each pane keeps its role.</summary>
     public bool TextPanesSwapped { get; set; }
+
+    /// <summary>Which arrangement of the editing workspace is in use, so a reopened project names it again.</summary>
+    public EditingArrangement EditingArrangement { get; set; }
     public bool NavigatorPinned { get; set; }
     public List<double> TwoWayPaneWeights { get; set; } = [ 1, 1 ];
     public List<double> ThreeWayPaneWeights { get; set; } = [ 1, 1, 1 ];

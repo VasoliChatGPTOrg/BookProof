@@ -140,6 +140,27 @@ internal sealed partial class GuiSuite
             Check( Styled( "font-variant-caps: small-caps;" ), "Small caps were not written as a managed rule: " + studio.GlobalStatus.Text );
             Check( XDocument.Parse( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) ).Descendants().Single( element => element.Name.LocalName == "p" ).Value == "Say hello now",
                 "Small caps changed the characters" );
+
+            // Design shows the selection in small capitals, the command shows the state and its second use removes them.
+            Pump( studio.RefreshLiveAsync() );
+            bool Shown() => InlineParagraph( studio ).Display.Inlines!.OfType<Run>().Any( run => run.Text == "hello" && run.FontFeatures?.Any( feature => feature.Tag == "smcp" ) == true );
+            Avalonia.Controls.Primitives.ToggleButton State() => studio.Commands[ "small-caps" ].OfType<Avalonia.Controls.Primitives.ToggleButton>().First();
+            Check( Shown(), "Design does not render the small capitals" );
+            SelectHello();
+            Settle( studio );
+            Check( State().IsChecked == true, "The command does not show small caps as on for the selection" );
+            var exported = Path.Combine( temp, "small-caps.epub" );
+            Pump( studio.ExportRevisionToAsync( exported ) );
+            var reread = Task.Run( () => Book.LoadAsync( exported ) ).GetAwaiter().GetResult();
+            Check( reread.StylesheetPaths.Any( path => Book.Decode( reread.Resources[ path ] ).Contains( "font-variant-caps: small-caps;", StringComparison.Ordinal ) ), "The exported EPUB lost the small caps rule" );
+            SelectHello();
+            Execute( studio, "small-caps" );
+            Pump( studio.RefreshLiveAsync() );
+            Check( !Styled( "font-variant-caps: small-caps;" ) && !Shown(), "The second use did not remove small caps: " + studio.GlobalStatus.Text );
+            SelectHello();
+            Settle( studio );
+            Check( State().IsChecked != true, "The command still shows small caps as on" );
+            Execute( studio, "undo" );
             UndoRestores( studio, () => Preserved( studio.Session.Project.After!, baseline ), "Undo did not remove small caps exactly" );
 
             SelectHello();

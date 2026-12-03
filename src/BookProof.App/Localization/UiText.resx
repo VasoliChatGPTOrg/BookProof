@@ -7527,4 +7527,7 @@ Suggestion: {4}</value>
   <data name="CreateStyleFromSelection" xml:space="preserve">
     <value>Create a style from the selection</value>
   </data>
+  <data name="ComparisonNeedsAnOriginal" xml:space="preserve">
+    <value>Choose an original book or PDF to compare the revision with</value>
+  </data>
 </root>

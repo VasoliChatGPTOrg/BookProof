@@ -580,7 +580,7 @@ public sealed partial class StudioWindow
             return;
         if ( command == EditingLayout )
         {
-            _editingLayout = EditingLayout;
+            RememberEditingArrangement( EditingLayout );
         }
 
         CaptureWorkspaceReading();
@@ -786,7 +786,28 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "three-way", () => SwitchWorkModeAsync( WorkMode.Compare, threeWay: true ) );
         _commandRouter.Register( "two-way", () => SwitchWorkModeAsync( WorkMode.Compare, threeWay: false ) );
         _commandRouter.Register( "mode-edit", () => SwitchWorkModeAsync( WorkMode.Edit ), RevisionUnavailable );
-        _commandRouter.Register( "mode-compare", () => SwitchWorkModeAsync( WorkMode.Compare ) );
+        _commandRouter.Register( "mode-compare", StartComparisonAsync );
+    }
+
+    /// <summary>
+    /// Starts the comparison workspace. A revision with nothing to compare it with first asks for the original; a
+    /// cancelled choice leaves the editing workspace, its drafts and its history as they were.
+    /// </summary>
+    private async Task StartComparisonAsync()
+    {
+        if ( Session.Project.After is not null && Session.Project.Before is null && Session.Project.PdfContent.IsDefault )
+        {
+            await ChooseBookSourceAsync( BookSide.Original );
+            if ( _closed )
+                return;
+            if ( Session.Project.Before is null )
+            {
+                GlobalStatus.Text = UiText.ComparisonNeedsAnOriginal;
+                return;
+            }
+        }
+
+        await SwitchWorkModeAsync( WorkMode.Compare );
     }
 
     private async Task SwitchWorkModeAsync( WorkMode mode, bool? threeWay = null )

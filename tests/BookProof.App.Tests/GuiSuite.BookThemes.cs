@@ -77,12 +77,8 @@ internal sealed partial class GuiSuite
             Check( new[] { "import-styles", "export-styles" }.All( id => studio.Commands[ id ].Any( control => library.GetLogicalDescendants().Contains( control ) ) ),
                 "The style library lost import or export" );
             // Promoting a selection is an action of the shared gallery's footer, not a second control beside the active style.
-            var activeStyle = OpenRibbonGroup( SelectRibbonPage( studio, StudioRibbonTab.Home ), UiText.RibbonActiveStyle );
-            var expand = activeStyle.GetVisualDescendants().OfType<Button>().Single( button => button.Tag is Flyout );
-            var expanded = ( Flyout ) expand.Tag!;
-            expand.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            Dispatcher.UIThread.RunJobs();
-            var footer = ( ( Control ) expanded.Content! ).GetLogicalDescendants().OfType<Button>()
+            var ( activeStyle, expanded, panel ) = ExpandHomeStyleGallery( studio );
+            var footer = panel.GetLogicalDescendants().OfType<Button>()
                 .Where( action => action.Classes.Contains( "studio-gallery-list-action" ) )
                 .Select( action => ( string ) action.Tag! )
                 .ToArray();

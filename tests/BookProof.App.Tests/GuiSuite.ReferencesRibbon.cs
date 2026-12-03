@@ -40,6 +40,14 @@ internal sealed partial class GuiSuite
         Execute( studio, "layout-edit" );
         Check( Shown() == UiText.RibbonEditing );
 
+        // The arrangement in use is the project's: a reopened project names it again.
+        Execute( studio, "layout-reading" );
+        Check( Shown() == UiText.RibbonReading && studio.State.EditingArrangement == EditingArrangement.Reading, "The picker does not name the reading arrangement: " + Shown() );
+        ReopenProject( studio, "layout-name.bookproof" );
+        Check( Shown() == UiText.RibbonReading && studio.State.EditingArrangement == EditingArrangement.Reading, "Reopening the project lost the arrangement in use: " + Shown() );
+        Execute( studio, "layout-edit" );
+        Check( Shown() == UiText.RibbonEditing && studio.State.EditingArrangement == EditingArrangement.Editing );
+
         var view = ( RibbonStrip ) SelectRibbonPage( studio, StudioRibbonTab.View ).Content!;
         Check( view.Children.OfType<RibbonGroup>().All( group => AutomationProperties.GetName( group ) != UiText.Workspace ), "View still duplicates the workspace layouts" );
 
@@ -67,6 +75,44 @@ internal sealed partial class GuiSuite
         Execute( studio, "mode-edit" );
         Check( !compare.IsVisible, "Compare stays after the explicit return to the editor" );
         Check( booksPreserved(), "Switching workspaces changed a book" );
+        studio.CloseTestSession();
+    } );
+
+    private void StartComparisonChoosesOriginal() => Test( "Start comparison asks for the missing original, keeps the editing workspace and its draft on cancel and compares once a source is chosen",
+        () =>
+    {
+        var ( studio, code, _, start ) = OpenHelloInCode();
+        code.Document.Insert( start, "x" );
+        Dispatcher.UIThread.RunJobs();
+        var draft = studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft;
+        var revision = Snapshot( studio.Session.Project.After! );
+        var compare = studio.Ribbon.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, StudioRibbonTab.Compare ) );
+        var asked = new List<string>();
+
+        // Every choice is recorded and cancelled until a file is scripted.
+        Task<string?> Cancel( string title, string[] patterns )
+        {
+            asked.Add( title );
+            return Task.FromResult<string?>( null );
+        }
+        studio.Files.Pick = Cancel;
+        Execute( studio, "mode-compare" );
+        Check( asked.SequenceEqual( [ UiText.OpenOriginalBook ] ), "Start comparison did not ask for the original: " + string.Join( ", ", asked ) );
+        Check( studio.State.Mode == WorkMode.Edit && !compare.IsVisible && studio.GlobalStatus.Text == UiText.ComparisonNeedsAnOriginal, "A cancelled choice left the editing workspace: " + studio.GlobalStatus.Text );
+        Check( studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && Preserved( studio.Session.Project.After!, revision ), "Cancelling the source choice touched the draft or the book" );
+
+        var original = Path.Combine( root, "samples/original.html" );
+        studio.Files.Pick = ( _, _ ) => Task.FromResult<string?>( original );
+        Execute( studio, "mode-compare" );
+        Pump( studio.RefreshLiveAsync() );
+        Check( studio.Session.Project.Before is not null && studio.State.Mode == WorkMode.Compare && compare.IsVisible, "Choosing the original did not start the comparison: " + studio.GlobalStatus.Text );
+        Check( studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft, "Starting the comparison lost the draft" );
+
+        // With both sources present the command no longer asks.
+        asked.Clear();
+        studio.Files.Pick = Cancel;
+        Execute( studio, "mode-edit", "mode-compare" );
+        Check( asked.Count == 0 && studio.State.Mode == WorkMode.Compare, "A complete project was asked for a source again" );
         studio.CloseTestSession();
     } );
 

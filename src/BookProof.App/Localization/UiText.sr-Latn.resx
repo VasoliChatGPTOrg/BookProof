@@ -7527,4 +7527,7 @@ Predlog: {4}</value>
   <data name="CreateStyleFromSelection" xml:space="preserve">
     <value>Napravi stil od selekcije</value>
   </data>
+  <data name="ComparisonNeedsAnOriginal" xml:space="preserve">
+    <value>Izaberite originalnu knjigu ili PDF sa kojim se revizija poredi</value>
+  </data>
 </root>

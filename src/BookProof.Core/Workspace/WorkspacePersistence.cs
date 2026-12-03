@@ -84,6 +84,7 @@ public sealed partial class WorkspaceState
         InspectorPinned = saved?.InspectorPinned ?? false,
         NavigatorPinned = saved?.NavigatorPinned ?? false,
         InspectorHidden = saved?.InspectorHidden ?? false,
+        EditingArrangement = saved is not null && Enum.IsDefined( saved.EditingArrangement ) ? saved.EditingArrangement : EditingArrangement.Editing,
         TwoWayPaneWeights = NormalizePaneWeights( saved?.TwoWayPaneWeights, 2 ),
         ThreeWayPaneWeights = NormalizePaneWeights( saved?.ThreeWayPaneWeights, 3 ),
         Docking = saved?.Docking is null ? null : WorkspaceDockingState.Normalize( saved.Docking ),

@@ -148,6 +148,7 @@ public sealed partial class StudioWindow
             }
         }
         ShowCommandToggle( "proof-live", State.Proofing.Live );
+        ShowCommandToggle( "small-caps", SmallCapsShown );
         ShowInspectorTableActions();
         foreach ( var update in _choiceValueUpdates )
         {
@@ -210,7 +211,7 @@ public sealed partial class StudioWindow
                 return;
             }
             await ChangeWorkspaceLayoutAsync( EditingLayout );
-            _editingLayout = id;
+            RememberEditingArrangement( id );
             await SetActiveEditorAsync( id == "layout-source" ? EditorView.Code : EditorView.Design );
             if ( id is "layout-proofreading" or "layout-validation" )
             {

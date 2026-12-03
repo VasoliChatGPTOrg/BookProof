@@ -5,6 +5,12 @@ public enum WorkspaceLayoutKind
     Edit, Compare, PdfCompare
 }
 
+/// <summary>The arrangement of the editing workspace a project was last using; comparisons are told apart by their sources.</summary>
+public enum EditingArrangement
+{
+    Editing, Reading, SourceEditing, Proofreading, Validation
+}
+
 public sealed class WorkspaceToolLayout
 {
     public const double DefaultNavigatorWidth = 260;

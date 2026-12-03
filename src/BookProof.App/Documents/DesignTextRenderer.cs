@@ -70,6 +70,11 @@ internal sealed class DesignTextRenderer( Control theme,
             FontWeight = proofing && HtmlGrammar.Headings.Contains( tag ) ? FontWeight.Bold : StylePresentation.Weight( Value( CssProperties.FontWeight ) ),
             FontStyle = StylePresentation.Slant( Value( CssProperties.FontStyle ) )
         };
+        if ( Value( CssProperties.FontVariantCaps ) == SmallCapsValue )
+        {
+            block.FontFeatures = SmallCapsFeatures;
+        }
+
         ApplyUniformTypography( block );
         return block;
     }
@@ -218,7 +223,14 @@ internal sealed class DesignTextRenderer( Control theme,
     }
 
     /// <summary>The family, size, color and highlight an inline element gives its text where they differ from its paragraph's.</summary>
-    private readonly record struct InlineFont( FontFamily? Family, double? Size, IBrush? Foreground, IBrush? Background );
+    private readonly record struct InlineFont( FontFamily? Family, double? Size, IBrush? Foreground, IBrush? Background, bool SmallCaps = false );
+
+    private const string SmallCapsValue = "small-caps";
+
+    // The OpenType feature a reading system uses for font-variant-caps: small-caps.
+    private static readonly FontFeatureCollection SmallCapsFeatures = FontFeatureCollection.Parse( "smcp" );
+
+    private static bool SmallCaps( IElement element ) => DesignDocument.ComputedValue( element, CssProperties.FontVariantCaps ) == SmallCapsValue;
 
     /// <summary>
     /// The family, size, color and highlight that inline elements give their text where they differ from the paragraph's. Proofing
@@ -245,7 +257,8 @@ internal sealed class DesignTextRenderer( Control theme,
             font = new( presentation.Font == ReadingFont.Book && family is not null && family != _blockFamily ? StylePresentation.Font( family, bookFaces ) : null,
                 size != _blockSize && _blockSize > 0 ? display.FontSize * size / _blockSize : null,
                 Authored( parent ) ? Differing( DesignDocument.ComputedValue( parent, CssProperties.Color ), _blockColor ) : null,
-                Authored( parent ) ? Differing( DesignDocument.ComputedValue( parent, CssProperties.BackgroundColor ), _blockBackground ) : null );
+                Authored( parent ) ? Differing( DesignDocument.ComputedValue( parent, CssProperties.BackgroundColor ), _blockBackground ) : null,
+                SmallCaps( parent ) );
             _elements[ parent ] = font;
             return font;
         }
@@ -304,6 +317,10 @@ internal sealed class DesignTextRenderer( Control theme,
             if ( font.Background is { } background )
             {
                 run.Background = background;
+            }
+            if ( font.SmallCaps )
+            {
+                run.FontFeatures = SmallCapsFeatures;
             }
             if ( changed )
             {
