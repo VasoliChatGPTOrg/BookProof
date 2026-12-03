@@ -295,6 +295,7 @@ public sealed partial class StudioWindow
         foreach ( var value in _inspector.Formatting.Values )
         {
             value.Text = InspectorPanel.NoValue;
+            ShowValueSource( value, null, false );
         }
         _inspector.Tag.Text = InspectorPanel.NoValue;
         ShowSelectionCharacters( _fontChoicesBook, null, null );

@@ -117,4 +117,33 @@ internal sealed partial class GuiSuite
         Check( studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ), "Docking by drag changed the draft or replaced its editor" );
         studio.CloseTestSession();
     } );
+
+    private void InspectorValueSources() => Test( "The Inspector marks each paragraph value as inherited, declared by a rule or set locally and names the source without changing the document",
+        () =>
+    {
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>T</title><style>body { font-family: serif; } p.lead { text-align: center; }</style></head>"
+            + "<body><p id='lead' class='lead' style='margin-top: 2em'>Lead text</p><p id='other'>Other text</p></body></html>";
+        var studio = OpenRevisionSource( source );
+        Execute( studio, "view-design" );
+        Settle( studio );
+        TextBlock Value( string name ) => Find<TextBlock>( studio, name );
+        SelectDesignText( studio, "lead", 0, 4 );
+        Settle( studio );
+
+        var font = Value( "StudioParagraphFont" );
+        var alignment = Value( "StudioParagraphAlignment" );
+        var before = Value( "StudioParagraphSpaceBefore" );
+        Check( font.Classes.Contains( "studio-property-inherited" ) && ( ( string ) ToolTip.GetTip( font )! ).Contains( "body", StringComparison.Ordinal ), "An inherited font is not marked with its ancestor: " + ToolTip.GetTip( font ) );
+        Check( !alignment.Classes.Contains( "studio-property-inherited" ) && !alignment.Classes.Contains( "studio-property-local" ) && ( ( string ) ToolTip.GetTip( alignment )! ).Contains( "p.lead", StringComparison.Ordinal )
+            && ( ( string ) ToolTip.GetTip( alignment )! ).Contains( "book.xhtml", StringComparison.Ordinal ),
+            "A declared alignment does not name its rule and resource: " + ToolTip.GetTip( alignment ) );
+        Check( before.Classes.Contains( "studio-property-local" ) && ( ( string ) ToolTip.GetTip( before )! ).Contains( "2em", StringComparison.Ordinal ), "A style attribute is not marked as a local override: " + ToolTip.GetTip( before ) );
+
+        // Another paragraph has no local override or rule of its own, and several paragraphs only report mixed values.
+        SelectDesignText( studio, "other", 0, 4 );
+        Settle( studio );
+        Check( !before.Classes.Contains( "studio-property-local" ) && !alignment.Classes.Contains( "studio-property-local" ) && font.Classes.Contains( "studio-property-inherited" ), "A mark of the previous paragraph stayed on the next one" );
+        Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source && studio.Session.Buffers.All( buffer => !buffer.Modified ), "Inspecting changed the document" );
+        studio.CloseTestSession();
+    } );
 }

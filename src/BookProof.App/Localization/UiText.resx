@@ -7722,4 +7722,13 @@ Suggestion: {4}</value>
   <data name="DesignInheritedValue" xml:space="preserve">
     <value>Body text: {0}</value>
   </data>
+  <data name="PropertySourceInherited" xml:space="preserve">
+    <value>Inherited from {0}: {1}</value>
+  </data>
+  <data name="PropertySourceLocal" xml:space="preserve">
+    <value>Set on this element itself (style attribute): {0}. It overrides the element's styles.</value>
+  </data>
+  <data name="PropertySourceRule" xml:space="preserve">
+    <value>Set by {0} in {1}, line {2}: {3}</value>
+  </data>
 </root>

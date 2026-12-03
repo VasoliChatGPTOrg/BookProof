@@ -549,6 +549,17 @@
   <Style Selector="Window.studio Button.studio-primary">
     <Setter Property="FontWeight" Value="SemiBold" />
   </Style>
+  <Style Selector="Window.studio TextBlock.studio-property-inherited">
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Muted}" />
+    <Setter Property="FontStyle" Value="Italic" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-property-local">
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Accent}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-property-mixed">
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Warning}" />
+  </Style>
   <Style Selector="Border.studio-dock-drop-preview">
     <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
