@@ -334,9 +334,11 @@ A Rider **Inspect Code** export of 33,503 findings is classified in
 and an issue, TD-43 … TD-65 (#489 – #512), all sub-issues of #200. TD-43 (#489)
 owns the shared inspection profile and the zero gate and closes last; TD-44 … TD-47
 make the report trustworthy and precede the code changes. No source or test file
-was changed by the classification. Four style choices await the owner (object
-creation, local function placement, loops or LINQ, test namespaces); #492 decides
-the last one and names the namespace.
+was changed by the classification. The owner decided four style choices on
+2026-12-03: target-typed `new()` is pinned (TD-59), local functions follow the
+method's statements (TD-63), LINQ is preferred over loops, with named LINQ helper
+methods where needed (TD-61), and namespaces are `Vipl.BookProof.<package>` (TD-64,
+#492).
 
 New-chat prompt
 

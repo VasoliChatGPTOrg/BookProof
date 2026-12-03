@@ -28,10 +28,10 @@ inspection stays on.
 
 | Decision | Meaning | Sites |
 | --- | --- | ---: |
-| fix | The code changes; the inspection stays enabled. | 3,412 |
+| fix | The code changes; the inspection stays enabled. | 3,440 |
 | pin and fix | A style value is pinned in the shared profile to the repository rule and the remaining sites are fixed. | 3,536 |
-| configure | The shared profile stops reporting it, with the reason recorded. | 17,965 |
-| review, then configure | Each site is read and improved where that helps; the hint is then turned off because it is a choice, not a defect. | 48 |
+| configure | The shared profile stops reporting it, with the reason recorded. | 17,955 |
+| review, then configure | Each site is read and improved where that helps; the hint is then turned off because it is a choice, not a defect. | 30 |
 | existing issue | Already tracked by an open technical debt issue. | 19 |
 
 ## Issues
@@ -70,23 +70,19 @@ In working order. The first five make the report trustworthy; the rest change co
 The compiler rule severities that these issues settle belong to the analyzer policy of
 [TD-39](https://github.com/VasoliChatGPTOrg/BookProof/issues/485).
 
-## Choices for the owner
+## Decisions by the owner
 
-Four decisions are style choices where either answer is consistent. Each issue states a recommendation and the
-alternative; decide before the work starts, because the outcomes do not mix.
+Four style choices had two consistent answers. The owner decided them on 2026-12-03.
 
-- **Object creation** ([TD-59](https://github.com/VasoliChatGPTOrg/BookProof/issues/506)): pin target-typed
-  `new` where the type is not evident, as the code does 2,267 times, or require the explicit type at the 1,483
-  reported sites.
-- **Local functions** ([TD-63](https://github.com/VasoliChatGPTOrg/BookProof/issues/510)): move them after the
-  method's statements, as the tool asks, or keep them beside their use and turn both hints off.
-- **Loops and LINQ** ([TD-61](https://github.com/VasoliChatGPTOrg/BookProof/issues/508)): convert the sites
-  that read better and turn the three hints off, or convert all 28.
-- **Test namespaces** ([TD-64](https://github.com/VasoliChatGPTOrg/BookProof/issues/511)): add a file-scoped
-  namespace to the test files, or declare the test projects as global-namespace projects.
-  [#492](https://github.com/VasoliChatGPTOrg/BookProof/issues/492), opened the same day, requires a
-  `Vipl.`-prefixed namespace in every first-party project, which decides this for the first option and names
-  the namespace to add.
+- **Object creation** ([TD-59](https://github.com/VasoliChatGPTOrg/BookProof/issues/506)): target-typed
+  `new()` is the rule and is pinned; the code already uses it 2,267 times.
+- **Local functions** ([TD-63](https://github.com/VasoliChatGPTOrg/BookProof/issues/510)): they follow the
+  method's statements, as the tool asks.
+- **Loops and LINQ** ([TD-61](https://github.com/VasoliChatGPTOrg/BookProof/issues/508)): LINQ is preferred.
+  All 28 loops are converted, with named LINQ helper methods where a query needs one, and the hints stay on.
+- **Test namespaces** ([TD-64](https://github.com/VasoliChatGPTOrg/BookProof/issues/511)): every namespace is
+  `Vipl.BookProof.<package>`, so the test files get the file-scoped namespace of their project under
+  [#492](https://github.com/VasoliChatGPTOrg/BookProof/issues/492).
 
 ## Method and limits
 
@@ -297,9 +293,9 @@ type goes to more than one issue.
 | Convert 'if' statement into 'switch' | 106 | 72 | fix | [TD-61](https://github.com/VasoliChatGPTOrg/BookProof/issues/508) |  |
 | Inline temporary variable | 15 | 11 | fix | [TD-62](https://github.com/VasoliChatGPTOrg/BookProof/issues/509) |  |
 | Invert 'if' statement to reduce nesting | 209 | 135 | fix | [TD-61](https://github.com/VasoliChatGPTOrg/BookProof/issues/508) | The repository rule is guard clauses and shallow nesting. |
-| Loop can be converted into LINQ-expression | 22 | 18 | review, then configure | [TD-61](https://github.com/VasoliChatGPTOrg/BookProof/issues/508) | Equivalent forms: a loop or a query is chosen per routine, and Core keeps loops on its diff, index and layout paths. Convert the sites that read better, then turn the hint off. |
+| Loop can be converted into LINQ-expression | 22 | 18 | fix | [TD-61](https://github.com/VasoliChatGPTOrg/BookProof/issues/508) | The owner prefers LINQ (decided 2026-12-03): convert, and add a named LINQ helper where a query needs one. |
 | Merge null/pattern/value checks into 'or'/'and' patterns | 6 | 5 | fix | [TD-60](https://github.com/VasoliChatGPTOrg/BookProof/issues/507) |  |
-| Part of foreach loop can be converted into LINQ-expression but another 'GetEnumerator' method will be used | 4 | 3 | configure | [TD-61](https://github.com/VasoliChatGPTOrg/BookProof/issues/508) | The hint itself warns that the conversion changes which enumerator runs. |
+| Part of foreach loop can be converted into LINQ-expression but another 'GetEnumerator' method will be used | 4 | 3 | fix | [TD-61](https://github.com/VasoliChatGPTOrg/BookProof/issues/508) | The owner prefers LINQ (decided 2026-12-03): convert, and add a named LINQ helper where a query needs one. Check the enumerator the hint names. |
 | 'if-return' statement can be rewritten as 'return' statement | 44 | 38 | fix | [TD-61](https://github.com/VasoliChatGPTOrg/BookProof/issues/508) |  |
 | Convert property into auto-property (when possible) | 7 | 4 | fix | [TD-62](https://github.com/VasoliChatGPTOrg/BookProof/issues/509) |  |
 | Replace if statement with null-propagating code | 34 | 18 | fix | [TD-61](https://github.com/VasoliChatGPTOrg/BookProof/issues/508) |  |
@@ -309,7 +305,7 @@ type goes to more than one issue.
 | Convert 'as' expression type check and the following null check into negated pattern matching | 4 | 2 | fix | [TD-60](https://github.com/VasoliChatGPTOrg/BookProof/issues/507) |  |
 | Merge sequential checks into single conditional access check | 4 | 3 | fix | [TD-60](https://github.com/VasoliChatGPTOrg/BookProof/issues/507) |  |
 | Use raw string | 8 | 8 | fix | [TD-62](https://github.com/VasoliChatGPTOrg/BookProof/issues/509) |  |
-| Foreach loop can be converted into LINQ-expression but another 'GetEnumerator' method will be used | 7 | 7 | configure | [TD-61](https://github.com/VasoliChatGPTOrg/BookProof/issues/508) | The hint itself warns that the conversion changes which enumerator runs. |
+| Foreach loop can be converted into LINQ-expression but another 'GetEnumerator' method will be used | 7 | 7 | fix | [TD-61](https://github.com/VasoliChatGPTOrg/BookProof/issues/508) | The owner prefers LINQ (decided 2026-12-03): convert, and add a named LINQ helper where a query needs one. Check the enumerator the hint names. |
 | Merge negated null/pattern checks into complex pattern | 1 | 1 | fix | [TD-60](https://github.com/VasoliChatGPTOrg/BookProof/issues/507) |  |
 
 ### Hint · [Heap Allocations Plugin] Allocation hints
