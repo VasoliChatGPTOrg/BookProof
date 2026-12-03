@@ -1,3 +1,4 @@
+using BookProof.App.Shell.Ribbon;
 using Avalonia.LogicalTree;
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
@@ -404,6 +405,80 @@ internal sealed partial class GuiSuite
         DraftBefore( studio, "One", " " );
         Pump( studio.RefreshLiveAsync() );
         Check( summary.Text!.EndsWith( UiText.NotesDraftsNotListed, StringComparison.Ordinal ) && Listed().Length == 4, "An unapplied draft is not named: " + summary.Text );
+        studio.CloseTestSession();
+    } );
+
+    private void RibbonIconsAndTips() => Test( "Icon-only ribbon commands of one group have distinct glyphs, and command tips carry the shortcut and the state",
+        () =>
+    {
+        var studio = OpenBooks( NavigationBook(), NavigationBook() );
+        Execute( studio, "two-way" );
+        var repeated = new List<string>();
+        foreach ( var ( tab, group ) in RibbonGroupsAt( studio, 1440 ) )
+        {
+            // An icon-only control shows one glyph and no text; a menu button adds its chevron and is told apart by it.
+            var glyphs = group.GetVisualDescendants().OfType<Button>()
+                .Where( button => button.IsVisible && button.GetVisualDescendants().OfType<TextBlock>().All( text => !text.IsVisible || string.IsNullOrEmpty( text.Text ) ) )
+                .Select( button => ( Name: AutomationProperties.GetName( button ), Glyphs: string.Join( "|", button.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().Select( path => System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode( path.Data ) ) ) ) )
+                .Where( entry => entry.Glyphs.Length > 0 )
+                .ToArray();
+            repeated.AddRange( glyphs
+                .GroupBy( entry => entry.Glyphs )
+                .Where( same => same.Select( entry => entry.Name ).Distinct().Count() > 1 )
+                .Select( same => $"{tab}/{AutomationProperties.GetName( group )}: {string.Join( " = ", same.Select( entry => entry.Name ).Distinct() )}" ) );
+        }
+        Check( repeated.Count == 0, "Neighbouring icon-only commands share a glyph: " + string.Join( "; ", repeated ) );
+
+        SelectRibbonPage( studio, StudioRibbonTab.Home );
+        var bold = studio.Commands[ "bold" ].OfType<Button>().First( button => button.IsVisible );
+        var shortcut = StudioCommandCatalog.Definitions.Single( definition => definition.Id == "bold" ).Shortcut!.ToString();
+        Check( AutomationProperties.GetName( bold ) == UiText.Bold && ToolTip.GetTip( bold ) as string == UiText.Format( UiText.CommandTipWithShortcut, UiText.Bold, shortcut ),
+            "Bold does not name its shortcut in its tip: " + ToolTip.GetTip( bold ) );
+        var grow = studio.Commands[ "font-size-increase" ].OfType<Button>().First();
+        Check( ToolTip.GetTip( grow ) as string == UiText.RibbonIncreaseFontSize, "A command without a shortcut does not show its plain name" );
+
+        SelectRibbonPage( studio, StudioRibbonTab.View );
+        var blocks = studio.Commands[ "show-blocks" ].OfType<Avalonia.Controls.Primitives.ToggleButton>().First();
+        string State() => ( string ) ToolTip.GetTip( blocks )!;
+        var on = studio.State.ShowBlockBoundaries;
+        Check( State().EndsWith( on ? UiText.CommandStateOn : UiText.CommandStateOff, StringComparison.Ordinal ) && State().StartsWith( UiText.RibbonBlockBoundaries, StringComparison.Ordinal ),
+            "The toggle tip does not say its state: " + State() );
+        Execute( studio, "show-blocks" );
+        Check( State().EndsWith( on ? UiText.CommandStateOff : UiText.CommandStateOn, StringComparison.Ordinal ), "The toggle tip kept the previous state: " + State() );
+        studio.CloseTestSession();
+    } );
+
+    private void RibbonIconGrid() => Test( "Icon-only ribbon commands are equal squares of at least 24 DIP on at most two aligned rows in every tab and theme density",
+        () =>
+    {
+        var studio = OpenBooks( NavigationBook(), NavigationBook() );
+        Execute( studio, "two-way" );
+        const double tolerance = .5;
+        var faults = new List<string>();
+        foreach ( var width in new[] { 1440d, 1100d } )
+        {
+            foreach ( var ( tab, group ) in RibbonGroupsAt( studio, width ) )
+            {
+                var icons = group.GetVisualDescendants().OfType<Button>()
+                    .Where( button => button.IsEffectivelyVisible && button.Classes.Contains( "studio-icon-command" ) && !button.Classes.Contains( "studio-gallery-page" ) )
+                    .Select( button => ( Name: AutomationProperties.GetName( button ), Bounds: new Rect( button.TranslatePoint( default, group )!.Value, button.Bounds.Size ) ) )
+                    .ToArray();
+                if ( icons.Length == 0 )
+                    continue;
+                var where = $"{tab}/{AutomationProperties.GetName( group )} at {width}";
+                faults.AddRange( icons.Where( icon => icon.Bounds.Width < 24 - tolerance || icon.Bounds.Height < 24 - tolerance || Math.Abs( icon.Bounds.Width - icon.Bounds.Height ) > 4 )
+                    .Select( icon => $"{where}: {icon.Name} is {icon.Bounds.Width:0}x{icon.Bounds.Height:0}" ) );
+                if ( icons.Select( icon => Math.Round( icon.Bounds.Width ) ).Distinct().Count() > 1 )
+                {
+                    faults.Add( $"{where}: icon widths differ ({string.Join( ",", icons.Select( icon => Math.Round( icon.Bounds.Width ) ).Distinct() )})" );
+                }
+                if ( icons.Select( icon => Math.Round( icon.Bounds.Y ) ).Distinct().Count() > 2 )
+                {
+                    faults.Add( $"{where}: icons stand on more than two rows ({string.Join( ",", icons.Select( icon => Math.Round( icon.Bounds.Y ) ).Distinct() )})" );
+                }
+            }
+        }
+        Check( faults.Count == 0, string.Join( "; ", faults.Distinct().Take( 12 ) ) );
         studio.CloseTestSession();
     } );
 }

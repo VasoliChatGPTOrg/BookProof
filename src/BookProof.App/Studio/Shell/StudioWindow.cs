@@ -497,6 +497,7 @@ public sealed partial class StudioWindow : Window
 
         button.Content = icon is null ? Text( label ) : Row( Glyph( icon ), Text( label ) );
         Describe( button, label );
+        ToolTip.SetTip( button, CommandTip( id, label ) );
         Track( id, button );
         if ( _actionsAttached )
         {
@@ -505,6 +506,12 @@ public sealed partial class StudioWindow : Window
         }
         return button;
     }
+
+    /// <summary>A command's tooltip: its name and, where it has one, the shortcut that runs it.</summary>
+    private static string CommandTip( string id, string label ) =>
+        StudioCommandCatalog.Definitions.FirstOrDefault( definition => definition.Id == id )?.Shortcut?.ToString() is { Length: > 0 } shortcut
+            ? UiText.Format( UiText.CommandTipWithShortcut, label, shortcut )
+            : label;
 
     private Menu Menu( string title, params ( string Label, string Id )[] entries )
     {

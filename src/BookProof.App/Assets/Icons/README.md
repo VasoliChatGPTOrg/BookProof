@@ -1,6 +1,6 @@
 # BookProof Outline
 
-92 original vector icons for the proposed BookProof workspace. Licensed under the
+130 original vector icons for the proposed BookProof workspace. Licensed under the
 repository's [GNU AGPL version 3 only](../../../../LICENSE). StudioWindow renders these shared
 paths through native geometry. The asset package alone does not establish that
 all application actions or theme requirements are implemented.

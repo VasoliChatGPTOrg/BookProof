@@ -123,4 +123,10 @@
   <symbol id="tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v17m0-14h5m-5 6h5m-5 6h5m2-12h10m-10 6h10m-10 6h10"/></symbol>
   <symbol id="unicode" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h6v-3a8 8 0 1 1 4 0v3h6"/></symbol>
   <symbol id="upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6"/></symbol>
+  <symbol id="font-size-increase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19l5-13h1l5 13M4 15h7"/><path d="M19 17V7m-3 3 3-3 3 3"/></symbol>
+  <symbol id="font-size-decrease" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19l5-13h1l5 13M4 15h7"/><path d="M19 7v10m-3-3 3 3 3-3"/></symbol>
+  <symbol id="page-break" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V4h12v5"/><path d="M3 12h2m3 0h2m4 0h2m3 0h2"/><path d="M6 15v5h12v-5"/></symbol>
+  <symbol id="thematic-break" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h5m8 0h5"/><path d="M12 9l3 3-3 3-3-3Z"/></symbol>
+  <symbol id="chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></symbol>
+  <symbol id="gallery-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14"/><path d="M6 11l6 6 6-6"/></symbol>
 </defs></svg>

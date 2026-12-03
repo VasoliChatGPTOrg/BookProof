@@ -27,11 +27,11 @@ internal static class RibbonGallery
             PlacementGravity = Avalonia.Controls.Primitives.PopupPositioning.PopupGravity.BottomRight,
             FlyoutPresenterClasses = { "studio-gallery-flyout" }
         };
-        var previous = Arrow( UiText.RibbonPreviousGalleryItems, "chevron-down" );
-        previous.Classes.AddRange( [ "studio-gallery-previous", "studio-gallery-page" ] );
-        var next = Arrow( UiText.RibbonNextGalleryItems, "chevron-down" );
+        var previous = Arrow( UiText.RibbonPreviousGalleryItems, StudioControls.Glyph( "chevron-up" ) );
+        previous.Classes.Add( "studio-gallery-page" );
+        var next = Arrow( UiText.RibbonNextGalleryItems, StudioControls.Glyph( "chevron-down" ) );
         next.Classes.Add( "studio-gallery-page" );
-        var more = Arrow( title, "chevron-down" );
+        var more = Arrow( title, StudioControls.Glyph( "gallery-expand" ) );
         more.Classes.Add( "studio-gallery-more" );
         more.Tag = menu;
         more.Click += ( _, _ ) => menu.ShowAt( viewport );
@@ -50,11 +50,11 @@ internal static class RibbonGallery
         } );
     }
 
-    private static Button Arrow( string caption, string icon )
+    private static Button Arrow( string caption, Control glyph )
     {
         var button = new Button
         {
-            Content = StudioControls.Glyph( icon ),
+            Content = glyph,
             Classes = { "studio-gallery-arrow", "studio-command" }
         };
         StudioControls.Describe( button, caption );

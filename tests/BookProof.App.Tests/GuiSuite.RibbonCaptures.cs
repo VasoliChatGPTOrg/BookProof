@@ -1,3 +1,4 @@
+using BookProof.App.Shell.Ribbon;
 using Avalonia.Automation;
 using Avalonia.Media.Imaging;
 
@@ -48,6 +49,19 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             studio.UpdateLayout();
             yield return kind;
+        }
+    }
+
+    /// <summary>Every group of every visible ribbon tab at a window width, with the tab it belongs to shown.</summary>
+    private static IEnumerable<( StudioRibbonTab Tab, RibbonGroup Group )> RibbonGroupsAt( StudioWindow studio, double width )
+    {
+        foreach ( var tab in ShowEachRibbonTab( studio, width ) )
+        {
+            var strip = ( RibbonStrip ) ( ( TabItem ) studio.Ribbon.SelectedItem! ).Content!;
+            foreach ( var group in strip.Children.OfType<RibbonGroup>() )
+            {
+                yield return ( tab, group );
+            }
         }
     }
 

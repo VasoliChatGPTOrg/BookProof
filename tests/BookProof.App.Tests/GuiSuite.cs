@@ -60,6 +60,8 @@ internal sealed partial class GuiSuite : IDisposable
         ApplicationMenuSections();
         ViewDisplayChecks();
         BookContentsPanel();
+        RibbonIconGrid();
+        RibbonIconsAndTips();
         NotesPanel();
         PinnedDocumentTabs();
         NamedLayoutsWorkflow();

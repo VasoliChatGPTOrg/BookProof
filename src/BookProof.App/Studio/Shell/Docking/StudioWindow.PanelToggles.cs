@@ -21,7 +21,13 @@ public sealed partial class StudioWindow
     private static readonly ( string Command, string Pane )[] PanelCommandAliases = [ ( "panel-styles", "styles" ), ( "panel-history", "history" ), ( "panel-issues", "issues" ), ( "panel-dictionaries", "dictionaries" ), ( "panel-source", SourceToolPane ), ( "panel-bookmarks", "bookmarks" ) ];
 
     /// <summary>One icon per panel: it shows a hidden panel and hides a visible one, and its marked state follows the panel.</summary>
-    private StackPanel PanelToggleControls() => Row( [ .. ToggledPanels.Where( panel => panel.Pane is not ( BookPane or FindPane ) ).Select( panel => ( Control ) IconCommand( TogglePanelPrefix + panel.Pane, ToolTitle( panel.Pane ), panel.Icon ) ) ] );
+    private StackPanel PanelToggleControls()
+    {
+        Control[] toggles = [ .. ToggledPanels.Where( panel => panel.Pane is not ( BookPane or FindPane ) ).Select( panel => ( Control ) IconCommand( TogglePanelPrefix + panel.Pane, ToolTitle( panel.Pane ), panel.Icon ) ) ];
+        // The toggles stand on the ribbon's two icon rows like the panel icons beside them.
+        var upper = ( toggles.Length + 1 ) / 2;
+        return Column( Row( toggles[ .. upper ] ), Row( toggles[ upper .. ] ) );
+    }
 
     private void RegisterPanelToggleCommands()
     {

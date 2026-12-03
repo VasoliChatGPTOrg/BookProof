@@ -1619,9 +1619,6 @@
     <Setter Property="Width" Value="12" />
     <Setter Property="Height" Value="12" />
   </Style>
-  <Style Selector="Button.studio-gallery-previous Viewbox.studio-glyph">
-    <Setter Property="RenderTransform" Value="rotate(180deg)" />
-  </Style>
   <Style Selector="Grid.studio-ribbon-compact Button.studio-ribbon-small TextBlock, Grid.studio-ribbon-compact ToggleButton.studio-ribbon-small TextBlock">
     <Setter Property="IsVisible" Value="False" />
   </Style>

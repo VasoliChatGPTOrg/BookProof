@@ -1171,6 +1171,66 @@
         "M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6"
       ],
       "purpose": "Export definitions to a library."
+    },
+    {
+      "id": "font-size-increase",
+      "label": "Increase font size",
+      "group": "ribbon",
+      "paths": [
+        "M2 19l5-13h1l5 13M4 15h7",
+        "M19 17V7m-3 3 3-3 3 3"
+      ],
+      "purpose": "Step the selected text to the next larger size."
+    },
+    {
+      "id": "font-size-decrease",
+      "label": "Decrease font size",
+      "group": "ribbon",
+      "paths": [
+        "M2 19l5-13h1l5 13M4 15h7",
+        "M19 7v10m-3-3 3 3 3-3"
+      ],
+      "purpose": "Step the selected text to the next smaller size."
+    },
+    {
+      "id": "page-break",
+      "label": "Page break",
+      "group": "ribbon",
+      "paths": [
+        "M6 9V4h12v5",
+        "M3 12h2m3 0h2m4 0h2m3 0h2",
+        "M6 15v5h12v-5"
+      ],
+      "purpose": "Start the following content on a new page."
+    },
+    {
+      "id": "thematic-break",
+      "label": "Thematic break",
+      "group": "ribbon",
+      "paths": [
+        "M3 12h5m8 0h5",
+        "M12 9l3 3-3 3-3-3Z"
+      ],
+      "purpose": "Insert an ornamental break between passages."
+    },
+    {
+      "id": "chevron-up",
+      "label": "Collapse",
+      "group": "navigation",
+      "paths": [
+        "M6 15l6-6 6 6"
+      ],
+      "purpose": "Collapse an expanded region or page a gallery back."
+    },
+    {
+      "id": "gallery-expand",
+      "label": "Expand gallery",
+      "group": "ribbon",
+      "paths": [
+        "M5 6h14",
+        "M6 11l6 6 6-6"
+      ],
+      "purpose": "Open the whole gallery under its strip."
     }
   ]
 }

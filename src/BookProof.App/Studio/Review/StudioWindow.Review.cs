@@ -215,6 +215,11 @@ public sealed partial class StudioWindow
             {
                 ToolTip.SetTip( control, tip );
             }
+            else if ( control is Avalonia.Controls.Primitives.ToggleButton && AutomationProperties.GetName( control ) is { Length: > 0 } name )
+            {
+                // A toggle without its own help says what it is, how to reach it and whether it is on.
+                ToolTip.SetTip( control, UiText.Format( UiText.TwoPartDetail, CommandTip( id, name ), isChecked == true ? UiText.CommandStateOn : UiText.CommandStateOff ) );
+            }
         }
     }
 

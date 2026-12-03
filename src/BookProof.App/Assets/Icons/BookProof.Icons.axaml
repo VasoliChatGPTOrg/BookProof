@@ -124,4 +124,10 @@
   <StreamGeometry x:Key="BookProof.Icon.Tree">M4 3v17m0-14h5m-5 6h5m-5 6h5m2-12h10m-10 6h10m-10 6h10</StreamGeometry>
   <StreamGeometry x:Key="BookProof.Icon.Unicode">M4 20h6v-3a8 8 0 1 1 4 0v3h6</StreamGeometry>
   <StreamGeometry x:Key="BookProof.Icon.Upload">M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6</StreamGeometry>
+  <StreamGeometry x:Key="BookProof.Icon.FontSizeIncrease">M2 19l5-13h1l5 13M4 15h7 M19 17V7m-3 3 3-3 3 3</StreamGeometry>
+  <StreamGeometry x:Key="BookProof.Icon.FontSizeDecrease">M2 19l5-13h1l5 13M4 15h7 M19 7v10m-3-3 3 3 3-3</StreamGeometry>
+  <StreamGeometry x:Key="BookProof.Icon.PageBreak">M6 9V4h12v5 M3 12h2m3 0h2m4 0h2m3 0h2 M6 15v5h12v-5</StreamGeometry>
+  <StreamGeometry x:Key="BookProof.Icon.ThematicBreak">M3 12h5m8 0h5 M12 9l3 3-3 3-3-3Z</StreamGeometry>
+  <StreamGeometry x:Key="BookProof.Icon.ChevronUp">M6 15l6-6 6 6</StreamGeometry>
+  <StreamGeometry x:Key="BookProof.Icon.GalleryExpand">M5 6h14 M6 11l6 6 6-6</StreamGeometry>
 </ResourceDictionary>

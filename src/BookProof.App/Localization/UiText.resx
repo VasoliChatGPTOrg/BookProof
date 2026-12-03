@@ -7632,4 +7632,13 @@ Suggestion: {4}</value>
   <data name="NotesDraftsNotListed" xml:space="preserve">
     <value>unapplied drafts are not listed</value>
   </data>
+  <data name="CommandTipWithShortcut" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="CommandStateOn" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="CommandStateOff" xml:space="preserve">
+    <value>Off</value>
+  </data>
 </root>

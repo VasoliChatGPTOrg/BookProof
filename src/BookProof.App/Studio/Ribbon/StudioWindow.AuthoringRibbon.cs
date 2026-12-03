@@ -13,8 +13,8 @@ public sealed partial class StudioWindow
             0,
             Column( Row( FontFamilyChoice( "StudioFontFamily" ),
                 FontSizeChoice( "StudioFontSize" ),
-                IconCommand( "font-size-increase", UiText.RibbonIncreaseFontSize, "zoom-in" ),
-                IconCommand( "font-size-decrease", UiText.RibbonDecreaseFontSize, "zoom-out" ) ),
+                IconCommand( "font-size-increase", UiText.RibbonIncreaseFontSize, "font-size-increase" ),
+                IconCommand( "font-size-decrease", UiText.RibbonDecreaseFontSize, "font-size-decrease" ) ),
                 Row( IconCommand( "bold", UiText.Bold, "bold" ),
                     IconCommand( "italic", UiText.FontSlantItalic, "italic" ),
                     IconCommand( "underline", UiText.Underline, "underline" ),
@@ -100,8 +100,8 @@ public sealed partial class StudioWindow
         Group( UiText.Structure,
             1,
             RibbonSplit( "insert-page", UiText.PageMarker, "bookmark", ( UiText.RibbonInsertMarker, "insert-page" ), ( UiText.RibbonAutoIncrement, "page-auto-increment" ), ( UiText.RibbonUsePdfPage, "page-from-pdf" ) ),
-            Column( Row( RibbonSmall( "insert-section-break", UiText.RibbonSectionBreak, "section-break" ), RibbonSmall( "insert-page-break", UiText.RibbonPageBreak, "pages" ) ),
-                RibbonSmall( "insert-thematic-break", UiText.RibbonThematicBreak, "dash" ) ) ),
+            Column( Row( RibbonSmall( "insert-section-break", UiText.RibbonSectionBreak, "section-break" ), RibbonSmall( "insert-page-break", UiText.RibbonPageBreak, "page-break" ) ),
+                RibbonSmall( "insert-thematic-break", UiText.RibbonThematicBreak, "thematic-break" ) ) ),
         Group( UiText.RibbonLinks, 2,
             Column( IconCommand( "insert-link", UiText.RibbonHyperlink, "link" ), IconCommand( "insert-anchor", UiText.RibbonAnchor, "anchor" ) ) ) );
 

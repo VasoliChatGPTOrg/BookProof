@@ -134,11 +134,8 @@ public sealed partial class StudioWindow
     {
         var collapse = new Button
         {
-            Content = Glyph( "chevron-down" ),
-            Classes =
-            {
-                "studio-command", "studio-icon-command", "studio-gallery-collapse", "studio-gallery-previous"
-            }
+            Content = Glyph( "chevron-up" ),
+            Classes = { "studio-command", "studio-icon-command", "studio-gallery-collapse" }
         };
         Describe( collapse, UiText.CollapseGallery );
         collapse.Click += ( _, _ ) => flyout.Hide();
