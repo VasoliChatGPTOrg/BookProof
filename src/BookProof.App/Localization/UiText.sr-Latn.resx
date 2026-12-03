@@ -8055,4 +8055,157 @@ Predlog: {4}</value>
   <data name="CompletionOnRequestOnly" xml:space="preserve">
     <value>Dopunjavanje se nudi samo na zahtev.</value>
   </data>
+  <data name="ImportABibliographicLibraryFirst" xml:space="preserve">
+    <value>Najpre uvezite bibliografsku biblioteku u projekat.</value>
+  </data>
+  <data name="CitationLinked" xml:space="preserve">
+    <value>„{0}“ je povezano sa {1} zapisa bez izmene teksta.</value>
+  </data>
+  <data name="CitationLinkFilter" xml:space="preserve">
+    <value>Pronađi zapis</value>
+  </data>
+  <data name="CitationLinkRecords" xml:space="preserve">
+    <value>Bibliografski zapisi</value>
+  </data>
+  <data name="CitationLocatorNone" xml:space="preserve">
+    <value>Bez lokatora</value>
+  </data>
+  <data name="CitationLocatorType" xml:space="preserve">
+    <value>Lokator</value>
+  </data>
+  <data name="CitationLocatorValue" xml:space="preserve">
+    <value>Vrednost lokatora</value>
+  </data>
+  <data name="CitationLocatorPage" xml:space="preserve">
+    <value>Strana</value>
+  </data>
+  <data name="CitationLocatorChapter" xml:space="preserve">
+    <value>Poglavlje</value>
+  </data>
+  <data name="CitationLocatorSection" xml:space="preserve">
+    <value>Odeljak</value>
+  </data>
+  <data name="CitationLocatorParagraph" xml:space="preserve">
+    <value>Pasus</value>
+  </data>
+  <data name="CitationLocatorVolume" xml:space="preserve">
+    <value>Tom</value>
+  </data>
+  <data name="LinkCitation" xml:space="preserve">
+    <value>Poveži</value>
+  </data>
+  <data name="CitationLinkSelectedText" xml:space="preserve">
+    <value>Tekst citata „{0}“ u {1}. Tekst se ne menja.</value>
+  </data>
+  <data name="CitationRecordEdition" xml:space="preserve">
+    <value>izdanje {0}</value>
+  </data>
+  <data name="NoLinkedCitations" xml:space="preserve">
+    <value>U ovom projektu nema povezanih citata.</value>
+  </data>
+  <data name="UnlinkCitationsScope" xml:space="preserve">
+    <value>Raskini</value>
+  </data>
+  <data name="UnlinkCitationsSelection" xml:space="preserve">
+    <value>Citati na izboru</value>
+  </data>
+  <data name="UnlinkCitationsDocument" xml:space="preserve">
+    <value>Citati u ovom dokumentu</value>
+  </data>
+  <data name="UnlinkCitationsBook" xml:space="preserve">
+    <value>Svi citati u knjizi</value>
+  </data>
+  <data name="UnlinkCitations" xml:space="preserve">
+    <value>Raskini vezu</value>
+  </data>
+  <data name="UnlinkCitationsKeepsText" xml:space="preserve">
+    <value>Uklanjaju se samo veze sa zapisima biblioteke. Tekst citata, bibliografija, napomene, ID-jevi i zapisi ostaju nepromenjeni.</value>
+  </data>
+  <data name="UnlinkCitationsSummary" xml:space="preserve">
+    <value>Biće uklonjeno veza citata: {0}.</value>
+  </data>
+  <data name="CitationsUnlinked" xml:space="preserve">
+    <value>Uklonjeno veza citata: {0}; tekst je nepromenjen.</value>
+  </data>
+  <data name="CitationEditItems" xml:space="preserve">
+    <value>Citirani zapisi, po redu</value>
+  </data>
+  <data name="CitationPrefix" xml:space="preserve">
+    <value>Prefiks</value>
+  </data>
+  <data name="CitationSuffix" xml:space="preserve">
+    <value>Sufiks</value>
+  </data>
+  <data name="CitationSuppressAuthor" xml:space="preserve">
+    <value>Izostavi autora</value>
+  </data>
+  <data name="CitationMoveUp" xml:space="preserve">
+    <value>Pomeri gore</value>
+  </data>
+  <data name="CitationMoveDown" xml:space="preserve">
+    <value>Pomeri dole</value>
+  </data>
+  <data name="CitationRemoveRecord" xml:space="preserve">
+    <value>Ukloni</value>
+  </data>
+  <data name="CitationAddRecord" xml:space="preserve">
+    <value>Dodaj</value>
+  </data>
+  <data name="SelectALinkedCitation" xml:space="preserve">
+    <value>Na izboru nije tačno jedan povezan citat. Izaberite ga ili povežite tekst komandom Poveži postojeći.</value>
+  </data>
+  <data name="CitationEdited" xml:space="preserve">
+    <value>„{0}“ sada citira {1} zapisa; tekst je nepromenjen.</value>
+  </data>
+  <data name="RibbonAccessibilityAudit" xml:space="preserve">
+    <value>Provera pristupačnosti</value>
+  </data>
+  <data name="AccessibilityAuditSummary" xml:space="preserve">
+    <value>Provera pristupačnosti: grešaka {0}, upozorenja {1}.</value>
+  </data>
+  <data name="NoAccessibilityFindings" xml:space="preserve">
+    <value>U XHTML-u knjige nema nalaza pristupačnosti.</value>
+  </data>
+  <data name="AccessibilityAuditLimits" xml:space="preserve">
+    <value>Nalazi navode šta nedostaje i gde; nijedan opis se ne izmišlja. Kontrast boja se ne proverava.</value>
+  </data>
+  <data name="AccessibilityFindingLine" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3}</value>
+  </data>
+  <data name="AccessibilityError" xml:space="preserve">
+    <value>Greška</value>
+  </data>
+  <data name="AccessibilityWarning" xml:space="preserve">
+    <value>Upozorenje</value>
+  </data>
+  <data name="AccessibilityMissingBookLanguage" xml:space="preserve">
+    <value>Paket ne navodi jezik knjige</value>
+  </data>
+  <data name="AccessibilityMissingDocumentLanguage" xml:space="preserve">
+    <value>Dokument ne navodi jezik</value>
+  </data>
+  <data name="AccessibilityImageWithoutAlternative" xml:space="preserve">
+    <value>Slika bez alternativnog teksta</value>
+  </data>
+  <data name="AccessibilitySvgWithoutName" xml:space="preserve">
+    <value>SVG bez naslova ili oznake</value>
+  </data>
+  <data name="AccessibilityEmptyHeading" xml:space="preserve">
+    <value>Prazan naslov</value>
+  </data>
+  <data name="AccessibilitySkippedHeadingLevel" xml:space="preserve">
+    <value>Naslov preskače nivo</value>
+  </data>
+  <data name="AccessibilityDuplicateHeading" xml:space="preserve">
+    <value>Ponovljen naslov na istom nivou</value>
+  </data>
+  <data name="AccessibilityLinkWithoutText" xml:space="preserve">
+    <value>Veza bez teksta</value>
+  </data>
+  <data name="AccessibilityTableWithoutHeaders" xml:space="preserve">
+    <value>Tabela bez zaglavlja</value>
+  </data>
+  <data name="AccessibilityFindingsStale" xml:space="preserve">
+    <value>Knjiga je izmenjena posle provere; pokrenite je ponovo.</value>
+  </data>
 </root>

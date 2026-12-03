@@ -8055,4 +8055,157 @@ Suggestion: {4}</value>
   <data name="CompletionOnRequestOnly" xml:space="preserve">
     <value>Completion is offered on request only.</value>
   </data>
+  <data name="ImportABibliographicLibraryFirst" xml:space="preserve">
+    <value>Import a bibliographic library into the project first.</value>
+  </data>
+  <data name="CitationLinked" xml:space="preserve">
+    <value>Linked “{0}” to {1} record(s) without changing its text.</value>
+  </data>
+  <data name="CitationLinkFilter" xml:space="preserve">
+    <value>Find a record</value>
+  </data>
+  <data name="CitationLinkRecords" xml:space="preserve">
+    <value>Bibliographic records</value>
+  </data>
+  <data name="CitationLocatorNone" xml:space="preserve">
+    <value>No locator</value>
+  </data>
+  <data name="CitationLocatorType" xml:space="preserve">
+    <value>Locator</value>
+  </data>
+  <data name="CitationLocatorValue" xml:space="preserve">
+    <value>Locator value</value>
+  </data>
+  <data name="CitationLocatorPage" xml:space="preserve">
+    <value>Page</value>
+  </data>
+  <data name="CitationLocatorChapter" xml:space="preserve">
+    <value>Chapter</value>
+  </data>
+  <data name="CitationLocatorSection" xml:space="preserve">
+    <value>Section</value>
+  </data>
+  <data name="CitationLocatorParagraph" xml:space="preserve">
+    <value>Paragraph</value>
+  </data>
+  <data name="CitationLocatorVolume" xml:space="preserve">
+    <value>Volume</value>
+  </data>
+  <data name="LinkCitation" xml:space="preserve">
+    <value>Link</value>
+  </data>
+  <data name="CitationLinkSelectedText" xml:space="preserve">
+    <value>Citation text “{0}” in {1}. The text is not rewritten.</value>
+  </data>
+  <data name="CitationRecordEdition" xml:space="preserve">
+    <value>edition {0}</value>
+  </data>
+  <data name="NoLinkedCitations" xml:space="preserve">
+    <value>No citations are linked in this project.</value>
+  </data>
+  <data name="UnlinkCitationsScope" xml:space="preserve">
+    <value>Unlink</value>
+  </data>
+  <data name="UnlinkCitationsSelection" xml:space="preserve">
+    <value>Citations at the selection</value>
+  </data>
+  <data name="UnlinkCitationsDocument" xml:space="preserve">
+    <value>Citations in this document</value>
+  </data>
+  <data name="UnlinkCitationsBook" xml:space="preserve">
+    <value>All citations in the book</value>
+  </data>
+  <data name="UnlinkCitations" xml:space="preserve">
+    <value>Unlink</value>
+  </data>
+  <data name="UnlinkCitationsKeepsText" xml:space="preserve">
+    <value>Only the links to library records are removed. The citation text, bibliography, notes, IDs and records stay as they are.</value>
+  </data>
+  <data name="UnlinkCitationsSummary" xml:space="preserve">
+    <value>{0} citation link(s) will be removed.</value>
+  </data>
+  <data name="CitationsUnlinked" xml:space="preserve">
+    <value>Removed {0} citation link(s); the text is unchanged.</value>
+  </data>
+  <data name="CitationEditItems" xml:space="preserve">
+    <value>Cited records, in order</value>
+  </data>
+  <data name="CitationPrefix" xml:space="preserve">
+    <value>Prefix</value>
+  </data>
+  <data name="CitationSuffix" xml:space="preserve">
+    <value>Suffix</value>
+  </data>
+  <data name="CitationSuppressAuthor" xml:space="preserve">
+    <value>Suppress author</value>
+  </data>
+  <data name="CitationMoveUp" xml:space="preserve">
+    <value>Move up</value>
+  </data>
+  <data name="CitationMoveDown" xml:space="preserve">
+    <value>Move down</value>
+  </data>
+  <data name="CitationRemoveRecord" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="CitationAddRecord" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="SelectALinkedCitation" xml:space="preserve">
+    <value>No single linked citation is at the selection. Select it, or link the text with Link existing.</value>
+  </data>
+  <data name="CitationEdited" xml:space="preserve">
+    <value>Updated “{0}” to cite {1} record(s); the text is unchanged.</value>
+  </data>
+  <data name="RibbonAccessibilityAudit" xml:space="preserve">
+    <value>Accessibility audit</value>
+  </data>
+  <data name="AccessibilityAuditSummary" xml:space="preserve">
+    <value>Accessibility audit: {0} error(s), {1} warning(s).</value>
+  </data>
+  <data name="NoAccessibilityFindings" xml:space="preserve">
+    <value>No accessibility findings in the book's XHTML.</value>
+  </data>
+  <data name="AccessibilityAuditLimits" xml:space="preserve">
+    <value>Findings name what is missing and where; no description is invented. Color contrast is not checked.</value>
+  </data>
+  <data name="AccessibilityFindingLine" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3}</value>
+  </data>
+  <data name="AccessibilityError" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="AccessibilityWarning" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="AccessibilityMissingBookLanguage" xml:space="preserve">
+    <value>The package declares no book language</value>
+  </data>
+  <data name="AccessibilityMissingDocumentLanguage" xml:space="preserve">
+    <value>The document declares no language</value>
+  </data>
+  <data name="AccessibilityImageWithoutAlternative" xml:space="preserve">
+    <value>Image without alternative text</value>
+  </data>
+  <data name="AccessibilitySvgWithoutName" xml:space="preserve">
+    <value>SVG without a title or label</value>
+  </data>
+  <data name="AccessibilityEmptyHeading" xml:space="preserve">
+    <value>Empty heading</value>
+  </data>
+  <data name="AccessibilitySkippedHeadingLevel" xml:space="preserve">
+    <value>Heading skips a level</value>
+  </data>
+  <data name="AccessibilityDuplicateHeading" xml:space="preserve">
+    <value>Repeated heading at the same level</value>
+  </data>
+  <data name="AccessibilityLinkWithoutText" xml:space="preserve">
+    <value>Link without text</value>
+  </data>
+  <data name="AccessibilityTableWithoutHeaders" xml:space="preserve">
+    <value>Table without header cells</value>
+  </data>
+  <data name="AccessibilityFindingsStale" xml:space="preserve">
+    <value>The book changed after the audit; run it again.</value>
+  </data>
 </root>

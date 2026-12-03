@@ -13,6 +13,13 @@ build 706, the verified Windows x64 download and the December quality review.
 Native Intel and Apple silicon verification closed #235 after checking the
 published 0.3.0.683 archives, and desktop build 703 verified and closed #353.
 
+A requested whole-source review at `a7bb1594` is recorded in
+[docs/quality/2026-12-source-review.md](quality/2026-12-source-review.md). It
+opened TD-28 to TD-42 (#473–#482, #484–#488) in the code quality epic, and #483 for the
+browser head's large EPUB export, which never completes in Chromium and whose
+only check `3600945` removed instead of fixing. Fix #483 before taking new
+feature work: runs 725 and 726 pass their test job and fail that browser job.
+
 ## Earlier verification
 
 Priority follow-up #235: the user retested 0.3.0.502 on macOS x64. The launcher's
@@ -328,6 +335,17 @@ has no effect. Release publication and retention are unchanged. Keep personal
 runner registrations and organization runner groups unavailable to this public
 repository. The new hosted build still requires GitHub verification.
 [Guest setup](SELF-HOSTED-RUNNERS.md) · [Checksum repair](RUNNER-MANIFEST-REPAIR.md)
+
+A Rider **Inspect Code** export of 33,503 findings is classified in
+`docs/quality/2026-12-rider-inspection.md`: every inspection type has a decision
+and an issue, TD-43 … TD-65 (#489 – #512), all sub-issues of #200. TD-43 (#489)
+owns the shared inspection profile and the zero gate and closes last; TD-44 … TD-47
+make the report trustworthy and precede the code changes. No source or test file
+was changed by the classification. The owner decided four style choices on
+2026-12-03: target-typed `new()` is pinned (TD-59), local functions follow the
+method's statements (TD-63), LINQ is preferred over loops, with named LINQ helper
+methods where needed (TD-61), and namespaces are `Vipl.BookProof.<package>` (TD-64,
+#492).
 
 New-chat prompt
 

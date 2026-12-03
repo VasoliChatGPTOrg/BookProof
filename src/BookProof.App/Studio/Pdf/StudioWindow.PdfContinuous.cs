@@ -89,8 +89,11 @@ public sealed partial class StudioWindow
         UpdateSelectedChangeDetails();
     }
 
-    /// <summary>Glides the continuous column to the page synchronization shows, which becomes the shown page at once.</summary>
-    private Task MoveContinuousPdfAsync( PdfContinuousView view, int page )
+    /// <summary>
+    /// Glides the continuous column to the page synchronization shows, which becomes the shown page at once; the glide stops
+    /// where it is when <paramref name="operation"/> is cancelled.
+    /// </summary>
+    private Task MoveContinuousPdfAsync( PdfContinuousView view, int page, CancellationToken operation )
     {
         State.PdfView.Page = page;
         State.PdfView.ViewportY = 0;
@@ -107,7 +110,8 @@ public sealed partial class StudioWindow
             () => viewport.Offset.Y,
             view.MoveTo,
             () => ReferenceEquals( _livePdfContinuous, view ) ? view.OffsetOf( page ) : null,
-            () => viewport.Viewport.Height );
+            () => viewport.Viewport.Height,
+            operation );
     }
 
     private void ApplyContinuousPdfZoom( PdfContinuousView view )

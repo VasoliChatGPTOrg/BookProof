@@ -47,6 +47,18 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<string?> IndexEntryAsync( Window owner, SourceIndexTarget target ) => new IndexEntryDialog( target ).ShowDialog<string?>( owner );
 
+    public Task<AccessibilityFinding?> AccessibilityFindingsAsync( Window owner, IReadOnlyList<AccessibilityFinding> findings )
+        => new BookProof.App.Dialogs.Validation.AccessibilityFindingsDialog( findings ).ShowDialog<AccessibilityFinding?>( owner );
+
+    public Task<CitationItem[]?> CitationLinkAsync( Window owner, CitationLinkTarget target, IReadOnlyList<BibliographicItem> records )
+        => new BookProof.App.Dialogs.References.CitationLinkDialog( target, records ).ShowDialog<CitationItem[]?>( owner );
+
+    public Task<CitationItem[]?> CitationEditAsync( Window owner, CitationOccurrence occurrence, IReadOnlyList<BibliographicItem> records )
+        => new BookProof.App.Dialogs.References.CitationEditDialog( occurrence, records ).ShowDialog<CitationItem[]?>( owner );
+
+    public Task<CitationUnlinkScope?> UnlinkCitationsAsync( Window owner, IReadOnlyDictionary<CitationUnlinkScope, ImmutableArray<CitationOccurrence>> scopes, CitationUnlinkScope initial )
+        => new BookProof.App.Dialogs.References.UnlinkCitationsDialog( scopes, initial ).ShowDialog<CitationUnlinkScope?>( owner );
+
     public Task<string?> CrossReferenceAsync( Window owner, IReadOnlyList<CrossReferenceTarget> targets ) => new CrossReferenceDialog( targets ).ShowDialog<string?>( owner );
 
     public Task<bool?> ClipboardTableAsync( Window owner, ClipboardTable table ) => new ClipboardTableDialog( table ).ShowDialog<bool?>( owner );

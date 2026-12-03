@@ -12,9 +12,9 @@ changes nothing; it is declared in `Commands/RibbonGaps.cs` and leaves that list
 | Styles | Groups and commands; gallery behavior pending #374 | 12 | 0 |
 | Design | Groups and commands; Apply and Preview stay until #375 | 13 | 0 |
 | Insert | Complete | 11 | 0 |
-| EPUB | Drafts, Structure and Package as icon grids; Source and Validation as V7.1 | 14 | 0 |
+| EPUB | Drafts, Structure and Package as icon grids; Source and Validation as V7.1 | 15 | 0 |
 | Review | Dictionaries and Text cleanup as icon grids; other groups as V7.1 | 19 | 0 |
-| References | Complete | 11 | 11 |
+| References | Complete | 14 | 8 |
 
 ## Header
 
@@ -157,6 +157,7 @@ and the theme list from Design (Theme properties); the former Manage styles menu
 | Structure / Spine order | `file-move-up`, `file-move-down` | Document selected | `StudioWindow.WorkspaceRibbon` | Implemented |
 | Package / Metadata, Book language, Identifiers | `metadata` | Book | `StudioWindow.WorkspaceRibbon` | Implemented |
 | Package / Cover, Manifest, Resources | `book-cover`, `edit-manifest`, `focus-book` | Book | `StudioWindow.WorkspaceRibbon` | Implemented |
+| Validation / Accessibility audit | `accessibility-audit` | Revision | `StudioWindow.AccessibilityAudit` | Implemented, #468 |
 
 ## Review (migrated groups)
 
@@ -184,8 +185,8 @@ Icon-only commands keep their full label as accessible name and tooltip.
 | Citations / Add citation | `add-citation` | Editable | `RibbonGaps` | Missing, #388 |
 | Citations / Zotero library | `citation-library` | Book | `RibbonGaps` | Missing, #387 |
 | Search Everywhere / Import bibliographic library | `import-references` | Desktop | `StudioWindow.ReferenceImport` | Implemented, #386 |
-| Citations / Edit citation | `edit-citation` | Editable | `RibbonGaps` | Missing, #389 |
-| Citations / Link existing | `link-citation` | Editable | `RibbonGaps` | Missing, #390 |
+| Citations / Edit citation | `edit-citation` | Editable | `StudioWindow.CitationEditing` | Implemented, #389 |
+| Citations / Link existing | `link-citation` | Editable | `StudioWindow.CitationLinks` | Implemented, #390 |
 | Bibliography / Bibliography | `insert-bibliography` | Editable | `RibbonGaps` | Missing, #393 |
 | Bibliography / Citation style | `citation-style` | Book | `RibbonGaps` | Missing, #392 |
 | Bibliography / Refresh | `refresh-citations` | Editable | `RibbonGaps` | Missing, #394 |
@@ -198,7 +199,7 @@ Icon-only commands keep their full label as accessible name and tooltip.
 | Captions & index / List of figures | `list-of-figures` | Editable | `StudioWindow.TableEditing`, `FigureList` | Implemented; figures without a unique identifier are listed without a link |
 | Captions & index / Insert index | `insert-index` | Editable | `StudioWindow.Footnotes`, `SourceIndex` | Implemented; subentries and printed-page locators are not generated |
 | Zotero / Connect | `zotero-connect` | Always | `RibbonGaps` | Missing, #384 |
-| Zotero / Unlink citations | `unlink-citations` | Editable | `RibbonGaps` | Missing, #395 |
+| Zotero / Unlink citations | `unlink-citations` | Editable | `StudioWindow.CitationUnlinking` | Implemented, #395 |
 
 The citation, bibliography and Zotero placeholders report their unavailable status.
 

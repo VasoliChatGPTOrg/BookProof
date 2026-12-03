@@ -7,6 +7,16 @@ verified `96d6f4ca` with strict Release, 365 Core, 586 GUI and five single-view
 checks. The browser site and all desktop distributions were published.
 [Windows x64](https://github.com/VasoliChatGPTOrg/BookProof/releases/download/build-0.3.0.706/BookProof-0.3.0.706-win-x64.exe)
 
+A requested whole-source pass at `a7bb1594` is recorded in the
+[December source review](../quality/2026-12-source-review.md). It opened TD-28
+to TD-42 ([#473](https://github.com/VasoliChatGPTOrg/BookProof/issues/473)–[#482](https://github.com/VasoliChatGPTOrg/BookProof/issues/482),
+[#484](https://github.com/VasoliChatGPTOrg/BookProof/issues/484)–[#488](https://github.com/VasoliChatGPTOrg/BookProof/issues/488))
+in the code quality epic and one defect,
+[#483](https://github.com/VasoliChatGPTOrg/BookProof/issues/483): the browser
+head never completes a large EPUB export in Chromium, and the check that covered
+it was removed in `3600945` instead of fixed. Runs 725 and 726 pass their test
+job and fail that browser job.
+
 #235 and #353 are closed with native and desktop verification respectively.
 The [December review](../quality/2026-12-review.md) records the measured snapshot
 and the two dependency and persistence findings. GitHub Issues owns active

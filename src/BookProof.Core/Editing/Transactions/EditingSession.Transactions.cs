@@ -3,7 +3,7 @@ namespace BookProof.Core;
 public sealed partial class EditingSession
 {
     private sealed record RevisionEdit( Book Book, ImmutableArray<SourceFileTransformation> Transformations,
-        ( string From, string To )? ResourceMove = null );
+        ( string From, string To )? ResourceMove = null, CitationLibrary? Citations = null );
 
     private void RequireRevisionContent( SourceBuffer buffer )
     {
@@ -93,7 +93,8 @@ public sealed partial class EditingSession
             }
 
             var committed = await BookSnapshot.Capture( staged, ct ).RestoreAsync( ct ).ConfigureAwait( false );
-            var relocated = edited.ResourceMove is { } move ? CitationAnchors.Relocate( citations, committed, move.From, move.To ) : null;
+            var relocated = edited.Citations is { } library ? ValidateCitations( citations, library, committed )
+                : edited.ResourceMove is { } move ? CitationAnchors.Relocate( citations, committed, move.From, move.To ) : null;
             return ( Revision: await reviewInputs.PrepareAsync( committed, ct ).ConfigureAwait( false ),
                 Checkpoint: checkpoint, Transformations: transformations, Citations: relocated );
         },

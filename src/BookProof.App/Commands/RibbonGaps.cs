@@ -20,13 +20,10 @@ internal static class RibbonGaps
         new( "float-document", UiText.FloatDocument, UiText.Workspace, RibbonEligibility.Book, 424 ),
         new( "add-citation", UiText.RibbonAddCitation, UiText.RibbonReferences, RibbonEligibility.Editable, 388 ),
         new( "citation-library", UiText.RibbonZoteroLibrary, UiText.RibbonReferences, RibbonEligibility.Book, 387 ),
-        new( "edit-citation", UiText.RibbonEditCitation, UiText.RibbonReferences, RibbonEligibility.Editable, 389 ),
-        new( "link-citation", UiText.RibbonLinkExistingCitation, UiText.RibbonReferences, RibbonEligibility.Editable, 390 ),
         new( "insert-bibliography", UiText.RibbonBibliography, UiText.RibbonReferences, RibbonEligibility.Editable, 393 ),
         new( "citation-style", UiText.RibbonCitationStyle, UiText.RibbonReferences, RibbonEligibility.Book, 392 ),
         new( "bibliography-settings", UiText.RibbonBibliographySettings, UiText.RibbonReferences, RibbonEligibility.Book, 392 ),
         new( "refresh-citations", UiText.RibbonRefreshCitations, UiText.RibbonReferences, RibbonEligibility.Editable, 394 ),
-        new( "zotero-connect", UiText.RibbonConnectZotero, UiText.RibbonReferences, RibbonEligibility.Always, 384 ),
-        new( "unlink-citations", UiText.RibbonUnlinkCitations, UiText.RibbonReferences, RibbonEligibility.Editable, 395 )
+        new( "zotero-connect", UiText.RibbonConnectZotero, UiText.RibbonReferences, RibbonEligibility.Always, 384 )
     ];
 }

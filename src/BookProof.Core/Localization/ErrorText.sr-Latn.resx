@@ -1655,4 +1655,13 @@ POSLE
   <data name="CompletionCssResource" xml:space="preserve">
     <value>Lokalni resurs</value>
   </data>
+  <data name="SelectExistingCitationText" xml:space="preserve">
+    <value>Izaberite tekst citata unutar jednog pasusa, bez presecanja oznake.</value>
+  </data>
+  <data name="ChooseABibliographicRecord" xml:space="preserve">
+    <value>Izaberite bar jedan zapis iz bibliografske biblioteke projekta.</value>
+  </data>
+  <data name="CitationAlreadyLinked" xml:space="preserve">
+    <value>Ovaj tekst je već povezan sa istim zapisima.</value>
+  </data>
 </root>
