@@ -1,4 +1,4 @@
-namespace BookProof.App.Search;
+namespace Vipl.BookProof.App.Search;
 
 internal sealed record SearchRequest( BookSide Side, string? Path, bool Pdf, FindScope Scope, bool Rendered, SourceSearchOptions Settings, string Query );
 

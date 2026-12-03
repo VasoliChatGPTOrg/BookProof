@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>The page list as read, the entries the book's page markers propose and the problems of a candidate list.</summary>
 internal sealed record PageListDialogRequest( ImmutableArray<PageListEntry> Entries, ImmutableArray<PageListEntry> Markers,

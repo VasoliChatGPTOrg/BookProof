@@ -1,4 +1,4 @@
-namespace BookProof.App.Search;
+namespace Vipl.BookProof.App.Search;
 
 /// <summary>The rows and status lines the Find panel shows for source matches and for matching comparison changes.</summary>
 internal static class FindResults

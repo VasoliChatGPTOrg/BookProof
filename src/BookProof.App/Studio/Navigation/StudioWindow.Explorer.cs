@@ -1,6 +1,6 @@
 using Avalonia.Automation;
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 internal sealed record ExplorerResource( BookSide Side, string Path );
 

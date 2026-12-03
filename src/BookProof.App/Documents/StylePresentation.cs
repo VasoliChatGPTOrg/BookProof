@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
 
-namespace BookProof.App.Documents;
+namespace Vipl.BookProof.App.Documents;
 
 internal static partial class StylePresentation
 {

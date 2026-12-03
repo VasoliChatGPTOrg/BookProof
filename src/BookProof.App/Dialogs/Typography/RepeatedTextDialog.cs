@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs.Typography;
+namespace Vipl.BookProof.App.Dialogs.Typography;
 
 internal sealed class RepeatedTextDialog : StudioDialog
 {

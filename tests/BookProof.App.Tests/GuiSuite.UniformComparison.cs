@@ -2,6 +2,8 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     private const string UniformToggle = "uniform-typography";

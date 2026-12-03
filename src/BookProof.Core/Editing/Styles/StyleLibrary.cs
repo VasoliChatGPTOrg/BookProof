@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>A portable, versioned set of named style definitions that another book can import.</summary>
 public sealed record StyleLibraryDocument( int Version, ImmutableArray<NamedStyle> Styles );

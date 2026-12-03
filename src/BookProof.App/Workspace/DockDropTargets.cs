@@ -1,4 +1,4 @@
-namespace BookProof.App.Workspace;
+namespace Vipl.BookProof.App.Workspace;
 
 /// <summary>
 /// Where a dragged tool lands: the visible tab strip under the pointer, otherwise the workspace edge nearest to it,

@@ -1,9 +1,11 @@
 using System.Runtime.Versioning;
 using Avalonia;
 using Avalonia.Browser;
-using BookProof.App;
+using Vipl.BookProof.App;
 
 [ assembly: SupportedOSPlatform( "browser" ) ]
+
+namespace Vipl.BookProof.Browser;
 
 internal static class Program
 {

@@ -1,6 +1,6 @@
 using Avalonia.VisualTree;
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
@@ -152,7 +152,9 @@ public sealed partial class StudioWindow
             1,
             Column( RibbonCheck( "toggle-page-markers", UiText.RibbonPageMarkers ), RibbonCheck( "show-blocks", UiText.RibbonBlockBoundaries ) ),
             Column( RibbonCheck( "formatting-marks", UiText.FormattingMarks ), RibbonCheck( "whitespace", UiText.Whitespace ) ),
-            Column( RibbonCheck( "show-formatting", UiText.RibbonDirectFormatting ), RibbonCheck( "show-ocr-diffs", UiText.RibbonOcrDifferences ) ) ),
+            Column( RibbonCheck( "show-formatting", UiText.RibbonDirectFormatting ), RibbonCheck( "show-ocr-diffs", UiText.RibbonOcrDifferences ) ),
+            Column( Row( IconCommand( "source-page-previous", UiText.PreviousSourcePage, "previous" ), IconCommand( "source-page-next", UiText.NextSourcePage, "next" ) ),
+                RibbonSmall( "source-page-go", UiText.GoToSourcePage, "page-anchor" ) ) ),
         Group( UiText.Panels,
             0,
             Column( Row( IconCommand( "toggle-panel:book", UiText.Contents, "tree" ),
@@ -286,6 +288,9 @@ public sealed partial class StudioWindow
                 GalleryListAction( SaveLayoutAsCommand, UiText.SaveCurrentLayoutCommand, "save", flyout ),
                 GalleryListAction( ManageLayoutsCommand, UiText.ManageLayoutsCommand, "settings", flyout ),
                 GalleryListAction( "layout-reset", UiText.RibbonResetLayout, "reset-layout", flyout ),
+                GalleryListAction( CustomizeWorkspaceCommand, UiText.CustomizeRibbonCommand, "panels", flyout ),
+                GalleryListAction( ImportWorkspaceCommand, UiText.ImportWorkspaceCommand, "open", flyout ),
+                GalleryListAction( ExportWorkspaceCommand, UiText.ExportWorkspaceCommand, "save", flyout ),
                 GalleryListAction( "maximize-editor", UiText.MaximizeEditor, "document", flyout )
             }
         };
@@ -375,7 +380,7 @@ public sealed partial class StudioWindow
         var layout = LayoutChoices().First( choice => choice.Id == active ).Title;
         var workspace = State.ActiveWorkspace;
         // Edit and Compare are told apart by their layouts; every other workspace is named itself.
-        _layoutName.Text = workspace is WorkspaceKind.Edit or WorkspaceKind.Compare ? layout : WorkspaceTitle( workspace );
+        _layoutName.Text = _customWorkspace?.Name ?? ( workspace is WorkspaceKind.Edit or WorkspaceKind.Compare ? layout : WorkspaceTitle( workspace ) );
         if ( _layoutName.GetVisualAncestors().OfType<Button>().FirstOrDefault() is { } picker )
         {
             Avalonia.Automation.AutomationProperties.SetHelpText( picker, UiText.Format( UiText.WorkspacePickerHelp, WorkspaceTitle( workspace ), layout ) );

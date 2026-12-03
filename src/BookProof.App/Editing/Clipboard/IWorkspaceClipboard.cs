@@ -1,4 +1,4 @@
-namespace BookProof.App.Editing.Clipboard;
+namespace Vipl.BookProof.App.Editing.Clipboard;
 
 internal interface IWorkspaceClipboard
 {

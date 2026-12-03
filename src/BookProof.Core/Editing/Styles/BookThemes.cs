@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Book authoring themes own named-style sets; application appearance and reading preferences are unrelated.</summary>
 public static class BookThemes

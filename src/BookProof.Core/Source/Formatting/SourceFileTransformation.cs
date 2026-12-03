@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 public sealed record SourceFileTransformation( string Path, string Before, string After, ImmutableArray<SourceCleanupPreview> Stages )
 {

@@ -7881,6 +7881,180 @@ Predlog: {4}</value>
   <data name="NoLaterContentsPlace" xml:space="preserve">
     <value>Nema kasnijeg mesta u istoriji sadržaja.</value>
   </data>
+  <data name="GoToSourcePage" xml:space="preserve">
+    <value>Idi na izvornu stranu</value>
+  </data>
+  <data name="NextSourcePage" xml:space="preserve">
+    <value>Sledeća izvorna strana</value>
+  </data>
+  <data name="PreviousSourcePage" xml:space="preserve">
+    <value>Prethodna izvorna strana</value>
+  </data>
+  <data name="SourcePages" xml:space="preserve">
+    <value>Izvorne strane</value>
+  </data>
+  <data name="SourcePageLabel" xml:space="preserve">
+    <value>Oznaka strane</value>
+  </data>
+  <data name="SourcePagesFromPageList" xml:space="preserve">
+    <value>Strane potiču iz liste strana knjige.</value>
+  </data>
+  <data name="SourcePagesFromMarkers" xml:space="preserve">
+    <value>Knjiga nema listu strana; strane potiču iz njenih oznaka strana.</value>
+  </data>
+  <data name="SourcePagesUnresolved" xml:space="preserve">
+    <value>{0} stavki liste strana ne vodi nikuda i nisu navedene.</value>
+  </data>
+  <data name="NoSourcePages" xml:space="preserve">
+    <value>Ova knjiga nema listu strana ni oznake strana.</value>
+  </data>
+  <data name="NoNextSourcePage" xml:space="preserve">
+    <value>U knjizi nema kasnije izvorne strane.</value>
+  </data>
+  <data name="NoPreviousSourcePage" xml:space="preserve">
+    <value>U knjizi nema ranije izvorne strane.</value>
+  </data>
+  <data name="SourcePagePlace" xml:space="preserve">
+    <value>Izvorna strana {0} · {1} od {2}</value>
+  </data>
+  <data name="SourcePageLabelShared" xml:space="preserve">
+    <value>{0} strana nosi oznaku {1}</value>
+  </data>
+  <data name="SourcePagesChanged" xml:space="preserve">
+    <value>Izvorne strane su se promenile; izaberite stranu ponovo.</value>
+  </data>
+  <data name="FindReferences" xml:space="preserve">
+    <value>Pronađi reference</value>
+  </data>
+  <data name="FindReferencesToTheSelectedFile" xml:space="preserve">
+    <value>Pronađi reference na izabranu datoteku</value>
+  </data>
+  <data name="FileReferencesListed" xml:space="preserve">
+    <value>Pretraga navodi {1} mesta na kojima Revizija pominje {0}.</value>
+  </data>
+  <data name="ImportWorkspaceCommand" xml:space="preserve">
+    <value>Uvezi radni prostor…</value>
+  </data>
+  <data name="ExportWorkspaceCommand" xml:space="preserve">
+    <value>Izvezi radni prostor…</value>
+  </data>
+  <data name="WorkspaceExported" xml:space="preserve">
+    <value>Radni prostor {0} je izvezen u {1}.</value>
+  </data>
+  <data name="WorkspaceImported" xml:space="preserve">
+    <value>Radni prostor {0} je uvezen iz {1}. Otvorite ga iz birača radnih prostora.</value>
+  </data>
+  <data name="WorkspaceMigrated" xml:space="preserve">
+    <value>Sačuvani raspored iz {1} uvezen je kao radni prostor {0}.</value>
+  </data>
+  <data name="WorkspaceImportedUnresolved" xml:space="preserve">
+    <value>Radni prostor {0} je uvezen. {1} komandi ovde nije poznato i ostaje nerazrešeno u definiciji: {2}.</value>
+  </data>
+  <data name="WorkspaceImportRefused" xml:space="preserve">
+    <value>{0} nije uvezen: {1}</value>
+  </data>
+  <data name="WorkspaceImportCancelled" xml:space="preserve">
+    <value>Uvoz {0} je otkazan; sačuvani radni prostori nisu izmenjeni.</value>
+  </data>
+  <data name="WorkspaceCouldNotBeStored" xml:space="preserve">
+    <value>Radni prostor nije mogao da se sačuva uz podešavanja.</value>
+  </data>
+  <data name="WorkspaceNoLongerKept" xml:space="preserve">
+    <value>Taj radni prostor više nije sačuvan.</value>
+  </data>
+  <data name="WorkspaceCollisionQuestion" xml:space="preserve">
+    <value>Radni prostor s nazivom {0}, ili istog identiteta, već je sačuvan. Zameniti ga ili zadržati oba pod numerisanim nazivom?</value>
+  </data>
+  <data name="ReplaceWorkspace" xml:space="preserve">
+    <value>Zameni</value>
+  </data>
+  <data name="KeepBothWorkspaces" xml:space="preserve">
+    <value>Zadrži oba</value>
+  </data>
+  <data name="CustomWorkspaceOpenedUnresolved" xml:space="preserve">
+    <value>Radni prostor {0} je otvoren. {1} njegovih komandi ovde nije poznato i prikazano je onemogućeno.</value>
+  </data>
+  <data name="UnresolvedWorkspaceCommand" xml:space="preserve">
+    <value>Nepoznata komanda: {0}</value>
+  </data>
+  <data name="CustomizeRibbonTitle" xml:space="preserve">
+    <value>Prilagodi radni prostor i traku</value>
+  </data>
+  <data name="CustomizeRibbonCommand" xml:space="preserve">
+    <value>Prilagodi radni prostor i traku…</value>
+  </data>
+  <data name="WorkspaceName" xml:space="preserve">
+    <value>Naziv radnog prostora</value>
+  </data>
+  <data name="WorkspaceOpensWith" xml:space="preserve">
+    <value>Otvara se karticom</value>
+  </data>
+  <data name="ShowBuiltInTab" xml:space="preserve">
+    <value>Prikaži karticu {0}</value>
+  </data>
+  <data name="WorkspaceOwnTabs" xml:space="preserve">
+    <value>Sopstvene kartice, grupe i komande</value>
+  </data>
+  <data name="WorkspaceEntryName" xml:space="preserve">
+    <value>Naziv kartice ili grupe</value>
+  </data>
+  <data name="CommandSize" xml:space="preserve">
+    <value>Veličina komande</value>
+  </data>
+  <data name="CommandSizeLarge" xml:space="preserve">
+    <value>Velika</value>
+  </data>
+  <data name="CommandSizeSmall" xml:space="preserve">
+    <value>Mala</value>
+  </data>
+  <data name="CommandSizeIcon" xml:space="preserve">
+    <value>Samo ikona</value>
+  </data>
+  <data name="CommandCatalog" xml:space="preserve">
+    <value>Komande</value>
+  </data>
+  <data name="AddRibbonTab" xml:space="preserve">
+    <value>Dodaj karticu</value>
+  </data>
+  <data name="AddRibbonGroup" xml:space="preserve">
+    <value>Dodaj grupu</value>
+  </data>
+  <data name="PlaceCommand" xml:space="preserve">
+    <value>Postavi u izabranu grupu</value>
+  </data>
+  <data name="MoveEntryEarlier" xml:space="preserve">
+    <value>Pomeri ranije</value>
+  </data>
+  <data name="MoveEntryLater" xml:space="preserve">
+    <value>Pomeri kasnije</value>
+  </data>
+  <data name="NewRibbonTabName" xml:space="preserve">
+    <value>Nova kartica</value>
+  </data>
+  <data name="NewRibbonGroupName" xml:space="preserve">
+    <value>Nova grupa</value>
+  </data>
+  <data name="WorkspaceNameTaken" xml:space="preserve">
+    <value>Drugi sačuvani radni prostor već ima ovaj naziv.</value>
+  </data>
+  <data name="NewWorkspaceName" xml:space="preserve">
+    <value>Moj radni prostor</value>
+  </data>
+  <data name="WorkspaceKept" xml:space="preserve">
+    <value>Radni prostor {0} je sačuvan i otvoren. Nacrti, istorija i pozicije čitanja nisu izmenjeni.</value>
+  </data>
+  <data name="CompleteWhileTypingCommand" xml:space="preserve">
+    <value>Dopunjavaj tokom kucanja</value>
+  </data>
+  <data name="CompleteWhileTypingHelp" xml:space="preserve">
+    <value>Nudi XHTML nazive, atribute, klase, ID-jeve i linkove dok kucate oznaku. Ništa se ne umeće dok ne izaberete predlog; {0}+Space uvek traži predloge.</value>
+  </data>
+  <data name="CompletionOfferedWhileTyping" xml:space="preserve">
+    <value>Dopunjavanje se nudi tokom kucanja oznaka i atributa.</value>
+  </data>
+  <data name="CompletionOnRequestOnly" xml:space="preserve">
+    <value>Dopunjavanje se nudi samo na zahtev.</value>
+  </data>
   <data name="ImportABibliographicLibraryFirst" xml:space="preserve">
     <value>Najpre uvezite bibliografsku biblioteku u projekat.</value>
   </data>

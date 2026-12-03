@@ -1,6 +1,6 @@
 using System.Xml.Linq;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Escaped lexical attribute updates that preserve every unrelated byte of the opening tag.</summary>
 internal static class SourceAttributes

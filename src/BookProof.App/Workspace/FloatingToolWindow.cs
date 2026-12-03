@@ -1,4 +1,4 @@
-namespace BookProof.App.Workspace;
+namespace Vipl.BookProof.App.Workspace;
 
 /// <summary>A tool pane's own window: the themed pane header above the pane content, which it releases intact for redocking.</summary>
 internal sealed class FloatingToolWindow : Window

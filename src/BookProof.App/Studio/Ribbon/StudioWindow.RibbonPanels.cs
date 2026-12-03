@@ -1,7 +1,7 @@
-using BookProof.App.Shell.Panels;
-using static BookProof.Core.WorkspaceDockingState;
+using Vipl.BookProof.App.Shell.Panels;
+using static Vipl.BookProof.Core.WorkspaceDockingState;
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
@@ -19,6 +19,10 @@ public sealed partial class StudioWindow
             Header = ToolTitle( pane.Id ),
             Content = RibbonToolContent( pane.Id )
         }, ( DockRegion ) pane.Region ) ) ];
+
+    /// <summary>What a proofing finding offers where it is listed: go to it, correct or ignore it, then the dictionaries.</summary>
+    private static readonly string?[] ProofingIssueMenuCommands =
+        [ "proof-issue-reveal", "replace-proof-issue", "ignore-once", "ignore-all", null, "add-project-word", "add-personal-word" ];
 
     private Control RibbonToolContent( string pane )
     {
@@ -41,13 +45,17 @@ public sealed partial class StudioWindow
                 actions.Children.Add( Row( Text( UiText.Language ), _proofLanguage ) );
                 _proofingIssuesPanel = new( _names, Cmd( "proof-issue-reveal", UiText.StyleUsageGoTo, "edit" ), ShowSelectedProofingIssue );
                 actions.Children.Add( _proofingIssuesPanel.Content );
+                string Title( string id ) => _ribbonGaps.GetValueOrDefault( id )?.Title ?? CommandTitle( id );
                 foreach ( var id in new[]
                 {
                     "proof-check", "replace-proof-issue", "replace-all-proof", "ignore-once", "ignore-all", "add-project-word", "add-personal-word"
                 } )
                 {
-                    actions.Children.Add( Cmd( id, _ribbonGaps.GetValueOrDefault( id )?.Title ?? CommandTitle( id ) ) );
+                    actions.Children.Add( Cmd( id, Title( id ) ) );
                 }
+
+                // A right-clicked finding is selected by the list, so the menu's commands act on that finding.
+                _proofingIssuesPanel.Findings.ContextMenu = CommandMenu( ProofingIssueMenuCommands.Select( id => id is null ? ( ( string, string )? ) null : ( id, Title( id ) ) ) );
                 break;
             case "source":
                 actions.Children.Add( _sourcePanelEditor );

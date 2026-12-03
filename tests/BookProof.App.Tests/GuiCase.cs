@@ -1,3 +1,5 @@
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed class GuiCase : IDisposable
 {
     private readonly HashSet<Window> _windows = [];

@@ -1,7 +1,7 @@
 using AngleSharp.Dom;
 using AvaloniaEdit.Rendering;
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {

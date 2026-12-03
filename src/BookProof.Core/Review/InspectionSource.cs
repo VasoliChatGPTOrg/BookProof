@@ -2,7 +2,7 @@ using System.Text.Json.Serialization;
 using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>A navigation range belongs to one exact committed source, never an edited draft.</summary>
 public sealed record InspectionSource( BookSide Side, string Path, [ property: JsonIgnore ] string Text, int? Offset = null, int Length = 0, int Line = 1, int Column = 1 )

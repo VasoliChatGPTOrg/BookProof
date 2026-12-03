@@ -1,5 +1,15 @@
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
+    /// <summary>Confirms the language dialog and returns the setting it closed with.</summary>
+    private LanguageSetting? AppliedLanguage( Window dialog, Task<LanguageSetting?> result )
+    {
+        Find<Button>( dialog, "LanguageApply" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        Pump( result );
+        return result.GetAwaiter().GetResult();
+    }
+
     private void LanguageAndSource()
     {
         Test( "Code context menu orders history, copy, navigation, folding and transforms and runs commands on the activated surface",
@@ -216,16 +226,8 @@ internal sealed partial class GuiSuite
             Find<Button>( dialog, "LanguageApply" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Check( dialog.IsVisible && Find<TextBlock>( dialog, "LanguageError" ).IsVisible && !result.IsCompleted );
             tag.Text = "SR-latn";
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
-            {
-                Directory.CreateDirectory( captures );
-                dialog.UpdateLayout();
-                using var frame = dialog.CaptureRenderedFrame();
-                frame?.Save( Path.Combine( captures, "element-language.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
-            }
-            Find<Button>( dialog, "LanguageApply" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            Pump( result );
-            Check( result.GetAwaiter().GetResult() == new LanguageSetting( LanguageMode.Tag, "sr-Latn" ) );
+            SaveCapture( dialog, "element-language.png" );
+            Check( AppliedLanguage( dialog, result ) == new LanguageSetting( LanguageMode.Tag, "sr-Latn" ) );
             var restricted = new LanguageDialog( "chapter.xhtml", target, false );
             var choice = restricted.ShowDialog<LanguageSetting?>( owner );
             Dispatcher.UIThread.RunJobs();
@@ -252,9 +254,7 @@ internal sealed partial class GuiSuite
             Check( modes.Items.Select( item => item?.ToString() ).SequenceEqual( [ UiText.LanguageTagMode, UiText.InheritFromParent, UiText.UnknownLanguageMode ] ) );
             Check( modes.SelectedItem is ViewChoice<LanguageMode> { Value: LanguageMode.Inherit }, "An inheriting target did not start in the inherit mode" );
             modes.SelectedItem = modes.Items.OfType<ViewChoice<LanguageMode>>().Single( choice => choice.Value == LanguageMode.Unknown );
-            Find<Button>( dialog, "LanguageApply" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            Pump( result );
-            Check( result.GetAwaiter().GetResult() == new LanguageSetting( LanguageMode.Unknown ) );
+            Check( AppliedLanguage( dialog, result ) == new LanguageSetting( LanguageMode.Unknown ) );
 
             var presentation = new PresentationDialog( new DocumentPresentation(), 1 );
             presentation.Show();

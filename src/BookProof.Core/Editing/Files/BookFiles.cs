@@ -4,7 +4,7 @@ using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>
 /// Adds, renames, removes and reorders the files of an EPUB revision. Each operation changes the resources, the

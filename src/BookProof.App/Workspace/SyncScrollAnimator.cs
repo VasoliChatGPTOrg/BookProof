@@ -1,12 +1,13 @@
 using Avalonia.Threading;
 
-namespace BookProof.App.Workspace;
+namespace Vipl.BookProof.App.Workspace;
 
 /// <summary>
 /// Moves synchronized followers smoothly toward targets that may change while they move. Each frame closes a share of the
 /// remaining distance, so a follower accelerates toward a new target and slows down as it arrives; no frame moves it more
 /// than a share of its viewport, a far target is approached from one viewport away so long jumps do not crawl, and the
-/// target is read again every frame, so layout that changes under the motion still ends exactly on it.
+/// target is read again every frame, so layout that changes under the motion still ends exactly on it. Every motion belongs to
+/// the operation whose token started it: once that token is cancelled the follower stays where it is and no later frame moves it.
 /// </summary>
 internal sealed class SyncScrollAnimator
 {
@@ -24,8 +25,9 @@ internal sealed class SyncScrollAnimator
 
     private static readonly TimeSpan FrameInterval = TimeSpan.FromMilliseconds( 16 );
 
-    private sealed class Motion( Func<double> current, Action<double> apply, Func<double?> target, Func<double> viewport )
+    private sealed class Motion( Func<double> current, Action<double> apply, Func<double?> target, Func<double> viewport, CancellationToken operation )
     {
+        internal CancellationToken Operation { get; } = operation;
         internal Func<double> Current { get; set; } = current;
         internal Action<double> Apply { get; set; } = apply;
         internal Func<double?> Target { get; set; } = target;
@@ -40,21 +42,30 @@ internal sealed class SyncScrollAnimator
     internal bool IsMoving( object follower ) => _motions.ContainsKey( follower );
 
     /// <summary>
-    /// Moves a follower toward the target its function reports, or retargets its running motion without a jump. The task
-    /// completes when the follower lands on the target or stops for another reason.
+    /// Moves a follower toward the target its function reports for <paramref name="operation"/>, or retargets the motion the
+    /// same operation is running without a jump. A motion of an earlier operation ends where the follower is, and the new one
+    /// starts from there. The task completes when the follower lands on the target or stops for another reason, and is
+    /// cancelled when <paramref name="operation"/> is.
     /// </summary>
-    internal Task MoveAsync( object follower, Func<double> current, Action<double> apply, Func<double?> target, Func<double> viewport )
+    internal Task MoveAsync( object follower, Func<double> current, Action<double> apply, Func<double?> target, Func<double> viewport, CancellationToken operation )
     {
+        if ( operation.IsCancellationRequested )
+            return Task.FromCanceled( operation );
         if ( _motions.TryGetValue( follower, out var running ) )
         {
-            running.Current = current;
-            running.Apply = apply;
-            running.Target = target;
-            running.Viewport = viewport;
-            return running.Arrived.Task;
+            if ( running.Operation == operation )
+            {
+                running.Current = current;
+                running.Apply = apply;
+                running.Target = target;
+                running.Viewport = viewport;
+                return running.Arrived.Task;
+            }
+
+            End( follower, running );
         }
 
-        var motion = new Motion( current, apply, target, viewport );
+        var motion = new Motion( current, apply, target, viewport, operation );
         _motions[ follower ] = motion;
         if ( !_running )
         {
@@ -68,7 +79,21 @@ internal sealed class SyncScrollAnimator
     /// <summary>Stops a follower where it is, for example when the reader takes it over.</summary>
     internal void Stop( object follower )
     {
-        if ( _motions.Remove( follower, out var motion ) )
+        if ( _motions.TryGetValue( follower, out var motion ) )
+        {
+            End( follower, motion );
+        }
+    }
+
+    /// <summary>Ends a follower's motion where it is; the motion of a cancelled operation reports that cancellation.</summary>
+    private void End( object follower, Motion motion )
+    {
+        _motions.Remove( follower );
+        if ( motion.Operation.IsCancellationRequested )
+        {
+            motion.Arrived.TrySetCanceled( motion.Operation );
+        }
+        else
         {
             motion.Arrived.TrySetResult();
         }
@@ -111,17 +136,17 @@ internal sealed class SyncScrollAnimator
         var share = 1 - Math.Exp( - elapsed / TimeConstantMilliseconds );
         foreach ( var ( follower, motion ) in _motions.ToArray() )
         {
-            if ( Step( motion, share ) )
+            if ( Step( motion, share ) && ReferenceEquals( _motions.GetValueOrDefault( follower ), motion ) )
             {
-                Stop( follower );
+                End( follower, motion );
             }
         }
     }
 
-    /// <summary>Moves a follower one frame and reports whether it arrived or lost its target.</summary>
+    /// <summary>Moves a follower one frame and reports whether it arrived, lost its target or its operation ended.</summary>
     private static bool Step( Motion motion, double share )
     {
-        if ( motion.Target() is not { } target )
+        if ( motion.Operation.IsCancellationRequested || motion.Target() is not { } target )
             return true;
         var current = motion.Current();
         var distance = target - current;

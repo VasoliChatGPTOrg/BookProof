@@ -1,4 +1,4 @@
-namespace BookProof.App.Status;
+namespace Vipl.BookProof.App.Status;
 
 internal enum WorkKind
 {

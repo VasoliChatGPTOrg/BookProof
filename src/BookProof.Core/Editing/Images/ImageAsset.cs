@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>A recognized raster file with immutable bytes and a portable archive basename.</summary>
 public sealed record ImageAsset

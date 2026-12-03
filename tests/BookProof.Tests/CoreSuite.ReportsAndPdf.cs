@@ -1,3 +1,5 @@
+namespace Vipl.BookProof.Tests;
+
 internal sealed partial class CoreSuite
 {
     private async Task ReportsAndPdf()
@@ -35,7 +37,7 @@ internal sealed partial class CoreSuite
             Check( !failed.ValidationCompleted && failed.Failure == "Profile failed" && failed.Scope == "Committed revision" && failed.Findings.Count == 0 );
             var html = ValidationReportExport.ToHtml( exported );
             Check( html.Contains( "Real &lt;s&gt;content&lt;/s&gt;", StringComparison.Ordinal ) && !html.Contains( "<s>", StringComparison.Ordinal ) );
-            Check( html.Contains( System.Net.WebUtility.HtmlEncode( BookProof.Core.Localization.ErrorText.ValidationReportStale ), StringComparison.Ordinal ) && html.Contains( "book.xhtml#ref", StringComparison.Ordinal ) );
+            Check( html.Contains( System.Net.WebUtility.HtmlEncode( Vipl.BookProof.Core.Localization.ErrorText.ValidationReportStale ), StringComparison.Ordinal ) && html.Contains( "book.xhtml#ref", StringComparison.Ordinal ) );
             Check( ValidationReportExport.ToHtml( failed ).Contains( "<tbody></tbody>", StringComparison.Ordinal ) );
             var findings = exported.Findings.Select( finding => finding with
             {
@@ -51,8 +53,8 @@ internal sealed partial class CoreSuite
                 ValidationCompleted = true,
                 Failure = null
             };
-            Check( ValidationReportExport.ToText( empty ).Contains( BookProof.Core.Localization.ErrorText.ValidationReportNoFindings, StringComparison.Ordinal ) );
-            Check( !ValidationReportExport.ToText( failed ).Contains( BookProof.Core.Localization.ErrorText.ValidationReportNoFindings, StringComparison.Ordinal ) );
+            Check( ValidationReportExport.ToText( empty ).Contains( Vipl.BookProof.Core.Localization.ErrorText.ValidationReportNoFindings, StringComparison.Ordinal ) );
+            Check( !ValidationReportExport.ToText( failed ).Contains( Vipl.BookProof.Core.Localization.ErrorText.ValidationReportNoFindings, StringComparison.Ordinal ) );
         } );
         await Test( "Validation JSON writes atomically protects known inputs and retains prior output on cancellation",
             async () =>

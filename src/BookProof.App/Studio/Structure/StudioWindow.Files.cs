@@ -1,4 +1,4 @@
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
@@ -9,12 +9,13 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "file-add-document", AddRevisionDocumentAsync, () => FileStructureUnavailable( false ) );
         _commandRouter.Register( "file-rename", RenameSelectedFileAsync, () => FileStructureUnavailable( true ) );
         _commandRouter.Register( "file-remove", () => ChangeSelectedFileAsync( ( session, path ) => session.RemoveResourceAsync( path ), UiText.FileRemoved ), () => FileStructureUnavailable( true ) );
+        _commandRouter.Register( FileReferencesCommand, FindSelectedFileReferencesAsync, () => FileStructureUnavailable( true ) );
         _commandRouter.Register( "file-move-up", () => ChangeSelectedFileAsync( ( session, path ) => session.MoveInSpineAsync( path, - 1 ), UiText.DocumentMoved ), () => FileStructureUnavailable( true ) );
         _commandRouter.Register( SectionBreakCommand, InsertSectionBreakAsync, () => ContentEditingUnavailable() ?? FileStructureUnavailable( false ) );
         _commandRouter.Register( "file-move-down", () => ChangeSelectedFileAsync( ( session, path ) => session.MoveInSpineAsync( path, 1 ), UiText.DocumentMoved ), () => FileStructureUnavailable( true ) );
     }
 
-    private const string SectionBreakCommand = "insert-section-break";
+    private const string SectionBreakCommand = "insert-section-break", FileReferencesCommand = "file-references";
     private const int MaximumSectionNameNumber = 1000;
 
     /// <summary>
@@ -58,6 +59,32 @@ public sealed partial class StudioWindow
         ExplorerHeading { Location.Side: BookSide.Revision } heading => heading.Location.Path,
         _ => null
     };
+
+    /// <summary>
+    /// Lists where the Revision's sources name the selected file: Find searches the raw source of the whole Revision for
+    /// the file name, which is how links, images and stylesheets refer to it. Nothing in the book changes.
+    /// </summary>
+    private async Task FindSelectedFileReferencesAsync()
+    {
+        if ( Refused( FileStructureUnavailable( true ) ) )
+            return;
+        var name = Path.GetFileName( SelectedRevisionFile()! );
+        await FocusToolAsync( WorkspaceDockingState.FindPane );
+        _findPanel.FocusRevisionSource( name );
+        QueueFind( true );
+        // Changing the panel's scope and query queues searches of its own; the count belongs to the last one.
+        Task search;
+        do
+        {
+            search = FindTask;
+            await search;
+        }
+        while ( !ReferenceEquals( search, FindTask ) );
+
+        if ( _closed )
+            return;
+        GlobalStatus.Text = UiText.Format( UiText.FileReferencesListed, name, _findPanel.Results.ItemCount );
+    }
 
     private string? FileStructureUnavailable( bool needsSelection )
     {

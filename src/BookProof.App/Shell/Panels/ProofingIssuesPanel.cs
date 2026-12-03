@@ -1,6 +1,6 @@
-using BookProof.App.Dialogs.Proofing;
+using Vipl.BookProof.App.Dialogs.Proofing;
 
-namespace BookProof.App.Shell.Panels;
+namespace Vipl.BookProof.App.Shell.Panels;
 
 internal sealed class ProofingIssuesPanel
 {
@@ -10,6 +10,9 @@ internal sealed class ProofingIssuesPanel
     private bool _refreshing;
 
     internal Control Content { get; }
+
+    /// <summary>The list of findings; selecting one makes it the active proofing issue.</summary>
+    internal ListBox Findings => _findings;
 
     internal ProofingIssuesPanel( INameScope names, Control reveal, Action<ProofingDiagnostic?> select )
     {

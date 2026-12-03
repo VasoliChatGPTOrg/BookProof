@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using Avalonia.Threading;
 
-namespace BookProof.App.Diagnostics;
+namespace Vipl.BookProof.App.Diagnostics;
 
 /// <summary>
 /// Last-chance local reporting. Terminating failures write crash reports; failures the application recovered from write

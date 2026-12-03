@@ -3,7 +3,7 @@ using System.IO.Compression;
 using System.Runtime.InteropServices;
 using System.Xml.Linq;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 public sealed partial class Book
 {

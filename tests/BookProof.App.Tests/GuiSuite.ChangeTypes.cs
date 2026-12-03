@@ -1,6 +1,8 @@
 using CultureInfo = System.Globalization.CultureInfo;
 using Avalonia.Automation;
-using BookProof.App.Review.Classification;
+using Vipl.BookProof.App.Review.Classification;
+
+namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {

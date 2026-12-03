@@ -1,5 +1,7 @@
 using System.Text;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     /// <summary>

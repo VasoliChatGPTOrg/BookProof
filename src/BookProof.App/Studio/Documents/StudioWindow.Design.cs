@@ -3,9 +3,9 @@ using System.Runtime.CompilerServices;
 using Avalonia.Automation;
 using Avalonia.Interactivity;
 using Avalonia.LogicalTree;
-using BookProof.Core.Localization;
+using Vipl.BookProof.Core.Localization;
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {

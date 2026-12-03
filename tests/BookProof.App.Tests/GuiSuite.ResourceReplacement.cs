@@ -2,6 +2,8 @@ using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using Avalonia.Threading;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     private const string ReplacementPng = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
@@ -101,7 +103,7 @@ internal sealed partial class GuiSuite
             byte[] woff2 = [ .. "wOF2"u8, 0, 1 ];
             File.WriteAllBytes( picked = Path.Combine( temp, "body.woff2" ), woff2 );
             Execute( studio, "replace-resource" );
-            var refusal = BookProof.Core.Localization.ErrorText.Format( BookProof.Core.Localization.ErrorText.TheReplacementFormatDiffersFromTheResource, "font/woff2", "fonts/body.ttf", "font/ttf" );
+            var refusal = Vipl.BookProof.Core.Localization.ErrorText.Format( Vipl.BookProof.Core.Localization.ErrorText.TheReplacementFormatDiffersFromTheResource, "font/woff2", "fonts/body.ttf", "font/ttf" );
             Check( offered?.SequenceEqual( new[] { "*.ttf" } ) == true && studio.Session.Project.After!.Resources[ "fonts/body.ttf" ].AsSpan().SequenceEqual( regular )
                 && studio.GlobalStatus.Text == UiText.Format( UiText.ResourceCouldNotBeReplaced, refusal ),
                 "A WOFF2 file was not refused for a TrueType resource: " + studio.GlobalStatus.Text );

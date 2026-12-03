@@ -3,7 +3,7 @@ using Avalonia.Controls.Presenters;
 using Avalonia.Media.TextFormatting;
 using Avalonia.Utilities;
 
-namespace BookProof.App.Documents;
+namespace Vipl.BookProof.App.Documents;
 
 internal readonly record struct DesignInlineSpan( int Start, int End, FontWeight? Weight, FontStyle? Slant, TextDecorationCollection? Decorations, BaselineAlignment Baseline )
 {

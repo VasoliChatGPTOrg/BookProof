@@ -3,7 +3,7 @@ using Avalonia.Interactivity;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 /// <summary>A reading-contents row: where it leads and the draft revision its heading position was read from.</summary>
 internal sealed record ContentsTarget( DocumentLocation Location, string Label, int Revision )
@@ -261,7 +261,7 @@ public sealed partial class StudioWindow
     private void RegisterBookContents() => _commandRouter.Register( ShowContentsCommand,
         async () =>
     {
-        await FocusToolAsync( BookProof.Core.WorkspaceDockingState.BookPane );
+        await FocusToolAsync( Vipl.BookProof.Core.WorkspaceDockingState.BookPane );
         ShowBookView( false );
         // The marked entry takes the focus so the arrow keys continue from the document being read.
         UpdateLayout();

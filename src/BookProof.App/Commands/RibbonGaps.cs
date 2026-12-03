@@ -1,4 +1,4 @@
-namespace BookProof.App.Commands;
+namespace Vipl.BookProof.App.Commands;
 
 internal enum RibbonEligibility
 {

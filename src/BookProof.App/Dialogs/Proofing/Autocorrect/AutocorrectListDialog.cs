@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs.Proofing;
+namespace Vipl.BookProof.App.Dialogs.Proofing;
 
 internal sealed record AutocorrectListChoice( List<AutocorrectRule> Rules, bool Import = false );
 

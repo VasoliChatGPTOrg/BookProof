@@ -1,6 +1,6 @@
 using Avalonia.Input;
 
-namespace BookProof.App.Commands;
+namespace Vipl.BookProof.App.Commands;
 
 /// <summary>
 /// The platform's command key and shortcut notation: Cmd (Meta) written with ⌥⇧⌘ symbols on macOS, and Ctrl written as

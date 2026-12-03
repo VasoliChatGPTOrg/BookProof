@@ -1,4 +1,6 @@
-using BookProof.App.Dialogs.Validation;
+using Vipl.BookProof.App.Dialogs.Validation;
+
+namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {

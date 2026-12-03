@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>A user's explicit review statement; never inferred from opening, mapping or highlighting.</summary>
 public sealed record PdfVerification( string Fingerprint,

@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs;
 
 internal sealed record BookThemeRequest( ImmutableArray<BookTheme> Themes, BookTheme Current );
 

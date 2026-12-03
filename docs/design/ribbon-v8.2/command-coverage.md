@@ -66,6 +66,24 @@ scanned PDF pane has none. The status bar no longer repeats them; View keeps its
 | Tab menu / Split right, Split down | `split-document-right`, `split-document-down` | Book | `RibbonGaps` | Missing, #423 |
 | Tab menu / Float | `float-document` | Book | `RibbonGaps` | Missing, #424 |
 
+## Difference list
+
+| Group / control | Stable ID | Eligibility | Production owner | Status and issue |
+| --- | --- | --- | --- | --- |
+| Difference menu / Confirm, Restore original, Edit manually, Skip, Mark unresolved | `accept`, `restore`, `focus-correction`, `skip-change`, `mark-unresolved` | The command's own state, read when the menu opens | `StudioWindow.ChangeMenu` | Implemented, #367 |
+| Difference menu / Selected changes | `batch-selected` | Selected differences | `StudioWindow.ChangeMenu` | Implemented, #367 |
+
+## Resource and finding menus
+
+| Group / control | Stable ID | Eligibility | Production owner | Status and issue |
+| --- | --- | --- | --- | --- |
+| Resource menu / Add, Rename, Remove, Move earlier, Move later | `file-add-document`, `file-rename`, `file-remove`, `file-move-up`, `file-move-down` | EPUB Revision; a selected file except for Add | `StudioWindow.Files` | Implemented |
+| Resource menu / Find references | `file-references` | A Revision file selected in Book | `StudioWindow.Files` | Implemented, #367 |
+| Finding menu / Go to, Replace, Ignore once, Ignore all, Project dictionary, Personal dictionary | `proof-issue-reveal`, `replace-proof-issue`, `ignore-once`, `ignore-all`, `add-project-word`, `add-personal-word` | The command's own state for the selected finding | `StudioWindow.RibbonPanels` | Implemented, #367 |
+
+Find references searches the raw source of the whole Revision for the file's name and lists the matches in Find; it
+does not resolve relative paths, so a file with the same name in another folder is listed too.
+
 ## Home
 
 | Group / control | Stable ID | Eligibility | Production owner | Status and issue |
@@ -192,6 +210,19 @@ On desktop, open **Search Everywhere** and choose **Import bibliographic library
 The preview counts new records, duplicates, conflicts and invalid records for the selected destination. Import adds only unambiguous new records. A key combines the format, a digest of the normalized absolute source path, and the BibTeX citation key, CSL ID, or RIS ID. RIS without an ID uses its DOI, or a digest of the original tagged record when the DOI is also absent. The saved source identity contains no path in plain text. Copies at different paths have independent identities. Same-key records with differing mapped metadata appear as conflicts, and the existing records are preserved.
 
 The importer maps type, title, creators, date, edition, DOI, ISBN, ISSN, language and container title. BibTeX supports grouping, string definitions and declared month abbreviations. TeX commands are retained as text, with no TeX evaluation. RIS preserves the written date and maps its author and editor tags. CSL JSON accepts an array of items with string or numeric IDs and supports ordered authors, editors and translators, including institutional names and date ranges. The snapshots omit fields outside this mapping, including attachments, URLs, abstracts, formatting hints and provider-specific extensions. Missing metadata stays empty.
+
+## Application palettes
+
+The theme commands (`theme-light`, `theme-dark`, `theme-graphite`, `theme-warm-light`, `theme-system`) choose a local
+preference; no author CSS changes ([#379](https://github.com/VasoliChatGPTOrg/BookProof/issues/379)).
+
+| Concern | Production owner | Status |
+| --- | --- | --- |
+| Miniature workspace preview of each theme with the theme in use marked | `StudioWindow.RibbonAppearance` | Implemented, #379 |
+| Default Fluent controls (slider, tree and list selection, check marks, focus borders) take the palette accent in every palette, in dialogs and floating windows | `Shell/FluentAccent` | Implemented, #379 |
+| Active (accent) and success colors differ in hue in every standard palette | `Themes/StudioStyles.axaml` | Implemented, #379 |
+
+Verified by `GuiSuite.PaletteAccents` and the contrast checks of `GuiSuite.Contrast`.
 
 ## Known presentation gaps
 

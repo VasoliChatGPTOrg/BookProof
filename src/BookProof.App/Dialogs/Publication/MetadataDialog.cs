@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs.Publication;
+namespace Vipl.BookProof.App.Dialogs.Publication;
 
 /// <summary>
 /// Edits the revision's package metadata: title, author, language, identifier and the value of every other existing

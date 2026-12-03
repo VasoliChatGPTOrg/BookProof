@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>
 /// A workspace arrangement a person saved under a name: the kind of workspace it arranges and its panels, sizes and

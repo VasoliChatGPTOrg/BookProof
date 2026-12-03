@@ -1,4 +1,7 @@
 using System.IO.Compression;
+
+namespace Vipl.BookProof.Tests;
+
 internal sealed partial class CoreSuite
 {
     private async Task NavigationAndValidation()

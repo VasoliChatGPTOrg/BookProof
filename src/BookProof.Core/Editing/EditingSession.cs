@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Shared document, draft and transaction model; rendering never owns book data.</summary>
 public sealed partial class EditingSession

@@ -1,8 +1,8 @@
 using Avalonia.VisualTree;
 using System.Globalization;
-using BookProof.App.Documents.Guides;
+using Vipl.BookProof.App.Documents.Guides;
 
-namespace BookProof.App.Documents;
+namespace Vipl.BookProof.App.Documents;
 
 /// <summary>
 /// View-only paper geometry: source documents never acquire pagination markup. In the Pages flow a sheet starts only at a flow

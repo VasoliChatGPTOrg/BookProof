@@ -1,4 +1,6 @@
-using BookProof.App.Files;
+using Vipl.BookProof.App.Files;
+
+namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
@@ -10,7 +12,7 @@ internal sealed partial class GuiSuite
         {
             var studio = OpenRevision( Sample( "revision.epub" ) );
             var tab = SelectRibbonPage( studio, StudioRibbonTab.Home );
-            var strip = ( BookProof.App.Shell.Ribbon.RibbonStrip ) tab.Content!;
+            var strip = ( Vipl.BookProof.App.Shell.Ribbon.RibbonStrip ) tab.Content!;
             foreach ( var width in new[]
             {
                 1440, 1280, 1024, 800, 480

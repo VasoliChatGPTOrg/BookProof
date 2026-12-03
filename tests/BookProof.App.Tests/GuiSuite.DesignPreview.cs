@@ -3,6 +3,8 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Media;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     private void DesignHoverPreview() => Test( "Hovering or focusing a book design previews it in the editable pane and leaving, Escape, another card or closing the gallery restores it without a draft or history",

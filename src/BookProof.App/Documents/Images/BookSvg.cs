@@ -6,7 +6,7 @@ using SkiaSharp;
 using Avalonia.Media.Imaging;
 using Svg.Skia;
 
-namespace BookProof.App.Documents.Images;
+namespace Vipl.BookProof.App.Documents.Images;
 
 /// <summary>Converts a bounded, local-only SVG preview to pixels without changing any package resource.</summary>
 internal static partial class BookSvg

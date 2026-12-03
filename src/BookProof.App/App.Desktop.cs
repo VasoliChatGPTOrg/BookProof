@@ -1,6 +1,6 @@
 using Avalonia.Controls.ApplicationLifetimes;
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 /// <summary>The desktop host: the workspace is the main native window of the classic desktop lifetime.</summary>
 public partial class App

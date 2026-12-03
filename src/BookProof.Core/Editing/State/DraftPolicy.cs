@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>
 /// The one policy for pending source drafts when committed Revision content changes. A correction, a structure or style

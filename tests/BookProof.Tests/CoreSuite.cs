@@ -1,3 +1,5 @@
+namespace Vipl.BookProof.Tests;
+
 internal sealed partial class CoreSuite
 {
     private int passed, failed;
@@ -72,6 +74,7 @@ internal sealed partial class CoreSuite
         await ManifestChecks();
         await DesignRenameChecks();
         await BookDesignFileChecks();
+        await CustomWorkspaceChecks();
         await ClipboardTableChecks();
         await EndnoteChecks();
         await CrossReferenceChecks();

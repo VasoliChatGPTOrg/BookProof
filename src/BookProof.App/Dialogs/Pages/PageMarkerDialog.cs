@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs.Pages;
+namespace Vipl.BookProof.App.Dialogs.Pages;
 
 internal sealed class PageMarkerDialog : StudioDialog
 {

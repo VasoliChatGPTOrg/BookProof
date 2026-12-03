@@ -1,6 +1,6 @@
 using System.Security;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Places the owned override link last in head while retaining source and selection offsets.</summary>
 internal static class SourceStylesheetLink

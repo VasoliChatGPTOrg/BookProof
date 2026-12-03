@@ -1,6 +1,6 @@
 using System.Xml;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 internal sealed record SourceAttribute( string Name, string Local, string Namespace, string Value, int Start, int End, int ValueStart, int ValueLength );
 

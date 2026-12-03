@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>One numbered note reference: its stable key, the label digits it shows and the number renumbering gives it.</summary>
 public sealed record FootnoteLabel( string Key, string Path, string Current, string Proposed, int Backlinks )

@@ -1,7 +1,7 @@
 using Avalonia.Automation;
 using Avalonia.Layout;
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
@@ -156,6 +156,7 @@ public sealed partial class StudioWindow
         ShowCommandToggle( "ruler", State.ShowRuler );
         ShowCommandToggle( "formatting-marks", State.ShowFormattingMarks, UiText.EditingGuidesHelp );
         ShowCommandToggle( "whitespace", State.ShowWhitespace, UiText.EditingGuidesHelp );
+        ShowCommandToggle( AutomaticCompletionCommand, !State.ManualCompletionOnly, UiText.Format( UiText.CompleteWhileTypingHelp, ShortcutConvention.Current.Describe( Avalonia.Input.Key.Space, ShortcutKeys.Command ) ) );
         ShowCommandToggle( SourceWordWrapCommand, State.ActivePath is { } source && State.ViewFor( State.ActiveSide, source ).SourceWordWrap );
         foreach ( var ( id, display ) in PageBreakCommands )
         {

@@ -1,5 +1,7 @@
 using AngleSharp.Dom;
 
+namespace Vipl.BookProof.Tests;
+
 internal sealed partial class CoreSuite
 {
     private static ParagraphSelection PromotionParagraph( EditingSession session, int index = 0 )

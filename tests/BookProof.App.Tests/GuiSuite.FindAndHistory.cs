@@ -1,3 +1,5 @@
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     private void FindAndHistory()
@@ -5,12 +7,7 @@ internal sealed partial class GuiSuite
         Test( "Local XHTML completion opens by keyboard inserts with native Undo and rejects stale context",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            var book = NavigationBook();
-            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
-            Execute( studio, "view-code" );
-            var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+            var ( studio, book, editor ) = OpenNavigationCode();
             var baseline = editor.Text;
             editor.Text = baseline.Replace( "judgement", "<span class='bo'>judgement</span>" );
             var source = editor.Text;
@@ -295,10 +292,7 @@ internal sealed partial class GuiSuite
         Test( "Replacement preview cancellation application and batch undo retain other drafts and original data",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            var book = NavigationBook();
-            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            var ( studio, book ) = OpenEditedNavigationBooks();
             Execute( studio, "view-code" );
             var saved = Snapshot( book );
             var a = studio.Session.Open( BookSide.Revision, "book.xhtml" );
@@ -386,10 +380,7 @@ internal sealed partial class GuiSuite
         Test( "Shared draft history spans Code Design Split view rebuilds keyboard Undo Redo and commit boundaries",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            var book = NavigationBook();
-            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            var ( studio, book ) = OpenEditedNavigationBooks();
             Execute( studio, "sync-manual", "view-split" );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var baseline = buffer.Draft;

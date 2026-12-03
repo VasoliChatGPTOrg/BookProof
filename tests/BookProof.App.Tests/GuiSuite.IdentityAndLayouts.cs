@@ -1,5 +1,7 @@
 using Avalonia.LogicalTree;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     private void IdentityAndLayouts()
@@ -702,13 +704,7 @@ internal sealed partial class GuiSuite
                 color.Text = "not-a-color";
                 Dispatcher.UIThread.RunJobs();
                 Check( dialog.Candidate is null && !apply.IsEnabled && !string.IsNullOrWhiteSpace( error.Text ) && Brush( error.Foreground ) == Brush( ( Avalonia.Media.IBrush ) studio.FindResource( studio.ActualThemeVariant, "Studio.Danger" )! ) );
-                if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
-                {
-                    Directory.CreateDirectory( captures );
-                    dialog.UpdateLayout();
-                    using var frame = dialog.CaptureRenderedFrame();
-                    frame?.Save( Path.Combine( captures, "shared-style-palette-" + name + ".png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
-                }
+                SaveCapture( dialog, "shared-style-palette-" + name + ".png" );
             }
             color.Text = "";
             Dispatcher.UIThread.RunJobs();

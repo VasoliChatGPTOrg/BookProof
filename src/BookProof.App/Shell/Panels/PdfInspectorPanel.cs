@@ -1,6 +1,6 @@
 using Avalonia.Automation;
 
-namespace BookProof.App.Shell.Panels;
+namespace Vipl.BookProof.App.Shell.Panels;
 
 /// <summary>The optional scan keeps permanent inspector controls even when no PDF is loaded.</summary>
 internal sealed class PdfInspectorPanel

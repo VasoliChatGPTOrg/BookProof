@@ -2,6 +2,8 @@ using System.Xml.Linq;
 using Avalonia.Input.Platform;
 using Avalonia.Input.TextInput;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     private void DesignInput()

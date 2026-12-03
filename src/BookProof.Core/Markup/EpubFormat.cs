@@ -1,7 +1,7 @@
 using System.Collections.Frozen;
 using System.Xml.Linq;
 
-namespace BookProof.Core.Markup;
+namespace Vipl.BookProof.Core.Markup;
 
 public static class EpubFormat
 {

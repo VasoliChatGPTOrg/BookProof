@@ -1,6 +1,6 @@
 using System.Xml.Linq;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Copies edited text into the existing XML owners, preserving IDs, annotations and reference identity.</summary>
 internal static class XmlTextSync

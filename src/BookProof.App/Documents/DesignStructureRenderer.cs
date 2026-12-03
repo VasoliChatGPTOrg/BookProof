@@ -3,7 +3,7 @@ using AngleSharp.Dom;
 using Avalonia.Automation;
 using HorizontalAlignment = Avalonia.Layout.HorizontalAlignment;
 
-namespace BookProof.App.Documents;
+namespace Vipl.BookProof.App.Documents;
 
 /// <summary>Places the book's rendered paragraphs and structural content in document order.</summary>
 internal sealed class DesignStructureRenderer( RenderedDesignDocument document, DesignTextRenderer text,

@@ -5,7 +5,7 @@ using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.VisualTree;
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
@@ -76,7 +76,17 @@ public sealed partial class StudioWindow
                 };
                 item.Click += ( _, _ ) =>
                 {
-                    SelectRibbonTab( ( StudioRibbonTab ) tab.Tag! );
+                    if ( tab.Tag is StudioRibbonTab builtIn )
+                    {
+                        SelectRibbonTab( builtIn );
+                    }
+                    else
+                    {
+                        // A workspace's own tab has no built-in identity; it is selected as the item it is.
+                        tab.IsVisible = true;
+                        Ribbon.SelectedItem = tab;
+                    }
+
                     if ( State.RibbonCollapsed )
                     {
                         PeekRibbon( true );
@@ -94,10 +104,10 @@ public sealed partial class StudioWindow
     /// The open workspace decides which ribbons exist: Compare, for one, only while the comparison workspace is open.
     /// Contextual tabs follow the selection in every workspace.
     /// </summary>
-    private bool RibbonTabAvailable( TabItem tab ) => _contextTabs.Contains( tab ) || tab.Tag is StudioRibbonTab id && ActiveWorkspace.Offers( id );
+    private bool RibbonTabAvailable( TabItem tab ) => _contextTabs.Contains( tab ) || _customTabs.Contains( tab ) || tab.Tag is StudioRibbonTab id && ActiveWorkspace.Offers( id );
 
     /// <summary>Whether the tab has a place in the header; the workspace's other tabs open from More tabs.</summary>
-    private bool RibbonTabPlaced( TabItem tab ) => _contextTabs.Contains( tab ) || tab.Tag is StudioRibbonTab id && ActiveWorkspace.Tabs.Contains( id );
+    private bool RibbonTabPlaced( TabItem tab ) => _contextTabs.Contains( tab ) || _customTabs.Contains( tab ) || tab.Tag is StudioRibbonTab id && ActiveWorkspace.Tabs.Contains( id );
 
     private void FitRibbonHeader()
     {

@@ -1,6 +1,6 @@
 using System.Security;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Toggles visual marks and applies managed classes without removing author emphasis, splitting links or duplicating IDs.</summary>
 public static class SourceInlineFormatting

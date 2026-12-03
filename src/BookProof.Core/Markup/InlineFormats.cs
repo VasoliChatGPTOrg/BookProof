@@ -1,4 +1,4 @@
-namespace BookProof.Core.Markup;
+namespace Vipl.BookProof.Core.Markup;
 
 [ Flags ]
 public enum InlineFormat

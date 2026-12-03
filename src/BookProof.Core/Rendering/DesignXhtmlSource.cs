@@ -1,7 +1,7 @@
 using System.Net;
 using AngleSharp.Dom;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Maps rendered text to literal XHTML ranges without rewriting the surrounding XML.</summary>
 internal sealed class DesignXhtmlSource( string source, IEnumerable<SourceElement> elements )

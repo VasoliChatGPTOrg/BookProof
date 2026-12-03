@@ -2,7 +2,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 
-namespace BookProof.App.Startup;
+namespace Vipl.BookProof.App.Startup;
 
 /// <summary>Composition root and lifetime owner for one independent workspace.</summary>
 internal sealed class StudioRuntime : IDisposable
@@ -26,6 +26,7 @@ internal sealed class StudioRuntime : IDisposable
     internal ReadingPreferenceStore Reading { get; }
     internal RecentWorkspaceFiles RecentFiles { get; }
     internal NamedLayoutStore NamedLayouts { get; }
+    internal CustomWorkspaceStore CustomWorkspaces { get; }
     internal LocalReferenceLibrary LocalReferences { get; }
     internal PersonalProofingDictionary PersonalDictionary { get; }
     internal InstalledSpellingDictionaries SpellingDictionaries { get; }
@@ -50,6 +51,7 @@ internal sealed class StudioRuntime : IDisposable
         Reading = provider.GetRequiredService<ReadingPreferenceStore>();
         RecentFiles = provider.GetRequiredService<RecentWorkspaceFiles>();
         NamedLayouts = provider.GetRequiredService<NamedLayoutStore>();
+        CustomWorkspaces = provider.GetRequiredService<CustomWorkspaceStore>();
         LocalReferences = provider.GetRequiredService<LocalReferenceLibrary>();
         PersonalDictionary = provider.GetRequiredService<PersonalProofingDictionary>();
         SpellingDictionaries = provider.GetRequiredService<InstalledSpellingDictionaries>();
@@ -86,6 +88,7 @@ internal sealed class StudioRuntime : IDisposable
         services.AddSingleton( provider => new ReadingPreferenceStore( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "reading.json" ) ) );
         services.AddSingleton( provider => new RecentWorkspaceFiles( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "recent-files.json" ) ) );
         services.AddSingleton( provider => new NamedLayoutStore( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "layouts.json" ) ) );
+        services.AddSingleton( provider => new CustomWorkspaceStore( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "workspaces.json" ) ) );
         services.AddSingleton( provider => new LocalReferenceLibrary( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "references.json" ) ) );
         services.AddSingleton( provider => new PersonalProofingDictionary( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "proofing-dictionary.json" ) ) );
         services.AddSingleton<InstalledSpellingDictionaries>();

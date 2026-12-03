@@ -1,4 +1,4 @@
-namespace BookProof.App.Review.Overview;
+namespace Vipl.BookProof.App.Review.Overview;
 
 internal readonly record struct OverviewRange( double Start, double End )
 {

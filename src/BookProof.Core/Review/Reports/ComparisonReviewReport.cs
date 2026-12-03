@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>How a difference stands in review; Restored differences left the comparison when their original text came back.</summary>
 public enum ChangeReviewStatus

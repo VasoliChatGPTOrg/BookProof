@@ -1,6 +1,8 @@
 using System.IO.Compression;
 using System.Text;
-using BookProof.Core.Localization;
+using Vipl.BookProof.Core.Localization;
+
+namespace Vipl.BookProof.Tests;
 
 internal sealed partial class CoreSuite
 {
@@ -224,25 +226,26 @@ internal sealed partial class CoreSuite
             var book = await ContentsBook( ContentsNavigation );
             var entries = BookContents.Read( book );
             Check( BookContents.Listed( book ), "A book with a table of contents is not reported as listed" );
-            Check( BookProof.Core.ContentsNavigation.Filter( entries, " " ).SequenceEqual( [ 0, 1, 2 ] ), "An empty filter hides entries" );
-            Check( BookProof.Core.ContentsNavigation.Filter( entries, " DETAIL " ).SequenceEqual( [ 0, 1 ] ), "A match is shown without the entry it stands under" );
-            Check( BookProof.Core.ContentsNavigation.Filter( entries, "second" ).SequenceEqual( [ 2 ] ) && BookProof.Core.ContentsNavigation.Filter( entries, "absent" ).IsEmpty, "The filter does not keep exactly the matching entries" );
-            Check( BookProof.Core.ContentsNavigation.Breadcrumb( entries, 1 ).SequenceEqual( [ 0, 1 ] ) && BookProof.Core.ContentsNavigation.Breadcrumb( entries, 2 ).SequenceEqual( [ 2 ] )
-                && BookProof.Core.ContentsNavigation.Breadcrumb( entries, - 1 ).IsEmpty && BookProof.Core.ContentsNavigation.Breadcrumb( entries, 3 ).IsEmpty,
+            Check( Vipl.BookProof.Core.ContentsNavigation.Filter( entries, " " ).SequenceEqual( [ 0, 1, 2 ] ), "An empty filter hides entries" );
+            Check( Vipl.BookProof.Core.ContentsNavigation.Filter( entries, " DETAIL " ).SequenceEqual( [ 0, 1 ] ), "A match is shown without the entry it stands under" );
+            Check( Vipl.BookProof.Core.ContentsNavigation.Filter( entries, "second" ).SequenceEqual( [ 2 ] ) && Vipl.BookProof.Core.ContentsNavigation.Filter( entries, "absent" ).IsEmpty, "The filter does not keep exactly the matching entries" );
+            Check( Vipl.BookProof.Core.ContentsNavigation.Breadcrumb( entries, 1 ).SequenceEqual( [ 0, 1 ] ) && Vipl.BookProof.Core.ContentsNavigation.Breadcrumb( entries, 2 ).SequenceEqual( [ 2 ] )
+                && Vipl.BookProof.Core.ContentsNavigation.Breadcrumb( entries, - 1 ).IsEmpty && Vipl.BookProof.Core.ContentsNavigation.Breadcrumb( entries, 3 ).IsEmpty,
                 "The path to an entry is wrong" );
-            Check( BookProof.Core.ContentsNavigation.Find( entries, "a.xhtml", "detail", null ) == 1 && BookProof.Core.ContentsNavigation.Find( entries, "a.xhtml", "other", null ) == - 1, "An entry is not found by its exact place" );
-            Check( BookProof.Core.ContentsNavigation.MissingAnchors( entries, book.GetDocumentSource ).IsEmpty, "An existing target is reported missing" );
+            Check( Vipl.BookProof.Core.ContentsNavigation.Find( entries, "a.xhtml", "detail", null ) == 1 && Vipl.BookProof.Core.ContentsNavigation.Find( entries, "a.xhtml", "other", null ) == - 1,
+                "An entry is not found by its exact place" );
+            Check( Vipl.BookProof.Core.ContentsNavigation.MissingAnchors( entries, book.GetDocumentSource ).IsEmpty, "An existing target is reported missing" );
 
             var broken = await ContentsBook( ContentsNavigation.Replace( "a.xhtml#detail", "a.xhtml#gone", StringComparison.Ordinal ) );
-            Check( BookProof.Core.ContentsNavigation.MissingAnchors( BookContents.Read( broken ), broken.GetDocumentSource ).SequenceEqual( [ 1 ] ), "A missing target element is not reported" );
+            Check( Vipl.BookProof.Core.ContentsNavigation.MissingAnchors( BookContents.Read( broken ), broken.GetDocumentSource ).SequenceEqual( [ 1 ] ), "A missing target element is not reported" );
 
             // Without a table of contents the place inside a document selects the heading it stands under.
             var landmarksOnly = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>N</title></head><body><nav epub:type='landmarks'><ol><li><a href='a.xhtml'>Start</a></li></ol></nav></body></html>";
             var unlisted = await ContentsBook( landmarksOnly );
             var headings = BookContents.Read( unlisted );
             Check( !BookContents.Listed( unlisted ), "Headings are reported as a table of contents" );
-            Check( BookProof.Core.ContentsNavigation.Current( headings, "b.xhtml", null ) == 1 && BookProof.Core.ContentsNavigation.Current( headings, "b.xhtml", headings[ 2 ].SourceOffset ) == 2
-                && BookProof.Core.ContentsNavigation.Current( headings, "b.xhtml", headings[ 2 ].SourceOffset - 1 ) == 1 && BookProof.Core.ContentsNavigation.Current( headings, "extra.xhtml", 0 ) == - 1,
+            Check( Vipl.BookProof.Core.ContentsNavigation.Current( headings, "b.xhtml", null ) == 1 && Vipl.BookProof.Core.ContentsNavigation.Current( headings, "b.xhtml", headings[ 2 ].SourceOffset ) == 2
+                && Vipl.BookProof.Core.ContentsNavigation.Current( headings, "b.xhtml", headings[ 2 ].SourceOffset - 1 ) == 1 && Vipl.BookProof.Core.ContentsNavigation.Current( headings, "extra.xhtml", 0 ) == - 1,
                 "The entry being read is not the last heading at or before the place" );
 
             var history = new NavigationHistory<string>();
@@ -261,6 +264,51 @@ internal sealed partial class CoreSuite
             Check( history.Count == NavigationHistory<string>.Capacity && history.Current == "p" + ( NavigationHistory<string>.Capacity + 4 ), "The history is not bounded" );
             history.Clear();
             Check( history.Count == 0 && history.Current is null && !history.CanGoBack, "Clear left places" );
+        } );
+
+        await Test( "Source pages come from the page list and the page markers in reading order, keep Roman and repeated labels, count entries that lead nowhere and locate a reading place",
+            async () =>
+        {
+            const string Pages = """
+                <html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>Contents</title></head><body>
+                <nav epub:type="toc" id="toc"><ol><li><a href="a.xhtml">First</a></li></ol></nav>
+                <nav epub:type="page-list"><ol>
+                  <li><a href="b.xhtml#section">12</a></li>
+                  <li><a href="a.xhtml#detail">xii</a></li>
+                  <li><a href="a.xhtml#gone">13</a></li>
+                  <li><a href="extra.xhtml#x">14</a></li>
+                </ol></nav>
+                </body></html>
+                """;
+            var book = await ContentsBook( Pages );
+            var set = SourcePages.Read( book );
+            Check( set.Origin == SourcePageOrigin.PageList && set.Unresolved == 2
+                && set.Pages.Select( page => ( page.Label, page.Path, page.ElementId, page.Document ) ).SequenceEqual( [ ( "xii", "a.xhtml", "detail", 0 ), ( "12", "b.xhtml", "section", 1 ) ] ),
+                "The page list was not read in reading order: " + string.Join( "; ", set.Pages ) + " unresolved " + set.Unresolved );
+
+            // Markers the list does not name are pages too, with their own labels; a marker inside a paragraph keeps its exact place.
+            var marked = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>A</title></head><body><h1>A</h1>"
+                + "<p id='detail'>Detail <span epub:type='pagebreak' role='doc-pagebreak' id='p13' aria-label='xii'></span>continues <span role='doc-pagebreak' title='15'></span>here</p></body></html>";
+            var drafted = SourcePages.Read( book, path => path == "a.xhtml" ? marked : book.GetDocumentSource( path ) );
+            Check( drafted.Pages.Select( page => page.Label ).SequenceEqual( [ "xii", "xii", "15", "12" ] ) && drafted.Pages[ 1 ].Offset == marked.IndexOf( "<span epub", StringComparison.Ordinal )
+                && drafted.Pages[ 2 ].ElementId is null && drafted.Pages[ 1 ].Offset < drafted.Pages[ 2 ].Offset,
+                "Markers of a draft were not read with repeated and nonconsecutive labels: " + string.Join( "; ", drafted.Pages ) );
+            Check( SourcePages.Find( drafted.Pages, " XII " ).SequenceEqual( [ 0, 1 ] ) && SourcePages.Find( drafted.Pages, "13" ).IsEmpty && SourcePages.Find( drafted.Pages, " " ).IsEmpty,
+                "Pages are not found by their own labels" );
+
+            var pages = drafted.Pages;
+            Check( SourcePages.Current( pages, 0, 0 ) == - 1 && SourcePages.Current( pages, 0, pages[ 1 ].Offset ) == 1 && SourcePages.Current( pages, 0, pages[ 2 ].Offset - 1 ) == 1
+                && SourcePages.Current( pages, 1, 0 ) == 2 && SourcePages.Current( pages, 2, 0 ) == 3,
+                "The page of a reading place is wrong" );
+            Check( SourcePages.Neighbour( pages, 0, pages[ 1 ].Offset, true ) == 2 && SourcePages.Neighbour( pages, 0, pages[ 1 ].Offset, false ) == 0
+                && SourcePages.Neighbour( pages, 0, pages[ 0 ].Offset, false ) == - 1 && SourcePages.Neighbour( pages, 1, pages[ 3 ].Offset, true ) == - 1 && SourcePages.Neighbour( pages, - 1, - 1, true ) == 0,
+                "The next or previous page is wrong" );
+
+            // A book with neither a page list nor markers has no source pages; none are invented.
+            var none = SourcePages.Read( await ContentsBook( ContentsNavigation ) );
+            Check( none is { Origin: SourcePageOrigin.None, Pages.IsEmpty: true, Unresolved: 0 }, "Source pages were invented for a book without any" );
+            var markersOnly = await ContentsBook( ContentsNavigation );
+            Check( SourcePages.Read( markersOnly, path => path == "a.xhtml" ? marked : markersOnly.GetDocumentSource( path ) ) is { Origin: SourcePageOrigin.Markers, Pages.Length: 2 }, "Markers alone are not read as source pages" );
         } );
     }
 }

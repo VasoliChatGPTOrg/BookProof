@@ -3,7 +3,7 @@ using System.Text.RegularExpressions;
 using AngleSharp.Css.Dom;
 using AngleSharp.Css.Parser;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>A font family a book declares with @font-face, and the book resources its rules' local url() sources name, in declaration order.</summary>
 public sealed record BookFont( string Family, ImmutableArray<string> Resources );

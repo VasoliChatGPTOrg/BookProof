@@ -1,6 +1,6 @@
 using Avalonia.Platform.Storage;
 
-namespace BookProof.App.Files;
+namespace Vipl.BookProof.App.Files;
 
 /// <summary>Native file pickers and the project, EPUB and validation report writers behind file commands.</summary>
 internal interface IWorkspaceStorage
@@ -24,6 +24,8 @@ internal interface IWorkspaceStorage
     Task WriteReviewReportAsync( ComparisonReviewReport report, string path, IEnumerable<string?> protectedPaths );
 
     Task WriteBookDesignAsync( BookTheme design, BookDesignPalette? palette, string path, IEnumerable<string?> protectedPaths );
+
+    Task WriteWorkspaceAsync( CustomWorkspace workspace, string path, IEnumerable<string?> protectedPaths );
 
     Task WriteProofingDictionaryAsync( string path, string language, IReadOnlyList<ProofingTerm> entries, IEnumerable<string?> protectedPaths );
 }

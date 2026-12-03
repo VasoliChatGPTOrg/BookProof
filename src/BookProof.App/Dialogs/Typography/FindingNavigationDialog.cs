@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs.Typography;
+namespace Vipl.BookProof.App.Dialogs.Typography;
 
 internal class FindingNavigationDialog<T> : StudioDialog
 {

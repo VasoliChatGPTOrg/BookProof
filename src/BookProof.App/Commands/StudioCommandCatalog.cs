@@ -2,7 +2,7 @@ using System.Globalization;
 using System.Runtime.CompilerServices;
 using Avalonia.Input;
 
-namespace BookProof.App.Commands;
+namespace Vipl.BookProof.App.Commands;
 
 internal static class StudioCommandCatalog
 {
@@ -125,6 +125,7 @@ internal static class StudioCommandCatalog
         new( "change-types", UiText.ChangeTypes, UiText.Compare, Icon: "validation" ),
         new( "source-format-options", UiText.SourceFormattingOptions, UiText.Source, Icon: "settings" ),
         new( "source-word-wrap", UiText.SourceWordWrapCommand, UiText.Source, Icon: "align-left" ),
+        new( "source-auto-complete", UiText.CompleteWhileTypingCommand, UiText.Source, Icon: "code" ),
         new( "source-view-preferences", UiText.CodeAndSplitPreferences2, UiText.View, Icon: "settings" ),
         new( "document-view-preferences", UiText.DocumentViewPreferences2, UiText.View, Icon: "settings" ),
         new( "reset-document-view", UiText.ResetDocumentPaperAndZoom, UiText.View ),
@@ -132,6 +133,9 @@ internal static class StudioCommandCatalog
         new( "bookmark-remove", UiText.RibbonRemoveBookmark, UiText.View, Icon: "trash" ),
         new( "bookmark-go", UiText.RibbonGoToBookmark, UiText.View, Icon: "next" ),
         new( "bookmark-rename", UiText.RenameBookmark, UiText.View, Icon: "edit" ),
+        new( "source-page-previous", UiText.PreviousSourcePage, UiText.View, Icon: "previous" ),
+        new( "source-page-next", UiText.NextSourcePage, UiText.View, Icon: "next" ),
+        new( "source-page-go", UiText.GoToSourcePage, UiText.View, Icon: "page-anchor" ),
         new( "contents-back", UiText.ContentsBack, UiText.View, Icon: "previous" ),
         new( "contents-forward", UiText.ContentsForward, UiText.View, Icon: "next" ),
         new( "hide-inspector", UiText.HideInspector, UiText.Panels, Icon: "close" ),
@@ -247,6 +251,7 @@ internal static class StudioCommandCatalog
         new( "element-attributes", UiText.EditAttributesOfTheSelectedElement, UiText.EPUB, Icon: "code" ),
         new( "file-add-document", UiText.AddADocumentAfterTheSelection, UiText.EPUB, Icon: "plus" ),
         new( "file-rename", UiText.RenameTheSelectedFile, UiText.EPUB, Icon: "edit" ),
+        new( "file-references", UiText.FindReferencesToTheSelectedFile, UiText.EPUB, Icon: "search" ),
         new( "file-remove", UiText.RemoveTheSelectedFile, UiText.EPUB, Icon: "reject" ),
         new( "file-move-up", UiText.MoveTheSelectedDocumentEarlier, UiText.EPUB, Icon: "previous" ),
         new( "file-move-down", UiText.MoveTheSelectedDocumentLater, UiText.EPUB, Icon: "next" ),
@@ -266,6 +271,9 @@ internal static class StudioCommandCatalog
         new( "pin-document-tab", UiText.PinTab, UiText.Workspace, Icon: "pin" ),
         new( "layout-save-as", UiText.SaveCurrentLayoutCommand, UiText.Workspace, Icon: "save" ),
         new( "layout-manage", UiText.ManageLayoutsCommand, UiText.Workspace, Icon: "settings" ),
+        new( "workspace-customize", UiText.CustomizeRibbonCommand, UiText.Workspace, Icon: "panels" ),
+        new( "workspace-import", UiText.ImportWorkspaceCommand, UiText.Workspace, Icon: "open" ),
+        new( "workspace-export", UiText.ExportWorkspaceCommand, UiText.Workspace, Icon: "save" ),
         new( "refresh-outline", UiText.RefreshBookOutline, UiText.Panels, new( Key.F5, Scope: ShortcutScope.Explorer ), Icon: "structure" ),
         new( "focus-inspector", UiText.InspectorPanel, UiText.Panels, Icon: "inspector" ),
         new( "focus-correction", UiText.CorrectionPanel, UiText.Panels, Icon: "edit" ),

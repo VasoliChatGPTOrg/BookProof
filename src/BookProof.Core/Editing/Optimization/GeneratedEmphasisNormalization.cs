@@ -1,6 +1,6 @@
 using AngleSharp.Dom;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Ordinary visual bold/italic variants may share an existing base; authored semantics are never rewritten.</summary>
 internal static class GeneratedEmphasisNormalization

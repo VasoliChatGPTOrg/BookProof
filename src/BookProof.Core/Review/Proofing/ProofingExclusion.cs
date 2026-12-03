@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>A project-only exclusion tied to an exact XHTML source range and its surrounding text.</summary>
 public sealed record ProofingExclusion( string Path, int Start, int Length, string Fingerprint )

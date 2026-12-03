@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using AngleSharp.Dom;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>A footnote of one book: its body, the reference that links to it, the label readers see and its text.</summary>
 public sealed record BookFootnote( ContentDocument Document, IElement Body, ContentDocument? ReferenceDocument, IElement? Reference, string Label, string Text )

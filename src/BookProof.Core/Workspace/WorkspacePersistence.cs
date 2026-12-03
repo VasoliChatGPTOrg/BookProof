@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 public sealed partial class WorkspaceState
 {
@@ -64,11 +64,12 @@ public sealed partial class WorkspaceState
         FollowPdf = saved?.FollowPdf ?? true,
         SyncGroup = saved?.SyncGroup is SyncPanes.Books or ( SyncPanes.Pdf | SyncPanes.Original ) or ( SyncPanes.Pdf | SyncPanes.Revision ) or SyncPanes.All ? saved.SyncGroup : null,
         SyncMode = saved?.SyncMode is { } syncMode && Enum.IsDefined( syncMode ) ? syncMode : null,
+        ManualCompletionOnly = saved?.ManualCompletionOnly ?? false,
         ShowRuler = saved?.ShowRuler ?? false,
         ShowBlockBoundaries = saved?.ShowBlockBoundaries ?? false,
         ShowDirectFormatting = saved?.ShowDirectFormatting ?? false,
         ShowOcrDifferences = saved?.ShowOcrDifferences ?? true,
-        UniformComparison = BookProof.Core.UniformComparison.Normalize( saved?.UniformComparison ),
+        UniformComparison = Vipl.BookProof.Core.UniformComparison.Normalize( saved?.UniformComparison ),
         SkippedChanges = Fingerprints( saved?.SkippedChanges ),
         RestoredChanges = Fingerprints( saved?.RestoredChanges ),
         ShowFormattingMarks = saved?.ShowFormattingMarks ?? false,

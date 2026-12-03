@@ -4,9 +4,9 @@ using Avalonia.Layout;
 using Avalonia.Platform;
 using Avalonia.Styling;
 using System.Text.Json;
-using static BookProof.Core.WorkspaceDockingState;
+using static Vipl.BookProof.Core.WorkspaceDockingState;
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 /// <summary>The new native workspace. The mockup entry point has no book actions.</summary>
 public sealed partial class StudioWindow : Window
@@ -228,6 +228,7 @@ public sealed partial class StudioWindow : Window
             Tag = ChangesPane,
             Content = _navigation.Changes
         } );
+        AttachChangeMenu();
         var tree = _navigation.Tree;
         var refresh = new MenuItem
         {
@@ -244,6 +245,7 @@ public sealed partial class StudioWindow : Window
             ( "file-add-document", UiText.AddDocument ),
             ( "file-rename", UiText.RenameFile ),
             ( "file-remove", UiText.RemoveFile ),
+            ( "file-references", UiText.FindReferences ),
             ( "file-move-up", UiText.MoveEarlierInSpine ),
             ( "file-move-down", UiText.MoveLaterInSpine )
         } )

@@ -2,7 +2,7 @@ using System.Collections.Immutable;
 using System.Security;
 using System.Text;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>One captioned figure of the book. A figure without a unique identifier in its document has no link target.</summary>
 public sealed record FigureEntry( string Path, string? Id, string Label );

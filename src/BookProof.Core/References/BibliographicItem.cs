@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>An opaque, case-sensitive identity within a provider's library.</summary>
 public sealed record BibliographicKey( string Provider, string Library, string Item )

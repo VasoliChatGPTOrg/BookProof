@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs.Publication;
+namespace Vipl.BookProof.App.Dialogs.Publication;
 
 /// <summary>The file name dialog's input: its heading, the suggested name, and for a new document its suggested title.</summary>
 internal sealed record FileNameRequest( string Heading, string Name, string? DocumentTitle = null );

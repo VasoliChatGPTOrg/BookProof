@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs.Formatting;
+namespace Vipl.BookProof.App.Dialogs.Formatting;
 
 internal sealed record ParagraphFormatField( string Property, string Label, string? Value, bool Mixed );
 

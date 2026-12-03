@@ -1,6 +1,6 @@
 using DiffPlex;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>A range of each of two token sequences that is diffed as one unit.</summary>
 internal readonly record struct TokenRegion( int Before, int BeforeCount, int After, int AfterCount )

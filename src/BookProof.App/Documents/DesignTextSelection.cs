@@ -1,6 +1,6 @@
 using Avalonia.Controls.Documents;
 
-namespace BookProof.App.Documents;
+namespace Vipl.BookProof.App.Documents;
 
 /// <summary>Translates between rendered text positions and XHTML text offsets.</summary>
 internal static class DesignTextSelection

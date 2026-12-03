@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>
 /// How far a place is through a book, measured in the book's own documents: the source length of the documents before

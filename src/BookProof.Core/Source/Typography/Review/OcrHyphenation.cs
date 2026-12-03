@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Proposes OCR line joins separately from discretionary soft-hyphen removal.</summary>
 public static partial class OcrHyphenation

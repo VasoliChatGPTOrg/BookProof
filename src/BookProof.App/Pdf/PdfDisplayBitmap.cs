@@ -1,7 +1,7 @@
 using Avalonia.Media.Imaging;
 using SkiaSharp;
 
-namespace BookProof.App.Pdf;
+namespace Vipl.BookProof.App.Pdf;
 
 /// <summary>Transform a display copy only. The renderer cache and original PDF bytes are never modified.</summary>
 internal static class PdfDisplayBitmap

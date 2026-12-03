@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Suggestions promote complete repeated paragraph patterns only after an explicit name approval.</summary>
 internal static class StyleRefactoring

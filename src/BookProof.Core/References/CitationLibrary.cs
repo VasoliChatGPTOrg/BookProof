@@ -1,7 +1,7 @@
 using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Project-owned references and citation clusters, independent of an account or an online provider.</summary>
 public sealed record CitationLibrary

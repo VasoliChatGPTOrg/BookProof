@@ -1,5 +1,7 @@
 using System.Text.Json;
 
+namespace Vipl.BookProof.Tests;
+
 internal sealed partial class CoreSuite
 {
     private async Task BookDesignFileChecks()

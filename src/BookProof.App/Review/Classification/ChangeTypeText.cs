@@ -1,4 +1,4 @@
-namespace BookProof.App.Review.Classification;
+namespace Vipl.BookProof.App.Review.Classification;
 
 internal static class ChangeTypeText
 {

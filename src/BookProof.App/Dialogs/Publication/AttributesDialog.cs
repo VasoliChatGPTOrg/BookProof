@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs.Publication;
+namespace Vipl.BookProof.App.Dialogs.Publication;
 
 /// <summary>The attributes dialog's input: the element at the selection and the attribute names the active profile permits.</summary>
 internal sealed record AttributeDialogRequest( AttributeTarget Target, ImmutableArray<string> Permitted );

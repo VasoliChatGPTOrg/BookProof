@@ -1,3 +1,5 @@
+namespace Vipl.BookProof.Tests;
+
 internal sealed partial class CoreSuite
 {
     private const string TypographySource = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>\"T\"</title></head><body>"
@@ -14,7 +16,7 @@ internal sealed partial class CoreSuite
             Check( changes.Take( 4 ).Select( change => change.After ).SequenceEqual( [ "„", "“", "", "…" ] ), "Serbian findings were wrong: " + Listed() );
             Check( changes.Skip( 4 ).Take( 5 ).Select( change => change.After ).SequenceEqual( [ "’", "“", "”", " – ", " " ] ),
                 "English findings were wrong: " + Listed() );
-            Check( changes.Skip( 9 ).Select( change => change.Description ).SequenceEqual( [ BookProof.Core.Localization.ErrorText.TypographyMissingHardSpace, BookProof.Core.Localization.ErrorText.TypographyMissingHardSpace ] ),
+            Check( changes.Skip( 9 ).Select( change => change.Description ).SequenceEqual( [ Vipl.BookProof.Core.Localization.ErrorText.TypographyMissingHardSpace, Vipl.BookProof.Core.Localization.ErrorText.TypographyMissingHardSpace ] ),
                 "French hard spaces were not reported: " + Listed() );
             Check( changes.All( change => TypographySource.Substring( change.Start, change.Length ) == change.Before ) && !changes.Any( change => change.Before.Contains( "raw" ) ),
                 "A finding pointed outside its text or read preformatted text" );

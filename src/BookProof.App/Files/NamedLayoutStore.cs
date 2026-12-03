@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace BookProof.App.Files;
+namespace Vipl.BookProof.App.Files;
 
 /// <summary>
 /// The person's saved workspace layouts, kept beside the other preferences so every project can use them. A missing or

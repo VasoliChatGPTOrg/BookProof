@@ -1,7 +1,7 @@
 using System.Xml;
 using System.Xml.Linq;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>A source buffer lives independently of its open/closed editor controls.</summary>
 public sealed partial class SourceBuffer( BookSide side, string path, string source, bool readOnly )

@@ -1,6 +1,6 @@
 using Avalonia.Automation;
 
-namespace BookProof.App.Documents;
+namespace Vipl.BookProof.App.Documents;
 
 /// <summary>Natural Design geometry and display-only adjustments for one text pane.</summary>
 internal sealed class DesignAlignment( Action geometryChanged )

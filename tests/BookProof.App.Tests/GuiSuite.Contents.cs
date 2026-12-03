@@ -1,3 +1,5 @@
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     private const string ContentsNavigation = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Contents</title></head><body>"
@@ -127,7 +129,7 @@ internal sealed partial class GuiSuite
             Check( dialog.Candidate().Entries[ 1 ].Depth == 1 && list.SelectedIndex == 1 && label.Text == "Second chapter", "Indent did not nest the selected entry" );
 
             Click( "ContentsAdd" );
-            Check( list.ItemCount == 3 && list.SelectedIndex == 2 && !apply.IsEnabled && problem.Text?.Contains( BookProof.Core.Localization.ErrorText.EnterATableOfContentsLabel, StringComparison.Ordinal ) == true,
+            Check( list.ItemCount == 3 && list.SelectedIndex == 2 && !apply.IsEnabled && problem.Text?.Contains( Vipl.BookProof.Core.Localization.ErrorText.EnterATableOfContentsLabel, StringComparison.Ordinal ) == true,
                 "A new empty entry did not block Apply: " + problem.Text );
             label.Text = "Start";
             target.Text = "second.xhtml#start";

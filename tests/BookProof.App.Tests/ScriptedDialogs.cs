@@ -1,3 +1,5 @@
+namespace Vipl.BookProof.App.Tests;
+
 /// <summary>Answers individual editors for one test window and shows the real dialogs for the rest.</summary>
 internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDialogs
 {
@@ -81,6 +83,10 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     public Func<BookTheme, Task<string?>>? RenameBookDesign { get; set; }
 
+    public Func<WorkspaceDesignRequest, Task<CustomWorkspace?>>? WorkspaceDesign { get; set; }
+
+    public Task<CustomWorkspace?> WorkspaceDesignAsync( Window owner, WorkspaceDesignRequest request ) => WorkspaceDesign?.Invoke( request ) ?? _native.WorkspaceDesignAsync( owner, request );
+
     public Func<LayoutNameRequest, Task<string?>>? LayoutName { get; set; }
 
     public Task<string?> LayoutNameAsync( Window owner, LayoutNameRequest request ) => LayoutName?.Invoke( request ) ?? _native.LayoutNameAsync( owner, request );
@@ -88,6 +94,10 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
     public Func<BookBookmark, Task<string?>>? BookmarkName { get; set; }
 
     public Task<string?> BookmarkNameAsync( Window owner, BookBookmark bookmark ) => BookmarkName?.Invoke( bookmark ) ?? _native.BookmarkNameAsync( owner, bookmark );
+
+    public Func<SourcePageRequest, Task<int?>>? SourcePage { get; set; }
+
+    public Task<int?> SourcePageAsync( Window owner, SourcePageRequest request ) => SourcePage?.Invoke( request ) ?? _native.SourcePageAsync( owner, request );
 
     public Func<LayoutNameRequest, Task<ImmutableArray<NamedWorkspaceLayout>?>>? ManageLayouts { get; set; }
 

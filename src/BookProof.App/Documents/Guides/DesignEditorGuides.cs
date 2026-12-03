@@ -1,6 +1,6 @@
 using Avalonia.Controls.Presenters;
 
-namespace BookProof.App.Documents.Guides;
+namespace Vipl.BookProof.App.Documents.Guides;
 
 /// <summary>A noninteractive overlay over the native presenter, including its current IME composition.</summary>
 internal sealed partial class DesignEditorGuides : Control

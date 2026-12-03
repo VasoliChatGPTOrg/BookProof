@@ -25,7 +25,7 @@
   <ItemGroup>
     <ProjectReference Include="../BookProof.Core/BookProof.Core.csproj" />
     <ProjectReference Include="../BookProof.Generators/BookProof.Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
-    <AdditionalFiles Include="Localization/UiText.resx" CatalogNamespace="BookProof.App.Localization" CatalogAccess="internal" />
+    <AdditionalFiles Include="Localization/UiText.resx" CatalogNamespace="Vipl.BookProof.App.Localization" CatalogAccess="internal" />
     <PackageReference Include="Avalonia.AvaloniaEdit" Version="$(AvaloniaEditVersion)" />
     <PackageReference Include="Avalonia.Desktop" Version="$(AvaloniaVersion)" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="$(AvaloniaVersion)" />

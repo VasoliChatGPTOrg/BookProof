@@ -1,7 +1,9 @@
-using BookProof.App.Shell.Ribbon;
+using Vipl.BookProof.App.Shell.Ribbon;
 using Avalonia.Automation;
 using Avalonia.Media.Imaging;
-using BookProof.App.Dialogs.References;
+using Vipl.BookProof.App.Dialogs.References;
+
+namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {

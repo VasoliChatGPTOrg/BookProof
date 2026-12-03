@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 internal readonly record struct ProjectedValue<T>( int Start, int Length, T Value );
 

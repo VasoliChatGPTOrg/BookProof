@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>Asks for a bookmark's name; an empty name returns to the one derived from the bookmarked text.</summary>
 internal sealed class BookmarkNameDialog : StudioDialog

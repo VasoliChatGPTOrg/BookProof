@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>Modal editors whose result a source, view, style or PDF command applies after its target is checked again.</summary>
 internal interface IStudioDialogs
@@ -45,7 +45,13 @@ internal interface IStudioDialogs
     /// <summary>The name for a saved layout, or null when cancelled.</summary>
     Task<string?> LayoutNameAsync( Window owner, LayoutNameRequest request );
 
+    /// <summary>Edits a workspace definition; null when cancelled.</summary>
+    Task<CustomWorkspace?> WorkspaceDesignAsync( Window owner, WorkspaceDesignRequest request );
+
     Task<string?> BookmarkNameAsync( Window owner, BookBookmark bookmark );
+
+    /// <summary>The index of the chosen source page, or null when cancelled.</summary>
+    Task<int?> SourcePageAsync( Window owner, SourcePageRequest request );
 
     /// <summary>The edited list of saved layouts, or null when cancelled.</summary>
     Task<ImmutableArray<NamedWorkspaceLayout>?> ManageLayoutsAsync( Window owner, LayoutNameRequest request, Func<WorkspaceLayoutKind, string> kindTitle );

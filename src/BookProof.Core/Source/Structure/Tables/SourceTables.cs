@@ -1,6 +1,6 @@
 using System.Xml.Linq;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 public enum TableOperation
 {

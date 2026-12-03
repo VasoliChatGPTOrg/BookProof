@@ -1,6 +1,8 @@
 using Avalonia.LogicalTree;
 using Avalonia.Controls.Primitives;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     private void WorkspaceSwitching()

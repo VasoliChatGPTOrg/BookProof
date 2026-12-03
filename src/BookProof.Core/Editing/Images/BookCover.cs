@@ -1,6 +1,6 @@
 using System.Xml.Linq;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>The cover image the package names and the book's images that can become the cover.</summary>
 public sealed record BookCoverState( string? Path, ImmutableArray<string> Candidates );

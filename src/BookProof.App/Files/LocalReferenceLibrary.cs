@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace BookProof.App.Files;
+namespace Vipl.BookProof.App.Files;
 
 internal sealed class LocalReferenceLibrary( string path )
 {

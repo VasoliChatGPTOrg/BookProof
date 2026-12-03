@@ -1,7 +1,7 @@
 using Avalonia.Layout;
 
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 /// <summary>
 /// The application's main view on platforms with one native view. It shows the workspace window edge to edge and stacks

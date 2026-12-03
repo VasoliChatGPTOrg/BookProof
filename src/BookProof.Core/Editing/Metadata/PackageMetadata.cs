@@ -1,7 +1,7 @@
 using System.Xml;
 using System.Xml.Linq;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>One element of the package metadata, in document order, and whether it holds a single value that can be edited.</summary>
 public sealed record MetadataEntry( int Position, string Name, string Value, bool Editable );

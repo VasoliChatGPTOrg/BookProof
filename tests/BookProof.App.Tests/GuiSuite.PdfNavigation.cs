@@ -1,3 +1,5 @@
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     /// <summary>The sample original with its second printed page relabelled ii, and the sample revision, in manual synchronization.</summary>

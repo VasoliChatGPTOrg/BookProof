@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace BookProof.App.Startup;
+namespace Vipl.BookProof.App.Startup;
 
 internal static class BundledAssets
 {

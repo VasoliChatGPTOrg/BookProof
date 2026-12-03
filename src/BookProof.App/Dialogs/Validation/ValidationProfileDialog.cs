@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs.Validation;
+namespace Vipl.BookProof.App.Dialogs.Validation;
 
 /// <summary>
 /// Edits the active validation profile explicitly. Validation and Export check the revision against this profile;
@@ -79,28 +79,10 @@ internal sealed class ValidationProfileDialog : StudioDialog
             field.TextChanged += ( _, _ ) => Candidate();
         }
 
-        Content = new DockPanel
-        {
-            Classes = { "studio-dialog-panel" },
-            Children =
-            {
-                Docked( new StackPanel
-                {
-                    Classes = { "studio-dialog-panel" },
-                    Children =
-                    {
-                        DialogTitle( Title ),
-                        WrappedText( UiText.ValidationProfileExplanation ),
-                        _blockExport,
-                        _inlineStyles,
-                        _generatedStyles
-                    }
-                }, Avalonia.Controls.Dock.Top ),
-                Docked( StudioControls.Row( CancelButton(), _apply ), Avalonia.Controls.Dock.Bottom ),
-                Docked( _error, Avalonia.Controls.Dock.Bottom ),
-                lists
-            }
-        };
+        // The refusal stays in view above the lists while they scroll.
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.ValidationProfileExplanation ), _blockExport, _inlineStyles, _generatedStyles, _error ],
+            _apply,
+            lists );
     }
 
     /// <summary>

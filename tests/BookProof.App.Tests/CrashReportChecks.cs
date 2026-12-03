@@ -4,7 +4,9 @@ using System.Runtime.CompilerServices;
 using Avalonia;
 using Avalonia.Headless;
 using Avalonia.Threading;
-using BookProof.App;
+using Vipl.BookProof.App;
+
+namespace Vipl.BookProof.App.Tests;
 
 internal static class CrashReportChecks
 {

@@ -1,7 +1,7 @@
 using Avalonia.Automation;
 using Avalonia.Input;
 
-namespace BookProof.App.Documents;
+namespace Vipl.BookProof.App.Documents;
 
 /// <summary>
 /// Two linked panes side by side or stacked, with a keyboard and mouse divider. It adapts minimum sizes to the space

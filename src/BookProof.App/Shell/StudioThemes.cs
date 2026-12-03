@@ -1,7 +1,7 @@
 using Avalonia.Platform;
 using Avalonia.Styling;
 
-namespace BookProof.App.Shell;
+namespace Vipl.BookProof.App.Shell;
 
 /// <summary>
 /// The Studio theme variants. The high-contrast variants inherit Fluent's Light or Dark resources and replace every

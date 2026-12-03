@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>The binary image and font formats a book can hold, recognized by their leading bytes and never by a file name.</summary>
 public static class BinaryFormat

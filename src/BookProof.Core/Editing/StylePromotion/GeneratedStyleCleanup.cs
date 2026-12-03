@@ -1,6 +1,6 @@
 using AngleSharp.Dom;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Removes only owned declarations whose absence preserves the complete supported computed appearance.</summary>
 internal static class GeneratedStyleCleanup

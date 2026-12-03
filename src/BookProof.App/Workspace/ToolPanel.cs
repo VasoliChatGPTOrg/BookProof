@@ -1,4 +1,4 @@
-namespace BookProof.App.Workspace;
+namespace Vipl.BookProof.App.Workspace;
 
 internal abstract class ToolPanel( NameScope names ) : Grid
 {

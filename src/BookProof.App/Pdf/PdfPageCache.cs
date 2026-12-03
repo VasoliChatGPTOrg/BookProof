@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
 using SkiaSharp;
 
-namespace BookProof.App.Pdf;
+namespace Vipl.BookProof.App.Pdf;
 
 /// <summary>
 /// UI-owned bounded LRU; native rendering runs on workers and never owns controls. Retiring a source cancels its

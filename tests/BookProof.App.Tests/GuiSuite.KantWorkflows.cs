@@ -1,5 +1,7 @@
 using System.Globalization;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     /// <summary>The family the final EPUB embeds for its headings in libel-suit-rg.ttf.</summary>

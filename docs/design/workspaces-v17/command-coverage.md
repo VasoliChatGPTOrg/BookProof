@@ -42,6 +42,29 @@ Contextual ribbons (Table, Image, Footnote, Link, Source) follow the selection i
 names the open workspace, lists the built-in ones above the layouts and marks the open one; Edit and Compare keep
 showing their layout's name.
 
+## Custom workspaces
+
+A custom workspace is a definition over a built-in workspace: the built-in tabs it shows and offers, its own ribbon
+tabs with groups of command placements (stable command ID and size), the tab it opens with, and its arrangement of
+panels, pins and views. It is kept with the preferences, never in a project or a book.
+
+| Control | Stable ID | Eligibility | Production owner | Status and issue |
+| --- | --- | --- | --- | --- |
+| Workspace picker / Export workspace | `workspace-export` | Window open | `StudioWindow.CustomWorkspaces`, `Core/Workspace/Custom/CustomWorkspaceFile` | Implemented, #432 |
+| Workspace picker / Import workspace | `workspace-import` | Window open | `StudioWindow.CustomWorkspaces`, `Core/Workspace/Custom/CustomWorkspaces` | Implemented, #432 |
+| Workspace picker / kept workspace | `workspace-custom:<id>` | Its built-in workspace can open | `StudioWindow.CustomWorkspaces` | Opens the built-in workspace and arrangement, shows only the built-in tabs it names and draws its own tabs with the ribbon's command controls, #432, #431 |
+
+A workspace's own tab places commands by their stable ID in one of three sizes. Each placement is the ribbon's own
+control for that command, so it runs the registered handler and follows the command's availability even when the tab
+the command first lived in is hidden. A command unknown to this application keeps its place as a disabled control that
+names it. The visual editor of these tabs is still open in #431.
+
+A `.bpworkspace` file names its format and version. Import refuses a malformed, oversized, foreign or newer file, a
+duplicate tab, ribbon, group or placement inside one group, and an initial tab the workspace does not show, each as a
+whole and with the reason. Commands unknown to this application stay in the definition and are reported as unresolved.
+A saved layout written before workspace files is migrated into a workspace over the built-in one it arranged. A
+collision with a kept workspace asks whether to replace it or keep both; cancelling leaves the kept list unchanged.
+
 ## Compare reference sources
 
 The revision is always in view. The original and the scanned PDF are references that are put in or out of view
@@ -66,6 +89,10 @@ The reading contents and the bookmarks belong to every workspace. Navigation nev
 | Book panel / Contents / Back | `contents-back` | An earlier place was visited through the contents | `StudioWindow.BookContents` | Implemented, #436 |
 | Book panel / Contents / Forward | `contents-forward` | Back was used | `StudioWindow.BookContents` | Implemented, #436 |
 | Bookmarks panel / filter, state (exact, moved, ambiguous, missing), reading progress | `bookmark-add`, `bookmark-go`, `bookmark-remove` | A book is open | `StudioWindow.Bookmarks`, `Core/Workspace/BookBookmarks`, `Core/Workspace/ReadingProgress` | Implemented, [#437](https://github.com/VasoliChatGPTOrg/BookProof/issues/437) |
+| View / Display / Previous source page | `source-page-previous` | A book source is selected; says when the book has no page list and no page markers | `StudioWindow.SourcePages`, `Core/Editing/Contents/SourcePages` | Implemented, [#435](https://github.com/VasoliChatGPTOrg/BookProof/issues/435) |
+| View / Display / Next source page | `source-page-next` | As above | `StudioWindow.SourcePages` | Implemented, #435 |
+| View / Display / Go to source page (label dialog) | `source-page-go` | As above | `StudioWindow.SourcePages`, `Dialogs/Pages/SourcePageDialog` | Implemented, #435 |
+| Break the reading flow at source page markers | — | — | — | Missing; follows the reflow surface, [#434](https://github.com/VasoliChatGPTOrg/BookProof/issues/434) |
 | Bookmarks panel / Rename bookmark | `bookmark-rename` | A bookmark is selected | `StudioWindow.Bookmarks` | Implemented, #437 |
 
 ## Accessibility
@@ -87,3 +114,28 @@ element; they never invent alternative text. Color contrast is not audited becau
 | Reference visibility, at least one reference, hidden is not removed, reopening a project | `GuiSuite.ReferenceSources` |
 | Contents filter with ancestors, breadcrumb, missing targets, heading fallback, back and forward history | `CoreSuite.Contents`, `GuiSuite.BookContents` |
 | Bookmark states after edits, renaming, filter, reading progress | `CoreSuite.Bookmarks`, `GuiSuite.Bookmarks` |
+| Source pages from the page list and markers, Roman and repeated labels, unresolved entries, next, previous and go to | `CoreSuite.Contents`, `GuiSuite.SourcePages` |
+
+## Ribbon editor
+
+`workspace-customize` (workspace picker, command palette) opens **Customize workspace and ribbon** on the open custom
+workspace, or on a new definition over the open built-in workspace. Every edit is a named control, so nothing needs
+dragging:
+
+| Control | Effect |
+| --- | --- |
+| `WorkspaceDesignerName` | Workspace name; a name another kept workspace uses is refused. |
+| `WorkspaceDesignerTab_<Tab>` | Shows or hides a built-in tab the base workspace offers. |
+| `WorkspaceDesignerInitial` | The built-in or own tab the workspace opens with. |
+| `WorkspaceDesignerAddTab`, `WorkspaceDesignerAddGroup` | Adds an own tab, or a group in the selected tab. |
+| `WorkspaceDesignerSearch`, `WorkspaceDesignerCatalog`, `WorkspaceDesignerAddCommand` | Finds a catalog command and places it in the selected group. |
+| `WorkspaceDesignerEntryName`, `WorkspaceDesignerSize` | Renames the selected tab or group; sets a placement to large, small or icon only. |
+| `WorkspaceDesignerMoveUp`, `WorkspaceDesignerMoveDown`, `WorkspaceDesignerRemove` | Reorders or removes the selected entry. |
+| `WorkspaceDesignerUndo` | Steps back through the edits of this session of the dialog. |
+
+Save is available only while `CustomWorkspaces.Validate` accepts the definition. A saved definition replaces the kept
+one with the same identity (otherwise it is added) and opens at once; Cancel keeps the ribbon and the kept workspaces.
+Placing a command never moves or copies its handler: the custom tab's control is registered for the same command.
+Regression: "The ribbon editor builds a workspace's own tab from the command catalog by buttons alone…".
+
+Still open for #431: dragging entries in the editor and a live ribbon preview inside the dialog.

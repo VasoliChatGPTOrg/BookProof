@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 internal sealed record BookRevision( Book? Book, long Resources, ImmutableArray<( ContentDocument Document, long Revision )> Documents, ImmutableArray<MetadataItem> Metadata )
 {

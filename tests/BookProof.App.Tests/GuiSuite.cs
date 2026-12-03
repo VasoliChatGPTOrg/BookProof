@@ -1,5 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite : IDisposable
 {
     private int passed, failed;
@@ -23,7 +25,7 @@ internal sealed partial class GuiSuite : IDisposable
         {
             if ( _fixtureWindow is not null )
                 return _fixtureWindow;
-            var studio = Track( ( StudioWindow ) BookProof.App.App.CreateMainWindow( [], Scripted ) );
+            var studio = Track( ( StudioWindow ) Vipl.BookProof.App.App.CreateMainWindow( [], Scripted ) );
             studio.Show();
             Pump( studio.LoadBookAsync( BookSide.Original, project.Before! ) );
             Pump( studio.LoadBookAsync( BookSide.Revision, project.After! ) );
@@ -78,11 +80,16 @@ internal sealed partial class GuiSuite : IDisposable
         NotesPanel();
         PinnedDocumentTabs();
         NamedLayoutsWorkflow();
+        CustomWorkspaceWorkflow();
+        WorkspaceDesignerWorkflow();
+        TypingCompletion();
+        StylesheetCompletion();
         LayoutDialogs();
         NotesAcrossResources();
         HomeQuickStyleGallery();
         BookContentsKeyboardAndCompare();
         BookContentsNavigation();
+        SourcePageNavigationChecks();
         InspectorTableActions();
         ContextualCompareTab();
         PaneEditorModes();
@@ -125,6 +132,7 @@ internal sealed partial class GuiSuite : IDisposable
         ThemeAndPdf();
         MixedSourceSyntax();
         ContrastChecks();
+        PaletteAccents();
         KeyboardChecks();
         InterfaceLanguageChecks();
         ScaleAndContrastChecks();
@@ -277,7 +285,7 @@ internal sealed partial class GuiSuite : IDisposable
 
     private StudioWindow StartupDemo()
     {
-        var studio = ( StudioWindow ) Track( BookProof.App.App.CreateMainWindow( [ "--demo" ], Scripted ) );
+        var studio = ( StudioWindow ) Track( Vipl.BookProof.App.App.CreateMainWindow( [ "--demo" ], Scripted ) );
         studio.Show();
         Dispatcher.UIThread.RunJobs();
         Pump( studio.StartupTask );

@@ -1,6 +1,6 @@
 using AngleSharp.Dom;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 public sealed record NavigationDocument( string Path, string Source, bool InSpine );
 

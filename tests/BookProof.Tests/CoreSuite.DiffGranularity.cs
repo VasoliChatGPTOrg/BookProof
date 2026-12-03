@@ -1,3 +1,5 @@
+namespace Vipl.BookProof.Tests;
+
 internal sealed partial class CoreSuite
 {
     private static readonly CompareOptions CharacterGranularity = new( Granularity: DiffGranularity.Character );

@@ -1,4 +1,4 @@
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
@@ -53,7 +53,9 @@ public sealed partial class StudioWindow
             1,
             Column( RibbonSmall( "source-go-line", UiText.GoToLine, "ordered-list" ), RibbonSmall( "source-find", UiText.RibbonFindInSource, "search" ) ),
             RibbonLarge( "validate-active-source", UiText.RibbonValidateSource, "validation" ) ),
-        Group( UiText.View, 2,
+        Group( UiText.View,
+            2,
             Column( RibbonSmall( SourceWordWrapCommand, UiText.SourceWordWrapCommand, "align-left", checkable: true ),
+                RibbonSmall( AutomaticCompletionCommand, UiText.CompleteWhileTypingCommand, "code", checkable: true ),
                 RibbonSmall( "source-format-options", UiText.SourceFormattingOptions, "settings" ) ) ) );
 }

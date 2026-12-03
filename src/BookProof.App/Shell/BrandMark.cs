@@ -2,7 +2,7 @@ using System.Xml.Linq;
 using Avalonia.Automation;
 using Avalonia.Platform;
 
-namespace BookProof.App.Shell;
+namespace Vipl.BookProof.App.Shell;
 
 /// <summary>The application mark is a separate vector asset, never an action-icon mask or font glyph.</summary>
 internal static class BrandMark

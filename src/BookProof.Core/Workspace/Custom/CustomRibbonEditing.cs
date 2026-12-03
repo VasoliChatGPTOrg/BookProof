@@ -1,0 +1,203 @@
+namespace Vipl.BookProof.Core;
+
+/// <summary>An entry of a workspace's own ribbon: a tab, a group in it, or a command placed in that group.</summary>
+public readonly record struct RibbonEntry( int Tab, int? Group = null, int? Command = null )
+{
+    public bool IsCommand => Command is not null;
+}
+
+/// <summary>
+/// The edits a ribbon editor makes to a workspace definition. Each returns a new definition and the entry to select next,
+/// or null when the edit does not apply; the definition it was given is never changed, so Cancel and Undo keep it.
+/// </summary>
+public static class CustomRibbonEditing
+{
+    /// <summary>Adds an empty tab after the workspace's own tabs.</summary>
+    public static ( CustomWorkspace Workspace, RibbonEntry Selected )? AddTab( CustomWorkspace workspace, string name )
+    {
+        if ( workspace.Ribbons.Length >= CustomWorkspaces.MaximumRibbons )
+            return null;
+        var id = FreeId( "tab", workspace.Ribbons.Select( ribbon => ribbon.Id ).Concat( Enum.GetNames<StudioRibbonTab>() ) );
+        return ( workspace with
+        {
+            Ribbons = workspace.Ribbons.Add( new( id, name, [] ) )
+        }, new( workspace.Ribbons.Length ) );
+    }
+
+    /// <summary>Adds an empty group at the end of the tab that <paramref name="at"/> is or is in.</summary>
+    public static ( CustomWorkspace Workspace, RibbonEntry Selected )? AddGroup( CustomWorkspace workspace, RibbonEntry at, string name )
+    {
+        if ( Tab( workspace, at ) is not { } tab || tab.Groups.Length >= CustomWorkspaces.MaximumGroups )
+            return null;
+        var id = FreeId( "group", workspace.Ribbons.SelectMany( ribbon => ribbon.Groups ).Select( group => group.Id ) );
+        return ( WithTab( workspace, at.Tab, tab with
+        {
+            Groups = tab.Groups.Add( new( id, name, [] ) )
+        } ), new( at.Tab, tab.Groups.Length ) );
+    }
+
+    /// <summary>
+    /// Places a command in the group that <paramref name="at"/> is or is in, after the selected command or at the end.
+    /// A group shows a command once; another group may place it again.
+    /// </summary>
+    public static ( CustomWorkspace Workspace, RibbonEntry Selected )? AddCommand( CustomWorkspace workspace, RibbonEntry at, string command, RibbonCommandSize size )
+    {
+        if ( Group( workspace, at ) is not { } group || group.Commands.Length >= CustomWorkspaces.MaximumCommands || group.Commands.Any( placement => placement.Command == command ) )
+            return null;
+        var index = at.Command is { } selected ? selected + 1 : group.Commands.Length;
+        return ( WithGroup( workspace, at, group with
+        {
+            Commands = group.Commands.Insert( index, new( command, size ) )
+        } ), new( at.Tab, at.Group, index ) );
+    }
+
+    /// <summary>Renames a tab or a group; a command is named by the application.</summary>
+    public static CustomWorkspace? Rename( CustomWorkspace workspace, RibbonEntry at, string name )
+    {
+        if ( at.IsCommand || Tab( workspace, at ) is not { } tab )
+            return null;
+        if ( at.Group is null )
+        {
+            return WithTab( workspace, at.Tab, tab with
+            {
+                Name = name
+            } );
+        }
+
+        return Group( workspace, at ) is { } group
+            ? WithGroup( workspace, at, group with
+            {
+                Name = name
+            } )
+            : null;
+    }
+
+    public static CustomWorkspace? Resize( CustomWorkspace workspace, RibbonEntry at, RibbonCommandSize size )
+    {
+        if ( at.Command is not { } index || Group( workspace, at ) is not { } group || index < 0 || index >= group.Commands.Length )
+            return null;
+        return WithGroup( workspace, at, group with
+        {
+            Commands = group.Commands.SetItem( index, group.Commands[ index ] with
+            {
+                Size = size
+            } )
+        } );
+    }
+
+    /// <summary>Removes the entry with everything in it. A workspace that opened with a removed tab opens with its first remaining one.</summary>
+    public static ( CustomWorkspace Workspace, RibbonEntry? Selected )? Remove( CustomWorkspace workspace, RibbonEntry at )
+    {
+        if ( Tab( workspace, at ) is not { } tab )
+            return null;
+        if ( at.Group is null )
+        {
+            var ribbons = workspace.Ribbons.RemoveAt( at.Tab );
+            return ( Opening( workspace with
+            {
+                Ribbons = ribbons
+            } ), ribbons.IsEmpty ? null : new RibbonEntry( Math.Min( at.Tab, ribbons.Length - 1 ) ) );
+        }
+
+        if ( Group( workspace, at ) is not { } group )
+            return null;
+        if ( at.Command is not { } command )
+        {
+            return ( WithTab( workspace, at.Tab, tab with
+            {
+                Groups = tab.Groups.RemoveAt( at.Group.Value )
+            } ), new RibbonEntry( at.Tab ) );
+        }
+
+        if ( command < 0 || command >= group.Commands.Length )
+            return null;
+        return ( WithGroup( workspace, at, group with
+        {
+            Commands = group.Commands.RemoveAt( command )
+        } ), new RibbonEntry( at.Tab, at.Group ) );
+    }
+
+    /// <summary>Moves the entry one place earlier or later among its siblings; this is the keyboard form of dragging it.</summary>
+    public static ( CustomWorkspace Workspace, RibbonEntry Selected )? Move( CustomWorkspace workspace, RibbonEntry at, int direction )
+    {
+        if ( Tab( workspace, at ) is not { } tab )
+            return null;
+        if ( at.Group is not { } groupIndex )
+        {
+            return Swapped( workspace.Ribbons, at.Tab, direction ) is { } ribbons
+                ? ( workspace with
+                {
+                    Ribbons = ribbons
+                }, new( at.Tab + direction ) )
+                : null;
+        }
+
+        if ( Group( workspace, at ) is not { } group )
+            return null;
+        if ( at.Command is not { } command )
+        {
+            return Swapped( tab.Groups, groupIndex, direction ) is { } groups
+                ? ( WithTab( workspace, at.Tab, tab with
+                {
+                    Groups = groups
+                } ), new( at.Tab, groupIndex + direction ) )
+                : null;
+        }
+
+        return Swapped( group.Commands, command, direction ) is { } commands
+            ? ( WithGroup( workspace, at, group with
+            {
+                Commands = commands
+            } ), new( at.Tab, groupIndex, command + direction ) )
+            : null;
+    }
+
+    /// <summary>Shows or hides a built-in tab in the header. A workspace that opened with a hidden tab opens with its first remaining one.</summary>
+    public static CustomWorkspace ShowBuiltIn( CustomWorkspace workspace, StudioRibbonTab tab, bool shown ) => Opening( workspace with
+    {
+        Tabs = shown ? workspace.Tabs.Contains( tab ) ? workspace.Tabs : workspace.Tabs.Add( tab ) : workspace.Tabs.Remove( tab ),
+        Optional = workspace.Optional.Remove( tab )
+    } );
+
+    /// <summary>The tabs a workspace can open with: the built-in tabs it shows, then its own.</summary>
+    public static IEnumerable<string> OpeningTabs( CustomWorkspace workspace ) =>
+        workspace.Tabs.Select( tab => tab.ToString() ).Concat( workspace.Ribbons.Select( ribbon => ribbon.Id ) );
+
+    private static CustomWorkspace Opening( CustomWorkspace workspace ) => OpeningTabs( workspace ).Contains( workspace.InitialTab )
+        ? workspace
+        : workspace with
+        {
+            InitialTab = OpeningTabs( workspace ).FirstOrDefault() ?? ""
+        };
+
+    private static CustomRibbonTab? Tab( CustomWorkspace workspace, RibbonEntry at ) => at.Tab >= 0 && at.Tab < workspace.Ribbons.Length ? workspace.Ribbons[ at.Tab ] : null;
+
+    private static CustomRibbonGroup? Group( CustomWorkspace workspace, RibbonEntry at ) =>
+        Tab( workspace, at ) is { } tab && at.Group is { } index && index >= 0 && index < tab.Groups.Length ? tab.Groups[ index ] : null;
+
+    private static CustomWorkspace WithTab( CustomWorkspace workspace, int index, CustomRibbonTab tab ) => workspace with
+    {
+        Ribbons = workspace.Ribbons.SetItem( index, tab )
+    };
+
+    private static CustomWorkspace WithGroup( CustomWorkspace workspace, RibbonEntry at, CustomRibbonGroup group ) => WithTab( workspace,
+        at.Tab,
+        workspace.Ribbons[ at.Tab ] with
+        {
+            Groups = workspace.Ribbons[ at.Tab ].Groups.SetItem( at.Group!.Value, group )
+        } );
+
+    private static ImmutableArray<T>? Swapped<T>( ImmutableArray<T> items, int index, int direction )
+    {
+        var target = index + direction;
+        if ( index < 0 || index >= items.Length || target < 0 || target >= items.Length )
+            return null;
+        return items.SetItem( index, items[ target ] ).SetItem( target, items[ index ] );
+    }
+
+    private static string FreeId( string stem, IEnumerable<string> taken )
+    {
+        var used = taken.ToHashSet( StringComparer.OrdinalIgnoreCase );
+        return Enumerable.Range( 1, int.MaxValue ).Select( number => $"{stem}-{number}" ).First( id => !used.Contains( id ) );
+    }
+}

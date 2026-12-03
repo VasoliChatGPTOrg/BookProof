@@ -1,7 +1,7 @@
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 
-namespace BookProof.App.Shell.Ribbon;
+namespace Vipl.BookProof.App.Shell.Ribbon;
 
 /// <summary>
 /// The inline strip and its light-dismiss gallery navigate the same catalog. The strip shows whole cards only: its width is

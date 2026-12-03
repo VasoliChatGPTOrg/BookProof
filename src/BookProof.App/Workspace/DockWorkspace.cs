@@ -3,7 +3,7 @@ using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.VisualTree;
 
-namespace BookProof.App.Workspace;
+namespace Vipl.BookProof.App.Workspace;
 
 public enum DockRegion
 {

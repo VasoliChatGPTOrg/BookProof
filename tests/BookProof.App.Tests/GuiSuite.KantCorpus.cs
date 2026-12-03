@@ -1,5 +1,7 @@
 using System.Security.Cryptography;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     /// <summary>

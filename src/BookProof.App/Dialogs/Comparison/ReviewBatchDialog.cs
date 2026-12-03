@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs.Comparison;
+namespace Vipl.BookProof.App.Dialogs.Comparison;
 
 internal sealed record ReviewBatchRequest( ReviewBatchPreview Preview, string Filters, int PendingDrafts );
 
@@ -25,7 +25,7 @@ internal sealed class ReviewBatchDialog : StudioDialog
             Classes = { "studio-primary" }
         }, UiText.AcceptPreviewedRevisionChanges );
         accept.Click += ( _, _ ) => Close( true );
-        var content = DialogContentGrid( "ReviewBatch.Rows",
+        Content = PreviewForm(
             [
                 DialogTitle( UiText.ReviewBatchTitle ),
                 Register( "ReviewBatchScope",
@@ -42,10 +42,9 @@ internal sealed class ReviewBatchDialog : StudioDialog
                 WrappedText( request.Filters ),
                 WrappedText( UiText.ReviewBatchHelp ),
                 WrappedText( UiText.Format( UiText.ReviewBatchDrafts, request.PendingDrafts ) )
-        ] );
-        Place( content, files, 1 );
-        Place( content, StudioControls.Row( CancelButton(), accept ), 2 );
-        Content = content;
+            ],
+            accept,
+            files );
     }
 
     internal static string FileCaption( ComparedFile? file ) => file is null ? UiText.ChangeUnknownResource :

@@ -3,7 +3,7 @@ using System.Net;
 using System.Security;
 using System.Text;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>What regenerating the index would do, for a preview before anything is written.</summary>
 public sealed record IndexPlan( string IndexPath, IReadOnlyList<IndexPlanEntry> Entries, int AddedOccurrences, int RemovedLocators );

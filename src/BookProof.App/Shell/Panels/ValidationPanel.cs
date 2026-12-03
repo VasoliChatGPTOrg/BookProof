@@ -1,7 +1,7 @@
 using Avalonia.Automation;
 using Avalonia.Controls.Templates;
 
-namespace BookProof.App.Shell.Panels;
+namespace Vipl.BookProof.App.Shell.Panels;
 
 /// <summary>Owns validation summaries and the source diagnostic controls for one workspace.</summary>
 internal sealed class ValidationPanel

@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 public static partial class SourceParagraphKeys
 {

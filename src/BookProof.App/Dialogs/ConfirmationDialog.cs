@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>Outcome of a confirmation prompt; closing the window without a choice yields the default, Cancel.</summary>
 internal enum ConfirmationChoice

@@ -1,7 +1,7 @@
 using System.Security;
 using System.Xml;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>An attribute of an element as written in its opening tag.</summary>
 public sealed record ElementAttribute( string Name, string Value );

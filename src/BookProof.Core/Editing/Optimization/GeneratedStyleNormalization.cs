@@ -1,6 +1,6 @@
 using AngleSharp.Dom;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Local lexical normalization. Every accepted batch retains the supported computed appearance.</summary>
 internal static class GeneratedStyleNormalization

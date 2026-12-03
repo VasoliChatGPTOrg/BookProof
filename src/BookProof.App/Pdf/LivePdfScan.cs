@@ -1,6 +1,6 @@
 using Avalonia.Media.Imaging;
 
-namespace BookProof.App.Pdf;
+namespace Vipl.BookProof.App.Pdf;
 
 /// <summary>
 /// The scan shown in the workspace: page count, content identity and source path, and the render state and raster of

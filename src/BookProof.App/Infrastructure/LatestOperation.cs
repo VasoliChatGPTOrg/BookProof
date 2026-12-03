@@ -1,4 +1,4 @@
-namespace BookProof.App.Infrastructure;
+namespace Vipl.BookProof.App.Infrastructure;
 
 // Callers own this coordinator on one dispatcher. Workers receive only the ticket's token.
 internal sealed class LatestOperation : IDisposable

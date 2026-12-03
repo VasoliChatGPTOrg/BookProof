@@ -1,6 +1,6 @@
-using BookProof.Core.Localization;
+using Vipl.BookProof.Core.Localization;
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {

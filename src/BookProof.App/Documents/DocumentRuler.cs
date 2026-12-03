@@ -1,7 +1,7 @@
 using System.Globalization;
 using Avalonia.Automation;
 
-namespace BookProof.App.Documents;
+namespace Vipl.BookProof.App.Documents;
 
 /// <summary>An optional view ruler aligned to the rendered text area; it never edits book markup.</summary>
 internal sealed partial class DocumentRuler( DocumentFlowPanel flow ) : Control

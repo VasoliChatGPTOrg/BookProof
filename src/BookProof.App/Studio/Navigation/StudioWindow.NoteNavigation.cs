@@ -1,6 +1,6 @@
 using AngleSharp.Dom;
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
@@ -97,5 +97,6 @@ public sealed partial class StudioWindow
     {
         _commandRouter.Register( "next-note", () => MoveToNoteAsync( true ), BookViewUnavailable );
         _commandRouter.Register( "previous-note", () => MoveToNoteAsync( false ), BookViewUnavailable );
+        RegisterSourcePages();
     }
 }

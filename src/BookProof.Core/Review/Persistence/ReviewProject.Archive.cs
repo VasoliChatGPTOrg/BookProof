@@ -3,7 +3,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 public sealed partial class ReviewProject
 {

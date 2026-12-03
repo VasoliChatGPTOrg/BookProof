@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>An immutable named-style definition shared by themes and optimization suggestions.</summary>
 public sealed record NamedStyleSnapshot( string Id, string Name, string? Tag, string ClassName, ImmutableSortedDictionary<string, string> Properties )

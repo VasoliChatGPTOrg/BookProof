@@ -1,9 +1,9 @@
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
-using BookProof.App.Shell.Ribbon;
+using Vipl.BookProof.App.Shell.Ribbon;
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
@@ -68,6 +68,14 @@ public sealed partial class StudioWindow
         return button;
     }
 
+    /// <summary>Enables a menu item tagged with a command id when that command is available now, and returns why it is not.</summary>
+    private string? ReadAvailability( MenuItem item )
+    {
+        var reason = CommandUnavailable( ( string ) item.Tag! );
+        item.IsEnabled = reason is null;
+        return reason;
+    }
+
     private MenuFlyout RibbonChoices( ( string Label, string Id )[] options )
     {
         var menu = new MenuFlyout();
@@ -86,7 +94,7 @@ public sealed partial class StudioWindow
             foreach ( var item in menu.Items.OfType<MenuItem>() )
             {
                 var id = ( string ) item.Tag!;
-                item.IsEnabled = CommandUnavailable( id ) is null;
+                ReadAvailability( item );
                 if ( RibbonChoiceState( id ) is { } selected )
                 {
                     item.ToggleType = IndependentChoice( id ) ? MenuItemToggleType.CheckBox : MenuItemToggleType.Radio;

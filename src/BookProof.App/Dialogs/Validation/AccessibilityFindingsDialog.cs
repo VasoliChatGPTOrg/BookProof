@@ -1,6 +1,6 @@
-using BookProof.App.Dialogs.Typography;
+using Vipl.BookProof.App.Dialogs.Typography;
 
-namespace BookProof.App.Dialogs.Validation;
+namespace Vipl.BookProof.App.Dialogs.Validation;
 
 /// <summary>Lists the accessibility findings by severity, rule, resource and evidence; Go to opens the exact element.</summary>
 internal sealed class AccessibilityFindingsDialog : FindingNavigationDialog<AccessibilityFinding>

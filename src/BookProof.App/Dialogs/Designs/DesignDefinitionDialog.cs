@@ -1,7 +1,7 @@
 using System.Globalization;
 using Avalonia.Layout;
 
-namespace BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>
 /// Edits a whole-book design by role: body text, each heading level, quotations and the other styles of the design, and

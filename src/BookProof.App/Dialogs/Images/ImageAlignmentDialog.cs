@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs.Images;
+namespace Vipl.BookProof.App.Dialogs.Images;
 
 internal sealed class ImageAlignmentDialog : StudioDialog
 {

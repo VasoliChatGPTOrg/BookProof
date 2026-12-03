@@ -3,7 +3,7 @@ using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
 using System.Xml;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Local XHTML editing surface. Text operations retain existing inline nodes and IDs.</summary>
 public sealed partial class DesignDocument : IDisposable

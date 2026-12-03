@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 public enum LanguageMode
 {

@@ -1,7 +1,7 @@
 using System.Globalization;
-using static BookProof.Core.WorkspaceDockingState;
+using static Vipl.BookProof.Core.WorkspaceDockingState;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Persisted ribbon identities. Review is the legacy tab consolidated into Compare.</summary>
 public enum StudioRibbonTab

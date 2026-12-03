@@ -1,5 +1,7 @@
 using System.Xml.Linq;
-using BookProof.App.Dialogs.Publication;
+using Vipl.BookProof.App.Dialogs.Publication;
+
+namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {

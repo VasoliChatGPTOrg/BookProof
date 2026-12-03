@@ -1,5 +1,7 @@
 using Avalonia.Platform.Storage;
 
+namespace Vipl.BookProof.App.Tests;
+
 /// <summary>Replaces individual pickers and writers for one test window and uses the native storage for the rest.</summary>
 internal sealed class ScriptedStorage : IWorkspaceStorage
 {
@@ -35,6 +37,8 @@ internal sealed class ScriptedStorage : IWorkspaceStorage
 
     public Task WriteStyleLibraryAsync( IReadOnlyList<NamedStyle> styles, string path, IEnumerable<string?> protectedPaths )
         => WriteStyleLibrary?.Invoke( styles, path ) ?? _native.WriteStyleLibraryAsync( styles, path, protectedPaths );
+
+    public Task WriteWorkspaceAsync( CustomWorkspace workspace, string path, IEnumerable<string?> protectedPaths ) => _native.WriteWorkspaceAsync( workspace, path, protectedPaths );
 
     public Task WriteReviewReportAsync( ComparisonReviewReport report, string path, IEnumerable<string?> protectedPaths ) => _native.WriteReviewReportAsync( report, path, protectedPaths );
 

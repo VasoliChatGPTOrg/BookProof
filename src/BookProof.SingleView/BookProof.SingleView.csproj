@@ -7,7 +7,7 @@
     <TargetFramework />
     <TargetFrameworks>net10.0;net10.0-browser</TargetFrameworks>
     <AssemblyName>BookProof</AssemblyName>
-    <RootNamespace>BookProof.App</RootNamespace>
+    <RootNamespace>Vipl.BookProof.App</RootNamespace>
     <DefineConstants>$(DefineConstants);SINGLE_VIEW</DefineConstants>
     <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
     <Version Condition="'$(BuildVersion)' == ''">0.3.0</Version>
@@ -30,7 +30,7 @@
   <ItemGroup>
     <ProjectReference Include="../BookProof.Core/BookProof.Core.csproj" />
     <ProjectReference Include="../BookProof.Generators/BookProof.Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
-    <AdditionalFiles Include="$(AppSources)Localization/UiText.resx" CatalogNamespace="BookProof.App.Localization" CatalogAccess="internal" />
+    <AdditionalFiles Include="$(AppSources)Localization/UiText.resx" CatalogNamespace="Vipl.BookProof.App.Localization" CatalogAccess="internal" />
     <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
     <PackageReference Include="Avalonia.AvaloniaEdit" Version="$(AvaloniaEditVersion)" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="$(AvaloniaVersion)" />

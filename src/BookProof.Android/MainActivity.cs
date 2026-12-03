@@ -4,18 +4,18 @@ using Android.Runtime;
 using Avalonia;
 using Avalonia.Android;
 
-namespace BookProof.Android;
+namespace Vipl.BookProof.Android;
 
 /// <summary>Creates the application once per process and applies the bundled fonts.</summary>
 [ Application ]
-public sealed class AndroidApp : AvaloniaAndroidApplication<BookProof.App.App>
+public sealed class AndroidApp : AvaloniaAndroidApplication<Vipl.BookProof.App.App>
 {
     public AndroidApp( IntPtr javaReference, JniHandleOwnership transfer )
         : base( javaReference, transfer )
     {
     }
 
-    protected override AppBuilder CustomizeAppBuilder( AppBuilder builder ) => BookProof.App.App.ConfigureFonts( base.CustomizeAppBuilder( builder ) );
+    protected override AppBuilder CustomizeAppBuilder( AppBuilder builder ) => Vipl.BookProof.App.App.ConfigureFonts( base.CustomizeAppBuilder( builder ) );
 }
 
 /// <summary>The one activity; rotation and resizing keep the workspace instead of recreating it.</summary>

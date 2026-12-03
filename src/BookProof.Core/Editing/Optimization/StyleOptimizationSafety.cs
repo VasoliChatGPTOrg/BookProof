@@ -3,7 +3,7 @@ using AngleSharp.Css.Parser;
 using AngleSharp.Dom;
 using System.Text.RegularExpressions;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Normalization needs a narrower proof than accepting authored CSS for reading or validation.</summary>
 internal static class StyleOptimizationSafety

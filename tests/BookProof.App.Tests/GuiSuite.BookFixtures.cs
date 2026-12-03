@@ -3,6 +3,8 @@ using System.Text;
 using System.Text.Json.Nodes;
 using Avalonia.LogicalTree;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     /// <summary>A studio with only the navigation book loaded as the revision.</summary>
@@ -41,8 +43,8 @@ internal sealed partial class GuiSuite
 
     private static Control OpenRibbonGroup( TabItem tab, string caption )
     {
-        var strip = ( BookProof.App.Shell.Ribbon.RibbonStrip ) tab.Content!;
-        var group = strip.Children.OfType<BookProof.App.Shell.Ribbon.RibbonGroup>().Single( item => Avalonia.Automation.AutomationProperties.GetName( item ) == caption );
+        var strip = ( Vipl.BookProof.App.Shell.Ribbon.RibbonStrip ) tab.Content!;
+        var group = strip.Children.OfType<Vipl.BookProof.App.Shell.Ribbon.RibbonGroup>().Single( item => Avalonia.Automation.AutomationProperties.GetName( item ) == caption );
         if ( group.Child is Button { Flyout: Flyout menu } trigger )
         {
             menu.ShowAt( trigger );
@@ -76,6 +78,30 @@ internal sealed partial class GuiSuite
     /// <summary>Whether navigation left the first document's draft and the revision's bytes as they were.</summary>
     private static bool DraftAndBookKept( StudioWindow studio, string draft, Dictionary<string, byte[]> revision ) =>
         studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && Preserved( studio.Session.Project.After!, revision );
+
+    /// <summary>The active document and the element its reading position names.</summary>
+    private static ( string? Path, string? Id ) ReadingElement( StudioWindow studio ) =>
+        ( studio.State.ActivePath, studio.State.ActivePath is { } path ? studio.State.ViewFor( BookSide.Revision, path ).Position?.ElementId : null );
+
+    /// <summary>
+    /// Runs a navigation command and checks the element it is at and the status it reports: the start of the status
+    /// after a move, the whole status when the command has nowhere to go.
+    /// </summary>
+    private void NavigateTo( StudioWindow studio, string command, string path, string id, string status, bool stays = false )
+    {
+        Execute( studio, command );
+        var reported = studio.GlobalStatus.Text ?? "";
+        Check( ReadingElement( studio ) == ( path, id ) && ( stays ? reported == status : reported.StartsWith( status, StringComparison.Ordinal ) ),
+            $"{command} is at {ReadingElement( studio )} with \"{reported}\" instead of {id} with \"{status}\"" );
+    }
+
+    /// <summary>Opens the book for editing with a draft typed before a marker of its first document, and the book's bytes at that moment.</summary>
+    private ( StudioWindow Studio, string Draft, Dictionary<string, byte[]> Baseline ) OpenWithDraft( Book book, string marker, string typed )
+    {
+        var studio = OpenRevision( book );
+        var draft = DraftBefore( studio, marker, typed );
+        return ( studio, draft, Snapshot( studio.Session.Project.After! ) );
+    }
 
     /// <summary>Types into the revision's first document in Code before a marker and returns the resulting draft.</summary>
     private string DraftBefore( StudioWindow studio, string marker, string typed )
@@ -311,6 +337,17 @@ internal sealed partial class GuiSuite
 
     private static EditableDesignParagraph DesignParagraphWithId( StudioWindow studio, string id ) =>
         studio.EditorHost.GetVisualDescendants().OfType<EditableDesignParagraph>().Single( item => item.Tag is DocumentLocation location && location.ElementId == id );
+
+    /// <summary>Saves the window as rendered when a capture directory is configured; otherwise does nothing.</summary>
+    private static void SaveCapture( Window window, string file )
+    {
+        if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is not { Length: > 0 } captures )
+            return;
+        Directory.CreateDirectory( captures );
+        window.UpdateLayout();
+        using var frame = window.CaptureRenderedFrame();
+        frame?.Save( Path.Combine( captures, file ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
+    }
 
     /// <summary>The shared dialog shell's action row and its buttons in reading order.</summary>
     private static ( StackPanel Row, Button[] Buttons ) ShellActions( Window dialog )

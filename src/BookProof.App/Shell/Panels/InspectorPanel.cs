@@ -1,4 +1,4 @@
-namespace BookProof.App.Shell.Panels;
+namespace Vipl.BookProof.App.Shell.Panels;
 
 /// <summary>Owns the inspector's permanent controls before any document or selection handler can use them.</summary>
 internal sealed class InspectorPanel

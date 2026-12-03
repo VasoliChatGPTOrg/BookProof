@@ -1,6 +1,6 @@
 using Avalonia.Controls.Primitives;
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
@@ -23,7 +23,7 @@ public sealed partial class StudioWindow
     ];
 
     /// <summary>The open workspace's definition: its work mode and the ribbons it offers.</summary>
-    private WorkspaceDescriptor ActiveWorkspace => WorkspaceCatalog.For( State.ActiveWorkspace );
+    private WorkspaceDescriptor ActiveWorkspace => _customDescriptor ?? WorkspaceCatalog.For( State.ActiveWorkspace );
 
     internal static string WorkspaceTitle( WorkspaceKind kind ) => kind switch
     {
@@ -62,6 +62,17 @@ public sealed partial class StudioWindow
             row.Classes.Set( "selected", kind == State.ActiveWorkspace );
             grid.Children.Add( row );
         }
+
+        // Workspaces the person keeps follow the built-in ones; each opens over the built-in workspace it was defined on.
+        foreach ( var kept in KeptWorkspaces() )
+        {
+            var row = GalleryListAction( CustomWorkspacePrefix + kept.Id, kept.Name, "panels", flyout );
+            row.Classes.AddRange( [ "studio-layout-choice", "studio-workspace-choice", "studio-custom-workspace" ] );
+            row.Classes.Set( "selected", kept.Id == _customWorkspace?.Id );
+            row.IsEnabled = WorkspaceUnavailable( kept.Base ) is null;
+            ToolTip.SetTip( row, UiText.Format( UiText.TwoPartDetail, kept.Name, WorkspaceTitle( kept.Base ) ) );
+            grid.Children.Add( row );
+        }
         return grid;
     }
 
@@ -86,6 +97,7 @@ public sealed partial class StudioWindow
         CaptureWorkspaceReading();
         CancelSynchronization();
         ActiveSourceCompletion?.Close();
+        ShowCustomWorkspace( null );
         State.Surfaces[ current ] = new()
         {
             RibbonTab = SelectedRibbonTab,
@@ -127,5 +139,7 @@ public sealed partial class StudioWindow
         {
             _commandRouter.Register( command, () => SwitchWorkspaceAsync( kind ), () => WorkspaceUnavailable( kind ) );
         }
+
+        RegisterCustomWorkspaces();
     }
 }

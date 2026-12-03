@@ -4,7 +4,7 @@ using Avalonia.Input;
 using Avalonia.Threading;
 using TextEditor = AvaloniaEdit.TextEditor;
 
-namespace BookProof.App.Editing;
+namespace Vipl.BookProof.App.Editing;
 
 /// <summary>A bounded, view-only source line map. It never writes or normalizes document text.</summary>
 internal sealed partial class SourceOverview : Control, IDisposable

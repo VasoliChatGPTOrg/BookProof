@@ -3,7 +3,7 @@ using System.Xml.Linq;
 using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Parses clipboard HTML without a browsing context and emits only inert, supported inline content.</summary>
 public static class ClipboardSanitizer

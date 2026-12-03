@@ -3,7 +3,7 @@ using Avalonia.Automation;
 using Avalonia.VisualTree;
 using TextEditor = AvaloniaEdit.TextEditor;
 
-namespace BookProof.App.Documents;
+namespace Vipl.BookProof.App.Documents;
 
 /// <summary>Owns rendered panes independently of document drafts.</summary>
 internal sealed class DocumentViews

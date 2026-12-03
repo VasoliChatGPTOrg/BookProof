@@ -1,7 +1,7 @@
 using System.Text;
 using System.Xml.Linq;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Reads and writes the EPUB package document while keeping its declaration and whitespace.</summary>
 internal static class PackageDocument

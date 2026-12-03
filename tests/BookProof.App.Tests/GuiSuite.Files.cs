@@ -1,13 +1,20 @@
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
+    /// <summary>Opens the navigation book as the Revision and returns its bytes before any change and the Book tree.</summary>
+    private ( StudioWindow Studio, Dictionary<string, byte[]> Original, TreeView Tree ) OpenNavigationBookTree()
+    {
+        var studio = OpenRevision( NavigationBook() );
+        return ( studio, Snapshot( studio.Session.Project.After! ), Find<TreeView>( studio, "StudioBookTree" ) );
+    }
+
     private void FileStructureChecks()
     {
         Test( "Book renames, reorders and adds revision documents with their links, refuses removing a linked file, follows the active document and undoes each step",
             () =>
         {
-            var studio = OpenRevision( NavigationBook() );
-            var original = Snapshot( studio.Session.Project.After! );
-            var tree = Find<TreeView>( studio, "StudioBookTree" );
+            var ( studio, original, tree ) = OpenNavigationBookTree();
             string[] Spine() => [ .. studio.Session.Project.After!.Documents.Select( document => document.Path ) ];
             void Select( string path )
             {
@@ -32,7 +39,7 @@ internal sealed partial class GuiSuite
             var version = studio.Session.ChangeVersion;
             Execute( studio, "file-remove" );
             Check( studio.Session.ChangeVersion == version && studio.Session.Project.After!.Resources.ContainsKey( "chapter-two.xhtml" )
-                && studio.GlobalStatus.Text == UiText.Format( UiText.FileOperationFailed, BookProof.Core.Localization.ErrorText.Format( BookProof.Core.Localization.ErrorText.TheFileIsStillReferenced, "chapter-two.xhtml", 1, "nav.xhtml" ) ),
+                && studio.GlobalStatus.Text == UiText.Format( UiText.FileOperationFailed, Vipl.BookProof.Core.Localization.ErrorText.Format( Vipl.BookProof.Core.Localization.ErrorText.TheFileIsStillReferenced, "chapter-two.xhtml", 1, "nav.xhtml" ) ),
                 "A linked file was removed: " + studio.GlobalStatus.Text );
 
             Select( "chapter-two.xhtml" );
@@ -48,6 +55,27 @@ internal sealed partial class GuiSuite
 
             Execute( studio, "undo", "undo", "undo" );
             Check( studio.Session.Project.After!.Resources.Count == original.Count && Preserved( studio.Session.Project.After!, original ), "Undo did not restore the files" );
+            studio.CloseTestSession();
+        } );
+
+        Test( "Find references lists where the Revision names the file selected in Book and changes nothing",
+            () =>
+        {
+            var ( studio, original, tree ) = OpenNavigationBookTree();
+            Check( studio.CommandUnavailable( "file-references" ) is null == TreeNodes( tree ).Any( node => ReferenceEquals( node, tree.SelectedItem ) && node.Tag is DocumentLocation or ExplorerResource ),
+                "The command's state does not follow the selection in Book" );
+            tree.SelectedItem = TreeNodes( tree ).Single( node => node.Tag is DocumentLocation { Side: BookSide.Revision, SourceOffset: null, ElementId: null, Path: "second.xhtml" } );
+            Dispatcher.UIThread.RunJobs();
+            var item = RequestedMenu( tree ).Items.OfType<MenuItem>().Single( entry => entry.Header as string == UiText.FindReferences );
+            Check( item.IsEnabled, "The resource menu does not offer Find references for a selected file" );
+
+            Execute( studio, "file-references" );
+            var results = Find<ListBox>( studio, "StudioFindResults" );
+            string[] found = [ .. results.Items.OfType<FindPanelResult>().Select( result => result.Location ) ];
+            Check( found.Any( location => location.Contains( "nav.xhtml", StringComparison.Ordinal ) ) && !studio.ToolDock!.IsHidden( "find" )
+                && studio.GlobalStatus.Text == UiText.Format( UiText.FileReferencesListed, "second.xhtml", found.Length ),
+                "The references were not listed: " + studio.GlobalStatus.Text + " / " + string.Join( "; ", found ) );
+            Check( Preserved( studio.Session.Project.After!, original ) && !studio.Session.HasDrafts, "Listing references changed the book" );
             studio.CloseTestSession();
         } );
 

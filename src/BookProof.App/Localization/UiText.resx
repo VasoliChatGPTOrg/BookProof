@@ -7881,6 +7881,180 @@ Suggestion: {4}</value>
   <data name="NoLaterContentsPlace" xml:space="preserve">
     <value>There is no later place in the contents history.</value>
   </data>
+  <data name="GoToSourcePage" xml:space="preserve">
+    <value>Go to source page</value>
+  </data>
+  <data name="NextSourcePage" xml:space="preserve">
+    <value>Next source page</value>
+  </data>
+  <data name="PreviousSourcePage" xml:space="preserve">
+    <value>Previous source page</value>
+  </data>
+  <data name="SourcePages" xml:space="preserve">
+    <value>Source pages</value>
+  </data>
+  <data name="SourcePageLabel" xml:space="preserve">
+    <value>Page label</value>
+  </data>
+  <data name="SourcePagesFromPageList" xml:space="preserve">
+    <value>Pages come from the book's page list.</value>
+  </data>
+  <data name="SourcePagesFromMarkers" xml:space="preserve">
+    <value>The book has no page list; pages come from its page markers.</value>
+  </data>
+  <data name="SourcePagesUnresolved" xml:space="preserve">
+    <value>{0} page-list entries lead nowhere and are not listed.</value>
+  </data>
+  <data name="NoSourcePages" xml:space="preserve">
+    <value>This book has no page list and no page markers.</value>
+  </data>
+  <data name="NoNextSourcePage" xml:space="preserve">
+    <value>There is no later source page in the book.</value>
+  </data>
+  <data name="NoPreviousSourcePage" xml:space="preserve">
+    <value>There is no earlier source page in the book.</value>
+  </data>
+  <data name="SourcePagePlace" xml:space="preserve">
+    <value>Source page {0} · {1} of {2}</value>
+  </data>
+  <data name="SourcePageLabelShared" xml:space="preserve">
+    <value>{0} pages are labelled {1}</value>
+  </data>
+  <data name="SourcePagesChanged" xml:space="preserve">
+    <value>The source pages changed; choose the page again.</value>
+  </data>
+  <data name="FindReferences" xml:space="preserve">
+    <value>Find references</value>
+  </data>
+  <data name="FindReferencesToTheSelectedFile" xml:space="preserve">
+    <value>Find references to the selected file</value>
+  </data>
+  <data name="FileReferencesListed" xml:space="preserve">
+    <value>Find lists {1} places where the Revision names {0}.</value>
+  </data>
+  <data name="ImportWorkspaceCommand" xml:space="preserve">
+    <value>Import workspace…</value>
+  </data>
+  <data name="ExportWorkspaceCommand" xml:space="preserve">
+    <value>Export workspace…</value>
+  </data>
+  <data name="WorkspaceExported" xml:space="preserve">
+    <value>Workspace {0} exported to {1}.</value>
+  </data>
+  <data name="WorkspaceImported" xml:space="preserve">
+    <value>Workspace {0} imported from {1}. Open it from the workspace picker.</value>
+  </data>
+  <data name="WorkspaceMigrated" xml:space="preserve">
+    <value>The saved layout in {1} was imported as workspace {0}.</value>
+  </data>
+  <data name="WorkspaceImportedUnresolved" xml:space="preserve">
+    <value>Workspace {0} imported. {1} commands are unknown here and stay in the definition unresolved: {2}.</value>
+  </data>
+  <data name="WorkspaceImportRefused" xml:space="preserve">
+    <value>{0} was not imported: {1}</value>
+  </data>
+  <data name="WorkspaceImportCancelled" xml:space="preserve">
+    <value>Importing {0} was cancelled; the kept workspaces are unchanged.</value>
+  </data>
+  <data name="WorkspaceCouldNotBeStored" xml:space="preserve">
+    <value>The workspace could not be stored with the preferences.</value>
+  </data>
+  <data name="WorkspaceNoLongerKept" xml:space="preserve">
+    <value>That workspace is no longer kept.</value>
+  </data>
+  <data name="WorkspaceCollisionQuestion" xml:space="preserve">
+    <value>A workspace named {0}, or with the same identity, is already kept. Replace it, or keep both under a numbered name?</value>
+  </data>
+  <data name="ReplaceWorkspace" xml:space="preserve">
+    <value>Replace</value>
+  </data>
+  <data name="KeepBothWorkspaces" xml:space="preserve">
+    <value>Keep both</value>
+  </data>
+  <data name="CustomWorkspaceOpenedUnresolved" xml:space="preserve">
+    <value>Workspace {0} opened. {1} of its commands are unknown here and shown disabled.</value>
+  </data>
+  <data name="UnresolvedWorkspaceCommand" xml:space="preserve">
+    <value>Unknown command: {0}</value>
+  </data>
+  <data name="CustomizeRibbonTitle" xml:space="preserve">
+    <value>Customize workspace and ribbon</value>
+  </data>
+  <data name="CustomizeRibbonCommand" xml:space="preserve">
+    <value>Customize workspace and ribbon…</value>
+  </data>
+  <data name="WorkspaceName" xml:space="preserve">
+    <value>Workspace name</value>
+  </data>
+  <data name="WorkspaceOpensWith" xml:space="preserve">
+    <value>Opens with</value>
+  </data>
+  <data name="ShowBuiltInTab" xml:space="preserve">
+    <value>Show the {0} tab</value>
+  </data>
+  <data name="WorkspaceOwnTabs" xml:space="preserve">
+    <value>Own tabs, groups and commands</value>
+  </data>
+  <data name="WorkspaceEntryName" xml:space="preserve">
+    <value>Tab or group name</value>
+  </data>
+  <data name="CommandSize" xml:space="preserve">
+    <value>Command size</value>
+  </data>
+  <data name="CommandSizeLarge" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="CommandSizeSmall" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="CommandSizeIcon" xml:space="preserve">
+    <value>Icon only</value>
+  </data>
+  <data name="CommandCatalog" xml:space="preserve">
+    <value>Commands</value>
+  </data>
+  <data name="AddRibbonTab" xml:space="preserve">
+    <value>Add tab</value>
+  </data>
+  <data name="AddRibbonGroup" xml:space="preserve">
+    <value>Add group</value>
+  </data>
+  <data name="PlaceCommand" xml:space="preserve">
+    <value>Place in selected group</value>
+  </data>
+  <data name="MoveEntryEarlier" xml:space="preserve">
+    <value>Move earlier</value>
+  </data>
+  <data name="MoveEntryLater" xml:space="preserve">
+    <value>Move later</value>
+  </data>
+  <data name="NewRibbonTabName" xml:space="preserve">
+    <value>New tab</value>
+  </data>
+  <data name="NewRibbonGroupName" xml:space="preserve">
+    <value>New group</value>
+  </data>
+  <data name="WorkspaceNameTaken" xml:space="preserve">
+    <value>Another kept workspace already has this name.</value>
+  </data>
+  <data name="NewWorkspaceName" xml:space="preserve">
+    <value>My workspace</value>
+  </data>
+  <data name="WorkspaceKept" xml:space="preserve">
+    <value>Workspace {0} is kept and open. Drafts, history and reading positions are unchanged.</value>
+  </data>
+  <data name="CompleteWhileTypingCommand" xml:space="preserve">
+    <value>Complete While Typing</value>
+  </data>
+  <data name="CompleteWhileTypingHelp" xml:space="preserve">
+    <value>Offer XHTML names, attributes, classes, IDs and links while typing a tag. Nothing is inserted until you choose a suggestion; {0}+Space always asks for suggestions.</value>
+  </data>
+  <data name="CompletionOfferedWhileTyping" xml:space="preserve">
+    <value>Completion is offered while typing tags and attributes.</value>
+  </data>
+  <data name="CompletionOnRequestOnly" xml:space="preserve">
+    <value>Completion is offered on request only.</value>
+  </data>
   <data name="ImportABibliographicLibraryFirst" xml:space="preserve">
     <value>Import a bibliographic library into the project first.</value>
   </data>

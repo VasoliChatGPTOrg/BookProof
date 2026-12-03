@@ -1,3 +1,5 @@
+namespace Vipl.BookProof.Tests;
+
 internal sealed partial class CoreSuite
 {
     private const string RemovalReferences = "<p xmlns:epub='http://www.idpf.org/2007/ops'>One<a id='r1' epub:type='noteref' href='notes.xhtml#n'>1</a> two<a id='r2' epub:type='noteref' href='notes.xhtml#n'>1</a> end.</p>";

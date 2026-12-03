@@ -1,3 +1,5 @@
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     private const string ProofingPanelSource = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Panel</title></head><body><p>Lead paragraph</p></body></html>";

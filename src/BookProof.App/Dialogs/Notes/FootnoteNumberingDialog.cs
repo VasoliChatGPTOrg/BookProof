@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>
 /// Previews renumbered note labels in reading order. Each row can be excluded to keep its label; the proposals of the remaining rows are

@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs.History;
+namespace Vipl.BookProof.App.Dialogs.History;
 
 internal enum HistoryDirection
 {

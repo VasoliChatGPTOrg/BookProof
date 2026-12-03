@@ -4,11 +4,11 @@ using System.Runtime.CompilerServices;
 
 [ assembly: NeutralResourcesLanguage( "en" ) ]
 
-namespace BookProof.Core.Localization;
+namespace Vipl.BookProof.Core.Localization;
 
 public static partial class ErrorText
 {
-    public static ResourceManager Resources { get; } = new( "BookProof.Core.Localization.ErrorText", typeof( ErrorText ).Assembly );
+    public static ResourceManager Resources { get; } = new( "Vipl.BookProof.Core.Localization.ErrorText", typeof( ErrorText ).Assembly );
 
     private static string Get( [ CallerMemberName ] string key = "" ) => Lookup( key, CultureInfo.CurrentUICulture );
 

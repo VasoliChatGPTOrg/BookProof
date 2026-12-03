@@ -1,7 +1,7 @@
 using System.Net;
 using System.Text;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 public sealed record DraftReplacementEdit( string Path, string Before, string After, int Matches );
 

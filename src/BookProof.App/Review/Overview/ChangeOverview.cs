@@ -2,7 +2,7 @@ using Avalonia.Automation;
 using Avalonia.Automation.Peers;
 using Avalonia.Input;
 
-namespace BookProof.App.Review.Overview;
+namespace Vipl.BookProof.App.Review.Overview;
 
 /// <summary>A two-track map of the visible committed hunks. Selecting a mark uses the Changes panel's navigation.</summary>
 internal sealed partial class ChangeOverview : Control

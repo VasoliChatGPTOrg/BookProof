@@ -1,7 +1,7 @@
 using System.Text.RegularExpressions;
 using AngleSharp.Css.Parser;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 public sealed record SourceLineFormat( int Width = 100, int Indentation = 2, bool Tabs = false, bool Reflow = true )
 {

@@ -1,4 +1,4 @@
-namespace BookProof.App.Status;
+namespace Vipl.BookProof.App.Status;
 
 /// <summary>Localized status presentation; it never changes document or editor state.</summary>
 internal static class DocumentStatusText

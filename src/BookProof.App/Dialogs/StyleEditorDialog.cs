@@ -1,8 +1,8 @@
 using Avalonia.Layout;
-using BookProof.App.Documents.Fonts;
-using BookProof.Core.Editing.Characters;
+using Vipl.BookProof.App.Documents.Fonts;
+using Vipl.BookProof.Core.Editing.Characters;
 
-namespace BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>What the editor knows about the book: its fonts, and how many elements use the style being edited.</summary>
 internal sealed record StyleEditorContext( Book? Book = null, int? Uses = null );
@@ -428,7 +428,7 @@ internal sealed class StyleEditorDialog : StudioDialog
             } );
             _css.Text = Candidate.Css;
             var inherited = _values.Keys.Where( key => !Candidate.Properties.ContainsKey( key ) ).ToArray();
-            _inheritance.Text = UiText.Format( UiText.StyleDeclaredAndInherited, Candidate.Properties.Count, inherited.Length == 0 ? BookProof.App.Shell.Panels.InspectorPanel.NoValue : string.Join( ", ", inherited ) );
+            _inheritance.Text = UiText.Format( UiText.StyleDeclaredAndInherited, Candidate.Properties.Count, inherited.Length == 0 ? Vipl.BookProof.App.Shell.Panels.InspectorPanel.NoValue : string.Join( ", ", inherited ) );
             _apply.IsEnabled = true;
             _error.Text = "";
             var p = Candidate.Properties;

@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Renames links to a marker in XML resources while retaining the original path, query and surrounding bytes.</summary>
 internal static class PageMarkerReferences

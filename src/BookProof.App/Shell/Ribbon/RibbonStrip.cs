@@ -2,7 +2,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Automation;
 
-namespace BookProof.App.Shell.Ribbon;
+namespace Vipl.BookProof.App.Shell.Ribbon;
 
 internal enum RibbonGroupSize
 {

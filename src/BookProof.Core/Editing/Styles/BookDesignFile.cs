@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>A named color palette carried beside a design: paper, text, heading, accent and link colors.</summary>
 public sealed record BookDesignPalette( string Name, ImmutableArray<string> Colors );

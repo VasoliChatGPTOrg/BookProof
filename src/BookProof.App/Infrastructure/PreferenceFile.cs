@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace BookProof.App.Infrastructure;
+namespace Vipl.BookProof.App.Infrastructure;
 
 /// <summary>
 /// Reads and atomically replaces one enum preference saved as JSON. A missing, unreadable or unknown value reads as

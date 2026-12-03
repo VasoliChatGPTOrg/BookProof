@@ -1,6 +1,6 @@
-using BookProof.App.Dialogs.Source;
+using Vipl.BookProof.App.Dialogs.Source;
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {

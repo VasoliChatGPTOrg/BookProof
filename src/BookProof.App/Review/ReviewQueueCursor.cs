@@ -1,4 +1,4 @@
-namespace BookProof.App.Review;
+namespace Vipl.BookProof.App.Review;
 
 /// <summary>Retains the visible queue order across a correction, including grouping and active filters.</summary>
 internal sealed record ReviewQueueCursor( ImmutableArray<string> Following, ImmutableArray<string> Preceding )

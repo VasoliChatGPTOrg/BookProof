@@ -1,6 +1,6 @@
 using System.Xml;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 internal static class TypographySettings
 {

@@ -2,6 +2,8 @@ using System.Xml.Linq;
 using Avalonia.Media;
 using Avalonia.Media.TextFormatting;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     private void DocumentViewOwnership()

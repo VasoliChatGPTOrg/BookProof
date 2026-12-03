@@ -2,7 +2,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 public sealed record ReferenceImport( ImmutableArray<BibliographicItem> Items, int Invalid )
 {

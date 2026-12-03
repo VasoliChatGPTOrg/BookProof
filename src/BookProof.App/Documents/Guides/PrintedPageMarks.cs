@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace BookProof.App.Documents.Guides;
+namespace Vipl.BookProof.App.Documents.Guides;
 
 /// <summary>
 /// A printed page marker of the book shown in the Design flow: the top-level flow item and the block that hold it, the marker

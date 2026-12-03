@@ -1,6 +1,6 @@
 using Avalonia.Automation;
 
-namespace BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs;
 
 internal sealed class SourceTagDialog : StudioDialog
 {

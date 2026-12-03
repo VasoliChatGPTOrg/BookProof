@@ -2,7 +2,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.VisualTree;
 
-namespace BookProof.App.Documents.Guides;
+namespace Vipl.BookProof.App.Documents.Guides;
 
 internal sealed partial class DesignTextBlock : SelectableTextBlock
 {

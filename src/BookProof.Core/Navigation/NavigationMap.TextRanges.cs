@@ -1,6 +1,6 @@
 using System.Net;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 public sealed partial class NavigationMap
 {

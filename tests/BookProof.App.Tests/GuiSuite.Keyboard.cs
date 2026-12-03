@@ -1,5 +1,7 @@
 using SourceTextArea = AvaloniaEdit.Editing.TextArea;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     private const int MaximumTabStops = 900;

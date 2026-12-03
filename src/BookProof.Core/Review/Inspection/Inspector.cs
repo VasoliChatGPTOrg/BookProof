@@ -1,10 +1,10 @@
-using static BookProof.Core.InspectionRow;
+using static Vipl.BookProof.Core.InspectionRow;
 using System.Text.RegularExpressions;
 using AngleSharp.Dom;
 using AngleSharp.Css.Dom;
 using AngleSharp.Css.Parser;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 public static partial class Inspector
 {

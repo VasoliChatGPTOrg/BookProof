@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>
 /// The book's styling before its first design: the named-styles stylesheet (or its absence) with the documents that linked it, and the

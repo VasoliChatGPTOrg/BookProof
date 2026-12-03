@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs.Proofing;
+namespace Vipl.BookProof.App.Dialogs.Proofing;
 
 internal sealed class ProofingResultsDialog : FindingNavigationDialog<ProofingDiagnostic>
 {

@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace BookProof.App.Dialogs.Images;
+namespace Vipl.BookProof.App.Dialogs.Images;
 
 internal sealed record ImageDialogRequest( SourceImageTarget Target, string? Path, ImmutableArray<BookResource> Resources, bool CanSet );
 
@@ -61,31 +61,17 @@ internal sealed class SourceImageDialog : StudioDialog
         RefreshActions();
     }
 
-    private Control Layout( bool canSet ) => new StackPanel
-    {
-        Classes = { "studio-dialog-panel", "studio-dialog-panel-loose" },
-        Children =
-        {
-            DialogTitle( UiText.InsertOrEditImage ),
-            WrappedText( canSet ? UiText.ImageEditingHelp : UiText.ProfileDisallowsImagesHelp ),
-            WrappedText( UiText.ImageImportCheckpointHelp ),
-            _resources,
+    private Control Layout( bool canSet ) => ScrollingForm(
+        [ DialogTitle( UiText.InsertOrEditImage ), WrappedText( canSet ? UiText.ImageEditingHelp : UiText.ProfileDisallowsImagesHelp ), WrappedText( UiText.ImageImportCheckpointHelp ) ],
+        _apply,
+        FormFields( _resources,
             StudioControls.Row( _import, _file ),
-            new TextBlock
-            {
-                Text = UiText.ImageAlternativeText
-            },
+            StudioControls.Text( UiText.ImageAlternativeText ),
             _alt,
             Pair( UiText.ImageWidthPixels, _width, UiText.ImageHeightPixels, _height ),
-            new TextBlock
-            {
-                Text = UiText.ImageDescriptionTitle
-            },
+            StudioControls.Text( UiText.ImageDescriptionTitle ),
             _description,
-            _status,
-            StudioControls.Row( CancelButton(), _apply )
-        }
-    };
+            _status ) );
 
     private Task ImportAsync() => _load.RunAsync( async work =>
     {
@@ -146,6 +132,6 @@ internal sealed class SourceImageDialog : StudioDialog
             return null;
         if ( int.TryParse( field.Text, NumberStyles.None, CultureInfo.InvariantCulture, out var value ) && value > 0 )
             return value;
-        throw new InvalidDataException( BookProof.Core.Localization.ErrorText.ImageDimensionsMustBePositive );
+        throw new InvalidDataException( Vipl.BookProof.Core.Localization.ErrorText.ImageDimensionsMustBePositive );
     }
 }

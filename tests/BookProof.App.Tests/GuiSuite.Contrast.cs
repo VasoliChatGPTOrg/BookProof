@@ -3,6 +3,8 @@ using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
 using Avalonia.Media;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     private const double MinimumTextContrast = 4.5;
@@ -228,7 +230,7 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>Book pages and source editors show author content or are covered by the source palette checks.</summary>
-    private static bool IsBookContent( Visual visual ) => visual is BookProof.App.Documents.DocumentFlowPanel or AvaloniaEdit.TextEditor or Image;
+    private static bool IsBookContent( Visual visual ) => visual is Vipl.BookProof.App.Documents.DocumentFlowPanel or AvaloniaEdit.TextEditor or Image;
 
     private static string? ContrastFailure( Visual visual, Color foreground, double minimum, string content )
     {

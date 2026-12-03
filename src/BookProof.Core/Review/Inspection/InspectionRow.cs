@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text.Json.Serialization;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 public sealed record InspectionRow( string Category, string Name, string Value, string Location, string Severity = InspectionRow.InformationSeverity, string Detail = "" )
 {

@@ -1,5 +1,7 @@
 using Avalonia.VisualTree;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     private void SkinMetrics()
@@ -13,7 +15,7 @@ internal sealed partial class GuiSuite
             // Gallery paging arrows are the documented exception: the full-size expand button beside them reaches every card.
             static bool Measured( Button button ) => button.IsEffectivelyVisible && button.IsEffectivelyEnabled &&
                 button.TemplatedParent is not TreeViewItem && !button.Classes.Contains( "studio-gallery-page" ) &&
-                !button.GetVisualAncestors().Any( ancestor => ancestor is Avalonia.Controls.Primitives.ScrollBar or Slider or AvaloniaEdit.TextEditor or BookProof.App.Documents.DocumentFlowPanel );
+                !button.GetVisualAncestors().Any( ancestor => ancestor is Avalonia.Controls.Primitives.ScrollBar or Slider or AvaloniaEdit.TextEditor or Vipl.BookProof.App.Documents.DocumentFlowPanel );
             foreach ( var mode in new[] { "mode-edit", "mode-compare" } )
             {
                 Execute( studio, mode );
@@ -179,7 +181,7 @@ internal sealed partial class GuiSuite
             var style = Open( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ) );
             Check( Classed<Border>( style, "studio-style-editor-paper-preview" ).Padding == Inset( "StyleEditor.PaperPreview.Padding" ) && Classed<Grid>( style, "studio-dialog-pair" ).ColumnSpacing == StudioLayout.Number( "Dialog.Pair.ColumnGap" ) );
             var cleanup = Open( new SourceCleanupDialog( source ) );
-            Check( Classed<Grid>( cleanup, "studio-source-cleanup-panel" ).Margin == Inset( "SourceCleanup.Inset" ) );
+            Check( Classed<Border>( cleanup, "studio-dialog-preview" ).Padding == Inset( "Dialog.ScrollInset" ) && Classed<Grid>( cleanup, "studio-source-cleanup-preview" ).RowSpacing == StudioLayout.Number( "Dialog.PanelGap" ) );
             const string titleKey = "Studio.Layout.Dialog.Title.FontSize";
             try
             {
@@ -193,16 +195,22 @@ internal sealed partial class GuiSuite
             }
             owner.CloseTestSession();
         } );
-        Test( "Source and insertion dialogs share the dialog shell with right-aligned actions and scrolling fields",
+        Test( "Source, insertion and preview dialogs share the dialog shell with right-aligned actions around scrolling fields or a preview",
             () =>
         {
+            const string ShellSource = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>Text</p></body></html>";
             var owner = OpenStudio();
             ( string Role, Func<Window> Create )[] cases = [
                 ( "tag", () => new SourceTagDialog( true ) ),
                 ( "view", () => new SourceViewDialog( new( 13, 1, false ) ) ),
                 ( "line", () => new SourceLineDialog( "chapter.xhtml", [ 20, 30 ], new( 1, 1 ) ) ),
                 ( "link", () => new SourceLinkDialog( new( new( false, "" ), [ "chapter.xhtml#a" ], true ) ) ),
-                ( "page marker", () => new BookProof.App.Dialogs.Pages.PageMarkerDialog( new( false, "12", "page-12" ), true ) )
+                ( "page marker", () => new Vipl.BookProof.App.Dialogs.Pages.PageMarkerDialog( new( false, "12", "page-12" ), true ) ),
+                ( "PDF region", () => new PdfRegionDialog( PdfReferenceRegion.Default( new string( 'a', 64 ), 1 ), 1 ) ),
+                ( "language", () => new LanguageDialog( "chapter.xhtml", SourceLanguage.Describe( ShellSource, ShellSource.IndexOf( "Text", StringComparison.Ordinal ), ShellSource.IndexOf( "Text", StringComparison.Ordinal ) ), true ) ),
+                ( "image", () => new SourceImageDialog( owner.Storage, new( new( false, "", "", "", "", "" ), null, [], true ) ) ),
+                ( "validation profile", () => new ValidationProfileDialog( new() ) ),
+                ( "clean HTML", () => new SourceCleanupDialog( ShellSource ) )
             ];
             foreach ( var ( role, create ) in cases )
             {
@@ -212,7 +220,9 @@ internal sealed partial class GuiSuite
                 var ( actions, buttons ) = ShellActions( dialog );
                 Check( actions.HorizontalAlignment == Avalonia.Layout.HorizontalAlignment.Right && buttons[ ^ 1 ].IsDefault && buttons[ ^ 2 ].IsCancel,
                     role + " does not end with Cancel and its primary action at the right." );
-                Check( dialog.GetVisualDescendants().OfType<ScrollViewer>().Any( viewer => viewer.Classes.Contains( "studio-dialog-scroll" ) ), role + " fields do not scroll inside the shell." );
+                Check( dialog.GetVisualDescendants().Any( body => body is ScrollViewer or Border && ( ( Control ) body ).Classes.Any( name => name is "studio-dialog-scroll" or "studio-dialog-preview" ) ),
+                    role + " has neither scrolling fields nor a preview inside the shell." );
+                SaveCapture( dialog, "dialog-shell-" + role.Replace( ' ', '-' ) + ".png" );
                 dialog.Close();
             }
             owner.CloseTestSession();

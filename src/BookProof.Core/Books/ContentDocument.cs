@@ -4,7 +4,7 @@ using AngleSharp;
 using AngleSharp.Dom;
 using AngleSharp.Xhtml;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 public sealed class ContentDocument
 {

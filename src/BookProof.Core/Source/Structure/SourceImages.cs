@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 public sealed record ImageEdit( string Path, string AlternativeText, int? Width = null, int? Height = null, string Description = "" );
 

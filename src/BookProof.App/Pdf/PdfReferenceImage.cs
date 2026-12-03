@@ -1,4 +1,4 @@
-namespace BookProof.App.Pdf;
+namespace Vipl.BookProof.App.Pdf;
 
 internal sealed partial class PdfReferenceImage : Image
 {

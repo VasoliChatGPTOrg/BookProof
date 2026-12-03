@@ -2,11 +2,11 @@ using System.Globalization;
 using System.Resources;
 using System.Runtime.CompilerServices;
 
-namespace BookProof.App.Localization;
+namespace Vipl.BookProof.App.Localization;
 
 internal static partial class UiText
 {
-    internal static ResourceManager Resources { get; } = new( "BookProof.App.Localization.UiText", typeof( UiText ).Assembly );
+    internal static ResourceManager Resources { get; } = new( "Vipl.BookProof.App.Localization.UiText", typeof( UiText ).Assembly );
 
     private static string Get( [ CallerMemberName ] string key = "" ) => Resources.GetString( key, CultureInfo.CurrentUICulture )
         ?? throw new MissingManifestResourceException( key );

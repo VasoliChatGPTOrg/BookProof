@@ -1,7 +1,7 @@
 using Avalonia.Automation;
 using Avalonia.Layout;
 
-namespace BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>Shows each document's draft before and after a planned replacement; closing with true applies the plan.</summary>
 internal sealed class ReplacementPreviewDialog : Window

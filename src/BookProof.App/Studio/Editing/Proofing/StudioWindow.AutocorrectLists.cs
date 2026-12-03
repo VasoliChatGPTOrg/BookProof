@@ -1,7 +1,7 @@
 using System.Text;
-using BookProof.App.Dialogs.Proofing;
+using Vipl.BookProof.App.Dialogs.Proofing;
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {

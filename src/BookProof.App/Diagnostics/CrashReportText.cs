@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace BookProof.App.Diagnostics;
+namespace Vipl.BookProof.App.Diagnostics;
 
 /// <summary>How often a recovered error recurred: its count and the times of its first and latest occurrence.</summary>
 internal sealed record ReportOccurrences( int Count, DateTimeOffset First, DateTimeOffset Last );

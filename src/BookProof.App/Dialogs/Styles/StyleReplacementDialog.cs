@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>The styles and scope of a confirmed replacement; a null path means the entire book.</summary>
 internal sealed record StyleReplacementChoice( string SourceId, string TargetId, string? Path );

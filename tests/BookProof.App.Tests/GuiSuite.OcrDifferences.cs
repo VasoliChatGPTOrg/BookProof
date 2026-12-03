@@ -1,3 +1,5 @@
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     /// <summary>The Revision's Design text runs drawn with the comparison's insertion colors.</summary>

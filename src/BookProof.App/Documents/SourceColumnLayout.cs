@@ -1,7 +1,7 @@
 using Avalonia.Automation;
 using Avalonia.Input;
 
-namespace BookProof.App.Documents;
+namespace Vipl.BookProof.App.Documents;
 
 /// <summary>
 /// Lays out source panes as star-sized columns with keyboard and mouse dividers. It adapts minimum widths to the space

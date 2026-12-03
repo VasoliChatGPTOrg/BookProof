@@ -3,7 +3,7 @@ using AngleSharp.Css;
 using AngleSharp.Css.Dom;
 using AngleSharp.Dom;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>
 /// The CSS environment for parsed book documents. AngleSharp resolves viewport-relative and other relative lengths

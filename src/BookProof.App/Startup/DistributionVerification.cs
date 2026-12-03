@@ -2,10 +2,10 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Reflection;
 using System.Text.Json;
-using BookProof.Core.Localization;
+using Vipl.BookProof.Core.Localization;
 using SkiaSharp;
 
-namespace BookProof.App.Startup;
+namespace Vipl.BookProof.App.Startup;
 
 /// <summary>Exercise the actual shipped binary without requiring a desktop or adjacent files.</summary>
 internal static class DistributionVerification

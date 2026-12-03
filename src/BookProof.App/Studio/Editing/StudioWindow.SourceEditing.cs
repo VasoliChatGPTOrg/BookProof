@@ -4,7 +4,7 @@ using AvaloniaEdit.Document;
 using AvaloniaEdit.Editing;
 using NativeEditor = AvaloniaEdit.TextEditor;
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
@@ -163,11 +163,57 @@ public sealed partial class StudioWindow
 
     private readonly LatestOperation _sourceEdits = new();
 
-    private Task CompleteSourceAsync() => _sourceEdits.RunAsync( CompleteSourceAsync );
+    private const string AutomaticCompletionCommand = "source-auto-complete";
 
-    private async Task CompleteSourceAsync( LatestOperation.Ticket work )
+    /// <summary>How long typing must pause before completion is offered, so a burst of keys starts one computation.</summary>
+    private static readonly TimeSpan TypingCompletionDelay = TimeSpan.FromMilliseconds( 120 );
+
+    /// <summary>The completion that typing last asked for; it ends when the popup is shown, nothing is offered or newer work replaced it.</summary>
+    internal Task TypingCompletionTask { get; private set; } = Task.CompletedTask;
+
+    private Task CompleteSourceAsync() => _sourceEdits.RunAsync( work => CompleteSourceAsync( work, false ) );
+
+    /// <summary>Whether the active resource is a writable Revision stylesheet open in a source editor.</summary>
+    private bool WritableStylesheetSelected => !_pdfFocused && State.ActiveSide == BookSide.Revision && State.ActivePath is { } path
+        && Views[ BookSide.Revision ].Editors.ContainsKey( path ) && Session.BookFor( BookSide.Revision ) is { } book && SourceCompletionCatalog.IsStylesheet( book, path );
+
+    /// <summary>Completion works in writable XHTML source and in writable stylesheets.</summary>
+    private string? CompletionUnavailable() => WritableStylesheetSelected ? null : SourceStructureUnavailable( false );
+
+    private void ToggleAutomaticCompletion()
     {
-        if ( CommandRefused( "source-complete" ) )
+        State.ManualCompletionOnly = !State.ManualCompletionOnly;
+        UpdateEditorContext();
+        GlobalStatus.Text = State.ManualCompletionOnly ? UiText.CompletionOnRequestOnly : UiText.CompletionOfferedWhileTyping;
+    }
+
+    /// <summary>
+    /// Offers completion after a typed character that opens a tag, a closing tag or an attribute name or value. Typing
+    /// in prose, comments or a read-only source, composed input and an open popup (which filters itself) start nothing.
+    /// </summary>
+    private void OfferCompletionWhileTyping( AvaloniaEdit.TextEditor editor, SourceBuffer buffer, string? typed )
+    {
+        if ( State.ManualCompletionOnly || typed is not { Length: 1 } || ActiveSourceCompletion is not null || editor.IsReadOnly )
+            return;
+        var caret = editor.CaretOffset;
+        var start = Math.Max( 0, caret - SourceCompletion.TypingLookback );
+        var stylesheet = Session.BookFor( buffer.Side ) is { } book && SourceCompletionCatalog.IsStylesheet( book, buffer.Path );
+        if ( !SourceCompletion.TypingOffersCompletion( editor.Document.GetText( start, caret - start ), stylesheet ) || CommandUnavailable( "source-complete" ) is not null )
+            return;
+        TypingCompletionTask = _sourceEdits.RunAsync( async work =>
+        {
+            await Task.Delay( TypingCompletionDelay, work.Token );
+            if ( work.IsCurrent && editor.CaretOffset == caret && ActiveSourceCompletion is null && CommandUnavailable( "source-complete" ) is null )
+            {
+                await CompleteSourceAsync( work, true );
+            }
+        } );
+    }
+
+    /// <summary>Shows the completion popup at the caret. When typing asked for it, it stays silent unless there is something to offer.</summary>
+    private async Task CompleteSourceAsync( LatestOperation.Ticket work, bool whileTyping )
+    {
+        if ( !whileTyping && CommandRefused( "source-complete" ) )
             return;
         ActiveSourceCompletion?.Close();
         var context = CaptureSourceContext();
@@ -179,13 +225,21 @@ public sealed partial class StudioWindow
         var book = context.Book;
         var profile = ValidationProfileKey();
         var catalog = SourceCompletionCatalog.Capture( book, Session.Project.Profile, path );
-        GlobalStatus.Text = UiText.CollectingLocalXHTMLSuggestions;
+        if ( !whileTyping )
+        {
+            GlobalStatus.Text = UiText.CollectingLocalXHTMLSuggestions;
+        }
+
         var result = await Task.Run( () => SourceCompletion.Suggest( catalog, source, path, caret, work.Token ), work.Token );
         if ( !work.IsCurrent || !CurrentSourceOwner( context ) || !context.DraftUnchanged || profile != ValidationProfileKey() || editor.CaretOffset != caret || CommandUnavailable( "source-complete" ) is not null )
             return;
         if ( result is null || result.Entries.Count == 0 )
         {
-            GlobalStatus.Text = UiText.NoLocalXHTMLCompletionsInThisSourceContext;
+            if ( !whileTyping )
+            {
+                GlobalStatus.Text = UiText.NoLocalXHTMLCompletionsInThisSourceContext;
+            }
+
             return;
         }
         var before = source[ .. result.Start ];
@@ -225,6 +279,7 @@ public sealed partial class StudioWindow
 
     private void AttachSourceCompletion( AvaloniaEdit.TextEditor editor, SourceBuffer buffer )
     {
+        editor.TextArea.TextEntered += ( _, e ) => OfferCompletionWhileTyping( editor, buffer, e.Text );
         editor.AddHandler( KeyDownEvent,
             async ( _, e ) =>
         {
@@ -442,7 +497,8 @@ public sealed partial class StudioWindow
         }, SourceNavigationUnavailable );
         _commandRouter.Register( "source-find", () => FindSourceAsync( false ), () => SourceNavigationUnavailable( "source-find" ) );
         _commandRouter.Register( "source-replace", () => FindSourceAsync( true ), () => SourceNavigationUnavailable( "source-replace" ) );
-        _commandRouter.Register( "source-complete", CompleteSourceAsync, () => SourceStructureUnavailable( false ) );
+        _commandRouter.Register( "source-complete", CompleteSourceAsync, CompletionUnavailable );
+        _commandRouter.Register( AutomaticCompletionCommand, ToggleAutomaticCompletion );
         _commandRouter.Register( [ "source-wrap", "source-unwrap", "source-rename" ], EditSourceStructureAsync, _ => SourceStructureUnavailable( true ) );
         _commandRouter.Register( FileCommandRules.Apply, ApplySourceDraftsAsync, () => FileCommandUnavailable( FileCommandRules.Apply ) );
         _commandRouter.Register( "discard-draft",

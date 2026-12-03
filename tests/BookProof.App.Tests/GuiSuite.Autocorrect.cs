@@ -1,6 +1,8 @@
 using Avalonia.Input.Platform;
 using Avalonia.Input.TextInput;
-using BookProof.App.Dialogs.Proofing;
+using Vipl.BookProof.App.Dialogs.Proofing;
+
+namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {

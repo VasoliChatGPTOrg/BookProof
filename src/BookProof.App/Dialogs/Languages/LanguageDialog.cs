@@ -1,6 +1,6 @@
 using Avalonia.Layout;
 
-namespace BookProof.App.Dialogs.Languages;
+namespace Vipl.BookProof.App.Dialogs.Languages;
 
 internal sealed class LanguageDialog : StudioDialog
 {
@@ -71,7 +71,7 @@ internal sealed class LanguageDialog : StudioDialog
         };
         fields.Children.AddRange( TargetDescription( path, target ) );
         fields.Children.AddRange( [ _setting, _tag, Shortcuts(), _summary, _error ] );
-        Content = Layout( fields, CancelButton(), apply );
+        Content = ScrollingForm( [], apply, fields );
     }
 
     private LanguageMode? SelectedMode => ( _setting.SelectedItem as ViewChoice<LanguageMode> )?.Value;
@@ -187,26 +187,6 @@ internal sealed class LanguageDialog : StudioDialog
             throw new InvalidDataException( UiText.TheActiveProfileDoesNotPermitLanguageAttributesHere );
         }
 
-        return new( mode, mode == LanguageMode.Tag ? BookProof.Core.LanguageTag.Normalize( ( _tag.Text ?? "" ).Trim() ) : null );
-    }
-
-    private static Grid Layout( Control fields, Button cancel, Button apply )
-    {
-        var actions = StudioControls.Row( cancel, apply );
-        actions.Classes.Add( "studio-dialog-actions" );
-        actions.HorizontalAlignment = HorizontalAlignment.Right;
-        Grid.SetRow( actions, 1 );
-        return new Grid
-        {
-            RowDefinitions = new( "*,Auto" ),
-            Children =
-            {
-                new ScrollViewer
-                {
-                    Content = fields
-                },
-                actions
-            }
-        };
+        return new( mode, mode == LanguageMode.Tag ? Vipl.BookProof.Core.LanguageTag.Normalize( ( _tag.Text ?? "" ).Trim() ) : null );
     }
 }

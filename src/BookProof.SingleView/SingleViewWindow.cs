@@ -5,7 +5,7 @@ using Avalonia.Input.Platform;
 using Avalonia.Platform.Storage;
 using Avalonia.Styling;
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 /// <summary>
 /// The window type of platforms with one native view. The application's windows and dialogs derive from it here instead of

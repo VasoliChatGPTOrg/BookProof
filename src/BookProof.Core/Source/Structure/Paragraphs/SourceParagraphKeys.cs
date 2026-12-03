@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Edits legal XHTML text units without serializing untouched source.</summary>
 public static partial class SourceParagraphKeys

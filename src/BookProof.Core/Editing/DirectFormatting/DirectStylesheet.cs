@@ -3,7 +3,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>One persistent author-CSS layer for selected content; it never writes named or imported stylesheets.</summary>
 internal sealed class DirectStylesheet( string path, DirectStyleCatalog catalog )

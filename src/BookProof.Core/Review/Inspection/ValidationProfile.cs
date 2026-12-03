@@ -2,7 +2,7 @@ using System.Collections.ObjectModel;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>An immutable validation profile; EditingSession replaces the whole profile so every change is versioned.</summary>
 public sealed record ValidationProfile

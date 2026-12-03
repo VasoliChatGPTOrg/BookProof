@@ -2,6 +2,8 @@ using Avalonia.Automation;
 using Avalonia.Media.Imaging;
 using Avalonia.Input.Platform;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     /// <summary>Opens the source in Design after checking that Code refuses a Design-only guide with its reason.</summary>

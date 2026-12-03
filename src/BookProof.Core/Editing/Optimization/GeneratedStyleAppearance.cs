@@ -1,7 +1,7 @@
 using AngleSharp.Dom;
 using System.Text;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>One computed-appearance proof serves promotion, local cleanup and explicit style optimization.</summary>
 internal static class GeneratedStyleAppearance

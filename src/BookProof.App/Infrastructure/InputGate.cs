@@ -1,4 +1,4 @@
-namespace BookProof.App.Infrastructure;
+namespace Vipl.BookProof.App.Infrastructure;
 
 internal sealed class InputGate
 {

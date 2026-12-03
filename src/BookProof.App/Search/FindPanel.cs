@@ -2,7 +2,7 @@ using Avalonia.Automation;
 using Avalonia.Controls.Templates;
 using Avalonia.Input;
 
-namespace BookProof.App.Search;
+namespace Vipl.BookProof.App.Search;
 
 internal sealed record FindPanelResult( string Excerpt, string Location, object Target )
 {
@@ -168,10 +168,25 @@ internal sealed class FindPanel : ToolPanel
 
     internal void FocusQuery() => _query.Focus();
 
+    /// <summary>Searches the raw source of <paramref name="scope"/>, where tags and attribute values are visible.</summary>
+    private void SearchRawSource( FindScope scope )
+    {
+        _scope.SelectedItem = _scope.Items.OfType<ViewChoice<FindScope>>().Single( choice => choice.Value == scope );
+        _representation.SelectedItem = _representation.Items.OfType<ViewChoice<FindRepresentation>>().Single( choice => choice.Value == FindRepresentation.Raw );
+    }
+
+    /// <summary>Prepares a search of the whole Revision's raw source for <paramref name="query"/>, such as a file name in links.</summary>
+    internal void FocusRevisionSource( string query )
+    {
+        SearchRawSource( FindScope.Revision );
+        Query = query;
+        UpdateLayout();
+        _query.Focus();
+    }
+
     internal void FocusSource( bool replace )
     {
-        _scope.SelectedItem = _scope.Items.OfType<ViewChoice<FindScope>>().Single( choice => choice.Value == FindScope.CurrentDocument );
-        _representation.SelectedItem = _representation.Items.OfType<ViewChoice<FindRepresentation>>().Single( choice => choice.Value == FindRepresentation.Raw );
+        SearchRawSource( FindScope.CurrentDocument );
         if ( replace )
         {
             _replacementTools.IsExpanded = true;

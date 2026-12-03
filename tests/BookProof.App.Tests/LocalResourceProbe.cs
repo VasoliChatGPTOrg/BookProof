@@ -2,6 +2,8 @@ using System.Net;
 using System.Net.Sockets;
 using System.Text;
 
+namespace Vipl.BookProof.App.Tests;
+
 /// <summary>Records attempted resource connections without depending on an external service.</summary>
 internal sealed class LocalResourceProbe : IDisposable
 {

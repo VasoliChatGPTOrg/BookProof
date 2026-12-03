@@ -1,4 +1,4 @@
-namespace BookProof.App.Shell.Panels;
+namespace Vipl.BookProof.App.Shell.Panels;
 
 internal sealed class ProofingDictionariesPanel
 {

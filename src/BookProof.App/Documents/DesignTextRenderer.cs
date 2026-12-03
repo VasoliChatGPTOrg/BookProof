@@ -2,7 +2,7 @@ using Avalonia.Automation;
 using AngleSharp.Dom;
 using Avalonia.Controls.Documents;
 
-namespace BookProof.App.Documents;
+namespace Vipl.BookProof.App.Documents;
 
 internal sealed class DesignTextRenderer( Control theme,
     BookSide side,

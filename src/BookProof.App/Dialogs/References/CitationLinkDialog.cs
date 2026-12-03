@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs.References;
+namespace Vipl.BookProof.App.Dialogs.References;
 
 /// <summary>
 /// Chooses the project records that selected printed or OCR citation text refers to, with an optional shared locator. The text itself is

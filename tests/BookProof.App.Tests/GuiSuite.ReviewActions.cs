@@ -1,4 +1,6 @@
-using BookProof.Core.Localization;
+using Vipl.BookProof.Core.Localization;
+
+namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {

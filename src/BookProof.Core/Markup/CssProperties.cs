@@ -1,4 +1,6 @@
-namespace BookProof.Core.Markup;
+using System.Collections.Frozen;
+
+namespace Vipl.BookProof.Core.Markup;
 
 public static class CssProperties
 {
@@ -81,4 +83,93 @@ public static class CssFontFamilies
     public static ImmutableArray<string> Generic { get; } = [ Serif, SansSerif, Monospace, Cursive, Fantasy, SystemUi ];
 
     public static bool IsGeneric( string family ) => Generic.Contains( family, StringComparer.OrdinalIgnoreCase );
+}
+
+/// <summary>
+/// The CSS names completion offers: the properties the editor knows, the keywords each takes, and the at-rules.
+/// It is a writing aid, not a validator: a name missing here is not thereby invalid CSS.
+/// </summary>
+public static class CssVocabulary
+{
+    private const string Auto = "auto", None = "none", Normal = "normal", Avoid = "avoid", Always = "always", Left = "left", Right = "right", Center = "center";
+    private static readonly ImmutableArray<string> BreakKeywords = [ Auto, Avoid, Always, "page", Left, Right, "column" ];
+    private static readonly ImmutableArray<string> BreakInsideKeywords = [ Auto, Avoid, "avoid-page", "avoid-column" ];
+    private static readonly ImmutableArray<string> HyphenKeywords = [ None, "manual", Auto ];
+    private static readonly ImmutableArray<string> LineStyles = [ None, "hidden", "dotted", "dashed", "solid", "double", "groove", "ridge", "inset", "outset" ];
+    private static readonly ImmutableArray<string> Lengths = [ Auto ];
+
+    private static readonly ImmutableArray<string> NamedColors =
+        [ "black", "silver", "gray", "white", "maroon", "red", "purple", "fuchsia", "green", "lime", "olive", "yellow", "navy", "blue", "teal", "aqua", "transparent", "currentcolor" ];
+
+    private static readonly FrozenDictionary<string, ImmutableArray<string>> PropertyKeywords = new Dictionary<string, ImmutableArray<string>>
+    {
+        [ CssProperties.FontFamily ] = CssFontFamilies.Generic,
+        [ CssProperties.FontSize ] = [ "xx-small", "x-small", "small", "medium", "large", "x-large", "xx-large", "smaller", "larger" ],
+        [ CssProperties.FontWeight ] = [ Normal, "bold", "bolder", "lighter" ],
+        [ CssProperties.FontStyle ] = [ Normal, "italic", "oblique" ],
+        [ CssProperties.FontVariant ] = [ Normal, "small-caps" ],
+        [ CssProperties.FontVariantCaps ] = [ Normal, "small-caps", "all-small-caps", "petite-caps", "all-petite-caps", "unicase", "titling-caps" ],
+        [ CssProperties.LineHeight ] = [ Normal ],
+        [ CssProperties.TextAlign ] = [ Left, Right, Center, "justify", "start", "end" ],
+        [ CssProperties.TextDecoration ] = [ None, "underline", "overline", "line-through" ],
+        [ CssProperties.TextTransform ] = [ None, "capitalize", "uppercase", "lowercase" ],
+        [ CssProperties.LetterSpacing ] = [ Normal ],
+        [ CssProperties.WordSpacing ] = [ Normal ],
+        [ CssProperties.WhiteSpace ] = [ Normal, "nowrap", "pre", "pre-wrap", "pre-line" ],
+        [ CssProperties.VerticalAlign ] = [ "baseline", "sub", "super", "top", "text-top", "middle", "bottom", "text-bottom" ],
+        [ CssProperties.Color ] = NamedColors,
+        [ CssProperties.BackgroundColor ] = NamedColors,
+        [ CssProperties.BorderColor ] = NamedColors,
+        [ CssProperties.BorderStyle ] = LineStyles,
+        [ CssProperties.BorderCollapse ] = [ "collapse", "separate" ],
+        [ CssProperties.BorderWidth ] = [ "thin", "medium", "thick" ],
+        [ CssProperties.Margin ] = Lengths,
+        [ CssProperties.MarginTop ] = Lengths,
+        [ CssProperties.MarginBottom ] = Lengths,
+        [ CssProperties.MarginLeft ] = Lengths,
+        [ CssProperties.MarginRight ] = Lengths,
+        [ CssProperties.Width ] = Lengths,
+        [ CssProperties.Height ] = Lengths,
+        [ CssProperties.MaxWidth ] = [ None ],
+        [ CssProperties.MaxHeight ] = [ None ],
+        [ CssProperties.Display ] = [ "block", "inline", "inline-block", "list-item", "table", "table-row", "table-cell", "flex", "grid", None ],
+        [ CssProperties.Visibility ] = [ "visible", "hidden", "collapse" ],
+        [ CssProperties.BreakBefore ] = BreakKeywords,
+        [ CssProperties.BreakAfter ] = BreakKeywords,
+        [ CssProperties.BreakInside ] = BreakInsideKeywords,
+        [ CssProperties.PageBreakBefore ] = [ Auto, Always, Avoid, Left, Right ],
+        [ CssProperties.PageBreakAfter ] = [ Auto, Always, Avoid, Left, Right ],
+        [ CssProperties.PageBreakInside ] = [ Auto, Avoid ],
+        [ CssProperties.ListStyleType ] = [ None, "disc", "circle", "square", "decimal", "decimal-leading-zero", "lower-roman", "upper-roman", "lower-alpha", "upper-alpha", "lower-greek" ],
+        [ CssProperties.ListStylePosition ] = [ "inside", "outside" ],
+        [ CssProperties.Hyphens ] = HyphenKeywords,
+        [ CssProperties.EpubHyphens ] = HyphenKeywords,
+        [ CssProperties.WebkitHyphens ] = HyphenKeywords,
+        [ CssProperties.Content ] = [ None, Normal, "open-quote", "close-quote", "no-open-quote", "no-close-quote" ]
+    }.ToFrozenDictionary( StringComparer.Ordinal );
+
+    /// <summary>Every property name the editor's own features read or write.</summary>
+    public static ImmutableArray<string> Properties { get; } =
+    [
+        .. typeof( CssProperties )
+            .GetFields( System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static )
+            .Where( field => field.IsLiteral && field.FieldType == typeof( string ) )
+            .Select( field => ( string ) field.GetRawConstantValue()! )
+    ];
+
+    /// <summary>Keywords every property accepts.</summary>
+    public static ImmutableArray<string> GlobalKeywords { get; } = [ "inherit", "initial", "unset" ];
+
+    public static ImmutableArray<string> AtRules { get; } =
+        [ CssRules.CharsetRule, CssRules.FontFaceRule, CssRules.ImportRule, "@media", CssRules.NamespaceRule, "@page", "@supports" ];
+
+    /// <summary>The keywords <paramref name="property"/> takes, or empty when the editor knows none for it.</summary>
+    public static ImmutableArray<string> Keywords( string property ) => PropertyKeywords.GetValueOrDefault( property, [] );
+
+    /// <summary>Whether a block with this prelude holds rules (as <c>@media</c> does) rather than declarations.</summary>
+    public static bool GroupsRules( ReadOnlySpan<char> prelude )
+    {
+        var rule = prelude.TrimStart();
+        return rule.StartsWith( "@media", StringComparison.OrdinalIgnoreCase ) || rule.StartsWith( "@supports", StringComparison.OrdinalIgnoreCase );
+    }
 }

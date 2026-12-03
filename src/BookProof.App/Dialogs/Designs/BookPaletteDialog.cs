@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>
 /// Names a custom palette and edits its five color roles against a page specimen. Save stays disabled while a color is invalid or the

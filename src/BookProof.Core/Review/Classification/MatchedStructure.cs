@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Uses exact token matches, and never interprets a change of resource alone as a paragraph boundary.</summary>
 internal sealed class MatchedStructure( Comparison comparison, CancellationToken ct )

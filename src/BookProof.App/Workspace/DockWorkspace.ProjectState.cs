@@ -1,4 +1,4 @@
-namespace BookProof.App.Workspace;
+namespace Vipl.BookProof.App.Workspace;
 
 public sealed partial class DockWorkspace
 {

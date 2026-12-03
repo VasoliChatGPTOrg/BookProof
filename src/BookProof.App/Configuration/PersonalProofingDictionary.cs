@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace BookProof.App.Configuration;
+namespace Vipl.BookProof.App.Configuration;
 
 internal sealed class PersonalProofingDictionary( string path )
 {

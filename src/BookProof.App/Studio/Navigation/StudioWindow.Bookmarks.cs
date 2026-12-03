@@ -1,6 +1,6 @@
-using BookProof.App.Shell.Panels;
+using Vipl.BookProof.App.Shell.Panels;
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 /// <summary>
 /// Project bookmarks: each names a resource range by a stable ID and finds its text again after edits. The bookmarks tool is a
@@ -85,14 +85,20 @@ public sealed partial class StudioWindow
     {
         if ( _bookmarksPanel is null )
             return;
-        // A source editor that is still being built has no caret to measure from.
-        var readable = BookmarkSourceUnavailable() is null && ( !ContentUsesCode || Views[ ActiveBuffer!.Side ].Editors.ContainsKey( ActiveBuffer.Path ) );
-        var progress = readable && PeekContentSelection() is { } input
-            ? ReadingProgress.Fraction( ReadingOrder( input.Source.Buffer.Side ), input.Source.Buffer.Path, input.Range.Active )
-            : null;
+        var progress = ReadingPlace() is { } place ? ReadingProgress.Fraction( ReadingOrder( place.Buffer.Side ), place.Buffer.Path, place.Offset ) : null;
         _bookmarksPanel.ShowProgress( progress is { } fraction
             ? UiText.Format( UiText.ReadingProgressStatus, ReadingProgress.Percent( fraction ), ActiveBuffer!.Path )
             : UiText.ReadingProgressUnknown );
+    }
+
+    /// <summary>The active resource and the source offset being read in it, or null while there is no caret or position to read.</summary>
+    private ( SourceBuffer Buffer, int Offset )? ReadingPlace()
+    {
+        // A source editor that is still being built has no caret to measure from.
+        if ( BookmarkSourceUnavailable() is not null || ContentUsesCode && !Views[ ActiveBuffer!.Side ].Editors.ContainsKey( ActiveBuffer.Path ) )
+            return null;
+        var input = PeekContentSelection();
+        return ( input.Source.Buffer, input.Range.Active );
     }
 
     private string? BookmarkSourceUnavailable()

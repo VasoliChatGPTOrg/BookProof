@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace BookProof.Core.Markup;
+namespace Vipl.BookProof.Core.Markup;
 
 /// <summary>Author counters shared by native list markers and structural source edits.</summary>
 public static class ListNumbering

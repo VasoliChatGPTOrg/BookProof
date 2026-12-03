@@ -1,3 +1,5 @@
+namespace Vipl.BookProof.App.Tests;
+
 /// <summary>Exercises the production local crash writer in a temporary directory and restores its process settings.</summary>
 internal sealed class CommandFailureReports : ICrashReports, IDisposable
 {

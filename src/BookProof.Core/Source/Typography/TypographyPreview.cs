@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 public sealed record TypographyChange( TypographyRule Rule, string Language, string Before, string After, string Context );
 

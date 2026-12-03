@@ -1,7 +1,7 @@
 using System.Net;
 using System.Text.RegularExpressions;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>The accessibility checks the audit makes; contrast is not among them because rendered colors are not computed.</summary>
 public enum AccessibilityRule

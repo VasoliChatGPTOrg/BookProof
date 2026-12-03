@@ -4,7 +4,7 @@ using Avalonia.Controls.Templates;
 using Avalonia.Input;
 using Avalonia.Layout;
 
-namespace BookProof.App.Commands;
+namespace Vipl.BookProof.App.Commands;
 
 internal sealed record CommandMatch( string Id, string Title, string Category, string? Shortcut, string? DisabledReason, string? Icon = null )
 {

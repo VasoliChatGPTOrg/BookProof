@@ -1,8 +1,8 @@
 using System.Runtime.InteropServices;
 using Avalonia.Platform.Storage;
-using ErrorText = BookProof.Core.Localization.ErrorText;
+using ErrorText = Vipl.BookProof.Core.Localization.ErrorText;
 
-namespace BookProof.App.Files;
+namespace Vipl.BookProof.App.Files;
 
 /// <summary>Uses the window's native storage provider for paths and the Core writers for atomic output.</summary>
 internal sealed class WorkspaceStorage : IWorkspaceStorage
@@ -75,6 +75,8 @@ internal sealed class WorkspaceStorage : IWorkspaceStorage
 
     public Task WriteBookDesignAsync( BookTheme design, BookDesignPalette? palette, string path, IEnumerable<string?> protectedPaths )
         => BookDesignFile.WriteAsync( design, palette, path, protectedPaths );
+
+    public Task WriteWorkspaceAsync( CustomWorkspace workspace, string path, IEnumerable<string?> protectedPaths ) => CustomWorkspaceFile.WriteAsync( workspace, path, protectedPaths );
 
     public Task WriteProofingDictionaryAsync( string path, string language, IReadOnlyList<ProofingTerm> entries, IEnumerable<string?> protectedPaths )
         => ProofingDictionaryFile.WriteAsync( path, language, entries, protectedPaths );

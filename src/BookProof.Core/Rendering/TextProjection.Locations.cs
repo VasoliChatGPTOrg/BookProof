@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Where a projected position lies: its document, its paragraph number there, the paragraph's source line and the page marker before it.</summary>
 public sealed record TextLocation( string Document, int Paragraph, int? Line, string? Page );
