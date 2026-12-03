@@ -16,6 +16,7 @@ internal enum ZoteroLink
 internal sealed class ZoteroConnection( string settingsPath, Func<HttpMessageInvoker> openTransport ) : IDisposable
 {
     internal const string SettingsFileName = "zotero.json";
+    private readonly PreferenceStore<ZoteroLink> _store = PreferenceStore.Choice( settingsPath, ZoteroLink.Disconnected );
     private HttpMessageInvoker? _transport;
     private ZoteroLocalProvider? _provider;
 
@@ -36,14 +37,14 @@ internal sealed class ZoteroConnection( string settingsPath, Func<HttpMessageInv
     }
 
     /// <summary>Whether the reader connected Zotero and has not disconnected it since.</summary>
-    internal bool Connected => PreferenceFile.Read( settingsPath, ZoteroLink.Disconnected ) == ZoteroLink.Connected;
+    internal bool Connected => _store.Current == ZoteroLink.Connected;
 
     internal IReferenceProvider Provider => _provider ??= new ZoteroLocalProvider( _transport ??= openTransport() );
 
     /// <summary>Asks Zotero for its state away from the interface thread.</summary>
     internal Task<ReferenceProviderState> CheckAsync( CancellationToken ct ) => Task.Run( () => Provider.CheckAsync( ct ), ct );
 
-    internal void Remember( bool connected ) => PreferenceFile.Write( settingsPath, connected ? ZoteroLink.Connected : ZoteroLink.Disconnected );
+    internal void Remember( bool connected ) => _store.Write( connected ? ZoteroLink.Connected : ZoteroLink.Disconnected );
 
     public void Dispose() => _transport?.Dispose();
 }
