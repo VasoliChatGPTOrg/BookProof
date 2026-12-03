@@ -1,8 +1,8 @@
 using System.Globalization;
 using Avalonia.Media.TextFormatting;
-using BookProof.App.Shell.Geometry;
+using Vipl.BookProof.App.Shell.Geometry;
 
-namespace BookProof.App.Documents.Guides;
+namespace Vipl.BookProof.App.Documents.Guides;
 
 /// <summary>Draws guides against existing shaped text without adding characters or affecting its measurements.</summary>
 internal static class TextGuidePainter

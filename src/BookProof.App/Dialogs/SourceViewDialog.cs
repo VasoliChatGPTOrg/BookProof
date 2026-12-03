@@ -1,7 +1,7 @@
 using Avalonia.Automation;
 using Avalonia.Layout;
 
-namespace BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs;
 
 internal sealed record SourceViewChoice( double FontSize,
     double Zoom,

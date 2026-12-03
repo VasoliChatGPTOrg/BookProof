@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>Asks each decision through a themed confirmation dialog owned by the requesting window.</summary>
 internal sealed class StudioChoices : IStudioChoices

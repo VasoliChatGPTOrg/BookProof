@@ -1,6 +1,8 @@
 using System.Globalization;
 using System.Text;
-using BookProof.Core.Localization;
+using Vipl.BookProof.Core.Localization;
+
+namespace Vipl.BookProof.Tests;
 
 internal sealed partial class CoreSuite
 {
@@ -9,7 +11,7 @@ internal sealed partial class CoreSuite
         await Test( "Every inspection rule resolves its composed caption from the domain catalog",
             () =>
         {
-            var rules = typeof( InspectionRow ).Assembly.GetType( "BookProof.Core.InspectionRule", throwOnError: true )!;
+            var rules = typeof( InspectionRow ).Assembly.GetType( "Vipl.BookProof.Core.InspectionRule", throwOnError: true )!;
             Check( Enum.GetNames( rules ).All( rule => ErrorText.Resources.GetString( "InspectionRule" + rule, CultureInfo.InvariantCulture ) is { Length: > 0 } ) );
             return Task.CompletedTask;
         } );

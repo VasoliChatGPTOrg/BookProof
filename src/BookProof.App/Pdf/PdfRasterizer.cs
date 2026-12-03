@@ -1,6 +1,6 @@
 using SkiaSharp;
 
-namespace BookProof.App.Pdf;
+namespace Vipl.BookProof.App.Pdf;
 
 /// <summary>The native PDF renderer of desktop and mobile platforms; the browser build supplies its own member set.</summary>
 internal static class PdfRasterizer

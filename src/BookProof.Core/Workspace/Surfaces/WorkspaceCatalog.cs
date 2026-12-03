@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>The built-in workspaces: one task purpose each, over the same session, drafts and sources.</summary>
 public enum WorkspaceKind

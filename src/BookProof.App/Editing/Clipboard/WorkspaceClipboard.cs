@@ -1,7 +1,7 @@
 using System.Text;
 using Avalonia.Input;
 
-namespace BookProof.App.Editing.Clipboard;
+namespace Vipl.BookProof.App.Editing.Clipboard;
 
 /// <summary>Copies text and platform HTML from one short-lived native clipboard transfer.</summary>
 internal sealed class WorkspaceClipboard : IWorkspaceClipboard

@@ -1,4 +1,4 @@
-namespace BookProof.App.Search;
+namespace Vipl.BookProof.App.Search;
 
 /// <summary>The result groups of Search Everywhere, in the order All lists them.</summary>
 internal enum SearchCategory

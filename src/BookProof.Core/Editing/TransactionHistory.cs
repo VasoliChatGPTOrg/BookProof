@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 internal sealed class TransactionHistory<T>( Func<T, IEnumerable<ImmutableArray<byte>>> assets, int limit, long byteLimit, Func<T, long>? metadataBytes = null )
 {

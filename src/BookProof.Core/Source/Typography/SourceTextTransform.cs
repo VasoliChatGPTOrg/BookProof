@@ -2,7 +2,7 @@ using System.Globalization;
 using System.Security;
 using System.Text;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 public enum TextTransform
 {

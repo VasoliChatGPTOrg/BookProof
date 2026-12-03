@@ -1,7 +1,7 @@
 using System.Net;
 using System.Text.RegularExpressions;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>What a cross-reference can point to.</summary>
 public enum CrossReferenceKind

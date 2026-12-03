@@ -1,7 +1,7 @@
-using static BookProof.Core.InspectionRow;
+using static Vipl.BookProof.Core.InspectionRow;
 using System.Text.Json;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 public sealed record ValidationReportFinding( string Category, string Rule, string Severity, string Message, string Location, string Detail );
 

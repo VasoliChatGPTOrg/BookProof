@@ -1,3 +1,5 @@
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     /// <summary>The given number of Undo steps restore the revision's book.xhtml to the source as opened; the session closes afterwards.</summary>

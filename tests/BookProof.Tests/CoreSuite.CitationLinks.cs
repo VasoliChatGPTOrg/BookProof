@@ -1,3 +1,5 @@
+namespace Vipl.BookProof.Tests;
+
 internal sealed partial class CoreSuite
 {
     private const string UnmarkedCitationChapter = "kant.xhtml";

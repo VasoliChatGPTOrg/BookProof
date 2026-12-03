@@ -1,7 +1,7 @@
 using System.Text;
 using System.Text.Json;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 public sealed record ProofingDictionaryImport( string Language, string Encoding, int InputCount, int Duplicates, ImmutableArray<ProofingTerm> Terms );
 

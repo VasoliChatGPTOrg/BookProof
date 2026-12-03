@@ -1,6 +1,6 @@
 using System.Xml.Linq;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Edits a private XML tree, replaces only the affected source fragment and follows the selected text.</summary>
 internal sealed class XhtmlSourceEdit : IDisposable

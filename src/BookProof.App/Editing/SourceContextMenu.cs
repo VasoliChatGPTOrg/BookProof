@@ -1,4 +1,4 @@
-namespace BookProof.App.Editing;
+namespace Vipl.BookProof.App.Editing;
 
 /// <summary>
 /// The Code surface's context menu: shared document history, copy and select-all, then navigation, folding and transform

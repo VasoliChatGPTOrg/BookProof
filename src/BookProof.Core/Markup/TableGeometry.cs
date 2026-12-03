@@ -1,4 +1,4 @@
-namespace BookProof.Core.Markup;
+namespace Vipl.BookProof.Core.Markup;
 
 /// <summary>Shared column placement for tolerant rendering and exact structural table edits.</summary>
 public static class TableGeometry

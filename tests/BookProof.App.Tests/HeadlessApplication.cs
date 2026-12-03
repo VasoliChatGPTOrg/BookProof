@@ -4,6 +4,8 @@ using System.Runtime.Versioning;
 [ assembly: SupportedOSPlatform( "windows" ) ]
 [ assembly: SupportedOSPlatform( "macos" ) ]
 
+namespace Vipl.BookProof.App.Tests;
+
 /// <summary>Starts the application on the headless platform with real Skia drawing and a private data folder.</summary>
 internal static class HeadlessApplication
 {
@@ -15,7 +17,7 @@ internal static class HeadlessApplication
         Environment.SetEnvironmentVariable( "XDG_DATA_HOME", temp );
         try
         {
-            BookProof.App.App.ConfigureFonts( AppBuilder.Configure<BookProof.App.App>().UseHeadless( new AvaloniaHeadlessPlatformOptions
+            Vipl.BookProof.App.App.ConfigureFonts( AppBuilder.Configure<Vipl.BookProof.App.App>().UseHeadless( new AvaloniaHeadlessPlatformOptions
             {
                 UseHeadlessDrawing = false
             } ).UseSkia() ).SetupWithoutStarting();

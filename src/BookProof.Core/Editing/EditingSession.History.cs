@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Undo and redo of revision transactions through bounded book snapshots.</summary>
 public sealed partial class EditingSession

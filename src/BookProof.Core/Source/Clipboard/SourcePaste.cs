@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Replaces one paragraph's text range and splits inline wrappers without duplicating existing IDs.</summary>
 public static class SourcePaste

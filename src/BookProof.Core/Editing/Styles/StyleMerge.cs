@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>
 /// A merge of styles into a surviving one: one replacement preview per merged style and the merged user definitions that

@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 public sealed record ParagraphSelection( BookSide Side, string Path, int Index, int Revision );
 

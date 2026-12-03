@@ -1,3 +1,5 @@
+namespace Vipl.BookProof.Tests;
+
 internal sealed partial class CoreSuite
 {
     private static SourceBuffer ReplaceRevisionDraftText( EditingSession session, string path, string before, string after )

@@ -1,5 +1,7 @@
 using Avalonia.Automation;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     private const string MovedNote = "The editor's note explains the power of judgement in detail and at length.";

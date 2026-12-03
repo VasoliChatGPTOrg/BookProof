@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs.Publication;
+namespace Vipl.BookProof.App.Dialogs.Publication;
 
 /// <summary>Previews the lines a generated list will hold; nothing is written until Insert.</summary>
 internal sealed class GeneratedListDialog : StudioDialog

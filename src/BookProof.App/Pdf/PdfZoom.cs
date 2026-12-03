@@ -1,4 +1,4 @@
-namespace BookProof.App.Pdf;
+namespace Vipl.BookProof.App.Pdf;
 
 /// <summary>Zoom of the displayed scan: fitting keeps an inset and a usable minimum extent, and manual steps stay within the view bounds.</summary>
 internal static class PdfZoom

@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>A read-only command notice with a named close action and native Escape dismissal.</summary>
 internal sealed class RibbonNoticeDialog : StudioDialog

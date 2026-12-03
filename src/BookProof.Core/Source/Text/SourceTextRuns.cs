@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 internal sealed record SourceTextRun( int Start, int End, SourceElement[] Ancestors )
 {

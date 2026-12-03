@@ -1,4 +1,4 @@
-namespace BookProof.App.Infrastructure;
+namespace Vipl.BookProof.App.Infrastructure;
 
 /// <summary>
 /// Marks a partial property whose Avalonia styled-property field and accessors are generated at build time.

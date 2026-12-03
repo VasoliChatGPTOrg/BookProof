@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace BookProof.App.Diagnostics;
+namespace Vipl.BookProof.App.Diagnostics;
 
 /// <summary>A recovered error's report and how often the same failure recurred in this process.</summary>
 internal sealed class RepeatedError( Exception first, string origin, string path, DateTimeOffset firstOccurrence )

@@ -2,6 +2,8 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Media;
 using Avalonia.Styling;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     // Active and successful states must be told apart by hue, not only by lightness.

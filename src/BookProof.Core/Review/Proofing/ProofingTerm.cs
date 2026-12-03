@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 public sealed record ProofingTerm( string Language, string Text )
 {

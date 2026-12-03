@@ -1,6 +1,6 @@
 using AngleSharp.Html.Parser;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Plain cell text read from the clipboard, row by row; short rows are padded to <see cref="Columns"/>.</summary>
 public sealed record ClipboardTable( ImmutableArray<ImmutableArray<string>> Rows, int Columns )

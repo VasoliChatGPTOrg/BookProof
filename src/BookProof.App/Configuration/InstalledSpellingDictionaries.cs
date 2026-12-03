@@ -1,4 +1,4 @@
-namespace BookProof.App.Configuration;
+namespace Vipl.BookProof.App.Configuration;
 
 internal sealed class InstalledSpellingDictionaries( StudioAppearance appearance )
 {

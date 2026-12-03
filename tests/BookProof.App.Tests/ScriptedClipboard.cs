@@ -1,3 +1,5 @@
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed class ScriptedClipboard : IWorkspaceClipboard
 {
     internal ClipboardContent Content { get; set; } = new( null, null );

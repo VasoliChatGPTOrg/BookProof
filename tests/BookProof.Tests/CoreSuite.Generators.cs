@@ -1,10 +1,12 @@
 using System.Diagnostics.CodeAnalysis;
-using BookProof.Generators.Localization;
-using BookProof.Generators.Styling;
+using Vipl.BookProof.Generators.Localization;
+using Vipl.BookProof.Generators.Styling;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Diagnostics;
 using RoslynText = Microsoft.CodeAnalysis.Text.SourceText;
+
+namespace Vipl.BookProof.Tests;
 
 internal sealed partial class CoreSuite
 {
@@ -81,7 +83,7 @@ internal sealed partial class CoreSuite
     private static string GenerateStyledProperties( string declarations )
     {
         const string attribute = """
-            namespace BookProof.App.Infrastructure
+            namespace Vipl.BookProof.App.Infrastructure
             {
                 [ System.AttributeUsage( System.AttributeTargets.Property ) ]
                 internal sealed class StyledPropertyAttribute( System.Type? registeredBy = null ) : System.Attribute
@@ -91,7 +93,7 @@ internal sealed partial class CoreSuite
                 }
             }
             """;
-        var source = attribute + "\nnamespace Sample\n{\nusing System.Collections.Generic;\nusing BookProof.App.Infrastructure;\n" + declarations + "\n}\n";
+        var source = attribute + "\nnamespace Sample\n{\nusing System.Collections.Generic;\nusing Vipl.BookProof.App.Infrastructure;\n" + declarations + "\n}\n";
         var parsing = new CSharpParseOptions( LanguageVersion.Latest );
         var compilation = CSharpCompilation.Create( "Styles",
             [ CSharpSyntaxTree.ParseText( source, parsing ) ],

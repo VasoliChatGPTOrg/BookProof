@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>
 /// The next larger or smaller font size for an explicit size, in that size's own unit. Points and pixels follow the usual

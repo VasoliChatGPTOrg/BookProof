@@ -1,7 +1,7 @@
 using Avalonia.VisualTree;
 using NativeCodeEditor = AvaloniaEdit.TextEditor;
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {

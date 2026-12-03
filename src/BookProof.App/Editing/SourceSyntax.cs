@@ -4,7 +4,7 @@ using TextEditor = AvaloniaEdit.TextEditor;
 using AvaloniaEdit.Highlighting;
 using AvaloniaEdit.Highlighting.Xshd;
 
-namespace BookProof.App.Editing;
+namespace Vipl.BookProof.App.Editing;
 
 internal enum SourceGrammar
 {

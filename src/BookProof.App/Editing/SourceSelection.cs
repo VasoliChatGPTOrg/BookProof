@@ -1,7 +1,7 @@
 using TextEditor = AvaloniaEdit.TextEditor;
 using AvaloniaEdit.Editing;
 
-namespace BookProof.App.Editing;
+namespace Vipl.BookProof.App.Editing;
 
 internal readonly record struct SourceSelection( int Anchor, int Active )
 {

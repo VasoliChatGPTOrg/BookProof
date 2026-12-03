@@ -1,5 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 
+namespace Vipl.BookProof.App.Tests;
+
 /// <summary>Registers the scripted test services and exposes them on the windows the suite opens with them.</summary>
 internal static class ScriptedServices
 {

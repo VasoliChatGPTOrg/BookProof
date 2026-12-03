@@ -1,7 +1,7 @@
 using Avalonia.Markup.Xaml;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 public partial class App : Application
 {

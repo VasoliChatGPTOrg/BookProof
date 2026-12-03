@@ -1,7 +1,7 @@
 using AngleSharp.Css.Dom;
 using AngleSharp.Dom;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Verifies the selected generated declarations in a private Design model before content is adopted.</summary>
 internal static class DirectFormattingCascade

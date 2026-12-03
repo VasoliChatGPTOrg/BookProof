@@ -1,5 +1,7 @@
 using System.Xml.Linq;
-using BookProof.Core.Localization;
+using Vipl.BookProof.Core.Localization;
+
+namespace Vipl.BookProof.Tests;
 
 internal sealed partial class CoreSuite
 {

@@ -2,6 +2,8 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using SkiaSharp;
 
+namespace Vipl.BookProof.App.Tests;
+
 /// <summary>
 /// Compares rendered captures with the approved baselines of this platform. Baselines change only through an explicit
 /// approval; a mismatch writes the actual, expected and difference images instead of replacing anything.

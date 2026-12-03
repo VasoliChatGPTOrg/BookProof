@@ -3,7 +3,7 @@ using System.Security;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>One page-list entry: the printed page label and its link to a page marker.</summary>
 public sealed record PageListEntry( string Label, string Href );

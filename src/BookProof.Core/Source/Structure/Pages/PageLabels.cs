@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>The printed label of the marker before the caret and the label that follows it, when one can be derived.</summary>
 public sealed record PageLabelSuggestion( string? Previous, string? Next );

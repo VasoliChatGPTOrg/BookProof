@@ -6,8 +6,10 @@ using Avalonia.Media.Imaging;
 using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using BookProof.App;
-using BookProof.Core;
+using Vipl.BookProof.App;
+using Vipl.BookProof.Core;
+
+namespace Vipl.BookProof.App.Tests;
 
 /// <summary>Render reproducible documentation from the production workspace and bundled sample data.</summary>
 internal static class WorkspaceCapture

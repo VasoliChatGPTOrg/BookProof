@@ -21,7 +21,7 @@ class ArchitectureTests(unittest.TestCase):
             if {'obj', 'bin'} & set(source.parts):
                 continue
             text = source.read_text(encoding='utf-8')
-            self.assertNotIn('using BookProof.App', text, source.name)
+            self.assertNotIn('using Vipl.BookProof.App', text, source.name)
             self.assertNotIn('using Avalonia', text, source.name)
 
     def test_source_folders_group_components_without_collecting_unrelated_files(self):
@@ -54,7 +54,7 @@ class ArchitectureTests(unittest.TestCase):
         self.assertFalse(list((ROOT / 'src').rglob('*Text.g.cs')))
         for project, catalog, access in (('BookProof.App', 'UiText', 'internal'), ('BookProof.Core', 'ErrorText', 'public')):
             files = ET.parse(ROOT / 'src' / project / f'{project}.csproj').findall('.//AdditionalFiles')
-            self.assertIn((f'Localization/{catalog}.resx', f'{project}.Localization', access),
+            self.assertIn((f'Localization/{catalog}.resx', f'Vipl.{project}.Localization', access),
                           [(item.attrib['Include'], item.attrib.get('CatalogNamespace'), item.attrib.get('CatalogAccess')) for item in files])
 
 

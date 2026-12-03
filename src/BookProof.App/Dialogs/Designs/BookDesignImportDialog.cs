@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>Previews an imported design: its name after collisions, its style count and palette; it is saved only after confirmation.</summary>
 internal sealed class BookDesignImportDialog : StudioDialog

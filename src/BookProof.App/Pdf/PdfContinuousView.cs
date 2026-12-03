@@ -1,6 +1,6 @@
 using Avalonia.Media.Imaging;
 
-namespace BookProof.App.Pdf;
+namespace Vipl.BookProof.App.Pdf;
 
 /// <summary>
 /// The pages of a scan stacked in one scrolling column. Every page has its final size from the start, so the scroll extent

@@ -1,6 +1,6 @@
 using AngleSharp.Dom;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Lexical wrapper edits preserve all text, semantic nodes, comments and unrelated source bytes.</summary>
 internal static class GeneratedSpanNormalization

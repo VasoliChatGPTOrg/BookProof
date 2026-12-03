@@ -1,6 +1,6 @@
 using AngleSharp.Dom;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Reports source changes as source observations, without claiming that the computed appearance changed.</summary>
 internal static class ComparedStyles

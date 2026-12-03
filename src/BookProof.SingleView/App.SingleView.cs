@@ -1,6 +1,6 @@
 using Avalonia.Controls.ApplicationLifetimes;
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 /// <summary>The single-view host: the workspace fills the one native view of a browser tab or a mobile activity.</summary>
 public partial class App

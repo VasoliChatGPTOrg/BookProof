@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs.References;
+namespace Vipl.BookProof.App.Dialogs.References;
 
 /// <summary>How the citation dialogs name library records and locator terms.</summary>
 internal static class CitationRecordText

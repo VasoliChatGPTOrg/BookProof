@@ -1,6 +1,6 @@
 using SkiaSharp;
 
-namespace BookProof.App.Pdf;
+namespace Vipl.BookProof.App.Pdf;
 
 /// <summary>
 /// The browser has no synchronous PDF renderer yet, so scans are refused with the localized reason and the rest of the

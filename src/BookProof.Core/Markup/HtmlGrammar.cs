@@ -1,6 +1,6 @@
 using System.Collections.Frozen;
 
-namespace BookProof.Core.Markup;
+namespace Vipl.BookProof.Core.Markup;
 
 public static class HtmlGrammar
 {

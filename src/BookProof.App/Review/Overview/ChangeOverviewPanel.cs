@@ -1,4 +1,4 @@
-namespace BookProof.App.Review.Overview;
+namespace Vipl.BookProof.App.Review.Overview;
 
 /// <summary>Owns the overview's track labels and its visible, accessible location caption.</summary>
 internal sealed class ChangeOverviewPanel : ToolPanel

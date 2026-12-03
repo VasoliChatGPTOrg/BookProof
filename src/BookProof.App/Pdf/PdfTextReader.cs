@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace BookProof.App.Pdf;
+namespace Vipl.BookProof.App.Pdf;
 
 /// <summary>
 /// Reads the text layer of a PDF, page by page, through the PDFium library that renders it. PDFium is not thread-safe:

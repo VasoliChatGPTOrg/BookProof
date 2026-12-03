@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Only values contributed by local generated edits are offered for explicit promotion.</summary>
 public sealed record StyleUpdateProperty( string Property, ImmutableArray<string?> Values )

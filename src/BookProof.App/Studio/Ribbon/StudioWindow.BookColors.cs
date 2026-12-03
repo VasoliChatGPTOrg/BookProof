@@ -1,4 +1,4 @@
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
@@ -11,7 +11,7 @@ public sealed partial class StudioWindow
         _commandRouter.RegisterPrefix( BookColorsPrefix, id => ApplyBookColorsAsync( id[ BookColorsPrefix.Length .. ] ), RevisionUnavailable );
         _commandRouter.Register( BookColorsCommand, ChooseBookColorsAsync, RevisionUnavailable );
         _commandRouter.Register( "use-design-colors", UseDesignColorsAsync,
-            () => RevisionUnavailable() ?? ( BookPalette.StylesheetPath( Session.Project.After! ) is null ? BookProof.Core.Localization.ErrorText.TheBookHasNoOwnPalette : null ) );
+            () => RevisionUnavailable() ?? ( BookPalette.StylesheetPath( Session.Project.After! ) is null ? Vipl.BookProof.Core.Localization.ErrorText.TheBookHasNoOwnPalette : null ) );
     }
 
     /// <summary>Removes the book's own palette so its colors follow the applied design again; Undo restores the palette.</summary>

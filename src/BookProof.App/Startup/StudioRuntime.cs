@@ -2,7 +2,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 
-namespace BookProof.App.Startup;
+namespace Vipl.BookProof.App.Startup;
 
 /// <summary>Composition root and lifetime owner for one independent workspace.</summary>
 internal sealed class StudioRuntime : IDisposable

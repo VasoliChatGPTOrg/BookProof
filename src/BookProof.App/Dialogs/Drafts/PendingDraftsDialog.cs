@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs.Drafts;
+namespace Vipl.BookProof.App.Dialogs.Drafts;
 
 internal enum PendingDraftAction
 {

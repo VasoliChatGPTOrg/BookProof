@@ -1,6 +1,6 @@
 using System.Security;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Changes one class attribute without serializing its element or surrounding document.</summary>
 internal static class SourceClassEditing

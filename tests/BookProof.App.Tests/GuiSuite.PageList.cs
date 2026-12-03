@@ -1,3 +1,5 @@
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     private static string NavigationSource( StudioWindow studio ) => studio.Session.Project.After!.GetDocumentSource( "nav.xhtml" );

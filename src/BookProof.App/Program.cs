@@ -1,4 +1,4 @@
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 internal static class Program
 {

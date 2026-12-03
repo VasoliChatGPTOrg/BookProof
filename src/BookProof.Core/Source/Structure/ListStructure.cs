@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Xml.Linq;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Owns list grouping and nesting; all mutations stay on the caller's private XML tree.</summary>
 internal static class ListStructure

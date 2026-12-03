@@ -1,6 +1,6 @@
 using AngleSharp.Dom;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>One element that uses a style: its document, Design paragraph, tag, text excerpt and source position.</summary>
 public sealed record StyleUse( string Path, int BlockIndex, string Tag, string Excerpt, int? SourceOffset );

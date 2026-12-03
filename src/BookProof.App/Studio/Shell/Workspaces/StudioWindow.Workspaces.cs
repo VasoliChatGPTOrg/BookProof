@@ -1,6 +1,6 @@
 using Avalonia.Controls.Primitives;
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {

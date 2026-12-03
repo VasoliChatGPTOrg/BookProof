@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>An entry of a workspace's own ribbon: a tab, a group in it, or a command placed in that group.</summary>
 public readonly record struct RibbonEntry( int Tab, int? Group = null, int? Command = null )

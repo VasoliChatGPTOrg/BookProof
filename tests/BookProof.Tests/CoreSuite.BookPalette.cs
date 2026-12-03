@@ -1,3 +1,5 @@
+namespace Vipl.BookProof.Tests;
+
 internal sealed partial class CoreSuite
 {
     /// <summary>A session over the contents fixture with a copy of every resource as opened.</summary>

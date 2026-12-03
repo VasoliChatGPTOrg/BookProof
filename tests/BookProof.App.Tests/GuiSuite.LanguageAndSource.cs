@@ -1,3 +1,5 @@
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     /// <summary>Confirms the language dialog and returns the setting it closed with.</summary>

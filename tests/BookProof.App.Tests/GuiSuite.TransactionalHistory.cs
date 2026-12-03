@@ -1,6 +1,8 @@
 using Avalonia.LogicalTree;
 using Avalonia.Automation;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     /// <summary>The History panel's summary, undo and redo targets and draft rows.</summary>

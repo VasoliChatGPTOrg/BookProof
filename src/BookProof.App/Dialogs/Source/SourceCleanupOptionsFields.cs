@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs.Source;
+namespace Vipl.BookProof.App.Dialogs.Source;
 
 internal sealed class SourceCleanupOptionsFields : WrapPanel
 {

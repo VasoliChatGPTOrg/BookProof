@@ -1,6 +1,6 @@
 using Avalonia.Threading;
 
-namespace BookProof.App.Workspace;
+namespace Vipl.BookProof.App.Workspace;
 
 /// <summary>
 /// Moves synchronized followers smoothly toward targets that may change while they move. Each frame closes a share of the

@@ -1,4 +1,4 @@
-namespace BookProof.App.Documents.Fonts;
+namespace Vipl.BookProof.App.Documents.Fonts;
 
 internal enum FontSource
 {

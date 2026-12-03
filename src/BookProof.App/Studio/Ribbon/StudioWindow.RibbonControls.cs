@@ -1,9 +1,9 @@
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
-using BookProof.App.Shell.Ribbon;
+using Vipl.BookProof.App.Shell.Ribbon;
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {

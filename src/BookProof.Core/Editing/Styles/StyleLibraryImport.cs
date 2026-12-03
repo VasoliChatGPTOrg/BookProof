@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>What importing one library definition does to the book's catalog.</summary>
 public enum StyleImportAction

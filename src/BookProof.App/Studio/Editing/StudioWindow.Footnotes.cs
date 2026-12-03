@@ -1,4 +1,4 @@
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
@@ -25,7 +25,7 @@ public sealed partial class StudioWindow
             return;
         if ( endnote && target.Existing )
         {
-            GlobalStatus.Text = BookProof.Core.Localization.ErrorText.FootnoteCaretRequired;
+            GlobalStatus.Text = Vipl.BookProof.Core.Localization.ErrorText.FootnoteCaretRequired;
             return;
         }
 
@@ -74,7 +74,7 @@ public sealed partial class StudioWindow
         }
         string[] lines = [ .. plan.Entries.Select( entry => UiText.Format( UiText.IndexPreviewLine, entry.Term, entry.Locators ) ) ];
         var message = UiText.Format( UiText.IndexPreview, plan.Entries.Count, plan.IndexPath, plan.AddedOccurrences, plan.RemovedLocators );
-        if ( !await new BookProof.App.Dialogs.Publication.GeneratedListDialog( UiText.RibbonInsertIndex, message, lines ).ShowDialog<bool>( this ) )
+        if ( !await new Vipl.BookProof.App.Dialogs.Publication.GeneratedListDialog( UiText.RibbonInsertIndex, message, lines ).ShowDialog<bool>( this ) )
             return;
         if ( !Current() )
         {

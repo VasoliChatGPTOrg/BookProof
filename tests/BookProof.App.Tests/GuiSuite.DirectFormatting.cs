@@ -1,6 +1,8 @@
 using System.Xml.Linq;
 using CultureInfo = System.Globalization.CultureInfo;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     private StudioWindow DirectWorkspace()

@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 internal sealed record DraftStyleInput( string Path, string Baseline, string Draft );
 

@@ -1,7 +1,7 @@
 using Avalonia.Automation;
-using BookProof.App.Dialogs.Source;
+using Vipl.BookProof.App.Dialogs.Source;
 
-namespace BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs;
 
 internal sealed class SourceCleanupDialog : StudioDialog
 {

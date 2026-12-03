@@ -5,7 +5,7 @@ using AngleSharp.Css.Parser;
 using System.Xml;
 using AngleSharp.Html.Parser;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 public sealed record CompletionTarget( string Path, string Id );
 

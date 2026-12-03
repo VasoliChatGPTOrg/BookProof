@@ -1,3 +1,5 @@
+namespace Vipl.BookProof.Tests;
+
 internal sealed partial class CoreSuite
 {
     private const string SpanTable = "<table id='t'><tbody><tr><td id='a'>A<em>1</em></td><td id='b'>B</td><td>C</td></tr>"

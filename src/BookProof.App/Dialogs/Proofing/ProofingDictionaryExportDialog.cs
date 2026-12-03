@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs.Proofing;
+namespace Vipl.BookProof.App.Dialogs.Proofing;
 
 internal sealed record ProofingDictionaryExportChoice( ProofingDictionaryScope Scope, string Language );
 

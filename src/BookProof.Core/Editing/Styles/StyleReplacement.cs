@@ -1,6 +1,6 @@
 using AngleSharp.Dom;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>An element whose class reference a style replacement changes, or skips because the target style needs another tag.</summary>
 public sealed record StyleReplacementMatch( string Path, int BlockIndex, string Tag, string Excerpt, bool Replaced );

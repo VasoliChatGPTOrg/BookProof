@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>The typography rule a proofing finding breaks.</summary>
 public enum TypographyFindingRule

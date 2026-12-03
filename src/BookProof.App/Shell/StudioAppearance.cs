@@ -1,7 +1,7 @@
 using Avalonia.Platform;
 using Avalonia.Styling;
 
-namespace BookProof.App.Shell;
+namespace Vipl.BookProof.App.Shell;
 
 public enum AppearancePreference
 {

@@ -1,6 +1,8 @@
 using Microsoft.Extensions.DependencyInjection;
 using CultureInfo = System.Globalization.CultureInfo;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     private StudioWindow FailureWorkspace( ICrashReports reports )

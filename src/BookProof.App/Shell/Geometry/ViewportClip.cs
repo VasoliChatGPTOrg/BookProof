@@ -1,6 +1,6 @@
 using Avalonia.VisualTree;
 
-namespace BookProof.App.Shell.Geometry;
+namespace Vipl.BookProof.App.Shell.Geometry;
 
 /// <summary>The visible part of a drawing surface after ancestor viewport clipping.</summary>
 internal static class ViewportClip

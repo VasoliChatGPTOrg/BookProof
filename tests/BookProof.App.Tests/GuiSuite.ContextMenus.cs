@@ -1,5 +1,7 @@
 using Avalonia.Input;
-using BookProof.App.Workspace;
+using Vipl.BookProof.App.Workspace;
+
+namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {

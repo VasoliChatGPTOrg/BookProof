@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>
 /// A named place in one book resource. Id is the stable identity; Offset and Length were the source range when the bookmark

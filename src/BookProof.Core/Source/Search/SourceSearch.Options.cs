@@ -2,7 +2,7 @@ using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 public sealed record SourceSearchOptions( bool MatchCase = false, bool WholeWord = false, bool UseRegex = false );
 

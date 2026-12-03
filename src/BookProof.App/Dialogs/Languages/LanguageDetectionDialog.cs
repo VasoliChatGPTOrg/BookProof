@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace BookProof.App.Dialogs.Languages;
+namespace Vipl.BookProof.App.Dialogs.Languages;
 
 internal sealed class LanguageDetectionDialog : StudioDialog
 {

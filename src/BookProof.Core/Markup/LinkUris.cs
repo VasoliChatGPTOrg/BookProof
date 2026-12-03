@@ -1,4 +1,4 @@
-namespace BookProof.Core.Markup;
+namespace Vipl.BookProof.Core.Markup;
 
 /// <summary>URI scheme rules shared by link editing and executable-reference inspection.</summary>
 public static class LinkUris

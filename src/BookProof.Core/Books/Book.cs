@@ -6,7 +6,7 @@ using System.Xml.Linq;
 using AngleSharp;
 using AngleSharp.Dom;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 public sealed partial class Book
 {

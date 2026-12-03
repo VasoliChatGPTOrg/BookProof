@@ -1,6 +1,6 @@
 using Avalonia.Automation;
 
-namespace BookProof.App.Dialogs.Publication;
+namespace Vipl.BookProof.App.Dialogs.Publication;
 
 /// <summary>
 /// The contents editor's input: the table as read, a description of edited entries against the revision, and the

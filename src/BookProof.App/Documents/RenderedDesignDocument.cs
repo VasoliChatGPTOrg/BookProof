@@ -2,7 +2,7 @@ using Avalonia.Automation;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 
-namespace BookProof.App.Documents;
+namespace Vipl.BookProof.App.Documents;
 
 internal sealed class RenderedDesignDocument( SourceBuffer buffer, Book? book ) : IDisposable
 {

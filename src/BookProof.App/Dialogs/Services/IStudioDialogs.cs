@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>Modal editors whose result a source, view, style or PDF command applies after its target is checked again.</summary>
 internal interface IStudioDialogs

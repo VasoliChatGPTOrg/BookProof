@@ -4,11 +4,11 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
 
-namespace BookProof.Generators.Styling;
+namespace Vipl.BookProof.Generators.Styling;
 
 /// <summary>
 /// Emits the Avalonia styled-property field and the <c>GetValue</c>/<c>SetValue</c> accessors of every partial
-/// property marked with <c>BookProof.App.Infrastructure.StyledPropertyAttribute</c>. Without an owner type the
+/// property marked with <c>Vipl.BookProof.App.Infrastructure.StyledPropertyAttribute</c>. Without an owner type the
 /// declaring control registers the property; with one, it adds itself as an owner of that type's property of the
 /// same name, so both controls share one property identity. Declaration modifiers and accessors are copied from the
 /// partial definition, and misplaced declarations become <c>#error</c> directives. Outputs are value tuples so
@@ -17,7 +17,7 @@ namespace BookProof.Generators.Styling;
 [ Generator( LanguageNames.CSharp ) ]
 public sealed class StyledPropertyGenerator : IIncrementalGenerator
 {
-    private const string AttributeName = "BookProof.App.Infrastructure.StyledPropertyAttribute";
+    private const string AttributeName = "Vipl.BookProof.App.Infrastructure.StyledPropertyAttribute";
     private const string DefaultMemberArgument = "DefaultMember";
     private const string Indent = "    ";
     private static readonly SymbolDisplayFormat QualifiedType = SymbolDisplayFormat.FullyQualifiedFormat

@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Options;
 
-namespace BookProof.App.Editing;
+namespace Vipl.BookProof.App.Editing;
 
 /// <summary>One workspace's delayed local style work; newer drafts cancel its worker before any result is adopted.</summary>
 internal sealed class DraftStyleOptimizer( IOptions<StudioOptions> options ) : IDisposable

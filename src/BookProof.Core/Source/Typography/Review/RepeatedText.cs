@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 public sealed record RepeatedTextFinding( string Preview, SourceTextRange First, SourceTextRange Repeated );
 

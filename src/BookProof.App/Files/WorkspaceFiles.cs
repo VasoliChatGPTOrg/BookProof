@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 
-namespace BookProof.App.Files;
+namespace Vipl.BookProof.App.Files;
 
 internal sealed record PdfSourceInfo( int Count, string Identity );
 

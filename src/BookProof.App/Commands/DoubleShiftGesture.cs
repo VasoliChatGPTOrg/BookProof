@@ -1,6 +1,6 @@
 using Avalonia.Input;
 
-namespace BookProof.App.Commands;
+namespace Vipl.BookProof.App.Commands;
 
 /// <summary>
 /// Recognizes two Shift taps in a row: each tap presses and releases Shift without another key, and the second tap ends within

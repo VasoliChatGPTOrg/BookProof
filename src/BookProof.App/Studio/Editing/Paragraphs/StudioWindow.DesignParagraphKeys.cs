@@ -2,7 +2,7 @@ using AngleSharp.Dom;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {

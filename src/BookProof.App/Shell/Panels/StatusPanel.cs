@@ -1,6 +1,6 @@
 using Avalonia.Automation;
 
-namespace BookProof.App.Shell.Panels;
+namespace Vipl.BookProof.App.Shell.Panels;
 
 /// <summary>Owns the global status controls and their responsive document-context layout.</summary>
 internal sealed class StatusPanel

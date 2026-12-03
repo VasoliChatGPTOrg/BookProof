@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Author-text groups with one source range per decoded UTF-16 character; inline markup counts nothing.</summary>
 internal sealed record TypographyText( string Text, ImmutableArray<SourceTextRange> Origins, string Language )

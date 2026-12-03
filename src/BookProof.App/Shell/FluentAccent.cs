@@ -1,7 +1,7 @@
 using Avalonia.Styling;
 using Avalonia.Themes.Fluent;
 
-namespace BookProof.App.Shell;
+namespace Vipl.BookProof.App.Shell;
 
 /// <summary>
 /// Gives Fluent controls that have no Studio style (sliders, tree and list selection, check marks, focus borders) the

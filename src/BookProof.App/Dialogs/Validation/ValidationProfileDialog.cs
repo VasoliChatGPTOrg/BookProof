@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs.Validation;
+namespace Vipl.BookProof.App.Dialogs.Validation;
 
 /// <summary>
 /// Edits the active validation profile explicitly. Validation and Export check the revision against this profile;

@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>Lists each style with its use count and the uses of the chosen style; Go to closes with the chosen use.</summary>
 internal sealed class StyleUsageDialog : StudioDialog

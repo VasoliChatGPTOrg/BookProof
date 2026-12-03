@@ -3,7 +3,7 @@ using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using AngleSharp.Html.Parser;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 public enum SourceLandmarkKind
 {

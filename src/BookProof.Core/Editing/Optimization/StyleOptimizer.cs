@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Explicit optimization prepares a private revision; callers adopt only a current, approved result.</summary>
 internal static class StyleOptimizer

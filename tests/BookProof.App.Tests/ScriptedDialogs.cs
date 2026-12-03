@@ -1,3 +1,5 @@
+namespace Vipl.BookProof.App.Tests;
+
 /// <summary>Answers individual editors for one test window and shows the real dialogs for the rest.</summary>
 internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDialogs
 {

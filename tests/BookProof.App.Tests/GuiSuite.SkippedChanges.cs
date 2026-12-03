@@ -1,4 +1,7 @@
 using Avalonia.LogicalTree;
+
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     /// <summary>Two navigation books open in Compare, the revision changed by replacing text in the named documents.</summary>

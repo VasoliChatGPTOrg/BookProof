@@ -2,7 +2,7 @@ using System.Globalization;
 using System.Runtime.CompilerServices;
 using Avalonia.Input;
 
-namespace BookProof.App.Commands;
+namespace Vipl.BookProof.App.Commands;
 
 internal static class StudioCommandCatalog
 {

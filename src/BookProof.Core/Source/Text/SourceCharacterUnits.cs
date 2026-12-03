@@ -1,6 +1,6 @@
 using AngleSharp.Html.Parser;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 internal readonly record struct SourceCharacterUnit( int Length, string? Decoded )
 {

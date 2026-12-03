@@ -1,4 +1,4 @@
-namespace BookProof.App.Files;
+namespace Vipl.BookProof.App.Files;
 
 internal enum FileWrite
 {

@@ -1,6 +1,6 @@
 using Avalonia.Threading;
 
-namespace BookProof.App.Documents.Virtualization;
+namespace Vipl.BookProof.App.Documents.Virtualization;
 
 /// <summary>Realizes visible paragraphs and keeps the reading anchor stable as estimates become measured heights.</summary>
 internal sealed class DesignViewport : IDisposable

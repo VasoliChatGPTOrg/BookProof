@@ -3,6 +3,8 @@ using System.Text;
 using System.Text.Json.Nodes;
 using Avalonia.LogicalTree;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     /// <summary>A studio with only the navigation book loaded as the revision.</summary>
@@ -41,8 +43,8 @@ internal sealed partial class GuiSuite
 
     private static Control OpenRibbonGroup( TabItem tab, string caption )
     {
-        var strip = ( BookProof.App.Shell.Ribbon.RibbonStrip ) tab.Content!;
-        var group = strip.Children.OfType<BookProof.App.Shell.Ribbon.RibbonGroup>().Single( item => Avalonia.Automation.AutomationProperties.GetName( item ) == caption );
+        var strip = ( Vipl.BookProof.App.Shell.Ribbon.RibbonStrip ) tab.Content!;
+        var group = strip.Children.OfType<Vipl.BookProof.App.Shell.Ribbon.RibbonGroup>().Single( item => Avalonia.Automation.AutomationProperties.GetName( item ) == caption );
         if ( group.Child is Button { Flyout: Flyout menu } trigger )
         {
             menu.ShowAt( trigger );

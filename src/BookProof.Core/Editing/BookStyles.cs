@@ -8,7 +8,7 @@ using AngleSharp.Dom;
 using AngleSharp.Css.Dom;
 using AngleSharp.Css.Parser;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 public sealed record NamedStyle( string Id, string Name, string? Tag, string ClassName, Dictionary<string, string> Properties )
 {

@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>
 /// Local completion inside CSS: a stylesheet, a <c>style</c> element or a <c>style</c> attribute. It offers property

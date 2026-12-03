@@ -1,5 +1,7 @@
 using Avalonia.Input;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     /// <summary>Both sides hold the navigation book and the Revision's first document is open in Code.</summary>

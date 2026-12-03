@@ -2,7 +2,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Selected text of one document, as the source it was selected in.</summary>
 public sealed record CharacterTarget( string Path, string Source, int Anchor, int Active );

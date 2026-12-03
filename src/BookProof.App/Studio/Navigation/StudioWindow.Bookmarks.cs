@@ -1,6 +1,6 @@
-using BookProof.App.Shell.Panels;
+using Vipl.BookProof.App.Shell.Panels;
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 /// <summary>
 /// Project bookmarks: each names a resource range by a stable ID and finds its text again after edits. The bookmarks tool is a

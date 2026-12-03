@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace BookProof.App.Localization;
+namespace Vipl.BookProof.App.Localization;
 
 /// <summary>The language of BookProof's own interface. A book's language always comes from its documents.</summary>
 public enum InterfaceLanguage

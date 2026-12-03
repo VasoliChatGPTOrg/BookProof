@@ -1,6 +1,6 @@
 using AngleSharp.Dom;
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
@@ -187,7 +187,7 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.SelectMatchingDocumentObject;
             return;
         }
-        var target = BookProof.Core.SourceNavigation.Resolve( book, buffer.Path, href );
+        var target = Vipl.BookProof.Core.SourceNavigation.Resolve( book, buffer.Path, href );
         await OpenExplorerLocationAsync( new DocumentLocation( buffer.Side, target.Path )
         {
             ElementId = target.Fragment

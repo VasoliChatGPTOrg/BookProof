@@ -1,7 +1,9 @@
 using Avalonia.Automation;
 using Avalonia.Media;
-using BookProof.App.Documents.Fonts;
-using BookProof.Core.Editing.Characters;
+using Vipl.BookProof.App.Documents.Fonts;
+using Vipl.BookProof.Core.Editing.Characters;
+
+namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {

@@ -2,10 +2,10 @@ using Avalonia.Controls.Presenters;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.VisualTree;
-using BookProof.App.Dialogs.Proofing;
+using Vipl.BookProof.App.Dialogs.Proofing;
 using NativeCodeEditor = AvaloniaEdit.TextEditor;
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {

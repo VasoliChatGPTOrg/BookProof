@@ -1,4 +1,4 @@
-namespace BookProof.App.Shell;
+namespace Vipl.BookProof.App.Shell;
 
 /// <summary>
 /// A row whose items keep their own width except one, which takes what is left and trims its text. Items after the

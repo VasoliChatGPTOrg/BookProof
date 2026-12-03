@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 internal sealed record DirectStyle( string ClassName, ImmutableSortedDictionary<string, string> Properties )
 {

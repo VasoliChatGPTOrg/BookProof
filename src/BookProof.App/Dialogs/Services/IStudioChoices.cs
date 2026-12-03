@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>Modal Save, Discard and Replace decisions that file and document commands ask before continuing.</summary>
 internal interface IStudioChoices

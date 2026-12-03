@@ -3,7 +3,7 @@ using System.Security.Cryptography;
 using System.Text;
 using DiffPlex;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 public enum ChangeKind
 {

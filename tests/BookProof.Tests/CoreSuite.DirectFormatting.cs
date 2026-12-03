@@ -1,5 +1,7 @@
 using AngleSharp.Dom;
 
+namespace Vipl.BookProof.Tests;
+
 internal sealed partial class CoreSuite
 {
     private static async Task<EditingSession> DirectFixture( string? body = null, string css = "", ( string Path, string Body )[]? additional = null )

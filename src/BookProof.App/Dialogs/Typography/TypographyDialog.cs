@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs.Typography;
+namespace Vipl.BookProof.App.Dialogs.Typography;
 
 internal sealed record TypographyDialogRequest( string Source, int Anchor, int Active, string? Language, TypographyOptions Options );
 

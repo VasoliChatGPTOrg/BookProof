@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>A book's integrity and profile findings, each the inspector rule with the ID, link, element or value it names.</summary>
 public sealed record EditFindings( IReadOnlyDictionary<( string Rule, string Value ), string> Integrity, IReadOnlyDictionary<( string Rule, string Value ), string> Profile );

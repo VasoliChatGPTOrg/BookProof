@@ -1,6 +1,6 @@
-using static BookProof.Core.InspectionRow;
+using static Vipl.BookProof.Core.InspectionRow;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 public sealed record DraftReview( long Version, Comparison? Comparison, ValidationCheck Validation );
 

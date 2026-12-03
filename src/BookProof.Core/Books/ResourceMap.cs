@@ -1,6 +1,6 @@
 using System.Collections;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Versioned resources expose immutable bytes; replacing content is the mutation boundary.</summary>
 public sealed class ResourceMap : IReadOnlyDictionary<string, ImmutableArray<byte>>

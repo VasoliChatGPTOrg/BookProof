@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Previews explicit, language-scoped author-text corrections without rewriting markup or attributes.</summary>
 public static class SourceTypography

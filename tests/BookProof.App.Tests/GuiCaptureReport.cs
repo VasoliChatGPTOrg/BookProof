@@ -4,6 +4,8 @@ using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 using Avalonia.Media.Imaging;
 
+namespace Vipl.BookProof.App.Tests;
+
 /// <summary>Writes rendered frames, their control reports and one manifest that an agent can read without a display.</summary>
 internal sealed class GuiCaptureReport
 {

@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>The styles approved for removal, and whether the user accepted that uncertain resources may still use them.</summary>
 internal sealed record UnusedStyleRemoval( ImmutableArray<string> Ids, bool AcceptUncertain );

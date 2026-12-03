@@ -4,9 +4,9 @@ using Avalonia.Layout;
 using Avalonia.Platform;
 using Avalonia.Styling;
 using System.Text.Json;
-using static BookProof.Core.WorkspaceDockingState;
+using static Vipl.BookProof.Core.WorkspaceDockingState;
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 /// <summary>The new native workspace. The mockup entry point has no book actions.</summary>
 public sealed partial class StudioWindow : Window

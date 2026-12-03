@@ -1,4 +1,4 @@
-namespace BookProof.App.Search;
+namespace Vipl.BookProof.App.Search;
 
 internal sealed record CapturedSearch( ImmutableArray<SourceSearchInput> Inputs, ImmutableDictionary<BookSide, Book> Books,
     ImmutableDictionary<BookSide, IReadOnlyDictionary<string, ImmutableArray<byte>>> Resources, string Target, ImmutableArray<string> Skipped );

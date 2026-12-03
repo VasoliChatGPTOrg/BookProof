@@ -1,4 +1,4 @@
-global using static BookProof.App.Shell.StudioControls;
+global using static Vipl.BookProof.App.Shell.StudioControls;
 
 using Avalonia.Automation;
 using Avalonia.Layout;
@@ -6,7 +6,7 @@ using Avalonia.Platform;
 using Avalonia.Threading;
 using System.Text.Json;
 
-namespace BookProof.App.Shell;
+namespace Vipl.BookProof.App.Shell;
 
 internal sealed record ViewChoice<T>( T Value, string Caption )
 {

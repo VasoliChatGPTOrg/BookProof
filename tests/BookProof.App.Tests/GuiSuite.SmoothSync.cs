@@ -1,3 +1,5 @@
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     /// <summary>Two whole navigation books in locked synchronization, the Revision leading, with both Design viewports.</summary>

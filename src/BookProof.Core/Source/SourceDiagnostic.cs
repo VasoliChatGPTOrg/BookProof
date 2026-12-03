@@ -1,6 +1,6 @@
 using System.Xml;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>A UTF-16 source range reported against one exact draft, with one-based editor coordinates.</summary>
 public sealed record SourceDiagnostic( int Offset, int Length, int Line, int Column, string Rule, string Message )

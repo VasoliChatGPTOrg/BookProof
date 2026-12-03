@@ -1,6 +1,8 @@
 using System.IO.Compression;
 using System.Text;
 
+namespace Vipl.BookProof.Tests;
+
 internal sealed partial class CoreSuite
 {
     /// <summary>An EPUB whose spine holds the given chapters, each an XHTML body.</summary>

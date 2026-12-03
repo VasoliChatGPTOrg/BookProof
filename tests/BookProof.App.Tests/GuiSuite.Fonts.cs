@@ -1,5 +1,7 @@
 using System.Xml.Linq;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     private static XElement WordSpan( string source, string word ) => XDocument.Parse( source ).Descendants()

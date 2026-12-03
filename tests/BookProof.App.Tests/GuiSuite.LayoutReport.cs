@@ -1,6 +1,8 @@
 using System.Text.Json.Nodes;
 using Avalonia.Automation;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     private void LayoutReport()

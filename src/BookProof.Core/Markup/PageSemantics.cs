@@ -1,4 +1,4 @@
-namespace BookProof.Core.Markup;
+namespace Vipl.BookProof.Core.Markup;
 
 /// <summary>Printed-page semantics shared by inspection, projection and source editing.</summary>
 public static class PageSemantics

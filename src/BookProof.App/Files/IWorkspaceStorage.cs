@@ -1,6 +1,6 @@
 using Avalonia.Platform.Storage;
 
-namespace BookProof.App.Files;
+namespace Vipl.BookProof.App.Files;
 
 /// <summary>Native file pickers and the project, EPUB and validation report writers behind file commands.</summary>
 internal interface IWorkspaceStorage

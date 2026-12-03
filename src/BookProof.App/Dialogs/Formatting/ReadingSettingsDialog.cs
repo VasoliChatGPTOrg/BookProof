@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs.Formatting;
+namespace Vipl.BookProof.App.Dialogs.Formatting;
 
 /// <summary>
 /// Reading preferences change how the book is shown on this computer and never the book. Every numeric field shows the

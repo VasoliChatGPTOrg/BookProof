@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>The book's styles a style dialog chooses from, and the style selected in the window.</summary>
 internal sealed record StyleCatalogRequest( IReadOnlyList<NamedStyle> Styles, string? SelectedStyleId );

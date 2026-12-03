@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>A project rule for matching diagnostics of one language inside the selected source scope.</summary>
 public sealed record ProofingIgnoreRule( OcrArtifact? Artifact, string Text, string? Language, ProofingScopeKind Scope,

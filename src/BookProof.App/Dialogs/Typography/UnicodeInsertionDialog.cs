@@ -2,7 +2,7 @@ using System.Globalization;
 using System.Text;
 using System.Xml;
 
-namespace BookProof.App.Dialogs.Typography;
+namespace Vipl.BookProof.App.Dialogs.Typography;
 
 internal sealed class UnicodeInsertionDialog : StudioDialog
 {

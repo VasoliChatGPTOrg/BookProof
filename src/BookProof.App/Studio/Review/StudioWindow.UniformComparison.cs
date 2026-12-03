@@ -1,7 +1,7 @@
 using Avalonia.Threading;
-using BookProof.App.Dialogs;
+using Vipl.BookProof.App.Dialogs;
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {

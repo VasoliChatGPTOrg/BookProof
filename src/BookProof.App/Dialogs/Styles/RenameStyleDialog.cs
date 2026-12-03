@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>Names one control pair for a rename prompt: the name field and its confirming button.</summary>
 internal sealed record RenameControls( string Field, string Confirm );

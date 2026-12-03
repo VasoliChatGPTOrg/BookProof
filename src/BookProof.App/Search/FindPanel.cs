@@ -2,7 +2,7 @@ using Avalonia.Automation;
 using Avalonia.Controls.Templates;
 using Avalonia.Input;
 
-namespace BookProof.App.Search;
+namespace Vipl.BookProof.App.Search;
 
 internal sealed record FindPanelResult( string Excerpt, string Location, object Target )
 {

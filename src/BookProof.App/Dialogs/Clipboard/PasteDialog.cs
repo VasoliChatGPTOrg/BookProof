@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs.Clipboard;
+namespace Vipl.BookProof.App.Dialogs.Clipboard;
 
 internal sealed class PasteDialog : StudioDialog
 {

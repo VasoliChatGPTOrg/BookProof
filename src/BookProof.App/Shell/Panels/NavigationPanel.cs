@@ -1,4 +1,4 @@
-namespace BookProof.App.Shell.Panels;
+namespace Vipl.BookProof.App.Shell.Panels;
 
 /// <summary>The navigator retains one tree, tab container and changes panel for the window lifetime.</summary>
 internal sealed class NavigationPanel

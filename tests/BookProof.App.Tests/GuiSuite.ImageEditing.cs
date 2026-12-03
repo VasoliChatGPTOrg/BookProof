@@ -2,6 +2,8 @@ using System.Xml.Linq;
 using Avalonia.Automation;
 using Avalonia.Media.Imaging;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     private const string GuiImagePng = "iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAIAAAA2iEnWAAAAEElEQVR4nGMwDi0HIgYUCgA9PgX7e7qCYAAAAABJRU5ErkJggg==";
@@ -128,7 +130,7 @@ internal sealed partial class GuiSuite
             var import = dialog.FindControl<Button>( "ImageImport" )!;
             var apply = dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, UiText.ApplyImage ) );
             import.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            WaitForUi( () => import.IsEnabled && dialog.GetVisualDescendants().OfType<TextBlock>().Any( text => text.Text == BookProof.Core.Localization.ErrorText.ImageFormatNotSupported ) );
+            WaitForUi( () => import.IsEnabled && dialog.GetVisualDescendants().OfType<TextBlock>().Any( text => text.Text == Vipl.BookProof.Core.Localization.ErrorText.ImageFormatNotSupported ) );
             Check( !apply.IsEnabled && dialog.IsVisible );
             File.WriteAllBytes( path, Convert.FromBase64String( GuiImagePng ) );
             import.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );

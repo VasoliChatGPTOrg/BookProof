@@ -1,6 +1,6 @@
 using AngleSharp.Dom;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>A printed page marker of a document: the block its text falls in, the offset in that block's text, and its label.</summary>
 public sealed record PrintedBreak( int BlockIndex, int TextOffset, string Label );

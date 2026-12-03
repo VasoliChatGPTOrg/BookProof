@@ -1,5 +1,7 @@
 using System.Globalization;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     /// <summary>Runs a check that changes the interface language, then restores the thread cultures and removes the saved choice.</summary>

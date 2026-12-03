@@ -6,7 +6,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Text;
 
-namespace BookProof.Generators.Localization;
+namespace Vipl.BookProof.Generators.Localization;
 
 /// <summary>
 /// Emits one string accessor per entry of each RESX catalog listed as an additional file with catalog metadata,

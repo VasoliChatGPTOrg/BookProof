@@ -7,6 +7,8 @@ using Microsoft.CodeAnalysis.Formatting;
 using Microsoft.CodeAnalysis.Host.Mef;
 using Microsoft.CodeAnalysis.Text;
 
+namespace Vipl.BookProof.CodeMetrics;
+
 internal static class CodeStyle
 {
     private const int MaximumFormattingPasses = 8;

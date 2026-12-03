@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Explicit normalized image coordinates, bound to the exact PDF bytes and physical page.</summary>
 public sealed record PdfReferenceRegion( string SourceHash, int Page, double X, double Y, double Width, double Height )

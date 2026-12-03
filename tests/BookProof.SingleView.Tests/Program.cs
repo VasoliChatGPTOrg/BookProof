@@ -1,5 +1,6 @@
+using Vipl.BookProof.App.Tests;
 using Avalonia.Threading;
-using BookProof.App;
+using Vipl.BookProof.App;
 
 // Renders the single-view build of the workspace at tablet, phone and desktop-browser sizes and checks its in-app dialogs.
 return HeadlessApplication.Run( "bookproof-single-view-", _ => new SingleViewSuite( args.Length == 2 && args[ 0 ] == "--capture" ? args[ 1 ] : null ).Run() );
@@ -38,7 +39,7 @@ internal sealed class SingleViewSuite( string? output )
             () =>
         {
             var ( view, host, studio ) = Open( 800, 1280 );
-            var dialog = new BookProof.App.Window
+            var dialog = new Vipl.BookProof.App.Window
             {
                 Title = "Fixture",
                 Width = 2000,
@@ -54,7 +55,7 @@ internal sealed class SingleViewSuite( string? output )
             Check( dialog.Bounds.Width <= 800 && dialog.TranslatePoint( default, host ) is { X: >= 0, Y: >= 0 }, "The dialog leaves the view: " + dialog.Bounds );
             Check( studio.IsEffectivelyVisible && host.Workspace == studio, "Opening a dialog replaced the workspace" );
             var cancelled = false;
-            void Refuse( object? sender, BookProof.App.WindowClosingEventArgs e ) => e.Cancel = cancelled = true;
+            void Refuse( object? sender, Vipl.BookProof.App.WindowClosingEventArgs e ) => e.Cancel = cancelled = true;
             dialog.Closing += Refuse;
             dialog.Close( "ignored" );
             Check( cancelled && dialog.IsOpen && !answer.IsCompleted, "A cancelled close removed the dialog" );

@@ -1,5 +1,7 @@
 using Avalonia.LogicalTree;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     private void ReferenceSourceVisibility() => Test( "Compare puts each reference in or out of view on its own, always keeps one, and a hidden reference stays attached with the comparison, sync and books unchanged",

@@ -1,6 +1,8 @@
 using Avalonia.Media;
 using Avalonia.Automation;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     private void ReadingSettingsPreview() => Test( "Reading settings show the values in use, follow the book per field, preview a whole page and apply locally without touching the book",

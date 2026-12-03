@@ -2,7 +2,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using NativeCodeEditor = AvaloniaEdit.TextEditor;
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
@@ -78,7 +78,7 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.SourceOrCaretChangedRetryGoToLineFrom;
             return;
         }
-        var target = BookProof.Core.SourceNavigation.AtLine( context.Text, choice.Line, choice.Column );
+        var target = Vipl.BookProof.Core.SourceNavigation.AtLine( context.Text, choice.Line, choice.Column );
         SelectSourceRange( context.Editor, context.Buffer, new( target.Offset, 0 ) );
         GlobalStatus.Text = UiText.Format( UiText.Source2, context.Buffer.Side, context.Buffer.Path, target.Line, target.Column );
     }
@@ -90,7 +90,7 @@ public sealed partial class StudioWindow
         var target = await Task.Run( () =>
         {
             if ( !css )
-                return BookProof.Core.SourceNavigation.MatchingTag( context.Text, caret, token );
+                return Vipl.BookProof.Core.SourceNavigation.MatchingTag( context.Text, caret, token );
             var layout = SourceLayout.Analyze( context.Text, true, token );
             return new SourceTagTarget( layout.MatchAt( caret ) ?? throw new InvalidDataException( layout.Truncated ? UiText.CSSBracketIndexingReachedItsRegionLimitUseExplicit : UiText.PlaceTheCaretOnAPairedCSSDelimiter ), UiText.PairedCSSBracket, false );
         },
@@ -108,8 +108,8 @@ public sealed partial class StudioWindow
     private async Task FollowSourceReferenceAsync( SourceContext context, BookResource resource, bool css, CancellationToken token )
     {
         var html = !context.Book.IsEpub && resource.IsContent;
-        var reference = await Task.Run( () => BookProof.Core.SourceNavigation.ReferenceAt( context.Text, context.Caret, css, html, token ), token );
-        var destination = BookProof.Core.SourceNavigation.Resolve( context.Book, context.Buffer.Path, reference.Value );
+        var reference = await Task.Run( () => Vipl.BookProof.Core.SourceNavigation.ReferenceAt( context.Text, context.Caret, css, html, token ), token );
+        var destination = Vipl.BookProof.Core.SourceNavigation.Resolve( context.Book, context.Buffer.Path, reference.Value );
         if ( !CurrentSourceContext( context ) )
         {
             GlobalStatus.Text = UiText.SourceOrCaretChangedReferenceNavigationWasNotApplied;
@@ -131,7 +131,7 @@ public sealed partial class StudioWindow
                 throw new InvalidDataException( UiText.TheTargetSourceHasAnInvalidDraftFixIt );
             }
 
-            range = await Task.Run( () => BookProof.Core.SourceNavigation.FindId( target.Text, id, !context.Book.IsEpub && targetResource.IsContent, token ), token );
+            range = await Task.Run( () => Vipl.BookProof.Core.SourceNavigation.FindId( target.Text, id, !context.Book.IsEpub && targetResource.IsContent, token ), token );
         }
         if ( !CurrentSourceContext( context ) || !target.DraftUnchanged )
         {

@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs.History;
+namespace Vipl.BookProof.App.Dialogs.History;
 
 /// <summary>The text the History dialog and the History panel show for one history snapshot.</summary>
 internal static class HistoryPresentation

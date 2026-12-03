@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Immutable source and resource identities for describing a note without touching live books or drafts.</summary>
 public sealed class FootnoteCatalog

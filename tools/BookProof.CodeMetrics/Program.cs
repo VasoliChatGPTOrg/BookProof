@@ -5,6 +5,7 @@ using System.Xml;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Text;
+using Vipl.BookProof.CodeMetrics;
 
 if ( args.FirstOrDefault() == "style" ) return await CodeStyle.RunAsync( args[ 1 .. ] );
 

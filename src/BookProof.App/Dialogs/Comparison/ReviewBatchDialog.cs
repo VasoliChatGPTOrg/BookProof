@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs.Comparison;
+namespace Vipl.BookProof.App.Dialogs.Comparison;
 
 internal sealed record ReviewBatchRequest( ReviewBatchPreview Preview, string Filters, int PendingDrafts );
 

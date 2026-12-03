@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 internal static class BookThemeStore
 {

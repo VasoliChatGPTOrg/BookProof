@@ -1,4 +1,4 @@
-namespace BookProof.App.Files;
+namespace Vipl.BookProof.App.Files;
 
 /// <summary>
 /// Why Apply drafts, Save, Export or the validation report cannot run now. Apply, Save and Export commit the same

@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>PDF alignment and manual review statements change only here, so each change advances the session version.</summary>
 public sealed partial class EditingSession

@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs.Tables;
+namespace Vipl.BookProof.App.Dialogs.Tables;
 
 internal sealed class CaptionDialog : StudioDialog
 {

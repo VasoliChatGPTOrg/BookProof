@@ -1,7 +1,7 @@
 using System.Text;
 using System.Xml.Linq;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>One owner for registering generated resources without changing existing manifest identities.</summary>
 internal static class BookAssets

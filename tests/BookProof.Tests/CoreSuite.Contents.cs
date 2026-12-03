@@ -1,6 +1,8 @@
 using System.IO.Compression;
 using System.Text;
-using BookProof.Core.Localization;
+using Vipl.BookProof.Core.Localization;
+
+namespace Vipl.BookProof.Tests;
 
 internal sealed partial class CoreSuite
 {
@@ -224,25 +226,26 @@ internal sealed partial class CoreSuite
             var book = await ContentsBook( ContentsNavigation );
             var entries = BookContents.Read( book );
             Check( BookContents.Listed( book ), "A book with a table of contents is not reported as listed" );
-            Check( BookProof.Core.ContentsNavigation.Filter( entries, " " ).SequenceEqual( [ 0, 1, 2 ] ), "An empty filter hides entries" );
-            Check( BookProof.Core.ContentsNavigation.Filter( entries, " DETAIL " ).SequenceEqual( [ 0, 1 ] ), "A match is shown without the entry it stands under" );
-            Check( BookProof.Core.ContentsNavigation.Filter( entries, "second" ).SequenceEqual( [ 2 ] ) && BookProof.Core.ContentsNavigation.Filter( entries, "absent" ).IsEmpty, "The filter does not keep exactly the matching entries" );
-            Check( BookProof.Core.ContentsNavigation.Breadcrumb( entries, 1 ).SequenceEqual( [ 0, 1 ] ) && BookProof.Core.ContentsNavigation.Breadcrumb( entries, 2 ).SequenceEqual( [ 2 ] )
-                && BookProof.Core.ContentsNavigation.Breadcrumb( entries, - 1 ).IsEmpty && BookProof.Core.ContentsNavigation.Breadcrumb( entries, 3 ).IsEmpty,
+            Check( Vipl.BookProof.Core.ContentsNavigation.Filter( entries, " " ).SequenceEqual( [ 0, 1, 2 ] ), "An empty filter hides entries" );
+            Check( Vipl.BookProof.Core.ContentsNavigation.Filter( entries, " DETAIL " ).SequenceEqual( [ 0, 1 ] ), "A match is shown without the entry it stands under" );
+            Check( Vipl.BookProof.Core.ContentsNavigation.Filter( entries, "second" ).SequenceEqual( [ 2 ] ) && Vipl.BookProof.Core.ContentsNavigation.Filter( entries, "absent" ).IsEmpty, "The filter does not keep exactly the matching entries" );
+            Check( Vipl.BookProof.Core.ContentsNavigation.Breadcrumb( entries, 1 ).SequenceEqual( [ 0, 1 ] ) && Vipl.BookProof.Core.ContentsNavigation.Breadcrumb( entries, 2 ).SequenceEqual( [ 2 ] )
+                && Vipl.BookProof.Core.ContentsNavigation.Breadcrumb( entries, - 1 ).IsEmpty && Vipl.BookProof.Core.ContentsNavigation.Breadcrumb( entries, 3 ).IsEmpty,
                 "The path to an entry is wrong" );
-            Check( BookProof.Core.ContentsNavigation.Find( entries, "a.xhtml", "detail", null ) == 1 && BookProof.Core.ContentsNavigation.Find( entries, "a.xhtml", "other", null ) == - 1, "An entry is not found by its exact place" );
-            Check( BookProof.Core.ContentsNavigation.MissingAnchors( entries, book.GetDocumentSource ).IsEmpty, "An existing target is reported missing" );
+            Check( Vipl.BookProof.Core.ContentsNavigation.Find( entries, "a.xhtml", "detail", null ) == 1 && Vipl.BookProof.Core.ContentsNavigation.Find( entries, "a.xhtml", "other", null ) == - 1,
+                "An entry is not found by its exact place" );
+            Check( Vipl.BookProof.Core.ContentsNavigation.MissingAnchors( entries, book.GetDocumentSource ).IsEmpty, "An existing target is reported missing" );
 
             var broken = await ContentsBook( ContentsNavigation.Replace( "a.xhtml#detail", "a.xhtml#gone", StringComparison.Ordinal ) );
-            Check( BookProof.Core.ContentsNavigation.MissingAnchors( BookContents.Read( broken ), broken.GetDocumentSource ).SequenceEqual( [ 1 ] ), "A missing target element is not reported" );
+            Check( Vipl.BookProof.Core.ContentsNavigation.MissingAnchors( BookContents.Read( broken ), broken.GetDocumentSource ).SequenceEqual( [ 1 ] ), "A missing target element is not reported" );
 
             // Without a table of contents the place inside a document selects the heading it stands under.
             var landmarksOnly = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>N</title></head><body><nav epub:type='landmarks'><ol><li><a href='a.xhtml'>Start</a></li></ol></nav></body></html>";
             var unlisted = await ContentsBook( landmarksOnly );
             var headings = BookContents.Read( unlisted );
             Check( !BookContents.Listed( unlisted ), "Headings are reported as a table of contents" );
-            Check( BookProof.Core.ContentsNavigation.Current( headings, "b.xhtml", null ) == 1 && BookProof.Core.ContentsNavigation.Current( headings, "b.xhtml", headings[ 2 ].SourceOffset ) == 2
-                && BookProof.Core.ContentsNavigation.Current( headings, "b.xhtml", headings[ 2 ].SourceOffset - 1 ) == 1 && BookProof.Core.ContentsNavigation.Current( headings, "extra.xhtml", 0 ) == - 1,
+            Check( Vipl.BookProof.Core.ContentsNavigation.Current( headings, "b.xhtml", null ) == 1 && Vipl.BookProof.Core.ContentsNavigation.Current( headings, "b.xhtml", headings[ 2 ].SourceOffset ) == 2
+                && Vipl.BookProof.Core.ContentsNavigation.Current( headings, "b.xhtml", headings[ 2 ].SourceOffset - 1 ) == 1 && Vipl.BookProof.Core.ContentsNavigation.Current( headings, "extra.xhtml", 0 ) == - 1,
                 "The entry being read is not the last heading at or before the place" );
 
             var history = new NavigationHistory<string>();

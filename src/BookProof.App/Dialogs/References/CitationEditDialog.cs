@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs.References;
+namespace Vipl.BookProof.App.Dialogs.References;
 
 /// <summary>
 /// Edits the records one linked citation cites: their order, additions and removals, and each record's locator, prefix, suffix and

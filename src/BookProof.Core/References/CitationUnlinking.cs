@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Which citations an unlink removes: those at the selection, those of the active document or all of the book's.</summary>
 public enum CitationUnlinkScope

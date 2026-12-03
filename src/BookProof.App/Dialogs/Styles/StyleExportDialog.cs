@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>Chooses the definitions a style library holds; the book's user styles start checked.</summary>
 internal sealed class StyleExportDialog : StyleCatalogDialog

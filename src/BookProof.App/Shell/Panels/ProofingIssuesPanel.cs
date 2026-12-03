@@ -1,6 +1,6 @@
-using BookProof.App.Dialogs.Proofing;
+using Vipl.BookProof.App.Dialogs.Proofing;
 
-namespace BookProof.App.Shell.Panels;
+namespace Vipl.BookProof.App.Shell.Panels;
 
 internal sealed class ProofingIssuesPanel
 {

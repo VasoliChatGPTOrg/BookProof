@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>How large a command is drawn where a custom ribbon group places it.</summary>
 public enum RibbonCommandSize

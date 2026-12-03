@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>
 /// Shows each library definition with its collision and lets the user choose its action. Colliding definitions start as

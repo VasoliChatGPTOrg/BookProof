@@ -1,3 +1,5 @@
+namespace Vipl.BookProof.Tests;
+
 internal sealed partial class CoreSuite
 {
     private static SourceStructureResult InlineTextSelection( string source, string first, string last )

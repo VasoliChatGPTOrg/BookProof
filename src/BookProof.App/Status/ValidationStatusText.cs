@@ -1,4 +1,4 @@
-namespace BookProof.App.Status;
+namespace Vipl.BookProof.App.Status;
 
 internal sealed record ValidationPresentation( string Detail, string Summary, string Global, bool Stale )
 {

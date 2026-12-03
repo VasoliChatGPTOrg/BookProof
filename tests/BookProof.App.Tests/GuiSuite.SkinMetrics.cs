@@ -1,5 +1,7 @@
 using Avalonia.VisualTree;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     private void SkinMetrics()
@@ -13,7 +15,7 @@ internal sealed partial class GuiSuite
             // Gallery paging arrows are the documented exception: the full-size expand button beside them reaches every card.
             static bool Measured( Button button ) => button.IsEffectivelyVisible && button.IsEffectivelyEnabled &&
                 button.TemplatedParent is not TreeViewItem && !button.Classes.Contains( "studio-gallery-page" ) &&
-                !button.GetVisualAncestors().Any( ancestor => ancestor is Avalonia.Controls.Primitives.ScrollBar or Slider or AvaloniaEdit.TextEditor or BookProof.App.Documents.DocumentFlowPanel );
+                !button.GetVisualAncestors().Any( ancestor => ancestor is Avalonia.Controls.Primitives.ScrollBar or Slider or AvaloniaEdit.TextEditor or Vipl.BookProof.App.Documents.DocumentFlowPanel );
             foreach ( var mode in new[] { "mode-edit", "mode-compare" } )
             {
                 Execute( studio, mode );
@@ -203,7 +205,7 @@ internal sealed partial class GuiSuite
                 ( "view", () => new SourceViewDialog( new( 13, 1, false ) ) ),
                 ( "line", () => new SourceLineDialog( "chapter.xhtml", [ 20, 30 ], new( 1, 1 ) ) ),
                 ( "link", () => new SourceLinkDialog( new( new( false, "" ), [ "chapter.xhtml#a" ], true ) ) ),
-                ( "page marker", () => new BookProof.App.Dialogs.Pages.PageMarkerDialog( new( false, "12", "page-12" ), true ) ),
+                ( "page marker", () => new Vipl.BookProof.App.Dialogs.Pages.PageMarkerDialog( new( false, "12", "page-12" ), true ) ),
                 ( "PDF region", () => new PdfRegionDialog( PdfReferenceRegion.Default( new string( 'a', 64 ), 1 ), 1 ) ),
                 ( "language", () => new LanguageDialog( "chapter.xhtml", SourceLanguage.Describe( ShellSource, ShellSource.IndexOf( "Text", StringComparison.Ordinal ), ShellSource.IndexOf( "Text", StringComparison.Ordinal ) ), true ) ),
                 ( "image", () => new SourceImageDialog( owner.Storage, new( new( false, "", "", "", "", "" ), null, [], true ) ) ),

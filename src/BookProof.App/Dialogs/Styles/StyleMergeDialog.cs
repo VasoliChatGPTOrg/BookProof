@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>The surviving style and the styles merged into it.</summary>
 internal sealed record StyleMergeChoice( string SurvivorId, ImmutableArray<string> MergedIds );

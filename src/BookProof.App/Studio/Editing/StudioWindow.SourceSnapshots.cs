@@ -1,6 +1,6 @@
 using NativeCodeEditor = AvaloniaEdit.TextEditor;
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 /// <summary>
 /// The state a source command reads before it awaits a dialog or background work, and the checks that decide whether

@@ -1,6 +1,6 @@
 using Avalonia.Controls.Templates;
 
-namespace BookProof.App.Dialogs.Comparison;
+namespace Vipl.BookProof.App.Dialogs.Comparison;
 
 /// <summary>A read-only evidence list; navigation returns an exact source snapshot and never applies a correction.</summary>
 internal sealed class ComparisonDetailsDialog : StudioDialog

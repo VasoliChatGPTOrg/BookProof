@@ -1,6 +1,6 @@
 using System.Xml.Linq;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Keeps optional col/colgroup metadata aligned with semantic column insertion and deletion.</summary>
 internal static class TableColumns

@@ -1,6 +1,6 @@
 using Avalonia.Layout;
 
-namespace BookProof.App.Dialogs.Languages;
+namespace Vipl.BookProof.App.Dialogs.Languages;
 
 internal sealed class LanguageDialog : StudioDialog
 {
@@ -187,6 +187,6 @@ internal sealed class LanguageDialog : StudioDialog
             throw new InvalidDataException( UiText.TheActiveProfileDoesNotPermitLanguageAttributesHere );
         }
 
-        return new( mode, mode == LanguageMode.Tag ? BookProof.Core.LanguageTag.Normalize( ( _tag.Text ?? "" ).Trim() ) : null );
+        return new( mode, mode == LanguageMode.Tag ? Vipl.BookProof.Core.LanguageTag.Normalize( ( _tag.Text ?? "" ).Trim() ) : null );
     }
 }

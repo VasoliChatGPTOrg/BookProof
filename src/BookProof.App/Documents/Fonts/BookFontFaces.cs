@@ -3,7 +3,7 @@ using System.Security.Cryptography;
 using System.Text;
 using Avalonia.Media.Fonts;
 
-namespace BookProof.App.Documents.Fonts;
+namespace Vipl.BookProof.App.Documents.Fonts;
 
 /// <summary>The faces a book embeds for one CSS family, registered under that family's name rather than the names inside the font files.</summary>
 internal sealed class BookFontCollection( Uri key ) : FontCollectionBase

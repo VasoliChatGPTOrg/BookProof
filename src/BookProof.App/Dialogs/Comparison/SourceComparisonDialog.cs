@@ -1,6 +1,6 @@
 using Avalonia.Controls.Templates;
 
-namespace BookProof.App.Dialogs.Comparison;
+namespace Vipl.BookProof.App.Dialogs.Comparison;
 
 /// <summary>One displayed row of a source comparison: a line of each side, or one line with its kind when inline.</summary>
 internal sealed record SourceComparisonRow( SourceDiffLine? Before, SourceDiffLine? After, int Line )

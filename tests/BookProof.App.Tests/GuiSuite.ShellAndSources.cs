@@ -1,3 +1,5 @@
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     private void ShellAndSources()
@@ -104,9 +106,9 @@ internal sealed partial class GuiSuite
         Test( "Application assembly no longer contains the legacy GUI",
             () =>
         {
-            Check( typeof( StudioWindow ).Assembly.GetType( "BookProof.App.MainWindow" ) is null );
+            Check( typeof( StudioWindow ).Assembly.GetType( "Vipl.BookProof.App.MainWindow" ) is null );
             Check( !Avalonia.Platform.AssetLoader.Exists( new Uri( "avares://BookProof/MainWindow.axaml" ) ) );
-            Check( Track( BookProof.App.App.CreateMainWindow( [], Scripted ) ) is StudioWindow { Mockup: false } );
+            Check( Track( Vipl.BookProof.App.App.CreateMainWindow( [], Scripted ) ) is StudioWindow { Mockup: false } );
         } );
         Test( "Long titles and resource paths remain bounded accessible and nonoverlapping across themes widths and three sources",
             () =>

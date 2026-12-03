@@ -1,3 +1,5 @@
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     /// <summary>Supplied geometries kept for commands that are not implemented yet, with the design issue that will use each one.</summary>

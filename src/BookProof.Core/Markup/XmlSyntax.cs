@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace BookProof.Core.Markup;
+namespace Vipl.BookProof.Core.Markup;
 
 /// <summary>Lexical XML markers shared by tolerant source scanners; parsers keep their own exact rules.</summary>
 internal static class XmlSyntax

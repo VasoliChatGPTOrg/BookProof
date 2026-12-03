@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text.Json;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>One recovery version: when it was written, which project it belongs to and how many drafts it holds.</summary>
 public sealed record RecoveryVersion( string Directory, DateTimeOffset Created, string? ProjectPath, string? RevisionName, int Drafts, int InvalidDrafts );

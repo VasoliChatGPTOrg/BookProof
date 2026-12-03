@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs.References;
+namespace Vipl.BookProof.App.Dialogs.References;
 
 /// <summary>The shared parts of the citation dialogs: the locator term and value fields.</summary>
 internal abstract class CitationDialog : StudioDialog

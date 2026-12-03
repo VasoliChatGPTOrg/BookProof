@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Draft updates, draft application and change correction as revision transactions.</summary>
 public sealed partial class EditingSession

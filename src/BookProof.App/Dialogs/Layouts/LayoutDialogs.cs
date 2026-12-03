@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>What a layout name is checked against: the saved layouts, the built-in names and the layout being renamed.</summary>
 internal sealed record LayoutNameRequest( IReadOnlyList<NamedWorkspaceLayout> Layouts, IReadOnlyList<string> Reserved, string? Renaming = null );

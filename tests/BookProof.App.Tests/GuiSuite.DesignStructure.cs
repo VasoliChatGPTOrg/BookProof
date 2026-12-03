@@ -1,6 +1,8 @@
 using Avalonia.Automation;
 using Avalonia.Media;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     private void DesignStructure()

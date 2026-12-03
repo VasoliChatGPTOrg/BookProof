@@ -2,7 +2,7 @@ using Avalonia.Automation;
 using Avalonia.Controls.Templates;
 using Avalonia.Layout;
 
-namespace BookProof.App.Shell.Panels;
+namespace Vipl.BookProof.App.Shell.Panels;
 
 internal sealed record PdfAnchorChoice( PageCalibration Anchor, string Label )
 {

@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Finds the trimmed keys that more than one item of a list uses, for editors that refuse repeated names or targets.</summary>
 internal static class RepeatedKeys

@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Writes a reviewed EPUB copy without replacing a known input or project.</summary>
 public static class EpubExport

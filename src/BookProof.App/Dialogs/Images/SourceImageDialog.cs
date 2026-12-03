@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace BookProof.App.Dialogs.Images;
+namespace Vipl.BookProof.App.Dialogs.Images;
 
 internal sealed record ImageDialogRequest( SourceImageTarget Target, string? Path, ImmutableArray<BookResource> Resources, bool CanSet );
 
@@ -132,6 +132,6 @@ internal sealed class SourceImageDialog : StudioDialog
             return null;
         if ( int.TryParse( field.Text, NumberStyles.None, CultureInfo.InvariantCulture, out var value ) && value > 0 )
             return value;
-        throw new InvalidDataException( BookProof.Core.Localization.ErrorText.ImageDimensionsMustBePositive );
+        throw new InvalidDataException( Vipl.BookProof.Core.Localization.ErrorText.ImageDimensionsMustBePositive );
     }
 }

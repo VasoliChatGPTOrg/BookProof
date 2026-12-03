@@ -73,6 +73,11 @@
   must yield to explicit user/saved sizes; main-window startup geometry uses typed options.
 - Group files by responsibility. StudioWindow partial declarations keep their common
   namespace; other desktop components use the namespace of their owning module.
+- Every first-party namespace starts with `Vipl.` (`Vipl.BookProof.Core`, `Vipl.BookProof.App`, …).
+  Directory.Build.props sets `RootNamespace` to `Vipl.$(MSBuildProjectName)`; a new project, namespace
+  or generator inherits or states the prefix. Assembly, package, executable and project file names,
+  `avares://BookProof/` URIs and embedded resource names keep the product name. Only top-level program
+  files stay in the global namespace. `tests/ci/test_namespaces.py` enforces this.
 - Split long LINQ chains into one operation per line with one continuation indent.
   Keep short chains inline when they are easy to read.
 - Apply .editorconfig when editing C#. GitHub runs the repository style check.

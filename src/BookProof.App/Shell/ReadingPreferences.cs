@@ -1,7 +1,7 @@
 using System.Text.Json;
 using Avalonia.Media;
 
-namespace BookProof.App.Shell;
+namespace Vipl.BookProof.App.Shell;
 
 internal enum ReadingScheme
 {

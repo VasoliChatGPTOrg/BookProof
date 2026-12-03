@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace BookProof.App.Dialogs.Tables;
+namespace Vipl.BookProof.App.Dialogs.Tables;
 
 internal sealed class SourceTableDialog : StudioDialog
 {
@@ -79,7 +79,7 @@ internal sealed class SourceTableDialog : StudioDialog
             !int.TryParse( _columns.Text, NumberStyles.None, CultureInfo.InvariantCulture, out columns ) || rows < 1 || columns < 1 ||
             rows > TableGeometry.MaximumRows || columns > TableGeometry.MaximumColumnSpan || ( long ) rows * columns > TableGeometry.MaximumGridSlots ) )
         {
-            _status.Text = BookProof.Core.Localization.ErrorText.TableCreationRangeInvalid;
+            _status.Text = Vipl.BookProof.Core.Localization.ErrorText.TableCreationRangeInvalid;
             return;
         }
         Close( new TableEdit( action.Operation, rows, columns, _caption.Text ?? "", _headers.IsChecked == true ) );

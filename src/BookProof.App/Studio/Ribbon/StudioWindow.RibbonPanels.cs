@@ -1,7 +1,7 @@
-using BookProof.App.Shell.Panels;
-using static BookProof.Core.WorkspaceDockingState;
+using Vipl.BookProof.App.Shell.Panels;
+using static Vipl.BookProof.Core.WorkspaceDockingState;
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {

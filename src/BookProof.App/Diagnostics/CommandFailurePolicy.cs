@@ -1,6 +1,6 @@
 using System.Xml;
 
-namespace BookProof.App.Diagnostics;
+namespace Vipl.BookProof.App.Diagnostics;
 
 internal interface ICrashReports
 {

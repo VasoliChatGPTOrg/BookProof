@@ -1,8 +1,8 @@
 using Avalonia.Automation;
 using Avalonia.Controls.Templates;
-using BookProof.App.Review.Overview;
+using Vipl.BookProof.App.Review.Overview;
 
-namespace BookProof.App.Review;
+namespace Vipl.BookProof.App.Review;
 
 internal enum ChangeFilter
 {

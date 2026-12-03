@@ -1,5 +1,7 @@
 using System.Text.Json;
-using ErrorText = BookProof.Core.Localization.ErrorText;
+using ErrorText = Vipl.BookProof.Core.Localization.ErrorText;
+
+namespace Vipl.BookProof.Tests;
 
 internal sealed partial class CoreSuite
 {

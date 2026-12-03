@@ -2,7 +2,7 @@ using System.Collections.ObjectModel;
 using System.Text;
 using AngleSharp.Dom;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 public sealed partial class TextProjection
 {

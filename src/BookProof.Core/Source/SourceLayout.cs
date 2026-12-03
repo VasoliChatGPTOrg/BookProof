@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 public sealed record SourceFoldRange( int Offset, int Length, string Label, int HeaderOffset );
 

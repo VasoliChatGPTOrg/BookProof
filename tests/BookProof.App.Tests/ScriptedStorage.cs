@@ -1,5 +1,7 @@
 using Avalonia.Platform.Storage;
 
+namespace Vipl.BookProof.App.Tests;
+
 /// <summary>Replaces individual pickers and writers for one test window and uses the native storage for the rest.</summary>
 internal sealed class ScriptedStorage : IWorkspaceStorage
 {

@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs.Notes;
+namespace Vipl.BookProof.App.Dialogs.Notes;
 
 internal sealed class FootnoteDialog : StudioDialog
 {

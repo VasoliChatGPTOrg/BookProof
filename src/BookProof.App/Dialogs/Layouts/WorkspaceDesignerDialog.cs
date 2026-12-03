@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>
 /// What the ribbon editor works on: the definition, the commands it may place, the built-in tabs the workspace's kind

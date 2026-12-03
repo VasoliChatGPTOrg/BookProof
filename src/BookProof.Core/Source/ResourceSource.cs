@@ -3,7 +3,7 @@ using System.Xml.Linq;
 using AngleSharp.Css.Dom.Events;
 using AngleSharp.Css.Parser;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 internal enum ResourceSyntax
 {

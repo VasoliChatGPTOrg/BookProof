@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs.Formatting;
+namespace Vipl.BookProof.App.Dialogs.Formatting;
 
 /// <summary>The new style's name and the local properties the user checked for it.</summary>
 internal sealed record StyleFromSelectionChoice( string Name, ImmutableDictionary<string, string> Properties );

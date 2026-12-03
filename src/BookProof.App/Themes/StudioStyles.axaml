@@ -1,4 +1,4 @@
-<Styles xmlns:overview="using:BookProof.App.Review.Overview" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:documents="clr-namespace:BookProof.App.Documents" xmlns:editing="clr-namespace:BookProof.App.Editing" xmlns:edit="clr-namespace:AvaloniaEdit;assembly=AvaloniaEdit" xmlns:shell="clr-namespace:BookProof.App.Shell">
+<Styles xmlns:overview="using:Vipl.BookProof.App.Review.Overview" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:documents="clr-namespace:Vipl.BookProof.App.Documents" xmlns:editing="clr-namespace:Vipl.BookProof.App.Editing" xmlns:edit="clr-namespace:AvaloniaEdit;assembly=AvaloniaEdit" xmlns:shell="clr-namespace:Vipl.BookProof.App.Shell">
   <Styles.Resources>
     <ResourceDictionary>
       <ResourceDictionary.ThemeDictionaries>

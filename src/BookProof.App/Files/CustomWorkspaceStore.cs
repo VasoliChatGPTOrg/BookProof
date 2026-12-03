@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace BookProof.App.Files;
+namespace Vipl.BookProof.App.Files;
 
 /// <summary>
 /// The person's custom workspaces, kept beside the other preferences so every project can open them. A missing or

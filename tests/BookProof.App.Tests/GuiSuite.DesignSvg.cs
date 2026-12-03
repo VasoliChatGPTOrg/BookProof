@@ -2,7 +2,9 @@ using System.Text;
 using Avalonia.Automation;
 using Avalonia.Media.Imaging;
 using SkiaSharp;
-using BookProof.App.Documents.Images;
+using Vipl.BookProof.App.Documents.Images;
+
+namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {

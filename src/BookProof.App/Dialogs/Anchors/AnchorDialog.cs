@@ -1,6 +1,6 @@
 using System.Xml;
 
-namespace BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>Asks for a new anchor's ID and refuses an ID the resource already uses before the user confirms.</summary>
 internal sealed class AnchorDialog : StudioDialog

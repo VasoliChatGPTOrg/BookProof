@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Immutable source facts for draft/history dialogs; syntax status does not claim profile validation.</summary>
 public sealed record SourceEditState( BookSide Side, string Path, bool ReadOnly, bool Modified, string? Error,

@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>
 /// Inserts a thematic break at a block boundary. A caret inside paragraph text splits the paragraph: the first part keeps

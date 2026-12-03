@@ -1,8 +1,8 @@
 using System.Runtime.InteropServices;
 using Avalonia.Platform.Storage;
-using ErrorText = BookProof.Core.Localization.ErrorText;
+using ErrorText = Vipl.BookProof.Core.Localization.ErrorText;
 
-namespace BookProof.App.Files;
+namespace Vipl.BookProof.App.Files;
 
 /// <summary>Uses the window's native storage provider for paths and the Core writers for atomic output.</summary>
 internal sealed class WorkspaceStorage : IWorkspaceStorage

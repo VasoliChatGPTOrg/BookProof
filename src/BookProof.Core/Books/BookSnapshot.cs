@@ -1,7 +1,7 @@
 using System.IO.Compression;
 using System.Text;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 internal sealed class BookSnapshot
 {

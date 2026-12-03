@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs.Formatting;
+namespace Vipl.BookProof.App.Dialogs.Formatting;
 
 internal sealed class StyleUpdateDialog( StyleUpdatePreview preview ) : CssPropertyDialog(
     UiText.Format( UiText.UpdateStyleToMatchSelection, preview.Name ),

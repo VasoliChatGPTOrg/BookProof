@@ -1,4 +1,4 @@
-namespace BookProof.App.Shell.Panels;
+namespace Vipl.BookProof.App.Shell.Panels;
 
 /// <summary>Creates the document hosts and tab containers before their contents are composed.</summary>
 internal sealed class DocumentSurface

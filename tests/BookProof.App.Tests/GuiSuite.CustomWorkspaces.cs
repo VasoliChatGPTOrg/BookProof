@@ -1,5 +1,7 @@
 using Avalonia.LogicalTree;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     private void CustomWorkspaceWorkflow() => Test( "A workspace is exported and imported as a whole, kept with the preferences, opened from the picker without touching drafts, and a collision, a cancelled choice or a bad file changes nothing it should not",
@@ -116,8 +118,8 @@ internal sealed partial class GuiSuite
         }
 
         Refused( CustomWorkspaceFile.Serialize( desk ).Replace( "\"initialTab\": \"my-tools\"", "\"initialTab\": \"Home\"", StringComparison.Ordinal ),
-            BookProof.Core.Localization.ErrorText.Format( BookProof.Core.Localization.ErrorText.WorkspaceInitialTabNotOffered, "Home" ) );
-        Refused( "{ not a workspace", BookProof.Core.Localization.ErrorText.TheWorkspaceFileCannotBeRead );
+            Vipl.BookProof.Core.Localization.ErrorText.Format( Vipl.BookProof.Core.Localization.ErrorText.WorkspaceInitialTabNotOffered, "Home" ) );
+        Refused( "{ not a workspace", Vipl.BookProof.Core.Localization.ErrorText.TheWorkspaceFileCannotBeRead );
 
         File.Delete( store );
         studio.CloseTestSession();

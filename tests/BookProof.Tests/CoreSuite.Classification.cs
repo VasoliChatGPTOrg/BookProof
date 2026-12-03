@@ -1,5 +1,7 @@
 using System.Text;
 
+namespace Vipl.BookProof.Tests;
+
 internal sealed partial class CoreSuite
 {
     /// <summary>The observations between two one-chapter books whose texts match, after checking that no editable text hunk appeared.</summary>

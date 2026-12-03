@@ -1,6 +1,6 @@
 using Avalonia.Layout;
 
-namespace BookProof.App.Shell.Panels;
+namespace Vipl.BookProof.App.Shell.Panels;
 
 /// <summary>The correction tab and its editors have one construction-time owner.</summary>
 internal sealed class CorrectionPanel

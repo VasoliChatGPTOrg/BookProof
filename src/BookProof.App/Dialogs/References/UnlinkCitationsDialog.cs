@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs.References;
+namespace Vipl.BookProof.App.Dialogs.References;
 
 /// <summary>
 /// Previews which citation associations an unlink removes in the chosen scope and confirms it. The citation text, bibliography and

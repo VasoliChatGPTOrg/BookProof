@@ -1,6 +1,8 @@
 using Avalonia.Automation;
 using Avalonia.LogicalTree;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     private const string StylesPanelChapter = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Styles</title><style>.prose { font-style: italic; }</style></head><body>"
@@ -244,11 +246,11 @@ internal sealed partial class GuiSuite
             var body = BookStyles.DisplayName( BookStyles.Catalog( studio.Session.Project.After! ).Single( style => style.Id == BookStyles.BodyId ) );
             studio.DialogAnswers.RenameStyle = _ => Task.FromResult<string?>( body.ToUpperInvariant() );
             Execute( studio, "rename-style:" + lead.Id );
-            Check( studio.GlobalStatus.Text!.Contains( BookProof.Core.Localization.ErrorText.Format( BookProof.Core.Localization.ErrorText.StyleNameAlreadyUsed, body.ToUpperInvariant() ) )
+            Check( studio.GlobalStatus.Text!.Contains( Vipl.BookProof.Core.Localization.ErrorText.Format( Vipl.BookProof.Core.Localization.ErrorText.StyleNameAlreadyUsed, body.ToUpperInvariant() ) )
                 && Preserved( studio.Session.Project.After!, baseline ),
                 "A name collision was not refused: " + studio.GlobalStatus.Text );
             Execute( studio, "rename-style:class:prose" );
-            Check( studio.GlobalStatus.Text!.Contains( BookProof.Core.Localization.ErrorText.Format( BookProof.Core.Localization.ErrorText.BookClassStylesCannotBeRenamed, "prose" ) )
+            Check( studio.GlobalStatus.Text!.Contains( Vipl.BookProof.Core.Localization.ErrorText.Format( Vipl.BookProof.Core.Localization.ErrorText.BookClassStylesCannotBeRenamed, "prose" ) )
                 && Preserved( studio.Session.Project.After!, baseline ),
                 "A book class was renamed: " + studio.GlobalStatus.Text );
 
@@ -303,7 +305,7 @@ internal sealed partial class GuiSuite
             studio.DialogAnswers.StyleReplacement = _ => Task.FromResult<StyleReplacementChoice?>( new( "class:prose", lead.Id, null ) );
             Execute( studio, "replace-style" );
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == linked && buffer.Draft.Contains( "Drafted" ) && buffer.Modified
-                && studio.GlobalStatus.Text!.Contains( BookProof.Core.Localization.ErrorText.Format( BookProof.Core.Localization.ErrorText.StyleReplacementBlockedByDrafts, "book.xhtml" ) ),
+                && studio.GlobalStatus.Text!.Contains( Vipl.BookProof.Core.Localization.ErrorText.Format( Vipl.BookProof.Core.Localization.ErrorText.StyleReplacementBlockedByDrafts, "book.xhtml" ) ),
                 "A replacement went through a document with a pending draft: " + studio.GlobalStatus.Text );
             studio.CloseTestSession();
         } );
@@ -411,7 +413,7 @@ internal sealed partial class GuiSuite
             var undoDepth = studio.Session.HistoryCount;
             File.WriteAllText( path, "{ \"version\": 1, \"styles\": [ { \"id\": \"\" } ] }" );
             Execute( studio, "import-styles" );
-            Check( studio.GlobalStatus.Text!.Contains( BookProof.Core.Localization.ErrorText.TheStyleLibraryCannotBeRead ) || studio.GlobalStatus.Text.Contains( BookProof.Core.Localization.ErrorText.Format( BookProof.Core.Localization.ErrorText.StyleNameAndIdLimits, BookStyles.MaximumNameLength ) ),
+            Check( studio.GlobalStatus.Text!.Contains( Vipl.BookProof.Core.Localization.ErrorText.TheStyleLibraryCannotBeRead ) || studio.GlobalStatus.Text.Contains( Vipl.BookProof.Core.Localization.ErrorText.Format( Vipl.BookProof.Core.Localization.ErrorText.StyleNameAndIdLimits, BookStyles.MaximumNameLength ) ),
                 "An invalid library was not refused: " + studio.GlobalStatus.Text );
             Check( Preserved( studio.Session.Project.After!, baseline ) && studio.Session.HistoryCount == undoDepth, "An invalid library changed the book" );
 

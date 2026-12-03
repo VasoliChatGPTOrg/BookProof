@@ -1,4 +1,4 @@
-namespace BookProof.App.Shell;
+namespace Vipl.BookProof.App.Shell;
 
 internal static class StudioLayout
 {

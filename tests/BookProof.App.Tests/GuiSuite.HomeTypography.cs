@@ -1,5 +1,7 @@
 using System.Xml.Linq;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     private const string TypographySource = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Marks</title></head><body><p>Say <em>hello</em> now</p></body></html>";

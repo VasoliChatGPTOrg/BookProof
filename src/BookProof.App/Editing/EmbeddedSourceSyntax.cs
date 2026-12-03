@@ -1,6 +1,6 @@
 using System.Xml.Linq;
 
-namespace BookProof.App.Editing;
+namespace Vipl.BookProof.App.Editing;
 
 /// <summary>Extends AvaloniaEdit's bundled grammars while keeping line-based highlighting and span state.</summary>
 internal static class EmbeddedSourceSyntax

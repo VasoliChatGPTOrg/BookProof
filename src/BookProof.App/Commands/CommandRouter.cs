@@ -1,6 +1,6 @@
 using Avalonia.Input;
 
-namespace BookProof.App.Commands;
+namespace Vipl.BookProof.App.Commands;
 
 /// <summary>The emphasis every placed control of a command shares.</summary>
 internal enum CommandTone

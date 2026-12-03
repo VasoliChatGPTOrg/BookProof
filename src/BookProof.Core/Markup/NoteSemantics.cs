@@ -1,4 +1,4 @@
-namespace BookProof.Core.Markup;
+namespace Vipl.BookProof.Core.Markup;
 
 /// <summary>EPUB and accessibility vocabulary shared by inspection and source note editing.</summary>
 public static class NoteSemantics

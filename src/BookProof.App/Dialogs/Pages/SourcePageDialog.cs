@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>The source pages of the book being read and the page the reading place is on, or -1 before the first page.</summary>
 internal sealed record SourcePageRequest( SourcePageSet Set, int Current );

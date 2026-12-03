@@ -1,4 +1,4 @@
-namespace BookProof.App.Shell.Panels;
+namespace Vipl.BookProof.App.Shell.Panels;
 
 /// <summary>The Styles tab gallery and the Home quick gallery of one style catalog, with every command control they hold.</summary>
 internal sealed record StyleGalleryPresentation( Control Content, Control Quick, ImmutableArray<( string Id, Control Control )> Commands );

@@ -1,7 +1,7 @@
 using Avalonia.Automation;
 using System.Text.Json;
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {

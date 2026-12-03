@@ -1,4 +1,4 @@
-namespace BookProof.App.Review;
+namespace Vipl.BookProof.App.Review;
 
 /// <summary>Localized locations shared by change cards and the view-only overview.</summary>
 internal static class ChangeDescriptions

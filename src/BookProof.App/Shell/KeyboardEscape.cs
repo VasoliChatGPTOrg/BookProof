@@ -3,7 +3,7 @@ using Avalonia.Interactivity;
 using Avalonia.VisualTree;
 using SourceTextArea = AvaloniaEdit.Editing.TextArea;
 
-namespace BookProof.App.Shell;
+namespace Vipl.BookProof.App.Shell;
 
 /// <summary>
 /// Ctrl+Tab and Ctrl+Shift+Tab move focus out of controls that keep Tab for indentation, such as the Code editors,

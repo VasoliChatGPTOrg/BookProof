@@ -1,7 +1,9 @@
-using BookProof.App.Shell.Ribbon;
+using Vipl.BookProof.App.Shell.Ribbon;
 using Avalonia.LogicalTree;
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
+
+namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {

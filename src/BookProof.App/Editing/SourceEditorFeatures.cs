@@ -4,9 +4,9 @@ using TextEditor = AvaloniaEdit.TextEditor;
 using AvaloniaEdit.Document;
 using AvaloniaEdit.Folding;
 using AvaloniaEdit.Rendering;
-using BookProof.App.Shell.Geometry;
+using Vipl.BookProof.App.Shell.Geometry;
 
-namespace BookProof.App.Editing;
+namespace Vipl.BookProof.App.Editing;
 
 /// <summary>Owns disposable, view-only analysis and decoration for one native source editor.</summary>
 internal sealed class SourceEditorFeatures : IBackgroundRenderer, IDisposable

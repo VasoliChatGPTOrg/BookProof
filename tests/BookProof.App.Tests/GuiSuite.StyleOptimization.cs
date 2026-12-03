@@ -1,5 +1,7 @@
 using System.Xml.Linq;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     private ( StudioWindow Studio, Book Committed, AvaloniaEdit.TextEditor Editor, string Source ) OptimizationCodeWorkspace()

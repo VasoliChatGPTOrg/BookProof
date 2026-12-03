@@ -1,7 +1,7 @@
 using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Where the pages of the printed source come from: the book's page list, its page markers alone, or nowhere.</summary>
 public enum SourcePageOrigin

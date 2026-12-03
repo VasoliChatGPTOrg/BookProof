@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 public sealed record ScriptFinding( string Word, SourceTextRange Range, string Scripts, string? Suggestion );
 

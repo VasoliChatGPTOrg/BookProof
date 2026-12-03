@@ -1,4 +1,4 @@
-namespace BookProof.App.Dialogs.Recovery;
+namespace Vipl.BookProof.App.Dialogs.Recovery;
 
 /// <summary>What the user decided about the recovery versions of workspaces that ended without closing.</summary>
 internal enum RecoveryAction

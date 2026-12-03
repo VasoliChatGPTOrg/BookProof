@@ -1,4 +1,4 @@
-namespace BookProof.App.Workspace;
+namespace Vipl.BookProof.App.Workspace;
 
 /// <summary>The positions a synchronization moves other sources to, the PDF page it shows and why any member stays put.</summary>
 internal sealed record SyncPlan( IReadOnlyList<NavigationTarget> Targets, int? PdfPage, IReadOnlyList<string> Messages );

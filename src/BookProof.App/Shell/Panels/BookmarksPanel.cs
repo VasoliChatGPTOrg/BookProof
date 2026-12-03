@@ -1,4 +1,4 @@
-namespace BookProof.App.Shell.Panels;
+namespace Vipl.BookProof.App.Shell.Panels;
 
 /// <summary>
 /// The bookmarks tool: the reading progress, a filter and the project's bookmarks in the order they were added. The

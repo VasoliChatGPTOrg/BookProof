@@ -1,8 +1,8 @@
-using static BookProof.Core.WorkspaceDockingState;
+using static Vipl.BookProof.Core.WorkspaceDockingState;
 using Avalonia.Input;
 using Avalonia.Threading;
 
-namespace BookProof.App;
+namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {

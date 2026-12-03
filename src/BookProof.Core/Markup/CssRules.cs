@@ -1,7 +1,7 @@
 using AngleSharp.Css.Dom;
 using System.Globalization;
 
-namespace BookProof.Core.Markup;
+namespace Vipl.BookProof.Core.Markup;
 
 internal static class CssRules
 {

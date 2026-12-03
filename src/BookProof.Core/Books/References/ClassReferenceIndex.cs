@@ -1,7 +1,7 @@
 using System.Text;
 using System.Xml;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>Immutable resource facts survive snapshots; a later edit reparses only changed markup.</summary>
 internal sealed class ClassReferenceIndex

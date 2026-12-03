@@ -1,5 +1,7 @@
 using CultureInfo = System.Globalization.CultureInfo;
 
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     private void ReviewBatchChecks()

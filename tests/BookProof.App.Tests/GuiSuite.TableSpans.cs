@@ -1,3 +1,5 @@
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     /// <summary>A revision with one source document open in the code editor, the caret inside the marker and the source as opened.</summary>

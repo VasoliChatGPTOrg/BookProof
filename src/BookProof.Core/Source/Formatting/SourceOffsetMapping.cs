@@ -1,6 +1,6 @@
 using DiffPlex;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>
 /// Line anchors retain unchanged CSS rules; character refinement is bounded within each changed region. The mapped sources are

@@ -1,4 +1,4 @@
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 /// <summary>
 /// The rules for replacing a binary image or font at its own path. Its references, manifest entry and media type stay
