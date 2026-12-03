@@ -59,6 +59,8 @@ internal interface IStudioDialogs
     /// <summary>The confirmed index term, or null when cancelled.</summary>
     Task<string?> IndexEntryAsync( Window owner, SourceIndexTarget target );
 
+    Task<AccessibilityFinding?> AccessibilityFindingsAsync( Window owner, IReadOnlyList<AccessibilityFinding> findings );
+
     Task<CitationItem[]?> CitationLinkAsync( Window owner, CitationLinkTarget target, IReadOnlyList<BibliographicItem> records );
 
     Task<CitationItem[]?> CitationEditAsync( Window owner, CitationOccurrence occurrence, IReadOnlyList<BibliographicItem> records );

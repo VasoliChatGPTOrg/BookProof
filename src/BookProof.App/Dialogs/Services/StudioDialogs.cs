@@ -47,6 +47,9 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<string?> IndexEntryAsync( Window owner, SourceIndexTarget target ) => new IndexEntryDialog( target ).ShowDialog<string?>( owner );
 
+    public Task<AccessibilityFinding?> AccessibilityFindingsAsync( Window owner, IReadOnlyList<AccessibilityFinding> findings )
+        => new BookProof.App.Dialogs.Validation.AccessibilityFindingsDialog( findings ).ShowDialog<AccessibilityFinding?>( owner );
+
     public Task<CitationItem[]?> CitationLinkAsync( Window owner, CitationLinkTarget target, IReadOnlyList<BibliographicItem> records )
         => new BookProof.App.Dialogs.References.CitationLinkDialog( target, records ).ShowDialog<CitationItem[]?>( owner );
 

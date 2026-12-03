@@ -7983,4 +7983,55 @@ Predlog: {4}</value>
   <data name="CitationEdited" xml:space="preserve">
     <value>„{0}“ sada citira {1} zapisa; tekst je nepromenjen.</value>
   </data>
+  <data name="RibbonAccessibilityAudit" xml:space="preserve">
+    <value>Provera pristupačnosti</value>
+  </data>
+  <data name="AccessibilityAuditSummary" xml:space="preserve">
+    <value>Provera pristupačnosti: grešaka {0}, upozorenja {1}.</value>
+  </data>
+  <data name="NoAccessibilityFindings" xml:space="preserve">
+    <value>U XHTML-u knjige nema nalaza pristupačnosti.</value>
+  </data>
+  <data name="AccessibilityAuditLimits" xml:space="preserve">
+    <value>Nalazi navode šta nedostaje i gde; nijedan opis se ne izmišlja. Kontrast boja se ne proverava.</value>
+  </data>
+  <data name="AccessibilityFindingLine" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3}</value>
+  </data>
+  <data name="AccessibilityError" xml:space="preserve">
+    <value>Greška</value>
+  </data>
+  <data name="AccessibilityWarning" xml:space="preserve">
+    <value>Upozorenje</value>
+  </data>
+  <data name="AccessibilityMissingBookLanguage" xml:space="preserve">
+    <value>Paket ne navodi jezik knjige</value>
+  </data>
+  <data name="AccessibilityMissingDocumentLanguage" xml:space="preserve">
+    <value>Dokument ne navodi jezik</value>
+  </data>
+  <data name="AccessibilityImageWithoutAlternative" xml:space="preserve">
+    <value>Slika bez alternativnog teksta</value>
+  </data>
+  <data name="AccessibilitySvgWithoutName" xml:space="preserve">
+    <value>SVG bez naslova ili oznake</value>
+  </data>
+  <data name="AccessibilityEmptyHeading" xml:space="preserve">
+    <value>Prazan naslov</value>
+  </data>
+  <data name="AccessibilitySkippedHeadingLevel" xml:space="preserve">
+    <value>Naslov preskače nivo</value>
+  </data>
+  <data name="AccessibilityDuplicateHeading" xml:space="preserve">
+    <value>Ponovljen naslov na istom nivou</value>
+  </data>
+  <data name="AccessibilityLinkWithoutText" xml:space="preserve">
+    <value>Veza bez teksta</value>
+  </data>
+  <data name="AccessibilityTableWithoutHeaders" xml:space="preserve">
+    <value>Tabela bez zaglavlja</value>
+  </data>
+  <data name="AccessibilityFindingsStale" xml:space="preserve">
+    <value>Knjiga je izmenjena posle provere; pokrenite je ponovo.</value>
+  </data>
 </root>

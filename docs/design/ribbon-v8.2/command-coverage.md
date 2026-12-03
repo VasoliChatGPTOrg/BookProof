@@ -12,7 +12,7 @@ changes nothing; it is declared in `Commands/RibbonGaps.cs` and leaves that list
 | Styles | Groups and commands; gallery behavior pending #374 | 12 | 0 |
 | Design | Groups and commands; Apply and Preview stay until #375 | 13 | 0 |
 | Insert | Complete | 11 | 0 |
-| EPUB | Drafts, Structure and Package as icon grids; Source and Validation as V7.1 | 14 | 0 |
+| EPUB | Drafts, Structure and Package as icon grids; Source and Validation as V7.1 | 15 | 0 |
 | Review | Dictionaries and Text cleanup as icon grids; other groups as V7.1 | 19 | 0 |
 | References | Complete | 14 | 8 |
 
@@ -139,6 +139,7 @@ and the theme list from Design (Theme properties); the former Manage styles menu
 | Structure / Spine order | `file-move-up`, `file-move-down` | Document selected | `StudioWindow.WorkspaceRibbon` | Implemented |
 | Package / Metadata, Book language, Identifiers | `metadata` | Book | `StudioWindow.WorkspaceRibbon` | Implemented |
 | Package / Cover, Manifest, Resources | `book-cover`, `edit-manifest`, `focus-book` | Book | `StudioWindow.WorkspaceRibbon` | Implemented |
+| Validation / Accessibility audit | `accessibility-audit` | Revision | `StudioWindow.AccessibilityAudit` | Implemented, #468 |
 
 ## Review (migrated groups)
 

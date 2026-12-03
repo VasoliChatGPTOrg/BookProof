@@ -364,6 +364,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "link-citation", LinkExistingCitationAsync, LinkCitationUnavailable );
         _commandRouter.Register( "unlink-citations", UnlinkCitationsAsync, UnlinkCitationsUnavailable );
         _commandRouter.Register( "edit-citation", EditCitationAsync, EditCitationUnavailable );
+        _commandRouter.Register( "accessibility-audit", AuditAccessibilityAsync, RevisionUnavailable );
         _commandRouter.Register( "command-search", () => ShowCommandSearchAsync() );
         _commandRouter.Register( "search-everywhere", () => ShowCommandSearchAsync( SearchCategory.All ) );
         _commandRouter.VerifyCatalog( Commands.Keys );

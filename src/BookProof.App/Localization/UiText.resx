@@ -7983,4 +7983,55 @@ Suggestion: {4}</value>
   <data name="CitationEdited" xml:space="preserve">
     <value>Updated “{0}” to cite {1} record(s); the text is unchanged.</value>
   </data>
+  <data name="RibbonAccessibilityAudit" xml:space="preserve">
+    <value>Accessibility audit</value>
+  </data>
+  <data name="AccessibilityAuditSummary" xml:space="preserve">
+    <value>Accessibility audit: {0} error(s), {1} warning(s).</value>
+  </data>
+  <data name="NoAccessibilityFindings" xml:space="preserve">
+    <value>No accessibility findings in the book's XHTML.</value>
+  </data>
+  <data name="AccessibilityAuditLimits" xml:space="preserve">
+    <value>Findings name what is missing and where; no description is invented. Color contrast is not checked.</value>
+  </data>
+  <data name="AccessibilityFindingLine" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3}</value>
+  </data>
+  <data name="AccessibilityError" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="AccessibilityWarning" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="AccessibilityMissingBookLanguage" xml:space="preserve">
+    <value>The package declares no book language</value>
+  </data>
+  <data name="AccessibilityMissingDocumentLanguage" xml:space="preserve">
+    <value>The document declares no language</value>
+  </data>
+  <data name="AccessibilityImageWithoutAlternative" xml:space="preserve">
+    <value>Image without alternative text</value>
+  </data>
+  <data name="AccessibilitySvgWithoutName" xml:space="preserve">
+    <value>SVG without a title or label</value>
+  </data>
+  <data name="AccessibilityEmptyHeading" xml:space="preserve">
+    <value>Empty heading</value>
+  </data>
+  <data name="AccessibilitySkippedHeadingLevel" xml:space="preserve">
+    <value>Heading skips a level</value>
+  </data>
+  <data name="AccessibilityDuplicateHeading" xml:space="preserve">
+    <value>Repeated heading at the same level</value>
+  </data>
+  <data name="AccessibilityLinkWithoutText" xml:space="preserve">
+    <value>Link without text</value>
+  </data>
+  <data name="AccessibilityTableWithoutHeaders" xml:space="preserve">
+    <value>Table without header cells</value>
+  </data>
+  <data name="AccessibilityFindingsStale" xml:space="preserve">
+    <value>The book changed after the audit; run it again.</value>
+  </data>
 </root>

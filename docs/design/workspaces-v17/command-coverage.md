@@ -68,6 +68,15 @@ The reading contents and the bookmarks belong to every workspace. Navigation nev
 | Bookmarks panel / filter, state (exact, moved, ambiguous, missing), reading progress | `bookmark-add`, `bookmark-go`, `bookmark-remove` | A book is open | `StudioWindow.Bookmarks`, `Core/Workspace/BookBookmarks`, `Core/Workspace/ReadingProgress` | Implemented, [#437](https://github.com/VasoliChatGPTOrg/BookProof/issues/437) |
 | Bookmarks panel / Rename bookmark | `bookmark-rename` | A bookmark is selected | `StudioWindow.Bookmarks` | Implemented, #437 |
 
+## Accessibility
+
+The audit reads the revision's XHTML, including valid drafts, and changes nothing. Its findings name what is missing at an exact
+element; they never invent alternative text. Color contrast is not audited because rendered colors are not computed.
+
+| Group / control | Stable ID | Eligibility | Production owner | Status and issue |
+| --- | --- | --- | --- | --- |
+| EPUB / Validation / Accessibility audit: book and document language, image alternatives, SVG names, empty, skipped and repeated headings, links without text, tables without headers; Go to the exact element | `accessibility-audit` | A revision is open | `StudioWindow.AccessibilityAudit`, `Core/Review/Accessibility/AccessibilityAudit` | Implemented, [#468](https://github.com/VasoliChatGPTOrg/BookProof/issues/468); contrast not computed |
+
 ## Verification
 
 | Evidence | Test |

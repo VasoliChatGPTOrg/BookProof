@@ -99,6 +99,7 @@ public static class MarkupAttributes
     public const string AriaLabel = "aria-label";
     public const string AriaLabelledby = "aria-labelledby";
     public const string AriaDescribedby = "aria-describedby";
+    public const string AriaHidden = "aria-hidden";
     public const string Xmlns = "xmlns";
     public const string XmlnsEpub = "xmlns:epub";
     public const string Type = "type";

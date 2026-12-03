@@ -4,6 +4,9 @@ namespace BookProof.Core.Markup;
 
 public static class HtmlGrammar
 {
+    /// <summary>ARIA roles that remove an element's own semantics, such as a decorative image.</summary>
+    public static ImmutableArray<string> PresentationRoles { get; } = [ "presentation", "none" ];
+
     public static ImmutableArray<string> Headings { get; } = [ HtmlTags.Heading1, HtmlTags.Heading2, HtmlTags.Heading3, HtmlTags.Heading4, HtmlTags.Heading5, HtmlTags.Heading6 ];
     public static ImmutableArray<string> EditableInline { get; } = [
         HtmlTags.Span,
