@@ -1,0 +1,52 @@
+# Monthly, grouped update proposals. Dependabot only opens pull requests: their builds never publish a release
+# (build.yml releases from main and version tags alone), and nothing merges them automatically. A major version
+# arrives in its own pull request so that a breaking change is reviewed on its own.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        update-types: [minor, patch]
+
+  # The pinned SDK in global.json. A new major is a runtime migration of its own, not an update.
+  - package-ecosystem: dotnet-sdk
+    directory: /
+    schedule:
+      interval: monthly
+    ignore:
+      - dependency-name: '*'
+        update-types: [version-update:semver-major]
+
+  # Versions are named once in Directory.Build.props. The Skia, Svg.Skia and PDFtoImage pins follow Avalonia's
+  # SkiaSharp release (see the comment there), so their SkiaSharp 4 majors are not proposed.
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      avalonia:
+        patterns: [Avalonia*]
+      microsoft-extensions:
+        patterns: [Microsoft.Extensions.*]
+      pdfium:
+        patterns: [bblanchon.PDFium.*]
+      libraries:
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: Svg.Skia
+        update-types: [version-update:semver-major]
+      - dependency-name: PDFtoImage
+        versions: ['>= 5.3']
+      # The generators load into the compiler of the pinned SDK and move with global.json.
+      - dependency-name: Microsoft.CodeAnalysis.CSharp
+
+  - package-ecosystem: npm
+    directory: /tests/browser
+    schedule:
+      interval: monthly
+    groups:
+      browser-checks:
+        patterns: ['*']

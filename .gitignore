@@ -9,3 +9,5 @@ __pycache__/
 BookProof-crash-*.txt
 node_modules/
 package-lock.json
+# The browser checks pin Playwright and fflate through their own lockfile.
+!tests/browser/package-lock.json

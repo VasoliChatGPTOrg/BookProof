@@ -111,7 +111,8 @@ and differs in three seams only: `App.Desktop.cs` (lifetime and window chrome), 
 dotnet workload install wasm-tools
 python3 scripts/publish_browser.py --output artifacts/browser      # static site and versioned ZIP
 python3 -m http.server --directory artifacts/browser/site          # then open http://localhost:8000/?demo
-node tests/browser/smoke.mjs artifacts/browser/site                # install Playwright and fflate in tests/browser first
+npm ci --prefix tests/browser                                      # the pinned Playwright and fflate
+node tests/browser/smoke.mjs artifacts/browser/site
 dotnet run --project tests/BookProof.SingleView.Tests -c Release   # headless single-view checks
 ```
 

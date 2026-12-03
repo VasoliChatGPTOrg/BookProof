@@ -127,7 +127,7 @@ Download the verified packages from [GitHub Releases](https://github.com/VasoliC
 Each successful main build publishes direct Windows EXEs and Linux/macOS archives.
 GitHub finishes the active build and coalesces subsequent pushes into the newest
 pending run. The release links to the exact build and commit.
-See [CI/packages/versioning/quota](docs/CI-ARTIFACTS.md) and
+See [CI/packages/versioning/quota](docs/CI-ARTIFACTS.md), [dependencies](docs/DEPENDENCIES.md) and
 [VMware guest runners](docs/SELF-HOSTED-RUNNERS.md).
 
 ```sh

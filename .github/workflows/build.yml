@@ -179,14 +179,14 @@ jobs:
         env:
           BUILD_VERSION: ${{ needs.prepare.outputs.version }}
         run: python3 scripts/publish_browser.py --version "$BUILD_VERSION" --output artifacts/browser
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
-          node-version: '22'
+          node-version: '26'
       - name: Smoke-test the site under its project path
         run: |
           (
             cd tests/browser
-            npm install --no-save playwright fflate@0.8.2
+            npm ci
             npx playwright install --with-deps chromium
             engines=chromium
             for engine in firefox webkit; do
@@ -275,7 +275,7 @@ jobs:
             11.0.100
       - uses: actions/setup-python@v7
         with:
-          python-version: '3.x'
+          python-version: '3.15'
       - name: Verify runner image checksums with Windows PowerShell
         if: matrix.rid == 'win-x64'
         shell: powershell
