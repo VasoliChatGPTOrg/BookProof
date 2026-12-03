@@ -39,7 +39,10 @@ internal static class PrintRibbonCommands
 {
     internal static PrintRibbonCommand[] Create() =>
     [
-        new( "print-profile", UiText.PrintCommandProfile, "print-profile", 444 ),
+        new( "print-profile", UiText.PrintCommandProfile, "print-profile", 444 )
+        {
+            Handled = true
+        },
         new( "print-profile-save", UiText.PrintCommandProfileSave, "save", 444 )
         {
             Handled = true

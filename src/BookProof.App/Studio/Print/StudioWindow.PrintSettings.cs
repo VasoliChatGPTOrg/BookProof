@@ -198,6 +198,57 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = UiText.Format( UiText.PrintProfileExported, profile.Name, Path.GetFileName( path ) );
     }
 
+    /// <summary>What the profile command offers: every kept preset, then importing a profile file.</summary>
+    internal IReadOnlyList<( string Label, Action Run )> PrintProfileChoices() =>
+    [
+        .. KeptPrintProfiles().Select( preset => ( preset.Name, ( Action ) ( () => UsePrintPreset( preset ) ) ) ),
+        ( UiText.PrintProfileImport, () => _ = ImportPrintProfileAsync() )
+    ];
+
+    /// <summary>Starts the project on a kept preset. The preset keeps its identity, so keeping it again replaces it.</summary>
+    private void UsePrintPreset( PrintProfile preset )
+    {
+        ChangePrintProfile( preset );
+        GlobalStatus.Text = UiText.Format( UiText.PrintProfileApplied, preset.Name );
+    }
+
+    /// <summary>Reads a profile file into the project. A file that is not a usable profile changes nothing and is explained.</summary>
+    internal async Task ImportPrintProfileAsync()
+    {
+        if ( await PickLiveAsync( UiText.PrintProfileImport, [ FilePatterns.PrintProfilePattern ] ) is not { } path || _closed )
+            return;
+        try
+        {
+            var bytes = await Storage.ReadResourceAsync( path, CancellationToken.None );
+            if ( _closed )
+                return;
+            var profile = PrintProfileFile.Parse( System.Text.Encoding.UTF8.GetString( bytes.AsSpan() ) );
+            ChangePrintProfile( profile );
+            GlobalStatus.Text = UiText.Format( UiText.PrintProfileImported, profile.Name, Path.GetFileName( path ) );
+        }
+        catch ( Exception refused ) when ( refused is InvalidDataException or IOException or UnauthorizedAccessException )
+        {
+            GlobalStatus.Text = UiText.Format( UiText.PrintProfileNotImported, Path.GetFileName( path ), refused.Message );
+        }
+    }
+
+    /// <summary>Opens the profile choices beside the profile command, or over the ribbon when the command came from elsewhere.</summary>
+    private void ShowPrintProfileChoices()
+    {
+        var menu = new MenuFlyout();
+        foreach ( var ( label, run ) in PrintProfileChoices() )
+        {
+            var item = new MenuItem
+            {
+                Header = label
+            };
+            item.Click += ( _, _ ) => run();
+            menu.Items.Add( item );
+        }
+
+        menu.ShowAt( Commands.GetValueOrDefault( "print-profile" )?.FirstOrDefault( control => control.IsEffectivelyVisible ) ?? Ribbon );
+    }
+
     private void RegisterPrintCommands()
     {
         foreach ( var command in _printCommands.Values.Where( command => command is { IsGap: false, Handled: false } ) )
@@ -208,6 +259,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "print-font-grow", () => StepPrintFontSize( PrintFontSizeStep ), RevisionUnavailable );
         _commandRouter.Register( "print-font-shrink", () => StepPrintFontSize( - PrintFontSizeStep ), RevisionUnavailable );
         _commandRouter.Register( "print-reset-preparation", ResetPrintPreparation, RevisionUnavailable );
+        _commandRouter.Register( "print-profile", ShowPrintProfileChoices, RevisionUnavailable );
         _commandRouter.Register( "print-profile-save", KeepPrintPreset, RevisionUnavailable );
         _commandRouter.Register( "print-profile-new", () => StartPrintProfile( false ), RevisionUnavailable );
         _commandRouter.Register( "print-profile-duplicate", () => StartPrintProfile( true ), RevisionUnavailable );

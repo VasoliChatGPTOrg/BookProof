@@ -173,7 +173,7 @@ store a value. The optional Validation ribbon is [#470](https://github.com/Vasol
 
 | Ribbon / group | Stable ID | Title | Status | Owner |
 | --- | --- | --- | --- | --- |
-| Page Layout / Profile | `print-profile` | Print profile | Missing: notice names the issue | [#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444) |
+| Page Layout / Profile | `print-profile` | Print profile | Offers the kept presets and a profile file import | [#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444) |
 | Page Layout / Profile | `print-profile-save` | Save print profile | Works on the project print profile | [#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444) |
 | Page Layout / Profile | `print-profile-new` | New print profile | Works on the project print profile | [#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444) |
 | Page Layout / Profile | `print-profile-duplicate` | Duplicate print profile | Works on the project print profile | [#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444) |
@@ -313,7 +313,8 @@ changes, and the panel says that no print engine applies the values yet
 Ribbon commands bound to a setting in `PrintRibbonCommands` either reveal and focus that setting, open its category,
 or store a toggle or choice and show it checked. `print-profile-save` keeps the profile with the person's presets
 (`print-profiles.json` beside the other preferences), `print-profile-new` and `print-profile-duplicate` start the
-project on another profile, and `print-profile-export` writes the portable file. Paper and margin presets are plain
+project on another profile, `print-profile-export` writes the portable file, and `print-profile` offers the kept
+presets and a profile file import that keeps settings of a newer application. Paper and margin presets are plain
 text fields until their dialogs exist (`print-paper`, `print-margins`); transform rules are counted but not yet edited
 (`print-text-rules`, `print-css-rules`, `print-html-rules`, `print-add-rule`).
 

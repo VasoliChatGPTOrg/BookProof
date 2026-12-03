@@ -98,6 +98,26 @@ internal sealed partial class GuiSuite
         Check( panel.Profile.Values.Count == 0 && panel.Profile.Name == UiText.Format( UiText.NumberedName, UiText.PrintProfileNewName, 2 ) && Value( "size" ) == PrintSettingRegistry.Find( "size" )!.Default,
             "A new profile did not start from the defaults: " + panel.Profile.Name );
 
+        // The profile command offers the kept preset and a file import. A preset or an imported file replaces the project's
+        // profile whole, with settings this application does not know; a file that is no profile changes nothing.
+        var choices = studio.PrintProfileChoices();
+        Check( choices.Select( choice => choice.Label ).SequenceEqual( [ before.Name, UiText.PrintProfileImport ] ),
+            "The profile command offers " + string.Join( ", ", choices.Select( choice => choice.Label ) ) );
+        choices[ 0 ].Run();
+        Check( panel.Profile == before && PrintProfileFile.Parse( studio.State.PrintProfile! ) == before && studio.GlobalStatus.Text == UiText.Format( UiText.PrintProfileApplied, before.Name ),
+            "The kept preset did not become the project's profile" );
+        var newer = PrintProfileFile.Serialize( PrintProfiles.Set( PrintProfiles.Create( "poetry", "Poetry" ), "gutter", PrintSettingValue.Of( 9m ) ) ).Replace( "\"settings\": {", "\"settings\": {\"laterSetting\": \"kept\",", StringComparison.Ordinal );
+        File.WriteAllText( file, newer );
+        studio.Files.Pick = ( _, patterns ) => Task.FromResult<string?>( patterns.Contains( FilePatterns.PrintProfilePattern ) ? file : null );
+        Pump( studio.ImportPrintProfileAsync() );
+        Check( panel.Profile is { Id: "poetry", Name: "Poetry" } && Value( "gutter" ).Number == 9m && studio.State.PrintProfile!.Contains( "laterSetting", StringComparison.Ordinal )
+            && studio.GlobalStatus.Text == UiText.Format( UiText.PrintProfileImported, "Poetry", "novel.bpprint" ),
+            "The profile file was not imported whole: " + studio.GlobalStatus.Text );
+        File.WriteAllText( file, "{ \"format\": \"something-else\" }" );
+        Pump( studio.ImportPrintProfileAsync() );
+        Check( panel.Profile.Id == "poetry" && studio.GlobalStatus.Text!.StartsWith( UiText.Format( UiText.PrintProfileNotImported, "novel.bpprint", "" ), StringComparison.Ordinal ),
+            "A file that is no profile was not refused: " + studio.GlobalStatus.Text );
+
         Execute( studio, "workspace-edit" );
         Check( !PrintTab().IsVisible && !PrintTab().IsSelected, "Leaving the Print workspace kept its inspector tab" );
 
