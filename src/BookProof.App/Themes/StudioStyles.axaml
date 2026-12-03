@@ -109,7 +109,7 @@
           <SolidColorBrush x:Key="Studio.Syntax.Keyword">#81D3C1</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Selection">#29433E</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Editor.Selection">#29433E</SolidColorBrush>
-          <SolidColorBrush x:Key="Studio.Success">#95D7AA</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Success">#A8D88A</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Syntax.Comment">#95D7AA</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Danger">#EE9B9C</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Syntax.Error">#EE9B9C</SolidColorBrush>

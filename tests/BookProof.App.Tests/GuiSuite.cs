@@ -125,6 +125,7 @@ internal sealed partial class GuiSuite : IDisposable
         ThemeAndPdf();
         MixedSourceSyntax();
         ContrastChecks();
+        PaletteAccents();
         KeyboardChecks();
         InterfaceLanguageChecks();
         ScaleAndContrastChecks();

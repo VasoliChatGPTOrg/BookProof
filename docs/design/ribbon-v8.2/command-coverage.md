@@ -192,6 +192,19 @@ The preview counts new records, duplicates, conflicts and invalid records for th
 
 The importer maps type, title, creators, date, edition, DOI, ISBN, ISSN, language and container title. BibTeX supports grouping, string definitions and declared month abbreviations. TeX commands are retained as text, with no TeX evaluation. RIS preserves the written date and maps its author and editor tags. CSL JSON accepts an array of items with string or numeric IDs and supports ordered authors, editors and translators, including institutional names and date ranges. The snapshots omit fields outside this mapping, including attachments, URLs, abstracts, formatting hints and provider-specific extensions. Missing metadata stays empty.
 
+## Application palettes
+
+The theme commands (`theme-light`, `theme-dark`, `theme-graphite`, `theme-warm-light`, `theme-system`) choose a local
+preference; no author CSS changes ([#379](https://github.com/VasoliChatGPTOrg/BookProof/issues/379)).
+
+| Concern | Production owner | Status |
+| --- | --- | --- |
+| Miniature workspace preview of each theme with the theme in use marked | `StudioWindow.RibbonAppearance` | Implemented, #379 |
+| Default Fluent controls (slider, tree and list selection, check marks, focus borders) take the palette accent in every palette, in dialogs and floating windows | `Shell/FluentAccent` | Implemented, #379 |
+| Active (accent) and success colors differ in hue in every standard palette | `Themes/StudioStyles.axaml` | Implemented, #379 |
+
+Verified by `GuiSuite.PaletteAccents` and the contrast checks of `GuiSuite.Contrast`.
+
 ## Known presentation gaps
 
 - A collapsed group shows its whole caption on up to two lines.

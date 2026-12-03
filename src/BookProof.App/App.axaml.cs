@@ -17,6 +17,7 @@ public partial class App : Application
     {
         CrashReporting.InstallDispatcher();
         AvaloniaXamlLoader.Load( this );
+        FluentAccent.Follow( this );
     }
 
     internal static Window CreateMainWindow( string[] args, Action<IServiceCollection>? configure = null )
