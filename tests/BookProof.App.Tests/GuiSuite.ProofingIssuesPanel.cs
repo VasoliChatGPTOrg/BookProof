@@ -18,7 +18,14 @@ internal sealed partial class GuiSuite
         Check( dock.IsHidden( "issues" ) && list.SelectedItem == choice && editor.CaretOffset == start );
         Execute( studio, "panel-issues" );
         Check( !dock.IsHidden( "issues" ) && list.SelectedItem == choice );
-        Execute( studio, "proof-issue-reveal" );
+        // The finding's own menu offers the panel's commands for the selected finding and runs them.
+        var menu = RequestedMenu( list );
+        string?[] offered = [ .. menu.Items.Select( item => ( item as MenuItem )?.Tag as string ) ];
+        Check( offered.SequenceEqual( [ "proof-issue-reveal", "replace-proof-issue", "ignore-once", "ignore-all", null, "add-project-word", "add-personal-word" ] )
+            && menu.Items.OfType<MenuItem>().All( item => item.IsEnabled == ( studio.CommandUnavailable( ( string ) item.Tag! ) is null ) && item.Header is string { Length: > 0 } ),
+            "The finding menu does not offer the proofing commands with their state: " + string.Join( "; ", offered ) );
+        menu.Items.OfType<MenuItem>().First().RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
+        Pump( studio.CommandTask );
         Check( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectedText == "ﬃ", studio.GlobalStatus.Text ?? "" );
         Check( !studio.Session.HasDrafts );
 

@@ -7923,4 +7923,13 @@ Suggestion: {4}</value>
   <data name="SourcePagesChanged" xml:space="preserve">
     <value>The source pages changed; choose the page again.</value>
   </data>
+  <data name="FindReferences" xml:space="preserve">
+    <value>Find references</value>
+  </data>
+  <data name="FindReferencesToTheSelectedFile" xml:space="preserve">
+    <value>Find references to the selected file</value>
+  </data>
+  <data name="FileReferencesListed" xml:space="preserve">
+    <value>Find lists {1} places where the Revision names {0}.</value>
+  </data>
 </root>

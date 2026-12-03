@@ -7923,4 +7923,13 @@ Predlog: {4}</value>
   <data name="SourcePagesChanged" xml:space="preserve">
     <value>Izvorne strane su se promenile; izaberite stranu ponovo.</value>
   </data>
+  <data name="FindReferences" xml:space="preserve">
+    <value>Pronađi reference</value>
+  </data>
+  <data name="FindReferencesToTheSelectedFile" xml:space="preserve">
+    <value>Pronađi reference na izabranu datoteku</value>
+  </data>
+  <data name="FileReferencesListed" xml:space="preserve">
+    <value>Pretraga navodi {1} mesta na kojima Revizija pominje {0}.</value>
+  </data>
 </root>

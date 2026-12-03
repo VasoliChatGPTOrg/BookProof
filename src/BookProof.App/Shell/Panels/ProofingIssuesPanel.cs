@@ -11,6 +11,9 @@ internal sealed class ProofingIssuesPanel
 
     internal Control Content { get; }
 
+    /// <summary>The list of findings; selecting one makes it the active proofing issue.</summary>
+    internal ListBox Findings => _findings;
+
     internal ProofingIssuesPanel( INameScope names, Control reveal, Action<ProofingDiagnostic?> select )
     {
         _findings = RegisterControl( names, "StudioProofingIssues",

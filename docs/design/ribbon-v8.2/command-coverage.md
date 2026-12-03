@@ -73,6 +73,17 @@ scanned PDF pane has none. The status bar no longer repeats them; View keeps its
 | Difference menu / Confirm, Restore original, Edit manually, Skip, Mark unresolved | `accept`, `restore`, `focus-correction`, `skip-change`, `mark-unresolved` | The command's own state, read when the menu opens | `StudioWindow.ChangeMenu` | Implemented, #367 |
 | Difference menu / Selected changes | `batch-selected` | Selected differences | `StudioWindow.ChangeMenu` | Implemented, #367 |
 
+## Resource and finding menus
+
+| Group / control | Stable ID | Eligibility | Production owner | Status and issue |
+| --- | --- | --- | --- | --- |
+| Resource menu / Add, Rename, Remove, Move earlier, Move later | `file-add-document`, `file-rename`, `file-remove`, `file-move-up`, `file-move-down` | EPUB Revision; a selected file except for Add | `StudioWindow.Files` | Implemented |
+| Resource menu / Find references | `file-references` | A Revision file selected in Book | `StudioWindow.Files` | Implemented, #367 |
+| Finding menu / Go to, Replace, Ignore once, Ignore all, Project dictionary, Personal dictionary | `proof-issue-reveal`, `replace-proof-issue`, `ignore-once`, `ignore-all`, `add-project-word`, `add-personal-word` | The command's own state for the selected finding | `StudioWindow.RibbonPanels` | Implemented, #367 |
+
+Find references searches the raw source of the whole Revision for the file's name and lists the matches in Find; it
+does not resolve relative paths, so a file with the same name in another folder is listed too.
+
 ## Home
 
 | Group / control | Stable ID | Eligibility | Production owner | Status and issue |

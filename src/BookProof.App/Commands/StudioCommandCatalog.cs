@@ -246,6 +246,7 @@ internal static class StudioCommandCatalog
         new( "element-attributes", UiText.EditAttributesOfTheSelectedElement, UiText.EPUB, Icon: "code" ),
         new( "file-add-document", UiText.AddADocumentAfterTheSelection, UiText.EPUB, Icon: "plus" ),
         new( "file-rename", UiText.RenameTheSelectedFile, UiText.EPUB, Icon: "edit" ),
+        new( "file-references", UiText.FindReferencesToTheSelectedFile, UiText.EPUB, Icon: "search" ),
         new( "file-remove", UiText.RemoveTheSelectedFile, UiText.EPUB, Icon: "reject" ),
         new( "file-move-up", UiText.MoveTheSelectedDocumentEarlier, UiText.EPUB, Icon: "previous" ),
         new( "file-move-down", UiText.MoveTheSelectedDocumentLater, UiText.EPUB, Icon: "next" ),

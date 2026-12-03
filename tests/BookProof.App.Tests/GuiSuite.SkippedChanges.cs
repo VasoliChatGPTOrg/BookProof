@@ -33,6 +33,20 @@ internal sealed partial class GuiSuite
         return ( studio, list, ( TextChange ) list.SelectedItem! );
     }
 
+    /// <summary>
+    /// Requests <paramref name="target"/>'s context menu as a right click or the menu key does, which is when a menu reads
+    /// its state, and returns the menu closed again.
+    /// </summary>
+    private static ContextMenu RequestedMenu( Control target )
+    {
+        var menu = target.ContextMenu!;
+        target.RaiseEvent( new ContextRequestedEventArgs() );
+        Dispatcher.UIThread.RunJobs();
+        menu.Close();
+        Dispatcher.UIThread.RunJobs();
+        return menu;
+    }
+
     private static void SelectChange( ListBox list, TextChange change )
     {
         list.SelectedItem = list.Items.OfType<TextChange>().Single( item => item.Fingerprint == change.Fingerprint );
@@ -67,11 +81,7 @@ internal sealed partial class GuiSuite
             var navigator = Find<TabControl>( studio, "StudioNavigator" );
             navigator.SelectedItem = navigator.Items.OfType<TabItem>().Single( tab => tab.GetLogicalDescendants().Contains( list ) );
             studio.UpdateLayout();
-            // The context request is what a right click or the menu key raises; it reads the state before the menu shows.
-            list.RaiseEvent( new ContextRequestedEventArgs() );
-            Dispatcher.UIThread.RunJobs();
-            menu.Close();
-            Dispatcher.UIThread.RunJobs();
+            Check( ReferenceEquals( RequestedMenu( list ), menu ), "The list did not open its own menu" );
             string[] offered = [ "accept", "restore", "focus-correction", "skip-change", "mark-unresolved", "batch-selected" ];
             Check( menu.Items.OfType<MenuItem>().Count() == offered.Length && offered.All( id => Item( id ).IsEnabled == ( studio.CommandUnavailable( id ) is null ) ),
                 "The difference menu does not offer the review commands with their availability: " + string.Join( "; ", offered.Select( id => $"{id} {Item( id ).IsEnabled}" ) ) );

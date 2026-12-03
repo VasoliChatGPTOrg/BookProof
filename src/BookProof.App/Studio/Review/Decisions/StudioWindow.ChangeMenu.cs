@@ -2,14 +2,18 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    /// <summary>The review decisions offered on a right-clicked difference, in the order of the Review ribbon group.</summary>
-    private static ( string Id, string Header )[] ChangeMenuCommands() =>
+    /// <summary>
+    /// The review decisions offered on a right-clicked difference, in the order of the Review ribbon group. The batch acts
+    /// on several differences, so it stands apart from the decisions on one.
+    /// </summary>
+    private static ( string Id, string Header )?[] ChangeMenuCommands() =>
     [
         ( "accept", UiText.RibbonConfirmChange ),
         ( "restore", UiText.RestoreOriginal ),
         ( "focus-correction", UiText.RibbonEditManually ),
         ( "skip-change", UiText.RibbonSkipChange ),
         ( "mark-unresolved", UiText.RibbonMarkUnresolved ),
+        null,
         ( "batch-selected", UiText.RibbonSelectedChanges )
     ];
 
@@ -17,15 +21,21 @@ public sealed partial class StudioWindow
     /// Gives the list of differences a menu of the ribbon's own review commands. The list itself selects a right-clicked
     /// difference unless it is already part of the selection, so a batch keeps its selected differences.
     /// </summary>
-    private void AttachChangeMenu()
+    private void AttachChangeMenu() => _navigation.Changes.Results.ContextMenu = CommandMenu( ChangeMenuCommands() );
+
+    /// <summary>
+    /// A context menu of registered commands for the target a list has selected; an empty entry separates groups. Each item
+    /// runs its command and reads the command's availability, with the reason as its tooltip, when the menu is requested.
+    /// </summary>
+    private ContextMenu CommandMenu( IEnumerable<( string Id, string Header )?> entries )
     {
         var menu = new ContextMenu();
-        foreach ( var ( id, header ) in ChangeMenuCommands() )
+        foreach ( var entry in entries )
         {
-            // The batch acts on several differences; it stands apart from the decisions on one.
-            if ( id == "batch-selected" )
+            if ( entry is not var ( id, header ) )
             {
                 menu.Items.Add( new Separator() );
+                continue;
             }
 
             var item = new MenuItem
@@ -33,7 +43,6 @@ public sealed partial class StudioWindow
                 Header = header,
                 Tag = id
             };
-            // The item runs the registered command; its state is read when the menu opens, for the differences selected then.
             item.Click += async ( _, _ ) =>
             {
                 if ( !_closed )
@@ -51,6 +60,6 @@ public sealed partial class StudioWindow
                 ToolTip.SetTip( item, ReadAvailability( item ) );
             }
         };
-        _navigation.Changes.Results.ContextMenu = menu;
+        return menu;
     }
 }

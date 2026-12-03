@@ -245,6 +245,7 @@ public sealed partial class StudioWindow : Window
             ( "file-add-document", UiText.AddDocument ),
             ( "file-rename", UiText.RenameFile ),
             ( "file-remove", UiText.RemoveFile ),
+            ( "file-references", UiText.FindReferences ),
             ( "file-move-up", UiText.MoveEarlierInSpine ),
             ( "file-move-down", UiText.MoveLaterInSpine )
         } )
