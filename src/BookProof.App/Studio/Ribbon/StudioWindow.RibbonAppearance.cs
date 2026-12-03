@@ -16,26 +16,82 @@ public sealed partial class StudioWindow
         {
             Content = tiles
         };
+        var marks = new List<( AppearancePreference Preference, Button Tile, Control Mark )>();
         foreach ( var ( command, preference ) in StudioThemes.Choices )
         {
             var label = UiText.Caption( preference );
             var button = Cmd( command, label );
-            var sample = new Border
+            var mark = new Border
             {
-                Classes = { "studio-palette-sample" },
-                Child = Text( label )
+                Child = Glyph( "accept", "selected" ),
+                Classes = { "studio-gallery-check" }
             };
-            sample.Bind( Border.BackgroundProperty, sample.GetResourceObservable( "Studio.Selection" ) );
+            // Each tile is drawn with its own palette: a small window with its title bar, a panel, the page and the accent.
             var scope = new ThemeVariantScope
             {
                 RequestedThemeVariant = StudioThemes.Variant( preference, null ),
-                Child = sample
+                Child = new Panel
+                {
+                    Children = { ThemeMiniature(), mark }
+                }
             };
-            button.Content = scope;
+            button.Content = Column( scope, Text( label ) );
+            button.Classes.AddRange( [ "studio-style-card", "studio-theme-tile" ] );
             button.Click += ( _, _ ) => flyout.Hide();
+            marks.Add( ( preference, button, mark ) );
             tiles.Children.Add( button );
         }
+
+        void ShowChosen()
+        {
+            foreach ( var ( preference, tile, mark ) in marks )
+            {
+                var chosen = preference == StudioAppearance.Current;
+                mark.IsVisible = chosen;
+                tile.Classes.Set( "selected", chosen );
+            }
+        }
+        flyout.Opening += ( _, _ ) => ShowChosen();
+        ShowChosen();
         return ChoiceTrigger( UiText.ApplicationTheme, flyout, () => UiText.Caption( StudioAppearance.Current ) );
+    }
+
+    /// <summary>A miniature of the workspace in the palette of the theme scope it is placed in.</summary>
+    private static Border ThemeMiniature()
+    {
+        static Border Part( string brush, string kind )
+        {
+            var part = new Border
+            {
+                Classes = { "studio-theme-miniature-" + kind }
+            };
+            part.Bind( Border.BackgroundProperty, part.GetResourceObservable( brush ) );
+            return part;
+        }
+
+        var body = new Grid
+        {
+            ColumnDefinitions = new( "Auto,*" ),
+            Children =
+            {
+                Part( "Studio.Selection", "panel" ), At( Part( "Studio.Surface", "page" ), 0, 1 )
+            }
+        };
+        var window = new Border
+        {
+            Classes = { "studio-theme-miniature" },
+            Child = new Grid
+            {
+                RowDefinitions = new( "Auto,Auto,*" ),
+                Children =
+                {
+                    Part( "Studio.Source", "title" ), At( Part( "Studio.Accent", "accent" ), 1 ), At( body, 2 )
+                }
+            }
+        };
+        window.Bind( Border.BackgroundProperty, window.GetResourceObservable( "Studio.Canvas" ) );
+        window.Bind( Border.BorderBrushProperty, window.GetResourceObservable( "Studio.Border" ) );
+        return window;
     }
 
     private Button ReadingGallery()
@@ -72,6 +128,15 @@ public sealed partial class StudioWindow
     };
 
     private readonly List<Action> _choiceValueUpdates = [];
+
+    /// <summary>Shows the value in use in every labelled choice of the ribbon.</summary>
+    private void ShowChoiceValues()
+    {
+        foreach ( var update in _choiceValueUpdates )
+        {
+            update();
+        }
+    }
 
     /// <summary>
     /// A labelled choice of the ribbon that shows its current value like a drop-down list and opens a gallery of the

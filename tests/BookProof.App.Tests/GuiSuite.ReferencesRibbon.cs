@@ -302,6 +302,25 @@ internal sealed partial class GuiSuite
             .GetVisualDescendants().OfType<Border>().Single( value => value.Classes.Contains( "studio-choice-value" ) )
             .GetVisualDescendants().OfType<TextBlock>().Single().Text!;
         Check( Shown( UiText.ApplicationTheme ) == UiText.Caption( StudioAppearance.Current ), "The application theme choice does not show the theme in use: " + Shown( UiText.ApplicationTheme ) );
+        // The theme gallery draws each theme as a small workspace and marks exactly the one in use; choosing another moves the mark.
+        var themes = studio.Ribbon.GetVisualDescendants().OfType<Button>().Single( trigger => trigger.Classes.Contains( "studio-choice-trigger" ) && AutomationProperties.GetName( trigger ) == UiText.ApplicationTheme );
+        Button[] Tiles() => [ .. ( ( Control ) ( ( Flyout ) themes.Flyout! ).Content! ).GetLogicalDescendants().OfType<Button>().Where( tile => tile.Classes.Contains( "studio-theme-tile" ) ) ];
+        string[] Marked()
+        {
+            ( ( Flyout ) themes.Flyout! ).ShowAt( themes );
+            Dispatcher.UIThread.RunJobs();
+            string[] marked = [ .. Tiles().Where( tile => tile.Classes.Contains( "selected" ) && tile.GetLogicalDescendants().OfType<Border>().Single( mark => mark.Classes.Contains( "studio-gallery-check" ) ).IsVisible ).Select( tile => ( string ) tile.Tag! ) ];
+            ( ( Flyout ) themes.Flyout! ).Hide();
+            return marked;
+        }
+        var before = StudioAppearance.Current;
+        Check( Tiles().Length == StudioThemes.Choices.Length && Tiles().All( tile => tile.GetLogicalDescendants().OfType<Border>().Any( part => part.Classes.Contains( "studio-theme-miniature" ) ) ),
+            "A theme has no miniature" );
+        Check( Marked().SequenceEqual( [ StudioThemes.Choices.Single( choice => choice.Preference == before ).Command ] ), "The gallery does not mark exactly the theme in use: " + string.Join( ",", Marked() ) );
+        Execute( studio, "theme-graphite" );
+        Check( Marked().SequenceEqual( [ "theme-graphite" ] ) && Shown( UiText.ApplicationTheme ) == UiText.Caption( AppearancePreference.Graphite ), "Choosing a theme did not move the mark and the shown value" );
+        Execute( studio, StudioThemes.Choices.Single( choice => choice.Preference == before ).Command );
+
         var reading = Shown( UiText.RibbonReadingStyle );
         Execute( studio, "reading-sepia" );
         Check( Shown( UiText.RibbonReadingStyle ) != reading && Shown( UiText.RibbonReadingStyle ).Length > 0, "The reading style choice kept its previous value" );
