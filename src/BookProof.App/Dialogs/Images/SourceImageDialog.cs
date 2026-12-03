@@ -61,31 +61,17 @@ internal sealed class SourceImageDialog : StudioDialog
         RefreshActions();
     }
 
-    private Control Layout( bool canSet ) => new StackPanel
-    {
-        Classes = { "studio-dialog-panel", "studio-dialog-panel-loose" },
-        Children =
-        {
-            DialogTitle( UiText.InsertOrEditImage ),
-            WrappedText( canSet ? UiText.ImageEditingHelp : UiText.ProfileDisallowsImagesHelp ),
-            WrappedText( UiText.ImageImportCheckpointHelp ),
-            _resources,
+    private Control Layout( bool canSet ) => ScrollingForm(
+        [ DialogTitle( UiText.InsertOrEditImage ), WrappedText( canSet ? UiText.ImageEditingHelp : UiText.ProfileDisallowsImagesHelp ), WrappedText( UiText.ImageImportCheckpointHelp ) ],
+        _apply,
+        FormFields( _resources,
             StudioControls.Row( _import, _file ),
-            new TextBlock
-            {
-                Text = UiText.ImageAlternativeText
-            },
+            StudioControls.Text( UiText.ImageAlternativeText ),
             _alt,
             Pair( UiText.ImageWidthPixels, _width, UiText.ImageHeightPixels, _height ),
-            new TextBlock
-            {
-                Text = UiText.ImageDescriptionTitle
-            },
+            StudioControls.Text( UiText.ImageDescriptionTitle ),
             _description,
-            _status,
-            StudioControls.Row( CancelButton(), _apply )
-        }
-    };
+            _status ) );
 
     private Task ImportAsync() => _load.RunAsync( async work =>
     {

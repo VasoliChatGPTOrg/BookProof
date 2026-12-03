@@ -196,13 +196,18 @@ internal sealed partial class GuiSuite
         Test( "Source and insertion dialogs share the dialog shell with right-aligned actions and scrolling fields",
             () =>
         {
+            const string ShellSource = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>Text</p></body></html>";
             var owner = OpenStudio();
             ( string Role, Func<Window> Create )[] cases = [
                 ( "tag", () => new SourceTagDialog( true ) ),
                 ( "view", () => new SourceViewDialog( new( 13, 1, false ) ) ),
                 ( "line", () => new SourceLineDialog( "chapter.xhtml", [ 20, 30 ], new( 1, 1 ) ) ),
                 ( "link", () => new SourceLinkDialog( new( new( false, "" ), [ "chapter.xhtml#a" ], true ) ) ),
-                ( "page marker", () => new BookProof.App.Dialogs.Pages.PageMarkerDialog( new( false, "12", "page-12" ), true ) )
+                ( "page marker", () => new BookProof.App.Dialogs.Pages.PageMarkerDialog( new( false, "12", "page-12" ), true ) ),
+                ( "PDF region", () => new PdfRegionDialog( PdfReferenceRegion.Default( new string( 'a', 64 ), 1 ), 1 ) ),
+                ( "language", () => new LanguageDialog( "chapter.xhtml", SourceLanguage.Describe( ShellSource, ShellSource.IndexOf( "Text", StringComparison.Ordinal ), ShellSource.IndexOf( "Text", StringComparison.Ordinal ) ), true ) ),
+                ( "image", () => new SourceImageDialog( owner.Storage, new( new( false, "", "", "", "", "" ), null, [], true ) ) ),
+                ( "validation profile", () => new ValidationProfileDialog( new() ) )
             ];
             foreach ( var ( role, create ) in cases )
             {
@@ -213,6 +218,13 @@ internal sealed partial class GuiSuite
                 Check( actions.HorizontalAlignment == Avalonia.Layout.HorizontalAlignment.Right && buttons[ ^ 1 ].IsDefault && buttons[ ^ 2 ].IsCancel,
                     role + " does not end with Cancel and its primary action at the right." );
                 Check( dialog.GetVisualDescendants().OfType<ScrollViewer>().Any( viewer => viewer.Classes.Contains( "studio-dialog-scroll" ) ), role + " fields do not scroll inside the shell." );
+                if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
+                {
+                    Directory.CreateDirectory( captures );
+                    dialog.UpdateLayout();
+                    using var frame = dialog.CaptureRenderedFrame();
+                    frame?.Save( Path.Combine( captures, "dialog-shell-" + role.Replace( ' ', '-' ) + ".png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
+                }
                 dialog.Close();
             }
             owner.CloseTestSession();

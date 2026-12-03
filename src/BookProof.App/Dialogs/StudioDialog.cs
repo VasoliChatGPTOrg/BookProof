@@ -110,20 +110,23 @@ internal class StudioDialog : Window
         var actions = StudioControls.Row( [ .. secondary, CancelButton(), primary ] );
         actions.Classes.Add( "studio-dialog-actions" );
         actions.Classes.Add( "studio-dialog-shell-actions" );
-        return new DockPanel
+        var shell = new DockPanel
         {
-            Classes = { "studio-dialog-panel" },
-            Children =
-            {
-                Docked( top, Avalonia.Controls.Dock.Top ),
-                Docked( actions, Avalonia.Controls.Dock.Bottom ),
-                new ScrollViewer
-                {
-                    Classes = { "studio-dialog-scroll" },
-                    Content = fields
-                }
-            }
+            Classes = { "studio-dialog-panel" }
         };
+        // A dialog whose fields name themselves has no heading section and no gap for one.
+        if ( top.Children.Count > 0 )
+        {
+            shell.Children.Add( Docked( top, Avalonia.Controls.Dock.Top ) );
+        }
+
+        shell.Children.Add( Docked( actions, Avalonia.Controls.Dock.Bottom ) );
+        shell.Children.Add( new ScrollViewer
+        {
+            Classes = { "studio-dialog-scroll" },
+            Content = fields
+        } );
+        return shell;
     }
 
     /// <summary>A column of labels and fields for the scrolling part of the shared shell.</summary>

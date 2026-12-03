@@ -313,7 +313,8 @@
       <x:Double x:Key="Studio.Layout.Dialog.LargeTitle.FontSize">22</x:Double>
       <Thickness x:Key="Studio.Layout.Dialog.FieldsInset">24,20</Thickness>
       <x:Double x:Key="Studio.Layout.Dialog.FieldsGap">8</x:Double>
-      <Thickness x:Key="Studio.Layout.LanguageDialog.FieldsInset">24,18</Thickness>
+      <!-- The shared shell gives the side insets; the fields keep only their distance from the top. -->
+      <Thickness x:Key="Studio.Layout.LanguageDialog.FieldsInset">0,18,0,0</Thickness>
       <Thickness x:Key="Studio.Layout.Dialog.ActionsInset">24,8,24,20</Thickness>
       <Thickness x:Key="Studio.Layout.Dialog.ScrollInset">24,0</Thickness>
       <x:Double x:Key="Studio.Layout.Dialog.Pair.ColumnGap">18</x:Double>

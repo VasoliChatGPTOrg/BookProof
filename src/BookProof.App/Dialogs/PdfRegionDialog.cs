@@ -7,12 +7,7 @@ internal sealed class PdfRegionDialog : StudioDialog
         Classes.Add( "studio-pdf-region-dialog" );
         Title = UiText.PDFReferenceRegion;
         var fields = new Dictionary<string, NumericUpDown>();
-        var form = new StackPanel
-        {
-            Classes = { "studio-dialog-panel" }
-        };
-        form.Children.Add( DialogTitle( UiText.Format( UiText.ReferenceRectanglePDFPage, current.Page ) ) );
-        form.Children.Add( WrappedText( UiText.EnterPercentagesOfTheScannedPageMeasuredFromIts ) );
+        var form = FormFields();
         foreach ( var ( key, label, value ) in new[]
         {
             ( "X", UiText.RegionX, current.X ),
@@ -61,7 +56,6 @@ internal sealed class PdfRegionDialog : StudioDialog
             apply.IsEnabled = valid;
             error.Text = valid ? "" : UiText.UseANonemptyRectangleCompletelyInsideThePage;
         }
-        var cancel = CancelButton();
         apply.Click += ( _, _ ) =>
         {
             if ( Candidate().IsValid( pages ) )
@@ -69,8 +63,9 @@ internal sealed class PdfRegionDialog : StudioDialog
                 Close( Candidate() );
             }
         };
-        form.Children.Add( StudioControls.Row( cancel, apply ) );
-        Content = form;
+        Content = ScrollingForm( [ DialogTitle( UiText.Format( UiText.ReferenceRectanglePDFPage, current.Page ) ), WrappedText( UiText.EnterPercentagesOfTheScannedPageMeasuredFromIts ) ],
+            apply,
+            form );
         foreach ( var field in fields.Values )
         {
             field.ValueChanged += ( _, _ ) => Validate();
