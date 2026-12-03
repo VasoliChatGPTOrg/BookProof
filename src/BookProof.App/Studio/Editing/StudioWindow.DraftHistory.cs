@@ -79,16 +79,23 @@ public sealed partial class StudioWindow
         copy.Click += ( _, _ ) => edit.Copy();
         paste.Click += async ( _, _ ) => await ExecuteAsync( "paste" );
         all.Click += ( _, _ ) => edit.SelectAll();
-        menu.Opening += ( _, _ ) =>
-        {
-            cut.IsEnabled = !edit.IsReadOnly && edit.SelectionStart != edit.SelectionEnd;
-            copy.IsEnabled = edit.SelectionStart != edit.SelectionEnd;
-            paste.IsEnabled = !edit.IsReadOnly;
-        };
         foreach ( var item in new[] { cut, copy, paste, all } )
         {
             menu.Items.Add( item );
         }
+
+        var showCommands = AddDesignContextCommands( menu, () => ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Design ) );
+        void ShowState()
+        {
+            cut.IsEnabled = !edit.IsReadOnly && edit.SelectionStart != edit.SelectionEnd;
+            copy.IsEnabled = edit.SelectionStart != edit.SelectionEnd;
+            paste.IsEnabled = !edit.IsReadOnly;
+            showCommands();
+        }
+
+        // The menu carries the action that shows its state, so the state can also be shown without a pointer.
+        menu.Tag = ( Action ) ShowState;
+        menu.Opening += ( _, _ ) => ShowState();
 
         edit.ContextMenu = menu;
     }
