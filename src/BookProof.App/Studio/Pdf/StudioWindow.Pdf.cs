@@ -607,6 +607,7 @@ public sealed partial class StudioWindow
         ClearLivePdfData();
         _pdfFocused = false;
         State.ThreeWay = false;
+        State.OriginalReferenceHidden = false;
         State.PdfView = new();
         Session.RemovePdf();
         await RefreshLiveAsync();

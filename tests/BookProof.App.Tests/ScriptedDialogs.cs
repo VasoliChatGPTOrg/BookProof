@@ -85,6 +85,10 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     public Task<string?> LayoutNameAsync( Window owner, LayoutNameRequest request ) => LayoutName?.Invoke( request ) ?? _native.LayoutNameAsync( owner, request );
 
+    public Func<BookBookmark, Task<string?>>? BookmarkName { get; set; }
+
+    public Task<string?> BookmarkNameAsync( Window owner, BookBookmark bookmark ) => BookmarkName?.Invoke( bookmark ) ?? _native.BookmarkNameAsync( owner, bookmark );
+
     public Func<LayoutNameRequest, Task<ImmutableArray<NamedWorkspaceLayout>?>>? ManageLayouts { get; set; }
 
     public Task<ImmutableArray<NamedWorkspaceLayout>?> ManageLayoutsAsync( Window owner, LayoutNameRequest request, Func<WorkspaceLayoutKind, string> kindTitle )

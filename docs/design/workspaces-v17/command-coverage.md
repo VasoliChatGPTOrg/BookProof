@@ -42,6 +42,32 @@ Contextual ribbons (Table, Image, Footnote, Link, Source) follow the selection i
 names the open workspace, lists the built-in ones above the layouts and marks the open one; Edit and Compare keep
 showing their layout's name.
 
+## Compare reference sources
+
+The revision is always in view. The original and the scanned PDF are references that are put in or out of view
+independently; a hidden reference stays attached, the comparison still reads the hidden original and the scan keeps
+its alignment. A comparison always shows at least one reference. Hiding is not removing: `remove-original-source` and
+`remove-pdf-source` remain the only commands that detach a source.
+
+| Group / control | Stable ID | Eligibility | Production owner | Status and issue |
+| --- | --- | --- | --- | --- |
+| Compare / Sources / Visible reference sources (icon menu) / Original | `reference-original` | Compare workspace; an original is attached; not the only visible reference | `StudioWindow.ReferenceSources` | Implemented, [#433](https://github.com/VasoliChatGPTOrg/BookProof/issues/433) |
+| Compare / Sources / Visible reference sources (icon menu) / Scanned PDF | `reference-pdf` | Compare workspace; a scan is attached; not the only visible reference | `StudioWindow.ReferenceSources` | Implemented, #433 |
+
+`two-way` and `three-way` name whole comparisons and show the original again.
+
+## Reading navigation
+
+The reading contents and the bookmarks belong to every workspace. Navigation never edits a draft or a book byte.
+
+| Group / control | Stable ID | Eligibility | Production owner | Status and issue |
+| --- | --- | --- | --- | --- |
+| Book panel / Contents / filter, breadcrumb, missing-target mark, heading-fallback note | `book-contents` | A book is open | `StudioWindow.BookContents`, `Core/Editing/Contents/ContentsNavigation` | Implemented, [#436](https://github.com/VasoliChatGPTOrg/BookProof/issues/436) |
+| Book panel / Contents / Back | `contents-back` | An earlier place was visited through the contents | `StudioWindow.BookContents` | Implemented, #436 |
+| Book panel / Contents / Forward | `contents-forward` | Back was used | `StudioWindow.BookContents` | Implemented, #436 |
+| Bookmarks panel / filter, state (exact, moved, ambiguous, missing), reading progress | `bookmark-add`, `bookmark-go`, `bookmark-remove` | A book is open | `StudioWindow.Bookmarks`, `Core/Workspace/BookBookmarks`, `Core/Workspace/ReadingProgress` | Implemented, [#437](https://github.com/VasoliChatGPTOrg/BookProof/issues/437) |
+| Bookmarks panel / Rename bookmark | `bookmark-rename` | A bookmark is selected | `StudioWindow.Bookmarks` | Implemented, #437 |
+
 ## Verification
 
 | Evidence | Test |
@@ -49,3 +75,6 @@ showing their layout's name.
 | Catalog invariants, legacy migration and defensive restore | `CoreSuite.Workspaces` |
 | Own ribbon tab and arrangement per workspace, draft and book bytes unchanged, picker, reopening a project | `GuiSuite.Workspaces` |
 | Mode commands and workspaces stay consistent; unavailable workspaces explain why | `GuiSuite.Workspaces` |
+| Reference visibility, at least one reference, hidden is not removed, reopening a project | `GuiSuite.ReferenceSources` |
+| Contents filter with ancestors, breadcrumb, missing targets, heading fallback, back and forward history | `CoreSuite.Contents`, `GuiSuite.BookContents` |
+| Bookmark states after edits, renaming, filter, reading progress | `CoreSuite.Bookmarks`, `GuiSuite.Bookmarks` |

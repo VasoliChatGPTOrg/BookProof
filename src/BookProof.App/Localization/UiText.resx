@@ -7785,4 +7785,100 @@ Suggestion: {4}</value>
   <data name="WorkspacePickerHelp" xml:space="preserve">
     <value>Workspace: {0}. Layout: {1}.</value>
   </data>
+  <data name="VisibleReferenceSources" xml:space="preserve">
+    <value>Visible reference sources</value>
+  </data>
+  <data name="ShowOriginalReference" xml:space="preserve">
+    <value>Show the original reference</value>
+  </data>
+  <data name="ShowPdfReference" xml:space="preserve">
+    <value>Show the scanned PDF reference</value>
+  </data>
+  <data name="KeepOneReferenceVisible" xml:space="preserve">
+    <value>Keep at least one reference source visible.</value>
+  </data>
+  <data name="OriginalReferenceHiddenStatus" xml:space="preserve">
+    <value>The original is out of view. It stays attached and the comparison is unchanged.</value>
+  </data>
+  <data name="OriginalReferenceShownStatus" xml:space="preserve">
+    <value>The original is in view again.</value>
+  </data>
+  <data name="PdfReferenceHiddenStatus" xml:space="preserve">
+    <value>The scanned PDF is out of view. It stays attached with its alignment.</value>
+  </data>
+  <data name="PdfReferenceShownStatus" xml:space="preserve">
+    <value>The scanned PDF is in view.</value>
+  </data>
+  <data name="AttachOriginalToShowIt" xml:space="preserve">
+    <value>Attach an original before showing it.</value>
+  </data>
+  <data name="AttachPdfToShowIt" xml:space="preserve">
+    <value>Attach a scanned PDF before showing it.</value>
+  </data>
+  <data name="ReferenceSourcesNeedComparison" xml:space="preserve">
+    <value>Open the Compare workspace to choose its visible reference sources.</value>
+  </data>
+  <data name="RenameBookmark" xml:space="preserve">
+    <value>Rename bookmark</value>
+  </data>
+  <data name="BookmarkName" xml:space="preserve">
+    <value>Bookmark name</value>
+  </data>
+  <data name="RenameBookmarkHelp" xml:space="preserve">
+    <value>The bookmark keeps its place in {0}. An empty name returns to the bookmarked text.</value>
+  </data>
+  <data name="BookmarkRenamed" xml:space="preserve">
+    <value>Bookmark renamed: {0}</value>
+  </data>
+  <data name="FilterBookmarks" xml:space="preserve">
+    <value>Filter bookmarks</value>
+  </data>
+  <data name="BookmarkListDetail" xml:space="preserve">
+    <value>{0} — {1} · {2}</value>
+  </data>
+  <data name="BookmarkMoved" xml:space="preserve">
+    <value>moved</value>
+  </data>
+  <data name="BookmarkAmbiguous" xml:space="preserve">
+    <value>several matches</value>
+  </data>
+  <data name="BookmarkMissing" xml:space="preserve">
+    <value>text missing</value>
+  </data>
+  <data name="BookmarkFromBook" xml:space="preserve">
+    <value>{0}, from {1}</value>
+  </data>
+  <data name="BookmarkAmbiguousTarget" xml:space="preserve">
+    <value>Several places in {1} match “{0}”; the nearest one is selected and the bookmark is unchanged.</value>
+  </data>
+  <data name="ReadingProgressStatus" xml:space="preserve">
+    <value>Reading progress: {0}% of the book · {1}</value>
+  </data>
+  <data name="ReadingProgressUnknown" xml:space="preserve">
+    <value>Reading progress: open a document of the reading order</value>
+  </data>
+  <data name="ProgressPercent" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="FilterContents" xml:space="preserve">
+    <value>Filter contents</value>
+  </data>
+  <data name="ContentsFromHeadings" xml:space="preserve">
+    <value>From headings — the book has no table of contents</value>
+  </data>
+  <data name="ContentsBack" xml:space="preserve">
+    <value>Back in contents</value>
+  </data>
+  <data name="ContentsForward" xml:space="preserve">
+    <value>Forward in contents</value>
+  </data>
+  <data name="ContentsMissingAnchor" xml:space="preserve">
+    <value>{0} (target missing)</value>
+  </data>
+  <data name="NoEarlierContentsPlace" xml:space="preserve">
+    <value>There is no earlier place in the contents history.</value>
+  </data>
+  <data name="NoLaterContentsPlace" xml:space="preserve">
+    <value>There is no later place in the contents history.</value>
+  </data>
 </root>

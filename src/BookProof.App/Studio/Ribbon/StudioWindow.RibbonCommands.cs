@@ -49,6 +49,8 @@ public sealed partial class StudioWindow
             "small-caps" => SmallCapsShown,
             "maximize-editor" => EditorMaximized,
             "swap-text-panes" => State.TextPanesSwapped,
+            OriginalReferenceCommand => State.Mode == WorkMode.Compare && State.OriginalPaneShown && Session.Project.Before is not null,
+            PdfReferenceCommand => State.Mode == WorkMode.Compare && State.ThreeWay,
             "validation-epub2" => Session.Project.Profile.Ruleset == EpubRuleset.Epub2,
             "validation-epub3" => Session.Project.Profile.Ruleset == EpubRuleset.Epub3,
             "validation-profile" => Session.Project.Profile.Ruleset == EpubRuleset.Custom,

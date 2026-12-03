@@ -236,6 +236,9 @@ public sealed partial class StudioWindow
         {
             if ( State.Mode == WorkMode.Edit && ( side == BookSide.Original || !hasRevision ) )
                 continue;
+            // A reference out of view stays attached and compared; only its pane is left out.
+            if ( side == BookSide.Original && triple && !State.OriginalPaneShown )
+                continue;
             panes.Add( LivePane( side ) );
         }
         return panes;

@@ -89,7 +89,7 @@ public sealed partial class StudioWindow
                 item.IsEnabled = CommandUnavailable( id ) is null;
                 if ( RibbonChoiceState( id ) is { } selected )
                 {
-                    item.ToggleType = MenuItemToggleType.Radio;
+                    item.ToggleType = IndependentChoice( id ) ? MenuItemToggleType.CheckBox : MenuItemToggleType.Radio;
                     item.IsChecked = selected;
                 }
             }

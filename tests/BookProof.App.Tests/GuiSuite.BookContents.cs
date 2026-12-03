@@ -51,7 +51,7 @@ internal sealed partial class GuiSuite
     {
         var ( studio, booksPreserved ) = OpenTwoNavigationBooks();
         var list = Find<ListBox>( studio, "StudioContentsList" );
-        var caption = list.GetVisualAncestors().OfType<Grid>().First().Children.OfType<TextBlock>().Single();
+        var caption = Find<TextBlock>( studio, "StudioContentsBook" );
         ContentsTarget? Marked() => ( list.SelectedItem as ListBoxItem )?.Tag as ContentsTarget;
         BookSide[] Sides() => [ .. list.Items.OfType<ListBoxItem>().Select( item => ( ( ContentsTarget ) item.Tag! ).Location.Side ).Distinct() ];
 
@@ -76,6 +76,76 @@ internal sealed partial class GuiSuite
             $"The comparison does not list the active source: {caption.Text} · {string.Join( ",", Sides() )}" );
         Check( booksPreserved(), "Reading contents changed a book" );
         studio.CloseTestSession();
+    } );
+
+    private void BookContentsNavigation() => Test( "Reading contents filter with ancestors, show the path to the entry, mark a missing target, say when headings stand in and go back and forward without touching drafts",
+        () =>
+    {
+        const string Nested = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Contents</title></head><body><nav epub:type='toc' id='contents'><ol>"
+            + "<li><a href='book.xhtml'>Opening</a><ol><li><a href='book.xhtml#deep'>Deep water</a></li><li><a href='book.xhtml#gone'>Lost place</a></li></ol></li>"
+            + "<li><a href='second.xhtml'>Closing</a></li></ol></nav></body></html>";
+        var book = TwoChapterBook( "<h1>Opening</h1><p>hello</p><h2 id='deep'>Deep water</h2>", "<h1>Closing</h1><p>Two</p>" );
+        Pump( book.ReplaceDocumentSourceAsync( "nav.xhtml", Nested ) );
+        var studio = OpenRevision( book );
+        var baseline = Snapshot( studio.Session.Project.After! );
+        var list = Find<ListBox>( studio, "StudioContentsList" );
+        var filter = Find<TextBox>( studio, "StudioContentsFilter" );
+        var breadcrumb = Find<TextBlock>( studio, "StudioContentsBreadcrumb" );
+        var source = Find<TextBlock>( studio, "StudioContentsSource" );
+        ListBoxItem[] Rows() => [ .. list.Items.OfType<ListBoxItem>() ];
+        string[] Labels() => [ .. Rows().Select( row => ( ( TextBlock ) row.Content! ).Text! ) ];
+        ListBoxItem Row( string label ) => Rows().Single( row => ( ( ContentsTarget ) row.Tag! ).Label == label );
+        void Type( string text )
+        {
+            filter.Text = text;
+            Dispatcher.UIThread.RunJobs();
+        }
+        void Go( string label )
+        {
+            list.SelectedItem = Row( label );
+            Dispatcher.UIThread.RunJobs();
+            Pump( studio.RefreshLiveAsync() );
+        }
+
+        var missing = UiText.Format( UiText.ContentsMissingAnchor, "Lost place" );
+        Check( Labels().SequenceEqual( [ "Opening", "Deep water", missing, "Closing" ] ), "Listed contents: " + string.Join( "; ", Labels() ) );
+        Check( !source.IsVisible, "A book with a table of contents says its headings stand in" );
+        Check( studio.CommandUnavailable( "contents-back" ) == UiText.NoEarlierContentsPlace && studio.CommandUnavailable( "contents-forward" ) == UiText.NoLaterContentsPlace, "The history offers a place before anything was visited" );
+        Check( studio.SearchCommandsFor( "contents-back" ).Any() && studio.SearchCommandsFor( "contents-forward" ).Any(), "The history commands are not in Search Everywhere" );
+
+        // Filtering keeps the match with the entry it stands under and neither navigates nor edits.
+        var draft = DraftBefore( studio, "hello", "x" );
+        var active = studio.State.ActivePath;
+        Type( "deep" );
+        Check( Labels().SequenceEqual( [ "Opening", "Deep water" ] ) && studio.State.ActivePath == active, "Filtered contents: " + string.Join( "; ", Labels() ) );
+        Type( "nothing like it" );
+        Check( Rows().Length == 0 && studio.State.ActivePath == active, "A filter without matches lists entries or navigated" );
+        Type( "" );
+        Check( Rows().Length == 4, "Clearing the filter did not restore the contents" );
+
+        // Going to a nested entry names the path to it; Back returns through the visited places and Forward repeats them.
+        Go( "Deep water" );
+        Check( breadcrumb.IsVisible && breadcrumb.Text == "Opening › Deep water", "Breadcrumb: " + breadcrumb.Text );
+        Go( "Closing" );
+        Check( studio.State.ActivePath == "second.xhtml" && studio.CommandUnavailable( "contents-back" ) is null && studio.CommandUnavailable( "contents-forward" ) is not null, "The history did not record the visited places: " + studio.GlobalStatus.Text );
+        Execute( studio, "contents-back" );
+        Pump( studio.RefreshLiveAsync() );
+        Check( studio.State.ActivePath == "book.xhtml" && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position?.ElementId == "deep", "Back did not return to the earlier entry: " + studio.State.ActivePath );
+        Check( studio.CommandUnavailable( "contents-forward" ) is null, "Forward is not offered after Back" );
+        Execute( studio, "contents-forward" );
+        Pump( studio.RefreshLiveAsync() );
+        Check( studio.State.ActivePath == "second.xhtml" && studio.CommandUnavailable( "contents-forward" ) == UiText.NoLaterContentsPlace, "Forward did not return to the later entry" );
+        Check( DraftAndBookKept( studio, draft, baseline ), "Contents navigation changed a draft or the book" );
+        studio.CloseTestSession();
+
+        // A book whose navigation lists nothing is read by its headings, and the panel says so.
+        var unlisted = TwoChapterBook( "<h1>Opening</h1><h2>Deep water</h2>", "<h1>Closing</h1>" );
+        Pump( unlisted.ReplaceDocumentSourceAsync( "nav.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Contents</title></head><body><p>None</p></body></html>" ) );
+        var fallback = OpenRevision( unlisted );
+        var note = Find<TextBlock>( fallback, "StudioContentsSource" );
+        Check( note.IsVisible && note.Text == UiText.ContentsFromHeadings, "The heading fallback is not named" );
+        Check( Find<ListBox>( fallback, "StudioContentsList" ).Items.OfType<ListBoxItem>().Any( row => ( ( ContentsTarget ) row.Tag! ).Label == "Deep water" ), "The headings are not listed as contents" );
+        fallback.CloseTestSession();
     } );
 
     private void HomeQuickStyleGallery() => Test( "The Home quick gallery previews a style without editing, rolls the preview back and applies the chosen style like the Styles gallery",
@@ -141,7 +211,7 @@ internal sealed partial class GuiSuite
         Check( At() == ( "second.xhtml", "r3" ) && studio.GlobalStatus.Text == UiText.NoNextNote, "Next note wrapped or moved past the last reference" );
         Move( "previous-note", "second.xhtml", "r2", 3 );
         Move( "previous-note", "book.xhtml", "r1b", 2 );
-        Check( studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && Preserved( studio.Session.Project.After!, baseline ), "Note navigation changed a draft or the book" );
+        Check( DraftAndBookKept( studio, draft, baseline ), "Note navigation changed a draft or the book" );
         studio.CloseTestSession();
     } );
 

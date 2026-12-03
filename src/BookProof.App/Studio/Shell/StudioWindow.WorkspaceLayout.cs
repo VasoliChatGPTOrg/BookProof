@@ -765,6 +765,7 @@ public sealed partial class StudioWindow
         RegisterLayoutAndAppearanceCommands();
         RegisterWorkModeCommands();
         RegisterWorkspaces();
+        RegisterReferenceSources();
         RegisterDocumentTabCommands();
         RegisterPanelCommands();
     }
@@ -830,7 +831,9 @@ public sealed partial class StudioWindow
     {
         if ( threeWay is { } columns )
         {
+            // Two-way and three-way name whole comparisons: both show the original again.
             State.ThreeWay = columns;
+            State.OriginalReferenceHidden = false;
         }
 
         SetWorkMode( mode );

@@ -89,7 +89,8 @@ public sealed partial class StudioWindow
                 "paste",
                 "bookmark-add",
                 "bookmark-remove",
-                "bookmark-go" ] )
+                "bookmark-go",
+                "bookmark-rename" ] )
             .Concat( TableEditingCommands.Ids ) )
         {
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
@@ -101,6 +102,7 @@ public sealed partial class StudioWindow
         UpdateListToggleState();
         UpdateProofingCounter();
         _proofingDictionariesPanel?.Show( State.ProjectDictionary, _runtime.PersonalDictionary.Current );
+        ShowBookmarks();
     }
 
     private ContentSelection CaptureContentSelection() => ReadContentSelection( CaptureSourceContext );

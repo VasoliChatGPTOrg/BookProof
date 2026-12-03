@@ -71,6 +71,8 @@ internal sealed partial class GuiSuite : IDisposable
         DockDropPreview();
         InspectorValueSources();
         WorkspaceSwitching();
+        ReferenceSourceVisibility();
+        BookmarkStatesAndProgress();
         RibbonIconGrid();
         RibbonIconsAndTips();
         NotesPanel();
@@ -80,6 +82,7 @@ internal sealed partial class GuiSuite : IDisposable
         NotesAcrossResources();
         HomeQuickStyleGallery();
         BookContentsKeyboardAndCompare();
+        BookContentsNavigation();
         InspectorTableActions();
         ContextualCompareTab();
         PaneEditorModes();

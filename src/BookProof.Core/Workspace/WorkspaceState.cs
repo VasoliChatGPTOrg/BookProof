@@ -165,6 +165,14 @@ public sealed partial class WorkspaceState
     public string? ActivePath { get; set; }
     public bool GroupChangesByFile { get; set; }
     public bool ThreeWay { get; set; }
+
+    /// <summary>The original stays attached and compared but its pane is out of view; the scan is then the visible reference.</summary>
+    public bool OriginalReferenceHidden { get; set; }
+
+    /// <summary>A comparison always shows a reference: the original can only be out of view while the scan is shown.</summary>
+    [ System.Text.Json.Serialization.JsonIgnore ]
+    public bool OriginalPaneShown => !( OriginalReferenceHidden && ThreeWay );
+
     public bool SyncScrolling { get; set; } = true;
 
     /// <summary>Synchronized followers glide to their targets instead of jumping; off shows the target at once.</summary>

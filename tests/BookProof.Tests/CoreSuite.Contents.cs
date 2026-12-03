@@ -217,5 +217,50 @@ internal sealed partial class CoreSuite
             } );
             Check( TableOfContents.Read( session.Project.After! ).Entries[ 0 ].Label == "Renamed", "An unrelated change was blocked by an existing problem" );
         } );
+
+        await Test( "Contents navigation filters with ancestors, names the path to an entry, finds the entry being read, marks missing targets and keeps a bounded back and forward history",
+            async () =>
+        {
+            var book = await ContentsBook( ContentsNavigation );
+            var entries = BookContents.Read( book );
+            Check( BookContents.Listed( book ), "A book with a table of contents is not reported as listed" );
+            Check( BookProof.Core.ContentsNavigation.Filter( entries, " " ).SequenceEqual( [ 0, 1, 2 ] ), "An empty filter hides entries" );
+            Check( BookProof.Core.ContentsNavigation.Filter( entries, " DETAIL " ).SequenceEqual( [ 0, 1 ] ), "A match is shown without the entry it stands under" );
+            Check( BookProof.Core.ContentsNavigation.Filter( entries, "second" ).SequenceEqual( [ 2 ] ) && BookProof.Core.ContentsNavigation.Filter( entries, "absent" ).IsEmpty, "The filter does not keep exactly the matching entries" );
+            Check( BookProof.Core.ContentsNavigation.Breadcrumb( entries, 1 ).SequenceEqual( [ 0, 1 ] ) && BookProof.Core.ContentsNavigation.Breadcrumb( entries, 2 ).SequenceEqual( [ 2 ] )
+                && BookProof.Core.ContentsNavigation.Breadcrumb( entries, - 1 ).IsEmpty && BookProof.Core.ContentsNavigation.Breadcrumb( entries, 3 ).IsEmpty,
+                "The path to an entry is wrong" );
+            Check( BookProof.Core.ContentsNavigation.Find( entries, "a.xhtml", "detail", null ) == 1 && BookProof.Core.ContentsNavigation.Find( entries, "a.xhtml", "other", null ) == - 1, "An entry is not found by its exact place" );
+            Check( BookProof.Core.ContentsNavigation.MissingAnchors( entries, book.GetDocumentSource ).IsEmpty, "An existing target is reported missing" );
+
+            var broken = await ContentsBook( ContentsNavigation.Replace( "a.xhtml#detail", "a.xhtml#gone", StringComparison.Ordinal ) );
+            Check( BookProof.Core.ContentsNavigation.MissingAnchors( BookContents.Read( broken ), broken.GetDocumentSource ).SequenceEqual( [ 1 ] ), "A missing target element is not reported" );
+
+            // Without a table of contents the place inside a document selects the heading it stands under.
+            var landmarksOnly = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>N</title></head><body><nav epub:type='landmarks'><ol><li><a href='a.xhtml'>Start</a></li></ol></nav></body></html>";
+            var unlisted = await ContentsBook( landmarksOnly );
+            var headings = BookContents.Read( unlisted );
+            Check( !BookContents.Listed( unlisted ), "Headings are reported as a table of contents" );
+            Check( BookProof.Core.ContentsNavigation.Current( headings, "b.xhtml", null ) == 1 && BookProof.Core.ContentsNavigation.Current( headings, "b.xhtml", headings[ 2 ].SourceOffset ) == 2
+                && BookProof.Core.ContentsNavigation.Current( headings, "b.xhtml", headings[ 2 ].SourceOffset - 1 ) == 1 && BookProof.Core.ContentsNavigation.Current( headings, "extra.xhtml", 0 ) == - 1,
+                "The entry being read is not the last heading at or before the place" );
+
+            var history = new NavigationHistory<string>();
+            Check( !history.CanGoBack && !history.CanGoForward && history.Back() is null && history.Forward() is null, "An empty history moves" );
+            history.Visit( "a" );
+            history.Visit( "b" );
+            history.Visit( "b" );
+            history.Visit( "c" );
+            Check( history.Count == 3 && history.Back() == "b" && history.Back() == "a" && !history.CanGoBack && history.Forward() == "b", "Back and Forward do not walk the visited places" );
+            history.Visit( "d" );
+            Check( history.Count == 3 && !history.CanGoForward && history.Current == "d" && history.Back() == "b", "A new place did not drop the places ahead of it" );
+            for ( var place = 0; place < NavigationHistory<string>.Capacity + 5; place ++ )
+            {
+                history.Visit( "p" + place );
+            }
+            Check( history.Count == NavigationHistory<string>.Capacity && history.Current == "p" + ( NavigationHistory<string>.Capacity + 4 ), "The history is not bounded" );
+            history.Clear();
+            Check( history.Count == 0 && history.Current is null && !history.CanGoBack, "Clear left places" );
+        } );
     }
 }

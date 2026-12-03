@@ -53,5 +53,39 @@ internal sealed partial class CoreSuite
                 "Restore kept an invalid or duplicate bookmark" );
             return Task.CompletedTask;
         } );
+
+        await Test( "A bookmark names whether its text is in place, moved, ambiguous or gone, is relabelled without moving and reading progress follows the documents",
+            () =>
+        {
+            var start = BookmarkSource.IndexOf( "Second", StringComparison.Ordinal );
+            var bookmark = BookBookmarks.Create( BookSide.Revision, "a.xhtml", BookmarkSource, start, start + 6, book: "first.epub" );
+            Check( bookmark.Book == "first.epub" && BookBookmarks.Resolve( bookmark, BookmarkSource ) == new BookmarkPlace( BookmarkState.Exact, start, 6 ), "An unchanged source is not exact" );
+            var moved = "<!-- note -->" + BookmarkSource;
+            Check( BookBookmarks.Resolve( bookmark, moved ) == new BookmarkPlace( BookmarkState.Moved, start + 13, 6 ), "A single moved occurrence was not followed" );
+            var doubled = BookmarkSource.Replace( "First mark", "Second and first mark" );
+            var place = BookBookmarks.Resolve( bookmark, doubled );
+            Check( place.State == BookmarkState.Ambiguous && doubled.Substring( place.Offset, 6 ) == "Second" && BookBookmarks.Locate( bookmark, doubled ) == ( place.Offset, 6 ),
+                "Several occurrences were not reported as ambiguous with the nearest one" );
+            Check( BookBookmarks.Resolve( bookmark, "<p>Other</p>" ).State == BookmarkState.Missing && BookBookmarks.Resolve( bookmark, null ).State == BookmarkState.Missing
+                && BookBookmarks.Locate( bookmark, "<p>Other</p>" ) is null,
+                "Missing text or a missing resource was located" );
+
+            List<BookBookmark> bookmarks = [ bookmark ];
+            Check( BookBookmarks.Relabel( bookmarks, bookmark.Id, "  Named  " ) && bookmarks[ 0 ] == bookmark with
+            {
+                Label = "Named"
+            } && !BookBookmarks.Relabel( bookmarks, bookmark.Id, "Named" ) && !BookBookmarks.Relabel( bookmarks, "unknown", "Other" ),
+                "Relabelling changed more than the name" );
+            Check( BookBookmarks.Relabel( bookmarks, bookmark.Id, " " ) && bookmarks[ 0 ].Label == "Second", "An empty name did not return to the bookmarked text" );
+            Check( BookBookmarks.Matches( bookmark, null ) && BookBookmarks.Matches( bookmark, " SECOND " ) && BookBookmarks.Matches( bookmark, "a.xhtml" ) && !BookBookmarks.Matches( bookmark, "third" ),
+                "The filter does not match name, resource and text without case" );
+
+            ( string Path, int Length )[] spine = [ ( "a.xhtml", 100 ), ( "b.xhtml", 300 ) ];
+            Check( ReadingProgress.Fraction( spine, "a.xhtml", 0 ) == 0 && ReadingProgress.Fraction( spine, "b.xhtml", 100 ) == .5 && ReadingProgress.Fraction( spine, "b.xhtml", 900 ) == 1
+                && ReadingProgress.Fraction( spine, "style.css", 0 ) is null && ReadingProgress.Fraction( [], "a.xhtml", 0 ) is null,
+                "Progress is not measured in the documents of the reading order" );
+            Check( ReadingProgress.Percent( .999 ) == 99 && ReadingProgress.Percent( 1 ) == 100 && ReadingProgress.Percent( 0 ) == 0, "Only the end of the book may read as one hundred percent" );
+            return Task.CompletedTask;
+        } );
     }
 }

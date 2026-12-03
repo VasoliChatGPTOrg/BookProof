@@ -1,9 +1,16 @@
 namespace BookProof.App.Shell.Panels;
 
-/// <summary>The bookmarks tool: the project's bookmarks in the order they were added, with the selected one kept across refreshes.</summary>
+/// <summary>
+/// The bookmarks tool: the reading progress, a filter and the project's bookmarks in the order they were added. The
+/// selected bookmark is kept across refreshes and across a filter that still shows it.
+/// </summary>
 internal sealed class BookmarksPanel
 {
     private readonly ListBox _list;
+    private readonly TextBox _filter;
+    private readonly TextBlock _progress;
+    private IReadOnlyList<BookBookmark> _bookmarks = [];
+    private Func<BookBookmark, string> _describe = bookmark => bookmark.Label;
 
     internal Control Content { get; }
 
@@ -11,6 +18,12 @@ internal sealed class BookmarksPanel
 
     internal BookmarksPanel( INameScope names, Action reveal, Action selectionChanged, params Control[] actions )
     {
+        _progress = RegisterControl( names, "StudioReadingProgress", StudioControls.WrappedText( "" ) );
+        _filter = RegisterControl( names, "StudioBookmarkFilter", new TextBox
+        {
+            PlaceholderText = UiText.FilterBookmarks
+        } );
+        StudioControls.Describe( _filter, UiText.FilterBookmarks );
         _list = RegisterControl( names, "StudioBookmarks", new ListBox
         {
             MaxHeight = StudioLayout.Number( "TypographyDialog.RulesHeight" )
@@ -18,20 +31,42 @@ internal sealed class BookmarksPanel
         StudioControls.Describe( _list, UiText.RibbonBookmarks );
         _list.DoubleTapped += ( _, _ ) => reveal();
         _list.SelectionChanged += ( _, _ ) => selectionChanged();
+        // The text property changes at once; TextChanged would follow only after the next layout pass.
+        _filter.PropertyChanged += ( _, change ) =>
+        {
+            if ( change.Property == TextBox.TextProperty )
+            {
+                ShowRows( null );
+            }
+        };
         var content = new StackPanel
         {
             Classes = { "studio-dialog-form" },
-            Children = { _list }
+            Children = { _progress, _filter, _list }
         };
         content.Children.AddRange( actions );
         Content = content;
     }
 
-    internal void Show( IReadOnlyList<BookBookmark> bookmarks, string? select = null )
+    internal void ShowProgress( string text ) => _progress.Text = text;
+
+    /// <summary>Lists the bookmarks with the detail <paramref name="describe"/> gives each: its place, progress and state.</summary>
+    internal void Show( IReadOnlyList<BookBookmark> bookmarks, Func<BookBookmark, string> describe, string? select = null )
+    {
+        _bookmarks = [ .. bookmarks ];
+        _describe = describe;
+        ShowRows( select );
+    }
+
+    private void ShowRows( string? select )
     {
         var old = _list.ItemsSource as ViewChoice<BookBookmark>[];
         var selected = select ?? Selected?.Id;
-        if ( old is not null && old.Select( row => row.Value ).SequenceEqual( bookmarks ) )
+        var rows = _bookmarks
+            .Where( bookmark => BookBookmarks.Matches( bookmark, _filter.Text ) )
+            .Select( bookmark => new ViewChoice<BookBookmark>( bookmark, _describe( bookmark ) ) )
+            .ToArray();
+        if ( old is not null && old.SequenceEqual( rows ) )
         {
             if ( select is not null )
             {
@@ -41,9 +76,6 @@ internal sealed class BookmarksPanel
             return;
         }
 
-        var rows = bookmarks
-            .Select( bookmark => new ViewChoice<BookBookmark>( bookmark, UiText.Format( UiText.BookmarkListEntry, bookmark.Label, bookmark.Path ) ) )
-            .ToArray();
         _list.ItemsSource = rows;
         _list.SelectedItem = rows.FirstOrDefault( row => row.Value.Id == selected );
     }

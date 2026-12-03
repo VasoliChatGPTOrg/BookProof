@@ -7785,4 +7785,100 @@ Predlog: {4}</value>
   <data name="WorkspacePickerHelp" xml:space="preserve">
     <value>Radni prostor: {0}. Raspored: {1}.</value>
   </data>
+  <data name="VisibleReferenceSources" xml:space="preserve">
+    <value>Vidljivi referentni izvori</value>
+  </data>
+  <data name="ShowOriginalReference" xml:space="preserve">
+    <value>Prikaži referentni original</value>
+  </data>
+  <data name="ShowPdfReference" xml:space="preserve">
+    <value>Prikaži referentni skenirani PDF</value>
+  </data>
+  <data name="KeepOneReferenceVisible" xml:space="preserve">
+    <value>Zadržite vidljivim bar jedan referentni izvor.</value>
+  </data>
+  <data name="OriginalReferenceHiddenStatus" xml:space="preserve">
+    <value>Original je sklonjen iz prikaza. Ostaje priključen i poređenje je nepromenjeno.</value>
+  </data>
+  <data name="OriginalReferenceShownStatus" xml:space="preserve">
+    <value>Original je ponovo prikazan.</value>
+  </data>
+  <data name="PdfReferenceHiddenStatus" xml:space="preserve">
+    <value>Skenirani PDF je sklonjen iz prikaza. Ostaje priključen sa svojim poravnanjem.</value>
+  </data>
+  <data name="PdfReferenceShownStatus" xml:space="preserve">
+    <value>Skenirani PDF je prikazan.</value>
+  </data>
+  <data name="AttachOriginalToShowIt" xml:space="preserve">
+    <value>Priključite original pre prikazivanja.</value>
+  </data>
+  <data name="AttachPdfToShowIt" xml:space="preserve">
+    <value>Priključite skenirani PDF pre prikazivanja.</value>
+  </data>
+  <data name="ReferenceSourcesNeedComparison" xml:space="preserve">
+    <value>Otvorite radni prostor Poređenje da biste izabrali vidljive referentne izvore.</value>
+  </data>
+  <data name="RenameBookmark" xml:space="preserve">
+    <value>Preimenuj obeleživač</value>
+  </data>
+  <data name="BookmarkName" xml:space="preserve">
+    <value>Naziv obeleživača</value>
+  </data>
+  <data name="RenameBookmarkHelp" xml:space="preserve">
+    <value>Obeleživač zadržava svoje mesto u {0}. Prazan naziv vraća obeleženi tekst.</value>
+  </data>
+  <data name="BookmarkRenamed" xml:space="preserve">
+    <value>Obeleživač je preimenovan: {0}</value>
+  </data>
+  <data name="FilterBookmarks" xml:space="preserve">
+    <value>Filtriraj obeleživače</value>
+  </data>
+  <data name="BookmarkListDetail" xml:space="preserve">
+    <value>{0} — {1} · {2}</value>
+  </data>
+  <data name="BookmarkMoved" xml:space="preserve">
+    <value>pomeren</value>
+  </data>
+  <data name="BookmarkAmbiguous" xml:space="preserve">
+    <value>više poklapanja</value>
+  </data>
+  <data name="BookmarkMissing" xml:space="preserve">
+    <value>tekst nedostaje</value>
+  </data>
+  <data name="BookmarkFromBook" xml:space="preserve">
+    <value>{0}, iz {1}</value>
+  </data>
+  <data name="BookmarkAmbiguousTarget" xml:space="preserve">
+    <value>Više mesta u {1} odgovara tekstu „{0}“; izabrano je najbliže, a obeleživač nije promenjen.</value>
+  </data>
+  <data name="ReadingProgressStatus" xml:space="preserve">
+    <value>Napredak čitanja: {0}% knjige · {1}</value>
+  </data>
+  <data name="ReadingProgressUnknown" xml:space="preserve">
+    <value>Napredak čitanja: otvorite dokument iz redosleda čitanja</value>
+  </data>
+  <data name="ProgressPercent" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="FilterContents" xml:space="preserve">
+    <value>Filtriraj sadržaj</value>
+  </data>
+  <data name="ContentsFromHeadings" xml:space="preserve">
+    <value>Iz naslova — knjiga nema sadržaj</value>
+  </data>
+  <data name="ContentsBack" xml:space="preserve">
+    <value>Nazad kroz sadržaj</value>
+  </data>
+  <data name="ContentsForward" xml:space="preserve">
+    <value>Napred kroz sadržaj</value>
+  </data>
+  <data name="ContentsMissingAnchor" xml:space="preserve">
+    <value>{0} (odredište nedostaje)</value>
+  </data>
+  <data name="NoEarlierContentsPlace" xml:space="preserve">
+    <value>Nema ranijeg mesta u istoriji sadržaja.</value>
+  </data>
+  <data name="NoLaterContentsPlace" xml:space="preserve">
+    <value>Nema kasnijeg mesta u istoriji sadržaja.</value>
+  </data>
 </root>

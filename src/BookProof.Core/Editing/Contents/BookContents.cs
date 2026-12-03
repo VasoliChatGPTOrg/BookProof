@@ -28,6 +28,9 @@ public static partial class BookContents
         return listed.IsEmpty ? FromHeadings( book, source ?? book.GetDocumentSource ) : listed;
     }
 
+    /// <summary>Whether the contents come from the book's own table of contents instead of the headings of its documents.</summary>
+    public static bool Listed( Book book ) => !FromNavigation( book ).IsEmpty;
+
     private static ImmutableArray<ContentsEntry> FromNavigation( Book book )
     {
         if ( TableOfContents.NavigationPath( book ) is not { } navigation )

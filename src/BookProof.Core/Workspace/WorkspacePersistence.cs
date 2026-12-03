@@ -16,6 +16,7 @@ public sealed partial class WorkspaceState
         state.Workspace = WorkspaceCatalog.Active( saved?.Workspace, state.Mode );
         state.Surfaces = WorkspaceCatalog.Normalize( saved?.Surfaces );
         state.PdfView = RestorePdfView( saved?.PdfView, hasPdf );
+        state.OriginalReferenceHidden &= hasPdf && before is not null;
         var active = state.ActiveSide == BookSide.Original ? before : after;
         if ( active is null || !IsTextResource( active, state.ActivePath ) )
         {
@@ -57,6 +58,7 @@ public sealed partial class WorkspaceState
         ActivePath = saved?.ActivePath,
         GroupChangesByFile = saved?.GroupChangesByFile ?? false,
         ThreeWay = saved?.ThreeWay ?? false,
+        OriginalReferenceHidden = saved?.OriginalReferenceHidden ?? false,
         SyncScrolling = saved?.SyncScrolling ?? true,
         SmoothSync = saved?.SmoothSync ?? true,
         FollowPdf = saved?.FollowPdf ?? true,

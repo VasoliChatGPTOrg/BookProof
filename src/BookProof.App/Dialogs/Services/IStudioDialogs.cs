@@ -45,6 +45,8 @@ internal interface IStudioDialogs
     /// <summary>The name for a saved layout, or null when cancelled.</summary>
     Task<string?> LayoutNameAsync( Window owner, LayoutNameRequest request );
 
+    Task<string?> BookmarkNameAsync( Window owner, BookBookmark bookmark );
+
     /// <summary>The edited list of saved layouts, or null when cancelled.</summary>
     Task<ImmutableArray<NamedWorkspaceLayout>?> ManageLayoutsAsync( Window owner, LayoutNameRequest request, Func<WorkspaceLayoutKind, string> kindTitle );
 
