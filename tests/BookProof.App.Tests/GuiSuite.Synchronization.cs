@@ -62,10 +62,7 @@ internal sealed partial class GuiSuite
         {
             var studio = OpenBooks( NavigationBook(), NavigationBook() );
             Execute( studio, "sync-manual", "sync-books" );
-            studio.ActivateBookSource( BookSide.Original, "book.xhtml" );
-            Execute( studio, "view-code" );
-            studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
-            Execute( studio, "view-code" );
+            ShowSources( studio, "book.xhtml", "second.xhtml" );
             var leader = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
             leader.TextArea.Focus();
             var offset = leader.Text.IndexOf( "Target <span", StringComparison.Ordinal ) + 2;
@@ -180,11 +177,7 @@ internal sealed partial class GuiSuite
         Test( "Synchronization retains invalid drafts and reports unavailable or ambiguous page anchors",
             () =>
         {
-            var studio = StartupDemo();
-            Execute( studio, "three-way", "sync-manual" );
-            studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
-            Execute( studio, "view-code" );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+            var ( studio, buffer, _ ) = StartupThreeWayRevision( "view-code" );
             studio.Session.UpdateDraft( buffer, "<html" );
             var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             editor.TextArea.Focus();
@@ -265,10 +258,7 @@ internal sealed partial class GuiSuite
         {
             var studio = StartupDemo();
             Execute( studio, "three-way" );
-            studio.ActivateBookSource( BookSide.Original, "original.html" );
-            Execute( studio, "view-code" );
-            studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
-            Execute( studio, "view-code" );
+            ShowSources( studio, "original.html", "book.xhtml" );
             var leader = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             leader.TextArea.Focus();
             var list = Find<ListBox>( studio, "StudioChanges" );
@@ -325,11 +315,7 @@ internal sealed partial class GuiSuite
         {
             var studio = StartupDemo();
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
-            Execute( studio, "view-code" );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Pending editor text" ) );
-            var draft = buffer.Draft;
-            var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+            var ( buffer, editor, draft ) = DraftRevisionCode( studio, "Pending editor text" );
             editor.TextArea.Focus();
             editor.Select( 10, 4 );
             var caret = editor.CaretOffset;
@@ -356,10 +342,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenNavigationComparison( ( "second.xhtml", "Paragraph 20:", "Paragraph twenty:" ) );
-            studio.ActivateBookSource( BookSide.Original, "book.xhtml" );
-            Execute( studio, "view-code" );
-            studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
-            Execute( studio, "view-code" );
+            ShowSources( studio, "book.xhtml", "book.xhtml" );
             studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].TextArea.Focus();
             var list = Find<ListBox>( studio, "StudioChanges" );
             list.SelectedIndex = - 1;

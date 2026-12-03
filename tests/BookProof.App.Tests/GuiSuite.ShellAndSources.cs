@@ -119,16 +119,8 @@ internal sealed partial class GuiSuite
             var book = Task.Run( async () =>
                     {
                         var input = NavigationBook();
-                        var package = Book.ReadXml( input.Resources[ input.PackagePath! ] );
-                        var ns = package.Root!.Name.Namespace;
-                        package.Descendants().First( e => e.Name.LocalName == "title" ).Value = title;
-                        package.Descendants( ns + "manifest" ).Single().Add( new System.Xml.Linq.XElement( ns + "item",
-                            new System.Xml.Linq.XAttribute( "id", "long-chrome" ),
-                            new System.Xml.Linq.XAttribute( "href", path ),
-                            new System.Xml.Linq.XAttribute( "media-type", "application/xhtml+xml" ) ) );
-                        package.Descendants( ns + "spine" ).Single().Add( new System.Xml.Linq.XElement( ns + "itemref", new System.Xml.Linq.XAttribute( "idref", "long-chrome" ) ) );
-                        input.Resources[ input.PackagePath! ] = [ .. System.Text.Encoding.UTF8.GetBytes( package.ToString() ) ];
-                        input.Resources[ path ] = [ .. System.Text.Encoding.UTF8.GetBytes( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Long path</title></head><body><p>Keep this draft intact.</p></body></html>" ) ];
+                        EditPackage( input, ( package, _ ) => package.Descendants().First( e => e.Name.LocalName == "title" ).Value = title );
+                        AddSpineDocument( input, "long-chrome", path, "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Long path</title></head><body><p>Keep this draft intact.</p></body></html>" );
                         return await Book.LoadBytesAsync( name, await input.ExportBytesAsync() );
                     } ).GetAwaiter().GetResult();
             var studio = OpenBooks( Task.Run( () => Book.LoadBytesAsync( "original-" + name, book.OriginalContent.ToArray() ) ).GetAwaiter().GetResult(), book, "edit" );
@@ -560,15 +552,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var book = Sample( "revision.epub" );
-            var package = Book.ReadXml( book.Resources[ book.PackagePath! ] );
-            var ns = package.Root!.Name.Namespace;
-            package.Descendants( ns + "manifest" ).Single().Add( new System.Xml.Linq.XElement( ns + "item",
-                new System.Xml.Linq.XAttribute( "id", "second" ),
-                new System.Xml.Linq.XAttribute( "href", "second.xhtml" ),
-                new System.Xml.Linq.XAttribute( "media-type", "application/xhtml+xml" ) ) );
-            package.Descendants( ns + "spine" ).Single().Add( new System.Xml.Linq.XElement( ns + "itemref", new System.Xml.Linq.XAttribute( "idref", "second" ) ) );
-            book.Resources[ book.PackagePath! ] = [ .. System.Text.Encoding.UTF8.GetBytes( package.ToString() ) ];
-            book.Resources[ "second.xhtml" ] = [ .. System.Text.Encoding.UTF8.GetBytes( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Second</title></head><body><h1>Second chapter</h1><p>Independent source.</p></body></html>" ) ];
+            AddSpineDocument( book, "second", "second.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Second</title></head><body><h1>Second chapter</h1><p>Independent source.</p></body></html>" );
             book = Task.Run( async () => await Book.LoadBytesAsync( book.Name, await book.ExportBytesAsync() ) ).GetAwaiter().GetResult();
             var studio = OpenRevision( book );
             Execute( studio, "continuous", "entire-epub" );

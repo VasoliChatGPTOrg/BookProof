@@ -21,23 +21,7 @@ internal sealed partial class GuiSuite
             var baseline = Snapshot( original );
             Pump( studio.LoadBookAsync( BookSide.Original, original ) );
             studio.DialogAnswers.Footnote = ( _, _ ) => throw new Exception( "A protected source opened the footnote editor" );
-            Execute( studio, "insert-footnote" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, LinkBook() ) );
-            Execute( studio, "view-code" );
-            var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            code.Text = "<html";
-            Execute( studio, "insert-footnote" );
-            Check( buffer.Draft == "<html" && buffer.Error is not null );
-            Execute( studio, "undo" );
-            code.Select( code.Text.IndexOf( "Alpha", StringComparison.Ordinal ) + 2, 0 );
-            code.TextArea.Focus();
-            var before = buffer.Draft;
-            var profile = studio.Session.Project.Profile;
-            ChangeProfile( studio, current => current with
-            {
-                AllowedElements = ValidationProfile.Set( [] )
-            } );
+            var ( code, buffer, before, profile ) = RefuseOriginalAndInvalidDraft( studio, new( "insert-footnote", NoElementsAllowed ) );
             studio.DialogAnswers.Footnote = ( _, canSet ) =>
             {
                 Check( !canSet );

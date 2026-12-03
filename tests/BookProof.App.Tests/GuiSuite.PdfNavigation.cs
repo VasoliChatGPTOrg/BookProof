@@ -133,9 +133,7 @@ internal sealed partial class GuiSuite
         {
             var studio = StartupDemo();
             Execute( studio, "three-way", "sync-manual", "sync-all" );
-            var original = studio.Session.Project.Before!.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
-            var revision = studio.Session.Project.After!.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
-            var pdf = studio.Session.Project.PdfContent;
+            var project = ProjectBytes.Capture( studio );
             studio.ActivateBookSource( BookSide.Original, "original.html" );
             studio.ZoomSlider.Value = 125;
             Dispatcher.UIThread.RunJobs();
@@ -175,24 +173,17 @@ internal sealed partial class GuiSuite
                 }
             }
 
-            Check( original.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && revision.All( r => studio.Session.Project.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && pdf.SequenceEqual( studio.Session.Project.PdfContent ) && !studio.Session.HasDrafts );
+            Check( project.Preserved( studio, ProjectPart.Original | ProjectPart.Revision | ProjectPart.Pdf ) && !studio.Session.HasDrafts );
             studio.CloseTestSession();
         } );
 
         Test( "PDF anchor manager selects adjusts removes and reopens piecewise calibration without moving source views",
             () =>
         {
-            var studio = StartupDemo();
-            Execute( studio, "three-way", "sync-manual", "focus-pdf-alignment" );
-            studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
-            Execute( studio, "view-code" );
-            var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+            var ( studio, buffer, code ) = StartupThreeWayRevision( "view-code", "focus-pdf-alignment" );
             code.CaretOffset = 80;
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Calibration draft" ) );
-            var draft = buffer.Draft;
-            var original = studio.Session.Project.Before!.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
-            var pdf = studio.Session.Project.PdfContent;
+            var draft = ReplaceDemoError( studio, buffer, "Calibration draft" );
+            var project = ProjectBytes.Capture( studio );
             var markers = Find<ComboBox>( studio, "StudioPdfMarkers" );
             var anchors = Find<ListBox>( studio, "StudioPdfAnchors" );
             var details = Find<TextBlock>( studio, "StudioPdfMapping" );
@@ -224,7 +215,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "remove-anchor" );
             Check( anchors.ItemCount == 1 && studio.Session.Project.PageMapping.Anchors.Single().MarkerKey == "original.html#page3" );
             Check( details.Text!.Contains( "fallback offset" ) && details.Text.Contains( "Physical PDF page 1" ) && studio.Session.Project.PdfPage == 3 );
-            Check( buffer.Draft == draft && buffer.Modified && code.CaretOffset == 80 && original.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && pdf.SequenceEqual( studio.Session.Project.PdfContent ) );
+            Check( buffer.Draft == draft && buffer.Modified && code.CaretOffset == 80 && project.Preserved( studio, ProjectPart.Original | ProjectPart.Pdf ) );
             ReopenProject( studio, "anchor-manager.bookproof" );
             markers = Find<ComboBox>( studio, "StudioPdfMarkers" );
             markers.SelectedIndex = 3;
@@ -269,17 +260,10 @@ internal sealed partial class GuiSuite
         Test( "PDF lifecycle retains calibration while hidden rejects invalid replacements and resets the new scan viewport",
             () =>
         {
-            var studio = StartupDemo();
-            Execute( studio, "three-way", "sync-manual" );
-            studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
-            Execute( studio, "view-code" );
-            var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+            var ( studio, buffer, code ) = StartupThreeWayRevision( "view-code" );
             code.CaretOffset = 90;
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Retained draft" ) );
-            var draft = buffer.Draft;
-            var original = studio.Session.Project.Before!.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
-            var revision = studio.Session.Project.After!.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
+            var draft = ReplaceDemoError( studio, buffer, "Retained draft" );
+            var project = ProjectBytes.Capture( studio );
             var mapping = studio.Session.Project.PageMapping;
             mapping.Offset = 4;
             var markers = TextProjection.Build( studio.Session.Project.Before!, new() ).Pages;
@@ -322,7 +306,7 @@ internal sealed partial class GuiSuite
             Check( studio.GlobalStatus.Text!.Contains( "calibration reset" ) );
             Check( studio.State.PdfView.FitWidth && !studio.State.PdfView.FitPage && viewport.Offset.X < 1 && viewport.Offset.Y < 1,
                 $"Replacement retained stale viewport: {viewport.Offset}; saved={studio.State.PdfView.ViewportX}/{studio.State.PdfView.ViewportY}" );
-            Check( buffer.Draft == draft && buffer.Modified && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].CaretOffset == 90 && original.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && revision.All( r => studio.Session.Project.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
+            Check( buffer.Draft == draft && buffer.Modified && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].CaretOffset == 90 && project.Preserved( studio, ProjectPart.Original | ProjectPart.Revision ) );
             studio.CloseTestSession();
         } );
 
@@ -420,11 +404,7 @@ internal sealed partial class GuiSuite
         Test( "Slow PDF rendering keeps Code editable rejects stale pages and offers a page-specific retry",
             () =>
         {
-            var studio = StartupDemo();
-            Execute( studio, "three-way", "sync-manual" );
-            studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
-            Execute( studio, "view-code" );
-            var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+            var ( studio, _, code ) = StartupThreeWayRevision( "view-code" );
             using var gate = new ManualResetEventSlim();
             var entered = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
             var attempts = 0;
@@ -543,10 +523,7 @@ internal sealed partial class GuiSuite
         Test( "Three-source columns resize by keyboard and mouse while Inspector collapse retains live drafts",
             () =>
         {
-            var studio = StartupDemo();
-            Execute( studio, "three-way", "sync-manual" );
-            studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
-            Execute( studio, "view-code" );
+            var ( studio, _, _ ) = StartupThreeWayRevision( "view-code" );
             studio.UpdateLayout();
             var source = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             source.Text = source.Text.Replace( "OCR error", "Column draft" );
@@ -638,12 +615,8 @@ internal sealed partial class GuiSuite
         {
             var studio = StartupDemo();
             Execute( studio, "three-way", "sync-manual" );
-            var originalBytes = studio.Session.Project.Before!.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
-            var pdf = studio.Session.Project.PdfContent;
-            studio.ActivateBookSource( BookSide.Original, "original.html" );
-            Execute( studio, "view-code" );
-            studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
-            Execute( studio, "view-split" );
+            var project = ProjectBytes.Capture( studio );
+            ShowSources( studio, "original.html", "book.xhtml", "view-split" );
             studio.UpdateLayout();
             var original = studio.Views[ BookSide.Original ].Editors[ "original.html" ];
             var revision = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
@@ -673,7 +646,7 @@ internal sealed partial class GuiSuite
             Check( studio.State.ActiveSide == BookSide.Revision && studio.State.Editor == EditorView.Split && !revision.IsReadOnly );
             studio.ActivatePdfSource();
             Check( studio.DocumentStatus.Text!.Contains( "PDF" ) && studio.Commands[ "view-code" ].All( c => !c.IsVisible ) );
-            Check( buffer.Modified && buffer.Draft == draft && revision.SelectionLength == 7 && revision.CaretOffset == 19 && originalBytes.All( r => studio.Session.Project.Before.Resources[ r.Key ].SequenceEqual( r.Value ) ) && pdf.SequenceEqual( studio.Session.Project.PdfContent ) );
+            Check( buffer.Modified && buffer.Draft == draft && revision.SelectionLength == 7 && revision.CaretOffset == 19 && project.Preserved( studio, ProjectPart.Original | ProjectPart.Pdf ) );
             Execute( studio, "two-way" );
             Check( ( ( Grid ) studio.EditorHost.Content! ).ColumnDefinitions.Count == 3 && studio.State.ViewFor( BookSide.Original, "original.html" ).Editor == EditorView.Code && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Editor == EditorView.Split );
             Check( ReferenceEquals( buffer, studio.Session.Open( BookSide.Revision, "book.xhtml" ) ) && buffer.Draft == draft && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).SplitRatio == ratio );

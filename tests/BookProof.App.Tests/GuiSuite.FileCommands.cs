@@ -162,8 +162,7 @@ internal sealed partial class GuiSuite
         {
             var studio = StartupDemo();
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Search draft" ) );
-            var draft = buffer.Draft;
+            var draft = ReplaceDemoError( studio, buffer, "Search draft" );
             var task = studio.ExecuteAsync( "command-search" );
             Dispatcher.UIThread.RunJobs();
             var palette = studio.ActiveCommandPalette!;
@@ -216,8 +215,7 @@ internal sealed partial class GuiSuite
             var paths = new[] { original, revision, pdf, projectPath };
             var before = paths.Select( File.ReadAllBytes ).ToArray();
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Protected draft" ) );
-            var draft = buffer.Draft;
+            var draft = ReplaceDemoError( studio, buffer, "Protected draft" );
             foreach ( var path in paths )
             {
                 var rejected = false;
@@ -505,11 +503,7 @@ internal sealed partial class GuiSuite
             book.Resources[ "cover.png" ] = [ 0xff, 0x89, 0 ];
             book.Resources[ "invalid.css" ] = [ 0xff, 0xff ];
             var studio = OpenRevision( book );
-            Execute( studio, "view-code" );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Explorer draft" ) );
-            var draft = buffer.Draft;
-            var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+            var ( buffer, editor, draft ) = DraftRevisionCode( studio, "Explorer draft" );
             var tree = Find<TreeView>( studio, "StudioBookTree" );
             tree.SelectedItem = TreeNodes( tree ).Single( n => n.Tag is ExplorerResource { Side: BookSide.Revision, Path: "cover.png" } );
             Dispatcher.UIThread.RunJobs();

@@ -29,23 +29,8 @@ internal sealed partial class GuiSuite
             var baseline = Snapshot( original );
             Pump( studio.LoadBookAsync( BookSide.Original, original ) );
             studio.DialogAnswers.Table = ( _, _ ) => throw new Exception( "A protected source must not open the table editor" );
-            Execute( studio, "insert-table" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, LinkBook() ) );
-            Execute( studio, "view-code" );
-            var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            code.Text = "<html";
-            Execute( studio, "insert-table" );
-            Check( buffer.Draft == "<html" && buffer.Error is not null );
-            Execute( studio, "undo" );
-            code.Select( code.Text.IndexOf( "Alpha", StringComparison.Ordinal ) + 1, 0 );
-            var profile = studio.Session.Project.Profile;
-            ChangeProfile( studio, current => current with
-            {
-                AllowedElements = ValidationProfile.Set( [] )
-            } );
+            var ( code, buffer, before, profile ) = RefuseOriginalAndInvalidDraft( studio, new( "insert-table", NoElementsAllowed, AlphaOffset: 1, Focus: false ) );
             studio.DialogAnswers.Table = ( _, _ ) => Task.FromResult<TableEdit?>( new( TableOperation.Insert ) );
-            var before = buffer.Draft;
             Execute( studio, "insert-table" );
             Check( buffer.Draft == before );
             studio.Session.ChangeValidationProfile( profile );

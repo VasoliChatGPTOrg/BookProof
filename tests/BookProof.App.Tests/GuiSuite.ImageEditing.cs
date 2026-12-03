@@ -27,22 +27,7 @@ internal sealed partial class GuiSuite
             var baseline = Snapshot( original );
             Pump( studio.LoadBookAsync( BookSide.Original, original ) );
             studio.DialogAnswers.Image = _ => throw new Exception( "A protected source must not open the image editor" );
-            Execute( studio, "insert-image" );
-            Pump( studio.LoadBookAsync( BookSide.Revision, LinkBook() ) );
-            Execute( studio, "view-code" );
-            var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            code.Text = "<html";
-            Execute( studio, "insert-image" );
-            Check( buffer.Draft == "<html" );
-            Execute( studio, "undo" );
-            code.Select( code.Text.IndexOf( "Alpha", StringComparison.Ordinal ), 0 );
-            var profile = studio.Session.Project.Profile;
-            ChangeProfile( studio, current => current with
-            {
-                AllowedElements = ValidationProfile.Set( [] )
-            } );
-            var before = buffer.Draft;
+            var ( code, buffer, before, profile ) = RefuseOriginalAndInvalidDraft( studio, new( "insert-image", NoElementsAllowed, AlphaOffset: 0, Focus: false, RequireError: false ) );
             var resources = studio.Session.Project.After!.Resources.Count;
             studio.DialogAnswers.Image = request =>
             {
