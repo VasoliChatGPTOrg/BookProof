@@ -46,6 +46,15 @@
       "request": "Install the GitHub CLI or connect the client's GitHub integration with access to VasoliChatGPTOrg/BookProof."
     },
     {
+      "id": "code-inspection",
+      "scope": "baseline",
+      "required": false,
+      "probe": "code-inspection",
+      "purpose": "Run the ReSharper inspections that scripts/check_inspections.py compares with the shrinking baseline; GitHub runs the same gate.",
+      "request": "Allow NuGet package restore (api.nuget.org) and run `dotnet tool restore` in the repository to install the JetBrains.ReSharper.GlobalTools version pinned in .config/dotnet-tools.json.",
+      "cost": "Free."
+    },
+    {
       "id": "repository-skills",
       "scope": "baseline",
       "required": false,

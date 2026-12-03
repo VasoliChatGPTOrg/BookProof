@@ -119,6 +119,9 @@
 - Track technical debt as `technical-debt` issues with a `TD-NN` ID in the
   [code quality epic](https://github.com/VasoliChatGPTOrg/BookProof/issues/200), one finding per issue,
   closed like a feature. The monthly `code-quality-review` issue lists what to inspect across the whole code base.
+- `scripts/check_inspections.py` runs the pinned ReSharper inspections at the HINT level against
+  `scripts/inspection-baseline.json`, which may only shrink; `--write` records a reduction. Settle findings in
+  code or in `.editorconfig` with the reason beside the setting, never with suppression comments or personal layers.
 - GitHub Actions owns routine verification, including builds, formatting, tests
   and packaging. While it runs or waits for a runner, start the next independent
   task. Avoid local test runs, duplicate builds and repeated polling. Inspect the
