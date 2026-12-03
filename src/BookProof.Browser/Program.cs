@@ -1,7 +1,7 @@
 using System.Runtime.Versioning;
 using Avalonia;
 using Avalonia.Browser;
-using Vipl.BookProof.App;
+using BookProofApp = Vipl.BookProof.App.App;
 
 [ assembly: SupportedOSPlatform( "browser" ) ]
 
@@ -15,9 +15,9 @@ internal static class Program
     private static Task Main( string[] args )
     {
         // A ?demo query opens the bundled sample book; documents the user opens stay in the browser.
-        App.StartupArguments = args.Any( argument => argument.Contains( "demo", StringComparison.OrdinalIgnoreCase ) ) ? [ "--demo" ] : [];
+        BookProofApp.StartupArguments = args.Any( argument => argument.Contains( "demo", StringComparison.OrdinalIgnoreCase ) ) ? [ "--demo" ] : [];
         return BuildAvaloniaApp().StartBrowserAppAsync( HostElementId );
     }
 
-    public static AppBuilder BuildAvaloniaApp() => App.ConfigureFonts( AppBuilder.Configure<App>() );
+    public static AppBuilder BuildAvaloniaApp() => BookProofApp.ConfigureFonts( AppBuilder.Configure<BookProofApp>() );
 }
