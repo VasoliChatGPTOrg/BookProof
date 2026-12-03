@@ -74,21 +74,21 @@ internal sealed partial class GuiSuite
                     foreach ( var control in studio.Commands[ "view-" + candidate.ToString().ToLowerInvariant() ].OfType<Button>() )
                     {
                         ToolTip.SetTip( control, null );
-                        var peer = Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement( control )!;
+                        var peer = Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement( control );
                         Check( peer.GetName() == candidate + " view" + ( candidate == view ? " (active)" : "" ) && peer.GetHelpText().Contains( "preserve drafts" ) && peer.GetHelpText().Contains( "Active view." ) == ( candidate == view ) );
                     }
                 }
                 if ( view != EditorView.Design )
                 {
                     var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-                    var peer = Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement( editor )!;
-                    var area = Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement( editor.TextArea )!;
+                    var peer = Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement( editor );
+                    var area = Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement( editor.TextArea );
                     Check( peer.GetName() == "Revision source code · book.xhtml · Editable draft" && area.GetName() == peer.GetName() );
                 }
             }
             studio.ActivateBookSource( BookSide.Original, "book.xhtml" );
             Execute( studio, "view-code" );
-            Check( Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement( studio.Views[ BookSide.Original ].Editors[ "book.xhtml" ] )!.GetName().Contains( "Read-only" ) );
+            Check( Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement( studio.Views[ BookSide.Original ].Editors[ "book.xhtml" ] ).GetName().Contains( "Read-only" ) );
             studio.PdfRenderer = new PdfPageCache( studio.Options.Pdf, ( _, page ) => PdfPng( 80 + page ) );
             Pump( studio.LoadLivePdfAsync( SampleBytes( "source.pdf" ), "accessible-scan.pdf" ) );
             Execute( studio, "three-way" );
@@ -115,7 +115,7 @@ internal sealed partial class GuiSuite
                     {
                         ToolTip.SetTip( button, null );
                         var peer = Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement( button );
-                        var name = peer?.GetName();
+                        var name = peer.GetName();
                         Check( !string.IsNullOrWhiteSpace( name ) && name.Length >= 3, $"Unnamed icon command {button.Tag ?? button.Name ?? button.GetType().Name}" );
                         count ++;
                     }

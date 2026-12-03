@@ -562,6 +562,8 @@ internal sealed partial class CoreSuite
             Check( mapping.Describe( pages[ 1 ], pages ) is { PdfPage: null, Problem: not null } );
             return Task.CompletedTask;
         } );
+        // Issue #363: named workspace layouts keep unique names and survive damaged entries. Issue #498 (TD-51): stored layouts
+        // drop only the entries that are null or unreadable.
         await Test( "Named layouts keep unique names, protect built-in names, survive damaged entries and change only through new lists",
             () =>
         {
@@ -588,9 +590,8 @@ internal sealed partial class CoreSuite
             Check( NamedLayouts.Find( renamed, "evening" ) is { Kind: WorkspaceLayoutKind.Edit } && NamedLayouts.Delete( renamed, "EVENING" ).Length == 3 && NamedLayouts.Find( renamed, "missing" ) is null,
                 "Rename, find or delete ignored the name rules" );
 
-            NamedWorkspaceLayout?[] stored =
+            NamedWorkspaceLayout[] stored =
             [
-                null,
                 new()
                 {
                     Name = "  ", Kind = WorkspaceLayoutKind.Edit
@@ -625,6 +626,10 @@ internal sealed partial class CoreSuite
                 }
                 }
             ];
+            // The store reads entry by entry: a null or unreadable entry is dropped and the others are kept.
+            var entries = System.Text.Json.JsonSerializer.Deserialize<NamedWorkspaceLayout[]>( """[ null, { "Name": null }, { "Name": "Kept", "Kind": 0, "Extra": 1 }, { "Name": "Other" } ]""",
+                SavedEntries.ForEntries<NamedWorkspaceLayout>() );
+            Check( entries is [ { Name: "Kept" }, { Name: "Other" } ], "The stored layouts did not keep exactly the readable entries" );
             var read = NamedLayouts.Normalize( stored, reserved );
             Check( read.Select( layout => layout.Name ).SequenceEqual( [ "Kept", "Odd sizes" ] ), "Damaged, reserved, duplicate or unknown entries were kept: " + string.Join( ", ", read.Select( layout => layout.Name ) ) );
             Check( !read[ 0 ].Preset.InspectorHidden && read[ 0 ].Preset.Version == WorkspaceLayoutPreset.CurrentVersion, "A layout of an older version was not reset to the defaults of its kind" );

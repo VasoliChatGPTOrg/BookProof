@@ -50,7 +50,7 @@ internal sealed class PdfAlignmentPanel
             new ListBox
             {
                 Classes = { "studio-pdf-alignment-anchors" },
-                ItemTemplate = new FuncDataTemplate<PdfAnchorChoice>( ( item, _ ) => new TextBlock
+                ItemTemplate = new FuncDataTemplate<PdfAnchorChoice?>( ( item, _ ) => new TextBlock
                 {
                     Text = item?.Label,
                     TextWrapping = TextWrapping.Wrap,

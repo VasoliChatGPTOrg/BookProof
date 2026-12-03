@@ -124,6 +124,6 @@ public sealed class ContentDocument
             }
         }
 
-        return XmlSyntax.Utf8Declaration + clone.DocumentElement!.ToHtml( Formatter );
+        return XmlSyntax.Utf8Declaration + clone.DocumentElement.ToHtml( Formatter );
     }
 }

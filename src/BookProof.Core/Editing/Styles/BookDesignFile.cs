@@ -9,7 +9,7 @@ public sealed record BookDesignPalette( string Name, ImmutableArray<string> Colo
 /// <summary>What importing a design file adds: the definition under a name that collides with nothing, and the name it replaced if any.</summary>
 public sealed record BookDesignImport( BookTheme Design, BookDesignPalette? Palette, string? CollidedName );
 
-public sealed record BookDesignDocument( string Format, int Version, string Name, ImmutableArray<NamedStyleSnapshot> Styles, BookDesignPalette? Palette );
+public sealed record BookDesignDocument( string Format, int Version, string Name, ImmutableArray<NamedStyleSnapshot> Styles, BookDesignPalette? Palette = null );
 
 /// <summary>
 /// Writes and reads portable book design files. The file keeps the definition's CSS declarations as they are and names its format and
@@ -25,7 +25,9 @@ public static class BookDesignFile
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
         WriteIndented = true,
-        PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        RespectNullableAnnotations = true,
+        RespectRequiredConstructorParameters = true
     };
 
     public static string Serialize( BookTheme design, BookDesignPalette? palette )
@@ -47,7 +49,7 @@ public static class BookDesignFile
             throw new InvalidDataException( ErrorText.TheBookDesignFileCannotBeRead, error );
         }
 
-        if ( document is null || document.Format != FormatName || document.Styles.IsDefault || document.Name is null )
+        if ( document is null || document.Format != FormatName || document.Styles.IsDefault )
         {
             throw new InvalidDataException( ErrorText.TheBookDesignFileCannotBeRead );
         }
@@ -93,7 +95,7 @@ public static class BookDesignFile
         if ( palette is null )
             return null;
         if ( string.IsNullOrWhiteSpace( palette.Name ) || palette.Colors.IsDefault || palette.Colors.Length != PaletteColors
-            || palette.Colors.Any( color => color is null || !IsHexColor( color ) ) )
+            || SavedEntries.HasNullEntry( palette.Colors ) || !palette.Colors.All( IsHexColor ) )
         {
             throw new InvalidDataException( ErrorText.TheBookDesignPaletteIsInvalid );
         }

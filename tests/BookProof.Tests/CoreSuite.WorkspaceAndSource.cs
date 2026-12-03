@@ -1288,6 +1288,84 @@ internal sealed partial class CoreSuite
                 Directory.Delete( directory, true );
             }
         } );
+        // Issue #498 (TD-51): saved workspaces are read against their nullable annotations. Optional members default, an
+        // unreadable list entry is dropped alone, and a required member that is null makes the workspace settings invalid
+        // without changing the saved bytes.
+        await Test( "A saved workspace that omits optional members restores their defaults, drops only unreadable entries and is invalid when a member its annotation requires is null",
+            async () =>
+        {
+            const string body = "<p>First mark</p>";
+            var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
+            try
+            {
+                var book = await Html( body );
+                var document = book.Documents.Single().Path;
+                var mark = BookBookmarks.Create( BookSide.Revision, document, book.Documents.Single().Serialize(), 0, 4 );
+                await new ReviewProject
+                {
+                    After = book,
+                    Reviewed = [ "kept" ]
+                }.SaveAsync( path );
+
+                System.Text.Json.Nodes.JsonObject Entry( Action<System.Text.Json.Nodes.JsonObject> change )
+                {
+                    var entry = System.Text.Json.JsonSerializer.SerializeToNode( mark )!.AsObject();
+                    change( entry );
+                    return entry;
+                }
+
+                RewriteWorkspace( path,
+                    workspace =>
+                {
+                    foreach ( var optional in new[]
+                    {
+                        "TypographyCorrections", "Docking", "ToolLayout", "Annotations", "ProofingExclusions", "PinnedDocuments", "PrintProfile"
+                    } )
+                    {
+                        workspace.Remove( optional );
+                    }
+
+                    workspace[ "Bookmarks" ] = new System.Text.Json.Nodes.JsonArray( Entry( _ =>
+                    {
+                    } ),
+                        null,
+                        Entry( entry => entry.Remove( "Excerpt" ) ),
+                        Entry( entry => entry[ "Path" ] = null ),
+                        Entry( entry => entry[ "Unknown" ] = 1 ) );
+                } );
+                var loaded = await ReviewProject.LoadAsync( path );
+                Check( loaded.LoadWarnings.Count == 0 && loaded.Workspace.Bookmarks is [ { } restored ] && restored.Id == mark.Id && restored.Excerpt == mark.Excerpt
+                    && loaded.Workspace.Annotations.IsEmpty && loaded.Workspace.TypographyCorrections is { Language: "" } && loaded.Reviewed.Contains( "kept" ),
+                    "Omitted optional members or unreadable entries changed the restored workspace: " + string.Join( "; ", loaded.LoadWarnings ) );
+
+                RewriteWorkspace( path, workspace => workspace[ "OpenDocuments" ] = null );
+                var bytes = await File.ReadAllBytesAsync( path );
+                loaded = await ReviewProject.LoadAsync( path );
+                Check( loaded.LoadWarnings.Contains( Vipl.BookProof.Core.Localization.ErrorText.InvalidWorkspaceSettings ) && loaded.Workspace.Bookmarks.Count == 0 && loaded.After is not null
+                    && loaded.Reviewed.Contains( "kept" ) && ( await File.ReadAllBytesAsync( path ) ).SequenceEqual( bytes ),
+                    "A null member the annotation requires was restored instead of reported" );
+            }
+            finally
+            {
+                File.Delete( path );
+            }
+
+            static void RewriteWorkspace( string path, Action<System.Text.Json.Nodes.JsonObject> change )
+            {
+                using var zip = ZipFile.Open( path, ZipArchiveMode.Update );
+                var entry = zip.GetEntry( "project.json" )!;
+                System.Text.Json.Nodes.JsonObject node;
+                using ( var input = entry.Open() )
+                {
+                    node = System.Text.Json.Nodes.JsonNode.Parse( input )!.AsObject();
+                }
+
+                change( node[ "Workspace" ]!.AsObject() );
+                entry.Delete();
+                using var output = zip.CreateEntry( "project.json" ).Open();
+                output.Write( Encoding.UTF8.GetBytes( node.ToJsonString() ) );
+            }
+        } );
         await Test( "Source navigation resolves exact lines Unicode and paired XML tags without modifying source",
             () =>
         {

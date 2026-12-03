@@ -11,7 +11,7 @@ internal sealed record RecentWorkspaceFile( RecentFileKind Kind, string Path );
 internal sealed class RecentWorkspaceFiles( string settingsPath )
 {
     private const int MaximumPerList = 8;
-    private readonly PreferenceStore<RecentWorkspaceFile[]> _store = new( settingsPath, [], normalize: Reopenable );
+    private readonly PreferenceStore<RecentWorkspaceFile[]> _store = new( settingsPath, [], normalize: Reopenable, readOptions: SavedEntries.ForEntries<RecentWorkspaceFile>() );
 
     internal RecentWorkspaceFile[] Read() => _store.Read();
 
@@ -37,5 +37,5 @@ internal sealed class RecentWorkspaceFiles( string settingsPath )
 
     /// <summary>The stored entries that name a known role and a fully qualified path.</summary>
     private static RecentWorkspaceFile[] Reopenable( RecentWorkspaceFile[] entries ) =>
-        [ .. entries.OfType<RecentWorkspaceFile>().Where( entry => Enum.IsDefined( entry.Kind ) && Path.IsPathFullyQualified( entry.Path ?? "" ) ) ];
+        [ .. entries.Where( entry => Enum.IsDefined( entry.Kind ) && Path.IsPathFullyQualified( entry.Path ) ) ];
 }

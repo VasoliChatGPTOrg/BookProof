@@ -88,8 +88,6 @@ public sealed partial class StudioWindow
 
     private void UpdateFileCommands()
     {
-        if ( Session is null )
-            return;
         if ( ToolDock is not null )
         {
             foreach ( var id in ToolDock.PaneIds )

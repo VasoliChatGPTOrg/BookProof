@@ -560,7 +560,7 @@ internal sealed partial class GuiSuite
                     };
             var tab = studio.DocumentTabs.Items.OfType<TabItem>().Single( tab => tab.Tag is DocumentLocation location && location.Path == "second.xhtml" );
             var close = tab.GetVisualDescendants().OfType<Button>().Single( button => button.Name == "CloseDocumentButton" );
-            Check( close.IsVisible && Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement( close )!.GetName().Contains( "Revision document second.xhtml" ) );
+            Check( close.IsVisible && Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement( close ).GetName().Contains( "Revision document second.xhtml" ) );
             close.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( studio.DocumentTabActionTask );
             Check( prompts == 0 && studio.State.ActivePath == "book.xhtml" && buffer.Modified && buffer.Draft == draft && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectionStart == 12 && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectionLength == 4 && !studio.State.OpenDocuments[ BookSide.Revision ].Contains( "second.xhtml" ) && Preserved( original, bytes ) );

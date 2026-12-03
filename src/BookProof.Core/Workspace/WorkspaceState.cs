@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace Vipl.BookProof.Core;
 
 public enum WorkMode
@@ -56,12 +58,12 @@ public sealed record DocumentLocation( BookSide Side, string Path, string? Eleme
 
 public sealed record DocumentSelection( DocumentLocation Anchor, DocumentLocation Active )
 {
-    [ System.Text.Json.Serialization.JsonIgnore ]
+    [ JsonIgnore ]
     public SelectionDirection Direction
     {
         get
         {
-            if ( Anchor is null || Active is null || Anchor.Side != Active.Side || Anchor.Path != Active.Path )
+            if ( Anchor.Side != Active.Side || Anchor.Path != Active.Path )
                 return SelectionDirection.None;
             var comparison = Anchor.SourceOffset is { } a && Active.SourceOffset is { } b ? b.CompareTo( a ) :
                 Anchor.BlockIndex is { } first && Active.BlockIndex is { } last && first != last ? last.CompareTo( first ) : Active.TextOffset.CompareTo( Anchor.TextOffset );
@@ -152,7 +154,7 @@ public sealed partial class WorkspaceState
     /// <summary>The open workspace; projects saved before workspaces existed leave it empty and their work mode names it.</summary>
     public WorkspaceKind? Workspace { get; set; }
 
-    [ System.Text.Json.Serialization.JsonIgnore ]
+    [ JsonIgnore ]
     public WorkspaceKind ActiveWorkspace => WorkspaceCatalog.Active( Workspace, Mode );
 
     /// <summary>What each workspace last showed, kept while another workspace is open.</summary>
@@ -170,7 +172,7 @@ public sealed partial class WorkspaceState
     public bool OriginalReferenceHidden { get; set; }
 
     /// <summary>A comparison always shows a reference: the original can only be out of view while the scan is shown.</summary>
-    [ System.Text.Json.Serialization.JsonIgnore ]
+    [ JsonIgnore ]
     public bool OriginalPaneShown => !( OriginalReferenceHidden && ThreeWay );
 
     public bool SyncScrolling { get; set; } = true;
@@ -181,10 +183,10 @@ public sealed partial class WorkspaceState
     public SyncPanes? SyncGroup { get; set; }
     public SynchronizationMode? SyncMode { get; set; }
 
-    [ System.Text.Json.Serialization.JsonIgnore ]
+    [ JsonIgnore ]
     public SynchronizationMode EffectiveSyncMode => SyncMode ?? ( SyncScrolling ? SynchronizationMode.Locked : SynchronizationMode.Manual );
 
-    [ System.Text.Json.Serialization.JsonIgnore ]
+    [ JsonIgnore ]
     public SyncPanes EffectiveSyncGroup => SyncGroup ?? ( FollowPdf ? SyncPanes.All : SyncPanes.Books );
 
     /// <summary>True when source completion is offered only on request, never while typing.</summary>
@@ -213,8 +215,13 @@ public sealed partial class WorkspaceState
     public StudioRibbonTab RibbonTab { get; set; } = StudioRibbonTab.Compare;
     public TypographyOptions TypographyCorrections { get; set; } = new();
     public ProofingSettings Proofing { get; set; } = new();
+    [ JsonConverter( typeof( SavedEntryList<ProofingIgnoreRule> ) ) ]
     public List<ProofingIgnoreRule> ProofingIgnoreRules { get; set; } = [];
+
+    [ JsonConverter( typeof( SavedEntryList<ProofingExclusion> ) ) ]
     public List<ProofingExclusion> ProofingExclusions { get; set; } = [];
+
+    [ JsonConverter( typeof( SavedEntryList<ProofingRuleSetting> ) ) ]
     public List<ProofingRuleSetting> DisabledProofingRules { get; set; } = [];
     public List<ProofingTerm> ProjectDictionary { get; set; } = [];
 
@@ -222,9 +229,11 @@ public sealed partial class WorkspaceState
     public string? PrintProfile { get; set; }
 
     /// <summary>The project's bookmarks in the order they were added; they follow renamed resources.</summary>
+    [ JsonConverter( typeof( SavedEntryList<BookBookmark> ) ) ]
     public List<BookBookmark> Bookmarks { get; set; } = [];
 
     /// <summary>The reader's annotations; changing them goes through <see cref="EditingSession.ChangeAnnotations"/> so Undo restores them.</summary>
+    [ JsonConverter( typeof( SavedEntryImmutableArray<ReadingAnnotation> ) ) ]
     public ImmutableArray<ReadingAnnotation> Annotations { get; set; } = [];
 
     public AnnotationDisplay AnnotationDisplay { get; set; } = new();
@@ -274,7 +283,7 @@ public sealed partial class WorkspaceState
     public Dictionary<BookSide, bool> StackedSplits { get; set; } = [];
     public Dictionary<BookSide, bool> SplitScrollLinks { get; set; } = [];
 
-    public bool IsSplitScrollLinked( BookSide side ) => SplitScrollLinks?.GetValueOrDefault( side, true ) ?? true;
+    public bool IsSplitScrollLinked( BookSide side ) => SplitScrollLinks.GetValueOrDefault( side, true );
 
     public Dictionary<string, DocumentViewState> Documents { get; set; } = new( StringComparer.Ordinal );
 

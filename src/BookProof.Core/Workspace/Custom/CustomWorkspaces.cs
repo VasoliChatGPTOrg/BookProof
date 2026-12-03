@@ -67,21 +67,22 @@ public static class CustomWorkspaces
         var tabs = Listed( workspace.Tabs );
         var optional = Listed( workspace.Optional );
         var ribbons = Listed( workspace.Ribbons );
-        if ( tabs.Concat( optional ).Any( tab => !Enum.IsDefined( tab ) ) || ribbons.Length > MaximumRibbons )
+        if ( tabs.Concat( optional ).Any( tab => !Enum.IsDefined( tab ) ) || ribbons.Length > MaximumRibbons
+            || SavedEntries.HasNullEntry( ribbons ) || ribbons.Any( ribbon => SavedEntries.HasNullEntry( Listed( ribbon.Groups ) ) ) )
         {
             throw new InvalidDataException( ErrorText.TheWorkspaceFileCannotBeRead );
         }
 
         RefuseDuplicates( tabs.Concat( optional ).Select( tab => tab.ToString() ) );
-        RefuseDuplicates( ribbons.Select( ribbon => ribbon?.Id ?? "" ).Concat( Enum.GetNames<StudioRibbonTab>() ) );
-        RefuseDuplicates( ribbons.SelectMany( ribbon => Listed( ribbon?.Groups ?? default ) ).Select( group => group?.Id ?? "" ) );
+        RefuseDuplicates( ribbons.Select( ribbon => ribbon.Id ).Concat( Enum.GetNames<StudioRibbonTab>() ) );
+        RefuseDuplicates( ribbons.SelectMany( ribbon => Listed( ribbon.Groups ) ).Select( group => group.Id ) );
         ImmutableArray<CustomRibbonTab> checkedRibbons = [ .. ribbons.Select( CheckedRibbon ) ];
         if ( tabs.Length == 0 && checkedRibbons.Length == 0 )
         {
             throw new InvalidDataException( ErrorText.WorkspaceHasNoTabs );
         }
 
-        var initial = workspace.InitialTab?.Trim() ?? "";
+        var initial = workspace.InitialTab.Trim();
         if ( !tabs.Any( tab => tab.ToString() == initial ) && !checkedRibbons.Any( ribbon => ribbon.Id == initial ) )
         {
             throw new InvalidDataException( ErrorText.Format( ErrorText.WorkspaceInitialTabNotOffered, initial ) );
@@ -186,24 +187,24 @@ public static class CustomWorkspaces
         }
     }
 
-    private static CustomRibbonTab CheckedRibbon( CustomRibbonTab? ribbon )
+    private static CustomRibbonTab CheckedRibbon( CustomRibbonTab ribbon )
     {
-        var groups = Listed( ribbon?.Groups ?? default );
-        if ( ribbon is null || !ValidId( ribbon.Id ) || groups.Length > MaximumGroups )
+        var groups = Listed( ribbon.Groups );
+        if ( !ValidId( ribbon.Id ) || groups.Length > MaximumGroups )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.WorkspaceEntryIsInvalid, ribbon?.Id ) );
+            throw new InvalidDataException( ErrorText.Format( ErrorText.WorkspaceEntryIsInvalid, ribbon.Id ) );
         }
 
         return new( ribbon.Id, CheckedName( ribbon.Name ), [ .. groups.Select( CheckedGroup ) ] );
     }
 
-    private static CustomRibbonGroup CheckedGroup( CustomRibbonGroup? group )
+    private static CustomRibbonGroup CheckedGroup( CustomRibbonGroup group )
     {
-        var commands = Listed( group?.Commands ?? default );
-        if ( group is null || !ValidId( group.Id ) || commands.Length > MaximumCommands
-            || commands.Any( placement => placement is null || !Enum.IsDefined( placement.Size ) || placement.Command is not { Length: > 0 and <= MaximumCommandIdLength } ) )
+        var commands = Listed( group.Commands );
+        if ( !ValidId( group.Id ) || commands.Length > MaximumCommands || SavedEntries.HasNullEntry( commands )
+            || commands.Any( placement => !Enum.IsDefined( placement.Size ) || placement.Command is not { Length: > 0 and <= MaximumCommandIdLength } ) )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.WorkspaceEntryIsInvalid, group?.Id ) );
+            throw new InvalidDataException( ErrorText.Format( ErrorText.WorkspaceEntryIsInvalid, group.Id ) );
         }
 
         // One group shows a command once; another group may place the same command on purpose.

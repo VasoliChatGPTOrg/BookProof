@@ -111,7 +111,7 @@ internal sealed partial class GuiSuite
             var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             Check( map.Tag is DocumentLocation { Side: BookSide.Revision, Path: "book.xhtml" } && map.Bounds.Width == 16 && map.Bounds.Height <= 320 && map.Bounds.Height > 0 );
             var peer = Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement( map );
-            Check( peer is not null && peer.GetName().Contains( "book.xhtml" ) && peer.GetHelpText().Contains( "source line" ), "Source overview must expose its descriptions through an automation peer" );
+            Check( peer.GetName().Contains( "book.xhtml" ) && peer.GetHelpText().Contains( "source line" ), "Source overview must expose its descriptions through an automation peer" );
             foreach ( var theme in new[] { "theme-dark", "theme-light" } )
             {
                 Pump( studio.ExecuteAsync( theme ) );

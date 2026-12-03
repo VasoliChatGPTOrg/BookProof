@@ -19,6 +19,6 @@ public sealed record ProofingRuleSetting( ProofingRuleKind Rule, string? Languag
     };
 
     internal static List<ProofingRuleSetting> Restore( IEnumerable<ProofingRuleSetting>? stored ) =>
-        stored?.Where( item => item is not null && Enum.IsDefined( item.Rule ) &&
+        stored?.Where( item => Enum.IsDefined( item.Rule ) &&
             ( item.Language is null || LanguageTag.NormalizeOrNull( item.Language ) is not null ) ).Distinct().ToList() ?? [];
 }

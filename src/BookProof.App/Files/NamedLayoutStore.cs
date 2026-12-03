@@ -6,7 +6,7 @@ namespace Vipl.BookProof.App.Files;
 /// </summary>
 internal sealed class NamedLayoutStore( string settingsPath )
 {
-    private readonly PreferenceStore<NamedWorkspaceLayout?[]> _store = new( settingsPath, [] );
+    private readonly PreferenceStore<NamedWorkspaceLayout[]> _store = new( settingsPath, [], readOptions: SavedEntries.ForEntries<NamedWorkspaceLayout>() );
 
     internal ImmutableArray<NamedWorkspaceLayout> Read( IEnumerable<string> reserved ) => NamedLayouts.Normalize( _store.Read(), reserved );
 

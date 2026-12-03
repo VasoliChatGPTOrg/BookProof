@@ -12,7 +12,7 @@ public sealed partial class StudioWindow
         var language = await DescribeContentAsync( input, work, SourceTypography.LanguageAt );
         if ( !Current() )
             return;
-        var preview = await Dialogs.TypographyAsync( this, new( input.Source.Text, input.Range.Anchor, input.Range.Active, language, State.TypographyCorrections ?? new() ) );
+        var preview = await Dialogs.TypographyAsync( this, new( input.Source.Text, input.Range.Anchor, input.Range.Active, language, State.TypographyCorrections ) );
         if ( preview is null )
             return;
         if ( !Current() )

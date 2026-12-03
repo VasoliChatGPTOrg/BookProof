@@ -40,7 +40,7 @@ public sealed partial class StudioWindow
     /// <summary>Shows the current history in the panel; edits, undo, redo and draft changes refresh it with the history commands.</summary>
     private void UpdateHistoryPanel()
     {
-        if ( Session?.Project.After is null )
+        if ( Session.Project.After is null )
         {
             _historySummary.Text = UiText.OpenARevisionEPUBFirst;
             _historyUndoTarget.Text = _historyRedoTarget.Text = UiText.HistoryEmpty;

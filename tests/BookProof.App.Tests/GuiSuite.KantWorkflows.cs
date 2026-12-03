@@ -88,7 +88,7 @@ internal sealed partial class GuiSuite
                 .Select( block => EditableDesignParagraph.DisplayOf( block.Value )?.FontFamily )
                 .FirstOrDefault( family => family?.Name == KantEmbeddedFamily );
             Check( heading is not null && Avalonia.Media.FontManager.Current.TryGetGlyphTypeface( new Avalonia.Media.Typeface( heading ), out var face )
-                && face?.FamilyName == KantEmbeddedFamily,
+                && face.FamilyName == KantEmbeddedFamily,
                 "The headings were not rendered with the face the EPUB embeds" );
 
             foreach ( var share in new[] { .3, .7 } )

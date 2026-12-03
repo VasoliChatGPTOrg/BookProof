@@ -88,12 +88,12 @@ internal sealed class SingleViewSuite( string? output )
         Settle( view );
         var studio = host.Workspace as StudioWindow ?? throw new InvalidOperationException( "The view did not create its workspace when it was attached." );
         var startup = studio.StartupTask;
-        while ( startup is { IsCompleted: false } )
+        while ( !startup.IsCompleted )
         {
             Dispatcher.UIThread.RunJobs();
             Thread.Sleep( 1 );
         }
-        startup?.GetAwaiter().GetResult();
+        startup.GetAwaiter().GetResult();
         Wait( () => studio.PreviewUpdateTask );
         Settle( view );
         return ( view, host, studio );

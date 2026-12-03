@@ -25,7 +25,7 @@ internal sealed partial class GuiSuite
                 ( "status", status )
             ];
             int Region( Visual visual ) => Array.FindIndex( regions, region => ReferenceEquals( visual, region.Root ) || visual.GetVisualAncestors().Contains( region.Root ) );
-            IInputElement? Focused() => studio.FocusManager?.GetFocusedElement();
+            IInputElement? Focused() => studio.FocusManager.GetFocusedElement();
 
             Find<Button>( studio, "StudioApplicationMenu" ).Focus( NavigationMethod.Tab );
             var first = Focused();
@@ -87,7 +87,7 @@ internal sealed partial class GuiSuite
             var studio = OpenRevision( NavigationBook() );
             Execute( studio, "view-code" );
             studio.UpdateLayout();
-            IInputElement? Focused() => studio.FocusManager?.GetFocusedElement();
+            IInputElement? Focused() => studio.FocusManager.GetFocusedElement();
             var command = CommandKey;
 
             var first = studio.State.ActivePath;

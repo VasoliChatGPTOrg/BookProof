@@ -31,7 +31,7 @@ internal sealed partial class GuiSuite
         Check( general.All( command => Entry( plain, command ) is { IsVisible: true, IsEnabled: true } item && Equals( item.Header, Title( command ) ) ), "A general command is missing, disabled or renamed in the paragraph's menu" );
         Check( Entry( plain, "bold" ).InputGesture is { } gesture && gesture.Key == StudioCommandCatalog.Definitions.Single( definition => definition.Id == "bold" ).Shortcut!.Key, "Bold does not show the ribbon's shortcut" );
         Check( Group( plain, UiText.Paragraph ).IsVisible && Entry( Group( plain, UiText.Paragraph ), "paragraph-properties" ).IsEnabled && Group( plain, UiText.Styles ).IsVisible
-            && Entry( Group( plain, UiText.Styles ), "update-style-from-selection" ) is not null,
+            && Entry( Group( plain, UiText.Styles ), "update-style-from-selection" ).IsVisible,
             "The paragraph and style groups are missing" );
 
         // Table, image, proofing and review actions have no target in a plain paragraph, so they and their dividers are absent.

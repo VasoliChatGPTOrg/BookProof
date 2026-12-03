@@ -36,7 +36,7 @@ public sealed partial class StudioWindow
 
     private void ShowBookmarks( string? select = null )
     {
-        if ( _bookmarksPanel is null || Session is null )
+        if ( _bookmarksPanel is null )
             return;
         _bookmarksPanel.Show( State.Bookmarks, BookmarkDetail, select );
         ShowReadingProgress();

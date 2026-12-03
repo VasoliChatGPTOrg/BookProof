@@ -57,7 +57,7 @@ public sealed partial class StudioWindow
     /// </summary>
     private void ShowPrintInspectorTab()
     {
-        if ( Session is null || _inspector.Tabs.Items.OfType<TabItem>().FirstOrDefault( tab => tab.Tag is InspectorTab.Print ) is not { } print )
+        if ( _inspector.Tabs.Items.OfType<TabItem>().FirstOrDefault( tab => tab.Tag is InspectorTab.Print ) is not { } print )
             return;
         var offered = ActiveWorkspace.Kind == WorkspaceKind.Print;
         if ( _printInspectorTabOffered && !offered && print.IsSelected )
@@ -73,7 +73,7 @@ public sealed partial class StudioWindow
     private void ShowProjectPrintProfile()
     {
         ShowPrintInspectorTab();
-        if ( Session is null || State.PrintProfile == _shownPrintProfile )
+        if ( State.PrintProfile == _shownPrintProfile )
             return;
         _shownPrintProfile = State.PrintProfile;
         PrintSettings.Show( ProjectPrintProfile );

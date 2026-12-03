@@ -60,11 +60,12 @@ internal sealed partial class CoreSuite
             Console.WriteLine( $"  Large book: {LargeChapters * LargeParagraphs:N0} paragraphs, {bytes.Length / 1024:N0} KiB; load {load.TotalMilliseconds:N0} ms, compare {compare.TotalMilliseconds:N0} ms, " +
                 $"inspect {inspect.TotalMilliseconds:N0} ms, export {export.TotalMilliseconds:N0} ms, {held / 1024 / 1024:N0} MiB held." );
             Check( comparison.Changes.Count == LargeChapters * ( LargeParagraphs / LargeRevisionInterval ), $"The large comparison found {comparison.Changes.Count} changes" );
-            Check( original.Documents.Count == LargeChapters && exported.Length > 0 && findings is not null, "The large book did not load or export completely" );
+            Check( original.Documents.Count == LargeChapters && exported.Length > 0, "The large book did not load or export completely" );
             Check( load <= LargeBookBudgets.Load && compare <= LargeBookBudgets.Compare && inspect <= LargeBookBudgets.Inspect && export <= LargeBookBudgets.Export,
                 "A large book operation exceeded its budget" );
             Check( held <= LargeBookBudgets.ManagedBytes, $"The large books held {held / 1024 / 1024:N0} MiB of managed memory" );
             GC.KeepAlive( comparison );
+            GC.KeepAlive( findings );
         } );
 
         await Test( "A book-length comparison with many differences splits at common unique words and reports exactly the edited words",

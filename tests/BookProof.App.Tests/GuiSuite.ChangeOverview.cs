@@ -73,7 +73,7 @@ internal sealed partial class GuiSuite
                 studio.MouseUp( point, MouseButton.Left );
                 Pump( () => studio.SelectedChangeTask );
                 Check( ReferenceEquals( list.SelectedItem, entry.Change ), "A track selected the wrong hunk" );
-                var peer = ControlAutomationPeer.CreatePeerForElement( map )!;
+                var peer = ControlAutomationPeer.CreatePeerForElement( map );
                 Check( peer.GetName().Contains( "Original:" ) && peer.GetName().Contains( "Revision:" ), "The overview hid a source location from assistive technology" );
                 Check( peer.GetHelpText().Contains( "Arrow keys" ), "The overview did not explain keyboard navigation" );
                 Check( Find<TextBlock>( studio, "StudioChangeOverviewPosition" ).Text!.Contains( "line" ), "The selected source line was not visible" );

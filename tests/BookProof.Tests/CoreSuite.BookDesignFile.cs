@@ -6,7 +6,9 @@ internal sealed partial class CoreSuite
 {
     private async Task BookDesignFileChecks()
     {
-        await Test( "Book design files round-trip a custom definition with relative sizes, author colors and a palette, and refuse other versions and bad palettes",
+        // Issues #260 and #261: a book design imports and exports through a versioned file. Issue #498 (TD-51): the palette is
+        // optional, and a null member or entry that the saved annotations forbid makes the file invalid.
+        await Test( "Book design files round-trip a custom definition with relative sizes, author colors and an optional palette, and refuse other versions, bad palettes and null members or entries",
             async () =>
         {
             var ( book, _ ) = await ContentsSession();
@@ -39,9 +41,23 @@ internal sealed partial class CoreSuite
             Check( BookDesignFile.PreviewImport( book, classic, null ) is { CollidedName: "Classic" } numbered && numbered.Design.Name == "Classic (2)", "A built-in name collision was not renamed" );
 
             var json = File.ReadAllText( path );
+            string Edited( Action<System.Text.Json.Nodes.JsonObject> change )
+            {
+                var node = System.Text.Json.Nodes.JsonNode.Parse( json )!.AsObject();
+                change( node );
+                return node.ToJsonString();
+            }
+
+            Check( BookDesignFile.Parse( Edited( node => node.Remove( "palette" ) ) ) is ( { Name: "Custom" }, null ), "A design file without a palette was refused" );
             foreach ( var damaged in new[]
             {
-                json.Replace( "\"version\": 1", "\"version\": 2" ), json.Replace( "#1f5f7a", "blue" ), "{}"
+                json.Replace( "\"version\": 1", "\"version\": 2" ),
+                json.Replace( "#1f5f7a", "blue" ),
+                "{}",
+                Edited( node => node[ "name" ] = null ),
+                Edited( node => node.Remove( "name" ) ),
+                Edited( node => node[ "styles" ]!.AsArray().Add( null ) ),
+                Edited( node => node[ "palette" ]![ "colors" ]![ 0 ] = null )
             } )
             {
                 var refused = false;

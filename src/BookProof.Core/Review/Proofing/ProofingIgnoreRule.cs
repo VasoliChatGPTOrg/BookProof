@@ -12,7 +12,7 @@ public sealed record ProofingIgnoreRule( OcrArtifact? Artifact, string Text, str
             finding.Range.Offset >= start && finding.Range.Offset <= end - finding.Range.Length );
 
     internal static List<ProofingIgnoreRule> Restore( IEnumerable<ProofingIgnoreRule>? rules ) =>
-        rules?.Where( rule => rule is not null && !string.IsNullOrWhiteSpace( rule.Text ) && Enum.IsDefined( rule.Scope ) && Enum.IsDefined( rule.Kind ) &&
+        rules?.Where( rule => !string.IsNullOrWhiteSpace( rule.Text ) && Enum.IsDefined( rule.Scope ) && Enum.IsDefined( rule.Kind ) &&
             ( rule.Artifact is not { } artifact || Enum.IsDefined( artifact ) ) &&
             ( rule.Scope == ProofingScopeKind.Book || !string.IsNullOrWhiteSpace( rule.Path ) ) &&
             ( rule.Scope != ProofingScopeKind.Selection || rule.Start is >= 0 && rule.End > rule.Start ) ).Distinct().ToList() ?? [];

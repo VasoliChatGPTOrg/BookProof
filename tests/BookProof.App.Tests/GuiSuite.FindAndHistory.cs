@@ -600,7 +600,7 @@ internal sealed partial class GuiSuite
                 Pump( studio.ExecuteAsync( theme ) );
                 var runs = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().SelectMany( block => block.Inlines?.OfType<Run>() ?? [] ).ToArray();
                 Check( runs.Any( run => run.TextDecorations == Avalonia.Media.TextDecorations.Strikethrough ) && runs.Any( run => run.TextDecorations == Avalonia.Media.TextDecorations.Underline ) );
-                var peer = Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement( studio.DocumentStatus )!;
+                var peer = Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement( studio.DocumentStatus );
                 Check( peer.GetHelpText().Contains( "struck through" ) && peer.GetHelpText().Contains( "underlined" ) && peer.GetHelpText().Contains( "additional cue" ) );
             }
             Execute( studio, "view-code" );

@@ -25,7 +25,7 @@ internal static class TypographySettings
 
     internal static TypographyOptions Validate( TypographyOptions options )
     {
-        if ( !Enum.IsDefined( options.Scope ) || !Enum.IsDefined( options.Quotes ) || options.Language is null ||
+        if ( !Enum.IsDefined( options.Scope ) || !Enum.IsDefined( options.Quotes ) ||
             options.Substitutions.IsDefault || options.NonbreakingWords.IsDefault || options.Substitutions.Length > MaximumRules || options.NonbreakingWords.Length > MaximumRules )
         {
             throw new InvalidDataException( ErrorText.InvalidTypographyOptions );

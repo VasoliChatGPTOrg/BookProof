@@ -137,8 +137,6 @@ public sealed partial class StudioWindow
 
     private void UpdateHistoryCommands()
     {
-        if ( Session is null )
-            return;
         const int BytesPerMebibyte = 1 << 20;
         foreach ( var control in Commands.GetValueOrDefault( "history" ) ?? [] )
         {

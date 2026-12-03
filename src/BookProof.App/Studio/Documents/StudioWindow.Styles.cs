@@ -66,7 +66,7 @@ public sealed partial class StudioWindow
         }
 
         List<( string Id, Control Control )> commands = [];
-        var usage = Session?.Project.After is { } book ? StyleUsage.Counts( book, styles ) : null;
+        var usage = Session.Project.After is { } book ? StyleUsage.Counts( book, styles ) : null;
         _stylesPanelList.Children.Clear();
         foreach ( var style in styles )
         {
@@ -346,7 +346,7 @@ public sealed partial class StudioWindow
         ShowCssCascade( selection.Side, selection.Path, model, inspected );
     }
 
-    private bool CanApplyNamedStyle() => Session is not null && !_pdfFocused && StyleSelection is { Side: BookSide.Revision } selection && State.ActiveSide == selection.Side && State.ActivePath == selection.Path && Session.Buffers.Any( b => b.Side == selection.Side && b.Path == selection.Path && b.Revision == selection.Revision && b.Error is null );
+    private bool CanApplyNamedStyle() => !_pdfFocused && StyleSelection is { Side: BookSide.Revision } selection && State.ActiveSide == selection.Side && State.ActivePath == selection.Path && Session.Buffers.Any( b => b.Side == selection.Side && b.Path == selection.Path && b.Revision == selection.Revision && b.Error is null );
 
     private async Task ApplySelectedStyleAsync( string id )
     {

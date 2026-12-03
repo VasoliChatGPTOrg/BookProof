@@ -38,7 +38,7 @@ public sealed partial class StudioWindow
 
     private void UpdateContentCommands()
     {
-        if ( !_actionsAttached || Session is null )
+        if ( !_actionsAttached )
             return;
         foreach ( var id in InlineCommandIds
             .Concat( CharacterFormattingCommandIds )

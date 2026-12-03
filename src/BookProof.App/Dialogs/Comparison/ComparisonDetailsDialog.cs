@@ -20,10 +20,12 @@ internal sealed class ComparisonDetailsDialog : StudioDialog
             [ new( null, UiText.AllChangeTypes ), .. Enum.GetValues<ChangeAspect>().Select( aspect => new DialogOption<ChangeAspect?>( aspect, ChangeTypeText.Caption( aspect ) ) ) ],
             null,
             UiText.ChangeTypeFilter );
-        _rows = Register( "ComparisonObservations", new ListBox
-        {
-            ItemTemplate = new FuncDataTemplate<ComparisonObservation>( ( observation, _ ) => WrappedText( observation is null ? "" : ChangeTypeText.Describe( observation ) ) )
-        }, UiText.ChangeTypes );
+        _rows = Register( "ComparisonObservations",
+            new ListBox
+            {
+                ItemTemplate = new FuncDataTemplate<ComparisonObservation?>( ( observation, _ ) => WrappedText( observation is null ? "" : ChangeTypeText.Describe( observation ) ) )
+            },
+            UiText.ChangeTypes );
         _position = Register( "ComparisonObservationPosition", WrappedText( "" ) );
         _original = ActionButton( "ComparisonObservationOriginal", UiText.OpenOriginalSource, () => Close( ( _rows.SelectedItem as ComparisonObservation )?.Original ) );
         _revision = ActionButton( "ComparisonObservationRevision", UiText.OpenRevisionSource, () => Close( ( _rows.SelectedItem as ComparisonObservation )?.Revision ) );

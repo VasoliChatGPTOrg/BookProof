@@ -30,18 +30,24 @@ internal sealed class PreferenceStore<T> where T : notnull
     private readonly T _fallback;
     private readonly Func<T, bool> _accepts;
     private readonly Func<T, T> _normalize;
+    private readonly JsonSerializerOptions _readOptions;
     private readonly Lock _gate = new();
     private Task<T>? _firstLoad;
     private Held? _held;
 
     /// <param name="accepts">Whether a stored value may be held; a refused value reads as the fallback.</param>
     /// <param name="normalize">Removes unusable parts of an accepted stored value.</param>
-    internal PreferenceStore( string path, T fallback, Func<T, bool>? accepts = null, Func<T, T>? normalize = null )
+    /// <param name="readOptions">
+    /// How the file is read; by default a stored value that breaks the nullable annotations of its type is damaged and reads
+    /// as the fallback (<see cref="SavedEntries"/>).
+    /// </param>
+    internal PreferenceStore( string path, T fallback, Func<T, bool>? accepts = null, Func<T, T>? normalize = null, JsonSerializerOptions? readOptions = null )
     {
         FilePath = path;
         _fallback = fallback;
         _accepts = accepts ?? ( _ => true );
         _normalize = normalize ?? ( value => value );
+        _readOptions = readOptions ?? SavedEntries.Default;
     }
 
     internal string FilePath { get; }
@@ -120,7 +126,7 @@ internal sealed class PreferenceStore<T> where T : notnull
     {
         try
         {
-            return File.Exists( FilePath ) && JsonSerializer.Deserialize<T>( File.ReadAllText( FilePath ) ) is { } stored && _accepts( stored )
+            return File.Exists( FilePath ) && JsonSerializer.Deserialize<T>( File.ReadAllText( FilePath ), _readOptions ) is { } stored && _accepts( stored )
                 ? _normalize( stored ) : _fallback;
         }
         catch ( Exception error ) when ( PreferenceStore.IsUnavailable( error ) )

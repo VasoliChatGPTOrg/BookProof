@@ -200,11 +200,11 @@ public sealed partial class DocumentFlowPanel : Panel
         base.OnPropertyChanged( change );
         if ( change.Property == PaperProperty || change.Property == EdgeProperty || change.Property == InkProperty || change.Property == ChangeAccentProperty )
         {
-            _backdrop?.InvalidateVisual();
+            _backdrop.InvalidateVisual();
         }
         if ( change.Property == InkProperty || change.Property == ShowBlockBoundariesProperty )
         {
-            _boundaries?.InvalidateVisual();
+            _boundaries.InvalidateVisual();
         }
     }
 

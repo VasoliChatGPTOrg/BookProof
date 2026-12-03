@@ -20,6 +20,6 @@ internal static class SourceClassEditing
             return null;
         if ( value.Length == 0 )
             return new( written.Start, written.End - written.Start, source[ written.Start .. written.End ], "", reason );
-        return new( written.ValueStart, written.ValueLength, source.Substring( written.ValueStart, written.ValueLength ), SecurityElement.Escape( value )!, reason );
+        return new( written.ValueStart, written.ValueLength, source.Substring( written.ValueStart, written.ValueLength ), SecurityElement.Escape( value ), reason );
     }
 }

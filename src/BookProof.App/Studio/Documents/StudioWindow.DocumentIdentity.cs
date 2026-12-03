@@ -210,8 +210,6 @@ public sealed partial class StudioWindow
 
     private void UpdateDocumentTabStates()
     {
-        if ( Session is null )
-            return;
         if ( State.Mode == WorkMode.Compare )
         {
             UpdateBookTabStates();
@@ -245,7 +243,7 @@ public sealed partial class StudioWindow
         return tab;
     }
 
-    private static IDataTemplate TreeChromeHeader( TreeView tree, int depth ) => new FuncDataTemplate<string>( ( value, _ ) =>
+    private static IDataTemplate TreeChromeHeader( TreeView tree, int depth ) => new FuncDataTemplate<string?>( ( value, _ ) =>
     {
         var label = ChromeText( value ?? "" );
         label.Bind( TextBlock.MaxWidthProperty,

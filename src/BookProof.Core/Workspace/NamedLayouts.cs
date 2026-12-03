@@ -27,14 +27,14 @@ public static class NamedLayouts
     public const int MaximumCount = 32;
 
     /// <summary>Reads a stored list defensively: unusable entries are dropped, later duplicates lose, presets are normalized.</summary>
-    public static ImmutableArray<NamedWorkspaceLayout> Normalize( IEnumerable<NamedWorkspaceLayout?>? saved, IEnumerable<string> reserved )
+    public static ImmutableArray<NamedWorkspaceLayout> Normalize( IEnumerable<NamedWorkspaceLayout>? saved, IEnumerable<string> reserved )
     {
         var taken = new HashSet<string>( reserved, StringComparer.OrdinalIgnoreCase );
         var layouts = ImmutableArray.CreateBuilder<NamedWorkspaceLayout>();
         foreach ( var layout in saved ?? [] )
         {
-            var name = layout?.Name?.Trim() ?? "";
-            if ( layout is null || name.Length is 0 or > MaximumNameLength || !Enum.IsDefined( layout.Kind ) || !taken.Add( name ) || layouts.Count == MaximumCount )
+            var name = layout.Name.Trim();
+            if ( name.Length is 0 or > MaximumNameLength || !Enum.IsDefined( layout.Kind ) || !taken.Add( name ) || layouts.Count == MaximumCount )
                 continue;
             layouts.Add( new()
             {

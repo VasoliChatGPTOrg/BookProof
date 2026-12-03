@@ -1549,9 +1549,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="OpenADocumentInEachSelectedBookSourceBefore" xml:space="preserve">
     <value>Open a document in each selected book source before synchronizing.</value>
   </data>
-  <data name="OpenALiveRevisionXHTMLResourceFirst" xml:space="preserve">
-    <value>Open a live revision XHTML resource first.</value>
-  </data>
   <data name="OpenAPDFFirst" xml:space="preserve">
     <value>Open a PDF first.</value>
   </data>

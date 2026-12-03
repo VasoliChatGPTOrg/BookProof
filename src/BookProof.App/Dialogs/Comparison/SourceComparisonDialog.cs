@@ -95,7 +95,7 @@ internal sealed class SourceComparisonDialog : StudioDialog
 
         var sideBySide = _sideBySide.IsChecked == true;
         Rows = sideBySide ? SideBySide( file.Lines ) : [ .. file.Lines.Select( ( line, index ) => new SourceComparisonRow( line.Kind == SourceLineKind.Added ? null : line, line.Kind == SourceLineKind.Removed ? null : line, index ) ) ];
-        _rows.ItemTemplate = new FuncDataTemplate<SourceComparisonRow>( ( row, _ ) => row is null ? new TextBlock() : sideBySide ? SideBySideRow( row ) : InlineRow( row ) );
+        _rows.ItemTemplate = new FuncDataTemplate<SourceComparisonRow?>( ( row, _ ) => row is null ? new TextBlock() : sideBySide ? SideBySideRow( row ) : InlineRow( row ) );
         _rows.ItemsSource = Rows;
         MoveChange( 0 );
     }

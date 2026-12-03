@@ -96,10 +96,12 @@ internal sealed partial class CoreSuite
 
     private async Task CssCascade()
     {
-        await Test( "CSS inspection shows the applied and overridden declarations with their selectors and lines, inline styles first, and inherited values with their ancestor",
+        // Issue #42 (EPUB-06): CSS inspection distinguishes specified and inherited values with their selector and source rule
+        // location. Issue #498 (TD-51): a rule whose selector does not parse is skipped instead of failing the inspection.
+        await Test( "CSS inspection shows the applied and overridden declarations with their selectors and lines, inline styles first, and inherited values with their ancestor, skipping a rule whose selector does not parse",
             async () =>
         {
-            const string css = "body { font-family: serif; line-height: 1.5 }\np { font-size: 1em; margin-left: 0 }\np.first { font-size: 1.2em }";
+            const string css = "body { font-family: serif; line-height: 1.5 }\np { font-size: 1em; margin-left: 0 }\np.first { font-size: 1.2em }\np:unknown(x) { font-size: 9em }";
             var book = await ContentsBook( ContentsNavigation );
             book.Resources[ "style.css" ] = [ .. System.Text.Encoding.UTF8.GetBytes( css ) ];
             const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title><link rel='stylesheet' href='style.css'/></head><body><p class='first' style='font-size: 2em'>Text</p></body></html>";

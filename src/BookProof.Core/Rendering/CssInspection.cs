@@ -75,7 +75,7 @@ public static class CssInspection
             var start = injected is null && model.CurrentSourceOffset( style ) is { } offset ? model.Source.IndexOf( '>', offset ) + 1 : 0;
             var lines = injected is null ? model.Source[ .. start ].Count( character => character == '\n' ) : 0;
             var cursor = 0;
-            foreach ( var rule in sheet.Rules.OfType<ICssStyleRule>() )
+            foreach ( var rule in sheet.Rules.OfType<ICssStyleRule>().Where( Parsed ) )
             {
                 // A rule is found by its first selector followed by a comma or its block, after the previous rule.
                 var first = rule.SelectorText.Split( ',' )[ 0 ].Trim();
@@ -89,12 +89,18 @@ public static class CssInspection
         return rules;
     }
 
+    /// <summary>
+    /// AngleSharp.Css keeps a rule whose selector it could not parse, without a selector or selector text, although its
+    /// annotations declare both present. Such a rule matches nothing.
+    /// </summary>
+    private static bool Parsed( ICssStyleRule rule ) => rule is { Selector: { }, SelectorText.Length: > 0 };
+
     private static IEnumerable<Candidate> Candidates( IReadOnlyList<( ICssStyleRule Rule, string Origin, int Offset, int Line )> rules, IElement element, string documentPath, DesignDocument model )
     {
         for ( var order = 0; order < rules.Count; order ++ )
         {
             var ( rule, origin, offset, line ) = rules[ order ];
-            if ( rule.Selector?.Match( element, null ) != true )
+            if ( !rule.Selector.Match( element, null ) )
                 continue;
             foreach ( var property in rule.Style )
             {

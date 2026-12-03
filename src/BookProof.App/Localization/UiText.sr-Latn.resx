@@ -1549,9 +1549,6 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   <data name="OpenADocumentInEachSelectedBookSourceBefore" xml:space="preserve">
     <value>Otvorite dokument u svakom izabranom izvoru knjige pre sinhronizacije.</value>
   </data>
-  <data name="OpenALiveRevisionXHTMLResourceFirst" xml:space="preserve">
-    <value>Prvo otvorite živi XHTML resurs revizije.</value>
-  </data>
   <data name="OpenAPDFFirst" xml:space="preserve">
     <value>Prvo otvorite PDF.</value>
   </data>

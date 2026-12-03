@@ -94,8 +94,6 @@ public sealed partial class StudioWindow
 
     private void UpdateZoomStatus()
     {
-        if ( Session is null )
-            return;
         using ( _updatingZoom.Enter() )
         {
             var available = State.PdfFocused ? !Session.Project.PdfContent.IsDefault : State.ActivePath is not null && Session.BookFor( State.ActiveSide ) is not null;

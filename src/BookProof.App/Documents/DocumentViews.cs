@@ -190,7 +190,7 @@ internal sealed class BookPaneViews
                 deferred.UpdateLayout();
             }
         }
-        return block is not null;
+        return true;
     }
 
     internal void ScrollCodeLine( TextEditor editor, int offset, double fraction, double? horizontal = null )

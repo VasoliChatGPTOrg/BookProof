@@ -11,16 +11,18 @@ public sealed partial class ReviewProject
         {
             try
             {
+                // A workspace that gives null for a member its annotation excludes is invalid as a whole; a single
+                // unreadable bookmark, annotation or proofing entry is dropped by its entry list.
                 saved = settings.Deserialize<WorkspaceState>( ProjectReadOptions );
                 if ( saved?.Version != WorkspaceState.CurrentVersion )
                 {
                     project.LoadWarnings.Add( ErrorText.UnsupportedWorkspaceSettings );
                 }
-                else if ( saved.Docking is { } docking && ( docking.Version != WorkspaceDockingState.CurrentVersion || docking.Panes?.Any( pane => !WorkspaceDockingState.KnownPane( pane.Key ) ) == true ) )
+                else if ( saved.Docking is { } docking && ( docking.Version != WorkspaceDockingState.CurrentVersion || docking.Panes.Any( pane => !WorkspaceDockingState.KnownPane( pane.Key ) ) ) )
                 {
                     project.LoadWarnings.Add( ErrorText.UnsupportedDockingSettings );
                 }
-                else if ( saved.LayoutPresets?.Any( item => !Enum.IsDefined( item.Key ) || item.Value is null || item.Value.Version != WorkspaceLayoutPreset.CurrentVersion || item.Value.Docking is { } layoutDocking && layoutDocking.Version != WorkspaceDockingState.CurrentVersion ) == true )
+                else if ( saved.LayoutPresets.Any( item => !Enum.IsDefined( item.Key ) || item.Value is null || item.Value.Version != WorkspaceLayoutPreset.CurrentVersion || item.Value.Docking is { } layoutDocking && layoutDocking.Version != WorkspaceDockingState.CurrentVersion ) )
                 {
                     project.LoadWarnings.Add( ErrorText.UnsupportedSavedLayout );
                 }

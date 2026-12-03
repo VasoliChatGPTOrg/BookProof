@@ -39,7 +39,7 @@ internal sealed partial class PdfReferenceImage : Image
         base.OnPropertyChanged( change );
         if ( change.Property == RegionBrushProperty )
         {
-            _overlay?.InvalidateVisual();
+            _overlay.InvalidateVisual();
         }
     }
 

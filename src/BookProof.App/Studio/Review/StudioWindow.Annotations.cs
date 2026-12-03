@@ -198,7 +198,7 @@ public sealed partial class StudioWindow
     /// <summary>The annotations matching the filter in the order they were made, each with its state and note, keeping the selection.</summary>
     private void ShowAnnotationList( string? select = null )
     {
-        if ( _annotationList is null || Session is null )
+        if ( _annotationList is null )
             return;
         var filter = _annotationFilter?.Text;
         var rows = State.Annotations

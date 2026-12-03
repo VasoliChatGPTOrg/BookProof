@@ -204,7 +204,7 @@ internal sealed class DirectStylesheet( string path, DirectStyleCatalog catalog 
             DirectStyleCatalog parsed;
             try
             {
-                parsed = JsonSerializer.Deserialize<DirectStyleCatalog>( css[ Header.Length .. end ] ) ?? throw new JsonException();
+                parsed = JsonSerializer.Deserialize<DirectStyleCatalog>( css[ Header.Length .. end ], SavedEntries.Default ) ?? throw new JsonException();
             }
             catch ( JsonException error )
             {
@@ -226,7 +226,7 @@ internal sealed class DirectStylesheet( string path, DirectStyleCatalog catalog 
     private static DirectStyleCatalog Normalize( DirectStyleCatalog value, string path )
     {
         if ( value.Namespace is not { } classNamespace || !Regex.IsMatch( classNamespace, "^bp-d-[0-9a-f]{8}-$", RegexOptions.CultureInvariant ) || value.NextClassId < 1 || value.Styles.IsDefault ||
-            value.Styles.Any( style => style is null || string.IsNullOrEmpty( style.ClassName ) || style.Properties is null ) )
+            SavedEntries.HasNullEntry( value.Styles ) || value.Styles.Any( style => string.IsNullOrEmpty( style.ClassName ) ) )
         {
             throw new InvalidDataException( ErrorText.Format( ErrorText.DirectStylesheetDamaged, path ) );
         }

@@ -41,7 +41,7 @@ public sealed record AutocorrectOptions( bool Enabled = false, bool PreserveCase
         return runs.Count == 1 && runs[ 0 ].Text == change.Before
             ? change with
             {
-                After = SecurityElement.Escape( change.After )!
+                After = SecurityElement.Escape( change.After )
             } : null;
     }
 

@@ -102,7 +102,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var ( studio, _, scroll ) = OpenLockedDesignBooks();
-            var focused = studio.FocusManager?.GetFocusedElement();
+            var focused = studio.FocusManager.GetFocusedElement();
             WheelOver( studio, scroll );
             Dispatcher.UIThread.RunJobs();
             Check( studio.State.ActiveSide == BookSide.Original && ReferenceEquals( studio.FocusManager?.GetFocusedElement(), focused ),

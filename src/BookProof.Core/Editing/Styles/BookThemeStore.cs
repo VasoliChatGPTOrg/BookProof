@@ -16,8 +16,8 @@ internal static class BookThemeStore
         {
             try
             {
-                var data = JsonSerializer.Deserialize<Catalog>( bytes.AsSpan() );
-                if ( data is null || data.Format != Format || data.Themes.IsDefault )
+                var data = JsonSerializer.Deserialize<Catalog>( bytes.AsSpan(), SavedEntries.Default );
+                if ( data is null || data.Format != Format || data.Themes.IsDefault || SavedEntries.HasNullEntry( data.Themes ) )
                 {
                     throw new JsonException();
                 }

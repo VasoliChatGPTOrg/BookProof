@@ -77,8 +77,8 @@ public sealed partial class ReviewProject
         {
             Options = manifest.Options,
             Profile = manifest.Profile,
-            PdfVerifications = manifest.PdfVerifications?.Where( value => value is not null ).ToArray() ?? [],
-            PdfRegions = manifest.PdfRegions?.Where( value => value is not null ).ToArray() ?? [],
+            PdfVerifications = manifest.PdfVerifications?.OfType<PdfVerification>().ToArray() ?? [],
+            PdfRegions = manifest.PdfRegions?.OfType<PdfReferenceRegion>().ToArray() ?? [],
             PageMapping = manifest.Mapping,
             Reviewed = [ .. manifest.Reviewed ],
             PdfName = manifest.PdfName,

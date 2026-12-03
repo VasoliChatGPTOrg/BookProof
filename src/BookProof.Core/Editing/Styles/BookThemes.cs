@@ -85,14 +85,14 @@ public static class BookThemes
 
     public static BookTheme Validate( BookTheme theme )
     {
-        if ( theme is null || string.IsNullOrWhiteSpace( theme.Name ) || theme.Name.Trim().Length > MaximumNameLength
-            || theme.Styles.IsDefaultOrEmpty || theme.Id is null
+        if ( string.IsNullOrWhiteSpace( theme.Name ) || theme.Name.Trim().Length > MaximumNameLength
+            || theme.Styles.IsDefaultOrEmpty
             || !Presets.Any( preset => preset.Id == theme.Id )
                 && ( !theme.Id.StartsWith( UserIdPrefix, StringComparison.Ordinal ) || !Guid.TryParseExact( theme.Id.AsSpan( UserIdPrefix.Length ), "N", out _ ) ) )
         {
             throw new InvalidDataException( ErrorText.Format( ErrorText.InvalidBookTheme, MaximumNameLength ) );
         }
-        if ( theme.Styles.Any( style => style is null || style.Properties is null ) )
+        if ( SavedEntries.HasNullEntry( theme.Styles ) )
         {
             throw new InvalidDataException( ErrorText.InvalidBookThemeStyles );
         }

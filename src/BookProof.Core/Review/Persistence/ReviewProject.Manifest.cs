@@ -9,7 +9,10 @@ public sealed partial class ReviewProject
     private static readonly JsonSerializerOptions ProjectReadOptions = new( ValidationProfile.JsonOptions )
     {
         UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
-        AllowDuplicateProperties = false
+        AllowDuplicateProperties = false,
+        // A manifest that omits a required member or gives null where its annotation excludes it is malformed at that path.
+        RespectNullableAnnotations = true,
+        RespectRequiredConstructorParameters = true
     };
     private const int LegacyVersion = 1;
 
@@ -58,7 +61,7 @@ public sealed partial class ReviewProject
         {
             throw new InvalidDataException( ErrorText.Format( ErrorText.ProjectManifestIsIncompatibleOrMalformedAtTheProject, ( ex.Path ?? "$" ) ), ex );
         }
-        if ( manifest.Options is null || manifest.Profile is null || manifest.Mapping?.Anchors is null || manifest.Reviewed is null || manifest.Reviewed.Any( item => item is null ) )
+        if ( SavedEntries.HasNullEntry( manifest.Reviewed ) )
         {
             throw new InvalidDataException( ErrorText.ProjectReviewStateIsMissingOrInvalidOptionsProfile );
         }
@@ -68,7 +71,7 @@ public sealed partial class ReviewProject
             throw new InvalidDataException( ErrorText.ProjectComparisonScopeIsUnsupportedTheProjectHasNot );
         }
 
-        if ( manifest.Mapping.Anchors.Any( anchor => anchor is null ) )
+        if ( SavedEntries.HasNullEntry( manifest.Mapping.Anchors ) )
         {
             throw new InvalidDataException( ErrorText.ProjectPageMappingContainsANullCalibrationAnchorThe );
         }

@@ -163,7 +163,7 @@ public sealed partial class DesignDocument : IDisposable
                 style.Remove();
             }
 
-            return XmlSyntax.Utf8Declaration + clone.DocumentElement!.ToHtml( ContentDocument.Formatter );
+            return XmlSyntax.Utf8Declaration + clone.DocumentElement.ToHtml( ContentDocument.Formatter );
         }
     }
 

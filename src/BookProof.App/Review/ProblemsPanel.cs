@@ -29,7 +29,7 @@ internal sealed class ProblemsPanel : ToolPanel
             new ListBox
             {
                 Classes = { "studio-problems-list" },
-                ItemTemplate = new FuncDataTemplate<InspectionRow>( ( row, _ ) => row is null ? new TextBlock() : ProblemRow( row, glyph ) )
+                ItemTemplate = new FuncDataTemplate<InspectionRow?>( ( row, _ ) => row is null ? new TextBlock() : ProblemRow( row, glyph ) )
             } );
         Describe( _list, UiText.ValidationProblems, UiText.ValidationProblemsHelp );
         _filter = BuildFilter();

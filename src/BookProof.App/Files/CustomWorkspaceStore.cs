@@ -16,7 +16,7 @@ internal sealed class CustomWorkspaceStore( string settingsPath )
         {
             try
             {
-                return File.Exists( settingsPath ) ? CustomWorkspaces.Normalize( JsonSerializer.Deserialize<CustomWorkspace?[]>( File.ReadAllText( settingsPath ) ) ) : [];
+                return File.Exists( settingsPath ) ? CustomWorkspaces.Normalize( JsonSerializer.Deserialize<CustomWorkspace[]>( File.ReadAllText( settingsPath ), SavedEntries.ForEntries<CustomWorkspace>() ) ) : [];
             }
             catch ( Exception ex ) when ( ex is IOException or JsonException or UnauthorizedAccessException or NotSupportedException )
             {

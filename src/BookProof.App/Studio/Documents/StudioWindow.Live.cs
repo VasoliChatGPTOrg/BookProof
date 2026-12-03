@@ -57,7 +57,7 @@ public sealed partial class StudioWindow
         var consequence = side == BookSide.Original ? UiText.RemoveOriginalConsequence
             : drafts.Length == 0 ? UiText.RemoveRevisionConsequence
             : UiText.RemoveRevisionConsequence + " " + UiText.Format( UiText.RemoveRevisionDiscardsDrafts, drafts.Length );
-        if ( await Choices.RemoveSourceAsync( this, book.Title ?? SideCaption( side ), consequence ) != ConfirmationChoice.Discard
+        if ( await Choices.RemoveSourceAsync( this, book.Title, consequence ) != ConfirmationChoice.Discard
             || !ReferenceEquals( session, Session ) || !ReferenceEquals( Session.BookFor( side ), book )
             || Session.Buffers.Count( buffer => buffer.Side == side && buffer.Modified ) != drafts.Length )
             return;

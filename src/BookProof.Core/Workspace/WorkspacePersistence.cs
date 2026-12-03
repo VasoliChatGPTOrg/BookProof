@@ -20,7 +20,7 @@ public sealed partial class WorkspaceState
         var active = state.ActiveSide == BookSide.Original ? before : after;
         if ( active is null || !IsTextResource( active, state.ActivePath ) )
         {
-            state.ActivePath = saved?.OpenDocuments?.GetValueOrDefault( state.ActiveSide ) is { Count: 0 } ? null : active?.Documents.FirstOrDefault()?.Path;
+            state.ActivePath = saved?.OpenDocuments.GetValueOrDefault( state.ActiveSide ) is { Count: 0 } ? null : active?.Documents.FirstOrDefault()?.Path;
         }
 
         foreach ( var ( side, book ) in new[]
@@ -140,12 +140,12 @@ public sealed partial class WorkspaceState
 
     private void RestorePanePreferences( WorkspaceState? saved, BookSide side )
     {
-        Presentations[ side ] = DocumentPresentation.Normalize( saved?.Presentations?.GetValueOrDefault( side ) );
-        if ( saved?.StackedSplits?.TryGetValue( side, out var stacked ) == true )
+        Presentations[ side ] = DocumentPresentation.Normalize( saved?.Presentations.GetValueOrDefault( side ) );
+        if ( saved?.StackedSplits.TryGetValue( side, out var stacked ) == true )
         {
             StackedSplits[ side ] = stacked;
         }
-        if ( saved?.SplitScrollLinks?.TryGetValue( side, out var linked ) == true )
+        if ( saved?.SplitScrollLinks.TryGetValue( side, out var linked ) == true )
         {
             SplitScrollLinks[ side ] = linked;
         }
@@ -167,28 +167,28 @@ public sealed partial class WorkspaceState
 
     private void RestoreSelectedResources( WorkspaceState? saved, BookSide side, Book book )
     {
-        if ( saved?.ActiveResources?.TryGetValue( side, out var path ) == true && IsTextResource( book, path ) )
+        if ( saved?.ActiveResources.TryGetValue( side, out var path ) == true && IsTextResource( book, path ) )
         {
             ActiveResources[ side ] = path;
         }
 
-        if ( saved?.ReadingResources?.TryGetValue( side, out var readingPath ) == true && IsTextResource( book, readingPath ) && ViewFor( side, readingPath ).Reading is not null )
+        if ( saved?.ReadingResources.TryGetValue( side, out var readingPath ) == true && IsTextResource( book, readingPath ) && ViewFor( side, readingPath ).Reading is not null )
         {
             ReadingResources[ side ] = readingPath;
         }
 
-        if ( saved?.CodeReadingResources?.TryGetValue( side, out var codePath ) == true && IsTextResource( book, codePath ) && ViewFor( side, codePath ).CodeReading is not null )
+        if ( saved?.CodeReadingResources.TryGetValue( side, out var codePath ) == true && IsTextResource( book, codePath ) && ViewFor( side, codePath ).CodeReading is not null )
         {
             CodeReadingResources[ side ] = codePath;
         }
 
-        if ( saved?.DesignReadingResources?.TryGetValue( side, out var designPath ) == true && book.FindDocument( designPath ) is not null && ViewFor( side, designPath ).DesignReading is not null )
+        if ( saved?.DesignReadingResources.TryGetValue( side, out var designPath ) == true && book.FindDocument( designPath ) is not null && ViewFor( side, designPath ).DesignReading is not null )
         {
             DesignReadingResources[ side ] = designPath;
         }
 
-        OpenDocuments[ side ] = saved?.OpenDocuments?.GetValueOrDefault( side )?.ToList() ?? book.Documents.Select( document => document.Path ).ToList();
-        PinnedDocuments[ side ] = saved?.PinnedDocuments?.GetValueOrDefault( side )?.OfType<string>().ToList() ?? [];
+        OpenDocuments[ side ] = saved?.OpenDocuments.GetValueOrDefault( side )?.ToList() ?? book.Documents.Select( document => document.Path ).ToList();
+        PinnedDocuments[ side ] = saved?.PinnedDocuments.GetValueOrDefault( side )?.OfType<string>().ToList() ?? [];
         ResourceFor( side, book );
         OpenDocumentPathsFor( side, book );
     }
