@@ -13,14 +13,7 @@ internal sealed class ProofingRunDialog : StudioDialog
         {
             Maximum = Math.Max( files, 1 )
         }, UiText.ProofingRunning );
-        Content = new StackPanel
-        {
-            Classes = { "studio-dialog-form" },
-            Children =
-            {
-                DialogTitle( Title ), StudioControls.WrappedText( scope ), _progress, CancelButton()
-            }
-        };
+        Content = ChoiceForm( [ DialogTitle( Title ), StudioControls.WrappedText( scope ), _progress ], null, CancelButton() );
     }
 
     internal void Report( int completed ) => _progress.Value = completed;

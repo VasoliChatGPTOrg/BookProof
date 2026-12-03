@@ -71,10 +71,7 @@ internal sealed partial class TypographyDialog : StudioDialog
         Register( "TypographyError", _error );
         Register( "TypographyApply", _apply );
         _apply.Click += ( _, _ ) => Close( _result );
-        Content = new ScrollViewer
-        {
-            Content = BuildContent()
-        };
+        Content = ScrollingForm( [ DialogTitle( UiText.TypographyCorrections ), WrappedText( UiText.TypographyCorrectionsHelp ) ], _apply, BuildFields() );
         ObserveOptions();
         Closed += ( _, _ ) => _work.Dispose();
     }
@@ -85,7 +82,7 @@ internal sealed partial class TypographyDialog : StudioDialog
         IsChecked = value
     }, label );
 
-    private Control BuildContent()
+    private StackPanel BuildFields()
     {
         var preview = Register( "TypographyPreview", new Button
         {
@@ -96,26 +93,16 @@ internal sealed partial class TypographyDialog : StudioDialog
             PreviewTask = PreviewAsync();
             await PreviewTask;
         };
-        return new StackPanel
-        {
-            Classes = { "studio-dialog-panel", "studio-dialog-panel-loose" },
-            Children =
-            {
-                DialogTitle( UiText.TypographyCorrections ),
-                WrappedText( UiText.TypographyCorrectionsHelp ),
-                Pair( UiText.TypographyScope, _scope, UiText.TypographyLanguage, _language ),
-                StudioControls.Row( _smart, _quotes ),
-                _bind,
-                WrappedText( UiText.NonbreakingWords ),
-                _words,
-                StudioControls.Row( _normalize, _remove ),
-                WrappedText( UiText.OcrSubstitutionHelp ),
-                _substitutions,
-                StudioControls.Row( preview, _summary ),
-                _changes,
-                _error,
-                StudioControls.Row( CancelButton(), _apply )
-            }
-        };
+        return FormFields( Pair( UiText.TypographyScope, _scope, UiText.TypographyLanguage, _language ),
+            StudioControls.Row( _smart, _quotes ),
+            _bind,
+            WrappedText( UiText.NonbreakingWords ),
+            _words,
+            StudioControls.Row( _normalize, _remove ),
+            WrappedText( UiText.OcrSubstitutionHelp ),
+            _substitutions,
+            StudioControls.Row( preview, _summary ),
+            _changes,
+            _error );
     }
 }

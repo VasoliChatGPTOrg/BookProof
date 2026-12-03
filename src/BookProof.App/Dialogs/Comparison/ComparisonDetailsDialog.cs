@@ -33,17 +33,23 @@ internal sealed class ComparisonDetailsDialog : StudioDialog
             () => Close( ( _rows.SelectedItem as ComparisonObservation )?.RevisionReference ) );
         var close = ActionButton( "ComparisonDetailsClose", UiText.Close, () => Close( null ) );
         close.IsCancel = true;
-        var content = DialogContentGrid( "ComparisonDetails.Rows",
+        Content = ChoiceForm(
             [
                 DialogTitle( UiText.ChangeTypes ),
                 WrappedText( UiText.ChangeTypesHelp ),
-                WrappedText( UiText.Format( UiText.ChangeTypesSummary, report.Observations.Length, ChangeTypeText.Scope( report.Options.Scope ) ) )
-        ] );
-        Place( content, StudioControls.Labeled( UiText.ChangeTypeFilter, _filter ), 1 );
-        Place( content, _rows, 2 );
-        Place( content, _position, 3 );
-        Place( content, StudioControls.Row( close, _original, _revision, _originalReference, _revisionReference ), 4 );
-        Content = content;
+                WrappedText( UiText.Format( UiText.ChangeTypesSummary, report.Observations.Length, ChangeTypeText.Scope( report.Options.Scope ) ) ),
+                StudioControls.Labeled( UiText.ChangeTypeFilter, _filter )
+            ],
+            new DockPanel
+            {
+                Classes = { "studio-dialog-detail-list" },
+                Children = { Docked( _position, Avalonia.Controls.Dock.Bottom ), _rows }
+            },
+            close,
+            _original,
+            _revision,
+            _originalReference,
+            _revisionReference );
         _filter.SelectionChanged += ( _, _ ) => ShowRows();
         _rows.SelectionChanged += ( _, _ ) => ShowSelection();
         ShowRows();

@@ -10,16 +10,7 @@ internal sealed class RibbonNoticeDialog : StudioDialog
         Classes.Add( "studio-ribbon-notice" );
         var close = PrimaryButton( UiText.Close, () => null );
         close.IsCancel = true;
-        var panel = new StackPanel
-        {
-            Classes = { "studio-dialog-panel" },
-            Children = { DialogTitle( title ), StudioControls.WrappedText( message ) }
-        };
-        if ( detail is not null )
-        {
-            panel.Children.Add( detail );
-        }
-        panel.Children.Add( close );
-        Content = panel;
+        Control[] heading = detail is null ? [ DialogTitle( title ), StudioControls.WrappedText( message ) ] : [ DialogTitle( title ), StudioControls.WrappedText( message ), detail ];
+        Content = ChoiceForm( heading, null, close );
     }
 }

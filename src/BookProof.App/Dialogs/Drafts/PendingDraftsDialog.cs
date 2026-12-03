@@ -54,20 +54,21 @@ internal sealed class PendingDraftsDialog : StudioDialog
             : new PendingDraftChoice( PendingDraftAction.ApplyAll ) );
         drafts.SelectionChanged += ( _, _ ) => ShowSelection();
         ShowSelection();
-        Content = new StackPanel
-        {
-            Classes = { "studio-dialog-panel", "studio-dialog-panel-loose" },
-            Children =
-            {
+        Content = ChoiceForm(
+            [
                 DialogTitle( Title ),
                 WrappedText( selectSubset ? UiText.SelectDraftsToApply : UiText.DraftAndProjectStateHelp ),
                 WrappedText( UiText.Format( UiText.PendingDraftSummary, rows.Length, changes.InvalidDrafts ) ),
-                WrappedText( changes.RequiresSave ? UiText.ProjectUnsavedHelp : UiText.ProjectSaved ),
-                drafts,
-                detail,
-                StudioControls.Row( CancelButton(), open, apply )
-            }
-        };
+                WrappedText( changes.RequiresSave ? UiText.ProjectUnsavedHelp : UiText.ProjectSaved )
+            ],
+            new DockPanel
+            {
+                Classes = { "studio-dialog-detail-list" },
+                Children = { Docked( detail, Avalonia.Controls.Dock.Bottom ), drafts }
+            },
+            CancelButton(),
+            open,
+            apply );
         SizeToContent = SizeToContent.Height;
 
         IEnumerable<DraftRow> Selected() => drafts.SelectedItems!.OfType<DraftRow>();

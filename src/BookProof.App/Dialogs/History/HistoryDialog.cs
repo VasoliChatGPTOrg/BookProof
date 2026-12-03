@@ -21,19 +21,17 @@ internal sealed class HistoryDialog : StudioDialog
             UiText.DraftHistory );
         var undo = StepButton( "HistoryUndo", HistoryDirection.Undo, overview.Undo.CanStep );
         var redo = StepButton( "HistoryRedo", HistoryDirection.Redo, overview.Redo.CanStep );
-        Content = new StackPanel
-        {
-            Classes = { "studio-dialog-panel", "studio-dialog-panel-loose" },
-            Children =
-            {
+        Content = ChoiceForm(
+            [
                 DialogTitle( UiText.History ),
                 WrappedText( UiText.HistoryPolicyHelp ),
                 WrappedText( HistoryPresentation.Summary( overview ) ),
-                Pair( UiText.Undo, WrappedText( HistoryPresentation.Target( overview.Undo ) ), UiText.Redo, WrappedText( HistoryPresentation.Target( overview.Redo ) ) ),
-                drafts,
-                StudioControls.Row( CancelButton(), undo, redo )
-            }
-        };
+                Pair( UiText.Undo, WrappedText( HistoryPresentation.Target( overview.Undo ) ), UiText.Redo, WrappedText( HistoryPresentation.Target( overview.Redo ) ) )
+            ],
+            drafts,
+            CancelButton(),
+            undo,
+            redo );
         SizeToContent = SizeToContent.Height;
     }
 

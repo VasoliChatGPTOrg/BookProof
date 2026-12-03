@@ -210,21 +210,50 @@ internal sealed partial class GuiSuite
                 ( "language", () => new LanguageDialog( "chapter.xhtml", SourceLanguage.Describe( ShellSource, ShellSource.IndexOf( "Text", StringComparison.Ordinal ), ShellSource.IndexOf( "Text", StringComparison.Ordinal ) ), true ) ),
                 ( "image", () => new SourceImageDialog( owner.Storage, new( new( false, "", "", "", "", "" ), null, [], true ) ) ),
                 ( "validation profile", () => new ValidationProfileDialog( new() ) ),
-                ( "clean HTML", () => new SourceCleanupDialog( ShellSource ) )
+                ( "clean HTML", () => new SourceCleanupDialog( ShellSource ) ),
+                ( "typography", () => new Vipl.BookProof.App.Dialogs.Typography.TypographyDialog( new( ShellSource, 0, 0, "en", new() ) ) )
             ];
-            foreach ( var ( role, create ) in cases )
+            // Shows a dialog over the window; its shell's action row is right-aligned and holds the returned buttons.
+            ( Window Dialog, Button[] Buttons ) ShownShell( Func<Window> create )
             {
                 var dialog = Track( create() );
                 dialog.Show( owner );
                 Dispatcher.UIThread.RunJobs();
                 var ( actions, buttons ) = ShellActions( dialog );
-                Check( actions.HorizontalAlignment == Avalonia.Layout.HorizontalAlignment.Right && buttons[ ^ 1 ].IsDefault && buttons[ ^ 2 ].IsCancel,
+                Check( actions.HorizontalAlignment == Avalonia.Layout.HorizontalAlignment.Right, dialog.Title + " does not align its actions to the right." );
+                return ( dialog, buttons );
+            }
+
+            foreach ( var ( role, create ) in cases )
+            {
+                var ( dialog, buttons ) = ShownShell( create );
+                Check( buttons[ ^ 1 ].IsDefault && buttons[ ^ 2 ].IsCancel,
                     role + " does not end with Cancel and its primary action at the right." );
                 Check( dialog.GetVisualDescendants().Any( body => body is ScrollViewer or Border && ( ( Control ) body ).Classes.Any( name => name is "studio-dialog-scroll" or "studio-dialog-preview" ) ),
                     role + " has neither scrolling fields nor a preview inside the shell." );
                 SaveCapture( dialog, "dialog-shell-" + role.Replace( ' ', '-' ) + ".png" );
                 dialog.Close();
             }
+
+            // Dialogs with their own set of choices use the same shell: every action is in the right-aligned row.
+            ( string Role, Func<Window> Create, int Actions, bool Preview )[] choices = [
+                ( "notice", () => new RibbonNoticeDialog( "Notice", "A command notice." ), 1, false ),
+                ( "proofing run", () => new Vipl.BookProof.App.Dialogs.Proofing.ProofingRunDialog( "chapter.xhtml", 2 ), 1, false ),
+                ( "recovery", () => new Vipl.BookProof.App.Dialogs.Recovery.RecoveryDialog( [ new( "", DateTimeOffset.Now, null, "revision.epub", 2, 1 ) ] ), 3, true ),
+                ( "history", () => new Vipl.BookProof.App.Dialogs.History.HistoryDialog( owner.Session.CaptureHistory( null ) ), 3, true ),
+                ( "pending drafts", () => new Vipl.BookProof.App.Dialogs.Drafts.PendingDraftsDialog( owner.Session.CaptureChanges(), null ), 3, true )
+            ];
+            foreach ( var ( role, create, count, preview ) in choices )
+            {
+                var ( dialog, buttons ) = ShownShell( create );
+                Check( buttons.Length == count
+                    && dialog.GetVisualDescendants().OfType<Button>().All( button => buttons.Contains( button ) || button.FindAncestorOfType<ListBox>() is not null ),
+                    role + " keeps an action outside the shell's right-aligned row." );
+                Check( dialog.GetVisualDescendants().OfType<Border>().Any( body => body.Classes.Contains( "studio-dialog-preview" ) ) == preview, role + " does not place its list in the shell's preview area." );
+                SaveCapture( dialog, "dialog-shell-" + role.Replace( ' ', '-' ) + ".png" );
+                dialog.Close();
+            }
+
             owner.CloseTestSession();
         } );
         Test( "PDF toolbar inspector and calibration controls take their geometry from skin roles",

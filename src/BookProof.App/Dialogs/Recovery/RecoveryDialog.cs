@@ -45,17 +45,7 @@ internal sealed class RecoveryDialog : StudioDialog
         restore.Click += ( _, _ ) => Close( new RecoveryDecision( RecoveryAction.Restore, versions[ Math.Max( 0, list.SelectedIndex ) ] ) );
         discard.Click += ( _, _ ) => Close( new RecoveryDecision( RecoveryAction.Discard ) );
         later.Click += ( _, _ ) => Close( new RecoveryDecision( RecoveryAction.Later ) );
-        Content = new StackPanel
-        {
-            Classes = { "studio-dialog-panel", "studio-dialog-panel-loose" },
-            Children =
-            {
-                DialogTitle( Title ),
-                WrappedText( UiText.RecoveryExplanation ),
-                list,
-                StudioControls.Row( later, discard, restore )
-            }
-        };
+        Content = ChoiceForm( [ DialogTitle( Title ), WrappedText( UiText.RecoveryExplanation ) ], list, later, discard, restore );
     }
 
     /// <summary>A version's local time, book and draft counts, as the list and screen readers present it.</summary>

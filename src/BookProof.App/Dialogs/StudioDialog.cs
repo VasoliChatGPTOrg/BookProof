@@ -37,27 +37,6 @@ internal class StudioDialog : Window
         Classes = { large ? "studio-dialog-title-large" : "studio-dialog-title" }
     };
 
-    /// <summary>A themed grid with a heading section; the caller places its list, details and actions in later rows.</summary>
-    protected static Grid DialogContentGrid( string rows, IEnumerable<Control> heading )
-    {
-        var content = new Grid
-        {
-            RowDefinitions = StudioLayout.Rows( rows ),
-            Classes = { "studio-dialog-content" }
-        };
-        var section = new StackPanel
-        {
-            Classes = { "studio-dialog-form" }
-        };
-        foreach ( var control in heading )
-        {
-            section.Children.Add( control );
-        }
-
-        content.Children.Add( section );
-        return content;
-    }
-
     protected Button CancelButton()
     {
         var button = new Button
@@ -101,45 +80,56 @@ internal class StudioDialog : Window
     /// fields scrolling between them inside the same side insets.
     /// </summary>
     protected DockPanel ScrollingForm( IEnumerable<Control> heading, Button primary, Control fields, params Button[] secondary ) =>
-        DialogShell( heading, primary, new ScrollViewer
+        DialogShell( heading, new ScrollViewer
         {
             Classes = { "studio-dialog-scroll" },
             Content = fields
-        }, secondary );
+        }, [ .. secondary, CancelButton(), primary ] );
 
     /// <summary>
     /// The shared dialog shell around a preview: the same heading and actions, with the preview taking the space a resized
     /// dialog gives it instead of scrolling as a column of fields.
     /// </summary>
     protected DockPanel PreviewForm( IEnumerable<Control> heading, Button primary, Control preview, params Button[] secondary ) =>
-        DialogShell( heading, primary, new Border
-        {
-            Classes = { "studio-dialog-preview" },
-            Child = preview
-        }, secondary );
+        DialogShell( heading, PreviewBody( preview ), [ .. secondary, CancelButton(), primary ] );
 
-    private DockPanel DialogShell( IEnumerable<Control> heading, Button primary, Control body, Button[] secondary )
+    /// <summary>
+    /// The shared dialog shell for a dialog whose choices are not Cancel and one primary action, such as a notice, a
+    /// progress report or a three-way decision: the same heading and insets, with exactly <paramref name="actions"/> at
+    /// the bottom right in the order given. <paramref name="preview"/> takes the remaining space when there is one.
+    /// </summary>
+    protected DockPanel ChoiceForm( IEnumerable<Control> heading, Control? preview, params Button[] actions ) =>
+        DialogShell( heading, preview is null ? null : PreviewBody( preview ), actions );
+
+    private static Border PreviewBody( Control preview ) => new()
+    {
+        Classes = { "studio-dialog-preview" },
+        Child = preview
+    };
+
+    private static DockPanel DialogShell( IEnumerable<Control> heading, Control? body, Button[] buttons )
     {
         var top = new StackPanel
         {
             Classes = { "studio-dialog-panel" }
         };
         top.Children.AddRange( heading );
-        var actions = StudioControls.Row( [ .. secondary, CancelButton(), primary ] );
+        var actions = StudioControls.Row( buttons );
         actions.Classes.Add( "studio-dialog-actions" );
         actions.Classes.Add( "studio-dialog-shell-actions" );
         var shell = new DockPanel
         {
             Classes = { "studio-dialog-panel" }
         };
+        shell.Children.Add( Docked( actions, Avalonia.Controls.Dock.Bottom ) );
         // A dialog whose fields name themselves has no heading section and no gap for one.
-        if ( top.Children.Count > 0 )
+        if ( top.Children.Count > 0 && body is not null )
         {
             shell.Children.Add( Docked( top, Avalonia.Controls.Dock.Top ) );
         }
 
-        shell.Children.Add( Docked( actions, Avalonia.Controls.Dock.Bottom ) );
-        shell.Children.Add( body );
+        // Without a body the heading is the content and fills the space above the actions.
+        shell.Children.Add( body ?? top );
         return shell;
     }
 
