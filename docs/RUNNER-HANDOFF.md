@@ -15,7 +15,7 @@ published 0.3.0.683 archives, and desktop build 703 verified and closed #353.
 
 A requested whole-source review at `a7bb1594` is recorded in
 [docs/quality/2026-12-source-review.md](quality/2026-12-source-review.md). It
-opened TD-28 to TD-37 (#473–#482) in the code quality epic, and #483 for the
+opened TD-28 to TD-41 (#473–#482, #484–#487) in the code quality epic, and #483 for the
 browser head's large EPUB export, which never completes in Chromium and whose
 only check `3600945` removed instead of fixing. Fix #483 before taking new
 feature work: runs 725 and 726 pass their test job and fail that browser job.
