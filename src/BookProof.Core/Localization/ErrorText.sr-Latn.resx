@@ -1679,12 +1679,6 @@ POSLE
   <data name="UnknownCssProperty" xml:space="preserve">
     <value>Nepoznato CSS svojstvo „{0}“.</value>
   </data>
-  <data name="UnknownCssRule" xml:space="preserve">
-    <value>Nepoznato CSS @-pravilo „{0}“.</value>
-  </data>
-  <data name="InvalidCssValue" xml:space="preserve">
-    <value>Ova vrednost nije ispravna za svojstvo.</value>
-  </data>
   <data name="CompletionVocabularyAttributeHelp" xml:space="preserve">
     <value>Atribut koji ovaj format definiše za element; unesite njegovu vrednost eksplicitno</value>
   </data>

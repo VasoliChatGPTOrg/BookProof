@@ -1679,12 +1679,6 @@ AFTER
   <data name="UnknownCssProperty" xml:space="preserve">
     <value>Unknown CSS property “{0}”.</value>
   </data>
-  <data name="UnknownCssRule" xml:space="preserve">
-    <value>Unknown CSS at-rule “{0}”.</value>
-  </data>
-  <data name="InvalidCssValue" xml:space="preserve">
-    <value>This value is not valid for the property.</value>
-  </data>
   <data name="CompletionVocabularyAttributeHelp" xml:space="preserve">
     <value>Attribute this format defines for the element; enter its value explicitly</value>
   </data>
