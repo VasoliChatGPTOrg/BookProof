@@ -120,6 +120,12 @@ title appeared. Backing storage was 1 MiB at both samples. The values are rounde
 counters for the page and its backing storage. Renderer process memory and native allocations
 are outside these counters.
 
+[Build 742](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47129890826/job/144367960432)
+also verified the 41-chapter EPUB download in Chromium, Firefox and WebKit. The smoke test
+waits for the large book's title to paint before starting the export, then compares every
+archive entry with the input. Each browser downloaded an 86,754-byte EPUB with identical
+uncompressed entry contents and no upload requests.
+
 
 `dotnet publish src/BookProof.Android -c Release` needs
 the `android` workload, a JDK and the Android SDK; `dotnet build src/BookProof.iOS` needs macOS with
