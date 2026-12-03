@@ -1,3 +1,6 @@
+using Avalonia.Input;
+using BookProof.App.Workspace;
+
 internal sealed partial class GuiSuite
 {
     private void DesignTextContextMenu() => Test( "The Design text menu offers the ribbon's own commands for the clicked target and hides table actions outside a table",
@@ -61,6 +64,57 @@ internal sealed partial class GuiSuite
         Settle( studio );
         var rows = System.Xml.Linq.XDocument.Parse( studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft ).Descendants().Count( element => element.Name.LocalName == "tr" );
         Check( rows == 2, "Row below from the menu did not add a row to the clicked table: " + studio.GlobalStatus.Text );
+        studio.CloseTestSession();
+    } );
+
+    private void DockDropPreview() => Test( "Dragging a tool panel shades the edge or tab group it would dock into, names it, and a release docks there without changing a draft",
+        () =>
+    {
+        var studio = OpenRevision( NavigationBook() );
+        Execute( studio, "current-html", "view-code" );
+        var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+        editor.Text += "<!-- kept while docking -->";
+        var draft = editor.Text;
+        studio.UpdateLayout();
+        Dispatcher.UIThread.RunJobs();
+        var dock = studio.ToolDock!;
+        var root = dock.CoordinateRoot;
+        var size = root.Bounds.Size;
+        Point InWindow( double x, double y ) => root.TranslatePoint( new( x, y ), studio )!.Value;
+
+        // The bounds of a preview are the visible tab group, or the edge a drop there opens.
+        var strip = new Rect( 10, 20, 200, 300 );
+        Check( DockDropTargets.PreviewBounds( DockRegion.Left, new( 1000, 500 ), [ ( DockRegion.Left, strip ) ] ) == strip
+            && DockDropTargets.PreviewBounds( DockRegion.Left, new( 1000, 500 ), [] ) == new Rect( 0, 0, 200, 500 )
+            && DockDropTargets.PreviewBounds( DockRegion.Bottom, new( 1000, 500 ), [] ) is { Y: 400, Width: 1000 }
+            && DockDropTargets.PreviewBounds( DockRegion.Right, new( 1000, 500 ), [] ) is { X: 700, Height: 500 },
+            "The preview bounds are not the visible group or the opened edge" );
+
+        var tab = studio.GetVisualDescendants().OfType<TabItem>().First( item => item.Tag is string id && dock.PaneIds.Contains( id ) && item.IsEffectivelyVisible && dock.RegionFor( id ) != DockRegion.Left );
+        var pane = ( string ) tab.Tag!;
+        var handle = tab.GetVisualDescendants().OfType<TextBlock>().First();
+        var from = handle.TranslatePoint( new( handle.Bounds.Width / 2, handle.Bounds.Height / 2 ), studio )!.Value;
+        Check( dock.DropPreviewBounds is null && dock.DropPreviewRegion is null, "A drop preview is shown before any drag" );
+        Check( ToolTip.GetTip( tab ) is string { Length: > 0 } && tab.ContextMenu is { Items.Count: > 0 }, "A docked panel tab does not say how to move it or lacks its menu" );
+
+        studio.MouseDown( from, MouseButton.Left );
+        studio.MouseMove( InWindow( 12, size.Height / 2 ) );
+        Dispatcher.UIThread.RunJobs();
+        Check( dock.DropPreviewRegion == DockRegion.Left && dock.DropPreviewBounds is { Width: > 0 } left && left.Right < size.Width / 2,
+            "Dragging to the left edge does not shade the left dock: " + dock.DropPreviewRegion + " " + dock.DropPreviewBounds );
+        var preview = studio.GetVisualDescendants().OfType<Border>().Single( border => border.Classes.Contains( "studio-dock-drop-preview" ) );
+        Check( preview.IsVisible && !preview.IsHitTestVisible && ( ( TextBlock ) preview.Child! ).Text == UiText.DockLeft, "The preview is not a named, click-through shade" );
+
+        studio.MouseMove( InWindow( size.Width / 2, size.Height - 6 ) );
+        Dispatcher.UIThread.RunJobs();
+        Check( dock.DropPreviewRegion == DockRegion.Bottom && ( ( TextBlock ) preview.Child! ).Text == UiText.DockBottom, "Moving to the bottom edge does not move the preview" );
+
+        studio.MouseMove( InWindow( 12, size.Height / 2 ) );
+        studio.MouseUp( InWindow( 12, size.Height / 2 ), MouseButton.Left );
+        Dispatcher.UIThread.RunJobs();
+        Settle( studio );
+        Check( dock.RegionFor( pane ) == DockRegion.Left && !dock.IsHidden( pane ) && dock.DropPreviewBounds is null && !preview.IsVisible, "The release did not dock the panel where the preview was or left the preview" );
+        Check( studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ), "Docking by drag changed the draft or replaced its editor" );
         studio.CloseTestSession();
     } );
 }

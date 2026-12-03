@@ -14,6 +14,7 @@ public enum DockRegion
 public sealed partial class DockWorkspace
 {
     private const double DraggingOpacity = .85;
+    private const int DropPreviewLayer = 100;
     private readonly Window _owner;
     private readonly Grid _grid;
     private readonly Dictionary<DockRegion, TabControl> _regions = [];
@@ -21,6 +22,61 @@ public sealed partial class DockWorkspace
     private readonly Dictionary<DockRegion, string[]> _defaults = [];
 
     private bool _shuttingDown;
+
+    // Shades where a dragged panel would land; it never takes the pointer from the drag.
+    private readonly Border _dropPreview = new()
+    {
+        IsVisible = false,
+        IsHitTestVisible = false,
+        HorizontalAlignment = HorizontalAlignment.Left,
+        VerticalAlignment = VerticalAlignment.Top,
+        ZIndex = DropPreviewLayer,
+        Classes = { "studio-dock-drop-preview" },
+        Child = new TextBlock
+        {
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center,
+            Classes = { "studio-dock-drop-caption" }
+        }
+    };
+
+    /// <summary>The region a release of the present drag would dock into, or null while nothing is dragged or it would float.</summary>
+    internal DockRegion? DropPreviewRegion { get; private set; }
+
+    /// <summary>The element whose coordinates drops and their preview use.</summary>
+    internal Visual CoordinateRoot => _grid;
+
+    internal Rect? DropPreviewBounds => _dropPreview.IsVisible ? new( _dropPreview.Margin.Left, _dropPreview.Margin.Top, _dropPreview.Width, _dropPreview.Height ) : null;
+
+    private void ShowDropPreview( Point point )
+    {
+        var size = _grid.Bounds.Size;
+        if ( !new Rect( size ).Contains( point ) )
+        {
+            HideDropPreview();
+            return;
+        }
+
+        var region = DockDropTargets.RegionAt( point, size, VisibleStrips() );
+        var bounds = DockDropTargets.PreviewBounds( region, size, VisibleStrips() );
+        DropPreviewRegion = region;
+        _dropPreview.Margin = new( bounds.X, bounds.Y, 0, 0 );
+        _dropPreview.Width = bounds.Width;
+        _dropPreview.Height = bounds.Height;
+        ( ( TextBlock ) _dropPreview.Child! ).Text = region switch
+        {
+            DockRegion.Left => UiText.DockLeft,
+            DockRegion.Right => UiText.DockRight,
+            _ => UiText.DockBottom
+        };
+        _dropPreview.IsVisible = true;
+    }
+
+    private void HideDropPreview()
+    {
+        DropPreviewRegion = null;
+        _dropPreview.IsVisible = false;
+    }
 
     public event Action? LayoutChanging;
 
@@ -60,6 +116,9 @@ public sealed partial class DockWorkspace
     {
         _owner = owner;
         _grid = coordinateRoot;
+        Grid.SetRowSpan( _dropPreview, Math.Max( 1, _grid.RowDefinitions.Count ) );
+        Grid.SetColumnSpan( _dropPreview, Math.Max( 1, _grid.ColumnDefinitions.Count ) );
+        _grid.Children.Add( _dropPreview );
         AttachClosingIntent();
         foreach ( var ( region, tabs ) in regions )
         {
@@ -89,6 +148,12 @@ public sealed partial class DockWorkspace
             };
             _panes.Add( id, pane );
             tab.ContextMenu = PaneContextMenu( pane );
+            // A docked tab says that it can be dragged, as the header of a floating panel does.
+            if ( ToolTip.GetTip( tab ) is null )
+            {
+                ToolTip.SetTip( tab, UiText.DragToMoveThisTabDragOutsideTheWorkspace );
+            }
+
             tab.TemplateApplied += ( _, args ) =>
             {
                 if ( args.NameScope.Find( "PART_ContentPresenter" ) is Control handle )
@@ -321,6 +386,7 @@ public sealed partial class DockWorkspace
             if ( moved )
             {
                 _grid.Opacity = DraggingOpacity;
+                ShowDropPreview( current );
             }
         };
         handle.PointerReleased += ( _, e ) =>
@@ -329,6 +395,7 @@ public sealed partial class DockWorkspace
             start = null;
             moved = false;
             _grid.Opacity = 1;
+            HideDropPreview();
             e.Pointer.Capture( null );
             if ( !wasDragging )
                 return;
@@ -347,6 +414,7 @@ public sealed partial class DockWorkspace
             start = null;
             moved = false;
             _grid.Opacity = 1;
+            HideDropPreview();
         };
     }
 

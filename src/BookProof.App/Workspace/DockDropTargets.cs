@@ -27,6 +27,26 @@ internal static class DockDropTargets
         return DockRegion.Bottom;
     }
 
+    /// <summary>
+    /// The area a drop into <paramref name="region"/> would occupy: its visible tab strip, or else the workspace edge
+    /// that a drop there opens.
+    /// </summary>
+    internal static Rect PreviewBounds( DockRegion region, Size size, IEnumerable<( DockRegion Region, Rect Bounds )> visibleStrips )
+    {
+        foreach ( var ( visible, bounds ) in visibleStrips )
+        {
+            if ( visible == region )
+                return bounds;
+        }
+
+        return region switch
+        {
+            DockRegion.Left => new( 0, 0, size.Width * LeftDropFraction, size.Height ),
+            DockRegion.Right => new( size.Width * RightDropFraction, 0, size.Width * ( 1 - RightDropFraction ), size.Height ),
+            _ => new( 0, size.Height * BottomDropFraction, size.Width, size.Height * ( 1 - BottomDropFraction ) )
+        };
+    }
+
     /// <summary>The insertion index among tab headers; a header without a known position does not stop the scan.</summary>
     internal static int InsertionIndex( double x, IEnumerable<Rect?> headers ) => headers.TakeWhile( header => header is not { } bounds || x > bounds.X + bounds.Width / 2 ).Count();
 }

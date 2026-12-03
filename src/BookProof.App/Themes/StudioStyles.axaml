@@ -549,6 +549,16 @@
   <Style Selector="Window.studio Button.studio-primary">
     <Setter Property="FontWeight" Value="SemiBold" />
   </Style>
+  <Style Selector="Border.studio-dock-drop-preview">
+    <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
+    <Setter Property="BorderThickness" Value="2" />
+    <Setter Property="Opacity" Value="0.8" />
+  </Style>
+  <Style Selector="Border.studio-dock-drop-preview TextBlock.studio-dock-drop-caption">
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
   <Style Selector="Window.studio Button.studio-file-error">
     <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Danger}" />
