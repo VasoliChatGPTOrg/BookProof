@@ -6580,7 +6580,7 @@ Revizija: {1}</value>
     <value>ID</value>
   </data>
   <data name="ManifestMediaType" xml:space="preserve">
-    <value>Media type</value>
+    <value>Tip medija</value>
   </data>
   <data name="ManifestProperties" xml:space="preserve">
     <value>Svojstva</value>
