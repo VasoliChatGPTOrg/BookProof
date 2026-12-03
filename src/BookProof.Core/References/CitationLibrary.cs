@@ -13,13 +13,13 @@ public sealed record CitationLibrary
     [ JsonRequired ] public ImmutableArray<BibliographicItem> Items { get; init; } = [];
     [ JsonRequired ] public ImmutableArray<CitationOccurrence> Occurrences { get; init; } = [];
 
-    internal bool HasSameContent( CitationLibrary other ) => this == other ||
+    public bool HasSameContent( CitationLibrary other ) => this == other ||
         SchemaVersion == other.SchemaVersion && Style == other.Style &&
         Items.Length == other.Items.Length && Occurrences.Length == other.Occurrences.Length &&
         Items.Zip( other.Items ).All( pair => SameRecord( pair.First, pair.Second ) ) &&
         Occurrences.Zip( other.Occurrences ).All( pair => SameCluster( pair.First, pair.Second ) );
 
-    private static bool SameRecord( BibliographicItem left, BibliographicItem right ) =>
+    internal static bool SameRecord( BibliographicItem left, BibliographicItem right ) =>
         left == right || left.Key == right.Key && left.Version == right.Version &&
         ( left.Metadata with
         {

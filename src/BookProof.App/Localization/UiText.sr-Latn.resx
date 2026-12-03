@@ -7656,4 +7656,34 @@ Predlog: {4}</value>
   <data name="ReadingSampleNote" xml:space="preserve">
     <value>1 Fusnota se slaže sitnije od osnovnog teksta.</value>
   </data>
+  <data name="ImportBibliographicLibrary" xml:space="preserve">
+    <value>Uvezi bibliografsku biblioteku</value>
+  </data>
+  <data name="ReferenceImportDesktopOnly" xml:space="preserve">
+    <value>Uvoz bibliografske biblioteke dostupan je u aplikaciji za računar.</value>
+  </data>
+  <data name="ReferenceImportLocal" xml:space="preserve">
+    <value>Lokalna biblioteka</value>
+  </data>
+  <data name="ReferenceImportProject" xml:space="preserve">
+    <value>Biblioteka projekta</value>
+  </data>
+  <data name="ReferenceImportChooseDestination" xml:space="preserve">
+    <value>Izaberite odredište</value>
+  </data>
+  <data name="ReferenceImportDestination" xml:space="preserve">
+    <value>Odredište uvoza</value>
+  </data>
+  <data name="ReferenceImportSummary" xml:space="preserve">
+    <value>Zapisi: {0} · Za uvoz: {1} · Duplikati: {2} · Sukobi: {3} · Neispravni: {4}. Uvoze se samo novi zapisi.</value>
+  </data>
+  <data name="ReferenceImportCompleted" xml:space="preserve">
+    <value>Uvezeni bibliografski zapisi: {0}.</value>
+  </data>
+  <data name="LocalReferenceLibraryChanged" xml:space="preserve">
+    <value>Lokalna biblioteka je izmenjena dok je uvoz bio otvoren. Pokrenite uvoz ponovo da vidite trenutne zapise.</value>
+  </data>
+  <data name="LocalReferenceLibraryInvalid" xml:space="preserve">
+    <value>Lokalnu bibliografsku biblioteku nije moguće pročitati.</value>
+  </data>
 </root>

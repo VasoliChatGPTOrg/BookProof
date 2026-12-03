@@ -29,6 +29,12 @@ internal static class PreferenceFile
         WriteJson( path, preference );
     }
 
+    internal static FileStream LockForUpdate( string path )
+    {
+        Directory.CreateDirectory( Path.GetDirectoryName( path )! );
+        return new FileStream( path + ".lock", FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None );
+    }
+
     internal static void WriteJson<T>( string path, T value )
     {
         Directory.CreateDirectory( Path.GetDirectoryName( path )! );

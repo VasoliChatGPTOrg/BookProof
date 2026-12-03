@@ -57,9 +57,10 @@ function xhtml(title, body) {
     return `<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="en"><head><title>${title}</title></head><body>\n${body}\n</body></html>`;
 }
 
-async function chooseBookAction(page, action) {
+async function chooseBookAction(page, action, menuCapture) {
     await page.mouse.click(APP_MENU.x, APP_MENU.y);
     await page.waitForTimeout(MENU_PAINT_MS);
+    if (menuCapture) await page.screenshot({ path: menuCapture });
     await page.mouse.click(action.x, action.y);
 }
 
@@ -71,10 +72,10 @@ async function openEpub(page, name, bytes) {
     await picker.setFiles({ name, mimeType: 'application/epub+zip', buffer: bytes });
 }
 
-async function exportEpub(page) {
+async function exportEpub(page, menuCapture) {
     const [download] = await Promise.all([
         page.waitForEvent('download', { timeout: OPEN_TIMEOUT_MS }),
-        chooseBookAction(page, EXPORT_EPUB)
+        chooseBookAction(page, EXPORT_EPUB, menuCapture)
     ]);
     assert.equal(await download.failure(), null);
     const stream = await download.createReadStream();
@@ -167,10 +168,10 @@ export async function exerciseDocuments(browser, engine, url, shots) {
         assert.equal(reopened.chapter, first.chapter, 'The reopened EPUB changed the chapter');
         await checkSystemTheme(page, engine, shots);
 
-        const memory = engine === 'chromium' ? await measureLargeBook(context, page, url, shots) : null;
+        const large = await exerciseLargeBook(context, page, engine, url, shots);
         assert.deepEqual(errors, [], 'Browser document workflow reported runtime errors');
         assert.deepEqual(uploads, [], 'Browser document workflow made a cross-origin or upload request');
-        return { engine, exportedBytes: first.bytes.length, memory };
+        return { engine, exportedBytes: first.bytes.length, ...large };
     } catch (error) {
         await page.screenshot({ path: join(shots, `${engine}-document-failure.png`) });
         if (errors.length) {
@@ -182,22 +183,23 @@ export async function exerciseDocuments(browser, engine, url, shots) {
     }
 }
 
-async function measureLargeBook(context, page, url, shots) {
+async function exerciseLargeBook(context, page, engine, url, shots) {
     // Both EPUB fixtures use the same title. Match the painted title of the already opened fixture.
     const openedTitle = await page.screenshot({ clip: BOOK_TITLE });
     await waitForCanvas(page, url);
     const emptyTitle = await page.screenshot({ clip: BOOK_TITLE });
     assert.ok(!emptyTitle.equals(openedTitle), 'The workspace title did not reset');
 
-    const cdp = await context.newCDPSession(page);
+    const cdp = engine === 'chromium' ? await context.newCDPSession(page) : null;
+    const large = fixture(true);
+    let memory = null;
     try {
         const memoryMiB = async () => {
             const { usedSize, backingStorageSize } = await cdp.send('Runtime.getHeapUsage');
             assert.ok(Number.isFinite(usedSize) && Number.isFinite(backingStorageSize), 'Chromium did not report both memory counters');
             return { heap: Math.round(usedSize / MIB), backingStorage: Math.round(backingStorageSize / MIB) };
         };
-        const before = await memoryMiB();
-        const large = fixture(true);
+        const before = cdp ? await memoryMiB() : null;
         await openEpub(page, 'large-proof.epub', large.buffer);
 
         const deadline = Date.now() + OPEN_TIMEOUT_MS;
@@ -209,10 +211,25 @@ async function measureLargeBook(context, page, url, shots) {
         } while (Date.now() < deadline);
         assert.ok(currentTitle.equals(openedTitle), 'The large EPUB title did not appear');
 
-        const after = await memoryMiB();
-        await page.screenshot({ path: join(shots, 'chromium-large-document.png') });
-        return { uncompressedBytes: large.uncompressedBytes, compressedBytes: large.buffer.length, before, after };
+        if (cdp) {
+            memory = {
+                uncompressedBytes: large.uncompressedBytes,
+                compressedBytes: large.buffer.length,
+                before,
+                after: await memoryMiB()
+            };
+        }
     } finally {
-        await cdp.detach();
+        await cdp?.detach();
     }
+
+    await page.screenshot({ path: join(shots, `${engine}-large-document.png`) });
+    const exported = await exportEpub(page, join(shots, `${engine}-large-export-menu.png`));
+    const originalFiles = unzipSync(large.buffer);
+    const exportedFiles = unzipSync(exported.bytes);
+    assert.deepEqual(Object.keys(exportedFiles).sort(), Object.keys(originalFiles).sort(), 'Large EPUB entries changed');
+    for (const [path, bytes] of Object.entries(originalFiles)) {
+        assert.deepEqual(exportedFiles[path], bytes, `The large EPUB changed ${path}`);
+    }
+    return { largeExportedBytes: exported.bytes.length, memory };
 }

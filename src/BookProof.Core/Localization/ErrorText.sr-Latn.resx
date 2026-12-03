@@ -1577,4 +1577,10 @@ POSLE
   <data name="CitationAnchorChanged" xml:space="preserve">
     <value>Izabrani opseg citata više ne odgovara tekstu revizije. Izaberite ga ponovo.</value>
   </data>
+  <data name="ReferenceImportMalformed" xml:space="preserve">
+    <value>Bibliografija sadrži neispravne podatke ili nije kodirana kao UTF-8.</value>
+  </data>
+  <data name="ReferenceImportFormat" xml:space="preserve">
+    <value>Izaberite datoteku BibTeX (.bib), RIS (.ris) ili CSL JSON (.json).</value>
+  </data>
 </root>

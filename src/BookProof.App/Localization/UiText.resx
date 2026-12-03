@@ -7656,4 +7656,34 @@ Suggestion: {4}</value>
   <data name="ReadingSampleNote" xml:space="preserve">
     <value>1 A footnote is set smaller than the body text.</value>
   </data>
+  <data name="ImportBibliographicLibrary" xml:space="preserve">
+    <value>Import bibliographic library</value>
+  </data>
+  <data name="ReferenceImportDesktopOnly" xml:space="preserve">
+    <value>Bibliographic library import is available in the desktop app.</value>
+  </data>
+  <data name="ReferenceImportLocal" xml:space="preserve">
+    <value>Local library</value>
+  </data>
+  <data name="ReferenceImportProject" xml:space="preserve">
+    <value>Project library</value>
+  </data>
+  <data name="ReferenceImportChooseDestination" xml:space="preserve">
+    <value>Choose a destination</value>
+  </data>
+  <data name="ReferenceImportDestination" xml:space="preserve">
+    <value>Import destination</value>
+  </data>
+  <data name="ReferenceImportSummary" xml:space="preserve">
+    <value>Records: {0} · To import: {1} · Duplicates: {2} · Conflicts: {3} · Invalid: {4}. Only new records will be imported.</value>
+  </data>
+  <data name="ReferenceImportCompleted" xml:space="preserve">
+    <value>Bibliographic records imported: {0}.</value>
+  </data>
+  <data name="LocalReferenceLibraryChanged" xml:space="preserve">
+    <value>The local library changed while the import was open. Start the import again to see the current records.</value>
+  </data>
+  <data name="LocalReferenceLibraryInvalid" xml:space="preserve">
+    <value>The local bibliographic library could not be read.</value>
+  </data>
 </root>

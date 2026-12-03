@@ -1,0 +1,113 @@
+internal sealed partial class CoreSuite
+{
+    private const string BibImportFixture = """
+        @string{journal = "Čitanje"}
+        @article{duplicate, title = {First}}
+        @article{duplicate, title = {Second}}
+        @book{broken, title = {Unterminated
+        @article{ana,
+            author = {Žić, Ana and {Institut za jezik, Beograd}},
+            title = "Čitanje {„sa znacima“ i "navodnicima"}" # " 📖",
+            journal = journal, year = 2024, month = feb, day = 3,
+            edition = {2}, language = {sr-Latn}, doi = {10.1234/read},
+            isbn = {9780306406157}, issn = {2049-3630}
+        }
+        """;
+
+    private const string RisImportFixture = """
+        TY  - JOUR
+        TI  - Čitanje
+        AU  - Žić, Ana
+        ED  - Institut
+        PY  - 2024/02/03
+        ET  - 2
+        DO  - 10.1234/read
+        SN  - 9780306406157
+        SN  - 2049-3630
+        LA  - sr-Latn
+        JO  - Zbornik
+        ER  -
+        TY  - BOOK
+        TI  - Incomplete
+        """;
+
+    private const string CslImportFixture = """
+        [
+          {"id":17,"type":"article-journal","title":"Читање 📖","edition":2,"DOI":"10.1234/read",
+           "ISBN":"9780306406157","ISSN":"2049-3630","language":"sr-Cyrl","container-title":"Зборник",
+           "issued":{"date-parts":[[2024,2,3],[2024,3,5]]},"author":[{"family":"Жић","given":"Ана"}],
+           "translator":[{"literal":"Институт"}]},
+          {"title":"Missing ID"}
+        ]
+        """;
+
+    private async Task ReferenceImportChecks()
+    {
+        await Test( "Bibliographic file import maps Unicode, metadata and identifiers in each format",
+            () =>
+        {
+            var bib = ParseReferences( "works.bib", BibImportFixture ).Preview( new() );
+            var ris = ParseReferences( "works.ris", RisImportFixture ).Preview( new() );
+            var csl = ParseReferences( "works.json", CslImportFixture ).Preview( new() );
+            var b = bib.Added.Single();
+            var r = ris.Added.Single();
+            var c = csl.Added.Single();
+            Check( bib.Invalid == 1 && bib.Conflicts == 2 && ris.Invalid == 1 && csl.Invalid == 1 );
+            Check( b.Key == new BibliographicKey( "bibtex", "fixture", "ana" ) && b.Metadata.Date == "2024-02-03" );
+            Check( b.Metadata.Title == """Čitanje „sa znacima“ i "navodnicima" 📖""" && b.Metadata.Container == "Čitanje" );
+            Check( b.Metadata.Creators.SequenceEqual( [ new( "author", "Žić", "Ana" ), new( "author", Literal: "Institut za jezik, Beograd" ) ] ) );
+            Check( r.Key.Item == "doi:10.1234/read" && r.Metadata.Date == "2024/02/03" && r.Metadata.Container == "Zbornik" );
+            Check( r.Metadata.Language == "sr-Latn" && r.Metadata.Creators[ 1 ] == new BibliographicCreator( "editor", Literal: "Institut" ) );
+            Check( c.Key.Item == "17" && c.Metadata.Date == "2024-02-03/2024-03-05" && c.Metadata.Container == "Зборник" );
+            Check( c.Metadata.Language == "sr-Cyrl" && c.Metadata.Creators[ 1 ] == new BibliographicCreator( "translator", Literal: "Институт" ) );
+            foreach ( var item in new[] { b, r, c } )
+            {
+                Check( item.Metadata is { Edition: "2", Doi: "10.1234/read", Isbn: "9780306406157", Issn: "2049-3630" } );
+            }
+            return Task.CompletedTask;
+        } );
+        await Test( "Import rejects malformed data and deduplicates only matching scoped identities",
+            () =>
+        {
+            SourceRejected( () => ParseReferences( "works.json", "[{" ) );
+            SourceRejected( () => ReferenceImport.Parse( "works.bib", "fixture", new byte[] { 0xff } ) );
+            Check( ParseReferences( "works.bib", "Garbage" ).Invalid == 1 );
+            Check( ParseReferences( "works.ris", "TI  - No record" ).Invalid == 1 );
+            var imported = ParseReferences( "works.json", CslImportFixture );
+            var existing = imported.Preview( new() ).Apply( new() );
+            var repeated = ParseReferences( "works.json", CslImportFixture ).Preview( existing );
+            Check( repeated.Duplicates == 1 && repeated.Conflicts == 0 && repeated.Added.IsEmpty );
+            var changed = ParseReferences( "works.json", CslImportFixture.Replace( "Читање", "Ново", StringComparison.Ordinal ) ).Preview( existing );
+            Check( changed.Conflicts == 1 && changed.Duplicates == 0 && changed.Apply( existing ).HasSameContent( existing ) );
+            Check( ReferenceImport.Parse( "works.json", "other", Encoding.UTF8.GetBytes( CslImportFixture ) ).Preview( existing ).Added.Length == 1 );
+            return Task.CompletedTask;
+        } );
+        await Test( "Imported snapshots support a linked offline citation without altering book content",
+            async () =>
+        {
+            var revision = await CitationBook();
+            var project = new ReviewProject
+            {
+                After = revision
+            };
+            var session = new EditingSession( project );
+            var empty = project.Citations;
+            var imported = ParseReferences( "works.json", CslImportFixture ).Preview( empty ).Apply( empty );
+            session.ChangeCitations( empty, imported );
+            var before = revision.GetDocumentSource( CitationChapter );
+            var anchor = new CitationAnchor( CitationChapter, "ref", CitationQuote, CitationLead.Length );
+            var item = imported.Items.Single();
+            session.ChangeCitations( imported, imported with
+            {
+                Occurrences = [ new( Guid.NewGuid(), CitationOwnership.LinkedExisting, anchor, [ new( item.Key ) ] ) ]
+            } );
+            Check( CitationAnchors.Resolve( revision, anchor ).Status == CitationAnchorStatus.Resolved );
+            Check( revision.GetDocumentSource( CitationChapter ) == before && session.HistoryCount == 2 );
+            await session.UndoAsync();
+            Check( project.Citations.Items.Single() == item && project.Citations.Occurrences.IsEmpty );
+        } );
+    }
+
+    private static ReferenceImport ParseReferences( string name, string text ) =>
+        ReferenceImport.Parse( name, "fixture", Encoding.UTF8.GetBytes( text ) );
+}

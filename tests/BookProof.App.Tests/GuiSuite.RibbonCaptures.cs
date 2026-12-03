@@ -1,6 +1,7 @@
 using BookProof.App.Shell.Ribbon;
 using Avalonia.Automation;
 using Avalonia.Media.Imaging;
+using BookProof.App.Dialogs.References;
 
 internal sealed partial class GuiSuite
 {
@@ -22,8 +23,46 @@ internal sealed partial class GuiSuite
         _captureReport = new( output );
         CaptureRibbonSurfaces( output );
         CaptureRibbonTabs();
+        CaptureReferenceImport();
         _captureReport.Save();
         return failed == 0 ? 0 : 1;
+    }
+
+    private void CaptureReferenceImport() => Test( "The reference import preview renders at the documented workspace widths and themes",
+        () =>
+    {
+        var report = _captureReport ?? throw new InvalidOperationException( "Reference import captures need a capture report." );
+        var studio = OpenRevision( LinkBook() );
+        var path = Path.Combine( temp, "references.bib" );
+        File.WriteAllText( path, """
+            @book{reading, author={Žić, Ana}, title={O čitanju}, year=2024}
+            @article{catalog, title={Bibliografski katalog}}
+            @article{catalog, title={Časopis za jezik}}
+            """ );
+        studio.Files.Pick = ( _, _ ) => Task.FromResult<string?>( path );
+        foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ) )
+        {
+            foreach ( var ( size, width ) in CaptureWidths )
+            {
+                ResizeStudio( studio, width );
+                var ( dialog, importing ) = OpenTextDialog<ReferenceImportDialog>( studio, "import-references" );
+                SelectScope( dialog, UiText.ReferenceImportProject );
+                Dispatcher.UIThread.RunJobs();
+                dialog.UpdateLayout();
+                report.Add( dialog, "reference-import-" + theme + "-" + size, "popup-or-dialog", theme );
+                InvokeTextDialogButton( dialog, UiText.Cancel, importing );
+            }
+        }
+        studio.CloseTestSession();
+    } );
+
+    private static IEnumerable<( string Name, AppearancePreference Preference )> ShowEachCaptureTheme( StudioWindow studio )
+    {
+        foreach ( var ( command, preference ) in StudioThemes.Choices.Where( choice => choice.Preference != AppearancePreference.System ) )
+        {
+            Execute( studio, command );
+            yield return ( preference.ToString().ToLowerInvariant(), preference );
+        }
     }
 
     /// <summary>The demo book's chapter in the continuous Design view of the Edit workspace.</summary>
@@ -72,10 +111,8 @@ internal sealed partial class GuiSuite
         var studio = OpenDemoDesign();
         var initial = Snapshot( studio.Session.Project.After! );
 
-        foreach ( var ( command, preference ) in StudioThemes.Choices.Where( choice => choice.Preference != AppearancePreference.System ) )
+        foreach ( var ( theme, preference ) in ShowEachCaptureTheme( studio ) )
         {
-            Execute( studio, command );
-            var theme = preference.ToString().ToLowerInvariant();
             foreach ( var ( size, width ) in CaptureWidths.Where( item => preference == AppearancePreference.Light || item.Name == "normal" ) )
             {
                 foreach ( var kind in ShowEachRibbonTab( studio, width ) )
