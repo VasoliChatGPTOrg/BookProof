@@ -8,7 +8,10 @@ internal static partial class UiText
 {
     internal static ResourceManager Resources { get; } = new( "Vipl.BookProof.App.Localization.UiText", typeof( UiText ).Assembly );
 
-    private static string Get( [ CallerMemberName ] string key = "" ) => Resources.GetString( key, CultureInfo.CurrentUICulture )
+    private static string Get( [ CallerMemberName ] string key = "" ) => Lookup( key );
+
+    /// <summary>Reads an entry whose key is chosen at run time, such as a palette name, in the current interface language.</summary>
+    internal static string Lookup( string key ) => Resources.GetString( key, CultureInfo.CurrentUICulture )
         ?? throw new MissingManifestResourceException( key );
 
     /// <summary>Formats a catalog template, presenting domain enums by their localized captions instead of invariant names.</summary>

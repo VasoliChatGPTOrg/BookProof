@@ -385,7 +385,7 @@ public sealed partial class StudioWindow
         };
         foreach ( var ( key, colors ) in BookPalettes )
         {
-            var title = UiText.Resources.GetString( key )!;
+            var title = UiText.Lookup( key );
             var swatches = Row( [ .. colors.Select( color => ( Control ) new Border
             {
                 Background = Brush.Parse( color ), Classes = { "studio-palette-sample" }
