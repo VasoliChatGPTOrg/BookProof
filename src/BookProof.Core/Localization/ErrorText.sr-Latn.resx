@@ -1592,4 +1592,28 @@ POSLE
   <data name="CitationAlreadyLinked" xml:space="preserve">
     <value>Ovaj tekst je već povezan sa istim zapisima.</value>
   </data>
+  <data name="DuplicateIdRule" xml:space="preserve">
+    <value>Ponovljen ID</value>
+  </data>
+  <data name="DuplicateIdMessage" xml:space="preserve">
+    <value>ID „{0}“ je već upotrebljen u ovom dokumentu.</value>
+  </data>
+  <data name="BrokenLinkRule" xml:space="preserve">
+    <value>Pokidana veza</value>
+  </data>
+  <data name="BrokenLinkMessage" xml:space="preserve">
+    <value>Veza „{0}“ upućuje na resurs ili fragment kojeg nema u knjizi.</value>
+  </data>
+  <data name="CssLintRule" xml:space="preserve">
+    <value>CSS provera</value>
+  </data>
+  <data name="UnknownCssProperty" xml:space="preserve">
+    <value>Nepoznato CSS svojstvo „{0}“.</value>
+  </data>
+  <data name="UnknownCssRule" xml:space="preserve">
+    <value>Nepoznato CSS @-pravilo „{0}“.</value>
+  </data>
+  <data name="InvalidCssValue" xml:space="preserve">
+    <value>Ova vrednost nije ispravna za svojstvo.</value>
+  </data>
 </root>

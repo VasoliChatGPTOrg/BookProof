@@ -2874,7 +2874,7 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
     <value>Dijagnostika sintakse izvora</value>
   </data>
   <data name="SourceSyntaxErrorsSelectToOpenTheExactRange" xml:space="preserve">
-    <value>Sintaksne greške izvora · izaberite da otvorite tačan opseg. Oznake nacrt/potvrđeno identifikuju provereni tekst; provere profila ostaju zasebne.</value>
+    <value>Greške i upozorenja izvora · izaberite da otvorite tačan opseg. Oznake nacrt/potvrđeno identifikuju provereni tekst; provere profila ostaju zasebne.</value>
   </data>
   <data name="SourceTagAttributesFormattedTextWhitespacePreserved" xml:space="preserve">
     <value>Atributi oznaka izvora su formatirani · beline teksta su sačuvane · {0} poništava ovu izmenu</value>
@@ -8033,5 +8033,11 @@ Predlog: {4}</value>
   </data>
   <data name="AccessibilityFindingsStale" xml:space="preserve">
     <value>Knjiga je izmenjena posle provere; pokrenite je ponovo.</value>
+  </data>
+  <data name="SourceFindingTooltip" xml:space="preserve">
+    <value>{0} · {1}: {2}</value>
+  </data>
+  <data name="SourceFindingIdentity" xml:space="preserve">
+    <value>{0} · {1}</value>
   </data>
 </root>

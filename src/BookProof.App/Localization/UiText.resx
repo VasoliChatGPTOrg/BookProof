@@ -2874,7 +2874,7 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
     <value>Source syntax diagnostics</value>
   </data>
   <data name="SourceSyntaxErrorsSelectToOpenTheExactRange" xml:space="preserve">
-    <value>Source syntax errors · select to open the exact range. Draft/committed labels identify the checked text; profile checks remain separate.</value>
+    <value>Source errors and warnings · select to open the exact range. Draft/committed labels identify the checked text; profile checks remain separate.</value>
   </data>
   <data name="SourceTagAttributesFormattedTextWhitespacePreserved" xml:space="preserve">
     <value>Source tag attributes formatted · text whitespace preserved · {0} undoes this edit</value>
@@ -8033,5 +8033,11 @@ Suggestion: {4}</value>
   </data>
   <data name="AccessibilityFindingsStale" xml:space="preserve">
     <value>The book changed after the audit; run it again.</value>
+  </data>
+  <data name="SourceFindingTooltip" xml:space="preserve">
+    <value>{0} · {1}: {2}</value>
+  </data>
+  <data name="SourceFindingIdentity" xml:space="preserve">
+    <value>{0} · {1}</value>
   </data>
 </root>

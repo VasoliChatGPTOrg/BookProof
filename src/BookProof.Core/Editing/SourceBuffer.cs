@@ -24,6 +24,10 @@ public sealed partial class SourceBuffer( BookSide side, string path, string sou
     private bool _requireXhtml = true;
     private ResourceSyntax? _resourceSyntax;
 
+    internal ResourceSyntax? ResourceSyntax => _resourceSyntax;
+
+    internal bool RequiresXhtml => _requireXhtml;
+
     public event EventHandler? Changed;
 
     public void Update( string value, bool requireXhtml = true )
