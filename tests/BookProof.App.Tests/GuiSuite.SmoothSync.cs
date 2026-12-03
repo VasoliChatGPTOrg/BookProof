@@ -17,12 +17,25 @@ internal sealed partial class GuiSuite
         return studio.Views[ BookSide.Original ].DesignBlockOffset( reading.Location.Path, reading.Location.BlockIndex!.Value, reading.Fraction )!.Value;
     }
 
-    private void SmoothSyncChecks()
-    {
-        Test( "Locked synchronization glides the follower in bounded steps and lands exactly on the leader's anchor",
+    /// <summary>Whether the follower shows the position its reading names, within a pixel.</summary>
+    private static bool OnTarget( StudioWindow studio, ScrollViewer follower ) =>
+        Math.Abs( follower.Offset.Y - FollowerTarget( studio ) ) < 1;
+
+    /// <summary>Runs a scenario over locked Design books and closes its session.</summary>
+    private void SmoothSyncTest( string name, Action<StudioWindow, ScrollViewer, ScrollViewer> scenario ) =>
+        Test( name,
             () =>
         {
             var ( studio, leader, follower ) = OpenLockedDesignBooks();
+            scenario( studio, leader, follower );
+            studio.CloseTestSession();
+        } );
+
+    private void SmoothSyncChecks()
+    {
+        SmoothSyncTest( "Locked synchronization glides the follower in bounded steps and lands exactly on the leader's anchor",
+            ( studio, leader, follower ) =>
+        {
             var offsets = new List<double>();
             follower.ScrollChanged += ( _, _ ) => offsets.Add( follower.Offset.Y );
             var start = follower.Offset.Y;
@@ -41,15 +54,13 @@ internal sealed partial class GuiSuite
             WheelOver( studio, leader );
             leader.Offset = new( 0, leader.Viewport.Height * .5 );
             SettleSynchronization( studio );
-            Check( !studio.State.SmoothSync && offsets.Count == 1 && Math.Abs( follower.Offset.Y - FollowerTarget( studio ) ) < 1,
+            Check( !studio.State.SmoothSync && offsets.Count == 1 && OnTarget( studio, follower ),
                 $"Without smooth synchronization the follower did not show its target at once: {string.Join( ", ", offsets.Select( offset => offset.ToString( "0" ) ) )}" );
-            studio.CloseTestSession();
         } );
 
-        Test( "Locked synchronization moves the follower while the leader keeps scrolling",
-            () =>
+        SmoothSyncTest( "Locked synchronization moves the follower while the leader keeps scrolling",
+            ( studio, leader, follower ) =>
         {
-            var ( studio, leader, follower ) = OpenLockedDesignBooks();
             var start = follower.Offset.Y;
             var watch = System.Diagnostics.Stopwatch.StartNew();
             var movedDuringScroll = false;
@@ -67,15 +78,13 @@ internal sealed partial class GuiSuite
             }
 
             SettleSynchronization( studio );
-            Check( movedDuringScroll && Math.Abs( follower.Offset.Y - FollowerTarget( studio ) ) < 1,
+            Check( movedDuringScroll && OnTarget( studio, follower ),
                 $"The follower waited for the scrolling to stop: moved during scroll {movedDuringScroll}, {follower.Offset.Y:0} vs {FollowerTarget( studio ):0}" );
-            studio.CloseTestSession();
         } );
 
-        Test( "Cancelling a smooth synchronization stops its follower where it is and leaves the next synchronization in charge",
-            () =>
+        SmoothSyncTest( "Cancelling a smooth synchronization stops its follower where it is and leaves the next synchronization in charge",
+            ( studio, leader, follower ) =>
         {
-            var ( studio, leader, follower ) = OpenLockedDesignBooks();
             var start = follower.Offset.Y;
             WheelOver( studio, leader );
             leader.Offset = new( 0, leader.Viewport.Height * 2.5 );
@@ -93,9 +102,8 @@ internal sealed partial class GuiSuite
             leader.Offset = new( 0, leader.Viewport.Height * .5 );
             SettleSynchronization( studio );
             PumpFramesFor( SmoothSyncCancelObservation );
-            Check( Math.Abs( follower.Offset.Y - FollowerTarget( studio ) ) < 1,
+            Check( OnTarget( studio, follower ),
                 $"The next synchronization did not decide the follower's position: {follower.Offset.Y:0} vs {FollowerTarget( studio ):0}" );
-            studio.CloseTestSession();
         } );
     }
 
