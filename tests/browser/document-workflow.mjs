@@ -21,6 +21,7 @@ const CODE_VIEW = { x: 1066, y: 157 };
 const CODE_TEXT = { x: 470, y: 215 };
 const SOURCE_SURFACE = { x: 267, y: 174, width: 900, height: 350 };
 const HEADER = { x: 0, y: 0, width: DESKTOP.width, height: 32 };
+const BOOK_TITLE = { x: 700, y: 8, width: 265, height: 18 };
 const MIB = 1024 * 1024;
 const LARGE_CHAPTER_COUNT = 40;
 const LARGE_CHAPTER_PARAGRAPHS = 256;
@@ -166,7 +167,7 @@ export async function exerciseDocuments(browser, engine, url, shots) {
         assert.equal(reopened.chapter, first.chapter, 'The reopened EPUB changed the chapter');
         await checkSystemTheme(page, engine, shots);
 
-        const memory = engine === 'chromium' ? await measureLargeBook(context, page, url) : null;
+        const memory = engine === 'chromium' ? await measureLargeBook(context, page, url, shots) : null;
         assert.deepEqual(errors, [], 'Browser document workflow reported runtime errors');
         assert.deepEqual(uploads, [], 'Browser document workflow made a cross-origin or upload request');
         return { engine, exportedBytes: first.bytes.length, memory };
@@ -181,18 +182,37 @@ export async function exerciseDocuments(browser, engine, url, shots) {
     }
 }
 
-async function measureLargeBook(context, page, url) {
+async function measureLargeBook(context, page, url, shots) {
+    // Both EPUB fixtures use the same title. Match the painted title of the already opened fixture.
+    const openedTitle = await page.screenshot({ clip: BOOK_TITLE });
     await waitForCanvas(page, url);
+    const emptyTitle = await page.screenshot({ clip: BOOK_TITLE });
+    assert.ok(!emptyTitle.equals(openedTitle), 'The workspace title did not reset');
+
     const cdp = await context.newCDPSession(page);
-    const memoryMiB = async () => {
-        const { usedSize, backingStorageSize } = await cdp.send('Runtime.getHeapUsage');
-        return { heap: Math.round(usedSize / MIB), backingStorage: Math.round(backingStorageSize / MIB) };
-    };
-    const before = await memoryMiB();
-    const large = fixture(true);
-    await openEpub(page, 'large-proof.epub', large.buffer);
-    await page.waitForTimeout(5_000);
-    const exported = await exportEpub(page);
-    assert.ok(exported.chapter.includes(TEXT));
-    return { uncompressedBytes: large.uncompressedBytes, compressedBytes: large.buffer.length, before, after: await memoryMiB() };
+    try {
+        const memoryMiB = async () => {
+            const { usedSize, backingStorageSize } = await cdp.send('Runtime.getHeapUsage');
+            assert.ok(Number.isFinite(usedSize) && Number.isFinite(backingStorageSize), 'Chromium did not report both memory counters');
+            return { heap: Math.round(usedSize / MIB), backingStorage: Math.round(backingStorageSize / MIB) };
+        };
+        const before = await memoryMiB();
+        const large = fixture(true);
+        await openEpub(page, 'large-proof.epub', large.buffer);
+
+        const deadline = Date.now() + OPEN_TIMEOUT_MS;
+        let currentTitle;
+        do {
+            currentTitle = await page.screenshot({ clip: BOOK_TITLE });
+            if (currentTitle.equals(openedTitle)) break;
+            await page.waitForTimeout(CONTROL_PAINT_MS);
+        } while (Date.now() < deadline);
+        assert.ok(currentTitle.equals(openedTitle), 'The large EPUB title did not appear');
+
+        const after = await memoryMiB();
+        await page.screenshot({ path: join(shots, 'chromium-large-document.png') });
+        return { uncompressedBytes: large.uncompressedBytes, compressedBytes: large.buffer.length, before, after };
+    } finally {
+        await cdp.detach();
+    }
 }
