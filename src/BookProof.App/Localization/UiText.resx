@@ -8229,4 +8229,7 @@ Suggestion: {4}</value>
   <data name="MacLaunchReadme" xml:space="preserve">
     <value>First launch on macOS: run BookProof.sh in Terminal. This build has no Apple Developer ID signature and is not notarized. macOS may describe an unsigned downloaded app as damaged. The launcher checks all packaged application files, then asks before removing quarantine from this BookProof.app only. Approve only a download whose source you trust. After approval, BookProof.app can be opened normally.</value>
   </data>
+  <data name="WorkspaceRibbonPreview" xml:space="preserve">
+    <value>Ribbon preview of the selected tab</value>
+  </data>
 </root>

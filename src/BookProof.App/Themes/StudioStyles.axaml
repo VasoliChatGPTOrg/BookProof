@@ -414,6 +414,10 @@
   <Style Selector="Window.studio ToggleButton.studio-command /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}" />
   </Style>
+  <Style Selector="Window.studio Border.studio-workspace-designer-preview">
+    <Setter Property="Background" Value="{DynamicResource Studio.Source}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
+  </Style>
   <Style Selector="Window.studio Button.studio-ribbon-group-trigger">
     <Setter Property="Background" Value="{DynamicResource Studio.Source}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />

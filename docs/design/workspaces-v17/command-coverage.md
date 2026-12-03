@@ -15,8 +15,8 @@ This matrix records the V17 workspaces as they are built in the native shell
 | Legacy migration: a project without a stored workspace opens in the workspace its work mode names | `WorkspaceCatalog.Active`, `WorkspaceState.Restore` | Implemented, #430 |
 | Mode commands (`mode-edit`, `mode-compare`, layout commands) keep the workspace consistent with the work mode | `StudioWindow.SetWorkMode` | Implemented, #430 |
 | Ribbon availability by workspace; optional ribbons open from More tabs | `StudioWindow.RibbonHeader` | Implemented, #430 |
-| Custom workspace definitions and the visual ribbon editor | — | Missing, [#431](https://github.com/VasoliChatGPTOrg/BookProof/issues/431) |
-| Versioned import and export of custom workspaces | — | Missing, [#432](https://github.com/VasoliChatGPTOrg/BookProof/issues/432) |
+| Custom workspace definitions and the visual ribbon editor | `Dialogs/Layouts/WorkspaceDesignerDialog`, `Core/Workspace/Custom/CustomRibbonEditing` | Implemented, [#431](https://github.com/VasoliChatGPTOrg/BookProof/issues/431) |
+| Versioned import and export of custom workspaces | `Core/Workspace/Custom/CustomWorkspaceFile` | Implemented, [#432](https://github.com/VasoliChatGPTOrg/BookProof/issues/432) |
 
 ## Workspace commands
 
@@ -36,7 +36,7 @@ with its reason and does nothing when chosen. Opening a workspace changes no dra
 | References / Research | `workspace-references` | A revision is open | References, View (Home, Insert) | Editor |
 | Accessibility | `workspace-accessibility` | A revision is open | Review, EPUB, View | Validation arrangement of the editor |
 | Automation | `workspace-automation` | A revision is open | View (EPUB) | Editor |
-| Workspace Designer | `workspace-designer` | A revision is open | View | Editor; designer canvas #431 |
+| Workspace Designer | `workspace-designer` | A revision is open | View | Editor; ribbon editor `workspace-customize`, #431 |
 
 Contextual ribbons (Table, Image, Footnote, Link, Source) follow the selection in every workspace. The header picker
 names the open workspace, lists the built-in ones above the layouts and marks the open one; Edit and Compare keep
@@ -57,7 +57,7 @@ panels, pins and views. It is kept with the preferences, never in a project or a
 A workspace's own tab places commands by their stable ID in one of three sizes. Each placement is the ribbon's own
 control for that command, so it runs the registered handler and follows the command's availability even when the tab
 the command first lived in is hidden. A command unknown to this application keeps its place as a disabled control that
-names it. The visual editor of these tabs is still open in #431.
+names it.
 
 A `.bpworkspace` file names its format and version. Import refuses a malformed, oversized, foreign or newer file, a
 duplicate tab, ribbon, group or placement inside one group, and an initial tab the workspace does not show, each as a
@@ -144,10 +144,11 @@ dragging:
 | `WorkspaceDesignerEntryName`, `WorkspaceDesignerSize` | Renames the selected tab or group; sets a placement to large, small or icon only. |
 | `WorkspaceDesignerMoveUp`, `WorkspaceDesignerMoveDown`, `WorkspaceDesignerRemove` | Reorders or removes the selected entry. |
 | `WorkspaceDesignerUndo` | Steps back through the edits of this session of the dialog. |
+| `WorkspaceDesignerStructure` (drag) | Dragging a row onto another carries it there (`CustomRibbonEditing.Drop`): a placement to a place in its own or another group, a group to another place or tab, a tab to another tab's place. A drop that would repeat a command in a group, or exceed a limit, changes nothing. Move earlier / later remain the keyboard form. |
+| `WorkspaceDesignerPreview` | The selected own tab drawn by the ribbon's renderer (`StudioWindow.CustomRibbonStrip`), so sizes, icons and availability are those the header will show. It is display only and its controls leave the command registry when the drawing is replaced or the dialog closes. |
 
 Save is available only while `CustomWorkspaces.Validate` accepts the definition. A saved definition replaces the kept
 one with the same identity (otherwise it is added) and opens at once; Cancel keeps the ribbon and the kept workspaces.
 Placing a command never moves or copies its handler: the custom tab's control is registered for the same command.
-Regression: "The ribbon editor builds a workspace's own tab from the command catalog by buttons alone…".
-
-Still open for #431: dragging entries in the editor and a live ribbon preview inside the dialog.
+Regression: "The ribbon editor builds a workspace's own tab from the command catalog by buttons alone…" and
+`CoreSuite.CustomWorkspaces` "Dragging a ribbon entry carries a placement to another group…".

@@ -152,6 +152,65 @@ public static class CustomRibbonEditing
             : null;
     }
 
+    /// <summary>
+    /// Carries the entry to the place <paramref name="onto"/> has; this is dragging it. A tab takes the place of the tab
+    /// it is dropped in. A group takes the place of a group, or the end of a tab, also in another tab. A placement takes
+    /// the place of a placement, or the end of a group, also in another group unless that group already shows the command.
+    /// </summary>
+    public static ( CustomWorkspace Workspace, RibbonEntry Selected )? Drop( CustomWorkspace workspace, RibbonEntry from, RibbonEntry onto )
+    {
+        if ( Tab( workspace, from ) is not { } source || Tab( workspace, onto ) is null )
+            return null;
+        if ( from.Group is not { } groupIndex )
+        {
+            return from.Tab == onto.Tab
+                ? null
+                : ( workspace with
+                {
+                    Ribbons = workspace.Ribbons.RemoveAt( from.Tab ).Insert( onto.Tab, source )
+                }, new( onto.Tab ) );
+        }
+
+        if ( Group( workspace, from ) is not { } group )
+            return null;
+        if ( from.Command is not { } command )
+        {
+            return from.Tab == onto.Tab && groupIndex == onto.Group ? null : DropGroup( workspace, from, onto, group );
+        }
+
+        if ( command < 0 || command >= group.Commands.Length || onto.Group is null || from == onto )
+            return null;
+        var placement = group.Commands[ command ];
+        var lifted = WithGroup( workspace, from, group with
+        {
+            Commands = group.Commands.RemoveAt( command )
+        } );
+        if ( Group( lifted, onto ) is not { } target || target.Commands.Length >= CustomWorkspaces.MaximumCommands || target.Commands.Any( placed => placed.Command == placement.Command ) )
+            return null;
+        var place = Math.Min( onto.Command ?? target.Commands.Length, target.Commands.Length );
+        return ( WithGroup( lifted, onto, target with
+        {
+            Commands = target.Commands.Insert( place, placement )
+        } ), new( onto.Tab, onto.Group, place ) );
+    }
+
+    private static ( CustomWorkspace Workspace, RibbonEntry Selected )? DropGroup( CustomWorkspace workspace, RibbonEntry from, RibbonEntry onto, CustomRibbonGroup group )
+    {
+        var source = workspace.Ribbons[ from.Tab ];
+        var lifted = WithTab( workspace, from.Tab, source with
+        {
+            Groups = source.Groups.RemoveAt( from.Group!.Value )
+        } );
+        var target = lifted.Ribbons[ onto.Tab ];
+        if ( target.Groups.Length >= CustomWorkspaces.MaximumGroups )
+            return null;
+        var place = Math.Min( onto.Group ?? target.Groups.Length, target.Groups.Length );
+        return ( WithTab( lifted, onto.Tab, target with
+        {
+            Groups = target.Groups.Insert( place, group )
+        } ), new( onto.Tab, place ) );
+    }
+
     /// <summary>Shows or hides a built-in tab in the header. A workspace that opened with a hidden tab opens with its first remaining one.</summary>
     public static CustomWorkspace ShowBuiltIn( CustomWorkspace workspace, StudioRibbonTab tab, bool shown ) => Opening( workspace with
     {

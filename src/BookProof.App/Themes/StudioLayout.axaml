@@ -91,6 +91,9 @@
       <x:Double x:Key="Studio.Layout.WorkspaceDesigner.MinHeight">480</x:Double>
       <Thickness x:Key="Studio.Layout.WorkspaceDesigner.RowGap">0,0,0,8</Thickness>
       <Thickness x:Key="Studio.Layout.WorkspaceDesigner.TabGap">0,0,16,0</Thickness>
+      <Thickness x:Key="Studio.Layout.WorkspaceDesigner.PreviewGap">0,8,0,8</Thickness>
+      <Thickness x:Key="Studio.Layout.WorkspaceDesigner.PreviewPadding">2,3,2,4</Thickness>
+      <Thickness x:Key="Studio.Layout.WorkspaceDesigner.PreviewBorder">1</Thickness>
       <x:Double x:Key="Studio.Layout.ReviewBatch.Width">740</x:Double>
       <x:Double x:Key="Studio.Layout.ReviewBatch.Height">600</x:Double>
       <x:Double x:Key="Studio.Layout.ReviewBatch.MinWidth">560</x:Double>
@@ -1649,6 +1652,13 @@
   </Style>
   <Style Selector="Window.studio DockPanel.studio-workspace-designer-column &gt; :is(Control)">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.WorkspaceDesigner.RowGap}" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-workspace-designer-preview">
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.Ribbon.Height}" />
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.WorkspaceDesigner.PreviewGap}" />
+    <Setter Property="Padding" Value="{DynamicResource Studio.Layout.WorkspaceDesigner.PreviewPadding}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource Studio.Layout.WorkspaceDesigner.PreviewBorder}" />
+    <Setter Property="ClipToBounds" Value="True" />
   </Style>
   <Style Selector="Window.studio WrapPanel.studio-workspace-designer-tabs &gt; CheckBox">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.WorkspaceDesigner.TabGap}" />

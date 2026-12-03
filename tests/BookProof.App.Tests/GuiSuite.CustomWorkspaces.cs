@@ -125,7 +125,7 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
     } );
 
-    private void WorkspaceDesignerWorkflow() => Test( "The ribbon editor builds a workspace's own tab from the command catalog by buttons alone, undoes an edit, refuses a taken name, and keeps nothing when cancelled",
+    private void WorkspaceDesignerWorkflow() => Test( "The ribbon editor builds a workspace's own tab from the command catalog by buttons alone, previews it with the ribbon's renderer, drags a placement, undoes an edit, refuses a taken name, and keeps nothing when cancelled",
         () =>
     {
         var ( studio, booksPreserved, store, draft ) = OpenWithoutPreference( "workspaces.json" );
@@ -151,8 +151,10 @@ internal sealed partial class GuiSuite
             "A cancelled design changed something, or the editor was not given the open workspace" );
 
         // The real dialog, driven by its named controls only.
-        string[] structure = [], reordered = [], undone = [];
+        string[] structure = [], reordered = [], undone = [], dragged = [], previewed = [];
+        Button[] previewControls = [];
         var refusedTaken = false;
+        var previewLive = false;
         studio.DialogAnswers.WorkspaceDesign = request =>
         {
             var dialog = Track( new WorkspaceDesignerDialog( request with
@@ -198,6 +200,22 @@ internal sealed partial class GuiSuite
             Press( Action( "Undo" ) );
             undone = Rows();
 
+            // Dragging the second placement onto the first with the mouse does the same; the preview is the ribbon's own drawing.
+            dialog.UpdateLayout();
+            Point RowCentre( int row ) => rows.ContainerFromIndex( row )!.TranslatePoint( new( 24, 8 ), dialog )!.Value;
+            dialog.MouseDown( RowCentre( 3 ), MouseButton.Left );
+            dialog.MouseMove( RowCentre( 2 ) );
+            dialog.MouseUp( RowCentre( 2 ), MouseButton.Left );
+            Dispatcher.UIThread.RunJobs();
+            dragged = Rows();
+            dialog.UpdateLayout();
+            var preview = Find<Border>( dialog, "WorkspaceDesignerPreview" );
+            previewControls = [ .. preview.GetLogicalDescendants().OfType<Button>().Where( button => button.Tag is string ) ];
+            previewed = [ .. previewControls.Select( button => ( string ) button.Tag! ) ];
+            previewLive = preview.IsVisible && !preview.IsHitTestVisible && preview.Bounds.Height > 0 && previewControls.All( button => studio.Commands[ ( string ) button.Tag! ].Contains( button ) );
+            Press( Action( "Undo" ) );
+            Check( Rows().SequenceEqual( structure ), "Undo did not put a dragged placement back" );
+
             Find<CheckBox>( dialog, "WorkspaceDesignerTab_Home" ).IsChecked = false;
             var initial = Find<ComboBox>( dialog, "WorkspaceDesignerInitial" );
             initial.SelectedItem = initial.Items.OfType<object>().Single( option => option.ToString() == "Desk" );
@@ -220,6 +238,9 @@ internal sealed partial class GuiSuite
         Check( structure.SequenceEqual( [ "Desk", "Clipboard", Row( pasteTitle, UiText.CommandSizeLarge ), Row( styleTitle, UiText.CommandSizeSmall ) ] ),
             "The structure does not list the tab, group and placements: " + string.Join( " | ", structure ) );
         Check( reordered.SequenceEqual( [ "Desk", "Clipboard", structure[ 3 ], structure[ 2 ] ] ) && undone.SequenceEqual( structure ), "Move earlier and Undo did not reorder and restore the placements" );
+        Check( dragged.SequenceEqual( reordered ) && previewed.SequenceEqual( [ "new-style", "paste" ] ) && previewLive,
+            "Dragging did not reorder the placements, or the preview is not the ribbon's drawing of them: " + string.Join( " | ", dragged ) + " / " + string.Join( ", ", previewed ) );
+        Check( previewControls.All( button => !studio.Commands[ ( string ) button.Tag! ].Contains( button ) ), "A closed editor left its preview controls in the command registry" );
         Check( refusedTaken, "A name another kept workspace uses can be saved" );
 
         // The saved design is kept, opened at once on its own tab, and Home is hidden while its commands stay the registered ones.

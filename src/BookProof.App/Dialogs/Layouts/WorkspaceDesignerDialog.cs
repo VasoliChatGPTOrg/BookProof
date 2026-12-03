@@ -1,18 +1,28 @@
+using Avalonia.VisualTree;
+
 namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>
+/// How the ribbon draws one of a workspace's own tabs, and how it lets go of a drawing that is no longer shown. The
+/// editor previews with the ribbon's own renderer, so the preview is what the header will show.
+/// </summary>
+internal sealed record WorkspaceRibbonPreview( Func<CustomRibbonTab, Control> Draw, Action<Control> Release );
+
+/// <summary>
 /// What the ribbon editor works on: the definition, the commands it may place, the built-in tabs the workspace's kind
-/// of work can show with their titles, and the names other kept workspaces already use.
+/// of work can show with their titles, the names other kept workspaces already use, and the ribbon's renderer.
 /// </summary>
 internal sealed record WorkspaceDesignRequest( CustomWorkspace Workspace,
     IReadOnlyList<CommandDefinition> Catalog,
     IReadOnlyList<( StudioRibbonTab Tab, string Title )> BuiltIn,
-    IReadOnlyList<string> TakenNames );
+    IReadOnlyList<string> TakenNames,
+    WorkspaceRibbonPreview? Preview = null );
 
 /// <summary>
 /// Edits a workspace's name, the built-in tabs it shows, its own tabs, groups and command placements, and the tab it
-/// opens with. Every edit has a button, so nothing needs dragging; Undo steps back through the edits, and nothing is
-/// kept until the dialog is confirmed with a definition that validates.
+/// opens with. Every edit has a button, so nothing needs dragging, and an entry can also be dragged onto the place it
+/// should take. The selected tab is previewed as the ribbon will draw it. Undo steps back through the edits, and
+/// nothing is kept until the dialog is confirmed with a definition that validates.
 /// </summary>
 internal sealed class WorkspaceDesignerDialog : StudioDialog
 {
@@ -24,6 +34,8 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
     private readonly ListBox _structure, _catalog;
     private readonly ComboBox _size, _initial;
     private readonly TextBlock _error;
+    private readonly Border _preview;
+    private RibbonEntry? _dragged;
     private readonly Dictionary<StudioRibbonTab, CheckBox> _builtIn = [];
     private readonly Button _save, _addGroup, _addCommand, _moveUp, _moveDown, _remove, _undoButton;
     private CustomWorkspace _workspace;
@@ -104,6 +116,27 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
         _search.TextChanged += ( _, _ ) => ShowCatalog();
         _catalog.SelectionChanged += ( _, _ ) => ShowDesign();
 
+        _preview = Register( "WorkspaceDesignerPreview", new Border
+        {
+            Classes = { "studio-workspace-designer-preview" },
+            IsHitTestVisible = false,
+            IsVisible = request.Preview is not null
+        }, UiText.WorkspaceRibbonPreview );
+        _structure.AddHandler( PointerPressedEvent, ( _, pressed ) => _dragged = EntryAt( pressed ), Avalonia.Interactivity.RoutingStrategies.Tunnel );
+        _structure.AddHandler( PointerReleasedEvent,
+            ( _, released ) =>
+            {
+                if ( _dragged is { } from && EntryAt( released ) is { } onto )
+                {
+                    DropEntry( from, onto );
+                }
+
+                _dragged = null;
+            },
+            Avalonia.Interactivity.RoutingStrategies.Tunnel );
+        _structure.PointerCaptureLost += ( _, _ ) => _dragged = null;
+        Closed += ( _, _ ) => ShowPreview( null );
+
         var own = new DockPanel
         {
             Classes = { "studio-workspace-designer-column" },
@@ -134,7 +167,7 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
             Children = { own }
         };
         StudioControls.Place( columns, commands, 0, 1 );
-        Content = PreviewForm( [ DialogTitle( Title ), Pair( UiText.WorkspaceName, _name, UiText.WorkspaceOpensWith, _initial ), builtIn, _error ], _save, columns );
+        Content = PreviewForm( [ DialogTitle( Title ), Pair( UiText.WorkspaceName, _name, UiText.WorkspaceOpensWith, _initial ), builtIn, _preview, _error ], _save, columns );
         ShowCatalog();
         ShowDesign();
     }
@@ -166,6 +199,30 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
 
     private static ( CustomWorkspace, RibbonEntry? )? Selecting( ( CustomWorkspace Workspace, RibbonEntry Selected )? edit ) =>
         edit is { } done ? ( done.Workspace, done.Selected ) : null;
+
+    /// <summary>Carries a dragged entry to the place of the entry it was released on; a drop that does not apply changes nothing.</summary>
+    internal void DropEntry( RibbonEntry from, RibbonEntry onto ) => Edit( () => Selecting( CustomRibbonEditing.Drop( _workspace, from, onto ) ) );
+
+    /// <summary>The entry whose row is under the pointer, wherever the press that started the drag was captured.</summary>
+    private RibbonEntry? EntryAt( Avalonia.Input.PointerEventArgs pointer ) =>
+        ( ( Avalonia.Input.InputExtensions.InputHitTest( _structure, pointer.GetPosition( _structure ) ) as Visual )?.FindAncestorOfType<ListBoxItem>( includeSelf: true )?.DataContext as DialogOption<RibbonEntry> )?.Value;
+
+    /// <summary>Draws the tab with the ribbon's renderer in place of the drawing shown before, which the ribbon lets go of.</summary>
+    private void ShowPreview( CustomRibbonTab? tab )
+    {
+        if ( _request.Preview is not { } preview )
+            return;
+        if ( _preview.Child is { } shown )
+        {
+            _preview.Child = null;
+            preview.Release( shown );
+        }
+
+        if ( tab is not null )
+        {
+            _preview.Child = preview.Draw( tab );
+        }
+    }
 
     private void Move( int direction ) => Edit( () => _selected is { } at ? Selecting( CustomRibbonEditing.Move( _workspace, at, direction ) ) : null );
 
@@ -265,6 +322,8 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
             _moveDown.IsEnabled = _selected is { } down && CustomRibbonEditing.Move( _workspace, down, 1 ) is not null;
             _undoButton.IsEnabled = _undo.Count > 0;
         }
+
+        ShowPreview( _workspace.Ribbons.IsEmpty ? null : _workspace.Ribbons[ _selected?.Tab ?? 0 ] );
 
         Validate();
     }

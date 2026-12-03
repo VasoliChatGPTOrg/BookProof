@@ -155,12 +155,7 @@ public sealed partial class StudioWindow
     {
         foreach ( var tab in _customTabs )
         {
-            // A removed tab's controls leave the command registry, so a command never refreshes a control that is gone.
-            foreach ( var control in tab.GetLogicalDescendants().OfType<Button>().Where( button => button.Tag is string ) )
-            {
-                Commands.GetValueOrDefault( ( string ) control.Tag! )?.Remove( control );
-            }
-
+            ReleaseCommandControls( tab );
             _tabWidths.Remove( tab );
             Ribbon.Items.Remove( tab );
         }
@@ -183,13 +178,11 @@ public sealed partial class StudioWindow
         };
         foreach ( var ribbon in workspace.Ribbons )
         {
-            var strip = new Shell.Ribbon.RibbonStrip();
-            strip.Children.AddRange( ribbon.Groups.Select( ( group, priority ) => Group( group.Name, priority, [ .. group.Commands.Select( PlacedCommand ) ] ) ) );
             var tab = new TabItem
             {
                 Header = ribbon.Name,
                 Tag = ribbon.Id,
-                Content = strip
+                Content = CustomRibbonStrip( ribbon )
             };
             _customTabs.Add( tab );
             Ribbon.Items.Add( tab );
@@ -207,6 +200,23 @@ public sealed partial class StudioWindow
         FitRibbonHeader();
         ShowActiveLayoutName();
         UpdateRibbonAvailability();
+    }
+
+    /// <summary>One of a workspace's own tabs as a ribbon strip of its groups; the header and the editor's preview draw it alike.</summary>
+    private Shell.Ribbon.RibbonStrip CustomRibbonStrip( CustomRibbonTab ribbon )
+    {
+        var strip = new Shell.Ribbon.RibbonStrip();
+        strip.Children.AddRange( ribbon.Groups.Select( ( group, priority ) => Group( group.Name, priority, [ .. group.Commands.Select( PlacedCommand ) ] ) ) );
+        return strip;
+    }
+
+    /// <summary>Takes the command controls under a removed strip out of the command registry, so a command never refreshes a control that is gone.</summary>
+    private void ReleaseCommandControls( Control removed )
+    {
+        foreach ( var control in removed.GetLogicalDescendants().OfType<Button>().Where( button => button.Tag is string ) )
+        {
+            Commands.GetValueOrDefault( ( string ) control.Tag! )?.Remove( control );
+        }
     }
 
     /// <summary>
@@ -261,7 +271,7 @@ public sealed partial class StudioWindow
             .Where( tab => tab.Tag is StudioRibbonTab id && descriptor.Offers( id ) )
             .Select( tab => ( ( StudioRibbonTab ) tab.Tag!, ( string ) tab.Header! ) ) ];
         string[] taken = [ .. kept.Where( workspace => workspace.Id != start.Id ).Select( workspace => workspace.Name ) ];
-        if ( await Dialogs.WorkspaceDesignAsync( this, new( start, StudioCommandCatalog.Definitions, builtIn, taken ) ) is not { } designed || _closed )
+        if ( await Dialogs.WorkspaceDesignAsync( this, new( start, StudioCommandCatalog.Definitions, builtIn, taken, new( CustomRibbonStrip, ReleaseCommandControls ) ) ) is not { } designed || _closed )
             return;
         ImmutableArray<CustomWorkspace> next = [ .. kept.Where( workspace => workspace.Id != designed.Id ), designed ];
         if ( next.Length > CustomWorkspaces.MaximumCount || !_runtime.CustomWorkspaces.Write( next ) )

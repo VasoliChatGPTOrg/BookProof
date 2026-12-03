@@ -6,6 +6,19 @@ namespace Vipl.BookProof.Tests;
 internal sealed partial class CoreSuite
 {
     /// <summary>A workspace with its own tab holding Paste, a style command and a command this application does not know.</summary>
+    private static bool Known( string command ) => command is "paste" or "new-style";
+
+    /// <summary>Runs ribbon edits on the validated desk workspace and checks that none of them changed the definition they started from.</summary>
+    private Task RibbonEditTest( string name, Action<CustomWorkspace> edits ) => Test( name,
+        () =>
+    {
+        var start = CustomWorkspaces.Validate( DeskWorkspace(), Known ).Workspace;
+        var json = CustomWorkspaceFile.Serialize( start );
+        edits( start );
+        Check( CustomWorkspaceFile.Serialize( start ) == json, "An edit changed the definition it started from" );
+        return Task.CompletedTask;
+    } );
+
     private static CustomWorkspace DeskWorkspace() => new( "desk-1",
         " Proofing desk ",
         WorkspaceKind.Edit,
@@ -31,7 +44,6 @@ internal sealed partial class CoreSuite
 
     private async Task CustomWorkspaceChecks()
     {
-        static bool Known( string command ) => command is "paste" or "new-style";
         static string Refusal( Action read )
         {
             try
@@ -147,11 +159,9 @@ internal sealed partial class CoreSuite
             return Task.CompletedTask;
         } );
 
-        await Test( "Ribbon edits add, place, resize, rename, move and remove entries of a workspace's own tabs without changing the definition they start from",
-            () =>
+        await RibbonEditTest( "Ribbon edits add, place, resize, rename, move and remove entries of a workspace's own tabs without changing the definition they start from",
+            start =>
         {
-            var start = CustomWorkspaces.Validate( DeskWorkspace(), Known ).Workspace;
-            var json = CustomWorkspaceFile.Serialize( start );
             var ( added, tab ) = CustomRibbonEditing.AddTab( start, "Second" )!.Value;
             var ( grouped, group ) = CustomRibbonEditing.AddGroup( added, tab, "Review" )!.Value;
             var ( placed, command ) = CustomRibbonEditing.AddCommand( grouped, group, "new-style", RibbonCommandSize.Small )!.Value;
@@ -185,8 +195,46 @@ internal sealed partial class CoreSuite
             Check( hidden.Tabs.IsEmpty && hidden.InitialTab == "tab-1" && shown.Tabs.SequenceEqual( [ StudioRibbonTab.Epub ] ) && shown.Optional.IsEmpty
                 && CustomWorkspaces.Validate( shown, Known ).Unresolved.IsEmpty,
                 "Hiding and showing built-in tabs did not keep a valid definition" );
-            Check( CustomWorkspaceFile.Serialize( start ) == json, "An edit changed the definition it started from" );
-            return Task.CompletedTask;
+        } );
+
+        await RibbonEditTest( "Dragging a ribbon entry carries a placement to another group, a group to another tab and a tab to another place, and refuses a drop that would repeat a command",
+            start =>
+        {
+            static ( CustomWorkspace Workspace, RibbonEntry Selected ) Dropped( CustomWorkspace workspace, RibbonEntry from, RibbonEntry onto ) => CustomRibbonEditing.Drop( workspace, from, onto )!.Value;
+            static bool Refused( CustomWorkspace workspace, params ( RibbonEntry From, RibbonEntry Onto )[] drops ) => drops.All( drop => CustomRibbonEditing.Drop( workspace, drop.From, drop.Onto ) is null );
+            string[] Placed( CustomWorkspace workspace, int tab, int group ) => [ .. workspace.Ribbons[ tab ].Groups[ group ].Commands.Select( placement => placement.Command ) ];
+
+            // Within a group the dragged placement takes the place it is dropped on; on the group it goes to the end.
+            var ( swapped, at ) = Dropped( start, new( 0, 0, 0 ), new( 0, 0, 1 ) );
+            var ( ended, last ) = Dropped( start, new( 0, 1, 0 ), new( 0, 1 ) );
+            Check( at == new RibbonEntry( 0, 0, 1 ) && Placed( swapped, 0, 0 ).SequenceEqual( [ "future-command", "paste" ] ) && swapped.Ribbons[ 0 ].Groups[ 0 ].Commands[ 1 ].Size == RibbonCommandSize.Large
+                && last == new RibbonEntry( 0, 1, 1 ) && Placed( ended, 0, 1 ).SequenceEqual( [ "paste", "new-style" ] ),
+                "A placement dropped inside its group did not take that place with its size" );
+
+            // Another group takes it at the dropped place, unless that group already shows the command.
+            var ( carried, into ) = Dropped( start, new( 0, 0, 1 ), new( 0, 1, 0 ) );
+            Check( into == new RibbonEntry( 0, 1, 0 ) && Placed( carried, 0, 0 ).SequenceEqual( [ "paste" ] ) && Placed( carried, 0, 1 ).SequenceEqual( [ "future-command", "new-style", "paste" ] )
+                && Refused( start,
+                    ( new( 0, 0, 0 ), new( 0, 1, 0 ) ),
+                    ( new( 0, 0, 0 ), new( 0 ) ),
+                    ( new( 0, 0, 0 ), new( 0, 0, 0 ) ),
+                    ( new( 0, 0, 5 ), new( 0, 1 ) ) ),
+                "A placement crossed groups wrongly, repeated a command, or was dropped on a tab or on itself" );
+
+            // A group moves among its tab's groups and into another tab; a tab takes another tab's place.
+            var ( second, tab ) = CustomRibbonEditing.AddTab( start, "Second" )!.Value;
+            var ( regrouped, groupAt ) = Dropped( second, new( 0, 1 ), new( 0, 0, 1 ) );
+            var ( crossed, crossedAt ) = Dropped( second, new( 0, 0 ), tab );
+            var ( retabbed, tabAt ) = Dropped( crossed, tab, new( 0, 0 ) );
+            Check( groupAt == new RibbonEntry( 0, 0 ) && regrouped.Ribbons[ 0 ].Groups.Select( group => group.Id ).SequenceEqual( [ "styles", "clipboard" ] )
+                && crossedAt == new RibbonEntry( 1, 0 ) && crossed.Ribbons[ 0 ].Groups is [ { Id: "styles" } ] && crossed.Ribbons[ 1 ].Groups is [ { Id: "clipboard", Commands.Length: 2 } ]
+                && tabAt == new RibbonEntry( 0 ) && retabbed.Ribbons.Select( ribbon => ribbon.Id ).SequenceEqual( [ "tab-1", "my-tools" ] )
+                && Refused( second,
+                    ( new( 0, 1 ), new( 0, 1, 0 ) ),
+                    ( new( 0 ), new( 0, 1 ) ),
+                    ( new( 0 ), new( 7 ) ) ),
+                "A group or a tab was not carried to the dropped place, or a drop on itself changed something" );
+            Check( CustomWorkspaces.Validate( retabbed, Known ).Workspace.Ribbons.Length == 2, "Dragging left an invalid definition" );
         } );
 
         await Test( "Importing a workspace is transactional: a collision replaces or keeps both under a numbered name, and a full list refuses without changing",
