@@ -2,7 +2,7 @@ using AngleSharp.Css.Dom.Events;
 using System.Text.RegularExpressions;
 using AngleSharp.Css.Parser;
 
-namespace BookProof.Core;
+namespace Vipl.BookProof.Core;
 
 public enum SourceDiagnosticSeverity
 {

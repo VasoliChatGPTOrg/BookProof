@@ -1,3 +1,5 @@
+namespace Vipl.BookProof.App.Tests;
+
 internal sealed partial class GuiSuite
 {
     private const string LintedSource = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Lint</title><style>p { colr: red }</style></head><body><p id='a'>One</p><p id='a'>Two</p><a href='#gone'>x</a></body></html>";

@@ -7,7 +7,7 @@ using AvaloniaEdit.Document;
 using AvaloniaEdit.Editing;
 using AvaloniaEdit.Rendering;
 
-namespace BookProof.App.Editing;
+namespace Vipl.BookProof.App.Editing;
 
 /// <summary>
 /// Shows a draft's findings in a Code editor: a wavy underline under each exact range, a severity dot in the gutter and the message
