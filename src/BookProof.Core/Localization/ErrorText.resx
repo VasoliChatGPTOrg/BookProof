@@ -1664,4 +1664,28 @@ AFTER
   <data name="CitationAlreadyLinked" xml:space="preserve">
     <value>This text is already linked to the same records.</value>
   </data>
+  <data name="DuplicateIdRule" xml:space="preserve">
+    <value>Duplicate ID</value>
+  </data>
+  <data name="DuplicateIdMessage" xml:space="preserve">
+    <value>The ID “{0}” is already used in this document.</value>
+  </data>
+  <data name="BrokenLinkRule" xml:space="preserve">
+    <value>Broken link</value>
+  </data>
+  <data name="BrokenLinkMessage" xml:space="preserve">
+    <value>The link “{0}” names a resource or fragment that is not in the book.</value>
+  </data>
+  <data name="CssLintRule" xml:space="preserve">
+    <value>CSS lint</value>
+  </data>
+  <data name="UnknownCssProperty" xml:space="preserve">
+    <value>Unknown CSS property “{0}”.</value>
+  </data>
+  <data name="UnknownCssRule" xml:space="preserve">
+    <value>Unknown CSS at-rule “{0}”.</value>
+  </data>
+  <data name="InvalidCssValue" xml:space="preserve">
+    <value>This value is not valid for the property.</value>
+  </data>
 </root>

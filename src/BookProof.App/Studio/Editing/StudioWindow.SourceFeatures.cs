@@ -12,12 +12,16 @@ internal sealed record SourceDiagnosticRow( SourceBuffer Buffer, string Source, 
 
     public string Path => Buffer.Path;
 
-    public override string ToString() => UiText.Format( UiText.SourceDiagnosticIdentity, IsDraft ? UiText.Draft : UiText.CommittedSource, SideCaption( Side ), Path, Diagnostic.Line, Diagnostic.Column, Diagnostic.Rule, Diagnostic.Message );
+    public override string ToString() => UiText.Format( UiText.SourceFindingIdentity,
+        Diagnostic.Severity == SourceDiagnosticSeverity.Error ? UiText.AccessibilityError : UiText.AccessibilityWarning,
+        UiText.Format( UiText.SourceDiagnosticIdentity, IsDraft ? UiText.Draft : UiText.CommittedSource, SideCaption( Side ), Path, Diagnostic.Line, Diagnostic.Column, Diagnostic.Rule, Diagnostic.Message ) );
 }
 
 public sealed partial class StudioWindow
 {
     internal readonly Dictionary<TextEditor, SourceEditorFeatures> SourceFeatures = [];
+
+    internal readonly Dictionary<TextEditor, SourceDiagnosticMarkers> SourceMarkers = [];
 
     private void AttachSourceFeatures( TextEditor editor, SourceBuffer buffer, SourceGrammar syntax )
     {
@@ -29,10 +33,18 @@ public sealed partial class StudioWindow
             () => UpdateSourceFeatureContext( editor ),
             Options.Timing );
         SourceFeatures.Add( editor, feature );
+        var markers = new SourceDiagnosticMarkers( this,
+            editor,
+            () => !_closed && Session.Buffers.Contains( buffer ) && Views.IsCurrent( buffer, editor ) ? ( SourceLint.Capture( buffer ), Session.BookFor( buffer.Side ) ) : null,
+            UpdateSourceDiagnostics,
+            TimeSpan.FromMilliseconds( Options.Timing.SourceAnalysisMilliseconds ) );
+        SourceMarkers.Add( editor, markers );
         Views.Register( () =>
         {
             SourceFeatures.Remove( editor );
             feature.Dispose();
+            SourceMarkers.Remove( editor );
+            markers.Dispose();
         } );
     }
 
@@ -98,6 +110,17 @@ public sealed partial class StudioWindow
         }
     }
 
+    /// <summary>
+    /// A buffer's findings for its exact draft: those of its live Code editor once analyzed, otherwise its authoritative syntax
+    /// diagnostic alone.
+    /// </summary>
+    internal ImmutableArray<SourceDiagnostic> CurrentFindings( SourceBuffer buffer )
+    {
+        if ( Views[ buffer.Side ].Editors.TryGetValue( buffer.Path, out var editor ) && SourceMarkers.GetValueOrDefault( editor ) is { Findings: { } findings } && findings.Draft == buffer.Draft )
+            return findings.Items;
+        return buffer.Diagnostic is { } diagnostic ? [ diagnostic ] : [];
+    }
+
     private bool _settingSourceDiagnostics;
 
     internal Task DiagnosticNavigationTask { get; private set; } = Task.CompletedTask;
@@ -120,9 +143,8 @@ public sealed partial class StudioWindow
         var list = _validation.Diagnostics;
         var old = list.SelectedItem as SourceDiagnosticRow;
         var rows = Session.Buffers
-            .Where( b => b.Diagnostic is not null )
             .OrderBy( b => b.Path, StringComparer.Ordinal )
-            .Select( b => new SourceDiagnosticRow( b, b.Draft, b.Diagnostic!, b.Modified ) )
+            .SelectMany( b => CurrentFindings( b ).Select( diagnostic => new SourceDiagnosticRow( b, b.Draft, diagnostic, b.Modified ) ) )
             .ToArray();
         _settingSourceDiagnostics = true;
         try
@@ -145,7 +167,7 @@ public sealed partial class StudioWindow
         try
         {
             var buffer = Session.FindBuffer( row.Side, row.Path );
-            if ( buffer is null || !ReferenceEquals( buffer, row.Buffer ) || buffer.Draft != row.Source || buffer.Diagnostic != row.Diagnostic )
+            if ( buffer is null || !ReferenceEquals( buffer, row.Buffer ) || buffer.Draft != row.Source || !CurrentFindings( buffer ).Contains( row.Diagnostic ) )
             {
                 GlobalStatus.Text = UiText.SourceDiagnosticIsStaleSelectTheCurrentError;
                 return;

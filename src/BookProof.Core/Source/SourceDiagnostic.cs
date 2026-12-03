@@ -5,6 +5,9 @@ namespace Vipl.BookProof.Core;
 /// <summary>A UTF-16 source range reported against one exact draft, with one-based editor coordinates.</summary>
 public sealed record SourceDiagnostic( int Offset, int Length, int Line, int Column, string Rule, string Message )
 {
+    /// <summary>An error blocks the source where it is the authoritative syntax diagnostic; a warning never blocks.</summary>
+    public SourceDiagnosticSeverity Severity { get; init; } = SourceDiagnosticSeverity.Error;
+
     public static SourceDiagnostic Syntax( string source, XmlException error ) => At( source, error.LineNumber, error.LinePosition, ErrorText.XhtmlSyntaxRule, error.Message );
 
     public static SourceDiagnostic Root( string source, string message )
