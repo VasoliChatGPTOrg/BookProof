@@ -9,7 +9,7 @@ Use this skill for `VasoliChatGPTOrg/BookProof`. Apply the general, C#, and Aval
 
 ## Architecture and conventions
 
-- Use the pinned .NET 11 SDK and C# 15. Keep the `net10.0` target and shared nullable and warnings-as-errors policies. Apply `.editorconfig` and the repository style command as prescribed by `AGENTS.md`.
+- Use the pinned .NET 11 SDK and C# 15. Keep the `net11.0` target and shared nullable and warnings-as-errors policies. Apply `.editorconfig` and the repository style command as prescribed by `AGENTS.md`.
 - Trace startup from `src/BookProof.App/Program.cs` through `App.axaml.cs` and the composition in `Startup/StudioRuntime.cs`. Keep `StudioWindow` as the sole production shell for normal startup and `--demo`. Keep `--mockup` as a fixture in that shell.
 - Keep document-domain behavior in `src/BookProof.Core`. Group desktop files by responsibility. Keep `StudioWindow` partials in their shared namespace and place other desktop components in their owning modules. Use `src/BookProof.App/GlobalUsings.cs` for common UI imports and retain the explicit alias that distinguishes AvaloniaEdit from the Core editor.
 - Put shared HTML, CSS, and XML vocabulary and structural groups in `src/BookProof.Core/Markup`. Preserve the distinct editing, rendering, completion, and validation boundaries, including offset units and tolerant versus exact parsing where callers depend on them. Keep serialized keys and format vocabulary stable.

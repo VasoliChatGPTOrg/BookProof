@@ -320,7 +320,7 @@ listed clone disappears or shrinks.
 Track each release through publication and check its download page. Use the
 [build and retention guide](CI-ARTIFACTS.md) for versions, direct assets and
 marking builds to keep. The pinned SDK is .NET 11 with C# 15, the target runtime
-is .NET 10, and nullable analysis and warnings-as-errors are enabled.
+is .NET 11, and nullable analysis and warnings-as-errors are enabled.
 
 ## GitHub and VMware runners
 

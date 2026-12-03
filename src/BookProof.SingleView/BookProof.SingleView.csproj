@@ -2,10 +2,10 @@
   <!-- The application's own sources compiled for platforms without native windows (browser, Android, iOS).
        SingleViewWindow.cs supplies the window type; everything else is the desktop application's code. -->
   <PropertyGroup>
-    <!-- net10.0 serves the mobile heads and the headless checks; the browser build compiles against the browser assets of
+    <!-- net11.0 serves the mobile heads and the headless checks; the browser build compiles against the browser assets of
          the PDF renderer, whose platform annotations differ. -->
     <TargetFramework />
-    <TargetFrameworks>net10.0;net10.0-browser</TargetFrameworks>
+    <TargetFrameworks>net11.0;net11.0-browser</TargetFrameworks>
     <AssemblyName>BookProof</AssemblyName>
     <RootNamespace>Vipl.BookProof.App</RootNamespace>
     <DefineConstants>$(DefineConstants);SINGLE_VIEW</DefineConstants>
@@ -15,8 +15,8 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="$(AppSources)**/*.cs" Exclude="$(AppSources)bin/**;$(AppSources)obj/**;$(AppSources)Program.cs;$(AppSources)App.Desktop.cs;$(AppSources)Startup/DistributionVerification.cs" Link="App/%(RecursiveDir)%(Filename)%(Extension)" />
-    <Compile Remove="$(AppSources)Pdf/PdfRasterizer.cs" Condition="'$(TargetFramework)' == 'net10.0-browser'" />
-    <Compile Remove="PdfRasterizer.Browser.cs" Condition="'$(TargetFramework)' != 'net10.0-browser'" />
+    <Compile Remove="$(AppSources)Pdf/PdfRasterizer.cs" Condition="'$(TargetFramework)' == 'net11.0-browser'" />
+    <Compile Remove="PdfRasterizer.Browser.cs" Condition="'$(TargetFramework)' != 'net11.0-browser'" />
     <AvaloniaXaml Include="$(AppSources)**/*.axaml" Exclude="$(AppSources)bin/**;$(AppSources)obj/**" Link="%(RecursiveDir)%(Filename)%(Extension)" />
     <AvaloniaResource Include="$(AppSources)Assets/**" Link="Assets/%(RecursiveDir)%(Filename)%(Extension)" />
     <EmbeddedResource Include="$(AppSources)Localization/*.resx" Link="Localization/%(Filename)%(Extension)" />
@@ -35,9 +35,9 @@
     <PackageReference Include="Avalonia.AvaloniaEdit" Version="$(AvaloniaEditVersion)" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="$(AvaloniaVersion)" />
     <PackageReference Include="Avalonia.Fonts.Inter" Version="$(AvaloniaVersion)" />
-    <!-- The browser build refuses PDF scans (PdfRasterizer.Browser.cs); its PDFium archive also does not link with the
-         .NET 10 Emscripten toolchain. -->
-    <PackageReference Include="PDFtoImage" Version="$(PdfToImageVersion)" Condition="'$(TargetFramework)' != 'net10.0-browser'" />
+    <!-- The browser build refuses PDF scans (PdfRasterizer.Browser.cs); its PDFium archive did not link with the
+         .NET 10 Emscripten toolchain and is not yet verified with the .NET 11 one. -->
+    <PackageReference Include="PDFtoImage" Version="$(PdfToImageVersion)" Condition="'$(TargetFramework)' != 'net11.0-browser'" />
     <PackageReference Include="Svg.Skia" Version="$(SvgSkiaVersion)" />
     <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="$(MicrosoftExtensionsVersion)" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="$(MicrosoftExtensionsVersion)" />

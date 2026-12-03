@@ -56,7 +56,6 @@ jobs:
         with:
           dotnet-version: |
             11.0.100
-            10.0.x
       # Every check below runs even when an earlier one fails, so one run reports
       # all failures; any failed step still fails the job. The two .NET suites
       # need the solution build and run whenever it succeeded.
@@ -148,7 +147,6 @@ jobs:
         with:
           dotnet-version: |
             11.0.100
-            10.0.x
       - name: Build the solution
         id: build
         run: dotnet build BookProof.slnx -c Release -m:1 -p:BuildVersion=${{ needs.prepare.outputs.version }}
@@ -174,9 +172,8 @@ jobs:
         with:
           dotnet-version: |
             11.0.100
-            10.0.x
       - name: Install the WebAssembly workloads
-        run: dotnet workload install wasm-tools wasm-tools-net10
+        run: dotnet workload install wasm-tools
       - name: Publish the static site and its archive
         id: browser-package
         env:
@@ -276,7 +273,6 @@ jobs:
         with:
           dotnet-version: |
             11.0.100
-            10.0.x
       - uses: actions/setup-python@v7
         with:
           python-version: '3.x'

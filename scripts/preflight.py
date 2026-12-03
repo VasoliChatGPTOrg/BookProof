@@ -102,10 +102,10 @@ class Probes:
             return UNAVAILABLE, '`dotnet` is not available.'
         code, output = run([self.dotnet, '--list-runtimes'])
         runtimes = [line.split()[1] for line in output.splitlines() if line.startswith('Microsoft.NETCore.App ')]
-        matches = [version for version in runtimes if version.startswith('10.')]
+        matches = [version for version in runtimes if version.startswith('11.')]
         if code == 0 and matches:
             return WORKING, 'Microsoft.NETCore.App ' + matches[-1]
-        return MISCONFIGURED, 'No Microsoft.NETCore.App 10.x runtime; installed: ' + (', '.join(runtimes) or 'none') + '.'
+        return MISCONFIGURED, 'No Microsoft.NETCore.App 11.x runtime; installed: ' + (', '.join(runtimes) or 'none') + '.'
 
     def probe_build(self):
         sdk, detail = self.probe('dotnet-sdk')

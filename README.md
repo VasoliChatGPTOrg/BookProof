@@ -38,7 +38,7 @@ application's only comparison workflow.
 ## Run
 
 Build with the .NET 11 SDK pinned in global.json (C# 15); the application targets
-the .NET 10 runtime. [`.editorconfig`](.editorconfig) at the repository root supplies
+the .NET 11 runtime. [`.editorconfig`](.editorconfig) at the repository root supplies
 formatting, naming and inspection settings for Visual Studio and Rider/ReSharper.
 Open BookProof.slnx with EditorConfig support enabled; no separate IDE settings
 file is required. The style command enforces the remaining brace exceptions.
@@ -113,7 +113,9 @@ local-data/temp fallbacks: see [crash reports](docs/CRASH-REPORTS.md).
 | Linux (glibc) | x64, ARM64 | tar.gz with BookProof/BookProof.sh |
 | macOS | x64, ARM64 | ZIP with BookProof.app/BookProof.sh |
 
-No .NET installation is needed. Windows filenames use
+No .NET installation is needed. The bundled .NET 11 runtime requires an x86-64-v2 processor
+(SSE4.2 and POPCNT) on x64 and x86, and LSE atomics on Windows ARM64; see
+[runtime requirements](docs/PLATFORMS.md#runtime-requirements). Windows filenames use
 `BookProof-major.minor.modification.build-win-architecture.exe`; native dependencies
 extract to the runtime bundle cache. Linux needs X11/XWayland, fontconfig and X11
 libraries. Extract the whole Linux/macOS archive. For the unsigned, unnotarized

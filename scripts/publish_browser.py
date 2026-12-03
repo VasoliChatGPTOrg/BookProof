@@ -5,7 +5,7 @@
 
 Writes <output>/site (what a static host serves) and <output>/BookProof-<version>-browser.zip. The site uses only
 relative URLs, so it runs under any path, for example /BookProof/app/ on GitHub Pages. It needs the wasm-tools and
-wasm-tools-net10 workloads. To try it locally: `python3 -m http.server --directory <output>/site`.
+wasm-tools workload. To try it locally: `python3 -m http.server --directory <output>/site`.
 """
 import argparse
 import os

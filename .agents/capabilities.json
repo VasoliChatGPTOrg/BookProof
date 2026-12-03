@@ -24,8 +24,8 @@
       "scope": "baseline",
       "required": true,
       "probe": "dotnet-runtime",
-      "purpose": "Run the application and both test programs, which target the .NET 10 runtime.",
-      "request": "Install the .NET 10 runtime (Microsoft.NETCore.App 10.x) next to the pinned SDK.",
+      "purpose": "Run the application and both test programs, which target the .NET 11 runtime.",
+      "request": "Install the .NET 11 runtime (Microsoft.NETCore.App 11.x); the pinned SDK includes it.",
       "cost": "Free."
     },
     {
@@ -60,7 +60,7 @@
       "probe": "headless-rendering",
       "deep": true,
       "purpose": "Render the real StudioWindow to PNG with Avalonia.Headless and Skia, and export the capture manifest and control reports.",
-      "request": "Headless rendering needs only the .NET SDK, the .NET 10 runtime and NuGet restore. Install those, then run `python3 scripts/capture_gui.py`.",
+      "request": "Headless rendering needs only the .NET SDK, the .NET 11 runtime and NuGet restore. Install those, then run `python3 scripts/capture_gui.py`.",
       "cost": "Free."
     },
     {

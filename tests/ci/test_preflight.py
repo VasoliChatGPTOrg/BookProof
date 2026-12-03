@@ -30,7 +30,7 @@ class PreflightTests(unittest.TestCase):
         path.write_text('#!/bin/sh\n' + script + '\n', encoding='utf-8')
         path.chmod(path.stat().st_mode | stat.S_IXUSR)
 
-    def dotnet(self, sdk=PINNED_SDK, runtime='10.0.1'):
+    def dotnet(self, sdk=PINNED_SDK, runtime='11.0.0'):
         self.tool('dotnet', 'case "$1" in\n'
                   f'--list-sdks) echo "{sdk} [/opt/dotnet/sdk]";;\n'
                   f'--list-runtimes) echo "Microsoft.NETCore.App {runtime} [/opt/dotnet/shared]";;\n'

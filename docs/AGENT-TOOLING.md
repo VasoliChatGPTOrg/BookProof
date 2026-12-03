@@ -31,7 +31,7 @@ Never commit per-machine status, licence keys or credentials.
 | Item | State in the repository |
 |---|---|
 | UI framework | Avalonia 12.1.6 (`Directory.Build.props`), Fluent theme, AvaloniaEdit 12.0.0 |
-| SDK and language | .NET SDK 11.0.100 pinned in `global.json`, C# 15, `net10.0` target |
+| SDK and language | .NET SDK 11.0.100 pinned in `global.json`, C# 15, `net11.0` target |
 | Rendering in tests | `Avalonia.Headless` with Skia (`UseHeadlessDrawing = false`) in `tests/BookProof.App.Tests` |
 | Agent instructions | Root `AGENTS.md`; skills in `.agents/skills/` (see [coding skills](CODING-SKILLS.md)) |
 | MCP configuration | `.mcp.json` declares the free Avalonia documentation server |

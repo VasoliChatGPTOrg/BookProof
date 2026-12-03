@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.WebAssembly">
   <!-- The browser head: a static WebAssembly site that hosts the single-view build. Documents never leave the browser. -->
   <PropertyGroup>
-    <TargetFramework>net10.0-browser</TargetFramework>
+    <TargetFramework>net11.0-browser</TargetFramework>
     <OutputType>Exe</OutputType>
     <AssemblyName>BookProof.Browser</AssemblyName>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>

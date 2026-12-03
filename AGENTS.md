@@ -32,7 +32,7 @@
 ## C# conventions
 
 - Use the pinned .NET 11 SDK and C# 15, including earlier language features where
-  they improve the code. The application still targets the .NET 10 runtime.
+  they improve the code. The application targets the .NET 11 runtime.
 - Keep nullable analysis enabled and all build warnings treated as errors through
   Directory.Build.props, including tests and repository tools. Fix warnings rather
   than suppressing them or overriding the shared policy.

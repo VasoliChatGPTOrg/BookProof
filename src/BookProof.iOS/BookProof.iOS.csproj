@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- The iOS and iPadOS head: one scene that hosts the single-view build. A device build needs the owner's signing. -->
   <PropertyGroup>
-    <TargetFramework>net10.0-ios</TargetFramework>
+    <TargetFramework>net11.0-ios</TargetFramework>
     <OutputType>Exe</OutputType>
     <AssemblyName>BookProof.iOS</AssemblyName>
     <SupportedOSPlatformVersion>13.6</SupportedOSPlatformVersion>

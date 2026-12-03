@@ -44,7 +44,7 @@ that follow-up. Native macOS verification remains separately blocked in #235.
 |---|---|
 | Features | 205 of 209 design issues are closed in GitHub. Run 500 reconciles the current owned fixes and debt findings; the next feature checkpoint is 211. GitHub owns stable IDs, area labels and completion evidence. |
 | Verified source | `4bcb97fd1b3b83c906376bb15b78b4d8b29809e2` (latest inspected passing test job, run 503) |
-| Compiler | SDK 11.0.100, C# 15, net10.0, nullable enabled and warnings as errors |
+| Compiler | SDK 11.0.100, C# 15, net11.0, nullable enabled and warnings as errors |
 | Release build | Zero warnings and errors |
 | Tests | 318 Core and 448 GUI checks, 14 packaging checks, 47 CI policy checks, formatting and both clone checks passed in run 503 |
 | Repetition signals | Run 503: application 432,733 syntax tokens / 57,855 nonblank lines / density 7.4796 / p95 25; tests 292,241 / 28,003 / density 10.4361 / p95 32. Source clones: four regions / 206 tokens; tests: 574 regions / 34,834 tokens. Packaging scripts grow outside the C# counter; this is behavior/coverage growth. |

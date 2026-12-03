@@ -6,6 +6,19 @@ BookProof ships one Avalonia workspace for Windows, Linux and macOS
 and export) use the same commands, panels and project format everywhere. The
 platform-specific parts are kept small and named here.
 
+## Runtime requirements
+
+Every package bundles the .NET 11 runtime, which sets the oldest processor and operating system
+BookProof starts on. .NET 11 raised the x86 and x64 instruction baseline from x86-64-v1 to
+x86-64-v2 (SSE4.2 and POPCNT) on Windows, Linux and macOS, so processors older than Intel Nehalem
+or AMD Bulldozer stop at launch with "The current CPU is missing one or more of the baseline
+instruction sets". Windows ARM64 needs Armv8.0-A with LSE atomics; Linux ARM64 and Apple silicon
+keep their earlier baseline. The supported systems are those of the .NET 11 support matrix:
+Windows 10 LTSC (1607, 1809 and 21H2), Windows 11 25H2 and later (24H2 Enterprise and LTSC),
+macOS 15 and later, and glibc distributions such as Ubuntu 22.04, Debian 13 and RHEL 8 and later.
+These are the systems .NET 10 supported, except the Windows 11 releases already out of servicing. All seven
+runtimes keep shipping; x86 Windows remains supported by .NET 11.
+
 ## Conventions
 
 - **Command key.** Shortcuts written with the command key use Ctrl on Windows
@@ -95,7 +108,7 @@ and differs in three seams only: `App.Desktop.cs` (lifetime and window chrome), 
 ### Building and checking
 
 ```sh
-dotnet workload install wasm-tools wasm-tools-net10
+dotnet workload install wasm-tools
 python3 scripts/publish_browser.py --output artifacts/browser      # static site and versioned ZIP
 python3 -m http.server --directory artifacts/browser/site          # then open http://localhost:8000/?demo
 node tests/browser/smoke.mjs artifacts/browser/site                # install Playwright and fflate in tests/browser first

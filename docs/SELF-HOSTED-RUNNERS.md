@@ -103,10 +103,9 @@ that replaces it while the VM is offline. Such a runner needs the guest's preins
 pull requests and arbitrary branch pushes do not execute on personal VMs.
 One active workflow still finishes while the newest pending run batches pushes.
 
-Guests need .NET SDK 11.0.100 for the pinned C# 15 compiler and the .NET 10 SDK/runtime
-for the application/tests. The provisioning script installs both. Existing guests
-must add SDK 11.0.100 before running the updated workflow; keep both on the guest,
-never install runner tooling on the Windows host.
+Guests need .NET SDK 11.0.100, which carries the pinned C# 15 compiler and the .NET 11
+runtime the application and tests target. Existing guests must add SDK 11.0.100 before
+running the updated workflow; never install runner tooling on the Windows host.
 
 Guests keep no packages. Each desktop job uploads its verified package from the
 job workspace straight to the draft GitHub Release, and the final release job

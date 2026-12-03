@@ -32,7 +32,6 @@ jobs:
         with:
           dotnet-version: |
             11.0.100
-            10.0.x
       - uses: actions/setup-java@v5
         with:
           distribution: microsoft
@@ -58,18 +57,17 @@ jobs:
         with:
           dotnet-version: |
             11.0.100
-            10.0.x
       - name: Install the iOS workload
         run: dotnet workload install ios
       # An unsigned simulator build; a device IPA needs the owner's signing identity and provisioning profile.
       - name: Build for the iOS simulator
         # The runner's Xcode 26.0 has no complete SDK, so the build uses the default Xcode, which is newer than the one the
-        # .NET 10 iOS SDK was released for.
+        # .NET 11 iOS SDK was released for.
         run: >-
           dotnet build src/BookProof.iOS -c Release -r iossimulator-arm64
           -p:BuildVersion=0.3.0.${{ github.run_number }} -p:ValidateXcodeVersion=false
       - uses: actions/upload-artifact@v7
         with:
           name: BookProof-ios-simulator-app
-          path: src/BookProof.iOS/bin/Release/net10.0-ios/iossimulator-arm64/*.app
+          path: src/BookProof.iOS/bin/Release/net11.0-ios/iossimulator-arm64/*.app
           if-no-files-found: error

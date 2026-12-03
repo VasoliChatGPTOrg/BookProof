@@ -128,7 +128,6 @@ try {
     if ((Get-AuthenticodeSignature "$setupRoot\python.exe").Status -ne 'Valid') { throw 'Python installer signature validation failed.' }
     Invoke-Installer "$setupRoot\python.exe" '/quiet InstallAllUsers=1 TargetDir=C:\Tools\Python PrependPath=1 Include_test=0'
     Invoke-WebRequest 'https://dot.net/v1/dotnet-install.ps1' -UseBasicParsing -OutFile "$setupRoot\dotnet-install.ps1"
-    & "$setupRoot\dotnet-install.ps1" -Channel '10.0' -InstallDir 'C:\Tools\dotnet'
     & "$setupRoot\dotnet-install.ps1" -Version '11.0.100' -InstallDir 'C:\Tools\dotnet'
     if (-not (Test-Path 'C:\Tools\dotnet\dotnet.exe')) { throw '.NET SDK installation failed.' }
     foreach ($architecture in @('x64','x86')) {
@@ -194,7 +193,6 @@ mkdir -p /srv/tmp
 export TMPDIR=/srv/tmp
 mkdir -p /srv/tools/dotnet /srv/actions-runner /srv/ci-work /srv/runner-setup
 curl --fail --show-error --location --proto '=https' https://dot.net/v1/dotnet-install.sh -o /srv/runner-setup/dotnet-install.sh
-bash /srv/runner-setup/dotnet-install.sh --channel 10.0 --install-dir /srv/tools/dotnet
 bash /srv/runner-setup/dotnet-install.sh --version 11.0.100 --install-dir /srv/tools/dotnet
 ln -sfn /srv/tools/dotnet/dotnet /usr/local/bin/dotnet
 release=$(curl --fail --show-error --location --proto '=https' https://api.github.com/repos/actions/runner/releases/latest)
