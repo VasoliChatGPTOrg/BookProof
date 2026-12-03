@@ -8091,4 +8091,49 @@ Suggestion: {4}</value>
   <data name="ZoteroDesktopOnly" xml:space="preserve">
     <value>Zotero Desktop can be connected only in the desktop application.</value>
   </data>
+  <data name="ZoteroLibraryScope" xml:space="preserve">
+    <value>Library</value>
+  </data>
+  <data name="ZoteroLibraryCollection" xml:space="preserve">
+    <value>Collection</value>
+  </data>
+  <data name="ZoteroAllItems" xml:space="preserve">
+    <value>All items</value>
+  </data>
+  <data name="ZoteroLibrarySearch" xml:space="preserve">
+    <value>Search title, creator, year or identifier</value>
+  </data>
+  <data name="ZoteroLoadMore" xml:space="preserve">
+    <value>Load more</value>
+  </data>
+  <data name="ZoteroAddToProject" xml:space="preserve">
+    <value>Add to project</value>
+  </data>
+  <data name="ZoteroAddCountToProject" xml:space="preserve">
+    <value>Add {0} to project</value>
+  </data>
+  <data name="ZoteroLibraryShowing" xml:space="preserve">
+    <value>Showing {0} of {1} records.</value>
+  </data>
+  <data name="ZoteroLibraryOffline" xml:space="preserve">
+    <value>Zotero is not answering. Showing {0} of {1} records read earlier.</value>
+  </data>
+  <data name="ZoteroLibraryOfflineEmpty" xml:space="preserve">
+    <value>Zotero is not answering, and no record read earlier matches.</value>
+  </data>
+  <data name="ZoteroLibraryEmpty" xml:space="preserve">
+    <value>No record matches.</value>
+  </data>
+  <data name="ZoteroRecordInProject" xml:space="preserve">
+    <value>{0} · in project</value>
+  </data>
+  <data name="ZoteroConnectFirst" xml:space="preserve">
+    <value>Connect Zotero first.</value>
+  </data>
+  <data name="ZoteroLibraryUnreachable" xml:space="preserve">
+    <value>Zotero is not answering and its libraries have not been read yet. Check the connection.</value>
+  </data>
+  <data name="ZoteroRecordsAdded" xml:space="preserve">
+    <value>{0} records added to the project; {1} already there, {2} changed in Zotero and left for Refresh.</value>
+  </data>
 </root>

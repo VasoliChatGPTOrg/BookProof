@@ -153,6 +153,26 @@ internal sealed partial class CoreSuite
             Check( await RefusedAsync<OperationCanceledException>( () => provider.ItemsAsync( new( "user:7001" ), cancelled.Token ) ), "A cancelled read was not cancelled" );
         } );
 
+        await Test( "A library reader returns live pages and, when the client stops answering, only records it read earlier, marked offline",
+            async () =>
+        {
+            var running = true;
+            using var transport = new HttpMessageInvoker( new ScriptedTransport( _ => running ? ZoteroAnswer( ZoteroItemsPage, 4 ) : throw new HttpRequestException( "gone" ) ) );
+            var reader = new ReferenceLibraryReader( new ZoteroLocalProvider( transport ) );
+            var live = await reader.ReadAsync( new( "user:7001", Search: "  " ) );
+            Check( live is { Offline: false, Page.Items.Length: 2 }, "A live page was not returned" );
+
+            running = false;
+            var same = await reader.ReadAsync( new( "user:7001" ) );
+            Check( same.Offline && same.Page.Items.SequenceEqual( live.Page.Items ), "The page read earlier is not offered offline" );
+            var searched = await reader.ReadAsync( new( "user:7001", Search: "андрић авлија" ) );
+            Check( searched is { Offline: true, Page.Total: 1 } && searched.Page.Items.Single().Key.Item == "ANDR1945", "An offline search does not match remembered non-Latin creators and titles" );
+            Check( ( await reader.ReadAsync( new( "user:7001", Search: "978-3-16" ) ) ).Page.Items.Single().Key.Item == "KANT1781" && ( await reader.ReadAsync( new( "user:7001", Search: "1781 kant" ) ) ).Page.Total == 1,
+                "An offline search does not match identifiers or year with creator" );
+            Check( ( await reader.ReadAsync( new( "user:7001", Search: "Hegel" ) ) ).Page is { Total: 0, Items.Length: 0 } && ( await reader.ReadAsync( new( "group:9" ) ) ).Page.Total == 0,
+                "An offline search invented records" );
+        } );
+
         await Test( "The Zotero desktop provider refuses malformed, disabled and vanished answers instead of returning records",
             async () =>
         {

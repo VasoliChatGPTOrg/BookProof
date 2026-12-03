@@ -59,3 +59,13 @@ Verification uses a scripted transport in `CoreSuite.ReferenceProviders` and `Gu
 reaches the network. To check against a real client: start Zotero 7, turn on Settings → Advanced → "Allow other
 applications on this computer to communicate with Zotero", run References → Connect and confirm the state changes
 when the setting is turned off or Zotero is closed.
+
+References → Zotero library (`citation-library`) is available once Zotero is connected and a revision is open. Its
+dialog reads through `ReferenceLibraryReader`: a library and collection scope, a search of title, creators and year
+that starts 250 ms after typing stops, pages of 100 records with *Load more*, and a newer request cancelling an older
+one so a stale answer is never shown. Each row names creators, date, title, edition and type so editions of one work
+stay apart; records already in the project are marked. Chosen records are kept across searches and added to
+`ReviewProject.Citations` as one Undo step only when the dialog is confirmed. A record whose metadata differs from
+the project's snapshot is not overwritten; it is counted and left for Refresh (#394). When Zotero stops answering,
+the reader shows the same page as read earlier, or searches the records it already received, and says so; it never
+shows a record it did not receive. That memory lasts for the session and holds at most 64 pages.

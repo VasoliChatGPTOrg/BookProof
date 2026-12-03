@@ -8091,4 +8091,49 @@ Predlog: {4}</value>
   <data name="ZoteroDesktopOnly" xml:space="preserve">
     <value>Zotero Desktop može da se poveže samo u desktop aplikaciji.</value>
   </data>
+  <data name="ZoteroLibraryScope" xml:space="preserve">
+    <value>Biblioteka</value>
+  </data>
+  <data name="ZoteroLibraryCollection" xml:space="preserve">
+    <value>Kolekcija</value>
+  </data>
+  <data name="ZoteroAllItems" xml:space="preserve">
+    <value>Sve stavke</value>
+  </data>
+  <data name="ZoteroLibrarySearch" xml:space="preserve">
+    <value>Pretraga naslova, autora, godine ili identifikatora</value>
+  </data>
+  <data name="ZoteroLoadMore" xml:space="preserve">
+    <value>Učitaj još</value>
+  </data>
+  <data name="ZoteroAddToProject" xml:space="preserve">
+    <value>Dodaj u projekat</value>
+  </data>
+  <data name="ZoteroAddCountToProject" xml:space="preserve">
+    <value>Dodaj {0} u projekat</value>
+  </data>
+  <data name="ZoteroLibraryShowing" xml:space="preserve">
+    <value>Prikazano {0} od {1} zapisa.</value>
+  </data>
+  <data name="ZoteroLibraryOffline" xml:space="preserve">
+    <value>Zotero ne odgovara. Prikazano {0} od {1} ranije pročitanih zapisa.</value>
+  </data>
+  <data name="ZoteroLibraryOfflineEmpty" xml:space="preserve">
+    <value>Zotero ne odgovara, a nijedan ranije pročitan zapis ne odgovara pretrazi.</value>
+  </data>
+  <data name="ZoteroLibraryEmpty" xml:space="preserve">
+    <value>Nijedan zapis ne odgovara pretrazi.</value>
+  </data>
+  <data name="ZoteroRecordInProject" xml:space="preserve">
+    <value>{0} · u projektu</value>
+  </data>
+  <data name="ZoteroConnectFirst" xml:space="preserve">
+    <value>Prvo povežite Zotero.</value>
+  </data>
+  <data name="ZoteroLibraryUnreachable" xml:space="preserve">
+    <value>Zotero ne odgovara, a njegove biblioteke još nisu pročitane. Proverite vezu.</value>
+  </data>
+  <data name="ZoteroRecordsAdded" xml:space="preserve">
+    <value>U projekat dodato zapisa: {0}; već postoji: {1}, izmenjeno u Zoteru i ostavljeno za osvežavanje: {2}.</value>
+  </data>
 </root>

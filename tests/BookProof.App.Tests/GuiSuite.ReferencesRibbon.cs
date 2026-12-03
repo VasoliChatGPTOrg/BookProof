@@ -432,7 +432,6 @@ internal sealed partial class GuiSuite
 
         ( string Command, string Title, int Issue )[] missing =
         [
-            ( "citation-library", UiText.RibbonZoteroLibrary, 387 ),
             ( "citation-style", UiText.RibbonCitationStyle, 392 )
         ];
         foreach ( var ( command, title, issue ) in missing )

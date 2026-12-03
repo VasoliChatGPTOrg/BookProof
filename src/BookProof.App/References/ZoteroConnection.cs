@@ -39,6 +39,26 @@ internal sealed class ZoteroConnection( string settingsPath, Func<HttpMessageInv
     /// <summary>Whether the reader connected Zotero and has not disconnected it since.</summary>
     internal bool Connected => _store.Current == ZoteroLink.Connected;
 
+    /// <summary>Reads the library and remembers what it read for when Zotero stops answering.</summary>
+    internal ReferenceLibraryReader Reader => field ??= new( Provider );
+
+    /// <summary>The libraries Zotero last listed, offered again while it cannot be asked.</summary>
+    private ImmutableArray<ReferenceLibraryInfo> _libraries = [];
+
+    /// <summary>The libraries of the client, or those it listed earlier when it does not answer now.</summary>
+    internal async Task<ImmutableArray<ReferenceLibraryInfo>> LibrariesAsync( CancellationToken ct )
+    {
+        try
+        {
+            _libraries = await Task.Run( () => Provider.LibrariesAsync( ct ), ct );
+        }
+        catch ( ReferenceProviderException )
+        {
+        }
+
+        return _libraries;
+    }
+
     internal IReferenceProvider Provider => _provider ??= new ZoteroLocalProvider( _transport ??= openTransport() );
 
     /// <summary>Asks Zotero for its state away from the interface thread.</summary>
