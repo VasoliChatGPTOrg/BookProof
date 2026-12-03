@@ -23,6 +23,8 @@ public sealed partial class StudioWindow
 
     internal readonly Dictionary<TextEditor, SourceDiagnosticMarkers> SourceMarkers = [];
 
+    internal readonly Dictionary<TextEditor, SourceAnnotationMarkers> SourceAnnotations = [];
+
     private void AttachSourceFeatures( TextEditor editor, SourceBuffer buffer, SourceGrammar syntax )
     {
         var feature = new SourceEditorFeatures( this,
@@ -39,8 +41,16 @@ public sealed partial class StudioWindow
             UpdateSourceDiagnostics,
             TimeSpan.FromMilliseconds( Options.Timing.SourceAnalysisMilliseconds ) );
         SourceMarkers.Add( editor, markers );
+        var annotations = new SourceAnnotationMarkers( editor,
+            () => State.AnnotationDisplay.Shown
+            ? ReadingAnnotations.In( State.Annotations, buffer.Side, buffer.Path, Session.BookFor( buffer.Side )?.Name ).Select( annotation => ( annotation, AnnotationBrush( annotation.Color ) ) )
+            : [] );
+        editor.TextArea.TextView.BackgroundRenderers.Add( annotations );
+        SourceAnnotations.Add( editor, annotations );
         Views.Register( () =>
         {
+            editor.TextArea.TextView.BackgroundRenderers.Remove( annotations );
+            SourceAnnotations.Remove( editor );
             SourceFeatures.Remove( editor );
             feature.Dispose();
             SourceMarkers.Remove( editor );

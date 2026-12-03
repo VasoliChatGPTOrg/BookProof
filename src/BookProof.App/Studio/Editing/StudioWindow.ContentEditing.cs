@@ -92,6 +92,12 @@ public sealed partial class StudioWindow
                 "insert-section-break",
                 "paste",
                 "bookmark-add",
+                "annotate-highlight",
+                "annotate-underline",
+                "annotate-note",
+                "annotation-edit",
+                "annotation-remove",
+                "annotation-go",
                 "bookmark-remove",
                 "bookmark-go",
                 "bookmark-rename" ] )

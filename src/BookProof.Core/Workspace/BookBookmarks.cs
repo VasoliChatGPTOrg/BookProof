@@ -62,31 +62,35 @@ public static partial class BookBookmarks
     /// Finds the bookmark's text in the current source and says how certain the place is. A missing resource is a null
     /// source. Nothing is changed: a stale or ambiguous bookmark stays as it was recorded.
     /// </summary>
-    public static BookmarkPlace Resolve( BookBookmark bookmark, string? source )
+    public static BookmarkPlace Resolve( BookBookmark bookmark, string? source ) => ResolveText( bookmark.Offset, bookmark.Length, bookmark.Excerpt, source );
+
+    /// <summary>
+    /// Finds recorded text in the current source of its resource: at its recorded offset, else at its only occurrence, else at the
+    /// occurrence nearest to that offset, which is marked ambiguous. Bookmarks and reading annotations share this anchoring.
+    /// </summary>
+    public static BookmarkPlace ResolveText( int offset, int length, string excerpt, string? source )
     {
         if ( source is null )
-            return new( BookmarkState.Missing, bookmark.Offset, bookmark.Length );
-        if ( bookmark.Excerpt.Length == 0 )
-            return new( bookmark.Offset <= source.Length ? BookmarkState.Exact : BookmarkState.Missing, bookmark.Offset, 0 );
-        if ( bookmark.Offset + bookmark.Excerpt.Length <= source.Length &&
-            string.CompareOrdinal( source, bookmark.Offset, bookmark.Excerpt, 0, bookmark.Excerpt.Length ) == 0 )
-            return new( BookmarkState.Exact, bookmark.Offset, bookmark.Length );
+            return new( BookmarkState.Missing, offset, length );
+        if ( excerpt.Length == 0 )
+            return new( offset <= source.Length ? BookmarkState.Exact : BookmarkState.Missing, offset, 0 );
+        if ( offset + excerpt.Length <= source.Length && string.CompareOrdinal( source, offset, excerpt, 0, excerpt.Length ) == 0 )
+            return new( BookmarkState.Exact, offset, length );
 
         int? nearest = null;
         var occurrences = 0;
-        for ( var index = source.IndexOf( bookmark.Excerpt, StringComparison.Ordinal ); index >= 0;
-            index = source.IndexOf( bookmark.Excerpt, index + 1, StringComparison.Ordinal ) )
+        for ( var index = source.IndexOf( excerpt, StringComparison.Ordinal ); index >= 0; index = source.IndexOf( excerpt, index + 1, StringComparison.Ordinal ) )
         {
             occurrences ++;
-            if ( nearest is not { } best || Math.Abs( index - bookmark.Offset ) < Math.Abs( best - bookmark.Offset ) )
+            if ( nearest is not { } best || Math.Abs( index - offset ) < Math.Abs( best - offset ) )
             {
                 nearest = index;
             }
         }
 
         return nearest is { } found
-            ? new( occurrences == 1 ? BookmarkState.Moved : BookmarkState.Ambiguous, found, bookmark.Length )
-            : new( BookmarkState.Missing, bookmark.Offset, bookmark.Length );
+            ? new( occurrences == 1 ? BookmarkState.Moved : BookmarkState.Ambiguous, found, length )
+            : new( BookmarkState.Missing, offset, length );
     }
 
     /// <summary>Gives a bookmark another name; an empty name returns to the one derived from its text.</summary>

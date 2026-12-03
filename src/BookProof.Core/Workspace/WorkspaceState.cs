@@ -221,6 +221,11 @@ public sealed partial class WorkspaceState
     /// <summary>The project's bookmarks in the order they were added; they follow renamed resources.</summary>
     public List<BookBookmark> Bookmarks { get; set; } = [];
 
+    /// <summary>The reader's annotations; changing them goes through <see cref="EditingSession.ChangeAnnotations"/> so Undo restores them.</summary>
+    public ImmutableArray<ReadingAnnotation> Annotations { get; set; } = [];
+
+    public AnnotationDisplay AnnotationDisplay { get; set; } = new();
+
     public List<string> DisabledProofingLanguages { get; set; } = [];
     public List<AutocorrectRule> AutocorrectRules { get; set; } = [];
     public AutocorrectOptions Autocorrect { get; set; } = new();

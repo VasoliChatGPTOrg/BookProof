@@ -24,6 +24,10 @@
           <SolidColorBrush x:Key="Studio.Brand.Background">#0057CC</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Brand.Ink">#FFFFFF</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Warning">#8A5800</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Annotation.Yellow">#F7D154</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Annotation.Green">#8FD694</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Annotation.Blue">#8EC5FF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Annotation.Pink">#F4A6C8</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Disabled">#9CA5B2</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.SelectedForeground">#0057CC</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.PrimaryBackground">#0057CC</SolidColorBrush>
@@ -69,6 +73,10 @@
           <SolidColorBrush x:Key="Studio.Brand.Background">#80B4FF</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Brand.Ink">#171B22</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Warning">#F3C06B</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Annotation.Yellow">#B8962E</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Annotation.Green">#4F9D5A</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Annotation.Blue">#4A7FBF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Annotation.Pink">#B85C8A</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Disabled">#7B8494</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.SelectedForeground">#80B4FF</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.PrimaryBackground">#0057CC</SolidColorBrush>
@@ -116,6 +124,10 @@
           <SolidColorBrush x:Key="Studio.Syntax.Tag">#C4B4EE</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Syntax.Attribute">#93D2DC</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Warning">#E3B675</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Annotation.Yellow">#B8962E</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Annotation.Green">#4F9D5A</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Annotation.Blue">#4A7FBF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Annotation.Pink">#B85C8A</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Syntax.Entity">#E3B675</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Editor.Caret">#F5F6F6</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.OnPrimary">#172A25</SolidColorBrush>
@@ -157,6 +169,10 @@
           <SolidColorBrush x:Key="Studio.Syntax.Tag">#71519B</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Syntax.Attribute">#256C6E</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Warning">#875309</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Annotation.Yellow">#F7D154</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Annotation.Green">#8FD694</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Annotation.Blue">#8EC5FF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Annotation.Pink">#F4A6C8</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Syntax.Entity">#875309</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Editor.Caret">#302A24</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.OnPrimary">#FFF9EC</SolidColorBrush>
@@ -203,6 +219,10 @@
           <SolidColorBrush x:Key="Studio.Brand.Background">#FFFF00</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Brand.Ink">#000000</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Warning">#FFD700</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Annotation.Yellow">#FFD700</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Annotation.Green">#00FF7F</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Annotation.Blue">#00BFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="Studio.Annotation.Pink">#FF69B4</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Disabled">#A6A6A6</SolidColorBrush>
           <SolidColorBrush x:Key="ComboBoxForegroundDisabled">#A6A6A6</SolidColorBrush>
           <SolidColorBrush x:Key="ComboBoxDropDownGlyphForegroundDisabled">#A6A6A6</SolidColorBrush>

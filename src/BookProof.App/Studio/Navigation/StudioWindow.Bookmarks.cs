@@ -14,6 +14,7 @@ public sealed partial class StudioWindow
 
     private void RegisterBookmarkCommands()
     {
+        RegisterAnnotationCommands();
         _commandRouter.Register( "bookmark-add", AddBookmark, BookmarkSourceUnavailable );
         _commandRouter.Register( "bookmark-remove", RemoveSelectedBookmark, SelectedBookmarkUnavailable );
         _commandRouter.Register( "bookmark-go", GoToSelectedBookmarkAsync, SelectedBookmarkUnavailable );
@@ -42,14 +43,17 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>The current text of a bookmark's resource without opening it: a draft when there is one, otherwise the book's own.</summary>
-    private string? BookmarkSource( BookBookmark bookmark )
+    private string? BookmarkSource( BookBookmark bookmark ) => CurrentResourceText( bookmark.Side, bookmark.Path );
+
+    /// <summary>The current text of a resource without opening it: a draft when there is one, otherwise the book's own; null when gone.</summary>
+    private string? CurrentResourceText( BookSide side, string path )
     {
-        if ( Session.FindBuffer( bookmark.Side, bookmark.Path ) is { } buffer )
+        if ( Session.FindBuffer( side, path ) is { } buffer )
             return buffer.Draft;
-        var book = Session.BookFor( bookmark.Side );
-        if ( book?.FindDocument( bookmark.Path ) is { } document )
+        var book = Session.BookFor( side );
+        if ( book?.FindDocument( path ) is { } document )
             return document.OriginalHtml;
-        return book?.FindResource( bookmark.Path ) is { IsText: true } ? Session.Open( bookmark.Side, bookmark.Path ).Draft : null;
+        return book?.FindResource( path ) is { IsText: true } ? Session.Open( side, path ).Draft : null;
     }
 
     /// <summary>Each document of the reading order with its current length: the draft's while one is open.</summary>

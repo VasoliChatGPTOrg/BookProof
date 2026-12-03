@@ -95,6 +95,18 @@ The reading contents and the bookmarks belong to every workspace. Navigation nev
 | Break the reading flow at source page markers | — | — | — | Missing; follows the reflow surface, [#434](https://github.com/VasoliChatGPTOrg/BookProof/issues/434) |
 | Bookmarks panel / Rename bookmark | `bookmark-rename` | A bookmark is selected | `StudioWindow.Bookmarks` | Implemented, #437 |
 
+## Annotations
+
+Annotations belong to the project, never to the book's markup: each change is one Undo step and the book's bytes stay as they are.
+Their dedicated ribbon is [#441](https://github.com/VasoliChatGPTOrg/BookProof/issues/441); until then the commands are in the shared
+registry, Search Everywhere and the annotations tool.
+
+| Group / control | Stable ID | Eligibility | Production owner | Status and issue |
+| --- | --- | --- | --- | --- |
+| Text marks / Highlight, Underline, Add note (note and color) | `annotate-highlight`, `annotate-underline`, `annotate-note` | Text is selected in an open resource | `StudioWindow.Annotations`, `Core/Workspace/ReadingAnnotations`, `EditingSession.ChangeAnnotations` | Implemented, [#438](https://github.com/VasoliChatGPTOrg/BookProof/issues/438) |
+| Annotations tool / search, state (moved, ambiguous, missing), Go to, Edit, Remove, Show | `panel-annotations`, `annotation-go`, `annotation-edit`, `annotation-remove`, `annotations-show` | An annotation is selected | `StudioWindow.Annotations` | Implemented, #438 |
+| Margins / none, left, right, both, wider, narrower | `annotation-margin-none`, `annotation-margin-left`, `annotation-margin-right`, `annotation-margin-both`, `annotation-margin-wider`, `annotation-margin-narrower` | Always | `DocumentFlowPanel.Notes` | Implemented, #438 |
+
 ## Accessibility
 
 The audit reads the revision's XHTML, including valid drafts, and changes nothing. Its findings name what is missing at an exact

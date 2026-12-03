@@ -83,6 +83,8 @@ public sealed partial class WorkspaceState
         DisabledProofingRules = ProofingRuleSetting.Restore( saved?.DisabledProofingRules ),
         ProjectDictionary = ProofingTerm.Restore( saved?.ProjectDictionary ),
         Bookmarks = BookBookmarks.Restore( saved?.Bookmarks ),
+        Annotations = ReadingAnnotations.Restore( saved?.Annotations is { IsDefault: false } annotations ? annotations : null ),
+        AnnotationDisplay = AnnotationDisplay.Restore( saved?.AnnotationDisplay ),
         DisabledProofingLanguages = ProofingLanguages.Restore( saved?.DisabledProofingLanguages ),
         AutocorrectRules = AutocorrectRule.Restore( saved?.AutocorrectRules ),
         Autocorrect = saved?.Autocorrect ?? new(),

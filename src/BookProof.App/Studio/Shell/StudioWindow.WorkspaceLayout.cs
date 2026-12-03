@@ -26,6 +26,7 @@ public sealed partial class StudioWindow
         "styles" => UiText.Styles,
         "issues" => UiText.RibbonIssues,
         "bookmarks" => UiText.RibbonBookmarks,
+        AnnotationsPane => UiText.RibbonAnnotations,
         "source" => UiText.RibbonSourceEditor,
         "dictionaries" => UiText.RibbonDictionaries,
         "history" => UiText.History,

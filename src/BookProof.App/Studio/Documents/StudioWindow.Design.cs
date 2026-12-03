@@ -173,6 +173,7 @@ public sealed partial class StudioWindow
             }
             flow.Children.AddRange( items );
             AddPrintedPageMarks( flow, document, items );
+            AddAnnotationNotes( flow, document );
         }
     }
 
@@ -254,6 +255,7 @@ public sealed partial class StudioWindow
         var element = document.Model.Blocks[ index ];
         var display = renderer.CreateBlock( formatting, element.LocalName, zoom );
         renderer.Fill( display, element, positions );
+        ApplyAnnotationMarks( document, index, display );
         display.Tag = location;
         var paragraph = BindDesignParagraph( document, index, element, display, renderer, positions );
         RestoreDesignSelection( document.Buffer, index, display );

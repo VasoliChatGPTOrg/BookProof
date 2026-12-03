@@ -1703,4 +1703,10 @@ AFTER
   <data name="ReferenceProviderUnknownLibrary" xml:space="preserve">
     <value>That reference library is not one this provider offers.</value>
   </data>
+  <data name="SelectTextToAnnotate" xml:space="preserve">
+    <value>Select the text to annotate first.</value>
+  </data>
+  <data name="AnnotationsChanged" xml:space="preserve">
+    <value>The annotations changed meanwhile; try again.</value>
+  </data>
 </root>

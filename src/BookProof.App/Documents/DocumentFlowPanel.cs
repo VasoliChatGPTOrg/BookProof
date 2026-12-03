@@ -123,8 +123,9 @@ public sealed partial class DocumentFlowPanel : Panel
         var width = _sharedViewportWidth is { } shared
             ? Math.Min( settings.Width, Math.Max( 1, shared - spreadInset ) )
             : settings.FitToPane ? Math.Min( settings.Width, Math.Max( minimumFitWidth, double.IsFinite( availableSize.Width ) ? availableSize.Width - spreadInset : settings.Width ) ) : settings.Width;
-        var viewport = double.IsFinite( availableSize.Width ) ? Math.Max( width + spreadInset, availableSize.Width ) : width + spreadInset;
-        var left = ( viewport - width ) / 2;
+        var notes = LeftNoteMargin + RightNoteMargin;
+        var viewport = double.IsFinite( availableSize.Width ) ? Math.Max( width + spreadInset + notes, availableSize.Width ) : width + spreadInset + notes;
+        var left = LeftNoteMargin + ( viewport - notes - width ) / 2;
         var pageHeight = width * settings.Height / settings.Width;
         var insetTop = Math.Min( settings.Top, pageHeight * DocumentPresentation.MaximumMarginFraction );
         var insetBottom = Math.Min( settings.Bottom, pageHeight * DocumentPresentation.MaximumMarginFraction );
@@ -255,6 +256,7 @@ public sealed partial class DocumentFlowPanel : Panel
             _columnLeft,
             _columnRight,
             Ink );
+        DrawMarginNotes( context, _papers.Count > 0 ? _papers[ 0 ].Left : _columnLeft, _papers.Count > 0 ? _papers[ 0 ].Right : _columnRight );
         if ( ChangeAccent is not null && BoundsInPaper( SelectedChangeBlock ) is { } bounds )
         {
             context.DrawRectangle( ChangeAccent, null, new Rect( bounds.X - 10, bounds.Y, 3, Math.Max( 12, bounds.Height ) ), 1, 1 );

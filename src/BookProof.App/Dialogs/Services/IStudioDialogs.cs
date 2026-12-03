@@ -65,6 +65,8 @@ internal interface IStudioDialogs
     /// <summary>The confirmed index term, or null when cancelled.</summary>
     Task<string?> IndexEntryAsync( Window owner, SourceIndexTarget target );
 
+    Task<Vipl.BookProof.App.Dialogs.Notes.AnnotationNoteChoice?> AnnotationNoteAsync( Window owner, string excerpt, string? note, string color );
+
     Task<AccessibilityFinding?> AccessibilityFindingsAsync( Window owner, IReadOnlyList<AccessibilityFinding> findings );
 
     Task<CitationItem[]?> CitationLinkAsync( Window owner, CitationLinkTarget target, IReadOnlyList<BibliographicItem> records );

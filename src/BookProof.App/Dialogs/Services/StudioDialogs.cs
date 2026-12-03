@@ -47,6 +47,9 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<string?> IndexEntryAsync( Window owner, SourceIndexTarget target ) => new IndexEntryDialog( target ).ShowDialog<string?>( owner );
 
+    public Task<Vipl.BookProof.App.Dialogs.Notes.AnnotationNoteChoice?> AnnotationNoteAsync( Window owner, string excerpt, string? note, string color )
+        => new Vipl.BookProof.App.Dialogs.Notes.AnnotationNoteDialog( excerpt, note, color ).ShowDialog<Vipl.BookProof.App.Dialogs.Notes.AnnotationNoteChoice?>( owner );
+
     public Task<AccessibilityFinding?> AccessibilityFindingsAsync( Window owner, IReadOnlyList<AccessibilityFinding> findings )
         => new Vipl.BookProof.App.Dialogs.Validation.AccessibilityFindingsDialog( findings ).ShowDialog<AccessibilityFinding?>( owner );
 

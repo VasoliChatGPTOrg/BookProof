@@ -8136,4 +8136,94 @@ Suggestion: {4}</value>
   <data name="ZoteroRecordsAdded" xml:space="preserve">
     <value>{0} records added to the project; {1} already there, {2} changed in Zotero and left for Refresh.</value>
   </data>
+  <data name="RibbonAnnotations" xml:space="preserve">
+    <value>Annotations</value>
+  </data>
+  <data name="RibbonHighlightText" xml:space="preserve">
+    <value>Highlight</value>
+  </data>
+  <data name="RibbonUnderlineText" xml:space="preserve">
+    <value>Underline</value>
+  </data>
+  <data name="RibbonAnnotationNote" xml:space="preserve">
+    <value>Add note</value>
+  </data>
+  <data name="RibbonEditAnnotation" xml:space="preserve">
+    <value>Edit annotation</value>
+  </data>
+  <data name="RibbonRemoveAnnotation" xml:space="preserve">
+    <value>Remove annotation</value>
+  </data>
+  <data name="RibbonGoToAnnotation" xml:space="preserve">
+    <value>Go to annotation</value>
+  </data>
+  <data name="RibbonShowAnnotations" xml:space="preserve">
+    <value>Show annotations</value>
+  </data>
+  <data name="AnnotationMarginNone" xml:space="preserve">
+    <value>No note margin</value>
+  </data>
+  <data name="AnnotationMarginLeft" xml:space="preserve">
+    <value>Notes in the left margin</value>
+  </data>
+  <data name="AnnotationMarginRight" xml:space="preserve">
+    <value>Notes in the right margin</value>
+  </data>
+  <data name="AnnotationMarginBoth" xml:space="preserve">
+    <value>Notes in both margins</value>
+  </data>
+  <data name="AnnotationMarginWider" xml:space="preserve">
+    <value>Wider note margin</value>
+  </data>
+  <data name="AnnotationMarginNarrower" xml:space="preserve">
+    <value>Narrower note margin</value>
+  </data>
+  <data name="SelectTextToAnnotate" xml:space="preserve">
+    <value>Select the text to annotate first.</value>
+  </data>
+  <data name="SelectAnAnnotation" xml:space="preserve">
+    <value>Select an annotation.</value>
+  </data>
+  <data name="AnnotationAdded" xml:space="preserve">
+    <value>Annotated “{0}”; the book is unchanged.</value>
+  </data>
+  <data name="AnnotationEdited" xml:space="preserve">
+    <value>Updated the annotation on “{0}”.</value>
+  </data>
+  <data name="AnnotationRemoved" xml:space="preserve">
+    <value>Removed the annotation on “{0}”.</value>
+  </data>
+  <data name="AnnotationTextMissing" xml:space="preserve">
+    <value>The annotated text “{0}” is no longer in {1}.</value>
+  </data>
+  <data name="AnnotationAmbiguous" xml:space="preserve">
+    <value>The annotated text occurs several times; the nearest occurrence is selected.</value>
+  </data>
+  <data name="AnnotationOpened" xml:space="preserve">
+    <value>Opened the annotation on “{0}”.</value>
+  </data>
+  <data name="AnnotationFilter" xml:space="preserve">
+    <value>Search annotations</value>
+  </data>
+  <data name="AnnotationNoteText" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="AnnotationNoteExcerpt" xml:space="preserve">
+    <value>Annotated text: “{0}”</value>
+  </data>
+  <data name="AnnotationColor" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="AnnotationColorYellow" xml:space="preserve">
+    <value>Yellow</value>
+  </data>
+  <data name="AnnotationColorGreen" xml:space="preserve">
+    <value>Green</value>
+  </data>
+  <data name="AnnotationColorBlue" xml:space="preserve">
+    <value>Blue</value>
+  </data>
+  <data name="AnnotationColorPink" xml:space="preserve">
+    <value>Pink</value>
+  </data>
 </root>

@@ -1703,4 +1703,10 @@ POSLE
   <data name="ReferenceProviderUnknownLibrary" xml:space="preserve">
     <value>Ovaj provajder ne nudi tu biblioteku referenci.</value>
   </data>
+  <data name="SelectTextToAnnotate" xml:space="preserve">
+    <value>Najpre izaberite tekst za anotaciju.</value>
+  </data>
+  <data name="AnnotationsChanged" xml:space="preserve">
+    <value>Anotacije su se u međuvremenu promenile; pokušajte ponovo.</value>
+  </data>
 </root>
