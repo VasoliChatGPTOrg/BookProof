@@ -19,7 +19,7 @@ public enum NavigatorTool
 /// <summary>Inspector tabs in display order; workspaces persist their numeric values.</summary>
 public enum InspectorTab
 {
-    Text, Structure, Css
+    Text, Structure, Css, Print
 }
 
 /// <summary>Bottom dock tools in display order; workspaces persist their numeric values.</summary>

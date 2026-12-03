@@ -27,6 +27,7 @@ internal sealed class StudioRuntime : IDisposable
     internal RecentWorkspaceFiles RecentFiles { get; }
     internal NamedLayoutStore NamedLayouts { get; }
     internal CustomWorkspaceStore CustomWorkspaces { get; }
+    internal PrintProfileStore PrintProfiles { get; }
     internal LocalReferenceLibrary LocalReferences { get; }
     internal ZoteroConnection Zotero { get; }
     internal PersonalProofingDictionary PersonalDictionary { get; }
@@ -53,6 +54,7 @@ internal sealed class StudioRuntime : IDisposable
         RecentFiles = provider.GetRequiredService<RecentWorkspaceFiles>();
         NamedLayouts = provider.GetRequiredService<NamedLayoutStore>();
         CustomWorkspaces = provider.GetRequiredService<CustomWorkspaceStore>();
+        PrintProfiles = provider.GetRequiredService<PrintProfileStore>();
         LocalReferences = provider.GetRequiredService<LocalReferenceLibrary>();
         Zotero = provider.GetRequiredService<ZoteroConnection>();
         PersonalDictionary = provider.GetRequiredService<PersonalProofingDictionary>();
@@ -104,6 +106,7 @@ internal sealed class StudioRuntime : IDisposable
         services.AddSingleton( provider => new RecentWorkspaceFiles( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "recent-files.json" ) ) );
         services.AddSingleton( provider => new NamedLayoutStore( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "layouts.json" ) ) );
         services.AddSingleton( provider => new CustomWorkspaceStore( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "workspaces.json" ) ) );
+        services.AddSingleton( provider => new PrintProfileStore( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, PrintProfileStore.SettingsFileName ) ) );
         services.AddSingleton( provider => new LocalReferenceLibrary( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "references.json" ) ) );
         services.AddSingleton( provider => new ZoteroConnection( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, ZoteroConnection.SettingsFileName ),
             ZoteroConnection.LoopbackTransport ) );

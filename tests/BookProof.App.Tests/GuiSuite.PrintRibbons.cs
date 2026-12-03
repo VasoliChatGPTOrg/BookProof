@@ -55,7 +55,7 @@ internal sealed partial class GuiSuite
         ResizeStudio( studio, 1440 );
         foreach ( var id in new[]
         {
-            "print-paper", "print-hyphenation", "print-text-rules", "print-contents", "print-export-pdf"
+            "print-paper", "print-margins", "print-text-rules", "print-contents", "print-export-pdf"
         } )
         {
             var command = catalog.Single( entry => entry.Id == id );

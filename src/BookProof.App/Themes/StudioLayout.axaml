@@ -197,6 +197,11 @@
       <x:Double x:Key="Studio.Layout.Inspector.TextGap">0</x:Double>
       <Thickness x:Key="Studio.Layout.Inspector.DetailInset">0,10</Thickness>
       <x:Double x:Key="Studio.Layout.Inspector.CssGap">8</x:Double>
+      <x:Double x:Key="Studio.Layout.PrintSettings.Gap">8</x:Double>
+      <x:Double x:Key="Studio.Layout.PrintSettings.FieldGap">12</x:Double>
+      <x:Double x:Key="Studio.Layout.PrintSettings.FieldLineGap">2</x:Double>
+      <x:Double x:Key="Studio.Layout.PrintSettings.LongTextMinHeight">72</x:Double>
+      <x:Double x:Key="Studio.Layout.PrintSettings.LongTextMaxHeight">180</x:Double>
       <x:Double x:Key="Studio.Layout.Inspector.CssPreviewFontSize">11</x:Double>
       <x:Double x:Key="Studio.Layout.Inspector.CssPreviewMinHeight">180</x:Double>
       <x:Double x:Key="Studio.Layout.Inspector.ResourceGap">10</x:Double>
@@ -969,6 +974,22 @@
   </Style>
   <Style Selector="Window.studio :is(Control).studio-inspector-detail">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Inspector.DetailInset}" />
+  </Style>
+  <Style Selector="Window.studio StackPanel.studio-print-settings">
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.PrintSettings.Gap}" />
+  </Style>
+  <Style Selector="Window.studio Grid.studio-print-settings-top">
+    <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.PrintSettings.Gap}" />
+  </Style>
+  <Style Selector="Window.studio StackPanel.studio-print-settings-fields">
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.PrintSettings.FieldGap}" />
+  </Style>
+  <Style Selector="Window.studio StackPanel.studio-print-setting">
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.PrintSettings.FieldLineGap}" />
+  </Style>
+  <Style Selector="Window.studio TextBox.studio-print-setting-long">
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.PrintSettings.LongTextMinHeight}" />
+    <Setter Property="MaxHeight" Value="{DynamicResource Studio.Layout.PrintSettings.LongTextMaxHeight}" />
   </Style>
   <Style Selector="Window.studio StackPanel.studio-inspector-css">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Inspector.CssGap}" />

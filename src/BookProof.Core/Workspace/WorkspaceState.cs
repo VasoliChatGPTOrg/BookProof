@@ -218,6 +218,9 @@ public sealed partial class WorkspaceState
     public List<ProofingRuleSetting> DisabledProofingRules { get; set; } = [];
     public List<ProofingTerm> ProjectDictionary { get; set; } = [];
 
+    /// <summary>The project's print profile as a profile file, or null while the project states no print setting.</summary>
+    public string? PrintProfile { get; set; }
+
     /// <summary>The project's bookmarks in the order they were added; they follow renamed resources.</summary>
     public List<BookBookmark> Bookmarks { get; set; } = [];
 

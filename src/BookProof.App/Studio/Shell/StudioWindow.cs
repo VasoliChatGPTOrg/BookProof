@@ -350,7 +350,8 @@ public sealed partial class StudioWindow : Window
         Cmd( "replace-resource", UiText.ReplaceResourceCommand, "replace" ),
         Cmd( "stylesheet", UiText.OpenStylesheet, "stylesheet" ),
         _validation.Inspector,
-        _pdfInspection.Root );
+        _pdfInspection.Root,
+        PrintSettings.Root );
 
     private TabControl BuildBottom()
     {

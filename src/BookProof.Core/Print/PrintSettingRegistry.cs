@@ -47,12 +47,16 @@ public static class PrintSettingRegistry
             Number( row, "maximum" ),
             Number( row, "step" ),
             Text( row, "unit" ) ?? "",
-            row.TryGetProperty( "documentCanSupply", out var supplied ) && supplied.GetBoolean(),
+            Flag( row, "documentCanSupply" ),
             Text( row, "yieldsToDocumentWhen" ),
-            Text( row, "yieldsToDeviceWhen" ) );
+            Text( row, "yieldsToDeviceWhen" ),
+            Flag( row, "choicesAreNames" ),
+            Flag( row, "help" ) );
     }
 
     private static string? Text( JsonElement row, string property ) => row.TryGetProperty( property, out var value ) ? value.GetString() : null;
+
+    private static bool Flag( JsonElement row, string property ) => row.TryGetProperty( property, out var value ) && value.GetBoolean();
 
     private static decimal Number( JsonElement row, string property ) => row.TryGetProperty( property, out var value ) ? value.GetDecimal() : 0;
 }

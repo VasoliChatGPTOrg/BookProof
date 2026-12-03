@@ -82,6 +82,7 @@ public sealed partial class WorkspaceState
         ProofingExclusions = ProofingExclusion.Restore( saved?.ProofingExclusions ),
         DisabledProofingRules = ProofingRuleSetting.Restore( saved?.DisabledProofingRules ),
         ProjectDictionary = ProofingTerm.Restore( saved?.ProjectDictionary ),
+        PrintProfile = PrintProfileFile.Restore( saved?.PrintProfile ) is { } printProfile ? PrintProfileFile.Serialize( printProfile ) : null,
         Bookmarks = BookBookmarks.Restore( saved?.Bookmarks ),
         Annotations = ReadingAnnotations.Restore( saved?.Annotations is { IsDefault: false } annotations ? annotations : null ),
         AnnotationDisplay = AnnotationDisplay.Restore( saved?.AnnotationDisplay ),

@@ -15,13 +15,7 @@ internal sealed partial class GuiSuite
         // Export writes the open built-in workspace with the arrangement it has now; nothing in the project changes.
         Execute( studio, "workspace-review" );
         var file = Path.Combine( temp, "review-desk.bpworkspace" );
-        string? suggested = null;
-        studio.Files.SavePath = ( name, pattern ) =>
-        {
-            suggested = name + "|" + pattern;
-            return Task.FromResult<string?>( file );
-        };
-        Execute( studio, "workspace-export" );
+        var suggested = ExportTo( studio, "workspace-export", file );
         var exported = CustomWorkspaceFile.Parse( File.ReadAllText( file ), _ => true ).Workspace;
         Check( suggested == FilePatterns.WorkspaceFileName( UiText.WorkspaceReviewTitle ) + "|" + FilePatterns.WorkspacePattern && exported is { Base: WorkspaceKind.Review, Layout: WorkspaceLayoutKind.Edit, Preset: not null } && exported.Preset.InspectorHidden == studio.State.InspectorHidden
             && exported.Name == UiText.WorkspaceReviewTitle && exported.Tabs.SequenceEqual( WorkspaceCatalog.For( WorkspaceKind.Review ).Tabs )

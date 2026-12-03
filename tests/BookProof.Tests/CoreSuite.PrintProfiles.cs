@@ -162,5 +162,25 @@ internal sealed partial class CoreSuite
                 "A full list accepted another profile" );
             return Task.CompletedTask;
         } );
+
+        await Test( "A project's workspace state carries its print profile as a profile file and drops one that is no longer a profile",
+            () =>
+        {
+            var profile = PrintProfiles.Set( PrintProfiles.Create( "novel", "Novel" ), "gutter", Of( 6m ) );
+            var restored = WorkspaceState.Restore( new()
+            {
+                PrintProfile = PrintProfileFile.Serialize( profile )
+            }, null, null, false );
+            Check( PrintProfileFile.Restore( restored.PrintProfile ) == profile, "The profile did not come back with the workspace state" );
+            foreach ( var damaged in new[] { "{", "", "{\"format\":\"something-else\"}" } )
+            {
+                Check( WorkspaceState.Restore( new()
+                {
+                    PrintProfile = damaged
+                }, null, null, false ).PrintProfile is null && PrintProfileFile.Restore( damaged ) is null, "A damaged profile was kept: " + damaged );
+            }
+
+            return Task.CompletedTask;
+        } );
     }
 }

@@ -113,6 +113,7 @@ public sealed partial class StudioWindow
         UpdateProofingCounter();
         _proofingDictionariesPanel?.Show( State.ProjectDictionary, _runtime.PersonalDictionary.Current );
         ShowBookmarks();
+        ShowProjectPrintProfile();
     }
 
     private ContentSelection CaptureContentSelection() => ReadContentSelection( CaptureSourceContext );

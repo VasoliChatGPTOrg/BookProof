@@ -113,6 +113,21 @@ public static class PrintProfileFile
         }
     }
 
+    /// <summary>The profile a stored file holds, or null when there is none or it is no longer a usable profile.</summary>
+    public static PrintProfile? Restore( string? json )
+    {
+        if ( string.IsNullOrWhiteSpace( json ) )
+            return null;
+        try
+        {
+            return Parse( json );
+        }
+        catch ( InvalidDataException )
+        {
+            return null;
+        }
+    }
+
     public static Task WriteAsync( PrintProfile profile, string destination, IEnumerable<string?> protectedPaths, CancellationToken ct = default )
         => OutputFile.WriteTextAsync( destination, FileExtension, Serialize( profile ), protectedPaths,
             ErrorText.ChoosePrintProfileDestination, ErrorText.ThePrintProfileFileMustUseADifferentPath, ct );

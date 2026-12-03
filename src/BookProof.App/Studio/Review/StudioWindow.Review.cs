@@ -43,6 +43,7 @@ public sealed partial class StudioWindow
         // A mode command leaves a workspace that runs in the other mode for that mode's own workspace.
         State.Workspace = State.ActiveWorkspace;
         SelectRibbonTab( ActiveWorkspace.First );
+        ShowPrintInspectorTab();
         if ( mode == WorkMode.Edit && Session.Project.After is { } revision )
         {
             State.ActiveSide = BookSide.Revision;

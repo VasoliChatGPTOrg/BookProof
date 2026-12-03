@@ -1,0 +1,216 @@
+namespace Vipl.BookProof.App;
+
+public sealed partial class StudioWindow
+{
+    /// <summary>The steps the font size commands move the print base size by, in points.</summary>
+    private const decimal PrintFontSizeStep = 0.5m;
+
+    private static readonly PrintSettingCategory[] PreparationCategories =
+        [ PrintSettingCategory.TextNormalization, PrintSettingCategory.Heuristics, PrintSettingCategory.StructureDetection ];
+
+    private PrintSettingsPanel? _printSettings;
+
+    internal PrintSettingsPanel PrintSettings => _printSettings ??= BuildPrintSettings();
+
+    /// <summary>The project's print profile: the one its workspace state carries, or a new one that states nothing.</summary>
+    private PrintProfile ProjectPrintProfile =>
+        PrintProfileFile.Restore( State.PrintProfile ) ?? PrintProfiles.Create( PrintProfiles.NewId(), UiText.PrintProfileDefaultName );
+
+    internal ImmutableArray<PrintProfile> KeptPrintProfiles() => _runtime.PrintProfiles.Read();
+
+    private PrintSettingsPanel BuildPrintSettings()
+    {
+        var panel = new PrintSettingsPanel( _names );
+        panel.Edited += KeepPrintProfile;
+        return panel;
+    }
+
+    /// <summary>The stored profile the inspector shows, so that it is shown again only when the project's state carries another one.</summary>
+    private string? _shownPrintProfile;
+
+    private bool _printInspectorTabOffered;
+
+    /// <summary>
+    /// Offers the inspector's Print tab in the Print workspace, and elsewhere only while a command has revealed it, so
+    /// that the other workspaces keep their three inspector tabs on one line. Leaving Print returns to the Text tab.
+    /// </summary>
+    private void ShowPrintInspectorTab()
+    {
+        if ( Session is null || _inspector.Tabs.Items.OfType<TabItem>().FirstOrDefault( tab => tab.Tag is InspectorTab.Print ) is not { } print )
+            return;
+        var offered = ActiveWorkspace.Kind == WorkspaceKind.Print;
+        if ( _printInspectorTabOffered && !offered && print.IsSelected )
+        {
+            SelectTab( _inspector.Tabs, InspectorTab.Text );
+        }
+
+        _printInspectorTabOffered = offered;
+        print.IsVisible = offered || print.IsSelected;
+    }
+
+    /// <summary>Shows the open project's profile in the settings inspector once its state carries another one, for example after a project was opened.</summary>
+    private void ShowProjectPrintProfile()
+    {
+        ShowPrintInspectorTab();
+        if ( Session is null || State.PrintProfile == _shownPrintProfile )
+            return;
+        _shownPrintProfile = State.PrintProfile;
+        PrintSettings.Show( ProjectPrintProfile );
+        ShowPrintCommandStates();
+    }
+
+    /// <summary>Keeps an edited profile with the project. Only the project's state changes: no book, draft or output is touched.</summary>
+    private void KeepPrintProfile( PrintProfile profile )
+    {
+        State.PrintProfile = _shownPrintProfile = PrintProfileFile.Serialize( profile );
+        Session.Touch();
+        ShowPrintCommandStates();
+    }
+
+    private void ChangePrintProfile( PrintProfile profile )
+    {
+        PrintSettings.Show( profile );
+        KeepPrintProfile( profile );
+    }
+
+    private void ShowPrintCommandStates()
+    {
+        foreach ( var command in _printCommands.Values.Where( command => command.Checkable ) )
+        {
+            ShowCommandToggle( command.Id, PrintCommandState( command.Id ) );
+        }
+    }
+
+    /// <summary>Whether a print command that mirrors the profile is on: its toggle is on, or the profile resolves to its choice.</summary>
+    private bool? PrintCommandState( string id )
+    {
+        if ( !_printCommands.TryGetValue( id, out var command ) || !command.Checkable )
+            return null;
+        var profile = PrintSettings.Profile;
+        return command.Toggle is { } toggle ? PrintProfiles.Value( profile, toggle ).Flag : PrintProfiles.Value( profile, command.Field! ).Text == command.Choice;
+    }
+
+    private void RevealPrintSettings( PrintSettingCategory category, string? key = null )
+    {
+        State.InspectorHidden = false;
+        State.InspectorPinned = true;
+        ApplyResponsiveWorkspace();
+        SelectTab( _inspector.Tabs, InspectorTab.Print );
+        ShowPrintInspectorTab();
+        PrintSettings.Reveal( category, key );
+    }
+
+    private void RunPrintCommand( PrintRibbonCommand command )
+    {
+        var profile = PrintSettings.Profile;
+        if ( command.Toggle is { } toggle )
+        {
+            StatePrintSetting( toggle, PrintSettingValue.Of( !PrintProfiles.Value( profile, toggle ).Flag ) );
+        }
+        else if ( command is { Field: { } stated, Choice: { } choice } )
+        {
+            StatePrintSetting( stated, PrintSettingValue.Of( choice ) );
+        }
+        else if ( command.Field is { } field )
+        {
+            var definition = PrintSettingRegistry.Find( field )!;
+            RevealPrintSettings( definition.Category, field );
+            GlobalStatus.Text = UiText.Format( UiText.PrintSettingRevealed, PrintSettingText.Label( definition ) );
+        }
+        else if ( command.Category is { } category )
+        {
+            RevealPrintSettings( category );
+            GlobalStatus.Text = UiText.Format( UiText.PrintSettingRevealed, PrintSettingText.Category( category ) );
+        }
+    }
+
+    /// <summary>States a setting from a command and says that it is stored, not applied. A refused value changes nothing and is explained.</summary>
+    private void StatePrintSetting( string key, PrintSettingValue value )
+    {
+        var definition = PrintSettingRegistry.Find( key )!;
+        try
+        {
+            ChangePrintProfile( PrintProfiles.Set( PrintSettings.Profile, key, value ) );
+            GlobalStatus.Text = UiText.Format( UiText.PrintSettingStored, PrintSettingText.Label( definition ), PrintSettingText.Value( definition, value ) );
+        }
+        catch ( InvalidDataException refused )
+        {
+            GlobalStatus.Text = UiText.Format( UiText.PrintSettingRefused, PrintSettingText.Label( definition ), refused.Message );
+        }
+    }
+
+    private void StepPrintFontSize( decimal step )
+    {
+        var size = PrintSettingRegistry.Find( "size" )!;
+        var next = Math.Clamp( PrintProfiles.Value( PrintSettings.Profile, size.Key ).Number + step, size.Minimum, size.Maximum );
+        StatePrintSetting( size.Key, PrintSettingValue.Of( next ) );
+    }
+
+    private void ResetPrintPreparation()
+    {
+        ChangePrintProfile( PreparationCategories.Aggregate( PrintSettings.Profile, PrintProfiles.Reset ) );
+        GlobalStatus.Text = UiText.PrintPreparationReset;
+    }
+
+    /// <summary>Keeps the project's profile with the person's presets, replacing the preset it was kept as before.</summary>
+    private void KeepPrintPreset()
+    {
+        var profile = PrintSettings.Profile;
+        var kept = KeptPrintProfiles();
+        try
+        {
+            var next = PrintProfileLibrary.Add( kept.RemoveAll( other => other.Id == profile.Id ),
+                profile,
+                PrintProfileLibrary.Collisions( kept, profile ).All( other => other.Id == profile.Id ) ? PrintProfileCollision.Replace : PrintProfileCollision.KeepBoth );
+            GlobalStatus.Text = _runtime.PrintProfiles.Write( next ) ? UiText.Format( UiText.PrintProfileKept, next[ ^ 1 ].Name ) : UiText.PrintProfileCouldNotBeStored;
+        }
+        catch ( InvalidDataException refused )
+        {
+            GlobalStatus.Text = refused.Message;
+        }
+    }
+
+    /// <summary>Starts the project on a profile that states nothing, or on a copy of the present one, under a name no kept preset uses.</summary>
+    private void StartPrintProfile( bool copy )
+    {
+        var taken = KeptPrintProfiles().Select( profile => profile.Name ).Append( PrintSettings.Profile.Name ).ToHashSet( StringComparer.OrdinalIgnoreCase );
+        var name = Enumerable.Range( 1, int.MaxValue - 1 )
+            .Select( number => number == 1 ? UiText.PrintProfileNewName : UiText.Format( UiText.NumberedName, UiText.PrintProfileNewName, number ) )
+            .First( candidate => !taken.Contains( candidate ) );
+        var started = copy
+            ? PrintSettings.Profile with
+            {
+                Id = PrintProfiles.NewId(),
+                Name = name
+            }
+            : PrintProfiles.Create( PrintProfiles.NewId(), name );
+        ChangePrintProfile( started );
+        GlobalStatus.Text = UiText.Format( copy ? UiText.PrintProfileDuplicated : UiText.PrintProfileStarted, name );
+    }
+
+    /// <summary>Writes the project's profile as a portable versioned file. Neither the project nor a book changes.</summary>
+    private async Task ExportPrintProfileAsync()
+    {
+        var profile = PrintSettings.Profile;
+        if ( await SaveLivePathAsync( FilePatterns.PrintProfileFileName( profile.Name ), FilePatterns.PrintProfilePattern ) is not { } path || _closed )
+            return;
+        await Storage.WritePrintProfileAsync( profile, path, ProtectedFileInputs() );
+        GlobalStatus.Text = UiText.Format( UiText.PrintProfileExported, profile.Name, Path.GetFileName( path ) );
+    }
+
+    private void RegisterPrintCommands()
+    {
+        foreach ( var command in _printCommands.Values.Where( command => command is { IsGap: false, Handled: false } ) )
+        {
+            _commandRouter.Register( command.Id, () => RunPrintCommand( command ), RevisionUnavailable );
+        }
+
+        _commandRouter.Register( "print-font-grow", () => StepPrintFontSize( PrintFontSizeStep ), RevisionUnavailable );
+        _commandRouter.Register( "print-font-shrink", () => StepPrintFontSize( - PrintFontSizeStep ), RevisionUnavailable );
+        _commandRouter.Register( "print-reset-preparation", ResetPrintPreparation, RevisionUnavailable );
+        _commandRouter.Register( "print-profile-save", KeepPrintPreset, RevisionUnavailable );
+        _commandRouter.Register( "print-profile-new", () => StartPrintProfile( false ), RevisionUnavailable );
+        _commandRouter.Register( "print-profile-duplicate", () => StartPrintProfile( true ), RevisionUnavailable );
+        _commandRouter.Register( "print-profile-export", ExportPrintProfileAsync, RevisionUnavailable );
+    }
+}

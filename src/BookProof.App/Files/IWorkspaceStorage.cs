@@ -27,5 +27,7 @@ internal interface IWorkspaceStorage
 
     Task WriteWorkspaceAsync( CustomWorkspace workspace, string path, IEnumerable<string?> protectedPaths );
 
+    Task WritePrintProfileAsync( PrintProfile profile, string path, IEnumerable<string?> protectedPaths );
+
     Task WriteProofingDictionaryAsync( string path, string language, IReadOnlyList<ProofingTerm> entries, IEnumerable<string?> protectedPaths );
 }

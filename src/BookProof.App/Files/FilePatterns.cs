@@ -33,6 +33,10 @@ internal static class FilePatterns
     private static string NamedFile( string name, string fallback, string extension ) =>
         ( string.Concat( name.Where( character => char.IsLetterOrDigit( character ) || character is '-' or '_' ) ) is { Length: > 0 } stem ? stem : fallback ) + extension;
 
+    internal static string PrintProfilePattern { get; } = Pattern( PrintProfileFile.FileExtension );
+
+    internal static string PrintProfileFileName( string name ) => NamedFile( name, "BookProof-print-profile", PrintProfileFile.FileExtension );
+
     internal static string WorkspaceFileName( string name ) => NamedFile( name, "BookProof-workspace", CustomWorkspaceFile.FileExtension );
 
     internal static string BookDesignFileName( string name ) => NamedFile( name, "BookProof-design", BookDesignFile.FileExtension );

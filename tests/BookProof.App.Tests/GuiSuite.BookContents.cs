@@ -217,6 +217,19 @@ internal sealed partial class GuiSuite
         return ( studio, booksPreserved, store, DraftBefore( studio, "<p", " " ) );
     }
 
+    /// <summary>Runs an export command that saves to the given file, and returns the name and pattern it suggested as "name|pattern".</summary>
+    private static string? ExportTo( StudioWindow studio, string command, string file )
+    {
+        string? suggested = null;
+        studio.Files.SavePath = ( name, pattern ) =>
+        {
+            suggested = name + "|" + pattern;
+            return Task.FromResult<string?>( file );
+        };
+        Execute( studio, command );
+        return suggested;
+    }
+
     /// <summary>The rows of one kind that the layout and workspace picker lists when it opens.</summary>
     private static Button[] LayoutPickerRows( StudioWindow studio, string kind )
     {

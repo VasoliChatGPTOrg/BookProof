@@ -43,6 +43,8 @@ public sealed partial class StudioWindow
             return string.Equals( id[ "review-filter-".Length .. ], selected.Value.ToString(), StringComparison.OrdinalIgnoreCase );
         if ( id == DiffGranularityCommand )
             return Session.Project.Options.Granularity == DiffGranularity.Character;
+        if ( PrintCommandState( id ) is { } printed )
+            return printed;
         return id switch
         {
             "proof-live" => State.Proofing.Live,
@@ -106,6 +108,7 @@ public sealed partial class StudioWindow
         },
             ComparisonContentUnavailable );
         RegisterRibbonChoices();
+        RegisterPrintCommands();
         RegisterRibbonAppearance();
         RegisterBookDesignCommands();
         RegisterRibbonLayouts();

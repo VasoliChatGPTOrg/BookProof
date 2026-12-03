@@ -54,10 +54,27 @@ def packaged_message_keys():
     return set(re.findall(r'"([A-Za-z][A-Za-z0-9]*)"', listed))
 
 
+def print_setting_keys():
+    """PrintSettingText composes a setting's label, help, choices and category from the embedded setting table."""
+    import json
+    table = json.loads((ROOT / 'src/BookProof.Core/Print/PrintSettings.json').read_text(encoding='utf-8'))
+    source = (ROOT / 'src/BookProof.Core/Print/PrintSettings.cs').read_text(encoding='utf-8')
+    categories = re.search(r'enum PrintSettingCategory\s*\{(?P<members>[^}]*)\}', source)['members']
+    keys = {'PrintSettingsCategory' + member for member in IDENTIFIER.findall(categories)}
+    for row in table:
+        name = 'PrintSetting' + row['key'][:1].upper() + row['key'][1:]
+        keys.add(name)
+        if row.get('help'):
+            keys.add(name + 'Help')
+        if not row.get('choicesAreNames'):
+            keys.update('PrintChoice' + ''.join(part[:1].upper() + part[1:] for part in choice.split('-')) for choice in row.get('choices', ()))
+    return keys
+
+
 # Catalog keys that code composes at run time instead of naming their accessor, each with the rule that composes them.
 DYNAMIC_KEY_RULES = {
     'ErrorText': (inspection_rule_keys,),
-    'UiText': (launcher_placeholder_keys, packaged_message_keys),
+    'UiText': (launcher_placeholder_keys, packaged_message_keys, print_setting_keys),
 }
 
 

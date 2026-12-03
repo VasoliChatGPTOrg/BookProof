@@ -8727,4 +8727,820 @@ Predlog: {4}</value>
   <data name="PrintLabelHyphenation" xml:space="preserve">
     <value>Rastavljanje</value>
   </data>
+  <data name="PrintSettingPaper" xml:space="preserve">
+    <value>Format strane</value>
+  </data>
+  <data name="PrintSettingOrientation" xml:space="preserve">
+    <value>Orijentacija</value>
+  </data>
+  <data name="PrintSettingMargin" xml:space="preserve">
+    <value>Šablon margina</value>
+  </data>
+  <data name="PrintSettingGutter" xml:space="preserve">
+    <value>Margina poveza</value>
+  </data>
+  <data name="PrintSettingBinding" xml:space="preserve">
+    <value>Ivica poveza</value>
+  </data>
+  <data name="PrintSettingColumns" xml:space="preserve">
+    <value>Kolone</value>
+  </data>
+  <data name="PrintSettingColumnGap" xml:space="preserve">
+    <value>Razmak kolona</value>
+  </data>
+  <data name="PrintSettingDocMargins" xml:space="preserve">
+    <value>Koristi @page margine dokumenta</value>
+  </data>
+  <data name="PrintSettingDocMarginsHelp" xml:space="preserve">
+    <value>Važe @page margine same knjige; margine profila su rezerva.</value>
+  </data>
+  <data name="PrintSettingOddEven" xml:space="preserve">
+    <value>Pomeraj neparnih / parnih strana</value>
+  </data>
+  <data name="PrintSettingOddEvenHelp" xml:space="preserve">
+    <value>Pozitivne vrednosti pomeraju neparne strane udesno, a parne ulevo.</value>
+  </data>
+  <data name="PrintSettingUnit" xml:space="preserve">
+    <value>Jedinice prikaza</value>
+  </data>
+  <data name="PrintSettingInputProfile" xml:space="preserve">
+    <value>Profil ulaznog uređaja</value>
+  </data>
+  <data name="PrintSettingInputProfileHelp" xml:space="preserve">
+    <value>Kako se tumače jedinice izvora vezane za uređaj.</value>
+  </data>
+  <data name="PrintSettingOutputProfile" xml:space="preserve">
+    <value>Profil izlaznog uređaja</value>
+  </data>
+  <data name="PrintSettingProfileSize" xml:space="preserve">
+    <value>Koristi dimenzije izlaznog uređaja</value>
+  </data>
+  <data name="PrintSettingProfileSizeHelp" xml:space="preserve">
+    <value>Za PDF namenjen uređaju, ne fizičkoj štampi.</value>
+  </data>
+  <data name="PrintSettingFont" xml:space="preserve">
+    <value>Osnovni font</value>
+  </data>
+  <data name="PrintSettingSize" xml:space="preserve">
+    <value>Osnovna veličina</value>
+  </data>
+  <data name="PrintSettingPreserveSize" xml:space="preserve">
+    <value>Zadrži izvorne veličine fonta</value>
+  </data>
+  <data name="PrintSettingSizeMap" xml:space="preserve">
+    <value>Skala veličina fonta</value>
+  </data>
+  <data name="PrintSettingSizeMapHelp" xml:space="preserve">
+    <value>Veličine na koje se preslikavaju logički koraci fonta.</value>
+  </data>
+  <data name="PrintSettingSerif" xml:space="preserve">
+    <value>Serifna porodica</value>
+  </data>
+  <data name="PrintSettingSans" xml:space="preserve">
+    <value>Bezserifna porodica</value>
+  </data>
+  <data name="PrintSettingMono" xml:space="preserve">
+    <value>Porodica fiksne širine</value>
+  </data>
+  <data name="PrintSettingMonoSize" xml:space="preserve">
+    <value>Veličina fonta fiksne širine</value>
+  </data>
+  <data name="PrintSettingFallback" xml:space="preserve">
+    <value>Podrazumevana generička porodica</value>
+  </data>
+  <data name="PrintSettingEmbedFamily" xml:space="preserve">
+    <value>Ugradi navedenu porodicu fonta</value>
+  </data>
+  <data name="PrintSettingEmbedFamilyHelp" xml:space="preserve">
+    <value>Ugradnja zavisi od licence fonta.</value>
+  </data>
+  <data name="PrintSettingEmbedAll" xml:space="preserve">
+    <value>Ugradi sve korišćene fontove</value>
+  </data>
+  <data name="PrintSettingSubsetFonts" xml:space="preserve">
+    <value>Ugradi samo korišćene znakove</value>
+  </data>
+  <data name="PrintSettingKeepLigatures" xml:space="preserve">
+    <value>Zadrži Unicode ligature</value>
+  </data>
+  <data name="PrintSettingFontLigatures" xml:space="preserve">
+    <value>Ligature fonta</value>
+  </data>
+  <data name="PrintSettingLeading" xml:space="preserve">
+    <value>Prored</value>
+  </data>
+  <data name="PrintSettingMinLeading" xml:space="preserve">
+    <value>Najmanja visina reda</value>
+  </data>
+  <data name="PrintSettingExactLine" xml:space="preserve">
+    <value>Tačna visina reda (0 = automatski)</value>
+  </data>
+  <data name="PrintSettingAlign" xml:space="preserve">
+    <value>Poravnanje</value>
+  </data>
+  <data name="PrintSettingIndent" xml:space="preserve">
+    <value>Uvlaka prvog reda</value>
+  </data>
+  <data name="PrintSettingSpaceAfter" xml:space="preserve">
+    <value>Razmak posle pasusa</value>
+  </data>
+  <data name="PrintSettingSpaceBefore" xml:space="preserve">
+    <value>Razmak pre pasusa</value>
+  </data>
+  <data name="PrintSettingNoParaSpace" xml:space="preserve">
+    <value>Ukloni razmake između pasusa</value>
+  </data>
+  <data name="PrintSettingBlankLine" xml:space="preserve">
+    <value>Umetni prazan red između pasusa</value>
+  </data>
+  <data name="PrintSettingBlankLineSize" xml:space="preserve">
+    <value>Visina praznog reda</value>
+  </data>
+  <data name="PrintSettingHyphenation" xml:space="preserve">
+    <value>Rastavljanje reči prema jeziku</value>
+  </data>
+  <data name="PrintSettingLongWords" xml:space="preserve">
+    <value>Prelomi dugačke reči</value>
+  </data>
+  <data name="PrintSettingWidows" xml:space="preserve">
+    <value>Najmanje redova udovice</value>
+  </data>
+  <data name="PrintSettingOrphans" xml:space="preserve">
+    <value>Najmanje redova siročeta</value>
+  </data>
+  <data name="PrintSettingKeepNext" xml:space="preserve">
+    <value>Zadrži naslove sa sledećim pasusom</value>
+  </data>
+  <data name="PrintSettingKeepTogether" xml:space="preserve">
+    <value>Zadrži pasuse zajedno</value>
+  </data>
+  <data name="PrintSettingLinearizeTables" xml:space="preserve">
+    <value>Linearizuj tabele za raspored</value>
+  </data>
+  <data name="PrintSettingLinearizeTablesHelp" xml:space="preserve">
+    <value>Tabele sa podacima se nikad ne razlažu bez izričitog izbora.</value>
+  </data>
+  <data name="PrintSettingSourceCss" xml:space="preserve">
+    <value>Zadrži izvorne inline stilove</value>
+  </data>
+  <data name="PrintSettingExtraCss" xml:space="preserve">
+    <value>Dodatni CSS (samo za štampu)</value>
+  </data>
+  <data name="PrintSettingExtraCssHelp" xml:space="preserve">
+    <value>Važi samo za štampani izlaz; stilovi knjige se ne menjaju.</value>
+  </data>
+  <data name="PrintSettingFilterFonts" xml:space="preserve">
+    <value>Filtriraj deklaracije fonta</value>
+  </data>
+  <data name="PrintSettingFilterMargins" xml:space="preserve">
+    <value>Filtriraj margine</value>
+  </data>
+  <data name="PrintSettingFilterPadding" xml:space="preserve">
+    <value>Filtriraj unutrašnje razmake</value>
+  </data>
+  <data name="PrintSettingFilterFloats" xml:space="preserve">
+    <value>Filtriraj plutajuće elemente</value>
+  </data>
+  <data name="PrintSettingFilterColors" xml:space="preserve">
+    <value>Filtriraj boje</value>
+  </data>
+  <data name="PrintSettingOtherCss" xml:space="preserve">
+    <value>Dodatna CSS svojstva za uklanjanje</value>
+  </data>
+  <data name="PrintSettingExpandCss" xml:space="preserve">
+    <value>Razvij CSS skraćenice u međurezultatu</value>
+  </data>
+  <data name="PrintSettingEncoding" xml:space="preserve">
+    <value>Kodna strana izvora</value>
+  </data>
+  <data name="PrintSettingEncodingHelp" xml:space="preserve">
+    <value>Koristi se pri uvozu izvora; tekst otvorenog EPUB-a se nikad ponovo ne dekodira.</value>
+  </data>
+  <data name="PrintSettingPunctuation" xml:space="preserve">
+    <value>Interpunkcija</value>
+  </data>
+  <data name="PrintSettingTransliterate" xml:space="preserve">
+    <value>Transliteracija</value>
+  </data>
+  <data name="PrintSettingHeuristics" xml:space="preserve">
+    <value>Uključi heurističku obradu</value>
+  </data>
+  <data name="PrintSettingUnwrap" xml:space="preserve">
+    <value>Spoji prelomljene redove</value>
+  </data>
+  <data name="PrintSettingUnwrapFactor" xml:space="preserve">
+    <value>Faktor spajanja redova</value>
+  </data>
+  <data name="PrintSettingDetectHeadings" xml:space="preserve">
+    <value>Prepoznaj neformatirane naslove</value>
+  </data>
+  <data name="PrintSettingRenumberHeadings" xml:space="preserve">
+    <value>Popravi redosled nivoa naslova</value>
+  </data>
+  <data name="PrintSettingBlankParas" xml:space="preserve">
+    <value>Ukloni suvišne prazne pasuse</value>
+  </data>
+  <data name="PrintSettingSceneBreaks" xml:space="preserve">
+    <value>Ujednači prelome scena</value>
+  </data>
+  <data name="PrintSettingSceneReplacement" xml:space="preserve">
+    <value>Zamena za prelom scene</value>
+  </data>
+  <data name="PrintSettingDehyphenate" xml:space="preserve">
+    <value>Popravi OCR crtice na kraju reda</value>
+  </data>
+  <data name="PrintSettingDehyphenateHelp" xml:space="preserve">
+    <value>Spaja reči rastavljene crticom na kraju reda.</value>
+  </data>
+  <data name="PrintSettingItalicize" xml:space="preserve">
+    <value>Prepoznaj obrasce kurziva</value>
+  </data>
+  <data name="PrintSettingEntityIndent" xml:space="preserve">
+    <value>Zameni uvlake entitetima CSS-om</value>
+  </data>
+  <data name="PrintSettingChapterXpath" xml:space="preserve">
+    <value>Prepoznaj poglavlja (XPath)</value>
+  </data>
+  <data name="PrintSettingChapterMark" xml:space="preserve">
+    <value>Razdvajanje poglavlja</value>
+  </data>
+  <data name="PrintSettingBreakXpath" xml:space="preserve">
+    <value>Umetni prelome pre (XPath)</value>
+  </data>
+  <data name="PrintSettingStartXpath" xml:space="preserve">
+    <value>Početno mesto čitanja (XPath)</value>
+  </data>
+  <data name="PrintSettingFakeMargins" xml:space="preserve">
+    <value>Ukloni ponovljene lažne margine</value>
+  </data>
+  <data name="PrintSettingAltFromMetadata" xml:space="preserve">
+    <value>Popuni alt iz metapodataka slike</value>
+  </data>
+  <data name="PrintSettingRemoveFirstImage" xml:space="preserve">
+    <value>Ukloni prvu sliku</value>
+  </data>
+  <data name="PrintSettingCoverMode" xml:space="preserve">
+    <value>Korice</value>
+  </data>
+  <data name="PrintSettingCoverAspect" xml:space="preserve">
+    <value>Zadrži odnos stranica korica</value>
+  </data>
+  <data name="PrintSettingPreferSourceCover" xml:space="preserve">
+    <value>Daj prednost izvornoj slici korica</value>
+  </data>
+  <data name="PrintSettingCoverFile" xml:space="preserve">
+    <value>Zamenska slika korica</value>
+  </data>
+  <data name="PrintSettingMetaPage" xml:space="preserve">
+    <value>Umetni stranu sa metapodacima</value>
+  </data>
+  <data name="PrintSettingMetaTitle" xml:space="preserve">
+    <value>Zamena naslova</value>
+  </data>
+  <data name="PrintSettingMetaTitleHelp" xml:space="preserve">
+    <value>Prazno nasleđuje metapodatke knjige.</value>
+  </data>
+  <data name="PrintSettingMetaAuthor" xml:space="preserve">
+    <value>Zamena autora</value>
+  </data>
+  <data name="PrintSettingMetaAuthorHelp" xml:space="preserve">
+    <value>Prazno nasleđuje metapodatke knjige.</value>
+  </data>
+  <data name="PrintSettingMetaAuthorSort" xml:space="preserve">
+    <value>Zamena autora za sortiranje</value>
+  </data>
+  <data name="PrintSettingMetaAuthorSortHelp" xml:space="preserve">
+    <value>Prazno nasleđuje metapodatke knjige.</value>
+  </data>
+  <data name="PrintSettingMetaTitleSort" xml:space="preserve">
+    <value>Zamena naslova za sortiranje</value>
+  </data>
+  <data name="PrintSettingMetaTitleSortHelp" xml:space="preserve">
+    <value>Prazno nasleđuje metapodatke knjige.</value>
+  </data>
+  <data name="PrintSettingMetaPublisher" xml:space="preserve">
+    <value>Zamena izdavača</value>
+  </data>
+  <data name="PrintSettingMetaPublisherHelp" xml:space="preserve">
+    <value>Prazno nasleđuje metapodatke knjige.</value>
+  </data>
+  <data name="PrintSettingMetaLanguage" xml:space="preserve">
+    <value>Zamena jezika</value>
+  </data>
+  <data name="PrintSettingMetaLanguageHelp" xml:space="preserve">
+    <value>Prazno nasleđuje metapodatke knjige.</value>
+  </data>
+  <data name="PrintSettingMetaISBN" xml:space="preserve">
+    <value>Zamena ISBN-a</value>
+  </data>
+  <data name="PrintSettingMetaISBNHelp" xml:space="preserve">
+    <value>Prazno nasleđuje metapodatke knjige.</value>
+  </data>
+  <data name="PrintSettingMetaSeries" xml:space="preserve">
+    <value>Zamena edicije</value>
+  </data>
+  <data name="PrintSettingMetaSeriesHelp" xml:space="preserve">
+    <value>Prazno nasleđuje metapodatke knjige.</value>
+  </data>
+  <data name="PrintSettingMetaSeriesIndex" xml:space="preserve">
+    <value>Zamena broja u ediciji</value>
+  </data>
+  <data name="PrintSettingMetaSeriesIndexHelp" xml:space="preserve">
+    <value>Prazno nasleđuje metapodatke knjige.</value>
+  </data>
+  <data name="PrintSettingMetaTags" xml:space="preserve">
+    <value>Zamena oznaka</value>
+  </data>
+  <data name="PrintSettingMetaTagsHelp" xml:space="preserve">
+    <value>Prazno nasleđuje metapodatke knjige.</value>
+  </data>
+  <data name="PrintSettingMetaPublicationDate" xml:space="preserve">
+    <value>Zamena datuma izdanja</value>
+  </data>
+  <data name="PrintSettingMetaPublicationDateHelp" xml:space="preserve">
+    <value>Prazno nasleđuje metapodatke knjige.</value>
+  </data>
+  <data name="PrintSettingMetaProducer" xml:space="preserve">
+    <value>Zamena proizvođača</value>
+  </data>
+  <data name="PrintSettingMetaProducerHelp" xml:space="preserve">
+    <value>Prazno nasleđuje metapodatke knjige.</value>
+  </data>
+  <data name="PrintSettingMetaDescription" xml:space="preserve">
+    <value>Zamena opisa</value>
+  </data>
+  <data name="PrintSettingMetaDescriptionHelp" xml:space="preserve">
+    <value>Prazno nasleđuje metapodatke knjige.</value>
+  </data>
+  <data name="PrintSettingMetaRating" xml:space="preserve">
+    <value>Zamena ocene</value>
+  </data>
+  <data name="PrintSettingMetaRatingHelp" xml:space="preserve">
+    <value>Prazno nasleđuje metapodatke knjige.</value>
+  </data>
+  <data name="PrintSettingTocMode" xml:space="preserve">
+    <value>Izvor sadržaja</value>
+  </data>
+  <data name="PrintSettingTocLevel1" xml:space="preserve">
+    <value>XPath nivoa 1</value>
+  </data>
+  <data name="PrintSettingTocLevel2" xml:space="preserve">
+    <value>XPath nivoa 2</value>
+  </data>
+  <data name="PrintSettingTocLevel3" xml:space="preserve">
+    <value>XPath nivoa 3</value>
+  </data>
+  <data name="PrintSettingTocFilter" xml:space="preserve">
+    <value>Izuzmi naslove (regex)</value>
+  </data>
+  <data name="PrintSettingTocDuplicate" xml:space="preserve">
+    <value>Dozvoli iste nazive sa različitim odredištima</value>
+  </data>
+  <data name="PrintSettingTocAutoChapters" xml:space="preserve">
+    <value>Uključi prepoznata poglavlja</value>
+  </data>
+  <data name="PrintSettingTocMaxLinks" xml:space="preserve">
+    <value>Najviše rezervnih linkova sadržaja</value>
+  </data>
+  <data name="PrintSettingTocThreshold" xml:space="preserve">
+    <value>Prag rezervnih linkova</value>
+  </data>
+  <data name="PrintSettingTocPlacement" xml:space="preserve">
+    <value>Štampani sadržaj</value>
+  </data>
+  <data name="PrintSettingTocTitle" xml:space="preserve">
+    <value>Naslov sadržaja</value>
+  </data>
+  <data name="PrintSettingPdfOutline" xml:space="preserve">
+    <value>PDF obeleživači</value>
+  </data>
+  <data name="PrintSettingPrintIndex" xml:space="preserve">
+    <value>Napravi štampani registar</value>
+  </data>
+  <data name="PrintSettingHeader" xml:space="preserve">
+    <value>Šablon zaglavlja</value>
+  </data>
+  <data name="PrintSettingFooter" xml:space="preserve">
+    <value>Šablon podnožja</value>
+  </data>
+  <data name="PrintSettingHeaderText" xml:space="preserve">
+    <value>Tekst zaglavlja</value>
+  </data>
+  <data name="PrintSettingFooterText" xml:space="preserve">
+    <value>Tekst podnožja</value>
+  </data>
+  <data name="PrintSettingNumberStart" xml:space="preserve">
+    <value>Prvi štampani broj</value>
+  </data>
+  <data name="PrintSettingSkipNumber" xml:space="preserve">
+    <value>Nenumerisane početne strane</value>
+  </data>
+  <data name="PrintSettingFrontRoman" xml:space="preserve">
+    <value>Rimski brojevi uvodnog dela</value>
+  </data>
+  <data name="PrintSettingPageMap" xml:space="preserve">
+    <value>Napredna mapa brojeva strana</value>
+  </data>
+  <data name="PrintSettingPageMapHelp" xml:space="preserve">
+    <value>Deklarativni opsezi brojeva strana.</value>
+  </data>
+  <data name="PrintSettingFootnotePlacement" xml:space="preserve">
+    <value>Fusnote</value>
+  </data>
+  <data name="PrintSettingHeaderOffset" xml:space="preserve">
+    <value>Rastojanje zaglavlja</value>
+  </data>
+  <data name="PrintSettingFooterOffset" xml:space="preserve">
+    <value>Rastojanje podnožja</value>
+  </data>
+  <data name="PrintSettingSheetPaper" xml:space="preserve">
+    <value>Fizički tabak</value>
+  </data>
+  <data name="PrintSettingSheetOrientation" xml:space="preserve">
+    <value>Orijentacija tabaka</value>
+  </data>
+  <data name="PrintSettingBleed" xml:space="preserve">
+    <value>Napust</value>
+  </data>
+  <data name="PrintSettingHardMargin" xml:space="preserve">
+    <value>Neštampajuća margina štampača</value>
+  </data>
+  <data name="PrintSettingDuplex" xml:space="preserve">
+    <value>Obostrana štampa</value>
+  </data>
+  <data name="PrintSettingImposition" xml:space="preserve">
+    <value>Impozicija</value>
+  </data>
+  <data name="PrintSettingRange" xml:space="preserve">
+    <value>Opseg strana</value>
+  </data>
+  <data name="PrintSettingRangeCustom" xml:space="preserve">
+    <value>Prilagođen opseg strana</value>
+  </data>
+  <data name="PrintSettingCreep" xml:space="preserve">
+    <value>Pomeraj po tabaku</value>
+  </data>
+  <data name="PrintSettingCropMarks" xml:space="preserve">
+    <value>Oznake za sečenje i savijanje</value>
+  </data>
+  <data name="PrintSettingCopies" xml:space="preserve">
+    <value>Kopije</value>
+  </data>
+  <data name="PrintSettingPdfFormat" xml:space="preserve">
+    <value>Usaglašenost izlaza</value>
+  </data>
+  <data name="PrintSettingPdfLinks" xml:space="preserve">
+    <value>Zadrži hiperlinkove</value>
+  </data>
+  <data name="PrintSettingPdfTagged" xml:space="preserve">
+    <value>Označeni PDF</value>
+  </data>
+  <data name="PrintSettingPdfCompress" xml:space="preserve">
+    <value>Komprimuj izlaz</value>
+  </data>
+  <data name="PrintSettingPdfImageDpi" xml:space="preserve">
+    <value>Ciljna rezolucija slika (0 = izvorna)</value>
+  </data>
+  <data name="PrintSettingPdfPretty" xml:space="preserve">
+    <value>Čitljiv međurezultat</value>
+  </data>
+  <data name="PrintSettingDebugLinks" xml:space="preserve">
+    <value>Označi linkove u pregledu</value>
+  </data>
+  <data name="PrintSettingDebugStages" xml:space="preserve">
+    <value>Zadrži međufaze konverzije</value>
+  </data>
+  <data name="PrintSettingDebugUncompressed" xml:space="preserve">
+    <value>Nekomprimovan PDF</value>
+  </data>
+  <data name="PrintSettingVerbose" xml:space="preserve">
+    <value>Nivo dnevnika</value>
+  </data>
+  <data name="PrintChoice2Up" xml:space="preserve">
+    <value>2 na tabaku</value>
+  </data>
+  <data name="PrintChoiceAsciiLossy" xml:space="preserve">
+    <value>ASCII (sa gubicima)</value>
+  </data>
+  <data name="PrintChoiceAllPages" xml:space="preserve">
+    <value>Sve strane</value>
+  </data>
+  <data name="PrintChoiceAtSource" xml:space="preserve">
+    <value>Na mestu u izvoru</value>
+  </data>
+  <data name="PrintChoiceBeginning" xml:space="preserve">
+    <value>Na početku</value>
+  </data>
+  <data name="PrintChoiceBookTitle" xml:space="preserve">
+    <value>Naslov knjige</value>
+  </data>
+  <data name="PrintChoiceBooklet" xml:space="preserve">
+    <value>Knjižica</value>
+  </data>
+  <data name="PrintChoiceBoth" xml:space="preserve">
+    <value>Oboje</value>
+  </data>
+  <data name="PrintChoiceBottomOfPage" xml:space="preserve">
+    <value>Dno strane</value>
+  </data>
+  <data name="PrintChoiceChapterTitle" xml:space="preserve">
+    <value>Naslov poglavlja</value>
+  </data>
+  <data name="PrintChoiceCurrentPage" xml:space="preserve">
+    <value>Trenutna strana</value>
+  </data>
+  <data name="PrintChoiceCustom" xml:space="preserve">
+    <value>Prilagođeno</value>
+  </data>
+  <data name="PrintChoiceDeclaredAutomatic" xml:space="preserve">
+    <value>Navedena / automatski</value>
+  </data>
+  <data name="PrintChoiceDetailed" xml:space="preserve">
+    <value>Detaljno</value>
+  </data>
+  <data name="PrintChoiceEnd" xml:space="preserve">
+    <value>Na kraju</value>
+  </data>
+  <data name="PrintChoiceEndOfBook" xml:space="preserve">
+    <value>Kraj knjige</value>
+  </data>
+  <data name="PrintChoiceEndOfChapter" xml:space="preserve">
+    <value>Kraj poglavlja</value>
+  </data>
+  <data name="PrintChoiceForceXpathRules" xml:space="preserve">
+    <value>Nametni XPath pravila</value>
+  </data>
+  <data name="PrintChoiceGenerateFromHeadings" xml:space="preserve">
+    <value>Napravi iz naslova</value>
+  </data>
+  <data name="PrintChoiceGeneratedTitlePage" xml:space="preserve">
+    <value>Napravljena naslovna strana</value>
+  </data>
+  <data name="PrintChoiceIso88592" xml:space="preserve">
+    <value>ISO-8859-2</value>
+  </data>
+  <data name="PrintChoiceIso88595" xml:space="preserve">
+    <value>ISO-8859-5</value>
+  </data>
+  <data name="PrintChoiceLandscape" xml:space="preserve">
+    <value>Položeno</value>
+  </data>
+  <data name="PrintChoiceLeft" xml:space="preserve">
+    <value>Levo</value>
+  </data>
+  <data name="PrintChoiceLongEdge" xml:space="preserve">
+    <value>Duža ivica</value>
+  </data>
+  <data name="PrintChoiceManual" xml:space="preserve">
+    <value>Ručno</value>
+  </data>
+  <data name="PrintChoiceNone" xml:space="preserve">
+    <value>Bez</value>
+  </data>
+  <data name="PrintChoiceNormal" xml:space="preserve">
+    <value>Normalno</value>
+  </data>
+  <data name="PrintChoiceOff" xml:space="preserve">
+    <value>Isključeno</value>
+  </data>
+  <data name="PrintChoiceOmit" xml:space="preserve">
+    <value>Izostavi</value>
+  </data>
+  <data name="PrintChoicePdf" xml:space="preserve">
+    <value>PDF</value>
+  </data>
+  <data name="PrintChoicePdfA2b" xml:space="preserve">
+    <value>PDF/A-2b</value>
+  </data>
+  <data name="PrintChoicePdfA2u" xml:space="preserve">
+    <value>PDF/A-2u</value>
+  </data>
+  <data name="PrintChoicePdfUa1" xml:space="preserve">
+    <value>PDF/UA-1</value>
+  </data>
+  <data name="PrintChoicePageBreak" xml:space="preserve">
+    <value>Prelom strane</value>
+  </data>
+  <data name="PrintChoicePageNumber" xml:space="preserve">
+    <value>Broj strane</value>
+  </data>
+  <data name="PrintChoicePlainPunctuation" xml:space="preserve">
+    <value>Obična interpunkcija</value>
+  </data>
+  <data name="PrintChoicePortrait" xml:space="preserve">
+    <value>Uspravno</value>
+  </data>
+  <data name="PrintChoicePreserve" xml:space="preserve">
+    <value>Zadrži</value>
+  </data>
+  <data name="PrintChoiceRecto" xml:space="preserve">
+    <value>Desna strana</value>
+  </data>
+  <data name="PrintChoiceRight" xml:space="preserve">
+    <value>Desno</value>
+  </data>
+  <data name="PrintChoiceRule" xml:space="preserve">
+    <value>Linija</value>
+  </data>
+  <data name="PrintChoiceSelection" xml:space="preserve">
+    <value>Izbor</value>
+  </data>
+  <data name="PrintChoiceSequential" xml:space="preserve">
+    <value>Redom</value>
+  </data>
+  <data name="PrintChoiceSerbianCyrillicLatin" xml:space="preserve">
+    <value>Srpska ćirilica → latinica</value>
+  </data>
+  <data name="PrintChoiceShortEdge" xml:space="preserve">
+    <value>Kraća ivica</value>
+  </data>
+  <data name="PrintChoiceSignature16" xml:space="preserve">
+    <value>Tabak od 16 strana</value>
+  </data>
+  <data name="PrintChoiceSignature32" xml:space="preserve">
+    <value>Tabak od 32 strane</value>
+  </data>
+  <data name="PrintChoiceSmartPunctuation" xml:space="preserve">
+    <value>Tipografska interpunkcija</value>
+  </data>
+  <data name="PrintChoiceSourceExisting" xml:space="preserve">
+    <value>Izvorne / postojeće</value>
+  </data>
+  <data name="PrintChoiceTrace" xml:space="preserve">
+    <value>Praćenje</value>
+  </data>
+  <data name="PrintChoiceUtf16" xml:space="preserve">
+    <value>UTF-16</value>
+  </data>
+  <data name="PrintChoiceUtf8" xml:space="preserve">
+    <value>UTF-8</value>
+  </data>
+  <data name="PrintChoiceUseExisting" xml:space="preserve">
+    <value>Koristi postojeći</value>
+  </data>
+  <data name="PrintChoiceVerso" xml:space="preserve">
+    <value>Leva strana</value>
+  </data>
+  <data name="PrintChoiceWindows1250" xml:space="preserve">
+    <value>Windows-1250</value>
+  </data>
+  <data name="PrintChoiceWindows1251" xml:space="preserve">
+    <value>Windows-1251</value>
+  </data>
+  <data name="PrintChoiceWindows1252" xml:space="preserve">
+    <value>Windows-1252</value>
+  </data>
+  <data name="PrintChoiceCenter" xml:space="preserve">
+    <value>Centar</value>
+  </data>
+  <data name="PrintChoiceCicero" xml:space="preserve">
+    <value>cicero</value>
+  </data>
+  <data name="PrintChoiceCm" xml:space="preserve">
+    <value>cm</value>
+  </data>
+  <data name="PrintChoiceDevicePx" xml:space="preserve">
+    <value>px uređaja</value>
+  </data>
+  <data name="PrintChoiceDidot" xml:space="preserve">
+    <value>didot</value>
+  </data>
+  <data name="PrintChoiceIn" xml:space="preserve">
+    <value>in</value>
+  </data>
+  <data name="PrintChoiceJustify" xml:space="preserve">
+    <value>Obostrano</value>
+  </data>
+  <data name="PrintChoiceMm" xml:space="preserve">
+    <value>mm</value>
+  </data>
+  <data name="PrintChoicePc" xml:space="preserve">
+    <value>pc</value>
+  </data>
+  <data name="PrintChoicePt" xml:space="preserve">
+    <value>pt</value>
+  </data>
+  <data name="PrintSettingsCategoryPageSetup" xml:space="preserve">
+    <value>Podešavanje strane</value>
+  </data>
+  <data name="PrintSettingsCategoryFonts" xml:space="preserve">
+    <value>Fontovi</value>
+  </data>
+  <data name="PrintSettingsCategoryParagraphs" xml:space="preserve">
+    <value>Pasusi</value>
+  </data>
+  <data name="PrintSettingsCategoryCss" xml:space="preserve">
+    <value>CSS i stilovi</value>
+  </data>
+  <data name="PrintSettingsCategoryTextNormalization" xml:space="preserve">
+    <value>Normalizacija teksta</value>
+  </data>
+  <data name="PrintSettingsCategoryHeuristics" xml:space="preserve">
+    <value>Heuristike</value>
+  </data>
+  <data name="PrintSettingsCategoryStructureDetection" xml:space="preserve">
+    <value>Prepoznavanje strukture</value>
+  </data>
+  <data name="PrintSettingsCategoryTransformRules" xml:space="preserve">
+    <value>Pravila transformacije</value>
+  </data>
+  <data name="PrintSettingsCategoryCoverAndMetadata" xml:space="preserve">
+    <value>Korice i metapodaci</value>
+  </data>
+  <data name="PrintSettingsCategoryContentsAndIndex" xml:space="preserve">
+    <value>Sadržaj i registar</value>
+  </data>
+  <data name="PrintSettingsCategoryRunningMatter" xml:space="preserve">
+    <value>Tekući elementi</value>
+  </data>
+  <data name="PrintSettingsCategorySheetAndBinding" xml:space="preserve">
+    <value>Tabak i povez</value>
+  </data>
+  <data name="PrintSettingsCategoryPdfSettings" xml:space="preserve">
+    <value>PDF podešavanja</value>
+  </data>
+  <data name="PrintSettingsCategoryDiagnostics" xml:space="preserve">
+    <value>Dijagnostika</value>
+  </data>
+  <data name="PrintSettingsTab" xml:space="preserve">
+    <value>Štampa</value>
+  </data>
+  <data name="PrintSettingsSearch" xml:space="preserve">
+    <value>Pronađi podešavanje štampe</value>
+  </data>
+  <data name="PrintSettingsModifiedOnly" xml:space="preserve">
+    <value>Samo izmenjena podešavanja</value>
+  </data>
+  <data name="PrintSettingsCategoryLabel" xml:space="preserve">
+    <value>Kategorija podešavanja štampe</value>
+  </data>
+  <data name="PrintSettingsStoredNotApplied" xml:space="preserve">
+    <value>Čuva se u profilu štampe „{0}”. Nijedan mehanizam štampe još ne primenjuje ova podešavanja (issue #417).</value>
+  </data>
+  <data name="PrintSettingsNoMatch" xml:space="preserve">
+    <value>Nijedno podešavanje štampe ne odgovara.</value>
+  </data>
+  <data name="PrintSettingsResetCategory" xml:space="preserve">
+    <value>Vrati kategoriju</value>
+  </data>
+  <data name="PrintSettingsResetField" xml:space="preserve">
+    <value>Vrati: {0}</value>
+  </data>
+  <data name="PrintSettingStateInherited" xml:space="preserve">
+    <value>Nasleđeno (podrazumevano {0})</value>
+  </data>
+  <data name="PrintSettingStateStated" xml:space="preserve">
+    <value>Postavljeno u profilu</value>
+  </data>
+  <data name="PrintSettingStateChanged" xml:space="preserve">
+    <value>Izmenjeno, bilo {0}</value>
+  </data>
+  <data name="PrintSettingsRulesSummary" xml:space="preserve">
+    <value>U profilu je sačuvano pravila transformacije: {0}. Uređuju se komandama za pravila teksta, CSS-a i HTML-a (issue #454–#456).</value>
+  </data>
+  <data name="PrintSettingRevealed" xml:space="preserve">
+    <value>{0} je u inspektoru podešavanja štampe.</value>
+  </data>
+  <data name="PrintSettingStored" xml:space="preserve">
+    <value>{0}: {1}. Sačuvano u profilu štampe; još se ne primenjuje ni na jedan izlaz.</value>
+  </data>
+  <data name="PrintSettingOn" xml:space="preserve">
+    <value>uključeno</value>
+  </data>
+  <data name="PrintSettingOff" xml:space="preserve">
+    <value>isključeno</value>
+  </data>
+  <data name="PrintSettingRefused" xml:space="preserve">
+    <value>{0} nije izmenjeno: {1}</value>
+  </data>
+  <data name="PrintProfileDefaultName" xml:space="preserve">
+    <value>Profil knjige</value>
+  </data>
+  <data name="PrintProfileNewName" xml:space="preserve">
+    <value>Profil štampe</value>
+  </data>
+  <data name="PrintProfileKept" xml:space="preserve">
+    <value>Profil štampe „{0}” je sačuvan među vašim šablonima.</value>
+  </data>
+  <data name="PrintProfileCouldNotBeStored" xml:space="preserve">
+    <value>Profil štampe nije mogao da se sačuva.</value>
+  </data>
+  <data name="PrintProfileStarted" xml:space="preserve">
+    <value>Novi profil štampe „{0}”: sva podešavanja se nasleđuju.</value>
+  </data>
+  <data name="PrintProfileExported" xml:space="preserve">
+    <value>Profil štampe „{0}” je izvezen u {1}.</value>
+  </data>
+  <data name="PrintPreparationReset" xml:space="preserve">
+    <value>Normalizacija teksta, heuristike i prepoznavanje strukture se ponovo nasleđuju.</value>
+  </data>
+  <data name="LabelWithUnit" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="NumberedName" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="PrintProfileDuplicated" xml:space="preserve">
+    <value>Profil štampe „{0}” je kopija prethodnog.</value>
+  </data>
 </root>

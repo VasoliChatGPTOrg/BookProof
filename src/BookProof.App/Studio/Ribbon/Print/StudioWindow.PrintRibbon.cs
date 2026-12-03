@@ -6,7 +6,7 @@ public sealed partial class StudioWindow
 
     private Button PrintLarge( string id ) => Titled( RibbonLarge( id, _printCommands[ id ].Label, _printCommands[ id ].Icon ) );
 
-    private Button PrintSmall( string id ) => Titled( RibbonSmall( id, _printCommands[ id ].Label, _printCommands[ id ].Icon ) );
+    private Button PrintSmall( string id ) => Titled( RibbonSmall( id, _printCommands[ id ].Label, _printCommands[ id ].Icon, _printCommands[ id ].Checkable ) );
 
     /// <summary>Names a control that shows a command's short label by the command's full title, for assistive technology and the tooltip.</summary>
     private Button Titled( Button control )
@@ -17,7 +17,7 @@ public sealed partial class StudioWindow
         return control;
     }
 
-    private Button PrintIcon( string id ) => IconCommand( id, _printCommands[ id ].Title, _printCommands[ id ].Icon );
+    private Button PrintIcon( string id ) => IconCommand( id, _printCommands[ id ].Title, _printCommands[ id ].Icon, checkable: _printCommands[ id ].Checkable );
 
     private Control PrintIcons( params string[] ids ) => Row( [ .. ids.Select( PrintIcon ) ] );
 

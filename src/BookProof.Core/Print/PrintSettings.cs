@@ -54,6 +54,8 @@ public readonly record struct PrintSettingValue
 /// <summary>
 /// A print setting: its stable key, category, kind, default and the values it accepts. A setting the book's own CSS can
 /// state is marked, and may name the profile toggle that lets the document or the output device decide instead.
+/// Choices are invariant tokens the interface translates, unless they are names such as font families; a setting may
+/// have a help text in the interface catalog.
 /// </summary>
 public sealed record PrintSettingDefinition( string Key,
     PrintSettingCategory Category,
@@ -66,7 +68,9 @@ public sealed record PrintSettingDefinition( string Key,
     string Unit = "",
     bool DocumentCanSupply = false,
     string? YieldsToDocumentWhen = null,
-    string? YieldsToDeviceWhen = null )
+    string? YieldsToDeviceWhen = null,
+    bool ChoicesAreNames = false,
+    bool HasHelp = false )
 {
     /// <summary>The longest text a profile holds in one setting; a stylesheet or a description fits, a pasted book does not.</summary>
     public const int MaximumTextLength = 64 * 1024;

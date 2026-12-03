@@ -35,7 +35,8 @@ internal sealed class InspectorPanel
         Control replaceResource,
         Control stylesheet,
         Control validation,
-        Control pdf )
+        Control pdf,
+        Control print )
     {
         Style = RegisterControl( names, "StudioInspectorStyle", new ComboBox
         {
@@ -120,6 +121,7 @@ internal sealed class InspectorPanel
                     Text( UiText.ComputedPreview, "muted" ), Css, Text( UiText.CssCascade, "muted" ), Cascade, stylesheet
                 }
             } ) );
+        Tabs.Items.Add( Tab( UiText.PrintSettingsTab, InspectorTab.Print, print ) );
         Root = Surface( new ScrollViewer
         {
             Content = new StackPanel
