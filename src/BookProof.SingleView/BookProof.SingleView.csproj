@@ -43,4 +43,11 @@
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="$(MicrosoftExtensionsVersion)" />
     <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="$(MicrosoftExtensionsVersion)" />
   </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
+    <!-- PDFtoImage alone brings its older PDFium; the desktop-platform build carries the desktop release instead.
+         The Android and iOS packages target only their platform frameworks, so those heads pin them (#518). -->
+    <PackageReference Include="bblanchon.PDFium.Linux" Version="$(PdfiumVersion)" />
+    <PackageReference Include="bblanchon.PDFium.Win32" Version="$(PdfiumVersion)" />
+    <PackageReference Include="bblanchon.PDFium.macOS" Version="$(PdfiumVersion)" />
+  </ItemGroup>
 </Project>
