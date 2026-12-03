@@ -10,7 +10,16 @@ public sealed partial class StudioWindow
 
     internal Task ChangeShortcutTask { get; private set; } = Task.CompletedTask;
 
-    private void CancelChangeNavigation() => _changeWork.Cancel();
+    /// <summary>Owns the glides the latest change navigation started; they outlive its task and stop when navigation is cancelled.</summary>
+    private CancellationTokenSource? _changeGlides;
+
+    private void CancelChangeNavigation()
+    {
+        _changeWork.Cancel();
+        _changeGlides?.Cancel();
+        _changeGlides?.Dispose();
+        _changeGlides = null;
+    }
 
     private void QueueSelectedChange()
     {
@@ -94,6 +103,7 @@ public sealed partial class StudioWindow
             comparison = _liveComparison;
             change = _liveChange!;
             var messages = new List<string>();
+            var glides = ( _changeGlides ??= new() ).Token;
             _applyingChangeNavigation = true;
             _restoringLocations = true;
             try
@@ -107,7 +117,7 @@ public sealed partial class StudioWindow
                 {
                     var focusCode = leader == PaneFor( side ) && codeFocused?.Side == side;
                     var focusDesign = designFocused && State.ActiveSide == side && !_pdfFocused;
-                    if ( LocateChangeInBook( comparison, change, map, side, focusCode, focusDesign ) is { } message )
+                    if ( LocateChangeInBook( comparison, change, map, side, focusCode, focusDesign, glides ) is { } message )
                     {
                         messages.Add( message );
                     }
@@ -145,8 +155,11 @@ public sealed partial class StudioWindow
         }
     }
 
-    /// <summary>Positions and selects the change in one book; returns why it could not, or a truncation note.</summary>
-    private string? LocateChangeInBook( Comparison comparison, TextChange change, NavigationMap map, BookSide side, bool focusCode, bool focusDesign )
+    /// <summary>
+    /// Positions and selects the change in one book, gliding until <paramref name="glides"/> is cancelled; returns why it
+    /// could not, or a truncation note.
+    /// </summary>
+    private string? LocateChangeInBook( Comparison comparison, TextChange change, NavigationMap map, BookSide side, bool focusCode, bool focusDesign, CancellationToken glides )
     {
         if ( side == BookSide.Revision && Session.Buffers.Any( b => b.Side == side && b.Modified ) )
             return UiText.ChangeNavigationDraftsRetained;
@@ -156,7 +169,7 @@ public sealed partial class StudioWindow
             return UiText.Format( UiText.ChangeNavigationNoAnchor, SideCaption( side ) );
         if ( SynchronizedLocationUnavailable( range.Start ) is { } unavailable )
             return unavailable;
-        PositionSynchronizedBook( Session.Open( side, range.Start.Path ), range.Start, 0, true );
+        _ = PositionSynchronizedBook( Session.Open( side, range.Start.Path ), range.Start, 0, true, glides );
         SelectChangeRange( range, focusCode, focusDesign );
         return range.Truncated ? UiText.Format( UiText.ChangeNavigationTruncated, SideCaption( side ) ) : null;
     }

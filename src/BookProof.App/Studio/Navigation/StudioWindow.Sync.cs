@@ -484,13 +484,13 @@ public sealed partial class StudioWindow
                 return;
             var plan = SyncPlanner.Plan( map, leader, group, location, Session.Project.PdfPage, Session.Project.PageMapping, _scan.PageCount );
             var messages = plan.Messages.ToList();
-            var motions = ApplySyncTargets( plan.Targets, fraction, reading, messages );
+            var motions = ApplySyncTargets( plan.Targets, fraction, reading, messages, ct );
             if ( plan.PdfPage is { } page && page != Session.Project.PdfPage )
             {
                 Session.ShowPdfPage( page );
                 if ( State.SmoothSync && _livePdfContinuous is { } continuous )
                 {
-                    motions.Add( MoveContinuousPdfAsync( continuous, page ) );
+                    motions.Add( MoveContinuousPdfAsync( continuous, page, ct ) );
                 }
                 else
                 {
@@ -516,8 +516,8 @@ public sealed partial class StudioWindow
         }
     }
 
-    /// <summary>Positions the followers and returns the motions that bring smooth followers onto their targets.</summary>
-    private List<Task> ApplySyncTargets( IReadOnlyList<NavigationTarget> targets, double fraction, bool reading, List<string> messages )
+    /// <summary>Positions the followers and returns the motions, owned by <paramref name="operation"/>, that bring smooth followers onto their targets.</summary>
+    private List<Task> ApplySyncTargets( IReadOnlyList<NavigationTarget> targets, double fraction, bool reading, List<string> messages, CancellationToken operation )
     {
         var motions = new List<Task>();
         _synchronizing = true;
@@ -538,7 +538,7 @@ public sealed partial class StudioWindow
                     messages.Add( UiText.Format( UiText.SyncRetainedInvalidDraft, SideCaption( target.Location.Side ) ) );
                     continue;
                 }
-                if ( PositionSynchronizedBook( buffer, target.Location, fraction, !reading ) is { } motion )
+                if ( PositionSynchronizedBook( buffer, target.Location, fraction, !reading, operation ) is { } motion )
                 {
                     motions.Add( motion );
                 }
@@ -570,8 +570,11 @@ public sealed partial class StudioWindow
         Session.BookFor( location.Side )?.FindDocument( location.Path ) is null ?
             UiText.Format( UiText.HTMLSourceIsUnavailable, location.Side, location.Path ) : null;
 
-    /// <summary>Positions a follower book; a smooth Design follower returns the motion that brings it onto the target.</summary>
-    private Task? PositionSynchronizedBook( SourceBuffer buffer, DocumentLocation location, double fraction, bool selection )
+    /// <summary>
+    /// Positions a follower book; a smooth Design follower returns the motion that brings it onto the target, which stops where
+    /// it is when <paramref name="operation"/> is cancelled.
+    /// </summary>
+    private Task? PositionSynchronizedBook( SourceBuffer buffer, DocumentLocation location, double fraction, bool selection, CancellationToken operation )
     {
         var side = location.Side;
         var path = location.Path;
@@ -630,7 +633,8 @@ public sealed partial class StudioWindow
                 () => scroll.Offset.Y,
                 offset => scroll.Offset = new( scroll.Offset.X, offset ),
                 () => ReferenceEquals( views.DesignScroll, scroll ) ? views.DesignBlockOffset( path, block, fraction ) : null,
-                () => scroll.Viewport.Height );
+                () => scroll.Viewport.Height,
+                operation );
         }
         else
         {
