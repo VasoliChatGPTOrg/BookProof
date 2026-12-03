@@ -307,4 +307,11 @@ internal sealed partial class GuiSuite
 
     private static EditableDesignParagraph DesignParagraphWithId( StudioWindow studio, string id ) =>
         studio.EditorHost.GetVisualDescendants().OfType<EditableDesignParagraph>().Single( item => item.Tag is DocumentLocation location && location.ElementId == id );
+
+    /// <summary>The shared dialog shell's action row and its buttons in reading order.</summary>
+    private static ( StackPanel Row, Button[] Buttons ) ShellActions( Window dialog )
+    {
+        var actions = dialog.GetVisualDescendants().OfType<StackPanel>().Single( panel => panel.Classes.Contains( "studio-dialog-shell-actions" ) );
+        return ( actions, actions.Children.OfType<Button>().ToArray() );
+    }
 }

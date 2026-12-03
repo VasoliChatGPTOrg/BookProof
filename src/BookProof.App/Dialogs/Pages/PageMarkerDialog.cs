@@ -17,25 +17,8 @@ internal sealed class PageMarkerDialog : StudioDialog
             IsEnabled = canSet
         };
         apply.Click += ( _, _ ) => Close( new PageMarkerEdit( label.Text ?? "", id.Text ?? "" ) );
-        Content = new StackPanel
-        {
-            Classes = { "studio-dialog-panel", "studio-dialog-panel-loose" },
-            Children =
-            {
-                DialogTitle( UiText.InsertOrEditPageMarker ),
-                WrappedText( canSet ? UiText.PageMarkerEditingHelp : UiText.ProfileDisallowsPageMarkerHelp ),
-                new TextBlock
-                {
-                    Text = UiText.PrintedPageLabel
-                },
-                label,
-                new TextBlock
-                {
-                    Text = UiText.PageMarkerElementId
-                },
-                id,
-                StudioControls.Row( CancelButton(), apply )
-            }
-        };
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( canSet ? UiText.PageMarkerEditingHelp : UiText.ProfileDisallowsPageMarkerHelp ) ],
+            apply,
+            FormFields( StudioControls.Text( UiText.PrintedPageLabel ), label, StudioControls.Text( UiText.PageMarkerElementId ), id ) );
     }
 }

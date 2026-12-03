@@ -100,14 +100,14 @@ internal class StudioDialog : Window
     /// The shared dialog shell: the heading section at the top, Cancel and the primary button at the bottom right and the
     /// fields scrolling between them inside the same side insets.
     /// </summary>
-    protected DockPanel ScrollingForm( IEnumerable<Control> heading, Button primary, Control fields )
+    protected DockPanel ScrollingForm( IEnumerable<Control> heading, Button primary, Control fields, params Button[] secondary )
     {
         var top = new StackPanel
         {
             Classes = { "studio-dialog-panel" }
         };
         top.Children.AddRange( heading );
-        var actions = StudioControls.Row( CancelButton(), primary );
+        var actions = StudioControls.Row( [ .. secondary, CancelButton(), primary ] );
         actions.Classes.Add( "studio-dialog-actions" );
         actions.Classes.Add( "studio-dialog-shell-actions" );
         return new DockPanel
@@ -124,6 +124,17 @@ internal class StudioDialog : Window
                 }
             }
         };
+    }
+
+    /// <summary>A column of labels and fields for the scrolling part of the shared shell.</summary>
+    protected static StackPanel FormFields( params Control[] fields )
+    {
+        var form = new StackPanel
+        {
+            Classes = { "studio-dialog-form" }
+        };
+        form.Children.AddRange( fields );
+        return form;
     }
 
     /// <summary>A named button that runs <paramref name="action"/> inside the dialog.</summary>

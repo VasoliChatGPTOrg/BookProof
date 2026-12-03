@@ -116,8 +116,7 @@ internal sealed partial class GuiSuite
             double Right( Visual visual ) => visual.TranslatePoint( new( visual.Bounds.Width, 0 ), dialog )!.Value.X;
             void CheckShell( string width )
             {
-                var actions = dialog.GetVisualDescendants().OfType<StackPanel>().Single( panel => panel.Classes.Contains( "studio-dialog-shell-actions" ) );
-                var buttons = actions.Children.OfType<Button>().ToArray();
+                var ( actions, buttons ) = ShellActions( dialog );
                 Check( buttons.Length == 2 && buttons[ 0 ].IsCancel && buttons[ 1 ].IsDefault && buttons[ 1 ].Classes.Contains( "studio-primary" ), $"{name}: the actions are not Cancel and then the primary button" );
                 Check( Math.Abs( Right( actions ) - ( dialog.ClientSize.Width - inset ) ) < 1 && Left( actions ) >= inset - 1,
                     $"{name} at {width} width: the actions are not right-aligned inside the inset" );

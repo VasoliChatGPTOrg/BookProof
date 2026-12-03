@@ -41,7 +41,6 @@ internal sealed class SourceLineDialog : StudioDialog
             Classes = { "studio-primary" }
         };
         Register( go.Name!, go );
-        var cancel = CancelButton();
         go.Click += ( _, _ ) =>
         {
             if ( line.Value is not null && column.Value is not null )
@@ -56,25 +55,7 @@ internal sealed class SourceLineDialog : StudioDialog
             MaxLines = 1
         };
         Describe( file, path );
-        Content = new StackPanel
-        {
-            Classes = { "studio-dialog-panel" },
-            Children =
-            {
-                file,
-                new TextBlock
-                {
-                    Text = UiText.Line
-                },
-                line,
-                new TextBlock
-                {
-                    Text = UiText.Column
-                },
-                column,
-                StudioControls.Row( cancel, go )
-            }
-        };
+        Content = ScrollingForm( [ file ], go, FormFields( StudioControls.Text( UiText.Line ), line, StudioControls.Text( UiText.Column ), column ) );
         Opened += ( _, _ ) => line.Focus();
     }
 }

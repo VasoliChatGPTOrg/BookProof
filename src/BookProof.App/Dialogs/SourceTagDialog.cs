@@ -22,7 +22,6 @@ internal sealed class SourceTagDialog : StudioDialog
             IsDefault = true,
             Classes = { "studio-primary" }
         };
-        var cancel = CancelButton();
         apply.Click += ( _, _ ) =>
         {
             if ( tag.SelectedItem is string name )
@@ -30,16 +29,6 @@ internal sealed class SourceTagDialog : StudioDialog
                 Close( name );
             }
         };
-        Content = new StackPanel
-        {
-            Classes = { "studio-dialog-panel", "studio-dialog-panel-loose" },
-            Children =
-            {
-                DialogTitle( Title ),
-                WrappedText( wrap ? UiText.WrapSelectionHelp : UiText.RenameElementHelp ),
-                tag,
-                StudioControls.Row( cancel, apply )
-            }
-        };
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( wrap ? UiText.WrapSelectionHelp : UiText.RenameElementHelp ) ], apply, FormFields( tag ) );
     }
 }

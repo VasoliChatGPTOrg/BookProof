@@ -28,17 +28,6 @@ internal sealed class PasteDialog : StudioDialog
             IsDefault = true
         };
         apply.Click += ( _, _ ) => Close( ( ( DialogOption<PasteMode> ) modes.SelectedItem! ).Value );
-        Content = new StackPanel
-        {
-            Classes = { "studio-dialog-panel", "studio-dialog-panel-loose" },
-            Children =
-            {
-                DialogTitle( UiText.PasteWithOptions ),
-                WrappedText( UiText.PasteSanitizationHelp ),
-                modes,
-                preview,
-                StudioControls.Row( CancelButton(), apply )
-            }
-        };
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.PasteSanitizationHelp ) ], apply, FormFields( modes, preview ) );
     }
 }

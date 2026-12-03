@@ -170,10 +170,10 @@ internal sealed partial class GuiSuite
             var language = Open( new LanguageDialog( "chapter.xhtml", SourceLanguage.Describe( source, offset, offset ), true ) );
             Check( Classed<StackPanel>( language, "studio-dialog-fields" ).Margin == Inset( "LanguageDialog.FieldsInset" ) && Classed<StackPanel>( language, "studio-dialog-actions" ).Margin == Inset( "Dialog.ActionsInset" ) );
             var view = Open( new SourceViewDialog( new( 13, 1, false ) ) );
-            var viewFields = Classed<StackPanel>( view, "studio-dialog-fields" );
-            Check( viewFields.Margin == Inset( "Dialog.FieldsInset" ) && viewFields.Spacing == StudioLayout.Number( "Dialog.FieldsGap" ) );
+            var viewFields = Classed<StackPanel>( view, "studio-dialog-form" );
+            Check( viewFields.Spacing == StudioLayout.Number( "Dialog.FormGap" ) && Classed<ScrollViewer>( view, "studio-dialog-scroll" ).Padding == Inset( "Dialog.ScrollInset" ) );
             var tag = Open( new SourceTagDialog( true ) );
-            Check( Classed<StackPanel>( tag, "studio-dialog-panel" ).Spacing == StudioLayout.Number( "Dialog.LoosePanelGap" ) && Classed<TextBlock>( tag, "studio-dialog-title" ).FontSize == StudioLayout.Number( "Dialog.Title.FontSize" ) );
+            Check( Classed<StackPanel>( tag, "studio-dialog-panel" ).Spacing == StudioLayout.Number( "Dialog.PanelGap" ) && Classed<TextBlock>( tag, "studio-dialog-title" ).FontSize == StudioLayout.Number( "Dialog.Title.FontSize" ) );
             var presentation = Open( new PresentationDialog( new(), 1 ) );
             Check( Classed<Grid>( presentation, "studio-dialog-pair" ).ColumnSpacing == StudioLayout.Number( "PresentationDialog.Pair.ColumnGap" ) && Classed<TextBlock>( presentation, "studio-dialog-title-large" ).FontSize == StudioLayout.Number( "Dialog.LargeTitle.FontSize" ) );
             var style = Open( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ) );
@@ -190,6 +190,30 @@ internal sealed partial class GuiSuite
             finally
             {
                 Application.Current!.Resources.Remove( titleKey );
+            }
+            owner.CloseTestSession();
+        } );
+        Test( "Source and insertion dialogs share the dialog shell with right-aligned actions and scrolling fields",
+            () =>
+        {
+            var owner = OpenStudio();
+            ( string Role, Func<Window> Create )[] cases = [
+                ( "tag", () => new SourceTagDialog( true ) ),
+                ( "view", () => new SourceViewDialog( new( 13, 1, false ) ) ),
+                ( "line", () => new SourceLineDialog( "chapter.xhtml", [ 20, 30 ], new( 1, 1 ) ) ),
+                ( "link", () => new SourceLinkDialog( new( new( false, "" ), [ "chapter.xhtml#a" ], true ) ) ),
+                ( "page marker", () => new BookProof.App.Dialogs.Pages.PageMarkerDialog( new( false, "12", "page-12" ), true ) )
+            ];
+            foreach ( var ( role, create ) in cases )
+            {
+                var dialog = Track( create() );
+                dialog.Show( owner );
+                Dispatcher.UIThread.RunJobs();
+                var ( actions, buttons ) = ShellActions( dialog );
+                Check( actions.HorizontalAlignment == Avalonia.Layout.HorizontalAlignment.Right && buttons[ ^ 1 ].IsDefault && buttons[ ^ 2 ].IsCancel,
+                    role + " does not end with Cancel and its primary action at the right." );
+                Check( dialog.GetVisualDescendants().OfType<ScrollViewer>().Any( viewer => viewer.Classes.Contains( "studio-dialog-scroll" ) ), role + " fields do not scroll inside the shell." );
+                dialog.Close();
             }
             owner.CloseTestSession();
         } );

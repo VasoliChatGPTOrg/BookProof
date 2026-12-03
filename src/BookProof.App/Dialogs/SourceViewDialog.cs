@@ -101,7 +101,6 @@ internal sealed class SourceViewDialog : StudioDialog
             IsDefault = true,
             Classes = { "studio-primary" }
         } );
-        var cancel = CancelButton();
         apply.Click += ( _, _ ) =>
         {
             if ( font.Value is not null && zoom.Value is not null )
@@ -118,50 +117,39 @@ internal sealed class SourceViewDialog : StudioDialog
                     matching.IsChecked == true ) );
             }
         };
-        var fields = new ScrollViewer
+        var fields = new StackPanel
         {
-            Content = new StackPanel
+            Classes = { "studio-dialog-form" },
+            Children =
             {
-                Classes = { "studio-dialog-fields" },
-                Children =
+                new TextBlock
                 {
-                    new TextBlock
-                    {
-                        Text = UiText.CodeFontSizeActiveResource
-                    },
-                    font,
-                    new TextBlock
-                    {
-                        Text = UiText.CodeScaleMultipliesDocumentZoom
-                    },
-                    zoom,
-                    new TextBlock
-                    {
-                        Text = UiText.SplitLayoutActiveBookSource
-                    },
-                    layout,
-                    wrap,
-                    new TextBlock
-                    {
-                        Text = UiText.IndentationColumnsTabShiftTabEditTheDraft
-                    },
-                    indent,
-                    spaces,
-                    folding,
-                    guides,
-                    matching,
-                    overview
-                }
+                    Text = UiText.CodeFontSizeActiveResource
+                },
+                font,
+                new TextBlock
+                {
+                    Text = UiText.CodeScaleMultipliesDocumentZoom
+                },
+                zoom,
+                new TextBlock
+                {
+                    Text = UiText.SplitLayoutActiveBookSource
+                },
+                layout,
+                wrap,
+                new TextBlock
+                {
+                    Text = UiText.IndentationColumnsTabShiftTabEditTheDraft
+                },
+                indent,
+                spaces,
+                folding,
+                guides,
+                matching,
+                overview
             }
         };
-        var actions = StudioControls.Row( cancel, apply );
-        actions.Classes.Add( "studio-dialog-actions" );
-        actions.HorizontalAlignment = HorizontalAlignment.Right;
-        Grid.SetRow( actions, 1 );
-        Content = new Grid
-        {
-            RowDefinitions = new( "*,Auto" ),
-            Children = { fields, actions }
-        };
+        Content = ScrollingForm( [ DialogTitle( Title ) ], apply, fields );
     }
 }

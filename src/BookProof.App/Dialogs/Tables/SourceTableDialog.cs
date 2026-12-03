@@ -59,22 +59,13 @@ internal sealed class SourceTableDialog : StudioDialog
             Classes = { "studio-primary" }
         };
         apply.Click += ( _, _ ) => Apply();
-        Content = new StackPanel
-        {
-            Classes = { "studio-dialog-panel", "studio-dialog-panel-loose" },
-            Children =
-            {
-                DialogTitle( UiText.InsertOrEditTable ),
-                WrappedText( target.Existing ? UiText.Format( UiText.TableSelectionContext, target.Rows, target.Columns, target.Row + 1, target.Column + 1 ) : UiText.TableInsertionHelp ),
-                WrappedText( UiText.TableEditingHelp ),
-                _operation,
-                size,
-                _headers,
-                caption,
-                _status,
-                StudioControls.Row( CancelButton(), apply )
-            }
-        };
+        Content = ScrollingForm( [
+            DialogTitle( Title ),
+            WrappedText( target.Existing ? UiText.Format( UiText.TableSelectionContext, target.Rows, target.Columns, target.Row + 1, target.Column + 1 ) : UiText.TableInsertionHelp ),
+            WrappedText( UiText.TableEditingHelp )
+            ],
+            apply,
+            FormFields( _operation, size, _headers, caption, _status ) );
         ShowFields();
     }
 

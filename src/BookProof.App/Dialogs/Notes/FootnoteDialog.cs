@@ -21,31 +21,13 @@ internal sealed class FootnoteDialog : StudioDialog
             Classes = { "studio-primary" }
         };
         apply.Click += ( _, _ ) => Close( new FootnoteEdit( label.Text ?? "", text.Text ?? "", backlink.Text ?? "" ) );
-        Content = new StackPanel
-        {
-            Classes = { "studio-dialog-panel", "studio-dialog-panel-loose" },
-            Children =
-            {
-                DialogTitle( UiText.InsertOrEditFootnote ),
-                WrappedText( canSet ? UiText.FootnoteEditingHelp : UiText.ProfileDisallowsFootnoteHelp ),
-                WrappedText( UiText.Format( UiText.FootnoteTargetContext, target.ReferencePath, target.NotePath, target.References ) ),
-                new TextBlock
-                {
-                    Text = UiText.FootnoteReferenceLabel
-                },
-                label,
-                new TextBlock
-                {
-                    Text = UiText.FootnoteBodyText
-                },
-                text,
-                new TextBlock
-                {
-                    Text = UiText.FootnoteBacklinkLabel
-                },
-                backlink,
-                StudioControls.Row( CancelButton(), apply )
-            }
-        };
+        Content = ScrollingForm( [
+            DialogTitle( Title ),
+            WrappedText( canSet ? UiText.FootnoteEditingHelp : UiText.ProfileDisallowsFootnoteHelp ),
+            WrappedText( UiText.Format( UiText.FootnoteTargetContext, target.ReferencePath, target.NotePath, target.References ) )
+            ],
+            apply,
+            FormFields( StudioControls.Text( UiText.FootnoteReferenceLabel ), label, StudioControls.Text( UiText.FootnoteBodyText ), text,
+                StudioControls.Text( UiText.FootnoteBacklinkLabel ), backlink ) );
     }
 }

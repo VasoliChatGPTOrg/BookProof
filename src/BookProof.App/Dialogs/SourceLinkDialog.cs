@@ -40,22 +40,10 @@ internal sealed class SourceLinkDialog : StudioDialog
         };
         apply.Click += ( _, _ ) => Close( new LinkEdit( href.Text ?? "" ) );
         remove.Click += ( _, _ ) => Close( new LinkEdit( "", Remove: true ) );
-        Content = new StackPanel
-        {
-            Classes = { "studio-dialog-panel", "studio-dialog-panel-loose" },
-            Children =
-            {
-                DialogTitle( Title ),
-                WrappedText( request.CanSet ? UiText.LinkEditingHelp : UiText.ProfileDisallowsLinksHelp ),
-                new TextBlock
-                {
-                    Text = UiText.LinkReference
-                },
-                href,
-                targets,
-                StudioControls.Row( remove, CancelButton(), apply )
-            }
-        };
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( request.CanSet ? UiText.LinkEditingHelp : UiText.ProfileDisallowsLinksHelp ) ],
+            apply,
+            FormFields( StudioControls.Text( UiText.LinkReference ), href, targets ),
+            remove );
         Opened += ( _, _ ) => href.Focus();
     }
 }
