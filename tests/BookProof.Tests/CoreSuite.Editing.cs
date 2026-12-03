@@ -67,7 +67,7 @@ internal sealed partial class CoreSuite
             Check( outline.Count == 3 );
             Check( outline[ 0 ].Offset == source.IndexOf( "<h1>Ćirilica", StringComparison.Ordinal ) );
             Check( outline[ 1 ].Offset == source.LastIndexOf( "<h1>Ćirilica", StringComparison.Ordinal ) );
-            Check( source[ outline[ 2 ].Offset .. ].StartsWith( "<p id='p2'" ) );
+            Check( source[ outline[ 2 ].Offset .. ].StartsWith( "<p id='p2'", StringComparison.Ordinal ) );
             Check( outline[ 2 ].Id == "p2" );
             return Task.CompletedTask;
         } );
@@ -386,7 +386,7 @@ internal sealed partial class CoreSuite
                 Check( target.Name.LocalName == style.Tag && target.Descendants().Any( e => e.Name.LocalName == "em" ) );
                 Check( target.Descendants().Any( e => ( string? ) e.Attribute( "href" ) == "#target" ) && target.Descendants().Any( e => ( string? ) e.Attribute( "id" ) == "page7" ) );
                 var classes = ( ( string? ) target.Attribute( "class" ) )!.Split( ' ' );
-                Check( classes.Contains( "prose" ) && classes.Contains( "keep" ) && classes.Count( c => c.StartsWith( "bp-" ) ) == 1 );
+                Check( classes.Contains( "prose" ) && classes.Contains( "keep" ) && classes.Count( c => c.StartsWith( "bp-", StringComparison.Ordinal ) ) == 1 );
                 Check( !xml.Descendants().Any( e => e.Attribute( "style" ) is not null ) );
                 Check( TextProjection.Build( session.Project.After!, new CompareOptions() ).Text == text,
                     style.Id + " changed projection: " + System.Text.Json.JsonSerializer.Serialize( TextProjection.Build( session.Project.After!, new CompareOptions() ).Text ) + " vs " + System.Text.Json.JsonSerializer.Serialize( text ) );
@@ -511,7 +511,7 @@ internal sealed partial class CoreSuite
             Check( BookStyles.Catalog( book ).Single( s => s.Id == "class:prose" ).Properties[ "font-size" ] == "18pt" );
             await session.ModifyStyleAsync( BookStyles.Copy( BookStyles.Defaults[ 0 ] ) );
             var updated = Encoding.UTF8.GetString( session.Project.After!.Resources[ path ].AsSpan() );
-            Check( updated.StartsWith( "/* BookProof named styles v2" ) && updated.Contains( "p.prose {" ) && updated.Contains( "p.bp-body {" ) );
+            Check( updated.StartsWith( "/* BookProof named styles v2", StringComparison.Ordinal ) && updated.Contains( "p.prose {" ) && updated.Contains( "p.bp-body {" ) );
         } );
     }
 }

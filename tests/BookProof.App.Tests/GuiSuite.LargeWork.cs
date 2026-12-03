@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text;
 
 namespace Vipl.BookProof.App.Tests;
@@ -40,15 +41,15 @@ internal sealed partial class GuiSuite
         foreach ( var ( body, index ) in objects.Select( ( body, index ) => ( body, index ) ) )
         {
             offsets.Add( output.Length );
-            output.Append( $"{index + 1} 0 obj\n{body}\nendobj\n" );
+            output.Append( CultureInfo.InvariantCulture, $"{index + 1} 0 obj\n{body}\nendobj\n" );
         }
         var table = output.Length;
-        output.Append( $"xref\n0 {objects.Count + 1}\n0000000000 65535 f \n" );
+        output.Append( CultureInfo.InvariantCulture, $"xref\n0 {objects.Count + 1}\n0000000000 65535 f \n" );
         foreach ( var offset in offsets )
         {
-            output.Append( $"{offset:D10} 00000 n \n" );
+            output.Append( CultureInfo.InvariantCulture, $"{offset:D10} 00000 n \n" );
         }
-        output.Append( $"trailer\n<< /Size {objects.Count + 1} /Root 1 0 R >>\nstartxref\n{table}\n%%EOF\n" );
+        output.Append( CultureInfo.InvariantCulture, $"trailer\n<< /Size {objects.Count + 1} /Root 1 0 R >>\nstartxref\n{table}\n%%EOF\n" );
         return Encoding.ASCII.GetBytes( output.ToString() );
     }
 

@@ -55,7 +55,7 @@ internal sealed partial class CoreSuite
                 Source = "<html><broken>"
             };
             var validAndBroken = SourceSearch.FindRendered( new[] { input, broken }, "A bold", resources );
-            Check( validAndBroken.Matches.Count == 1 && validAndBroken.SkippedResources.Single().StartsWith( "broken.xhtml:" ) );
+            Check( validAndBroken.Matches.Count == 1 && validAndBroken.SkippedResources.Single().StartsWith( "broken.xhtml:", StringComparison.Ordinal ) );
             var noBlock = input with
             {
                 Source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body>Unsupported direct text</body></html>"
@@ -184,7 +184,7 @@ internal sealed partial class CoreSuite
             catch ( InvalidOperationException )
             {
             }
-            Check( a.Draft == body && b.Draft.EndsWith( "<!-- newer -->" ) );
+            Check( a.Draft == body && b.Draft.EndsWith( "<!-- newer -->", StringComparison.Ordinal ) );
             session.UpdateDraft( b, "<html" );
             plan = session.PreviewReplacement( Hits().Where( hit => hit.Document.Path == a.Path ).ToArray(), "Only" );
             undo = session.ApplyReplacement( plan );
@@ -222,7 +222,7 @@ internal sealed partial class CoreSuite
             catch ( InvalidOperationException )
             {
             }
-            Check( a.Draft.EndsWith( "<!-- typing -->" ) );
+            Check( a.Draft.EndsWith( "<!-- typing -->", StringComparison.Ordinal ) );
         } );
         await Test( "Projection tokenization retains supplementary scalars and never normalizes isolated surrogate halves",
             async () =>

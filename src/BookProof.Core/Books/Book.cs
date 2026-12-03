@@ -176,7 +176,7 @@ public sealed partial class Book
         return new StreamReader( new MemoryStream( bytes ), encoding, true );
     }
 
-    public static bool IsRemote( string value ) => value.StartsWith( "//" ) || ( Uri.TryCreate( value, UriKind.Absolute, out var uri ) && uri.Scheme is not "data" );
+    public static bool IsRemote( string value ) => value.StartsWith( "//", StringComparison.Ordinal ) || ( Uri.TryCreate( value, UriKind.Absolute, out var uri ) && uri.Scheme is not "data" );
 
     public static string ResolvePath( string from, string href )
     {

@@ -389,7 +389,7 @@ public static class BookStyles
     /// <summary>Refuses a name that another style of the catalog already shows, ignoring case.</summary>
     internal static void RequireUniqueName( IReadOnlyList<NamedStyle> catalog, string id, string name )
     {
-        if ( catalog.Any( other => other.Id != id && string.Equals( DisplayName( other ), name, StringComparison.CurrentCultureIgnoreCase ) ) )
+        if ( catalog.Any( other => other.Id != id && string.Equals( DisplayName( other ), name, StringComparison.OrdinalIgnoreCase ) ) )
         {
             throw new BookOperationRefusedException( ErrorText.Format( ErrorText.StyleNameAlreadyUsed, name ) );
         }

@@ -132,7 +132,7 @@ internal sealed partial class GuiSuite
                 WaitForUi( () => queued );
                 Check( !validation.IsCompleted && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].IsEffectivelyEnabled );
                 studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Text = buffer.Draft + "<!-- typed during validation -->";
-                Check( buffer.Modified && buffer.Draft.EndsWith( "<!-- typed during validation -->" ) && analysis.ValidationRuns == before );
+                Check( buffer.Modified && buffer.Draft.EndsWith( "<!-- typed during validation -->", StringComparison.Ordinal ) && analysis.ValidationRuns == before );
             }
             finally
             {
@@ -152,7 +152,7 @@ internal sealed partial class GuiSuite
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var valid = buffer.Draft;
             studio.Session.UpdateDraft( buffer, "<html><broken>" );
-            Check( scope.Text!.Contains( "Drafts not validated" ) && scope.Text.Contains( "1 invalid" ) && summary.Text!.StartsWith( "Drafts not validated" ) && scope.Classes.Contains( "studio-validation-stale" ) );
+            Check( scope.Text!.Contains( "Drafts not validated" ) && scope.Text.Contains( "1 invalid" ) && summary.Text!.StartsWith( "Drafts not validated", StringComparison.Ordinal ) && scope.Classes.Contains( "studio-validation-stale" ) );
             Execute( studio, "validation" );
             Check( scope.Text!.Contains( "Drafts not validated" ) && buffer.Draft == "<html><broken>" );
             if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
@@ -281,7 +281,7 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
             var scope = Find<TextBlock>( studio, "StudioValidationScope" );
             var summary = Find<TextBlock>( studio, "StudioInspectorValidation" );
-            Check( scope.Text!.StartsWith( "Validation failed" ) && scope.Text.Contains( "AllowedElements" ) && !scope.Text.Contains( "0 errors" ) && summary.Text == "Validation failed · results unavailable" && Find<TextBlock>( studio, "StudioProblemCounts" ).Text == "Validation failed · results unavailable" );
+            Check( scope.Text!.StartsWith( "Validation failed", StringComparison.Ordinal ) && scope.Text.Contains( "AllowedElements" ) && !scope.Text.Contains( "0 errors" ) && summary.Text == "Validation failed · results unavailable" && Find<TextBlock>( studio, "StudioProblemCounts" ).Text == "Validation failed · results unavailable" );
             Check( Find<ListBox>( studio, "StudioProblems" ).ItemCount == 0 && studio.Commands[ "export" ].All( c => !c.IsEnabled ) && studio.SearchCommandsFor( "export" ).Single( c => c.Id == "export" ).DisabledReason!.Contains( "Validation failed" ) );
             studio.Session.ChangeValidationProfile( new ValidationProfile() );
             Execute( studio, "validation" );
@@ -333,7 +333,7 @@ internal sealed partial class GuiSuite
             var draft = buffer.Draft;
             RunFind( studio, "Revision draft target", 1 );
             Check( results.ItemCount == 2 && results.Items.OfType<FindPanelResult>().All( r => r.Target is SourceSearchMatch { Document: { Side: BookSide.Revision, Path: "second.xhtml" } } ) );
-            Check( studio.State.ActiveSide == BookSide.Original && Find<TextBlock>( studio, "StudioFindStatus" ).Text!.StartsWith( "Revision EPUB" ) );
+            Check( studio.State.ActiveSide == BookSide.Original && Find<TextBlock>( studio, "StudioFindStatus" ).Text!.StartsWith( "Revision EPUB", StringComparison.Ordinal ) );
             Execute( studio, "find-next" );
             editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
             Check( !editor.IsReadOnly && editor.Text.Substring( editor.SelectionStart, editor.SelectionLength ) == "Revision draft target" && buffer.Modified && buffer.Draft == draft && studio.State.Scope == BookViewScope.CurrentHtml );
@@ -478,7 +478,7 @@ internal sealed partial class GuiSuite
             var draft = buffer.Draft;
             Execute( studio, "view-design" );
             studio.UpdateLayout();
-            var edit = studio.EditorHost.GetVisualDescendants().OfType<TextBox>().Single( t => t.IsVisible && t.Text?.StartsWith( "Pending target inline anchor" ) == true );
+            var edit = studio.EditorHost.GetVisualDescendants().OfType<TextBox>().Single( t => t.IsVisible && t.Text?.StartsWith( "Pending target inline anchor", StringComparison.Ordinal ) == true );
             Check( edit.IsKeyboardFocusWithin && edit.CaretIndex == semantic.Active.TextOffset && Math.Min( edit.SelectionStart, edit.SelectionEnd ) == semantic.Active.TextOffset );
             Execute( studio, "view-code" );
             editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
@@ -571,7 +571,7 @@ internal sealed partial class GuiSuite
             studio.ActivateBookSource( BookSide.Original, "second.xhtml" );
             Pump( studio.RefreshLiveAsync() );
             Execute( studio, "mode-edit" );
-            Check( studio.State.ActiveSide == BookSide.Revision && studio.DocumentStatus.Text!.StartsWith( "Revision" ) && ( ( Grid ) studio.EditorHost.Content! ).ColumnDefinitions.Count == 1 );
+            Check( studio.State.ActiveSide == BookSide.Revision && studio.DocumentStatus.Text!.StartsWith( "Revision", StringComparison.Ordinal ) && ( ( Grid ) studio.EditorHost.Content! ).ColumnDefinitions.Count == 1 );
             studio.CloseTestSession();
         } );
     }

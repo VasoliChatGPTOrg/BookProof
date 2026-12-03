@@ -1,3 +1,5 @@
+using CultureInfo = System.Globalization.CultureInfo;
+
 namespace Vipl.BookProof.Tests;
 
 internal sealed partial class CoreSuite
@@ -468,7 +470,7 @@ internal sealed partial class CoreSuite
                 "book.xhtml",
                 "versioned-calibration",
                 region,
-                DateTimeOffset.Parse( "2026-11-16T12:00:00Z" ),
+                DateTimeOffset.Parse( "2026-11-16T12:00:00Z", CultureInfo.InvariantCulture ),
                 TextScope.All );
             var defaults = new ValidationProfile();
             var project = new ReviewProject
@@ -1151,7 +1153,7 @@ internal sealed partial class CoreSuite
                     catch ( InvalidDataException ex )
                     {
                         rejected = true;
-                        Check( ex.Message.Length > 30 && ( !kind.Equals( "future" ) || ex.Message.Contains( "999" ) && ex.Message.Contains( "versions 1 and 2" ) ), ex.Message );
+                        Check( ex.Message.Length > 30 && ( kind != "future" || ex.Message.Contains( "999" ) && ex.Message.Contains( "versions 1 and 2" ) ), ex.Message );
                     }
                     Check( rejected && ( await File.ReadAllBytesAsync( path ) ).SequenceEqual( original ), kind );
                 }

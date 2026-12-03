@@ -1,3 +1,5 @@
+using CultureInfo = System.Globalization.CultureInfo;
+
 namespace Vipl.BookProof.Tests;
 
 internal sealed partial class CoreSuite
@@ -80,7 +82,7 @@ internal sealed partial class CoreSuite
             var revision = await ChapterBook( ( "long.xhtml", Chapter( true ) ) );
             var comparison = ComparisonEngine.Compare( original, revision, new CompareOptions() );
             var edited = comparison.Changes.Where( change => change.BeforeText.StartsWith( 'w' ) ).ToArray();
-            Check( edited.Length == edits.Count && edited.All( change => change.AfterText == "x" + change.BeforeText && edits.Contains( int.Parse( change.BeforeText[ 1 .. ] ) ) ),
+            Check( edited.Length == edits.Count && edited.All( change => change.AfterText == "x" + change.BeforeText && edits.Contains( int.Parse( change.BeforeText[ 1 .. ], CultureInfo.InvariantCulture ) ) ),
                 $"The anchored comparison reported {edited.Length} word changes instead of the {edits.Count} edited words" );
             // Myers aligns a repeated passage in one of several minimal ways; any of them adds 50 "changed" and removes 50 "same".
             var repeated = comparison.Changes.Where( change => !change.BeforeText.StartsWith( 'w' ) ).ToArray();

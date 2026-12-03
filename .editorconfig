@@ -85,3 +85,12 @@ dotnet_diagnostic.CA2000.severity = warning
 dotnet_diagnostic.CA2213.severity = warning
 dotnet_code_quality.CA2000.dispose_ownership_transfer_at_constructor = true
 dotnet_code_quality.CA2000.dispose_ownership_transfer_at_method_call = true
+
+# Culture (TD-50): protocol and file-format text names the invariant culture and ordinal comparison; text the user
+# reads names the interface culture. These rules keep every call explicit about which one it means.
+[*.cs]
+dotnet_diagnostic.CA1305.severity = warning
+dotnet_diagnostic.CA1309.severity = warning
+dotnet_diagnostic.CA1310.severity = warning
+dotnet_diagnostic.CA1311.severity = warning
+dotnet_diagnostic.CA1862.severity = warning

@@ -1541,11 +1541,6 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Synchronization.cs",
-    "tokens": 126,
-    "code": ") ; studio . State . ViewFor ( BookSide . Revision , L ) . ActiveSubview = EditorView . Design ; var candidate = studio . EditorHost . GetVisualDescendants ( ) . OfType < Grid > ( ) . First ( c => c . Tag is DocumentLocation { Path : L } && c . Children . OfType < TextBox > ( ) . Any ( t => t . Text ?. StartsWith ( L ) == true ) ) ; scroll . Offset = new ( L , candidate . TranslatePoint ( default , ( Control ) scroll . Content ! ) ! . Value . Y ) ; studio . UpdateLayout ( ) ; Dispatcher . UIThread . RunJobs ( ) ; var"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Synchronization.cs",
     "tokens": 50,
     "code": "studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( NavigationBook ( ) ) ; Execute ( studio , L ) ; studio . ActivateBookSource ( BookSide . Revision , L ) ; Execute ( studio , L"
   },
@@ -1553,11 +1548,6 @@
     "path": "tests/BookProof.App.Tests/GuiSuite.Synchronization.cs",
     "tokens": 62,
     "code": ") ; Settle ( studio ) ; var block = studio . EditorHost . GetVisualDescendants ( ) . OfType < Grid > ( ) . Single ( c => c . Tag is DocumentLocation { ElementId : L } ) ; var scroll = block . GetVisualAncestors ( ) . OfType < ScrollViewer > ( ) . First ( ) ; var"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Synchronization.cs",
-    "tokens": 126,
-    "code": ") ; studio . State . ViewFor ( BookSide . Revision , L ) . ActiveSubview = EditorView . Design ; var candidate = studio . EditorHost . GetVisualDescendants ( ) . OfType < Grid > ( ) . First ( c => c . Tag is DocumentLocation { Path : L } && c . Children . OfType < TextBox > ( ) . Any ( t => t . Text ?. StartsWith ( L ) == true ) ) ; scroll . Offset = new ( L , candidate . TranslatePoint ( default , ( Control ) scroll . Content ! ) ! . Value . Y ) ; studio . UpdateLayout ( ) ; Dispatcher . UIThread . RunJobs ( ) ; var"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Synchronization.cs",

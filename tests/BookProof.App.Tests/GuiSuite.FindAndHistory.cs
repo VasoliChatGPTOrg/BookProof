@@ -188,7 +188,7 @@ internal sealed partial class GuiSuite
             RunFind( studio, "čaj(?:nik)?", 0 );
             Check( results.ItemCount == 3 && Find<TextBlock>( studio, "StudioFindStatus" ).Text!.Contains( ".NET regex" ) );
             RunFind( studio, "[", 0 );
-            Check( results.ItemCount == 0 && Find<TextBlock>( studio, "StudioFindStatus" ).Text!.StartsWith( "Search failed:" ) && buffer.Draft == draft && buffer.Error is null );
+            Check( results.ItemCount == 0 && Find<TextBlock>( studio, "StudioFindStatus" ).Text!.StartsWith( "Search failed:", StringComparison.Ordinal ) && buffer.Draft == draft && buffer.Error is null );
             regex.IsChecked = false;
             whole.IsChecked = false;
             RunFind( studio, "ć", 0 );

@@ -1,4 +1,5 @@
 using static Vipl.BookProof.Core.InspectionRow;
+using System.Globalization;
 using System.Text.Json;
 
 namespace Vipl.BookProof.Core;
@@ -114,7 +115,7 @@ public static class ValidationReportExport
     {
         var output = new System.Text.StringBuilder();
         output.AppendLine( ErrorText.ValidationReportTitle );
-        output.AppendLine( $"{report.RevisionName} · {report.Scope}" );
+        output.AppendLine( CultureInfo.InvariantCulture, $"{report.RevisionName} · {report.Scope}" );
         output.AppendLine( ErrorText.Format( ErrorText.ValidationReportSnapshot, report.ValidatedAtUtc, report.CapturedProjectVersion, report.AtExport.CurrentProjectVersion ) );
         output.AppendLine( ErrorText.Format( ErrorText.ValidationReportSummary, report.Errors, report.Warnings ) );
         if ( report.AtExport.CommittedResultsStale )
@@ -140,7 +141,7 @@ public static class ValidationReportExport
         }
         foreach ( var finding in report.Findings )
         {
-            output.AppendLine( $"{finding.Severity} · {finding.Rule} · {finding.Location}" );
+            output.AppendLine( CultureInfo.InvariantCulture, $"{finding.Severity} · {finding.Rule} · {finding.Location}" );
             output.AppendLine( finding.Message );
             if ( !string.IsNullOrWhiteSpace( finding.Detail ) )
             {

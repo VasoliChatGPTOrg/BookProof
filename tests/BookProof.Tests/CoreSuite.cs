@@ -62,6 +62,7 @@ internal sealed partial class CoreSuite
         await BookThemeChecks();
         await StyleOptimizationChecks();
         await SuppressionScopeChecks();
+        await CultureIndependenceChecks();
         await ParagraphCommandChecks();
         await DraftPolicyChecks();
         await LargeBookChecks();

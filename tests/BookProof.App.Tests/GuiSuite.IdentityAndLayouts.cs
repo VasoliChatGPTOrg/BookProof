@@ -149,7 +149,7 @@ internal sealed partial class GuiSuite
             var source = buffer.Draft;
             studio.Session.UpdateDraft( buffer, source + "<!-- visible draft -->" );
             var tab = studio.DocumentTabs.Items.OfType<TabItem>().Single( item => item.Tag is BookSide.Revision );
-            Check( tab.Classes.Contains( "studio-draft" ) && ( ( TextBlock ) tab.Header! ).Text!.EndsWith( " ●" ) && Avalonia.Automation.AutomationProperties.GetHelpText( tab )!.Contains( "Unapplied draft" ) );
+            Check( tab.Classes.Contains( "studio-draft" ) && ( ( TextBlock ) tab.Header! ).Text!.EndsWith( " ●", StringComparison.Ordinal ) && Avalonia.Automation.AutomationProperties.GetHelpText( tab )!.Contains( "Unapplied draft" ) );
             var sibling = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             studio.Session.UpdateDraft( sibling, "<invalid" );
             Check( Header( BookSide.Revision ).Classes.Contains( "studio-active-source" ) && Header( BookSide.Revision ).BorderThickness.Bottom == 2 && Header( BookSide.Revision ).Classes.Contains( "studio-read-only" ) == false,

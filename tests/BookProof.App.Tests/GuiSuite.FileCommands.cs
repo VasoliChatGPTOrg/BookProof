@@ -514,7 +514,7 @@ internal sealed partial class GuiSuite
             Check( tree.SelectedItem is TreeViewItem { Tag: ExplorerResource { Path: "cover.png" } } && details.IsVisible );
             tree.SelectedItem = TreeNodes( tree ).Single( n => n.Tag is DocumentLocation { Path: "invalid.css", SourceOffset: null } );
             Dispatcher.UIThread.RunJobs();
-            Check( studio.GlobalStatus.Text!.StartsWith( "Could not open resource:" ) && studio.State.ActivePath == "book.xhtml" && buffer.Draft == draft && !studio.Session.Buffers.Any( b => b.Path == "invalid.css" ) );
+            Check( studio.GlobalStatus.Text!.StartsWith( "Could not open resource:", StringComparison.Ordinal ) && studio.State.ActivePath == "book.xhtml" && buffer.Draft == draft && !studio.Session.Buffers.Any( b => b.Path == "invalid.css" ) );
             if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
             {
                 Directory.CreateDirectory( captures );

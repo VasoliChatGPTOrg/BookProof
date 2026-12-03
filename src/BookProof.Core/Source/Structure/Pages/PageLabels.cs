@@ -49,15 +49,20 @@ public static partial class PageLabels
         if ( RomanValue( label ) is { } value && value < MaximumRoman )
         {
             var next = Roman( value + 1 );
-            return label == label.ToUpperInvariant() ? next.ToUpperInvariant() : next;
+            return HasNoLowercase( label ) ? next.ToUpperInvariant() : next;
         }
 
         return null;
     }
 
+    /// <summary>Whether a label keeps one letter case, as a Roman page numeral is written either in capitals or in small letters.</summary>
+    private static bool HasNoLowercase( string label ) => !label.Any( char.IsLower );
+
+    private static bool HasNoUppercase( string label ) => !label.Any( char.IsUpper );
+
     private static int? RomanValue( string label )
     {
-        if ( label.Length == 0 || !( label == label.ToLowerInvariant() || label == label.ToUpperInvariant() ) )
+        if ( label.Length == 0 || !( HasNoUppercase( label ) || HasNoLowercase( label ) ) )
             return null;
         var lower = label.ToLowerInvariant();
         var value = 0;

@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -49,7 +51,7 @@ internal sealed partial class GuiSuite
             Check( offsets.Count >= 3 && Math.Abs( follower.Offset.Y - target ) < 1
                 && steps.All( step => step <= follower.Viewport.Height * SyncScrollAnimator.MaximumStepViewportShare + 1 )
                 && offsets.Zip( offsets.Skip( 1 ), ( from, to ) => Math.Sign( to - from ) ).Distinct().Count( sign => sign != 0 ) <= 1,
-                $"The follower did not glide onto its target: {string.Join( ", ", offsets.Select( offset => offset.ToString( "0" ) ) )} → target {target:0}" );
+                $"The follower did not glide onto its target: {string.Join( ", ", offsets.Select( offset => offset.ToString( "0", CultureInfo.InvariantCulture ) ) )} → target {target:0}" );
 
             Execute( studio, "sync-smooth" );
             offsets.Clear();
@@ -57,7 +59,7 @@ internal sealed partial class GuiSuite
             leader.Offset = new( 0, leader.Viewport.Height * .5 );
             SettleSynchronization( studio );
             Check( !studio.State.SmoothSync && offsets.Count == 1 && OnTarget( studio, follower ),
-                $"Without smooth synchronization the follower did not show its target at once: {string.Join( ", ", offsets.Select( offset => offset.ToString( "0" ) ) )}" );
+                $"Without smooth synchronization the follower did not show its target at once: {string.Join( ", ", offsets.Select( offset => offset.ToString( "0", CultureInfo.InvariantCulture ) ) )}" );
         } );
 
         SmoothSyncTest( "Locked synchronization moves the follower while the leader keeps scrolling",

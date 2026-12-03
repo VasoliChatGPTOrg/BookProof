@@ -34,7 +34,7 @@ internal static class StyleLibraryImport
         var catalog = BookStyles.Catalog( book );
         return [ .. library.Styles.Select( style => new StyleImportEntry( style,
             catalog.FirstOrDefault( existing => existing.Id == style.Id ),
-            catalog.FirstOrDefault( existing => existing.Id != style.Id && string.Equals( BookStyles.DisplayName( existing ), BookStyles.DisplayName( style ), StringComparison.CurrentCultureIgnoreCase ) ),
+            catalog.FirstOrDefault( existing => existing.Id != style.Id && string.Equals( BookStyles.DisplayName( existing ), BookStyles.DisplayName( style ), StringComparison.OrdinalIgnoreCase ) ),
             catalog.FirstOrDefault( existing => existing.Id != style.Id && existing.ClassName == style.ClassName ) ) ) ];
     }
 

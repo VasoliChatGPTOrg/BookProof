@@ -102,7 +102,7 @@ public static partial class SourceIndex
         foreach ( var item in elements.Where( element => NoteSemantics.HasType( element.Types, EntryType ) ) )
         {
             var termElement = elements.FirstOrDefault( element => element.Start > item.Start && element.End <= item.End && NoteSemantics.HasType( element.Types, TermType ) );
-            if ( termElement is null || !string.Equals( Clean( source[ termElement.OpenEnd .. termElement.CloseStart ] ).Normalize( NormalizationForm.FormC ), key, StringComparison.CurrentCultureIgnoreCase ) )
+            if ( termElement is null || !string.Equals( Clean( source[ termElement.OpenEnd .. termElement.CloseStart ] ).Normalize( NormalizationForm.FormC ), key, StringComparison.OrdinalIgnoreCase ) )
                 continue;
             return new( item, elements.Count( element => element.Start > item.Start && element.End <= item.End && NoteSemantics.HasType( element.Types, LocatorType ) ) );
         }

@@ -1,3 +1,4 @@
+using System.Globalization;
 using Avalonia.Media;
 using Avalonia.Automation;
 
@@ -31,7 +32,7 @@ internal sealed partial class GuiSuite
 
         // Fields that follow the book show the book's own numbers, not an empty box.
         var dialog = Open( new(), out var untouched );
-        Check( Shown( Number( dialog, UiText.LineSpacing ) ) == 1.5.ToString( "0.0" ) && Shown( Number( dialog, UiText.PaperWidth ) ) == "900" && Shown( Number( dialog, UiText.ReadingMargins ) ) == "30",
+        Check( Shown( Number( dialog, UiText.LineSpacing ) ) == 1.5.ToString( "0.0", CultureInfo.InvariantCulture ) && Shown( Number( dialog, UiText.PaperWidth ) ) == "900" && Shown( Number( dialog, UiText.ReadingMargins ) ) == "30",
             "A followed field does not show the book's value: " + string.Join( " | ", Labels.Select( label => Shown( Number( dialog, label ) ) ) ) );
         Check( Labels.All( label => Follows( dialog, label ).IsChecked == true ), "A field of the default preferences does not follow the book" );
         var sample = dialog.GetVisualDescendants().OfType<StackPanel>().Single( panel => panel.Classes.Contains( "studio-reading-sample" ) );

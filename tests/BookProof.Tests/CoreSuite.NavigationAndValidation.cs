@@ -511,8 +511,8 @@ internal sealed partial class CoreSuite
             var outline = Book.GetSourceOutline( source );
             var pages = outline.Where( m => m.Kind == SourceLandmarkKind.PrintedPage ).ToArray();
             Check( pages.Length == 2 && pages[ 0 ] is { Id: null, PrintedLabel: "vii" } && pages[ 0 ].Label == "EPUB page vii" );
-            Check( pages[ 1 ].Label == "EPUB page 42 · #numbered" && source[ pages[ 0 ].Offset .. ].StartsWith( "<span role=" ) );
-            Check( outline.Single( m => m.Kind == SourceLandmarkKind.Heading ).Label.StartsWith( "h1" ) );
+            Check( pages[ 1 ].Label == "EPUB page 42 · #numbered" && source[ pages[ 0 ].Offset .. ].StartsWith( "<span role=", StringComparison.Ordinal ) );
+            Check( outline.Single( m => m.Kind == SourceLandmarkKind.Heading ).Label.StartsWith( "h1", StringComparison.Ordinal ) );
             return Task.CompletedTask;
         } );
         await Test( "PDF mapping exposes exact numeric ordinal and unresolved provenance without inventing identities",

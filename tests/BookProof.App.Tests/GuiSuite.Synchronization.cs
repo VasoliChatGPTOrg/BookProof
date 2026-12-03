@@ -209,7 +209,7 @@ internal sealed partial class GuiSuite
                 Pump( studio.ExecuteAsync( flow ) );
                 studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
                 studio.UpdateLayout();
-                var leader = studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( c => c.Tag is DocumentLocation { Side: BookSide.Revision, Path: "second.xhtml" } && c.Children.OfType<SelectableTextBlock>().Any( t => t.Text?.StartsWith( "Paragraph 20:" ) == true || t.Inlines?.OfType<Run>().Any( r => r.Text?.StartsWith( "Paragraph 20:" ) == true ) == true ) );
+                var leader = studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( c => c.Tag is DocumentLocation { Side: BookSide.Revision, Path: "second.xhtml" } && c.Children.OfType<SelectableTextBlock>().Any( t => t.Text?.StartsWith( "Paragraph 20:", StringComparison.Ordinal ) == true || t.Inlines?.OfType<Run>().Any( r => r.Text?.StartsWith( "Paragraph 20:", StringComparison.Ordinal ) == true ) == true ) );
                 var scroll = leader.GetVisualAncestors().OfType<ScrollViewer>().First();
                 scroll.Offset = new( 0, leader.TranslatePoint( default, ( Control ) scroll.Content! )!.Value.Y + leader.Bounds.Height * .3 );
                 SettleSynchronization( studio );
@@ -595,11 +595,7 @@ internal sealed partial class GuiSuite
                 Check( scroll.Offset.Y > 0 && studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).DesignReading?.Location.BlockIndex == studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).CodeReading?.Location.BlockIndex,
                     $"{flowName}: y={scroll.Offset.Y}, code={studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).CodeReading}, design={studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).DesignReading}, mode={studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).ActiveSubview}, offset={code.VerticalOffset}/{code.TextArea.TextView.ScrollOffset.Y}, bounds={code.Bounds}, lines={code.Document.LineCount}, same={ReferenceEquals( code, studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ] )}, height={code.TextArea.TextView.DefaultLineHeight}" );
                 Check( code.IsKeyboardFocusWithin && code.CaretOffset == caret && code.SelectionLength == selection && !studio.Session.HasDrafts );
-                studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).ActiveSubview = EditorView.Design;
-                var candidate = studio.EditorHost.GetVisualDescendants().OfType<Grid>().First( c => c.Tag is DocumentLocation { Path: "second.xhtml" } && c.Children.OfType<TextBox>().Any( t => t.Text?.StartsWith( "Paragraph 25:" ) == true ) );
-                scroll.Offset = new( 0, candidate.TranslatePoint( default, ( Control ) scroll.Content! )!.Value.Y );
-                studio.UpdateLayout();
-                Dispatcher.UIThread.RunJobs();
+                ScrollSecondDesignTo( studio, scroll, "Paragraph 25:" );
                 var mapped = code.TextArea.TextView.GetVisualPosition( new AvaloniaEdit.TextViewPosition( code.Document.GetLineByOffset( code.Text.IndexOf( "Paragraph 25:", StringComparison.Ordinal ) ).LineNumber, 1 ), AvaloniaEdit.Rendering.VisualYPosition.LineMiddle ) - code.TextArea.TextView.ScrollOffset;
                 Check( code.VerticalOffset > 0 && mapped.Y >= 0 && mapped.Y <= code.TextArea.TextView.Bounds.Height, "The semantic target is outside the source viewport" );
                 Check( code.CaretOffset == caret && code.IsKeyboardFocusWithin && code.SelectionLength == selection );
@@ -634,11 +630,7 @@ internal sealed partial class GuiSuite
             studio.UpdateLayout();
             Dispatcher.UIThread.RunJobs();
             Check( Math.Abs( scroll.Offset.Y - initial ) < 1 );
-            studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).ActiveSubview = EditorView.Design;
-            var candidate = studio.EditorHost.GetVisualDescendants().OfType<Grid>().First( c => c.Tag is DocumentLocation { Path: "second.xhtml" } && c.Children.OfType<TextBox>().Any( t => t.Text?.StartsWith( "Paragraph 25:" ) == true ) );
-            scroll.Offset = new( 0, candidate.TranslatePoint( default, ( Control ) scroll.Content! )!.Value.Y );
-            studio.UpdateLayout();
-            Dispatcher.UIThread.RunJobs();
+            ScrollSecondDesignTo( studio, scroll, "Paragraph 25:" );
             var y = scroll.Offset.Y;
             var sourceY = code.VerticalOffset;
             Pump( studio.RefreshLiveAsync() );
@@ -716,5 +708,15 @@ internal sealed partial class GuiSuite
             Check( revised.GetVisualAncestors().OfType<ScrollViewer>().First().Offset.Y > 0 && Math.Abs( ( studio.Views[ BookSide.Original ].CodeScroll?.Offset.Y ?? original.VerticalOffset ) - originalY ) < 1 && Math.Abs( originalScroll.Offset.Y - start ) < 1 && !studio.Session.HasDrafts );
             studio.CloseTestSession();
         } );
+    }
+
+    /// <summary>Shows Design for second.xhtml and scrolls its pane to the editable paragraph that starts with <paramref name="prefix"/>.</summary>
+    private static void ScrollSecondDesignTo( StudioWindow studio, ScrollViewer scroll, string prefix )
+    {
+        studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).ActiveSubview = EditorView.Design;
+        var candidate = studio.EditorHost.GetVisualDescendants().OfType<Grid>().First( c => c.Tag is DocumentLocation { Path: "second.xhtml" } && c.Children.OfType<TextBox>().Any( t => t.Text?.StartsWith( prefix, StringComparison.Ordinal ) == true ) );
+        scroll.Offset = new( 0, candidate.TranslatePoint( default, ( Control ) scroll.Content! )!.Value.Y );
+        studio.UpdateLayout();
+        Dispatcher.UIThread.RunJobs();
     }
 }

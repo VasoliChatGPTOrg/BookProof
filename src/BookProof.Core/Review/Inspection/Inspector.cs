@@ -1,4 +1,5 @@
 using static Vipl.BookProof.Core.InspectionRow;
+using System.Globalization;
 using System.Text.RegularExpressions;
 using AngleSharp.Dom;
 using AngleSharp.Css.Dom;
@@ -324,15 +325,15 @@ public static partial class Inspector
         {
             if ( includeInventory )
             {
-                foreach ( var ( tag, count ) in elements.OrderBy( x => x.Key ) )
+                foreach ( var ( tag, count ) in elements.OrderBy( x => x.Key, StringComparer.Ordinal ) )
                 {
-                    rows.Add( new InspectionRow( "Elements", "<" + tag + ">", count.ToString(), book.Name ) );
+                    rows.Add( new InspectionRow( "Elements", "<" + tag + ">", count.ToString( CultureInfo.InvariantCulture ), book.Name ) );
                 }
 
-                foreach ( var ( name, count ) in classes.OrderBy( x => x.Key ) )
+                foreach ( var ( name, count ) in classes.OrderBy( x => x.Key, StringComparer.Ordinal ) )
                 {
                     var approved = ApprovedClass( name );
-                    rows.Add( new InspectionRow( "Classes", "." + name, count.ToString(), book.Name,
+                    rows.Add( new InspectionRow( "Classes", "." + name, count.ToString( CultureInfo.InvariantCulture ), book.Name,
                         approved ? InformationSeverity : WarningSeverity,
                         approved ? "Allowed by the active profile." : "Not present in AllowedClasses." ) );
                 }
@@ -345,9 +346,9 @@ public static partial class Inspector
 
             if ( !includeInventory )
                 return;
-            foreach ( var ( name, count ) in attributes.OrderBy( x => x.Key ) )
+            foreach ( var ( name, count ) in attributes.OrderBy( x => x.Key, StringComparer.Ordinal ) )
             {
-                rows.Add( new InspectionRow( "Attributes", name, count.ToString(), book.Name ) );
+                rows.Add( new InspectionRow( "Attributes", name, count.ToString( CultureInfo.InvariantCulture ), book.Name ) );
             }
         }
 

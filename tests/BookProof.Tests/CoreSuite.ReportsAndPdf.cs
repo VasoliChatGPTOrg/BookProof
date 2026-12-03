@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace Vipl.BookProof.Tests;
 
 internal sealed partial class CoreSuite
@@ -18,11 +20,11 @@ internal sealed partial class CoreSuite
                 new( "Issues", "Unapproved class", "custom", "book.xhtml · p", "Warning" ),
                 new( "Structure", "p", "view-only detail", "book.xhtml", "Info", "decorated UI must not be serialized" )
             };
-            var snapshot = ValidationReportSnapshot.Capture( book, book, profile, 42, rows, validatedAt: DateTimeOffset.Parse( "2026-11-16T00:00:00+01:00" ) );
+            var snapshot = ValidationReportSnapshot.Capture( book, book, profile, 42, rows, validatedAt: DateTimeOffset.Parse( "2026-11-16T00:00:00+01:00", CultureInfo.InvariantCulture ) );
             rows.Clear();
             var buffer = new SourceBuffer( BookSide.Revision, "book.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body/></html>", false );
             buffer.Update( "<html>UNSAVED_SECRET" );
-            var exported = snapshot.Export( "0.3.0.104", 43, true, true, [ buffer ], DateTimeOffset.Parse( "2026-11-16T01:00:00+01:00" ) );
+            var exported = snapshot.Export( "0.3.0.104", 43, true, true, [ buffer ], DateTimeOffset.Parse( "2026-11-16T01:00:00+01:00", CultureInfo.InvariantCulture ) );
             buffer.Update( "<html>NEWER_SECRET" );
             using var json = System.Text.Json.JsonDocument.Parse( ValidationReportExport.ToJson( exported ) );
             var root = json.RootElement;

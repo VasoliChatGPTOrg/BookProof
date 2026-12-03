@@ -13,7 +13,7 @@ var options = args.Chunk( 2 ).ToDictionary( pair => pair[ 0 ], pair => pair[ 1 ]
 
 var root = Path.GetFullPath( options[ "--root" ] );
 
-var limit = int.Parse( options.GetValueOrDefault( "--line-limit", "40" ) );
+var limit = int.Parse( options.GetValueOrDefault( "--line-limit", "40" ), System.Globalization.CultureInfo.InvariantCulture );
 
 if ( limit < 1 )
 {

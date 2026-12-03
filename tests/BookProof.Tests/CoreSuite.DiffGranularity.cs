@@ -29,7 +29,7 @@ internal sealed partial class CoreSuite
             Check( characters.Changes.Select( change => ( change.BeforeText, change.AfterText ) ).SequenceEqual( [ ( "a", "u" ), ( "ï", "i" ), ( "u", "" ), ( "", "added" ) ] ),
                 "Character granularity split a grapheme or reported whole words: " + string.Join( " | ", characters.Changes.Select( change => change.BeforeText + "→" + change.AfterText ) ) );
             var repeated = characters.Changes[ 0 ];
-            Check( characters.Before.Text.Substring( repeated.BeforeStart - 1, 3 ) == "cat" && repeated.BeforeStart == characters.Before.Text.IndexOf( "cat", characters.Before.Text.IndexOf( "cat" ) + 1 ) + 1,
+            Check( characters.Before.Text.Substring( repeated.BeforeStart - 1, 3 ) == "cat" && repeated.BeforeStart == characters.Before.Text.IndexOf( "cat", characters.Before.Text.IndexOf( "cat", StringComparison.Ordinal ) + 1, StringComparison.Ordinal ) + 1,
                 "The repeated word change did not stay in its own occurrence" );
             Check( words.Changes[ ^ 1 ].Fingerprint == characters.Changes[ ^ 1 ].Fingerprint && words.Changes[ 0 ].Fingerprint != repeated.Fingerprint,
                 "Only changes that read the same at both granularities may share a review identity" );

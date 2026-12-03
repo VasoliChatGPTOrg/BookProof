@@ -169,7 +169,7 @@ public sealed partial class ReviewProject
             var book = await Book.LoadBytesAsync( name, bytes, ct: cancellationToken ).ConfigureAwait( false );
             if ( !book.IsEpub )
             {
-                foreach ( var entry in archive.Entries.Where( entry => entry.FullName.StartsWith( entries.Assets ) && !entry.FullName.EndsWith( '/' ) ) )
+                foreach ( var entry in archive.Entries.Where( entry => entry.FullName.StartsWith( entries.Assets, StringComparison.Ordinal ) && !entry.FullName.EndsWith( '/' ) ) )
                 {
                     var resource = Book.NormalizePath( entry.FullName[ entries.Assets.Length .. ] );
                     if ( resource != book.Documents[ 0 ].Path )

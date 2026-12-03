@@ -393,7 +393,7 @@ internal sealed partial class GuiSuite
             dialog.UpdateLayout();
             var boxes = dialog.GetVisualDescendants().OfType<TextBox>().Where( b => b.IsReadOnly ).ToArray();
             Check( boxes.Length == 2 && boxes.All( b => b.Text == source ) );
-            dialog.GetVisualDescendants().OfType<CheckBox>().Single( b => b.Content?.ToString()!.StartsWith( "Convert b/i" ) == true ).IsChecked = true;
+            dialog.GetVisualDescendants().OfType<CheckBox>().Single( b => b.Content?.ToString()!.StartsWith( "Convert b/i", StringComparison.Ordinal ) == true ).IsChecked = true;
             Dispatcher.UIThread.RunJobs();
             Check( boxes.Any( b => b.Text!.Contains( "<strong" ) ) && buffer.Draft == source );
             dialog.Close();
@@ -412,7 +412,7 @@ internal sealed partial class GuiSuite
                         return Task.FromResult<SourceCleanupPreview?>( SourceCleanup.Preview( value, new( true, true, true ) ) );
                     };
             Execute( studio, "clean-html" );
-            Check( buffer.Draft.EndsWith( "<!-- newer -->" ) && studio.GlobalStatus.Text!.Contains( "changed while" ) );
+            Check( buffer.Draft.EndsWith( "<!-- newer -->", StringComparison.Ordinal ) && studio.GlobalStatus.Text!.Contains( "changed while" ) );
             editor.Text = "<html";
             Execute( studio, "clean-html" );
             Check( buffer.Draft == "<html" && studio.GlobalStatus.Text!.Contains( "invalid" ) );

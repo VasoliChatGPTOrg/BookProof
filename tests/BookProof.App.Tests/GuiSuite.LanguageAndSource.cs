@@ -819,7 +819,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "source-match-tag" );
             Check( editor.SelectedText == "</title>" && editor.SelectionStart == closing, "Closing tag selection was lost" );
             Execute( studio, "source-match-tag" );
-            Check( editor.SelectionStart == opening && editor.SelectedText.StartsWith( "<title" ) );
+            Check( editor.SelectionStart == opening && editor.SelectedText.StartsWith( "<title", StringComparison.Ordinal ) );
             Find<ComboBox>( studio, "StudioFindScope" ).SelectedIndex = 1;
             Find<ComboBox>( studio, "StudioFindRepresentation" ).SelectedIndex = 1;
             editor.TextArea.Focus();
@@ -830,7 +830,7 @@ internal sealed partial class GuiSuite
             editor.Text = "<html><broken>";
             editor.CaretOffset = 8;
             Execute( studio, "source-match-tag" );
-            Check( editor.Text == "<html><broken>" && buffer.Error is not null && studio.GlobalStatus.Text!.StartsWith( "Source navigation unavailable" ) );
+            Check( editor.Text == "<html><broken>" && buffer.Error is not null && studio.GlobalStatus.Text!.StartsWith( "Source navigation unavailable", StringComparison.Ordinal ) );
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
             studio.CloseTestSession();
         } );

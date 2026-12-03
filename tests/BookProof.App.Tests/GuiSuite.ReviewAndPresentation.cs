@@ -721,7 +721,7 @@ internal sealed partial class GuiSuite
             var restored = OpenStudio();
             Pump( restored.LoadProjectLiveAsync( path ) );
             Check( restored.State.ThreeWay && restored.State.PdfFocused && restored.State.FollowPdf && restored.Session.Project.PdfPage == savedPage );
-            Check( restored.DocumentStatus.Text!.StartsWith( "PDF ·" ) && restored.Commands[ "view-code" ].All( c => !c.IsVisible ) );
+            Check( restored.DocumentStatus.Text!.StartsWith( "PDF ·", StringComparison.Ordinal ) && restored.Commands[ "view-code" ].All( c => !c.IsVisible ) );
             Check( restored.LivePdfCount == studio.LivePdfCount && !restored.Session.Dirty );
             studio.CloseTestSession();
             restored.CloseTestSession();

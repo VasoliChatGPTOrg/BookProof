@@ -280,7 +280,7 @@ internal sealed partial class GuiSuite
             tree.SelectedItem = heading;
             Dispatcher.UIThread.RunJobs();
             var editor = window.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-            Check( !editor.IsReadOnly && editor.Text[ editor.SelectionStart .. ].StartsWith( "<h1" ), "Heading navigation missed source tag" );
+            Check( !editor.IsReadOnly && editor.Text[ editor.SelectionStart .. ].StartsWith( "<h1", StringComparison.Ordinal ), "Heading navigation missed source tag" );
         } );
         Test( "Source buffers keep drafts while navigating and apply with Undo",
             () =>
@@ -556,7 +556,7 @@ internal sealed partial class GuiSuite
             Check( studio.State.PdfFocused && studio.DocumentStatus.Text!.Contains( "PDF · source.pdf · Read-only · PDF page" ) );
             Check( studio.Commands[ "view-code" ].All( c => !c.IsVisible ) );
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
-            Check( studio.DocumentStatus.Text!.StartsWith( "Revision · book.xhtml" ) && studio.Commands[ "view-code" ].All( c => c.IsVisible ) );
+            Check( studio.DocumentStatus.Text!.StartsWith( "Revision · book.xhtml", StringComparison.Ordinal ) && studio.Commands[ "view-code" ].All( c => c.IsVisible ) );
             studio.CloseTestSession();
         } );
 
