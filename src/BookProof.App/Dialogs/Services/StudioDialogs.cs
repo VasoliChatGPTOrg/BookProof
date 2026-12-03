@@ -55,6 +55,11 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<string?> RenameBookDesignAsync( Window owner, BookTheme design ) => new RenameBookDesignDialog( design ).ShowDialog<string?>( owner );
 
+    public Task<string?> LayoutNameAsync( Window owner, LayoutNameRequest request ) => new LayoutNameDialog( request ).ShowDialog<string?>( owner );
+
+    public Task<ImmutableArray<NamedWorkspaceLayout>?> ManageLayoutsAsync( Window owner, LayoutNameRequest request, Func<WorkspaceLayoutKind, string> kindTitle )
+        => new ManageLayoutsDialog( request.Layouts, request.Reserved, kindTitle ).ShowDialog<ImmutableArray<NamedWorkspaceLayout>?>( owner );
+
     public Task<int?> TocLevelAsync( Window owner ) => new TocLevelDialog().ShowDialog<int?>( owner );
 
     public Task<string?> AnchorAsync( Window owner, string path, ImmutableHashSet<string> usedIds, string suggested )

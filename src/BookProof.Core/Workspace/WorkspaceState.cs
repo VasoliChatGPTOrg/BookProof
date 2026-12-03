@@ -236,6 +236,9 @@ public sealed partial class WorkspaceState
     }
 
     public Dictionary<BookSide, List<string>> OpenDocuments { get; set; } = [];
+
+    /// <summary>Open documents pinned to the start of their strip, per source, in the order they were pinned.</summary>
+    public Dictionary<BookSide, List<string>> PinnedDocuments { get; set; } = [];
     public Dictionary<BookSide, string> ActiveResources { get; set; } = [];
     public Dictionary<BookSide, string> ReadingResources { get; set; } = [];
     public Dictionary<BookSide, string> CodeReadingResources { get; set; } = [];

@@ -278,7 +278,9 @@ public sealed partial class StudioWindow
         var closeOthers = Item( UiText.CloseOtherTabs, () => CloseOtherDocumentTabsAsync( location ) );
         menu.Items.Add( new Separator() );
         menu.Items.Add( closeOthers );
-        menu.Items.Add( Item( UiText.PinTab, () => ExecuteAsync( "pin-document-tab" ) ) );
+        var pin = Item( State.IsPinned( location.Side, location.Path ) ? UiText.UnpinTab : UiText.PinTab, () => ToggleDocumentTabPinAsync( location ) );
+        pin.Tag = PinMenuItem;
+        menu.Items.Add( pin );
         menu.Items.Add( Item( UiText.SplitRight, () => ExecuteAsync( "split-document-right" ) ) );
         menu.Items.Add( Item( UiText.SplitDown, () => ExecuteAsync( "split-document-down" ) ) );
         menu.Items.Add( Item( UiText.FloatDocument, () => ExecuteAsync( "float-document" ) ) );
@@ -292,6 +294,7 @@ public sealed partial class StudioWindow
         {
             var open = Session.BookFor( location.Side ) is { } book ? State.OpenDocumentPathsFor( location.Side, book ).Count : 0;
             closeOthers.IsEnabled = !FileWriteInProgress && !_closingDocument && open > 1;
+            pin.IsEnabled = !FileWriteInProgress && !_closingDocument;
         };
 
         MenuItem Item( string header, Func<Task> action )
@@ -314,7 +317,8 @@ public sealed partial class StudioWindow
     {
         if ( Session.BookFor( keep.Side ) is not { } book )
             return;
-        foreach ( var path in State.OpenDocumentPathsFor( keep.Side, book ).Where( path => path != keep.Path ).ToArray() )
+        // Pinned tabs are the ones a person asked to keep; Close others leaves them open.
+        foreach ( var path in State.OpenDocumentPathsFor( keep.Side, book ).Where( path => path != keep.Path && !State.IsPinned( keep.Side, path ) ).ToArray() )
         {
             await CloseDocumentTabAsync( new( keep.Side, path ) );
             if ( _closed || Session.BookFor( keep.Side ) is not { } current || State.OpenDocumentPathsFor( keep.Side, current ).Contains( path ) )
@@ -323,6 +327,26 @@ public sealed partial class StudioWindow
         ActivateBookSource( keep.Side, keep.Path );
         await RefreshLiveAsync( false );
     }
+
+    /// <summary>
+    /// Pins a document tab to the start of its strip or releases it. Only the workspace changes: no document, draft,
+    /// selection or history is touched.
+    /// </summary>
+    private async Task ToggleDocumentTabPinAsync( DocumentLocation location )
+    {
+        if ( FileWriteInProgress || _closingDocument || Session.BookFor( location.Side ) is not { } book )
+            return;
+        var pinned = State.TogglePinned( book, location );
+        Session.Touch();
+        await RefreshLiveAsync( false );
+        GlobalStatus.Text = UiText.Format( pinned ? UiText.TabPinned : UiText.TabUnpinned, System.IO.Path.GetFileName( location.Path ) );
+    }
+
+    private const string PinMenuItem = "pin";
+
+    private void RegisterDocumentTabPin() => _commandRouter.Register( "pin-document-tab",
+        () => ToggleDocumentTabPinAsync( new( State.ActiveSide, State.ActivePath! ) ),
+        () => HasActiveBookTab ? null : UiText.SelectAnOpenBookDocumentToReorder );
 
     /// <summary>A click opens the tab; a drag past the threshold that ends inside the tab strip reorders it.</summary>
     private void AttachDocumentTabDrag( TabItem tab, DocumentLocation location, Control handle )

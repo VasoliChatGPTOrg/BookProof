@@ -179,12 +179,20 @@ public sealed partial class StudioWindow
         Children = { WrappedText( message ), action }
     };
 
-    private static void UpdateDocumentTabState( TabItem tab, SourceBuffer? buffer, bool readOnly )
+    private void UpdateDocumentTabState( TabItem tab, SourceBuffer? buffer, bool readOnly )
     {
         var location = ( DocumentLocation ) tab.Tag!;
         var draft = buffer?.Modified == true;
         var invalid = draft && buffer?.Error is not null;
         SetDocumentTabState( tab, System.IO.Path.GetFileName( location.Path ), readOnly, draft, invalid );
+        var pinned = State.IsPinned( location.Side, location.Path );
+        tab.Classes.Set( "studio-pinned", pinned );
+        // The tab's menu names the action that is possible now.
+        tab.ContextMenu?.Items.OfType<MenuItem>().FirstOrDefault( item => Equals( item.Tag, PinMenuItem ) )?.Header = pinned ? UiText.UnpinTab : UiText.PinTab;
+        if ( pinned )
+        {
+            AutomationProperties.SetHelpText( tab, UiText.PinnedTabHelpPrefix + AutomationProperties.GetHelpText( tab ) );
+        }
     }
 
     private static void SetDocumentTabState( TabItem tab, string title, bool readOnly, bool draft, bool invalid )

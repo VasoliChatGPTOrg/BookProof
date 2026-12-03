@@ -60,6 +60,9 @@ internal sealed partial class GuiSuite : IDisposable
         ApplicationMenuSections();
         ViewDisplayChecks();
         BookContentsPanel();
+        PinnedDocumentTabs();
+        NamedLayoutsWorkflow();
+        LayoutDialogs();
         NotesAcrossResources();
         HomeQuickStyleGallery();
         BookContentsKeyboardAndCompare();

@@ -16,8 +16,30 @@ public sealed partial class WorkspaceState
             paths.Add( active! );
         }
 
+        // Pinned documents lead the strip in the order they were pinned; a pin of a document that is no longer open goes.
+        var pinned = ( PinnedDocuments.GetValueOrDefault( side ) ?? [] ).Where( path => paths.Contains( path, StringComparer.Ordinal ) ).Distinct( StringComparer.Ordinal ).ToList();
+        PinnedDocuments[ side ] = pinned;
+        paths = [ .. pinned, .. paths.Where( path => !pinned.Contains( path, StringComparer.Ordinal ) ) ];
         OpenDocuments[ side ] = paths;
         return paths;
+    }
+
+    public bool IsPinned( BookSide side, string path ) => PinnedDocuments.GetValueOrDefault( side )?.Contains( path, StringComparer.Ordinal ) == true;
+
+    /// <summary>Pins an open document to the start of its strip or releases it; returns whether it is pinned now.</summary>
+    public bool TogglePinned( Book book, DocumentLocation location )
+    {
+        if ( !OpenDocumentPathsFor( location.Side, book ).Contains( location.Path, StringComparer.Ordinal ) )
+            return false;
+        var pinned = PinnedDocuments[ location.Side ];
+        var release = pinned.Remove( location.Path );
+        if ( !release )
+        {
+            pinned.Add( location.Path );
+        }
+
+        OpenDocumentPathsFor( location.Side, book );
+        return !release;
     }
 
     /// <summary>Follows a renamed resource in the open documents, the active and reading resources, its view state and bookmarks.</summary>
@@ -26,6 +48,10 @@ public sealed partial class WorkspaceState
         if ( OpenDocuments.GetValueOrDefault( side ) is { } open && open.IndexOf( from ) is var index and >= 0 )
         {
             open[ index ] = to;
+        }
+        if ( PinnedDocuments.GetValueOrDefault( side ) is { } pins && pins.IndexOf( from ) is var pin and >= 0 )
+        {
+            pins[ pin ] = to;
         }
 
         foreach ( var resources in new[] { ActiveResources, ReadingResources, CodeReadingResources, DesignReadingResources } )
@@ -61,6 +87,7 @@ public sealed partial class WorkspaceState
             return false;
 
         paths.RemoveAt( index );
+        PinnedDocuments.GetValueOrDefault( side )?.Remove( path );
         foreach ( var resources in new[] { ActiveResources, ReadingResources, CodeReadingResources, DesignReadingResources } )
         {
             if ( resources.GetValueOrDefault( side ) == path )

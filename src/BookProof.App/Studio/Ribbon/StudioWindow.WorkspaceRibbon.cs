@@ -169,6 +169,7 @@ public sealed partial class StudioWindow
                 ( UiText.Source, "toggle-panel:source" ),
                 ( UiText.RibbonDictionaries, "toggle-panel:dictionaries" ),
                 ( UiText.History, "toggle-panel:history" ),
+                ( UiText.DockFloatPinOrHideWorkspaceTools, "tool-docking" ),
                 ( UiText.AutomaticPanelLayout, "auto-panels" ),
                 ( UiText.ResizeSourceColumns, "focus-source-divider" ),
                 ( UiText.BalanceSourceColumns, "balance-source-columns" ) ),
@@ -264,12 +265,22 @@ public sealed partial class StudioWindow
             layouts.Children.Add( row );
         }
 
+        // Layouts the person saved follow the built-in ones; they are told apart by a plain panel glyph instead of a schematic.
+        foreach ( var saved in SavedLayouts() )
+        {
+            var row = GalleryListAction( NamedLayoutPrefix + saved.Name, saved.Name, "panels", flyout );
+            row.Classes.AddRange( [ "studio-layout-choice", "studio-saved-layout" ] );
+            row.IsEnabled = WorkspaceLayoutUnavailable( LayoutCommand( saved.Kind ) ) is null;
+            ToolTip.SetTip( row, UiText.Format( UiText.TwoPartDetail, saved.Name, LayoutTitle( saved.Kind ) ) );
+            layouts.Children.Add( row );
+        }
+
         var actions = new StackPanel
         {
             Children =
             {
-                GalleryListAction( "layout-save", UiText.SaveCurrentLayoutCommand, "save", flyout ),
-                GalleryListAction( "tool-docking", UiText.ManageLayoutsCommand, "settings", flyout ),
+                GalleryListAction( SaveLayoutAsCommand, UiText.SaveCurrentLayoutCommand, "save", flyout ),
+                GalleryListAction( ManageLayoutsCommand, UiText.ManageLayoutsCommand, "settings", flyout ),
                 GalleryListAction( "layout-reset", UiText.RibbonResetLayout, "reset-layout", flyout ),
                 GalleryListAction( "maximize-editor", UiText.MaximizeEditor, "document", flyout )
             }

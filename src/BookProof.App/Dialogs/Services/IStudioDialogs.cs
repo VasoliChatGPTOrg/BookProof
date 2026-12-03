@@ -42,6 +42,12 @@ internal interface IStudioDialogs
 
     Task<string?> RenameBookDesignAsync( Window owner, BookTheme design );
 
+    /// <summary>The name for a saved layout, or null when cancelled.</summary>
+    Task<string?> LayoutNameAsync( Window owner, LayoutNameRequest request );
+
+    /// <summary>The edited list of saved layouts, or null when cancelled.</summary>
+    Task<ImmutableArray<NamedWorkspaceLayout>?> ManageLayoutsAsync( Window owner, LayoutNameRequest request, Func<WorkspaceLayoutKind, string> kindTitle );
+
     /// <summary>The named custom palette to save, or null when cancelled.</summary>
     Task<BookDesignPalette?> CustomBookPaletteAsync( Window owner, IReadOnlyList<string> initial, IReadOnlyCollection<string> takenNames );
 

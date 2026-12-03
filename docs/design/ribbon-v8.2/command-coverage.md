@@ -62,7 +62,7 @@ scanned PDF pane has none. The status bar no longer repeats them; View keeps its
 | Tab menu / Close others | tab action | More than one tab | `StudioWindow.DocumentTabs` | Implemented |
 | Tab menu / Maximize editor | `maximize-editor` | Window open | `StudioWindow.WorkspaceLayout` | Implemented |
 | Tab menu / Reveal in Resources | `focus-book` for that tab | Tab open | `StudioWindow.DocumentTabs` | Implemented |
-| Tab menu / Pin tab | `pin-document-tab` | Book | `RibbonGaps` | Missing, #422 |
+| Tab menu / Pin tab | `pin-document-tab` | Book | `StudioWindow.DocumentTabs` | Implemented, #422 |
 | Tab menu / Split right, Split down | `split-document-right`, `split-document-down` | Book | `RibbonGaps` | Missing, #423 |
 | Tab menu / Float | `float-document` | Book | `RibbonGaps` | Missing, #424 |
 

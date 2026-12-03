@@ -143,4 +143,196 @@ internal sealed partial class GuiSuite
         Check( studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && Preserved( studio.Session.Project.After!, baseline ), "Note navigation changed a draft or the book" );
         studio.CloseTestSession();
     } );
+
+    private void NamedLayoutsWorkflow() => Test( "Named layouts are saved with the preferences, listed in the picker, applied without touching drafts, protected from built-in names and managed",
+        () =>
+    {
+        var ( studio, booksPreserved ) = OpenTwoNavigationBooks();
+        Execute( studio, "layout-edit" );
+        var store = Path.Combine( Path.GetDirectoryName( studio.Appearance.SettingsPath )!, "layouts.json" );
+        File.Delete( store );
+        var draft = DraftBefore( studio, "<p", " " );
+        string[] Saved() => [ .. studio.SavedLayoutNames() ];
+        string[] PickerRows()
+        {
+            var picker = studio.GetVisualDescendants().OfType<Button>().Single( button => button.Classes.Contains( "studio-layout-picker" ) );
+            var panel = ( Flyout ) picker.Flyout!;
+            panel.ShowAt( picker );
+            Dispatcher.UIThread.RunJobs();
+            string[] rows = [ .. ( ( Control ) panel.Content! ).GetLogicalDescendants().OfType<Button>().Where( row => row.Classes.Contains( "studio-saved-layout" ) ).Select( row => ( string ) row.Tag! ) ];
+            panel.Hide();
+            return rows;
+        }
+
+        // A built-in name is refused and nothing is stored.
+        studio.DialogAnswers.LayoutName = _ => Task.FromResult<string?>( UiText.RibbonEditing );
+        Execute( studio, "layout-save-as" );
+        Check( Saved().Length == 0 && studio.GlobalStatus.Text == UiText.LayoutNameReserved, "A built-in layout name was accepted: " + studio.GlobalStatus.Text );
+
+        Execute( studio, "hide-inspector" );
+        LayoutNameRequest? asked = null;
+        studio.DialogAnswers.LayoutName = request =>
+        {
+            asked = request;
+            return Task.FromResult<string?>( " Quiet desk " );
+        };
+        Execute( studio, "layout-save-as" );
+        Check( asked is { Renaming: null } && asked.Reserved.Contains( UiText.RibbonEditing ) && Saved().SequenceEqual( [ "Quiet desk" ] ) && File.Exists( store ),
+            "The layout was not saved under its trimmed name: " + studio.GlobalStatus.Text );
+        Check( PickerRows().SequenceEqual( [ "layout-named:Quiet desk" ] ), "The picker does not list the saved layout: " + string.Join( ", ", PickerRows() ) );
+
+        // Applying it restores the arrangement and leaves the draft and the books alone.
+        Execute( studio, "layout-reset" );
+        Check( !studio.State.InspectorHidden, "Reset did not show the Inspector again" );
+        Execute( studio, "layout-named:Quiet desk" );
+        Check( studio.State.InspectorHidden && studio.State.Mode == WorkMode.Edit && studio.GlobalStatus.Text == UiText.Format( UiText.NamedLayoutLoaded, "Quiet desk" ), "The saved layout was not applied: " + studio.GlobalStatus.Text );
+        Check( studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && booksPreserved(), "Applying a layout touched a draft or a book" );
+
+        // Another window of the same person reads the same preferences: the layout is not part of the project.
+        var other = OpenRevision( NavigationBook() );
+        Check( other.SavedLayoutNames().SequenceEqual( [ "Quiet desk" ] ), "Another project does not see the saved layout" );
+        other.CloseTestSession();
+
+        // Managing renames, copies and deletes; a cancelled dialog changes nothing.
+        studio.DialogAnswers.ManageLayouts = _ => Task.FromResult<ImmutableArray<NamedWorkspaceLayout>?>( null );
+        Execute( studio, "layout-manage" );
+        Check( Saved().SequenceEqual( [ "Quiet desk" ] ), "A cancelled manage dialog changed the layouts" );
+        studio.DialogAnswers.ManageLayouts = request => Task.FromResult<ImmutableArray<NamedWorkspaceLayout>?>(
+            NamedLayouts.Rename( NamedLayouts.Duplicate( request.Layouts, request.Reserved, "Quiet desk" ), "Quiet desk", "Evening" ) );
+        Execute( studio, "layout-manage" );
+        Check( Saved().SequenceEqual( [ "Evening", "Quiet desk (2)" ] ), "Managed layouts: " + string.Join( ", ", Saved() ) );
+        Execute( studio, "layout-named:Quiet desk" );
+        Check( studio.GlobalStatus.Text == UiText.Format( UiText.LayoutNoLongerSaved, "Quiet desk" ), "A renamed layout was still applied by its old name" );
+
+        // A damaged preferences file reads as no layouts and the next save repairs it.
+        File.WriteAllText( store, "{ not json" );
+        Check( Saved().Length == 0 && PickerRows().Length == 0, "A damaged layout file was not read as empty" );
+        studio.DialogAnswers.LayoutName = _ => Task.FromResult<string?>( "After repair" );
+        Execute( studio, "layout-save-as" );
+        Check( Saved().SequenceEqual( [ "After repair" ] ), "Saving did not repair the damaged file" );
+        File.Delete( store );
+        studio.CloseTestSession();
+    } );
+
+    private void LayoutDialogs() => Test( "Layout dialogs confirm only usable names, announce a replacement and edit the list only on Apply",
+        () =>
+    {
+        var owner = OpenStudio();
+        NamedWorkspaceLayout[] layouts = [ new()
+        {
+            Name = "Desk", Kind = WorkspaceLayoutKind.Edit
+        }, new()
+        {
+            Name = "Wide", Kind = WorkspaceLayoutKind.Compare
+        } ];
+        string[] reserved = [ "Editing" ];
+        static void Type( TextBox box, string text )
+        {
+            box.Text = text;
+            Dispatcher.UIThread.RunJobs();
+        }
+
+        var save = Track( new LayoutNameDialog( new( layouts, reserved ) ) );
+        save.Show( owner );
+        var name = Find<TextBox>( save, "LayoutName" );
+        var confirm = Find<Button>( save, "LayoutNameConfirm" );
+        var note = Find<TextBlock>( save, "LayoutNameNote" );
+        Check( !confirm.IsEnabled, "An empty name can be confirmed" );
+        Type( name, "editing" );
+        Check( !confirm.IsEnabled && note.Text == UiText.LayoutNameReserved, "A built-in name can be confirmed" );
+        Type( name, "desk" );
+        Check( confirm.IsEnabled && note.Text == UiText.LayoutNameReplaces, "Saving over an existing layout is not announced" );
+        Type( name, "New" );
+        Check( confirm.IsEnabled && note.Text == UiText.LayoutNameHelp && name.MaxLength == NamedLayouts.MaximumNameLength );
+        save.Close();
+
+        var rename = Track( new LayoutNameDialog( new( layouts, reserved, "Desk" ) ) );
+        rename.Show( owner );
+        var renamed = Find<TextBox>( rename, "LayoutName" );
+        var renameConfirm = Find<Button>( rename, "LayoutNameConfirm" );
+        Check( renamed.Text == "Desk" && !renameConfirm.IsEnabled, "Renaming to the same name can be confirmed" );
+        Type( renamed, "wide" );
+        Check( !renameConfirm.IsEnabled && Find<TextBlock>( rename, "LayoutNameNote" ).Text == UiText.LayoutNameTaken, "Renaming onto another layout can be confirmed" );
+        Type( renamed, "Morning" );
+        Check( renameConfirm.IsEnabled );
+        rename.Close();
+
+        var manage = Track( new ManageLayoutsDialog( layouts, reserved, kind => kind.ToString() ) );
+        manage.Show( owner );
+        var list = Find<ListBox>( manage, "ManagedLayouts" );
+        var field = Find<TextBox>( manage, "ManagedLayoutName" );
+        Button Action( string id ) => Find<Button>( manage, id );
+        Check( list.ItemCount == 2 && !Action( "ManagedLayoutRename" ).IsEnabled && !Action( "ManagedLayoutDelete" ).IsEnabled && !field.IsEnabled, "Actions are offered without a selected layout" );
+        list.SelectedIndex = 0;
+        Dispatcher.UIThread.RunJobs();
+        Check( field.Text == "Desk" && !Action( "ManagedLayoutRename" ).IsEnabled && Action( "ManagedLayoutDuplicate" ).IsEnabled && Action( "ManagedLayoutDelete" ).IsEnabled );
+        Type( field, "Editing" );
+        Check( !Action( "ManagedLayoutRename" ).IsEnabled, "A built-in name can be given by renaming" );
+        Type( field, "Bench" );
+        Action( "ManagedLayoutRename" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        Action( "ManagedLayoutDuplicate" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        list.SelectedIndex = 2;
+        Dispatcher.UIThread.RunJobs();
+        Action( "ManagedLayoutDelete" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        Check( list.Items.OfType<ListBoxItem>().Select( item => ( string ) item.Tag! ).SequenceEqual( [ "Bench", "Bench (2)" ] ) && layouts.Select( layout => layout.Name ).SequenceEqual( [ "Desk", "Wide" ] ),
+            "The dialog did not edit its own copy of the list" );
+        manage.Close();
+        owner.CloseTestSession();
+    } );
+
+    private void PinnedDocumentTabs() => Test( "A pinned document tab leads its strip, survives Close others, a layout switch and reopening, follows a rename and goes with a removed resource",
+        () =>
+    {
+        var studio = OpenTwoDocumentTabs();
+        var baseline = Snapshot( studio.Session.Project.After! );
+        string[] Open() => [ .. studio.State.OpenDocumentPathsFor( BookSide.Revision, studio.Session.Project.After! ) ];
+        TabItem Tab( string path ) => studio.DocumentTabs.Items.OfType<TabItem>().Single( item => item.Tag is DocumentLocation location && location.Path == path );
+        MenuItem Menu( string path, params string[] headers )
+        {
+            var menu = Tab( path ).ContextMenu!;
+            // Opening refreshes the menu's state; the item is read while the menu is closed again.
+            menu.Open( Tab( path ) );
+            Dispatcher.UIThread.RunJobs();
+            menu.Close();
+            Dispatcher.UIThread.RunJobs();
+            return menu.Items.OfType<MenuItem>().Single( item => headers.Contains( item.Header as string ) );
+        }
+        void Choose( string path, params string[] headers )
+        {
+            Menu( path, headers ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
+            Pump( studio.DocumentTabActionTask );
+            Settle( studio );
+        }
+
+        Check( Open().SequenceEqual( [ "book.xhtml", "second.xhtml" ] ) && !studio.State.IsPinned( BookSide.Revision, "second.xhtml" ), "The fixture does not start with two unpinned tabs" );
+        Choose( "second.xhtml", UiText.PinTab );
+        Check( Open().SequenceEqual( [ "second.xhtml", "book.xhtml" ] ) && Tab( "second.xhtml" ).Classes.Contains( "studio-pinned" ) && !Tab( "book.xhtml" ).Classes.Contains( "studio-pinned" ),
+            "The pinned tab does not lead its strip with its mark: " + string.Join( ",", Open() ) );
+        Check( Equals( Menu( "second.xhtml", UiText.PinTab, UiText.UnpinTab ).Header, UiText.UnpinTab ), "The pinned tab does not offer Unpin" );
+        Check( AutomationProperties.GetHelpText( Tab( "second.xhtml" ) )!.StartsWith( UiText.PinnedTabHelpPrefix, StringComparison.Ordinal ), "The pinned tab does not say that it is pinned: " + AutomationProperties.GetHelpText( Tab( "second.xhtml" ) ) );
+        Check( Preserved( studio.Session.Project.After!, baseline ), "Pinning changed the book" );
+
+        // Close others from the unpinned tab keeps the pinned one.
+        Choose( "book.xhtml", UiText.CloseOtherTabs );
+        Check( Open().SequenceEqual( [ "second.xhtml", "book.xhtml" ] ), "Close others closed a pinned tab: " + string.Join( ",", Open() ) );
+
+        // The pin belongs to the workspace: a layout switch and a reopened project keep it.
+        Execute( studio, "layout-reset" );
+        ReopenProject( studio, "pinned-tab.bookproof" );
+        Check( studio.State.IsPinned( BookSide.Revision, "second.xhtml" ) && Open()[ 0 ] == "second.xhtml" && Tab( "second.xhtml" ).Classes.Contains( "studio-pinned" ), "The pin did not survive a layout switch and reopening" );
+
+        // The command releases the active tab's pin from the keyboard path.
+        studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
+        Execute( studio, "pin-document-tab" );
+        Check( !studio.State.IsPinned( BookSide.Revision, "second.xhtml" ) && !Tab( "second.xhtml" ).Classes.Contains( "studio-pinned" ), "The command did not release the pin" );
+        Execute( studio, "pin-document-tab" );
+
+        // A pin follows a renamed resource and goes with a closed one.
+        studio.State.RenameResource( BookSide.Revision, "second.xhtml", "renamed.xhtml" );
+        Check( studio.State.IsPinned( BookSide.Revision, "renamed.xhtml" ) && !studio.State.IsPinned( BookSide.Revision, "second.xhtml" ), "The pin did not follow the renamed resource" );
+        studio.State.RenameResource( BookSide.Revision, "renamed.xhtml", "second.xhtml" );
+        studio.State.CloseOpenDocument( studio.Session.Project.After!, new( BookSide.Revision, "second.xhtml" ) );
+        Check( !studio.State.IsPinned( BookSide.Revision, "second.xhtml" ) && Open().SequenceEqual( [ "book.xhtml" ] ), "Closing a pinned document kept its pin" );
+        studio.CloseTestSession();
+    } );
 }

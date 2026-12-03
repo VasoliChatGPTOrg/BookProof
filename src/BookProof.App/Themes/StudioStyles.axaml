@@ -521,6 +521,11 @@
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
     <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
   </Style>
+  <!-- A pinned document tab carries an accent bar at its leading edge. -->
+  <Style Selector="Window.studio TabItem.studio-document-tab.studio-pinned">
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
+    <Setter Property="BorderThickness" Value="3,0,0,0" />
+  </Style>
   <Style Selector="Border.studio-layout-schematic">
     <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />

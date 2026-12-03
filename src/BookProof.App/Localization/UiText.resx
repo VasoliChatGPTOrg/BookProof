@@ -7536,4 +7536,61 @@ Suggestion: {4}</value>
   <data name="NoteTargetMissing" xml:space="preserve">
     <value>its note is not in the book</value>
   </data>
+  <data name="RenameLayoutTitle" xml:space="preserve">
+    <value>Rename layout "{0}"</value>
+  </data>
+  <data name="LayoutName" xml:space="preserve">
+    <value>Layout name</value>
+  </data>
+  <data name="LayoutNameReserved" xml:space="preserve">
+    <value>This is the name of a built-in layout. Choose another name.</value>
+  </data>
+  <data name="LayoutNameReplaces" xml:space="preserve">
+    <value>A saved layout has this name. Saving replaces it.</value>
+  </data>
+  <data name="LayoutNameTaken" xml:space="preserve">
+    <value>Another saved layout has this name.</value>
+  </data>
+  <data name="LayoutNameTooLong" xml:space="preserve">
+    <value>The name is too long.</value>
+  </data>
+  <data name="LayoutNameHelp" xml:space="preserve">
+    <value>The layout keeps panels, sizes and source views. It is saved with your preferences and can be used in every project.</value>
+  </data>
+  <data name="ManageLayoutsTitle" xml:space="preserve">
+    <value>Manage layouts</value>
+  </data>
+  <data name="ManageLayoutsHelp" xml:space="preserve">
+    <value>Rename, copy or delete your saved layouts. Built-in layouts cannot be changed.</value>
+  </data>
+  <data name="NoSavedLayouts" xml:space="preserve">
+    <value>There are no saved layouts yet. Use Save current layout to add one.</value>
+  </data>
+  <data name="LayoutSavedAs" xml:space="preserve">
+    <value>Layout "{0}" saved with your preferences</value>
+  </data>
+  <data name="LayoutCouldNotBeStored" xml:space="preserve">
+    <value>The layouts could not be written to your preferences; nothing was changed</value>
+  </data>
+  <data name="LayoutNoLongerSaved" xml:space="preserve">
+    <value>Layout "{0}" is no longer saved</value>
+  </data>
+  <data name="NamedLayoutLoaded" xml:space="preserve">
+    <value>Layout "{0}" loaded; drafts and reading positions retained</value>
+  </data>
+  <data name="SavedLayoutsUpdated" xml:space="preserve">
+    <value>Saved layouts updated: {0}</value>
+  </data>
+  <data name="UnpinTab" xml:space="preserve">
+    <value>Unpin tab</value>
+  </data>
+  <data name="TabPinned" xml:space="preserve">
+    <value>{0} pinned to the start of its tabs</value>
+  </data>
+  <data name="TabUnpinned" xml:space="preserve">
+    <value>{0} is no longer pinned</value>
+  </data>
+  <data name="PinnedTabHelpPrefix" xml:space="preserve">
+    <value>Pinned. </value>
+  </data>
 </root>

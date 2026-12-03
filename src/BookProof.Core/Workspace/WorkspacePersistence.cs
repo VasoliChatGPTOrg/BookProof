@@ -180,6 +180,7 @@ public sealed partial class WorkspaceState
         }
 
         OpenDocuments[ side ] = saved?.OpenDocuments?.GetValueOrDefault( side )?.ToList() ?? book.Documents.Select( document => document.Path ).ToList();
+        PinnedDocuments[ side ] = saved?.PinnedDocuments?.GetValueOrDefault( side )?.OfType<string>().ToList() ?? [];
         ResourceFor( side, book );
         OpenDocumentPathsFor( side, book );
     }

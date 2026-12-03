@@ -127,17 +127,11 @@ internal sealed partial class GuiSuite
         Test( "A document tab offers Close others, Maximize editor and Reveal in Resources and names the tracked issue of Pin, Split and Float",
             () =>
         {
-            var studio = OpenNavigationRevision();
-            studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
-            Execute( studio, "current-html" );
-            studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
-            Settle( studio );
+            var studio = OpenTwoDocumentTabs();
             var tab = studio.DocumentTabs.Items.OfType<TabItem>().Single( item => item.Tag is DocumentLocation { Path: "second.xhtml" } );
             var headers = tab.ContextMenu!.Items.OfType<MenuItem>().Select( item => item.Header as string ).ToArray();
             string[] expected = [ UiText.CloseOtherTabs, UiText.PinTab, UiText.SplitRight, UiText.SplitDown, UiText.FloatDocument, UiText.MaximizeEditor, UiText.RevealInResources ];
             Check( expected.All( headers.Contains ), "The tab menu lacks: " + string.Join( ", ", expected.Except( headers ) ) );
-
-            ExpectTrackedNotice( studio, "pin-document-tab", UiText.PinTab, 422 );
 
             var open = studio.State.OpenDocumentPathsFor( BookSide.Revision, studio.Session.Project.After! ).ToArray();
             Check( open.Length == 2, "The fixture does not have two open tabs: " + string.Join( ",", open ) );

@@ -597,6 +597,13 @@ public sealed partial class StudioWindow
         var kind = LayoutTarget( command, current );
         var custom = command != "layout-reset" && State.LayoutPresets.TryGetValue( kind, out _ );
         var preset = custom ? WorkspaceLayouts.Normalize( State.LayoutPresets[ kind ], kind ) : WorkspaceLayouts.Default( kind );
+        await ApplyLayoutPresetAsync( kind, preset );
+        GlobalStatus.Text = command == "layout-reset" ? UiText.Format( UiText.DefaultLayoutRestoredSavedSlotsRetained, LayoutTitle( kind ) ) : UiText.Format( UiText.LayoutLoadedDraftsAndReadingPositionsRetained, LayoutTitle( kind ), custom ? UiText.SavedLayoutSuffix : UiText.DefaultLayoutSuffix );
+    }
+
+    /// <summary>Arranges the workspace as a preset describes: panels, source views, tool sizes, docking and the ribbon.</summary>
+    private async Task ApplyLayoutPresetAsync( WorkspaceLayoutKind kind, WorkspaceLayoutPreset preset )
+    {
         _restoringToolLayout = true;
         try
         {
@@ -614,7 +621,6 @@ public sealed partial class StudioWindow
         {
             _restoringToolLayout = false;
         }
-        GlobalStatus.Text = command == "layout-reset" ? UiText.Format( UiText.DefaultLayoutRestoredSavedSlotsRetained, LayoutTitle( kind ) ) : UiText.Format( UiText.LayoutLoadedDraftsAndReadingPositionsRetained, LayoutTitle( kind ), custom ? UiText.SavedLayoutSuffix : UiText.DefaultLayoutSuffix );
     }
 
     /// <summary>The layout a command opens; resetting a layout whose books or scan are missing falls back to Compare.</summary>

@@ -7536,4 +7536,61 @@ Predlog: {4}</value>
   <data name="NoteTargetMissing" xml:space="preserve">
     <value>njena napomena nije u knjizi</value>
   </data>
+  <data name="RenameLayoutTitle" xml:space="preserve">
+    <value>Preimenuj raspored „{0}“</value>
+  </data>
+  <data name="LayoutName" xml:space="preserve">
+    <value>Naziv rasporeda</value>
+  </data>
+  <data name="LayoutNameReserved" xml:space="preserve">
+    <value>Ovo je naziv ugrađenog rasporeda. Izaberite drugi naziv.</value>
+  </data>
+  <data name="LayoutNameReplaces" xml:space="preserve">
+    <value>Sačuvani raspored već ima ovaj naziv. Čuvanje ga zamenjuje.</value>
+  </data>
+  <data name="LayoutNameTaken" xml:space="preserve">
+    <value>Drugi sačuvani raspored već ima ovaj naziv.</value>
+  </data>
+  <data name="LayoutNameTooLong" xml:space="preserve">
+    <value>Naziv je predugačak.</value>
+  </data>
+  <data name="LayoutNameHelp" xml:space="preserve">
+    <value>Raspored pamti panele, veličine i prikaze izvora. Čuva se u vašim podešavanjima i može se koristiti u svakom projektu.</value>
+  </data>
+  <data name="ManageLayoutsTitle" xml:space="preserve">
+    <value>Upravljanje rasporedima</value>
+  </data>
+  <data name="ManageLayoutsHelp" xml:space="preserve">
+    <value>Preimenujte, kopirajte ili obrišite sačuvane rasporede. Ugrađeni rasporedi se ne mogu menjati.</value>
+  </data>
+  <data name="NoSavedLayouts" xml:space="preserve">
+    <value>Još nema sačuvanih rasporeda. Dodajte ga komandom „Sačuvaj trenutni raspored“.</value>
+  </data>
+  <data name="LayoutSavedAs" xml:space="preserve">
+    <value>Raspored „{0}“ je sačuvan u vašim podešavanjima</value>
+  </data>
+  <data name="LayoutCouldNotBeStored" xml:space="preserve">
+    <value>Rasporedi nisu mogli da se upišu u podešavanja; ništa nije promenjeno</value>
+  </data>
+  <data name="LayoutNoLongerSaved" xml:space="preserve">
+    <value>Raspored „{0}“ više nije sačuvan</value>
+  </data>
+  <data name="NamedLayoutLoaded" xml:space="preserve">
+    <value>Raspored „{0}“ je učitan; nacrti i pozicije čitanja su zadržani</value>
+  </data>
+  <data name="SavedLayoutsUpdated" xml:space="preserve">
+    <value>Sačuvani rasporedi ažurirani: {0}</value>
+  </data>
+  <data name="UnpinTab" xml:space="preserve">
+    <value>Otkači karticu</value>
+  </data>
+  <data name="TabPinned" xml:space="preserve">
+    <value>{0} je zakačen na početak kartica</value>
+  </data>
+  <data name="TabUnpinned" xml:space="preserve">
+    <value>{0} više nije zakačen</value>
+  </data>
+  <data name="PinnedTabHelpPrefix" xml:space="preserve">
+    <value>Zakačeno. </value>
+  </data>
 </root>

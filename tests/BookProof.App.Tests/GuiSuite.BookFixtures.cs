@@ -58,6 +58,17 @@ internal sealed partial class GuiSuite
             .OfType<Button>()
             .Single( ( ( Control ) Find<ContentControl>( studio, "StudioStyleGallery" ).Content! ).GetLogicalDescendants().Contains );
 
+    /// <summary>The navigation book as the revision with both chapters open as document tabs and the second one active.</summary>
+    private StudioWindow OpenTwoDocumentTabs()
+    {
+        var studio = OpenNavigationRevision();
+        studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
+        Execute( studio, "current-html" );
+        studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
+        Settle( studio );
+        return studio;
+    }
+
     /// <summary>Types into the revision's first document in Code before a marker and returns the resulting draft.</summary>
     private string DraftBefore( StudioWindow studio, string marker, string typed )
     {
