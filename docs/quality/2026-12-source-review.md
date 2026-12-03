@@ -49,9 +49,9 @@ Clone scopes are unchanged from December: four source regions / 206 tokens and
 
 ## Findings
 
-Fourteen debt findings are sub-issues of the
+Fifteen debt findings are sub-issues of the
 [code quality epic](https://github.com/VasoliChatGPTOrg/BookProof/issues/200).
-The last row is a defect and is tracked as a bug. TD-38 to TD-41 come from the
+The last row is a defect and is tracked as a bug. TD-38 to TD-42 come from the
 analyzer pass below.
 
 | ID | Finding |
@@ -70,6 +70,7 @@ analyzer pass below.
 | [TD-39](https://github.com/VasoliChatGPTOrg/BookProof/issues/485) | The build runs only the SDK's default analyzer subset: no `AnalysisMode`, no trim, single-file or AOT analyzer, although warnings are already errors. Enabling them reports 402 warnings, four of which are TD-38, TD-40, TD-41 and the trim blockers for the mobile heads. |
 | [TD-40](https://github.com/VasoliChatGPTOrg/BookProof/issues/486) | Four palette and gallery captions call `ResourceManager.GetString( key )` without a culture while every other catalog read names one, in an application that switches interface language at runtime. |
 | [TD-41](https://github.com/VasoliChatGPTOrg/BookProof/issues/487) | `CancelSynchronization` does not stop the scroll animations it cancels: `SyncScrollAnimator.MoveAsync` takes no token, the motions are abandoned on the cancel path, and only `DisposeSynchronization` calls `StopAll`. |
+| [TD-42](https://github.com/VasoliChatGPTOrg/BookProof/issues/488) | The EPUB and project archive paths are asynchronous but open every ZIP entry synchronously, at seven sites. The desktop absorbs it in `Task.Run`; the browser head has no second thread, which is the likely mechanism behind the export defect below. |
 | [#483](https://github.com/VasoliChatGPTOrg/BookProof/issues/483) | Exporting a large EPUB from the browser head never produces the download in Chromium. It failed identically in runs 725 and 726, and commit `3600945` removed the assertion that covered it instead of fixing it, so browser export is now covered only for a 1,340-byte book. |
 
 The last entry is the most urgent: `main` is green on that path only because the
@@ -92,11 +93,31 @@ rules to enable and which to turn off with their reason. The signal was
 `IL2026`/`IL3050` trim and AOT warnings naming the two `JsonSerializer`
 reflection sites that keep the mobile and browser heads untrimmed.
 
-Two results are worth recording as clean. `CA2007` fires 311 times in
-`BookProof.App` and **zero** times in `BookProof.Core`, so the library already
-resumes correctly and the UI deliberately does not. `dotnet list package
---vulnerable --include-transitive` and `--deprecated` report nothing for the
-desktop project.
+`BookProof.Core` is not covered by that run: MSBuild treated it as up to date,
+so its analyzers never ran. Rebuilding Core alone with the same flags reports
+**1,064 warnings**. Most of that is noise and had to be read before it meant
+anything:
+
+- `CA1062` (586) asks for argument validation that nullable analysis already
+  states.
+- The culture rules look alarming at 182 but are not: `CA1307`'s 96 are
+  `IndexOf( char )`, `Contains( char )` and `Replace( string, string )`, which
+  are ordinal by definition, and `CA1308`'s 44 ask for `ToUpperInvariant` where
+  lowercase is the canonical form for markup. Core already uses
+  `ToLowerInvariant` 31 times and `ToLower()` never. Only `CA1310`'s two sites
+  are genuinely locale-dependent, `Books/Book.cs:179` and
+  `Review/Persistence/ReviewProject.Archive.cs:172`, both minor.
+- `CA2227` (54) with `CA1002` and `CA1819` (60) report settable collection
+  properties, exposed `List<T>` and array-returning properties on the public
+  surface, which is worth weighing against the recorded aim of immutable data at
+  concurrency boundaries.
+- `CA2007` (90) shows Core using `ConfigureAwait( false )` in places such as
+  `OutputFile.WriteAsync` and not in these, so the library is inconsistent with
+  itself.
+- `CA1849` (14 warnings over seven sites) is the real finding: synchronous ZIP
+  work inside asynchronous methods, which TD-42 records. The desktop project is clean of vulnerable and deprecated
+packages (`dotnet list package --vulnerable --include-transitive`,
+`--deprecated`).
 
 Outside C#: `ruff check` over `scripts` and `tests` reports one unused import
 (`scripts/preflight.py:21`), one placeholder-free f-string
