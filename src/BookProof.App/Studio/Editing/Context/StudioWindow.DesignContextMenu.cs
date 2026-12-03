@@ -63,11 +63,11 @@ public sealed partial class StudioWindow
                     Tag = id,
                     InputGesture = definition.Shortcut is { Scope: ShortcutScope.Workspace } shortcut ? MenuGesture( shortcut ) : null
                 };
-                item.Click += async ( _, _ ) =>
+                item.Click += ( _, _ ) => Events.Start( async () =>
                 {
                     activate();
                     await ExecuteAsync( id );
-                };
+                } );
                 ( submenu?.Items ?? menu.Items ).Add( item );
                 items.Add( ( item, id ) );
             }

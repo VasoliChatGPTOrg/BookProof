@@ -4761,6 +4761,9 @@ Revizija: {1}</value>
   <data name="UnexpectedCommandFailureWithoutReport" xml:space="preserve">
     <value>Neočekivana greška prekinula je „{0}”. Dijagnostički izveštaj nije mogao da bude sačuvan.</value>
   </data>
+  <data name="InterfaceEventOperation" xml:space="preserve">
+    <value>radnja u interfejsu</value>
+  </data>
   <data name="SettingsChoice" xml:space="preserve">
     <value>{0}: {1}</value>
   </data>

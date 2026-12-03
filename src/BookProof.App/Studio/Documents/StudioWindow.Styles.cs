@@ -151,7 +151,7 @@ public sealed partial class StudioWindow
             commands.Add( ( command, item ) );
             if ( _actionsAttached )
             {
-                item.Click += async ( _, _ ) => await ExecuteAsync( command );
+                item.Click += ( _, _ ) => StartCommand( command );
             }
             menu.Items.Add( item );
         }
@@ -193,7 +193,7 @@ public sealed partial class StudioWindow
         {
             if ( _rendering.Suppressed || _updatingStyleControls.Suppressed || _inspector.Style.SelectedItem is not NamedStyle style )
                 return;
-            _inspector.Style.AfterDropDownCloses( async () => await ExecuteAsync( SelectStyleCommand( style.Id ) ) );
+            _inspector.Style.AfterDropDownCloses( () => StartCommand( SelectStyleCommand( style.Id ) ) );
         };
     }
 

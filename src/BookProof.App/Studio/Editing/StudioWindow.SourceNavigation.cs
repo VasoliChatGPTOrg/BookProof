@@ -160,7 +160,7 @@ public sealed partial class StudioWindow
 
     private void AttachSourceNavigation( NativeCodeEditor editor, SourceBuffer buffer )
     {
-        EventHandler<KeyEventArgs> handler = async ( _, e ) =>
+        EventHandler<KeyEventArgs> handler = ( _, e ) => Events.Start( async () =>
         {
             var id = CommandRouter.Shortcut( e, true );
             if ( id is null )
@@ -169,7 +169,7 @@ public sealed partial class StudioWindow
             ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code );
             SourceNavigationTask = ExecuteAsync( id );
             await SourceNavigationTask;
-        };
+        } );
         editor.AddHandler( KeyDownEvent, handler, RoutingStrategies.Tunnel );
         Views.Register( () => editor.RemoveHandler( KeyDownEvent, handler ) );
     }

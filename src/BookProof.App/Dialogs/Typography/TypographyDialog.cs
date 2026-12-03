@@ -87,11 +87,7 @@ internal sealed partial class TypographyDialog : StudioDialog, IDisposable
         {
             Content = UiText.PreviewTypographyCorrections
         } );
-        preview.Click += async ( _, _ ) =>
-        {
-            PreviewTask = PreviewAsync();
-            await PreviewTask;
-        };
+        preview.Click += ( _, _ ) => Events.Start( () => PreviewTask = PreviewAsync() );
         return FormFields( Pair( UiText.TypographyScope, _scope, UiText.TypographyLanguage, _language ),
             StudioControls.Row( _smart, _quotes ),
             _bind,

@@ -7,7 +7,7 @@ namespace Vipl.BookProof.App.Documents;
 
 /// <summary>Places the book's rendered paragraphs and structural content in document order.</summary>
 internal sealed class DesignStructureRenderer( RenderedDesignDocument document, DesignTextRenderer text,
-    IReadOnlyDictionary<IElement, Control?> paragraphs, double zoom, Func<IElement, Task> openCode, Action<IElement> selectImage )
+    IReadOnlyDictionary<IElement, Control?> paragraphs, double zoom, EventWork events, Action<IElement> openCode, Action<IElement> selectImage )
 {
     private const string ListBullet = "•";
 
@@ -218,7 +218,7 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
             {
                 if ( inlineSvg )
                 {
-                    _ = openCode( element );
+                    openCode( element );
                 }
                 else
                 {
@@ -226,7 +226,7 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
                 }
             }
         };
-        host.Loaded += async ( _, _ ) =>
+        host.Loaded += ( _, _ ) => events.Start( async () =>
         {
             var bitmap = inlineSvg ? await document.Images.FindInlineSvgAsync( element.OuterHtml, zoom ) : await document.Images.FindAsync( source, zoom );
             if ( !document.IsOpen )
@@ -237,7 +237,7 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
                 return;
             }
             image.Source = bitmap;
-        };
+        } );
         return host;
     }
 
@@ -306,7 +306,7 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
             Classes = { "studio-design-code-link" }
         };
         AutomationProperties.SetHelpText( action, message );
-        action.Click += async ( _, _ ) => await openCode( element );
+        action.Click += ( _, _ ) => openCode( element );
         return Frame( [ Text( message ), action ], "studio-design-fallback" );
     }
 

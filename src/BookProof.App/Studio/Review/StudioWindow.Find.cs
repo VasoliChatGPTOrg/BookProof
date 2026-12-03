@@ -23,7 +23,7 @@ public sealed partial class StudioWindow
 
     private void AttachFindActions()
     {
-        _findPanel.Attach( () => QueueFind( true ), ExecuteAsync );
+        _findPanel.Attach( () => QueueFind( true ), StartCommand );
         var tabs = _document.Tools;
         tabs.SelectionChanged += ( _, e ) =>
         {
@@ -49,13 +49,13 @@ public sealed partial class StudioWindow
             _findPanel.Query = text;
         };
         AddHandler( KeyDownEvent,
-            async ( _, e ) =>
+            ( _, e ) => Events.Start( async () =>
         {
             if ( e.Key != Key.F3 || string.IsNullOrEmpty( _findPanel.Query ) )
                 return;
             e.Handled = true;
             await ExecuteAsync( e.KeyModifiers.HasFlag( KeyModifiers.Shift ) ? "find-previous" : "find-next" );
-        },
+        } ),
             Avalonia.Interactivity.RoutingStrategies.Tunnel,
             true );
     }

@@ -43,11 +43,11 @@ public sealed partial class StudioWindow
         {
             if ( !_showingParagraphTag.Suppressed && _paragraphTagChoice.SelectedItem is string tag )
             {
-                _paragraphTagChoice.AfterDropDownCloses( async () =>
+                _paragraphTagChoice.AfterDropDownCloses( () => Events.Start( async () =>
                 {
                     await ExecuteAsync( ParagraphTagPrefix + tag );
                     UpdateStyleInspector();
-                } );
+                } ) );
             }
         };
         return Named( "StudioParagraphTagChoice", _paragraphTagChoice );

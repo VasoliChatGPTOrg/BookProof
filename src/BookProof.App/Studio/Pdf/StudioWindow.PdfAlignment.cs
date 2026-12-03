@@ -33,15 +33,15 @@ public sealed partial class StudioWindow
             if ( _updatingPdfMarkers.Suppressed )
                 return;
             var key = ( _pdfAlignment.Markers.SelectedItem as PdfMarkerChoice )?.Marker?.Key;
-            _pdfAlignment.Markers.AfterDropDownCloses( async () =>
+            _pdfAlignment.Markers.AfterDropDownCloses( () => Events.Start( async () =>
             {
                 _pdfCalibrationKey = key;
                 _pdfSelectedAnchor = null;
                 RefreshPdfAnchorChoices();
                 await FollowLivePdfAsync( false );
-            } );
+            } ) );
         };
-        _pdfAlignment.Anchors.SelectionChanged += async ( _, _ ) =>
+        _pdfAlignment.Anchors.SelectionChanged += ( _, _ ) => Events.Start( async () =>
         {
             if ( _updatingPdfMarkers.Suppressed || _pdfAlignment.Anchors.SelectedItem is not PdfAnchorChoice choice )
                 return;
@@ -49,7 +49,7 @@ public sealed partial class StudioWindow
             _pdfCalibrationKey = choice.Anchor.MarkerKey;
             RefreshPdfAnchorChoices();
             await FollowLivePdfAsync( false );
-        };
+        } );
     }
 
     private void EnsurePdfAlignmentSpace() => EnsureBottomToolSpace( WorkspaceDockingState.PdfAlignmentPane, "Panel.PdfAlignmentMinimumHeight" );

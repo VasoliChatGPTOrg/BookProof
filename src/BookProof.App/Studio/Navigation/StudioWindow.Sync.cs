@@ -29,7 +29,7 @@ public sealed partial class StudioWindow
         Track( id, item );
         if ( _actionsAttached )
         {
-            item.Click += async ( _, _ ) => await ExecuteAsync( id );
+            item.Click += ( _, _ ) => StartCommand( id );
             Views.Register( () => Commands[ id ].Remove( item ) );
         }
 
@@ -92,9 +92,9 @@ public sealed partial class StudioWindow
     private Control DividerSyncControl( bool textPair )
     {
         var sync = DividerSyncButton( "sync", UiText.SyncNow, "studio-divider-sync-now" );
-        sync.Click += async ( _, _ ) => await ExecuteAsync( "sync-now" );
+        sync.Click += ( _, _ ) => StartCommand( "sync-now" );
         var locked = DividerSyncButton( "lock", UiText.SyncLocked, "studio-divider-sync-lock" );
-        locked.Click += async ( _, _ ) => await ExecuteAsync( State.EffectiveSyncMode == SynchronizationMode.Locked ? "sync-manual" : "sync-locked" );
+        locked.Click += ( _, _ ) => StartCommand( State.EffectiveSyncMode == SynchronizationMode.Locked ? "sync-manual" : "sync-locked" );
         var options = DividerSyncButton( "more", UiText.SynchronizationOptions, "studio-divider-sync-options" );
         var menu = new MenuFlyout
         {
@@ -136,13 +136,13 @@ public sealed partial class StudioWindow
             Classes = { "studio-divider-uniform" }
         };
         AutomationProperties.SetName( uniform, UiText.UniformTypography );
-        uniform.Click += async ( _, _ ) => await ExecuteAsync( UniformTypographyCommand );
+        uniform.Click += ( _, _ ) => StartCommand( UniformTypographyCommand );
         var settings = new MenuItem
         {
             Header = UiText.UniformTypographySettings,
             Tag = UniformTypographySettingsCommand
         };
-        settings.Click += async ( _, _ ) => await ExecuteAsync( UniformTypographySettingsCommand );
+        settings.Click += ( _, _ ) => StartCommand( UniformTypographySettingsCommand );
         options.Items.Add( new Separator() );
         options.Items.Add( settings );
         options.Opening += ( _, _ ) => settings.IsEnabled = CommandUnavailable( UniformTypographySettingsCommand ) is null;

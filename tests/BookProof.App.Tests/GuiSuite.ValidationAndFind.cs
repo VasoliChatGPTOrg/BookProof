@@ -36,11 +36,7 @@ internal sealed partial class GuiSuite
             {
                 Content = title
             } );
-            find.Attach( () => changes ++, command =>
-                    {
-                        commands.Add( command );
-                        return Task.CompletedTask;
-                    } );
+            find.Attach( () => changes ++, commands.Add );
             Check( !find.MoveSelection( 1 ) );
             var first = new FindPanelResult( "First", "one.xhtml", 1 );
             var second = new FindPanelResult( "Second", "two.xhtml", 2 );

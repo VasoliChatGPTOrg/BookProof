@@ -20,6 +20,21 @@ internal class StudioDialog : Window
         Closed += ( _, _ ) => ( this as IDisposable )?.Dispose();
     }
 
+    /// <summary>The entry point for asynchronous work that an event of this dialog starts; the owner window reports a failure.</summary>
+    protected EventWork Events => field ??= new( ReportEventFailure );
+
+    private void ReportEventFailure( Exception error )
+    {
+        if ( Owner is StudioWindow owner )
+        {
+            owner.ReportEventFailure( error );
+            return;
+        }
+
+        // Without a studio owner there is no status line; the dispatcher receives the failure as from an async handler.
+        Avalonia.Threading.Dispatcher.UIThread.Post( () => System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw( error ) );
+    }
+
     protected T Register<T>( string name, T control, string? label = null ) where T : Control
     {
         control.Name = name;

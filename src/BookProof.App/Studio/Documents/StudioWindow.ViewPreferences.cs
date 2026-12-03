@@ -83,13 +83,13 @@ public sealed partial class StudioWindow
 
     private void AttachZoomActions()
     {
-        ZoomSlider.PropertyChanged += async ( _, e ) =>
+        ZoomSlider.PropertyChanged += ( _, e ) => Events.Start( async () =>
         {
             if ( e.Property == Slider.ValueProperty && !_updatingZoom.Suppressed )
             {
                 await ExecuteAsync( "zoom-active" );
             }
-        };
+        } );
     }
 
     private void UpdateZoomStatus()

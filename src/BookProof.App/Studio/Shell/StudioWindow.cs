@@ -193,7 +193,7 @@ public sealed partial class StudioWindow : Window
         } )
         {
             Track( id, segment );
-            segment.Click += async ( _, _ ) => await ExecuteAsync( id );
+            segment.Click += ( _, _ ) => StartCommand( id );
         }
         Track( "zoom-reset", _status.ResetZoom );
         Place( Shell, _status.Root, 2 );
@@ -502,7 +502,7 @@ public sealed partial class StudioWindow : Window
         Track( id, button );
         if ( _actionsAttached )
         {
-            button.Click += async ( _, _ ) => await ExecuteAsync( id );
+            button.Click += ( _, _ ) => StartCommand( id );
             Views.Register( () => Commands[ id ].Remove( button ) );
         }
         return button;

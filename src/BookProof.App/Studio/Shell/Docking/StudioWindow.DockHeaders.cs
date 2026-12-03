@@ -74,7 +74,7 @@ public sealed partial class StudioWindow
                 ToolDock!.OpenPaneMenu( id, options );
             }
         };
-        hide.Click += async ( _, _ ) =>
+        hide.Click += ( _, _ ) => Events.Start( async () =>
         {
             if ( Selected() is not { } id )
                 return;
@@ -84,7 +84,7 @@ public sealed partial class StudioWindow
                 return;
             }
             ToolDock!.Hide( id );
-        };
+        } );
 
         void Update()
         {

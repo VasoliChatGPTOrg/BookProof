@@ -49,7 +49,7 @@ internal sealed class SourceImageDialog : StudioDialog, IDisposable
         {
             Content = UiText.ImportImageFile
         }, UiText.ImportImageFile );
-        _import.Click += async ( _, _ ) => await ImportAsync();
+        _import.Click += ( _, _ ) => Events.Start( ImportAsync );
         _resources.SelectionChanged += ( _, _ ) =>
         {
             _asset = null;

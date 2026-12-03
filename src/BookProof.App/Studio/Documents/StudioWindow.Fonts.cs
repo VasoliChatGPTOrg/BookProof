@@ -43,7 +43,7 @@ public sealed partial class StudioWindow
         {
             if ( !_showingSelectionCharacters.Suppressed && command( box.SelectedItem ) is { } id )
             {
-                box.AfterDropDownCloses( async () => await ApplyChosenCharactersAsync( id ) );
+                box.AfterDropDownCloses( () => Events.Start( () => ApplyChosenCharactersAsync( id ) ) );
             }
         };
         owners.Add( box );

@@ -24,7 +24,7 @@ public sealed partial class StudioWindow
     private Control BookmarksPanelContent()
     {
         _bookmarksPanel = new( _names,
-            () => _ = ExecuteCommandAsync( "bookmark-go" ),
+            () => Events.Start( () => ExecuteCommandAsync( "bookmark-go" ) ),
             UpdateContentCommands,
             Cmd( "bookmark-go", UiText.RibbonGoToBookmark, "next" ),
             Cmd( "bookmark-add", UiText.RibbonAddBookmark, "plus" ),

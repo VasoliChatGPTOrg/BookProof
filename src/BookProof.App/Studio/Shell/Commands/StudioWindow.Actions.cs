@@ -34,11 +34,11 @@ public sealed partial class StudioWindow
             {
                 if ( control is Button button )
                 {
-                    button.Click += async ( _, _ ) => await ExecuteAsync( id );
+                    button.Click += ( _, _ ) => StartCommand( id );
                 }
                 else if ( control is MenuItem menu )
                 {
-                    menu.Click += async ( _, _ ) => await ExecuteAsync( id );
+                    menu.Click += ( _, _ ) => StartCommand( id );
                 }
             }
         }
@@ -64,7 +64,7 @@ public sealed partial class StudioWindow
 
     private void AttachDocumentAndReviewEvents()
     {
-        DocumentTabs.SelectionChanged += async ( _, _ ) =>
+        DocumentTabs.SelectionChanged += ( _, _ ) => Events.Start( async () =>
         {
             if ( _rendering.Suppressed )
                 return;
@@ -84,8 +84,8 @@ public sealed partial class StudioWindow
                 return;
             ActivateBookSource( location.Side, location.Path );
             await RefreshLiveAsync();
-        };
-        _navigation.Tree.SelectionChanged += async ( _, _ ) =>
+        } );
+        _navigation.Tree.SelectionChanged += ( _, _ ) => Events.Start( async () =>
         {
             if ( !_rendering.Suppressed && _navigation.Tree.SelectedItem is TreeViewItem { Tag: ExplorerResource resource } )
             {
@@ -102,7 +102,7 @@ public sealed partial class StudioWindow
             {
                 ShowOperationFailure( ex, UiText.Book, UiText.CouldNotOpenResourceMessage );
             }
-        };
+        } );
         _navigation.Changes.Results.SelectionChanged += ( _, _ ) =>
         {
             if ( _rendering.Suppressed )
@@ -130,14 +130,14 @@ public sealed partial class StudioWindow
 
     private void AttachPdfInputEvents()
     {
-        _pdfAlignment.Page.ValueChanged += async ( _, _ ) =>
+        _pdfAlignment.Page.ValueChanged += ( _, _ ) => Events.Start( async () =>
         {
             if ( !_settingPdfAlignment.Suppressed )
             {
                 await SetLivePdfPageAsync( ( int ) ( _pdfAlignment.Page.Value ?? 1 ), synchronize: false );
             }
-        };
-        _pdfAlignment.Offset.ValueChanged += async ( _, _ ) =>
+        } );
+        _pdfAlignment.Offset.ValueChanged += ( _, _ ) => Events.Start( async () =>
         {
             if ( _settingPdfAlignment.Suppressed )
                 return;
@@ -148,7 +148,7 @@ public sealed partial class StudioWindow
             Session.SetPdfPageOffset( offset );
             SaveLabel.Text = UiText.Unsaved;
             await FollowLivePdfAsync();
-        };
+        } );
         _pdfAlignment.Follow.IsCheckedChanged += ( _, _ ) =>
         {
             if ( _settingPdfAlignment.Suppressed )
@@ -169,7 +169,7 @@ public sealed partial class StudioWindow
     {
         KeyboardEscape.Attach( this );
         AddHandler( KeyDownEvent,
-            async ( _, e ) =>
+            ( _, e ) => Events.Start( async () =>
         {
             if ( e.KeyModifiers != KeyModifiers.Alt || e.Key is not ( Key.Down or Key.Up ) )
                 return;
@@ -178,10 +178,10 @@ public sealed partial class StudioWindow
             e.Handled = true;
             ChangeShortcutTask = ExecuteAsync( e.Key == Key.Down ? "next" : "previous" );
             await ChangeShortcutTask;
-        },
+        } ),
             Avalonia.Interactivity.RoutingStrategies.Tunnel,
             true );
-        KeyDown += async ( _, e ) =>
+        KeyDown += ( _, e ) => Events.Start( async () =>
         {
             if ( e.Key == Key.F5 && _navigation.Tree.IsKeyboardFocusWithin )
             {
@@ -197,12 +197,12 @@ public sealed partial class StudioWindow
                 e.Handled = true;
                 await ExecuteAsync( id );
             }
-        };
+        } );
     }
 
     private void AttachProjectLifecycle()
     {
-        Closing += async ( _, e ) =>
+        Closing += ( _, e ) => Events.Start( async () =>
         {
             if ( FileWriteInProgress )
             {
@@ -233,7 +233,7 @@ public sealed partial class StudioWindow
             {
                 confirming.Dispose();
             }
-        };
+        } );
         Closed += ( _, _ ) =>
         {
             _closed = true;

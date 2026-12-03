@@ -85,14 +85,14 @@ public sealed partial class StudioWindow
             Content = columns
         };
         AddHandler( KeyDownEvent,
-            async ( _, e ) =>
+            ( _, e ) => Events.Start( async () =>
         {
             if ( e.Key == Key.F && e.KeyModifiers == KeyModifiers.Alt )
             {
                 e.Handled = true;
                 await ExecuteAsync( "application-menu" );
             }
-        },
+        } ),
             Avalonia.Interactivity.RoutingStrategies.Tunnel );
         return Row( trigger, IconCommand( "undo", UiText.Undo, "undo" ), IconCommand( "redo", UiText.Redo, "redo" ), IconCommand( "save", UiText.SaveProject, "save" ) );
     }
@@ -155,11 +155,11 @@ public sealed partial class StudioWindow
                 Classes = { "studio-command", "studio-application-recent-item" }
             };
             Describe( button, entry.Path );
-            button.Click += async ( _, _ ) =>
+            button.Click += ( _, _ ) => Events.Start( async () =>
             {
                 _applicationMenu.Hide();
                 await ExecuteAsync( RecentCommand( entry ) );
-            };
+            } );
             panel.Children.Add( button );
         }
     }

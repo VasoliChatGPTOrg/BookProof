@@ -55,13 +55,13 @@ public sealed partial class StudioWindow
         _notesSearch.TextChanged += ( _, _ ) => RefreshNotesPanel();
         _notesFilter.SelectionChanged += ( _, _ ) => RefreshNotesPanel();
         _notesList.SelectionChanged += ( _, _ ) => UpdateNoteActions();
-        _notesList.DoubleTapped += async ( _, _ ) =>
+        _notesList.DoubleTapped += ( _, _ ) => Events.Start( async () =>
         {
             if ( SelectedNote is { } note )
             {
                 await OpenNotePlaceAsync( note.ReferenceId is not null ? ( note.ReferencePath, note.ReferenceId ) : ( note.NotePath, note.NoteId ) );
             }
-        };
+        } );
         UpdateNoteActions();
         return new StackPanel
         {
@@ -81,13 +81,13 @@ public sealed partial class StudioWindow
             Classes = { "studio-command" }
         };
         Describe( button, title );
-        button.Click += async ( _, _ ) =>
+        button.Click += ( _, _ ) => Events.Start( async () =>
         {
             if ( SelectedNote is { } note )
             {
                 await OpenNotePlaceAsync( place( note ) );
             }
-        };
+        } );
         return button;
     }
 

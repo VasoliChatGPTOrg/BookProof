@@ -108,13 +108,13 @@ public sealed partial class StudioWindow
             ShowButtonSpinner = false
         };
         Avalonia.Automation.AutomationProperties.SetName( _livePdfPageInput, UiText.PDFPage );
-        pageInput.ValueChanged += async ( _, _ ) =>
+        pageInput.ValueChanged += ( _, _ ) => Events.Start( async () =>
         {
             if ( ReferenceEquals( _livePdfPageInput, pageInput ) )
             {
                 await SetLivePdfPageAsync( ( int ) ( pageInput.Value ?? 1 ), synchronize: true );
             }
-        };
+        } );
         _livePdfZoomLabel = Text( UiText.FitWidth, "muted" );
         foreach ( var control in new Control[]
         {

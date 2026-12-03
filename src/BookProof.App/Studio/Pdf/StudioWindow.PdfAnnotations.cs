@@ -189,7 +189,7 @@ public sealed partial class StudioWindow
         }
 
         Track( id, item );
-        item.Click += async ( _, _ ) => await ExecuteAsync( id );
+        item.Click += ( _, _ ) => StartCommand( id );
         Views.Register( () => Commands[ id ].Remove( item ) );
         return item;
     }

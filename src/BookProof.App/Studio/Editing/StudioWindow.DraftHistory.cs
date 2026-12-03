@@ -9,7 +9,7 @@ public sealed partial class StudioWindow
     private void AttachDraftHistory( Control control, SourceBuffer buffer, EditorView renderer )
     {
         control.AddHandler( KeyDownEvent,
-            async ( _, e ) =>
+            ( _, e ) => Events.Start( async () =>
         {
             if ( !ShortcutConvention.Current.IsCommand( e.KeyModifiers ) || e.KeyModifiers.HasFlag( KeyModifiers.Alt ) || e.Key is not ( Key.Z or Key.Y ) )
                 return;
@@ -21,7 +21,7 @@ public sealed partial class StudioWindow
             }
             ActivateRenderedSubview( buffer.Side, buffer.Path, renderer );
             await ExecuteAsync( e.Key == Key.Y || e.KeyModifiers.HasFlag( KeyModifiers.Shift ) ? "redo" : "undo" );
-        },
+        } ),
             Avalonia.Interactivity.RoutingStrategies.Tunnel,
             true );
     }
@@ -43,13 +43,13 @@ public sealed partial class StudioWindow
                     ? id == "undo" ? UiText.UndoRevisionTransaction : UiText.RedoRevisionTransaction
                     : id == "undo" ? UiText.UndoDocumentDraftEdit : UiText.RedoDocumentDraftEdit;
             };
-            item.Click += async ( _, _ ) =>
+            item.Click += ( _, _ ) => Events.Start( async () =>
             {
                 if ( !Available() )
                     return;
                 ActivateRenderedSubview( buffer.Side, buffer.Path, renderer );
                 await ExecuteAsync( id );
-            };
+            } );
             menu.Items.Add( item );
         }
         menu.Items.Add( new Separator() );
@@ -77,7 +77,7 @@ public sealed partial class StudioWindow
         };
         cut.Click += ( _, _ ) => edit.Cut();
         copy.Click += ( _, _ ) => edit.Copy();
-        paste.Click += async ( _, _ ) => await ExecuteAsync( "paste" );
+        paste.Click += ( _, _ ) => StartCommand( "paste" );
         all.Click += ( _, _ ) => edit.SelectAll();
         foreach ( var item in new[] { cut, copy, paste, all } )
         {

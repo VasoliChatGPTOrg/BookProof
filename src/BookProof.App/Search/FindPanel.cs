@@ -131,7 +131,7 @@ internal sealed class FindPanel : ToolPanel
         Place( this, _replacementTools, 3 );
     }
 
-    internal void Attach( Action changed, Func<string, Task> execute )
+    internal void Attach( Action changed, Action<string> execute )
     {
         _query.TextChanged += ( _, _ ) => changed();
         _scope.SelectionChanged += ( _, _ ) => _scope.AfterDropDownCloses( changed );
@@ -147,19 +147,19 @@ internal sealed class FindPanel : ToolPanel
             };
         }
 
-        Results.SelectionChanged += async ( _, _ ) =>
+        Results.SelectionChanged += ( _, _ ) =>
         {
             if ( !_settingResults.Suppressed )
             {
-                await execute( "find-selected" );
+                execute( "find-selected" );
             }
         };
-        _query.KeyDown += async ( _, e ) =>
+        _query.KeyDown += ( _, e ) =>
         {
             if ( e.Key == Key.Enter )
             {
                 e.Handled = true;
-                await execute( "find-next" );
+                execute( "find-next" );
             }
         };
     }

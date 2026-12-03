@@ -113,7 +113,7 @@ public sealed partial class StudioWindow
         _resourcesView.Click += ( _, _ ) => Show( true );
         Show( false );
 
-        _contentsList.SelectionChanged += async ( _, _ ) =>
+        _contentsList.SelectionChanged += ( _, _ ) => Events.Start( async () =>
         {
             if ( _fillingContents.Suppressed || _rendering.Suppressed || _contentsList.SelectedItem is not ListBoxItem { Tag: ContentsTarget target } )
                 return;
@@ -136,7 +136,7 @@ public sealed partial class StudioWindow
             {
                 ShowOperationFailure( ex, UiText.Contents, UiText.CouldNotOpenResourceMessage );
             }
-        };
+        } );
         return views;
     }
 

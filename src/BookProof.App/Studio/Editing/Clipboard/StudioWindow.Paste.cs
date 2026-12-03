@@ -82,7 +82,7 @@ public sealed partial class StudioWindow
     private void AttachPasteShortcuts()
     {
         AddHandler( KeyDownEvent,
-            async ( _, args ) =>
+            ( _, args ) => Events.Start( async () =>
         {
             var paste = args.Key == Key.V && ShortcutConvention.Current.IsCommand( args.KeyModifiers ) && !args.KeyModifiers.HasFlag( KeyModifiers.Alt ) ||
                 args.Key == Key.Insert && args.KeyModifiers == KeyModifiers.Shift;
@@ -90,14 +90,16 @@ public sealed partial class StudioWindow
                 return;
             args.Handled = true;
             await ExecuteAsync( "paste" );
-        },
+        } ),
             RoutingStrategies.Tunnel );
-        AddHandler( TextBox.PastingFromClipboardEvent, async ( _, args ) =>
+        AddHandler( TextBox.PastingFromClipboardEvent,
+            ( _, args ) => Events.Start( async () =>
         {
             if ( args.Source is not DesignParagraphTextBox )
                 return;
             args.Handled = true;
             await ExecuteAsync( "paste" );
-        }, RoutingStrategies.Bubble );
+        } ),
+            RoutingStrategies.Bubble );
     }
 }

@@ -82,6 +82,38 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        Test( "A failure after the first await of an event handler reaches the failure report and status instead of the dispatcher",
+            () =>
+        {
+            using var reports = new CommandFailureReports( temp );
+            var studio = FailureWorkspace( reports );
+            var dialog = Track( new EventFailureDialog() );
+            var showing = dialog.ShowDialog( studio );
+            Dispatcher.UIThread.RunJobs();
+            var window = new Button();
+            var windowFailure = new TaskCompletionSource();
+            window.Click += ( _, _ ) => studio.Events.Start( () => windowFailure.Task );
+            foreach ( var ( source, failure ) in new[]
+            {
+                ( window, windowFailure ), ( dialog.Trigger, dialog.Failure )
+            } )
+            {
+                var error = new InvalidOperationException( "Unexpected fixture event failure" );
+                source.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+                failure.SetException( error );
+                WaitForUi( () => reports.Items.Count > 0 && ReferenceEquals( reports.Items.Last().Error, error ), () => studio.GlobalStatus.Text ?? "" );
+                var report = reports.Items.Last();
+                Check( report.Path is not null && report.Origin.Contains( UiText.InterfaceEventOperation, StringComparison.Ordinal )
+                    && studio.GlobalStatus.Text == UiText.Format( UiText.UnexpectedCommandFailureWithReport, UiText.InterfaceEventOperation, report.Path ),
+                    "An event failure did not identify the interface action and its report" );
+            }
+
+            Check( reports.Items.Count == 2, "An event failure was reported more than once" );
+            dialog.Close();
+            Pump( showing );
+            studio.CloseTestSession();
+        } );
+
         Test( "Repeated recovered errors share one counted error report while distinct and fatal errors keep their own",
             () =>
         {
@@ -138,5 +170,19 @@ internal sealed partial class GuiSuite
             Check( reports.Items.Count == 0 && studio.SearchCommandsFor( UiText.OpenEpub ).Any( match => match.Id == "open-revision" && match.DisabledReason is null ), "Cancellation reported a crash or left the command disabled" );
             studio.CloseTestSession();
         } );
+    }
+
+    /// <summary>A dialog whose button starts work that fails after its first await, as a dialog event handler can.</summary>
+    private sealed class EventFailureDialog : StudioDialog
+    {
+        internal Button Trigger { get; } = new();
+
+        internal TaskCompletionSource Failure { get; } = new();
+
+        internal EventFailureDialog()
+        {
+            Trigger.Click += ( _, _ ) => Events.Start( () => Failure.Task );
+            Content = Trigger;
+        }
     }
 }

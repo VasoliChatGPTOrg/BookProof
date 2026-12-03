@@ -40,8 +40,8 @@ public sealed partial class StudioWindow
         scroll.AddHandler( PointerPressedEvent, ( _, args ) => BeginDesignDrag( drag, autoscroll, args ), RoutingStrategies.Tunnel, true );
         scroll.AddHandler( PointerMovedEvent, ( _, args ) => MoveDesignDrag( drag, autoscroll, args ), RoutingStrategies.Tunnel, true );
         scroll.AddHandler( PointerReleasedEvent, ( _, args ) => EndDesignDrag( drag, autoscroll, args ), RoutingStrategies.Tunnel, true );
-        scroll.AddHandler( KeyDownEvent, async ( _, args ) => await DesignRangeKeyDownAsync( side, args ), RoutingStrategies.Tunnel );
-        scroll.AddHandler( TextInputEvent, async ( _, args ) => await DesignRangeTextInputAsync( args ), RoutingStrategies.Tunnel );
+        scroll.AddHandler( KeyDownEvent, ( _, args ) => Events.Start( () => DesignRangeKeyDownAsync( side, args ) ), RoutingStrategies.Tunnel );
+        scroll.AddHandler( TextInputEvent, ( _, args ) => Events.Start( () => DesignRangeTextInputAsync( args ) ), RoutingStrategies.Tunnel );
     }
 
     private void BeginDesignDrag( DesignRangeDrag drag, DragAutoscroll autoscroll, PointerPressedEventArgs args )

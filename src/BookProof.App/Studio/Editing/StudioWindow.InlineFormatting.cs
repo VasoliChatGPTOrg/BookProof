@@ -75,14 +75,14 @@ public sealed partial class StudioWindow
     private void AttachInlineFormattingShortcuts()
     {
         AddHandler( KeyDownEvent,
-            async ( _, args ) =>
+            ( _, args ) => Events.Start( async () =>
         {
             var id = CommandRouter.Shortcut( args );
             if ( id is null || !InlineCommandIds.Contains( id ) || Views[ State.ActiveSide ].Host?.IsKeyboardFocusWithin != true )
                 return;
             args.Handled = true;
             await ExecuteAsync( id );
-        },
+        } ),
             RoutingStrategies.Tunnel );
     }
 }

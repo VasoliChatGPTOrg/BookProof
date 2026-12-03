@@ -2,6 +2,14 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    /// <summary>The entry point for asynchronous work that an event starts; a failure reaches the status line and the report.</summary>
+    internal EventWork Events => field ??= new( ReportEventFailure );
+
+    /// <summary>Starts a command from an event; <see cref="ExecuteAsync"/> reports its own failures.</summary>
+    private void StartCommand( string id ) => Events.Start( () => ExecuteAsync( id ) );
+
+    internal void ReportEventFailure( Exception error ) => ShowOperationFailure( error, UiText.InterfaceEventOperation );
+
     private string? OperationFailure( Exception error, string operation, string? expectedContext = null )
         => _runtime.Failures.Describe( error, operation, expectedContext );
 

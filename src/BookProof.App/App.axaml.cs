@@ -43,11 +43,11 @@ public partial class App : Application
         var window = new StudioWindow( runtime );
         if ( !args.Contains( "--demo" ) )
         {
-            window.Opened += async ( _, _ ) => await window.OfferRecoveryAsync();
+            window.Opened += ( _, _ ) => window.Events.Start( window.OfferRecoveryAsync );
         }
         else
         {
-            window.Opened += async ( _, _ ) =>
+            window.Opened += ( _, _ ) => window.Events.Start( async () =>
             {
                 try
                 {
@@ -58,7 +58,7 @@ public partial class App : Application
                 {
                     window.GlobalStatus.Text = UiText.Format( UiText.DemoLoadFailed, ex.Message );
                 }
-            };
+            } );
         }
 
         return window;

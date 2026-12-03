@@ -25,11 +25,7 @@ internal sealed partial class GuiSuite
             {
                 Header = "Undo"
             } );
-            Task Execute( string id )
-            {
-                executed.Add( id );
-                return Task.CompletedTask;
-            }
+            void Execute( string id ) => executed.Add( id );
             var menu = SourceContextMenu.Create( editor, SourceGrammar.Css, History, () => activations ++, _ => null, Execute );
             var items = menu.Items.OfType<MenuItem>().ToArray();
             Check( items[ 0 ].Header as string == "Undo" && items[ 1 ].Header as string == UiText.CopySelectedSource && items[ 2 ].Header as string == UiText.SelectResourceSource );

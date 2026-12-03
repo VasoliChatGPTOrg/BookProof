@@ -43,11 +43,11 @@ public sealed partial class StudioWindow
                 Header = header,
                 Tag = id
             };
-            item.Click += async ( _, _ ) =>
+            item.Click += ( _, _ ) =>
             {
                 if ( !_closed )
                 {
-                    await ExecuteAsync( id );
+                    StartCommand( id );
                 }
             };
             menu.Items.Add( item );

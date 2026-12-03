@@ -48,24 +48,24 @@ public sealed partial class StudioWindow
     {
         var doubleShift = new DoubleShiftGesture( TimeSpan.FromMilliseconds( Options.Timing.DoubleShiftMilliseconds ) );
         AddHandler( KeyDownEvent,
-            async ( _, e ) =>
+            ( _, e ) => Events.Start( async () =>
         {
             doubleShift.KeyDown( e.Key );
             if ( CommandRouter.Shortcut( e ) != "command-search" )
                 return;
             e.Handled = true;
             await ExecuteAsync( "command-search" );
-        },
+        } ),
             Avalonia.Interactivity.RoutingStrategies.Tunnel,
             true );
         AddHandler( KeyUpEvent,
-            async ( _, e ) =>
+            ( _, e ) => Events.Start( async () =>
         {
             if ( !doubleShift.KeyUp( e.Key, TimeSpan.FromMilliseconds( Environment.TickCount64 ) ) )
                 return;
             e.Handled = true;
             await ExecuteAsync( "search-everywhere" );
-        },
+        } ),
             Avalonia.Interactivity.RoutingStrategies.Tunnel,
             true );
     }

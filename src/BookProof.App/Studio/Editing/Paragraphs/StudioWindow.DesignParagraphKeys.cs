@@ -11,7 +11,7 @@ public sealed partial class StudioWindow
         if ( element.LocalName == HtmlTags.Preformatted )
             return;
         editor.AddHandler( KeyDownEvent,
-            async ( _, args ) =>
+            ( _, args ) => Events.Start( async () =>
         {
             var enter = args.Key == Key.Enter && args.KeyModifiers is KeyModifiers.None or KeyModifiers.Shift;
             var backward = args.Key == Key.Back;
@@ -49,7 +49,7 @@ public sealed partial class StudioWindow
                 ResumeContentParagraph( document.Buffer );
                 GlobalStatus.Text = merge ? UiText.DesignParagraphsMerged : soft ? UiText.DesignSoftBreakInserted : UiText.DesignParagraphBreakInserted;
             }
-        },
+        } ),
             RoutingStrategies.Tunnel );
     }
 }

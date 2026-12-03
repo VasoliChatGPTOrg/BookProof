@@ -6,7 +6,7 @@ namespace Vipl.BookProof.App.Editing;
 /// </summary>
 internal static class SourceContextMenu
 {
-    internal static ContextMenu Create( AvaloniaEdit.TextEditor editor, SourceGrammar grammar, Action<ContextMenu> addHistory, Action activate, Func<string, string?> unavailable, Func<string, Task> execute )
+    internal static ContextMenu Create( AvaloniaEdit.TextEditor editor, SourceGrammar grammar, Action<ContextMenu> addHistory, Action activate, Func<string, string?> unavailable, Action<string> execute )
     {
         var menu = new ContextMenu();
         addHistory( menu );
@@ -52,10 +52,10 @@ internal static class SourceContextMenu
                 {
                     Header = title
                 };
-                item.Click += async ( _, _ ) =>
+                item.Click += ( _, _ ) =>
                 {
                     activate();
-                    await execute( id );
+                    execute( id );
                 };
                 commands.Add( ( item, id ) );
                 parent.Items.Add( item );

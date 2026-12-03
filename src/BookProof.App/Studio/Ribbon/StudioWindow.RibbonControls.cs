@@ -132,7 +132,7 @@ public sealed partial class StudioWindow
         };
         Describe( split, label );
         Track( id, split );
-        split.Click += async ( _, _ ) => await ExecuteAsync( id );
+        split.Click += ( _, _ ) => StartCommand( id );
         return split;
     }
 

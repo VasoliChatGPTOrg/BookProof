@@ -59,7 +59,7 @@ public sealed partial class StudioWindow
                 }
             };
             Describe( choice, label, EditorViewHelp( view ) );
-            choice.Click += async ( _, _ ) =>
+            choice.Click += ( _, _ ) => Events.Start( async () =>
             {
                 // The toggle shows the pane's state; the command decides it and the pane is rebuilt with the result.
                 choice.IsChecked = view == current;
@@ -67,7 +67,7 @@ public sealed partial class StudioWindow
                     return;
                 ActivateBookSource( side, path );
                 await ExecuteAsync( command );
-            };
+            } );
             row.Children.Add( choice );
         }
 
@@ -92,13 +92,13 @@ public sealed partial class StudioWindow
             Classes = { "studio-command", "studio-icon-command", "studio-pane-command" }
         };
         Describe( button, title );
-        button.Click += async ( _, _ ) =>
+        button.Click += ( _, _ ) => Events.Start( async () =>
         {
             if ( !_closed )
             {
                 await ExecuteAsync( id );
             }
-        };
+        } );
         return button;
     }
 

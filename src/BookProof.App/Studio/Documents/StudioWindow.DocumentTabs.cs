@@ -54,7 +54,7 @@ public sealed partial class StudioWindow
     private void AttachDocumentTabActions()
     {
         AddHandler( KeyDownEvent,
-            async ( _, e ) =>
+            ( _, e ) => Events.Start( async () =>
         {
             var command = ShortcutConvention.Current.IsCommand( e.KeyModifiers );
             if ( command && !e.KeyModifiers.HasFlag( KeyModifiers.Alt ) && e.Key is Key.PageUp or Key.PageDown )
@@ -70,7 +70,7 @@ public sealed partial class StudioWindow
             e.Handled = true;
             DocumentTabActionTask = ExecuteAsync( "close-document" );
             await DocumentTabActionTask;
-        },
+        } ),
             RoutingStrategies.Tunnel,
             true );
     }
@@ -82,12 +82,12 @@ public sealed partial class StudioWindow
             Header = UiText.CloseDocument,
             InputGesture = new KeyGesture( Key.W, ShortcutConvention.Current.CommandKey )
         };
-        close.Click += async ( _, e ) =>
+        close.Click += ( _, e ) => Events.Start( async () =>
         {
             e.Handled = true;
             DocumentTabActionTask = CloseDocumentTabAsync( location );
             await DocumentTabActionTask;
-        };
+        } );
         tab.ContextMenu = new ContextMenu
         {
             Items = { close }
@@ -95,11 +95,10 @@ public sealed partial class StudioWindow
         tab.ContextMenu.Opening += ( _, _ ) => close.IsEnabled = !FileWriteInProgress && !_closingDocument.Suppressed;
         AttachDocumentTabOrdering( tab, location );
         Button? closeButton = null;
-        async void CloseButtonClicked( object? sender, RoutedEventArgs args )
+        void CloseButtonClicked( object? sender, RoutedEventArgs args )
         {
             args.Handled = true;
-            DocumentTabActionTask = CloseDocumentTabAsync( location );
-            await DocumentTabActionTask;
+            Events.Start( () => DocumentTabActionTask = CloseDocumentTabAsync( location ) );
         }
         tab.TemplateApplied += ( _, e ) =>
         {
@@ -253,11 +252,11 @@ public sealed partial class StudioWindow
                 Header = header,
                 InputGesture = new KeyGesture( key, ShortcutConvention.Current.CommandKey | KeyModifiers.Shift )
             };
-            item.Click += async ( _, _ ) =>
+            item.Click += ( _, _ ) => Events.Start( async () =>
             {
                 DocumentTabActionTask = MoveDocumentTabAsync( location, direction );
                 await DocumentTabActionTask;
-            };
+            } );
             return item;
         }
     }
@@ -297,11 +296,11 @@ public sealed partial class StudioWindow
             {
                 Header = header
             };
-            item.Click += async ( _, _ ) =>
+            item.Click += ( _, _ ) => Events.Start( async () =>
             {
                 DocumentTabActionTask = action();
                 await DocumentTabActionTask;
-            };
+            } );
             return item;
         }
     }
@@ -364,7 +363,7 @@ public sealed partial class StudioWindow
             dragging |= ExceedsDragThreshold( origin, point );
             tab.Classes.Set( "studio-tab-dragging", dragging );
         };
-        handle.PointerReleased += async ( _, e ) =>
+        handle.PointerReleased += ( _, e ) => Events.Start( async () =>
         {
             if ( start is null )
                 return;
@@ -383,7 +382,7 @@ public sealed partial class StudioWindow
                 return;
             DocumentTabActionTask = ReorderDocumentTabAsync( location, DocumentTabDropIndex( tab, point ) );
             await DocumentTabActionTask;
-        };
+        } );
         handle.PointerCaptureLost += ( _, _ ) => EndDrag();
 
         void EndDrag()

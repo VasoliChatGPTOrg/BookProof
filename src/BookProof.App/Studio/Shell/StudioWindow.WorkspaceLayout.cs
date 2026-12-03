@@ -72,7 +72,7 @@ public sealed partial class StudioWindow
         ToolDock.LayoutChanging += BeginDockReadingScope;
         ToolDock.LayoutMutationCompleted += EndDockReadingScope;
         ToolDock.PinChanged += ( id, _ ) => RememberDockPins( id );
-        ToolDock.FloatingKeyDown += async ( _, e ) => await ExecuteFloatingShortcutAsync( e );
+        ToolDock.FloatingKeyDown += ( _, e ) => Events.Start( () => ExecuteFloatingShortcutAsync( e ) );
         UpdateDockRegions();
         StartDockScreenTracking();
     }
@@ -304,7 +304,7 @@ public sealed partial class StudioWindow
                     Header = action == "pin" && ToolDock.IsPinned( id ) ? UiText.Unpin : label,
                     Icon = Glyph( icon )
                 };
-                item.Click += async ( _, _ ) => await ChangeToolDockAsync( action, id );
+                item.Click += ( _, _ ) => Events.Start( () => ChangeToolDockAsync( action, id ) );
                 parent.Items.Add( item );
             }
             menu.Items.Add( parent );

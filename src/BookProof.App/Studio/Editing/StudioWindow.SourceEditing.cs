@@ -139,7 +139,7 @@ public sealed partial class StudioWindow
             menu => AddDocumentHistoryMenu( menu, buffer, EditorView.Code ),
             () => ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code ),
             CommandUnavailable,
-            ExecuteAsync );
+            StartCommand );
 
     internal CompletionWindow? ActiveSourceCompletion { get; private set; }
 
@@ -281,14 +281,14 @@ public sealed partial class StudioWindow
     {
         editor.TextArea.TextEntered += ( _, e ) => OfferCompletionWhileTyping( editor, buffer, e.Text );
         editor.AddHandler( KeyDownEvent,
-            async ( _, e ) =>
+            ( _, e ) => Events.Start( async () =>
         {
             if ( e.Key != Key.Space || !ShortcutConvention.Current.IsCommand( e.KeyModifiers ) )
                 return;
             e.Handled = true;
             ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code );
             await ExecuteAsync( "source-complete" );
-        },
+        } ),
             Avalonia.Interactivity.RoutingStrategies.Tunnel,
             true );
     }

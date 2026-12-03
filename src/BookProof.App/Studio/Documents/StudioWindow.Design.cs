@@ -164,7 +164,8 @@ public sealed partial class StudioWindow
         }
         if ( document.Model.Body is { } body )
         {
-            var structure = new DesignStructureRenderer( document, renderer, presented, zoom, element => OpenDesignSourceAsync( document, element ),
+            var structure = new DesignStructureRenderer( document, renderer, presented, zoom, Events,
+                element => Events.Start( () => OpenDesignSourceAsync( document, element ) ),
                 element => SelectDesignImage( document, element ) );
             var items = structure.Children( body ).ToList();
             if ( positions is not null && flow.ComparisonAlignment is { } alignment )

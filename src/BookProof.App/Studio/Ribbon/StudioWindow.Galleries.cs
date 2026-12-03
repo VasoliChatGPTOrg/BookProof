@@ -36,7 +36,7 @@ public sealed partial class StudioWindow
         {
             if ( !_showingParagraphTag.Suppressed && _homeBlock.SelectedItem is string tag )
             {
-                _homeBlock.AfterDropDownCloses( async () => await ExecuteAsync( ParagraphTagPrefix + tag ) );
+                _homeBlock.AfterDropDownCloses( () => StartCommand( ParagraphTagPrefix + tag ) );
             }
         };
         return _homeBlock;
@@ -122,12 +122,12 @@ public sealed partial class StudioWindow
             Classes = { "studio-style-card" }
         };
         Describe( button, title );
-        button.Click += async ( _, _ ) =>
+        button.Click += ( _, _ ) => Events.Start( async () =>
         {
             ClearGalleryPreview();
             flyout?.Hide();
             await ExecuteAsync( id );
-        };
+        } );
         return button;
     }
 
@@ -229,11 +229,11 @@ public sealed partial class StudioWindow
                 Header = definition.Title,
                 IsEnabled = CommandUnavailable( definition.Id ) is null
             };
-            item.Click += async ( _, _ ) =>
+            item.Click += ( _, _ ) => Events.Start( async () =>
             {
                 flyout.Hide();
                 await ExecuteAsync( definition.Id );
-            };
+            } );
             menu.Items.Add( item );
         }
         button.ContextMenu = menu;
@@ -255,12 +255,12 @@ public sealed partial class StudioWindow
             Classes = { "studio-command", "studio-gallery-list-action" }
         };
         Describe( button, title );
-        button.Click += async ( _, _ ) =>
+        button.Click += ( _, _ ) => Events.Start( async () =>
         {
             ClearGalleryPreview();
             flyout.Hide();
             await ExecuteAsync( id );
-        };
+        } );
         return button;
     }
 
@@ -334,13 +334,13 @@ public sealed partial class StudioWindow
                 Header = label,
                 IsEnabled = RevisionUnavailable() is null && ( id != "delete-book-design" || !BookThemes.IsPreset( theme ) )
             };
-            item.Click += async ( _, _ ) =>
+            item.Click += ( _, _ ) => Events.Start( async () =>
             {
                 ClearGalleryPreview();
                 _candidateDesign = theme.Id;
                 flyout?.Hide();
                 await ExecuteAsync( id );
-            };
+            } );
             menu.Items.Add( item );
         }
         button.ContextMenu = menu;
