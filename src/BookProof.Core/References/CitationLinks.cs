@@ -92,5 +92,5 @@ public static partial class CitationLinks
         offset > element.Start && offset < element.OpenEnd || offset > element.CloseStart && offset < element.End;
 
     /// <summary>The DOM text of a source range: markup removed and character references decoded.</summary>
-    private static string Visible( string source, int start, int end ) => WebUtility.HtmlDecode( Tags().Replace( source[ start .. end ], "" ) );
+    internal static string Visible( string source, int start, int end ) => WebUtility.HtmlDecode( Tags().Replace( source[ start .. end ], "" ) );
 }

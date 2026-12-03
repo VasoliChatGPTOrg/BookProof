@@ -176,5 +176,67 @@ internal sealed partial class CoreSuite
             Check( session.Project.Citations.Occurrences.SequenceEqual( library.Occurrences ), "Undo did not restore the associations exactly" );
             Check( buffer.Draft == source, "Unlinking touched the open source" );
         } );
+
+        await Test( "Editing finds the one linked citation at the caret, keeps its identity and anchor, and refuses a changed anchor or a repeated record",
+            async () =>
+        {
+            var book = await ChapterBook( ( "a.xhtml", "<p id='a1'>See (A, 1) and (B, 2).</p>" ) );
+            var ( session, _, source ) = CitationLinkSession( "a.xhtml", book );
+            var records = session.Project.Citations.Items;
+            CitationOccurrence Cited( string text, int start ) => new( Guid.NewGuid(), CitationOwnership.LinkedExisting, new( "a.xhtml", "a1", text, start ), [ new( records[ 0 ].Key ) ] );
+            var library = session.Project.Citations with
+            {
+                Occurrences = [ Cited( "(A, 1)", 4 ), Cited( "(B, 2)", 15 ) ]
+            };
+            session.ChangeCitations( session.Project.Citations, library );
+            var revision = session.Project.After!;
+            var caret = source.IndexOf( "(B, 2)", StringComparison.Ordinal ) + 2;
+            var found = CitationEditing.At( library, revision, "a.xhtml", source, caret, caret );
+            Check( found == library.Occurrences[ 1 ], "The citation at the caret was not the one found" );
+            var paragraphStart = source.IndexOf( "See", StringComparison.Ordinal );
+            Check( CitationEditing.At( library, revision, "a.xhtml", source, paragraphStart, paragraphStart ) is null, "A caret outside both citations guessed one" );
+
+            ImmutableArray<CitationItem> edited = [ new( records[ 1 ].Key, Prefix: "see " ), new( records[ 0 ].Key, "page", "5", SuppressAuthor: true ) ];
+            var updated = CitationEditing.Replace( library, revision, found!.Id, edited );
+            var occurrence = updated.Occurrences[ 1 ];
+            Check( occurrence.Id == found.Id && occurrence.Anchor == found.Anchor && occurrence.Items.SequenceEqual( edited ) && updated.Occurrences[ 0 ] == library.Occurrences[ 0 ],
+                "Editing changed the identity, the anchor or another citation" );
+            session.ChangeCitations( library, updated );
+            Check( session.Project.After!.GetDocumentSource( "a.xhtml" ) == source, "Editing a citation changed the text" );
+
+            var repeated = false;
+            try
+            {
+                CitationEditing.Replace( updated, revision, found.Id, [ new( records[ 0 ].Key ), new( records[ 0 ].Key ) ] );
+            }
+            catch ( InvalidDataException )
+            {
+                repeated = true;
+            }
+
+            var moved = updated with
+            {
+                Occurrences = updated.Occurrences.SetItem( 1, occurrence with
+                {
+                    Anchor = occurrence.Anchor with
+                    {
+                        Text = "(Z, 9)"
+                    }
+                } )
+            };
+            var stale = false;
+            try
+            {
+                CitationEditing.Replace( moved, revision, found.Id, edited );
+            }
+            catch ( BookOperationRefusedException )
+            {
+                stale = true;
+            }
+
+            Check( repeated && stale, "A repeated record or a changed anchor was accepted" );
+            await session.UndoAsync();
+            Check( session.Project.Citations.Occurrences.SequenceEqual( library.Occurrences ), "Undo did not restore the previous records" );
+        } );
     }
 }

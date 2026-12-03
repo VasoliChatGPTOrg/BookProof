@@ -2,6 +2,13 @@ namespace BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    /// <summary>Describes the citation context of a content selection off the UI thread, against the book and resource it was read from.</summary>
+    private static Task<T> DescribeCitationAsync<T>( ContentSelection input, LatestOperation.Ticket work, Func<Book, string, string, int, int, CancellationToken, T> describe )
+    {
+        var ( revision, path ) = ( input.Source.Book, input.Source.Buffer.Path );
+        return DescribeContentAsync( input, work, ( source, anchor, active, ct ) => describe( revision, path, source, anchor, active, ct ) );
+    }
+
     private string? LinkCitationUnavailable() => ContentEditingUnavailable() ??
         ( Session.Project.Citations.Items.IsEmpty ? UiText.ImportABibliographicLibraryFirst : null );
 
@@ -13,9 +20,8 @@ public sealed partial class StudioWindow
         async ( context, work ) =>
     {
         var input = context.Selection;
-        var revision = input.Source.Book;
         var path = input.Source.Buffer.Path;
-        var target = await DescribeContentAsync( input, work, ( source, anchor, active, ct ) => CitationLinks.Describe( revision, path, source, anchor, active, ct ) );
+        var target = await DescribeCitationAsync( input, work, CitationLinks.Describe );
         if ( !Current() || await Dialogs.CitationLinkAsync( this, target, Session.Project.Citations.Items ) is not { Length: > 0 } items )
             return;
         if ( !Current() )

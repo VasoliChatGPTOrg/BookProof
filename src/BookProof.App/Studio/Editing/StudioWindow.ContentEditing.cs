@@ -80,6 +80,7 @@ public sealed partial class StudioWindow
                 "insert-index-entry",
                 "link-citation",
                 "unlink-citations",
+                "edit-citation",
                 "footnote-remove",
                 "table-from-clipboard",
                 "insert-page",

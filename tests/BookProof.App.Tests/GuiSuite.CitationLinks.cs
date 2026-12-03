@@ -108,5 +108,42 @@ internal sealed partial class GuiSuite
             Check( studio.Session.Project.Citations.Occurrences.SequenceEqual( linked.Occurrences ), "Undo did not restore the link" );
             studio.CloseTestSession();
         } );
+
+        Test( "Edit citation opens the linked citation at the selection, reorders and adds records with a locator, keeps its identity and text, and undoes in one step",
+            () =>
+        {
+            var ( studio, _, original ) = OpenCitationSelection();
+            Execute( studio, "edit-citation" );
+            Check( studio.GlobalStatus.Text == UiText.SelectALinkedCitation || studio.SearchCommandsFor( "edit-citation" ).Single( match => match.Id == "edit-citation" ).DisabledReason == UiText.NoLinkedCitations,
+                "Editing was offered for unlinked text" );
+            studio.DialogAnswers.CitationLink = ( _, records ) => Task.FromResult<CitationItem[]?>( [ new( records[ 0 ].Key ) ] );
+            Execute( studio, "link-citation" );
+            var linked = studio.Session.Project.Citations.Occurrences.Single();
+            var source = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
+            var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "1790", 0 );
+
+            var ( dialog, editing ) = OpenTextDialog<CitationEditDialog>( studio, "edit-citation" );
+            Find<ComboBox>( dialog, "CitationEditRecords" ).SelectedIndex = 1;
+            foreach ( var button in new[] { "CitationEditAdd", "CitationEditUp" } )
+            {
+                ClickNamed( dialog, button );
+            }
+            Find<ComboBox>( dialog, "CitationEditLocatorType" ).SelectedIndex = 1;
+            Find<TextBox>( dialog, "CitationEditLocatorValue" ).Text = "5";
+            Dispatcher.UIThread.RunJobs();
+            InvokeTextDialogButton( dialog, UiText.Save, editing );
+
+            var edited = studio.Session.Project.Citations.Occurrences.Single();
+            Check( edited.Id == linked.Id && edited.Anchor == linked.Anchor
+                && edited.Items.SequenceEqual( [ new CitationItem( CitationLinkRecords[ 1 ].Key, "page", "5" ), new CitationItem( CitationLinkRecords[ 0 ].Key ) ] )
+                && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source && code.Text == source,
+                "The edit did not reorder and add the records with the locator, or it changed the citation's identity or text: " + string.Join( ", ", edited.Items ) );
+            Execute( studio, "undo" );
+            Check( studio.Session.Project.Citations.Occurrences.Single().Items.SequenceEqual( linked.Items ), "Undo did not restore the previous records" );
+            studio.CloseTestSession();
+        } );
     }
+
+    /// <summary>Clicks the named button of a window as the reader does.</summary>
+    private static void ClickNamed( Window window, string name ) => Find<Button>( window, name ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
 }

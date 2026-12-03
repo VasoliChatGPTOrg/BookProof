@@ -7953,4 +7953,34 @@ Suggestion: {4}</value>
   <data name="CitationsUnlinked" xml:space="preserve">
     <value>Removed {0} citation link(s); the text is unchanged.</value>
   </data>
+  <data name="CitationEditItems" xml:space="preserve">
+    <value>Cited records, in order</value>
+  </data>
+  <data name="CitationPrefix" xml:space="preserve">
+    <value>Prefix</value>
+  </data>
+  <data name="CitationSuffix" xml:space="preserve">
+    <value>Suffix</value>
+  </data>
+  <data name="CitationSuppressAuthor" xml:space="preserve">
+    <value>Suppress author</value>
+  </data>
+  <data name="CitationMoveUp" xml:space="preserve">
+    <value>Move up</value>
+  </data>
+  <data name="CitationMoveDown" xml:space="preserve">
+    <value>Move down</value>
+  </data>
+  <data name="CitationRemoveRecord" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="CitationAddRecord" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="SelectALinkedCitation" xml:space="preserve">
+    <value>No single linked citation is at the selection. Select it, or link the text with Link existing.</value>
+  </data>
+  <data name="CitationEdited" xml:space="preserve">
+    <value>Updated “{0}” to cite {1} record(s); the text is unchanged.</value>
+  </data>
 </root>

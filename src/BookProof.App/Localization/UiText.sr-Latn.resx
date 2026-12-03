@@ -7953,4 +7953,34 @@ Predlog: {4}</value>
   <data name="CitationsUnlinked" xml:space="preserve">
     <value>Uklonjeno veza citata: {0}; tekst je nepromenjen.</value>
   </data>
+  <data name="CitationEditItems" xml:space="preserve">
+    <value>Citirani zapisi, po redu</value>
+  </data>
+  <data name="CitationPrefix" xml:space="preserve">
+    <value>Prefiks</value>
+  </data>
+  <data name="CitationSuffix" xml:space="preserve">
+    <value>Sufiks</value>
+  </data>
+  <data name="CitationSuppressAuthor" xml:space="preserve">
+    <value>Izostavi autora</value>
+  </data>
+  <data name="CitationMoveUp" xml:space="preserve">
+    <value>Pomeri gore</value>
+  </data>
+  <data name="CitationMoveDown" xml:space="preserve">
+    <value>Pomeri dole</value>
+  </data>
+  <data name="CitationRemoveRecord" xml:space="preserve">
+    <value>Ukloni</value>
+  </data>
+  <data name="CitationAddRecord" xml:space="preserve">
+    <value>Dodaj</value>
+  </data>
+  <data name="SelectALinkedCitation" xml:space="preserve">
+    <value>Na izboru nije tačno jedan povezan citat. Izaberite ga ili povežite tekst komandom Poveži postojeći.</value>
+  </data>
+  <data name="CitationEdited" xml:space="preserve">
+    <value>„{0}“ sada citira {1} zapisa; tekst je nepromenjen.</value>
+  </data>
 </root>
