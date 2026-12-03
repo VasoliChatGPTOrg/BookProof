@@ -142,5 +142,8 @@ uncompressed entry contents and no upload requests.
 
 
 `dotnet publish src/BookProof.Android -c Release` needs
-the `android` workload, a JDK and the Android SDK; `dotnet build src/BookProof.iOS` needs macOS with
-Xcode and the `ios` workload, and a device build additionally needs the owner's signing identity.
+the `android` workload (37.2 for SDK 11.0.100), a JDK (the workflow installs Microsoft OpenJDK 21) and the
+Android SDK; `dotnet build src/BookProof.iOS`
+needs macOS with Xcode 27.2, the version the `ios` workload (SDK 27.2) is built for, and a device build
+additionally needs the owner's signing identity. The mobile workflow builds the simulator app on GitHub's
+standard `xcode-27` image with Xcode 27.2 selected, so no Xcode version check is skipped.
