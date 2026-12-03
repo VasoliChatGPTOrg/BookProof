@@ -179,7 +179,7 @@ internal sealed partial class GuiSuite
             var style = Open( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ) );
             Check( Classed<Border>( style, "studio-style-editor-paper-preview" ).Padding == Inset( "StyleEditor.PaperPreview.Padding" ) && Classed<Grid>( style, "studio-dialog-pair" ).ColumnSpacing == StudioLayout.Number( "Dialog.Pair.ColumnGap" ) );
             var cleanup = Open( new SourceCleanupDialog( source ) );
-            Check( Classed<Grid>( cleanup, "studio-source-cleanup-panel" ).Margin == Inset( "SourceCleanup.Inset" ) );
+            Check( Classed<Border>( cleanup, "studio-dialog-preview" ).Padding == Inset( "Dialog.ScrollInset" ) && Classed<Grid>( cleanup, "studio-source-cleanup-preview" ).RowSpacing == StudioLayout.Number( "Dialog.PanelGap" ) );
             const string titleKey = "Studio.Layout.Dialog.Title.FontSize";
             try
             {
@@ -193,7 +193,7 @@ internal sealed partial class GuiSuite
             }
             owner.CloseTestSession();
         } );
-        Test( "Source and insertion dialogs share the dialog shell with right-aligned actions and scrolling fields",
+        Test( "Source, insertion and preview dialogs share the dialog shell with right-aligned actions around scrolling fields or a preview",
             () =>
         {
             const string ShellSource = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>Text</p></body></html>";
@@ -207,7 +207,8 @@ internal sealed partial class GuiSuite
                 ( "PDF region", () => new PdfRegionDialog( PdfReferenceRegion.Default( new string( 'a', 64 ), 1 ), 1 ) ),
                 ( "language", () => new LanguageDialog( "chapter.xhtml", SourceLanguage.Describe( ShellSource, ShellSource.IndexOf( "Text", StringComparison.Ordinal ), ShellSource.IndexOf( "Text", StringComparison.Ordinal ) ), true ) ),
                 ( "image", () => new SourceImageDialog( owner.Storage, new( new( false, "", "", "", "", "" ), null, [], true ) ) ),
-                ( "validation profile", () => new ValidationProfileDialog( new() ) )
+                ( "validation profile", () => new ValidationProfileDialog( new() ) ),
+                ( "clean HTML", () => new SourceCleanupDialog( ShellSource ) )
             ];
             foreach ( var ( role, create ) in cases )
             {
@@ -217,7 +218,8 @@ internal sealed partial class GuiSuite
                 var ( actions, buttons ) = ShellActions( dialog );
                 Check( actions.HorizontalAlignment == Avalonia.Layout.HorizontalAlignment.Right && buttons[ ^ 1 ].IsDefault && buttons[ ^ 2 ].IsCancel,
                     role + " does not end with Cancel and its primary action at the right." );
-                Check( dialog.GetVisualDescendants().OfType<ScrollViewer>().Any( viewer => viewer.Classes.Contains( "studio-dialog-scroll" ) ), role + " fields do not scroll inside the shell." );
+                Check( dialog.GetVisualDescendants().Any( body => body is ScrollViewer or Border && ( ( Control ) body ).Classes.Any( name => name is "studio-dialog-scroll" or "studio-dialog-preview" ) ),
+                    role + " has neither scrolling fields nor a preview inside the shell." );
                 SaveCapture( dialog, "dialog-shell-" + role.Replace( ' ', '-' ) + ".png" );
                 dialog.Close();
             }

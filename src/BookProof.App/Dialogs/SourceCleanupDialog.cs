@@ -48,35 +48,26 @@ internal sealed class SourceCleanupDialog : StudioDialog
             IsDefault = true,
             Classes = { "studio-primary" }
         };
-        var cancel = CancelButton();
-        SourceCleanupPreview? preview = null;
+        SourceCleanupPreview? proposed = null;
         void Refresh()
         {
-            preview = SourceCleanup.Preview( source, options.Options );
-            after.Text = preview.After;
-            changes.ItemsSource = preview.Changes.Select( c => UiText.Format( UiText.CleanupChangeRow, c.Start, c.Description, c.Before, c.After ) ).ToArray();
-            summary.Text = UiText.Format( UiText.ProposedEditsTextNodesUnchangedNoElementsRemovedOr, preview.Changes.Count );
-            apply.IsEnabled = preview.Changes.Count > 0;
+            proposed = SourceCleanup.Preview( source, options.Options );
+            after.Text = proposed.After;
+            changes.ItemsSource = proposed.Changes.Select( c => UiText.Format( UiText.CleanupChangeRow, c.Start, c.Description, c.Before, c.After ) ).ToArray();
+            summary.Text = UiText.Format( UiText.ProposedEditsTextNodesUnchangedNoElementsRemovedOr, proposed.Changes.Count );
+            apply.IsEnabled = proposed.Changes.Count > 0;
         }
         options.Changed += ( _, _ ) => Refresh();
-        apply.Click += ( _, _ ) => Close( preview );
-        var panel = new Grid
+        apply.Click += ( _, _ ) => Close( proposed );
+        // The proposed edits keep their own height; the two sources share what a resized dialog leaves.
+        var preview = new Grid
         {
-            RowDefinitions = new( "Auto,Auto,Auto,Auto,*,Auto" ),
-            Classes = { "studio-source-cleanup-panel" }
+            RowDefinitions = new( "Auto,*" ),
+            Classes = { "studio-source-cleanup-preview" },
+            Children = { changes }
         };
-        panel.Children.Add( DialogTitle( UiText.CleanHTMLReviewBeforeChangingTheDraft ) );
-        void Add( Control control, int row )
-        {
-            Grid.SetRow( control, row );
-            panel.Children.Add( control );
-        }
-        Add( options, 1 );
-        Add( summary, 2 );
-        Add( changes, 3 );
-        Add( columns, 4 );
-        Add( StudioControls.Row( cancel, apply ), 5 );
-        Content = panel;
+        Place( preview, columns, 1 );
+        Content = PreviewForm( [ DialogTitle( UiText.CleanHTMLReviewBeforeChangingTheDraft ), options, summary ], apply, preview );
         Refresh();
     }
 }

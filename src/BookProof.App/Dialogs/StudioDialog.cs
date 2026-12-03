@@ -100,7 +100,25 @@ internal class StudioDialog : Window
     /// The shared dialog shell: the heading section at the top, Cancel and the primary button at the bottom right and the
     /// fields scrolling between them inside the same side insets.
     /// </summary>
-    protected DockPanel ScrollingForm( IEnumerable<Control> heading, Button primary, Control fields, params Button[] secondary )
+    protected DockPanel ScrollingForm( IEnumerable<Control> heading, Button primary, Control fields, params Button[] secondary ) =>
+        DialogShell( heading, primary, new ScrollViewer
+        {
+            Classes = { "studio-dialog-scroll" },
+            Content = fields
+        }, secondary );
+
+    /// <summary>
+    /// The shared dialog shell around a preview: the same heading and actions, with the preview taking the space a resized
+    /// dialog gives it instead of scrolling as a column of fields.
+    /// </summary>
+    protected DockPanel PreviewForm( IEnumerable<Control> heading, Button primary, Control preview, params Button[] secondary ) =>
+        DialogShell( heading, primary, new Border
+        {
+            Classes = { "studio-dialog-preview" },
+            Child = preview
+        }, secondary );
+
+    private DockPanel DialogShell( IEnumerable<Control> heading, Button primary, Control body, Button[] secondary )
     {
         var top = new StackPanel
         {
@@ -121,11 +139,7 @@ internal class StudioDialog : Window
         }
 
         shell.Children.Add( Docked( actions, Avalonia.Controls.Dock.Bottom ) );
-        shell.Children.Add( new ScrollViewer
-        {
-            Classes = { "studio-dialog-scroll" },
-            Content = fields
-        } );
+        shell.Children.Add( body );
         return shell;
     }
 
