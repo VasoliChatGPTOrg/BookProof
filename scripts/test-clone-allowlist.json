@@ -626,8 +626,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FindAndHistory.cs",
-    "tokens": 90,
-    "code": "replace = studio . ExecuteAsync ( L ) ; WaitForUi ( ( ) => replace . IsCompleted || studio . OwnedWindows . Any ( w => w . Name == L ) ) ; Check ( ! replace . IsCompleted , studio . GlobalStatus . Text ?? L ) ; dialog = studio . OwnedWindows . Single ( w => w . Name == L ) ; Find < Button > ( dialog , L ) . RaiseEvent ( new RoutedEventArgs ( Button . ClickEvent ) ) ; Pump ("
+    "tokens": 50,
+    "code": "replace = studio . ExecuteAsync ( L ) ; WaitForUi ( ( ) => replace . IsCompleted || studio . OwnedWindows . Any ( w => w . Name == L ) ) ; Check ( ! replace . IsCompleted , studio . GlobalStatus . Text ?? L ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FindAndHistory.cs",
@@ -638,11 +638,6 @@
     "path": "tests/BookProof.App.Tests/GuiSuite.FindAndHistory.cs",
     "tokens": 41,
     "code": "= studio . Session . Open ( BookSide . Revision , L ) ; var unrelated = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( unrelated , L ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.FindAndHistory.cs",
-    "tokens": 40,
-    "code": "dialog = studio . OwnedWindows . Single ( w => w . Name == L ) ; Find < Button > ( dialog , L ) . RaiseEvent ( new RoutedEventArgs ( Button . ClickEvent ) ) ; Pump ("
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FindAndHistory.cs",

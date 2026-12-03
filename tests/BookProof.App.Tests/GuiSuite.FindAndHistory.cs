@@ -316,6 +316,8 @@ internal sealed partial class GuiSuite
             WaitForUi( () => replace.IsCompleted || studio.OwnedWindows.Any( w => w.Name == "StudioReplacementPreview" ) );
             Check( !replace.IsCompleted, studio.GlobalStatus.Text ?? "Preview closed early" );
             dialog = studio.OwnedWindows.Single( w => w.Name == "StudioReplacementPreview" );
+            Check( ShellActions( dialog ).Buttons.Select( button => button.Name ).SequenceEqual( [ "StudioCancelReplacement", "StudioConfirmReplacement" ] ),
+                "The replacement preview does not keep Cancel and Apply in the shell's action row" );
             Find<Button>( dialog, "StudioConfirmReplacement" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( replace );
             Check( a.Draft.Contains( "NEW" ) && b.Draft.Contains( "NEW" ) && unrelated.Draft == "<html" );
