@@ -13,6 +13,13 @@ build 706, the verified Windows x64 download and the December quality review.
 Native Intel and Apple silicon verification closed #235 after checking the
 published 0.3.0.683 archives, and desktop build 703 verified and closed #353.
 
+A requested whole-source review at `a7bb1594` is recorded in
+[docs/quality/2026-12-source-review.md](quality/2026-12-source-review.md). It
+opened TD-28 to TD-37 (#473–#482) in the code quality epic, and #483 for the
+browser head's large EPUB export, which never completes in Chromium and whose
+only check `3600945` removed instead of fixing. Fix #483 before taking new
+feature work: runs 725 and 726 pass their test job and fail that browser job.
+
 ## Earlier verification
 
 Priority follow-up #235: the user retested 0.3.0.502 on macOS x64. The launcher's
