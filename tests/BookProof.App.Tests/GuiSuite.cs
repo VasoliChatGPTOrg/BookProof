@@ -80,6 +80,7 @@ internal sealed partial class GuiSuite : IDisposable
         NamedLayoutsWorkflow();
         CustomWorkspaceWorkflow();
         WorkspaceDesignerWorkflow();
+        TypingCompletion();
         LayoutDialogs();
         NotesAcrossResources();
         HomeQuickStyleGallery();

@@ -56,6 +56,41 @@ public static class SourceCompletion
 
     private sealed record QuotedValue( string Attribute, int ValueStart, char Quote );
 
+    /// <summary>How far before the caret typing looks for the tag it is in; a longer tag is completed on request only.</summary>
+    public const int TypingLookback = 2048;
+
+    /// <summary>
+    /// Whether the character just typed before the end of <paramref name="before"/> starts something worth completing
+    /// without being asked: a tag, a closing tag, or an attribute name or value inside an open tag. Prose, comments,
+    /// declarations and processing instructions never do. <paramref name="before"/> is the source up to the caret, or
+    /// its last <see cref="TypingLookback"/> characters.
+    /// </summary>
+    public static bool TypingOffersCompletion( ReadOnlySpan<char> before )
+    {
+        if ( before.IsEmpty )
+            return false;
+        if ( Unclosed( before, XmlSyntax.CommentStart, XmlSyntax.CommentEnd ) || Unclosed( before, XmlSyntax.CDataStart, XmlSyntax.CDataEnd ) )
+            return false;
+        var typed = before[ ^ 1 ];
+        var tag = before.LastIndexOf( '<' );
+        if ( tag < 0 || before[ tag .. ].Contains( '>' ) )
+            return false;
+        var inside = before[ tag .. ];
+        if ( inside.StartsWith( XmlSyntax.DeclarationStart ) || inside.StartsWith( XmlSyntax.ProcessingInstructionStart ) )
+            return false;
+        return typed switch
+        {
+            '<' => true,
+            '/' => inside.Length == 2,
+            '"' or '\'' => true,
+            _ => XmlSpace( typed ) && inside.Length > 2
+        };
+    }
+
+    /// <summary>Whether the last <paramref name="start"/> in the text has no <paramref name="end"/> after it.</summary>
+    private static bool Unclosed( ReadOnlySpan<char> text, string start, string end ) =>
+        text.LastIndexOf( start, StringComparison.Ordinal ) is >= 0 and var opened && text[ ( opened + start.Length ) .. ].IndexOf( end, StringComparison.Ordinal ) < 0;
+
     public static SourceCompletionResult? Suggest( SourceCompletionCatalog catalog, string source, string path, int caret, CancellationToken cancellationToken = default )
     {
         if ( caret < 0 || caret > source.Length || SourceText.SplitsSurrogate( source, caret ) )

@@ -187,6 +187,9 @@ public sealed partial class WorkspaceState
     [ System.Text.Json.Serialization.JsonIgnore ]
     public SyncPanes EffectiveSyncGroup => SyncGroup ?? ( FollowPdf ? SyncPanes.All : SyncPanes.Books );
 
+    /// <summary>True when source completion is offered only on request, never while typing.</summary>
+    public bool ManualCompletionOnly { get; set; }
+
     public bool ShowRuler { get; set; }
     public bool ShowBlockBoundaries { get; set; }
 

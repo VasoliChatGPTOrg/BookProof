@@ -370,6 +370,23 @@ internal sealed partial class CoreSuite
                 Classes = Enumerable.Range( 0, 250 ).Select( i => "class-" + i ).ToArray()
             };
             var large = header + "<p class='class-";
+            // Typing offers completion only where a tag, closing tag, attribute name or value starts.
+            foreach ( var offered in new[]
+            {
+                "<p>text <", "<p>text </", "<p ", "<p class=\"", "<p class='a ", "<p id='x'\n"
+            } )
+            {
+                Check( SourceCompletion.TypingOffersCompletion( offered ), "Typing does not offer completion after: " + offered );
+            }
+
+            foreach ( var silent in new[]
+            {
+                "", "<p>prose ", "<p>a / b/", "<!-- note ", "<!-- <", "<?xml ", "<!DOCTYPE ", "<p>quote \"", "<p class=", "<p>x</p>\n", "< "
+            } )
+            {
+                Check( !SourceCompletion.TypingOffersCompletion( silent ), "Typing offers completion after: " + silent );
+            }
+
             var bounded = SourceCompletion.Suggest( many, large, "Text/chapter.xhtml", large.Length )!;
             Check( bounded.Total == 250 && bounded.Entries.Count == 200 );
         } );

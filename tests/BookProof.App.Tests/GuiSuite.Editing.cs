@@ -381,12 +381,7 @@ internal sealed partial class GuiSuite
         Test( "Clean HTML requires an exact preview and preserves cancellation concurrent drafts and native Undo",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            var book = NavigationBook();
-            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
-            Execute( studio, "view-code" );
-            var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+            var ( studio, book, editor ) = OpenNavigationCode();
             editor.Text = editor.Text.Replace( "judgement", "<b class='x x'>judgement</b>" );
             var source = editor.Text;
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
@@ -432,12 +427,7 @@ internal sealed partial class GuiSuite
         Test( "Source structural commands retain reverse selections native Undo and unrelated drafts",
             () =>
         {
-            var studio = OpenStudio( "edit" );
-            var book = NavigationBook();
-            Pump( studio.LoadBookAsync( BookSide.Original, NavigationBook() ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
-            Execute( studio, "view-code" );
-            var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+            var ( studio, book, editor ) = OpenNavigationCode();
             var source = editor.Text;
             var start = source.IndexOf( "judgement", StringComparison.Ordinal );
             editor.TextArea.Selection = AvaloniaEdit.Editing.Selection.Create( editor.TextArea, start + 9, start );

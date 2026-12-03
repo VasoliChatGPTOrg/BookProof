@@ -8043,4 +8043,16 @@ Suggestion: {4}</value>
   <data name="WorkspaceKept" xml:space="preserve">
     <value>Workspace {0} is kept and open. Drafts, history and reading positions are unchanged.</value>
   </data>
+  <data name="CompleteWhileTypingCommand" xml:space="preserve">
+    <value>Complete While Typing</value>
+  </data>
+  <data name="CompleteWhileTypingHelp" xml:space="preserve">
+    <value>Offer XHTML names, attributes, classes, IDs and links while typing a tag. Nothing is inserted until you choose a suggestion; {0}+Space always asks for suggestions.</value>
+  </data>
+  <data name="CompletionOfferedWhileTyping" xml:space="preserve">
+    <value>Completion is offered while typing tags and attributes.</value>
+  </data>
+  <data name="CompletionOnRequestOnly" xml:space="preserve">
+    <value>Completion is offered on request only.</value>
+  </data>
 </root>

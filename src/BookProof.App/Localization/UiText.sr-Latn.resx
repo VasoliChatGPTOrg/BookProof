@@ -8043,4 +8043,16 @@ Predlog: {4}</value>
   <data name="WorkspaceKept" xml:space="preserve">
     <value>Radni prostor {0} je sačuvan i otvoren. Nacrti, istorija i pozicije čitanja nisu izmenjeni.</value>
   </data>
+  <data name="CompleteWhileTypingCommand" xml:space="preserve">
+    <value>Dopunjavaj tokom kucanja</value>
+  </data>
+  <data name="CompleteWhileTypingHelp" xml:space="preserve">
+    <value>Nudi XHTML nazive, atribute, klase, ID-jeve i linkove dok kucate oznaku. Ništa se ne umeće dok ne izaberete predlog; {0}+Space uvek traži predloge.</value>
+  </data>
+  <data name="CompletionOfferedWhileTyping" xml:space="preserve">
+    <value>Dopunjavanje se nudi tokom kucanja oznaka i atributa.</value>
+  </data>
+  <data name="CompletionOnRequestOnly" xml:space="preserve">
+    <value>Dopunjavanje se nudi samo na zahtev.</value>
+  </data>
 </root>

@@ -231,6 +231,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Source / Edit HTML | `view-code` | Live workspace, active resource or focused scan | `StatusPanel / DocumentStatusText / StudioWindow.Context` | Implemented |
 | Source / Edit CSS | `stylesheet` | Revision, active resource or pending drafts | `StudioWindow.SourceEditing` | Implemented |
 | Source / Word Wrap | `source-word-wrap` | Code or Split | `StudioWindow.ViewPreferences` | Implemented [#345](https://github.com/VasoliChatGPTOrg/BookProof/issues/345) |
+| Source / Complete While Typing | `source-auto-complete` | Always (kept preference) | `StudioWindow.SourceEditing` | Implemented [#407](https://github.com/VasoliChatGPTOrg/BookProof/issues/407): typing `<`, `</`, a space or an opening quote inside a tag offers completion after a short pause; prose, comments, CDATA, declarations and read-only sources stay silent; `source-complete` always works |
 | Source / Format Source Options | `source-format-options` | Writable XHTML or CSS | `StudioWindow.SourceLineFormatting` | Implemented [#346](https://github.com/VasoliChatGPTOrg/BookProof/issues/346) |
 | Source / Format source | `format-source` | Revision, active resource or pending drafts | `StudioWindow.SourceEditing` | Implemented |
 | Source / Clean HTML | `clean-html` | Revision, active resource or pending drafts | `StudioWindow.SourceEditing` | Implemented |
