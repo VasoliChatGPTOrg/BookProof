@@ -92,4 +92,58 @@ internal sealed partial class GuiSuite
         Execute( studio, "reading-settings" );
         studio.CloseTestSession();
     } );
+
+    private void SharedDialogShell() => Test( "Form dialogs share one shell: equal side insets, fields that scroll inside them, right-aligned Cancel and primary actions and Escape to cancel",
+        () =>
+    {
+        var studio = OpenDemoDesign();
+        Func<Window>[] dialogs =
+        [
+            () => new ReadingSettingsDialog( new() ),
+            () => new DesignDefinitionDialog( BookThemes.Presets[ 0 ], false ),
+            () => new TocLevelDialog(),
+            () => new LayoutNameDialog( new( [], [] ) ),
+            () => new TextChoiceDialog( UiText.Alignment, [ new( "left", UiText.AlignLeft ), new( "right", UiText.AlignRight ) ], UiText.Apply )
+        ];
+        foreach ( var create in dialogs )
+        {
+            var dialog = Track( create() );
+            dialog.Show( studio );
+            Dispatcher.UIThread.RunJobs();
+            var name = dialog.GetType().Name;
+            var inset = ( ( Thickness ) dialog.FindResource( "Studio.Layout.Dialog.ContentInset" )! ).Left;
+            double Left( Visual visual ) => visual.TranslatePoint( default, dialog )!.Value.X;
+            double Right( Visual visual ) => visual.TranslatePoint( new( visual.Bounds.Width, 0 ), dialog )!.Value.X;
+            void CheckShell( string width )
+            {
+                var actions = dialog.GetVisualDescendants().OfType<StackPanel>().Single( panel => panel.Classes.Contains( "studio-dialog-shell-actions" ) );
+                var buttons = actions.Children.OfType<Button>().ToArray();
+                Check( buttons.Length == 2 && buttons[ 0 ].IsCancel && buttons[ 1 ].IsDefault && buttons[ 1 ].Classes.Contains( "studio-primary" ), $"{name}: the actions are not Cancel and then the primary button" );
+                Check( Math.Abs( Right( actions ) - ( dialog.ClientSize.Width - inset ) ) < 1 && Left( actions ) >= inset - 1,
+                    $"{name} at {width} width: the actions are not right-aligned inside the inset" );
+                var title = dialog.GetVisualDescendants().OfType<TextBlock>().First( text => text.Classes.Contains( "studio-dialog-title" ) );
+                var fields = ( Control ) dialog.GetVisualDescendants().OfType<ScrollViewer>().Single( scroll => scroll.Classes.Contains( "studio-dialog-scroll" ) ).Content!;
+                Check( Math.Abs( Left( title ) - inset ) < 1 && Math.Abs( Left( fields ) - inset ) < 1 && Right( fields ) <= dialog.ClientSize.Width - inset + 1,
+                    $"{name} at {width} width: the title and fields do not share the side inset ({Left( title )}, {Left( fields )}–{Right( fields )} of {dialog.ClientSize.Width})" );
+                Check( fields.GetVisualDescendants().OfType<TextBox>().Where( box => !box.AcceptsReturn && box.IsEffectivelyVisible ).All( box => box.Bounds.Height is >= 28 and <= 36 ),
+                    $"{name}: a single-line field is not 28 to 36 DIP high" );
+            }
+
+            CheckShell( "default" );
+            dialog.Width = Math.Max( dialog.MinWidth, 380 );
+            dialog.Height = Math.Max( dialog.MinHeight, 300 );
+            Dispatcher.UIThread.RunJobs();
+            CheckShell( "narrow" );
+            dialog.Width = 900;
+            Dispatcher.UIThread.RunJobs();
+            CheckShell( "wide" );
+
+            // The press alone cancels; the window is gone before a release could reach it.
+            dialog.KeyPress( Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
+            Dispatcher.UIThread.RunJobs();
+            Check( !dialog.IsVisible, $"{name}: Escape did not cancel the dialog" );
+        }
+
+        studio.CloseTestSession();
+    } );
 }

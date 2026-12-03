@@ -54,7 +54,7 @@
       <x:Double x:Key="Studio.Layout.ReadingDialog.MinWidth">360</x:Double>
       <x:Double x:Key="Studio.Layout.ReadingDialog.NumberMinWidth">120</x:Double>
       <x:Double x:Key="Studio.Layout.ReadingDialog.SampleGap">10</x:Double>
-      <Thickness x:Key="Studio.Layout.ReadingDialog.FormInset">24,0,24,12</Thickness>
+      <Thickness x:Key="Studio.Layout.ReadingDialog.FormInset">0,0,0,12</Thickness>
       <x:Double x:Key="Studio.Layout.StyleEditorDialog.Width">960</x:Double>
       <x:Double x:Key="Studio.Layout.StyleEditorDialog.Height">740</x:Double>
       <x:Double x:Key="Studio.Layout.StyleEditorDialog.MinWidth">800</x:Double>
@@ -315,6 +315,7 @@
       <x:Double x:Key="Studio.Layout.Dialog.FieldsGap">8</x:Double>
       <Thickness x:Key="Studio.Layout.LanguageDialog.FieldsInset">24,18</Thickness>
       <Thickness x:Key="Studio.Layout.Dialog.ActionsInset">24,8,24,20</Thickness>
+      <Thickness x:Key="Studio.Layout.Dialog.ScrollInset">24,0</Thickness>
       <x:Double x:Key="Studio.Layout.Dialog.Pair.ColumnGap">18</x:Double>
       <x:Double x:Key="Studio.Layout.Dialog.Pair.LabelGap">5</x:Double>
       <x:Double x:Key="Studio.Layout.PresentationDialog.Pair.ColumnGap">16</x:Double>
@@ -1077,6 +1078,15 @@
   </Style>
   <Style Selector="Window.studio StackPanel.studio-dialog-actions">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Dialog.ActionsInset}" />
+  </Style>
+  <Style Selector="Window.studio StackPanel.studio-dialog-shell-actions">
+    <Setter Property="HorizontalAlignment" Value="Right" />
+  </Style>
+  <Style Selector="Window.studio ScrollViewer.studio-dialog-scroll">
+    <Setter Property="Padding" Value="{DynamicResource Studio.Layout.Dialog.ScrollInset}" />
+  </Style>
+  <Style Selector="Window.studio ScrollViewer.studio-dialog-scroll TextBox[AcceptsReturn=False]">
+    <Setter Property="VerticalContentAlignment" Value="Center" />
   </Style>
   <Style Selector="Window.studio Grid.studio-dialog-pair">
     <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.Dialog.Pair.ColumnGap}" />

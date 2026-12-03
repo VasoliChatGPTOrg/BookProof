@@ -96,7 +96,10 @@ internal class StudioDialog : Window
         return button;
     }
 
-    /// <summary>A form with its heading section at the top, Cancel and the primary button at the bottom and scrolling fields between.</summary>
+    /// <summary>
+    /// The shared dialog shell: the heading section at the top, Cancel and the primary button at the bottom right and the
+    /// fields scrolling between them inside the same side insets.
+    /// </summary>
     protected DockPanel ScrollingForm( IEnumerable<Control> heading, Button primary, Control fields )
     {
         var top = new StackPanel
@@ -104,15 +107,19 @@ internal class StudioDialog : Window
             Classes = { "studio-dialog-panel" }
         };
         top.Children.AddRange( heading );
+        var actions = StudioControls.Row( CancelButton(), primary );
+        actions.Classes.Add( "studio-dialog-actions" );
+        actions.Classes.Add( "studio-dialog-shell-actions" );
         return new DockPanel
         {
             Classes = { "studio-dialog-panel" },
             Children =
             {
                 Docked( top, Avalonia.Controls.Dock.Top ),
-                Docked( StudioControls.Row( CancelButton(), primary ), Avalonia.Controls.Dock.Bottom ),
+                Docked( actions, Avalonia.Controls.Dock.Bottom ),
                 new ScrollViewer
                 {
+                    Classes = { "studio-dialog-scroll" },
                     Content = fields
                 }
             }
