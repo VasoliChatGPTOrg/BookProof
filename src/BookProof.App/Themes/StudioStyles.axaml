@@ -609,6 +609,9 @@
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderThickness" Value="0" />
   </Style>
+  <Style Selector="Window.studio Border.studio-divider-sync &gt; StackPanel &gt; Button.studio-divider-uniform.locked">
+    <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
+  </Style>
   <Style Selector="Window.studio Border.studio-divider-sync &gt; StackPanel &gt; Button.studio-divider-sync-lock.locked">
     <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
   </Style>

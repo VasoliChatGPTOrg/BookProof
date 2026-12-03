@@ -62,7 +62,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             var menu = ( MenuFlyout ) options.Flyout!;
             var items = menu.Items.OfType<MenuItem>().ToArray();
-            Check( menu.IsOpen && items.Select( item => item.Tag ).SequenceEqual( [ "sync-locked", "sync-manual", "sync-books", "sync-pdf-original", "sync-pdf-revision", "sync-all", "sync-now", "split-scroll-link", "sync-smooth" ] )
+            Check( menu.IsOpen && items.Select( item => item.Tag ).SequenceEqual( [ "sync-locked", "sync-manual", "sync-books", "sync-pdf-original", "sync-pdf-revision", "sync-all", "sync-now", "split-scroll-link", "sync-smooth", "uniform-typography-settings" ] )
                 && items.Single( item => Equals( item.Tag, "sync-manual" ) ).IsChecked && items.Single( item => Equals( item.Tag, "sync-books" ) ).IsChecked,
                 "The options button did not open the synchronization menu with the current mode and group checked" );
             items.Single( item => Equals( item.Tag, "sync-locked" ) ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );

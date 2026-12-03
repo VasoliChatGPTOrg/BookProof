@@ -7641,4 +7641,7 @@ Predlog: {4}</value>
   <data name="CommandStateOff" xml:space="preserve">
     <value>Isključeno</value>
   </data>
+  <data name="UniformTypographyMark" xml:space="preserve">
+    <value>A=A</value>
+  </data>
 </root>

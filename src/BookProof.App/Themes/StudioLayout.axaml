@@ -747,6 +747,19 @@
     <Setter Property="BorderThickness" Value="{DynamicResource Studio.Layout.DividerSync.FrameBorder}" />
     <Setter Property="CornerRadius" Value="{DynamicResource Studio.Layout.DividerSync.FrameRadius}" />
   </Style>
+  <!-- Idle, the control is drawn smaller and fainter around the same hit targets; the pointer or the focus restores it. -->
+  <Style Selector="Window.studio Border.studio-divider-sync">
+    <Setter Property="RenderTransform" Value="scale(0.85)" />
+    <Setter Property="Opacity" Value="0.7" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-divider-sync:pointerover, Window.studio Border.studio-divider-sync:focus-within">
+    <Setter Property="RenderTransform" Value="scale(1)" />
+    <Setter Property="Opacity" Value="1" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-divider-sync Button.studio-divider-uniform TextBlock">
+    <Setter Property="FontSize" Value="9" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
   <Style Selector="Window.studio Border.studio-divider-sync &gt; StackPanel">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.DividerSync.Gap}" />
   </Style>

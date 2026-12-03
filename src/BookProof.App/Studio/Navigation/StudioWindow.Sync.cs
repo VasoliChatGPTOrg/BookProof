@@ -89,7 +89,7 @@ public sealed partial class StudioWindow
     /// is highlighted while synchronization is locked; the options button opens the synchronization menu. The divider stays
     /// draggable above and below the control.
     /// </summary>
-    private Control DividerSyncControl()
+    private Control DividerSyncControl( bool textPair )
     {
         var sync = DividerSyncButton( "sync", UiText.SyncNow, "studio-divider-sync-now" );
         sync.Click += async ( _, _ ) => await ExecuteAsync( "sync-now" );
@@ -106,14 +106,68 @@ public sealed partial class StudioWindow
         _dividerSyncControls.Add( ( sync, locked ) );
         ShowDividerSync( sync, locked );
         UpdateSyncControls();
+        var controls = new StackPanel
+        {
+            Children = { sync, locked }
+        };
+        if ( textPair )
+        {
+            controls.Children.Add( DividerUniformTypography( menu ) );
+        }
+
+        controls.Children.Add( options );
         return new Border
         {
             Classes = { "studio-divider-sync" },
-            Child = new StackPanel
-            {
-                Children = { sync, locked, options }
-            }
+            Child = controls
         };
+    }
+
+    /// <summary>
+    /// The A=A switch of a divider between two text panes: it turns uniform comparison typography on and off directly and
+    /// stays marked while it is on. Its settings join the divider's options menu. Only the comparison view changes; no
+    /// CSS and no draft is touched.
+    /// </summary>
+    private Button DividerUniformTypography( MenuFlyout options )
+    {
+        var uniform = new Button
+        {
+            Content = Text( UiText.UniformTypographyMark ),
+            Classes = { "studio-divider-uniform" }
+        };
+        AutomationProperties.SetName( uniform, UiText.UniformTypography );
+        uniform.Click += async ( _, _ ) => await ExecuteAsync( UniformTypographyCommand );
+        var settings = new MenuItem
+        {
+            Header = UiText.UniformTypographySettings,
+            Tag = UniformTypographySettingsCommand
+        };
+        settings.Click += async ( _, _ ) => await ExecuteAsync( UniformTypographySettingsCommand );
+        options.Items.Add( new Separator() );
+        options.Items.Add( settings );
+        options.Opening += ( _, _ ) => settings.IsEnabled = CommandUnavailable( UniformTypographySettingsCommand ) is null;
+
+        void Show()
+        {
+            var on = ActiveUniformComparison is not null;
+            uniform.Classes.Set( "locked", on );
+            uniform.IsEnabled = CommandUnavailable( UniformTypographyCommand ) is null;
+            ToolTip.SetTip( uniform, UiText.Format( UiText.TwoPartDetail, UiText.UniformTypography, on ? UiText.CommandStateOn : UiText.CommandStateOff ) );
+        }
+        _dividerUniformUpdates.Add( Show );
+        Views.Register( () => _dividerUniformUpdates.Remove( Show ) );
+        Show();
+        return uniform;
+    }
+
+    private readonly List<Action> _dividerUniformUpdates = [];
+
+    private void ShowDividerUniformTypography()
+    {
+        foreach ( var show in _dividerUniformUpdates.ToArray() )
+        {
+            show();
+        }
     }
 
     private static Button DividerSyncButton( string icon, string name, string role )

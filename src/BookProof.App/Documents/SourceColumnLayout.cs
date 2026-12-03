@@ -26,9 +26,9 @@ internal sealed class SourceColumnLayout : IDisposable
 
     /// <param name="names">Column names that label the dividers between neighbors.</param>
     /// <param name="weightsChanged">Receives normalized weights after the user resizes or balances the columns.</param>
-    /// <param name="dividerAccessory">Creates a control placed on each divider, above it, such as the synchronization control.</param>
+    /// <param name="dividerAccessory">Creates a control placed on a divider, above it, given the index of the pane before the divider.</param>
     internal SourceColumnLayout( IReadOnlyList<Control> panes, IReadOnlyList<double> weights, IReadOnlyList<string> names, Action<IReadOnlyList<double>> weightsChanged,
-        Func<Control>? dividerAccessory = null )
+        Func<int, Control>? dividerAccessory = null )
     {
         _weightsChanged = weightsChanged;
         _dividerWidth = StudioLayout.Number( "Shell.Divider" );
@@ -54,7 +54,7 @@ internal sealed class SourceColumnLayout : IDisposable
         for ( var i = 1; i < panes.Count; i ++ )
         {
             Place( Grid, Divider( names[ i - 1 ], names[ i ] ), 0, i * 2 - 1 );
-            if ( dividerAccessory?.Invoke() is { } accessory )
+            if ( dividerAccessory?.Invoke( i - 1 ) is { } accessory )
             {
                 Place( Grid, accessory, 0, i * 2 - 1 );
             }

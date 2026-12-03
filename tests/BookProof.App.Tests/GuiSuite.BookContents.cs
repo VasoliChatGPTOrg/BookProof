@@ -481,4 +481,37 @@ internal sealed partial class GuiSuite
         Check( faults.Count == 0, string.Join( "; ", faults.Distinct().Take( 12 ) ) );
         studio.CloseTestSession();
     } );
+
+    private void DividerUniformTypography() => Test( "The divider between text panes switches uniform typography directly, keeps its mark, offers its settings and is absent beside the PDF",
+        () =>
+    {
+        var studio = OpenDemoDesign();
+        Execute( studio, "two-way" );
+        Settle( studio );
+        var revision = Snapshot( studio.Session.Project.After! );
+        Border[] Dividers() => [ .. studio.EditorHost.GetVisualDescendants().OfType<Border>().Where( border => border.Classes.Contains( "studio-divider-sync" ) ).OrderBy( border => border.TranslatePoint( default, studio )!.Value.X ) ];
+        Button? Uniform( Border divider ) => ( ( StackPanel ) divider.Child! ).Children.OfType<Button>().SingleOrDefault( button => button.Classes.Contains( "studio-divider-uniform" ) );
+
+        Check( Dividers().Length == 1 && Uniform( Dividers()[ 0 ] ) is { IsEffectivelyVisible: true } first && AutomationProperties.GetName( first ) == UiText.UniformTypography, "The text divider has no A=A switch" );
+        var enabled = studio.State.UniformComparison.Enabled;
+        Uniform( Dividers()[ 0 ] )!.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        Pump( studio.CommandTask );
+        Settle( studio );
+        var uniform = Uniform( Dividers()[ 0 ] )!;
+        Check( studio.State.UniformComparison.Enabled == !enabled && uniform.Classes.Contains( "locked" ) == !enabled && ( ( string ) ToolTip.GetTip( uniform )! ).EndsWith( enabled ? UiText.CommandStateOff : UiText.CommandStateOn, StringComparison.Ordinal ),
+            "A=A did not switch uniform typography and show its state: " + studio.GlobalStatus.Text );
+        Check( Preserved( studio.Session.Project.After!, revision ) && studio.Session.Buffers.All( buffer => !buffer.Modified ), "Uniform typography touched the book or made a draft" );
+
+        var options = ( ( StackPanel ) Dividers()[ 0 ].Child! ).Children.OfType<Button>().Single( button => button.Classes.Contains( "studio-divider-sync-options" ) );
+        Check( ( ( MenuFlyout ) options.Flyout! ).Items.OfType<MenuItem>().Any( item => Equals( item.Header, UiText.UniformTypographySettings ) ), "The divider's options lack the uniform typography settings" );
+        var widths = Dividers().Select( divider => ( ( Grid ) divider.Parent! ).ColumnDefinitions[ Grid.GetColumn( divider ) ].ActualWidth ).ToArray();
+        Check( widths.All( width => width <= StudioLayout.Number( "Shell.Divider", studio ) + .5 ), "The control widened the splitter" );
+
+        // With a scan the divider beside the PDF synchronizes only; the one between the text panes keeps A=A.
+        Execute( studio, "three-way" );
+        Settle( studio );
+        var dividers = Dividers();
+        Check( dividers.Length == 2 && Uniform( dividers[ 0 ] ) is null && Uniform( dividers[ 1 ] ) is not null, "A=A is offered beside the PDF or missing between the text panes" );
+        studio.CloseTestSession();
+    } );
 }
