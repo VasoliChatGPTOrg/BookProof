@@ -1688,4 +1688,13 @@ POSLE
   <data name="InvalidCssValue" xml:space="preserve">
     <value>Ova vrednost nije ispravna za svojstvo.</value>
   </data>
+  <data name="CompletionVocabularyAttributeHelp" xml:space="preserve">
+    <value>Atribut koji ovaj format definiše za element; unesite njegovu vrednost eksplicitno</value>
+  </data>
+  <data name="CompletionVocabularyElementHelp" xml:space="preserve">
+    <value>Element koji ovaj format dozvoljava ovde; preostalu sintaksu oznake dovršite eksplicitno</value>
+  </data>
+  <data name="CompletionVocabularyValueHelp" xml:space="preserve">
+    <value>Vrednost koju ovaj format definiše za atribut</value>
+  </data>
 </root>

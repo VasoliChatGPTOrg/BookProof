@@ -31,6 +31,12 @@ public sealed record SourceCompletionCatalog( string[] Elements, string[] Attrib
     /// <summary>Whether <paramref name="path"/> is a CSS resource of <paramref name="book"/>, completed as a stylesheet rather than XHTML.</summary>
     public static bool IsStylesheet( Book book, string path ) =>
         book.FindResource( path )?.MediaType == EpubFormat.Css || path.EndsWith( EpubFormat.CssExtension, StringComparison.OrdinalIgnoreCase );
+
+    /// <summary>
+    /// Whether <paramref name="path"/> is a resource completed by its own format rather than as XHTML: a stylesheet, or
+    /// an XML resource such as the package document, the NCX or an SVG image.
+    /// </summary>
+    public static bool HasOwnVocabulary( Book book, string path ) => IsStylesheet( book, path ) || XmlVocabulary.ForPath( path ) is not null;
 }
 
 public sealed record SourceCompletionEntry( string Text, string Description );
@@ -51,15 +57,15 @@ public static class SourceCompletion
     private static readonly Regex AttributeAssignment = new( @"(?<name>[\p{L}_][\p{L}\p{N}_.:\-]*)\s*=\s*$", RegexOptions.CultureInvariant, MatchTimeout );
     private static readonly Regex ExistingAttribute = new( @"(?:^|\s)([\p{L}_][\p{L}\p{N}_.:\-]*)\s*=\s*(?:""[^""]*""|'[^']*')", RegexOptions.CultureInvariant, MatchTimeout );
 
-    private sealed record Scope( string Name, Dictionary<string, string> Namespaces );
+    internal sealed record Scope( string Name, Dictionary<string, string> Namespaces );
 
     /// <summary>The unfinished tag around the caret and the elements open before it.</summary>
-    private sealed record OpenTag( int Start, IReadOnlyList<Scope> Stack, string Fragment, bool Closing, int NameStart, int NameEnd )
+    internal sealed record OpenTag( int Start, IReadOnlyList<Scope> Stack, string Fragment, bool Closing, int NameStart, int NameEnd )
     {
         internal Dictionary<string, string>? ParentNamespaces => Stack.LastOrDefault()?.Namespaces;
     }
 
-    private sealed record QuotedValue( string Attribute, int ValueStart, char Quote );
+    internal sealed record QuotedValue( string Attribute, int ValueStart, char Quote );
 
     /// <summary>How far before the caret typing looks for the tag it is in; a longer tag is completed on request only.</summary>
     public const int TypingLookback = 2048;
@@ -109,14 +115,20 @@ public static class SourceCompletion
         if ( TagAtCaret( source, caret, cancellationToken ) is not { } tag )
             return null;
         if ( caret <= tag.NameEnd )
-            return SuggestElementName( catalog, source, caret, tag );
+            return SuggestElementName( catalog, source, path, caret, tag );
         if ( tag.Closing )
             return null;
         var namespaces = Namespaces( tag.Fragment, tag.ParentNamespaces );
-        if ( tag.Stack.Count > 0 && Namespace( source[ tag.NameStart .. tag.NameEnd ], namespaces ) != XmlNamespaces.Xhtml )
+        var element = source[ tag.NameStart .. tag.NameEnd ];
+        var vocabulary = VocabularyCompletion.VocabularyOf( element, namespaces, path, tag.Stack.Count == 0 );
+        if ( vocabulary is null && tag.Stack.Count > 0 && Namespace( element, namespaces ) != XmlNamespaces.Xhtml )
             return null;
         if ( !TryFindQuotedValue( source, tag.NameEnd, caret, out var quoted ) )
             return null;
+        if ( vocabulary is not null )
+            return VocabularyCompletion.SuggestAttribute( catalog, vocabulary, source, path, caret, tag, quoted );
+        if ( quoted is not null && VocabularyCompletion.IsEpubType( quoted.Attribute, namespaces ) )
+            return VocabularyCompletion.SuggestEpubType( source, caret, quoted );
         return quoted is null
             ? SuggestAttributeName( catalog, source, caret, tag.NameEnd, namespaces )
             : SuggestAttributeValue( catalog, source, path, caret, tag.Start, quoted, cancellationToken );
@@ -209,14 +221,16 @@ public static class SourceCompletion
         return new( start, stack, fragment, closing, nameStart, nameEnd );
     }
 
-    private static SourceCompletionResult? SuggestElementName( SourceCompletionCatalog catalog, string source, int caret, OpenTag tag )
+    private static SourceCompletionResult? SuggestElementName( SourceCompletionCatalog catalog, string source, string path, int caret, OpenTag tag )
     {
         var prefix = source[ tag.NameStart .. caret ];
         if ( tag.Closing )
             return Result( tag.NameStart, tag.NameEnd, ErrorText.CompletionClosingTag, prefix, tag.Stack.TakeLast( 1 ).Select( scope => scope.Name ), ErrorText.CompletionElementHelp );
-        if ( tag.Stack.LastOrDefault() is { } owner && Namespace( owner.Name, owner.Namespaces ) != XmlNamespaces.Xhtml )
-            return null;
         var namespaces = Namespaces( tag.Fragment, tag.ParentNamespaces );
+        if ( tag.Stack.LastOrDefault() is { } owner && Namespace( owner.Name, owner.Namespaces ) != XmlNamespaces.Xhtml )
+            return VocabularyCompletion.SuggestChild( owner, namespaces, prefix, tag );
+        if ( tag.Stack.Count == 0 && XmlVocabulary.ForPath( path ) is { } rooted )
+            return Result( tag.NameStart, tag.NameEnd, ErrorText.CompletionElementName, prefix, [ rooted.Root ], ErrorText.CompletionVocabularyElementHelp );
         var alias = XhtmlAlias( prefix, namespaces, tag.Stack.Count == 0 );
         if ( alias.Length > 0 && namespaces.GetValueOrDefault( alias[ .. ^ 1 ] ) != XmlNamespaces.Xhtml )
             return null;
@@ -273,21 +287,7 @@ public static class SourceCompletion
         if ( attribute is not ( MarkupAttributes.Class or MarkupAttributes.Href or MarkupAttributes.Src or MarkupAttributes.AriaLabelledby or MarkupAttributes.AriaDescribedby or MarkupAttributes.Id ) )
             return null;
         var tokenList = attribute is MarkupAttributes.Class or MarkupAttributes.AriaLabelledby or MarkupAttributes.AriaDescribedby;
-        var replaceStart = quoted.ValueStart;
-        for ( var i = quoted.ValueStart; tokenList && i < caret; i ++ )
-        {
-            if ( XmlSpace( source[ i ] ) )
-            {
-                replaceStart = i + 1;
-            }
-        }
-
-        var replaceEnd = caret;
-        while ( replaceEnd < source.Length && source[ replaceEnd ] != quoted.Quote && ( !tokenList || !XmlSpace( source[ replaceEnd ] ) ) )
-        {
-            replaceEnd ++;
-        }
-
+        var ( replaceStart, replaceEnd ) = ValueRange( source, caret, quoted, tokenList );
         using var active = new HtmlParser( new HtmlParserOptions
         {
             IsKeepingSourceReferences = true
@@ -303,6 +303,27 @@ public static class SourceCompletion
         return Result( replaceStart, replaceEnd, ErrorText.Format( ErrorText.CompletionAttributeValue, attribute ), source[ replaceStart .. caret ], values.Select( XmlSyntax.EscapeAttribute ), detail );
     }
 
+    /// <summary>The part of a quoted value that a suggestion replaces: the whole value, or the token around the caret in a token list.</summary>
+    internal static ( int Start, int End ) ValueRange( string source, int caret, QuotedValue quoted, bool tokenList )
+    {
+        var start = quoted.ValueStart;
+        for ( var i = quoted.ValueStart; tokenList && i < caret; i ++ )
+        {
+            if ( XmlSpace( source[ i ] ) )
+            {
+                start = i + 1;
+            }
+        }
+
+        var end = caret;
+        while ( end < source.Length && source[ end ] != quoted.Quote && ( !tokenList || !XmlSpace( source[ end ] ) ) )
+        {
+            end ++;
+        }
+
+        return ( start, end );
+    }
+
     /// <summary>Catalog, document and stylesheet classes, leaving out the class being typed in this tag.</summary>
     private static IEnumerable<string> ClassValues( SourceCompletionCatalog catalog, IElement[] elements, int tagStart, string typed, CancellationToken cancellationToken )
     {
@@ -314,7 +335,7 @@ public static class SourceCompletion
     }
 
     /// <summary>Relative resource paths, and for links also fragment targets in other documents and this one.</summary>
-    private static IEnumerable<string> PathValues( SourceCompletionCatalog catalog, string path, bool withFragments, IElement[] elements )
+    internal static IEnumerable<string> PathValues( SourceCompletionCatalog catalog, string path, bool withFragments, IElement[] elements )
     {
         var paths = catalog.Paths.Select( target => SourceNavigation.Relative( path, target ) );
         if ( !withFragments )
@@ -339,6 +360,21 @@ public static class SourceCompletion
 
     private static SourceCompletionResult? SuggestAttributeName( SourceCompletionCatalog catalog, string source, int caret, int nameEnd, Dictionary<string, string> namespaces )
     {
+        if ( AttributeWord( source, caret, nameEnd ) is not ( var word, var wordEnd, var existing ) )
+            return null;
+        var names = catalog.Attributes
+            .Where( ValidName )
+            .Where( name => !existing.Contains( name ) && !HtmlGrammar.IsEventHandlerAttribute( name ) )
+            .Where( name => !name.Contains( ':' ) || name.StartsWith( XmlnsPrefix, StringComparison.Ordinal ) || name.StartsWith( XmlPrefix, StringComparison.Ordinal ) || namespaces.ContainsKey( name[ .. name.IndexOf( ':' ) ] ) );
+        return Result( word, wordEnd, ErrorText.CompletionAttributeName, source[ word .. caret ], names, ErrorText.CompletionAttributeHelp );
+    }
+
+    /// <summary>
+    /// The attribute name being typed at the caret and the attributes the tag already has before it; null when the
+    /// caret is not where an attribute name starts.
+    /// </summary>
+    internal static ( int Start, int End, HashSet<string> Existing )? AttributeWord( string source, int caret, int nameEnd )
+    {
         var word = caret;
         while ( word > nameEnd && NameCharacter( source[ word - 1 ] ) )
         {
@@ -353,12 +389,7 @@ public static class SourceCompletion
             wordEnd ++;
         }
 
-        var existing = ExistingAttribute.Matches( source[ nameEnd .. word ] ).Select( match => match.Groups[ 1 ].Value ).ToHashSet( StringComparer.Ordinal );
-        var names = catalog.Attributes
-            .Where( ValidName )
-            .Where( name => !existing.Contains( name ) && !HtmlGrammar.IsEventHandlerAttribute( name ) )
-            .Where( name => !name.Contains( ':' ) || name.StartsWith( XmlnsPrefix, StringComparison.Ordinal ) || name.StartsWith( XmlPrefix, StringComparison.Ordinal ) || namespaces.ContainsKey( name[ .. name.IndexOf( ':' ) ] ) );
-        return Result( word, wordEnd, ErrorText.CompletionAttributeName, source[ word .. caret ], names, ErrorText.CompletionAttributeHelp );
+        return ( word, wordEnd, ExistingAttribute.Matches( source[ nameEnd .. word ] ).Select( match => match.Groups[ 1 ].Value ).ToHashSet( StringComparer.Ordinal ) );
     }
 
     private static IEnumerable<string> StyleClasses( IEnumerable<string> sources, CancellationToken cancellationToken )
@@ -399,7 +430,7 @@ public static class SourceCompletion
         }
     }
 
-    private static Dictionary<string, string> Namespaces( string tag, Dictionary<string, string>? inherited )
+    internal static Dictionary<string, string> Namespaces( string tag, Dictionary<string, string>? inherited )
     {
         var result = inherited is null ? new Dictionary<string, string>( StringComparer.Ordinal )
         {
@@ -416,7 +447,7 @@ public static class SourceCompletion
         return result;
     }
 
-    private static string? Namespace( string name, Dictionary<string, string> namespaces ) => namespaces.GetValueOrDefault( name.Contains( ':' ) ? name[ .. name.IndexOf( ':' ) ] : "" );
+    internal static string? Namespace( string name, Dictionary<string, string> namespaces ) => namespaces.GetValueOrDefault( name.Contains( ':' ) ? name[ .. name.IndexOf( ':' ) ] : "" );
 
     private static bool NameCharacter( char c ) => char.IsLetterOrDigit( c ) || c is '_' or '-' or '.' or ':';
 

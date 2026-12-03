@@ -1688,4 +1688,13 @@ AFTER
   <data name="InvalidCssValue" xml:space="preserve">
     <value>This value is not valid for the property.</value>
   </data>
+  <data name="CompletionVocabularyAttributeHelp" xml:space="preserve">
+    <value>Attribute this format defines for the element; enter its value explicitly</value>
+  </data>
+  <data name="CompletionVocabularyElementHelp" xml:space="preserve">
+    <value>Element this format allows here; complete the remaining tag syntax explicitly</value>
+  </data>
+  <data name="CompletionVocabularyValueHelp" xml:space="preserve">
+    <value>Value this format defines for the attribute</value>
+  </data>
 </root>

@@ -84,6 +84,7 @@ internal sealed partial class GuiSuite : IDisposable
         WorkspaceDesignerWorkflow();
         TypingCompletion();
         StylesheetCompletion();
+        PackageCompletion();
         LayoutDialogs();
         NotesAcrossResources();
         HomeQuickStyleGallery();

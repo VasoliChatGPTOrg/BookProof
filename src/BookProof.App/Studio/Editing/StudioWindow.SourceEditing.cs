@@ -173,12 +173,12 @@ public sealed partial class StudioWindow
 
     private Task CompleteSourceAsync() => _sourceEdits.RunAsync( work => CompleteSourceAsync( work, false ) );
 
-    /// <summary>Whether the active resource is a writable Revision stylesheet open in a source editor.</summary>
-    private bool WritableStylesheetSelected => !_pdfFocused && State.ActiveSide == BookSide.Revision && State.ActivePath is { } path
-        && Views[ BookSide.Revision ].Editors.ContainsKey( path ) && Session.BookFor( BookSide.Revision ) is { } book && SourceCompletionCatalog.IsStylesheet( book, path );
+    /// <summary>Whether the active resource is a writable Revision stylesheet or XML resource open in a source editor.</summary>
+    private bool WritableVocabularyResourceSelected => !_pdfFocused && State.ActiveSide == BookSide.Revision && State.ActivePath is { } path
+        && Views[ BookSide.Revision ].Editors.ContainsKey( path ) && Session.BookFor( BookSide.Revision ) is { } book && SourceCompletionCatalog.HasOwnVocabulary( book, path );
 
-    /// <summary>Completion works in writable XHTML source and in writable stylesheets.</summary>
-    private string? CompletionUnavailable() => WritableStylesheetSelected ? null : SourceStructureUnavailable( false );
+    /// <summary>Completion works in writable XHTML source and in writable stylesheets, package documents, NCX and SVG resources.</summary>
+    private string? CompletionUnavailable() => WritableVocabularyResourceSelected ? null : SourceStructureUnavailable( false );
 
     private void ToggleAutomaticCompletion()
     {

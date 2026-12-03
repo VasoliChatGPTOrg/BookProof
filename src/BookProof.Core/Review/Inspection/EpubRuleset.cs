@@ -73,7 +73,7 @@ internal static class EpubRulesetInspection
         }
     }
 
-    private static readonly XNamespace NcxNamespace = "http://www.daisy.org/z3986/2005/ncx/";
+    private static readonly XNamespace NcxNamespace = XmlNamespaces.Ncx;
 
     private static IEnumerable<EpubRulesetFinding> CheckEpub3( Book book, string path, XElement[] manifest )
     {

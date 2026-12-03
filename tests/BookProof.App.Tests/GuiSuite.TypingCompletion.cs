@@ -93,26 +93,79 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
     } );
 
+    /// <summary>Opens <paramref name="path"/> of the Revision in its source editor, focused and with completion available.</summary>
+    private ( StudioWindow Studio, AvaloniaEdit.TextEditor Editor ) OpenCompletableResource( Book book, string path )
+    {
+        var studio = OpenBooks( NavigationBook(), book, "edit" );
+        studio.ActivateBookSource( BookSide.Revision, path );
+        Pump( studio.RefreshLiveAsync() );
+        var editor = studio.Views[ BookSide.Revision ].Editors[ path ];
+        editor.TextArea.Focus();
+        Check( studio.CommandUnavailable( "source-complete" ) is null, $"Completion is unavailable in writable {path}: " + studio.CommandUnavailable( "source-complete" ) );
+        return ( studio, editor );
+    }
+
+    /// <summary>Asks for completion at the caret and inserts the suggestion named <paramref name="text"/>.</summary>
+    private static void CompleteWith( StudioWindow studio, string text )
+    {
+        Execute( studio, "source-complete" );
+        var popup = studio.ActiveSourceCompletion ?? throw new Exception( "No completion: " + studio.GlobalStatus.Text );
+        popup.CompletionList.SelectedItem = popup.CompletionList.CompletionData.Single( entry => entry.Text == text );
+        popup.CompletionList.RequestInsertion( EventArgs.Empty );
+        Dispatcher.UIThread.RunJobs();
+    }
+
+    /// <summary>Types <paramref name="text"/> at the caret and returns the completion that typing offered once it settled.</summary>
+    private AvaloniaEdit.CodeCompletion.CompletionWindow TypedCompletion( StudioWindow studio, AvaloniaEdit.TextEditor editor, string text )
+    {
+        editor.TextArea.Focus();
+        studio.KeyTextInput( text );
+        Dispatcher.UIThread.RunJobs();
+        WaitForUi( () => studio.TypingCompletionTask.IsCompleted );
+        Dispatcher.UIThread.RunJobs();
+        return studio.ActiveSourceCompletion ?? throw new Exception( $"Typing '{text}' offered nothing: " + studio.GlobalStatus.Text );
+    }
+
+    private void PackageCompletion() => Test( "A writable package document completes its elements, attributes and manifest references through the same popup, with one Undo step and the committed package unchanged",
+        () =>
+    {
+        const string packagePath = "book.opf";
+        var book = NavigationBook();
+        var committed = book.GetResourceSource( packagePath );
+        var ( studio, editor ) = OpenCompletableResource( book, packagePath );
+        var spine = committed.IndexOf( "<itemref", StringComparison.Ordinal );
+        Check( spine > 0, "The fixture package has no spine item" );
+
+        // An element allowed in the spine replaces the typed word; Undo takes it back in one step.
+        editor.Text = committed.Insert( spine, "<ite" );
+        editor.CaretOffset = spine + "<ite".Length;
+        CompleteWith( studio, "itemref" );
+        Check( editor.Text == committed.Insert( spine, "<itemref" ) && editor.CaretOffset == spine + "<itemref".Length, "The element did not replace exactly the typed word" );
+        KeyStroke( studio, Key.Z, RawInputModifiers.Control, PhysicalKey.Z, "z" );
+        Check( editor.Text == committed.Insert( spine, "<ite" ), "Undo did not restore the package in one step" );
+
+        // Typing the opening quote of idref offers the manifest IDs of the draft.
+        editor.Text = committed.Insert( spine, "<itemref idref=/>" );
+        editor.CaretOffset = spine + "<itemref idref=".Length;
+        var popup = TypedCompletion( studio, editor, "\"" );
+        var manifestIds = System.Xml.Linq.XDocument.Parse( committed ).Descendants().Where( element => element.Name.LocalName == "item" ).Select( element => element.Attribute( "id" )!.Value ).Order( StringComparer.Ordinal );
+        Check( popup.CompletionList.CompletionData.Select( entry => entry.Text ).SequenceEqual( manifestIds ), "The manifest IDs are not offered for idref" );
+        popup.Close();
+        Check( book.GetResourceSource( packagePath ) == committed, "Completion changed the committed package" );
+        studio.CloseTestSession();
+    } );
+
     private void StylesheetCompletion() => Test( "A writable stylesheet completes properties and values by command and while typing through the same popup, with one Undo step and the committed stylesheet unchanged",
         () =>
     {
         var book = StylesheetNavigationBook();
-        var studio = OpenBooks( NavigationBook(), book, "edit" );
         var committed = book.GetResourceSource( DraftStylesheet );
-        studio.ActivateBookSource( BookSide.Revision, DraftStylesheet );
-        Pump( studio.RefreshLiveAsync() );
-        var editor = studio.Views[ BookSide.Revision ].Editors[ DraftStylesheet ];
-        editor.TextArea.Focus();
-        Check( studio.CommandUnavailable( "source-complete" ) is null, "Completion is unavailable in a writable stylesheet: " + studio.CommandUnavailable( "source-complete" ) );
+        var ( studio, editor ) = OpenCompletableResource( book, DraftStylesheet );
 
         // The command completes a property name over its exact word.
         editor.Text = "p { text-al }";
         editor.CaretOffset = "p { text-al".Length;
-        Execute( studio, "source-complete" );
-        var popup = studio.ActiveSourceCompletion ?? throw new Exception( "No completion in a stylesheet: " + studio.GlobalStatus.Text );
-        popup.CompletionList.SelectedItem = popup.CompletionList.CompletionData.Single( entry => entry.Text == "text-align" );
-        popup.CompletionList.RequestInsertion( EventArgs.Empty );
-        Dispatcher.UIThread.RunJobs();
+        CompleteWith( studio, "text-align" );
         Check( editor.Text == "p { text-align }" && editor.CaretOffset == "p { text-align".Length, "The property did not replace exactly the typed word: " + editor.Text );
         KeyStroke( studio, Key.Z, RawInputModifiers.Control, PhysicalKey.Z, "z" );
         Check( editor.Text == "p { text-al }", "Undo did not restore the stylesheet in one step: " + editor.Text );
@@ -120,12 +173,7 @@ internal sealed partial class GuiSuite
         // Typing the value's leading space offers the property's keywords.
         editor.Text = "p { text-align: }";
         editor.CaretOffset = "p { text-align:".Length;
-        editor.TextArea.Focus();
-        studio.KeyTextInput( " " );
-        Dispatcher.UIThread.RunJobs();
-        WaitForUi( () => studio.TypingCompletionTask.IsCompleted );
-        Dispatcher.UIThread.RunJobs();
-        popup = studio.ActiveSourceCompletion ?? throw new Exception( "Typing a value offered nothing: " + studio.GlobalStatus.Text );
+        var popup = TypedCompletion( studio, editor, " " );
         Check( popup.CompletionList.CompletionData.Select( entry => entry.Text ).Contains( "justify" ) && editor.Text == "p { text-align:  }", "The value keywords are not offered, or typing inserted more than the space" );
         SaveCapture( studio, "stylesheet-completion.png" );
         popup.Close();
