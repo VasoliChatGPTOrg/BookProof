@@ -66,6 +66,13 @@ scanned PDF pane has none. The status bar no longer repeats them; View keeps its
 | Tab menu / Split right, Split down | `split-document-right`, `split-document-down` | Book | `RibbonGaps` | Missing, #423 |
 | Tab menu / Float | `float-document` | Book | `RibbonGaps` | Missing, #424 |
 
+## Difference list
+
+| Group / control | Stable ID | Eligibility | Production owner | Status and issue |
+| --- | --- | --- | --- | --- |
+| Difference menu / Confirm, Restore original, Edit manually, Skip, Mark unresolved | `accept`, `restore`, `focus-correction`, `skip-change`, `mark-unresolved` | The command's own state, read when the menu opens | `StudioWindow.ChangeMenu` | Implemented, #367 |
+| Difference menu / Selected changes | `batch-selected` | Selected differences | `StudioWindow.ChangeMenu` | Implemented, #367 |
+
 ## Home
 
 | Group / control | Stable ID | Eligibility | Production owner | Status and issue |

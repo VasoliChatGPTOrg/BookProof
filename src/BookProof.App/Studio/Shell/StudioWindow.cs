@@ -228,6 +228,7 @@ public sealed partial class StudioWindow : Window
             Tag = ChangesPane,
             Content = _navigation.Changes
         } );
+        AttachChangeMenu();
         var tree = _navigation.Tree;
         var refresh = new MenuItem
         {
