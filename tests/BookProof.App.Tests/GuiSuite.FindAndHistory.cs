@@ -16,8 +16,8 @@ internal sealed partial class GuiSuite
             var other = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             studio.Session.UpdateDraft( other, other.Draft + "<!-- unrelated -->" );
             var preserved = other.Draft;
-            studio.KeyPress( Key.Space, RawInputModifiers.Control, PhysicalKey.Space, " " );
-            studio.KeyRelease( Key.Space, RawInputModifiers.Control, PhysicalKey.Space, " " );
+            studio.KeyPress( Key.Space, CommandKey, PhysicalKey.Space, " " );
+            studio.KeyRelease( Key.Space, CommandKey, PhysicalKey.Space, " " );
             WaitForUi( () => studio.ActiveSourceCompletion is not null );
             var popup = studio.ActiveSourceCompletion!;
             var item = popup.CompletionList.CompletionData.Single( d => d.Text == "body-text" );
@@ -26,7 +26,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Check( editor.Text.Contains( "class='body-text'" ) && other.Draft == preserved && book.GetDocumentSource( "book.xhtml" ) == baseline );
             editor.TextArea.Focus();
-            KeyStroke( studio, Key.Z, RawInputModifiers.Control, PhysicalKey.Z, "z" );
+            KeyStroke( studio, Key.Z, CommandKey, PhysicalKey.Z, "z" );
             Check( editor.Text == source );
             editor.CaretOffset = source.IndexOf( "class='bo", StringComparison.Ordinal ) + 9;
             Execute( studio, "source-complete" );
@@ -408,16 +408,16 @@ internal sealed partial class GuiSuite
             edit.Text = edit.Text!.Replace( "Code edit", "Design edit" );
             Dispatcher.UIThread.RunJobs();
             Check( source.Text == buffer.Draft && buffer.Draft.Contains( "Design edit" ) && buffer.CanUndo && source.Document.UndoStack.SizeLimit == 0 && !edit.IsUndoEnabled );
-            KeyStroke( studio, Key.Z, RawInputModifiers.Control, PhysicalKey.Z, "z" );
+            KeyStroke( studio, Key.Z, CommandKey, PhysicalKey.Z, "z" );
             Check( buffer.Draft.Contains( "Code edit" ) && !buffer.Draft.Contains( "Design edit" ) && buffer.CanRedo );
             Check( studio.EditorHost.GetVisualDescendants().OfType<TextBox>().Any( t => t.IsVisible && t.IsKeyboardFocusWithin && t.Text!.Contains( "Code edit" ) ), "Undo lost the Design typing focus" );
-            KeyStroke( studio, Key.Z, RawInputModifiers.Control | RawInputModifiers.Shift, PhysicalKey.Z, "z" );
+            KeyStroke( studio, Key.Z, CommandKey | RawInputModifiers.Shift, PhysicalKey.Z, "z" );
             Check( buffer.Draft.Contains( "Design edit" ) );
             Execute( studio, "view-code", "view-design", "view-split" );
             Check( ReferenceEquals( buffer, studio.Session.Open( BookSide.Revision, "book.xhtml" ) ) && buffer.CanUndo );
             source = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             source.TextArea.Focus();
-            KeyStroke( studio, Key.Z, RawInputModifiers.Control, PhysicalKey.Z, "z" );
+            KeyStroke( studio, Key.Z, CommandKey, PhysicalKey.Z, "z" );
             Check( buffer.Draft.Contains( "Code edit" ) && source.Text == buffer.Draft );
             Execute( studio, "undo" );
             Check( buffer.Draft == baseline && !buffer.Modified && other.Draft == "<html" );
@@ -440,7 +440,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "view-code" );
             var original = studio.Views[ BookSide.Original ].Editors[ "book.xhtml" ];
             original.TextArea.Focus();
-            KeyStroke( studio, Key.Z, RawInputModifiers.Control, PhysicalKey.Z, "z" );
+            KeyStroke( studio, Key.Z, CommandKey, PhysicalKey.Z, "z" );
             Check( buffer.Draft == after && studio.GlobalStatus.Text!.Contains( "read only" ) );
             studio.CloseTestSession();
         } );

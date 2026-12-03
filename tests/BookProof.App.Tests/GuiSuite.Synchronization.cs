@@ -236,7 +236,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "sync-manual", "pdf-next" );
             Pump( () => studio.SynchronizationTask );
             Check( studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position?.BlockIndex == 1, "Manual PDF navigation moved a peer" );
-            KeyStroke( studio, Key.J, RawInputModifiers.Control | RawInputModifiers.Shift, PhysicalKey.J, "J" );
+            KeyStroke( studio, Key.J, CommandKey | RawInputModifiers.Shift, PhysicalKey.J, "J" );
             Pump( () => studio.SynchronizationTask );
             Check( studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position?.BlockIndex == 2 && studio.State.PdfFocused, studio.GlobalStatus.Text! );
             Check( CommandMenuItems( studio, "sync-manual" ).All( item => item.IsChecked ) && CommandMenuItems( studio, "sync-pdf-revision" ).All( item => item.IsChecked ) );

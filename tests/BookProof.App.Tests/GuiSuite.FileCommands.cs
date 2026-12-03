@@ -132,7 +132,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenStudio();
-            studio.KeyPress( Key.P, RawInputModifiers.Control | RawInputModifiers.Shift, PhysicalKey.P, "P" );
+            studio.KeyPress( Key.P, CommandKey | RawInputModifiers.Shift, PhysicalKey.P, "P" );
             Dispatcher.UIThread.RunJobs();
             var palette = studio.ActiveCommandPalette;
             Check( palette is not null && palette.IsVisible );
@@ -327,7 +327,7 @@ internal sealed partial class GuiSuite
             {
                 RoutedEvent = InputElement.KeyDownEvent,
                 Key = Key.S,
-                KeyModifiers = KeyModifiers.Control
+                KeyModifiers = CommandKeyModifiers
             } );
             Pump( studio.FileBlockNavigationTask );
             Check( studio.State.ActivePath == "second.xhtml" && studio.State.Editor == EditorView.Code && studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].SelectedText == "wrong" && studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].IsKeyboardFocusWithin );

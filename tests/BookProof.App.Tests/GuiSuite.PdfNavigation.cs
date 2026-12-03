@@ -762,7 +762,7 @@ internal sealed partial class GuiSuite
             var second = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
             var preserved = second.Text;
             first.TextArea.Focus();
-            KeyStroke( studio, Key.A, RawInputModifiers.Control, PhysicalKey.A, "a" );
+            KeyStroke( studio, Key.A, CommandKey, PhysicalKey.A, "a" );
             Check( first.SelectionLength == first.Text.Length && second.SelectionLength == 0 );
             var boundaries = studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Where( t => Avalonia.Automation.AutomationProperties.GetName( t )?.Contains( "resource boundary:" ) == true ).ToArray();
             Check( boundaries.Length == 2 && boundaries.All( t => Avalonia.Automation.AutomationProperties.GetHelpText( t )!.Contains( "not available here" ) ) );

@@ -33,7 +33,7 @@ internal sealed partial class GuiSuite
             var editor = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "OCR error", 0 );
             editor.Select( editor.CaretOffset, "OCR".Length );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            KeyStroke( studio, Key.U, RawInputModifiers.Control, PhysicalKey.U, "u" );
+            KeyStroke( studio, Key.U, CommandKey, PhysicalKey.U, "u" );
             Pump( studio.CommandTask );
             Check( InlineWordHasFormat( buffer.Draft, "OCR", InlineFormat.Underline ) );
             var revision = buffer.Draft;
@@ -43,7 +43,7 @@ internal sealed partial class GuiSuite
             original.Select( 0, 3 );
             original.TextArea.Focus();
             var source = original.Text;
-            KeyStroke( studio, Key.B, RawInputModifiers.Control, PhysicalKey.B, "b" );
+            KeyStroke( studio, Key.B, CommandKey, PhysicalKey.B, "b" );
             Pump( studio.CommandTask );
             Check( original.Text == source && original.IsReadOnly && buffer.Draft == revision );
             Check( studio.SearchCommandsFor( "bold" ).Single( match => match.Id == "bold" ).DisabledReason is not null );

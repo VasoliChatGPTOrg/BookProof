@@ -367,7 +367,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "format-source" );
             Check( editor.Text != source && editor.SelectedText == "judgement" && studio.Session.Open( BookSide.Revision, "book.xhtml" ).Modified && book.GetDocumentSource( "book.xhtml" ) == source && other.Draft == preserved );
             editor.TextArea.Focus();
-            KeyStroke( studio, Key.Z, RawInputModifiers.Control, PhysicalKey.Z, "z" );
+            KeyStroke( studio, Key.Z, CommandKey, PhysicalKey.Z, "z" );
             Check( editor.Text == source && !studio.Session.Open( BookSide.Revision, "book.xhtml" ).Modified && other.Draft == preserved );
             editor.Text = "<html";
             Execute( studio, "format-source" );
@@ -404,7 +404,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "clean-html" );
             Check( editor.Text.Contains( "<strong class='x'>judgement</strong>" ) && editor.SelectedText == "judgement" && other.Draft == preserved && !book.GetDocumentSource( "book.xhtml" ).Contains( "<strong" ) );
             editor.TextArea.Focus();
-            KeyStroke( studio, Key.Z, RawInputModifiers.Control, PhysicalKey.Z, "z" );
+            KeyStroke( studio, Key.Z, CommandKey, PhysicalKey.Z, "z" );
             Check( editor.Text == source );
             studio.DialogAnswers.Cleanup = value =>
                     {
@@ -441,7 +441,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "source-unwrap" );
             Check( editor.Text == source && editor.SelectedText == "judgement" && editor.CaretOffset == start );
             editor.TextArea.Focus();
-            KeyStroke( studio, Key.Z, RawInputModifiers.Control, PhysicalKey.Z, "z" );
+            KeyStroke( studio, Key.Z, CommandKey, PhysicalKey.Z, "z" );
             Check( editor.Text.Contains( "<strong>judgement</strong>" ) && other.Draft == preserved && book.GetDocumentSource( "book.xhtml" ) == source );
             studio.DialogAnswers.SourceTag = _ =>
                     {
@@ -695,7 +695,7 @@ internal sealed partial class GuiSuite
                             studio.KeyTextInput( "BROKEN" );
                             studio.KeyPress( Key.Back, RawInputModifiers.None, PhysicalKey.Backspace, null );
                             studio.KeyRelease( Key.Back, RawInputModifiers.None, PhysicalKey.Backspace, null );
-                            KeyStroke( studio, Key.V, RawInputModifiers.Control, PhysicalKey.V, "v" );
+                            KeyStroke( studio, Key.V, CommandKey, PhysicalKey.V, "v" );
                             Check( code.IsReadOnly && code.Text == source );
                         }
                         if ( view != "view-code" )

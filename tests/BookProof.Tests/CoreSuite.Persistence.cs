@@ -526,7 +526,11 @@ internal sealed partial class CoreSuite
                     File.CreateSymbolicLink( alias, input );
                     var linkedDirectory = Path.Combine( directory, "linked" );
                     Directory.CreateSymbolicLink( linkedDirectory, directory );
-                    foreach ( var path in new[] { alias, Path.Combine( linkedDirectory, "input.epub" ) } )
+
+                    // A link whose own target passes through a linked directory, as every temporary path does on macOS.
+                    var throughLink = Path.Combine( directory, "through.epub" );
+                    File.CreateSymbolicLink( throughLink, Path.Combine( linkedDirectory, "input.epub" ) );
+                    foreach ( var path in new[] { alias, Path.Combine( linkedDirectory, "input.epub" ), throughLink } )
                     {
                         var rejected = false;
                         try

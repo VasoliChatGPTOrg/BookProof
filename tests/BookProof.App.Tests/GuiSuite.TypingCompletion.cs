@@ -141,7 +141,7 @@ internal sealed partial class GuiSuite
         editor.CaretOffset = spine + "<ite".Length;
         CompleteWith( studio, "itemref" );
         Check( editor.Text == committed.Insert( spine, "<itemref" ) && editor.CaretOffset == spine + "<itemref".Length, "The element did not replace exactly the typed word" );
-        KeyStroke( studio, Key.Z, RawInputModifiers.Control, PhysicalKey.Z, "z" );
+        KeyStroke( studio, Key.Z, CommandKey, PhysicalKey.Z, "z" );
         Check( editor.Text == committed.Insert( spine, "<ite" ), "Undo did not restore the package in one step" );
 
         // Typing the opening quote of idref offers the manifest IDs of the draft.
@@ -167,7 +167,7 @@ internal sealed partial class GuiSuite
         editor.CaretOffset = "p { text-al".Length;
         CompleteWith( studio, "text-align" );
         Check( editor.Text == "p { text-align }" && editor.CaretOffset == "p { text-align".Length, "The property did not replace exactly the typed word: " + editor.Text );
-        KeyStroke( studio, Key.Z, RawInputModifiers.Control, PhysicalKey.Z, "z" );
+        KeyStroke( studio, Key.Z, CommandKey, PhysicalKey.Z, "z" );
         Check( editor.Text == "p { text-al }", "Undo did not restore the stylesheet in one step: " + editor.Text );
 
         // Typing the value's leading space offers the property's keywords.

@@ -374,8 +374,8 @@ internal sealed partial class GuiSuite
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- floating shortcut save -->" );
             var window = studio.ToolDock.FloatingWindow( "validation" )!;
-            window.KeyPress( Key.S, RawInputModifiers.Control, PhysicalKey.S, "s" );
-            window.KeyRelease( Key.S, RawInputModifiers.Control, PhysicalKey.S, "s" );
+            window.KeyPress( Key.S, CommandKey, PhysicalKey.S, "s" );
+            window.KeyRelease( Key.S, CommandKey, PhysicalKey.S, "s" );
             Pump( studio.FloatingToolCommandTask );
             var reading = ReviewProject.LoadAsync( path );
             Pump( reading );
@@ -486,8 +486,8 @@ internal sealed partial class GuiSuite
             Pump( studio.MoveDocumentTabAsync( new( BookSide.Revision, "book.xhtml" ), 1 ) );
             Check( studio.DocumentTabs.Items.OfType<TabItem>().SequenceEqual( originalTabs.Reverse() ) );
             Check( studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[] { "second.xhtml", "book.xhtml" } ) && ReferenceEquals( source, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && source.SelectionStart == 18 && source.SelectionLength == 4 && source.IsKeyboardFocusWithin && source.Text == draft && sibling.Draft == "<invalid" && prompts == 0 );
-            studio.KeyPress( Key.PageUp, RawInputModifiers.Control | RawInputModifiers.Shift, PhysicalKey.PageUp, null );
-            studio.KeyRelease( Key.PageUp, RawInputModifiers.Control | RawInputModifiers.Shift, PhysicalKey.PageUp, null );
+            studio.KeyPress( Key.PageUp, CommandKey | RawInputModifiers.Shift, PhysicalKey.PageUp, null );
+            studio.KeyRelease( Key.PageUp, CommandKey | RawInputModifiers.Shift, PhysicalKey.PageUp, null );
             Pump( studio.DocumentTabActionTask );
             Check( studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[] { "book.xhtml", "second.xhtml" } ) && ReferenceEquals( source, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && Preserved( book, bytes ) );
             var tab = studio.DocumentTabs.Items.OfType<TabItem>().First();
@@ -624,8 +624,8 @@ internal sealed partial class GuiSuite
             Pump( studio.CloseDocumentTabAsync( new( BookSide.Revision, "second.xhtml" ) ) );
             var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             editor.TextArea.Focus();
-            studio.KeyPress( Key.W, RawInputModifiers.Control, PhysicalKey.W, "w" );
-            studio.KeyRelease( Key.W, RawInputModifiers.Control, PhysicalKey.W, "w" );
+            studio.KeyPress( Key.W, CommandKey, PhysicalKey.W, "w" );
+            studio.KeyRelease( Key.W, CommandKey, PhysicalKey.W, "w" );
             Pump( studio.DocumentTabActionTask );
             Check( studio.DocumentTabs.Items.Count == 0 && studio.State.ActivePath is null && studio.State.OpenDocuments[ BookSide.Revision ].Count == 0 && studio.Session.Project.After!.Resources.ContainsKey( "book.xhtml" ) && studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Any( text => text.Text!.Contains( "No document open" ) ) );
             var path = Path.Combine( temp, "closed-document-view.bookproof" );

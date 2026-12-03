@@ -16,7 +16,16 @@ internal static class OutputFile
         }
     }
 
-    internal static string ResolveLinks( string full )
+    /// <summary>Links followed while resolving one path, beyond which a chain of links is treated as unresolvable.</summary>
+    private const int MaximumLinkDepth = 40;
+
+    /// <summary>
+    /// The path with every link resolved, component by component. A link's target is resolved again, because it may itself pass
+    /// through linked directories, as /var does to /private/var on macOS.
+    /// </summary>
+    internal static string ResolveLinks( string full ) => ResolveLinks( full, 0 );
+
+    private static string ResolveLinks( string full, int depth )
     {
         var root = Path.GetPathRoot( full )!;
         var resolved = root;
@@ -25,8 +34,19 @@ internal static class OutputFile
         {
             var next = Path.Combine( resolved, part );
             FileSystemInfo info = Directory.Exists( next ) ? new DirectoryInfo( next ) : new FileInfo( next );
-            resolved = info.LinkTarget is null ? next : info.ResolveLinkTarget( true )?.FullName
-                ?? throw new IOException( ErrorText.Format( ErrorText.CannotResolveTheExportPath, next ) );
+            if ( info.LinkTarget is null )
+            {
+                resolved = next;
+                continue;
+            }
+
+            var target = info.ResolveLinkTarget( true )?.FullName;
+            if ( target is null || depth >= MaximumLinkDepth )
+            {
+                throw new IOException( ErrorText.Format( ErrorText.CannotResolveTheExportPath, next ) );
+            }
+
+            resolved = ResolveLinks( Path.GetFullPath( target ), depth + 1 );
         }
         return resolved;
     }

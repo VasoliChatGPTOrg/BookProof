@@ -482,8 +482,8 @@ internal sealed partial class GuiSuite
             var opening = css.IndexOf( "calc(", StringComparison.Ordinal ) + 4;
             editor.Select( opening, 0 );
             editor.TextArea.Focus();
-            studio.KeyPress( Key.B, RawInputModifiers.Control | RawInputModifiers.Shift, PhysicalKey.B, "b" );
-            studio.KeyRelease( Key.B, RawInputModifiers.Control | RawInputModifiers.Shift, PhysicalKey.B, "b" );
+            studio.KeyPress( Key.B, CommandKey | RawInputModifiers.Shift, PhysicalKey.B, "b" );
+            studio.KeyRelease( Key.B, CommandKey | RawInputModifiers.Shift, PhysicalKey.B, "b" );
             Pump( studio.SourceNavigationTask );
             Check( editor.SelectedText == ")" && editor.SelectionStart == css.IndexOf( "));", StringComparison.Ordinal ) + 1 && studio.GlobalStatus.Text == "Paired CSS bracket" );
             Execute( studio, "source-match-bracket" );
@@ -802,8 +802,8 @@ internal sealed partial class GuiSuite
             var source = editor.Text;
             studio.DialogAnswers.SourceLine = _ => Task.FromResult<SourceLineChoice?>( new( 2, 1 ) );
             editor.TextArea.Focus();
-            studio.KeyPress( Key.G, RawInputModifiers.Control, PhysicalKey.G, "g" );
-            studio.KeyRelease( Key.G, RawInputModifiers.Control, PhysicalKey.G, "g" );
+            studio.KeyPress( Key.G, CommandKey, PhysicalKey.G, "g" );
+            studio.KeyRelease( Key.G, CommandKey, PhysicalKey.G, "g" );
             Pump( studio.SourceNavigationTask );
             Check( editor.TextArea.Caret.Line == 2 && editor.TextArea.Caret.Column == 1 );
             var pending = new TaskCompletionSource<SourceLineChoice?>();
@@ -823,8 +823,8 @@ internal sealed partial class GuiSuite
             Find<ComboBox>( studio, "StudioFindScope" ).SelectedIndex = 1;
             Find<ComboBox>( studio, "StudioFindRepresentation" ).SelectedIndex = 1;
             editor.TextArea.Focus();
-            studio.KeyPress( Key.H, RawInputModifiers.Control, PhysicalKey.H, "h" );
-            studio.KeyRelease( Key.H, RawInputModifiers.Control, PhysicalKey.H, "h" );
+            studio.KeyPress( Key.H, CommandKey, PhysicalKey.H, "h" );
+            studio.KeyRelease( Key.H, CommandKey, PhysicalKey.H, "h" );
             Pump( studio.SourceNavigationTask );
             Check( Find<ComboBox>( studio, "StudioFindScope" ).SelectedIndex == 0 && Find<ComboBox>( studio, "StudioFindRepresentation" ).SelectedIndex == 0 && Find<TextBox>( studio, "StudioReplace" ).IsFocused );
             editor.Text = "<html><broken>";

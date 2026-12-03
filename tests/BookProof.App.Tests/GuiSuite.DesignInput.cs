@@ -57,12 +57,12 @@ internal sealed partial class GuiSuite
             Check( editor.SelectedText == "ćžšđ\nЉЊЋ", "The cross-inline selection changed when editing began" );
 
             var clipboard = studio.Clipboard!;
-            KeyStroke( studio, Key.C, RawInputModifiers.Control, PhysicalKey.C, "c" );
+            KeyStroke( studio, Key.C, CommandKey, PhysicalKey.C, "c" );
             var copied = clipboard.TryGetTextAsync();
             Pump( copied );
             Check( copied.GetAwaiter().GetResult() == editor.SelectedText, "Copy lost part of the selected Unicode text" );
 
-            KeyStroke( studio, Key.X, RawInputModifiers.Control, PhysicalKey.X, "x" );
+            KeyStroke( studio, Key.X, CommandKey, PhysicalKey.X, "x" );
             WaitForUi( () => editor.Text == "Start čЏ finish." );
             var cut = clipboard.TryGetTextAsync();
             Pump( cut );
@@ -71,7 +71,7 @@ internal sealed partial class GuiSuite
             Pump( clipboard.SetTextAsync( "Đorđe и Његош" ) );
             ( ( ScriptedClipboard ) studio.ClipboardService ).Read = () => new WorkspaceClipboard().ReadAsync( studio, CancellationToken.None );
             studio.DialogAnswers.Paste = _ => Task.FromResult<PasteMode?>( PasteMode.MatchTargetStyle );
-            KeyStroke( studio, Key.V, RawInputModifiers.Control, PhysicalKey.V, "v" );
+            KeyStroke( studio, Key.V, CommandKey, PhysicalKey.V, "v" );
             Pump( studio.CommandTask );
             paragraph = studio.EditorHost.GetVisualDescendants().OfType<EditableDesignParagraph>()
                 .Single( item => item.Tag is DocumentLocation { ElementId: "design-input" } );

@@ -89,7 +89,7 @@ internal sealed partial class GuiSuite
             Check( activeStyle.GetLogicalDescendants().OfType<Button>().All( button => button.Flyout is not MenuFlyout ), "Active style still has a separate style actions menu" );
             SelectRibbonPage( studio, StudioRibbonTab.Home );
             Check( family.Focus(), "The Home font choice could not receive focus" );
-            KeyStroke( studio, Key.F, RawInputModifiers.Control, PhysicalKey.F, "f" );
+            KeyStroke( studio, Key.F, CommandKey, PhysicalKey.F, "f" );
             Pump( studio.CommandTask );
             Check( Find<TextBox>( studio, "StudioFind" ).IsKeyboardFocusWithin && studio.ActiveCommandPalette is null,
                 "Document Find was removed or replaced by command search" );

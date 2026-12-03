@@ -88,7 +88,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "view-code" );
             studio.UpdateLayout();
             IInputElement? Focused() => studio.FocusManager?.GetFocusedElement();
-            var command = ShortcutConvention.Current.MacOS ? RawInputModifiers.Meta : RawInputModifiers.Control;
+            var command = CommandKey;
 
             var first = studio.State.ActivePath;
             Check( studio.DocumentTabs.ItemCount >= 2 && first is not null, "The navigation book did not open two document tabs" );
@@ -152,4 +152,10 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
     }
+
+    /// <summary>The platform's command key as a raw modifier: Cmd on macOS, Ctrl elsewhere, as the shortcuts under test expect.</summary>
+    private static RawInputModifiers CommandKey => ShortcutConvention.Current.MacOS ? RawInputModifiers.Meta : RawInputModifiers.Control;
+
+    /// <summary>The platform's command key as a key event modifier.</summary>
+    private static KeyModifiers CommandKeyModifiers => ShortcutConvention.Current.CommandKey;
 }

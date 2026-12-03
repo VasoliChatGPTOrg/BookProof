@@ -236,7 +236,7 @@ internal sealed partial class GuiSuite
             var location = studio.State.ActivePath;
             var revision = buffer.Revision;
             var tab = studio.Ribbon.SelectedIndex;
-            KeyStroke( studio, Key.F1, RawInputModifiers.Control, PhysicalKey.F1, null );
+            KeyStroke( studio, Key.F1, CommandKey, PhysicalKey.F1, null );
             Check( studio.State.RibbonCollapsed && studio.Ribbon.Classes.Contains( "collapsed" ) );
             studio.UpdateLayout();
             var header = ( TabItem ) studio.Ribbon.SelectedItem!;
@@ -365,7 +365,7 @@ internal sealed partial class GuiSuite
             {
                 RoutedEvent = InputElement.KeyDownEvent,
                 Key = Key.F1,
-                KeyModifiers = KeyModifiers.Control
+                KeyModifiers = CommandKeyModifiers
             } );
             Check( shortcut );
             floating.Close();
