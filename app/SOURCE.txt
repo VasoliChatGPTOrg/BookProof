@@ -1,3 +1,3 @@
-BookProof 0.3.0.736
+BookProof 0.3.0.737
 Licence: AGPL-3.0-only (LICENSE.txt)
-Corresponding source: https://github.com/VasoliChatGPTOrg/BookProof/tree/68785af838cffa9ccdfe4ce26e217bc577a062bb
+Corresponding source: https://github.com/VasoliChatGPTOrg/BookProof/tree/8ee06a55f99784723cd3f157ddc0a9e8b1c6f728
