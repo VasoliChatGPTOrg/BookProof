@@ -165,6 +165,27 @@ jobs:
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: dotnet run --project tests/BookProof.App.Tests -c Release --no-build
 
+  # The ReSharper inspections at the HINT level against scripts/inspection-baseline.json, which may only shrink (TD-43).
+  inspect:
+    needs: prepare
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            11.0.100
+      - name: Compare the inspections with their baseline
+        run: python3 scripts/check_inspections.py --keep-report artifacts/inspection/inspection.sarif
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: inspection-report
+          path: artifacts/inspection/
+          if-no-files-found: ignore
+
   # The WebAssembly site: built and smoke-tested in Chromium for every push, published to GitHub Pages from tested main.
   browser:
     needs: [prepare, test]

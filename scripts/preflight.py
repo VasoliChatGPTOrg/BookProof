@@ -79,6 +79,14 @@ class Probes:
     def probe_gh(self):
         return self.tool('gh', '--version')
 
+    def probe_code_inspection(self):
+        if not self.dotnet:
+            return UNAVAILABLE, '`dotnet` is not available.'
+        code, output = run([self.dotnet, 'jb', 'inspectcode', '--version'], 60)
+        if code == 0:
+            return WORKING, last_line(output)
+        return UNAVAILABLE, 'The pinned ReSharper tools are not restored; run `dotnet tool restore`.'
+
     def pinned_sdk(self):
         return json.loads((ROOT / 'global.json').read_text(encoding='utf-8'))['sdk']['version']
 
