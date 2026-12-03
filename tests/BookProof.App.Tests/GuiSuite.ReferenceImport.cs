@@ -33,13 +33,6 @@ internal sealed partial class GuiSuite
             Check( !ImportButton( first ).IsEnabled );
             SelectScope( first, UiText.ReferenceImportProject );
             Check( HasSummary( first, 1, 1 ) && ImportButton( first ).IsEnabled );
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
-            {
-                Directory.CreateDirectory( captures );
-                Dispatcher.UIThread.RunJobs();
-                using var frame = first.CaptureRenderedFrame();
-                frame?.Save( Path.Combine( captures, "reference-import-preview.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
-            }
             InvokeTextDialogButton( first, UiText.Cancel, canceled );
             Check( studio.Session.ChangeVersion == version && studio.Session.HistoryCount == history && !File.Exists( local ) );
 
