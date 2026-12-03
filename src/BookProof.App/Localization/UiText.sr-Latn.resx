@@ -8226,4 +8226,7 @@ Predlog: {4}</value>
   <data name="AnnotationColorPink" xml:space="preserve">
     <value>Roze</value>
   </data>
+  <data name="MacLaunchReadme" xml:space="preserve">
+    <value>Prvo otvaranje na macOS-u: pokrenite BookProof.sh u Terminalu. Ovo izdanje nema Apple Developer ID potpis i nije notarizovano. macOS može da prikaže preuzetu nepotpisanu aplikaciju kao oštećenu. Pokretač proverava sve datoteke u paketu aplikacije, pa traži odobrenje pre uklanjanja zabrane samo sa ove aplikacije BookProof.app. Odobrite samo preuzimanje čijem izvoru verujete. Posle odobrenja možete uobičajeno da otvarate BookProof.app.</value>
+  </data>
 </root>

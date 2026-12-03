@@ -232,6 +232,9 @@ internal sealed class CommandPaletteWindow : StudioDialog
         glyph.Classes.Add( "studio-command-palette-icon" );
         row.Children.Add( glyph );
         row.Classes.Set( "studio-command-unavailable", unavailable );
+
+        // An unavailable command stays listed with its reason but is disabled, so it reads and is announced as such.
+        row.IsEnabled = !unavailable;
         Place( row,
             new StackPanel
             {
