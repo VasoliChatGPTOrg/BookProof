@@ -86,6 +86,31 @@
 - Measure reduction with language syntax tokens, not identifier length, byte
   count or formatting compression. Report nonblank lines and token density too.
 
+## Continuous execution and stopping conditions
+
+- When assigned an ongoing implementation batch, epic or backlog, treat the
+  completion of an individual issue as a checkpoint, not the end of the
+  assignment. After recording its implementation and verification state,
+  automatically select the next actionable issue within the assigned scope,
+  respecting priorities, dependencies and other agents' ownership.
+- Continue working on independent tasks while CI, release verification or a
+  blocked issue is pending. A blocker affecting one task is not a reason to
+  stop the entire batch if other authorized work remains available.
+- Before ending a session, recheck the current GitHub backlog, assigned epics,
+  unfinished work and pending verification results. If another actionable task
+  remains within scope, continue immediately instead of giving a terminal
+  summary or asking for permission to proceed.
+- Stop only when the assigned scope is exhausted, the user explicitly requests
+  a stop, all remaining work is genuinely blocked, an essential decision or
+  approval cannot be deferred, or an actual session, tool or resource limit
+  prevents further work. Do not expand a narrowly scoped assignment into
+  unrelated repository work. Follow existing approval and safety boundaries.
+- If stopping is unavoidable, record the concrete reason, last completed issue
+  and commit, pending CI run links, unfinished work, blockers and next actionable
+  issue in the appropriate issue or handoff document. Do not describe a batch
+  as complete while actionable work or required verification remains.
+  Progress reports and checkpoints are not stopping conditions.
+
 ## Feature delivery and verification
 
 - Select one open [design issue](https://github.com/VasoliChatGPTOrg/BookProof/issues?q=is%3Aissue+is%3Aopen+label%3Adesign) from its area epic. The issue owns its stable ID, requirements and completion evidence.
