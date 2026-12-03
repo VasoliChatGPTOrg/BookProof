@@ -9,8 +9,6 @@
     <ApplicationId>org.bookproof.app</ApplicationId>
     <ApplicationTitle>BookProof</ApplicationTitle>
     <ApplicationVersion>1</ApplicationVersion>
-    <ApplicationDisplayVersion Condition="'$(BuildVersion)' == ''">0.3.0</ApplicationDisplayVersion>
-    <ApplicationDisplayVersion Condition="'$(BuildVersion)' != ''">$(BuildVersion)</ApplicationDisplayVersion>
     <AndroidPackageFormat>apk</AndroidPackageFormat>
     <RuntimeIdentifiers>android-arm64;android-x64</RuntimeIdentifiers>
     <!-- Preferences, options binding and some bindings use reflection, so only the platform's own assemblies are trimmed. -->

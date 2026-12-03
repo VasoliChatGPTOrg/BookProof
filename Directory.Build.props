@@ -15,6 +15,9 @@
     <PdfToImageVersion>5.2.1</PdfToImageVersion>
     <MicrosoftExtensionsVersion>11.0.0</MicrosoftExtensionsVersion>
     <Deterministic>true</Deterministic>
+    <!-- The display version of every mobile head: the four-part build version, or the base release in a local build. -->
+    <ApplicationDisplayVersion Condition="'$(BuildVersion)' == ''">0.3.0</ApplicationDisplayVersion>
+    <ApplicationDisplayVersion Condition="'$(BuildVersion)' != ''">$(BuildVersion)</ApplicationDisplayVersion>
   </PropertyGroup>
   <ItemGroup>
     <!-- Catalog metadata read by the localization accessor generator. -->
