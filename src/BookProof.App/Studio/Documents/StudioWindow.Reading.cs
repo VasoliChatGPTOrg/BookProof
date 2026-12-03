@@ -87,7 +87,7 @@ public sealed partial class StudioWindow
 
     private void CaptureWorkspaceReading()
     {
-        if ( _restoringLocations.Suppressed || Mockup )
+        if ( _restoringLocations.Suppressed )
             return;
         if ( !_restoringToolLayout.Suppressed )
         {

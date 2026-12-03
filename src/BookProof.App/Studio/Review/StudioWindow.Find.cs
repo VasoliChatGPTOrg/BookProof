@@ -67,7 +67,7 @@ public sealed partial class StudioWindow
 
     private void QueueFind( bool force = false )
     {
-        if ( Mockup || Session is null || _closed || _navigatingFind.Suppressed )
+        if ( Session is null || _closed || _navigatingFind.Suppressed )
             return;
         if ( !force && ( _findContext == FindContext || !ToolPaneSelected( "find" ) ) )
             return;

@@ -88,7 +88,7 @@ public sealed partial class StudioWindow
 
     private void UpdateFileCommands()
     {
-        if ( Mockup || Session is null )
+        if ( Session is null )
             return;
         if ( ToolDock is not null )
         {

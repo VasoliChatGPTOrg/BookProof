@@ -6,9 +6,9 @@ namespace Vipl.BookProof.App;
 public sealed partial class StudioWindow
 {
     private CorrectionPanel BuildCorrection() => new( _names,
-        Mockup ? UiText.Change1Of24OCRCorrection : UiText.NoSelectedChange,
-        Mockup ? Preview.OriginalSnippet : "",
-        Mockup ? Preview.RevisionSnippet : "",
+        UiText.NoSelectedChange,
+        "",
+        "",
         State.Mode == WorkMode.Compare,
         Row( Cmd( "restore", UiText.RestoreOriginal, "restore" ), Cmd( "apply-next", UiText.ApplyNext, "apply-next", true ),
             Cmd( "reviewed", UiText.MarkReviewed, "reviewed" ) ) );

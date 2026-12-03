@@ -77,7 +77,7 @@ public sealed partial class StudioWindow
             button.Content = Row( StyleSpecimenText( style ), Text( name ) );
             button.ContextMenu = StyleContextMenu( style, commands );
             button.Classes.Set( "selected", _selectedStyleId == style.Id );
-            button.IsEnabled = Mockup || CanApplyNamedStyle();
+            button.IsEnabled = CanApplyNamedStyle();
             var uses = usage?.GetValueOrDefault( style.Id ) ?? 0;
             var count = Text( UiText.Format( UiText.StyleParagraphCount, uses ), "muted" );
             Avalonia.Automation.AutomationProperties.SetName( count, UiText.Format( UiText.StyleUsageDescription, name, uses ) );
@@ -114,7 +114,7 @@ public sealed partial class StudioWindow
             button.Classes.Remove( "studio-command" );
             button.Classes.Add( "studio-style-card" );
             button.Classes.Set( "selected", _selectedStyleId == style.Id );
-            button.IsEnabled = Mockup || CanApplyNamedStyle();
+            button.IsEnabled = CanApplyNamedStyle();
             PreviewOn( button, () => PreviewStyle( style ) );
             cards.Children.Add( button );
         }
@@ -249,8 +249,6 @@ public sealed partial class StudioWindow
 
     private void UpdateStyleInspector()
     {
-        if ( Mockup )
-            return;
         using ( _updatingStyleControls.Enter() )
         {
             var canApply = CanApplyNamedStyle();

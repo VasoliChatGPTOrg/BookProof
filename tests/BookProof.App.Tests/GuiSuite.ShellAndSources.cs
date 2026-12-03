@@ -374,6 +374,35 @@ internal sealed partial class GuiSuite
             host.Close();
         } );
 
+        Test( "The mockup fixture presents its sample change and available commands while the product reads availability from its session",
+            () =>
+        {
+            var preview = Track( new StudioWindow( ScriptedRuntime(), "compare", mockup: true ) );
+            preview.Show();
+            Dispatcher.UIThread.RunJobs();
+            var product = OpenStudio();
+            Button[] StyleButtons( StudioWindow window ) =>
+            [
+                .. window.Commands
+                    .Where( entry => entry.Key.StartsWith( "select-style:", StringComparison.Ordinal ) )
+                    .SelectMany( entry => entry.Value )
+                    .OfType<Button>()
+            ];
+
+            Check( Find<TextBlock>( preview, "StudioCorrectionCaption" ).Text == UiText.Change1Of24OCRCorrection
+                && Find<TextBox>( preview, "StudioBeforeChange" ).Text is { Length: > 0 } && Find<TextBox>( preview, "StudioAfterChange" ).Text is { Length: > 0 },
+                "The preview did not show its sample change." );
+            var cards = Avalonia.LogicalTree.LogicalExtensions.GetLogicalDescendants( preview ).OfType<Button>().Where( button => button.Classes.Contains( "studio-style-card" ) ).ToArray();
+            Check( preview.Commands.Values.All( controls => controls.All( control => control.IsEnabled ) ) && cards.All( card => card.IsEnabled ),
+                $"The preview left a placed command unavailable: {cards.Count( card => !card.IsEnabled )} of {cards.Length} gallery cards." );
+            Check( Find<TextBlock>( product, "StudioCorrectionCaption" ).Text != UiText.Change1Of24OCRCorrection && Find<TextBox>( product, "StudioBeforeChange" ).Text == "",
+                "The product showed the preview's sample change." );
+            Check( StyleButtons( product ) is { Length: > 0 } styles && styles.All( button => !button.IsEnabled ),
+                "Without a revision the product offered a named style." );
+            preview.Close();
+            product.CloseTestSession();
+        } );
+
         foreach ( var screen in new[]
         {
             "compare",

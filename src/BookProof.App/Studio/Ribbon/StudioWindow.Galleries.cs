@@ -118,7 +118,7 @@ public sealed partial class StudioWindow
         {
             Tag = id,
             Content = sample ?? Text( title ),
-            IsEnabled = Mockup || CommandUnavailable( id ) is null,
+            IsEnabled = CommandUnavailable( id ) is null,
             Classes = { "studio-style-card" }
         };
         Describe( button, title );
@@ -251,7 +251,7 @@ public sealed partial class StudioWindow
         {
             Tag = id,
             Content = content,
-            IsEnabled = Mockup || CommandUnavailable( id ) is null,
+            IsEnabled = CommandUnavailable( id ) is null,
             Classes = { "studio-command", "studio-gallery-list-action" }
         };
         Describe( button, title );
@@ -319,7 +319,7 @@ public sealed partial class StudioWindow
             }
         };
         var button = GalleryAction( "apply-design:" + theme.Id, name, Column( sample, Text( name ) ), flyout );
-        button.IsEnabled = Mockup || RevisionUnavailable() is null;
+        button.IsEnabled = RevisionUnavailable() is null;
         button.Classes.Add( "studio-design-card" );
         button.Classes.Set( "selected", current );
         var menu = new ContextMenu();

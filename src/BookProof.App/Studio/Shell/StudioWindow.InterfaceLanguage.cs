@@ -25,14 +25,14 @@ public sealed partial class StudioWindow
     /// <summary>
     /// Saves the interface language and shows the open workspace in it at once. A window built in the new language adopts this
     /// window's session, workspace, project path and PDF with their drafts, undo history, selections and reading positions;
-    /// a preview, or a language the interface already uses, only saves the choice.
+    /// a window without a live workspace, such as a preview, or a language the interface already uses only saves the choice.
     /// </summary>
     private void ChooseInterfaceLanguage( InterfaceLanguage language )
     {
         UiLanguage.Choose( language );
-        if ( Mockup || Equals( UiLanguage.SavedCulture, _interfaceCulture ) )
+        if ( !_actionsAttached || Equals( UiLanguage.SavedCulture, _interfaceCulture ) )
         {
-            GlobalStatus.Text = UiText.Format( Mockup ? UiText.InterfaceLanguageAppliesAtNextStart : UiText.InterfaceLanguageApplied, language );
+            GlobalStatus.Text = UiText.Format( _actionsAttached ? UiText.InterfaceLanguageApplied : UiText.InterfaceLanguageAppliesAtNextStart, language );
             return;
         }
 

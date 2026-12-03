@@ -94,7 +94,7 @@ public sealed partial class StudioWindow
 
     private void UpdateZoomStatus()
     {
-        if ( Mockup || Session is null )
+        if ( Session is null )
             return;
         using ( _updatingZoom.Enter() )
         {

@@ -11,7 +11,7 @@ public sealed partial class StudioWindow
 
     private void QueuePositionStatus()
     {
-        if ( Mockup || _closed || _rendering.Suppressed || _restoringLocations.Suppressed || _capturingWorkspaceReading.Suppressed )
+        if ( _closed || _rendering.Suppressed || _restoringLocations.Suppressed || _capturingWorkspaceReading.Suppressed )
             return;
         CancelPositionStatus();
         if ( !_pdfFocused && State.ActivePath is { } active && ReadingInput( State.ActiveSide ) == EditorView.Code && Session.Buffers.Any( b => b.Side == State.ActiveSide && b.Path == active && b.Error is not null ) )
