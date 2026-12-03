@@ -165,6 +165,7 @@ Icon-only commands keep their full label as accessible name and tooltip.
 | Notes / Show notes | `show-notes` | Book | `RibbonGaps` | Missing, #382 |
 | Citations / Add citation | `add-citation` | Editable | `RibbonGaps` | Missing, #388 |
 | Citations / Zotero library | `citation-library` | Book | `RibbonGaps` | Missing, #387 |
+| Search Everywhere / Import bibliographic library | `import-references` | Desktop | `StudioWindow.ReferenceImport` | Implemented, #386 |
 | Citations / Edit citation | `edit-citation` | Editable | `RibbonGaps` | Missing, #389 |
 | Citations / Link existing | `link-citation` | Editable | `RibbonGaps` | Missing, #390 |
 | Bibliography / Bibliography | `insert-bibliography` | Editable | `RibbonGaps` | Missing, #393 |
@@ -181,7 +182,15 @@ Icon-only commands keep their full label as accessible name and tooltip.
 | Zotero / Connect | `zotero-connect` | Always | `RibbonGaps` | Missing, #384 |
 | Zotero / Unlink citations | `unlink-citations` | Editable | `RibbonGaps` | Missing, #395 |
 
-No citation, bibliography or Zotero state is fabricated: the placeholders never report a connection, a library or a result.
+The citation, bibliography and Zotero placeholders report their unavailable status.
+
+### Offline bibliographic import
+
+On desktop, open **Search Everywhere** and choose **Import bibliographic library**. Pick a UTF-8 BibTeX (`.bib`), RIS (`.ris`) or CSL JSON (`.json`) file and choose a destination to preview the result. The project library requires an open revision and adds an undoable metadata change. The local library is stored beside Studio settings and is available without an open book. Both destinations store complete supported snapshots for offline use. Cancel keeps both libraries as they were before the preview.
+
+The preview counts new records, duplicates, conflicts and invalid records for the selected destination. Import adds only unambiguous new records. A key combines the format, a digest of the normalized absolute source path, and the BibTeX citation key, CSL ID, or RIS ID. RIS without an ID uses its DOI, or a digest of the original tagged record when the DOI is also absent. The saved source identity contains no path in plain text. Copies at different paths have independent identities. Same-key records with differing mapped metadata appear as conflicts, and the existing records are preserved.
+
+The importer maps type, title, creators, date, edition, DOI, ISBN, ISSN, language and container title. BibTeX supports grouping, string definitions and declared month abbreviations. TeX commands are retained as text, with no TeX evaluation. RIS preserves the written date and maps its author and editor tags. CSL JSON accepts an array of items with string or numeric IDs and supports ordered authors, editors and translators, including institutional names and date ranges. The snapshots omit fields outside this mapping, including attachments, URLs, abstracts, formatting hints and provider-specific extensions. Missing metadata stays empty.
 
 ## Known presentation gaps
 

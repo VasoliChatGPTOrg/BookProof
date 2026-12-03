@@ -1577,4 +1577,10 @@ AFTER
   <data name="CitationAnchorChanged" xml:space="preserve">
     <value>The selected citation range no longer matches the revision. Select it again.</value>
   </data>
+  <data name="ReferenceImportMalformed" xml:space="preserve">
+    <value>The bibliography contains malformed data or is not encoded as UTF-8.</value>
+  </data>
+  <data name="ReferenceImportFormat" xml:space="preserve">
+    <value>Choose a BibTeX (.bib), RIS (.ris), or CSL JSON (.json) file.</value>
+  </data>
 </root>

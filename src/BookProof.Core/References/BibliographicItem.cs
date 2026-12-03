@@ -26,13 +26,14 @@ public sealed record BibliographicMetadata
     public string? Edition { get; init; }
     public string? Doi { get; init; }
     public string? Isbn { get; init; }
+    public string? Issn { get; init; }
     public string? Language { get; init; }
     public string? Container { get; init; }
     public ImmutableArray<BibliographicCreator> Creators { get; init; } = [];
 
     internal bool IsValid => !Creators.IsDefault && Creators.All( creator => creator is { IsValid: true } );
 
-    internal long HistoryBytes => CitationLibrary.TextBytes( Type, Title, Date, Edition, Doi, Isbn, Language, Container ) +
+    internal long HistoryBytes => CitationLibrary.TextBytes( Type, Title, Date, Edition, Doi, Isbn, Issn, Language, Container ) +
         Creators.Sum( creator => creator.HistoryBytes );
 }
 

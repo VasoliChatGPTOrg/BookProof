@@ -53,6 +53,7 @@ internal sealed partial class GuiSuite : IDisposable
         RibbonMigration();
         LayoutReport();
         ReferencesRibbon();
+        ImportReferencesChecks();
         HeaderLayoutPicker();
         StatusSegments();
         StartComparisonChoosesOriginal();

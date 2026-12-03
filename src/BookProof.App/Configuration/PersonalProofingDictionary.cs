@@ -25,8 +25,7 @@ internal sealed class PersonalProofingDictionary( string path )
         var updated = after.ToImmutableArray();
         return RunAsync( () =>
         {
-            Directory.CreateDirectory( Path.GetDirectoryName( path )! );
-            using var edit = new FileStream( path + ".lock", FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None );
+            using var edit = PreferenceFile.LockForUpdate( path );
             if ( !Load( path ).SequenceEqual( expected ) )
             {
                 throw new InvalidDataException( UiText.PersonalDictionaryChanged );
