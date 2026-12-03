@@ -34,7 +34,9 @@ internal static partial class PdfTextReader
                 for ( var index = 0; index < count; index ++ )
                 {
                     ct.ThrowIfCancellationRequested();
-                    pages.Add( Locked( () => PageText( document, index ) ) );
+                    // The locked call runs now; the page it reads is fixed before the loop moves on.
+                    var page = index;
+                    pages.Add( Locked( () => PageText( document, page ) ) );
                 }
 
                 return new( pages.MoveToImmutable() );

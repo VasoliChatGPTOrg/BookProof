@@ -4,6 +4,9 @@ internal sealed record ProofingDictionariesEdit( ProofingTerm[] Project, Proofin
 
 internal sealed class ProofingDictionariesDialog : StudioDialog
 {
+    /// <summary>The remove button, which the selection enables; it exists once the constructor created it.</summary>
+    private Button? _remove;
+
     internal ProofingDictionariesDialog( IReadOnlyList<ProofingTerm> project, IReadOnlyList<ProofingTerm> personal )
     {
         Title = UiText.RibbonManageDictionaries;
@@ -17,10 +20,8 @@ internal sealed class ProofingDictionariesDialog : StudioDialog
         var language = TextField( "DictionaryLanguage", "", UiText.Language );
         var term = TextField( "DictionaryTerm", "", UiText.ProofingDictionaryTerm );
         var status = StudioControls.WrappedText( "" );
-        // The local functions below run only after the buttons exist; Remove is declared first because Display enables it.
-        Button? remove = null;
         var update = ActionButton( "DictionaryUpdate", UiText.ProofingDictionaryUpdate, UpdateEntry );
-        remove = ActionButton( "DictionaryRemove", UiText.ProofingDictionaryRemove, RemoveEntry );
+        _remove = ActionButton( "DictionaryRemove", UiText.ProofingDictionaryRemove, RemoveEntry );
         var add = ActionButton( "DictionaryNew",
             UiText.ProofingDictionaryNew,
             () =>
@@ -39,7 +40,7 @@ internal sealed class ProofingDictionariesDialog : StudioDialog
                 Children =
                 {
                     scope, entries, StudioControls.Text( UiText.Language ), language,
-                    StudioControls.Text( UiText.ProofingDictionaryTerm ), term, status, StudioControls.Row( add, update, remove )
+                    StudioControls.Text( UiText.ProofingDictionaryTerm ), term, status, StudioControls.Row( add, update, _remove )
                 }
             } );
         scope.SelectionChanged += ( _, _ ) => Refresh();
@@ -67,9 +68,9 @@ internal sealed class ProofingDictionariesDialog : StudioDialog
             var selected = Selected();
             language.Text = selected?.Language ?? "";
             term.Text = selected?.Text ?? "";
-            if ( remove is not null )
+            if ( _remove is not null )
             {
-                remove.IsEnabled = selected is not null;
+                _remove.IsEnabled = selected is not null;
             }
 
             status.Text = "";

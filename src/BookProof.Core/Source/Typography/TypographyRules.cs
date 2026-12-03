@@ -121,13 +121,17 @@ internal static class TypographyRules
         {
             if ( text[ index ] != ' ' || char.IsWhiteSpace( text[ index + 1 ] ) )
                 continue;
-            if ( words.Any( word => index >= word.Length && text.AsSpan( index - word.Length, word.Length ).Equals( word, StringComparison.OrdinalIgnoreCase ) &&
-                ( index == word.Length || !char.IsLetterOrDigit( text[ index - word.Length - 1 ] ) ) ) )
+            if ( FollowsWord( text, index, words ) )
             {
                 yield return new( index, 1, SourceCharacters.NonbreakingSpace.ToString() );
             }
         }
     }
+
+    /// <summary>Whether one of <paramref name="words"/> ends right before the space at <paramref name="space"/> as a whole word.</summary>
+    private static bool FollowsWord( string text, int space, ImmutableArray<string> words ) => words.Any( word =>
+        space >= word.Length && text.AsSpan( space - word.Length, word.Length ).Equals( word, StringComparison.OrdinalIgnoreCase )
+        && ( space == word.Length || !char.IsLetterOrDigit( text[ space - word.Length - 1 ] ) ) );
 
     internal static IEnumerable<TypographyReplacement> SoftHyphens( string text ) => text
         .Select( ( character, index ) => ( character, index ) )

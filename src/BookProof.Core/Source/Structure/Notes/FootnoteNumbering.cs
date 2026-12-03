@@ -29,11 +29,15 @@ public static class FootnoteNumbering
     {
         using var sources = Open( catalog, ct );
         var ( references, numbers ) = Plan( sources, catalog, excluded, ct );
-        return new( [ .. references.Select( item => new FootnoteLabel( Key( item.Reference ),
-            item.Reference.Path,
-            item.Digits.Value,
-            numbers.TryGetValue( item.Note, out var number ) && !excluded.Contains( Key( item.Reference ) ) ? Format( number ) : item.Digits.Value,
-            BacklinksOf( sources, item ).Count() ) ) ] );
+        // The backlinks are counted here, while the sources are open.
+        var labels = ImmutableArray.CreateBuilder<FootnoteLabel>( references.Length );
+        foreach ( var item in references )
+        {
+            var proposed = numbers.TryGetValue( item.Note, out var number ) && !excluded.Contains( Key( item.Reference ) ) ? Format( number ) : item.Digits.Value;
+            labels.Add( new( Key( item.Reference ), item.Reference.Path, item.Digits.Value, proposed, BacklinksOf( sources, item ).Count() ) );
+        }
+
+        return new( labels.MoveToImmutable() );
     }
 
     internal static IReadOnlyList<TextResourceEdit> Renumber( FootnoteCatalog catalog, IReadOnlySet<string> excluded, CancellationToken ct )
@@ -46,18 +50,28 @@ public static class FootnoteNumbering
             // An excluded reference keeps its label and so do the backlinks that return to it.
             if ( excluded.Contains( Key( item.Reference ) ) || !numbers.TryGetValue( item.Note, out var number ) )
                 continue;
-            edits.Add( ( item.Reference.Path, item.Digits, Format( number ) ) );
-            edits.AddRange( BacklinksOf( sources, item ).Select( link => ( link.Path, link.Digits, Format( number ) ) ) );
+            var label = Format( number );
+            edits.Add( ( item.Reference.Path, item.Digits, label ) );
+            foreach ( var link in BacklinksOf( sources, item ) )
+            {
+                edits.Add( ( link.Path, link.Digits, label ) );
+            }
         }
 
-        return [ .. edits
+        var changedFiles = edits
             .Where( edit => edit.Digits.Value != edit.Text )
             .DistinctBy( edit => ( edit.Path, edit.Digits.Start ) )
             .GroupBy( edit => edit.Path, StringComparer.Ordinal )
-            .Select( group => new TextResourceEdit( group.Key,
-                SourceText.ApplyEdits( sources.Source( group.Key ),
-                    group.OrderBy( edit => edit.Digits.Start ).Select( edit => ( edit.Digits.Start, edit.Digits.Length, edit.Text ) ),
-                    ct ) ) ) ];
+            .ToArray();
+        // Every file is rewritten here, while the sources are open.
+        var rewritten = new List<TextResourceEdit>( changedFiles.Length );
+        foreach ( var file in changedFiles )
+        {
+            var spans = file.OrderBy( edit => edit.Digits.Start ).Select( edit => ( edit.Digits.Start, edit.Digits.Length, edit.Text ) );
+            rewritten.Add( new( file.Key, SourceText.ApplyEdits( sources.Source( file.Key ), spans, ct ) ) );
+        }
+
+        return rewritten;
     }
 
     private static FootnoteSources Open( FootnoteCatalog catalog, CancellationToken ct )

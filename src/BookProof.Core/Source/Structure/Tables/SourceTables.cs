@@ -159,12 +159,14 @@ public static class SourceTables
         for ( var row = 0; row < edit.Rows; row ++ )
         {
             ct.ThrowIfCancellationRequested();
-            var cells = Enumerable.Range( 0, edit.Columns ).Select( column =>
+            // The row's cells are built now, while the row number still names this row.
+            var rowIndex = row;
+            XElement[] cells = [ .. Enumerable.Range( 0, edit.Columns ).Select( column =>
             {
-                var cell = TableStructure.NewCell( row == 0 && edit.HeaderRow, HtmlGrammar.TableColumnScope, profile );
-                cell.Value = contents?.Cell( row, column ) ?? "";
+                var cell = TableStructure.NewCell( rowIndex == 0 && edit.HeaderRow, HtmlGrammar.TableColumnScope, profile );
+                cell.Value = contents?.Cell( rowIndex, column ) ?? "";
                 return cell;
-            } );
+            } ) ];
             body.Add( new XElement( parent.Name.Namespace + HtmlTags.TableRow, cells ) );
         }
         var offset = XhtmlSourceEdit.Span( block ).End;

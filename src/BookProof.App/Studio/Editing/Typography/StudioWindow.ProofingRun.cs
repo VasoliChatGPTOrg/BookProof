@@ -37,17 +37,9 @@ public sealed partial class StudioWindow
     private async Task<( List<ProofingDiagnostic> Findings, ProofingProviders Providers )?> ScanProofingAsync( ProofingScope request,
         ProofingSettings settings, CancellationToken ct )
     {
-        using var cancellation = CancellationTokenSource.CreateLinkedTokenSource( ct );
+        using var progress = new ProofingRunDialog( request.Label, request.Sources.Length );
+        using var cancellation = CancellationTokenSource.CreateLinkedTokenSource( ct, progress.Dismissed );
         var token = cancellation.Token;
-        var progress = new ProofingRunDialog( request.Label, request.Sources.Length );
-        var closing = false;
-        progress.Closed += ( _, _ ) =>
-        {
-            if ( !closing )
-            {
-                cancellation.Cancel();
-            }
-        };
         var showing = progress.ShowDialog( this );
         var language = request.Book.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value;
         try
@@ -60,11 +52,7 @@ public sealed partial class StudioWindow
         }
         finally
         {
-            closing = true;
-            if ( !showing.IsCompleted )
-            {
-                progress.Close();
-            }
+            progress.Finish();
             await showing;
         }
 

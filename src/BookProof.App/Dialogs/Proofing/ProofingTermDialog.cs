@@ -2,6 +2,8 @@ namespace Vipl.BookProof.App.Dialogs.Proofing;
 
 internal sealed class ProofingTermDialog : StudioDialog
 {
+    private ProofingTerm? _term;
+
     internal ProofingTermDialog( string scope, string currentTerm, string currentLanguage )
     {
         Title = scope;
@@ -10,8 +12,7 @@ internal sealed class ProofingTermDialog : StudioDialog
         var term = TextField( "ProofingNewTerm", currentTerm, UiText.ProofingDictionaryTerm );
         var language = TextField( "ProofingTermLanguage", currentLanguage, UiText.Language );
         var validation = StudioControls.WrappedText( "" );
-        ProofingTerm? value = null;
-        var apply = PrimaryButton( UiText.Apply, () => value );
+        var apply = PrimaryButton( UiText.Apply, () => _term );
         Content = ScrollingForm( [ DialogTitle( Title ) ],
             apply,
             new StackPanel
@@ -38,15 +39,15 @@ internal sealed class ProofingTermDialog : StudioDialog
         {
             try
             {
-                value = ProofingTerm.Create( language.Text ?? "", term.Text ?? "" );
+                _term = ProofingTerm.Create( language.Text ?? "", term.Text ?? "" );
                 validation.Text = "";
             }
             catch ( InvalidDataException error )
             {
-                value = null;
+                _term = null;
                 validation.Text = error.Message;
             }
-            apply.IsEnabled = value is not null;
+            apply.IsEnabled = _term is not null;
         }
     }
 }

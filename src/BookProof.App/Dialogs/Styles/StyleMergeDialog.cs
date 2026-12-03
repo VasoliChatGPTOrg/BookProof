@@ -10,6 +10,8 @@ internal sealed record StyleMergeChoice( string SurvivorId, ImmutableArray<strin
 /// </summary>
 internal sealed class StyleMergeDialog : StyleCatalogDialog
 {
+    private StyleMergeChoice? _choice;
+
     internal StyleMergeDialog( StyleCatalogRequest catalog, ImmutableArray<ImmutableArray<NamedStyle>> candidates, Func<string, IReadOnlyCollection<string>, StyleMergePreview> preview )
     {
         var styles = catalog.Styles;
@@ -24,13 +26,12 @@ internal sealed class StyleMergeDialog : StyleCatalogDialog
             Classes = { "studio-dialog-form" }
         };
         var status = Register( "StyleMergeStatus", StudioControls.WrappedText( "" ) );
-        StyleMergeChoice? choice = null;
-        var merge = PrimaryButton( UiText.StyleMergeAction, () => choice );
+        var merge = PrimaryButton( UiText.StyleMergeAction, () => _choice );
         Register( "StyleMergeMerge", merge );
         CheckBox[] boxes = [];
         void Refresh()
         {
-            choice = null;
+            _choice = null;
             var keep = ( ( DialogOption<NamedStyle> ) survivor.SelectedItem! ).Value;
             string[] ids = [ .. boxes.Where( box => box.IsChecked == true && ( string ) box.Tag! != keep.Id ).Select( box => ( string ) box.Tag! ) ];
             try
@@ -39,7 +40,7 @@ internal sealed class StyleMergeDialog : StyleCatalogDialog
                 status.Text = PreviewStatus( result.DraftConflicts, UiText.Format( UiText.StyleMergeSummary, result.Replaced, result.Removed.Length ) );
                 if ( result.DraftConflicts.IsEmpty && ( result.Replaced > 0 || !result.Removed.IsEmpty ) )
                 {
-                    choice = new( keep.Id, [ .. ids ] );
+                    _choice = new( keep.Id, [ .. ids ] );
                 }
             }
             catch ( BookOperationRefusedException refused )
@@ -47,7 +48,7 @@ internal sealed class StyleMergeDialog : StyleCatalogDialog
                 status.Text = refused.Message;
             }
 
-            merge.IsEnabled = choice is not null;
+            merge.IsEnabled = _choice is not null;
         }
 
         void Rebuild()

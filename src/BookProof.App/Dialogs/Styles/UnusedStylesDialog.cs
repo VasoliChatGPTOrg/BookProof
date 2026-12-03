@@ -9,15 +9,16 @@ internal sealed record UnusedStyleRemoval( ImmutableArray<string> Ids, bool Acce
 /// </summary>
 internal sealed class UnusedStylesDialog : StyleCatalogDialog
 {
+    private CheckBox[] _choices = [];
+
     internal UnusedStylesDialog( UnusedStyles unused )
     {
         Title = UiText.RibbonRemoveUnusedStyles;
         Classes.Add( "studio-unused-styles-dialog" );
         var uncertain = !unused.UncertainResources.IsEmpty;
-        CheckBox[] choices = [];
-        var remove = PrimaryButton( UiText.RemoveUnusedStylesAction, () => new UnusedStyleRemoval( CheckedStyles( choices ), uncertain ) );
+        var remove = PrimaryButton( UiText.RemoveUnusedStylesAction, () => new UnusedStyleRemoval( CheckedStyles( _choices ), uncertain ) );
         Register( "UnusedStylesRemove", remove );
-        choices = StyleCheckList( unused.Styles, _ => !uncertain, "UnusedStyle-", remove );
+        _choices = StyleCheckList( unused.Styles, _ => !uncertain, "UnusedStyle-", remove );
         List<Control> heading = [ DialogTitle( Title ), StudioControls.WrappedText( UiText.UnusedStylesHelp ) ];
         if ( uncertain )
         {
@@ -25,6 +26,6 @@ internal sealed class UnusedStylesDialog : StyleCatalogDialog
                 StudioControls.WrappedText( UiText.Format( UiText.UnusedStylesUncertain, string.Join( ", ", unused.UncertainResources ) ) ) ) );
         }
 
-        Content = ScrollingForm( heading, remove, StyleCheckFields( choices ) );
+        Content = ScrollingForm( heading, remove, StyleCheckFields( _choices ) );
     }
 }

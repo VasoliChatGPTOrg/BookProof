@@ -147,8 +147,9 @@ public static class CustomWorkspaces
         var added = incoming;
         if ( collided.Length > 0 && collision == WorkspaceCollision.KeepBoth )
         {
+            var taken = kept.Select( workspace => workspace.Name ).ToHashSet( StringComparer.OrdinalIgnoreCase );
             var name = incoming.Name;
-            for ( var suffix = 2; kept.Any( workspace => string.Equals( workspace.Name, name, StringComparison.OrdinalIgnoreCase ) ); suffix ++ )
+            for ( var suffix = 2; taken.Contains( name ); suffix ++ )
             {
                 name = ErrorText.Format( ErrorText.NumberedWorkspaceName, incoming.Name, suffix );
             }

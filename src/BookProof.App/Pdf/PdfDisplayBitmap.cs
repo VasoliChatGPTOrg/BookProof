@@ -37,10 +37,9 @@ internal static class PdfDisplayBitmap
             0,
             1,
             0 ] );
-        using var paint = new SKPaint
-        {
-            ColorFilter = filter
-        };
+        // The paint is owned by the using declaration before any property is set, so a failing setter cannot leak it.
+        using var paint = new SKPaint();
+        paint.ColorFilter = filter;
         surface.Canvas.Clear( new SKColor( 27, 36, 43 ) );
         surface.Canvas.DrawImage( original, 0, 0, SKSamplingOptions.Default, paint );
         using var image = surface.Snapshot();

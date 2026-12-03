@@ -100,8 +100,9 @@ public sealed partial class EditingSession
     private async Task RestoreReviewFlagsAsync( Snapshot previous, Book after, bool redo, CancellationToken ct )
     {
         ct.ThrowIfCancellationRequested();
-        var current = Project.Reviewed;
-        var inverse = previous.ReviewFlags.Select( flag => new ReviewFlag( flag.Fingerprint, current.Contains( flag.Fingerprint ) ) ).ToImmutableArray();
+        var reviewedBefore = Project.Reviewed;
+        var inverse = previous.ReviewFlags.Select( flag => new ReviewFlag( flag.Fingerprint, reviewedBefore.Contains( flag.Fingerprint ) ) ).ToImmutableArray();
+        var current = reviewedBefore;
         foreach ( var flag in previous.ReviewFlags )
         {
             current = flag.Reviewed ? current.Add( flag.Fingerprint ) : current.Remove( flag.Fingerprint );

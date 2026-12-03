@@ -365,41 +365,49 @@ public sealed partial class StudioWindow
     /// </summary>
     private async Task PresentWorkspaceAsync( Action adopt, Func<Task> show, Action finish )
     {
-        using var inputs = _inputGate.Lock( DocumentHost, LeftHost, InspectorHost );
-        RetireLiveWorkspace();
-        using ( _restoringToolLayout.Enter() )
+        // The inputs open before the focus moves into the restored workspace; the finally block covers a failure before that.
+        var inputs = _inputGate.Lock( DocumentHost, LeftHost, InspectorHost );
+        try
         {
-            adopt();
-            var savedTools = State.ToolLayout;
-            var savedDocking = State.Docking;
-            var ribbon = State.RibbonTab;
-            var collapsed = State.RibbonCollapsed;
-            var pdfFocus = State.PdfFocused;
-            var follow = State.FollowPdf;
-            State.FollowPdf = false;
-            SetWorkMode( State.Mode );
-            RestoreToolDockState( savedDocking );
-            await show();
-            State.FollowPdf = follow;
-            UpdateLivePdfControls();
-            State.PdfFocused = pdfFocus;
-            if ( pdfFocus )
+            RetireLiveWorkspace();
+            using ( _restoringToolLayout.Enter() )
             {
-                ActivatePdfSource();
-            }
+                adopt();
+                var savedTools = State.ToolLayout;
+                var savedDocking = State.Docking;
+                var ribbon = State.RibbonTab;
+                var collapsed = State.RibbonCollapsed;
+                var pdfFocus = State.PdfFocused;
+                var follow = State.FollowPdf;
+                State.FollowPdf = false;
+                SetWorkMode( State.Mode );
+                RestoreToolDockState( savedDocking );
+                await show();
+                State.FollowPdf = follow;
+                UpdateLivePdfControls();
+                State.PdfFocused = pdfFocus;
+                if ( pdfFocus )
+                {
+                    ActivatePdfSource();
+                }
 
-            SelectRibbonTab( ribbon );
-            SetRibbonCollapsed( collapsed );
-            ApplyToolLayout( savedTools );
-            ToolDock?.RestoreProjectSelections( savedDocking );
-            RestoreDockReading();
+                SelectRibbonTab( ribbon );
+                SetRibbonCollapsed( collapsed );
+                ApplyToolLayout( savedTools );
+                ToolDock?.RestoreProjectSelections( savedDocking );
+                RestoreDockReading();
+                inputs.Dispose();
+                if ( !pdfFocus )
+                {
+                    FocusActiveCode();
+                }
+
+                finish();
+            }
+        }
+        finally
+        {
             inputs.Dispose();
-            if ( !pdfFocus )
-            {
-                FocusActiveCode();
-            }
-
-            finish();
         }
     }
 

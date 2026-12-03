@@ -89,13 +89,15 @@ public static class SourceTextTransform
                 if ( index - first == 1 && group.Text[ first ] == ' ' )
                     continue;
                 var ranges = group.Ranges( first, index - first );
-                if ( ranges.Any( range => PreservesWhitespace( model, range.Offset ) ) )
+                if ( AnyPreservesWhitespace( model, ranges ) )
                     continue;
                 Replace( source, ranges, " ", ErrorText.WhitespaceNormalizationChange, edits );
             }
         }
         return SourceCleanupPreview.Apply( source, edits, ct );
     }
+
+    private static bool AnyPreservesWhitespace( DesignDocument model, IEnumerable<SourceTextRange> ranges ) => ranges.Any( range => PreservesWhitespace( model, range.Offset ) );
 
     private static bool NormalizeSpace( char character, bool includeNonbreaking ) =>
         char.IsWhiteSpace( character ) && ( includeNonbreaking || character is not ( '\u00a0' or '\u202f' or '\u2007' ) );

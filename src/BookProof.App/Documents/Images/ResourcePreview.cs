@@ -59,11 +59,9 @@ internal sealed class ResourcePreview : IDisposable
         using var surface = SKSurface.Create( new SKImageInfo( width, height, SKColorType.Bgra8888, SKAlphaType.Premul ) );
         if ( surface is null )
             return new( null, UiText.TheseBytesAreNotAReadableFont );
-        using var ink = new SKPaint
-        {
-            Color = SKColors.Black,
-            IsAntialias = true
-        };
+        using var ink = new SKPaint();
+        ink.Color = SKColors.Black;
+        ink.IsAntialias = true;
         surface.Canvas.Clear( SKColors.White );
         surface.Canvas.DrawText( sample, FontSampleInset, FontSampleInset - font.Metrics.Ascent, font, ink );
         using var image = surface.Snapshot();

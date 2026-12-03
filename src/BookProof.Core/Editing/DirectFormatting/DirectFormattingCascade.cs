@@ -23,7 +23,13 @@ internal static class DirectFormattingCascade
     internal static void Paragraphs( Book book, string path, DirectStylesheet sheet, DirectStyle style, ImmutableArray<int> indices, CancellationToken ct )
     {
         using var model = new DesignDocument( book.GetDocumentSource( path ), book, path );
-        Verify( model, indices.Select( index => model.Blocks[ index ] ).ToArray(), path, sheet.Path, style, ct );
+        var blocks = new IElement[ indices.Length ];
+        for ( var position = 0; position < indices.Length; position ++ )
+        {
+            blocks[ position ] = model.Blocks[ indices[ position ] ];
+        }
+
+        Verify( model, blocks, path, sheet.Path, style, ct );
     }
 
     internal static void Image( Book book, string path, string source, int offset, DirectStylesheet sheet, DirectStyle style, CancellationToken ct )

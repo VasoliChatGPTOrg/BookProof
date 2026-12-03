@@ -117,3 +117,12 @@ resharper_overridden_with_same_value_highlighting = none
 resharper_compare_of_floats_by_equality_operator_highlighting = none
 resharper_localizable_element_highlighting = none
 dotnet_analyzer_diagnostic.category-Performance.severity = none
+# Test doubles read switches, counters and answers that the test flips on purpose while the double is installed
+# (a blocked renderer, a scripted transport, a queued dialog answer); reading the latest value is the point.
+resharper_access_to_modified_closure_highlighting = none
+# Test gates are released and the work they hold is awaited before the test ends; a late call fails loudly with
+# ObjectDisposedException in that test instead of reading stale state.
+resharper_access_to_disposed_closure_highlighting = none
+# A test disposes a resource early to check what disposal does; the using declaration still owns it when a check
+# fails before that line.
+resharper_dispose_on_using_variable_highlighting = none

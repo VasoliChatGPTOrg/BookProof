@@ -9,6 +9,8 @@ internal sealed record StyleReplacementChoice( string SourceId, string TargetId,
 /// </summary>
 internal sealed class StyleReplacementDialog : StyleCatalogDialog
 {
+    private StyleReplacementChoice? _choice;
+
     internal StyleReplacementDialog( StyleCatalogRequest catalog, string? activePath, Func<string, string, string?, StyleReplacementPreview> preview )
     {
         var styles = catalog.Styles;
@@ -28,12 +30,11 @@ internal sealed class StyleReplacementDialog : StyleCatalogDialog
             Classes = { "studio-style-replacement-matches" }
         }, UiText.StyleReplacementMatches );
         var status = Register( "StyleReplacementStatus", StudioControls.WrappedText( "" ) );
-        StyleReplacementChoice? choice = null;
-        var replace = PrimaryButton( UiText.StyleReplacementAction, () => choice );
+        var replace = PrimaryButton( UiText.StyleReplacementAction, () => _choice );
         Register( "StyleReplacementReplace", replace );
         void Refresh()
         {
-            choice = null;
+            _choice = null;
             var from = ( ( DialogOption<NamedStyle> ) source.SelectedItem! ).Value;
             var to = ( ( DialogOption<NamedStyle> ) target.SelectedItem! ).Value;
             var path = ( ( DialogOption<string?> ) scope.SelectedItem! ).Value;
@@ -45,7 +46,7 @@ internal sealed class StyleReplacementDialog : StyleCatalogDialog
                 status.Text = PreviewStatus( result.DraftConflicts, UiText.Format( UiText.StyleReplacementSummary, result.Replaced, result.Matches.Length - result.Replaced ) );
                 if ( result.DraftConflicts.IsEmpty && result.Replaced > 0 )
                 {
-                    choice = new( from.Id, to.Id, path );
+                    _choice = new( from.Id, to.Id, path );
                 }
             }
             catch ( BookOperationRefusedException refused )
@@ -54,7 +55,7 @@ internal sealed class StyleReplacementDialog : StyleCatalogDialog
                 status.Text = refused.Message;
             }
 
-            replace.IsEnabled = choice is not null;
+            replace.IsEnabled = _choice is not null;
         }
 
         foreach ( var field in new[] { source, target, scope } )
