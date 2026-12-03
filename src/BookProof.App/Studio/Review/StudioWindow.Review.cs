@@ -73,16 +73,11 @@ public sealed partial class StudioWindow
             menu.IsChecked = State.GroupChangesByFile;
         }
 
-        var wasRendering = _rendering;
-        _rendering = true;
-        try
+        var wasRendering = _rendering.Suppressed;
+        using ( _rendering.Enter() )
         {
             _liveChange = _navigation.Changes.Refresh( _liveComparison, Session.Project.Reviewed, State.SkippedChanges.ToHashSet( StringComparer.Ordinal ), State.GroupChangesByFile, _liveChange, selectFirst,
                 State.RestoredChanges.Count );
-        }
-        finally
-        {
-            _rendering = wasRendering;
         }
         UpdateComparisonFreshness();
         if ( !wasRendering )

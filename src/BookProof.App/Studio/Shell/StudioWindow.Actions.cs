@@ -11,7 +11,8 @@ public sealed partial class StudioWindow
 
     internal Task CommandTask => _commandRouter.LastExecution;
 
-    private bool _liveClosingApproved, _confirmingClose;
+    private bool _liveClosingApproved;
+    private readonly SuppressionScope _confirmingClose = new();
     internal Task StartupTask = Task.CompletedTask;
 
     internal void CloseTestSession()
@@ -65,7 +66,7 @@ public sealed partial class StudioWindow
     {
         DocumentTabs.SelectionChanged += async ( _, _ ) =>
         {
-            if ( _rendering )
+            if ( _rendering.Suppressed )
                 return;
             if ( DocumentTabs.SelectedItem is TabItem { Tag: BookSide side } && Session.BookFor( side ) is { } book )
             {
@@ -86,12 +87,12 @@ public sealed partial class StudioWindow
         };
         _navigation.Tree.SelectionChanged += async ( _, _ ) =>
         {
-            if ( !_rendering && _navigation.Tree.SelectedItem is TreeViewItem { Tag: ExplorerResource resource } )
+            if ( !_rendering.Suppressed && _navigation.Tree.SelectedItem is TreeViewItem { Tag: ExplorerResource resource } )
             {
                 ShowResourceInspection( resource );
                 return;
             }
-            if ( _rendering )
+            if ( _rendering.Suppressed )
                 return;
             try
             {
@@ -104,7 +105,7 @@ public sealed partial class StudioWindow
         };
         _navigation.Changes.Results.SelectionChanged += ( _, _ ) =>
         {
-            if ( _rendering )
+            if ( _rendering.Suppressed )
                 return;
             _liveChange = _navigation.Changes.Results.SelectedItem as TextChange;
             UpdateLiveCorrection();
@@ -113,14 +114,14 @@ public sealed partial class StudioWindow
         _navigation.Changes.OverviewInvoked += QueueSelectedChange;
         _navigation.Changes.Query.TextChanged += ( _, _ ) =>
         {
-            if ( !_rendering )
+            if ( !_rendering.Suppressed )
             {
                 FilterLiveChanges();
             }
         };
         _navigation.Changes.Filter.SelectionChanged += ( _, _ ) =>
         {
-            if ( !_rendering )
+            if ( !_rendering.Suppressed )
             {
                 _navigation.Changes.Filter.AfterDropDownCloses( () => FilterLiveChanges() );
             }
@@ -131,14 +132,14 @@ public sealed partial class StudioWindow
     {
         _pdfAlignment.Page.ValueChanged += async ( _, _ ) =>
         {
-            if ( !_settingPdfAlignment )
+            if ( !_settingPdfAlignment.Suppressed )
             {
                 await SetLivePdfPageAsync( ( int ) ( _pdfAlignment.Page.Value ?? 1 ), synchronize: false );
             }
         };
         _pdfAlignment.Offset.ValueChanged += async ( _, _ ) =>
         {
-            if ( _settingPdfAlignment )
+            if ( _settingPdfAlignment.Suppressed )
                 return;
             var offset = ( int ) ( _pdfAlignment.Offset.Value ?? 0 );
             if ( offset == Session.Project.PageMapping.Offset )
@@ -150,7 +151,7 @@ public sealed partial class StudioWindow
         };
         _pdfAlignment.Follow.IsCheckedChanged += ( _, _ ) =>
         {
-            if ( _settingPdfAlignment )
+            if ( _settingPdfAlignment.Suppressed )
                 return;
             State.FollowPdf = _pdfAlignment.Follow.IsChecked == true;
             if ( !State.FollowPdf )
@@ -213,9 +214,9 @@ public sealed partial class StudioWindow
             if ( _liveClosingApproved || ( !Session.Dirty && !Session.HasDrafts ) )
                 return;
             e.Cancel = true;
-            if ( _confirmingClose )
+            if ( _confirmingClose.Suppressed )
                 return;
-            _confirmingClose = true;
+            var confirming = _confirmingClose.Enter();
             try
             {
                 if ( await ConfirmLiveReplacementAsync() )
@@ -230,7 +231,7 @@ public sealed partial class StudioWindow
             }
             finally
             {
-                _confirmingClose = false;
+                confirming.Dispose();
             }
         };
         Closed += ( _, _ ) =>
@@ -272,7 +273,7 @@ public sealed partial class StudioWindow
         }
         finally
         {
-            if ( !_closed && !_optimizingStyles && !_applyingDraftStyles )
+            if ( !_closed && !_optimizingStyles.Suppressed && !_applyingDraftStyles.Suppressed )
             {
                 BackgroundStyleTask = QueueDraftStylesAsync();
             }

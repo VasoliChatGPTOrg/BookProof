@@ -5,7 +5,7 @@ namespace Vipl.BookProof.App;
 public sealed partial class StudioWindow
 {
     private readonly LatestOperation _changeWork = new();
-    private bool _applyingChangeNavigation;
+    private readonly SuppressionScope _applyingChangeNavigation = new();
     internal Task SelectedChangeTask = Task.CompletedTask;
 
     internal Task ChangeShortcutTask { get; private set; } = Task.CompletedTask;
@@ -104,30 +104,26 @@ public sealed partial class StudioWindow
             change = _liveChange!;
             var messages = new List<string>();
             var glides = ( _changeGlides ??= new() ).Token;
-            _applyingChangeNavigation = true;
-            _restoringLocations = true;
-            try
+            using ( _applyingChangeNavigation.Enter() )
             {
-                foreach ( var flow in EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>() )
+                using ( _restoringLocations.Enter() )
                 {
-                    flow.SelectChangeBlock( null );
-                }
-
-                foreach ( var side in Enum.GetValues<BookSide>().Where( side => targets.HasFlag( PaneFor( side ) ) ) )
-                {
-                    var focusCode = leader == PaneFor( side ) && codeFocused?.Side == side;
-                    var focusDesign = designFocused && State.ActiveSide == side && !_pdfFocused;
-                    if ( LocateChangeInBook( comparison, change, map, side, focusCode, focusDesign, glides ) is { } message )
+                    foreach ( var flow in EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>() )
                     {
-                        messages.Add( message );
+                        flow.SelectChangeBlock( null );
                     }
+
+                    foreach ( var side in Enum.GetValues<BookSide>().Where( side => targets.HasFlag( PaneFor( side ) ) ) )
+                    {
+                        var focusCode = leader == PaneFor( side ) && codeFocused?.Side == side;
+                        var focusDesign = designFocused && State.ActiveSide == side && !_pdfFocused;
+                        if ( LocateChangeInBook( comparison, change, map, side, focusCode, focusDesign, glides ) is { } message )
+                        {
+                            messages.Add( message );
+                        }
+                    }
+                    UpdateLayout();
                 }
-                UpdateLayout();
-            }
-            finally
-            {
-                _applyingChangeNavigation = false;
-                _restoringLocations = false;
             }
             if ( targets.HasFlag( SyncPanes.Pdf ) && !Session.Project.PdfContent.IsDefault && !await FollowChangeInPdfAsync( comparison, change ) )
             {

@@ -11,7 +11,7 @@ public sealed partial class StudioWindow
 
     private TextChange? _liveChange;
     private IReadOnlyList<PageMarker> _liveBaselinePages = [];
-    private bool _rendering;
+    private readonly SuppressionScope _rendering = new();
     internal readonly DocumentViews Views = new();
     private SourceBuffer? _designChanging;
 
@@ -110,23 +110,14 @@ public sealed partial class StudioWindow
             CaptureWorkspaceReading();
         }
 
-        _restoringLocations = true;
-        var built = false;
-        _rendering = true;
-        try
+        using ( var restoring = _restoringLocations.Enter() )
         {
-            RebuildWorkspace( previousComparison, previousChange, previousOriginal );
-            built = true;
-        }
-        finally
-        {
-            _rendering = false;
-            if ( !built )
+            using ( _rendering.Enter() )
             {
-                _restoringLocations = false;
+                RebuildWorkspace( previousComparison, previousChange, previousOriginal );
             }
+            RestoreRefreshedReading( restoring );
         }
-        RestoreRefreshedReading();
         QueuePositionStatus();
         await FollowLivePdfAsync();
     }
@@ -187,8 +178,8 @@ public sealed partial class StudioWindow
         : State.Mode == WorkMode.Edit ? after is null ? UiText.LocalProcessing : UiText.EditingEpubLocalProcessing
         : UiText.Format( UiText.ChangesLocalProcessing, _liveComparison?.Changes.Count ?? 0 );
 
-    /// <summary>Restores reading positions and linked selections, then ends the restore that the rebuild began.</summary>
-    private void RestoreRefreshedReading()
+    /// <summary>Restores reading positions, ends the <paramref name="restoring"/> scope the rebuild began, then restores linked selections.</summary>
+    private void RestoreRefreshedReading( IDisposable restoring )
     {
         try
         {
@@ -196,7 +187,7 @@ public sealed partial class StudioWindow
         }
         finally
         {
-            _restoringLocations = false;
+            restoring.Dispose();
             _focusRestoredDocument = false;
         }
         foreach ( var buffer in Session.Buffers )
@@ -392,7 +383,7 @@ public sealed partial class StudioWindow
     {
         source.TextArea.GotFocus += ( _, _ ) =>
         {
-            if ( _rendering || !Views.IsCurrent( buffer, source ) )
+            if ( _rendering.Suppressed || !Views.IsCurrent( buffer, source ) )
                 return;
             ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code );
             SelectCodeParagraph( buffer, source.CaretOffset );
@@ -426,7 +417,7 @@ public sealed partial class StudioWindow
         var syncing = false;
         void SelectionChanged( object? sender, EventArgs args )
         {
-            if ( syncing || _rendering || _restoringLocations || !Views.IsCurrent( buffer, source ) || source.Text != buffer.Draft )
+            if ( syncing || _rendering.Suppressed || _restoringLocations.Suppressed || !Views.IsCurrent( buffer, source ) || source.Text != buffer.Draft )
                 return;
             PublishSourceSelection();
         }
@@ -459,7 +450,7 @@ public sealed partial class StudioWindow
         Views.Register( () => buffer.Changed -= SyncSource );
         source.TextChanged += ( _, _ ) =>
         {
-            if ( _rendering || !Views.IsCurrent( buffer, source ) || buffer.ReadOnly || source.Text == buffer.Draft )
+            if ( _rendering.Suppressed || !Views.IsCurrent( buffer, source ) || buffer.ReadOnly || source.Text == buffer.Draft )
                 return;
             Session.UpdateDraft( buffer, source.Text );
             PublishSourceSelection();

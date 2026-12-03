@@ -7,7 +7,8 @@ public sealed partial class StudioWindow
     private readonly LatestOperation _findWork = new();
     private readonly DocumentSearch _search;
     private readonly FindPanel _findPanel;
-    private bool _navigatingFind, _syncingChangeSearch;
+    private readonly SuppressionScope _navigatingFind = new();
+    private readonly SuppressionScope _syncingChangeSearch = new();
 
     private readonly record struct SearchContext( long Version, BookSide Side, string? Path, bool Pdf, FindScope Scope, bool Rendered, SourceSearchOptions Settings );
 
@@ -42,7 +43,7 @@ public sealed partial class StudioWindow
         _navigation.Changes.Query.TextChanged += ( _, _ ) =>
         {
             var text = _navigation.Changes.Query.Text ?? "";
-            if ( _findPanel.Scope != FindScope.Changes || _syncingChangeSearch || text == _findAppliedChangeQuery )
+            if ( _findPanel.Scope != FindScope.Changes || _syncingChangeSearch.Suppressed || text == _findAppliedChangeQuery )
                 return;
             _findAppliedChangeQuery = text;
             _findPanel.Query = text;
@@ -66,7 +67,7 @@ public sealed partial class StudioWindow
 
     private void QueueFind( bool force = false )
     {
-        if ( Mockup || Session is null || _closed || _navigatingFind )
+        if ( Mockup || Session is null || _closed || _navigatingFind.Suppressed )
             return;
         if ( !force && ( _findContext == FindContext || !ToolPaneSelected( "find" ) ) )
             return;
@@ -131,15 +132,10 @@ public sealed partial class StudioWindow
     private void ApplyFindChangeQuery( string query )
     {
         _findAppliedChangeQuery = query;
-        _syncingChangeSearch = true;
-        try
+        using ( _syncingChangeSearch.Enter() )
         {
             _navigation.Changes.Query.Text = query;
             FilterLiveChanges();
-        }
-        finally
-        {
-            _syncingChangeSearch = false;
         }
     }
 
@@ -187,7 +183,7 @@ public sealed partial class StudioWindow
         var result = _findPanel.Selected;
         if ( result is null )
             return;
-        _navigatingFind = true;
+        var navigating = _navigatingFind.Enter();
         try
         {
             if ( result.Target is SourceSearchMatch hit )
@@ -210,7 +206,7 @@ public sealed partial class StudioWindow
         }
         finally
         {
-            _navigatingFind = false;
+            navigating.Dispose();
             _findContext = FindContext;
         }
     }
@@ -266,9 +262,7 @@ public sealed partial class StudioWindow
         await OpenExplorerLocationAsync( selection.Anchor );
         if ( buffer.Draft != hit.Document.Source )
             return;
-        var restoring = _restoringLocations;
-        _restoringLocations = true;
-        try
+        using ( _restoringLocations.Enter() )
         {
             view.Selection = selection;
             view.Position = selection.Active;
@@ -290,10 +284,6 @@ public sealed partial class StudioWindow
                 var display = EditableDesignParagraph.DisplayOf( target );
                 display?.Focus();
             }
-        }
-        finally
-        {
-            _restoringLocations = restoring;
         }
         if ( selection.Active.BlockIndex is { } block )
         {

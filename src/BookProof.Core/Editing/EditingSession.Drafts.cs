@@ -155,14 +155,9 @@ public sealed partial class EditingSession
 
     private void AcceptBuffers( Action action )
     {
-        _acceptingBuffers = true;
-        try
+        using ( _acceptingBuffers.Enter() )
         {
             action();
-        }
-        finally
-        {
-            _acceptingBuffers = false;
         }
     }
 }

@@ -24,7 +24,7 @@ public sealed partial class StudioWindow
         () => false,
         boundary =>
     {
-        if ( _rendering || buffer.Error is not null || buffer.ReadOnly || editor.SelectionLength > 0 || !Views.IsCurrent( buffer, editor ) ||
+        if ( _rendering.Suppressed || buffer.Error is not null || buffer.ReadOnly || editor.SelectionLength > 0 || !Views.IsCurrent( buffer, editor ) ||
             !State.Autocorrect.AcceptsBoundary( boundary ) || State.AutocorrectRules.Count == 0 )
             return false;
         var fallback = Session.BookFor( buffer.Side )?.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value;
@@ -41,7 +41,7 @@ public sealed partial class StudioWindow
             () => DesignCompositionActive( editor ),
             boundary =>
         {
-            if ( _rendering || buffer.Error is not null || buffer.ReadOnly || editor.IsReadOnly || editor.SelectionStart != editor.SelectionEnd )
+            if ( _rendering.Suppressed || buffer.Error is not null || buffer.ReadOnly || editor.IsReadOnly || editor.SelectionStart != editor.SelectionEnd )
                 return false;
             var text = editor.Text ?? "";
             var fallback = Session.BookFor( buffer.Side )?.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value;

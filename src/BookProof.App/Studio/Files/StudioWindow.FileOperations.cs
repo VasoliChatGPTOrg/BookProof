@@ -50,7 +50,7 @@ public sealed partial class StudioWindow
             return;
         void Update()
         {
-            if ( !_optimizingStyles && !_applyingDraftStyles )
+            if ( !_optimizingStyles.Suppressed && !_applyingDraftStyles.Suppressed )
             {
                 BackgroundStyleTask = QueueDraftStylesAsync();
             }
@@ -363,8 +363,7 @@ public sealed partial class StudioWindow
     {
         using var inputs = _inputGate.Lock( DocumentHost, LeftHost, InspectorHost );
         RetireLiveWorkspace();
-        _restoringToolLayout = true;
-        try
+        using ( _restoringToolLayout.Enter() )
         {
             adopt();
             var savedTools = State.ToolLayout;
@@ -397,10 +396,6 @@ public sealed partial class StudioWindow
             }
 
             finish();
-        }
-        finally
-        {
-            _restoringToolLayout = false;
         }
     }
 
@@ -511,7 +506,7 @@ public sealed partial class StudioWindow
         }
     }
 
-    private bool _openingFileBlock;
+    private readonly SuppressionScope _openingFileBlock = new();
 
     internal Task FileBlockNavigationTask { get; private set; } = Task.CompletedTask;
 
@@ -522,9 +517,9 @@ public sealed partial class StudioWindow
     private async Task ShowFileBlockCoreAsync( string reason )
     {
         GlobalStatus.Text = reason;
-        if ( _openingFileBlock || _executing && _commandRouter.CurrentId != "show-blocking-error" || _closed || FileWriteInProgress )
+        if ( _openingFileBlock.Suppressed || _executing && _commandRouter.CurrentId != "show-blocking-error" || _closed || FileWriteInProgress )
             return;
-        _openingFileBlock = true;
+        var opening = _openingFileBlock.Enter();
         var session = Session;
         try
         {
@@ -569,7 +564,7 @@ public sealed partial class StudioWindow
         }
         finally
         {
-            _openingFileBlock = false;
+            opening.Dispose();
         }
     }
 

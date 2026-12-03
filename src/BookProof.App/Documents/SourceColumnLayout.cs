@@ -17,7 +17,7 @@ internal sealed class SourceColumnLayout : IDisposable
     private readonly List<ColumnDefinition> _columns = [];
     private readonly Action<IReadOnlyList<double>> _weightsChanged;
     private readonly double _dividerWidth, _minimumWidth, _preferredMinimum;
-    private bool _balancing;
+    private readonly SuppressionScope _balancing = new();
 
     internal Grid Grid { get; } = new()
     {
@@ -63,17 +63,12 @@ internal sealed class SourceColumnLayout : IDisposable
 
     internal void Balance()
     {
-        _balancing = true;
-        try
+        using ( _balancing.Enter() )
         {
             foreach ( var column in _columns )
             {
                 column.Width = new( 1, GridUnitType.Star );
             }
-        }
-        finally
-        {
-            _balancing = false;
         }
         Remember();
     }
@@ -135,7 +130,7 @@ internal sealed class SourceColumnLayout : IDisposable
 
     private void Remember()
     {
-        if ( _balancing || _columns.Count < 2 || _columns.Any( column => !column.Width.IsStar ) )
+        if ( _balancing.Suppressed || _columns.Count < 2 || _columns.Any( column => !column.Width.IsStar ) )
             return;
         var sum = _columns.Sum( column => column.Width.Value );
         if ( sum > 0 )

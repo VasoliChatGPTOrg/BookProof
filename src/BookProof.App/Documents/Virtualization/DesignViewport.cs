@@ -8,7 +8,9 @@ internal sealed class DesignViewport : IDisposable
     private readonly DocumentFlowPanel _flow;
     private readonly ScrollViewer _scroll;
     private readonly double _overscan;
-    private bool _queued, _refreshing, _disposed;
+    private bool _queued;
+    private readonly SuppressionScope _refreshing = new();
+    private bool _disposed;
     private Vector _offset;
     private Size _viewport, _extent;
 
@@ -31,7 +33,7 @@ internal sealed class DesignViewport : IDisposable
 
     private void Queue()
     {
-        if ( _queued || _disposed || _refreshing )
+        if ( _queued || _disposed || _refreshing.Suppressed )
             return;
         _queued = true;
         Dispatcher.UIThread.Post( () =>
@@ -59,8 +61,7 @@ internal sealed class DesignViewport : IDisposable
             .ToArray();
         var anchor = positions.FirstOrDefault( item => item.Top + item.Block.Bounds.Height >= top );
         var changed = false;
-        _refreshing = true;
-        try
+        using ( _refreshing.Enter() )
         {
             foreach ( var ( block, y ) in positions )
             {
@@ -88,10 +89,6 @@ internal sealed class DesignViewport : IDisposable
             _offset = _scroll.Offset;
             _viewport = _scroll.Viewport;
             _extent = _scroll.Extent;
-        }
-        finally
-        {
-            _refreshing = false;
         }
     }
 

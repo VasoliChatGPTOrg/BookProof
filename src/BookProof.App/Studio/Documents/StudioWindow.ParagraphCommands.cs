@@ -17,7 +17,7 @@ public sealed partial class StudioWindow
     };
 
     private readonly TextBlock _paragraphLanguageControl = Text( InspectorPanel.NoValue );
-    private bool _showingParagraphTag;
+    private readonly SuppressionScope _showingParagraphTag = new();
 
     private IEnumerable<Control> AlignmentControls => AlignmentCommands.SelectMany( entry => Commands.GetValueOrDefault( entry.Command ) ?? [] );
 
@@ -41,7 +41,7 @@ public sealed partial class StudioWindow
         Avalonia.Automation.AutomationProperties.SetName( _paragraphTagChoice, UiText.ChangeParagraphTag );
         _paragraphTagChoice.SelectionChanged += ( _, _ ) =>
         {
-            if ( !_showingParagraphTag && _paragraphTagChoice.SelectedItem is string tag )
+            if ( !_showingParagraphTag.Suppressed && _paragraphTagChoice.SelectedItem is string tag )
             {
                 _paragraphTagChoice.AfterDropDownCloses( async () =>
                 {
@@ -88,17 +88,12 @@ public sealed partial class StudioWindow
     /// <summary>Shows the paragraph's tag in the tag choice and the inspected element's language, which it inherits when it has none.</summary>
     private void ShowParagraphIdentity( IElement? paragraph, IElement? inspected, bool editable )
     {
-        _showingParagraphTag = true;
-        try
+        using ( _showingParagraphTag.Enter() )
         {
             _paragraphTagChoice.SelectedItem = paragraph?.LocalName is { } tag && HtmlGrammar.StyleBlocks.Contains( tag ) ? tag : null;
             _paragraphTagChoice.IsEnabled = editable;
             _homeBlock.SelectedItem = _paragraphTagChoice.SelectedItem;
             _homeBlock.IsEnabled = editable;
-        }
-        finally
-        {
-            _showingParagraphTag = false;
         }
         _paragraphLanguageControl.Text = EffectiveLanguage( inspected ) ?? InspectorPanel.NoValue;
     }

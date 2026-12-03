@@ -204,15 +204,9 @@ public sealed partial class StudioWindow
             if ( focus && Views[ buffer.Side ].TryGetDesignBlock( ( buffer.Path, index ), out var target ) &&
                 EditableDesignParagraph.DisplayOf( target ) is { } display )
             {
-                var restoring = _restoringLocations;
-                _restoringLocations = true;
-                try
+                using ( _restoringLocations.Enter() )
                 {
                     display.Focus();
-                }
-                finally
-                {
-                    _restoringLocations = restoring;
                 }
             }
         }

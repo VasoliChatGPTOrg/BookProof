@@ -28,7 +28,7 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
     private readonly Button _save, _addGroup, _addCommand, _moveUp, _moveDown, _remove, _undoButton;
     private CustomWorkspace _workspace;
     private RibbonEntry? _selected;
-    private bool _showing;
+    private readonly SuppressionScope _showing = new();
 
     internal WorkspaceDesignerDialog( WorkspaceDesignRequest request )
     {
@@ -87,7 +87,7 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
 
         _structure.SelectionChanged += ( _, _ ) =>
         {
-            if ( _showing )
+            if ( _showing.Suppressed )
                 return;
             _selected = ( _structure.SelectedItem as DialogOption<RibbonEntry> )?.Value;
             ShowDesign();
@@ -174,7 +174,7 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
 
     private void Change( CustomWorkspace? changed )
     {
-        if ( !_showing && changed is not null )
+        if ( !_showing.Suppressed && changed is not null )
         {
             Edit( () => ( changed, _selected ) );
         }
@@ -183,7 +183,7 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
     /// <summary>Applies an edit when it applies, remembering the definition before it for Undo.</summary>
     private void Edit( Func<( CustomWorkspace Workspace, RibbonEntry? Selected )?> edit )
     {
-        if ( _showing || edit() is not { } done || ReferenceEquals( done.Workspace, _workspace ) || done.Workspace == _workspace )
+        if ( _showing.Suppressed || edit() is not { } done || ReferenceEquals( done.Workspace, _workspace ) || done.Workspace == _workspace )
             return;
         _undo.Push( ( _workspace, _selected ) );
         ( _workspace, _selected ) = done;
@@ -213,8 +213,7 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
     /// <summary>Shows the definition: its tabs, groups and placements as an indented list, the selected entry's fields and what each button can do now.</summary>
     private void ShowDesign()
     {
-        _showing = true;
-        try
+        using ( _showing.Enter() )
         {
             var rows = new List<DialogOption<RibbonEntry>>();
             for ( var tab = 0; tab < _workspace.Ribbons.Length; tab ++ )
@@ -265,10 +264,6 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
             _moveUp.IsEnabled = _selected is { } up && CustomRibbonEditing.Move( _workspace, up, - 1 ) is not null;
             _moveDown.IsEnabled = _selected is { } down && CustomRibbonEditing.Move( _workspace, down, 1 ) is not null;
             _undoButton.IsEnabled = _undo.Count > 0;
-        }
-        finally
-        {
-            _showing = false;
         }
 
         Validate();

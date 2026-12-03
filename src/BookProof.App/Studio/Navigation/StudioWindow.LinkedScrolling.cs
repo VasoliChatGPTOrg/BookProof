@@ -22,7 +22,7 @@ public sealed partial class StudioWindow
     {
         var view = State.ViewFor( side, path );
         view.ActiveSubview = renderer;
-        if ( _rendering || _restoringLocations )
+        if ( _rendering.Suppressed || _restoringLocations.Suppressed )
             return;
         _bookRevealReads.Remove( side );
         view.Editor = HasSplit( side, path ) ? EditorView.Split : renderer;
@@ -58,8 +58,7 @@ public sealed partial class StudioWindow
             return;
         var model = SourceLocationModel( buffer );
         var length = model.Blocks[ block ].TextContent.Length;
-        _restoringLocations = true;
-        try
+        using ( _restoringLocations.Enter() )
         {
             if ( from == EditorView.Code )
             {
@@ -70,17 +69,13 @@ public sealed partial class StudioWindow
                 FollowDesignInCode( reading, buffer, model, target, length );
             }
         }
-        finally
-        {
-            _restoringLocations = false;
-        }
     }
 
     /// <summary>Linked scrolling follows only the active source's healthy Split while no render, restore, write or selected-change move runs.</summary>
     private bool CanFollowSplitViewport( DocumentLocation location )
     {
         var side = location.Side;
-        if ( _rendering || _restoringLocations || _capturingWorkspaceReading || _closed || FileWriteInProgress || _pdfFocused || State.ActiveSide != side || !State.IsSplitScrollLinked( side ) || !HasSplit( side, location.Path ) )
+        if ( _rendering.Suppressed || _restoringLocations.Suppressed || _capturingWorkspaceReading.Suppressed || _closed || FileWriteInProgress || _pdfFocused || State.ActiveSide != side || !State.IsSplitScrollLinked( side ) || !HasSplit( side, location.Path ) )
             return false;
         if ( !SelectedChangeTask.IsCompleted && _changeWork.IsRunning )
             return false;

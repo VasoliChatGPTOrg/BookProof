@@ -13,7 +13,8 @@ internal sealed class ProblemsPanel : ToolPanel
     private readonly Button _open;
     private readonly TextBlock _counts;
     private ValidationCheck _check = new();
-    private bool _hasRevision, _setting;
+    private bool _hasRevision;
+    private readonly SuppressionScope _setting = new();
 
     private sealed record SeverityFilter( string Caption, FindingLevel? Level )
     {
@@ -69,7 +70,7 @@ internal sealed class ProblemsPanel : ToolPanel
         AutomationProperties.SetName( filter, UiText.FilterValidationProblemsBySeverity );
         filter.SelectionChanged += ( _, _ ) =>
         {
-            if ( !_setting )
+            if ( !_setting.Suppressed )
             {
                 filter.AfterDropDownCloses( Render );
             }
@@ -102,7 +103,7 @@ internal sealed class ProblemsPanel : ToolPanel
         _open.Click += ( _, _ ) => Navigate();
         _list.SelectionChanged += ( _, _ ) =>
         {
-            if ( !_setting )
+            if ( !_setting.Suppressed )
             {
                 _open.IsEnabled = _list.SelectedItem is InspectionRow { Source: not null };
             }
@@ -173,8 +174,7 @@ internal sealed class ProblemsPanel : ToolPanel
         var selected = _list.SelectedItem as InspectionRow;
         var level = ( _filter.SelectedItem as SeverityFilter )?.Level;
         var rows = _check.Issues.Where( row => level is null || row.Level == level ).OrderBy( row => row.Level ).ToArray();
-        _setting = true;
-        try
+        using ( _setting.Enter() )
         {
             _list.SelectedItem = null;
             _list.ItemsSource = rows;
@@ -182,10 +182,6 @@ internal sealed class ProblemsPanel : ToolPanel
             _open.IsEnabled = _list.SelectedItem is InspectionRow { Source: not null };
             _counts.Text = ValidationStatusText.ProblemCounts( _check, _hasRevision );
             AutomationProperties.SetName( _counts, _counts.Text );
-        }
-        finally
-        {
-            _setting = false;
         }
     }
 }

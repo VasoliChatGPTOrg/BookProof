@@ -121,8 +121,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Docking.cs",
-    "tokens": 45,
-    "code": "== L ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenBooks ( NavigationBook ( ) , NavigationBook ( ) ) ; Execute ( studio , L , L ) ; var"
+    "tokens": 44,
+    "code": "L ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenBooks ( NavigationBook ( ) , NavigationBook ( ) ) ; Execute ( studio , L , L ) ; var"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Docking.cs",
@@ -146,8 +146,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Docking.cs",
-    "tokens": 43,
-    "code": "== L ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenBooks ( NavigationBook ( ) , NavigationBook ( ) ) ; Execute ( studio , L ) ; var"
+    "tokens": 41,
+    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenBooks ( NavigationBook ( ) , NavigationBook ( ) ) ; Execute ( studio , L ) ; var"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Docking.cs",

@@ -12,7 +12,7 @@ public sealed partial class StudioWindow
     private TabItem[] _contextTabs = [];
     private readonly Button _tabOverflow = new();
     private readonly Dictionary<TabItem, double> _tabWidths = [];
-    private bool _fittingHeader;
+    private readonly SuppressionScope _fittingHeader = new();
 
     private void ConfigureRibbonTitleBar()
     {
@@ -111,10 +111,9 @@ public sealed partial class StudioWindow
 
     private void FitRibbonHeader()
     {
-        if ( _fittingHeader || Ribbon.Items.Count == 0 )
+        if ( _fittingHeader.Suppressed || Ribbon.Items.Count == 0 )
             return;
-        _fittingHeader = true;
-        try
+        using ( _fittingHeader.Enter() )
         {
             var available = ClientSize.Width > 0 ? ClientSize.Width : Width;
             var actionWidth = _compactingActions.FirstOrDefault()?.Parent is Control actions ? actions.Bounds.Width : 0;
@@ -151,10 +150,6 @@ public sealed partial class StudioWindow
                 }
             }
             _tabOverflow.IsVisible = tabs.Any( tab => !tab.IsVisible );
-        }
-        finally
-        {
-            _fittingHeader = false;
         }
     }
 

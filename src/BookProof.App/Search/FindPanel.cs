@@ -30,7 +30,7 @@ internal sealed class FindPanel : ToolPanel
     private readonly Button _optionsButton, _previous, _next;
     private readonly TextBlock _status;
     private readonly Expander _replacementTools;
-    private bool _settingResults;
+    private readonly SuppressionScope _settingResults = new();
 
     internal ListBox Results { get; }
 
@@ -149,7 +149,7 @@ internal sealed class FindPanel : ToolPanel
 
         Results.SelectionChanged += async ( _, _ ) =>
         {
-            if ( !_settingResults )
+            if ( !_settingResults.Suppressed )
             {
                 await execute( "find-selected" );
             }
@@ -198,15 +198,10 @@ internal sealed class FindPanel : ToolPanel
 
     internal void ShowResults( FindPanelResult[] results, string status, string? detail = null )
     {
-        _settingResults = true;
-        try
+        using ( _settingResults.Enter() )
         {
             Results.ItemsSource = results;
             Results.SelectedIndex = - 1;
-        }
-        finally
-        {
-            _settingResults = false;
         }
         _status.Text = status;
         AutomationProperties.SetName( _status, status );
@@ -218,14 +213,9 @@ internal sealed class FindPanel : ToolPanel
     {
         if ( Results.ItemCount == 0 )
             return false;
-        _settingResults = true;
-        try
+        using ( _settingResults.Enter() )
         {
             Results.SelectedIndex = Results.SelectedIndex < 0 ? ( direction < 0 ? Results.ItemCount - 1 : 0 ) : ( Results.SelectedIndex + direction + Results.ItemCount ) % Results.ItemCount;
-        }
-        finally
-        {
-            _settingResults = false;
         }
         return true;
     }

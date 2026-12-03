@@ -47,7 +47,7 @@ public sealed partial class StudioWindow
     /// <summary>The reader scrolled another page under the reading line: it becomes the shown page and leads locked synchronization.</summary>
     private void ShowContinuousPdfPage( int page )
     {
-        if ( page == Session.Project.PdfPage || _restoringPdf )
+        if ( page == Session.Project.PdfPage || _restoringPdf.Suppressed )
             return;
         Session.ShowPdfPage( page );
         Session.Touch();
@@ -68,9 +68,7 @@ public sealed partial class StudioWindow
     /// <summary>Moves the continuous column to the shown page, as rendering one page does in the single-page view.</summary>
     private void ShowShownPageContinuously( PdfContinuousView view, int page )
     {
-        var restoring = _restoringPdf;
-        _restoringPdf = true;
-        try
+        using ( _restoringPdf.Enter() )
         {
             var fraction = State.PdfView.Page == page ? State.PdfView.ViewportY : 0;
             State.PdfView.Page = page;
@@ -79,10 +77,6 @@ public sealed partial class StudioWindow
             {
                 _livePdfPageInput.Value = page;
             }
-        }
-        finally
-        {
-            _restoringPdf = restoring;
         }
 
         QueuePositionStatus();

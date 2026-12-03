@@ -34,7 +34,7 @@ public sealed partial class StudioWindow
         Describe( _homeBlock, UiText.ChangeParagraphTag );
         _homeBlock.SelectionChanged += ( _, _ ) =>
         {
-            if ( !_showingParagraphTag && _homeBlock.SelectedItem is string tag )
+            if ( !_showingParagraphTag.Suppressed && _homeBlock.SelectedItem is string tag )
             {
                 _homeBlock.AfterDropDownCloses( async () => await ExecuteAsync( ParagraphTagPrefix + tag ) );
             }
