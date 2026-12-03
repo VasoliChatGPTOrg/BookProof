@@ -987,6 +987,12 @@
   <Style Selector="Window.studio StackPanel.studio-print-setting">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.PrintSettings.FieldLineGap}" />
   </Style>
+  <Style Selector="Window.studio StackPanel.studio-paper-picker">
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.PrintSettings.FieldLineGap}" />
+  </Style>
+  <Style Selector="Window.studio Grid.studio-paper-picker-line">
+    <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.PrintSettings.Gap}" />
+  </Style>
   <Style Selector="Window.studio TextBox.studio-print-setting-long">
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.PrintSettings.LongTextMinHeight}" />
     <Setter Property="MaxHeight" Value="{DynamicResource Studio.Layout.PrintSettings.LongTextMaxHeight}" />

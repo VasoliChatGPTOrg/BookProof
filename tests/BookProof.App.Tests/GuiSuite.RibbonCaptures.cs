@@ -26,6 +26,7 @@ internal sealed partial class GuiSuite
         CaptureRibbonSurfaces( output );
         CaptureRibbonTabs();
         CaptureReferenceImport();
+        CapturePrintPageSetup();
         _captureReport.Save();
         return failed == 0 ? 0 : 1;
     }
@@ -55,6 +56,24 @@ internal sealed partial class GuiSuite
                 InvokeTextDialogButton( dialog, UiText.Cancel, importing );
             }
         }
+        studio.CloseTestSession();
+    } );
+
+    private void CapturePrintPageSetup() => Test( "The print inspector's page setup with its paper and device pickers renders in each application theme",
+        () =>
+    {
+        var report = _captureReport ?? throw new InvalidOperationException( "Print settings captures need a capture report." );
+        var studio = OpenDemoDesign();
+        Execute( studio, "workspace-print", "print-paper" );
+        foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ) )
+        {
+            studio.PrintSettings.Reveal( PrintSettingCategory.PageSetup );
+            studio.PrintSettings.PaperPickerOf( "paper" )!.Root.BringIntoView();
+            Dispatcher.UIThread.RunJobs();
+            studio.UpdateLayout();
+            report.Add( studio, "print-page-setup-" + theme, "inspector", theme );
+        }
+
         studio.CloseTestSession();
     } );
 

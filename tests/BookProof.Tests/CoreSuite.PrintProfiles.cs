@@ -7,19 +7,6 @@ internal sealed partial class CoreSuite
 {
     private async Task PrintProfileChecks()
     {
-        static string Refusal( Action action )
-        {
-            try
-            {
-                action();
-                return "";
-            }
-            catch ( InvalidDataException refused )
-            {
-                return refused.Message;
-            }
-        }
-
         await Test( "The print setting registry lists every V17 setting once with a default it accepts itself",
             () =>
         {
@@ -50,9 +37,9 @@ internal sealed partial class CoreSuite
                 && PrintProfiles.Modified( same ).SequenceEqual( [ "gutter" ] ) && !PrintProfiles.States( empty, "gutter" ),
                 "An explicit zero is not told from an inherited setting, or an edit changed the profile it started from" );
 
-            Check( Refusal( () => PrintProfiles.Set( empty, "gutter", Of( 50.5m ) ) ) == ErrorText.Format( ErrorText.PrintSettingValueNotAccepted, "gutter", "50.5" )
-                && Refusal( () => PrintProfiles.Set( empty, "gutter", Of( "4" ) ) ).Length > 0 && Refusal( () => PrintProfiles.Set( empty, "orientation", Of( "sideways" ) ) ).Length > 0
-                && Refusal( () => PrintProfiles.Set( empty, "extraCss", Of( new string( 'x', PrintSettingDefinition.MaximumTextLength + 1 ) ) ) ).Length > 0,
+            Check( SetRefusal( empty, "gutter", Of( 50.5m ) ) == ErrorText.Format( ErrorText.PrintSettingValueNotAccepted, "gutter", "50.5" )
+                && SetRefusal( empty, "gutter", Of( "4" ) ).Length > 0 && SetRefusal( empty, "orientation", Of( "sideways" ) ).Length > 0
+                && SetRefusal( empty, "extraCss", Of( new string( 'x', PrintSettingDefinition.MaximumTextLength + 1 ) ) ).Length > 0,
                 "A value outside the range, of the wrong kind, outside the choices or too long was stated" );
 
             var typed = PrintProfiles.Set( PrintProfiles.Set( same, "font", Of( "Arial" ) ), "hyphenation", Of( true ) );
@@ -91,7 +78,7 @@ internal sealed partial class CoreSuite
             Check( PrintSettingResolver.Resolve( own, margin, document: Of( "page-rule" ) ) == new ResolvedPrintSetting( Of( "narrow" ), PrintSettingOrigin.Profile )
                 && PrintSettingResolver.Resolve( handed, margin, document: Of( "page-rule" ) ) == new ResolvedPrintSetting( Of( "page-rule" ), PrintSettingOrigin.Document )
                 && PrintSettingResolver.Resolve( handed, margin ) == new ResolvedPrintSetting( Of( "narrow" ), PrintSettingOrigin.Profile )
-                && PrintSettingResolver.Resolve( sized, paper, document: Of( "A4" ), device: Of( "Kindle" ) ) == new ResolvedPrintSetting( Of( "Kindle" ), PrintSettingOrigin.Device ),
+                && PrintSettingResolver.Resolve( sized, paper, document: Of( "A4" ), device: Of( "custom:90000x120000" ) ) == new ResolvedPrintSetting( Of( "custom:90000x120000" ), PrintSettingOrigin.Device ),
                 "A hand-over toggle did not let the document or the device decide, or decided without a value" );
             return Task.CompletedTask;
         } );
@@ -108,6 +95,8 @@ internal sealed partial class CoreSuite
                     PrintSettingKind.Toggle => Of( !definition.Default.Flag ),
                     PrintSettingKind.Number => Of( definition.Maximum ),
                     PrintSettingKind.Choice => Of( definition.Choices[ ^ 1 ] ),
+                    PrintSettingKind.Paper => Of( "custom:123456x234567" ),
+                    PrintSettingKind.Device => Of( "kindle_pw" ),
                     _ => Of( definition.Key + " \"quoted\" ž" )
                 };
                 profile = PrintProfiles.Set( profile, definition.Key, value );
@@ -183,4 +172,21 @@ internal sealed partial class CoreSuite
             return Task.CompletedTask;
         } );
     }
+
+    /// <summary>The message a print model operation is refused with, or an empty text when it is accepted.</summary>
+    private static string Refusal( Action action )
+    {
+        try
+        {
+            action();
+            return "";
+        }
+        catch ( InvalidDataException refused )
+        {
+            return refused.Message;
+        }
+    }
+
+    /// <summary>The message stating <paramref name="value"/> in <paramref name="profile"/> is refused with, or an empty text.</summary>
+    private static string SetRefusal( PrintProfile profile, string key, PrintSettingValue value ) => Refusal( () => PrintProfiles.Set( profile, key, value ) );
 }

@@ -1736,4 +1736,7 @@ POSLE
   <data name="TooManyPrintProfiles" xml:space="preserve">
     <value>Može se čuvati najviše {0} profila štampe.</value>
   </data>
+  <data name="ThePaperSizeIsOutsideTheLimits" xml:space="preserve">
+    <value>Sopstveni format papira mora imati ivice od {0} mm do {1} mm.</value>
+  </data>
 </root>

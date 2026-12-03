@@ -32,7 +32,7 @@ public sealed partial class StudioWindow
 
     private PrintSettingsPanel BuildPrintSettings()
     {
-        var panel = new PrintSettingsPanel( _names );
+        var panel = new PrintSettingsPanel( _names, _runtime.PaperFavorites );
         panel.Edited += KeepPrintProfile;
         return panel;
     }

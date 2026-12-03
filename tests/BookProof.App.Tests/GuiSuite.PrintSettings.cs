@@ -139,4 +139,76 @@ internal sealed partial class GuiSuite
         Check( Untouched() && studio.Session.Buffers.Count( buffer => buffer.Modified ) == 1, "A print setting changed a book or a draft" );
         studio.CloseTestSession();
     } );
+
+    private void PaperAndDevicePickers() => Test( "The paper pickers search the catalog, list favorites first and take custom sizes in the profile unit, and the device pickers offer each device in its role",
+        () =>
+    {
+        var ( studio, booksPreserved, store, draft ) = OpenWithoutPreference( Shell.Panels.PaperFavorites.SettingsFileName );
+        var panel = studio.PrintSettings;
+        PrintSettingValue Value( string key ) => PrintProfiles.Value( panel.Profile, key );
+        Execute( studio, "workspace-print" );
+        panel.Reveal( PrintSettingCategory.PageSetup );
+        var paper = panel.PaperPickerOf( "paper" )!;
+
+        // The trim picker lists the whole catalog with the inherited A5 chosen, and states nothing until a format is picked.
+        Check( paper.Listed.Count == PaperCatalog.All.Length && ( paper.Formats.SelectedItem as ViewChoice<string> )?.Value == "A5"
+            && paper.CustomWidth.Value == 148 && paper.CustomHeight.Value == 210 && !PrintProfiles.States( panel.Profile, "paper" ),
+            "The paper picker does not start from the inherited A5: " + string.Join( ", ", paper.Listed.Take( 3 ) ) );
+        Check( panel.StateOf( "paper" ) == UiText.Format( UiText.PrintSettingStateInherited, "A5" ), "The inherited paper is not named: " + panel.StateOf( "paper" ) );
+
+        // A search by typed dimensions narrows the list and keeps the chosen format; picking a found one states it.
+        paper.Search.Text = "8,5 x 11";
+        Dispatcher.UIThread.RunJobs();
+        Check( paper.Listed.SequenceEqual( [ "A5", "Letter" ] ) && !PrintProfiles.States( panel.Profile, "paper" ), "The search did not find Letter by its inches: " + string.Join( ", ", paper.Listed ) );
+        paper.Formats.SelectedItem = paper.Formats.Items.OfType<ViewChoice<string>>().Single( choice => choice.Value == "Letter" );
+        Check( Value( "paper" ).Text == "Letter" && paper.CustomWidth.Value == 215.9m, "Picking Letter did not state it: " + Value( "paper" ) );
+
+        // A favorite is saved for every picker and listed first; a historical format says so.
+        paper.Search.Text = "";
+        Dispatcher.UIThread.RunJobs();
+        paper.Favorite.IsChecked = true;
+        Check( File.Exists( store ) && paper.Listed[ 0 ] == "Letter" && studio.PrintSettings.PaperPickerOf( "paper" ) == paper
+            && ( ( ViewChoice<string> ) paper.Formats.Items[ 0 ]! ).Caption.StartsWith( UiText.Format( UiText.PaperListedFavorite, "" ), StringComparison.Ordinal ),
+            "The favorite was not saved and listed first" );
+        panel.Reveal( PrintSettingCategory.SheetAndBinding );
+        var sheet = panel.PaperPickerOf( "sheetPaper" )!;
+        Check( sheet.Listed[ 0 ] == "Letter" && sheet.Formats.Items.OfType<ViewChoice<string>>().Single( choice => choice.Value == "C5" ).Caption
+                == UiText.Format( UiText.PaperListedHistorical, "C5", UiText.Format( UiText.PaperSize, 162m, 229m, "mm" ), "ISO 269" ),
+            "The sheet picker does not share the favorites or label a historical format" );
+        sheet.Formats.SelectedItem = sheet.Formats.Items.OfType<ViewChoice<string>>().Single( choice => choice.Value == "Letter" );
+        sheet.Favorite.IsChecked = false;
+        Check( sheet.Listed.SequenceEqual( PaperCatalog.All.Select( format => format.Id ) ) && Value( "sheetPaper" ).Text == "Letter", "Removing the favorite did not return the catalog order" );
+
+        // Custom dimensions are typed in the profile unit and stored in micrometers; a size the catalog has gives that format.
+        panel.Reveal( PrintSettingCategory.PageSetup );
+        ( ( ComboBox ) panel.Editor( "unit" )! ).SelectedItem = ( ( ComboBox ) panel.Editor( "unit" )! ).Items.OfType<ViewChoice<string>>().Single( choice => choice.Value == "in" );
+        panel.Show( panel.Profile );
+        paper = panel.PaperPickerOf( "paper" )!;
+        Check( paper.CustomWidth.Value == 8.5m && paper.CustomHeight.Value == 11m, "The custom fields do not show Letter in inches" );
+        paper.CustomWidth.Value = 6.5m;
+        paper.CustomHeight.Value = 9.5m;
+        Check( Value( "paper" ).Text == "Letter", "Typing a dimension stated the paper before it was applied" );
+        paper.ApplyCustom.RaiseEvent( new( Button.ClickEvent ) );
+        Check( Value( "paper" ).Text == "custom:165100x241300" && PaperCatalog.Resolve( Value( "paper" ).Text ) is { IsCustom: true }
+            && ( paper.Formats.SelectedItem as ViewChoice<string> )?.Caption == UiText.Format( UiText.PaperCustomName, UiText.Format( UiText.PaperSize, 6.5m, 9.5m, "in" ) ) && !paper.Favorite.IsEnabled,
+            "The custom size was not stored in micrometers: " + Value( "paper" ) );
+        paper.CustomWidth.Value = 8.27m;
+        paper.CustomHeight.Value = 11.69m;
+        paper.ApplyCustom.RaiseEvent( new( Button.ClickEvent ) );
+        Check( Value( "paper" ).Text.StartsWith( "custom:", StringComparison.Ordinal ), "A rounded inch size was taken for A4" );
+
+        // The device pickers list input devices for the input profile and output devices for the output profile.
+        var input = ( ComboBox ) panel.Editor( "inputProfile" )!;
+        var output = ( ComboBox ) panel.Editor( "outputProfile" )!;
+        string[] Offered( ComboBox picker ) => [ .. picker.Items.OfType<ViewChoice<string>>().Select( choice => choice.Value ) ];
+        Check( Offered( input ).SequenceEqual( DeviceProfileCatalog.Inputs.Select( device => device.Id ) ) && Offered( output ).SequenceEqual( DeviceProfileCatalog.Outputs.Select( device => device.Id ) )
+            && ( input.SelectedItem as ViewChoice<string> )?.Value == "default",
+            "The device pickers do not offer the devices of their role" );
+        output.SelectedItem = output.Items.OfType<ViewChoice<string>>().Single( choice => choice.Value == "kindle_pw" );
+        Check( Value( "outputProfile" ).Text == "kindle_pw" && Value( "paper" ).Text.StartsWith( "custom:", StringComparison.Ordinal ) && PrintPageSizes.Trim( panel.Profile ).Origin == PrintSettingOrigin.Profile,
+            "Choosing an output device changed the trim without a device-sized document" );
+
+        Check( studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && booksPreserved(), "A paper or device choice changed a book or a draft" );
+        studio.CloseTestSession();
+    } );
 }

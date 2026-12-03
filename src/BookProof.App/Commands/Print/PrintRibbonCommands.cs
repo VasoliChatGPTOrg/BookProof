@@ -59,7 +59,10 @@ internal static class PrintRibbonCommands
         {
             Handled = true
         },
-        new( "print-paper", UiText.PrintCommandPaper, "print-paper", 445, UiText.PrintLabelPaper ),
+        new( "print-paper", UiText.PrintCommandPaper, "print-paper", 445, UiText.PrintLabelPaper )
+        {
+            Field = "paper"
+        },
         new( "print-margins", UiText.PrintCommandMargins, "print-margins", 416 ),
         new( "print-orientation", UiText.PrintCommandOrientation, "print-orientation", 444 )
         {

@@ -178,7 +178,7 @@ store a value. The optional Validation ribbon is [#470](https://github.com/Vasol
 | Page Layout / Profile | `print-profile-new` | New print profile | Works on the project print profile | [#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444) |
 | Page Layout / Profile | `print-profile-duplicate` | Duplicate print profile | Works on the project print profile | [#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444) |
 | Page Layout / Profile | `print-profile-export` | Export print profile | Works on the project print profile | [#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444) |
-| Page Layout / Page setup | `print-paper` | Paper size | Missing: notice names the issue | [#445](https://github.com/VasoliChatGPTOrg/BookProof/issues/445) |
+| Page Layout / Page setup | `print-paper` | Paper size | Reveals and focuses the paper picker in the Print inspector | [#445](https://github.com/VasoliChatGPTOrg/BookProof/issues/445) |
 | Page Layout / Page setup | `print-margins` | Margins | Missing: notice names the issue | [#416](https://github.com/VasoliChatGPTOrg/BookProof/issues/416) |
 | Page Layout / Page setup | `print-orientation` | Orientation | Reveals and focuses the setting in the Print inspector | [#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444) |
 | Page Layout / Page setup | `print-page-setup` | Advanced page setup | Opens the category in the Print inspector | [#443](https://github.com/VasoliChatGPTOrg/BookProof/issues/443) |
@@ -317,8 +317,14 @@ Ribbon commands bound to a setting in `PrintRibbonCommands` either reveal and fo
 or store a toggle or choice and show it checked. `print-profile-save` keeps the profile with the person's presets
 (`print-profiles.json` beside the other preferences), `print-profile-new` and `print-profile-duplicate` start the
 project on another profile, `print-profile-export` writes the portable file, and `print-profile` offers the kept
-presets and a profile file import that keeps settings of a newer application. Paper and margin presets are plain
-text fields until their dialogs exist (`print-paper`, `print-margins`); transform rules are counted but not yet edited
+presets and a profile file import that keeps settings of a newer application. The trim and sheet papers are chosen
+in a paper picker ([#445](https://github.com/VasoliChatGPTOrg/BookProof/issues/445)): it searches the versioned paper
+catalog by name, alias, standard and typed size in millimeters or inches, lists the person's favorites first
+(`paper-favorites.json` beside the other preferences), labels formats of withdrawn standards as historical, and takes a
+custom size in the profile's unit, stored portrait in whole micrometers. The input and output device pickers offer
+the devices of their role from the device profile catalog. A device sets the trim only while `profileSize` asks for a
+device-sized document, and never changes the sheet or the image resolution. Margin presets are a plain text field
+until their dialog exists (`print-margins`); transform rules are counted but not yet edited
 (`print-text-rules`, `print-css-rules`, `print-html-rules`, `print-add-rule`).
 
 ## Print profile model
@@ -336,5 +342,13 @@ The settings behind the print ribbons and the inspector are one typed model in `
 | Kept presets with replace / keep both, duplicate and remove | `PrintProfileLibrary` | Implemented in Core; storage and the profile commands arrive with the inspector (#443) |
 | View state (previewed page, zoom, page count) | workspace state, never the profile | By construction |
 
-Choice values are invariant tokens (`portrait`, `long-edge`, `pdf-a-2b`); font families and paper names are data. The
-mockup's `meta_*` keys are `metaTitle`, `metaAuthorSort` and so on. Regression: `CoreSuite.PrintProfiles`.
+Choice values are invariant tokens (`portrait`, `long-edge`, `pdf-a-2b`); font families are data. A paper value is a
+catalog identifier (`A5`, `JIS-B5`, `Trade-6x9`) or `custom:<width>x<height>` in whole micrometers between 10 mm and
+5 m, and a device value is a device profile identifier (`kindle_pw`); a profile refuses anything else. The paper
+catalog (`Core/Print/Paper/PaperFormats.json`, version 1, 62 formats) records each format's standard, aliases and
+whether its standard was withdrawn; the device profiles (`DeviceProfiles.json`, 40 profiles) record their source.
+`PaperUnits` converts exactly between micrometers and millimeters, centimeters, inches, points, picas, Didot points
+and ciceros. `PrintPageSizes` resolves the trim (profile, then the book's CSS, then the device only for a
+device-sized document) and the sheet, which never follows a device. The
+mockup's `meta_*` keys are `metaTitle`, `metaAuthorSort` and so on. Regression: `CoreSuite.PrintProfiles`,
+`CoreSuite.PaperCatalog` and `GuiSuite.PrintSettings` "The paper pickers search the catalog…".

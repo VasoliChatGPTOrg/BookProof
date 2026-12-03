@@ -12,11 +12,18 @@ internal sealed class PrintSettingsPanel
     private sealed record Row( Control Editor, TextBlock State, Button Reset );
 
     private readonly Dictionary<string, Row> _rows = new( StringComparer.Ordinal );
+    private readonly Dictionary<string, PaperPicker> _paperPickers = new( StringComparer.Ordinal );
+    private readonly PaperFavorites _paperFavorites;
+    private string _listedQuery = "";
     private readonly StackPanel _fields;
     private readonly SuppressionScope _showing = new();
 
-    internal PrintSettingsPanel( INameScope names )
+    /// <summary>The setting whose unit the paper pickers show and take custom dimensions in.</summary>
+    private const string UnitKey = "unit";
+
+    internal PrintSettingsPanel( INameScope names, PaperFavorites paperFavorites )
     {
+        _paperFavorites = paperFavorites;
         Profile = PrintProfiles.Create( PrintProfiles.NewId(), UiText.PrintProfileDefaultName );
         Search = RegisterControl( names, "StudioPrintSettingsSearch", new TextBox
         {
@@ -55,7 +62,14 @@ internal sealed class PrintSettingsPanel
             Content = UiText.PrintSettingsResetCategory,
             Classes = { "studio-command-surface", "studio-command" }
         } );
-        Search.TextChanged += ( _, _ ) => Render();
+        Search.TextChanged += ( _, _ ) =>
+        {
+            // A text box reports a change after the call that made it, so a search Reveal cleared is reported once it was listed.
+            if ( ListedQuery != _listedQuery )
+            {
+                Render();
+            }
+        };
         ModifiedOnly.IsCheckedChanged += ( _, _ ) => Render();
         Category.SelectionChanged += ( _, _ ) => Render();
         ResetCategory.Click += ( _, _ ) => Edit( PrintProfiles.Reset( Profile, ShownCategory ) );
@@ -92,12 +106,16 @@ internal sealed class PrintSettingsPanel
     /// <summary>Raised with the profile after each edit a setting accepted.</summary>
     internal event Action<PrintProfile>? Edited;
 
+    private string ListedQuery => Search.Text?.Trim() ?? "";
+
     internal PrintSettingCategory ShownCategory => ( Category.SelectedItem as ViewChoice<PrintSettingCategory> )?.Value ?? default;
 
     /// <summary>The settings listed now, in order.</summary>
     internal IReadOnlyList<string> ShownKeys => [ .. _rows.Keys ];
 
     internal Control? Editor( string key ) => _rows.GetValueOrDefault( key )?.Editor;
+
+    internal PaperPicker? PaperPickerOf( string key ) => _paperPickers.GetValueOrDefault( key );
 
     internal string? StateOf( string key ) => _rows.GetValueOrDefault( key )?.State.Text;
 
@@ -124,7 +142,7 @@ internal sealed class PrintSettingsPanel
         if ( key is not null && Editor( key ) is { } editor )
         {
             editor.BringIntoView();
-            editor.Focus();
+            ( PaperPickerOf( key )?.Formats ?? editor ).Focus();
         }
     }
 
@@ -177,13 +195,14 @@ internal sealed class PrintSettingsPanel
             return;
         using ( _showing.Enter() )
         {
-            var query = Search.Text?.Trim() ?? "";
+            var query = _listedQuery = ListedQuery;
             var narrowed = query.Length > 0 || ModifiedOnly.IsChecked == true;
             var listed = PrintSettingRegistry.All
                 .Where( definition => narrowed ? Matches( definition, query ) : definition.Category == ShownCategory )
                 .Where( definition => ModifiedOnly.IsChecked != true || PrintProfiles.IsModified( Profile, definition.Key ) )
                 .ToArray();
             _rows.Clear();
+            _paperPickers.Clear();
             _fields.Children.Clear();
             foreach ( var category in listed.GroupBy( definition => definition.Category ) )
             {
@@ -300,21 +319,16 @@ internal sealed class PrintSettingsPanel
                 };
                 return number;
             case PrintSettingKind.Choice:
-                var choices = definition.Choices.Select( choice => new ViewChoice<string>( choice, PrintSettingText.Choice( definition, choice ) ) ).ToArray();
-                var choice = new ComboBox
-                {
-                    ItemsSource = choices,
-                    SelectedItem = choices.FirstOrDefault( option => option.Value == value.Text ),
-                    HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch
-                };
-                choice.SelectionChanged += ( _, _ ) =>
-                {
-                    if ( choice.SelectedItem is ViewChoice<string> chosen )
-                    {
-                        State( definition, PrintSettingValue.Of( chosen.Value ) );
-                    }
-                };
-                return choice;
+                return ChoiceBox( definition, definition.Choices.Select( choice => new ViewChoice<string>( choice, PrintSettingText.Choice( definition, choice ) ) ), value );
+            case PrintSettingKind.Device:
+                var input = definition.Key == DeviceProfileCatalog.InputSettingKey;
+                var devices = input ? DeviceProfileCatalog.Inputs : DeviceProfileCatalog.Outputs;
+                return ChoiceBox( definition, devices.Select( device => new ViewChoice<string>( device.Id, PrintSettingText.Device( device, input ) ) ), value );
+            case PrintSettingKind.Paper:
+                var unit = PaperUnits.Parse( PrintProfiles.Value( Profile, UnitKey ).Text ) ?? PaperUnit.Millimeter;
+                var paper = new PaperPicker( value.Text, unit, _paperFavorites, stated => State( definition, stated ) );
+                _paperPickers[ definition.Key ] = paper;
+                return paper.Root;
             default:
                 var text = new TextBox
                 {
@@ -331,6 +345,25 @@ internal sealed class PrintSettingsPanel
                 text.TextChanged += ( _, _ ) => State( definition, PrintSettingValue.Of( text.Text ?? "" ) );
                 return text;
         }
+    }
+
+    private ComboBox ChoiceBox( PrintSettingDefinition definition, IEnumerable<ViewChoice<string>> options, PrintSettingValue value )
+    {
+        var choices = options.ToArray();
+        var choice = new ComboBox
+        {
+            ItemsSource = choices,
+            SelectedItem = choices.FirstOrDefault( option => option.Value == value.Text ),
+            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch
+        };
+        choice.SelectionChanged += ( _, _ ) =>
+        {
+            if ( choice.SelectedItem is ViewChoice<string> chosen )
+            {
+                State( definition, PrintSettingValue.Of( chosen.Value ) );
+            }
+        };
+        return choice;
     }
 
     /// <summary>Says where the row's value comes from: inherited with the default, stated, or changed from the default.</summary>

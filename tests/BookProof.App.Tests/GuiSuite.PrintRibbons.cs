@@ -53,10 +53,7 @@ internal sealed partial class GuiSuite
 
         // No engine is behind the ribbons yet: a command only names its issue and changes nothing.
         ResizeStudio( studio, 1440 );
-        foreach ( var id in new[]
-        {
-            "print-paper", "print-margins", "print-text-rules", "print-contents", "print-export-pdf"
-        } )
+        foreach ( var id in new[] { "print-margins", "print-text-rules", "print-contents", "print-export-pdf" } )
         {
             var command = catalog.Single( entry => entry.Id == id );
             Check( studio.SearchCommandsFor( command.Title ).Any( match => match.Id == id ), id + " is not found by its title" );

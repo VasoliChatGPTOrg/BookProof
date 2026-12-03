@@ -1,0 +1,168 @@
+using Avalonia.Controls.Primitives;
+
+namespace Vipl.BookProof.App.Shell.Panels;
+
+/// <summary>
+/// The editor of a paper setting: the catalog narrowed by a search, favorites listed first, and custom dimensions typed
+/// in the profile's unit. It states a value only when a person picks a format or applies a custom size; searching,
+/// marking a favorite and typing dimensions change nothing in the profile.
+/// </summary>
+internal sealed class PaperPicker
+{
+    /// <summary>The step of the custom dimension fields in the profile's unit.</summary>
+    private const decimal CustomSizeIncrement = 1;
+
+    private readonly PaperFavorites _favorites;
+    private readonly PaperUnit _unit;
+    private readonly Action<PrintSettingValue> _state;
+    private readonly SuppressionScope _listing = new();
+    private string _value;
+
+    internal PaperPicker( string value, PaperUnit unit, PaperFavorites favorites, Action<PrintSettingValue> state )
+    {
+        _value = value;
+        _unit = unit;
+        _favorites = favorites;
+        _state = state;
+        Search = new TextBox
+        {
+            PlaceholderText = UiText.PaperPickerSearch
+        };
+        Describe( Search, UiText.PaperPickerSearch );
+        Favorite = new ToggleButton
+        {
+            Content = Glyph( "bookmark" ),
+            Classes = { "studio-command-surface", "studio-icon-command" }
+        };
+        Describe( Favorite, UiText.PaperPickerFavorite );
+        Formats = new ComboBox
+        {
+            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch
+        };
+        Describe( Formats, UiText.PaperPickerFormats );
+        CustomWidth = CustomEdge( UiText.PaperPickerCustomWidth );
+        CustomHeight = CustomEdge( UiText.PaperPickerCustomHeight );
+        ApplyCustom = new Button
+        {
+            Content = UiText.PaperPickerApplyCustom,
+            Classes = { "studio-command-surface", "studio-command" }
+        };
+        var searchLine = new Grid
+        {
+            ColumnDefinitions = new( "*,Auto" ),
+            Classes = { "studio-paper-picker-line" },
+            Children = { Search }
+        };
+        Place( searchLine, Favorite, 0, 1 );
+        var customLine = new Grid
+        {
+            ColumnDefinitions = new( "*,Auto,*,Auto" ),
+            Classes = { "studio-paper-picker-line" },
+            Children = { CustomWidth }
+        };
+        Place( customLine, Text( UiText.PaperPickerBy, "muted" ), 0, 1 );
+        Place( customLine, CustomHeight, 0, 2 );
+        Place( customLine, Text( PaperUnits.Symbol( _unit ), "muted" ), 0, 3 );
+        Root = new StackPanel
+        {
+            Classes = { "studio-paper-picker" },
+            Children = { searchLine, Formats, customLine, ApplyCustom }
+        };
+        List();
+        ShowCustomSize();
+        Search.TextChanged += ( _, _ ) => List();
+        Formats.SelectionChanged += ( _, _ ) => Pick();
+        Favorite.IsCheckedChanged += ( _, _ ) => MarkFavorite();
+        ApplyCustom.Click += ( _, _ ) => StateCustomSize();
+    }
+
+    internal StackPanel Root { get; }
+    internal TextBox Search { get; }
+    internal ToggleButton Favorite { get; }
+    internal ComboBox Formats { get; }
+    internal NumericUpDown CustomWidth { get; }
+    internal NumericUpDown CustomHeight { get; }
+    internal Button ApplyCustom { get; }
+
+    /// <summary>The identifiers listed now, in order.</summary>
+    internal IReadOnlyList<string> Listed => [ .. Formats.Items.OfType<ViewChoice<string>>().Select( choice => choice.Value ) ];
+
+    private NumericUpDown CustomEdge( string name )
+    {
+        var edge = new NumericUpDown
+        {
+            Minimum = PaperUnits.FromMicrometers( PaperCatalog.MinimumEdgeMicrometers, _unit ),
+            Maximum = PaperUnits.FromMicrometers( PaperCatalog.MaximumEdgeMicrometers, _unit ),
+            Increment = CustomSizeIncrement,
+            ShowButtonSpinner = false,
+            MinWidth = 0,
+            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch
+        };
+        Describe( edge, UiText.Format( UiText.LabelWithUnit, name, PaperUnits.Symbol( _unit ) ) );
+        return edge;
+    }
+
+    /// <summary>Lists the formats the search finds, favorites first, and the current format even when the search leaves it out.</summary>
+    private void List()
+    {
+        using ( _listing.Enter() )
+        {
+            var found = PaperCatalog.Search( Search.Text ?? "" )
+                .OrderBy( format => _favorites.Contains( format.Id ) ? 0 : 1 )
+                .ToList();
+            if ( PaperCatalog.Resolve( _value ) is { } current && found.All( format => format.Id != current.Id ) )
+            {
+                found.Insert( 0, current );
+            }
+
+            var choices = found.Select( format => new ViewChoice<string>( format.Id, PrintSettingText.Paper( format, _unit, _favorites.Contains( format.Id ) ) ) ).ToArray();
+            Formats.ItemsSource = choices;
+            Formats.SelectedItem = choices.FirstOrDefault( choice => choice.Value == _value );
+            Favorite.IsChecked = _favorites.Contains( _value );
+            Favorite.IsEnabled = PaperCatalog.Resolve( _value ) is { IsCustom: false };
+        }
+    }
+
+    private void ShowCustomSize()
+    {
+        if ( PaperCatalog.Resolve( _value ) is not { } format )
+            return;
+        CustomWidth.Value = PaperUnits.FromMicrometers( format.WidthMicrometers, _unit );
+        CustomHeight.Value = PaperUnits.FromMicrometers( format.HeightMicrometers, _unit );
+    }
+
+    private void Pick()
+    {
+        if ( _listing.Suppressed || Formats.SelectedItem is not ViewChoice<string> chosen || chosen.Value == _value )
+            return;
+        Choose( chosen.Value );
+    }
+
+    /// <summary>States the typed dimensions: a catalog format when one has them, otherwise a custom size.</summary>
+    private void StateCustomSize()
+    {
+        if ( CustomWidth.Value is not { } width || CustomHeight.Value is not { } height )
+            return;
+        var ( widthMicrometers, heightMicrometers ) = ( PaperUnits.ToMicrometers( width, _unit ), PaperUnits.ToMicrometers( height, _unit ) );
+        if ( PaperCatalog.IsCustomSize( widthMicrometers, heightMicrometers ) )
+        {
+            Choose( PaperCatalog.Custom( widthMicrometers, heightMicrometers ).Id );
+        }
+    }
+
+    private void Choose( string id )
+    {
+        _value = id;
+        List();
+        ShowCustomSize();
+        _state( PrintSettingValue.Of( id ) );
+    }
+
+    private void MarkFavorite()
+    {
+        if ( _listing.Suppressed )
+            return;
+        _favorites.Set( _value, Favorite.IsChecked == true );
+        List();
+    }
+}

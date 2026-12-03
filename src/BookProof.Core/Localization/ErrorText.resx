@@ -1736,4 +1736,7 @@ AFTER
   <data name="TooManyPrintProfiles" xml:space="preserve">
     <value>No more than {0} print profiles can be kept.</value>
   </data>
+  <data name="ThePaperSizeIsOutsideTheLimits" xml:space="preserve">
+    <value>A custom paper size needs edges from {0} mm to {1} mm.</value>
+  </data>
 </root>

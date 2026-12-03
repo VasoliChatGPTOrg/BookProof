@@ -82,12 +82,17 @@ public sealed record PrintSettingDefinition( string Key,
         _ => PrintValueKind.Text
     };
 
-    /// <summary>Whether the profile may hold the value: the right kind, inside the range, one of the choices, of a bounded length.</summary>
+    /// <summary>
+    /// Whether the profile may hold the value: the right kind, inside the range, one of the choices, a catalog paper
+    /// format or custom size, a catalog device, or a text of a bounded length.
+    /// </summary>
     public bool Accepts( PrintSettingValue value ) => value.Kind == ValueKind && Kind switch
     {
         PrintSettingKind.Number => value.Number >= Minimum && value.Number <= Maximum,
         PrintSettingKind.Choice => Choices.Contains( value.Text, StringComparer.Ordinal ),
         PrintSettingKind.Toggle => true,
+        PrintSettingKind.Paper => PaperCatalog.Resolve( value.Text ) is not null,
+        PrintSettingKind.Device => DeviceProfileCatalog.Find( value.Text ) is not null,
         _ => value.Text.Length <= MaximumTextLength
     };
 }

@@ -20,13 +20,7 @@ public static class PrintSettingRegistry
 
     public static IEnumerable<PrintSettingDefinition> In( PrintSettingCategory category ) => All.Where( definition => definition.Category == category );
 
-    private static ImmutableArray<PrintSettingDefinition> Load()
-    {
-        using var table = typeof( PrintSettingRegistry ).Assembly.GetManifestResourceStream( TableResource )
-            ?? throw new InvalidOperationException( "The print setting table is not embedded: " + TableResource );
-        using var parsed = JsonDocument.Parse( table );
-        return [ .. parsed.RootElement.EnumerateArray().Select( Definition ) ];
-    }
+    private static ImmutableArray<PrintSettingDefinition> Load() => EmbeddedTable.Read( TableResource, root => root.EnumerateArray().Select( Definition ).ToImmutableArray() );
 
     private static PrintSettingDefinition Definition( JsonElement row )
     {

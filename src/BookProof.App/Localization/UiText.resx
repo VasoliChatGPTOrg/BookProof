@@ -9498,6 +9498,48 @@ Suggestion: {4}</value>
   <data name="PrintSettingStateChanged" xml:space="preserve">
     <value>Changed from {0}</value>
   </data>
+  <data name="PaperPickerSearch" xml:space="preserve">
+    <value>Find paper by name, standard or size</value>
+  </data>
+  <data name="PaperPickerFavorite" xml:space="preserve">
+    <value>Favorite paper</value>
+  </data>
+  <data name="PaperPickerFormats" xml:space="preserve">
+    <value>Paper format</value>
+  </data>
+  <data name="PaperPickerCustomWidth" xml:space="preserve">
+    <value>Custom width</value>
+  </data>
+  <data name="PaperPickerCustomHeight" xml:space="preserve">
+    <value>Custom height</value>
+  </data>
+  <data name="PaperPickerApplyCustom" xml:space="preserve">
+    <value>Use size</value>
+  </data>
+  <data name="PaperPickerBy" xml:space="preserve">
+    <value>×</value>
+  </data>
+  <data name="PaperCustomName" xml:space="preserve">
+    <value>Custom {0}</value>
+  </data>
+  <data name="PaperListed" xml:space="preserve">
+    <value>{0} · {1} · {2}</value>
+  </data>
+  <data name="PaperListedHistorical" xml:space="preserve">
+    <value>{0} · {1} · {2}, historical</value>
+  </data>
+  <data name="PaperListedFavorite" xml:space="preserve">
+    <value>★ {0}</value>
+  </data>
+  <data name="PaperSize" xml:space="preserve">
+    <value>{0:0.###} × {1:0.###} {2}</value>
+  </data>
+  <data name="DeviceListed" xml:space="preserve">
+    <value>{0} · {1} × {2} px at {3:0.###} ppi</value>
+  </data>
+  <data name="DeviceListedWithoutScreen" xml:space="preserve">
+    <value>{0} · {1:0.###} ppi, no fixed screen</value>
+  </data>
   <data name="PrintSettingsRulesSummary" xml:space="preserve">
     <value>{0} transform rules are stored in the profile. They are edited by the Text, CSS and HTML rule commands (issues #454–#456).</value>
   </data>
