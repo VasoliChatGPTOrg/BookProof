@@ -1697,4 +1697,19 @@ AFTER
   <data name="CompletionVocabularyValueHelp" xml:space="preserve">
     <value>Value this format defines for the attribute</value>
   </data>
+  <data name="ReferenceProviderInvalidResponse" xml:space="preserve">
+    <value>The reference library answered in a form BookProof does not read.</value>
+  </data>
+  <data name="ReferenceProviderLoopbackOnly" xml:space="preserve">
+    <value>The desktop reference library is read only from this computer.</value>
+  </data>
+  <data name="ReferenceProviderNotRunning" xml:space="preserve">
+    <value>The reference library application is not answering on this computer.</value>
+  </data>
+  <data name="ReferenceProviderOwnLibrary" xml:space="preserve">
+    <value>My Library</value>
+  </data>
+  <data name="ReferenceProviderUnknownLibrary" xml:space="preserve">
+    <value>That reference library is not one this provider offers.</value>
+  </data>
 </root>

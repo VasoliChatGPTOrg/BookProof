@@ -8214,4 +8214,58 @@ Suggestion: {4}</value>
   <data name="SourceFindingIdentity" xml:space="preserve">
     <value>{0} · {1}</value>
   </data>
+  <data name="ZoteroConnectionTitle" xml:space="preserve">
+    <value>Zotero connection</value>
+  </data>
+  <data name="ZoteroConnect" xml:space="preserve">
+    <value>Connect</value>
+  </data>
+  <data name="ZoteroDisconnect" xml:space="preserve">
+    <value>Disconnect</value>
+  </data>
+  <data name="ZoteroCheckAgain" xml:space="preserve">
+    <value>Check again</value>
+  </data>
+  <data name="ZoteroStatusChecking" xml:space="preserve">
+    <value>Looking for Zotero on this computer…</value>
+  </data>
+  <data name="ZoteroStatusAvailable" xml:space="preserve">
+    <value>Zotero is running and its library can be read.</value>
+  </data>
+  <data name="ZoteroStatusNotRunning" xml:space="preserve">
+    <value>Zotero is not running on this computer.</value>
+  </data>
+  <data name="ZoteroStartInstructions" xml:space="preserve">
+    <value>Start Zotero 7 or later, then check again.</value>
+  </data>
+  <data name="ZoteroStatusDisabled" xml:space="preserve">
+    <value>Zotero is running but does not let other applications read its library.</value>
+  </data>
+  <data name="ZoteroEnableInstructions" xml:space="preserve">
+    <value>In Zotero, open Settings, choose Advanced and turn on “Allow other applications on this computer to communicate with Zotero”, then check again.</value>
+  </data>
+  <data name="ZoteroStatusUnsupported" xml:space="preserve">
+    <value>This version of Zotero answers in a way BookProof does not read.</value>
+  </data>
+  <data name="ZoteroUpdateInstructions" xml:space="preserve">
+    <value>Update Zotero or BookProof, then check again.</value>
+  </data>
+  <data name="ZoteroStatusInvalid" xml:space="preserve">
+    <value>Something else answered where Zotero listens.</value>
+  </data>
+  <data name="ZoteroPortInstructions" xml:space="preserve">
+    <value>Close the program that uses port 23119 or restart Zotero, then check again.</value>
+  </data>
+  <data name="ZoteroReadOnlyNote" xml:space="preserve">
+    <value>BookProof only reads from Zotero on this computer and never changes your library. Disconnecting keeps every record and citation already in a project.</value>
+  </data>
+  <data name="ZoteroConnected" xml:space="preserve">
+    <value>Zotero is connected.</value>
+  </data>
+  <data name="ZoteroDisconnected" xml:space="preserve">
+    <value>Zotero is disconnected; saved citations are unchanged.</value>
+  </data>
+  <data name="ZoteroDesktopOnly" xml:space="preserve">
+    <value>Zotero Desktop can be connected only in the desktop application.</value>
+  </data>
 </root>

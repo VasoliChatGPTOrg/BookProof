@@ -28,6 +28,7 @@ internal static class StudioCommandCatalog
         new( "link-citation", UiText.RibbonLinkExistingCitation, UiText.RibbonReferences, Icon: "link" ),
         new( "unlink-citations", UiText.RibbonUnlinkCitations, UiText.RibbonReferences, Icon: "unlink" ),
         new( "edit-citation", UiText.RibbonEditCitation, UiText.RibbonReferences, Icon: "edit" ),
+        new( "zotero-connect", UiText.ZoteroConnectionTitle, UiText.RibbonReferences, Icon: "sync" ),
         new( "accessibility-audit", UiText.RibbonAccessibilityAudit, UiText.Validation, Icon: "eye" ),
         new( "apply-selected-drafts", UiText.RibbonApplySelectedDrafts, UiText.EPUB, Icon: "accept" ),
         new( "image-align", UiText.RibbonImageAlignment, UiText.Image, Icon: "align-center" ),

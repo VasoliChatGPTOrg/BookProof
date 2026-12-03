@@ -1697,4 +1697,19 @@ POSLE
   <data name="CompletionVocabularyValueHelp" xml:space="preserve">
     <value>Vrednost koju ovaj format definiše za atribut</value>
   </data>
+  <data name="ReferenceProviderInvalidResponse" xml:space="preserve">
+    <value>Biblioteka referenci je odgovorila u obliku koji BookProof ne čita.</value>
+  </data>
+  <data name="ReferenceProviderLoopbackOnly" xml:space="preserve">
+    <value>Biblioteka referenci na računaru čita se samo sa ovog računara.</value>
+  </data>
+  <data name="ReferenceProviderNotRunning" xml:space="preserve">
+    <value>Aplikacija sa bibliotekom referenci ne odgovara na ovom računaru.</value>
+  </data>
+  <data name="ReferenceProviderOwnLibrary" xml:space="preserve">
+    <value>Moja biblioteka</value>
+  </data>
+  <data name="ReferenceProviderUnknownLibrary" xml:space="preserve">
+    <value>Ovaj provajder ne nudi tu biblioteku referenci.</value>
+  </data>
 </root>

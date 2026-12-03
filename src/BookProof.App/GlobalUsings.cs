@@ -38,6 +38,7 @@ global using Vipl.BookProof.App.Shell;
 global using Vipl.BookProof.App.Shell.Panels;
 global using Vipl.BookProof.App.Status;
 global using Vipl.BookProof.App.Review;
+global using Vipl.BookProof.App.References;
 global using Vipl.BookProof.App.Review.Classification;
 global using Vipl.BookProof.Core.Markup;
 global using Vipl.BookProof.App.Files;

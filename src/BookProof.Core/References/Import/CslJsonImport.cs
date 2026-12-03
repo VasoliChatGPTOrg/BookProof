@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text.Json;
+using static Vipl.BookProof.Core.JsonFields;
 
 namespace Vipl.BookProof.Core;
 
@@ -51,16 +52,6 @@ internal static class CslJsonImport
                 Creators = [ .. Creators( item ) ]
             } );
     }
-
-    private static JsonElement Property( JsonElement item, string name ) =>
-        item.ValueKind == JsonValueKind.Object && item.TryGetProperty( name, out var value ) ? value : default;
-
-    private static string? Text( JsonElement item, string name, bool allowNumber = false ) => Property( item, name ) switch
-    {
-        { ValueKind: JsonValueKind.String } value => value.GetString()?.Trim(),
-        { ValueKind: JsonValueKind.Number } value when allowNumber => value.GetRawText(),
-        _ => null
-    };
 
     private static string? Date( JsonElement item )
     {

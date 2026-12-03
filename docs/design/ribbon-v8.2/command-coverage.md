@@ -198,7 +198,7 @@ Icon-only commands keep their full label as accessible name and tooltip.
 | Captions & index / Mark index entry | `insert-index-entry` | Editable | `StudioWindow.AuthoringRibbon` | Implemented; remaining scope in #266 |
 | Captions & index / List of figures | `list-of-figures` | Editable | `StudioWindow.TableEditing`, `FigureList` | Implemented; figures without a unique identifier are listed without a link |
 | Captions & index / Insert index | `insert-index` | Editable | `StudioWindow.Footnotes`, `SourceIndex` | Implemented; subentries and printed-page locators are not generated |
-| Zotero / Connect | `zotero-connect` | Always | `RibbonGaps` | Missing, #384 |
+| Zotero / Connect | `zotero-connect` | Desktop | `StudioWindow.ZoteroConnection` | Implemented |
 | Zotero / Unlink citations | `unlink-citations` | Editable | `StudioWindow.CitationUnlinking` | Implemented, #395 |
 
 The citation, bibliography and Zotero placeholders report their unavailable status.

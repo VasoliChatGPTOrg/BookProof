@@ -8214,4 +8214,58 @@ Predlog: {4}</value>
   <data name="SourceFindingIdentity" xml:space="preserve">
     <value>{0} · {1}</value>
   </data>
+  <data name="ZoteroConnectionTitle" xml:space="preserve">
+    <value>Veza sa Zoterom</value>
+  </data>
+  <data name="ZoteroConnect" xml:space="preserve">
+    <value>Poveži</value>
+  </data>
+  <data name="ZoteroDisconnect" xml:space="preserve">
+    <value>Prekini vezu</value>
+  </data>
+  <data name="ZoteroCheckAgain" xml:space="preserve">
+    <value>Proveri ponovo</value>
+  </data>
+  <data name="ZoteroStatusChecking" xml:space="preserve">
+    <value>Tražim Zotero na ovom računaru…</value>
+  </data>
+  <data name="ZoteroStatusAvailable" xml:space="preserve">
+    <value>Zotero je pokrenut i njegova biblioteka može da se čita.</value>
+  </data>
+  <data name="ZoteroStatusNotRunning" xml:space="preserve">
+    <value>Zotero nije pokrenut na ovom računaru.</value>
+  </data>
+  <data name="ZoteroStartInstructions" xml:space="preserve">
+    <value>Pokrenite Zotero 7 ili noviji, pa proverite ponovo.</value>
+  </data>
+  <data name="ZoteroStatusDisabled" xml:space="preserve">
+    <value>Zotero je pokrenut, ali ne dozvoljava drugim aplikacijama da čitaju njegovu biblioteku.</value>
+  </data>
+  <data name="ZoteroEnableInstructions" xml:space="preserve">
+    <value>U Zoteru otvorite Settings, izaberite Advanced i uključite „Allow other applications on this computer to communicate with Zotero“, pa proverite ponovo.</value>
+  </data>
+  <data name="ZoteroStatusUnsupported" xml:space="preserve">
+    <value>Ova verzija Zotera odgovara na način koji BookProof ne čita.</value>
+  </data>
+  <data name="ZoteroUpdateInstructions" xml:space="preserve">
+    <value>Ažurirajte Zotero ili BookProof, pa proverite ponovo.</value>
+  </data>
+  <data name="ZoteroStatusInvalid" xml:space="preserve">
+    <value>Na mestu gde Zotero sluša odgovorio je neki drugi program.</value>
+  </data>
+  <data name="ZoteroPortInstructions" xml:space="preserve">
+    <value>Zatvorite program koji koristi port 23119 ili ponovo pokrenite Zotero, pa proverite ponovo.</value>
+  </data>
+  <data name="ZoteroReadOnlyNote" xml:space="preserve">
+    <value>BookProof samo čita iz Zotera na ovom računaru i nikada ne menja vašu biblioteku. Prekid veze čuva sve zapise i citate koji su već u projektu.</value>
+  </data>
+  <data name="ZoteroConnected" xml:space="preserve">
+    <value>Zotero je povezan.</value>
+  </data>
+  <data name="ZoteroDisconnected" xml:space="preserve">
+    <value>Veza sa Zoterom je prekinuta; sačuvani citati su nepromenjeni.</value>
+  </data>
+  <data name="ZoteroDesktopOnly" xml:space="preserve">
+    <value>Zotero Desktop može da se poveže samo u desktop aplikaciji.</value>
+  </data>
 </root>

@@ -28,6 +28,7 @@ internal sealed class StudioRuntime : IDisposable
     internal NamedLayoutStore NamedLayouts { get; }
     internal CustomWorkspaceStore CustomWorkspaces { get; }
     internal LocalReferenceLibrary LocalReferences { get; }
+    internal ZoteroConnection Zotero { get; }
     internal PersonalProofingDictionary PersonalDictionary { get; }
     internal InstalledSpellingDictionaries SpellingDictionaries { get; }
     internal RecoveryLocation Recovery { get; }
@@ -53,6 +54,7 @@ internal sealed class StudioRuntime : IDisposable
         NamedLayouts = provider.GetRequiredService<NamedLayoutStore>();
         CustomWorkspaces = provider.GetRequiredService<CustomWorkspaceStore>();
         LocalReferences = provider.GetRequiredService<LocalReferenceLibrary>();
+        Zotero = provider.GetRequiredService<ZoteroConnection>();
         PersonalDictionary = provider.GetRequiredService<PersonalProofingDictionary>();
         SpellingDictionaries = provider.GetRequiredService<InstalledSpellingDictionaries>();
         UiLanguage = provider.GetRequiredService<InterfaceLanguageSetting>();
@@ -90,6 +92,8 @@ internal sealed class StudioRuntime : IDisposable
         services.AddSingleton( provider => new NamedLayoutStore( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "layouts.json" ) ) );
         services.AddSingleton( provider => new CustomWorkspaceStore( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "workspaces.json" ) ) );
         services.AddSingleton( provider => new LocalReferenceLibrary( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "references.json" ) ) );
+        services.AddSingleton( provider => new ZoteroConnection( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, ZoteroConnection.SettingsFileName ),
+            ZoteroConnection.LoopbackTransport ) );
         services.AddSingleton( provider => new PersonalProofingDictionary( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "proofing-dictionary.json" ) ) );
         services.AddSingleton<InstalledSpellingDictionaries>();
         services.AddSingleton( _ => new RecoveryLocation( RecoveryLocation.DefaultRoot ) );

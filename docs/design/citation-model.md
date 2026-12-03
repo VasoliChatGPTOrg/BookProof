@@ -36,3 +36,26 @@ including inline markup, and works offline. Rendering, editing and refreshing
 citation text from a CSL style are separate commands tracked by the References
 issues. A consumer must place generated citation text in the revision before
 registering its anchor.
+
+## Reference providers
+
+`IReferenceProvider` (Core/References/Providers) reads bibliographic records from outside the project: its state,
+libraries, collections and pages of items. Reading never changes the provider or the project; a record enters a
+project only when a command adds its snapshot to `ReviewProject.Citations`.
+
+`ZoteroLocalProvider` reads Zotero Desktop 7 or later through its local API. It sends only `GET` requests, only to a
+loopback HTTP address (`http://127.0.0.1:23119/` by default; any other address is refused), with a ten second limit
+per request, a 16 MB limit per response and at most 100 records per page. It never opens Zotero's database or files.
+`CheckAsync` distinguishes a client that is not running (nothing answers), one whose owner has not allowed other
+applications (`403` from `/api/`), another API version, and another program on the port. Records are identified as
+`zotero` / `user:<account ID>` or `group:<group ID>` / item key, the identity the Zotero web API reports for the same
+item, and carry Zotero's item version. Attachments, notes and annotations are not records.
+
+References → Connect (`zotero-connect`) shows that state with the setup step it needs and saves the reader's choice
+in `zotero.json` beside the other preferences. Disconnecting changes only that choice: records and citations already
+in a project stay. The command is unavailable in the browser build, which cannot reach a desktop application.
+
+Verification uses a scripted transport in `CoreSuite.ReferenceProviders` and `GuiSuite.ZoteroConnection`; no test
+reaches the network. To check against a real client: start Zotero 7, turn on Settings → Advanced → "Allow other
+applications on this computer to communicate with Zotero", run References → Connect and confirm the state changes
+when the setting is turned off or Zotero is closed.

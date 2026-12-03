@@ -23,7 +23,6 @@ internal static class RibbonGaps
         new( "insert-bibliography", UiText.RibbonBibliography, UiText.RibbonReferences, RibbonEligibility.Editable, 393 ),
         new( "citation-style", UiText.RibbonCitationStyle, UiText.RibbonReferences, RibbonEligibility.Book, 392 ),
         new( "bibliography-settings", UiText.RibbonBibliographySettings, UiText.RibbonReferences, RibbonEligibility.Book, 392 ),
-        new( "refresh-citations", UiText.RibbonRefreshCitations, UiText.RibbonReferences, RibbonEligibility.Editable, 394 ),
-        new( "zotero-connect", UiText.RibbonConnectZotero, UiText.RibbonReferences, RibbonEligibility.Always, 384 )
+        new( "refresh-citations", UiText.RibbonRefreshCitations, UiText.RibbonReferences, RibbonEligibility.Editable, 394 )
     ];
 }
