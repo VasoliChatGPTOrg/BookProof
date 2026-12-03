@@ -136,6 +136,29 @@ jobs:
           git fetch --no-tags --depth=1 origin "$SIZE_BASELINE"
           python3 scripts/measure_codebase.py --baseline "$SIZE_BASELINE"
 
+  # The same Release build and the Core and headless GUI suites on macOS, so every push is checked on the Mac as on Linux:
+  # the Cmd shortcut convention, macOS-only chrome and clipboard formats run their real branches here.
+  test-macos:
+    needs: prepare
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            11.0.100
+            10.0.x
+      - name: Build the solution
+        id: build
+        run: dotnet build BookProof.slnx -c Release -m:1 -p:BuildVersion=${{ needs.prepare.outputs.version }}
+      - name: Run Core tests
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: dotnet run --project tests/BookProof.Tests -c Release --no-build
+      - name: Run GUI tests
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: dotnet run --project tests/BookProof.App.Tests -c Release --no-build
+
   # The WebAssembly site: built and smoke-tested in Chromium for every push, published to GitHub Pages from tested main.
   browser:
     needs: [prepare, test]
