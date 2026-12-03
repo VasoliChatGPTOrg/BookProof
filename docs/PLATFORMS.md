@@ -108,9 +108,9 @@ It also uses the browser picker to open a local EPUB, type and undo a draft edit
 committed text as an EPUB download, and reopen it in a fresh workspace. The workflow checks that
 file bytes do not leave the browser, exercises touch input and theme switching, and records a
 separate result for each installed Playwright engine. Engines unavailable on the runner are
-reported as skipped. Chromium records V8 heap and backing-storage use before and after opening and
-exporting a larger EPUB in the `smoke.json` artifact. Those counters describe the JavaScript runtime
-and its backing storage, including memory beyond the JavaScript heap, as reported by Chromium.
+reported as skipped. Chromium records V8 heap and backing-storage use before opening a larger EPUB
+and after its title appears in the workspace. The `smoke.json` artifact records those counters
+and both the compressed and uncompressed fixture sizes.
 `dotnet publish src/BookProof.Android -c Release` needs
 the `android` workload, a JDK and the Android SDK; `dotnet build src/BookProof.iOS` needs macOS with
 Xcode and the `ios` workload, and a device build additionally needs the owner's signing identity.
