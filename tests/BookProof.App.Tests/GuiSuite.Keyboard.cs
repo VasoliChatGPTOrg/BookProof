@@ -158,4 +158,11 @@ internal sealed partial class GuiSuite
 
     /// <summary>The platform's command key as a key event modifier.</summary>
     private static KeyModifiers CommandKeyModifiers => ShortcutConvention.Current.CommandKey;
+
+    /// <summary>
+    /// The command key of the platform's text-editing shortcuts, which native text boxes use for copy, cut and paste. The headless
+    /// test platform keeps its own configuration, so this can differ from the application's command key there.
+    /// </summary>
+    private static RawInputModifiers TextBoxCommandKey =>
+        Application.Current?.PlatformSettings?.HotkeyConfiguration.CommandModifiers == KeyModifiers.Meta ? RawInputModifiers.Meta : RawInputModifiers.Control;
 }
