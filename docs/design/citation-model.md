@@ -69,3 +69,12 @@ stay apart; records already in the project are marked. Chosen records are kept a
 the project's snapshot is not overwritten; it is counted and left for Refresh (#394). When Zotero stops answering,
 the reader shows the same page as read earlier, or searches the records it already received, and says so; it never
 shows a record it did not receive. That memory lasts for the session and holds at most 64 pages.
+
+## Export contract
+
+Citation metadata is project-only. An exported EPUB contains the citation, note and bibliography text as ordinary
+XHTML that reads without BookProof, Zotero, an account or scripts, and nothing else from the citation library: no
+provider, library or item identity, no record version, no cluster ID and no record that is merely in the library.
+The round trip back into a project is the `.bookproof` file, which keeps the library beside the book. A safe
+in-EPUB representation of citation metadata is deliberately not written, so a published book never discloses a
+reader's library. `CoreSuite.Citations` checks both the readable text and the absence of that data in the archive.

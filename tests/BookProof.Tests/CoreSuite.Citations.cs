@@ -47,6 +47,39 @@ internal sealed partial class CoreSuite
     private async Task CitationChecks()
     {
         await Test( "Offline citation metadata and readable inline text survive project and EPUB round trips", CitationRoundTrip );
+        await Test( "An exported EPUB carries the readable citation text but no provider identity, record version or uncited library record",
+            async () =>
+        {
+            var session = new EditingSession( new ReviewProject
+            {
+                After = await CitationBook()
+            } );
+            var cited = CitedWorks();
+            var uncited = new BibliographicItem( new( "zotero", "group:424242", "UNCITEDKEY9" ),
+                new()
+                {
+                    Title = "Private uncited manuscript",
+                    Creators = [ new( "author", "Confidential" ) ]
+                },
+                "7001337" );
+            session.ChangeCitations( session.Project.Citations, cited with
+            {
+                Items = cited.Items.Add( uncited )
+            } );
+
+            var bytes = await session.Project.After!.ExportBytesAsync();
+            var exported = await Book.LoadBytesAsync( "plain.epub", bytes );
+            var text = string.Concat( exported.Resources.Values.Select( Book.Decode ) ) + Encoding.Latin1.GetString( bytes );
+            string[] projectOnly = [ uncited.Key.Item,
+                uncited.Key.Library,
+                uncited.Version!,
+                uncited.Metadata.Title!,
+                "Confidential",
+                .. cited.Occurrences.Select( occurrence => occurrence.Id.ToString() ) ];
+            var leaked = projectOnly.Where( value => text.Contains( value, StringComparison.Ordinal ) ).ToArray();
+            Check( leaked.Length == 0, "The exported EPUB carries project-only citation data: " + string.Join( ", ", leaked ) );
+            Check( CitationAnchors.Resolve( exported, cited.Occurrences.Single().Anchor ).Status == CitationAnchorStatus.Resolved, "The readable citation text is not in the exported EPUB" );
+        } );
         await Test( "Invalid citation updates and pending drafts keep the previous library and history", CitationValidation );
         await Test( "Citation ranges follow revision splits, renames, merged content and undo", CitationStructuralEdits );
         await Test( "Ambiguous and manually changed citation ranges are reported without changing the book", CitationUnresolved );
