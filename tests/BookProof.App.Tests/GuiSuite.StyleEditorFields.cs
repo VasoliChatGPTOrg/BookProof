@@ -115,7 +115,89 @@ internal sealed partial class GuiSuite
         Execute( studio, "modify-style:" + BookStyles.BodyId );
         var expected = StyleUsage.Locate( book, [ body ] ).Sum( entry => entry.Uses.Length );
         Check( studio.DialogAnswers.StyleContext is { } context && ReferenceEquals( context.Book, book ) && context.Uses == expected && expected > 0, "The command did not give the editor the book and the number of uses" );
-        Check( Preserved( studio.Session.Project.After!, revision ) && studio.Session.Buffers.All( buffer => !buffer.Modified ), "Cancelling the editor changed the book" );
+        Check( BookUntouched( studio, revision ), "Cancelling the editor changed the book" );
         studio.CloseTestSession();
     } );
+
+    private void DesignRoleEditor() => Test( "The book design editor edits each role on its own, shows inherited body values, marks the invalid role and field and saves the definition without applying it",
+        () =>
+    {
+        var studio = OpenDemoDesign();
+        var revision = Snapshot( studio.Session.Project.After! );
+        var initial = BookThemes.Duplicate( BookThemes.Presets[ 0 ], "Roles" );
+        var dialog = Track( new DesignDefinitionDialog( initial, true ) );
+        var editing = dialog.ShowDialog<BookTheme?>( studio );
+        Dispatcher.UIThread.RunJobs();
+        var roles = dialog.FindControl<ListBox>( "DesignRoles" )!;
+        var save = dialog.GetVisualDescendants().OfType<Button>().Single( button => button.IsDefault );
+        TextBox Field( string property ) => dialog.FindControl<TextBox>( "Design-" + property )!;
+        void Select( string caption )
+        {
+            roles.SelectedItem = roles.Items.Cast<object>().Single( role => role.ToString() == caption );
+            Dispatcher.UIThread.RunJobs();
+        }
+
+        NamedStyleSnapshot Style( BookTheme theme, string id ) => theme.Styles.Single( style => style.Id == id );
+        var heading = Style( initial, BookStyles.HeadingId( 1 ) );
+        var quote = Style( initial, BookStyles.QuoteId );
+        string[] captions = [ .. roles.Items.Cast<object>().Select( role => role.ToString()! ) ];
+        Check( captions[ 0 ] == Style( initial, BookStyles.BodyId ).ToString() && captions[ 1 ] == heading.ToString() && captions[ ^ 1 ] == UiText.DesignPageLayout && captions.Length == initial.Styles.Length + 1,
+            "The roles are not body text, the headings, the other styles and the page: " + string.Join( ", ", captions ) );
+
+        // A heading and a quotation change independently and keep their values while another role is shown.
+        Select( heading.ToString() );
+        Check( Field( CssProperties.FontSize ).Text == heading.Properties[ CssProperties.FontSize ], "The heading role does not show its own size" );
+        Field( CssProperties.FontSize ).Text = "2.4em";
+        Select( quote.ToString() );
+        Check( Field( CssProperties.FontSize ).Text == "" && Field( CssProperties.FontSize ).PlaceholderText == UiText.Format( UiText.DesignInheritedValue, Style( initial, BookStyles.BodyId ).Properties[ CssProperties.FontSize ] ),
+            "A property the quotation leaves to the body does not show the body's value as its hint" );
+        Field( CssProperties.Color ).Text = "#8b0000";
+        Select( heading.ToString() );
+        Check( Field( CssProperties.FontSize ).Text == "2.4em" && dialog.FindControl<TextBox>( "DesignRoleCss" )!.Text!.Contains( "font-size: 2.4em", StringComparison.Ordinal ), "The heading lost its edit or its CSS preview while the quotation was shown" );
+
+        // An invalid value names its role, marks its field and blocks saving until it is corrected.
+        Field( CssProperties.LineHeight ).Text = "tall";
+        Dispatcher.UIThread.RunJobs();
+        var error = dialog.FindControl<TextBlock>( "DesignError" )!;
+        Check( !save.IsEnabled && Field( CssProperties.LineHeight ).Classes.Contains( "studio-field-invalid" ) && !Field( CssProperties.FontSize ).Classes.Contains( "studio-field-invalid" )
+            && error.Text!.Contains( heading.ToString(), StringComparison.Ordinal ),
+            "An invalid heading value is not marked on its field and role: " + error.Text );
+        Select( quote.ToString() );
+        Check( !save.IsEnabled && NoFieldInvalid( dialog ), "Another role shows the heading's error on its own fields or allows saving" );
+        Select( heading.ToString() );
+        Field( CssProperties.LineHeight ).Text = "";
+        Dispatcher.UIThread.RunJobs();
+        Check( save.IsEnabled && error.Text == "", "Clearing the invalid value did not allow saving" );
+
+        // The page role sets the paper and side margins in the body style.
+        Select( UiText.DesignPageLayout );
+        Field( CssProperties.BackgroundColor ).Text = "#ffffff";
+        Field( CssProperties.MarginLeft ).Text = "2em";
+        Dispatcher.UIThread.RunJobs();
+        save.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        Pump( editing );
+        var saved = editing.Result!;
+        Check( Style( saved, heading.Id ).Properties[ CssProperties.FontSize ] == "2.4em" && !Style( saved, heading.Id ).Properties.ContainsKey( CssProperties.LineHeight )
+            && Style( saved, quote.Id ).Properties[ CssProperties.Color ] == "#8b0000" && Style( saved, BookStyles.BodyId ).Properties[ CssProperties.BackgroundColor ] == "#ffffff"
+            && Style( saved, BookStyles.BodyId ).Properties[ CssProperties.MarginLeft ] == "2em",
+            "The saved design does not hold each role's own edits" );
+        Check( saved.Styles.Where( style => style.Id != heading.Id && style.Id != quote.Id && style.Id != BookStyles.BodyId ).All( style => style.Properties.SequenceEqual( Style( initial, style.Id ).Properties ) )
+            && Style( saved, BookStyles.BodyId ).Properties[ CssProperties.FontSize ] == Style( initial, BookStyles.BodyId ).Properties[ CssProperties.FontSize ],
+            "An untouched role changed" );
+
+        // Cancelling the command leaves the book; saving stores the definition and does not restyle the documents.
+        studio.DialogAnswers.DesignDefinition = ( _, _ ) => Task.FromResult<BookTheme?>( null );
+        Execute( studio, "new-book-design" );
+        Check( BookUntouched( studio, revision ), "Cancelling the design editor changed the book" );
+        studio.DialogAnswers.DesignDefinition = ( _, _ ) => Task.FromResult<BookTheme?>( saved );
+        Execute( studio, "new-book-design" );
+        Settle( studio );
+        var book = studio.Session.Project.After!;
+        Check( BookThemes.Catalog( book ).Any( theme => theme.Id == saved.Id && Style( theme, heading.Id ).Properties[ CssProperties.FontSize ] == "2.4em" ),
+            "The saved design is not in the book's catalog: " + studio.GlobalStatus.Text );
+        Check( book.Documents.All( document => revision[ document.Path ].SequenceEqual( book.Resources[ document.Path ] ) ), "Saving a design definition restyled the documents" );
+        studio.CloseTestSession();
+    } );
+
+    private static bool NoFieldInvalid( Window dialog ) => dialog.GetVisualDescendants().OfType<TextBox>().Where( field => field.IsEffectivelyVisible ).All( field => !field.Classes.Contains( "studio-field-invalid" ) );
 }

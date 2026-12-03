@@ -70,6 +70,10 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>Types into the revision's first document in Code before a marker and returns the resulting draft.</summary>
+    /// <summary>Whether the revision still has the bytes of the snapshot and no document has a draft.</summary>
+    private static bool BookUntouched( StudioWindow studio, Dictionary<string, byte[]> revision ) =>
+        Preserved( studio.Session.Project.After!, revision ) && studio.Session.Buffers.All( buffer => !buffer.Modified );
+
     private string DraftBefore( StudioWindow studio, string marker, string typed )
     {
         var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", marker, 0 );

@@ -7707,4 +7707,19 @@ Predlog: {4}</value>
   <data name="StyleDeclaredAndInherited" xml:space="preserve">
     <value>Ovaj stil zadaje {0} svojstava. Nasleđeno iz knjige: {1}.</value>
   </data>
+  <data name="DesignRoles" xml:space="preserve">
+    <value>Delovi dizajna</value>
+  </data>
+  <data name="DesignRolesHelp" xml:space="preserve">
+    <value>Izaberite deo knjige i zadajte njegove vrednosti. Prazno polje prepušta svojstvo knjizi; čuvanje snima dizajn, ali ga ne primenjuje.</value>
+  </data>
+  <data name="DesignPageLayout" xml:space="preserve">
+    <value>Raspored stranice</value>
+  </data>
+  <data name="DesignPaper" xml:space="preserve">
+    <value>Boja papira</value>
+  </data>
+  <data name="DesignInheritedValue" xml:space="preserve">
+    <value>Osnovni tekst: {0}</value>
+  </data>
 </root>

@@ -7707,4 +7707,19 @@ Suggestion: {4}</value>
   <data name="StyleDeclaredAndInherited" xml:space="preserve">
     <value>{0} properties declared by this style. Inherited from the book: {1}.</value>
   </data>
+  <data name="DesignRoles" xml:space="preserve">
+    <value>Parts of the design</value>
+  </data>
+  <data name="DesignRolesHelp" xml:space="preserve">
+    <value>Choose a part of the book and set its own values. A blank field leaves the property to the book; saving stores the design without applying it.</value>
+  </data>
+  <data name="DesignPageLayout" xml:space="preserve">
+    <value>Page layout</value>
+  </data>
+  <data name="DesignPaper" xml:space="preserve">
+    <value>Paper color</value>
+  </data>
+  <data name="DesignInheritedValue" xml:space="preserve">
+    <value>Body text: {0}</value>
+  </data>
 </root>

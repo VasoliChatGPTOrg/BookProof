@@ -332,6 +332,9 @@
       <Thickness x:Key="Studio.Layout.StyleEditor.Action.Padding">16,8</Thickness>
       <x:Double x:Key="Studio.Layout.StyleEditor.Option.MinWidth">32</x:Double>
       <x:Double x:Key="Studio.Layout.StyleEditor.HelperGap">4</x:Double>
+      <x:String x:Key="Studio.Layout.DesignDefinition.Columns">200,*</x:String>
+      <x:Double x:Key="Studio.Layout.DesignDefinition.Roles.MaxHeight">420</x:Double>
+      <x:Double x:Key="Studio.Layout.DesignDefinition.Css.MinHeight">120</x:Double>
       <x:Double x:Key="Studio.Layout.StyleEditor.Helper.Size">28</x:Double>
       <Thickness x:Key="Studio.Layout.StyleEditor.Helper.Padding">5,2</Thickness>
       <x:Double x:Key="Studio.Layout.StyleEditor.Swatch.Size">16</x:Double>
@@ -1125,6 +1128,21 @@
   </Style>
   <Style Selector="Window.studio Button.studio-style-editor-action">
     <Setter Property="Padding" Value="{DynamicResource Studio.Layout.StyleEditor.Action.Padding}" />
+  </Style>
+  <Style Selector="Window.studio Grid.studio-design-definition">
+    <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.Dialog.Pair.ColumnGap}" />
+  </Style>
+  <Style Selector="Window.studio UniformGrid.studio-design-role-form">
+    <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.Dialog.Pair.ColumnGap}" />
+    <Setter Property="RowSpacing" Value="{DynamicResource Studio.Layout.Dialog.FormGap}" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+  </Style>
+  <Style Selector="Window.studio ListBox.studio-design-roles">
+    <Setter Property="MaxHeight" Value="{DynamicResource Studio.Layout.DesignDefinition.Roles.MaxHeight}" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+  </Style>
+  <Style Selector="Window.studio TextBox.studio-design-role-css">
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.DesignDefinition.Css.MinHeight}" />
   </Style>
   <Style Selector="Window.studio Grid.studio-style-editor-field">
     <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.StyleEditor.HelperGap}" />
