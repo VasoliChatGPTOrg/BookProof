@@ -61,6 +61,8 @@ public sealed partial class StudioWindow : Window
 
     internal StudioOptions Options => _runtime.Options;
 
+    internal RecentWorkspaceFiles RecentFiles => _runtime.RecentFiles;
+
     internal IWorkspaceStorage Storage => _runtime.Storage;
 
     internal IStudioChoices Choices => _runtime.Choices;

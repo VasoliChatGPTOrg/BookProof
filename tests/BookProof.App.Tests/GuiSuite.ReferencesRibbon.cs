@@ -215,6 +215,21 @@ internal sealed partial class GuiSuite
         var recent = ( ( Grid ) commands.Parent! ).Children.OfType<StackPanel>().Single( column => column.Classes.Contains( "studio-application-recent" ) );
         Check( recent.Children.OfType<TextBlock>().Select( title => title.Text ).Intersect( [ UiText.RecentProjects, UiText.RecentFiles ] ).Count() == 2, "The recent column lacks its two lists" );
         Check( recent.TranslatePoint( default, studio )!.Value.X > commands.TranslatePoint( default, studio )!.Value.X, "Recent items are not beside the commands" );
+
+        // A long path is trimmed inside its row; the row still names the whole path.
+        KeyStroke( TopLevel.GetTopLevel( save )!, Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
+        var folder = Path.Combine( Path.GetTempPath(), string.Join( Path.DirectorySeparatorChar, Enumerable.Repeat( "a-rather-long-folder-name", 6 ) ) );
+        var project = Path.Combine( folder, "A project with a remarkably long descriptive title for its editorial review round.bookproof" );
+        var epub = Path.Combine( folder, "A revision file with an equally long and descriptive name for the same round.epub" );
+        studio.RecentFiles.Remember( RecentFileKind.Project, project );
+        studio.RecentFiles.Remember( RecentFileKind.Revision, epub );
+        Execute( studio, "application-menu" );
+        Dispatcher.UIThread.RunJobs();
+        studio.UpdateLayout();
+        var rows = recent.Children.OfType<Button>().Where( row => row.Classes.Contains( "studio-application-recent-item" ) ).ToArray();
+        Check( rows.Select( row => AutomationProperties.GetName( row ) ).Intersect( [ Path.GetFullPath( project ), Path.GetFullPath( epub ) ] ).Count() == 2, "Recent rows do not name their whole paths" );
+        Check( rows.All( row => row.Bounds.Width <= recent.Bounds.Width + 1 && row.GetVisualDescendants().OfType<TextBlock>().All( label => label.Bounds.Right <= row.Bounds.Width + 1 ) ),
+            "A long recent entry overflows its row" );
         studio.CloseTestSession();
     } );
 
