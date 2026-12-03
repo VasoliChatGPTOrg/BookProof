@@ -7881,4 +7881,46 @@ Predlog: {4}</value>
   <data name="NoLaterContentsPlace" xml:space="preserve">
     <value>Nema kasnijeg mesta u istoriji sadržaja.</value>
   </data>
+  <data name="GoToSourcePage" xml:space="preserve">
+    <value>Idi na izvornu stranu</value>
+  </data>
+  <data name="NextSourcePage" xml:space="preserve">
+    <value>Sledeća izvorna strana</value>
+  </data>
+  <data name="PreviousSourcePage" xml:space="preserve">
+    <value>Prethodna izvorna strana</value>
+  </data>
+  <data name="SourcePages" xml:space="preserve">
+    <value>Izvorne strane</value>
+  </data>
+  <data name="SourcePageLabel" xml:space="preserve">
+    <value>Oznaka strane</value>
+  </data>
+  <data name="SourcePagesFromPageList" xml:space="preserve">
+    <value>Strane potiču iz liste strana knjige.</value>
+  </data>
+  <data name="SourcePagesFromMarkers" xml:space="preserve">
+    <value>Knjiga nema listu strana; strane potiču iz njenih oznaka strana.</value>
+  </data>
+  <data name="SourcePagesUnresolved" xml:space="preserve">
+    <value>{0} stavki liste strana ne vodi nikuda i nisu navedene.</value>
+  </data>
+  <data name="NoSourcePages" xml:space="preserve">
+    <value>Ova knjiga nema listu strana ni oznake strana.</value>
+  </data>
+  <data name="NoNextSourcePage" xml:space="preserve">
+    <value>U knjizi nema kasnije izvorne strane.</value>
+  </data>
+  <data name="NoPreviousSourcePage" xml:space="preserve">
+    <value>U knjizi nema ranije izvorne strane.</value>
+  </data>
+  <data name="SourcePagePlace" xml:space="preserve">
+    <value>Izvorna strana {0} · {1} od {2}</value>
+  </data>
+  <data name="SourcePageLabelShared" xml:space="preserve">
+    <value>{0} strana nosi oznaku {1}</value>
+  </data>
+  <data name="SourcePagesChanged" xml:space="preserve">
+    <value>Izvorne strane su se promenile; izaberite stranu ponovo.</value>
+  </data>
 </root>

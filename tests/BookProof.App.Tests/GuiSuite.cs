@@ -83,6 +83,7 @@ internal sealed partial class GuiSuite : IDisposable
         HomeQuickStyleGallery();
         BookContentsKeyboardAndCompare();
         BookContentsNavigation();
+        SourcePageNavigationChecks();
         InspectorTableActions();
         ContextualCompareTab();
         PaneEditorModes();

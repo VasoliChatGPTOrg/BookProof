@@ -97,5 +97,6 @@ public sealed partial class StudioWindow
     {
         _commandRouter.Register( "next-note", () => MoveToNoteAsync( true ), BookViewUnavailable );
         _commandRouter.Register( "previous-note", () => MoveToNoteAsync( false ), BookViewUnavailable );
+        RegisterSourcePages();
     }
 }

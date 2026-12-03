@@ -66,6 +66,10 @@ The reading contents and the bookmarks belong to every workspace. Navigation nev
 | Book panel / Contents / Back | `contents-back` | An earlier place was visited through the contents | `StudioWindow.BookContents` | Implemented, #436 |
 | Book panel / Contents / Forward | `contents-forward` | Back was used | `StudioWindow.BookContents` | Implemented, #436 |
 | Bookmarks panel / filter, state (exact, moved, ambiguous, missing), reading progress | `bookmark-add`, `bookmark-go`, `bookmark-remove` | A book is open | `StudioWindow.Bookmarks`, `Core/Workspace/BookBookmarks`, `Core/Workspace/ReadingProgress` | Implemented, [#437](https://github.com/VasoliChatGPTOrg/BookProof/issues/437) |
+| View / Display / Previous source page | `source-page-previous` | A book source is selected; says when the book has no page list and no page markers | `StudioWindow.SourcePages`, `Core/Editing/Contents/SourcePages` | Implemented, [#435](https://github.com/VasoliChatGPTOrg/BookProof/issues/435) |
+| View / Display / Next source page | `source-page-next` | As above | `StudioWindow.SourcePages` | Implemented, #435 |
+| View / Display / Go to source page (label dialog) | `source-page-go` | As above | `StudioWindow.SourcePages`, `Dialogs/Pages/SourcePageDialog` | Implemented, #435 |
+| Break the reading flow at source page markers | — | — | — | Missing; follows the reflow surface, [#434](https://github.com/VasoliChatGPTOrg/BookProof/issues/434) |
 | Bookmarks panel / Rename bookmark | `bookmark-rename` | A bookmark is selected | `StudioWindow.Bookmarks` | Implemented, #437 |
 
 ## Verification
@@ -78,3 +82,4 @@ The reading contents and the bookmarks belong to every workspace. Navigation nev
 | Reference visibility, at least one reference, hidden is not removed, reopening a project | `GuiSuite.ReferenceSources` |
 | Contents filter with ancestors, breadcrumb, missing targets, heading fallback, back and forward history | `CoreSuite.Contents`, `GuiSuite.BookContents` |
 | Bookmark states after edits, renaming, filter, reading progress | `CoreSuite.Bookmarks`, `GuiSuite.Bookmarks` |
+| Source pages from the page list and markers, Roman and repeated labels, unresolved entries, next, previous and go to | `CoreSuite.Contents`, `GuiSuite.SourcePages` |

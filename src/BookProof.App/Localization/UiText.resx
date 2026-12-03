@@ -7881,4 +7881,46 @@ Suggestion: {4}</value>
   <data name="NoLaterContentsPlace" xml:space="preserve">
     <value>There is no later place in the contents history.</value>
   </data>
+  <data name="GoToSourcePage" xml:space="preserve">
+    <value>Go to source page</value>
+  </data>
+  <data name="NextSourcePage" xml:space="preserve">
+    <value>Next source page</value>
+  </data>
+  <data name="PreviousSourcePage" xml:space="preserve">
+    <value>Previous source page</value>
+  </data>
+  <data name="SourcePages" xml:space="preserve">
+    <value>Source pages</value>
+  </data>
+  <data name="SourcePageLabel" xml:space="preserve">
+    <value>Page label</value>
+  </data>
+  <data name="SourcePagesFromPageList" xml:space="preserve">
+    <value>Pages come from the book's page list.</value>
+  </data>
+  <data name="SourcePagesFromMarkers" xml:space="preserve">
+    <value>The book has no page list; pages come from its page markers.</value>
+  </data>
+  <data name="SourcePagesUnresolved" xml:space="preserve">
+    <value>{0} page-list entries lead nowhere and are not listed.</value>
+  </data>
+  <data name="NoSourcePages" xml:space="preserve">
+    <value>This book has no page list and no page markers.</value>
+  </data>
+  <data name="NoNextSourcePage" xml:space="preserve">
+    <value>There is no later source page in the book.</value>
+  </data>
+  <data name="NoPreviousSourcePage" xml:space="preserve">
+    <value>There is no earlier source page in the book.</value>
+  </data>
+  <data name="SourcePagePlace" xml:space="preserve">
+    <value>Source page {0} · {1} of {2}</value>
+  </data>
+  <data name="SourcePageLabelShared" xml:space="preserve">
+    <value>{0} pages are labelled {1}</value>
+  </data>
+  <data name="SourcePagesChanged" xml:space="preserve">
+    <value>The source pages changed; choose the page again.</value>
+  </data>
 </root>

@@ -189,16 +189,8 @@ internal sealed partial class GuiSuite
     {
         var book = TwoChapterBook( "<p id='p1'>One<a id='r1' epub:type='noteref' href='#n1'>1</a> again<a id='r1b' epub:type='noteref' href='#n1'>1</a>.</p><aside id='n1' epub:type='footnote'><p>Note</p></aside>",
             "<p>Two<a id='r2' epub:type='noteref' href='book.xhtml#n1'>2</a> and lost<a id='r3' epub:type='noteref' href='#gone'>3</a> and bare<a epub:type='noteref' href='#n1'>4</a>.</p>" );
-        var studio = OpenRevision( book );
-        var draft = DraftBefore( studio, "One", " " );
-        var baseline = Snapshot( studio.Session.Project.After! );
-        ( string? Path, string? Id ) At() => ( studio.State.ActivePath, studio.State.ActivePath is { } path ? studio.State.ViewFor( BookSide.Revision, path ).Position?.ElementId : null );
-        void Move( string command, string path, string id, int place )
-        {
-            Execute( studio, command );
-            Check( At() == ( path, id ) && studio.GlobalStatus.Text!.StartsWith( UiText.Format( UiText.NotePlace, place, 4 ), StringComparison.Ordinal ),
-                $"{command} reached {At()} with \"{studio.GlobalStatus.Text}\" instead of {id} as {place} of 4" );
-        }
+        var ( studio, draft, baseline ) = OpenWithDraft( book, "One", " " );
+        void Move( string command, string path, string id, int place ) => NavigateTo( studio, command, path, id, UiText.Format( UiText.NotePlace, place, 4 ) );
 
         // Two references to the same note are two stops; the reference without an identifier is not a stop.
         Move( "next-note", "book.xhtml", "r1", 1 );
@@ -207,8 +199,7 @@ internal sealed partial class GuiSuite
         Check( studio.GlobalStatus.Text == UiText.Format( UiText.NotePlace, 3, 4 ), "A note in another document was reported as missing: " + studio.GlobalStatus.Text );
         Move( "next-note", "second.xhtml", "r3", 4 );
         Check( studio.GlobalStatus.Text!.EndsWith( UiText.NoteTargetMissing, StringComparison.Ordinal ), "The missing note was not named: " + studio.GlobalStatus.Text );
-        Execute( studio, "next-note" );
-        Check( At() == ( "second.xhtml", "r3" ) && studio.GlobalStatus.Text == UiText.NoNextNote, "Next note wrapped or moved past the last reference" );
+        NavigateTo( studio, "next-note", "second.xhtml", "r3", UiText.NoNextNote, stays: true );
         Move( "previous-note", "second.xhtml", "r2", 3 );
         Move( "previous-note", "book.xhtml", "r1b", 2 );
         Check( DraftAndBookKept( studio, draft, baseline ), "Note navigation changed a draft or the book" );

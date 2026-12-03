@@ -47,6 +47,9 @@ internal interface IStudioDialogs
 
     Task<string?> BookmarkNameAsync( Window owner, BookBookmark bookmark );
 
+    /// <summary>The index of the chosen source page, or null when cancelled.</summary>
+    Task<int?> SourcePageAsync( Window owner, SourcePageRequest request );
+
     /// <summary>The edited list of saved layouts, or null when cancelled.</summary>
     Task<ImmutableArray<NamedWorkspaceLayout>?> ManageLayoutsAsync( Window owner, LayoutNameRequest request, Func<WorkspaceLayoutKind, string> kindTitle );
 
