@@ -9,7 +9,8 @@ checks. The browser site and all desktop distributions were published.
 
 A requested whole-source pass at `a7bb1594` is recorded in the
 [December source review](../quality/2026-12-source-review.md). It opened TD-28
-to TD-37 ([#473](https://github.com/VasoliChatGPTOrg/BookProof/issues/473)–[#482](https://github.com/VasoliChatGPTOrg/BookProof/issues/482))
+to TD-41 ([#473](https://github.com/VasoliChatGPTOrg/BookProof/issues/473)–[#482](https://github.com/VasoliChatGPTOrg/BookProof/issues/482),
+[#484](https://github.com/VasoliChatGPTOrg/BookProof/issues/484)–[#487](https://github.com/VasoliChatGPTOrg/BookProof/issues/487))
 in the code quality epic and one defect,
 [#483](https://github.com/VasoliChatGPTOrg/BookProof/issues/483): the browser
 head never completes a large EPUB export in Chromium, and the check that covered

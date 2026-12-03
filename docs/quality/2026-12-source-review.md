@@ -49,9 +49,10 @@ Clone scopes are unchanged from December: four source regions / 206 tokens and
 
 ## Findings
 
-Ten debt findings are sub-issues of the
+Fourteen debt findings are sub-issues of the
 [code quality epic](https://github.com/VasoliChatGPTOrg/BookProof/issues/200).
-The eleventh is a defect and is tracked as a bug.
+The last row is a defect and is tracked as a bug. TD-38 to TD-41 come from the
+analyzer pass below.
 
 | ID | Finding |
 | --- | --- |
@@ -65,11 +66,49 @@ The eleventh is a defect and is tracked as a bug.
 | [TD-35](https://github.com/VasoliChatGPTOrg/BookProof/issues/480) | The three `bblanchon.PDFium.*` native packages keep copied literal versions outside the shared pin properties that TD-26 established. |
 | [TD-36](https://github.com/VasoliChatGPTOrg/BookProof/issues/481) | The iOS head hard-codes `ApplicationDisplayVersion`, so its build reports `0.3.0` although the workflow passes a four-part `BuildVersion`, unlike the Android head. |
 | [TD-37](https://github.com/VasoliChatGPTOrg/BookProof/issues/482) | Three recorded test clones now have an owner: the `NavigationBook` fixture is duplicated inline, the footnote and page-marker suites repeat one scenario, and the bytes-preserved assertions are copied in `GuiSuite.PdfNavigation`. |
+| [TD-38](https://github.com/VasoliChatGPTOrg/BookProof/issues/484) | `StudioWindow` owns 22 disposable fields, disposes nine and never disposes thirteen, among them `_scan` and `_livePdfContinuous`, which hold rendered PDF state. |
+| [TD-39](https://github.com/VasoliChatGPTOrg/BookProof/issues/485) | The build runs only the SDK's default analyzer subset: no `AnalysisMode`, no trim, single-file or AOT analyzer, although warnings are already errors. Enabling them reports 402 warnings, four of which are TD-38, TD-40, TD-41 and the trim blockers for the mobile heads. |
+| [TD-40](https://github.com/VasoliChatGPTOrg/BookProof/issues/486) | Four palette and gallery captions call `ResourceManager.GetString( key )` without a culture while every other catalog read names one, in an application that switches interface language at runtime. |
+| [TD-41](https://github.com/VasoliChatGPTOrg/BookProof/issues/487) | `CancelSynchronization` does not stop the scroll animations it cancels: `SyncScrollAnimator.MoveAsync` takes no token, the motions are abandoned on the cancel path, and only `DisposeSynchronization` calls `StopAll`. |
 | [#483](https://github.com/VasoliChatGPTOrg/BookProof/issues/483) | Exporting a large EPUB from the browser head never produces the download in Chromium. It failed identically in runs 725 and 726, and commit `3600945` removed the assertion that covered it instead of fixing it, so browser export is now covered only for a 1,340-byte book. |
 
 The last entry is the most urgent: `main` is green on that path only because the
 failing check was dropped, against the rules to preserve regression coverage and
 to fix a regression as soon as its failure is available.
+
+## Analyzer pass
+
+The repository's own checks were run, and then the analyzers the build does not
+enable, to see what a compiler could have found. `BookProof.App` built with
+
+```
+-p:AnalysisMode=All -p:EnforceCodeStyleInBuild=true -p:TreatWarningsAsErrors=false
+-p:EnableTrimAnalyzer=true -p:EnableSingleFileAnalyzer=true -p:EnableAotAnalyzer=true
+```
+
+reports 402 warnings. Most are noise for this project and TD-39 records which
+rules to enable and which to turn off with their reason. The signal was
+`CA1001`/`CA2000` (TD-38), `CA1304` (TD-40), `CA2025` (TD-41) and four
+`IL2026`/`IL3050` trim and AOT warnings naming the two `JsonSerializer`
+reflection sites that keep the mobile and browser heads untrimmed.
+
+Two results are worth recording as clean. `CA2007` fires 311 times in
+`BookProof.App` and **zero** times in `BookProof.Core`, so the library already
+resumes correctly and the UI deliberately does not. `dotnet list package
+--vulnerable --include-transitive` and `--deprecated` report nothing for the
+desktop project.
+
+Outside C#: `ruff check` over `scripts` and `tests` reports one unused import
+(`scripts/preflight.py:21`), one placeholder-free f-string
+(`scripts/generate_icons.py:76`) and otherwise style preferences; its twelve
+`subprocess-run-without-check` hits are all deliberate, because every one of
+those call sites inspects `returncode` itself. `mypy --ignore-missing-imports`
+reports one real typing defect: `scripts/package.py:67` adds `".0"` to the
+`str | None` that `findtext(".//Version")` returns, so removing or moving that
+csproj `Version` element would crash the packaging script with a `TypeError`
+instead of a named error — worth keeping in mind for TD-36, which moves version
+ownership. `node --check` passes for both browser suites; ESLint needs a repo
+config before it says anything useful, since the repository has none.
 
 ## Boundaries checked and found sound
 
