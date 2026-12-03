@@ -14,16 +14,58 @@ public sealed partial class EditingSession
         if ( expected.HasSameContent( updated ) )
             return;
         var revision = Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionFirst );
-        var previous = expected.Occurrences.ToDictionary( citation => citation.Id );
-        foreach ( var occurrence in updated.Occurrences )
+        foreach ( var anchor in ChangedAnchors( expected, updated ) )
         {
-            if ( previous.TryGetValue( occurrence.Id, out var existing ) && existing.Anchor == occurrence.Anchor )
-                continue;
-            var anchor = occurrence.Anchor;
             if ( FindBuffer( BookSide.Revision, anchor.Path )?.Modified == true )
             {
                 throw new BookOperationRefusedException( ErrorText.CitationAnchorDraftPending );
             }
+        }
+
+        ValidateCitations( expected, updated, revision );
+        _history.Push( CaptureCitations( revision, default ) );
+        Project.ReplaceCitations( updated );
+        Touch();
+    }
+
+    /// <summary>
+    /// Links the selected printed or OCR citation text to library records as one Undo step without changing its visible text. A block
+    /// without an ID receives a new one in the same step; a pending draft of the resource is refused so the anchor matches the book.
+    /// </summary>
+    public async Task<CitationLinkTarget> LinkExistingCitationAsync( SourceBuffer buffer, int anchor, int active, ImmutableArray<CitationItem> items,
+        CancellationToken ct = default )
+    {
+        RequireRevisionContent( buffer );
+        if ( buffer.Modified )
+        {
+            throw new BookOperationRefusedException( ErrorText.CitationAnchorDraftPending );
+        }
+
+        var library = Project.Citations;
+        var target = CitationLinks.Describe( Project.After!, buffer.Path, buffer.Draft, anchor, active, ct );
+        var linked = CitationLinks.Link( library, target, items );
+        if ( target.NewId is null )
+        {
+            ChangeCitations( library, linked );
+            return target;
+        }
+
+        await RevisionTransactionAsync( async ( book, token ) =>
+        {
+            await book.ReplaceDocumentSourceAsync( buffer.Path, CitationLinks.GiveId( book.GetDocumentSource( buffer.Path ), target, token ), token ).ConfigureAwait( false );
+            return new RevisionEdit( book, [], Citations: linked );
+        },
+            ErrorText.CitationAnchorChanged,
+            ct );
+        return target;
+    }
+
+    /// <summary>The updated library, after checking that every new or moved anchor resolves exactly where it was saved.</summary>
+    private static CitationLibrary ValidateCitations( CitationLibrary expected, CitationLibrary updated, Book revision )
+    {
+        updated.Validate();
+        foreach ( var anchor in ChangedAnchors( expected, updated ) )
+        {
             var resolved = CitationAnchors.Resolve( revision, anchor );
             if ( resolved.Status != CitationAnchorStatus.Resolved || resolved.Path != anchor.Path || resolved.Start != anchor.Start )
             {
@@ -31,9 +73,15 @@ public sealed partial class EditingSession
             }
         }
 
-        _history.Push( CaptureCitations( revision, default ) );
-        Project.ReplaceCitations( updated );
-        Touch();
+        return updated;
+    }
+
+    private static IEnumerable<CitationAnchor> ChangedAnchors( CitationLibrary expected, CitationLibrary updated )
+    {
+        var previous = expected.Occurrences.ToDictionary( citation => citation.Id );
+        return updated.Occurrences
+            .Where( occurrence => !previous.TryGetValue( occurrence.Id, out var existing ) || existing.Anchor != occurrence.Anchor )
+            .Select( occurrence => occurrence.Anchor );
     }
 
     private Snapshot CaptureCitations( Book revision, CancellationToken ct ) =>

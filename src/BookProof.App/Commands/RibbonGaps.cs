@@ -21,7 +21,6 @@ internal static class RibbonGaps
         new( "add-citation", UiText.RibbonAddCitation, UiText.RibbonReferences, RibbonEligibility.Editable, 388 ),
         new( "citation-library", UiText.RibbonZoteroLibrary, UiText.RibbonReferences, RibbonEligibility.Book, 387 ),
         new( "edit-citation", UiText.RibbonEditCitation, UiText.RibbonReferences, RibbonEligibility.Editable, 389 ),
-        new( "link-citation", UiText.RibbonLinkExistingCitation, UiText.RibbonReferences, RibbonEligibility.Editable, 390 ),
         new( "insert-bibliography", UiText.RibbonBibliography, UiText.RibbonReferences, RibbonEligibility.Editable, 393 ),
         new( "citation-style", UiText.RibbonCitationStyle, UiText.RibbonReferences, RibbonEligibility.Book, 392 ),
         new( "bibliography-settings", UiText.RibbonBibliographySettings, UiText.RibbonReferences, RibbonEligibility.Book, 392 ),

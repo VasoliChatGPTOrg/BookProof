@@ -7881,4 +7881,49 @@ Suggestion: {4}</value>
   <data name="NoLaterContentsPlace" xml:space="preserve">
     <value>There is no later place in the contents history.</value>
   </data>
+  <data name="ImportABibliographicLibraryFirst" xml:space="preserve">
+    <value>Import a bibliographic library into the project first.</value>
+  </data>
+  <data name="CitationLinked" xml:space="preserve">
+    <value>Linked “{0}” to {1} record(s) without changing its text.</value>
+  </data>
+  <data name="CitationLinkFilter" xml:space="preserve">
+    <value>Find a record</value>
+  </data>
+  <data name="CitationLinkRecords" xml:space="preserve">
+    <value>Bibliographic records</value>
+  </data>
+  <data name="CitationLocatorNone" xml:space="preserve">
+    <value>No locator</value>
+  </data>
+  <data name="CitationLocatorType" xml:space="preserve">
+    <value>Locator</value>
+  </data>
+  <data name="CitationLocatorValue" xml:space="preserve">
+    <value>Locator value</value>
+  </data>
+  <data name="CitationLocatorPage" xml:space="preserve">
+    <value>Page</value>
+  </data>
+  <data name="CitationLocatorChapter" xml:space="preserve">
+    <value>Chapter</value>
+  </data>
+  <data name="CitationLocatorSection" xml:space="preserve">
+    <value>Section</value>
+  </data>
+  <data name="CitationLocatorParagraph" xml:space="preserve">
+    <value>Paragraph</value>
+  </data>
+  <data name="CitationLocatorVolume" xml:space="preserve">
+    <value>Volume</value>
+  </data>
+  <data name="LinkCitation" xml:space="preserve">
+    <value>Link</value>
+  </data>
+  <data name="CitationLinkSelectedText" xml:space="preserve">
+    <value>Citation text “{0}” in {1}. The text is not rewritten.</value>
+  </data>
+  <data name="CitationRecordEdition" xml:space="preserve">
+    <value>edition {0}</value>
+  </data>
 </root>

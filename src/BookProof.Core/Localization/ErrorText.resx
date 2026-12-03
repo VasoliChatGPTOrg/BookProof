@@ -1583,4 +1583,13 @@ AFTER
   <data name="ReferenceImportFormat" xml:space="preserve">
     <value>Choose a BibTeX (.bib), RIS (.ris), or CSL JSON (.json) file.</value>
   </data>
+  <data name="SelectExistingCitationText" xml:space="preserve">
+    <value>Select the citation text inside one paragraph, without splitting a tag.</value>
+  </data>
+  <data name="ChooseABibliographicRecord" xml:space="preserve">
+    <value>Choose at least one record from the project's bibliographic library.</value>
+  </data>
+  <data name="CitationAlreadyLinked" xml:space="preserve">
+    <value>This text is already linked to the same records.</value>
+  </data>
 </root>

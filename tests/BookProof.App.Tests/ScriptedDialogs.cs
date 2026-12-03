@@ -101,6 +101,7 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
     public Func<IReadOnlyList<CrossReferenceTarget>, Task<string?>>? CrossReference { get; set; }
 
     public Func<SourceIndexTarget, Task<string?>>? IndexEntry { get; set; }
+    public Func<CitationLinkTarget, IReadOnlyList<BibliographicItem>, Task<CitationItem[]?>>? CitationLink { get; set; }
 
     public Func<IReadOnlyList<ViewChoice<string>>, Task<string?>>? BookPalette { get; set; }
 
@@ -113,6 +114,9 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
         => BookPalette?.Invoke( palettes ) ?? _native.ChooseBookPaletteAsync( owner, palettes );
 
     public Task<string?> IndexEntryAsync( Window owner, SourceIndexTarget target ) => IndexEntry?.Invoke( target ) ?? _native.IndexEntryAsync( owner, target );
+
+    public Task<CitationItem[]?> CitationLinkAsync( Window owner, CitationLinkTarget target, IReadOnlyList<BibliographicItem> records )
+        => CitationLink?.Invoke( target, records ) ?? _native.CitationLinkAsync( owner, target, records );
 
     public Task<string?> CrossReferenceAsync( Window owner, IReadOnlyList<CrossReferenceTarget> targets )
         => CrossReference?.Invoke( targets ) ?? _native.CrossReferenceAsync( owner, targets );

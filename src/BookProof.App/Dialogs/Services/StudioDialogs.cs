@@ -47,6 +47,9 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<string?> IndexEntryAsync( Window owner, SourceIndexTarget target ) => new IndexEntryDialog( target ).ShowDialog<string?>( owner );
 
+    public Task<CitationItem[]?> CitationLinkAsync( Window owner, CitationLinkTarget target, IReadOnlyList<BibliographicItem> records )
+        => new BookProof.App.Dialogs.References.CitationLinkDialog( target, records ).ShowDialog<CitationItem[]?>( owner );
+
     public Task<string?> CrossReferenceAsync( Window owner, IReadOnlyList<CrossReferenceTarget> targets ) => new CrossReferenceDialog( targets ).ShowDialog<string?>( owner );
 
     public Task<bool?> ClipboardTableAsync( Window owner, ClipboardTable table ) => new ClipboardTableDialog( table ).ShowDialog<bool?>( owner );

@@ -34,6 +34,7 @@ internal sealed partial class CoreSuite
         await PendingChangeStates();
         await Persistence();
         await CitationChecks();
+        await CitationLinkChecks();
         await ReferenceImportChecks();
         await Recovery();
         await ProfileChanges();

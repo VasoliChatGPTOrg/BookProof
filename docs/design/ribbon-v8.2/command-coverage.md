@@ -14,7 +14,7 @@ changes nothing; it is declared in `Commands/RibbonGaps.cs` and leaves that list
 | Insert | Complete | 11 | 0 |
 | EPUB | Drafts, Structure and Package as icon grids; Source and Validation as V7.1 | 14 | 0 |
 | Review | Dictionaries and Text cleanup as icon grids; other groups as V7.1 | 19 | 0 |
-| References | Complete | 11 | 11 |
+| References | Complete | 12 | 10 |
 
 ## Header
 
@@ -167,7 +167,7 @@ Icon-only commands keep their full label as accessible name and tooltip.
 | Citations / Zotero library | `citation-library` | Book | `RibbonGaps` | Missing, #387 |
 | Search Everywhere / Import bibliographic library | `import-references` | Desktop | `StudioWindow.ReferenceImport` | Implemented, #386 |
 | Citations / Edit citation | `edit-citation` | Editable | `RibbonGaps` | Missing, #389 |
-| Citations / Link existing | `link-citation` | Editable | `RibbonGaps` | Missing, #390 |
+| Citations / Link existing | `link-citation` | Editable | `StudioWindow.CitationLinks` | Implemented, #390 |
 | Bibliography / Bibliography | `insert-bibliography` | Editable | `RibbonGaps` | Missing, #393 |
 | Bibliography / Citation style | `citation-style` | Book | `RibbonGaps` | Missing, #392 |
 | Bibliography / Refresh | `refresh-citations` | Editable | `RibbonGaps` | Missing, #394 |

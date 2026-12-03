@@ -59,6 +59,8 @@ internal interface IStudioDialogs
     /// <summary>The confirmed index term, or null when cancelled.</summary>
     Task<string?> IndexEntryAsync( Window owner, SourceIndexTarget target );
 
+    Task<CitationItem[]?> CitationLinkAsync( Window owner, CitationLinkTarget target, IReadOnlyList<BibliographicItem> records );
+
     /// <summary>The chosen cross-reference link, or null when cancelled.</summary>
     Task<string?> CrossReferenceAsync( Window owner, IReadOnlyList<CrossReferenceTarget> targets );
 

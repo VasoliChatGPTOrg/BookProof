@@ -1,0 +1,82 @@
+using BookProof.App.Dialogs.References;
+
+internal sealed partial class GuiSuite
+{
+    private const string CitationLinkSource = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Citations</title></head><body><p>As shown (<em>Kant</em>, 1790) here.</p></body></html>";
+    private const string CitationLinkText = "(Kant, 1790)";
+
+    private static readonly BibliographicItem[] CitationLinkRecords = [
+        new( new( "bibtex", "kant.bib", "kant1790" ), new()
+        {
+            Title = "Kritik der Urteilskraft", Date = "1790", Creators = [ new( "author", "Kant", "Immanuel" ) ]
+        } ),
+        new( new( "bibtex", "kant.bib", "kant1793" ), new()
+        {
+            Title = "Kritik der Urteilskraft", Date = "1793", Edition = "2", Creators = [ new( "author", "Kant", "Immanuel" ) ]
+        } ) ];
+
+    /// <summary>The citation source open in Code with the bracketed citation selected and the project library holding two editions.</summary>
+    private ( StudioWindow Studio, AvaloniaEdit.TextEditor Code, string Original ) OpenCitationSelection( bool withRecords = true )
+    {
+        var opened = OpenSourceSelection( CitationLinkSource, "(<em>", "(<em>Kant</em>, 1790)".Length );
+        if ( withRecords )
+        {
+            opened.Studio.Session.ChangeCitations( opened.Studio.Session.Project.Citations, new()
+            {
+                Items = [ .. CitationLinkRecords ]
+            } );
+            opened.Studio.Session.MarkSaved();
+        }
+
+        return opened;
+    }
+
+    private void CitationLinkChecks()
+    {
+        Test( "Link existing citation records the selected Code text for the chosen edition and locator, keeps the source, and Undo or Cancel leave no link",
+            () =>
+        {
+            var ( empty, _, _ ) = OpenCitationSelection( false );
+            Check( empty.SearchCommandsFor( "link-citation" ).Single( match => match.Id == "link-citation" ).DisabledReason == UiText.ImportABibliographicLibraryFirst,
+                "Linking was offered without a bibliographic library" );
+            empty.CloseTestSession();
+
+            var ( studio, code, original ) = OpenCitationSelection();
+            var history = studio.Session.HistoryCount;
+            CitationLinkTarget? offered = null;
+            studio.DialogAnswers.CitationLink = ( target, _ ) =>
+            {
+                offered = target;
+                return Task.FromResult<CitationItem[]?>( null );
+            };
+            Execute( studio, "link-citation" );
+            Check( offered is { Text: CitationLinkText, ElementId: "bookproof-citation-1" } && studio.Session.Project.Citations.Occurrences.IsEmpty
+                && studio.Session.HistoryCount == history && !studio.Session.Dirty && code.Text == original,
+                "Cancelling the link changed the project or did not offer the visible citation text: " + offered );
+
+            studio.DialogAnswers.CitationLink = null;
+            var ( dialog, linking ) = OpenTextDialog<CitationLinkDialog>( studio, "link-citation" );
+            var records = Find<ListBox>( dialog, "CitationLinkRecords" );
+            Find<TextBox>( dialog, "CitationLinkFilter" ).Text = "1793";
+            Dispatcher.UIThread.RunJobs();
+            Check( records.Items.Count == 1, "The filter did not narrow the records to the chosen edition: " + string.Join( " | ", records.Items ) );
+            records.SelectedIndex = 0;
+            Find<ComboBox>( dialog, "CitationLinkLocatorType" ).SelectedIndex = 1;
+            Check( !Find<Button>( dialog, "CitationLinkApply" ).IsEnabled, "A locator without a value could be linked" );
+            Find<TextBox>( dialog, "CitationLinkLocatorValue" ).Text = "12";
+            InvokeTextDialogButton( dialog, UiText.LinkCitation, linking );
+
+            var occurrence = studio.Session.Project.Citations.Occurrences.Single();
+            var book = studio.Session.Project.After!;
+            Check( occurrence is { Ownership: CitationOwnership.LinkedExisting, Anchor.Text: CitationLinkText } && occurrence.Items.Single() == new CitationItem( CitationLinkRecords[ 1 ].Key, "page", "12" )
+                && CitationAnchors.Resolve( book, occurrence.Anchor ).Status == CitationAnchorStatus.Resolved
+                && book.GetDocumentSource( "book.xhtml" ) == original.Replace( "<p>", "<p id=\"bookproof-citation-1\">", StringComparison.Ordinal ),
+                "The link was not recorded for the chosen edition and locator, or the visible text changed: " + book.GetDocumentSource( "book.xhtml" ) );
+            Execute( studio, "undo" );
+            Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == original && studio.Session.Project.Citations.Occurrences.IsEmpty
+                && studio.Session.Project.Citations.Items.Length == 2,
+                "One Undo did not remove the ID and the link together" );
+            studio.CloseTestSession();
+        } );
+    }
+}
