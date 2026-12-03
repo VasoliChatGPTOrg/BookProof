@@ -48,9 +48,6 @@
   <data name="ChooseAColumnWithinTheSelectedSourceLine" xml:space="preserve">
     <value>Izaberite kolonu unutar izabranog reda izvora.</value>
   </data>
-  <data name="ChooseAJsonDestinationForTheValidationReport" xml:space="preserve">
-    <value>Izaberite .json odredište za izveštaj validacije.</value>
-  </data>
   <data name="ChooseALineWithinTheCurrentSource" xml:space="preserve">
     <value>Izaberite red unutar trenutnog izvora.</value>
   </data>

@@ -12,12 +12,6 @@
   <data name="AFileWriteIsInProgressNewEditsRemain" xml:space="preserve">
     <value>A file write is in progress. New edits remain unsaved.</value>
   </data>
-  <data name="Accept" xml:space="preserve">
-    <value>Accept</value>
-  </data>
-  <data name="AcceptSelectedChange" xml:space="preserve">
-    <value>Accept selected change</value>
-  </data>
   <data name="ActiveBookSourceOnlyViewPixelsControlReadingGeometry" xml:space="preserve">
     <value>Active book source only. View pixels control reading geometry, not printed page labels or exported CSS.</value>
   </data>
@@ -56,9 +50,6 @@
   </data>
   <data name="AllChangesFilter" xml:space="preserve">
     <value>All</value>
-  </data>
-  <data name="AllParagraphStyles" xml:space="preserve">
-    <value>All paragraph styles</value>
   </data>
   <data name="AllSeverities" xml:space="preserve">
     <value>All severities</value>
@@ -528,9 +519,6 @@
   <data name="CouldNotOpenSourceDiagnosticMessage" xml:space="preserve">
     <value>Could not open source diagnostic: {0}</value>
   </data>
-  <data name="CouldNotOpenTheBlockingError" xml:space="preserve">
-    <value>{0} Could not open the blocking error: {1}</value>
-  </data>
   <data name="CouldNotOpenValidationProblemMessage" xml:space="preserve">
     <value>Could not open validation problem: {0}</value>
   </data>
@@ -651,9 +639,6 @@
   <data name="DisplayDarkDocumentPaperWithoutChangingBookColorsOr" xml:space="preserve">
     <value>Display dark document paper without changing book colors or the PDF scan.</value>
   </data>
-  <data name="Dock" xml:space="preserve">
-    <value>Dock {0}</value>
-  </data>
   <data name="DockBottom" xml:space="preserve">
     <value>Dock bottom</value>
   </data>
@@ -665,9 +650,6 @@
   </data>
   <data name="DockRight" xml:space="preserve">
     <value>Dock right</value>
-  </data>
-  <data name="DockTools" xml:space="preserve">
-    <value>Dock tools…</value>
   </data>
   <data name="DockedToolsRequireControlContent" xml:space="preserve">
     <value>Docked tools require control content.</value>
@@ -1284,9 +1266,6 @@ Class: {2}</value>
   <data name="LayoutStoredInThisProjectSaveProjectToPersist" xml:space="preserve">
     <value>{0} layout stored in this project · Save project to persist it</value>
   </data>
-  <data name="Layouts" xml:space="preserve">
-    <value>Layouts</value>
-  </data>
   <data name="LeftMargin" xml:space="preserve">
     <value>Left margin</value>
   </data>
@@ -1319,9 +1298,6 @@ Class: {2}</value>
   </data>
   <data name="LinkedPreviewEditable" xml:space="preserve">
     <value>Linked preview · editable</value>
-  </data>
-  <data name="List" xml:space="preserve">
-    <value>List</value>
   </data>
   <data name="LiteralMatching" xml:space="preserve">
     <value>Literal</value>
@@ -1405,12 +1381,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="MissingSourceSyntaxColor" xml:space="preserve">
     <value>Missing source syntax color: {0}</value>
   </data>
-  <data name="Mode" xml:space="preserve">
-    <value>Mode</value>
-  </data>
-  <data name="Modify" xml:space="preserve">
-    <value>Modify…</value>
-  </data>
   <data name="ModifyNamedStyle" xml:space="preserve">
     <value>Modify named style</value>
   </data>
@@ -1441,17 +1411,11 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="NativePDFImageFontVerificationFailed" xml:space="preserve">
     <value>Native PDF/image/font verification failed.</value>
   </data>
-  <data name="New" xml:space="preserve">
-    <value>New…</value>
-  </data>
   <data name="NewStyle" xml:space="preserve">
     <value>New style</value>
   </data>
   <data name="NextDocumentTab" xml:space="preserve">
     <value>Next document tab</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>Next</value>
   </data>
   <data name="NextChange" xml:space="preserve">
     <value>Next change</value>
@@ -1681,9 +1645,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="OriginalEpubSourceHeader" xml:space="preserve">
     <value>ORIGINAL EPUB</value>
   </data>
-  <data name="OriginalHtmlSourceHeader" xml:space="preserve">
-    <value>ORIGINAL HTML</value>
-  </data>
   <data name="OriginalPDF" xml:space="preserve">
     <value>Original PDF</value>
   </data>
@@ -1701,9 +1662,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="PDF" xml:space="preserve">
     <value>PDF</value>
-  </data>
-  <data name="PDF3Way" xml:space="preserve">
-    <value>PDF 3-way</value>
   </data>
   <data name="PDFAlignment" xml:space="preserve">
     <value>PDF alignment</value>
@@ -1803,9 +1761,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="Paste" xml:space="preserve">
     <value>Paste</value>
-  </data>
-  <data name="PasteText" xml:space="preserve">
-    <value>Paste text</value>
   </data>
   <data name="PdfAnchorFollowSelection" xml:space="preserve">
     <value>From current original location / selected change</value>
@@ -2005,9 +1960,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="PreviousDocumentTab" xml:space="preserve">
     <value>Previous document tab</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>Previous</value>
   </data>
   <data name="PreviousChange" xml:space="preserve">
     <value>Previous change</value>
@@ -2220,9 +2172,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="RegularExpressionDotNet" xml:space="preserve">
     <value>Regular expression (.NET)</value>
   </data>
-  <data name="Reject" xml:space="preserve">
-    <value>Reject</value>
-  </data>
   <data name="RemoveAnchor" xml:space="preserve">
     <value>Remove anchor</value>
   </data>
@@ -2310,17 +2259,11 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="ReportExportRetryHelp" xml:space="preserve">
     <value>Report export failed: {0} Retry when ready.</value>
   </data>
-  <data name="ReportJSON" xml:space="preserve">
-    <value>Report JSON</value>
-  </data>
   <data name="ReportStaleResultsSuffix" xml:space="preserve">
     <value> · stale committed results identified</value>
   </data>
   <data name="ResetAnchors" xml:space="preserve">
     <value>Reset anchors</value>
-  </data>
-  <data name="ResetCurrentLayout" xml:space="preserve">
-    <value>Reset current layout</value>
   </data>
   <data name="ResetCurrentWorkspaceLayoutToDefaults" xml:space="preserve">
     <value>Reset current workspace layout to defaults</value>
@@ -2501,9 +2444,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="SearchCommands2" xml:space="preserve">
     <value>Search commands</value>
-  </data>
-  <data name="SearchCommandsWithShortcuts" xml:space="preserve">
-    <value>Search commands ({0})</value>
   </data>
   <data name="SearchFailed" xml:space="preserve">
     <value>Search failed: {0}</value>
@@ -2897,9 +2837,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="SpaceBefore" xml:space="preserve">
     <value>Space before</value>
   </data>
-  <data name="Spacing" xml:space="preserve">
-    <value>Spacing</value>
-  </data>
   <data name="Split" xml:space="preserve">
     <value>Split</value>
   </data>
@@ -3088,9 +3025,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   </data>
   <data name="Table" xml:space="preserve">
     <value>Table</value>
-  </data>
-  <data name="Tag" xml:space="preserve">
-    <value>Tag</value>
   </data>
   <data name="TargetLanguageIsUnchanged" xml:space="preserve">
     <value>Target language is unchanged.</value>
@@ -4513,9 +4447,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="MergeCommandWithDirection" xml:space="preserve">
     <value>{0}: {1}</value>
   </data>
-  <data name="RestoreFromOriginal" xml:space="preserve">
-    <value>Restore from Original</value>
-  </data>
   <data name="ChangeOverviewHelp" xml:space="preserve">
     <value>Top: Original. Bottom: Revision. Filled marks cover changed text; hollow marks are insertion or deletion anchors. Outlines connect the selected change. Diagonal marks are reviewed. Click a track to select the nearest visible change. Arrow keys move in comparison order; Home/End jump to the first/last change; Enter returns to the selected change. Dense marks may overlap; the keyboard visits every visible change. Pending drafts are excluded.</value>
   </data>
@@ -4637,9 +4568,6 @@ Revision: {1}</value>
   </data>
   <data name="ChangeEvidenceInlineSemantics" xml:space="preserve">
     <value>Semantic tags, language, roles or link targets differ in matched text. Their correspondence and significance require review.</value>
-  </data>
-  <data name="AcceptRevision" xml:space="preserve">
-    <value>Accept Revision</value>
   </data>
   <data name="AcceptSelectedRevision" xml:space="preserve">
     <value>Accept Revision for the selected change</value>
@@ -4896,9 +4824,6 @@ Revision: {1}</value>
   <data name="SelectionCopied" xml:space="preserve">
     <value>Copied the selected text to the clipboard.</value>
   </data>
-  <data name="ApplyStyle" xml:space="preserve">
-    <value>Apply style</value>
-  </data>
   <data name="ManageStyles" xml:space="preserve">
     <value>Manage styles</value>
   </data>
@@ -5151,9 +5076,6 @@ Revision: {1}</value>
   <data name="MacLaunchIntegrityFailed" xml:space="preserve">
     <value>The BookProof package failed its file integrity check. Check the details above, then download and extract a new copy from the official GitHub release.</value>
   </data>
-  <data name="MacLaunchReadme" xml:space="preserve">
-    <value>First launch on macOS: run BookProof.sh in Terminal. This build has no Apple Developer ID signature and is not notarized. macOS may describe an unsigned downloaded app as damaged. The launcher checks all packaged application files, then asks before removing quarantine from this BookProof.app only. Approve only a download whose source you trust. After approval, BookProof.app can be opened normally.</value>
-  </data>
   <data name="Graphite" xml:space="preserve">
     <value>Graphite</value>
   </data>
@@ -5220,18 +5142,6 @@ Revision: {1}</value>
   <data name="RibbonCustom" xml:space="preserve">
     <value>Custom</value>
   </data>
-  <data name="Ribbon10" xml:space="preserve">
-    <value>1.0</value>
-  </data>
-  <data name="Ribbon115" xml:space="preserve">
-    <value>1.15</value>
-  </data>
-  <data name="Ribbon15" xml:space="preserve">
-    <value>1.5</value>
-  </data>
-  <data name="Ribbon20" xml:space="preserve">
-    <value>2.0</value>
-  </data>
   <data name="RibbonDecreaseIndent" xml:space="preserve">
     <value>Decrease indent</value>
   </data>
@@ -5291,9 +5201,6 @@ Revision: {1}</value>
   </data>
   <data name="RibbonRename" xml:space="preserve">
     <value>Rename</value>
-  </data>
-  <data name="RibbonCreateFromSelection" xml:space="preserve">
-    <value>Create from selection</value>
   </data>
   <data name="RibbonFindInstances" xml:space="preserve">
     <value>Find instances</value>
@@ -5766,12 +5673,6 @@ Revision: {1}</value>
   <data name="RibbonLayoutPreset" xml:space="preserve">
     <value>Layout preset</value>
   </data>
-  <data name="RibbonManageLayouts" xml:space="preserve">
-    <value>Manage layouts</value>
-  </data>
-  <data name="RibbonSaveLayout" xml:space="preserve">
-    <value>Save layout</value>
-  </data>
   <data name="RibbonResetLayout" xml:space="preserve">
     <value>Reset layout</value>
   </data>
@@ -5853,9 +5754,6 @@ Revision: {1}</value>
   <data name="RibbonNavigation" xml:space="preserve">
     <value>Navigation</value>
   </data>
-  <data name="RibbonRenameStyle" xml:space="preserve">
-    <value>Rename style</value>
-  </data>
   <data name="RibbonCreateStyleFromSelection" xml:space="preserve">
     <value>Create style from selection</value>
   </data>
@@ -5913,53 +5811,17 @@ Revision: {1}</value>
   <data name="RibbonApplySelectedDrafts" xml:space="preserve">
     <value>Apply selected drafts</value>
   </data>
-  <data name="RibbonEpub2ValidationProfile" xml:space="preserve">
-    <value>EPUB 2 validation profile</value>
-  </data>
-  <data name="RibbonEpub3ValidationProfile" xml:space="preserve">
-    <value>EPUB 3 validation profile</value>
-  </data>
-  <data name="RibbonExportHtmlValidationReport" xml:space="preserve">
-    <value>Export HTML validation report</value>
-  </data>
-  <data name="RibbonExportTextValidationReport" xml:space="preserve">
-    <value>Export text validation report</value>
-  </data>
-  <data name="RibbonCheckProofingScope" xml:space="preserve">
-    <value>Check proofing scope</value>
-  </data>
   <data name="RibbonTypographyChecks" xml:space="preserve">
     <value>Typography checks</value>
   </data>
   <data name="RibbonOcrChecks" xml:space="preserve">
     <value>OCR checks</value>
   </data>
-  <data name="RibbonManageProofingLanguages" xml:space="preserve">
-    <value>Manage proofing languages</value>
-  </data>
-  <data name="RibbonAddWordToProjectDictionary" xml:space="preserve">
-    <value>Add word to project dictionary</value>
-  </data>
-  <data name="RibbonAddWordToPersonalDictionary" xml:space="preserve">
-    <value>Add word to personal dictionary</value>
-  </data>
-  <data name="RibbonImportDictionary" xml:space="preserve">
-    <value>Import dictionary</value>
-  </data>
-  <data name="RibbonExportDictionary" xml:space="preserve">
-    <value>Export dictionary</value>
-  </data>
-  <data name="RibbonIgnoreAllOccurrences" xml:space="preserve">
-    <value>Ignore all occurrences</value>
-  </data>
   <data name="RibbonAutocorrectReplacementLists" xml:space="preserve">
     <value>AutoCorrect replacement lists</value>
   </data>
   <data name="RibbonCleanUpLigaturesInScope" xml:space="preserve">
     <value>Clean up ligatures in scope</value>
-  </data>
-  <data name="RibbonTransliterateSerbianText" xml:space="preserve">
-    <value>Transliterate Serbian text</value>
   </data>
   <data name="RibbonNavigateProofingIssues" xml:space="preserve">
     <value>Navigate proofing issues</value>
@@ -5973,41 +5835,14 @@ Revision: {1}</value>
   <data name="RibbonRemoveScannedPdf" xml:space="preserve">
     <value>Remove scanned PDF</value>
   </data>
-  <data name="RibbonFilterChangeStatuses" xml:space="preserve">
-    <value>Filter change statuses</value>
-  </data>
   <data name="RibbonReviewSelectedChanges" xml:space="preserve">
     <value>Review selected changes</value>
-  </data>
-  <data name="RibbonReviewChangesInEntireBook" xml:space="preserve">
-    <value>Review changes in entire book</value>
   </data>
   <data name="RibbonComparisonReviewReport" xml:space="preserve">
     <value>Comparison review report</value>
   </data>
-  <data name="RibbonDirectFormattingMarks" xml:space="preserve">
-    <value>Direct formatting marks</value>
-  </data>
-  <data name="RibbonOcrDifferenceMarks" xml:space="preserve">
-    <value>OCR difference marks</value>
-  </data>
-  <data name="RibbonStylesPanel" xml:space="preserve">
-    <value>Styles panel</value>
-  </data>
   <data name="RibbonProofingIssuesPanel" xml:space="preserve">
     <value>Proofing issues panel</value>
-  </data>
-  <data name="RibbonBookmarksPanel" xml:space="preserve">
-    <value>Bookmarks panel</value>
-  </data>
-  <data name="RibbonSourcePanel" xml:space="preserve">
-    <value>Source panel</value>
-  </data>
-  <data name="RibbonDictionariesPanel" xml:space="preserve">
-    <value>Dictionaries panel</value>
-  </data>
-  <data name="RibbonDockableHistoryPanel" xml:space="preserve">
-    <value>Dockable history panel</value>
   </data>
   <data name="RibbonImageAlignment" xml:space="preserve">
     <value>Image alignment</value>
@@ -6069,17 +5904,8 @@ Revision: {1}</value>
   <data name="DesignFont" xml:space="preserve">
     <value>Body font</value>
   </data>
-  <data name="DesignLeading" xml:space="preserve">
-    <value>Line spacing</value>
-  </data>
-  <data name="DesignFontSize" xml:space="preserve">
-    <value>Body size (pt)</value>
-  </data>
   <data name="PreviewBookDesign" xml:space="preserve">
     <value>Preview book design</value>
-  </data>
-  <data name="ApplyBookDesign" xml:space="preserve">
-    <value>Apply book design</value>
   </data>
   <data name="ReadingSettings" xml:space="preserve">
     <value>Reading settings</value>
@@ -6161,9 +5987,6 @@ Revision: {1}</value>
   </data>
   <data name="StatusProofLanguage" xml:space="preserve">
     <value>Language {0}</value>
-  </data>
-  <data name="ProofScopeLabel" xml:space="preserve">
-    <value>Proofing scope</value>
   </data>
   <data name="Ribbon" xml:space="preserve">
     <value>Ribbon</value>

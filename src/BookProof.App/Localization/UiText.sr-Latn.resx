@@ -12,12 +12,6 @@
   <data name="AFileWriteIsInProgressNewEditsRemain" xml:space="preserve">
     <value>Upis datoteke je u toku. Nove izmene ostaju nesačuvane.</value>
   </data>
-  <data name="Accept" xml:space="preserve">
-    <value>Prihvati</value>
-  </data>
-  <data name="AcceptSelectedChange" xml:space="preserve">
-    <value>Prihvati izabranu izmenu</value>
-  </data>
   <data name="ActiveBookSourceOnlyViewPixelsControlReadingGeometry" xml:space="preserve">
     <value>Samo aktivni izvor knjige. Pikseli prikaza određuju geometriju čitanja, ne odštampane oznake strana ni izvezeni CSS.</value>
   </data>
@@ -56,9 +50,6 @@
   </data>
   <data name="AllChangesFilter" xml:space="preserve">
     <value>Sve</value>
-  </data>
-  <data name="AllParagraphStyles" xml:space="preserve">
-    <value>Svi stilovi pasusa</value>
   </data>
   <data name="AllSeverities" xml:space="preserve">
     <value>Sve ozbiljnosti</value>
@@ -528,9 +519,6 @@
   <data name="CouldNotOpenSourceDiagnosticMessage" xml:space="preserve">
     <value>Dijagnostiku izvora nije moguće otvoriti: {0}</value>
   </data>
-  <data name="CouldNotOpenTheBlockingError" xml:space="preserve">
-    <value>{0} Blokirajuću grešku nije moguće otvoriti: {1}</value>
-  </data>
   <data name="CouldNotOpenValidationProblemMessage" xml:space="preserve">
     <value>Problem validacije nije moguće otvoriti: {0}</value>
   </data>
@@ -651,9 +639,6 @@
   <data name="DisplayDarkDocumentPaperWithoutChangingBookColorsOr" xml:space="preserve">
     <value>Prikazuje tamni papir dokumenta bez menjanja boja knjige ili PDF skena.</value>
   </data>
-  <data name="Dock" xml:space="preserve">
-    <value>Usidri {0}</value>
-  </data>
   <data name="DockBottom" xml:space="preserve">
     <value>Usidri dole</value>
   </data>
@@ -665,9 +650,6 @@
   </data>
   <data name="DockRight" xml:space="preserve">
     <value>Usidri desno</value>
-  </data>
-  <data name="DockTools" xml:space="preserve">
-    <value>Usidri alate…</value>
   </data>
   <data name="DockedToolsRequireControlContent" xml:space="preserve">
     <value>Usidreni alati zahtevaju kontrolni sadržaj.</value>
@@ -1284,9 +1266,6 @@ Klasa: {2}</value>
   <data name="LayoutStoredInThisProjectSaveProjectToPersist" xml:space="preserve">
     <value>Raspored {0} je sačuvan u ovom projektu · sačuvajte projekat da bi ostao</value>
   </data>
-  <data name="Layouts" xml:space="preserve">
-    <value>Rasporedi</value>
-  </data>
   <data name="LeftMargin" xml:space="preserve">
     <value>Leva margina</value>
   </data>
@@ -1319,9 +1298,6 @@ Klasa: {2}</value>
   </data>
   <data name="LinkedPreviewEditable" xml:space="preserve">
     <value>Povezani pregled · može se uređivati</value>
-  </data>
-  <data name="List" xml:space="preserve">
-    <value>Lista</value>
   </data>
   <data name="LiteralMatching" xml:space="preserve">
     <value>Doslovno</value>
@@ -1405,12 +1381,6 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   <data name="MissingSourceSyntaxColor" xml:space="preserve">
     <value>Nedostaje boja sintakse izvora: {0}</value>
   </data>
-  <data name="Mode" xml:space="preserve">
-    <value>Režim</value>
-  </data>
-  <data name="Modify" xml:space="preserve">
-    <value>Izmeni…</value>
-  </data>
   <data name="ModifyNamedStyle" xml:space="preserve">
     <value>Izmeni imenovani stil</value>
   </data>
@@ -1441,17 +1411,11 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   <data name="NativePDFImageFontVerificationFailed" xml:space="preserve">
     <value>Provera izvornog PDF-a, slika i fontova nije uspela.</value>
   </data>
-  <data name="New" xml:space="preserve">
-    <value>Novo…</value>
-  </data>
   <data name="NewStyle" xml:space="preserve">
     <value>Novi stil</value>
   </data>
   <data name="NextDocumentTab" xml:space="preserve">
     <value>Sledeća kartica dokumenta</value>
-  </data>
-  <data name="Next" xml:space="preserve">
-    <value>Sledeće</value>
   </data>
   <data name="NextChange" xml:space="preserve">
     <value>Sledeća izmena</value>
@@ -1681,9 +1645,6 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   <data name="OriginalEpubSourceHeader" xml:space="preserve">
     <value>ORIGINALNI EPUB</value>
   </data>
-  <data name="OriginalHtmlSourceHeader" xml:space="preserve">
-    <value>ORIGINALNI HTML</value>
-  </data>
   <data name="OriginalPDF" xml:space="preserve">
     <value>Originalni PDF</value>
   </data>
@@ -1701,9 +1662,6 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   </data>
   <data name="PDF" xml:space="preserve">
     <value>PDF</value>
-  </data>
-  <data name="PDF3Way" xml:space="preserve">
-    <value>PDF trosmerno</value>
   </data>
   <data name="PDFAlignment" xml:space="preserve">
     <value>PDF poravnanje</value>
@@ -1803,9 +1761,6 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   </data>
   <data name="Paste" xml:space="preserve">
     <value>Nalepi</value>
-  </data>
-  <data name="PasteText" xml:space="preserve">
-    <value>Nalepi tekst</value>
   </data>
   <data name="PdfAnchorFollowSelection" xml:space="preserve">
     <value>Sa trenutne originalne lokacije / izabrane izmene</value>
@@ -2005,9 +1960,6 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   </data>
   <data name="PreviousDocumentTab" xml:space="preserve">
     <value>Prethodna kartica dokumenta</value>
-  </data>
-  <data name="Previous" xml:space="preserve">
-    <value>Prethodno</value>
   </data>
   <data name="PreviousChange" xml:space="preserve">
     <value>Prethodna izmena</value>
@@ -2220,9 +2172,6 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   <data name="RegularExpressionDotNet" xml:space="preserve">
     <value>Regularni izraz (.NET)</value>
   </data>
-  <data name="Reject" xml:space="preserve">
-    <value>Odbij</value>
-  </data>
   <data name="RemoveAnchor" xml:space="preserve">
     <value>Ukloni sidro</value>
   </data>
@@ -2310,17 +2259,11 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   <data name="ReportExportRetryHelp" xml:space="preserve">
     <value>Izvoz izveštaja nije uspeo: {0} Pokušajte ponovo kada budete spremni.</value>
   </data>
-  <data name="ReportJSON" xml:space="preserve">
-    <value>JSON izveštaj</value>
-  </data>
   <data name="ReportStaleResultsSuffix" xml:space="preserve">
     <value> · zastareli potvrđeni rezultati su označeni</value>
   </data>
   <data name="ResetAnchors" xml:space="preserve">
     <value>Vrati sidra na početno</value>
-  </data>
-  <data name="ResetCurrentLayout" xml:space="preserve">
-    <value>Vrati trenutni raspored</value>
   </data>
   <data name="ResetCurrentWorkspaceLayoutToDefaults" xml:space="preserve">
     <value>Vrati trenutni raspored radnog prostora na podrazumevani</value>
@@ -2501,9 +2444,6 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   </data>
   <data name="SearchCommands2" xml:space="preserve">
     <value>Pretraži komande</value>
-  </data>
-  <data name="SearchCommandsWithShortcuts" xml:space="preserve">
-    <value>Pretraži komande ({0})</value>
   </data>
   <data name="SearchFailed" xml:space="preserve">
     <value>Pretraga nije uspela: {0}</value>
@@ -2897,9 +2837,6 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
   <data name="SpaceBefore" xml:space="preserve">
     <value>Razmak pre</value>
   </data>
-  <data name="Spacing" xml:space="preserve">
-    <value>Razmaci</value>
-  </data>
   <data name="Split" xml:space="preserve">
     <value>Podeljeno</value>
   </data>
@@ -3088,9 +3025,6 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
   </data>
   <data name="Table" xml:space="preserve">
     <value>Tabela</value>
-  </data>
-  <data name="Tag" xml:space="preserve">
-    <value>Oznaka</value>
   </data>
   <data name="TargetLanguageIsUnchanged" xml:space="preserve">
     <value>Jezik cilja je nepromenjen.</value>
@@ -4513,9 +4447,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="MergeCommandWithDirection" xml:space="preserve">
     <value>{0}: {1}</value>
   </data>
-  <data name="RestoreFromOriginal" xml:space="preserve">
-    <value>Vrati iz originala</value>
-  </data>
   <data name="ChangeOverviewHelp" xml:space="preserve">
     <value>Gore: Original. Dole: Revizija. Pune oznake predstavljaju izmenjen tekst, a prazne mesta umetanja ili brisanja. Okviri povezuju izabranu promenu. Dijagonalne oznake su pregledane. Kliknite na traku da izaberete najbližu vidljivu promenu. Strelice biraju promene po redosledu poređenja; Home/End biraju prvu/poslednju promenu; Enter vraća na izabranu promenu. Guste oznake mogu da se preklapaju; tastatura prolazi kroz svaku vidljivu promenu. Nacrti na čekanju nisu uključeni.</value>
   </data>
@@ -4637,9 +4568,6 @@ Revizija: {1}</value>
   </data>
   <data name="ChangeEvidenceInlineSemantics" xml:space="preserve">
     <value>Semantičke oznake, jezik, uloge ili ciljevi veza razlikuju se u uparenom tekstu. Njihovo uparivanje i značaj zahtevaju proveru.</value>
-  </data>
-  <data name="AcceptRevision" xml:space="preserve">
-    <value>Prihvati Reviziju</value>
   </data>
   <data name="AcceptSelectedRevision" xml:space="preserve">
     <value>Prihvati Reviziju za izabranu promenu</value>
@@ -4896,9 +4824,6 @@ Revizija: {1}</value>
   <data name="SelectionCopied" xml:space="preserve">
     <value>Izabrani tekst je kopiran u klipbord.</value>
   </data>
-  <data name="ApplyStyle" xml:space="preserve">
-    <value>Primeni stil</value>
-  </data>
   <data name="ManageStyles" xml:space="preserve">
     <value>Upravljanje stilovima</value>
   </data>
@@ -5151,9 +5076,6 @@ Revizija: {1}</value>
   <data name="MacLaunchIntegrityFailed" xml:space="preserve">
     <value>Paket BookProof nije prošao proveru integriteta datoteka. Proverite detalje iznad, pa preuzmite i raspakujte novu kopiju sa zvanične GitHub stranice izdanja.</value>
   </data>
-  <data name="MacLaunchReadme" xml:space="preserve">
-    <value>Prvo otvaranje na macOS-u: pokrenite BookProof.sh u Terminalu. Ovo izdanje nema Apple Developer ID potpis i nije notarizovano. macOS može da prikaže preuzetu nepotpisanu aplikaciju kao oštećenu. Pokretač proverava sve datoteke u paketu aplikacije, pa traži odobrenje pre uklanjanja zabrane samo sa ove aplikacije BookProof.app. Odobrite samo preuzimanje čijem izvoru verujete. Posle odobrenja možete uobičajeno da otvarate BookProof.app.</value>
-  </data>
   <data name="Graphite" xml:space="preserve">
     <value>Grafitna</value>
   </data>
@@ -5220,18 +5142,6 @@ Revizija: {1}</value>
   <data name="RibbonCustom" xml:space="preserve">
     <value>Prilagođeno</value>
   </data>
-  <data name="Ribbon10" xml:space="preserve">
-    <value>1.0</value>
-  </data>
-  <data name="Ribbon115" xml:space="preserve">
-    <value>1.15</value>
-  </data>
-  <data name="Ribbon15" xml:space="preserve">
-    <value>1.5</value>
-  </data>
-  <data name="Ribbon20" xml:space="preserve">
-    <value>2.0</value>
-  </data>
   <data name="RibbonDecreaseIndent" xml:space="preserve">
     <value>Smanji uvlačenje</value>
   </data>
@@ -5291,9 +5201,6 @@ Revizija: {1}</value>
   </data>
   <data name="RibbonRename" xml:space="preserve">
     <value>Preimenuj</value>
-  </data>
-  <data name="RibbonCreateFromSelection" xml:space="preserve">
-    <value>Napravi iz izbora</value>
   </data>
   <data name="RibbonFindInstances" xml:space="preserve">
     <value>Pronađi primene</value>
@@ -5766,12 +5673,6 @@ Revizija: {1}</value>
   <data name="RibbonLayoutPreset" xml:space="preserve">
     <value>Izbor rasporeda</value>
   </data>
-  <data name="RibbonManageLayouts" xml:space="preserve">
-    <value>Upravljaj rasporedima</value>
-  </data>
-  <data name="RibbonSaveLayout" xml:space="preserve">
-    <value>Sačuvaj raspored</value>
-  </data>
   <data name="RibbonResetLayout" xml:space="preserve">
     <value>Vrati početni raspored</value>
   </data>
@@ -5853,9 +5754,6 @@ Revizija: {1}</value>
   <data name="RibbonNavigation" xml:space="preserve">
     <value>Navigacija</value>
   </data>
-  <data name="RibbonRenameStyle" xml:space="preserve">
-    <value>Preimenuj stil</value>
-  </data>
   <data name="RibbonCreateStyleFromSelection" xml:space="preserve">
     <value>Napravi stil iz izbora</value>
   </data>
@@ -5913,53 +5811,17 @@ Revizija: {1}</value>
   <data name="RibbonApplySelectedDrafts" xml:space="preserve">
     <value>Primeni izabrane nacrte</value>
   </data>
-  <data name="RibbonEpub2ValidationProfile" xml:space="preserve">
-    <value>Profil provere EPUB 2</value>
-  </data>
-  <data name="RibbonEpub3ValidationProfile" xml:space="preserve">
-    <value>Profil provere EPUB 3</value>
-  </data>
-  <data name="RibbonExportHtmlValidationReport" xml:space="preserve">
-    <value>Izvezi HTML izveštaj provere</value>
-  </data>
-  <data name="RibbonExportTextValidationReport" xml:space="preserve">
-    <value>Izvezi tekstualni izveštaj provere</value>
-  </data>
-  <data name="RibbonCheckProofingScope" xml:space="preserve">
-    <value>Proveri tekst</value>
-  </data>
   <data name="RibbonTypographyChecks" xml:space="preserve">
     <value>Tipografske provere</value>
   </data>
   <data name="RibbonOcrChecks" xml:space="preserve">
     <value>OCR provere</value>
   </data>
-  <data name="RibbonManageProofingLanguages" xml:space="preserve">
-    <value>Upravljaj jezicima provere</value>
-  </data>
-  <data name="RibbonAddWordToProjectDictionary" xml:space="preserve">
-    <value>Dodaj reč u rečnik projekta</value>
-  </data>
-  <data name="RibbonAddWordToPersonalDictionary" xml:space="preserve">
-    <value>Dodaj reč u lični rečnik</value>
-  </data>
-  <data name="RibbonImportDictionary" xml:space="preserve">
-    <value>Uvezi rečnik</value>
-  </data>
-  <data name="RibbonExportDictionary" xml:space="preserve">
-    <value>Izvezi rečnik</value>
-  </data>
-  <data name="RibbonIgnoreAllOccurrences" xml:space="preserve">
-    <value>Zanemari sva pojavljivanja</value>
-  </data>
   <data name="RibbonAutocorrectReplacementLists" xml:space="preserve">
     <value>Liste automatskih ispravki</value>
   </data>
   <data name="RibbonCleanUpLigaturesInScope" xml:space="preserve">
     <value>Razreši ligature u opsegu</value>
-  </data>
-  <data name="RibbonTransliterateSerbianText" xml:space="preserve">
-    <value>Preslovi srpski tekst</value>
   </data>
   <data name="RibbonNavigateProofingIssues" xml:space="preserve">
     <value>Kretanje kroz jezičke nalaze</value>
@@ -5973,41 +5835,14 @@ Revizija: {1}</value>
   <data name="RibbonRemoveScannedPdf" xml:space="preserve">
     <value>Ukloni skenirani PDF</value>
   </data>
-  <data name="RibbonFilterChangeStatuses" xml:space="preserve">
-    <value>Filtriraj statuse promena</value>
-  </data>
   <data name="RibbonReviewSelectedChanges" xml:space="preserve">
     <value>Pregled izabranih promena</value>
-  </data>
-  <data name="RibbonReviewChangesInEntireBook" xml:space="preserve">
-    <value>Pregled promena u celoj knjizi</value>
   </data>
   <data name="RibbonComparisonReviewReport" xml:space="preserve">
     <value>Izveštaj o poređenju</value>
   </data>
-  <data name="RibbonDirectFormattingMarks" xml:space="preserve">
-    <value>Oznake direktnog formatiranja</value>
-  </data>
-  <data name="RibbonOcrDifferenceMarks" xml:space="preserve">
-    <value>Oznake OCR razlika</value>
-  </data>
-  <data name="RibbonStylesPanel" xml:space="preserve">
-    <value>Panel stilova</value>
-  </data>
   <data name="RibbonProofingIssuesPanel" xml:space="preserve">
     <value>Panel jezičkih nalaza</value>
-  </data>
-  <data name="RibbonBookmarksPanel" xml:space="preserve">
-    <value>Panel obeleživača</value>
-  </data>
-  <data name="RibbonSourcePanel" xml:space="preserve">
-    <value>Panel izvora</value>
-  </data>
-  <data name="RibbonDictionariesPanel" xml:space="preserve">
-    <value>Panel rečnika</value>
-  </data>
-  <data name="RibbonDockableHistoryPanel" xml:space="preserve">
-    <value>Panel istorije</value>
   </data>
   <data name="RibbonImageAlignment" xml:space="preserve">
     <value>Poravnanje slike</value>
@@ -6069,17 +5904,8 @@ Revizija: {1}</value>
   <data name="DesignFont" xml:space="preserve">
     <value>Font teksta</value>
   </data>
-  <data name="DesignLeading" xml:space="preserve">
-    <value>Prored</value>
-  </data>
-  <data name="DesignFontSize" xml:space="preserve">
-    <value>Veličina teksta (pt)</value>
-  </data>
   <data name="PreviewBookDesign" xml:space="preserve">
     <value>Pregled dizajna knjige</value>
-  </data>
-  <data name="ApplyBookDesign" xml:space="preserve">
-    <value>Primeni dizajn knjige</value>
   </data>
   <data name="ReadingSettings" xml:space="preserve">
     <value>Podešavanja čitanja</value>
@@ -6161,9 +5987,6 @@ Revizija: {1}</value>
   </data>
   <data name="StatusProofLanguage" xml:space="preserve">
     <value>Jezik {0}</value>
-  </data>
-  <data name="ProofScopeLabel" xml:space="preserve">
-    <value>Opseg jezičke provere</value>
   </data>
   <data name="Ribbon" xml:space="preserve">
     <value>Traka</value>

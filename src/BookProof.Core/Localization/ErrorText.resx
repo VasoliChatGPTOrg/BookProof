@@ -48,9 +48,6 @@
   <data name="ChooseAColumnWithinTheSelectedSourceLine" xml:space="preserve">
     <value>Choose a column within the selected source line.</value>
   </data>
-  <data name="ChooseAJsonDestinationForTheValidationReport" xml:space="preserve">
-    <value>Choose a .json destination for the validation report.</value>
-  </data>
   <data name="ChooseALineWithinTheCurrentSource" xml:space="preserve">
     <value>Choose a line within the current source.</value>
   </data>
