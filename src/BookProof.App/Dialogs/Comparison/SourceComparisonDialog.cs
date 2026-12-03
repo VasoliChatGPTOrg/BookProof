@@ -53,33 +53,21 @@ internal sealed class SourceComparisonDialog : StudioDialog
         } );
         _file.SelectionChanged += ( _, _ ) => ShowFile();
         _sideBySide.IsCheckedChanged += ( _, _ ) => ShowFile();
-        Content = new DockPanel
-        {
-            Classes = { "studio-dialog-panel" },
-            Children =
-            {
-                Docked( new StackPanel
-                {
-                    Classes = { "studio-dialog-panel" },
-                    Children =
-                    {
-                        DialogTitle( Title ),
-                        WrappedText( UiText.SourceComparisonExplanation ),
-                        _file,
-                        StudioControls.Row( _sideBySide,
-                            _inline,
-                            ActionButton( "SourceComparisonPreviousFile", UiText.PreviousFile, () => MoveFile( - 1 ) ),
-                            ActionButton( "SourceComparisonNextFile", UiText.NextFile, () => MoveFile( 1 ) ),
-                            ActionButton( "SourceComparisonPreviousChange", UiText.PreviousChange, () => MoveChange( - 1 ) ),
-                            ActionButton( "SourceComparisonNextChange", UiText.NextChange, () => MoveChange( 1 ) ) ),
-                        _position
-                    }
-                },
-                    Avalonia.Controls.Dock.Top ),
-                Docked( StudioControls.Row( CancelButton() ), Avalonia.Controls.Dock.Bottom ),
-                _rows
-            }
-        };
+        Content = ChoiceForm(
+            [
+                DialogTitle( Title ),
+                WrappedText( UiText.SourceComparisonExplanation ),
+                _file,
+                StudioControls.Row( _sideBySide,
+                    _inline,
+                    ActionButton( "SourceComparisonPreviousFile", UiText.PreviousFile, () => MoveFile( - 1 ) ),
+                    ActionButton( "SourceComparisonNextFile", UiText.NextFile, () => MoveFile( 1 ) ),
+                    ActionButton( "SourceComparisonPreviousChange", UiText.PreviousChange, () => MoveChange( - 1 ) ),
+                    ActionButton( "SourceComparisonNextChange", UiText.NextChange, () => MoveChange( 1 ) ) ),
+                _position
+            ],
+            _rows,
+            CancelButton() );
         _file.SelectedIndex = files.IsEmpty ? - 1 : 0;
     }
 

@@ -74,33 +74,28 @@ internal sealed class TableOfContentsDialog : StudioDialog
                 } );
             }
         };
-        Content = new DockPanel
-        {
-            Classes = { "studio-dialog-panel" },
-            Children =
+        Content = PreviewForm(
+            [
+                DialogTitle( Title ),
+                WrappedText( UiText.TableOfContentsExplanation ),
+                StudioControls.Row( ActionButton( "ContentsAdd", UiText.AddContentsEntry, Add ),
+                    ActionButton( "ContentsRemove", UiText.RemoveContentsEntry, Remove ),
+                    ActionButton( "ContentsUp", UiText.MoveContentsEntryUp, () => Move( - 1 ) ),
+                    ActionButton( "ContentsDown", UiText.MoveContentsEntryDown, () => Move( 1 ) ),
+                    ActionButton( "ContentsOutdent", UiText.OutdentContentsEntry, () => Shift( - 1 ) ),
+                    ActionButton( "ContentsIndent", UiText.IndentContentsEntry, () => Shift( 1 ) ) )
+            ],
+            _apply,
+            new DockPanel
             {
-                Docked( new StackPanel
+                Classes = { "studio-dialog-detail-list" },
+                Children =
                 {
-                    Classes = { "studio-dialog-panel" },
-                    Children =
-                    {
-                        DialogTitle( Title ),
-                        WrappedText( UiText.TableOfContentsExplanation ),
-                        StudioControls.Row( ActionButton( "ContentsAdd", UiText.AddContentsEntry, Add ),
-                            ActionButton( "ContentsRemove", UiText.RemoveContentsEntry, Remove ),
-                            ActionButton( "ContentsUp", UiText.MoveContentsEntryUp, () => Move( - 1 ) ),
-                            ActionButton( "ContentsDown", UiText.MoveContentsEntryDown, () => Move( 1 ) ),
-                            ActionButton( "ContentsOutdent", UiText.OutdentContentsEntry, () => Shift( - 1 ) ),
-                            ActionButton( "ContentsIndent", UiText.IndentContentsEntry, () => Shift( 1 ) ) )
-                    }
-                },
-                    Avalonia.Controls.Dock.Top ),
-                Docked( StudioControls.Row( CancelButton(), _apply ), Avalonia.Controls.Dock.Bottom ),
-                Docked( _problem, Avalonia.Controls.Dock.Bottom ),
-                Docked( Pair( UiText.ContentsEntryLabel, _label, UiText.ContentsEntryTarget, _target ), Avalonia.Controls.Dock.Bottom ),
-                _list
-            }
-        };
+                    Docked( _problem, Avalonia.Controls.Dock.Bottom ),
+                    Docked( Pair( UiText.ContentsEntryLabel, _label, UiText.ContentsEntryTarget, _target ), Avalonia.Controls.Dock.Bottom ),
+                    _list
+                }
+            } );
         Refresh( _entries.Count > 0 ? 0 : - 1 );
     }
 
