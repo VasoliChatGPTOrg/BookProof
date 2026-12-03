@@ -122,6 +122,25 @@
   is ambiguous or conflicts with the proposed behavior, preserve the test and request
   clarification from the user before weakening or removing its coverage. An agent
   must not silently redefine acceptance criteria to make its implementation pass.
+- Keep specification provenance next to the executable test itself, not only in
+  an issue, commit message or external registry. Every new test must carry a concise
+  English comment or equivalent local test metadata identifying the originating
+  GitHub issue(s) by number, the specific acceptance criterion or documented
+  requirement, and why the test exists (the behavior, invariant or regression it
+  protects). For requirements without an issue, cite the exact specification
+  location or introducing commit; never invent a reference. A shared annotation
+  is acceptable for a group of tests only when its applicability is unambiguous.
+  Whenever investigating, repairing, refactoring or reviewing an existing test,
+  backfill missing provenance and correct stale references using the verified
+  specification history, even if the test's behavioral assertions do not change.
+  Preserve original provenance when requirements evolve and add the superseding
+  issue and rationale. When merging or replacing tests, transfer the provenance
+  of every retained requirement to the surviving test. Future agents should be
+  able to find the governing requirement and understand the test's purpose directly
+  from the test source, without repeating the historical search. Do not guess
+  missing provenance; mark unresolved references explicitly and retain coverage.
+  Apply this incrementally as tests are touched; do not rewrite unrelated tests
+  solely to add annotations.
 - Fix a regression as soon as its failure is available and push the correction.
   For coalesced pushes, check that the passing SHA contains the implementation.
   Retain the actual tested SHA, run link and test job result as evidence. At each
