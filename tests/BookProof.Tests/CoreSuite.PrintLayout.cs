@@ -20,7 +20,8 @@ internal sealed partial class CoreSuite
         var service = new BookPrintService();
 
         // Issue #522 (page model): the spine documents form one flow in reading order on the profile's trim, each starting a
-        // new page, and every page reports its size in points and its lines with the source anchor they came from.
+        // new page, and every page reports its size in points and its lines with the source anchor they came from, including
+        // text the engine sets in an anonymous block, such as the text after a footnote call.
         await Test( "A print layout sets the spine documents of a Serbian Latin and Cyrillic book in reading order on the profile's trim, each from a new page, with text runs anchored to their source",
             async () =>
         {
@@ -36,6 +37,8 @@ internal sealed partial class CoreSuite
                 && runs[ firstCyrillic ].Run.Source!.ElementPath == "/html/body[1]/h1[1]" && runs[ .. firstCyrillic ].All( line => line.Run.Source?.Path != "OEBPS/cirilica.xhtml" ),
                 "The Cyrillic chapter does not follow the Latin one from a new page" );
             Check( runs.Any( line => line.Run.Source is { Path: "OEBPS/cirilica.xhtml", ElementId: null, ElementPath: "/html/body[1]/p[1]" } ), "A paragraph without an ID has no source anchor" );
+            Check( runs.All( line => line.Run.Source is not null ),
+                "A line of the flow has no source anchor: " + string.Join( " | ", runs.Where( line => line.Run.Source is null ).Select( line => line.Run.Text ) ) );
         } );
 
         // Issue #522 (hyphenation): Serbian text marked hyphens: auto breaks words by the patterns of its own language and
@@ -107,9 +110,9 @@ internal sealed partial class CoreSuite
         } );
 
         // Issue #522 (PDF from the same layout): the PDF has one page for every page of the model, and the same input gives
-        // the same page model. Identical PDF bytes need the fork's writer to stop drawing a random document ID, random
-        // font subset tags and the current time; that is reported on the issue as a fork change.
-        await Test( "The print PDF is drawn from the layout's pages, and the same book and profile give the same page model",
+        // the same page model and the same PDF bytes, which the fork's deterministic writer provides (no random document ID
+        // or font subset tag, no clock time).
+        await Test( "The print PDF is drawn from the layout's pages, and the same book and profile give the same page model and PDF bytes",
             async () =>
         {
             var first = await service.RenderAsync( snapshot, a6 );
@@ -119,6 +122,7 @@ internal sealed partial class CoreSuite
                 && pdf.Contains( "/Count " + first.Layout.PageCount.ToString( CultureInfo.InvariantCulture ), StringComparison.Ordinal ),
                 "The PDF is not a document with the layout's pages" );
             Check( PrintModelText( first.Layout ) == PrintModelText( second.Layout ), "The same input gave another page model" );
+            Check( first.Pdf.AsSpan().SequenceEqual( second.Pdf.AsSpan() ) && !pdf.Contains( "/CreationDate", StringComparison.Ordinal ), "The same input gave other PDF bytes or a clock time" );
         } );
 
         // Issue #522 (footnotes): a footnote of the document becomes a float: footnote next to its call, so the engine sets it

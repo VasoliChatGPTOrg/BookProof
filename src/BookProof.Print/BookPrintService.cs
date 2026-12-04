@@ -84,7 +84,9 @@ public sealed class BookPrintService
         {
             Title = title,
             Language = language,
-            Creator = Creator
+            Creator = Creator,
+            // The same book and profile give the same PDF bytes: no random document ID or font subset tag, no clock time.
+            Deterministic = true
         } );
         foreach ( var page in document.Pages )
         {
