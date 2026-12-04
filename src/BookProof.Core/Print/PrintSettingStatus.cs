@@ -1,0 +1,72 @@
+namespace Vipl.BookProof.Core;
+
+/// <summary>Where the settings inspector says one setting's effective value comes from.</summary>
+public enum PrintSettingStatusKind
+{
+    /// <summary>Nothing states the setting, so the application default applies.</summary>
+    Default,
+
+    /// <summary>The book's CSS states it, in a style rule for the root element or the body, or in the <c>@page</c> rule.</summary>
+    BookCss,
+
+    /// <summary>The output device supplies it, for a document sized to the device.</summary>
+    Device,
+
+    /// <summary>The profile states a value.</summary>
+    Profile,
+
+    /// <summary>The profile states zero or an empty text: an explicit value that replaces what the setting would inherit.</summary>
+    ExplicitEmpty
+}
+
+/// <summary>
+/// One setting as the inspector reports it: the effective value with its origin, what the setting would inherit if the
+/// profile stopped stating it, the value the profile states, if any, and what the book's CSS states for it. It is derived from
+/// <see cref="PrintSettingResolver"/> alone, so the inspector and a print engine never disagree about a value.
+/// </summary>
+public sealed record PrintSettingStatus( PrintSettingDefinition Definition, ResolvedPrintSetting Effective, ResolvedPrintSetting Inherited, PrintSettingValue? ProfileValue,
+    AuthorPrintValue? BookCss )
+{
+    /// <summary>Whether the profile states the setting at all, whatever the value.</summary>
+    public bool Stated => ProfileValue is not null;
+
+    public PrintSettingStatusKind Kind => Effective.Origin switch
+    {
+        PrintSettingOrigin.Document => PrintSettingStatusKind.BookCss,
+        PrintSettingOrigin.Device => PrintSettingStatusKind.Device,
+        PrintSettingOrigin.Default => PrintSettingStatusKind.Default,
+        _ => IsEmpty( Effective.Value ) ? PrintSettingStatusKind.ExplicitEmpty : PrintSettingStatusKind.Profile
+    };
+
+    /// <summary>Whether the profile states a value that does not take effect, because a hand-over toggle lets the book's CSS or the device decide.</summary>
+    public bool ProfileYields => Stated && Effective.Origin != PrintSettingOrigin.Profile;
+
+    /// <summary>Whether the effective value differs from what the setting would inherit; resetting it would change the print.</summary>
+    public bool Overrides => Effective.Value != Inherited.Value;
+
+    /// <summary>An explicit zero or an empty text, which a profile states to stop a value from being inherited.</summary>
+    public static bool IsEmpty( PrintSettingValue value ) => value.Kind switch
+    {
+        PrintValueKind.Number => value.Number == 0,
+        PrintValueKind.Text => value.Text.Length == 0,
+        _ => false
+    };
+}
+
+/// <summary>Resolves the inspector's status of each setting from the profile, the book's CSS and the output device.</summary>
+public static class PrintSettingStatuses
+{
+    public static PrintSettingStatus Of( PrintProfile profile, PrintSettingDefinition definition, PrintAuthorStyle author )
+    {
+        var device = PrintPageSizes.DeviceOffer( profile, definition );
+        var effective = PrintSettingResolver.Resolve( profile, definition, author, device );
+        var inherited = PrintSettingResolver.Resolve( PrintProfiles.Reset( profile, definition.Key ), definition, author, device );
+        var bookCss = definition.DocumentCanSupply ? author.Find( definition.Key ) : null;
+        PrintSettingValue? stated = profile.Values.TryGetValue( definition.Key, out var value ) ? value : null;
+        return new( definition, effective, inherited, stated, bookCss );
+    }
+
+    /// <summary>The settings whose value the book's CSS supplies or would supply, in registry order.</summary>
+    public static IEnumerable<PrintSettingDefinition> StatedByBookCss( PrintAuthorStyle author ) =>
+        PrintSettingRegistry.All.Where( definition => definition.DocumentCanSupply && author.Find( definition.Key ) is not null );
+}

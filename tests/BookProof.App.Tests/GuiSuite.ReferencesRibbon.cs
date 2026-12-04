@@ -7,9 +7,12 @@ namespace Vipl.BookProof.App.Tests;
 internal sealed partial class GuiSuite
 {
     /// <summary>A 1440 DIP workspace with two navigation books and a check that neither book's bytes changed since.</summary>
-    private ( StudioWindow Studio, Func<bool> BooksPreserved ) OpenTwoNavigationBooks()
+    private ( StudioWindow Studio, Func<bool> BooksPreserved ) OpenTwoNavigationBooks() => OpenNavigationBooks( NavigationBook() );
+
+    /// <summary>A 1440 DIP workspace with a navigation original and the given revision, and a check that neither book's bytes changed since.</summary>
+    private ( StudioWindow Studio, Func<bool> BooksPreserved ) OpenNavigationBooks( Book revisionBook )
     {
-        var studio = OpenBooks( NavigationBook(), NavigationBook() );
+        var studio = OpenBooks( NavigationBook(), revisionBook );
         ResizeStudio( studio, 1440 );
         var original = Snapshot( studio.Session.Project.Before! );
         var revision = Snapshot( studio.Session.Project.After! );

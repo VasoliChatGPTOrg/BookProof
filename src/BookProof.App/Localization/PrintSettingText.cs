@@ -20,6 +20,62 @@ internal static class PrintSettingText
 
     internal static string Category( PrintSettingCategory category ) => UiText.Lookup( CategoryPrefix + category );
 
+    /// <summary>A group by the name of the print ribbon it belongs to.</summary>
+    internal static string Group( PrintSettingGroup group ) => group switch
+    {
+        PrintSettingGroup.PageLayout => UiText.PrintTabPageLayout,
+        PrintSettingGroup.Typography => UiText.PrintTabTypesetting,
+        PrintSettingGroup.Preparation => UiText.PrintTabPreparation,
+        PrintSettingGroup.BookMatter => UiText.PrintTabBookMatter,
+        _ => UiText.PrintTabPrintOutput
+    };
+
+    /// <summary>
+    /// Says where a setting's effective value comes from: the default, the book's CSS and its rule, the output device, a
+    /// value the profile sets, or an explicit zero or empty text; and when a hand-over toggle keeps the profile's value from applying.
+    /// </summary>
+    internal static string Status( PrintSettingStatus status )
+    {
+        var definition = status.Definition;
+        var effective = Value( definition, status.Effective.Value );
+        if ( status.ProfileYields )
+        {
+            var stated = Value( definition, status.ProfileValue ?? status.Effective.Value );
+            return status.Kind == PrintSettingStatusKind.Device
+                ? UiText.Format( UiText.PrintSettingStateYieldsToDevice, effective, ToggleLabel( definition.YieldsToDeviceWhen ), stated )
+                : UiText.Format( UiText.PrintSettingStateYieldsToBookCss, effective, ToggleLabel( definition.YieldsToDocumentWhen ), stated );
+        }
+
+        return status.Kind switch
+        {
+            PrintSettingStatusKind.Default => UiText.Format( UiText.PrintSettingStateInherited, effective ),
+            PrintSettingStatusKind.BookCss => UiText.Format( UiText.PrintSettingStateFromBookCss, effective, Source( status.BookCss?.Source ?? PrintAuthorSource.StyleRule ) ),
+            PrintSettingStatusKind.Device => UiText.Format( UiText.PrintSettingStateFromDevice, effective ),
+            PrintSettingStatusKind.ExplicitEmpty => UiText.Format( UiText.PrintSettingStateExplicitEmpty, Inherited( status ) ),
+            _ when !status.Overrides => UiText.PrintSettingStateStated,
+            _ when status.Inherited.Origin == PrintSettingOrigin.Document
+                => UiText.Format( UiText.PrintSettingStateOverridesBookCss, Value( definition, status.Inherited.Value ) ),
+            _ => UiText.Format( UiText.PrintSettingStateChanged, Value( definition, status.Inherited.Value ) )
+        };
+    }
+
+    /// <summary>What the setting would inherit without the profile's value, and from where.</summary>
+    internal static string Inherited( PrintSettingStatus status )
+    {
+        var inherited = Value( status.Definition, status.Inherited.Value );
+        return status.Inherited.Origin switch
+        {
+            PrintSettingOrigin.Document => UiText.Format( UiText.PrintSettingInheritedBookCss, inherited ),
+            PrintSettingOrigin.Device => UiText.Format( UiText.PrintSettingInheritedDevice, inherited ),
+            _ => UiText.Format( UiText.PrintSettingInheritedDefault, inherited )
+        };
+    }
+
+    private static string Source( PrintAuthorSource source ) =>
+        source == PrintAuthorSource.PageRule ? UiText.PrintSettingSourcePageRule : UiText.PrintSettingSourceStyleRule;
+
+    private static string ToggleLabel( string? key ) => key is not null && PrintSettingRegistry.Find( key ) is { } toggle ? Label( toggle ) : "";
+
     /// <summary>A choice as a person reads it: the translated token, or the name itself for a font family.</summary>
     internal static string Choice( PrintSettingDefinition definition, string choice ) => definition.ChoicesAreNames || definition.Kind != PrintSettingKind.Choice
         ? choice

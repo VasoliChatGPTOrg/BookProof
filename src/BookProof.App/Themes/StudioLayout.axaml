@@ -980,9 +980,20 @@
   </Style>
   <Style Selector="Window.studio Grid.studio-print-settings-top">
     <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.PrintSettings.Gap}" />
+    <Setter Property="RowSpacing" Value="{DynamicResource Studio.Layout.PrintSettings.Gap}" />
   </Style>
   <Style Selector="Window.studio StackPanel.studio-print-settings-fields">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.PrintSettings.FieldGap}" />
+  </Style>
+  <Style Selector="Window.studio WrapPanel.studio-print-settings-resets">
+    <Setter Property="ItemSpacing" Value="{DynamicResource Studio.Layout.PrintSettings.Gap}" />
+    <Setter Property="LineSpacing" Value="{DynamicResource Studio.Layout.PrintSettings.Gap}" />
+  </Style>
+  <Style Selector="Window.studio StackPanel.studio-print-settings-findings">
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.PrintSettings.FieldLineGap}" />
+  </Style>
+  <Style Selector="Window.studio StackPanel.studio-print-settings-findings-list">
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.PrintSettings.FieldLineGap}" />
   </Style>
   <Style Selector="Window.studio StackPanel.studio-print-setting">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.PrintSettings.FieldLineGap}" />

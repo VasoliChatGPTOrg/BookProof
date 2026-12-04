@@ -11,7 +11,7 @@ public sealed partial class StudioWindow
         control.AddHandler( KeyDownEvent,
             ( _, e ) => Events.Start( async () =>
         {
-            if ( !ShortcutConvention.Current.IsCommand( e.KeyModifiers ) || e.KeyModifiers.HasFlag( KeyModifiers.Alt ) || e.Key is not ( Key.Z or Key.Y ) )
+            if ( !ShortcutConvention.Current.IsHistoryKey( e.KeyModifiers, e.Key, out var redo ) )
                 return;
             e.Handled = true;
             if ( buffer.ReadOnly )
@@ -20,7 +20,7 @@ public sealed partial class StudioWindow
                 return;
             }
             ActivateRenderedSubview( buffer.Side, buffer.Path, renderer );
-            await ExecuteAsync( e.Key == Key.Y || e.KeyModifiers.HasFlag( KeyModifiers.Shift ) ? "redo" : "undo" );
+            await ExecuteAsync( redo ? "redo" : "undo" );
         } ),
             Avalonia.Interactivity.RoutingStrategies.Tunnel,
             true );

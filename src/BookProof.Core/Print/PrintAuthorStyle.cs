@@ -2,6 +2,7 @@ using AngleSharp.Css;
 using AngleSharp.Css.Dom;
 using AngleSharp.Css.Parser;
 using System.Globalization;
+using System.Text;
 
 namespace Vipl.BookProof.Core;
 
@@ -42,6 +43,9 @@ public readonly record struct AuthorPrintValue( PrintSettingValue Value, PrintAu
 public sealed class PrintAuthorStyle
 {
     private const string PaperKey = "paper", OrientationKey = "orientation";
+
+    /// <summary>The elements of a document that bring CSS into a print, in the order they come: stylesheet links and style elements.</summary>
+    private const string StyleSources = HtmlGrammar.StylesheetLinks + "," + HtmlTags.Style;
 
     /// <summary>
     /// Unknown declarations are kept, since the parser knows neither <c>size</c> nor the prefixed hyphenation properties,
@@ -108,6 +112,54 @@ public sealed class PrintAuthorStyle
         }
 
         return new( values.ToImmutable() );
+    }
+
+    /// <summary>
+    /// Reads the CSS a print of the book uses: for each document in reading order, its linked local stylesheets and its own
+    /// style elements in the order they come, each stylesheet once, where it is first linked. A remote stylesheet, one
+    /// whose bytes do not decode and the styles this application adds for display take no part. The book is only read.
+    /// </summary>
+    public static PrintAuthorStyle Read( Book book, CancellationToken cancellationToken = default ) => Read( Stylesheets( book, cancellationToken ), cancellationToken );
+
+    private static IEnumerable<string> Stylesheets( Book book, CancellationToken cancellationToken )
+    {
+        var linked = new HashSet<string>( StringComparer.Ordinal );
+        foreach ( var document in book.Documents )
+        {
+            foreach ( var element in document.Dom.QuerySelectorAll( StyleSources ) )
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                if ( element.LocalName.Equals( HtmlTags.Style, StringComparison.OrdinalIgnoreCase ) )
+                {
+                    if ( !element.HasAttribute( MarkupAttributes.DataBookproofInjected ) )
+                    {
+                        yield return element.TextContent;
+                    }
+
+                    continue;
+                }
+
+                var href = element.GetAttribute( MarkupAttributes.Href )!;
+                var path = Book.IsRemote( href ) ? null : Book.ResolvePath( document.Path, href );
+                if ( path is not null && linked.Add( path ) && book.Resources.TryGetValue( path, out var bytes ) && Decoded( bytes ) is { } css )
+                {
+                    yield return css;
+                }
+            }
+        }
+    }
+
+    /// <summary>A stylesheet's text, or null when its bytes do not decode.</summary>
+    private static string? Decoded( ImmutableArray<byte> bytes )
+    {
+        try
+        {
+            return Book.Decode( bytes );
+        }
+        catch ( DecoderFallbackException )
+        {
+            return null;
+        }
     }
 
     /// <summary>Keeps a value its setting accepts; any other, such as a font size of 40pt, states nothing.</summary>

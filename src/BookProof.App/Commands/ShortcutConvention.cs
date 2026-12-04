@@ -15,6 +15,13 @@ internal sealed record ShortcutConvention( bool MacOS )
 
     internal bool IsCommand( KeyModifiers modifiers ) => modifiers.HasFlag( CommandKey );
 
+    /// <summary>Whether a key asks for undo or redo: the command key without Alt, with Z, Shift+Z or Y; <paramref name="redo"/> tells which.</summary>
+    internal bool IsHistoryKey( KeyModifiers modifiers, Key key, out bool redo )
+    {
+        redo = key == Key.Y || modifiers.HasFlag( KeyModifiers.Shift );
+        return IsCommand( modifiers ) && !modifiers.HasFlag( KeyModifiers.Alt ) && key is ( Key.Z or Key.Y );
+    }
+
     /// <summary>A shortcut in the platform's notation, for example Ctrl+Shift+P or ⇧⌘P.</summary>
     internal string Describe( Key key, ShortcutKeys modifiers )
     {

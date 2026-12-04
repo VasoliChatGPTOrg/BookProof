@@ -69,10 +69,30 @@ public sealed partial class StudioWindow
         print.IsVisible = offered || print.IsSelected;
     }
 
+    /// <summary>The revision and the versions of its resources and documents whose CSS the inspector resolved the settings with.</summary>
+    private ( Book? Book, long Resources, long Documents ) _printBookStyleSource = ( null, - 1, - 1 );
+
+    /// <summary>
+    /// Gives the settings inspector what the revision's CSS states for print while its Print tab is offered, read again only
+    /// once the revision, a resource or a document changed. A stylesheet draft that is not committed is not the book's CSS yet.
+    /// </summary>
+    private void ShowPrintBookStyle()
+    {
+        if ( _inspector.Tabs.Items.OfType<TabItem>().FirstOrDefault( tab => tab.Tag is InspectorTab.Print ) is not { IsVisible: true } )
+            return;
+        var book = Session.BookFor( BookSide.Revision );
+        var source = ( book, book?.Resources.Revision ?? - 1, book?.AllDocuments.Sum( document => document.Revision ) ?? - 1 );
+        if ( source == _printBookStyleSource )
+            return;
+        _printBookStyleSource = source;
+        PrintSettings.ShowBookStyle( book is null ? PrintAuthorStyle.None : PrintAuthorStyle.Read( book ), book is not null );
+    }
+
     /// <summary>Shows the open project's profile in the settings inspector once its state carries another one, for example after a project was opened.</summary>
     private void ShowProjectPrintProfile()
     {
         ShowPrintInspectorTab();
+        ShowPrintBookStyle();
         if ( State.PrintProfile == _shownPrintProfile )
             return;
         _shownPrintProfile = State.PrintProfile;
@@ -88,9 +108,10 @@ public sealed partial class StudioWindow
         ShowPrintCommandStates();
     }
 
-    private void ChangePrintProfile( PrintProfile profile )
+    /// <summary>Takes a profile a command changed into the project as one step that the inspector's undo returns.</summary>
+    private void ChangePrintProfile( PrintProfile profile, string description )
     {
-        PrintSettings.Show( profile );
+        PrintSettings.Change( profile, description );
         KeepPrintProfile( profile );
     }
 
@@ -118,6 +139,7 @@ public sealed partial class StudioWindow
         ApplyResponsiveWorkspace();
         SelectTab( _inspector.Tabs, InspectorTab.Print );
         ShowPrintInspectorTab();
+        ShowPrintBookStyle();
         PrintSettings.Reveal( category, key );
     }
 
@@ -151,7 +173,7 @@ public sealed partial class StudioWindow
         var definition = PrintSettingRegistry.Find( key )!;
         try
         {
-            ChangePrintProfile( PrintProfiles.Set( PrintSettings.Profile, key, value ) );
+            ChangePrintProfile( PrintProfiles.Set( PrintSettings.Profile, key, value ), UiText.Format( UiText.PrintSettingsChangeField, PrintSettingText.Label( definition ) ) );
             GlobalStatus.Text = UiText.Format( UiText.PrintSettingStored, PrintSettingText.Label( definition ), PrintSettingText.Value( definition, value ) );
         }
         catch ( InvalidDataException refused )
@@ -169,7 +191,8 @@ public sealed partial class StudioWindow
 
     private void ResetPrintPreparation()
     {
-        ChangePrintProfile( PreparationCategories.Aggregate( PrintSettings.Profile, PrintProfiles.Reset ) );
+        ChangePrintProfile( PreparationCategories.Aggregate( PrintSettings.Profile, PrintProfiles.Reset ),
+            UiText.Format( UiText.PrintSettingsResetField, string.Join( ", ", PreparationCategories.Select( PrintSettingText.Category ) ) ) );
         GlobalStatus.Text = UiText.PrintPreparationReset;
     }
 
@@ -205,7 +228,7 @@ public sealed partial class StudioWindow
                 Name = name
             }
             : PrintProfiles.Create( PrintProfiles.NewId(), name );
-        ChangePrintProfile( started );
+        ChangePrintProfile( started, UiText.Format( UiText.PrintSettingsUseProfile, name ) );
         GlobalStatus.Text = UiText.Format( copy ? UiText.PrintProfileDuplicated : UiText.PrintProfileStarted, name );
     }
 
@@ -229,7 +252,7 @@ public sealed partial class StudioWindow
     /// <summary>Starts the project on a kept preset. The preset keeps its identity, so keeping it again replaces it.</summary>
     private void UsePrintPreset( PrintProfile preset )
     {
-        ChangePrintProfile( preset );
+        ChangePrintProfile( preset, UiText.Format( UiText.PrintSettingsUseProfile, preset.Name ) );
         GlobalStatus.Text = UiText.Format( UiText.PrintProfileApplied, preset.Name );
     }
 
@@ -244,7 +267,7 @@ public sealed partial class StudioWindow
             if ( _closed )
                 return;
             var profile = PrintProfileFile.Parse( System.Text.Encoding.UTF8.GetString( bytes.AsSpan() ) );
-            ChangePrintProfile( profile );
+            ChangePrintProfile( profile, UiText.Format( UiText.PrintSettingsUseProfile, profile.Name ) );
             GlobalStatus.Text = UiText.Format( UiText.PrintProfileImported, profile.Name, Path.GetFileName( path ) );
         }
         catch ( Exception refused ) when ( refused is InvalidDataException or IOException or UnauthorizedAccessException )

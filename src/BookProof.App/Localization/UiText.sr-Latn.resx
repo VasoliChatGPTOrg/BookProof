@@ -9498,6 +9498,9 @@ Predlog: {4}</value>
   <data name="PrintSettingsResetCategory" xml:space="preserve">
     <value>Vrati kategoriju</value>
   </data>
+  <data name="PrintSettingsResetGroup" xml:space="preserve">
+    <value>Vrati grupu</value>
+  </data>
   <data name="PrintSettingsResetField" xml:space="preserve">
     <value>Vrati: {0}</value>
   </data>
@@ -9509,6 +9512,39 @@ Predlog: {4}</value>
   </data>
   <data name="PrintSettingStateChanged" xml:space="preserve">
     <value>Izmenjeno, bilo {0}</value>
+  </data>
+  <data name="PrintSettingStateFromBookCss" xml:space="preserve">
+    <value>Iz CSS-a knjige ({1}): {0}</value>
+  </data>
+  <data name="PrintSettingSourceStyleRule" xml:space="preserve">
+    <value>pravilo za html ili body</value>
+  </data>
+  <data name="PrintSettingSourcePageRule" xml:space="preserve">
+    <value>pravilo @page</value>
+  </data>
+  <data name="PrintSettingStateFromDevice" xml:space="preserve">
+    <value>Iz izlaznog uređaja: {0}</value>
+  </data>
+  <data name="PrintSettingStateYieldsToBookCss" xml:space="preserve">
+    <value>Iz CSS-a knjige: {0}, jer je uključeno „{1}”. Vrednost {2} iz profila se ne primenjuje.</value>
+  </data>
+  <data name="PrintSettingStateYieldsToDevice" xml:space="preserve">
+    <value>Iz izlaznog uređaja: {0}, jer je uključeno „{1}”. Vrednost {2} iz profila se ne primenjuje.</value>
+  </data>
+  <data name="PrintSettingStateExplicitEmpty" xml:space="preserve">
+    <value>Izričito prazno ili nula u profilu; zamenjuje {0}</value>
+  </data>
+  <data name="PrintSettingStateOverridesBookCss" xml:space="preserve">
+    <value>Postavljeno u profilu; zamenjuje {0} iz CSS-a knjige</value>
+  </data>
+  <data name="PrintSettingInheritedDefault" xml:space="preserve">
+    <value>podrazumevano {0}</value>
+  </data>
+  <data name="PrintSettingInheritedBookCss" xml:space="preserve">
+    <value>{0} iz CSS-a knjige</value>
+  </data>
+  <data name="PrintSettingInheritedDevice" xml:space="preserve">
+    <value>{0} iz izlaznog uređaja</value>
   </data>
   <data name="PaperPickerSearch" xml:space="preserve">
     <value>Pronađi papir po nazivu, standardu ili dimenzijama</value>
@@ -9614,6 +9650,45 @@ Predlog: {4}</value>
   </data>
   <data name="PrintSettingsKeepCategory" xml:space="preserve">
     <value>Zadrži ovu kategoriju kada se otvori druga traka za štampu</value>
+  </data>
+  <data name="PrintSettingsGroupLabel" xml:space="preserve">
+    <value>Grupa podešavanja štampe</value>
+  </data>
+  <data name="PrintSettingsUndo" xml:space="preserve">
+    <value>Opozovi izmenu podešavanja štampe</value>
+  </data>
+  <data name="PrintSettingsUndoNamed" xml:space="preserve">
+    <value>Opozovi izmenu podešavanja štampe: {0}</value>
+  </data>
+  <data name="PrintSettingsRedo" xml:space="preserve">
+    <value>Ponovi izmenu podešavanja štampe</value>
+  </data>
+  <data name="PrintSettingsRedoNamed" xml:space="preserve">
+    <value>Ponovi izmenu podešavanja štampe: {0}</value>
+  </data>
+  <data name="PrintSettingsChangeField" xml:space="preserve">
+    <value>Izmena: {0}</value>
+  </data>
+  <data name="PrintSettingsUseProfile" xml:space="preserve">
+    <value>Upotreba profila „{0}”</value>
+  </data>
+  <data name="PrintSettingsBookCssNone" xml:space="preserve">
+    <value>CSS knjige ne navodi nijedno od ovih podešavanja štampe.</value>
+  </data>
+  <data name="PrintSettingsBookCssStates" xml:space="preserve">
+    <value>CSS knjige navodi: {0}. Podešavanje koje profil ne postavlja nasleđuje tu vrednost.</value>
+  </data>
+  <data name="PrintSettingsNoBook" xml:space="preserve">
+    <value>Nijedna knjiga nije otvorena, pa se podešavanja nasleđuju samo od uređaja i podrazumevanih vrednosti.</value>
+  </data>
+  <data name="PrintSettingsUnsupportedHeading" xml:space="preserve">
+    <value>Sačuvano iz novije datoteke profila ({0})</value>
+  </data>
+  <data name="PrintSettingsUnsupportedExplained" xml:space="preserve">
+    <value>Ova verzija ne podržava ova polja. Ovde nemaju dejstvo i pri izvozu se zapisuju nepromenjena.</value>
+  </data>
+  <data name="PrintSettingsUnsupportedField" xml:space="preserve">
+    <value>{0}: nije podržano, čuva se nepromenjeno</value>
   </data>
   <data name="FilterProofingIssues" xml:space="preserve">
     <value>Filtriraj nalaze</value>

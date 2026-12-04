@@ -22,10 +22,8 @@ public static class PrintPageSizes
     /// <param name="documentOrientation">The orientation the book's CSS states, if any.</param>
     public static PrintPageSize Trim( PrintProfile profile, string? documentPaper = null, string? documentOrientation = null )
     {
-        // The device is offered only while the profile hands the paper to it; otherwise it is not even a fallback.
         var definition = Definition( PaperKey );
-        var device = definition.YieldsToDeviceWhen is { } toggle && PrintProfiles.Value( profile, toggle ).Flag ? DevicePaper( PrintProfiles.Value( profile, OutputDeviceKey ).Text ) : null;
-        var paper = PrintSettingResolver.Resolve( profile, definition, Offered( documentPaper ), Offered( device?.Id ) );
+        var paper = PrintSettingResolver.Resolve( profile, definition, Offered( documentPaper ), DeviceOffer( profile, definition ) );
         var orientation = PrintSettingResolver.Resolve( profile, Definition( OrientationKey ), Offered( documentOrientation ) );
         return Oriented( PaperCatalog.Resolve( paper.Value.Text )!, orientation.Value.Text == Landscape, paper.Origin );
     }
@@ -39,6 +37,16 @@ public static class PrintPageSizes
         var sheet = PrintSettingResolver.Resolve( profile, Definition( SheetKey ) );
         return Oriented( PaperCatalog.Resolve( sheet.Value.Text )!, false, sheet.Origin );
     }
+
+    /// <summary>
+    /// What the output device offers a setting: the page of a device-sized document for the paper while the profile hands
+    /// the paper to the device. Otherwise the device offers nothing, not even a fallback.
+    /// </summary>
+    public static PrintSettingValue? DeviceOffer( PrintProfile profile, PrintSettingDefinition definition ) =>
+        definition.Key == PaperKey && definition.YieldsToDeviceWhen is { } toggle && PrintProfiles.Value( profile, toggle ).Flag
+            && DevicePaper( PrintProfiles.Value( profile, OutputDeviceKey ).Text ) is { } page
+            ? PrintSettingValue.Of( page.Id )
+            : null;
 
     /// <summary>The page a device-sized document has on this device, or null for a device without a fixed screen.</summary>
     public static PaperFormat? DevicePaper( string deviceId ) =>

@@ -9498,6 +9498,9 @@ Suggestion: {4}</value>
   <data name="PrintSettingsResetCategory" xml:space="preserve">
     <value>Reset category</value>
   </data>
+  <data name="PrintSettingsResetGroup" xml:space="preserve">
+    <value>Reset group</value>
+  </data>
   <data name="PrintSettingsResetField" xml:space="preserve">
     <value>Reset {0}</value>
   </data>
@@ -9509,6 +9512,39 @@ Suggestion: {4}</value>
   </data>
   <data name="PrintSettingStateChanged" xml:space="preserve">
     <value>Changed from {0}</value>
+  </data>
+  <data name="PrintSettingStateFromBookCss" xml:space="preserve">
+    <value>From the book's CSS ({1}): {0}</value>
+  </data>
+  <data name="PrintSettingSourceStyleRule" xml:space="preserve">
+    <value>rule for html or body</value>
+  </data>
+  <data name="PrintSettingSourcePageRule" xml:space="preserve">
+    <value>@page rule</value>
+  </data>
+  <data name="PrintSettingStateFromDevice" xml:space="preserve">
+    <value>From the output device: {0}</value>
+  </data>
+  <data name="PrintSettingStateYieldsToBookCss" xml:space="preserve">
+    <value>From the book's CSS: {0}, because “{1}” is on. The profile's {2} does not apply.</value>
+  </data>
+  <data name="PrintSettingStateYieldsToDevice" xml:space="preserve">
+    <value>From the output device: {0}, because “{1}” is on. The profile's {2} does not apply.</value>
+  </data>
+  <data name="PrintSettingStateExplicitEmpty" xml:space="preserve">
+    <value>Explicitly empty or zero in the profile; replaces {0}</value>
+  </data>
+  <data name="PrintSettingStateOverridesBookCss" xml:space="preserve">
+    <value>Set in the profile; replaces {0} from the book's CSS</value>
+  </data>
+  <data name="PrintSettingInheritedDefault" xml:space="preserve">
+    <value>default {0}</value>
+  </data>
+  <data name="PrintSettingInheritedBookCss" xml:space="preserve">
+    <value>{0} from the book's CSS</value>
+  </data>
+  <data name="PrintSettingInheritedDevice" xml:space="preserve">
+    <value>{0} from the output device</value>
   </data>
   <data name="PaperPickerSearch" xml:space="preserve">
     <value>Find paper by name, standard or size</value>
@@ -9614,6 +9650,45 @@ Suggestion: {4}</value>
   </data>
   <data name="PrintSettingsKeepCategory" xml:space="preserve">
     <value>Keep this category when another print ribbon opens</value>
+  </data>
+  <data name="PrintSettingsGroupLabel" xml:space="preserve">
+    <value>Print settings group</value>
+  </data>
+  <data name="PrintSettingsUndo" xml:space="preserve">
+    <value>Undo print setting change</value>
+  </data>
+  <data name="PrintSettingsUndoNamed" xml:space="preserve">
+    <value>Undo print setting change: {0}</value>
+  </data>
+  <data name="PrintSettingsRedo" xml:space="preserve">
+    <value>Redo print setting change</value>
+  </data>
+  <data name="PrintSettingsRedoNamed" xml:space="preserve">
+    <value>Redo print setting change: {0}</value>
+  </data>
+  <data name="PrintSettingsChangeField" xml:space="preserve">
+    <value>Change {0}</value>
+  </data>
+  <data name="PrintSettingsUseProfile" xml:space="preserve">
+    <value>Use profile “{0}”</value>
+  </data>
+  <data name="PrintSettingsBookCssNone" xml:space="preserve">
+    <value>The book's CSS states none of these print settings.</value>
+  </data>
+  <data name="PrintSettingsBookCssStates" xml:space="preserve">
+    <value>The book's CSS states {0}. A setting the profile does not set inherits it.</value>
+  </data>
+  <data name="PrintSettingsNoBook" xml:space="preserve">
+    <value>No book is open, so settings inherit only from the device and the defaults.</value>
+  </data>
+  <data name="PrintSettingsUnsupportedHeading" xml:space="preserve">
+    <value>Kept from a newer profile file ({0})</value>
+  </data>
+  <data name="PrintSettingsUnsupportedExplained" xml:space="preserve">
+    <value>This version does not support these fields. They have no effect here and are written back unchanged on export.</value>
+  </data>
+  <data name="PrintSettingsUnsupportedField" xml:space="preserve">
+    <value>{0}: not supported, kept unchanged</value>
   </data>
   <data name="FilterProofingIssues" xml:space="preserve">
     <value>Filter findings</value>
