@@ -21,8 +21,11 @@ public sealed partial class StudioWindow
     /// <summary>The validation state of the committed revision as the Validation ribbon counts it.</summary>
     private readonly TextBlock _validationCounter = Text( "", "muted" );
 
-    /// <summary>How many findings of each rule family the same validation lists, beside the severity counter.</summary>
-    private readonly TextBlock _validationFamilyCounter = Text( "", "muted" );
+    /// <summary>
+    /// How many findings of each rule family the same validation lists, beside the severity counter. It wraps to two lines,
+    /// and its tooltip and accessible name keep every family when a long list is trimmed.
+    /// </summary>
+    private readonly TextBlock _validationFamilyCounter = FamilyCounter();
 
     /// <summary>
     /// The shared Validation ribbon of the checking workspaces. Each kind of check keeps its own command and result: the
@@ -50,8 +53,8 @@ public sealed partial class StudioWindow
                     ( UiText.WarningsFilter, "problem-filter-warnings" ),
                     ( UiText.SuggestionsFilter, "problem-filter-suggestions" ) ),
                 RibbonIconMenu( UiText.RibbonProblemCategory, "layers", ValidationCategoryCommands.Choices() ) ),
-                Named( "StudioValidationCounter", _validationCounter ),
-                Named( "StudioValidationCategoryCounter", _validationFamilyCounter ) ) ),
+                Named( "StudioValidationCounter", _validationCounter ) ),
+            Named( "StudioValidationCategoryCounter", _validationFamilyCounter ) ),
         Group( UiText.RibbonValidationProfiles,
             1,
             ValidationProfileAndReport() ) );
@@ -60,6 +63,13 @@ public sealed partial class StudioWindow
     private StackPanel ValidationProfileAndReport() => Column(
         RibbonMenu( UiText.ValidationProfileCommand, "settings", ( UiText.RibbonEpub3, "validation-epub3" ), ( UiText.RibbonEpub2, "validation-epub2" ), ( UiText.RibbonCustom, "validation-profile" ) ),
         RibbonMenu( UiText.RibbonExportReport, "export-epub", ( UiText.Html, "report-html" ), ( UiText.RibbonJson, "report" ), ( UiText.ChangeAspectText, "report-text" ) ) );
+
+    private static TextBlock FamilyCounter()
+    {
+        var counter = Text( "", "muted" );
+        counter.Classes.Add( "studio-validation-family-counter" );
+        return counter;
+    }
 
     private void RegisterValidationRibbonCommands()
     {
