@@ -1,3 +1,5 @@
+using System.Collections.Frozen;
+
 namespace Vipl.BookProof.Core.Markup;
 
 public static class HtmlTags
@@ -149,6 +151,17 @@ public static class BibliographySemantics
     public const string SectionClass = "bibliography";
     public const string BodyClass = "csl-bib-body";
     public const string EntryClass = "csl-entry";
+    public const string BlockClass = "csl-block";
+    public const string LeftMarginClass = "csl-left-margin";
+    public const string RightInlineClass = "csl-right-inline";
+    public const string IndentClass = "csl-indent";
+
+    /// <summary>
+    /// The classes BookProof writes inside a generated bibliography: the section, its body and entries, and the CSL display
+    /// classes of its entries. The reader's validation profile did not choose this vocabulary, so validation approves it there.
+    /// </summary>
+    public static readonly FrozenSet<string> GeneratedClasses = FrozenSet.Create( StringComparer.Ordinal,
+        SectionClass, BodyClass, EntryClass, BlockClass, LeftMarginClass, RightInlineClass, IndentClass );
 }
 
 public static class EpubElements

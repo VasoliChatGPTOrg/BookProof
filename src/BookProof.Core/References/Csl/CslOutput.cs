@@ -75,10 +75,10 @@ internal static class CslOutput
 
     private static readonly FrozenDictionary<CslDisplay, string> DisplayClasses = new Dictionary<CslDisplay, string>
     {
-        [ CslDisplay.Block ] = "csl-block",
-        [ CslDisplay.LeftMargin ] = "csl-left-margin",
-        [ CslDisplay.RightInline ] = "csl-right-inline",
-        [ CslDisplay.Indent ] = "csl-indent"
+        [ CslDisplay.Block ] = BibliographySemantics.BlockClass,
+        [ CslDisplay.LeftMargin ] = BibliographySemantics.LeftMarginClass,
+        [ CslDisplay.RightInline ] = BibliographySemantics.RightInlineClass,
+        [ CslDisplay.Indent ] = BibliographySemantics.IndentClass
     }.ToFrozenDictionary();
 
     /// <summary>Words that title case leaves in lowercase inside a title, from the CSL 1.0.2 specification.</summary>

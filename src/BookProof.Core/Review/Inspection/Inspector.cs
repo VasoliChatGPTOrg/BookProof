@@ -38,6 +38,7 @@ public static partial class Inspector
         private IElement? _issueElement;
         private readonly Dictionary<string, int> _elements = [], _classes = [], _attributes = [], _pageLabels = [];
         private readonly Dictionary<string, ( string Css, InspectionSource? Source )> _cssSources = [];
+        private readonly HashSet<string> _classesOutsideGeneratedBibliography = new( StringComparer.Ordinal );
         private readonly HashSet<IElement> _referenceTargets = [];
         private readonly List<( ContentDocument Doc, IElement Note )> _allNotes = [];
         private readonly ImmutableHashSet<string> _generatedClasses = profile.AllowGeneratedStyleClasses
@@ -117,9 +118,14 @@ public static partial class Inspector
                 _elements[ e.LocalName ] = _elements.GetValueOrDefault( e.LocalName ) + 1;
             }
 
+            var generatedBibliography = InGeneratedBibliography( e );
             foreach ( var c in e.ClassList )
             {
                 _classes[ c ] = _classes.GetValueOrDefault( c ) + 1;
+                if ( !generatedBibliography || !BibliographySemantics.GeneratedClasses.Contains( c ) )
+                {
+                    _classesOutsideGeneratedBibliography.Add( c );
+                }
             }
 
             foreach ( var a in e.Attributes )
@@ -128,7 +134,7 @@ public static partial class Inspector
                 {
                     _attributes[ a.Name ] = _attributes.GetValueOrDefault( a.Name ) + 1;
                 }
-                if ( !profile.AllowedAttributes.Contains( a.Name ) )
+                if ( !profile.AllowedAttributes.Contains( a.Name ) && !IsGeneratedBibliographyMarker( e, a ) )
                 {
                     Issue( InspectionRule.UnapprovedAttribute, a.Name, location );
                 }
@@ -359,7 +365,29 @@ public static partial class Inspector
             }
         }
 
-        private bool ApprovedClass( string name ) => profile.AllowedClasses.Contains( name ) || _generatedClasses.Contains( name );
+        /// <summary>
+        /// A class is approved by the profile, as a generated style class, or as generated bibliography vocabulary that the
+        /// book uses only inside generated bibliographies.
+        /// </summary>
+        private bool ApprovedClass( string name ) => profile.AllowedClasses.Contains( name ) || _generatedClasses.Contains( name ) ||
+            BibliographySemantics.GeneratedClasses.Contains( name ) && !_classesOutsideGeneratedBibliography.Contains( name );
+
+        /// <summary>Whether <paramref name="attribute"/> is the marker of a generated bibliography section.</summary>
+        private static bool IsGeneratedBibliographyMarker( IElement element, IAttr attribute )
+            => attribute.Name == MarkupAttributes.DataBookproofGenerated && IsGeneratedBibliographySection( element );
+
+        private static bool IsGeneratedBibliographySection( IElement element )
+            => element.LocalName == HtmlTags.Section && element.GetAttribute( MarkupAttributes.DataBookproofGenerated ) == BibliographySemantics.Generated;
+
+        private static bool InGeneratedBibliography( IElement element )
+        {
+            for ( var current = element; current is not null; current = current.ParentElement )
+            {
+                if ( IsGeneratedBibliographySection( current ) )
+                    return true;
+            }
+            return false;
+        }
 
         private void InspectMetadata()
         {

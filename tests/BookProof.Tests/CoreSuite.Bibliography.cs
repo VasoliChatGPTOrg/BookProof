@@ -6,6 +6,8 @@ namespace Vipl.BookProof.Tests;
 internal sealed partial class CoreSuite
 {
     private const string BibliographyHeading = "Literatura <i>&</i>";
+    private const string UnapprovedClassFinding = "Unapproved class";
+    private const string UnapprovedAttributeFinding = "Unapproved attribute";
 
     private static void BibliographyRefused( Action operation, string expectedMessage )
     {
@@ -87,6 +89,34 @@ internal sealed partial class CoreSuite
             var exported = await Book.LoadBytesAsync( "bibliography.epub", await revision.ExportBytesAsync() );
             Check( exported.GetDocumentSource( "b.xhtml" ).Contains( "role=\"doc-bibliography\"", StringComparison.Ordinal ) && BibliographyGeneration.GeneratedIn( exported ) == "b.xhtml",
                 "The exported EPUB did not keep the generated bibliography" );
+        } );
+
+        // Issue #393 (valid XHTML; insert as a validated atomic undoable transaction): BookProof writes the generated section's
+        // classes and its generated marker itself, so applying an inserted bibliography under the default validation profile must
+        // not be refused as unapproved markup; the same names written by hand outside a generated bibliography stay unapproved.
+        await Test( "An inserted bibliography applies under the default profile, while its vocabulary outside a generated bibliography stays unapproved",
+            async () =>
+        {
+            var ( session, buffer, _ ) = await CitationInsertionSession( ( InsertionChapter, "<p>Claim.</p>" ) );
+            UseProjectStyle( session, BundledStyle( IeeeStyleId ) );
+            var keys = RecordKeys( session );
+            var marker = "Claim";
+            var caret = buffer.Draft.IndexOf( marker, StringComparison.Ordinal ) + marker.Length;
+            await InsertCitation( session, buffer, caret, caret, [ new CitationItem( keys[ 0 ] ) ], style: ProjectStyle( session ) );
+            Check( session.Project.Profile.AllowedClasses.SetEquals( new ValidationProfile().AllowedClasses ) && !session.Project.Profile.AllowInlineStyles, "The session does not use the default profile" );
+
+            await InsertRefreshBibliography( session, buffer );
+            var applied = session.Project.After!;
+            Check( BibliographyGeneration.GeneratedIn( applied ) is not null && applied.GetDocumentSource( InsertionChapter ).Contains( BibliographySemantics.LeftMarginClass, StringComparison.Ordinal ),
+                "The IEEE bibliography with its CSL display classes was not applied" );
+            Check( !Inspector.Inspect( applied, session.Project.Profile ).Any( row => row.Name is UnapprovedClassFinding or UnapprovedAttributeFinding ),
+                "The generated bibliography's own markup was reported as unapproved" );
+
+            var handwritten = await Html( $"<p class=\"{BibliographySemantics.EntryClass}\">Entry</p><div {MarkupAttributes.DataBookproofGenerated}=\"{BibliographySemantics.Generated}\">Not a section</div>" );
+            var findings = Inspector.Inspect( handwritten, new ValidationProfile() );
+            Check( findings.Any( row => row.Name == UnapprovedClassFinding && row.Value == "." + BibliographySemantics.EntryClass ) &&
+                findings.Any( row => row.Name == UnapprovedAttributeFinding && row.Value == MarkupAttributes.DataBookproofGenerated ),
+                "Bibliography vocabulary outside a generated bibliography section was approved" );
         } );
 
         // Issue #393 (no citations, unresolved record, repeated generation/idempotence; preserve manually authored bibliography;

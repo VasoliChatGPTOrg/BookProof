@@ -6,10 +6,6 @@ internal sealed partial class CoreSuite
 {
     private const string RefreshLater = "later.xhtml";
 
-    /// <summary>The classes of the generated bibliography section and of the IEEE entries' CSL second-field alignment.</summary>
-    private static readonly string[] BibliographyClasses =
-        [ BibliographySemantics.SectionClass, BibliographySemantics.BodyClass, BibliographySemantics.EntryClass, "csl-left-margin", "csl-right-inline" ];
-
     /// <summary>Sets the project style, as Citation style (#392) does, so Add citation and Refresh render with it.</summary>
     private static void UseProjectStyle( EditingSession session, CitationStyleChoice choice ) =>
         session.ChangeCitations( session.Project.Citations, CitationStyleCatalog.Choose( session.Project.Citations, choice ) );
@@ -46,13 +42,6 @@ internal sealed partial class CoreSuite
         var library = session.Project.Citations;
         var bibliography = BibliographyGeneration.Prepare( CitationScope.Collect( library, session.Project.After! ), CitationStyles.Choice( library ), "Literatura" );
         var caret = buffer.Draft.IndexOf( "</body>", StringComparison.Ordinal );
-        // The default profile does not list the generated bibliography's markup, so the book's profile permits it explicitly.
-        var profile = session.Project.Profile;
-        session.ChangeValidationProfile( profile with
-        {
-            AllowedAttributes = ValidationProfile.Set( profile.AllowedAttributes.Append( MarkupAttributes.DataBookproofGenerated ) ),
-            AllowedClasses = ValidationProfile.Set( profile.AllowedClasses.Concat( BibliographyClasses ) )
-        } );
         session.UpdateDraft( buffer, BibliographyGeneration.Insert( buffer.Draft, caret, caret, bibliography ).Text );
         await session.ApplyDraftsAsync();
     }
