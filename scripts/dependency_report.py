@@ -16,6 +16,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOLUTION = ROOT / 'BookProof.slnx'
+# The single-view projects link the desktop sources and stay out of the solution (TD-45); they restore packages of
+# their own, so the report lists them by path.
+SEPARATE_PROJECTS = (ROOT / 'src' / 'BookProof.SingleView' / 'BookProof.SingleView.csproj',
+                     ROOT / 'tests' / 'BookProof.SingleView.Tests' / 'BookProof.SingleView.Tests.csproj')
 PROPS = ROOT / 'Directory.Build.props'
 GLOBAL_JSON = ROOT / 'global.json'
 WORKFLOWS = ROOT / '.github' / 'workflows'
@@ -43,12 +47,15 @@ class Package:
         return bool(self.latest) and self.latest != self.resolved
 
 
-def dotnet_listing(kind, solution=SOLUTION):
-    """The JSON of `dotnet list package` for one kind of listing, transitive packages included."""
+def dotnet_listing(kind, targets=(SOLUTION, *SEPARATE_PROJECTS)):
+    """The projects of `dotnet list package` for one kind of listing over every target, transitive packages included."""
     filters = [] if kind == 'inventory' else [f'--{kind}']
-    command = ['dotnet', 'list', str(solution), 'package', *filters, '--include-transitive', '--format', 'json']
-    completed = subprocess.run(command, capture_output=True, text=True, check=True)
-    return json.loads(completed.stdout)
+    projects = []
+    for target in targets:
+        command = ['dotnet', 'list', str(target), 'package', *filters, '--include-transitive', '--format', 'json']
+        completed = subprocess.run(command, capture_output=True, text=True, check=True)
+        projects.extend(json.loads(completed.stdout).get('projects', []))
+    return {'projects': projects}
 
 
 def packages(listings):

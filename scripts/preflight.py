@@ -115,6 +115,10 @@ class Probes:
             return UNVERIFIED, 'Not built in this run; pass --deep to restore and compile.'
         code, output = run([self.dotnet, 'build', str(ROOT / 'BookProof.slnx'), '-c', 'Release', '--nologo', '-v:q'], DEEP_TIMEOUT_SECONDS)
         if code == 0:
+            # The single-view checks stay out of the solution (TD-45).
+            code, output = run([self.dotnet, 'build', str(ROOT / 'tests/BookProof.SingleView.Tests'), '-c', 'Release', '--nologo', '-v:q'],
+                               DEEP_TIMEOUT_SECONDS)
+        if code == 0:
             return WORKING, 'Release build succeeded.'
         errors = [line.strip() for line in output.splitlines() if ' error ' in line]
         return MISCONFIGURED, errors[0] if errors else last_line(output)

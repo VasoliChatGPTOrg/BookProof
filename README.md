@@ -42,6 +42,9 @@ the .NET 11 runtime. [`.editorconfig`](.editorconfig) at the repository root sup
 formatting, naming and inspection settings for Visual Studio and Rider/ReSharper.
 Open BookProof.slnx with EditorConfig support enabled; no separate IDE settings
 file is required. The style command enforces the remaining brace exceptions.
+The single-view projects, which compile the desktop sources a second time for
+the browser and mobile heads, stay out of the solution; build them by path with
+`dotnet build tests/BookProof.SingleView.Tests -c Release`.
 
 ```sh
 dotnet run --project src/BookProof.App
