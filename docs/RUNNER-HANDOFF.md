@@ -8,6 +8,39 @@ StudioWindow is the only production UI. Commit and push each completed change.
 
 ## Current state
 
+### 4 December Opus handoff
+
+[Desktop build 759](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47393640642)
+tested main at `5bcf80581c01b0e16372b32c2e833f89d70517bf`. The
+[Linux test job](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47393640642/job/145253391448)
+and [macOS test job](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47393640642/job/145253391626)
+each passed 522 Core and 668 GUI checks. Linux also passed five single-view
+checks, 17 approved capture baselines, 14 packaging checks, 83 CI policy checks,
+formatting and clone checks. Browser and release jobs track distribution separately.
+
+- Bibliography validation `9d740954` and immediate-open synchronization
+  `53233bf3` are on main and passed build 759. The bibliography fix still leaves
+  Design insertion coverage and the remaining #393 feature work open. The
+  local GUI run passed 668 checks and matched all 17 approved baselines.
+- TD-66 (`68a6a9d8`, #520), TD-67 (`53233bf3`, #523) and TD-68
+  (`5fee7863`, #525) are ancestors of the tested commit. The issue endpoints
+  returned HTTP 404 from the connected account, so the test evidence is recorded
+  here. #522 (`6f0f6d3b`, `24628b4f`) also returned 404 and remains a slice of
+  the larger print engine #417.
+- [Mobile run 56](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47393640658)
+  at the same commit passed the Android APK and arm64 iOS simulator builds.
+  `7419eac9` adds the UIKit scene manifest required by the iOS 27 SDK and relies
+  on Avalonia's existing scene delegate. Simulator launch, emulator/device
+  behavior and signed device execution still need verification for #518.
+- #470 and #464 share `claude/wip-470-464` and the approved findings layout,
+  including the compact summary line. Verify the replay against current main
+  and update only the owner-approved Problems panel and EPUB ribbon baselines.
+  #454 and #444 still have unfinished branches, and #489 needs the inspection
+  run against the final main before generating its baseline. #451–#453 have Core
+  work on main and need their native UI after #454. #385 still needs native
+  secure credential storage. #391 still reports unsupported CSL options
+  including given-name disambiguation, as documented in the citation model.
+
 The [December checkpoint](design/LOOP-STATUS.md#december-checkpoint) records
 build 706, the verified Windows x64 download and the December quality review.
 Native Intel and Apple silicon verification closed #235 after checking the
