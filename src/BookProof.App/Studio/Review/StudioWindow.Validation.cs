@@ -24,6 +24,7 @@ public sealed partial class StudioWindow
         ApplyValidationLabel( _validation.Scope, status.Detail, status.Stale );
         ApplyValidationLabel( _validation.Summary, status.Summary, status.Stale );
         ApplyValidationLabel( _status.ValidationText, status.Global, status.Stale );
+        ApplyValidationLabel( _validationCounter, status.Global, status.Stale );
         Describe( ValidationStatus, UiText.Format( UiText.ValidationStatusName, status.Global ), status.Help );
     }
 

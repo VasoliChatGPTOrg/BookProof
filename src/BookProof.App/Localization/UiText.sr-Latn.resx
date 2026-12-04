@@ -5535,6 +5535,39 @@ Revizija: {1}</value>
   <data name="NoValidationProblemsListed" xml:space="preserve">
     <value>Nema prikazanih problema validacije. Pokrenite Validaciju ili izaberite drugu ozbiljnost.</value>
   </data>
+  <data name="RibbonFindings" xml:space="preserve">
+    <value>Nalazi</value>
+  </data>
+  <data name="RibbonProblems" xml:space="preserve">
+    <value>Problemi</value>
+  </data>
+  <data name="RibbonProblemSeverity" xml:space="preserve">
+    <value>Ozbiljnost</value>
+  </data>
+  <data name="RibbonValidationProfiles" xml:space="preserve">
+    <value>Profili</value>
+  </data>
+  <data name="ListProblemsOfEverySeverity" xml:space="preserve">
+    <value>Prikaži probleme validacije svih ozbiljnosti</value>
+  </data>
+  <data name="ListOnlyValidationErrors" xml:space="preserve">
+    <value>Prikaži samo greške validacije</value>
+  </data>
+  <data name="ListOnlyValidationWarnings" xml:space="preserve">
+    <value>Prikaži samo upozorenja validacije</value>
+  </data>
+  <data name="ListOnlyValidationSuggestions" xml:space="preserve">
+    <value>Prikaži samo predloge validacije</value>
+  </data>
+  <data name="RibbonEpubCheck" xml:space="preserve">
+    <value>EPUBCheck</value>
+  </data>
+  <data name="RunEpubCheck" xml:space="preserve">
+    <value>Pokreni EPUBCheck</value>
+  </data>
+  <data name="EpubCheckUnavailable" xml:space="preserve">
+    <value>EPUBCheck nije uključen u ovo izdanje. Interne provere BookProof-a nisu EPUBCheck i nikada ne prijavljuju njegov rezultat; pokrenite EPUBCheck zasebno pre objavljivanja.</value>
+  </data>
   <data name="RibbonAllIssues" xml:space="preserve">
     <value>Svi nalazi</value>
   </data>

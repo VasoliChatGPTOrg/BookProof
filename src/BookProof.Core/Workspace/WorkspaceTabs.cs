@@ -7,7 +7,7 @@ namespace Vipl.BookProof.Core;
 public enum StudioRibbonTab
 {
     File, Home, Insert, Compare, Review, Epub, View, Styles, Design, Proofing, Table, Image, Footnote, Link, Source, References,
-    PageLayout, Typesetting, Preparation, BookMatter, PrintOutput
+    PageLayout, Typesetting, Preparation, BookMatter, PrintOutput, Validation
 }
 
 /// <summary>Left dock tools in display order; workspaces persist their numeric values.</summary>

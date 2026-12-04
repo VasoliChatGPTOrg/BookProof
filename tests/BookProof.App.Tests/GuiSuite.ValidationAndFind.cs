@@ -1,3 +1,5 @@
+using Avalonia.LogicalTree;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -240,18 +242,15 @@ internal sealed partial class GuiSuite
             Check( !list.Items.OfType<InspectionRow>().Contains( suggestion ) );
             studio.CloseTestSession();
         } );
-        // Issue #470: previous and next step through the validation problems that the severity filter lists, wrap at either
-        // end and open each problem's exact source as Enter does; with nothing listed both commands are unavailable.
+        // Issue #470 (previous/next issue navigation, 15bbcdc3): previous and next step through the validation problems that
+        // the severity filter lists, wrap at either end and open each problem's exact source as Enter does; with nothing
+        // listed both commands are unavailable. Its book setup is shared with the Validation ribbon check.
         Test( "Previous and next validation problem follow the severity filter, wrap and open the exact source",
             () =>
         {
-            var studio = Track( new StudioWindow( ScriptedRuntime( new ReviewAnalysis( ReviewAnalysis.Inspect ) ), "edit" ) );
-            studio.Show();
+            var studio = ShowValidationStudio( new ReviewAnalysis( ReviewAnalysis.Inspect ) );
             Check( studio.CommandUnavailable( "problem-next" ) == UiText.NoValidationProblemsListed, "Problem navigation must wait for listed problems" );
-            var book = NavigationBook();
-            var source = book.GetDocumentSource( "second.xhtml" ).Replace( "</body>", "<p id='twice'>One</p><p id='twice' class='a'>Two</p><p id='again'>Three</p><p id='again' class='b'>Four</p></body>" );
-            Pump( book.ReplaceDocumentSourceAsync( "second.xhtml", source ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            LoadSecondChapterProblems( studio, "<p id='twice'>One</p><p id='twice' class='a'>Two</p><p id='again'>Three</p><p id='again' class='b'>Four</p>" );
             Execute( studio, "validation" );
             var list = Find<ListBox>( studio, "StudioProblems" );
             var filter = Find<ComboBox>( studio, "StudioProblemFilter" );
@@ -280,6 +279,86 @@ internal sealed partial class GuiSuite
             filter.SelectedIndex = 3;
             Check( list.ItemCount == 0 && studio.CommandUnavailable( "problem-previous" ) == UiText.NoValidationProblemsListed
                 && studio.Commands[ "problem-next" ].All( control => !control.IsEnabled ), "An empty filter must leave nothing to step through" );
+            studio.CloseTestSession();
+        } );
+        // Issue #470 (shared contextual validation ribbon): every checking workspace reaches one validation state through the
+        // same ribbon, with its severity counter, filter, previous and next, profile and report; the internal checks, the
+        // active source's syntax, the accessibility audit, EPUBCheck and the print preflight stay separate commands, and the
+        // missing EPUBCheck backend is explicit instead of passing the book.
+        Test( "The shared Validation ribbon counts filters and steps through one validation state in each checking workspace and never passes EPUBCheck",
+            () =>
+        {
+            var analysis = new ReviewAnalysis( ReviewAnalysis.Inspect );
+            var studio = ShowValidationStudio( analysis );
+            ResizeStudio( studio, 1440 );
+            Check( studio.CommandUnavailable( "problem-filter-errors" ) == UiText.OpenARevisionEPUBFirst && studio.CommandUnavailable( "validation-epubcheck" ) == UiText.EpubCheckUnavailable,
+                "The Validation ribbon commands must say why they wait for a revision" );
+            var book = LoadSecondChapterProblems( studio, "<p id='twice'>One</p><p id='twice' class='a'>Two</p>" );
+            var bytes = Snapshot( book );
+            TabItem Tab( StudioRibbonTab kind ) => studio.Ribbon.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, kind ) );
+            var validationTab = Tab( StudioRibbonTab.Validation );
+            Check( !validationTab.IsVisible, "Edit keeps validation in its EPUB ribbon and does not show the shared Validation ribbon" );
+
+            Execute( studio, "workspace-structure", "validation" );
+            Check( validationTab.IsVisible, "Structure does not show the Validation ribbon" );
+            studio.Ribbon.SelectedItem = validationTab;
+            Dispatcher.UIThread.RunJobs();
+            var placed = validationTab.GetLogicalDescendants().OfType<Control>().Select( control => control.Tag ).OfType<string>().ToHashSet( StringComparer.Ordinal );
+            string[] checks = [ "validation", "validate-active-source", "accessibility-audit", "validation-epubcheck", "print-preflight", "focus-validation", "problem-previous", "problem-next" ];
+            Check( checks.All( placed.Contains ), "The Validation ribbon lacks " + string.Join( ", ", checks.Where( id => !placed.Contains( id ) ) ) );
+            var counter = Find<TextBlock>( studio, "StudioValidationCounter" );
+            var counts = analysis.Validation.Counts;
+            Check( counts.Errors >= 1 && counter.Text == UiText.Format( UiText.ValidationCounts, counts.Errors, counts.Warnings ) && !counter.Classes.Contains( "studio-validation-stale" ),
+                "The ribbon counter does not count the current validation: " + counter.Text );
+
+            // The severity filter of the ribbon is the Problems panel's own filter, and the steps follow it.
+            var filter = Find<ComboBox>( studio, "StudioProblemFilter" );
+            var list = Find<ListBox>( studio, "StudioProblems" );
+            Execute( studio, "problem-filter-errors" );
+            var menu = validationTab.GetLogicalDescendants().OfType<Button>().Single( button => button.Flyout is MenuFlyout choices
+                && choices.Items.OfType<MenuItem>().Any( item => Equals( item.Tag, "problem-filter-errors" ) ) );
+            menu.Flyout!.ShowAt( menu );
+            Dispatcher.UIThread.RunJobs();
+            Check( filter.SelectedIndex == 1 && MenuChecked( studio, "problem-filter-errors" ) && !MenuChecked( studio, "problem-filter-all" )
+                && list.ItemCount == counts.Errors && list.Items.OfType<InspectionRow>().All( row => row.Level == FindingLevel.Error ),
+                "The ribbon's severity filter did not list only errors" );
+            menu.Flyout.Hide();
+            Execute( studio, "problem-next" );
+            Pump( studio.ProblemNavigationTask );
+            Check( list.SelectedItem is InspectionRow { Level: FindingLevel.Error } && ReferenceEquals( list.SelectedItem, list.Items[ 0 ] ), "Next problem does not follow the ribbon's filter" );
+            Execute( studio, "problem-filter-all" );
+            Check( filter.SelectedIndex == 0 && list.ItemCount == analysis.Validation.Issues.Length, "Every severity was not listed again" );
+
+            // EPUBCheck is not included: the command explains it and never records a validation or a pass.
+            var runs = analysis.ValidationRuns;
+            var check = analysis.Validation;
+            Check( studio.Commands[ "validation-epubcheck" ].All( control => !control.IsEnabled ), "EPUBCheck must be unavailable without its backend" );
+            Execute( studio, "validation-epubcheck" );
+            Check( studio.GlobalStatus.Text == UiText.EpubCheckUnavailable && analysis.ValidationRuns == runs && ReferenceEquals( analysis.Validation, check ),
+                "EPUBCheck reported a result it did not compute" );
+            Check( studio.CommandUnavailable( "report" ) is null && studio.CommandUnavailable( "validation-epub2" ) is null, "The ribbon's report and profile commands are not available for a current result" );
+
+            // A draft makes the shared counter stale in every workspace until it is applied and validated.
+            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+            var pending = buffer.Draft + "<!-- pending validation ribbon draft -->";
+            studio.Session.UpdateDraft( buffer, pending );
+            Check( counter.Text == UiText.ValidationDraftsUnvalidated && counter.Classes.Contains( "studio-validation-stale" ), "A pending draft was counted as validated" );
+            foreach ( var ( workspace, first ) in new[]
+            {
+                ( "workspace-review", false ), ( "workspace-publishing", false ), ( "workspace-automation", false ), ( "workspace-accessibility", true )
+            } )
+            {
+                Execute( studio, workspace );
+                Check( validationTab.IsVisible && Equals( ( studio.Ribbon.SelectedItem as TabItem )?.Tag, StudioRibbonTab.Validation ) == first,
+                    workspace + " does not show the shared Validation ribbon as its V17 context places it" );
+            }
+            Execute( studio, "workspace-print" );
+            Check( !validationTab.IsVisible, "Print shows the optional Validation ribbon before it is chosen" );
+            studio.Ribbon.SelectedItem = validationTab;
+            Dispatcher.UIThread.RunJobs();
+            Check( validationTab.IsVisible && counter.Text == UiText.ValidationDraftsUnvalidated, "Print does not open the optional Validation ribbon with the shared state" );
+            Check( buffer.Modified && buffer.Draft == pending && Preserved( book, bytes ),
+                "The Validation ribbon changed the draft or the book" );
             studio.CloseTestSession();
         } );
         Test( "Validation source navigation refuses changed drafts stale profiles and replaced snapshots and opens removed original markers read only",
@@ -620,5 +699,23 @@ internal sealed partial class GuiSuite
             Check( studio.State.ActiveSide == BookSide.Revision && studio.DocumentStatus.Text!.StartsWith( "Revision", StringComparison.Ordinal ) && ( ( Grid ) studio.EditorHost.Content! ).ColumnDefinitions.Count == 1 );
             studio.CloseTestSession();
         } );
+    }
+
+    /// <summary>A shown Studio window whose validation runs through <paramref name="analysis"/>.</summary>
+    private StudioWindow ShowValidationStudio( ReviewAnalysis analysis )
+    {
+        var studio = Track( new StudioWindow( ScriptedRuntime( analysis ), "edit" ) );
+        studio.Show();
+        return studio;
+    }
+
+    /// <summary>Opens a navigation book whose second chapter ends with <paramref name="paragraphs"/> as the revision.</summary>
+    private Book LoadSecondChapterProblems( StudioWindow studio, string paragraphs )
+    {
+        var book = NavigationBook();
+        var source = book.GetDocumentSource( "second.xhtml" ).Replace( "</body>", paragraphs + "</body>" );
+        Pump( book.ReplaceDocumentSourceAsync( "second.xhtml", source ) );
+        Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+        return book;
     }
 }

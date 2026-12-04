@@ -12,6 +12,7 @@ public sealed partial class StudioWindow
     {
         _commandRouter.Register( "problem-previous", () => StepProblemAsync( - 1 ), ProblemNavigationUnavailable );
         _commandRouter.Register( "problem-next", () => StepProblemAsync( 1 ), ProblemNavigationUnavailable );
+        RegisterValidationRibbonCommands();
     }
 
     private string? ProblemNavigationUnavailable() => _problems.HasListedProblems ? null : UiText.NoValidationProblemsListed;

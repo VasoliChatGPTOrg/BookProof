@@ -26,16 +26,16 @@ with its reason and does nothing when chosen. Opening a workspace changes no dra
 | Workspace | Stable ID | Eligibility | Header ribbons (optional ribbons) | Dedicated surface |
 | --- | --- | --- | --- | --- |
 | Edit | `workspace-edit` | A revision is open | Home, Styles, Design, Insert, References, EPUB, Review, View | Implemented (editor) |
-| Compare | `workspace-compare` | A book source is open; asks for the original when only the revision is | Home, Review, Compare, View (Styles, Design, Insert, References, EPUB) | Implemented (comparison); source selector [#433](https://github.com/VasoliChatGPTOrg/BookProof/issues/433) |
+| Compare | `workspace-compare` | A book source is open; asks for the original when only the revision is | Home, Review, Compare, View (Styles, Design, Insert, References, EPUB, Validation) | Implemented (comparison); source selector [#433](https://github.com/VasoliChatGPTOrg/BookProof/issues/433) |
 | Reading | `workspace-reading` | A revision is open | View | Reading arrangement of the editor; reflow surface and ribbons [#434](https://github.com/VasoliChatGPTOrg/BookProof/issues/434), [#441](https://github.com/VasoliChatGPTOrg/BookProof/issues/441) |
-| Print / Typesetting | `workspace-print` | A revision is open | Page Layout, Typography, Preparation, Book Matter, Print Output, View | Editor; print ribbons placed ([#442](https://github.com/VasoliChatGPTOrg/BookProof/issues/442)), preview [#446](https://github.com/VasoliChatGPTOrg/BookProof/issues/446) |
-| Structure | `workspace-structure` | A revision is open | EPUB, View (Home, Insert, References, Review) | Validation arrangement of the editor |
-| Review / Proofing | `workspace-review` | A revision is open | Review, View (Home, Styles, References, EPUB) | Proofreading arrangement of the editor |
-| Publishing | `workspace-publishing` | A revision is open | EPUB, View (Review) | Editor |
+| Print / Typesetting | `workspace-print` | A revision is open | Page Layout, Typography, Preparation, Book Matter, Print Output, View (Validation) | Editor; print ribbons placed ([#442](https://github.com/VasoliChatGPTOrg/BookProof/issues/442)), preview [#446](https://github.com/VasoliChatGPTOrg/BookProof/issues/446) |
+| Structure | `workspace-structure` | A revision is open | EPUB, Validation, View (Home, Insert, References, Review) | Validation arrangement of the editor |
+| Review / Proofing | `workspace-review` | A revision is open | Review, Validation, View (Home, Styles, References, EPUB) | Proofreading arrangement of the editor |
+| Publishing | `workspace-publishing` | A revision is open | EPUB, Validation, View (Review) | Editor |
 | Styles / Typography | `workspace-styles` | A revision is open | Styles, Design, View (Home) | Editor |
 | References / Research | `workspace-references` | A revision is open | References, View (Home, Insert) | Editor |
-| Accessibility | `workspace-accessibility` | A revision is open | Review, EPUB, View | Validation arrangement of the editor |
-| Automation | `workspace-automation` | A revision is open | View (EPUB) | Editor |
+| Accessibility | `workspace-accessibility` | A revision is open | Validation (first), Review, EPUB, View | Validation arrangement of the editor |
+| Automation | `workspace-automation` | A revision is open | Validation, View (EPUB) | Editor |
 | Workspace Designer | `workspace-designer` | A revision is open | View | Editor; ribbon editor `workspace-customize`, #431 |
 
 Contextual ribbons (Table, Image, Footnote, Link, Source) follow the selection in every workspace. The header picker
@@ -116,6 +116,28 @@ element; they never invent alternative text. Color contrast is not audited becau
 | --- | --- | --- | --- | --- |
 | EPUB / Validation / Accessibility audit: book and document language, image alternatives, SVG names, empty, skipped and repeated headings, links without text, tables without headers; Go to the exact element | `accessibility-audit` | A revision is open | `StudioWindow.AccessibilityAudit`, `Core/Review/Accessibility/AccessibilityAudit` | Implemented, [#468](https://github.com/VasoliChatGPTOrg/BookProof/issues/468); contrast not computed |
 
+## Validation ribbon
+
+One Validation ribbon ([#470](https://github.com/VasoliChatGPTOrg/BookProof/issues/470)) is shown in Structure, Review,
+Publishing, Accessibility (where it opens first) and Automation, and offered in Print and Compare. Edit keeps the
+Validation group of its EPUB ribbon. Every control is the registered command, so each workspace reaches the same
+validation result, Problems list, severity filter and report. Each kind of check stays a separate command with its own
+result; none of them stands in for another.
+
+| Group / control | Stable ID | Eligibility | Production owner | Status and issue |
+| --- | --- | --- | --- | --- |
+| Checks / Validate EPUB (internal checks of the committed revision) | `validation` | A revision is open | `StudioWindow.Review`, `Core/Review/ReviewAnalysis` | Implemented |
+| Checks / Validate source (syntax of the active source) | `validate-active-source` | A source is active | `StudioWindow.RibbonCommands` | Implemented, [#409](https://github.com/VasoliChatGPTOrg/BookProof/issues/409) |
+| Checks / Accessibility audit | `accessibility-audit` | A revision is open | `StudioWindow.AccessibilityAudit` | Implemented, [#468](https://github.com/VasoliChatGPTOrg/BookProof/issues/468) |
+| Checks / EPUBCheck | `validation-epubcheck` | Never: EPUBCheck is not included, and the command says so instead of reporting a result | `StudioWindow.ValidationRibbon` | Explicitly unavailable, [#151](https://github.com/VasoliChatGPTOrg/BookProof/issues/151) |
+| Checks / Preflight | `print-preflight` | A revision is open | `Commands/Print/PrintRibbonCommands` | Feature notice, [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
+| Findings / Problems | `focus-validation` | Always | `StudioWindow` docking | Implemented |
+| Findings / Previous and next problem | `problem-previous`, `problem-next` | Listed validation problems | `StudioWindow.Problems` | Implemented, #470 |
+| Findings / Severity (all, errors, warnings, suggestions) | `problem-filter-all`, `problem-filter-errors`, `problem-filter-warnings`, `problem-filter-suggestions` | A revision is open | `StudioWindow.ValidationRibbon`, `Review/ProblemsPanel` | Implemented, #470 |
+| Findings / counter: the shared validation state, stale while drafts or changes are not validated | `StudioValidationCounter` | Always | `StudioWindow.Validation` | Implemented, #470 |
+| Profiles / Validation profile (EPUB 3, EPUB 2, Custom) | `validation-epub3`, `validation-epub2`, `validation-profile` | A revision is open | `StudioWindow.Review` | Implemented |
+| Profiles / Export report (HTML, JSON, text) | `report-html`, `report`, `report-text` | A validation result exists | `StudioWindow.FileOperations`, `Core/Review/ValidationReport` | Implemented |
+
 ## Verification
 
 | Evidence | Test |
@@ -169,7 +191,7 @@ indent, spacing, cover mode, contents placement, header, footer, PDF format, imp
 need the conversion profile ([#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444)) and the settings
 inspector ([#443](https://github.com/VasoliChatGPTOrg/BookProof/issues/443)) to hold and show a value. Until then each
 is a labelled command with the same stable ID the field will keep, so the ribbon shows no editor that would pretend to
-store a value. The optional Validation ribbon is [#470](https://github.com/VasoliChatGPTOrg/BookProof/issues/470).
+store a value. Print offers the shared [Validation ribbon](#validation-ribbon) as an optional ribbon.
 
 | Ribbon / group | Stable ID | Title | Status | Owner |
 | --- | --- | --- | --- | --- |

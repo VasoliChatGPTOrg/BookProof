@@ -30,8 +30,7 @@ public sealed partial class StudioWindow
         Group( UiText.Validation,
             0,
             RibbonLarge( "validation", UiText.ValidateCommittedRevision, "validation" ),
-            Column( RibbonMenu( UiText.ValidationProfileCommand, "settings", ( UiText.RibbonEpub3, "validation-epub3" ), ( UiText.RibbonEpub2, "validation-epub2" ), ( UiText.RibbonCustom, "validation-profile" ) ),
-                RibbonMenu( UiText.RibbonExportReport, "export-epub", ( UiText.Html, "report-html" ), ( UiText.RibbonJson, "report" ), ( UiText.ChangeAspectText, "report-text" ) ) ),
+            ValidationProfileAndReport(),
             Column( IconCommand( "accessibility-audit", UiText.RibbonAccessibilityAudit, "eye" ),
                 Row( IconCommand( "problem-previous", UiText.RibbonPreviousProblem, "previous" ), IconCommand( "problem-next", UiText.RibbonNextProblem, "next" ) ) ) ) );
 

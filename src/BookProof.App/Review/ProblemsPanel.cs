@@ -161,8 +161,15 @@ internal sealed class ProblemsPanel : ToolPanel
 
     internal void SelectError( InspectionRow row )
     {
-        _filter.SelectedItem = _filter.Items.OfType<SeverityFilter>().Single( filter => filter.Level == FindingLevel.Error );
+        Filter = FindingLevel.Error;
         _list.SelectedItem = row;
+    }
+
+    /// <summary>The severity the list shows, or null for every severity; setting it lists that severity at once.</summary>
+    internal FindingLevel? Filter
+    {
+        get => ( _filter.SelectedItem as SeverityFilter )?.Level;
+        set => _filter.SelectedItem = _filter.Items.OfType<SeverityFilter>().Single( filter => filter.Level == value );
     }
 
     /// <summary>Whether the severity filter lists any problem.</summary>

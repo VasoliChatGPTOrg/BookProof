@@ -20,6 +20,28 @@ internal sealed partial class CoreSuite
             return Task.CompletedTask;
         } );
 
+        // Issue #470 (shared contextual validation ribbon): the V17 reference shows one Validation ribbon in the Structure,
+        // Review, Publishing, Accessibility and Automation workspaces and offers it in Print and Compare, so each context
+        // reaches the same validation commands without the EPUB ribbon; Accessibility opens with it.
+        await Test( "The shared Validation ribbon is shown or offered in each checking workspace and Accessibility opens with it",
+            () =>
+        {
+            WorkspaceKind[] shown = [ WorkspaceKind.Structure, WorkspaceKind.Review, WorkspaceKind.Publishing, WorkspaceKind.Accessibility, WorkspaceKind.Automation ];
+            WorkspaceKind[] offered = [ WorkspaceKind.Print, WorkspaceKind.Compare ];
+            foreach ( var descriptor in WorkspaceCatalog.BuiltIn )
+            {
+                Check( descriptor.Tabs.Contains( StudioRibbonTab.Validation ) == shown.Contains( descriptor.Kind )
+                    && descriptor.Optional.Contains( StudioRibbonTab.Validation ) == offered.Contains( descriptor.Kind ),
+                    descriptor.Kind + " shows or offers the Validation ribbon outside the V17 contexts" );
+            }
+            var accessibility = WorkspaceCatalog.For( WorkspaceKind.Accessibility );
+            Check( accessibility.First == StudioRibbonTab.Validation && WorkspaceCatalog.Ribbon( accessibility, null ) == StudioRibbonTab.Validation,
+                "Accessibility does not open with the Validation ribbon" );
+            Check( WorkspaceCatalog.Ribbon( WorkspaceCatalog.For( WorkspaceKind.Edit ), StudioRibbonTab.Validation ) == StudioRibbonTab.Home,
+                "Edit keeps its EPUB validation group and must not open a Validation ribbon it does not offer" );
+            return Task.CompletedTask;
+        } );
+
         await Test( "A project saved before workspaces existed opens in its work mode's workspace and unusable workspace states are left out",
             () =>
         {

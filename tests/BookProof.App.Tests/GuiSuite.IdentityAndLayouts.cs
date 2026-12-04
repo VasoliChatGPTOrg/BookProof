@@ -571,6 +571,9 @@ internal sealed partial class GuiSuite
             Check( studio.Body.ColumnDefinitions[ 0 ].Width.Value + studio.Body.ColumnDefinitions[ 4 ].Width.Value <= 478.01 && studio.EditorHost.Bounds.Width >= 470, "Pinned panels starved the editor" );
             studio.CloseTestSession();
         } );
+        // Issue #470 (shared contextual validation ribbon): the Validation ribbon joins the header after the print ribbons
+        // (#442, c9c6ed9a) and before Compare and View. The check came with typed workspace tab identities (d0a1a0f6), which
+        // saved layouts select by tag, so the header order is part of that contract.
         Test( "Workspace tabs carry typed identities so saved layouts restore the same inspector ribbon and tool tabs after reordering",
             () =>
         {
@@ -578,7 +581,7 @@ internal sealed partial class GuiSuite
             var inspector = Find<TabControl>( studio, "StudioInspectorTabs" );
             var tools = Find<TabControl>( studio, "StudioToolTabs" );
             Check( inspector.Items.OfType<TabItem>().Select( tab => tab.Tag ).SequenceEqual( Enum.GetValues<InspectorTab>().Cast<object>() ) );
-            Check( studio.Ribbon.Items.OfType<TabItem>().Take( 14 ).Select( tab => tab.Tag ).SequenceEqual( new object[]
+            Check( studio.Ribbon.Items.OfType<TabItem>().Take( 15 ).Select( tab => tab.Tag ).SequenceEqual( new object[]
             {
                 StudioRibbonTab.Home,
                 StudioRibbonTab.Styles,
@@ -592,6 +595,7 @@ internal sealed partial class GuiSuite
                 StudioRibbonTab.Preparation,
                 StudioRibbonTab.BookMatter,
                 StudioRibbonTab.PrintOutput,
+                StudioRibbonTab.Validation,
                 StudioRibbonTab.Compare,
                 StudioRibbonTab.View
             } ) );

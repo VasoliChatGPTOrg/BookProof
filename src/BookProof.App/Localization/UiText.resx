@@ -5535,6 +5535,39 @@ Revision: {1}</value>
   <data name="NoValidationProblemsListed" xml:space="preserve">
     <value>No validation problems are listed. Run Validation or choose another severity.</value>
   </data>
+  <data name="RibbonFindings" xml:space="preserve">
+    <value>Findings</value>
+  </data>
+  <data name="RibbonProblems" xml:space="preserve">
+    <value>Problems</value>
+  </data>
+  <data name="RibbonProblemSeverity" xml:space="preserve">
+    <value>Severity</value>
+  </data>
+  <data name="RibbonValidationProfiles" xml:space="preserve">
+    <value>Profiles</value>
+  </data>
+  <data name="ListProblemsOfEverySeverity" xml:space="preserve">
+    <value>List validation problems of every severity</value>
+  </data>
+  <data name="ListOnlyValidationErrors" xml:space="preserve">
+    <value>List only validation errors</value>
+  </data>
+  <data name="ListOnlyValidationWarnings" xml:space="preserve">
+    <value>List only validation warnings</value>
+  </data>
+  <data name="ListOnlyValidationSuggestions" xml:space="preserve">
+    <value>List only validation suggestions</value>
+  </data>
+  <data name="RibbonEpubCheck" xml:space="preserve">
+    <value>EPUBCheck</value>
+  </data>
+  <data name="RunEpubCheck" xml:space="preserve">
+    <value>Run EPUBCheck</value>
+  </data>
+  <data name="EpubCheckUnavailable" xml:space="preserve">
+    <value>EPUBCheck is not included in this build. BookProof internal checks are not EPUBCheck and never report its result; run EPUBCheck separately before publishing.</value>
+  </data>
   <data name="RibbonAllIssues" xml:space="preserve">
     <value>All issues</value>
   </data>
