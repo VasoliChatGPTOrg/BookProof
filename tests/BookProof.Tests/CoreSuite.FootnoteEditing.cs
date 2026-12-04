@@ -133,6 +133,9 @@ internal sealed partial class CoreSuite
             Check( NoteElements( XDocument.Parse( other.Draft ), "backlink" ).Count() == 2 );
         } );
 
+        // Introduced by caf1dd50 "Implement reciprocal footnote editing across XHTML resources" (no issue cited): invalid
+        // drafts, incompatible selections, restrictive profiles and cancellation leave footnote resources and history
+        // untouched.
         await Test( "Invalid drafts incompatible selections profiles and cancellation leave footnote resources and history untouched",
             async () =>
         {
@@ -163,7 +166,7 @@ internal sealed partial class CoreSuite
                 using var cancellation = new CancellationTokenSource();
                 if ( refusal == "cancel" )
                 {
-                    cancellation.Cancel();
+                    await cancellation.CancelAsync();
                 }
                 try
                 {

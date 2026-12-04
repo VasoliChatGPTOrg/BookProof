@@ -103,6 +103,9 @@ internal sealed partial class CoreSuite
             Check( BookThemes.Catalog( session.Project.After! ).Any( theme => theme.Id == saved.Id ), "Undo did not restore the saved theme" );
         } );
 
+        // Issue #217 (dedicated book Styles ribbon): book themes keep colliding author JSON, and invalid presets, invalid
+        // drafts and cancellation are refused without a partial change. Issue #512 (TD-65): the pre-cancelled token source
+        // is scoped to the calls that must observe it.
         await Test( "Book themes preserve colliding author JSON and refuse invalid presets drafts and cancellation atomically",
             async () =>
         {
@@ -124,18 +127,21 @@ internal sealed partial class CoreSuite
             {
                 Name = ""
             } ) ) );
-            using var canceled = new CancellationTokenSource();
-            canceled.Cancel();
             var current = session.Project.After;
             var cancellationObserved = false;
-            try
+            using ( var canceled = new CancellationTokenSource() )
             {
-                await session.ChangeBookThemeAsync( new( BookThemeOperation.Apply, preset ), canceled.Token );
+                await canceled.CancelAsync();
+                try
+                {
+                    await session.ChangeBookThemeAsync( new( BookThemeOperation.Apply, preset ), canceled.Token );
+                }
+                catch ( OperationCanceledException )
+                {
+                    cancellationObserved = true;
+                }
             }
-            catch ( OperationCanceledException )
-            {
-                cancellationObserved = true;
-            }
+
             Check( cancellationObserved && ReferenceEquals( current, session.Project.After ), "A canceled theme application replaced the book or ignored cancellation" );
             var buffer = session.Open( BookSide.Revision, "book.xhtml" );
             session.UpdateDraft( buffer, "<invalid" );

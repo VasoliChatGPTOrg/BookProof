@@ -101,6 +101,8 @@ internal sealed partial class GuiSuite
             owner.Cancel();
             Check( !third.IsCurrent && third.Token.IsCancellationRequested );
         } );
+        // Issue #95 (QUALITY-11): a crash report is written to the fallback folder when the application folder is not
+        // writable.
         Test( "Crash report falls back when the application folder is not writable", () => CrashReportChecks.Check( "startup", temp, true ) );
 
         Test( "Application assembly no longer contains the legacy GUI",

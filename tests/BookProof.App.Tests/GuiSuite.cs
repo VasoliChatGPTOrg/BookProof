@@ -45,6 +45,8 @@ internal sealed partial class GuiSuite : IDisposable
     {
         foreach ( var scenario in new[] { "startup", "ui", "thread", "task" } )
         {
+            // Issue #95 (QUALITY-11): startup, UI dispatcher and managed background failures are captured in a local crash
+            // report.
             Test( "Crash report captures " + scenario + " failures in a child process", () => CrashReportChecks.Check( scenario, temp ) );
         }
 
@@ -279,7 +281,7 @@ internal sealed partial class GuiSuite : IDisposable
         }
     }
 
-    private static T Find<T>( Control owner, string name ) where T : Control => owner.FindControl<T>( name ) ?? throw new Exception( "Missing control " + name );
+    private static T Find<T>( Control owner, string name ) where T : Control => owner.FindControl<T>( name ) ?? throw new CheckFailedException( "Missing control " + name );
 
     private static Dictionary<string, byte[]> Snapshot( Book book ) => book.Resources.ToDictionary( pair => pair.Key, pair => pair.Value.ToArray() );
 
@@ -335,7 +337,7 @@ internal sealed partial class GuiSuite : IDisposable
     {
         if ( !condition )
         {
-            throw new Exception( message );
+            throw new CheckFailedException( message );
         }
     }
 
@@ -435,7 +437,7 @@ internal sealed partial class GuiSuite : IDisposable
             if ( ReferenceEquals( current, studio.PositionStatusTask ) )
                 return;
         }
-        throw new Exception( "Position status did not settle after queued view updates." );
+        throw new CheckFailedException( "Position status did not settle after queued view updates." );
     }
 
     private static ( ScrollViewer Scroll, double Origin, bool Outer ) SourceViewport( AvaloniaEdit.TextEditor editor )
@@ -569,6 +571,6 @@ internal sealed partial class GuiSuite : IDisposable
         if ( ready() )
             return;
         var state = describeState is null ? "" : " " + describeState();
-        throw new Exception( "The expected UI state did not arrive." + state );
+        throw new CheckFailedException( "The expected UI state did not arrive." + state );
     }
 }

@@ -172,6 +172,8 @@ internal sealed partial class CoreSuite
             Check( session.Project.After!.Resources[ assetPath ].SequenceEqual( asset.Bytes ) );
         } );
 
+        // Introduced by f3a1882a "Import image resources and edit accessible XHTML image properties" (no issue cited):
+        // image payloads own their input, normalize file names and refuse unsupported formats and cancellation.
         await Test( "Image payloads own their input and normalize filenames while refusing unsupported formats and cancellation",
             async () =>
         {
@@ -185,7 +187,7 @@ internal sealed partial class CoreSuite
             var buffer = session.Open( BookSide.Revision, "book.xhtml" );
             var book = session.Project.After;
             using var cancellation = new CancellationTokenSource();
-            cancellation.Cancel();
+            await cancellation.CancelAsync();
             var canceled = false;
             try
             {

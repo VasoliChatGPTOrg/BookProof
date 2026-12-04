@@ -48,6 +48,8 @@ internal sealed partial class CoreSuite
             Check( map.Map( new( BookSide.Original, "book.xhtml", "after", 2 ), BookSide.Revision )?.Location is { Path: "book.xhtml", ElementId: "after", TextOffset: 2 },
                 "Navigation did not map across documents with an implied paragraph" );
         } );
+        // Introduced by 7230f37a "Centralize markup policies, error resources and theme geometry" (no issue cited): shared
+        // markup policies keep distinct structural, Design projection and completion boundaries.
         await Test( "Shared markup policies retain distinct structural Design projection and completion boundaries",
             () =>
         {
@@ -67,7 +69,7 @@ internal sealed partial class CoreSuite
             try
             {
                 ( ( IList<string> ) SourceStructure.InlineTags )[ 0 ] = "script";
-                throw new Exception( "Shared element policies accepted mutation." );
+                throw new CheckFailedException( "Shared element policies accepted mutation." );
             }
             catch ( NotSupportedException )
             {
@@ -75,6 +77,8 @@ internal sealed partial class CoreSuite
             return Task.CompletedTask;
         } );
 
+        // Introduced by 7230f37a "Centralize markup policies, error resources and theme geometry" (no issue cited): domain
+        // errors come from neutral resources with culture fallback, valid templates and preserved parameters.
         await Test( "Domain errors use neutral resources with culture fallback valid templates and preserved parameters",
             () =>
         {
@@ -94,7 +98,7 @@ internal sealed partial class CoreSuite
                 try
                 {
                     SourceStructure.Wrap( source, 0, 0, "script" );
-                    throw new Exception( "Unsupported structural tag was accepted." );
+                    throw new CheckFailedException( "Unsupported structural tag was accepted." );
                 }
                 catch ( InvalidDataException error )
                 {
@@ -104,7 +108,7 @@ internal sealed partial class CoreSuite
                 try
                 {
                     SourceNavigation.AtLine( source, 999, 1 );
-                    throw new Exception( "Invalid source line was accepted." );
+                    throw new CheckFailedException( "Invalid source line was accepted." );
                 }
                 catch ( InvalidDataException error )
                 {

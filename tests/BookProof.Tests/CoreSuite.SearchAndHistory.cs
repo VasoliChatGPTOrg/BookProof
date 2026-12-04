@@ -6,6 +6,8 @@ internal sealed partial class CoreSuite
 {
     private async Task SearchAndHistory()
     {
+        // Introduced by 5ba2f3ab "Separate rendered proofreading search from raw EPUB source search" (no issue cited):
+        // rendered search finds visible text apart from raw markup, hidden content and invalid source snapshots.
         await Test( "Rendered search separates visible text from raw markup hidden content and invalid source snapshots",
             () =>
         {
@@ -89,13 +91,15 @@ internal sealed partial class CoreSuite
             try
             {
                 SourceSearch.FindRendered( new[] { input }, "Needle", resources, ct: cancel.Token );
-                throw new Exception( "Ignored search cancellation" );
+                throw new CheckFailedException( "Ignored search cancellation" );
             }
             catch ( OperationCanceledException )
             {
             }
             return Task.CompletedTask;
         } );
+        // Introduced by 9a41013f "Add explicit Unicode case word and bounded regex search options" (no issue cited): find
+        // options keep Unicode distinctions and bound literal, whole-word, regex and zero-length matching.
         await Test( "Find options preserve Unicode distinctions and bound literal whole-word regex and zero-length matching",
             () =>
         {
@@ -110,7 +114,7 @@ internal sealed partial class CoreSuite
             try
             {
                 Count( "[", new( WholeWord: true, UseRegex: true ) );
-                throw new Exception( "Invalid regex accepted" );
+                throw new CheckFailedException( "Invalid regex accepted" );
             }
             catch ( ArgumentException )
             {
@@ -122,7 +126,7 @@ internal sealed partial class CoreSuite
             try
             {
                 SourceSearch.Find( new[] { slow }, "^(a+)+$", options: new( UseRegex: true ) );
-                throw new Exception( "Unbounded regex completed" );
+                throw new CheckFailedException( "Unbounded regex completed" );
             }
             catch ( System.Text.RegularExpressions.RegexMatchTimeoutException )
             {
@@ -140,6 +144,9 @@ internal sealed partial class CoreSuite
             Check( caret.Matches.Count == 1 && caret.Matches[ 0 ].Length == 0 && html.Source[ caret.Matches[ 0 ].Offset ] == 'Č' );
             return Task.CompletedTask;
         } );
+        // Introduced by 44c49c41 "Preview revision replacements and undo complete draft batches" (no issue cited):
+        // replacement previews validate every file, and Undo reverts a whole draft batch without touching committed
+        // content.
         await Test( "Replacement previews validate all files and undo a whole draft batch without touching committed content",
             async () =>
         {
@@ -168,7 +175,7 @@ internal sealed partial class CoreSuite
             try
             {
                 session.PreviewReplacement( Hits(), "<" );
-                throw new Exception( "Invalid XHTML preview accepted" );
+                throw new CheckFailedException( "Invalid XHTML preview accepted" );
             }
             catch ( System.Xml.XmlException )
             {
@@ -179,7 +186,7 @@ internal sealed partial class CoreSuite
             try
             {
                 session.ApplyReplacement( plan );
-                throw new Exception( "Stale preview applied" );
+                throw new CheckFailedException( "Stale preview applied" );
             }
             catch ( InvalidOperationException )
             {
@@ -195,7 +202,7 @@ internal sealed partial class CoreSuite
             try
             {
                 session.PreviewReplacement( [ readOnly ], "X" );
-                throw new Exception( "Original replacement accepted" );
+                throw new CheckFailedException( "Original replacement accepted" );
             }
             catch ( InvalidOperationException )
             {
@@ -217,7 +224,7 @@ internal sealed partial class CoreSuite
             try
             {
                 session.ApplyReplacement( undo );
-                throw new Exception( "Undo erased subsequent typing" );
+                throw new CheckFailedException( "Undo erased subsequent typing" );
             }
             catch ( InvalidOperationException )
             {
@@ -285,6 +292,8 @@ internal sealed partial class CoreSuite
             Check( buffer.Draft.Contains( "<p>Line<em></em></p>" ) );
             Check( committed.All( r => book.Resources[ r.Key ].SequenceEqual( r.Value ) ), "Replacement changed committed book bytes" );
         } );
+        // Introduced by 2006166f "Preserve inline source structure during rendered text replacement" (no issue cited):
+        // replacement refuses generated gaps, cross-file ranges, partial scalars and unsupported regex substitutions.
         await Test( "Replacement refuses generated gaps cross-file ranges partial scalars and unsupported regex substitutions",
             async () =>
         {
@@ -305,7 +314,7 @@ internal sealed partial class CoreSuite
                 try
                 {
                     session.PreviewReplacement( hits, replacement );
-                    throw new Exception( "Unsafe replacement accepted" );
+                    throw new CheckFailedException( "Unsafe replacement accepted" );
                 }
                 catch ( InvalidOperationException ex )
                 {
@@ -363,6 +372,8 @@ internal sealed partial class CoreSuite
             var boundary = SourceSearch.FindRendered( [ Input(), foreign ], "Next\nFirstword", resources );
             Check( boundary.Matches.Count == 0 && boundary.Unmapped == 1 );
         } );
+        // Introduced by b6e06da8 "Share document draft undo history between Code Design and Split" (no issue cited): shared
+        // draft history restores valid previews through invalid edits and clears Redo only on a new branch.
         await Test( "Shared draft history restores valid previews through invalid edits and clears redo only on a new branch",
             async () =>
         {
@@ -399,7 +410,7 @@ internal sealed partial class CoreSuite
             try
             {
                 session.UndoDraft( readOnly );
-                throw new Exception( "Original draft history was writable" );
+                throw new CheckFailedException( "Original draft history was writable" );
             }
             catch ( InvalidOperationException )
             {
@@ -409,7 +420,7 @@ internal sealed partial class CoreSuite
             try
             {
                 foreign.UndoDraft( buffer );
-                throw new Exception( "Foreign buffer accepted" );
+                throw new CheckFailedException( "Foreign buffer accepted" );
             }
             catch ( InvalidOperationException )
             {
@@ -441,6 +452,8 @@ internal sealed partial class CoreSuite
             Check( !buffer.CanUndo && buffer.CanRedo );
             Check( session.RedoDraft( buffer ) && buffer.Draft.Contains( "Later typing" ) );
         } );
+        // Introduced by 40987858 "Reject stale book transactions and stage drafts off the UI thread" (no issue cited):
+        // applying drafts to a book that changed after staging is refused and keeps both the draft and the newer resource.
         await Test( "Apply rejects a stale staged book and retains both the draft and the newer resource",
             async () =>
         {
@@ -459,7 +472,7 @@ internal sealed partial class CoreSuite
             try
             {
                 await apply;
-                throw new Exception( "Apply replaced the newer committed book." );
+                throw new CheckFailedException( "Apply replaced the newer committed book." );
             }
             catch ( InvalidOperationException error )
             {

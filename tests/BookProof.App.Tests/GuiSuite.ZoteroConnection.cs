@@ -35,7 +35,7 @@ internal sealed partial class GuiSuite
     {
         var command = studio.ExecuteAsync( "citation-library" );
         WaitForUi( () => command.IsCompleted || studio.OwnedWindows.OfType<ZoteroLibraryDialog>().Any() );
-        var dialog = studio.OwnedWindows.OfType<ZoteroLibraryDialog>().SingleOrDefault() ?? throw new Exception( "The library did not open: " + studio.GlobalStatus.Text );
+        var dialog = studio.OwnedWindows.OfType<ZoteroLibraryDialog>().SingleOrDefault() ?? throw new CheckFailedException( "The library did not open: " + studio.GlobalStatus.Text );
         WaitForUi( () => dialog.Loading.IsCompleted );
         return ( command, dialog );
     }

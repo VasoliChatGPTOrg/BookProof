@@ -106,6 +106,8 @@ internal sealed partial class CoreSuite
             release.Set();
             Check( !await old && await current && firstSource == source && analysis.Validation.Version == 2 );
         } );
+        // Introduced by d76ec3f5 "Freeze resource snapshots and split text projection into focused phases" (no issue
+        // cited): resources expose immutable content, and revisions track every observable change across all read paths.
         await Test( "Resources expose immutable content and revisions track observable changes across every read path",
             () =>
         {
@@ -128,7 +130,7 @@ internal sealed partial class CoreSuite
                 try
                 {
                     ( ( IList<byte> ) read )[ 0 ] = 8;
-                    throw new Exception( "Resource storage was writable through a collection interface." );
+                    throw new CheckFailedException( "Resource storage was writable through a collection interface." );
                 }
                 catch ( NotSupportedException )
                 {
@@ -141,7 +143,7 @@ internal sealed partial class CoreSuite
             try
             {
                 resources[ "asset.bin" ] = default;
-                throw new Exception( "Uninitialized immutable content was accepted." );
+                throw new CheckFailedException( "Uninitialized immutable content was accepted." );
             }
             catch ( ArgumentException )
             {
@@ -373,6 +375,10 @@ internal sealed partial class CoreSuite
             Check( double.IsFinite( fallback.X ) && double.IsFinite( fallback.Y ) && fallback.Width <= 1920 && fallback.Height <= 1080 );
             return Task.CompletedTask;
         } );
+        // Introduced by a75a91bf "Persist dock layouts and keep floating tools reachable across displays" (no issue cited):
+        // a future docking version restores safe tool defaults and requires a compatibility copy, so the original project
+        // bytes stay unchanged. Issue #512 (TD-65): the manifest is rewritten through the asynchronous RewriteProjectJson
+        // fixture.
         await Test( "Future docking versions retain protected original project bytes and restore safe tool defaults",
             async () =>
         {
@@ -382,21 +388,7 @@ internal sealed partial class CoreSuite
             try
             {
                 await project.SaveAsync( path );
-                using ( var zip = ZipFile.Open( path, ZipArchiveMode.Update ) )
-                {
-                    var entry = zip.GetEntry( "project.json" )!;
-                    System.Text.Json.Nodes.JsonNode node;
-                    using ( var input = entry.Open() )
-                    {
-                        node = System.Text.Json.Nodes.JsonNode.Parse( input )!;
-                    }
-
-                    node[ "Workspace" ]![ "Docking" ]![ "Version" ] = 999;
-                    entry.Delete();
-                    using var output = zip.CreateEntry( "project.json" ).Open();
-                    output.Write( Encoding.UTF8.GetBytes( node.ToJsonString() ) );
-                }
-                var bytes = await File.ReadAllBytesAsync( path );
+                var bytes = await RewriteProjectJson( path, node => node[ "Workspace" ]![ "Docking" ]![ "Version" ] = 999 );
                 var loaded = await ReviewProject.LoadAsync( path );
                 Check( loaded.RequiresCompatibilityCopy && loaded.LoadWarnings.Any( warning => warning.Contains( "docking" ) ) && loaded.Workspace.Docking!.Version == WorkspaceDockingState.CurrentVersion );
                 var rejected = false;
@@ -448,6 +440,8 @@ internal sealed partial class CoreSuite
             }
         } );
 
+        // Introduced by 51f56cb2 "Persist open document state and validate versioned project review data" (no issue cited):
+        // a versioned manifest keeps the review, proof calibration, profile and independent editor locations together.
         await Test( "Versioned project manifests retain review proof calibration profile and independent editor locations together",
             async () =>
         {
@@ -532,9 +526,9 @@ internal sealed partial class CoreSuite
             try
             {
                 await project.SaveAsync( path );
-                using ( var zip = ZipFile.OpenRead( path ) )
+                await using ( var zip = await ZipFile.OpenReadAsync( path ) )
                 {
-                    using ( var json = System.Text.Json.JsonDocument.Parse( zip.GetEntry( "project.json" )!.Open() ) )
+                    using ( var json = await System.Text.Json.JsonDocument.ParseAsync( await zip.GetEntry( "project.json" )!.OpenAsync() ) )
                     {
                         Check( json.RootElement.GetProperty( "Version" ).GetInt32() == ReviewProject.CurrentVersion && json.RootElement.GetProperty( "Workspace" ).GetProperty( "Version" ).GetInt32() == WorkspaceState.CurrentVersion );
                     }
@@ -551,6 +545,9 @@ internal sealed partial class CoreSuite
                 File.Delete( path );
             }
         } );
+        // Introduced by 51f56cb2 "Persist open document state and validate versioned project review data" (no issue cited):
+        // invalid profile collections, calibration entries and comparison scope are rejected before any file changes.
+        // Issue #512 (TD-65): the manifest is rewritten through the asynchronous RewriteProjectJson fixture.
         await Test( "Versioned review state rejects invalid profile collections calibration entries and comparison scope before changing files",
             async () =>
         {
@@ -570,15 +567,9 @@ internal sealed partial class CoreSuite
                 try
                 {
                     await new ReviewProject().SaveAsync( path );
-                    using ( var zip = ZipFile.Open( path, ZipArchiveMode.Update ) )
+                    var bytes = await RewriteProjectJson( path,
+                        json =>
                     {
-                        var entry = zip.GetEntry( "project.json" )!;
-                        System.Text.Json.Nodes.JsonNode json;
-                        using ( var stream = entry.Open() )
-                        {
-                            json = System.Text.Json.Nodes.JsonNode.Parse( stream )!;
-                        }
-
                         if ( field == "null-anchor" )
                         {
                             json[ "Mapping" ]![ "Anchors" ] = new System.Text.Json.Nodes.JsonArray( ( System.Text.Json.Nodes.JsonNode? ) null );
@@ -591,12 +582,7 @@ internal sealed partial class CoreSuite
                         {
                             json[ "Profile" ]![ field ] = null;
                         }
-
-                        entry.Delete();
-                        using var output = zip.CreateEntry( "project.json" ).Open();
-                        output.Write( Encoding.UTF8.GetBytes( json.ToJsonString() ) );
-                    }
-                    var bytes = await File.ReadAllBytesAsync( path );
+                    } );
                     var rejected = false;
                     try
                     {
@@ -679,6 +665,9 @@ internal sealed partial class CoreSuite
                 File.Delete( path );
             }
         } );
+        // Introduced by 921241d4 "Add project-scoped Edit Compare and PDF workspace layouts" (no issue cited): a future
+        // saved layout version recovers safe defaults, and saving over the unmodified original project is refused.
+        // Issue #512 (TD-65): the manifest is rewritten through the asynchronous RewriteProjectJson fixture.
         await Test( "Future saved layout versions recover safely and protect the unmodified original project",
             async () =>
         {
@@ -691,21 +680,7 @@ internal sealed partial class CoreSuite
             try
             {
                 await project.SaveAsync( path );
-                using ( var zip = ZipFile.Open( path, ZipArchiveMode.Update ) )
-                {
-                    var entry = zip.GetEntry( "project.json" )!;
-                    System.Text.Json.Nodes.JsonNode json;
-                    using ( var input = entry.Open() )
-                    {
-                        json = System.Text.Json.Nodes.JsonNode.Parse( input )!;
-                    }
-
-                    json[ "Workspace" ]![ "LayoutPresets" ]![ "Edit" ]![ "Version" ] = 999;
-                    entry.Delete();
-                    using var output = zip.CreateEntry( "project.json" ).Open();
-                    output.Write( Encoding.UTF8.GetBytes( json.ToJsonString() ) );
-                }
-                var original = await File.ReadAllBytesAsync( path );
+                var original = await RewriteProjectJson( path, json => json[ "Workspace" ]![ "LayoutPresets" ]![ "Edit" ]![ "Version" ] = 999 );
                 var loaded = await ReviewProject.LoadAsync( path );
                 Check( loaded.RequiresCompatibilityCopy && loaded.LoadWarnings.Any( message => message.Contains( "saved workspace layout" ) ) && !loaded.Workspace.LayoutPresets[ WorkspaceLayoutKind.Edit ].Tools.BottomVisible );
                 var rejected = false;
@@ -950,6 +925,8 @@ internal sealed partial class CoreSuite
                 File.Delete( path );
             }
         } );
+        // Introduced by a8248cbe "Verify portable project payloads and moved Edit-only sessions" (no issue cited): a
+        // project reopens moved HTML, EPUB, optional PDF and Edit-only sessions after all its input files are removed.
         await Test( "Portable projects reopen moved HTML EPUB optional PDF and Edit-only sessions after all input files are removed",
             async () =>
         {
@@ -1031,7 +1008,7 @@ internal sealed partial class CoreSuite
                         Check( loaded.Workspace.Mode == WorkMode.Edit && loaded.Workspace.ActiveSide == BookSide.Revision && loaded.Before is null );
                     }
 
-                    using var zip = ZipFile.OpenRead( path );
+                    await using var zip = await ZipFile.OpenReadAsync( path );
                     Check( ( zip.GetEntry( "before.bin" ) is not null ) == ( project.Before is not null ) && ( zip.GetEntry( "after.bin" ) is not null ) == ( project.After is not null ) && ( zip.GetEntry( "source.pdf" ) is not null ) == ( project.PdfContent.IsDefault == false ),
                         name + " payloads" );
                 }
@@ -1041,6 +1018,9 @@ internal sealed partial class CoreSuite
                 Directory.Delete( directory, true );
             }
         } );
+        // Introduced by cb85e58d "Preserve project compatibility data and protect recovered inputs" (no issue cited):
+        // unsupported, ambiguous and malformed manifests are rejected without changing the file. Issue #512 (TD-65): the
+        // manifest is rewritten through the asynchronous RewriteProjectJson fixture.
         await Test( "Project compatibility rejects unsupported ambiguous and malformed manifests without changing files",
             async () =>
         {
@@ -1070,15 +1050,9 @@ internal sealed partial class CoreSuite
                 } )
                 {
                     await project.SaveAsync( path );
-                    using ( var zip = ZipFile.Open( path, ZipArchiveMode.Update ) )
+                    var original = await RewriteProjectJson( path,
+                        node =>
                     {
-                        var entry = zip.GetEntry( "project.json" )!;
-                        System.Text.Json.Nodes.JsonObject node;
-                        using ( var input = entry.Open() )
-                        {
-                            node = System.Text.Json.Nodes.JsonNode.Parse( input )!.AsObject();
-                        }
-
                         if ( kind == "future" )
                         {
                             node[ "Version" ] = 999;
@@ -1115,36 +1089,15 @@ internal sealed partial class CoreSuite
                         {
                             node[ "Citations" ]![ "SchemaVersion" ] = CitationLibrary.CurrentVersion + 1;
                         }
-
-                        var json = node.ToJsonString();
-                        if ( kind == "malformed" )
-                        {
-                            json = "{";
-                        }
-
-                        if ( kind == "duplicate-field" )
-                        {
-                            json = json.Insert( 1, "\"version\":2," );
-                        }
-
-                        if ( kind == "duplicate-nested" )
-                        {
-                            json = json.Replace( "\"Profile\":{", "\"Profile\":{\"AllowInlineStyles\":false," );
-                        }
-
-                        entry.Delete();
-                        using ( var output = zip.CreateEntry( "project.json" ).Open() )
-                        {
-                            output.Write( Encoding.UTF8.GetBytes( json ) );
-                        }
-
-                        if ( kind is "duplicate-entry" or "unsafe-entry" )
-                        {
-                            using var output = zip.CreateEntry( kind == "duplicate-entry" ? "project.json" : "../outside.txt" ).Open();
-                            output.WriteByte( 42 );
-                        }
-                    }
-                    var original = await File.ReadAllBytesAsync( path );
+                    },
+                        json => kind switch
+                    {
+                        "malformed" => "{",
+                        "duplicate-field" => json.Insert( 1, "\"version\":2," ),
+                        "duplicate-nested" => json.Replace( "\"Profile\":{", "\"Profile\":{\"AllowInlineStyles\":false," ),
+                        _ => json
+                    },
+                        zip => kind is "duplicate-entry" or "unsafe-entry" ? AddEntry( zip, kind == "duplicate-entry" ? "project.json" : "../outside.txt", [ 42 ] ) : Task.CompletedTask );
                     var rejected = false;
                     try
                     {
@@ -1163,6 +1116,9 @@ internal sealed partial class CoreSuite
                 File.Delete( path );
             }
         } );
+        // Introduced by cb85e58d "Preserve project compatibility data and protect recovered inputs" (no issue cited):
+        // unknown top-level settings and attachments survive repeated saves. Issue #512 (TD-65): the manifest is rewritten
+        // through the asynchronous RewriteProjectJson fixture.
         await Test( "Project compatibility retains unknown top-level settings and attachments through repeated saves",
             async () =>
         {
@@ -1183,38 +1139,19 @@ internal sealed partial class CoreSuite
             try
             {
                 await project.SaveAsync( path );
-                using ( var zip = ZipFile.Open( path, ZipArchiveMode.Update ) )
-                {
-                    var entry = zip.GetEntry( "project.json" )!;
-                    System.Text.Json.Nodes.JsonObject node;
-                    using ( var input = entry.Open() )
-                    {
-                        node = System.Text.Json.Nodes.JsonNode.Parse( input )!.AsObject();
-                    }
-
-                    node[ "FutureOptionalData" ] = System.Text.Json.Nodes.JsonNode.Parse( "{\"nested\":[1,\"Unicode čćж\",null]}" );
-                    entry.Delete();
-                    using ( var output = zip.CreateEntry( "project.json" ).Open() )
-                    {
-                        output.Write( Encoding.UTF8.GetBytes( node.ToJsonString() ) );
-                    }
-
-                    using ( var output = zip.CreateEntry( "extensions/future.bin" ).Open() )
-                    {
-                        output.Write( attachment );
-                    }
-                }
+                await RewriteProjectJson( path, node => node[ "FutureOptionalData" ] = System.Text.Json.Nodes.JsonNode.Parse( "{\"nested\":[1,\"Unicode čćж\",null]}" ),
+                    changeEntries: zip => AddEntry( zip, "extensions/future.bin", attachment ) );
                 var loaded = await ReviewProject.LoadAsync( path );
                 Check( !loaded.RequiresCompatibilityCopy && loaded.LoadWarnings.Count == 0 );
                 await loaded.SaveAsync( copy );
                 loaded = await ReviewProject.LoadAsync( copy );
                 await loaded.SaveAsync( copy );
-                using var saved = ZipFile.OpenRead( copy );
-                using var document = System.Text.Json.JsonDocument.Parse( saved.GetEntry( "project.json" )!.Open() );
+                await using var saved = await ZipFile.OpenReadAsync( copy );
+                using var document = await System.Text.Json.JsonDocument.ParseAsync( await saved.GetEntry( "project.json" )!.OpenAsync() );
                 Check( document.RootElement.GetProperty( "Version" ).GetInt32() == ReviewProject.CurrentVersion && document.RootElement.GetProperty( "FutureOptionalData" ).GetProperty( "nested" )[ 1 ].GetString() == "Unicode čćж" );
-                using var stream = saved.GetEntry( "extensions/future.bin" )!.Open();
+                await using var stream = await saved.GetEntry( "extensions/future.bin" )!.OpenAsync();
                 using var memory = new MemoryStream();
-                stream.CopyTo( memory );
+                await stream.CopyToAsync( memory );
                 Check( memory.ToArray().SequenceEqual( attachment ) );
                 Check( loaded.Reviewed.Contains( "reviewed" ) && loaded.PageMapping.Offset == 4 && loaded.After!.Resources.All( r => project.After.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
             }
@@ -1223,6 +1160,9 @@ internal sealed partial class CoreSuite
                 Directory.Delete( directory, true );
             }
         } );
+        // Introduced by cb85e58d "Preserve project compatibility data and protect recovered inputs" (no issue cited): a
+        // recovered project refuses saving over its input or a symlink alias of it and allows an explicit copy. Issue #512
+        // (TD-65): the manifest is rewritten through the asynchronous RewriteProjectJson fixture.
         await Test( "Project compatibility recovery protects its input and symlink aliases while allowing an explicit copy",
             async () =>
         {
@@ -1238,21 +1178,7 @@ internal sealed partial class CoreSuite
                     Reviewed = [ "retained" ]
                 };
                 await project.SaveAsync( path );
-                using ( var zip = ZipFile.Open( path, ZipArchiveMode.Update ) )
-                {
-                    var entry = zip.GetEntry( "project.json" )!;
-                    System.Text.Json.Nodes.JsonObject node;
-                    using ( var input = entry.Open() )
-                    {
-                        node = System.Text.Json.Nodes.JsonNode.Parse( input )!.AsObject();
-                    }
-
-                    node[ "Workspace" ]![ "UnknownViewPreference" ] = 17;
-                    entry.Delete();
-                    using var output = zip.CreateEntry( "project.json" ).Open();
-                    output.Write( Encoding.UTF8.GetBytes( node.ToJsonString() ) );
-                }
-                var original = await File.ReadAllBytesAsync( path );
+                var original = await RewriteProjectJson( path, node => node[ "Workspace" ]![ "UnknownViewPreference" ] = 17 );
                 var loaded = await ReviewProject.LoadAsync( path );
                 Check( loaded.RequiresCompatibilityCopy && loaded.LoadWarnings.Last().Contains( "different filename" ) && loaded.Reviewed.Contains( "retained" ) );
                 var destinations = new List<string>
@@ -1290,7 +1216,8 @@ internal sealed partial class CoreSuite
         } );
         // Issue #498 (TD-51): saved workspaces are read against their nullable annotations. Optional members default, an
         // unreadable list entry is dropped alone, and a required member that is null makes the workspace settings invalid
-        // without changing the saved bytes.
+        // without changing the saved bytes. Issue #512 (TD-65): RewriteWorkspace rewrites the manifest through the
+        // asynchronous RewriteProjectJson fixture.
         await Test( "A saved workspace that omits optional members restores their defaults, drops only unreadable entries and is invalid when a member its annotation requires is null",
             async () =>
         {
@@ -1314,7 +1241,7 @@ internal sealed partial class CoreSuite
                     return entry;
                 }
 
-                RewriteWorkspace( path,
+                await RewriteWorkspace( path,
                     workspace =>
                 {
                     foreach ( var optional in new[]
@@ -1338,8 +1265,7 @@ internal sealed partial class CoreSuite
                     && loaded.Workspace.Annotations.IsEmpty && loaded.Workspace.TypographyCorrections is { Language: "" } && loaded.Reviewed.Contains( "kept" ),
                     "Omitted optional members or unreadable entries changed the restored workspace: " + string.Join( "; ", loaded.LoadWarnings ) );
 
-                RewriteWorkspace( path, workspace => workspace[ "OpenDocuments" ] = null );
-                var bytes = await File.ReadAllBytesAsync( path );
+                var bytes = await RewriteWorkspace( path, workspace => workspace[ "OpenDocuments" ] = null );
                 loaded = await ReviewProject.LoadAsync( path );
                 Check( loaded.LoadWarnings.Contains( Vipl.BookProof.Core.Localization.ErrorText.InvalidWorkspaceSettings ) && loaded.Workspace.Bookmarks.Count == 0 && loaded.After is not null
                     && loaded.Reviewed.Contains( "kept" ) && ( await File.ReadAllBytesAsync( path ) ).SequenceEqual( bytes ),
@@ -1350,21 +1276,8 @@ internal sealed partial class CoreSuite
                 File.Delete( path );
             }
 
-            static void RewriteWorkspace( string path, Action<System.Text.Json.Nodes.JsonObject> change )
-            {
-                using var zip = ZipFile.Open( path, ZipArchiveMode.Update );
-                var entry = zip.GetEntry( "project.json" )!;
-                System.Text.Json.Nodes.JsonObject node;
-                using ( var input = entry.Open() )
-                {
-                    node = System.Text.Json.Nodes.JsonNode.Parse( input )!.AsObject();
-                }
-
-                change( node[ "Workspace" ]!.AsObject() );
-                entry.Delete();
-                using var output = zip.CreateEntry( "project.json" ).Open();
-                output.Write( Encoding.UTF8.GetBytes( node.ToJsonString() ) );
-            }
+            static Task<byte[]> RewriteWorkspace( string path, Action<System.Text.Json.Nodes.JsonObject> change ) =>
+                RewriteProjectJson( path, node => change( node[ "Workspace" ]!.AsObject() ) );
         } );
         await Test( "Source navigation resolves exact lines Unicode and paired XML tags without modifying source",
             () =>

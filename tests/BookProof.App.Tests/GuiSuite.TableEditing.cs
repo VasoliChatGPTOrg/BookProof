@@ -21,6 +21,8 @@ internal sealed partial class GuiSuite
             Test( $"{mode} creates semantic tables edits rows columns headers and captions and retains shared Undo and Original bytes",
                 () => CheckTableWorkflow( mode ) );
         }
+        // Introduced by 13333ff3 "Edit semantic table rows columns headers and captions" (no issue cited): table commands
+        // protect the Original, invalid drafts and profile restrictions and discard changed dialog contexts.
         Test( "Table commands protect Original invalid drafts and profile restrictions and discard changed dialog contexts",
             () =>
         {
@@ -28,7 +30,7 @@ internal sealed partial class GuiSuite
             var original = LinkBook();
             var baseline = Snapshot( original );
             Pump( studio.LoadBookAsync( BookSide.Original, original ) );
-            studio.DialogAnswers.Table = ( _, _ ) => throw new Exception( "A protected source must not open the table editor" );
+            studio.DialogAnswers.Table = ( _, _ ) => throw new CheckFailedException( "A protected source must not open the table editor" );
             var ( code, buffer, before, profile ) = RefuseOriginalAndInvalidDraft( studio, new( "insert-table", NoElementsAllowed, AlphaOffset: 1, Focus: false ) );
             studio.DialogAnswers.Table = ( _, _ ) => Task.FromResult<TableEdit?>( new( TableOperation.Insert ) );
             Execute( studio, "insert-table" );

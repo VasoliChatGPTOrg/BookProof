@@ -26,7 +26,7 @@ internal sealed partial class CoreSuite
             var folder = Directory.CreateTempSubdirectory( "bookproof-design" ).FullName;
             var path = Path.Combine( folder, "custom.bpdesign" );
             await BookDesignFile.WriteAsync( custom, palette, path, [] );
-            var ( design, readPalette ) = BookDesignFile.Parse( File.ReadAllText( path ) );
+            var ( design, readPalette ) = BookDesignFile.Parse( await File.ReadAllTextAsync( path ) );
             Check( design.Name == "Custom" && design.Id != custom.Id && JsonSerializer.Serialize( design.Styles ) == JsonSerializer.Serialize( BookThemes.Validate( custom ).Styles )
                 && readPalette is { Name: "Warm" } && readPalette.Colors.SequenceEqual( palette.Colors ),
                 "The design did not round-trip" );
@@ -40,7 +40,7 @@ internal sealed partial class CoreSuite
             };
             Check( BookDesignFile.PreviewImport( book, classic, null ) is { CollidedName: "Classic" } numbered && numbered.Design.Name == "Classic (2)", "A built-in name collision was not renamed" );
 
-            var json = File.ReadAllText( path );
+            var json = await File.ReadAllTextAsync( path );
             string Edited( Action<System.Text.Json.Nodes.JsonObject> change )
             {
                 var node = System.Text.Json.Nodes.JsonNode.Parse( json )!.AsObject();

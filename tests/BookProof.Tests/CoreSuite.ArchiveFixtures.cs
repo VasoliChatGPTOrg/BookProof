@@ -1,0 +1,69 @@
+using System.Text.Json.Nodes;
+
+namespace Vipl.BookProof.Tests;
+
+// The archives that asynchronous scenarios build or damage on purpose: small EPUBs held in memory and saved projects whose
+// manifest a test rewrites. Each awaits the asynchronous archive and entry streams, so no scenario blocks on archive I/O (#512).
+internal sealed partial class CoreSuite
+{
+    /// <summary>
+    /// The bytes of an EPUB that holds its mimetype, a container that names the package document at <paramref name="package"/>
+    /// and then <paramref name="files"/> in their order.
+    /// </summary>
+    private static async Task<byte[]> EpubBytes( string package, IEnumerable<KeyValuePair<string, byte[]>> files )
+    {
+        using var memory = new MemoryStream();
+        await using ( var zip = new ZipArchive( memory, ZipArchiveMode.Create, true ) )
+        {
+            await AddEntry( zip, "mimetype", Encoding.ASCII.GetBytes( "application/epub+zip" ) );
+            await AddEntry( zip, "META-INF/container.xml", Encoding.UTF8.GetBytes( $"<container><rootfiles><rootfile full-path='{package}'/></rootfiles></container>" ) );
+            foreach ( var ( path, content ) in files )
+            {
+                await AddEntry( zip, path, content );
+            }
+        }
+
+        return memory.ToArray();
+    }
+
+    /// <summary>The book <paramref name="name"/> loaded from an EPUB whose <paramref name="files"/> hold UTF-8 text.</summary>
+    private static async Task<Book> EpubBook( string name, string package, IEnumerable<KeyValuePair<string, string>> files ) =>
+        await Book.LoadBytesAsync( name, await EpubBytes( package, files.Select( file => KeyValuePair.Create( file.Key, Encoding.UTF8.GetBytes( file.Value ) ) ) ) );
+
+    /// <summary>Adds an entry that holds <paramref name="content"/>, beside any entry of the same name that the archive holds.</summary>
+    private static async Task AddEntry( ZipArchive zip, string path, byte[] content )
+    {
+        await using var output = await zip.CreateEntry( path ).OpenAsync();
+        await output.WriteAsync( content );
+    }
+
+    /// <summary>
+    /// Rewrites the manifest of the project saved at <paramref name="path"/> as an older, newer or damaged file holds it and returns
+    /// the bytes of the rewritten file: <paramref name="edit"/> changes its JSON, <paramref name="damage"/> then changes its text and
+    /// <paramref name="changeEntries"/> then changes the other entries of the project archive.
+    /// </summary>
+    private static async Task<byte[]> RewriteProjectJson( string path, Action<JsonObject> edit, Func<string, string>? damage = null,
+        Func<ZipArchive, Task>? changeEntries = null )
+    {
+        await using ( var zip = await ZipFile.OpenAsync( path, ZipArchiveMode.Update ) )
+        {
+            var manifest = zip.GetEntry( "project.json" )!;
+            JsonObject node;
+            await using ( var input = await manifest.OpenAsync() )
+            {
+                node = ( await JsonNode.ParseAsync( input ) )!.AsObject();
+            }
+
+            edit( node );
+            var text = node.ToJsonString();
+            manifest.Delete();
+            await AddEntry( zip, "project.json", Encoding.UTF8.GetBytes( damage is null ? text : damage( text ) ) );
+            if ( changeEntries is not null )
+            {
+                await changeEntries( zip );
+            }
+        }
+
+        return await File.ReadAllBytesAsync( path );
+    }
+}

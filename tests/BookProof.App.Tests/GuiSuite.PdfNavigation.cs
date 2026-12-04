@@ -257,6 +257,9 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        // Issue #128 (PDF-12): hiding the PDF retains its calibration, an invalid replacement is rejected, and a new scan
+        // resets the viewport. Issue #512 (TD-65): the guard lets its own CheckFailedException through by type instead of
+        // matching its message.
         Test( "PDF lifecycle retains calibration while hidden rejects invalid replacements and resets the new scan viewport",
             () =>
         {
@@ -293,9 +296,9 @@ internal sealed partial class GuiSuite
             try
             {
                 Pump( studio.LoadLivePdfAsync( System.Text.Encoding.ASCII.GetBytes( "This is not a PDF." ), "broken.pdf" ) );
-                throw new Exception( "Accepted an invalid PDF" );
+                throw new CheckFailedException( "Accepted an invalid PDF" );
             }
-            catch ( Exception ex ) when ( ex is not Exception { Message: "Accepted an invalid PDF" } )
+            catch ( Exception ex ) when ( ex is not CheckFailedException )
             {
             }
             Check( bytes == studio.Session.Project.PdfContent && studio.Session.Project.PdfName == name && ReferenceEquals( mapping, studio.Session.Project.PageMapping ) && studio.State.PdfView == view && Math.Abs( viewport.Offset.Y - y ) < 2 );
@@ -310,6 +313,9 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        // Introduced by 591061a4 "Cancel in-flight PDF page requests when their source retires" (no issue cited): the page
+        // cache coalesces workers, bounds LRU memory, retries errors and cancels retired in-flight requests before native
+        // work returns.
         Test( "PDF page cache coalesces workers bounds LRU memory retries errors and cancels retired in-flight requests before native work returns",
             () =>
         {
@@ -370,7 +376,7 @@ internal sealed partial class GuiSuite
             try
             {
                 Pump( cache.GetAsync( 5 ) );
-                throw new Exception( "Accepted failed render" );
+                throw new CheckFailedException( "Accepted failed render" );
             }
             catch ( InvalidDataException )
             {

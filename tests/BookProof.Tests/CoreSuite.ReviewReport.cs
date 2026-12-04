@@ -8,6 +8,8 @@ internal sealed partial class CoreSuite
 {
     private async Task ReviewReportChecks()
     {
+        // Issue #325 (review-report): the comparison review report lists stable IDs, each review status, excerpts, PDF
+        // evidence and file names only.
         await Test( "Comparison review report lists stable IDs with unresolved, reviewed, skipped and restored status, excerpts, PDF evidence and file names only",
             async () =>
         {
@@ -41,7 +43,7 @@ internal sealed partial class CoreSuite
                 PdfName = Path.Combine( folder, "private", "scan.pdf" )
             }, [], [] );
             await ComparisonReviewReports.WriteAsync( located, destination, [] );
-            var json = File.ReadAllText( destination );
+            var json = await File.ReadAllTextAsync( destination );
             using var document = JsonDocument.Parse( json );
             Check( document.RootElement.GetProperty( "format" ).GetString() == ComparisonReviewReports.FormatName
                 && document.RootElement.GetProperty( "rows" )[ 1 ].GetProperty( "status" ).GetString() == "unresolved",

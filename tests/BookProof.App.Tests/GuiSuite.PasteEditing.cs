@@ -50,6 +50,8 @@ internal sealed partial class GuiSuite
             Check( buffer.Draft == newer && studio.GlobalStatus.Text == UiText.PasteContextChanged );
             studio.CloseTestSession();
         } );
+        // Introduced by fd52392b "Add sanitized paste choices with shared source ranges and clipboard injection" (no issue
+        // cited): a superseded asynchronous clipboard read opens no paste dialog and cannot overwrite newer source.
         Test( "A superseded asynchronous clipboard read cannot open a paste dialog or overwrite newer source",
             () =>
         {
@@ -65,7 +67,7 @@ internal sealed partial class GuiSuite
                 entered.SetResult();
                 return content.Task;
             };
-            studio.DialogAnswers.Paste = _ => throw new Exception( "A stale clipboard read opened a dialog" );
+            studio.DialogAnswers.Paste = _ => throw new CheckFailedException( "A stale clipboard read opened a dialog" );
             var pasting = studio.ExecuteAsync( "paste" );
             Pump( entered.Task );
             code.Text += "<!-- newer source -->";

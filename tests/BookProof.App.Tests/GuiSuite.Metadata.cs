@@ -4,6 +4,9 @@ internal sealed partial class GuiSuite
 {
     private void MetadataChecks()
     {
+        // Issue #45 (EPUB-09): metadata editing covers title, author, language, identifier and existing values without
+        // deleting unknown fields; the edit is one undoable package change, and Cancel, refusals and the Original stay
+        // unchanged.
         Test( "Metadata edits title, author, language, identifier and existing values as one undoable package edit, keeps unknown fields, and leaves Cancel, refusals and the Original unchanged",
             () =>
         {
@@ -65,7 +68,7 @@ internal sealed partial class GuiSuite
 
             var packageDraft = studio.Session.Open( BookSide.Revision, path );
             studio.Session.UpdateDraft( packageDraft, packageDraft.Draft + "<!-- pending -->" );
-            studio.DialogAnswers.Metadata = _ => throw new Exception( "Metadata must not open over a pending package draft" );
+            studio.DialogAnswers.Metadata = _ => throw new CheckFailedException( "Metadata must not open over a pending package draft" );
             Execute( studio, "metadata" );
             Check( studio.GlobalStatus.Text == UiText.ApplyOrDiscardThePackageDraftFirst && Written() == written, "Metadata opened over a pending package draft" );
             packageDraft.Discard();

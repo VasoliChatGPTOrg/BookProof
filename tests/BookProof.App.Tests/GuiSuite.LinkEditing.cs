@@ -12,6 +12,8 @@ internal sealed partial class GuiSuite
             Test( $"{mode} inserts edits and removes links through the shared draft with Undo Redo and export",
                 () => CheckLinkWorkflow( mode ) );
         }
+        // Introduced by bafac142 "Edit and validate links in shared Revision source drafts" (no issue cited): link commands
+        // preserve the Original, invalid drafts and profile restrictions while still allowing removal.
         Test( "Link commands preserve Original invalid drafts and profile restrictions while allowing removal",
             () =>
         {
@@ -20,7 +22,7 @@ internal sealed partial class GuiSuite
             var baseline = Snapshot( original );
             Pump( studio.LoadBookAsync( BookSide.Original, original ) );
             Execute( studio, "view-code" );
-            studio.DialogAnswers.Link = _ => throw new Exception( "A protected source must not open the link dialog" );
+            studio.DialogAnswers.Link = _ => throw new CheckFailedException( "A protected source must not open the link dialog" );
             var ( code, buffer, _, _ ) = RefuseOriginalAndInvalidDraft( studio, new( "insert-link" ) );
             Check( Preserved( original, baseline ) );
             ChangeProfile( studio, NoElementsAllowed );

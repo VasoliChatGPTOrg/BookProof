@@ -19,6 +19,8 @@ internal sealed partial class GuiSuite
         return ( OpenBooks( NavigationBook(), revision, "edit" ), revision );
     }
 
+    // Issue #407 (completion while typing): completion appears for a tag or attribute, stays silent in prose and comments,
+    // inserts only a chosen suggestion, and the manual-only preference turns it off without changing the shortcut.
     private void TypingCompletion() => Test( "Completion is offered while typing a tag or attribute, stays silent in prose and comments, inserts only a chosen suggestion, and the manual-only preference turns it off without touching the shortcut",
         () =>
     {
@@ -52,7 +54,7 @@ internal sealed partial class GuiSuite
 
         // Opening a tag offers element names; the prefix typed next filters the same popup and nothing is inserted unasked.
         Restart( baseline, bodyEnd );
-        var popup = Typed( "<" ) ?? throw new Exception( "Typing < offered nothing: " + studio.GlobalStatus.Text );
+        var popup = Typed( "<" ) ?? throw new CheckFailedException( "Typing < offered nothing: " + studio.GlobalStatus.Text );
         Check( popup.CompletionList.CompletionData.Any( entry => entry.Text == "strong" ) && editor.Text == baseline.Insert( bodyEnd, "<" ), "The popup does not offer element names, or typing inserted more than the character" );
         Check( ReferenceEquals( Typed( "st" ), popup ) && editor.Text == baseline.Insert( bodyEnd, "<st" ), "Typing a prefix replaced or closed the popup" );
         SaveCapture( studio, "typing-completion.png" );
@@ -63,7 +65,7 @@ internal sealed partial class GuiSuite
         Check( editor.Text == baseline.Insert( bodyEnd, "<strong" ) && editor.CaretOffset == bodyEnd + 7 && studio.ActiveSourceCompletion is null, "The chosen element did not replace exactly the typed prefix" );
 
         // A space inside the tag offers attribute names, and an opening quote offers the attribute's values.
-        popup = Typed( " " ) ?? throw new Exception( "A space inside a tag offered no attribute names" );
+        popup = Typed( " " ) ?? throw new CheckFailedException( "A space inside a tag offered no attribute names" );
         Check( popup.CompletionList.CompletionData.Any( entry => entry.Text == "class" ), "Attribute names are not offered inside a tag" );
         KeyStroke( studio, Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
         Check( studio.ActiveSourceCompletion is null && Typed( "cla" ) is null, "Escape did not dismiss completion until the next trigger" );
@@ -109,7 +111,7 @@ internal sealed partial class GuiSuite
     private static void CompleteWith( StudioWindow studio, string text )
     {
         Execute( studio, "source-complete" );
-        var popup = studio.ActiveSourceCompletion ?? throw new Exception( "No completion: " + studio.GlobalStatus.Text );
+        var popup = studio.ActiveSourceCompletion ?? throw new CheckFailedException( "No completion: " + studio.GlobalStatus.Text );
         popup.CompletionList.SelectedItem = popup.CompletionList.CompletionData.Single( entry => entry.Text == text );
         popup.CompletionList.RequestInsertion( EventArgs.Empty );
         Dispatcher.UIThread.RunJobs();
@@ -123,7 +125,7 @@ internal sealed partial class GuiSuite
         Dispatcher.UIThread.RunJobs();
         WaitForUi( () => studio.TypingCompletionTask.IsCompleted );
         Dispatcher.UIThread.RunJobs();
-        return studio.ActiveSourceCompletion ?? throw new Exception( $"Typing '{text}' offered nothing: " + studio.GlobalStatus.Text );
+        return studio.ActiveSourceCompletion ?? throw new CheckFailedException( $"Typing '{text}' offered nothing: " + studio.GlobalStatus.Text );
     }
 
     private void PackageCompletion() => Test( "A writable package document completes its elements, attributes and manifest references through the same popup, with one Undo step and the committed package unchanged",
