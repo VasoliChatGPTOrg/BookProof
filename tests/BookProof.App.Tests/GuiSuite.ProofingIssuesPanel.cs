@@ -127,4 +127,38 @@ internal sealed partial class GuiSuite
 
         string Row( int index ) => list.Items[ index ]?.ToString() ?? "";
     }
+
+    // Issue #464 (marking no-reference proofing; a read-only guard on replace and ignore): proofing reads the revision alone
+    // and says so even beside an original, and while the read-only original is the active pane, corrections and ignores are
+    // refused until going to the finding opens it in the revision. Neither book changes.
+    private void CheckProofingReadOnlyReference()
+    {
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Proofing</title></head><body><p>ﬀ and ﬃ.</p></body></html>";
+        var revision = Sample( "revision.epub" );
+        Pump( revision.ReplaceDocumentSourceAsync( "book.xhtml", source ) );
+        var studio = OpenBooks( Sample( "original.html" ), revision );
+        var original = studio.Session.Project.Before!;
+        var originalBytes = Snapshot( original );
+        var findings = ReadProofingCandidates( studio );
+        Check( findings.Length == 2 && findings.All( finding => finding.Path == "book.xhtml" ), "Proofing did not check the revision alone" );
+        Execute( studio, "panel-issues", "proof-issue-next" );
+        Check( Find<TextBlock>( studio, "StudioProofingIssueBasis" ).Text == UiText.Format( UiText.ProofingNoReferenceBasis, UiText.RibbonEntireBook ),
+            "The panel did not mark its findings as single-book proofing" );
+
+        studio.State.ActiveSide = BookSide.Original;
+        studio.State.ActivePath = original.Documents[ 0 ].Path;
+        string[] corrections = [ "replace-proof-issue", "replace-all-proof", "replace-listed-proof", "ignore-once", "ignore-all" ];
+        Check( corrections.All( id => studio.CommandUnavailable( id ) == UiText.ProofingReadOnlyPane ) && studio.CommandUnavailable( "proof-issue-reveal" ) is null,
+            "A correction was offered while the read-only original was the active pane" );
+        Execute( studio, "replace-proof-issue", "ignore-once" );
+        Check( studio.GlobalStatus.Text == UiText.ProofingReadOnlyPane && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source
+            && Find<ListBox>( studio, "StudioProofingIssues" ).ItemCount == 2,
+            "A refused correction changed the book or the findings" );
+
+        Execute( studio, "proof-issue-reveal" );
+        Check( studio.State.ActiveSide == BookSide.Revision && studio.CommandUnavailable( "replace-proof-issue" ) is null,
+            "Going to the finding did not open it in the revision for correction" );
+        Check( Preserved( studio.Session.Project.Before!, originalBytes ) && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
+        studio.CloseTestSession();
+    }
 }

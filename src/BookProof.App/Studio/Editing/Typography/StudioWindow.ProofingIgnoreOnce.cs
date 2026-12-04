@@ -11,8 +11,14 @@ public sealed partial class StudioWindow
     private readonly HashSet<SuppressedProofingOccurrence> _ignoredOccurrences = [];
     private EditingSession? _ignoredOccurrenceSession;
 
-    private string? IgnoreProofingUnavailable() => ListedProofingIssueUnavailable() ??
+    private string? IgnoreProofingUnavailable() => ListedProofingIssueUnavailable() ?? ProofingCorrectionPaneUnavailable() ??
         ( VisibleProofingIssues().Contains( _activeProofingIssue! ) ? null : UiText.ProofingFindingResolved );
+
+    /// <summary>
+    /// Corrections and ignores start only from the revision: while the read-only original or the PDF is the active pane they
+    /// are refused, and going to the finding opens it in the revision.
+    /// </summary>
+    private string? ProofingCorrectionPaneUnavailable() => State.ActiveSide == BookSide.Revision && !PdfFocused ? null : UiText.ProofingReadOnlyPane;
 
     private void IgnoreProofingOccurrence()
     {

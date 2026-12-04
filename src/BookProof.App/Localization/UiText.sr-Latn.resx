@@ -6867,6 +6867,12 @@ Revizija: {1}</value>
   <data name="ProofingSuggestionChoicesHelp" xml:space="preserve">
     <value>Izaberite zamenu koja se primenjuje na izabrani nalaz i na nalaze koji mu odgovaraju.</value>
   </data>
+  <data name="ProofingNoReferenceBasis" xml:space="preserve">
+    <value>{0} · provera jedne knjige prema rečnicima i pravilima; referentna knjiga nije potrebna.</value>
+  </data>
+  <data name="ProofingReadOnlyPane" xml:space="preserve">
+    <value>Original i PDF su samo za čitanje. Idite na nalaz u reviziji da biste ga ispravili ili zanemarili.</value>
+  </data>
   <data name="ProofingOccurrenceIgnored" xml:space="preserve">
     <value>Ova pojava je zanemarena u ovoj sesiji.</value>
   </data>

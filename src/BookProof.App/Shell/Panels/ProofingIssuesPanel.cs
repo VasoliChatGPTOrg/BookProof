@@ -17,6 +17,7 @@ internal sealed class ProofingIssuesPanel
     private readonly TextBox _search;
     private readonly ListBox _findings;
     private readonly TextBlock _count;
+    private readonly TextBlock _basis;
     private readonly TextBlock _detail;
     private readonly ListBox _suggestions;
     private readonly SuppressionScope _refreshing = new();
@@ -55,6 +56,8 @@ internal sealed class ProofingIssuesPanel
             } );
         StudioControls.Describe( _findings, UiText.RibbonProofingIssuesPanel );
         _count = Text( "", "muted" );
+        _basis = RegisterControl( names, "StudioProofingIssueBasis", StudioControls.WrappedText( "" ) );
+        _basis.Classes.Add( "muted" );
         _detail = RegisterControl( names, "StudioProofingIssueDetail", StudioControls.WrappedText( "" ) );
         _findings.SelectionChanged += ( _, _ ) =>
         {
@@ -82,15 +85,18 @@ internal sealed class ProofingIssuesPanel
             Classes = { "studio-dialog-form" },
             Children =
             {
-                _count, _search, _findings, _detail, _suggestions, reveal
+                _count, _basis, _search, _findings, _detail, _suggestions, reveal
             }
         };
     }
 
-    internal void Show( ImmutableArray<ProofingFindingRow> rows, ProofingDiagnostic? active, string? chosen, string counter, string search )
+    /// <param name="scope">The checked scope's name, or null while no current check lists findings.</param>
+    internal void Show( ImmutableArray<ProofingFindingRow> rows, ProofingDiagnostic? active, string? chosen, string counter, string search, string? scope )
     {
         using ( _refreshing.Enter() )
         {
+            // Proofing reads the revision alone; it needs no original, PDF or other reference book.
+            _basis.Text = scope is null ? UiText.ProofingQueueRequiresCheck : UiText.Format( UiText.ProofingNoReferenceBasis, scope );
             if ( _search.Text != search )
             {
                 _search.Text = search;

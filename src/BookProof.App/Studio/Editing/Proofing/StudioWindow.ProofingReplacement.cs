@@ -60,7 +60,7 @@ public sealed partial class StudioWindow
     /// <summary>Every listed finding with a suggestion; the list is the queue's scope narrowed by the kind and text filters.</summary>
     private ProofingDiagnostic[] ListedProofingReplacements() => [ .. VisibleProofingIssues().Where( finding => finding.Suggestion is not null ) ];
 
-    private string? ListedProofingReplacementUnavailable() => ProofingNavigationUnavailable() ??
+    private string? ListedProofingReplacementUnavailable() => ProofingNavigationUnavailable() ?? ProofingCorrectionPaneUnavailable() ??
         ( ListedProofingReplacements().Length == 0 ? UiText.NoProofingReplacement : null );
 
     private Task ReplaceListedProofingIssuesAsync() => _sourceEdits.RunAsync( async work =>

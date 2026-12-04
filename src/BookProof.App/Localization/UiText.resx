@@ -6867,6 +6867,12 @@ Revision: {1}</value>
   <data name="ProofingSuggestionChoicesHelp" xml:space="preserve">
     <value>Choose the replacement to apply to the selected finding and to the findings that match it.</value>
   </data>
+  <data name="ProofingNoReferenceBasis" xml:space="preserve">
+    <value>{0} · single-book proofing against dictionaries and rules; no reference book is needed.</value>
+  </data>
+  <data name="ProofingReadOnlyPane" xml:space="preserve">
+    <value>The original and the PDF are read-only. Go to the finding in the revision to correct or ignore it.</value>
+  </data>
   <data name="ProofingOccurrenceIgnored" xml:space="preserve">
     <value>This occurrence was ignored for this session.</value>
   </data>
