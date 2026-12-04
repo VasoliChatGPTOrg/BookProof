@@ -5,15 +5,20 @@ from pathlib import Path
 import plistlib
 import stat
 import subprocess
+import sys
 import tarfile
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 
 def load_script(name, path):
-    spec = importlib.util.spec_from_file_location(name, Path(__file__).resolve().parents[2] / "scripts" / path)
+    script = Path(__file__).resolve().parents[2] / "scripts" / path
+    spec = importlib.util.spec_from_file_location(name, script)
     module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
+    # Import sibling helpers just as Python does when the workflow runs the script directly.
+    with patch.object(sys, "path", [str(script.parent), *sys.path]):
+        spec.loader.exec_module(module)
     return module
 
 
