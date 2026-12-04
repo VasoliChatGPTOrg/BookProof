@@ -9600,4 +9600,16 @@ Predlog: {4}</value>
   <data name="PrintSettingsKeepCategory" xml:space="preserve">
     <value>Zadrži ovu kategoriju kada se otvori druga traka za štampu</value>
   </data>
+  <data name="FilterProofingIssues" xml:space="preserve">
+    <value>Filtriraj nalaze</value>
+  </data>
+  <data name="FilterProofingIssuesHelp" xml:space="preserve">
+    <value>Prikazuje samo nalaze čiji tekst, obrazloženje, datoteka ili predlog sadrži ovaj tekst; prethodni i sledeći idu kroz filtrirani spisak.</value>
+  </data>
+  <data name="ProofingIssueLine" xml:space="preserve">
+    <value>red {0}, kolona {1}</value>
+  </data>
+  <data name="ProofingIssueContext" xml:space="preserve">
+    <value>…{0}[{1}]{2}…</value>
+  </data>
 </root>

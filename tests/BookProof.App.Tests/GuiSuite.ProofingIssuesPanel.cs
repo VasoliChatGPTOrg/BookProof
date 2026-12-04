@@ -2,14 +2,23 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
-    private void CheckProofingIssuesPanel()
+    // Opens a revision with its two ligature findings, places the caret on the first and shows the proofing issues panel.
+    private ( StudioWindow Studio, AvaloniaEdit.TextEditor Editor, ListBox List ) OpenProofingIssues( string source )
     {
-        const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Proofing</title></head><body><p>ﬀ and ﬃ.</p></body></html>";
         var studio = OpenRevisionSource( source );
         var editor = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "ﬀ", 0 );
         Check( ReadProofingCandidates( studio ).Length == 2 );
         Execute( studio, "panel-issues" );
-        var list = Find<ListBox>( studio, "StudioProofingIssues" );
+        return ( studio, editor, Find<ListBox>( studio, "StudioProofingIssues" ) );
+    }
+
+    // Issue #330 (panel-issues): the proofing issues list docks, floats and hides on its own while it keeps its selection
+    // and the editor caret, and the project restores its floating layout (722dcf47). Issue #367 gave each finding a menu
+    // that offers the panel's commands with their current state (de454a5f).
+    private void CheckProofingIssuesPanel()
+    {
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Proofing</title></head><body><p>ﬀ and ﬃ.</p></body></html>";
+        var ( studio, editor, list ) = OpenProofingIssues( source );
         var dock = studio.ToolDock!;
         list.SelectedIndex = 1;
         var choice = list.SelectedItem;
@@ -38,6 +47,35 @@ internal sealed partial class GuiSuite
         Pump( studio.LoadProjectLiveAsync( path ) );
         Check( studio.ToolDock!.IsFloating( "issues" ) );
         Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
+        studio.CloseTestSession();
+    }
+
+    // Issue #464: the findings table is searchable, previous and next move within what it shows, and the selected finding
+    // shows its exact range with its context. Searching never changes the book or the editor's position.
+    private void CheckProofingIssueSearch()
+    {
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Proofing</title></head><body>\n<p>ﬀ and ﬃ.</p></body></html>";
+        var ( studio, editor, list ) = OpenProofingIssues( source );
+        var search = Find<TextBox>( studio, "StudioProofingIssueSearch" );
+        list.SelectedIndex = 0;
+
+        search.Text = "ﬃ";
+        Check( list.ItemCount == 1 && list.SelectedIndex == - 1 && studio.CommandUnavailable( "replace-proof-issue" ) is not null,
+            "The search did not hide the other finding or left the hidden finding active" );
+        Execute( studio, "proof-issue-next" );
+        Execute( studio, "proof-issue-next" );
+        Check( list.SelectedIndex == 0 && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectedText == "ﬃ",
+            "Next left the filtered findings: " + studio.GlobalStatus.Text );
+        var detail = Find<TextBlock>( studio, "StudioProofingIssueDetail" ).Text ?? "";
+        var offset = source.IndexOf( 'ﬃ' );
+        Check( detail.Contains( "ﬀ and [ﬃ].", StringComparison.Ordinal )
+            && detail.Contains( UiText.Format( UiText.ProofingIssueLine, 2, offset - source.IndexOf( '\n' ) ), StringComparison.Ordinal ),
+            "The selected finding did not show its context, line and column: " + detail );
+
+        search.Text = "missing";
+        Check( list.ItemCount == 0, "A search that matches nothing still listed findings" );
+        search.Text = "";
+        Check( list.ItemCount == 2 && editor.Document.Text == source && !studio.Session.HasDrafts, "Clearing the search did not restore every finding" );
         studio.CloseTestSession();
     }
 }

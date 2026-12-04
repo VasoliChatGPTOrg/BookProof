@@ -39,6 +39,8 @@ internal sealed partial class GuiSuite
         Test( "Adding an accepted term only updates the selected project dictionary and its findings", CheckAddProjectProofingTerm );
         Test( "Dictionary management edits project terms and keeps personal dictionary entries across projects", CheckProofingDictionaries );
         Test( "The independent proofing panel retains its finding while floating or hidden and restores its dock layout", CheckProofingIssuesPanel );
+        Test( "The proofing panel filters findings by their text, navigates only the filtered findings and shows the selected finding's context, line and column",
+            CheckProofingIssueSearch );
         Test( "Live proofing debounces draft changes without moving the caret and cancels for invalid, disabled or closed sources", CheckLiveProofing );
         Test( "Batch proofing rejects a changed draft, then commits the selected cross-chapter matches together", CheckBatchProofingReplacement );
         Test( "Replacing one confirmed proofing suggestion retains markup and the remaining queue", CheckProofingReplacement );

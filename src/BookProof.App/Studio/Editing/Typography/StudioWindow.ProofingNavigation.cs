@@ -12,6 +12,7 @@ public sealed partial class StudioWindow
     private sealed record ProofingQueue( ProofingScope Request, ProofingSettings Settings, ImmutableArray<ProofingDiagnostic> Findings, bool Live, ProofingProviders? Providers );
 
     private ( WorkspaceState Workspace, ProofingFilter Filter )? _proofingFilter;
+    private ( WorkspaceState Workspace, string Text )? _proofingSearch;
     private ProofingQueue? _proofingQueue;
     private ProofingDiagnostic? _activeProofingIssue;
     private readonly TextBlock _proofingCounter = Text( "", "muted" );
@@ -39,6 +40,32 @@ public sealed partial class StudioWindow
     private ProofingFilter CurrentProofingFilter => _proofingFilter is { } chosen && ReferenceEquals( chosen.Workspace, State )
         ? chosen.Filter : ProofingFilter.All;
 
+    /// <summary>The text the visible findings contain, kept for the workspace it was typed in.</summary>
+    private string CurrentProofingSearch => _proofingSearch is { } chosen && ReferenceEquals( chosen.Workspace, State ) ? chosen.Text : "";
+
+    private void SetProofingSearch( string text )
+    {
+        _proofingSearch = ( State, text );
+        // A finding the filter hides is no longer the one the commands act on.
+        if ( _activeProofingIssue is { } active && !VisibleProofingIssues().Contains( active ) )
+        {
+            _activeProofingIssue = null;
+        }
+        UpdateContentCommands();
+    }
+
+    private static bool ContainsProofingSearch( ProofingDiagnostic finding, string search ) => search.Length == 0 ||
+        new[]
+        {
+            finding.MatchText, finding.Evidence, finding.Path, finding.Suggestion?.After
+        }
+            .Any( text => text?.Contains( search, StringComparison.OrdinalIgnoreCase ) == true );
+
+    /// <summary>The finding's context in the text it was found in, while its queue is current.</summary>
+    private ProofingFindingContext? ProofingIssueContext( ProofingDiagnostic finding ) =>
+        CurrentProofingQueue?.Request.Sources.FirstOrDefault( source => source.Path == finding.Path ) is { } source
+            ? ProofingFindingContext.Of( source.Text, finding.Range ) : null;
+
     private void SetProofingFilter( string command )
     {
         var filter = command switch
@@ -57,8 +84,10 @@ public sealed partial class StudioWindow
     {
         if ( CurrentProofingQueue is not { } queue )
             return [];
+        var search = CurrentProofingSearch.Trim();
         ImmutableArray<ProofingDiagnostic> enabled = [ .. queue.Findings.Where( finding =>
-            !State.DisabledProofingRules.Any( rule => rule.Blocks( finding ) ) && !ProofingLanguages.Excludes( State.DisabledProofingLanguages, finding ) && !IsKnownProofingTerm( finding ) ) ];
+            !State.DisabledProofingRules.Any( rule => rule.Blocks( finding ) ) && !ProofingLanguages.Excludes( State.DisabledProofingLanguages, finding ) && !IsKnownProofingTerm( finding )
+            && ContainsProofingSearch( finding, search ) ) ];
         return CurrentProofingFilter switch
         {
             ProofingFilter.Ocr => OfKind( ProofingDiagnosticKind.Ocr ),
@@ -79,7 +108,7 @@ public sealed partial class StudioWindow
         _proofingCounter.Text = UiText.Format( UiText.ChangeIndexTotal, index + 1, visible.Length );
         StudioControls.Describe( _proofingCounter, _proofingCounter.Text );
         UpdateLiveProofingStatus( visible.Length );
-        _proofingIssuesPanel?.Show( visible, _activeProofingIssue, _proofingCounter.Text );
+        _proofingIssuesPanel?.Show( visible, _activeProofingIssue, _proofingCounter.Text, CurrentProofingSearch );
         _status.ShowIssues( visible.Length );
     }
 
