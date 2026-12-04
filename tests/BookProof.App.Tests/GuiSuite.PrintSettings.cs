@@ -311,10 +311,10 @@ internal sealed partial class GuiSuite
         panel.Reveal( PrintSettingCategory.Paragraphs );
         var hyphenation = panel.Editor( "hyphenation" )!;
         hyphenation.Focus();
-        KeyStroke( studio, Key.Z, RawInputModifiers.Control, PhysicalKey.Z, null );
+        KeyStroke( studio, Key.Z, CommandKey, PhysicalKey.Z, null );
         Check( !PrintProfiles.States( panel.Profile, "indent" ) && PrintProfiles.States( panel.Profile, "size" ) && Untouched(), "The undo key did not undo the indent alone" );
         panel.Editor( "hyphenation" )!.Focus();
-        KeyStroke( studio, Key.Y, RawInputModifiers.Control, PhysicalKey.Y, null );
+        KeyStroke( studio, Key.Y, CommandKey, PhysicalKey.Y, null );
         Check( panel.Profile == edited && Untouched(), "The redo key did not redo the indent" );
 
         // Enter moves from a search to the first found field and Escape clears the search; a search names the rule category too.
