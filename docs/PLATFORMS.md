@@ -85,7 +85,7 @@ and differs in three seams only: `App.Desktop.cs` (lifetime and window chrome), 
 |---|---|---|
 | Browser (WebAssembly) | `src/BookProof.Browser` | Built, smoke-tested in Chromium and published by every tested main build; live at <https://vasolichatgptorg.github.io/BookProof/app/> (`?demo` opens the sample book) |
 | Android 12+ (arm64, x64) | `src/BookProof.Android` | A debug-signed APK builds in the mobile workflow; not yet run on an emulator or device |
-| iOS and iPadOS 13.6+ | `src/BookProof.iOS` | Project written; the simulator build has not completed yet |
+| iOS and iPadOS 15.0+ | `src/BookProof.iOS` | Project written; the simulator build has not completed yet |
 | HarmonyOS NEXT / OpenHarmony | none | Blocked, see [#401](https://github.com/VasoliChatGPTOrg/BookProof/issues/401); never part of default builds |
 
 ### What differs from the desktop

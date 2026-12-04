@@ -4,7 +4,7 @@
     <TargetFramework>net11.0-ios</TargetFramework>
     <OutputType>Exe</OutputType>
     <AssemblyName>BookProof.iOS</AssemblyName>
-    <SupportedOSPlatformVersion>13.6</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
     <ApplicationId>org.bookproof.app</ApplicationId>
     <ApplicationTitle>BookProof</ApplicationTitle>
     <ApplicationVersion>1</ApplicationVersion>
