@@ -1,0 +1,142 @@
+using Avalonia.Threading;
+using Vipl.BookProof.App;
+using Vipl.BookProof.App.Tests;
+using BookProofApp = Vipl.BookProof.App.App;
+
+namespace Vipl.BookProof.SingleView.Tests;
+
+// Issue #399: the single-view build that the browser, Android and iOS heads run fills each form factor with the
+// workspace, opens the demo book and shows its dialogs inside the view; these checks keep that host working.
+internal sealed class SingleViewSuite( string? output )
+{
+    private static readonly ( string Name, int Width, int Height )[] FormFactors =
+    [
+        ( "tablet-landscape", 1280, 800 ), ( "tablet-portrait", 800, 1280 ), ( "phone-portrait", 390, 844 ), ( "browser-desktop", 1440, 900 )
+    ];
+
+    private int _passed, _failed;
+
+    internal int Run()
+    {
+        var report = output is null ? null : new GuiCaptureReport( output );
+        foreach ( var ( name, width, height ) in FormFactors )
+        {
+            Test( "The workspace fills a " + name + " view and opens the demo book",
+                () =>
+            {
+                var ( view, host, studio ) = Open( width, height );
+                Check( ReferenceEquals( host.Workspace, studio ), "The workspace window is not the view's workspace" );
+                var shown = studio.GetTransformedBounds()!.Value;
+                var onScreen = shown.Bounds.TransformToAABB( shown.Transform );
+                Check( Math.Abs( onScreen.Width - width ) < 1 && Math.Abs( onScreen.Height - height ) < 1 && onScreen.Position == default,
+                    "The workspace covers " + onScreen + " of a " + width + "x" + height + " view" );
+                Check( studio.Bounds.Width >= studio.MinWidth, "The workspace is laid out below its minimum width" );
+                Check( studio.Session.Project.After is not null, "The demo book did not open" );
+                report?.Add( view, "single-view-" + name, "single-view", "light" );
+                view.Close();
+            } );
+        }
+
+        Test( "A dialog opens inside the view above a scrim, stays within its bounds and returns its result",
+            () =>
+        {
+            var ( view, host, studio ) = Open( 800, 1280 );
+            var dialog = new Vipl.BookProof.App.Window
+            {
+                Title = "Fixture",
+                Width = 2000,
+                Height = 300,
+                Content = new TextBlock
+                {
+                    Text = "In-app dialog"
+                }
+            };
+            var answer = dialog.ShowDialog<string>( studio );
+            Settle( view );
+            Check( dialog.IsOpen && dialog.IsModal && host.GetVisualDescendants().Contains( dialog ), "The dialog is not shown inside the view" );
+            Check( dialog.Bounds.Width <= 800 && dialog.TranslatePoint( default, host ) is { X: >= 0, Y: >= 0 }, "The dialog leaves the view: " + dialog.Bounds );
+            Check( studio.IsEffectivelyVisible && host.Workspace == studio, "Opening a dialog replaced the workspace" );
+            var cancelled = false;
+            void Refuse( object? sender, Vipl.BookProof.App.WindowClosingEventArgs e ) => e.Cancel = cancelled = true;
+            dialog.Closing += Refuse;
+            dialog.Close( "ignored" );
+            Check( cancelled && dialog.IsOpen && !answer.IsCompleted, "A cancelled close removed the dialog" );
+            dialog.Closing -= Refuse;
+            report?.Add( view, "single-view-dialog", "single-view", "light" );
+            dialog.Close( "accepted" );
+            Settle( view );
+            Check( !dialog.IsOpen && !host.GetVisualDescendants().Contains( dialog ), "The closed dialog is still in the view" );
+            Check( answer.IsCompleted && answer.Result == "accepted", "The dialog result was lost" );
+            view.Close();
+        } );
+
+        report?.Save();
+        Console.WriteLine( _passed + " single-view checks passed; " + _failed + " failed." );
+        return _failed == 0 ? 0 : 1;
+    }
+
+    private static ( Avalonia.Controls.Window View, SingleViewHost Host, StudioWindow Studio ) Open( int width, int height )
+    {
+        // The same entry point the browser, Android and iOS heads use.
+        BookProofApp.StartupArguments = [ "--demo" ];
+        var host = BookProofApp.CreateSingleView();
+        var view = new Avalonia.Controls.Window
+        {
+            Width = width,
+            Height = height,
+            Content = host
+        };
+        view.Show();
+        Settle( view );
+        var studio = host.Workspace as StudioWindow ?? throw new InvalidOperationException( "The view did not create its workspace when it was attached." );
+        var startup = studio.StartupTask;
+        while ( !startup.IsCompleted )
+        {
+            Dispatcher.UIThread.RunJobs();
+            Thread.Sleep( 1 );
+        }
+        startup.GetAwaiter().GetResult();
+        Wait( () => studio.PreviewUpdateTask );
+        Settle( view );
+        return ( view, host, studio );
+    }
+
+    private static void Wait( Func<Task?> pending )
+    {
+        while ( pending() is { IsCompleted: false } )
+        {
+            Dispatcher.UIThread.RunJobs();
+            Thread.Sleep( 1 );
+        }
+    }
+
+    private static void Settle( Avalonia.Controls.Window view )
+    {
+        Dispatcher.UIThread.RunJobs();
+        view.UpdateLayout();
+        Dispatcher.UIThread.RunJobs();
+    }
+
+    private static void Check( bool condition, string message )
+    {
+        if ( !condition )
+        {
+            throw new InvalidOperationException( message );
+        }
+    }
+
+    private void Test( string name, Action body )
+    {
+        try
+        {
+            body();
+            _passed ++;
+            Console.WriteLine( "PASS " + name );
+        }
+        catch ( Exception error )
+        {
+            _failed ++;
+            Console.WriteLine( "FAIL " + name + ": " + error );
+        }
+    }
+}
