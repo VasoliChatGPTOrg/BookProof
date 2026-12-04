@@ -12,6 +12,7 @@ internal static class CssRules
     internal const string CharsetRule = "@charset";
     internal const string UrlFunctionName = "url";
     internal const string UrlFunction = UrlFunctionName + "(";
+    internal const string RootPseudoClass = ":root";
     private const string BeforePseudoElement = "::before";
     private const string AfterPseudoElement = "::after";
 

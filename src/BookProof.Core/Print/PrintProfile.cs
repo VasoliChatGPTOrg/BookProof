@@ -8,28 +8,39 @@ public enum PrintRuleKind
 /// <summary>
 /// One ordered transform rule of a profile. A text rule replaces literal text or a regular expression, a CSS rule sets a
 /// declaration on a selector, an HTML rule renames the elements a selector matches. Rules run on the output copy only.
+/// Fields a newer application wrote into the rule are kept with it and written back, but have no effect here.
 /// </summary>
-public sealed record PrintTransformRule( PrintRuleKind Kind, bool Enabled, string Match, string Replacement, bool Regex = false );
+public sealed record PrintTransformRule( PrintRuleKind Kind, bool Enabled, string Match, string Replacement, bool Regex = false )
+{
+    /// <summary>The rule's fields this application does not know, by name, each as the JSON it was written with.</summary>
+    public ImmutableDictionary<string, string> UnknownFields { get; init; } = PrintProfiles.NoUnknownFields;
+
+    public bool Equals( PrintTransformRule? other ) => other is not null && Kind == other.Kind && Enabled == other.Enabled && Match == other.Match
+        && Replacement == other.Replacement && Regex == other.Regex && PrintProfiles.SameEntries( UnknownFields, other.UnknownFields );
+
+    public override int GetHashCode() => HashCode.Combine( Kind, Enabled, Match, Replacement, Regex, UnknownFields.Count );
+}
 
 /// <summary>
 /// A named set of print and conversion settings. It holds only the values it states: a setting it does not state is
-/// inherited, which is different from stating zero or an empty text. Settings of a newer application are kept as they
-/// were read, so opening and saving a profile here never drops them. A profile holds no view state: the previewed page,
-/// zoom and page count belong to the workspace.
+/// inherited, which is different from stating zero or an empty text. What a newer application wrote is kept as it was
+/// read: settings the registry does not list, fields of the file beside its settings and rules, and fields of a rule.
+/// Opening and saving a profile here never drops them, and <see cref="PrintProfileFile.Unsupported"/> reports each one.
+/// A profile holds no view state: the previewed page, zoom and page count belong to the workspace.
 /// </summary>
-public sealed record PrintProfile( string Id,
-    string Name,
-    ImmutableDictionary<string, PrintSettingValue> Values,
-    ImmutableArray<PrintTransformRule> Rules,
-    ImmutableDictionary<string, string> Unknown )
+public sealed record PrintProfile( string Id, string Name, ImmutableDictionary<string, PrintSettingValue> Values, ImmutableArray<PrintTransformRule> Rules )
 {
+    /// <summary>The settings the registry does not list, by key, each as the JSON it was written with.</summary>
+    public ImmutableDictionary<string, string> UnknownSettings { get; init; } = PrintProfiles.NoUnknownFields;
+
+    /// <summary>The fields of the file beside its settings and rules that this application does not know, by name, as written.</summary>
+    public ImmutableDictionary<string, string> UnknownFields { get; init; } = PrintProfiles.NoUnknownFields;
+
     public bool Equals( PrintProfile? other ) => other is not null && Id == other.Id && Name == other.Name && Rules.SequenceEqual( other.Rules )
-        && Same( Values, other.Values ) && Same( Unknown, other.Unknown );
+        && PrintProfiles.SameEntries( Values, other.Values ) && PrintProfiles.SameEntries( UnknownSettings, other.UnknownSettings )
+        && PrintProfiles.SameEntries( UnknownFields, other.UnknownFields );
 
-    public override int GetHashCode() => HashCode.Combine( Id, Name, Values.Count, Rules.Length, Unknown.Count );
-
-    private static bool Same<T>( ImmutableDictionary<string, T> left, ImmutableDictionary<string, T> right ) where T : IEquatable<T> =>
-        left.Count == right.Count && left.All( entry => right.TryGetValue( entry.Key, out var value ) && value.Equals( entry.Value ) );
+    public override int GetHashCode() => HashCode.Combine( Id, Name, Values.Count, Rules.Length, UnknownSettings.Count, UnknownFields.Count );
 }
 
 /// <summary>
@@ -42,11 +53,13 @@ public static class PrintProfiles
     public const int MaximumRules = 256;
     public const int MaximumRuleTextLength = 4096;
 
+    /// <summary>No field kept for a newer application.</summary>
+    internal static readonly ImmutableDictionary<string, string> NoUnknownFields = ImmutableDictionary.Create<string, string>( StringComparer.Ordinal );
+
     public static string NewId() => Guid.NewGuid().ToString( "N" );
 
     /// <summary>A profile that states nothing: every setting inherits.</summary>
-    public static PrintProfile Create( string id, string name ) =>
-        new( id, name, ImmutableDictionary.Create<string, PrintSettingValue>( StringComparer.Ordinal ), [], ImmutableDictionary.Create<string, string>( StringComparer.Ordinal ) );
+    public static PrintProfile Create( string id, string name ) => new( id, name, ImmutableDictionary.Create<string, PrintSettingValue>( StringComparer.Ordinal ), [] );
 
     /// <summary>The value the profile states for the setting, or the setting's default. The resolver adds the document and the device.</summary>
     /// <exception cref="ArgumentException">No setting has this key.</exception>
@@ -92,6 +105,12 @@ public static class PrintProfiles
             Values = profile.Values.RemoveRange( PrintSettingRegistry.In( category ).Select( definition => definition.Key ) )
         };
 
+    /// <summary>
+    /// Resets every category of a group, so its settings inherit again; resetting preparation also removes the rules. What a
+    /// newer application wrote stays, because this application cannot tell which group it belongs to.
+    /// </summary>
+    public static PrintProfile Reset( PrintProfile profile, PrintSettingGroup group ) => PrintSettingGroups.Categories( group ).Aggregate( profile, Reset );
+
     /// <summary>Replaces the ordered rules.</summary>
     /// <exception cref="InvalidDataException">There are too many rules, or one is too long or of an unknown kind.</exception>
     public static PrintProfile WithRules( PrintProfile profile, ImmutableArray<PrintTransformRule> rules )
@@ -121,6 +140,10 @@ public static class PrintProfiles
 
         return trimmed;
     }
+
+    /// <summary>Whether two keyed collections hold the same values under the same keys, whatever their order.</summary>
+    internal static bool SameEntries<T>( ImmutableDictionary<string, T> left, ImmutableDictionary<string, T> right ) where T : IEquatable<T> =>
+        left.Count == right.Count && left.All( entry => right.TryGetValue( entry.Key, out var value ) && value.Equals( entry.Value ) );
 
     private static PrintSettingDefinition Definition( string key ) => PrintSettingRegistry.Find( key ) ?? throw new ArgumentException( "Unknown print setting: " + key, nameof( key ) );
 }

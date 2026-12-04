@@ -30,6 +30,9 @@ public static class PrintPageSizes
         return Oriented( PaperCatalog.Resolve( paper.Value.Text )!, orientation.Value.Text == Landscape, paper.Origin );
     }
 
+    /// <summary>The trim size of each page where the book's <c>@page</c> rule may state the paper and the orientation.</summary>
+    public static PrintPageSize Trim( PrintProfile profile, PrintAuthorStyle author ) => Trim( profile, author.Value( PaperKey )?.Text, author.Value( OrientationKey )?.Text );
+
     /// <summary>The press sheet the pages are imposed on, always in its own portrait orientation.</summary>
     public static PrintPageSize Sheet( PrintProfile profile )
     {
