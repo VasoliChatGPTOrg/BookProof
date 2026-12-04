@@ -44,6 +44,7 @@ public sealed partial class StudioWindow
             .Concat( CharacterFormattingCommandIds )
             .Concat( TypographyCommandIds )
             .Concat( ProofingNavigationCommands )
+            .Concat( ProblemNavigationCommands )
             .Concat( [ "cleanup-ligatures",
                 "apply-selected-drafts",
                 "detect-language",

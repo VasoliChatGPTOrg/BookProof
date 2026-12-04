@@ -5520,6 +5520,21 @@ Revision: {1}</value>
   <data name="RibbonNextIssue" xml:space="preserve">
     <value>Next issue</value>
   </data>
+  <data name="RibbonPreviousProblem" xml:space="preserve">
+    <value>Previous problem</value>
+  </data>
+  <data name="RibbonNextProblem" xml:space="preserve">
+    <value>Next problem</value>
+  </data>
+  <data name="PreviousValidationProblem" xml:space="preserve">
+    <value>Open the previous listed validation problem</value>
+  </data>
+  <data name="NextValidationProblem" xml:space="preserve">
+    <value>Open the next listed validation problem</value>
+  </data>
+  <data name="NoValidationProblemsListed" xml:space="preserve">
+    <value>No validation problems are listed. Run Validation or choose another severity.</value>
+  </data>
   <data name="RibbonAllIssues" xml:space="preserve">
     <value>All issues</value>
   </data>

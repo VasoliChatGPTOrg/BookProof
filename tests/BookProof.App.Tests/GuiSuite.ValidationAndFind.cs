@@ -23,6 +23,9 @@ internal sealed partial class GuiSuite
             }, 0, true, settings );
             Check( rendered == renderedDetails && rendered == UiText.Format( UiText.FindResultsStatus, "Revision", 0, "", UiText.FindRenderedResultMode ) + UiText.Format( UiText.FindSettingsSuffix, FindPanel.DescribeSettings( settings ) ) );
         } );
+        // Issue #164 (VALID-03): the Problems panel lists errors, warnings and suggestions with their rule, location and source
+        // navigation, and keeps its selection and severity filter without a Studio window; the Find panel half came with the
+        // same component extraction (e9e62d57). Issue #470: Step walks the listed problems in order and wraps at either end.
         Test( "Find and problem panels own selection filtering and metadata without a Studio window",
             () =>
         {
@@ -61,7 +64,8 @@ internal sealed partial class GuiSuite
             };
             var warning = new InspectionRow( "Issues", "Rule", "Warning finding", "two.xhtml", "Warning" );
             InspectionRow? opened = null;
-            var problems = new ProblemsPanel( names, ( _, _ ) => new Border(), row => opened = row );
+            var listed = 0;
+            var problems = new ProblemsPanel( names, ( _, _ ) => new Border(), row => opened = row, () => listed ++ );
             var list = ( ListBox ) names.Find( "StudioProblems" )!;
             var open = ( Button ) names.Find( "StudioProblemOpenSource" )!;
             problems.Show( new( Version: 3, Findings: [ warning, error ] ), true );
@@ -70,12 +74,16 @@ internal sealed partial class GuiSuite
             Check( open.IsEnabled );
             problems.Show( new( Version: 4, Findings: [ error, warning ] ), true );
             Check( ReferenceEquals( list.SelectedItem, error ) && opened is null );
+            Check( ReferenceEquals( problems.Step( 1 ), warning ) && ReferenceEquals( problems.Step( 1 ), error ) && ReferenceEquals( problems.Step( - 1 ), warning )
+                && ReferenceEquals( problems.Step( 1 ), error ) && ReferenceEquals( list.SelectedItem, error ) && opened is null && listed == 2,
+                "Stepping must follow the listed order, wrap at either end and leave opening the source to the window" );
             open.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Check( ReferenceEquals( opened, error ) );
             ( ( ComboBox ) names.Find( "StudioProblemFilter" )! ).SelectedIndex = 2;
             Check( list.ItemCount == 1 && ReferenceEquals( list.Items[ 0 ], warning ) && !open.IsEnabled );
             problems.Show( new( Failure: "Profile failed" ), true );
             Check( list.ItemCount == 0 && ( ( TextBlock ) names.Find( "StudioProblemCounts" )! ).Text == "Validation failed · results unavailable" );
+            Check( !problems.HasListedProblems && problems.Step( 1 ) is null && listed == 4, "With nothing listed there is nothing to step to" );
         } );
         Test( "Background analysis protects replacement and leaves validation and draft editing responsive",
             () =>
@@ -230,6 +238,48 @@ internal sealed partial class GuiSuite
             injected = null;
             Execute( studio, "validation" );
             Check( !list.Items.OfType<InspectionRow>().Contains( suggestion ) );
+            studio.CloseTestSession();
+        } );
+        // Issue #470: previous and next step through the validation problems that the severity filter lists, wrap at either
+        // end and open each problem's exact source as Enter does; with nothing listed both commands are unavailable.
+        Test( "Previous and next validation problem follow the severity filter, wrap and open the exact source",
+            () =>
+        {
+            var studio = Track( new StudioWindow( ScriptedRuntime( new ReviewAnalysis( ReviewAnalysis.Inspect ) ), "edit" ) );
+            studio.Show();
+            Check( studio.CommandUnavailable( "problem-next" ) == UiText.NoValidationProblemsListed, "Problem navigation must wait for listed problems" );
+            var book = NavigationBook();
+            var source = book.GetDocumentSource( "second.xhtml" ).Replace( "</body>", "<p id='twice'>One</p><p id='twice' class='a'>Two</p><p id='again'>Three</p><p id='again' class='b'>Four</p></body>" );
+            Pump( book.ReplaceDocumentSourceAsync( "second.xhtml", source ) );
+            Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
+            Execute( studio, "validation" );
+            var list = Find<ListBox>( studio, "StudioProblems" );
+            var filter = Find<ComboBox>( studio, "StudioProblemFilter" );
+            filter.SelectedIndex = 1;
+            var errors = list.Items.OfType<InspectionRow>().ToArray();
+            Check( errors.Count( row => row.Name == "Duplicate ID" ) == 2 && studio.CommandUnavailable( "problem-next" ) is null
+                && studio.Commands[ "problem-next" ].All( control => control.IsEnabled ),
+                "Both duplicate IDs must be listed and navigable" );
+            foreach ( var expected in errors )
+            {
+                Execute( studio, "problem-next" );
+                Pump( studio.ProblemNavigationTask );
+                Check( ReferenceEquals( list.SelectedItem, expected ), "Next problem must select the listed problems in order" );
+                if ( expected.Source is { Offset: { } offset } exact )
+                {
+                    var editor = studio.Views[ BookSide.Revision ].Editors[ exact.Path ];
+                    Check( studio.State.ActivePath == exact.Path && editor.SelectionStart == offset && editor.SelectionLength == exact.Length,
+                        "Next problem must open the exact source of " + expected.Name );
+                }
+            }
+
+            Execute( studio, "problem-next" );
+            Check( ReferenceEquals( list.SelectedItem, errors[ 0 ] ), "Next problem must wrap to the first listed problem" );
+            Execute( studio, "problem-previous" );
+            Check( ReferenceEquals( list.SelectedItem, errors[ ^ 1 ] ), "Previous problem must wrap to the last listed problem" );
+            filter.SelectedIndex = 3;
+            Check( list.ItemCount == 0 && studio.CommandUnavailable( "problem-previous" ) == UiText.NoValidationProblemsListed
+                && studio.Commands[ "problem-next" ].All( control => !control.IsEnabled ), "An empty filter must leave nothing to step through" );
             studio.CloseTestSession();
         } );
         Test( "Validation source navigation refuses changed drafts stale profiles and replaced snapshots and opens removed original markers read only",

@@ -5520,6 +5520,21 @@ Revizija: {1}</value>
   <data name="RibbonNextIssue" xml:space="preserve">
     <value>Sledeći nalaz</value>
   </data>
+  <data name="RibbonPreviousProblem" xml:space="preserve">
+    <value>Prethodni problem</value>
+  </data>
+  <data name="RibbonNextProblem" xml:space="preserve">
+    <value>Sledeći problem</value>
+  </data>
+  <data name="PreviousValidationProblem" xml:space="preserve">
+    <value>Otvori prethodni prikazani problem validacije</value>
+  </data>
+  <data name="NextValidationProblem" xml:space="preserve">
+    <value>Otvori sledeći prikazani problem validacije</value>
+  </data>
+  <data name="NoValidationProblemsListed" xml:space="preserve">
+    <value>Nema prikazanih problema validacije. Pokrenite Validaciju ili izaberite drugu ozbiljnost.</value>
+  </data>
   <data name="RibbonAllIssues" xml:space="preserve">
     <value>Svi nalazi</value>
   </data>

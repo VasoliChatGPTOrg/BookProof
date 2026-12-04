@@ -260,6 +260,8 @@ internal static class StudioCommandCatalog
         new( "discard-draft", UiText.DiscardActiveDraft, UiText.EPUB, Icon: "restore" ),
         new( "validation", UiText.ValidateCommittedRevision, UiText.EPUB, Tone: CommandTone.Success, Icon: "validation" ),
         new( "validation-profile", UiText.EditValidationProfile, UiText.EPUB, Icon: "settings" ),
+        new( "problem-previous", UiText.PreviousValidationProblem, UiText.EPUB, new( Key.F8, ShortcutKeys.Shift ), Icon: "previous" ),
+        new( "problem-next", UiText.NextValidationProblem, UiText.EPUB, new( Key.F8 ), Icon: "next" ),
         new( "replace-resource", UiText.ReplaceTheSelectedImageOrFont, UiText.EPUB, Icon: "replace" ),
         new( "metadata", UiText.EditBookMetadata, UiText.EPUB, Icon: "metadata" ),
         new( "toc", UiText.EditTableOfContents, UiText.EPUB, Icon: "outline" ),

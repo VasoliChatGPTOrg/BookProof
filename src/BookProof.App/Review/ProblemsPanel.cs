@@ -12,6 +12,8 @@ internal sealed class ProblemsPanel : ToolPanel
     private readonly ComboBox _filter;
     private readonly Button _open;
     private readonly TextBlock _counts;
+    private readonly Action _listed;
+    private InspectionRow[] _rows = [];
     private ValidationCheck _check = new();
     private bool _hasRevision;
     private readonly SuppressionScope _setting = new();
@@ -21,8 +23,9 @@ internal sealed class ProblemsPanel : ToolPanel
         public override string ToString() => Caption;
     }
 
-    internal ProblemsPanel( NameScope names, Func<string, string?, Control> glyph, Action<InspectionRow> navigate ) : base( names )
+    internal ProblemsPanel( NameScope names, Func<string, string?, Control> glyph, Action<InspectionRow> navigate, Action listed ) : base( names )
     {
+        _listed = listed;
         RowDefinitions = new( "Auto,*" );
         Classes.Add( "studio-problems" );
         _list = Named( "StudioProblems",
@@ -162,6 +165,24 @@ internal sealed class ProblemsPanel : ToolPanel
         _list.SelectedItem = row;
     }
 
+    /// <summary>Whether the severity filter lists any problem.</summary>
+    internal bool HasListedProblems => _rows.Length > 0;
+
+    /// <summary>
+    /// Selects the listed problem after the selected one, or before it when <paramref name="direction"/> is negative,
+    /// wrapping at either end; without a selection it starts at the first or the last. Null when nothing is listed.
+    /// </summary>
+    internal InspectionRow? Step( int direction )
+    {
+        if ( _rows.Length == 0 )
+            return null;
+        var index = _list.SelectedIndex;
+        var next = index < 0 ? ( direction < 0 ? _rows.Length - 1 : 0 ) : ( index + direction + _rows.Length ) % _rows.Length;
+        _list.SelectedIndex = next;
+        _list.ScrollIntoView( next );
+        return _rows[ next ];
+    }
+
     internal void Show( ValidationCheck check, bool hasRevision )
     {
         _check = check;
@@ -173,15 +194,17 @@ internal sealed class ProblemsPanel : ToolPanel
     {
         var selected = _list.SelectedItem as InspectionRow;
         var level = ( _filter.SelectedItem as SeverityFilter )?.Level;
-        var rows = _check.Issues.Where( row => level is null || row.Level == level ).OrderBy( row => row.Level ).ToArray();
+        _rows = _check.Issues.Where( row => level is null || row.Level == level ).OrderBy( row => row.Level ).ToArray();
         using ( _setting.Enter() )
         {
             _list.SelectedItem = null;
-            _list.ItemsSource = rows;
-            _list.SelectedItem = rows.FirstOrDefault( row => row == selected );
+            _list.ItemsSource = _rows;
+            _list.SelectedItem = _rows.FirstOrDefault( row => row == selected );
             _open.IsEnabled = _list.SelectedItem is InspectionRow { Source: not null };
             _counts.Text = ValidationStatusText.ProblemCounts( _check, _hasRevision );
             AutomationProperties.SetName( _counts, _counts.Text );
         }
+
+        _listed();
     }
 }

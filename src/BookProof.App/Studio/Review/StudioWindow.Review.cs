@@ -346,6 +346,7 @@ public sealed partial class StudioWindow
             } ),
             _ => RevisionUnavailable() );
         _commandRouter.Register( "validation-profile", EditValidationProfileAsync, () => Session.Project.After is null ? UiText.OpenARevisionToValidateIt : null );
+        RegisterProblemNavigation();
     }
 
     /// <summary>

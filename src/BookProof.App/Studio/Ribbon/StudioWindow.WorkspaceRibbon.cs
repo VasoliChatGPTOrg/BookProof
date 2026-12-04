@@ -32,7 +32,8 @@ public sealed partial class StudioWindow
             RibbonLarge( "validation", UiText.ValidateCommittedRevision, "validation" ),
             Column( RibbonMenu( UiText.ValidationProfileCommand, "settings", ( UiText.RibbonEpub3, "validation-epub3" ), ( UiText.RibbonEpub2, "validation-epub2" ), ( UiText.RibbonCustom, "validation-profile" ) ),
                 RibbonMenu( UiText.RibbonExportReport, "export-epub", ( UiText.Html, "report-html" ), ( UiText.RibbonJson, "report" ), ( UiText.ChangeAspectText, "report-text" ) ) ),
-            Column( IconCommand( "accessibility-audit", UiText.RibbonAccessibilityAudit, "eye" ) ) ) );
+            Column( IconCommand( "accessibility-audit", UiText.RibbonAccessibilityAudit, "eye" ),
+                Row( IconCommand( "problem-previous", UiText.RibbonPreviousProblem, "previous" ), IconCommand( "problem-next", UiText.RibbonNextProblem, "next" ) ) ) ) );
 
     private TabItem ProofingRibbonTab() => RibbonTab( StudioRibbonTab.Proofing,
         UiText.Review,
