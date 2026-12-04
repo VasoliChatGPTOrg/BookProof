@@ -2045,4 +2045,31 @@ POSLE
   <data name="ThePaperSizeIsOutsideTheLimits" xml:space="preserve">
     <value>Sopstveni format papira mora imati ivice od {0} mm do {1} mm.</value>
   </data>
+  <data name="ThePrintMarginPresetIsUnknown" xml:space="preserve">
+    <value>Predložak margina „{0}” nije poznat; stranice koriste margine „{1}”.</value>
+  </data>
+  <data name="ThePrintLayoutMissesADocument" xml:space="preserve">
+    <value>Redosled čitanja navodi {0}, koji ne postoji u knjizi; ne štampa se.</value>
+  </data>
+  <data name="ThePrintLayoutCannotReadADocument" xml:space="preserve">
+    <value>{0} ne može da se dekodira kodnim rasporedom koji navodi; ne štampa se.</value>
+  </data>
+  <data name="ThePrintLayoutDoesNotCarryRootAttributes" xml:space="preserve">
+    <value>Prelom za štampu ne primenjuje atribute {1} korenskog elementa ili elementa body u {0}.</value>
+  </data>
+  <data name="ThePrintLayoutAppliesEveryStylesheetToTheWholeBook" xml:space="preserve">
+    <value>{0} ne povezuje iste stilove kao prvi dokument; u prelomu za štampu svaki stil važi za celu knjigu.</value>
+  </data>
+  <data name="ThePrintLayoutCannotLoadAResource" xml:space="preserve">
+    <value>Prelom za štampu ne može da učita {0}; ono što upućuje na njega štampa se bez njega.</value>
+  </data>
+  <data name="ThePrintLayoutCannotDrawAnImage" xml:space="preserve">
+    <value>Prelom za štampu ne može da iscrta sliku {0}.</value>
+  </data>
+  <data name="ThePrintLayoutClipsText" xml:space="preserve">
+    <value>Tekst „{0}” odseca okvir u kojem se nalazi.</value>
+  </data>
+  <data name="NoFontHasAGlyphForACharacter" xml:space="preserve">
+    <value>Nijedan font nema glif za „{0}” (U+{1}); na stranici se umesto njega vidi prazan pravougaonik.</value>
+  </data>
 </root>

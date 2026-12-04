@@ -1,0 +1,129 @@
+using System.Globalization;
+using PeachBrackets;
+using PeachDrawing.PDF;
+
+namespace Vipl.BookProof.Print;
+
+/// <summary>
+/// Lays out the print pages of a book revision with the PeachPDF engine and draws the PDF from the same layout. It reads
+/// only the immutable snapshot it is given, on a background thread, and never changes the book or its EPUB. The content
+/// documents form one flow in reading order, each starting a new page, on the profile's trim with its margins; the
+/// book's own CSS styles the text. What cannot be printed as the book states it is a finding of the layout, never
+/// dropped without a word. System fonts are embedded where the book names them or a character needs them.
+/// </summary>
+public sealed class BookPrintService
+{
+    /// <summary>The application named as the PDF's creator.</summary>
+    private const string Creator = "BookProof";
+
+    /// <summary>
+    /// Renders the snapshot with the profile. Cancellation is honored between the documents of the flow, between the
+    /// layout steps and between pages; the engine's own layout of the flow runs to its end once it has started.
+    /// </summary>
+    /// <exception cref="OperationCanceledException">The token was canceled.</exception>
+    public Task<PrintOutput> RenderAsync( BookSnapshot book, PrintProfile profile, CancellationToken cancellationToken = default )
+    {
+        ArgumentNullException.ThrowIfNull( book );
+        ArgumentNullException.ThrowIfNull( profile );
+        return Task.Run( () => RenderOnWorkerAsync( book, profile, cancellationToken ), cancellationToken );
+    }
+
+    private static async Task<PrintOutput> RenderOnWorkerAsync( BookSnapshot book, PrintProfile profile, CancellationToken cancellationToken )
+    {
+        var findings = ImmutableArray.CreateBuilder<PrintFinding>();
+        var flow = PrintFlow.Build( book, cancellationToken );
+        findings.AddRange( flow.Findings );
+        var page = PrintPageStyle.Resolve( profile, PrintAuthorStyle.Read( flow.Stylesheets, cancellationToken ), findings );
+        var language = book.Metadata.FirstOrDefault( item => item.Name == EpubElements.Language )?.Value;
+        var options = new HtmlDocumentOptions
+        {
+            MediaType = MediaType.Print,
+            Syntax = DocumentSyntax.Xml,
+            RecordTextRuns = true,
+            DefaultLanguage = language,
+            UserStyleSheet = string.Join( " ", page.Css, PrintFlow.Style, PrintFootnotes.Style )
+        };
+        page.Apply( options );
+
+        var context = new BookRenderContext( book, flow.BaseUri );
+        cancellationToken.ThrowIfCancellationRequested();
+        using var document = await HtmlDocument.LoadAsync( flow.Xhtml, context, options );
+        cancellationToken.ThrowIfCancellationRequested();
+        using ( var measuring = PdfCanvas.CreateMeasuring( context, document.ContentArea ) )
+        {
+            await document.LayoutAsync( measuring );
+        }
+
+        var pages = Pages( document, flow.Anchors, cancellationToken );
+        var pdf = await WritePdfAsync( document, context, Title( book ), language, cancellationToken );
+        findings.AddRange( EngineFindings( document, context, pages ) );
+        return new( new( pages, findings.ToImmutable() ), pdf );
+    }
+
+    private static ImmutableArray<PrintPage> Pages( HtmlDocument document, PrintAnchors anchors, CancellationToken cancellationToken )
+    {
+        var cursor = anchors.Read();
+        var pages = ImmutableArray.CreateBuilder<PrintPage>( document.Pages.Count );
+        foreach ( var page in document.Pages )
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            var runs = document.GetTextRuns( page.Index )
+                .Select( run => new PrintTextRun( run.Text,
+                    new( run.Bounds.X, run.Bounds.Y, run.Bounds.Width, run.Bounds.Height ),
+                    run.Baseline,
+                    cursor.Next( run.ElementId ) ) )
+                .ToImmutableArray();
+            pages.Add( new( page.Index, page.WidthPoints, page.HeightPoints, runs ) );
+        }
+        return pages.MoveToImmutable();
+    }
+
+    private static async Task<ImmutableArray<byte>> WritePdfAsync( HtmlDocument document, BookRenderContext context, string title, string? language, CancellationToken cancellationToken )
+    {
+        using var composer = new PdfComposer( context, new PdfComposerOptions
+        {
+            Title = title,
+            Language = language,
+            Creator = Creator
+        } );
+        foreach ( var page in document.Pages )
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            var target = composer.AddPage( page.WidthPoints, page.HeightPoints );
+            await document.PaintPageAsync( page.Index, target.Canvas );
+            target.Finish();
+        }
+
+        using var output = new MemoryStream();
+        await composer.SaveAsync( output, cancellationToken );
+        return [ .. output.ToArray() ];
+    }
+
+    /// <summary>What the engine reports after painting: characters without a glyph, resources it could not load, images it could not draw and clipped text.</summary>
+    private static IEnumerable<PrintFinding> EngineFindings( HtmlDocument document, BookRenderContext context, ImmutableArray<PrintPage> pages )
+    {
+        foreach ( var codePoint in context.MissingCodePoints )
+        {
+            var character = char.ConvertFromUtf32( codePoint );
+            var where = pages.SelectMany( page => page.TextRuns.Select( run => ( page.Index, run ) ) ).FirstOrDefault( line => line.run.Text.Contains( character, StringComparison.Ordinal ) );
+            yield return new( PrintFindingKind.MissingGlyph,
+                ErrorText.Format( ErrorText.NoFontHasAGlyphForACharacter, character, codePoint.ToString( "X4", CultureInfo.InvariantCulture ) ),
+                where.run?.Source?.Path,
+                where.run is null ? null : where.Index );
+        }
+        foreach ( var address in context.UnavailableResources )
+        {
+            yield return new( PrintFindingKind.UnavailableResource, ErrorText.Format( ErrorText.ThePrintLayoutCannotLoadAResource, address ) );
+        }
+        foreach ( var failure in document.ImageLoadFailures )
+        {
+            yield return new( PrintFindingKind.ImageNotDrawn, ErrorText.Format( ErrorText.ThePrintLayoutCannotDrawAnImage, BookRenderContext.Describe( failure.Url ) ) );
+        }
+        foreach ( var clipped in document.ClippedText )
+        {
+            yield return new( PrintFindingKind.ClippedText, ErrorText.Format( ErrorText.ThePrintLayoutClipsText, clipped.Text ) );
+        }
+    }
+
+    private static string Title( BookSnapshot book ) => book.Metadata.FirstOrDefault( item => item.Name == EpubElements.Title )?.Value ?? book.Name;
+}

@@ -1,0 +1,309 @@
+using System.Xml;
+using AngleSharp;
+using AngleSharp.Dom;
+using AngleSharp.Html.Parser;
+using AngleSharp.Xhtml;
+
+namespace Vipl.BookProof.Print;
+
+/// <summary>
+/// The content documents of a book in reading order as one XHTML flow for the layout engine, built from a copy of the
+/// snapshot's bytes; the book itself is never changed. Each document becomes one <see cref="DocumentElement"/> that
+/// starts a new page and carries the language, direction, class and style of the document's body. Stylesheets apply
+/// in the order the documents first link them, links between the documents point into the flow, every other book
+/// reference is an absolute address the render context serves, and every element carries an ID that leads back to its
+/// source anchor. What the flow cannot carry over is a finding.
+/// </summary>
+internal sealed class PrintFlow
+{
+    /// <summary>The element each content document becomes: a custom element, so that no author rule styles it.</summary>
+    internal const string DocumentElement = "bookproof-document";
+
+    /// <summary>The attribute that names the book path of the document an element came from.</summary>
+    internal const string DocumentPathAttribute = "data-bookproof-document";
+
+    /// <summary>The style of the flow: every document is a block, and every document after the first starts a new page.</summary>
+    internal const string Style = DocumentElement + " { display: block } " + DocumentElement + " + " + DocumentElement + " { break-before: page }";
+
+    private const string GeneratedIdPrefix = "bookproof-print-";
+    private const string DocumentIdPrefix = "bookproof-document-";
+    private const string XmlnsPrefix = "xmlns:";
+    private const string FragmentStart = "#";
+
+    // Attributes of the root and body that mean nothing to the layout of a page or that the flow carries over.
+    private static readonly FrozenSet<string> CarriedRootAttributes = FrozenSet.Create( StringComparer.Ordinal,
+        MarkupAttributes.Lang, MarkupAttributes.XmlLang, MarkupAttributes.Direction, MarkupAttributes.Class, MarkupAttributes.Style,
+        MarkupAttributes.Xmlns, MarkupAttributes.EpubType, MarkupAttributes.Prefix, "epub:prefix" );
+
+    private static readonly XhtmlMarkupFormatter Formatter = new( false );
+
+    private PrintFlow( string xhtml, Uri baseUri, ImmutableArray<string> stylesheets, PrintAnchors anchors, ImmutableArray<PrintFinding> findings )
+    {
+        Xhtml = xhtml;
+        BaseUri = baseUri;
+        Stylesheets = stylesheets;
+        Anchors = anchors;
+        Findings = findings;
+    }
+
+    /// <summary>The flow as a well-formed XHTML document.</summary>
+    internal string Xhtml { get; }
+
+    /// <summary>The address of the first document, which relative references the flow leaves alone resolve against.</summary>
+    internal Uri BaseUri { get; }
+
+    /// <summary>The text of the book's stylesheets in the order they apply, for the print settings the book's CSS states.</summary>
+    internal ImmutableArray<string> Stylesheets { get; }
+
+    internal PrintAnchors Anchors { get; }
+
+    internal ImmutableArray<PrintFinding> Findings { get; }
+
+    internal static PrintFlow Build( BookSnapshot book, CancellationToken cancellationToken )
+    {
+        var findings = ImmutableArray.CreateBuilder<PrintFinding>();
+        var documents = Parse( book, findings, cancellationToken );
+        try
+        {
+            return Compose( book, documents, findings, cancellationToken );
+        }
+        finally
+        {
+            foreach ( var document in documents )
+            {
+                document.Dom.Dispose();
+            }
+        }
+    }
+
+    private static List<SourceDocument> Parse( BookSnapshot book, ImmutableArray<PrintFinding>.Builder findings, CancellationToken cancellationToken )
+    {
+        // Source references tell the elements of the source from those the HTML parser implies, such as a table's tbody.
+        var parser = new HtmlParser( new HtmlParserOptions
+        {
+            IsKeepingSourceReferences = true
+        } );
+        var documents = new List<SourceDocument>();
+        foreach ( var path in book.ReadingOrder )
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            if ( !book.TryGetResource( path, out var bytes ) )
+            {
+                findings.Add( new( PrintFindingKind.MissingDocument, ErrorText.Format( ErrorText.ThePrintLayoutMissesADocument, path ), path ) );
+                continue;
+            }
+
+            string source;
+            try
+            {
+                source = Book.Decode( bytes );
+            }
+            catch ( DecoderFallbackException )
+            {
+                findings.Add( new( PrintFindingKind.MissingDocument, ErrorText.Format( ErrorText.ThePrintLayoutCannotReadADocument, path ), path ) );
+                continue;
+            }
+
+            documents.Add( new( documents.Count, path, parser.ParseDocument( source ) ) );
+        }
+        return documents;
+    }
+
+    private static PrintFlow Compose( BookSnapshot book, List<SourceDocument> documents, ImmutableArray<PrintFinding>.Builder findings, CancellationToken cancellationToken )
+    {
+        var flow = new HtmlParser().ParseDocument( "<html><head></head><body></body></html>" );
+        var root = flow.DocumentElement;
+        root.SetAttribute( MarkupAttributes.Xmlns, XmlNamespaces.Xhtml );
+        root.SetAttribute( MarkupAttributes.XmlnsEpub, XmlNamespaces.Epub );
+        root.SetAttribute( XmlnsPrefix + "xlink", XmlNamespaces.Xlink );
+        if ( book.Metadata.FirstOrDefault( item => item.Name == EpubElements.Language )?.Value is { Length: > 0 } language )
+        {
+            root.SetAttribute( MarkupAttributes.Lang, language );
+            root.SetAttribute( MarkupAttributes.XmlLang, language );
+        }
+
+        var ids = new PrintIds( documents.SelectMany( document => document.Dom.All ).Select( element => element.Id ).OfType<string>().Where( id => id.Length > 0 ) );
+        var sectionIds = documents.ToDictionary( document => document.Path, _ => ids.Next( DocumentIdPrefix ), StringComparer.Ordinal );
+        var head = new PrintFlowHead( flow, book );
+        var anchors = new PrintAnchors();
+        foreach ( var document in documents )
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            DeclareNamespaces( document.Dom.DocumentElement, root );
+            head.Add( document, findings );
+            var section = Section( flow, document, sectionIds[ document.Path ], findings );
+            AnchorElements( document, section.Id!, ids, anchors );
+            PrintFootnotes.Place( document.Dom );
+            RewriteReferences( document, sectionIds );
+            foreach ( var child in document.Dom.Body?.ChildNodes.ToArray() ?? [] )
+            {
+                section.AppendChild( flow.Import( child, true ) );
+            }
+            flow.Body!.AppendChild( section );
+        }
+
+        var baseUri = documents is [ var first, .. ] ? BookRenderContext.ResourceUri( first.Path ) : new Uri( EpubFormat.DocumentBase );
+        return new( root.ToHtml( Formatter ), baseUri, head.Stylesheets, anchors, findings.ToImmutable() );
+    }
+
+    /// <summary>Declares on the flow's root the namespace prefixes a document declares on its own, so that its attributes stay well formed.</summary>
+    private static void DeclareNamespaces( IElement? source, IElement root )
+    {
+        foreach ( var attribute in source?.Attributes.Where( attribute => attribute.Name.StartsWith( XmlnsPrefix, StringComparison.Ordinal ) ) ?? [] )
+        {
+            if ( !root.HasAttribute( attribute.Name ) )
+            {
+                root.SetAttribute( attribute.Name, attribute.Value );
+            }
+        }
+    }
+
+    /// <summary>The element a document becomes, with what its root and body state for the whole document.</summary>
+    private static IElement Section( IDocument flow, SourceDocument document, string id, ImmutableArray<PrintFinding>.Builder findings )
+    {
+        var section = flow.CreateElement( DocumentElement );
+        section.Id = id;
+        section.SetAttribute( DocumentPathAttribute, document.Path );
+        var root = document.Dom.DocumentElement;
+        var body = document.Dom.Body;
+        string? Stated( string name ) => body?.GetAttribute( name ) ?? root?.GetAttribute( name );
+        if ( ( Stated( MarkupAttributes.Lang ) ?? Stated( MarkupAttributes.XmlLang ) ) is { } language )
+        {
+            section.SetAttribute( MarkupAttributes.Lang, language );
+            section.SetAttribute( MarkupAttributes.XmlLang, language );
+        }
+        foreach ( var name in ( ReadOnlySpan<string> ) [ MarkupAttributes.Direction, MarkupAttributes.Class, MarkupAttributes.Style ] )
+        {
+            if ( ( body?.GetAttribute( name ) ?? ( name == MarkupAttributes.Direction ? root?.GetAttribute( name ) : null ) ) is { } value )
+            {
+                section.SetAttribute( name, value );
+            }
+        }
+
+        var dropped = new[] { root, body }
+            .SelectMany( element => element?.Attributes ?? Enumerable.Empty<IAttr>() )
+            .Select( attribute => attribute.Name )
+            .Where( name => !CarriedRootAttributes.Contains( name ) && !name.StartsWith( XmlnsPrefix, StringComparison.Ordinal ) )
+            .Distinct( StringComparer.Ordinal )
+            .ToArray();
+        if ( dropped.Length > 0 )
+        {
+            findings.Add( new( PrintFindingKind.DocumentAttributesNotCarried, ErrorText.Format( ErrorText.ThePrintLayoutDoesNotCarryRootAttributes, document.Path, string.Join( ", ", dropped ) ),
+                document.Path ) );
+        }
+        return section;
+    }
+
+    /// <summary>
+    /// Gives every element of the body that the source contains an ID and records where it stands in its document. The body
+    /// itself is anchored by the document's element, which takes its place.
+    /// </summary>
+    private static void AnchorElements( SourceDocument document, string sectionId, PrintIds ids, PrintAnchors anchors )
+    {
+        var root = document.Dom.DocumentElement;
+        var body = document.Dom.Body;
+        if ( root is null || body is null )
+            return;
+
+        var unique = document.Dom.All
+            .Select( element => element.Id )
+            .OfType<string>()
+            .GroupBy( id => id, StringComparer.Ordinal )
+            .Where( group => group.Count() == 1 && IsXmlName( group.Key ) )
+            .Select( group => group.Key )
+            .ToHashSet( StringComparer.Ordinal );
+        var path = "/" + root.LocalName;
+        foreach ( var ( element, elementPath ) in Describe( root, path ) )
+        {
+            var anchor = new StructureAnchor( document.Path, element.Id is { } id && unique.Contains( id ) ? id : null, elementPath );
+            if ( element == body )
+            {
+                anchors.Add( sectionId, document.Index, anchor );
+                continue;
+            }
+            if ( !body.Contains( element ) )
+                continue;
+
+            // The DOM reports an element without an id attribute as having an empty one.
+            if ( string.IsNullOrEmpty( element.Id ) )
+            {
+                element.Id = ids.Next( GeneratedIdPrefix );
+            }
+            anchors.Add( element.Id, document.Index, anchor );
+        }
+    }
+
+    /// <summary>
+    /// Every element below <paramref name="parent"/> that the source contains, with its element path: local names and
+    /// positions among the preceding siblings of the same name, counted as the source has them, without the elements the
+    /// HTML parser implies.
+    /// </summary>
+    private static IEnumerable<( IElement Element, string Path )> Describe( IElement parent, string parentPath )
+    {
+        var positions = new Dictionary<string, int>( StringComparer.Ordinal );
+        foreach ( var child in SourceChildren( parent ) )
+        {
+            var position = positions[ child.LocalName ] = positions.GetValueOrDefault( child.LocalName ) + 1;
+            var path = string.Create( System.Globalization.CultureInfo.InvariantCulture, $"{parentPath}/{child.LocalName}[{position}]" );
+            yield return ( child, path );
+            foreach ( var descendant in Describe( child, path ) )
+            {
+                yield return descendant;
+            }
+        }
+    }
+
+    private static IEnumerable<IElement> SourceChildren( IElement parent ) =>
+        parent.Children.SelectMany( child => child.SourceReference is null ? SourceChildren( child ) : [ child ] );
+
+    private static bool IsXmlName( string id ) => id.Length > 0 && XmlConvert.IsStartNCNameChar( id[ 0 ] ) && id.All( XmlConvert.IsNCNameChar );
+
+    /// <summary>
+    /// Points links between the documents into the flow and makes every other reference to a resource of the book an
+    /// absolute address. Fragments, data, remote and unresolvable references stay as they are.
+    /// </summary>
+    private static void RewriteReferences( SourceDocument document, Dictionary<string, string> sectionIds )
+    {
+        foreach ( var element in document.Dom.Body?.Descendants<IElement>() ?? [] )
+        {
+            foreach ( var attribute in element.Attributes.Where( attribute => HtmlGrammar.ResourceReferenceAttributes.Contains( attribute.LocalName ) ).ToArray() )
+            {
+                if ( Reference( document.Path, attribute.Value, element.LocalName == HtmlTags.Anchor, sectionIds ) is { } rewritten )
+                {
+                    attribute.Value = rewritten;
+                }
+            }
+        }
+    }
+
+    private static string? Reference( string documentPath, string value, bool link, Dictionary<string, string> sectionIds )
+    {
+        if ( value.Length == 0 || value.StartsWith( FragmentStart, StringComparison.Ordinal ) || value.StartsWith( "data:", StringComparison.OrdinalIgnoreCase ) || Book.IsRemote( value ) )
+            return null;
+
+        if ( ResolvePath( documentPath, value ) is not { } path )
+            return null;
+
+        var fragment = value.Split( FragmentStart, 2 ) is [ _, var stated ] && stated.Length > 0 ? stated : null;
+        if ( link && sectionIds.TryGetValue( path, out var sectionId ) )
+            return FragmentStart + ( fragment ?? sectionId );
+        var address = BookRenderContext.ResourceUri( path ).AbsoluteUri;
+        return fragment is null ? address : address + FragmentStart + fragment;
+    }
+
+    /// <summary>The book path a relative reference of a document names, or null for one that leaves the book.</summary>
+    internal static string? ResolvePath( string documentPath, string reference )
+    {
+        try
+        {
+            return Book.ResolvePath( documentPath, reference );
+        }
+        catch ( InvalidDataException )
+        {
+            return null;
+        }
+    }
+
+    /// <summary>A parsed content document of the reading order and its position among the documents that could be read.</summary>
+    internal sealed record SourceDocument( int Index, string Path, IDocument Dom );
+}

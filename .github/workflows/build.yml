@@ -52,6 +52,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          submodules: true
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
@@ -148,6 +150,8 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
+        with:
+          submodules: true
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
@@ -175,6 +179,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          submodules: true
           persist-credentials: false
       - uses: actions/setup-dotnet@v6
         with:
@@ -276,6 +281,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          submodules: true
           persist-credentials: false
       - uses: actions/setup-dotnet@v6
         with:

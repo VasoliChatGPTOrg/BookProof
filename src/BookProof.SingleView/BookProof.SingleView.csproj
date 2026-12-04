@@ -67,4 +67,5 @@
     <PackageReference Include="bblanchon.PDFium.Win32" Version="$(PdfiumVersion)" />
     <PackageReference Include="bblanchon.PDFium.macOS" Version="$(PdfiumVersion)" />
   </ItemGroup>
+  <Import Project="../BookProof.Print/PeachPDF.Notices.props" />
 </Project>

@@ -3,9 +3,15 @@ using System.Text;
 
 namespace Vipl.BookProof.Core;
 
-internal sealed class BookSnapshot
+/// <summary>
+/// An immutable copy of a book revision: the bytes of every resource as the revision holds them, edited documents
+/// serialized, with its metadata and the reading order of its content documents. It is captured on the thread that owns
+/// the book and can then be read on any thread, for example by a background print layout, without touching the book.
+/// </summary>
+public sealed class BookSnapshot
 {
     private readonly string _name, _main;
+    private readonly ImmutableArray<string> _spine;
     private readonly string? _sourcePath;
     private readonly bool _epub;
     private readonly ImmutableArray<byte> _original;
@@ -15,6 +21,21 @@ internal sealed class BookSnapshot
     private readonly ClassReferenceIndex.Snapshot? _classReferences;
 
     internal IEnumerable<ImmutableArray<byte>> Assets => _resources.Values;
+
+    /// <summary>The book's name, normally its file name.</summary>
+    public string Name => _name;
+
+    /// <summary>Whether the book is an EPUB; otherwise it is a single standalone document.</summary>
+    public bool IsEpub => _epub;
+
+    /// <summary>The paths of the content documents in reading order: the spine of an EPUB, or the one standalone document.</summary>
+    public ImmutableArray<string> ReadingOrder => _spine;
+
+    /// <summary>The package metadata of the revision.</summary>
+    public ImmutableArray<MetadataItem> Metadata => _metadata;
+
+    /// <summary>The bytes of the resource at the book path, as the revision holds it.</summary>
+    public bool TryGetResource( string path, out ImmutableArray<byte> bytes ) => _resources.TryGetValue( path, out bytes );
 
     internal bool HasSource( string path, string source ) => _resources.TryGetValue( path, out var bytes ) && Book.Decode( bytes ) == source;
 
@@ -27,13 +48,15 @@ internal sealed class BookSnapshot
         _epub = book.IsEpub;
         _original = book.OriginalContent;
         _main = book.IsEpub ? "" : book.Documents[ 0 ].Path;
+        _spine = [ .. book.Documents.Select( document => document.Path ) ];
         _resources = resources;
         _metadata = book.Metadata;
         _warnings = book.ImportWarnings.ToArray();
         _classReferences = book.CaptureClassReferences( resources, ct );
     }
 
-    internal static BookSnapshot Capture( Book book, CancellationToken ct = default )
+    /// <summary>Captures the book as it is now; call it on the thread that owns the book.</summary>
+    public static BookSnapshot Capture( Book book, CancellationToken ct = default )
     {
         return new( book, book.CaptureSourceResources( ct ), ct );
     }

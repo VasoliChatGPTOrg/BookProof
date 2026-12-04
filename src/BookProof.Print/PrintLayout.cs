@@ -1,0 +1,58 @@
+namespace Vipl.BookProof.Print;
+
+/// <summary>A rectangle on a page, in points from the top-left corner of the sheet.</summary>
+public readonly record struct PrintRect( double Left, double Top, double Width, double Height );
+
+/// <summary>
+/// One line of laid-out text, or the part of a line inside or outside a link: the text as it was drawn in logical order,
+/// where it is, and the element of the book it came from. <see cref="Source"/> names the block element (paragraph,
+/// heading, list item, table cell, note) the line belongs to; it is null for text the engine lays out outside any
+/// element of the book, such as generated content or text directly in a container beside blocks.
+/// </summary>
+public sealed record PrintTextRun( string Text, PrintRect Bounds, double Baseline, StructureAnchor? Source );
+
+/// <summary>One page of the layout: its zero-based index, its sheet in points and its text in reading order.</summary>
+public sealed record PrintPage( int Index, double WidthPoints, double HeightPoints, ImmutableArray<PrintTextRun> TextRuns );
+
+/// <summary>What a finding reports about the print layout of a book.</summary>
+public enum PrintFindingKind
+{
+    /// <summary>No font has a glyph for a character; the page shows the font's empty box in its place.</summary>
+    MissingGlyph,
+
+    /// <summary>A resource the book refers to is not in the book or is remote; what refers to it prints without it.</summary>
+    UnavailableResource,
+
+    /// <summary>An image is in the book but could not be drawn.</summary>
+    ImageNotDrawn,
+
+    /// <summary>Text is cut off by the container that clips it.</summary>
+    ClippedText,
+
+    /// <summary>The profile names a margin preset this version does not know; the default preset is used.</summary>
+    UnknownMarginPreset,
+
+    /// <summary>The reading order lists a document the book does not contain; it is not printed.</summary>
+    MissingDocument,
+
+    /// <summary>A document's root or body element has attributes that do not apply once the documents form one flow.</summary>
+    DocumentAttributesNotCarried,
+
+    /// <summary>A document links stylesheets the earlier documents do not; every stylesheet applies to the whole flow.</summary>
+    StylesheetsApplyToWholeFlow
+}
+
+/// <summary>Something the layout could not print as the book states it, with the localized explanation.</summary>
+public sealed record PrintFinding( PrintFindingKind Kind, string Message, string? DocumentPath = null, int? PageIndex = null );
+
+/// <summary>
+/// The immutable page layout of a book revision: its pages and what the layout could not print as the book states it.
+/// The PDF of the same layout is <see cref="PrintOutput.Pdf"/>.
+/// </summary>
+public sealed record PrintLayout( ImmutableArray<PrintPage> Pages, ImmutableArray<PrintFinding> Findings )
+{
+    public int PageCount => Pages.Length;
+}
+
+/// <summary>A print layout and the PDF drawn from it.</summary>
+public sealed record PrintOutput( PrintLayout Layout, ImmutableArray<byte> Pdf );

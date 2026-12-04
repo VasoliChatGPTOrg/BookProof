@@ -33,7 +33,7 @@ public static class EpubFormat
     private const string OctetStream = "application/octet-stream";
 
     /// <summary>Resolves book-relative links without contacting a network resource.</summary>
-    internal const string DocumentBase = "https://bookproof.invalid/";
+    public const string DocumentBase = "https://bookproof.invalid/";
 
     private static readonly FrozenDictionary<string, string> MediaTypes = new Dictionary<string, string>( StringComparer.Ordinal )
     {
@@ -58,7 +58,7 @@ public static class EpubFormat
     }.ToFrozenDictionary( StringComparer.Ordinal );
 
     /// <summary>Infers a media type from a lowercase extension when the manifest does not declare one.</summary>
-    internal static string MediaTypeFor( string extension ) => MediaTypes.GetValueOrDefault( extension, OctetStream );
+    public static string MediaTypeFor( string extension ) => MediaTypes.GetValueOrDefault( extension, OctetStream );
 
     internal static bool IsStandaloneDocument( string extension ) => extension is HtmlExtension or LegacyHtmlExtension or XhtmlExtension;
 
