@@ -506,6 +506,48 @@ AFTER
   <data name="ReplacementCannotSplitAUnicodeScalarAdjustTheRegex" xml:space="preserve">
     <value>Replacement cannot split a Unicode scalar. Adjust the regex to match complete characters.</value>
   </data>
+  <data name="TransformRuleIdNotValid" xml:space="preserve">
+    <value>Each transform rule needs its own id of at most {0} letters, digits, hyphens or underscores.</value>
+  </data>
+  <data name="TransformRuleNameNotValid" xml:space="preserve">
+    <value>A transform rule needs a name of at most {0} characters.</value>
+  </data>
+  <data name="TransformRuleTextTooLong" xml:space="preserve">
+    <value>The pattern and the replacement of rule “{0}” may each have at most {1} characters.</value>
+  </data>
+  <data name="TransformRuleScopeNotValid" xml:space="preserve">
+    <value>Rule “{0}” must either apply to every content document or list distinct resource paths.</value>
+  </data>
+  <data name="TransformRuleNeedsPattern" xml:space="preserve">
+    <value>Rule “{0}” has no text to find.</value>
+  </data>
+  <data name="TransformRuleListsNoResources" xml:space="preserve">
+    <value>Rule “{0}” applies only to listed resources but lists none.</value>
+  </data>
+  <data name="TransformRuleReplacementNotText" xml:space="preserve">
+    <value>The replacement of rule “{0}” contains a character that XHTML text cannot hold.</value>
+  </data>
+  <data name="TransformRuleInvalidRegex" xml:space="preserve">
+    <value>The regular expression of rule “{0}” is not valid near character {1}.</value>
+  </data>
+  <data name="TransformRuleUnsupportedSubstitution" xml:space="preserve">
+    <value>The replacement of rule “{0}” uses “{1}”, which it cannot fill in. Use $1 or ${{name}} for a group of the pattern, $0 for the whole match and $$ for a dollar sign.</value>
+  </data>
+  <data name="TransformRuleResourceNotContent" xml:space="preserve">
+    <value>Rule “{0}” lists {1}, which is not one of the XHTML content documents it can change.</value>
+  </data>
+  <data name="TransformRuleTimedOut" xml:space="preserve">
+    <value>Rule “{0}” took too long on {1} and was stopped. Simplify its regular expression.</value>
+  </data>
+  <data name="TransformRuleTooManyMatches" xml:space="preserve">
+    <value>Rule “{0}” matches more than {1} times. Narrow its pattern or its scope.</value>
+  </data>
+  <data name="TransformRuleSplitsCharacter" xml:space="preserve">
+    <value>Rule “{0}” would split a Unicode character in {1}. Make the pattern match whole characters.</value>
+  </data>
+  <data name="TransformChangeNeedsEarlierChange" xml:space="preserve">
+    <value>Change {0} reads text that change {1} writes. Accept change {1} as well, or leave change {0} out.</value>
+  </data>
   <data name="ReplacementIsAvailableOnlyForEditableRevisionContent" xml:space="preserve">
     <value>Replacement is available only for editable revision content.</value>
   </data>
@@ -1882,6 +1924,18 @@ AFTER
   </data>
   <data name="UnsupportedPrintProfileVersion" xml:space="preserve">
     <value>Print profile files of version {0} are not supported.</value>
+  </data>
+  <data name="TheTransformRulesFileIsTooLarge" xml:space="preserve">
+    <value>The transform rules file is larger than {0} characters.</value>
+  </data>
+  <data name="TheTransformRulesFileCannotBeRead" xml:space="preserve">
+    <value>The file is not a BookProof transform rules file.</value>
+  </data>
+  <data name="UnsupportedTransformRulesVersion" xml:space="preserve">
+    <value>Transform rules files of version {0} are not supported.</value>
+  </data>
+  <data name="UnsupportedTransformRuleKind" xml:space="preserve">
+    <value>This version of BookProof does not support “{0}” transform rules.</value>
   </data>
   <data name="ChoosePrintProfileDestination" xml:space="preserve">
     <value>Choose a .bpprint file for the print profile.</value>
