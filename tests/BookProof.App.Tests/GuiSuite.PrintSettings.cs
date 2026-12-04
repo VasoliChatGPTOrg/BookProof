@@ -6,7 +6,8 @@ namespace Vipl.BookProof.App.Tests;
 internal sealed partial class GuiSuite
 {
     // Issue #443/#444 (settings inspector bound to the project print profile), from 42160947; #442 gives its closing check one
-    // owner with the print ribbon field test, which ends the same way.
+    // owner with the print ribbon field test, which ends the same way. #444 (findings in the inspector) gives its profile
+    // import the helper the findings test shares; its checks are unchanged.
     private void PrintSettingsInspector() => Test( "The print settings inspector lists every setting by category, searches, filters and resets them, mirrors the ribbon commands and keeps the profile with the project only",
         () =>
     {
@@ -125,9 +126,7 @@ internal sealed partial class GuiSuite
         Check( panel.Profile == before && PrintProfileFile.Parse( studio.State.PrintProfile! ) == before && studio.GlobalStatus.Text == UiText.Format( UiText.PrintProfileApplied, before.Name ),
             "The kept preset did not become the project's profile" );
         var newer = PrintProfileFile.Serialize( PrintProfiles.Set( PrintProfiles.Create( "poetry", "Poetry" ), "gutter", PrintSettingValue.Of( 9m ) ) ).Replace( "\"settings\": {", "\"settings\": {\"laterSetting\": \"kept\",", StringComparison.Ordinal );
-        File.WriteAllText( file, newer );
-        studio.Files.Pick = ( _, patterns ) => Task.FromResult<string?>( patterns.Contains( FilePatterns.PrintProfilePattern ) ? file : null );
-        Pump( studio.ImportPrintProfileAsync() );
+        ImportPrintProfileFile( studio, Path.GetFileName( file ), newer );
         Check( panel.Profile is { Id: "poetry", Name: "Poetry" } && Value( "gutter" ).Number == 9m && studio.State.PrintProfile!.Contains( "laterSetting", StringComparison.Ordinal )
             && studio.GlobalStatus.Text == UiText.Format( UiText.PrintProfileImported, "Poetry", "novel.bpprint" ),
             "The profile file was not imported whole: " + studio.GlobalStatus.Text );
@@ -224,11 +223,38 @@ internal sealed partial class GuiSuite
     /// <summary>The stylesheet the styled revision links: it states the trim for every page and the body's size and indent.</summary>
     private const string PrintBookCss = "@page { size: A4 } body { font-size: 12pt; text-indent: 16px }";
 
-    /// <summary>A navigation revision with a chapter that links <see cref="PrintBookCss"/>.</summary>
-    private Book PrintStyledBook()
+    /// <summary>
+    /// Opens <see cref="PrintStyledBook"/> as the revision with a draft typed into its first chapter, and tells whether the books
+    /// and that draft are still as they were opened.
+    /// </summary>
+    private ( StudioWindow Studio, Func<bool> Untouched ) OpenPrintStyledBook( string stylesheet = PrintBookCss )
+    {
+        var ( studio, booksPreserved ) = OpenNavigationBooks( PrintStyledBook( stylesheet ) );
+        var draft = DraftBefore( studio, "<p", " " );
+        return ( studio, () => studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && booksPreserved() );
+    }
+
+    /// <summary>Checks that a print settings test left the books and the one typed draft alone, and closes the session.</summary>
+    private static void CloseUntouchedPrintBook( StudioWindow studio, Func<bool> untouched, string message )
+    {
+        Check( untouched() && studio.Session.Buffers.Count( buffer => buffer.Modified ) == 1, message );
+        studio.CloseTestSession();
+    }
+
+    /// <summary>Imports a profile file with the given text through the profile command, as a person picking that file would.</summary>
+    private void ImportPrintProfileFile( StudioWindow studio, string fileName, string text )
+    {
+        var file = Path.Combine( TempDirectory, fileName );
+        File.WriteAllText( file, text );
+        studio.Files.Pick = ( _, patterns ) => Task.FromResult<string?>( patterns.Contains( FilePatterns.PrintProfilePattern ) ? file : null );
+        Pump( studio.ImportPrintProfileAsync() );
+    }
+
+    /// <summary>A navigation revision with a chapter that links a stylesheet, <see cref="PrintBookCss"/> unless another is given.</summary>
+    private Book PrintStyledBook( string stylesheet = PrintBookCss )
     {
         var book = NavigationBook();
-        AddManifestResource( book, "print-css", "print.css", "text/css", PrintBookCss );
+        AddManifestResource( book, "print-css", "print.css", "text/css", stylesheet );
         AddSpineDocument( book, "styled", "styled.xhtml",
             "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Styled</title><link rel='stylesheet' href='print.css'/></head><body><p>Styled</p></body></html>" );
         return Completed( Book.LoadBytesAsync( book.Name, Completed( book.ExportBytesAsync() ) ) );
@@ -237,14 +263,16 @@ internal sealed partial class GuiSuite
     // Issue #443 (category/search/reset, units/default/inherited/modified/unsupported status, keyboard, no fake effect):
     // the inspector is grouped like the print ribbons, says for every field where its value comes from with the open
     // book's CSS, lists what a newer profile file keeps without effect, and returns every edit, field reset, group reset
-    // and imported profile as one step from its buttons and keys, without touching the book or the draft.
+    // and imported profile as one step from its buttons and keys, without touching the book or the draft. Issue #444
+    // (findings in the inspector) renamed the list it reads to the profile's findings and gave its opening, import and
+    // closing steps helpers shared with the findings test; its checks are unchanged. Issue #444
+    // (author CSS widened to p) adds the line spacing the sample book's own p rule states to what the book's CSS names.
     private void PrintSettingStatusAndHistory() => Test( "The print settings inspector groups its categories, resolves each field with the book's CSS, lists the fields of a newer profile file and undoes each change as one step",
         () =>
     {
-        var ( studio, booksPreserved ) = OpenNavigationBooks( PrintStyledBook() );
-        var draft = DraftBefore( studio, "<p", " " );
+        var ( studio, untouched ) = OpenPrintStyledBook();
         var panel = studio.PrintSettings;
-        bool Untouched() => studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && booksPreserved();
+        bool Untouched() => untouched();
         PrintSettingDefinition Definition( string key ) => PrintSettingRegistry.Find( key )!;
         string Shown( string key, PrintSettingValue value ) => PrintSettingText.Value( Definition( key ), value );
         string ChangeOf( string key ) => UiText.Format( UiText.PrintSettingsChangeField, PrintSettingText.Label( Definition( key ) ) );
@@ -255,7 +283,10 @@ internal sealed partial class GuiSuite
 
         // The book's CSS is named, and each field it states says so with its rule and shows that value.
         Check( panel.BookStyle.Text == UiText.Format( UiText.PrintSettingsBookCssStates,
-            string.Join( ", ", new[] { "paper", "orientation", "size", "indent" }.Select( key => PrintSettingText.Label( Definition( key ) ) ) ) ),
+            string.Join( ", ", new[]
+            {
+                "paper", "orientation", "size", "leading", "indent"
+            }.Select( key => PrintSettingText.Label( Definition( key ) ) ) ) ),
             "The inspector does not name what the book's CSS states: " + panel.BookStyle.Text );
         Check( panel.StateOf( "paper" ) == UiText.Format( UiText.PrintSettingStateFromBookCss, "A4", UiText.PrintSettingSourcePageRule )
             && panel.PaperPickerOf( "paper" )!.Formats.SelectedItem is ViewChoice<string> { Value: "A4" } && panel.StateOf( "gutter" ) == UiText.Format( UiText.PrintSettingStateInherited, Shown( "gutter", Definition( "gutter" ).Default ) ),
@@ -336,26 +367,23 @@ internal sealed partial class GuiSuite
         Dispatcher.UIThread.RunJobs();
 
         // A newer profile file lists every field it keeps without effect; taking it in is one step that undo returns.
-        var file = Path.Combine( TempDirectory, "newer.bpprint" );
         var poetry = PrintProfiles.WithRules( PrintProfiles.Set( PrintProfiles.Create( "poetry", "Poetry" ), "gutter", PrintSettingValue.Of( 9m ) ),
             [ new PrintTransformRule( PrintRuleKind.Text, true, "--", "—" ) ] );
-        File.WriteAllText( file,
+        Check( panel.FindingsShown.Count == 0 && !Find<StackPanel>( studio, "StudioPrintSettingsFindings" ).IsVisible, "A profile without unknown fields lists findings" );
+        ImportPrintProfileFile( studio,
+            "newer.bpprint",
             PrintProfileFile.Serialize( poetry )
             .Replace( "\"settings\": {", "\"settings\": {\"laterSetting\": \"kept\",", StringComparison.Ordinal )
             .Replace( "\"kind\": \"text\",", "\"kind\": \"text\", \"scope\": \"chapter\",", StringComparison.Ordinal )
             .Replace( "\"format\":", "\"assets\": [], \"format\":", StringComparison.Ordinal ) );
-        studio.Files.Pick = ( _, patterns ) => Task.FromResult<string?>( patterns.Contains( FilePatterns.PrintProfilePattern ) ? file : null );
-        Check( panel.UnsupportedShown.Count == 0 && !Find<StackPanel>( studio, "StudioPrintSettingsFindings" ).IsVisible, "A profile without unknown fields lists findings" );
-        Pump( studio.ImportPrintProfileAsync() );
-        Check( panel.Profile.Id == "poetry" && panel.UnsupportedShown.SequenceEqual( [ "settings.laterSetting", "rules[0].scope", "assets" ] )
+        Check( panel.Profile.Id == "poetry" && panel.FindingsShown.SequenceEqual( [ "settings.laterSetting", "rules[0].scope", "assets" ] )
             && Find<StackPanel>( studio, "StudioPrintSettingsFindings" ).IsVisible
-            && AutomationProperties.GetName( Find<StackPanel>( studio, "StudioPrintSettingsFindings" ) ) == UiText.Format( UiText.PrintSettingsUnsupportedHeading, 3 )
+            && AutomationProperties.GetName( Find<StackPanel>( studio, "StudioPrintSettingsFindings" ) ) == UiText.Format( UiText.PrintSettingsFindingsHeading, 3 )
             && AutomationProperties.GetName( panel.Undo ) == UiText.Format( UiText.PrintSettingsUndoNamed, UiText.Format( UiText.PrintSettingsUseProfile, "Poetry" ) ),
-            "The newer file's fields are not listed: " + string.Join( ", ", panel.UnsupportedShown ) + " / " + studio.GlobalStatus.Text );
+            "The newer file's fields are not listed: " + string.Join( ", ", panel.FindingsShown ) + " / " + studio.GlobalStatus.Text );
         Click( panel.Undo );
-        Check( panel.Profile == edited && PrintProfileFile.Parse( studio.State.PrintProfile! ) == edited && panel.UnsupportedShown.Count == 0, "Undo did not return the profile before the import" );
+        Check( panel.Profile == edited && PrintProfileFile.Parse( studio.State.PrintProfile! ) == edited && panel.FindingsShown.Count == 0, "Undo did not return the profile before the import" );
 
-        Check( Untouched() && studio.Session.Buffers.Count( buffer => buffer.Modified ) == 1, "A print setting, a reset or an undo changed a book or a draft" );
-        studio.CloseTestSession();
+        CloseUntouchedPrintBook( studio, untouched, "A print setting, a reset or an undo changed a book or a draft" );
     } );
 }

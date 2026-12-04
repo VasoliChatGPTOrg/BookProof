@@ -10,6 +10,9 @@ internal static class PrintSettingText
 {
     private const string SettingPrefix = "PrintSetting", HelpSuffix = "Help", ChoicePrefix = "PrintChoice", CategoryPrefix = "PrintSettingsCategory";
 
+    /// <summary>The longest written value the inspector quotes; a longer one ends in an ellipsis.</summary>
+    internal const int QuotedValueLength = 60;
+
     internal static string Label( PrintSettingDefinition definition ) => UiText.Lookup( SettingKey( definition ) );
 
     /// <summary>The label with the setting's unit, as a field shows it.</summary>
@@ -61,8 +64,13 @@ internal static class PrintSettingText
     /// <summary>
     /// Says where a setting's effective value comes from: the default, the book's CSS and its rule, the output device, a
     /// value the profile sets, or an explicit zero or empty text; and when a hand-over toggle keeps the profile's value from applying.
+    /// A value the profile file wrote that this version refused is named first, as written, since the field inherits instead.
     /// </summary>
-    internal static string Status( PrintSettingStatus status )
+    internal static string Status( PrintSettingStatus status ) => status.RefusedValue is { } refused
+        ? UiText.Format( UiText.PrintSettingStateRefused, WrittenValue( refused ), Resolved( status ) )
+        : Resolved( status );
+
+    private static string Resolved( PrintSettingStatus status )
     {
         var definition = status.Definition;
         var effective = Value( definition, status.Effective.Value );
@@ -99,10 +107,21 @@ internal static class PrintSettingText
         };
     }
 
-    private static string Source( PrintAuthorSource source ) =>
-        source == PrintAuthorSource.PageRule ? UiText.PrintSettingSourcePageRule : UiText.PrintSettingSourceStyleRule;
+    private static string Source( PrintAuthorSource source ) => source switch
+    {
+        PrintAuthorSource.PageRule => UiText.PrintSettingSourcePageRule,
+        PrintAuthorSource.ParagraphRule => UiText.PrintSettingSourceParagraphRule,
+        _ => UiText.PrintSettingSourceStyleRule
+    };
 
     private static string ToggleLabel( string? key ) => key is not null && PrintSettingRegistry.Find( key ) is { } toggle ? Label( toggle ) : "";
+
+    /// <summary>A value as a profile file wrote it, quoted on one line and at most <see cref="QuotedValueLength"/> characters; the file keeps it whole.</summary>
+    internal static string WrittenValue( string json )
+    {
+        var line = string.Join( ' ', json.Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries ) );
+        return line.Length <= QuotedValueLength ? line : line[ .. ( QuotedValueLength - 1 ) ] + "…";
+    }
 
     /// <summary>A choice as a person reads it: the translated token, or the name itself for a font family.</summary>
     internal static string Choice( PrintSettingDefinition definition, string choice ) => definition.ChoicesAreNames || definition.Kind != PrintSettingKind.Choice

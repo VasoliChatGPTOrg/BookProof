@@ -6,7 +6,7 @@ public enum PrintSettingStatusKind
     /// <summary>Nothing states the setting, so the application default applies.</summary>
     Default,
 
-    /// <summary>The book's CSS states it, in a style rule for the root element or the body, or in the <c>@page</c> rule.</summary>
+    /// <summary>The book's CSS states it, in a style rule for the root element, the body or the paragraph, or in the <c>@page</c> rule.</summary>
     BookCss,
 
     /// <summary>The output device supplies it, for a document sized to the device.</summary>
@@ -21,14 +21,18 @@ public enum PrintSettingStatusKind
 
 /// <summary>
 /// One setting as the inspector reports it: the effective value with its origin, what the setting would inherit if the
-/// profile stopped stating it, the value the profile states, if any, and what the book's CSS states for it. It is derived from
-/// <see cref="PrintSettingResolver"/> alone, so the inspector and a print engine never disagree about a value.
+/// profile stopped stating it, the value the profile states, if any, what the book's CSS states for it, and the value the
+/// profile file wrote for it that this version refused, as written. It is derived from <see cref="PrintSettingResolver"/>
+/// alone, so the inspector and a print engine never disagree about a value.
 /// </summary>
 public sealed record PrintSettingStatus( PrintSettingDefinition Definition, ResolvedPrintSetting Effective, ResolvedPrintSetting Inherited, PrintSettingValue? ProfileValue,
-    AuthorPrintValue? BookCss )
+    AuthorPrintValue? BookCss, string? RefusedValue = null )
 {
     /// <summary>Whether the profile states the setting at all, whatever the value.</summary>
     public bool Stated => ProfileValue is not null;
+
+    /// <summary>Whether a reset would change the profile: it states the setting or holds a refused value for it.</summary>
+    public bool Resettable => Stated || RefusedValue is not null;
 
     public PrintSettingStatusKind Kind => Effective.Origin switch
     {
@@ -63,7 +67,7 @@ public static class PrintSettingStatuses
         var inherited = PrintSettingResolver.Resolve( PrintProfiles.Reset( profile, definition.Key ), definition, author, device );
         var bookCss = definition.DocumentCanSupply ? author.Find( definition.Key ) : null;
         PrintSettingValue? stated = profile.Values.TryGetValue( definition.Key, out var value ) ? value : null;
-        return new( definition, effective, inherited, stated, bookCss );
+        return new( definition, effective, inherited, stated, bookCss, profile.RefusedSettings.GetValueOrDefault( definition.Key ) );
     }
 
     /// <summary>The settings whose value the book's CSS supplies or would supply, in registry order.</summary>

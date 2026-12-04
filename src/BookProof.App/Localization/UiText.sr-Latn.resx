@@ -9837,11 +9837,17 @@ Predlog: {4}</value>
   <data name="PrintSettingStateFromBookCss" xml:space="preserve">
     <value>Iz CSS-a knjige ({1}): {0}</value>
   </data>
+  <data name="PrintSettingStateRefused" xml:space="preserve">
+    <value>Vrednost {0} iz profila nije prihvaćena i nema dejstvo. {1}</value>
+  </data>
   <data name="PrintSettingSourceStyleRule" xml:space="preserve">
     <value>pravilo za html ili body</value>
   </data>
   <data name="PrintSettingSourcePageRule" xml:space="preserve">
     <value>pravilo @page</value>
+  </data>
+  <data name="PrintSettingSourceParagraphRule" xml:space="preserve">
+    <value>pravilo za p</value>
   </data>
   <data name="PrintSettingStateFromDevice" xml:space="preserve">
     <value>Iz izlaznog uređaja: {0}</value>
@@ -9999,14 +10005,23 @@ Predlog: {4}</value>
   <data name="PrintSettingsBookCssStates" xml:space="preserve">
     <value>CSS knjige navodi: {0}. Podešavanje koje profil ne postavlja nasleđuje tu vrednost.</value>
   </data>
+  <data name="PrintSettingsBookCssTooLarge" xml:space="preserve">
+    <value>Listovi stilova duži od {1} znakova ({0}) ne uzimaju se u obzir.</value>
+  </data>
   <data name="PrintSettingsNoBook" xml:space="preserve">
     <value>Nijedna knjiga nije otvorena, pa se podešavanja nasleđuju samo od uređaja i podrazumevanih vrednosti.</value>
   </data>
-  <data name="PrintSettingsUnsupportedHeading" xml:space="preserve">
-    <value>Sačuvano iz novije datoteke profila ({0})</value>
+  <data name="PrintSettingsFindingsHeading" xml:space="preserve">
+    <value>Nalazi profila ({0})</value>
   </data>
-  <data name="PrintSettingsUnsupportedExplained" xml:space="preserve">
-    <value>Ova verzija ne podržava ova polja. Ovde nemaju dejstvo i pri izvozu se zapisuju nepromenjena.</value>
+  <data name="PrintSettingsFindingsExplained" xml:space="preserve">
+    <value>Ova polja ovde nemaju dejstvo i pri izvozu se zapisuju nepromenjena. Izaberite odbijenu vrednost da prikažete njeno polje; Enter prelazi na njega.</value>
+  </data>
+  <data name="PrintSettingsFindingRefusedValue" xml:space="preserve">
+    <value>{0} ({1}): vrednost {2} nije prihvaćena, pa polje nasleđuje</value>
+  </data>
+  <data name="PrintSettingsFindingUnsupportedSetting" xml:space="preserve">
+    <value>{0}: podešavanje nije podržano, čuva se nepromenjeno</value>
   </data>
   <data name="PrintSettingsUnsupportedField" xml:space="preserve">
     <value>{0}: nije podržano, čuva se nepromenjeno</value>

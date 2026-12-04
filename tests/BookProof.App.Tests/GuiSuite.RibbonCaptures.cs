@@ -29,6 +29,7 @@ internal sealed partial class GuiSuite
         CaptureCitationInsertion();
         CaptureZoteroWebConnection();
         CapturePrintPageSetup();
+        CapturePrintProfileFindings();
         CaptureProofingFindings();
         CaptureCitationStyle();
         CaptureBibliography();
@@ -85,19 +86,46 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
     } );
 
-    private void CapturePrintPageSetup() => Test( "The print inspector's page setup with its paper and device pickers renders in each application theme",
+    // Issue #445 (paper and device pickers), from 09ffab34: the page setup capture. Issue #444 (findings in the inspector)
+    // gives its print inspector rendering one owner with the findings capture; what it renders is unchanged.
+    private void CapturePrintPageSetup() => CapturePrintInspector( "The print inspector's page setup with its paper and device pickers renders in each application theme",
+        "print-page-setup",
+        studio => Execute( studio, "print-paper" ),
+        studio =>
+        {
+            studio.PrintSettings.Reveal( PrintSettingCategory.PageSetup );
+            studio.PrintSettings.PaperPickerOf( "paper" )!.Root.BringIntoView();
+        } );
+
+    // Issue #444 (findings in the inspector): the list of a profile's refused values and unknown fields, with a refused
+    // value selected and its field showing the value it refused, is rendered for review in every theme.
+    private void CapturePrintProfileFindings() => CapturePrintInspector( "The print inspector's profile findings with a refused value selected render in each application theme",
+        "print-profile-findings",
+        studio => studio.PrintSettings.Change( PrintProfileFile.Parse( RefusedPrintProfile ), UiText.PrintProfileImport ),
+        studio =>
+        {
+            var findings = studio.PrintSettings.Findings;
+            findings.List.SelectedIndex = 1;
+            findings.Root.BringIntoView();
+        } );
+
+    /// <summary>
+    /// Renders the print settings inspector of the demo book in the Print workspace in every theme: <paramref name="prepare"/>
+    /// runs once, <paramref name="show"/> before each capture.
+    /// </summary>
+    private void CapturePrintInspector( string description, string name, Action<StudioWindow> prepare, Action<StudioWindow> show ) => Test( description,
         () =>
     {
         var report = _captureReport ?? throw new InvalidOperationException( "Print settings captures need a capture report." );
         var studio = OpenDemoDesign();
-        Execute( studio, "workspace-print", "print-paper" );
+        Execute( studio, "workspace-print" );
+        prepare( studio );
         foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ) )
         {
-            studio.PrintSettings.Reveal( PrintSettingCategory.PageSetup );
-            studio.PrintSettings.PaperPickerOf( "paper" )!.Root.BringIntoView();
+            show( studio );
             Dispatcher.UIThread.RunJobs();
             studio.UpdateLayout();
-            report.Add( studio, "print-page-setup-" + theme, "inspector", theme );
+            report.Add( studio, name + "-" + theme, "inspector", theme );
         }
 
         studio.CloseTestSession();

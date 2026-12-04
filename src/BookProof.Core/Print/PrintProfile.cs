@@ -24,8 +24,10 @@ public sealed record PrintTransformRule( PrintRuleKind Kind, bool Enabled, strin
 /// <summary>
 /// A named set of print and conversion settings. It holds only the values it states: a setting it does not state is
 /// inherited, which is different from stating zero or an empty text. What a newer application wrote is kept as it was
-/// read: settings the registry does not list, fields of the file beside its settings and rules, and fields of a rule.
-/// Opening and saving a profile here never drops them, and <see cref="PrintProfileFile.Unsupported"/> reports each one.
+/// read: settings the registry does not list, fields of the file beside its settings and rules, and fields of a rule. A
+/// known setting whose written value this version does not accept is refused alone: it is kept as written but takes no
+/// effect, so the setting inherits as if the profile did not state it. Opening and saving a profile here never drops
+/// any of them, and <see cref="PrintProfileFile.Findings"/> reports each one.
 /// A profile holds no view state: the previewed page, zoom and page count belong to the workspace.
 /// </summary>
 public sealed record PrintProfile( string Id, string Name, ImmutableDictionary<string, PrintSettingValue> Values, ImmutableArray<PrintTransformRule> Rules )
@@ -36,11 +38,18 @@ public sealed record PrintProfile( string Id, string Name, ImmutableDictionary<s
     /// <summary>The fields of the file beside its settings and rules that this application does not know, by name, as written.</summary>
     public ImmutableDictionary<string, string> UnknownFields { get; init; } = PrintProfiles.NoUnknownFields;
 
+    /// <summary>
+    /// The registry's settings whose written value this version does not accept, by key, each as the JSON it was written
+    /// with. Issue #444 (invalid values): such a value is refused alone and the setting inherits, while the rest of the
+    /// file loads; stating or resetting the setting replaces it. A key is never both here and among <see cref="Values"/>.
+    /// </summary>
+    public ImmutableDictionary<string, string> RefusedSettings { get; init; } = PrintProfiles.NoUnknownFields;
+
     public bool Equals( PrintProfile? other ) => other is not null && Id == other.Id && Name == other.Name && Rules.SequenceEqual( other.Rules )
         && PrintProfiles.SameEntries( Values, other.Values ) && PrintProfiles.SameEntries( UnknownSettings, other.UnknownSettings )
-        && PrintProfiles.SameEntries( UnknownFields, other.UnknownFields );
+        && PrintProfiles.SameEntries( UnknownFields, other.UnknownFields ) && PrintProfiles.SameEntries( RefusedSettings, other.RefusedSettings );
 
-    public override int GetHashCode() => HashCode.Combine( Id, Name, Values.Count, Rules.Length, UnknownSettings.Count, UnknownFields.Count );
+    public override int GetHashCode() => HashCode.Combine( Id, Name, Values.Count, Rules.Length, UnknownSettings.Count, UnknownFields.Count, RefusedSettings.Count );
 }
 
 /// <summary>
@@ -68,12 +77,18 @@ public static class PrintProfiles
     /// <summary>Whether the profile states the setting at all, whatever the value.</summary>
     public static bool States( PrintProfile profile, string key ) => profile.Values.ContainsKey( key );
 
+    /// <summary>Whether the profile states the setting or holds a refused value for it, so that a reset would change the profile.</summary>
+    public static bool Holds( PrintProfile profile, string key ) => profile.Values.ContainsKey( key ) || profile.RefusedSettings.ContainsKey( key );
+
     /// <summary>Whether the profile states a value other than the default; the inspector marks such a setting as changed.</summary>
     public static bool IsModified( PrintProfile profile, string key ) => profile.Values.TryGetValue( key, out var stated ) && stated != Definition( key ).Default;
 
     public static IEnumerable<string> Modified( PrintProfile profile ) => PrintSettingRegistry.All.Select( definition => definition.Key ).Where( key => IsModified( profile, key ) );
 
-    /// <summary>States a value. Stating the default is still stating: it stops the document and the device from deciding.</summary>
+    /// <summary>
+    /// States a value. Stating the default is still stating: it stops the document and the device from deciding. A value
+    /// the file held for the setting that this version refused is replaced.
+    /// </summary>
     /// <exception cref="InvalidDataException">The setting does not accept the value; the message names the setting.</exception>
     public static PrintProfile Set( PrintProfile profile, string key, PrintSettingValue value )
     {
@@ -84,26 +99,43 @@ public static class PrintProfiles
 
         return profile with
         {
-            Values = profile.Values.SetItem( key, value )
+            Values = profile.Values.SetItem( key, value ),
+            RefusedSettings = profile.RefusedSettings.Remove( key )
         };
     }
 
-    /// <summary>Stops stating the setting, so it inherits again.</summary>
-    public static PrintProfile Reset( PrintProfile profile, string key ) => profile with
+    /// <summary>Keeps a value the file holds for a known setting that the setting does not accept, as written; the setting inherits.</summary>
+    internal static PrintProfile Refuse( PrintProfile profile, string key, string writtenValue ) => profile with
     {
-        Values = profile.Values.Remove( key )
+        Values = profile.Values.Remove( key ),
+        RefusedSettings = profile.RefusedSettings.SetItem( key, writtenValue )
     };
 
-    /// <summary>Resets every setting of a category; resetting the rule category removes the rules.</summary>
-    public static PrintProfile Reset( PrintProfile profile, PrintSettingCategory category ) => category == PrintSettingCategory.TransformRules
-        ? profile with
+    /// <summary>Stops stating the setting, so it inherits again; a refused value the file held for it goes too.</summary>
+    public static PrintProfile Reset( PrintProfile profile, string key ) => profile with
+    {
+        Values = profile.Values.Remove( key ),
+        RefusedSettings = profile.RefusedSettings.Remove( key )
+    };
+
+    /// <summary>Resets every setting of a category, with the refused values the file held for them; resetting the rule category removes the rules.</summary>
+    public static PrintProfile Reset( PrintProfile profile, PrintSettingCategory category )
+    {
+        if ( category == PrintSettingCategory.TransformRules )
         {
-            Rules = []
+            return profile with
+            {
+                Rules = []
+            };
         }
-        : profile with
+
+        string[] keys = [ .. PrintSettingRegistry.In( category ).Select( definition => definition.Key ) ];
+        return profile with
         {
-            Values = profile.Values.RemoveRange( PrintSettingRegistry.In( category ).Select( definition => definition.Key ) )
+            Values = profile.Values.RemoveRange( keys ),
+            RefusedSettings = profile.RefusedSettings.RemoveRange( keys )
         };
+    }
 
     /// <summary>
     /// Resets every category of a group, so its settings inherit again; resetting preparation also removes the rules. What a

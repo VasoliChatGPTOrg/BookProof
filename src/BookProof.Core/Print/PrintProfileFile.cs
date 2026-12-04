@@ -5,40 +5,48 @@ using System.Text.Json;
 
 namespace Vipl.BookProof.Core;
 
-/// <summary>Where a profile file holds a field that this application keeps without supporting it.</summary>
-public enum PrintFieldLocation
+/// <summary>What a profile file holds that this application keeps without applying it.</summary>
+public enum PrintProfileFindingKind
 {
-    /// <summary>A setting inside the file's settings that the registry does not list.</summary>
-    Setting,
+    /// <summary>A setting of the registry whose value this version does not accept: the setting inherits instead.</summary>
+    RefusedValue,
 
-    /// <summary>A field of one transform rule.</summary>
-    Rule,
+    /// <summary>A setting inside the file's settings that the registry does not list.</summary>
+    UnsupportedSetting,
+
+    /// <summary>A field of one transform rule that this version does not know.</summary>
+    UnknownRuleField,
 
     /// <summary>A field of the file beside its format, version, identity, name, settings and rules.</summary>
-    File
+    UnknownFileField
 }
 
 /// <summary>
-/// A validation finding: one field a profile keeps without supporting it, for example one a newer application wrote. The
-/// field has no effect here and is written back unchanged on export, so it is neither lost nor taken to apply.
-/// <paramref name="RuleIndex"/> is the position of the rule, from zero, for a rule's field.
+/// A validation finding: one field a profile keeps without applying it, a value this version refuses or a field a newer
+/// application wrote. The field has no effect here and is written back unchanged on export, so it is neither lost nor
+/// taken to apply. <paramref name="WrittenValue"/> is its JSON as the file wrote it; <paramref name="RuleIndex"/> is the
+/// position of the rule, from zero, for a rule's field.
 /// </summary>
-public sealed record UnsupportedPrintField( PrintFieldLocation Location, string Name, int? RuleIndex = null )
+public sealed record PrintProfileFinding( PrintProfileFindingKind Kind, string Name, string WrittenValue, int? RuleIndex = null )
 {
-    /// <summary>The field's place in the file, such as <c>settings.futureScale</c>, <c>rules[2].scope</c> or <c>assets</c>; names are never translated.</summary>
-    public string Path => Location switch
+    /// <summary>The field's place in the file, such as <c>settings.gutter</c>, <c>rules[2].scope</c> or <c>assets</c>; names are never translated.</summary>
+    public string Path => Kind switch
     {
-        PrintFieldLocation.Setting => PrintProfileFile.SettingsField + "." + Name,
-        PrintFieldLocation.Rule => string.Create( CultureInfo.InvariantCulture, $"{PrintProfileFile.RulesField}[{RuleIndex}].{Name}" ),
+        PrintProfileFindingKind.RefusedValue or PrintProfileFindingKind.UnsupportedSetting => PrintProfileFile.SettingsField + "." + Name,
+        PrintProfileFindingKind.UnknownRuleField => string.Create( CultureInfo.InvariantCulture, $"{PrintProfileFile.RulesField}[{RuleIndex}].{Name}" ),
         _ => Name
     };
+
+    /// <summary>The registry setting whose field the finding is about, for a refused value; null for a field this version does not know.</summary>
+    public PrintSettingDefinition? Setting => Kind == PrintProfileFindingKind.RefusedValue ? PrintSettingRegistry.Find( Name ) : null;
 }
 
 /// <summary>
 /// Writes and reads portable print profile files. A file names its format and version, so a reader refuses a newer or
-/// foreign file instead of guessing. A known field with a value it does not accept refuses the file and names the
-/// field. A field this application does not know, at any level of the file, is kept as it was written and written back
-/// on export, and <see cref="Unsupported"/> reports it.
+/// foreign file instead of guessing. Issue #444 (invalid values): a setting of the registry with a value it does not
+/// accept is refused alone, so it inherits while the rest of the file loads. That value and every field this application
+/// does not know, at any level of the file, are kept exactly as written and written back on export, and
+/// <see cref="Findings"/> reports each one.
 /// </summary>
 public static class PrintProfileFile
 {
@@ -70,9 +78,9 @@ public static class PrintProfileFile
     };
 
     /// <summary>
-    /// The profile as a file: stated settings in registry order, then the settings kept for a newer application, then the
-    /// rules, each followed by its kept fields, then the file's own kept fields. Kept fields are ordered by name, so the
-    /// same profile is always written the same way.
+    /// The profile as a file: stated and refused settings in registry order, then the settings kept for a newer
+    /// application, then the rules, each followed by its kept fields, then the file's own kept fields. Kept fields are
+    /// ordered by name, so the same profile is always written the same way; refused and kept values are written as read.
     /// </summary>
     public static string Serialize( PrintProfile profile )
     {
@@ -85,9 +93,17 @@ public static class PrintProfileFile
             writer.WriteString( Id, profile.Id );
             writer.WriteString( Name, PrintProfiles.ValidName( profile.Name ) );
             writer.WriteStartObject( SettingsField );
-            foreach ( var definition in PrintSettingRegistry.All.Where( definition => profile.Values.ContainsKey( definition.Key ) ) )
+            foreach ( var definition in PrintSettingRegistry.All )
             {
-                WriteValue( writer, definition.Key, profile.Values[ definition.Key ] );
+                if ( profile.Values.TryGetValue( definition.Key, out var stated ) )
+                {
+                    WriteValue( writer, definition.Key, stated );
+                }
+                else if ( profile.RefusedSettings.TryGetValue( definition.Key, out var refused ) )
+                {
+                    writer.WritePropertyName( definition.Key );
+                    writer.WriteRawValue( refused );
+                }
             }
 
             WriteKept( writer, profile.UnknownSettings );
@@ -114,19 +130,24 @@ public static class PrintProfileFile
     }
 
     /// <summary>
-    /// The validation findings for what a profile keeps without supporting: one per setting the registry does not list,
-    /// per unknown field of a rule and per unknown field of the file, in the order the file is written.
+    /// The validation findings for what a profile keeps without applying, in the order the file is written: one per refused
+    /// value of a registry setting, per setting the registry does not list, per unknown field of a rule and per unknown
+    /// field of the file.
     /// </summary>
-    public static ImmutableArray<UnsupportedPrintField> Unsupported( PrintProfile profile ) =>
+    public static ImmutableArray<PrintProfileFinding> Findings( PrintProfile profile ) =>
     [
-        .. KeptNames( profile.UnknownSettings ).Select( name => new UnsupportedPrintField( PrintFieldLocation.Setting, name ) ),
-        .. profile.Rules.SelectMany( ( rule, index ) => KeptNames( rule.UnknownFields ).Select( name => new UnsupportedPrintField( PrintFieldLocation.Rule, name, index ) ) ),
-        .. KeptNames( profile.UnknownFields ).Select( name => new UnsupportedPrintField( PrintFieldLocation.File, name ) )
+        .. PrintSettingRegistry.All
+            .Where( definition => profile.RefusedSettings.ContainsKey( definition.Key ) )
+            .Select( definition => new PrintProfileFinding( PrintProfileFindingKind.RefusedValue, definition.Key, profile.RefusedSettings[ definition.Key ] ) ),
+        .. KeptFindings( profile.UnknownSettings, PrintProfileFindingKind.UnsupportedSetting ),
+        .. profile.Rules.SelectMany( ( rule, index ) => KeptFindings( rule.UnknownFields, PrintProfileFindingKind.UnknownRuleField, index ) ),
+        .. KeptFindings( profile.UnknownFields, PrintProfileFindingKind.UnknownFileField )
     ];
 
     /// <summary>
-    /// Reads a profile file as a whole: any malformed, oversized, foreign, newer or contradictory file is refused with the
-    /// reason. Fields this application does not know are kept with the profile as they were written.
+    /// Reads a profile file: a malformed, oversized, foreign or newer file, an unusable identity or name, and unusable rules
+    /// refuse the whole file with the reason. A setting with a value it does not accept is refused alone and kept as
+    /// written, and so are the fields this application does not know.
     /// </summary>
     /// <exception cref="InvalidDataException">The file is not a usable print profile.</exception>
     public static PrintProfile Parse( string json )
@@ -215,12 +236,11 @@ public static class PrintProfileFile
                 ( PrintValueKind.Text, JsonValueKind.String ) => PrintSettingValue.Of( setting.Value.GetString() ?? "" ),
                 _ => null
             };
-            if ( value is not { } read )
-            {
-                throw new InvalidDataException( ErrorText.Format( ErrorText.PrintSettingValueNotAccepted, setting.Name, setting.Value.GetRawText() ) );
-            }
 
-            profile = PrintProfiles.Set( profile, setting.Name, read );
+            // Of a repeated name the last one counts, whether it is accepted or refused.
+            profile = value is { } read && definition.Accepts( read )
+                ? PrintProfiles.Set( profile, setting.Name, read )
+                : PrintProfiles.Refuse( profile, setting.Name, setting.Value.GetRawText() );
         }
 
         return profile with
@@ -267,6 +287,9 @@ public static class PrintProfileFile
     }
 
     private static IEnumerable<string> KeptNames( ImmutableDictionary<string, string> kept ) => kept.Keys.Order( StringComparer.Ordinal );
+
+    private static IEnumerable<PrintProfileFinding> KeptFindings( ImmutableDictionary<string, string> kept, PrintProfileFindingKind kind, int? ruleIndex = null ) =>
+        KeptNames( kept ).Select( name => new PrintProfileFinding( kind, name, kept[ name ], ruleIndex ) );
 
     private static void WriteValue( Utf8JsonWriter writer, string key, PrintSettingValue value )
     {
