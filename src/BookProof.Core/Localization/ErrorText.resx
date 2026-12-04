@@ -1994,6 +1994,15 @@ AFTER
   <data name="CitationOutsideReadingOrder" xml:space="preserve">
     <value>This document is not in the book’s reading order (spine), so a citation in it would be neither numbered nor listed in the bibliography. Add the citation in a spine document.</value>
   </data>
+  <data name="CitationRefreshHasNothing" xml:space="preserve">
+    <value>The book has no citations in its reading order and no generated bibliography, so there is nothing to refresh. Add or link citations first.</value>
+  </data>
+  <data name="CitationRefreshOutOfDate" xml:space="preserve">
+    <value>The book or its citations changed after the refresh was previewed. Refresh again to review the current changes.</value>
+  </data>
+  <data name="CitationRefreshDraftPending" xml:space="preserve">
+    <value>Apply or discard the draft of {0} before refreshing citations; the refresh rewrites that document.</value>
+  </data>
   <data name="CitationInsideCitation" xml:space="preserve">
     <value>The caret is inside the text of another citation. Place it before or after that citation.</value>
   </data>

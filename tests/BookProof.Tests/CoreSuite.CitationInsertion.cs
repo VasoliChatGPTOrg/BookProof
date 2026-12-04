@@ -56,6 +56,15 @@ internal sealed partial class CoreSuite
 
     private static string GeneratedSpan( string id, CitationPreview preview ) => $"<span id=\"{id}\">{preview.Xhtml}</span>";
 
+    private static BibliographicKey[] RecordKeys( EditingSession session ) => [ .. session.Project.Citations.Items.Select( record => record.Key ) ];
+
+    /// <summary>Links the printed “(Kant, 1790)” of the buffer to the first record, as Link existing (#390) does.</summary>
+    private static async Task LinkPrintedKant( EditingSession session, SourceBuffer buffer )
+    {
+        var ( start, end ) = RangeOf( buffer.Draft, "(Kant", "1790)" );
+        await session.LinkExistingCitationAsync( buffer, start, end, [ new( session.Project.Citations.Items[ 0 ].Key ) ] );
+    }
+
     private static async Task<bool> InsertionRefused( Func<Task> insert )
     {
         try
@@ -268,9 +277,8 @@ internal sealed partial class CoreSuite
             } );
             session.ChangeCitations( session.Project.Citations, InsertionRecords() );
             var buffer = session.Open( BookSide.Revision, InsertionChapter );
-            var keys = session.Project.Citations.Items.Select( record => record.Key ).ToArray();
-            var ( linkStart, linkEnd ) = RangeOf( buffer.Draft, "(Kant", "1790)" );
-            await session.LinkExistingCitationAsync( buffer, linkStart, linkEnd, [ new( keys[ 0 ] ) ] );
+            var keys = RecordKeys( session );
+            await LinkPrintedKant( session, buffer );
             // The book cannot link text outside the spine, so the citation stands for one a saved project or a spine edit left there.
             var outside = new CitationOccurrence( Guid.NewGuid(), CitationOwnership.LinkedExisting, new( notes, "n", "(Жић, 2024)", 5 ), [ new( keys[ 2 ] ) ] );
             var library = session.Project.Citations with

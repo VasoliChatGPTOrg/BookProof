@@ -14,9 +14,12 @@ public sealed record CitationScope( ImmutableArray<CslItemData> Items, Immutable
     public const int PreviewRecords = 8;
 
     /// <summary>The citations in <see cref="CitationReadingOrder"/> and the records they cite, each once, in the order first cited.</summary>
-    public static CitationScope Collect( CitationLibrary library, Book revision, CancellationToken ct = default )
+    public static CitationScope Collect( CitationLibrary library, Book revision, CancellationToken ct = default ) =>
+        From( library, CitationReadingOrder.Of( library, revision, ct ) );
+
+    /// <summary>The scope of citations already read in reading order.</summary>
+    internal static CitationScope From( CitationLibrary library, CitationReadingOrder order )
     {
-        var order = CitationReadingOrder.Of( library, revision, ct );
         var ordered = order.Occurrences;
         var records = library.Items.ToDictionary( item => item.Key );
         var cited = ordered

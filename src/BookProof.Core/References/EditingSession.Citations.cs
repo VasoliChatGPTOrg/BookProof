@@ -95,6 +95,61 @@ public sealed partial class EditingSession
         return result ?? throw new InvalidOperationException( ErrorText.TheSourceSelectionIsOutOfDate );
     }
 
+    /// <summary>
+    /// Why a previewed refresh cannot be applied now, or null when it can: the revision, the library or a document changed since the
+    /// preview, a draft is invalid, or a document the refresh rewrites has a pending draft.
+    /// </summary>
+    public string? CitationRefreshRefusal( CitationRefreshPlan plan )
+    {
+        ArgumentNullException.ThrowIfNull( plan );
+        if ( Project.After is null )
+            return ErrorText.OpenARevisionFirst;
+        if ( !ReferenceEquals( plan.Library, Project.Citations ) )
+            return ErrorText.CitationLibraryChanged;
+        if ( !plan.Revision.MatchesCurrent( Project.After ) )
+            return ErrorText.CitationRefreshOutOfDate;
+        if ( DraftPolicy.RevisionChangeBlocked( Buffers ) is { } blocked )
+            return blocked;
+        return plan.Paths.FirstOrDefault( path => FindBuffer( BookSide.Revision, path )?.Modified == true ) is { } drafted
+            ? ErrorText.Format( ErrorText.CitationRefreshDraftPending, drafted )
+            : null;
+    }
+
+    /// <summary>
+    /// Applies a previewed refresh (#394) as one Undo step: the re-rendered generated citations, the refreshed generated bibliography
+    /// and the library with their anchors. The refresh is prepared again on the book as it will be committed, with any valid pending
+    /// draft of another document as its own preceding checkpoint, and refused unless it commits exactly what was previewed. A plan
+    /// without changes commits nothing.
+    /// </summary>
+    public async Task RefreshCitationsAsync( CitationRefreshPlan plan, CancellationToken ct = default )
+    {
+        if ( CitationRefreshRefusal( plan ) is { } refusal )
+        {
+            throw new BookOperationRefusedException( refusal );
+        }
+        if ( plan.Changes.IsEmpty )
+            return;
+
+        var profile = Project.Profile;
+        await RevisionTransactionAsync( async ( book, token ) =>
+        {
+            if ( !CitationRefresh.Prepare( plan.Library, book, token ).Commits( plan ) )
+            {
+                throw new BookOperationRefusedException( ErrorText.CitationRefreshOutOfDate );
+            }
+
+            var findings = EditConformance.Findings( book, profile, token );
+            foreach ( var document in plan.Documents )
+            {
+                await book.ReplaceDocumentSourceAsync( document.Path, document.After, token ).ConfigureAwait( false );
+            }
+            EditConformance.ThrowIfIntroduced( findings, book, profile, token );
+            return new RevisionEdit( book, [], Citations: ReferenceEquals( plan.Updated, plan.Library ) ? null : plan.Updated );
+        },
+            ErrorText.CitationRefreshOutOfDate,
+            ct ).ConfigureAwait( false );
+    }
+
     /// <summary>The updated library, after checking that every new or moved anchor resolves exactly where it was saved.</summary>
     private static CitationLibrary ValidateCitations( CitationLibrary expected, CitationLibrary updated, Book revision )
     {

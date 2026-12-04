@@ -93,7 +93,8 @@ that starts 250 ms after typing stops, pages of 100 records with *Load more*, an
 one so a stale answer is never shown. Each row names creators, date, title, edition and type so editions of one work
 stay apart; records already in the project are marked. Chosen records are kept across searches and added to
 `ReviewProject.Citations` as one Undo step only when the dialog is confirmed. A record whose metadata differs from
-the project's snapshot is not overwritten; it is counted and left for Refresh (#394). When Zotero stops answering,
+the project's snapshot is not overwritten; it is counted and left for a provider metadata refresh,
+which Refresh (#394) does not perform yet. When Zotero stops answering,
 the reader shows the same page as read earlier, or searches the records it already received, and says so; it never
 shows a record it did not receive. That memory lasts for the session and holds at most 64 pages.
 
@@ -174,8 +175,8 @@ entities or a resolver. The bundled locales are the unmodified CSL files for en-
 (CC BY-SA 3.0, see THIRD-PARTY-NOTICES.md); another language falls back to en-US with a finding unless the caller
 supplies its locale file. `CslItemData.FromBibliographic` and `CslCluster.FromOccurrence` render the project's own
 records; their offline snapshot holds no page, volume or publisher, so styles render those parts empty until the
-snapshot carries them. Add citation (#388) orders clusters by spine position and stores the generated text; refreshing
-generated text belongs to #394. A group's delimiter also separates the outputs of the children of the branch a child
+snapshot carries them. Add citation (#388) orders clusters in the reading order and stores the generated text; Refresh (#394)
+renders it again. A group's delimiter also separates the outputs of the children of the branch a child
 `cs:choose` selects, as CSL 1.0.2 specifies; the Chicago styles depend on it.
 
 ## Citation style settings
@@ -199,7 +200,7 @@ counts the citations the reading order leaves out. The dialog previews the first
 the selected style and locale, or the first eight library records when nothing is cited yet, with the processor's
 findings. Searching, previewing, importing and cancelling change nothing; Use style commits only the setting through
 `EditingSession.ChangeCitations`, as one Undo step that preserves pending drafts. Citation text in the book does not
-change until Refresh applies a style (#394). Bibliography → Settings (`bibliography-settings`) remains a tracked gap.
+change until Refresh applies the style (#394). Bibliography → Settings (`bibliography-settings`) remains a tracked gap.
 
 ## Generated bibliography
 
@@ -220,4 +221,35 @@ order. A selection, a caret inside a heading, list, table or inline element, and
 namespace prefix are refused. The edit is one draft Undo step through the shared content transform, with the
 stale-caret guard; the Original, the PDF and the citation library are not changed. A book holds one generated
 bibliography: the command refuses a second one in the same document or the book, and a manually written bibliography
-without the marker is never treated as generated. Updating the generated section belongs to Refresh (#394).
+without the marker is never treated as generated. Refresh (#394) updates the generated section.
+
+## Refreshing citations and the bibliography
+
+References → Refresh (`refresh-citations`, #394) renders the book's generated citations and its generated bibliography again
+with the project style and locale and the current reading order, so numbers, positions such as ibid and year suffixes follow
+the book after citations were added, moved or unlinked or the style changed. It is available with a revision whose library
+links citations, from any Revision document or none, and refused while the Original or the PDF has focus. Opening Reading,
+Print or Publishing never refreshes.
+
+`CitationRefresh.Prepare` reads the book off the UI thread and changes nothing. It renders every citation of the reading order,
+linked or generated, so numbering counts them all, then:
+
+- rewrites the content of a generated citation's element when its rendering changed, records the new text in its anchor and
+  shifts the anchor of a citation whose element encloses it and whose text follows it;
+- keeps linked printed or OCR text as written and reports it when the style renders it differently;
+- keeps a generated citation whose text no longer equals the text it was generated with (the author edited it), one inside the
+  text of a linked citation and one the style renders empty, and reports each with the text the style renders;
+- replaces the entries of the generated bibliography with the rendering's, in the style's order and with the IDs generation
+  derives from their records, and its `lang`/`xml:lang` with the rendering's language. The section, its heading and its ID stay.
+  A section whose generated structure changed or that holds content besides its entries is kept and reported.
+
+The dialog lists each change with its location (reading order number or bibliography position, document and element ID) and its
+text before and after, what is kept and why, the citations the reading order leaves out and the processor's findings; Apply is
+offered only when something changes. `EditingSession.RefreshCitationsAsync` commits every rewritten document and the library's
+anchors as one Undo step. It refuses a plan whose library or revision changed since the preview, an invalid draft anywhere and a
+pending draft of a document it rewrites; it prepares the refresh again on the book as it will be committed and refuses unless that
+commits exactly what was previewed, so a valid draft of another document becomes its own preceding checkpoint. Cancelling and a
+cancelled refresh change nothing, and a second refresh of a refreshed book finds no changes.
+
+Re-reading provider metadata, comparing record snapshots and handling provider failures are not part of this command; records
+keep the snapshot they were added with.

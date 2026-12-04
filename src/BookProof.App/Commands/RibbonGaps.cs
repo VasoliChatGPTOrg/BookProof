@@ -18,7 +18,6 @@ internal static class RibbonGaps
         new( "split-document-right", UiText.SplitRight, UiText.Workspace, RibbonEligibility.Book, 423 ),
         new( "split-document-down", UiText.SplitDown, UiText.Workspace, RibbonEligibility.Book, 423 ),
         new( "float-document", UiText.FloatDocument, UiText.Workspace, RibbonEligibility.Book, 424 ),
-        new( "bibliography-settings", UiText.RibbonBibliographySettings, UiText.RibbonReferences, RibbonEligibility.Book, 392 ),
-        new( "refresh-citations", UiText.RibbonRefreshCitations, UiText.RibbonReferences, RibbonEligibility.Editable, 394 )
+        new( "bibliography-settings", UiText.RibbonBibliographySettings, UiText.RibbonReferences, RibbonEligibility.Book, 392 )
     ];
 }

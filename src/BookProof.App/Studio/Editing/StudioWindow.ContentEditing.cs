@@ -86,6 +86,7 @@ public sealed partial class StudioWindow
                 "unlink-citations",
                 "edit-citation",
                 "insert-bibliography",
+                "refresh-citations",
                 "citation-library",
                 "zotero-web-connect",
                 "zotero-web-refresh",

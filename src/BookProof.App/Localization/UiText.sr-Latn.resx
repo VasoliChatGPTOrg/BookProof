@@ -7281,6 +7281,69 @@ Predlog: {4}</value>
   <data name="RibbonRefreshCitations" xml:space="preserve">
     <value>Osveži</value>
   </data>
+  <data name="RefreshCitationsTitle" xml:space="preserve">
+    <value>Osvežavanje citata i bibliografije</value>
+  </data>
+  <data name="RefreshCitationsIntro" xml:space="preserve">
+    <value>Ponovo prikazuje citate koje je BookProof generisao i generisanu bibliografiju u stilu {0} ({1}), prema trenutnom redosledu čitanja knjige, tako da njihovi brojevi, pozicije i slovne oznake uz godinu prate knjigu. Tekst povezanih citata i generisani citati koje ste izmenili ostaju kako su napisani. Ništa se ne menja dok ne primenite osvežavanje, koje je jedna izmena koja može da se opozove.</value>
+  </data>
+  <data name="RefreshCitationsSummary" xml:space="preserve">
+    <value>Broj izmena: {0}; broj dokumenata: {1}.</value>
+  </data>
+  <data name="RefreshCitationsUpToDate" xml:space="preserve">
+    <value>Generisani citati i bibliografija već odgovaraju stilu projekta i redosledu čitanja knjige.</value>
+  </data>
+  <data name="RefreshCitationsChanges" xml:space="preserve">
+    <value>Izmene</value>
+  </data>
+  <data name="RefreshCitationsCitationLocation" xml:space="preserve">
+    <value>Citat {0} · {1}#{2}</value>
+  </data>
+  <data name="RefreshCitationsEntryLocation" xml:space="preserve">
+    <value>Stavka bibliografije {0} · {1}#{2}</value>
+  </data>
+  <data name="RefreshCitationsLanguageLocation" xml:space="preserve">
+    <value>Jezik bibliografije · {0}#{1}</value>
+  </data>
+  <data name="RefreshCitationsBefore" xml:space="preserve">
+    <value>Pre: {0}</value>
+  </data>
+  <data name="RefreshCitationsAfter" xml:space="preserve">
+    <value>Posle: {0}</value>
+  </data>
+  <data name="RefreshCitationsNone" xml:space="preserve">
+    <value>(ništa)</value>
+  </data>
+  <data name="RefreshCitationsKept" xml:space="preserve">
+    <value>Zadržano kako je napisano</value>
+  </data>
+  <data name="RefreshCitationsNothingKept" xml:space="preserve">
+    <value>Svi generisani citati i bibliografija mogu da se osveže.</value>
+  </data>
+  <data name="RefreshCitationsKeptLinked" xml:space="preserve">
+    <value>Povezani tekst u {0}#{1} ostaje „{2}”; stil daje „{3}”.</value>
+  </data>
+  <data name="RefreshCitationsKeptEdited" xml:space="preserve">
+    <value>Generisani citat u {0}#{1} izmenjen je u „{2}” i ostaje takav; stil daje „{3}”.</value>
+  </data>
+  <data name="RefreshCitationsKeptInsideLinked" xml:space="preserve">
+    <value>Generisani citat u {0}#{1} nalazi se u tekstu povezanog citata i ostaje „{2}”; stil daje „{3}”.</value>
+  </data>
+  <data name="RefreshCitationsKeptEmpty" xml:space="preserve">
+    <value>Stil ne daje nikakav tekst za {0}#{1}, pa ostaje kako je napisano.</value>
+  </data>
+  <data name="RefreshCitationsKeptBibliography" xml:space="preserve">
+    <value>Generisana bibliografija u {0}#{1} sadrži i nešto osim generisanih stavki, pa ostaje kako je napisana.</value>
+  </data>
+  <data name="RefreshCitationsApply" xml:space="preserve">
+    <value>Primeni osvežavanje</value>
+  </data>
+  <data name="RefreshCitationsApplied" xml:space="preserve">
+    <value>Osveženo citata i stavki bibliografije: {0}; broj dokumenata: {1}.</value>
+  </data>
+  <data name="RefreshCitationsRevisionOnly" xml:space="preserve">
+    <value>Osvežavanje menja reviziju. Izaberite dokument revizije; original i PDF su samo za čitanje.</value>
+  </data>
   <data name="RibbonBibliographySettings" xml:space="preserve">
     <value>Podešavanja bibliografije</value>
   </data>

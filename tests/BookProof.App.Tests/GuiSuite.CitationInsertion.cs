@@ -153,14 +153,22 @@ internal sealed partial class GuiSuite
             Check( Preserved( originalBook, baseline ) && studio.Session.Project.Before!.GetDocumentSource( "book.xhtml" ) == CitationInsertSource, "The Original changed" );
             studio.CloseTestSession();
 
-            var demo = StartupDemo();
-            Execute( demo, "three-way" );
-            demo.UpdateLayout();
-            var zoom = demo.Commands[ "pdf-zoom-in" ].OfType<Button>().Single();
-            ClickAt( demo, zoom.TranslatePoint( new Point( 10, 10 ), demo )!.Value );
+            var demo = PdfFocusedDemo();
             Check( demo.State.PdfFocused && AddCitationRefusal( demo ) == UiText.SelectAWritableRevisionXHTMLResourceFirst, "Add citation was offered in the read-only PDF" );
             demo.CloseTestSession();
         } );
+    }
+
+    // Issue #388 (read-only Original/PDF refuse), shared with #394: the startup demo in three-way mode with the read-only PDF focused
+    // by a click on its zoom control, so a command's refusal there is checked through the real focus.
+    private StudioWindow PdfFocusedDemo()
+    {
+        var demo = StartupDemo();
+        Execute( demo, "three-way" );
+        demo.UpdateLayout();
+        var zoom = demo.Commands[ "pdf-zoom-in" ].OfType<Button>().Single();
+        ClickAt( demo, zoom.TranslatePoint( new Point( 10, 10 ), demo )!.Value );
+        return demo;
     }
 
     // Issue #388 (native citation dialog; live rendered preview; localize UI): the composed dialog is rendered in each application

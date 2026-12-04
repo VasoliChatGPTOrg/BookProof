@@ -1994,6 +1994,15 @@ POSLE
   <data name="CitationOutsideReadingOrder" xml:space="preserve">
     <value>Ovaj dokument nije u redosledu čitanja knjige (spine), pa citat u njemu ne bi bio ni numerisan ni naveden u bibliografiji. Dodajte citat u dokument iz redosleda čitanja.</value>
   </data>
+  <data name="CitationRefreshHasNothing" xml:space="preserve">
+    <value>Knjiga nema citata u redosledu čitanja ni generisanu bibliografiju, pa nema šta da se osveži. Prvo dodajte ili povežite citate.</value>
+  </data>
+  <data name="CitationRefreshOutOfDate" xml:space="preserve">
+    <value>Knjiga ili njeni citati su izmenjeni posle pregleda osvežavanja. Ponovo pokrenite osvežavanje da biste pregledali trenutne izmene.</value>
+  </data>
+  <data name="CitationRefreshDraftPending" xml:space="preserve">
+    <value>Primenite ili odbacite nacrt dokumenta {0} pre osvežavanja citata; osvežavanje menja taj dokument.</value>
+  </data>
   <data name="CitationInsideCitation" xml:space="preserve">
     <value>Kursor je unutar teksta drugog citata. Postavite ga ispred ili iza tog citata.</value>
   </data>

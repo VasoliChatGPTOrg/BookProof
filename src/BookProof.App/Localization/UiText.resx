@@ -7281,6 +7281,69 @@ Suggestion: {4}</value>
   <data name="RibbonRefreshCitations" xml:space="preserve">
     <value>Refresh</value>
   </data>
+  <data name="RefreshCitationsTitle" xml:space="preserve">
+    <value>Refresh citations and bibliography</value>
+  </data>
+  <data name="RefreshCitationsIntro" xml:space="preserve">
+    <value>Renders the citations BookProof generated and the generated bibliography again in {0} ({1}), in the book’s current reading order, so their numbers, positions and year suffixes follow the book. Linked citation text and generated citations you edited stay as written. Nothing changes until you apply the refresh, which is one undoable edit.</value>
+  </data>
+  <data name="RefreshCitationsSummary" xml:space="preserve">
+    <value>Changes: {0}; documents: {1}.</value>
+  </data>
+  <data name="RefreshCitationsUpToDate" xml:space="preserve">
+    <value>The generated citations and bibliography already match the project style and the book’s reading order.</value>
+  </data>
+  <data name="RefreshCitationsChanges" xml:space="preserve">
+    <value>Changes</value>
+  </data>
+  <data name="RefreshCitationsCitationLocation" xml:space="preserve">
+    <value>Citation {0} · {1}#{2}</value>
+  </data>
+  <data name="RefreshCitationsEntryLocation" xml:space="preserve">
+    <value>Bibliography entry {0} · {1}#{2}</value>
+  </data>
+  <data name="RefreshCitationsLanguageLocation" xml:space="preserve">
+    <value>Bibliography language · {0}#{1}</value>
+  </data>
+  <data name="RefreshCitationsBefore" xml:space="preserve">
+    <value>Before: {0}</value>
+  </data>
+  <data name="RefreshCitationsAfter" xml:space="preserve">
+    <value>After: {0}</value>
+  </data>
+  <data name="RefreshCitationsNone" xml:space="preserve">
+    <value>(none)</value>
+  </data>
+  <data name="RefreshCitationsKept" xml:space="preserve">
+    <value>Kept as written</value>
+  </data>
+  <data name="RefreshCitationsNothingKept" xml:space="preserve">
+    <value>Every generated citation and the bibliography can be refreshed.</value>
+  </data>
+  <data name="RefreshCitationsKeptLinked" xml:space="preserve">
+    <value>Linked text at {0}#{1} stays “{2}”; the style renders “{3}”.</value>
+  </data>
+  <data name="RefreshCitationsKeptEdited" xml:space="preserve">
+    <value>The generated citation at {0}#{1} was edited to “{2}” and stays; the style renders “{3}”.</value>
+  </data>
+  <data name="RefreshCitationsKeptInsideLinked" xml:space="preserve">
+    <value>The generated citation at {0}#{1} lies inside linked citation text and stays “{2}”; the style renders “{3}”.</value>
+  </data>
+  <data name="RefreshCitationsKeptEmpty" xml:space="preserve">
+    <value>The style renders no text for {0}#{1}, which stays as written.</value>
+  </data>
+  <data name="RefreshCitationsKeptBibliography" xml:space="preserve">
+    <value>The generated bibliography at {0}#{1} holds content besides its generated entries and stays as written.</value>
+  </data>
+  <data name="RefreshCitationsApply" xml:space="preserve">
+    <value>Apply refresh</value>
+  </data>
+  <data name="RefreshCitationsApplied" xml:space="preserve">
+    <value>Refreshed citations and bibliography entries: {0}; documents: {1}.</value>
+  </data>
+  <data name="RefreshCitationsRevisionOnly" xml:space="preserve">
+    <value>Refresh changes the Revision. Select a Revision document; the Original and the PDF are read-only.</value>
+  </data>
   <data name="RibbonBibliographySettings" xml:space="preserve">
     <value>Bibliography settings</value>
   </data>

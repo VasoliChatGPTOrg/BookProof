@@ -97,14 +97,24 @@ public static partial class BibliographyGeneration
             $"<{HtmlTags.Heading2}>{XmlSyntax.EscapeText( bibliography.Heading )}</{HtmlTags.Heading2}>",
             $"<{HtmlTags.Div} {MarkupAttributes.Class}=\"{BibliographySemantics.BodyClass}\">"
         ];
-        foreach ( var entry in bibliography.Entries )
-        {
-            var id = Unique( EntryIdPrefix + Convert.ToHexStringLower( SHA256.HashData( Encoding.UTF8.GetBytes( entry.ItemId ) ).AsSpan( 0, EntryIdBytes ) ), ids );
-            lines.Add( $"<{HtmlTags.Paragraph} {MarkupAttributes.Id}=\"{id}\" {MarkupAttributes.Class}=\"{BibliographySemantics.EntryClass}\">{entry.Xhtml}</{HtmlTags.Paragraph}>" );
-        }
+        lines.AddRange( EntryParagraphs( bibliography.Entries, ids ).Select( entry => entry.Markup ) );
         lines.Add( $"</{HtmlTags.Div}>" );
         lines.Add( $"</{HtmlTags.Section}>" );
         return string.Join( "\n", lines );
+    }
+
+    /// <summary>
+    /// Each entry as its paragraph, with an ID derived from its record that no ID in <paramref name="ids"/> repeats; the IDs are
+    /// reserved there.
+    /// </summary>
+    private static IEnumerable<( string Id, CslBibliographyEntry Entry, string Markup )> EntryParagraphs( IEnumerable<CslBibliographyEntry> entries, HashSet<string> ids )
+    {
+        foreach ( var entry in entries )
+        {
+            var id = Unique( EntryIdPrefix + Convert.ToHexStringLower( SHA256.HashData( Encoding.UTF8.GetBytes( entry.ItemId ) ).AsSpan( 0, EntryIdBytes ) ), ids );
+            yield return ( id, entry,
+                $"<{HtmlTags.Paragraph} {MarkupAttributes.Id}=\"{id}\" {MarkupAttributes.Class}=\"{BibliographySemantics.EntryClass}\">{entry.Xhtml}</{HtmlTags.Paragraph}>" );
+        }
     }
 
     /// <summary>The ID, or the ID with the first free numeric suffix; the result is reserved in <paramref name="ids"/>.</summary>
