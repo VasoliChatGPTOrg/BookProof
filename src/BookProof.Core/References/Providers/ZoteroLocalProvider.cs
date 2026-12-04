@@ -49,8 +49,6 @@ public sealed class ZoteroLocalProvider : IReferenceProvider
         _endpoint = endpoint;
     }
 
-    public string Id => ZoteroItems.Provider;
-
     public async Task<ReferenceProviderState> CheckAsync( CancellationToken ct = default )
     {
         try

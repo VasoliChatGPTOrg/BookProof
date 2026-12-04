@@ -151,12 +151,15 @@ internal sealed partial class GuiSuite
         fallback.CloseTestSession();
     } );
 
+    // Issue #374: the Home quick gallery shares the Styles gallery; a focused card previews its style without editing, the
+    // preview rolls back when the gallery closes, and a chosen card applies the style. Issue #501 (TD-54): the first opening
+    // does not use the gallery's panel, so only the second opening declares it.
     private void HomeQuickStyleGallery() => Test( "The Home quick gallery previews a style without editing, rolls the preview back and applies the chosen style like the Styles gallery",
         () =>
     {
         var studio = OpenRevision( Sample( "revision.epub" ) );
         studio.SelectParagraph( studio.Session.Open( BookSide.Revision, "book.xhtml" ), 1 );
-        var ( home, expanded, panel ) = ExpandHomeStyleGallery( studio );
+        var ( home, expanded, _ ) = ExpandHomeStyleGallery( studio );
         var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
         expanded.Hide();
         Dispatcher.UIThread.RunJobs();
@@ -169,7 +172,7 @@ internal sealed partial class GuiSuite
         SelectableTextBlock Paragraph() => studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().ElementAt( 1 );
         var size = Paragraph().FontSize;
         var draft = buffer.Draft;
-        ( _, expanded, panel ) = ExpandHomeStyleGallery( studio );
+        ( _, expanded, var panel ) = ExpandHomeStyleGallery( studio );
         var heading = panel.GetLogicalDescendants().OfType<Button>().Single( card => card.Tag as string == "select-style:heading-2" );
         Check( heading.Focus(), "A gallery card cannot take the focus" );
         Dispatcher.UIThread.RunJobs();

@@ -400,10 +400,10 @@ public sealed partial class StudioWindow
     private string LiveRevisionSource( Book book, string path ) => Session.FindBuffer( BookSide.Revision, path )?.ValidPreview ?? book.GetDocumentSource( path );
 
     /// <summary>Lists every use of each style and opens the chosen one.</summary>
-    private Task ShowStyleUsageAsync() => OpenStyleUseAsync( ( book, usage ) => Dialogs.StyleUsageAsync( this, UiText.RibbonStyleUsage, usage, _selectedStyleId ) );
+    private Task ShowStyleUsageAsync() => OpenStyleUseAsync( usage => Dialogs.StyleUsageAsync( this, UiText.RibbonStyleUsage, usage, _selectedStyleId ) );
 
     /// <summary>Lists the elements that carry the selected style's class, not elements that merely look alike, and opens the chosen one.</summary>
-    private Task FindStyleInstancesAsync() => OpenStyleUseAsync( ( book, usage ) =>
+    private Task FindStyleInstancesAsync() => OpenStyleUseAsync( usage =>
     {
         var selected = usage.FirstOrDefault( entry => entry.Style.Id == _selectedStyleId ) ?? throw new BookOperationRefusedException( Core.Localization.ErrorText.TheNamedStyleNoLongerExists );
         return Dialogs.StyleUsageAsync( this, UiText.Format( UiText.StyleInstancesTitle, BookStyles.DisplayName( selected.Style ) ), [ selected ], selected.Style.Id );
@@ -414,13 +414,13 @@ public sealed partial class StudioWindow
     /// chosen document's source is rechecked after the dialog closes, because a position only holds for the source it
     /// was located in.
     /// </summary>
-    private async Task OpenStyleUseAsync( Func<Book, IReadOnlyList<StyleUsageEntry>, Task<StyleUse?>> choose )
+    private async Task OpenStyleUseAsync( Func<IReadOnlyList<StyleUsageEntry>, Task<StyleUse?>> choose )
     {
         var session = Session;
         var book = session.Project.After!;
         var sources = new Dictionary<string, string>( StringComparer.Ordinal );
         var usage = StyleUsage.Locate( book, BookStyles.Catalog( book ), path => sources[ path ] = LiveRevisionSource( book, path ) );
-        var use = await choose( book, usage );
+        var use = await choose( usage );
         if ( use is null )
             return;
         if ( _closed || !ReferenceEquals( Session, session ) || !ReferenceEquals( book, session.Project.After ) || book.FindDocument( use.Path ) is null

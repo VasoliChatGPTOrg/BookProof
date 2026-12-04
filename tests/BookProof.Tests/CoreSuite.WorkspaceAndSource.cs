@@ -108,6 +108,8 @@ internal sealed partial class CoreSuite
         } );
         // Introduced by d76ec3f5 "Freeze resource snapshots and split text projection into focused phases" (no issue
         // cited): resources expose immutable content, and revisions track every observable change across all read paths.
+        // Issue #501 (TD-54): the step that wrote to an array from ToArray and never read it is removed; ToArray always
+        // returns a new array, so that write could not reach the resource.
         await Test( "Resources expose immutable content and revisions track observable changes across every read path",
             () =>
         {
@@ -117,8 +119,6 @@ internal sealed partial class CoreSuite
             var original = resources[ "asset.bin" ];
             var snapshot = resources.Snapshot();
             input[ 0 ] = 99;
-            var copy = original.ToArray();
-            copy[ 1 ] = 99;
             Check( original.SequenceEqual( new byte[] { 1, 2, 3 } ) && resources.Revision == 1 );
             var reads = new[]
             {

@@ -4,6 +4,11 @@ internal sealed partial class CoreSuite
 {
     private async Task Projections()
     {
+        // Introduced by d76ec3f5 "Freeze resource snapshots and split text projection into focused phases" (no issue
+        // cited): every phase keeps the text offsets, styles, page markers and referenced-first note order for each
+        // comparison option. Issue #501 (TD-54) removed the inline annotation list, which nothing has read since the
+        // MainWindow that drew it was retired (502a5459); page markers and note references stay covered by
+        // ReferencePages and ReferencePositions below.
         await Test( "Projection phases preserve offsets styles pages and referenced-first note order across every option",
             async () =>
         {
@@ -34,7 +39,6 @@ internal sealed partial class CoreSuite
                 var scalars = projection.Tokens.Where( token => token.Value == "😀" ).ToArray();
                 Check( scalars.Length == ( scope == TextScope.All ? 2 : 1 ) && scalars.All( token => token.Length == 2 ) );
                 Check( projection.ReferencePages.Count == 2 && projection.ReferencePages.Values.All( page => page is { Label: "7", Position: 4 } ) );
-                Check( projection.Annotations.Count == ( scope == TextScope.Footnotes ? 0 : 3 ) );
                 if ( scope != TextScope.Footnotes )
                 {
                     Check( projection.Segments.Any( segment => segment.Node.Data == "A\u0301" && segment.Style.Bold && segment.Start == 0 && segment.Length == 2 ) );

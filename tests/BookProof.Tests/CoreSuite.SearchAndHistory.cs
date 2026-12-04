@@ -100,6 +100,8 @@ internal sealed partial class CoreSuite
         } );
         // Introduced by 9a41013f "Add explicit Unicode case word and bounded regex search options" (no issue cited): find
         // options keep Unicode distinctions and bound literal, whole-word, regex and zero-length matching.
+        // Issue #501 (TD-54): rendered search gets no resources, so it is given the empty map instead of a dictionary
+        // that nothing fills.
         await Test( "Find options preserve Unicode distinctions and bound literal whole-word regex and zero-length matching",
             () =>
         {
@@ -137,7 +139,7 @@ internal sealed partial class CoreSuite
                 Source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>Č<em>aj</em> čajnik</p></body></html>",
                 RequireXhtml = true
             };
-            var resources = new Dictionary<BookSide, IReadOnlyDictionary<string, ImmutableArray<byte>>>();
+            var resources = ImmutableDictionary<BookSide, IReadOnlyDictionary<string, ImmutableArray<byte>>>.Empty;
             var rendered = SourceSearch.FindRendered( new[] { html }, "čaj", resources, options: new( WholeWord: true ) );
             Check( rendered.Matches.Count == 1 && rendered.Matches[ 0 ].Length > 3 );
             var caret = SourceSearch.FindRendered( new[] { html }, "(?=Čaj)", resources, options: new( MatchCase: true, UseRegex: true ) );
@@ -295,13 +297,15 @@ internal sealed partial class CoreSuite
         } );
         // Introduced by 2006166f "Preserve inline source structure during rendered text replacement" (no issue cited):
         // replacement refuses generated gaps, cross-file ranges, partial scalars and unsupported regex substitutions.
+        // Issue #501 (TD-54): rendered search gets no resources, so it is given the empty map instead of a dictionary
+        // that nothing fills.
         await Test( "Replacement refuses generated gaps cross-file ranges partial scalars and unsupported regex substitutions",
             async () =>
         {
             var ( _, session, buffer ) = await RevisionDocumentSession();
             const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>Needle &amp; &#x1F600; 😀</p><p>Next</p></body></html>";
             session.UpdateDraft( buffer, source );
-            var resources = new Dictionary<BookSide, IReadOnlyDictionary<string, ImmutableArray<byte>>>();
+            var resources = ImmutableDictionary<BookSide, IReadOnlyDictionary<string, ImmutableArray<byte>>>.Empty;
             SourceSearchInput Input() => new( BookSide.Revision, buffer.Path, buffer.Draft, false )
             {
                 RequireXhtml = true

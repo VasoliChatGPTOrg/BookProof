@@ -9,7 +9,7 @@ public sealed record FootnoteEdit( string Label, string Text, string Backlink = 
 public sealed record SourceFootnoteTarget( bool Existing, string ReferencePath, string NotePath, string Label, string Text, string Backlink, int References );
 
 /// <summary>What removing one note reference does: the note body goes only when no other reference still needs it.</summary>
-public sealed record SourceFootnoteRemoval( string ReferencePath, string NotePath, string Label, string Text, int RemainingReferences )
+public sealed record SourceFootnoteRemoval( string NotePath, string Label, string Text, int RemainingReferences )
 {
     public bool RemovesBody => RemainingReferences == 0;
 }
@@ -52,7 +52,7 @@ public static class SourceFootnotes
     {
         var context = Required( found );
         var ( reference, body, backlinks ) = Contents( sources, context );
-        return new SourceFootnoteRemoval( context.Reference.Path, context.Body.Path, reference.Value, BodyText( body, backlinks ), context.Incoming.Length - 1 );
+        return new SourceFootnoteRemoval( context.Body.Path, reference.Value, BodyText( body, backlinks ), context.Incoming.Length - 1 );
     },
             ct );
 

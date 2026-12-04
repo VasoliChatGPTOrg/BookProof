@@ -2,7 +2,7 @@ namespace Vipl.BookProof.App.Commands;
 
 internal enum RibbonEligibility
 {
-    Always, Book, Revision, Editable, Selection, Comparison, Table, Image, Footnote
+    Book, Revision, Editable, Selection, Comparison, Table, Image, Footnote
 }
 
 internal sealed record RibbonGap( string Id, string Title, string Category, RibbonEligibility Eligibility, int Issue );

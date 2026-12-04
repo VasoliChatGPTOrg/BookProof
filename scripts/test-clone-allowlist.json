@@ -216,11 +216,6 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
-    "tokens": 54,
-    "code": "; studio . DialogAnswers . Presentation = ( paper , zoom ) => Task . FromResult < PresentationChoice ? > ( new ( new ( ) { Width = L , Height = L , Top = L , Bottom = L , Left = L , Right = L , FitToPane = false"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
     "tokens": 45,
     "code": "= studio . EditorHost . GetVisualDescendants ( ) . OfType < DocumentFlowPanel > ( ) . Single ( f => f . Children . Any ( c => c . Tag is DocumentLocation { Side : BookSide . Revision } ) ) ; Check ("
   },
@@ -391,11 +386,6 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
-    "tokens": 54,
-    "code": "; studio . DialogAnswers . Presentation = ( paper , zoom ) => Task . FromResult < PresentationChoice ? > ( new ( new ( ) { Width = L , Height = L , Top = L , Bottom = L , Left = L , Right = L , FitToPane = false"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
     "tokens": 40,
     "code": ") ; var projectPath = Path . Combine ( temp , L ) ; Pump ( studio . SaveProjectToAsync ( projectPath ) ) ; Pump ( studio . LoadProjectLiveAsync ( projectPath ) ) ; Check ( studio . State ."
   },
@@ -463,11 +453,6 @@
     "path": "tests/BookProof.App.Tests/GuiSuite.FileCommands.cs",
     "tokens": 49,
     "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( L ) ; var book = NavigationBook ( ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , book ) ) ; var"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.FileCommands.cs",
-    "tokens": 41,
-    "code": ") ; var first = studio . Session . Open ( BookSide . Revision , L ) ; var second = studio . Session . Open ( BookSide . Revision , L ) ; var valid = first . Draft ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FileCommands.cs",
@@ -551,8 +536,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FindAndHistory.cs",
-    "tokens": 110,
-    "code": "studio . SearchCommandsFor ( L ) . Single ( ) . DisabledReason is not null ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( L ) ; var book = NavigationBook ( ) ; var bytes = Snapshot ( book ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , book ) ) ; var first = studio . Session . Open ( BookSide . Revision , L ) ; var second = studio . Session . Open ( BookSide . Revision , L ) ; var valid = first . Draft ;"
+    "tokens": 104,
+    "code": "studio . SearchCommandsFor ( L ) . Single ( ) . DisabledReason is not null ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( L ) ; var book = NavigationBook ( ) ; var bytes = Snapshot ( book ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , book ) ) ; var first = studio . Session . Open ( BookSide . Revision , L ) ; var second = studio . Session . Open ( BookSide . Revision , L ) ; var"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FindAndHistory.cs",

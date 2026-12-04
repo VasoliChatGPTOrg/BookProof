@@ -6,7 +6,7 @@ internal enum WorkKind
 }
 
 /// <summary>A long operation the status bar reports, with what cancels it.</summary>
-internal sealed record WorkActivity( WorkKind Kind, string Label, Action Cancel );
+internal sealed record WorkActivity( string Label, Action Cancel );
 
 /// <summary>
 /// The long operations the status bar reports and cancels. Each kind reports only its newest run: a run that a newer one
@@ -28,7 +28,7 @@ internal sealed class WorkProgress
     internal IDisposable Begin( WorkKind kind, string label, Action cancel )
     {
         var run = ++ _runs;
-        _running[ kind ] = ( run, new( kind, label, cancel ) );
+        _running[ kind ] = ( run, new( label, cancel ) );
         Changed?.Invoke();
         return new Report( this, kind, run );
     }

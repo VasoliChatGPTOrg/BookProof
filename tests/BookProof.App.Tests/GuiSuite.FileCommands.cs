@@ -298,6 +298,7 @@ internal sealed partial class GuiSuite
         } );
         // Introduced by 0ef5d224 "Open guarded source errors when Save or Export is blocked" (no issue cited): blocked Save
         // and Export navigate to inactive invalid drafts without applying source or writing files.
+        // Issue #501 (TD-54): the first document's draft before the change was never read, so it is no longer kept.
         Test( "Blocked Save and Export navigate inactive invalid drafts without applying any source or writing files",
             () =>
         {
@@ -307,7 +308,6 @@ internal sealed partial class GuiSuite
             var bytes = Snapshot( book );
             var first = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var second = studio.Session.Open( BookSide.Revision, "second.xhtml" );
-            var valid = first.Draft;
             studio.Session.UpdateDraft( first, first.Draft + "<!-- valid pending draft -->" );
             const string bad = "<html xmlns='http://www.w3.org/1999/xhtml'>\r\n<head/><body><p>Č😀</wrong></body></html>";
             studio.Session.UpdateDraft( second, bad );

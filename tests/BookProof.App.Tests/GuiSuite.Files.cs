@@ -11,6 +11,9 @@ internal sealed partial class GuiSuite
 
     private void FileStructureChecks()
     {
+        // Issue #39 (EPUB-03): adding, renaming, removing and reordering files are explicit undoable operations that update the
+        // manifest, spine and internal references atomically. Issue #501 (TD-54): the answer for the added document does not
+        // inspect the request, so it is a discard.
         Test( "Book renames, reorders and adds revision documents with their links, refuses removing a linked file, follows the active document and undoes each step",
             () =>
         {
@@ -47,7 +50,7 @@ internal sealed partial class GuiSuite
             Check( Spine().SequenceEqual( new[] { "chapter-two.xhtml", "book.xhtml" } ), "The document did not move earlier in the spine" );
 
             Select( "chapter-two.xhtml" );
-            studio.DialogAnswers.FileName = request => Task.FromResult<FileNameChoice?>( new( "appendix.xhtml", "Appendix" ) );
+            studio.DialogAnswers.FileName = _ => Task.FromResult<FileNameChoice?>( new( "appendix.xhtml", "Appendix" ) );
             Execute( studio, "file-add-document" );
             Check( Spine().SequenceEqual( new[] { "chapter-two.xhtml", "appendix.xhtml", "book.xhtml" } ) && studio.State.ActivePath == "appendix.xhtml"
                 && studio.Session.Project.After!.GetDocumentSource( "appendix.xhtml" ).Contains( "<h1>Appendix</h1>", StringComparison.Ordinal ),

@@ -34,7 +34,7 @@ public static partial class PageList
     {
         var path = TableOfContents.NavigationPath( book ) ?? throw new InvalidDataException( ErrorText.ThisEPUBHasNoNavigationDocument );
         var source = book.GetDocumentSource( path );
-        var ( nav, list, items ) = Parse( source );
+        var ( nav, _, items ) = Parse( source );
         return new( path, source, nav is not null, [ .. items.Select( item => Entry( source, item ) ) ] );
     }
 

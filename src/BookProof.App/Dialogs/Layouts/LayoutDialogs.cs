@@ -81,7 +81,7 @@ internal sealed class ManageLayoutsDialog : StudioDialog
             note.Text = _layouts.IsEmpty ? UiText.NoSavedLayouts : UiText.ManageLayoutsHelp;
         }
 
-        Button rename = null!, duplicate = null!, delete = null!;
+        Button rename, duplicate, delete;
         void Update()
         {
             var selected = Selected();

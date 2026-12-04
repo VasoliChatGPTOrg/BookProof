@@ -515,6 +515,10 @@ internal sealed partial class GuiSuite
             Check( studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[] { "second.xhtml", "book.xhtml" } ) && studio.State.ActivePath == "book.xhtml" && ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && !studio.Session.HasDrafts );
             studio.CloseTestSession();
         } );
+        // Introduced by ce1b8628 "Reorder source tabs by drag keyboard and context commands" (no issue cited):
+        // reopening a tab restores its cached selection and keeps unrelated drafts, and reordered tab groups persist
+        // independently. Issue #501 (TD-54): the view state read before the tab closed was never checked, so it is no
+        // longer read.
         Test( "Document tab opening restores cached selection keeps unrelated drafts and persists independent reordered groups",
             () =>
         {
@@ -522,7 +526,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "current-html", "view-code" );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Select( 12, 5 );
-            var selected = studio.State.ViewFor( BookSide.Revision, "book.xhtml" );
             Pump( studio.CloseDocumentTabAsync( new( BookSide.Revision, "book.xhtml" ) ) );
             var sibling = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             studio.Session.UpdateDraft( sibling, "<invalid" );
@@ -546,12 +549,15 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        // Introduced by ceed3ee5 "Add safe document tab closing and retained empty workspaces" (no issue cited): close
+        // controls keep the full source identity and close inactive clean tabs without changing the active draft.
+        // Issue #501 (TD-54): the arranged Code editor is not read, so it is a discard.
         Test( "Document close controls retain full source identity and close inactive clean tabs without changing the active draft",
             () =>
         {
             var ( studio, original, bytes ) = OpenNavigationBooks( "edit" );
             Execute( studio, "mode-edit", "current-html", "view-code" );
-            var ( buffer, editor, draft ) = ArrangeCodeDraft( studio, "book.xhtml", "<!-- keep active draft -->", 12, 4 );
+            var ( buffer, _, draft ) = ArrangeCodeDraft( studio, "book.xhtml", "<!-- keep active draft -->", 12, 4 );
             var prompts = 0;
             studio.Answers.CloseDocument = _ =>
                     {

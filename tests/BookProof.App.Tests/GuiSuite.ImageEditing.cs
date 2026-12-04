@@ -21,6 +21,7 @@ internal sealed partial class GuiSuite
         }
         // Introduced by f3a1882a "Import image resources and edit accessible XHTML image properties" (no issue cited):
         // image commands protect the Original, invalid drafts and profiles, and a refused import leaks no resources.
+        // Issue #501 (TD-54): the refusing Code editor is not read, so it is a discard.
         Test( "Image commands protect Original invalid drafts and profiles without leaking resources from refused imports",
             () =>
         {
@@ -29,7 +30,7 @@ internal sealed partial class GuiSuite
             var baseline = Snapshot( original );
             Pump( studio.LoadBookAsync( BookSide.Original, original ) );
             studio.DialogAnswers.Image = _ => throw new CheckFailedException( "A protected source must not open the image editor" );
-            var ( code, buffer, before, profile ) = RefuseOriginalAndInvalidDraft( studio, new( "insert-image", NoElementsAllowed, AlphaOffset: 0, Focus: false, RequireError: false ) );
+            var ( _, buffer, before, profile ) = RefuseOriginalAndInvalidDraft( studio, new( "insert-image", NoElementsAllowed, AlphaOffset: 0, Focus: false, RequireError: false ) );
             var resources = studio.Session.Project.After!.Resources.Count;
             studio.DialogAnswers.Image = request =>
             {

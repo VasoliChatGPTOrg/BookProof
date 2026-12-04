@@ -133,7 +133,7 @@ internal static partial class StyleOptimizationSafety
                 if ( declaration.SelectorText.IndexOfAny( [ ':', '\\' ] ) >= 0
                     || NamespacedAttributeSelector().IsMatch( declaration.SelectorText )
                     || declaration.SelectorText.Contains( layer.Catalog.ScopeClass, StringComparison.Ordinal )
-                    || declaration.Rules.Length > 0 || !SafeProperties( declaration.Style, body ) )
+                    || declaration.Rules.Length > 0 || !SafeProperties( declaration.Style ) )
                     return false;
                 if ( local && declaration.SelectorText.Split( ',' ).Any( selector =>
                     selector.Trim().Any( char.IsWhiteSpace ) || selector.IndexOfAny( [ '>', '+', '~', '[', ']' ] ) >= 0 ) )
@@ -147,17 +147,17 @@ internal static partial class StyleOptimizationSafety
             if ( element.GetAttribute( MarkupAttributes.Style ) is not { Length: > 0 } inline )
                 continue;
             var rules = parser.ParseStyleSheet( "* {" + inline + "}" ).Rules;
-            if ( rules.Length != 1 || rules[ 0 ] is not ICssStyleRule inlineRule || !SafeProperties( inlineRule.Style, body ) )
+            if ( rules.Length != 1 || rules[ 0 ] is not ICssStyleRule inlineRule || !SafeProperties( inlineRule.Style ) )
                 return false;
         }
         return true;
     }
 
     /// <summary>
-    /// Every declaration names an allowed property with a value the appearance proof can compare. The body's computed style holds
-    /// only values the cascade sets on it, so it cannot tell whether a property is supported.
+    /// Every declaration names an allowed property with a value the appearance proof can compare. The body's computed style is
+    /// not consulted: it holds only values the cascade sets on it, so it cannot tell whether a property is supported.
     /// </summary>
-    private static bool SafeProperties( ICssStyleDeclaration style, IElement body ) => style.All( property =>
+    private static bool SafeProperties( ICssStyleDeclaration style ) => style.All( property =>
         Properties.Contains( property.Name )
         && ( !property.Value.Contains( '(' ) || property.Name is CssProperties.Color or CssProperties.BackgroundColor
             && CssRules.BasicColorFunctions.Any( function => property.Value.StartsWith( function, StringComparison.OrdinalIgnoreCase ) )

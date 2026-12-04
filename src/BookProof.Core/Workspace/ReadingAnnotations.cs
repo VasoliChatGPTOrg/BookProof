@@ -37,7 +37,7 @@ public sealed record AnnotationDisplay( bool Shown = true, AnnotationMargin Marg
 }
 
 /// <summary>The part of an annotation shown in one Design block, as offsets in the block's text.</summary>
-public readonly record struct AnnotationSpan( ReadingAnnotation Annotation, BookmarkState State, int BlockIndex, int Start, int End );
+public readonly record struct AnnotationSpan( ReadingAnnotation Annotation, int BlockIndex, int Start, int End );
 
 /// <summary>Creates, finds, edits and maintains reading annotations without touching the book.</summary>
 public static class ReadingAnnotations
@@ -95,7 +95,7 @@ public static class ReadingAnnotations
                 var to = block == last ? end.TextOffset : model.Blocks[ block ].TextContent.Length;
                 if ( to > from )
                 {
-                    yield return new( annotation, place.State, block, from, to );
+                    yield return new( annotation, block, from, to );
                 }
             }
         }

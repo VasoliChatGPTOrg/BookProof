@@ -114,8 +114,6 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
     public Func<CitationLinkTarget, IReadOnlyList<BibliographicItem>, Task<CitationItem[]?>>? CitationLink { get; set; }
     public Func<IReadOnlyList<AccessibilityFinding>, Task<AccessibilityFinding?>>? AccessibilityFindings { get; set; }
     public Func<string, string?, string, Task<AnnotationNoteChoice?>>? AnnotationNote { get; set; }
-    public Func<CitationOccurrence, IReadOnlyList<BibliographicItem>, Task<CitationItem[]?>>? CitationEdit { get; set; }
-    public Func<IReadOnlyDictionary<CitationUnlinkScope, ImmutableArray<CitationOccurrence>>, CitationUnlinkScope, Task<CitationUnlinkScope?>>? UnlinkCitations { get; set; }
 
     public Func<IReadOnlyList<ViewChoice<string>>, Task<string?>>? BookPalette { get; set; }
 
@@ -139,10 +137,10 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
         => CitationLink?.Invoke( target, records ) ?? _native.CitationLinkAsync( owner, target, records );
 
     public Task<CitationItem[]?> CitationEditAsync( Window owner, CitationOccurrence occurrence, IReadOnlyList<BibliographicItem> records )
-        => CitationEdit?.Invoke( occurrence, records ) ?? _native.CitationEditAsync( owner, occurrence, records );
+        => _native.CitationEditAsync( owner, occurrence, records );
 
     public Task<CitationUnlinkScope?> UnlinkCitationsAsync( Window owner, IReadOnlyDictionary<CitationUnlinkScope, ImmutableArray<CitationOccurrence>> scopes, CitationUnlinkScope initial )
-        => UnlinkCitations?.Invoke( scopes, initial ) ?? _native.UnlinkCitationsAsync( owner, scopes, initial );
+        => _native.UnlinkCitationsAsync( owner, scopes, initial );
 
     public Task<string?> CrossReferenceAsync( Window owner, IReadOnlyList<CrossReferenceTarget> targets )
         => CrossReference?.Invoke( targets ) ?? _native.CrossReferenceAsync( owner, targets );

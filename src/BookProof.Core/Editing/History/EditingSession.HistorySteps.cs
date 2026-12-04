@@ -21,7 +21,6 @@ public sealed partial class EditingSession
         DescribeHistory( active, true ),
         _history.UndoCount,
         _history.RedoCount,
-        HistoryCount,
         HistoryBytes,
         TrimmedHistoryCount,
         [ .. Buffers

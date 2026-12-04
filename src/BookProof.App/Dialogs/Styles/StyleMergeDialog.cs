@@ -28,7 +28,7 @@ internal sealed class StyleMergeDialog : StyleCatalogDialog
         var status = Register( "StyleMergeStatus", StudioControls.WrappedText( "" ) );
         var merge = PrimaryButton( UiText.StyleMergeAction, () => _choice );
         Register( "StyleMergeMerge", merge );
-        CheckBox[] boxes = [];
+        CheckBox[] boxes;
         void Refresh()
         {
             _choice = null;

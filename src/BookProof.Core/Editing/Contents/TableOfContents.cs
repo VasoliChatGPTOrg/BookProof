@@ -15,11 +15,11 @@ public sealed record TocEntry( string Label, string Href, int Depth, int? Origin
 public sealed record TocForm( string NavigationPath, string Source, ImmutableArray<TocEntry> Entries );
 
 /// <summary>
-/// An entry with the document it leads to, that document's position in the spine, whether it comes before the
-/// previous entry in reading order, and the problem that keeps it from being applied. A problem the table already
-/// had for the same target does not block an unrelated change.
+/// An entry with the spine position of the document it leads to, whether it comes before the previous entry in
+/// reading order, and the problem that keeps it from being applied. A problem the table already had for the same
+/// target does not block an unrelated change.
 /// </summary>
-public sealed record TocRow( TocEntry Entry, string? Path, int? SpineIndex, bool BeforePreviousInSpine, string? Problem, bool Blocking );
+public sealed record TocRow( TocEntry Entry, int? SpineIndex, bool BeforePreviousInSpine, string? Problem, bool Blocking );
 
 /// <summary>A proposed table of contents and the headings it could not link to, which have no ID.</summary>
 public sealed record TocGeneration( ImmutableArray<TocEntry> Entries, ImmutableArray<string> Skipped );
@@ -189,19 +189,19 @@ public static partial class TableOfContents
         for ( var index = 0; index < entries.Count; index ++ )
         {
             var entry = entries[ index ];
-            var ( path, spine, problem ) = Target( book, paths, navigationPath, entry );
+            var ( spine, problem ) = Target( book, paths, navigationPath, entry );
             problem = entry.Label.Trim().Length == 0 ? ErrorText.EnterATableOfContentsLabel
                 : entry.Depth < 0 || entry.Depth > ( index == 0 ? 0 : entries[ index - 1 ].Depth + 1 ) ? ErrorText.TableOfContentsEntrySkipsALevel
                 : problem;
-            yield return new( entry, path, spine, spine < previous, problem, false );
+            yield return new( entry, spine, spine < previous, problem, false );
             previous = spine ?? previous;
         }
     }
 
-    private static ( string? Path, int? Spine, string? Problem ) Target( Book book, IReadOnlySet<string> paths, string navigationPath, TocEntry entry )
+    private static ( int? Spine, string? Problem ) Target( Book book, IReadOnlySet<string> paths, string navigationPath, TocEntry entry )
     {
         if ( entry.Href.Trim().Length == 0 )
-            return ( null, null, ErrorText.EnterATableOfContentsTarget );
+            return ( null, ErrorText.EnterATableOfContentsTarget );
         LocalSourceTarget target;
         try
         {
@@ -209,17 +209,17 @@ public static partial class TableOfContents
         }
         catch ( InvalidDataException error )
         {
-            return ( null, null, error.Message );
+            return ( null, error.Message );
         }
 
         var spine = book.Documents.Select( document => document.Path ).ToList().IndexOf( target.Path );
         if ( book.FindDocument( target.Path ) is not { } document )
-            return ( target.Path, null, ErrorText.Format( ErrorText.TableOfContentsTargetIsNotADocument, target.Path ) );
+            return ( null, ErrorText.Format( ErrorText.TableOfContentsTargetIsNotADocument, target.Path ) );
         if ( spine < 0 )
-            return ( target.Path, null, ErrorText.Format( ErrorText.TableOfContentsTargetIsNotInTheSpine, target.Path ) );
+            return ( null, ErrorText.Format( ErrorText.TableOfContentsTargetIsNotInTheSpine, target.Path ) );
         if ( target.Fragment is { } fragment && document.Dom.GetElementById( fragment ) is null )
-            return ( target.Path, spine + 1, ErrorText.Format( ErrorText.TableOfContentsFragmentIsMissing, fragment, target.Path ) );
-        return ( target.Path, spine + 1, null );
+            return ( spine + 1, ErrorText.Format( ErrorText.TableOfContentsFragmentIsMissing, fragment, target.Path ) );
+        return ( spine + 1, null );
     }
 
     /// <summary>The toc nav's top-level list and its entries in document order.</summary>

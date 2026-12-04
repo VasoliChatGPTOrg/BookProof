@@ -209,7 +209,7 @@ public sealed partial class DockWorkspace
     public void RestoreProjectSelections( WorkspaceDockingState? saved )
     {
         var state = WorkspaceDockingState.Normalize( saved );
-        foreach ( var ( region, id ) in state.Selected )
+        foreach ( var id in state.Selected.Values )
         {
             if ( _panes.TryGetValue( id, out var pane ) && pane.Tab?.IsVisible == true && !IsFloating( id ) )
             {

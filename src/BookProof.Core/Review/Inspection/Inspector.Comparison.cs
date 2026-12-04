@@ -185,6 +185,4 @@ public static partial class Inspector
 
     private static string Clip( string value ) => ExcerptWhitespace().Replace( value, " " ).Trim() is var t && t.Length > MaximumInspectionExcerpt
         ? t[ .. MaximumInspectionExcerpt ] + "…" : t;
-
-    private static string Normalize( string value ) => ExcerptWhitespace().Replace( value, " " ).Trim().Normalize();
 }

@@ -514,29 +514,6 @@ public sealed partial class StudioWindow : Window
             ? UiText.Format( UiText.CommandTipWithShortcut, label, shortcut )
             : label;
 
-    private Menu Menu( string title, params ( string Label, string Id )[] entries )
-    {
-        var parent = new MenuItem
-        {
-            Header = title + " ▾"
-        };
-        foreach ( var ( label, id ) in entries )
-        {
-            var item = new MenuItem
-            {
-                Header = label,
-                Tag = id
-            };
-            parent.Items.Add( item );
-            Track( id, item );
-        }
-        return new Menu
-        {
-            Items = { parent },
-            VerticalAlignment = VerticalAlignment.Center
-        };
-    }
-
     private void Track( string id, Control control )
     {
         if ( !Commands.TryGetValue( id, out var list ) )

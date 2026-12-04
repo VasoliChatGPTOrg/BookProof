@@ -37,7 +37,7 @@ public static class SourceTables
             return Merge( tree, anchor, active, profile, ct );
         var context = Find( tree, anchor, active, ct );
         if ( edit.Operation == TableOperation.Insert )
-            return Insert( tree, anchor, active, edit, null, profile, ct );
+            return Insert( tree, InsertionCaret( anchor, active ), edit, null, profile, ct );
         if ( context is null )
         {
             throw new InvalidDataException( ErrorText.SelectTableCellFirst );
@@ -129,17 +129,20 @@ public static class SourceTables
     public static SourceStructureResult InsertRows( string source, int anchor, int active, ClipboardTable table, bool headerRow, ValidationProfile profile, CancellationToken ct = default )
     {
         using var tree = OpenTree( source, anchor, active, profile, ct );
-        return Insert( tree, anchor, active, new( TableOperation.Insert, table.Rows.Length, table.Columns, "", headerRow ), table, profile, ct );
+        return Insert( tree, InsertionCaret( anchor, active ), new( TableOperation.Insert, table.Rows.Length, table.Columns, "", headerRow ), table, profile, ct );
     }
 
-    private static SourceStructureResult Insert( XhtmlSourceEdit tree, int anchor, int active, TableEdit edit, ClipboardTable? contents, ValidationProfile profile, CancellationToken ct )
+    /// <summary>The caret a new table follows; a table is never inserted over a selection.</summary>
+    private static int InsertionCaret( int anchor, int active ) => anchor == active ? anchor : throw new InvalidDataException( ErrorText.TableCreationRangeInvalid );
+
+    private static SourceStructureResult Insert( XhtmlSourceEdit tree, int caret, TableEdit edit, ClipboardTable? contents, ValidationProfile profile, CancellationToken ct )
     {
-        if ( anchor != active || edit.Rows < 1 || edit.Columns < 1 || edit.Rows > TableGeometry.MaximumRows || edit.Columns > TableGeometry.MaximumColumnSpan ||
+        if ( edit.Rows < 1 || edit.Columns < 1 || edit.Rows > TableGeometry.MaximumRows || edit.Columns > TableGeometry.MaximumColumnSpan ||
             ( long ) edit.Rows * edit.Columns > TableGeometry.MaximumGridSlots )
         {
             throw new InvalidDataException( ErrorText.TableCreationRangeInvalid );
         }
-        var block = tree.Document.Descendants().Where( element => XhtmlSourceEdit.Span( element ) is { InBody: true } span && span.Start <= anchor && span.End > anchor &&
+        var block = tree.Document.Descendants().Where( element => XhtmlSourceEdit.Span( element ) is { InBody: true } span && span.Start <= caret && span.End > caret &&
             ( HtmlGrammar.StyleBlocks.Contains( element.Name.LocalName ) || TableGrid.Is( element, HtmlTags.Table ) ) )
             .MinBy( element => XhtmlSourceEdit.Span( element ).End - XhtmlSourceEdit.Span( element ).Start );
         if ( block?.Parent is not { } parent || parent.Name.NamespaceName != XmlNamespaces.Xhtml ||

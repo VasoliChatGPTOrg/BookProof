@@ -3,7 +3,7 @@ using Avalonia.Controls.Templates;
 namespace Vipl.BookProof.App.Dialogs.Comparison;
 
 /// <summary>One displayed row of a source comparison: a line of each side, or one line with its kind when inline.</summary>
-internal sealed record SourceComparisonRow( SourceDiffLine? Before, SourceDiffLine? After, int Line )
+internal sealed record SourceComparisonRow( SourceDiffLine? Before, SourceDiffLine? After )
 {
     public bool Changed => Before?.Kind is SourceLineKind.Removed || After?.Kind is SourceLineKind.Added;
 }
@@ -16,7 +16,7 @@ internal sealed class SourceComparisonDialog : StudioDialog
 {
     private readonly ImmutableArray<SourceFileComparison> _files;
     private readonly ComboBox _file;
-    private readonly RadioButton _sideBySide, _inline;
+    private readonly RadioButton _sideBySide;
     private readonly ListBox _rows;
     private readonly TextBlock _position;
 
@@ -38,7 +38,7 @@ internal sealed class SourceComparisonDialog : StudioDialog
             GroupName = "SourceComparisonView",
             IsChecked = true
         } );
-        _inline = Register( "SourceComparisonInline", new RadioButton
+        var inline = Register( "SourceComparisonInline", new RadioButton
         {
             Content = UiText.InlineView,
             GroupName = "SourceComparisonView"
@@ -59,7 +59,7 @@ internal sealed class SourceComparisonDialog : StudioDialog
                 WrappedText( UiText.SourceComparisonExplanation ),
                 _file,
                 StudioControls.Row( _sideBySide,
-                    _inline,
+                    inline,
                     ActionButton( "SourceComparisonPreviousFile", UiText.PreviousFile, () => MoveFile( - 1 ) ),
                     ActionButton( "SourceComparisonNextFile", UiText.NextFile, () => MoveFile( 1 ) ),
                     ActionButton( "SourceComparisonPreviousChange", UiText.PreviousChange, () => MoveChange( - 1 ) ),
@@ -94,7 +94,7 @@ internal sealed class SourceComparisonDialog : StudioDialog
         }
 
         var sideBySide = _sideBySide.IsChecked == true;
-        Rows = sideBySide ? SideBySide( file.Lines ) : [ .. file.Lines.Select( ( line, index ) => new SourceComparisonRow( line.Kind == SourceLineKind.Added ? null : line, line.Kind == SourceLineKind.Removed ? null : line, index ) ) ];
+        Rows = sideBySide ? SideBySide( file.Lines ) : [ .. file.Lines.Select( line => new SourceComparisonRow( line.Kind == SourceLineKind.Added ? null : line, line.Kind == SourceLineKind.Removed ? null : line ) ) ];
         _rows.ItemTemplate = new FuncDataTemplate<SourceComparisonRow?>( ( row, _ ) => row is null ? new TextBlock() : sideBySide ? SideBySideRow( row ) : InlineRow( row ) );
         _rows.ItemsSource = Rows;
         MoveChange( 0 );
@@ -108,7 +108,7 @@ internal sealed class SourceComparisonDialog : StudioDialog
         {
             if ( lines[ index ].Kind == SourceLineKind.Same )
             {
-                rows.Add( new( lines[ index ], lines[ index ], index ) );
+                rows.Add( new( lines[ index ], lines[ index ] ) );
                 index ++;
                 continue;
             }
@@ -117,7 +117,7 @@ internal sealed class SourceComparisonDialog : StudioDialog
             var added = lines.Skip( index + removed.Length ).TakeWhile( line => line.Kind == SourceLineKind.Added ).ToArray();
             for ( var pair = 0; pair < Math.Max( removed.Length, added.Length ); pair ++ )
             {
-                rows.Add( new( pair < removed.Length ? removed[ pair ] : null, pair < added.Length ? added[ pair ] : null, index + pair ) );
+                rows.Add( new( pair < removed.Length ? removed[ pair ] : null, pair < added.Length ? added[ pair ] : null ) );
             }
 
             index += removed.Length + added.Length;

@@ -118,6 +118,9 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        // Issue #251: Remove unused styles offers only unreferenced user styles and removes the approved ones in one undoable
+        // step, keeping styles with uncertain references unless approved. Issue #501 (TD-54): the answer that does not inspect
+        // the offer takes it as a discard.
         Test( "Remove unused styles removes only approved unreferenced user styles in one undoable step and keeps uncertain ones unless approved",
             () =>
         {
@@ -146,7 +149,7 @@ internal sealed partial class GuiSuite
                 "Remove unused styles did not offer exactly the unreferenced user styles" );
             Check( Preserved( book, baseline ) && studio.Session.HistoryCount == undoDepth, "Cancelling the removal changed the book or its history" );
 
-            studio.DialogAnswers.UnusedStyles = unused => Task.FromResult<UnusedStyleRemoval?>( new( [ spare.Id ], false ) );
+            studio.DialogAnswers.UnusedStyles = _ => Task.FromResult<UnusedStyleRemoval?>( new( [ spare.Id ], false ) );
             Execute( studio, "remove-unused-styles" );
             var catalog = BookStyles.Catalog( studio.Session.Project.After! ).Select( style => style.Id ).ToArray();
             Check( !catalog.Contains( spare.Id ) && catalog.Contains( other.Id ) && catalog.Contains( used.Id ) && studio.Session.HistoryCount == undoDepth + 1
@@ -158,6 +161,8 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        // Issue #251: resources with uncertain references are named, and every style is kept unless the removal is approved.
+        // Issue #501 (TD-54): the approving answer does not inspect the offer, so it is a discard.
         Test( "Remove unused styles names resources with uncertain references and preserves every style unless the removal is approved",
             () =>
         {
@@ -185,7 +190,7 @@ internal sealed partial class GuiSuite
             }
 
             Check( refused && Preserved( book, baseline ), "Uncertain references did not refuse an unapproved removal" );
-            studio.DialogAnswers.UnusedStyles = offered => Task.FromResult<UnusedStyleRemoval?>( new( [ spare.Id ], true ) );
+            studio.DialogAnswers.UnusedStyles = _ => Task.FromResult<UnusedStyleRemoval?>( new( [ spare.Id ], true ) );
             Execute( studio, "remove-unused-styles" );
             Check( BookStyles.Catalog( studio.Session.Project.After! ).All( style => style.Id != spare.Id ), "An approved removal with uncertain references did not remove the style" );
             studio.CloseTestSession();

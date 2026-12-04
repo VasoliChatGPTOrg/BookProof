@@ -38,6 +38,9 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        // Issue #261: exporting a book design writes a portable file without changing the book; issue #260 added importing it,
+        // with a colliding name only after confirmation. Issue #501 (TD-54): the suggested file name is not checked, so it is a
+        // discard.
         Test( "Export and import book design write a portable file without changing the book and import a colliding name only after confirmation",
             () =>
         {
@@ -45,7 +48,7 @@ internal sealed partial class GuiSuite
             var revision = Snapshot( studio.Session.Project.After! );
             var path = Path.Combine( temp, "exported.bpdesign" );
             string? offered = null;
-            studio.Files.SavePath = ( name, pattern ) =>
+            studio.Files.SavePath = ( _, pattern ) =>
             {
                 offered = pattern;
                 return Task.FromResult<string?>( path );

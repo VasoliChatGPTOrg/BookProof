@@ -15,7 +15,6 @@ public sealed partial class TextProjection
         private readonly Dictionary<IElement, bool> _hidden = [];
         private Dictionary<string, PageMarker?> _referencePages = [];
         private readonly Dictionary<string, int> _referencePositions = [];
-        private readonly List<InlineAnnotation> _annotations = [];
         private int _blockStart;
         private string _blockKind = HtmlTags.Paragraph, _blockLabel = "";
         private ContentDocument? _document;
@@ -52,7 +51,6 @@ public sealed partial class TextProjection
                 Tokens = Tokenize( raw, options, cancellationToken ).AsReadOnly(),
                 ReferencePages = new ReadOnlyDictionary<string, PageMarker?>( _referencePages ),
                 ReferencePositions = new ReadOnlyDictionary<string, int>( _referencePositions ),
-                Annotations = _annotations.AsReadOnly(),
                 MainTextLength = mainTextLength
             };
         }
@@ -196,7 +194,6 @@ public sealed partial class TextProjection
             var key = Semantics.Key( Document.Path, element );
             var label = Semantics.PageLabel( element );
             _pages.Add( new PageMarker( key, label, Document.Path, _text.Length, _pages.Count ) );
-            _annotations.Add( new InlineAnnotation( _text.Length, InlineAnnotation.PageKind, label, key, "" ) );
         }
 
         private void AppendReference( IElement element )
@@ -206,8 +203,6 @@ public sealed partial class TextProjection
             var key = Semantics.Key( Document.Path, element );
             _referencePages[ key ] = _pages.LastOrDefault();
             _referencePositions[ key ] = _text.Length;
-            var target = Semantics.ResolveLink( book, Document, element.GetAttribute( MarkupAttributes.Href ) ?? "", out _ );
-            _annotations.Add( new InlineAnnotation( _text.Length, InlineAnnotation.FootnoteKind, element.TextContent.Trim(), key, target?.TextContent ?? ErrorText.InspectionRuleBrokenFootnoteReference ) );
         }
 
         private bool IsHidden( IElement element )

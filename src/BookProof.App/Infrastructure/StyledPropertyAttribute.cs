@@ -9,8 +9,16 @@ namespace Vipl.BookProof.App.Infrastructure;
 [ AttributeUsage( AttributeTargets.Property, Inherited = false ) ]
 internal sealed class StyledPropertyAttribute( Type? registeredBy = null ) : Attribute
 {
+    /// <summary>
+    /// The type that registers the property. <c>StyledPropertyGenerator</c> in BookProof.Generators reads it from the
+    /// constructor argument at build time; nothing reads it at run time.
+    /// </summary>
     public Type? RegisteredBy { get; } = registeredBy;
 
-    /// <summary>The name of a static property or constant of the declaring control that supplies the default value.</summary>
+    /// <summary>
+    /// The name of a static property or constant of the declaring control that supplies the default value.
+    /// <c>StyledPropertyGenerator</c> reads the named argument at build time; C# accepts a named attribute argument only
+    /// for a property with both accessors.
+    /// </summary>
     public string? DefaultMember { get; set; }
 }

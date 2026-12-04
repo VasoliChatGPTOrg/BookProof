@@ -34,7 +34,7 @@ public sealed partial class EditingSession
         return true;
     }
 
-    public bool RemovePdfAnchor( PageCalibration anchor ) => TouchIf( Project.PageMapping.Anchors.Remove( anchor ) );
+    public void RemovePdfAnchor( PageCalibration anchor ) => TouchIf( Project.PageMapping.Anchors.Remove( anchor ) );
 
     public bool RemovePdfAnchors( string markerKey ) => TouchIf( Project.PageMapping.RemoveAnchors( markerKey ) );
 

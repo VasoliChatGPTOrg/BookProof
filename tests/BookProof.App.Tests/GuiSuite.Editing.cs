@@ -4,9 +4,8 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
-    /// <summary>Supplied geometries kept for commands that are not implemented yet, with the design issue that will use each one.</summary>
     /// <summary>Supplied icons that a feature reserves before it places them, by the feature that will; every icon is placed now.</summary>
-    private static readonly Dictionary<string, string> ReservedIcons = new( StringComparer.Ordinal );
+    private static readonly ImmutableDictionary<string, string> ReservedIcons = ImmutableDictionary<string, string>.Empty;
 
     // Icon arguments of the control helpers, named icon fields and tuple elements, and glyphs placed directly.
     [ GeneratedRegex( "\\b(?:Cmd|IconCommand|OutlineCommand|RibbonSmall|RibbonLarge|RibbonSplit)\\(\\s*\"[^\"]*\",\\s*[^\"()]*,\\s*\"(?<icon>[a-z-]+)\"|\\bRibbon(?:Icon)?Menu\\(\\s*UiText\\.\\w+,\\s*\"(?<icon>[a-z-]+)\"|\\bGlyph\\(\\s*\"(?<icon>[a-z-]+)\"|\\b\\w*Icon\\s*[:=]\\s*\"(?<icon>[a-z-]+)\"" ) ]
@@ -47,6 +46,9 @@ internal sealed partial class GuiSuite
             }
             dialog.Close();
         } );
+        // Issue #135 (FLOW-08): page size, margins, zoom and wrapping are view preferences of one source with a clear reset,
+        // and changing them keeps drafts and the PDF as they were. Issue #501 (TD-54): the scripted answer ignores the
+        // presentation and zoom the dialog opens with, so it comes from AnswerPresentation, shared with the EPUB export test.
         Test( "Document view preferences reflow one source preserve drafts and reset independently of PDF",
             () =>
         {
@@ -55,7 +57,7 @@ internal sealed partial class GuiSuite
             var original = studio.Session.Project.Before!.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
             var pdf = studio.Session.Project.PdfContent;
             var page = studio.Session.Project.PdfPage;
-            studio.DialogAnswers.Presentation = ( paper, zoom ) => Task.FromResult<PresentationChoice?>( new( new()
+            AnswerPresentation( studio, new()
             {
                 Width = 960,
                 Height = 1200,
@@ -64,7 +66,7 @@ internal sealed partial class GuiSuite
                 Left = 60,
                 Right = 70,
                 FitToPane = false
-            }, 1.4 ) );
+            }, 1.4 );
             Execute( studio, "document-view-preferences" );
             studio.UpdateLayout();
             var flow = studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().Single( f => f.Children.Any( c => c.Tag is DocumentLocation { Side: BookSide.Revision } ) );
@@ -85,6 +87,9 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        // Issue #136 (CODE-16): Split can stack its panes vertically, and Code keeps its own persisted font size and zoom
+        // without changing the shared draft. Issue #501 (TD-54): the scripted answers ignore the current Code appearance, so it
+        // is a discard.
         Test( "Stacked Split resizes vertically and persists Code appearance without changing the shared draft",
             () =>
         {
@@ -96,7 +101,7 @@ internal sealed partial class GuiSuite
             code.CaretOffset = 19;
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var draft = buffer.Draft;
-            studio.DialogAnswers.SourceView = current => Task.FromResult<SourceViewChoice?>( new( 19, 1.25, true ) );
+            studio.DialogAnswers.SourceView = _ => Task.FromResult<SourceViewChoice?>( new( 19, 1.25, true ) );
             Execute( studio, "source-view-preferences" );
             studio.UpdateLayout();
             code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
@@ -113,7 +118,7 @@ internal sealed partial class GuiSuite
             Pump( studio.SaveProjectToAsync( path ) );
             Pump( studio.LoadProjectLiveAsync( path ) );
             Check( studio.State.StackedSplits[ BookSide.Revision ] && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ) is { SourceFontSize: 19, SourceZoom: 1.25 } && studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( g => g.Classes.Contains( "studio-linked-split" ) ).RowDefinitions.Count == 3 );
-            studio.DialogAnswers.SourceView = current => Task.FromResult<SourceViewChoice?>( new( 13, 1, false ) );
+            studio.DialogAnswers.SourceView = _ => Task.FromResult<SourceViewChoice?>( new( 13, 1, false ) );
             Execute( studio, "source-view-preferences" );
             Check( studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( g => g.Classes.Contains( "studio-linked-split" ) ).ColumnDefinitions.Count == 3 );
             studio.CloseTestSession();
@@ -518,6 +523,7 @@ internal sealed partial class GuiSuite
 
         // Issue #53 (THEME-06): every supplied icon geometry is used by a command or a placed control, or reserved by name for
         // the design issue that will place it, so an unused or unknown icon fails.
+        // Issue #501 (TD-54): every icon is placed now, so the reservation table is an empty read-only map.
         Test( "Every supplied icon geometry represents a command or a placed control unless a planned command reserves it",
             () =>
         {
@@ -739,6 +745,10 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        // Introduced by 83ccd10e "Verify presentation preferences never enter EPUB exports" (no issue cited): the
+        // theme, paper, ruler, source fonts and document presentation preferences never reach an exported EPUB.
+        // Issue #501 (TD-54): the scripted answer ignores the presentation and zoom the dialog opens with, so it comes
+        // from AnswerPresentation.
         Test( "EPUB export excludes theme paper ruler source fonts and all document presentation preferences",
             () =>
         {
@@ -751,19 +761,20 @@ internal sealed partial class GuiSuite
             Execute( studio, "view-split" );
             studio.DialogAnswers.SourceView = _ => Task.FromResult<SourceViewChoice?>( new( 23, 1.7, true ) );
             Execute( studio, "source-view-preferences" );
-            studio.DialogAnswers.Presentation = ( paper, zoom ) => Task.FromResult<PresentationChoice?>( new( new()
-            {
-                Width = 920,
-                Height = 1150,
-                Top = 50,
-                Bottom = 60,
-                Left = 70,
-                Right = 80,
-                FitToPane = false,
-                Typography = DocumentTypography.Proofing,
-                Font = ReadingFont.Monospace
-            },
-                1.4 ) );
+            AnswerPresentation( studio,
+                new()
+                {
+                    Width = 920,
+                    Height = 1150,
+                    Top = 50,
+                    Bottom = 60,
+                    Left = 70,
+                    Right = 80,
+                    FitToPane = false,
+                    Typography = DocumentTypography.Proofing,
+                    Font = ReadingFont.Monospace
+                },
+                1.4 );
             Execute( studio, "document-view-preferences", "ruler", "paper-theme", "theme-dark", "entire-epub", "continuous" );
             var after = Path.Combine( temp, "after-presentation.epub" );
             Pump( studio.ExportRevisionToAsync( after ) );
@@ -781,4 +792,8 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
     }
+
+    /// <summary>Answers the document view dialog with this presentation and zoom, whatever it opens with.</summary>
+    private static void AnswerPresentation( StudioWindow studio, DocumentPresentation presentation, double zoom ) =>
+        studio.DialogAnswers.Presentation = ( _, _ ) => Task.FromResult<PresentationChoice?>( new( presentation, zoom ) );
 }

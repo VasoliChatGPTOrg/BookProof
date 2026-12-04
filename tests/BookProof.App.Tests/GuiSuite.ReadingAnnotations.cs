@@ -28,6 +28,9 @@ internal sealed partial class GuiSuite
 
     private void ReadingAnnotationChecks()
     {
+        // Issue #438: highlights, underlines and notes are drawn in Code and Design, notes appear in the chosen margin, and the
+        // annotations are listed, opened, undone and persisted without changing the book. Issue #501 (TD-54): only the note's Code
+        // editor is read, so the highlight's is not kept.
         Test( "Annotations highlight, underline and note text in Code and Design, show notes in the chosen margin, list and open from their tool, undo and persist without changing the book",
             () =>
         {
@@ -35,9 +38,9 @@ internal sealed partial class GuiSuite
             var book = studio.Session.Project.After!;
             var bytes = Snapshot( book );
             var history = studio.Session.HistoryCount;
-            var code = AnnotateWord( studio, "beautiful", "annotate-highlight" );
+            AnnotateWord( studio, "beautiful", "annotate-highlight" );
             studio.DialogAnswers.AnnotationNote = ( excerpt, _, _ ) => Task.FromResult<AnnotationNoteChoice?>( excerpt == "sublime" ? new( "Compare §23", "green" ) : null );
-            code = AnnotateWord( studio, "sublime", "annotate-note" );
+            var code = AnnotateWord( studio, "sublime", "annotate-note" );
             Check( studio.State.Annotations.Select( annotation => ( annotation.Kind, annotation.Excerpt, annotation.Note, annotation.Color ) ).SequenceEqual( [
                 ( AnnotationKind.Highlight, "beautiful", ( string? ) null, "yellow" ), ( AnnotationKind.Note, "sublime", "Compare §23", "green" ) ] )
                 && studio.Session.HistoryCount == history + 2 && Preserved( book, bytes ),

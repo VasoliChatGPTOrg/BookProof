@@ -45,9 +45,6 @@ public sealed record ReferencePage( ImmutableArray<BibliographicItem> Items, int
 /// </summary>
 public interface IReferenceProvider
 {
-    /// <summary>The provider part of the identity of every record it returns.</summary>
-    string Id { get; }
-
     Task<ReferenceProviderState> CheckAsync( CancellationToken ct = default );
 
     Task<ImmutableArray<ReferenceLibraryInfo>> LibrariesAsync( CancellationToken ct = default );

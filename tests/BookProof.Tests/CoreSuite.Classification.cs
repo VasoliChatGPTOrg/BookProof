@@ -167,10 +167,11 @@ internal sealed partial class CoreSuite
 
         // Introduced by a7b761e0 "Explain comparison types with reviewable source evidence" (no issue cited): asynchronous
         // type analysis reads the books it captured, so later DOM edits do not change its evidence.
+        // Issue #501 (TD-54): the original book is not read, so it is a discard.
         await Test( "Asynchronous type analysis retains captured book inputs while later DOM edits continue",
             async () =>
         {
-            var ( before, after, comparison ) = await ComparedChapters( "<p>Old wording</p>", "<p>New wording</p>" );
+            var ( _, after, comparison ) = await ComparedChapters( "<p>Old wording</p>", "<p>New wording</p>" );
             var captured = after.GetDocumentSource( "chapter.xhtml" );
             var pending = ComparisonClassifier.DescribeAsync( comparison );
             after.Documents.Single().Edit( dom => dom.Body!.TextContent = "Later edit" );

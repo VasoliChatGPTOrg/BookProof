@@ -97,11 +97,11 @@ internal sealed partial class DirectStylesheet( string path, DirectStyleCatalog 
 
     internal DirectStylesheet Fork() => new( Path, Catalog );
 
-    internal int RemoveUnused( Book book, CancellationToken ct )
+    internal void RemoveUnused( Book book, CancellationToken ct )
     {
         if ( Catalog.Styles.IsEmpty )
-            return 0;
-        return RemoveUnused( book.ClassReferences( ct ) );
+            return;
+        RemoveUnused( book.ClassReferences( ct ) );
     }
 
     internal int RemoveUnused( ClassReferenceIndex.Snapshot references )

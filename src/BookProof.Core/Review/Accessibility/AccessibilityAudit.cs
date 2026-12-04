@@ -37,12 +37,6 @@ public static partial class AccessibilityAudit
     [ GeneratedRegex( @"\s+" ) ]
     private static partial Regex Spaces();
 
-    public static ImmutableArray<AccessibilityFinding> Run( Book book, CancellationToken ct = default ) =>
-        Run( [ .. book.Documents.Select( document => ( document.Path, book.GetDocumentSource( document.Path ) ) ) ],
-            book.PackagePath,
-            book.Metadata.FirstOrDefault( entry => entry.Name == "language" )?.Value,
-            ct );
-
     /// <summary>
     /// The findings of the documents in reading order; heading levels continue from one document to the next. A book without a package
     /// is a single HTML document, whose language its root element declares.

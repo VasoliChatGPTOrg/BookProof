@@ -2,8 +2,6 @@ namespace Vipl.BookProof.Core;
 
 internal sealed record SourceTextRun( int Start, int End, SourceElement[] Ancestors )
 {
-    internal bool Has( InlineFormat format ) => Ancestors.Any( element => InlineFormats.ForTag( element.Local ) == format );
-
     internal bool Supported => Ancestors.Any( element => element.Local == HtmlTags.Body && element.Namespace == XmlNamespaces.Xhtml ) &&
         Ancestors.Where( element => element.InBody ).All( element => element.Namespace == XmlNamespaces.Xhtml && HtmlGrammar.DesignSupportedElements.Contains( element.Local ) );
 }

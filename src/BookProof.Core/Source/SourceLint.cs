@@ -25,10 +25,7 @@ public sealed class SourceLintRequest
 }
 
 /// <summary>The findings of one exact draft, in source order, and whether the bound cut further findings off.</summary>
-public sealed record SourceFindings( string Draft, ImmutableArray<SourceDiagnostic> Items, bool Truncated )
-{
-    public static SourceFindings None( string draft ) => new( draft, [], false );
-}
+public sealed record SourceFindings( string Draft, ImmutableArray<SourceDiagnostic> Items, bool Truncated );
 
 /// <summary>
 /// Diagnoses a text resource's exact draft for display. The buffer's fail-fast syntax diagnostic stays the authoritative gate for

@@ -10,8 +10,6 @@ namespace Vipl.BookProof.App.Dialogs;
 /// </summary>
 internal sealed class DesignDefinitionDialog : StudioDialog
 {
-    /// <summary>The page is not a style of its own: its paper and side margins live in the body style.</summary>
-    private const string PageRole = "page";
     private const int RoleFormColumns = 2;
 
     private static readonly ( string Property, Func<string> Label )[] TextFields =
@@ -33,7 +31,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
         ( CssProperties.BackgroundColor, () => UiText.DesignPaper ), ( CssProperties.MarginLeft, () => UiText.LeftMargin ), ( CssProperties.MarginRight, () => UiText.RightMargin )
     ];
 
-    private sealed record Role( string Id, string StyleId, string Caption, ( string Property, Func<string> Label )[] Fields )
+    private sealed record Role( string StyleId, string Caption, ( string Property, Func<string> Label )[] Fields )
     {
         public override string ToString() => Caption;
     }
@@ -112,8 +110,10 @@ internal sealed class DesignDefinitionDialog : StudioDialog
         var styles = theme.Styles
             .OrderBy( Order )
             .ThenBy( style => Order( style ) == 1 ? style.Tag : style.ToString(), StringComparer.CurrentCulture )
-            .Select( style => new Role( style.Id, style.Id, style.ToString(), TextFields ) );
-        return [ .. styles, new Role( PageRole, BookStyles.BodyId, UiText.DesignPageLayout, PageFields ) ];
+            .Select( style => new Role( style.Id, style.ToString(), TextFields ) );
+
+        // The page is not a style of its own: its paper and side margins live in the body style.
+        return [ .. styles, new Role( BookStyles.BodyId, UiText.DesignPageLayout, PageFields ) ];
     }
 
     private Role Current => ( Role ) _roles.SelectedItem!;

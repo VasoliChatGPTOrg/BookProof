@@ -85,7 +85,7 @@ public static class WorkspaceLayouts
             ToolTab = WorkspaceTabs.DefaultBottom( Mode( kind ) ),
             BottomVisible = kind != WorkspaceLayoutKind.Edit
         },
-        Sources = Enum.GetValues<BookSide>().ToDictionary( side => side, side => new WorkspaceSourceLayout() )
+        Sources = Enum.GetValues<BookSide>().ToDictionary( side => side, _ => new WorkspaceSourceLayout() )
     };
 
     public static WorkspaceLayoutPreset Normalize( WorkspaceLayoutPreset? value, WorkspaceLayoutKind kind )

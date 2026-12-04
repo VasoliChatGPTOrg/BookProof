@@ -43,6 +43,9 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        // Issue #9 (DESIGN-06): neutral proofing typography and reading fonts are kept apart from the EPUB styles and change
+        // neither the book nor its draft. Issue #501 (TD-54): the scripted answer ignores the zoom it is given, so it is a
+        // discard.
         Test( "Neutral proofing and reading fonts preserve the book typography and draft",
             () =>
         {
@@ -57,7 +60,7 @@ internal sealed partial class GuiSuite
             SelectableTextBlock Paragraph() => studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>()
                 .Single( paragraph => paragraph.Tag is DocumentLocation { ElementId: "proofing-text" } );
             Check( Paragraph() is { FontSize: 30, TextAlignment: TextAlignment.Right }, "EPUB typography did not reach Design" );
-            studio.DialogAnswers.Presentation = ( paper, zoom ) =>
+            studio.DialogAnswers.Presentation = ( paper, _ ) =>
             {
                 paper.Typography = DocumentTypography.Proofing;
                 paper.Font = ReadingFont.Monospace;

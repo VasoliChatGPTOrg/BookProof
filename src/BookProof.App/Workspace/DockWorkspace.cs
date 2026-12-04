@@ -19,7 +19,6 @@ public sealed partial class DockWorkspace
     private readonly Grid _grid;
     private readonly Dictionary<DockRegion, TabControl> _regions = [];
     private readonly Dictionary<string, Pane> _panes = [];
-    private readonly Dictionary<DockRegion, string[]> _defaults = [];
 
     private bool _shuttingDown;
 
@@ -123,8 +122,7 @@ public sealed partial class DockWorkspace
         foreach ( var ( region, tabs ) in regions )
         {
             _regions[ region ] = tabs;
-            _defaults[ region ] = panes.Where( pane => pane.Region == region ).Select( pane => pane.Id ).ToArray();
-            _logicalOrder[ region ] = _defaults[ region ].ToList();
+            _logicalOrder[ region ] = [ .. panes.Where( pane => pane.Region == region ).Select( pane => pane.Id ) ];
             tabs.SelectionChanged += ( _, args ) =>
             {
                 if ( !ReferenceEquals( args.Source, tabs ) )
@@ -299,27 +297,6 @@ public sealed partial class DockWorkspace
         }
 
         _regions[ pane.Region ].SelectedItem = pane.Tab;
-    }
-
-    public void Reset()
-    {
-        foreach ( var ( region, ids ) in _defaults )
-        {
-            _logicalOrder[ region ] = ids.ToList();
-        }
-
-        foreach ( var ( region, ids ) in _defaults )
-        {
-            foreach ( var id in ids )
-            {
-                var pane = _panes[ id ];
-                Dock( pane, region );
-                if ( WorkspaceDockingState.StartsHidden( id ) )
-                {
-                    Hide( id );
-                }
-            }
-        }
     }
 
     private StackPanel Header( Pane pane )
@@ -523,7 +500,7 @@ public sealed partial class DockWorkspace
 
     private void UpdateRegions()
     {
-        foreach ( var ( region, tabs ) in _regions )
+        foreach ( var tabs in _regions.Values )
         {
             tabs.IsVisible = tabs.ItemCount > 0;
         }

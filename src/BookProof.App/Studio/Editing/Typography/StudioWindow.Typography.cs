@@ -127,8 +127,6 @@ public sealed partial class StudioWindow
             Current );
     } );
 
-    private Control TypographyControls() => ContentCommandControls( TypographyCommandIds );
-
     private static ( string Id, TextTransform Mode, string Label )[] CaseCommands =>
         [ ( "case-sentence", TextTransform.SentenceCase, UiText.RibbonSentenceCase ),
             ( "case-lower", TextTransform.Lowercase, UiText.RibbonLowercase ),
