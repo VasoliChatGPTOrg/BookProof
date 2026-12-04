@@ -29,6 +29,7 @@ internal sealed partial class GuiSuite
         CaptureCitationInsertion();
         CaptureZoteroWebConnection();
         CapturePrintPageSetup();
+        CaptureTransformRules();
         CaptureProofingFindings();
         CaptureCitationStyle();
         CaptureBibliography();
@@ -98,6 +99,37 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             studio.UpdateLayout();
             report.Add( studio, "print-page-setup-" + theme, "inspector", theme );
+        }
+
+        studio.CloseTestSession();
+    } );
+
+    // Issue #454 (actual screenshots per #399): the text transform rule editor is rendered in every application theme after a
+    // dry run of ordered rules over Serbian Cyrillic and Latin text, with one change rejected and the selected change compared
+    // in its source, so a person can review the rule list, the editor, the changes and the compare.
+    private void CaptureTransformRules() => Test( "The text transform rule editor renders a dry run with a rejected change and its compare in each application theme",
+        () =>
+    {
+        var report = _captureReport ?? throw new InvalidOperationException( "Transform rule captures need a capture report." );
+        var studio = OpenBooks( TransformRuleBook(), TransformRuleBook() );
+        Execute( studio, "workspace-print" );
+        foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ) )
+        {
+            var ( dialog, command ) = OpenTextDialog<TransformRulesDialog>( studio, "print-add-rule" );
+            EnterTransformRule( dialog, "Crtice", "--", "—" );
+            ClickDialog( dialog, "TransformRuleAdd" );
+            EnterTransformRule( dialog, "Razmaci oko crte", "\\s—\\s", "\u2009—\u2009", regex: true );
+            ClickDialog( dialog, "TransformRuleAdd" );
+            EnterTransformRule( dialog, "Navodnici", "„([^“]*)“", "«$1»", regex: true );
+            RunTransformDryRun( dialog );
+            var changes = Find<ListBox>( dialog, "TransformChanges" );
+            changes.SelectedIndex = 3;
+            ClickDialog( dialog, "TransformReject" );
+            changes.SelectedIndex = 4;
+            Dispatcher.UIThread.RunJobs();
+            dialog.UpdateLayout();
+            report.Add( dialog, "transform-rules-" + theme, "popup-or-dialog", theme );
+            InvokeTextDialogButton( dialog, UiText.Cancel, command );
         }
 
         studio.CloseTestSession();

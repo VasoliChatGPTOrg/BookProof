@@ -33,6 +33,7 @@ global using Vipl.BookProof.App.Dialogs.Recovery;
 global using Vipl.BookProof.App.Dialogs.Validation;
 global using Vipl.BookProof.App.Dialogs.Publication;
 global using Vipl.BookProof.App.Dialogs.Comparison;
+global using Vipl.BookProof.App.Dialogs.Transforms;
 global using Vipl.BookProof.App.Pdf;
 global using Vipl.BookProof.App.Shell;
 global using Vipl.BookProof.App.Shell.Panels;

@@ -58,10 +58,15 @@ internal sealed partial class CoreSuite
             Check( faults.Count == 0, string.Join( "; ", faults.Take( 8 ) ) );
 
             // The output, preview, preflight and change review wait for the engine; settings the V17 ribbon edits in place are fields.
+            // Issue #454 (Transform rules Text tab): since the text rule editor exists, Text rules and Add rule open it, while
+            // the CSS and HTML rules still wait for their kinds of rule (#455, #456); 5d4d26fc (#442) listed Add rule as waiting.
             string[] waiting = [ .. PrintRibbons.Commands.Where( command => command.Action == PrintRibbonAction.Unavailable ).Select( command => command.Id ) ];
+            Check( new[] { "print-text-rules", "print-add-rule" }.All( id => PrintRibbons.Find( id ) is { Action: PrintRibbonAction.Rules, Issue: 454 } ),
+                "Text rules and Add rule do not open the text transform rule editor" );
             Check( new[]
             {
-                "print-document", "print-export-pdf", "print-preflight", "print-conversion-report", "print-view-single", "print-fit-page", "print-compare-changes", "print-add-rule"
+                "print-document", "print-export-pdf", "print-preflight", "print-conversion-report", "print-view-single", "print-fit-page", "print-compare-changes", "print-css-rules",
+                "print-html-rules"
             }
                     .All( waiting.Contains )
                 && PrintRibbons.Commands.Where( command => command.Action == PrintRibbonAction.Edit ).Select( command => command.Key ).Order( StringComparer.Ordinal ).SequenceEqual(

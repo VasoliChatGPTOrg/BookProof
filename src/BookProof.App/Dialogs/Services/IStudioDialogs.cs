@@ -21,6 +21,9 @@ internal interface IStudioDialogs
 
     Task<TypographyPreview?> TypographyAsync( Window owner, TypographyDialogRequest request );
 
+    /// <summary>The edited text transform rules and the accepted changes of their current dry run, or null when cancelled.</summary>
+    Task<TransformRulesChoice?> TransformRulesAsync( Window owner, TransformRulesRequest request );
+
     Task<HistoryDirection?> HistoryAsync( Window owner, HistoryOverview overview );
 
     Task<StyleUse?> StyleUsageAsync( Window owner, string title, IReadOnlyList<StyleUsageEntry> usage, string? selectedStyleId );

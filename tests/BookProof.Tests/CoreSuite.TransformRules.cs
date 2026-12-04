@@ -213,6 +213,78 @@ internal sealed partial class CoreSuite
                 "A subset next to or around a deletion wrote other text than the accepted changes" );
         } );
 
+        // Issue #454 (reject/accept individually, original/derived anchors): the rule editor accepts and rejects one change at a
+        // time, so its selection takes along the earlier changes an accepted change reads and the later changes that read a
+        // rejected one, transitively, and can therefore always be applied without a refusal.
+        await Test( "Accepting a change accepts the changes it reads and rejecting one rejects every change that reads it, so a selection always applies",
+            () =>
+        {
+            var chain = PreviewBody( "<p>ab</p>", LiteralRule( "a", "b" ), LiteralRule( "b", "c" ) );
+            var all = TextTransformSelection.All( chain );
+            var none = TextTransformSelection.None( chain );
+            Check( all.Accepted.SequenceEqual( [ 1, 2, 3 ] ) && none.Accepted.IsEmpty && none.Accept( 2 ).Accepted.SequenceEqual( [ 1, 2 ] ) && none.Accept( 3 ).Accepted.SequenceEqual( [ 3 ] ),
+                "Accepting a change did not take along exactly the change it reads" );
+            Check( all.Reject( 1 ).Accepted.SequenceEqual( [ 3 ] ) && all.Reject( 2 ).Accepted.SequenceEqual( [ 1, 3 ] ) && all.Accepted.Count == 3,
+                "Rejecting a change did not take along exactly the changes that read it, or changed the selection it started from" );
+            Check( BodyOf( chain.Accept( all.Reject( 1 ).Accepted ).Single().After ) == "<p>ac</p>" && BodyOf( chain.Accept( none.Accept( 2 ).Accepted ).Single().After ) == "<p>cb</p>",
+                "A selection did not apply as the changes it holds" );
+
+            var three = PreviewBody( "<p>a</p>", LiteralRule( "a", "b" ), LiteralRule( "b", "c" ), LiteralRule( "c", "d" ) );
+            Check( TextTransformSelection.None( three ).Accept( 3 ).Accepted.SequenceEqual( [ 1, 2, 3 ] ) && TextTransformSelection.All( three ).Reject( 1 ).Accepted.IsEmpty,
+                "A chain of changes was not followed to its end" );
+            static bool OutOfRange( Action action )
+            {
+                try
+                {
+                    action();
+                    return false;
+                }
+                catch ( ArgumentOutOfRangeException )
+                {
+                    return true;
+                }
+            }
+
+            Check( OutOfRange( () => none.Accept( 0 ) ) && OutOfRange( () => none.Reject( 4 ) ), "A change number outside the preview was accepted" );
+            return Task.CompletedTask;
+        } );
+
+        // Issue #454 (preview exact original/derived anchors, Unicode): the editor's before/after compare shows each change in its
+        // source as the accepted changes leave it, a rejected change as unchanged text, a change that reads only written text
+        // where its original text lies, and never a broken surrogate pair at the edge of the excerpt.
+        await Test( "A change is compared in its source before and with the accepted changes, a rejected change reads unchanged and a derived change shows its original text",
+            () =>
+        {
+            var dashes = PreviewBody( "<p>Ново -- старо -- 😀x Đorđe</p>", LiteralRule( "--", "—" ) );
+            string Marked( string text, SourceTextRange range ) => text.Substring( range.Offset, range.Length );
+            var first = TextTransformSelection.All( dashes ).Compare( 1, 100 );
+            Check( first is { Accepted: true, Path: TransformChapter } && Marked( first.Before, first.BeforeChange ) == "--" && Marked( first.After, first.AfterChange ) == "—"
+                && first.After.Contains( "Ново — старо — 😀x Đorđe", StringComparison.Ordinal ),
+                "An accepted change was not shown with its replacement in the source" );
+            var rejected = TextTransformSelection.All( dashes ).Reject( 1 );
+            var unchanged = rejected.Compare( 1, 100 );
+            var other = rejected.Compare( 2, 100 );
+            Check( !unchanged.Accepted && Marked( unchanged.After, unchanged.AfterChange ) == "--" && other.Accepted && Marked( other.After, other.AfterChange ) == "—"
+                && other.After.Contains( "Ново -- старо — 😀x", StringComparison.Ordinal ),
+                "A rejected change was shown as written, or another change lost its place" );
+
+            static bool Paired( string text ) => Enumerable.Range( 0, text.Length ).All( index => char.IsHighSurrogate( text[ index ] )
+                ? index + 1 < text.Length && char.IsLowSurrogate( text[ index + 1 ] )
+                : !char.IsLowSurrogate( text[ index ] ) || ( index > 0 && char.IsHighSurrogate( text[ index - 1 ] ) ) );
+            var edge = TextTransformSelection.All( dashes ).Compare( 2, 2 );
+            Check( Paired( edge.Before ) && Paired( edge.After ) && edge.Before.EndsWith( "😀", StringComparison.Ordinal ) && edge.After.EndsWith( "😀", StringComparison.Ordinal ),
+                "An excerpt split a surrogate pair at its edge" );
+
+            var chain = PreviewBody( "<p>a b</p>", LiteralRule( "a", "b" ), LiteralRule( "b", "c" ) );
+            Check( chain.Findings[ 1 ].DerivedOnly, "The second change does not read written text" );
+            var derived = TextTransformSelection.All( chain ).Compare( 2, 100 );
+            var alone = TextTransformSelection.All( chain ).Reject( 2 ).Compare( 2, 100 );
+            Check( Marked( derived.Before, derived.BeforeChange ) == "a" && Marked( derived.After, derived.AfterChange ) == "c"
+                && !alone.Accepted && Marked( alone.After, alone.AfterChange ) == "b",
+                "A derived change was not shown where its original text lies, or with only the changes accepted" );
+            return Task.CompletedTask;
+        } );
+
         // Issue #454 (scope): a rule with listed resources changes only them, and a listed path that is not a content document
         // of the preview is refused by name instead of being ignored.
         await Test( "A rule with listed resources changes only those documents and refuses a listed path that is not one of them",

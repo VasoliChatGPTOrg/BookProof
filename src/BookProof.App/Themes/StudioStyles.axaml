@@ -864,6 +864,21 @@
   <Style Selector="Window.studio Border.studio-source-added TextBlock">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Diff.InsertText}" />
   </Style>
+  <Style Selector="Window.studio Border.studio-transform-compare-source">
+    <Setter Property="Background" Value="{DynamicResource Studio.Source}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
+  </Style>
+  <Style Selector="Window.studio Run.studio-transform-removed">
+    <Setter Property="Background" Value="{DynamicResource Studio.Diff.DeleteBackground}" />
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Diff.DeleteText}" />
+  </Style>
+  <Style Selector="Window.studio Run.studio-transform-added">
+    <Setter Property="Background" Value="{DynamicResource Studio.Diff.InsertBackground}" />
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Diff.InsertText}" />
+  </Style>
+  <Style Selector="Window.studio Run.studio-transform-kept">
+    <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
+  </Style>
   <Style Selector="Window.studio TextBlock.studio-source-line-number">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Muted}" />
   </Style>

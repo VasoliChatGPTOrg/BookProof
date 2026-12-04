@@ -8866,7 +8866,160 @@ Suggestion: {4}</value>
     <value>{0} is not available yet: it needs the print preview, which does not exist yet (issue #{1}).</value>
   </data>
   <data name="PrintCommandNeedsRuleEditor" xml:space="preserve">
-    <value>{0} is not available yet: it needs the transform rule editor, which does not exist yet (issue #{1}).</value>
+    <value>{0} is not available yet: the transform rule editor does not have this kind of rule yet (issue #{1}).</value>
+  </data>
+  <data name="TransformRulesHelp" xml:space="preserve">
+    <value>Rules run in the order listed over the text of the Revision's content documents, never over its markup. A dry run changes nothing; Apply writes the accepted changes as one step that Undo reverses. The Original is never changed.</value>
+  </data>
+  <data name="TransformRuleList" xml:space="preserve">
+    <value>Rules</value>
+  </data>
+  <data name="TransformRuleAdd" xml:space="preserve">
+    <value>Add rule</value>
+  </data>
+  <data name="TransformRuleRemove" xml:space="preserve">
+    <value>Remove rule</value>
+  </data>
+  <data name="TransformRuleMoveUp" xml:space="preserve">
+    <value>Move up</value>
+  </data>
+  <data name="TransformRuleMoveDown" xml:space="preserve">
+    <value>Move down</value>
+  </data>
+  <data name="TransformRuleEnabled" xml:space="preserve">
+    <value>Rule is on</value>
+  </data>
+  <data name="TransformRuleName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="TransformRuleKind" xml:space="preserve">
+    <value>Match</value>
+  </data>
+  <data name="TransformRuleLiteral" xml:space="preserve">
+    <value>Literal text</value>
+  </data>
+  <data name="TransformRuleRegex" xml:space="preserve">
+    <value>Regular expression</value>
+  </data>
+  <data name="TransformRulePattern" xml:space="preserve">
+    <value>Find</value>
+  </data>
+  <data name="TransformRuleReplacement" xml:space="preserve">
+    <value>Replace with</value>
+  </data>
+  <data name="TransformRuleMatchCase" xml:space="preserve">
+    <value>Match case</value>
+  </data>
+  <data name="TransformRuleWholeWord" xml:space="preserve">
+    <value>Whole words only</value>
+  </data>
+  <data name="TransformRuleScope" xml:space="preserve">
+    <value>Scope</value>
+  </data>
+  <data name="TransformRuleScopeAll" xml:space="preserve">
+    <value>Every content document</value>
+  </data>
+  <data name="TransformRuleScopeListed" xml:space="preserve">
+    <value>Chosen documents</value>
+  </data>
+  <data name="TransformRuleDocuments" xml:space="preserve">
+    <value>Documents the rule reads</value>
+  </data>
+  <data name="TransformRuleDefaultName" xml:space="preserve">
+    <value>Rule {0}</value>
+  </data>
+  <data name="TransformRuleNone" xml:space="preserve">
+    <value>There are no rules yet. Add a rule to start.</value>
+  </data>
+  <data name="TransformRuleRow" xml:space="preserve">
+    <value>{0}. {1}</value>
+  </data>
+  <data name="TransformRuleRowOff" xml:space="preserve">
+    <value>{0} (off)</value>
+  </data>
+  <data name="TransformRuleRowProblem" xml:space="preserve">
+    <value>{0} (cannot run)</value>
+  </data>
+  <data name="TransformRuleRowFound" xml:space="preserve">
+    <value>{0} · changes: {1}, matches: {2}</value>
+  </data>
+  <data name="TransformDryRun" xml:space="preserve">
+    <value>Dry run</value>
+  </data>
+  <data name="TransformDryRunRequired" xml:space="preserve">
+    <value>Run a dry run to list the changes the rules would make. Nothing changes until you apply them.</value>
+  </data>
+  <data name="TransformDryRunRunning" xml:space="preserve">
+    <value>Running the rules over copies of the Revision…</value>
+  </data>
+  <data name="TransformDryRunStale" xml:space="preserve">
+    <value>The rules changed after the dry run. Run it again to list the changes of these rules.</value>
+  </data>
+  <data name="TransformDryRunSummary" xml:space="preserve">
+    <value>Proposed changes: {0}. Matches: {1}. Documents changed: {2}. Empty matches skipped: {3}.</value>
+  </data>
+  <data name="TransformDryRunRefused" xml:space="preserve">
+    <value>The dry run was refused: {0}</value>
+  </data>
+  <data name="TransformChanges" xml:space="preserve">
+    <value>Proposed changes</value>
+  </data>
+  <data name="TransformChangeAccepted" xml:space="preserve">
+    <value>Accepted · {0}. {1} · {2}: “{3}” → “{4}”</value>
+  </data>
+  <data name="TransformChangeRejected" xml:space="preserve">
+    <value>Rejected · {0}. {1} · {2}: “{3}” → “{4}”</value>
+  </data>
+  <data name="TransformChangeStateAccepted" xml:space="preserve">
+    <value>accepted</value>
+  </data>
+  <data name="TransformChangeStateRejected" xml:space="preserve">
+    <value>rejected</value>
+  </data>
+  <data name="TransformAccept" xml:space="preserve">
+    <value>Accept</value>
+  </data>
+  <data name="TransformReject" xml:space="preserve">
+    <value>Reject</value>
+  </data>
+  <data name="TransformAcceptAll" xml:space="preserve">
+    <value>Accept all</value>
+  </data>
+  <data name="TransformRejectAll" xml:space="preserve">
+    <value>Reject all</value>
+  </data>
+  <data name="TransformAcceptedCount" xml:space="preserve">
+    <value>Accepted: {0} of {1}.</value>
+  </data>
+  <data name="TransformCompareBefore" xml:space="preserve">
+    <value>Source before</value>
+  </data>
+  <data name="TransformCompareAfter" xml:space="preserve">
+    <value>Source with the accepted changes</value>
+  </data>
+  <data name="TransformCompareNone" xml:space="preserve">
+    <value>Select a change to compare its source before and after.</value>
+  </data>
+  <data name="TransformCompareChange" xml:space="preserve">
+    <value>Change {0} of rule “{1}” in {2} is {3}.</value>
+  </data>
+  <data name="TransformCompareDerived" xml:space="preserve">
+    <value>Change {0} of rule “{1}” in {2} is {3}. It reads text that changes {4} write, so it is accepted only with them and shown where their original text lies.</value>
+  </data>
+  <data name="TransformLineBreakMarker" xml:space="preserve">
+    <value>↵</value>
+  </data>
+  <data name="TransformTabMarker" xml:space="preserve">
+    <value>⇥</value>
+  </data>
+  <data name="TransformApply" xml:space="preserve">
+    <value>Apply accepted changes</value>
+  </data>
+  <data name="TransformRulesApplied" xml:space="preserve">
+    <value>Applied the accepted transform changes ({0}) to the Revision’s documents ({1}) as one step; Undo reverses it.</value>
+  </data>
+  <data name="TransformRulesNothingWritten" xml:space="preserve">
+    <value>The accepted changes leave every document as it was, so nothing was written.</value>
   </data>
   <data name="PrintGroupProfile" xml:space="preserve">
     <value>Profile</value>

@@ -8866,7 +8866,160 @@ Predlog: {4}</value>
     <value>„{0}“ još nije dostupno: potreban je pregled štampe, koji još ne postoji (GitHub prijava #{1}).</value>
   </data>
   <data name="PrintCommandNeedsRuleEditor" xml:space="preserve">
-    <value>„{0}“ još nije dostupno: potreban je uređivač pravila transformacije, koji još ne postoji (GitHub prijava #{1}).</value>
+    <value>„{0}“ još nije dostupno: uređivač pravila transformacije još nema ovu vrstu pravila (GitHub prijava #{1}).</value>
+  </data>
+  <data name="TransformRulesHelp" xml:space="preserve">
+    <value>Pravila se primenjuju redom kojim su navedena na tekst sadržajnih dokumenata revizije, nikada na njihove oznake. Probno pokretanje ništa ne menja; „Primeni“ upisuje prihvaćene izmene kao jedan korak koji „Opozovi“ poništava. Original se nikada ne menja.</value>
+  </data>
+  <data name="TransformRuleList" xml:space="preserve">
+    <value>Pravila</value>
+  </data>
+  <data name="TransformRuleAdd" xml:space="preserve">
+    <value>Dodaj pravilo</value>
+  </data>
+  <data name="TransformRuleRemove" xml:space="preserve">
+    <value>Ukloni pravilo</value>
+  </data>
+  <data name="TransformRuleMoveUp" xml:space="preserve">
+    <value>Pomeri gore</value>
+  </data>
+  <data name="TransformRuleMoveDown" xml:space="preserve">
+    <value>Pomeri dole</value>
+  </data>
+  <data name="TransformRuleEnabled" xml:space="preserve">
+    <value>Pravilo je uključeno</value>
+  </data>
+  <data name="TransformRuleName" xml:space="preserve">
+    <value>Naziv</value>
+  </data>
+  <data name="TransformRuleKind" xml:space="preserve">
+    <value>Poklapanje</value>
+  </data>
+  <data name="TransformRuleLiteral" xml:space="preserve">
+    <value>Doslovan tekst</value>
+  </data>
+  <data name="TransformRuleRegex" xml:space="preserve">
+    <value>Regularni izraz</value>
+  </data>
+  <data name="TransformRulePattern" xml:space="preserve">
+    <value>Pronađi</value>
+  </data>
+  <data name="TransformRuleReplacement" xml:space="preserve">
+    <value>Zameni sa</value>
+  </data>
+  <data name="TransformRuleMatchCase" xml:space="preserve">
+    <value>Razlikuj mala i velika slova</value>
+  </data>
+  <data name="TransformRuleWholeWord" xml:space="preserve">
+    <value>Samo cele reči</value>
+  </data>
+  <data name="TransformRuleScope" xml:space="preserve">
+    <value>Opseg</value>
+  </data>
+  <data name="TransformRuleScopeAll" xml:space="preserve">
+    <value>Svi sadržajni dokumenti</value>
+  </data>
+  <data name="TransformRuleScopeListed" xml:space="preserve">
+    <value>Izabrani dokumenti</value>
+  </data>
+  <data name="TransformRuleDocuments" xml:space="preserve">
+    <value>Dokumenti koje pravilo čita</value>
+  </data>
+  <data name="TransformRuleDefaultName" xml:space="preserve">
+    <value>Pravilo {0}</value>
+  </data>
+  <data name="TransformRuleNone" xml:space="preserve">
+    <value>Još nema pravila. Dodajte pravilo da biste počeli.</value>
+  </data>
+  <data name="TransformRuleRow" xml:space="preserve">
+    <value>{0}. {1}</value>
+  </data>
+  <data name="TransformRuleRowOff" xml:space="preserve">
+    <value>{0} (isključeno)</value>
+  </data>
+  <data name="TransformRuleRowProblem" xml:space="preserve">
+    <value>{0} (ne može da se pokrene)</value>
+  </data>
+  <data name="TransformRuleRowFound" xml:space="preserve">
+    <value>{0} · izmena: {1}, poklapanja: {2}</value>
+  </data>
+  <data name="TransformDryRun" xml:space="preserve">
+    <value>Probno pokreni</value>
+  </data>
+  <data name="TransformDryRunRequired" xml:space="preserve">
+    <value>Probno pokrenite pravila da biste videli izmene koje bi napravila. Ništa se ne menja dok ih ne primenite.</value>
+  </data>
+  <data name="TransformDryRunRunning" xml:space="preserve">
+    <value>Pravila se primenjuju na kopije revizije…</value>
+  </data>
+  <data name="TransformDryRunStale" xml:space="preserve">
+    <value>Pravila su se promenila posle probnog pokretanja. Pokrenite ga ponovo da biste videli izmene ovih pravila.</value>
+  </data>
+  <data name="TransformDryRunSummary" xml:space="preserve">
+    <value>Predloženih izmena: {0}. Poklapanja: {1}. Izmenjenih dokumenata: {2}. Preskočenih praznih poklapanja: {3}.</value>
+  </data>
+  <data name="TransformDryRunRefused" xml:space="preserve">
+    <value>Probno pokretanje je odbijeno: {0}</value>
+  </data>
+  <data name="TransformChanges" xml:space="preserve">
+    <value>Predložene izmene</value>
+  </data>
+  <data name="TransformChangeAccepted" xml:space="preserve">
+    <value>Prihvaćeno · {0}. {1} · {2}: „{3}“ → „{4}“</value>
+  </data>
+  <data name="TransformChangeRejected" xml:space="preserve">
+    <value>Odbijeno · {0}. {1} · {2}: „{3}“ → „{4}“</value>
+  </data>
+  <data name="TransformChangeStateAccepted" xml:space="preserve">
+    <value>prihvaćena</value>
+  </data>
+  <data name="TransformChangeStateRejected" xml:space="preserve">
+    <value>odbijena</value>
+  </data>
+  <data name="TransformAccept" xml:space="preserve">
+    <value>Prihvati</value>
+  </data>
+  <data name="TransformReject" xml:space="preserve">
+    <value>Odbij</value>
+  </data>
+  <data name="TransformAcceptAll" xml:space="preserve">
+    <value>Prihvati sve</value>
+  </data>
+  <data name="TransformRejectAll" xml:space="preserve">
+    <value>Odbij sve</value>
+  </data>
+  <data name="TransformAcceptedCount" xml:space="preserve">
+    <value>Prihvaćeno: {0} od {1}.</value>
+  </data>
+  <data name="TransformCompareBefore" xml:space="preserve">
+    <value>Izvor pre</value>
+  </data>
+  <data name="TransformCompareAfter" xml:space="preserve">
+    <value>Izvor sa prihvaćenim izmenama</value>
+  </data>
+  <data name="TransformCompareNone" xml:space="preserve">
+    <value>Izaberite izmenu da biste uporedili njen izvor pre i posle.</value>
+  </data>
+  <data name="TransformCompareChange" xml:space="preserve">
+    <value>Izmena {0} pravila „{1}“ u {2} je {3}.</value>
+  </data>
+  <data name="TransformCompareDerived" xml:space="preserve">
+    <value>Izmena {0} pravila „{1}“ u {2} je {3}. Ona čita tekst koji upisuju izmene {4}, pa se prihvata samo zajedno s njima i prikazuje se na mestu njihovog izvornog teksta.</value>
+  </data>
+  <data name="TransformLineBreakMarker" xml:space="preserve">
+    <value>↵</value>
+  </data>
+  <data name="TransformTabMarker" xml:space="preserve">
+    <value>⇥</value>
+  </data>
+  <data name="TransformApply" xml:space="preserve">
+    <value>Primeni prihvaćene izmene</value>
+  </data>
+  <data name="TransformRulesApplied" xml:space="preserve">
+    <value>Prihvaćene izmene transformacije ({0}) primenjene su na dokumente revizije ({1}) kao jedan korak; „Opozovi“ ga poništava.</value>
+  </data>
+  <data name="TransformRulesNothingWritten" xml:space="preserve">
+    <value>Prihvaćene izmene ostavljaju sve dokumente kakvi su bili, pa ništa nije upisano.</value>
   </data>
   <data name="PrintGroupProfile" xml:space="preserve">
     <value>Profil</value>
