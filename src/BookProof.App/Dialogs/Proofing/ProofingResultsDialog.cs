@@ -8,16 +8,16 @@ internal sealed class ProofingResultsDialog : FindingNavigationDialog<ProofingDi
     {
     }
 
-    internal static ViewChoice<ProofingDiagnostic> Row( ProofingDiagnostic diagnostic )
+    internal static ViewChoice<ProofingDiagnostic> Row( ProofingDiagnostic diagnostic ) =>
+        new( diagnostic, UiText.Format( UiText.OcrEvidenceAt, diagnostic.Path, diagnostic.Range.Offset, KindCaption( diagnostic ), diagnostic.Evidence ) );
+
+    /// <summary>What kind of finding it is: the OCR artifact it names, or grammar, spelling or typography.</summary>
+    internal static string KindCaption( ProofingDiagnostic diagnostic ) => diagnostic.OcrArtifact is { } artifact ? OcrFindingsDialog.ArtifactLabel( artifact ) : diagnostic.Category switch
     {
-        var type = diagnostic.OcrArtifact is { } artifact ? OcrFindingsDialog.ArtifactLabel( artifact ) : diagnostic.Category switch
-        {
-            ProofingDiagnosticKind.Grammar => UiText.RibbonGrammar,
-            ProofingDiagnosticKind.Spelling => UiText.RibbonSpelling,
-            _ => UiText.TypographyGroup
-        };
-        return new( diagnostic, UiText.Format( UiText.OcrEvidenceAt, diagnostic.Path, diagnostic.Range.Offset, type, diagnostic.Evidence ) );
-    }
+        ProofingDiagnosticKind.Grammar => UiText.RibbonGrammar,
+        ProofingDiagnosticKind.Spelling => UiText.RibbonSpelling,
+        _ => UiText.TypographyGroup
+    };
 
     private static string Summary( ProofingSettings settings, int count, ProofingProviders? providers, string spellingDirectory )
     {

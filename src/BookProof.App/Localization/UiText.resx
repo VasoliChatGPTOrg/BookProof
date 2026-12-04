@@ -3353,6 +3353,21 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ValidationBookWideLocation" xml:space="preserve">
     <value>{0} · book-wide finding</value>
   </data>
+  <data name="FindingsColumnSeverity" xml:space="preserve">
+    <value>Severity</value>
+  </data>
+  <data name="FindingsColumnCategory" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="FindingsColumnStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="FindingStatusCurrent" xml:space="preserve">
+    <value>Current</value>
+  </data>
+  <data name="FindingStatusStale" xml:space="preserve">
+    <value>Stale</value>
+  </data>
   <data name="ValidationCommittedDetail" xml:space="preserve">
     <value>{0} · project version {1} · {2} errors · {3} warnings</value>
   </data>
@@ -3404,9 +3419,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ValidationProblemCounts" xml:space="preserve">
     <value>{0} errors · {1} warnings · {2} suggestions</value>
   </data>
-  <data name="ValidationProblemDescription" xml:space="preserve">
-    <value>{0} · {1} · {2} · Rule: {3} · {4}</value>
-  </data>
   <data name="ValidationProblemIsStaleRunValidationAndSelectThe" xml:space="preserve">
     <value>Validation problem is stale; run Validation and select the current finding.</value>
   </data>
@@ -3416,8 +3428,8 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ValidationProblemsHelp" xml:space="preserve">
     <value>Errors, warnings and suggestions from committed content. Press Enter or double-click to open the checked source. Pending drafts are retained.</value>
   </data>
-  <data name="ValidationCategoryAndRule" xml:space="preserve">
-    <value>{0} · Rule: {1}</value>
+  <data name="ValidationRule" xml:space="preserve">
+    <value>Rule: {0}</value>
   </data>
   <data name="ValidationSourceChangedRunValidationBeforeNavigatingThisFinding" xml:space="preserve">
     <value>Validation source changed; run Validation before navigating this finding.</value>
@@ -6899,6 +6911,9 @@ Revision: {1}</value>
   </data>
   <data name="ProofingFindingRow" xml:space="preserve">
     <value>{0} · {1}</value>
+  </data>
+  <data name="ProofingFindingLocation" xml:space="preserve">
+    <value>{0} · character {1}</value>
   </data>
   <data name="ProofingStatusAccepted" xml:space="preserve">
     <value>Accepted</value>

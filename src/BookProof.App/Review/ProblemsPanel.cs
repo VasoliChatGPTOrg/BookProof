@@ -6,8 +6,6 @@ namespace Vipl.BookProof.App.Review;
 
 internal sealed class ProblemsPanel : ToolPanel
 {
-    private const string ErrorIcon = "error", WarningIcon = "warning", InformationIcon = "info";
-    private const string DangerTone = "danger", WarningTone = "warning";
     private readonly ListBox _list;
     private readonly ComboBox _filter;
     private readonly ComboBox _category;
@@ -17,6 +15,7 @@ internal sealed class ProblemsPanel : ToolPanel
     private InspectionRow[] _rows = [];
     private ValidationCheck _check = new();
     private bool _hasRevision;
+    private bool _stale;
     private readonly SuppressionScope _setting = new();
 
     private sealed record SeverityFilter( string Caption, FindingLevel? Level )
@@ -35,13 +34,13 @@ internal sealed class ProblemsPanel : ToolPanel
     internal ProblemsPanel( NameScope names, Func<string, string?, Control> glyph, Action<InspectionRow> navigate, Action listed ) : base( names )
     {
         _listed = listed;
-        RowDefinitions = new( "Auto,*" );
+        RowDefinitions = new( "Auto,Auto,*" );
         Classes.Add( "studio-problems" );
         _list = Named( "StudioProblems",
             new ListBox
             {
                 Classes = { "studio-problems-list" },
-                ItemTemplate = new FuncDataTemplate<InspectionRow?>( ( row, _ ) => row is null ? new TextBlock() : ProblemRow( row, glyph ) )
+                ItemTemplate = new FuncDataTemplate<InspectionRow?>( ( row, _ ) => row is null ? new TextBlock() : ProblemRow( row, _stale, glyph ) )
             } );
         Describe( _list, UiText.ValidationProblems, UiText.ValidationProblemsHelp );
         _filter = BuildFilter();
@@ -63,7 +62,8 @@ internal sealed class ProblemsPanel : ToolPanel
             Classes = { "studio-problems-toolbar" },
             Children = { _filter, _category, _open, _counts }
         } );
-        Place( this, _list, 1 );
+        Place( this, FindingsTable.Header(), 1 );
+        Place( this, _list, 2 );
     }
 
     private ComboBox BuildFilter()
@@ -145,50 +145,27 @@ internal sealed class ProblemsPanel : ToolPanel
         };
     }
 
-    private static StackPanel ProblemRow( InspectionRow row, Func<string, string?, Control> glyph )
+    /// <summary>A problem as a row of the shared findings table; its status says whether the validation is still current.</summary>
+    private static StackPanel ProblemRow( InspectionRow row, bool stale, Func<string, string?, Control> glyph )
     {
-        var ( label, icon, tone ) = row.Level switch
-        {
-            FindingLevel.Error => ( UiText.ErrorLabel, ErrorIcon, DangerTone ),
-            FindingLevel.Warning => ( UiText.WarningLabel, WarningIcon, WarningTone ),
-            _ => ( UiText.SuggestionLabel, InformationIcon, ( string? ) null )
-        };
-        var panel = new StackPanel
-        {
-            Classes = { "studio-problems-row" },
-            Children =
-            {
-                Row( glyph( icon, tone ), Text( label, "strong" ) ),
-                Wrapped( row.DisplayValue ),
-                Wrapped( UiText.Format( UiText.ValidationCategoryAndRule, row.Family, row.DisplayName ) ),
-                Wrapped( row.Source?.Location ?? UiText.Format( UiText.ValidationBookWideLocation, row.DisplayLocation ), true )
-            }
-        };
+        var table = new FindingsTableRow( row.Level,
+            UiText.Caption( row.Family ),
+            stale ? UiText.FindingStatusStale : UiText.FindingStatusCurrent,
+            row.DisplayValue,
+            row.Source?.Location ?? UiText.Format( UiText.ValidationBookWideLocation, row.DisplayLocation ),
+            UiText.Format( UiText.ValidationRule, row.DisplayName ) );
         var detail = row.DisplayDetail;
-        if ( detail.Length > 0 )
+        if ( detail.Length == 0 )
+            return FindingsTable.Row( table, glyph );
+        return FindingsTable.Row( table, glyph, new Expander
         {
-            panel.Children.Add( new Expander
+            Header = UiText.Details,
+            Content = new SelectableTextBlock
             {
-                Header = UiText.Details,
-                Content = new SelectableTextBlock
-                {
-                    Text = detail,
-                    TextWrapping = TextWrapping.Wrap
-                }
-            } );
-        }
-        Describe( panel, UiText.Format( UiText.ValidationProblemDescription, label, row.DisplayValue, row.Family, row.DisplayName, row.Source?.Location ?? row.DisplayLocation ) );
-        return panel;
-    }
-
-    private static TextBlock Wrapped( string text, bool muted = false )
-    {
-        var block = WrappedText( text );
-        if ( muted )
-        {
-            block.Classes.Add( "studio-muted" );
-        }
-        return block;
+                Text = detail,
+                TextWrapping = TextWrapping.Wrap
+            }
+        } );
     }
 
     internal void SelectError( InspectionRow row )
@@ -228,6 +205,18 @@ internal sealed class ProblemsPanel : ToolPanel
         _list.SelectedIndex = next;
         _list.ScrollIntoView( next );
         return _rows[ next ];
+    }
+
+    /// <summary>
+    /// Marks the listed problems as stale while drafts or changes are not validated, or as current again; the status column
+    /// of each row says so, and the rows are listed again only when that state changes.
+    /// </summary>
+    internal void MarkStale( bool stale )
+    {
+        if ( _stale == stale )
+            return;
+        _stale = stale;
+        Render();
     }
 
     internal void Show( ValidationCheck check, bool hasRevision )

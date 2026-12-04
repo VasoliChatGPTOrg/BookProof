@@ -1,3 +1,6 @@
+using Vipl.BookProof.App.Dialogs.Proofing;
+using Vipl.BookProof.App.Shell.Panels;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -161,6 +164,79 @@ internal sealed partial class GuiSuite
         Check( Preserved( studio.Session.Project.Before!, originalBytes ) && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
         studio.CloseTestSession();
     }
+
+    // Issue #464 (one table across validation and proofing with severity, category and status columns): the Problems panel
+    // and the proofing issues panel list their findings in the same findings table. Each has the header that names the three
+    // columns, every row fills them and lines them up under the header, and its accessible name reads them first. A
+    // validation row turns stale with a draft and keeps its selection; a proofing row's status follows Ignore. Neither book
+    // nor draft changes, and each panel keeps its own commands.
+    private void CheckSharedFindingsTable()
+    {
+        var ( validation, analysis ) = ShowInspectingStudio();
+        var book = LoadSecondChapterProblems( validation, "<p id='twice'>One</p><p id='twice' style='color:red'>Two</p>" );
+        var bytes = Snapshot( book );
+        Execute( validation, "validation", "focus-validation" );
+        var problems = Find<ListBox>( validation, "StudioProblems" );
+        string[] Expected( InspectionRow row, string status ) => [ FindingsTable.Caption( row.Level ), UiText.Caption( row.Family ), status ];
+        CheckFindingsTable( validation, problems, item => Expected( ( InspectionRow ) item, UiText.FindingStatusCurrent ) );
+        Check( problems.ItemCount == analysis.Validation.Issues.Length, "The Problems table did not list every validation finding" );
+        problems.SelectedIndex = 1;
+        var selected = problems.SelectedItem;
+        var ( buffer, pending ) = AppendPendingDraft( validation, "<!-- pending findings table draft -->" );
+        CheckFindingsTable( validation, problems, item => Expected( ( InspectionRow ) item, UiText.FindingStatusStale ) );
+        Check( ReferenceEquals( problems.SelectedItem, selected ) && buffer.Draft == pending && Preserved( book, bytes ),
+            "Marking the validation stale lost the selection or changed the draft or the book" );
+        validation.CloseTestSession();
+
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Proofing</title></head><body><p>ﬀ and ﬃ.</p></body></html>";
+        var ( proofing, _, findings ) = OpenProofingIssues( source );
+        string[] Proofed( object item, string status ) => [ UiText.SuggestionLabel, ProofingResultsDialog.KindCaption( ( ( ViewChoice<ProofingFindingRow> ) item ).Value.Finding ), status ];
+        CheckFindingsTable( proofing, findings, item => Proofed( item, UiText.RibbonUnresolved ) );
+        findings.SelectedIndex = 0;
+        Execute( proofing, "ignore-once" );
+        CheckFindingsTable( proofing, findings, item => Proofed( item, findings.Items.IndexOf( item ) == 0 ? UiText.ProofingStatusIgnored : UiText.RibbonUnresolved ) );
+        Check( proofing.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source && !proofing.Session.HasDrafts, "Listing the proofing table changed the book" );
+        proofing.CloseTestSession();
+    }
+
+    /// <summary>
+    /// Checks that <paramref name="list"/> sits under the findings table header and that every realized row shows the
+    /// severity, category and status that <paramref name="expected"/> gives its item, in columns aligned with the header.
+    /// </summary>
+    private static void CheckFindingsTable( StudioWindow studio, ListBox list, Func<object, string[]> expected )
+    {
+        Dispatcher.UIThread.RunJobs();
+        studio.UpdateLayout();
+        var header = list.GetVisualParent()!.GetVisualChildren().OfType<WrapPanel>().Single( line => line.Classes.Contains( "studio-findings-header" ) );
+        string[] columns = [ UiText.FindingsColumnSeverity, UiText.FindingsColumnCategory, UiText.FindingsColumnStatus ];
+        Check( header.Children.OfType<TextBlock>().Select( cell => cell.Text ).SequenceEqual( columns ), "The findings table header does not name its columns" );
+        var rows = list.GetVisualDescendants().OfType<WrapPanel>().Where( line => line.Classes.Contains( "studio-findings-columns" ) ).ToArray();
+        Check( rows.Length > 0 && rows.Length == list.GetRealizedContainers().Count(), "Not every realized finding is a row of the findings table" );
+        foreach ( var row in rows )
+        {
+            var item = row.FindAncestorOfType<ListBoxItem>()!.DataContext!;
+            string?[] cells = [ row.Children[ 0 ].GetVisualDescendants().OfType<TextBlock>().Single().Text,
+                ( ( TextBlock ) row.Children[ 1 ] ).Text,
+                ( ( TextBlock ) row.Children[ 2 ] ).Text ];
+            var name = Avalonia.Automation.AutomationProperties.GetName( row.GetVisualParent()! ) ?? "";
+            Check( cells.SequenceEqual( expected( item ) ) && name.StartsWith( string.Join( " · ", cells ) + " · ", StringComparison.Ordinal ),
+                "A findings row does not show its severity, category and status first: " + string.Join( " | ", cells ) + " / " + name );
+            // Each cell starts where its header column starts and is as wide, also where a narrow dock wraps the columns, and
+            // none reaches past the row.
+            for ( var column = 0; column < columns.Length; column ++ )
+            {
+                var cell = row.Children[ column ];
+                var start = cell.TranslatePoint( default, header )!.Value.X;
+                var right = cell.TranslatePoint( new( cell.Bounds.Width, 0 ), row )!.Value.X;
+                Check( Math.Abs( start - header.Children[ column ].Bounds.X ) < ColumnAlignmentTolerance
+                    && Math.Abs( cell.Bounds.Width - header.Children[ column ].Bounds.Width ) < ColumnAlignmentTolerance && right <= row.Bounds.Width + ColumnAlignmentTolerance,
+                    $"Column {column} of a findings row is not aligned with the header or is cut off" );
+            }
+        }
+    }
+
+    /// <summary>How far, in device-independent pixels, a findings cell may stand from its header column.</summary>
+    private const double ColumnAlignmentTolerance = 1;
 
     // Issue #464 (real screenshots of the findings table and selected correction): the panel with ignored findings and a
     // selected misspelling whose suggestions are listed, so a person can review the status, basis and suggestion layout.

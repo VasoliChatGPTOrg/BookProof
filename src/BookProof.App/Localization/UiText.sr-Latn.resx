@@ -3353,6 +3353,21 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="ValidationBookWideLocation" xml:space="preserve">
     <value>{0} · nalaz na nivou knjige</value>
   </data>
+  <data name="FindingsColumnSeverity" xml:space="preserve">
+    <value>Ozbiljnost</value>
+  </data>
+  <data name="FindingsColumnCategory" xml:space="preserve">
+    <value>Kategorija</value>
+  </data>
+  <data name="FindingsColumnStatus" xml:space="preserve">
+    <value>Stanje</value>
+  </data>
+  <data name="FindingStatusCurrent" xml:space="preserve">
+    <value>Aktuelno</value>
+  </data>
+  <data name="FindingStatusStale" xml:space="preserve">
+    <value>Zastarelo</value>
+  </data>
   <data name="ValidationCommittedDetail" xml:space="preserve">
     <value>{0} · verzija projekta {1} · {2} grešaka · {3} upozorenja</value>
   </data>
@@ -3404,9 +3419,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="ValidationProblemCounts" xml:space="preserve">
     <value>{0} grešaka · {1} upozorenja · {2} predloga</value>
   </data>
-  <data name="ValidationProblemDescription" xml:space="preserve">
-    <value>{0} · {1} · {2} · Pravilo: {3} · {4}</value>
-  </data>
   <data name="ValidationProblemIsStaleRunValidationAndSelectThe" xml:space="preserve">
     <value>Problem validacije je zastareo; pokrenite Validaciju i izaberite trenutni nalaz.</value>
   </data>
@@ -3416,8 +3428,8 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="ValidationProblemsHelp" xml:space="preserve">
     <value>Greške, upozorenja i predlozi iz potvrđenog sadržaja. Pritisnite Enter ili dvaput kliknite da otvorite provereni izvor. Nacrti na čekanju se zadržavaju.</value>
   </data>
-  <data name="ValidationCategoryAndRule" xml:space="preserve">
-    <value>{0} · Pravilo: {1}</value>
+  <data name="ValidationRule" xml:space="preserve">
+    <value>Pravilo: {0}</value>
   </data>
   <data name="ValidationSourceChangedRunValidationBeforeNavigatingThisFinding" xml:space="preserve">
     <value>Izvor validacije se promenio; pokrenite Validaciju pre prelaska na ovaj nalaz.</value>
@@ -6899,6 +6911,9 @@ Revizija: {1}</value>
   </data>
   <data name="ProofingFindingRow" xml:space="preserve">
     <value>{0} · {1}</value>
+  </data>
+  <data name="ProofingFindingLocation" xml:space="preserve">
+    <value>{0} · znak {1}</value>
   </data>
   <data name="ProofingStatusAccepted" xml:space="preserve">
     <value>Prihvaćeno</value>
