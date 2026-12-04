@@ -1,4 +1,4 @@
-<Styles xmlns:overview="using:Vipl.BookProof.App.Review.Overview" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:editing="using:Vipl.BookProof.App.Editing" xmlns:documents="using:Vipl.BookProof.App.Documents" xmlns:guides="using:Vipl.BookProof.App.Documents.Guides">
+<Styles xmlns:overview="using:Vipl.BookProof.App.Review.Overview" xmlns:shell="using:Vipl.BookProof.App.Shell" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:editing="using:Vipl.BookProof.App.Editing" xmlns:documents="using:Vipl.BookProof.App.Documents" xmlns:guides="using:Vipl.BookProof.App.Documents.Guides">
   <Styles.Resources>
     <ResourceDictionary>
       <x:Double x:Key="Studio.Layout.LanguageDialog.Width">540</x:Double>
@@ -501,7 +501,7 @@
       <x:Double x:Key="Studio.Layout.FindingsTable.RowSpacing">4</x:Double>
       <Thickness x:Key="Studio.Layout.FindingsTable.RowInset">8</Thickness>
       <x:Double x:Key="Studio.Layout.FindingsTable.ColumnGap">12</x:Double>
-      <!-- The list item's padding (12) and the row's inset (8) on both sides, so header and rows wrap at the same width. -->
+      <!-- The list item's padding (12) and the row's inset (8) on both sides, so header and rows change layout at one width. -->
       <Thickness x:Key="Studio.Layout.FindingsTable.HeaderInset">20,4,20,2</Thickness>
       <x:Double x:Key="Studio.Layout.FindingsTable.SeverityWidth">104</x:Double>
       <x:Double x:Key="Studio.Layout.FindingsTable.CategoryWidth">140</x:Double>
@@ -1334,13 +1334,13 @@
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.FindingsTable.RowSpacing}" />
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.FindingsTable.RowInset}" />
   </Style>
-  <Style Selector="Window.studio WrapPanel.studio-findings-columns, Window.studio WrapPanel.studio-findings-header">
-    <Setter Property="ItemSpacing" Value="{DynamicResource Studio.Layout.FindingsTable.ColumnGap}" />
+  <Style Selector="Window.studio shell|FindingsColumns">
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.FindingsTable.ColumnGap}" />
   </Style>
-  <Style Selector="Window.studio WrapPanel.studio-findings-header">
+  <Style Selector="Window.studio shell|FindingsColumns.studio-findings-header">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.FindingsTable.HeaderInset}" />
   </Style>
-  <Style Selector="Window.studio WrapPanel.studio-findings-columns TextBlock, Window.studio WrapPanel.studio-findings-header TextBlock">
+  <Style Selector="Window.studio shell|FindingsColumns TextBlock">
     <Setter Property="TextTrimming" Value="CharacterEllipsis" />
   </Style>
   <Style Selector="Window.studio :is(Control).studio-findings-severity">
