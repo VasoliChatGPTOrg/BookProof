@@ -25,7 +25,26 @@ public sealed partial class StudioWindow
         _caretViewportReads.Add( side );
         _pendingViewportReads.Remove( ( side, EditorView.Code ) );
         // Layout scrolls caused by revealing a caret must not replace that caret with a viewport anchor.
-        Dispatcher.UIThread.Post( () => _caretViewportReads.Remove( side ), DispatcherPriority.Background );
+        Dispatcher.UIThread.Post( () => ReleaseCaretViewportReads( side ), DispatcherPriority.Background );
+    }
+
+    /// <summary>
+    /// Ends the suppression of a caret's reveal. The reveal scrolls the Code viewport in a layout pass, and every later pass can
+    /// raise another scroll event at that revealed position. The pending reveal is laid out now and its viewport becomes the
+    /// Code reading without navigating, so those events find the viewport unmoved and the caret keeps leading synchronization.
+    /// </summary>
+    private void ReleaseCaretViewportReads( BookSide side )
+    {
+        if ( !_closed )
+        {
+            UpdateLayout();
+            if ( !_rendering.Suppressed && !_restoringLocations.Suppressed && ReadCodeViewport( side ) is { } revealed )
+            {
+                StoreRendererReading( revealed, EditorView.Code, ReadingInput( side ) == EditorView.Code );
+            }
+        }
+
+        _caretViewportReads.Remove( side );
     }
 
     private void SuppressBookRevealReads( BookSide side )
@@ -170,11 +189,18 @@ public sealed partial class StudioWindow
 
     private void CaptureCodeReading( BookSide side )
     {
-        if ( _rendering.Suppressed || _restoringLocations.Suppressed )
-            return;
+        if ( !_rendering.Suppressed && !_restoringLocations.Suppressed && ReadCodeViewport( side ) is { } reading )
+        {
+            PublishReading( reading, EditorView.Code );
+        }
+    }
+
+    /// <summary>The reading at the top of a side's Code viewport; the viewport's horizontal offset is kept with its document view.</summary>
+    private ReadingPosition? ReadCodeViewport( BookSide side )
+    {
         var editors = Views[ side ].Editors.Values.ToArray();
         if ( editors.Length == 0 )
-            return;
+            return null;
         NativeCodeEditor editor;
         double offset;
         var outer = Views[ side ].CodeScroll;
@@ -191,7 +217,7 @@ public sealed partial class StudioWindow
         var location = ( DocumentLocation ) editor.Tag!;
         var buffer = Session.FindBuffer( side, location.Path );
         if ( buffer is null )
-            return;
+            return null;
         var height = Math.Max( 1, editor.TextArea.TextView.DefaultLineHeight );
         var line = Math.Clamp( ( int ) ( offset / height ) + 1, 1, editor.Document.LineCount );
         var view = State.ViewFor( side, buffer.Path );
@@ -214,8 +240,7 @@ public sealed partial class StudioWindow
                 sourceLocation = SourceLocation( buffer, start );
             }
         }
-        var reading = new ReadingPosition( sourceLocation, ( offset % height ) / height );
-        PublishReading( reading, EditorView.Code );
+        return new ReadingPosition( sourceLocation, ( offset % height ) / height );
     }
 
     private ReadingPosition? LastRendererReading( BookSide side, EditorView renderer )

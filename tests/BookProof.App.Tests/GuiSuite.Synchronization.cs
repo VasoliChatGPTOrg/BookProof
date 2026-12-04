@@ -86,6 +86,29 @@ internal sealed partial class GuiSuite
             restored.CloseTestSession();
             studio.CloseTestSession();
         } );
+
+        // Issue #523 (TD-67, owner and fix): a synchronization that starts right after two books are opened plans from the
+        // caret the reader placed, so the Original aligns. Revealing the caret scrolls the stacked Code viewport in a layout
+        // pass, and later passes report scroll events at the revealed position; under load such a pass ran between the caret
+        // and Sync now, was taken for the reader's own scroll and left the Original without an anchor.
+        Test( "Synchronization right after opening two books aligns the Original with the caret even when a later layout pass reports the revealed viewport",
+            () =>
+        {
+            var studio = OpenSecondChapterCode( "sync-manual" );
+            PlaceCodeCaret( studio, BookSide.Revision, "second.xhtml", "Paragraph 20", 5 );
+            // The next pass of the render loop, which a loaded machine runs only after the caret's reveal has been handled.
+            studio.Views[ BookSide.Revision ].CodeScroll!.InvalidateMeasure();
+            studio.UpdateLayout();
+            Dispatcher.UIThread.RunJobs();
+            Execute( studio, "sync-now" );
+            Pump( () => studio.SynchronizationTask );
+            var caret = studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Position;
+            var original = studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position;
+            Check( studio.State.ActiveResources[ BookSide.Original ] == "second.xhtml" && original is { TextOffset: 5 } && original.BlockIndex == caret?.BlockIndex,
+                $"Sync now did not align the Original with the caret: {original} for {caret} · {studio.GlobalStatus.Text}" );
+            studio.CloseTestSession();
+        } );
+
         Test( "Locked synchronization follows semantic caret and scrolling without replacing either current editor",
             () =>
         {

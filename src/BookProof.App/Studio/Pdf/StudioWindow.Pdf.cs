@@ -50,13 +50,15 @@ public sealed partial class StudioWindow
         _pdfDisplayOperation.Cancel();
         PdfRenderer.Bind( bytes );
         _scan.Bind( count, identity, sourcePath, pageSizes );
-        ReadPdfText( bytes );
         if ( !preserveMapping )
         {
             State.PdfView = new();
         }
 
         Session.ReplacePdf( bytes, name, count, preserveMapping, markDirty );
+        // The read keeps its text layer only for the scan the session holds, and a short read can finish before its
+        // continuation is awaited, so it starts once the session holds these bytes.
+        ReadPdfText( bytes );
 
         using ( _restoringPdf.Enter() )
         {
