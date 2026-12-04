@@ -42,6 +42,18 @@ internal static partial class UiText
         _ => System
     };
 
+    internal static string Caption( ValidationRuleFamily family ) => family switch
+    {
+        ValidationRuleFamily.LinksAndIds => ValidationFamilyLinksAndIds,
+        ValidationRuleFamily.Css => ValidationFamilyCss,
+        ValidationRuleFamily.Notes => ValidationFamilyNotes,
+        ValidationRuleFamily.Pages => ValidationFamilyPages,
+        ValidationRuleFamily.Package => ValidationFamilyPackage,
+        ValidationRuleFamily.Markup => ValidationFamilyMarkup,
+        ValidationRuleFamily.OriginalAudit => ValidationFamilyOriginalAudit,
+        _ => ValidationFamilyOther
+    };
+
     /// <summary>A language's name in that language, so a reader can find their own language in any interface language.</summary>
     private static string Caption( InterfaceLanguage language ) => language switch
     {
@@ -57,6 +69,7 @@ internal static partial class UiText
         ChangeKind kind => Caption( kind ),
         AppearancePreference preference => Caption( preference ),
         InterfaceLanguage language => Caption( language ),
+        ValidationRuleFamily family => Caption( family ),
         _ => argument
     };
 }

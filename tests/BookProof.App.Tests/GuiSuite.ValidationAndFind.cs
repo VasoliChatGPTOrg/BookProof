@@ -278,8 +278,7 @@ internal sealed partial class GuiSuite
         Test( "The shared Validation ribbon counts filters and steps through one validation state in each checking workspace and never passes EPUBCheck",
             () =>
         {
-            var analysis = new ReviewAnalysis( ReviewAnalysis.Inspect );
-            var studio = ShowValidationStudio( analysis );
+            var ( studio, analysis ) = ShowInspectingStudio();
             ResizeStudio( studio, 1440 );
             Check( studio.CommandUnavailable( "problem-filter-errors" ) == UiText.OpenARevisionEPUBFirst && studio.CommandUnavailable( "validation-epubcheck" ) == UiText.EpubCheckUnavailable,
                 "The Validation ribbon commands must say why they wait for a revision" );
@@ -305,14 +304,11 @@ internal sealed partial class GuiSuite
             var filter = Find<ComboBox>( studio, "StudioProblemFilter" );
             var list = Find<ListBox>( studio, "StudioProblems" );
             Execute( studio, "problem-filter-errors" );
-            var menu = validationTab.GetLogicalDescendants().OfType<Button>().Single( button => button.Flyout is MenuFlyout choices
-                && choices.Items.OfType<MenuItem>().Any( item => Equals( item.Tag, "problem-filter-errors" ) ) );
-            menu.Flyout!.ShowAt( menu );
-            Dispatcher.UIThread.RunJobs();
+            var menu = OpenRibbonMenu( validationTab, "problem-filter-errors" );
             Check( filter.SelectedIndex == 1 && MenuChecked( studio, "problem-filter-errors" ) && !MenuChecked( studio, "problem-filter-all" )
                 && list.ItemCount == counts.Errors && list.Items.OfType<InspectionRow>().All( row => row.Level == FindingLevel.Error ),
                 "The ribbon's severity filter did not list only errors" );
-            menu.Flyout.Hide();
+            menu.Flyout!.Hide();
             Execute( studio, "problem-next" );
             Pump( studio.ProblemNavigationTask );
             Check( list.SelectedItem is InspectionRow { Level: FindingLevel.Error } && ReferenceEquals( list.SelectedItem, list.Items[ 0 ] ), "Next problem does not follow the ribbon's filter" );
@@ -329,9 +325,7 @@ internal sealed partial class GuiSuite
             Check( studio.CommandUnavailable( "report" ) is null && studio.CommandUnavailable( "validation-epub2" ) is null, "The ribbon's report and profile commands are not available for a current result" );
 
             // A draft makes the shared counter stale in every workspace until it is applied and validated.
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            var pending = buffer.Draft + "<!-- pending validation ribbon draft -->";
-            studio.Session.UpdateDraft( buffer, pending );
+            var ( buffer, pending ) = AppendPendingDraft( studio, "<!-- pending validation ribbon draft -->" );
             Check( counter.Text == UiText.ValidationDraftsUnvalidated && counter.Classes.Contains( "studio-validation-stale" ), "A pending draft was counted as validated" );
             foreach ( var ( workspace, first ) in new[]
             {
@@ -349,6 +343,82 @@ internal sealed partial class GuiSuite
             Check( validationTab.IsVisible && counter.Text == UiText.ValidationDraftsUnvalidated, "Print does not open the optional Validation ribbon with the shared state" );
             Check( buffer.Modified && buffer.Draft == pending && Preserved( book, bytes ),
                 "The Validation ribbon changed the draft or the book" );
+            studio.CloseTestSession();
+        } );
+        // Issue #470 (category/severity counters, filter, accessibility): the ribbon counts the shared validation by rule family
+        // beside its severity counter, and its category filter drives the Problems panel's category filter, which combines
+        // with the severity filter for the list and for previous and next; both are named and work from the keyboard, the
+        // counter turns stale with a draft, and neither the draft nor the book changes.
+        Test( "The Validation ribbon counts problems by category and its category filter combines with the severity filter",
+            () =>
+        {
+            var ( studio, analysis ) = ShowInspectingStudio();
+            Check( studio.CommandUnavailable( "problem-category-css" ) == UiText.OpenARevisionEPUBFirst, "The category filter must wait for a revision" );
+            var book = LoadSecondChapterProblems( studio, "<p id='twice'>One</p><p id='twice' style='color:red'>Two</p><p hidden='hidden'>Hidden</p>" );
+            var bytes = Snapshot( book );
+            Execute( studio, "workspace-structure", "validation" );
+            var validationTab = studio.Ribbon.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, StudioRibbonTab.Validation ) );
+            studio.Ribbon.SelectedItem = validationTab;
+            Dispatcher.UIThread.RunJobs();
+
+            var families = analysis.Validation.FamilyCounts;
+            var counter = Find<TextBlock>( studio, "StudioValidationCategoryCounter" );
+            var expected = string.Join( " · ", families.Select( count => UiText.Format( UiText.ValidationFamilyCount, UiText.Caption( count.Family ), count.Count ) ) );
+            Check( families.Select( count => count.Family ).Contains( ValidationRuleFamily.LinksAndIds ) && families.Select( count => count.Family ).Contains( ValidationRuleFamily.Css )
+                && families.Select( count => count.Family ).Contains( ValidationRuleFamily.Markup ) && counter.IsVisible && counter.Text == expected
+                && Avalonia.Automation.AutomationProperties.GetName( counter ) == UiText.Format( UiText.ValidationFamilyCountsName, expected ) && !counter.Classes.Contains( "studio-validation-stale" ),
+                "The category counter does not count the current validation by rule family: " + counter.Text );
+            var menu = OpenRibbonMenu( validationTab, "problem-category-css" );
+            var offered = ( ( MenuFlyout ) menu.Flyout! ).Items.OfType<MenuItem>().Select( item => ( string ) item.Tag! ).ToArray();
+            Check( Avalonia.Automation.AutomationProperties.GetName( menu ) == UiText.RibbonProblemCategory && offered.SequenceEqual( ValidationCategoryCommands.Ids )
+                && ValidationCategoryCommands.Commands.Where( command => command.Family is not null ).Select( command => command.Family!.Value ).SequenceEqual( ProblemsPanel.FilteredFamilies ),
+                "The category menu is not named or does not offer one command for each filtered rule family" );
+
+            // The ribbon's category filter is the panel's own, and it combines with the severity filter.
+            var category = Find<ComboBox>( studio, "StudioProblemCategoryFilter" );
+            var list = Find<ListBox>( studio, "StudioProblems" );
+            InspectionRow[] Listed() => [ .. list.Items.OfType<InspectionRow>() ];
+            menu.Flyout!.Hide();
+            Execute( studio, "problem-category-css" );
+            menu.Flyout.ShowAt( menu );
+            Dispatcher.UIThread.RunJobs();
+            Check( category.SelectedIndex == 2 && MenuChecked( studio, "problem-category-css" ) && !MenuChecked( studio, ValidationCategoryCommands.All )
+                && Listed().Length == analysis.Validation.Issues.Count( row => row.Family == ValidationRuleFamily.Css ) && Listed().All( row => row.Family == ValidationRuleFamily.Css ),
+                "The ribbon's category filter did not list only CSS problems" );
+            menu.Flyout.Hide();
+            Execute( studio, "problem-category-links-ids", "problem-filter-errors" );
+            var errors = analysis.Validation.Issues.Where( row => row.Family == ValidationRuleFamily.LinksAndIds && row.Level == FindingLevel.Error ).ToArray();
+            Check( errors.Length > 0 && Listed().Length == errors.Length && Listed().All( errors.Contains ), "The category and severity filters did not combine" );
+            Execute( studio, "problem-next" );
+            Pump( studio.ProblemNavigationTask );
+            Check( list.SelectedItem is InspectionRow { Family: ValidationRuleFamily.LinksAndIds, Level: FindingLevel.Error }, "Next problem does not follow both filters" );
+            Execute( studio, "problem-category-markup" );
+            Check( Listed().Length == 0 && studio.CommandUnavailable( "problem-next" ) == UiText.NoValidationProblemsListed,
+                "Hidden content is a warning, so no markup error may be listed or stepped to" );
+            Execute( studio, "problem-filter-all" );
+            Check( Listed().Length > 0 && Listed().All( row => row.Family == ValidationRuleFamily.Markup ) && studio.CommandUnavailable( "problem-next" ) is null,
+                "Every severity of the chosen category was not listed again" );
+
+            // The panel's category filter is named and moves with the arrow keys like the severity filter.
+            Check( Avalonia.Automation.AutomationProperties.GetName( category ) == UiText.FilterValidationProblemsByCategory, "The category filter has no accessible name" );
+            Execute( studio, ValidationCategoryCommands.All );
+            category.Focus();
+            category.RaiseEvent( new KeyEventArgs
+            {
+                RoutedEvent = InputElement.KeyDownEvent,
+                Key = Key.Down
+            } );
+            Dispatcher.UIThread.RunJobs();
+            Check( category.SelectedIndex == 1 && Listed().Length > 0 && Listed().All( row => row.Family == ValidationRuleFamily.LinksAndIds ),
+                "Choosing the next category with the arrow key did not list it" );
+            Execute( studio, ValidationCategoryCommands.All );
+            Check( Listed().Length == analysis.Validation.Issues.Length, "Every category was not listed again" );
+
+            // A draft outdates the category counter with the severity counter, and the filters changed neither the draft nor the book.
+            var ( buffer, pending ) = AppendPendingDraft( studio, "<!-- pending category draft -->" );
+            Check( Preserved( book, bytes ) && buffer.Draft == pending && counter.Classes.Contains( "studio-validation-stale" )
+                && Find<TextBlock>( studio, "StudioValidationCounter" ).Classes.Contains( "studio-validation-stale" ),
+                "A pending draft left the category counter current, or the category filter changed the draft or the book" );
             studio.CloseTestSession();
         } );
         // Issue #470 (run/cancel, stale results invalidation, no false pass): Cancel stops the running validation from the
@@ -749,6 +819,32 @@ internal sealed partial class GuiSuite
         var studio = Track( new StudioWindow( ScriptedRuntime( analysis ), "edit" ) );
         studio.Show();
         return studio;
+    }
+
+    /// <summary>An empty Edit workspace whose validation runs the real inspection.</summary>
+    private ( StudioWindow Studio, ReviewAnalysis Analysis ) ShowInspectingStudio()
+    {
+        var analysis = new ReviewAnalysis( ReviewAnalysis.Inspect );
+        return ( ShowValidationStudio( analysis ), analysis );
+    }
+
+    /// <summary>The menu button of <paramref name="tab"/> that offers the command <paramref name="id"/>, with its menu open.</summary>
+    private static Button OpenRibbonMenu( TabItem tab, string id )
+    {
+        var menu = tab.GetLogicalDescendants().OfType<Button>().Single( button => button.Flyout is MenuFlyout choices
+            && choices.Items.OfType<MenuItem>().Any( item => Equals( item.Tag, id ) ) );
+        menu.Flyout!.ShowAt( menu );
+        Dispatcher.UIThread.RunJobs();
+        return menu;
+    }
+
+    /// <summary>Appends <paramref name="marker"/> to the Revision's book.xhtml draft and leaves it pending.</summary>
+    private static ( SourceBuffer Buffer, string Draft ) AppendPendingDraft( StudioWindow studio, string marker )
+    {
+        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+        var draft = buffer.Draft + marker;
+        studio.Session.UpdateDraft( buffer, draft );
+        return ( buffer, draft );
     }
 
     /// <summary>Opens a navigation book whose second chapter ends with <paramref name="paragraphs"/> as the revision.</summary>

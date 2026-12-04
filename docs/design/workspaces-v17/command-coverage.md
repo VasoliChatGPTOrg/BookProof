@@ -121,7 +121,7 @@ element; they never invent alternative text. Color contrast is not audited becau
 One Validation ribbon ([#470](https://github.com/VasoliChatGPTOrg/BookProof/issues/470)) is shown in Structure, Review,
 Publishing, Accessibility (where it opens first) and Automation, and offered in Print and Compare. Edit keeps the
 Validation group of its EPUB ribbon. Every control is the registered command, so each workspace reaches the same
-validation result, Problems list, severity filter and report. Each kind of check stays a separate command with its own
+validation result, Problems list, severity and category filters and report. Each kind of check stays a separate command with its own
 result; none of them stands in for another.
 
 | Group / control | Stable ID | Eligibility | Production owner | Status and issue |
@@ -135,7 +135,9 @@ result; none of them stands in for another.
 | Findings / Problems | `focus-validation` | Always | `StudioWindow` docking | Implemented |
 | Findings / Previous and next problem | `problem-previous`, `problem-next` | Listed validation problems | `StudioWindow.Problems` | Implemented, #470 |
 | Findings / Severity (all, errors, warnings, suggestions) | `problem-filter-all`, `problem-filter-errors`, `problem-filter-warnings`, `problem-filter-suggestions` | A revision is open | `StudioWindow.ValidationRibbon`, `Review/ProblemsPanel` | Implemented, #470 |
+| Findings / Category (all, links and IDs, CSS, notes, pages, package, markup, original audit); combines with the severity filter | `problem-category-all`, `problem-category-links-ids`, `problem-category-css`, `problem-category-notes`, `problem-category-pages`, `problem-category-package`, `problem-category-markup`, `problem-category-original-audit` | A revision is open | `Commands/ValidationCategoryCommands`, `Review/ProblemsPanel`, `Core/Review/Inspection/ValidationRuleFamily` | Implemented, #470 |
 | Findings / counter: the shared validation state, stale while drafts or changes are not validated | `StudioValidationCounter` | Always | `StudioWindow.Validation` | Implemented, #470 |
+| Findings / category counter: findings of the same validation by rule family, stale with the severity counter | `StudioValidationCategoryCounter` | A completed validation lists findings | `StudioWindow.ValidationRibbon` | Implemented, #470 |
 | Profiles / Validation profile (EPUB 3, EPUB 2, Custom) | `validation-epub3`, `validation-epub2`, `validation-profile` | A revision is open | `StudioWindow.Review` | Implemented |
 | Profiles / Export report (HTML, JSON, text) | `report-html`, `report`, `report-text` | A validation result exists | `StudioWindow.FileOperations`, `Core/Review/ValidationReport` | Implemented |
 

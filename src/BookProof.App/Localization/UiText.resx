@@ -54,6 +54,9 @@
   <data name="AllSeverities" xml:space="preserve">
     <value>All severities</value>
   </data>
+  <data name="AllCategories" xml:space="preserve">
+    <value>All categories</value>
+  </data>
   <data name="AmbiguousOriginalPrintedPage" xml:space="preserve">
     <value>More than one original EPUB marker resolves to this physical page; no unique source location is claimed.</value>
   </data>
@@ -851,6 +854,9 @@
   </data>
   <data name="FilterValidationProblemsBySeverity" xml:space="preserve">
     <value>Filter validation problems by severity</value>
+  </data>
+  <data name="FilterValidationProblemsByCategory" xml:space="preserve">
+    <value>Filter validation problems by category</value>
   </data>
   <data name="Find" xml:space="preserve">
     <value>Find</value>
@@ -3399,7 +3405,7 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
     <value>{0} errors · {1} warnings · {2} suggestions</value>
   </data>
   <data name="ValidationProblemDescription" xml:space="preserve">
-    <value>{0} · {1} · Rule: {2} · {3}</value>
+    <value>{0} · {1} · {2} · Rule: {3} · {4}</value>
   </data>
   <data name="ValidationProblemIsStaleRunValidationAndSelectThe" xml:space="preserve">
     <value>Validation problem is stale; run Validation and select the current finding.</value>
@@ -3410,8 +3416,8 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ValidationProblemsHelp" xml:space="preserve">
     <value>Errors, warnings and suggestions from committed content. Press Enter or double-click to open the checked source. Pending drafts are retained.</value>
   </data>
-  <data name="ValidationRule" xml:space="preserve">
-    <value>Rule: {0}</value>
+  <data name="ValidationCategoryAndRule" xml:space="preserve">
+    <value>{0} · Rule: {1}</value>
   </data>
   <data name="ValidationSourceChangedRunValidationBeforeNavigatingThisFinding" xml:space="preserve">
     <value>Validation source changed; run Validation before navigating this finding.</value>
@@ -5533,7 +5539,7 @@ Revision: {1}</value>
     <value>Open the next listed validation problem</value>
   </data>
   <data name="NoValidationProblemsListed" xml:space="preserve">
-    <value>No validation problems are listed. Run Validation or choose another severity.</value>
+    <value>No validation problems are listed. Run Validation or choose another severity or category.</value>
   </data>
   <data name="RibbonFindings" xml:space="preserve">
     <value>Findings</value>
@@ -5543,6 +5549,39 @@ Revision: {1}</value>
   </data>
   <data name="RibbonProblemSeverity" xml:space="preserve">
     <value>Severity</value>
+  </data>
+  <data name="RibbonProblemCategory" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="ValidationFamilyLinksAndIds" xml:space="preserve">
+    <value>Links and IDs</value>
+  </data>
+  <data name="ValidationFamilyCss" xml:space="preserve">
+    <value>CSS</value>
+  </data>
+  <data name="ValidationFamilyNotes" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="ValidationFamilyPages" xml:space="preserve">
+    <value>Pages</value>
+  </data>
+  <data name="ValidationFamilyPackage" xml:space="preserve">
+    <value>Package</value>
+  </data>
+  <data name="ValidationFamilyMarkup" xml:space="preserve">
+    <value>Markup</value>
+  </data>
+  <data name="ValidationFamilyOriginalAudit" xml:space="preserve">
+    <value>Original audit</value>
+  </data>
+  <data name="ValidationFamilyOther" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="ValidationFamilyCount" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="ValidationFamilyCountsName" xml:space="preserve">
+    <value>Validation findings by category: {0}</value>
   </data>
   <data name="RibbonValidationProfiles" xml:space="preserve">
     <value>Profiles</value>
@@ -5558,6 +5597,12 @@ Revision: {1}</value>
   </data>
   <data name="ListOnlyValidationSuggestions" xml:space="preserve">
     <value>List only validation suggestions</value>
+  </data>
+  <data name="ListProblemsOfEveryCategory" xml:space="preserve">
+    <value>List validation problems of every category</value>
+  </data>
+  <data name="ListOnlyValidationCategory" xml:space="preserve">
+    <value>List only validation problems in {0}</value>
   </data>
   <data name="RibbonEpubCheck" xml:space="preserve">
     <value>EPUBCheck</value>

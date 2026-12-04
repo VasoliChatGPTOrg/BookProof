@@ -54,6 +54,9 @@
   <data name="AllSeverities" xml:space="preserve">
     <value>Sve ozbiljnosti</value>
   </data>
+  <data name="AllCategories" xml:space="preserve">
+    <value>Sve kategorije</value>
+  </data>
   <data name="AmbiguousOriginalPrintedPage" xml:space="preserve">
     <value>Više od jedne oznake originalnog EPUB-a odgovara ovoj fizičkoj strani; jedinstvena lokacija u izvoru se ne navodi.</value>
   </data>
@@ -851,6 +854,9 @@
   </data>
   <data name="FilterValidationProblemsBySeverity" xml:space="preserve">
     <value>Filtriraj probleme validacije po ozbiljnosti</value>
+  </data>
+  <data name="FilterValidationProblemsByCategory" xml:space="preserve">
+    <value>Filtriraj probleme validacije po kategoriji</value>
   </data>
   <data name="Find" xml:space="preserve">
     <value>Pronađi</value>
@@ -3399,7 +3405,7 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
     <value>{0} grešaka · {1} upozorenja · {2} predloga</value>
   </data>
   <data name="ValidationProblemDescription" xml:space="preserve">
-    <value>{0} · {1} · Pravilo: {2} · {3}</value>
+    <value>{0} · {1} · {2} · Pravilo: {3} · {4}</value>
   </data>
   <data name="ValidationProblemIsStaleRunValidationAndSelectThe" xml:space="preserve">
     <value>Problem validacije je zastareo; pokrenite Validaciju i izaberite trenutni nalaz.</value>
@@ -3410,8 +3416,8 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="ValidationProblemsHelp" xml:space="preserve">
     <value>Greške, upozorenja i predlozi iz potvrđenog sadržaja. Pritisnite Enter ili dvaput kliknite da otvorite provereni izvor. Nacrti na čekanju se zadržavaju.</value>
   </data>
-  <data name="ValidationRule" xml:space="preserve">
-    <value>Pravilo: {0}</value>
+  <data name="ValidationCategoryAndRule" xml:space="preserve">
+    <value>{0} · Pravilo: {1}</value>
   </data>
   <data name="ValidationSourceChangedRunValidationBeforeNavigatingThisFinding" xml:space="preserve">
     <value>Izvor validacije se promenio; pokrenite Validaciju pre prelaska na ovaj nalaz.</value>
@@ -5533,7 +5539,7 @@ Revizija: {1}</value>
     <value>Otvori sledeći prikazani problem validacije</value>
   </data>
   <data name="NoValidationProblemsListed" xml:space="preserve">
-    <value>Nema prikazanih problema validacije. Pokrenite Validaciju ili izaberite drugu ozbiljnost.</value>
+    <value>Nema prikazanih problema validacije. Pokrenite Validaciju ili izaberite drugu ozbiljnost ili kategoriju.</value>
   </data>
   <data name="RibbonFindings" xml:space="preserve">
     <value>Nalazi</value>
@@ -5543,6 +5549,39 @@ Revizija: {1}</value>
   </data>
   <data name="RibbonProblemSeverity" xml:space="preserve">
     <value>Ozbiljnost</value>
+  </data>
+  <data name="RibbonProblemCategory" xml:space="preserve">
+    <value>Kategorija</value>
+  </data>
+  <data name="ValidationFamilyLinksAndIds" xml:space="preserve">
+    <value>Veze i ID-ovi</value>
+  </data>
+  <data name="ValidationFamilyCss" xml:space="preserve">
+    <value>CSS</value>
+  </data>
+  <data name="ValidationFamilyNotes" xml:space="preserve">
+    <value>Napomene</value>
+  </data>
+  <data name="ValidationFamilyPages" xml:space="preserve">
+    <value>Stranice</value>
+  </data>
+  <data name="ValidationFamilyPackage" xml:space="preserve">
+    <value>Paket</value>
+  </data>
+  <data name="ValidationFamilyMarkup" xml:space="preserve">
+    <value>Označavanje</value>
+  </data>
+  <data name="ValidationFamilyOriginalAudit" xml:space="preserve">
+    <value>Provera prema originalu</value>
+  </data>
+  <data name="ValidationFamilyOther" xml:space="preserve">
+    <value>Ostalo</value>
+  </data>
+  <data name="ValidationFamilyCount" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="ValidationFamilyCountsName" xml:space="preserve">
+    <value>Nalazi validacije po kategorijama: {0}</value>
   </data>
   <data name="RibbonValidationProfiles" xml:space="preserve">
     <value>Profili</value>
@@ -5558,6 +5597,12 @@ Revizija: {1}</value>
   </data>
   <data name="ListOnlyValidationSuggestions" xml:space="preserve">
     <value>Prikaži samo predloge validacije</value>
+  </data>
+  <data name="ListProblemsOfEveryCategory" xml:space="preserve">
+    <value>Prikaži probleme validacije svih kategorija</value>
+  </data>
+  <data name="ListOnlyValidationCategory" xml:space="preserve">
+    <value>Prikaži samo probleme validacije u kategoriji {0}</value>
   </data>
   <data name="RibbonEpubCheck" xml:space="preserve">
     <value>EPUBCheck</value>

@@ -18,6 +18,10 @@ public sealed record InspectionRow( string Category, string Name, string Value, 
         _ => FindingLevel.Suggestion
     };
 
+    /// <summary>The family of the rule that reported this finding, which the validation counters and category filter use.</summary>
+    [ JsonIgnore ]
+    public ValidationRuleFamily Family => ValidationRuleFamilies.Of( Category, Rule );
+
     internal InspectionRule? Rule { get; private init; }
     internal string? LocalizedName { get; init; }
     internal string? LocalizedValue { get; init; }
