@@ -131,10 +131,16 @@ internal sealed partial class CoreSuite
         await Test( "A footnote leaves the main flow for the footnote area of its call's page",
             async () =>
         {
-            var main = ( await service.RenderAsync( snapshot, a6 ) ).Layout.Pages.SelectMany( page => page.TextRuns ).Select( run => run.Text ).ToList();
-            var call = main.LastIndexOf( "1" );
+            var main = ( await service.RenderAsync( snapshot, a6 ) ).Layout.Pages
+                .SelectMany( page => page.TextRuns )
+                .Select( run => run.Text.Trim() )
+                .ToArray();
+            var call = Array.IndexOf( main, "1" );
             Check( !main.Any( text => text.Contains( "Tekst fusnote", StringComparison.Ordinal ) ), "The footnote stayed in the main flow" );
-            Check( call > 0 && main[ call - 1 ].EndsWith( "svakodnevice.", StringComparison.Ordinal ) && main[ call + 1 ] == "kraj.", "The call is not where the author put it" );
+            Check( call > 0 && call + 1 < main.Length && Array.LastIndexOf( main, "1" ) == call, "The author's footnote call is missing or duplicated" );
+            // Font metrics can wrap the last word before the call. Join its printed fragments across a discretionary hyphen.
+            var beforeCall = string.Concat( main.Take( call ).Select( text => text.TrimEnd( '-' ) ) );
+            Check( beforeCall.EndsWith( "svakodnevice.", StringComparison.Ordinal ) && main[ call + 1 ] == "kraj.", "The call is not where the author put it" );
         } );
     }
 
