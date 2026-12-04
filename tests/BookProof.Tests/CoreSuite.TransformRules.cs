@@ -1,0 +1,441 @@
+using Vipl.BookProof.Core.Localization;
+
+namespace Vipl.BookProof.Tests;
+
+// The shared engine for ordered text transform rules (#454): the rule set, the dry run over XHTML text, the replay of
+// accepted changes, the rules file and the explicit apply through the editing session.
+internal sealed partial class CoreSuite
+{
+    private const string TransformChapter = "a.xhtml";
+
+    private async Task TransformRuleChecks()
+    {
+        // Issue #454 (ordered unlimited enable/reorder/add/remove rules): every edit returns a new set and leaves the one it
+        // started from as it was, so an editor can keep its own history; a set has no rule limit but refuses a rule it could not save.
+        await Test( "An ordered rule set adds, inserts, moves, enables, replaces and removes rules as new sets, holds any number of rules and refuses one it could not save",
+            () =>
+        {
+            var first = LiteralRule( "a", "b" );
+            var second = RegexRule( "b+", "c" );
+            var set = TransformRuleSet.Empty.Add( first ).Add( second );
+            var moved = set.Move( second.Id, 0 );
+            var disabled = moved.SetEnabled( first.Id, false );
+            var named = disabled.Replace( second with
+            {
+                Name = "Second"
+            } );
+            var inserted = named.Insert( 1, LiteralRule( "x", "y" ) );
+            Check( set.Rules.Select( rule => rule.Id ).SequenceEqual( [ first.Id, second.Id ] ) && moved.Rules.Select( rule => rule.Id ).SequenceEqual( [ second.Id, first.Id ] ),
+                "Moving a rule changed the set it started from or did not reorder it" );
+            Check( moved.Find( first.Id )!.Enabled && !disabled.Find( first.Id )!.Enabled && named.Rules[ 0 ].Name == "Second" && disabled.Rules[ 0 ].Name == "b+",
+                "Enabling or replacing a rule changed another set or another rule" );
+            Check( inserted.Rules.Select( rule => rule.Pattern ).SequenceEqual( [ "b+", "x", "a" ] ) && inserted.Remove( first.Id ).Rules.Select( rule => rule.Pattern ).SequenceEqual( [ "b+", "x" ] ),
+                "Inserting or removing a rule did not keep the order of the others" );
+
+            var many = new TransformRuleSet( Enumerable.Range( 0, 500 ).Select( index => LiteralRule( "w" + index, "v" ) ) );
+            Check( many.Rules.Length == 500 && many.Validate().IsEmpty, "A large rule set was limited or refused" );
+
+            var unusableId = ErrorText.Format( ErrorText.TransformRuleIdNotValid, TransformRuleSet.MaximumIdLength );
+            Check( Refusal( () => set.Add( first with
+            {
+                Name = "Copy"
+            } ) ) == unusableId && Refusal( () => set.Add( first with
+            {
+                Id = "two words"
+            } ) ) == unusableId,
+                "A repeated or unusable id was accepted" );
+            Check( Refusal( () => set.Add( LiteralRule( "a", "b" ) with
+            {
+                Name = "\t"
+            } ) ) == ErrorText.Format( ErrorText.TransformRuleNameNotValid, TransformRuleSet.MaximumNameLength ), "A blank name was accepted" );
+            Check( Refusal( () => set.Add( LiteralRule( "a", "b" ) with
+            {
+                Pattern = new string( 'p', TransformRuleSet.MaximumTextLength + 1 )
+            } ) ) == ErrorText.Format( ErrorText.TransformRuleTextTooLong, "a", TransformRuleSet.MaximumTextLength ),
+                "An overlong pattern was accepted" );
+            Check( Refusal( () => set.Add( LiteralRule( "a", "b" ) with
+            {
+                Scope = TransformScope.Listed( [ TransformChapter, TransformChapter ] )
+            } ) ) == ErrorText.Format( ErrorText.TransformRuleScopeNotValid, "a" ),
+                "A scope that lists a path twice was accepted" );
+            return Task.CompletedTask;
+        } );
+
+        // Issue #454 (validation): each rule that cannot run is named with its reason, enabled or not, so an editor can mark
+        // every unfinished rule, while only an enabled one stops a preview.
+        await Test( "Validation names each rule that cannot run with its reason, a regular expression writes its groups, and only an enabled invalid rule stops a preview",
+            async () =>
+        {
+            TextTransformRule[] rules =
+            [
+                TextTransformRule.Create( "Empty", TextMatchKind.Literal, "", "x" ),
+                TextTransformRule.Create( "Broken", TextMatchKind.Regex, "(ab", "x" ),
+                TextTransformRule.Create( "Dollar", TextMatchKind.Regex, "(a)", "$2" ),
+                TextTransformRule.Create( "Named", TextMatchKind.Regex, "(?<word>a)", "${word}$$ ${other}" ),
+                TextTransformRule.Create( "Control", TextMatchKind.Literal, "a", "\u0001" ),
+                TextTransformRule.Create( "Nowhere", TextMatchKind.Literal, "a", "b" ) with
+                {
+                    Scope = TransformScope.Listed( [] )
+                },
+                TextTransformRule.Create( "Groups", TextMatchKind.Regex, "(?<word>a)(b)", "${word}$1$2$0$&$$" )
+            ];
+            var problems = new TransformRuleSet( rules ).Validate();
+            Check( problems.Select( problem => problem.RuleId ).SequenceEqual( rules.Take( 6 ).Select( rule => rule.Id ) ) && problems.Select( problem => problem.Message ).SequenceEqual( [
+                ErrorText.Format( ErrorText.TransformRuleNeedsPattern, "Empty" ),
+                ErrorText.Format( ErrorText.TransformRuleInvalidRegex, "Broken", 3 ),
+                ErrorText.Format( ErrorText.TransformRuleUnsupportedSubstitution, "Dollar", "$2" ),
+                ErrorText.Format( ErrorText.TransformRuleUnsupportedSubstitution, "Named", "${other}" ),
+                ErrorText.Format( ErrorText.TransformRuleReplacementNotText, "Control" ),
+                ErrorText.Format( ErrorText.TransformRuleListsNoResources, "Nowhere" ) ] ),
+                "A rule that cannot run was not named with its reason, or a rule that can was" );
+            Check( DerivedBody( PreviewBody( "<p>ab</p>", rules[ 6 ] ) ) == "<p>abaabab$</p>", "A named or numbered group, the whole match or a dollar sign was not written" );
+            Check( DerivedBody( PreviewBody( "<p>ab</p>", rules[ 1 ] with
+            {
+                Enabled = false
+            }, LiteralRule( "a", "c" ) ) ) == "<p>cb</p>" && await PreviewRefusal( "<p>ab</p>", rules[ 1 ] ) == problems[ 1 ].Message,
+                "A disabled invalid rule stopped the preview, or an enabled one ran" );
+        } );
+
+        // Issue #454 (bounded execution, catastrophic patterns): a user pattern cannot stall a preview: a nested repetition runs
+        // in linear time, a back-reference that has to backtrack is stopped by the match timeout and refused, and a rule that
+        // matches more often than a preview lists is refused rather than listed in part.
+        await Test( "A catastrophic pattern runs in linear time or is stopped and refused, and a rule that matches too often is refused",
+            async () =>
+        {
+            var nested = PreviewBody( "<p>" + new string( 'a', 50_000 ) + "!</p>", RegexRule( "(a+)+$", "x" ) );
+            Check( nested.TotalMatches == 0 && nested.Resources.IsEmpty, "A nested repetition matched" );
+            Check( await PreviewRefusal( "<p>" + new string( 'a', 40 ) + "!</p>", RegexRule( "(a+)+\\1$", "x" ) ) == ErrorText.Format( ErrorText.TransformRuleTimedOut, "(a+)+\\1$", TransformChapter ),
+                "A backtracking pattern was not stopped" );
+            Check( await PreviewRefusal( "<p>" + new string( 'x', TransformPipeline.MaximumMatchesPerRule + 1 ) + "</p>", LiteralRule( "x", "y" ) )
+                == ErrorText.Format( ErrorText.TransformRuleTooManyMatches, "x", TransformPipeline.MaximumMatchesPerRule ),
+                "A rule that matches too often was listed" );
+        } );
+
+        // Issue #454 (markup boundary, safe replacement): a rule reads each text node of the body on its own, so no match crosses
+        // an element and no tag, attribute, comment, head, script, formula or note label changes; references read as their
+        // characters and replacements are escaped, so the markup stays exactly as it was.
+        await Test( "Rules change body text node by node: markup, attributes, comments, the head, scripts, formulas and note labels stay, references read as text and replacements are escaped",
+            () =>
+        {
+            const string body = "<p class='ab'>a<b>b</b> a&amp;b <!-- ab --><a href='#n1' role='doc-noteref'>ab</a></p><pre>ab</pre><script>var ab;</script>"
+                + "<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>ab</mi></math><p>&lt;ab&gt;</p>";
+            var source = XhtmlSource( body ).Replace( "<title></title>", "<title>ab</title>", StringComparison.Ordinal );
+            TextTransformPreview Run( TextTransformRule rule ) => TransformPipeline.Preview( new TransformRuleSet( [ rule ] ), [ new( TransformChapter, source ) ] );
+
+            var words = Run( LiteralRule( "ab", "X" ) );
+            Check( words.Resources.Single().After == source.Replace( "<pre>ab</pre>", "<pre>X</pre>", StringComparison.Ordinal ).Replace( "&lt;ab&gt;", "&lt;X&gt;", StringComparison.Ordinal ),
+                "A rule changed markup, an attribute, a comment, the head, a script, a formula or a note label, or matched across an element" );
+            var escaped = Run( LiteralRule( "a&b", "x<y>&z" ) );
+            Check( escaped.Findings.Single() is { Original: { } range, Before: "a&b", After: "x<y>&z" } && source.Substring( range.Offset, range.Length ) == "a&amp;b"
+                && escaped.Resources.Single().After.Contains( " x&lt;y&gt;&amp;z ", StringComparison.Ordinal ),
+                "A reference was not read as its character, or a replacement was not escaped" );
+            Check( DerivedBody( PreviewBody( "<p>a</p>", LiteralRule( "a", "\r" ) ) ) == "<p>&#13;</p>", "A carriage return was written raw, so it would read back as a line feed" );
+            return Task.CompletedTask;
+        } );
+
+        // Issue #454 (zero-length): an empty match is counted and skipped, never written, so a pattern that can match nothing
+        // cannot insert text at every position; whole words are judged as Find judges them.
+        await Test( "Empty matches are counted and skipped rather than written, and a whole-word rule skips matches inside words",
+            () =>
+        {
+            var stars = PreviewBody( "<p>axxb</p>", RegexRule( "x*", "-" ) );
+            Check( DerivedBody( stars ) == "<p>a-b</p>" && stars.RuleSummaries.Single() is { Matches: 1, Changes: 1, EmptyMatches: 3 }, "An empty match was written or not counted" );
+            var anchors = PreviewBody( "<p>word</p>", RegexRule( "\\b", "|" ), RegexRule( "^", "^" ) );
+            Check( anchors.Findings.IsEmpty && anchors.Resources.IsEmpty && anchors.AcceptAll().IsEmpty
+                && anchors.RuleSummaries.Select( summary => summary.EmptyMatches ).SequenceEqual( [ 2, 1 ] ),
+                "A rule that matches only positions changed the chapter" );
+            Check( DerivedBody( PreviewBody( "<p>cat concat cat_s cats Cat</p>", LiteralRule( "cat", "dog" ) with
+            {
+                WholeWord = true
+            } ) ) == "<p>dog concat cat_s cats dog</p>", "A whole-word rule changed part of a word" );
+            return Task.CompletedTask;
+        } );
+
+        // Issue #454 (Unicode): rules read whole characters, including combining marks, Serbian Cyrillic and Latin case and
+        // astral characters written raw or as references; a pattern or replacement that would split one is refused, never written.
+        await Test( "Rules read Unicode text whole and refuse a pattern or a replacement that would split a character",
+            async () =>
+        {
+            var stress = PreviewBody( "<p>ру́ка и мле́ко</p>", RegexRule( "́", "" ) );
+            Check( DerivedBody( stress ) == "<p>рука и млеко</p>" && stress.Findings.Length == 2, "A combining mark was not removed on its own" );
+            Check( DerivedBody( PreviewBody( "<p>Ђаво и ђаво, ČAŠA и čaša</p>", LiteralRule( "ђаво", "враг" ), LiteralRule( "čaša", "šolja" ) ) ) == "<p>враг и враг, šolja и šolja</p>",
+                "Serbian Cyrillic or Latin text was not matched regardless of case" );
+
+            var source = XhtmlSource( "<p>a\U0001F600b&#x1F600;c</p>" );
+            var faces = TransformPipeline.Preview( new TransformRuleSet( [ LiteralRule( "\U0001F600", "*" ) ] ), [ new( TransformChapter, source ) ] );
+            Check( faces.Findings.Select( finding => source.Substring( finding.Original!.Offset, finding.Original.Length ) ).SequenceEqual( [ "\U0001F600", "&#x1F600;" ] )
+                && DerivedBody( faces ) == "<p>a*b*c</p>",
+                "An astral character was not anchored to its raw or referenced source" );
+            Check( await PreviewRefusal( "<p>a\U0001F600</p>", RegexRule( ".", "x" ) ) == ErrorText.Format( ErrorText.TransformRuleSplitsCharacter, ".", TransformChapter )
+                && await PreviewRefusal( "<p>\U0001F600</p>", RegexRule( "(.)(.)", "$2$1" ) ) == ErrorText.Format( ErrorText.TransformRuleSplitsCharacter, "(.)(.)", TransformChapter ),
+                "A rule split a surrogate pair" );
+        } );
+
+        // Issue #454 (rule ordering, original/derived anchors): each rule reads what the rules before it wrote, so a match of
+        // written or joined text has no range in the original source and names the changes it reads, while every other match
+        // keeps its exact original range.
+        await Test( "Each rule reads the text earlier rules wrote, and a match of written or joined text is derived from the changes it reads",
+            () =>
+        {
+            var start = XhtmlSource( "<p>ab</p>" ).IndexOf( "ab", StringComparison.Ordinal );
+            var chain = PreviewBody( "<p>ab</p>", LiteralRule( "a", "b" ), LiteralRule( "b", "c" ), LiteralRule( "c", "c" ) );
+            var findings = chain.Findings;
+            Check( findings.Length == 3 && findings[ 0 ].Original == new SourceTextRange( start, 1 ) && findings[ 1 ].DerivedOnly && findings[ 1 ].DependsOn.SequenceEqual( [ 1 ] )
+                && findings[ 2 ].Original == new SourceTextRange( start + 1, 1 ) && findings[ 2 ].DependsOn.IsEmpty,
+                "A match was anchored in the wrong source" );
+            Check( DerivedBody( chain ) == "<p>cc</p>" && chain.TotalMatches == 5
+                && chain.RuleSummaries.Select( summary => ( summary.Matches, summary.Changes ) ).SequenceEqual( [ ( 1, 1 ), ( 2, 2 ), ( 2, 0 ) ] ),
+                "A rule did not read the output of the rules before it, or a count is wrong" );
+            Check( chain.AcceptAll().Single().Stages.Single().Changes.Single() is { Start: var changed, Length: 2, Before: "ab", After: "cc" } && changed == start,
+                "The changes are not stated in the coordinates of the original source" );
+
+            var joined = PreviewBody( "<p>a-b -ab</p>", LiteralRule( "-", "" ), LiteralRule( "ab", "X" ) );
+            Check( DerivedBody( joined ) == "<p>X X</p>" && joined.Findings[ 2 ].DependsOn.SequenceEqual( [ 1 ] ) && joined.Findings[ 2 ].DerivedOnly
+                && joined.Findings[ 3 ] is { DerivedOnly: false, DependsOn.IsEmpty: true },
+                "Text joined by a deletion inside a match, or next to one, was anchored wrongly" );
+            return Task.CompletedTask;
+        } );
+
+        // Issue #454 (reject/accept individually): any subset of changes can be written, provided it holds the earlier changes
+        // whose text its changes read, and accepting all of them reproduces the preview exactly.
+        await Test( "Accepting a subset writes exactly the accepted changes, refuses a change without the earlier change it reads, and accepting all reproduces the preview",
+            async () =>
+        {
+            var chain = PreviewBody( "<p>ab</p>", LiteralRule( "a", "b" ), LiteralRule( "b", "c" ) );
+            Check( AcceptedBody( chain, 1 ) == "<p>bb</p>" && AcceptedBody( chain, 3 ) == "<p>ac</p>" && AcceptedBody( chain, 1, 2 ) == "<p>cb</p>" && AcceptedBody( chain, 1, 3 ) == "<p>bc</p>",
+                "A subset wrote other changes than the accepted ones" );
+            Check( chain.AcceptAll().Single().After == chain.Resources.Single().After && chain.Accept( [] ).IsEmpty, "Accepting every change or none did not match the preview" );
+            Check( await TransformRefusal( () => Task.FromResult( chain.Accept( [ 2 ] ) ) ) == ErrorText.Format( ErrorText.TransformChangeNeedsEarlierChange, 2, 1 ),
+                "A change was written without the change whose text it reads" );
+
+            var joined = PreviewBody( "<p>a-b -ab</p>", LiteralRule( "-", "" ), LiteralRule( "ab", "X" ) );
+            Check( AcceptedBody( joined, 4 ) == "<p>a-b -X</p>" && AcceptedBody( joined, 2, 4 ) == "<p>a-b X</p>" && AcceptedBody( joined, 1, 3 ) == "<p>X -ab</p>",
+                "A subset next to or around a deletion wrote other text than the accepted changes" );
+        } );
+
+        // Issue #454 (scope): a rule with listed resources changes only them, and a listed path that is not a content document
+        // of the preview is refused by name instead of being ignored.
+        await Test( "A rule with listed resources changes only those documents and refuses a listed path that is not one of them",
+            async () =>
+        {
+            TransformSource[] documents = [ new( "a.xhtml", XhtmlSource( "<p>x</p>" ) ), new( "b.xhtml", XhtmlSource( "<p>x</p>" ) ) ];
+            TransformRuleSet Listed( string path ) => new( [ LiteralRule( "x", "y" ) with
+            {
+                Scope = TransformScope.Listed( [ path ] )
+            } ] );
+            Check( TransformPipeline.Preview( Listed( "b.xhtml" ), documents ).Resources.Select( resource => resource.Path ).SequenceEqual( [ "b.xhtml" ] ),
+                "A listed scope changed a document it does not list" );
+            Check( await TransformRefusal( () => Task.FromResult( TransformPipeline.Preview( Listed( "styles/book.css" ), documents ) ) )
+                == ErrorText.Format( ErrorText.TransformRuleResourceNotContent, "x", "styles/book.css" ), "A listed path that is not a content document was ignored" );
+        } );
+
+        // Issue #454 (import/export, round-trip): a rules file holds every field of every rule in order, reads back to an equal
+        // set and writes the same text again; a newer, foreign, malformed or unusable file is refused with its reason.
+        await Test( "Transform rules files round-trip every rule exactly in a stable text and refuse newer, foreign, malformed and unusable files",
+            () =>
+        {
+            var rules = new TransformRuleSet( [ LiteralRule( "--", "—" ),
+                TextTransformRule.Create( "Navodnici „i“ ćirilica", TextMatchKind.Regex, "\"([^\"]*)\"", "„$1“" ) with
+            {
+                Enabled = false,
+                MatchCase = true,
+                WholeWord = true,
+                Scope = TransformScope.Listed( [ TransformChapter, "Text/b.xhtml" ] )
+            } ] );
+            var text = TransformRuleFile.Serialize( rules );
+            var read = TransformRuleFile.Parse( text );
+            Check( read.Equals( rules ) && TransformRuleFile.Serialize( read ) == text && TransformRuleFile.Parse( TransformRuleFile.Serialize( TransformRuleSet.Empty ) ).Rules.IsEmpty,
+                "A rules file did not read back to the same rules or the same text" );
+            Check( new[]
+            {
+                "\"format\": \"bookproof-transform-rules\"", "\"version\": 1", "\"kind\": \"text\"", "\"match\": \"regex\"", "\"scope\": \"listedResources\""
+            }
+                .All( member => text.Contains( member, StringComparison.Ordinal ) ), "The file does not name its format, version, rule kind, match or scope" );
+
+            string Read( string file ) => Refusal( () => TransformRuleFile.Parse( file ) );
+            string Edited( string from, string to ) => text.Replace( from, to, StringComparison.Ordinal );
+            Check( Read( Edited( "\"version\": 1", "\"version\": 2" ) ) == ErrorText.Format( ErrorText.UnsupportedTransformRulesVersion, 2 ), "A newer file was read" );
+            Check( Read( Edited( "\"kind\": \"text\"", "\"kind\": \"css\"" ) ) == ErrorText.Format( ErrorText.UnsupportedTransformRuleKind, "css" ), "An unknown kind of rule was read as a text rule" );
+            Check( Read( Edited( rules.Rules[ 1 ].Id, rules.Rules[ 0 ].Id ) ) == ErrorText.Format( ErrorText.TransformRuleIdNotValid, TransformRuleSet.MaximumIdLength ), "A repeated id was read" );
+            Check( Read( new string( ' ', TransformRuleFile.MaximumCharacters + 1 ) ) == ErrorText.Format( ErrorText.TheTransformRulesFileIsTooLarge, TransformRuleFile.MaximumCharacters ),
+                "An oversized file was read" );
+            string[] damaged =
+            [
+                Edited( "bookproof-transform-rules", "bookproof-print-profile" ),
+                Edited( "\"version\": 1", "\"version\": \"1\"" ),
+                Edited( "\"enabled\"", "\"color\": 1, \"enabled\"" ),
+                Edited( "\"pattern\"", "\"patterns\"" ),
+                Edited( "\"pattern\": \"--\"", "\"pattern\": null" ),
+                Edited( "\"match\": \"literal\"", "\"match\": 7" ),
+                Edited( "\"paths\": []", "\"paths\": [ null ]" ),
+                Edited( "\"rules\": [", "\"rules\": [ null," ),
+                text[ .. ^ 2 ]
+            ];
+            var readable = Enumerable.Range( 0, damaged.Length ).Where( index => Read( damaged[ index ] ) != ErrorText.TheTransformRulesFileCannotBeRead ).ToArray();
+            Check( readable.Length == 0, "Damaged rules files were not refused as unreadable: " + string.Join( ", ", readable ) );
+            return Task.CompletedTask;
+        } );
+
+        // Issue #454 (no implicit canonical edit, unchanged original): a session dry run reads the Revision with its valid
+        // drafts and leaves every resource byte of both books, every draft and the history as they were; an invalid draft
+        // refuses it under the shared draft policy and is kept.
+        await Test( "A session preview reads the Revision with its valid drafts and leaves both books, the drafts and the history unchanged, and an invalid draft refuses it",
+            async () =>
+        {
+            var session = await TransformSession();
+            var original = session.Project.Before!.Resources.Snapshot();
+            var revision = session.Project.After!.Resources.Snapshot();
+            var buffer = ReplaceRevisionDraftText( session, "b.xhtml", "two", "two -- three" );
+            var draft = buffer.Draft;
+            var version = session.ChangeVersion;
+            var preview = await session.PreviewTextTransformsAsync( DashRules() );
+            Check( preview.Findings.Select( finding => finding.Path ).SequenceEqual( [ "a.xhtml", "b.xhtml", "b.xhtml" ] ) && preview.Resources[ 1 ].Before == draft
+                && preview.Resources[ 1 ].After.Contains( "Beta — two — three", StringComparison.Ordinal ),
+                "The preview did not read the valid draft" );
+            Check( SameResources( original, session.Project.Before!.Resources.Snapshot() ) && SameResources( revision, session.Project.After!.Resources.Snapshot() ),
+                "The preview changed a resource" );
+            Check( buffer.Draft == draft && buffer.Modified && session.ChangeVersion == version && !session.CanUndo, "The preview changed a draft or the history" );
+
+            var invalid = ReplaceRevisionDraftText( session, "a.xhtml", "</html>", "</html><broken>" );
+            var broken = invalid.Draft;
+            Check( await TransformRefusal( () => session.PreviewTextTransformsAsync( DashRules() ) ) == ErrorText.Format( ErrorText.FixOrDiscardTheInvalidDraftOf, "a.xhtml" )
+                && invalid.Draft == broken && invalid.Error is not null,
+                "An invalid draft did not refuse the preview, or it was changed" );
+        } );
+
+        // Issue #454 (explicit Automation transaction/Undo, unchanged original): an apply writes the accepted changes of every
+        // document as one undoable step; the Original keeps its bytes, and Undo and Redo restore and rewrite both documents.
+        await Test( "Applying a preview writes its changes to every document as one undo step, keeps the Original byte-identical and writes only an accepted subset",
+            async () =>
+        {
+            var ( session, preview ) = await DashPreview();
+            var original = session.Project.Before!.Resources.Snapshot();
+            bool Holds( Func<TextTransformResource, string> side ) => preview.Resources.All( resource => session.Project.After!.GetDocumentSource( resource.Path ) == side( resource ) );
+            var written = await session.ApplyTextTransformsAsync( preview );
+            Check( written.Select( file => file.Path ).SequenceEqual( [ "a.xhtml", "b.xhtml" ] ) && Holds( resource => resource.After ), "The changes were not written to both documents" );
+            Check( session.HistoryCount == 1 && SameResources( original, session.Project.Before!.Resources.Snapshot() ), "The changes were not one history step, or the Original changed" );
+            await session.UndoAsync();
+            Check( Holds( resource => resource.Before ) && !session.CanUndo, "Undo did not restore both documents in one step" );
+            await session.RedoAsync();
+            Check( Holds( resource => resource.After ), "Redo did not write the changes again" );
+
+            var ( subset, chosen ) = await DashPreview();
+            await subset.ApplyTextTransformsAsync( chosen, [ 2 ] );
+            Check( subset.Project.After!.GetDocumentSource( "a.xhtml" ) == chosen.Resources[ 0 ].Before && subset.Project.After!.GetDocumentSource( "b.xhtml" ) == chosen.Resources[ 1 ].After,
+                "Accepting one change wrote another" );
+        } );
+
+        // Issue #454 (stale revision guard): a preview applies only to the session and the sources it read; a later change to a
+        // document it changes, an earlier apply of part of it or another session's preview refuses it and writes nothing.
+        await Test( "A preview whose document changed since, that was partly applied already or that another session made is refused without a change",
+            async () =>
+        {
+            var ( session, preview ) = await DashPreview();
+            Task<string> Stale( TextTransformPreview stale ) => TransformRefusal( () => session.ApplyTextTransformsAsync( stale ) );
+            var ( _, foreign ) = await DashPreview();
+            var loose = TransformPipeline.Preview( DashRules(), [ .. preview.Resources.Select( resource => new TransformSource( resource.Path, resource.Before ) ) ] );
+            Check( await Stale( foreign ) == ErrorText.SourceTransformationChanged && await Stale( loose ) == ErrorText.SourceTransformationChanged && !session.CanUndo,
+                "Another session's preview, or a preview of loose sources, was applied" );
+
+            var buffer = ReplaceRevisionDraftText( session, "a.xhtml", "Alpha", "Alef" );
+            var draft = buffer.Draft;
+            Check( await Stale( preview ) == ErrorText.SourceTransformationChanged && buffer.Draft == draft && buffer.Modified && !session.CanUndo
+                && session.Project.After!.GetDocumentSource( "a.xhtml" ) == preview.Resources[ 0 ].Before,
+                "A preview of a document changed since was applied" );
+
+            buffer.Discard();
+            await session.ApplyTextTransformsAsync( preview, [ 1 ] );
+            var history = session.HistoryCount;
+            Check( await Stale( preview ) == ErrorText.SourceTransformationChanged && session.HistoryCount == history, "A partly applied preview was applied again" );
+        } );
+
+        // Issue #454 (cancel): a cancelled dry run or apply stops with nothing written, so a long preview can be abandoned safely.
+        await Test( "A cancelled preview or apply stops and leaves the Revision and the history as they were",
+            async () =>
+        {
+            var ( session, preview ) = await DashPreview();
+            using var cancellation = new CancellationTokenSource();
+            await cancellation.CancelAsync();
+            Check( await TransformCanceled( () => session.PreviewTextTransformsAsync( DashRules(), cancellation.Token ) )
+                && await TransformCanceled( () => Task.FromResult( TransformPipeline.Preview( DashRules(), [ new( "a.xhtml", preview.Resources[ 0 ].Before ) ], cancellation.Token ) ) )
+                && await TransformCanceled( () => session.ApplyTextTransformsAsync( preview, null, cancellation.Token ) ),
+                "A cancelled preview or apply ran to its end" );
+            Check( !session.CanUndo && session.Project.After!.GetDocumentSource( "a.xhtml" ) == preview.Resources[ 0 ].Before, "A cancelled apply changed the Revision" );
+        } );
+    }
+
+    /// <summary>An enabled literal rule that ignores case, named after its pattern.</summary>
+    private static TextTransformRule LiteralRule( string pattern, string replacement ) => TextTransformRule.Create( pattern, TextMatchKind.Literal, pattern, replacement );
+
+    /// <summary>An enabled regular expression rule that ignores case, named after its pattern.</summary>
+    private static TextTransformRule RegexRule( string pattern, string replacement ) => TextTransformRule.Create( pattern, TextMatchKind.Regex, pattern, replacement );
+
+    /// <summary>A dry run of the rules, in order, over one chapter whose body holds <paramref name="body"/>.</summary>
+    private static TextTransformPreview PreviewBody( string body, params TextTransformRule[] rules ) =>
+        TransformPipeline.Preview( new TransformRuleSet( rules ), [ new( TransformChapter, XhtmlSource( body ) ) ] );
+
+    /// <summary>The chapter's body after every change of a one-chapter preview.</summary>
+    private static string DerivedBody( TextTransformPreview preview ) => BodyOf( preview.Resources.Single().After );
+
+    /// <summary>The chapter's body once only the accepted changes of a one-chapter preview are written.</summary>
+    private static string AcceptedBody( TextTransformPreview preview, params int[] accepted ) => BodyOf( preview.Accept( accepted ).Single().After );
+
+    /// <summary>The markup between the body tags of <paramref name="source"/>.</summary>
+    private static string BodyOf( string source )
+    {
+        var start = source.IndexOf( "<body>", StringComparison.Ordinal ) + "<body>".Length;
+        return source[ start .. source.LastIndexOf( "</body>", StringComparison.Ordinal ) ];
+    }
+
+    /// <summary>The message an operation is refused with, or an empty text when it completes.</summary>
+    private static async Task<string> TransformRefusal( Func<Task> operation )
+    {
+        try
+        {
+            await operation();
+            return "";
+        }
+        catch ( BookOperationRefusedException refused )
+        {
+            return refused.Message;
+        }
+    }
+
+    /// <summary>The message a dry run over one chapter is refused with, or an empty text when it runs.</summary>
+    private static Task<string> PreviewRefusal( string body, params TextTransformRule[] rules ) => TransformRefusal( () => Task.FromResult( PreviewBody( body, rules ) ) );
+
+    /// <summary>Whether an operation stops because its cancellation was requested.</summary>
+    private static async Task<bool> TransformCanceled( Func<Task> operation )
+    {
+        try
+        {
+            await operation();
+            return false;
+        }
+        catch ( OperationCanceledException )
+        {
+            return true;
+        }
+    }
+
+    /// <summary>Whether two snapshots of a book's resources hold the same paths with the same bytes.</summary>
+    private static bool SameResources( IReadOnlyDictionary<string, ImmutableArray<byte>> before, IReadOnlyDictionary<string, ImmutableArray<byte>> after ) =>
+        before.Count == after.Count && before.All( entry => after.TryGetValue( entry.Key, out var bytes ) && bytes.AsSpan().SequenceEqual( entry.Value.AsSpan() ) );
+
+    /// <summary>One rule that writes each double hyphen as an em dash.</summary>
+    private static TransformRuleSet DashRules() => new( [ LiteralRule( "--", "—" ) ] );
+
+    /// <summary>A session whose Original holds one chapter and whose Revision holds two, each with one double hyphen.</summary>
+    private static async Task<EditingSession> TransformSession() => new( new ReviewProject
+    {
+        Before = await ChapterBook( ( "a.xhtml", "<p>Alpha - one</p>" ) ),
+        After = await ChapterBook( ( "a.xhtml", "<p>Alpha -- one</p>" ), ( "b.xhtml", "<p>Beta -- two</p>" ) )
+    } );
+
+    /// <summary>A fresh transform session and its preview of the dash rule, which changes both chapters of the Revision.</summary>
+    private static async Task<( EditingSession Session, TextTransformPreview Preview )> DashPreview()
+    {
+        var session = await TransformSession();
+        return ( session, await session.PreviewTextTransformsAsync( DashRules() ) );
+    }
+}

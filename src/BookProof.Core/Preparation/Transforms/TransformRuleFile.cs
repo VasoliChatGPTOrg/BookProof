@@ -1,0 +1,135 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+namespace Vipl.BookProof.Core;
+
+/// <summary>A transform rules file: its format and version, then the rules in the order they run.</summary>
+internal sealed record TransformRuleFileContent( string Format, int Version, TransformRuleFileEntry?[] Rules );
+
+/// <summary>One rule as a file holds it. The kind names the kind of rule, so a reader refuses a kind it does not know.</summary>
+internal sealed record TransformRuleFileEntry( string Kind,
+    string Id,
+    string Name,
+    bool Enabled,
+    TextMatchKind Match,
+    string Pattern,
+    string Replacement,
+    bool MatchCase,
+    bool WholeWord,
+    TransformScopeKind Scope,
+    string?[] Paths );
+
+/// <summary>
+/// Writes and reads portable transform rules files. A file names its format and version, so a reader refuses a newer or
+/// foreign file instead of guessing, and names each rule's kind, so a later kind of rule is refused by name rather than
+/// read as a text rule. A file is read as a whole: one unusable rule refuses the file.
+/// </summary>
+public static class TransformRuleFile
+{
+    public const string FormatName = "bookproof-transform-rules";
+    public const int CurrentVersion = 1;
+
+    /// <summary>The largest file read; the rule set itself is unlimited, but a file this large is not one a person wrote.</summary>
+    public const int MaximumCharacters = 16 * 1024 * 1024;
+
+    private const string FormatMember = "format", VersionMember = "version", RulesMember = "rules", KindMember = "kind";
+
+    /// <summary>The kind name of a text rule.</summary>
+    private const string TextRuleKind = "text";
+
+    public static string Serialize( TransformRuleSet rules )
+    {
+        ArgumentNullException.ThrowIfNull( rules );
+        TransformRuleFileEntry[] entries = [ .. rules.Rules.Select( Entry ) ];
+        return JsonSerializer.Serialize( new TransformRuleFileContent( FormatName, CurrentVersion, entries ), TransformRuleFileJson.Default.TransformRuleFileContent );
+    }
+
+    /// <summary>Reads a rules file as a whole: a malformed, oversized, foreign or newer file, or one with an unusable rule, is refused with the reason.</summary>
+    /// <exception cref="InvalidDataException">The file is not a usable transform rules file.</exception>
+    public static TransformRuleSet Parse( string json )
+    {
+        ArgumentNullException.ThrowIfNull( json );
+        if ( json.Length > MaximumCharacters )
+        {
+            throw new InvalidDataException( ErrorText.Format( ErrorText.TheTransformRulesFileIsTooLarge, MaximumCharacters ) );
+        }
+
+        try
+        {
+            using var parsed = JsonDocument.Parse( json );
+            RequireSupported( parsed.RootElement );
+            var content = parsed.RootElement.Deserialize( TransformRuleFileJson.Default.TransformRuleFileContent )
+                ?? throw new InvalidDataException( ErrorText.TheTransformRulesFileCannotBeRead );
+            return new( content.Rules.Select( Rule ) );
+        }
+        catch ( JsonException error )
+        {
+            throw new InvalidDataException( ErrorText.TheTransformRulesFileCannotBeRead, error );
+        }
+    }
+
+    /// <summary>Refuses a foreign file, a version this application does not read and a kind of rule it does not know, before any rule is read.</summary>
+    private static void RequireSupported( JsonElement root )
+    {
+        if ( root.ValueKind != JsonValueKind.Object || !root.TryGetProperty( FormatMember, out var format ) || format.ValueKind != JsonValueKind.String
+            || format.GetString() != FormatName || !root.TryGetProperty( VersionMember, out var version ) || version.ValueKind != JsonValueKind.Number
+            || !version.TryGetInt32( out var number ) || !root.TryGetProperty( RulesMember, out var rules ) || rules.ValueKind != JsonValueKind.Array )
+        {
+            throw new InvalidDataException( ErrorText.TheTransformRulesFileCannotBeRead );
+        }
+
+        if ( number != CurrentVersion )
+        {
+            throw new InvalidDataException( ErrorText.Format( ErrorText.UnsupportedTransformRulesVersion, number ) );
+        }
+
+        foreach ( var rule in rules.EnumerateArray() )
+        {
+            if ( rule.ValueKind == JsonValueKind.Object && rule.TryGetProperty( KindMember, out var kind ) && kind.ValueKind == JsonValueKind.String
+                && kind.GetString() is { } name && name != TextRuleKind )
+            {
+                throw new InvalidDataException( ErrorText.Format( ErrorText.UnsupportedTransformRuleKind, name ) );
+            }
+        }
+    }
+
+    private static TransformRuleFileEntry Entry( TextTransformRule rule ) => new( TextRuleKind,
+        rule.Id,
+        rule.Name,
+        rule.Enabled,
+        rule.Kind,
+        rule.Pattern,
+        rule.Replacement,
+        rule.MatchCase,
+        rule.WholeWord,
+        rule.Scope.Kind,
+        [ .. rule.Scope.Paths ] );
+
+    private static TextTransformRule Rule( TransformRuleFileEntry? entry )
+    {
+        if ( entry is null || !Enum.IsDefined( entry.Match ) || !Enum.IsDefined( entry.Scope ) || entry.Paths.Any( path => path is null ) )
+        {
+            throw new InvalidDataException( ErrorText.TheTransformRulesFileCannotBeRead );
+        }
+
+        return new( entry.Id,
+            entry.Name,
+            entry.Enabled,
+            entry.Match,
+            entry.Pattern,
+            entry.Replacement,
+            entry.MatchCase,
+            entry.WholeWord,
+            new( entry.Scope, [ .. entry.Paths.OfType<string>() ] ) );
+    }
+}
+
+/// <summary>
+/// The transform rules file's JSON, generated at build time: indented, with camel-case member and enum names. Every member
+/// must be present and non-null, and a member the format does not define refuses the file.
+/// </summary>
+[ JsonSourceGenerationOptions( WriteIndented = true, PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase, RespectNullableAnnotations = true,
+    RespectRequiredConstructorParameters = true, UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
+    Converters = [ typeof( CamelCaseEnumConverter<TextMatchKind> ), typeof( CamelCaseEnumConverter<TransformScopeKind> ) ] ) ]
+[ JsonSerializable( typeof( TransformRuleFileContent ) ) ]
+internal sealed partial class TransformRuleFileJson : JsonSerializerContext;

@@ -506,6 +506,48 @@ POSLE
   <data name="ReplacementCannotSplitAUnicodeScalarAdjustTheRegex" xml:space="preserve">
     <value>Zamena ne može podeliti Unicode skalar. Prilagodite regex tako da poklapa cele znakove.</value>
   </data>
+  <data name="TransformRuleIdNotValid" xml:space="preserve">
+    <value>Svako pravilo transformacije mora imati sopstveni ID od najviše {0} slova, cifara, crtica ili donjih crta.</value>
+  </data>
+  <data name="TransformRuleNameNotValid" xml:space="preserve">
+    <value>Pravilo transformacije mora imati naziv od najviše {0} znakova.</value>
+  </data>
+  <data name="TransformRuleTextTooLong" xml:space="preserve">
+    <value>Obrazac i zamena pravila „{0}“ mogu imati najviše po {1} znakova.</value>
+  </data>
+  <data name="TransformRuleScopeNotValid" xml:space="preserve">
+    <value>Pravilo „{0}“ mora da važi ili za sve dokumente sa sadržajem ili za navedene različite putanje resursa.</value>
+  </data>
+  <data name="TransformRuleNeedsPattern" xml:space="preserve">
+    <value>Pravilo „{0}“ nema tekst koji treba pronaći.</value>
+  </data>
+  <data name="TransformRuleListsNoResources" xml:space="preserve">
+    <value>Pravilo „{0}“ važi samo za navedene resurse, ali ne navodi nijedan.</value>
+  </data>
+  <data name="TransformRuleReplacementNotText" xml:space="preserve">
+    <value>Zamena pravila „{0}“ sadrži znak koji XHTML tekst ne može da sadrži.</value>
+  </data>
+  <data name="TransformRuleInvalidRegex" xml:space="preserve">
+    <value>Regularni izraz pravila „{0}“ nije ispravan blizu znaka {1}.</value>
+  </data>
+  <data name="TransformRuleUnsupportedSubstitution" xml:space="preserve">
+    <value>Zamena pravila „{0}“ koristi „{1}“, što ne može da popuni. Koristite $1 ili ${{naziv}} za grupu obrasca, $0 za celo poklapanje i $$ za znak dolara.</value>
+  </data>
+  <data name="TransformRuleResourceNotContent" xml:space="preserve">
+    <value>Pravilo „{0}“ navodi {1}, koji nije među XHTML dokumentima sa sadržajem koje može da menja.</value>
+  </data>
+  <data name="TransformRuleTimedOut" xml:space="preserve">
+    <value>Pravilo „{0}“ je predugo radilo na {1} i zaustavljeno je. Pojednostavite njegov regularni izraz.</value>
+  </data>
+  <data name="TransformRuleTooManyMatches" xml:space="preserve">
+    <value>Pravilo „{0}“ ima više od {1} poklapanja. Suzite njegov obrazac ili opseg.</value>
+  </data>
+  <data name="TransformRuleSplitsCharacter" xml:space="preserve">
+    <value>Pravilo „{0}“ bi podelilo Unicode znak u {1}. Prilagodite obrazac tako da poklapa cele znakove.</value>
+  </data>
+  <data name="TransformChangeNeedsEarlierChange" xml:space="preserve">
+    <value>Izmena {0} čita tekst koji upisuje izmena {1}. Prihvatite i izmenu {1} ili izostavite izmenu {0}.</value>
+  </data>
   <data name="ReplacementIsAvailableOnlyForEditableRevisionContent" xml:space="preserve">
     <value>Zamena je dostupna samo za sadržaj revizije koji se može uređivati.</value>
   </data>
@@ -1753,6 +1795,18 @@ POSLE
   </data>
   <data name="UnsupportedPrintProfileVersion" xml:space="preserve">
     <value>Datoteke profila štampe verzije {0} nisu podržane.</value>
+  </data>
+  <data name="TheTransformRulesFileIsTooLarge" xml:space="preserve">
+    <value>Datoteka pravila transformacije je veća od {0} znakova.</value>
+  </data>
+  <data name="TheTransformRulesFileCannotBeRead" xml:space="preserve">
+    <value>Datoteka nije BookProof datoteka pravila transformacije.</value>
+  </data>
+  <data name="UnsupportedTransformRulesVersion" xml:space="preserve">
+    <value>Datoteke pravila transformacije verzije {0} nisu podržane.</value>
+  </data>
+  <data name="UnsupportedTransformRuleKind" xml:space="preserve">
+    <value>Ova verzija BookProof-a ne podržava pravila transformacije vrste „{0}“.</value>
   </data>
   <data name="ChoosePrintProfileDestination" xml:space="preserve">
     <value>Izaberite .bpprint datoteku za profil štampe.</value>

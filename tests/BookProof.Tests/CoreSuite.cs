@@ -83,6 +83,7 @@ internal sealed partial class CoreSuite
         await CustomWorkspaceChecks();
         await PrintProfileChecks();
         await PaperCatalogChecks();
+        await TransformRuleChecks();
         await ClipboardTableChecks();
         await EndnoteChecks();
         await CrossReferenceChecks();

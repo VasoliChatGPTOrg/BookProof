@@ -1,0 +1,175 @@
+using System.Text.RegularExpressions;
+using System.Xml;
+
+namespace Vipl.BookProof.Core;
+
+/// <summary>A resource a transform pipeline reads: its book-relative path and its current XHTML source.</summary>
+public sealed record TransformSource( string Path, string Source );
+
+/// <summary>
+/// Runs ordered transform rules as a dry run over copies of the given sources. Each enabled rule reads what the rules
+/// before it wrote, so a later rule sees an earlier one's output, and each change is listed with its range in the
+/// original source or with the earlier changes it reads. The sources given are never changed; the preview holds the
+/// derived sources, and only an explicit apply makes any of its changes canonical.
+/// </summary>
+public static class TransformPipeline
+{
+    /// <summary>The longest one backtracking match may run before its rule is stopped and the preview refused.</summary>
+    public const int MatchTimeoutMilliseconds = 500;
+
+    /// <summary>The most matches one rule may have in one preview; a rule with more is refused rather than listed.</summary>
+    public const int MaximumMatchesPerRule = 100_000;
+
+    /// <param name="documents">The XHTML content documents the rules may change, each under its own path.</param>
+    /// <exception cref="BookOperationRefusedException">An enabled rule cannot run, lists a resource that is not given, splits a character, runs too long or matches too often.</exception>
+    /// <exception cref="InvalidDataException">A source in a rule's scope is not well-formed XML.</exception>
+    public static TextTransformPreview Preview( TransformRuleSet rules, IReadOnlyList<TransformSource> documents, CancellationToken ct = default )
+        => Run( rules, documents, null, ct );
+
+    /// <param name="owner">The session whose revision the documents come from; only it may apply the preview.</param>
+    internal static TextTransformPreview Run( TransformRuleSet rules, IReadOnlyList<TransformSource> documents, EditingSession? owner, CancellationToken ct )
+    {
+        ArgumentNullException.ThrowIfNull( rules );
+        ArgumentNullException.ThrowIfNull( documents );
+        ImmutableArray<TransformSource> sources = [ .. documents ];
+        var paths = sources.Select( document => document.Path ).ToHashSet( StringComparer.Ordinal );
+        if ( paths.Count != sources.Length )
+        {
+            throw new ArgumentException( "Each document needs its own path.", nameof( documents ) );
+        }
+
+        var matchers = rules.Rules
+            .Where( rule => rule.Enabled )
+            .Select( TextRuleMatcher.Compile )
+            .ToArray();
+        foreach ( var rule in matchers.Select( matcher => matcher.Rule ) )
+        {
+            if ( rule.Scope.Paths.FirstOrDefault( path => !paths.Contains( path ) ) is { } missing )
+            {
+                throw new BookOperationRefusedException( ErrorText.Format( ErrorText.TransformRuleResourceNotContent, rule.Name, missing ) );
+            }
+        }
+
+        var run = new TransformRun( sources );
+        foreach ( var matcher in matchers )
+        {
+            ct.ThrowIfCancellationRequested();
+            run.Apply( matcher, ct );
+        }
+
+        return run.Complete( rules, owner );
+    }
+
+    /// <summary>What one preview accumulates: each document's transformed source, the changes in order and what each rule did.</summary>
+    private sealed class TransformRun
+    {
+        private readonly ImmutableArray<TransformSource> _documents;
+        private readonly TransformedSource[] _sources;
+        private readonly List<string> _written = [];
+        private readonly List<TextTransformFinding> _findings = [];
+        private readonly List<TextTransformPreview.Step> _steps = [];
+        private readonly List<TextTransformRuleSummary> _summaries = [];
+
+        internal TransformRun( ImmutableArray<TransformSource> documents )
+        {
+            _documents = documents;
+            _sources = [ .. documents.Select( document => new TransformedSource( document.Source, _written ) ) ];
+        }
+
+        /// <summary>Runs one rule over the current text of every document in its scope, then writes its changes.</summary>
+        internal void Apply( TextRuleMatcher matcher, CancellationToken ct )
+        {
+            var rule = matcher.Rule;
+            var stage = _summaries.Count;
+            var tally = new TransformRuleTally();
+            for ( var document = 0; document < _documents.Length; document ++ )
+            {
+                var path = _documents[ document ].Path;
+                if ( !rule.Scope.Includes( path ) )
+                    continue;
+                var edits = new List<TransformedSource.Edit>();
+                try
+                {
+                    foreach ( var node in TransformTextNodes.Read( _sources[ document ].Text, ct ) )
+                    {
+                        foreach ( var match in matcher.Matches( node.Text, tally, ct ) )
+                        {
+                            if ( Change( matcher, document, stage, node, match, tally ) is { } edit )
+                            {
+                                edits.Add( edit );
+                            }
+                        }
+                    }
+                }
+                catch ( RegexMatchTimeoutException )
+                {
+                    throw new BookOperationRefusedException( ErrorText.Format( ErrorText.TransformRuleTimedOut, rule.Name, path ) );
+                }
+                catch ( XmlException error )
+                {
+                    throw new InvalidDataException( ErrorText.Format( ErrorText.Message, path, error.Message ), error );
+                }
+
+                _sources[ document ].Apply( edits );
+            }
+
+            _summaries.Add( new( rule.Id, rule.Name, tally.Matches, tally.Changes, tally.EmptyMatches ) );
+        }
+
+        /// <summary>
+        /// Lists a match as a change and returns its edit, or returns null for a match whose replacement reads the same: it
+        /// counts as a match but changes nothing.
+        /// </summary>
+        private TransformedSource.Edit? Change( TextRuleMatcher matcher, int document, int stage, TransformTextNode node, Match match, TransformRuleTally tally )
+        {
+            var rule = matcher.Rule;
+            var path = _documents[ document ].Path;
+            var replacement = matcher.Replacement( match );
+            if ( !node.IsCharacterBoundary( match.Index ) || !node.IsCharacterBoundary( match.Index + match.Length ) || !TextRuleMatcher.IsXmlText( replacement ) )
+            {
+                throw new BookOperationRefusedException( ErrorText.Format( ErrorText.TransformRuleSplitsCharacter, rule.Name, path ) );
+            }
+
+            if ( replacement == match.Value )
+                return null;
+            tally.Changes ++;
+            var source = _sources[ document ];
+            var start = node.SourceOffset( match.Index );
+            var end = node.SourceOffset( match.Index + match.Length );
+            var ( original, changes ) = source.Classify( start, end );
+            var change = _findings.Count;
+            // A parser reads a raw carriage return as a line feed, so one is written as a reference to read back as written.
+            _written.Add( XmlSyntax.EscapeText( replacement ).Replace( "\r", "&#13;", StringComparison.Ordinal ) );
+            _findings.Add( new( change + 1, rule.Id, path, original, match.Value, replacement, [ .. changes.Select( earlier => earlier + 1 ) ] ) );
+            _steps.Add( new( document, stage, source.At( start ), source.At( end - 1 ) ) );
+            return new( start, end, change );
+        }
+
+        /// <summary>The preview: every document a change touches, in the order given, with its source before and after.</summary>
+        internal TextTransformPreview Complete( TransformRuleSet rules, EditingSession? owner )
+        {
+            var counts = new int[ _documents.Length ];
+            foreach ( var step in _steps )
+            {
+                counts[ step.Resource ] ++;
+            }
+
+            var resources = ImmutableArray.CreateBuilder<TextTransformResource>();
+            var positions = new int[ _documents.Length ];
+            for ( var document = 0; document < _documents.Length; document ++ )
+            {
+                positions[ document ] = resources.Count;
+                if ( counts[ document ] > 0 )
+                {
+                    resources.Add( new( _documents[ document ].Path, _documents[ document ].Source, _sources[ document ].Text, counts[ document ] ) );
+                }
+            }
+
+            ImmutableArray<TextTransformPreview.Step> steps = [ .. _steps.Select( step => step with
+            {
+                Resource = positions[ step.Resource ]
+            } ) ];
+            return new( owner, rules, resources.ToImmutable(), [ .. _findings ], steps, [ .. _written ], [ .. _summaries ] );
+        }
+    }
+}
