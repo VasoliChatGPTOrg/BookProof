@@ -58,30 +58,9 @@ internal static class TransformTextNodes
         if ( source.AsSpan( start, end - start ).IndexOfAny( '&', '\r' ) < 0 )
             return new( source[ start .. end ], start, null );
         var text = new StringBuilder( end - start );
-        var offsets = new List<int>( end - start + 1 );
-        var offset = start;
-        while ( offset < end )
-        {
-            ct.ThrowIfCancellationRequested();
-            var unit = SourceCharacterUnits.At( source, offset, end );
-            if ( unit.Decoded is { } decoded )
-            {
-                text.Append( decoded );
-            }
-            else
-            {
-                text.Append( source[ offset ] );
-            }
-
-            for ( var character = 0; character < unit.Characters; character ++ )
-            {
-                offsets.Add( offset );
-            }
-
-            offset += unit.Length;
-        }
-
-        offsets.Add( end );
-        return new( text.ToString(), start, [ .. offsets ] );
+        var origins = ImmutableArray.CreateBuilder<SourceTextRange>( end - start );
+        TypographyText.Decode( source, start, end, text, origins, ct );
+        int[] offsets = [ .. origins.Select( origin => origin.Offset ), end ];
+        return new( text.ToString(), start, offsets );
     }
 }

@@ -16,28 +16,34 @@ internal sealed record TypographyText( string Text, ImmutableArray<SourceTextRan
 
         internal void Append( string source, int start, int end, CancellationToken ct )
         {
-            for ( var offset = start; offset < end; )
-            {
-                ct.ThrowIfCancellationRequested();
-                var unit = SourceCharacterUnits.At( source, offset, end );
-                if ( unit.Decoded is { } decoded )
-                {
-                    _text.Append( decoded );
-                }
-                else
-                {
-                    _text.Append( source[ offset ] );
-                }
-                for ( var index = 0; index < unit.Characters; index ++ )
-                {
-                    _origins.Add( new( offset, unit.Length ) );
-                }
-                offset += unit.Length;
-            }
+            Decode( source, start, end, _text, _origins, ct );
             End = end;
         }
 
         internal TypographyText Complete() => new( _text.ToString(), _origins.ToImmutable(), Language );
+    }
+
+    /// <summary>Appends the decoded text of a source range without markup, with the source range behind every UTF-16 character.</summary>
+    internal static void Decode( string source, int start, int end, StringBuilder text, ImmutableArray<SourceTextRange>.Builder origins, CancellationToken ct )
+    {
+        for ( var offset = start; offset < end; )
+        {
+            ct.ThrowIfCancellationRequested();
+            var unit = SourceCharacterUnits.At( source, offset, end );
+            if ( unit.Decoded is { } decoded )
+            {
+                text.Append( decoded );
+            }
+            else
+            {
+                text.Append( source[ offset ] );
+            }
+            for ( var index = 0; index < unit.Characters; index ++ )
+            {
+                origins.Add( new( offset, unit.Length ) );
+            }
+            offset += unit.Length;
+        }
     }
 
     internal static IReadOnlyList<TypographyText> ReadSelection( string source, int anchor, int active, CancellationToken ct )
