@@ -65,7 +65,11 @@ internal sealed class BookSnapshot
     },
         ct );
 
-    internal async Task<Book> RestoreAsync( CancellationToken ct = default, bool preserveMetadata = true )
+    internal Task<Book> RestoreAsync( CancellationToken ct = default ) => RestoreAsync( true, ct );
+
+    /// <param name="preserveMetadata">Whether the book gets the captured metadata back; false keeps the metadata its package reads.</param>
+    /// <param name="ct">Cancels the restore.</param>
+    internal async Task<Book> RestoreAsync( bool preserveMetadata, CancellationToken ct )
     {
         var book = await Book.RestoreSnapshotAsync( _name, _sourcePath, _epub, _main, _original, _resources, ct ).ConfigureAwait( false );
         if ( preserveMetadata )

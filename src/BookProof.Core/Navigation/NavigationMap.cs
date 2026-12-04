@@ -94,8 +94,11 @@ public sealed partial class NavigationMap : IDisposable
     public Comparison? Comparison { get; }
     public IReadOnlyList<PageMarker> OriginalPages { get; }
 
+    /// <param name="before">The original book's documents and resources, or null when only the revision is mapped.</param>
+    /// <param name="after">The revision's documents and resources, or null when only the original is mapped.</param>
     /// <param name="pdf">The scanned PDF's text layer; with text, each book is aligned to its physical pages by matched words.</param>
-    public NavigationMap( NavigationInput? before, NavigationInput? after, CancellationToken ct = default, PdfTextLayer? pdf = null )
+    /// <param name="ct">Stops building the map; the models built so far are disposed.</param>
+    public NavigationMap( NavigationInput? before, NavigationInput? after, PdfTextLayer? pdf = null, CancellationToken ct = default )
     {
         try
         {

@@ -1,4 +1,5 @@
 using Avalonia.Automation;
+using Vipl.BookProof.App.Shell.Geometry;
 
 namespace Vipl.BookProof.App.Documents;
 
@@ -29,7 +30,7 @@ internal sealed class DesignAlignment( Action geometryChanged )
 
     internal double Apply( List<Rect> positions, List<Rect> papers )
     {
-        if ( _tops.Count != positions.Count || positions.Where( ( position, index ) => position.Y != _tops[ index ] ).Any() )
+        if ( _tops.Count != positions.Count || positions.Where( ( position, index ) => !LayoutValue.Unchanged( _tops[ index ], position.Y ) ).Any() )
         {
             _tops.Clear();
             _tops.AddRange( positions.Select( position => position.Y ) );
@@ -92,7 +93,7 @@ internal sealed class DesignAlignment( Action geometryChanged )
     private bool Update( DocumentFlowPanel flow, Dictionary<int, double> spaces, int[] paired, bool enabled )
     {
         if ( _enabled == enabled && _paired.SequenceEqual( paired ) && _spaces.Count == spaces.Count &&
-            spaces.All( pair => _spaces.TryGetValue( pair.Key, out var height ) && pair.Value == height ) )
+            spaces.All( pair => _spaces.TryGetValue( pair.Key, out var height ) && LayoutValue.Unchanged( height, pair.Value ) ) )
             return false;
         _spaces = spaces;
         _paired = paired;

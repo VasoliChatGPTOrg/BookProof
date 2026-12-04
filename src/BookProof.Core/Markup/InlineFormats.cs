@@ -32,6 +32,8 @@ public static class InlineFormats
         InlineFormat.Strikethrough => HtmlTags.Strikethrough,
         InlineFormat.Superscript => HtmlTags.Superscript,
         InlineFormat.Subscript => HtmlTags.Subscript,
+        // None is the absence of a format and has no tag; a combination of flags is not one format either.
+        InlineFormat.None => throw new ArgumentOutOfRangeException( nameof( format ) ),
         _ => throw new ArgumentOutOfRangeException( nameof( format ) )
     };
 

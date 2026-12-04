@@ -24,6 +24,8 @@ internal sealed class SourceColumnLayout : IDisposable
         Classes = { "studio-source-columns" }
     };
 
+    /// <param name="panes">The columns' content, from left to right.</param>
+    /// <param name="weights">Each column's share of the width, in the order of the panes.</param>
     /// <param name="names">Column names that label the dividers between neighbors.</param>
     /// <param name="weightsChanged">Receives normalized weights after the user resizes or balances the columns.</param>
     /// <param name="dividerAccessory">Creates a control placed on a divider, above it, given the index of the pane before the divider.</param>

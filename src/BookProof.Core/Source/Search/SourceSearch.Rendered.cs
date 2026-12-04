@@ -1,11 +1,14 @@
+using System.Text.RegularExpressions;
+
 namespace Vipl.BookProof.Core;
 
 public static partial class SourceSearch
 {
-    public static SourceSearchResult FindRendered( IReadOnlyList<SourceSearchInput> documents, string query, IReadOnlyDictionary<BookSide, IReadOnlyDictionary<string, ImmutableArray<byte>>> resources, int limit = DefaultMatchLimit, CancellationToken ct = default, SourceSearchOptions? options = null )
+    public static SourceSearchResult FindRendered( IReadOnlyList<SourceSearchInput> documents, string query, IReadOnlyDictionary<BookSide, IReadOnlyDictionary<string, ImmutableArray<byte>>> resources, int limit = DefaultMatchLimit, SourceSearchOptions? options = null, CancellationToken ct = default ) =>
+        Search( query, limit, options, ( settings, pattern ) => FindInRenderedText( documents, query, resources, limit, settings, pattern, ct ) );
+
+    private static SourceSearchResult FindInRenderedText( IReadOnlyList<SourceSearchInput> documents, string query, IReadOnlyDictionary<BookSide, IReadOnlyDictionary<string, ImmutableArray<byte>>> resources, int limit, SourceSearchOptions settings, Regex? pattern, CancellationToken ct )
     {
-        if ( Prepare( query, limit, options ) is not ( var settings, var pattern ) )
-            return new( [], false );
         var matches = new List<SourceSearchMatch>();
         var unmapped = 0;
         var skipped = new List<string>();
@@ -35,7 +38,7 @@ public static partial class SourceSearch
             var input = new NavigationInput( ErrorText.RenderedSearchSource,
                 valid.Select( d => new NavigationDocument( d.Path, d.Source, true ) ).ToArray(),
                 resources.GetValueOrDefault( group.Key ) ?? new Dictionary<string, ImmutableArray<byte>>() );
-            using var map = new NavigationMap( group.Key == BookSide.Original ? input : null, group.Key == BookSide.Revision ? input : null, ct );
+            using var map = new NavigationMap( group.Key == BookSide.Original ? input : null, group.Key == BookSide.Revision ? input : null, ct: ct );
             var text = map.ProjectionText( group.Key ) ?? "";
             foreach ( var ( offset, length ) in SearchMatches( text, query, settings, pattern, ct ) )
             {

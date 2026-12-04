@@ -16,7 +16,7 @@ public sealed record ProofingDiagnostic( string Path, SourceTextRange Range, str
 public static class ProofingRun
 {
     public static ImmutableArray<ProofingDiagnostic> Inspect( string path, string source, int anchor, int active, string? language, ProofingSettings settings,
-        CancellationToken ct = default, ProofingProviders? providers = null )
+        ProofingProviders? providers = null, CancellationToken ct = default )
     {
         var findings = new List<ProofingDiagnostic>();
         if ( settings.CheckOcr && settings.OcrProvider == OcrProofingProvider.BuiltIn )

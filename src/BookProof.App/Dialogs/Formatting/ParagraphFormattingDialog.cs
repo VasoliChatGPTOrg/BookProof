@@ -13,6 +13,10 @@ internal class CssPropertyDialog : StudioDialog
 
     internal ImmutableDictionary<string, string>? Candidate { get; private set; }
 
+    /// <param name="title">The window title, repeated as the dialog's heading.</param>
+    /// <param name="help">The explanation shown under the heading.</param>
+    /// <param name="applyLabel">The label and accessible name of the primary button.</param>
+    /// <param name="requestedFields">The properties offered, each with its current value or a mixed state.</param>
     /// <param name="leading">An optional control shown above the property rows, such as a name the result also needs.</param>
     protected CssPropertyDialog( string title, string help, string applyLabel, ImmutableArray<ParagraphFormatField> requestedFields, Control? leading = null )
     {

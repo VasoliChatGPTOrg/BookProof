@@ -150,6 +150,12 @@ internal sealed partial class CoreSuite
         }
     }
 
+    /// <summary>
+    /// Parses the source, so markup that is not well-formed XML fails the test, and checks that its root is the html element.
+    /// Issue #500 (TD-53): it replaces the parse calls whose result the tests dropped.
+    /// </summary>
+    void CheckXhtmlDocument( string source ) => Check( XDocument.Parse( source ).Root?.Name.LocalName == HtmlTags.Html, "The source is not an XHTML document" );
+
     Task<Book> Html( string body, string head = "", string name = "test.html" ) => Book.LoadBytesAsync( name, Encoding.UTF8.GetBytes( $"<html xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Test</title>{head}</head><body>{body}</body></html>" ) );
 
     private static string XhtmlSource( string body ) => "<html xmlns='http://www.w3.org/1999/xhtml'><head><title></title></head><body>" + body + "</body></html>";

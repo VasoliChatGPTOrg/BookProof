@@ -1,4 +1,5 @@
 using Avalonia.Media.Imaging;
+using Vipl.BookProof.App.Shell.Geometry;
 
 namespace Vipl.BookProof.App.Pdf;
 
@@ -37,6 +38,7 @@ internal sealed class PdfContinuousView : IDisposable
     internal event Action<int>? PageChanged;
 
     /// <param name="pageSizes">Each page's size at zoom 1, in the units of its rendered raster.</param>
+    /// <param name="gap">The space between neighboring pages, in device-independent pixels.</param>
     /// <param name="render">Renders a page's raster; the view owns and disposes what it returns.</param>
     internal PdfContinuousView( IReadOnlyList<Size> pageSizes, double gap, Func<int, CancellationToken, Task<Bitmap?>> render )
     {
@@ -83,7 +85,7 @@ internal sealed class PdfContinuousView : IDisposable
     /// <summary>Sizes every page for the zoom and keeps the reader at the same place in the current page.</summary>
     internal void SetZoom( double zoom )
     {
-        if ( zoom == _zoom && _slots.All( slot => slot.Bounds.Height > 0 ) )
+        if ( LayoutValue.Unchanged( _zoom, zoom ) && _slots.All( slot => slot.Bounds.Height > 0 ) )
             return;
         var page = CurrentPage;
         var fraction = FractionInPage;

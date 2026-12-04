@@ -3,7 +3,10 @@ using System.Text.Json.Serialization;
 
 namespace Vipl.BookProof.Core;
 
-/// <summary>Project-owned references and citation clusters, independent of an account or an online provider.</summary>
+/// <summary>
+/// Project-owned references and citation clusters, independent of an account or an online provider. Two libraries are equal
+/// when they hold equal references and citation clusters in the same order.
+/// </summary>
 public sealed record CitationLibrary
 {
     public const int CurrentVersion = 1;
@@ -13,25 +16,13 @@ public sealed record CitationLibrary
     [ JsonRequired ] public ImmutableArray<BibliographicItem> Items { get; init; } = [];
     [ JsonRequired ] public ImmutableArray<CitationOccurrence> Occurrences { get; init; } = [];
 
-    public bool HasSameContent( CitationLibrary other ) => this == other ||
-        SchemaVersion == other.SchemaVersion && Style == other.Style &&
-        Items.Length == other.Items.Length && Occurrences.Length == other.Occurrences.Length &&
-        Items.Zip( other.Items ).All( pair => SameRecord( pair.First, pair.Second ) ) &&
-        Occurrences.Zip( other.Occurrences ).All( pair => SameCluster( pair.First, pair.Second ) );
+    public bool Equals( CitationLibrary? other ) => other is not null && SchemaVersion == other.SchemaVersion && Style == other.Style &&
+        ContentEquality.Same( Items, other.Items ) && ContentEquality.Same( Occurrences, other.Occurrences );
 
-    internal static bool SameRecord( BibliographicItem left, BibliographicItem right ) =>
-        left == right || left.Key == right.Key && left.Version == right.Version &&
-        ( left.Metadata with
-        {
-            Creators = right.Metadata.Creators
-        } ) == right.Metadata &&
-        left.Metadata.Creators.SequenceEqual( right.Metadata.Creators );
+    public override int GetHashCode() => HashCode.Combine( SchemaVersion, Style, ContentEquality.Hash( Items ), ContentEquality.Hash( Occurrences ) );
 
-    private static bool SameCluster( CitationOccurrence left, CitationOccurrence right ) =>
-        left == right || ( left with
-        {
-            Items = right.Items
-        } ) == right && left.Items.SequenceEqual( right.Items );
+    /// <summary>Whether both libraries hold the same content; the records compare their arrays by content, so this is equality.</summary>
+    public bool HasSameContent( CitationLibrary other ) => Equals( other );
 
     public void Validate()
     {

@@ -8,15 +8,5 @@
     "path": "src/BookProof.Core/Editing/BookStyles.cs",
     "tokens": 45,
     "code": "] = L , [ CssProperties . TextAlign ] = L , [ CssProperties . LineHeight ] = L , [ CssProperties . TextIndent ] = L , [ CssProperties . MarginTop ] = L , [ CssProperties . MarginBottom ] = L } )"
-  },
-  {
-    "path": "src/BookProof.Core/Source/Search/SourceSearch.Rendered.cs",
-    "tokens": 58,
-    "code": ", int limit = DefaultMatchLimit , CancellationToken ct = default , SourceSearchOptions ? options = null ) { if ( Prepare ( query , limit , options ) is not ( var settings , var pattern ) ) return new ( [ ] , false ) ; var matches = new List < SourceSearchMatch > ( ) ;"
-  },
-  {
-    "path": "src/BookProof.Core/Source/Search/SourceSearch.cs",
-    "tokens": 58,
-    "code": ", int limit = DefaultMatchLimit , CancellationToken ct = default , SourceSearchOptions ? options = null ) { if ( Prepare ( query , limit , options ) is not ( var settings , var pattern ) ) return new ( [ ] , false ) ; var matches = new List < SourceSearchMatch > ( ) ;"
   }
 ]

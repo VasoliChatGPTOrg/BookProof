@@ -64,11 +64,11 @@ internal sealed class PdfPageCache : IDisposable
             return pending;
         var completion = new TaskCompletionSource<byte[]>( TaskCreationOptions.RunContinuationsAsynchronously );
         _pending[ page ] = completion.Task;
-        _ = RenderAsync( source, page, _epoch, _queuedRenders.Token, completion );
+        _ = RenderAsync( source, page, _epoch, completion, _queuedRenders.Token );
         return completion.Task;
     }
 
-    private async Task RenderAsync( ImmutableArray<byte> source, int page, int epoch, CancellationToken cancellationToken, TaskCompletionSource<byte[]> completion )
+    private async Task RenderAsync( ImmutableArray<byte> source, int page, int epoch, TaskCompletionSource<byte[]> completion, CancellationToken cancellationToken )
     {
         try
         {

@@ -116,6 +116,8 @@ internal sealed partial class CoreSuite
             return Task.CompletedTask;
         } );
 
+        // Issue #16 (EDIT-05): list edits share draft Undo history and export valid XHTML without changing unrelated resources.
+        // Issue #500 (TD-53): the exported source was parsed and the result dropped; the parsed root is checked now.
         await Test( "List edits share draft Undo history and export valid XHTML without changing unrelated EPUB resources",
             async () =>
         {
@@ -137,7 +139,7 @@ internal sealed partial class CoreSuite
             Check( session.RedoDraft( buffer ) && buffer.Draft == result.Text );
             await session.ApplyDraftsAsync();
             var reloaded = await Book.LoadBytesAsync( "lists.epub", await session.Project.After!.ExportBytesAsync() );
-            XDocument.Parse( reloaded.GetDocumentSource( buffer.Path ) );
+            CheckXhtmlDocument( reloaded.GetDocumentSource( buffer.Path ) );
             Check( original.Where( item => item.Key != buffer.Path ).All( item => reloaded.Resources[ item.Key ].SequenceEqual( item.Value ) ) );
         } );
     }

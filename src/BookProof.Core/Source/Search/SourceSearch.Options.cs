@@ -10,14 +10,17 @@ public static partial class SourceSearch
 {
     public static TimeSpan RegexTimeout { get; } = TimeSpan.FromMilliseconds( 250 );
 
-    /// <summary>Rejects a limit below one and resolves the options and pattern of a query; an empty query matches nothing.</summary>
-    private static ( SourceSearchOptions Settings, Regex? Pattern )? Prepare( string query, int limit, SourceSearchOptions? options )
+    /// <summary>
+    /// Rejects a limit below one, resolves the options and pattern of the query and runs the search with them; an empty query
+    /// matches nothing, so the search does not run.
+    /// </summary>
+    private static SourceSearchResult Search( string query, int limit, SourceSearchOptions? options, Func<SourceSearchOptions, Regex?, SourceSearchResult> search )
     {
         ArgumentOutOfRangeException.ThrowIfLessThan( limit, 1 );
         if ( query.Length == 0 )
-            return null;
+            return new( [], false );
         var settings = options ?? new();
-        return ( settings, SearchPattern( query, settings ) );
+        return search( settings, SearchPattern( query, settings ) );
     }
 
     private static Regex? SearchPattern( string query, SourceSearchOptions options ) => !options.UseRegex ? null :

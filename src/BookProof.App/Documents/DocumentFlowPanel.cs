@@ -1,6 +1,7 @@
 using Avalonia.VisualTree;
 using System.Globalization;
 using Vipl.BookProof.App.Documents.Guides;
+using Vipl.BookProof.App.Shell.Geometry;
 
 namespace Vipl.BookProof.App.Documents;
 
@@ -57,7 +58,7 @@ public sealed partial class DocumentFlowPanel : Panel
 
     internal bool SetSharedViewportWidth( double width )
     {
-        if ( _sharedViewportWidth == width )
+        if ( _sharedViewportWidth is { } shared && LayoutValue.Unchanged( shared, width ) )
             return false;
         _sharedViewportWidth = width;
         InvalidateMeasure();

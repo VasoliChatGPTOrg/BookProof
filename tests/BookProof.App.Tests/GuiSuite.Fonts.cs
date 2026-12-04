@@ -9,6 +9,9 @@ internal sealed partial class GuiSuite
 
     private void FontCatalogChecks()
     {
+        // Issue #211: the font choice lists the book's, the generic and the installed families, and Design renders the first
+        // family it can use. Issue #500 (TD-53): every rendered family is looked up in the design blocks as the view shows them
+        // at that moment, which the lookup now states instead of enumerating one captured query again for each paragraph.
         Test( "The ribbon font choice offers the book's, the generic and every installed family, shows the selected paragraph's family, lists an unavailable one as not installed, and Design renders embedded and installed families",
             () =>
         {
@@ -44,8 +47,9 @@ internal sealed partial class GuiSuite
             Check( Preserved( book, baseline ) && !buffer.Modified, "Showing the selection's font changed the book" );
 
             Execute( studio, "view-design" );
-            var blocks = studio.Views[ BookSide.Revision ].DesignBlocks;
-            Avalonia.Media.FontFamily Rendered( string id ) => EditableDesignParagraph.DisplayOf( blocks.Single( item => item.Value.Tag is DocumentLocation location && location.ElementId == id ).Value )!.FontFamily;
+            var views = studio.Views[ BookSide.Revision ];
+            Avalonia.Media.FontFamily Rendered( string id ) =>
+                EditableDesignParagraph.DisplayOf( views.DesignBlocks.Single( item => item.Value.Tag is DocumentLocation location && location.ElementId == id ).Value )!.FontFamily;
             Check( Rendered( "a" ) == StudioControls.Serif && Rendered( "b" ) == StudioControls.Mono,
                 "A family missing on this system did not fall back to the next family in its list" );
             Check( installed is null || Rendered( "c" ).Name == installed, "An installed family was not used to render its paragraph: " + Rendered( "c" ).Name );

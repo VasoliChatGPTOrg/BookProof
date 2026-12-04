@@ -6,13 +6,11 @@ namespace Vipl.BookProof.App.Dialogs.Publication;
 /// </summary>
 internal sealed class MetadataDialog : StudioDialog
 {
-    private readonly MetadataForm _current;
     private readonly TextBox _title, _creator, _language, _identifier;
     private readonly ( MetadataEntry Entry, TextBox? Field )[] _others;
 
     internal MetadataDialog( MetadataForm current )
     {
-        _current = current;
         Classes.Add( "studio-metadata-dialog" );
         Title = UiText.BookMetadata;
         _title = TextField( "MetadataTitle", current.Title, UiText.MetadataTitle );
@@ -40,16 +38,16 @@ internal sealed class MetadataDialog : StudioDialog
             others );
     }
 
-    /// <summary>The metadata the dialog describes; the Core edit validates it and writes only the changed values.</summary>
-    internal MetadataForm Candidate() => _current with
-    {
-        Title = _title.Text ?? "",
-        Creator = _creator.Text ?? "",
-        Language = _language.Text ?? "",
-        Identifier = _identifier.Text ?? "",
-        Others = [ .. _others.Select( other => other.Field is { } field ? other.Entry with
+    /// <summary>
+    /// The metadata the dialog describes; the Core edit validates it and writes only the changed values. Every member of the
+    /// form comes from a field, so the form is constructed, and a member added to it must be given here.
+    /// </summary>
+    internal MetadataForm Candidate() => new( Title: _title.Text ?? "",
+        Creator: _creator.Text ?? "",
+        Language: _language.Text ?? "",
+        Identifier: _identifier.Text ?? "",
+        Others: [ .. _others.Select( other => other.Field is { } field ? other.Entry with
         {
             Value = field.Text ?? ""
-        } : other.Entry ) ]
-    };
+        } : other.Entry ) ] );
 }

@@ -124,6 +124,9 @@ internal sealed partial class CoreSuite
             Check( !TextProjection.Build( a, new CompareOptions() ).Text.Contains( "alert" ) );
             Check( Inspector.Inspect( a, new ValidationProfile() ).Any( x => x.Severity == "Error" && x.Name == "Unapproved element" ) );
         } );
+        // Imported with the original source (f19c93bd), without an issue: replacing a change keeps the inline element around it
+        // and leaves a well-formed document. Issue #500 (TD-53): the serialized document was parsed and the result dropped; the
+        // parsed root is checked now.
         await Test( "Replacing a diff preserves inline elements",
             async () =>
         {
@@ -134,7 +137,7 @@ internal sealed partial class CoreSuite
             TextEditor.Replace( c.After, change.AfterStart, change.AfterLength, change.BeforeText );
             Check( Compare( a, b ).Changes.Count == 0 );
             Check( b.Documents[ 0 ].Dom.QuerySelector( "i" )?.TextContent == "dobar" );
-            XDocument.Parse( b.Documents[ 0 ].Serialize() );
+            CheckXhtmlDocument( b.Documents[ 0 ].Serialize() );
         } );
         await Test( "Restoring deleted words retains spaces",
             async () =>
@@ -271,6 +274,8 @@ internal sealed partial class CoreSuite
             var b = await Book.LoadBytesAsync( "old.html", bytes );
             Check( TextProjection.Build( b, new CompareOptions() ).Text.Contains( "č ć š ž đ" ) );
         } );
+        // Imported with the original source (f19c93bd), without an issue: an edited EPUB exports XML and keeps unedited resources.
+        // Issue #500 (TD-53): the exported document was parsed and the result dropped; the parsed root is checked now.
         await Test( "Edited EPUB remains XML and preserves unedited resources",
             async () =>
         {
@@ -282,7 +287,7 @@ internal sealed partial class CoreSuite
             TextEditor.Replace( p, token.Start, token.Length, "correction" );
             var bytes = await b.ExportBytesAsync();
             var loaded = await Book.LoadBytesAsync( "edited.epub", bytes );
-            XDocument.Parse( Book.Decode( loaded.Resources[ "book.xhtml" ] ) );
+            CheckXhtmlDocument( Book.Decode( loaded.Resources[ "book.xhtml" ] ) );
             Check( Book.Decode( loaded.Resources[ "book.xhtml" ] ).Contains( "correction" ) );
             Check( before.Where( x => x.Key != "book.xhtml" ).All( x => loaded.Resources[ x.Key ].SequenceEqual( x.Value ) ) );
             Check( !Book.Decode( loaded.Resources[ "book.xhtml" ] ).Contains( "data-bookproof-injected" ) );

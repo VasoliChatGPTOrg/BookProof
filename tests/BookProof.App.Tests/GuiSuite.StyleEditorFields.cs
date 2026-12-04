@@ -121,6 +121,8 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
     } );
 
+    // Issue #376: the book design editor edits each role on its own and saves the definition without applying it. Issue #500
+    // (TD-53): an untouched role's properties are compared as ordered entries through SameEntries, with the same result.
     private void DesignRoleEditor() => Test( "The book design editor edits each role on its own, shows inherited body values, marks the invalid role and field and saves the definition without applying it",
         () =>
     {
@@ -183,7 +185,7 @@ internal sealed partial class GuiSuite
             && Style( saved, quote.Id ).Properties[ CssProperties.Color ] == "#8b0000" && Style( saved, BookStyles.BodyId ).Properties[ CssProperties.BackgroundColor ] == "#ffffff"
             && Style( saved, BookStyles.BodyId ).Properties[ CssProperties.MarginLeft ] == "2em",
             "The saved design does not hold each role's own edits" );
-        Check( saved.Styles.Where( style => style.Id != heading.Id && style.Id != quote.Id && style.Id != BookStyles.BodyId ).All( style => style.Properties.SequenceEqual( Style( initial, style.Id ).Properties ) )
+        Check( saved.Styles.Where( style => style.Id != heading.Id && style.Id != quote.Id && style.Id != BookStyles.BodyId ).All( style => SameEntries( style.Properties, Style( initial, style.Id ).Properties ) )
             && Style( saved, BookStyles.BodyId ).Properties[ CssProperties.FontSize ] == Style( initial, BookStyles.BodyId ).Properties[ CssProperties.FontSize ],
             "An untouched role changed" );
 

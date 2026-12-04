@@ -17,7 +17,10 @@ public sealed record BibliographicCreator( string Role, string? Family = null, s
     internal long HistoryBytes => CitationLibrary.TextBytes( Role, Family, Given, Literal );
 }
 
-/// <summary>The offline snapshot preserves source text and creator order, including institutional names.</summary>
+/// <summary>
+/// The offline snapshot preserves source text and creator order, including institutional names. Two snapshots are equal
+/// when every field and the creators, in order, are equal.
+/// </summary>
 public sealed record BibliographicMetadata
 {
     public string? Type { get; init; }
@@ -35,6 +38,13 @@ public sealed record BibliographicMetadata
 
     internal long HistoryBytes => CitationLibrary.TextBytes( Type, Title, Date, Edition, Doi, Isbn, Issn, Language, Container ) +
         Creators.Sum( creator => creator.HistoryBytes );
+
+    public bool Equals( BibliographicMetadata? other ) => other is not null && Type == other.Type && Title == other.Title &&
+        Date == other.Date && Edition == other.Edition && Doi == other.Doi && Isbn == other.Isbn && Issn == other.Issn &&
+        Language == other.Language && Container == other.Container && ContentEquality.Same( Creators, other.Creators );
+
+    public override int GetHashCode() =>
+        HashCode.Combine( HashCode.Combine( Type, Title, Date, Edition, Doi, Isbn, Issn, Language ), Container, ContentEquality.Hash( Creators ) );
 }
 
 public sealed record BibliographicItem( BibliographicKey Key, BibliographicMetadata Metadata, string? Version = null );

@@ -3,7 +3,10 @@ using System.Xml.Linq;
 
 namespace Vipl.BookProof.Core;
 
-/// <summary>Owns list grouping and nesting; all mutations stay on the caller's private XML tree.</summary>
+/// <summary>
+/// Owns list grouping and nesting; all mutations stay on the caller's private XML tree. Runs of nodes are read-only lists,
+/// which LINQ to XML enumerates as one content argument instead of receiving a node array as its object array.
+/// </summary>
 internal static class ListStructure
 {
     private sealed record ListRange( XElement[] Items, ImmutableArray<long> Ordinals, int First, int Last );
@@ -50,9 +53,15 @@ internal static class ListStructure
             case ListEdit.Outdent:
                 Outdent( list, selected );
                 break;
-            default:
-                ChangeType( list, selected, edit == ListEdit.Ordered ? HtmlTags.OrderedList : HtmlTags.UnorderedList );
+            case ListEdit.Ordered:
+                ChangeType( list, selected, HtmlTags.OrderedList );
                 break;
+            case ListEdit.Unordered:
+                ChangeType( list, selected, HtmlTags.UnorderedList );
+                break;
+            default:
+                // SourceLists.Apply refuses a value outside the enum before the tree is opened.
+                throw new ArgumentOutOfRangeException( nameof( edit ) );
         }
     }
 
@@ -97,9 +106,10 @@ internal static class ListStructure
         list.Name = Xhtml + HtmlTags.Div;
         ClearOrderedAttributes( list );
         AppendGroup( list, nodes[ .. begin ], name, first > 0 ? ordinals[ 0 ] : null, reversed, type );
+        IReadOnlyList<XNode> selectedNodes = nodes[ begin .. finish ];
         if ( selectedTag is null )
         {
-            list.Add( nodes[ begin .. finish ].SelectMany( UnlistNode ) );
+            list.Add( selectedNodes.SelectMany( UnlistNode ) );
         }
         else
         {
@@ -111,13 +121,13 @@ internal static class ListStructure
                     item.SetAttributeValue( MarkupAttributes.Value, null );
                 }
             }
-            selectedList.Add( nodes[ begin .. finish ] );
+            selectedList.Add( selectedNodes );
             list.Add( selectedList );
         }
         AppendGroup( list, nodes[ finish .. ], name, last + 1 < items.Length ? ordinals[ last + 1 ] : null, reversed, type );
     }
 
-    private static void AppendGroup( XElement container, XNode[] nodes, XName name, long? start, bool reversed, string? type )
+    private static void AppendGroup( XElement container, IReadOnlyList<XNode> nodes, XName name, long? start, bool reversed, string? type )
     {
         if ( !nodes.OfType<XElement>().Any() )
         {
@@ -242,7 +252,7 @@ internal static class ListStructure
             throw new InvalidDataException( ErrorText.ListOutdentRequiresTrailingNestedList );
         }
         var ( items, ordinals, first, last ) = CaptureRange( list, selected );
-        var suffix = selected[ ^ 1 ].NodesAfterSelf().ToArray();
+        IReadOnlyList<XNode> suffix = selected[ ^ 1 ].NodesAfterSelf().ToArray();
         foreach ( var node in suffix )
         {
             node.Remove();
@@ -284,9 +294,9 @@ internal static class ListStructure
 
     private static bool HasOnlyWhitespaceAfter( XElement element ) => element.NodesAfterSelf().All( node => node is XText text && string.IsNullOrWhiteSpace( text.Value ) );
 
-    private static XNode[] Between( XElement first, XElement last ) => first.NodesAfterSelf().Prepend( first ).TakeWhile( node => node != last ).Append( last ).ToArray();
+    private static IReadOnlyList<XNode> Between( XElement first, XElement last ) => first.NodesAfterSelf().Prepend( first ).TakeWhile( node => node != last ).Append( last ).ToArray();
 
-    private static void Move( XNode[] nodes, XElement target )
+    private static void Move( IReadOnlyList<XNode> nodes, XElement target )
     {
         foreach ( var node in nodes )
         {

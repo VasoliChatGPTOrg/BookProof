@@ -79,16 +79,23 @@ internal static partial class StylePresentation
         _ => null
     };
 
+    /// <summary>Merges the collections in order, keeping the first decoration at each location.</summary>
     internal static TextDecorationCollection? MergeDecorations( TextDecorationCollection? first, TextDecorationCollection? second, TextDecorationCollection? third = null )
     {
+        var merged = MergePair( first, second );
+        return third is null ? merged : MergePair( merged, third );
+    }
+
+    /// <summary>Returns a collection as it is when the other adds nothing; otherwise a new one with the first decoration at each location.</summary>
+    private static TextDecorationCollection? MergePair( TextDecorationCollection? first, TextDecorationCollection? second )
+    {
         if ( first is not { Count: > 0 } )
-            return third is null ? second : MergeDecorations( second, third );
+            return second;
         if ( second is not { Count: > 0 } || ReferenceEquals( first, second ) )
-            return third is null ? first : MergeDecorations( first, third );
+            return first;
         var decorations = first.Concat( second )
             .DistinctBy( decoration => decoration.Location )
             .ToArray();
-        var merged = new TextDecorationCollection( decorations );
-        return third is null ? merged : MergeDecorations( merged, third );
+        return new TextDecorationCollection( decorations );
     }
 }

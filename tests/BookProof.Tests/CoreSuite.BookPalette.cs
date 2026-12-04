@@ -46,6 +46,9 @@ internal sealed partial class CoreSuite
                 "Undo did not restore the prior CSS" );
         } );
 
+        // Issue #256: a named custom palette is saved and applied, and a duplicate, reserved or invalid one is refused. Issue #500
+        // (TD-53): the invalid palette shares nothing with the saved one, so it is constructed instead of copied with every member
+        // replaced.
         await Test( "Custom palettes are saved in the book's catalog and applied, refuse duplicate, reserved and invalid entries and undo both",
             async () =>
         {
@@ -62,10 +65,7 @@ internal sealed partial class CoreSuite
             }, custom with
             {
                 Name = "Office"
-            }, custom with
-            {
-                Name = "Other", Colors = [ "#fff", "#111", "#222", "#333", "red" ]
-            }
+            }, new BookDesignPalette( "Other", [ "#fff", "#111", "#222", "#333", "red" ] )
             } )
             {
                 var rejected = false;

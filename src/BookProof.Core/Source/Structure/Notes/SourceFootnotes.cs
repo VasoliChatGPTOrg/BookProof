@@ -29,7 +29,6 @@ public static class SourceFootnotes
             path,
             anchor,
             active,
-            ct,
             ( sources, context ) =>
     {
         if ( context is null )
@@ -37,7 +36,8 @@ public static class SourceFootnotes
         var ( reference, body, backlinks ) = Contents( sources, context );
         var text = BodyText( body, backlinks );
         return new( true, context.Reference.Path, context.Body.Path, reference.Value, text, backlinks.FirstOrDefault()?.Value ?? NoteSemantics.BacklinkLabel, context.Incoming.Length );
-    } );
+    },
+            ct );
 
     internal static FootnoteChanges Apply( FootnoteCatalog catalog, string path, int anchor, int active, FootnoteEdit edit, ValidationProfile profile, CancellationToken ct )
         => Write( catalog, path, anchor, active, edit, profile, null, ct );
@@ -48,20 +48,20 @@ public static class SourceFootnotes
             path,
             anchor,
             active,
-            ct,
             ( sources, found ) =>
     {
         var context = Required( found );
         var ( reference, body, backlinks ) = Contents( sources, context );
         return new SourceFootnoteRemoval( context.Reference.Path, context.Body.Path, reference.Value, BodyText( body, backlinks ), context.Incoming.Length - 1 );
-    } );
+    },
+            ct );
 
     /// <summary>
     /// Deletes the chosen reference and the backlinks that return to it. The note body is deleted with its last reference;
     /// while other references remain it stays, with their backlinks.
     /// </summary>
     internal static FootnoteChanges Remove( FootnoteCatalog catalog, string path, int anchor, int active, CancellationToken ct )
-        => InContext( catalog, path, anchor, active, ct, ( sources, found ) => Remove( sources, Required( found ), path, anchor, ct ) );
+        => InContext( catalog, path, anchor, active, ( sources, found ) => Remove( sources, Required( found ), path, anchor, ct ), ct );
 
     private static FootnoteChanges Remove( FootnoteSources sources, NoteContext context, string path, int anchor, CancellationToken ct )
     {
@@ -91,7 +91,7 @@ public static class SourceFootnotes
     }
 
     /// <summary>Opens the note sources for one range and passes the note it names, or null when it names none.</summary>
-    private static T InContext<T>( FootnoteCatalog catalog, string path, int anchor, int active, CancellationToken ct, Func<FootnoteSources, NoteContext?, T> use )
+    private static T InContext<T>( FootnoteCatalog catalog, string path, int anchor, int active, Func<FootnoteSources, NoteContext?, T> use, CancellationToken ct )
     {
         using var sources = new FootnoteSources( catalog, path, anchor, active, ct );
         return use( sources, Context( sources, path, anchor, active ) );
@@ -170,10 +170,10 @@ public static class SourceFootnotes
             path,
             anchor,
             active,
-            ct,
             ( sources, context ) => context is null ? Create( sources, path, anchor, active, edit, profile, ct, endnotes )
             : endnotes is null ? Update( sources, context, path, anchor, active, edit, profile, ct )
-            : throw new InvalidDataException( ErrorText.FootnoteCaretRequired ) );
+            : throw new InvalidDataException( ErrorText.FootnoteCaretRequired ),
+            ct );
     }
 
     private static bool IsEndnote( SourceElement element ) => element.IsNote && ( NoteSemantics.HasType( element.Types, NoteSemantics.Endnote ) || element.Role == NoteSemantics.EndnoteRole );

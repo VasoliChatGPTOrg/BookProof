@@ -9,6 +9,10 @@ internal static class TypographyRules
 {
     private sealed record Quotes( char DoubleOpen, char DoubleClose, char SingleOpen, char SingleClose );
 
+    private static readonly Quotes EnglishQuotes = new( '“', '”', '‘', '’' );
+    private static readonly Quotes LowHighQuotes = new( '„', '“', '‚', '‘' );
+    private static readonly Quotes GuillemetQuotes = new( '«', '»', '‹', '›' );
+
     internal static IEnumerable<TypographyReplacement> Diacritics( string text )
     {
         var elements = StringInfo.GetTextElementEnumerator( text );
@@ -93,27 +97,23 @@ internal static class TypographyRules
         return !opened;
     }
 
-    private static Quotes QuoteCharacters( string language, QuoteConvention convention )
+    private static Quotes QuoteCharacters( string language, QuoteConvention convention ) => convention switch
     {
-        if ( convention == QuoteConvention.LanguageDefault )
-        {
-            var primary = LanguageTag.Normalize( language ).Split( '-' )[ 0 ];
-            convention = primary switch
-            {
-                "en" => QuoteConvention.English,
-                "sr" or "de" => QuoteConvention.LowHigh,
-                "fr" => QuoteConvention.Guillemets,
-                _ => throw new InvalidDataException( ErrorText.SelectQuoteConvention )
-            };
-        }
-        return convention switch
-        {
-            QuoteConvention.English => new( '“', '”', '‘', '’' ),
-            QuoteConvention.LowHigh => new( '„', '“', '‚', '‘' ),
-            QuoteConvention.Guillemets => new( '«', '»', '‹', '›' ),
-            _ => throw new InvalidDataException( ErrorText.SelectQuoteConvention )
-        };
-    }
+        QuoteConvention.LanguageDefault => LanguageQuotes( language ),
+        QuoteConvention.English => EnglishQuotes,
+        QuoteConvention.LowHigh => LowHighQuotes,
+        QuoteConvention.Guillemets => GuillemetQuotes,
+        _ => throw new InvalidDataException( ErrorText.SelectQuoteConvention )
+    };
+
+    /// <summary>The convention of the language's primary subtag; a language without one asks for an explicit convention.</summary>
+    private static Quotes LanguageQuotes( string language ) => LanguageTag.Normalize( language ).Split( '-' )[ 0 ] switch
+    {
+        "en" => EnglishQuotes,
+        "sr" or "de" => LowHighQuotes,
+        "fr" => GuillemetQuotes,
+        _ => throw new InvalidDataException( ErrorText.SelectQuoteConvention )
+    };
 
     internal static IEnumerable<TypographyReplacement> NonbreakingWords( string text, ImmutableArray<string> words )
     {

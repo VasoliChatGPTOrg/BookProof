@@ -52,7 +52,7 @@ public sealed record ReferenceImport( ImmutableArray<BibliographicItem> Items, i
             ct.ThrowIfCancellationRequested();
             var first = group.First();
             var combined = existing.TryGetValue( group.Key, out var previous ) ? group.Prepend( previous ) : group;
-            if ( combined.Any( item => !CitationLibrary.SameRecord( first, item ) ) )
+            if ( combined.Any( item => item != first ) )
             {
                 conflicts += group.Count();
                 continue;

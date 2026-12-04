@@ -214,5 +214,25 @@ internal sealed partial class CoreSuite
                 && original.All( file => file.Lines.Where( line => line.BeforeLine is not null ).Select( line => line.BeforeLine!.Value ).SequenceEqual( Enumerable.Range( 1, file.Lines.Count( line => line.BeforeLine is not null ) ) ) ),
                 "Documents with different names were not paired by reading order with consecutive line numbers" );
         } );
+        // Issue #500 (TD-53): a file comparison keeps its lines and change positions in immutable arrays, whose own equality
+        // compares array identity. The comparison compares and hashes them by content, so comparing the same books again gives
+        // equal results, and one changed line makes a comparison differ.
+        await Test( "Comparing the same sources again gives equal file comparisons, and a changed line makes them differ",
+            async () =>
+        {
+            var before = await Sample( "original.html" );
+            var after = await Sample( "revision.epub" );
+            var first = SourceComparison.Compare( before, after );
+            var second = SourceComparison.Compare( before, after );
+            Check( first.Length > 0 && first.SequenceEqual( second ) && first.Select( file => file.GetHashCode() ).SequenceEqual( second.Select( file => file.GetHashCode() ) ),
+                "Comparing the same sources twice gave different results" );
+            var file = first[ 0 ];
+            var changedLine = file.Lines[ ^ 1 ] with
+            {
+                Text = file.Lines[ ^ 1 ].Text + "!"
+            };
+            var edited = new SourceFileComparison( file.BeforePath, file.AfterPath, [ .. file.Lines.SkipLast( 1 ), changedLine ] );
+            Check( file != edited, "A changed line left the comparison equal" );
+        } );
     }
 }

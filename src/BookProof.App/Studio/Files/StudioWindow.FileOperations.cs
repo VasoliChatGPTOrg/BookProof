@@ -222,6 +222,9 @@ public sealed partial class StudioWindow
     {
         switch ( _fileWrites.Active )
         {
+            case null:
+                // No other file write is running, so the save starts now.
+                break;
             case FileWrite.Project:
                 await ( _fileWrites.Pending ?? Task.CompletedTask );
                 return;
@@ -233,6 +236,9 @@ public sealed partial class StudioWindow
                 throw new BookOperationRefusedException( UiText.WaitForTheCurrentFileWriteToFinish );
             case FileWrite.StyleLibrary:
                 throw new BookOperationRefusedException( UiText.WaitForTheStyleLibraryExportToFinish );
+            default:
+                // Every file write kind is listed above.
+                throw new System.Diagnostics.UnreachableException();
         }
 
         Session.Project.ValidateSaveDestination( path );

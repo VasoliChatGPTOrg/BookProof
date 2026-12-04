@@ -100,13 +100,14 @@ internal static class StylePromotion
         var properties = inputs.Definition.SetItems( changes );
         var style = new NamedStyle( inputs.StyleId, inputs.Name, inputs.Tag, inputs.ClassName, properties.ToDictionary( StringComparer.Ordinal ) );
         var stylesheet = BookStyles.Save( book, style );
-        VerifyConsumers( book, style, changes.Keys, stylesheet, ct );
+        VerifyConsumers( book, style, [ .. changes.Keys ], stylesheet, ct );
         GeneratedStyleCleanup.RemoveRedundantProperties( book, inputs.Path, inputs.Elements, changes.Keys.ToImmutableHashSet( StringComparer.Ordinal ), ct );
         EditConformance.ThrowIfIntroduced( findings, book, profile, ct );
         return Task.CompletedTask;
     }
 
-    private static void VerifyConsumers( Book book, NamedStyle style, IEnumerable<string> properties, string stylesheet, CancellationToken ct )
+    /// <summary>Checks every changed property on every element the style selects, so the properties arrive materialized.</summary>
+    private static void VerifyConsumers( Book book, NamedStyle style, ImmutableArray<string> properties, string stylesheet, CancellationToken ct )
     {
         var direct = DirectStylesheet.Open( book, ct ).Path;
         foreach ( var document in book.AllDocuments )

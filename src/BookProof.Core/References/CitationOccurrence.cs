@@ -23,5 +23,14 @@ public sealed record CitationItem( BibliographicKey Key, string? LocatorType = n
     internal long HistoryBytes => Key.HistoryBytes + CitationLibrary.TextBytes( LocatorType, LocatorValue, Prefix, Suffix ) + sizeof( bool );
 }
 
-/// <summary>One citation cluster can cite several items in order and keeps its identity across source edits.</summary>
-public sealed record CitationOccurrence( Guid Id, CitationOwnership Ownership, CitationAnchor Anchor, ImmutableArray<CitationItem> Items );
+/// <summary>
+/// One citation cluster can cite several items in order and keeps its identity across source edits. Two clusters are equal
+/// when their identity, ownership, anchor and items, in order, are equal.
+/// </summary>
+public sealed record CitationOccurrence( Guid Id, CitationOwnership Ownership, CitationAnchor Anchor, ImmutableArray<CitationItem> Items )
+{
+    public bool Equals( CitationOccurrence? other ) => other is not null && Id == other.Id && Ownership == other.Ownership &&
+        Anchor == other.Anchor && ContentEquality.Same( Items, other.Items );
+
+    public override int GetHashCode() => HashCode.Combine( Id, Ownership, Anchor, ContentEquality.Hash( Items ) );
+}

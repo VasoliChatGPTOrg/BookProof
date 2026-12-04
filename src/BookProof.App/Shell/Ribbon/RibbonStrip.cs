@@ -1,6 +1,7 @@
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Automation;
+using Vipl.BookProof.App.Shell.Geometry;
 
 namespace Vipl.BookProof.App.Shell.Ribbon;
 
@@ -161,7 +162,7 @@ internal sealed class RibbonGroup : Border
             if ( Size == RibbonGroupSize.Full || _fullWidth <= 0 )
             {
                 var width = MeasureCommands();
-                if ( width != _fullWidth )
+                if ( !LayoutValue.Unchanged( _fullWidth, width ) )
                 {
                     _fullWidth = width;
                     _compactWidth = 0;

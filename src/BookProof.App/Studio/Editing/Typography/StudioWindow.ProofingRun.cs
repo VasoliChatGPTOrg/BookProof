@@ -64,7 +64,7 @@ public sealed partial class StudioWindow
             foreach ( var source in request.Sources )
             {
                 token.ThrowIfCancellationRequested();
-                var inspected = ProofingRun.Inspect( source.Path, source.Text, source.Anchor, source.Active, language, settings, token, providers );
+                var inspected = ProofingRun.Inspect( source.Path, source.Text, source.Anchor, source.Active, language, settings, providers, token );
                 findings.AddRange( source.Included( inspected, finding => finding.Range ) );
                 var count = ++ completed;
                 Dispatcher.UIThread.Post( () => progress.Report( count ) );

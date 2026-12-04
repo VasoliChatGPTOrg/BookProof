@@ -87,7 +87,7 @@ public sealed partial class StudioWindow
                 var source = sources.FirstOrDefault().Text;
                 return source is not null && ProofingContext( source, occurrence.Finding.Range ) == occurrence.Context ? occurrence.Finding : null;
             }
-            return sources.SelectMany( source => ProofingRun.Inspect( source.Path, source.Text, 0, source.Text.Length, defaultLanguage, new(), ct ) )
+            return sources.SelectMany( source => ProofingRun.Inspect( source.Path, source.Text, 0, source.Text.Length, defaultLanguage, new(), ct: ct ) )
                 .FirstOrDefault( finding => entry.Rule!.Matches( finding ) );
         }
     }

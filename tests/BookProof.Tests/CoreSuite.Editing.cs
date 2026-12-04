@@ -4,6 +4,9 @@ internal sealed partial class CoreSuite
 {
     private async Task Editing()
     {
+        // Added with the tabbed EPUB source workspace (7f799be3), without an issue: source edits refresh projections, text
+        // corrections go through the replacement DOM and the corrected source remains a well-formed document. Issue #500
+        // (TD-53): the last step parsed the source and dropped the result; the parsed root is checked now, so the intent is stated.
         await Test( "HTML source edits refresh projections and preserve all other EPUB resources",
             async () =>
         {
@@ -20,7 +23,7 @@ internal sealed partial class CoreSuite
             var token = projection.Tokens.First( x => x.Value == "correction" );
             TextEditor.Replace( projection, token.Start, token.Length, "fixed" );
             Check( book.GetDocumentSource( "book.xhtml" ).Contains( "OCR fixed" ), "Text corrections did not use the replacement DOM" );
-            XDocument.Parse( book.GetDocumentSource( "book.xhtml" ) );
+            CheckXhtmlDocument( book.GetDocumentSource( "book.xhtml" ) );
         } );
         await Test( "Malformed XHTML and non-content source edits are rejected atomically",
             async () =>

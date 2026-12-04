@@ -287,6 +287,13 @@ internal sealed partial class GuiSuite : IDisposable
 
     private static bool Preserved( Book book, Dictionary<string, byte[]> snapshot ) => snapshot.All( pair => book.Resources[ pair.Key ].SequenceEqual( pair.Value ) );
 
+    /// <summary>
+    /// Whether both maps list the same keys with the same values in the same order. Issue #500 (TD-53): the entries are compared
+    /// as tuples of their ordinal strings instead of through the reflection-based equality of the KeyValuePair struct.
+    /// </summary>
+    private static bool SameEntries( IEnumerable<KeyValuePair<string, string>> left, IEnumerable<KeyValuePair<string, string>> right ) =>
+        left.Select( entry => ( entry.Key, entry.Value ) ).SequenceEqual( right.Select( entry => ( entry.Key, entry.Value ) ) );
+
     /// <summary>Parts of a project whose bytes a check requires to be unchanged.</summary>
     [ Flags ]
     private enum ProjectPart

@@ -24,7 +24,11 @@ internal static class AnchoredTokenDiff
     /// exactly once on each side, keeping the longest sequence of such tokens in the same order on both sides (the patience
     /// diff anchors); the parts between anchors are split again or diffed exactly. A region without anchors is diffed exactly.
     /// </summary>
+    /// <param name="left">The keys of the earlier token sequence.</param>
+    /// <param name="right">The keys of the later token sequence.</param>
+    /// <param name="region">The ranges of both sequences to diff.</param>
     /// <param name="exact">Diffs a region exactly; it receives regions with tokens on both sides.</param>
+    /// <param name="ct">Cancels the diff; it is checked for every region.</param>
     internal static List<TokenHunk> Hunks( IReadOnlyList<string> left, IReadOnlyList<string> right, TokenRegion region,
         Func<TokenRegion, IEnumerable<TokenHunk>> exact, CancellationToken ct )
     {

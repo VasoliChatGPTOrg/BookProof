@@ -305,7 +305,8 @@ internal static partial class BookSvg
     {
         if ( !svg.Descendants().Any( element => ( string? ) element.Attribute( "id" ) == fragment ) )
             return ( string? ) svg.Attribute( "id" ) == fragment;
-        var defs = new XElement( Svg + "defs", svg.Elements().ToArray() );
+        // The defs element receives copies of the children, which still belong to the svg until ReplaceNodes removes them.
+        var defs = new XElement( Svg + "defs", svg.Elements() );
         svg.ReplaceNodes( defs, new XElement( Svg + "use", new XAttribute( Xlink + "href", "#" + fragment ) ) );
         return true;
     }

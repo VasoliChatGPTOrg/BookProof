@@ -10,13 +10,19 @@ public sealed record SourceDiffLine( SourceLineKind Kind, int? BeforeLine, int? 
 
 /// <summary>
 /// The line comparison of one XHTML or CSS source. A file only one side has lists all its lines as added or removed;
-/// <see cref="Changes"/> are the positions where a run of changed lines starts.
+/// <see cref="Changes"/> are the positions where a run of changed lines starts. Two comparisons are equal when their paths,
+/// lines and change positions are equal.
 /// </summary>
 public sealed record SourceFileComparison( string? BeforePath, string? AfterPath, ImmutableArray<SourceDiffLine> Lines )
 {
     public string Path => AfterPath ?? BeforePath ?? "";
 
     public ImmutableArray<int> Changes { get; } = ChangeStarts( Lines );
+
+    public bool Equals( SourceFileComparison? other ) => other is not null && BeforePath == other.BeforePath && AfterPath == other.AfterPath &&
+        ContentEquality.Same( Lines, other.Lines ) && ContentEquality.Same( Changes, other.Changes );
+
+    public override int GetHashCode() => HashCode.Combine( BeforePath, AfterPath, ContentEquality.Hash( Lines ), ContentEquality.Hash( Changes ) );
 
     private static ImmutableArray<int> ChangeStarts( ImmutableArray<SourceDiffLine> lines ) => [ .. Enumerable.Range( 0, lines.Length )
         .Where( index => lines[ index ].Kind != SourceLineKind.Same && ( index == 0 || lines[ index - 1 ].Kind == SourceLineKind.Same ) ) ];

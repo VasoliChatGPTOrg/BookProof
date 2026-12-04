@@ -21,6 +21,8 @@ internal static class TableStructure
                 HtmlGrammar.TableRowScope,
                 profile ),
             TableOperation.SplitCell => TableSpans.Split( grid, selected, profile, ct ),
+            // SourceTables inserts tables, edits captions and merges a selection of cells before one cell is chosen.
+            TableOperation.Insert or TableOperation.Caption or TableOperation.MergeCells => throw new ArgumentOutOfRangeException( nameof( operation ) ),
             _ => throw new ArgumentOutOfRangeException( nameof( operation ) )
         };
     }
