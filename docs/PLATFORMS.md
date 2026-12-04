@@ -98,7 +98,7 @@ and differs in three seams only: `App.Desktop.cs` (lifetime and window chrome), 
 - **Windows and docking.** There is one view, so floating tool windows are in-app panels and the
   workspace draws no minimize, maximize or close buttons.
 - **Size.** The browser and Android builds do not trim the application's own assemblies because
-  preferences, options binding and some bindings use reflection. The site is about 55 MB
+  preferences and some bindings use reflection. The site is about 55 MB
   uncompressed and 21 MB as a ZIP.
 - **Phones.** The workspace is scaled to fit a narrow screen. That keeps every command reachable
   but is not yet a touch-first layout.

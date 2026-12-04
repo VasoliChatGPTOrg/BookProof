@@ -8,7 +8,7 @@ namespace Vipl.BookProof.App.Startup;
 internal sealed class StudioRuntime : IDisposable
 {
     internal const string SettingsFileName = "appsettings.json";
-    private const string EmbeddedSettingsName = "BookProof.Configuration.appsettings.json";
+    internal const string EmbeddedSettingsName = "BookProof.Configuration.appsettings.json";
     private readonly ServiceProvider _provider;
     private readonly IDisposable _configuration;
 

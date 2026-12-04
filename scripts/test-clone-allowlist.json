@@ -10,11 +10,6 @@
     "code": ", L ) ; code . TextArea . Focus ( ) ; } else { var paragraph = ( EditableDesignParagraph ) studio . Views [ BookSide . Revision ] . DesignBlocks . Single ( item => item . Value . Tag is DocumentLocation { ElementId : L } ) . Value ; paragraph . OpenEditor ("
   },
   {
-    "path": "tests/BookProof.App.Tests/GuiSuite.BookFixtures.cs",
-    "tokens": 41,
-    "code": "; entry . Delete ( ) ; using var output = zip . CreateEntry ( L ) . Open ( ) ; output . Write ( Encoding . UTF8 . GetBytes ( node . ToJsonString ( ) ) ) ; }"
-  },
-  {
     "path": "tests/BookProof.App.Tests/GuiSuite.ChangeOverview.cs",
     "tokens": 41,
     "code": "Test ( L , ( ) => { var studio = ComparisonWorkspace ( ) ; var map = Find < ChangeOverview > ( studio , L ) ; var list = Find < ListBox > ( studio , L ) ;"
@@ -2196,11 +2191,6 @@
   },
   {
     "path": "tests/BookProof.Tests/CoreSuite.Persistence.cs",
-    "tokens": 50,
-    "code": "} ) ; await Test ( L , async ( ) => { var directory = Path . Combine ( Path . GetTempPath ( ) , L + Guid . NewGuid ( ) . ToString ( L ) ) ; Directory . CreateDirectory ( directory ) ; try { var"
-  },
-  {
-    "path": "tests/BookProof.Tests/CoreSuite.Persistence.cs",
     "tokens": 49,
     "code": "; } ) ; await Test ( L , async ( ) => { using var memory = new MemoryStream ( ) ; using ( var zip = new ZipArchive ( memory , ZipArchiveMode . Create , true ) ) { var entries = new Dictionary < string ,"
   },
@@ -2273,11 +2263,6 @@
     "path": "tests/BookProof.Tests/CoreSuite.Projections.cs",
     "tokens": 44,
     "code": "= new Dictionary < string , string > { [ L ] = L , [ L ] = L , [ L ] = L , [ L ] = L , [ L ] = L } ; foreach ( var ("
-  },
-  {
-    "path": "tests/BookProof.Tests/CoreSuite.ReportsAndPdf.cs",
-    "tokens": 50,
-    "code": "} ) ; await Test ( L , async ( ) => { var directory = Path . Combine ( Path . GetTempPath ( ) , L + Guid . NewGuid ( ) . ToString ( L ) ) ; Directory . CreateDirectory ( directory ) ; try { var"
   },
   {
     "path": "tests/BookProof.Tests/CoreSuite.ReportsAndPdf.cs",

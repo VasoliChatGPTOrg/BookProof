@@ -11,7 +11,7 @@
     <ApplicationVersion>1</ApplicationVersion>
     <AndroidPackageFormat>apk</AndroidPackageFormat>
     <RuntimeIdentifiers>android-arm64;android-x64</RuntimeIdentifiers>
-    <!-- Preferences, options binding and some bindings use reflection, so only the platform's own assemblies are trimmed. -->
+    <!-- Preferences and some bindings use reflection, so only the platform's own assemblies are trimmed. -->
     <TrimMode>partial</TrimMode>
   </PropertyGroup>
   <ItemGroup>

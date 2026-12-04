@@ -1,6 +1,7 @@
 using static Vipl.BookProof.Core.InspectionRow;
 using System.Globalization;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace Vipl.BookProof.Core;
 
@@ -101,13 +102,7 @@ public static class ValidationReportExport
     /// <summary>The report formats a destination may name: JSON, standalone HTML and plain text.</summary>
     private static readonly string[] Extensions = [ FileExtension, HtmlExtension, TextExtension ];
 
-    private static readonly JsonSerializerOptions JsonOptions = new()
-    {
-        WriteIndented = true,
-        PropertyNamingPolicy = JsonNamingPolicy.CamelCase
-    };
-
-    public static string ToJson( ValidationReportDocument report ) => JsonSerializer.Serialize( report, JsonOptions );
+    public static string ToJson( ValidationReportDocument report ) => JsonSerializer.Serialize( report, ValidationReportJson.Default.ValidationReportDocument );
 
     public static string ToHtml( ValidationReportDocument report ) => ValidationReportHtml.Render( report );
 
@@ -173,9 +168,14 @@ public static class ValidationReportExport
         {
             HtmlExtension => System.Text.Encoding.UTF8.GetBytes( ToHtml( report ) ),
             TextExtension => System.Text.Encoding.UTF8.GetBytes( ToText( report ) ),
-            _ => JsonSerializer.SerializeToUtf8Bytes( report, JsonOptions )
+            _ => JsonSerializer.SerializeToUtf8Bytes( report, ValidationReportJson.Default.ValidationReportDocument )
         };
         await OutputFile.WriteAsync( path, stream => stream.WriteAsync( bytes, ct ).AsTask(),
             () => ValidateDestination( path, inputs ), ct );
     }
 }
+
+/// <summary>The validation report's JSON, generated at build time: indented, with camel-case member names.</summary>
+[ JsonSourceGenerationOptions( WriteIndented = true, PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase ) ]
+[ JsonSerializable( typeof( ValidationReportDocument ) ) ]
+internal sealed partial class ValidationReportJson : JsonSerializerContext;

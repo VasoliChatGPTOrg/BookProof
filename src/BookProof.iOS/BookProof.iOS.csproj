@@ -8,8 +8,8 @@
     <ApplicationId>org.bookproof.app</ApplicationId>
     <ApplicationTitle>BookProof</ApplicationTitle>
     <ApplicationVersion>1</ApplicationVersion>
-    <!-- Preferences, options binding and some bindings use reflection, so simulator builds are not linked at all. A device
-         build must be linked and therefore waits for trim-safe persistence (issue 406). -->
+    <!-- Preferences and some bindings use reflection, so simulator builds are not linked at all. A device build must be
+         linked and therefore waits for trim-safe persistence (issue 406). -->
     <MtouchLink Condition="$(RuntimeIdentifier.StartsWith('iossimulator'))">None</MtouchLink>
   </PropertyGroup>
   <ItemGroup>

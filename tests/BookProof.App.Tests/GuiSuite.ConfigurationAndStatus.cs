@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Globalization;
 using System.Text;
+using System.Text.Json.Nodes;
 using Microsoft.Extensions.Options;
 
 namespace Vipl.BookProof.App.Tests;
@@ -70,6 +71,36 @@ internal sealed partial class GuiSuite
             Check( !File.Exists( Path.Combine( temp, StudioRuntime.SettingsFileName ) ) );
             Check( first.Options.Window.Width == 1480 && first.Options.Timing.FindMilliseconds == 180 && first.Options.Pdf.CacheBytes == 48L * 1024 * 1024 );
             Check( !ReferenceEquals( first.Analysis, second.Analysis ) && !ReferenceEquals( first.Search, second.Search ) && !ReferenceEquals( first.Pdf, second.Pdf ) );
+        } );
+
+        // Issue #499 (TD-52): StudioOptions is bound by the configuration binding generator instead of the reflection binder.
+        // The generator skips a member it cannot assign without any diagnostic, so every embedded setting is overridden with a
+        // different valid value and must reach its option, including settings whose code default equals the embedded one.
+        Test( "Generated application configuration binding gives every embedded setting to its option",
+            () =>
+        {
+            using var embedded = typeof( StudioRuntime ).Assembly.GetManifestResourceStream( StudioRuntime.EmbeddedSettingsName )!;
+            var settings = JsonNode.Parse( embedded )!.AsObject();
+            var groups = settings[ StudioOptions.SectionName ]!.AsObject();
+            foreach ( var ( _, group ) in groups )
+            {
+                foreach ( var ( name, value ) in group!.AsObject().ToArray() )
+                {
+                    group[ name ] = value!.GetValue<decimal>() - 1;
+                }
+            }
+            File.WriteAllText( Path.Combine( temp, StudioRuntime.SettingsFileName ), settings.ToJsonString() );
+            using var runtime = StudioRuntime.Create( configurationDirectory: temp );
+            Check( groups.Count == 4, "The embedded settings no longer hold the four option groups" );
+            foreach ( var ( groupName, group ) in groups )
+            {
+                var options = typeof( StudioOptions ).GetProperty( groupName )!.GetValue( runtime.Options )!;
+                foreach ( var ( name, value ) in group!.AsObject() )
+                {
+                    var bound = options.GetType().GetProperty( name )?.GetValue( options );
+                    Check( bound is not null && Convert.ToDecimal( bound, CultureInfo.InvariantCulture ) == value!.GetValue<decimal>(), $"{groupName}:{name} did not reach its option" );
+                }
+            }
         } );
 
         Test( "Partial JSON overrides reach the window while preserving embedded defaults and injected services",

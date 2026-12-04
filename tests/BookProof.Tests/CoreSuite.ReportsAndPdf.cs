@@ -58,11 +58,55 @@ internal sealed partial class CoreSuite
             Check( ValidationReportExport.ToText( empty ).Contains( Vipl.BookProof.Core.Localization.ErrorText.ValidationReportNoFindings, StringComparison.Ordinal ) );
             Check( !ValidationReportExport.ToText( failed ).Contains( Vipl.BookProof.Core.Localization.ErrorText.ValidationReportNoFindings, StringComparison.Ordinal ) );
         } );
+        // Issue #499 (TD-52): validation reports are written through a generated JSON contract instead of reflection. The text
+        // and the bytes of a saved report must stay exactly what the reflection serializer wrote, including the embedded
+        // profile, the computed export state and an audit without an original, so earlier readers keep working.
+        await Test( "Generated validation report JSON matches the reflection serializer in text and saved bytes",
+            async () =>
+        {
+            var reflection = new System.Text.Json.JsonSerializerOptions
+            {
+                WriteIndented = true,
+                PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase
+            };
+            var book = await Html( "<p id='p'>Text</p>" );
+            var rows = new List<InspectionRow>
+            {
+                new( "Issues", "Broken internal link", "missing", "čitanje.xhtml#ref", "Error", "Real <s>content</s> & \"quotes\"" ),
+                new( "Changes", "Page marker removed", "12", "original.html#p12", "Warning" )
+            };
+            var buffer = new SourceBuffer( BookSide.Revision, "book.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body/></html>", false );
+            buffer.Update( "<html>" );
+            var validatedAt = DateTimeOffset.Parse( "2026-11-16T00:00:00+01:00", CultureInfo.InvariantCulture );
+            ValidationReportDocument[] reports =
+            [
+                ValidationReportSnapshot.Capture( book, book, new ValidationProfile(), 42, rows, validatedAt: validatedAt ).Export( "0.3.0.104", 43, true, false, [ buffer ], validatedAt ),
+                ValidationReportSnapshot.Capture( book, null, new ValidationProfile(), 44, [], "Profile failed", validatedAt ).Export( "test", 44, false, false, [], validatedAt )
+            ];
+            var directory = Directory.CreateTempSubdirectory( "bookproof-report-json" ).FullName;
+            try
+            {
+                foreach ( var report in reports )
+                {
+                    Check( ValidationReportExport.ToJson( report ) == System.Text.Json.JsonSerializer.Serialize( report, reflection ), "The generated report JSON differs from the reflection output" );
+                    var path = Path.Combine( directory, "report.json" );
+                    await ValidationReportExport.WriteAsync( report, path, [] );
+                    Check( ( await File.ReadAllBytesAsync( path ) ).AsSpan().SequenceEqual( System.Text.Json.JsonSerializer.SerializeToUtf8Bytes( report, reflection ) ),
+                        "The saved report bytes differ from the reflection output" );
+                }
+            }
+            finally
+            {
+                Directory.Delete( directory, true );
+            }
+        } );
+        // Issue #161 (VALID-09): a JSON report is written atomically, so cancellation keeps the previous report, and it never
+        // replaces a known input, even through an alias, or accepts a non-JSON destination, so a failed export cannot destroy
+        // data (27816614).
         await Test( "Validation JSON writes atomically protects known inputs and retains prior output on cancellation",
             async () =>
         {
-            var directory = Path.Combine( Path.GetTempPath(), "bookproof-report-" + Guid.NewGuid().ToString( "N" ) );
-            Directory.CreateDirectory( directory );
+            var directory = Directory.CreateTempSubdirectory( "bookproof-report-" ).FullName;
             try
             {
                 var book = await Html( "<p>Source</p>" );

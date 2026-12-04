@@ -7,6 +7,8 @@
     <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Version Condition="'$(BuildVersion)' == ''">0.3.0</Version>
+    <!-- StudioOptions is bound by generated code instead of the reflection binder (#499). -->
+    <EnableConfigurationBindingGenerator>true</EnableConfigurationBindingGenerator>
   </PropertyGroup>
   <PropertyGroup Condition="'$(RuntimeIdentifier)' == 'win-x64' Or '$(RuntimeIdentifier)' == 'win-arm64' Or '$(RuntimeIdentifier)' == 'win-x86'">
     <PublishSingleFile>true</PublishSingleFile>

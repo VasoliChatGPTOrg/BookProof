@@ -45,13 +45,6 @@ public static class ComparisonReviewReports
     /// <summary>Original characters shown on each side of a difference in its context excerpt.</summary>
     public const int ContextLength = 40;
 
-    private static readonly JsonSerializerOptions JsonOptions = new()
-    {
-        WriteIndented = true,
-        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-        Converters = { new JsonStringEnumConverter( JsonNamingPolicy.CamelCase ) }
-    };
-
     /// <summary>
     /// The current differences in comparison order with their decisions, followed by the restored identities. A reviewed decision
     /// wins over a skip, and a restored identity that still differs is reported by its current decision instead.
@@ -85,7 +78,7 @@ public static class ComparisonReviewReports
             rows );
     }
 
-    public static string Serialize( ComparisonReviewReport report ) => JsonSerializer.Serialize( report, JsonOptions );
+    public static string Serialize( ComparisonReviewReport report ) => JsonSerializer.Serialize( report, ComparisonReviewReportJson.Default.ComparisonReviewReport );
 
     public static Task WriteAsync( ComparisonReviewReport report, string destination, IEnumerable<string?> protectedPaths, CancellationToken ct = default )
         => OutputFile.WriteTextAsync( destination, FileExtension, Serialize( report ), protectedPaths,
@@ -108,3 +101,12 @@ public static class ComparisonReviewReports
 
     private static string? FileName( string? name ) => name is null ? null : Path.GetFileName( name );
 }
+
+/// <summary>The comparison review report's JSON, generated at build time: indented, with camel-case member names and enum values.</summary>
+[ JsonSourceGenerationOptions( WriteIndented = true, PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase,
+    Converters = [ typeof( CamelCaseEnumConverter<ChangeReviewStatus> ), typeof( CamelCaseEnumConverter<TextScope> ), typeof( CamelCaseEnumConverter<DiffGranularity> ) ] ) ]
+[ JsonSerializable( typeof( ComparisonReviewReport ) ) ]
+internal sealed partial class ComparisonReviewReportJson : JsonSerializerContext;
+
+/// <summary>Writes an enum value by its camel-case member name; a generated JSON contract names its converters by type.</summary>
+internal sealed class CamelCaseEnumConverter<TEnum>() : JsonStringEnumConverter<TEnum>( JsonNamingPolicy.CamelCase ) where TEnum : struct, Enum;

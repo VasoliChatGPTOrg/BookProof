@@ -1,4 +1,6 @@
+using System.Globalization;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace Vipl.BookProof.Tests;
 
@@ -57,6 +59,39 @@ internal sealed partial class CoreSuite
 
             Check( refused && !File.Exists( Path.Combine( folder, "review.txt" ) ), "A non-JSON report destination was accepted" );
             Directory.Delete( folder, true );
+        } );
+
+        // Issue #499 (TD-52): the report is written through a generated JSON contract instead of reflection. It must keep the
+        // exact text the reflection serializer wrote (member order, camel-case names and enum values, nulls, escaping and
+        // indentation), so every scope, granularity and status is compared with the reflection output it replaced.
+        await Test( "Generated comparison review report JSON matches the reflection serializer for every scope, granularity and status",
+            () =>
+        {
+            var reflection = new JsonSerializerOptions
+            {
+                WriteIndented = true,
+                PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+                Converters = { new JsonStringEnumConverter( JsonNamingPolicy.CamelCase ) }
+            };
+            var recorded = DateTimeOffset.Parse( "2026-11-16T01:00:00+01:00", CultureInfo.InvariantCulture );
+            ImmutableArray<ComparisonReviewRow> rows =
+            [
+                new( "a1", 1, ChangeReviewStatus.Reviewed, "Changed", "text/čitanje.xhtml", "one <b>&</b>", "uno \"quoted\"", "alpha one beta", new( 4, true, recorded ) ),
+                new( "b2", 2, ChangeReviewStatus.Skipped, "Inserted", "chapter.xhtml", null, "dos", "beta two", new( 5, false, recorded ) ),
+                new( "c3", 3, ChangeReviewStatus.Unresolved, "Deleted", "chapter.xhtml", "three", null, "gamma three", null ),
+                new( "gone", null, ChangeReviewStatus.Restored, null, null, null, null, null, null )
+            ];
+            foreach ( var scope in Enum.GetValues<TextScope>() )
+            {
+                foreach ( var granularity in Enum.GetValues<DiffGranularity>() )
+                {
+                    var report = new ComparisonReviewReport( ComparisonReviewReports.FormatName, ComparisonReviewReports.CurrentVersion, "original.html", null, "scan.pdf",
+                        scope, granularity, 1, 1, 1, 1, rows );
+                    Check( ComparisonReviewReports.Serialize( report ) == JsonSerializer.Serialize( report, reflection ),
+                        $"The generated report JSON differs from the reflection output for {scope} and {granularity}" );
+                }
+            }
+            return Task.CompletedTask;
         } );
     }
 }

@@ -5,8 +5,8 @@
     <OutputType>Exe</OutputType>
     <AssemblyName>BookProof.Browser</AssemblyName>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <!-- Preferences, options binding and some bindings use reflection, so nothing is trimmed away. The download is larger
-         than a trimmed build would be. -->
+    <!-- Preferences and some bindings use reflection, so nothing is trimmed away. The download is larger than a trimmed
+         build would be. -->
     <PublishTrimmed>false</PublishTrimmed>
     <Version Condition="'$(BuildVersion)' == ''">0.3.0</Version>
   </PropertyGroup>
