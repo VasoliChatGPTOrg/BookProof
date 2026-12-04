@@ -206,7 +206,7 @@ internal sealed partial class GuiSuite
             Pump( studio.PreviewUpdateTask );
             studio.UpdateLayout();
             Check( split.GetVisualDescendants().OfType<TextBox>().Any( t => t.Text?.Contains( "Source in Split" ) == true ) && buffer.Draft == source.Text );
-            var path = Path.Combine( temp, "linked-split.bookproof" );
+            var path = Path.Combine( TempDirectory, "linked-split.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             Execute( studio, "undo" );
             Check( buffer.Draft == original && !buffer.Modified );
@@ -264,7 +264,7 @@ internal sealed partial class GuiSuite
             Check( !studio.LeftHost.IsVisible && !studio.InspectorHost.IsVisible );
             ClickCommandButton( studio, "toggle-panel:book" );
             Check( studio.LeftHost.IsVisible && studio.State.NavigatorPinned && Find<TabControl>( studio, "StudioNavigator" ).SelectedIndex == 1 );
-            var path = Path.Combine( temp, "responsive-panels.bookproof" );
+            var path = Path.Combine( TempDirectory, "responsive-panels.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             ClickCommandButton( studio, "toggle-panel:inspector" );
             Check( studio.InspectorHost.IsVisible && studio.State.InspectorPinned );
@@ -310,7 +310,7 @@ internal sealed partial class GuiSuite
             studio.Files.Pick = ( title, patterns ) =>
             {
                 picked = title == UiText.OpenEpub && patterns.SequenceEqual( new[] { "*.epub" } );
-                return Task.FromResult<string?>( Path.Combine( root, "samples", "revision.epub" ) );
+                return Task.FromResult<string?>( Path.Combine( _repositoryRoot, "samples", "revision.epub" ) );
             };
             open.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( studio.CommandTask );
@@ -323,7 +323,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "two-way" );
             Check( studio.State.Mode == WorkMode.Compare && studio.State.RibbonTab == StudioRibbonTab.Compare && !studio.State.ThreeWay );
             studio.Answers.Unsaved = () => throw new InvalidOperationException( "Attaching the first reference tried to discard the editable book's draft." );
-            Pump( studio.OpenBookFromPathAsync( BookSide.Original, Path.Combine( root, "samples", "original.html" ) ) );
+            Pump( studio.OpenBookFromPathAsync( BookSide.Original, Path.Combine( _repositoryRoot, "samples", "original.html" ) ) );
             Check( studio.Session.Project.Before is not null && ReferenceEquals( buffer, studio.Session.FindBuffer( BookSide.Revision, buffer.Path ) ) );
             Execute( studio, "three-way", "mode-edit" );
             Check( studio.State.Mode == WorkMode.Edit && studio.State.RibbonTab == StudioRibbonTab.Home && buffer.Draft == "<invalid" && buffer.Modified );
@@ -432,7 +432,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenStudio();
-            var original = File.ReadAllText( Path.Combine( root, "samples/original.html" ) ).Replace( "aria-label=\"2\"", "aria-label=\"ii\"" );
+            var original = File.ReadAllText( Path.Combine( _repositoryRoot, "samples/original.html" ) ).Replace( "aria-label=\"2\"", "aria-label=\"ii\"" );
             Pump( studio.LoadBookAsync( BookSide.Original, Task.Run( () => Book.LoadBytesAsync( "roman.html", System.Text.Encoding.UTF8.GetBytes( original ) ) ).GetAwaiter().GetResult() ) );
             Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
             Pump( studio.LoadLivePdfAsync( SampleBytes( "source.pdf" ), "source.pdf" ) );
@@ -694,7 +694,7 @@ internal sealed partial class GuiSuite
             editor.Select( 30, 7 );
             studio.Ribbon.SelectedIndex = 5;
             Execute( studio, "collapse-ribbon" );
-            var path = Path.Combine( temp, "workspace.bookproof" );
+            var path = Path.Combine( TempDirectory, "workspace.bookproof" );
             Pump( studio.Session.Project.SaveAsync( path ) );
             var restored = OpenStudio();
             Pump( restored.LoadProjectLiveAsync( path ) );
@@ -716,7 +716,7 @@ internal sealed partial class GuiSuite
             var savedPage = studio.Session.Project.PdfPage;
             studio.State.FollowPdf = true;
             studio.ActivatePdfSource();
-            var path = Path.Combine( temp, "pdf-focus.bookproof" );
+            var path = Path.Combine( TempDirectory, "pdf-focus.bookproof" );
             Pump( studio.Session.Project.SaveAsync( path ) );
             var restored = OpenStudio();
             Pump( restored.LoadProjectLiveAsync( path ) );
@@ -759,7 +759,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "view-split" );
             Check( studio.EditorHost.GetVisualDescendants().OfType<DocumentRuler>().Count() == 1 );
             Pump( studio.Session.ApplyDraftsAsync() );
-            var path = Path.Combine( temp, "ruler.bookproof" );
+            var path = Path.Combine( TempDirectory, "ruler.bookproof" );
             Pump( studio.Session.Project.SaveAsync( path ) );
             var restored = OpenStudio();
             Pump( restored.LoadProjectLiveAsync( path ) );
@@ -798,7 +798,7 @@ internal sealed partial class GuiSuite
             Check( changes.Items.OfType<TextChange>().Select( c => c.Fingerprint ).SequenceEqual( mainChanges.Select( c => c.Fingerprint ) ) );
             buffer.Discard();
             Execute( studio, "compare-notes" );
-            var path = Path.Combine( temp, "comparison-scope.bookproof" );
+            var path = Path.Combine( TempDirectory, "comparison-scope.bookproof" );
             Pump( studio.Session.Project.SaveAsync( path ) );
             var restored = OpenStudio();
             Pump( restored.LoadProjectLiveAsync( path ) );

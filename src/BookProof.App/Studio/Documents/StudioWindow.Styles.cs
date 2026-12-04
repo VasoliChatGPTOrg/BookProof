@@ -200,7 +200,7 @@ public sealed partial class StudioWindow
     internal void SelectParagraph( SourceBuffer buffer, int index, bool preserveSelection = false )
     {
         var selection = new ParagraphSelection( buffer.Side, buffer.Path, index, buffer.Revision );
-        if ( StyleSelection == selection && State.ActiveSide == buffer.Side && State.ActivePath == buffer.Path && !_pdfFocused )
+        if ( StyleSelection == selection && State.ActiveSide == buffer.Side && State.ActivePath == buffer.Path && !PdfFocused )
         {
             UpdateStyleInspector();
             return;
@@ -264,7 +264,7 @@ public sealed partial class StudioWindow
             choice.IsEnabled = false;
             var selection = StyleSelection;
             var buffer = selection is null ? null : Session.FindBuffer( selection.Side, selection.Path );
-            if ( selection is null || buffer is null || buffer.Revision != selection.Revision || _pdfFocused || State.ActiveSide != selection.Side || State.ActivePath != selection.Path )
+            if ( selection is null || buffer is null || buffer.Revision != selection.Revision || PdfFocused || State.ActiveSide != selection.Side || State.ActivePath != selection.Path )
             {
                 ClearParagraphInspector();
                 return;
@@ -346,11 +346,11 @@ public sealed partial class StudioWindow
         ShowCssCascade( selection.Side, selection.Path, model, inspected );
     }
 
-    private bool CanApplyNamedStyle() => !_pdfFocused && StyleSelection is { Side: BookSide.Revision } selection && State.ActiveSide == selection.Side && State.ActivePath == selection.Path && Session.Buffers.Any( b => b.Side == selection.Side && b.Path == selection.Path && b.Revision == selection.Revision && b.Error is null );
+    private bool CanApplyNamedStyle() => !PdfFocused && StyleSelection is { Side: BookSide.Revision } selection && State.ActiveSide == selection.Side && State.ActivePath == selection.Path && Session.Buffers.Any( b => b.Side == selection.Side && b.Path == selection.Path && b.Revision == selection.Revision && b.Error is null );
 
     private async Task ApplySelectedStyleAsync( string id )
     {
-        if ( StyleSelection is null || _pdfFocused )
+        if ( StyleSelection is null || PdfFocused )
         {
             throw new BookOperationRefusedException( UiText.SelectARevisionParagraphInDesignOrCodeFirst );
         }

@@ -22,7 +22,7 @@ internal sealed partial class GuiSuite
                 Check( Avalonia.Automation.AutomationProperties.GetLiveSetting( status ) == Avalonia.Automation.AutomationLiveSetting.Off, status.Name + " announces every update" );
             }
 
-            void Settle()
+            void SettleAnnouncer()
             {
                 var until = DateTime.UtcNow + StatusAnnouncer.QuietPeriod * 2;
                 while ( DateTime.UtcNow < until )
@@ -31,19 +31,19 @@ internal sealed partial class GuiSuite
                     Thread.Sleep( 5 );
                 }
             }
-            Settle();
+            SettleAnnouncer();
             var settled = announcer.SpokenCount;
             for ( var step = 0; step < 5; step ++ )
             {
                 Execute( studio, "next" );
             }
-            Settle();
+            SettleAnnouncer();
             var changes = Find<ListBox>( studio, "StudioChanges" );
             Check( announcer.SpokenCount == settled + 1 && announcer.Region.Text!.Contains( $"{( ( TextChange ) changes.SelectedItem! ).Number}" ),
                 $"Change navigation spoke {announcer.SpokenCount - settled} times: {announcer.Region.Text}" );
 
             Execute( studio, "mode-edit", "view-code" );
-            Settle();
+            SettleAnnouncer();
             var selected = announcer.SpokenCount;
             var editor = studio.Views[ studio.State.ActiveSide ].Editors.Values.First();
             for ( var offset = 0; offset < 20; offset ++ )
@@ -51,24 +51,24 @@ internal sealed partial class GuiSuite
                 editor.CaretOffset = Math.Min( offset * 3, editor.Document.TextLength );
             }
             studio.ZoomSlider.Value += 10;
-            Settle();
+            SettleAnnouncer();
             Check( announcer.SpokenCount == selected, "Caret and zoom changes reached the screen reader" );
 
-            Pump( studio.SaveProjectToAsync( Path.Combine( temp, "announced.bookproof" ) ) );
+            Pump( studio.SaveProjectToAsync( Path.Combine( TempDirectory, "announced.bookproof" ) ) );
             WaitForUi( () => announcer.Region.Text?.Contains( UiText.ProjectSaved, StringComparison.Ordinal ) == true );
-            Settle();
+            SettleAnnouncer();
             var saved = announcer.SpokenCount;
             Execute( studio, "view-split", "view-code" );
-            Settle();
+            SettleAnnouncer();
             Check( announcer.SpokenCount == saved, "An unchanged save state was announced again" );
             studio.CloseTestSession();
         } );
         Test( "Embedded settings work without an external JSON file and create independent workspaces",
             () =>
         {
-            using var first = StudioRuntime.Create( configurationDirectory: temp );
-            using var second = StudioRuntime.Create( configurationDirectory: temp );
-            Check( !File.Exists( Path.Combine( temp, StudioRuntime.SettingsFileName ) ) );
+            using var first = StudioRuntime.Create( configurationDirectory: TempDirectory );
+            using var second = StudioRuntime.Create( configurationDirectory: TempDirectory );
+            Check( !File.Exists( Path.Combine( TempDirectory, StudioRuntime.SettingsFileName ) ) );
             Check( first.Options.Window.Width == 1480 && first.Options.Timing.FindMilliseconds == 180 && first.Options.Pdf.CacheBytes == 48L * 1024 * 1024 );
             Check( !ReferenceEquals( first.Analysis, second.Analysis ) && !ReferenceEquals( first.Search, second.Search ) && !ReferenceEquals( first.Pdf, second.Pdf ) );
         } );
@@ -106,9 +106,9 @@ internal sealed partial class GuiSuite
         Test( "Partial JSON overrides reach the window while preserving embedded defaults and injected services",
             () =>
         {
-            File.WriteAllText( Path.Combine( temp, StudioRuntime.SettingsFileName ), """{"Studio":{"Window":{"Width":1250},"Timing":{"FindMilliseconds":25},"Pdf":{"CachedPages":1}}}""" );
+            File.WriteAllText( Path.Combine( TempDirectory, StudioRuntime.SettingsFileName ), """{"Studio":{"Window":{"Width":1250},"Timing":{"FindMilliseconds":25},"Pdf":{"CachedPages":1}}}""" );
             var analysis = new ReviewAnalysis();
-            using var runtime = ScriptedRuntime( analysis, temp );
+            using var runtime = ScriptedRuntime( analysis, TempDirectory );
             var studio = Track( new StudioWindow( runtime ) );
             Check( studio.Width == 1250 && studio.MinWidth == 480 && studio.Options.Timing.FindMilliseconds == 25 && studio.Options.Pdf.CachedPages == 1 );
             Check( ReferenceEquals( runtime.Analysis, analysis ) && ReferenceEquals( studio.PdfRenderer, runtime.Pdf ) );
@@ -135,10 +135,10 @@ internal sealed partial class GuiSuite
                 """{"Studio":{"Pdf":{"PreviewDpi":100000}}}"""
             } )
             {
-                File.WriteAllText( Path.Combine( temp, StudioRuntime.SettingsFileName ), json );
+                File.WriteAllText( Path.Combine( TempDirectory, StudioRuntime.SettingsFileName ), json );
                 try
                 {
-                    using var unexpected = StudioRuntime.Create( configurationDirectory: temp );
+                    using var unexpected = StudioRuntime.Create( configurationDirectory: TempDirectory );
                     Check( false, "Invalid options must not fall back silently." );
                 }
                 catch ( OptionsValidationException error )
@@ -146,10 +146,10 @@ internal sealed partial class GuiSuite
                     Check( error.Failures.Contains( UiText.InvalidConfiguration ) );
                 }
             }
-            File.WriteAllText( Path.Combine( temp, StudioRuntime.SettingsFileName ), "{" );
+            File.WriteAllText( Path.Combine( TempDirectory, StudioRuntime.SettingsFileName ), "{" );
             try
             {
-                using var unexpected = StudioRuntime.Create( configurationDirectory: temp );
+                using var unexpected = StudioRuntime.Create( configurationDirectory: TempDirectory );
                 Check( false, "Malformed JSON must not be accepted." );
             }
             catch ( InvalidDataException )

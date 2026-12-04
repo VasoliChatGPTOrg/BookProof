@@ -6,15 +6,15 @@ namespace Vipl.BookProof.App;
 public sealed partial class StudioWindow
 {
     private Task EditAutocorrectListAsync() => RunProofingProjectDialogAsync( "autocorrect-list",
-        async ( _, _, Current, token ) =>
+        async ( _, _, isCurrent, token ) =>
     {
         var saved = State.AutocorrectRules.ToArray();
         IReadOnlyList<AutocorrectRule> draft = saved;
         string? error = null;
-        while ( Current() )
+        while ( isCurrent() )
         {
             var dialog = new AutocorrectListDialog( draft, error );
-            if ( await dialog.ShowDialog<AutocorrectListChoice?>( this ) is not { } choice || !Current() )
+            if ( await dialog.ShowDialog<AutocorrectListChoice?>( this ) is not { } choice || !isCurrent() )
                 return;
             draft = choice.Rules;
             if ( !choice.Import )
@@ -27,7 +27,7 @@ public sealed partial class StudioWindow
             }
 
             error = null;
-            if ( await PickLiveAsync( UiText.RibbonImport, [ FilePatterns.AutocorrectListPattern ] ) is not { } path || !Current() )
+            if ( await PickLiveAsync( UiText.RibbonImport, [ FilePatterns.AutocorrectListPattern ] ) is not { } path || !isCurrent() )
                 continue;
             var bytes = await Storage.ReadResourceAsync( path, token );
             try

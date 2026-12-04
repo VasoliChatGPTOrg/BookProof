@@ -198,7 +198,7 @@ internal sealed partial class GuiSuite
         Test( "Source, insertion and preview dialogs share the dialog shell with right-aligned actions around scrolling fields or a preview",
             () =>
         {
-            const string ShellSource = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>Text</p></body></html>";
+            const string shellSource = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>Text</p></body></html>";
             var owner = OpenStudio();
             ( string Role, Func<Window> Create )[] cases = [
                 ( "tag", () => new SourceTagDialog( true ) ),
@@ -207,11 +207,11 @@ internal sealed partial class GuiSuite
                 ( "link", () => new SourceLinkDialog( new( new( false, "" ), [ "chapter.xhtml#a" ], true ) ) ),
                 ( "page marker", () => new Vipl.BookProof.App.Dialogs.Pages.PageMarkerDialog( new( false, "12", "page-12" ), true ) ),
                 ( "PDF region", () => new PdfRegionDialog( PdfReferenceRegion.Default( new string( 'a', 64 ), 1 ), 1 ) ),
-                ( "language", () => new LanguageDialog( "chapter.xhtml", SourceLanguage.Describe( ShellSource, ShellSource.IndexOf( "Text", StringComparison.Ordinal ), ShellSource.IndexOf( "Text", StringComparison.Ordinal ) ), true ) ),
+                ( "language", () => new LanguageDialog( "chapter.xhtml", SourceLanguage.Describe( shellSource, shellSource.IndexOf( "Text", StringComparison.Ordinal ), shellSource.IndexOf( "Text", StringComparison.Ordinal ) ), true ) ),
                 ( "image", () => new SourceImageDialog( owner.Storage, new( new( false, "", "", "", "", "" ), null, [], true ) ) ),
                 ( "validation profile", () => new ValidationProfileDialog( new() ) ),
-                ( "clean HTML", () => new SourceCleanupDialog( ShellSource ) ),
-                ( "typography", () => new Vipl.BookProof.App.Dialogs.Typography.TypographyDialog( new( ShellSource, 0, 0, "en", new() ) ) ),
+                ( "clean HTML", () => new SourceCleanupDialog( shellSource ) ),
+                ( "typography", () => new Vipl.BookProof.App.Dialogs.Typography.TypographyDialog( new( shellSource, 0, 0, "en", new() ) ) ),
                 ( "style editor", () => new StyleEditorDialog( BookStyles.Defaults[ 0 ] ) )
             ];
             // Shows a dialog over the window; its shell's action row is right-aligned and holds the returned buttons.

@@ -447,7 +447,7 @@ internal sealed partial class CoreSuite
         {
             var before = await Sample( "original.html" );
             var after = await Sample( "revision.epub" );
-            var pdf = await File.ReadAllBytesAsync( Path.Combine( samples, "source.pdf" ) );
+            var pdf = await File.ReadAllBytesAsync( Path.Combine( SamplesDirectory, "source.pdf" ) );
             var options = new CompareOptions( false, false, true, TextScope.All );
             var comparison = ComparisonEngine.Compare( before, after, options );
             var change = comparison.Changes.First();
@@ -846,8 +846,8 @@ internal sealed partial class CoreSuite
             var close = text.IndexOf( "</q:p>", StringComparison.Ordinal ) + 2;
             Check( result.MatchAt( start ) == new SourceSpan( close, 3 ) && result.MatchAt( close ) == new SourceSpan( start, 3 ) );
             Check( result.PairAt( text.IndexOf( "fake", StringComparison.Ordinal ) ) is null );
-            var fold = result.Folds.Single( fold => fold.Label == "q:p" );
-            Check( text.Substring( fold.Offset, fold.Length ) == "\n<!-- <fake/> -->text<![CDATA[<fake>]]>" && result.Folds.All( fold => fold.Offset >= 0 && fold.Offset + fold.Length <= text.Length ) );
+            var namespacedFold = result.Folds.Single( fold => fold.Label == "q:p" );
+            Check( text.Substring( namespacedFold.Offset, namespacedFold.Length ) == "\n<!-- <fake/> -->text<![CDATA[<fake>]]>" && result.Folds.All( fold => fold.Offset >= 0 && fold.Offset + fold.Length <= text.Length ) );
             var rejected = false;
             try
             {
@@ -942,9 +942,9 @@ internal sealed partial class CoreSuite
                 await File.WriteAllTextAsync( Path.Combine( inputs, "baseline.html" ), "<html><head><title>Portable baseline</title><link rel='stylesheet' href='assets/book.css'/></head><body><p class='hidden'>Hidden original</p><p id='text'>Portable čćж original</p><img src='assets/pixel.png' alt='Pixel'/></body></html>" );
                 await File.WriteAllTextAsync( Path.Combine( inputs, "assets/book.css" ), ".hidden { display:none; }" );
                 await File.WriteAllBytesAsync( Path.Combine( inputs, "assets/pixel.png" ), Convert.FromBase64String( "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=" ) );
-                File.Copy( Path.Combine( samples, "revision.epub" ), Path.Combine( inputs, "baseline.epub" ) );
-                File.Copy( Path.Combine( samples, "revision.epub" ), Path.Combine( inputs, "revision.epub" ) );
-                File.Copy( Path.Combine( samples, "source.pdf" ), Path.Combine( inputs, "scan.pdf" ) );
+                File.Copy( Path.Combine( SamplesDirectory, "revision.epub" ), Path.Combine( inputs, "baseline.epub" ) );
+                File.Copy( Path.Combine( SamplesDirectory, "revision.epub" ), Path.Combine( inputs, "revision.epub" ) );
+                File.Copy( Path.Combine( SamplesDirectory, "source.pdf" ), Path.Combine( inputs, "scan.pdf" ) );
                 var html = await Book.LoadAsync( Path.Combine( inputs, "baseline.html" ) );
                 var epub = await Book.LoadAsync( Path.Combine( inputs, "baseline.epub" ) );
                 var revision = await Book.LoadAsync( Path.Combine( inputs, "revision.epub" ) );

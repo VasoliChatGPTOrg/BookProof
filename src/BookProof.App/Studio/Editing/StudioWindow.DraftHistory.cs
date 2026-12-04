@@ -4,7 +4,7 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private SourceBuffer? ActiveDraftBuffer => !_pdfFocused && ActiveBuffer is { ReadOnly: false } buffer ? buffer : null;
+    private SourceBuffer? ActiveDraftBuffer => !PdfFocused && ActiveBuffer is { ReadOnly: false } buffer ? buffer : null;
 
     private void AttachDraftHistory( Control control, SourceBuffer buffer, EditorView renderer )
     {
@@ -137,7 +137,7 @@ public sealed partial class StudioWindow
 
     private void UpdateHistoryCommands()
     {
-        const int BytesPerMebibyte = 1 << 20;
+        const int bytesPerMebibyte = 1 << 20;
         foreach ( var control in Commands.GetValueOrDefault( "history" ) ?? [] )
         {
             control.IsEnabled = CommandUnavailable( "history" ) is null;
@@ -154,7 +154,7 @@ public sealed partial class StudioWindow
             var help = reason ?? ( draft ? draftHelp : committedHelp );
             if ( !draft )
             {
-                help += UiText.Format( UiText.CommittedHistoryRetentionHelp, Session.HistoryCount, Session.HistoryBytes / BytesPerMebibyte, Session.TrimmedHistoryCount );
+                help += UiText.Format( UiText.CommittedHistoryRetentionHelp, Session.HistoryCount, Session.HistoryBytes / bytesPerMebibyte, Session.TrimmedHistoryCount );
             }
 
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )

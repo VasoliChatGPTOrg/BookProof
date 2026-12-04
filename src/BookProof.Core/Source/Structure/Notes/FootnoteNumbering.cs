@@ -90,9 +90,9 @@ public static class FootnoteNumbering
             foreach ( var reference in sources.ReferencesIn( path ) )
             {
                 ct.ThrowIfCancellationRequested();
-                if ( Digits( sources.Source( path ), reference.Span ) is not { } digits )
+                if ( DigitsOf( sources.Source( path ), reference.Span ) is not { } digits )
                     continue;
-                var body = Body( sources, reference );
+                var body = BodyOf( sources, reference );
                 references.Add( new( reference, digits, body is null ? Key( reference ) : body.Path + "#" + body.Span.Start.ToString( CultureInfo.InvariantCulture ), body ) );
             }
         }
@@ -106,7 +106,7 @@ public static class FootnoteNumbering
         return ( [ .. references ], numbers );
     }
 
-    private static NoteLocation? Body( FootnoteSources sources, NoteLocation reference )
+    private static NoteLocation? BodyOf( FootnoteSources sources, NoteLocation reference )
     {
         try
         {
@@ -126,13 +126,13 @@ public static class FootnoteNumbering
             return [];
         return sources.Within( body )
             .Where( link => link.Local == HtmlTags.Anchor && sources.Matches( body.Path, link.Attribute( MarkupAttributes.Href, "" ), item.Reference.Path, id ) )
-            .Select( link => ( body.Path, Digits: Digits( sources.Source( body.Path ), link ) ) )
+            .Select( link => ( body.Path, Digits: DigitsOf( sources.Source( body.Path ), link ) ) )
             .Where( link => link.Digits is not null )
             .Select( link => ( link.Path, link.Digits! ) );
     }
 
     /// <summary>The first run of ASCII digits in an element's text, skipping markup and character references.</summary>
-    private static LabelDigits? Digits( string source, SourceElement element )
+    private static LabelDigits? DigitsOf( string source, SourceElement element )
     {
         var index = element.OpenEnd;
         while ( index < element.CloseStart )

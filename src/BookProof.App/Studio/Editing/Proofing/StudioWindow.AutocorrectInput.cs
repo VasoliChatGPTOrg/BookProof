@@ -10,11 +10,11 @@ namespace Vipl.BookProof.App;
 public sealed partial class StudioWindow
 {
     private Task EditAutocorrectOptionsAsync() => RunProofingProjectDialogAsync( "autocorrect-options",
-        async ( _, _, Current, _ ) =>
+        async ( _, _, isCurrent, _ ) =>
     {
         var before = State.Autocorrect;
         var dialog = new AutocorrectOptionsDialog( before );
-        if ( await dialog.ShowDialog<AutocorrectOptions?>( this ) is { } choice && Current() && choice != before )
+        if ( await dialog.ShowDialog<AutocorrectOptions?>( this ) is { } choice && isCurrent() && choice != before )
         {
             ChangeProofingSettings( () => State.Autocorrect = choice );
         }

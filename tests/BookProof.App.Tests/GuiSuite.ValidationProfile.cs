@@ -40,7 +40,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "validation-profile" );
             Check( ExportRefusal() is null, "Export stayed blocked after the profile explicitly stopped blocking it" );
 
-            var path = Path.Combine( temp, "profile.bookproof" );
+            var path = Path.Combine( TempDirectory, "profile.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             var saved = Completed( ReviewProject.LoadAsync( path ) ).Profile;
             Check( saved.ToJson() == studio.Session.Project.Profile.ToJson() && !saved.BlockExportOnErrors && saved.AllowedElements.Contains( "mark" ), "The project did not keep the changed profile" );

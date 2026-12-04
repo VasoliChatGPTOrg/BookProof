@@ -55,7 +55,7 @@ public static partial class SourceCompletion
     internal const int MatchTimeoutMilliseconds = 2000;
 
     [ GeneratedRegex( @"^/?(?<name>[\p{L}_][\p{L}\p{N}_.:\-]*)", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: MatchTimeoutMilliseconds ) ]
-    private static partial Regex Name();
+    private static partial Regex TagName();
 
     [ GeneratedRegex( @"\.([\p{L}_\-][\p{L}\p{N}_\-]*)", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: MatchTimeoutMilliseconds ) ]
     private static partial Regex ClassSelector();
@@ -133,7 +133,7 @@ public static partial class SourceCompletion
             return SuggestElementName( catalog, source, path, caret, tag );
         if ( tag.Closing )
             return null;
-        var namespaces = Namespaces( tag.Fragment, tag.ParentNamespaces );
+        var namespaces = NamespacesInScope( tag.Fragment, tag.ParentNamespaces );
         var element = source[ tag.NameStart .. tag.NameEnd ];
         var vocabulary = VocabularyCompletion.VocabularyOf( element, namespaces, path, tag.Stack.Count == 0 );
         if ( vocabulary is null && tag.Stack.Count > 0 && Namespace( element, namespaces ) != XmlNamespaces.Xhtml )
@@ -204,7 +204,7 @@ public static partial class SourceCompletion
     /// <summary>Applies one complete tag to the open-element stack; false when it is unnamed or closes another element.</summary>
     private static bool Track( List<Scope> stack, string raw )
     {
-        var match = Name().Match( raw );
+        var match = TagName().Match( raw );
         if ( !match.Success )
             return false;
         var name = match.Groups[ "name" ].Value;
@@ -216,7 +216,7 @@ public static partial class SourceCompletion
         }
         else if ( !raw.TrimEnd().EndsWith( "/>", StringComparison.Ordinal ) )
         {
-            stack.Add( new( name, Namespaces( raw, stack is [ .., var enclosing ] ? enclosing.Namespaces : null ) ) );
+            stack.Add( new( name, NamespacesInScope( raw, stack is [ .., var enclosing ] ? enclosing.Namespaces : null ) ) );
         }
 
         return true;
@@ -241,7 +241,7 @@ public static partial class SourceCompletion
         var prefix = source[ tag.NameStart .. caret ];
         if ( tag.Closing )
             return Result( tag.NameStart, tag.NameEnd, ErrorText.CompletionClosingTag, prefix, tag.Stack.TakeLast( 1 ).Select( scope => scope.Name ), ErrorText.CompletionElementHelp );
-        var namespaces = Namespaces( tag.Fragment, tag.ParentNamespaces );
+        var namespaces = NamespacesInScope( tag.Fragment, tag.ParentNamespaces );
         if ( tag.Stack is [ .., var owner ] && Namespace( owner.Name, owner.Namespaces ) != XmlNamespaces.Xhtml )
             return VocabularyCompletion.SuggestChild( owner, namespaces, prefix, tag );
         if ( tag.Stack.Count == 0 && XmlVocabulary.ForPath( path ) is { } rooted )
@@ -445,7 +445,7 @@ public static partial class SourceCompletion
         }
     }
 
-    internal static Dictionary<string, string> Namespaces( string tag, Dictionary<string, string>? inherited )
+    internal static Dictionary<string, string> NamespacesInScope( string tag, Dictionary<string, string>? inherited )
     {
         var result = inherited is null ? new Dictionary<string, string>( StringComparer.Ordinal )
         {

@@ -25,10 +25,10 @@ public sealed partial class StudioWindow
     {
         CancelSynchronization();
         UpdateSelectedChangeDetails();
-        if ( _liveChange is null || _liveComparison is null || FileWriteInProgress )
+        if ( _liveChange is null || LiveComparison is null || FileWriteInProgress )
             return;
         // A queued layout/caret reveal must not replace explicit review navigation.
-        if ( !_pdfFocused )
+        if ( !PdfFocused )
         {
             SuppressBookRevealReads( State.ActiveSide );
         }
@@ -36,7 +36,7 @@ public sealed partial class StudioWindow
         // Where typing focus was when the change was requested decides where navigation keeps it, even if focus moves during the delay.
         var codeFocused = Views.Editors.FirstOrDefault( editor => editor.IsKeyboardFocusWithin )?.Tag as DocumentLocation;
         var designFocused = _activeText?.IsKeyboardFocusWithin == true;
-        SelectedChangeTask = NavigateSelectedChangeAsync( _liveComparison, _liveChange, codeFocused, designFocused, _changeWork.Begin() );
+        SelectedChangeTask = NavigateSelectedChangeAsync( LiveComparison, _liveChange, codeFocused, designFocused, _changeWork.Begin() );
     }
 
     private void UpdateSelectedChangeDetails( string? navigation = null )
@@ -44,7 +44,7 @@ public sealed partial class StudioWindow
         UpdatePdfVerificationControls();
         var label = _inspector.ChangeDetails;
         var change = _liveChange;
-        var comparison = _liveComparison;
+        var comparison = LiveComparison;
         if ( change is null || comparison is null )
         {
             label.Text = UiText.NoSelectedChange;
@@ -96,11 +96,11 @@ public sealed partial class StudioWindow
             var targets = ( leader | ( linked ? State.EffectiveSyncGroup : 0 ) ) & visible;
             var map = await GetNavigationMapAsync( ct );
             ct.ThrowIfCancellationRequested();
-            if ( _liveChange?.Fingerprint != change.Fingerprint || _liveComparison is null || leader != ActiveSyncPane )
+            if ( _liveChange?.Fingerprint != change.Fingerprint || LiveComparison is null || leader != ActiveSyncPane )
                 return;
 
             // A refresh during the delay can replace the comparison while the same change stays selected; follow the current one.
-            comparison = _liveComparison;
+            comparison = LiveComparison;
             change = _liveChange!;
             var messages = new List<string>();
             var glides = ( _changeGlides ??= new() ).Token;
@@ -116,7 +116,7 @@ public sealed partial class StudioWindow
                     foreach ( var side in Enum.GetValues<BookSide>().Where( side => targets.HasFlag( PaneFor( side ) ) ) )
                     {
                         var focusCode = leader == PaneFor( side ) && codeFocused?.Side == side;
-                        var focusDesign = designFocused && State.ActiveSide == side && !_pdfFocused;
+                        var focusDesign = designFocused && State.ActiveSide == side && !PdfFocused;
                         if ( LocateChangeInBook( comparison, change, map, side, focusCode, focusDesign, glides ) is { } message )
                         {
                             messages.Add( message );
@@ -195,7 +195,7 @@ public sealed partial class StudioWindow
         view.SelectionEnd = range.End.SourceOffset ?? view.SelectionStart;
         view.Position = range.End;
         _syncReading[ location.Side ] = false;
-        if ( State.ActiveSide == location.Side && !_pdfFocused && location.BlockIndex is { } index )
+        if ( State.ActiveSide == location.Side && !PdfFocused && location.BlockIndex is { } index )
         {
             StyleSelection = new( location.Side, location.Path, index, Session.Open( location.Side, location.Path ).Revision );
             UpdateStyleInspector();

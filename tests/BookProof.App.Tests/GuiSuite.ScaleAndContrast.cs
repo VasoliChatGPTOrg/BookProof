@@ -91,7 +91,7 @@ internal sealed partial class GuiSuite
         Test( "Every icon stays inside its grid and draws visible strokes at 16, 20 and 24 pixels and 100, 150 and 200 percent in standard and high-contrast themes",
             () =>
         {
-            using var manifest = System.Text.Json.JsonDocument.Parse( File.ReadAllText( Path.Combine( root, "src/BookProof.App/Assets/Icons/icons.json" ) ) );
+            using var manifest = System.Text.Json.JsonDocument.Parse( File.ReadAllText( Path.Combine( _repositoryRoot, "src/BookProof.App/Assets/Icons/icons.json" ) ) );
             var ids = manifest.RootElement.GetProperty( "icons" ).EnumerateArray().Select( icon => icon.GetProperty( "id" ).GetString()! ).ToArray();
             var pen = new Pen( Brushes.Black, IconStroke, lineCap: PenLineCap.Round, lineJoin: PenLineJoin.Round );
             var grid = new Rect( 0, 0, IconGrid, IconGrid );

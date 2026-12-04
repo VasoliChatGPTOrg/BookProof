@@ -72,7 +72,7 @@ internal sealed partial class GuiSuite
             Check( studio.State.PresentationFor( BookSide.Original ).Width == 740 && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom == 1.4 && buffer.Modified && buffer.Draft == draft );
             Execute( studio, "continuous" );
             Check( studio.State.PresentationFor( BookSide.Revision ).Left == 60 );
-            var path = Path.Combine( temp, "document-geometry.bookproof" );
+            var path = Path.Combine( TempDirectory, "document-geometry.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             Pump( studio.LoadProjectLiveAsync( path ) );
             Check( studio.State.PresentationFor( BookSide.Revision ) is { Width: 960, Bottom: 50, FitToPane: false } );
@@ -109,7 +109,7 @@ internal sealed partial class GuiSuite
             KeyStroke( studio, Key.Down, RawInputModifiers.None, PhysicalKey.ArrowDown, null );
             studio.UpdateLayout();
             Check( split.RowDefinitions[ 0 ].ActualHeight > height + 8 && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).SplitRatio > .5 );
-            var path = Path.Combine( temp, "stacked-code.bookproof" );
+            var path = Path.Combine( TempDirectory, "stacked-code.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             Pump( studio.LoadProjectLiveAsync( path ) );
             Check( studio.State.StackedSplits[ BookSide.Revision ] && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ) is { SourceFontSize: 19, SourceZoom: 1.25 } && studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( g => g.Classes.Contains( "studio-linked-split" ) ).RowDefinitions.Count == 3 );
@@ -153,7 +153,7 @@ internal sealed partial class GuiSuite
             Find<ComboBox>( studio, "StudioReviewFilter" ).SelectedIndex = 0;
             Dispatcher.UIThread.RunJobs();
             Check( list.ItemCount == 2 );
-            var path = Path.Combine( temp, "grouped-review.bookproof" );
+            var path = Path.Combine( TempDirectory, "grouped-review.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             Pump( studio.LoadProjectLiveAsync( path ) );
             Check( studio.State.GroupChangesByFile && bytes.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && !studio.Session.HasDrafts );
@@ -224,7 +224,7 @@ internal sealed partial class GuiSuite
             Check( image.Region is null );
             Execute( studio, "pdf-previous" );
             Check( image.Region == region );
-            var path = Path.Combine( temp, "pdf-regions.bookproof" );
+            var path = Path.Combine( TempDirectory, "pdf-regions.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             Pump( studio.LoadProjectLiveAsync( path ) );
             image = studio.EditorHost.GetVisualDescendants().OfType<PdfReferenceImage>().Single();
@@ -295,7 +295,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "pdf-previous", "verify-pdf" );
             proof = studio.CurrentPdfVerification();
             Check( proof is not null );
-            var path = Path.Combine( temp, "pdf-verification.bookproof" );
+            var path = Path.Combine( TempDirectory, "pdf-verification.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             Pump( studio.LoadProjectLiveAsync( path ) );
             Check( studio.CurrentPdfVerification() == proof && Find<TextBlock>( studio, "StudioSelectedChangeDetails" ).Text!.Contains( "Manually verified" ) );
@@ -340,7 +340,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "apply-drafts" );
             Check( studio.CurrentPdfVerification() is null && Find<TextBlock>( studio, "StudioSelectedChangeDetails" ).Text!.Contains( "verification is stale" ) );
             var selected = ( ( TextChange ) Find<ListBox>( studio, "StudioChanges" ).SelectedItem! ).Fingerprint;
-            var path = Path.Combine( temp, "stale-pdf-verification.bookproof" );
+            var path = Path.Combine( TempDirectory, "stale-pdf-verification.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             Pump( studio.LoadProjectLiveAsync( path ) );
             var list = Find<ListBox>( studio, "StudioChanges" );
@@ -521,7 +521,7 @@ internal sealed partial class GuiSuite
         Test( "Every supplied icon geometry represents a command or a placed control unless a planned command reserves it",
             () =>
         {
-            using var manifest = System.Text.Json.JsonDocument.Parse( File.ReadAllText( Path.Combine( root, "src/BookProof.App/Assets/Icons/icons.json" ) ) );
+            using var manifest = System.Text.Json.JsonDocument.Parse( File.ReadAllText( Path.Combine( _repositoryRoot, "src/BookProof.App/Assets/Icons/icons.json" ) ) );
             var ids = manifest.RootElement.GetProperty( "icons" ).EnumerateArray().Select( icon => icon.GetProperty( "id" ).GetString()! ).ToHashSet( StringComparer.Ordinal );
             // The print ribbons place their commands from their own catalogue.
             var commandIcons = StudioCommandCatalog.Definitions.Select( definition => definition.Icon )
@@ -534,7 +534,7 @@ internal sealed partial class GuiSuite
             var placed = studio.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().Select( path => path.Data ).ToHashSet();
 
             // Other ribbon tabs, dock menus and validation rows exist only while shown, so their sources name the placement.
-            var sourcePlaced = Directory.EnumerateFiles( Path.Combine( root, "src/BookProof.App" ), "*.cs", SearchOption.AllDirectories )
+            var sourcePlaced = Directory.EnumerateFiles( Path.Combine( _repositoryRoot, "src/BookProof.App" ), "*.cs", SearchOption.AllDirectories )
                 .Where( path => !path.Split( Path.DirectorySeparatorChar ).Intersect( [ "bin", "obj" ] ).Any() )
                 .SelectMany( path => PlacedIconSource().Matches( File.ReadAllText( path ) ) )
                 .Select( match => match.Groups[ "icon" ].Value )
@@ -552,7 +552,7 @@ internal sealed partial class GuiSuite
         Test( "All action icons share cached native geometry and recolor live without dark artwork",
             () =>
         {
-            using var manifest = System.Text.Json.JsonDocument.Parse( File.ReadAllText( Path.Combine( root, "src/BookProof.App/Assets/Icons/icons.json" ) ) );
+            using var manifest = System.Text.Json.JsonDocument.Parse( File.ReadAllText( Path.Combine( _repositoryRoot, "src/BookProof.App/Assets/Icons/icons.json" ) ) );
             var ids = manifest.RootElement.GetProperty( "icons" ).EnumerateArray().Select( i => i.GetProperty( "id" ).GetString()! ).ToArray();
             Check( ids.Length > 0 );
             var studio = Track( new StudioWindow( ScriptedRuntime(), "edit", mockup: true ) );
@@ -600,7 +600,7 @@ internal sealed partial class GuiSuite
         Test( "Semantic icon brushes match the shared light dark tokens and disabled command state",
             () =>
         {
-            using var tokens = System.Text.Json.JsonDocument.Parse( File.ReadAllText( Path.Combine( root, "src/BookProof.App/Assets/Icons/themes.json" ) ) );
+            using var tokens = System.Text.Json.JsonDocument.Parse( File.ReadAllText( Path.Combine( _repositoryRoot, "src/BookProof.App/Assets/Icons/themes.json" ) ) );
             var studio = Track( new StudioWindow( ScriptedRuntime(), "edit", mockup: true ) );
             var panel = new StackPanel();
             var paths = new Dictionary<string, Avalonia.Controls.Shapes.Path>();
@@ -746,7 +746,7 @@ internal sealed partial class GuiSuite
             var book = NavigationBook();
             Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
             var baseline = Snapshot( book );
-            var before = Path.Combine( temp, "before-presentation.epub" );
+            var before = Path.Combine( TempDirectory, "before-presentation.epub" );
             Pump( studio.ExportRevisionToAsync( before ) );
             Execute( studio, "view-split" );
             studio.DialogAnswers.SourceView = _ => Task.FromResult<SourceViewChoice?>( new( 23, 1.7, true ) );
@@ -765,13 +765,13 @@ internal sealed partial class GuiSuite
             },
                 1.4 ) );
             Execute( studio, "document-view-preferences", "ruler", "paper-theme", "theme-dark", "entire-epub", "continuous" );
-            var after = Path.Combine( temp, "after-presentation.epub" );
+            var after = Path.Combine( TempDirectory, "after-presentation.epub" );
             Pump( studio.ExportRevisionToAsync( after ) );
             var first = Task.Run( () => Book.LoadAsync( before ) ).GetAwaiter().GetResult();
             var second = Task.Run( () => Book.LoadAsync( after ) ).GetAwaiter().GetResult();
             Check( baseline.Count == first.Resources.Count && first.Resources.Count == second.Resources.Count && baseline.All( r => first.Resources[ r.Key ].SequenceEqual( r.Value ) && second.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
             Check( !studio.Session.HasDrafts && studio.State.DarkPaper && studio.State.ShowRuler && studio.State.PresentationFor( BookSide.Revision ).Width == 920 && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).SourceFontSize == 23 );
-            var projectPath = Path.Combine( temp, "presentation-only.bookproof" );
+            var projectPath = Path.Combine( TempDirectory, "presentation-only.bookproof" );
             Pump( studio.SaveProjectToAsync( projectPath ) );
             Pump( studio.LoadProjectLiveAsync( projectPath ) );
             Check( studio.State.DarkPaper && studio.State.ShowRuler && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).SourceFontSize == 23 );

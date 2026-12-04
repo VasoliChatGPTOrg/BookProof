@@ -78,7 +78,7 @@ internal sealed partial class GuiSuite
             leader.CaretOffset = leader.Text.IndexOf( "Paragraph 10", StringComparison.Ordinal );
             Pump( () => studio.SynchronizationTask );
             Check( studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position == original, "Manual caret movement repositioned the peer" );
-            var path = Path.Combine( temp, "manual-sync.bookproof" );
+            var path = Path.Combine( TempDirectory, "manual-sync.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             var restored = OpenStudio();
             Pump( restored.LoadProjectLiveAsync( path ) );
@@ -640,7 +640,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "split-scroll-link" );
             Check( Math.Abs( code.VerticalOffset - sourceY ) < 2 && Math.Abs( scroll.Offset.Y - y ) < 2, "Enabling linkage jumped before navigation" );
             Execute( studio, "split-scroll-link" );
-            var path = Path.Combine( temp, "independent-split.bookproof" );
+            var path = Path.Combine( TempDirectory, "independent-split.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             var loaded = OpenStudio( "edit" );
             Pump( loaded.LoadProjectLiveAsync( path ) );

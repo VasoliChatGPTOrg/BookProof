@@ -16,7 +16,7 @@ internal sealed partial class GuiSuite
     {
         Directory.CreateDirectory( output );
         CaptureRibbonSurfaces( output );
-        return failed == 0 ? 0 : 1;
+        return _failed == 0 ? 0 : 1;
     }
 
     /// <summary>Renders the documented surfaces and every ribbon tab with a manifest and control reports.</summary>
@@ -28,7 +28,7 @@ internal sealed partial class GuiSuite
         CaptureReferenceImport();
         CapturePrintPageSetup();
         _captureReport.Save();
-        return failed == 0 ? 0 : 1;
+        return _failed == 0 ? 0 : 1;
     }
 
     private void CaptureReferenceImport() => Test( "The reference import preview renders at the documented workspace widths and themes",
@@ -36,7 +36,7 @@ internal sealed partial class GuiSuite
     {
         var report = _captureReport ?? throw new InvalidOperationException( "Reference import captures need a capture report." );
         var studio = OpenRevision( LinkBook() );
-        var path = Path.Combine( temp, "references.bib" );
+        var path = Path.Combine( TempDirectory, "references.bib" );
         File.WriteAllText( path, """
             @book{reading, author={Žić, Ana}, title={O čitanju}, year=2024}
             @article{catalog, title={Bibliografski katalog}}

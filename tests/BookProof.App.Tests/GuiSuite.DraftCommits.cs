@@ -58,12 +58,12 @@ internal sealed partial class GuiSuite
             Check( Committed( studio.Session.Project.After! ) && !studio.Session.HasDrafts, "Apply did not commit every draft" );
 
             DraftEverywhere();
-            var projectPath = Path.Combine( temp, "drafts.bookproof" );
+            var projectPath = Path.Combine( TempDirectory, "drafts.bookproof" );
             Pump( studio.SaveProjectToAsync( projectPath ) );
             Check( !studio.Session.HasDrafts && Committed( Completed( ReviewProject.LoadAsync( projectPath ) ).After! ), "Save did not commit every draft" );
 
             DraftEverywhere();
-            var exportPath = Path.Combine( temp, "drafts.epub" );
+            var exportPath = Path.Combine( TempDirectory, "drafts.epub" );
             Pump( studio.ExportRevisionToAsync( exportPath ) );
             Check( !studio.Session.HasDrafts && Committed( Completed( Book.LoadAsync( exportPath ) ) ), "Export did not commit every draft" );
             studio.CloseTestSession();

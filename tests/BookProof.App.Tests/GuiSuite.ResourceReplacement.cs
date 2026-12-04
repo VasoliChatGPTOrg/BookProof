@@ -44,7 +44,7 @@ internal sealed partial class GuiSuite
             var preview = Find<Image>( studio, "StudioResourcePreview" );
             var previewStatus = Find<TextBlock>( studio, "StudioResourcePreviewStatus" );
             var replace = studio.Commands[ "replace-resource" ].Single();
-            void Settle()
+            void SettlePreview()
             {
                 Dispatcher.UIThread.RunJobs();
                 Pump( studio.ResourcePreviewTask );
@@ -54,7 +54,7 @@ internal sealed partial class GuiSuite
             void Inspect( BookSide side, string path )
             {
                 tree.SelectedItem = TreeNodes( tree ).Single( node => node.Tag is ExplorerResource resource && resource.Side == side && resource.Path == path );
-                Settle();
+                SettlePreview();
             }
 
             bool Previewed( int width, int height ) => preview.IsVisible && preview.Source is Bitmap bitmap && bitmap.PixelSize.Width == width && bitmap.PixelSize.Height == height;
@@ -85,15 +85,15 @@ internal sealed partial class GuiSuite
 
             Inspect( BookSide.Revision, "images/cover.png" );
             byte[] corrupt = [ 137, 80, 78, 71, 13, 10, 26, 10, 0 ];
-            File.WriteAllBytes( picked = Path.Combine( temp, "broken.png" ), corrupt );
+            File.WriteAllBytes( picked = Path.Combine( TempDirectory, "broken.png" ), corrupt );
             Execute( studio, "replace-resource" );
             Check( offered?.SequenceEqual( new[] { "*.png" } ) == true && ReferenceEquals( studio.Session.Project.After, committed ) && studio.Session.ChangeVersion == version
                 && studio.GlobalStatus.Text == UiText.Format( UiText.ResourceCouldNotBeReplaced, UiText.TheImageCannotBeDecoded ),
                 "An unreadable image was not refused: " + studio.GlobalStatus.Text );
 
-            File.WriteAllBytes( picked = Path.Combine( temp, "replacement.png" ), replacementImage );
+            File.WriteAllBytes( picked = Path.Combine( TempDirectory, "replacement.png" ), replacementImage );
             Execute( studio, "replace-resource" );
-            Settle();
+            SettlePreview();
             var replaced = studio.Session.Project.After!;
             Check( replaced.Resources[ "images/cover.png" ].AsSpan().SequenceEqual( replacementImage ) && replaced.Resources[ replaced.PackagePath! ].AsSpan().SequenceEqual( committed.Resources[ committed.PackagePath! ].AsSpan() )
                 && studio.Session.Dirty && Previewed( 1, 1 ) && studio.GlobalStatus.Text == UiText.Format( UiText.ResourceReplaced, "images/cover.png", replacementImage.Length ),
@@ -101,21 +101,21 @@ internal sealed partial class GuiSuite
 
             Inspect( BookSide.Revision, "fonts/body.ttf" );
             byte[] woff2 = [ .. "wOF2"u8, 0, 1 ];
-            File.WriteAllBytes( picked = Path.Combine( temp, "body.woff2" ), woff2 );
+            File.WriteAllBytes( picked = Path.Combine( TempDirectory, "body.woff2" ), woff2 );
             Execute( studio, "replace-resource" );
             var refusal = Vipl.BookProof.Core.Localization.ErrorText.Format( Vipl.BookProof.Core.Localization.ErrorText.TheReplacementFormatDiffersFromTheResource, "font/woff2", "fonts/body.ttf", "font/ttf" );
             Check( offered?.SequenceEqual( new[] { "*.ttf" } ) == true && studio.Session.Project.After!.Resources[ "fonts/body.ttf" ].AsSpan().SequenceEqual( regular )
                 && studio.GlobalStatus.Text == UiText.Format( UiText.ResourceCouldNotBeReplaced, refusal ),
                 "A WOFF2 file was not refused for a TrueType resource: " + studio.GlobalStatus.Text );
 
-            File.WriteAllBytes( picked = Path.Combine( temp, "bold.ttf" ), bold );
+            File.WriteAllBytes( picked = Path.Combine( TempDirectory, "bold.ttf" ), bold );
             Execute( studio, "replace-resource" );
-            Settle();
+            SettlePreview();
             Check( studio.Session.Project.After!.Resources[ "fonts/body.ttf" ].AsSpan().SequenceEqual( bold ) && previewStatus.Text?.Contains( "700", StringComparison.Ordinal ) == true,
                 "The font was not replaced or its preview was not redrawn: " + previewStatus.Text );
 
             Execute( studio, "undo" );
-            Settle();
+            SettlePreview();
             Check( studio.Session.Project.After!.Resources[ "fonts/body.ttf" ].AsSpan().SequenceEqual( regular ) && previewStatus.Text?.Contains( "400", StringComparison.Ordinal ) == true,
                 "Undo did not restore the font bytes and preview" );
             Execute( studio, "undo" );

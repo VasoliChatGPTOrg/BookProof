@@ -66,7 +66,7 @@ internal sealed partial class GuiSuite
     /// <summary>Saves the project under the test folder and opens it again in the same window.</summary>
     private void ReopenProject( StudioWindow studio, string name )
     {
-        var path = Path.Combine( temp, name );
+        var path = Path.Combine( TempDirectory, name );
         Pump( studio.SaveProjectToAsync( path ) );
         Pump( studio.LoadProjectLiveAsync( path ) );
     }

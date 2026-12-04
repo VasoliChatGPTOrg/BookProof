@@ -46,7 +46,7 @@ public sealed partial class StudioWindow
         ReferenceEquals( Session.BookFor( snapshot.Buffer.Side ), snapshot.Book );
 
     /// <summary>Whether the snapshot is live and its resource is still the active source without PDF focus.</summary>
-    private bool OwnsSource( SourceSnapshot snapshot ) => SourceLive( snapshot ) && !_pdfFocused && State.ActiveSide == snapshot.Buffer.Side && State.ActivePath == snapshot.Buffer.Path;
+    private bool OwnsSource( SourceSnapshot snapshot ) => SourceLive( snapshot ) && !PdfFocused && State.ActiveSide == snapshot.Buffer.Side && State.ActivePath == snapshot.Buffer.Path;
 
     private bool CurrentSourceOwner( SourceContext context ) => OwnsSource( context ) && Views.IsCurrent( context.Buffer, context.Editor );
 

@@ -76,13 +76,13 @@ internal sealed partial class CoreSuite
         await Test( "Printed page breaks come only from the book's markers and stand at the text before them in their block",
             () =>
         {
-            const string Head = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Pages</title></head><body>";
-            using var marked = new DesignDocument( Head
+            const string head = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Pages</title></head><body>";
+            using var marked = new DesignDocument( head
                 + "<p>First <em>page</em><span epub:type='pagebreak' title='12'>12</span> continues.</p><span role='doc-pagebreak' aria-label='xiii'></span><p>Next page.</p></body></html>" );
             var breaks = PrintedPageBreaks.Of( marked );
             Check( breaks.SequenceEqual( [ new PrintedBreak( 0, "First page".Length, "12" ), new PrintedBreak( 1, 0, "xiii" ) ] ),
                 "Printed page markers were not placed at their text offsets: " + string.Join( ", ", breaks ) );
-            using var unmarked = new DesignDocument( Head + "<p>One long paragraph.</p><p>Another paragraph.</p></body></html>" );
+            using var unmarked = new DesignDocument( head + "<p>One long paragraph.</p><p>Another paragraph.</p></body></html>" );
             Check( PrintedPageBreaks.Of( unmarked ).Count == 0, "A book without page markers received invented page breaks" );
             return Task.CompletedTask;
         } );

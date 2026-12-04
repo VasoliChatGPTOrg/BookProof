@@ -111,7 +111,7 @@ internal sealed partial class GuiSuite
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Scope</title></head><body><p>First ﬀ, then ﬃ.</p></body></html>";
         var studio = OpenRevisionSource( source );
         Pick( 0 );
-        var path = Path.Combine( temp, "proofing-exclusion.bookproof" );
+        var path = Path.Combine( TempDirectory, "proofing-exclusion.bookproof" );
         Pump( studio.SaveProjectToAsync( path ) );
         Pump( studio.LoadProjectLiveAsync( path ) );
         var result = ReadProofingCandidates( studio ).Single();
@@ -185,7 +185,7 @@ internal sealed partial class GuiSuite
             InvokeTextDialogButton( confirmation, choice, command );
             Check( studio.State.ProofingIgnoreRules.Count == ( choice == UiText.Cancel ? 0 : 1 ) );
         }
-        var path = Path.Combine( temp, "proofing-ignore-rule.bookproof" );
+        var path = Path.Combine( TempDirectory, "proofing-ignore-rule.bookproof" );
         Pump( studio.SaveProjectToAsync( path ) );
         Pump( studio.LoadProjectLiveAsync( path ) );
         var remaining = ReadProofingCandidates( studio ).Single();
@@ -278,7 +278,7 @@ internal sealed partial class GuiSuite
         PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Alpha", 1 );
         Execute( studio, "proof-ocr" );
         Check( studio.GlobalStatus.Text == UiText.OcrProofingProviderUnavailable );
-        var path = Path.Combine( temp, "proofing-options.bookproof" );
+        var path = Path.Combine( TempDirectory, "proofing-options.bookproof" );
         Pump( studio.SaveProjectToAsync( path ) );
         Check( Completed( ReviewProject.LoadAsync( path ) ).Workspace.Proofing == studio.State.Proofing );
         studio.CloseTestSession();

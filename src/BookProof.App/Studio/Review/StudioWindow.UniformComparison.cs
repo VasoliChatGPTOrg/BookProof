@@ -75,7 +75,7 @@ public sealed partial class StudioWindow
 
     private bool ApplyUniformAlignment( DocumentFlowPanel[] flows )
     {
-        if ( flows.Length != 2 || _liveComparison is not { } comparison )
+        if ( flows.Length != 2 || LiveComparison is not { } comparison )
             return flows[ 0 ].ComparisonAlignment!.Clear( flows[ 0 ] );
         if ( !ReferenceEquals( comparison, _uniformMatchSource ) )
         {
@@ -89,7 +89,7 @@ public sealed partial class StudioWindow
     private Task LoadUniformMatchesAsync( Comparison comparison ) => _uniformMatchWork.RunAsync( async work =>
     {
         var pairs = await Task.Run( () => ReadingBlockMatches.Find( comparison, work.Token ), work.Token );
-        if ( work.IsCurrent && !_closed && ReferenceEquals( comparison, _liveComparison ) )
+        if ( work.IsCurrent && !_closed && ReferenceEquals( comparison, LiveComparison ) )
         {
             _uniformPairs = pairs;
             QueueUniformComparisonWidth();

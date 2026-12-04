@@ -20,7 +20,7 @@ internal sealed class SourcePageDialog : StudioDialog
         var go = PrimaryButton( UiText.GoToSourcePage, () => ( list.SelectedItem as ListBoxItem )?.Tag );
         Register( "SourcePageGo", go );
 
-        void Show()
+        void ShowMatchingPages()
         {
             var wanted = label.Text?.Trim() ?? "";
             list.Items.Clear();
@@ -47,7 +47,7 @@ internal sealed class SourcePageDialog : StudioDialog
         {
             if ( change.Property == TextBox.TextProperty )
             {
-                Show();
+                ShowMatchingPages();
             }
         };
         list.SelectionChanged += ( _, _ ) => go.IsEnabled = list.SelectedItem is not null;
@@ -63,7 +63,7 @@ internal sealed class SourcePageDialog : StudioDialog
         Content = ScrollingForm( [ DialogTitle( Title ), Register( "SourcePageNote", StudioControls.WrappedText( note ) ) ],
             go,
             FormFields( StudioControls.Text( UiText.SourcePageLabel ), label, list ) );
-        Show();
+        ShowMatchingPages();
         Opened += ( _, _ ) => label.Focus();
     }
 }

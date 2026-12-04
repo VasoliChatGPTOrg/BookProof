@@ -78,7 +78,7 @@ public sealed partial class StudioWindow
     /// </summary>
     private async Task ShowCommandSearchAsync( SearchCategory category = SearchCategory.Actions )
     {
-        if ( _executing || ActiveCommandPalette is not null )
+        if ( CommandExecuting || ActiveCommandPalette is not null )
             return;
         object? choice;
         try
@@ -147,7 +147,7 @@ public sealed partial class StudioWindow
                 places.AddRange( SearchEverywhere.Files( LoadedBooks(), query, limit ) );
             }
 
-            if ( Wants( SearchCategory.Changes ) && _liveComparison is { } comparison )
+            if ( Wants( SearchCategory.Changes ) && LiveComparison is { } comparison )
             {
                 places.AddRange( SearchEverywhere.Changes( comparison.Changes, ContentScopeLabel( Session.Project.Options.Scope ), query, limit ) );
             }

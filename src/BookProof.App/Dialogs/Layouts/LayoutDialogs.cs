@@ -66,7 +66,7 @@ internal sealed class ManageLayoutsDialog : StudioDialog
         var note = Register( "ManagedLayoutNote", StudioControls.WrappedText( "" ) );
         string? Selected() => ( list.SelectedItem as ListBoxItem )?.Tag as string;
 
-        void Show( string? select )
+        void ShowLayouts( string? select )
         {
             list.Items.Clear();
             foreach ( var layout in _layouts )
@@ -97,18 +97,18 @@ internal sealed class ManageLayoutsDialog : StudioDialog
         {
             var renamed = name.Text!.Trim();
             _layouts = NamedLayouts.Rename( _layouts, Selected()!, renamed );
-            Show( renamed );
+            ShowLayouts( renamed );
         } );
         duplicate = ActionButton( "ManagedLayoutDuplicate", UiText.DuplicateStyle, () =>
         {
             var source = Selected()!;
             _layouts = NamedLayouts.Duplicate( _layouts, reserved, source );
-            Show( source );
+            ShowLayouts( source );
         } );
         delete = ActionButton( "ManagedLayoutDelete", UiText.RibbonDelete, () =>
         {
             _layouts = NamedLayouts.Delete( _layouts, Selected()! );
-            Show( null );
+            ShowLayouts( null );
         } );
         list.SelectionChanged += ( _, _ ) =>
         {
@@ -116,7 +116,7 @@ internal sealed class ManageLayoutsDialog : StudioDialog
             Update();
         };
         name.TextChanged += ( _, _ ) => Update();
-        Show( null );
+        ShowLayouts( null );
         Update();
 
         var done = PrimaryButton( UiText.Apply, () => _layouts );

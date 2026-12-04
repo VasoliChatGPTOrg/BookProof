@@ -19,7 +19,7 @@ public sealed partial class StudioWindow
         var renderer = new DesignTextRenderer( this,
             side,
             State.DarkPaper,
-            State.Mode == WorkMode.Compare && ( State.ShowOcrDifferences || uniform is not null ) ? _liveComparison : null,
+            State.Mode == WorkMode.Compare && ( State.ShowOcrDifferences || uniform is not null ) ? LiveComparison : null,
             presentation,
             State,
             BookFontFaces.For( Session.BookFor( side ) ),

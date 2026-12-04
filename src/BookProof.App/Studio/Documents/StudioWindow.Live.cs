@@ -7,7 +7,7 @@ public sealed partial class StudioWindow
 {
     internal EditingSession Session;
 
-    private Comparison? _liveComparison => _analysis.Comparison;
+    private Comparison? LiveComparison => _analysis.Comparison;
 
     private TextChange? _liveChange;
     private IReadOnlyList<PageMarker> _liveBaselinePages = [];
@@ -32,7 +32,7 @@ public sealed partial class StudioWindow
         _fileWrites.ClearFailure( FileWrite.Revision );
         Session.SetBook( side, book );
         _bookRevealReads.Remove( side );
-        _pdfFocused = false;
+        PdfFocused = false;
         if ( side == BookSide.Revision )
         {
             State.ActiveSide = BookSide.Revision;
@@ -74,7 +74,7 @@ public sealed partial class StudioWindow
 
         Session.RemoveBook( side );
         _bookRevealReads.Remove( side );
-        _pdfFocused = false;
+        PdfFocused = false;
         if ( Session.Project.Before is null || Session.Project.After is null )
         {
             State.ThreeWay = false;
@@ -99,7 +99,7 @@ public sealed partial class StudioWindow
         CancelPositionStatus();
         CancelSynchronization();
         var session = Session;
-        var previousComparison = _liveComparison;
+        var previousComparison = LiveComparison;
         var previousChange = _liveChange;
         var previousOriginal = _analysis.ComparedOriginal;
         if ( !await _analysis.PrepareAsync( session.Project, session.ChangeVersion, ct: work.Token ) || !work.IsCurrent || _closed || !ReferenceEquals( session, Session ) )
@@ -128,7 +128,7 @@ public sealed partial class StudioWindow
         UpdateWorkModeControls();
         CleanupLiveViews();
         var triple = State.ThreeWay && State.Mode == WorkMode.Compare;
-        _pdfFocused &= triple;
+        PdfFocused &= triple;
         ApplyResponsiveWorkspace();
         if ( !triple )
         {
@@ -170,15 +170,15 @@ public sealed partial class StudioWindow
     /// <summary>Keeps the selected change in the new comparison; true when an unchanged comparison lost its unique original.</summary>
     private bool RetainSelectedChange( Comparison? previousComparison, TextChange? previousChange, Book? previousOriginal, Book? before )
     {
-        _liveChange = _liveComparison is null ? null
-            : previousComparison is not null ? ComparisonEngine.RetainSelection( previousComparison, previousChange, _liveComparison )
-            : _liveComparison.Changes is [ var first, .. ] ? first : null;
+        _liveChange = LiveComparison is null ? null
+            : previousComparison is not null ? ComparisonEngine.RetainSelection( previousComparison, previousChange, LiveComparison )
+            : LiveComparison.Changes is [ var first, .. ] ? first : null;
         return previousChange is not null && _liveChange is null && previousComparison?.Options == Session.Project.Options && ReferenceEquals( previousOriginal, before );
     }
 
     private string RefreshStatus( bool selectionLost, Book? after ) => selectionLost ? UiText.TheSelectedChangeNoLongerHasAUniqueOriginal
         : State.Mode == WorkMode.Edit ? after is null ? UiText.LocalProcessing : UiText.EditingEpubLocalProcessing
-        : UiText.Format( UiText.ChangesLocalProcessing, _liveComparison?.Changes.Count ?? 0 );
+        : UiText.Format( UiText.ChangesLocalProcessing, LiveComparison?.Changes.Count ?? 0 );
 
     /// <summary>Restores reading positions, ends the <paramref name="restoring"/> scope the rebuild began, then restores linked selections.</summary>
     private void RestoreRefreshedReading( IDisposable restoring )

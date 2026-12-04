@@ -153,7 +153,7 @@ internal sealed partial class GuiSuite
             SelectHello();
             Settle( studio );
             Check( State().IsChecked == true, "The command does not show small caps as on for the selection" );
-            var exported = Path.Combine( temp, "small-caps.epub" );
+            var exported = Path.Combine( TempDirectory, "small-caps.epub" );
             Pump( studio.ExportRevisionToAsync( exported ) );
             var reread = Task.Run( () => Book.LoadAsync( exported ) ).GetAwaiter().GetResult();
             Check( reread.StylesheetPaths.Any( path => Book.Decode( reread.Resources[ path ] ).Contains( "font-variant-caps: small-caps;", StringComparison.Ordinal ) ), "The exported EPUB lost the small caps rule" );

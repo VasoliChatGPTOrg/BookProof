@@ -174,7 +174,7 @@ public sealed partial class StudioWindow
     private Task CompleteSourceAsync() => _sourceEdits.RunAsync( work => CompleteSourceAsync( work, false ) );
 
     /// <summary>Whether the active resource is a writable Revision stylesheet or XML resource open in a source editor.</summary>
-    private bool WritableVocabularyResourceSelected => !_pdfFocused && State.ActiveSide == BookSide.Revision && State.ActivePath is { } path
+    private bool WritableVocabularyResourceSelected => !PdfFocused && State.ActiveSide == BookSide.Revision && State.ActivePath is { } path
         && Views[ BookSide.Revision ].Editors.ContainsKey( path ) && Session.BookFor( BookSide.Revision ) is { } book && SourceCompletionCatalog.HasOwnVocabulary( book, path );
 
     /// <summary>Completion works in writable XHTML source and in writable stylesheets, package documents, NCX and SVG resources.</summary>
@@ -314,7 +314,7 @@ public sealed partial class StudioWindow
 
     private string? LanguageUnavailable( bool document )
     {
-        if ( _pdfFocused || State.ActiveSide != BookSide.Revision || Session.Project.After is not { IsEpub: true } book || book.FindDocument( State.ActivePath ) is null )
+        if ( PdfFocused || State.ActiveSide != BookSide.Revision || Session.Project.After is not { IsEpub: true } book || book.FindDocument( State.ActivePath ) is null )
             return UiText.SelectAWritableRevisionXHTMLResourceFirst;
         var buffer = Session.Open( BookSide.Revision, State.ActivePath! );
         if ( buffer.Error is not null )

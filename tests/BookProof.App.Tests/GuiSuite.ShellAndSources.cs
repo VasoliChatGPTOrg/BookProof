@@ -103,7 +103,7 @@ internal sealed partial class GuiSuite
         } );
         // Issue #95 (QUALITY-11): a crash report is written to the fallback folder when the application folder is not
         // writable.
-        Test( "Crash report falls back when the application folder is not writable", () => CrashReportChecks.Check( "startup", temp, true ) );
+        Test( "Crash report falls back when the application folder is not writable", () => CrashReportChecks.Check( "startup", TempDirectory, true ) );
 
         Test( "Application assembly no longer contains the legacy GUI",
             () =>
@@ -211,18 +211,18 @@ internal sealed partial class GuiSuite
         Test( "Compact ribbon collapses and expands",
             () =>
         {
-            Check( window.State.RibbonTab == StudioRibbonTab.Compare, "Two loaded review sources should select Compare" );
-            window.UpdateLayout();
-            var expanded = window.Ribbon.Bounds.Height;
-            Execute( window, "collapse-ribbon" );
-            Check( window.Ribbon.Classes.Contains( "collapsed" ) );
-            window.UpdateLayout();
-            Check( window.Ribbon.Bounds.Height < expanded - 40 );
-            Execute( window, "collapse-ribbon" );
-            Check( !window.Ribbon.Classes.Contains( "collapsed" ) );
-            var save = window.Commands[ "save" ].OfType<Button>().First( button => button.IsEffectivelyVisible && button.TranslatePoint( default, window ) is { Y: < 80 } );
+            Check( FixtureWindow.State.RibbonTab == StudioRibbonTab.Compare, "Two loaded review sources should select Compare" );
+            FixtureWindow.UpdateLayout();
+            var expanded = FixtureWindow.Ribbon.Bounds.Height;
+            Execute( FixtureWindow, "collapse-ribbon" );
+            Check( FixtureWindow.Ribbon.Classes.Contains( "collapsed" ) );
+            FixtureWindow.UpdateLayout();
+            Check( FixtureWindow.Ribbon.Bounds.Height < expanded - 40 );
+            Execute( FixtureWindow, "collapse-ribbon" );
+            Check( !FixtureWindow.Ribbon.Classes.Contains( "collapsed" ) );
+            var save = FixtureWindow.Commands[ "save" ].OfType<Button>().First( button => button.IsEffectivelyVisible && button.TranslatePoint( default, FixtureWindow ) is { Y: < 80 } );
             Check( !string.IsNullOrWhiteSpace( Avalonia.Automation.AutomationProperties.GetName( save ) ) );
-            Check( Find<Button>( window, "StudioApplicationMenu" ).IsEffectivelyVisible );
+            Check( Find<Button>( FixtureWindow, "StudioApplicationMenu" ).IsEffectivelyVisible );
         } );
         Test( "Ribbon shortcut and header expansion retain the pending editor context",
             () =>
@@ -257,71 +257,71 @@ internal sealed partial class GuiSuite
         Test( "Task ribbon exposes its selected tab and stable content geometry",
             () =>
         {
-            window.Ribbon.SelectedItem = window.Ribbon.Items.OfType<TabItem>().Single( item => Equals( item.Tag, StudioRibbonTab.Compare ) );
-            window.UpdateLayout();
-            var selected = ( TabItem ) window.Ribbon.SelectedItem!;
+            FixtureWindow.Ribbon.SelectedItem = FixtureWindow.Ribbon.Items.OfType<TabItem>().Single( item => Equals( item.Tag, StudioRibbonTab.Compare ) );
+            FixtureWindow.UpdateLayout();
+            var selected = ( TabItem ) FixtureWindow.Ribbon.SelectedItem!;
             var line = selected.GetVisualDescendants().OfType<Border>().Single( b => b.Name == "SelectionLine" );
             Check( line.IsVisible && line.Bounds.Width > 40, "The selected ribbon tab has no visible underline" );
-            Check( line.TranslatePoint( default, window )!.Value.Y < 74, "The ribbon surface covers the selected tab underline" );
-            var compareHeight = window.Ribbon.Bounds.Height;
-            foreach ( var tab in window.Ribbon.Items.OfType<TabItem>() )
+            Check( line.TranslatePoint( default, FixtureWindow )!.Value.Y < 74, "The ribbon surface covers the selected tab underline" );
+            var compareHeight = FixtureWindow.Ribbon.Bounds.Height;
+            foreach ( var tab in FixtureWindow.Ribbon.Items.OfType<TabItem>() )
             {
-                window.Ribbon.SelectedItem = tab;
-                window.UpdateLayout();
-                Check( Math.Abs( window.Ribbon.Bounds.Height - compareHeight ) < 1, "Ribbon height changes between tasks" );
+                FixtureWindow.Ribbon.SelectedItem = tab;
+                FixtureWindow.UpdateLayout();
+                Check( Math.Abs( FixtureWindow.Ribbon.Bounds.Height - compareHeight ) < 1, "Ribbon height changes between tasks" );
             }
-            window.Ribbon.SelectedItem = selected;
+            FixtureWindow.Ribbon.SelectedItem = selected;
         } );
         Test( "EPUB tree opens a heading at its source offset",
             () =>
         {
-            Execute( window, "view-code" );
+            Execute( FixtureWindow, "view-code" );
             var tree = Find<TreeView>( "StudioBookTree" );
             var file = TreeNodes( tree ).Single( n => n.Tag is DocumentLocation { Side: BookSide.Revision, Path: "book.xhtml", SourceOffset: null } );
             var heading = ( TreeViewItem ) file.Items[ 0 ]!;
             tree.SelectedItem = heading;
             Dispatcher.UIThread.RunJobs();
-            var editor = window.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+            var editor = FixtureWindow.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             Check( !editor.IsReadOnly && editor.Text[ editor.SelectionStart .. ].StartsWith( "<h1", StringComparison.Ordinal ), "Heading navigation missed source tag" );
         } );
         Test( "Source buffers keep drafts while navigating and apply with Undo",
             () =>
         {
-            Execute( window, "view-code" );
-            var buffer = window.Session.Open( BookSide.Revision, "book.xhtml" );
-            window.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "OCR correction" ) );
-            var nav = window.Session.Open( BookSide.Revision, "nav.xhtml" );
-            window.ActivateBookSource( BookSide.Revision, nav.Path );
-            Execute( window, "view-code" );
-            window.ActivateBookSource( BookSide.Revision, buffer.Path );
-            Pump( window.RefreshLiveAsync() );
-            Check( window.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Text.Contains( "OCR correction" ) );
-            var previous = window.Session.Project.After;
-            Execute( window, "apply-drafts" );
-            Check( !ReferenceEquals( previous, window.Session.Project.After ) && window.Session.CanUndo );
-            Check( window.Session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "OCR correction" ) );
-            Execute( window, "undo" );
-            Check( window.Session.Project.After.GetDocumentSource( "book.xhtml" ).Contains( "OCR error" ) );
+            Execute( FixtureWindow, "view-code" );
+            var buffer = FixtureWindow.Session.Open( BookSide.Revision, "book.xhtml" );
+            FixtureWindow.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "OCR correction" ) );
+            var nav = FixtureWindow.Session.Open( BookSide.Revision, "nav.xhtml" );
+            FixtureWindow.ActivateBookSource( BookSide.Revision, nav.Path );
+            Execute( FixtureWindow, "view-code" );
+            FixtureWindow.ActivateBookSource( BookSide.Revision, buffer.Path );
+            Pump( FixtureWindow.RefreshLiveAsync() );
+            Check( FixtureWindow.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Text.Contains( "OCR correction" ) );
+            var previous = FixtureWindow.Session.Project.After;
+            Execute( FixtureWindow, "apply-drafts" );
+            Check( !ReferenceEquals( previous, FixtureWindow.Session.Project.After ) && FixtureWindow.Session.CanUndo );
+            Check( FixtureWindow.Session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "OCR correction" ) );
+            Execute( FixtureWindow, "undo" );
+            Check( FixtureWindow.Session.Project.After.GetDocumentSource( "book.xhtml" ).Contains( "OCR error" ) );
         } );
         Test( "An invalid draft leaves every document unchanged and keeps drafts open",
             () =>
         {
-            var before = window.Session.Project.After!;
+            var before = FixtureWindow.Session.Project.After!;
             var source = before.GetDocumentSource( "book.xhtml" );
-            var main = window.Session.Open( BookSide.Revision, "book.xhtml" );
-            var nav = window.Session.Open( BookSide.Revision, "nav.xhtml" );
-            window.Session.UpdateDraft( main, source.Replace( "OCR error", "Pending correction" ) );
-            window.Session.UpdateDraft( nav, "<html><broken>" );
+            var main = FixtureWindow.Session.Open( BookSide.Revision, "book.xhtml" );
+            var nav = FixtureWindow.Session.Open( BookSide.Revision, "nav.xhtml" );
+            FixtureWindow.Session.UpdateDraft( main, source.Replace( "OCR error", "Pending correction" ) );
+            FixtureWindow.Session.UpdateDraft( nav, "<html><broken>" );
             var rejected = false;
             try
             {
-                Pump( window.Session.ApplyDraftsAsync() );
+                Pump( FixtureWindow.Session.ApplyDraftsAsync() );
             }
             catch ( InvalidDataException )
             {
                 rejected = true;
             }
-            Check( rejected && ReferenceEquals( before, window.Session.Project.After ) );
+            Check( rejected && ReferenceEquals( before, FixtureWindow.Session.Project.After ) );
             Check( before.GetDocumentSource( "book.xhtml" ) == source && main.Draft.Contains( "Pending correction" ) );
             nav.Discard();
             main.Discard();
@@ -329,9 +329,9 @@ internal sealed partial class GuiSuite
         Test( "Original and binary sources stay read only while Revision package XML is editable",
             () =>
         {
-            Check( window.Session.Open( BookSide.Original, "original.html" ).ReadOnly );
-            Check( !window.Session.Open( BookSide.Revision, "book.opf" ).ReadOnly );
-            Check( window.Session.Open( BookSide.Revision, "mimetype" ).ReadOnly );
+            Check( FixtureWindow.Session.Open( BookSide.Original, "original.html" ).ReadOnly );
+            Check( !FixtureWindow.Session.Open( BookSide.Revision, "book.opf" ).ReadOnly );
+            Check( FixtureWindow.Session.Open( BookSide.Revision, "mimetype" ).ReadOnly );
         } );
         Test( "Docking component preserves editor content and forwards shortcuts",
             () =>

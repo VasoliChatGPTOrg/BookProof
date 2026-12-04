@@ -20,7 +20,7 @@ internal sealed partial class GuiSuite
                 Execute( studio, command );
                 var profile = studio.Session.Project.Profile;
                 Check( profile.Ruleset == ruleset && profile.AllowedClasses.SetEquals( [ "custom-class" ] ) );
-                var path = Path.Combine( temp, $"{command}.bookproof" );
+                var path = Path.Combine( TempDirectory, $"{command}.bookproof" );
                 Pump( studio.SaveProjectToAsync( path ) );
                 var saved = Completed( ReviewProject.LoadAsync( path ) );
                 Check( saved.Profile.Ruleset == ruleset && saved.Profile.AllowedClasses.SetEquals( [ "custom-class" ] ) );
@@ -31,7 +31,7 @@ internal sealed partial class GuiSuite
         Test( "Validation presentation distinguishes every phase while retaining committed counts scope and pending draft details",
             () =>
         {
-            var check = new ValidationCheck( Version: 8, Findings: [
+            var check = new ValidationCheck( version: 8, findings: [
                 new( "Issues", "Error rule", "Problem", "book.xhtml", "Error" ),
                 new( "Issues", "Warning rule", "Problem", "book.xhtml", "Warning" )
             ] );
@@ -45,7 +45,7 @@ internal sealed partial class GuiSuite
             Check( stale.Detail.Contains( "Stale results; run Validation" ) && stale.Summary == "Stale results · run Validation" && stale.Global == "Validation stale" );
             var pending = ValidationStatusText.Describe( new( new(), true, false, false, 1, 1 ) );
             Check( pending.Global == "Validation pending" && pending.Stale && !pending.Detail.Contains( "errors" ) );
-            var failure = ValidationStatusText.Describe( new( new( Failure: "Inspector failed" ), true, false, false, 1, 1 ) );
+            var failure = ValidationStatusText.Describe( new( new( failure: "Inspector failed" ), true, false, false, 1, 1 ) );
             Check( failure.Global == "Validation failed" && failure.Detail.Contains( "Inspector failed" ) && !failure.Detail.Contains( "0 errors" ) );
             var empty = ValidationStatusText.Describe( new( new(), false, true, true, 0, 0 ) );
             Check( empty.Detail == "No revision validated." && empty.Global == "Validation: no revision" && !empty.Stale );

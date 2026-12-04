@@ -13,12 +13,12 @@ public sealed partial class StudioWindow
         var path = State.ActivePath;
         var buffer = ActiveBuffer;
         var scope = Session.BookFor( State.ActiveSide ) is { } book ? State.ScopeFor( State.ActiveSide, book ) : State.Scope;
-        var text = _pdfFocused
+        var text = PdfFocused
             ? DocumentStatusText.Pdf( Session.Project, _scan.PageCount, State.PdfView.NightColors )
             : path is null ? UiText.NoDocumentSelected : DocumentStatusText.Book( State.ActiveSide, path, buffer, State.Editor, scope );
 
         _status.ShowLanguage( EffectiveLanguage( element ) );
-        _status.ShowReviewed( State.Mode == WorkMode.Compare && _liveComparison is { } comparison ? ( Session.Project.Reviewed.Count, comparison.Changes.Count ) : null );
+        _status.ShowReviewed( State.Mode == WorkMode.Compare && LiveComparison is { } comparison ? ( Session.Project.Reviewed.Count, comparison.Changes.Count ) : null );
         if ( EffectiveLanguage( element ) is { Length: > 0 } language )
         {
             text = UiText.Format( UiText.TwoPartDetail, text, UiText.Format( UiText.StatusProofLanguage, language ) );
@@ -38,19 +38,19 @@ public sealed partial class StudioWindow
         {
             text = UiText.Format( UiText.TwoPartDetail, text, UiText.Format( UiText.RibbonDraftCount, drafts ) );
         }
-        if ( State.Mode == WorkMode.Compare && _liveComparison is not null )
+        if ( State.Mode == WorkMode.Compare && LiveComparison is not null )
         {
             text = UiText.Format( UiText.TwoPartDetail, text, UiText.Format( UiText.ReviewedCount, Session.Project.Reviewed.Count ) );
         }
         DocumentStatus.Text = text;
         Describe( DocumentStatus, text );
-        AutomationProperties.SetHelpText( DocumentStatus, DocumentStatusText.ComparisonHelp( State.Mode, _liveComparison is not null, _pdfFocused, State.Editor, buffer ) );
+        AutomationProperties.SetHelpText( DocumentStatus, DocumentStatusText.ComparisonHelp( State.Mode, LiveComparison is not null, PdfFocused, State.Editor, buffer ) );
         UpdateSourcePositionStatus( path, buffer );
     }
 
     private void RefreshDocumentCommands()
     {
-        Views.UpdateHeaders( Session, _pdfFocused );
+        Views.UpdateHeaders( Session, PdfFocused );
         UpdateDocumentTabStates();
         UpdateSourceDiagnostics();
         UpdateHistoryCommands();
@@ -65,7 +65,7 @@ public sealed partial class StudioWindow
     private void UpdateSourcePositionStatus( string? path, SourceBuffer? buffer )
     {
         SourcePositionStatus.IsVisible = false;
-        if ( _pdfFocused || State.Editor is not ( EditorView.Code or EditorView.Split ) || path is null ||
+        if ( PdfFocused || State.Editor is not ( EditorView.Code or EditorView.Split ) || path is null ||
             !Views[ State.ActiveSide ].Editors.TryGetValue( path, out var editor ) || Session.BookFor( State.ActiveSide ) is not { } book )
             return;
 

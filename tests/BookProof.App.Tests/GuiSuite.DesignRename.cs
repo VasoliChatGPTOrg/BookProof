@@ -43,7 +43,7 @@ internal sealed partial class GuiSuite
         {
             var studio = OpenRevision( ContentsBook() );
             var revision = Snapshot( studio.Session.Project.After! );
-            var path = Path.Combine( temp, "exported.bpdesign" );
+            var path = Path.Combine( TempDirectory, "exported.bpdesign" );
             string? offered = null;
             studio.Files.SavePath = ( name, pattern ) =>
             {

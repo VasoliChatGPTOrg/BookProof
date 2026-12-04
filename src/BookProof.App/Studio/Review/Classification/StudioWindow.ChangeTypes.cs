@@ -4,7 +4,7 @@ public sealed partial class StudioWindow
 {
     private readonly LatestOperation _changeTypesWork = new();
 
-    private string? ChangeTypesUnavailable() => _liveComparison is null ? UiText.ChangeTypesUnavailable :
+    private string? ChangeTypesUnavailable() => LiveComparison is null ? UiText.ChangeTypesUnavailable :
         !_analysis.IsComparisonCurrent( Session.Project ) ? UiText.ChangeTypesStale : null;
 
     private void RegisterChangeTypeCommands() => _commandRouter.Register( "change-types", ShowChangeTypesAsync, ChangeTypesUnavailable );
@@ -19,8 +19,8 @@ public sealed partial class StudioWindow
 
         var session = Session;
         var version = session.ChangeVersion;
-        var comparison = _liveComparison!;
-        bool Current() => work.IsCurrent && !_closed && ReferenceEquals( session, Session ) && session.ChangeVersion == version && ReferenceEquals( comparison, _liveComparison );
+        var comparison = LiveComparison!;
+        bool Current() => work.IsCurrent && !_closed && ReferenceEquals( session, Session ) && session.ChangeVersion == version && ReferenceEquals( comparison, LiveComparison );
         GlobalStatus.Text = UiText.AnalyzingChangeTypes;
         var report = await ComparisonClassifier.DescribeAsync( comparison, work.Token );
         if ( !Current() )

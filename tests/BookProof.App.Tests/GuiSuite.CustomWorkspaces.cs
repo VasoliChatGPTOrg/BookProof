@@ -14,7 +14,7 @@ internal sealed partial class GuiSuite
 
         // Export writes the open built-in workspace with the arrangement it has now; nothing in the project changes.
         Execute( studio, "workspace-review" );
-        var file = Path.Combine( temp, "review-desk.bpworkspace" );
+        var file = Path.Combine( TempDirectory, "review-desk.bpworkspace" );
         var suggested = ExportTo( studio, "workspace-export", file );
         var exported = CustomWorkspaceFile.Parse( File.ReadAllText( file ), _ => true ).Workspace;
         Check( suggested == FilePatterns.WorkspaceFileName( UiText.WorkspaceReviewTitle ) + "|" + FilePatterns.WorkspacePattern && exported is { Base: WorkspaceKind.Review, Layout: WorkspaceLayoutKind.Edit, Preset: not null } && exported.Preset.InspectorHidden == studio.State.InspectorHidden
@@ -65,7 +65,7 @@ internal sealed partial class GuiSuite
         SaveCapture( studio, "custom-workspace-ribbon.png" );
 
         // Exporting the open custom workspace keeps its own tab and the unknown command exactly.
-        var again = Path.Combine( temp, "desk-again.bpworkspace" );
+        var again = Path.Combine( TempDirectory, "desk-again.bpworkspace" );
         studio.Files.SavePath = ( _, _ ) => Task.FromResult<string?>( again );
         Execute( studio, "workspace-export" );
         var round = CustomWorkspaceFile.Parse( File.ReadAllText( again ), _ => true ).Workspace;

@@ -188,7 +188,7 @@ internal sealed partial class GuiSuite
             floating.Height = 410;
             studio.UpdateLayout();
             Execute( studio, "layout-save" );
-            var path = Path.Combine( temp, "project-docking-state.bookproof" );
+            var path = Path.Combine( TempDirectory, "project-docking-state.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             Execute( studio, "layout-reset" );
             Check( !studio.ToolDock.IsFloating( "find" ) && !studio.ToolDock.IsHidden( "inspector" ) && studio.ToolDock.RegionFor( "validation" ) == DockRegion.Bottom );
@@ -323,8 +323,8 @@ internal sealed partial class GuiSuite
             Pump( first.ReplaceDocumentSourceAsync( "book.xhtml", first.GetDocumentSource( "book.xhtml" ).Replace( "judgement", "first-project-needle" ) ) );
             var paths = new[]
             {
-                Path.Combine( temp, "find-first-project.bookproof" ),
-                Path.Combine( temp, "find-second-project.bookproof" )
+                Path.Combine( TempDirectory, "find-first-project.bookproof" ),
+                Path.Combine( TempDirectory, "find-second-project.bookproof" )
             };
             for ( var index = 0; index < paths.Length; index ++ )
             {
@@ -369,7 +369,7 @@ internal sealed partial class GuiSuite
             } );
             Execute( studio, "validation" );
             Check( problems.ItemCount > 0 && ReferenceEquals( content, studio.ToolDock.ContentFor( "validation" ) ) );
-            var path = Path.Combine( temp, "floating-shortcut-save.bookproof" );
+            var path = Path.Combine( TempDirectory, "floating-shortcut-save.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- floating shortcut save -->" );
@@ -394,7 +394,7 @@ internal sealed partial class GuiSuite
                         await gate.Task;
                         await project.SaveAsync( path );
                     };
-            var task = studio.SaveProjectToAsync( Path.Combine( temp, "floating-input-lock.bookproof" ) );
+            var task = studio.SaveProjectToAsync( Path.Combine( TempDirectory, "floating-input-lock.bookproof" ) );
             Check( !window.IsEnabled );
             Pump( studio.ChangeToolDockAsync( "hide", "find" ) );
             window.Close();
@@ -539,7 +539,7 @@ internal sealed partial class GuiSuite
             Pump( studio.ReorderDocumentTabAsync( new( BookSide.Original, "second.xhtml" ), 0 ) );
             var revision = studio.State.OpenDocuments[ BookSide.Revision ].ToArray();
             var original = studio.State.OpenDocuments[ BookSide.Original ].ToArray();
-            var path = Path.Combine( temp, "reordered-tabs.bookproof" );
+            var path = Path.Combine( TempDirectory, "reordered-tabs.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             Pump( studio.LoadProjectLiveAsync( path ) );
             Check( studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( revision ) && studio.State.OpenDocuments[ BookSide.Original ].SequenceEqual( original ) );
@@ -582,7 +582,7 @@ internal sealed partial class GuiSuite
             studio.Answers.CloseDocument = _ => Task.FromResult( ConfirmationChoice.Cancel );
             Pump( studio.CloseDocumentTabAsync( new( BookSide.Revision, "book.xhtml" ) ) );
             Check( buffer.Draft == draft && studio.State.OpenDocuments[ BookSide.Revision ].Contains( "book.xhtml" ) && sibling.Draft == "<invalid" );
-            var saved = Path.Combine( temp, "tab-close-save.bookproof" );
+            var saved = Path.Combine( TempDirectory, "tab-close-save.bookproof" );
             sibling.Discard();
             Pump( studio.SaveProjectToAsync( saved ) );
             studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- save failure stays open -->" );
@@ -628,7 +628,7 @@ internal sealed partial class GuiSuite
             studio.KeyRelease( Key.W, CommandKey, PhysicalKey.W, "w" );
             Pump( studio.DocumentTabActionTask );
             Check( studio.DocumentTabs.Items.Count == 0 && studio.State.ActivePath is null && studio.State.OpenDocuments[ BookSide.Revision ].Count == 0 && studio.Session.Project.After!.Resources.ContainsKey( "book.xhtml" ) && studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Any( text => text.Text!.Contains( "No document open" ) ) );
-            var path = Path.Combine( temp, "closed-document-view.bookproof" );
+            var path = Path.Combine( TempDirectory, "closed-document-view.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             Pump( studio.LoadProjectLiveAsync( path ) );
             Check( studio.DocumentTabs.Items.Count == 0 && studio.State.ActivePath is null );

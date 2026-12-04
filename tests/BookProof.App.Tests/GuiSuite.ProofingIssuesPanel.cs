@@ -42,7 +42,7 @@ internal sealed partial class GuiSuite
 
         Pump( studio.ChangeToolDockAsync( "float", "issues" ) );
         Check( dock.IsFloating( "issues" ) && list.SelectedItem == choice );
-        var path = Path.Combine( temp, "proofing-panel.bookproof" );
+        var path = Path.Combine( TempDirectory, "proofing-panel.bookproof" );
         Pump( studio.SaveProjectToAsync( path ) );
         Pump( studio.LoadProjectLiveAsync( path ) );
         Check( studio.ToolDock!.IsFloating( "issues" ) );

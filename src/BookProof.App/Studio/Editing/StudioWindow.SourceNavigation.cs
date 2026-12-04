@@ -13,7 +13,7 @@ public sealed partial class StudioWindow
     private string? SourceNavigationUnavailable( string command )
     {
         var book = Session.BookFor( State.ActiveSide );
-        if ( _pdfFocused || book is null || State.ActivePath is null || State.Editor == EditorView.Design || !Views[ State.ActiveSide ].Editors.ContainsKey( State.ActivePath! ) )
+        if ( PdfFocused || book is null || State.ActivePath is null || State.Editor == EditorView.Design || !Views[ State.ActiveSide ].Editors.ContainsKey( State.ActivePath! ) )
             return UiText.UseCodeOrSplitInATextualBookResource;
         var resource = book.FindResource( State.ActivePath );
         if ( resource is null )

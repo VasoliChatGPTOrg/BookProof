@@ -77,7 +77,7 @@ public sealed partial class StudioWindow
             State.PresentationFor( State.ActiveSide ).FitToPane = true;
             await RefreshLiveAsync();
         },
-            () => State.ActivePath is null || _pdfFocused ? UiText.NoDocumentSelected : null );
+            () => State.ActivePath is null || PdfFocused ? UiText.NoDocumentSelected : null );
         _commandRouter.Register( "toggle-page-markers", async () =>
         {
             State.PageBreaks = State.PageBreaks == PageBreakDisplay.Hidden ? PageBreakDisplay.Zigzag : PageBreakDisplay.Hidden;
@@ -126,7 +126,7 @@ public sealed partial class StudioWindow
     {
         return gap.Eligibility switch
         {
-            RibbonEligibility.Book => _pdfFocused || Session.BookFor( State.ActiveSide ) is null ? UiText.NoBookSelected : null,
+            RibbonEligibility.Book => PdfFocused || Session.BookFor( State.ActiveSide ) is null ? UiText.NoBookSelected : null,
             RibbonEligibility.Revision => RevisionUnavailable(),
             RibbonEligibility.Comparison => gap.Id is "skip-change" or "mark-unresolved" ? VisibleChangeUnavailable() : ComparisonContentUnavailable(),
             RibbonEligibility.Editable => ContentEditingUnavailable(),

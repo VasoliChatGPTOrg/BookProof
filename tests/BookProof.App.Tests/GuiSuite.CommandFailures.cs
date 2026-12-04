@@ -22,7 +22,7 @@ internal sealed partial class GuiSuite
         Test( "Expected command failures use localized command context without producing a crash report",
             () =>
         {
-            using var reports = new CommandFailureReports( temp );
+            using var reports = new CommandFailureReports( TempDirectory );
             var previous = CultureInfo.CurrentUICulture;
             try
             {
@@ -64,7 +64,7 @@ internal sealed partial class GuiSuite
         Test( "Unexpected command exceptions write complete nonfatal crash reports and expose their location instead of a raw message",
             () =>
         {
-            using var reports = new CommandFailureReports( temp );
+            using var reports = new CommandFailureReports( TempDirectory );
             var studio = FailureWorkspace( reports );
             foreach ( var error in new Exception[]
             {
@@ -105,7 +105,7 @@ internal sealed partial class GuiSuite
         Test( "A failure after the first await of an event handler reaches the failure report and status instead of the dispatcher",
             () =>
         {
-            using var reports = new CommandFailureReports( temp );
+            using var reports = new CommandFailureReports( TempDirectory );
             var studio = FailureWorkspace( reports );
             var dialog = Track( new EventFailureDialog() );
             var showing = dialog.ShowDialog( studio );
@@ -138,7 +138,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             const string origin = "Workspace operation: Repeated fixture";
-            using var reports = new CommandFailureReports( Path.Combine( temp, "repeated-errors" ) );
+            using var reports = new CommandFailureReports( Path.Combine( TempDirectory, "repeated-errors" ) );
             static Exception Thrown( string message )
             {
                 try
@@ -179,7 +179,7 @@ internal sealed partial class GuiSuite
         Test( "Canceled commands preserve status books and command availability without reporting failure",
             () =>
         {
-            using var reports = new CommandFailureReports( temp );
+            using var reports = new CommandFailureReports( TempDirectory );
             var studio = FailureWorkspace( reports );
             studio.GlobalStatus.Text = "Fixture status before cancellation";
             var version = studio.Session.ChangeVersion;

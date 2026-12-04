@@ -99,7 +99,7 @@ public sealed partial class StudioWindow
             }
         }
 
-        Views.UpdateHeaders( Session, _pdfFocused );
+        Views.UpdateHeaders( Session, PdfFocused );
         UpdateDocumentTabStates();
         UpdateZoomStatus();
         UpdateHistoryCommands();
@@ -533,7 +533,7 @@ public sealed partial class StudioWindow
     private async Task ShowFileBlockCoreAsync( string reason )
     {
         GlobalStatus.Text = reason;
-        if ( _openingFileBlock.Suppressed || _executing && _commandRouter.CurrentId != "show-blocking-error" || _closed || FileWriteInProgress )
+        if ( _openingFileBlock.Suppressed || CommandExecuting && _commandRouter.CurrentId != "show-blocking-error" || _closed || FileWriteInProgress )
             return;
         var opening = _openingFileBlock.Enter();
         var session = Session;

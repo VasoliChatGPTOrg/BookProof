@@ -147,16 +147,16 @@ public sealed partial class StudioWindow
         options.Items.Add( settings );
         options.Opening += ( _, _ ) => settings.IsEnabled = CommandUnavailable( UniformTypographySettingsCommand ) is null;
 
-        void Show()
+        void UpdateUniformToggle()
         {
             var on = ActiveUniformComparison is not null;
             uniform.Classes.Set( "locked", on );
             uniform.IsEnabled = CommandUnavailable( UniformTypographyCommand ) is null;
             ToolTip.SetTip( uniform, UiText.Format( UiText.TwoPartDetail, UiText.UniformTypography, on ? UiText.CommandStateOn : UiText.CommandStateOff ) );
         }
-        _dividerUniformUpdates.Add( Show );
-        Views.Register( () => _dividerUniformUpdates.Remove( Show ) );
-        Show();
+        _dividerUniformUpdates.Add( UpdateUniformToggle );
+        Views.Register( () => _dividerUniformUpdates.Remove( UpdateUniformToggle ) );
+        UpdateUniformToggle();
         return uniform;
     }
 
@@ -191,7 +191,7 @@ public sealed partial class StudioWindow
         ToolTip.SetTip( locked, isLocked ? UiText.LockedSynchronizationFollowNavigation : UiText.ManualSynchronizationKeepIndependentPositions );
     }
 
-    private SyncPanes ActiveSyncPane => _pdfFocused ? SyncPanes.Pdf : PaneFor( State.ActiveSide );
+    private SyncPanes ActiveSyncPane => PdfFocused ? SyncPanes.Pdf : PaneFor( State.ActiveSide );
 
     private void SelectSyncGroup( SyncPanes group )
     {
@@ -588,7 +588,7 @@ public sealed partial class StudioWindow
         if ( State.ActiveSide == side )
         {
             State.ActivePath = path;
-            if ( !_pdfFocused )
+            if ( !PdfFocused )
             {
                 State.Editor = view.Editor ?? EditorView.Design;
             }

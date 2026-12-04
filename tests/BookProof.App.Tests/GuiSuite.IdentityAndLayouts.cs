@@ -45,7 +45,7 @@ internal sealed partial class GuiSuite
             studio.ActivateBookSource( BookSide.Original, "book.xhtml" );
             Pump( studio.RefreshLiveAsync() );
             Check( Tabs( studio ).SequenceEqual( new[] { "second.xhtml", "book.xhtml" } ) );
-            var path = Path.Combine( temp, "versioned-open-documents.bookproof" );
+            var path = Path.Combine( TempDirectory, "versioned-open-documents.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             studio.CloseTestSession();
             var reopened = OpenStudio( "edit" );
@@ -283,8 +283,8 @@ internal sealed partial class GuiSuite
                 Pump( studio.ExecuteAsync( command ) );
             }
 
-            var project = Path.Combine( temp, "decoration-isolation.bookproof" );
-            var epub = Path.Combine( temp, "decoration-isolation.epub" );
+            var project = Path.Combine( TempDirectory, "decoration-isolation.bookproof" );
+            var epub = Path.Combine( TempDirectory, "decoration-isolation.epub" );
             Pump( studio.SaveProjectToAsync( project ) );
             Pump( studio.ExportRevisionToAsync( epub ) );
             var opening = ReviewProject.LoadAsync( project );
@@ -425,7 +425,7 @@ internal sealed partial class GuiSuite
             Check( list.ItemCount > 0 && studio.Session.Project.Options.IncludeHidden );
             Execute( studio, "ignore-whitespace", "ignore-soft-hyphens" );
             var expected = studio.Session.Project.Options;
-            var path = Path.Combine( temp, "comparison-normalization.bookproof" );
+            var path = Path.Combine( TempDirectory, "comparison-normalization.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             studio.CloseTestSession();
             var reopened = OpenStudio( "edit" );
@@ -645,7 +645,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "layout-pdf" );
             Check( !studio.State.InspectorHidden && studio.State.InspectorPinned && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Editor == EditorView.Code && studio.State.ThreeWayPaneWeights.SequenceEqual( new[] { .25, .45, .3 } ) && host.RowDefinitions[ StudioWindow.DocumentToolRow ].Height.Value == 210 && studio.State.PdfView.Zoom == zoom && studio.State.PdfView.NightColors && studio.Session.Project.PdfPage == page && studio.Session.Project.PdfContent.SequenceEqual( bytes ),
                 $"PDF restored hidden={studio.State.InspectorHidden}, pinned={studio.State.InspectorPinned}, source={studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Editor}, weights={string.Join( ",", studio.State.ThreeWayPaneWeights )}, tools={host.RowDefinitions[ StudioWindow.DocumentToolRow ].Height.Value}, zoom={studio.State.PdfView.Zoom}, night={studio.State.PdfView.NightColors}, page={studio.Session.Project.PdfPage}/{page}" );
-            var path = Path.Combine( temp, "saved-workspace-layout.bookproof" );
+            var path = Path.Combine( TempDirectory, "saved-workspace-layout.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             studio.CloseTestSession();
             var reopened = OpenStudio( "edit" );

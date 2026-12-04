@@ -15,7 +15,7 @@ internal sealed partial class GuiSuite
         Test( "Constructing a preference store reads nothing and its first load runs off the calling thread",
             () =>
         {
-            var path = Path.Combine( temp, "first-load.json" );
+            var path = Path.Combine( TempDirectory, "first-load.json" );
             int? loadingThread = null;
             var store = new PreferenceStore<string[]>( path, [], normalize: value =>
             {
@@ -32,8 +32,8 @@ internal sealed partial class GuiSuite
         {
             using var entered = new ManualResetEventSlim();
             using var release = new ManualResetEventSlim();
-            var held = new PreferenceStore<string[]>( Path.Combine( temp, "held.json" ), [] );
-            var other = new PreferenceStore<string[]>( Path.Combine( temp, "other.json" ), [] );
+            var held = new PreferenceStore<string[]>( Path.Combine( TempDirectory, "held.json" ), [] );
+            var other = new PreferenceStore<string[]>( Path.Combine( TempDirectory, "other.json" ), [] );
             var holding = held.UpdateAsync( value =>
             {
                 entered.Set();
@@ -53,7 +53,7 @@ internal sealed partial class GuiSuite
 
     private void CheckPreferenceFallbacks()
     {
-        var directory = Path.Combine( temp, "preference-fallbacks" );
+        var directory = Path.Combine( TempDirectory, "preference-fallbacks" );
         foreach ( var ( state, content ) in new[]
         {
             ( "missing", ( string? ) null ), ( "damaged", "{ not json" ), ( "refused", "42" )

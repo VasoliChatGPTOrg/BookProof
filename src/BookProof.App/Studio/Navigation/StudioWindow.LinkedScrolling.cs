@@ -42,7 +42,7 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = State.IsSplitScrollLinked( State.ActiveSide ) ? UiText.CodeAndDesignScrollingLinkedForThisSource : UiText.CodeAndDesignScrollIndependentlyForThisSource;
     }
 
-    private string? SplitScrollingUnavailable() => _pdfFocused || State.ActivePath is not { } path || !HasSplit( State.ActiveSide, path ) ? UiText.UseSplitInABookSourceToLinkIts : null;
+    private string? SplitScrollingUnavailable() => PdfFocused || State.ActivePath is not { } path || !HasSplit( State.ActiveSide, path ) ? UiText.UseSplitInABookSourceToLinkIts : null;
 
     private void FollowSplitViewport( ReadingPosition reading, EditorView from )
     {
@@ -75,7 +75,7 @@ public sealed partial class StudioWindow
     private bool CanFollowSplitViewport( DocumentLocation location )
     {
         var side = location.Side;
-        if ( _rendering.Suppressed || _restoringLocations.Suppressed || _capturingWorkspaceReading.Suppressed || _closed || FileWriteInProgress || _pdfFocused || State.ActiveSide != side || !State.IsSplitScrollLinked( side ) || !HasSplit( side, location.Path ) )
+        if ( _rendering.Suppressed || _restoringLocations.Suppressed || _capturingWorkspaceReading.Suppressed || _closed || FileWriteInProgress || PdfFocused || State.ActiveSide != side || !State.IsSplitScrollLinked( side ) || !HasSplit( side, location.Path ) )
             return false;
         if ( !SelectedChangeTask.IsCompleted && _changeWork.IsRunning )
             return false;

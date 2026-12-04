@@ -164,7 +164,7 @@ internal sealed partial class GuiSuite
         studio.Session.UpdateDraft( other, other.Baseline );
         Execute( studio, "apply-drafts", "view-split" );
         Check( studio.Session.Project.After!.GetDocumentSource( buffer.Path ) == result && Preserved( original, originalBytes ) );
-        var path = Path.Combine( temp, "typography.bookproof" );
+        var path = Path.Combine( TempDirectory, "typography.bookproof" );
         Pump( studio.SaveProjectToAsync( path ) );
         var saved = Completed( ReviewProject.LoadAsync( path ) ).Workspace.TypographyCorrections;
         Check( saved.Language == "sr-Latn" && saved.BindWords && saved.NonbreakingWords.SequenceEqual( new[] { "u" } ) );

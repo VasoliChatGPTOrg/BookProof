@@ -358,7 +358,7 @@ internal sealed partial class GuiSuite
         {
             var ( studio, lead ) = OpenWithUserStyle( "Lead" );
             var baseline = Snapshot( studio.Session.Project.After! );
-            var path = Path.Combine( temp, "styles" + StyleLibrary.FileExtension );
+            var path = Path.Combine( TempDirectory, "styles" + StyleLibrary.FileExtension );
             File.Delete( path );
             IReadOnlyList<NamedStyle>? offered = null;
             studio.DialogAnswers.StyleExport = styles =>
@@ -397,7 +397,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var ( studio, lead ) = OpenWithUserStyle( "Lead" );
-            var path = Path.Combine( temp, "import" + StyleLibrary.FileExtension );
+            var path = Path.Combine( TempDirectory, "import" + StyleLibrary.FileExtension );
             var changed = lead with
             {
                 Properties = new()

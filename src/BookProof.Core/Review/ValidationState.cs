@@ -28,20 +28,20 @@ public sealed class ValidationCheck
     public string? Failure { get; }
     public ValidationReportSnapshot? Report { get; }
 
-    public ValidationCheck( bool AuditsOriginal = false,
-        string? Profile = null,
-        long Version = UnvalidatedVersion,
-        IEnumerable<InspectionRow>? Findings = null,
-        string? Failure = null,
-        ValidationReportSnapshot? Report = null )
+    public ValidationCheck( bool auditsOriginal = false,
+        string? profile = null,
+        long version = UnvalidatedVersion,
+        IEnumerable<InspectionRow>? findings = null,
+        string? failure = null,
+        ValidationReportSnapshot? report = null )
     {
-        this.AuditsOriginal = AuditsOriginal;
-        this.Profile = Profile;
-        this.Version = Version;
-        Issues = Findings?.ToImmutableArray() ?? [];
+        AuditsOriginal = auditsOriginal;
+        Profile = profile;
+        Version = version;
+        Issues = findings?.ToImmutableArray() ?? [];
         Counts = FindingCounts.For( Issues );
-        this.Failure = Failure;
-        this.Report = Report;
+        Failure = failure;
+        Report = report;
     }
 
     public bool BlocksExport( ValidationProfile profile ) => Failure is not null || profile.BlockExportOnErrors && Counts.Errors > 0;

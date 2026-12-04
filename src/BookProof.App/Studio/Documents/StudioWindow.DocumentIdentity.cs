@@ -143,7 +143,7 @@ public sealed partial class StudioWindow
                 file.Name = $"Studio{side}SourceFile";
                 roleText.Name = $"Studio{side}SourceRole";
                 Views[ side ].Header = new( heading, bookName, file, roleText, icon.Child as Avalonia.Controls.Shapes.Path );
-                Views.UpdateHeaders( Session, _pdfFocused );
+                Views.UpdateHeaders( Session, PdfFocused );
             }
             else
             {
@@ -152,7 +152,7 @@ public sealed partial class StudioWindow
                 {
                     heading.Name = "StudioPdfSourceHeader";
                     heading.Classes.Add( "studio-read-only" );
-                    heading.Classes.Set( "studio-active-source", _pdfFocused );
+                    heading.Classes.Set( "studio-active-source", PdfFocused );
                     Views.PdfHeader = heading;
                 }
             }

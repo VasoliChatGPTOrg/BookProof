@@ -7,7 +7,7 @@ internal sealed partial class GuiSuite
     {
         var studio = OpenStudio();
         Execute( studio, "sync-manual" );
-        var source = File.ReadAllText( Path.Combine( root, "samples/original.html" ) ).Replace( "aria-label=\"2\"", "aria-label=\"ii\"" );
+        var source = File.ReadAllText( Path.Combine( _repositoryRoot, "samples/original.html" ) ).Replace( "aria-label=\"2\"", "aria-label=\"ii\"" );
         Pump( studio.LoadBookAsync( BookSide.Original, Task.Run( () => Book.LoadBytesAsync( "roman.html", System.Text.Encoding.UTF8.GetBytes( source ) ) ).GetAwaiter().GetResult() ) );
         Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
         return studio;
@@ -596,7 +596,7 @@ internal sealed partial class GuiSuite
             Check( two[ 0 ] > .5 && three[ 0 ] > 1d / 3 );
             Execute( studio, "focus-inspector", "hide-inspector", "continuous" );
             Check( studio.State.ThreeWayPaneWeights.SequenceEqual( three ) );
-            var path = Path.Combine( temp, "source-columns.bookproof" );
+            var path = Path.Combine( TempDirectory, "source-columns.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             Execute( studio, "balance-source-columns", "focus-inspector" );
             Pump( studio.LoadProjectLiveAsync( path ) );
@@ -741,7 +741,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "current-html" );
             Check( studio.State.ActivePath == "nav.xhtml" );
             Execute( studio, "entire-epub" );
-            var path = Path.Combine( temp, "auxiliary-navigation.bookproof" );
+            var path = Path.Combine( TempDirectory, "auxiliary-navigation.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             Pump( studio.LoadProjectLiveAsync( path ) );
             studio.UpdateLayout();

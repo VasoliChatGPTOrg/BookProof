@@ -23,9 +23,9 @@ public static class OcrFindings
 
     private static string Excerpt( string source, int offset, int length )
     {
-        const int ContextCharacters = 12;
-        var first = Math.Max( offset - ContextCharacters, 0 );
-        var last = Math.Min( offset + length + ContextCharacters, source.Length );
+        const int contextCharacters = 12;
+        var first = Math.Max( offset - contextCharacters, 0 );
+        var last = Math.Min( offset + length + contextCharacters, source.Length );
         return source[ first .. last ].Replace( "\r", "", StringComparison.Ordinal ).Replace( '\n', '↵' );
     }
 }

@@ -91,7 +91,7 @@ internal sealed partial class GuiSuite
             var buffer = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "Large paragraph 1999 ", "Edited large paragraph 1999 ", StringComparison.Ordinal ) );
             Execute( studio, "apply-drafts" );
-            Pump( studio.SaveProjectToAsync( Path.Combine( temp, "large-work.bookproof" ) ) );
+            Pump( studio.SaveProjectToAsync( Path.Combine( TempDirectory, "large-work.bookproof" ) ) );
             var save = watch.Elapsed;
             Check( !buffer.Modified && studio.Session.Project.After!.GetDocumentSource( "second.xhtml" ).Contains( "Edited large paragraph 1999", StringComparison.Ordinal ),
                 "The large edit was not applied" );

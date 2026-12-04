@@ -19,7 +19,7 @@ public sealed partial class StudioWindow
     private bool _pdfRetired;
     private readonly SuppressionScope _restoringPdf = new();
 
-    private bool _pdfFocused
+    private bool PdfFocused
     {
         get => State.PdfFocused;
         set => State.PdfFocused = value;
@@ -233,12 +233,12 @@ public sealed partial class StudioWindow
             _syncScroll.Stop( continuous.Viewport );
         }
 
-        if ( !_pdfFocused )
+        if ( !PdfFocused )
         {
             CancelSynchronization();
         }
 
-        _pdfFocused = true;
+        PdfFocused = true;
         UpdateDocumentStatus();
         UpdateEditorContext();
         UpdateStyleInspector();
@@ -249,7 +249,7 @@ public sealed partial class StudioWindow
         var book = Session.BookFor( side );
         if ( book is null )
             return;
-        if ( _pdfFocused || State.ActiveSide != side )
+        if ( PdfFocused || State.ActiveSide != side )
         {
             CancelSynchronization();
         }
@@ -276,7 +276,7 @@ public sealed partial class StudioWindow
             SetWorkMode( WorkMode.Compare );
         }
 
-        _pdfFocused = false;
+        PdfFocused = false;
         State.ActiveSide = side;
         State.ActivePath = path;
         State.ActiveResources[ side ] = path;
@@ -390,7 +390,7 @@ public sealed partial class StudioWindow
         }
         QueuePositionStatus();
         UpdateSelectedChangeDetails();
-        if ( _pdfFocused )
+        if ( PdfFocused )
         {
             UpdateDocumentStatus();
         }
@@ -506,7 +506,7 @@ public sealed partial class StudioWindow
                 return null;
             }
         }
-        var projected = _liveChange is null ? null : _liveComparison?.Before.PageAt( _liveChange.BeforeStart );
+        var projected = _liveChange is null ? null : LiveComparison?.Before.PageAt( _liveChange.BeforeStart );
         return projected is null ? null : _liveBaselinePages.FirstOrDefault( p => p.Key == projected.Key );
     }
 
@@ -553,7 +553,7 @@ public sealed partial class StudioWindow
         label.Text = MappingDescription( marker, mapping );
         Describe( label, label.Text );
         QueuePositionStatus();
-        if ( !resolved.HasValue || resolved > _scan.PageCount || !allowNavigation || _pdfCalibrationKey is not null || !State.FollowPdf || !State.SyncScrolling || State.EffectiveSyncMode != SynchronizationMode.Locked || !State.EffectiveSyncGroup.HasFlag( SyncPanes.Pdf ) || !State.EffectiveSyncGroup.HasFlag( ActiveSyncPane ) || _pdfFocused || Session.Project.PdfPage == resolved )
+        if ( !resolved.HasValue || resolved > _scan.PageCount || !allowNavigation || _pdfCalibrationKey is not null || !State.FollowPdf || !State.SyncScrolling || State.EffectiveSyncMode != SynchronizationMode.Locked || !State.EffectiveSyncGroup.HasFlag( SyncPanes.Pdf ) || !State.EffectiveSyncGroup.HasFlag( ActiveSyncPane ) || PdfFocused || Session.Project.PdfPage == resolved )
             return;
         Session.ShowPdfPage( resolved.Value );
         try
@@ -586,7 +586,7 @@ public sealed partial class StudioWindow
         }
 
         ClearLivePdfData();
-        _pdfFocused = false;
+        PdfFocused = false;
         State.ThreeWay = false;
         State.OriginalReferenceHidden = false;
         State.PdfView = new();

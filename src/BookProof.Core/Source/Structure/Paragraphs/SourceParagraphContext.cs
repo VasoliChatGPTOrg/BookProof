@@ -52,9 +52,9 @@ public static partial class SourceParagraphKeys
             IsLast( elements, parent, block ) && XmlSpaces( source.AsSpan( block.End, parent.CloseStart - block.End ) ) )
             return ExitEmpty( source, parent, block, removeOwner: false, "" );
 
-        var item = block.Local == HtmlTags.ListItem ? block : block.Local == HtmlTags.Paragraph && parent.Local == HtmlTags.ListItem ? parent : null;
-        if ( item is not null )
-            return BreakListItem( source, elements, block, inline, caret, item, ct );
+        var listItem = block.Local == HtmlTags.ListItem ? block : block.Local == HtmlTags.Paragraph && parent.Local == HtmlTags.ListItem ? parent : null;
+        if ( listItem is not null )
+            return BreakListItem( source, elements, block, inline, caret, listItem, ct );
 
         if ( HtmlGrammar.Paragraphs.Contains( block.Local ) || block.Local is HtmlTags.DescriptionTerm or HtmlTags.DescriptionDetail )
         {

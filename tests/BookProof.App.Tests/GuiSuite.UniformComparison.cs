@@ -171,7 +171,7 @@ internal sealed partial class GuiSuite
         Check( studio.Session.Project.Reviewed.SequenceEqual( reviewed ) );
         Check( studio.State.EffectiveSyncMode == SynchronizationMode.Manual );
 
-        var projectPath = Path.Combine( temp, "uniform-comparison.bookproof" );
+        var projectPath = Path.Combine( TempDirectory, "uniform-comparison.bookproof" );
         Pump( studio.Session.Project.SaveAsync( projectPath ) );
         ClickCommandButton( studio, UniformToggle );
         Settle( studio );

@@ -176,7 +176,7 @@ internal sealed class TableOfContentsDialog : StudioDialog
         _list.SelectedIndex = selected;
         var blocked = rows.Select( ( row, index ) => ( Row: row, Index: index ) ).FirstOrDefault( entry => entry.Row.Blocking );
         _apply.IsEnabled = blocked.Row is null;
-        _problem.Text = blocked.Row is { } row ? UiText.Format( UiText.ContentsEntryProblem, blocked.Index + 1, row.Problem ) : "";
+        _problem.Text = blocked.Row is { } blockingRow ? UiText.Format( UiText.ContentsEntryProblem, blocked.Index + 1, blockingRow.Problem ) : "";
         _updating = false;
         ShowSelected();
     }

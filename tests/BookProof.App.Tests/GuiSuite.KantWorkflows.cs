@@ -170,7 +170,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Execute( studio, "view-code", "view-design" );
 
-            var export = Path.Combine( temp, "kant-edited.epub" );
+            var export = Path.Combine( TempDirectory, "kant-edited.epub" );
             var exporting = studio.ExportRevisionToAsync( export );
             PumpCorpus( () => exporting );
             var reopened = Completed( Book.LoadAsync( export ) );

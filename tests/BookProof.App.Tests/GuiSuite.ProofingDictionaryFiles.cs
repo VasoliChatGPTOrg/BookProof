@@ -9,7 +9,7 @@ internal sealed partial class GuiSuite
     {
         var studio = OpenRevision( LinkBook() );
         const string valid = """{"version":1,"language":"sr-Latn","terms":["čita","čita","knjiga"]}""";
-        var path = Path.Combine( temp, "serbian.bookproofdict" );
+        var path = Path.Combine( TempDirectory, "serbian.bookproofdict" );
         var encoding = Encoding.Unicode;
         studio.Files.Pick = ( _, patterns ) => Task.FromResult<string?>( patterns.Contains( "*.bookproofdict" ) ? path : null );
         studio.State.ProjectDictionary.Add( ProofingTerm.Create( "sr-Latn", "knjiga" ) );
@@ -38,7 +38,7 @@ internal sealed partial class GuiSuite
         var ( personal, add ) = OpenTextDialog<ProofingTermDialog>( studio, "add-personal-word" );
         InvokeTextDialogButton( personal, UiText.Apply, add );
         studio.State.ProjectDictionary.AddRange( [ ProofingTerm.Create( "sr-Latn", "čita" ), ProofingTerm.Create( "sr-Cyrl", "књига" ) ] );
-        var path = Path.Combine( temp, "export.bookproofdict" );
+        var path = Path.Combine( TempDirectory, "export.bookproofdict" );
         File.WriteAllText( path, "previous contents" );
         studio.Files.SavePath = ( _, _ ) => Task.FromResult<string?>( null );
         Choose();

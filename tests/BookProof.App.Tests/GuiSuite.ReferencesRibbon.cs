@@ -103,7 +103,7 @@ internal sealed partial class GuiSuite
         Check( studio.State.Mode == WorkMode.Edit && !compare.IsVisible && studio.GlobalStatus.Text == UiText.ComparisonNeedsAnOriginal, "A cancelled choice left the editing workspace: " + studio.GlobalStatus.Text );
         Check( studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && Preserved( studio.Session.Project.After!, revision ), "Cancelling the source choice touched the draft or the book" );
 
-        var original = Path.Combine( root, "samples/original.html" );
+        var original = Path.Combine( _repositoryRoot, "samples/original.html" );
         studio.Files.Pick = ( _, _ ) => Task.FromResult<string?>( original );
         Execute( studio, "mode-compare" );
         Pump( studio.RefreshLiveAsync() );

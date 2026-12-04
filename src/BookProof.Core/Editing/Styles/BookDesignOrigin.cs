@@ -9,7 +9,7 @@ namespace Vipl.BookProof.Core;
 /// </summary>
 public static class BookDesignOrigin
 {
-    private const string Format = "BookProof design origin v1";
+    private const string SnapshotFormat = "BookProof design origin v1";
     private const string Stem = "Styles/bookproof-design-origin";
     private const string ManifestIdStem = "bookproof-design-origin";
 
@@ -29,7 +29,7 @@ public static class BookDesignOrigin
             ? book.AllDocuments.Where( document => Book.LocalStylesheetPaths( document.Dom, document.Path ).Contains( managed, StringComparer.Ordinal ) ).Select( document => document.Path )
             : [];
         var palette = BookPalette.StylesheetPath( book );
-        var snapshot = new Snapshot( Format,
+        var snapshot = new Snapshot( SnapshotFormat,
             managed,
             exists ? Convert.ToBase64String( managedBytes.AsSpan() ) : null,
             [ .. linked ],
@@ -76,11 +76,11 @@ public static class BookDesignOrigin
 
     private static ( string Path, Snapshot Snapshot )? Read( Book book )
     {
-        foreach ( var ( path, bytes ) in BookAssets.JsonCatalogs( book, "{\"Format\":\"" + Format + "\"," ) )
+        foreach ( var ( path, bytes ) in BookAssets.JsonCatalogs( book, "{\"Format\":\"" + SnapshotFormat + "\"," ) )
         {
             try
             {
-                if ( JsonSerializer.Deserialize<Snapshot>( bytes.AsSpan() ) is { Format: Format, ManagedPath: not null, LinkedDocuments.IsDefault: false } snapshot )
+                if ( JsonSerializer.Deserialize<Snapshot>( bytes.AsSpan() ) is { Format: SnapshotFormat, ManagedPath: not null, LinkedDocuments.IsDefault: false } snapshot )
                     return ( path, snapshot );
             }
             catch ( Exception error ) when ( error is JsonException or FormatException )

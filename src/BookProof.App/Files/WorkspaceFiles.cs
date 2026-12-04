@@ -45,8 +45,8 @@ internal sealed class WorkspaceFiles( PdfCacheOptions pdf )
 
     private void ValidatePdfSize( long length )
     {
-        const long BytesPerMiB = 1024 * 1024;
-        if ( length > pdf.MaximumInputMiB * BytesPerMiB )
+        const long bytesPerMiB = 1024 * 1024;
+        if ( length > pdf.MaximumInputMiB * bytesPerMiB )
         {
             throw new InvalidDataException( UiText.Format( UiText.PDFExceedsTheMiBLimit, pdf.MaximumInputMiB ) );
         }

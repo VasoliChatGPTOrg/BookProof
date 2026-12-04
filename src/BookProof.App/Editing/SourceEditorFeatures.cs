@@ -206,12 +206,12 @@ internal sealed class SourceEditorFeatures : IBackgroundRenderer, IDisposable
         {
             var caret = _editor.CaretOffset;
             var header = _analysis!.Folds.Where( fold => caret >= fold.HeaderOffset && caret <= fold.Offset ).OrderBy( fold => fold.Length ).FirstOrDefault();
-            var fold = header is null ? null : Manager.AllFoldings.FirstOrDefault( fold => fold.StartOffset == header.Offset );
-            fold ??= Manager.AllFoldings.Where( fold => _editor.Document.GetLineByOffset( fold.StartOffset ).LineNumber == _editor.TextArea.Caret.Line ).OrderBy( fold => fold.EndOffset - fold.StartOffset ).FirstOrDefault()
+            var caretFold = header is null ? null : Manager.AllFoldings.FirstOrDefault( fold => fold.StartOffset == header.Offset );
+            caretFold ??= Manager.AllFoldings.Where( fold => _editor.Document.GetLineByOffset( fold.StartOffset ).LineNumber == _editor.TextArea.Caret.Line ).OrderBy( fold => fold.EndOffset - fold.StartOffset ).FirstOrDefault()
                 ?? Manager.AllFoldings.Where( fold => caret >= fold.StartOffset && caret <= fold.EndOffset ).OrderBy( fold => fold.EndOffset - fold.StartOffset ).FirstOrDefault();
-            if ( fold is not null )
+            if ( caretFold is not null )
             {
-                fold.IsFolded = !fold.IsFolded;
+                caretFold.IsFolded = !caretFold.IsFolded;
             }
         }
         else

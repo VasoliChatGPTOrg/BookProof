@@ -232,25 +232,25 @@ NAPOMENA REVIZIJE
   <data name="InspectionRuleBrokenInternalLink" xml:space="preserve">
     <value>Neispravna interna veza</value>
   </data>
-  <data name="InspectionRuleCSSHidesContent" xml:space="preserve">
+  <data name="InspectionRuleCssHidesContent" xml:space="preserve">
     <value>CSS sakriva sadržaj</value>
   </data>
-  <data name="InspectionRuleCSSImport" xml:space="preserve">
+  <data name="InspectionRuleCssImport" xml:space="preserve">
     <value>CSS uvoz</value>
   </data>
-  <data name="InspectionRuleCSSParse" xml:space="preserve">
+  <data name="InspectionRuleCssParse" xml:space="preserve">
     <value>CSS raščlanjivanje</value>
   </data>
-  <data name="InspectionRuleDuplicateID" xml:space="preserve">
+  <data name="InspectionRuleDuplicateId" xml:space="preserve">
     <value>Dupli ID</value>
   </data>
   <data name="InspectionRuleEventHandler" xml:space="preserve">
     <value>Obrađivač događaja</value>
   </data>
-  <data name="InspectionRuleExecutableURL" xml:space="preserve">
+  <data name="InspectionRuleExecutableUrl" xml:space="preserve">
     <value>Izvršni URL</value>
   </data>
-  <data name="InspectionRuleExternalCSSResource" xml:space="preserve">
+  <data name="InspectionRuleExternalCssResource" xml:space="preserve">
     <value>Spoljni CSS resurs</value>
   </data>
   <data name="InspectionRuleExternalResource" xml:space="preserve">
@@ -271,7 +271,7 @@ NAPOMENA REVIZIJE
   <data name="InspectionRuleFootnoteTextChanged" xml:space="preserve">
     <value>Tekst fusnote je izmenjen</value>
   </data>
-  <data name="InspectionRuleGeneratedCSSContent" xml:space="preserve">
+  <data name="InspectionRuleGeneratedCssContent" xml:space="preserve">
     <value>Generisani CSS sadržaj</value>
   </data>
   <data name="InspectionRuleHiddenContent" xml:space="preserve">
@@ -292,7 +292,7 @@ NAPOMENA REVIZIJE
   <data name="InspectionRulePageContextChanged" xml:space="preserve">
     <value>Kontekst strane je izmenjen</value>
   </data>
-  <data name="InspectionRulePageIDMissing" xml:space="preserve">
+  <data name="InspectionRulePageIdMissing" xml:space="preserve">
     <value>Nedostaje ID strane</value>
   </data>
   <data name="InspectionRulePageLabelChanged" xml:space="preserve">
@@ -316,7 +316,7 @@ NAPOMENA REVIZIJE
   <data name="InspectionRuleUnapprovedAttribute" xml:space="preserve">
     <value>Neodobren atribut</value>
   </data>
-  <data name="InspectionRuleUnapprovedCSSProperty" xml:space="preserve">
+  <data name="InspectionRuleUnapprovedCssProperty" xml:space="preserve">
     <value>Neodobreno CSS svojstvo</value>
   </data>
   <data name="InspectionRuleUnapprovedClass" xml:space="preserve">
