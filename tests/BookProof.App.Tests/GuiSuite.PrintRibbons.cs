@@ -76,7 +76,9 @@ internal sealed partial class GuiSuite
                 command.Id + " is not disabled with its reason" );
         }
 
-        foreach ( var id in new[] { "print-export-pdf", "print-fit-page", "print-add-rule", "print-preflight" } )
+        // Issue #454 (Transform rules Text tab): Add rule opens the text rule editor now, so the CSS rules command stands for the
+        // rule kinds that still wait; 5d4d26fc (#442) checked Add rule here.
+        foreach ( var id in new[] { "print-export-pdf", "print-fit-page", "print-css-rules", "print-preflight" } )
         {
             var command = catalog.Single( entry => entry.Id == id );
             Check( studio.SearchCommandsFor( command.Title ).Any( match => match.Id == id && match.Category == UiText.PrintCategory && match.DisabledReason == command.Waiting ), id + " is not found by its title with its reason" );

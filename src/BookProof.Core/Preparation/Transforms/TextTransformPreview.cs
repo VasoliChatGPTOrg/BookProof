@@ -40,6 +40,32 @@ public sealed class TextTransformPreview
 
     public int TotalMatches => RuleSummaries.Sum( summary => summary.Matches );
 
+    /// <summary>The empty matches the rules counted and skipped, which a reviewer is told about but cannot accept.</summary>
+    public int EmptyMatches => RuleSummaries.Sum( summary => summary.EmptyMatches );
+
+    /// <summary>For each change, by number less one, the later changes that read the text it writes.</summary>
+    internal ImmutableArray<ImmutableArray<int>> Readers
+    {
+        get
+        {
+            if ( field.IsDefault )
+            {
+                var readers = Findings.Select( _ => new List<int>() ).ToArray();
+                foreach ( var finding in Findings )
+                {
+                    foreach ( var earlier in finding.DependsOn )
+                    {
+                        readers[ earlier - 1 ].Add( finding.Number );
+                    }
+                }
+
+                field = [ .. readers.Select( later => later.ToImmutableArray() ) ];
+            }
+
+            return field;
+        }
+    }
+
     internal TextTransformPreview( EditingSession? owner, TransformRuleSet rules, ImmutableArray<TextTransformResource> resources,
         ImmutableArray<TextTransformFinding> findings, ImmutableArray<Step> steps, ImmutableArray<string> written,
         ImmutableArray<TextTransformRuleSummary> summaries )

@@ -49,6 +49,8 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     public Task<TypographyPreview?> TypographyAsync( Window owner, TypographyDialogRequest request ) => Typography?.Invoke( request ) ?? _native.TypographyAsync( owner, request );
 
+    public Task<TransformRulesChoice?> TransformRulesAsync( Window owner, TransformRulesRequest request ) => _native.TransformRulesAsync( owner, request );
+
     public Func<HistoryOverview, Task<HistoryDirection?>>? History { get; set; }
 
     public Task<HistoryDirection?> HistoryAsync( Window owner, HistoryOverview overview ) => History?.Invoke( overview ) ?? _native.HistoryAsync( owner, overview );

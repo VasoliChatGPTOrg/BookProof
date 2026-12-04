@@ -272,10 +272,10 @@ settings stay in the inspector. Print offers the shared [Validation ribbon](#val
 | Preparation / Structure | `print-toc-detection` | Contents detection | Reveals and focuses the setting in the Print inspector | [#458](https://github.com/VasoliChatGPTOrg/BookProof/issues/458) |
 | Preparation / Structure | `print-first-image` | First image and alternative text | Stores the toggle in the project print profile; shown checked | [#453](https://github.com/VasoliChatGPTOrg/BookProof/issues/453) |
 | Preparation / Structure | `print-fake-margins` | Remove fake margins | Stores the toggle in the project print profile; shown checked | [#453](https://github.com/VasoliChatGPTOrg/BookProof/issues/453) |
-| Preparation / Transform | `print-text-rules` | Text transform rules | Unavailable: waits for the transform rule editor; the tooltip and status name the issue | [#454](https://github.com/VasoliChatGPTOrg/BookProof/issues/454) |
+| Preparation / Transform | `print-text-rules` | Text transform rules | Opens the ordered text rule editor with dry run, comparison and explicit apply | [#454](https://github.com/VasoliChatGPTOrg/BookProof/issues/454) |
 | Preparation / Transform | `print-css-rules` | CSS transform rules | placed again | #455 |
 | Preparation / Transform | `print-html-rules` | HTML transform rules | Unavailable: waits for the transform rule editor; the tooltip and status name the issue | [#456](https://github.com/VasoliChatGPTOrg/BookProof/issues/456) |
-| Preparation / Transform | `print-add-rule` | Add transform rule | Unavailable: waits for the transform rule editor; the tooltip and status name the issue | [#454](https://github.com/VasoliChatGPTOrg/BookProof/issues/454) |
+| Preparation / Transform | `print-add-rule` | Add transform rule | Opens the same editor with a new text rule | [#454](https://github.com/VasoliChatGPTOrg/BookProof/issues/454) |
 | Preparation / Transform | `print-all-rules` | All transform rules | Opens the category in the Print inspector | [#454](https://github.com/VasoliChatGPTOrg/BookProof/issues/454) |
 | Preparation / Review | `print-compare-changes` | Compare preparation changes | Unavailable: waits for the print engine; the tooltip and status name the issue | [#454](https://github.com/VasoliChatGPTOrg/BookProof/issues/454) |
 | Preparation / Review | `print-inspect-changes` | Inspect preparation changes | Unavailable: waits for the print engine; the tooltip and status name the issue | [#454](https://github.com/VasoliChatGPTOrg/BookProof/issues/454) |
@@ -363,8 +363,10 @@ catalog by name, alias, standard and typed size in millimeters or inches, lists 
 custom size in the profile's unit, stored portrait in whole micrometers. The input and output device pickers offer
 the devices of their role from the device profile catalog. A device sets the trim only while `profileSize` asks for a
 device-sized document, and never changes the sheet or the image resolution. Margin presets are a plain text field
-until their dialog exists (`print-margins` reveals that field); transform rules are counted but not yet edited, so
-`print-text-rules`, `print-css-rules`, `print-html-rules` and `print-add-rule` wait for the rule editor.
+until their dialog exists (`print-margins` reveals that field). The text rule editor can reorder literal and regex
+rules, scope them to documents, and preview exact changes with accept and reject controls. Apply commits accepted changes
+to the current revision in one undoable step. The editor keeps its rules in the open window. Project persistence, rule
+file import and export, and the CSS and HTML editors are still separate work.
 
 ## Print profile model
 

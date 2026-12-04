@@ -29,6 +29,12 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
         return await dialog.ShowDialog<TypographyPreview?>( owner );
     }
 
+    public async Task<TransformRulesChoice?> TransformRulesAsync( Window owner, TransformRulesRequest request )
+    {
+        using var dialog = new TransformRulesDialog( request );
+        return await dialog.ShowDialog<TransformRulesChoice?>( owner );
+    }
+
     public Task<HistoryDirection?> HistoryAsync( Window owner, HistoryOverview overview ) => new HistoryDialog( overview ).ShowDialog<HistoryDirection?>( owner );
 
     public Task<StyleUse?> StyleUsageAsync( Window owner, string title, IReadOnlyList<StyleUsageEntry> usage, string? selectedStyleId )

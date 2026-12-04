@@ -193,10 +193,7 @@ internal sealed partial class GuiSuite
             Find<ListBox>( dialog, "CitationInsertItems" ).SelectedIndex = 0;
             Find<ComboBox>( dialog, "CitationInsertLocatorType" ).SelectedIndex = 1;
             Find<TextBox>( dialog, "CitationInsertLocatorValue" ).Text = "12";
-            Dispatcher.UIThread.RunJobs();
-            dialog.UpdateLayout();
-            report.Add( dialog, "citation-insert-" + theme, "popup-or-dialog", theme );
-            InvokeTextDialogButton( dialog, UiText.Cancel, inserting );
+            CaptureAndCancel( report, dialog, inserting, "citation-insert-" + theme, theme );
         }
 
         studio.CloseTestSession();

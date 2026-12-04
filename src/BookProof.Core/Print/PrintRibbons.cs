@@ -24,6 +24,9 @@ public enum PrintRibbonAction
     /// <summary>Works on the whole profile: a preset, a profile file, a new profile, a copy, a size step or a reset.</summary>
     Profile,
 
+    /// <summary>Opens the transform rule editor at its text rules, or with a new text rule added.</summary>
+    Rules,
+
     /// <summary>Waits for a part of the application that does not exist yet; it is unavailable and says which part and issue.</summary>
     Unavailable
 }
@@ -88,7 +91,8 @@ public sealed record PrintRibbonLayout( PrintSettingGroup Group, ImmutableArray<
 /// <summary>
 /// The V17 print ribbons, one for each <see cref="PrintSettingGroup"/> in group order, and the commands they place. Every
 /// command that works on a setting names a registry key, so the ribbon edits the same profile values the settings inspector
-/// shows. A command that would need the print engine, its preview or the transform rule editor says that it waits for it.
+/// shows. A command that would need the print engine, its preview or a kind of transform rule the rule editor does not have
+/// yet says that it waits for it.
 /// </summary>
 public static class PrintRibbons
 {
@@ -161,10 +165,10 @@ public static class PrintRibbons
         Reveal( "print-page-break-rules", StructureIssue, "breakXpath" ),
         Toggle( "print-first-image", StructureIssue, "removeFirstImage" ),
         Toggle( "print-fake-margins", StructureIssue, "fakeMargins" ),
-        Waits( "print-text-rules", TextRulesIssue, PrintRibbonPrerequisite.RuleEditor ),
+        new( "print-text-rules", TextRulesIssue, PrintRibbonAction.Rules ),
         Waits( "print-css-rules", CssRulesIssue, PrintRibbonPrerequisite.RuleEditor ),
         Waits( "print-html-rules", HtmlRulesIssue, PrintRibbonPrerequisite.RuleEditor ),
-        Waits( "print-add-rule", TextRulesIssue, PrintRibbonPrerequisite.RuleEditor ),
+        new( "print-add-rule", TextRulesIssue, PrintRibbonAction.Rules ),
         Open( "print-all-rules", TextRulesIssue, PrintSettingCategory.TransformRules ),
         Waits( "print-compare-changes", TextRulesIssue, PrintRibbonPrerequisite.Engine ),
         Waits( "print-inspect-changes", TextRulesIssue, PrintRibbonPrerequisite.Engine ),

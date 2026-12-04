@@ -317,7 +317,7 @@ public sealed partial class StudioWindow
         {
             switch ( command.Binding.Action )
             {
-                case PrintRibbonAction.Profile:
+                case PrintRibbonAction.Profile or PrintRibbonAction.Rules:
                     continue;
                 case PrintRibbonAction.Unavailable:
                     // Nothing runs: the router refuses the command with the reason, which the status line shows.
@@ -337,5 +337,6 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "print-profile-new", () => StartPrintProfile( false ), RevisionUnavailable );
         _commandRouter.Register( "print-profile-duplicate", () => StartPrintProfile( true ), RevisionUnavailable );
         _commandRouter.Register( "print-profile-export", ExportPrintProfileAsync, RevisionUnavailable );
+        RegisterTransformRuleCommands();
     }
 }
