@@ -7,7 +7,8 @@ internal sealed record TypographyReplacement( int Start, int Length, string Text
 
 internal static class TypographyRules
 {
-    private sealed record Quotes( char DoubleOpen, char DoubleClose, char SingleOpen, char SingleClose );
+    /// <summary>The opening and closing double and single quotation marks of one convention.</summary>
+    internal sealed record Quotes( char DoubleOpen, char DoubleClose, char SingleOpen, char SingleClose );
 
     internal static IEnumerable<TypographyReplacement> Diacritics( string text )
     {
@@ -93,27 +94,26 @@ internal static class TypographyRules
         return !opened;
     }
 
-    private static Quotes QuoteCharacters( string language, QuoteConvention convention )
+    private static Quotes QuoteCharacters( string language, QuoteConvention convention ) => convention == QuoteConvention.LanguageDefault
+        ? LanguageQuotes( language ) ?? throw new InvalidDataException( ErrorText.SelectQuoteConvention )
+        : Marks( convention );
+
+    /// <summary>The quotation marks a language uses by default: English “…”, Serbian and German „…“, French «…»; null for any other language.</summary>
+    internal static Quotes? LanguageQuotes( string language ) => LanguageTag.NormalizeOrNull( language )?.Split( '-' )[ 0 ] switch
     {
-        if ( convention == QuoteConvention.LanguageDefault )
-        {
-            var primary = LanguageTag.Normalize( language ).Split( '-' )[ 0 ];
-            convention = primary switch
-            {
-                "en" => QuoteConvention.English,
-                "sr" or "de" => QuoteConvention.LowHigh,
-                "fr" => QuoteConvention.Guillemets,
-                _ => throw new InvalidDataException( ErrorText.SelectQuoteConvention )
-            };
-        }
-        return convention switch
-        {
-            QuoteConvention.English => new( '“', '”', '‘', '’' ),
-            QuoteConvention.LowHigh => new( '„', '“', '‚', '‘' ),
-            QuoteConvention.Guillemets => new( '«', '»', '‹', '›' ),
-            _ => throw new InvalidDataException( ErrorText.SelectQuoteConvention )
-        };
-    }
+        "en" => Marks( QuoteConvention.English ),
+        "sr" or "de" => Marks( QuoteConvention.LowHigh ),
+        "fr" => Marks( QuoteConvention.Guillemets ),
+        _ => null
+    };
+
+    private static Quotes Marks( QuoteConvention convention ) => convention switch
+    {
+        QuoteConvention.English => new( '“', '”', '‘', '’' ),
+        QuoteConvention.LowHigh => new( '„', '“', '‚', '‘' ),
+        QuoteConvention.Guillemets => new( '«', '»', '‹', '›' ),
+        _ => throw new InvalidDataException( ErrorText.SelectQuoteConvention )
+    };
 
     internal static IEnumerable<TypographyReplacement> NonbreakingWords( string text, ImmutableArray<string> words )
     {

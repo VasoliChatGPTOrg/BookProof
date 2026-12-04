@@ -60,6 +60,7 @@ public static class HtmlTags
     public const string Code = "code";
     public const string Keyboard = "kbd";
     public const string Sample = "samp";
+    public const string Variable = "var";
     public const string Abbr = "abbr";
     public const string Strikethrough = "s";
     public const string Underline = "u";

@@ -5,7 +5,8 @@ namespace Vipl.BookProof.Core;
 /// <summary>Author-text groups with one source range per decoded UTF-16 character; inline markup counts nothing.</summary>
 internal sealed record TypographyText( string Text, ImmutableArray<SourceTextRange> Origins, string Language )
 {
-    private sealed class Group( int block, string language )
+    /// <summary>Accumulates the decoded characters of consecutive text nodes in one block and language with their source ranges.</summary>
+    internal sealed class Group( int block, string language )
     {
         internal int Block { get; } = block;
         internal string Language { get; } = language;
