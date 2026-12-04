@@ -5568,6 +5568,15 @@ Revizija: {1}</value>
   <data name="EpubCheckUnavailable" xml:space="preserve">
     <value>EPUBCheck nije uključen u ovo izdanje. Interne provere BookProof-a nisu EPUBCheck i nikada ne prijavljuju njegov rezultat; pokrenite EPUBCheck zasebno pre objavljivanja.</value>
   </data>
+  <data name="CancelRunningValidation" xml:space="preserve">
+    <value>Otkaži validaciju u toku</value>
+  </data>
+  <data name="NoValidationRunning" xml:space="preserve">
+    <value>Nijedna validacija nije u toku.</value>
+  </data>
+  <data name="ValidationCanceled" xml:space="preserve">
+    <value>Validacija je otkazana · zadržan je poslednji završeni rezultat</value>
+  </data>
   <data name="RibbonAllIssues" xml:space="preserve">
     <value>Svi nalazi</value>
   </data>

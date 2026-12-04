@@ -300,6 +300,16 @@ public sealed partial class StudioWindow
 
             return;
         }
+        // Validation holds the command router while it runs, so its Cancel is handled here instead of waiting behind it.
+        if ( id == CancelValidationCommand )
+        {
+            if ( !CommandRefused( id ) )
+            {
+                CancelValidation();
+            }
+
+            return;
+        }
         if ( CommandExecuting )
             return;
         if ( PdfFocused && id is "view-code" or "view-split" or "view-design" or "pages" or "continuous" or "current-html" or "entire-epub" or "ruler" )

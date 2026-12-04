@@ -127,6 +127,7 @@ result; none of them stands in for another.
 | Group / control | Stable ID | Eligibility | Production owner | Status and issue |
 | --- | --- | --- | --- | --- |
 | Checks / Validate EPUB (internal checks of the committed revision) | `validation` | A revision is open | `StudioWindow.Review`, `Core/Review/ReviewAnalysis` | Implemented |
+| Checks / Cancel (the running validation; the last completed result stays with its own state) | `validation-cancel` | A validation is running | `StudioWindow.ValidationRibbon`, `Status/WorkProgress` | Implemented, #470 |
 | Checks / Validate source (syntax of the active source) | `validate-active-source` | A source is active | `StudioWindow.RibbonCommands` | Implemented, [#409](https://github.com/VasoliChatGPTOrg/BookProof/issues/409) |
 | Checks / Accessibility audit | `accessibility-audit` | A revision is open | `StudioWindow.AccessibilityAudit` | Implemented, [#468](https://github.com/VasoliChatGPTOrg/BookProof/issues/468) |
 | Checks / EPUBCheck | `validation-epubcheck` | Never: EPUBCheck is not included, and the command says so instead of reporting a result | `StudioWindow.ValidationRibbon` | Explicitly unavailable, [#151](https://github.com/VasoliChatGPTOrg/BookProof/issues/151) |

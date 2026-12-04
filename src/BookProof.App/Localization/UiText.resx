@@ -5568,6 +5568,15 @@ Revision: {1}</value>
   <data name="EpubCheckUnavailable" xml:space="preserve">
     <value>EPUBCheck is not included in this build. BookProof internal checks are not EPUBCheck and never report its result; run EPUBCheck separately before publishing.</value>
   </data>
+  <data name="CancelRunningValidation" xml:space="preserve">
+    <value>Cancel the running validation</value>
+  </data>
+  <data name="NoValidationRunning" xml:space="preserve">
+    <value>No validation is running.</value>
+  </data>
+  <data name="ValidationCanceled" xml:space="preserve">
+    <value>Validation canceled · the last completed result is kept</value>
+  </data>
   <data name="RibbonAllIssues" xml:space="preserve">
     <value>All issues</value>
   </data>

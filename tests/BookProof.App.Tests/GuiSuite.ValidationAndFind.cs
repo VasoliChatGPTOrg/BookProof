@@ -87,52 +87,42 @@ internal sealed partial class GuiSuite
             Check( list.ItemCount == 0 && ( ( TextBlock ) names.Find( "StudioProblemCounts" )! ).Text == "Validation failed · results unavailable" );
             Check( !problems.HasListedProblems && problems.Step( 1 ) is null && listed == 4, "With nothing listed there is nothing to step to" );
         } );
+        // Introduced by c55e95b0 "Separate analysis and operation ownership and bound committed history" (no issue cited):
+        // background analysis keeps replacement protected and validation and draft editing responsive. Issue #470 moved its
+        // blocking inspection into ValidationGate, which the validation cancel check shares.
         Test( "Background analysis protects replacement and leaves validation and draft editing responsive",
             () =>
         {
-            using var entered = new ManualResetEventSlim();
-            using var release = new ManualResetEventSlim();
-            var block = 0;
-            var analysis = new ReviewAnalysis( project =>
-                    {
-                        if ( Volatile.Read( ref block ) == 1 )
-                        {
-                            entered.Set();
-                            if ( !release.Wait( TimeSpan.FromSeconds( 20 ) ) )
-                            {
-                                throw new TimeoutException( "Validation was not released." );
-                            }
-                        }
-                        return ReviewAnalysis.Inspect( project );
-                    } );
+            using var gate = new ValidationGate();
+            var analysis = gate.Analysis;
             var studio = Track( new StudioWindow( ScriptedRuntime( analysis ), "edit" ) );
             studio.Show();
             Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
             Execute( studio, "view-code" );
-            Volatile.Write( ref block, 1 );
+            gate.Blocked = true;
             var replacement = studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) );
             try
             {
-                WaitForUi( () => entered.IsSet );
+                WaitForUi( () => gate.Entered.IsSet );
                 Check( !studio.DocumentHost.IsEffectivelyEnabled && !studio.LeftHost.IsEffectivelyEnabled && !studio.InspectorHost.IsEffectivelyEnabled );
             }
             finally
             {
-                release.Set();
+                gate.Release.Set();
             }
             Pump( replacement );
             Check( studio.DocumentHost.IsEffectivelyEnabled && studio.LeftHost.IsEffectivelyEnabled && studio.InspectorHost.IsEffectivelyEnabled );
-            entered.Reset();
-            release.Reset();
+            gate.Entered.Reset();
+            gate.Release.Reset();
             Execute( studio, "view-code" );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var original = Snapshot( studio.Session.Project.After! );
             var before = analysis.ValidationRuns;
-            Volatile.Write( ref block, 1 );
+            gate.Blocked = true;
             var validation = studio.ExecuteAsync( "validation" );
             try
             {
-                WaitForUi( () => entered.IsSet );
+                WaitForUi( () => gate.Entered.IsSet );
                 var queued = false;
                 Dispatcher.UIThread.Post( () => queued = true );
                 WaitForUi( () => queued );
@@ -142,7 +132,7 @@ internal sealed partial class GuiSuite
             }
             finally
             {
-                release.Set();
+                gate.Release.Set();
             }
             Pump( validation );
             Check( analysis.ValidationRuns == before + 1 && buffer.Modified && Preserved( studio.Session.Project.After!, original ) );
@@ -359,6 +349,58 @@ internal sealed partial class GuiSuite
             Check( validationTab.IsVisible && counter.Text == UiText.ValidationDraftsUnvalidated, "Print does not open the optional Validation ribbon with the shared state" );
             Check( buffer.Modified && buffer.Draft == pending && Preserved( book, bytes ),
                 "The Validation ribbon changed the draft or the book" );
+            studio.CloseTestSession();
+        } );
+        // Issue #470 (run/cancel, stale results invalidation, no false pass): Cancel stops the running validation from the
+        // Validation ribbon although that run holds the command router; the last completed result stays listed with its own
+        // stale state, the cancelled run records nothing, and a later run validates normally.
+        Test( "Cancel validation stops the running check keeps the last completed result and never presents a stale result as current",
+            () =>
+        {
+            using var gate = new ValidationGate();
+            var analysis = gate.Analysis;
+            var studio = ShowValidationStudio( analysis );
+            var book = LoadSecondChapterProblems( studio, "<p id='cancel-twice'>One</p><p id='cancel-twice'>Two</p>" );
+            Execute( studio, "validation" );
+            var bytes = Snapshot( book );
+            var completed = analysis.Validation;
+            var runs = analysis.ValidationRuns;
+            var counter = Find<TextBlock>( studio, "StudioValidationCounter" );
+            var list = Find<ListBox>( studio, "StudioProblems" );
+            Check( completed.Counts.Errors > 0 && studio.CommandUnavailable( "validation-cancel" ) == UiText.NoValidationRunning
+                && studio.Commands[ "validation-cancel" ].All( control => !control.IsEnabled ), "Cancel must wait for a running validation" );
+
+            studio.Session.ChangeValidationProfile( studio.Session.Project.Profile with
+            {
+                Ruleset = EpubRuleset.Epub2
+            } );
+            gate.Blocked = true;
+            var validation = studio.ExecuteAsync( "validation" );
+            try
+            {
+                WaitForUi( () => gate.Entered.IsSet );
+                Check( !validation.IsCompleted && studio.CommandUnavailable( "validation-cancel" ) is null && studio.Commands[ "validation-cancel" ].All( control => control.IsEnabled ),
+                    "Cancel is not available while validation runs" );
+                Pump( studio.ExecuteAsync( "validation-cancel" ) );
+                Check( studio.GlobalStatus.Text == UiText.ValidationCanceled && studio.CommandUnavailable( "validation-cancel" ) == UiText.NoValidationRunning
+                    && !Find<StackPanel>( studio, "StudioWork" ).IsVisible, "Cancel did not stop the reported validation" );
+                Check( counter.Text == UiText.ValidationStale && counter.Classes.Contains( "studio-validation-stale" ),
+                    "A cancelled validation presented the result of the earlier profile as current: " + counter.Text );
+            }
+            finally
+            {
+                gate.Release.Set();
+            }
+            Pump( validation );
+            Check( analysis.ValidationRuns == runs && ReferenceEquals( analysis.Validation, completed ) && list.Items.OfType<InspectionRow>().All( completed.Issues.Contains )
+                && counter.Text == UiText.ValidationStale,
+                "The cancelled run recorded a result" );
+            Check( studio.GlobalStatus.Text == UiText.ValidationCanceled && Preserved( book, bytes ), "The cancelled run changed the status or the book" );
+
+            gate.Blocked = false;
+            Execute( studio, "validation" );
+            Check( analysis.ValidationRuns == runs + 1 && !ReferenceEquals( analysis.Validation, completed ) && !counter.Classes.Contains( "studio-validation-stale" ),
+                "Validation after a cancel did not run normally" );
             studio.CloseTestSession();
         } );
         Test( "Validation source navigation refuses changed drafts stale profiles and replaced snapshots and opens removed original markers read only",
@@ -717,5 +759,43 @@ internal sealed partial class GuiSuite
         Pump( book.ReplaceDocumentSourceAsync( "second.xhtml", source ) );
         Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
         return book;
+    }
+
+    /// <summary>
+    /// Validation through the real inspection that, while blocked, signals <see cref="Entered"/> and waits for
+    /// <see cref="Release"/>; a check that must hold a validation run open owns one gate.
+    /// </summary>
+    private sealed class ValidationGate : IDisposable
+    {
+        private const int ReleaseSeconds = 20;
+        private int _blocked;
+
+        internal ValidationGate() => Analysis = new( project =>
+        {
+            if ( Volatile.Read( ref _blocked ) == 1 )
+            {
+                Entered.Set();
+                if ( !Release.Wait( TimeSpan.FromSeconds( ReleaseSeconds ) ) )
+                {
+                    throw new TimeoutException( "Validation was not released." );
+                }
+            }
+            return ReviewAnalysis.Inspect( project );
+        } );
+
+        internal ManualResetEventSlim Entered { get; } = new();
+        internal ManualResetEventSlim Release { get; } = new();
+        internal ReviewAnalysis Analysis { get; }
+
+        internal bool Blocked
+        {
+            set => Volatile.Write( ref _blocked, value ? 1 : 0 );
+        }
+
+        public void Dispose()
+        {
+            Entered.Dispose();
+            Release.Dispose();
+        }
     }
 }

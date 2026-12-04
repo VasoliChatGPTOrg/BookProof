@@ -33,6 +33,19 @@ internal sealed class WorkProgress
         return new Report( this, kind, run );
     }
 
+    /// <summary>Whether a run of <paramref name="kind"/> is reported now.</summary>
+    internal bool IsRunning( WorkKind kind ) => _running.ContainsKey( kind );
+
+    /// <summary>Cancels the reported run of one kind, which stops without applying results; false when none runs.</summary>
+    internal bool Cancel( WorkKind kind )
+    {
+        if ( !_running.Remove( kind, out var entry ) )
+            return false;
+        entry.Activity.Cancel();
+        Changed?.Invoke();
+        return true;
+    }
+
     /// <summary>Cancels every reported run; their operations stop without applying results.</summary>
     internal void CancelAll()
     {

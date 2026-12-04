@@ -267,6 +267,7 @@ internal static class StudioCommandCatalog
         new( "problem-filter-warnings", UiText.ListOnlyValidationWarnings, UiText.Validation, Icon: "warning" ),
         new( "problem-filter-suggestions", UiText.ListOnlyValidationSuggestions, UiText.Validation, Icon: "info" ),
         new( "validation-epubcheck", UiText.RunEpubCheck, UiText.Validation, Icon: "reviewed" ),
+        new( "validation-cancel", UiText.CancelRunningValidation, UiText.Validation, Icon: "close" ),
         new( "replace-resource", UiText.ReplaceTheSelectedImageOrFont, UiText.EPUB, Icon: "replace" ),
         new( "metadata", UiText.EditBookMetadata, UiText.EPUB, Icon: "metadata" ),
         new( "toc", UiText.EditTableOfContents, UiText.EPUB, Icon: "outline" ),
