@@ -2105,11 +2105,6 @@
     "code": "} ; var path = Path . Combine ( Path . GetTempPath ( ) , Guid . NewGuid ( ) + L ) ; try { await project . SaveAsync ( path ) ; var loaded = await ReviewProject . LoadAsync ( path ) ; var restored = loaded . Workspace . ViewFor ( BookSide . Revision ,"
   },
   {
-    "path": "tests/BookProof.Tests/CoreSuite.NavigationAndValidation.cs",
-    "tokens": 40,
-    "code": "= string . Concat ( chapters . Select ( ( chapter , index ) => L ) ) ; var spine = string . Concat ( chapters . Select ( ( _ , index ) => L ) ) ;"
-  },
-  {
     "path": "tests/BookProof.Tests/CoreSuite.PageMarkerEditing.cs",
     "tokens": 52,
     "code": "; var baseline = book . Resources . ToDictionary ( entry => entry . Key , entry => entry . Value ) ; var buffer = session . Open ( BookSide . Revision , L ) ; var other = session . Open ( BookSide . Revision , L ) ; var"
@@ -2353,11 +2348,6 @@
     "path": "tests/BookProof.Tests/CoreSuite.SourceTransforms.cs",
     "tokens": 45,
     "code": ") ; Check ( At ( L ) ! . Entries . Any ( e => e . Text == L ) ) ; Check ( At ( L ) ! . Entries . Single ( ) . Text == L ) ; Check ("
-  },
-  {
-    "path": "tests/BookProof.Tests/CoreSuite.SplitComparison.cs",
-    "tokens": 40,
-    "code": "= string . Concat ( chapters . Select ( ( chapter , index ) => L ) ) ; var spine = string . Concat ( chapters . Select ( ( _ , index ) => L ) ) ;"
   },
   {
     "path": "tests/BookProof.Tests/CoreSuite.SplitComparison.cs",

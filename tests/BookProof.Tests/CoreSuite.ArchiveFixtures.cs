@@ -30,6 +30,31 @@ internal sealed partial class CoreSuite
     private static async Task<Book> EpubBook( string name, string package, IEnumerable<KeyValuePair<string, string>> files ) =>
         await Book.LoadBytesAsync( name, await EpubBytes( package, files.Select( file => KeyValuePair.Create( file.Key, Encoding.UTF8.GetBytes( file.Value ) ) ) ) );
 
+    /// <summary>
+    /// The book <paramref name="name"/> whose spine lists the <paramref name="spine"/> content documents in their order. Its
+    /// manifest also lists the <paramref name="outside"/> documents, which the spine leaves out, each with its manifest
+    /// properties, such as <c>nav</c> for the navigation document.
+    /// </summary>
+    private static Task<Book> SpineBook( string name, IReadOnlyList<( string Path, string Source )> spine,
+        params ( string Path, string Source, string? Properties )[] outside )
+    {
+        static string Properties( string? properties ) => properties is null ? "" : $" properties='{properties}'";
+
+        var items = spine.Select( ( document, index ) => $"<item id='c{index}' href='{document.Path}' media-type='application/xhtml+xml'/>" )
+            .Concat( outside.Select( ( document, index ) => $"<item id='o{index}' href='{document.Path}' media-type='application/xhtml+xml'{Properties( document.Properties )}/>" ) );
+        var order = spine.Select( ( _, index ) => $"<itemref idref='c{index}'/>" );
+        var files = new Dictionary<string, string>
+        {
+            [ "package.opf" ] = $"<package xmlns='http://www.idpf.org/2007/opf' version='3.0'><metadata/><manifest>{string.Concat( items )}</manifest><spine>{string.Concat( order )}</spine></package>"
+        };
+        foreach ( var ( path, source ) in spine.Concat( outside.Select( document => ( document.Path, document.Source ) ) ) )
+        {
+            files[ path ] = source;
+        }
+
+        return EpubBook( name, "package.opf", files );
+    }
+
     /// <summary>Adds an entry that holds <paramref name="content"/>, beside any entry of the same name that the archive holds.</summary>
     private static async Task AddEntry( ZipArchive zip, string path, byte[] content )
     {
