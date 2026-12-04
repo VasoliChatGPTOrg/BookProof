@@ -5,6 +5,8 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // Issue #443/#444 (settings inspector bound to the project print profile), from 42160947; #442 gives its closing check one
+    // owner with the print ribbon field test, which ends the same way.
     private void PrintSettingsInspector() => Test( "The print settings inspector lists every setting by category, searches, filters and resets them, mirrors the ribbon commands and keeps the profile with the project only",
         () =>
     {
@@ -137,9 +139,15 @@ internal sealed partial class GuiSuite
         Execute( studio, "workspace-edit" );
         Check( !PrintTab().IsVisible && !PrintTab().IsSelected, "Leaving the Print workspace kept its inspector tab" );
 
-        Check( Untouched() && studio.Session.Buffers.Count( buffer => buffer.Modified ) == 1, "A print setting changed a book or a draft" );
-        studio.CloseTestSession();
+        ClosePrintSession( studio, Untouched, "A print setting" );
     } );
+
+    /// <summary>Ends a print test that changed only the project's print profile: the books and the one pending draft are as they were.</summary>
+    private static void ClosePrintSession( StudioWindow studio, Func<bool> untouched, string what )
+    {
+        Check( untouched() && studio.Session.Buffers.Count( buffer => buffer.Modified ) == 1, what + " changed a book or a draft" );
+        studio.CloseTestSession();
+    }
 
     private void PaperAndDevicePickers() => Test( "The paper pickers search the catalog, list favorites first and take custom sizes in the profile unit, and the device pickers offer each device in its role",
         () =>

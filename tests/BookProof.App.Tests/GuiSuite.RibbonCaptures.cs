@@ -157,15 +157,20 @@ internal sealed partial class GuiSuite
             }
         }
 
+        void CaptureTab( StudioRibbonTab tab, string theme, ( string Name, double Width ) size )
+        {
+            ResizeStudio( studio, size.Width );
+            SelectRibbonPage( studio, tab );
+            Dispatcher.UIThread.RunJobs();
+            studio.UpdateLayout();
+            report.Add( studio, "ribbon-" + tab.ToString().ToLowerInvariant() + "-" + theme + "-" + size.Name, "ribbon-tab", theme );
+        }
+
         void CaptureLightTab( StudioRibbonTab tab )
         {
-            foreach ( var ( size, width ) in CaptureWidths )
+            foreach ( var size in CaptureWidths )
             {
-                ResizeStudio( studio, width );
-                SelectRibbonPage( studio, tab );
-                Dispatcher.UIThread.RunJobs();
-                studio.UpdateLayout();
-                report.Add( studio, "ribbon-" + tab.ToString().ToLowerInvariant() + "-light-" + size, "ribbon-tab", "light" );
+                CaptureTab( tab, "light", size );
             }
         }
 
@@ -176,7 +181,23 @@ internal sealed partial class GuiSuite
         // Issue #470 (shared contextual validation ribbon): the checking workspaces show the Validation ribbon that Edit does not.
         Execute( studio, "workspace-structure" );
         CaptureLightTab( StudioRibbonTab.Validation );
-        Execute( studio, "workspace-edit" );
+        // Issue #442 (test width 480-1440 DIP, all themes, actual native screenshots): the Print workspace's five ribbons with
+        // their compact fields and disabled engine commands, at each width in the light theme and in every theme at the normal width.
+        Execute( studio, "workspace-print" );
+        foreach ( var tab in PrintRibbonTabs )
+        {
+            CaptureLightTab( tab );
+        }
+
+        foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ).Where( shown => shown.Name != "light" ) )
+        {
+            foreach ( var tab in PrintRibbonTabs )
+            {
+                CaptureTab( tab, theme, CaptureWidths.Single( item => item.Name == "normal" ) );
+            }
+        }
+
+        Execute( studio, "theme-light", "workspace-edit" );
 
         Check( Preserved( studio.Session.Project.After!, initial ) );
         studio.CloseTestSession();

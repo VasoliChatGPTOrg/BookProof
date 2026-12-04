@@ -30,6 +30,34 @@ internal static class PrintSettingText
         _ => UiText.PrintTabPrintOutput
     };
 
+    /// <summary>A visual group of a print ribbon by its caption.</summary>
+    internal static string Section( PrintRibbonSection section ) => section switch
+    {
+        PrintRibbonSection.Profile => UiText.PrintGroupProfile,
+        PrintRibbonSection.PageSetup => UiText.PrintGroupPageSetup,
+        PrintRibbonSection.Binding => UiText.PrintGroupBinding,
+        PrintRibbonSection.Columns => UiText.PrintGroupColumns,
+        PrintRibbonSection.Preview => UiText.PrintGroupPreview,
+        PrintRibbonSection.Settings => UiText.PrintGroupSettings,
+        PrintRibbonSection.Fonts => UiText.PrintGroupFonts,
+        PrintRibbonSection.Alignment => UiText.PrintGroupAlignment,
+        PrintRibbonSection.Spacing => UiText.PrintGroupSpacing,
+        PrintRibbonSection.TextFlow => UiText.PrintGroupTextFlow,
+        PrintRibbonSection.Css => UiText.PrintGroupCss,
+        PrintRibbonSection.Text => UiText.PrintGroupText,
+        PrintRibbonSection.Heuristics => UiText.PrintGroupHeuristics,
+        PrintRibbonSection.Structure => UiText.PrintGroupStructure,
+        PrintRibbonSection.Transform => UiText.PrintGroupTransform,
+        PrintRibbonSection.Review => UiText.PrintGroupReview,
+        PrintRibbonSection.Cover => UiText.PrintGroupCover,
+        PrintRibbonSection.Contents => UiText.PrintGroupContents,
+        PrintRibbonSection.Running => UiText.PrintGroupRunning,
+        PrintRibbonSection.Output => UiText.PrintGroupOutput,
+        PrintRibbonSection.Sheet => UiText.PrintGroupSheet,
+        PrintRibbonSection.Range => UiText.PrintGroupRange,
+        _ => UiText.PrintGroupPreflight
+    };
+
     /// <summary>
     /// Says where a setting's effective value comes from: the default, the book's CSS and its rule, the output device, a
     /// value the profile sets, or an explicit zero or empty text; and when a hand-over toggle keeps the profile's value from applying.

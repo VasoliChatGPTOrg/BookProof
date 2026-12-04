@@ -1,0 +1,96 @@
+namespace Vipl.BookProof.Tests;
+
+internal sealed partial class CoreSuite
+{
+    private async Task PrintRibbonChecks()
+    {
+        // Issue #442 (five print ribbons built from the canonical typed registry, fixed compact grids, direct access to common
+        // settings, advanced settings via the inspector): one ribbon for each PrintSettingGroup, every command placed, every
+        // binding a real registry setting of the right kind, and every category of a group reachable from its own ribbon, so
+        // that the ribbon cannot drift from the settings the inspector shows or edit a value the profile does not hold.
+        await Test( "The print ribbons are one per setting group, place every command in a two-row grid and bind each to a registry setting of its kind or to a category of the group",
+            () =>
+        {
+            var faults = new List<string>();
+            Check( PrintRibbons.Layouts.Select( ribbon => ribbon.Group ).SequenceEqual( Enum.GetValues<PrintSettingGroup>() ), "The print ribbons are not one per setting group in group order" );
+            Check( PrintRibbons.Commands.Select( command => command.Id ).Distinct( StringComparer.Ordinal ).Count() == PrintRibbons.Commands.Length
+                && PrintRibbons.Commands.All( command => command.Id.StartsWith( "print-", StringComparison.Ordinal ) && command.Issue > 0 ),
+                "A print command repeats an ID, leaves the print- prefix or names no issue" );
+
+            var placed = PrintRibbons.Layouts.SelectMany( ribbon => ribbon.Placements ).ToArray();
+            faults.AddRange( placed.Select( placement => placement.Command ).Where( id => PrintRibbons.Find( id ) is null ).Select( id => id + " is placed but not a command" ) );
+            faults.AddRange( PrintRibbons.Commands.Select( command => command.Id ).Except( placed.Select( placement => placement.Command ) ).Select( id => id + " is not placed" ) );
+            foreach ( var ribbon in PrintRibbons.Layouts )
+            {
+                var commands = ribbon.Placements.Select( placement => PrintRibbons.Find( placement.Command ) ).OfType<PrintRibbonBinding>().ToArray();
+                faults.AddRange( ribbon.Sections
+                    .Where( section => section.Rows.Length is 0 or > PrintRibbons.MaximumRows || section.Placements.GroupBy( placement => placement.Command ).Any( same => same.Count() > 1 ) )
+                    .Select( section => $"{ribbon.Group}/{section.Section} has no grid, more than two rows or a command twice" ) );
+                faults.AddRange( ribbon.Categories
+                    .Where( category => !commands.Any( command => command.SettingCategory == category ) )
+                    .Select( category => $"{ribbon.Group} reaches no setting of {category}" ) );
+                // A ribbon opens only its own group's categories; V17 also offers the conversion diagnostics in Preparation's review.
+                faults.AddRange( commands.Where( command => command.Action == PrintRibbonAction.Open && PrintSettingGroups.Of( command.Category!.Value ) != ribbon.Group && command.Id != "print-diagnostics" )
+                    .Select( command => $"{ribbon.Group} opens {command.Category} of another group with {command.Id}" ) );
+            }
+
+            foreach ( var command in PrintRibbons.Commands )
+            {
+                var setting = command.Setting;
+                var sizes = placed.Where( placement => placement.Command == command.Id ).Select( placement => placement.Size ).Distinct().ToArray();
+                var bound = command.Action switch
+                {
+                    PrintRibbonAction.Edit => setting is { Kind: PrintSettingKind.Number or PrintSettingKind.Choice } && sizes is [ PrintRibbonSize.Field ],
+                    PrintRibbonAction.Choose => setting is { Kind: PrintSettingKind.Choice } && setting.Choices.Contains( command.Choice! ),
+                    PrintRibbonAction.Toggle => setting is { Kind: PrintSettingKind.Toggle },
+                    PrintRibbonAction.Reveal => setting is not null,
+                    PrintRibbonAction.Open => command.Category is not null && command.Key is null,
+                    PrintRibbonAction.Unavailable => command.Prerequisite != PrintRibbonPrerequisite.None && command.Key is null && command.Category is null,
+                    _ => command.Key is null || setting is not null
+                };
+                if ( !bound || ( command.Prerequisite != PrintRibbonPrerequisite.None ) != ( command.Action == PrintRibbonAction.Unavailable )
+                    || ( sizes.Contains( PrintRibbonSize.Field ) && command.Action != PrintRibbonAction.Edit ) )
+                {
+                    faults.Add( command.Id + " is not bound as its action requires" );
+                }
+            }
+
+            Check( faults.Count == 0, string.Join( "; ", faults.Take( 8 ) ) );
+
+            // The output, preview, preflight and change review wait for the engine; settings the V17 ribbon edits in place are fields.
+            string[] waiting = [ .. PrintRibbons.Commands.Where( command => command.Action == PrintRibbonAction.Unavailable ).Select( command => command.Id ) ];
+            Check( new[]
+            {
+                "print-document", "print-export-pdf", "print-preflight", "print-conversion-report", "print-view-single", "print-fit-page", "print-compare-changes", "print-add-rule"
+            }
+                    .All( waiting.Contains )
+                && PrintRibbons.Commands.Where( command => command.Action == PrintRibbonAction.Edit ).Select( command => command.Key ).Order( StringComparer.Ordinal ).SequenceEqual(
+                    [ "binding",
+                        "columnGap",
+                        "columns",
+                        "copies",
+                        "coverMode",
+                        "duplex",
+                        "font",
+                        "footer",
+                        "gutter",
+                        "header",
+                        "imposition",
+                        "indent",
+                        "leading",
+                        "orientation",
+                        "pdfFormat",
+                        "punctuation",
+                        "range",
+                        "sheetOrientation",
+                        "size",
+                        "spaceAfter",
+                        "spaceBefore",
+                        "tocPlacement",
+                        "transliterate" ],
+                    StringComparer.Ordinal ),
+                "The print engine's commands are not waiting, or the ribbon fields are not the V17 direct settings: " + string.Join( ", ", waiting ) );
+            return Task.CompletedTask;
+        } );
+    }
+}

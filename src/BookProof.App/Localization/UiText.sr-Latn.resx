@@ -8643,6 +8643,15 @@ Predlog: {4}</value>
   <data name="PrintCommandAdvancedPdf" xml:space="preserve">
     <value>Napredna PDF podešavanja</value>
   </data>
+  <data name="PrintCommandNeedsEngine" xml:space="preserve">
+    <value>„{0}“ još nije dostupno: potreban je mehanizam štampe, koji još ne postoji (GitHub prijava #{1}).</value>
+  </data>
+  <data name="PrintCommandNeedsPreview" xml:space="preserve">
+    <value>„{0}“ još nije dostupno: potreban je pregled štampe, koji još ne postoji (GitHub prijava #{1}).</value>
+  </data>
+  <data name="PrintCommandNeedsRuleEditor" xml:space="preserve">
+    <value>„{0}“ još nije dostupno: potreban je uređivač pravila transformacije, koji još ne postoji (GitHub prijava #{1}).</value>
+  </data>
   <data name="PrintGroupProfile" xml:space="preserve">
     <value>Profil</value>
   </data>

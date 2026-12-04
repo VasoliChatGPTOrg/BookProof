@@ -1,5 +1,3 @@
-using System.Collections.Frozen;
-
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -9,16 +7,6 @@ public sealed partial class StudioWindow
 
     private static readonly PrintSettingCategory[] PreparationCategories =
         [ PrintSettingCategory.TextNormalization, PrintSettingCategory.Heuristics, PrintSettingCategory.StructureDetection ];
-
-    /// <summary>The setting categories each print ribbon works on, first the one the inspector opens for it.</summary>
-    private static readonly FrozenDictionary<StudioRibbonTab, PrintSettingCategory[]> PrintRibbonCategories = new Dictionary<StudioRibbonTab, PrintSettingCategory[]>
-    {
-        [ StudioRibbonTab.PageLayout ] = [ PrintSettingCategory.PageSetup ],
-        [ StudioRibbonTab.Typesetting ] = [ PrintSettingCategory.Fonts, PrintSettingCategory.Paragraphs, PrintSettingCategory.Css ],
-        [ StudioRibbonTab.Preparation ] = [ .. PreparationCategories, PrintSettingCategory.TransformRules ],
-        [ StudioRibbonTab.BookMatter ] = [ PrintSettingCategory.CoverAndMetadata, PrintSettingCategory.ContentsAndIndex, PrintSettingCategory.RunningMatter ],
-        [ StudioRibbonTab.PrintOutput ] = [ PrintSettingCategory.PdfSettings, PrintSettingCategory.SheetAndBinding, PrintSettingCategory.Diagnostics ]
-    }.ToFrozenDictionary();
 
     private PrintSettingsPanel? _printSettings;
 
@@ -37,15 +25,18 @@ public sealed partial class StudioWindow
         return panel;
     }
 
-    /// <summary>The stored profile the inspector shows, so that it is shown again only when the project's state carries another one.</summary>
-    private string? _shownPrintProfile;
+    /// <summary>
+    /// The stored profile the inspector shows, so that it is shown again only when the project's state carries another one.
+    /// No profile file is empty, so the first showing also shows a project that carries none, and fills the ribbon's fields.
+    /// </summary>
+    private string? _shownPrintProfile = "";
 
-    /// <summary>Lets the settings inspector follow the print ribbon that was opened.</summary>
+    /// <summary>Lets the settings inspector follow the print ribbon that was opened to the categories of its setting group.</summary>
     private void FollowPrintRibbon()
     {
-        if ( PrintRibbonCategories.TryGetValue( SelectedRibbonTab, out var categories ) )
+        if ( PrintGroupOf( SelectedRibbonTab ) is { } group )
         {
-            PrintSettings.Follow( categories );
+            PrintSettings.Follow( [ .. PrintRibbons.Of( group ).Categories ] );
         }
     }
 
@@ -86,6 +77,7 @@ public sealed partial class StudioWindow
             return;
         _printBookStyleSource = source;
         PrintSettings.ShowBookStyle( book is null ? PrintAuthorStyle.None : PrintAuthorStyle.Read( book ), book is not null );
+        ShowPrintRibbonFields();
     }
 
     /// <summary>Shows the open project's profile in the settings inspector once its state carries another one, for example after a project was opened.</summary>
@@ -93,11 +85,12 @@ public sealed partial class StudioWindow
     {
         ShowPrintInspectorTab();
         ShowPrintBookStyle();
+        ShowPrintCommandAvailability();
         if ( State.PrintProfile == _shownPrintProfile )
             return;
         _shownPrintProfile = State.PrintProfile;
         PrintSettings.Show( ProjectPrintProfile );
-        ShowPrintCommandStates();
+        ShowPrintRibbonState();
     }
 
     /// <summary>Keeps an edited profile with the project. Only the project's state changes: no book, draft or output is touched.</summary>
@@ -105,21 +98,40 @@ public sealed partial class StudioWindow
     {
         State.PrintProfile = _shownPrintProfile = PrintProfileFile.Serialize( profile );
         Session.Touch();
-        ShowPrintCommandStates();
+        ShowPrintRibbonState();
     }
 
-    /// <summary>Takes a profile a command changed into the project as one step that the inspector's undo returns.</summary>
-    private void ChangePrintProfile( PrintProfile profile, string description )
+    /// <summary>
+    /// Takes a profile a command or a ribbon field changed into the project as one step that the inspector's undo returns.
+    /// Successive values of one ribbon field share the merge key the inspector's own field uses, so they form one step.
+    /// </summary>
+    private void ChangePrintProfile( PrintProfile profile, string description, string? mergeKey = null )
     {
-        PrintSettings.Change( profile, description );
+        PrintSettings.Change( profile, description, mergeKey );
         KeepPrintProfile( profile );
     }
 
-    private void ShowPrintCommandStates()
+    /// <summary>Shows the profile in the print ribbons: the toggles and choices checked, and each field's resolved value.</summary>
+    private void ShowPrintRibbonState()
     {
         foreach ( var command in _printCommands.Values.Where( command => command.Checkable ) )
         {
             ShowCommandToggle( command.Id, PrintCommandState( command.Id ) );
+        }
+
+        ShowPrintRibbonFields();
+    }
+
+    /// <summary>Enables each print command that can run now; one that waits for a missing part stays disabled and its tooltip says why.</summary>
+    private void ShowPrintCommandAvailability()
+    {
+        foreach ( var id in _printCommands.Keys )
+        {
+            var available = CommandUnavailable( id ) is null;
+            foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
+            {
+                control.IsEnabled = available;
+            }
         }
     }
 
@@ -129,7 +141,8 @@ public sealed partial class StudioWindow
         if ( !_printCommands.TryGetValue( id, out var command ) || !command.Checkable )
             return null;
         var profile = PrintSettings.Profile;
-        return command.Toggle is { } toggle ? PrintProfiles.Value( profile, toggle ).Flag : PrintProfiles.Value( profile, command.Field! ).Text == command.Choice;
+        var binding = command.Binding;
+        return binding.Action == PrintRibbonAction.Toggle ? PrintProfiles.Value( profile, binding.Key! ).Flag : PrintProfiles.Value( profile, binding.Key! ).Text == binding.Choice;
     }
 
     private void RevealPrintSettings( PrintSettingCategory category, string? key = null )
@@ -143,37 +156,41 @@ public sealed partial class StudioWindow
         PrintSettings.Reveal( category, key );
     }
 
+    /// <summary>
+    /// Runs a command that works on one setting or category. A field's command run from elsewhere, such as the command search,
+    /// reveals its setting in the inspector, where the same value is edited.
+    /// </summary>
     private void RunPrintCommand( PrintRibbonCommand command )
     {
-        var profile = PrintSettings.Profile;
-        if ( command.Toggle is { } toggle )
+        var binding = command.Binding;
+        switch ( binding.Action )
         {
-            StatePrintSetting( toggle, PrintSettingValue.Of( !PrintProfiles.Value( profile, toggle ).Flag ) );
-        }
-        else if ( command is { Field: { } stated, Choice: { } choice } )
-        {
-            StatePrintSetting( stated, PrintSettingValue.Of( choice ) );
-        }
-        else if ( command.Field is { } field )
-        {
-            var definition = PrintSettingRegistry.Find( field )!;
-            RevealPrintSettings( definition.Category, field );
-            GlobalStatus.Text = UiText.Format( UiText.PrintSettingRevealed, PrintSettingText.Label( definition ) );
-        }
-        else if ( command.Category is { } category )
-        {
-            RevealPrintSettings( category );
-            GlobalStatus.Text = UiText.Format( UiText.PrintSettingRevealed, PrintSettingText.Category( category ) );
+            case PrintRibbonAction.Toggle:
+                StatePrintSetting( binding.Key!, PrintSettingValue.Of( !PrintProfiles.Value( PrintSettings.Profile, binding.Key! ).Flag ) );
+                break;
+            case PrintRibbonAction.Choose:
+                StatePrintSetting( binding.Key!, PrintSettingValue.Of( binding.Choice! ) );
+                break;
+            case PrintRibbonAction.Reveal or PrintRibbonAction.Edit:
+                var definition = binding.Setting!;
+                RevealPrintSettings( definition.Category, definition.Key );
+                GlobalStatus.Text = UiText.Format( UiText.PrintSettingRevealed, PrintSettingText.Label( definition ) );
+                break;
+            default:
+                var category = binding.Category ?? PrintSettings.ShownCategory;
+                RevealPrintSettings( category );
+                GlobalStatus.Text = UiText.Format( UiText.PrintSettingRevealed, PrintSettingText.Category( category ) );
+                break;
         }
     }
 
     /// <summary>States a setting from a command and says that it is stored, not applied. A refused value changes nothing and is explained.</summary>
-    private void StatePrintSetting( string key, PrintSettingValue value )
+    private void StatePrintSetting( string key, PrintSettingValue value, string? mergeKey = null )
     {
         var definition = PrintSettingRegistry.Find( key )!;
         try
         {
-            ChangePrintProfile( PrintProfiles.Set( PrintSettings.Profile, key, value ), UiText.Format( UiText.PrintSettingsChangeField, PrintSettingText.Label( definition ) ) );
+            ChangePrintProfile( PrintProfiles.Set( PrintSettings.Profile, key, value ), UiText.Format( UiText.PrintSettingsChangeField, PrintSettingText.Label( definition ) ), mergeKey );
             GlobalStatus.Text = UiText.Format( UiText.PrintSettingStored, PrintSettingText.Label( definition ), PrintSettingText.Value( definition, value ) );
         }
         catch ( InvalidDataException refused )
@@ -182,10 +199,11 @@ public sealed partial class StudioWindow
         }
     }
 
+    /// <summary>Steps the print base size from the size the ribbon's field and the inspector show, which may be the book's own.</summary>
     private void StepPrintFontSize( decimal step )
     {
         var size = PrintSettingRegistry.Find( "size" )!;
-        var next = Math.Clamp( PrintProfiles.Value( PrintSettings.Profile, size.Key ).Number + step, size.Minimum, size.Maximum );
+        var next = Math.Clamp( PrintSettings.StatusOf( size.Key ).Effective.Value.Number + step, size.Minimum, size.Maximum );
         StatePrintSetting( size.Key, PrintSettingValue.Of( next ) );
     }
 
@@ -295,9 +313,20 @@ public sealed partial class StudioWindow
 
     private void RegisterPrintCommands()
     {
-        foreach ( var command in _printCommands.Values.Where( command => command is { IsGap: false, Handled: false } ) )
+        foreach ( var command in _printCommands.Values )
         {
-            _commandRouter.Register( command.Id, () => RunPrintCommand( command ), RevisionUnavailable );
+            switch ( command.Binding.Action )
+            {
+                case PrintRibbonAction.Profile:
+                    continue;
+                case PrintRibbonAction.Unavailable:
+                    // Nothing runs: the router refuses the command with the reason, which the status line shows.
+                    _commandRouter.Register( command.Id, () => Refused( command.Waiting ), () => command.Waiting );
+                    break;
+                default:
+                    _commandRouter.Register( command.Id, () => RunPrintCommand( command ), RevisionUnavailable );
+                    break;
+            }
         }
 
         _commandRouter.Register( "print-font-grow", () => StepPrintFontSize( PrintFontSizeStep ), RevisionUnavailable );

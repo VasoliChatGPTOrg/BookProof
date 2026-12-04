@@ -200,10 +200,13 @@ internal sealed class PrintSettingsPanel
         Render();
     }
 
-    /// <summary>Shows a profile a command changed, as one step that undo returns.</summary>
-    internal void Change( PrintProfile profile, string description )
+    /// <summary>
+    /// Shows a profile a command or a ribbon field changed, as one step that undo returns. Changes with the merge key of the
+    /// last step, such as the values a ribbon field reports while a person types, extend it; a field's key is its setting's.
+    /// </summary>
+    internal void Change( PrintProfile profile, string description, string? mergeKey = null )
     {
-        _history.Record( Profile, profile, description );
+        _history.Record( Profile, profile, description, mergeKey );
         Profile = profile;
         Render();
     }
