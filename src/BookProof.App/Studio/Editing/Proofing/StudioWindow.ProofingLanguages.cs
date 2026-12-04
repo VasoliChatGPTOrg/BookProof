@@ -5,12 +5,12 @@ namespace Vipl.BookProof.App;
 public sealed partial class StudioWindow
 {
     private Task EditProofingLanguagesAsync() => RunProofingProjectDialogAsync( "manage-languages",
-        async ( _, book, Current, token ) =>
+        async ( _, book, isCurrent, token ) =>
     {
         var sources = CaptureRevisionTextSources( book );
         var project = State.ProjectDictionary.ToArray();
         var personal = await _runtime.PersonalDictionary.RefreshAsync( token );
-        if ( !Current() )
+        if ( !isCurrent() )
             return;
         var disabled = State.DisabledProofingLanguages.ToArray();
         var packageLanguages = book.Metadata.Where( item => item.Name == "language" ).Select( item => item.Value ).ToArray();
@@ -18,10 +18,10 @@ public sealed partial class StudioWindow
         var languages = await Task.Run( () => ProofingLanguages.Catalog( sources.SelectMany( source => ContentLanguages.Read( source.Path, source.Text, token ) )
             .Select( use => use.Language ).Concat( languageTags ) ),
             token );
-        if ( !Current() )
+        if ( !isCurrent() )
             return;
         var dialog = new ProofingLanguagesDialog( languages, disabled, project, personal );
-        if ( await dialog.ShowDialog<string[]?>( this ) is not { } excluded || !Current() ||
+        if ( await dialog.ShowDialog<string[]?>( this ) is not { } excluded || !isCurrent() ||
             disabled.ToHashSet( StringComparer.OrdinalIgnoreCase ).SetEquals( excluded ) )
             return;
         ChangeProofingSettings( () => State.DisabledProofingLanguages = [ .. excluded ] );

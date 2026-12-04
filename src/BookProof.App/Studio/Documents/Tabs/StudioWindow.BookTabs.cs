@@ -46,7 +46,7 @@ public sealed partial class StudioWindow
                 var drafts = Session.Buffers.Where( buffer => buffer.Side == side && buffer.Modified ).ToArray();
                 var title = UiText.Format( UiText.BookTabIdentity, SideCaption( side ), book.Name );
                 SetDocumentTabState( tab, title, side == BookSide.Original, drafts.Length > 0, drafts.Any( buffer => buffer.Error is not null ) );
-                tab.IsSelected = !_pdfFocused && State.ActiveSide == side;
+                tab.IsSelected = !PdfFocused && State.ActiveSide == side;
             }
         }
     }

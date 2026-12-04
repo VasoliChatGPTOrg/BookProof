@@ -18,12 +18,12 @@ public static class EditConformance
 
     private static readonly HashSet<InspectionRule> IntegrityRules =
     [
-        InspectionRule.DuplicateID,
+        InspectionRule.DuplicateId,
         InspectionRule.BrokenInternalLink,
         InspectionRule.BrokenFootnoteReference,
         InspectionRule.MissingFootnoteBacklink,
         InspectionRule.UnreferencedFootnote,
-        InspectionRule.PageIDMissing,
+        InspectionRule.PageIdMissing,
         InspectionRule.PageLabelMissing,
         InspectionRule.RepeatedPageLabel,
         InspectionRule.PageListTargetIsNotAPageMarker
@@ -34,7 +34,7 @@ public static class EditConformance
         InspectionRule.UnapprovedElement,
         InspectionRule.UnapprovedAttribute,
         InspectionRule.UnapprovedClass,
-        InspectionRule.UnapprovedCSSProperty,
+        InspectionRule.UnapprovedCssProperty,
         InspectionRule.UnapprovedMetadata,
         InspectionRule.InlineStyle
     ];

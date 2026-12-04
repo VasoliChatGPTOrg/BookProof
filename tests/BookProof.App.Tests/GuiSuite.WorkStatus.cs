@@ -21,7 +21,7 @@ internal sealed partial class GuiSuite
 
             var studio = OpenRevision( Sample( "revision.epub" ) );
             var revision = studio.Session.Project.After;
-            var opening = studio.OpenBookFromPathAsync( BookSide.Revision, Path.Combine( root, "samples", "revision.epub" ) );
+            var opening = studio.OpenBookFromPathAsync( BookSide.Revision, Path.Combine( _repositoryRoot, "samples", "revision.epub" ) );
             var work = Find<StackPanel>( studio, "StudioWork" );
             Check( !opening.IsCompleted && work.IsVisible && Find<TextBlock>( studio, "StudioWorkLabel" ).Text == UiText.WorkOpening, "Opening was not reported while it ran" );
             Find<Button>( studio, "StudioWorkCancel" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );

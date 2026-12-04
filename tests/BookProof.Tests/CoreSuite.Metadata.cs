@@ -33,7 +33,7 @@ internal sealed partial class CoreSuite
             {
                 AllowedMetadata = ValidationProfile.Set( profile.AllowedMetadata.Where( name => name != "creator" ) )
             } );
-            async Task<string?> Refusal( MetadataForm change )
+            async Task<string?> MetadataEditRefusal( MetadataForm change )
             {
                 var version = session.ChangeVersion;
                 var committed = session.Project.After!.Resources[ path ];
@@ -50,7 +50,7 @@ internal sealed partial class CoreSuite
                 return null;
             }
 
-            Check( await Refusal( form with
+            Check( await MetadataEditRefusal( form with
             {
                 Creator = "Ana Autor"
             } ) == ErrorText.Format( ErrorText.TheActiveProfileDoesNotPermitMetadata, "creator" ), "An author the profile does not permit was added" );
@@ -105,11 +105,11 @@ internal sealed partial class CoreSuite
                 }, ErrorText.TheMetadataChangedBeforeItWasApplied )
             } )
             {
-                var refusal = await Refusal( change );
+                var refusal = await MetadataEditRefusal( change );
                 Check( refusal == message, $"Expected the refusal '{message}' but got '{refusal}'" );
             }
 
-            Check( await Refusal( reread with
+            Check( await MetadataEditRefusal( reread with
             {
                 Language = "not a language"
             } ) is not null, "An invalid language tag was accepted" );

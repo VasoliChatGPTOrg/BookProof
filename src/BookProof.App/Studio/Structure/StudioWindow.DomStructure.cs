@@ -55,9 +55,9 @@ public sealed partial class StudioWindow
             _inspector.DomTree.SelectionChanged += ( _, _ ) =>
             {
                 // Selecting the inspected element again, also when the tree is rebuilt, never navigates.
-                if ( !_showingDom.Suppressed && _inspector.DomTree.SelectedItem is TreeViewItem { Tag: DomNode node } && _domInspected is { } inspected && node != inspected.Node )
+                if ( !_showingDom.Suppressed && _inspector.DomTree.SelectedItem is TreeViewItem { Tag: DomNode node } && _domInspected is { } latest && node != latest.Node )
                 {
-                    DomStructureTask = SelectDomNodeAsync( inspected.Side, inspected.Path, node );
+                    DomStructureTask = SelectDomNodeAsync( latest.Side, latest.Path, node );
                 }
             };
         }

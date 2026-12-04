@@ -68,11 +68,11 @@ internal sealed partial class GuiSuite
             var problems = new ProblemsPanel( names, ( _, _ ) => new Border(), row => opened = row, () => listed ++ );
             var list = ( ListBox ) names.Find( "StudioProblems" )!;
             var open = ( Button ) names.Find( "StudioProblemOpenSource" )!;
-            problems.Show( new( Version: 3, Findings: [ warning, error ] ), true );
+            problems.Show( new( version: 3, findings: [ warning, error ] ), true );
             Check( list.ItemCount == 2 && Equals( list.Items[ 0 ], error ) );
             list.SelectedItem = error;
             Check( open.IsEnabled );
-            problems.Show( new( Version: 4, Findings: [ error, warning ] ), true );
+            problems.Show( new( version: 4, findings: [ error, warning ] ), true );
             Check( ReferenceEquals( list.SelectedItem, error ) && opened is null );
             Check( ReferenceEquals( problems.Step( 1 ), warning ) && ReferenceEquals( problems.Step( 1 ), error ) && ReferenceEquals( problems.Step( - 1 ), warning )
                 && ReferenceEquals( problems.Step( 1 ), error ) && ReferenceEquals( list.SelectedItem, error ) && opened is null && listed == 2,
@@ -81,7 +81,7 @@ internal sealed partial class GuiSuite
             Check( ReferenceEquals( opened, error ) );
             ( ( ComboBox ) names.Find( "StudioProblemFilter" )! ).SelectedIndex = 2;
             Check( list.ItemCount == 1 && ReferenceEquals( list.Items[ 0 ], warning ) && !open.IsEnabled );
-            problems.Show( new( Failure: "Profile failed" ), true );
+            problems.Show( new( failure: "Profile failed" ), true );
             Check( list.ItemCount == 0 && ( ( TextBlock ) names.Find( "StudioProblemCounts" )! ).Text == "Validation failed · results unavailable" );
             Check( !problems.HasListedProblems && problems.Step( 1 ) is null && listed == 4, "With nothing listed there is nothing to step to" );
         } );
@@ -472,7 +472,7 @@ internal sealed partial class GuiSuite
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- source update -->" );
             Check( editor.Document.GetOffset( editor.TextArea.Selection.StartPosition.Location ) == end && editor.CaretOffset == start, "A shared buffer update reversed the selection anchor" );
-            var path = Path.Combine( temp, "reverse-selection.bookproof" );
+            var path = Path.Combine( TempDirectory, "reverse-selection.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             Pump( studio.LoadProjectLiveAsync( path ) );
             editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
@@ -589,7 +589,7 @@ internal sealed partial class GuiSuite
             viewport = pdf.GetVisualDescendants().OfType<ScrollViewer>().Single( s => s.Content is Image );
             Check( studio.State.PdfView.Zoom == 2 && Math.Abs( viewport.Offset.Y - 400 ) < 3 && studio.Session.Project.PdfPage == page && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom == 1.5,
                 $"PDF restore: zoom={studio.State.PdfView.Zoom}, y={viewport.Offset.Y}, savedY={studio.State.PdfView.ViewportY}, before={beforeY}/{beforeStored}, hidden={hiddenStored}, page={studio.Session.Project.PdfPage}/{page}, bookZoom={studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom}" );
-            var path = Path.Combine( temp, "view-continuity.bookproof" );
+            var path = Path.Combine( TempDirectory, "view-continuity.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             studio.ActivatePdfSource();
             studio.ZoomSlider.Value = 50;

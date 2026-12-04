@@ -52,7 +52,7 @@ public sealed partial class StudioWindow
     private PdfVerification? VerificationContext( int page )
     {
         var change = _liveChange;
-        var comparison = _liveComparison;
+        var comparison = LiveComparison;
         if ( change is null || comparison is null || _scan.Identity is null || page < 1 || page > _scan.PageCount || !_analysis.IsComparisonCurrent( Session.Project ) )
             return null;
         var marker = comparison.Before.PageAt( change.BeforeStart );
@@ -94,10 +94,10 @@ public sealed partial class StudioWindow
 
     private bool HasStalePdfVerification()
     {
-        if ( _liveChange is null || _liveComparison is null || CurrentPdfVerification() is not null )
+        if ( _liveChange is null || LiveComparison is null || CurrentPdfVerification() is not null )
             return false;
-        var path = _liveComparison.Before.BlockAt( _liveChange.BeforeStart )?.Document;
-        return Session.Project.PdfVerifications.Any( v => v.Fingerprint == _liveChange.Fingerprint || v.Scope == _liveComparison.Options.Scope && v.BeforeStart == _liveChange.BeforeStart && v.BeforeLength == _liveChange.BeforeLength && v.BeforePath == path );
+        var path = LiveComparison.Before.BlockAt( _liveChange.BeforeStart )?.Document;
+        return Session.Project.PdfVerifications.Any( v => v.Fingerprint == _liveChange.Fingerprint || v.Scope == LiveComparison.Options.Scope && v.BeforeStart == _liveChange.BeforeStart && v.BeforeLength == _liveChange.BeforeLength && v.BeforePath == path );
     }
 
     private string? PdfVerificationUnavailable()

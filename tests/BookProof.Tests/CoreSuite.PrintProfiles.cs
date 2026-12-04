@@ -272,7 +272,7 @@ internal sealed partial class CoreSuite
                 UnknownSettings = built.UnknownSettings.SetItem( "futureScale", "1.25" ),
                 UnknownFields = built.UnknownFields.SetItem( "assets", "{}" )
             };
-            static string[] StatedKeys( PrintProfile profile ) => [ .. profile.Values.Keys.Order( StringComparer.Ordinal ) ];
+            static string[] StatedKeys( PrintProfile reset ) => [ .. reset.Values.Keys.Order( StringComparer.Ordinal ) ];
             Check( StatedKeys( PrintProfiles.Reset( profile, PrintSettingGroup.Typography ) ).SequenceEqual( [ "chapterXpath", "gutter", "metaTitle", "pdfImageDpi", "punctuation", "sheetPaper", "tocTitle" ] )
                 && PrintProfiles.Reset( profile, PrintSettingGroup.Typography ).Rules.Length == 1
                 && PrintProfiles.Reset( profile, PrintSettingGroup.Preparation ) is { Rules.Length: 0, Values.Count: 7 } prepared && !PrintProfiles.States( prepared, "chapterXpath" )

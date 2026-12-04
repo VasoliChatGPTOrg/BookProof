@@ -11,8 +11,8 @@ internal sealed partial class GuiSuite
         {
             var studio = OpenRevision( LinkBook() );
             const string command = "import-references";
-            var path = Path.Combine( temp, "sources.bib" );
-            var local = Path.Combine( temp, "references.json" );
+            var path = Path.Combine( TempDirectory, "sources.bib" );
+            var local = Path.Combine( TempDirectory, "references.json" );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             const string malformed = "<html><p>";
             studio.Session.UpdateDraft( buffer, malformed );

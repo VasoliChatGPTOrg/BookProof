@@ -15,7 +15,7 @@ internal sealed partial class GuiSuite
             SelectChange( list, second );
             Execute( studio, "skip-change" );
             var ( original, revision ) = SnapshotBooks( studio );
-            var path = Path.Combine( temp, "comparison-review.json" );
+            var path = Path.Combine( TempDirectory, "comparison-review.json" );
             string? pattern = null;
             studio.Files.SavePath = ( _, offered ) =>
             {

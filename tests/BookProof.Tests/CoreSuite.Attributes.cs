@@ -26,7 +26,7 @@ internal sealed partial class CoreSuite
             } ),
                 "The selected element's attributes were not described as written" );
 
-            async Task<string?> Refusal( AttributeTarget attempt, ElementAttribute[] desired )
+            async Task<string?> AttributeEditRefusal( AttributeTarget attempt, ElementAttribute[] desired )
             {
                 var version = session.ChangeVersion;
                 try
@@ -52,12 +52,12 @@ internal sealed partial class CoreSuite
                 ( [ new( "id", "detail" ), new( "on click", "run()" ) ], ErrorText.Format( ErrorText.TheAttributeIsNotValidXml, "on click" ) )
             } )
             {
-                var refusal = await Refusal( target, desired );
+                var refusal = await AttributeEditRefusal( target, desired );
                 Check( refusal == message, $"Expected the refusal '{message}' but got '{refusal}'" );
             }
 
-            Check( ( await Refusal( target, [ new( "id", "detail" ), new( "onclick", "run()" ) ] ) )?.Contains( "onclick", StringComparison.Ordinal ) == true, "An unpermitted event handler attribute was written" );
-            Check( await Refusal( target with
+            Check( ( await AttributeEditRefusal( target, [ new( "id", "detail" ), new( "onclick", "run()" ) ] ) )?.Contains( "onclick", StringComparison.Ordinal ) == true, "An unpermitted event handler attribute was written" );
+            Check( await AttributeEditRefusal( target with
             {
                 Start = target.Start + 1
             }, [ new( "id", "details" ) ] ) == ErrorText.TheElementChangedBeforeItsAttributesWereApplied, "An attribute edit for a changed element was applied" );
@@ -227,7 +227,7 @@ internal sealed partial class CoreSuite
             var after = await Sample( "revision.epub" );
             var first = SourceComparison.Compare( before, after );
             var second = SourceComparison.Compare( before, after );
-            Check( first.Length > 0 && first.SequenceEqual( second ) && first.Select( file => file.GetHashCode() ).SequenceEqual( second.Select( file => file.GetHashCode() ) ),
+            Check( first.Length > 0 && first.SequenceEqual( second ) && first.Select( comparison => comparison.GetHashCode() ).SequenceEqual( second.Select( comparison => comparison.GetHashCode() ) ),
                 "Comparing the same sources twice gave different results" );
             var file = first[ 0 ];
             var changedLine = file.Lines[ ^ 1 ] with

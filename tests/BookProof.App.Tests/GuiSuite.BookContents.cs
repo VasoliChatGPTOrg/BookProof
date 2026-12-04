@@ -84,11 +84,11 @@ internal sealed partial class GuiSuite
     private void BookContentsNavigation() => Test( "Reading contents filter with ancestors, show the path to the entry, mark a missing target, say when headings stand in and go back and forward without touching drafts",
         () =>
     {
-        const string Nested = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Contents</title></head><body><nav epub:type='toc' id='contents'><ol>"
+        const string nested = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Contents</title></head><body><nav epub:type='toc' id='contents'><ol>"
             + "<li><a href='book.xhtml'>Opening</a><ol><li><a href='book.xhtml#deep'>Deep water</a></li><li><a href='book.xhtml#gone'>Lost place</a></li></ol></li>"
             + "<li><a href='second.xhtml'>Closing</a></li></ol></nav></body></html>";
         var book = TwoChapterBook( "<h1>Opening</h1><p>hello</p><h2 id='deep'>Deep water</h2>", "<h1>Closing</h1><p>Two</p>" );
-        Pump( book.ReplaceDocumentSourceAsync( "nav.xhtml", Nested ) );
+        Pump( book.ReplaceDocumentSourceAsync( "nav.xhtml", nested ) );
         var studio = OpenRevision( book );
         var baseline = Snapshot( studio.Session.Project.After! );
         var list = Find<ListBox>( studio, "StudioContentsList" );

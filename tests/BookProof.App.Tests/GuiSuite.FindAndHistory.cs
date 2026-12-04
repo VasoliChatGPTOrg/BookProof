@@ -471,7 +471,7 @@ internal sealed partial class GuiSuite
             studio.Files.SavePath = ( _, _ ) => Task.FromResult<string?>( null );
             Execute( studio, "report" );
             Check( buffer.Draft == draft && studio.Session.ChangeVersion == version );
-            var path = Path.Combine( temp, "validation-report.json" );
+            var path = Path.Combine( TempDirectory, "validation-report.json" );
             studio.Files.SavePath = ( _, _ ) => Task.FromResult<string?>( path );
             Execute( studio, "report" );
             using ( var json = System.Text.Json.JsonDocument.Parse( File.ReadAllText( path ) ) )
@@ -509,7 +509,7 @@ internal sealed partial class GuiSuite
         {
             var studio = OpenRevision( NavigationBook() );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            var path = Path.Combine( temp, "report-failure.json" );
+            var path = Path.Combine( TempDirectory, "report-failure.json" );
             var done = new TaskCompletionSource();
             ValidationReportDocument? captured = null;
             studio.Files.WriteReport = ( report, _, _ ) =>
@@ -521,7 +521,7 @@ internal sealed partial class GuiSuite
             Check( captured is not null && !studio.DocumentHost.IsEnabled && studio.Commands[ "report" ].All( control => !control.IsEnabled ) );
             try
             {
-                Pump( studio.SaveProjectToAsync( Path.Combine( temp, "blocked-during-report.bookproof" ) ) );
+                Pump( studio.SaveProjectToAsync( Path.Combine( TempDirectory, "blocked-during-report.bookproof" ) ) );
                 throw new CheckFailedException( "Save raced report export" );
             }
             catch ( InvalidOperationException ex )
@@ -555,6 +555,10 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        // Introduced by f45a6fa5 "Cover Design review mark isolation through copy preview and persistence" (no issue
+        // cited): Design difference and review marks stay out of copied XHTML and CSS, the saved project and the EPUB.
+        // Issue #503 (TD-56): the project save and the EPUB export go through SaveAndExport, so renaming the temp
+        // folder member to TempDirectory leaves no copied block.
         Test( "Design difference and review marks stay outside clipboard XHTML CSS and EPUB when invalid drafts use the last valid preview",
             () =>
         {
@@ -584,16 +588,7 @@ internal sealed partial class GuiSuite
             Check( Preserved( after, revisionBytes ) && Preserved( before, originalBytes ) && studio.Session.Project.Reviewed.Contains( change.Fingerprint ) );
             buffer.Discard();
             Pump( studio.RefreshLiveAsync() );
-            var project = Path.Combine( temp, "design-review-isolation.bookproof" );
-            var epub = Path.Combine( temp, "design-review-isolation.epub" );
-            Pump( studio.SaveProjectToAsync( project ) );
-            Pump( studio.ExportRevisionToAsync( epub ) );
-            var opening = ReviewProject.LoadAsync( project );
-            Pump( opening );
-            var reading = Book.LoadAsync( epub );
-            Pump( reading );
-            var loaded = opening.GetAwaiter().GetResult();
-            var exported = reading.GetAwaiter().GetResult();
+            var ( loaded, exported ) = SaveAndExport( studio, "design-review-isolation" );
             Check( loaded.Reviewed.Contains( change.Fingerprint ) && revisionBytes.All( r => loaded.After!.Resources[ r.Key ].SequenceEqual( r.Value ) && exported.Resources[ r.Key ].SequenceEqual( r.Value ) ) && originalBytes.All( r => loaded.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
             studio.CloseTestSession();
         } );
@@ -641,7 +636,7 @@ internal sealed partial class GuiSuite
             studio.Files.Pick = ( _, _ ) => Task.FromResult<string?>( null );
             Execute( studio, "open-revision" );
             Check( prompts == 0 && buffer.Draft == draft && other.Draft == "<invalid" );
-            var invalid = Path.Combine( temp, "not-an-epub.epub" );
+            var invalid = Path.Combine( TempDirectory, "not-an-epub.epub" );
             File.WriteAllText( invalid, "<html><body>Not an EPUB archive</body></html>" );
             var rejected = false;
             try
@@ -659,10 +654,14 @@ internal sealed partial class GuiSuite
                         studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- newer input -->" );
                         return Task.FromResult( ConfirmationChoice.Discard );
                     };
-            Pump( studio.OpenBookFromPathAsync( BookSide.Revision, Path.Combine( root, "samples/revision.epub" ) ) );
+            Pump( studio.OpenBookFromPathAsync( BookSide.Revision, Path.Combine( _repositoryRoot, "samples/revision.epub" ) ) );
             Check( prompts == 1 && ReferenceEquals( book, studio.Session.Project.After ) && buffer.Modified && buffer.Draft.Contains( "newer input" ) && other.Draft == "<invalid" );
             studio.CloseTestSession();
         } );
+        // Introduced by 1e027128 "Guard every input replacement and pending-draft close decision" (no issue cited):
+        // replacing a book input honors a cancelled Save picker, Cancel and an explicit scoped Discard. Issue #503
+        // (TD-56): the three replacement attempts share one local function, so renaming the repository root member to
+        // _repositoryRoot leaves no copied block.
         Test( "Book input replacement honors Save picker cancellation Cancel and explicit scoped Discard after validation",
             () =>
         {
@@ -671,15 +670,18 @@ internal sealed partial class GuiSuite
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- save picker canceled -->" );
             var draft = buffer.Draft;
-            studio.Answers.Unsaved = () => Task.FromResult( ConfirmationChoice.Save );
+            void ReplaceRevision( ConfirmationChoice unsavedAnswer )
+            {
+                studio.Answers.Unsaved = () => Task.FromResult( unsavedAnswer );
+                Pump( studio.OpenBookFromPathAsync( BookSide.Revision, Path.Combine( _repositoryRoot, "samples/revision.epub" ) ) );
+            }
+
             studio.Files.SavePath = ( _, _ ) => Task.FromResult<string?>( null );
-            Pump( studio.OpenBookFromPathAsync( BookSide.Revision, Path.Combine( root, "samples/revision.epub" ) ) );
+            ReplaceRevision( ConfirmationChoice.Save );
             Check( ReferenceEquals( before, studio.Session.Project.After ) && buffer.Modified && buffer.Draft == draft );
-            studio.Answers.Unsaved = () => Task.FromResult( ConfirmationChoice.Cancel );
-            Pump( studio.OpenBookFromPathAsync( BookSide.Revision, Path.Combine( root, "samples/revision.epub" ) ) );
+            ReplaceRevision( ConfirmationChoice.Cancel );
             Check( ReferenceEquals( before, studio.Session.Project.After ) && buffer.Draft == draft );
-            studio.Answers.Unsaved = () => Task.FromResult( ConfirmationChoice.Discard );
-            Pump( studio.OpenBookFromPathAsync( BookSide.Revision, Path.Combine( root, "samples/revision.epub" ) ) );
+            ReplaceRevision( ConfirmationChoice.Discard );
             Check( !ReferenceEquals( before, studio.Session.Project.After ) && !studio.Session.HasDrafts );
             studio.CloseTestSession();
         } );
@@ -701,7 +703,7 @@ internal sealed partial class GuiSuite
                         prompts ++;
                         return Task.FromResult( ConfirmationChoice.Replace );
                     };
-            var invalid = Path.Combine( temp, "invalid-replacement.pdf" );
+            var invalid = Path.Combine( TempDirectory, "invalid-replacement.pdf" );
             File.WriteAllText( invalid, "not a PDF" );
             var rejected = false;
             try
@@ -718,14 +720,14 @@ internal sealed partial class GuiSuite
                         prompts ++;
                         return Task.FromResult( ConfirmationChoice.Cancel );
                     };
-            Pump( studio.OpenPdfFromPathAsync( Path.Combine( root, "samples/source.pdf" ) ) );
+            Pump( studio.OpenPdfFromPathAsync( Path.Combine( _repositoryRoot, "samples/source.pdf" ) ) );
             Check( prompts == 1 && studio.Session.Project.PdfName == "old-scan.pdf" && buffer.Modified );
             studio.Answers.ReplacePdf = () =>
                     {
                         prompts ++;
                         return Task.FromResult( ConfirmationChoice.Replace );
                     };
-            Pump( studio.OpenPdfFromPathAsync( Path.Combine( root, "samples/source.pdf" ) ) );
+            Pump( studio.OpenPdfFromPathAsync( Path.Combine( _repositoryRoot, "samples/source.pdf" ) ) );
             Check( prompts == 2 && studio.Session.Project.PdfName == "source.pdf" && buffer.Draft == draft && other.Draft == "<invalid" && buffer.Modified && other.Modified );
             studio.CloseTestSession();
         } );

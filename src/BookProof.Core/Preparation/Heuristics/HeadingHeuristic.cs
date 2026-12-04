@@ -60,7 +60,7 @@ internal static partial class HeadingHeuristic
     private static partial Regex KeywordHeading();
 
     [ GeneratedRegex( @"^(?<number>\p{Nd}{1,3}|[IVXLCDM]{1,9})\.?$", RegexOptions.CultureInvariant ) ]
-    private static partial Regex BareNumber();
+    private static partial Regex BareNumberLine();
 
     [ GeneratedRegex( "^M{0,3}(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})$", RegexOptions.CultureInvariant ) ]
     private static partial Regex RomanNumeral();
@@ -167,7 +167,7 @@ internal static partial class HeadingHeuristic
         if ( SectionWords.Contains( line.TrimEnd( '.' ).ToLowerInvariant() ) )
             return new( HeadingKind.Section, line.TrimEnd( '.' ), false, false );
 
-        var bare = BareNumber().Match( line );
+        var bare = BareNumberLine().Match( line );
         if ( !bare.Success || !IsNumber( bare.Groups[ "number" ].Value ) || block.VisibleText != line )
             return null;
         var number = bare.Groups[ "number" ].Value;

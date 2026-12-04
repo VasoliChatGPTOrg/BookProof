@@ -2,13 +2,13 @@ namespace Vipl.BookProof.Tests;
 
 internal sealed partial class CoreSuite
 {
-    private int passed, failed;
-    private static readonly string samples = Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples" ) );
+    private int _passed, _failed;
+    private static readonly string SamplesDirectory = Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples" ) );
 
-    private static Task<Book> Sample( string name ) => Book.LoadAsync( Path.Combine( samples, name ) );
+    private static Task<Book> Sample( string name ) => Book.LoadAsync( Path.Combine( SamplesDirectory, name ) );
 
-    private const string note = "<aside id='n1' epub:type='footnote'><a href='#r1'>1</a><p>Tekst fusnote.</p></aside>";
-    private const string reference = "<a id='r1' href='#n1' epub:type='noteref'>[1]</a>";
+    private const string FootnoteMarkup = "<aside id='n1' epub:type='footnote'><a href='#r1'>1</a><p>Tekst fusnote.</p></aside>";
+    private const string NoteReferenceMarkup = "<a id='r1' href='#n1' epub:type='noteref'>[1]</a>";
 
     internal async Task<int> Run( string[] args )
     {
@@ -125,8 +125,8 @@ internal sealed partial class CoreSuite
             } );
         }
 
-        Console.WriteLine( $"\n{passed} passed; {failed} failed." );
-        return failed == 0 ? 0 : 1;
+        Console.WriteLine( $"\n{_passed} passed; {_failed} failed." );
+        return _failed == 0 ? 0 : 1;
     }
 
     async Task Test( string name, Func<Task> body )
@@ -135,12 +135,12 @@ internal sealed partial class CoreSuite
         {
             await body();
             Console.WriteLine( "PASS " + name );
-            passed ++;
+            _passed ++;
         }
         catch ( Exception e )
         {
             Console.WriteLine( "FAIL " + name + ": " + e );
-            failed ++;
+            _failed ++;
         }
     }
 

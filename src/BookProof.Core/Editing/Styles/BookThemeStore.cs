@@ -4,9 +4,9 @@ namespace Vipl.BookProof.Core;
 
 internal static class BookThemeStore
 {
-    private const string Format = "BookProof book themes v1";
+    private const string CatalogFormat = "BookProof book themes v1";
     private const string Stem = "Styles/bookproof-themes";
-    private const string HeaderText = "{\"Format\":\"" + Format + "\",";
+    private const string HeaderText = "{\"Format\":\"" + CatalogFormat + "\",";
 
     internal sealed record Catalog( string Format, ImmutableArray<BookTheme> Themes );
 
@@ -17,7 +17,7 @@ internal static class BookThemeStore
             try
             {
                 var data = JsonSerializer.Deserialize<Catalog>( bytes.AsSpan(), SavedEntries.Default );
-                if ( data is null || data.Format != Format || data.Themes.IsDefault || SavedEntries.HasNullEntry( data.Themes ) )
+                if ( data is null || data.Format != CatalogFormat || data.Themes.IsDefault || SavedEntries.HasNullEntry( data.Themes ) )
                 {
                     throw new JsonException();
                 }
@@ -60,7 +60,7 @@ internal static class BookThemeStore
     private static void Write( Book book, string? path, ImmutableArray<BookTheme> themes )
     {
         path ??= BookAssets.AvailablePath( book, Stem, EpubFormat.JsonExtension );
-        var data = new Catalog( Format, [ .. themes.OrderBy( theme => theme.Id, StringComparer.Ordinal ) ] );
+        var data = new Catalog( CatalogFormat, [ .. themes.OrderBy( theme => theme.Id, StringComparer.Ordinal ) ] );
         book.Resources[ path ] = [ .. JsonSerializer.SerializeToUtf8Bytes( data ) ];
         BookAssets.Register( book, path, EpubFormat.Json, "bookproof-themes" );
     }

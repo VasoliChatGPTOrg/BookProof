@@ -55,20 +55,20 @@ public static class BookThemes
     /// <summary>Why the name cannot be used: a built-in design shows it in some language, or another saved design has an equivalent name.</summary>
     private static string? NameConflict( BookTheme theme, IEnumerable<BookTheme> saved )
     {
-        var key = NameKey( theme.Name );
-        return Definitions.Any( preset => NameKeys( preset ).Contains( key ) ) ? ErrorText.BookThemeNameIsBuiltIn
-            : saved.Any( entry => entry.Id != theme.Id && NameKey( entry.Name ) == key ) ? ErrorText.BookThemeNameAlreadyExists
+        var key = NormalizedName( theme.Name );
+        return Definitions.Any( preset => NormalizedNames( preset ).Contains( key ) ) ? ErrorText.BookThemeNameIsBuiltIn
+            : saved.Any( entry => entry.Id != theme.Id && NormalizedName( entry.Name ) == key ) ? ErrorText.BookThemeNameAlreadyExists
             : null;
     }
 
-    private static string NameKey( string name ) => name.Trim().Normalize( System.Text.NormalizationForm.FormKC ).ToUpperInvariant();
+    private static string NormalizedName( string name ) => name.Trim().Normalize( System.Text.NormalizationForm.FormKC ).ToUpperInvariant();
 
-    private static IEnumerable<string> NameKeys( DesignPreset preset ) => new[]
+    private static IEnumerable<string> NormalizedNames( DesignPreset preset ) => new[]
     {
         CultureInfo.InvariantCulture, CultureInfo.GetCultureInfo( "sr-Latn" ), CultureInfo.CurrentUICulture
     }
-        .Select( culture => NameKey( ErrorText.Lookup( preset.NameKey, culture ) ) )
-        .Append( NameKey( preset.Id ) );
+        .Select( culture => NormalizedName( ErrorText.Lookup( preset.NameKey, culture ) ) )
+        .Append( NormalizedName( preset.Id ) );
 
     /// <summary>A fresh identity for a saved design.</summary>
     public static string NewId() => UserIdPrefix + Guid.NewGuid().ToString( "N" );

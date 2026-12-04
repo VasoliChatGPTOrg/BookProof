@@ -120,12 +120,12 @@ internal sealed partial class CoreSuite
             const string body = "<p class='ab'>a<b>b</b> a&amp;b <!-- ab --><a href='#n1' role='doc-noteref'>ab</a></p><pre>ab</pre><script>var ab;</script>"
                 + "<math xmlns='http://www.w3.org/1998/Math/MathML'><mi>ab</mi></math><p>&lt;ab&gt;</p>";
             var source = XhtmlSource( body ).Replace( "<title></title>", "<title>ab</title>", StringComparison.Ordinal );
-            TextTransformPreview Run( TextTransformRule rule ) => TransformPipeline.Preview( new TransformRuleSet( [ rule ] ), [ new( TransformChapter, source ) ] );
+            TextTransformPreview PreviewRule( TextTransformRule rule ) => TransformPipeline.Preview( new TransformRuleSet( [ rule ] ), [ new( TransformChapter, source ) ] );
 
-            var words = Run( LiteralRule( "ab", "X" ) );
+            var words = PreviewRule( LiteralRule( "ab", "X" ) );
             Check( words.Resources.Single().After == source.Replace( "<pre>ab</pre>", "<pre>X</pre>", StringComparison.Ordinal ).Replace( "&lt;ab&gt;", "&lt;X&gt;", StringComparison.Ordinal ),
                 "A rule changed markup, an attribute, a comment, the head, a script, a formula or a note label, or matched across an element" );
-            var escaped = Run( LiteralRule( "a&b", "x<y>&z" ) );
+            var escaped = PreviewRule( LiteralRule( "a&b", "x<y>&z" ) );
             Check( escaped.Findings.Single() is { Original: { } range, Before: "a&b", After: "x<y>&z" } && source.Substring( range.Offset, range.Length ) == "a&amp;b"
                 && escaped.Resources.Single().After.Contains( " x&lt;y&gt;&amp;z ", StringComparison.Ordinal ),
                 "A reference was not read as its character, or a replacement was not escaped" );
@@ -219,13 +219,13 @@ internal sealed partial class CoreSuite
             async () =>
         {
             TransformSource[] documents = [ new( "a.xhtml", XhtmlSource( "<p>x</p>" ) ), new( "b.xhtml", XhtmlSource( "<p>x</p>" ) ) ];
-            TransformRuleSet Listed( string path ) => new( [ LiteralRule( "x", "y" ) with
+            TransformRuleSet ListedRules( string path ) => new( [ LiteralRule( "x", "y" ) with
             {
                 Scope = TransformScope.Listed( [ path ] )
             } ] );
-            Check( TransformPipeline.Preview( Listed( "b.xhtml" ), documents ).Resources.Select( resource => resource.Path ).SequenceEqual( [ "b.xhtml" ] ),
+            Check( TransformPipeline.Preview( ListedRules( "b.xhtml" ), documents ).Resources.Select( resource => resource.Path ).SequenceEqual( [ "b.xhtml" ] ),
                 "A listed scope changed a document it does not list" );
-            Check( await TransformRefusal( () => Task.FromResult( TransformPipeline.Preview( Listed( "styles/book.css" ), documents ) ) )
+            Check( await TransformRefusal( () => Task.FromResult( TransformPipeline.Preview( ListedRules( "styles/book.css" ), documents ) ) )
                 == ErrorText.Format( ErrorText.TransformRuleResourceNotContent, "x", "styles/book.css" ), "A listed path that is not a content document was ignored" );
         } );
 
@@ -310,14 +310,14 @@ internal sealed partial class CoreSuite
         {
             var ( session, preview ) = await DashPreview();
             var original = session.Project.Before!.Resources.Snapshot();
-            bool Holds( Func<TextTransformResource, string> side ) => preview.Resources.All( resource => session.Project.After!.GetDocumentSource( resource.Path ) == side( resource ) );
+            bool DocumentsHold( Func<TextTransformResource, string> side ) => preview.Resources.All( resource => session.Project.After!.GetDocumentSource( resource.Path ) == side( resource ) );
             var written = await session.ApplyTextTransformsAsync( preview );
-            Check( written.Select( file => file.Path ).SequenceEqual( [ "a.xhtml", "b.xhtml" ] ) && Holds( resource => resource.After ), "The changes were not written to both documents" );
+            Check( written.Select( file => file.Path ).SequenceEqual( [ "a.xhtml", "b.xhtml" ] ) && DocumentsHold( resource => resource.After ), "The changes were not written to both documents" );
             Check( session.HistoryCount == 1 && SameResources( original, session.Project.Before!.Resources.Snapshot() ), "The changes were not one history step, or the Original changed" );
             await session.UndoAsync();
-            Check( Holds( resource => resource.Before ) && !session.CanUndo, "Undo did not restore both documents in one step" );
+            Check( DocumentsHold( resource => resource.Before ) && !session.CanUndo, "Undo did not restore both documents in one step" );
             await session.RedoAsync();
-            Check( Holds( resource => resource.After ), "Redo did not write the changes again" );
+            Check( DocumentsHold( resource => resource.After ), "Redo did not write the changes again" );
 
             var ( subset, chosen ) = await DashPreview();
             await subset.ApplyTextTransformsAsync( chosen, [ 2 ] );

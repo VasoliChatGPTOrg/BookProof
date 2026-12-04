@@ -33,7 +33,7 @@ internal sealed partial class CoreSuite
             Check( Detail() is { Name.LocalName: "h2" } heading && ( string? ) heading.Attribute( "class" ) == justified && heading.Value == "Detail",
                 "Retagging lost the paragraph's attributes or content" );
 
-            async Task<string?> Refusal( Func<Task> change )
+            async Task<string?> ParagraphChangeRefusal( Func<Task> change )
             {
                 try
                 {
@@ -45,12 +45,12 @@ internal sealed partial class CoreSuite
                 }
                 return null;
             }
-            Check( await Refusal( () => session.RetagParagraphsAsync( Selected(), [ 1 ], "div" ) ) == ErrorText.UnsupportedParagraphStyleTag, "An unsupported tag was written" );
-            Check( await Refusal( () => session.AlignParagraphsAsync( Selected() with
+            Check( await ParagraphChangeRefusal( () => session.RetagParagraphsAsync( Selected(), [ 1 ], "div" ) ) == ErrorText.UnsupportedParagraphStyleTag, "An unsupported tag was written" );
+            Check( await ParagraphChangeRefusal( () => session.AlignParagraphsAsync( Selected() with
             {
                 Side = BookSide.Original
             }, [ 1 ], "left" ) ) == ErrorText.TheOriginalIsReadOnly, "The Original was aligned" );
-            Check( await Refusal( () => session.AlignParagraphsAsync( Selected(), [ 9 ], "left" ) ) == ErrorText.TheSelectedParagraphNoLongerExists, "A missing paragraph was aligned" );
+            Check( await ParagraphChangeRefusal( () => session.AlignParagraphsAsync( Selected(), [ 9 ], "left" ) ) == ErrorText.TheSelectedParagraphNoLongerExists, "A missing paragraph was aligned" );
 
             await session.UndoAsync();
             Check( Detail() is { Name.LocalName: "p" } && ( string? ) Detail().Attribute( "class" ) == justified, "Undo did not restore the paragraph tag alone" );

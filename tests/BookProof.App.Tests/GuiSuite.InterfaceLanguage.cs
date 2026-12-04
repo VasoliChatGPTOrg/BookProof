@@ -17,7 +17,7 @@ internal sealed partial class GuiSuite
         {
             CultureInfo.CurrentUICulture = interfaceCulture;
             CultureInfo.DefaultThreadCurrentUICulture = defaultInterfaceCulture;
-            File.Delete( Path.Combine( temp, "interface-language.json" ) );
+            File.Delete( Path.Combine( TempDirectory, "interface-language.json" ) );
         }
     }
 
@@ -77,7 +77,7 @@ internal sealed partial class GuiSuite
             var defaultInterfaceCulture = CultureInfo.DefaultThreadCurrentUICulture;
             var studio = OpenStudio();
             var setting = studio.UiLanguage;
-            Check( setting.SettingsPath == Path.Combine( temp, "interface-language.json" ) && setting.Saved == InterfaceLanguage.System );
+            Check( setting.SettingsPath == Path.Combine( TempDirectory, "interface-language.json" ) && setting.Saved == InterfaceLanguage.System );
             studio.CloseTestSession();
             File.WriteAllText( setting.SettingsPath, "{ damaged" );
             Check( setting.Saved == InterfaceLanguage.System, "A damaged language setting did not fall back to System" );

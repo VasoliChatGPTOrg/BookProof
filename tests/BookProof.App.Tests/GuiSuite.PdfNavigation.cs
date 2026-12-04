@@ -7,10 +7,16 @@ internal sealed partial class GuiSuite
     {
         var studio = OpenStudio();
         Execute( studio, "sync-manual" );
-        var source = File.ReadAllText( Path.Combine( root, "samples/original.html" ) ).Replace( "aria-label=\"2\"", "aria-label=\"ii\"" );
+        LoadRomanBooks( studio );
+        return studio;
+    }
+
+    /// <summary>Loads the sample original with its second printed page relabelled ii, and the sample revision.</summary>
+    private void LoadRomanBooks( StudioWindow studio )
+    {
+        var source = File.ReadAllText( Path.Combine( _repositoryRoot, "samples/original.html" ) ).Replace( "aria-label=\"2\"", "aria-label=\"ii\"" );
         Pump( studio.LoadBookAsync( BookSide.Original, Task.Run( () => Book.LoadBytesAsync( "roman.html", System.Text.Encoding.UTF8.GetBytes( source ) ) ).GetAwaiter().GetResult() ) );
         Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
-        return studio;
     }
 
     /// <summary>Opens the sample scan in three-way comparison and calibrates its second page to the selected printed page.</summary>
@@ -598,7 +604,7 @@ internal sealed partial class GuiSuite
             Check( two[ 0 ] > .5 && three[ 0 ] > 1d / 3 );
             Execute( studio, "focus-inspector", "hide-inspector", "continuous" );
             Check( studio.State.ThreeWayPaneWeights.SequenceEqual( three ) );
-            var path = Path.Combine( temp, "source-columns.bookproof" );
+            var path = Path.Combine( TempDirectory, "source-columns.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             Execute( studio, "balance-source-columns", "focus-inspector" );
             Pump( studio.LoadProjectLiveAsync( path ) );
@@ -723,6 +729,10 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        // Introduced by 5da3f9ee "Implement FLOW-12 complete spine and auxiliary navigation in both scopes": explicit
+        // auxiliary navigation survives scope changes and a project reopen, then yields to wheel scrolling. Issue #503
+        // (TD-56): the project round trip calls the shared ReopenProject, so renaming the temp folder member to
+        // TempDirectory leaves no copied block.
         Test( "Explicit auxiliary navigation survives scope and project changes then yields to real wheel scrolling",
             () =>
         {
@@ -743,9 +753,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "current-html" );
             Check( studio.State.ActivePath == "nav.xhtml" );
             Execute( studio, "entire-epub" );
-            var path = Path.Combine( temp, "auxiliary-navigation.bookproof" );
-            Pump( studio.SaveProjectToAsync( path ) );
-            Pump( studio.LoadProjectLiveAsync( path ) );
+            ReopenProject( studio, "auxiliary-navigation.bookproof" );
             studio.UpdateLayout();
             Check( studio.State.Scope == BookViewScope.EntireEpub && studio.State.ActivePath == "nav.xhtml" && studio.Views[ BookSide.Revision ].Editors.ContainsKey( "nav.xhtml" ) );
             var auxiliary = studio.Views[ BookSide.Revision ].Editors[ "nav.xhtml" ];

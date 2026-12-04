@@ -484,7 +484,7 @@ internal sealed partial class CoreSuite
             try
             {
                 var input = Path.Combine( directory, "input.epub" );
-                File.Copy( Path.Combine( samples, "revision.epub" ), input );
+                File.Copy( Path.Combine( SamplesDirectory, "revision.epub" ), input );
                 var book = await Book.LoadAsync( input );
                 var previous = await File.ReadAllBytesAsync( input );
                 foreach ( var path in new[]
@@ -569,7 +569,7 @@ internal sealed partial class CoreSuite
         await Test( "Revision input identity survives draft, style, correction and Undo transactions",
             async () =>
         {
-            var path = Path.Combine( samples, "revision.epub" );
+            var path = Path.Combine( SamplesDirectory, "revision.epub" );
             var session = new EditingSession( new ReviewProject
             {
                 Before = await Sample( "original.html" )

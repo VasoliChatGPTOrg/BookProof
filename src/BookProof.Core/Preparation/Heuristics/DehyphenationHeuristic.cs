@@ -51,7 +51,7 @@ internal static class DehyphenationHeuristic
         var last = first.LastNonSpace;
         var continuation = second.FirstNonSpace;
         if ( last < 0 || continuation < 0 ||
-            OcrHyphenation.LineWraps( first.Text[ .. ( last + 1 ) ] + "\n" + second.Text[ continuation .. ] ).FirstOrDefault( wrap => wrap.Start == last ) is not { } wrap )
+            OcrHyphenation.LineWraps( first.Text[ .. ( last + 1 ) ] + "\n" + second.Text[ continuation .. ] ).FirstOrDefault( candidate => candidate.Start == last ) is not { } wrap )
             return null;
 
         var hyphen = first.Origins[ last ];

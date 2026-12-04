@@ -77,7 +77,7 @@ public sealed partial class StudioWindow
         var wasRendering = _rendering.Suppressed;
         using ( _rendering.Enter() )
         {
-            _liveChange = _navigation.Changes.Refresh( _liveComparison, Session.Project.Reviewed, State.SkippedChanges.ToHashSet( StringComparer.Ordinal ), State.GroupChangesByFile, _liveChange, selectFirst,
+            _liveChange = _navigation.Changes.Refresh( LiveComparison, Session.Project.Reviewed, State.SkippedChanges.ToHashSet( StringComparer.Ordinal ), State.GroupChangesByFile, _liveChange, selectFirst,
                 State.RestoredChanges.Count );
         }
         UpdateComparisonFreshness();
@@ -89,9 +89,9 @@ public sealed partial class StudioWindow
 
     private void UpdateComparisonFreshness()
     {
-        _navigation.Changes.ShowCurrency( _liveComparison?.Changes.Count ?? 0,
+        _navigation.Changes.ShowCurrency( LiveComparison?.Changes.Count ?? 0,
             Session.Buffers.Any( buffer => buffer.Side == BookSide.Revision && buffer.Modified ),
-            _liveComparison is not null && !_analysis.IsComparisonCurrent( Session.Project ),
+            LiveComparison is not null && !_analysis.IsComparisonCurrent( Session.Project ),
             CurrentDraftReview );
         UpdateReviewCommandAvailability();
     }
@@ -103,7 +103,7 @@ public sealed partial class StudioWindow
         _correction.After.Text = _liveChange?.AfterText ?? "";
         _correction.Caption.Text = _liveChange is null ? UiText.NoSelectedChange2 : UiText.Format( UiText.ChangeOf,
             _liveChange.Number,
-            _liveComparison?.Changes.Count ?? 0,
+            LiveComparison?.Changes.Count ?? 0,
             _liveChange.Category,
             ReviewStateLabel( Session.Project.Reviewed.Contains( _liveChange.Fingerprint ) ),
             ContentScopeLabel( Session.Project.Options.Scope ) );
@@ -248,7 +248,7 @@ public sealed partial class StudioWindow
 
     private void UpdateEditorViewCommands()
     {
-        var hasDocument = !_pdfFocused && State.ActivePath is { } path && Session.BookFor( State.ActiveSide )?.Resources.ContainsKey( path ) == true;
+        var hasDocument = !PdfFocused && State.ActivePath is { } path && Session.BookFor( State.ActiveSide )?.Resources.ContainsKey( path ) == true;
         foreach ( var ( id, view ) in new[]
         {
             ( "view-code", EditorView.Code ),
@@ -261,7 +261,7 @@ public sealed partial class StudioWindow
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
             {
                 control.IsEnabled = enabled;
-                control.IsVisible = !_pdfFocused;
+                control.IsVisible = !PdfFocused;
                 control.Classes.Set( "studio-editor-active", active );
                 AutomationProperties.SetName( control, UiText.Format( UiText.View2, view, active ? UiText.ActiveViewSuffix : "" ) );
                 var description = EditorViewHelp( view );

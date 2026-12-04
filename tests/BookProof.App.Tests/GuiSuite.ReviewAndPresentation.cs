@@ -206,7 +206,7 @@ internal sealed partial class GuiSuite
             Pump( studio.PreviewUpdateTask );
             studio.UpdateLayout();
             Check( split.GetVisualDescendants().OfType<TextBox>().Any( t => t.Text?.Contains( "Source in Split" ) == true ) && buffer.Draft == source.Text );
-            var path = Path.Combine( temp, "linked-split.bookproof" );
+            var path = Path.Combine( TempDirectory, "linked-split.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             Execute( studio, "undo" );
             Check( buffer.Draft == original && !buffer.Modified );
@@ -264,7 +264,7 @@ internal sealed partial class GuiSuite
             Check( !studio.LeftHost.IsVisible && !studio.InspectorHost.IsVisible );
             ClickCommandButton( studio, "toggle-panel:book" );
             Check( studio.LeftHost.IsVisible && studio.State.NavigatorPinned && Find<TabControl>( studio, "StudioNavigator" ).SelectedIndex == 1 );
-            var path = Path.Combine( temp, "responsive-panels.bookproof" );
+            var path = Path.Combine( TempDirectory, "responsive-panels.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             ClickCommandButton( studio, "toggle-panel:inspector" );
             Check( studio.InspectorHost.IsVisible && studio.State.InspectorPinned );
@@ -310,7 +310,7 @@ internal sealed partial class GuiSuite
             studio.Files.Pick = ( title, patterns ) =>
             {
                 picked = title == UiText.OpenEpub && patterns.SequenceEqual( new[] { "*.epub" } );
-                return Task.FromResult<string?>( Path.Combine( root, "samples", "revision.epub" ) );
+                return Task.FromResult<string?>( Path.Combine( _repositoryRoot, "samples", "revision.epub" ) );
             };
             open.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( studio.CommandTask );
@@ -323,7 +323,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "two-way" );
             Check( studio.State.Mode == WorkMode.Compare && studio.State.RibbonTab == StudioRibbonTab.Compare && !studio.State.ThreeWay );
             studio.Answers.Unsaved = () => throw new InvalidOperationException( "Attaching the first reference tried to discard the editable book's draft." );
-            Pump( studio.OpenBookFromPathAsync( BookSide.Original, Path.Combine( root, "samples", "original.html" ) ) );
+            Pump( studio.OpenBookFromPathAsync( BookSide.Original, Path.Combine( _repositoryRoot, "samples", "original.html" ) ) );
             Check( studio.Session.Project.Before is not null && ReferenceEquals( buffer, studio.Session.FindBuffer( BookSide.Revision, buffer.Path ) ) );
             Execute( studio, "three-way", "mode-edit" );
             Check( studio.State.Mode == WorkMode.Edit && studio.State.RibbonTab == StudioRibbonTab.Home && buffer.Draft == "<invalid" && buffer.Modified );
@@ -428,13 +428,15 @@ internal sealed partial class GuiSuite
             Check( studio.Session.Project.PageMapping.Offset == 1 && studio.Session.Project.PdfPage == 3 );
             studio.CloseTestSession();
         } );
+        // Introduced by 4704d2c3 "Implement PDF-05 page mapping and explicit source calibration": a nonnumeric printed
+        // page stays unresolved until explicit calibration. Issue #503 (TD-56): the roman-labelled books come from
+        // LoadRomanBooks, which OpenRomanBooks also uses, so renaming the repository root member to _repositoryRoot
+        // leaves no copied block.
         Test( "Nonnumeric source pages remain unresolved until explicit calibration",
             () =>
         {
             var studio = OpenStudio();
-            var original = File.ReadAllText( Path.Combine( root, "samples/original.html" ) ).Replace( "aria-label=\"2\"", "aria-label=\"ii\"" );
-            Pump( studio.LoadBookAsync( BookSide.Original, Task.Run( () => Book.LoadBytesAsync( "roman.html", System.Text.Encoding.UTF8.GetBytes( original ) ) ).GetAwaiter().GetResult() ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+            LoadRomanBooks( studio );
             Pump( studio.LoadLivePdfAsync( SampleBytes( "source.pdf" ), "source.pdf" ) );
             Check( Find<TextBlock>( studio, "StudioPdfMapping" ).Text!.Contains( "calibration required" ) );
             Find<NumericUpDown>( studio, "StudioPdfAlignmentPage" ).Value = 2;
@@ -681,6 +683,10 @@ internal sealed partial class GuiSuite
             }
         } );
 
+        // Introduced by 346ebd8c "Implement MODE-10 versioned project workspace persistence": a reopened project
+        // restores the editor mode, context, selection and ribbon preferences. Issue #503 (TD-56): the save and the
+        // second-window restore call RestoreInSecondWindow, so renaming the temp folder member to TempDirectory leaves
+        // no copied block.
         Test( "Opening a project restores editor mode, context, selection and ribbon preferences",
             () =>
         {
@@ -694,10 +700,7 @@ internal sealed partial class GuiSuite
             editor.Select( 30, 7 );
             studio.Ribbon.SelectedIndex = 5;
             Execute( studio, "collapse-ribbon" );
-            var path = Path.Combine( temp, "workspace.bookproof" );
-            Pump( studio.Session.Project.SaveAsync( path ) );
-            var restored = OpenStudio();
-            Pump( restored.LoadProjectLiveAsync( path ) );
+            var restored = RestoreInSecondWindow( studio, "workspace.bookproof" );
             Check( restored.State.Mode == WorkMode.Edit && restored.State.Editor == EditorView.Code && restored.State.Flow == DocumentFlow.Continuous && restored.State.Scope == BookViewScope.CurrentHtml && restored.State.DarkPaper );
             Check( restored.State.ActiveSide == BookSide.Revision && restored.State.ActivePath == "book.xhtml" && restored.Ribbon.SelectedIndex == 5 && restored.State.RibbonCollapsed );
             var opened = restored.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
@@ -706,6 +709,10 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
             restored.CloseTestSession();
         } );
+        // Introduced by 346ebd8c "Implement MODE-10 versioned project workspace persistence": a reopened project
+        // restores PDF focus and the physical page without an initial follow jump. Issue #503 (TD-56): the save and the
+        // second-window restore call RestoreInSecondWindow, so renaming the temp folder member to TempDirectory leaves
+        // no copied block.
         Test( "Project restores PDF focus and physical page without an initial follow jump",
             () =>
         {
@@ -716,10 +723,7 @@ internal sealed partial class GuiSuite
             var savedPage = studio.Session.Project.PdfPage;
             studio.State.FollowPdf = true;
             studio.ActivatePdfSource();
-            var path = Path.Combine( temp, "pdf-focus.bookproof" );
-            Pump( studio.Session.Project.SaveAsync( path ) );
-            var restored = OpenStudio();
-            Pump( restored.LoadProjectLiveAsync( path ) );
+            var restored = RestoreInSecondWindow( studio, "pdf-focus.bookproof" );
             Check( restored.State.ThreeWay && restored.State.PdfFocused && restored.State.FollowPdf && restored.Session.Project.PdfPage == savedPage );
             Check( restored.DocumentStatus.Text!.StartsWith( "PDF ·", StringComparison.Ordinal ) && restored.Commands[ "view-code" ].All( c => !c.IsVisible ) );
             Check( restored.LivePdfCount == studio.LivePdfCount && !restored.Session.Dirty );
@@ -727,6 +731,10 @@ internal sealed partial class GuiSuite
             restored.CloseTestSession();
         } );
 
+        // Introduced by 94f32fb3 "Implement UI-12 optional text-aligned ruler with project persistence": the optional
+        // ruler is hidden by default, preserves drafts and returns with the saved project. Issue #503 (TD-56): the save
+        // and the second-window restore call RestoreInSecondWindow, so renaming the temp folder member to TempDirectory
+        // leaves no copied block.
         Test( "Optional ruler stays hidden by default, preserves drafts and returns with the saved project",
             () =>
         {
@@ -759,16 +767,17 @@ internal sealed partial class GuiSuite
             Execute( studio, "view-split" );
             Check( studio.EditorHost.GetVisualDescendants().OfType<DocumentRuler>().Count() == 1 );
             Pump( studio.Session.ApplyDraftsAsync() );
-            var path = Path.Combine( temp, "ruler.bookproof" );
-            Pump( studio.Session.Project.SaveAsync( path ) );
-            var restored = OpenStudio();
-            Pump( restored.LoadProjectLiveAsync( path ) );
+            var restored = RestoreInSecondWindow( studio, "ruler.bookproof" );
             Check( restored.State.ShowRuler && restored.EditorHost.GetVisualDescendants().OfType<DocumentRuler>().Count() == 1 );
             Check( !restored.Session.Project.After!.GetDocumentSource( buffer.Path ).Contains( "Document view ruler" ) );
             studio.CloseTestSession();
             restored.CloseTestSession();
         } );
 
+        // Introduced by d8b080cc "Implement MODE-09 independent comparison content and document view scopes": the
+        // comparison content scope is independent of the visible book scope and pending drafts and is saved. Issue #503
+        // (TD-56): the save and the second-window restore call RestoreInSecondWindow, so renaming the temp folder
+        // member to TempDirectory leaves no copied block.
         Test( "Comparison content scope is independent of visible book scope and pending drafts",
             () =>
         {
@@ -798,10 +807,7 @@ internal sealed partial class GuiSuite
             Check( changes.Items.OfType<TextChange>().Select( c => c.Fingerprint ).SequenceEqual( mainChanges.Select( c => c.Fingerprint ) ) );
             buffer.Discard();
             Execute( studio, "compare-notes" );
-            var path = Path.Combine( temp, "comparison-scope.bookproof" );
-            Pump( studio.Session.Project.SaveAsync( path ) );
-            var restored = OpenStudio();
-            Pump( restored.LoadProjectLiveAsync( path ) );
+            var restored = RestoreInSecondWindow( studio, "comparison-scope.bookproof" );
             Check( restored.Session.Project.Options.Scope == TextScope.Footnotes && restored.State.Scope == BookViewScope.EntireEpub );
             studio.CloseTestSession();
             restored.CloseTestSession();

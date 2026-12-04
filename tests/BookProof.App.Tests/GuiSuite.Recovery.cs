@@ -9,8 +9,8 @@ internal sealed partial class GuiSuite
         Test( "Recovery versions keep valid and invalid drafts without saving, and the next start restores the selected version as unsaved work, keeps it for later or discards it",
             () =>
         {
-            var root = Path.Combine( temp, "recovery" );
-            var projectPath = Path.Combine( temp, "work.bookproof" );
+            var root = Path.Combine( TempDirectory, "recovery" );
+            var projectPath = Path.Combine( TempDirectory, "work.bookproof" );
             var studio = OpenRevision( NavigationBook() );
             Pump( studio.SaveProjectToAsync( projectPath ) );
             var saved = File.ReadAllBytes( projectPath );

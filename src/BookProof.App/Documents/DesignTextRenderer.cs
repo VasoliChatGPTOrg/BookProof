@@ -231,7 +231,7 @@ internal sealed class DesignTextRenderer( Control theme,
     // The OpenType feature a reading system uses for font-variant-caps: small-caps.
     private static readonly FontFeatureCollection SmallCapsFeatures = FontFeatureCollection.Parse( "smcp" );
 
-    private static bool SmallCaps( IElement element ) => DesignDocument.ComputedValue( element, CssProperties.FontVariantCaps ) == SmallCapsValue;
+    private static bool UsesSmallCaps( IElement element ) => DesignDocument.ComputedValue( element, CssProperties.FontVariantCaps ) == SmallCapsValue;
 
     /// <summary>
     /// The family, size, color and highlight that inline elements give their text where they differ from the paragraph's. Proofing
@@ -259,7 +259,7 @@ internal sealed class DesignTextRenderer( Control theme,
                 !LayoutValue.Unchanged( _blockSize, size ) && _blockSize > 0 ? display.FontSize * size / _blockSize : null,
                 Authored( parent ) ? Differing( DesignDocument.ComputedValue( parent, CssProperties.Color ), _blockColor ) : null,
                 Authored( parent ) ? Differing( DesignDocument.ComputedValue( parent, CssProperties.BackgroundColor ), _blockBackground ) : null,
-                SmallCaps( parent ) );
+                UsesSmallCaps( parent ) );
             _elements[ parent ] = font;
             return font;
         }

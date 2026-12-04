@@ -7,7 +7,7 @@ public sealed partial class StudioWindow
     private sealed record IgnoreEntry( string Caption, ProofingIgnoreRule? Rule = null, SuppressedProofingOccurrence? Occurrence = null );
 
     private Task ManageProofingIgnoresAsync() => RunProofingProjectDialogAsync( "manage-ignore",
-        async ( session, book, Current, token ) =>
+        async ( session, book, isCurrent, token ) =>
     {
         var entries = State.ProofingIgnoreRules
             .Select( rule => new IgnoreEntry( RuleCaption( rule ), Rule: rule ) )
@@ -16,14 +16,14 @@ public sealed partial class StudioWindow
                     UiText.Format( UiText.ProofingTemporaryIgnore, item.Finding.Evidence, item.Finding.Path, item.Finding.Range.Offset ), Occurrence: item ) ) : [] )
             .ToArray();
         var dialog = new ProofingIgnoreDialog( entries.Select( entry => entry.Caption ).ToArray() );
-        if ( await dialog.ShowDialog<ProofingIgnoreChoice?>( this ) is not { } choice || !Current() )
+        if ( await dialog.ShowDialog<ProofingIgnoreChoice?>( this ) is not { } choice || !isCurrent() )
             return;
         var selected = choice.Index >= 0 && choice.Index < entries.Length ? entries[ choice.Index ] : null;
         if ( choice.Action == ProofingIgnoreAction.Reveal )
         {
             if ( selected is not null )
             {
-                await RevealIgnoredProofingSourceAsync( book, selected, Current, token );
+                await RevealIgnoredProofingSourceAsync( book, selected, isCurrent, token );
             }
             return;
         }
@@ -34,7 +34,7 @@ public sealed partial class StudioWindow
         var confirmation = new ConfirmationDialog( "StudioConfirmRemoveProofingIgnores", "studio-confirm-changes-dialog", title,
             all ? UiText.ConfirmRemoveAllProofingIgnores : UiText.Format( UiText.ConfirmRemoveOneProofingIgnore, selected!.Caption ),
             ( title, ConfirmationChoice.Discard ) );
-        if ( await confirmation.ShowDialog<ConfirmationChoice>( this ) != ConfirmationChoice.Discard || !Current() )
+        if ( await confirmation.ShowDialog<ConfirmationChoice>( this ) != ConfirmationChoice.Discard || !isCurrent() )
             return;
         RemoveProofingIgnores( all ? entries : [ selected! ] );
     } );

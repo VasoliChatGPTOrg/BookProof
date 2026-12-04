@@ -232,25 +232,25 @@ REVISION NOTE
   <data name="InspectionRuleBrokenInternalLink" xml:space="preserve">
     <value>Broken internal link</value>
   </data>
-  <data name="InspectionRuleCSSHidesContent" xml:space="preserve">
+  <data name="InspectionRuleCssHidesContent" xml:space="preserve">
     <value>CSS hides content</value>
   </data>
-  <data name="InspectionRuleCSSImport" xml:space="preserve">
+  <data name="InspectionRuleCssImport" xml:space="preserve">
     <value>CSS import</value>
   </data>
-  <data name="InspectionRuleCSSParse" xml:space="preserve">
+  <data name="InspectionRuleCssParse" xml:space="preserve">
     <value>CSS parse</value>
   </data>
-  <data name="InspectionRuleDuplicateID" xml:space="preserve">
+  <data name="InspectionRuleDuplicateId" xml:space="preserve">
     <value>Duplicate ID</value>
   </data>
   <data name="InspectionRuleEventHandler" xml:space="preserve">
     <value>Event handler</value>
   </data>
-  <data name="InspectionRuleExecutableURL" xml:space="preserve">
+  <data name="InspectionRuleExecutableUrl" xml:space="preserve">
     <value>Executable URL</value>
   </data>
-  <data name="InspectionRuleExternalCSSResource" xml:space="preserve">
+  <data name="InspectionRuleExternalCssResource" xml:space="preserve">
     <value>External CSS resource</value>
   </data>
   <data name="InspectionRuleExternalResource" xml:space="preserve">
@@ -271,7 +271,7 @@ REVISION NOTE
   <data name="InspectionRuleFootnoteTextChanged" xml:space="preserve">
     <value>Footnote text changed</value>
   </data>
-  <data name="InspectionRuleGeneratedCSSContent" xml:space="preserve">
+  <data name="InspectionRuleGeneratedCssContent" xml:space="preserve">
     <value>Generated CSS content</value>
   </data>
   <data name="InspectionRuleHiddenContent" xml:space="preserve">
@@ -292,7 +292,7 @@ REVISION NOTE
   <data name="InspectionRulePageContextChanged" xml:space="preserve">
     <value>Page context changed</value>
   </data>
-  <data name="InspectionRulePageIDMissing" xml:space="preserve">
+  <data name="InspectionRulePageIdMissing" xml:space="preserve">
     <value>Page ID missing</value>
   </data>
   <data name="InspectionRulePageLabelChanged" xml:space="preserve">
@@ -316,7 +316,7 @@ REVISION NOTE
   <data name="InspectionRuleUnapprovedAttribute" xml:space="preserve">
     <value>Unapproved attribute</value>
   </data>
-  <data name="InspectionRuleUnapprovedCSSProperty" xml:space="preserve">
+  <data name="InspectionRuleUnapprovedCssProperty" xml:space="preserve">
     <value>Unapproved CSS property</value>
   </data>
   <data name="InspectionRuleUnapprovedClass" xml:space="preserve">

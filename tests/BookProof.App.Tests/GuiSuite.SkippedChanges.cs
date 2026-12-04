@@ -63,14 +63,6 @@ internal sealed partial class GuiSuite
     private static bool BooksPreserved( StudioWindow studio, Dictionary<string, byte[]> original, Dictionary<string, byte[]> revision ) =>
         Preserved( studio.Session.Project.Before!, original ) && Preserved( studio.Session.Project.After!, revision ) && !studio.Session.HasDrafts;
 
-    /// <summary>Saves the project under the test folder and opens it again in the same window.</summary>
-    private void ReopenProject( StudioWindow studio, string name )
-    {
-        var path = Path.Combine( temp, name );
-        Pump( studio.SaveProjectToAsync( path ) );
-        Pump( studio.LoadProjectLiveAsync( path ) );
-    }
-
     private void SkippedChangeChecks()
     {
         Test( "A right-clicked difference offers the ribbon's review commands with their state and runs them on that difference",

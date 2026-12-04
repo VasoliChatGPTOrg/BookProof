@@ -4,22 +4,22 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite : IDisposable
 {
-    private int passed, failed;
-    private readonly string root, _tempRoot;
+    private int _passed, _failed;
+    private readonly string _repositoryRoot, _tempRoot;
     private GuiCase? _case;
 
-    private string temp => _case?.DirectoryPath ?? _tempRoot;
+    private string TempDirectory => _case?.DirectoryPath ?? _tempRoot;
 
     private ReviewProject? _fixtureProject;
     private StudioWindow? _fixtureWindow;
 
-    private ReviewProject project => _fixtureProject ??= new()
+    private ReviewProject FixtureProject => _fixtureProject ??= new()
     {
         Before = Sample( "original.html" ),
         After = Sample( "revision.epub" )
     };
 
-    private StudioWindow window
+    private StudioWindow FixtureWindow
     {
         get
         {
@@ -27,15 +27,15 @@ internal sealed partial class GuiSuite : IDisposable
                 return _fixtureWindow;
             var studio = Track( ( StudioWindow ) Vipl.BookProof.App.App.CreateMainWindow( [], Scripted ) );
             studio.Show();
-            Pump( studio.LoadBookAsync( BookSide.Original, project.Before! ) );
-            Pump( studio.LoadBookAsync( BookSide.Revision, project.After! ) );
+            Pump( studio.LoadBookAsync( BookSide.Original, FixtureProject.Before! ) );
+            Pump( studio.LoadBookAsync( BookSide.Revision, FixtureProject.After! ) );
             return _fixtureWindow = studio;
         }
     }
 
     internal GuiSuite( string root, string temp )
     {
-        this.root = root;
+        _repositoryRoot = root;
         _tempRoot = temp;
     }
 
@@ -47,7 +47,7 @@ internal sealed partial class GuiSuite : IDisposable
         {
             // Issue #95 (QUALITY-11): startup, UI dispatcher and managed background failures are captured in a local crash
             // report.
-            Test( "Crash report captures " + scenario + " failures in a child process", () => CrashReportChecks.Check( scenario, temp ) );
+            Test( "Crash report captures " + scenario + " failures in a child process", () => CrashReportChecks.Check( scenario, TempDirectory ) );
         }
 
         ConfigurationAndStatus();
@@ -206,8 +206,8 @@ internal sealed partial class GuiSuite : IDisposable
         SourceLintChecks();
         ReadingAnnotationChecks();
         KantCorpusChecks();
-        Console.WriteLine( $"\n{passed} GUI checks passed; {failed} failed." );
-        return failed == 0 ? 0 : 1;
+        Console.WriteLine( $"\n{_passed} GUI checks passed; {_failed} failed." );
+        return _failed == 0 ? 0 : 1;
     }
 
     public void Dispose() => _case?.Dispose();
@@ -251,12 +251,12 @@ internal sealed partial class GuiSuite : IDisposable
         }, panes );
     }
 
-    private Book Sample( string name ) => Task.Run( () => Book.LoadAsync( Path.Combine( root, "samples", name ) ) ).GetAwaiter().GetResult();
+    private Book Sample( string name ) => Task.Run( () => Book.LoadAsync( Path.Combine( _repositoryRoot, "samples", name ) ) ).GetAwaiter().GetResult();
 
-    private byte[] SampleBytes( string name ) => File.ReadAllBytes( Path.Combine( root, "samples", name ) );
+    private byte[] SampleBytes( string name ) => File.ReadAllBytes( Path.Combine( _repositoryRoot, "samples", name ) );
 
     /// <summary>Registers the scripted services with this test's directory.</summary>
-    private void Scripted( IServiceCollection services ) => ScriptedServices.Register( services, temp );
+    private void Scripted( IServiceCollection services ) => ScriptedServices.Register( services, TempDirectory );
 
     private StudioRuntime ScriptedRuntime( ReviewAnalysis? analysis = null, string? configurationDirectory = null ) => StudioRuntime.Create( analysis, configurationDirectory, Scripted );
 
@@ -338,7 +338,7 @@ internal sealed partial class GuiSuite : IDisposable
         return studio;
     }
 
-    T Find<T>( string name ) where T : Control => Find<T>( window, name );
+    T Find<T>( string name ) where T : Control => Find<T>( FixtureWindow, name );
 
     static void Check( bool condition, string message = "Assertion failed" )
     {
@@ -428,7 +428,7 @@ internal sealed partial class GuiSuite : IDisposable
 
     Book NavigationBook() => Task.Run( async () =>
     {
-        var book = await Book.LoadAsync( Path.Combine( root, "samples/revision.epub" ) );
+        var book = await Book.LoadAsync( Path.Combine( _repositoryRoot, "samples/revision.epub" ) );
         var paragraphs = string.Join( "\n", Enumerable.Range( 0, 45 ).Select( i => $"<p>Paragraph {i}: Enough text to place the target beyond the initial viewport.</p>" ) );
         AddSpineDocument( book, "second", "second.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Navigation</title></head><body>\n<h1 id='start'>Shared title</h1>\n" + paragraphs + "\n<h2 id='target-heading'>Shared title</h2>\n<p id='target-paragraph'>Target <span id='inline-anchor'>inline anchor</span>.</p></body></html>" );
         book.Resources[ "nav.xhtml" ] = [ .. System.Text.Encoding.UTF8.GetBytes( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Contents</title></head><body><h1 id='toc-heading'>Contents</h1><nav id='contents'><ol><li><a href='second.xhtml#target-heading'>Second chapter</a></li></ol></nav></body></html>" ) ];
@@ -520,12 +520,12 @@ internal sealed partial class GuiSuite : IDisposable
                 _case = scope;
                 body();
             }
-            passed ++;
+            _passed ++;
             Console.WriteLine( "PASS " + name );
         }
         catch ( Exception error )
         {
-            failed ++;
+            _failed ++;
             Console.WriteLine( "FAIL " + name + ": " + error );
         }
         finally

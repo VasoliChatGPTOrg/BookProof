@@ -95,7 +95,7 @@ internal sealed partial class GuiSuite
         Check( restored == panel.Profile, "The profile does not come back with the project's workspace state" );
 
         // Export writes that profile as a portable file; keeping it stores a preset; a new profile starts from the defaults.
-        var file = Path.Combine( temp, "novel.bpprint" );
+        var file = Path.Combine( TempDirectory, "novel.bpprint" );
         var suggested = ExportTo( studio, "print-profile-export", file );
         Check( suggested == FilePatterns.PrintProfileFileName( panel.Profile.Name ) + "|" + FilePatterns.PrintProfilePattern && PrintProfileFile.Parse( File.ReadAllText( file ) ) == panel.Profile
             && studio.GlobalStatus.Text == UiText.Format( UiText.PrintProfileExported, panel.Profile.Name, "novel.bpprint" ),

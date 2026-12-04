@@ -28,7 +28,7 @@ internal sealed partial class GuiSuite
             Check( !buffer.Modified && !PendingTab( studio, buffer.Path ).Classes.Contains( "studio-draft" )
                 && studio.Views[ BookSide.Revision ].Header!.Role.Text == UiText.Editable );
             Check( studio.Session.Dirty && studio.SaveLabel.Text == UiText.Unsaved && studio.Session.CaptureChanges().Drafts.IsEmpty );
-            Pump( studio.SaveProjectToAsync( Path.Combine( temp, "source-states.bookproof" ) ) );
+            Pump( studio.SaveProjectToAsync( Path.Combine( TempDirectory, "source-states.bookproof" ) ) );
             Check( !studio.Session.CaptureChanges().RequiresSave && studio.SaveLabel.Text == UiText.Saved
                 && studio.Session.Project.After!.GetDocumentSource( buffer.Path ) == draft );
             studio.CloseTestSession();

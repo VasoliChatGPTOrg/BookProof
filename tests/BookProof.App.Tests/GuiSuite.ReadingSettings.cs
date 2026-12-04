@@ -28,13 +28,13 @@ internal sealed partial class GuiSuite
         CheckBox Follows( Window dialog, string label ) => dialog.GetVisualDescendants().OfType<CheckBox>().Single( box => AutomationProperties.GetName( box ) == UiText.Format( UiText.TwoPartDetail, label, UiText.FollowBookCss ) );
         string Shown( NumericUpDown input ) => input.GetVisualDescendants().OfType<TextBox>().Single().Text ?? "";
         Button Primary( Window dialog ) => dialog.GetVisualDescendants().OfType<Button>().Single( button => button.IsDefault );
-        string[] Labels = [ UiText.LineSpacing, UiText.PaperWidth, UiText.ReadingMargins ];
+        string[] labels = [ UiText.LineSpacing, UiText.PaperWidth, UiText.ReadingMargins ];
 
         // Fields that follow the book show the book's own numbers, not an empty box.
         var dialog = Open( new(), out var untouched );
         Check( Shown( Number( dialog, UiText.LineSpacing ) ) == 1.5.ToString( "0.0", CultureInfo.InvariantCulture ) && Shown( Number( dialog, UiText.PaperWidth ) ) == "900" && Shown( Number( dialog, UiText.ReadingMargins ) ) == "30",
-            "A followed field does not show the book's value: " + string.Join( " | ", Labels.Select( label => Shown( Number( dialog, label ) ) ) ) );
-        Check( Labels.All( label => Follows( dialog, label ).IsChecked == true ), "A field of the default preferences does not follow the book" );
+            "A followed field does not show the book's value: " + string.Join( " | ", labels.Select( label => Shown( Number( dialog, label ) ) ) ) );
+        Check( labels.All( label => Follows( dialog, label ).IsChecked == true ), "A field of the default preferences does not follow the book" );
         var sample = dialog.GetVisualDescendants().OfType<StackPanel>().Single( panel => panel.Classes.Contains( "studio-reading-sample" ) );
         var blocks = sample.Children.OfType<TextBlock>().ToArray();
         Check( blocks.Length == 4 && blocks[ 0 ].FontSize > blocks[ 1 ].FontSize && blocks[ 3 ].FontSize < blocks[ 1 ].FontSize && blocks[ 1 ].Bounds.Height > blocks[ 1 ].LineHeight * 1.5,
@@ -63,15 +63,15 @@ internal sealed partial class GuiSuite
         // Follow book CSS resets every field in place; the dialog stays open and Cancel still discards.
         var custom = new ReadingPreferences( ReadingScheme.Sepia, ReadingFont.Serif, 1.5, 1.8, 760, 42, TextAlignment.Justify );
         dialog = Open( custom, out var reset );
-        Check( Shown( Number( dialog, UiText.PaperWidth ) ) == "760" && Labels.All( label => Follows( dialog, label ).IsChecked == false ), "Saved values are not shown as the reader's own" );
+        Check( Shown( Number( dialog, UiText.PaperWidth ) ) == "760" && labels.All( label => Follows( dialog, label ).IsChecked == false ), "Saved values are not shown as the reader's own" );
         dialog.FindControl<Button>( "ResetReadingPreferences" )!.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
         Dispatcher.UIThread.RunJobs();
-        Check( dialog.IsVisible && Labels.All( label => Follows( dialog, label ).IsChecked == true ) && Number( dialog, UiText.PaperWidth ).Value == 900, "Follow book CSS did not reset the fields in place" );
+        Check( dialog.IsVisible && labels.All( label => Follows( dialog, label ).IsChecked == true ) && Number( dialog, UiText.PaperWidth ).Value == 900, "Follow book CSS did not reset the fields in place" );
 
         // A narrow dialog keeps every field and its value inside the window.
         dialog.Width = dialog.MinWidth;
         Dispatcher.UIThread.RunJobs();
-        Check( Labels.All( label => Number( dialog, label ) is var input && input.TranslatePoint( new( input.Bounds.Width, 0 ), dialog )!.Value.X <= dialog.ClientSize.Width && input.Bounds.Width >= StudioLayout.Number( "ReadingDialog.NumberMinWidth", dialog ) ),
+        Check( labels.All( label => Number( dialog, label ) is var input && input.TranslatePoint( new( input.Bounds.Width, 0 ), dialog )!.Value.X <= dialog.ClientSize.Width && input.Bounds.Width >= StudioLayout.Number( "ReadingDialog.NumberMinWidth", dialog ) ),
             "A numeric field is clipped in the narrow dialog" );
         Primary( dialog ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
         Pump( reset );

@@ -63,7 +63,7 @@ public sealed partial class StudioWindow
 
     /// <summary>The finding's context in the text it was found in, while its queue is current.</summary>
     private ProofingFindingContext? ProofingIssueContext( ProofingDiagnostic finding ) =>
-        CurrentProofingQueue?.Request.Sources.FirstOrDefault( source => source.Path == finding.Path ) is { } source
+        CurrentProofingQueue?.Request.Sources.FirstOrDefault( candidate => candidate.Path == finding.Path ) is { } source
             ? ProofingFindingContext.Of( source.Text, finding.Range ) : null;
 
     private void SetProofingFilter( string command )

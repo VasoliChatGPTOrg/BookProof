@@ -14,13 +14,13 @@ public sealed partial class StudioWindow
         if ( _closed || _rendering.Suppressed || _restoringLocations.Suppressed || _capturingWorkspaceReading.Suppressed )
             return;
         CancelPositionStatus();
-        if ( !_pdfFocused && State.ActivePath is { } active && ReadingInput( State.ActiveSide ) == EditorView.Code && Session.Buffers.Any( b => b.Side == State.ActiveSide && b.Path == active && b.Error is not null ) )
+        if ( !PdfFocused && State.ActivePath is { } active && ReadingInput( State.ActiveSide ) == EditorView.Code && Session.Buffers.Any( b => b.Side == State.ActiveSide && b.Path == active && b.Error is not null ) )
         {
             SetPositionText( UiText.EPUBPositionUnavailableInvalidCode, UiText.TheSourceDraftIsInvalidPrintedPagePositionsAre );
             PositionStatusTask = Task.CompletedTask;
             return;
         }
-        if ( _pdfFocused )
+        if ( PdfFocused )
         {
             SetPositionText( UiText.Format( UiText.EPUBPResolving, PdfIndex() ), Session.Project.PdfName ?? UiText.NoPDFLoaded2 );
             if ( Session.Project.PdfContent.IsDefault )
@@ -57,7 +57,7 @@ public sealed partial class StudioWindow
         try
         {
             await Task.Delay( Options.Timing.PositionMilliseconds, ct );
-            var pdfFocused = _pdfFocused;
+            var pdfFocused = PdfFocused;
             var side = State.ActiveSide;
             var path = State.ActivePath;
             var physical = Session.Project.PdfPage;
@@ -81,7 +81,7 @@ public sealed partial class StudioWindow
             }
             var map = await GetNavigationMapAsync( ct );
             ct.ThrowIfCancellationRequested();
-            if ( pdfFocused != _pdfFocused || side != State.ActiveSide || physical != Session.Project.PdfPage )
+            if ( pdfFocused != PdfFocused || side != State.ActiveSide || physical != Session.Project.PdfPage )
                 return;
             if ( pdfFocused )
             {

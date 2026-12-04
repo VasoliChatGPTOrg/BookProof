@@ -58,7 +58,7 @@ internal sealed partial class GuiSuite
         Test( "Reading settings survive reopening independently of the document presentation",
             () =>
         {
-            var path = Path.Combine( temp, "reading.json" );
+            var path = Path.Combine( TempDirectory, "reading.json" );
             var settings = new ReadingPreferenceStore( path );
             var preferences = new ReadingPreferences( ReadingScheme.Sepia, ReadingFont.Serif, 1.5, 1.8, 760, 42 );
             settings.Choose( preferences );
@@ -78,11 +78,11 @@ internal sealed partial class GuiSuite
         Test( "Recent projects and source roles survive reopening and repeated opens move the actual path to the front",
             () =>
         {
-            var settings = Path.Combine( temp, "recent-files.json" );
+            var settings = Path.Combine( TempDirectory, "recent-files.json" );
             var first = new RecentWorkspaceFiles( settings );
-            var projectPath = Path.Combine( temp, "project.bp" );
-            var sourcePath = Path.Combine( temp, "Original", "book.epub" );
-            var revisionPath = Path.Combine( temp, "Revision", "book.epub" );
+            var projectPath = Path.Combine( TempDirectory, "project.bp" );
+            var sourcePath = Path.Combine( TempDirectory, "Original", "book.epub" );
+            var revisionPath = Path.Combine( TempDirectory, "Revision", "book.epub" );
             first.Remember( RecentFileKind.Project, projectPath );
             first.Remember( RecentFileKind.Revision, revisionPath );
             first.Remember( RecentFileKind.Original, sourcePath );

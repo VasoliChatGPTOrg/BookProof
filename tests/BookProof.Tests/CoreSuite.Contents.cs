@@ -260,7 +260,7 @@ internal sealed partial class CoreSuite
         await Test( "Source pages come from the page list and the page markers in reading order, keep Roman and repeated labels, count entries that lead nowhere and locate a reading place",
             async () =>
         {
-            const string Pages = """
+            const string navigation = """
                 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>Contents</title></head><body>
                 <nav epub:type="toc" id="toc"><ol><li><a href="a.xhtml">First</a></li></ol></nav>
                 <nav epub:type="page-list"><ol>
@@ -271,7 +271,7 @@ internal sealed partial class CoreSuite
                 </ol></nav>
                 </body></html>
                 """;
-            var book = await ContentsBook( Pages );
+            var book = await ContentsBook( navigation );
             var set = SourcePages.Read( book );
             Check( set.Origin == SourcePageOrigin.PageList && set.Unresolved == 2
                 && set.Pages.Select( page => ( page.Label, page.Path, page.ElementId, page.Document ) ).SequenceEqual( [ ( "xii", "a.xhtml", "detail", 0 ), ( "12", "b.xhtml", "section", 1 ) ] ),

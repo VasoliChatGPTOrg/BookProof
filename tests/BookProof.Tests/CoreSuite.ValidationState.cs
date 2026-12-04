@@ -53,7 +53,7 @@ internal sealed partial class CoreSuite
                     yield return row;
                 }
             }
-            var check = new ValidationCheck( Version: 3, Findings: Findings() );
+            var check = new ValidationCheck( version: 3, findings: Findings() );
             rows[ 0 ] = rows[ 0 ] with
             {
                 Severity = "Info"
@@ -64,7 +64,7 @@ internal sealed partial class CoreSuite
             {
                 BlockExportOnErrors = false
             } ) );
-            Check( new ValidationCheck( Failure: "Inspector failed" ).BlocksExport( new()
+            Check( new ValidationCheck( failure: "Inspector failed" ).BlocksExport( new()
             {
                 BlockExportOnErrors = false
             } ) );

@@ -118,7 +118,7 @@ public sealed partial class StudioWindow
     /// </summary>
     private async Task OpenCustomWorkspaceAsync( string id )
     {
-        if ( KeptWorkspaces().FirstOrDefault( workspace => workspace.Id == id ) is not { } workspace )
+        if ( KeptWorkspaces().FirstOrDefault( candidate => candidate.Id == id ) is not { } workspace )
         {
             GlobalStatus.Text = UiText.WorkspaceNoLongerKept;
             return;

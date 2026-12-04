@@ -164,7 +164,7 @@ internal sealed partial class GuiSuite
             var displayedWord = Paragraph( replacement ).Display.Inlines!.OfType<Run>().SingleOrDefault( run => run.Text == replacement );
             Check( displayedWord is { FontWeight: FontWeight.Bold, FontStyle: FontStyle.Italic }, "Design lost the edited word's typography" );
 
-            var destination = Path.Combine( temp, "rich-design.epub" );
+            var destination = Path.Combine( TempDirectory, "rich-design.epub" );
             Pump( studio.ExportRevisionToAsync( destination ) );
             var reading = Book.LoadAsync( destination );
             Pump( reading );

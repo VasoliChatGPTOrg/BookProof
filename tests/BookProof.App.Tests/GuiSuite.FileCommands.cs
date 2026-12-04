@@ -25,6 +25,10 @@ internal sealed partial class GuiSuite
             Check( FileCommandRules.ReportUnavailable( FileWrite.Report, validation ) == UiText.WaitForTheCurrentFileWriteToFinish );
             Check( FileCommandRules.ReportUnavailable( null, validation ) == UiText.OpenARevisionAndRunValidationBeforeExportingIts );
         } );
+        // Introduced by 527928c7 "Implement SAVE-04 atomic save acknowledgement and retained late drafts": a save
+        // writes its snapshot, never marks a later draft as saved and restores editor input. Issue #503 (TD-56): the
+        // held save comes from StartHeldSave, so renaming the temp folder member to TempDirectory leaves no copied
+        // block.
         Test( "Saving a snapshot cannot mark a later draft as saved and restores editor input",
             () =>
         {
@@ -32,18 +36,8 @@ internal sealed partial class GuiSuite
             Execute( studio, "view-code" );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Saved snapshot" ) );
-            var entered = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
-            var release = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
-            studio.Files.SaveProject = async ( project, path ) =>
-                    {
-                        entered.SetResult();
-                        await release.Task;
-                        await project.SaveAsync( path );
-                    };
-            var path = Path.Combine( temp, "save-snapshot.bookproof" );
-            var saving = studio.SaveProjectToAsync( path );
-            Pump( entered.Task );
-            var repeatedPath = Path.Combine( temp, "repeated-save.bookproof" );
+            var ( path, saving, release ) = StartHeldSave( studio, "save-snapshot.bookproof" );
+            var repeatedPath = Path.Combine( TempDirectory, "repeated-save.bookproof" );
             var repeatedSave = studio.SaveProjectToAsync( repeatedPath );
             Check( !repeatedSave.IsCompleted );
             Check( !studio.DocumentHost.IsEnabled && studio.Commands[ "save" ].All( c => !c.IsEnabled ) );
@@ -65,7 +59,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenRevision( Sample( "revision.epub" ) );
-            var path = Path.Combine( temp, "failed-save.bookproof" );
+            var path = Path.Combine( TempDirectory, "failed-save.bookproof" );
             Pump( studio.Session.Project.SaveAsync( path ) );
             var previous = File.ReadAllBytes( path );
             studio.Session.MarkSaved();
@@ -91,21 +85,14 @@ internal sealed partial class GuiSuite
             Check( studio.SaveLabel.Text == "✓ Saved" && studio.Commands[ "save" ].All( c => !c.Classes.Contains( "studio-file-error" ) ) && !File.ReadAllBytes( path ).SequenceEqual( previous ) );
             studio.CloseTestSession();
         } );
+        // Introduced by 527928c7 "Implement SAVE-04 atomic save acknowledgement and retained late drafts": closing
+        // during a save waits until the atomic project file is complete. Issue #503 (TD-56): the held save comes from
+        // StartHeldSave, so renaming the temp folder member to TempDirectory leaves no copied block.
         Test( "Closing during a save waits for the completed atomic project",
             () =>
         {
             var studio = OpenRevision( Sample( "revision.epub" ) );
-            var entered = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
-            var release = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
-            studio.Files.SaveProject = async ( project, path ) =>
-                    {
-                        entered.SetResult();
-                        await release.Task;
-                        await project.SaveAsync( path );
-                    };
-            var path = Path.Combine( temp, "close-save.bookproof" );
-            var saving = studio.SaveProjectToAsync( path );
-            Pump( entered.Task );
+            var ( path, saving, release ) = StartHeldSave( studio, "close-save.bookproof" );
             studio.Close();
             Dispatcher.UIThread.RunJobs();
             Check( studio.IsVisible );
@@ -118,7 +105,7 @@ internal sealed partial class GuiSuite
         Test( "Save paths keep the format extension that a platform dialog omitted without replacing an unconfirmed file",
             () =>
         {
-            var directory = Directory.CreateDirectory( Path.Combine( temp, "save-extensions" ) ).FullName;
+            var directory = Directory.CreateDirectory( Path.Combine( TempDirectory, "save-extensions" ) ).FullName;
             var exported = Path.Combine( directory, "book.reviewed" );
             Check( FilePatterns.Extension( FilePatterns.Epub ) == ".epub" && FilePatterns.Extension( "*" ) == "" );
             Check( FilePatterns.WithExtension( exported, FilePatterns.Epub, File.Exists ) == exported + ".epub", "A typed export name lost the EPUB extension" );
@@ -199,14 +186,14 @@ internal sealed partial class GuiSuite
         Test( "EPUB export protects every live input before applying pending drafts",
             () =>
         {
-            var directory = Path.Combine( temp, "export-inputs" );
+            var directory = Path.Combine( TempDirectory, "export-inputs" );
             Directory.CreateDirectory( directory );
             var original = Path.Combine( directory, "original.epub" );
             var revision = Path.Combine( directory, "revision.epub" );
             var pdf = Path.Combine( directory, "scan.epub" );
-            File.Copy( Path.Combine( root, "samples/revision.epub" ), original );
+            File.Copy( Path.Combine( _repositoryRoot, "samples/revision.epub" ), original );
             File.Copy( original, revision );
-            File.Copy( Path.Combine( root, "samples/source.pdf" ), pdf );
+            File.Copy( Path.Combine( _repositoryRoot, "samples/source.pdf" ), pdf );
             var studio = OpenBooks( Task.Run( () => Book.LoadAsync( original ) ).GetAwaiter().GetResult(),
                 Task.Run( () => Book.LoadAsync( revision ) ).GetAwaiter().GetResult() );
             Pump( studio.LoadLivePdfAsync( File.ReadAllBytes( pdf ), "scan.pdf", sourcePath: pdf ) );
@@ -242,11 +229,11 @@ internal sealed partial class GuiSuite
             var studio = OpenRevision( Sample( "revision.epub" ) );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Exported draft" ) );
-            var path = Path.Combine( temp, "reviewed-copy.epub" );
+            var path = Path.Combine( TempDirectory, "reviewed-copy.epub" );
             Pump( studio.ExportRevisionToAsync( path ) );
             var loaded = Task.Run( () => Book.LoadAsync( path ) ).GetAwaiter().GetResult();
             Check( loaded.GetDocumentSource( "book.xhtml" ).Contains( "Exported draft" ) && !buffer.Modified && studio.Session.Dirty );
-            Check( studio.Session.Project.After!.SourcePath == Path.Combine( root, "samples/revision.epub" ) );
+            Check( studio.Session.Project.After!.SourcePath == Path.Combine( _repositoryRoot, "samples/revision.epub" ) );
             var bytes = File.ReadAllBytes( path );
             studio.Session.UpdateDraft( buffer, "<html><broken>" );
             var invalid = buffer.Draft;
@@ -268,7 +255,7 @@ internal sealed partial class GuiSuite
         {
             var studio = OpenStudio( "edit" );
             Check( studio.Commands[ "save" ].All( c => !c.IsEnabled ) && studio.Commands[ "export" ].All( c => !c.IsEnabled ) );
-            var sample = Path.Combine( root, "samples/revision.epub" );
+            var sample = Path.Combine( _repositoryRoot, "samples/revision.epub" );
             Pump( studio.LoadBookAsync( BookSide.Original, Task.Run( () => Book.LoadAsync( sample ) ).GetAwaiter().GetResult() ) );
             Check( studio.Commands[ "save" ].All( c => c.IsEnabled ) && studio.Commands[ "export" ].All( c => !c.IsEnabled ) );
             Pump( studio.LoadBookAsync( BookSide.Revision, Task.Run( () => Book.LoadAsync( sample ) ).GetAwaiter().GetResult() ) );
@@ -342,7 +329,7 @@ internal sealed partial class GuiSuite
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
             Execute( studio, "show-blocking-error" );
             Check( studio.State.ActivePath == "second.xhtml" && first.Draft == pending && second.Draft == bad );
-            var path = Path.Combine( temp, "invalid-blocked.bookproof" );
+            var path = Path.Combine( TempDirectory, "invalid-blocked.bookproof" );
             try
             {
                 Pump( studio.SaveProjectToAsync( path ) );
@@ -400,7 +387,7 @@ internal sealed partial class GuiSuite
                         await release.Task;
                         await EpubExport.WriteCopyAsync( book, path, inputs );
                     };
-            var path = Path.Combine( temp, "busy-export.epub" );
+            var path = Path.Combine( TempDirectory, "busy-export.epub" );
             var exporting = studio.ExportRevisionToAsync( path );
             Pump( entered.Task );
             Check( !studio.DocumentHost.IsEnabled && studio.Commands[ "save" ].All( c => !c.IsEnabled ) && studio.Commands[ "export" ].All( c => !c.IsEnabled ) );
@@ -411,7 +398,7 @@ internal sealed partial class GuiSuite
             var rejected = false;
             try
             {
-                Pump( studio.SaveProjectToAsync( Path.Combine( temp, "export-busy.bookproof" ) ) );
+                Pump( studio.SaveProjectToAsync( Path.Combine( TempDirectory, "export-busy.bookproof" ) ) );
             }
             catch ( InvalidOperationException )
             {
@@ -440,7 +427,7 @@ internal sealed partial class GuiSuite
         {
             var studio = OpenRevision( Sample( "revision.epub" ) );
             studio.Session.MarkSaved();
-            var path = Path.Combine( temp, "retry-export.epub" );
+            var path = Path.Combine( TempDirectory, "retry-export.epub" );
             File.WriteAllText( path, "Previous exported copy" );
             studio.Files.WriteRevision = ( _, _, _ ) => Task.FromException( new IOException( "Export target is unavailable" ) );
             var failed = false;

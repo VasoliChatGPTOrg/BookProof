@@ -65,9 +65,9 @@ internal sealed class CitationEditDialog : CitationDialog
 
         suppress.IsCheckedChanged += ( _, _ ) => Store();
         library.SelectionChanged += ( _, _ ) => Update();
-        Show( 0 );
+        ShowCitedItems( 0 );
 
-        void Show( int selected )
+        void ShowCitedItems( int selected )
         {
             showing = true;
             cited.ItemsSource = items.Select( item => new ViewChoice<CitationItem>( item, Caption( item ) ) ).ToArray();
@@ -112,7 +112,7 @@ internal sealed class CitationEditDialog : CitationDialog
             if ( index < 0 || target < 0 || target >= items.Count )
                 return;
             ( items[ index ], items[ target ] ) = ( items[ target ], items[ index ] );
-            Show( target );
+            ShowCitedItems( target );
         }
 
         void Remove()
@@ -120,7 +120,7 @@ internal sealed class CitationEditDialog : CitationDialog
             if ( cited.SelectedIndex < 0 )
                 return;
             items.RemoveAt( cited.SelectedIndex );
-            Show( cited.SelectedIndex );
+            ShowCitedItems( cited.SelectedIndex );
         }
 
         void Add()
@@ -128,7 +128,7 @@ internal sealed class CitationEditDialog : CitationDialog
             if ( library.SelectedItem is not ViewChoice<BibliographicItem> { } choice || items.Any( item => item.Key == choice.Value.Key ) )
                 return;
             items.Add( new( choice.Value.Key ) );
-            Show( items.Count - 1 );
+            ShowCitedItems( items.Count - 1 );
         }
 
         void Update()

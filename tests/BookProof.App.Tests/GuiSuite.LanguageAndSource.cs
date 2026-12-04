@@ -25,8 +25,8 @@ internal sealed partial class GuiSuite
             {
                 Header = "Undo"
             } );
-            void Execute( string id ) => executed.Add( id );
-            var menu = SourceContextMenu.Create( editor, SourceGrammar.Css, History, () => activations ++, _ => null, Execute );
+            void RecordExecution( string id ) => executed.Add( id );
+            var menu = SourceContextMenu.Create( editor, SourceGrammar.Css, History, () => activations ++, _ => null, RecordExecution );
             var items = menu.Items.OfType<MenuItem>().ToArray();
             Check( items[ 0 ].Header as string == "Undo" && items[ 1 ].Header as string == UiText.CopySelectedSource && items[ 2 ].Header as string == UiText.SelectResourceSource );
             items.Single( item => item.Header as string == UiText.SourceMatchCssBracketMenu ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
@@ -317,7 +317,7 @@ internal sealed partial class GuiSuite
             var revision = NavigationBook();
             var source = revision.GetDocumentSource( "book.xhtml" );
             source = "<!DOCTYPE html SYSTEM '" + address + "external.dtd'>" + source.Replace( "</head>", $"<link rel='stylesheet' href='{address}external.css'/><style>@import url('{address}import.css'); @font-face {{font-family:ProbeFont;src:url('{address}font.woff2')}} p {{background-image:url('{address}texture.png')}}</style><script src='{address}external.js'>document.body.setAttribute('data-bookproof-executed','yes');</script></head>" ).Replace( "<body>", $"<body onload=\"document.body.setAttribute('data-bookproof-executed','yes')\"><img src='{address}image.png' alt='Remote probe'/>" );
-            var input = Path.Combine( temp, "local-network-probe.html" );
+            var input = Path.Combine( TempDirectory, "local-network-probe.html" );
             File.WriteAllText( input, source );
             var loading = Book.LoadAsync( input );
             Pump( loading );
@@ -351,9 +351,9 @@ internal sealed partial class GuiSuite
                 BlockExportOnErrors = false
             } );
             Execute( studio, "validation" );
-            var projectPath = Path.Combine( temp, "local-operations.bookproof" );
-            var exportPath = Path.Combine( temp, "local-operations.epub" );
-            var reportPath = Path.Combine( temp, "local-operations.json" );
+            var projectPath = Path.Combine( TempDirectory, "local-operations.bookproof" );
+            var exportPath = Path.Combine( TempDirectory, "local-operations.epub" );
+            var reportPath = Path.Combine( TempDirectory, "local-operations.json" );
             Pump( studio.SaveProjectToAsync( projectPath ) );
             Pump( studio.ExportRevisionToAsync( exportPath ) );
             Pump( studio.ExportValidationReportToAsync( reportPath ) );
@@ -587,7 +587,7 @@ internal sealed partial class GuiSuite
         {
             foreach ( var withPdf in new[] { false, true } )
             {
-                var inputs = Path.Combine( temp, "portable-inputs-" + withPdf );
+                var inputs = Path.Combine( TempDirectory, "portable-inputs-" + withPdf );
                 Directory.CreateDirectory( inputs );
                 var input = Path.Combine( inputs, "revision.epub" );
                 var fixture = NavigationBook();
@@ -618,7 +618,7 @@ internal sealed partial class GuiSuite
                 Pump( studio.SaveProjectToAsync( initial ) );
                 var resources = studio.Session.Project.After!.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
                 studio.CloseTestSession();
-                var moved = Path.Combine( temp, "portable-edit-" + withPdf + ".bookproof" );
+                var moved = Path.Combine( TempDirectory, "portable-edit-" + withPdf + ".bookproof" );
                 File.Move( initial, moved );
                 Directory.Delete( inputs, true );
                 var restored = OpenStudio();
@@ -653,7 +653,7 @@ internal sealed partial class GuiSuite
             {
                 After = NavigationBook()
             };
-            var path = Path.Combine( temp, "incompatible-candidate.bookproof" );
+            var path = Path.Combine( TempDirectory, "incompatible-candidate.bookproof" );
             Pump( candidate.SaveAsync( path ) );
             RewriteProjectJson( path, node => node[ "Version" ] = 999 );
             var unchanged = File.ReadAllBytes( path );
@@ -729,8 +729,8 @@ internal sealed partial class GuiSuite
         Test( "Project compatibility workspace recovery explains copy-only Save and blocks overwrite before applying drafts",
             () =>
         {
-            var path = Path.Combine( temp, "recovered-workspace.bookproof" );
-            var copy = Path.Combine( temp, "recovered-copy.bookproof" );
+            var path = Path.Combine( TempDirectory, "recovered-workspace.bookproof" );
+            var copy = Path.Combine( TempDirectory, "recovered-copy.bookproof" );
             var project = new ReviewProject
             {
                 After = NavigationBook(),
@@ -770,7 +770,7 @@ internal sealed partial class GuiSuite
         {
             foreach ( var extension in new[] { ".epub", ".json" } )
             {
-                var path = Path.Combine( temp, "protected-recovery" + extension );
+                var path = Path.Combine( TempDirectory, "protected-recovery" + extension );
                 var project = new ReviewProject
                 {
                     After = NavigationBook()

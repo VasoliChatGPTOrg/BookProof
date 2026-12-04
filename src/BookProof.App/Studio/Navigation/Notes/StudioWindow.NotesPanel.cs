@@ -112,7 +112,7 @@ public sealed partial class StudioWindow
         }
     }
 
-    private static bool Shown( NoteEntry note, NotesFilter filter, string query ) =>
+    private static bool NoteShown( NoteEntry note, NotesFilter filter, string query ) =>
         filter switch
         {
             NotesFilter.Footnotes => note.Kind == NoteKind.Footnote,
@@ -151,7 +151,7 @@ public sealed partial class StudioWindow
         var notes = BookNotes.Read( book );
         var filter = ( _notesFilter.SelectedItem as ViewChoice<NotesFilter> )?.Value ?? NotesFilter.All;
         var query = _notesSearch.Text?.Trim() ?? "";
-        foreach ( var note in notes.Where( note => Shown( note, filter, query ) ) )
+        foreach ( var note in notes.Where( note => NoteShown( note, filter, query ) ) )
         {
             var heading = note.Label.Length > 0 ? UiText.Format( UiText.TwoPartDetail, note.Label, note.ReferencePath ) : UiText.Format( UiText.TwoPartDetail, UiText.NoteWithoutReference, note.NotePath );
             var detail = note.Problem == NoteProblem.None ? note.Text : note.Text.Length > 0 ? UiText.Format( UiText.TwoPartDetail, NoteProblemText( note.Problem ), note.Text ) : NoteProblemText( note.Problem );

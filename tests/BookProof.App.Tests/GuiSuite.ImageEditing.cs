@@ -105,7 +105,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenStudio( "edit" );
-            var path = Path.Combine( temp, "import.png" );
+            var path = Path.Combine( TempDirectory, "import.png" );
             File.WriteAllBytes( path, [ 1, 2, 3 ] );
             studio.Files.Pick = ( _, patterns ) =>
             {

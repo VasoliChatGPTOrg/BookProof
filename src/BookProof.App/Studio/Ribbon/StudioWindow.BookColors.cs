@@ -33,10 +33,10 @@ public sealed partial class StudioWindow
         var context = CaptureStyleManagement();
         var current = BookPalette.Read( context.Book )?.Colors ?? [ .. BookPalettes[ 0 ].Colors ];
         string[] taken = [ .. PresetPaletteNames, .. BookPalette.CustomPalettes( context.Book ).Select( palette => palette.Name ) ];
-        if ( await Dialogs.CustomBookPaletteAsync( this, current, taken ) is not { } palette || !StyleManagementCurrent( context ) )
+        if ( await Dialogs.CustomBookPaletteAsync( this, current, taken ) is not { } customPalette || !StyleManagementCurrent( context ) )
             return;
-        await Session.SaveCustomPaletteAsync( palette, PresetPaletteNames );
-        await CompleteStyleManagementAsync( context, UiText.Format( UiText.BookColorsApplied, palette.Name ) );
+        await Session.SaveCustomPaletteAsync( customPalette, PresetPaletteNames );
+        await CompleteStyleManagementAsync( context, UiText.Format( UiText.BookColorsApplied, customPalette.Name ) );
     }
 
     /// <summary>Asks for one of the book palettes and commits it; cancelling leaves the book as it is.</summary>

@@ -90,8 +90,8 @@ internal sealed partial class CoreSuite
         await Test( "Moving footnote bodies leaves main and note text unchanged",
             async () =>
         {
-            var a = await Html( $"<p>Prvo{reference}.</p>{note}<p>Drugo.</p>" );
-            var b = await Html( $"<p>Prvo{reference}.</p><p>Drugo.</p>{note}" );
+            var a = await Html( $"<p>Prvo{NoteReferenceMarkup}.</p>{FootnoteMarkup}<p>Drugo.</p>" );
+            var b = await Html( $"<p>Prvo{NoteReferenceMarkup}.</p><p>Drugo.</p>{FootnoteMarkup}" );
             Check( Compare( a, b ).Changes.Count == 0 );
             Check( Compare( a, b, TextScope.Footnotes ).Changes.Count == 0 );
             Check( Compare( a, b, TextScope.All ).Changes.Count == 0 );
@@ -99,19 +99,19 @@ internal sealed partial class CoreSuite
         await Test( "Footnote body correction is isolated from main text",
             async () =>
         {
-            var a = await Html( $"<p>Prvo{reference}.</p>{note}" );
-            var b = await Html( $"<p>Prvo{reference}.</p>{note.Replace( "Tekst", "Sadržaj" )}" );
+            var a = await Html( $"<p>Prvo{NoteReferenceMarkup}.</p>{FootnoteMarkup}" );
+            var b = await Html( $"<p>Prvo{NoteReferenceMarkup}.</p>{FootnoteMarkup.Replace( "Tekst", "Sadržaj" )}" );
             Check( Compare( a, b ).Changes.Count == 0 );
             Check( Compare( a, b, TextScope.Footnotes ).Changes.Count == 1 );
         } );
         await Test( "Broken references, missing backlinks and orphan notes are reported",
             async () =>
         {
-            var a = await Html( "<p><a epub:type='noteref' href='#absent'>1</a></p>" + note );
+            var a = await Html( "<p><a epub:type='noteref' href='#absent'>1</a></p>" + FootnoteMarkup );
             var rows = Inspector.Inspect( a, new ValidationProfile() );
             Check( rows.Any( x => x.Name == "Broken footnote reference" ) );
             Check( rows.Any( x => x.Name == "Unreferenced footnote" ) );
-            var b = await Html( reference + note.Replace( "href='#r1'", "href='#elsewhere'" ) );
+            var b = await Html( NoteReferenceMarkup + FootnoteMarkup.Replace( "href='#r1'", "href='#elsewhere'" ) );
             Check( Inspector.Inspect( b, new ValidationProfile() ).Any( x => x.Name == "Missing footnote backlink" ) );
         } );
         await Test( "CSS-hidden content can be explicitly included",
@@ -250,7 +250,7 @@ internal sealed partial class CoreSuite
         await Test( "Footnotes retain source page mapping",
             async () =>
         {
-            var a = await Html( "<p><a id='p5' role='doc-pagebreak' aria-label='5'></a>Text" + reference + ".</p>" + note );
+            var a = await Html( "<p><a id='p5' role='doc-pagebreak' aria-label='5'></a>Text" + NoteReferenceMarkup + ".</p>" + FootnoteMarkup );
             var p = TextProjection.Build( a, new CompareOptions( Scope: TextScope.Footnotes ) );
             Check( p.PageAt( 1 )?.Label == "5" );
         } );
@@ -268,8 +268,8 @@ internal sealed partial class CoreSuite
         await Test( "Changed note associations are audited outside lexical comparison",
             async () =>
         {
-            var a = await Html( "<p>Text" + reference + ".</p>" + note );
-            var b = await Html( "<p>Text" + reference + ".</p>" + note.Replace( "Tekst", "Drugi tekst" ) );
+            var a = await Html( "<p>Text" + NoteReferenceMarkup + ".</p>" + FootnoteMarkup );
+            var b = await Html( "<p>Text" + NoteReferenceMarkup + ".</p>" + FootnoteMarkup.Replace( "Tekst", "Drugi tekst" ) );
             Check( Inspector.CompareSemantics( a, b ).Any( x => x.Name == "Footnote text changed" ) );
         } );
         await Test( "Declared legacy encodings are decoded without mojibake",

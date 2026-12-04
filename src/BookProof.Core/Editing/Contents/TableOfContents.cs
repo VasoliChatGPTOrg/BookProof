@@ -172,9 +172,9 @@ public static partial class TableOfContents
         var original = Read( book );
         var rows = Rows( book, original, form.Entries );
         var blocked = rows.Select( ( row, index ) => ( Row: row, Index: index ) ).FirstOrDefault( entry => entry.Row.Blocking );
-        if ( blocked.Row is { } row )
+        if ( blocked.Row is { } blockingRow )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.TableOfContentsEntryCannotBeApplied, blocked.Index + 1, row.Entry.Label, row.Problem ) );
+            throw new InvalidDataException( ErrorText.Format( ErrorText.TableOfContentsEntryCannotBeApplied, blocked.Index + 1, blockingRow.Entry.Label, blockingRow.Problem ) );
         }
 
         var ( list, entries ) = Parse( form.Source );
@@ -213,11 +213,11 @@ public static partial class TableOfContents
         }
 
         var spine = book.Documents.Select( document => document.Path ).ToList().IndexOf( target.Path );
-        if ( book.FindDocument( target.Path ) is not { } document )
+        if ( book.FindDocument( target.Path ) is not { } targetDocument )
             return ( null, ErrorText.Format( ErrorText.TableOfContentsTargetIsNotADocument, target.Path ) );
         if ( spine < 0 )
             return ( null, ErrorText.Format( ErrorText.TableOfContentsTargetIsNotInTheSpine, target.Path ) );
-        if ( target.Fragment is { } fragment && document.Dom.GetElementById( fragment ) is null )
+        if ( target.Fragment is { } fragment && targetDocument.Dom.GetElementById( fragment ) is null )
             return ( spine + 1, ErrorText.Format( ErrorText.TableOfContentsFragmentIsMissing, fragment, target.Path ) );
         return ( spine + 1, null );
     }
@@ -267,7 +267,7 @@ public static partial class TableOfContents
                 }
             }
 
-            markup.Append( Line( depth ) ).Append( Item( source, entry, entry.Origin is { } origin && origin < original.Length ? original[ origin ] : null ) );
+            markup.Append( Line( depth ) ).Append( ItemMarkup( source, entry, entry.Origin is { } origin && origin < original.Length ? original[ origin ] : null ) );
             current = depth;
         }
 
@@ -284,7 +284,7 @@ public static partial class TableOfContents
     }
 
     /// <summary>An open list item with its link or heading span; the caller closes the item after any nested list.</summary>
-    private static string Item( string source, TocEntry entry, SourceEntry? original )
+    private static string ItemMarkup( string source, TocEntry entry, SourceEntry? original )
     {
         var item = original is null || original.Item.Empty ? "<" + HtmlTags.ListItem + ">" : source[ original.Item.Start .. original.Item.OpenEnd ];
         var linked = entry.Href.Trim().Length > 0;

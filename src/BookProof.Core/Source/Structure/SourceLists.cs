@@ -61,7 +61,7 @@ public static class SourceLists
                 ?? throw new InvalidDataException( ErrorText.SelectAdjacentParagraphsOrListItems );
             var firstItem = first.AncestorsAndSelf().Single( element => element.Parent == list );
             var lastItem = last.AncestorsAndSelf().Single( element => element.Parent == list );
-            var items = ListStructure.Items( list );
+            var items = ListStructure.ItemsOf( list );
             var begin = Array.IndexOf( items, firstItem );
             var finish = Array.IndexOf( items, lastItem );
             return new( list, items[ begin .. ( finish + 1 ) ] );

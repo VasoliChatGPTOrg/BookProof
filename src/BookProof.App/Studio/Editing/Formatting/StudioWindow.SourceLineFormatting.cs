@@ -5,7 +5,7 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private bool ActiveSourceIsCss => !_pdfFocused && ActiveBuffer is { Side: BookSide.Revision, ReadOnly: false } buffer &&
+    private bool ActiveSourceIsCss => !PdfFocused && ActiveBuffer is { Side: BookSide.Revision, ReadOnly: false } buffer &&
         Session.Project.After?.FindResource( buffer.Path )?.Group == ResourceGroup.Styles;
 
     private string? FormatSourceUnavailable() => ActiveSourceIsCss

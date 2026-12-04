@@ -88,6 +88,10 @@ internal sealed partial class GuiSuite
                 Check( Contrast( Color( editor.TextArea.TextView.LinkTextForegroundBrush ), background ) >= 4.5, "Native hyperlink overlay bypassed the source palette" );
             }
         } );
+        // Introduced by 0517f6db "Theme live source editors and add a bounded accessible source overview" (no issue
+        // cited): the optional source overview samples large files, navigates lines and persists without changing the
+        // source. Issue #503 (TD-56): the project round trip calls the shared ReopenProject, so renaming the temp
+        // folder member to TempDirectory leaves no copied block.
         Test( "Optional themed source overview samples large files navigates lines and persists without source mutation",
             () =>
         {
@@ -153,9 +157,7 @@ internal sealed partial class GuiSuite
             Check( Avalonia.Automation.AutomationProperties.GetName( map )!.Contains( "syntax error at line" ) && buffer.Error is not null );
             editor.Text = source;
             Check( buffer.Error is null && !buffer.Modified );
-            var projectPath = Path.Combine( temp, "source-overview.bookproof" );
-            Pump( studio.SaveProjectToAsync( projectPath ) );
-            Pump( studio.LoadProjectLiveAsync( projectPath ) );
+            ReopenProject( studio, "source-overview.bookproof" );
             Check( studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).ShowSourceOverview && studio.EditorHost.GetVisualDescendants().OfType<SourceOverview>().Count() == 1 && bytes.All( item => studio.Session.Project.After!.Resources[ item.Key ].SequenceEqual( item.Value ) ) );
             var current = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             var offset = current.CaretOffset;
@@ -326,7 +328,7 @@ internal sealed partial class GuiSuite
             {
                 After = NavigationBook()
             };
-            var path = Path.Combine( temp, "inspector-without-pdf.bookproof" );
+            var path = Path.Combine( TempDirectory, "inspector-without-pdf.bookproof" );
             Pump( withoutPdf.SaveAsync( path ) );
             Pump( studio.LoadProjectLiveAsync( path ) );
             Check( preview.Source is null && !preview.IsVisible && status.Text!.Contains( "No PDF" ) && expander.IsExpanded && !Find<Button>( studio, "StudioInspectorPdfNext" ).IsEnabled );
@@ -363,6 +365,10 @@ internal sealed partial class GuiSuite
                 Check( PdfPixel( restored, x ) == PdfPixel( original, x ) );
             }
         } );
+        // Introduced by fd684144 "Add independent display-only PDF night colors without altering scans" (no issue
+        // cited): PDF night colors stay independent of the app and paper themes, keep drafts and reopen with the
+        // project. Issue #503 (TD-56): the project round trip calls the shared ReopenProject, so renaming the temp
+        // folder member to TempDirectory leaves no copied block.
         Test( "PDF night colors stay independent of app and EPUB paper themes retain drafts and reopen with the project",
             () =>
         {
@@ -409,9 +415,7 @@ internal sealed partial class GuiSuite
             Check( calls == 1, $"Appearance requested {calls} native page renders" );
             Check( buffer.Draft == draft, "Menu changed the source draft" );
             Execute( studio, "pdf-night-colors" );
-            var path = Path.Combine( temp, "pdf-night.bookproof" );
-            Pump( studio.SaveProjectToAsync( path ) );
-            Pump( studio.LoadProjectLiveAsync( path ) );
+            ReopenProject( studio, "pdf-night.bookproof" );
             Check( studio.State.PdfView.NightColors && studio.Session.Project.PdfContent.SequenceEqual( bytes ) && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == draft && studio.Commands[ "pdf-night-colors" ].OfType<MenuItem>().Single().IsChecked == true );
             var regionDialogs = 0;
             studio.DialogAnswers.PdfRegion = region =>
@@ -466,6 +470,8 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        // The themed brand mark of 437b68eb. #503 (TD-56: no local function hides a suite member): the contrast checks call
+        // the suite's WCAG 2 helper instead of the identical local copy that hid it, so the 4.5 and 3 thresholds are unchanged.
         Test( "Brand logo uses an independent vector asset with live themed contrast at compact sizes",
             () =>
         {
@@ -475,21 +481,6 @@ internal sealed partial class GuiSuite
             var geometry = mark.Data;
             var light = default( Avalonia.Media.Color );
             var dark = default( Avalonia.Media.Color );
-            double Luminance( Avalonia.Media.Color color )
-            {
-                double Linear( byte value )
-                {
-                    var x = value / 255d;
-                    return x <= .04045 ? x / 12.92 : Math.Pow( ( x + .055 ) / 1.055, 2.4 );
-                }
-                return .2126 * Linear( color.R ) + .7152 * Linear( color.G ) + .0722 * Linear( color.B );
-            }
-            double Contrast( Avalonia.Media.Color a, Avalonia.Media.Color b )
-            {
-                var x = Luminance( a );
-                var y = Luminance( b );
-                return ( Math.Max( x, y ) + .05 ) / ( Math.Min( x, y ) + .05 );
-            }
             foreach ( var theme in new[] { "light", "dark", "light" } )
             {
                 Pump( studio.ExecuteAsync( "theme-" + theme ) );
@@ -542,7 +533,7 @@ internal sealed partial class GuiSuite
             Check( studio.ActualThemeVariant == Avalonia.Styling.ThemeVariant.Dark );
             StudioAppearance.Show( AppearancePreference.Light );
             studio.Appearance.Load();
-            Check( StudioAppearance.Current == AppearancePreference.Dark && studio.Appearance.SettingsPath == Path.Combine( temp, "appearance.json" ) );
+            Check( StudioAppearance.Current == AppearancePreference.Dark && studio.Appearance.SettingsPath == Path.Combine( TempDirectory, "appearance.json" ) );
             Execute( studio, "theme-system" );
             Check( Application.Current!.RequestedThemeVariant == Avalonia.Styling.ThemeVariant.Default );
             studio.CloseTestSession();

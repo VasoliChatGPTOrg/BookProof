@@ -15,7 +15,7 @@ public sealed partial class StudioWindow
     private SearchContext? _findContext;
     private string? _findAppliedChangeQuery;
 
-    private EditingSession? _findSession => _search.Current?.Session;
+    private EditingSession? FindSession => _search.Current?.Session;
 
     internal Task FindTask { get; private set; } = Task.CompletedTask;
 
@@ -142,7 +142,7 @@ public sealed partial class StudioWindow
     /// <summary>Lists the comparison changes that the Changes panel filter keeps for the query.</summary>
     private void ShowChangeFindResults( string query, CancellationToken ct )
     {
-        if ( _liveComparison is null )
+        if ( LiveComparison is null )
         {
             _findPanel.ShowResults( [], UiText.FindChangesNeedComparison );
             return;
@@ -178,7 +178,7 @@ public sealed partial class StudioWindow
 
     private async Task NavigateFindResultAsync()
     {
-        if ( FileWriteInProgress || !ReferenceEquals( _findSession, Session ) )
+        if ( FileWriteInProgress || !ReferenceEquals( FindSession, Session ) )
             return;
         var result = _findPanel.Selected;
         if ( result is null )
@@ -297,19 +297,19 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = UiText.Format( UiText.RenderedTextMatchSource, side, path, view.Editor, hit.Line, hit.Column );
     }
 
-    private bool _findReplacementComplete => _search.Current?.Complete == true;
+    private bool FindReplacementComplete => _search.Current?.Complete == true;
 
     private DraftReplacementPlan? _replacementUndo;
 
     private async Task PreviewFindReplacementAsync( bool all )
     {
         await FindTask;
-        if ( !ReferenceEquals( _findSession, Session ) )
+        if ( !ReferenceEquals( FindSession, Session ) )
         {
             throw new BookOperationRefusedException( UiText.RunFindInTheCurrentSessionBeforeReplacing );
         }
 
-        if ( all && !_findReplacementComplete )
+        if ( all && !FindReplacementComplete )
         {
             throw new BookOperationRefusedException( UiText.ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources );
         }

@@ -44,19 +44,6 @@ internal sealed partial class CoreSuite
 
     private async Task CustomWorkspaceChecks()
     {
-        static string Refusal( Action read )
-        {
-            try
-            {
-                read();
-                return "";
-            }
-            catch ( InvalidDataException error )
-            {
-                return error.Message;
-            }
-        }
-
         // Issue #432 (versioned custom workspace import and export): a custom group over a hidden source tab round-trips
         // exactly, unknown commands stay unresolved and a saved layout migrates.
         await Test( "Workspace files round-trip a custom group over a hidden source tab exactly, keep unknown commands as unresolved and migrate a saved layout",
@@ -95,6 +82,9 @@ internal sealed partial class CoreSuite
                 "A saved layout was not migrated into a workspace over its built-in one" );
         } );
 
+        // Issue #432 (versioned custom workspace import and export): a malformed, oversized, foreign, newer or
+        // contradictory workspace file is refused as a whole and names the reason. Issue #503 (TD-56): the reasons come
+        // from the suite's shared Refusal, which an identical local copy used to hide.
         await Test( "Workspace files refuse malformed, oversized, foreign, newer and contradictory definitions as a whole and name the reason",
             () =>
         {
@@ -203,8 +193,8 @@ internal sealed partial class CoreSuite
             start =>
         {
             static ( CustomWorkspace Workspace, RibbonEntry Selected ) Dropped( CustomWorkspace workspace, RibbonEntry from, RibbonEntry onto ) => CustomRibbonEditing.Drop( workspace, from, onto )!.Value;
-            static bool Refused( CustomWorkspace workspace, params ( RibbonEntry From, RibbonEntry Onto )[] drops ) => drops.All( drop => CustomRibbonEditing.Drop( workspace, drop.From, drop.Onto ) is null );
-            string[] Placed( CustomWorkspace workspace, int tab, int group ) => [ .. workspace.Ribbons[ tab ].Groups[ group ].Commands.Select( placement => placement.Command ) ];
+            static bool DropsRefused( CustomWorkspace workspace, params ( RibbonEntry From, RibbonEntry Onto )[] drops ) => drops.All( drop => CustomRibbonEditing.Drop( workspace, drop.From, drop.Onto ) is null );
+            string[] Placed( CustomWorkspace workspace, int tabIndex, int group ) => [ .. workspace.Ribbons[ tabIndex ].Groups[ group ].Commands.Select( placement => placement.Command ) ];
 
             // Within a group the dragged placement takes the place it is dropped on; on the group it goes to the end.
             var ( swapped, at ) = Dropped( start, new( 0, 0, 0 ), new( 0, 0, 1 ) );
@@ -216,7 +206,7 @@ internal sealed partial class CoreSuite
             // Another group takes it at the dropped place, unless that group already shows the command.
             var ( carried, into ) = Dropped( start, new( 0, 0, 1 ), new( 0, 1, 0 ) );
             Check( into == new RibbonEntry( 0, 1, 0 ) && Placed( carried, 0, 0 ).SequenceEqual( [ "paste" ] ) && Placed( carried, 0, 1 ).SequenceEqual( [ "future-command", "new-style", "paste" ] )
-                && Refused( start,
+                && DropsRefused( start,
                     ( new( 0, 0, 0 ), new( 0, 1, 0 ) ),
                     ( new( 0, 0, 0 ), new( 0 ) ),
                     ( new( 0, 0, 0 ), new( 0, 0, 0 ) ),
@@ -231,7 +221,7 @@ internal sealed partial class CoreSuite
             Check( groupAt == new RibbonEntry( 0, 0 ) && regrouped.Ribbons[ 0 ].Groups.Select( group => group.Id ).SequenceEqual( [ "styles", "clipboard" ] )
                 && crossedAt == new RibbonEntry( 1, 0 ) && crossed.Ribbons[ 0 ].Groups is [ { Id: "styles" } ] && crossed.Ribbons[ 1 ].Groups is [ { Id: "clipboard", Commands.Length: 2 } ]
                 && tabAt == new RibbonEntry( 0 ) && retabbed.Ribbons.Select( ribbon => ribbon.Id ).SequenceEqual( [ "tab-1", "my-tools" ] )
-                && Refused( second,
+                && DropsRefused( second,
                     ( new( 0, 1 ), new( 0, 1, 0 ) ),
                     ( new( 0 ), new( 0, 1 ) ),
                     ( new( 0 ), new( 7 ) ) ),
@@ -239,6 +229,9 @@ internal sealed partial class CoreSuite
             Check( CustomWorkspaces.Validate( retabbed, Known ).Workspace.Ribbons.Length == 2, "Dragging left an invalid definition" );
         } );
 
+        // Issue #432 (versioned custom workspace import and export): an import replaces or keeps both workspaces on a
+        // collision and a full list refuses it unchanged. Issue #503 (TD-56): the refusal comes from the suite's shared
+        // Refusal, which an identical local copy used to hide.
         await Test( "Importing a workspace is transactional: a collision replaces or keeps both under a numbered name, and a full list refuses without changing",
             () =>
         {

@@ -23,7 +23,7 @@ internal sealed partial class CoreSuite
             } );
             string Source( string path ) => session.Project.After!.GetResourceSource( path );
             string[] Spine() => [ .. session.Project.After!.Documents.Select( document => document.Path ) ];
-            async Task<string?> Refusal( Func<Task> operation )
+            async Task<string?> FileOperationRefusal( Func<Task> operation )
             {
                 var version = session.ChangeVersion;
                 try
@@ -63,7 +63,7 @@ internal sealed partial class CoreSuite
                 ( () => session.AddDocumentAsync( "notes.xhtml", " ", "a.xhtml" ), ErrorText.EnterADocumentTitle )
             } )
             {
-                var refusal = await Refusal( operation );
+                var refusal = await FileOperationRefusal( operation );
                 Check( refusal == message, $"Expected the refusal '{message}' but got '{refusal}'" );
             }
 

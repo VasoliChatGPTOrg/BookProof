@@ -19,9 +19,9 @@ public static class CitationEditing
         {
             var resolved = CitationAnchors.Resolve( revision, occurrence.Anchor );
             if ( resolved is not { Status: CitationAnchorStatus.Resolved, Start: { } from, Length: { } length } ||
-                elements.FirstOrDefault( element => element.Id == resolved.ElementId ) is not { } element || start < element.OpenEnd || start > element.CloseStart )
+                elements.FirstOrDefault( element => element.Id == resolved.ElementId ) is not { } anchorElement || start < anchorElement.OpenEnd || start > anchorElement.CloseStart )
                 return false;
-            var offset = CitationLinks.Visible( source, element.OpenEnd, start ).Length;
+            var offset = CitationLinks.Visible( source, anchorElement.OpenEnd, start ).Length;
             return offset >= from && offset <= from + length;
         } ).ToArray();
         return containing.Length == 1 ? containing[ 0 ] : null;

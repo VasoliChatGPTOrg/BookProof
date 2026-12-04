@@ -8,7 +8,7 @@ public sealed partial class StudioWindow
     private const string SourceWordWrapCommand = "source-word-wrap";
 
     private string? SourceWordWrapUnavailable() =>
-        !_pdfFocused && State.Editor is ( EditorView.Code or EditorView.Split ) && State.ActivePath is { } path &&
+        !PdfFocused && State.Editor is ( EditorView.Code or EditorView.Split ) && State.ActivePath is { } path &&
         Views[ State.ActiveSide ].Editors.ContainsKey( path ) ? null : UiText.SelectATextualBookResourceFirst;
 
     private void ToggleSourceWordWrap()
@@ -212,7 +212,7 @@ public sealed partial class StudioWindow
         await RefreshLiveAsync();
     }
 
-    private Book? SelectedSourceBook => _pdfFocused ? null : Session.BookFor( State.ActiveSide );
+    private Book? SelectedSourceBook => PdfFocused ? null : Session.BookFor( State.ActiveSide );
 
     private bool BookSourceSelected => SelectedSourceBook is not null;
 

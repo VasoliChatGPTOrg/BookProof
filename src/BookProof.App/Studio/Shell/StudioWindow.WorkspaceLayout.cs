@@ -619,7 +619,7 @@ public sealed partial class StudioWindow
     /// <summary>Applies the preset's work mode, pins, Inspector visibility, pane weights and docking.</summary>
     private void ApplyLayoutPanels( WorkspaceLayoutKind kind, WorkspaceLayoutPreset preset )
     {
-        _pdfFocused = false;
+        PdfFocused = false;
         State.ThreeWay = kind == WorkspaceLayoutKind.PdfCompare;
         SetWorkMode( kind == WorkspaceLayoutKind.Edit ? WorkMode.Edit : WorkMode.Compare );
         State.NavigatorPinned = preset.NavigatorPinned;
@@ -825,7 +825,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( [ "move-tab-left", "move-tab-right" ],
             async id =>
         {
-            if ( !_pdfFocused && State.ActivePath is { } moving )
+            if ( !PdfFocused && State.ActivePath is { } moving )
             {
                 await MoveDocumentTabAsync( new( State.ActiveSide, moving ), id == "move-tab-left" ? - 1 : 1 );
             }
@@ -834,7 +834,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "close-document",
             async () =>
         {
-            if ( !_pdfFocused && State.ActivePath is { } closing )
+            if ( !PdfFocused && State.ActivePath is { } closing )
             {
                 await CloseDocumentTabAsync( new( State.ActiveSide, closing ) );
             }
@@ -880,7 +880,7 @@ public sealed partial class StudioWindow
         RegisterPanelToggleCommands();
     }
 
-    private bool HasActiveBookTab => State.Mode == WorkMode.Edit && !_pdfFocused && State.ActivePath is not null;
+    private bool HasActiveBookTab => State.Mode == WorkMode.Edit && !PdfFocused && State.ActivePath is not null;
 
     private string? RevisionUnavailable() => Session.Project.After is null ? UiText.OpenARevisionEPUBFirst : null;
 

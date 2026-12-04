@@ -155,7 +155,7 @@ public sealed partial class StudioWindow
 
     private IElement? RibbonElement()
     {
-        if ( _pdfFocused || ActiveBuffer is not { Error: null } buffer || Session.BookFor( buffer.Side )?.FindDocument( buffer.Path ) is null )
+        if ( PdfFocused || ActiveBuffer is not { Error: null } buffer || Session.BookFor( buffer.Side )?.FindDocument( buffer.Path ) is null )
             return null;
         var view = State.ViewFor( buffer.Side, buffer.Path );
         var position = view.Selection?.Active ?? view.Position;
@@ -182,7 +182,7 @@ public sealed partial class StudioWindow
     private void UpdateRibbonContext( IElement? selected )
     {
         _availableContexts.Clear();
-        if ( !_pdfFocused && ActiveBuffer is not null && ContentUsesCode )
+        if ( !PdfFocused && ActiveBuffer is not null && ContentUsesCode )
         {
             _availableContexts.Add( StudioRibbonTab.Source );
         }

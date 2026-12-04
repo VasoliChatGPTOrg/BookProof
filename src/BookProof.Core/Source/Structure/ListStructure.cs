@@ -15,7 +15,7 @@ internal static class ListStructure
 
     internal static bool IsList( XElement element ) => element.Name.Namespace == Xhtml && element.Name.LocalName is HtmlTags.OrderedList or HtmlTags.UnorderedList;
 
-    internal static XElement[] Items( XElement list )
+    internal static XElement[] ItemsOf( XElement list )
     {
         var items = list.Elements().ToArray();
         if ( items.Any( element => element.Name != Xhtml + HtmlTags.ListItem ) )
@@ -72,7 +72,7 @@ internal static class ListStructure
             Split( list, selected, null );
             return;
         }
-        if ( selected.Length != Items( list ).Length )
+        if ( selected.Length != ItemsOf( list ).Length )
         {
             Split( list, selected, tag );
             return;
@@ -234,7 +234,7 @@ internal static class ListStructure
             nested = new XElement( list.Name );
             previous.Add( nested );
         }
-        Items( nested );
+        ItemsOf( nested );
         var nodes = Between( selected[ 0 ], selected[ ^ 1 ] );
         Move( nodes, nested );
         WrapInlineRuns( previous );
@@ -305,15 +305,15 @@ internal static class ListStructure
         }
     }
 
-    private static ImmutableArray<long> Ordinals( XElement list, XElement[] items ) => ListNumbering.Ordinals(
+    private static ImmutableArray<long> OrdinalsOf( XElement list, XElement[] items ) => ListNumbering.Ordinals(
         ( string? ) list.Attribute( MarkupAttributes.Start ),
         list.Attribute( MarkupAttributes.Reversed ) is not null,
         items.Select( item => ( string? ) item.Attribute( MarkupAttributes.Value ) ) );
 
     private static ListRange CaptureRange( XElement list, XElement[] selected )
     {
-        var items = Items( list );
-        return new( items, Ordinals( list, items ), Array.IndexOf( items, selected[ 0 ] ), Array.IndexOf( items, selected[ ^ 1 ] ) );
+        var items = ItemsOf( list );
+        return new( items, OrdinalsOf( list, items ), Array.IndexOf( items, selected[ 0 ] ), Array.IndexOf( items, selected[ ^ 1 ] ) );
     }
 
     private static void ClearOrderedAttributes( XElement element )

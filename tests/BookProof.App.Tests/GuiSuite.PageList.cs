@@ -73,7 +73,7 @@ internal sealed partial class GuiSuite
             Check( BookCover.Read( studio.Session.Project.After! ).Path == "shared.png" && studio.GlobalStatus.Text == UiText.Format( UiText.BookCoverChanged, "shared.png" ),
                 "The existing image did not become the cover: " + studio.GlobalStatus.Text );
 
-            var file = Path.Combine( temp, "new-cover.png" );
+            var file = Path.Combine( TempDirectory, "new-cover.png" );
             File.WriteAllBytes( file, Convert.FromBase64String( GuiImagePng ) );
             studio.Files.Pick = ( _, _ ) => Task.FromResult<string?>( file );
             studio.DialogAnswers.BookCover = _ => Task.FromResult<BookCoverChoice?>( new( null, true ) );

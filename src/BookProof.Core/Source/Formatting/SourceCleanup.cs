@@ -91,13 +91,13 @@ public static class SourceCleanup
                     yield return RenameAt( element.CloseStart + "</".Length );
                 }
 
-                SourceCleanupChange RenameAt( int start )
+                SourceCleanupChange RenameAt( int offset )
                 {
-                    if ( !source.AsSpan( start ).StartsWith( element.Name, StringComparison.Ordinal ) )
+                    if ( !source.AsSpan( offset ).StartsWith( element.Name, StringComparison.Ordinal ) )
                     {
                         throw new InvalidDataException( ErrorText.CannotLocateTheExactSourceTagCleanupWasCancelled );
                     }
-                    return new( start, element.Name.Length, element.Name, renamed, reason );
+                    return new( offset, element.Name.Length, element.Name, renamed, reason );
                 }
             }
 

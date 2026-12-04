@@ -52,7 +52,7 @@ public sealed partial class StudioWindow
             State.ThreeWay = !State.ThreeWay;
             if ( !State.ThreeWay )
             {
-                _pdfFocused = false;
+                PdfFocused = false;
                 State.OriginalReferenceHidden = false;
             }
             status = State.ThreeWay ? UiText.PdfReferenceShownStatus : UiText.PdfReferenceHiddenStatus;

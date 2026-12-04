@@ -11,7 +11,7 @@ internal sealed partial class GuiSuite
         var studio = OpenRevision( LinkBook() );
         var book = studio.Session.Project.After!;
         var baseline = Snapshot( book );
-        var path = Path.Combine( temp, "replacement-list.tsv" );
+        var path = Path.Combine( TempDirectory, "replacement-list.tsv" );
         File.WriteAllText( path, "sr-Latn\tknjgia\tknjiga" );
         studio.Files.Pick = ( _, patterns ) => Task.FromResult<string?>( patterns.Contains( "*.tsv" ) ? path : null );
         var ( dialog, command ) = OpenTextDialog<AutocorrectListDialog>( studio, "autocorrect-list" );

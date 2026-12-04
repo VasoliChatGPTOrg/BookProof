@@ -7,7 +7,7 @@ public sealed partial class StudioWindow
 {
     private readonly CommandRouter _commandRouter;
 
-    private bool _executing => _commandRouter.IsExecuting;
+    private bool CommandExecuting => _commandRouter.IsExecuting;
 
     internal Task CommandTask => _commandRouter.LastExecution;
 
@@ -300,9 +300,9 @@ public sealed partial class StudioWindow
 
             return;
         }
-        if ( _executing )
+        if ( CommandExecuting )
             return;
-        if ( _pdfFocused && id is "view-code" or "view-split" or "view-design" or "pages" or "continuous" or "current-html" or "entire-epub" or "ruler" )
+        if ( PdfFocused && id is "view-code" or "view-split" or "view-design" or "pages" or "continuous" or "current-html" or "entire-epub" or "ruler" )
         {
             GlobalStatus.Text = UiText.SelectAnEPUBSourceToChangeItsEditorOr;
             return;

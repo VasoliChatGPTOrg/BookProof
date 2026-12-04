@@ -408,8 +408,8 @@ internal sealed partial class CoreSuite
         await Test( "Navigation ranges retain exact inline source endpoints and independent footnote scope",
             async () =>
         {
-            var original = await Html( "<p id='p'>Alpha <em>changed</em> text.</p><p>With" + reference + "</p>" + note, name: "a.html" );
-            var revision = await Html( "<p id='p'>Alpha <em>corrected</em> text.</p><p>With" + reference + "</p>" + note.Replace( "Tekst", "Changed" ), name: "b.html" );
+            var original = await Html( "<p id='p'>Alpha <em>changed</em> text.</p><p>With" + NoteReferenceMarkup + "</p>" + FootnoteMarkup, name: "a.html" );
+            var revision = await Html( "<p id='p'>Alpha <em>corrected</em> text.</p><p>With" + NoteReferenceMarkup + "</p>" + FootnoteMarkup.Replace( "Tekst", "Changed" ), name: "b.html" );
             using var map = new NavigationMap( NavigationInput.Capture( original, [] ), NavigationInput.Capture( revision, [] ) );
             var comparison = Compare( original, revision );
             var change = comparison.Changes.Single();

@@ -6,6 +6,10 @@ internal sealed partial class GuiSuite
 {
     private void IdentityAndLayouts()
     {
+        // Introduced by 51f56cb2 "Persist open document state and validate versioned project review data" (no issue
+        // cited): the versioned workspace restores open HTML and CSS tabs and inactive selections, then clears only
+        // replaced-book tabs. Issue #503 (TD-56): the save, close and reopen call ReopenAfterClosing, so renaming the
+        // temp folder member to TempDirectory leaves no copied block.
         Test( "Versioned workspace restores independent open HTML CSS tabs and inactive selections then clears only replaced-book tabs",
             () =>
         {
@@ -45,11 +49,7 @@ internal sealed partial class GuiSuite
             studio.ActivateBookSource( BookSide.Original, "book.xhtml" );
             Pump( studio.RefreshLiveAsync() );
             Check( Tabs( studio ).SequenceEqual( new[] { "second.xhtml", "book.xhtml" } ) );
-            var path = Path.Combine( temp, "versioned-open-documents.bookproof" );
-            Pump( studio.SaveProjectToAsync( path ) );
-            studio.CloseTestSession();
-            var reopened = OpenStudio( "edit" );
-            Pump( reopened.LoadProjectLiveAsync( path ) );
+            var reopened = ReopenAfterClosing( studio, "versioned-open-documents.bookproof" );
             Check( Tabs( reopened ).SequenceEqual( new[] { "second.xhtml", "book.xhtml" } ) && reopened.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[] { "nav.xhtml", css, "book.xhtml" } ) );
             reopened.ActivateBookSource( BookSide.Revision, "nav.xhtml" );
             Pump( reopened.RefreshLiveAsync() );
@@ -221,7 +221,9 @@ internal sealed partial class GuiSuite
         } );
 
         // Issue #181 (DIFF-14): comparison decorations stay apart from source and semantic formatting and are never
-        // written as book markup; this protects that separation through source formatting, Save and EPUB export.
+        // written as book markup; this protects that separation through source formatting, Save and EPUB export. Issue
+        // #503 (TD-56): the project save and the EPUB export go through SaveAndExport, so renaming the temp folder
+        // member to TempDirectory leaves no copied block.
         Test( "Comparison decorations remain view-only through source formatting semantic author markup Save and EPUB export",
             () =>
         {
@@ -285,16 +287,7 @@ internal sealed partial class GuiSuite
                 Pump( studio.ExecuteAsync( command ) );
             }
 
-            var project = Path.Combine( temp, "decoration-isolation.bookproof" );
-            var epub = Path.Combine( temp, "decoration-isolation.epub" );
-            Pump( studio.SaveProjectToAsync( project ) );
-            Pump( studio.ExportRevisionToAsync( epub ) );
-            var opening = ReviewProject.LoadAsync( project );
-            Pump( opening );
-            var restored = opening.GetAwaiter().GetResult();
-            var reading = Book.LoadAsync( epub );
-            Pump( reading );
-            var exported = reading.GetAwaiter().GetResult();
+            var ( restored, exported ) = SaveAndExport( studio, "decoration-isolation" );
             Check( applied.Count == restored.After!.Resources.Count && applied.Count == exported.Resources.Count && applied.All( r => restored.After.Resources[ r.Key ].SequenceEqual( r.Value ) && exported.Resources[ r.Key ].SequenceEqual( r.Value ) && studio.Session.Project.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ),
                 "Saved or exported book bytes contain view decorations" );
             Check( original.All( r => before.Resources[ r.Key ].SequenceEqual( r.Value ) && restored.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
@@ -404,6 +397,10 @@ internal sealed partial class GuiSuite
                 "A placed command lost or gained the tone of its definition" );
             studio.CloseTestSession();
         } );
+        // Introduced by 2cdf9ebe "Wire explicit persistent semantic comparison options" (no issue cited):
+        // normalization, hidden content and footnote scope stay explicit, independent and portable through a saved
+        // project. Issue #503 (TD-56): the save, close and reopen call ReopenAfterClosing, so renaming the temp folder
+        // member to TempDirectory leaves no copied block.
         Test( "Comparison normalization hidden content and footnote scope stay explicit independent and portable",
             () =>
         {
@@ -427,11 +424,7 @@ internal sealed partial class GuiSuite
             Check( list.ItemCount > 0 && studio.Session.Project.Options.IncludeHidden );
             Execute( studio, "ignore-whitespace", "ignore-soft-hyphens" );
             var expected = studio.Session.Project.Options;
-            var path = Path.Combine( temp, "comparison-normalization.bookproof" );
-            Pump( studio.SaveProjectToAsync( path ) );
-            studio.CloseTestSession();
-            var reopened = OpenStudio( "edit" );
-            Pump( reopened.LoadProjectLiveAsync( path ) );
+            var reopened = ReopenAfterClosing( studio, "comparison-normalization.bookproof" );
             Check( reopened.Session.Project.Options == expected && MenuChecked( reopened, "include-hidden" ) && CommandMenuItems( reopened, "ignore-whitespace" ).All( item => !item.IsChecked ) && !MenuChecked( reopened, "ignore-soft-hyphens" ) && Find<ListBox>( reopened, "StudioChanges" ).ItemCount > 0 );
             reopened.CloseTestSession();
         } );
@@ -647,7 +640,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "layout-pdf" );
             Check( !studio.State.InspectorHidden && studio.State.InspectorPinned && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Editor == EditorView.Code && studio.State.ThreeWayPaneWeights.SequenceEqual( new[] { .25, .45, .3 } ) && host.RowDefinitions[ StudioWindow.DocumentToolRow ].Height.Value == 210 && studio.State.PdfView.Zoom == zoom && studio.State.PdfView.NightColors && studio.Session.Project.PdfPage == page && studio.Session.Project.PdfContent.SequenceEqual( bytes ),
                 $"PDF restored hidden={studio.State.InspectorHidden}, pinned={studio.State.InspectorPinned}, source={studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Editor}, weights={string.Join( ",", studio.State.ThreeWayPaneWeights )}, tools={host.RowDefinitions[ StudioWindow.DocumentToolRow ].Height.Value}, zoom={studio.State.PdfView.Zoom}, night={studio.State.PdfView.NightColors}, page={studio.Session.Project.PdfPage}/{page}" );
-            var path = Path.Combine( temp, "saved-workspace-layout.bookproof" );
+            var path = Path.Combine( TempDirectory, "saved-workspace-layout.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             studio.CloseTestSession();
             var reopened = OpenStudio( "edit" );

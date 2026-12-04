@@ -19,14 +19,14 @@ public sealed partial class StudioWindow
 
     private string? ContentEditingUnavailable()
     {
-        if ( _pdfFocused || !WritableHtmlSelected || ActiveBuffer is not { ReadOnly: false } )
+        if ( PdfFocused || !WritableHtmlSelected || ActiveBuffer is not { ReadOnly: false } )
             return UiText.SelectAWritableRevisionXHTMLResourceFirst;
         return ContentSelectionUnavailable();
     }
 
     private string? ContentSelectionUnavailable()
     {
-        if ( _pdfFocused || !HtmlSourceSelected || ActiveBuffer is not { } buffer )
+        if ( PdfFocused || !HtmlSourceSelected || ActiveBuffer is not { } buffer )
             return UiText.SelectXhtmlForFormatting;
         if ( buffer.Error is not null )
             return UiText.FixTheInvalidSourceDraftBeforeTransformingIt;

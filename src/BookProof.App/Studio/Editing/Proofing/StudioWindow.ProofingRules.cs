@@ -5,7 +5,7 @@ namespace Vipl.BookProof.App;
 public sealed partial class StudioWindow
 {
     private Task EditProofingRulesAsync() => RunProofingProjectDialogAsync( "proof-rules",
-        async ( _, book, Current, token ) =>
+        async ( _, book, isCurrent, token ) =>
     {
         var sources = CaptureRevisionTextSources( book );
         var metadata = book.Metadata.Where( item => item.Name == "language" ).Select( item => item.Value ).ToArray();
@@ -19,11 +19,11 @@ public sealed partial class StudioWindow
             .Order( StringComparer.OrdinalIgnoreCase )
             .ToArray(),
             token );
-        if ( !Current() )
+        if ( !isCurrent() )
             return;
         var rules = State.DisabledProofingRules;
         var choice = await new ProofingRulesDialog( languages, rules ).ShowDialog<ProofingRuleSetting[]?>( this );
-        if ( choice is null || !Current() || rules.ToHashSet().SetEquals( choice ) )
+        if ( choice is null || !isCurrent() || rules.ToHashSet().SetEquals( choice ) )
             return;
         ChangeProofingSettings( () => State.DisabledProofingRules = [ .. choice ] );
         UpdateContentCommands();

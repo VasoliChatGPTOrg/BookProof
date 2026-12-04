@@ -7,7 +7,7 @@ public sealed partial class StudioWindow
     private void RegisterReviewReportCommand() => _commandRouter.Register( ReviewReportCommand, ExportReviewReportAsync, ReviewReportUnavailable );
 
     private string? ReviewReportUnavailable() => FileWriteInProgress ? UiText.WaitForTheCurrentFileWriteToFinish
-        : _liveComparison is null || !_analysis.IsComparisonCurrent( Session.Project ) ? UiText.CompareBothBooksBeforeExportingTheReviewReport : null;
+        : LiveComparison is null || !_analysis.IsComparisonCurrent( Session.Project ) ? UiText.CompareBothBooksBeforeExportingTheReviewReport : null;
 
     /// <summary>
     /// Writes the current differences with their decisions, the restored identities and the recorded PDF evidence. The report is captured
@@ -15,7 +15,7 @@ public sealed partial class StudioWindow
     /// </summary>
     private async Task ExportReviewReportAsync()
     {
-        if ( Refused( ReviewReportUnavailable() ) || _liveComparison is not { } comparison )
+        if ( Refused( ReviewReportUnavailable() ) || LiveComparison is not { } comparison )
             return;
         var session = Session;
         var version = session.ChangeVersion;
@@ -23,7 +23,7 @@ public sealed partial class StudioWindow
         var path = await SaveLivePathAsync( FilePatterns.ReviewReportFileName, FilePatterns.ReviewReportPattern );
         if ( path is null )
             return;
-        if ( !ReferenceEquals( session, Session ) || session.ChangeVersion != version || !ReferenceEquals( comparison, _liveComparison ) )
+        if ( !ReferenceEquals( session, Session ) || session.ChangeVersion != version || !ReferenceEquals( comparison, LiveComparison ) )
         {
             GlobalStatus.Text = UiText.ReviewReportComparisonChanged;
             return;

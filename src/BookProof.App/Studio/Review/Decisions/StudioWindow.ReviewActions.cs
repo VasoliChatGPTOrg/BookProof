@@ -20,7 +20,7 @@ public sealed partial class StudioWindow
 
     private Task ApplyReviewActionAsync( ChangeReviewAction action ) => _reviewActions.RunAsync( async work =>
     {
-        if ( _liveComparison is not { } comparison || _liveChange is not { } change )
+        if ( LiveComparison is not { } comparison || _liveChange is not { } change )
             return;
         var session = Session;
         var correction = _correction.After.Text ?? "";

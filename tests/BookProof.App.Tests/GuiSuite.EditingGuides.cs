@@ -129,7 +129,7 @@ internal sealed partial class GuiSuite
             var archive = Completed( book.ExportBytesAsync() );
             var reloaded = Completed( Book.LoadBytesAsync( "guides.epub", archive ) );
             Check( Preserved( reloaded, original ), "View guides changed the exported EPUB resources" );
-            var path = Path.Combine( temp, "editing-guides.bookproof" );
+            var path = Path.Combine( TempDirectory, "editing-guides.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
             var restored = OpenStudio( "edit" );
             Pump( restored.LoadProjectLiveAsync( path ) );
@@ -207,7 +207,7 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
             Execute( studio, "view-design" );
             var pane = studio.Views[ BookSide.Revision ];
-            Check( pane.DesignFlow!.DeferredBlocks.Any( block => block.Child is null ) );
+            Check( pane.DesignFlow!.DeferredBlocks.Any( deferred => deferred.Child is null ) );
             Execute( studio, "whitespace", "formatting-marks" );
             Check( pane.TryGetDesignBlock( ( "book.xhtml", count - 1 ), out var block ) && block is EditableDesignParagraph );
             var paragraph = ( EditableDesignParagraph ) block!;

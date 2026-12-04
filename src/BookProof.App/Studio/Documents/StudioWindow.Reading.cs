@@ -37,7 +37,7 @@ public sealed partial class StudioWindow
 
     private void QueueViewportReading( BookSide side, EditorView renderer )
     {
-        if ( _rendering.Suppressed || _restoringLocations.Suppressed || _capturingWorkspaceReading.Suppressed || _closed || _pdfFocused || _bookRevealReads.Contains( side ) || _caretViewportReads.Contains( side ) || State.ActiveSide != side || ReadingInput( side ) != renderer )
+        if ( _rendering.Suppressed || _restoringLocations.Suppressed || _capturingWorkspaceReading.Suppressed || _closed || PdfFocused || _bookRevealReads.Contains( side ) || _caretViewportReads.Contains( side ) || State.ActiveSide != side || ReadingInput( side ) != renderer )
             return;
         var key = ( side, renderer );
         if ( _pendingViewportReads.ContainsKey( key ) )

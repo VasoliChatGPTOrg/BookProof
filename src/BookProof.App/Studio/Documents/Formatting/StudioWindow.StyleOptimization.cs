@@ -25,7 +25,7 @@ public sealed partial class StudioWindow
 
     private bool ApplyDraftStyles( DraftStyleOptimization result )
     {
-        if ( _closed || FileWriteInProgress || _executing || _optimizingStyles.Suppressed || _inputGate.IsLocked )
+        if ( _closed || FileWriteInProgress || CommandExecuting || _optimizingStyles.Suppressed || _inputGate.IsLocked )
             return false;
         CaptureWorkspaceReading();
         var buffer = Session.FindBuffer( BookSide.Revision, result.File.Path );

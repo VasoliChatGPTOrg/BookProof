@@ -104,14 +104,14 @@ public sealed partial class StudioWindow
         };
         views.Children[ 0 ].Classes.Add( "studio-book-views" );
 
-        void Show( bool showResources )
+        void SelectBookView( bool showResources )
         {
             _contentsView.IsChecked = contents.IsVisible = !showResources;
             _resourcesView.IsChecked = resources.IsVisible = showResources;
         }
-        _contentsView.Click += ( _, _ ) => Show( false );
-        _resourcesView.Click += ( _, _ ) => Show( true );
-        Show( false );
+        _contentsView.Click += ( _, _ ) => SelectBookView( false );
+        _resourcesView.Click += ( _, _ ) => SelectBookView( true );
+        SelectBookView( false );
 
         _contentsList.SelectionChanged += ( _, _ ) => Events.Start( async () =>
         {
