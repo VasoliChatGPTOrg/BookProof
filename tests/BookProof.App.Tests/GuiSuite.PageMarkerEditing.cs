@@ -12,12 +12,15 @@ internal sealed partial class GuiSuite
             Test( $"{mode} inserts and edits page markers within words without adding text and shares undo across views",
                 () => CheckPageMarkerWorkflow( mode ) );
         }
+        // Introduced by c65b15d9 "Implement word-preserving page marker editing and XML link renames" (no issue cited):
+        // page marker commands protect the Original, invalid drafts and restricted profiles and reject stale source
+        // contexts.
         Test( "Page marker commands protect Original invalid drafts and restricted profiles and reject stale source contexts",
             () =>
         {
             var studio = OpenStudio( "edit" );
             Pump( studio.LoadBookAsync( BookSide.Original, LinkBook() ) );
-            studio.DialogAnswers.PageMarker = ( _, _ ) => throw new Exception( "A protected source opened the page marker editor" );
+            studio.DialogAnswers.PageMarker = ( _, _ ) => throw new CheckFailedException( "A protected source opened the page marker editor" );
             var ( code, buffer, before, profile ) = RefuseOriginalAndInvalidDraft( studio, new( "insert-page", current => current with
             {
                 AllowedAttributes = ValidationProfile.Set( [] )

@@ -303,6 +303,8 @@ internal sealed partial class CoreSuite
             await CheckStyleUndoAsync( session, before );
         } );
 
+        // Issue #220 (explicit Optimize Styles): optimization keeps valid draft checkpoints and refuses invalid drafts,
+        // stale previews and cancellation.
         await Test( "Optimization retains valid draft checkpoints and refuses invalid drafts stale previews and cancellation",
             async () =>
         {
@@ -321,7 +323,7 @@ internal sealed partial class CoreSuite
             session.UpdateDraft( buffer, buffer.Draft + "<" );
             await BookStyleRefusedAsync( session, () => OptimizationPreview( session ) );
             using var cancel = new CancellationTokenSource();
-            cancel.Cancel();
+            await cancel.CancelAsync();
             var canceled = false;
             buffer.Discard();
             try

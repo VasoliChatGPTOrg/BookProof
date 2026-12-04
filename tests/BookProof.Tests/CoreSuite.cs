@@ -143,7 +143,7 @@ internal sealed partial class CoreSuite
     {
         if ( !condition )
         {
-            throw new Exception( message );
+            throw new CheckFailedException( message );
         }
     }
 

@@ -57,13 +57,15 @@ internal sealed partial class CoreSuite
             }
         }
 
+        // Issue #432 (versioned custom workspace import and export): a custom group over a hidden source tab round-trips
+        // exactly, unknown commands stay unresolved and a saved layout migrates.
         await Test( "Workspace files round-trip a custom group over a hidden source tab exactly, keep unknown commands as unresolved and migrate a saved layout",
             async () =>
         {
             var folder = Directory.CreateTempSubdirectory( "bookproof-workspace" ).FullName;
             var path = Path.Combine( folder, "desk.bpworkspace" );
             await CustomWorkspaceFile.WriteAsync( DeskWorkspace(), path, [] );
-            var json = File.ReadAllText( path );
+            var json = await File.ReadAllTextAsync( path );
             var read = CustomWorkspaceFile.Parse( json, Known );
             var workspace = read.Workspace;
             Check( !read.Migrated && read.Unresolved.SequenceEqual( [ "future-command" ] ), "The unknown command was not reported: " + string.Join( ", ", read.Unresolved ) );

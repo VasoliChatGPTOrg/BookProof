@@ -19,6 +19,8 @@ internal sealed partial class GuiSuite
             Test( $"{mode} imports an image with manifest registration and edits accessible attributes through shared draft history",
                 () => CheckImageWorkflow( mode ) );
         }
+        // Introduced by f3a1882a "Import image resources and edit accessible XHTML image properties" (no issue cited):
+        // image commands protect the Original, invalid drafts and profiles, and a refused import leaks no resources.
         Test( "Image commands protect Original invalid drafts and profiles without leaking resources from refused imports",
             () =>
         {
@@ -26,7 +28,7 @@ internal sealed partial class GuiSuite
             var original = LinkBook();
             var baseline = Snapshot( original );
             Pump( studio.LoadBookAsync( BookSide.Original, original ) );
-            studio.DialogAnswers.Image = _ => throw new Exception( "A protected source must not open the image editor" );
+            studio.DialogAnswers.Image = _ => throw new CheckFailedException( "A protected source must not open the image editor" );
             var ( code, buffer, before, profile ) = RefuseOriginalAndInvalidDraft( studio, new( "insert-image", NoElementsAllowed, AlphaOffset: 0, Focus: false, RequireError: false ) );
             var resources = studio.Session.Project.After!.Resources.Count;
             studio.DialogAnswers.Image = request =>

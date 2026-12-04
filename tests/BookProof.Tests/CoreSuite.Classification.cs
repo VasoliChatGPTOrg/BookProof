@@ -9,7 +9,7 @@ internal sealed partial class CoreSuite
     {
         var comparison = ComparisonEngine.Compare( await ChapterBook( ( "chapter.xhtml", before ) ), await ChapterBook( ( "chapter.xhtml", after ) ), new() );
         Check( comparison.Changes.Count == 0, unchangedMessage );
-        return ComparisonClassifier.Describe( comparison ).Observations;
+        return ComparisonClassifier.Classify( comparison ).Observations;
     }
 
     /// <summary>Checks that matched text crosses exactly one paragraph break, observed as the expected merge or split and never as the other.</summary>
@@ -99,6 +99,8 @@ internal sealed partial class CoreSuite
             Check( rows.All( row => row.Evidence != ChangeEvidence.InlineFormatting ), "Equivalent bold coverage was incorrectly described as a formatting change" );
         } );
 
+        // Introduced by a7b761e0 "Explain comparison types with reviewable source evidence" (no issue cited): inert
+        // wrappers, class order, source wrapping, renamed files and spine splits invent no text or paragraph evidence.
         await Test( "Inert wrappers class ordering source wrapping renamed files and spine splits do not invent text or paragraph evidence",
             async () =>
         {
@@ -106,10 +108,12 @@ internal sealed partial class CoreSuite
             var after = await ChapterBook( ( "renamed.xhtml", "<p class='beta alpha'>abc\n one</p>" ), ( "part.xhtml", "<p class='alpha beta'>two three</p>" ) );
             var comparison = ComparisonEngine.Compare( before, after, new() );
             Check( comparison.Changes.Count == 0, "Source wrapping or splitting changed the semantic comparison" );
-            var rows = ComparisonClassifier.Describe( comparison ).Observations;
+            var rows = ComparisonClassifier.Classify( comparison ).Observations;
             Check( rows.Length == 0, "Inert wrappers, class order or a resource boundary invented an observation" );
         } );
 
+        // Introduced by a7b761e0 "Explain comparison types with reviewable source evidence" (no issue cited): a CSS or
+        // embedded stylesheet change is observed as a source change, never claimed as a computed visual error.
         await Test( "CSS and embedded stylesheet observations name source changes without claiming a computed visual error",
             async () =>
         {
@@ -117,12 +121,14 @@ internal sealed partial class CoreSuite
             before.Resources[ "style.css" ] = [ .. Encoding.UTF8.GetBytes( "p { margin:0 }" ) ];
             after.Resources[ "style.css" ] = [ .. Encoding.UTF8.GetBytes( "p { margin: 0 }" ) ];
             var comparison = ComparisonEngine.Compare( before, after, new() );
-            var rows = ComparisonClassifier.Describe( comparison ).Observations;
+            var rows = ComparisonClassifier.Classify( comparison ).Observations;
             Check( comparison.Changes.Count == 0, "Stylesheet bytes became an editable text hunk" );
             Check( rows.Count( row => row.Evidence == ChangeEvidence.StylesheetSource ) == 1, "The CSS source change was not observed" );
             Check( rows.Count( row => row.Evidence == ChangeEvidence.EmbeddedStyleSource ) == 1, "The embedded CSS source change was not observed" );
         } );
 
+        // Introduced by a7b761e0 "Explain comparison types with reviewable source evidence" (no issue cited): semantic
+        // audit observations keep immutable source snapshots and are explicitly review suggestions.
         await Test( "Semantic audit observations retain immutable source snapshots and are explicitly review suggestions",
             async () =>
         {
@@ -130,7 +136,7 @@ internal sealed partial class CoreSuite
             var after = await Sample( "revision.epub" );
             var original = before.OriginalContent;
             var comparison = ComparisonEngine.Compare( before, after, new() );
-            var rows = ComparisonClassifier.Describe( comparison ).Observations;
+            var rows = ComparisonClassifier.Classify( comparison ).Observations;
             var findings = rows.Where( row => row.Evidence == ChangeEvidence.SemanticFinding ).ToArray();
             Check( findings.Length > 0 && findings.All( row => row.Suggested && row.Finding is not null ), "Semantic audit matches were promoted to certain errors" );
             var captured = rows.Select( row => row.Revision ).OfType<InspectionSource>().First( source => source.Offset.HasValue && after.FindDocument( source.Path ) is not null );
@@ -140,16 +146,18 @@ internal sealed partial class CoreSuite
             Check( before.OriginalContent.SequenceEqual( original ), "Classification changed the Original bytes" );
         } );
 
+        // Introduced by a7b761e0 "Explain comparison types with reviewable source evidence" (no issue cited): cancelled
+        // type analysis returns no partial evidence.
         await Test( "Cancelled type analysis returns no partial evidence",
             async () =>
         {
             var book = await ChapterBook( ( "chapter.xhtml", "<p>Unchanged text</p>" ) );
             var comparison = ComparisonEngine.Compare( book, book, new() );
             using var cancellation = new CancellationTokenSource();
-            cancellation.Cancel();
+            await cancellation.CancelAsync();
             try
             {
-                ComparisonClassifier.Describe( comparison, cancellation.Token );
+                ComparisonClassifier.Classify( comparison, cancellation.Token );
                 Check( false, "Cancelled analysis returned a report" );
             }
             catch ( OperationCanceledException )
@@ -157,6 +165,8 @@ internal sealed partial class CoreSuite
             }
         } );
 
+        // Introduced by a7b761e0 "Explain comparison types with reviewable source evidence" (no issue cited): asynchronous
+        // type analysis reads the books it captured, so later DOM edits do not change its evidence.
         await Test( "Asynchronous type analysis retains captured book inputs while later DOM edits continue",
             async () =>
         {
@@ -167,7 +177,7 @@ internal sealed partial class CoreSuite
             var report = await pending;
             Check( report.Observations.First().Revision?.Text == captured, "The worker read a later live DOM instead of its immutable input" );
             using var cancellation = new CancellationTokenSource();
-            cancellation.Cancel();
+            await cancellation.CancelAsync();
             try
             {
                 await ComparisonClassifier.DescribeAsync( comparison, cancellation.Token );

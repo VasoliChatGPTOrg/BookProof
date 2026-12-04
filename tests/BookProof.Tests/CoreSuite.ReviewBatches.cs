@@ -131,20 +131,25 @@ internal sealed partial class CoreSuite
             }
         } );
 
+        // Introduced by 5372c0d5 "Add scoped review batch previews and decision-only Undo" (no issue cited): a cancelled or
+        // stale batch preview records no decision and no history. Issue #512 (TD-65): the pre-cancelled token source is
+        // scoped to the calls that must observe it.
         await Test( "Cancelled and stale previews cannot record decisions or history",
             async () =>
         {
             var ( session, comparison ) = await BatchFixture();
             var preview = session.PreviewAcceptBatch( comparison, comparison.Changes, ReviewBatchScope.VisibleQueue );
-            using var cancelled = new CancellationTokenSource();
-            cancelled.Cancel();
-            try
+            using ( var cancelled = new CancellationTokenSource() )
             {
-                await session.AcceptBatchAsync( preview, cancelled.Token );
-                Check( false, "A cancelled batch completed" );
-            }
-            catch ( OperationCanceledException )
-            {
+                await cancelled.CancelAsync();
+                try
+                {
+                    await session.AcceptBatchAsync( preview, cancelled.Token );
+                    Check( false, "A cancelled batch completed" );
+                }
+                catch ( OperationCanceledException )
+                {
+                }
             }
 
             session.MarkReviewed( comparison.Changes.Last(), true );

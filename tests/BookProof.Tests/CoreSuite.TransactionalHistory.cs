@@ -63,6 +63,8 @@ internal sealed partial class CoreSuite
             Check( original.OriginalContent.SequenceEqual( originalBytes ) && session.Project.PdfContent.SequenceEqual( new byte[] { 1, 2, 3 } ) );
         } );
 
+        // Introduced by 8a59d52b "Use one history policy for the toolbar editors and overview" (no issue cited): an
+        // inactive invalid draft blocks committed history, and the history overview is an immutable snapshot.
         await Test( "Committed history stays blocked by an inactive invalid draft and its immutable overview cannot change with later edits",
             async () =>
         {
@@ -92,7 +94,7 @@ internal sealed partial class CoreSuite
             Check( ( await session.StepHistoryAsync( other, false ) ).Scope == HistoryScope.Draft && !session.HasDrafts );
             Check( session.DescribeHistory( active, false ).Scope == HistoryScope.Revision );
             using var cancellation = new CancellationTokenSource();
-            cancellation.Cancel();
+            await cancellation.CancelAsync();
             try
             {
                 await session.StepHistoryAsync( active, false, cancellation.Token );

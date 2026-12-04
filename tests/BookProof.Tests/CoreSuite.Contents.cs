@@ -1,5 +1,3 @@
-using System.IO.Compression;
-using System.Text;
 using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.Tests;
@@ -23,29 +21,16 @@ internal sealed partial class CoreSuite
         """;
 
     /// <summary>A two-chapter EPUB with a document outside the spine and the given navigation document.</summary>
-    private static async Task<Book> ContentsBook( string navigation )
-    {
-        using var memory = new MemoryStream();
-        using ( var zip = new ZipArchive( memory, ZipArchiveMode.Create, true ) )
+    private static Task<Book> ContentsBook( string navigation ) => EpubBook( "contents.epub",
+        "package.opf",
+        new Dictionary<string, string>
         {
-            foreach ( var ( path, text ) in new Dictionary<string, string>
-            {
-                [ "mimetype" ] = "application/epub+zip",
-                [ "META-INF/container.xml" ] = "<container><rootfiles><rootfile full-path='package.opf'/></rootfiles></container>",
-                [ "package.opf" ] = "<package xmlns='http://www.idpf.org/2007/opf' version='3.0'><metadata/><manifest><item id='a' href='a.xhtml' media-type='application/xhtml+xml'/><item id='b' href='b.xhtml' media-type='application/xhtml+xml'/><item id='extra' href='extra.xhtml' media-type='application/xhtml+xml'/><item id='nav' href='nav.xhtml' media-type='application/xhtml+xml' properties='nav'/></manifest><spine><itemref idref='a'/><itemref idref='b'/></spine></package>",
-                [ "a.xhtml" ] = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title></head><body><h1>A</h1><p id='detail'>Detail</p></body></html>",
-                [ "b.xhtml" ] = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>B</title></head><body><h1>B</h1><h2 id='section'>Section</h2></body></html>",
-                [ "extra.xhtml" ] = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Extra</title></head><body><p>Extra</p></body></html>",
-                [ "nav.xhtml" ] = navigation
-            } )
-            {
-                using var output = zip.CreateEntry( path ).Open();
-                output.Write( Encoding.UTF8.GetBytes( text ) );
-            }
-        }
-
-        return await Book.LoadBytesAsync( "contents.epub", memory.ToArray() );
-    }
+            [ "package.opf" ] = "<package xmlns='http://www.idpf.org/2007/opf' version='3.0'><metadata/><manifest><item id='a' href='a.xhtml' media-type='application/xhtml+xml'/><item id='b' href='b.xhtml' media-type='application/xhtml+xml'/><item id='extra' href='extra.xhtml' media-type='application/xhtml+xml'/><item id='nav' href='nav.xhtml' media-type='application/xhtml+xml' properties='nav'/></manifest><spine><itemref idref='a'/><itemref idref='b'/></spine></package>",
+            [ "a.xhtml" ] = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title></head><body><h1>A</h1><p id='detail'>Detail</p></body></html>",
+            [ "b.xhtml" ] = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>B</title></head><body><h1>B</h1><h2 id='section'>Section</h2></body></html>",
+            [ "extra.xhtml" ] = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Extra</title></head><body><p>Extra</p></body></html>",
+            [ "nav.xhtml" ] = navigation
+        } );
 
     private async Task ReadingContents()
     {

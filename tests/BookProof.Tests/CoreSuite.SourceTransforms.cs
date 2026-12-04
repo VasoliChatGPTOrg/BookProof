@@ -35,6 +35,8 @@ internal sealed partial class CoreSuite
                 previous = actual;
             }
         } );
+        // Issue #138 (DIFF-13): after revision edits only the necessary diff regions are recomputed; repeated anchors fall
+        // back to a full comparison, and changed options invalidate the incremental state.
         await Test( "Incremental comparison falls back for repeated anchors and invalidates changed options",
             async () =>
         {
@@ -50,11 +52,11 @@ internal sealed partial class CoreSuite
             var changed = ComparisonEngine.Update( updated, before, after, options );
             Check( changed.Changes.SequenceEqual( ComparisonEngine.Compare( before, after, options ).Changes ) );
             using var cancel = new CancellationTokenSource();
-            cancel.Cancel();
+            await cancel.CancelAsync();
             try
             {
                 ComparisonEngine.Update( old, before, after, new(), cancel.Token );
-                throw new Exception( "Ignored cancellation" );
+                throw new CheckFailedException( "Ignored cancellation" );
             }
             catch ( OperationCanceledException )
             {
@@ -182,6 +184,8 @@ internal sealed partial class CoreSuite
             Check( session.Project is { PdfPage: 1, PdfName: "new.pdf" } && session.Project.PdfContent.SequenceEqual( new byte[] { 3 } ) && session.ChangeVersion == version + 1 );
             return Task.CompletedTask;
         } );
+        // Introduced by 09ab2960 "Implement safe undoable XHTML source formatting" (no issue cited): source formatting
+        // preserves mixed text, opaque XML sections and selection offsets.
         await Test( "Safe source formatting preserves mixed text opaque XML sections and selection offsets",
             () =>
         {
@@ -197,7 +201,7 @@ internal sealed partial class CoreSuite
             try
             {
                 SourceFormatting.FormatXhtml( "<html" );
-                throw new Exception( "Formatted invalid source" );
+                throw new CheckFailedException( "Formatted invalid source" );
             }
             catch ( System.Xml.XmlException )
             {
@@ -253,6 +257,8 @@ internal sealed partial class CoreSuite
             }
             return Task.CompletedTask;
         } );
+        // Introduced by 3678ce7f "Preview opt-in HTML cleanup before editing source drafts" (no issue cited): cleanup
+        // previews list the exact opt-in source edits and change neither text nor foreign markup.
         await Test( "Cleanup previews enumerate exact opt-in source edits without changing text or foreign markup",
             () =>
         {
@@ -272,13 +278,15 @@ internal sealed partial class CoreSuite
             try
             {
                 SourceCleanup.Preview( "<html", new() );
-                throw new Exception( "Cleaned malformed source" );
+                throw new CheckFailedException( "Cleaned malformed source" );
             }
             catch ( System.Xml.XmlException )
             {
             }
             return Task.CompletedTask;
         } );
+        // Introduced by 464488f1 "Add conservative source wrap unwrap and rename commands" (no issue cited): structural
+        // source commands preserve ranges, identities and Unicode and reject unsafe boundaries.
         await Test( "Source structural commands preserve ranges identities Unicode and reject unsafe boundaries",
             () =>
         {
@@ -300,7 +308,7 @@ internal sealed partial class CoreSuite
                 try
                 {
                     action();
-                    throw new Exception( "Unsafe structural command accepted" );
+                    throw new CheckFailedException( "Unsafe structural command accepted" );
                 }
                 catch ( InvalidDataException )
                 {

@@ -6,6 +6,10 @@ internal sealed partial class CoreSuite
 {
     private async Task Persistence()
     {
+        // Introduced by 2c3d0677 "Make project archive and PDF input operations cancellable" (no issue cited): a project
+        // archive owns its source bytes and saves the captured version despite later replacement, and a cancelled save or
+        // load leaves the file unchanged. Issue #512 (TD-65): the pre-cancelled token source is scoped to the calls that
+        // must observe it.
         await Test( "Project archives own source bytes and save the captured version despite later replacement",
             async () =>
         {
@@ -34,11 +38,14 @@ internal sealed partial class CoreSuite
                 Check( restored.Before is { Name: "original.html" } && restored.Before.OriginalContent[ 0 ] == ( byte ) '<' );
                 Check( restored.PdfContent.SequenceEqual( new byte[] { 1, 2, 3 } ) );
 
-                using var cancellation = new CancellationTokenSource();
-                cancellation.Cancel();
                 var saved = await File.ReadAllBytesAsync( path );
-                await ExpectCanceled( () => project.SaveAsync( path, cancellation.Token ) );
-                await ExpectCanceled( () => ReviewProject.LoadAsync( path, cancellation.Token ) );
+                using ( var cancellation = new CancellationTokenSource() )
+                {
+                    await cancellation.CancelAsync();
+                    await ExpectCanceled( () => project.SaveAsync( path, cancellation.Token ) );
+                    await ExpectCanceled( () => ReviewProject.LoadAsync( path, cancellation.Token ) );
+                }
+
                 Check( ( await File.ReadAllBytesAsync( path ) ).SequenceEqual( saved ) );
             }
             finally
@@ -59,6 +66,8 @@ internal sealed partial class CoreSuite
             }
         } );
 
+        // Issue #96 (MODE-10): modes and focus persist in a versioned project; its workspace axes and source state restore
+        // independently.
         await Test( "Versioned projects restore independent workspace axes and source state",
             async () =>
         {
@@ -121,8 +130,8 @@ internal sealed partial class CoreSuite
                 Check( view.SelectionStart == 10 && view.SelectionEnd == 15 && view.SourceFontSize == 21 && view.Zoom == 1.4 && view.Position?.SourceOffset == 12 );
                 Check( restored.ViewFor( BookSide.Revision, "book.xhtml" ).Editor == EditorView.Split && restored.ViewFor( BookSide.Revision, "book.xhtml" ).SelectionStart == 20 && restored.ViewFor( BookSide.Revision, "book.xhtml" ).SplitRatio == .62 );
                 Check( project.After.Resources.All( p => loaded.After!.Resources[ p.Key ].SequenceEqual( p.Value ) ), "View persistence changed EPUB resources" );
-                using var zip = ZipFile.OpenRead( path );
-                using var manifest = System.Text.Json.JsonDocument.Parse( zip.GetEntry( "project.json" )!.Open() );
+                await using var zip = await ZipFile.OpenReadAsync( path );
+                using var manifest = await System.Text.Json.JsonDocument.ParseAsync( await zip.GetEntry( "project.json" )!.OpenAsync() );
                 Check( manifest.RootElement.GetProperty( "Version" ).GetInt32() == 2 && manifest.RootElement.GetProperty( "Workspace" ).GetProperty( "Version" ).GetInt32() == 1 );
             }
             finally
@@ -130,6 +139,9 @@ internal sealed partial class CoreSuite
                 File.Delete( path );
             }
         } );
+        // Issue #96 (MODE-10): modes persist with versioning and a safe fallback for older projects; legacy, future and
+        // malformed workspace settings keep the books and restore safe views. Issue #512 (TD-65): the manifest is rewritten
+        // through the asynchronous RewriteProjectJson fixture.
         await Test( "Legacy and malformed workspace settings retain books and use safe views",
             async () =>
         {
@@ -144,20 +156,14 @@ internal sealed partial class CoreSuite
                 try
                 {
                     await project.SaveAsync( path );
-                    using ( var zip = ZipFile.Open( path, ZipArchiveMode.Update ) )
+                    await RewriteProjectJson( path,
+                        node =>
                     {
-                        var entry = zip.GetEntry( "project.json" )!;
-                        System.Text.Json.Nodes.JsonNode node;
-                        using ( var stream = entry.Open() )
-                        {
-                            node = System.Text.Json.Nodes.JsonNode.Parse( stream )!;
-                        }
-
                         if ( kind == "legacy" )
                         {
                             node[ "Version" ] = 1;
-                            node.AsObject().Remove( "Workspace" );
-                            node.AsObject().Remove( "Citations" );
+                            node.Remove( "Workspace" );
+                            node.Remove( "Citations" );
                         }
                         else if ( kind == "future" )
                         {
@@ -167,11 +173,7 @@ internal sealed partial class CoreSuite
                         {
                             node[ "Workspace" ]![ "Mode" ] = "unsupported-mode";
                         }
-
-                        entry.Delete();
-                        using var output = zip.CreateEntry( "project.json" ).Open();
-                        output.Write( Encoding.UTF8.GetBytes( node.ToJsonString() ) );
-                    }
+                    } );
                     var loaded = await ReviewProject.LoadAsync( path );
                     Check( loaded.After!.GetDocumentSource( "book.xhtml" ) == project.After.GetDocumentSource( "book.xhtml" ) && loaded.Reviewed.Contains( "retained" ) );
                     Check( loaded.Workspace.Mode == WorkMode.Edit && loaded.Workspace.ActiveSide == BookSide.Revision && loaded.Workspace.ActivePath == "book.xhtml" );
@@ -282,6 +284,9 @@ internal sealed partial class CoreSuite
                 }
             }
         } );
+        // Issue #101 (SAVE-06): unchanged resources keep their bytes and legacy HTML encodings recover; edited standalone
+        // HTML exports as UTF-8, and old main assets of a version one project cannot overwrite the edits. Issue #512
+        // (TD-65): the manifest is rewritten through the asynchronous RewriteProjectJson fixture.
         await Test( "Edited standalone HTML exports UTF8 and old main assets cannot overwrite edits",
             async () =>
         {
@@ -301,26 +306,12 @@ internal sealed partial class CoreSuite
                 {
                     After = book
                 }.SaveAsync( path );
-                using ( var zip = ZipFile.Open( path, ZipArchiveMode.Update ) )
+                await RewriteProjectJson( path,
+                    json =>
                 {
-                    var manifest = zip.GetEntry( "project.json" )!;
-                    System.Text.Json.Nodes.JsonNode json;
-                    using ( var input = manifest.Open() )
-                    {
-                        json = System.Text.Json.Nodes.JsonNode.Parse( input )!;
-                    }
-
                     json[ "Version" ] = 1;
-                    json.AsObject().Remove( "Workspace" );
-                    manifest.Delete();
-                    using ( var output = zip.CreateEntry( "project.json" ).Open() )
-                    {
-                        output.Write( Encoding.UTF8.GetBytes( json.ToJsonString() ) );
-                    }
-
-                    using var asset = zip.CreateEntry( "after-assets/legacy.html" ).Open();
-                    asset.Write( bytes );
-                }
+                    json.Remove( "Workspace" );
+                }, changeEntries: zip => AddEntry( zip, "after-assets/legacy.html", bytes ) );
                 var restored = await ReviewProject.LoadAsync( path );
                 Check( restored.After!.Documents[ 0 ].Dom.Body!.TextContent.Contains( "Edited text." ) );
                 Check( ( await restored.After.ExportBytesAsync() ).SequenceEqual( edited ) );
@@ -330,6 +321,9 @@ internal sealed partial class CoreSuite
                 File.Delete( path );
             }
         } );
+        // Issue #101 (SAVE-06): legacy HTML encodings recover; a version one project restores re-encoded unchanged HTML
+        // from its preserved assets. Issue #512 (TD-65): the manifest is rewritten through the asynchronous
+        // RewriteProjectJson fixture.
         await Test( "Version one projects recover re-encoded unchanged HTML from preserved assets",
             async () =>
         {
@@ -346,32 +340,18 @@ internal sealed partial class CoreSuite
                 try
                 {
                     await project.SaveAsync( path );
-                    using ( var zip = ZipFile.Open( path, ZipArchiveMode.Update ) )
+                    await RewriteProjectJson( path,
+                        json =>
                     {
-                        var manifest = zip.GetEntry( "project.json" )!;
-                        System.Text.Json.Nodes.JsonNode json;
-                        using ( var input = manifest.Open() )
-                        {
-                            json = System.Text.Json.Nodes.JsonNode.Parse( input )!;
-                        }
-
                         json[ "Version" ] = 1;
-                        json.AsObject().Remove( "Workspace" );
-                        manifest.Delete();
-                        using ( var output = zip.CreateEntry( "project.json" ).Open() )
-                        {
-                            output.Write( Encoding.UTF8.GetBytes( json.ToJsonString() ) );
-                        }
-
+                        json.Remove( "Workspace" );
+                    },
+                        changeEntries: async zip =>
+                    {
                         zip.GetEntry( "before.bin" )!.Delete();
-                        using ( var payload = zip.CreateEntry( "before.bin" ).Open() )
-                        {
-                            payload.Write( Encoding.UTF8.GetBytes( source ) );
-                        }
-
-                        using var asset = zip.CreateEntry( "before-assets/legacy.html" ).Open();
-                        asset.Write( raw );
-                    }
+                        await AddEntry( zip, "before.bin", Encoding.UTF8.GetBytes( source ) );
+                        await AddEntry( zip, "before-assets/legacy.html", raw );
+                    } );
                     var loaded = await ReviewProject.LoadAsync( path );
                     Check( ( await loaded.Before!.ExportBytesAsync() ).SequenceEqual( raw ) );
                     Check( loaded.Before.GetDocumentSource( "legacy.html" ) == source );
@@ -458,6 +438,8 @@ internal sealed partial class CoreSuite
                 File.Delete( path );
             }
         } );
+        // Issue #104 (SAVE-05): an exported revision copy keeps the EPUB mimetype, manifest, spine and encoding
+        // requirements, its package resources and the required ZIP layout.
         await Test( "Reviewed EPUB copy retains package resources, spine and required ZIP layout",
             async () =>
         {
@@ -470,11 +452,11 @@ internal sealed partial class CoreSuite
                 await EpubExport.WriteCopyAsync( book, path, [] );
                 var bytes = await File.ReadAllBytesAsync( path );
                 Check( BitConverter.ToUInt32( bytes, 0 ) == 0x04034b50 && BitConverter.ToUInt16( bytes, 8 ) == 0 && BitConverter.ToUInt16( bytes, 28 ) == 0, "mimetype must be the first stored entry with no extra fields" );
-                using ( var zip = ZipFile.OpenRead( path ) )
+                await using ( var zip = await ZipFile.OpenReadAsync( path ) )
                 {
                     Check( zip.Entries[ 0 ].FullName == "mimetype" );
-                    using var reader = new StreamReader( zip.Entries[ 0 ].Open() );
-                    Check( reader.ReadToEnd() == "application/epub+zip" );
+                    using var reader = new StreamReader( await zip.Entries[ 0 ].OpenAsync() );
+                    Check( await reader.ReadToEndAsync() == "application/epub+zip" );
                 }
                 var loaded = await Book.LoadAsync( path );
                 Check( loaded.PackagePath == book.PackagePath && loaded.Documents.Select( d => d.Path ).SequenceEqual( book.Documents.Select( d => d.Path ) ) );
@@ -491,6 +473,9 @@ internal sealed partial class CoreSuite
                 File.Delete( path );
             }
         } );
+        // Issue #104 (SAVE-05): exporting a revision copy never modifies its inputs; export refuses input aliases, and a
+        // failed or cancelled write keeps the existing destination. Issue #512 (TD-65): the check inside the cancelled
+        // scope reads with CancellationToken.None, since only the export must observe the cancelled token.
         await Test( "EPUB export rejects input aliases and failed writes retain the destination",
             async () =>
         {
@@ -550,7 +535,7 @@ internal sealed partial class CoreSuite
                 await File.WriteAllTextAsync( destination, "Existing reviewed output" );
                 using ( var cancelled = new CancellationTokenSource() )
                 {
-                    cancelled.Cancel();
+                    await cancelled.CancelAsync();
                     var rejected = false;
                     try
                     {
@@ -560,7 +545,7 @@ internal sealed partial class CoreSuite
                     {
                         rejected = true;
                     }
-                    Check( rejected && await File.ReadAllTextAsync( destination ) == "Existing reviewed output" );
+                    Check( rejected && await File.ReadAllTextAsync( destination, CancellationToken.None ) == "Existing reviewed output" );
                 }
                 var blocked = Path.Combine( directory, "blocked.epub" );
                 Directory.CreateDirectory( blocked );
@@ -605,16 +590,15 @@ internal sealed partial class CoreSuite
             await session.ReplaceChangeAsync( comparison, change, change.BeforeText );
             Check( session.Project.After.SourcePath == path );
         } );
+        // Issue #108 (EPUB-01): the resource tree shows every resource in its group; the catalog uses manifest media types
+        // and spine order without decoding binary assets. Issue #512 (TD-65): the EPUB is built through the asynchronous
+        // EpubBytes fixture.
         await Test( "Resource catalog uses manifest types and spine order without decoding binary assets",
             async () =>
         {
-            using var memory = new MemoryStream();
-            using ( var zip = new ZipArchive( memory, ZipArchiveMode.Create, true ) )
-            {
-                var entries = new Dictionary<string, byte[]>
+            using var memory = new MemoryStream( await EpubBytes( "OPS/package.opf",
+                new Dictionary<string, byte[]>
                 {
-                    [ "mimetype" ] = Encoding.ASCII.GetBytes( "application/epub+zip" ),
-                    [ "META-INF/container.xml" ] = Encoding.UTF8.GetBytes( "<container><rootfiles><rootfile full-path='OPS/package.opf'/></rootfiles></container>" ),
                     [ "OPS/package.opf" ] = Encoding.UTF8.GetBytes( "<package><metadata/><manifest><item id='a' href='a.xhtml' media-type='application/xhtml+xml'/><item id='b' href='b.xhtml' media-type='application/xhtml+xml'/><item id='nav' href='nav.xhtml' media-type='application/xhtml+xml'/><item id='style' href='strange-style' media-type='text/css'/><item id='image' href='strange-image' media-type='image/png'/><item id='font' href='strange-font' media-type='font/woff2'/></manifest><spine><itemref idref='b'/><itemref idref='a'/></spine></package>" ),
                     [ "OPS/a.xhtml" ] = Encoding.UTF8.GetBytes( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title></head><body><p>A</p></body></html>" ),
                     [ "OPS/b.xhtml" ] = Encoding.UTF8.GetBytes( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>B</title></head><body><p>B</p></body></html>" ),
@@ -623,14 +607,7 @@ internal sealed partial class CoreSuite
                     [ "OPS/strange-image" ] = [ 0xff, 0x89, 0 ],
                     [ "OPS/strange-font" ] = [ 0xff, 0, 1 ],
                     [ "OPS/unknown.bin" ] = [ 0xff, 0xfe, 0xff ]
-                };
-                foreach ( var ( path, bytes ) in entries )
-                {
-                    using var output = zip.CreateEntry( path ).Open();
-                    output.Write( bytes );
-                }
-            }
-            memory.Position = 0;
+                } ) );
             var book = await Book.LoadStreamAsync( "catalog.epub", memory );
             Check( book.SourcePath is null && book.OriginalContent.SequenceEqual( memory.ToArray() ), "Stream loading changed the selected EPUB bytes" );
             var catalog = book.GetResourceCatalog();

@@ -15,6 +15,8 @@ internal sealed partial class CoreSuite
 
     private async Task FootnoteComparison()
     {
+        // Issue #227 (compare footnotes that moved): notes pair by their text and references, never by position, so a note
+        // moved to the chapter end, into another file or renumbered is one moved note.
         await Test( "Footnotes pair by their text and references, so a note moved to the chapter end, into another file or renumbered is one moved note",
             async () =>
         {
@@ -36,7 +38,7 @@ internal sealed partial class CoreSuite
                 && findings.Count( name => name == "Footnote text changed" ) == 1 && !findings.Any( name => name is "Footnote removed" or "Footnote added" ),
                 "The semantic audit did not report the moved notes once each: " + string.Join( ", ", findings ) );
 
-            var notes = ComparisonClassifier.Describe( comparison ).Observations.Where( row => row.Aspect == ChangeAspect.Footnote ).ToArray();
+            var notes = ComparisonClassifier.Classify( comparison ).Observations.Where( row => row.Aspect == ChangeAspect.Footnote ).ToArray();
             var moved = notes.Where( row => row.Evidence == ChangeEvidence.FootnoteMoved ).ToArray();
             Check( moved.Length == 2 && notes.Count( row => row.Evidence == ChangeEvidence.FootnoteRenumbered ) == 1 && notes.All( row => row.Evidence != ChangeEvidence.FootnoteTextChanged )
                 && moved.All( row => row.Original is not null && row.Revision is not null && row.OriginalReference is not null && row.RevisionReference is not null ),
@@ -45,6 +47,8 @@ internal sealed partial class CoreSuite
             Check( moved[ 1 ].Revision!.Path == "notes.xhtml" && moved[ 1 ].RevisionReference!.Path == "one.xhtml", "The moved note's sources did not reach its new file and its reference" );
         } );
 
+        // Issue #227 (compare footnotes that moved): a note that an unmarked edition keeps in its running text is found
+        // there, so that running-text change is one moved footnote instead of missing words.
         await Test( "A note that an unmarked edition keeps in its running text is found there and that running-text change is a moved footnote",
             async () =>
         {
@@ -59,7 +63,7 @@ internal sealed partial class CoreSuite
                 $"The running-text note was assessed as {noteChange.Assessment}" );
             Check( assessments.Single( entry => entry.Change.BeforeText.Contains( "sublime" ) ).Assessment.Aspect == ChangeAspect.MissingWords,
                 "Running text that no note holds was assessed as a moved footnote" );
-            var rows = ComparisonClassifier.Describe( comparison ).Observations;
+            var rows = ComparisonClassifier.Classify( comparison ).Observations;
             Check( rows.Count( row => row.Evidence == ChangeEvidence.FootnoteMovedOutOfText ) >= 2 && rows.All( row => row.Excerpt.Contains( "explains" ) == false || row.Aspect == ChangeAspect.Footnote ),
                 "The running-text note was not described as a moved footnote" );
 

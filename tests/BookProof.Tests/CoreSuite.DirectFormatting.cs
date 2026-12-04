@@ -229,6 +229,8 @@ internal sealed partial class CoreSuite
             Check( ReferenceEquals( revision, blocked.Project.After ) && !blocked.CanUndo, "A profile refusal committed a style" );
         } );
 
+        // Issue #218 (direct formatting apart from named styles): edited generated CSS and cancelled formatting keep the
+        // existing resources and history.
         await Test( "Edited generated CSS and canceled formatting preserve the existing resources and history",
             async () =>
         {
@@ -247,7 +249,7 @@ internal sealed partial class CoreSuite
             {
             }
             using var cancellation = new CancellationTokenSource();
-            cancellation.Cancel();
+            await cancellation.CancelAsync();
             try
             {
                 await session.ApplyCharacterStyleAsync( DirectTarget( session ), CssProperties.FontSize, "24px", cancellation.Token );
