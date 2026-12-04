@@ -137,14 +137,19 @@ internal sealed partial record TypographyText( string Text, ImmutableArray<Sourc
         ( element.IsNoteReference || element.IsNoteBacklink || element.Namespace != XmlNamespaces.Xhtml ||
             !HtmlGrammar.EditableInline.Contains( element.Local ) && element.Local is not ( HtmlTags.Anchor or HtmlTags.WordBreak ) );
 
+    /// <summary>A finding for Text[offset..offset+length) that offers the first replacement and keeps the others as its alternatives.</summary>
     internal ProofingDiagnostic Diagnostic( string path, string source, int offset, int length, string match, string evidence,
-        string? replacement, ProofingDiagnosticKind kind )
+        IReadOnlyList<string> replacements, ProofingDiagnosticKind kind )
     {
         var ranges = Ranges( offset, length );
         var range = Span( offset, length );
-        var suggestion = ranges.Length == 1 && replacement is not null
-            ? new SourceCleanupChange( range.Offset, range.Length, source.Substring( range.Offset, range.Length ), replacement, evidence ) : null;
-        return new( path, range, evidence, Language: Language, MatchText: match, Suggestion: suggestion, Kind: kind );
+        var offered = ranges.Length == 1 && replacements.Count > 0;
+        var suggestion = offered
+            ? new SourceCleanupChange( range.Offset, range.Length, source.Substring( range.Offset, range.Length ), replacements[ 0 ], evidence ) : null;
+        return new( path, range, evidence, Language: Language, MatchText: match, Suggestion: suggestion, Kind: kind )
+        {
+            Alternatives = offered ? [ .. replacements.Skip( 1 ) ] : []
+        };
     }
 
     /// <summary>The source range from the first to the last character of Text[start..start+length), with any markup between them.</summary>

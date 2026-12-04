@@ -5,6 +5,20 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    private ( ProofingDiagnostic Finding, string Replacement )? _chosenProofingReplacement;
+
+    /// <summary>The replacement Replace applies to a finding: the one chosen for it in the panel, otherwise its suggestion.</summary>
+    private string? ChosenProofingReplacement( ProofingDiagnostic finding ) =>
+        _chosenProofingReplacement is { } chosen && chosen.Finding == finding ? chosen.Replacement : finding.Suggestion?.After;
+
+    private void ChooseProofingReplacement( string replacement )
+    {
+        if ( _activeProofingIssue is not { } finding || !finding.Replacements.Contains( replacement, StringComparer.Ordinal ) )
+            return;
+        _chosenProofingReplacement = ( finding, replacement );
+        UpdateContentCommands();
+    }
+
     private string? ProofingReplacementUnavailable() => IgnoreProofingUnavailable() ??
         ( _activeProofingIssue?.Suggestion is null ? UiText.NoProofingReplacement : null );
 
@@ -12,27 +26,35 @@ public sealed partial class StudioWindow
     {
         if ( CaptureProofingReplacement( "replace-proof-issue" ) is not { } replacement )
             return;
-        var ( queue, finding, suggestion ) = replacement;
+        var ( queue, finding, chosen ) = replacement;
+        var suggestion = chosen.Suggestion!;
         var message = UiText.Format( UiText.ProofingReplaceConfirmation, finding.Path, finding.Range.Offset, suggestion.Before, suggestion.After );
         var dialog = new ConfirmationDialog( "StudioReplaceProofingSuggestion", "studio-confirm-changes-dialog", UiText.RibbonReplaceProofingSuggestion,
             message, ( UiText.Apply, ConfirmationChoice.Discard ) );
         if ( await dialog.ShowDialog<ConfirmationChoice>( this ) != ConfirmationChoice.Discard )
             return;
-        await ApplyConfirmedProofingReplacementsAsync( work, queue, [ finding ], finding );
+        await ApplyConfirmedProofingReplacementsAsync( work, queue, [ chosen ], finding );
     } );
 
     private Task ReplaceMatchingProofingIssuesAsync() => _sourceEdits.RunAsync( async work =>
     {
         if ( CaptureProofingReplacement( "replace-all-proof" ) is not { } replacement )
             return;
-        var ( queue, active, suggestion ) = replacement;
-        var choices = VisibleProofingIssues().Where( finding => Matches( finding ) ).ToArray();
+        var ( queue, active, chosen ) = replacement;
+        var after = chosen.Suggestion!.After;
+        var choices = VisibleProofingIssues()
+            .Where( Matches )
+            .Select( finding => finding.WithReplacement( OfferedAs( finding )! ) )
+            .ToArray();
         await ApplyChosenProofingReplacementsAsync( work, queue, choices, active );
 
+        // A matching finding offers the replacement chosen for the active one, in its own casing, and then applies it.
         bool Matches( ProofingDiagnostic finding ) => finding.Category == active.Category && finding.OcrArtifact == active.OcrArtifact &&
             string.Equals( finding.Language, active.Language, StringComparison.OrdinalIgnoreCase ) &&
-            string.Equals( finding.MatchText, active.MatchText, StringComparison.OrdinalIgnoreCase ) &&
-            finding.Suggestion?.After == suggestion.After;
+            string.Equals( finding.MatchText, active.MatchText, StringComparison.OrdinalIgnoreCase ) && OfferedAs( finding ) is not null;
+
+        string? OfferedAs( ProofingDiagnostic finding ) => finding == active ? after
+            : finding.Replacements.FirstOrDefault( replacement => string.Equals( replacement, after, StringComparison.OrdinalIgnoreCase ) );
     } );
 
     /// <summary>Every listed finding with a suggestion; the list is the queue's scope narrowed by the kind and text filters.</summary>
@@ -71,9 +93,10 @@ public sealed partial class StudioWindow
         await ApplyProofingReplacementsAsync( queue, findings, work.Token );
     }
 
-    private ( ProofingQueue Queue, ProofingDiagnostic Finding, SourceCleanupChange Suggestion )? CaptureProofingReplacement( string command ) =>
-        !CommandRefused( command ) && CurrentProofingQueue is { } queue && _activeProofingIssue is { Suggestion: { } suggestion } finding
-            ? ( queue, finding, suggestion ) : null;
+    /// <summary>The queue, the active finding and that finding with the replacement chosen for it.</summary>
+    private ( ProofingQueue Queue, ProofingDiagnostic Finding, ProofingDiagnostic Chosen )? CaptureProofingReplacement( string command ) =>
+        !CommandRefused( command ) && CurrentProofingQueue is { } queue && _activeProofingIssue is { Suggestion: not null } finding
+            ? ( queue, finding, finding.WithReplacement( ChosenProofingReplacement( finding )! ) ) : null;
 
     private async Task ApplyProofingReplacementsAsync( ProofingQueue queue, IReadOnlyList<ProofingDiagnostic> findings, CancellationToken ct )
     {

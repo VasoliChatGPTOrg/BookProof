@@ -18,6 +18,7 @@ internal sealed class ProofingIssuesPanel
     private readonly ListBox _findings;
     private readonly TextBlock _count;
     private readonly TextBlock _detail;
+    private readonly ListBox _suggestions;
     private readonly SuppressionScope _refreshing = new();
     private readonly Func<ProofingDiagnostic, ProofingFindingContext?> _context;
 
@@ -30,7 +31,7 @@ internal sealed class ProofingIssuesPanel
     internal TextBox Search => _search;
 
     internal ProofingIssuesPanel( INameScope names, Control reveal, Action<ProofingDiagnostic?> select, Action<string> search,
-        Func<ProofingDiagnostic, ProofingFindingContext?> context )
+        Func<ProofingDiagnostic, ProofingFindingContext?> context, Action<string> choose )
     {
         _context = context;
         _search = RegisterControl( names, "StudioProofingIssueSearch", new TextBox
@@ -62,17 +63,31 @@ internal sealed class ProofingIssuesPanel
                 select( ( _findings.SelectedItem as ViewChoice<ProofingFindingRow> )?.Value.Finding );
             }
         };
+        // The replacements the selected finding offers; the chosen one is what Replace and Replace all apply.
+        _suggestions = RegisterControl( names, "StudioProofingSuggestions", new ListBox
+        {
+            Classes = { "studio-style-usage-uses" },
+            IsVisible = false
+        } );
+        StudioControls.Describe( _suggestions, UiText.ProofingSuggestionChoices, UiText.ProofingSuggestionChoicesHelp );
+        _suggestions.SelectionChanged += ( _, _ ) =>
+        {
+            if ( !_refreshing.Suppressed && _suggestions.SelectedItem is string replacement )
+            {
+                choose( replacement );
+            }
+        };
         Content = new StackPanel
         {
             Classes = { "studio-dialog-form" },
             Children =
             {
-                _count, _search, _findings, _detail, reveal
+                _count, _search, _findings, _detail, _suggestions, reveal
             }
         };
     }
 
-    internal void Show( ImmutableArray<ProofingFindingRow> rows, ProofingDiagnostic? active, string counter, string search )
+    internal void Show( ImmutableArray<ProofingFindingRow> rows, ProofingDiagnostic? active, string? chosen, string counter, string search )
     {
         using ( _refreshing.Enter() )
         {
@@ -88,7 +103,14 @@ internal sealed class ProofingIssuesPanel
             var selected = active is null ? - 1 : rows.Select( row => row.Finding ).ToList().IndexOf( active );
             _findings.SelectedIndex = selected;
             _count.Text = counter;
-            _detail.Text = selected >= 0 ? Detail( rows[ selected ] ) : UiText.ProofingSuggestionsEmpty;
+            _detail.Text = selected >= 0 ? Detail( rows[ selected ], chosen ) : UiText.ProofingSuggestionsEmpty;
+            ImmutableArray<string> offered = selected >= 0 && rows[ selected ].Status == ProofingFindingStatus.Unresolved ? rows[ selected ].Finding.Replacements : [];
+            if ( _suggestions.ItemsSource is not string[] listed || !listed.SequenceEqual( offered ) )
+            {
+                _suggestions.ItemsSource = offered.ToArray();
+            }
+            _suggestions.SelectedIndex = chosen is null ? - 1 : offered.IndexOf( chosen );
+            _suggestions.IsVisible = offered.Length > 0;
         }
     }
 
@@ -103,13 +125,13 @@ internal sealed class ProofingIssuesPanel
         _ => UiText.RibbonUnresolved
     };
 
-    private string Detail( ProofingFindingRow row )
+    private string Detail( ProofingFindingRow row, string? chosen )
     {
         var issue = row.Finding;
         var context = _context( issue );
         var location = context is null ? issue.Range.Offset.ToString( CultureInfo.CurrentCulture ) : UiText.Format( UiText.ProofingIssueLine, context.Line, context.Column );
         var details = Caption( row.Status ) + Environment.NewLine + UiText.Format( UiText.ProofingIssueDetails,
-            issue.Path, location, issue.Language ?? UiText.NotSpecified, issue.Evidence, issue.Suggestion?.After ?? UiText.NoProofingReplacement );
+            issue.Path, location, issue.Language ?? UiText.NotSpecified, issue.Evidence, chosen ?? UiText.NoProofingReplacement );
         return context is null ? details : UiText.Format( UiText.ProofingIssueContext, context.Before, context.Match, context.After ) + Environment.NewLine + details;
     }
 }

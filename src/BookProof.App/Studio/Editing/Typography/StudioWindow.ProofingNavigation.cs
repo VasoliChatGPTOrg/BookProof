@@ -146,7 +146,8 @@ public sealed partial class StudioWindow
         _proofingCounter.Text = UiText.Format( UiText.ChangeIndexTotal, index + 1, visible.Length );
         StudioControls.Describe( _proofingCounter, _proofingCounter.Text );
         UpdateLiveProofingStatus( visible.Length );
-        _proofingIssuesPanel?.Show( listed, _activeProofingIssue, _proofingCounter.Text, CurrentProofingSearch );
+        var chosen = _activeProofingIssue is { } finding ? ChosenProofingReplacement( finding ) : null;
+        _proofingIssuesPanel?.Show( listed, _activeProofingIssue, chosen, _proofingCounter.Text, CurrentProofingSearch );
         _status.ShowIssues( visible.Length );
     }
 

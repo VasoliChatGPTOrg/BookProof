@@ -44,7 +44,7 @@ public sealed partial class StudioWindow
                 actions.Children.Add( Row( Text( UiText.ToolSelection ), _proofSelection ) );
                 actions.Children.Add( Row( Text( UiText.Language ), _proofLanguage ) );
                 _proofingIssuesPanel = new( _names, Cmd( "proof-issue-reveal", UiText.StyleUsageGoTo, "edit" ), ShowSelectedProofingIssue, SetProofingSearch,
-                    ProofingIssueContext );
+                    ProofingIssueContext, ChooseProofingReplacement );
                 actions.Children.Add( _proofingIssuesPanel.Content );
                 string Title( string id ) => _ribbonGaps.GetValueOrDefault( id )?.Title ?? CommandTitle( id );
                 foreach ( var id in new[]

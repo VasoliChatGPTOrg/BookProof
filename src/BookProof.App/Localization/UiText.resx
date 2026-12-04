@@ -6861,6 +6861,12 @@ Revision: {1}</value>
   <data name="ProofingStatusIgnored" xml:space="preserve">
     <value>Ignored</value>
   </data>
+  <data name="ProofingSuggestionChoices" xml:space="preserve">
+    <value>Suggestions</value>
+  </data>
+  <data name="ProofingSuggestionChoicesHelp" xml:space="preserve">
+    <value>Choose the replacement to apply to the selected finding and to the findings that match it.</value>
+  </data>
   <data name="ProofingOccurrenceIgnored" xml:space="preserve">
     <value>This occurrence was ignored for this session.</value>
   </data>

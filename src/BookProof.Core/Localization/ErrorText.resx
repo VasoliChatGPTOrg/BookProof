@@ -1691,6 +1691,9 @@ AFTER
   <data name="ProofingTextProposal" xml:space="preserve">
     <value>{0} → {1}</value>
   </data>
+  <data name="ProofingReplacementNotOffered" xml:space="preserve">
+    <value>The finding does not offer this replacement.</value>
+  </data>
   <data name="InvalidProofingTerm" xml:space="preserve">
     <value>Enter a nonempty term containing letters.</value>
   </data>
