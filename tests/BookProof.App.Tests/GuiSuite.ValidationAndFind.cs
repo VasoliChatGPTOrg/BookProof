@@ -423,7 +423,8 @@ internal sealed partial class GuiSuite
         } );
         // Issue #470 (run/cancel, stale results invalidation, no false pass): Cancel stops the running validation from the
         // Validation ribbon although that run holds the command router; the last completed result stays listed with its own
-        // stale state, the cancelled run records nothing, and a later run validates normally.
+        // stale state, the cancelled run records nothing, and a later run validates normally. Issue #470 (Cancel in the EPUB
+        // ribbon's Validation group): the same command is placed in both ribbons, and Edit cancels from its EPUB placement.
         Test( "Cancel validation stops the running check keeps the last completed result and never presents a stale result as current",
             () =>
         {
@@ -439,6 +440,10 @@ internal sealed partial class GuiSuite
             var list = Find<ListBox>( studio, "StudioProblems" );
             Check( completed.Counts.Errors > 0 && studio.CommandUnavailable( "validation-cancel" ) == UiText.NoValidationRunning
                 && studio.Commands[ "validation-cancel" ].All( control => !control.IsEnabled ), "Cancel must wait for a running validation" );
+            var placements = studio.Commands[ "validation-cancel" ].ToLookup( control => control.GetLogicalAncestors().OfType<TabItem>().FirstOrDefault()?.Tag );
+            var epubCancel = placements[ StudioRibbonTab.Epub ].OfType<Button>().Single();
+            Check( placements[ StudioRibbonTab.Validation ].Any() && Avalonia.Automation.AutomationProperties.GetName( epubCancel ) == UiText.CancelRunningValidation,
+                "Cancel must be one command placed in the Validation ribbon and, with its name, in the EPUB ribbon" );
 
             studio.Session.ChangeValidationProfile( studio.Session.Project.Profile with
             {
@@ -451,7 +456,8 @@ internal sealed partial class GuiSuite
                 WaitForUi( () => gate.Entered.IsSet );
                 Check( !validation.IsCompleted && studio.CommandUnavailable( "validation-cancel" ) is null && studio.Commands[ "validation-cancel" ].All( control => control.IsEnabled ),
                     "Cancel is not available while validation runs" );
-                Pump( studio.ExecuteAsync( "validation-cancel" ) );
+                epubCancel.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+                WaitForUi( () => studio.GlobalStatus.Text == UiText.ValidationCanceled );
                 Check( studio.GlobalStatus.Text == UiText.ValidationCanceled && studio.CommandUnavailable( "validation-cancel" ) == UiText.NoValidationRunning
                     && !Find<StackPanel>( studio, "StudioWork" ).IsVisible, "Cancel did not stop the reported validation" );
                 Check( counter.Text == UiText.ValidationStale && counter.Classes.Contains( "studio-validation-stale" ),

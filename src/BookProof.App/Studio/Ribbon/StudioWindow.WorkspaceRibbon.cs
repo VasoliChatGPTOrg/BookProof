@@ -31,7 +31,8 @@ public sealed partial class StudioWindow
             0,
             RibbonLarge( "validation", UiText.ValidateCommittedRevision, "validation" ),
             ValidationProfileAndReport(),
-            Column( IconCommand( "accessibility-audit", UiText.RibbonAccessibilityAudit, "eye" ),
+            // Cancel is the Validation ribbon's own command, placed again beside the run it stops.
+            Column( Row( IconCommand( "accessibility-audit", UiText.RibbonAccessibilityAudit, "eye" ), IconCommand( CancelValidationCommand, UiText.CancelRunningValidation, "close" ) ),
                 Row( IconCommand( "problem-previous", UiText.RibbonPreviousProblem, "previous" ), IconCommand( "problem-next", UiText.RibbonNextProblem, "next" ) ) ) ) );
 
     private TabItem ProofingRibbonTab() => RibbonTab( StudioRibbonTab.Proofing,
