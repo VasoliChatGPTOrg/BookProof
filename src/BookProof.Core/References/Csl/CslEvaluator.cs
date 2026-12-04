@@ -123,20 +123,37 @@ internal sealed partial class CslEvaluator( CslStyle style, CslLocaleChain local
 
     internal static bool IsNumeric( string? value ) => value is not null && Numeric().IsMatch( value );
 
-    /// <summary>The children rendered in order and concatenated, as a layout, macro or condition branch renders them.</summary>
+    /// <summary>
+    /// The children rendered in order and joined by the delimiter, as a group, layout, macro or condition branch renders them. As
+    /// CSL 1.0.2 specifies, the delimiter also separates the outputs of the children of the branch a child choose selects.
+    /// </summary>
     internal CslResult Children( IEnumerable<CslElement> elements, CslScope scope, string? delimiter = null )
     {
         var parts = new List<List<CslSegment>>();
         var result = new CslResult();
+        CollectChildren( elements, scope, string.IsNullOrEmpty( delimiter ), parts, result );
+        result.Segments.AddRange( CslOutput.Join( parts, delimiter ) );
+        return result;
+    }
+
+    private void CollectChildren( IEnumerable<CslElement> elements, CslScope scope, bool undelimited, List<List<CslSegment>> parts, CslResult result )
+    {
         foreach ( var element in elements )
         {
+            if ( !undelimited && element.Name == Elements.Choose )
+            {
+                scope.Step();
+                if ( ChosenBranch( element, scope ) is { } branch )
+                {
+                    CollectChildren( branch.Children, scope, undelimited, parts, result );
+                }
+                continue;
+            }
             var child = Render( element, scope );
             result.Called |= child.Called;
             result.HasContent |= child.HasContent;
             parts.Add( child.Segments );
         }
-        result.Segments.AddRange( CslOutput.Join( parts, delimiter ) );
-        return result;
     }
 
     internal CslResult Render( CslElement element, CslScope scope )
@@ -337,15 +354,12 @@ internal sealed partial class CslEvaluator( CslStyle style, CslLocaleChain local
         return Decorate( element, children, scope );
     }
 
-    private CslResult ChooseElement( CslElement element, CslScope scope )
-    {
-        foreach ( var branch in element.Children )
-        {
-            if ( branch.Name == Elements.Else || branch.Name is Elements.If or Elements.ElseIf && Test( branch, scope ) )
-                return Children( branch.Children, scope );
-        }
-        return CslResult.Empty();
-    }
+    private CslResult ChooseElement( CslElement element, CslScope scope ) =>
+        ChosenBranch( element, scope ) is { } branch ? Children( branch.Children, scope ) : CslResult.Empty();
+
+    /// <summary>The first branch whose conditions hold, or the else branch; null when none applies.</summary>
+    private CslElement? ChosenBranch( CslElement choose, CslScope scope ) =>
+        choose.Children.FirstOrDefault( branch => branch.Name == Elements.Else || branch.Name is Elements.If or Elements.ElseIf && Test( branch, scope ) );
 
     /// <summary>Evaluates every condition of a branch and combines them by its match attribute (all, any or none).</summary>
     private bool Test( CslElement branch, CslScope scope )

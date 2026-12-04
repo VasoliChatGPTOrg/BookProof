@@ -7146,6 +7146,111 @@ Predlog: {4}</value>
   <data name="RibbonCitationStyle" xml:space="preserve">
     <value>Stil citiranja</value>
   </data>
+  <data name="CitationStyleSearch" xml:space="preserve">
+    <value>Pretraži stilove</value>
+  </data>
+  <data name="CitationStyleList" xml:space="preserve">
+    <value>Stilovi citiranja</value>
+  </data>
+  <data name="CitationStyleNoMatch" xml:space="preserve">
+    <value>Nijedan stil ne odgovara pretrazi.</value>
+  </data>
+  <data name="CitationStyleImport" xml:space="preserve">
+    <value>Uvezi CSL datoteku…</value>
+  </data>
+  <data name="CitationStyleImportFailed" xml:space="preserve">
+    <value>Datoteka stila ne može da se koristi: {0}</value>
+  </data>
+  <data name="CitationStyleImported" xml:space="preserve">
+    <value>{0} (uvezen)</value>
+  </data>
+  <data name="CitationStyleProjectMarker" xml:space="preserve">
+    <value>{0} · stil projekta</value>
+  </data>
+  <data name="CitationStyleLocale" xml:space="preserve">
+    <value>Jezik citata</value>
+  </data>
+  <data name="CitationStyleLocaleDefault" xml:space="preserve">
+    <value>Podrazumevani jezik stila</value>
+  </data>
+  <data name="CitationLocaleEnglishUnitedStates" xml:space="preserve">
+    <value>Engleski (Sjedinjene Države)</value>
+  </data>
+  <data name="CitationLocaleSerbianLatin" xml:space="preserve">
+    <value>Srpski (latinica)</value>
+  </data>
+  <data name="CitationLocaleSerbianCyrillic" xml:space="preserve">
+    <value>Srpski (ćirilica)</value>
+  </data>
+  <data name="CitationStyleDetails" xml:space="preserve">
+    <value>{0} · {1} · ažuriran {2}</value>
+  </data>
+  <data name="CitationStyleOriginBundled" xml:space="preserve">
+    <value>Ugrađeni stil</value>
+  </data>
+  <data name="CitationStyleOriginImported" xml:space="preserve">
+    <value>Uvezen iz lokalne datoteke i sačuvan u projektu</value>
+  </data>
+  <data name="CitationFormatAuthorDate" xml:space="preserve">
+    <value>autor-godina</value>
+  </data>
+  <data name="CitationFormatAuthor" xml:space="preserve">
+    <value>autor</value>
+  </data>
+  <data name="CitationFormatNumeric" xml:space="preserve">
+    <value>numerički</value>
+  </data>
+  <data name="CitationFormatLabel" xml:space="preserve">
+    <value>oznaka</value>
+  </data>
+  <data name="CitationFormatNote" xml:space="preserve">
+    <value>napomene</value>
+  </data>
+  <data name="CitationFormatUnknown" xml:space="preserve">
+    <value>format citiranja nije naveden</value>
+  </data>
+  <data name="CitationStyleVersionChanged" xml:space="preserve">
+    <value>Ugrađeni stil je izmenjen otkako ga je projekat izabrao (sačuvana verzija {0}). Ponovnim izborom čuva se trenutna verzija.</value>
+  </data>
+  <data name="CitationStyleAllRendered" xml:space="preserve">
+    <value>Pregled prikazuje svaki deo stila koji koristi.</value>
+  </data>
+  <data name="CitationStyleFindings" xml:space="preserve">
+    <value>Pregled navodi {0} stavki koje ne prikazuje:</value>
+  </data>
+  <data name="CitationStylePreview" xml:space="preserve">
+    <value>Pregled</value>
+  </data>
+  <data name="CitationStylePreviewChoose" xml:space="preserve">
+    <value>Izaberite stil da biste videli pregled citata i bibliografije.</value>
+  </data>
+  <data name="CitationStylePreviewCitations" xml:space="preserve">
+    <value>Citati u knjizi (prvih {0} od {1})</value>
+  </data>
+  <data name="CitationStylePreviewLibrary" xml:space="preserve">
+    <value>Knjiga još nema povezanih citata; bibliografija prikazuje prve zapise iz biblioteke.</value>
+  </data>
+  <data name="CitationStylePreviewEmpty" xml:space="preserve">
+    <value>Projekat nema reference za pregled.</value>
+  </data>
+  <data name="CitationStylePreviewUnresolved" xml:space="preserve">
+    <value>Izostavljeno je povezanih citata čiji tekst više nije u knjizi: {0}.</value>
+  </data>
+  <data name="CitationStylePreviewBibliography" xml:space="preserve">
+    <value>Bibliografija</value>
+  </data>
+  <data name="CitationStylePreviewNoBibliography" xml:space="preserve">
+    <value>Ovaj stil ne definiše bibliografiju.</value>
+  </data>
+  <data name="CitationStylePreviewFailed" xml:space="preserve">
+    <value>Pregled ne može da se prikaže: {0}</value>
+  </data>
+  <data name="CitationStyleUse" xml:space="preserve">
+    <value>Koristi stil</value>
+  </data>
+  <data name="CitationStyleChanged" xml:space="preserve">
+    <value>Stil citiranja projekta je sada {0}. Tekst citata u knjizi je nepromenjen.</value>
+  </data>
   <data name="RibbonRefreshCitations" xml:space="preserve">
     <value>Osveži</value>
   </data>

@@ -7146,6 +7146,111 @@ Suggestion: {4}</value>
   <data name="RibbonCitationStyle" xml:space="preserve">
     <value>Citation style</value>
   </data>
+  <data name="CitationStyleSearch" xml:space="preserve">
+    <value>Search styles</value>
+  </data>
+  <data name="CitationStyleList" xml:space="preserve">
+    <value>Citation styles</value>
+  </data>
+  <data name="CitationStyleNoMatch" xml:space="preserve">
+    <value>No style matches the search.</value>
+  </data>
+  <data name="CitationStyleImport" xml:space="preserve">
+    <value>Import CSL file…</value>
+  </data>
+  <data name="CitationStyleImportFailed" xml:space="preserve">
+    <value>The style file cannot be used: {0}</value>
+  </data>
+  <data name="CitationStyleImported" xml:space="preserve">
+    <value>{0} (imported)</value>
+  </data>
+  <data name="CitationStyleProjectMarker" xml:space="preserve">
+    <value>{0} · project style</value>
+  </data>
+  <data name="CitationStyleLocale" xml:space="preserve">
+    <value>Citation language</value>
+  </data>
+  <data name="CitationStyleLocaleDefault" xml:space="preserve">
+    <value>Style default</value>
+  </data>
+  <data name="CitationLocaleEnglishUnitedStates" xml:space="preserve">
+    <value>English (United States)</value>
+  </data>
+  <data name="CitationLocaleSerbianLatin" xml:space="preserve">
+    <value>Serbian (Latin)</value>
+  </data>
+  <data name="CitationLocaleSerbianCyrillic" xml:space="preserve">
+    <value>Serbian (Cyrillic)</value>
+  </data>
+  <data name="CitationStyleDetails" xml:space="preserve">
+    <value>{0} · {1} · updated {2}</value>
+  </data>
+  <data name="CitationStyleOriginBundled" xml:space="preserve">
+    <value>Bundled style</value>
+  </data>
+  <data name="CitationStyleOriginImported" xml:space="preserve">
+    <value>Imported from a local file and kept in the project</value>
+  </data>
+  <data name="CitationFormatAuthorDate" xml:space="preserve">
+    <value>author-date</value>
+  </data>
+  <data name="CitationFormatAuthor" xml:space="preserve">
+    <value>author</value>
+  </data>
+  <data name="CitationFormatNumeric" xml:space="preserve">
+    <value>numeric</value>
+  </data>
+  <data name="CitationFormatLabel" xml:space="preserve">
+    <value>label</value>
+  </data>
+  <data name="CitationFormatNote" xml:space="preserve">
+    <value>notes</value>
+  </data>
+  <data name="CitationFormatUnknown" xml:space="preserve">
+    <value>citation format not stated</value>
+  </data>
+  <data name="CitationStyleVersionChanged" xml:space="preserve">
+    <value>The bundled style has changed since the project chose it (saved version {0}). Using it again saves the current version.</value>
+  </data>
+  <data name="CitationStyleAllRendered" xml:space="preserve">
+    <value>The preview renders every part of the style it uses.</value>
+  </data>
+  <data name="CitationStyleFindings" xml:space="preserve">
+    <value>The preview reports {0} things it does not render:</value>
+  </data>
+  <data name="CitationStylePreview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="CitationStylePreviewChoose" xml:space="preserve">
+    <value>Choose a style to preview the citations and bibliography.</value>
+  </data>
+  <data name="CitationStylePreviewCitations" xml:space="preserve">
+    <value>Citations in the book (first {0} of {1})</value>
+  </data>
+  <data name="CitationStylePreviewLibrary" xml:space="preserve">
+    <value>The book has no linked citations yet; the bibliography shows the first library records.</value>
+  </data>
+  <data name="CitationStylePreviewEmpty" xml:space="preserve">
+    <value>The project has no references to preview.</value>
+  </data>
+  <data name="CitationStylePreviewUnresolved" xml:space="preserve">
+    <value>{0} linked citations are left out because their text is no longer in the book.</value>
+  </data>
+  <data name="CitationStylePreviewBibliography" xml:space="preserve">
+    <value>Bibliography</value>
+  </data>
+  <data name="CitationStylePreviewNoBibliography" xml:space="preserve">
+    <value>This style defines no bibliography.</value>
+  </data>
+  <data name="CitationStylePreviewFailed" xml:space="preserve">
+    <value>The preview could not be rendered: {0}</value>
+  </data>
+  <data name="CitationStyleUse" xml:space="preserve">
+    <value>Use style</value>
+  </data>
+  <data name="CitationStyleChanged" xml:space="preserve">
+    <value>The project citation style is now {0}. Citation text in the book is unchanged.</value>
+  </data>
   <data name="RibbonRefreshCitations" xml:space="preserve">
     <value>Refresh</value>
   </data>

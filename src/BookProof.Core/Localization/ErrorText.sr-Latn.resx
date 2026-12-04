@@ -1817,6 +1817,12 @@ POSLE
   <data name="CslStyleDependent" xml:space="preserve">
     <value>Ovo je zavisni stil citiranja. Instalirajte njegov roditeljski stil ({0}) i izaberite njega.</value>
   </data>
+  <data name="CitationStyleUnavailable" xml:space="preserve">
+    <value>Stil citiranja projekta „{0}“ nije dostupan u ovom BookProof-u. Izaberite drugi stil; tekst citata u knjizi je nepromenjen.</value>
+  </data>
+  <data name="CitationStyleUnreadable" xml:space="preserve">
+    <value>Uvezeni stil citiranja projekta „{0}“ ne može da se pročita: {1} Izaberite drugi stil; tekst citata u knjizi je nepromenjen.</value>
+  </data>
   <data name="CslStyleUnknownMacro" xml:space="preserve">
     <value>Stil citiranja poziva makro „{0}“, koji ne definiše.</value>
   </data>
@@ -1969,9 +1975,6 @@ POSLE
   </data>
   <data name="ActiveProfileDisallowsCitation" xml:space="preserve">
     <value>Aktivni profil validacije ne dozvoljava element span i atribut ID koji su potrebni citatu.</value>
-  </data>
-  <data name="CitationStyleUnavailable" xml:space="preserve">
-    <value>Stil citiranja projekta „{0}“ nije dostupan. Izaberite stil u podešavanjima citiranja projekta.</value>
   </data>
   <data name="DuplicateIdRule" xml:space="preserve">
     <value>Ponovljen ID</value>

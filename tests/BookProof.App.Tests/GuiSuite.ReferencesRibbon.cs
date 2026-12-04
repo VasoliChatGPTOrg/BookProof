@@ -412,6 +412,8 @@ internal sealed partial class GuiSuite
         Pump( running );
     }
 
+    // Issue #354/#355 (References ribbon, commit 941f04da): the V8.2 groups and the tracked notice of each missing command. Issue #392
+    // (citation style selector) moved citation-style out of the gaps, so Bibliography settings is the command still tracked here.
     private void ReferencesRibbon() => Test( "References groups notes, citations, bibliography, navigation, captions and Zotero and names the tracked issue of each missing command",
         () =>
     {
@@ -435,7 +437,7 @@ internal sealed partial class GuiSuite
 
         ( string Command, string Title, int Issue )[] missing =
         [
-            ( "citation-style", UiText.RibbonCitationStyle, 392 )
+            ( "bibliography-settings", UiText.RibbonBibliographySettings, 392 )
         ];
         foreach ( var ( command, title, issue ) in missing )
         {

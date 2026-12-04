@@ -205,6 +205,7 @@ internal sealed partial class GuiSuite : IDisposable
         BookmarkPanelChecks();
         CitationLinkChecks();
         CitationInsertionChecks();
+        CitationStyleChecks();
         AccessibilityAuditChecks();
         SourceLintChecks();
         ReadingAnnotationChecks();

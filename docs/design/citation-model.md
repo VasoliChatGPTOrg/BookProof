@@ -88,9 +88,9 @@ revision are still the ones previewed and that no profile finding is introduced.
 checkpoint; a linked citation later in the same element has its anchor shifted in the same step. Citations already in the book are
 not re-rendered when a new one changes their numbering or position; that is Refresh (#394).
 
-`CitationStyles.For` resolves the style. Until the project style settings (#392) exist it returns the bundled BookProof author-date
-style (`References/Csl/Styles/bookproof-author-date.csl`) for a library without a style and refuses a library that names another
-style instead of rendering with the wrong one. Note styles render their citation at the caret like an in-text style; placing it
+`CitationStyles.For` resolves the project style setting (#392): the bundled BookProof author-date style
+(`References/Csl/Styles/bookproof-author-date.csl`) for a library without a style, the chosen bundled or imported style
+otherwise, and a refusal for a saved style this BookProof cannot resolve instead of rendering with the wrong one. Note styles render their citation at the caret like an in-text style; placing it
 in a generated footnote is not implemented.
 
 ## Export contract
@@ -135,5 +135,30 @@ entities or a resolver. The bundled locales are the unmodified CSL files for en-
 (CC BY-SA 3.0, see THIRD-PARTY-NOTICES.md); another language falls back to en-US with a finding unless the caller
 supplies its locale file. `CslItemData.FromBibliographic` and `CslCluster.FromOccurrence` render the project's own
 records; their offline snapshot holds no page, volume or publisher, so styles render those parts empty until the
-snapshot carries them. Choosing the project style and refreshing generated text belong to #392 and #394; Add citation (#388) orders clusters by spine
-position and stores the generated text.
+snapshot carries them. Add citation (#388) orders clusters by spine position and stores the generated text; refreshing
+generated text belongs to #394. A group's delimiter also separates the outputs of the children of the branch a child
+`cs:choose` selects, as CSL 1.0.2 specifies; the Chicago styles depend on it.
+
+## Citation style settings
+
+References → Citation style (`citation-style`, #392) chooses the project's CSL style and locale. The setting lives in
+`CitationLibrary`: `Style` (the CSL ID), `StyleVersion` (the style's `info/updated` when it was chosen), `StyleLocale`
+(null for the style's default) and, for a style imported from a local `.csl` file, `CustomStyle` with the file's
+source, so that the project renders it offline after reopening on another computer. Projects written before these
+fields existed load with only `Style`. `CitationStyleCatalog` offers the bundled unmodified CSL styles APA 7th edition,
+Chicago 18th edition (notes and bibliography, author-date) and IEEE (`Core/References/Csl/Styles`, CC BY-SA 3.0)
+beside the BookProof author-date style, and
+reads an imported file with the processor's safe parsing and limits; a dependent style is refused with its parent's ID,
+and nothing is fetched from the network. A project without a style setting renders with the bundled BookProof
+author-date style (`urn:bookproof:style:author-date`), which the dialog marks as the project style.
+`CitationStyles.For` and `CitationStyles.Choice` are the one place commands resolve the project style;
+`CitationStyleCatalog.Resolve` reports a saved style this BookProof does not bundle, an imported source it cannot read
+and a bundled style whose version changed, and leaves the setting as it is until the reader chooses another style.
+
+`CitationScope.Collect` orders the book's linked citations by spine document, anchor element and offset, renders
+only the records they cite, leaves out a citation whose anchor no longer resolves (and counts it), and numbers each
+citation as its own note for a note style. The dialog previews the first eight citations and their bibliography in
+the selected style and locale, or the first eight library records when nothing is cited yet, with the processor's
+findings. Searching, previewing, importing and cancelling change nothing; Use style commits only the setting through
+`EditingSession.ChangeCitations`, as one Undo step that preserves pending drafts. Citation text in the book does not
+change until Refresh applies a style (#394). Bibliography → Settings (`bibliography-settings`) remains a tracked gap.

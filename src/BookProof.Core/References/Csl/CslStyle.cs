@@ -27,6 +27,8 @@ public sealed class CslStyle
         var info = root.Child( Elements.Info );
         Id = info?.Child( "id" )?.Text.Trim();
         Title = info?.Child( "title" )?.Text.Trim();
+        Updated = info?.Child( "updated" )?.Text.Trim();
+        CitationFormat = info?.ChildrenNamed( "category" ).Select( category => category[ "citation-format" ] ).FirstOrDefault( format => format is not null );
         Locales = [ .. root.ChildrenNamed( Elements.Locale ) ];
         RendersYearSuffix = root.DescendantsAndSelf().Any( element => element.Name == Elements.Text && element[ "variable" ] == YearSuffix );
         BibliographyLayout = bibliography is null ? null : new( bibliography.IsTrue( "hanging-indent" ), bibliography[ "second-field-align" ],
@@ -35,6 +37,12 @@ public sealed class CslStyle
 
     public string? Id { get; }
     public string? Title { get; }
+
+    /// <summary>When the style was last changed, as its info/updated element states it; the project keeps it as the style's version.</summary>
+    public string? Updated { get; }
+
+    /// <summary>The style's declared citation format (author-date, author, numeric, label or note), or null when it declares none.</summary>
+    public string? CitationFormat { get; }
 
     public bool IsNoteStyle => Root[ "class" ] == NoteClass;
 
@@ -91,7 +99,7 @@ public sealed class CslStyle
         return new( root, citation, bibliography, macros.ToFrozenDictionary( StringComparer.Ordinal ), findings.ToImmutable() );
     }
 
-    private static string StyleTooLarge => ErrorText.Format( ErrorText.CslStyleTooLarge, CslLimits.MaximumStyleCharacters );
+    internal static string StyleTooLarge => ErrorText.Format( ErrorText.CslStyleTooLarge, CslLimits.MaximumStyleCharacters );
 
     /// <summary>Refuses a call of an undefined macro and a chain of macro calls that is cyclic or deeper than the limit.</summary>
     private static void CheckMacroCalls( CslElement root, Dictionary<string, CslElement> macros, CancellationToken ct )

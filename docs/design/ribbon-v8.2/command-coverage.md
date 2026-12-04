@@ -188,7 +188,7 @@ Icon-only commands keep their full label as accessible name and tooltip.
 | Citations / Edit citation | `edit-citation` | Editable | `StudioWindow.CitationEditing` | Implemented, #389 |
 | Citations / Link existing | `link-citation` | Editable | `StudioWindow.CitationLinks` | Implemented, #390 |
 | Bibliography / Bibliography | `insert-bibliography` | Editable | `RibbonGaps` | Missing, #393 |
-| Bibliography / Citation style | `citation-style` | Book | `RibbonGaps` | Missing, #392 |
+| Bibliography / Citation style | `citation-style` | Revision | `StudioWindow.CitationStyle`, `CitationStyleDialog` | Implemented, #392 (style and locale setting with preview; applying the style to citation text is #394) |
 | Bibliography / Refresh | `refresh-citations` | Editable | `RibbonGaps` | Missing, #394 |
 | Bibliography / Settings | `bibliography-settings` | Book | `RibbonGaps` | Missing, #392 |
 | Navigation / Contents | `generate-toc` | Book | `StudioWindow.AuthoringRibbon` | Implemented |

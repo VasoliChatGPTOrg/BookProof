@@ -1817,6 +1817,12 @@ AFTER
   <data name="CslStyleDependent" xml:space="preserve">
     <value>This is a dependent citation style. Install its parent style ({0}) and choose that one.</value>
   </data>
+  <data name="CitationStyleUnavailable" xml:space="preserve">
+    <value>The project's citation style “{0}” is not available in this BookProof. Choose another style; citation text in the book is unchanged.</value>
+  </data>
+  <data name="CitationStyleUnreadable" xml:space="preserve">
+    <value>The project's imported citation style “{0}” cannot be read: {1} Choose another style; citation text in the book is unchanged.</value>
+  </data>
   <data name="CslStyleUnknownMacro" xml:space="preserve">
     <value>The citation style calls the macro “{0}”, which it does not define.</value>
   </data>
@@ -1969,9 +1975,6 @@ AFTER
   </data>
   <data name="ActiveProfileDisallowsCitation" xml:space="preserve">
     <value>The active validation profile does not allow the span element and ID attribute a citation needs.</value>
-  </data>
-  <data name="CitationStyleUnavailable" xml:space="preserve">
-    <value>The project's citation style “{0}” is not available. Choose the style in the project's citation settings.</value>
   </data>
   <data name="DuplicateIdRule" xml:space="preserve">
     <value>Duplicate ID</value>

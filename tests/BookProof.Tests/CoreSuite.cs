@@ -46,6 +46,7 @@ internal sealed partial class CoreSuite
         await ReferenceProviderChecks();
         await ReferenceImportChecks();
         await CslProcessorChecks();
+        await CitationStyleChecks();
         await Recovery();
         await ProfileChanges();
         await ResourceReplacements();
