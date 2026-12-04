@@ -161,4 +161,29 @@ internal sealed partial class GuiSuite
         Check( Preserved( studio.Session.Project.Before!, originalBytes ) && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
         studio.CloseTestSession();
     }
+
+    // Issue #464 (real screenshots of the findings table and selected correction): the panel with ignored findings and a
+    // selected misspelling whose suggestions are listed, so a person can review the status, basis and suggestion layout.
+    private void CaptureProofingFindings() => Test( "The proofing findings panel with statuses and suggestion choices renders in each application theme",
+        () =>
+    {
+        var report = _captureReport ?? throw new InvalidOperationException( "Proofing panel captures need a capture report." );
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Proof</title></head><body><p>ﬀ opens it, and teh closes it.</p></body></html>";
+        WithInstalledDictionary( source,
+            [ "the", "ten", "tea", "opens", "it", "and", "closes", "a", "small", "editorial", "test" ],
+            ( studio, _ ) =>
+        {
+            var findings = ReadProofingCandidates( studio );
+            // The ligature is a typography finding and, as an unknown word, a spelling finding; both are ignored.
+            Check( findings.Length == 3, "The capture's findings were not the ligature twice and the misspelling: " + string.Join( "; ", findings.Select( finding => finding.Evidence ) ) );
+            Execute( studio, "panel-issues", "proof-issue-next", "ignore-once", "proof-issue-next", "ignore-once", "proof-issue-next" );
+            Check( Find<ListBox>( studio, "StudioProofingSuggestions" ).ItemCount == 3, "The selected misspelling did not list its suggestions" );
+            foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ) )
+            {
+                Dispatcher.UIThread.RunJobs();
+                studio.UpdateLayout();
+                report.Add( studio, "proofing-findings-" + theme, "panel", theme );
+            }
+        } );
+    } );
 }

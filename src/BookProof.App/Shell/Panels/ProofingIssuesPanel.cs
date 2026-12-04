@@ -1,3 +1,4 @@
+using Avalonia.Controls.Templates;
 using System.Globalization;
 using Vipl.BookProof.App.Dialogs.Proofing;
 
@@ -20,6 +21,7 @@ internal sealed class ProofingIssuesPanel
     private readonly TextBlock _basis;
     private readonly TextBlock _detail;
     private readonly ListBox _suggestions;
+    private readonly TextBlock _suggestionsCaption = Text( UiText.ProofingSuggestionChoices, "muted" );
     private readonly SuppressionScope _refreshing = new();
     private readonly Func<ProofingDiagnostic, ProofingFindingContext?> _context;
 
@@ -48,11 +50,14 @@ internal sealed class ProofingIssuesPanel
                 search( _search.Text ?? "" );
             }
         };
-        _findings = RegisterControl( names, "StudioProofingIssues",
+        _findings = RegisterControl( names,
+            "StudioProofingIssues",
             new ListBox
             {
                 Classes = { "studio-style-usage-uses" },
-                MaxHeight = StudioLayout.Number( "TypographyDialog.RulesHeight" )
+                MaxHeight = StudioLayout.Number( "ProofingIssuesPanel.FindingsHeight" ),
+                // A row wraps in the narrow dock, so its status, kind, place and evidence all stay readable.
+                ItemTemplate = new FuncDataTemplate<ViewChoice<ProofingFindingRow>?>( ( row, _ ) => StudioControls.WrappedText( row?.Caption ?? "" ) )
             } );
         StudioControls.Describe( _findings, UiText.RibbonProofingIssuesPanel );
         _count = Text( "", "muted" );
@@ -85,7 +90,7 @@ internal sealed class ProofingIssuesPanel
             Classes = { "studio-dialog-form" },
             Children =
             {
-                _count, _basis, _search, _findings, _detail, _suggestions, reveal
+                _count, _basis, _search, _findings, _detail, _suggestionsCaption, _suggestions, reveal
             }
         };
     }
@@ -116,7 +121,7 @@ internal sealed class ProofingIssuesPanel
                 _suggestions.ItemsSource = offered.ToArray();
             }
             _suggestions.SelectedIndex = chosen is null ? - 1 : offered.IndexOf( chosen );
-            _suggestions.IsVisible = offered.Length > 0;
+            _suggestions.IsVisible = _suggestionsCaption.IsVisible = offered.Length > 0;
         }
     }
 

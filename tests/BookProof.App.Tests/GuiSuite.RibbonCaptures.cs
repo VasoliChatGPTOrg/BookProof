@@ -27,6 +27,7 @@ internal sealed partial class GuiSuite
         CaptureRibbonTabs();
         CaptureReferenceImport();
         CapturePrintPageSetup();
+        CaptureProofingFindings();
         _captureReport.Save();
         return _failed == 0 ? 0 : 1;
     }
