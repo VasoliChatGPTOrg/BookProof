@@ -369,7 +369,7 @@ public sealed partial class StudioWindow
     /// for one background build: cancelling any of them leaves the build running, so a book that takes seconds to map still
     /// synchronizes while its panes keep scrolling. Only new inputs or closing the books retire a build.
     /// </summary>
-    private async Task<NavigationMap> GetNavigationMapAsync( CancellationToken ct, string? waitingStatus = null )
+    private async Task<NavigationMap> GetNavigationMapAsync( CancellationToken ct, Action? waiting = null )
     {
         while ( true )
         {
@@ -380,9 +380,9 @@ public sealed partial class StudioWindow
             }
 
             var build = CurrentNavigationMapBuild();
-            if ( !build.IsCompleted && waitingStatus is not null )
+            if ( !build.IsCompleted )
             {
-                GlobalStatus.Text = waitingStatus;
+                waiting?.Invoke();
             }
 
             var map = await build.WaitAsync( ct );
@@ -455,7 +455,7 @@ public sealed partial class StudioWindow
             {
                 if ( manual )
                 {
-                    SetSyncResult( unavailable );
+                    SetSyncResult( unavailable, manual );
                 }
 
                 return;
@@ -473,15 +473,15 @@ public sealed partial class StudioWindow
             var ( location, fraction ) = NavigationPosition( side, path, reading );
             if ( leader != SyncPanes.Pdf && location is null )
             {
-                SetSyncResult( UiText.NoSemanticLocationInTheActiveDocumentSelectText );
+                SetSyncResult( UiText.NoSemanticLocationInTheActiveDocumentSelectText, manual );
                 return;
             }
             if ( leader != SyncPanes.Pdf && Session.FindBuffer( side, location!.Path ) is { Error: not null } && ( !reading || path is not null && State.ViewFor( side, path ).ActiveSubview == EditorView.Code ) )
             {
-                SetSyncResult( UiText.ActiveSourceDraftIsInvalidFixItBeforeAligning );
+                SetSyncResult( UiText.ActiveSourceDraftIsInvalidFixItBeforeAligning, manual );
                 return;
             }
-            var map = await GetNavigationMapAsync( ct, UiText.SyncPreparing );
+            var map = await GetNavigationMapAsync( ct, () => SetSyncResult( UiText.SyncPreparing, manual ) );
             ct.ThrowIfCancellationRequested();
             if ( !operation.IsCurrent || ActiveSyncPane != leader || group != ( State.EffectiveSyncGroup & VisibleSyncPanes ) )
                 return;
@@ -504,7 +504,7 @@ public sealed partial class StudioWindow
             await Task.WhenAll( motions ).WaitAsync( ct );
             if ( ct.IsCancellationRequested || !operation.IsCurrent )
                 return;
-            SetSyncResult( messages.Count == 0 ? UiText.SelectedSourcesAlignedPDFLinkageUsesPageAnchors : string.Join( " · ", messages ) );
+            SetSyncResult( messages.Count == 0 ? UiText.SelectedSourcesAlignedPDFLinkageUsesPageAnchors : string.Join( " · ", messages ), manual );
         }
         catch ( OperationCanceledException )
         {
@@ -514,7 +514,8 @@ public sealed partial class StudioWindow
             var failure = OperationFailure( ex, UiText.SyncScrolling, UiText.SynchronizationFailed );
             if ( !ct.IsCancellationRequested && failure is not null )
             {
-                SetSyncResult( failure );
+                // A failure is reported in the global status even after automatic synchronization, so it is never hidden.
+                SetSyncResult( failure, manual: true );
             }
         }
     }
@@ -557,10 +558,19 @@ public sealed partial class StudioWindow
         return motions;
     }
 
-    private void SetSyncResult( string text )
+    /// <summary>
+    /// Records a synchronization result in the synchronization control's detail. Only a synchronization the reader asked for
+    /// also writes the global status: automatic synchronization runs an interval after a caret or text change, and writing
+    /// there would replace the message of a command that finished a moment earlier.
+    /// </summary>
+    private void SetSyncResult( string text, bool manual )
     {
         _syncDetail = text;
-        GlobalStatus.Text = text;
+        if ( manual )
+        {
+            GlobalStatus.Text = text;
+        }
+
         UpdateSyncControls();
     }
 

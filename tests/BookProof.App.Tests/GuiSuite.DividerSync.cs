@@ -98,6 +98,34 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        // Issue #520 (TD-66, owner and fix): automatic synchronization reports through the synchronization control's
+        // detail, so a command refused a moment earlier keeps its message while the books' navigation map is still built.
+        Test( "Automatic synchronization keeps a refused command's status and reports its result in the sync control detail",
+            () =>
+        {
+            // In freshly opened books the navigation map may still be building when the selection's automatic
+            // synchronization asks for it, which is when it used to report its waiting message.
+            var ( studio, leader ) = OpenLockedSecondChapter();
+            string SyncDetail() => Avalonia.Automation.AutomationProperties.GetHelpText( studio.Commands[ "sync" ].First() ) ?? "";
+            var locked = SyncDetail();
+            Check( leader.TextArea.Focus(), "The Revision Code editor could not receive keyboard focus" );
+            leader.Select( leader.Text.IndexOf( "Paragraph 20", StringComparison.Ordinal ), "Paragraph".Length );
+            Dispatcher.UIThread.RunJobs();
+            Execute( studio, "clear-formatting" );
+            Check( studio.GlobalStatus.Text == UiText.ContentSelectionUnchanged, "Clearing plain text was not refused: " + studio.GlobalStatus.Text );
+            SettleSynchronization( studio );
+            var automatic = SyncDetail();
+            Check( studio.GlobalStatus.Text == UiText.ContentSelectionUnchanged && automatic != locked && !automatic.Contains( UiText.SyncPreparing, StringComparison.Ordinal ),
+                $"Automatic synchronization replaced the refused command's status or left no result: {studio.GlobalStatus.Text} · detail {automatic}" );
+
+            // Synchronizing on request reports its result in the global status and in the detail.
+            Execute( studio, "sync-now" );
+            Pump( () => studio.SynchronizationTask );
+            Check( studio.GlobalStatus.Text != UiText.ContentSelectionUnchanged && SyncDetail().EndsWith( studio.GlobalStatus.Text!, StringComparison.Ordinal ),
+                $"Sync now did not report its result in both places: {studio.GlobalStatus.Text} · detail {SyncDetail()}" );
+            studio.CloseTestSession();
+        } );
+
         Test( "Scrolling the other book with the wheel makes it lead locked synchronization",
             () =>
         {
