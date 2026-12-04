@@ -148,13 +148,11 @@ public sealed partial class TextProjection
             {
                 _text.Append( '\n' );
             }
-            var style = inherited with
-            {
-                Bold = inherited.Bold || HtmlGrammar.BoldElements.Contains( element.LocalName ),
-                Italic = inherited.Italic || HtmlGrammar.ItalicElements.Contains( element.LocalName ),
-                Superscript = inherited.Superscript || element.LocalName == HtmlTags.Superscript,
-                Subscript = inherited.Subscript || element.LocalName == HtmlTags.Subscript
-            };
+            // Every style flag is the inherited one or the element's own, so the style is built from all of them.
+            var style = new TextStyle( Bold: inherited.Bold || HtmlGrammar.BoldElements.Contains( element.LocalName ),
+                Italic: inherited.Italic || HtmlGrammar.ItalicElements.Contains( element.LocalName ),
+                Superscript: inherited.Superscript || element.LocalName == HtmlTags.Superscript,
+                Subscript: inherited.Subscript || element.LocalName == HtmlTags.Subscript );
             foreach ( var child in element.ChildNodes )
             {
                 Visit( child, style, root );

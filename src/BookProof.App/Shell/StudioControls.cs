@@ -214,7 +214,11 @@ internal static class StudioControls
         return panel;
     }
 
-    internal static StackPanel Row( params Control[] controls )
+    /// <summary>
+    /// A horizontal row of the controls in order. The row only reads them, so an array of buttons or another derived control
+    /// type is passed as the sequence it is, without a covariant conversion to an array of controls.
+    /// </summary>
+    internal static StackPanel Row( params IEnumerable<Control> controls )
     {
         var s = new StackPanel
         {

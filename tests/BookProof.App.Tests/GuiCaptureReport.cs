@@ -140,12 +140,21 @@ internal sealed class GuiCaptureReport
         return candidates.FirstOrDefault( candidate => !string.IsNullOrWhiteSpace( candidate ) );
     }
 
+    // Issue #399 (a93641e0): the control report gives every control the name assistive technology reads. Issue #500 (TD-53):
+    // the walk to the owning split button is a loop instead of a call of the method on that button.
     private static string? AccessibleName( Control control )
     {
-        string?[] candidates = [ AutomationProperties.GetName( control ), Text( control ), ToolTip.GetTip( control ) as string ];
         // The two halves of a split button speak with the name of the button they belong to.
-        return candidates.FirstOrDefault( candidate => !string.IsNullOrWhiteSpace( candidate ) ) ??
-            ( control.TemplatedParent is SplitButton owner ? AccessibleName( owner ) : null );
+        for ( Control? speaker = control; speaker is not null; speaker = speaker.TemplatedParent as SplitButton )
+        {
+            string?[] candidates = [ AutomationProperties.GetName( speaker ), Text( speaker ), ToolTip.GetTip( speaker ) as string ];
+            if ( candidates.FirstOrDefault( candidate => !string.IsNullOrWhiteSpace( candidate ) ) is { } name )
+            {
+                return name;
+            }
+        }
+
+        return null;
     }
 
     private static string? Text( Control control ) => control switch

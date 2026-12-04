@@ -5,7 +5,8 @@ namespace Vipl.BookProof.Core;
 
 public sealed partial class SpellingLexicons
 {
-    private sealed class Lexicon( IEnumerable<string> terms )
+    /// <summary>The terms are read twice, for the set and for the length index, so they arrive materialized.</summary>
+    private sealed class Lexicon( IReadOnlyCollection<string> terms )
     {
         internal HashSet<string> Terms { get; } = new( terms, StringComparer.OrdinalIgnoreCase );
         internal ILookup<int, string> ByLength { get; } = terms.Where( IsSingleWord ).Order( StringComparer.Ordinal ).ToLookup( term => term.Length );
@@ -16,8 +17,14 @@ public sealed partial class SpellingLexicons
 
     public SpellingLexicons( IEnumerable<ProofingDictionaryImport> dictionaries ) =>
         _languages = dictionaries.GroupBy( item => item.Language, StringComparer.OrdinalIgnoreCase ).ToDictionary( group => group.Key,
-            group => new Lexicon( group.SelectMany( item => item.Terms.Select( term => term.Text ) ).Distinct( StringComparer.OrdinalIgnoreCase ) ),
+            group => new Lexicon( DistinctTerms( group ) ),
             StringComparer.OrdinalIgnoreCase );
+
+    /// <summary>A language's terms from all of its imported dictionaries, each once regardless of case.</summary>
+    private static string[] DistinctTerms( IEnumerable<ProofingDictionaryImport> imports ) => imports
+        .SelectMany( item => item.Terms.Select( term => term.Text ) )
+        .Distinct( StringComparer.OrdinalIgnoreCase )
+        .ToArray();
 
     [ GeneratedRegex( @"[\p{L}\p{M}\p{N}_]+(?:['’][\p{L}\p{M}\p{N}_]+)*", RegexOptions.CultureInvariant ) ]
     private static partial Regex Words();

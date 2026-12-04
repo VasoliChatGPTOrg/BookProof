@@ -224,6 +224,8 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        // Issue #246: renaming a style keeps its identity and selector and leaves every spine document unchanged. Issue #500
+        // (TD-53): the documents are compared as ordered path and source entries through SameEntries, with the same result.
         Test( "Rename style keeps the style's identity and selector across every spine file, refuses collisions and book classes, and undoes in one step",
             () =>
         {
@@ -258,7 +260,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "rename-style:" + lead.Id );
             var renamed = BookStyles.Catalog( studio.Session.Project.After! ).Single( style => style.Id == lead.Id );
             Check( renamed.Name == "Opening paragraph" && renamed.ClassName == lead.ClassName && renamed.Selector == lead.Selector && studio.Session.HistoryCount == undoDepth + 1
-                && Documents().SequenceEqual( documents ) && studio.GlobalStatus.Text == UiText.Format( UiText.StyleRenamed, "Opening paragraph", lead.Selector ),
+                && SameEntries( Documents(), documents ) && studio.GlobalStatus.Text == UiText.Format( UiText.StyleRenamed, "Opening paragraph", lead.Selector ),
                 "The rename changed the style's identity, a document or more than one history step: " + studio.GlobalStatus.Text );
             Execute( studio, "undo" );
             Check( BookStyles.Catalog( studio.Session.Project.After! ).Single( style => style.Id == lead.Id ).Name == "Lead", "Undo did not restore the old name" );

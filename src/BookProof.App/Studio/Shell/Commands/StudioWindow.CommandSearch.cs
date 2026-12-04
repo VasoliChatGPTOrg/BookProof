@@ -8,10 +8,12 @@ public sealed partial class StudioWindow
 
     internal IReadOnlyList<CommandMatch> SearchCommandsFor( string query )
     {
-        var extra = ToolDockCommandDefinitions().Concat( PanelAliasDefinitions() ).Concat( _ribbonGaps.Values.Select( gap => new CommandDefinition( gap.Id, gap.Title, gap.Category ) ) );
+        // Listed once, because both the known identifiers and the search read them.
+        List<CommandDefinition> extra = [ .. ToolDockCommandDefinitions(), .. PanelAliasDefinitions(),
+            .. _ribbonGaps.Values.Select( gap => new CommandDefinition( gap.Id, gap.Title, gap.Category ) ) ];
         if ( Session.Project.After is { } book )
         {
-            extra = extra.Concat( BookStyles.Catalog( book ).SelectMany( NamedStyleCommands ) );
+            extra.AddRange( BookStyles.Catalog( book ).SelectMany( NamedStyleCommands ) );
         }
 
         var known = StudioCommandCatalog.Definitions.Concat( extra ).Select( definition => definition.Id ).ToHashSet( StringComparer.Ordinal );

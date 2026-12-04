@@ -47,7 +47,7 @@ public sealed partial class StudioWindow
         var tabs = DocumentTabs.Items.OfType<TabItem>().ToArray();
         if ( tabs.Length < 2 )
             return;
-        var index = Array.IndexOf( tabs, DocumentTabs.SelectedItem );
+        var index = Array.IndexOf( tabs, DocumentTabs.SelectedItem as TabItem );
         DocumentTabs.SelectedItem = tabs[ ( index + direction + tabs.Length ) % tabs.Length ];
     }
 

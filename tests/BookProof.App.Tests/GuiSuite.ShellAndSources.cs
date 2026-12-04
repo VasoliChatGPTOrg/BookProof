@@ -579,6 +579,9 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        // Issue #70 (FLOW-02): the entire EPUB flows across both spine documents while each keeps its own source buffer. Issue #76
+        // (FLOW-03, 7a143f91) added the pages and the check that every code editor holds one well-formed document. Issue #500
+        // (TD-53): that check parsed the editor text and dropped the result; the parsed root is checked now.
         Test( "Entire EPUB renders two spine documents and retains separate source buffers",
             () =>
         {
@@ -605,7 +608,7 @@ internal sealed partial class GuiSuite
             Check( !ReferenceEquals( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Document, studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].Document ) );
             foreach ( var editor in studio.Views.Editors )
             {
-                System.Xml.Linq.XDocument.Parse( editor.Text );
+                Check( System.Xml.Linq.XDocument.Parse( editor.Text ).Root?.Name.LocalName == HtmlTags.Html, "A code editor does not hold one XHTML document" );
             }
 
             Check( !studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].Text.Contains( "Chapter boundary" ) );

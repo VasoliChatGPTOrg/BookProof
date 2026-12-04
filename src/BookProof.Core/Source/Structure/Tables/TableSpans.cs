@@ -82,7 +82,8 @@ internal static class TableSpans
         for ( var row = selected.Row; row < selected.Row + selected.Height; row ++ )
         {
             ct.ThrowIfCancellationRequested();
-            var added = Enumerable.Range( 0, selected.Width - ( row == selected.Row ? 1 : 0 ) )
+            // A read-only list is one content argument that LINQ to XML enumerates, not a cell array converted to object[].
+            IReadOnlyList<XElement> added = Enumerable.Range( 0, selected.Width - ( row == selected.Row ? 1 : 0 ) )
                 .Select( _ => TableStructure.NewCell( header, scope, profile ) )
                 .ToArray();
             if ( row == selected.Row )

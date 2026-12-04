@@ -35,6 +35,8 @@ internal sealed class PreferenceStore<T> where T : notnull
     private Task<T>? _firstLoad;
     private Held? _held;
 
+    /// <param name="path">The preference file.</param>
+    /// <param name="fallback">The value held while the file is missing, unreadable or refused.</param>
     /// <param name="accepts">Whether a stored value may be held; a refused value reads as the fallback.</param>
     /// <param name="normalize">Removes unusable parts of an accepted stored value.</param>
     /// <param name="readOptions">

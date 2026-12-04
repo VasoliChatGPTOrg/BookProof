@@ -16,7 +16,7 @@ public sealed partial class StudioWindow
         var settings = new ProofingSettings( CheckSpelling: false, CheckGrammar: false, CheckTypography: false );
         var findings = await Task.Run( () => request.Sources.SelectMany( source =>
         {
-            var scanned = ProofingRun.Inspect( source.Path, source.Text, source.Anchor, source.Active, language, settings, work.Token );
+            var scanned = ProofingRun.Inspect( source.Path, source.Text, source.Anchor, source.Active, language, settings, ct: work.Token );
             return source.Included( scanned, finding => finding.Range )
                 .Where( finding => finding.OcrArtifact is not null && !disabled.Any( rule => rule.Blocks( finding ) ) && !ProofingLanguages.Excludes( excluded, finding ) )
                 .Select( finding => ( finding.Path, Finding: new OcrFinding( finding.Range, finding.Evidence, finding.OcrArtifact!.Value ) ) );

@@ -29,11 +29,14 @@ internal sealed class ScriptedStorage : IWorkspaceStorage
     public Task SaveProjectAsync( ReviewProject project, string path )
         => SaveProject?.Invoke( project, path ) ?? _native.SaveProjectAsync( project, path );
 
+    // Since 016e03c1, without an issue, a scripted writer replaces the native one for a test window and the native one
+    // writes otherwise. Issue #500 (TD-53): the choice is made before either writer runs, so exactly one of them receives
+    // the protected paths and enumerates them.
     public Task WriteRevisionAsync( Book revision, string path, IEnumerable<string?> protectedPaths )
-        => WriteRevision?.Invoke( revision, path, protectedPaths ) ?? _native.WriteRevisionAsync( revision, path, protectedPaths );
+        => WriteRevision is { } write ? write( revision, path, protectedPaths ) : _native.WriteRevisionAsync( revision, path, protectedPaths );
 
     public Task WriteReportAsync( ValidationReportDocument report, string path, IEnumerable<string?> protectedPaths )
-        => WriteReport?.Invoke( report, path, protectedPaths ) ?? _native.WriteReportAsync( report, path, protectedPaths );
+        => WriteReport is { } write ? write( report, path, protectedPaths ) : _native.WriteReportAsync( report, path, protectedPaths );
 
     public Task WriteStyleLibraryAsync( IReadOnlyList<NamedStyle> styles, string path, IEnumerable<string?> protectedPaths )
         => WriteStyleLibrary?.Invoke( styles, path ) ?? _native.WriteStyleLibraryAsync( styles, path, protectedPaths );

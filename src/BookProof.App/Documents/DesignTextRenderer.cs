@@ -1,6 +1,7 @@
 using Avalonia.Automation;
 using AngleSharp.Dom;
 using Avalonia.Controls.Documents;
+using Vipl.BookProof.App.Shell.Geometry;
 
 namespace Vipl.BookProof.App.Documents;
 
@@ -255,7 +256,7 @@ internal sealed class DesignTextRenderer( Control theme,
             var family = DesignDocument.ComputedValue( parent, CssProperties.FontFamily );
             var size = StylePresentation.Length( DesignDocument.ComputedValue( parent, CssProperties.FontSize ), _blockSize );
             font = new( presentation.Font == ReadingFont.Book && family is not null && family != _blockFamily ? StylePresentation.Font( family, bookFaces ) : null,
-                size != _blockSize && _blockSize > 0 ? display.FontSize * size / _blockSize : null,
+                !LayoutValue.Unchanged( _blockSize, size ) && _blockSize > 0 ? display.FontSize * size / _blockSize : null,
                 Authored( parent ) ? Differing( DesignDocument.ComputedValue( parent, CssProperties.Color ), _blockColor ) : null,
                 Authored( parent ) ? Differing( DesignDocument.ComputedValue( parent, CssProperties.BackgroundColor ), _blockBackground ) : null,
                 SmallCaps( parent ) );

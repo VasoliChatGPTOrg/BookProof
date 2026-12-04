@@ -5,7 +5,10 @@ using AngleSharp.Dom;
 
 namespace Vipl.BookProof.Core;
 
-/// <summary>A footnote of one book: its body, the reference that links to it, the label readers see and its text.</summary>
+/// <summary>
+/// A footnote of one book: its body, the reference that links to it, the label readers see and its text. Two notes are
+/// equal when they hold the same document and element objects and equal text, words and place.
+/// </summary>
 public sealed record BookFootnote( ContentDocument Document, IElement Body, ContentDocument? ReferenceDocument, IElement? Reference, string Label, string Text )
 {
     /// <summary>The note's words in reading order, lowercased, without its backlink.</summary>
@@ -13,6 +16,13 @@ public sealed record BookFootnote( ContentDocument Document, IElement Body, Cont
 
     /// <summary>The running-text words just before the body, which identify where it stands in its document.</summary>
     internal ImmutableArray<string> Place { get; init; } = [];
+
+    public bool Equals( BookFootnote? other ) => other is not null && Equals( Document, other.Document ) && Equals( Body, other.Body ) &&
+        Equals( ReferenceDocument, other.ReferenceDocument ) && Equals( Reference, other.Reference ) && Label == other.Label && Text == other.Text &&
+        ContentEquality.Same( Words, other.Words ) && ContentEquality.Same( Place, other.Place );
+
+    public override int GetHashCode() =>
+        HashCode.Combine( Document, Body, ReferenceDocument, Reference, Label, Text, ContentEquality.Hash( Words ), ContentEquality.Hash( Place ) );
 }
 
 /// <summary>A range of one book's running text that holds the other book's footnote.</summary>

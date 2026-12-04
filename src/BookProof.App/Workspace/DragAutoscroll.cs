@@ -1,4 +1,5 @@
 using Avalonia.Threading;
+using Vipl.BookProof.App.Shell.Geometry;
 
 namespace Vipl.BookProof.App.Workspace;
 
@@ -50,7 +51,7 @@ internal sealed class DragAutoscroll
         if ( direction == 0 )
             return;
         var offset = Math.Clamp( _viewer.Offset.Y + direction * StepPixels, 0, Math.Max( 0, _viewer.Extent.Height - _viewer.Viewport.Height ) );
-        if ( offset == _viewer.Offset.Y )
+        if ( LayoutValue.Unchanged( _viewer.Offset.Y, offset ) )
             return;
         _viewer.Offset = new( _viewer.Offset.X, offset );
         _viewer.UpdateLayout();

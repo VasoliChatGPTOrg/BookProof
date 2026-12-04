@@ -104,7 +104,7 @@ public sealed partial class DockWorkspace
 
     public Window? FloatingWindow( string id ) => _panes[ id ].Floating;
 
-    public bool IsSelected( string id ) => _panes[ id ].Floating?.IsVisible == true || _panes[ id ].Tab is not null && _regions[ _panes[ id ].Region ].SelectedItem == _panes[ id ].Tab;
+    public bool IsSelected( string id ) => _panes[ id ].Floating?.IsVisible == true || _panes[ id ].Tab is not null && ReferenceEquals( _regions[ _panes[ id ].Region ].SelectedItem, _panes[ id ].Tab );
 
     public string? SelectedId( DockRegion region ) => _regions.GetValueOrDefault( region )?.SelectedItem is TabItem tab ? tab.Tag as string : null;
 

@@ -44,7 +44,11 @@ internal sealed class SourceDiagnosticMarkers : IBackgroundRenderer, IDisposable
 
     public KnownLayer Layer => KnownLayer.Selection;
 
+    /// <param name="themeHost">The control whose theme variant picks the marker colors.</param>
+    /// <param name="editor">The Code editor that shows the markers.</param>
     /// <param name="capture">The current draft and its book, read on the UI thread; null while the editor no longer shows its buffer.</param>
+    /// <param name="updated">Called on the UI thread after new findings are shown.</param>
+    /// <param name="delay">The pause after typing before the draft is analyzed again.</param>
     internal SourceDiagnosticMarkers( Control themeHost, TextEditor editor, Func<( SourceLintRequest Request, Book? Book )?> capture, Action updated, TimeSpan delay )
     {
         ( _themeHost, _editor, _capture, _updated ) = ( themeHost, editor, capture, updated );

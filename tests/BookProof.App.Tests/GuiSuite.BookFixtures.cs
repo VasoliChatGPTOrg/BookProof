@@ -23,9 +23,11 @@ internal sealed partial class GuiSuite
         return tab;
     }
 
+    // Issue #239 (3e815872): a comparison option is found on the options menu or inside its native submenu. Issue #500
+    // (TD-53): the menu's items are listed once, because both they and their submenus are searched.
     private static MenuItem ComparisonOption( StudioWindow studio, string command )
     {
-        var items = Find<MenuItem>( studio, "StudioComparisonOptions" ).Items.OfType<MenuItem>();
+        var items = Find<MenuItem>( studio, "StudioComparisonOptions" ).Items.OfType<MenuItem>().ToArray();
         return items.Concat( items.SelectMany( item => item.Items.OfType<MenuItem>() ) ).Single( item => Equals( item.Tag, command ) );
     }
 

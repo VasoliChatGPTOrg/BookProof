@@ -257,6 +257,36 @@ internal sealed partial class CoreSuite
             }
             return Task.CompletedTask;
         } );
+        // Issue #351: Enter and Shift-Enter first delete a selection, across blocks through the range edit of #348, and then
+        // break at the caret that remains. Issue #500 (TD-53): the break reads the source again after each deletion in a loop
+        // instead of calling itself; this pins a selection inside one block and one across two blocks, in both directions, to
+        // the results of the recursive version.
+        await Test( "A Design break replaces a selection inside one block or across two blocks and leaves the caret after the break",
+            () =>
+        {
+            const string begin = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Selections</title></head><body>";
+            const string finish = "</body></html>";
+            foreach ( var ( fragment, soft, expected ) in new[]
+            {
+                ( "<p id='a'>Alpha [Beta ]Gamma</p>", false, "<p id='a'>Alpha </p><p >Gamma</p>" ),
+                ( "<p id='a'>Alpha [Beta] Gamma</p>", true, "<p id='a'>Alpha <br/> Gamma</p>" ),
+                ( "<p id='a'>One [two</p><p id='b'>three] four</p>", false, "<p id='a'>One </p><p ><span id='b'></span> four</p>" )
+            } )
+            {
+                var marked = begin + fragment + finish;
+                var open = marked.IndexOf( '[' );
+                var close = marked.IndexOf( ']' );
+                var clean = marked.Remove( close, 1 ).Remove( open, 1 );
+                var ( start, end ) = ( open, close - 1 );
+                foreach ( var ( anchor, active ) in new[] { ( start, end ), ( end, start ) } )
+                {
+                    var result = SourceParagraphKeys.Break( clean, anchor, active, soft );
+                    Check( result.Text == begin + expected + finish, result.Text );
+                    Check( result.Anchor == result.Active && result.Active < result.Text.Length, result.Text );
+                }
+            }
+            return Task.CompletedTask;
+        } );
         // Introduced by 3678ce7f "Preview opt-in HTML cleanup before editing source drafts" (no issue cited): cleanup
         // previews list the exact opt-in source edits and change neither text nor foreign markup.
         await Test( "Cleanup previews enumerate exact opt-in source edits without changing text or foreign markup",

@@ -98,7 +98,7 @@ public sealed partial class StudioWindow
         var providers = new ProofingProviders( queue.Providers?.Lexicons );
         var recounted = await Task.Run( () => replacedSources
             .SelectMany( source =>
-            source.Included( ProofingRun.Inspect( source.Path, source.Text, source.Anchor, source.Active, language, queue.Settings, ct, providers ), finding => finding.Range ) )
+            source.Included( ProofingRun.Inspect( source.Path, source.Text, source.Anchor, source.Active, language, queue.Settings, providers, ct ), finding => finding.Range ) )
             .Concat( remaining )
             .ToLookup( finding => finding.Path, StringComparer.Ordinal ),
             ct );

@@ -2,6 +2,7 @@ using AngleSharp.Dom;
 using Avalonia.Controls.Presenters;
 using Avalonia.Media.TextFormatting;
 using Avalonia.Utilities;
+using Vipl.BookProof.App.Shell.Geometry;
 
 namespace Vipl.BookProof.App.Documents;
 
@@ -93,7 +94,7 @@ internal sealed partial class DesignParagraphPresenter : TextPresenter
 
     protected override Size ArrangeOverride( Size finalSize )
     {
-        if ( _constraint.Width != finalSize.Width )
+        if ( !LayoutValue.Unchanged( _constraint.Width, finalSize.Width ) )
         {
             _constraint = new( Math.Ceiling( finalSize.Width ), double.PositiveInfinity );
         }

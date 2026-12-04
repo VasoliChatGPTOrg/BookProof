@@ -71,5 +71,20 @@ internal sealed partial class CoreSuite
             Check( FootnotePairing.Of( unmatched ).Single().Changes == FootnoteChange.Added,
                 "A note missing from the other book's running text was not reported as added" );
         } );
+
+        // Issue #500 (TD-53): a note keeps its words and place in immutable arrays, whose own equality compares array identity.
+        // The note compares and hashes them by content, so two pairings of one comparison, which read every note's words into
+        // new arrays, give equal notes and pairs, while the notes of different bodies stay different.
+        await Test( "Pairing the same comparison twice gives equal notes and pairs, and notes of different bodies differ",
+            async () =>
+        {
+            var chapter = $"<p>Kant begins{Reference( "r1", "#n1", "1" )} the critique.</p>{Note( "n1", FirstNote )}<p>He continues{Reference( "r2", "#n2", "2" )} with taste.</p>{Note( "n2", SecondNote )}";
+            var comparison = await CompareChapters( chapter, chapter );
+            var first = FootnotePairing.Pair( comparison.Before, comparison.After );
+            var second = FootnotePairing.Pair( comparison.Before, comparison.After );
+            Check( first.Count == 2 && first.SequenceEqual( second ) && first.Select( pair => pair.GetHashCode() ).SequenceEqual( second.Select( pair => pair.GetHashCode() ) ),
+                "Two pairings of one comparison gave different notes" );
+            Check( first[ 0 ].Original != first[ 1 ].Original && first[ 0 ].Original != first[ 0 ].Revision, "Notes of different bodies compared equal" );
+        } );
     }
 }

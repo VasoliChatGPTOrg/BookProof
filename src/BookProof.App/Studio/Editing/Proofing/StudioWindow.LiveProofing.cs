@@ -55,7 +55,7 @@ public sealed partial class StudioWindow
             var range = ProofingRun.ChangedScope( baseline, snapshot.Text, ct );
             var source = new ScopedProofingSource( buffer.Path, snapshot.Text, range.Offset, range.Offset + range.Length, exclusions );
             var providers = LoadProofingProviders( settings, ct );
-            var findings = ProofingRun.Inspect( source.Path, source.Text, source.Anchor, source.Active, language, settings, ct, providers );
+            var findings = ProofingRun.Inspect( source.Path, source.Text, source.Anchor, source.Active, language, settings, providers, ct );
             return ( source, source.Included( findings, finding => finding.Range ).ToArray(), providers );
         }
     }

@@ -405,7 +405,7 @@ public sealed partial class StudioWindow
         _navigationBefore = before;
         _navigationAfter = after;
         _navigationPdf = pdf;
-        return _navigationMapBuild = Task.Run( () => new NavigationMap( before, after, work, pdf ), work );
+        return _navigationMapBuild = Task.Run( () => new NavigationMap( before, after, pdf, work ), work );
     }
 
     /// <summary>The navigation map build that synchronization currently waits for, if any.</summary>
