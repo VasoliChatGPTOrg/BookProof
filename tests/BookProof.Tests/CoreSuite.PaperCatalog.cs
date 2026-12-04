@@ -71,6 +71,9 @@ internal sealed partial class CoreSuite
             return Task.CompletedTask;
         } );
 
+        // Issue #445 (versioned paper catalog and devices by role), from 09ffab34: a profile accepts only catalog papers,
+        // custom sizes and devices. Issue #444 (invalid values) changed what a profile file with an unknown paper does: the
+        // paper alone is refused, kept as written and reported, and the trim inherits instead of the whole file failing.
         await Test( "Device profiles describe screens apart from paper, and a profile accepts only catalog papers, custom sizes and devices",
             () =>
         {
@@ -91,9 +94,11 @@ internal sealed partial class CoreSuite
             var saved = PrintProfiles.Set( PrintProfiles.Set( empty, "paper", Of( "custom:120000x190000" ) ), "outputProfile", Of( "kobo" ) );
             Check( PrintProfileFile.Parse( PrintProfileFile.Serialize( saved ) ).Equals( saved ), "A custom paper or a device did not survive the profile file" );
             var written = PrintProfileFile.Serialize( PrintProfiles.Set( empty, "paper", Of( "A5" ) ) );
-            Check( written.Contains( "\"paper\": \"A5\"", StringComparison.Ordinal )
-                && Refusal( () => PrintProfileFile.Parse( written.Replace( "\"paper\": \"A5\"", "\"paper\": \"A13\"", StringComparison.Ordinal ) ) ).Contains( "A13", StringComparison.Ordinal ),
-                "A profile file with an unknown paper was read" );
+            var unknownPaper = PrintProfileFile.Parse( written.Replace( "\"paper\": \"A5\"", "\"paper\": \"A13\"", StringComparison.Ordinal ) );
+            Check( written.Contains( "\"paper\": \"A5\"", StringComparison.Ordinal ) && !PrintProfiles.States( unknownPaper, "paper" )
+                && PrintProfileFile.Findings( unknownPaper ) is [ { Kind: PrintProfileFindingKind.RefusedValue, Path: "settings.paper", WrittenValue: "\"A13\"" } ]
+                && PrintPageSizes.Trim( unknownPaper ).Origin == PrintSettingOrigin.Default,
+                "An unknown paper in a profile file was taken, or not refused alone and reported" );
             return Task.CompletedTask;
         } );
 

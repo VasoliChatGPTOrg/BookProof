@@ -86,9 +86,10 @@ internal sealed partial class CoreSuite
 
         // Issue #444 (exact profile round-trip, since the profile file of 33ef8bb1): a profile file round-trips one stated
         // value of every category, an explicit zero, the ordered rules and the settings of a newer application, and refuses
-        // a foreign, newer, oversized or contradictory file whole. Those settings are now UnknownSettings, beside the kept
-        // fields of the file and of each rule that the next test covers.
-        await Test( "A print profile file round-trips every category, rules and settings of a newer application exactly, and refuses a foreign, newer, oversized or contradictory file whole",
+        // a foreign, newer, oversized or unidentifiable file whole. Those settings are now UnknownSettings, beside the kept
+        // fields of the file and of each rule that the next test covers. Issue #444 (invalid values) narrowed the refusal:
+        // a known setting with a value it does not accept no longer refuses the file; the per-field test below covers it.
+        await Test( "A print profile file round-trips every category, rules and settings of a newer application exactly, and refuses a foreign, newer, oversized or unidentifiable file whole",
             () =>
         {
             // One stated value per category, chosen to differ from the default where the kind allows.
@@ -127,17 +128,98 @@ internal sealed partial class CoreSuite
                 "A newer, foreign, malformed or oversized file was read" );
             var gutter = "{ \"format\": \"bookproof-print-profile\", \"version\": 1, \"id\": \"p\", \"name\": \"P\", \"settings\": { \"gutter\": GUTTER } }";
             Check( PrintProfileFile.Parse( gutter.Replace( "GUTTER", "12.5", StringComparison.Ordinal ) ).Values[ "gutter" ] == Of( 12.5m )
-                && Refusal( () => PrintProfileFile.Parse( gutter.Replace( "GUTTER", "90", StringComparison.Ordinal ) ) ) == ErrorText.Format( ErrorText.PrintSettingValueNotAccepted, "gutter", "90" )
-                && Refusal( () => PrintProfileFile.Parse( gutter.Replace( "GUTTER", "\"wide\"", StringComparison.Ordinal ) ) ) == ErrorText.Format( ErrorText.PrintSettingValueNotAccepted, "gutter", "\"wide\"" )
                 && Refusal( () => PrintProfileFile.Parse( gutter.Replace( "\"name\": \"P\"", "\"name\": \"\"", StringComparison.Ordinal ) ) ).Length > 0
                 && Refusal( () => PrintProfileFile.Parse( gutter.Replace( "\"id\": \"p\"", "\"id\": \"../p\"", StringComparison.Ordinal ) ) ) == ErrorText.ThePrintProfileFileCannotBeRead,
-                "A known setting with a refused value, an empty name or an unsafe identity did not refuse the file" );
+                "A stated gutter was not read, or an empty name or an unsafe identity did not refuse the file" );
+            return Task.CompletedTask;
+        } );
+
+        // Issue #444 (invalid values): a known setting whose value the file states in a form or range it does not accept is
+        // refused alone, so that one damaged or newer value no longer costs the whole profile. The field falls back to the
+        // next precedence level (the book's CSS, then the default), it is reported with its place and written value, the
+        // rest of the file loads, and an export gives the refused and unknown values back byte for byte. Stating or
+        // resetting the field replaces its refused value in one undoable step; nothing else changes.
+        await Test( "A known print setting with a value it does not accept is refused alone and inherits, while the rest of the file loads and its written value comes back byte for byte",
+            () =>
+        {
+            const string damaged = """
+                {
+                  "format": "bookproof-print-profile",
+                  "version": 1,
+                  "id": "novel",
+                  "name": "Novel",
+                  "settings": {
+                    "paper": "A13",
+                    "margin": { "top":10 },
+                    "gutter": 9.0E1,
+                    "columns": 2,
+                    "size": "big",
+                    "leading": 1.3,
+                    "align": "dijagonal\u0161no",
+                    "indent": 0,
+                    "hyphenation": 1,
+                    "widows": null,
+                    "futureScale": 1.25
+                  },
+                  "rules": []
+                }
+                """;
+            var loaded = PrintProfileFile.Parse( damaged );
+            Check( loaded.Values.Keys.Order( StringComparer.Ordinal ).SequenceEqual( [ "columns", "indent", "leading" ] ) && loaded.Values[ "indent" ] == Of( 0m )
+                && loaded.RefusedSettings.Keys.Order( StringComparer.Ordinal ).SequenceEqual( [ "align", "gutter", "hyphenation", "margin", "paper", "size", "widows" ] )
+                && loaded.RefusedSettings[ "gutter" ] == "9.0E1" && loaded.RefusedSettings[ "align" ] == "\"dijagonal\\u0161no\"" && loaded.UnknownSettings.ContainsKey( "futureScale" ),
+                "A refused value cost another field, was taken, or was not kept as written" );
+            Check( PrintProfileFile.Findings( loaded ).Select( finding => ( finding.Kind, finding.Path, finding.WrittenValue ) ).SequenceEqual( [
+                ( PrintProfileFindingKind.RefusedValue, "settings.paper", "\"A13\"" ),
+                ( PrintProfileFindingKind.RefusedValue, "settings.margin", "{ \"top\":10 }" ),
+                ( PrintProfileFindingKind.RefusedValue, "settings.gutter", "9.0E1" ),
+                ( PrintProfileFindingKind.RefusedValue, "settings.size", "\"big\"" ),
+                ( PrintProfileFindingKind.RefusedValue, "settings.align", "\"dijagonal\\u0161no\"" ),
+                ( PrintProfileFindingKind.RefusedValue, "settings.hyphenation", "1" ),
+                ( PrintProfileFindingKind.RefusedValue, "settings.widows", "null" ),
+                ( PrintProfileFindingKind.UnsupportedSetting, "settings.futureScale", "1.25" ) ] )
+                && PrintProfileFile.Findings( loaded )[ 0 ].Setting == PrintSettingRegistry.Find( "paper" ),
+                "The refused values and the unsupported setting were not reported once each, in file order, with what the file wrote" );
+
+            // Field by field, a refused value falls back to the book's CSS where it states the setting, then to the default.
+            var author = PrintAuthorStyle.Read( [ "@page { size: B5 } body { font-size: 12pt; text-align: justify }" ] );
+            PrintSettingStatus Status( PrintProfile profile, string key ) => PrintSettingStatuses.Of( profile, PrintSettingRegistry.Find( key )!, author );
+            Check( Status( loaded, "size" ) is { Effective: { Origin: PrintSettingOrigin.Document, Value.Number: 12m }, Stated: false, RefusedValue: "\"big\"", Resettable: true }
+                && Status( loaded, "align" ).Effective == new ResolvedPrintSetting( Of( "justify" ), PrintSettingOrigin.Document )
+                && Status( loaded, "gutter" ).Effective == new ResolvedPrintSetting( Of( 4m ), PrintSettingOrigin.Default )
+                && PrintPageSizes.Trim( loaded, author ) is { Format.Id: "B5", Origin: PrintSettingOrigin.Document } && PrintPageSizes.Trim( loaded ).Origin == PrintSettingOrigin.Default
+                && Status( loaded, "indent" ).Effective == new ResolvedPrintSetting( Of( 0m ), PrintSettingOrigin.Profile ) && Status( loaded, "columns" ).RefusedValue is null,
+                "A refused value did not fall back to the next precedence level, or it hid a value the file states validly" );
+
+            // The export writes the refused and unknown values exactly as loaded, at their place, so the file comes back byte for byte.
+            var written = PrintProfileFile.Serialize( loaded );
+            Check( written.ReplaceLineEndings( "\n" ) == damaged.ReplaceLineEndings( "\n" ) && PrintProfileFile.Parse( written ).Equals( loaded ),
+                "An export changed a refused or unknown value:\n" + written );
+            var repeated = PrintProfileFile.Parse( damaged.Replace( "\"columns\": 2,", "\"columns\": \"x\", \"gutter\": 6, \"columns\": 2, \"size\": 10,", StringComparison.Ordinal ) );
+            Check( repeated.Values[ "columns" ] == Of( 2m ) && repeated.Values[ "gutter" ] == Of( 6m ) && !repeated.RefusedSettings.ContainsKey( "gutter" )
+                && repeated.RefusedSettings[ "size" ] == "\"big\"" && !repeated.Values.ContainsKey( "size" ),
+                "Of a repeated setting the last value did not count, whether accepted or refused" );
+
+            // Stating or resetting a field replaces its refused value as one step that undo returns; other refused values stay.
+            var history = new PrintProfileHistory();
+            var stated = PrintProfiles.Set( loaded, "gutter", Of( 6m ) );
+            history.Record( loaded, stated, "Change Gutter", "gutter" );
+            var reset = PrintProfiles.Reset( stated, "size" );
+            history.Record( stated, reset, "Reset Size" );
+            var typography = PrintProfiles.Reset( reset, PrintSettingGroup.Typography );
+            Check( !stated.RefusedSettings.ContainsKey( "gutter" ) && stated.RefusedSettings.Count == 6 && !reset.RefusedSettings.ContainsKey( "size" )
+                && !PrintProfiles.Holds( reset, "size" ) && PrintProfiles.Holds( reset, "align" ) && typography.RefusedSettings.Keys.Order( StringComparer.Ordinal ).SequenceEqual( [ "margin", "paper" ] )
+                && typography.UnknownSettings.ContainsKey( "futureScale" ) && PrintProfileFile.Serialize( reset ).Contains( "\"margin\": { \"top\":10 }", StringComparison.Ordinal ),
+                "Stating or resetting a field did not replace its refused value alone" );
+            Check( history.Undo() == stated && history.Undo() == loaded && history.Redo() == stated && loaded.RefusedSettings.Count == 7,
+                "Undo did not return the refused value as one step" );
             return Task.CompletedTask;
         } );
 
         // Issue #444 (unknown and unsupported fields survive import/export with validation): a newer application's fields in
         // the settings, in a rule and beside the settings and rules are kept as written, are each reported as a finding
         // instead of being lost silently, and are exported as the same JSON; the canonical layout comes back byte for byte.
+        // Issue #444 (findings in the inspector): each finding also says what kind of field it is and the JSON it kept.
         await Test( "A print profile file keeps the fields a newer application wrote at every level, reports each as unsupported and exports the same JSON",
             () =>
         {
@@ -185,9 +267,10 @@ internal sealed partial class CoreSuite
                 && read.UnknownSettings[ "futureGrid" ] == "{ \"rows\": [ 1, 2.50, \"x\" ], \"on\": true }" && read.Rules[ 0 ].UnknownFields.Count == 2
                 && read.Rules[ 1 ].UnknownFields.IsEmpty && read.UnknownFields.Count == 3,
                 "The settings, an explicit zero or empty text, or the fields of a newer application were not read" );
-            var findings = PrintProfileFile.Unsupported( read );
+            var findings = PrintProfileFile.Findings( read );
             Check( findings.Select( field => field.Path ).SequenceEqual( [ "settings.futureGrid", "settings.futureScale", "rules[0].priority", "rules[0].scope", "assets", "futureFlag", "zeta" ] )
-                && findings[ 2 ] == new UnsupportedPrintField( PrintFieldLocation.Rule, "priority", 0 ),
+                && findings[ 2 ] == new PrintProfileFinding( PrintProfileFindingKind.UnknownRuleField, "priority", "2", 0 )
+                && findings[ 0 ].Kind == PrintProfileFindingKind.UnsupportedSetting && findings[ 4 ] is { Kind: PrintProfileFindingKind.UnknownFileField, Setting: null },
                 "An unsupported field was not reported once with its place in the file" );
 
             const string shuffled = """{ "zeta": null, "rules": [ { "scope": "body", "regex": false, "replacement": "margin: 0", "kind": "css", "priority": 2, "match": "p", "enabled": true }, { "kind": "text", "enabled": false, "match": "--", "replacement": "-", "regex": false } ], "futureFlag": true, "settings": { "futureScale": 1.25, "pdfImageDpi": 600, "tocTitle": "", "indent": 0, "futureGrid": { "rows": [ 1, 2.50, "x" ], "on": true }, "chapterXpath": "", "size": 10.5, "paper": "A5" }, "id": "novel", "assets": { "cover": "cover.jpg", "fonts": [ "a.otf", "b.otf" ] }, "version": 1, "name": "Novel", "format": "bookproof-print-profile" }""";
@@ -198,7 +281,7 @@ internal sealed partial class CoreSuite
                 "An export did not give back the JSON that was imported" );
 
             var edited = PrintProfiles.Set( read, "size", Of( 12m ) );
-            Check( PrintProfileFile.Unsupported( edited ).SequenceEqual( findings ) && PrintProfileFile.Parse( PrintProfileFile.Serialize( edited ) ).Equals( edited ),
+            Check( PrintProfileFile.Findings( edited ).SequenceEqual( findings ) && PrintProfileFile.Parse( PrintProfileFile.Serialize( edited ) ).Equals( edited ),
                 "Editing a setting dropped a field of a newer application" );
             return Task.CompletedTask;
         } );
@@ -232,7 +315,7 @@ internal sealed partial class CoreSuite
                 """;
             var read = PrintProfileFile.Parse( earlier );
             Check( read.Values.Count == 2 && read.Rules is [ { Kind: PrintRuleKind.Text, Match: "--", UnknownFields.Count: 0 } ] && read.UnknownFields.IsEmpty
-                && PrintProfileFile.Unsupported( read ).Select( field => field.Path ).SequenceEqual( [ "settings.futureScale" ] )
+                && PrintProfileFile.Findings( read ).Select( field => field.Path ).SequenceEqual( [ "settings.futureScale" ] )
                 && PrintProfileFile.Serialize( read ).ReplaceLineEndings( "\n" ) == earlier.ReplaceLineEndings( "\n" ),
                 "A file of the earlier layout was read differently or written back changed" );
             return Task.CompletedTask;
@@ -342,7 +425,7 @@ internal sealed partial class CoreSuite
             };
             var presets = PrintProfileLibrary.Add( kept, PrintProfiles.Set( preset, "gutter", Of( 8m ) ), PrintProfileCollision.Replace );
             var copy = PrintProfileFile.Restore( WorkspaceState.Restore( project, null, null, false ).PrintProfile );
-            Check( presets[ 0 ].Values[ "gutter" ] == Of( 8m ) && PrintProfileLibrary.Remove( presets, "novel" ).IsEmpty && copy == preset && PrintProfileFile.Unsupported( copy! ).Length == 2,
+            Check( presets[ 0 ].Values[ "gutter" ] == Of( 8m ) && PrintProfileLibrary.Remove( presets, "novel" ).IsEmpty && copy == preset && PrintProfileFile.Findings( copy! ).Length == 2,
                 "Replacing or removing the preset changed the project's copy, or the project dropped a field of a newer application" );
             var edited = PrintProfiles.Set( copy!, "gutter", Of( 10m ) );
             Check( kept[ 0 ].Values[ "gutter" ] == Of( 6m ) && edited.UnknownFields.Count == 1

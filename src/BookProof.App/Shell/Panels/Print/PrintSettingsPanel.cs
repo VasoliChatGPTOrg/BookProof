@@ -7,9 +7,10 @@ namespace Vipl.BookProof.App.Shell.Panels;
 
 /// <summary>
 /// The print settings inspector: every setting of the registry by group and category, found by search or narrowed to
-/// the changed ones. Each field says where its effective value comes from, resolved with the book's CSS, and the fields
-/// a newer profile file keeps are listed. Every edit and every field, category or group reset is one profile change that
-/// undo returns; the inspector never applies a setting to any output.
+/// the changed ones. Each field says where its effective value comes from, resolved with the book's CSS, and what the
+/// profile keeps without applying (refused values and fields of a newer file) is listed, a refused value with its field.
+/// Every edit and every field, category or group reset is one profile change that undo returns; the inspector never
+/// applies a setting to any output.
 /// </summary>
 internal sealed class PrintSettingsPanel
 {
@@ -75,7 +76,7 @@ internal sealed class PrintSettingsPanel
         Status.Classes.Add( "studio-muted" );
         BookStyle = RegisterControl( names, "StudioPrintSettingsBookStyle", WrappedText( "" ) );
         BookStyle.Classes.Add( "studio-muted" );
-        _findings = new( names );
+        _findings = new( names, ( setting, focus ) => Reveal( setting.Category, setting.Key, focus ) );
         _fields = RegisterControl( names, "StudioPrintSettingsFields", new StackPanel
         {
             Classes = { "studio-print-settings-fields" }
@@ -171,8 +172,11 @@ internal sealed class PrintSettingsPanel
     /// <summary>The settings listed now, in order.</summary>
     internal IReadOnlyList<string> ShownKeys => [ .. _rows.Keys ];
 
-    /// <summary>The places of the fields the profile keeps without supporting, as the inspector lists them.</summary>
-    internal IReadOnlyList<string> UnsupportedShown => _findings.Root.IsVisible ? _findings.Paths : [];
+    /// <summary>What the profile keeps without applying, as the inspector lists it.</summary>
+    internal PrintProfileFindings Findings => _findings;
+
+    /// <summary>The places of the fields the profile keeps without applying, as the inspector lists them.</summary>
+    internal IReadOnlyList<string> FindingsShown => _findings.Root.IsVisible ? [ .. _findings.Shown.Select( finding => finding.Path ) ] : [];
 
     internal Control? Editor( string key ) => _rows.GetValueOrDefault( key )?.Editor;
 
@@ -225,8 +229,11 @@ internal sealed class PrintSettingsPanel
     /// <summary>Repeats the last undone change; false when there is nothing to redo.</summary>
     internal bool RedoChange() => Step( _history.Redo() );
 
-    /// <summary>Lists a category without a search or filter in the way, and moves the focus to one of its settings when named.</summary>
-    internal void Reveal( PrintSettingCategory category, string? key = null )
+    /// <summary>
+    /// Lists a category without a search or filter in the way, and shows one of its settings when named, moving the focus
+    /// to it unless <paramref name="focus"/> is false.
+    /// </summary>
+    internal void Reveal( PrintSettingCategory category, string? key = null, bool focus = true )
     {
         using ( _showing.Enter() )
         {
@@ -236,9 +243,11 @@ internal sealed class PrintSettingsPanel
         }
 
         Render();
-        if ( key is not null && Editor( key ) is { } editor )
+        if ( key is null || Editor( key ) is not { } editor )
+            return;
+        editor.BringIntoView();
+        if ( focus )
         {
-            editor.BringIntoView();
             ( PaperPickerOf( key )?.Formats ?? editor ).Focus();
         }
     }
@@ -442,6 +451,11 @@ internal sealed class PrintSettingsPanel
         BookStyle.Text = !_bookOpen ? UiText.PrintSettingsNoBook
             : fromBook.Length == 0 ? UiText.PrintSettingsBookCssNone
             : UiText.Format( UiText.PrintSettingsBookCssStates, string.Join( ", ", fromBook ) );
+        if ( _bookOpen && _bookStyle.TooLargeStylesheets > 0 )
+        {
+            BookStyle.Text += " " + UiText.Format( UiText.PrintSettingsBookCssTooLarge, _bookStyle.TooLargeStylesheets, PrintAuthorStyle.MaximumStylesheetLength );
+        }
+
         _findings.Show( Profile );
         ResetCategory.IsEnabled = Category.IsEnabled && StatesAny( [ ShownCategory ] );
         ResetGroup.IsEnabled = Category.IsEnabled && StatesAny( PrintSettingGroups.Categories( ShownGroup ) );
@@ -453,10 +467,10 @@ internal sealed class PrintSettingsPanel
         Describe( Redo, _history.NextRedo is { } redo ? UiText.Format( UiText.PrintSettingsRedoNamed, redo.Description ) : UiText.PrintSettingsRedo );
     }
 
-    /// <summary>Whether the profile states a setting of the categories, or a rule where the rule category is among them.</summary>
+    /// <summary>Whether the profile states or holds a refused value for a setting of the categories, or a rule where the rule category is among them.</summary>
     private bool StatesAny( IEnumerable<PrintSettingCategory> categories ) => categories.Any( category => category == PrintSettingCategory.TransformRules
         ? !Profile.Rules.IsEmpty
-        : PrintSettingRegistry.In( category ).Any( definition => PrintProfiles.States( Profile, definition.Key ) ) );
+        : PrintSettingRegistry.In( category ).Any( definition => PrintProfiles.Holds( Profile, definition.Key ) ) );
 
     private static bool Matches( PrintSettingDefinition definition, string query ) => query.Length == 0
         || new[]
@@ -596,7 +610,7 @@ internal sealed class PrintSettingsPanel
 
     /// <summary>
     /// Says where the row's value comes from, resolved with the book's CSS, and gives the same words to assistive
-    /// technology as the editor's status. The reset is offered while the profile states the setting.
+    /// technology as the editor's status. The reset is offered while the profile states the setting or holds a refused value for it.
     /// </summary>
     private void ShowState( Row row )
     {
@@ -604,6 +618,6 @@ internal sealed class PrintSettingsPanel
         row.State.Classes.Set( "studio-error", false );
         row.State.Text = PrintSettingText.Status( status );
         AutomationProperties.SetItemStatus( row.Editor, row.State.Text );
-        row.Reset.IsEnabled = status.Stated;
+        row.Reset.IsEnabled = status.Resettable;
     }
 }

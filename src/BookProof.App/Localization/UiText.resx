@@ -10110,11 +10110,17 @@ Suggestion: {4}</value>
   <data name="PrintSettingStateFromBookCss" xml:space="preserve">
     <value>From the book's CSS ({1}): {0}</value>
   </data>
+  <data name="PrintSettingStateRefused" xml:space="preserve">
+    <value>The profile's value {0} is not accepted and has no effect. {1}</value>
+  </data>
   <data name="PrintSettingSourceStyleRule" xml:space="preserve">
     <value>rule for html or body</value>
   </data>
   <data name="PrintSettingSourcePageRule" xml:space="preserve">
     <value>@page rule</value>
+  </data>
+  <data name="PrintSettingSourceParagraphRule" xml:space="preserve">
+    <value>rule for p</value>
   </data>
   <data name="PrintSettingStateFromDevice" xml:space="preserve">
     <value>From the output device: {0}</value>
@@ -10272,14 +10278,23 @@ Suggestion: {4}</value>
   <data name="PrintSettingsBookCssStates" xml:space="preserve">
     <value>The book's CSS states {0}. A setting the profile does not set inherits it.</value>
   </data>
+  <data name="PrintSettingsBookCssTooLarge" xml:space="preserve">
+    <value>Stylesheets longer than {1} characters take no part: {0}.</value>
+  </data>
   <data name="PrintSettingsNoBook" xml:space="preserve">
     <value>No book is open, so settings inherit only from the device and the defaults.</value>
   </data>
-  <data name="PrintSettingsUnsupportedHeading" xml:space="preserve">
-    <value>Kept from a newer profile file ({0})</value>
+  <data name="PrintSettingsFindingsHeading" xml:space="preserve">
+    <value>Profile findings ({0})</value>
   </data>
-  <data name="PrintSettingsUnsupportedExplained" xml:space="preserve">
-    <value>This version does not support these fields. They have no effect here and are written back unchanged on export.</value>
+  <data name="PrintSettingsFindingsExplained" xml:space="preserve">
+    <value>These fields have no effect here and are written back unchanged on export. Select a refused value to show its field; Enter moves to it.</value>
+  </data>
+  <data name="PrintSettingsFindingRefusedValue" xml:space="preserve">
+    <value>{0} ({1}): the value {2} is not accepted, so the field inherits</value>
+  </data>
+  <data name="PrintSettingsFindingUnsupportedSetting" xml:space="preserve">
+    <value>{0}: setting not supported, kept unchanged</value>
   </data>
   <data name="PrintSettingsUnsupportedField" xml:space="preserve">
     <value>{0}: not supported, kept unchanged</value>

@@ -379,20 +379,19 @@ The settings behind the print ribbons and the inspector are one typed model in `
 | A profile states only what it is told; an explicit zero or empty text is stated, an absent setting inherits; values outside a setting's kind, range, choices or length are refused | `PrintProfile`, `PrintProfiles` | Implemented |
 | Typed groups of the categories, one per print ribbon: page layout, typography, preparation (normalization, heuristics, structure detection, transform rules), book matter (cover and metadata, contents, running matter) and output (sheet, PDF, diagnostics) | `PrintSettingGroup`, `PrintSettingGroups`, `PrintSettingRegistry.In( group )`, `PrintRibbons.Of( group )` | Implemented; the print ribbons are built from it (#442) |
 | Reset of one setting, one category or one group; ordered text, CSS and HTML transform rules | `PrintProfiles.Reset`, `PrintProfiles.WithRules` | Implemented (rules are stored, not yet run: #454–#456) |
-| Field-level precedence: profile, then the book's CSS where the setting can come from there, then the output device, then the default; `docMargins` and `profileSize` hand the decision to the document or device | `PrintSettingResolver` | Implemented in Core; the inspector and the engine do not pass the book's CSS yet (#443, #417) |
-| The book's author CSS as the document step: `size` of `@page` rules for every page (paper and orientation), and font, size, leading, alignment, indent, hyphenation, widows, orphans, columns and column gap from exact `html`, `:root` and `body` rules, by the cascade, for print media, only where a value converts exactly | `PrintAuthorStyle`, `PrintPageSizes.Trim( profile, author )` | Implemented in Core; margins, paragraph spacing and per-element styles are read by the engine (#416, #417, #448) |
-| Versioned `.bpprint` file, accepted or refused whole; what a newer application wrote — settings, fields beside the settings and rules, fields of a rule — is kept, reported one finding per field and written back as the same JSON | `PrintProfileFile`, `PrintProfileFile.Unsupported` | Implemented in Core; the findings are not shown in the inspector yet |
+| Field-level precedence: profile, then the book's CSS where the setting can come from there, then the output device, then the default; `docMargins` and `profileSize` hand the decision to the document or device | `PrintSettingResolver` | The inspector resolves the book's CSS and displays its origin (#443). Print output integration is tracked in #417 |
+| The book's author CSS as the document step: `size` of `@page` rules for every page (paper and orientation), and font, size, leading, alignment, indent, hyphenation, widows, orphans, columns and column gap from document-level `html`, `:root` and `body` rules, by the cascade, for print media, only where a value converts exactly | `PrintAuthorStyle`, `PrintPageSizes.Trim( profile, author )` | Implemented in Core; margins, paragraph spacing and per-element styles are read by the engine (#416, #417, #448) |
+| Versioned `.bpprint` file with a validated envelope. Unknown fields and invalid known values are preserved as raw JSON. A refused value inherits until it is corrected or reset explicitly | `PrintProfileFile.Findings`, `PrintProfileFindings` | The inspector shows each finding and lets the user reveal, repair or reset a refused known setting |
 | Kept presets with replace / keep both, duplicate and remove; a project keeps its own copy | `PrintProfileLibrary`, `WorkspaceState.PrintProfile` | Implemented |
 | View state (previewed page, page count, zoom, actual size, sheet view and index, guides) | workspace state, never the profile | By construction; no such key is a setting |
 
-Choice values are invariant tokens (`portrait`, `long-edge`, `pdf-a-2b`); font families are data. A paper value is a
+Choice values are invariant tokens (`portrait`, `long-edge`, `pdf-a-2b`); font families are data. A valid paper value is a
 catalog identifier (`A5`, `JIS-B5`, `Trade-6x9`) or `custom:<width>x<height>` in whole micrometers between 10 mm and
-5 m, and a device value is a device profile identifier (`kindle_pw`); a profile refuses anything else. The paper
+5 m, and a device value is a device profile identifier (`kindle_pw`); other values inherit on import and are reported in the inspector. The paper
 catalog (`Core/Print/Paper/PaperFormats.json`, version 1, 62 formats) records each format's standard, aliases and
 whether its standard was withdrawn; the device profiles (`DeviceProfiles.json`, 40 profiles) record their source.
 `PaperUnits` converts exactly between micrometers and millimeters, centimeters, inches, points, picas, Didot points
 and ciceros. `PrintPageSizes` resolves the trim (profile, then the book's CSS, then the device only for a
 device-sized document) and the sheet, which never follows a device. The
 mockup's `meta_*` keys are `metaTitle`, `metaAuthorSort` and so on. Regression: `CoreSuite.PrintProfiles`,
-`CoreSuite.PrintPrecedence`, `CoreSuite.PaperCatalog` and `GuiSuite.PrintSettings` "The paper pickers search the
-catalog…".
+`CoreSuite.PrintPrecedence`, `CoreSuite.PaperCatalog`, `GuiSuite.PrintSettings` and `GuiSuite.PrintProfileFindings`.

@@ -1,50 +1,111 @@
 using Avalonia.Automation;
+using Avalonia.Controls.Templates;
+using Avalonia.Input;
+using Avalonia.Interactivity;
 
 namespace Vipl.BookProof.App.Shell.Panels;
 
 /// <summary>
-/// The inspector's list of the fields a profile keeps without supporting, such as those a newer application wrote. Each
-/// is named by its place in the file and said to have no effect here; the list is hidden while there is none.
+/// The inspector's list of what a profile keeps without applying: values this version refuses, settings it does not
+/// support and fields a newer application wrote. Issue #444 (findings in the inspector): each finding names its place in
+/// the file and what it means here; selecting a refused value shows its field, and Enter or a double click moves the focus there. The list
+/// is hidden while there is none.
 /// </summary>
 internal sealed class PrintProfileFindings
 {
     private readonly TextBlock _heading = Heading( "" );
-    private readonly StackPanel _paths = new()
-    {
-        Classes = { "studio-print-settings-findings-list" }
-    };
+    private readonly Action<PrintSettingDefinition, bool> _reveal;
+    private readonly SuppressionScope _showing = new();
 
-    internal PrintProfileFindings( INameScope names )
+    /// <param name="reveal">Shows a setting's field in the inspector, and moves the focus to it when the flag is set.</param>
+    internal PrintProfileFindings( INameScope names, Action<PrintSettingDefinition, bool> reveal )
     {
-        var explained = WrappedText( UiText.PrintSettingsUnsupportedExplained );
+        _reveal = reveal;
+        List = RegisterControl( names,
+            "StudioPrintSettingsFindingsList",
+            new ListBox
+            {
+                Classes = { "studio-print-settings-findings-list" },
+                ItemTemplate = new FuncDataTemplate<ViewChoice<PrintProfileFinding>?>( ( row, _ ) => Line( row?.Caption ?? "" ) )
+            } );
+        List.SelectionChanged += ( _, _ ) =>
+        {
+            if ( !_showing.Suppressed && Selected?.Setting is { } setting )
+            {
+                _reveal( setting, false );
+            }
+        };
+        List.AddHandler( InputElement.KeyDownEvent, ListKeyDown, RoutingStrategies.Tunnel );
+        List.DoubleTapped += ( _, _ ) =>
+        {
+            if ( Selected?.Setting is { } setting )
+            {
+                _reveal( setting, true );
+            }
+        };
+        var explained = WrappedText( UiText.PrintSettingsFindingsExplained );
         explained.Classes.Add( "studio-muted" );
         Root = RegisterControl( names, "StudioPrintSettingsFindings", new StackPanel
         {
             Classes = { "studio-print-settings-findings" },
-            Children = { _heading, explained, _paths },
+            Children = { _heading, explained, List },
             IsVisible = false
         } );
     }
 
     internal StackPanel Root { get; }
 
-    /// <summary>The places of the listed fields, in the order the file writes them.</summary>
-    internal IReadOnlyList<string> Paths { get; private set; } = [];
+    /// <summary>The findings, one item each, in the order the file writes their fields.</summary>
+    internal ListBox List { get; }
 
+    /// <summary>The findings listed now.</summary>
+    internal IReadOnlyList<PrintProfileFinding> Shown => Rows.Select( row => row.Value ).ToArray();
+
+    /// <summary>What each listed finding says, as the list and assistive technology read it.</summary>
+    internal IReadOnlyList<string> Captions => Rows.Select( row => row.Caption ).ToArray();
+
+    private ViewChoice<PrintProfileFinding>[] Rows => List.ItemsSource as ViewChoice<PrintProfileFinding>[] ?? [];
+
+    private PrintProfileFinding? Selected => ( List.SelectedItem as ViewChoice<PrintProfileFinding> )?.Value;
+
+    /// <summary>Lists the profile's findings; the same findings stay listed as they are, so a selection survives the field it revealed.</summary>
     internal void Show( PrintProfile profile )
     {
-        var findings = PrintProfileFile.Unsupported( profile );
-        Paths = [ .. findings.Select( finding => finding.Path ) ];
+        var findings = PrintProfileFile.Findings( profile );
         Root.IsVisible = findings.Length > 0;
-        _heading.Text = UiText.Format( UiText.PrintSettingsUnsupportedHeading, findings.Length );
-        AutomationProperties.SetName( Root, _heading.Text );
-        _paths.Children.Clear();
-        foreach ( var path in Paths )
+        if ( Shown.SequenceEqual( findings ) )
+            return;
+        using ( _showing.Enter() )
         {
-            var line = Text( path, "muted" );
-            line.TextWrapping = TextWrapping.Wrap;
-            AutomationProperties.SetName( line, UiText.Format( UiText.PrintSettingsUnsupportedField, path ) );
-            _paths.Children.Add( line );
+            _heading.Text = UiText.Format( UiText.PrintSettingsFindingsHeading, findings.Length );
+            AutomationProperties.SetName( Root, _heading.Text );
+            AutomationProperties.SetName( List, _heading.Text );
+            List.ItemsSource = findings.Select( finding => new ViewChoice<PrintProfileFinding>( finding, Caption( finding ) ) ).ToArray();
         }
+    }
+
+    /// <summary>
+    /// What a finding means here, with its place in the file: a refused value names its setting and the value as written,
+    /// and says that the field inherits; a field this version does not know is kept unchanged.
+    /// </summary>
+    internal static string Caption( PrintProfileFinding finding ) => finding.Setting is { } setting
+        ? UiText.Format( UiText.PrintSettingsFindingRefusedValue, PrintSettingText.Label( setting ), finding.Path, PrintSettingText.WrittenValue( finding.WrittenValue ) )
+        : UiText.Format( finding.Kind == PrintProfileFindingKind.UnsupportedSetting ? UiText.PrintSettingsFindingUnsupportedSetting : UiText.PrintSettingsUnsupportedField,
+            finding.Path );
+
+    /// <summary>Enter moves the focus from the list to the field of the selected refused value.</summary>
+    private void ListKeyDown( object? sender, KeyEventArgs e )
+    {
+        if ( e.Key != Key.Enter || e.KeyModifiers != KeyModifiers.None || Selected?.Setting is not { } setting )
+            return;
+        e.Handled = true;
+        _reveal( setting, true );
+    }
+
+    private static TextBlock Line( string caption )
+    {
+        var line = WrappedText( caption );
+        AutomationProperties.SetName( line, caption );
+        return line;
     }
 }
