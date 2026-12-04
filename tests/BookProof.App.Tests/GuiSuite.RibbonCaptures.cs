@@ -134,6 +134,9 @@ internal sealed partial class GuiSuite
         .Where( same => same.Select( entry => entry.Name ).Distinct().Count() > 1 )
         .Select( same => string.Join( " = ", same.Select( entry => entry.Name ).Distinct() ) );
 
+    // Issue #470 (shared contextual validation ribbon; real screenshots per #399): the ribbon captures, which render the
+    // Compare tab in the comparison workspace since 9745d4b7 (#354, #359), also render the Validation ribbon of Structure,
+    // so a person can review it at every width.
     private void CaptureRibbonTabs() => Test( "Every visible ribbon tab renders at narrow, normal and wide widths in each application theme",
         () =>
     {
@@ -152,17 +155,26 @@ internal sealed partial class GuiSuite
             }
         }
 
+        void CaptureLightTab( StudioRibbonTab tab )
+        {
+            foreach ( var ( size, width ) in CaptureWidths )
+            {
+                ResizeStudio( studio, width );
+                SelectRibbonPage( studio, tab );
+                Dispatcher.UIThread.RunJobs();
+                studio.UpdateLayout();
+                report.Add( studio, "ribbon-" + tab.ToString().ToLowerInvariant() + "-light-" + size, "ribbon-tab", "light" );
+            }
+        }
+
         // The contextual Compare tab exists only in the comparison workspace.
         Execute( studio, "theme-light", "two-way" );
-        foreach ( var ( size, width ) in CaptureWidths )
-        {
-            ResizeStudio( studio, width );
-            SelectRibbonPage( studio, StudioRibbonTab.Compare );
-            Dispatcher.UIThread.RunJobs();
-            studio.UpdateLayout();
-            report.Add( studio, "ribbon-compare-light-" + size, "ribbon-tab", "light" );
-        }
+        CaptureLightTab( StudioRibbonTab.Compare );
         Execute( studio, "mode-edit" );
+        // Issue #470 (shared contextual validation ribbon): the checking workspaces show the Validation ribbon that Edit does not.
+        Execute( studio, "workspace-structure" );
+        CaptureLightTab( StudioRibbonTab.Validation );
+        Execute( studio, "workspace-edit" );
 
         Check( Preserved( studio.Session.Project.After!, initial ) );
         studio.CloseTestSession();
