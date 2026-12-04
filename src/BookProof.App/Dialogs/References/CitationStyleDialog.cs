@@ -229,7 +229,7 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
     {
         var heading = _citations > 0 ? UiText.Format( UiText.CitationStylePreviewCitations, rendering.Citations.Length, _citations )
             : rendering.Bibliography.IsEmpty ? UiText.CitationStylePreviewEmpty : UiText.CitationStylePreviewLibrary;
-        _citationsHeading.Text = _unresolved > 0 ? heading + Environment.NewLine + UiText.Format( UiText.CitationStylePreviewUnresolved, _unresolved ) : heading;
+        _citationsHeading.Text = _unresolved > 0 ? heading + Environment.NewLine + UiText.Format( UiText.CitationsLeftOut, _unresolved ) : heading;
         _citationText.Text = string.Join( Environment.NewLine, rendering.Citations.Select( citation => citation.Text ) );
         // An entry the style leaves empty, such as a kind of record its bibliography omits, is named among the findings instead.
         _bibliographyText.Text = hasBibliography

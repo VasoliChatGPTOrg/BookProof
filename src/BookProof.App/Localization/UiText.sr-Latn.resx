@@ -7155,8 +7155,8 @@ Predlog: {4}</value>
   <data name="BibliographySummary" xml:space="preserve">
     <value>Broj stavki: {0}; broj povezanih citata: {1}.</value>
   </data>
-  <data name="BibliographyUnresolved" xml:space="preserve">
-    <value>Izostavljeni su povezani citati čiji tekst više nije u knjizi (broj: {0}).</value>
+  <data name="CitationsLeftOut" xml:space="preserve">
+    <value>Izostavljeni su povezani citati čiji tekst više nije u redosledu čitanja knjige (spine) (broj: {0}).</value>
   </data>
   <data name="BibliographyEntries" xml:space="preserve">
     <value>Stavke</value>
@@ -7262,9 +7262,6 @@ Predlog: {4}</value>
   </data>
   <data name="CitationStylePreviewEmpty" xml:space="preserve">
     <value>Projekat nema reference za pregled.</value>
-  </data>
-  <data name="CitationStylePreviewUnresolved" xml:space="preserve">
-    <value>Izostavljeni su povezani citati čiji tekst više nije u knjizi (broj: {0}).</value>
   </data>
   <data name="CitationStylePreviewBibliography" xml:space="preserve">
     <value>Bibliografija</value>

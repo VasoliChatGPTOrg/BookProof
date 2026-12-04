@@ -17,7 +17,7 @@ internal sealed class BibliographyDialog : StudioDialog
         var summary = UiText.Format( UiText.BibliographySummary, preview.Entries.Length, citations );
         if ( preview.Unresolved > 0 )
         {
-            summary += Environment.NewLine + UiText.Format( UiText.BibliographyUnresolved, preview.Unresolved );
+            summary += Environment.NewLine + UiText.Format( UiText.CitationsLeftOut, preview.Unresolved );
         }
         List<string> entries = [ .. preview.Entries.Take( PreviewedEntries ).Select( entry => entry.Text ) ];
         if ( preview.Entries.Length > PreviewedEntries )

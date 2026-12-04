@@ -1991,6 +1991,9 @@ AFTER
   <data name="CitationCaretRequired" xml:space="preserve">
     <value>Place the caret in the text of a paragraph or other text block, outside a tag or link, to add a citation.</value>
   </data>
+  <data name="CitationOutsideReadingOrder" xml:space="preserve">
+    <value>This document is not in the book’s reading order (spine), so a citation in it would be neither numbered nor listed in the bibliography. Add the citation in a spine document.</value>
+  </data>
   <data name="CitationInsideCitation" xml:space="preserve">
     <value>The caret is inside the text of another citation. Place it before or after that citation.</value>
   </data>

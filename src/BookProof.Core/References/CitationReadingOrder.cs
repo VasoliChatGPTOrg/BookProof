@@ -1,3 +1,5 @@
+using AngleSharp.Dom;
+
 namespace Vipl.BookProof.Core;
 
 /// <summary>A citation whose anchor element encloses the caret, with its resolved anchor and the element's content start in the source.</summary>
@@ -7,67 +9,161 @@ internal sealed record AnchoredCitation( int Index, CitationOccurrence Occurrenc
 internal sealed record CitationPlacementOrder( ImmutableArray<CslCluster> Before, ImmutableArray<CslCluster> After, ImmutableArray<AnchoredCitation> Enclosing );
 
 /// <summary>
-/// Orders a book's resolvable citations around an insertion point: by spine position (other resources last), then by the source
-/// position of the anchor element and the anchor's offset in its text. Unresolved citations wait for repair and are left out.
+/// One citation in the book's reading order: its index in the library, the occurrence with its anchor resolved to the spine
+/// document and offset where it is now, and the document's spine position.
 /// </summary>
-internal static class CitationReadingOrder
+internal sealed record ReadingOrderCitation( int Index, CitationOccurrence Occurrence, int Document );
+
+/// <summary>
+/// The one owner of the order in which a book's citations are read, shared by Add citation numbering (#388), the generated
+/// bibliography (#393) and Refresh (#394). Reading order is the spine: a citation counts when its anchor resolves in a spine
+/// document (<see cref="CitationAnchors.Resolve"/> looks only there), ordered by the document's spine position, then by where its
+/// anchored text starts in that document's text, so a citation inside the element of another reads before that one's text when it
+/// comes first. A citation whose anchor does not
+/// resolve in the spine — its text removed or edited, its ID ambiguous, or its document outside the spine — is left out of every
+/// command alike and counted in <see cref="LeftOut"/>, so each command can tell the reader. Add citation refuses a caret outside
+/// the spine for the same reason.
+/// </summary>
+public sealed class CitationReadingOrder
 {
-    internal static CitationPlacementOrder Place( CitationLibrary library, Book revision, string path, string source, SourceElement[] elements, int caret,
-        CancellationToken ct )
+    private CitationReadingOrder( ImmutableArray<ReadingOrderCitation> citations, int leftOut )
     {
-        var spine = revision.Documents
-            .Select( ( document, index ) => ( document.Path, Index: index ) )
-            .ToDictionary( entry => entry.Path, entry => entry.Index, StringComparer.Ordinal );
-        var current = spine.GetValueOrDefault( path, int.MaxValue );
-        var sources = new Dictionary<string, SourceElement[]>( StringComparer.Ordinal )
-        {
-            [ path ] = elements
-        };
-        List<( ( int Spine, int Offset, int Start ) Key, bool Before, CslCluster Cluster )> placed = [];
-        List<AnchoredCitation> enclosing = [];
+        Citations = citations;
+        LeftOut = leftOut;
+    }
+
+    internal ImmutableArray<ReadingOrderCitation> Citations { get; }
+
+    /// <summary>The citations in reading order, each with its anchor resolved to where its text is now.</summary>
+    public ImmutableArray<CitationOccurrence> Occurrences => [ .. Citations.Select( citation => citation.Occurrence ) ];
+
+    /// <summary>The library's citations left out because their anchor does not resolve in a spine document.</summary>
+    public int LeftOut { get; }
+
+    /// <summary>Orders the library's citations by spine document and text position, leaving out those that do not resolve.</summary>
+    public static CitationReadingOrder Of( CitationLibrary library, Book revision, CancellationToken ct = default )
+    {
+        ArgumentNullException.ThrowIfNull( library );
+        ArgumentNullException.ThrowIfNull( revision );
+        var spine = SpinePositions( revision );
+        var textStarts = new Dictionary<string, Dictionary<string, int>>( StringComparer.Ordinal );
+        List<( ReadingOrderCitation Citation, int Text )> located = [];
+        var leftOut = 0;
         for ( var index = 0; index < library.Occurrences.Length; index ++ )
         {
             ct.ThrowIfCancellationRequested();
             var occurrence = library.Occurrences[ index ];
-            if ( CitationAnchors.Resolve( revision, occurrence.Anchor ) is not { Status: CitationAnchorStatus.Resolved, Path: { } at, ElementId: { } id, Start: { } start } ||
-                ElementsOf( at ).FirstOrDefault( element => element.Id == id ) is not { } element )
+            if ( CitationAnchors.Resolve( revision, occurrence.Anchor ) is not { Status: CitationAnchorStatus.Resolved, Path: { } path, ElementId: { } id, Start: { } start } ||
+                !spine.TryGetValue( path, out var document ) )
+            {
+                leftOut ++;
                 continue;
+            }
 
-            var order = spine.GetValueOrDefault( at, int.MaxValue );
             var resolved = occurrence with
             {
                 Anchor = occurrence.Anchor with
                 {
-                    Path = at,
+                    Path = path,
                     Start = start
                 }
             };
-            bool before;
-            if ( at == path && !element.Empty && element.OpenEnd <= caret && caret <= element.CloseStart )
+            located.Add( ( new( index, resolved, document ), TextPosition( revision, path, id, start, textStarts ) ) );
+        }
+
+        ImmutableArray<ReadingOrderCitation> ordered =
+        [
+            .. located
+                .OrderBy( entry => entry.Citation.Document )
+                .ThenBy( entry => entry.Text )
+                .Select( entry => entry.Citation )
+        ];
+        return new( ordered, leftOut );
+    }
+
+    /// <summary>Whether a document is part of the reading order, so a citation in it is counted.</summary>
+    internal static bool InReadingOrder( Book revision, string path ) => revision.Documents.Any( document => document.Path == path );
+
+    /// <summary>
+    /// The clusters in reading order as the processor renders them: in a note style each citation counts as its own note, numbered
+    /// from 1 in reading order; in other styles a cluster is not in a note.
+    /// </summary>
+    public static ImmutableArray<CslCluster> Numbered( CslStyle style, IEnumerable<CslCluster> clusters ) =>
+    [
+        .. clusters.Select( ( cluster, index ) => cluster with
+        {
+            NoteNumber = style.IsNoteStyle ? index + 1 : 0
+        } )
+    ];
+
+    /// <summary>
+    /// Splits the citations around a caret in the document at <paramref name="path"/>, whose edited source and elements are given:
+    /// a citation in an earlier spine document, or in an anchor element that ends before the caret, comes before it; a citation whose
+    /// anchor element encloses the caret comes before it when its text starts before the caret, and is returned as enclosing.
+    /// A citation of this document whose anchor element is not in the edited source is left out.
+    /// </summary>
+    internal CitationPlacementOrder Place( Book revision, string path, string source, SourceElement[] elements, int caret, CancellationToken ct )
+    {
+        var current = SpinePositions( revision )[ path ];
+        List<CslCluster> before = [];
+        List<CslCluster> after = [];
+        List<AnchoredCitation> enclosing = [];
+        foreach ( var citation in Citations )
+        {
+            ct.ThrowIfCancellationRequested();
+            var anchor = citation.Occurrence.Anchor;
+            var cluster = CslCluster.FromOccurrence( citation.Occurrence );
+            if ( citation.Document != current )
             {
-                enclosing.Add( new( index, resolved, element.OpenEnd, element.CloseStart ) );
-                before = start < CitationLinks.Visible( source, element.OpenEnd, caret ).Length;
+                ( citation.Document < current ? before : after ).Add( cluster );
+                continue;
+            }
+            if ( elements.FirstOrDefault( element => element.Id == anchor.ElementId ) is not { } element )
+                continue;
+
+            bool precedes;
+            if ( !element.Empty && element.OpenEnd <= caret && caret <= element.CloseStart )
+            {
+                enclosing.Add( new( citation.Index, citation.Occurrence, element.OpenEnd, element.CloseStart ) );
+                precedes = anchor.Start < CitationLinks.Visible( source, element.OpenEnd, caret ).Length;
             }
             else
             {
-                before = order < current || at == path && element.OpenEnd <= caret;
+                precedes = element.OpenEnd <= caret;
             }
-            placed.Add( ( ( order, element.OpenEnd, start ), before, CslCluster.FromOccurrence( occurrence ) ) );
+            ( precedes ? before : after ).Add( cluster );
         }
+        return new( [ .. before ], [ .. after ], [ .. enclosing ] );
+    }
 
-        var ordered = placed.OrderBy( entry => entry.Key ).ToArray();
-        return new( [ .. ordered.Where( entry => entry.Before ).Select( entry => entry.Cluster ) ],
-            [ .. ordered.Where( entry => !entry.Before ).Select( entry => entry.Cluster ) ],
-            [ .. enclosing ] );
+    private static Dictionary<string, int> SpinePositions( Book revision ) => revision.Documents
+        .Select( ( document, index ) => ( document.Path, Index: index ) )
+        .ToDictionary( entry => entry.Path, entry => entry.Index, StringComparer.Ordinal );
 
-        SourceElement[] ElementsOf( string document )
+    /// <summary>
+    /// Where the anchored text starts in its document's text: the text offset of the anchor element's start plus the anchor's offset
+    /// in the element, from an index built once per document. A citation inside another citation's element therefore reads before
+    /// that citation's text when it comes first in the text.
+    /// </summary>
+    private static int TextPosition( Book revision, string path, string id, int start, Dictionary<string, Dictionary<string, int>> textStarts )
+    {
+        if ( !textStarts.TryGetValue( path, out var starts ) )
         {
-            if ( !sources.TryGetValue( document, out var found ) )
+            starts = new( StringComparer.Ordinal );
+            var offset = 0;
+            foreach ( var node in revision.FindDocument( path )!.Dom.Descendants() )
             {
-                found = SourceXml.Read( revision.GetDocumentSource( document ), ct ).ToArray();
-                sources[ document ] = found;
+                if ( node is IElement { Id: { Length: > 0 } elementId } )
+                {
+                    starts.TryAdd( elementId, offset );
+                }
+                else if ( node is IText text )
+                {
+                    offset += text.Data.Length;
+                }
             }
-            return found;
+            textStarts[ path ] = starts;
         }
+        return starts[ id ] + start;
     }
 }

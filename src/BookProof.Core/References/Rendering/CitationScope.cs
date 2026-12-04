@@ -1,10 +1,9 @@
 namespace Vipl.BookProof.Core;
 
 /// <summary>
-/// The citations of the revision in reading order, with the records they cite, as the CSL processor renders them. Reading order is
-/// the spine order of the documents, then the order of the anchor elements in each document, then the anchor's offset. A citation
-/// whose anchor no longer resolves in the book is left out and counted in <see cref="Unresolved"/>. In a note style each citation
-/// counts as its own note, numbered in reading order.
+/// The citations of the revision in <see cref="CitationReadingOrder"/>, with the records they cite, as the CSL processor renders
+/// them. A citation the reading order leaves out is counted in <see cref="Unresolved"/>. In a note style each citation counts as its
+/// own note, numbered in reading order.
 /// </summary>
 public sealed record CitationScope( ImmutableArray<CslItemData> Items, ImmutableArray<CitationOccurrence> Occurrences, int Unresolved )
 {
@@ -14,32 +13,11 @@ public sealed record CitationScope( ImmutableArray<CslItemData> Items, Immutable
     /// <summary>The most library records a preview lists when the book cites none.</summary>
     public const int PreviewRecords = 8;
 
+    /// <summary>The citations in <see cref="CitationReadingOrder"/> and the records they cite, each once, in the order first cited.</summary>
     public static CitationScope Collect( CitationLibrary library, Book revision, CancellationToken ct = default )
     {
-        var spine = revision.Documents
-            .Select( ( document, index ) => ( document.Path, index ) )
-            .ToDictionary( entry => entry.Path, entry => entry.index, StringComparer.Ordinal );
-        var elementOrder = new Dictionary<string, Dictionary<string, int>>( StringComparer.Ordinal );
-        var located = new List<( CitationOccurrence Occurrence, int Document, int Element, int Start )>();
-        var unresolved = 0;
-        foreach ( var occurrence in library.Occurrences )
-        {
-            ct.ThrowIfCancellationRequested();
-            var resolved = CitationAnchors.Resolve( revision, occurrence.Anchor );
-            if ( resolved is not { Status: CitationAnchorStatus.Resolved, Path: { } path, ElementId: { } id, Start: { } start } || !spine.TryGetValue( path, out var document ) )
-            {
-                unresolved ++;
-                continue;
-            }
-            located.Add( ( occurrence, document, ElementPosition( revision, path, id, elementOrder ), start ) );
-        }
-
-        var ordered = located
-            .OrderBy( entry => entry.Document )
-            .ThenBy( entry => entry.Element )
-            .ThenBy( entry => entry.Start )
-            .Select( entry => entry.Occurrence )
-            .ToImmutableArray();
+        var order = CitationReadingOrder.Of( library, revision, ct );
+        var ordered = order.Occurrences;
         var records = library.Items.ToDictionary( item => item.Key );
         var cited = ordered
             .SelectMany( occurrence => occurrence.Items )
@@ -47,7 +25,7 @@ public sealed record CitationScope( ImmutableArray<CslItemData> Items, Immutable
             .Distinct()
             .Select( key => CslItemData.FromBibliographic( records[ key ] ) )
             .ToImmutableArray();
-        return new( cited, ordered, unresolved );
+        return new( cited, ordered, order.LeftOut );
     }
 
     /// <summary>The citations and the bibliography of the cited records in the chosen style.</summary>
@@ -82,27 +60,5 @@ public sealed record CitationScope( ImmutableArray<CslItemData> Items, Immutable
         };
 
     private static ImmutableArray<CslCluster> Clusters( CslStyle style, IEnumerable<CitationOccurrence> occurrences ) =>
-    [
-        .. occurrences.Select( ( occurrence, index ) => CslCluster.FromOccurrence( occurrence, style.IsNoteStyle ? index + 1 : 0 ) )
-    ];
-
-    /// <summary>The position of the element with the ID in its document, from an index built once per document.</summary>
-    private static int ElementPosition( Book revision, string path, string id, Dictionary<string, Dictionary<string, int>> elementOrder )
-    {
-        if ( !elementOrder.TryGetValue( path, out var positions ) )
-        {
-            positions = new( StringComparer.Ordinal );
-            var index = 0;
-            foreach ( var element in revision.FindDocument( path )!.Dom.All )
-            {
-                if ( element.Id is { Length: > 0 } elementId )
-                {
-                    positions.TryAdd( elementId, index );
-                }
-                index ++;
-            }
-            elementOrder[ path ] = positions;
-        }
-        return positions[ id ];
-    }
+        CitationReadingOrder.Numbered( style, occurrences.Select( occurrence => CslCluster.FromOccurrence( occurrence ) ) );
 }

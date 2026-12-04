@@ -97,13 +97,25 @@ the project's snapshot is not overwritten; it is counted and left for Refresh (#
 the reader shows the same page as read earlier, or searches the records it already received, and says so; it never
 shows a record it did not receive. That memory lasts for the session and holds at most 64 pages.
 
+## Reading order
+
+`CitationReadingOrder` (TD-68, #525) is the one owner of the order in which the book's citations are read; Add citation
+numbering, the citation style preview, the generated bibliography and Refresh all use it. Reading order is the spine: a
+citation counts when its anchor resolves in a spine document (`CitationAnchors.Resolve` looks only there), ordered by the
+document's spine position, then by where its anchored text starts in that document's text, so a citation inside the element
+of another reads before that citation's text when it comes first. A citation whose
+anchor does not resolve in the spine (its text removed or edited, its ID ambiguous, or its document outside the spine) is left
+out of every command alike and counted, and each dialog says how many were left out. Add citation refuses a caret in a document
+outside the spine, since its citation would be neither numbered nor listed. In a note style each citation counts as its own
+note, numbered from 1 in reading order, in the Add citation preview as in every other rendering.
+
 ## Adding a citation
 
 References → Add citation (`add-citation`) is available at the caret or selection of an editable Revision XHTML resource in Code,
 Design or Split once the project library holds a record; the Original, the PDF and an invalid draft refuse it with their reason.
 `CitationInsertion.Describe` reads the insertion point off the UI thread: the caret must lie between tags in a phrasing parent of
-the body, outside a link and outside the text of another citation. It orders the book's resolvable citations around it by spine
-position, anchor element and offset, so the dialog's live preview renders the new cluster with the positions, year suffixes and
+the body of a spine document, outside a link and outside the text of another citation. It places the book's citations around it in
+their reading order, so the dialog's live preview renders the new cluster with the positions, year suffixes and
 citation numbers it has at that place, in the language inherited at the caret (else the book's language).
 
 The dialog composes the cluster from project records in order, each with a locator, prefix, suffix and suppress-author flag, and
@@ -182,9 +194,8 @@ author-date style (`urn:bookproof:style:author-date`), which the dialog marks as
 `CitationStyleCatalog.Resolve` reports a saved style this BookProof does not bundle, an imported source it cannot read
 and a bundled style whose version changed, and leaves the setting as it is until the reader chooses another style.
 
-`CitationScope.Collect` orders the book's linked citations by spine document, anchor element and offset, renders
-only the records they cite, leaves out a citation whose anchor no longer resolves (and counts it), and numbers each
-citation as its own note for a note style. The dialog previews the first eight citations and their bibliography in
+`CitationScope.Collect` takes the book's linked citations in their reading order, renders only the records they cite and
+counts the citations the reading order leaves out. The dialog previews the first eight citations and their bibliography in
 the selected style and locale, or the first eight library records when nothing is cited yet, with the processor's
 findings. Searching, previewing, importing and cancelling change nothing; Use style commits only the setting through
 `EditingSession.ChangeCitations`, as one Undo step that preserves pending drafts. Citation text in the book does not

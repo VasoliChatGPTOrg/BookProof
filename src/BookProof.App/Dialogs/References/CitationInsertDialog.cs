@@ -24,6 +24,10 @@ internal sealed class CitationInsertDialog : CitationDialog
             () => new CitationInsertChoice( [ .. items ], ( ( DialogOption<CitationPlacement> ) placement.SelectedItem! ).Value ) ) );
         var editor = ClusterEditor( "CitationInsert", items, context.Records, Update );
         List<Control> fields = [ .. editor ];
+        if ( context.LeftOut > 0 )
+        {
+            fields.Add( Register( "CitationInsertLeftOut", StudioControls.WrappedText( UiText.Format( UiText.CitationsLeftOut, context.LeftOut ) ) ) );
+        }
         if ( context.SelectedText.Length > 0 )
         {
             fields.InsertRange( 0, [ StudioControls.WrappedText( UiText.Format( UiText.CitationSelectedText, context.SelectedText ) ), placement ] );

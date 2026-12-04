@@ -7155,8 +7155,8 @@ Suggestion: {4}</value>
   <data name="BibliographySummary" xml:space="preserve">
     <value>{0} entries for {1} linked citations.</value>
   </data>
-  <data name="BibliographyUnresolved" xml:space="preserve">
-    <value>{0} linked citations whose text is no longer in the book are left out.</value>
+  <data name="CitationsLeftOut" xml:space="preserve">
+    <value>{0} linked citations are left out because their text is no longer in the book’s reading order (spine).</value>
   </data>
   <data name="BibliographyEntries" xml:space="preserve">
     <value>Entries</value>
@@ -7262,9 +7262,6 @@ Suggestion: {4}</value>
   </data>
   <data name="CitationStylePreviewEmpty" xml:space="preserve">
     <value>The project has no references to preview.</value>
-  </data>
-  <data name="CitationStylePreviewUnresolved" xml:space="preserve">
-    <value>{0} linked citations are left out because their text is no longer in the book.</value>
   </data>
   <data name="CitationStylePreviewBibliography" xml:space="preserve">
     <value>Bibliography</value>

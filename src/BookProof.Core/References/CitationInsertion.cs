@@ -54,23 +54,24 @@ public sealed class CitationInsertionContext
         int caret,
         string language,
         string? replaceRefusal,
-        ImmutableArray<CslCluster> before,
-        ImmutableArray<CslCluster> after,
+        CitationPlacementOrder placed,
         ImmutableArray<EnclosingCitation> enclosing,
-        string newId )
+        string newId,
+        int leftOut )
     {
         _library = library;
         _style = style;
         _source = source;
         _anchor = anchor;
         _caret = caret;
-        _before = before;
-        _after = after;
+        _before = placed.Before;
+        _after = placed.After;
         _enclosing = enclosing;
         _newId = newId;
         Path = path;
         Language = language;
         ReplaceRefusal = replaceRefusal;
+        LeftOut = leftOut;
         SelectedText = CitationLinks.Visible( source, Math.Min( anchor, caret ), Math.Max( anchor, caret ) );
     }
 
@@ -86,6 +87,9 @@ public sealed class CitationInsertionContext
     public string? ReplaceRefusal { get; }
 
     public IReadOnlyList<BibliographicItem> Records => _library.Items;
+
+    /// <summary>The book's citations left out of the reading order, so they neither number nor position this one.</summary>
+    public int LeftOut { get; }
 
     /// <summary>The cluster as it renders at this position; an empty or unknown cluster is refused.</summary>
     public CitationPreview Preview( ImmutableArray<CitationItem> items, CancellationToken ct = default ) => Render( Guid.Empty, items, ct );
@@ -145,7 +149,7 @@ public sealed class CitationInsertionContext
         }
 
         var cluster = new CslCluster( id.ToString( "D" ), [ .. items.Select( CslCite.FromCitationItem ) ] );
-        ImmutableArray<CslCluster> clusters = [ .. _before, cluster, .. _after ];
+        var clusters = CitationReadingOrder.Numbered( _style, [ .. _before, cluster, .. _after ] );
         var cited = clusters
             .SelectMany( entry => entry.Cites )
             .Select( cite => cite.ItemId )
@@ -173,7 +177,8 @@ public static class CitationInsertion
 {
     /// <summary>
     /// Reads the insertion point: the caret must lie between tags inside a phrasing parent of the body, outside links and outside the
-    /// text of another citation. The citations already in the book are placed before or after it in spine and source order.
+    /// text of another citation, in a document of the reading order. The citations already in the book are placed before or after it
+    /// in their <see cref="CitationReadingOrder"/>.
     /// </summary>
     public static CitationInsertionContext Describe( CitationLibrary library, Book revision, CslStyle style, string path, string source, int anchor, int active,
         CancellationToken ct = default )
@@ -189,8 +194,14 @@ public static class CitationInsertion
             throw new InvalidDataException( ErrorText.CitationCaretRequired );
         }
 
+        if ( !CitationReadingOrder.InReadingOrder( revision, path ) )
+        {
+            throw new InvalidDataException( ErrorText.CitationOutsideReadingOrder );
+        }
+
         var ( start, end ) = ( Math.Min( anchor, active ), Math.Max( anchor, active ) );
-        var placed = CitationReadingOrder.Place( library, revision, path, source, elements, active, ct );
+        var order = CitationReadingOrder.Of( library, revision, ct );
+        var placed = order.Place( revision, path, source, elements, active, ct );
         var enclosing = placed.Enclosing
             .Select( entry => new EnclosingCitation( entry.Index,
                 entry.Occurrence,
@@ -206,7 +217,7 @@ public static class CitationInsertion
         var language = parent.Effective ?? revision.Metadata.FirstOrDefault( entry => entry.Name == "language" )?.Value ?? style.DefaultLocale ?? CslLocale.FallbackLanguage;
         var refusal = start == end ? null : ReplaceRefusal( source, elements, start, end, enclosing );
         var newId = CitationLinks.NewElementId( revision, elements );
-        return new( library, style, path, source, anchor, active, language, refusal, placed.Before, placed.After, enclosing, newId );
+        return new( library, style, path, source, anchor, active, language, refusal, placed, enclosing, newId, order.LeftOut );
 
         int TextOffset( AnchoredCitation entry, int offset ) =>
             CitationLinks.Visible( source, entry.ContentStart, Math.Clamp( offset, entry.ContentStart, entry.ContentEnd ) ).Length;

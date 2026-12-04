@@ -248,5 +248,72 @@ internal sealed partial class CoreSuite
                 && occurrences.Select( occurrence => occurrence.Anchor.ElementId ).Distinct().Count() == 4,
                 "Each citation did not keep its own identity and element" );
         } );
+
+        // Issue #525 (TD-68: one Core owner walks the book's citations in reading order and states how a document outside the spine is
+        // treated; Add citation numbering and the generated bibliography use it; a Core test covers a cited document outside the spine
+        // and requires the same treatment in both): a citation the reading order leaves out must neither number a new citation nor
+        // appear in the bibliography, both must count it, a caret outside the spine is refused instead of creating such a citation, and
+        // a citation inside the element of another reads where its text is.
+        await Test( "A citation in a document outside the spine is left out and counted alike by Add citation numbering and the generated bibliography",
+            async () =>
+        {
+            const string notes = "notes.xhtml";
+            static string Page( string path, string body ) =>
+                $"<html xmlns='http://www.w3.org/1999/xhtml'><head><title>{path}</title></head><body>\n{body}\n</body></html>";
+            var book = await SpineBook( "outside.epub", [ ( InsertionChapter, Page( InsertionChapter, "<p id='a'>First (Kant, 1790) claim. Second claim.</p>" ) ) ],
+                ( notes, Page( notes, "<p id='n'>Note (Жић, 2024).</p>" ), null ) );
+            var session = new EditingSession( new()
+            {
+                After = book
+            } );
+            session.ChangeCitations( session.Project.Citations, InsertionRecords() );
+            var buffer = session.Open( BookSide.Revision, InsertionChapter );
+            var keys = session.Project.Citations.Items.Select( record => record.Key ).ToArray();
+            var ( linkStart, linkEnd ) = RangeOf( buffer.Draft, "(Kant", "1790)" );
+            await session.LinkExistingCitationAsync( buffer, linkStart, linkEnd, [ new( keys[ 0 ] ) ] );
+            // The book cannot link text outside the spine, so the citation stands for one a saved project or a spine edit left there.
+            var outside = new CitationOccurrence( Guid.NewGuid(), CitationOwnership.LinkedExisting, new( notes, "n", "(Жић, 2024)", 5 ), [ new( keys[ 2 ] ) ] );
+            var library = session.Project.Citations with
+            {
+                Occurrences = session.Project.Citations.Occurrences.Add( outside )
+            };
+            Check( CitationAnchors.Resolve( book, outside.Anchor ).Status == CitationAnchorStatus.Missing, "An anchor outside the spine resolved" );
+
+            var order = CitationReadingOrder.Of( library, book );
+            var scope = CitationScope.Collect( library, book );
+            Check( order.LeftOut == 1 && scope.Unresolved == 1 && order.Occurrences.Select( occurrence => occurrence.Id ).SequenceEqual( scope.Occurrences.Select( occurrence => occurrence.Id ) ) &&
+                order.Occurrences.Single().Anchor.ElementId == "a",
+                "The numbering and the bibliography did not read the same citations in reading order" );
+            var ieee = CslFixture( "ieee.csl" );
+            var caret = buffer.Draft.IndexOf( "Second", StringComparison.Ordinal );
+            var context = CitationInsertion.Describe( library, book, ieee, InsertionChapter, buffer.Draft, caret, caret );
+            var bibliography = BibliographyGeneration.Prepare( scope, BundledStyle( IeeeStyleId ), "Literatura" );
+            Check( context.Preview( [ new( keys[ 2 ] ) ] ).Text == "[2]" && context.LeftOut == 1 && bibliography.Unresolved == 1 &&
+                bibliography.Entries.Select( entry => entry.ItemId ).SequenceEqual( [ CslItemData.IdOf( keys[ 0 ] ) ] ),
+                "The citation outside the spine numbered the new citation or was listed in the bibliography" );
+
+            var notesBuffer = session.Open( BookSide.Revision, notes );
+            var noteCaret = notesBuffer.Draft.IndexOf( "Note", StringComparison.Ordinal );
+            var revised = book.GetDocumentSource( notes );
+            try
+            {
+                await session.InsertCitationAsync( notesBuffer, noteCaret, noteCaret, CitationPlacement.AtCaret, [ new( keys[ 1 ] ) ], session.Project.Citations, ieee );
+                Check( false, "A citation was added outside the spine" );
+            }
+            catch ( InvalidDataException error )
+            {
+                SameText( error.Message, ErrorText.CitationOutsideReadingOrder );
+            }
+            Check( session.Project.After!.GetDocumentSource( notes ) == revised && session.Project.Citations.Occurrences.Length == 1,
+                "A refused citation outside the spine changed the document or the library" );
+
+            // A citation inside the linked citation's element, before its text, reads before it in numbering and bibliography alike.
+            var first = buffer.Draft.IndexOf( "First", StringComparison.Ordinal );
+            await session.InsertCitationAsync( buffer, first, first, CitationPlacement.AtCaret, [ new( keys[ 1 ] ) ], session.Project.Citations, ieee );
+            var nested = CitationReadingOrder.Of( session.Project.Citations, session.Project.After! );
+            Check( nested.Occurrences.Select( occurrence => occurrence.Ownership ).SequenceEqual( [ CitationOwnership.Generated, CitationOwnership.LinkedExisting ] ) &&
+                CitationScope.Collect( session.Project.Citations, session.Project.After! ).Items.Select( item => item.Id ).SequenceEqual( [ CslItemData.IdOf( keys[ 1 ] ), CslItemData.IdOf( keys[ 0 ] ) ] ),
+                "A citation before the linked text in the same element did not read first" );
+        } );
     }
 }
