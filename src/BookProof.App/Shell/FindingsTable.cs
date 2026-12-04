@@ -12,8 +12,9 @@ internal sealed record FindingsTableRow( FindingLevel Severity, string Category,
 /// <summary>
 /// The findings table of the Problems panel and the proofing issues panel. A header names the severity, category and status
 /// columns, and each row shows those columns above its finding and location. Every column has the same width in the header
-/// and in each row (Themes/StudioLayout.axaml), so the columns line up; in a dock too narrow for all three, the header and
-/// the rows wrap them onto the same further lines instead of cutting them off, and the finding text wraps to the dock.
+/// and in each row (Themes/StudioLayout.axaml), so the columns line up. In a dock too narrow for the three columns side by
+/// side, the header hides and each row shows its three values on one line, "Severity · Category · Status", instead; the
+/// finding text wraps to the dock in both layouts.
 /// </summary>
 internal static class FindingsTable
 {
@@ -24,7 +25,8 @@ internal static class FindingsTable
     /// <summary>The style class of each column's cells, in column order; the layout gives each its width.</summary>
     private static readonly string[] ColumnClasses = [ "studio-findings-severity", "studio-findings-category", "studio-findings-status" ];
 
-    internal static WrapPanel Header() => Columns( "studio-findings-header",
+    internal static FindingsColumns Header() => Columns( "studio-findings-header",
+        null,
         Text( UiText.FindingsColumnSeverity, "strong" ),
         Text( UiText.FindingsColumnCategory, "strong" ),
         Text( UiText.FindingsColumnStatus, "strong" ) );
@@ -49,12 +51,20 @@ internal static class FindingsTable
             _ => ( InformationIcon, ( string? ) null )
         };
         var severity = Caption( row.Severity );
+        var summary = string.Join( DescriptionSeparator, severity, row.Category, row.Status );
+        var compact = Text( summary, "strong" );
+        compact.TextTrimming = TextTrimming.CharacterEllipsis;
+        ToolTip.SetTip( compact, summary );
         var panel = new StackPanel
         {
             Classes = { "studio-findings-row" },
             Children =
             {
-                Columns( "studio-findings-columns", StudioControls.Row( glyph( icon, tone ), Text( severity, "strong" ) ), Text( row.Category ), Text( row.Status ) ),
+                Columns( "studio-findings-columns",
+                    new TrimmingRow( compact, glyph( icon, tone ), compact ),
+                    StudioControls.Row( glyph( icon, tone ), Text( severity, "strong" ) ),
+                    Text( row.Category ),
+                    Text( row.Status ) ),
                 WrappedText( row.Finding )
             }
         };
@@ -71,20 +81,21 @@ internal static class FindingsTable
         return panel;
     }
 
-    /// <summary>The cells of one line of the table; a cell whose text the column width trims shows it whole as its tooltip.</summary>
-    private static WrapPanel Columns( string kind, params Control[] cells )
+    /// <summary>
+    /// The cells of one line of the table, with the compact line that replaces them in a narrow dock; a cell whose text the
+    /// column width trims shows it whole as its tooltip.
+    /// </summary>
+    private static FindingsColumns Columns( string kind, Control? compact, params Control[] cells )
     {
-        var line = new WrapPanel
-        {
-            Classes = { kind }
-        };
         for ( var column = 0; column < cells.Length; column ++ )
         {
             var cell = cells[ column ];
             cell.Classes.Add( ColumnClasses[ column ] );
             ToolTip.SetTip( cell, string.Join( DescriptionSeparator, cell.GetSelfAndLogicalDescendants().OfType<TextBlock>().Select( text => text.Text ) ) );
-            line.Children.Add( cell );
         }
-        return line;
+        return new( cells, compact )
+        {
+            Classes = { kind }
+        };
     }
 }

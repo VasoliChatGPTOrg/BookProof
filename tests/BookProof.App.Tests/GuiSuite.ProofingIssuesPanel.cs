@@ -166,9 +166,10 @@ internal sealed partial class GuiSuite
     }
 
     // Issue #464 (one table across validation and proofing with severity, category and status columns): the Problems panel
-    // and the proofing issues panel list their findings in the same findings table. Each has the header that names the three
-    // columns, every row fills them and lines them up under the header, and its accessible name reads them first. A
-    // validation row turns stale with a draft and keeps its selection; a proofing row's status follows Ignore. Neither book
+    // and the proofing issues panel list their findings in the same findings table. In the wide Problems dock the header
+    // names the three columns and every row lines them up under it; the narrow proofing dock, too narrow for the columns side
+    // by side, hides the header and shows each row's three values on one line, "Severity · Category · Status" (the owner's
+    // narrow-dock decision). Every row's accessible name reads the three values first. A validation row turns stale with a draft and keeps its selection; a proofing row's status follows Ignore. Neither book
     // nor draft changes, and each panel keeps its own commands.
     private void CheckSharedFindingsTable()
     {
@@ -178,12 +179,12 @@ internal sealed partial class GuiSuite
         Execute( validation, "validation", "focus-validation" );
         var problems = Find<ListBox>( validation, "StudioProblems" );
         string[] Expected( InspectionRow row, string status ) => [ FindingsTable.Caption( row.Level ), UiText.Caption( row.Family ), status ];
-        CheckFindingsTable( validation, problems, item => Expected( ( InspectionRow ) item, UiText.FindingStatusCurrent ) );
+        CheckFindingsTable( validation, problems, false, item => Expected( ( InspectionRow ) item, UiText.FindingStatusCurrent ) );
         Check( problems.ItemCount == analysis.Validation.Issues.Length, "The Problems table did not list every validation finding" );
         problems.SelectedIndex = 1;
         var selected = problems.SelectedItem;
         var ( buffer, pending ) = AppendPendingDraft( validation, "<!-- pending findings table draft -->" );
-        CheckFindingsTable( validation, problems, item => Expected( ( InspectionRow ) item, UiText.FindingStatusStale ) );
+        CheckFindingsTable( validation, problems, false, item => Expected( ( InspectionRow ) item, UiText.FindingStatusStale ) );
         Check( ReferenceEquals( problems.SelectedItem, selected ) && buffer.Draft == pending && Preserved( book, bytes ),
             "Marking the validation stale lost the selection or changed the draft or the book" );
         validation.CloseTestSession();
@@ -191,45 +192,60 @@ internal sealed partial class GuiSuite
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Proofing</title></head><body><p>ﬀ and ﬃ.</p></body></html>";
         var ( proofing, _, findings ) = OpenProofingIssues( source );
         string[] Proofed( object item, string status ) => [ UiText.SuggestionLabel, ProofingResultsDialog.KindCaption( ( ( ViewChoice<ProofingFindingRow> ) item ).Value.Finding ), status ];
-        CheckFindingsTable( proofing, findings, item => Proofed( item, UiText.RibbonUnresolved ) );
+        CheckFindingsTable( proofing, findings, true, item => Proofed( item, UiText.RibbonUnresolved ) );
         findings.SelectedIndex = 0;
         Execute( proofing, "ignore-once" );
-        CheckFindingsTable( proofing, findings, item => Proofed( item, findings.Items.IndexOf( item ) == 0 ? UiText.ProofingStatusIgnored : UiText.RibbonUnresolved ) );
+        CheckFindingsTable( proofing, findings, true, item => Proofed( item, findings.Items.IndexOf( item ) == 0 ? UiText.ProofingStatusIgnored : UiText.RibbonUnresolved ) );
         Check( proofing.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source && !proofing.Session.HasDrafts, "Listing the proofing table changed the book" );
         proofing.CloseTestSession();
     }
 
     /// <summary>
     /// Checks that <paramref name="list"/> sits under the findings table header and that every realized row shows the
-    /// severity, category and status that <paramref name="expected"/> gives its item, in columns aligned with the header.
+    /// severity, category and status that <paramref name="expected"/> gives its item: in columns aligned with the header,
+    /// or, when <paramref name="compact"/> says the dock is too narrow for them, without the header on one line of its own.
     /// </summary>
-    private static void CheckFindingsTable( StudioWindow studio, ListBox list, Func<object, string[]> expected )
+    private static void CheckFindingsTable( StudioWindow studio, ListBox list, bool compact, Func<object, string[]> expected )
     {
         Dispatcher.UIThread.RunJobs();
         studio.UpdateLayout();
-        var header = list.GetVisualParent()!.GetVisualChildren().OfType<WrapPanel>().Single( line => line.Classes.Contains( "studio-findings-header" ) );
+        var header = list.GetVisualParent()!.GetVisualChildren().OfType<FindingsColumns>().Single( line => line.Classes.Contains( "studio-findings-header" ) );
         string[] columns = [ UiText.FindingsColumnSeverity, UiText.FindingsColumnCategory, UiText.FindingsColumnStatus ];
-        Check( header.Children.OfType<TextBlock>().Select( cell => cell.Text ).SequenceEqual( columns ), "The findings table header does not name its columns" );
-        var rows = list.GetVisualDescendants().OfType<WrapPanel>().Where( line => line.Classes.Contains( "studio-findings-columns" ) ).ToArray();
+        Check( header.Cells.OfType<TextBlock>().Select( cell => cell.Text ).SequenceEqual( columns ) && header.IsCompact == compact
+            && header.Cells.All( cell => cell.IsVisible != compact ) && ( !compact || header.Bounds.Height == 0 ),
+            compact ? "The header of a narrow findings table is still shown" : "The findings table header does not name its columns" );
+        var rows = list.GetVisualDescendants().OfType<FindingsColumns>().Where( line => line.Classes.Contains( "studio-findings-columns" ) ).ToArray();
         Check( rows.Length > 0 && rows.Length == list.GetRealizedContainers().Count(), "Not every realized finding is a row of the findings table" );
         foreach ( var row in rows )
         {
             var item = row.FindAncestorOfType<ListBoxItem>()!.DataContext!;
-            string?[] cells = [ row.Children[ 0 ].GetVisualDescendants().OfType<TextBlock>().Single().Text,
-                ( ( TextBlock ) row.Children[ 1 ] ).Text,
-                ( ( TextBlock ) row.Children[ 2 ] ).Text ];
+            string?[] cells = [ row.Cells[ 0 ].GetVisualDescendants().OfType<TextBlock>().Single().Text,
+                ( ( TextBlock ) row.Cells[ 1 ] ).Text,
+                ( ( TextBlock ) row.Cells[ 2 ] ).Text ];
+            var summary = string.Join( " · ", cells );
             var name = Avalonia.Automation.AutomationProperties.GetName( row.GetVisualParent()! ) ?? "";
-            Check( cells.SequenceEqual( expected( item ) ) && name.StartsWith( string.Join( " · ", cells ) + " · ", StringComparison.Ordinal ),
-                "A findings row does not show its severity, category and status first: " + string.Join( " | ", cells ) + " / " + name );
-            // Each cell starts where its header column starts and is as wide, also where a narrow dock wraps the columns, and
-            // none reaches past the row.
+            Check( cells.SequenceEqual( expected( item ) ) && name.StartsWith( summary + " · ", StringComparison.Ordinal ),
+                "A findings row does not name its severity, category and status first: " + summary + " / " + name );
+            if ( compact )
+            {
+                // The three values stand on one line of their own, which the row holds whole.
+                var compactLine = row.Compact ?? throw new CheckFailedException( "A findings row has no compact line" );
+                var line = compactLine.GetVisualDescendants().OfType<TextBlock>().Single();
+                Check( row.IsCompact && compactLine.IsVisible && row.Cells.All( cell => !cell.IsVisible ) && line.Text == summary
+                    && line.TextLayout.TextLines.Count == 1 && compactLine.Bounds.Right <= row.Bounds.Width + ColumnAlignmentTolerance,
+                    "A narrow findings row does not show its severity, category and status on one line: " + line.Text );
+                continue;
+            }
+
+            // Each cell starts where its header column starts, is as wide and does not reach past the row.
+            Check( !row.IsCompact && !row.Compact!.IsVisible, "A wide findings row shows its compact line" );
             for ( var column = 0; column < columns.Length; column ++ )
             {
-                var cell = row.Children[ column ];
+                var cell = row.Cells[ column ];
                 var start = cell.TranslatePoint( default, header )!.Value.X;
                 var right = cell.TranslatePoint( new( cell.Bounds.Width, 0 ), row )!.Value.X;
-                Check( Math.Abs( start - header.Children[ column ].Bounds.X ) < ColumnAlignmentTolerance
-                    && Math.Abs( cell.Bounds.Width - header.Children[ column ].Bounds.Width ) < ColumnAlignmentTolerance && right <= row.Bounds.Width + ColumnAlignmentTolerance,
+                Check( Math.Abs( start - header.Cells[ column ].Bounds.X ) < ColumnAlignmentTolerance
+                    && Math.Abs( cell.Bounds.Width - header.Cells[ column ].Bounds.Width ) < ColumnAlignmentTolerance && right <= row.Bounds.Width + ColumnAlignmentTolerance,
                     $"Column {column} of a findings row is not aligned with the header or is cut off" );
             }
         }
