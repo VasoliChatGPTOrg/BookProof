@@ -45,6 +45,8 @@ internal sealed partial class GuiSuite
             CheckProofingFindingStatus );
         Test( "The proofing panel marks single-book proofing and refuses corrections while the read-only original is the active pane",
             CheckProofingReadOnlyReference );
+        Test( "Validation problems and proofing findings share one findings table with aligned severity category and status columns",
+            CheckSharedFindingsTable );
         Test( "Live proofing debounces draft changes without moving the caret and cancels for invalid, disabled or closed sources", CheckLiveProofing );
         Test( "Batch proofing rejects a changed draft, then commits the selected cross-chapter matches together", CheckBatchProofingReplacement );
         Test( "Accepting the listed suggestions applies only the findings the filters list, in one undoable change", CheckListedProofingReplacement );

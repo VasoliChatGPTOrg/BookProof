@@ -56,8 +56,9 @@ internal sealed class ProofingIssuesPanel
             {
                 Classes = { "studio-style-usage-uses" },
                 MaxHeight = StudioLayout.Number( "ProofingIssuesPanel.FindingsHeight" ),
-                // A row wraps in the narrow dock, so its status, kind, place and evidence all stay readable.
-                ItemTemplate = new FuncDataTemplate<ViewChoice<ProofingFindingRow>?>( ( row, _ ) => StudioControls.WrappedText( row?.Caption ?? "" ) )
+                // A row of the shared findings table: its severity, kind and status line up as columns, and its evidence and
+                // place wrap in the narrow dock.
+                ItemTemplate = new FuncDataTemplate<ViewChoice<ProofingFindingRow>?>( ( row, _ ) => row is null ? new TextBlock() : FindingsTable.Row( TableRow( row.Value ), Glyph ) )
             } );
         StudioControls.Describe( _findings, UiText.RibbonProofingIssuesPanel );
         _count = Text( "", "muted" );
@@ -90,7 +91,7 @@ internal sealed class ProofingIssuesPanel
             Classes = { "studio-dialog-form" },
             Children =
             {
-                _count, _basis, _search, _findings, _detail, _suggestionsCaption, _suggestions, reveal
+                _count, _basis, _search, FindingsTable.Header(), _findings, _detail, _suggestionsCaption, _suggestions, reveal
             }
         };
     }
@@ -128,6 +129,16 @@ internal sealed class ProofingIssuesPanel
     /// <summary>The row names its status first, so a reader and an assistive technology hear whether it still needs a correction.</summary>
     private static ViewChoice<ProofingFindingRow> Row( ProofingFindingRow row ) =>
         new( row, UiText.Format( UiText.ProofingFindingRow, Caption( row.Status ), ProofingResultsDialog.Row( row.Finding ).Caption ) );
+
+    /// <summary>
+    /// The finding as a row of the shared findings table. Proofing never blocks export and every finding is a proposal for a
+    /// person to review against dictionaries and rules, so each one has the suggestion severity.
+    /// </summary>
+    private static FindingsTableRow TableRow( ProofingFindingRow row ) => new( FindingLevel.Suggestion,
+        ProofingResultsDialog.KindCaption( row.Finding ),
+        Caption( row.Status ),
+        row.Finding.Evidence,
+        UiText.Format( UiText.ProofingFindingLocation, row.Finding.Path, row.Finding.Range.Offset ) );
 
     internal static string Caption( ProofingFindingStatus status ) => status switch
     {
