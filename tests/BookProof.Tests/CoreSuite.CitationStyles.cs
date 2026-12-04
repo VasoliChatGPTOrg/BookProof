@@ -14,12 +14,13 @@ internal sealed partial class CoreSuite
     private static readonly BibliographicKey NikolicRecord = new( "zotero", "personal", "NIKOLIC" );
 
     /// <summary>Two chapters whose citations the library lists out of reading order, with one citation whose anchor is gone.</summary>
-    private static async Task<( EditingSession Session, CitationLibrary Library )> StyledCitationSession()
+    private static async Task<( EditingSession Session, CitationLibrary Library )> StyledCitationSession( Book? original = null )
     {
         var book = await ChapterBook( ( "a.xhtml", "<p id='a1'>Prvo (Žić 2024)</p><p id='a2'>Drugo (Nikolić 2020)</p>" ),
             ( "b.xhtml", "<p id='b1'>Треће (Жић 2024)</p>" ) );
         var session = new EditingSession( new ReviewProject
         {
+            Before = original,
             After = book
         } );
         CitationOccurrence Cited( string path, string id, string text, int start, CitationItem item ) =>
@@ -249,7 +250,8 @@ internal sealed partial class CoreSuite
             } );
             Check( updated is { Problem: null, VersionChanged: true } && updated.Option?.Id == IeeeStyleId, "A changed bundled version was not reported" );
             Check( CitationStyleCatalog.Resolve( new CitationLibrary() ) is { Problem: null } resolved && resolved.Option == CitationStyleCatalog.Default &&
-                ReferenceEquals( CitationStyles.For( new CitationLibrary() ), CitationStyles.Bundled ), "A project without a style did not resolve to the default style" );
+                ReferenceEquals( CitationStyles.For( new CitationLibrary() ), CitationStyles.Bundled ),
+                "A project without a style did not resolve to the default style" );
             Check( ReferenceEquals( CitationStyles.For( library with
             {
                 Style = IeeeStyleId

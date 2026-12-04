@@ -235,9 +235,12 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
         _bibliographyText.Text = hasBibliography
             ? string.Join( Environment.NewLine, rendering.Bibliography.Where( entry => entry.Text.Length > 0 ).Select( entry => entry.Text ) )
             : UiText.CitationStylePreviewNoBibliography;
-        _findings.Text = rendering.Findings.IsEmpty ? UiText.CitationStyleAllRendered : string.Join( Environment.NewLine,
-            [ UiText.Format( UiText.CitationStyleFindings, rendering.Findings.Length ), .. rendering.Findings.Take( ShownFindings ).Select( finding => "• " + finding.Message ) ] );
+        _findings.Text = FindingsText( rendering.Findings );
     }
+
+    /// <summary>What a preview leaves unrendered: the count and the first findings, or that it renders everything it uses.</summary>
+    internal static string FindingsText( ImmutableArray<CslFinding> findings ) => findings.IsEmpty ? UiText.CitationStyleAllRendered : string.Join( Environment.NewLine,
+        [ UiText.Format( UiText.CitationStyleFindings, findings.Length ), .. findings.Take( ShownFindings ).Select( finding => "• " + finding.Message ) ] );
 
     private void ShowPreviewFailure( string message )
     {

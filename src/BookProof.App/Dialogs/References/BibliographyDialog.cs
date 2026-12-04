@@ -1,0 +1,47 @@
+namespace Vipl.BookProof.App.Dialogs.References;
+
+/// <summary>
+/// Shows the bibliography of the book's cited records in the project style before it is inserted, with the processor's findings,
+/// and asks for its heading. Nothing changes until the dialog is confirmed; confirming returns only the heading.
+/// </summary>
+internal sealed class BibliographyDialog : StudioDialog
+{
+    /// <summary>The entries the preview lists before the rest are counted only.</summary>
+    private const int PreviewedEntries = 12;
+
+    internal BibliographyDialog( GeneratedBibliography preview, string style, string path, int citations )
+    {
+        Title = UiText.RibbonBibliography;
+        Classes.Add( "studio-presentation-dialog" );
+        var heading = TextField( "BibliographyHeading", preview.Heading, UiText.BibliographyHeading );
+        var summary = UiText.Format( UiText.BibliographySummary, preview.Entries.Length, citations );
+        if ( preview.Unresolved > 0 )
+        {
+            summary += Environment.NewLine + UiText.Format( UiText.BibliographyUnresolved, preview.Unresolved );
+        }
+        List<string> entries = [ .. preview.Entries.Take( PreviewedEntries ).Select( entry => entry.Text ) ];
+        if ( preview.Entries.Length > PreviewedEntries )
+        {
+            entries.Add( UiText.Format( UiText.BibliographyMoreEntries, preview.Entries.Length - PreviewedEntries ) );
+        }
+        var insert = Register( "BibliographyInsert", PrimaryButton( UiText.BibliographyInsert, () => heading.Text?.Trim() ) );
+
+        var headingLabel = new TextBlock
+        {
+            Text = UiText.BibliographyHeading
+        };
+        var entriesTitle = new TextBlock
+        {
+            Text = UiText.BibliographyEntries,
+            Classes = { "studio-dialog-title" }
+        };
+        var fields = FormFields( headingLabel,
+            heading,
+            Register( "BibliographySummary", StudioControls.WrappedText( summary ) ),
+            entriesTitle,
+            Register( "BibliographyEntries", StudioControls.WrappedText( string.Join( Environment.NewLine, entries ) ) ),
+            Register( "BibliographyFindings", StudioControls.WrappedText( CitationStyleDialog.FindingsText( preview.Findings ) ) ) );
+        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.Format( UiText.BibliographyIntro, style, path ) ) ], insert, fields );
+        heading.TextChanged += ( _, _ ) => insert.IsEnabled = heading.Text?.Trim() is { Length: > 0 and <= BibliographyGeneration.MaximumHeadingLength };
+    }
+}

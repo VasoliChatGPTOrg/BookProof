@@ -63,7 +63,7 @@ internal sealed partial class GuiSuite
         WaitForUi( () => dialog.Previewing.IsCompleted );
     }
 
-    private static string DialogText( CitationStyleDialog dialog, string name ) => Find<TextBlock>( dialog, name ).Text ?? "";
+    private static string DialogText( Window dialog, string name ) => Find<TextBlock>( dialog, name ).Text ?? "";
 
     private void CitationStyleChecks()
     {
@@ -169,21 +169,34 @@ internal sealed partial class GuiSuite
     private void CaptureCitationStyle() => Test( "The citation style dialog with a note style preview and its findings renders in each application theme",
         () =>
     {
-        var report = _captureReport ?? throw new InvalidOperationException( "Citation style captures need a capture report." );
         var ( studio, draft ) = OpenCitationStyleBook();
         draft.Discard();
-        foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ) )
+        CaptureDialogInEachTheme<CitationStyleDialog>( studio,
+            "citation-style",
+            "citation-style",
+            dialog =>
         {
-            var ( dialog, closing ) = OpenTextDialog<CitationStyleDialog>( studio, "citation-style" );
             SelectCitationStyle( dialog, "Chicago Manual of Style 18th edition (notes and bibliography)" );
             SelectCitationLocale( dialog, UiText.CitationLocaleSerbianLatin );
             Check( DialogText( dialog, "CitationStylePreviewCitations" ).Length > 0 && DialogText( dialog, "CitationStyleFindings" ).Length > 0,
                 "The capture's preview or findings are empty" );
+        } );
+    } );
+
+    // Issue #392 (record relevant native screenshots), shared with #393: opens a command's dialog in each capture theme, lets
+    // prepare fill it, records it in the capture report and cancels it, then closes the session.
+    private void CaptureDialogInEachTheme<T>( StudioWindow studio, string command, string name, Action<T> prepare ) where T : Window
+    {
+        var report = _captureReport ?? throw new InvalidOperationException( "Dialog captures need a capture report." );
+        foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ) )
+        {
+            var ( dialog, closing ) = OpenTextDialog<T>( studio, command );
+            prepare( dialog );
             Dispatcher.UIThread.RunJobs();
             dialog.UpdateLayout();
-            report.Add( dialog, "citation-style-" + theme, "popup-or-dialog", theme );
+            report.Add( dialog, name + "-" + theme, "popup-or-dialog", theme );
             InvokeTextDialogButton( dialog, UiText.Cancel, closing );
         }
         studio.CloseTestSession();
-    } );
+    }
 }

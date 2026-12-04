@@ -130,6 +130,7 @@ public static class MarkupAttributes
     public const string DataPage = "data-page";
     public const string XmlBase = "xml:base";
     public const string DataBookproofInjected = "data-bookproof-injected";
+    public const string DataBookproofGenerated = "data-bookproof-generated";
     public const string MediaType = "media-type";
     public const string FullPath = "full-path";
     public const string Idref = "idref";
@@ -138,6 +139,16 @@ public static class MarkupAttributes
     public const string Version = "version";
     public const string Poster = "poster";
     public const string Data = "data";
+}
+
+/// <summary>The vocabulary of a generated bibliography: its DPUB-ARIA role, the value that marks it as generated and its CSL classes.</summary>
+public static class BibliographySemantics
+{
+    public const string Role = "doc-bibliography";
+    public const string Generated = "bibliography";
+    public const string SectionClass = "bibliography";
+    public const string BodyClass = "csl-bib-body";
+    public const string EntryClass = "csl-entry";
 }
 
 public static class EpubElements

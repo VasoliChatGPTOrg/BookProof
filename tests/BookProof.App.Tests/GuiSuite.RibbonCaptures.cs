@@ -30,6 +30,7 @@ internal sealed partial class GuiSuite
         CapturePrintPageSetup();
         CaptureProofingFindings();
         CaptureCitationStyle();
+        CaptureBibliography();
         _captureReport.Save();
         return _failed == 0 ? 0 : 1;
     }

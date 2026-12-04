@@ -7143,6 +7143,36 @@ Suggestion: {4}</value>
   <data name="RibbonBibliography" xml:space="preserve">
     <value>Bibliography</value>
   </data>
+  <data name="BibliographyDefaultHeading" xml:space="preserve">
+    <value>Bibliography</value>
+  </data>
+  <data name="BibliographyHeading" xml:space="preserve">
+    <value>Heading</value>
+  </data>
+  <data name="BibliographyIntro" xml:space="preserve">
+    <value>Inserts the bibliography of the records the book cites, rendered in {0}, at the caret in {1} as one undoable edit. Library records that no citation cites are not listed.</value>
+  </data>
+  <data name="BibliographySummary" xml:space="preserve">
+    <value>{0} entries for {1} linked citations.</value>
+  </data>
+  <data name="BibliographyUnresolved" xml:space="preserve">
+    <value>{0} linked citations whose text is no longer in the book are left out.</value>
+  </data>
+  <data name="BibliographyEntries" xml:space="preserve">
+    <value>Entries</value>
+  </data>
+  <data name="BibliographyMoreEntries" xml:space="preserve">
+    <value>… and {0} more entries.</value>
+  </data>
+  <data name="BibliographyInsert" xml:space="preserve">
+    <value>Insert bibliography</value>
+  </data>
+  <data name="BibliographyInserted" xml:space="preserve">
+    <value>Inserted the bibliography of {0} entries in the draft.</value>
+  </data>
+  <data name="BibliographyContextChanged" xml:space="preserve">
+    <value>The document or caret changed while the bibliography dialog was open, so nothing was inserted.</value>
+  </data>
   <data name="RibbonCitationStyle" xml:space="preserve">
     <value>Citation style</value>
   </data>

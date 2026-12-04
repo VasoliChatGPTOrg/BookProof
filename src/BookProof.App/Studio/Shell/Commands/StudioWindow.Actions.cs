@@ -374,6 +374,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "citation-library", BrowseZoteroLibraryAsync, ZoteroLibraryUnavailable );
         _commandRouter.Register( "zotero-connect", ConnectZoteroAsync, () => OperatingSystem.IsBrowser() ? UiText.ZoteroDesktopOnly : null );
         _commandRouter.Register( "citation-style", ChooseCitationStyleAsync, RevisionUnavailable );
+        _commandRouter.Register( InsertBibliographyCommand, InsertBibliographyAsync, InsertBibliographyUnavailable );
         _commandRouter.Register( "accessibility-audit", AuditAccessibilityAsync, RevisionUnavailable );
         _commandRouter.Register( "command-search", () => ShowCommandSearchAsync() );
         _commandRouter.Register( "search-everywhere", () => ShowCommandSearchAsync( SearchCategory.All ) );

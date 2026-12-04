@@ -85,6 +85,7 @@ public sealed partial class StudioWindow
                 "link-citation",
                 "unlink-citations",
                 "edit-citation",
+                "insert-bibliography",
                 "citation-library",
                 "footnote-remove",
                 "table-from-clipboard",

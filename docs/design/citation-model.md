@@ -162,3 +162,24 @@ the selected style and locale, or the first eight library records when nothing i
 findings. Searching, previewing, importing and cancelling change nothing; Use style commits only the setting through
 `EditingSession.ChangeCitations`, as one Undo step that preserves pending drafts. Citation text in the book does not
 change until Refresh applies a style (#394). Bibliography → Settings (`bibliography-settings`) remains a tracked gap.
+
+## Generated bibliography
+
+References → Bibliography (`insert-bibliography`, #393) inserts the bibliography of the records the book actually
+cites at the caret of an editable Revision XHTML document. `BibliographyGeneration.Prepare` renders the
+`CitationScope` in the project style and locale, so library records that no linked citation cites are not listed, a
+citation whose anchor no longer resolves is left out and counted, entries follow the style's bibliography order and
+an entry the style renders empty is left out and reported among the processor's findings. A book without linked
+citations, a style without a bibliography and a bibliography with only empty entries are refused instead of
+inserting an empty section. The dialog previews the entries, the counts and the findings and asks for the heading.
+
+`BibliographyGeneration.Insert` places one `section` (`role="doc-bibliography"`, `class="bibliography"`,
+`data-bookproof-generated="bibliography"`, the rendering's `lang`/`xml:lang`) with an `h2` heading and one
+`p.csl-entry` per entry inside `div.csl-bib-body`, at the caret between blocks or splitting the caret's paragraph as a
+thematic break does. Data text stays escaped, the section and entry IDs never repeat an ID of the document, and an
+entry ID is derived from its record key, so a record keeps its ID when the bibliography is generated again in another
+order. A selection, a caret inside a heading, list, table or inline element, and a document that writes XHTML with a
+namespace prefix are refused. The edit is one draft Undo step through the shared content transform, with the
+stale-caret guard; the Original, the PDF and the citation library are not changed. A book holds one generated
+bibliography: the command refuses a second one in the same document or the book, and a manually written bibliography
+without the marker is never treated as generated. Updating the generated section belongs to Refresh (#394).

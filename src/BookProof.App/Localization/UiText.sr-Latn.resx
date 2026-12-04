@@ -7143,6 +7143,36 @@ Predlog: {4}</value>
   <data name="RibbonBibliography" xml:space="preserve">
     <value>Bibliografija</value>
   </data>
+  <data name="BibliographyDefaultHeading" xml:space="preserve">
+    <value>Literatura</value>
+  </data>
+  <data name="BibliographyHeading" xml:space="preserve">
+    <value>Naslov</value>
+  </data>
+  <data name="BibliographyIntro" xml:space="preserve">
+    <value>Umeće bibliografiju zapisa koje knjiga citira, prikazanu u stilu {0}, na mesto kursora u {1} kao jednu izmenu koja može da se opozove. Zapisi biblioteke koje nijedan citat ne citira nisu navedeni.</value>
+  </data>
+  <data name="BibliographySummary" xml:space="preserve">
+    <value>Broj stavki: {0}; broj povezanih citata: {1}.</value>
+  </data>
+  <data name="BibliographyUnresolved" xml:space="preserve">
+    <value>Izostavljeni su povezani citati čiji tekst više nije u knjizi (broj: {0}).</value>
+  </data>
+  <data name="BibliographyEntries" xml:space="preserve">
+    <value>Stavke</value>
+  </data>
+  <data name="BibliographyMoreEntries" xml:space="preserve">
+    <value>… i još stavki: {0}.</value>
+  </data>
+  <data name="BibliographyInsert" xml:space="preserve">
+    <value>Umetni bibliografiju</value>
+  </data>
+  <data name="BibliographyInserted" xml:space="preserve">
+    <value>Bibliografija je umetnuta u nacrt (broj stavki: {0}).</value>
+  </data>
+  <data name="BibliographyContextChanged" xml:space="preserve">
+    <value>Dokument ili kursor su se promenili dok je dijalog bibliografije bio otvoren, pa ništa nije umetnuto.</value>
+  </data>
   <data name="RibbonCitationStyle" xml:space="preserve">
     <value>Stil citiranja</value>
   </data>
@@ -7234,7 +7264,7 @@ Predlog: {4}</value>
     <value>Projekat nema reference za pregled.</value>
   </data>
   <data name="CitationStylePreviewUnresolved" xml:space="preserve">
-    <value>Izostavljeno je povezanih citata čiji tekst više nije u knjizi: {0}.</value>
+    <value>Izostavljeni su povezani citati čiji tekst više nije u knjizi (broj: {0}).</value>
   </data>
   <data name="CitationStylePreviewBibliography" xml:space="preserve">
     <value>Bibliografija</value>

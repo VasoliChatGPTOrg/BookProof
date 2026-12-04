@@ -1823,6 +1823,33 @@ POSLE
   <data name="CitationStyleUnreadable" xml:space="preserve">
     <value>Uvezeni stil citiranja projekta „{0}“ ne može da se pročita: {1} Izaberite drugi stil; tekst citata u knjizi je nepromenjen.</value>
   </data>
+  <data name="BibliographyHasNoCitations" xml:space="preserve">
+    <value>Knjiga nema povezanih citata čiji je tekst još u knjizi, pa nema šta da se navede. Prvo povežite citate.</value>
+  </data>
+  <data name="BibliographyStyleHasNone" xml:space="preserve">
+    <value>Stil citiranja „{0}“ ne definiše bibliografiju. Izaberite stil sa bibliografijom.</value>
+  </data>
+  <data name="BibliographyIsEmpty" xml:space="preserve">
+    <value>Stil prikazuje svaki citirani zapis kao praznu stavku, pa bibliografija nije umetnuta. Dopunite metapodatke zapisa ili izaberite drugi stil.</value>
+  </data>
+  <data name="BibliographyHeadingInvalid" xml:space="preserve">
+    <value>Unesite naslov bibliografije od najviše {0} znakova.</value>
+  </data>
+  <data name="BibliographyAlreadyInDocument" xml:space="preserve">
+    <value>Ovaj dokument već sadrži generisanu bibliografiju, a knjiga ima samo jednu. Izmenite je ili uklonite pre nego što generišete novu.</value>
+  </data>
+  <data name="BibliographyAlreadyGenerated" xml:space="preserve">
+    <value>Knjiga već sadrži generisanu bibliografiju u {0}, a knjiga ima samo jednu. Izmenite je ili uklonite pre nego što generišete novu.</value>
+  </data>
+  <data name="BibliographyNeedsCaret" xml:space="preserve">
+    <value>Postavite kursor na mesto bibliografije umesto da birate tekst.</value>
+  </data>
+  <data name="BibliographyBelongsBetweenBlocks" xml:space="preserve">
+    <value>Bibliografija ide između blokova ili na granicu pasusa, a ne u naslov, listu, tabelu ili linijski element.</value>
+  </data>
+  <data name="BibliographyNeedsDefaultNamespace" xml:space="preserve">
+    <value>Ovaj dokument piše XHTML sa prefiksom imenskog prostora; bibliografija može da se umetne samo u dokument koji koristi podrazumevani XHTML imenski prostor.</value>
+  </data>
   <data name="CslStyleUnknownMacro" xml:space="preserve">
     <value>Stil citiranja poziva makro „{0}“, koji ne definiše.</value>
   </data>
