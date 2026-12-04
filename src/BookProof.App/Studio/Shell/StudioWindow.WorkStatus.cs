@@ -3,7 +3,7 @@ namespace Vipl.BookProof.App;
 public sealed partial class StudioWindow
 {
     /// <summary>The long operations of this window that the status bar reports and cancels.</summary>
-    internal WorkProgress Work { get; } = new();
+    private WorkProgress Work { get; } = new();
 
     private readonly ProgressBar _workProgressControl = new()
     {
@@ -49,7 +49,7 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>Cancels every running operation; each stops without applying its results, so the workspace keeps what it shows.</summary>
-    internal void CancelRunningWork()
+    private void CancelRunningWork()
     {
         if ( Work.Running.Count == 0 )
             return;

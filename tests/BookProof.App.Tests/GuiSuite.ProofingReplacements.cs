@@ -13,7 +13,7 @@ internal sealed partial class GuiSuite
         SelectFirst();
         var ( stale, pending ) = OpenTextDialog<ProofingReplacementSelectionDialog>( studio, "replace-all-proof" );
         var buffer = studio.Session.Open( BookSide.Revision, "second.xhtml" );
-        var draft = second + "<!-- edited after the preview -->";
+        const string draft = second + "<!-- edited after the preview -->";
         studio.Session.UpdateDraft( buffer, draft );
         InvokeTextDialogButton( stale, UiText.Apply, pending );
         Check( buffer.Draft == draft && studio.GlobalStatus.Text == UiText.ProofingQueueRequiresCheck );

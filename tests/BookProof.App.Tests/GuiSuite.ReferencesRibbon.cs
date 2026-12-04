@@ -398,7 +398,7 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>Runs a command without an implementation and checks that its notice names the command and its issue.</summary>
-    private void ExpectTrackedNotice( StudioWindow studio, string command, string title, int issue )
+    private static void ExpectTrackedNotice( StudioWindow studio, string command, string title, int issue )
     {
         var running = studio.ExecuteAsync( command );
         WaitForUi( () => running.IsCompleted || studio.OwnedWindows.OfType<RibbonNoticeDialog>().Any() );

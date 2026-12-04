@@ -88,7 +88,7 @@ internal sealed partial class CoreSuite
         StyleOptimizationMode mode = StyleOptimizationMode.Conservative, StyleOptimizationScope scope = StyleOptimizationScope.EntireEpub, CharacterTarget? selection = null )
         => session.PreviewStyleOptimizationAsync( new( scope, mode, selection?.Path ?? "a.xhtml", selection ) );
 
-    private async Task CheckRetainedForeignStylesAsync( EditingSession session, StyleOptimizationPreview preview,
+    private static async Task CheckRetainedForeignStylesAsync( EditingSession session, StyleOptimizationPreview preview,
         string path, ImmutableArray<byte> bytes )
     {
         await session.ApplyStyleOptimizationAsync( preview );

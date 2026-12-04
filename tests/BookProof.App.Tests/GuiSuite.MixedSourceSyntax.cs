@@ -64,7 +64,7 @@ internal sealed partial class GuiSuite
         } );
     }
 
-    private void CheckMixedTokens( NativeCodeEditor editor )
+    private static void CheckMixedTokens( NativeCodeEditor editor )
     {
         CheckSourceToken( editor, "embedded comment", "Comment" );
         CheckSourceToken( editor, ".lead", "Class" );
@@ -77,7 +77,7 @@ internal sealed partial class GuiSuite
         CheckSourceToken( editor, "&quot;", "Entity" );
     }
 
-    private void CheckSourceToken( NativeCodeEditor editor, string text, string role, int within = 0 )
+    private static void CheckSourceToken( NativeCodeEditor editor, string text, string role, int within = 0 )
     {
         var start = editor.Text.IndexOf( text, StringComparison.Ordinal );
         Check( start >= 0, text );

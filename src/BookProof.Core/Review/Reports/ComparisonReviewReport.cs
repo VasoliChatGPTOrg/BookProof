@@ -43,7 +43,7 @@ public static class ComparisonReviewReports
     public const string FileExtension = ".json";
 
     /// <summary>Original characters shown on each side of a difference in its context excerpt.</summary>
-    public const int ContextLength = 40;
+    private const int ContextLength = 40;
 
     /// <summary>
     /// The current differences in comparison order with their decisions, followed by the restored identities. A reviewed decision

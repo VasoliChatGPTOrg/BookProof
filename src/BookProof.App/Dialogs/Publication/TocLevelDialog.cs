@@ -3,7 +3,7 @@ namespace Vipl.BookProof.App.Dialogs;
 /// <summary>Chooses the deepest heading level a generated table of contents includes.</summary>
 internal sealed class TocLevelDialog : StudioDialog
 {
-    internal const int DefaultDeepestLevel = 2;
+    private const int DefaultDeepestLevel = 2;
 
     internal TocLevelDialog()
     {

@@ -44,12 +44,12 @@ public sealed partial class TextProjection
     public required IReadOnlyList<ReadingBlock> Blocks { get; init; }
     public required IReadOnlyList<PageMarker> Pages { get; init; }
     public required IReadOnlyList<TextToken> Tokens { get; init; }
-    public IReadOnlyDictionary<string, PageMarker?> ReferencePages { get; init; } = ImmutableDictionary<string, PageMarker?>.Empty;
-    public IReadOnlyDictionary<string, int> ReferencePositions { get; init; } = ImmutableDictionary<string, int>.Empty;
-    public IReadOnlyList<InlineAnnotation> Annotations { get; init; } = [];
+    public IReadOnlyDictionary<string, PageMarker?> ReferencePages { get; private init; } = ImmutableDictionary<string, PageMarker?>.Empty;
+    public IReadOnlyDictionary<string, int> ReferencePositions { get; private init; } = ImmutableDictionary<string, int>.Empty;
+    public IReadOnlyList<InlineAnnotation> Annotations { get; private init; } = [];
 
     /// <summary>Where the running text ends; footnotes projected with it follow.</summary>
-    public int MainTextLength { get; init; }
+    public int MainTextLength { get; private init; }
 
     /// <summary>Words before the compared position in a context.</summary>
     private const int ContextTokens = 5;

@@ -15,7 +15,7 @@ internal sealed partial class GuiSuite
     private static readonly double[] KantReviewShares = [ .25, .75 ];
 
     /// <summary>One corpus book, after checking that it is the #215 file.</summary>
-    private Book LoadKantBook( string directory, string name )
+    private static Book LoadKantBook( string directory, string name )
     {
         var path = Path.Combine( directory, name );
         var expected = KantCorpus.Single( file => file.Name == name ).Sha256;
@@ -43,7 +43,7 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>Marks the changes nearest to each review share Reviewed, verifies each on the shown scan page and returns their fingerprints.</summary>
-    private string[] ReviewKantChanges( StudioWindow studio )
+    private static string[] ReviewKantChanges( StudioWindow studio )
     {
         var changes = KantChanges( studio );
         var list = Find<ListBox>( studio, "StudioChanges" );

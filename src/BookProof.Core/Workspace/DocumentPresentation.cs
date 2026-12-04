@@ -52,7 +52,7 @@ public sealed class DocumentPresentation
     private const int DefaultMargin = 25;
 
     public double Width { get; set; } = DefaultWidth;
-    public double Height { get; set; } = DefaultHeight;
+    public double Height { get; init; } = DefaultHeight;
     public double Top { get; set; } = DefaultMargin;
     public double Bottom { get; set; } = DefaultMargin;
     public double Left { get; set; } = DefaultMargin;

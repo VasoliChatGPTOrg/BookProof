@@ -70,7 +70,7 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
     }
 
-    private ScopedSourcePreviewDialog OpenSourceTransformPreview( StudioWindow studio, Window options, Task operation )
+    private static ScopedSourcePreviewDialog OpenSourceTransformPreview( StudioWindow studio, Window options, Task operation )
     {
         options.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, UiText.Preview ) )
             .RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );

@@ -8,6 +8,8 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // Issue #350: Design renders EPUB SVG images, including inline SVG and SVG cover wrappers, as bounded local
+    // previews; this protects external files, inline paint servers and the raster wrapper.
     private void DesignSvg() => Test( "Design paints external SVG, an inline gradient and an EPUB SVG raster wrapper",
         () =>
     {
@@ -31,7 +33,7 @@ internal sealed partial class GuiSuite
         }
 
         const string chapter = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>SVG</title></head><body><img src='graphics/colored%20shapes.svg' alt='External SVG' style='max-width:60px'/><img src='graphics/cover.svg' alt='Cover SVG'/>";
-        var source = chapter + inline + "<img src='graphics/invalid.svg' alt='Invalid SVG'/></body></html>";
+        const string source = chapter + inline + "<img src='graphics/invalid.svg' alt='Invalid SVG'/></body></html>";
         Pump( book.ReplaceDocumentSourceAsync( "book.xhtml", source ) );
         var snapshot = Snapshot( book );
         var studio = OpenRevision( book );

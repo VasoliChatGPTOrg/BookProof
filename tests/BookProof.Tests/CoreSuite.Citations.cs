@@ -82,6 +82,8 @@ internal sealed partial class CoreSuite
         } );
         await Test( "Invalid citation updates and pending drafts keep the previous library and history", CitationValidation );
         await Test( "Citation ranges follow revision splits, renames, merged content and undo", CitationStructuralEdits );
+        // Issue #383: citations keep stable document anchors; this protects reporting ambiguous and manually changed
+        // ranges without changing the book.
         await Test( "Ambiguous and manually changed citation ranges are reported without changing the book", CitationUnresolved );
     }
 
@@ -261,7 +263,7 @@ internal sealed partial class CoreSuite
     private async Task CitationUnresolved()
     {
         var anchor = CitedWorks().Occurrences.Single().Anchor;
-        var repeated = "<p id='ref'>x" + CitationQuote + CitationQuote + "</p>";
+        const string repeated = "<p id='ref'>x" + CitationQuote + CitationQuote + "</p>";
         var book = await ChapterBook( ( CitationChapter, repeated ), ( "copy.xhtml", CitationParagraph ) );
         var resources = book.Resources.ToDictionary();
         Check( CitationAnchors.Resolve( book, anchor ).Status == CitationAnchorStatus.Ambiguous );

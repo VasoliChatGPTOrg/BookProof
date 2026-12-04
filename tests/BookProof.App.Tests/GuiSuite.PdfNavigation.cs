@@ -24,7 +24,7 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>Focuses the scan and returns the position status it reports.</summary>
-    private string PdfPositionStatus( StudioWindow studio )
+    private static string PdfPositionStatus( StudioWindow studio )
     {
         studio.ActivatePdfSource();
         PumpPosition( studio );
@@ -106,11 +106,13 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        // Issue #125 (FLOW-07): editor page numbers, printed EPUB page labels and PDF page indices stay distinct in
+        // status and navigation; this protects printed Roman pages that have no IDs.
         Test( "Printed EPUB navigation identifies roman pages without IDs separately from editor sheets",
             () =>
         {
             var studio = OpenStudio();
-            var source = "<html><head><title>Printed</title></head><body><h1>Printed pages</h1><p><span role='doc-pagebreak' aria-label='vii'></span>Printed text.</p></body></html>";
+            const string source = "<html><head><title>Printed</title></head><body><h1>Printed pages</h1><p><span role='doc-pagebreak' aria-label='vii'></span>Printed text.</p></body></html>";
             Pump( studio.LoadBookAsync( BookSide.Original, Task.Run( () => Book.LoadBytesAsync( "printed.html", System.Text.Encoding.UTF8.GetBytes( source ) ) ).GetAwaiter().GetResult() ) );
             foreach ( var flow in new[] { "pages", "continuous" } )
             {

@@ -54,7 +54,7 @@ public sealed partial class StudioWindow : Window
     internal StatusAnnouncer Announcer { get; } = new();
 
     internal WorkspaceState State;
-    internal bool Mockup;
+    internal readonly bool Mockup;
     private bool _actionsAttached;
     private readonly StudioRuntime _runtime;
     private readonly WorkspaceFiles _files;
@@ -381,7 +381,7 @@ public sealed partial class StudioWindow : Window
         return tabs;
     }
 
-    private ScrollViewer Paper( bool original, bool entire )
+    private static ScrollViewer Paper( bool original, bool entire )
     {
         var text = new StackPanel
         {
@@ -440,7 +440,7 @@ public sealed partial class StudioWindow : Window
         FontFamily = Serif
     };
 
-    private TextBox CodePreview( bool original = false ) => new TextBox
+    private static TextBox CodePreview( bool original = false ) => new TextBox
     {
         Text = original ? Preview.Source.Replace( Preview.RevisedWord, Preview.OriginalWord ) : Preview.Source,
         IsReadOnly = true,

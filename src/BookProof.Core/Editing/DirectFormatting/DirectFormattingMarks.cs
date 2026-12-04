@@ -23,7 +23,7 @@ public static partial class DirectFormattingMarks
     }
 
     /// <summary>Whether the element itself formats its content directly.</summary>
-    public static bool Formats( IElement element ) => !string.IsNullOrWhiteSpace( element.GetAttribute( MarkupAttributes.Style ) )
+    private static bool Formats( IElement element ) => !string.IsNullOrWhiteSpace( element.GetAttribute( MarkupAttributes.Style ) )
         || ( element.GetAttribute( MarkupAttributes.Class ) ?? "" ).Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries ).Any( DirectClass().IsMatch );
 
     // Generated direct formatting classes share a per-book namespace; named styles use their own class names.

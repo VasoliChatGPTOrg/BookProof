@@ -30,7 +30,7 @@ internal sealed class SourceEditorFeatures : IBackgroundRenderer, IDisposable
     private List<TextAnchor> _collapsed = [];
 
     internal FoldingManager? Manager { get; }
-    internal Task AnalysisTask { get; private set; } = Task.CompletedTask;
+    private Task AnalysisTask { get; set; } = Task.CompletedTask;
 
     internal bool HasCurrentAnalysis => !_disposed && _analysis is not null;
 

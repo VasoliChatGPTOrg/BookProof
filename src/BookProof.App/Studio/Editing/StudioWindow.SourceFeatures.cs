@@ -58,7 +58,7 @@ public sealed partial class StudioWindow
         } );
     }
 
-    internal void UpdateSourceFeatureContext( TextEditor editor )
+    private void UpdateSourceFeatureContext( TextEditor editor )
     {
         if ( !_closed && !_rendering.Suppressed && State.ActivePath is { } path && Views[ State.ActiveSide ].Editors.TryGetValue( path, out var active ) && ReferenceEquals( active, editor ) )
         {
@@ -124,7 +124,7 @@ public sealed partial class StudioWindow
     /// A buffer's findings for its exact draft: those of its live Code editor once analyzed, otherwise its authoritative syntax
     /// diagnostic alone.
     /// </summary>
-    internal ImmutableArray<SourceDiagnostic> CurrentFindings( SourceBuffer buffer )
+    private ImmutableArray<SourceDiagnostic> CurrentFindings( SourceBuffer buffer )
     {
         if ( Views[ buffer.Side ].Editors.TryGetValue( buffer.Path, out var editor ) && SourceMarkers.GetValueOrDefault( editor ) is { Findings: { } findings } && findings.Draft == buffer.Draft )
             return findings.Items;

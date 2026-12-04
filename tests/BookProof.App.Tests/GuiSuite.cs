@@ -340,7 +340,7 @@ internal sealed partial class GuiSuite : IDisposable
 
     T Find<T>( string name ) where T : Control => Find<T>( window, name );
 
-    void Check( bool condition, string message = "Assertion failed" )
+    static void Check( bool condition, string message = "Assertion failed" )
     {
         if ( !condition )
         {
@@ -348,7 +348,7 @@ internal sealed partial class GuiSuite : IDisposable
         }
     }
 
-    IEnumerable<TreeViewItem> TreeNodes( ItemsControl parent )
+    static IEnumerable<TreeViewItem> TreeNodes( ItemsControl parent )
     {
         foreach ( var node in parent.Items.OfType<TreeViewItem>() )
         {
@@ -435,7 +435,7 @@ internal sealed partial class GuiSuite : IDisposable
         return await Book.LoadBytesAsync( book.Name, await book.ExportBytesAsync() );
     } ).GetAwaiter().GetResult();
 
-    void PumpPosition( StudioWindow studio )
+    static void PumpPosition( StudioWindow studio )
     {
         for ( var i = 0; i < 20; i ++ )
         {
@@ -465,13 +465,13 @@ internal sealed partial class GuiSuite : IDisposable
         return scroll.Offset.Y - origin + ( outer ? editor.VerticalOffset : 0 );
     }
 
-    void ScrollSource( AvaloniaEdit.TextEditor editor, double y )
+    static void ScrollSource( AvaloniaEdit.TextEditor editor, double y )
     {
         var ( scroll, origin, _ ) = SourceViewport( editor );
         scroll.Offset = new( scroll.Offset.X, origin + y );
     }
 
-    byte[] PdfPng( int width )
+    static byte[] PdfPng( int width )
     {
         using var bitmap = new SkiaSharp.SKBitmap( width, 40 );
         using var canvas = new SkiaSharp.SKCanvas( bitmap );
@@ -480,7 +480,7 @@ internal sealed partial class GuiSuite : IDisposable
         return encoded.ToArray();
     }
 
-    byte[] PdfColorPng()
+    static byte[] PdfColorPng()
     {
         using var bitmap = new SkiaSharp.SKBitmap( 4, 1 );
         bitmap.SetPixel( 0, 0, SkiaSharp.SKColors.Black );
@@ -491,7 +491,7 @@ internal sealed partial class GuiSuite : IDisposable
         return data.ToArray();
     }
 
-    SkiaSharp.SKColor PdfPixel( Avalonia.Media.Imaging.Bitmap bitmap, int x )
+    static SkiaSharp.SKColor PdfPixel( Avalonia.Media.Imaging.Bitmap bitmap, int x )
     {
         using var stream = new MemoryStream();
         bitmap.Save( stream, Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
@@ -499,7 +499,7 @@ internal sealed partial class GuiSuite : IDisposable
         return decoded.GetPixel( x, 0 );
     }
 
-    void RunFind( StudioWindow studio, string query, int scope )
+    static void RunFind( StudioWindow studio, string query, int scope )
     {
         Execute( studio, "find" );
         Find<ComboBox>( studio, "StudioFindScope" ).SelectedIndex = scope;
@@ -557,7 +557,7 @@ internal sealed partial class GuiSuite : IDisposable
         throw new TimeoutException( "UI task did not complete" );
     }
 
-    void Settle( StudioWindow studio )
+    static void Settle( StudioWindow studio )
     {
         Dispatcher.UIThread.RunJobs();
         Pump( studio.CommandTask );
@@ -567,7 +567,7 @@ internal sealed partial class GuiSuite : IDisposable
         Dispatcher.UIThread.RunJobs();
     }
 
-    void WaitForUi( Func<bool> ready, Func<string>? describeState = null )
+    static void WaitForUi( Func<bool> ready, Func<string>? describeState = null )
     {
         var watch = System.Diagnostics.Stopwatch.StartNew();
         while ( !ready() && watch.Elapsed < TimeSpan.FromSeconds( 20 ) )

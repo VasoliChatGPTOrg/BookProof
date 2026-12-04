@@ -24,7 +24,7 @@ public sealed record SourceSearchResult( IReadOnlyList<SourceSearchMatch> Matche
 
 public static partial class SourceSearch
 {
-    public const int DefaultMatchLimit = 1000;
+    private const int DefaultMatchLimit = 1000;
     private const int ExcerptLead = 30;
     private const int RawExcerptLength = 100;
 

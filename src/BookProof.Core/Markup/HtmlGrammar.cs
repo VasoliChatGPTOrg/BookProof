@@ -64,7 +64,7 @@ public static class HtmlGrammar
 
     public static FrozenSet<string> PhrasingParents { get; } = Set( [ .. Phrasing, .. Paragraphs, .. FlowContainers, HtmlTags.Body, HtmlTags.Main, HtmlTags.TableCell, HtmlTags.TableHeader ] );
     public static FrozenSet<string> ProjectionBlocks { get; } = Set( [ .. Paragraphs, .. FlowContainers, HtmlTags.Preformatted, HtmlTags.TableRow ] );
-    public static FrozenSet<string> RestrictedCompletions { get; } = Set( [
+    private static FrozenSet<string> RestrictedCompletions { get; } = Set( [
         HtmlTags.Html,
         HtmlTags.Head,
         HtmlTags.Body,

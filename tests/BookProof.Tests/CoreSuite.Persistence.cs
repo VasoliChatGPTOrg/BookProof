@@ -291,7 +291,7 @@ internal sealed partial class CoreSuite
             async () =>
         {
             Encoding.RegisterProvider( CodePagesEncodingProvider.Instance );
-            var original = "<html><head><meta charset='windows-1250'/></head><body><p>Old text.</p></body></html>";
+            const string original = "<html><head><meta charset='windows-1250'/></head><body><p>Old text.</p></body></html>";
             var bytes = Encoding.GetEncoding( 1250 ).GetBytes( original );
             var book = await Book.LoadBytesAsync( "legacy.html", bytes );
             var projection = TextProjection.Build( book, new CompareOptions() );
@@ -637,6 +637,9 @@ internal sealed partial class CoreSuite
             book.Resources.Remove( "OPS/strange-image" );
             Check( book.FindResource( "OPS/strange-image" ) is null );
         } );
+        // Introduced by commit 7000b5e6 ("Keep file format and markup syntax vocabulary in Core/Markup"); no issue is
+        // recorded for it. It protects the rule in AGENTS.md that one owner in Core/Markup supplies media types, text
+        // resources and CSS references.
         await Test( "Format vocabulary infers media types text resources XML markers and CSS references from one owner",
             async () =>
         {
@@ -664,13 +667,15 @@ internal sealed partial class CoreSuite
             }
             Check( rejected, "A non-HTML standalone extension was accepted" );
 
-            var source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>T</title></head><body><!-- <p id='x'> --><![CDATA[<p id='x'>]]><?note <p id='x'> ?><p id='x'>Text</p></body></html>";
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>T</title></head><body><!-- <p id='x'> --><![CDATA[<p id='x'>]]><?note <p id='x'> ?><p id='x'>Text</p></body></html>";
             var target = SourceNavigation.FindId( source, "x" );
             Check( target == new SourceSpan( source.LastIndexOf( "<p id='x'>", StringComparison.Ordinal ), "<p id='x'>".Length ), "Comment, CDATA or processing instruction markers hid the element: " + target );
-            var css = "@import \"base.css\";\np { background: url(paper.png) }";
+            const string css = "@import \"base.css\";\np { background: url(paper.png) }";
             Check( SourceNavigation.ReferenceAt( css, css.IndexOf( "base", StringComparison.Ordinal ) + 1, css: true ).Value == "base.css" );
             Check( SourceNavigation.ReferenceAt( css, css.IndexOf( "paper", StringComparison.Ordinal ) + 1, css: true ).Value == "paper.png" );
         } );
+        // Introduced by commit 3f7c027b ("Route every remaining visible caption through a localization catalog"); no
+        // issue is recorded for it. It protects captions from the domain catalog while report fields stay invariant.
         await Test( "Core captions shown on the desktop use the domain catalog while report fields stay invariant",
             async () =>
         {
@@ -698,7 +703,7 @@ internal sealed partial class CoreSuite
             Check( xml.Pairs.Count > 0 && xml.Pairs.All( pair => pair.Kind == SourceBracketKind.XmlTag ) );
             var css = SourceLayout.Analyze( ".a {\n  color: red;\n}\n", true );
             Check( css.Pairs.All( pair => pair.Kind == SourceBracketKind.CssDelimiter ) && css.Folds.Single().Label == ErrorText.CssBlockFold );
-            var import = "@import \"base.css\";\np { background: url(paper.png) }";
+            const string import = "@import \"base.css\";\np { background: url(paper.png) }";
             Check( SourceNavigation.ReferenceAt( import, import.IndexOf( "base", StringComparison.Ordinal ) + 1, css: true ).Kind == "@import" );
             Check( SourceNavigation.ReferenceAt( import, import.IndexOf( "paper", StringComparison.Ordinal ) + 1, css: true ).Kind == "url" );
 

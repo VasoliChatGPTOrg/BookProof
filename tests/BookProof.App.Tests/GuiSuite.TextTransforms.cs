@@ -163,7 +163,7 @@ internal sealed partial class GuiSuite
         }
     }
 
-    private ProofingDiagnostic[] ReadProofingCandidates( StudioWindow studio, string command = "proof-check" )
+    private static ProofingDiagnostic[] ReadProofingCandidates( StudioWindow studio, string command = "proof-check" )
     {
         var ( dialog, check ) = OpenTextDialog<ProofingResultsDialog>( studio, command );
         var candidates = ReadProofingCandidates( dialog );
@@ -421,7 +421,7 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
     }
 
-    private ( T Dialog, Task Operation ) OpenTextDialog<T>( StudioWindow studio, string command ) where T : Window
+    private static ( T Dialog, Task Operation ) OpenTextDialog<T>( StudioWindow studio, string command ) where T : Window
     {
         var operation = studio.ExecuteAsync( command );
         WaitForUi( () => studio.OwnedWindows.OfType<T>().Any() || operation.IsCompleted );

@@ -64,11 +64,13 @@ internal sealed partial class CoreSuite
             return Task.CompletedTask;
         } );
 
+        // Issue #14 (EDIT-02): inline formatting behaves consistently for mixed selections; this protects formatting
+        // across paragraph text, namespace prefixes and the draft history entry.
         await Test( "Inline formatting crosses paragraph text preserves namespace prefixes and stays in draft history",
             async () =>
         {
             var book = await Sample( "revision.epub" );
-            var source = "<h:html xmlns:h='http://www.w3.org/1999/xhtml'><h:head><h:title>Test</h:title></h:head><h:body><h:p id='a'>First</h:p><!-- exact --><h:p id='b'>Second</h:p></h:body></h:html>";
+            const string source = "<h:html xmlns:h='http://www.w3.org/1999/xhtml'><h:head><h:title>Test</h:title></h:head><h:body><h:p id='a'>First</h:p><!-- exact --><h:p id='b'>Second</h:p></h:body></h:html>";
             await book.ReplaceDocumentSourceAsync( "book.xhtml", source );
             var session = new EditingSession();
             session.SetBook( BookSide.Revision, book );

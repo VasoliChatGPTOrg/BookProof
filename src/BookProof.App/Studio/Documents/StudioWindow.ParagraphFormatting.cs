@@ -9,7 +9,7 @@ public sealed partial class StudioWindow
         var formatting = ParagraphFormatting.Read( model, State.ViewFor( selection.Side, selection.Path ).Selection, selection.Index );
         // One paragraph has one cascade to explain; several only say where their values differ.
         ImmutableArray<CssPropertyInspection> cascade = formatting.Count == 1 ? CssInspection.Inspect( model, inspected, selection.Path ) : [];
-        var characters = formatting.Count == 1 ? WithAuthoredFontSize( model, inspected, cascade ) : null;
+        var characters = formatting.Count == 1 ? WithAuthoredFontSize( inspected, cascade ) : null;
         _inspectedCharacters = characters;
         string? Shown( string property ) => characters is not null ? characters.GetValueOrDefault( property ) : formatting.Count > 1 && formatting.Values[ property ] is { Mixed: false } value ? value.Value : null;
         ShowSelectionCharacters( Session.BookFor( selection.Side ), Shown( CssProperties.FontFamily ), Shown( CssProperties.FontSize ) );
@@ -55,9 +55,9 @@ public sealed partial class StudioWindow
     /// unit, so the size choice shows 1.1em instead of the pixels it computes to and a step continues on that unit's
     /// ladder; an inherited size stays computed.
     /// </summary>
-    private static IReadOnlyDictionary<string, string> WithAuthoredFontSize( DesignDocument model, IElement inspected, ImmutableArray<CssPropertyInspection> cascade )
+    private static IReadOnlyDictionary<string, string> WithAuthoredFontSize( IElement inspected, ImmutableArray<CssPropertyInspection> cascade )
     {
-        var computed = model.Formatting( inspected );
+        var computed = DesignDocument.Formatting( inspected );
         var size = cascade.FirstOrDefault( property => property.Property == CssProperties.FontSize );
         if ( size is not { InheritedFrom: null, Specified: { Length: > 0 } authored } )
             return computed;

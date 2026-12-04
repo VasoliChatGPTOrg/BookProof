@@ -10,13 +10,13 @@ namespace Vipl.BookProof.App.Tests;
 /// </summary>
 internal static class GuiBaselineComparison
 {
-    internal const string ReportName = "comparison.json";
+    private const string ReportName = "comparison.json";
 
     /// <summary>A channel may drift by this much before a pixel counts as different; antialiasing varies below it.</summary>
-    internal const int ChannelTolerance = 24;
+    private const int ChannelTolerance = 24;
 
     /// <summary>The share of differing pixels a capture may have and still match its baseline.</summary>
-    internal const double DifferingPixelLimit = 0.001;
+    private const double DifferingPixelLimit = 0.001;
 
     private static readonly SKColor DifferenceMark = new( 255, 0, 255 );
     private static readonly JsonSerializerOptions Indented = new()

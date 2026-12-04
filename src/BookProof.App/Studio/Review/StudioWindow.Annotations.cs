@@ -11,7 +11,7 @@ namespace Vipl.BookProof.App;
 /// </summary>
 public sealed partial class StudioWindow
 {
-    internal const string AnnotationsPane = "annotations";
+    private const string AnnotationsPane = "annotations";
 
     /// <summary>How far one margin command widens or narrows the note margins.</summary>
     private const double AnnotationMarginStep = 40;
@@ -20,7 +20,7 @@ public sealed partial class StudioWindow
     private ListBox? _annotationList;
     private TextBox? _annotationFilter;
 
-    internal ReadingAnnotation? SelectedAnnotation => ( _annotationList?.SelectedItem as ViewChoice<ReadingAnnotation> )?.Value;
+    private ReadingAnnotation? SelectedAnnotation => ( _annotationList?.SelectedItem as ViewChoice<ReadingAnnotation> )?.Value;
 
     private void RegisterAnnotationCommands()
     {

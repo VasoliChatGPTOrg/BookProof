@@ -205,7 +205,7 @@ internal sealed partial class CoreSuite
         } );
     }
 
-    private async Task<EditingSession> NoteSession( string? markup = null )
+    private static async Task<EditingSession> NoteSession( string? markup = null )
     {
         var session = await SourceSession();
         var book = session.Project.After!;

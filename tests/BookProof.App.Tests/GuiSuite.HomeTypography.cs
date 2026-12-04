@@ -15,13 +15,13 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>Opens a text choice command and returns its choices with the pending operation.</summary>
-    private ( TextChoiceDialog Dialog, ComboBox Choices, Task Operation ) OpenTextChoices( StudioWindow studio, string command )
+    private static ( TextChoiceDialog Dialog, ComboBox Choices, Task Operation ) OpenTextChoices( StudioWindow studio, string command )
     {
         var ( dialog, operation ) = OpenTextDialog<TextChoiceDialog>( studio, command );
         return ( dialog, dialog.GetVisualDescendants().OfType<ComboBox>().Single(), operation );
     }
 
-    private void InsertTextChoice( StudioWindow studio, string command, int index )
+    private static void InsertTextChoice( StudioWindow studio, string command, int index )
     {
         var ( dialog, choices, operation ) = OpenTextChoices( studio, command );
         choices.SelectedIndex = index;
@@ -35,7 +35,7 @@ internal sealed partial class GuiSuite
         return paragraph.Value == text && paragraph.Elements().Single().Value == inner;
     }
 
-    private void UndoRestores( StudioWindow studio, Func<bool> restored, string message )
+    private static void UndoRestores( StudioWindow studio, Func<bool> restored, string message )
     {
         Execute( studio, "undo" );
         Check( restored(), message );

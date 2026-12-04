@@ -92,7 +92,7 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
     }
 
-    private void SelectCharacterText( StudioWindow studio, string view, string id, string word, int anchor, int active )
+    private static void SelectCharacterText( StudioWindow studio, string view, string id, string word, int anchor, int active )
     {
         if ( view == "view-code" )
         {

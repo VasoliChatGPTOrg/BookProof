@@ -4,10 +4,12 @@ internal sealed partial class CoreSuite
 {
     private async Task PasteEditing()
     {
+        // Issue #22 (EDIT-11): paste sanitizes clipboard content without executing it; this protects semantic
+        // formatting and safe links while scripts, objects, events, CSS and imported IDs are discarded.
         await Test( "Clipboard HTML keeps semantic formatting and safe links while discarding scripts objects events CSS and imported IDs",
             () =>
         {
-            var html = "Version:1.0\r\n<html><body><!--StartFragment-->" +
+            const string html = "Version:1.0\r\n<html><body><!--StartFragment-->" +
                 "<p id='copied' onclick='run()'><b style='color:red'>Bold</b> <i>italic</i> <a href='https://example.org/?a=1&amp;b=2' onmouseover='run()'>safe</a>" +
                 "<a href='javascript:run()'>unsafe</a><a href='file:///tmp/book'>file</a><a href='#copied'>local</a><img src='https://example.org/image' alt='image text'/></p>" +
                 "<script>executable</script><style>css text</style><iframe src='https://example.org/'>frame text</iframe><object>object text</object>" +

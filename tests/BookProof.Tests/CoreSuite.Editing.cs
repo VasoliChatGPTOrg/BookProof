@@ -62,10 +62,13 @@ internal sealed partial class CoreSuite
             }
             Check( resourceRejected );
         } );
+        // Introduced by commit 7f799be3 ("Add downloadable desktop builds and tabbed EPUB source workspace"); no issue
+        // is recorded for it. It protects outline offsets that point at their own tags with duplicate headings and CRLF
+        // line ends.
         await Test( "Source outline offsets target tags, including duplicate headings and CRLF",
             () =>
         {
-            var source = "<!-- <h1>Fake</h1> -->\r\n<html><body><h1>Ćirilica</h1>\r\n<h1>Ćirilica</h1><p id='p2' title='a > b'>Text</p></body></html>";
+            const string source = "<!-- <h1>Fake</h1> -->\r\n<html><body><h1>Ćirilica</h1>\r\n<h1>Ćirilica</h1><p id='p2' title='a > b'>Text</p></body></html>";
             var outline = Book.GetSourceOutline( source );
             Check( outline.Count == 3 );
             Check( outline[ 0 ].Offset == source.IndexOf( "<h1>Ćirilica", StringComparison.Ordinal ) );
@@ -261,7 +264,7 @@ internal sealed partial class CoreSuite
             Check( cssBuffer.Draft.Contains( "font-size: 1.1em;" ), "Open stylesheet source stayed stale after Modify style" );
             var reloaded = await Book.LoadBytesAsync( "export.epub", await session.Project.After!.ExportBytesAsync() );
             Check( imported.SequenceEqual( reloaded.Resources[ "OPS/Styles/bookproof.css" ] ) );
-            var path = "OPS/Styles/bookproof-1.css";
+            const string path = "OPS/Styles/bookproof-1.css";
             Check( reloaded.Resources.ContainsKey( path ) );
             var css = Encoding.UTF8.GetString( reloaded.Resources[ path ].AsSpan() );
             var parsed = new AngleSharp.Css.Parser.CssParser().ParseStyleSheet( css );
@@ -360,6 +363,8 @@ internal sealed partial class CoreSuite
             book.Resources[ path ] = [ .. damaged ];
             Check( BookStyles.Catalog( book ).Any( item => item.Id == BookStyles.BodyId ) && book.Resources[ path ].SequenceEqual( damaged ) );
         } );
+        // Issue #90 (EDIT-01): paragraph styles apply semantically; this protects the inline semantics inside a
+        // restyled paragraph and a single generated rule per named style.
         await Test( "Paragraph styles preserve inline semantics and generate each named rule once",
             async () =>
         {
@@ -396,13 +401,15 @@ internal sealed partial class CoreSuite
             Check( result.Descendants().Single( e => ( string? ) e.Attribute( "id" ) == "cell" ).Elements().Single().Name.LocalName == "blockquote" );
             using var design = new DesignDocument( buffer.Draft, session.Project.After, buffer.Path );
             Check( design.Blocks.Count == 3, "List/table containers were rendered twice" );
-            Check( design.Formatting( design.Blocks[ 1 ] ).GetValueOrDefault( "font-weight" ) is "bold" or "700" );
+            Check( DesignDocument.Formatting( design.Blocks[ 1 ] ).GetValueOrDefault( "font-weight" ) is "bold" or "700" );
             Check( !design.Source.Contains( "data-bookproof-injected" ) );
         } );
+        // Issue #90 (EDIT-01): paragraph styles apply only to editable revision content; this protects the refusal of
+        // originals and stale drafts and the exact source ranges a selection maps to.
         await Test( "Paragraph style selection rejects originals and stale drafts and maps exact source ranges",
             async () =>
         {
-            var source = "<html xmlns='http://www.w3.org/1999/xhtml'>\r\n<head><title>Title</title></head><body>\r\n<p>First <em>sample</em></p>\r\n<p>Second</p></body></html>";
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml'>\r\n<head><title>Title</title></head><body>\r\n<p>First <em>sample</em></p>\r\n<p>Second</p></body></html>";
             using ( var design = new DesignDocument( source ) )
             {
                 Check( design.BlockAtSourceOffset( source.IndexOf( "sample", StringComparison.Ordinal ) ) == 0 );
@@ -477,6 +484,9 @@ internal sealed partial class CoreSuite
             Check( !buffer.Draft.Contains( created.ClassName, StringComparison.Ordinal ) && buffer.Draft.Contains( "bp-body", StringComparison.Ordinal ),
                 "Replacing a created style left its managed class behind" );
         } );
+        // Introduced by commit 0bd75a6d ("Preserve imported style specificity and migrate named CSS catalogs safely");
+        // no issue is recorded for it. It protects the specificity of imported styles and the migration of legacy
+        // catalogs.
         await Test( "Imported paragraph styles keep common CSS specificity and legacy catalogs migrate safely",
             async () =>
         {
@@ -492,7 +502,7 @@ internal sealed partial class CoreSuite
             await session.ModifyStyleAsync( imported );
             using ( var design = new DesignDocument( session.Project.After!.GetDocumentSource( "book.xhtml" ), session.Project.After, "book.xhtml" ) )
             {
-                Check( design.Formatting( design.Blocks[ 0 ] )[ "font-size" ] == "24px", "The original p.class rule overrode the edited style" );
+                Check( DesignDocument.Formatting( design.Blocks[ 0 ] )[ "font-size" ] == "24px", "The original p.class rule overrode the edited style" );
             }
 
             Check( session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "font-size: 12px" ), "Imported CSS was rewritten" );

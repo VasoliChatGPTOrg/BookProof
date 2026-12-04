@@ -19,7 +19,7 @@ internal static partial class UiText
 
     internal static string Caption( BookSide side ) => side == BookSide.Original ? Original : Revision;
 
-    internal static string Caption( EditorView view ) => view switch
+    private static string Caption( EditorView view ) => view switch
     {
         EditorView.Code => Code,
         EditorView.Split => Split,
@@ -43,7 +43,7 @@ internal static partial class UiText
     };
 
     /// <summary>A language's name in that language, so a reader can find their own language in any interface language.</summary>
-    internal static string Caption( InterfaceLanguage language ) => language switch
+    private static string Caption( InterfaceLanguage language ) => language switch
     {
         InterfaceLanguage.English => EnglishLanguageName,
         InterfaceLanguage.Serbian => SerbianLanguageName,

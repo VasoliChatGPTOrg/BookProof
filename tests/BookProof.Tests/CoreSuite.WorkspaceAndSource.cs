@@ -407,6 +407,80 @@ internal sealed partial class CoreSuite
                 File.Delete( path );
             }
         } );
+        // Issue #502 (TD-55): saved docking and layout members are init-only, set by initializers and the project reader;
+        // this protects saved panes, tool selections and a layout preset that reopen with their values, and a null pane
+        // map that reopens with default docking and the invalid workspace warning while the project file stays unchanged.
+        await Test( "Saved docking panes tool selections and layout presets reopen through init-only members and a null pane map is reported",
+            async () =>
+        {
+            var docking = WorkspaceDockingState.Normalize( null );
+            docking.Panes[ WorkspaceDockingState.FindPane ] = new()
+            {
+                Region = ToolDockRegion.Left,
+                Order = 3,
+                Pinned = true,
+                Bounds = new()
+                {
+                    HasPosition = true,
+                    X = 120,
+                    Width = 600,
+                    Height = 400,
+                    Scale = 1.5
+                }
+            };
+            docking.Selected[ ToolDockRegion.Left ] = WorkspaceDockingState.FindPane;
+            var state = new WorkspaceState
+            {
+                Docking = docking
+            };
+            state.LayoutPresets[ WorkspaceLayoutKind.Edit ] = new()
+            {
+                InspectorPinned = true,
+                RibbonCollapsed = true,
+                RibbonTab = StudioRibbonTab.Styles,
+                ThreeWayWeights = [ .5, .25, .25 ],
+                Docking = docking,
+                Tools = new()
+                {
+                    BottomVisible = false,
+                    NavigatorTab = NavigatorTool.Book,
+                    InspectorTab = InspectorTab.Css
+                },
+                Sources =
+                {
+                    [ BookSide.Revision ] = new()
+                    {
+                        Stacked = true,
+                        SplitRatio = .7
+                    }
+                }
+            };
+            var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
+            try
+            {
+                await new ReviewProject
+                {
+                    Workspace = state
+                }.SaveAsync( path );
+                var loaded = await ReviewProject.LoadAsync( path );
+                Check( loaded.LoadWarnings.Count == 0 && loaded.Workspace.Docking is { } reopened
+                    && reopened.Panes[ WorkspaceDockingState.FindPane ] is { Region: ToolDockRegion.Left, Order: 3, Hidden: false, Pinned: true, Bounds: { HasPosition: true, X: 120, Width: 600, Height: 400, Scale: 1.5 } }
+                    && reopened.Selected[ ToolDockRegion.Left ] == WorkspaceDockingState.FindPane,
+                    "The saved docking did not reopen" );
+                var preset = loaded.Workspace.LayoutPresets[ WorkspaceLayoutKind.Edit ];
+                Check( preset is { InspectorPinned: true, RibbonCollapsed: true, RibbonTab: StudioRibbonTab.Styles, Tools: { BottomVisible: false, NavigatorTab: NavigatorTool.Book, InspectorTab: InspectorTab.Css } }
+                    && preset.ThreeWayWeights.SequenceEqual( [ .5, .25, .25 ] ) && preset.Sources[ BookSide.Revision ] is { Stacked: true, SplitRatio: .7 }
+                    && preset.Docking?.Panes[ WorkspaceDockingState.FindPane ].Pinned == true,
+                    "The saved layout preset did not reopen" );
+
+                var damaged = await ReopenWithInvalidWorkspace( path, workspace => workspace[ "Docking" ]![ "Panes" ] = null );
+                Check( damaged.Workspace.Docking is null, "A null pane map was restored instead of reported" );
+            }
+            finally
+            {
+                File.Delete( path );
+            }
+        } );
 
         await Test( "Explicit empty document lists preserve closed views while retaining resources and inactive editor context",
             async () =>
@@ -763,16 +837,19 @@ internal sealed partial class CoreSuite
             Check( ReferenceEquals( culture, System.Globalization.CultureInfo.CurrentCulture ) && ReferenceEquals( ui, System.Globalization.CultureInfo.CurrentUICulture ) );
             return Task.CompletedTask;
         } );
+        // Issue #176 (EDIT-14): element language changes only the element; this protects IDs, references, comments,
+        // bytes and an exact Unicode selection while the inherited language is kept.
         await Test( "Element language patches preserve IDs references comments bytes and exact Unicode selection while retaining inherited language",
             () =>
         {
-            var source = "<h:html xmlns:h='http://www.w3.org/1999/xhtml' lang='en' xml:lang='en'>\r\n<h:head/><h:body><h:p id='p' class='body-text' lang = 'de' xml:lang=\"de\"><h:span id='s'>word 😀 &amp; text</h:span><h:a href='#s'>back</h:a></h:p><!-- <fake lang='pl'/> --></h:body></h:html>";
-            var offset = source.IndexOf( "😀", StringComparison.Ordinal );
-            var target = SourceLanguage.Describe( source, offset + 2, offset );
+            const string source = "<h:html xmlns:h='http://www.w3.org/1999/xhtml' lang='en' xml:lang='en'>\r\n<h:head/><h:body><h:p id='p' class='body-text' lang = 'de' xml:lang=\"de\"><h:span id='s'>word 😀 &amp; text</h:span><h:a href='#s'>back</h:a></h:p><!-- <fake lang='pl'/> --></h:body></h:html>";
+            const string emoji = "😀";
+            var offset = source.IndexOf( emoji, StringComparison.Ordinal );
+            var target = SourceLanguage.Describe( source, offset + emoji.Length, offset );
             Check( target.Name == "h:span" && target.Id == "s" && target.Language is null && target.InheritedLanguage == "de" && !target.Document && target.Line == 2 );
             var preview = SourceLanguage.Preview( source, target, new( LanguageMode.Tag, "SR-latn" ), new() );
-            var opening = "<h:span id='s' lang=\"sr-Latn\" xml:lang=\"sr-Latn\">";
-            Check( preview.After == source.Replace( "<h:span id='s'>", opening ) && preview.Changes.Count == 1 && preview.After.Substring( preview.MapOffset( offset ), 2 ) == "😀" );
+            const string opening = "<h:span id='s' lang=\"sr-Latn\" xml:lang=\"sr-Latn\">";
+            Check( preview.After == source.Replace( "<h:span id='s'>", opening ) && preview.Changes.Count == 1 && preview.After.Substring( preview.MapOffset( offset ), emoji.Length ) == emoji );
             var changed = SourceLanguage.Describe( preview.After, preview.MapOffset( offset ), preview.MapOffset( offset ) );
             Check( changed.Language == "sr-Latn" && changed.XmlLanguage == "sr-Latn" && changed.InheritedLanguage == "de" );
             var inherited = SourceLanguage.Preview( preview.After, changed, new( LanguageMode.Inherit ), new() );
@@ -782,10 +859,12 @@ internal sealed partial class CoreSuite
             Check( !json.RootElement.TryGetProperty( "Source", out _ ) );
             return Task.CompletedTask;
         } );
+        // Issue #176 (EDIT-14): document language changes only its scope; this protects child overrides, the active
+        // profile and the stale-source guards for unknown and inherited languages.
         await Test( "Document unknown and inherit language scopes preserve child overrides and active profile and stale-source guards",
             () =>
         {
-            var source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en' xml:lang='en'><head/><body><p id='p' lang='de' xml:lang='de'>text</p><img id='image' src='image.png' alt='Image'/></body></html>";
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en' xml:lang='en'><head/><body><p id='p' lang='de' xml:lang='de'>text</p><img id='image' src='image.png' alt='Image'/></body></html>";
             var root = SourceLanguage.Describe( source, 0, 0, true );
             var preview = SourceLanguage.Preview( source, root, new( LanguageMode.Tag, "sr-cYRL" ), new() );
             var xml = XDocument.Parse( preview.After );
@@ -824,22 +903,15 @@ internal sealed partial class CoreSuite
             Check( rejected );
             var unchanged = SourceLanguage.Preview( source, root, new( LanguageMode.Tag, "en" ), new() );
             Check( unchanged.Changes.Count == 0 && unchanged.After == source );
-            var canceled = false;
-            try
-            {
-                SourceLanguage.Describe( source, 0, 0, ct: new CancellationToken( true ) );
-            }
-            catch ( OperationCanceledException )
-            {
-                canceled = true;
-            }
-            Check( canceled );
+            Canceled( () => SourceLanguage.Describe( source, 0, 0, ct: new CancellationToken( true ) ) );
             return Task.CompletedTask;
         } );
+        // Issue #173 (CODE-02): the source editor folds and matches tags; this protects multiline XML folds and paired
+        // names through quotes, namespaces, comments and CRLF.
         await Test( "Source layout maps multiline XML folds and exact paired names through quotes namespaces comments and CRLF",
             () =>
         {
-            var text = "<r xmlns:q='urn:q'>\r\n<q:p a='>'>\n<!-- <fake/> -->text<![CDATA[<fake>]]></q:p>\r<x/>\n</r>";
+            const string text = "<r xmlns:q='urn:q'>\r\n<q:p a='>'>\n<!-- <fake/> -->text<![CDATA[<fake>]]></q:p>\r<x/>\n</r>";
             var result = SourceLayout.Analyze( text );
             Check( result.Folds.Count == 2 && result.Pairs.Count == 2 && !result.Truncated );
             var start = text.IndexOf( "<q:p", StringComparison.Ordinal ) + 1;
@@ -860,10 +932,12 @@ internal sealed partial class CoreSuite
             Check( rejected );
             return Task.CompletedTask;
         } );
+        // Issue #173 (CODE-02): the source editor matches brackets; this protects CSS delimiters that ignore escaped
+        // text, comments, strings and URL payloads and never pair mismatched brackets.
         await Test( "Source layout CSS delimiters exclude escaped text comments strings and URL payloads and avoid mismatched pairs",
             () =>
         {
-            var css = "/* { ignored } */\n.x {\n content:'{} [()]';\n color:rgb(1,2,3);\n &[data='('] { x:y; }\n background:url(images/a{b}[c].png);\n escaped\\{name:1;\n}";
+            const string css = "/* { ignored } */\n.x {\n content:'{} [()]';\n color:rgb(1,2,3);\n &[data='('] { x:y; }\n background:url(images/a{b}[c].png);\n escaped\\{name:1;\n}";
             var result = SourceLayout.Analyze( css, true );
             Check( result.Pairs.Count == 5 && result.Folds.Count == 1, "CSS pairs: " + result.Pairs.Count );
             var start = css.IndexOf( ".x {", StringComparison.Ordinal ) + 3;
@@ -877,22 +951,15 @@ internal sealed partial class CoreSuite
             Check( result.MatchAt( url ) == new SourceSpan( css.IndexOf( ");", url, StringComparison.Ordinal ), 1 ) );
             return Task.CompletedTask;
         } );
+        // Issue #173 (CODE-02): Code and Split keep resource-local folding, guide, indentation and word-wrap preferences;
+        // this protects bounded fold storage, cancellation and the preferences restored from saved and older workspaces.
         await Test( "Source layout bounds region storage cancels work and restores resource-local editing preferences",
             async () =>
         {
             var large = "<r>" + string.Concat( Enumerable.Repeat( "<p>\ntext\n</p>", SourceLayout.MaximumRegions + 5 ) ) + "</r>";
             var result = SourceLayout.Analyze( large );
             Check( result.Truncated && result.Folds.Count == SourceLayout.MaximumRegions && result.Pairs.Count == SourceLayout.MaximumRegions );
-            var canceled = false;
-            try
-            {
-                SourceLayout.Analyze( large, ct: new CancellationToken( true ) );
-            }
-            catch ( OperationCanceledException )
-            {
-                canceled = true;
-            }
-            Check( canceled );
+            Canceled( () => SourceLayout.Analyze( large, ct: new CancellationToken( true ) ) );
             var book = await Sample( "revision.epub" );
             var state = new WorkspaceState();
             var view = state.ViewFor( BookSide.Revision, "book.xhtml" );
@@ -1217,7 +1284,8 @@ internal sealed partial class CoreSuite
         // Issue #498 (TD-51): saved workspaces are read against their nullable annotations. Optional members default, an
         // unreadable list entry is dropped alone, and a required member that is null makes the workspace settings invalid
         // without changing the saved bytes. Issue #512 (TD-65): RewriteWorkspace rewrites the manifest through the
-        // asynchronous RewriteProjectJson fixture.
+        // asynchronous RewriteProjectJson fixture. Issue #502 (TD-55): ReopenWithInvalidWorkspace owns the invalid
+        // settings check that the saved docking check shares.
         await Test( "A saved workspace that omits optional members restores their defaults, drops only unreadable entries and is invalid when a member its annotation requires is null",
             async () =>
         {
@@ -1265,24 +1333,21 @@ internal sealed partial class CoreSuite
                     && loaded.Workspace.Annotations.IsEmpty && loaded.Workspace.TypographyCorrections is { Language: "" } && loaded.Reviewed.Contains( "kept" ),
                     "Omitted optional members or unreadable entries changed the restored workspace: " + string.Join( "; ", loaded.LoadWarnings ) );
 
-                var bytes = await RewriteWorkspace( path, workspace => workspace[ "OpenDocuments" ] = null );
-                loaded = await ReviewProject.LoadAsync( path );
-                Check( loaded.LoadWarnings.Contains( Vipl.BookProof.Core.Localization.ErrorText.InvalidWorkspaceSettings ) && loaded.Workspace.Bookmarks.Count == 0 && loaded.After is not null
-                    && loaded.Reviewed.Contains( "kept" ) && ( await File.ReadAllBytesAsync( path ) ).SequenceEqual( bytes ),
-                    "A null member the annotation requires was restored instead of reported" );
+                loaded = await ReopenWithInvalidWorkspace( path, workspace => workspace[ "OpenDocuments" ] = null );
+                Check( loaded.Workspace.Bookmarks.Count == 0 && loaded.After is not null && loaded.Reviewed.Contains( "kept" ),
+                    "Invalid workspace settings kept their bookmarks or lost the book and its review decisions" );
             }
             finally
             {
                 File.Delete( path );
             }
-
-            static Task<byte[]> RewriteWorkspace( string path, Action<System.Text.Json.Nodes.JsonObject> change ) =>
-                RewriteProjectJson( path, node => change( node[ "Workspace" ]!.AsObject() ) );
         } );
+        // Issue #170 (CODE-08): the source editor goes to a line and a matching tag; this protects exact lines, Unicode
+        // and paired XML tags without modifying the source.
         await Test( "Source navigation resolves exact lines Unicode and paired XML tags without modifying source",
             () =>
         {
-            var text = "<r>\r\n<p title='>'>😀<b>text</b></p>\r<x/>\n</r>";
+            const string text = "<r>\r\n<p title='>'>😀<b>text</b></p>\r<x/>\n</r>";
             Check( SourceNavigation.AtLine( text, 2, 1 ).Offset == 5 );
             Check( SourceNavigation.AtLine( text, 2, 15 ).Column == 14, "Caret must not split an emoji scalar" );
             Check( SourceNavigation.AtLine( text, 3 ).Offset == text.IndexOf( "<x/>", StringComparison.Ordinal ) );
@@ -1311,7 +1376,7 @@ internal sealed partial class CoreSuite
             Check( SourceNavigation.MatchingTag( text, close ).Range == new SourceSpan( open, text.IndexOf( "😀", StringComparison.Ordinal ) - open ) );
             var empty = SourceNavigation.MatchingTag( text, text.IndexOf( "<x/>", StringComparison.Ordinal ) );
             Check( empty.Empty && text.Substring( empty.Range.Offset, empty.Range.Length ) == "<x/>" );
-            var nested = "<q:r xmlns:q='urn:test'><!-- <bad/> --><![CDATA[<bad/>]]><q:r>x</q:r></q:r>";
+            const string nested = "<q:r xmlns:q='urn:test'><!-- <bad/> --><![CDATA[<bad/>]]><q:r>x</q:r></q:r>";
             var target = SourceNavigation.MatchingTag( nested, nested.IndexOf( ">x<", StringComparison.Ordinal ) + 1 );
             Check( target.Name == "q:r" && nested.Substring( target.Range.Offset, target.Range.Length ) == "</q:r>" );
             var invalid = false;
@@ -1324,27 +1389,20 @@ internal sealed partial class CoreSuite
                 invalid = true;
             }
             Check( invalid );
-            var canceled = false;
-            try
-            {
-                SourceNavigation.MatchingTag( text, 0, new CancellationToken( true ) );
-            }
-            catch ( OperationCanceledException )
-            {
-                canceled = true;
-            }
-            Check( canceled );
+            Canceled( () => SourceNavigation.MatchingTag( text, 0, new CancellationToken( true ) ) );
             return Task.CompletedTask;
         } );
+        // Issue #170 (CODE-08): the source editor navigates to referenced resources; this protects parsed XML, HTML and
+        // CSS references instead of lookalikes in comments or strings.
         await Test( "Source navigation parses XML HTML and CSS references rather than comment or string lookalikes",
             () =>
         {
-            var xml = "<r>\r\n<a href = 'next.xhtml?x=1&amp;y=2#n' title='>'>go</a><!-- href='fake' --></r>";
+            const string xml = "<r>\r\n<a href = 'next.xhtml?x=1&amp;y=2#n' title='>'>go</a><!-- href='fake' --></r>";
             var link = SourceNavigation.ReferenceAt( xml, xml.IndexOf( "next", StringComparison.Ordinal ) );
             Check( link.Value == "next.xhtml?x=1&y=2#n" && xml.Substring( link.Range.Offset, link.Range.Length ) == "next.xhtml?x=1&amp;y=2#n" );
-            var html = "<HTML><body><A HREF=next.xhtml#p>next<script>const x=\"href='fake'\";</script>";
+            const string html = "<HTML><body><A HREF=next.xhtml#p>next<script>const x=\"href='fake'\";</script>";
             Check( SourceNavigation.ReferenceAt( html, html.IndexOf( "next.xhtml", StringComparison.Ordinal ), html: true ).Value == "next.xhtml#p" );
-            var css = "/* url(fake) */ a{content:'url(fake)';background:url( '../images/a b.png' )} @import \"theme.css\";";
+            const string css = "/* url(fake) */ a{content:'url(fake)';background:url( '../images/a b.png' )} @import \"theme.css\";";
             Check( SourceNavigation.ReferenceAt( css, css.IndexOf( "../images", StringComparison.Ordinal ), css: true ).Value == "../images/a b.png" );
             Check( SourceNavigation.ReferenceAt( css, css.IndexOf( "theme.css", StringComparison.Ordinal ), css: true ).Value == "theme.css" );
             foreach ( var tuple in new[]
@@ -1369,6 +1427,8 @@ internal sealed partial class CoreSuite
             }
             return Task.CompletedTask;
         } );
+        // Issue #170 (CODE-08): navigation goes to referenced resources across tabs; this protects targets limited to
+        // loaded book resources and unambiguous current IDs.
         await Test( "Source navigation resolves only loaded book resources and unambiguous current IDs",
             async () =>
         {
@@ -1402,7 +1462,7 @@ internal sealed partial class CoreSuite
                 }
                 Check( rejected, value );
             }
-            var text = "<r>\r\n<p id='a b' title='>'>Text</p></r>";
+            const string text = "<r>\r\n<p id='a b' title='>'>Text</p></r>";
             var range = SourceNavigation.FindId( text, "a b" );
             Check( text.Substring( range.Offset, range.Length ) == "<p id='a b' title='>'>" );
             Check( SourceNavigation.FindId( "<HTML><P ID=foo>hello", "foo", html: true ).Offset == 6 );
@@ -1448,5 +1508,22 @@ internal sealed partial class CoreSuite
         await Test( "Inline tag boundaries do not split words", async () => Check( Compare( await Html( "<p>filo<i>zofija</i></p>" ), await Html( "<p>filozofija</p>" ) ).Changes.Count == 0 ) );
         await Test( "NFC and decomposed Unicode compare equal", async () => Check( Compare( await Html( "<p>c\u0301</p>" ), await Html( "<p>ć</p>" ) ).Changes.Count == 0 ) );
         await Test( "NBSP, wrapping and ordinary spaces compare equal", async () => Check( Compare( await Html( "<p>Ovo&nbsp;je\n tekst.</p>" ), await Html( "<p>Ovo je tekst.</p>" ) ).Changes.Count == 0 ) );
+    }
+
+    /// <summary>Rewrites the workspace of the project saved at <paramref name="path"/> and returns the bytes of the rewritten file.</summary>
+    private static Task<byte[]> RewriteWorkspace( string path, Action<System.Text.Json.Nodes.JsonObject> change ) =>
+        RewriteProjectJson( path, node => change( node[ "Workspace" ]!.AsObject() ) );
+
+    /// <summary>
+    /// Reopens the project saved at <paramref name="path"/> after <paramref name="damage"/> changed its workspace, checking that the
+    /// project reports invalid workspace settings and needs a compatibility copy while the damaged file keeps its bytes.
+    /// </summary>
+    private static async Task<ReviewProject> ReopenWithInvalidWorkspace( string path, Action<System.Text.Json.Nodes.JsonObject> damage )
+    {
+        var bytes = await RewriteWorkspace( path, damage );
+        var loaded = await ReviewProject.LoadAsync( path );
+        Check( loaded.LoadWarnings.Contains( Vipl.BookProof.Core.Localization.ErrorText.InvalidWorkspaceSettings ) && loaded.RequiresCompatibilityCopy
+            && ( await File.ReadAllBytesAsync( path ) ).SequenceEqual( bytes ), "Damaged workspace settings were restored instead of reported" );
+        return loaded;
     }
 }

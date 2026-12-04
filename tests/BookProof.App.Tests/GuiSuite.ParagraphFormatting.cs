@@ -86,6 +86,8 @@ internal sealed partial class GuiSuite
 
     private void RelativeLengthChecks()
     {
+        // Issue #213: viewport, font-relative and percentage lengths terminated Design and the Style inspector; this
+        // protects Design and the Paragraph Inspector following Design and Code selections in a book that uses them.
         Test( "Design renders and the Paragraph Inspector follows Design and Code selections in a book whose CSS uses viewport, font-relative and percentage lengths",
             () =>
         {
@@ -109,12 +111,12 @@ internal sealed partial class GuiSuite
     private Book ParagraphFormattingBook()
     {
         var book = Sample( "revision.epub" );
-        var source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Layout</title><style>p{text-align:right;margin-right:20px;text-indent:8px;margin-top:4px;margin-bottom:9px;} #a{margin-left:12px;line-height:1.75;} #b{margin-left:24px;line-height:2;} em{line-height:3;}</style></head><body><p id='a'><em>Alpha</em> paragraph</p><p id='b'>Beta paragraph</p></body></html>";
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Layout</title><style>p{text-align:right;margin-right:20px;text-indent:8px;margin-top:4px;margin-bottom:9px;} #a{margin-left:12px;line-height:1.75;} #b{margin-left:24px;line-height:2;} em{line-height:3;}</style></head><body><p id='a'><em>Alpha</em> paragraph</p><p id='b'>Beta paragraph</p></body></html>";
         Pump( book.ReplaceDocumentSourceAsync( "book.xhtml", source ) );
         return book;
     }
 
-    private void CheckParagraphValues( StudioWindow studio, string left, string lineHeight )
+    private static void CheckParagraphValues( StudioWindow studio, string left, string lineHeight )
     {
         var expected = new Dictionary<string, string>
         {

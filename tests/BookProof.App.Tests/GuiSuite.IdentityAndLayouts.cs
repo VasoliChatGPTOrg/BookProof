@@ -220,13 +220,15 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        // Issue #181 (DIFF-14): comparison decorations stay apart from source and semantic formatting and are never
+        // written as book markup; this protects that separation through source formatting, Save and EPUB export.
         Test( "Comparison decorations remain view-only through source formatting semantic author markup Save and EPUB export",
             () =>
         {
             var studio = OpenStudio();
             var before = NavigationBook();
             var after = NavigationBook();
-            var author = "<p  id = 'author-underline' style = 'text-decoration: underline'>Author underline <s>author strike</s> <strong>author emphasis</strong></p>";
+            const string author = "<p  id = 'author-underline' style = 'text-decoration: underline'>Author underline <s>author strike</s> <strong>author emphasis</strong></p>";
             var first = before.GetDocumentSource( "book.xhtml" ).Replace( "</body>", author + "</body>" );
             var second = first.Replace( "judgement of taste", "judgment of taste" );
             Pump( before.ReplaceDocumentSourceAsync( "book.xhtml", first ) );

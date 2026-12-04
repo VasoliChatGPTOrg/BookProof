@@ -39,7 +39,7 @@ internal sealed partial class GuiSuite
         } );
     }
 
-    private void CheckLanguageFinding( StudioWindow studio, string source, ProofingDiagnosticKind kind, string language, string original, string replacement,
+    private static void CheckLanguageFinding( StudioWindow studio, string source, ProofingDiagnosticKind kind, string language, string original, string replacement,
         string unsupported )
     {
         var commandName = kind == ProofingDiagnosticKind.Grammar ? "grammar" : "spelling";

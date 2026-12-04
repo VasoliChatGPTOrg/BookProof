@@ -7,7 +7,7 @@ public static class EpubFormat
 {
     public const string Extension = ".epub";
     public const string HtmlExtension = ".html";
-    public const string LegacyHtmlExtension = ".htm";
+    private const string LegacyHtmlExtension = ".htm";
     public const string XhtmlExtension = ".xhtml";
     internal const string CssExtension = ".css";
     internal const string SvgExtension = ".svg";
@@ -23,13 +23,13 @@ public static class EpubFormat
     public const string Xhtml = "application/xhtml+xml";
     internal const string Css = "text/css";
     internal const string Svg = "image/svg+xml";
-    internal const string Xml = "application/xml";
+    private const string Xml = "application/xml";
     internal const string Json = "application/json";
     internal const string Utf8Parameter = "; charset=utf-8";
     internal const string ImageMediaPrefix = "image/";
     internal const string FontMediaPrefix = "font/";
-    internal const string TextMediaPrefix = "text/";
-    internal const string XmlMediaSuffix = "+xml";
+    private const string TextMediaPrefix = "text/";
+    private const string XmlMediaSuffix = "+xml";
     private const string OctetStream = "application/octet-stream";
 
     /// <summary>Resolves book-relative links without contacting a network resource.</summary>

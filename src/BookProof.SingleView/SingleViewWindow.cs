@@ -14,7 +14,7 @@ namespace Vipl.BookProof.App;
 /// </summary>
 public class Window : ContentControl
 {
-    public static readonly StyledProperty<string?> TitleProperty = AvaloniaProperty.Register<Window, string?>( nameof( Title ) );
+    private static readonly StyledProperty<string?> TitleProperty = AvaloniaProperty.Register<Window, string?>( nameof( Title ) );
 
     private static readonly ControlTheme Surface = new( typeof( Window ) )
     {
@@ -56,7 +56,7 @@ public class Window : ContentControl
     public string? Title
     {
         get => GetValue( TitleProperty );
-        set => SetValue( TitleProperty, value );
+        init => SetValue( TitleProperty, value );
     }
 
     public Window? Owner { get; private set; }
@@ -67,7 +67,7 @@ public class Window : ContentControl
     public bool ShowInTaskbar { get; set; } = true;
     public bool Topmost { get; set; }
     public WindowStartupLocation WindowStartupLocation { get; set; }
-    public WindowState WindowState { get; set; }
+    protected WindowState WindowState { get; set; }
     public WindowDecorations WindowDecorations { get; set; }
     public bool ExtendClientAreaToDecorationsHint { get; set; }
     public double ExtendClientAreaTitleBarHeightHint { get; set; }
@@ -80,9 +80,9 @@ public class Window : ContentControl
 
     public SingleViewScreens Screens => new( this );
 
-    public IClipboard? Clipboard => TopLevel.GetTopLevel( this )?.Clipboard;
+    protected IClipboard? Clipboard => TopLevel.GetTopLevel( this )?.Clipboard;
 
-    public IStorageProvider StorageProvider => TopLevel.GetTopLevel( this )?.StorageProvider
+    protected IStorageProvider StorageProvider => TopLevel.GetTopLevel( this )?.StorageProvider
         ?? throw new InvalidOperationException( "The window is not attached to a view with file access." );
 
     public event EventHandler? Opened;
@@ -168,7 +168,7 @@ public sealed class WindowClosingEventArgs : EventArgs
 {
     public bool Cancel { get; set; }
 
-    public bool IsProgrammatic => true;
+    public static bool IsProgrammatic => true;
 }
 
 /// <summary>The one view stands in for the screen that floating tool panels must stay within.</summary>

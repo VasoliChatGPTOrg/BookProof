@@ -8,7 +8,7 @@ namespace Vipl.BookProof.App.Dialogs.References;
 internal sealed class ZoteroLibraryDialog : StudioDialog, IDisposable
 {
     /// <summary>How long typing must pause before the library is searched.</summary>
-    internal static readonly TimeSpan SearchDelay = TimeSpan.FromMilliseconds( 250 );
+    private static readonly TimeSpan SearchDelay = TimeSpan.FromMilliseconds( 250 );
 
     private readonly ReferenceLibraryReader _reader;
     private readonly IReadOnlySet<BibliographicKey> _inProject;

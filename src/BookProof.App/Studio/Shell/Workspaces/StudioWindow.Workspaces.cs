@@ -25,7 +25,7 @@ public sealed partial class StudioWindow
     /// <summary>The open workspace's definition: its work mode and the ribbons it offers.</summary>
     private WorkspaceDescriptor ActiveWorkspace => _customDescriptor ?? WorkspaceCatalog.For( State.ActiveWorkspace );
 
-    internal static string WorkspaceTitle( WorkspaceKind kind ) => kind switch
+    private static string WorkspaceTitle( WorkspaceKind kind ) => kind switch
     {
         WorkspaceKind.Compare => UiText.WorkspaceCompareTitle,
         WorkspaceKind.Reading => UiText.WorkspaceReadingTitle,

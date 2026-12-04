@@ -5,7 +5,7 @@ namespace Vipl.BookProof.Tests;
 internal sealed partial class CoreSuite
 {
     /// <summary>The observations between two one-chapter books whose texts match, after checking that no editable text hunk appeared.</summary>
-    private async Task<ImmutableArray<ComparisonObservation>> MatchedTextObservations( string before, string after, string unchangedMessage )
+    private static async Task<ImmutableArray<ComparisonObservation>> MatchedTextObservations( string before, string after, string unchangedMessage )
     {
         var comparison = ComparisonEngine.Compare( await ChapterBook( ( "chapter.xhtml", before ) ), await ChapterBook( ( "chapter.xhtml", after ) ), new() );
         Check( comparison.Changes.Count == 0, unchangedMessage );
@@ -13,7 +13,7 @@ internal sealed partial class CoreSuite
     }
 
     /// <summary>Checks that matched text crosses exactly one paragraph break, observed as the expected merge or split and never as the other.</summary>
-    private void CheckParagraphBreak( ImmutableArray<ComparisonObservation> rows, ChangeEvidence expected )
+    private static void CheckParagraphBreak( ImmutableArray<ComparisonObservation> rows, ChangeEvidence expected )
     {
         var other = expected == ChangeEvidence.ParagraphMerged ? ChangeEvidence.ParagraphSplit : ChangeEvidence.ParagraphMerged;
         Check( rows.Count( row => row.Evidence == expected ) == 1 && rows.All( row => row.Evidence != other ), $"The matched paragraph break was not observed as {expected}" );

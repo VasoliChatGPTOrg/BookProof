@@ -20,7 +20,7 @@ internal sealed class AccessibilityFindingsDialog : FindingNavigationDialog<Acce
         finding.Path,
         finding.Evidence );
 
-    internal static string RuleText( AccessibilityRule rule ) => rule switch
+    private static string RuleText( AccessibilityRule rule ) => rule switch
     {
         AccessibilityRule.MissingBookLanguage => UiText.AccessibilityMissingBookLanguage,
         AccessibilityRule.MissingDocumentLanguage => UiText.AccessibilityMissingDocumentLanguage,

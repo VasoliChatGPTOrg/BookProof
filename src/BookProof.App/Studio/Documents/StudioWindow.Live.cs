@@ -47,7 +47,7 @@ public sealed partial class StudioWindow
     /// comparison decisions go with it, and the workspace switches to the layout the remaining sources support. The file
     /// the book was loaded from is not touched.
     /// </summary>
-    internal async Task RemoveBookAsync( BookSide side )
+    private async Task RemoveBookAsync( BookSide side )
     {
         if ( Session.BookFor( side ) is not { } book )
             return;

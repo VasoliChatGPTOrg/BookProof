@@ -103,6 +103,6 @@ public sealed partial class ReviewProject
         public CitationLibrary Citations { get; init; } = new();
 
         [ JsonExtensionData ]
-        public Dictionary<string, JsonElement>? AdditionalSettings { get; set; }
+        public Dictionary<string, JsonElement>? AdditionalSettings { get; init; }
     }
 }

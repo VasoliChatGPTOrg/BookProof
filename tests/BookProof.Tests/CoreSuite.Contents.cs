@@ -34,6 +34,8 @@ internal sealed partial class CoreSuite
 
     private async Task ReadingContents()
     {
+        // Issue #365: Contents navigation is distinct from Resources; this protects following the table of contents
+        // into the book and the fallback to spine headings with stable anchors.
         await Test( "Reading contents follow the table of contents into the book and fall back to spine headings with stable anchors",
             async () =>
         {
@@ -45,19 +47,19 @@ internal sealed partial class CoreSuite
                 "The table of contents was not read as reading contents: " + string.Join( "; ", listed ) );
 
             // Without a table of contents the spine documents speak through their headings; other resources are not contents.
-            var landmarksOnly = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>N</title></head><body><nav epub:type='landmarks'><ol><li><a href='a.xhtml'>Start</a></li></ol></nav></body></html>";
+            const string landmarksOnly = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>N</title></head><body><nav epub:type='landmarks'><ol><li><a href='a.xhtml'>Start</a></li></ol></nav></body></html>";
             var book = await ContentsBook( landmarksOnly );
             var headings = BookContents.Read( book );
             Check( Lists( headings, ( "A", "a.xhtml", null, 0 ), ( "B", "b.xhtml", null, 0 ), ( "Section", "b.xhtml", "section", 1 ) ) && headings.All( entry => entry.SourceOffset is not null ) && headings.All( entry => entry.Path != "extra.xhtml" ),
                 "Spine headings were not read as reading contents: " + string.Join( "; ", headings ) );
 
             // Equal heading names stay apart by their position, and a draft preview replaces the committed document.
-            var draft = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title></head><body><h1>Same</h1><p>One</p><h1>Same</h1><p>no heading text follows</p><h2> </h2></body></html>";
+            const string draft = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title></head><body><h1>Same</h1><p>One</p><h1>Same</h1><p>no heading text follows</p><h2> </h2></body></html>";
             var drafted = BookContents.Read( book, path => path == "a.xhtml" ? draft : book.GetDocumentSource( path ) );
             var same = drafted.Where( entry => entry.Path == "a.xhtml" ).ToArray();
             Check( same.Length == 2 && same.All( entry => entry.Label == "Same" ) && same[ 0 ].SourceOffset < same[ 1 ].SourceOffset, "Equal headings of a draft were merged or an empty heading was listed" );
 
-            var plain = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title></head><body><p>Text only</p></body></html>";
+            const string plain = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title></head><body><p>Text only</p></body></html>";
             var unnamed = BookContents.Read( book, path => path == "a.xhtml" ? plain : book.GetDocumentSource( path ) );
             Check( unnamed[ 0 ] is { Label: "a.xhtml", Path: "a.xhtml", ElementId: null, Depth: 0, SourceOffset: null }, "A document without headings is not listed by its file name" );
         } );
@@ -205,6 +207,8 @@ internal sealed partial class CoreSuite
             Check( TableOfContents.Read( session.Project.After! ).Entries[ 0 ].Label == "Renamed", "An unrelated change was blocked by an existing problem" );
         } );
 
+        // Issue #436: the reading contents filter with ancestors, show the path to an entry, mark missing targets and
+        // keep a back and forward history; this protects those behaviours and the bound on the history.
         await Test( "Contents navigation filters with ancestors, names the path to an entry, finds the entry being read, marks missing targets and keeps a bounded back and forward history",
             async () =>
         {
@@ -225,7 +229,7 @@ internal sealed partial class CoreSuite
             Check( Vipl.BookProof.Core.ContentsNavigation.MissingAnchors( BookContents.Read( broken ), broken.GetDocumentSource ).SequenceEqual( [ 1 ] ), "A missing target element is not reported" );
 
             // Without a table of contents the place inside a document selects the heading it stands under.
-            var landmarksOnly = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>N</title></head><body><nav epub:type='landmarks'><ol><li><a href='a.xhtml'>Start</a></li></ol></nav></body></html>";
+            const string landmarksOnly = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>N</title></head><body><nav epub:type='landmarks'><ol><li><a href='a.xhtml'>Start</a></li></ol></nav></body></html>";
             var unlisted = await ContentsBook( landmarksOnly );
             var headings = BookContents.Read( unlisted );
             Check( !BookContents.Listed( unlisted ), "Headings are reported as a table of contents" );
@@ -251,6 +255,8 @@ internal sealed partial class CoreSuite
             Check( history.Count == 0 && history.Current is null && !history.CanGoBack, "Clear left places" );
         } );
 
+        // Issue #435: source pages come from the EPUB page list and the page markers in reading order with the book's
+        // own labels; this protects Roman and repeated labels, entries that lead nowhere and locating a reading place.
         await Test( "Source pages come from the page list and the page markers in reading order, keep Roman and repeated labels, count entries that lead nowhere and locate a reading place",
             async () =>
         {
@@ -272,7 +278,7 @@ internal sealed partial class CoreSuite
                 "The page list was not read in reading order: " + string.Join( "; ", set.Pages ) + " unresolved " + set.Unresolved );
 
             // Markers the list does not name are pages too, with their own labels; a marker inside a paragraph keeps its exact place.
-            var marked = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>A</title></head><body><h1>A</h1>"
+            const string marked = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>A</title></head><body><h1>A</h1>"
                 + "<p id='detail'>Detail <span epub:type='pagebreak' role='doc-pagebreak' id='p13' aria-label='xii'></span>continues <span role='doc-pagebreak' title='15'></span>here</p></body></html>";
             var drafted = SourcePages.Read( book, path => path == "a.xhtml" ? marked : book.GetDocumentSource( path ) );
             Check( drafted.Pages.Select( page => page.Label ).SequenceEqual( [ "xii", "xii", "15", "12" ] ) && drafted.Pages[ 1 ].Offset == marked.IndexOf( "<span epub", StringComparison.Ordinal )

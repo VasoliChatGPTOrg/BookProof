@@ -18,7 +18,7 @@ public sealed record InspectionRow( string Category, string Name, string Value, 
         _ => FindingLevel.Suggestion
     };
 
-    internal InspectionRule? Rule { get; init; }
+    internal InspectionRule? Rule { get; private init; }
     internal string? LocalizedName { get; init; }
     internal string? LocalizedValue { get; init; }
     internal string? LocalizedDetail { get; init; }

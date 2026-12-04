@@ -17,7 +17,7 @@ internal readonly record struct TokenRegion( int Before, int BeforeCount, int Af
 /// </summary>
 internal static class AnchoredTokenDiff
 {
-    internal const int ExactDiffMaximumTokens = 4000;
+    private const int ExactDiffMaximumTokens = 4000;
 
     /// <summary>
     /// The hunks of a token region in order. Regions above <see cref="ExactDiffMaximumTokens"/> are split at tokens that occur

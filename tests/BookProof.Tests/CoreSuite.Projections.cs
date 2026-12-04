@@ -250,10 +250,12 @@ internal sealed partial class CoreSuite
             var p = TextProjection.Build( a, new CompareOptions( Scope: TextScope.Footnotes ) );
             Check( p.PageAt( 1 )?.Label == "5" );
         } );
+        // Introduced with the imported source in commit f19c93bd ("Import BookProof source from supplied archive"); no
+        // issue is recorded for it. It protects reporting a moved page marker when the surrounding text is identical.
         await Test( "Moving a page marker is reported even with identical text",
             async () =>
         {
-            var marker = "<a id='p1' role='doc-pagebreak' aria-label='1'></a>";
+            const string marker = "<a id='p1' role='doc-pagebreak' aria-label='1'></a>";
             var a = await Html( "<p>one " + marker + "two three four five six seven eight nine ten eleven twelve</p>" );
             var b = await Html( "<p>one two three four five six seven " + marker + "eight nine ten eleven twelve</p>" );
             Check( Compare( a, b ).Changes.Count == 0 );

@@ -5,7 +5,7 @@ public sealed record SelectedCssValue( string? Value, bool Mixed );
 /// <summary>Computed author formatting shared by all paragraphs in the current text selection.</summary>
 public sealed record ParagraphFormatting( int Count, ImmutableDictionary<string, SelectedCssValue> Values )
 {
-    public static ImmutableArray<string> Properties { get; } =
+    private static ImmutableArray<string> Properties { get; } =
     [
         CssProperties.FontFamily, CssProperties.FontSize, CssProperties.LineHeight, CssProperties.TextAlign,
         CssProperties.MarginLeft, CssProperties.MarginRight, CssProperties.TextIndent,
@@ -15,7 +15,7 @@ public sealed record ParagraphFormatting( int Count, ImmutableDictionary<string,
     public static ParagraphFormatting Read( DesignDocument model, DocumentSelection? selection, int fallback = - 1 )
     {
         var indices = model.SelectedBlockIndices( selection, fallback );
-        var formatting = indices.Select( index => model.Formatting( model.Blocks[ index ] ) ).ToArray();
+        var formatting = indices.Select( index => DesignDocument.Formatting( model.Blocks[ index ] ) ).ToArray();
         var values = Properties.ToImmutableDictionary( property => property,
             property =>
         {

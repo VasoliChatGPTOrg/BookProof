@@ -87,11 +87,13 @@ internal sealed partial class CoreSuite
             return Task.CompletedTask;
         } );
 
+        // Issue #268: Insert offers a thematic break at a block boundary; this protects splitting paragraph text with
+        // attributes and IDs kept on one side and the refusal inside headings, lists and inline formatting.
         await Test( "A thematic break splits paragraph text keeping attributes and IDs on one side, goes between blocks and refuses headings, lists and inline formatting",
             () =>
         {
             const string head = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Breaks</title></head><body>";
-            var source = head + "<p id='first' class='prose'>Before break after.</p><h1>Title</h1><ul><li>Item</li></ul><p>A <em>marked</em> word.</p></body></html>";
+            const string source = head + "<p id='first' class='prose'>Before break after.</p><h1>Title</h1><ul><li>Item</li></ul><p>A <em>marked</em> word.</p></body></html>";
             var caret = source.IndexOf( " after", StringComparison.Ordinal );
             var split = SourceBreaks.InsertThematicBreak( source, caret, caret );
             Check( split.Text.Contains( "<p id='first' class='prose'>Before break</p><hr/><p class='prose'> after.</p>", StringComparison.Ordinal ) && split.Text[ split.Active .. ].StartsWith( "<p class='prose'> after", StringComparison.Ordinal ),
@@ -156,6 +158,8 @@ internal sealed partial class CoreSuite
             Check( targets.Suggestions( "one.xhtml" ).Contains( "#mark" ), "The link picker did not offer the anchor" );
         } );
 
+        // Issue #271: a new page marker proposes the next printed page label; this protects Arabic width, Roman case
+        // and labels for which nothing is proposed.
         await Test( "The next printed page label follows the preceding marker: Arabic keeps its width, Roman its case, other labels propose nothing",
             () =>
         {
@@ -163,8 +167,8 @@ internal sealed partial class CoreSuite
                 && PageLabels.Next( "Plate" ) is null && PageLabels.Next( "iiii" ) is null && PageLabels.Next( "Xi" ) is null,
                 "A next page label was wrong" );
             const string head = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>P</title></head><body>";
-            var earlier = head + "<p><span epub:type='pagebreak' role='doc-pagebreak' id='p1' aria-label='xii'></span>Earlier.</p></body></html>";
-            var current = head + "<p>Start <span epub:type='pagebreak' role='doc-pagebreak' id='p2' aria-label='41'></span>then.</p></body></html>";
+            const string earlier = head + "<p><span epub:type='pagebreak' role='doc-pagebreak' id='p1' aria-label='xii'></span>Earlier.</p></body></html>";
+            const string current = head + "<p>Start <span epub:type='pagebreak' role='doc-pagebreak' id='p2' aria-label='41'></span>then.</p></body></html>";
             var caret = current.IndexOf( "Start", StringComparison.Ordinal );
             var fromEarlier = PageLabels.Suggest( [ earlier ], current, caret );
             var fromCurrent = PageLabels.Suggest( [ earlier ], current, current.IndexOf( "then", StringComparison.Ordinal ) );

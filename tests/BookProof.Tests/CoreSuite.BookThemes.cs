@@ -2,7 +2,7 @@ namespace Vipl.BookProof.Tests;
 
 internal sealed partial class CoreSuite
 {
-    private async Task BookStyleRefusedAsync( EditingSession session, Func<Task> operation )
+    private static async Task BookStyleRefusedAsync( EditingSession session, Func<Task> operation )
     {
         var book = session.Project.After!;
         var bytes = await HistoryResourcesAsync( book );

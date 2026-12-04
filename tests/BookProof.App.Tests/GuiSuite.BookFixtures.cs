@@ -89,7 +89,7 @@ internal sealed partial class GuiSuite
     /// Runs a navigation command and checks the element it is at and the status it reports: the start of the status
     /// after a move, the whole status when the command has nowhere to go.
     /// </summary>
-    private void NavigateTo( StudioWindow studio, string command, string path, string id, string status, bool stays = false )
+    private static void NavigateTo( StudioWindow studio, string command, string path, string id, string status, bool stays = false )
     {
         Execute( studio, command );
         var reported = studio.GlobalStatus.Text ?? "";
@@ -106,7 +106,7 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>Types into the revision's first document in Code before a marker and returns the resulting draft.</summary>
-    private string DraftBefore( StudioWindow studio, string marker, string typed )
+    private static string DraftBefore( StudioWindow studio, string marker, string typed )
     {
         var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", marker, 0 );
         code.Document.Insert( code.CaretOffset, typed );
@@ -148,7 +148,7 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>Runs Undo, checks that the Revision's book.xhtml is <paramref name="before"/> again and closes the session.</summary>
-    private void UndoRestoresBook( StudioWindow studio, string before, string message )
+    private static void UndoRestoresBook( StudioWindow studio, string before, string message )
     {
         Execute( studio, "undo" );
         Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == before, message );
@@ -171,14 +171,14 @@ internal sealed partial class GuiSuite
         return OpenRevision( book );
     }
 
-    private void CheckTwoChapterSources( StudioWindow studio, string first, string second )
+    private static void CheckTwoChapterSources( StudioWindow studio, string first, string second )
     {
         var book = studio.Session.Project.After!;
         Check( book.GetDocumentSource( "book.xhtml" ) == first );
         Check( book.GetDocumentSource( "second.xhtml" ) == second );
     }
 
-    private void UndoRestoresChapter( StudioWindow studio, string expected )
+    private static void UndoRestoresChapter( StudioWindow studio, string expected )
     {
         Execute( studio, "undo" );
         Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == expected );
@@ -305,7 +305,7 @@ internal sealed partial class GuiSuite
         return ( buffer, editor, buffer.Draft );
     }
 
-    private void PlaceLinkBookCaret( StudioWindow studio, string mode, int offset )
+    private static void PlaceLinkBookCaret( StudioWindow studio, string mode, int offset )
     {
         Execute( studio, mode );
         if ( mode == "view-code" )

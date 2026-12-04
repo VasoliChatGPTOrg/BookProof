@@ -26,7 +26,7 @@ public sealed record TextChange( int Number, int BeforeStart, int BeforeLength, 
 
     public ChangeAssessment Assessment => ChangeAssessment.Describe( this );
 
-    public string Summary => $"{Number:000} · {Kind} · " + Short( AfterText.Length > 0 ? AfterText : BeforeText );
+    private string Summary => $"{Number:000} · {Kind} · " + Short( AfterText.Length > 0 ? AfterText : BeforeText );
 
     private static string Short( string value ) => value.Replace( '\n', ' ' ).Trim() is var t && t.Length > SummaryExcerptLength ? t[ .. SummaryExcerptLength ] + "…" : t;
 

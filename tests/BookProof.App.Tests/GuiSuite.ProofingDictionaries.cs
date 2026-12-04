@@ -108,7 +108,7 @@ internal sealed partial class GuiSuite
         other.CloseTestSession();
     }
 
-    private void PickProofingTerm( StudioWindow studio, string term )
+    private static void PickProofingTerm( StudioWindow studio, string term )
     {
         var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", term, 0 );
         var anchor = code.CaretOffset;

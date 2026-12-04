@@ -17,10 +17,10 @@ public sealed record BookDesignDocument( string Format, int Version, string Name
 /// </summary>
 public static class BookDesignFile
 {
-    public const string FormatName = "bookproof-book-design";
-    public const int CurrentVersion = 1;
+    private const string FormatName = "bookproof-book-design";
+    private const int CurrentVersion = 1;
     public const string FileExtension = ".bpdesign";
-    public const int PaletteColors = 5;
+    private const int PaletteColors = 5;
 
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
@@ -30,7 +30,7 @@ public static class BookDesignFile
         RespectRequiredConstructorParameters = true
     };
 
-    public static string Serialize( BookTheme design, BookDesignPalette? palette )
+    private static string Serialize( BookTheme design, BookDesignPalette? palette )
     {
         var valid = BookThemes.Validate( design );
         return JsonSerializer.Serialize( new BookDesignDocument( FormatName, CurrentVersion, BookThemes.DisplayName( valid ), valid.Styles, Validated( palette ) ), JsonOptions );

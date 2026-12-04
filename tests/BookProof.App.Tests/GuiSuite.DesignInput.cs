@@ -334,7 +334,7 @@ internal sealed partial class GuiSuite
         return ( studio, studio.Session.Open( BookSide.Revision, "book.xhtml" ) );
     }
 
-    private void PressDesignEnter( StudioWindow studio, SourceBuffer buffer, string result )
+    private static void PressDesignEnter( StudioWindow studio, SourceBuffer buffer, string result )
     {
         KeyStroke( studio, Key.Enter, RawInputModifiers.None, PhysicalKey.Enter, null );
         WaitForUi( () => buffer.Draft.Contains( result, StringComparison.Ordinal ) &&

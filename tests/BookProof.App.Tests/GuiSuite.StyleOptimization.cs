@@ -14,7 +14,7 @@ internal sealed partial class GuiSuite
     private static bool ShowsFontDeclaration( Window dialog, string name )
         => Find<TextBox>( dialog, name ).Text?.Contains( CssProperties.FontFamily, StringComparison.Ordinal ) == true;
 
-    private void UndoSingleStyleChange( StudioWindow studio, string path, string source )
+    private static void UndoSingleStyleChange( StudioWindow studio, string path, string source )
     {
         Execute( studio, "undo" );
         Check( studio.Session.Project.After!.GetDocumentSource( path ) == source && !studio.Session.CanUndo,

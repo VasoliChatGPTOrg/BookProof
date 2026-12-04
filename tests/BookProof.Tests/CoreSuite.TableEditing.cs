@@ -141,13 +141,15 @@ internal sealed partial class CoreSuite
     }
 
     private Task TableRemoval() =>
+        // Issue #337: Delete table removes the selected table after confirmation and reference validation; this
+        // protects adjacent tables and references contained in the removed subtree.
         Test( "Deleting a table preserves adjacent tables and accepts references contained in the removed subtree",
             async () =>
         {
             var session = await SourceSession();
             const string kept = "<table><tr><td>Neighbor</td></tr></table>";
             var buffer = session.Open( BookSide.Revision, "book.xhtml" );
-            var source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Tables</title></head><body>"
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Tables</title></head><body>"
                 + "<p>Before</p>" + TableMarkup + kept + "<p>After</p></body></html>";
             session.UpdateDraft( buffer, source );
             var start = source.IndexOf( "Alpha", StringComparison.Ordinal );

@@ -3,7 +3,7 @@ namespace Vipl.BookProof.App.Files;
 /// <summary>Storage picker patterns and default names composed from the owners of each file format.</summary>
 internal static class FilePatterns
 {
-    internal const string PdfExtension = ".pdf";
+    private const string PdfExtension = ".pdf";
     internal const string AutocorrectListPattern = "*.tsv";
     private const string ReviewedBookSuffix = ".reviewed";
     private const string EditedBookSuffix = ".edited";
@@ -23,7 +23,7 @@ internal static class FilePatterns
 
     internal static string StyleLibraryPattern { get; } = Pattern( StyleLibrary.FileExtension );
 
-    internal static string StyleLibraryFileName { get; } = "BookProof-styles" + StyleLibrary.FileExtension;
+    internal const string StyleLibraryFileName = "BookProof-styles" + StyleLibrary.FileExtension;
 
     internal static string BookDesignPattern { get; } = Pattern( BookDesignFile.FileExtension );
 
@@ -43,7 +43,7 @@ internal static class FilePatterns
 
     internal static string ReviewReportPattern { get; } = Pattern( ComparisonReviewReports.FileExtension );
 
-    internal static string ReviewReportFileName { get; } = "BookProof-comparison-review" + ComparisonReviewReports.FileExtension;
+    internal const string ReviewReportFileName = "BookProof-comparison-review" + ComparisonReviewReports.FileExtension;
 
     internal static string[] OriginalBook { get; } = [ Epub, Pattern( EpubFormat.HtmlExtension ), Pattern( EpubFormat.XhtmlExtension ) ];
 

@@ -52,7 +52,7 @@ public static partial class TypographyCheck
         }
     }
 
-    public static string RuleText( TypographyFindingRule rule ) => rule switch
+    private static string RuleText( TypographyFindingRule rule ) => rule switch
     {
         TypographyFindingRule.StraightDoubleQuote => ErrorText.TypographyStraightQuote,
         TypographyFindingRule.StraightApostrophe => ErrorText.TypographyStraightApostrophe,

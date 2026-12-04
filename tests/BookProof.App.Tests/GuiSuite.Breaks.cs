@@ -8,7 +8,7 @@ internal sealed partial class GuiSuite
     private static partial Regex PageBreakRole();
 
     /// <summary>Runs a page marker command at <paramref name="text"/> in Code and returns the target its editor was offered.</summary>
-    private SourcePageMarkerTarget? OfferedPageMarker( StudioWindow studio, string text, string command, Func<SourcePageMarkerTarget, PageMarkerEdit?> answer )
+    private static SourcePageMarkerTarget? OfferedPageMarker( StudioWindow studio, string text, string command, Func<SourcePageMarkerTarget, PageMarkerEdit?> answer )
     {
         SourcePageMarkerTarget? offered = null;
         studio.DialogAnswers.PageMarker = ( target, _ ) =>

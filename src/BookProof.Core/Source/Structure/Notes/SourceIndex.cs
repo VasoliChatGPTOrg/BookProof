@@ -15,13 +15,13 @@ public sealed record SourceIndexTarget( string IndexPath, string Term, bool Exis
 /// </summary>
 public static partial class SourceIndex
 {
-    public const string IndexType = "index";
-    public const string TermType = "index-term";
-    public const string EntryType = "index-entry";
-    public const string EntryListType = "index-entry-list";
-    public const string LocatorType = "index-locator";
+    private const string IndexType = "index";
+    private const string TermType = "index-term";
+    private const string EntryType = "index-entry";
+    private const string EntryListType = "index-entry-list";
+    private const string LocatorType = "index-locator";
     private const string OccurrenceIdStem = "bookproof-index";
-    private static readonly string EpubNamespace = $"{MarkupAttributes.XmlnsEpub}=\"{XmlNamespaces.Epub}\"";
+    private const string EpubNamespace = $"{MarkupAttributes.XmlnsEpub}=\"{XmlNamespaces.Epub}\"";
 
     [ GeneratedRegex( "<[^>]*>" ) ]
     private static partial Regex Tags();
@@ -42,7 +42,7 @@ public static partial class SourceIndex
     }
 
     /// <summary>The first document in reading order with an index section, otherwise the last spine document.</summary>
-    public static string IndexDocument( FootnoteCatalog catalog, CancellationToken ct = default ) => catalog.ReadingOrder.FirstOrDefault( path =>
+    private static string IndexDocument( FootnoteCatalog catalog, CancellationToken ct = default ) => catalog.ReadingOrder.FirstOrDefault( path =>
         SourceXml.Read( catalog.Sources[ path ], ct ).Any( element => element.InBody && NoteSemantics.HasType( element.Types, IndexType ) ) )
         ?? catalog.Spine.LastOrDefault() ?? throw new InvalidDataException( ErrorText.SelectAnIndexTerm );
 

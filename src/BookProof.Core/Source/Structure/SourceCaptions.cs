@@ -6,7 +6,7 @@ public sealed record CaptionTarget( string Kind, string Text );
 
 public static class SourceCaptions
 {
-    public static bool IsContainer( string tag ) => tag is HtmlTags.Figure or HtmlTags.Table;
+    private static bool IsContainer( string tag ) => tag is HtmlTags.Figure or HtmlTags.Table;
 
     public static CaptionTarget? Describe( string source, int anchor, int active, CancellationToken ct = default )
     {

@@ -138,7 +138,7 @@ public sealed partial class StudioWindow
     /// The frame of an expanded gallery: a titled panel over the strip with the preview hint and a collapse button.
     /// Sections of whole cards and a list of actions follow it.
     /// </summary>
-    private StackPanel GalleryPanel( string title, Flyout flyout )
+    private static StackPanel GalleryPanel( string title, Flyout flyout )
     {
         var collapse = new Button
         {

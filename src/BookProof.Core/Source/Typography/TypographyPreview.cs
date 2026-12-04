@@ -21,7 +21,7 @@ public sealed class TypographyPreview
         _passes = [ .. passes ];
     }
 
-    public int MapOffset( int offset )
+    private int MapOffset( int offset )
     {
         foreach ( var pass in _passes )
         {

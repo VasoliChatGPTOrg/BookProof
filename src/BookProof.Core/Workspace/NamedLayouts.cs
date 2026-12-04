@@ -6,9 +6,9 @@ namespace Vipl.BookProof.Core;
 /// </summary>
 public sealed class NamedWorkspaceLayout
 {
-    public string Name { get; set; } = "";
-    public WorkspaceLayoutKind Kind { get; set; }
-    public WorkspaceLayoutPreset Preset { get; set; } = new();
+    public string Name { get; init; } = "";
+    public WorkspaceLayoutKind Kind { get; init; }
+    public WorkspaceLayoutPreset Preset { get; init; } = new();
 }
 
 /// <summary>Why a name cannot be given to a saved layout.</summary>

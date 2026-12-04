@@ -12,7 +12,7 @@ public sealed record ReferenceReading( ReferencePage Page, bool Offline );
 public sealed class ReferenceLibraryReader( IReferenceProvider provider )
 {
     /// <summary>How many pages are remembered before the oldest are dropped.</summary>
-    public const int RememberedPages = 64;
+    private const int RememberedPages = 64;
 
     private readonly ConcurrentDictionary<ReferenceQuery, ( ReferencePage Page, long Order )> _pages = new();
     private long _order;
@@ -65,7 +65,7 @@ public sealed class ReferenceLibraryReader( IReferenceProvider provider )
     }
 
     /// <summary>Whether every word of <paramref name="search"/> is in the title, a creator, the date or an identifier.</summary>
-    public static bool Matches( BibliographicMetadata metadata, string? search )
+    private static bool Matches( BibliographicMetadata metadata, string? search )
     {
         if ( string.IsNullOrWhiteSpace( search ) )
             return true;

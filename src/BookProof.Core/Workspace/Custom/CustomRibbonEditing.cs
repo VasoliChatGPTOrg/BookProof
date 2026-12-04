@@ -219,7 +219,7 @@ public static class CustomRibbonEditing
     } );
 
     /// <summary>The tabs a workspace can open with: the built-in tabs it shows, then its own.</summary>
-    public static IEnumerable<string> OpeningTabs( CustomWorkspace workspace ) =>
+    private static IEnumerable<string> OpeningTabs( CustomWorkspace workspace ) =>
         workspace.Tabs.Select( tab => tab.ToString() ).Concat( workspace.Ribbons.Select( ribbon => ribbon.Id ) );
 
     private static CustomWorkspace Opening( CustomWorkspace workspace ) => OpeningTabs( workspace ).Contains( workspace.InitialTab )

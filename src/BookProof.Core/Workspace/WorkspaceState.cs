@@ -103,7 +103,7 @@ public sealed class DocumentViewState
     public const int MaximumIndentation = 8;
     public const int DefaultIndentation = 4;
     public const double MinimumSplitRatio = .15;
-    public const double MaximumSplitRatio = .85;
+    private const double MaximumSplitRatio = .85;
     public const double BalancedSplitRatio = .5;
     public const double MinimumZoom = .1;
     public const double MaximumZoom = 5;
@@ -148,7 +148,7 @@ public sealed partial class WorkspaceState
 {
     public const int CurrentVersion = 1;
 
-    public int Version { get; set; } = CurrentVersion;
+    public int Version { get; init; } = CurrentVersion;
     public WorkMode Mode { get; set; } = WorkMode.Compare;
 
     /// <summary>The open workspace; projects saved before workspaces existed leave it empty and their work mode names it.</summary>
@@ -203,10 +203,10 @@ public sealed partial class WorkspaceState
     public UniformComparison UniformComparison { get; set; } = new();
 
     /// <summary>Fingerprints of the differences the reviewer skipped; skipping leaves the books and the reviewed decisions as they are.</summary>
-    public List<string> SkippedChanges { get; set; } = [];
+    public List<string> SkippedChanges { get; init; } = [];
 
     /// <summary>Fingerprints of the differences restored to the original text, which therefore left the queue.</summary>
-    public List<string> RestoredChanges { get; set; } = [];
+    public List<string> RestoredChanges { get; init; } = [];
 
     public bool ShowFormattingMarks { get; set; }
     public bool ShowWhitespace { get; set; }
@@ -216,7 +216,7 @@ public sealed partial class WorkspaceState
     public TypographyOptions TypographyCorrections { get; set; } = new();
     public ProofingSettings Proofing { get; set; } = new();
     [ JsonConverter( typeof( SavedEntryList<ProofingIgnoreRule> ) ) ]
-    public List<ProofingIgnoreRule> ProofingIgnoreRules { get; set; } = [];
+    public List<ProofingIgnoreRule> ProofingIgnoreRules { get; init; } = [];
 
     [ JsonConverter( typeof( SavedEntryList<ProofingExclusion> ) ) ]
     public List<ProofingExclusion> ProofingExclusions { get; set; } = [];
@@ -230,7 +230,7 @@ public sealed partial class WorkspaceState
 
     /// <summary>The project's bookmarks in the order they were added; they follow renamed resources.</summary>
     [ JsonConverter( typeof( SavedEntryList<BookBookmark> ) ) ]
-    public List<BookBookmark> Bookmarks { get; set; } = [];
+    public List<BookBookmark> Bookmarks { get; init; } = [];
 
     /// <summary>The reader's annotations; changing them goes through <see cref="EditingSession.ChangeAnnotations"/> so Undo restores them.</summary>
     [ JsonConverter( typeof( SavedEntryImmutableArray<ReadingAnnotation> ) ) ]
@@ -260,7 +260,7 @@ public sealed partial class WorkspaceState
     public WorkspaceToolLayout? ToolLayout { get; set; }
     public Dictionary<WorkspaceLayoutKind, WorkspaceLayoutPreset> LayoutPresets { get; set; } = [];
     public PdfViewState PdfView { get; set; } = new();
-    public Dictionary<BookSide, DocumentPresentation> Presentations { get; set; } = [];
+    public Dictionary<BookSide, DocumentPresentation> Presentations { get; init; } = [];
 
     public DocumentPresentation PresentationFor( BookSide side )
     {
@@ -272,20 +272,20 @@ public sealed partial class WorkspaceState
         return value;
     }
 
-    public Dictionary<BookSide, List<string>> OpenDocuments { get; set; } = [];
+    public Dictionary<BookSide, List<string>> OpenDocuments { get; init; } = [];
 
     /// <summary>Open documents pinned to the start of their strip, per source, in the order they were pinned.</summary>
-    public Dictionary<BookSide, List<string>> PinnedDocuments { get; set; } = [];
-    public Dictionary<BookSide, string> ActiveResources { get; set; } = [];
-    public Dictionary<BookSide, string> ReadingResources { get; set; } = [];
-    public Dictionary<BookSide, string> CodeReadingResources { get; set; } = [];
-    public Dictionary<BookSide, string> DesignReadingResources { get; set; } = [];
-    public Dictionary<BookSide, bool> StackedSplits { get; set; } = [];
-    public Dictionary<BookSide, bool> SplitScrollLinks { get; set; } = [];
+    public Dictionary<BookSide, List<string>> PinnedDocuments { get; init; } = [];
+    public Dictionary<BookSide, string> ActiveResources { get; init; } = [];
+    public Dictionary<BookSide, string> ReadingResources { get; init; } = [];
+    public Dictionary<BookSide, string> CodeReadingResources { get; init; } = [];
+    public Dictionary<BookSide, string> DesignReadingResources { get; init; } = [];
+    public Dictionary<BookSide, bool> StackedSplits { get; init; } = [];
+    public Dictionary<BookSide, bool> SplitScrollLinks { get; init; } = [];
 
     public bool IsSplitScrollLinked( BookSide side ) => SplitScrollLinks.GetValueOrDefault( side, true );
 
-    public Dictionary<string, DocumentViewState> Documents { get; set; } = new( StringComparer.Ordinal );
+    public Dictionary<string, DocumentViewState> Documents { get; init; } = new( StringComparer.Ordinal );
 
     public DocumentViewState ViewFor( BookSide side, string path )
     {

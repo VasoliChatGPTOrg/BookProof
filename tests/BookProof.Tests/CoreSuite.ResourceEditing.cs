@@ -4,6 +4,8 @@ internal sealed partial class CoreSuite
 {
     private async Task ResourceEditing()
     {
+        // Issue #13 (CODE-09): CSS and textual EPUB resources are editable with validation; this protects drafts of
+        // CSS, the package and XHTML that apply together and restore through the book history.
         await Test( "CSS package XML and XHTML drafts apply together and restore through book history",
             async () =>
         {
@@ -14,11 +16,9 @@ internal sealed partial class CoreSuite
             var css = session.Open( BookSide.Revision, "theme.css" );
             var package = session.Open( BookSide.Revision, "book.opf" );
             var content = session.Open( BookSide.Revision, "book.xhtml" );
-            var packageXml = XDocument.Parse( package.Draft );
-            packageXml.Descendants().Single( element => element.Name.LocalName == "title" ).Value = "Edited package";
-            var editedCss = "/* Č exact source */\r\np { color: #123456; font-size: 22px; -vendor-rule: retained; }\r\n";
+            const string editedCss = "/* Č exact source */\r\np { color: #123456; font-size: 22px; -vendor-rule: retained; }\r\n";
             session.UpdateDraft( css, editedCss );
-            session.UpdateDraft( package, "<?xml version='1.0' encoding='windows-1252'?>\n" + packageXml.ToString( SaveOptions.DisableFormatting ) );
+            session.UpdateDraft( package, "<?xml version='1.0' encoding='windows-1252'?>\n" + RetitledPackage( package, "Edited package" ) );
             session.UpdateDraft( content, content.Draft.Replace( "OCR error", "Staged paragraph", StringComparison.Ordinal ) );
             Check( !css.ReadOnly && !package.ReadOnly && css.Error is null && package.Error is null );
 
@@ -42,7 +42,7 @@ internal sealed partial class CoreSuite
             using ( var design = new DesignDocument( applied.GetDocumentSource( content.Path ), applied, content.Path ) )
             {
                 var paragraph = design.Blocks.First( element => element.LocalName == "p" );
-                Check( design.Formatting( paragraph )[ "font-size" ] == "22px", "Applied CSS was absent from Design" );
+                Check( DesignDocument.Formatting( paragraph )[ "font-size" ] == "22px", "Applied CSS was absent from Design" );
             }
             var reloaded = await Book.LoadBytesAsync( "edited.epub", await applied.ExportBytesAsync() );
             Check( reloaded.Title == "Edited package" && reloaded.GetResourceSource( css.Path ) == editedCss );
@@ -57,6 +57,8 @@ internal sealed partial class CoreSuite
             Check( session.Project.After!.Title == "Edited package" && css.Draft == editedCss );
         } );
 
+        // Issue #13 (CODE-09): resource drafts are validated before they apply; this protects malformed CSS and XML
+        // that stay exact drafts and prevent a partial application.
         await Test( "Malformed CSS and XML remain exact drafts and prevent partial resource application",
             async () =>
         {
@@ -65,15 +67,15 @@ internal sealed partial class CoreSuite
             session.SetBook( BookSide.Revision, book );
             var css = session.Open( BookSide.Revision, "theme.css" );
             var package = session.Open( BookSide.Revision, "book.opf" );
-            var validCss = "p { color: blue; }";
+            const string validCss = "p { color: blue; }";
             session.UpdateDraft( css, validCss );
-            var malformed = "p {\ncontent: \"unfinished\n}";
+            const string malformed = "p {\ncontent: \"unfinished\n}";
             session.UpdateDraft( css, malformed );
             Check( css.Draft == malformed && css.ValidPreview == validCss && css.Diagnostic is { Line: >= 2 } );
             Check( session.UndoDraft( css ) && css.Draft == validCss && css.Error is null );
             Check( session.RedoDraft( css ) && css.Draft == malformed && css.Error is not null );
             session.UpdateDraft( css, validCss );
-            var invalidXml = "<package>\n<metadata></package>";
+            const string invalidXml = "<package>\n<metadata></package>";
             session.UpdateDraft( package, invalidXml );
             Check( package.Draft == invalidXml && package.ValidPreview == package.Baseline && package.Diagnostic is { Line: 2 } );
             var rejected = false;
@@ -116,6 +118,9 @@ internal sealed partial class CoreSuite
             Check( book.GetResourceSource( container.Path ) == container.Baseline );
         } );
 
+        // Introduced by commit b4d85035 ("Stage textual resource drafts in named style transactions"), a follow-up to
+        // issue #13 (CODE-09); no issue is recorded for it. It protects pending CSS and package drafts in their own
+        // Undo checkpoint.
         await Test( "Named style transactions preserve pending CSS and package drafts in a separate Undo checkpoint",
             async () =>
         {
@@ -125,11 +130,9 @@ internal sealed partial class CoreSuite
             var css = session.Open( BookSide.Revision, "theme.css" );
             var baseline = css.Baseline;
             var package = session.Open( BookSide.Revision, "book.opf" );
-            var xml = XDocument.Parse( package.Draft );
-            xml.Descendants().Single( element => element.Name.LocalName == "title" ).Value = "Draft metadata retained";
-            var editedCss = "p { font-size: 21px; }";
+            const string editedCss = "p { font-size: 21px; }";
             session.UpdateDraft( css, editedCss );
-            session.UpdateDraft( package, xml.ToString( SaveOptions.DisableFormatting ) );
+            session.UpdateDraft( package, RetitledPackage( package, "Draft metadata retained" ) );
             await session.ModifyStyleAsync( BookStyles.Copy( BookStyles.Defaults[ 0 ] ) );
             Check( !session.HasDrafts && session.HistoryCount == 2 );
             Check( session.Project.After!.Title == "Draft metadata retained" && css.Draft == editedCss );
@@ -162,7 +165,7 @@ internal sealed partial class CoreSuite
         } );
     }
 
-    private async Task<Book> ResourceBook()
+    private static async Task<Book> ResourceBook()
     {
         var book = await Sample( "revision.epub" );
         var package = Book.ReadXml( book.Resources[ "book.opf" ] );
@@ -175,5 +178,13 @@ internal sealed partial class CoreSuite
         await book.ReplaceDocumentSourceAsync( "book.xhtml", book.GetDocumentSource( "book.xhtml" )
             .Replace( "</head>", "<link rel='stylesheet' href='theme.css'/></head>", StringComparison.Ordinal ) );
         return await Book.LoadBytesAsync( "resources.epub", await book.ExportBytesAsync() );
+    }
+
+    // The package draft with its title set to title, serialized without reformatting the rest of the package.
+    private static string RetitledPackage( SourceBuffer package, string title )
+    {
+        var xml = XDocument.Parse( package.Draft );
+        xml.Descendants().Single( element => element.Name.LocalName == "title" ).Value = title;
+        return xml.ToString( SaveOptions.DisableFormatting );
     }
 }

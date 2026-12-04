@@ -17,7 +17,7 @@ public sealed partial class Book
     private const int EncodingDeclarationWindow = 4096;
 
     public required string Name { get; init; }
-    public string? SourcePath { get; init; }
+    public string? SourcePath { get; private init; }
     public bool IsEpub { get; init; }
 
     public ImmutableArray<byte> OriginalContent { get; private init; } = [];
@@ -147,7 +147,7 @@ public sealed partial class Book
 
     public static string SourceEncodingName( ImmutableArray<byte> bytes ) => SourceEncodingName( Storage( bytes ) );
 
-    public static XDocument ReadXml( byte[] bytes )
+    private static XDocument ReadXml( byte[] bytes )
     {
         using var reader = XmlReader.Create( new MemoryStream( bytes ), new XmlReaderSettings
         {

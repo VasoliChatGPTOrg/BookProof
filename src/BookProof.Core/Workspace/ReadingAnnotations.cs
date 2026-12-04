@@ -25,7 +25,7 @@ public sealed record ReadingAnnotation( string Id, AnnotationKind Kind, string C
 /// <summary>Display options of the reader's annotations, saved with the project.</summary>
 public sealed record AnnotationDisplay( bool Shown = true, AnnotationMargin Margin = AnnotationMargin.Right, double MarginWidth = AnnotationDisplay.DefaultMarginWidth )
 {
-    public const double DefaultMarginWidth = 180;
+    private const double DefaultMarginWidth = 180;
     public const double MinimumMarginWidth = 80;
     public const double MaximumMarginWidth = 480;
 

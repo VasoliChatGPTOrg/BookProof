@@ -11,16 +11,16 @@ namespace Vipl.BookProof.Core;
 public sealed class ZoteroLocalProvider : IReferenceProvider
 {
     /// <summary>Where Zotero Desktop listens unless its port was changed.</summary>
-    public static readonly Uri DefaultEndpoint = new( "http://127.0.0.1:23119/" );
+    private static readonly Uri DefaultEndpoint = new( "http://127.0.0.1:23119/" );
 
     /// <summary>The version of the Zotero API this provider reads.</summary>
-    public const int ApiVersion = 3;
+    private const int ApiVersion = 3;
 
     /// <summary>How long one request may take before Zotero counts as not answering.</summary>
-    public static readonly TimeSpan RequestTimeout = TimeSpan.FromSeconds( 10 );
+    private static readonly TimeSpan RequestTimeout = TimeSpan.FromSeconds( 10 );
 
     /// <summary>The largest response read; a page of records is far smaller.</summary>
-    public const int MaximumResponseBytes = 16 * 1024 * 1024;
+    private const int MaximumResponseBytes = 16 * 1024 * 1024;
 
     private const string PingPath = "connector/ping";
     private const string ApiPath = "api/";

@@ -6,13 +6,16 @@ internal sealed partial class GuiSuite
 
     private void InertPreviewChecks()
     {
+        // Issue #49 (VALID-05): a preview never executes scripts, handlers or executable URLs or loads external
+        // resources; this covers the vectors that remained after the earlier checks, in every preview and in
+        // validation.
         Test( "Design, Split and Entire EPUB previews keep frames, media, srcset, SVG, refresh, base, handler and executable-URL content inert and local, and validation reports it",
             () =>
         {
             using var probe = new LocalResourceProbe();
             var address = probe.Address;
             var revision = NavigationBook();
-            var mark = $"document.body.setAttribute('{ExecutedMarker}','yes')";
+            const string mark = $"document.body.setAttribute('{ExecutedMarker}','yes')";
             var source = revision.GetDocumentSource( "second.xhtml" )
                 .Replace( "</head>", $"<meta http-equiv='refresh' content='0;url={address}refresh.html'/><base href='{address}base/'/></head>", StringComparison.Ordinal )
                 .Replace( "</body>",

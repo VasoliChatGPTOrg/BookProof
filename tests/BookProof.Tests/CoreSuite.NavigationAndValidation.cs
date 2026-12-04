@@ -33,10 +33,12 @@ internal sealed partial class CoreSuite
                 "A plate between located pages did not stand between them" );
         } );
 
+        // Issue #109 (EPUB-02): selecting a heading or ID navigates to its actual location; this protects duplicate
+        // headings, inline IDs and containers without inventing hidden blocks.
         await Test( "Design anchors resolve exact duplicate headings, inline IDs and containers without inventing hidden blocks",
             () =>
         {
-            var source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Anchors</title></head><body><section id='chapter'><h1 id='duplicate'>Title</h1><p>Inline <span id='inline'>anchor</span>.</p><h2 id='duplicate'>Title</h2><div hidden='hidden'><p id='hidden'>Hidden</p></div></section></body></html>";
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Anchors</title></head><body><section id='chapter'><h1 id='duplicate'>Title</h1><p>Inline <span id='inline'>anchor</span>.</p><h2 id='duplicate'>Title</h2><div hidden='hidden'><p id='hidden'>Hidden</p></div></section></body></html>";
             using var model = new DesignDocument( source );
             Check( model.BlockAtAnchor( "duplicate", source.IndexOf( "<h2", StringComparison.Ordinal ) ) == 2 );
             Check( model.BlockAtAnchor( "inline", null ) == 1 && model.BlockAtAnchor( "chapter", null ) == 0 );
@@ -144,10 +146,12 @@ internal sealed partial class CoreSuite
             Check( rejected );
             Check( Inspector.Inspect( book, new ValidationProfile() ).All( r => r.Severity != "Error" ) );
         } );
+        // Issue #111 (FIND-01): search states what it targets; this protects literal source search with Unicode
+        // offsets, case rules and the actual line positions of its matches.
         await Test( "Literal source search preserves Unicode offsets, case rules and actual line positions",
             () =>
         {
-            var source = "<p>😀 č ć</p>\r\n<p>Č ć Ж</p>";
+            const string source = "<p>😀 č ć</p>\r\n<p>Č ć Ж</p>";
             var input = new SourceSearchInput( BookSide.Original, "text.xhtml", source, true );
             var result = SourceSearch.Find( [ input ], "Č ć" );
             Check( result.Matches.Count == 2 && !result.Truncated );
@@ -182,10 +186,12 @@ internal sealed partial class CoreSuite
             Check( stopped );
             return Task.CompletedTask;
         } );
+        // Issue #112 (MODE-05): a location holds the source, resource, element and text offset and the selection
+        // direction; this protects those parts instead of lines or pixels.
         await Test( "Document locations retain semantic offsets, source positions and directional selection",
             () =>
         {
-            var source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Positions</title></head><body><p id='p'>A &amp; <em>😀 Ж</em> tail.</p><p>Second.</p></body></html>";
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Positions</title></head><body><p id='p'>A &amp; <em>😀 Ж</em> tail.</p><p>Second.</p></body></html>";
             using var model = new DesignDocument( source );
             var offset = source.IndexOf( "Ж", StringComparison.Ordinal ) + 1;
             var active = model.LocationAtSource( BookSide.Original, "text.xhtml", offset );
@@ -239,10 +245,12 @@ internal sealed partial class CoreSuite
                 File.Delete( path );
             }
         } );
+        // Issue #113 (MODE-06): changing views keeps the selection and reading location; this protects semantic
+        // locations that resolve back to entity-aware source boundaries, including in original HTML.
         await Test( "Semantic locations resolve back to entity-aware source boundaries including original HTML",
             () =>
         {
-            var source = "<html><head><title>Positions</title></head><body><p id='p'>A &amp; <em data-x='a>b'>😀 Ж</em> tail.<br>End.</p></body></html>";
+            const string source = "<html><head><title>Positions</title></head><body><p id='p'>A &amp; <em data-x='a>b'>😀 Ж</em> tail.<br>End.</p></body></html>";
             using var model = new DesignDocument( source );
             foreach ( var textOffset in new[] { 0, 4, 6, 8 } )
             {
@@ -424,20 +432,24 @@ internal sealed partial class CoreSuite
             var range = map.RangeAt( BookSide.Revision, 0, map.Comparison!.After.Text.Length )!;
             Check( range is { Start: { Path: "first.html" }, End: { Path: "first.html" }, Truncated: true } && range.End.SourceOffset > range.Start.SourceOffset );
         } );
+        // Issue #120 (CODE-12): a source element selection maps to its Design element and DOM inspection; this protects
+        // inline IDs and the exact enclosing tag ranges.
         await Test( "Source element inspection resolves inline IDs and exact enclosing tag ranges",
             () =>
         {
-            var source = "<html><head><title>Elements</title></head><body><p id='p'>A <span id='inline' style='color:blue'>word <em>inside</em></span> tail.</p></body></html>";
+            const string source = "<html><head><title>Elements</title></head><body><p id='p'>A <span id='inline' style='color:blue'>word <em>inside</em></span> tail.</p></body></html>";
             using var model = new DesignDocument( source );
             Check( model.ElementAtSourceOffset( source.IndexOf( "word", StringComparison.Ordinal ) )?.Id == "inline" );
             Check( model.ElementAtSourceOffset( source.IndexOf( "inside", StringComparison.Ordinal ) )?.LocalName == "em" );
             Check( model.ElementAtSourceOffset( source.IndexOf( "tail", StringComparison.Ordinal ) )?.Id == "p" && model.ElementAtSourceOffset( - 1 ) is null );
             return Task.CompletedTask;
         } );
+        // Issue #120 (CODE-12): element selection links source and Design; this protects duplicate block IDs, which use
+        // an explicit structural location instead of a guessed ID.
         await Test( "Duplicate block IDs use an explicit structural location and never guess an ambiguous ID",
             () =>
         {
-            var source = "<html><head><title>Duplicates</title></head><body><p id='same'>First</p><p id='same'>Second</p></body></html>";
+            const string source = "<html><head><title>Duplicates</title></head><body><p id='same'>First</p><p id='same'>Second</p></body></html>";
             using var model = new DesignDocument( source );
             Check( model.SourceOffsetAtLocation( new( BookSide.Revision, "text.xhtml", "same", 3 )
             {
@@ -504,10 +516,12 @@ internal sealed partial class CoreSuite
             Check( map.SourcePageAt( location )?.Label == "xii" && map.PageFor( location )?.Label == "12" );
             Check( map.SourcePageAt( new( BookSide.Revision, "revision.html", "missing" ) ) is null );
         } );
+        // Issue #125 (FLOW-07): printed EPUB page labels stay distinct from editor pages; this protects the source
+        // outline entries for printed pages, including labels without IDs.
         await Test( "Source outline explicitly identifies printed EPUB pages including labels without IDs",
             () =>
         {
-            var source = "<html><head><title>Outline</title></head><body><h1>Heading</h1><p><span role='doc-pagebreak' aria-label='vii'></span>Text <span id='numbered' role='doc-pagebreak' aria-label='42'></span>tail.</p></body></html>";
+            const string source = "<html><head><title>Outline</title></head><body><h1>Heading</h1><p><span role='doc-pagebreak' aria-label='vii'></span>Text <span id='numbered' role='doc-pagebreak' aria-label='42'></span>tail.</p></body></html>";
             var outline = Book.GetSourceOutline( source );
             var pages = outline.Where( m => m.Kind == SourceLandmarkKind.PrintedPage ).ToArray();
             Check( pages.Length == 2 && pages[ 0 ] is { Id: null, PrintedLabel: "vii" } && pages[ 0 ].Label == "EPUB page vii" );
@@ -702,10 +716,12 @@ internal sealed partial class CoreSuite
             Check( note?.Location is { BlockIndex: 0 or 1 }, $"A shown footnote did not synchronize to the nearest compared text: {note?.Location}" );
         } );
 
+        // Issue #132 (FLOW-12): heading, ID, page and change navigation work in every layout and scope; this protects
+        // auxiliary documents and repeated page labels without IDs outside the lexical comparison.
         await Test( "Auxiliary source navigation resolves its own blocks and repeated no-ID page labels outside lexical comparison",
             () =>
         {
-            var auxiliary = "<html><head><title>Auxiliary</title></head><body><h1 id='heading'>Appendix</h1><p id='text'><span role='doc-pagebreak' aria-label='iv'></span>First text. <span role='doc-pagebreak' aria-label='ix'></span>Later text.</p></body></html>";
+            const string auxiliary = "<html><head><title>Auxiliary</title></head><body><h1 id='heading'>Appendix</h1><p id='text'><span role='doc-pagebreak' aria-label='iv'></span>First text. <span role='doc-pagebreak' aria-label='ix'></span>Later text.</p></body></html>";
             var input = new NavigationInput( "auxiliary", [ new( "main.xhtml", "<html><head><title>Main</title></head><body><p>Main spine.</p></body></html>", true ), new( "aux.xhtml", auxiliary, false ) ], new Dictionary<string, ImmutableArray<byte>>() );
             using var map = new NavigationMap( null, input );
             var offset = auxiliary.LastIndexOf( "<span", StringComparison.Ordinal );

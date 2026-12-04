@@ -11,7 +11,7 @@ internal sealed partial class CoreSuite
         await Test( "Rendered search separates visible text from raw markup hidden content and invalid source snapshots",
             () =>
         {
-            var source = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>HeadNeedle</title><link rel='stylesheet' href='../styles/site.css'/></head><body>\r\n<p id='p' title='AttributeNeedle'>A <em>bold</em> &amp; čĆ</p><p hidden='hidden'>HiddenNeedle</p><p class='concealed'>CssNeedle</p><!-- CommentNeedle --><script>ScriptNeedle</script><p>Second Needle</p><p>Third Needle</p><aside epub:type='footnote' id='note'><p>NoteNeedle</p></aside></body></html>";
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>HeadNeedle</title><link rel='stylesheet' href='../styles/site.css'/></head><body>\r\n<p id='p' title='AttributeNeedle'>A <em>bold</em> &amp; čĆ</p><p hidden='hidden'>HiddenNeedle</p><p class='concealed'>CssNeedle</p><!-- CommentNeedle --><script>ScriptNeedle</script><p>Second Needle</p><p>Third Needle</p><aside epub:type='footnote' id='note'><p>NoteNeedle</p></aside></body></html>";
             var input = new SourceSearchInput( BookSide.Revision, "Text/chapter.xhtml", source, false )
             {
                 RequireXhtml = true
@@ -103,7 +103,7 @@ internal sealed partial class CoreSuite
         await Test( "Find options preserve Unicode distinctions and bound literal whole-word regex and zero-length matching",
             () =>
         {
-            var text = "Čaj čaj čajnik čaj_2 čaj2 čaj-čaj ć c\u0301 Жж жж";
+            const string text = "Čaj čaj čajnik čaj_2 čaj2 čaj-čaj ć c\u0301 Жж жж";
             var input = new SourceSearchInput( BookSide.Revision, "source.txt", text, false );
             int Count( string query, SourceSearchOptions? options = null ) => SourceSearch.Find( new[] { input }, query, options: options ).Matches.Count;
             Check( Count( "čaj" ) == 7 && Count( "čaj", new( MatchCase: true ) ) == 6 && Count( "čaj", new( WholeWord: true ) ) == 4 && Count( "čaj", new( true, true ) ) == 3 );
@@ -153,7 +153,7 @@ internal sealed partial class CoreSuite
             var book = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/revision.epub" ) ) );
             var session = new EditingSession();
             session.SetBook( BookSide.Revision, book );
-            var body = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>NeedleNeedle čć</p></body></html>";
+            const string body = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>NeedleNeedle čć</p></body></html>";
             var a = session.Open( BookSide.Revision, "book.xhtml" );
             var b = session.Open( BookSide.Revision, "nav.xhtml" );
             session.UpdateDraft( a, body );
@@ -231,10 +231,12 @@ internal sealed partial class CoreSuite
             }
             Check( a.Draft.EndsWith( "<!-- typing -->", StringComparison.Ordinal ) );
         } );
+        // Issue #159 (FIND-06): replacement preserves structure and produces clear errors; this protects the
+        // tokenization it relies on, which keeps supplementary scalars and never normalizes isolated surrogate halves.
         await Test( "Projection tokenization retains supplementary scalars and never normalizes isolated surrogate halves",
             async () =>
         {
-            var raw = "Čaj 😀 𐐀 e\u0301";
+            const string raw = "Čaj 😀 𐐀 e\u0301";
             var tokens = TextProjection.Tokenize( raw, new() );
             Check( tokens.Count == 4 && tokens[ 1 ].Value == "😀" && tokens[ 2 ].Value == "𐐀" && tokens[ 3 ].Key == "é" );
             Check( tokens.All( token => raw.Substring( token.Start, token.Length ) == token.Value ) && tokens[ 1 ].Length == 2 && tokens[ 2 ].Length == 2 );
@@ -242,15 +244,14 @@ internal sealed partial class CoreSuite
             Check( malformed.Last().Value == "\uD83D" && malformed.Last().Key == "\uD83D" );
             Check( Compare( await Html( "<p>Čaj 😀</p>" ), await Html( "<p>Čaj 😃</p>" ) ).Changes.Count == 1 );
         } );
+        // Issue #159 (FIND-06): replacement across inline tags preserves structure; this protects inline markup, hidden
+        // text, entities and references byte for byte.
         await Test( "Rendered replacement preserves inline markup hidden text entities and references byte for byte",
             async () =>
         {
-            var book = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/revision.epub" ) ) );
-            var session = new EditingSession();
-            session.SetBook( BookSide.Revision, book );
-            var buffer = session.Open( BookSide.Revision, "book.xhtml" );
-            var body = "<p id='p' data-keep='x > y'>A <em id='e'>bo<strong>ld</strong></em><span hidden='hidden'>SECRET</span> &amp; Čć <a id='page12' role='doc-pagebreak' aria-label='12'>12</a>end<a id='ref' href='#note' epub:type='noteref'>1</a></p>";
-            var source = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head/><body>" + body + "<!-- keep comment --><aside id='note' epub:type='footnote'><p>Note <em>body</em> &amp; stuff<a href='#ref' epub:type='backlink'>Back</a></p></aside></body></html>";
+            var ( book, session, buffer ) = await RevisionDocumentSession();
+            const string body = "<p id='p' data-keep='x > y'>A <em id='e'>bo<strong>ld</strong></em><span hidden='hidden'>SECRET</span> &amp; Čć <a id='page12' role='doc-pagebreak' aria-label='12'>12</a>end<a id='ref' href='#note' epub:type='noteref'>1</a></p>";
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head/><body>" + body + "<!-- keep comment --><aside id='note' epub:type='footnote'><p>Note <em>body</em> &amp; stuff<a href='#ref' epub:type='backlink'>Back</a></p></aside></body></html>";
             session.UpdateDraft( buffer, source );
             var committed = book.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
             var resources = new Dictionary<BookSide, IReadOnlyDictionary<string, ImmutableArray<byte>>>
@@ -266,7 +267,7 @@ internal sealed partial class CoreSuite
             } ], query, resources, options: settings );
             var hit = Find( "A bold & Čć end" ).Matches.Single();
             Check( hit.TextRanges is { Count: 5 }, "Expected individual visible text contributions" );
-            var replacement = "New <&> 😀";
+            const string replacement = "New <&> 😀";
             var plan = session.PreviewReplacement( [ hit ], replacement );
             var expectedBody = "<p id='p' data-keep='x > y'>" + System.Net.WebUtility.HtmlEncode( replacement ) + "<em id='e'><strong></strong></em><span hidden='hidden'>SECRET</span><a id='page12' role='doc-pagebreak' aria-label='12'>12</a><a id='ref' href='#note' epub:type='noteref'>1</a></p>";
             Check( plan.Edits.Single().After == source.Replace( body, expectedBody ), "Inline source or skipped content changed" );
@@ -297,11 +298,8 @@ internal sealed partial class CoreSuite
         await Test( "Replacement refuses generated gaps cross-file ranges partial scalars and unsupported regex substitutions",
             async () =>
         {
-            var book = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/revision.epub" ) ) );
-            var session = new EditingSession();
-            session.SetBook( BookSide.Revision, book );
-            var buffer = session.Open( BookSide.Revision, "book.xhtml" );
-            var source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>Needle &amp; &#x1F600; 😀</p><p>Next</p></body></html>";
+            var ( _, session, buffer ) = await RevisionDocumentSession();
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>Needle &amp; &#x1F600; 😀</p><p>Next</p></body></html>";
             session.UpdateDraft( buffer, source );
             var resources = new Dictionary<BookSide, IReadOnlyDictionary<string, ImmutableArray<byte>>>();
             SourceSearchInput Input() => new( BookSide.Revision, buffer.Path, buffer.Draft, false )
@@ -426,13 +424,12 @@ internal sealed partial class CoreSuite
             {
             }
         } );
+        // Issue #160 (MODE-08): Code, Design and Split share one document session and one dirty/Undo model; this protects
+        // Apply as a boundary of the draft history that keeps only the text typed while the drafts were applied.
         await Test( "Draft history forms a commit boundary and retains only unapplied concurrent text after Apply",
             async () =>
         {
-            var book = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/revision.epub" ) ) );
-            var session = new EditingSession();
-            session.SetBook( BookSide.Revision, book );
-            var buffer = session.Open( BookSide.Revision, "book.xhtml" );
+            var ( _, session, buffer ) = await RevisionDocumentSession();
             var baseline = buffer.Draft;
             session.UpdateDraft( buffer, baseline.Replace( "OCR error", "Committed edit" ) );
             await session.ApplyDraftsAsync();
@@ -484,13 +481,12 @@ internal sealed partial class CoreSuite
             await session.ApplyDraftsAsync();
             Check( session.Project.After!.Resources.ContainsKey( "updated.txt" ) && !buffer.Modified && session.CanUndo );
         } );
+        // Issue #160 (MODE-08): each source buffer owns a bounded minimal-patch draft history shared by Code, Design and
+        // Split; this protects the bound on retained edits, kept without whole document snapshots.
         await Test( "Shared draft history bounds retained edits without retaining whole valid document snapshots",
             async () =>
         {
-            var book = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/revision.epub" ) ) );
-            var session = new EditingSession();
-            session.SetBook( BookSide.Revision, book );
-            var buffer = session.Open( BookSide.Revision, "book.xhtml" );
+            var ( _, session, buffer ) = await RevisionDocumentSession();
             var baseline = buffer.Draft;
             for ( var i = 0; i < 300; i ++ )
             {
@@ -509,6 +505,15 @@ internal sealed partial class CoreSuite
             }
             Check( buffer.Draft == baseline + "<!-- 299 -->" );
         } );
+    }
+
+    /// <summary>A session over the revision sample with its book.xhtml open, where the replacement and history checks start.</summary>
+    private static async Task<( Book Book, EditingSession Session, SourceBuffer Buffer )> RevisionDocumentSession()
+    {
+        var book = await Sample( "revision.epub" );
+        var session = new EditingSession();
+        session.SetBook( BookSide.Revision, book );
+        return ( book, session, session.Open( BookSide.Revision, "book.xhtml" ) );
     }
 
     private static readonly TimeSpan DeferredContinuationTimeout = TimeSpan.FromSeconds( 10 );

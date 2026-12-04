@@ -3,7 +3,7 @@ namespace Vipl.BookProof.App.Tests;
 internal sealed partial class GuiSuite
 {
     /// <summary>Confirms the language dialog and returns the setting it closed with.</summary>
-    private LanguageSetting? AppliedLanguage( Window dialog, Task<LanguageSetting?> result )
+    private static LanguageSetting? AppliedLanguage( Window dialog, Task<LanguageSetting?> result )
     {
         Find<Button>( dialog, "LanguageApply" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
         Pump( result );
@@ -35,6 +35,9 @@ internal sealed partial class GuiSuite
             var folding = items.Single( item => item.Header as string == UiText.Folding );
             Check( folding.Items.OfType<MenuItem>().Count() == 3 && items.Any( item => item.Header as string == UiText.SourceRenameMenu ) && items.All( item => item.Header as string != UiText.GoToMatchingXMLTag ) );
         } );
+        // Issue #176 (EDIT-14): document and element language take BCP 47 tags without changing the whole book; this
+        // protects a Code element target, a reverse Unicode selection, unrelated invalid drafts and the shared Undo
+        // step.
         Test( "Language editing targets a Code element preserves reverse Unicode selection and unrelated invalid drafts with shared Undo",
             () =>
         {
@@ -47,7 +50,7 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
             Execute( studio, "view-code" );
             var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-            var source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en' xml:lang='en'><head/><body><p id='p'><span id='s'>word 😀 text</span><a href='#s'>back</a></p></body></html>";
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en' xml:lang='en'><head/><body><p id='p'><span id='s'>word 😀 text</span><a href='#s'>back</a></p></body></html>";
             editor.Text = source;
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var other = studio.Session.Open( BookSide.Revision, "second.xhtml" );
@@ -124,6 +127,8 @@ internal sealed partial class GuiSuite
             Check( other.Draft == otherSource && book.Resources[ book.PackagePath! ].SequenceEqual( package ) && book.GetDocumentSource( "book.xhtml" ) == source );
             studio.CloseTestSession();
         } );
+        // Issue #176 (EDIT-14): a language change applies only to the scope it names; this protects cancellation, the
+        // refusal of a stale caret, profile or resource, read-only sources and a removed profile.
         Test( "Language editing cancels rejects stale Code source caret profile or resource and respects read-only and profile removal",
             () =>
         {
@@ -134,7 +139,7 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
             Execute( studio, "view-code" );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            var source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p lang='de' xml:lang='de'>text</p></body></html>";
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p lang='de' xml:lang='de'>text</p></body></html>";
             foreach ( var change in new[] { "caret", "profile", "source", "resource" } )
             {
                 studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
@@ -206,10 +211,12 @@ internal sealed partial class GuiSuite
             Check( !invoked && studio.SearchCommandsFor( "document-language" ).Single().DisabledReason is not null && Preserved( original, bytes ) );
             studio.CloseTestSession();
         } );
+        // Issue #176 (EDIT-14): the language dialog validates BCP 47 tags, states its scope and offers inheritance
+        // without attributes the active profile forbids.
         Test( "Language dialog validates BCP 47 makes scope explicit and offers inheritance without forbidden profile attributes",
             () =>
         {
-            var source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head/><body><p id='p'>text</p></body></html>";
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head/><body><p id='p'>text</p></body></html>";
             var offset = source.IndexOf( "text", StringComparison.Ordinal );
             var target = SourceLanguage.Describe( source, offset, offset );
             var owner = OpenStudio( "edit" );
@@ -237,10 +244,13 @@ internal sealed partial class GuiSuite
             owner.CloseTestSession();
         } );
 
+        // Introduced by commit c95d3684 ("Localize Find status and keep search presentation out of Core"); no issue is
+        // recorded for it. It protects typed language modes, presentation fields and Find status whose captions come
+        // from the UI catalog.
         Test( "Language modes presentation fields and Find status are typed values with catalog captions",
             () =>
         {
-            var source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head/><body><p id='p'>text</p></body></html>";
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head/><body><p id='p'>text</p></body></html>";
             var offset = source.IndexOf( "text", StringComparison.Ordinal );
             var owner = OpenStudio( "edit" );
             var dialog = new LanguageDialog( "chapter.xhtml", SourceLanguage.Describe( source, offset, offset ), true );
@@ -444,6 +454,9 @@ internal sealed partial class GuiSuite
             Execute( studio, "theme-light" );
             studio.CloseTestSession();
         } );
+        // Issue #173 (CODE-02): the source editor folds, matches brackets and keeps its layout preferences per
+        // resource. Commit 09a52ef5 updated it for editable CSS resources (issue #13, CODE-09), whose preferences must
+        // survive editing.
         Test( "Source layout CSS folds and keyboard bracket navigation retain editable resource preferences",
             () =>
         {
@@ -460,7 +473,7 @@ internal sealed partial class GuiSuite
             } ) );
             var book = seed.Project.After!;
             var path = book.Resources.Keys.Single( path => path.EndsWith( ".css", StringComparison.OrdinalIgnoreCase ) );
-            var css = "@media print {\n  .a[data-x='('] {\n    content: \"{}\";\n    margin:calc((2px + 1px));\n  }\n}\n/* ignored {} */";
+            const string css = "@media print {\n  .a[data-x='('] {\n    content: \"{}\";\n    margin:calc((2px + 1px));\n  }\n}\n/* ignored {} */";
             book.Resources[ path ] = [ .. System.Text.Encoding.UTF8.GetBytes( css ) ];
             var studio = OpenRevision( book );
             Execute( studio, "stylesheet" );

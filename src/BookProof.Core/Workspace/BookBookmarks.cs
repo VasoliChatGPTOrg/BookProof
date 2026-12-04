@@ -38,7 +38,7 @@ public static partial class BookBookmarks
     public const int CaretExcerptLength = 32;
 
     /// <summary>Visible characters of a label derived from the bookmark's text.</summary>
-    public const int LabelLength = 48;
+    private const int LabelLength = 48;
 
     public static BookBookmark Create( BookSide side, string path, string source, int start, int end, string? label = null, string? book = null )
     {

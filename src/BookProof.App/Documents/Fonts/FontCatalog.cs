@@ -30,7 +30,7 @@ internal static class FontCatalog
 
     internal static IReadOnlyCollection<string> Installed => InstalledFamilies.Value;
 
-    internal static bool IsInstalled( string family ) => InstalledFamilies.Value.Contains( family );
+    private static bool IsInstalled( string family ) => InstalledFamilies.Value.Contains( family );
 
     /// <summary>The book's declared families, then the generic families, then every installed family, each family once.</summary>
     internal static ImmutableArray<FontChoice> Choices( Book? book )

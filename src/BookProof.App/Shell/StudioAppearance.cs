@@ -79,7 +79,7 @@ internal sealed class StudioAppearance( string settingsPath )
         }
     }
 
-    internal static void FollowPlatform( IPlatformSettings settings ) => settings.ColorValuesChanged += ( _, platform ) => PlatformColorsChanged( platform );
+    private static void FollowPlatform( IPlatformSettings settings ) => settings.ColorValuesChanged += ( _, platform ) => PlatformColorsChanged( platform );
 
     /// <summary>Shows the current preference under the colors and contrast request the OS just reported.</summary>
     internal static void PlatformColorsChanged( PlatformColorValues platform ) => Show( Current, platform );

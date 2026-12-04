@@ -131,7 +131,7 @@ public sealed partial class StudioWindow
         for ( var index = 0; index < document.Model.Blocks.Count; index ++ )
         {
             var element = document.Model.Blocks[ index ];
-            var formatting = document.Model.Formatting( element );
+            var formatting = DesignDocument.Formatting( element );
             if ( CssProperties.HidesContent( formatting.GetValueOrDefault( CssProperties.Display ), formatting.GetValueOrDefault( CssProperties.Visibility ) ) )
             {
                 presented.Add( element, null );

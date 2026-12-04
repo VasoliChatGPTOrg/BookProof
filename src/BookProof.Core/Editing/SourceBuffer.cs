@@ -9,7 +9,7 @@ public sealed partial class SourceBuffer( BookSide side, string path, string sou
     public BookSide Side { get; } = side;
     public string Path { get; } = path;
     public bool ReadOnly { get; } = readOnly;
-    public string Baseline { get; internal set; } = source;
+    public string Baseline { get; private set; } = source;
     public string Draft { get; private set; } = source;
     public string ValidPreview { get; private set; } = source;
     public string? Error { get; private set; }

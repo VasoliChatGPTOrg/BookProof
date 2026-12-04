@@ -125,6 +125,9 @@ internal sealed partial class CoreSuite
 
     private async Task RelativeCssUnits()
     {
+        // Issue #213: relative CSS lengths terminated Design and the Style inspector; this protects their computation
+        // against the nominal reading viewport in Design formatting, CSS inspection, paragraph values and the text
+        // projection.
         await Test( "Viewport, font-relative and percentage lengths compute against the nominal reading viewport in Design formatting, CSS inspection, paragraph values and the text projection",
             async () =>
         {
@@ -133,7 +136,7 @@ internal sealed partial class CoreSuite
             await book.ReplaceDocumentSourceAsync( "a.xhtml", source );
             using var model = new DesignDocument( source, book, "a.xhtml" );
             var heading = model.Blocks.Single( block => block.LocalName == "h1" );
-            var formatting = model.Formatting( heading );
+            var formatting = DesignDocument.Formatting( heading );
             Check( formatting.GetValueOrDefault( "min-height" ) == "921.6px" && formatting.GetValueOrDefault( "font-size" ) == "32px"
                 && formatting.GetValueOrDefault( "width" ) == "640px" && formatting.GetValueOrDefault( "margin-left" ) == "16px",
                 "Relative heading lengths were not computed: " + string.Join( "; ", formatting.Where( pair => pair.Key is "min-height" or "font-size" or "width" or "margin-left" ) ) );

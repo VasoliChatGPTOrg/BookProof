@@ -118,7 +118,7 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>Types <paramref name="text"/> at the caret and returns the completion that typing offered once it settled.</summary>
-    private AvaloniaEdit.CodeCompletion.CompletionWindow TypedCompletion( StudioWindow studio, AvaloniaEdit.TextEditor editor, string text )
+    private static AvaloniaEdit.CodeCompletion.CompletionWindow TypedCompletion( StudioWindow studio, AvaloniaEdit.TextEditor editor, string text )
     {
         editor.TextArea.Focus();
         studio.KeyTextInput( text );

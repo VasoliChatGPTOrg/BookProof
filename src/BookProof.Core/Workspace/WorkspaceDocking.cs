@@ -22,12 +22,12 @@ public sealed record MonitorWorkArea( double X, double Y, double Width, double H
 
 public sealed class DockedToolState
 {
-    public ToolDockRegion Region { get; set; }
-    public int Order { get; set; }
-    public bool Hidden { get; set; }
+    public ToolDockRegion Region { get; init; }
+    public int Order { get; init; }
+    public bool Hidden { get; init; }
     public bool Floating { get; set; }
-    public bool Pinned { get; set; }
-    public FloatingToolBounds Bounds { get; set; } = new();
+    public bool Pinned { get; init; }
+    public FloatingToolBounds Bounds { get; init; } = new();
 }
 
 public sealed class WorkspaceDockingState
@@ -51,9 +51,13 @@ public sealed class WorkspaceDockingState
     private const int MaximumSavedHeight = 1800;
     private static readonly MonitorWorkArea DefaultWorkArea = new( 0, 0, 1920, 1080 );
 
-    public int Version { get; set; } = CurrentVersion;
-    public Dictionary<string, DockedToolState> Panes { get; set; } = new( StringComparer.Ordinal );
-    public Dictionary<ToolDockRegion, string> Selected { get; set; } = [];
+    public int Version { get; init; } = CurrentVersion;
+
+    // Reading saved docking replaces these dictionaries through their init accessors. Get-only dictionaries would be
+    // populated instead, and a null in a damaged file would then fail with InvalidOperationException rather than the
+    // JsonException that the project, preference and workspace file readers recover from.
+    public Dictionary<string, DockedToolState> Panes { get; init; } = new( StringComparer.Ordinal );
+    public Dictionary<ToolDockRegion, string> Selected { get; init; } = [];
 
     public static ImmutableArray<( string Id, ToolDockRegion Region )> AdditionalPanes { get; } = [
         ( "styles", ToolDockRegion.Right ),

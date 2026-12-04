@@ -12,7 +12,7 @@ internal sealed partial class GuiSuite
     };
 
     /// <summary>Undoes the given number of steps, checks that the package bytes are back and closes the session.</summary>
-    private void UndoRestoresPackage( StudioWindow studio, string package, byte[] original, int steps )
+    private static void UndoRestoresPackage( StudioWindow studio, string package, byte[] original, int steps )
     {
         for ( var step = 0; step < steps; step ++ )
         {

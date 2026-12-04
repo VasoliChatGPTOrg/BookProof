@@ -189,7 +189,7 @@ internal sealed partial class CoreSuite
         await Test( "Safe source formatting preserves mixed text opaque XML sections and selection offsets",
             () =>
         {
-            var source = "<?xml version='1.0'?>\r\n<html xmlns='http://www.w3.org/1999/xhtml' xmlns:c='urn:custom'><head><title>Format</title></head><body><p id='p' class='body'>A <em title='1 > 0' data-x='yes'>word</em> &amp; text.</p><!-- <fake a='1' b='2'> --><c:box id='box' data-a='x'><![CDATA[<fake a='1' b='2'>]]></c:box></body></html>";
+            const string source = "<?xml version='1.0'?>\r\n<html xmlns='http://www.w3.org/1999/xhtml' xmlns:c='urn:custom'><head><title>Format</title></head><body><p id='p' class='body'>A <em title='1 > 0' data-x='yes'>word</em> &amp; text.</p><!-- <fake a='1' b='2'> --><c:box id='box' data-a='x'><![CDATA[<fake a='1' b='2'>]]></c:box></body></html>";
             var result = SourceFormatting.FormatXhtml( source );
             Check( result.Edits.Count > 0 && result.Text.Contains( "\r\n  xmlns=" ) );
             var word = source.IndexOf( "word", StringComparison.Ordinal );
@@ -260,7 +260,7 @@ internal sealed partial class CoreSuite
         await Test( "Cleanup previews enumerate exact opt-in source edits without changing text or foreign markup",
             () =>
         {
-            var source = "<?xml version='1.0'?>\r\n<html xmlns='http://www.w3.org/1999/xhtml' xmlns:c='urn:custom'><head><title>Clean</title></head><body><p class='  '>Čć <b class='x x y'>bold <i>italic</i></b> &amp; text.</p><c:b class='x x'>foreign</c:b><!-- <b class='x x'> --> <![CDATA[<b>raw</b>]]></body></html>";
+            const string source = "<?xml version='1.0'?>\r\n<html xmlns='http://www.w3.org/1999/xhtml' xmlns:c='urn:custom'><head><title>Clean</title></head><body><p class='  '>Čć <b class='x x y'>bold <i>italic</i></b> &amp; text.</p><c:b class='x x'>foreign</c:b><!-- <b class='x x'> --> <![CDATA[<b>raw</b>]]></body></html>";
             var none = SourceCleanup.Preview( source, new( false, false, false ) );
             Check( none.After == source && none.Changes.Count == 0 );
             var empty = SourceCleanup.Preview( source, new() );
@@ -271,7 +271,7 @@ internal sealed partial class CoreSuite
             var word = source.IndexOf( "italic", StringComparison.Ordinal );
             Check( all.After.Substring( all.MapOffset( word ), 6 ) == "italic" );
             Check( SourceCleanup.Preview( all.After, new( true, true, true ) ).Changes.Count == 0 );
-            var namespaced = "<h:html xmlns:h='http://www.w3.org/1999/xhtml'><h:head/><h:body><h:b id='x'>Č</h:b></h:body></h:html>";
+            const string namespaced = "<h:html xmlns:h='http://www.w3.org/1999/xhtml'><h:head/><h:body><h:b id='x'>Č</h:b></h:body></h:html>";
             Check( SourceCleanup.Preview( namespaced, new( false, false, true ) ).After.Contains( "<h:strong id='x'>Č</h:strong>" ) );
             try
             {
@@ -288,7 +288,7 @@ internal sealed partial class CoreSuite
         await Test( "Source structural commands preserve ranges identities Unicode and reject unsafe boundaries",
             () =>
         {
-            var source = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:c='urn:custom'><head><title>Structure</title></head><body><p id='p'>Čć word <em id='mark' title='1 > 0'>nested</em> tail.</p><p>Second</p><c:box>foreign</c:box></body></html>";
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:c='urn:custom'><head><title>Structure</title></head><body><p id='p'>Čć word <em id='mark' title='1 > 0'>nested</em> tail.</p><p>Second</p><c:box>foreign</c:box></body></html>";
             var start = source.IndexOf( "word", StringComparison.Ordinal );
             var end = source.IndexOf( " tail", StringComparison.Ordinal );
             var wrapped = SourceStructure.Wrap( source, end, start, "strong" );
@@ -322,7 +322,7 @@ internal sealed partial class CoreSuite
             Refuses( () => SourceStructure.Rename( source, source.IndexOf( "foreign", StringComparison.Ordinal ), source.IndexOf( "foreign", StringComparison.Ordinal ), "span" ) );
             var title = source.IndexOf( "Structure", StringComparison.Ordinal );
             Refuses( () => SourceStructure.Wrap( source, title, title + 9, "em" ) );
-            var restricted = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><style>text</style><ul> </ul></body></html>";
+            const string restricted = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><style>text</style><ul> </ul></body></html>";
             var raw = restricted.IndexOf( "text", StringComparison.Ordinal );
             Refuses( () => SourceStructure.Wrap( restricted, raw, raw + 4, "span" ) );
             var space = restricted.IndexOf( "<ul>", StringComparison.Ordinal ) + 4;
@@ -330,11 +330,13 @@ internal sealed partial class CoreSuite
             var unicode = source.Replace( "Čć", "😀" );
             var split = unicode.IndexOf( "😀", StringComparison.Ordinal ) + 1;
             Refuses( () => SourceStructure.Wrap( unicode, split, split + 1, "em" ) );
-            var prefixed = "<h:html xmlns:h='http://www.w3.org/1999/xhtml'>\r<h:head/><h:body><h:em>word</h:em></h:body></h:html>";
+            const string prefixed = "<h:html xmlns:h='http://www.w3.org/1999/xhtml'>\r<h:head/><h:body><h:em>word</h:em></h:body></h:html>";
             var caret = prefixed.IndexOf( "word", StringComparison.Ordinal );
             Check( SourceStructure.Rename( prefixed, caret, caret, "strong" ).Text.Contains( "<h:strong>word</h:strong>" ) );
             return Task.CompletedTask;
         } );
+        // Issue #150 (CODE-03): completion offers valid elements, attributes, classes, IDs and resources from the
+        // active EPUB; this protects the profile context, namespaces and exact replacement ranges.
         await Test( "XHTML completion uses local profile context classes IDs resources namespaces and exact ranges",
             async () =>
         {
@@ -371,13 +373,13 @@ internal sealed partial class CoreSuite
             Check( At( "<p id='label'/><p aria-labelledby='la|'>" )!.Entries.Single().Text == "label" );
             Check( At( "<!-- <p cl| -->" ) is null && At( "<![CDATA[<p cl|]]>" ) is null && At( "<p>Plain |text" ) is null && At( "<p onclick='|'>" ) is null );
             Check( At( "<p xmlns:c='urn:custom'><c:box cl|>" ) is null );
-            var qualified = "<h:html xmlns:h='http://www.w3.org/1999/xhtml'><h:head/><h:body><h:st";
+            const string qualified = "<h:html xmlns:h='http://www.w3.org/1999/xhtml'><h:head/><h:body><h:st";
             Check( SourceCompletion.Suggest( catalog, qualified, "Text/chapter.xhtml", qualified.Length )!.Entries.Single().Text == "h:strong" );
             var many = catalog with
             {
                 Classes = Enumerable.Range( 0, 250 ).Select( i => "class-" + i ).ToArray()
             };
-            var large = header + "<p class='class-";
+            const string large = header + "<p class='class-";
             // Typing offers completion only where a tag, closing tag, attribute name or value starts.
             foreach ( var offered in new[]
             {
@@ -464,12 +466,14 @@ internal sealed partial class CoreSuite
                 Check( !SourceCompletion.TypingOffersCompletion( silent, true ), "Typing CSS offers completion after: " + silent );
             }
         } );
+        // Issue #154 (CODE-04): diagnostics identify the actual line, column and range; this protects CRLF, Unicode,
+        // end-of-file and root ranges and clearing only once the text is valid.
         await Test( "Source diagnostics retain exact CRLF Unicode EOF and root ranges and clear only with valid text",
             async () =>
         {
-            var valid = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>Valid</p></body></html>";
+            const string valid = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>Valid</p></body></html>";
             var buffer = new SourceBuffer( BookSide.Revision, "chapter.xhtml", valid, false );
-            var bad = "<html xmlns='http://www.w3.org/1999/xhtml'>\r\n<head/><body>\r\n<p>Čć 😀</wrong></body></html>";
+            const string bad = "<html xmlns='http://www.w3.org/1999/xhtml'>\r\n<head/><body>\r\n<p>Čć 😀</wrong></body></html>";
             buffer.Update( bad );
             var error = buffer.Diagnostic!;
             Check( buffer.Error is not null && error.Line == 3 && bad.Substring( error.Offset, error.Length ) == "wrong" && buffer.ValidPreview == valid );

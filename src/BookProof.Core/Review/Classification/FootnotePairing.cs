@@ -28,7 +28,7 @@ public sealed record BookFootnote( ContentDocument Document, IElement Body, Cont
 /// <summary>A range of one book's running text that holds the other book's footnote.</summary>
 public sealed record FootnotePassage( int Start, int Length )
 {
-    public int End => Start + Length;
+    private int End => Start + Length;
 
     internal bool Overlaps( int start, int length ) => start < End && start + Math.Max( 1, length ) > Start;
 }

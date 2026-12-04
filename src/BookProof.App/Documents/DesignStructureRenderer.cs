@@ -180,9 +180,9 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
         }
     }
 
-    private bool IsMediaVisible( IElement element )
+    private static bool IsMediaVisible( IElement element )
     {
-        var css = document.Model.Formatting( element );
+        var css = DesignDocument.Formatting( element );
         return !CssProperties.HidesContent( css.GetValueOrDefault( CssProperties.Display ), css.GetValueOrDefault( CssProperties.Visibility ) );
     }
 

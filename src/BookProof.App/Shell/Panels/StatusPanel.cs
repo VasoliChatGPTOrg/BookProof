@@ -12,8 +12,8 @@ internal sealed class StatusPanel
     internal TextBlock SaveState { get; }
     internal Button Drafts { get; }
     internal Button Issues { get; }
-    internal TextBlock Reviewed { get; }
-    internal TextBlock Language { get; }
+    private TextBlock Reviewed { get; }
+    private TextBlock Language { get; }
 
     private readonly Border _reviewedSeparator = Separator();
     private readonly Border _languageSeparator = Separator();

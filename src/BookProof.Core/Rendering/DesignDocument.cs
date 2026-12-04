@@ -110,7 +110,7 @@ public sealed partial class DesignDocument : IDisposable
     /// <summary>One computed property of an element of a parsed document, or null when its style cannot be computed.</summary>
     public static string? ComputedValue( IElement element, string property ) => CssEnvironment.ComputedStyle( element )?.GetPropertyValue( property );
 
-    public IReadOnlyDictionary<string, string> Formatting( IElement element )
+    public static IReadOnlyDictionary<string, string> Formatting( IElement element )
     {
         var css = CssEnvironment.ComputedStyle( element );
         return css?.ToDictionary( p => p.Name, p => p.Value, StringComparer.Ordinal ) ?? [];

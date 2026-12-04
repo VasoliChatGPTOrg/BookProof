@@ -46,7 +46,7 @@ public sealed partial class StudioWindow
 
     private string? PanelToggleUnavailable() => ToolDock is null ? UiText.WaitForTheCurrentToolOrDocumentOperation : null;
 
-    private IEnumerable<CommandDefinition> PanelAliasDefinitions() =>
+    private static IEnumerable<CommandDefinition> PanelAliasDefinitions() =>
         PanelCommandAliases.Select( alias => new CommandDefinition( alias.Command, ToolTitle( alias.Pane ), UiText.View ) );
 
     /// <summary>

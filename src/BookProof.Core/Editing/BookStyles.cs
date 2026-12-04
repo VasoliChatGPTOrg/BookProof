@@ -246,7 +246,7 @@ public static partial class BookStyles
         return SaveCatalog( book, ReadManaged( book ).Styles.Where( style => !ids.Contains( style.Id ) ).Concat( replacements ) );
     }
 
-    internal static string SaveCatalog( Book book, IEnumerable<NamedStyle> requested )
+    private static string SaveCatalog( Book book, IEnumerable<NamedStyle> requested )
     {
         var definition = PrepareCatalog( book, requested, preserveSelectors: false );
         SaveDefinition( book, definition );

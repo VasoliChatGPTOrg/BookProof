@@ -49,7 +49,7 @@ public sealed class PageMapping
     public const int MaximumOffset = 10_000;
 
     public int Offset { get; set; }
-    public List<PageCalibration> Anchors { get; set; } = [];
+    public List<PageCalibration> Anchors { get; init; } = [];
 
     public int? Resolve( PageMarker marker, IReadOnlyList<PageMarker> pages ) => Describe( marker, pages ).PdfPage;
 

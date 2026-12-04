@@ -9,7 +9,7 @@ namespace Vipl.BookProof.App.Tests;
 /// <summary>Writes rendered frames, their control reports and one manifest that an agent can read without a display.</summary>
 internal sealed class GuiCaptureReport
 {
-    internal const string ManifestName = "manifest.json";
+    private const string ManifestName = "manifest.json";
     private const int SchemaVersion = 1;
     // Borders and focus adorners overlap their hosts by a pixel or two on purpose.
     private const double ClipTolerance = 2;

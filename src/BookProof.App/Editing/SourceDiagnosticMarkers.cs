@@ -34,7 +34,7 @@ internal sealed class SourceDiagnosticMarkers : IBackgroundRenderer, IDisposable
 
     internal SourceFindings? Findings { get; private set; }
 
-    internal Task AnalysisTask { get; private set; } = Task.CompletedTask;
+    private Task AnalysisTask { get; set; } = Task.CompletedTask;
 
     /// <summary>Underlines drawn by the last render, for the visual checks.</summary>
     internal int UnderlinesDrawn { get; private set; }

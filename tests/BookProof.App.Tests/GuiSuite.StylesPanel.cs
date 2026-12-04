@@ -16,7 +16,7 @@ internal sealed partial class GuiSuite
         .SingleOrDefault();
 
     /// <summary>Runs the panel's own ribbon command and checks that it shows and selects the panel with <paramref name="content"/>.</summary>
-    private void ShowPanelByCommand( StudioWindow studio, string pane, Control content )
+    private static void ShowPanelByCommand( StudioWindow studio, string pane, Control content )
     {
         Execute( studio, "panel-" + pane );
         studio.UpdateLayout();

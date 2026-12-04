@@ -58,7 +58,7 @@ public sealed partial class TextProjection
         return index >= 0 ? Segments[ index ] : null;
     }
 
-    internal int SegmentIndexAt( int position )
+    private int SegmentIndexAt( int position )
     {
         var ( low, high ) = ( 0, Segments.Count - 1 );
         var found = - 1;

@@ -92,7 +92,7 @@ public sealed partial class StudioWindow
     internal Task DomStructureTask { get; private set; } = Task.CompletedTask;
 
     /// <summary>The tree item for the path element at <paramref name="level"/>, expanded with its children down to the inspected element.</summary>
-    private TreeViewItem DomItem( ImmutableArray<DomNode> nodes, ImmutableArray<DomNode> trail, int level )
+    private static TreeViewItem DomItem( ImmutableArray<DomNode> nodes, ImmutableArray<DomNode> trail, int level )
     {
         var node = trail[ level ];
         var item = new TreeViewItem

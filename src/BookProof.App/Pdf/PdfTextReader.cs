@@ -114,7 +114,7 @@ internal static partial class PdfTextReader
     /// The text in a form that can be normalized: PDFium's line-break hyphens become soft hyphens, so the broken word joins
     /// again, and unpaired surrogates, which OCR text layers contain, become U+FFFD.
     /// </summary>
-    internal static string WellFormed( string text )
+    private static string WellFormed( string text )
     {
         if ( !text.Any( character => character == LineBreakHyphen || char.IsSurrogate( character ) ) )
             return text;

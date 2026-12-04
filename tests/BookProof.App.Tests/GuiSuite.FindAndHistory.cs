@@ -78,6 +78,9 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        // Issue #154 (CODE-04): a diagnostic names the actual file, line, column and range, and selecting it navigates
+        // to the source; this protects navigation into invalid drafts without applying them or guessing from stale
+        // results.
         Test( "Source diagnostics navigate exact invalid draft ranges across resources without applying or guessing stale errors",
             () =>
         {
@@ -89,7 +92,7 @@ internal sealed partial class GuiSuite
             var second = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             var valid = first.Draft;
             var other = second.Draft;
-            var bad = "<html xmlns='http://www.w3.org/1999/xhtml'>\r\n<head/><body><p>Čć</wrong></body></html>";
+            const string bad = "<html xmlns='http://www.w3.org/1999/xhtml'>\r\n<head/><body><p>Čć</wrong></body></html>";
             studio.Session.UpdateDraft( first, bad );
             studio.Session.UpdateDraft( second, other.Replace( "</body>", "<broken></body>" ) );
             Execute( studio, "validation" );
@@ -333,6 +336,8 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        // Issue #159 (FIND-06): replacement across inline tags preserves structure; this protects markup and draft
+        // ownership through the Code, Design and Split previews and Undo.
         Test( "Structured replacement preserves markup and draft ownership through Code Design Split preview and Undo",
             () =>
         {
@@ -343,7 +348,7 @@ internal sealed partial class GuiSuite
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var unrelated = studio.Session.Open( BookSide.Revision, "nav.xhtml" );
             studio.Session.UpdateDraft( unrelated, "<html" );
-            var source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p id='keep'>Target <span hidden='hidden'>Hidden</span><em id='inline'>inline</em> &amp; text</p></body></html>";
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p id='keep'>Target <span hidden='hidden'>Hidden</span><em id='inline'>inline</em> &amp; text</p></body></html>";
             foreach ( var editor in new[] { "code", "design", "split" } )
             {
                 studio.Session.UpdateDraft( buffer, source );

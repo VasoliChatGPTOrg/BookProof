@@ -10,7 +10,7 @@ public static class ResourceReplacement
     private static readonly string[] RecognizedExtensions = [ ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ttf", ".otf", ".woff", ".woff2" ];
 
     /// <summary>The recognized format a replacement for <paramref name="resource"/> must have, or null when it is not replaceable.</summary>
-    public static string? RequiredMediaType( BookResource resource )
+    private static string? RequiredMediaType( BookResource resource )
     {
         if ( resource.IsText || resource.Group is not ( ResourceGroup.Images or ResourceGroup.Fonts ) )
             return null;

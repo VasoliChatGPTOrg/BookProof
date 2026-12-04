@@ -56,13 +56,15 @@ internal sealed partial class CoreSuite
             return Task.CompletedTask;
         } );
 
+        // Issue #437: bookmarks name moved, ambiguous or missing text without rewriting the bookmark and show reading
+        // progress; this protects those states, relabelling in place and progress that follows the documents.
         await Test( "A bookmark names whether its text is in place, moved, ambiguous or gone, is relabelled without moving and reading progress follows the documents",
             () =>
         {
             var start = BookmarkSource.IndexOf( "Second", StringComparison.Ordinal );
             var bookmark = BookBookmarks.Create( BookSide.Revision, "a.xhtml", BookmarkSource, start, start + 6, book: "first.epub" );
             Check( bookmark.Book == "first.epub" && BookBookmarks.Resolve( bookmark, BookmarkSource ) == new BookmarkPlace( BookmarkState.Exact, start, 6 ), "An unchanged source is not exact" );
-            var moved = "<!-- note -->" + BookmarkSource;
+            const string moved = "<!-- note -->" + BookmarkSource;
             Check( BookBookmarks.Resolve( bookmark, moved ) == new BookmarkPlace( BookmarkState.Moved, start + 13, 6 ), "A single moved occurrence was not followed" );
             var doubled = BookmarkSource.Replace( "First mark", "Second and first mark" );
             var place = BookBookmarks.Resolve( bookmark, doubled );

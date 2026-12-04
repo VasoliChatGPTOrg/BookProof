@@ -47,6 +47,6 @@ internal sealed class ReviewBatchDialog : StudioDialog
             files );
     }
 
-    internal static string FileCaption( ComparedFile? file ) => file is null ? UiText.ChangeUnknownResource :
+    private static string FileCaption( ComparedFile? file ) => file is null ? UiText.ChangeUnknownResource :
         UiText.Format( UiText.ChangeFileCaption, file.Side == BookSide.Original ? UiText.Original : UiText.Revision, file.Path );
 }

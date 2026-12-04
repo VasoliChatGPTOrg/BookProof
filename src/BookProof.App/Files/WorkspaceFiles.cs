@@ -7,7 +7,7 @@ internal sealed record PdfSourceInfo( int Count, string Identity );
 
 internal sealed class WorkspaceFiles( PdfCacheOptions pdf )
 {
-    internal Task<Book> ReadBookAsync( string path, CancellationToken cancellationToken )
+    internal static Task<Book> ReadBookAsync( string path, CancellationToken cancellationToken )
         => Task.Run( () => Book.LoadAsync( path, cancellationToken ), cancellationToken );
 
     internal async Task<( ReviewProject Project, PdfSourceInfo? Pdf )> ReadProjectAsync( string path, CancellationToken cancellationToken )

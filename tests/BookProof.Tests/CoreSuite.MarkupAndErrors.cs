@@ -94,7 +94,7 @@ internal sealed partial class CoreSuite
                         _ = CompositeFormat.Parse( text );
                     }
                 }
-                var source = "<html xmlns='http://www.w3.org/1999/xhtml'><body><p>Text</p></body></html>";
+                const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><body><p>Text</p></body></html>";
                 try
                 {
                     SourceStructure.Wrap( source, 0, 0, "script" );

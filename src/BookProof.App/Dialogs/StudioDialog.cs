@@ -115,7 +115,7 @@ internal class StudioDialog : Window
     /// progress report or a three-way decision: the same heading and insets, with exactly <paramref name="actions"/> at
     /// the bottom right in the order given. <paramref name="preview"/> takes the remaining space when there is one.
     /// </summary>
-    protected DockPanel ChoiceForm( IEnumerable<Control> heading, Control? preview, params Button[] actions ) =>
+    protected static DockPanel ChoiceForm( IEnumerable<Control> heading, Control? preview, params Button[] actions ) =>
         DialogShell( heading, preview is null ? null : PreviewBody( preview ), actions );
 
     private static Border PreviewBody( Control preview ) => new()

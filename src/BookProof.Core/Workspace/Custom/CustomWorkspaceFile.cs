@@ -16,7 +16,7 @@ public sealed record CustomWorkspaceImport( CustomWorkspace Workspace, Immutable
 public static class CustomWorkspaceFile
 {
     public const string FormatName = "bookproof-workspace";
-    public const int CurrentVersion = 1;
+    private const int CurrentVersion = 1;
     public const string FileExtension = ".bpworkspace";
 
     /// <summary>The largest file read; a definition is a few kilobytes, so anything larger is not one.</summary>

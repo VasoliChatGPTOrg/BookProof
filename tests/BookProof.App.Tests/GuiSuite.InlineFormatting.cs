@@ -26,6 +26,8 @@ internal sealed partial class GuiSuite
         Test( "A ribbon click formats the active Design editor selection in Split", () => CheckInlineWorkflow( "view-design", "bold", InlineFormat.Bold, split: true ) );
         Test( "A ribbon click formats the active Code selection in Split", () => CheckInlineWorkflow( "view-code", "italic", InlineFormat.Italic, split: true ) );
 
+        // Issue #14 (EDIT-02): bold, italic, underline and strikethrough behave consistently for mixed selections; this
+        // protects shortcuts that act on the active source while the Original and unrelated drafts stay untouched.
         Test( "Inline keyboard shortcuts use the active source and keep Original and unrelated drafts protected",
             () =>
         {
@@ -55,7 +57,7 @@ internal sealed partial class GuiSuite
     {
         var studio = OpenStudio( "edit" );
         var book = Sample( "revision.epub" );
-        var source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Formatting</title></head><body><p id='p'>Zero <b id='mark'>bold</b> and <i>italic</i> tail</p></body></html>";
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Formatting</title></head><body><p id='p'>Zero <b id='mark'>bold</b> and <i>italic</i> tail</p></body></html>";
         Pump( book.ReplaceDocumentSourceAsync( "book.xhtml", source ) );
         var original = Snapshot( book );
         Pump( studio.LoadBookAsync( BookSide.Revision, book ) );

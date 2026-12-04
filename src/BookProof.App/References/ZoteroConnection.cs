@@ -59,7 +59,7 @@ internal sealed class ZoteroConnection( string settingsPath, Func<HttpMessageInv
         return _libraries;
     }
 
-    internal IReferenceProvider Provider => _provider ??= new ZoteroLocalProvider( _transport ??= openTransport() );
+    private IReferenceProvider Provider => _provider ??= new ZoteroLocalProvider( _transport ??= openTransport() );
 
     /// <summary>Asks Zotero for its state away from the interface thread.</summary>
     internal Task<ReferenceProviderState> CheckAsync( CancellationToken ct ) => Task.Run( () => Provider.CheckAsync( ct ), ct );

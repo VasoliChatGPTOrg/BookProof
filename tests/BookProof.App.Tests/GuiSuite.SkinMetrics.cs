@@ -117,11 +117,14 @@ internal sealed partial class GuiSuite
             owner.CloseTestSession();
         } );
 
+        // Introduced by commit 7230f37a ("Centralize markup policies, error resources and theme geometry"); no issue is
+        // recorded for it. It protects the rule in AGENTS.md that dialog geometry comes from Themes/StudioLayout.axaml
+        // and yields to explicit sizes.
         Test( "All specialized dialog constructors accept dimension overrides from their named skin roles",
             () =>
         {
             var owner = OpenStudio();
-            var source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>Text</p></body></html>";
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>Text</p></body></html>";
             var target = SourceLanguage.Describe( source, source.IndexOf( "Text", StringComparison.Ordinal ), source.IndexOf( "Text", StringComparison.Ordinal ) );
             ( string Role, Func<Window> Create )[] cases = [
                 ( "SourceLineDialog", () => new SourceLineDialog( "chapter.xhtml", [ 20, 30 ], new( 1, 1 ) ) ),
@@ -154,11 +157,14 @@ internal sealed partial class GuiSuite
             owner.CloseTestSession();
         } );
 
+        // Introduced by commit a274d082 ("Move dialog spacing, titles and form geometry into the theme"); no issue is
+        // recorded for it. It protects the rule in AGENTS.md that dialog and shared-control geometry lives in
+        // Themes/StudioLayout.axaml.
         Test( "Dialog panels titles fields actions and label pairs take their spacing from skin roles",
             () =>
         {
             var owner = OpenStudio();
-            var source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>Text</p></body></html>";
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>Text</p></body></html>";
             var offset = source.IndexOf( "Text", StringComparison.Ordinal );
             T Open<T>( T dialog ) where T : Window
             {

@@ -458,7 +458,7 @@ public sealed partial class StudioWindow
     }
 
     internal Task OpenBookFromPathAsync( BookSide side, string path )
-        => ReplaceInputAsync( request => OpenBookAsync( side, token => _files.ReadBookAsync( path, token ), path, request ) );
+        => ReplaceInputAsync( request => OpenBookAsync( side, token => WorkspaceFiles.ReadBookAsync( path, token ), path, request ) );
 
     private async Task OpenBookAsync( BookSide side, Func<CancellationToken, Task<Book>> read, string? path, LatestOperation.Ticket request )
     {

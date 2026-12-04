@@ -64,7 +64,7 @@ public sealed partial class DockWorkspace
 
     private IReadOnlyList<MonitorWorkArea> WorkAreas() => _owner.Screens.All.Select( screen => new MonitorWorkArea( screen.WorkingArea.X, screen.WorkingArea.Y, screen.WorkingArea.Width, screen.WorkingArea.Height, screen.Scaling ) ).ToArray();
 
-    private FloatingToolBounds CaptureBounds( Window window ) => new()
+    private static FloatingToolBounds CaptureBounds( Window window ) => new()
     {
         HasPosition = true,
         X = window.Position.X,

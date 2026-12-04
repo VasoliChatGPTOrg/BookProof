@@ -12,10 +12,10 @@ public enum WorkspaceKind
 /// </summary>
 public sealed class WorkspaceSurfaceState
 {
-    public StudioRibbonTab? RibbonTab { get; set; }
-    public WorkspaceLayoutKind Layout { get; set; }
-    public EditingArrangement Arrangement { get; set; }
-    public WorkspaceLayoutPreset? Preset { get; set; }
+    public StudioRibbonTab? RibbonTab { get; init; }
+    public WorkspaceLayoutKind Layout { get; init; }
+    public EditingArrangement Arrangement { get; init; }
+    public WorkspaceLayoutPreset? Preset { get; init; }
 }
 
 /// <summary>
