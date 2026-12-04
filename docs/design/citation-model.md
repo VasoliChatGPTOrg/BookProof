@@ -60,7 +60,34 @@ reaches the network. To check against a real client: start Zotero 7, turn on Set
 applications on this computer to communicate with Zotero", run References → Connect and confirm the state changes
 when the setting is turned off or Zotero is closed.
 
-References → Zotero library (`citation-library`) is available once Zotero is connected and a revision is open. Its
+`ZoteroWebProvider` reads the Zotero web API (version 3) with an API key the reader enters. It sends only `GET`
+requests to `https://api.zotero.org/`, the key only in the `Zotero-API-Key` header and never in an address, a message
+or an exception, and follows no redirect. `keys/current` says what the key may read: the owner's library is offered
+when the key may read it, and group libraries only when the key may read all groups or that group. Group and
+collection listings follow `Link: rel="next"` only on the API's own address and stop at `Total-Results`, 500 groups or
+5000 collections; record pages hold at most 100 records and a page may not start beyond the 100 000th record. Records
+carry the identity the desktop provider reports (`zotero` / `user:<ID>` or `group:<ID>` / item key), so the same item
+read from Zotero Desktop or the web API is one record in a project, while a record of another library or an imported
+file is never merged with it; a different version of the same item is left for Refresh. A `401` or `403` marks the key
+refused: it is never sent again by that provider. `Backoff` and `Retry-After` are waited out within
+`ZoteroWebBackoff` (at most 30 seconds at a time and two more attempts after a `429` or `503`, starting at two seconds
+when the API names no wait); a longer wait is reported as throttled and nothing is sent until it has passed. A failed
+connection is reported as not answering; cancellation stays cancellation. The key description is read with a
+source-generated `System.Text.Json` context that does not read the key the answer repeats.
+
+References → Web API (`zotero-web-connect`) asks for the key in a dialog and connects only when the reader confirms and
+the API accepts it; nothing connects at startup or on a workspace switch. The key is kept through `ICredentialStore`.
+This build has no protected credential storage for any platform, so the dialog says the key is kept only until
+BookProof closes, and `SessionCredentialStore` never writes it anywhere; a key the API refuses is removed at once.
+Refresh (`zotero-web-refresh`) asks the API again and reports its true state: connected as the account's user name,
+refused, throttled, not answering or answering otherwise. Disconnect (`zotero-web-disconnect`) removes the key, the
+provider and what it read; records and citations in a project stay. The connect command's tooltip and help text name
+the current state. The commands are unavailable in the browser build. `ReferenceProviders` holds both Zotero sources;
+the library dialog names each library's source when both are connected and keeps a reader per source, so offline
+results come only from records that source returned earlier. Verification uses a simulated API in
+`CoreSuite.ZoteroWebProvider` and `GuiSuite.ZoteroWebConnection`; no test reaches the network.
+
+References → Zotero library (`citation-library`) is available once Zotero Desktop or the web API is connected and a revision is open. Its
 dialog reads through `ReferenceLibraryReader`: a library and collection scope, a search of title, creators and year
 that starts 250 ms after typing stops, pages of 100 records with *Load more*, and a newer request cancelling an older
 one so a stale answer is never shown. Each row names creators, date, title, edition and type so editions of one work

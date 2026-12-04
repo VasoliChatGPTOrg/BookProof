@@ -183,7 +183,7 @@ Icon-only commands keep their full label as accessible name and tooltip.
 | Notes / Next note, Previous note | `next-note`, `previous-note` | Book | `StudioWindow.NoteNavigation` | Implemented |
 | Notes / Show notes | `show-notes` | Book | `RibbonGaps` | Missing, #382 |
 | Citations / Add citation | `add-citation` | Editable, project library | `StudioWindow.CitationLinks`, `CitationInsertDialog` | Implemented, #388 |
-| Citations / Zotero library | `citation-library` | Book, Zotero connected | `StudioWindow.ZoteroConnection`, `ZoteroLibraryDialog` | Implemented |
+| Citations / Zotero library | `citation-library` | Book, Zotero Desktop or the web API connected | `StudioWindow.ZoteroConnection`, `ZoteroLibraryDialog`, `ReferenceProviders` | Implemented |
 | Search Everywhere / Import bibliographic library | `import-references` | Desktop | `StudioWindow.ReferenceImport` | Implemented, #386 |
 | Citations / Edit citation | `edit-citation` | Editable | `StudioWindow.CitationEditing` | Implemented, #389 |
 | Citations / Link existing | `link-citation` | Editable | `StudioWindow.CitationLinks` | Implemented, #390 |
@@ -199,6 +199,9 @@ Icon-only commands keep their full label as accessible name and tooltip.
 | Captions & index / List of figures | `list-of-figures` | Editable | `StudioWindow.TableEditing`, `FigureList` | Implemented; figures without a unique identifier are listed without a link |
 | Captions & index / Insert index | `insert-index` | Editable | `StudioWindow.Footnotes`, `SourceIndex` | Implemented; subentries and printed-page locators are not generated |
 | Zotero / Connect | `zotero-connect` | Desktop | `StudioWindow.ZoteroConnection` | Implemented |
+| Zotero / Web API | `zotero-web-connect` | Desktop application; no key connected | `StudioWindow.ZoteroConnection`, `ZoteroWebConnectionDialog` | Implemented, #385; the key lasts for the session only |
+| Zotero / Refresh web API (icon) | `zotero-web-refresh` | A web key in use that the API has not refused | `StudioWindow.ZoteroConnection`, `ZoteroWebConnection` | Implemented, #385 |
+| Zotero / Disconnect web API (icon) | `zotero-web-disconnect` | A web key in use | `StudioWindow.ZoteroConnection`, `ZoteroWebConnection` | Implemented, #385 |
 | Zotero / Unlink citations | `unlink-citations` | Editable | `StudioWindow.CitationUnlinking` | Implemented, #395 |
 
 The citation, bibliography and Zotero placeholders report their unavailable status.

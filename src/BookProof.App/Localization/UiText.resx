@@ -7305,6 +7305,15 @@ Suggestion: {4}</value>
   <data name="RibbonConnectZotero" xml:space="preserve">
     <value>Connect</value>
   </data>
+  <data name="RibbonConnectZoteroWeb" xml:space="preserve">
+    <value>Web API</value>
+  </data>
+  <data name="RibbonRefreshZoteroWeb" xml:space="preserve">
+    <value>Refresh Zotero web API</value>
+  </data>
+  <data name="RibbonDisconnectZoteroWeb" xml:space="preserve">
+    <value>Disconnect Zotero web API</value>
+  </data>
   <data name="RibbonUnlinkCitations" xml:space="preserve">
     <value>Unlink citations</value>
   </data>
@@ -8381,6 +8390,78 @@ Suggestion: {4}</value>
   </data>
   <data name="ZoteroRecordsAdded" xml:space="preserve">
     <value>{0} records added to the project; {1} already there, {2} changed in Zotero and left for Refresh.</value>
+  </data>
+  <data name="ZoteroDesktopSource" xml:space="preserve">
+    <value>Zotero Desktop</value>
+  </data>
+  <data name="ZoteroWebSource" xml:space="preserve">
+    <value>Zotero web</value>
+  </data>
+  <data name="ZoteroLibrarySourceName" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="ZoteroLibraryRefused" xml:space="preserve">
+    <value>Zotero refused the key. Showing {0} of {1} records read earlier.</value>
+  </data>
+  <data name="ZoteroLibraryThrottled" xml:space="preserve">
+    <value>Zotero asked BookProof to wait. Showing {0} of {1} records read earlier.</value>
+  </data>
+  <data name="ZoteroLibraryNoRememberedMatch" xml:space="preserve">
+    <value>Zotero cannot be read now, and no record read earlier matches.</value>
+  </data>
+  <data name="ZoteroWebConnectionTitle" xml:space="preserve">
+    <value>Zotero web API connection</value>
+  </data>
+  <data name="ZoteroWebInstructions" xml:space="preserve">
+    <value>Create a key at zotero.org/settings/keys that may read your library and the groups you cite from, then paste it here. Write access is not needed.</value>
+  </data>
+  <data name="ZoteroWebKeyLabel" xml:space="preserve">
+    <value>Zotero API key</value>
+  </data>
+  <data name="ZoteroWebKeyMalformedHint" xml:space="preserve">
+    <value>A Zotero API key consists of letters and digits only.</value>
+  </data>
+  <data name="ZoteroWebChecking" xml:space="preserve">
+    <value>Asking Zotero what this key may read…</value>
+  </data>
+  <data name="ZoteroWebStatusConnected" xml:space="preserve">
+    <value>The Zotero web API is connected as {0}.</value>
+  </data>
+  <data name="ZoteroWebStatusRefused" xml:space="preserve">
+    <value>Zotero refused this key: it is wrong, revoked or may not read any library. It is not sent again; connect with a valid key.</value>
+  </data>
+  <data name="ZoteroWebStatusThrottled" xml:space="preserve">
+    <value>Zotero asked BookProof to wait before asking again. Records read earlier stay available; refresh in a few minutes.</value>
+  </data>
+  <data name="ZoteroWebStatusUnreachable" xml:space="preserve">
+    <value>The Zotero web API cannot be reached. Records read earlier stay available; refresh when the connection is back.</value>
+  </data>
+  <data name="ZoteroWebStatusInvalid" xml:space="preserve">
+    <value>The Zotero web API answered in a way BookProof does not read.</value>
+  </data>
+  <data name="ZoteroWebNotConnected" xml:space="preserve">
+    <value>The Zotero web API is not connected.</value>
+  </data>
+  <data name="ZoteroWebSessionOnlyNote" xml:space="preserve">
+    <value>This build has no secure credential storage on this system, so the key is kept only until BookProof closes and is never written to disk.</value>
+  </data>
+  <data name="ZoteroWebStoredNote" xml:space="preserve">
+    <value>The key is kept in this system’s secure credential storage until you disconnect.</value>
+  </data>
+  <data name="ZoteroWebPrivacyNote" xml:space="preserve">
+    <value>BookProof only reads your Zotero libraries. It never sends book text and never changes your library. Disconnecting removes the key and keeps every record and citation already in a project.</value>
+  </data>
+  <data name="ZoteroWebDisconnected" xml:space="preserve">
+    <value>The Zotero web API is disconnected and its key removed; saved citations are unchanged.</value>
+  </data>
+  <data name="ZoteroWebNoStoredKey" xml:space="preserve">
+    <value>No Zotero web API key is stored. Connect with a key.</value>
+  </data>
+  <data name="ZoteroWebConnectFirst" xml:space="preserve">
+    <value>Connect the Zotero web API first.</value>
+  </data>
+  <data name="ZoteroWebDesktopOnly" xml:space="preserve">
+    <value>The Zotero web API can be connected only in the desktop application.</value>
   </data>
   <data name="RibbonAnnotations" xml:space="preserve">
     <value>Annotations</value>

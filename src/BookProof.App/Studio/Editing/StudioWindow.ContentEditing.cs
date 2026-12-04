@@ -87,6 +87,9 @@ public sealed partial class StudioWindow
                 "edit-citation",
                 "insert-bibliography",
                 "citation-library",
+                "zotero-web-connect",
+                "zotero-web-refresh",
+                "zotero-web-disconnect",
                 "footnote-remove",
                 "table-from-clipboard",
                 "insert-page",
@@ -115,6 +118,7 @@ public sealed partial class StudioWindow
         }
         UpdateScriptFormattingState();
         UpdateListToggleState();
+        ShowZoteroWebState();
         UpdateProofingCounter();
         _proofingDictionariesPanel?.Show( State.ProjectDictionary, _runtime.PersonalDictionary.Current );
         ShowBookmarks();

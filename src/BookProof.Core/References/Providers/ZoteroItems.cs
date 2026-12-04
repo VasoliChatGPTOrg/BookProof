@@ -56,6 +56,27 @@ internal static class ZoteroItems
         };
     }
 
+    /// <summary>
+    /// The path of one page of records under the API root: the library or collection, the reader's search over title,
+    /// creators and year, and only bibliographic records. A page larger than <see cref="ReferenceQuery.MaximumPage"/> is refused.
+    /// </summary>
+    internal static string ItemsPath( ReferenceQuery query, bool local )
+    {
+        ArgumentNullException.ThrowIfNull( query );
+        if ( query.Start < 0 || query.Limit is < 1 or > ReferenceQuery.MaximumPage )
+        {
+            throw new ArgumentOutOfRangeException( nameof( query ) );
+        }
+
+        var scope = LibraryPath( query.Library, local ) + ( query.Collection is null ? "" : "/collections/" + Uri.EscapeDataString( query.Collection ) );
+        var search = string.IsNullOrWhiteSpace( query.Search ) ? "" : "&qmode=titleCreatorYear&q=" + Uri.EscapeDataString( query.Search.Trim() );
+        var page = string.Create( CultureInfo.InvariantCulture, $"{scope}/items?format=json&include=data&sort=title&direction=asc&start={query.Start}&limit={query.Limit}" );
+        return page + BibliographicOnly() + search;
+    }
+
+    /// <summary>The query that leaves out attachments, notes and annotations.</summary>
+    internal static string BibliographicOnly() => string.Concat( NonBibliographicTypes.Select( type => "&itemType=-" + type ) );
+
     internal static ReferencePage ReadItems( ReadOnlyMemory<byte> json, int total, int start, CancellationToken ct )
     {
         var items = ImmutableArray.CreateBuilder<BibliographicItem>();

@@ -35,6 +35,11 @@ internal sealed partial class CoreSuite
         return response;
     }
 
+    /// <summary>Whether a Zotero API request asked for <paramref name="page"/> of <paramref name="search"/> over bibliographic records only.</summary>
+    private static bool AsksForPage( Uri asked, string page, string search ) =>
+        asked.Query.Contains( page, StringComparison.Ordinal ) && asked.Query.Contains( search, StringComparison.Ordinal )
+        && asked.Query.Contains( "itemType=-attachment&itemType=-note&itemType=-annotation", StringComparison.Ordinal );
+
     /// <summary>Whether <paramref name="action"/> ends with <typeparamref name="TError"/> (or a kind of it).</summary>
     private static async Task<bool> RefusedAsync<TError>( Func<Task> action ) where TError : Exception
     {
@@ -129,8 +134,7 @@ internal sealed partial class CoreSuite
 
             var page = await provider.ItemsAsync( new( "user:7001", Search: " Kant & co ", Start: 100, Limit: 50 ) );
             var asked = handler.Requests[ ^ 1 ];
-            Check( asked.Query.Contains( "start=100&limit=50", StringComparison.Ordinal ) && asked.Query.Contains( "q=Kant%20%26%20co", StringComparison.Ordinal ) && asked.Query.Contains( "itemType=-attachment&itemType=-note&itemType=-annotation", StringComparison.Ordinal ),
-                "The page, the escaped search or the bibliographic filter were not requested: " + asked.Query );
+            Check( AsksForPage( asked, "start=100&limit=50", "q=Kant%20%26%20co" ), "The page, the escaped search or the bibliographic filter were not requested: " + asked.Query );
             Check( page is { Total: 250, Start: 100, Skipped: 2 } && page.Items.Select( item => item.Key ).SequenceEqual( [ new( "zotero", "user:7001", "KANT1781" ), new( "zotero", "group:88", "ANDR1945" ) ] ),
                 "The page does not hold the two works with their provider, library and item identity" );
             var kant = page.Items[ 0 ];

@@ -2,8 +2,11 @@ using System.Collections.Concurrent;
 
 namespace Vipl.BookProof.Core;
 
-/// <summary>A page of a library and whether it came from what was read earlier because the provider did not answer.</summary>
-public sealed record ReferenceReading( ReferencePage Page, bool Offline );
+/// <summary>
+/// A page of a library and whether it came from what was read earlier because the provider could not be read;
+/// <paramref name="Status"/> says why: not answering, refusing the credential or asking to wait.
+/// </summary>
+public sealed record ReferenceReading( ReferencePage Page, bool Offline, ReferenceProviderStatus Status = ReferenceProviderStatus.Connected );
 
 /// <summary>
 /// Reads pages of a provider's library and remembers them, so a search still shows real records when the provider
@@ -36,9 +39,9 @@ public sealed class ReferenceLibraryReader( IReferenceProvider provider )
             Remember( query, page );
             return new( page, false );
         }
-        catch ( ReferenceProviderException )
+        catch ( ReferenceProviderException error )
         {
-            return new( _pages.TryGetValue( query, out var remembered ) ? remembered.Page : Remembered( query ), true );
+            return new( _pages.TryGetValue( query, out var remembered ) ? remembered.Page : Remembered( query ), true, error.Status );
         }
     }
 

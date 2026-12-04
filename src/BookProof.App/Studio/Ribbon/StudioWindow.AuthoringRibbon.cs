@@ -134,5 +134,7 @@ public sealed partial class StudioWindow
             Column( RibbonSmall( "insert-index-entry", UiText.RibbonMarkIndexEntry, "page-anchor" ), RibbonSmall( "insert-index", UiText.RibbonInsertIndex, "book" ) ) ),
         Group( UiText.RibbonZotero,
             4,
-            Column( RibbonSmall( "zotero-connect", UiText.RibbonConnectZotero, "sync" ), RibbonSmall( "unlink-citations", UiText.RibbonUnlinkCitations, "unlink" ) ) ) );
+            Column( RibbonSmall( "zotero-connect", UiText.RibbonConnectZotero, "sync" ), RibbonSmall( "unlink-citations", UiText.RibbonUnlinkCitations, "unlink" ) ),
+            Column( RibbonSmall( "zotero-web-connect", UiText.RibbonConnectZoteroWeb, "globe" ),
+                Row( IconCommand( "zotero-web-refresh", UiText.RibbonRefreshZoteroWeb, "refresh" ), IconCommand( "zotero-web-disconnect", UiText.RibbonDisconnectZoteroWeb, "close" ) ) ) ) );
 }

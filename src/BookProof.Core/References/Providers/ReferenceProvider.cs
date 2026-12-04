@@ -15,7 +15,13 @@ public enum ReferenceProviderStatus
     Unsupported,
 
     /// <summary>Something answered, but not as the provider does.</summary>
-    InvalidResponse
+    InvalidResponse,
+
+    /// <summary>The provider refused the credential it was given: wrong, revoked or without read access. It is not sent again.</summary>
+    Unauthorized,
+
+    /// <summary>The provider asked this application to wait longer than it waits before asking again.</summary>
+    Throttled
 }
 
 /// <summary>What a provider reported when asked; <paramref name="InstanceId"/> identifies the installation that answered.</summary>

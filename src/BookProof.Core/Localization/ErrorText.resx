@@ -2045,6 +2045,21 @@ AFTER
   <data name="ReferenceProviderUnknownLibrary" xml:space="preserve">
     <value>That reference library is not one this provider offers.</value>
   </data>
+  <data name="ZoteroWebKeyMalformed" xml:space="preserve">
+    <value>A Zotero API key consists of letters and digits only.</value>
+  </data>
+  <data name="ZoteroWebKeyRefused" xml:space="preserve">
+    <value>Zotero refused the API key. It is not sent again until you connect with a valid key.</value>
+  </data>
+  <data name="ZoteroWebKeyCannotRead" xml:space="preserve">
+    <value>The Zotero API key is not allowed to read any library.</value>
+  </data>
+  <data name="ZoteroWebThrottled" xml:space="preserve">
+    <value>Zotero asked BookProof to wait before asking again. Try again in a few minutes.</value>
+  </data>
+  <data name="ZoteroWebUnreachable" xml:space="preserve">
+    <value>The Zotero web API cannot be reached. Check the internet connection.</value>
+  </data>
   <data name="SelectTextToAnnotate" xml:space="preserve">
     <value>Select the text to annotate first.</value>
   </data>

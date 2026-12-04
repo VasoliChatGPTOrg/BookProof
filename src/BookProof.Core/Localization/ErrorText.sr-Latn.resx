@@ -2045,6 +2045,21 @@ POSLE
   <data name="ReferenceProviderUnknownLibrary" xml:space="preserve">
     <value>Ovaj provajder ne nudi tu biblioteku referenci.</value>
   </data>
+  <data name="ZoteroWebKeyMalformed" xml:space="preserve">
+    <value>Zotero API ključ se sastoji samo od slova i cifara.</value>
+  </data>
+  <data name="ZoteroWebKeyRefused" xml:space="preserve">
+    <value>Zotero je odbio API ključ. Neće biti ponovo poslat dok se ne povežete ispravnim ključem.</value>
+  </data>
+  <data name="ZoteroWebKeyCannotRead" xml:space="preserve">
+    <value>Ovaj Zotero API ključ nema pravo da čita nijednu biblioteku.</value>
+  </data>
+  <data name="ZoteroWebThrottled" xml:space="preserve">
+    <value>Zotero je zatražio od BookProof-a da sačeka pre sledećeg zahteva. Pokušajte ponovo za nekoliko minuta.</value>
+  </data>
+  <data name="ZoteroWebUnreachable" xml:space="preserve">
+    <value>Zotero veb API nije dostupan. Proverite internet vezu.</value>
+  </data>
   <data name="SelectTextToAnnotate" xml:space="preserve">
     <value>Najpre izaberite tekst za anotaciju.</value>
   </data>

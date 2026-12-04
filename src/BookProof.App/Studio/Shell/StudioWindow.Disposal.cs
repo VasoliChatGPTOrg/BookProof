@@ -28,6 +28,7 @@ public sealed partial class StudioWindow : IDisposable
         _reviewBatches.Dispose();
         _reviewRefresh.Dispose();
         _sourceEdits.Dispose();
+        _zoteroWebWork.Dispose();
         _sourceWork.Dispose();
         _syncWork.Dispose();
         _uniformMatchWork.Dispose();

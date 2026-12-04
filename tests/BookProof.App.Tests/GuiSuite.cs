@@ -96,6 +96,7 @@ internal sealed partial class GuiSuite : IDisposable
         PackageCompletion();
         ZoteroConnectionWorkflow();
         ZoteroLibraryWorkflow();
+        ZoteroWebConnectionWorkflow();
         LayoutDialogs();
         NotesAcrossResources();
         HomeQuickStyleGallery();

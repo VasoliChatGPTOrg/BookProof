@@ -16,6 +16,7 @@ internal static class ScriptedServices
         services.AddSingleton<IStudioDialogs, ScriptedDialogs>();
         services.AddSingleton<IWorkspaceClipboard, ScriptedClipboard>();
         services.AddSingleton( new ZoteroConnection( Path.Combine( directory, ZoteroConnection.SettingsFileName ), () => new( new ScriptedZotero() ) ) );
+        services.AddSingleton( _ => new ZoteroWebConnection( ScriptedZoteroWeb.Credentials = new(), () => new( new ScriptedZoteroWeb() ) ) );
     }
 
     extension( StudioWindow studio )

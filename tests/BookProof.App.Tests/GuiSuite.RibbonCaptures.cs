@@ -27,6 +27,7 @@ internal sealed partial class GuiSuite
         CaptureRibbonTabs();
         CaptureReferenceImport();
         CaptureCitationInsertion();
+        CaptureZoteroWebConnection();
         CapturePrintPageSetup();
         CaptureProofingFindings();
         CaptureCitationStyle();
@@ -60,6 +61,27 @@ internal sealed partial class GuiSuite
                 InvokeTextDialogButton( dialog, UiText.Cancel, importing );
             }
         }
+        studio.CloseTestSession();
+    } );
+
+    // Issue #385 (native dialog, truthful state, localized and keyboard accessible): the key dialog is rendered in every
+    // application theme after the API refused a key, so its masked field, its refusal and its storage note can be reviewed.
+    private void CaptureZoteroWebConnection() => Test( "The Zotero web API connection dialog renders a refused key in each application theme",
+        () =>
+    {
+        var report = _captureReport ?? throw new InvalidOperationException( "Zotero web captures need a capture report." );
+        var studio = OpenRevision( Sample( "revision.epub" ) );
+        ScriptedZoteroWeb.State = ScriptedZoteroWeb.Answer.Library;
+        foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ) )
+        {
+            var ( command, dialog ) = OpenZoteroWebConnection( studio );
+            EnterZoteroWebKey( dialog, "Wrong000000000000000000A" );
+            dialog.UpdateLayout();
+            report.Add( dialog, "zotero-web-connection-" + theme, "popup-or-dialog", theme );
+            dialog.Close();
+            Pump( command );
+        }
+
         studio.CloseTestSession();
     } );
 

@@ -1,7 +1,7 @@
 namespace Vipl.BookProof.App.Dialogs.References;
 
 /// <summary>
-/// Searches and browses the connected Zotero library and returns the records the reader explicitly chose. Typing
+/// Searches and browses the libraries of the connected sources and returns the records the reader explicitly chose. Typing
 /// starts one search after a pause, a newer request replaces an older one, and nothing in the project changes until
 /// the dialog is confirmed. Records come only from the provider or from what it returned earlier, marked offline.
 /// </summary>
@@ -10,7 +10,7 @@ internal sealed class ZoteroLibraryDialog : StudioDialog, IDisposable
     /// <summary>How long typing must pause before the library is searched.</summary>
     private static readonly TimeSpan SearchDelay = TimeSpan.FromMilliseconds( 250 );
 
-    private readonly ReferenceLibraryReader _reader;
+    private readonly IReadOnlyList<ReferenceSourceLibrary> _libraries;
     private readonly IReadOnlySet<BibliographicKey> _inProject;
     private readonly ComboBox _library;
     private readonly ComboBox _collection;
@@ -28,14 +28,20 @@ internal sealed class ZoteroLibraryDialog : StudioDialog, IDisposable
     /// <summary>The read that is running or last ran; the list shows its records when it ends unless a newer one replaced it.</summary>
     internal Task Loading { get; private set; } = Task.CompletedTask;
 
-    internal ZoteroLibraryDialog( ReferenceLibraryReader reader, IReadOnlyList<ReferenceLibraryInfo> libraries, IReadOnlySet<BibliographicKey> inProject )
+    /// <summary>
+    /// A dialog over <paramref name="libraries"/>, which name their source when more than one source is connected, so
+    /// the reader's own library read from Zotero Desktop and from the web API stay two choices.
+    /// </summary>
+    internal ZoteroLibraryDialog( IReadOnlyList<ReferenceSourceLibrary> libraries, IReadOnlySet<BibliographicKey> inProject )
     {
-        _reader = reader;
+        _libraries = libraries;
         _inProject = inProject;
         Title = UiText.RibbonZoteroLibrary;
         Classes.Add( "studio-presentation-dialog" );
-        DialogOption<string>[] scopes = [ .. libraries.Select( library => new DialogOption<string>( library.Id, library.Name ) ) ];
-        _library = ChoiceField( "ZoteroLibraryScope", scopes, scopes[ 0 ].Value, UiText.ZoteroLibraryScope );
+        var named = libraries.Select( library => library.Source ).Distinct().Count() > 1;
+        DialogOption<int>[] scopes = [ .. libraries.Select( ( library, index ) =>
+            new DialogOption<int>( index, named ? UiText.Format( UiText.ZoteroLibrarySourceName, library.Library.Name, library.Source ) : library.Library.Name ) ) ];
+        _library = ChoiceField( "ZoteroLibraryScope", scopes, 0, UiText.ZoteroLibraryScope );
         _collection = ChoiceField( "ZoteroLibraryCollection", [ new DialogOption<string?>( null, UiText.ZoteroAllItems ) ], null, UiText.ZoteroLibraryCollection );
         _search = TextField( "ZoteroLibrarySearch", "", UiText.ZoteroLibrarySearch );
         _search.PlaceholderText = UiText.ZoteroLibrarySearch;
@@ -59,17 +65,17 @@ internal sealed class ZoteroLibraryDialog : StudioDialog, IDisposable
     /// <summary>Closing cancels the request in progress.</summary>
     public void Dispose() => _requests.Dispose();
 
-    private string Library => ( ( DialogOption<string> ) _library.SelectedItem! ).Value;
+    private ReferenceSourceLibrary Source => _libraries[ ( ( DialogOption<int> ) _library.SelectedItem! ).Value ];
 
     /// <summary>Reads the collections of the chosen library, then its records; a library that cannot be read keeps only All items.</summary>
     private async Task ChangeLibraryAsync()
     {
         var token = Replace();
-        var library = Library;
+        var source = Source;
         ImmutableArray<ReferenceCollection> collections = [];
         try
         {
-            collections = await Task.Run( () => _reader.Provider.CollectionsAsync( library, token ), token );
+            collections = await Task.Run( () => source.Reader.Provider.CollectionsAsync( source.Library.Id, token ), token );
         }
         catch ( Exception error ) when ( error is ReferenceProviderException or OperationCanceledException )
         {
@@ -105,8 +111,9 @@ internal sealed class ZoteroLibraryDialog : StudioDialog, IDisposable
                 await Task.Delay( SearchDelay, token );
             }
 
-            var query = new ReferenceQuery( Library, ( _collection.SelectedItem as DialogOption<string?> )?.Value, _search.Text, append ? _shown.Count : 0 );
-            var reading = await Task.Run( () => _reader.ReadAsync( query, token ), token );
+            var source = Source;
+            var query = new ReferenceQuery( source.Library.Id, ( _collection.SelectedItem as DialogOption<string?> )?.Value, _search.Text, append ? _shown.Count : 0 );
+            var reading = await Task.Run( () => source.Reader.ReadAsync( query, token ), token );
             if ( token.IsCancellationRequested )
                 return;
             Show( reading, append );
@@ -134,9 +141,20 @@ internal sealed class ZoteroLibraryDialog : StudioDialog, IDisposable
         }
 
         _showing = false;
-        _status.Text = _shown.Count == 0 ? reading.Offline ? UiText.ZoteroLibraryOfflineEmpty : UiText.ZoteroLibraryEmpty
-            : UiText.Format( reading.Offline ? UiText.ZoteroLibraryOffline : UiText.ZoteroLibraryShowing, _shown.Count, _total );
+        _status.Text = Describe( reading, _shown.Count, _total );
         Update();
+    }
+
+    /// <summary>How many records are shown and, when the source could not be read, why only records read earlier are.</summary>
+    private static string Describe( ReferenceReading reading, int shown, int total )
+    {
+        if ( !reading.Offline )
+            return shown == 0 ? UiText.ZoteroLibraryEmpty : UiText.Format( UiText.ZoteroLibraryShowing, shown, total );
+        if ( reading.Status is not ( ReferenceProviderStatus.Unauthorized or ReferenceProviderStatus.Throttled ) )
+            return shown == 0 ? UiText.ZoteroLibraryOfflineEmpty : UiText.Format( UiText.ZoteroLibraryOffline, shown, total );
+        if ( shown == 0 )
+            return UiText.ZoteroLibraryNoRememberedMatch;
+        return UiText.Format( reading.Status == ReferenceProviderStatus.Throttled ? UiText.ZoteroLibraryThrottled : UiText.ZoteroLibraryRefused, shown, total );
     }
 
     /// <summary>Type, creators, date, title and edition, then whether the record is already in the project.</summary>
