@@ -1,3 +1,5 @@
+using Vipl.BookProof.App.Shell.Panels;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -25,13 +27,14 @@ public sealed partial class StudioWindow
         }
         State.ProofingIgnoreRules.Add( rule );
         request.Session.Touch();
-        _proofingQueue = queue with
+        var remaining = FilterByIgnoreRules( queue.Findings );
+        _proofingQueue = queue.Resolve( queue.Findings.Where( finding => !remaining.Contains( finding ) ), ProofingFindingStatus.Ignored ) with
         {
             Request = request with
             {
                 Version = request.Session.ChangeVersion
             },
-            Findings = FilterByIgnoreRules( queue.Findings )
+            Findings = remaining
         };
         _activeProofingIssue = null;
         GlobalStatus.Text = UiText.ProofingIgnoreRuleSaved;

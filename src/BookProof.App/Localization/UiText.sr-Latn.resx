@@ -6849,6 +6849,18 @@ Revizija: {1}</value>
   <data name="SelectProofingIssueFirst" xml:space="preserve">
     <value>Prvo izaberite nalaz provere.</value>
   </data>
+  <data name="ProofingFindingResolved" xml:space="preserve">
+    <value>Ovaj nalaz je već prihvaćen ili zanemaren.</value>
+  </data>
+  <data name="ProofingFindingRow" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="ProofingStatusAccepted" xml:space="preserve">
+    <value>Prihvaćeno</value>
+  </data>
+  <data name="ProofingStatusIgnored" xml:space="preserve">
+    <value>Zanemareno</value>
+  </data>
   <data name="ProofingOccurrenceIgnored" xml:space="preserve">
     <value>Ova pojava je zanemarena u ovoj sesiji.</value>
   </data>

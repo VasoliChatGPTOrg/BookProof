@@ -1,3 +1,5 @@
+using Vipl.BookProof.App.Shell.Panels;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -9,8 +11,8 @@ public sealed partial class StudioWindow
     private readonly HashSet<SuppressedProofingOccurrence> _ignoredOccurrences = [];
     private EditingSession? _ignoredOccurrenceSession;
 
-    private string? IgnoreProofingUnavailable() => ProofingNavigationUnavailable() ??
-        ( _activeProofingIssue is { } finding && VisibleProofingIssues().Contains( finding ) ? null : UiText.SelectProofingIssueFirst );
+    private string? IgnoreProofingUnavailable() => ListedProofingIssueUnavailable() ??
+        ( VisibleProofingIssues().Contains( _activeProofingIssue! ) ? null : UiText.ProofingFindingResolved );
 
     private void IgnoreProofingOccurrence()
     {
@@ -18,7 +20,7 @@ public sealed partial class StudioWindow
             return;
         var source = queue.Request.Sources.Single( item => item.Path == finding.Path ).Text;
         _ignoredOccurrences.Add( new( finding, ProofingContext( source, finding.Range )! ) );
-        _proofingQueue = queue with
+        _proofingQueue = queue.Resolve( [ finding ], ProofingFindingStatus.Ignored ) with
         {
             Findings = queue.Findings.Remove( finding )
         };

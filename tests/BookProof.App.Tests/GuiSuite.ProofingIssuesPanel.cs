@@ -78,4 +78,53 @@ internal sealed partial class GuiSuite
         Check( list.ItemCount == 2 && editor.Document.Text == source && !studio.Session.HasDrafts, "Clearing the search did not restore every finding" );
         studio.CloseTestSession();
     }
+
+    // Issue #464 (a status for accepted and ignored findings, which gives the Unresolved filter its meaning): the table keeps
+    // a finding that was ignored or accepted, with its status, until the next check, so the reader sees what was decided;
+    // corrections refuse it, previous and next skip it, going to an accepted finding shows its correction, and the
+    // Unresolved filter hides both. One Undo restores the book.
+    private void CheckProofingFindingStatus()
+    {
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Proofing</title></head><body>"
+            + "<p>ﬀ opens the paragraph, which closes with ﬃ.</p></body></html>";
+        var ( studio, _, list ) = OpenProofingIssues( source );
+        list.SelectedIndex = 0;
+        Execute( studio, "ignore-once" );
+        Check( list.ItemCount == 2 && Row( 0 ).StartsWith( UiText.ProofingStatusIgnored, StringComparison.Ordinal )
+            && Row( 1 ).StartsWith( UiText.RibbonUnresolved, StringComparison.Ordinal ),
+            "The ignored finding was not listed with its status: " + Row( 0 ) );
+        list.SelectedIndex = 0;
+        Check( studio.CommandUnavailable( "replace-proof-issue" ) == UiText.ProofingFindingResolved && studio.CommandUnavailable( "ignore-once" ) == UiText.ProofingFindingResolved
+            && studio.CommandUnavailable( "proof-issue-reveal" ) is null, "An ignored finding was still offered for correction" );
+
+        Execute( studio, "proof-issue-next" );
+        var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+        Check( list.SelectedIndex == 1 && editor.SelectedText == "ﬃ", "Next did not skip the ignored finding: " + studio.GlobalStatus.Text );
+        var ( dialog, command ) = OpenTextDialog<ConfirmationDialog>( studio, "replace-proof-issue" );
+        InvokeTextDialogButton( dialog, UiText.Apply, command );
+        var corrected = source.Replace( "ﬃ", "ffi", StringComparison.Ordinal );
+        Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == corrected );
+        Check( list.ItemCount == 2 && Row( 0 ).StartsWith( UiText.ProofingStatusIgnored, StringComparison.Ordinal )
+            && Row( 1 ).StartsWith( UiText.ProofingStatusAccepted, StringComparison.Ordinal ),
+            "The accepted finding was not listed with its status: " + Row( 1 ) );
+
+        // The accepted finding's range is its correction in the corrected text.
+        list.SelectedIndex = 1;
+        Check( ( Find<TextBlock>( studio, "StudioProofingIssueDetail" ).Text ?? "" ).Contains( "closes with [ffi].", StringComparison.Ordinal ),
+            "The accepted finding did not show its correction" );
+        Execute( studio, "proof-issue-reveal" );
+        Check( editor.SelectedText == "ffi", "Going to the accepted finding did not select its correction" );
+        Execute( studio, "proof-issue-next" );
+        Check( studio.GlobalStatus.Text == UiText.ProofingFilterEmpty && list.SelectedIndex == 1, "Next moved to a resolved finding" );
+
+        Execute( studio, "proof-filter-unresolved" );
+        Check( list.ItemCount == 0, "The Unresolved filter listed resolved findings" );
+        Execute( studio, "proof-filter-all" );
+        Check( list.ItemCount == 2 );
+        Execute( studio, "undo" );
+        Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
+        studio.CloseTestSession();
+
+        string Row( int index ) => list.Items[ index ]?.ToString() ?? "";
+    }
 }

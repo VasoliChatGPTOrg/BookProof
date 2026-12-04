@@ -6849,6 +6849,18 @@ Revision: {1}</value>
   <data name="SelectProofingIssueFirst" xml:space="preserve">
     <value>Select a proofing finding first.</value>
   </data>
+  <data name="ProofingFindingResolved" xml:space="preserve">
+    <value>This finding is already accepted or ignored.</value>
+  </data>
+  <data name="ProofingFindingRow" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="ProofingStatusAccepted" xml:space="preserve">
+    <value>Accepted</value>
+  </data>
+  <data name="ProofingStatusIgnored" xml:space="preserve">
+    <value>Ignored</value>
+  </data>
   <data name="ProofingOccurrenceIgnored" xml:space="preserve">
     <value>This occurrence was ignored for this session.</value>
   </data>

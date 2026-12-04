@@ -1,4 +1,5 @@
 using Vipl.BookProof.App.Dialogs.Proofing;
+using Vipl.BookProof.App.Shell.Panels;
 
 namespace Vipl.BookProof.App;
 
@@ -104,9 +105,28 @@ public sealed partial class StudioWindow
             ct );
         if ( CurrentProofingQueueRequest( updated ) )
         {
-            SetProofingResults( updated, queue.Settings, updated.Sources.SelectMany( source => recounted[ source.Path ] ).ToArray(), providers: queue.Providers );
+            // The accepted findings, and those resolved before, stay listed at their ranges in the corrected text.
+            ImmutableArray<ResolvedProofingFinding> resolved = [ .. queue.Resolved
+                .Concat( findings.Select( finding => new ResolvedProofingFinding( finding, ProofingFindingStatus.Accepted ) ) )
+                .Select( entry => entry with
+                {
+                    Finding = MapRange( entry.Finding, byPath.GetValueOrDefault( entry.Finding.Path ) )
+                } ) ];
+            SetProofingResults( updated, queue.Settings, updated.Sources.SelectMany( source => recounted[ source.Path ] ).ToArray(), providers: queue.Providers,
+                resolved: resolved );
             await RefreshLiveAsync( false );
             GlobalStatus.Text = UiText.Format( UiText.ProofingReplacementsApplied, findings.Count );
+        }
+
+        static ProofingDiagnostic MapRange( ProofingDiagnostic finding, SourceFileTransformation? change )
+        {
+            if ( change is null )
+                return finding;
+            var start = change.MapOffset( finding.Range.Offset );
+            return finding with
+            {
+                Range = new( start, change.MapOffset( finding.Range.Offset + finding.Range.Length ) - start )
+            };
         }
 
         static ScopedProofingSource Map( ScopedProofingSource source, SourceFileTransformation? change ) => change is null ? source : source with

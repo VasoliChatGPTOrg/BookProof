@@ -41,6 +41,8 @@ internal sealed partial class GuiSuite
         Test( "The independent proofing panel retains its finding while floating or hidden and restores its dock layout", CheckProofingIssuesPanel );
         Test( "The proofing panel filters findings by their text, navigates only the filtered findings and shows the selected finding's context, line and column",
             CheckProofingIssueSearch );
+        Test( "The proofing panel lists accepted and ignored findings with their status, refuses to correct them and hides them under Unresolved",
+            CheckProofingFindingStatus );
         Test( "Live proofing debounces draft changes without moving the caret and cancels for invalid, disabled or closed sources", CheckLiveProofing );
         Test( "Batch proofing rejects a changed draft, then commits the selected cross-chapter matches together", CheckBatchProofingReplacement );
         Test( "Accepting the listed suggestions applies only the findings the filters list, in one undoable change", CheckListedProofingReplacement );

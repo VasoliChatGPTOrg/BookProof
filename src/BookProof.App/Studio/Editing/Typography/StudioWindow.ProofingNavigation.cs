@@ -1,4 +1,5 @@
 using Vipl.BookProof.App.Dialogs.Proofing;
+using Vipl.BookProof.App.Shell.Panels;
 
 namespace Vipl.BookProof.App;
 
@@ -6,10 +7,24 @@ public sealed partial class StudioWindow
 {
     private enum ProofingFilter
     {
-        All, Spelling, Grammar, Ocr, Typography
+        All, Spelling, Grammar, Ocr, Typography, Unresolved
     }
 
-    private sealed record ProofingQueue( ProofingScope Request, ProofingSettings Settings, ImmutableArray<ProofingDiagnostic> Findings, bool Live, ProofingProviders? Providers );
+    /// <summary>
+    /// A finding the queue no longer offers for correction: accepted (its range is the replacement's range in the corrected
+    /// text) or ignored. It stays listed with its status until the next check.
+    /// </summary>
+    private sealed record ResolvedProofingFinding( ProofingDiagnostic Finding, ProofingFindingStatus Status );
+
+    private sealed record ProofingQueue( ProofingScope Request, ProofingSettings Settings, ImmutableArray<ProofingDiagnostic> Findings, bool Live, ProofingProviders? Providers )
+    {
+        public ImmutableArray<ResolvedProofingFinding> Resolved { get; init; } = [];
+
+        internal ProofingQueue Resolve( IEnumerable<ProofingDiagnostic> findings, ProofingFindingStatus status ) => this with
+        {
+            Resolved = Resolved.AddRange( findings.Select( finding => new ResolvedProofingFinding( finding, status ) ) )
+        };
+    }
 
     private ( WorkspaceState Workspace, ProofingFilter Filter )? _proofingFilter;
     private ( WorkspaceState Workspace, string Text )? _proofingSearch;
@@ -28,7 +43,7 @@ public sealed partial class StudioWindow
     {
         _commandRouter.Register( "issue-navigation", ShowProofingIssuesAsync, ProofingNavigationUnavailable );
         _commandRouter.Register( "proof-issue-previous", () => MoveProofingIssueAsync( - 1 ), ProofingNavigationUnavailable );
-        _commandRouter.Register( "proof-issue-reveal", RevealSelectedProofingIssueAsync, IgnoreProofingUnavailable );
+        _commandRouter.Register( "proof-issue-reveal", RevealSelectedProofingIssueAsync, ListedProofingIssueUnavailable );
         _commandRouter.Register( "proof-issue-next", () => MoveProofingIssueAsync( 1 ), ProofingNavigationUnavailable );
         _commandRouter.Register( [ "proof-filter-all", "proof-filter-spelling", "proof-filter-grammar", "proof-filter-ocr", "proof-filter-typography", "proof-filter-unresolved" ],
             SetProofingFilter, _ => ProofingOptionsUnavailable() );
@@ -74,48 +89,76 @@ public sealed partial class StudioWindow
             "proof-filter-grammar" => ProofingFilter.Grammar,
             "proof-filter-ocr" => ProofingFilter.Ocr,
             "proof-filter-typography" => ProofingFilter.Typography,
+            "proof-filter-unresolved" => ProofingFilter.Unresolved,
             _ => ProofingFilter.All
         };
         _proofingFilter = ( State, filter );
         UpdateProofingCounter();
     }
 
-    private ImmutableArray<ProofingDiagnostic> VisibleProofingIssues()
+    /// <summary>The findings the correction commands act on: the listed findings that are still unresolved.</summary>
+    private ImmutableArray<ProofingDiagnostic> VisibleProofingIssues() =>
+        [ .. ListedProofingFindings().Where( row => row.Status == ProofingFindingStatus.Unresolved ).Select( row => row.Finding ) ];
+
+    /// <summary>
+    /// The findings the table lists: the queue's findings and those accepted or ignored since the check, in source order,
+    /// narrowed by the kind and text filters. The Unresolved filter leaves out the accepted and ignored ones.
+    /// </summary>
+    private ImmutableArray<ProofingFindingRow> ListedProofingFindings()
     {
         if ( CurrentProofingQueue is not { } queue )
             return [];
+        var filter = CurrentProofingFilter;
         var search = CurrentProofingSearch.Trim();
-        ImmutableArray<ProofingDiagnostic> enabled = [ .. queue.Findings.Where( finding =>
-            !State.DisabledProofingRules.Any( rule => rule.Blocks( finding ) ) && !ProofingLanguages.Excludes( State.DisabledProofingLanguages, finding ) && !IsKnownProofingTerm( finding )
-            && ContainsProofingSearch( finding, search ) ) ];
-        return CurrentProofingFilter switch
-        {
-            ProofingFilter.Ocr => OfKind( ProofingDiagnosticKind.Ocr ),
-            ProofingFilter.Typography => OfKind( ProofingDiagnosticKind.Typography ),
-            ProofingFilter.Grammar => OfKind( ProofingDiagnosticKind.Grammar ),
-            ProofingFilter.Spelling => OfKind( ProofingDiagnosticKind.Spelling ),
-            ProofingFilter.All => enabled,
-            _ => []
-        };
+        var sourceOrder = queue.Request.Sources
+            .Select( ( source, index ) => ( source.Path, index ) )
+            .ToDictionary( item => item.Path, item => item.index, StringComparer.Ordinal );
+        IEnumerable<ProofingFindingRow> resolved = filter == ProofingFilter.Unresolved ? [] : queue.Resolved.Select( entry => new ProofingFindingRow( entry.Finding, entry.Status ) );
+        return [ .. queue.Findings
+            .Select( finding => new ProofingFindingRow( finding, ProofingFindingStatus.Unresolved ) )
+            .Concat( resolved )
+            .Where( row => Listed( row.Finding ) )
+            .OrderBy( row => sourceOrder.GetValueOrDefault( row.Finding.Path ) )
+            .ThenBy( row => row.Finding.Range.Offset ) ];
 
-        ImmutableArray<ProofingDiagnostic> OfKind( ProofingDiagnosticKind kind ) => [ .. enabled.Where( finding => finding.Category == kind ) ];
+        bool Listed( ProofingDiagnostic finding ) => OfFilteredKind( finding ) && ContainsProofingSearch( finding, search ) &&
+            !State.DisabledProofingRules.Any( rule => rule.Blocks( finding ) ) && !ProofingLanguages.Excludes( State.DisabledProofingLanguages, finding ) && !IsKnownProofingTerm( finding );
+
+        bool OfFilteredKind( ProofingDiagnostic finding ) => filter switch
+        {
+            ProofingFilter.Ocr => finding.Category == ProofingDiagnosticKind.Ocr,
+            ProofingFilter.Typography => finding.Category == ProofingDiagnosticKind.Typography,
+            ProofingFilter.Grammar => finding.Category == ProofingDiagnosticKind.Grammar,
+            ProofingFilter.Spelling => finding.Category == ProofingDiagnosticKind.Spelling,
+            _ => true
+        };
     }
+
+    /// <summary>Going to a finding works for every listed one, including an accepted finding, whose range is its correction.</summary>
+    private string? ListedProofingIssueUnavailable() => ProofingNavigationUnavailable() ??
+        ( _activeProofingIssue is { } finding && ListedProofingFindings().Any( row => row.Finding == finding ) ? null : UiText.SelectProofingIssueFirst );
 
     private void UpdateProofingCounter()
     {
+        var listed = ListedProofingFindings();
         var visible = VisibleProofingIssues();
         var index = _activeProofingIssue is { } active ? visible.IndexOf( active ) : - 1;
         _proofingCounter.Text = UiText.Format( UiText.ChangeIndexTotal, index + 1, visible.Length );
         StudioControls.Describe( _proofingCounter, _proofingCounter.Text );
         UpdateLiveProofingStatus( visible.Length );
-        _proofingIssuesPanel?.Show( visible, _activeProofingIssue, _proofingCounter.Text, CurrentProofingSearch );
+        _proofingIssuesPanel?.Show( listed, _activeProofingIssue, _proofingCounter.Text, CurrentProofingSearch );
         _status.ShowIssues( visible.Length );
     }
 
     private void SetProofingResults( ProofingScope request, ProofingSettings settings, IReadOnlyList<ProofingDiagnostic> findings, bool live = false,
-        ProofingProviders? providers = null )
+        ProofingProviders? providers = null, ImmutableArray<ResolvedProofingFinding> resolved = default )
     {
-        _proofingQueue = new( request, settings, FilterByIgnoreRules( RetainUnsuppressedFindings( request, findings ) ), live, providers );
+        var open = FilterByIgnoreRules( RetainUnsuppressedFindings( request, findings ) );
+        // An occurrence ignored once returns when its context changed; it is then listed once, as unresolved.
+        _proofingQueue = new( request, settings, open, live, providers )
+        {
+            Resolved = resolved.IsDefault ? [] : [ .. resolved.Where( entry => !open.Contains( entry.Finding ) ) ]
+        };
         _activeProofingIssue = null;
         UpdateContentCommands();
     }
@@ -135,15 +178,21 @@ public sealed partial class StudioWindow
     {
         if ( CommandRefused( direction < 0 ? "proof-issue-previous" : "proof-issue-next" ) || CurrentProofingQueue is not { } queue )
             return;
-        var visible = VisibleProofingIssues();
-        if ( visible.IsEmpty )
+        var listed = ListedProofingFindings();
+        if ( !listed.Any( row => row.Status == ProofingFindingStatus.Unresolved ) )
         {
             GlobalStatus.Text = UiText.ProofingFilterEmpty;
             return;
         }
-        var index = _activeProofingIssue is { } active ? visible.IndexOf( active ) : - 1;
-        var next = index < 0 ? ( direction < 0 ? visible.Length - 1 : 0 ) : ( index + direction + visible.Length ) % visible.Length;
-        await RevealProofingIssueAsync( queue, visible[ next ] );
+        // Previous and next step over accepted and ignored rows to the nearest unresolved finding in that direction.
+        var index = _activeProofingIssue is { } active ? listed.Select( row => row.Finding ).ToList().IndexOf( active ) : - 1;
+        var next = index < 0 && direction < 0 ? listed.Length : index;
+        do
+        {
+            next = ( next + direction + listed.Length ) % listed.Length;
+        }
+        while ( listed[ next ].Status != ProofingFindingStatus.Unresolved );
+        await RevealProofingIssueAsync( queue, listed[ next ].Finding );
     }
 
     private void ShowSelectedProofingIssue( ProofingDiagnostic? issue )

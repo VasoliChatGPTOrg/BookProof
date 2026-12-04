@@ -3,6 +3,15 @@ using Vipl.BookProof.App.Dialogs.Proofing;
 
 namespace Vipl.BookProof.App.Shell.Panels;
 
+/// <summary>Where a listed finding stands: still to correct, accepted (its suggestion applied) or ignored.</summary>
+internal enum ProofingFindingStatus
+{
+    Unresolved, Accepted, Ignored
+}
+
+/// <summary>One row of the findings table.</summary>
+internal sealed record ProofingFindingRow( ProofingDiagnostic Finding, ProofingFindingStatus Status );
+
 internal sealed class ProofingIssuesPanel
 {
     private readonly TextBox _search;
@@ -50,7 +59,7 @@ internal sealed class ProofingIssuesPanel
         {
             if ( !_refreshing.Suppressed )
             {
-                select( ( _findings.SelectedItem as ViewChoice<ProofingDiagnostic> )?.Value );
+                select( ( _findings.SelectedItem as ViewChoice<ProofingFindingRow> )?.Value.Finding );
             }
         };
         Content = new StackPanel
@@ -63,7 +72,7 @@ internal sealed class ProofingIssuesPanel
         };
     }
 
-    internal void Show( ImmutableArray<ProofingDiagnostic> issues, ProofingDiagnostic? active, string counter, string search )
+    internal void Show( ImmutableArray<ProofingFindingRow> rows, ProofingDiagnostic? active, string counter, string search )
     {
         using ( _refreshing.Enter() )
         {
@@ -71,22 +80,35 @@ internal sealed class ProofingIssuesPanel
             {
                 _search.Text = search;
             }
-            var previous = _findings.ItemsSource as ViewChoice<ProofingDiagnostic>[];
-            if ( previous is null || !previous.Select( row => row.Value ).SequenceEqual( issues ) )
+            var previous = _findings.ItemsSource as ViewChoice<ProofingFindingRow>[];
+            if ( previous is null || !previous.Select( row => row.Value ).SequenceEqual( rows ) )
             {
-                _findings.ItemsSource = issues.Select( issue => ProofingResultsDialog.Row( issue ) ).ToArray();
+                _findings.ItemsSource = rows.Select( Row ).ToArray();
             }
-            _findings.SelectedIndex = active is null ? - 1 : issues.IndexOf( active );
+            var selected = active is null ? - 1 : rows.Select( row => row.Finding ).ToList().IndexOf( active );
+            _findings.SelectedIndex = selected;
             _count.Text = counter;
-            _detail.Text = _findings.SelectedIndex >= 0 && active is not null ? Detail( active ) : UiText.ProofingSuggestionsEmpty;
+            _detail.Text = selected >= 0 ? Detail( rows[ selected ] ) : UiText.ProofingSuggestionsEmpty;
         }
     }
 
-    private string Detail( ProofingDiagnostic issue )
+    /// <summary>The row names its status first, so a reader and an assistive technology hear whether it still needs a correction.</summary>
+    private static ViewChoice<ProofingFindingRow> Row( ProofingFindingRow row ) =>
+        new( row, UiText.Format( UiText.ProofingFindingRow, Caption( row.Status ), ProofingResultsDialog.Row( row.Finding ).Caption ) );
+
+    internal static string Caption( ProofingFindingStatus status ) => status switch
     {
+        ProofingFindingStatus.Accepted => UiText.ProofingStatusAccepted,
+        ProofingFindingStatus.Ignored => UiText.ProofingStatusIgnored,
+        _ => UiText.RibbonUnresolved
+    };
+
+    private string Detail( ProofingFindingRow row )
+    {
+        var issue = row.Finding;
         var context = _context( issue );
         var location = context is null ? issue.Range.Offset.ToString( CultureInfo.CurrentCulture ) : UiText.Format( UiText.ProofingIssueLine, context.Line, context.Column );
-        var details = UiText.Format( UiText.ProofingIssueDetails,
+        var details = Caption( row.Status ) + Environment.NewLine + UiText.Format( UiText.ProofingIssueDetails,
             issue.Path, location, issue.Language ?? UiText.NotSpecified, issue.Evidence, issue.Suggestion?.After ?? UiText.NoProofingReplacement );
         return context is null ? details : UiText.Format( UiText.ProofingIssueContext, context.Before, context.Match, context.After ) + Environment.NewLine + details;
     }
