@@ -10,10 +10,12 @@
     <LangVersion>15.0</LangVersion>
     <AvaloniaVersion>12.2.1</AvaloniaVersion>
     <AvaloniaEditVersion>12.0.0</AvaloniaEditVersion>
-    <!-- One native Skia and HarfBuzz ABI for the renderer, SVG images and PDF pages. Avalonia 12.2 renders with SkiaSharp 4
-         and HarfBuzzSharp 14 in its browser head, and Svg.Skia 5 and PDFtoImage 5.4 require them; every head names the
-         same managed and native release so no package brings an older one. -->
+    <!-- Use matching managed and native Skia and HarfBuzz packages for the renderer, SVG images and PDF pages.
+         Avalonia's browser head, Svg.Skia 5 and PDFtoImage 5.4 depend on the SkiaSharp 4 and HarfBuzzSharp 14 stack. -->
     <SkiaSharpVersion>4.159.0</SkiaSharpVersion>
+    <!-- Build 764: SkiaSharp 4.159.0 crashes on win-x86 in sk_fontmgr_create_from_stream, also used by Avalonia.
+         Keep the managed and native x86 packages together on the Skia 4 release required by Svg.Skia 5.2.5. -->
+    <SkiaSharpVersion Condition="'$(RuntimeIdentifier)' == 'win-x86'">4.151.1</SkiaSharpVersion>
     <HarfBuzzSharpVersion>14.4.0.202</HarfBuzzSharpVersion>
     <SvgSkiaVersion>5.2.5</SvgSkiaVersion>
     <PdfToImageVersion>5.4.0</PdfToImageVersion>
