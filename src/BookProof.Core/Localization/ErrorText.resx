@@ -701,6 +701,33 @@ AFTER
   <data name="XhtmlSyntaxRule" xml:space="preserve">
     <value>XHTML syntax</value>
   </data>
+  <data name="XPathDocumentNotReadable" xml:space="preserve">
+    <value>“{0}” is not well-formed XHTML and was not searched. Line {1}, column {2}: {3}</value>
+  </data>
+  <data name="XPathExpressionNotNodeSet" xml:space="preserve">
+    <value>The XPath expression “{0}” computes a number, text or truth value instead of selecting elements.</value>
+  </data>
+  <data name="XPathExpressionNotValid" xml:space="preserve">
+    <value>“{0}” is not a valid XPath 1.0 expression.</value>
+  </data>
+  <data name="XPathExpressionTooLong" xml:space="preserve">
+    <value>An XPath expression can have at most {0} characters.</value>
+  </data>
+  <data name="XPathFunctionNotSupported" xml:space="preserve">
+    <value>The XPath expression “{0}” calls “{1}”, which is not an XPath 1.0 function.</value>
+  </data>
+  <data name="XPathMatchLimitReached" xml:space="preserve">
+    <value>The XPath expression “{0}” matches more than {1} elements in one document or {2} in the book. Narrow it before the output uses it.</value>
+  </data>
+  <data name="XPathPrefixNotDefined" xml:space="preserve">
+    <value>The XPath expression “{0}” uses the prefix “{1}”, which is not defined. The defined prefixes are {2}.</value>
+  </data>
+  <data name="XPathSelectsNonElements" xml:space="preserve">
+    <value>The XPath expression “{0}” selects text, attributes or other nodes that are not elements.</value>
+  </data>
+  <data name="XPathVariablesNotSupported" xml:space="preserve">
+    <value>The XPath expression “{0}” uses the variable “{1}”; structure detection has no variables.</value>
+  </data>
   <data name="SelectTextForInlineFormatting" xml:space="preserve">
     <value>Select text to format first.</value>
   </data>

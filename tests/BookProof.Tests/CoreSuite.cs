@@ -49,6 +49,7 @@ internal sealed partial class CoreSuite
         await MetadataEditing();
         await TableOfContentsEditing();
         await ReadingContents();
+        await StructureDetectionChecks();
         await NotesOfABook();
         await AttributeEditing();
         await FileOperations();

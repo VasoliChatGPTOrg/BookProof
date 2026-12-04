@@ -701,6 +701,33 @@ POSLE
   <data name="XhtmlSyntaxRule" xml:space="preserve">
     <value>XHTML sintaksa</value>
   </data>
+  <data name="XPathDocumentNotReadable" xml:space="preserve">
+    <value>„{0}” nije ispravno oblikovan XHTML i nije pretražen. Red {1}, kolona {2}: {3}</value>
+  </data>
+  <data name="XPathExpressionNotNodeSet" xml:space="preserve">
+    <value>XPath izraz „{0}” izračunava broj, tekst ili logičku vrednost umesto da bira elemente.</value>
+  </data>
+  <data name="XPathExpressionNotValid" xml:space="preserve">
+    <value>„{0}” nije ispravan XPath 1.0 izraz.</value>
+  </data>
+  <data name="XPathExpressionTooLong" xml:space="preserve">
+    <value>XPath izraz može imati najviše {0} znakova.</value>
+  </data>
+  <data name="XPathFunctionNotSupported" xml:space="preserve">
+    <value>XPath izraz „{0}” poziva „{1}”, što nije XPath 1.0 funkcija.</value>
+  </data>
+  <data name="XPathMatchLimitReached" xml:space="preserve">
+    <value>XPath izraz „{0}” pogađa više od {1} elemenata u jednom dokumentu ili {2} u knjizi. Suzite ga pre nego što ga izlaz upotrebi.</value>
+  </data>
+  <data name="XPathPrefixNotDefined" xml:space="preserve">
+    <value>XPath izraz „{0}” koristi prefiks „{1}”, koji nije definisan. Definisani prefiksi su {2}.</value>
+  </data>
+  <data name="XPathSelectsNonElements" xml:space="preserve">
+    <value>XPath izraz „{0}” bira tekst, atribute ili druge čvorove koji nisu elementi.</value>
+  </data>
+  <data name="XPathVariablesNotSupported" xml:space="preserve">
+    <value>XPath izraz „{0}” koristi promenljivu „{1}”; prepoznavanje strukture nema promenljive.</value>
+  </data>
   <data name="SelectTextForInlineFormatting" xml:space="preserve">
     <value>Prvo izaberite tekst za formatiranje.</value>
   </data>
