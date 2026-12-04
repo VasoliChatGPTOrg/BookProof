@@ -16,7 +16,7 @@
     <!-- Build 764: SkiaSharp 4.159.0 crashes on win-x86 in sk_fontmgr_create_from_stream, also used by Avalonia.
          Keep the managed and native x86 packages together on the Skia 4 release required by Svg.Skia 5.2.5. -->
     <SkiaSharpVersion Condition="'$(RuntimeIdentifier)' == 'win-x86'">4.151.1</SkiaSharpVersion>
-    <HarfBuzzSharpVersion>14.4.0.202</HarfBuzzSharpVersion>
+    <HarfBuzzSharpVersion>15.0.0.100</HarfBuzzSharpVersion>
     <SvgSkiaVersion>5.2.5</SvgSkiaVersion>
     <PdfToImageVersion>5.4.0</PdfToImageVersion>
     <!-- The native PDFium builds behind PDFtoImage; every platform package must carry the same release. -->
