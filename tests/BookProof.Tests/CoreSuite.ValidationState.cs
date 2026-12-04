@@ -73,6 +73,47 @@ internal sealed partial class CoreSuite
             return Task.CompletedTask;
         } );
 
+        // Issue #470 (category/severity counters): validation counts its findings by the rule family that reported them
+        // (links and IDs, CSS, notes, pages, package, markup and the audit against an original), so the ribbon counter and
+        // the category filter name real rule families; a row without an internal rule is never counted as one of them.
+        await Test( "Validation counts findings by the rule family that reported them and keeps the original audit separate",
+            async () =>
+        {
+            const string body = "<p id='same'>One</p><p id='same' style='color:red'>Two</p><a href='#missing'>Link</a><p hidden='hidden'>Hidden</p>"
+                + "<aside epub:type='footnote' id='lonely'><p>Unreferenced note</p></aside><span id='unlabelled' role='doc-pagebreak'></span>";
+            var original = await Html( "<span id='old-page' role='doc-pagebreak' aria-label='1'></span><p>Text</p>" );
+            var revision = await Html( body );
+            var profile = new ValidationProfile
+            {
+                Ruleset = EpubRuleset.Epub3
+            };
+            var findings = ReviewAnalysis.Inspect( new ReviewProject
+            {
+                Before = original,
+                After = revision,
+                Profile = profile
+            } ).ToArray();
+            ValidationRuleFamily FamilyOf( string rule ) => findings.First( row => row.Name == rule ).Family;
+            Check( FamilyOf( "Duplicate ID" ) == ValidationRuleFamily.LinksAndIds && FamilyOf( "Broken internal link" ) == ValidationRuleFamily.LinksAndIds
+                && FamilyOf( "Inline style" ) == ValidationRuleFamily.Css && FamilyOf( "Hidden content" ) == ValidationRuleFamily.Markup
+                && FamilyOf( "Unreferenced footnote" ) == ValidationRuleFamily.Notes && FamilyOf( "Page label missing" ) == ValidationRuleFamily.Pages
+                && FamilyOf( "EPUB package version" ) == ValidationRuleFamily.Package,
+                "A rule was counted in the wrong family: " + string.Join( "; ", findings.Select( row => row.Name + " = " + row.Family ) ) );
+            Check( findings.Where( row => row.Category == InspectionRow.ChangeCategory ).All( row => row.Family == ValidationRuleFamily.OriginalAudit )
+                && findings.Any( row => row.Category == InspectionRow.ChangeCategory ) && findings.All( row => row.Family != ValidationRuleFamily.Other ),
+                "The original audit was not its own family, or an internal rule had no family" );
+
+            var check = new ValidationCheck( version: 1, findings: findings );
+            Check( check.FamilyCounts.Sum( count => count.Count ) == findings.Length && check.FamilyCounts.All( count => count.Count > 0 )
+                && check.FamilyCounts.Select( count => count.Family ).SequenceEqual( findings.Select( row => row.Family ).Distinct().Order() )
+                && check.FamilyCounts.All( count => count.Count == findings.Count( row => row.Family == count.Family ) ),
+                "The family counters did not count each listed family once in family order" );
+            Check( new InspectionRow( InspectionRow.IssueCategory, "Manual inspection", "value", "book", "Info" ).Family == ValidationRuleFamily.Other
+                && new InspectionRow( InspectionRow.ChangeCategory, "Metadata", "value", "book", "Warning" ).Family == ValidationRuleFamily.OriginalAudit
+                && new ValidationCheck().FamilyCounts.IsEmpty && new ValidationCheck( failure: "Inspector failed" ).FamilyCounts.IsEmpty,
+                "A finding without an internal rule was given a rule family, or an empty validation counted a family" );
+        } );
+
         await Test( "Validation phase prioritizes missing failed pending and invalid draft states without treating view changes as content edits",
             async () =>
         {

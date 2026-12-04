@@ -20,11 +20,13 @@ public sealed partial class StudioWindow
     private void UpdateValidationStatus()
     {
         UpdateSourceDiagnostics();
-        var status = ValidationStatusText.Describe( _analysis.StateFor( Session ), CurrentDraftReview );
+        var state = _analysis.StateFor( Session );
+        var status = ValidationStatusText.Describe( state, CurrentDraftReview );
         ApplyValidationLabel( _validation.Scope, status.Detail, status.Stale );
         ApplyValidationLabel( _validation.Summary, status.Summary, status.Stale );
         ApplyValidationLabel( _status.ValidationText, status.Global, status.Stale );
         ApplyValidationLabel( _validationCounter, status.Global, status.Stale );
+        ShowValidationFamilyCounts( state, status.Stale );
         Describe( ValidationStatus, UiText.Format( UiText.ValidationStatusName, status.Global ), status.Help );
     }
 

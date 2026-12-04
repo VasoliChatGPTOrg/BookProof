@@ -10,6 +10,7 @@ internal sealed class ProblemsPanel : ToolPanel
     private const string DangerTone = "danger", WarningTone = "warning";
     private readonly ListBox _list;
     private readonly ComboBox _filter;
+    private readonly ComboBox _category;
     private readonly Button _open;
     private readonly TextBlock _counts;
     private readonly Action _listed;
@@ -22,6 +23,14 @@ internal sealed class ProblemsPanel : ToolPanel
     {
         public override string ToString() => Caption;
     }
+
+    private sealed record CategoryFilter( string Caption, ValidationRuleFamily? Family )
+    {
+        public override string ToString() => Caption;
+    }
+
+    /// <summary>The rule families a reader can list on their own; findings without an internal rule are listed under all categories.</summary>
+    internal static ValidationRuleFamily[] FilteredFamilies { get; } = [ .. Enum.GetValues<ValidationRuleFamily>().Where( family => family != ValidationRuleFamily.Other ) ];
 
     internal ProblemsPanel( NameScope names, Func<string, string?, Control> glyph, Action<InspectionRow> navigate, Action listed ) : base( names )
     {
@@ -36,6 +45,7 @@ internal sealed class ProblemsPanel : ToolPanel
             } );
         Describe( _list, UiText.ValidationProblems, UiText.ValidationProblemsHelp );
         _filter = BuildFilter();
+        _category = BuildCategoryFilter();
         _open = Named( "StudioProblemOpenSource", new Button
         {
             Content = UiText.OpenSource,
@@ -51,7 +61,7 @@ internal sealed class ProblemsPanel : ToolPanel
         {
             Orientation = Avalonia.Layout.Orientation.Horizontal,
             Classes = { "studio-problems-toolbar" },
-            Children = { _filter, _open, _counts }
+            Children = { _filter, _category, _open, _counts }
         } );
         Place( this, _list, 1 );
     }
@@ -71,6 +81,28 @@ internal sealed class ProblemsPanel : ToolPanel
             Classes = { "studio-problems-filter" }
         } );
         AutomationProperties.SetName( filter, UiText.FilterValidationProblemsBySeverity );
+        return Rendering( filter );
+    }
+
+    private ComboBox BuildCategoryFilter()
+    {
+        CategoryFilter[] filters = [
+            new( UiText.AllCategories, null ),
+            .. FilteredFamilies.Select( family => new CategoryFilter( UiText.Caption( family ), family ) )
+        ];
+        var filter = Named( "StudioProblemCategoryFilter", new ComboBox
+        {
+            ItemsSource = filters,
+            SelectedIndex = 0,
+            Classes = { "studio-problems-filter" }
+        } );
+        AutomationProperties.SetName( filter, UiText.FilterValidationProblemsByCategory );
+        return Rendering( filter );
+    }
+
+    /// <summary>Lists the problems again when a filter changes, once its drop-down has closed.</summary>
+    private ComboBox Rendering( ComboBox filter )
+    {
         filter.SelectionChanged += ( _, _ ) =>
         {
             if ( !_setting.Suppressed )
@@ -128,7 +160,7 @@ internal sealed class ProblemsPanel : ToolPanel
             {
                 Row( glyph( icon, tone ), Text( label, "strong" ) ),
                 Wrapped( row.DisplayValue ),
-                Wrapped( UiText.Format( UiText.ValidationRule, row.DisplayName ) ),
+                Wrapped( UiText.Format( UiText.ValidationCategoryAndRule, row.Family, row.DisplayName ) ),
                 Wrapped( row.Source?.Location ?? UiText.Format( UiText.ValidationBookWideLocation, row.DisplayLocation ), true )
             }
         };
@@ -145,7 +177,7 @@ internal sealed class ProblemsPanel : ToolPanel
                 }
             } );
         }
-        Describe( panel, UiText.Format( UiText.ValidationProblemDescription, label, row.DisplayValue, row.DisplayName, row.Source?.Location ?? row.DisplayLocation ) );
+        Describe( panel, UiText.Format( UiText.ValidationProblemDescription, label, row.DisplayValue, row.Family, row.DisplayName, row.Source?.Location ?? row.DisplayLocation ) );
         return panel;
     }
 
@@ -162,6 +194,7 @@ internal sealed class ProblemsPanel : ToolPanel
     internal void SelectError( InspectionRow row )
     {
         Filter = FindingLevel.Error;
+        Category = null;
         _list.SelectedItem = row;
     }
 
@@ -172,7 +205,14 @@ internal sealed class ProblemsPanel : ToolPanel
         set => _filter.SelectedItem = _filter.Items.OfType<SeverityFilter>().Single( filter => filter.Level == value );
     }
 
-    /// <summary>Whether the severity filter lists any problem.</summary>
+    /// <summary>The rule family the list shows, or null for every family; it combines with the severity filter.</summary>
+    internal ValidationRuleFamily? Category
+    {
+        get => ( _category.SelectedItem as CategoryFilter )?.Family;
+        set => _category.SelectedItem = _category.Items.OfType<CategoryFilter>().Single( filter => filter.Family == value );
+    }
+
+    /// <summary>Whether the severity and category filters list any problem.</summary>
     internal bool HasListedProblems => _rows.Length > 0;
 
     /// <summary>
@@ -200,8 +240,12 @@ internal sealed class ProblemsPanel : ToolPanel
     private void Render()
     {
         var selected = _list.SelectedItem as InspectionRow;
-        var level = ( _filter.SelectedItem as SeverityFilter )?.Level;
-        _rows = _check.Issues.Where( row => level is null || row.Level == level ).OrderBy( row => row.Level ).ToArray();
+        var level = Filter;
+        var family = Category;
+        _rows = _check.Issues
+            .Where( row => ( level is null || row.Level == level ) && ( family is null || row.Family == family ) )
+            .OrderBy( row => row.Level )
+            .ToArray();
         using ( _setting.Enter() )
         {
             _list.SelectedItem = null;

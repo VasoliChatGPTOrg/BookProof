@@ -4,6 +4,7 @@ public sealed partial class StudioWindow
 {
     private const string EpubCheckCommand = "validation-epubcheck";
     private const string CancelValidationCommand = "validation-cancel";
+    private const string FamilyCountSeparator = " · ";
 
     /// <summary>The severity each filter command lists in the Problems panel; null lists every severity.</summary>
     private static readonly Dictionary<string, FindingLevel?> ProblemFilterCommands = new( StringComparer.Ordinal )
@@ -15,10 +16,13 @@ public sealed partial class StudioWindow
     };
 
     /// <summary>The commands of this ribbon whose availability follows the open revision.</summary>
-    private static string[] ValidationRibbonCommands => [ .. ProblemFilterCommands.Keys, EpubCheckCommand, CancelValidationCommand ];
+    private static string[] ValidationRibbonCommands => [ .. ProblemFilterCommands.Keys, .. ValidationCategoryCommands.Ids, EpubCheckCommand, CancelValidationCommand ];
 
     /// <summary>The validation state of the committed revision as the Validation ribbon counts it.</summary>
     private readonly TextBlock _validationCounter = Text( "", "muted" );
+
+    /// <summary>How many findings of each rule family the same validation lists, beside the severity counter.</summary>
+    private readonly TextBlock _validationFamilyCounter = Text( "", "muted" );
 
     /// <summary>
     /// The shared Validation ribbon of the checking workspaces. Each kind of check keeps its own command and result: the
@@ -44,8 +48,10 @@ public sealed partial class StudioWindow
                     ( UiText.AllSeverities, "problem-filter-all" ),
                     ( UiText.ErrorsFilter, "problem-filter-errors" ),
                     ( UiText.WarningsFilter, "problem-filter-warnings" ),
-                    ( UiText.SuggestionsFilter, "problem-filter-suggestions" ) ) ),
-                Named( "StudioValidationCounter", _validationCounter ) ) ),
+                    ( UiText.SuggestionsFilter, "problem-filter-suggestions" ) ),
+                RibbonIconMenu( UiText.RibbonProblemCategory, "layers", ValidationCategoryCommands.Choices() ) ),
+                Named( "StudioValidationCounter", _validationCounter ),
+                Named( "StudioValidationCategoryCounter", _validationFamilyCounter ) ) ),
         Group( UiText.RibbonValidationProfiles,
             1,
             ValidationProfileAndReport() ) );
@@ -58,6 +64,9 @@ public sealed partial class StudioWindow
     private void RegisterValidationRibbonCommands()
     {
         _commandRouter.Register( [ .. ProblemFilterCommands.Keys ], id => _problems.Filter = ProblemFilterCommands[ id ], _ => RevisionUnavailable() );
+        _commandRouter.Register( [ .. ValidationCategoryCommands.Ids ],
+            id => _problems.Category = ValidationCategoryCommands.TryFind( id, out var family ) ? family : null,
+            _ => RevisionUnavailable() );
         // EPUBCheck is a separate validator that this build does not include; the command says so instead of passing a book.
         _commandRouter.Register( EpubCheckCommand, () => GlobalStatus.Text = UiText.EpubCheckUnavailable, () => UiText.EpubCheckUnavailable );
         _commandRouter.Register( CancelValidationCommand, CancelValidation, () => Work.IsRunning( WorkKind.Validating ) ? null : UiText.NoValidationRunning );
@@ -84,6 +93,27 @@ public sealed partial class StudioWindow
         }
     }
 
-    /// <summary>Whether a severity filter command names the severity the Problems panel lists now; null for other commands.</summary>
-    private bool? ProblemFilterState( string id ) => ProblemFilterCommands.TryGetValue( id, out var level ) ? _problems.Filter == level : null;
+    /// <summary>
+    /// Whether a severity or category filter command names the choice the Problems panel lists now; null for other commands.
+    /// </summary>
+    private bool? ProblemFilterState( string id )
+    {
+        if ( ProblemFilterCommands.TryGetValue( id, out var level ) )
+            return _problems.Filter == level;
+        return ValidationCategoryCommands.TryFind( id, out var family ) ? _problems.Category == family : null;
+    }
+
+    /// <summary>
+    /// Counts the findings of the shared validation by rule family, with the stale state of the severity counter, so a
+    /// result that drafts or changes outdated is never shown as current. Nothing is counted without a completed result.
+    /// </summary>
+    private void ShowValidationFamilyCounts( ValidationState state, bool stale )
+    {
+        var counts = state.Phase is ValidationPhase.NoRevision or ValidationPhase.Failed ? [] : state.Check.FamilyCounts;
+        var text = string.Join( FamilyCountSeparator, counts.Select( count => UiText.Format( UiText.ValidationFamilyCount, count.Family, count.Count ) ) );
+        _validationFamilyCounter.Text = text;
+        _validationFamilyCounter.IsVisible = text.Length > 0;
+        _validationFamilyCounter.Classes.Set( ValidationStaleClass, stale );
+        Describe( _validationFamilyCounter, UiText.Format( UiText.ValidationFamilyCountsName, text ) );
+    }
 }

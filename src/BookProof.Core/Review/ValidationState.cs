@@ -25,6 +25,10 @@ public sealed class ValidationCheck
     public long Version { get; }
     public ImmutableArray<InspectionRow> Issues { get; }
     public FindingCounts Counts { get; }
+
+    /// <summary>How many findings each rule family lists, for the families that list any, in family order.</summary>
+    public ImmutableArray<RuleFamilyCount> FamilyCounts { get; }
+
     public string? Failure { get; }
     public ValidationReportSnapshot? Report { get; }
 
@@ -40,6 +44,7 @@ public sealed class ValidationCheck
         Version = version;
         Issues = findings?.ToImmutableArray() ?? [];
         Counts = FindingCounts.For( Issues );
+        FamilyCounts = RuleFamilyCount.For( Issues );
         Failure = failure;
         Report = report;
     }
