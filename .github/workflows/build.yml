@@ -312,13 +312,32 @@ jobs:
           $exe = Copy-Item $source.FullName $standalone -PassThru
           $env:DOTNET_BUNDLE_EXTRACT_BASE_DIR = Join-Path $env:RUNNER_TEMP "bookproof-extraction-${{ matrix.rid }}"
           $reportPath = Join-Path $working "verification.json"
-          $process = Start-Process -FilePath $exe.FullName -ArgumentList @('--verify-distribution', "`"$reportPath`"") -WorkingDirectory $working -Wait -PassThru
-          if ($process.ExitCode -ne 0) { throw "Standalone verification failed: $($process.ExitCode)" }
+          $diagnostics = Join-Path $working "verification-stderr.txt"
+          $started = Get-Date
+          $process = Start-Process -FilePath $exe.FullName -ArgumentList @('--verify-distribution', "`"$reportPath`"") -WorkingDirectory $working -RedirectStandardError $diagnostics -Wait -PassThru
+          if ($process.ExitCode -ne 0) {
+            Get-Content $diagnostics
+            Get-WinEvent -FilterHashtable @{LogName = 'Application'; Id = 1000; StartTime = $started} -ErrorAction SilentlyContinue |
+              Where-Object { $_.Message -like "*$($exe.Name)*" } |
+              Select-Object -First 1 -ExpandProperty Message |
+              Write-Host
+            throw "Standalone verification failed: $($process.ExitCode)"
+          }
           $report = Get-Content $reportPath -Raw | ConvertFrom-Json
           if ($report.Version -ne $env:EXPECTED_VERSION -or $report.FileVersion -ne $env:EXPECTED_VERSION) { throw "Version metadata mismatch" }
           if ((Get-ChildItem $standalone -File).Count -ne 1) { throw "The executable needs adjacent files" }
           if ([IO.Path]::GetFullPath($report.ApplicationDirectory).TrimEnd('\') -ne $standalone.TrimEnd('\')) { throw "Crash reports would not be beside the executable" }
           $report | ConvertTo-Json -Depth 4
+      - name: Retain verified Windows x64 for manual testing if another package fails
+        uses: actions/upload-artifact@v7
+        if: matrix.rid == 'win-x64' && steps.verify-windows.outcome == 'success' && needs.prepare-release.outputs.release_id != ''
+        continue-on-error: true
+        with:
+          name: BookProof-win-x64-verified
+          path: artifacts/downloads/BookProof-*-win-x64.exe
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
       - name: Verify Linux distribution dependencies
         if: matrix.rid == 'linux-x64'
         run: artifacts/publish/linux-x64/BookProof --verify-distribution
