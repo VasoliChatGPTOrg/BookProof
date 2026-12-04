@@ -70,11 +70,15 @@ internal sealed partial class CoreSuite
         await Test( "Laying out a book for print leaves its original EPUB bytes and its export unchanged",
             async () =>
         {
-            var before = await book.ExportBytesAsync();
+            var before = ResourceBytes( book );
             await service.RenderAsync( snapshot, a6 );
             await service.RenderAsync( BookSnapshot.Capture( book ), a6 );
             Check( book.OriginalContent.AsSpan().SequenceEqual( bytes ), "The book's original bytes changed" );
-            Check( ( await book.ExportBytesAsync() ).AsSpan().SequenceEqual( before ) && book.Documents.All( document => !document.Dirty ), "The layout changed the book" );
+            Check( SameResources( book, before ) && book.Documents.All( document => !document.Dirty ), "The layout changed the book" );
+
+            // Build 762: the export writes fresh ZIP timestamps. Compare the paths and all entry bytes independently.
+            var exported = await Book.LoadBytesAsync( "exported.epub", await book.ExportBytesAsync() );
+            Check( SameResources( exported, before ), "The layout changed the exported resources" );
         } );
 
         // Issue #522 (cancellable): a canceled request ends with OperationCanceledException, not a partial layout.
