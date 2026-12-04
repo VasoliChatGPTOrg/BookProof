@@ -62,6 +62,7 @@ public sealed partial class StudioWindow
                 "proof-no-language",
                 "replace-proof-issue",
                 "replace-all-proof",
+                "replace-listed-proof",
                 "manage-dictionaries",
                 "add-project-word",
                 "add-personal-word",

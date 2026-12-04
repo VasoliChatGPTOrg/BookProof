@@ -317,8 +317,10 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Issues / Issue filter / Unresolved | `proof-filter-unresolved` | Revision | `StudioWindow.RegisterProofingNavigation` | Implemented |
 | Issues / Correction / Replace proofing suggestion | `replace-proof-issue` | Revision | `StudioWindow.ReplaceProofingIssueAsync` | Implemented |
 | Issues / Correction / Replace all matching findings | `replace-all-proof` | Revision | `StudioWindow.ReplaceMatchingProofingIssuesAsync` | Implemented |
+| Issues / Correction / Accept all listed suggestions | `replace-listed-proof` | Revision | `StudioWindow.ReplaceListedProofingIssuesAsync` | Implemented |
 | Correction panel / Replace current proofing suggestion | `replace-proof-issue` | Revision | `StudioWindow.ReplaceProofingIssueAsync` | Implemented |
 | Correction panel / Replace all matching findings | `replace-all-proof` | Revision | `StudioWindow.ReplaceMatchingProofingIssuesAsync` | Implemented |
+| Correction panel / Accept all listed suggestions | `replace-listed-proof` | Revision | `StudioWindow.ReplaceListedProofingIssuesAsync` | Implemented |
 | Correction panel / Ignore once | `ignore-once` | Revision | `StudioWindow.IgnoreProofingOccurrence` | Implemented |
 | Correction panel / Ignore all | `ignore-all` | Revision | `StudioWindow.IgnoreMatchingProofingIssuesAsync` | Implemented |
 | Correction panel / Add to project dictionary | `add-project-word` | Revision | `StudioWindow.AddProofingTermAsync` | Implemented |

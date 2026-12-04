@@ -38,4 +38,32 @@ internal sealed partial class GuiSuite
             Execute( studio, "proof-issue-next" );
         }
     }
+
+    // Issue #464: accepting all suggestions has an explicit scope (the checked scope narrowed by the panel's filters, each
+    // occurrence listed and selectable) and stays undoable as one change.
+    private void CheckListedProofingReplacement()
+    {
+        const string chapter = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Proofing</title></head><body>";
+        const string first = chapter + "<p><em>ﬀ</em> first</p></body></html>";
+        const string second = chapter + "<p>Then ﬀ and ﬀ.</p></body></html>";
+        var studio = OpenTwoChapterRevision( first, second );
+        Check( ReadProofingCandidates( studio ).Length == 3 );
+        Execute( studio, "panel-issues" );
+        Find<TextBox>( studio, "StudioProofingIssueSearch" ).Text = "second.xhtml";
+        Check( Find<ListBox>( studio, "StudioProofingIssues" ).ItemCount == 2 && studio.CommandUnavailable( "replace-listed-proof" ) is null,
+            "The filtered findings could not be accepted together" );
+
+        var ( dialog, applying ) = OpenTextDialog<ProofingReplacementSelectionDialog>( studio, "replace-listed-proof" );
+        var list = Find<ListBox>( dialog, "ProofingReplacementChoices" );
+        Check( dialog.Title == UiText.RibbonAcceptListedSuggestions && list.ItemCount == 2 && list.SelectedItems?.Count == 2,
+            "The dialog did not list exactly the filtered suggestions" );
+        InvokeTextDialogButton( dialog, UiText.Apply, applying );
+        CheckTwoChapterSources( studio, first, second.Replace( "ﬀ", "ff", StringComparison.Ordinal ) );
+        Execute( studio, "undo" );
+        CheckTwoChapterSources( studio, first, second );
+
+        Find<TextBox>( studio, "StudioProofingIssueSearch" ).Text = "no such finding";
+        Check( studio.CommandUnavailable( "replace-listed-proof" ) is not null, "Accepting was offered with nothing listed" );
+        studio.CloseTestSession();
+    }
 }

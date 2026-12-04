@@ -49,7 +49,7 @@ public sealed partial class StudioWindow
                 string Title( string id ) => _ribbonGaps.GetValueOrDefault( id )?.Title ?? CommandTitle( id );
                 foreach ( var id in new[]
                 {
-                    "proof-check", "replace-proof-issue", "replace-all-proof", "ignore-once", "ignore-all", "add-project-word", "add-personal-word"
+                    "proof-check", "replace-proof-issue", "replace-all-proof", "replace-listed-proof", "ignore-once", "ignore-all", "add-project-word", "add-personal-word"
                 } )
                 {
                     actions.Children.Add( Cmd( id, Title( id ) ) );

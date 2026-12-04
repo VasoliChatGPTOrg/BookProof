@@ -9612,4 +9612,7 @@ Suggestion: {4}</value>
   <data name="ProofingIssueContext" xml:space="preserve">
     <value>…{0}[{1}]{2}…</value>
   </data>
+  <data name="RibbonAcceptListedSuggestions" xml:space="preserve">
+    <value>Accept all listed suggestions</value>
+  </data>
 </root>

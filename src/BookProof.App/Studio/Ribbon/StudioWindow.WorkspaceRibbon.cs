@@ -83,7 +83,8 @@ public sealed partial class StudioWindow
                     ( UiText.TypographyGroup, "proof-filter-typography" ),
                     ( UiText.RibbonUnresolved, "proof-filter-unresolved" ) ) ),
             RibbonSmall( "issue-navigation", UiText.RibbonNavigateProofingIssues, "list" ),
-            RibbonMenu( UiText.Correction, "edit", ( UiText.RibbonReplaceProofingSuggestion, "replace-proof-issue" ), ( UiText.RibbonReplaceAllMatchingFindings, "replace-all-proof" ) ) ) );
+            RibbonMenu( UiText.Correction, "edit", ( UiText.RibbonReplaceProofingSuggestion, "replace-proof-issue" ), ( UiText.RibbonReplaceAllMatchingFindings, "replace-all-proof" ),
+                ( UiText.RibbonAcceptListedSuggestions, "replace-listed-proof" ) ) ) );
 
     private TabItem CompareRibbonTab() => RibbonTab( StudioRibbonTab.Compare,
         UiText.Compare,
