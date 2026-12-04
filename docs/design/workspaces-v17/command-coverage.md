@@ -336,11 +336,13 @@ The settings behind the print ribbons and the inspector are one typed model in `
 | --- | --- | --- |
 | The 138 settings of the V17 reference in 13 categories (the 14th, Transform rules, is the profile's rule list): stable key, kind, default, range and step, choices, unit | `PrintSettingRegistry`, `PrintSettingDefinition` | Implemented |
 | A profile states only what it is told; an explicit zero or empty text is stated, an absent setting inherits; values outside a setting's kind, range, choices or length are refused | `PrintProfile`, `PrintProfiles` | Implemented |
-| Reset of one setting or one category; ordered text, CSS and HTML transform rules | `PrintProfiles.Reset`, `PrintProfiles.WithRules` | Implemented (rules are stored, not yet run: #454–#456) |
-| Field-level precedence: profile, then the book's CSS where the setting can come from there, then the output device, then the default; `docMargins` and `profileSize` hand the decision to the document or device | `PrintSettingResolver` | Implemented; the document and device values are supplied by the engine (#417) |
-| Versioned `.bpprint` file, accepted or refused whole; settings of a newer application are kept and written back | `PrintProfileFile` | Implemented |
-| Kept presets with replace / keep both, duplicate and remove | `PrintProfileLibrary` | Implemented in Core; storage and the profile commands arrive with the inspector (#443) |
-| View state (previewed page, zoom, page count) | workspace state, never the profile | By construction |
+| Typed groups of the categories, one per print ribbon: page layout, typography, preparation (normalization, heuristics, structure detection, transform rules), book matter (cover and metadata, contents, running matter) and output (sheet, PDF, diagnostics) | `PrintSettingGroup`, `PrintSettingGroups`, `PrintSettingRegistry.In( group )` | Implemented in Core; the ribbons still list their own commands |
+| Reset of one setting, one category or one group; ordered text, CSS and HTML transform rules | `PrintProfiles.Reset`, `PrintProfiles.WithRules` | Implemented (rules are stored, not yet run: #454–#456) |
+| Field-level precedence: profile, then the book's CSS where the setting can come from there, then the output device, then the default; `docMargins` and `profileSize` hand the decision to the document or device | `PrintSettingResolver` | Implemented in Core; the inspector and the engine do not pass the book's CSS yet (#443, #417) |
+| The book's author CSS as the document step: `size` of `@page` rules for every page (paper and orientation), and font, size, leading, alignment, indent, hyphenation, widows, orphans, columns and column gap from exact `html`, `:root` and `body` rules, by the cascade, for print media, only where a value converts exactly | `PrintAuthorStyle`, `PrintPageSizes.Trim( profile, author )` | Implemented in Core; margins, paragraph spacing and per-element styles are read by the engine (#416, #417, #448) |
+| Versioned `.bpprint` file, accepted or refused whole; what a newer application wrote — settings, fields beside the settings and rules, fields of a rule — is kept, reported one finding per field and written back as the same JSON | `PrintProfileFile`, `PrintProfileFile.Unsupported` | Implemented in Core; the findings are not shown in the inspector yet |
+| Kept presets with replace / keep both, duplicate and remove; a project keeps its own copy | `PrintProfileLibrary`, `WorkspaceState.PrintProfile` | Implemented |
+| View state (previewed page, page count, zoom, actual size, sheet view and index, guides) | workspace state, never the profile | By construction; no such key is a setting |
 
 Choice values are invariant tokens (`portrait`, `long-edge`, `pdf-a-2b`); font families are data. A paper value is a
 catalog identifier (`A5`, `JIS-B5`, `Trade-6x9`) or `custom:<width>x<height>` in whole micrometers between 10 mm and
@@ -351,4 +353,5 @@ whether its standard was withdrawn; the device profiles (`DeviceProfiles.json`, 
 and ciceros. `PrintPageSizes` resolves the trim (profile, then the book's CSS, then the device only for a
 device-sized document) and the sheet, which never follows a device. The
 mockup's `meta_*` keys are `metaTitle`, `metaAuthorSort` and so on. Regression: `CoreSuite.PrintProfiles`,
-`CoreSuite.PaperCatalog` and `GuiSuite.PrintSettings` "The paper pickers search the catalog…".
+`CoreSuite.PrintPrecedence`, `CoreSuite.PaperCatalog` and `GuiSuite.PrintSettings` "The paper pickers search the
+catalog…".

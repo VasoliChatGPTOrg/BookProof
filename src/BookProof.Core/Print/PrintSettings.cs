@@ -15,6 +15,34 @@ public enum PrintSettingCategory
     PdfSettings, Diagnostics
 }
 
+/// <summary>
+/// The typed groups the categories form, one for each print ribbon of the V17 reference: page layout, typography,
+/// preparation (normalization, heuristics, structure detection and the transform rules), book matter (cover and
+/// metadata, contents and running matter) and output (sheet, PDF and diagnostics).
+/// </summary>
+public enum PrintSettingGroup
+{
+    PageLayout, Typography, Preparation, BookMatter, Output
+}
+
+/// <summary>Which group each category belongs to; every category belongs to exactly one.</summary>
+public static class PrintSettingGroups
+{
+    public static PrintSettingGroup Of( PrintSettingCategory category ) => category switch
+    {
+        PrintSettingCategory.PageSetup => PrintSettingGroup.PageLayout,
+        PrintSettingCategory.Fonts or PrintSettingCategory.Paragraphs or PrintSettingCategory.Css => PrintSettingGroup.Typography,
+        PrintSettingCategory.TextNormalization or PrintSettingCategory.Heuristics or PrintSettingCategory.StructureDetection or PrintSettingCategory.TransformRules
+            => PrintSettingGroup.Preparation,
+        PrintSettingCategory.CoverAndMetadata or PrintSettingCategory.ContentsAndIndex or PrintSettingCategory.RunningMatter => PrintSettingGroup.BookMatter,
+        PrintSettingCategory.SheetAndBinding or PrintSettingCategory.PdfSettings or PrintSettingCategory.Diagnostics => PrintSettingGroup.Output,
+        _ => throw new ArgumentOutOfRangeException( nameof( category ), category, null )
+    };
+
+    /// <summary>The categories of a group in display order.</summary>
+    public static IEnumerable<PrintSettingCategory> Categories( PrintSettingGroup group ) => Enum.GetValues<PrintSettingCategory>().Where( category => Of( category ) == group );
+}
+
 public enum PrintValueKind
 {
     Toggle, Number, Text
@@ -97,7 +125,10 @@ public sealed record PrintSettingDefinition( string Key,
     };
 }
 
-/// <summary>Where a resolved setting's value comes from, strongest first except where a profile toggle hands the decision over.</summary>
+/// <summary>
+/// Where a resolved setting's value comes from, strongest first except where a profile toggle hands the decision over.
+/// The document is the book's author CSS: its style rules and its <c>@page</c> rule (<see cref="PrintAuthorStyle"/>).
+/// </summary>
 public enum PrintSettingOrigin
 {
     Profile, Document, Device, Default
@@ -113,6 +144,10 @@ public readonly record struct ResolvedPrintSetting( PrintSettingValue Value, Pri
 /// </summary>
 public static class PrintSettingResolver
 {
+    /// <summary>Resolves a setting with what the book's author CSS states for it, from a style rule or the <c>@page</c> rule.</summary>
+    public static ResolvedPrintSetting Resolve( PrintProfile profile, PrintSettingDefinition definition, PrintAuthorStyle author, PrintSettingValue? device = null ) =>
+        Resolve( profile, definition, author.Value( definition.Key ), device );
+
     public static ResolvedPrintSetting Resolve( PrintProfile profile, PrintSettingDefinition definition, PrintSettingValue? document = null, PrintSettingValue? device = null )
     {
         var fromDocument = definition.DocumentCanSupply && document is { } stated && definition.Accepts( stated ) ? stated : ( PrintSettingValue? ) null;

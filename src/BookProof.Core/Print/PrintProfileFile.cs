@@ -1,14 +1,44 @@
+using System.Collections.Frozen;
 using System.Globalization;
 using System.Text;
 using System.Text.Json;
 
 namespace Vipl.BookProof.Core;
 
+/// <summary>Where a profile file holds a field that this application keeps without supporting it.</summary>
+public enum PrintFieldLocation
+{
+    /// <summary>A setting inside the file's settings that the registry does not list.</summary>
+    Setting,
+
+    /// <summary>A field of one transform rule.</summary>
+    Rule,
+
+    /// <summary>A field of the file beside its format, version, identity, name, settings and rules.</summary>
+    File
+}
+
+/// <summary>
+/// A validation finding: one field a profile keeps without supporting it, for example one a newer application wrote. The
+/// field has no effect here and is written back unchanged on export, so it is neither lost nor taken to apply.
+/// <paramref name="RuleIndex"/> is the position of the rule, from zero, for a rule's field.
+/// </summary>
+public sealed record UnsupportedPrintField( PrintFieldLocation Location, string Name, int? RuleIndex = null )
+{
+    /// <summary>The field's place in the file, such as <c>settings.futureScale</c>, <c>rules[2].scope</c> or <c>assets</c>; names are never translated.</summary>
+    public string Path => Location switch
+    {
+        PrintFieldLocation.Setting => PrintProfileFile.SettingsField + "." + Name,
+        PrintFieldLocation.Rule => string.Create( CultureInfo.InvariantCulture, $"{PrintProfileFile.RulesField}[{RuleIndex}].{Name}" ),
+        _ => Name
+    };
+}
+
 /// <summary>
 /// Writes and reads portable print profile files. A file names its format and version, so a reader refuses a newer or
-/// foreign file instead of guessing. A file is accepted or refused as a whole: a known setting with a value it does not
-/// accept refuses the file and names the setting, while a setting this application does not know is kept as it was
-/// written and written back on export.
+/// foreign file instead of guessing. A known field with a value it does not accept refuses the file and names the
+/// field. A field this application does not know, at any level of the file, is kept as it was written and written back
+/// on export, and <see cref="Unsupported"/> reports it.
 /// </summary>
 public static class PrintProfileFile
 {
@@ -19,15 +49,31 @@ public static class PrintProfileFile
     /// <summary>The largest file read; a profile with long stylesheets and many rules stays well below it.</summary>
     public const int MaximumCharacters = 2 * 1024 * 1024;
 
-    private const string Format = "format", Version = "version", Id = "id", Name = "name", Settings = "settings", Rules = "rules";
+    internal const string SettingsField = "settings", RulesField = "rules";
+
+    private const string Format = "format", Version = "version", Id = "id", Name = "name";
     private const string RuleKind = "kind", RuleEnabled = "enabled", RuleMatch = "match", RuleReplacement = "replacement", RuleRegex = "regex";
+
+    private static readonly FrozenSet<string> FileFields = new[]
+    {
+        Format, Version, Id, Name, SettingsField, RulesField
+    }.ToFrozenSet( StringComparer.Ordinal );
+
+    private static readonly FrozenSet<string> RuleFields = new[]
+    {
+        RuleKind, RuleEnabled, RuleMatch, RuleReplacement, RuleRegex
+    }.ToFrozenSet( StringComparer.Ordinal );
 
     private static readonly JsonWriterOptions WriterOptions = new()
     {
         Indented = true
     };
 
-    /// <summary>The profile as a file: stated settings in registry order, then the settings kept for a newer application, then the rules.</summary>
+    /// <summary>
+    /// The profile as a file: stated settings in registry order, then the settings kept for a newer application, then the
+    /// rules, each followed by its kept fields, then the file's own kept fields. Kept fields are ordered by name, so the
+    /// same profile is always written the same way.
+    /// </summary>
     public static string Serialize( PrintProfile profile )
     {
         using var buffer = new MemoryStream();
@@ -38,20 +84,15 @@ public static class PrintProfileFile
             writer.WriteNumber( Version, CurrentVersion );
             writer.WriteString( Id, profile.Id );
             writer.WriteString( Name, PrintProfiles.ValidName( profile.Name ) );
-            writer.WriteStartObject( Settings );
+            writer.WriteStartObject( SettingsField );
             foreach ( var definition in PrintSettingRegistry.All.Where( definition => profile.Values.ContainsKey( definition.Key ) ) )
             {
                 WriteValue( writer, definition.Key, profile.Values[ definition.Key ] );
             }
 
-            foreach ( var ( key, raw ) in profile.Unknown.OrderBy( entry => entry.Key, StringComparer.Ordinal ) )
-            {
-                writer.WritePropertyName( key );
-                writer.WriteRawValue( raw );
-            }
-
+            WriteKept( writer, profile.UnknownSettings );
             writer.WriteEndObject();
-            writer.WriteStartArray( Rules );
+            writer.WriteStartArray( RulesField );
             foreach ( var rule in profile.Rules )
             {
                 writer.WriteStartObject();
@@ -60,17 +101,33 @@ public static class PrintProfileFile
                 writer.WriteString( RuleMatch, rule.Match );
                 writer.WriteString( RuleReplacement, rule.Replacement );
                 writer.WriteBoolean( RuleRegex, rule.Regex );
+                WriteKept( writer, rule.UnknownFields );
                 writer.WriteEndObject();
             }
 
             writer.WriteEndArray();
+            WriteKept( writer, profile.UnknownFields );
             writer.WriteEndObject();
         }
 
         return Encoding.UTF8.GetString( buffer.ToArray() );
     }
 
-    /// <summary>Reads a profile file as a whole: any malformed, oversized, foreign, newer or contradictory file is refused with the reason.</summary>
+    /// <summary>
+    /// The validation findings for what a profile keeps without supporting: one per setting the registry does not list,
+    /// per unknown field of a rule and per unknown field of the file, in the order the file is written.
+    /// </summary>
+    public static ImmutableArray<UnsupportedPrintField> Unsupported( PrintProfile profile ) =>
+    [
+        .. KeptNames( profile.UnknownSettings ).Select( name => new UnsupportedPrintField( PrintFieldLocation.Setting, name ) ),
+        .. profile.Rules.SelectMany( ( rule, index ) => KeptNames( rule.UnknownFields ).Select( name => new UnsupportedPrintField( PrintFieldLocation.Rule, name, index ) ) ),
+        .. KeptNames( profile.UnknownFields ).Select( name => new UnsupportedPrintField( PrintFieldLocation.File, name ) )
+    ];
+
+    /// <summary>
+    /// Reads a profile file as a whole: any malformed, oversized, foreign, newer or contradictory file is refused with the
+    /// reason. Fields this application does not know are kept with the profile as they were written.
+    /// </summary>
     /// <exception cref="InvalidDataException">The file is not a usable print profile.</exception>
     public static PrintProfile Parse( string json )
     {
@@ -99,13 +156,16 @@ public static class PrintProfileFile
                 throw new InvalidDataException( ErrorText.ThePrintProfileFileCannotBeRead );
             }
 
-            var profile = PrintProfiles.Create( id, PrintProfiles.ValidName( Text( root, Name ) ) );
-            if ( root.TryGetProperty( Settings, out var settings ) )
+            var profile = PrintProfiles.Create( id, PrintProfiles.ValidName( Text( root, Name ) ) ) with
+            {
+                UnknownFields = Kept( root, FileFields )
+            };
+            if ( root.TryGetProperty( SettingsField, out var settings ) )
             {
                 profile = ReadSettings( profile, settings );
             }
 
-            return root.TryGetProperty( Rules, out var rules ) ? PrintProfiles.WithRules( profile, ReadRules( rules ) ) : profile;
+            return root.TryGetProperty( RulesField, out var rules ) ? PrintProfiles.WithRules( profile, ReadRules( rules ) ) : profile;
         }
         catch ( JsonException error )
         {
@@ -139,7 +199,7 @@ public static class PrintProfileFile
             throw new InvalidDataException( ErrorText.ThePrintProfileFileCannotBeRead );
         }
 
-        var unknown = profile.Unknown;
+        var unknown = profile.UnknownSettings;
         foreach ( var setting in settings.EnumerateObject() )
         {
             if ( PrintSettingRegistry.Find( setting.Name ) is not { } definition )
@@ -165,7 +225,7 @@ public static class PrintProfileFile
 
         return profile with
         {
-            Unknown = unknown
+            UnknownSettings = unknown
         };
     }
 
@@ -184,9 +244,29 @@ public static class PrintProfileFile
                 throw new InvalidDataException( ErrorText.ThePrintProfileRulesAreNotValid );
             }
 
-            return new PrintTransformRule( kind, Flag( rule, RuleEnabled, true ), match, replacement, Flag( rule, RuleRegex, false ) );
+            return new PrintTransformRule( kind, Flag( rule, RuleEnabled, true ), match, replacement, Flag( rule, RuleRegex, false ) )
+            {
+                UnknownFields = Kept( rule, RuleFields )
+            };
         } ) ];
     }
+
+    /// <summary>The members of an object this application does not know, by name, each as the JSON it was written with; of a repeated name the last one counts.</summary>
+    private static ImmutableDictionary<string, string> Kept( JsonElement element, FrozenSet<string> known ) => element.EnumerateObject()
+        .Where( member => !known.Contains( member.Name ) )
+        .Aggregate( PrintProfiles.NoUnknownFields, ( kept, member ) => kept.SetItem( member.Name, member.Value.GetRawText() ) );
+
+    /// <summary>Writes kept fields back exactly as they were read, ordered by name.</summary>
+    private static void WriteKept( Utf8JsonWriter writer, ImmutableDictionary<string, string> kept )
+    {
+        foreach ( var name in KeptNames( kept ) )
+        {
+            writer.WritePropertyName( name );
+            writer.WriteRawValue( kept[ name ] );
+        }
+    }
+
+    private static IEnumerable<string> KeptNames( ImmutableDictionary<string, string> kept ) => kept.Keys.Order( StringComparer.Ordinal );
 
     private static void WriteValue( Utf8JsonWriter writer, string key, PrintSettingValue value )
     {

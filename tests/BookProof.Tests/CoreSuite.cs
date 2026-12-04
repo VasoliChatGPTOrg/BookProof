@@ -82,6 +82,7 @@ internal sealed partial class CoreSuite
         await BookDesignFileChecks();
         await CustomWorkspaceChecks();
         await PrintProfileChecks();
+        await PrintPrecedenceChecks();
         await PaperCatalogChecks();
         await TransformRuleChecks();
         await ClipboardTableChecks();

@@ -20,6 +20,8 @@ public static class PrintSettingRegistry
 
     public static IEnumerable<PrintSettingDefinition> In( PrintSettingCategory category ) => All.Where( definition => definition.Category == category );
 
+    public static IEnumerable<PrintSettingDefinition> In( PrintSettingGroup group ) => All.Where( definition => PrintSettingGroups.Of( definition.Category ) == group );
+
     private static ImmutableArray<PrintSettingDefinition> Load() => EmbeddedTable.Read( TableResource, root => root.EnumerateArray().Select( Definition ).ToImmutableArray() );
 
     private static PrintSettingDefinition Definition( JsonElement row )

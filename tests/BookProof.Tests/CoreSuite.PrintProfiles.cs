@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Vipl.BookProof.Core.Localization;
 using static Vipl.BookProof.Core.PrintSettingValue;
 
@@ -83,6 +84,10 @@ internal sealed partial class CoreSuite
             return Task.CompletedTask;
         } );
 
+        // Issue #444 (exact profile round-trip, since the profile file of 33ef8bb1): a profile file round-trips one stated
+        // value of every category, an explicit zero, the ordered rules and the settings of a newer application, and refuses
+        // a foreign, newer, oversized or contradictory file whole. Those settings are now UnknownSettings, beside the kept
+        // fields of the file and of each rule that the next test covers.
         await Test( "A print profile file round-trips every category, rules and settings of a newer application exactly, and refuses a foreign, newer, oversized or contradictory file whole",
             () =>
         {
@@ -106,14 +111,14 @@ internal sealed partial class CoreSuite
                 [ new( PrintRuleKind.Text, true, @"(\w)-\n(\w)", "$1$2", true ), new( PrintRuleKind.Css, false, "p.note", "font-size: 9pt" ), new( PrintRuleKind.Html, true, "div.h", "h2" ) ] );
             profile = profile with
             {
-                Unknown = profile.Unknown.SetItem( "futureScale", "1.25" ).SetItem( "futureList", "[ \"a\", { \"b\": true } ]" )
+                UnknownSettings = profile.UnknownSettings.SetItem( "futureScale", "1.25" ).SetItem( "futureList", "[ \"a\", { \"b\": true } ]" )
             };
             var json = PrintProfileFile.Serialize( profile );
             var read = PrintProfileFile.Parse( json );
             Check( read.Equals( profile ) && PrintProfileFile.Serialize( read ) == json && read.Values.Count == profile.Values.Count && PrintProfiles.States( read, "spaceBefore" )
-                && read.Unknown.Count == 2 && read.Rules.SequenceEqual( profile.Rules ) && json.Contains( "\"futureScale\": 1.25", StringComparison.Ordinal ),
+                && read.UnknownSettings.Count == 2 && read.Rules.SequenceEqual( profile.Rules ) && json.Contains( "\"futureScale\": 1.25", StringComparison.Ordinal ),
                 "The file did not round-trip the stated settings, an explicit zero, the rules or the settings it does not know" );
-            Check( PrintProfileFile.Parse( PrintProfileFile.Serialize( PrintProfiles.Create( "p", "Empty" ) ) ) is { Values.Count: 0, Rules.Length: 0, Unknown.Count: 0 }, "An empty profile gained settings in a file" );
+            Check( PrintProfileFile.Parse( PrintProfileFile.Serialize( PrintProfiles.Create( "p", "Empty" ) ) ) is { Values.Count: 0, Rules.Length: 0, UnknownSettings.Count: 0 }, "An empty profile gained settings in a file" );
 
             Check( Refusal( () => PrintProfileFile.Parse( json.Replace( "\"version\": 1", "\"version\": 2", StringComparison.Ordinal ) ) ) == ErrorText.Format( ErrorText.UnsupportedPrintProfileVersion, 2 )
                 && Refusal( () => PrintProfileFile.Parse( json.Replace( PrintProfileFile.FormatName, "bookproof-workspace", StringComparison.Ordinal ) ) ) == ErrorText.ThePrintProfileFileCannotBeRead
@@ -127,6 +132,157 @@ internal sealed partial class CoreSuite
                 && Refusal( () => PrintProfileFile.Parse( gutter.Replace( "\"name\": \"P\"", "\"name\": \"\"", StringComparison.Ordinal ) ) ).Length > 0
                 && Refusal( () => PrintProfileFile.Parse( gutter.Replace( "\"id\": \"p\"", "\"id\": \"../p\"", StringComparison.Ordinal ) ) ) == ErrorText.ThePrintProfileFileCannotBeRead,
                 "A known setting with a refused value, an empty name or an unsafe identity did not refuse the file" );
+            return Task.CompletedTask;
+        } );
+
+        // Issue #444 (unknown and unsupported fields survive import/export with validation): a newer application's fields in
+        // the settings, in a rule and beside the settings and rules are kept as written, are each reported as a finding
+        // instead of being lost silently, and are exported as the same JSON; the canonical layout comes back byte for byte.
+        await Test( "A print profile file keeps the fields a newer application wrote at every level, reports each as unsupported and exports the same JSON",
+            () =>
+        {
+            const string canonical = """
+                {
+                  "format": "bookproof-print-profile",
+                  "version": 1,
+                  "id": "novel",
+                  "name": "Novel",
+                  "settings": {
+                    "paper": "A5",
+                    "size": 10.5,
+                    "indent": 0,
+                    "chapterXpath": "",
+                    "tocTitle": "",
+                    "pdfImageDpi": 600,
+                    "futureGrid": { "rows": [ 1, 2.50, "x" ], "on": true },
+                    "futureScale": 1.25
+                  },
+                  "rules": [
+                    {
+                      "kind": "css",
+                      "enabled": true,
+                      "match": "p",
+                      "replacement": "margin: 0",
+                      "regex": false,
+                      "priority": 2,
+                      "scope": "body"
+                    },
+                    {
+                      "kind": "text",
+                      "enabled": false,
+                      "match": "--",
+                      "replacement": "-",
+                      "regex": false
+                    }
+                  ],
+                  "assets": { "cover": "cover.jpg", "fonts": [ "a.otf", "b.otf" ] },
+                  "futureFlag": true,
+                  "zeta": null
+                }
+                """;
+            var read = PrintProfileFile.Parse( canonical );
+            Check( read.Values.Count == 6 && read.Values[ "indent" ] == Of( 0m ) && read.Values[ "tocTitle" ] == Of( "" ) && read.Rules.Length == 2
+                && read.UnknownSettings[ "futureGrid" ] == "{ \"rows\": [ 1, 2.50, \"x\" ], \"on\": true }" && read.Rules[ 0 ].UnknownFields.Count == 2
+                && read.Rules[ 1 ].UnknownFields.IsEmpty && read.UnknownFields.Count == 3,
+                "The settings, an explicit zero or empty text, or the fields of a newer application were not read" );
+            var findings = PrintProfileFile.Unsupported( read );
+            Check( findings.Select( field => field.Path ).SequenceEqual( [ "settings.futureGrid", "settings.futureScale", "rules[0].priority", "rules[0].scope", "assets", "futureFlag", "zeta" ] )
+                && findings[ 2 ] == new UnsupportedPrintField( PrintFieldLocation.Rule, "priority", 0 ),
+                "An unsupported field was not reported once with its place in the file" );
+
+            const string shuffled = """{ "zeta": null, "rules": [ { "scope": "body", "regex": false, "replacement": "margin: 0", "kind": "css", "priority": 2, "match": "p", "enabled": true }, { "kind": "text", "enabled": false, "match": "--", "replacement": "-", "regex": false } ], "futureFlag": true, "settings": { "futureScale": 1.25, "pdfImageDpi": 600, "tocTitle": "", "indent": 0, "futureGrid": { "rows": [ 1, 2.50, "x" ], "on": true }, "chapterXpath": "", "size": 10.5, "paper": "A5" }, "id": "novel", "assets": { "cover": "cover.jpg", "fonts": [ "a.otf", "b.otf" ] }, "version": 1, "name": "Novel", "format": "bookproof-print-profile" }""";
+            using var original = JsonDocument.Parse( shuffled );
+            using var exported = JsonDocument.Parse( PrintProfileFile.Serialize( PrintProfileFile.Parse( shuffled ) ) );
+            Check( PrintProfileFile.Serialize( read ).ReplaceLineEndings( "\n" ) == canonical.ReplaceLineEndings( "\n" ) && JsonElement.DeepEquals( original.RootElement, exported.RootElement )
+                && PrintProfileFile.Parse( shuffled ).Equals( read ),
+                "An export did not give back the JSON that was imported" );
+
+            var edited = PrintProfiles.Set( read, "size", Of( 12m ) );
+            Check( PrintProfileFile.Unsupported( edited ).SequenceEqual( findings ) && PrintProfileFile.Parse( PrintProfileFile.Serialize( edited ) ).Equals( edited ),
+                "Editing a setting dropped a field of a newer application" );
+            return Task.CompletedTask;
+        } );
+
+        // Issue #444 (saved profiles stay readable): a file in the layout 33ef8bb1 introduced, written before the fields of
+        // a newer application were kept beside the settings and in rules, reads as before and is written back byte for byte.
+        await Test( "A version 1 print profile file written before kept file and rule fields existed reads the same and is written back unchanged",
+            () =>
+        {
+            const string earlier = """
+                {
+                  "format": "bookproof-print-profile",
+                  "version": 1,
+                  "id": "novel",
+                  "name": "Novel",
+                  "settings": {
+                    "gutter": 6,
+                    "hyphenation": true,
+                    "futureScale": 1.25
+                  },
+                  "rules": [
+                    {
+                      "kind": "text",
+                      "enabled": true,
+                      "match": "--",
+                      "replacement": "-",
+                      "regex": false
+                    }
+                  ]
+                }
+                """;
+            var read = PrintProfileFile.Parse( earlier );
+            Check( read.Values.Count == 2 && read.Rules is [ { Kind: PrintRuleKind.Text, Match: "--", UnknownFields.Count: 0 } ] && read.UnknownFields.IsEmpty
+                && PrintProfileFile.Unsupported( read ).Select( field => field.Path ).SequenceEqual( [ "settings.futureScale" ] )
+                && PrintProfileFile.Serialize( read ).ReplaceLineEndings( "\n" ) == earlier.ReplaceLineEndings( "\n" ),
+                "A file of the earlier layout was read differently or written back changed" );
+            return Task.CompletedTask;
+        } );
+
+        // Issue #444 (typed preparation, typography, metadata and output settings; reset): every category belongs to one
+        // group, so resetting a group returns exactly its settings to inheriting (and removes the rules for preparation),
+        // while what a newer application wrote stays with the profile.
+        await Test( "Print settings form typed page layout, typography, preparation, book matter and output groups, and resetting a group returns exactly its settings to their defaults",
+            () =>
+        {
+            var groups = Enum.GetValues<PrintSettingGroup>();
+            Check( groups.Sum( group => PrintSettingRegistry.In( group ).Count() ) == PrintSettingRegistry.All.Length && groups.All( group => PrintSettingRegistry.In( group ).Any() )
+                && Enum.GetValues<PrintSettingCategory>().All( category => groups.Count( group => PrintSettingGroups.Categories( group ).Contains( category ) ) == 1 ),
+                "A setting or a category belongs to no group or to two" );
+            Check( PrintSettingGroups.Of( PrintSettingCategory.PageSetup ) == PrintSettingGroup.PageLayout && PrintSettingGroups.Of( PrintSettingCategory.Css ) == PrintSettingGroup.Typography
+                && PrintSettingGroups.Of( PrintSettingCategory.TransformRules ) == PrintSettingGroup.Preparation && PrintSettingGroups.Of( PrintSettingCategory.CoverAndMetadata ) == PrintSettingGroup.BookMatter
+                && PrintSettingGroups.Of( PrintSettingCategory.Diagnostics ) == PrintSettingGroup.Output,
+                "A category is in the wrong group" );
+
+            var stated = new Dictionary<string, PrintSettingValue>
+            {
+                [ "gutter" ] = Of( 6m ),
+                [ "size" ] = Of( 10.5m ),
+                [ "extraCss" ] = Of( "p { margin: 0 }" ),
+                [ "punctuation" ] = Of( "smart-punctuation" ),
+                [ "chapterXpath" ] = Of( "" ),
+                [ "metaTitle" ] = Of( "Novel" ),
+                [ "tocTitle" ] = Of( "" ),
+                [ "pdfImageDpi" ] = Of( 600m ),
+                [ "sheetPaper" ] = Of( "A3" )
+            };
+            var built = PrintProfiles.WithRules( stated.Aggregate( PrintProfiles.Create( "novel", "Novel" ), ( growing, entry ) => PrintProfiles.Set( growing, entry.Key, entry.Value ) ),
+                [ new( PrintRuleKind.Text, true, "--", "-" ) ] );
+            var profile = built with
+            {
+                UnknownSettings = built.UnknownSettings.SetItem( "futureScale", "1.25" ),
+                UnknownFields = built.UnknownFields.SetItem( "assets", "{}" )
+            };
+            static string[] StatedKeys( PrintProfile profile ) => [ .. profile.Values.Keys.Order( StringComparer.Ordinal ) ];
+            Check( StatedKeys( PrintProfiles.Reset( profile, PrintSettingGroup.Typography ) ).SequenceEqual( [ "chapterXpath", "gutter", "metaTitle", "pdfImageDpi", "punctuation", "sheetPaper", "tocTitle" ] )
+                && PrintProfiles.Reset( profile, PrintSettingGroup.Typography ).Rules.Length == 1
+                && PrintProfiles.Reset( profile, PrintSettingGroup.Preparation ) is { Rules.Length: 0, Values.Count: 7 } prepared && !PrintProfiles.States( prepared, "chapterXpath" )
+                && StatedKeys( PrintProfiles.Reset( profile, PrintSettingGroup.BookMatter ) ).SequenceEqual( [ "chapterXpath", "extraCss", "gutter", "pdfImageDpi", "punctuation", "sheetPaper", "size" ] ),
+                "Resetting a group reached another group or kept one of its own settings or rules" );
+
+            var cleared = groups.Aggregate( profile, PrintProfiles.Reset );
+            Check( cleared.Values.IsEmpty && cleared.Rules.IsEmpty && cleared.UnknownSettings.Count == 1 && cleared.UnknownFields.Count == 1
+                && PrintSettingRegistry.All.All( definition => PrintSettingResolver.Resolve( cleared, definition ) == new ResolvedPrintSetting( definition.Default, PrintSettingOrigin.Default ) ),
+                "Resetting every group did not return each setting to its default, or dropped a field of a newer application" );
             return Task.CompletedTask;
         } );
 
@@ -169,6 +325,52 @@ internal sealed partial class CoreSuite
                 }, null, null, false ).PrintProfile is null && PrintProfileFile.Restore( damaged ) is null, "A damaged profile was kept: " + damaged );
             }
 
+            return Task.CompletedTask;
+        } );
+
+        // Issue #444 (per-profile settings apart from user presets): a project carries its own copy of the profile, so
+        // replacing or removing the preset it started from never changes the project, a change to the project's copy never
+        // reaches the preset, and both copies keep what a newer application wrote.
+        await Test( "A project's print profile is its own copy: replacing or removing the preset it came from never changes it, and neither copy drops fields of a newer application",
+            () =>
+        {
+            var preset = PrintProfileFile.Parse( """{ "format": "bookproof-print-profile", "version": 1, "id": "novel", "name": "Novel", "settings": { "gutter": 6, "futureScale": 1.25 }, "rules": [], "assets": { "cover": "cover.jpg" } }""" );
+            ImmutableArray<PrintProfile> kept = [ preset ];
+            var project = new WorkspaceState
+            {
+                PrintProfile = PrintProfileFile.Serialize( preset )
+            };
+            var presets = PrintProfileLibrary.Add( kept, PrintProfiles.Set( preset, "gutter", Of( 8m ) ), PrintProfileCollision.Replace );
+            var copy = PrintProfileFile.Restore( WorkspaceState.Restore( project, null, null, false ).PrintProfile );
+            Check( presets[ 0 ].Values[ "gutter" ] == Of( 8m ) && PrintProfileLibrary.Remove( presets, "novel" ).IsEmpty && copy == preset && PrintProfileFile.Unsupported( copy! ).Length == 2,
+                "Replacing or removing the preset changed the project's copy, or the project dropped a field of a newer application" );
+            var edited = PrintProfiles.Set( copy!, "gutter", Of( 10m ) );
+            Check( kept[ 0 ].Values[ "gutter" ] == Of( 6m ) && edited.UnknownFields.Count == 1
+                && PrintProfileLibrary.Add( kept, edited, PrintProfileCollision.KeepBoth ) is [ { Name: "Novel" }, { Name: "Novel 2" } ] added && added[ 1 ].Values[ "gutter" ] == Of( 10m ),
+                "A change to the project's copy reached the preset, or keeping it beside the preset lost the change" );
+            return Task.CompletedTask;
+        } );
+
+        // Issue #444 (view state and preview selection kept separate): the V17 reference keeps the previewed page, page
+        // count, zoom, actual size, sheet view, sheet index and guides as view state beside the profile fields; none is a
+        // setting, a profile file holds only its own fields, and the workspace's view choices never reach it.
+        await Test( "A print profile holds no view state: the previewed page, zoom, sheet view and guides are no settings, and the workspace's view choices never change the profile it carries",
+            () =>
+        {
+            string[] viewState = [ "page", "count", "zoom", "actual", "sheet", "sheetIndex", "guides" ];
+            var every = PrintSettingRegistry.All.Aggregate( PrintProfiles.Create( "novel", "Novel" ), ( profile, definition ) => PrintProfiles.Set( profile, definition.Key, definition.Default ) );
+            var stored = PrintProfileFile.Serialize( every );
+            using var file = JsonDocument.Parse( stored );
+            Check( viewState.All( key => PrintSettingRegistry.Find( key ) is null )
+                && file.RootElement.EnumerateObject().Select( field => field.Name ).SequenceEqual( [ "format", "version", "id", "name", "settings", "rules" ] )
+                && file.RootElement.GetProperty( "settings" ).EnumerateObject().Count() == PrintSettingRegistry.All.Length,
+                "A view state is a print setting, or a profile file holds more than its own fields" );
+            var viewed = WorkspaceState.Restore( new()
+            {
+                PrintProfile = stored,
+                RibbonTab = StudioRibbonTab.PrintOutput
+            }, null, null, false );
+            Check( viewed.PrintProfile == stored && viewed.RibbonTab == StudioRibbonTab.PrintOutput, "A view choice of the workspace changed the profile it carries" );
             return Task.CompletedTask;
         } );
     }

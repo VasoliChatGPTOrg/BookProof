@@ -26,9 +26,13 @@ internal sealed partial class CoreSuite
         return memory.ToArray();
     }
 
+    /// <summary>The bytes of an EPUB whose <paramref name="files"/> hold UTF-8 text, for a scenario that keeps the source bytes it opens (#444).</summary>
+    private static Task<byte[]> EpubBytes( string package, IEnumerable<KeyValuePair<string, string>> files ) =>
+        EpubBytes( package, files.Select( file => KeyValuePair.Create( file.Key, Encoding.UTF8.GetBytes( file.Value ) ) ) );
+
     /// <summary>The book <paramref name="name"/> loaded from an EPUB whose <paramref name="files"/> hold UTF-8 text.</summary>
     private static async Task<Book> EpubBook( string name, string package, IEnumerable<KeyValuePair<string, string>> files ) =>
-        await Book.LoadBytesAsync( name, await EpubBytes( package, files.Select( file => KeyValuePair.Create( file.Key, Encoding.UTF8.GetBytes( file.Value ) ) ) ) );
+        await Book.LoadBytesAsync( name, await EpubBytes( package, files ) );
 
     /// <summary>
     /// The book <paramref name="name"/> whose spine lists the <paramref name="spine"/> content documents in their order. Its
