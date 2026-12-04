@@ -11,6 +11,8 @@ internal sealed partial class CoreSuite
         await Test( "Mixed-script findings explain exact source ranges and leave foreign words and identifiers untouched", CheckMixedScripts );
         await Test( "Repeated text diagnostics report both adjacent ranges and protect code examples", CheckRepeatedText );
         await Test( "Canonical normalization preserves IDs links and code examples", CheckNormalization );
+        // Issue #315 (replace-all-proof): matching proofing findings are replaced together, and overlapping suggestions are
+        // refused before any edit is applied.
         await Test( "Batch proofing replacement refuses overlapping suggestions before applying edits", RefuseOverlappingProofingReplacements );
         await Test( "Ligature proofing accepts untagged text without book metadata and preserves explicit language exceptions", CheckLigatureLanguageFallback );
         await Test( "Content language inventory records explicit inherited and unknown text ranges", CheckContentLanguages );
@@ -28,7 +30,7 @@ internal sealed partial class CoreSuite
         try
         {
             ProofingRun.PrepareReplacements( sources, [ diagnostics.Single(), diagnostics.Single() ] );
-            throw new Exception( "Overlapping proofing suggestions were accepted" );
+            throw new CheckFailedException( "Overlapping proofing suggestions were accepted" );
         }
         catch ( BookOperationRefusedException )
         {

@@ -110,7 +110,7 @@ internal sealed partial class GuiSuite
         var button = studio.Commands[ id ].OfType<Button>().First();
         if ( !button.IsEnabled )
         {
-            throw new Exception( "List command is disabled: " + id );
+            throw new CheckFailedException( "List command is disabled: " + id );
         }
         button.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
         Pump( studio.CommandTask );

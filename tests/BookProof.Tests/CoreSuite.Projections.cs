@@ -168,20 +168,22 @@ internal sealed partial class CoreSuite
             Check( map.Resolve( pages[ 0 ], pages ) == 5 );
             return Task.CompletedTask;
         } );
+        // Part of the imported source f19c93bd "Import BookProof source from supplied archive" (no issue cited): an EPUB
+        // entry whose path leaves the archive is refused when the book loads.
         await Test( "Archive traversal is rejected",
             async () =>
         {
             using var stream = new MemoryStream();
-            using ( var zip = new ZipArchive( stream, ZipArchiveMode.Create, true ) )
+            await using ( var zip = new ZipArchive( stream, ZipArchiveMode.Create, true ) )
             {
                 var entry = zip.CreateEntry( "../evil" );
-                using var s = entry.Open();
+                await using var s = await entry.OpenAsync();
                 s.WriteByte( 1 );
             }
             try
             {
                 await Book.LoadBytesAsync( "bad.epub", stream.ToArray() );
-                throw new Exception( "Accepted traversal" );
+                throw new CheckFailedException( "Accepted traversal" );
             }
             catch ( InvalidDataException )
             {
@@ -310,27 +312,18 @@ internal sealed partial class CoreSuite
                 Directory.Delete( dir, true );
             }
         } );
+        // Part of the imported source f19c93bd "Import BookProof source from supplied archive" (no issue cited): footnotes
+        // in a document outside the spine are inspected, compared and exported. Issue #512 (TD-65): the EPUB is built
+        // through the asynchronous EpubBook fixture.
         await Test( "Footnotes outside the spine are inspected, compared and exportable",
             async () =>
         {
-            using var memory = new MemoryStream();
-            using ( var zip = new ZipArchive( memory, ZipArchiveMode.Create, true ) )
+            var b = await EpubBook( "notes.epub", "book.opf", new Dictionary<string, string>
             {
-                var data = new Dictionary<string, string>
-                {
-                    [ "mimetype" ] = "application/epub+zip",
-                    [ "META-INF/container.xml" ] = "<container><rootfiles><rootfile full-path='book.opf'/></rootfiles></container>",
-                    [ "book.opf" ] = "<package><metadata/><manifest><item id='main' href='main.xhtml' media-type='application/xhtml+xml'/><item id='notes' href='notes.xhtml' media-type='application/xhtml+xml'/></manifest><spine><itemref idref='main'/></spine></package>",
-                    [ "main.xhtml" ] = "<html xmlns:epub='http://www.idpf.org/2007/ops'><body><p>Main<a id='r' href='notes.xhtml#n' epub:type='noteref'>1</a></p></body></html>",
-                    [ "notes.xhtml" ] = "<html xmlns:epub='http://www.idpf.org/2007/ops'><body><aside id='n' epub:type='footnote'><a href='main.xhtml#r'>1</a><p>Note text</p></aside></body></html>"
-                };
-                foreach ( var ( path, dataText ) in data )
-                {
-                    using var stream = zip.CreateEntry( path ).Open();
-                    stream.Write( Encoding.UTF8.GetBytes( dataText ) );
-                }
-            }
-            var b = await Book.LoadBytesAsync( "notes.epub", memory.ToArray() );
+                [ "book.opf" ] = "<package><metadata/><manifest><item id='main' href='main.xhtml' media-type='application/xhtml+xml'/><item id='notes' href='notes.xhtml' media-type='application/xhtml+xml'/></manifest><spine><itemref idref='main'/></spine></package>",
+                [ "main.xhtml" ] = "<html xmlns:epub='http://www.idpf.org/2007/ops'><body><p>Main<a id='r' href='notes.xhtml#n' epub:type='noteref'>1</a></p></body></html>",
+                [ "notes.xhtml" ] = "<html xmlns:epub='http://www.idpf.org/2007/ops'><body><aside id='n' epub:type='footnote'><a href='main.xhtml#r'>1</a><p>Note text</p></aside></body></html>"
+            } );
             Check( b.Documents.Count == 1 && b.AuxiliaryDocuments.Count == 1 );
             Check( !Inspector.Inspect( b, new ValidationProfile() ).Any( x => x.Name == "Broken footnote reference" ) );
             var p = TextProjection.Build( b, new CompareOptions( Scope: TextScope.Footnotes ) );

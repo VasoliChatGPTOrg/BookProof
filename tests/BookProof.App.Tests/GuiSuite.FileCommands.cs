@@ -296,6 +296,8 @@ internal sealed partial class GuiSuite
             Check( studio.SearchCommandsFor( "export" ).Single( c => c.Id == "export" ).DisabledReason == UiText.ValidationExportBlocked );
             studio.CloseTestSession();
         } );
+        // Introduced by 0ef5d224 "Open guarded source errors when Save or Export is blocked" (no issue cited): blocked Save
+        // and Export navigate to inactive invalid drafts without applying source or writing files.
         Test( "Blocked Save and Export navigate inactive invalid drafts without applying any source or writing files",
             () =>
         {
@@ -344,7 +346,7 @@ internal sealed partial class GuiSuite
             try
             {
                 Pump( studio.SaveProjectToAsync( path ) );
-                throw new Exception( "Invalid project was saved" );
+                throw new CheckFailedException( "Invalid project was saved" );
             }
             catch ( InvalidDataException )
             {

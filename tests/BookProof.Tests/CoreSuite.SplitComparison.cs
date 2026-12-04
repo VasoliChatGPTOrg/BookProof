@@ -1,37 +1,22 @@
-using System.IO.Compression;
-using System.Text;
-
 namespace Vipl.BookProof.Tests;
 
 internal sealed partial class CoreSuite
 {
     /// <summary>An EPUB whose spine holds the given chapters, each an XHTML body.</summary>
-    private static async Task<Book> ChapterBook( params ( string Path, string Body )[] chapters )
+    private static Task<Book> ChapterBook( params ( string Path, string Body )[] chapters )
     {
-        using var memory = new MemoryStream();
-        using ( var zip = new ZipArchive( memory, ZipArchiveMode.Create, true ) )
+        var items = string.Concat( chapters.Select( ( chapter, index ) => $"<item id='c{index}' href='{chapter.Path}' media-type='application/xhtml+xml'/>" ) );
+        var spine = string.Concat( chapters.Select( ( _, index ) => $"<itemref idref='c{index}'/>" ) );
+        var files = new Dictionary<string, string>
         {
-            var items = string.Concat( chapters.Select( ( chapter, index ) => $"<item id='c{index}' href='{chapter.Path}' media-type='application/xhtml+xml'/>" ) );
-            var spine = string.Concat( chapters.Select( ( _, index ) => $"<itemref idref='c{index}'/>" ) );
-            var files = new Dictionary<string, string>
-            {
-                [ "mimetype" ] = "application/epub+zip",
-                [ "META-INF/container.xml" ] = "<container><rootfiles><rootfile full-path='package.opf'/></rootfiles></container>",
-                [ "package.opf" ] = $"<package xmlns='http://www.idpf.org/2007/opf' version='3.0'><metadata/><manifest>{items}</manifest><spine>{spine}</spine></package>"
-            };
-            foreach ( var ( path, body ) in chapters )
-            {
-                files[ path ] = $"<html xmlns='http://www.w3.org/1999/xhtml'><head><title>{path}</title></head><body>\n{body}\n</body></html>";
-            }
-
-            foreach ( var ( path, text ) in files )
-            {
-                using var output = zip.CreateEntry( path ).Open();
-                output.Write( Encoding.UTF8.GetBytes( text ) );
-            }
+            [ "package.opf" ] = $"<package xmlns='http://www.idpf.org/2007/opf' version='3.0'><metadata/><manifest>{items}</manifest><spine>{spine}</spine></package>"
+        };
+        foreach ( var ( path, body ) in chapters )
+        {
+            files[ path ] = $"<html xmlns='http://www.w3.org/1999/xhtml'><head><title>{path}</title></head><body>\n{body}\n</body></html>";
         }
 
-        return await Book.LoadBytesAsync( "chapters.epub", memory.ToArray() );
+        return EpubBook( "chapters.epub", "package.opf", files );
     }
 
     private async Task SplitComparison()

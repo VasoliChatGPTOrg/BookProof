@@ -13,6 +13,9 @@ internal sealed partial class GuiSuite
                 () => CheckFootnoteWorkflow( mode ) );
         }
 
+        // Introduced by caf1dd50 "Implement reciprocal footnote editing across XHTML resources" (no issue cited): footnote
+        // commands protect the Original, invalid drafts and restrictive profiles and discard a stale dialog after another
+        // draft changes.
         Test( "Footnote commands protect Original invalid drafts and restrictive profiles and discard a stale dialog after another draft changes",
             () =>
         {
@@ -20,7 +23,7 @@ internal sealed partial class GuiSuite
             var original = LinkBook();
             var baseline = Snapshot( original );
             Pump( studio.LoadBookAsync( BookSide.Original, original ) );
-            studio.DialogAnswers.Footnote = ( _, _ ) => throw new Exception( "A protected source opened the footnote editor" );
+            studio.DialogAnswers.Footnote = ( _, _ ) => throw new CheckFailedException( "A protected source opened the footnote editor" );
             var ( code, buffer, before, profile ) = RefuseOriginalAndInvalidDraft( studio, new( "insert-footnote", NoElementsAllowed ) );
             studio.DialogAnswers.Footnote = ( _, canSet ) =>
             {

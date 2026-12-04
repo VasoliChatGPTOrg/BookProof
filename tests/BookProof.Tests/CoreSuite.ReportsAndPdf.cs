@@ -102,7 +102,7 @@ internal sealed partial class CoreSuite
         } );
         // Issue #161 (VALID-09): a JSON report is written atomically, so cancellation keeps the previous report, and it never
         // replaces a known input, even through an alias, or accepts a non-JSON destination, so a failed export cannot destroy
-        // data (27816614).
+        // data (27816614). Issue #512 (TD-65): the pre-cancelled token source covers only the calls that must observe it.
         await Test( "Validation JSON writes atomically protects known inputs and retains prior output on cancellation",
             async () =>
         {
@@ -115,21 +115,24 @@ internal sealed partial class CoreSuite
                 var input = Path.Combine( directory, "input.json" );
                 await File.WriteAllTextAsync( input, "Original input" );
                 await File.WriteAllTextAsync( path, "Previous report" );
-                using var cancellation = new CancellationTokenSource();
-                cancellation.Cancel();
-                try
+                using ( var cancellation = new CancellationTokenSource() )
                 {
-                    await ValidationReportExport.WriteAsync( report, path, [ input ], cancellation.Token );
-                    throw new Exception( "Cancellation ignored" );
+                    await cancellation.CancelAsync();
+                    try
+                    {
+                        await ValidationReportExport.WriteAsync( report, path, [ input ], cancellation.Token );
+                        throw new CheckFailedException( "Cancellation ignored" );
+                    }
+                    catch ( OperationCanceledException )
+                    {
+                    }
                 }
-                catch ( OperationCanceledException )
-                {
-                }
+
                 Check( await File.ReadAllTextAsync( path ) == "Previous report" && !Directory.EnumerateFiles( directory, "*.tmp" ).Any() );
                 try
                 {
                     await ValidationReportExport.WriteAsync( report, input, [ input ] );
-                    throw new Exception( "Known input overwritten" );
+                    throw new CheckFailedException( "Known input overwritten" );
                 }
                 catch ( InvalidOperationException )
                 {
@@ -138,7 +141,7 @@ internal sealed partial class CoreSuite
                 try
                 {
                     ValidationReportExport.ValidateDestination( Path.Combine( directory, "report.epub" ), [] );
-                    throw new Exception( "Non-JSON output accepted" );
+                    throw new CheckFailedException( "Non-JSON output accepted" );
                 }
                 catch ( InvalidDataException )
                 {
@@ -150,7 +153,7 @@ internal sealed partial class CoreSuite
                     try
                     {
                         await ValidationReportExport.WriteAsync( report, alias, [ input ] );
-                        throw new Exception( "Input alias overwritten" );
+                        throw new CheckFailedException( "Input alias overwritten" );
                     }
                     catch ( InvalidOperationException )
                     {

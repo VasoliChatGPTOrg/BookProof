@@ -232,27 +232,17 @@ internal sealed partial class CoreSuite
             Check( map.Resolve( second, pages ) is null );
             return Task.CompletedTask;
         } );
+        // Issue #89 (EDIT-03): a named style generates one reusable CSS rule; exporting it writes one clean rule and
+        // preserves imported resources. Issue #512 (TD-65): the EPUB is built through the asynchronous EpubBook fixture.
         await Test( "Named styles export one clean reusable CSS rule and preserve imported resources",
             async () =>
         {
-            using var memory = new MemoryStream();
-            using ( var zip = new ZipArchive( memory, ZipArchiveMode.Create, true ) )
+            var book = await EpubBook( "styles.epub", "OPS/package.opf", new Dictionary<string, string>
             {
-                var entries = new Dictionary<string, string>
-                {
-                    [ "mimetype" ] = "application/epub+zip",
-                    [ "META-INF/container.xml" ] = "<container><rootfiles><rootfile full-path='OPS/package.opf'/></rootfiles></container>",
-                    [ "OPS/package.opf" ] = "<package xmlns='http://www.idpf.org/2007/opf'><metadata/><manifest><item id='main' href='Text/main.xhtml' media-type='application/xhtml+xml'/><item id='css' href='Styles/bookproof.css' media-type='text/css'/></manifest><spine><itemref idref='main'/></spine></package>",
-                    [ "OPS/Text/main.xhtml" ] = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Book</title><link rel='stylesheet' href='../Styles/bookproof.css'/></head><body><p id='p1' class='prose'>Sample <em>text</em>.</p></body></html>",
-                    [ "OPS/Styles/bookproof.css" ] = ".prose { color: #223344; } /* imported */"
-                };
-                foreach ( var ( entryPath, value ) in entries )
-                {
-                    using var stream = zip.CreateEntry( entryPath ).Open();
-                    stream.Write( Encoding.UTF8.GetBytes( value ) );
-                }
-            }
-            var book = await Book.LoadBytesAsync( "styles.epub", memory.ToArray() );
+                [ "OPS/package.opf" ] = "<package xmlns='http://www.idpf.org/2007/opf'><metadata/><manifest><item id='main' href='Text/main.xhtml' media-type='application/xhtml+xml'/><item id='css' href='Styles/bookproof.css' media-type='text/css'/></manifest><spine><itemref idref='main'/></spine></package>",
+                [ "OPS/Text/main.xhtml" ] = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Book</title><link rel='stylesheet' href='../Styles/bookproof.css'/></head><body><p id='p1' class='prose'>Sample <em>text</em>.</p></body></html>",
+                [ "OPS/Styles/bookproof.css" ] = ".prose { color: #223344; } /* imported */"
+            } );
             var imported = book.Resources[ "OPS/Styles/bookproof.css" ].ToArray();
             var session = new EditingSession( new ReviewProject
             {

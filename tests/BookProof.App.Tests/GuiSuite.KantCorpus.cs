@@ -202,6 +202,8 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        // Issue #226 (show and compare printed page breaks), on the issue #215 Kant corpus: the final EPUB opens a sheet at
+        // each printed page marker, and its break changes against the intermediate HTML are their own kinds.
         Test( "Kant corpus: the final EPUB opens a sheet at each printed page marker and its break changes against the intermediate HTML are their own kinds",
             () =>
         {
@@ -230,7 +232,7 @@ internal sealed partial class GuiSuite
             Check( originalMarkers > 0 || unmarked.PageCount == 1, $"The intermediate HTML without page markers was split into {unmarked.PageCount} sheets" );
 
             var comparison = ComparisonEngine.Compare( original, revision, new() );
-            var rows = ComparisonClassifier.Describe( comparison ).Observations;
+            var rows = ComparisonClassifier.Classify( comparison ).Observations;
             var breaks = rows
                 .Where( row => row.Aspect is ChangeAspect.Paragraph or ChangeAspect.PageBreak )
                 .GroupBy( row => row.Evidence )

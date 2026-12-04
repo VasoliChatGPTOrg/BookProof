@@ -116,22 +116,27 @@ internal sealed partial class CoreSuite
             Check( book.GetDocumentSource( "chapter.xhtml" ) == current && !session.CanUndo, "A stale hunk replaced the newer book" );
         } );
 
+        // Issue #38 (REVIEW-12): corrections, source drafts and Undo follow one pending draft policy; a cancelled review
+        // action or an invalid draft changes no content and leaves no partial history. Issue #512 (TD-65): the
+        // pre-cancelled token source is scoped to the calls that must observe it.
         await Test( "Cancelled review actions and invalid drafts refuse content changes without partial history",
             async () =>
         {
             var ( session, comparison ) = await ReviewFixture();
             var revision = session.Project.After;
-            using var cancellation = new CancellationTokenSource();
-            cancellation.Cancel();
-            foreach ( var action in Enum.GetValues<ChangeReviewAction>() )
+            using ( var cancellation = new CancellationTokenSource() )
             {
-                try
+                await cancellation.CancelAsync();
+                foreach ( var action in Enum.GetValues<ChangeReviewAction>() )
                 {
-                    await session.ReviewChangeAsync( comparison, comparison.Changes.Single(), action, "replacement", cancellation.Token );
-                    Check( false, "A cancelled review action completed" );
-                }
-                catch ( OperationCanceledException )
-                {
+                    try
+                    {
+                        await session.ReviewChangeAsync( comparison, comparison.Changes.Single(), action, "replacement", cancellation.Token );
+                        Check( false, "A cancelled review action completed" );
+                    }
+                    catch ( OperationCanceledException )
+                    {
+                    }
                 }
             }
 

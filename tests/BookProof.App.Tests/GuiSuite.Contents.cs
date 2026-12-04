@@ -59,6 +59,9 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        // Issue #44 (EPUB-08): the table-of-contents editor validates every applied change; the dialog rewrites the
+        // contents in one undoable step, keeps other navs, and Cancel, refusals and a pending navigation draft change
+        // nothing.
         Test( "Contents rewrites the table of contents from the dialog as one undoable step, keeps other navs, and leaves Cancel, refusals and a pending navigation draft unchanged",
             () =>
         {
@@ -101,7 +104,7 @@ internal sealed partial class GuiSuite
 
             var draft = studio.Session.Open( BookSide.Revision, "nav.xhtml" );
             studio.Session.UpdateDraft( draft, draft.Draft + "<!-- pending -->" );
-            studio.DialogAnswers.Contents = _ => throw new Exception( "Contents must not open over a pending navigation draft" );
+            studio.DialogAnswers.Contents = _ => throw new CheckFailedException( "Contents must not open over a pending navigation draft" );
             Execute( studio, "toc" );
             Check( studio.GlobalStatus.Text == UiText.ApplyOrDiscardTheNavigationDraftFirst && Navigation() == written, "Contents opened over a pending navigation draft" );
             draft.Discard();

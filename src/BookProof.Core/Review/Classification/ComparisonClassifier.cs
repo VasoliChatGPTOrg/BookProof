@@ -15,12 +15,13 @@ public static class ComparisonClassifier
         {
             var before = await original.RestoreAsync( ct ).ConfigureAwait( false );
             var after = await revision.RestoreAsync( ct ).ConfigureAwait( false );
-            return Describe( ComparisonEngine.Compare( before, after, options, ct ), ct );
+            return Classify( ComparisonEngine.Compare( before, after, options, ct ), ct );
         },
             ct );
     }
 
-    public static ComparisonDetails Describe( Comparison comparison, CancellationToken ct = default )
+    /// <summary>Classifies the observable differences of <paramref name="comparison"/> on the calling thread, reading its books as they are.</summary>
+    public static ComparisonDetails Classify( Comparison comparison, CancellationToken ct = default )
     {
         var observations = ImmutableArray.CreateBuilder<ComparisonObservation>();
         foreach ( var change in comparison.Changes )

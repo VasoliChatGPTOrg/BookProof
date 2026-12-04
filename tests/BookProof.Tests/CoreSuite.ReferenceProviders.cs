@@ -105,6 +105,8 @@ internal sealed partial class CoreSuite
                 "A provider was created for an address that is not plain loopback" );
         } );
 
+        // Issue #384 (Zotero Desktop through its local API): the provider reads libraries, collections and pages of records
+        // with stable identities, never writes and accepts only loopback addresses.
         await Test( "The Zotero desktop provider reads libraries, collections and pages of records with stable identities, without writing and only on loopback",
             async () =>
         {
@@ -149,7 +151,7 @@ internal sealed partial class CoreSuite
             Check( await RefusedAsync<ArgumentException>( () => provider.CollectionsAsync( "elsewhere:1" ) ) && await RefusedAsync<ArgumentOutOfRangeException>( () => provider.ItemsAsync( new( "user:7001", Limit: 101 ) ) ),
                 "An unknown library or an oversized page was requested" );
             using var cancelled = new CancellationTokenSource();
-            cancelled.Cancel();
+            await cancelled.CancelAsync();
             Check( await RefusedAsync<OperationCanceledException>( () => provider.ItemsAsync( new( "user:7001" ), cancelled.Token ) ), "A cancelled read was not cancelled" );
         } );
 

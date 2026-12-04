@@ -4,6 +4,8 @@ internal sealed partial class GuiSuite
 {
     private void FindAndHistory()
     {
+        // Introduced by 73e20753 "Add local context-aware XHTML source completion" (no issue cited): keyboard completion
+        // inserts with native Undo and rejects a stale context.
         Test( "Local XHTML completion opens by keyboard inserts with native Undo and rejects stale context",
             () =>
         {
@@ -35,7 +37,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "source-complete" );
             studio.KeyTextInput( "d" );
             Dispatcher.UIThread.RunJobs();
-            popup = studio.ActiveSourceCompletion ?? throw new Exception( "Typing a prefix closed completion" );
+            popup = studio.ActiveSourceCompletion ?? throw new CheckFailedException( "Typing a prefix closed completion" );
             item = popup.CompletionList.CompletionData.Single( d => d.Text == "body-text" );
             popup.CompletionList.SelectedItem = item;
             popup.CompletionList.RequestInsertion( EventArgs.Empty );
@@ -58,7 +60,7 @@ internal sealed partial class GuiSuite
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             Check( buffer.Error is not null );
             Execute( studio, "source-complete" );
-            popup = studio.ActiveSourceCompletion ?? throw new Exception( "No completion popup for an incomplete tag" );
+            popup = studio.ActiveSourceCompletion ?? throw new CheckFailedException( "No completion popup for an incomplete tag" );
             item = popup.CompletionList.CompletionData.Single( d => d.Text == "strong" );
             var offset = editor.CaretOffset - 2;
             studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "<title>", "<title>New " ) );
@@ -495,6 +497,8 @@ internal sealed partial class GuiSuite
             Check( buffer.Draft == draft && Preserved( book, baseline ) );
             studio.CloseTestSession();
         } );
+        // Introduced by 27816614 "Export immutable scoped validation reports as protected JSON snapshots" (no issue cited):
+        // a failed validation JSON write restores the controls, and concurrent edits do not change the exported snapshot.
         Test( "Validation JSON report write failures restore controls and concurrent edits do not change the exported snapshot",
             () =>
         {
@@ -513,7 +517,7 @@ internal sealed partial class GuiSuite
             try
             {
                 Pump( studio.SaveProjectToAsync( Path.Combine( temp, "blocked-during-report.bookproof" ) ) );
-                throw new Exception( "Save raced report export" );
+                throw new CheckFailedException( "Save raced report export" );
             }
             catch ( InvalidOperationException ex )
             {

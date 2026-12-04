@@ -57,6 +57,10 @@ internal sealed partial class GuiSuite
             }
         } );
 
+        // Issue #204 (TD-19): command failures are caught per handler, and an unexpected exception, a null reference
+        // failure included, writes a complete nonfatal crash report whose location the status shows instead of a raw
+        // message. Issue #512 (TD-65): the runtime raises that null reference failure, since CA2201 reserves constructing
+        // it.
         Test( "Unexpected command exceptions write complete nonfatal crash reports and expose their location instead of a raw message",
             () =>
         {
@@ -65,7 +69,7 @@ internal sealed partial class GuiSuite
             foreach ( var error in new Exception[]
             {
                 new InvalidOperationException( "Unexpected fixture operation", new ArgumentException( "Fixture inner cause" ) ),
-                new NullReferenceException( "Unexpected fixture reference" )
+                RuntimeNullReference()
             } )
             {
                 studio.Files.Pick = ( _, _ ) => Task.FromException<string?>( error );
@@ -80,6 +84,22 @@ internal sealed partial class GuiSuite
 
             Check( reports.Items.Count == 2, "An unexpected command was reported more than once" );
             studio.CloseTestSession();
+
+            // The runtime raises the null reference failure of a programming error; CA2201 reserves its construction (#512).
+            static NullReferenceException RuntimeNullReference()
+            {
+                object? missing = null;
+                try
+                {
+                    _ = missing!.GetHashCode();
+                }
+                catch ( NullReferenceException error )
+                {
+                    return error;
+                }
+
+                throw new CheckFailedException( "Dereferencing a missing object raised no null reference failure" );
+            }
         } );
 
         Test( "A failure after the first await of an event handler reaches the failure report and status instead of the dispatcher",

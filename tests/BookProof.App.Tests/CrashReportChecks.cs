@@ -28,7 +28,7 @@ internal static class CrashReportChecks
                     App.ConfigureFonts( AppBuilder.Configure<App>().UseHeadless( new AvaloniaHeadlessPlatformOptions() ) ).SetupWithoutStarting();
                     Dispatcher.UIThread.Post( () => throw new InvalidOperationException( "Crash probe dispatcher" ), DispatcherPriority.Send );
                     Dispatcher.UIThread.RunJobs();
-                    throw new Exception( "Dispatcher failure did not propagate." );
+                    throw new CheckFailedException( "Dispatcher failure did not propagate." );
                 case "task":
                     AbandonFaultedTask();
                     var timer = Stopwatch.StartNew();
@@ -40,7 +40,7 @@ internal static class CrashReportChecks
                     }
                     if ( CrashReporting.LastReportPath is null )
                     {
-                        throw new Exception( "Unobserved task was not reported." );
+                        throw new CheckFailedException( "Unobserved task was not reported." );
                     }
 
                     break;
@@ -96,7 +96,7 @@ internal static class CrashReportChecks
         }
 
         start.Environment[ "DOTNET_DbgEnableMiniDump" ] = "0";
-        using var process = Process.Start( start ) ?? throw new Exception( "Could not start the crash probe." );
+        using var process = Process.Start( start ) ?? throw new CheckFailedException( "Could not start the crash probe." );
         var error = process.StandardError.ReadToEndAsync();
         var output = process.StandardOutput.ReadToEndAsync();
         if ( !process.WaitForExit( 15000 ) )
@@ -108,7 +108,7 @@ internal static class CrashReportChecks
         var files = Directory.GetFiles( blockedPrimary ? fallback : primary, scenario == "task" ? "BookProof-error-*.txt" : "BookProof-crash-*.txt" );
         if ( files.Length != 1 )
         {
-            throw new Exception( $"Expected one crash report for {scenario}; got {files.Length}. {error.GetAwaiter().GetResult()}" );
+            throw new CheckFailedException( $"Expected one crash report for {scenario}; got {files.Length}. {error.GetAwaiter().GetResult()}" );
         }
 
         var report = File.ReadAllText( files[ 0 ] );
@@ -124,28 +124,28 @@ internal static class CrashReportChecks
         {
             if ( !report.Contains( expected, StringComparison.Ordinal ) )
             {
-                throw new Exception( "Crash report is missing " + expected );
+                throw new CheckFailedException( "Crash report is missing " + expected );
             }
         }
 
         if ( scenario == "startup" && ( !report.Contains( "Probe inner cause" ) || !report.Contains( "CrashReportChecks" ) ) )
         {
-            throw new Exception( "Missing inner exception or stack trace." );
+            throw new CheckFailedException( "Missing inner exception or stack trace." );
         }
 
         if ( scenario == "ui" && !report.Contains( "Origin: Avalonia UI dispatcher" ) )
         {
-            throw new Exception( "Dispatcher hook did not record the failure." );
+            throw new CheckFailedException( "Dispatcher hook did not record the failure." );
         }
 
         if ( scenario == "thread" && !report.Contains( "Origin: AppDomain unhandled exception" ) )
         {
-            throw new Exception( "Background thread hook did not record the failure." );
+            throw new CheckFailedException( "Background thread hook did not record the failure." );
         }
 
         if ( scenario == "task" ? ( process.ExitCode != 0 || !report.Contains( "Process terminating: False" ) ) : process.ExitCode == 0 )
         {
-            throw new Exception( "Unexpected crash probe exit state: " + scenario + " " + process.ExitCode );
+            throw new CheckFailedException( "Unexpected crash probe exit state: " + scenario + " " + process.ExitCode );
         }
 
         output.GetAwaiter().GetResult();
