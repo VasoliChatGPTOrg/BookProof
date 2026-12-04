@@ -69,6 +69,9 @@ public static class HtmlGrammar
     public static FrozenSet<string> ThematicBreakParents { get; } = Set( [ HtmlTags.Body, HtmlTags.Main, HtmlTags.Div, HtmlTags.Section, HtmlTags.Article,
         HtmlTags.Header, HtmlTags.Footer, HtmlTags.Aside, HtmlTags.Nav, HtmlTags.Blockquote ] );
 
+    /// <summary>Sectioning and grouping containers whose child paragraphs are running body text, unlike lists, tables, quotations and asides.</summary>
+    public static FrozenSet<string> RunningTextContainers { get; } = Set( [ HtmlTags.Body, HtmlTags.Main, HtmlTags.Section, HtmlTags.Article, HtmlTags.Div ] );
+
     public static FrozenSet<string> PhrasingParents { get; } = Set( [ .. Phrasing, .. Paragraphs, .. FlowContainers, HtmlTags.Body, HtmlTags.Main, HtmlTags.TableCell, HtmlTags.TableHeader ] );
     public static FrozenSet<string> ProjectionBlocks { get; } = Set( [ .. Paragraphs, .. FlowContainers, HtmlTags.Preformatted, HtmlTags.TableRow ] );
     public static FrozenSet<string> RestrictedCompletions { get; } = Set( [

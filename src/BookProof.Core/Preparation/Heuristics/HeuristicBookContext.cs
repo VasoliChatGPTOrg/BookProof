@@ -1,0 +1,163 @@
+using System.Globalization;
+using System.Text;
+
+namespace Vipl.BookProof.Core;
+
+/// <summary>
+/// What the heuristics know about the whole book: which IDs links and ID references target, how often each word and hyphenated
+/// form occurs, and the median block length that line lengths are compared with.
+/// </summary>
+internal sealed class HeuristicBookContext
+{
+    /// <summary>Fewer blocks than this give no meaningful median line length.</summary>
+    internal const int MinimumLengthSample = 5;
+
+    private static readonly string[] IdReferenceAttributes = [ MarkupAttributes.AriaLabelledby, MarkupAttributes.AriaDescribedby, MarkupAttributes.Headers ];
+
+    private readonly HashSet<( string Path, string Id )> _targets = [];
+    private readonly Dictionary<string, int> _words = new( StringComparer.Ordinal );
+    private readonly Dictionary<string, double> _medians = new( StringComparer.Ordinal );
+
+    /// <summary>A base URI or an unreadable document hides where some links point, so every ID counts as a target.</summary>
+    private bool _targetsUnknown;
+
+    private double? _bookMedian;
+
+    internal OcrHeuristicOptions Options { get; }
+
+    private HeuristicBookContext( OcrHeuristicOptions options ) => Options = options;
+
+    internal static HeuristicBookContext Collect( OcrHeuristicOptions options, IReadOnlyList<HeuristicDocumentModel> documents, IReadOnlyList<HeuristicDocument> linkSources,
+        bool unreadableDocuments, CancellationToken ct )
+    {
+        var context = new HeuristicBookContext( options )
+        {
+            _targetsUnknown = unreadableDocuments
+        };
+        foreach ( var document in documents )
+        {
+            ct.ThrowIfCancellationRequested();
+            context.AddReferences( document.Path, document.Elements, document.DeclaresBase );
+            context.AddWords( document );
+            context.AddMedian( document );
+        }
+
+        foreach ( var source in linkSources )
+        {
+            context.AddReferences( source, ct );
+        }
+
+        context._bookMedian = Median( documents.SelectMany( LineLengths ) );
+        return context;
+    }
+
+    /// <summary>Whether a link, a note reference, the navigation or an ID reference may point at this ID.</summary>
+    internal bool Targets( string path, string? id ) => !string.IsNullOrEmpty( id ) && ( _targetsUnknown || _targets.Contains( ( path, id ) ) );
+
+    /// <summary>How often a word or hyphenated form occurs in the book's text, ignoring case.</summary>
+    internal int Occurrences( string word ) => _words.GetValueOrDefault( NormalizeWord( word ) );
+
+    /// <summary>The median length of the document's paragraphs, or of the book's when the document has too few, or none at all.</summary>
+    internal double? ReferenceLength( string path ) => _medians.TryGetValue( path, out var median ) ? median : _bookMedian;
+
+    /// <summary>A word as the lexicon counts it: composed, lower case, with one hyphen and one apostrophe character.</summary>
+    internal static string NormalizeWord( string word )
+    {
+        var normalized = new StringBuilder( word.Length );
+        foreach ( var character in word.Normalize( NormalizationForm.FormC ) )
+        {
+            if ( char.GetUnicodeCategory( character ) == UnicodeCategory.Format )
+                continue;
+            normalized.Append( character switch
+            {
+                _ when HeuristicWords.IsHyphen( character ) => '-',
+                _ when HeuristicWords.IsApostrophe( character ) => '\'',
+                _ => char.ToLowerInvariant( character )
+            } );
+        }
+
+        return normalized.ToString();
+    }
+
+    private void AddReferences( HeuristicDocument source, CancellationToken ct )
+    {
+        try
+        {
+            var elements = SourceXml.Read( source.Source, ct ).ToArray();
+            AddReferences( source.Path, elements, elements.Any( SourceNavigation.DeclaresBase ) );
+        }
+        catch ( System.Xml.XmlException )
+        {
+            _targetsUnknown = true;
+        }
+    }
+
+    private void AddReferences( string path, IReadOnlyList<SourceElement> elements, bool declaresBase )
+    {
+        _targetsUnknown |= declaresBase;
+        foreach ( var element in elements )
+        {
+            foreach ( var attribute in element.Attributes )
+            {
+                if ( HtmlGrammar.ResourceReferenceAttributes.Contains( attribute.Local ) && attribute.Namespace is "" or XmlNamespaces.Xlink )
+                {
+                    AddLink( path, attribute.Value );
+                }
+                else if ( attribute.Namespace.Length == 0 && IdReferenceAttributes.Contains( attribute.Local ) )
+                {
+                    _targets.UnionWith( attribute.Value.Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries ).Select( id => ( path, id ) ) );
+                }
+            }
+        }
+    }
+
+    private void AddLink( string from, string reference )
+    {
+        var hash = reference.IndexOf( '#' );
+        if ( hash < 0 || hash == reference.Length - 1 || Book.IsRemote( reference ) )
+            return;
+
+        try
+        {
+            var path = hash == 0 ? from : Book.ResolvePath( from, reference );
+            _targets.Add( ( path, Uri.UnescapeDataString( reference[ ( hash + 1 ) .. ] ) ) );
+        }
+        catch ( InvalidDataException )
+        {
+            // A reference that leaves the book points at nothing the heuristics could change.
+        }
+    }
+
+    private void AddWords( HeuristicDocumentModel document )
+    {
+        foreach ( var block in document.Blocks )
+        {
+            foreach ( var word in HeuristicWords.Read( block ) )
+            {
+                var key = NormalizeWord( word );
+                _words[ key ] = _words.GetValueOrDefault( key ) + 1;
+            }
+        }
+    }
+
+    private void AddMedian( HeuristicDocumentModel document )
+    {
+        if ( Median( LineLengths( document ) ) is { } median )
+        {
+            _medians[ document.Path ] = median;
+        }
+    }
+
+    private static IEnumerable<int> LineLengths( HeuristicDocumentModel document ) => document.Blocks
+        .Where( block => block.RunningText && block.IsLine && !block.IsBlank )
+        .Select( block => block.VisibleText.Length );
+
+    private static double? Median( IEnumerable<int> lengths )
+    {
+        var ordered = lengths.Order().ToArray();
+        if ( ordered.Length < MinimumLengthSample )
+            return null;
+        var middle = ordered.Length / 2;
+        return ordered.Length % 2 == 1 ? ordered[ middle ] : ( ordered[ middle - 1 ] + ordered[ middle ] ) / 2.0;
+    }
+}

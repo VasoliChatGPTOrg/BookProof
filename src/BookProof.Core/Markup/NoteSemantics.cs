@@ -12,6 +12,10 @@ public static class NoteSemantics
     public const string ReferenceRole = "doc-noteref";
     public const string BacklinkRole = "doc-backlink";
     public const string BacklinkLabel = "↩";
+    public const string FootnoteCollection = "footnotes";
+    public const string EndnoteCollection = "endnotes";
+    public const string RearnoteCollection = "rearnotes";
+    public const string EndnoteCollectionRole = "doc-endnotes";
 
     public static bool HasType( string? types, string type ) => ( types ?? "" ).Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries ).Contains( type, StringComparer.Ordinal );
 
@@ -20,4 +24,8 @@ public static class NoteSemantics
     public static bool IsReference( string? types, string? role ) => HasType( types, Reference ) || role == ReferenceRole;
 
     public static bool IsBacklink( string? types, string? role ) => HasType( types, Backlink ) || role == BacklinkRole;
+
+    /// <summary>Whether a section collects notes, such as the endnotes at the end of a chapter or book.</summary>
+    public static bool IsCollection( string? types, string? role ) => HasType( types, FootnoteCollection ) || HasType( types, EndnoteCollection ) ||
+        HasType( types, RearnoteCollection ) || role == EndnoteCollectionRole;
 }

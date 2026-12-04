@@ -2,6 +2,12 @@ using System.Text.RegularExpressions;
 
 namespace Vipl.BookProof.Core;
 
+/// <summary>
+/// A word that a line-end hyphen split in one author text: the letters before the hyphen, the lowercase word after the line
+/// end, and the cut between them (the hyphen with the line end and the spaces around it) as text positions.
+/// </summary>
+internal sealed record OcrLineWrap( string Prefix, string Suffix, int Start, int Length, bool CompoundPrefix );
+
 /// <summary>Proposes OCR line joins separately from discretionary soft-hyphen removal.</summary>
 public static partial class OcrHyphenation
 {
@@ -24,13 +30,12 @@ public static partial class OcrHyphenation
                 }
                 continue;
             }
-            foreach ( Match match in LineWrap().Matches( group.Text ) )
+            foreach ( var wrap in LineWraps( group.Text ) )
             {
                 ct.ThrowIfCancellationRequested();
-                if ( CompoundPrefixes.Contains( match.Groups[ "prefix" ].Value ) )
+                if ( wrap.CompoundPrefix )
                     continue;
-                var cut = match.Groups[ "cut" ];
-                var ranges = group.Ranges( cut.Index, cut.Length );
+                var ranges = group.Ranges( wrap.Start, wrap.Length );
                 if ( ranges.Length == 1 )
                 {
                     SourceTextTransform.Replace( source, ranges, "", ErrorText.JoinOcrLineWrap, changes );
@@ -40,6 +45,13 @@ public static partial class OcrHyphenation
         return SourceCleanupPreview.Apply( source, changes, ct );
     }
 
-    [ GeneratedRegex( @"(?<![\p{L}\p{N}_])(?<prefix>\p{L}{2,})(?<cut>[-\u2010][ \t]*\r?\n[ \t]*)(?=\p{Ll}{2,}(?![\p{L}\p{N}_]))", RegexOptions.CultureInvariant ) ]
+    /// <summary>
+    /// The words a line-end hyphen split in one author text: two or more letters, a hyphen, a line end, then a lowercase word.
+    /// A prefix that usually keeps its hyphen in a compound is marked, not left out.
+    /// </summary>
+    internal static IEnumerable<OcrLineWrap> LineWraps( string text ) => LineWrap().Matches( text ).Select( match => new OcrLineWrap( match.Groups[ "prefix" ].Value,
+        match.Groups[ "suffix" ].Value, match.Groups[ "cut" ].Index, match.Groups[ "cut" ].Length, CompoundPrefixes.Contains( match.Groups[ "prefix" ].Value ) ) );
+
+    [ GeneratedRegex( @"(?<![\p{L}\p{N}_])(?<prefix>\p{L}{2,})(?<cut>[-\u2010][ \t]*\r?\n[ \t]*)(?=(?<suffix>\p{Ll}{2,})(?![\p{L}\p{N}_]))", RegexOptions.CultureInvariant ) ]
     private static partial Regex LineWrap();
 }

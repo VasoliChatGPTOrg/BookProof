@@ -1349,6 +1349,135 @@ POSLE
   <data name="RemoveDiscretionaryHyphen" xml:space="preserve">
     <value>Ukloni meku crticu</value>
   </data>
+  <data name="HeuristicJoinParagraphs" xml:space="preserve">
+    <value>Spoji pasuse koje je OCR razdvojio: {0}</value>
+  </data>
+  <data name="HeuristicJoinWord" xml:space="preserve">
+    <value>Spoji razdvojenu reč {0}</value>
+  </data>
+  <data name="HeuristicKeepCompoundHyphen" xml:space="preserve">
+    <value>Zadrži crticu u reči {0} i spoji prelom</value>
+  </data>
+  <data name="HeuristicRemoveBlankParagraph" xml:space="preserve">
+    <value>Ukloni prazan pasus</value>
+  </data>
+  <data name="HeuristicReplaceSceneBreak" xml:space="preserve">
+    <value>Zameni oznaku prelaza scene {0}</value>
+  </data>
+  <data name="HeuristicMarkHeading" xml:space="preserve">
+    <value>Označi {0} kao naslov nivoa {1}</value>
+  </data>
+  <data name="HeuristicSceneReplacementInvalid" xml:space="preserve">
+    <value>Zamena za prelaz scene može imati najviše {0} znakova i ne sme sadržati kontrolne znakove.</value>
+  </data>
+  <data name="HeuristicProposalsOverlap" xml:space="preserve">
+    <value>Prihvaćeni heuristički predlozi se preklapaju. Ponovo pokrenite heuristike.</value>
+  </data>
+  <data name="HeuristicEvidenceOpenSentence" xml:space="preserve">
+    <value>Prvi blok se završava bez kraja rečenice ({0}).</value>
+  </data>
+  <data name="HeuristicEvidenceWeakEnding" xml:space="preserve">
+    <value>Prvi blok se završava dvotačkom, kojom može da se najavi i novi blok.</value>
+  </data>
+  <data name="HeuristicEvidenceLowercaseContinuation" xml:space="preserve">
+    <value>Sledeći blok nastavlja rečenicu ({0}).</value>
+  </data>
+  <data name="HeuristicEvidenceDigitContinuation" xml:space="preserve">
+    <value>Sledeći blok počinje cifrom ({0}), kojom može da počne i spisak ili nova rečenica.</value>
+  </data>
+  <data name="HeuristicEvidenceLongLine" xml:space="preserve">
+    <value>Prvi blok dostiže {0:P0} medijane dužine blokova; faktor spajanja je {1:P0}.</value>
+  </data>
+  <data name="HeuristicEvidenceShortLine" xml:space="preserve">
+    <value>Prvi blok dostiže samo {0:P0} medijane dužine blokova, ispod faktora spajanja od {1:P0}.</value>
+  </data>
+  <data name="HeuristicEvidenceUnknownLineLength" xml:space="preserve">
+    <value>Premalo je blokova za poređenje dužine redova.</value>
+  </data>
+  <data name="HeuristicEvidenceClassDropped" xml:space="preserve">
+    <value>Klasa {0} sledećeg bloka se razlikuje i ne zadržava se.</value>
+  </data>
+  <data name="HeuristicEvidenceLineEndHyphen" xml:space="preserve">
+    <value>Red se završava crticom u {0}.</value>
+  </data>
+  <data name="HeuristicEvidenceDiscretionaryHyphen" xml:space="preserve">
+    <value>Prelom se završava mekom crticom, koja samo označava gde red sme da se prelomi.</value>
+  </data>
+  <data name="HeuristicEvidenceJoinedWordFound" xml:space="preserve">
+    <value>Spojena reč {0} javlja se drugde u knjizi (broj pojavljivanja: {1}).</value>
+  </data>
+  <data name="HeuristicEvidenceJoinedWordMissing" xml:space="preserve">
+    <value>Spojena reč {0} se ne javlja drugde u knjizi.</value>
+  </data>
+  <data name="HeuristicEvidenceHyphenatedFormFound" xml:space="preserve">
+    <value>Oblik sa crticom {0} javlja se drugde u knjizi (broj pojavljivanja: {1}).</value>
+  </data>
+  <data name="HeuristicEvidenceHyphenatedFormMissing" xml:space="preserve">
+    <value>Oblik sa crticom {0} se ne javlja drugde u knjizi.</value>
+  </data>
+  <data name="HeuristicEvidenceCapitalizedContinuation" xml:space="preserve">
+    <value>Nastavak počinje velikim slovom, kao u složenici ili imenu.</value>
+  </data>
+  <data name="HeuristicEvidenceCompoundPrefix" xml:space="preserve">
+    <value>{0} je prefiks koji obično zadržava crticu.</value>
+  </data>
+  <data name="HeuristicEvidenceEmptyParagraph" xml:space="preserve">
+    <value>Pasus ne prikazuje tekst ni drugi sadržaj.</value>
+  </data>
+  <data name="HeuristicEvidenceContainerEdge" xml:space="preserve">
+    <value>Prazan pasus počinje ili završava svoj odeljak.</value>
+  </data>
+  <data name="HeuristicEvidenceRepeatedBlank" xml:space="preserve">
+    <value>Prazan pasus stoji pored drugog praznog pasusa.</value>
+  </data>
+  <data name="HeuristicEvidenceBlankSeparators" xml:space="preserve">
+    <value>Prazni pasusi razdvajaju {0:P0} susednih pasusa u ovom dokumentu.</value>
+  </data>
+  <data name="HeuristicEvidenceSoftSceneBreak" xml:space="preserve">
+    <value>Jedan prazan pasus između teksta može da označava prelaz scene.</value>
+  </data>
+  <data name="HeuristicEvidenceStyledSpacer" xml:space="preserve">
+    <value>Prazan pasus ima sopstveno oblikovanje ({0}) i može biti namerni razmak.</value>
+  </data>
+  <data name="HeuristicEvidenceSceneMarker" xml:space="preserve">
+    <value>Pasus sadrži samo oznaku prelaza scene {0}.</value>
+  </data>
+  <data name="HeuristicEvidenceAmbiguousMarker" xml:space="preserve">
+    <value>Oznaka {0} je kratka i može biti i običan tekst.</value>
+  </data>
+  <data name="HeuristicEvidenceBetweenParagraphs" xml:space="preserve">
+    <value>Oznaka stoji između dva pasusa teksta.</value>
+  </data>
+  <data name="HeuristicEvidenceNotBetweenParagraphs" xml:space="preserve">
+    <value>Oznaka ne stoji između dva pasusa teksta.</value>
+  </data>
+  <data name="HeuristicEvidenceHeadingKeyword" xml:space="preserve">
+    <value>Blok imenuje naslov: {0}.</value>
+  </data>
+  <data name="HeuristicEvidenceHeadingNumber" xml:space="preserve">
+    <value>Blok sadrži samo broj poglavlja ({0}).</value>
+  </data>
+  <data name="HeuristicEvidenceMayBePageNumber" xml:space="preserve">
+    <value>Sam arapski broj može biti i broj strane koji je OCR ostavio u tekstu.</value>
+  </data>
+  <data name="HeuristicEvidenceCapitals" xml:space="preserve">
+    <value>Blok je napisan velikim slovima.</value>
+  </data>
+  <data name="HeuristicEvidenceBodyTextFollows" xml:space="preserve">
+    <value>Iza bloka sledi osnovni tekst.</value>
+  </data>
+  <data name="HeuristicEvidenceIsolatedBlock" xml:space="preserve">
+    <value>Blok je odvojen od teksta pre njega.</value>
+  </data>
+  <data name="HeuristicEvidenceNotIsolated" xml:space="preserve">
+    <value>Blok sledi tekst čija rečenica još nije završena.</value>
+  </data>
+  <data name="HeuristicEvidenceHeadingLevelFromBook" xml:space="preserve">
+    <value>Naslovi ove vrste u knjizi već koriste nivo {0}.</value>
+  </data>
+  <data name="HeuristicEvidenceDefaultHeadingLevel" xml:space="preserve">
+    <value>Nijedan naslov ove vrste još nije označen, pa je nivo {0}.</value>
+  </data>
   <data name="SourceTransformationChanged" xml:space="preserve">
     <value>Izvor je promenjen posle pregleda. Otvorite novi pregled pre primene izmena.</value>
   </data>
