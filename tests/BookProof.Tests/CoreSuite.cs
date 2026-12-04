@@ -31,6 +31,7 @@ internal sealed partial class CoreSuite
         await PasteEditing();
         await CharacterFormatting();
         await TextTransforms();
+        await TextNormalizationChecks();
         await TypographyEditing();
         await TransactionalHistory();
         await PendingChangeStates();

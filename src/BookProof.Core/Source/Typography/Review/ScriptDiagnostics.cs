@@ -5,7 +5,7 @@ namespace Vipl.BookProof.Core;
 public sealed record ScriptFinding( string Word, SourceTextRange Range, string Scripts, string? Suggestion );
 
 /// <summary>Reports mixed-script words and suggests only unambiguous lookalike substitutions.</summary>
-public static partial class ScriptDiagnostics
+public static class ScriptDiagnostics
 {
     internal enum Script
     {
@@ -20,8 +20,7 @@ public static partial class ScriptDiagnostics
     public static ImmutableArray<ScriptFinding> Inspect( string source, int anchor, int active, CancellationToken ct = default )
         => [ .. Findings( source, anchor, active, ct ).Select( entry =>
         {
-            var ranges = entry.Group.Ranges( entry.Word.Index, entry.Word.Length );
-            var span = new SourceTextRange( ranges[ 0 ].Offset, ranges[ ^ 1 ].Offset + ranges[ ^ 1 ].Length - ranges[ 0 ].Offset );
+            var span = entry.Group.Span( entry.Word.Index, entry.Word.Length );
             var evidence = string.Join( " / ", entry.Scripts.Select( Tag ) );
             return new ScriptFinding( entry.Word.Value, span, evidence, Suggest( entry.Word.Value, Preferred( entry.Group.Language, entry.Word.Value ) ) );
         } ) ];
@@ -50,7 +49,7 @@ public static partial class ScriptDiagnostics
     {
         foreach ( var group in TypographyText.ReadSelection( source, anchor, active, ct ) )
         {
-            foreach ( Match word in Words().Matches( group.Text ) )
+            foreach ( Match word in TypographyText.Words().Matches( group.Text ) )
             {
                 ct.ThrowIfCancellationRequested();
                 if ( word.Value.Any( character => character == '_' || char.IsDigit( character ) ) )
@@ -120,7 +119,4 @@ public static partial class ScriptDiagnostics
         Script.Greek => "Grek",
         _ => "Zyyy"
     };
-
-    [ GeneratedRegex( @"[\p{L}\p{M}\p{N}_]+", RegexOptions.CultureInvariant ) ]
-    private static partial Regex Words();
 }

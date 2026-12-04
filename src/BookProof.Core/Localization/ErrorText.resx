@@ -1412,6 +1412,30 @@ AFTER
   <data name="SerbianTransliterationChange" xml:space="preserve">
     <value>Serbian transliteration</value>
   </data>
+  <data name="TransliterationOutsideAlphabet" xml:space="preserve">
+    <value>Left as written: the word has characters outside the Serbian alphabet, such as a foreign word, a formula or a name with digits.</value>
+  </data>
+  <data name="TransliterationAmbiguousDigraph" xml:space="preserve">
+    <value>Check this word: a prefix may end inside its lj, nj or dž, which was read as one letter.</value>
+  </data>
+  <data name="TransliterationPossibleRomanNumeral" xml:space="preserve">
+    <value>Check this word: it may be a Roman numeral, which stays in Latin letters.</value>
+  </data>
+  <data name="TextChangeSplitByMarkup" xml:space="preserve">
+    <value>Left as written: the change would have to move markup inside this text.</value>
+  </data>
+  <data name="TextChangeNeedsWellFormedXhtml" xml:space="preserve">
+    <value>The text cannot be changed because the XHTML is not well-formed at line {0}, column {1}. Nothing was changed.</value>
+  </data>
+  <data name="AsciiFoldingChange" xml:space="preserve">
+    <value>ASCII spelling</value>
+  </data>
+  <data name="AsciiFoldingLossy" xml:space="preserve">
+    <value>Lossy: the ASCII spelling drops marks or letters that cannot be restored from it.</value>
+  </data>
+  <data name="AsciiFoldingNoSpelling" xml:space="preserve">
+    <value>Left as written: the word has letters without an ASCII spelling.</value>
+  </data>
   <data name="JoinOcrLineWrap" xml:space="preserve">
     <value>Join likely OCR line wrap</value>
   </data>
@@ -1705,6 +1729,15 @@ AFTER
   </data>
   <data name="TypographyHyphenAsDash" xml:space="preserve">
     <value>Hyphen used as a dash</value>
+  </data>
+  <data name="PlainPunctuationChange" xml:space="preserve">
+    <value>Plain punctuation</value>
+  </data>
+  <data name="PunctuationUnpairedQuote" xml:space="preserve">
+    <value>Left as written: this quotation mark has no partner, or it could either open or close a quotation.</value>
+  </data>
+  <data name="PunctuationUnknownQuoteConvention" xml:space="preserve">
+    <value>Left as written: the quotation marks of this text's language are not known. Declare the language or choose plain punctuation.</value>
   </data>
   <data name="TypographySpaceBeforePunctuation" xml:space="preserve">
     <value>Space before punctuation</value>

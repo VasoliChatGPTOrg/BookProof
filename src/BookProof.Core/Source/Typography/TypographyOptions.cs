@@ -10,6 +10,12 @@ public enum QuoteConvention
     LanguageDefault, English, LowHigh, Guillemets
 }
 
+/// <summary>How text normalization writes punctuation: as the author wrote it, typographically for the text's language, or as plain ASCII.</summary>
+public enum PunctuationStyle
+{
+    Preserve, Smart, Plain
+}
+
 public enum AuthorCharacter
 {
     NonbreakingSpace, SoftHyphen

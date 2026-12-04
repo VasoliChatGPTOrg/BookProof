@@ -4,10 +4,20 @@ namespace Vipl.BookProof.Core;
 
 public sealed record SourceCleanupOptions( bool RemoveEmptyClasses = true, bool DeduplicateClasses = false, bool SemanticEmphasis = false );
 
-public sealed record SourceCleanupChange( int Start, int Length, string Before, string After, string Description );
+public sealed record SourceCleanupChange( int Start, int Length, string Before, string After, string Description )
+{
+    /// <summary>Why the author should review this change, or this place left unchanged, before relying on it; null when it is certain.</summary>
+    public string? Warning { get; init; }
+}
 
 public sealed record SourceCleanupPreview( string Before, string After, IReadOnlyList<SourceCleanupChange> Changes )
 {
+    /// <summary>
+    /// Places the preview leaves as written because any change there would be a guess, such as an unpaired quotation mark or a foreign
+    /// word, in source order; each keeps its source text as both Before and After and gives the reason in its warning.
+    /// </summary>
+    public ImmutableArray<SourceCleanupChange> Unchanged { get; init; } = [];
+
     /// <summary>Applies edits to an XHTML source and refuses a result that is not well-formed XHTML.</summary>
     internal static SourceCleanupPreview Apply( string source, IEnumerable<SourceCleanupChange> edits, CancellationToken cancellationToken = default )
     {
@@ -25,7 +35,10 @@ public sealed record SourceCleanupPreview( string Before, string After, IReadOnl
     }
 
     public SourceCleanupPreview SelectChanges( IReadOnlySet<int> selectedStarts ) =>
-        Apply( Before, Changes.Where( change => selectedStarts.Contains( change.Start ) ) );
+        Apply( Before, Changes.Where( change => selectedStarts.Contains( change.Start ) ) ) with
+        {
+            Unchanged = Unchanged
+        };
 
     public int MapOffset( int offset )
     {

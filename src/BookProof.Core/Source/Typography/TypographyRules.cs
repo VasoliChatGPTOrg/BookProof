@@ -7,7 +7,10 @@ internal sealed record TypographyReplacement( int Start, int Length, string Text
 
 internal static class TypographyRules
 {
-    private sealed record Quotes( char DoubleOpen, char DoubleClose, char SingleOpen, char SingleClose );
+    internal const string Ellipsis = "…";
+
+    /// <summary>The opening and closing double and single quotation marks of one convention.</summary>
+    internal sealed record Quotes( char DoubleOpen, char DoubleClose, char SingleOpen, char SingleClose );
 
     private static readonly Quotes EnglishQuotes = new( '“', '”', '‘', '’' );
     private static readonly Quotes LowHighQuotes = new( '„', '“', '‚', '‘' );
@@ -44,74 +47,80 @@ internal static class TypographyRules
         }
     }
 
-    internal static IEnumerable<TypographyReplacement> SmartQuotes( string text, string language, QuoteConvention convention )
+    /// <summary>The straight quotation marks of the text paired into the marks of the language or convention; marks without a partner stay.</summary>
+    internal static IEnumerable<TypographyReplacement> SmartQuotes( string text, string language, QuoteConvention convention ) =>
+        QuotePairing.Pair( text, QuoteCharacters( language, convention ), [] ).Replacements;
+
+    /// <summary>
+    /// The documented dash and ellipsis rule of smart punctuation: exactly two hyphen-minus signs become an en dash (10--20) and exactly
+    /// three an em dash; exactly three full stops become an ellipsis. Longer runs, such as a line of hyphens or four dots, stay as written.
+    /// </summary>
+    internal static IEnumerable<TypographyReplacement> DashesAndEllipses( string text )
     {
-        var quotes = QuoteCharacters( language, convention );
-        var doubleOpen = false;
-        var singleOpen = false;
+        for ( var index = 0; index < text.Length; )
+        {
+            var end = index + 1;
+            while ( end < text.Length && text[ end ] == text[ index ] )
+            {
+                end ++;
+            }
+            var replacement = ( text[ index ], end - index ) switch
+            {
+                ( '-', 2 ) => SourceDashes.EnDash,
+                ( '-', 3 ) => SourceDashes.EmDash,
+                ( '.', 3 ) => Ellipsis,
+                _ => null
+            };
+            if ( replacement is not null )
+            {
+                yield return new( index, end - index, replacement );
+            }
+            index = end;
+        }
+    }
+
+    /// <summary>
+    /// Plain punctuation: every double quotation mark and guillemet becomes a straight double mark, every single one an apostrophe, an
+    /// ellipsis three full stops and an en, em or figure dash or a horizontal bar a hyphen-minus.
+    /// </summary>
+    internal static IEnumerable<TypographyReplacement> PlainPunctuation( string text )
+    {
         for ( var index = 0; index < text.Length; index ++ )
         {
-            var character = text[ index ];
-            if ( character == '"' )
+            if ( PlainSpelling( text[ index ] ) is { } spelling )
             {
-                doubleOpen = Opening( text, index, doubleOpen );
-                yield return new( index, 1, ( doubleOpen ? quotes.DoubleOpen : quotes.DoubleClose ).ToString() );
-            }
-            else if ( character == '\'' )
-            {
-                var contraction = index > 0 && index + 1 < text.Length && char.IsLetterOrDigit( text[ index - 1 ] ) && char.IsLetterOrDigit( text[ index + 1 ] );
-                var omittedYear = index + 1 < text.Length && char.IsDigit( text[ index + 1 ] );
-                if ( contraction || omittedYear )
-                {
-                    yield return new( index, 1, "’" );
-                    continue;
-                }
-                singleOpen = Opening( text, index, singleOpen );
-                yield return new( index, 1, ( singleOpen ? quotes.SingleOpen : quotes.SingleClose ).ToString() );
-            }
-            else if ( character == quotes.DoubleOpen )
-            {
-                doubleOpen = true;
-            }
-            else if ( character == quotes.DoubleClose )
-            {
-                doubleOpen = false;
-            }
-            else if ( character == quotes.SingleOpen )
-            {
-                singleOpen = true;
-            }
-            else if ( character == quotes.SingleClose )
-            {
-                singleOpen = false;
+                yield return new( index, 1, spelling );
             }
         }
     }
 
-    private static bool Opening( string text, int index, bool opened )
+    private static string? PlainSpelling( char character ) => character switch
     {
-        if ( index == 0 || char.IsWhiteSpace( text[ index - 1 ] ) || "([{—–".Contains( text[ index - 1 ] ) )
-            return true;
-        if ( index + 1 == text.Length || char.IsWhiteSpace( text[ index + 1 ] ) || ".,;:!?)]}".Contains( text[ index + 1 ] ) )
-            return false;
-        return !opened;
-    }
+        '„' or '“' or '”' or '‟' or '«' or '»' => "\"",
+        '‚' or '‘' or '’' or '‛' or '‹' or '›' => "'",
+        '…' => "...",
+        '–' or '—' or '‒' or '―' => SourceDashes.HyphenMinus,
+        _ => null
+    };
 
-    private static Quotes QuoteCharacters( string language, QuoteConvention convention ) => convention switch
+    private static Quotes QuoteCharacters( string language, QuoteConvention convention ) => convention == QuoteConvention.LanguageDefault
+        ? LanguageQuotes( language ) ?? throw new InvalidDataException( ErrorText.SelectQuoteConvention )
+        : Marks( convention );
+
+    /// <summary>The quotation marks a language uses by default: English “…”, Serbian and German „…“, French «…»; null for any other language.</summary>
+    internal static Quotes? LanguageQuotes( string language ) => LanguageTag.NormalizeOrNull( language )?.Split( '-' )[ 0 ] switch
     {
-        QuoteConvention.LanguageDefault => LanguageQuotes( language ),
+        "en" => Marks( QuoteConvention.English ),
+        "sr" or "de" => Marks( QuoteConvention.LowHigh ),
+        "fr" => Marks( QuoteConvention.Guillemets ),
+        _ => null
+    };
+
+    private static Quotes Marks( QuoteConvention convention ) => convention switch
+    {
         QuoteConvention.English => EnglishQuotes,
         QuoteConvention.LowHigh => LowHighQuotes,
         QuoteConvention.Guillemets => GuillemetQuotes,
-        _ => throw new InvalidDataException( ErrorText.SelectQuoteConvention )
-    };
-
-    /// <summary>The convention of the language's primary subtag; a language without one asks for an explicit convention.</summary>
-    private static Quotes LanguageQuotes( string language ) => LanguageTag.Normalize( language ).Split( '-' )[ 0 ] switch
-    {
-        "en" => EnglishQuotes,
-        "sr" or "de" => LowHighQuotes,
-        "fr" => GuillemetQuotes,
         _ => throw new InvalidDataException( ErrorText.SelectQuoteConvention )
     };
 

@@ -1412,6 +1412,30 @@ POSLE
   <data name="SerbianTransliterationChange" xml:space="preserve">
     <value>Transliteracija srpskog teksta</value>
   </data>
+  <data name="TransliterationOutsideAlphabet" xml:space="preserve">
+    <value>Ostavljeno kako je napisano: reč sadrži znake van srpske azbuke i abecede, na primer strana reč, formula ili naziv sa ciframa.</value>
+  </data>
+  <data name="TransliterationAmbiguousDigraph" xml:space="preserve">
+    <value>Proverite ovu reč: prefiks se možda završava unutar njenog lj, nj ili dž, koje je pročitano kao jedno slovo.</value>
+  </data>
+  <data name="TransliterationPossibleRomanNumeral" xml:space="preserve">
+    <value>Proverite ovu reč: možda je rimski broj, koji ostaje napisan latinicom.</value>
+  </data>
+  <data name="TextChangeSplitByMarkup" xml:space="preserve">
+    <value>Ostavljeno kako je napisano: izmena bi morala da pomeri oznake unutar ovog teksta.</value>
+  </data>
+  <data name="TextChangeNeedsWellFormedXhtml" xml:space="preserve">
+    <value>Tekst ne može da se promeni jer XHTML nije ispravno formiran u redu {0}, koloni {1}. Ništa nije promenjeno.</value>
+  </data>
+  <data name="AsciiFoldingChange" xml:space="preserve">
+    <value>Zapis u ASCII znacima</value>
+  </data>
+  <data name="AsciiFoldingLossy" xml:space="preserve">
+    <value>Sa gubitkom: zapis u ASCII znacima izostavlja znake ili slova koja iz njega ne mogu da se vrate.</value>
+  </data>
+  <data name="AsciiFoldingNoSpelling" xml:space="preserve">
+    <value>Ostavljeno kako je napisano: reč sadrži slova koja nemaju zapis u ASCII znacima.</value>
+  </data>
   <data name="JoinOcrLineWrap" xml:space="preserve">
     <value>Spoji verovatan OCR prelom reda</value>
   </data>
@@ -1705,6 +1729,15 @@ POSLE
   </data>
   <data name="TypographyHyphenAsDash" xml:space="preserve">
     <value>Crtica umesto crte</value>
+  </data>
+  <data name="PlainPunctuationChange" xml:space="preserve">
+    <value>Obična interpunkcija</value>
+  </data>
+  <data name="PunctuationUnpairedQuote" xml:space="preserve">
+    <value>Ostavljeno kako je napisano: ovaj navodnik nema para ili bi mogao i da otvara i da zatvara navod.</value>
+  </data>
+  <data name="PunctuationUnknownQuoteConvention" xml:space="preserve">
+    <value>Ostavljeno kako je napisano: navodnici jezika ovog teksta nisu poznati. Navedite jezik ili izaberite običnu interpunkciju.</value>
   </data>
   <data name="TypographySpaceBeforePunctuation" xml:space="preserve">
     <value>Razmak ispred interpunkcije</value>

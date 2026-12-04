@@ -39,6 +39,9 @@ public static class HtmlGrammar
         HtmlTags.Isolate,
         HtmlTags.Override ] );
 
+    /// <summary>Elements whose text is code, keyboard input, program output or a variable name rather than prose; text corrections skip them.</summary>
+    public static FrozenSet<string> ComputerText { get; } = Set( [ HtmlTags.Code, HtmlTags.Keyboard, HtmlTags.Sample, HtmlTags.Variable ] );
+
     /// <summary>Sectioning, list, description and figure elements that hold flow content.</summary>
     public static ImmutableArray<string> FlowContainers { get; } = [
         HtmlTags.Div,
