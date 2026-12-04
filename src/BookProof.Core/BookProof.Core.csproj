@@ -8,6 +8,8 @@
     <EmbeddedResource Include="Print/PrintSettings.json" LogicalName="BookProof.PrintSettings.json" />
     <EmbeddedResource Include="Print/Paper/PaperFormats.json" LogicalName="BookProof.PaperFormats.json" />
     <EmbeddedResource Include="Print/Paper/DeviceProfiles.json" LogicalName="BookProof.DeviceProfiles.json" />
+    <!-- Unmodified CSL locale files (CC BY-SA 3.0, https://citationstyles.org/); see THIRD-PARTY-NOTICES.md. -->
+    <EmbeddedResource Include="References/Csl/Locales/locales-*.xml" LogicalName="BookProof.Csl.%(Filename)%(Extension)" />
     <AdditionalFiles Include="Localization/ErrorText.resx" CatalogNamespace="Vipl.BookProof.Core.Localization" CatalogAccess="public" />
   </ItemGroup>
 </Project>

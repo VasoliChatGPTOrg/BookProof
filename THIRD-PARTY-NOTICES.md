@@ -18,6 +18,14 @@ BookProof uses the following open-source components. Their licenses remain appli
 | DejaVu Serif / DejaVu Sans Mono | Bitstream Vera / DejaVu license | https://dejavu-fonts.github.io/ |
 | Tmds.DBus.Protocol | MIT | https://github.com/tmds/Tmds.DBus |
 | Microsoft.Extensions configuration, dependency injection and options | MIT | https://github.com/dotnet/runtime |
+| CSL locale files en-US, sr-Latn-RS and sr-Cyrl-RS (unmodified) | CC BY-SA 3.0 | https://github.com/citation-style-language/locales |
+
+The citation processor bundles locale files of the Citation Style Language (CSL) project, https://citationstyles.org/,
+unmodified in `src/BookProof.Core/References/Csl/Locales/` (from the locales repository at commit 1d8cae8d), under the
+Creative Commons Attribution-ShareAlike 3.0 Unported license (https://creativecommons.org/licenses/by-sa/3.0/); each file
+names its translators and rights. The test suite also uses the unmodified CSL style `ieee.csl` by Michael Berkowitz and
+its contributors (styles repository commit f7085cfc, CC BY-SA 3.0) in `tests/BookProof.Tests/Fixtures/Csl/`; it is not
+part of the distributed application.
 
 The DejaVu font license is included in `src/BookProof.App/Assets/Fonts/LICENSE.txt`. The binary distribution includes the license/readme files supplied in the restored NuGet packages under `licenses/`; those are authoritative for the bundled components and their native dependencies.
 

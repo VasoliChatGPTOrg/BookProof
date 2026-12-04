@@ -78,3 +78,39 @@ provider, library or item identity, no record version, no cluster ID and no reco
 The round trip back into a project is the `.bookproof` file, which keeps the library beside the book. A safe
 in-EPUB representation of citation metadata is deliberately not written, so a published book never discloses a
 reader's library. `CoreSuite.Citations` checks both the readable text and the absence of that data in the archive.
+
+## CSL processor
+
+`CslProcessor` (Core/References/Csl, #391) renders citation clusters and bibliography entries from a CSL 1.0 style,
+CSL JSON items and a locale. No maintained .NET CSL 1.0.2 processor was available when it was written: the CSL
+project lists only CiteProc-.NET (CSL 1.0.1, Unlicense, last changed in 2016, not on NuGet, about half of the CSL test
+suite passing), and the .NET citation packages on NuGet format fixed APA/MLA output in code rather than from CSL.
+BookProof therefore implements the subset of CSL 1.0.2 that `CslVocabulary` lists.
+
+Rendering is a pure function of `CslRenderRequest`: no file, network or project access, and the same output under
+every culture. Sorting uses `CslCollation`, which is stated in code and does not consult the operating system: the
+Serbian alphabet of the rendering's script (abeceda for sr-Latn, azbuka for sr-Cyrl, with dž, lj and nj as letters and
+the other script as its transliteration), and Latin base letters followed by other letters by code point for other
+languages. Output is a safe XHTML phrasing fragment and plain text; data text is escaped, and only the CSL JSON
+formatting tags (`<i>`, `<b>`, `<sup>`, `<sub>`, small caps and nocase spans) become formatting.
+
+Supported: in-text and note styles; macros, choose (type, variable, is-numeric, is-uncertain-date, locator and
+position conditions), groups with suppression, text, number (numeric, ordinal, long-ordinal, roman), label, names
+(et al., et-al-use-last, and/delimiter rules, name order, particles and their demotion, initials, name-part
+formatting, substitute, count), localized and style dates with ranges and seasons, affixes, formatting, quotes, text
+case, strip-periods and display; citation and bibliography sorting, citation numbers in bibliography order, positions
+in reading order (first, subsequent, ibid, ibid with locator, near note, first reference note number), year-suffix
+disambiguation, citation-number collapsing and the bibliography layout options. Not supported, and reported as
+findings when a style uses them: name and given-name disambiguation, the `disambiguate` condition, year and
+year-suffix collapsing, subsequent-author-substitute, the page range formats other than `expanded`, et-al-subsequent
+options and any element or attribute outside CSL 1.0.2. A dependent style is refused with its parent's ID, so the
+style settings (#392) can resolve it.
+
+Inputs are bounded by `CslLimits`: style and locale size, element count and depth, macro chain depth, rendering steps
+per citation or entry, item and cite counts, and CSL JSON size and depth. Styles and locales are read without a DTD,
+entities or a resolver. The bundled locales are the unmodified CSL files for en-US, sr-Latn-RS and sr-Cyrl-RS
+(CC BY-SA 3.0, see THIRD-PARTY-NOTICES.md); another language falls back to en-US with a finding unless the caller
+supplies its locale file. `CslItemData.FromBibliographic` and `CslCluster.FromOccurrence` render the project's own
+records; their offline snapshot holds no page, volume or publisher, so styles render those parts empty until the
+snapshot carries them. Ordering clusters by spine position, storing generated text and choosing the project style
+belong to the References commands (#392–#394).

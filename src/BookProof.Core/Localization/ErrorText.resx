@@ -1802,6 +1802,75 @@ AFTER
   <data name="ReferenceImportFormat" xml:space="preserve">
     <value>Choose a BibTeX (.bib), RIS (.ris), or CSL JSON (.json) file.</value>
   </data>
+  <data name="CslStyleMalformed" xml:space="preserve">
+    <value>The citation style is not a well-formed CSL 1.0 style.</value>
+  </data>
+  <data name="CslStyleTooLarge" xml:space="preserve">
+    <value>The citation style is larger than {0} characters.</value>
+  </data>
+  <data name="CslStyleVersion" xml:space="preserve">
+    <value>CSL version “{0}” is not supported; choose a CSL 1.0 style.</value>
+  </data>
+  <data name="CslStyleDependent" xml:space="preserve">
+    <value>This is a dependent citation style. Install its parent style ({0}) and choose that one.</value>
+  </data>
+  <data name="CslStyleUnknownMacro" xml:space="preserve">
+    <value>The citation style calls the macro “{0}”, which it does not define.</value>
+  </data>
+  <data name="CslStyleMacroDepth" xml:space="preserve">
+    <value>The citation style calls macros recursively or more than {0} levels deep.</value>
+  </data>
+  <data name="CslDocumentTooComplex" xml:space="preserve">
+    <value>The citation style or locale has more than {0} elements or nests them more than {1} levels deep.</value>
+  </data>
+  <data name="CslLocaleMalformed" xml:space="preserve">
+    <value>The citation locale is not a well-formed CSL locale file.</value>
+  </data>
+  <data name="CslLocaleTooLarge" xml:space="preserve">
+    <value>The citation locale is larger than {0} characters.</value>
+  </data>
+  <data name="CslItemsMalformed" xml:space="preserve">
+    <value>The bibliographic data is not valid CSL JSON, or an item has no ID.</value>
+  </data>
+  <data name="CslItemsTooLarge" xml:space="preserve">
+    <value>The bibliographic data is larger than {0} bytes.</value>
+  </data>
+  <data name="CslTooManyItems" xml:space="preserve">
+    <value>More than {0} bibliographic items cannot be rendered at once.</value>
+  </data>
+  <data name="CslDuplicateItem" xml:space="preserve">
+    <value>The bibliographic data contains the item ID “{0}” more than once.</value>
+  </data>
+  <data name="CslTooManyCites" xml:space="preserve">
+    <value>More than {0} cited items cannot be rendered at once.</value>
+  </data>
+  <data name="CslRenderBudgetExceeded" xml:space="preserve">
+    <value>The citation style needs more than {0} rendering steps for one citation or entry.</value>
+  </data>
+  <data name="CslFindingUnsupportedElement" xml:space="preserve">
+    <value>Line {1}: the style element “{0}” is not supported and renders nothing.</value>
+  </data>
+  <data name="CslFindingUnsupportedAttribute" xml:space="preserve">
+    <value>Line {1}: the style attribute “{0}” is not supported and has no effect.</value>
+  </data>
+  <data name="CslFindingUnsupportedValue" xml:space="preserve">
+    <value>Line {1}: the style setting “{0}” is not supported; the default applies.</value>
+  </data>
+  <data name="CslFindingLocaleFallback" xml:space="preserve">
+    <value>No citation locale matches the language: {0}.</value>
+  </data>
+  <data name="CslFindingMissingTerm" xml:space="preserve">
+    <value>No citation locale defines the term “{0}”; it renders nothing.</value>
+  </data>
+  <data name="CslFindingUnresolvedItem" xml:space="preserve">
+    <value>A citation cites “{0}”, which is not in the bibliographic data; it is left out.</value>
+  </data>
+  <data name="CslFindingEmptyOutput" xml:space="preserve">
+    <value>“{0}” renders empty with this style, because its metadata is missing.</value>
+  </data>
+  <data name="CslFindingsOmitted" xml:space="preserve">
+    <value>{0} more citation findings are not listed.</value>
+  </data>
   <data name="TheWorkspaceFileCannotBeRead" xml:space="preserve">
     <value>The workspace file cannot be read.</value>
   </data>

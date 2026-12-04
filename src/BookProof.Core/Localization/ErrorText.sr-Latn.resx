@@ -1802,6 +1802,75 @@ POSLE
   <data name="ReferenceImportFormat" xml:space="preserve">
     <value>Izaberite datoteku BibTeX (.bib), RIS (.ris) ili CSL JSON (.json).</value>
   </data>
+  <data name="CslStyleMalformed" xml:space="preserve">
+    <value>Stil citiranja nije ispravno oblikovan CSL 1.0 stil.</value>
+  </data>
+  <data name="CslStyleTooLarge" xml:space="preserve">
+    <value>Stil citiranja ima više od {0} znakova.</value>
+  </data>
+  <data name="CslStyleVersion" xml:space="preserve">
+    <value>CSL verzija „{0}“ nije podržana; izaberite CSL 1.0 stil.</value>
+  </data>
+  <data name="CslStyleDependent" xml:space="preserve">
+    <value>Ovo je zavisni stil citiranja. Instalirajte njegov roditeljski stil ({0}) i izaberite njega.</value>
+  </data>
+  <data name="CslStyleUnknownMacro" xml:space="preserve">
+    <value>Stil citiranja poziva makro „{0}“, koji ne definiše.</value>
+  </data>
+  <data name="CslStyleMacroDepth" xml:space="preserve">
+    <value>Stil citiranja poziva makroe rekurzivno ili dublje od {0} nivoa.</value>
+  </data>
+  <data name="CslDocumentTooComplex" xml:space="preserve">
+    <value>Stil ili lokalizacija citiranja ima više od {0} elemenata ili ih ugnežđuje dublje od {1} nivoa.</value>
+  </data>
+  <data name="CslLocaleMalformed" xml:space="preserve">
+    <value>Lokalizacija citiranja nije ispravno oblikovana CSL datoteka lokalizacije.</value>
+  </data>
+  <data name="CslLocaleTooLarge" xml:space="preserve">
+    <value>Lokalizacija citiranja ima više od {0} znakova.</value>
+  </data>
+  <data name="CslItemsMalformed" xml:space="preserve">
+    <value>Bibliografski podaci nisu ispravan CSL JSON ili neka jedinica nema ID.</value>
+  </data>
+  <data name="CslItemsTooLarge" xml:space="preserve">
+    <value>Bibliografski podaci imaju više od {0} bajtova.</value>
+  </data>
+  <data name="CslTooManyItems" xml:space="preserve">
+    <value>Više od {0} bibliografskih jedinica ne može se prikazati odjednom.</value>
+  </data>
+  <data name="CslDuplicateItem" xml:space="preserve">
+    <value>Bibliografski podaci sadrže ID jedinice „{0}“ više puta.</value>
+  </data>
+  <data name="CslTooManyCites" xml:space="preserve">
+    <value>Više od {0} citiranih jedinica ne može se prikazati odjednom.</value>
+  </data>
+  <data name="CslRenderBudgetExceeded" xml:space="preserve">
+    <value>Stilu citiranja treba više od {0} koraka prikaza za jedan citat ili unos.</value>
+  </data>
+  <data name="CslFindingUnsupportedElement" xml:space="preserve">
+    <value>Red {1}: element stila „{0}“ nije podržan i ništa ne prikazuje.</value>
+  </data>
+  <data name="CslFindingUnsupportedAttribute" xml:space="preserve">
+    <value>Red {1}: atribut stila „{0}“ nije podržan i nema efekta.</value>
+  </data>
+  <data name="CslFindingUnsupportedValue" xml:space="preserve">
+    <value>Red {1}: podešavanje stila „{0}“ nije podržano; primenjuje se podrazumevana vrednost.</value>
+  </data>
+  <data name="CslFindingLocaleFallback" xml:space="preserve">
+    <value>Nijedna lokalizacija citiranja ne odgovara jeziku: {0}.</value>
+  </data>
+  <data name="CslFindingMissingTerm" xml:space="preserve">
+    <value>Nijedna lokalizacija citiranja ne definiše termin „{0}“; on se ne prikazuje.</value>
+  </data>
+  <data name="CslFindingUnresolvedItem" xml:space="preserve">
+    <value>Citat navodi „{0}“, čega nema u bibliografskim podacima; izostavljeno je.</value>
+  </data>
+  <data name="CslFindingEmptyOutput" xml:space="preserve">
+    <value>„{0}“ je prazno u ovom stilu jer nedostaju metapodaci.</value>
+  </data>
+  <data name="CslFindingsOmitted" xml:space="preserve">
+    <value>Još {0} nalaza o citiranju nije navedeno.</value>
+  </data>
   <data name="TheWorkspaceFileCannotBeRead" xml:space="preserve">
     <value>Datoteka radnog prostora ne može da se pročita.</value>
   </data>

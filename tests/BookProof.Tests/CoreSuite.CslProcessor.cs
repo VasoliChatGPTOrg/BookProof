@@ -1,0 +1,515 @@
+using System.Globalization;
+using Vipl.BookProof.Core.Localization;
+
+namespace Vipl.BookProof.Tests;
+
+internal sealed partial class CoreSuite
+{
+    private const string CslItemsFixture = """
+        [
+          {"id":"petrovic2020","type":"article-journal","title":"Čitanje knjiga u digitalnom dobu","container-title":"Zbornik Matice srpske",
+           "volume":"12","issue":"3","page":"45-67","DOI":"10.1234/abc","language":"sr-Latn","issued":{"date-parts":[[2020,3,15]]},
+           "author":[{"family":"Petrović","given":"Ana Marija"},{"family":"Žić","given":"Milan"}]},
+          {"id":"nikolic2020a","type":"book","title":"Tipografija","edition":"2","publisher":"Clio","publisher-place":"Beograd",
+           "issued":{"date-parts":[[2020]]},"author":[{"family":"Nikolić","given":"Nada"}]},
+          {"id":"nikolic2020b","type":"book","title":"Prelom teksta","publisher":"Clio","publisher-place":"Beograd",
+           "issued":{"date-parts":[[2020]]},"author":[{"family":"Nikolić","given":"Nada"}]},
+          {"id":"jovanovic2021","type":"chapter","title":"Fusnote i napomene","container-title":"Priručnik za urednike","page":"101-9",
+           "issued":{"date-parts":[[2021]]},"publisher":"Prosveta","publisher-place":"Novi Sad",
+           "author":[{"family":"Jovanović","given":"Jelena"},{"family":"Ilić","given":"Ivan"},{"family":"Ђорђевић","given":"Ђорђе"}],
+           "editor":[{"family":"Lukić","given":"Lazar"}]},
+          {"id":"beethoven","type":"book","title":"Briefe","issued":{"date-parts":[[1810]]},"publisher":"Henle",
+           "author":[{"family":"van Beethoven","given":"Ludwig"}]},
+          {"id":"pravopis","type":"webpage","title":"Pravopis na mreži","URL":"https://example.org/pravopis?a=1&b=2"}
+        ]
+        """;
+
+    /// <summary>Family names in both Serbian scripts, with the digraphs and diacritics that decide Serbian alphabetical order.</summary>
+    private const string CslSerbianNamesFixture = """
+        [
+          {"id":"1","author":[{"family":"Šantić","given":"Aleksa"}]}, {"id":"2","author":[{"family":"Cvetković","given":"Ana"}]},
+          {"id":"3","author":[{"family":"Njegoš","given":"Petar"}]}, {"id":"4","author":[{"family":"Džamić","given":"Dušan"}]},
+          {"id":"5","author":[{"family":"Лукић","given":"Лука"}]}, {"id":"6","author":[{"family":"Ćosić","given":"Dobrica"}]},
+          {"id":"7","author":[{"family":"Ljubić","given":"Lena"}]}, {"id":"8","author":[{"family":"Đorđević","given":"Đorđe"}]},
+          {"id":"9","author":[{"family":"Zec","given":"Zoran"}]}, {"id":"10","author":[{"family":"Dimitrijević","given":"Dimitrije"}]},
+          {"id":"11","author":[{"family":"C\u030colić","given":"Čedomir"}]}, {"id":"12","author":[{"family":"Žić","given":"Milan"}]},
+          {"id":"13","author":[{"family":"Николић","given":"Нада"}]}
+        ]
+        """;
+
+    private const string CslNoteStyleFixture = """
+        <style xmlns="http://purl.org/net/xbiblio/csl" class="note" version="1.0">
+          <info><title>Note fixture</title><id>urn:bookproof:test:note</id></info>
+          <citation near-note-distance="2">
+            <layout suffix="." delimiter="; ">
+              <choose>
+                <if position="ibid-with-locator">
+                  <group delimiter=", "><text term="ibid" text-case="capitalize-first"/><text variable="locator"/></group>
+                </if>
+                <else-if position="ibid"><text term="ibid" text-case="capitalize-first"/></else-if>
+                <else-if position="near-note">
+                  <group delimiter=", "><names variable="author"><name form="short"/></names><text variable="locator"/></group>
+                </else-if>
+                <else-if position="subsequent">
+                  <group delimiter=", ">
+                    <names variable="author"><name form="short"/></names>
+                    <text variable="locator"/>
+                    <text variable="first-reference-note-number" prefix="see n. "/>
+                  </group>
+                </else-if>
+                <else>
+                  <group delimiter=", ">
+                    <names variable="author"><name and="text"/></names>
+                    <text variable="title" font-style="italic"/>
+                    <date variable="issued"><date-part name="year"/></date>
+                    <text variable="locator"/>
+                  </group>
+                </else>
+              </choose>
+            </layout>
+          </citation>
+        </style>
+        """;
+
+    private static CslStyle CslFixture( string name )
+    {
+        using var stream = typeof( CoreSuite ).Assembly.GetManifestResourceStream( "BookProof.Tests.Csl." + name )
+            ?? throw new InvalidOperationException( name );
+        using var reader = new StreamReader( stream );
+        return CslStyle.Parse( reader.ReadToEnd() );
+    }
+
+    /// <summary>A minimal independent style around the given citation layout, bibliography and macros.</summary>
+    private static string CslStyleSource( string citationLayout, string bibliography = "", string macros = "", string citationAttributes = "" ) => $"""
+        <style xmlns="http://purl.org/net/xbiblio/csl" version="1.0">
+          <info><title>Fixture</title><id>urn:bookproof:test:fixture</id></info>
+          {macros}
+          <citation {citationAttributes}><layout>{citationLayout}</layout></citation>
+          {bibliography}
+        </style>
+        """;
+
+    private static ImmutableArray<CslItemData> CslItems( string json = CslItemsFixture ) => CslItemData.ParseJson( Encoding.UTF8.GetBytes( json ) );
+
+    private static CslCluster CslClusterOf( string id, params CslCite[] cites ) => new( id, [ .. cites ] );
+
+    private static CslRendering RenderCsl( CslStyle style, IEnumerable<CslCluster> clusters, string? language = null, string json = CslItemsFixture ) =>
+        CslProcessor.Render( new( style, CslItems( json ), [ .. clusters ] )
+        {
+            Language = language
+        } );
+
+    /// <summary>Renders the bibliography of every item in the data, in the data's order as uncited items.</summary>
+    private static CslRendering RenderCslBibliography( CslStyle style, string json, string? language = null )
+    {
+        var items = CslItems( json );
+        return CslProcessor.Render( new( style, items, [] )
+        {
+            Language = language,
+            UncitedItemIds = [ .. items.Select( item => item.Id ) ]
+        } );
+    }
+
+    private static ImmutableArray<CslCluster> CslReadingOrder() =>
+    [
+        CslClusterOf( "c1", new CslCite( "petrovic2020" ) ),
+        CslClusterOf( "c2", new CslCite( "nikolic2020b" ), new CslCite( "petrovic2020", "12-14" ) ),
+        CslClusterOf( "c3", new CslCite( "nikolic2020a", "3", "chapter" ), new CslCite( "jovanovic2021" ) ),
+        CslClusterOf( "c4", new CslCite( "beethoven", SuppressAuthor: true ), new CslCite( "pravopis" ) )
+    ];
+
+    private static void SameText( string actual, string expected ) => Check( actual == expected, $"Expected «{expected}» but rendered «{actual}»" );
+
+    private static void SameTexts( IEnumerable<string> actual, params string[] expected ) =>
+        SameText( string.Join( " | ", actual ), string.Join( " | ", expected ) );
+
+    private static void CslRefused( Action operation, string expectedMessage )
+    {
+        try
+        {
+            operation();
+        }
+        catch ( InvalidDataException error )
+        {
+            SameText( error.Message, expectedMessage );
+            return;
+        }
+        Check( false, "The CSL input should have been refused: " + expectedMessage );
+    }
+
+    private async Task CslProcessorChecks()
+    {
+        // Issue #391 (render numeric styles from a compatible CSL processor; test official CSL styles): the unmodified IEEE style
+        // from the CSL repository renders bracketed numbers in first-citation order, locators with their localized label, and
+        // second-field-aligned entries, and it uses nothing the processor would have to report.
+        await Test( "CSL renders the official IEEE style with numbered citations and bibliography entries",
+            () =>
+        {
+            var style = CslFixture( "ieee.csl" );
+            var rendering = RenderCsl( style, CslReadingOrder() );
+            Check( style.Findings.IsEmpty && rendering.Findings.IsEmpty, string.Join( "; ", rendering.Findings.Select( finding => finding.Message ) ) );
+            Check( rendering.Language == "en-US" && rendering.BibliographyLayout == new CslBibliographyLayout( false, "flush", 1, 0 ) );
+            SameTexts( rendering.Citations.Select( citation => citation.Text ), "[1]", "[1, pp. 12–14], [2]", "[3, Ch. 3], [4]", "[5], [6]" );
+            SameTexts( rendering.Bibliography.Select( entry => entry.ItemId + "=" + entry.CitationNumber ),
+                "petrovic2020=1", "nikolic2020b=2", "nikolic2020a=3", "jovanovic2021=4", "beethoven=5", "pravopis=6" );
+            SameText( rendering.Bibliography[ 0 ].Xhtml, "<span class=\"csl-left-margin\">[1]</span><span class=\"csl-right-inline\">A. M. Petrović and M. Žić, " +
+                "“Čitanje knjiga u digitalnom dobu,” <i>Zbornik Matice srpske</i>, vol. 12, no. 3, pp. 45–67, Mar. 2020, doi: 10.1234/abc.</span>" );
+            SameText( rendering.Bibliography[ 2 ].Text, "[3]N. Nikolić, Tipografija, 2nd ed. Beograd: Clio, 2020." );
+            SameText( rendering.Bibliography[ 3 ].Text,
+                "[4]J. Jovanović, I. Ilić, and Ђ. Ђорђевић, “Fusnote i napomene,” in Priručnik za urednike, L. Lukić, Ed., Novi Sad: Prosveta, 2021, pp. 101–9." );
+            SameText( rendering.Bibliography[ 5 ].Text, "[6]“Pravopis na mreži.” [Online]. Available: https://example.org/pravopis?a=1&b=2" );
+            return Task.CompletedTask;
+        } );
+
+        // Issue #391 (author-date styles, disambiguation, same author/year, locators, name particles, missing metadata; no
+        // hardcoded APA imitation): an APA-like style written as CSL decides every detail of this output, including year suffixes
+        // for one author's two works of 2020, et al. after the first of three authors, a suppressed author and a title standing
+        // in for a missing author.
+        await Test( "CSL renders an author-date style with year suffixes, et al., suppressed authors and substituted titles",
+            () =>
+        {
+            var rendering = RenderCsl( CslFixture( "bookproof-author-date.csl" ), CslReadingOrder() );
+            Check( rendering.Findings.IsEmpty, string.Join( "; ", rendering.Findings.Select( finding => finding.Message ) ) );
+            SameTexts( rendering.Citations.Select( citation => citation.Text ), "(Petrović & Žić, 2020)", "(Nikolić, 2020a; Petrović & Žić, 2020, pp. 12–14)",
+                "(Jovanović et al., 2021; Nikolić, 2020b, chap. 3)", "(Pravopis na mreži, n.d.; 1810)" );
+            SameTexts( rendering.Bibliography.Select( entry => entry.Text ),
+                "Jovanović, J., Ilić, I., & Ђорђевић, Ђ. (2021). Fusnote i napomene. Priručnik za urednike, 101–109. Novi Sad: Prosveta.",
+                "Nikolić, N. (2020a). Prelom teksta. Beograd: Clio.",
+                "Nikolić, N. (2020b). Tipografija (2nd ed.). Beograd: Clio.",
+                "Petrović, A. M., & Žić, M. (2020). Čitanje knjiga u digitalnom dobu. Zbornik Matice srpske, 12(3), 45–67. https://doi.org/10.1234/abc",
+                "Pravopis na mreži (n.d.). https://example.org/pravopis?a=1&b=2",
+                "van Beethoven, L. (1810). Briefe. Henle." );
+            SameText( rendering.Bibliography[ 3 ].Xhtml, "Petrović, A. M., &amp; Žić, M. (2020). Čitanje knjiga u digitalnom dobu. <i>Zbornik Matice srpske</i>, " +
+                "<i>12</i>(3), 45–67. https://doi.org/10.1234/abc" );
+            Check( rendering.BibliographyLayout is { HangingIndent: true } );
+            return Task.CompletedTask;
+        } );
+
+        // Issue #391 (citation order changes, repeated references): numbers belong to the order of first citation, so moving a
+        // citation earlier renumbers the bibliography, and a repeated reference keeps its number.
+        await Test( "CSL renumbers numeric citations and the bibliography when the citation order changes",
+            () =>
+        {
+            var style = CslFixture( "ieee.csl" );
+            var reordered = RenderCsl( style, [ .. CslReadingOrder().Reverse() ] );
+            SameTexts( reordered.Citations.Select( citation => citation.Text ), "[1], [2]", "[3, Ch. 3], [4]", "[5], [6, pp. 12–14]", "[6]" );
+            SameTexts( reordered.Bibliography.Select( entry => entry.ItemId ), "beethoven", "pravopis", "nikolic2020a", "jovanovic2021", "nikolic2020b", "petrovic2020" );
+            var collapsing = CslStyle.Parse( CslStyleSource( """<text variable="citation-number"/>""", citationAttributes: """collapse="citation-number" """ )
+                .Replace( "<layout>", """<sort><key variable="citation-number"/></sort><layout prefix="[" suffix="]" delimiter=",">""", StringComparison.Ordinal ) );
+            var clusters = new[]
+            {
+                "petrovic2020", "nikolic2020a", "nikolic2020b", "jovanovic2021", "beethoven"
+            }
+                .Select( ( id, index ) => CslClusterOf( "n" + index, new CslCite( id ) ) )
+                .Append( CslClusterOf( "all", new CslCite( "beethoven" ), new CslCite( "petrovic2020" ), new CslCite( "nikolic2020b" ), new CslCite( "nikolic2020a" ),
+                    new CslCite( "jovanovic2021", "7" ) ) );
+            SameText( RenderCsl( collapsing, clusters ).Citations[ ^ 1 ].Text, "[1–3,4,5]" );
+            return Task.CompletedTask;
+        } );
+
+        // Issue #391 (note styles, ibid/subsequent logic, locators): positions follow reading order across clusters: ibid repeats
+        // the immediately preceding source (in the same cluster, or a previous cluster with that one cite), ibid with locator adds
+        // or changes the locator, dropping the locator makes it subsequent, near-note falls within the style's note distance, and
+        // a later subsequent citation names the note of the first reference.
+        await Test( "CSL note style positions distinguish first, ibid, ibid with locator, near-note and subsequent citations",
+            () =>
+        {
+            var style = CslStyle.Parse( CslNoteStyleFixture );
+            var clusters = new CslCluster[]
+            {
+                new( "n1", [ new( "petrovic2020", "45" ) ], 1 ),
+                new( "n2", [ new( "petrovic2020", "45" ) ], 2 ),
+                new( "n3", [ new( "petrovic2020", "50" ) ], 3 ),
+                new( "n4", [ new( "nikolic2020a" ) ], 4 ),
+                new( "n5", [ new( "petrovic2020" ) ], 5 ),
+                new( "n6", [ new( "nikolic2020a", "9" ) ], 6 ),
+                new( "n9", [ new( "petrovic2020", "7" ) ], 9 ),
+                new( "n10", [ new( "nikolic2020a" ), new( "nikolic2020a", "3" ) ], 10 ),
+                new( "n11", [ new( "nikolic2020a", "3" ) ], 11 ),
+                new( "n14", [ new( "nikolic2020a", "3" ) ], 14 ),
+                new( "n20", [ new( "nikolic2020a" ) ], 20 )
+            };
+            Check( style.IsNoteStyle && !style.HasBibliography );
+            SameTexts( RenderCsl( style, clusters ).Citations.Select( citation => citation.Text ),
+                "Ana Marija Petrović and Milan Žić, Čitanje knjiga u digitalnom dobu, 2020, 45.", "Ibid.", "Ibid., 50.", "Nada Nikolić, Tipografija, 2020.",
+                "Petrović, Žić.", "Nikolić, 9.", "Petrović, Žić, 7, see n. 1.", "Nikolić, see n. 4; Ibid., 3.", "Nikolić, 3.", "Ibid.", "Nikolić, see n. 4." );
+            return Task.CompletedTask;
+        } );
+
+        // Issue #391 (Serbian styles and locales; Serbian names in both scripts; stated collation): a Serbian rendering takes the
+        // bundled sr-Latn-RS or sr-Cyrl-RS terms and sorts by the Serbian alphabet of its script, treating dž, lj and nj as letters
+        // and names in the other script as their transliteration; decomposed diacritics sort like composed ones.
+        await Test( "CSL Serbian renderings use Serbian terms and sort names of both scripts by abeceda or azbuka",
+            () =>
+        {
+            var byName = CslStyle.Parse( CslStyleSource( """<names variable="author"/>""", """
+                <bibliography><sort><key variable="author"/></sort>
+                  <layout><names variable="author"><name form="short"/></names></layout></bibliography>
+                """ ) );
+            string SortedNames( string language ) =>
+                string.Join( " ", RenderCslBibliography( byName, CslSerbianNamesFixture, language ).Bibliography.Select( entry => entry.Text ) );
+            SameText( SortedNames( "sr-Latn-RS" ), "Cvetković C\u030colić Ćosić Dimitrijević Džamić Đorđević Лукић Ljubić Николић Njegoš Šantić Zec Žić" );
+            SameText( SortedNames( "sr-Cyrl-RS" ), "Dimitrijević Đorđević Žić Zec Лукић Ljubić Николић Njegoš Ćosić Cvetković C\u030colić Džamić Šantić" );
+
+            var authorDate = CslFixture( "bookproof-author-date.csl" );
+            var latin = RenderCsl( authorDate, CslReadingOrder(), "sr-Latn-RS" );
+            var cyrillic = RenderCsl( authorDate, CslReadingOrder(), "sr-Cyrl-RS" );
+            Check( latin.Findings.IsEmpty && cyrillic.Findings.IsEmpty && latin.Language == "sr-Latn-RS" && cyrillic.Language == "sr-Cyrl-RS" );
+            SameText( latin.Citations[ 2 ].Text, "(Jovanović i dr., 2021; Nikolić, 2020b, pogl. 3)" );
+            SameText( cyrillic.Citations[ 1 ].Text, "(Nikolić, 2020a; Petrović & Žić, 2020, стр. 12–14)" );
+            SameText( latin.Bibliography[ 2 ].Text, "Nikolić, N. (2020b). Tipografija (2. izd.). Beograd: Clio." );
+            SameText( RenderCsl( authorDate, [ CslClusterOf( "x", new CslCite( "pravopis" ) ) ], "sr-Cyrl-RS" ).Citations[ 0 ].Text, "(Pravopis na mreži, б. д.)" );
+
+            var dates = CslStyle.Parse( CslStyleSource( """<date variable="issued" form="text"/>""" ) );
+            const string Ranges = """
+                [{"id":"days","issued":{"date-parts":[[2024,2,3],[2024,2,5]]}},{"id":"months","issued":{"date-parts":[[2024,2,3],[2024,3,5]]}},
+                 {"id":"years","issued":{"date-parts":[[2019],[2020]]}},{"id":"season","issued":{"date-parts":[[2021]],"season":3}}]
+                """;
+            var ranges = new[] { "days", "months", "years", "season" }.Select( id => CslClusterOf( id, new CslCite( id ) ) ).ToArray();
+            SameTexts( RenderCsl( dates, ranges, "sr-Latn-RS", Ranges ).Citations.Select( citation => citation.Text ),
+                "3–5. februar 2024.", "3. februar–5. mart 2024.", "2019–2020.", "jesen 2021." );
+            SameTexts( RenderCsl( dates, ranges, "en-US", Ranges ).Citations.Select( citation => citation.Text ),
+                "February 3–5, 2024", "February 3–March 5, 2024", "2019–2020", "Autumn 2021" );
+            return Task.CompletedTask;
+        } );
+
+        // Issue #391 (deterministic output; culture-invariant sorting with a stated collation): the result depends only on the
+        // request, not on the current culture (Turkish dotted and dotless i, Serbian Cyrillic) or on the order of the items.
+        await Test( "CSL output is identical under other cultures and for items supplied in another order",
+            () =>
+        {
+            var styles = new[]
+            {
+                CslFixture( "ieee.csl" ), CslFixture( "bookproof-author-date.csl" ),
+                CslStyle.Parse( CslStyleSource( """<text variable="title" text-case="uppercase"/>""" ) )
+            };
+            string Snapshot( string json ) => string.Join( "\n",
+                styles.SelectMany( style =>
+            {
+                var rendering = RenderCsl( style, CslReadingOrder(), json: json );
+                return rendering.Citations.Select( citation => citation.Xhtml ).Concat( rendering.Bibliography.Select( entry => entry.Xhtml ) );
+            } ) );
+
+            var expected = Snapshot( CslItemsFixture );
+            var reversed = "[" + string.Join( ",", System.Text.Json.JsonDocument.Parse( CslItemsFixture ).RootElement.EnumerateArray().Reverse()
+                .Select( item => item.GetRawText() ) ) + "]";
+            var original = CultureInfo.CurrentCulture;
+            try
+            {
+                foreach ( var culture in new[] { "tr-TR", "sr-Cyrl-RS", "ja-JP" } )
+                {
+                    CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo( culture );
+                    SameText( Snapshot( reversed ), expected );
+                }
+            }
+            finally
+            {
+                CultureInfo.CurrentCulture = original;
+            }
+            Check( expected.Contains( "FUSNOTE I NAPOMENE", StringComparison.Ordinal ) && !expected.Contains( 'İ' ) );
+            return Task.CompletedTask;
+        } );
+
+        // Issue #391 (malformed CSL; safe processing without network): a style or locale is read without a DTD, entities or a
+        // resolver and within named limits, so entity expansion, external entities, oversized or deeply nested input, invalid
+        // encoding, recursive macros and exponential macro fan-out are refused with localized errors instead of hanging or
+        // reaching the network.
+        await Test( "CSL refuses hostile, oversized, recursive and malformed styles and locales",
+            () =>
+        {
+            const string Laughs = """
+                <?xml version="1.0"?><!DOCTYPE style [<!ENTITY a "aaaaaaaaaa"><!ENTITY b "&a;&a;&a;&a;&a;&a;&a;&a;&a;&a;">]>
+                <style xmlns="http://purl.org/net/xbiblio/csl" version="1.0"><citation><layout><text value="&b;"/></layout></citation></style>
+                """;
+            const string External = """
+                <?xml version="1.0"?><!DOCTYPE style [<!ENTITY secret SYSTEM "file:///etc/passwd">]>
+                <style xmlns="http://purl.org/net/xbiblio/csl" version="1.0"><citation><layout><text value="&secret;"/></layout></citation></style>
+                """;
+            CslRefused( () => CslStyle.Parse( Laughs ), ErrorText.CslStyleMalformed );
+            CslRefused( () => CslStyle.Parse( External ), ErrorText.CslStyleMalformed );
+            CslRefused( () => CslStyle.Parse( "<style" ), ErrorText.CslStyleMalformed );
+            CslRefused( () => CslStyle.Parse( "<style version='1.0'><citation><layout/></citation></style>" ), ErrorText.CslStyleMalformed );
+            CslRefused( () => CslStyle.Parse( new byte[] { 0x3c, 0xff, 0x3e } ), ErrorText.CslStyleMalformed );
+            CslRefused( () => CslStyle.Parse( CslStyleSource( "" ).Replace( "version=\"1.0\"", "version=\"2.0\"", StringComparison.Ordinal ) ),
+                ErrorText.Format( ErrorText.CslStyleVersion, "2.0" ) );
+            CslRefused( () => CslStyle.Parse( CslStyleSource( "" ) + new string( ' ', CslLimits.MaximumStyleCharacters ) ),
+                ErrorText.Format( ErrorText.CslStyleTooLarge, CslLimits.MaximumStyleCharacters ) );
+            var depth = CslLimits.MaximumElementDepth;
+            CslRefused( () => CslStyle.Parse( CslStyleSource( string.Concat( Enumerable.Repeat( "<group>", depth ) ) + string.Concat( Enumerable.Repeat( "</group>", depth ) ) ) ),
+                ErrorText.Format( ErrorText.CslDocumentTooComplex, CslLimits.MaximumElements, CslLimits.MaximumElementDepth ) );
+            CslRefused( () => CslStyle.Parse( """
+                <style xmlns="http://purl.org/net/xbiblio/csl" version="1.0"><info><title>Child</title>
+                <link href="http://www.zotero.org/styles/apa" rel="independent-parent"/></info></style>
+                """ ), ErrorText.Format( ErrorText.CslStyleDependent, "http://www.zotero.org/styles/apa" ) );
+            CslRefused( () => CslStyle.Parse( CslStyleSource( """<text macro="missing"/>""" ) ), ErrorText.Format( ErrorText.CslStyleUnknownMacro, "missing" ) );
+            var recursion = ErrorText.Format( ErrorText.CslStyleMacroDepth, CslLimits.MaximumMacroDepth );
+            CslRefused( () => CslStyle.Parse( CslStyleSource( """<text macro="a"/>""",
+                macros: """<macro name="a"><text macro="b"/></macro><macro name="b"><group><text macro="a"/></group></macro>""" ) ), recursion );
+            var chain = string.Concat( Enumerable.Range( 0, CslLimits.MaximumMacroDepth + 1 ).Select( index => $"""<macro name="m{index}"><text macro="m{index + 1}"/></macro>""" ) );
+            CslRefused( () => CslStyle.Parse( CslStyleSource( """<text macro="m0"/>""", macros: chain + $"""<macro name="m{CslLimits.MaximumMacroDepth + 1}"><text value="x"/></macro>""" ) ),
+                recursion );
+
+            const int FanOutLevels = 20;
+            var fanOut = string.Concat( Enumerable.Range( 0, FanOutLevels ).Select( index => $"""<macro name="f{index}"><text macro="f{index + 1}"/><text macro="f{index + 1}"/></macro>""" ) );
+            var explosive = CslStyle.Parse( CslStyleSource( """<text macro="f0"/>""", macros: fanOut + $"""<macro name="f{FanOutLevels}"><text value="x"/></macro>""" ) );
+            CslRefused( () => RenderCsl( explosive, [ CslClusterOf( "c", new CslCite( "petrovic2020" ) ) ] ),
+                ErrorText.Format( ErrorText.CslRenderBudgetExceeded, CslLimits.MaximumRenderSteps ) );
+
+            CslRefused( () => CslLocale.Parse( External.Replace( "style", "locale", StringComparison.Ordinal ) ), ErrorText.CslLocaleMalformed );
+            CslRefused( () => CslLocale.Parse( """<locale xmlns="http://purl.org/net/xbiblio/csl" version="1.0"/>""" ), ErrorText.CslLocaleMalformed );
+            CslRefused( () => CslLocale.Parse( new string( ' ', CslLimits.MaximumLocaleCharacters + 1 ) ),
+                ErrorText.Format( ErrorText.CslLocaleTooLarge, CslLimits.MaximumLocaleCharacters ) );
+            return Task.CompletedTask;
+        } );
+
+        // Issue #391 (report unsupported CSL instead of dropping output silently; document processor limitations): each element,
+        // attribute and value outside the supported vocabulary is a finding with its style line, while the supported parts of the
+        // same layout still render.
+        await Test( "CSL reports unsupported style elements, attributes and values with their lines and renders the rest",
+            () =>
+        {
+            var style = CslStyle.Parse( """
+                <style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" page-range-format="chicago">
+                  <info><title>Unsupported</title></info>
+                  <citation disambiguate-add-givenname="true" collapse="year">
+                    <layout delimiter="; ">
+                      <text variable="title" vertical-align="sup" text-case="reverse"/>
+                      <intext/>
+                      <names variable="author"><name et-al-subsequent-min="2"/></names>
+                    </layout>
+                  </citation>
+                  <bibliography subsequent-author-substitute="———"><layout><text variable="title"/></layout></bibliography>
+                </style>
+                """ );
+            SameTexts( style.Findings.Select( finding => $"{finding.Kind} {finding.Subject} {finding.Line}" ),
+                "UnsupportedValue style/@page-range-format=chicago 1",
+                "UnsupportedValue citation/@collapse=year 3",
+                "UnsupportedValue citation/@disambiguate-add-givenname=true 3",
+                "UnsupportedValue text/@text-case=reverse 5",
+                "UnsupportedElement intext 6",
+                "UnsupportedAttribute name/@et-al-subsequent-min 7",
+                "UnsupportedAttribute bibliography/@subsequent-author-substitute 10" );
+            SameText( style.Findings[ 4 ].Message, ErrorText.Format( ErrorText.CslFindingUnsupportedElement, "intext", 6 ) );
+            var rendering = RenderCsl( style, [ CslClusterOf( "c", new CslCite( "nikolic2020a" ) ) ] );
+            Check( rendering.Findings.Take( style.Findings.Length ).SequenceEqual( style.Findings ) );
+            SameText( rendering.Citations[ 0 ].Xhtml, "<sup>Tipografija</sup>Nada Nikolić" );
+            return Task.CompletedTask;
+        } );
+
+        // Issue #391 (unknown locale; missing metadata; locale and style resources with license verification): a language without
+        // a bundled locale falls back to en-US with a finding, a supplied locale file replaces the bundled one, and data the style
+        // cannot render (an unknown cited item, an empty entry, an undefined term) is reported.
+        await Test( "CSL reports locale fallback, unresolved items, empty output and undefined terms",
+            () =>
+        {
+            var style = CslStyle.Parse( CslStyleSource( """<group delimiter=" "><text term="and"/><text term="no-such-term"/><text variable="title"/></group>""",
+                """<bibliography><layout><text variable="publisher"/></layout></bibliography>""" ) );
+            var german = RenderCsl( style, [ CslClusterOf( "c", new CslCite( "nikolic2020a" ), new CslCite( "unknown" ) ), CslClusterOf( "e", new CslCite( "pravopis" ) ) ], "de-DE" );
+            SameText( german.Language, "en-US" );
+            SameTexts( german.Citations.Select( citation => citation.Text ), "and Tipografija", "and Pravopis na mreži" );
+            SameTexts( german.Findings.Select( finding => $"{finding.Kind} {finding.Subject}" ),
+                "LocaleFallback de-DE → en-US", "UnresolvedItem unknown", "MissingTerm no-such-term (long)", "EmptyOutput pravopis" );
+            SameText( german.Findings[ 1 ].Message, ErrorText.Format( ErrorText.CslFindingUnresolvedItem, "unknown" ) );
+            Check( RenderCsl( style, [], "en-GB" ).Findings.Any( finding => finding is { Kind: CslFindingKind.LocaleFallback, Subject: "en-GB → en-US" } ) );
+            Check( !RenderCsl( style, [], "sr" ).Findings.Any( finding => finding.Kind == CslFindingKind.LocaleFallback ) );
+            Check( CslLocale.BundledLanguages.SequenceEqual( [ "en-US", "sr-Cyrl-RS", "sr-Latn-RS" ] ) );
+
+            var supplied = CslLocale.Parse( """
+                <locale xmlns="http://purl.org/net/xbiblio/csl" version="1.0" xml:lang="de-DE"><terms><term name="and">und</term></terms></locale>
+                """ );
+            var withLocale = CslProcessor.Render( new( style, CslItems(), [ CslClusterOf( "c", new CslCite( "nikolic2020a" ) ) ] )
+            {
+                Language = "de-DE",
+                Locale = supplied
+            } );
+            SameText( withLocale.Citations[ 0 ].Text, "und Tipografija" );
+            Check( withLocale.Language == "de-DE" && !withLocale.Findings.Any( finding => finding.Kind == CslFindingKind.LocaleFallback ) );
+            return Task.CompletedTask;
+        } );
+
+        // Issue #391 (return safe semantic XHTML fragments, never raw untrusted markup): data cannot add elements or attributes;
+        // only the CSL JSON formatting tags become formatting, nocase text keeps its case, and characters XML cannot hold are
+        // removed, so every fragment parses as XHTML phrasing content.
+        await Test( "CSL output escapes markup from data and keeps only CSL rich-text formatting",
+            () =>
+        {
+            const string Hostile = """
+                [{"id":"x","title":"<script>alert(1)</script> <i>Kurziv</i> & <span class=\"nocase\">iPhone</span> <b onclick=\"x\">b</b>\u0001 📖",
+                  "author":[{"literal":"Institut \"<img src=x>\""}]}]
+                """;
+            var style = CslStyle.Parse( CslStyleSource( """<text variable="title" text-case="uppercase"/><names variable="author" prefix=" — "/>""" ) );
+            var citation = RenderCsl( style, [ CslClusterOf( "c", new CslCite( "x", Prefix: "<em>see</em> " ) ) ], json: Hostile ).Citations[ 0 ];
+            SameText( citation.Xhtml, "&lt;em&gt;see&lt;/em&gt; &lt;SCRIPT&gt;ALERT(1)&lt;/SCRIPT&gt; <i>KURZIV</i> &amp; iPhone " +
+                "&lt;B ONCLICK=&quot;X&quot;&gt;B&lt;/B&gt; 📖 — Institut &quot;&lt;img src=x&gt;&quot;" );
+            var fragment = XElement.Parse( "<p xmlns='http://www.w3.org/1999/xhtml'>" + citation.Xhtml + "</p>" );
+            Check( fragment.Descendants().All( element => element.Name.LocalName == "i" ) && !fragment.Descendants().Any( element => element.HasAttributes ) );
+            Check( !citation.Text.Contains( '\u0001' ) && citation.Text.Contains( "📖", StringComparison.Ordinal ) );
+            return Task.CompletedTask;
+        } );
+
+        // Issue #391 (process the canonical semantic citation model; separate pure rendering from persistence): the project's
+        // offline record snapshots and citation clusters render through the same processor without changing the library.
+        await Test( "CSL renders project citation records and clusters from their offline snapshots",
+            () =>
+        {
+            var key = new BibliographicKey( "zotero", "user:7", "AB/12" );
+            var record = new BibliographicItem( key,
+                new()
+                {
+                    Type = "JOUR",
+                    Title = "Читање",
+                    Container = "Зборник",
+                    Date = "2024/02/03",
+                    Creators = [ new( "author", "Жић", "Ана" ), new( "author", Literal: "Институт за српски језик" ) ]
+                } );
+            var occurrence = new CitationOccurrence( Guid.Parse( "6d8f7c2a-0000-4000-8000-000000000001" ), CitationOwnership.LinkedExisting,
+                new( "book.xhtml", "p1", "[1]" ), [ new( key, "page", "12" ) ] );
+            var library = new CitationLibrary
+            {
+                Items = [ record ],
+                Occurrences = [ occurrence ]
+            };
+            var rendering = CslProcessor.Render( new( CslFixture( "ieee.csl" ), [ .. library.Items.Select( CslItemData.FromBibliographic ) ],
+                [ .. library.Occurrences.Select( item => CslCluster.FromOccurrence( item ) ) ] )
+            {
+                Language = "sr-Cyrl-RS"
+            } );
+            SameText( CslItemData.IdOf( key ), "zotero/user:7/AB%2F12" );
+            SameText( rendering.Citations.Single().ClusterId, "6d8f7c2a-0000-4000-8000-000000000001" );
+            SameText( rendering.Citations.Single().Text, "[1, стр. 12]" );
+            SameText( rendering.Bibliography.Single().Text, "[1]А. Жић и Институт за српски језик, „Читање“, Зборник, феб. 2024." );
+            Check( library == new CitationLibrary
+            {
+                Items = [ record ],
+                Occurrences = [ occurrence ]
+            } );
+            return Task.CompletedTask;
+        } );
+
+        // Issue #391 (named limits; cancellation; malformed metadata): item data and requests beyond the named limits, malformed
+        // CSL JSON and repeated item IDs are refused, and a canceled token stops parsing and rendering.
+        await Test( "CSL enforces item limits, refuses malformed item data and stops for a canceled token",
+            () =>
+        {
+            CslRefused( () => CslItems( "{}" ), ErrorText.CslItemsMalformed );
+            CslRefused( () => CslItems( """[{"title":"No ID"}]""" ), ErrorText.CslItemsMalformed );
+            CslRefused( () => CslItems( """[{"id":"a"},{"id":"a"}]""" ), ErrorText.Format( ErrorText.CslDuplicateItem, "a" ) );
+            CslRefused( () => CslItems( string.Concat( Enumerable.Repeat( "[", CslLimits.MaximumItemDataDepth + 1 ) ) ), ErrorText.CslItemsMalformed );
+            var style = CslFixture( "ieee.csl" );
+            var many = Enumerable.Range( 0, CslLimits.MaximumItems + 1 )
+                .Select( index => new CslItemData( index.ToString( CultureInfo.InvariantCulture ), "book", ImmutableDictionary<string, string>.Empty,
+                    ImmutableDictionary<string, ImmutableArray<CslName>>.Empty, ImmutableDictionary<string, CslDate>.Empty ) )
+                .ToImmutableArray();
+            CslRefused( () => CslProcessor.Render( new( style, many, [] ) ), ErrorText.Format( ErrorText.CslTooManyItems, CslLimits.MaximumItems ) );
+            var cites = new CslCluster( "all", [ .. Enumerable.Repeat( new CslCite( "petrovic2020" ), CslLimits.MaximumCites + 1 ) ] );
+            CslRefused( () => CslProcessor.Render( new( style, CslItems(), [ cites ] ) ), ErrorText.Format( ErrorText.CslTooManyCites, CslLimits.MaximumCites ) );
+
+            using var canceled = new CancellationTokenSource();
+            canceled.Cancel();
+            Canceled( () => CslStyle.Parse( CslStyleSource( "" ), canceled.Token ) );
+            Canceled( () => CslItemData.ParseJson( Encoding.UTF8.GetBytes( CslItemsFixture ), canceled.Token ) );
+            Canceled( () => CslProcessor.Render( new( style, CslItems(), CslReadingOrder() ), canceled.Token ) );
+            return Task.CompletedTask;
+        } );
+    }
+}
