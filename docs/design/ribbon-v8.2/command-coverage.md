@@ -182,7 +182,7 @@ Icon-only commands keep their full label as accessible name and tooltip.
 | Notes / Endnote | `insert-endnote` | Editable | `StudioWindow.AuthoringRibbon` | Implemented; remaining scope in #264 |
 | Notes / Next note, Previous note | `next-note`, `previous-note` | Book | `StudioWindow.NoteNavigation` | Implemented |
 | Notes / Show notes | `show-notes` | Book | `RibbonGaps` | Missing, #382 |
-| Citations / Add citation | `add-citation` | Editable | `RibbonGaps` | Missing, #388 |
+| Citations / Add citation | `add-citation` | Editable, project library | `StudioWindow.CitationLinks`, `CitationInsertDialog` | Implemented, #388 |
 | Citations / Zotero library | `citation-library` | Book, Zotero connected | `StudioWindow.ZoteroConnection`, `ZoteroLibraryDialog` | Implemented |
 | Search Everywhere / Import bibliographic library | `import-references` | Desktop | `StudioWindow.ReferenceImport` | Implemented, #386 |
 | Citations / Edit citation | `edit-citation` | Editable | `StudioWindow.CitationEditing` | Implemented, #389 |

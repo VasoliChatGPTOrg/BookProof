@@ -1,3 +1,5 @@
+using Vipl.BookProof.App.Dialogs.References;
+
 namespace Vipl.BookProof.App.Tests;
 
 /// <summary>Answers individual editors for one test window and shows the real dialogs for the rest.</summary>
@@ -112,6 +114,7 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     public Func<SourceIndexTarget, Task<string?>>? IndexEntry { get; set; }
     public Func<CitationLinkTarget, IReadOnlyList<BibliographicItem>, Task<CitationItem[]?>>? CitationLink { get; set; }
+    public Func<CitationInsertionContext, Task<CitationInsertChoice?>>? CitationInsert { get; set; }
     public Func<IReadOnlyList<AccessibilityFinding>, Task<AccessibilityFinding?>>? AccessibilityFindings { get; set; }
     public Func<string, string?, string, Task<AnnotationNoteChoice?>>? AnnotationNote { get; set; }
 
@@ -132,6 +135,9 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     public Task<AccessibilityFinding?> AccessibilityFindingsAsync( Window owner, IReadOnlyList<AccessibilityFinding> findings )
         => AccessibilityFindings?.Invoke( findings ) ?? _native.AccessibilityFindingsAsync( owner, findings );
+
+    public Task<CitationInsertChoice?> CitationInsertAsync( Window owner, CitationInsertionContext context )
+        => CitationInsert?.Invoke( context ) ?? _native.CitationInsertAsync( owner, context );
 
     public Task<CitationItem[]?> CitationLinkAsync( Window owner, CitationLinkTarget target, IReadOnlyList<BibliographicItem> records )
         => CitationLink?.Invoke( target, records ) ?? _native.CitationLinkAsync( owner, target, records );

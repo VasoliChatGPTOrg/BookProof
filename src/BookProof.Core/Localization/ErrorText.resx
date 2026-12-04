@@ -1955,6 +1955,24 @@ AFTER
   <data name="CitationAlreadyLinked" xml:space="preserve">
     <value>This text is already linked to the same records.</value>
   </data>
+  <data name="CitationCaretRequired" xml:space="preserve">
+    <value>Place the caret in the text of a paragraph or other text block, outside a tag or link, to add a citation.</value>
+  </data>
+  <data name="CitationInsideCitation" xml:space="preserve">
+    <value>The caret is inside the text of another citation. Place it before or after that citation.</value>
+  </data>
+  <data name="CitationReplacementRefused" xml:space="preserve">
+    <value>Only a selection inside one paragraph that holds whole inline elements without IDs and no citation text can be replaced. Add the citation at the caret instead.</value>
+  </data>
+  <data name="CitationRendersNoText" xml:space="preserve">
+    <value>The citation style renders no text for these records. Choose other records or add their metadata.</value>
+  </data>
+  <data name="ActiveProfileDisallowsCitation" xml:space="preserve">
+    <value>The active validation profile does not allow the span element and ID attribute a citation needs.</value>
+  </data>
+  <data name="CitationStyleUnavailable" xml:space="preserve">
+    <value>The project's citation style “{0}” is not available. Choose the style in the project's citation settings.</value>
+  </data>
   <data name="DuplicateIdRule" xml:space="preserve">
     <value>Duplicate ID</value>
   </data>

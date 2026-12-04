@@ -13,7 +13,8 @@ internal sealed record CslTerm( string Single, string Multiple, string? GenderFo
 public sealed class CslLocale
 {
     private const string ResourcePrefix = "BookProof.Csl.locales-";
-    private const string FallbackLanguage = "en-US";
+    /// <summary>The language CSL renders in when neither the text, the book nor the style names one.</summary>
+    public const string FallbackLanguage = "en-US";
 
     /// <summary>The bundled locale files, by their language tag.</summary>
     public static ImmutableArray<string> BundledLanguages { get; } = [ FallbackLanguage, "sr-Cyrl-RS", "sr-Latn-RS" ];

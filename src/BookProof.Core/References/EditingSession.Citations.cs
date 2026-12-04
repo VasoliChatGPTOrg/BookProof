@@ -60,6 +60,41 @@ public sealed partial class EditingSession
         return target;
     }
 
+    /// <summary>
+    /// Inserts a citation rendered from library records at the caret, or in place of the selection when the reader chose to replace it, and
+    /// records it as a generated citation with its own identity and element ID, in one Undo step. A valid draft of any resource is kept
+    /// as its own preceding checkpoint; a changed draft, library or revision refuses the insertion instead of placing it elsewhere.
+    /// </summary>
+    public async Task<SourceStructureResult> InsertCitationAsync( SourceBuffer buffer, int anchor, int active, CitationPlacement placement,
+        ImmutableArray<CitationItem> items, CitationLibrary expected, CslStyle style, CancellationToken ct = default )
+    {
+        RequireRevisionContent( buffer );
+        if ( !ReferenceEquals( expected, Project.Citations ) )
+        {
+            throw new BookOperationRefusedException( ErrorText.CitationLibraryChanged );
+        }
+
+        var ( source, path, profile ) = ( buffer.Draft, buffer.Path, Project.Profile );
+        SourceStructureResult? result = null;
+        await RevisionTransactionAsync( async ( book, token ) =>
+        {
+            if ( book.GetDocumentSource( path ) != source )
+            {
+                throw new BookOperationRefusedException( ErrorText.TheSourceSelectionIsOutOfDate );
+            }
+
+            var plan = CitationInsertion.Describe( expected, book, style, path, source, anchor, active, token ).Apply( placement, items, profile, token );
+            var findings = EditConformance.Findings( book, profile, token );
+            await book.ReplaceDocumentSourceAsync( path, plan.Source, token ).ConfigureAwait( false );
+            EditConformance.ThrowIfIntroduced( findings, book, profile, token );
+            result = plan.Result;
+            return new RevisionEdit( book, [], Citations: plan.Library );
+        },
+            ErrorText.TheSourceSelectionIsOutOfDate,
+            ct ).ConfigureAwait( false );
+        return result ?? throw new InvalidOperationException( ErrorText.TheSourceSelectionIsOutOfDate );
+    }
+
     /// <summary>The updated library, after checking that every new or moved anchor resolves exactly where it was saved.</summary>
     private static CitationLibrary ValidateCitations( CitationLibrary expected, CitationLibrary updated, Book revision )
     {

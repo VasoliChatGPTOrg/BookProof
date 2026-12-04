@@ -65,10 +65,16 @@ internal static class SourceTextRuns
         {
             throw new InvalidDataException( ErrorText.TheSelectionSplitsAUnicodeCharacter );
         }
-        var ampersand = source.LastIndexOf( '&', Math.Max( 0, offset - 1 ) );
-        if ( ampersand >= 0 && source.IndexOf( ';', ampersand ) is var semicolon && semicolon >= offset )
+        if ( SplitsEntity( source, offset ) )
         {
             throw new InvalidDataException( ErrorText.InlineFormattingSplitsAnEntity );
         }
+    }
+
+    /// <summary>Whether the offset lies inside a character reference such as <c>&amp;amp;</c>.</summary>
+    internal static bool SplitsEntity( string source, int offset )
+    {
+        var ampersand = source.LastIndexOf( '&', Math.Max( 0, offset - 1 ) );
+        return ampersand >= 0 && source.IndexOf( ';', ampersand ) is var semicolon && semicolon >= offset;
     }
 }

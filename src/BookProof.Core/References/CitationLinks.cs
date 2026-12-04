@@ -50,14 +50,21 @@ public static partial class CitationLinks
         if ( block.Id is { } id )
             return new( path, id, text, offset, null, block.Start );
 
+        var newId = NewElementId( revision, elements );
+        return new( path, newId, text, offset, newId, block.Start );
+    }
+
+    /// <summary>The first citation element ID that no spine document of the book and no element of the edited source uses.</summary>
+    internal static string NewElementId( Book revision, IEnumerable<SourceElement> source )
+    {
         var ids = revision.Documents
             .SelectMany( document => document.Dom.All.Select( element => element.Id ) )
+            .Concat( source.Select( element => element.Id ) )
             .OfType<string>()
             .ToHashSet( StringComparer.Ordinal );
-        var newId = Enumerable.Range( 1, int.MaxValue )
+        return Enumerable.Range( 1, int.MaxValue )
             .Select( number => LinkIdStem + "-" + number.ToString( CultureInfo.InvariantCulture ) )
             .First( candidate => !ids.Contains( candidate ) );
-        return new( path, newId, text, offset, newId, block.Start );
     }
 
     /// <summary>The source with the target block given its new ID; the visible text and every other byte stay as they were.</summary>
@@ -88,7 +95,8 @@ public static partial class CitationLinks
         };
     }
 
-    private static bool InsideTag( SourceElement element, int offset ) =>
+    /// <summary>Whether the offset lies inside the element's start or end tag.</summary>
+    internal static bool InsideTag( SourceElement element, int offset ) =>
         offset > element.Start && offset < element.OpenEnd || offset > element.CloseStart && offset < element.End;
 
     /// <summary>The DOM text of a source range: markup removed and character references decoded.</summary>

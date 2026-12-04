@@ -25,6 +25,7 @@ internal static class StudioCommandCatalog
         new( "list-of-figures", UiText.RibbonListOfFigures, UiText.RibbonReferences, Icon: "list" ),
         new( "insert-index", UiText.RibbonInsertIndex, UiText.RibbonReferences, Icon: "book" ),
         new( "import-references", UiText.ImportBibliographicLibrary, UiText.RibbonReferences, Icon: "open" ),
+        new( "add-citation", UiText.RibbonAddCitation, UiText.RibbonReferences, Icon: "quote" ),
         new( "link-citation", UiText.RibbonLinkExistingCitation, UiText.RibbonReferences, Icon: "link" ),
         new( "unlink-citations", UiText.RibbonUnlinkCitations, UiText.RibbonReferences, Icon: "unlink" ),
         new( "edit-citation", UiText.RibbonEditCitation, UiText.RibbonReferences, Icon: "edit" ),

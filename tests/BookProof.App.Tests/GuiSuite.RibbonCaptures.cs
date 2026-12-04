@@ -26,6 +26,7 @@ internal sealed partial class GuiSuite
         CaptureRibbonSurfaces( output );
         CaptureRibbonTabs();
         CaptureReferenceImport();
+        CaptureCitationInsertion();
         CapturePrintPageSetup();
         CaptureProofingFindings();
         _captureReport.Save();

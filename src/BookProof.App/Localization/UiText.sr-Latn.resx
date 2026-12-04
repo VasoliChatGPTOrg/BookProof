@@ -8061,6 +8061,36 @@ Predlog: {4}</value>
   <data name="CitationEdited" xml:space="preserve">
     <value>„{0}“ sada citira {1} zapisa; tekst je nepromenjen.</value>
   </data>
+  <data name="CitationInsertionPoint" xml:space="preserve">
+    <value>Na mestu kursora u {0}. Citat se prikazuje na jeziku „{1}“ teksta u kome se nalazi.</value>
+  </data>
+  <data name="CitationSelectedText" xml:space="preserve">
+    <value>Izabrani tekst: „{0}“</value>
+  </data>
+  <data name="CitationPlacement" xml:space="preserve">
+    <value>Izabrani tekst</value>
+  </data>
+  <data name="CitationKeepSelection" xml:space="preserve">
+    <value>Zadrži ga i dodaj citat na mestu kursora</value>
+  </data>
+  <data name="CitationReplaceSelection" xml:space="preserve">
+    <value>Zameni ga citatom</value>
+  </data>
+  <data name="CitationPreview" xml:space="preserve">
+    <value>Pregled</value>
+  </data>
+  <data name="CitationPreviewEmpty" xml:space="preserve">
+    <value>Dodajte zapis da biste videli citat.</value>
+  </data>
+  <data name="InsertCitation" xml:space="preserve">
+    <value>Umetni</value>
+  </data>
+  <data name="CitationInsertionContextChanged" xml:space="preserve">
+    <value>Kursor, nacrt ili biblioteka su se promenili dok je citat sastavljan. Ništa nije umetnuto; dodajte ga ponovo.</value>
+  </data>
+  <data name="CitationInserted" xml:space="preserve">
+    <value>Umetnut je citat „{0}“ u {1}.</value>
+  </data>
   <data name="RibbonAccessibilityAudit" xml:space="preserve">
     <value>Provera pristupačnosti</value>
   </data>

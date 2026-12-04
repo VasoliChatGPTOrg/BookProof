@@ -70,6 +70,29 @@ the project's snapshot is not overwritten; it is counted and left for Refresh (#
 the reader shows the same page as read earlier, or searches the records it already received, and says so; it never
 shows a record it did not receive. That memory lasts for the session and holds at most 64 pages.
 
+## Adding a citation
+
+References → Add citation (`add-citation`) is available at the caret or selection of an editable Revision XHTML resource in Code,
+Design or Split once the project library holds a record; the Original, the PDF and an invalid draft refuse it with their reason.
+`CitationInsertion.Describe` reads the insertion point off the UI thread: the caret must lie between tags in a phrasing parent of
+the body, outside a link and outside the text of another citation. It orders the book's resolvable citations around it by spine
+position, anchor element and offset, so the dialog's live preview renders the new cluster with the positions, year suffixes and
+citation numbers it has at that place, in the language inherited at the caret (else the book's language).
+
+The dialog composes the cluster from project records in order, each with a locator, prefix, suffix and suppress-author flag, and
+asks whether a selection is kept (the citation goes to the caret end and the selection stays on its text) or replaced. Replacement
+is offered only for a selection inside one phrasing parent that holds whole inline elements without IDs and no citation text.
+`EditingSession.InsertCitationAsync` commits `<span id="bookproof-citation-N">` around the rendered XHTML and a `Generated`
+occurrence anchored on that span as one Undo step, after checking the profile allows `span` and `id`, that the draft, library and
+revision are still the ones previewed and that no profile finding is introduced. A valid pending draft becomes its own preceding
+checkpoint; a linked citation later in the same element has its anchor shifted in the same step. Citations already in the book are
+not re-rendered when a new one changes their numbering or position; that is Refresh (#394).
+
+`CitationStyles.For` resolves the style. Until the project style settings (#392) exist it returns the bundled BookProof author-date
+style (`References/Csl/Styles/bookproof-author-date.csl`) for a library without a style and refuses a library that names another
+style instead of rendering with the wrong one. Note styles render their citation at the caret like an in-text style; placing it
+in a generated footnote is not implemented.
+
 ## Export contract
 
 Citation metadata is project-only. An exported EPUB contains the citation, note and bibliography text as ordinary
@@ -112,5 +135,5 @@ entities or a resolver. The bundled locales are the unmodified CSL files for en-
 (CC BY-SA 3.0, see THIRD-PARTY-NOTICES.md); another language falls back to en-US with a finding unless the caller
 supplies its locale file. `CslItemData.FromBibliographic` and `CslCluster.FromOccurrence` render the project's own
 records; their offline snapshot holds no page, volume or publisher, so styles render those parts empty until the
-snapshot carries them. Ordering clusters by spine position, storing generated text and choosing the project style
-belong to the References commands (#392–#394).
+snapshot carries them. Choosing the project style and refreshing generated text belong to #392 and #394; Add citation (#388) orders clusters by spine
+position and stores the generated text.

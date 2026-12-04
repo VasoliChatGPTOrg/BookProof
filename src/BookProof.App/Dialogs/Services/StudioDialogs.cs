@@ -61,6 +61,9 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
     public Task<AccessibilityFinding?> AccessibilityFindingsAsync( Window owner, IReadOnlyList<AccessibilityFinding> findings )
         => new Vipl.BookProof.App.Dialogs.Validation.AccessibilityFindingsDialog( findings ).ShowDialog<AccessibilityFinding?>( owner );
 
+    public Task<Vipl.BookProof.App.Dialogs.References.CitationInsertChoice?> CitationInsertAsync( Window owner, CitationInsertionContext context )
+        => new Vipl.BookProof.App.Dialogs.References.CitationInsertDialog( context ).ShowDialog<Vipl.BookProof.App.Dialogs.References.CitationInsertChoice?>( owner );
+
     public Task<CitationItem[]?> CitationLinkAsync( Window owner, CitationLinkTarget target, IReadOnlyList<BibliographicItem> records )
         => new Vipl.BookProof.App.Dialogs.References.CitationLinkDialog( target, records ).ShowDialog<CitationItem[]?>( owner );
 

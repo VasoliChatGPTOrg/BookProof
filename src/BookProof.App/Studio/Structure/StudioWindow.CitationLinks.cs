@@ -9,8 +9,37 @@ public sealed partial class StudioWindow
         return DescribeContentAsync( input, work, ( source, anchor, active, ct ) => describe( revision, path, source, anchor, active, ct ) );
     }
 
-    private string? LinkCitationUnavailable() => ContentEditingUnavailable() ??
+    /// <summary>Why the citation commands that choose library records are unavailable: no editable selection, or an empty library.</summary>
+    private string? CitationRecordsUnavailable() => ContentEditingUnavailable() ??
         ( Session.Project.Citations.Items.IsEmpty ? UiText.ImportABibliographicLibraryFirst : null );
+
+    /// <summary>
+    /// Adds a citation rendered from records the reader chooses at the actual caret of the Code or Design editor, keeping selected text
+    /// unless the reader explicitly replaces it, as one Undo step. The dialog previews the rendering at that position; cancelling, or a
+    /// caret, draft or library that changed while it was open, changes nothing.
+    /// </summary>
+    private Task AddCitationAsync() => RunContentDialogAsync( "add-citation",
+        async ( context, work ) =>
+    {
+        var input = context.Selection;
+        var range = ContentTextRange( input );
+        var library = Session.Project.Citations;
+        var style = CitationStyles.For( library );
+        var ( revision, path, source ) = ( input.Source.Book, input.Source.Buffer.Path, input.Source.Text );
+        var target = await Task.Run( () => CitationInsertion.Describe( library, revision, style, path, source, range.Anchor, range.Active, work.Token ), work.Token );
+        if ( !Current() || await Dialogs.CitationInsertAsync( this, target ) is not { } choice )
+            return;
+        if ( !Current() )
+        {
+            GlobalStatus.Text = UiText.CitationInsertionContextChanged;
+            return;
+        }
+
+        var result = await Session.InsertCitationAsync( input.Source.Buffer, range.Anchor, range.Active, choice.Placement, choice.Items, library, style, work.Token );
+        await ShowContentTransactionAsync( input, result, UiText.Format( UiText.CitationInserted, Session.Project.Citations.Occurrences[ ^ 1 ].Anchor.Text, path ) );
+
+        bool Current() => work.IsCurrent && CurrentContentDialog( context ) && ReferenceEquals( Session.Project.Citations, library );
+    } );
 
     /// <summary>
     /// Links the selected printed or OCR citation text to records the reader chooses explicitly. The visible text stays as it is; a block

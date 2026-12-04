@@ -1955,6 +1955,24 @@ POSLE
   <data name="CitationAlreadyLinked" xml:space="preserve">
     <value>Ovaj tekst je već povezan sa istim zapisima.</value>
   </data>
+  <data name="CitationCaretRequired" xml:space="preserve">
+    <value>Postavite kursor u tekst pasusa ili drugog tekstualnog bloka, izvan oznake ili veze, da biste dodali citat.</value>
+  </data>
+  <data name="CitationInsideCitation" xml:space="preserve">
+    <value>Kursor je unutar teksta drugog citata. Postavite ga ispred ili iza tog citata.</value>
+  </data>
+  <data name="CitationReplacementRefused" xml:space="preserve">
+    <value>Može se zameniti samo izbor unutar jednog pasusa koji sadrži cele linijske elemente bez ID-a i nijedan tekst citata. Umesto toga dodajte citat na mestu kursora.</value>
+  </data>
+  <data name="CitationRendersNoText" xml:space="preserve">
+    <value>Stil citiranja za ove zapise ne daje nikakav tekst. Izaberite druge zapise ili dopunite njihove metapodatke.</value>
+  </data>
+  <data name="ActiveProfileDisallowsCitation" xml:space="preserve">
+    <value>Aktivni profil validacije ne dozvoljava element span i atribut ID koji su potrebni citatu.</value>
+  </data>
+  <data name="CitationStyleUnavailable" xml:space="preserve">
+    <value>Stil citiranja projekta „{0}“ nije dostupan. Izaberite stil u podešavanjima citiranja projekta.</value>
+  </data>
   <data name="DuplicateIdRule" xml:space="preserve">
     <value>Ponovljen ID</value>
   </data>

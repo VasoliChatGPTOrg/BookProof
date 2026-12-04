@@ -8061,6 +8061,36 @@ Suggestion: {4}</value>
   <data name="CitationEdited" xml:space="preserve">
     <value>Updated “{0}” to cite {1} record(s); the text is unchanged.</value>
   </data>
+  <data name="CitationInsertionPoint" xml:space="preserve">
+    <value>At the caret in {0}. The citation is rendered in the language “{1}” of its text.</value>
+  </data>
+  <data name="CitationSelectedText" xml:space="preserve">
+    <value>Selected text: “{0}”</value>
+  </data>
+  <data name="CitationPlacement" xml:space="preserve">
+    <value>Selected text</value>
+  </data>
+  <data name="CitationKeepSelection" xml:space="preserve">
+    <value>Keep it and add the citation at the caret</value>
+  </data>
+  <data name="CitationReplaceSelection" xml:space="preserve">
+    <value>Replace it with the citation</value>
+  </data>
+  <data name="CitationPreview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="CitationPreviewEmpty" xml:space="preserve">
+    <value>Add a record to see the citation.</value>
+  </data>
+  <data name="InsertCitation" xml:space="preserve">
+    <value>Insert</value>
+  </data>
+  <data name="CitationInsertionContextChanged" xml:space="preserve">
+    <value>The caret, draft or library changed while the citation was being composed. Nothing was inserted; add it again.</value>
+  </data>
+  <data name="CitationInserted" xml:space="preserve">
+    <value>Inserted the citation “{0}” in {1}.</value>
+  </data>
   <data name="RibbonAccessibilityAudit" xml:space="preserve">
     <value>Accessibility audit</value>
   </data>

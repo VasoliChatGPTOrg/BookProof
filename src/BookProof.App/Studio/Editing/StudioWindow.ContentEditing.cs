@@ -81,6 +81,7 @@ public sealed partial class StudioWindow
                 "insert-endnote",
                 "insert-cross-reference",
                 "insert-index-entry",
+                "add-citation",
                 "link-citation",
                 "unlink-citations",
                 "edit-citation",

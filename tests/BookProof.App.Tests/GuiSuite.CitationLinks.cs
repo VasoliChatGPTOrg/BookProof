@@ -23,14 +23,20 @@ internal sealed partial class GuiSuite
         var opened = OpenSourceSelection( CitationLinkSource, "(<em>", "(<em>Kant</em>, 1790)".Length );
         if ( withRecords )
         {
-            opened.Studio.Session.ChangeCitations( opened.Studio.Session.Project.Citations, new()
-            {
-                Items = [ .. CitationLinkRecords ]
-            } );
-            opened.Studio.Session.MarkSaved();
+            GiveCitationRecords( opened.Studio );
         }
 
         return opened;
+    }
+
+    /// <summary>Puts both Kant editions into the project library as a saved state, as an import followed by Save leaves it.</summary>
+    private static void GiveCitationRecords( StudioWindow studio )
+    {
+        studio.Session.ChangeCitations( studio.Session.Project.Citations, new()
+        {
+            Items = [ .. CitationLinkRecords ]
+        } );
+        studio.Session.MarkSaved();
     }
 
     private void CitationLinkChecks()

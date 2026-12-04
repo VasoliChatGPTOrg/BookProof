@@ -367,7 +367,8 @@ public sealed partial class StudioWindow
         RegisterSynchronizationCommands();
         _commandRouter.Register( "licenses", () => ShowLicensesAsync() );
         _commandRouter.Register( "import-references", ImportReferencesAsync, () => OperatingSystem.IsBrowser() ? UiText.ReferenceImportDesktopOnly : null );
-        _commandRouter.Register( "link-citation", LinkExistingCitationAsync, LinkCitationUnavailable );
+        _commandRouter.Register( "add-citation", AddCitationAsync, CitationRecordsUnavailable );
+        _commandRouter.Register( "link-citation", LinkExistingCitationAsync, CitationRecordsUnavailable );
         _commandRouter.Register( "unlink-citations", UnlinkCitationsAsync, UnlinkCitationsUnavailable );
         _commandRouter.Register( "edit-citation", EditCitationAsync, EditCitationUnavailable );
         _commandRouter.Register( "citation-library", BrowseZoteroLibraryAsync, ZoteroLibraryUnavailable );

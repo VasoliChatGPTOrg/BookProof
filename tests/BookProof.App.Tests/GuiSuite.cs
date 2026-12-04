@@ -203,6 +203,7 @@ internal sealed partial class GuiSuite : IDisposable
         LanguageProofingChecks();
         BookmarkPanelChecks();
         CitationLinkChecks();
+        CitationInsertionChecks();
         AccessibilityAuditChecks();
         SourceLintChecks();
         ReadingAnnotationChecks();

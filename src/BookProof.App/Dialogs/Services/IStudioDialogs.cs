@@ -69,6 +69,9 @@ internal interface IStudioDialogs
 
     Task<AccessibilityFinding?> AccessibilityFindingsAsync( Window owner, IReadOnlyList<AccessibilityFinding> findings );
 
+    /// <summary>The records and placement of a new citation at the described position, or null when cancelled.</summary>
+    Task<Vipl.BookProof.App.Dialogs.References.CitationInsertChoice?> CitationInsertAsync( Window owner, CitationInsertionContext context );
+
     Task<CitationItem[]?> CitationLinkAsync( Window owner, CitationLinkTarget target, IReadOnlyList<BibliographicItem> records );
 
     Task<CitationItem[]?> CitationEditAsync( Window owner, CitationOccurrence occurrence, IReadOnlyList<BibliographicItem> records );

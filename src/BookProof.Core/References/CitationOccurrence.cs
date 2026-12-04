@@ -5,8 +5,8 @@ public enum CitationOwnership
     LinkedExisting = 1,
 
     /// <summary>
-    /// Citation text written by a citation command. No command writes it yet, but the project format defines it
-    /// (docs/design/citation-model.md) and <see cref="CitationLibrary"/> validation accepts it from saved projects.
+    /// Citation text written by a citation command: Add citation (#388) inserts it in its own element, which the anchor names
+    /// (docs/design/citation-model.md).
     /// </summary>
     Generated = 2
 }
