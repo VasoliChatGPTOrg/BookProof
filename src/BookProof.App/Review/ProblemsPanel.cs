@@ -110,7 +110,7 @@ internal sealed class ProblemsPanel : ToolPanel
         };
     }
 
-    private static Control ProblemRow( InspectionRow row, Func<string, string?, Control> glyph )
+    private static StackPanel ProblemRow( InspectionRow row, Func<string, string?, Control> glyph )
     {
         var ( label, icon, tone ) = row.Level switch
         {

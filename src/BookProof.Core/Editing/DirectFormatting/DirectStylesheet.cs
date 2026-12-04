@@ -6,7 +6,7 @@ using System.Text.RegularExpressions;
 namespace Vipl.BookProof.Core;
 
 /// <summary>One persistent author-CSS layer for selected content; it never writes named or imported stylesheets.</summary>
-internal sealed class DirectStylesheet( string path, DirectStyleCatalog catalog )
+internal sealed partial class DirectStylesheet( string path, DirectStyleCatalog catalog )
 {
     private const string Header = "/* BookProof direct formatting v1\n";
     private const string StylesheetStem = "Styles/bookproof-overrides";
@@ -223,9 +223,12 @@ internal sealed class DirectStylesheet( string path, DirectStyleCatalog catalog 
         return null;
     }
 
+    [ GeneratedRegex( "^bp-d-[0-9a-f]{8}-$", RegexOptions.CultureInvariant ) ]
+    private static partial Regex ClassNamespace();
+
     private static DirectStyleCatalog Normalize( DirectStyleCatalog value, string path )
     {
-        if ( value.Namespace is not { } classNamespace || !Regex.IsMatch( classNamespace, "^bp-d-[0-9a-f]{8}-$", RegexOptions.CultureInvariant ) || value.NextClassId < 1 || value.Styles.IsDefault ||
+        if ( value.Namespace is not { } classNamespace || !ClassNamespace().IsMatch( classNamespace ) || value.NextClassId < 1 || value.Styles.IsDefault ||
             SavedEntries.HasNullEntry( value.Styles ) || value.Styles.Any( style => string.IsNullOrEmpty( style.ClassName ) ) )
         {
             throw new InvalidDataException( ErrorText.Format( ErrorText.DirectStylesheetDamaged, path ) );

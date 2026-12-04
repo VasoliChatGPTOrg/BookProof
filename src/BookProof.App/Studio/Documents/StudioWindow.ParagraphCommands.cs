@@ -54,7 +54,7 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>The Inspector's language of the inspected element, with the command that changes it.</summary>
-    private Control ParagraphLanguageField() => Row( Named( "StudioParagraphLanguage", _paragraphLanguageControl ), Cmd( "element-language", UiText.ChangeLanguage, "typography" ) );
+    private StackPanel ParagraphLanguageField() => Row( Named( "StudioParagraphLanguage", _paragraphLanguageControl ), Cmd( "element-language", UiText.ChangeLanguage, "typography" ) );
 
     /// <summary>
     /// Applies a paragraph change to the paragraphs the selection covers, or the inspected one, as one undoable transaction, and

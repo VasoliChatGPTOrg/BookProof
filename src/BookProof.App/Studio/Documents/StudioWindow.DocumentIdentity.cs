@@ -102,7 +102,7 @@ public sealed partial class StudioWindow
         return button;
     }
 
-    private Control SourcePane( SourcePaneKind kind, string title, string filename, Control content, BookSide? bookSide = null, string? role = null )
+    private Border SourcePane( SourcePaneKind kind, string title, string filename, Control content, BookSide? bookSide = null, string? role = null )
     {
         var icon = Glyph( kind switch
         {
@@ -243,7 +243,7 @@ public sealed partial class StudioWindow
         return tab;
     }
 
-    private static IDataTemplate TreeChromeHeader( TreeView tree, int depth ) => new FuncDataTemplate<string?>( ( value, _ ) =>
+    private static FuncDataTemplate<string?> TreeChromeHeader( TreeView tree, int depth ) => new FuncDataTemplate<string?>( ( value, _ ) =>
     {
         var label = ChromeText( value ?? "" );
         label.Bind( TextBlock.MaxWidthProperty,

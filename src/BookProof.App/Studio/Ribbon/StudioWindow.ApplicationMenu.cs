@@ -22,7 +22,7 @@ public sealed partial class StudioWindow
         ( UiText.Workspace, [ ( "mode-compare", UiText.RibbonStartComparison ) ] )
     ];
 
-    private Control HeaderQuickAccess()
+    private StackPanel HeaderQuickAccess()
     {
         var trigger = Named( "StudioApplicationMenu", Cmd( "application-menu", UiText.ApplicationMenu ) );
         trigger.Content = Row( _ribbon.Mark, Glyph( "chevron-down" ) );

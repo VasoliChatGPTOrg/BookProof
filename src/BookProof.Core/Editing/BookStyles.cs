@@ -46,8 +46,20 @@ public sealed record NamedStyle( string Id, string Name, string? Tag, string Cla
 public sealed record UnusedStyles( ImmutableArray<NamedStyle> Styles, ImmutableArray<string> UncertainResources );
 
 /// <summary>Named styles have one reusable class and one rule in a registered EPUB stylesheet.</summary>
-public static class BookStyles
+public static partial class BookStyles
 {
+    [ GeneratedRegex( @"^-?(?:\d+(?:\.\d+)?|\.\d+)(?:em|rem|pt|px|%)$", RegexOptions.CultureInvariant ) ]
+    private static partial Regex CssLength();
+
+    [ GeneratedRegex( "^(?:[\\p{L}_][\\p{L}\\p{N}_ -]*|'[\\p{L}\\p{N}_ -]+'|\"[\\p{L}\\p{N}_ -]+\")(?:\\s*,\\s*(?:[\\p{L}_][\\p{L}\\p{N}_ -]*|'[\\p{L}\\p{N}_ -]+'|\"[\\p{L}\\p{N}_ -]+\"))*$" ) ]
+    private static partial Regex FontFamilyList();
+
+    [ GeneratedRegex( "^[1-9]00$" ) ]
+    private static partial Regex NumericFontWeight();
+
+    [ GeneratedRegex( "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$" ) ]
+    private static partial Regex HexColor();
+
     public const string BodyId = "body";
     public const string QuoteId = "quote";
     private const string SubtitleId = "subtitle";
@@ -188,19 +200,19 @@ public static class BookStyles
         foreach ( var ( property, raw ) in style.Properties )
         {
             var value = raw.Trim();
-            var length = Regex.IsMatch( value, @"^-?(?:\d+(?:\.\d+)?|\.\d+)(?:em|rem|pt|px|%)$", RegexOptions.CultureInvariant ) || value == "0";
+            var length = CssLength().IsMatch( value ) || value == "0";
             var positiveLength = length && !value.StartsWith( '-' );
             var valid = property switch
             {
-                CssProperties.FontFamily => Regex.IsMatch( value, "^(?:[\\p{L}_][\\p{L}\\p{N}_ -]*|'[\\p{L}\\p{N}_ -]+'|\"[\\p{L}\\p{N}_ -]+\")(?:\\s*,\\s*(?:[\\p{L}_][\\p{L}\\p{N}_ -]*|'[\\p{L}\\p{N}_ -]+'|\"[\\p{L}\\p{N}_ -]+\"))*$" ),
+                CssProperties.FontFamily => FontFamilyList().IsMatch( value ),
                 CssProperties.FontSize => positiveLength && value != "0",
-                CssProperties.FontWeight => value is "normal" or "bold" || Regex.IsMatch( value, "^[1-9]00$" ),
+                CssProperties.FontWeight => value is "normal" or "bold" || NumericFontWeight().IsMatch( value ),
                 CssProperties.FontStyle => value is "normal" or "italic" or "oblique",
                 CssProperties.FontVariantCaps => value is "normal" or "small-caps",
                 CssProperties.TextDecoration => value is "none" or "underline" or "line-through" or "underline line-through",
                 CssProperties.TextAlign => value is "left" or "center" or "right" or "justify" or "start" or "end",
                 CssProperties.Color when value == "inherit" => true,
-                CssProperties.Color or CssProperties.BackgroundColor => Regex.IsMatch( value, "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$" ) || value is "transparent" or "black" or "white",
+                CssProperties.Color or CssProperties.BackgroundColor => HexColor().IsMatch( value ) || value is "transparent" or "black" or "white",
                 CssProperties.LineHeight => positiveLength || value == "normal" || decimal.TryParse( value, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var number ) && number > 0,
                 CssProperties.TextIndent => length,
                 CssProperties.MarginTop or CssProperties.MarginBottom or CssProperties.MarginLeft or CssProperties.MarginRight => positiveLength,

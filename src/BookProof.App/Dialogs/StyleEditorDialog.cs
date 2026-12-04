@@ -234,7 +234,7 @@ internal sealed class StyleEditorDialog : StudioDialog
     }
 
     /// <summary>The font family as text, with a list of the book's own, the generic and the installed families beside it.</summary>
-    private Control FontField( string label )
+    private Grid FontField( string label )
     {
         var field = Value( CssProperties.FontFamily, "Georgia, serif" );
         var choices = FontCatalog.Choices( _context.Book );
@@ -269,7 +269,7 @@ internal sealed class StyleEditorDialog : StudioDialog
     }
 
     /// <summary>A value with a unit, with buttons that step it and keep the unit the author wrote.</summary>
-    private Control Stepped( string property, string placeholder, string label, Func<string?, bool, string> step )
+    private Grid Stepped( string property, string placeholder, string label, Func<string?, bool, string> step )
     {
         var field = Value( property, placeholder );
         Button Step( bool larger )
@@ -287,7 +287,7 @@ internal sealed class StyleEditorDialog : StudioDialog
         Stepped( property, placeholder, label, ( value, larger ) => CssLengthSteps.Step( value, placeholder, larger, minimum ) );
 
     /// <summary>A color as text, with a swatch of the value in use that opens a palette and the choice to inherit.</summary>
-    private Control ColorField( string property, string placeholder, string label )
+    private Grid ColorField( string property, string placeholder, string label )
     {
         var field = Value( property, placeholder );
         var sample = new Border
@@ -372,7 +372,7 @@ internal sealed class StyleEditorDialog : StudioDialog
         }
     }
 
-    private Control Options( string property, params string[] options )
+    private ComboBox Options( string property, params string[] options )
     {
         var field = Value( property, options[ 0 ] );
         OptionalChoice[] choices = [ new( null, UiText.Inherit ), .. options.Select( option => new OptionalChoice( option, UiText.Inherit ) ) ];

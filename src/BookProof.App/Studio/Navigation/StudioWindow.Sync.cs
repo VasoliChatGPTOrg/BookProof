@@ -69,7 +69,7 @@ public sealed partial class StudioWindow
         }
     }
 
-    private Control SyncControl()
+    private Button SyncControl()
     {
         var button = EditorModeButton( "sync", UiText.Sync );
         var menu = new ContextMenu
@@ -89,7 +89,7 @@ public sealed partial class StudioWindow
     /// is highlighted while synchronization is locked; the options button opens the synchronization menu. The divider stays
     /// draggable above and below the control.
     /// </summary>
-    private Control DividerSyncControl( bool textPair )
+    private Border DividerSyncControl( bool textPair )
     {
         var sync = DividerSyncButton( "sync", UiText.SyncNow, "studio-divider-sync-now" );
         sync.Click += ( _, _ ) => StartCommand( "sync-now" );

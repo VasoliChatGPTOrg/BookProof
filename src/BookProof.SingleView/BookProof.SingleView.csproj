@@ -2,6 +2,8 @@
   <!-- The application's own sources compiled for platforms without native windows (browser, Android, iOS).
        SingleViewWindow.cs supplies the window type; everything else is the desktop application's code. -->
   <PropertyGroup>
+    <!-- Generated P/Invoke marshalling (LibraryImport, Pdf/PdfTextReader.cs) emits unsafe code. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <!-- net11.0 serves the mobile heads and the headless checks; the browser build compiles against the browser assets of
          the PDF renderer, whose platform annotations differ. -->
     <TargetFramework />

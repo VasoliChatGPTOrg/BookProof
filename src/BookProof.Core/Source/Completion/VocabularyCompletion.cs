@@ -8,14 +8,13 @@ namespace Vipl.BookProof.Core;
 /// and the <c>epub:type</c> terms of a content document. Names come from <see cref="XmlVocabulary"/>, references from
 /// the book and the draft being edited.
 /// </summary>
-internal static class VocabularyCompletion
+internal static partial class VocabularyCompletion
 {
     private const string TypeAttribute = "type";
-    private static readonly TimeSpan MatchTimeout = TimeSpan.FromSeconds( 2 );
 
-    private static readonly Regex ManifestItemId = new( @"<(?:[\p{L}_][\p{L}\p{N}_.\-]*:)?item\s[^<>]*?\bid\s*=\s*(?:""(?<id>[^""]*)""|'(?<id>[^']*)')",
-        RegexOptions.CultureInvariant,
-        MatchTimeout );
+    [ GeneratedRegex( @"<(?:[\p{L}_][\p{L}\p{N}_.\-]*:)?item\s[^<>]*?\bid\s*=\s*(?:""(?<id>[^""]*)""|'(?<id>[^']*)')", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: SourceCompletion.MatchTimeoutMilliseconds ) ]
+    private static partial Regex ManifestItemId();
+
 
     /// <summary>
     /// The vocabulary <paramref name="element"/> belongs to by its namespace; an undeclared root element takes the
@@ -84,7 +83,7 @@ internal static class VocabularyCompletion
     }
 
     /// <summary>The IDs of the manifest items in the package source as it is being edited.</summary>
-    private static IEnumerable<string> ManifestIds( string source ) => ManifestItemId.Matches( source )
+    private static IEnumerable<string> ManifestIds( string source ) => ManifestItemId().Matches( source )
         .Select( match => System.Net.WebUtility.HtmlDecode( match.Groups[ "id" ].Value ) )
         .Where( id => id.Length > 0 );
 

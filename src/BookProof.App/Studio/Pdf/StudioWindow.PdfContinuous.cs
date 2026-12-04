@@ -17,7 +17,7 @@ public sealed partial class StudioWindow
         return [ .. PdfRasterizer.PageSizes( pdf.ToArray() ).Select( size => size * scale ) ];
     }
 
-    private Control LivePdfContinuous()
+    private ScrollViewer LivePdfContinuous()
     {
         _livePdfImage = null;
         _livePdfViewport = null;

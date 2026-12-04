@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using Avalonia.Input;
 using Vipl.BookProof.App.Workspace;
 
@@ -5,6 +6,11 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    [ GeneratedRegex( "<(b|strong|span)[^>]*>Plai" ) ]
+    private static partial Regex BoldPlainText();
+
+    // Issue #367: the Design text menu offers the ribbon's own commands for the clicked target, including table actions
+    // only inside a table.
     private void DesignTextContextMenu() => Test( "The Design text menu offers the ribbon's own commands for the clicked target and hides table actions outside a table",
         () =>
     {
@@ -52,7 +58,7 @@ internal sealed partial class GuiSuite
         Pump( studio.CommandTask );
         Settle( studio );
         var draft = studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft;
-        Check( draft != source && draft.Contains( "Cell text", StringComparison.Ordinal ) && System.Text.RegularExpressions.Regex.IsMatch( draft, "<(b|strong|span)[^>]*>Plai" ), "Bold from the menu did not format the selected text: " + studio.GlobalStatus.Text );
+        Check( draft != source && draft.Contains( "Cell text", StringComparison.Ordinal ) && BoldPlainText().IsMatch( draft ), "Bold from the menu did not format the selected text: " + studio.GlobalStatus.Text );
         Execute( studio, "undo" );
         Settle( studio );
 

@@ -263,7 +263,7 @@ public sealed partial class StudioWindow
         ClearResourceInspection();
         if ( !WorkspaceState.IsTextResource( book, path ) )
         {
-            path = State.ResourceFor( side, book ) ?? book.Documents.First().Path;
+            path = State.ResourceFor( side, book ) ?? book.Documents[ 0 ].Path;
         }
 
         if ( book.FindDocument( path ) is null )

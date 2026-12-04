@@ -126,7 +126,7 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
         }
     }
 
-    private Control Table( IElement table )
+    private Grid Table( IElement table )
     {
         var rows = table.QuerySelectorAll( HtmlTags.TableRow )
             .Where( row => ReferenceEquals( row.Ancestors<IElement>().FirstOrDefault( ancestor => ancestor.LocalName == HtmlTags.Table ), table ) )
@@ -186,7 +186,7 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
         return !CssProperties.HidesContent( css.GetValueOrDefault( CssProperties.Display ), css.GetValueOrDefault( CssProperties.Visibility ) );
     }
 
-    private Control Image( IElement element, bool inlineSvg = false )
+    private Button Image( IElement element, bool inlineSvg = false )
     {
         var source = element.GetAttribute( MarkupAttributes.Src )?.Trim() ?? "";
         var alt = element.GetAttribute( MarkupAttributes.Alt ) ??
@@ -296,7 +296,7 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
         return label;
     }
 
-    private Control Fallback( IElement element, string message )
+    private Border Fallback( IElement element, string message )
     {
         var location = new DocumentLocation( document.Buffer.Side, document.Buffer.Path, element.Id );
         var action = new Button

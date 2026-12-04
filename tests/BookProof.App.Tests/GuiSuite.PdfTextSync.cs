@@ -1,14 +1,20 @@
+using System.Text.RegularExpressions;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    [ GeneratedRegex( "<a role=\"doc-pagebreak\"[^>]*></a>" ) ]
+    private static partial Regex PageBreakMarker();
+
     private void PdfTextSyncChecks()
     {
+        // Issue #224: a scan follows a book without printed page markers by its text layer, and the book follows the scan.
         Test( "A scan synchronizes by its text layer with a book that has no printed page markers, in both directions",
             () =>
         {
             var original = Sample( "original.html" );
-            var markerless = System.Text.RegularExpressions.Regex.Replace( original.GetDocumentSource( "original.html" ), "<a role=\"doc-pagebreak\"[^>]*></a>", "" );
+            var markerless = PageBreakMarker().Replace( original.GetDocumentSource( "original.html" ), "" );
             Pump( original.ReplaceDocumentSourceAsync( "original.html", markerless ) );
             var studio = OpenBooks( original, Sample( "revision.epub" ) );
             Pump( studio.LoadLivePdfAsync( SampleBytes( "source.pdf" ), "source.pdf" ) );

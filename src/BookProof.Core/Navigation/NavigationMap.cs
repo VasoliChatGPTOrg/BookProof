@@ -247,7 +247,7 @@ public sealed partial class NavigationMap : IDisposable
         var segments = projection.Segments;
         var segment = ( preferPrevious ? segments.LastOrDefault( s => s.Start < offset && offset <= s.Start + s.Length ) : null )
             ?? segments.FirstOrDefault( s => s.Start <= offset && offset < s.Start + s.Length )
-            ?? segments.FirstOrDefault( s => s.Start >= offset ) ?? segments.LastOrDefault();
+            ?? segments.FirstOrDefault( s => s.Start >= offset ) ?? ( segments is [ .., var last ] ? last : null );
         if ( segment is null || !source.Models.TryGetValue( segment.Document.Path, out var model ) )
             return null;
         var blocks = ReferenceEquals( segment.Document.Dom, model.Document )

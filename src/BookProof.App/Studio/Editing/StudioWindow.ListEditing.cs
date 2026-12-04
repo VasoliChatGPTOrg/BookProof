@@ -6,7 +6,7 @@ public sealed partial class StudioWindow
 {
     private static readonly ImmutableArray<string> ListCommandIds = [ "list", "ordered-list", "indent-list", "outdent-list" ];
 
-    private Control ListEditingControls() => Row(
+    private StackPanel ListEditingControls() => Row(
         IconCommand( "list", UiText.BulletedList, "list", checkable: true ),
         IconCommand( "ordered-list", UiText.NumberedList, "ordered-list", checkable: true ),
         IconCommand( "indent-list", UiText.IndentListItems, "indent" ),

@@ -197,7 +197,7 @@ public sealed partial class StudioWindow
     /// The expanded style gallery: every style as a whole card, grouped as paragraph and character styles, and the style
     /// actions as a list below. Hovering previews, a click applies and closes.
     /// </summary>
-    private Control ExpandedStyles( IReadOnlyList<NamedStyle> styles, Flyout flyout )
+    private ScrollViewer ExpandedStyles( IReadOnlyList<NamedStyle> styles, Flyout flyout )
     {
         var panel = GalleryPanel( UiText.Styles, flyout );
         foreach ( var group in styles.GroupBy( style => style.Tag is null || HtmlGrammar.StyleBlocks.Contains( style.Tag ) ) )
@@ -264,13 +264,13 @@ public sealed partial class StudioWindow
         return button;
     }
 
-    private Control BuildDesignGallery()
+    private ContentControl BuildDesignGallery()
     {
         RefreshDesignGallery();
         return _designGallery;
     }
 
-    private IReadOnlyList<BookTheme> DesignCatalog() => Session.Project.After is { } book ? BookThemes.Catalog( book ) : BookThemes.Presets;
+    private ImmutableArray<BookTheme> DesignCatalog() => Session.Project.After is { } book ? BookThemes.Catalog( book ) : BookThemes.Presets;
 
     private void RefreshDesignGallery()
     {
@@ -376,7 +376,7 @@ public sealed partial class StudioWindow
         ( nameof( UiText.BookPaletteSandstone ), [ "#f7edda", "#493d2f", "#765329", "#a17040", "#82531c" ] )
     ];
 
-    private Control BookColorsGallery()
+    private Button BookColorsGallery()
     {
         var list = new StackPanel();
         var flyout = new Flyout

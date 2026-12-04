@@ -10,6 +10,9 @@ namespace Vipl.BookProof.Core;
 
 public sealed partial class Book
 {
+    [ GeneratedRegex( "(?:encoding\\s*=\\s*['\"]|charset\\s*=\\s*['\"]?)([a-zA-Z0-9_-]+)", RegexOptions.IgnoreCase ) ]
+    private static partial Regex DeclaredEncoding();
+
     /// <summary>Encoding declarations are read from the start of a file only.</summary>
     private const int EncodingDeclarationWindow = 4096;
 
@@ -50,7 +53,7 @@ public sealed partial class Book
         _importWarnings.AddRange( warnings );
     }
 
-    public string Title => Metadata.FirstOrDefault( x => x.Name == "title" )?.Value ?? Documents.FirstOrDefault()?.Title ?? Name;
+    public string Title => Metadata.FirstOrDefault( x => x.Name == "title" )?.Value ?? ( Documents is [ var first, .. ] ? first.Title : Name );
 
     public string? PackagePath { get; private set; }
 
@@ -171,7 +174,7 @@ public sealed partial class Book
     {
         Encoding.RegisterProvider( CodePagesEncodingProvider.Instance );
         var header = Encoding.Latin1.GetString( bytes.AsSpan( 0, Math.Min( EncodingDeclarationWindow, bytes.Length ) ) );
-        var declaration = Regex.Match( header, "(?:encoding\\s*=\\s*['\"]|charset\\s*=\\s*['\"]?)([a-zA-Z0-9_-]+)", RegexOptions.IgnoreCase );
+        var declaration = DeclaredEncoding().Match( header );
         var encoding = declaration.Success ? Encoding.GetEncoding( declaration.Groups[ 1 ].Value, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback ) : new UTF8Encoding( false, true );
         return new StreamReader( new MemoryStream( bytes ), encoding, true );
     }

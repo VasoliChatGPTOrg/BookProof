@@ -126,7 +126,7 @@ internal sealed class SourceComparisonDialog : StudioDialog
         return [ .. rows ];
     }
 
-    private static Control SideBySideRow( SourceComparisonRow row )
+    private static Grid SideBySideRow( SourceComparisonRow row )
     {
         var grid = new Grid
         {
@@ -139,7 +139,7 @@ internal sealed class SourceComparisonDialog : StudioDialog
         return grid;
     }
 
-    private static Control InlineRow( SourceComparisonRow row )
+    private static Grid InlineRow( SourceComparisonRow row )
     {
         var line = row.Before ?? row.After!;
         var grid = new Grid
@@ -159,7 +159,7 @@ internal sealed class SourceComparisonDialog : StudioDialog
     };
 
     /// <summary>A source line marked as removed or added when it differs; the marker is text, not only color.</summary>
-    private static Control Line( SourceDiffLine? line, SourceLineKind changed )
+    private static Border Line( SourceDiffLine? line, SourceLineKind changed )
     {
         var marked = line is not null && line.Kind == changed && changed != SourceLineKind.Same;
         var marker = !marked ? "  " : changed == SourceLineKind.Removed ? UiText.RemovedLineMarker : UiText.AddedLineMarker;

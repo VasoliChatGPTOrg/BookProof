@@ -14,7 +14,7 @@ public sealed partial class StudioWindow
             return;
         var model = SourceLocationModel( buffer );
         var view = State.ViewFor( buffer.Side, buffer.Path );
-        var here = NoteReferences( model.Blocks.FirstOrDefault()?.Owner )
+        var here = NoteReferences( model.Blocks is [ var first, .. ] ? first.Owner : null )
             .Select( reference => ( Reference: reference, Offset: model.CurrentSourceOffset( reference ) ) )
             .Where( entry => entry.Offset is not null )
             .OrderBy( entry => entry.Offset )

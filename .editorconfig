@@ -99,6 +99,17 @@ dotnet_diagnostic.CA1310.severity = warning
 dotnet_diagnostic.CA1311.severity = warning
 dotnet_diagnostic.CA1862.severity = warning
 
+# Concrete types (TD-57): private builders return the control they create, but CA1859 would also replace the read-only
+# parameters, fields and results that the repository prefers (IReadOnlyList<T>, IReadOnlySet<T>, IReadOnlyDictionary,
+# IEnumerable<T>, IBrush) with a mutable type that happens to implement them; TD-39 classed it as a local note. CA1863
+# would cache a CompositeFormat for a catalog template, whose text changes with the interface language.
+dotnet_diagnostic.CA1859.severity = none
+dotnet_diagnostic.CA1863.severity = none
+
+# The generators target netstandard2.0, which has no GeneratedRegexAttribute (TD-57).
+[src/BookProof.Generators/**.cs]
+dotnet_diagnostic.SYSLIB1045.severity = none
+
 # Core keeps one Vipl.BookProof.Core namespace across its responsibility folders (docs/ARCHITECTURE-REVIEW.md), so its
 # folders are not namespace providers; the App's module namespaces follow its folders and stay checked (TD-46).
 [src/BookProof.Core/**.cs]

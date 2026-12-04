@@ -12,7 +12,7 @@ public sealed partial class StudioWindow
 {
     private Button[] _compactingActions = [];
 
-    private Control BuildRibbon()
+    private TabControl BuildRibbon()
     {
         Ribbon.VerticalAlignment = VerticalAlignment.Top;
         Ribbon.ZIndex = 1;
@@ -77,7 +77,7 @@ public sealed partial class StudioWindow
         return actions;
     }
 
-    private Control BuildStyleGallery() => _ribbon.Gallery;
+    private ContentControl BuildStyleGallery() => _ribbon.Gallery;
 
     private Button IconCommand( string id, string label, string icon, string surface = "studio-icon-command", bool checkable = false )
     {

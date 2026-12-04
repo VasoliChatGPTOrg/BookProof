@@ -138,35 +138,36 @@ internal static partial class PdfTextReader
         return new( characters );
     }
 
-    private static class NativeMethods
+    /// <summary>PDFium text imports; their marshalling is generated at compile time.</summary>
+    private static partial class NativeMethods
     {
         private const string Library = "pdfium";
 
-        [ DllImport( Library, ExactSpelling = true ) ]
-        internal static extern nint FPDF_LoadMemDocument( nint data, int size, nint password );
+        [ LibraryImport( Library ) ]
+        internal static partial nint FPDF_LoadMemDocument( nint data, int size, nint password );
 
-        [ DllImport( Library, ExactSpelling = true ) ]
-        internal static extern int FPDF_GetPageCount( nint document );
+        [ LibraryImport( Library ) ]
+        internal static partial int FPDF_GetPageCount( nint document );
 
-        [ DllImport( Library, ExactSpelling = true ) ]
-        internal static extern void FPDF_CloseDocument( nint document );
+        [ LibraryImport( Library ) ]
+        internal static partial void FPDF_CloseDocument( nint document );
 
-        [ DllImport( Library, ExactSpelling = true ) ]
-        internal static extern nint FPDF_LoadPage( nint document, int index );
+        [ LibraryImport( Library ) ]
+        internal static partial nint FPDF_LoadPage( nint document, int index );
 
-        [ DllImport( Library, ExactSpelling = true ) ]
-        internal static extern void FPDF_ClosePage( nint page );
+        [ LibraryImport( Library ) ]
+        internal static partial void FPDF_ClosePage( nint page );
 
-        [ DllImport( Library, ExactSpelling = true ) ]
-        internal static extern nint FPDFText_LoadPage( nint page );
+        [ LibraryImport( Library ) ]
+        internal static partial nint FPDFText_LoadPage( nint page );
 
-        [ DllImport( Library, ExactSpelling = true ) ]
-        internal static extern void FPDFText_ClosePage( nint text );
+        [ LibraryImport( Library ) ]
+        internal static partial void FPDFText_ClosePage( nint text );
 
-        [ DllImport( Library, ExactSpelling = true ) ]
-        internal static extern int FPDFText_CountChars( nint text );
+        [ LibraryImport( Library ) ]
+        internal static partial int FPDFText_CountChars( nint text );
 
-        [ DllImport( Library, ExactSpelling = true ) ]
-        internal static extern int FPDFText_GetText( nint text, int start, int count, nint buffer );
+        [ LibraryImport( Library ) ]
+        internal static partial int FPDFText_GetText( nint text, int start, int count, nint buffer );
     }
 }

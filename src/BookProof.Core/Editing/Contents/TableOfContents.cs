@@ -30,13 +30,18 @@ public sealed record TocGeneration( ImmutableArray<TocEntry> Entries, ImmutableA
 /// as they are. Every entry must have a label and a link to an existing spine document and fragment, and each level
 /// may go at most one step deeper than the entry before it.
 /// </summary>
-public static class TableOfContents
+public static partial class TableOfContents
 {
     private const string NavigationProperty = "nav";
     private const string TocType = "toc";
     private const string IndentUnit = "  ";
-    private static readonly Regex Tags = new( "<[^>]*>", RegexOptions.Compiled );
-    private static readonly Regex Whitespace = new( @"\s+", RegexOptions.Compiled );
+
+    [ GeneratedRegex( "<[^>]*>" ) ]
+    private static partial Regex Tags();
+
+    [ GeneratedRegex( @"\s+" ) ]
+    private static partial Regex Whitespace();
+
 
     /// <summary>An entry as it appears in the source: its list item, its link or heading span and its level.</summary>
     private sealed record SourceEntry( SourceElement Item, SourceElement? Link, int Level, string Label, string Href );
@@ -98,7 +103,7 @@ public static class TableOfContents
             var first = true;
             foreach ( var heading in headings )
             {
-                var label = Whitespace.Replace( heading.TextContent, " " ).Trim();
+                var label = Whitespace().Replace( heading.TextContent, " " ).Trim();
                 var target = !string.IsNullOrEmpty( heading.Id ) ? href + "#" + heading.Id : first ? href : null;
                 first = false;
                 if ( target is null || label.Length == 0 )
@@ -230,7 +235,7 @@ public static class TableOfContents
     private static SourceEntry Entry( string source, SourceElement[] elements, SourceElement list, SourceElement item )
     {
         var link = elements.FirstOrDefault( element => element.Depth == item.Depth + 1 && Inside( element, item ) && element.Local is HtmlTags.Anchor or HtmlTags.Span );
-        var label = link is null || link.Empty ? "" : Whitespace.Replace( WebUtility.HtmlDecode( Tags.Replace( source[ link.OpenEnd .. link.CloseStart ], "" ) ), " " ).Trim();
+        var label = link is null || link.Empty ? "" : Whitespace().Replace( WebUtility.HtmlDecode( Tags().Replace( source[ link.OpenEnd .. link.CloseStart ], "" ) ), " " ).Trim();
         var href = link?.Attribute( MarkupAttributes.Href, "" ) ?? "";
         return new( item, link, ( item.Depth - list.Depth - 1 ) / 2, label, href );
     }

@@ -7,10 +7,11 @@ namespace Vipl.BookProof.Core;
 /// names, the keywords a property takes, custom properties, at-rules, the book's classes and IDs in selectors and local
 /// resources in <c>url()</c>. It reads only the text before the caret and never parses or changes the stylesheet.
 /// </summary>
-internal static class CssCompletion
+internal static partial class CssCompletion
 {
-    private static readonly TimeSpan MatchTimeout = TimeSpan.FromSeconds( 2 );
-    private static readonly Regex CustomProperty = new( @"(?<![\w-])--[\p{L}_][\p{L}\p{N}_-]*(?=\s*:)", RegexOptions.CultureInvariant, MatchTimeout );
+    [ GeneratedRegex( @"(?<![\w-])--[\p{L}_][\p{L}\p{N}_-]*(?=\s*:)", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: SourceCompletion.MatchTimeoutMilliseconds ) ]
+    private static partial Regex CustomProperty();
+
     private const string CustomPropertyPrefix = "--";
     private const string VariableFunction = "var(";
     private const string CommentStart = "/*";
@@ -193,7 +194,7 @@ internal static class CssCompletion
     /// <summary>Custom properties declared in the book's stylesheets or in the text being edited.</summary>
     private static IEnumerable<string> CustomProperties( SourceCompletionCatalog catalog, string source ) => catalog.Styles
         .Append( source )
-        .SelectMany( style => CustomProperty.Matches( style ) )
+        .SelectMany( style => CustomProperty().Matches( style ) )
         .Select( match => match.Value );
 
     private static bool NameCharacter( char c ) => char.IsLetterOrDigit( c ) || c is '_' or '-';

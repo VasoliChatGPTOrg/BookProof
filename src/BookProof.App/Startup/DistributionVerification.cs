@@ -15,6 +15,11 @@ internal static class DistributionVerification
     private const int LosslessPngQuality = 100;
     private const int MinimumLicenseCharacters = 20;
 
+    private static readonly JsonSerializerOptions ReportOptions = new()
+    {
+        WriteIndented = true
+    };
+
     internal static async Task RunAsync( string? reportPath )
     {
         using var runtime = StudioRuntime.Create();
@@ -75,10 +80,7 @@ internal static class DistributionVerification
             InterfaceLanguages = new[] { InterfaceLanguageSetting.EnglishTag, serbian.Name },
             Licenses = licenses
         },
-            new JsonSerializerOptions
-            {
-                WriteIndented = true
-            } );
+            ReportOptions );
         if ( reportPath is not null )
         {
             await File.WriteAllTextAsync( reportPath, report );

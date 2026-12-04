@@ -19,6 +19,6 @@ internal sealed record ReviewQueueCursor( ImmutableArray<string> Following, Immu
         return Following.Select( fingerprint => current.GetValueOrDefault( fingerprint ) ).OfType<TextChange>().FirstOrDefault()
             ?? retained
             ?? Preceding.Select( fingerprint => current.GetValueOrDefault( fingerprint ) ).OfType<TextChange>().FirstOrDefault()
-            ?? visible.LastOrDefault();
+            ?? ( visible is [ .., var last ] ? last : null );
     }
 }

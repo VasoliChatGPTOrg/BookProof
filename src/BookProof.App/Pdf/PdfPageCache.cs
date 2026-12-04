@@ -50,10 +50,7 @@ internal sealed class PdfPageCache : IDisposable
     internal Task<byte[]> GetAsync( int page )
     {
         ObjectDisposedException.ThrowIf( _disposed, this );
-        if ( page < 1 )
-        {
-            throw new ArgumentOutOfRangeException( nameof( page ) );
-        }
+        ArgumentOutOfRangeException.ThrowIfLessThan( page, 1 );
 
         var source = _source.IsDefault
             ? throw new InvalidOperationException( UiText.NoPDFIsBoundToTheRenderer ) : _source;

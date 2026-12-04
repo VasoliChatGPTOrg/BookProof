@@ -322,7 +322,7 @@ public sealed partial class DockWorkspace
         }
     }
 
-    private Control Header( Pane pane )
+    private StackPanel Header( Pane pane )
     {
         var label = new TextBlock
         {
@@ -455,12 +455,12 @@ public sealed partial class DockWorkspace
 
     private void Dock( Pane pane, DockRegion region, int? index = null )
     {
-        if ( CanModifyLayout?.Invoke() == false || !_regions.ContainsKey( region ) )
+        if ( CanModifyLayout?.Invoke() == false || !_regions.TryGetValue( region, out var tabs ) )
             return;
         using var mutation = BeginLayoutChange();
         var order = LogicalOrderFor( region );
-        var visible = _regions[ region ].Items.OfType<TabItem>().Where( tab => tab != pane.Tab ).ToArray();
-        if ( index.HasValue && pane.Region == region && pane.Tab is not null && _regions[ region ].Items.IndexOf( pane.Tab ) < index.Value )
+        var visible = tabs.Items.OfType<TabItem>().Where( tab => tab != pane.Tab ).ToArray();
+        if ( index.HasValue && pane.Region == region && pane.Tab is not null && tabs.Items.IndexOf( pane.Tab ) < index.Value )
         {
             index --;
         }
@@ -477,7 +477,6 @@ public sealed partial class DockWorkspace
         pane.Tab = pane.OriginalTab;
         pane.Tab.Content = pane.Content;
         pane.Tab.Tag = pane.Id;
-        var tabs = _regions[ region ];
         var slot = order.TakeWhile( id => id != pane.Id ).Count( id => _panes.TryGetValue( id, out var other ) && other.Tab is not null && other.Region == region );
         tabs.Items.Insert( Math.Clamp( slot, 0, tabs.ItemCount ), pane.Tab );
         tabs.SelectedItem = pane.Tab;

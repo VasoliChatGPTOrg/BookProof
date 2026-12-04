@@ -127,7 +127,7 @@ public sealed partial class WorkspaceState
         }
         var path = side == ActiveSide && Available( ActivePath ) ? ActivePath :
             ActiveResources.TryGetValue( side, out var saved ) && Available( saved ) ? saved :
-            OpenDocuments.GetValueOrDefault( side )?.FirstOrDefault( Available ) ?? ( Available( ActivePath ) ? ActivePath : book.Documents.FirstOrDefault()?.Path );
+            OpenDocuments.GetValueOrDefault( side )?.FirstOrDefault( Available ) ?? ( Available( ActivePath ) ? ActivePath : book.Documents is [ var first, .. ] ? first.Path : null );
         if ( path is not null )
         {
             ActiveResources[ side ] = path;

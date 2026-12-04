@@ -24,7 +24,7 @@ public sealed partial class StudioWindow
     private static readonly string?[] ProofingIssueMenuCommands =
         [ "proof-issue-reveal", "replace-proof-issue", "ignore-once", "ignore-all", null, "add-project-word", "add-personal-word" ];
 
-    private Control RibbonToolContent( string pane )
+    private ScrollViewer RibbonToolContent( string pane )
     {
         var gap = _ribbonGaps.GetValueOrDefault( "panel-" + pane );
         var actions = new StackPanel

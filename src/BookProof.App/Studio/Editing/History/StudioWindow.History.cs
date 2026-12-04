@@ -21,7 +21,7 @@ public sealed partial class StudioWindow
 
     internal StackPanel HistoryPanel => _historyPanel;
 
-    private Control HistoryPanelContent()
+    private StackPanel HistoryPanelContent()
     {
         foreach ( var text in new[] { _historySummary, _historyUndoTarget, _historyRedoTarget } )
         {

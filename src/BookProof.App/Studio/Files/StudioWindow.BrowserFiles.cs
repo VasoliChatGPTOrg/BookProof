@@ -19,7 +19,7 @@ public sealed partial class StudioWindow
                     Patterns = patterns, MimeTypes = mimeTypes
                 } ]
             } );
-            using var file = files.FirstOrDefault();
+            using var file = files is [ var chosen, .. ] ? chosen : null;
             if ( file is null || !request.IsCurrent )
                 return;
             await OpenBookAsync( side, async token =>

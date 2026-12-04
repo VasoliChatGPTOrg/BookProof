@@ -180,8 +180,11 @@ public static partial class Inspector
 
     private static string Context( TextProjection p, int position ) => p.ContextAt( position );
 
-    private static string Clip( string value ) => Regex.Replace( value, @"\s+", " " ).Trim() is var t && t.Length > MaximumInspectionExcerpt
+    [ GeneratedRegex( @"\s+" ) ]
+    private static partial Regex ExcerptWhitespace();
+
+    private static string Clip( string value ) => ExcerptWhitespace().Replace( value, " " ).Trim() is var t && t.Length > MaximumInspectionExcerpt
         ? t[ .. MaximumInspectionExcerpt ] + "…" : t;
 
-    private static string Normalize( string value ) => Regex.Replace( value, @"\s+", " " ).Trim().Normalize();
+    private static string Normalize( string value ) => ExcerptWhitespace().Replace( value, " " ).Trim().Normalize();
 }

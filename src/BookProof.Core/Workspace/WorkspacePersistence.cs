@@ -20,7 +20,7 @@ public sealed partial class WorkspaceState
         var active = state.ActiveSide == BookSide.Original ? before : after;
         if ( active is null || !IsTextResource( active, state.ActivePath ) )
         {
-            state.ActivePath = saved?.OpenDocuments.GetValueOrDefault( state.ActiveSide ) is { Count: 0 } ? null : active?.Documents.FirstOrDefault()?.Path;
+            state.ActivePath = saved?.OpenDocuments.GetValueOrDefault( state.ActiveSide ) is { Count: 0 } ? null : active?.Documents is [ var first, .. ] ? first.Path : null;
         }
 
         foreach ( var ( side, book ) in new[]

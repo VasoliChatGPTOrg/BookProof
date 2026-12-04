@@ -36,9 +36,9 @@ public sealed partial class StudioWindow
 
     private Button LineSpacingMenu() => WithCommandMenu( IconCommand( "line-spacing", UiText.LineSpacing, "line-spacing" ), MenuItems( LineSpacings, LineSpacingPrefix ) );
 
-    private Control CharacterColorControls() => Row( TextColorMenu(), HighlightMenu() );
+    private StackPanel CharacterColorControls() => Row( TextColorMenu(), HighlightMenu() );
 
-    private Control ParagraphLayoutControls() => Row(
+    private StackPanel ParagraphLayoutControls() => Row(
         IconCommand( "align-right", UiText.AlignRight, "align-right" ), LineSpacingMenu(), HeadingMenu() );
 
     private Button HeadingMenu() => WithCommandMenu( IconCommand( "heading", UiText.Heading, "heading" ),

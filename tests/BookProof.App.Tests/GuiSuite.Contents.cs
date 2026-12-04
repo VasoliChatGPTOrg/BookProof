@@ -1,7 +1,12 @@
+using System.Text.RegularExpressions;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    [ GeneratedRegex( "target-heading" ) ]
+    private static partial Regex TargetHeadingReference();
+
     private const string ContentsNavigation = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Contents</title></head><body>"
         + "<nav epub:type='toc'><ol><li><a href='book.xhtml'>Book</a></li><li><a href='second.xhtml#target-heading'>Second chapter</a></li></ol></nav>"
         + "<nav epub:type='landmarks'><ol><li><a href='book.xhtml'>Start</a></li></ol></nav></body></html>";
@@ -22,6 +27,8 @@ internal sealed partial class GuiSuite
 
     private void ContentsChecks()
     {
+        // Issue #273: Generate TOC proposes the headings in spine order, keeps manual entries and writes the navigation only
+        // when the editor applies it, as one undoable step.
         Test( "Generate TOC proposes heading entries in spine order for the chosen levels, keeps manual entries and writes only after the editor applies them",
             () =>
         {
@@ -45,7 +52,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "generate-toc" );
             Check( Navigation().Contains( "<a href=\"second.xhtml#start\">Shared title</a>", StringComparison.Ordinal )
                 && Navigation().Contains( "<a href=\"second.xhtml#target-heading\">Second chapter</a>", StringComparison.Ordinal )
-                && System.Text.RegularExpressions.Regex.Matches( Navigation(), "target-heading" ).Count == 1,
+                && TargetHeadingReference().Matches( Navigation() ).Count == 1,
                 "The level 1 proposal did not add the heading and keep the manual entry: " + Navigation() );
             Execute( studio, "undo" );
             Check( Navigation() == ContentsNavigation, "Undo did not restore the previous table of contents" );

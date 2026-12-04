@@ -132,7 +132,9 @@ internal static partial class BookSvg
         "space"
     };
 
-    [ GeneratedRegex( @"url\s*\(\s*(['""]?)#([a-zA-Z0-9_.:-]+)\1\s*\)", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase ) ]
+    // The function name is matched in either case without IgnoreCase, which the generator cannot combine with the quote
+    // backreference; the identifier class already admits both cases.
+    [ GeneratedRegex( @"[Uu][Rr][Ll]\s*\(\s*(['""]?)#([a-zA-Z0-9_.:-]+)\1\s*\)", RegexOptions.CultureInvariant ) ]
     private static partial Regex LocalPaint();
 
     [ GeneratedRegex( @"^[a-zA-Z0-9_.:-]+$", RegexOptions.CultureInvariant ) ]

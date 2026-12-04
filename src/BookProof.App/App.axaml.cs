@@ -35,7 +35,7 @@ public partial class App : Application
         }
     }
 
-    private static Window CreateMainWindow( string[] args, StudioRuntime runtime )
+    private static StudioWindow CreateMainWindow( string[] args, StudioRuntime runtime )
     {
         var preview = Array.IndexOf( args, "--mockup" );
         if ( preview >= 0 )

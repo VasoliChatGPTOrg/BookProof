@@ -193,10 +193,10 @@ public static class TextEditor
         if ( length == 0 )
         {
             var anchor = projection.Segments.FirstOrDefault( x => x.Start <= start && x.Start + x.Length >= start )
-                         ?? projection.Segments.FirstOrDefault( x => x.Start >= start ) ?? projection.Segments.LastOrDefault();
+                         ?? projection.Segments.FirstOrDefault( x => x.Start >= start ) ?? ( projection.Segments is [ .., var last ] ? last : null );
             if ( anchor is null )
             {
-                var doc = projection.Book.Documents.First();
+                var doc = projection.Book.Documents[ 0 ];
                 doc.Edit( dom =>
                 {
                     var paragraph = dom.CreateElement( HtmlTags.Paragraph );

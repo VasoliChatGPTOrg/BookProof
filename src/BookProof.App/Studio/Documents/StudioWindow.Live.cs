@@ -170,7 +170,9 @@ public sealed partial class StudioWindow
     /// <summary>Keeps the selected change in the new comparison; true when an unchanged comparison lost its unique original.</summary>
     private bool RetainSelectedChange( Comparison? previousComparison, TextChange? previousChange, Book? previousOriginal, Book? before )
     {
-        _liveChange = _liveComparison is null ? null : previousComparison is null ? _liveComparison.Changes.FirstOrDefault() : ComparisonEngine.RetainSelection( previousComparison, previousChange, _liveComparison );
+        _liveChange = _liveComparison is null ? null
+            : previousComparison is not null ? ComparisonEngine.RetainSelection( previousComparison, previousChange, _liveComparison )
+            : _liveComparison.Changes is [ var first, .. ] ? first : null;
         return previousChange is not null && _liveChange is null && previousComparison?.Options == Session.Project.Options && ReferenceEquals( previousOriginal, before );
     }
 
@@ -501,7 +503,7 @@ public sealed partial class StudioWindow
         return scroll;
     }
 
-    private Control LiveSplit( SourceBuffer[] buffers )
+    private Grid LiveSplit( SourceBuffer[] buffers )
     {
         var code = LiveCodeDocuments( buffers );
         var preview = new ContentControl

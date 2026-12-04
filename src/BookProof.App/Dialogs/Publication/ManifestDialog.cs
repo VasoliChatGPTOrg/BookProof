@@ -33,7 +33,7 @@ internal sealed class ManifestDialog : StudioDialog
         Validate();
     }
 
-    private Control ItemEditor( int index )
+    private StackPanel ItemEditor( int index )
     {
         var item = _items[ index ];
         TextBox Field( string name, string value, string label, Func<ManifestItem, string, ManifestItem> change )

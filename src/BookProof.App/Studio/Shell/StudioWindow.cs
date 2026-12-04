@@ -215,7 +215,7 @@ public sealed partial class StudioWindow : Window
 
     private void ArrangeGlobalStatus( double width ) => _status.Arrange( width );
 
-    private Control BuildNavigation()
+    private Border BuildNavigation()
     {
         var tabs = _navigation.Tabs;
         tabs.Items.Add( new TabItem
@@ -283,7 +283,7 @@ public sealed partial class StudioWindow : Window
     /// <summary>The document area's rows after its tabs and editors: the divider above the bottom tools and the bottom tool region.</summary>
     internal const int DocumentToolDividerRow = 2, DocumentToolRow = 3;
 
-    private Control BuildDocument( string screen )
+    private Grid BuildDocument( string screen )
     {
         var documents = DocumentTabs;
         if ( Mockup )
@@ -381,7 +381,7 @@ public sealed partial class StudioWindow : Window
         return tabs;
     }
 
-    private Control Paper( bool original, bool entire )
+    private ScrollViewer Paper( bool original, bool entire )
     {
         var text = new StackPanel
         {
@@ -440,7 +440,7 @@ public sealed partial class StudioWindow : Window
         FontFamily = Serif
     };
 
-    private Control CodePreview( bool original = false ) => new TextBox
+    private TextBox CodePreview( bool original = false ) => new TextBox
     {
         Text = original ? Preview.Source.Replace( Preview.RevisedWord, Preview.OriginalWord ) : Preview.Source,
         IsReadOnly = true,
@@ -451,7 +451,7 @@ public sealed partial class StudioWindow : Window
         TextWrapping = TextWrapping.NoWrap
     };
 
-    private Control PdfPreview() => new Grid
+    private Grid PdfPreview() => new Grid
     {
         RowDefinitions = StudioLayout.Rows( "Preview.Pdf.Rows" ),
         Children =

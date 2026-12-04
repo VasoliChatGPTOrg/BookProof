@@ -135,7 +135,7 @@ public sealed partial class StudioWindow
 
     internal Task DiagnosticNavigationTask { get; private set; } = Task.CompletedTask;
 
-    private Control BuildSourceDiagnostics()
+    private StackPanel BuildSourceDiagnostics()
     {
         var list = _validation.Diagnostics;
         list.SelectionChanged += ( _, _ ) =>

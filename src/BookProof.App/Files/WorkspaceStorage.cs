@@ -45,7 +45,7 @@ internal sealed class WorkspaceStorage : IWorkspaceStorage
                 Patterns = patterns
             } ]
         } );
-        return picked.FirstOrDefault()?.TryGetLocalPath();
+        return picked is [ var file, .. ] ? file.TryGetLocalPath() : null;
     }
 
     public async Task<string?> SavePathAsync( IStorageProvider storage, string name, string pattern )

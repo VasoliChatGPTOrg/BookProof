@@ -32,7 +32,7 @@ public sealed partial class StudioWindow
     /// The notes panel: every note reference of the book being read with its note, searchable and filtered by kind, and
     /// the notes with a problem. It lists and navigates only; notes are edited in the EPUB through the note commands.
     /// </summary>
-    private Control NotesPanelContent()
+    private StackPanel NotesPanelContent()
     {
         Named( "StudioNotesList", _notesList );
         Named( "StudioNotesSearch", _notesSearch );

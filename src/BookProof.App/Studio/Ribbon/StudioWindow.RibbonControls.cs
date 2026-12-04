@@ -121,7 +121,7 @@ public sealed partial class StudioWindow
         return button;
     }
 
-    private Control RibbonSplit( string id, string label, string icon, params ( string Label, string Id )[] options )
+    private SplitButton RibbonSplit( string id, string label, string icon, params ( string Label, string Id )[] options )
     {
         var split = new SplitButton
         {
@@ -136,7 +136,7 @@ public sealed partial class StudioWindow
         return split;
     }
 
-    private Control PresentationOptionsMenu() => RibbonIconMenu( UiText.Presentation,
+    private Button PresentationOptionsMenu() => RibbonIconMenu( UiText.Presentation,
         "eye",
         ( UiText.Continuous, "continuous" ),
         ( UiText.RibbonPaginated, "pages" ),

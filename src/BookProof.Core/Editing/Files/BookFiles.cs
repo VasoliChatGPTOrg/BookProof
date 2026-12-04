@@ -11,14 +11,21 @@ namespace Vipl.BookProof.Core;
 /// manifest and the spine together, and a rename rewrites every link, source and CSS URL that leads to the file, so a
 /// revision transaction can apply it as one step. A file that is still referenced is never removed.
 /// </summary>
-public static class BookFiles
+public static partial class BookFiles
 {
     private const string GeneratedDocumentId = "bookproof-document";
     private const string DocumentExtension = EpubFormat.XhtmlExtension;
     private const string StylesheetRelation = "stylesheet";
-    private static readonly Regex FileName = new( @"^[\p{L}\p{N}_-][\p{L}\p{N}._-]*$", RegexOptions.Compiled );
-    private static readonly Regex CssUrl = new( @"url\(\s*(?<quote>['""]?)(?<value>[^'""\)]+)\k<quote>\s*\)", RegexOptions.Compiled );
-    private static readonly Regex CssImport = new( @"@import\s+(?<quote>['""])(?<value>[^'""]+)\k<quote>", RegexOptions.Compiled );
+
+    [ GeneratedRegex( @"^[\p{L}\p{N}_-][\p{L}\p{N}._-]*$" ) ]
+    private static partial Regex FileName();
+
+    [ GeneratedRegex( @"url\(\s*(?<quote>['""]?)(?<value>[^'""\)]+)\k<quote>\s*\)" ) ]
+    private static partial Regex CssUrl();
+
+    [ GeneratedRegex( @"@import\s+(?<quote>['""])(?<value>[^'""]+)\k<quote>" ) ]
+    private static partial Regex CssImport();
+
 
     /// <summary>A reference in one text resource to another resource, located at its value in the source.</summary>
     private sealed record ResourceReference( string From, int Start, int Length, string Target, string Suffix, bool Css );
@@ -307,7 +314,7 @@ public static class BookFiles
     private static string NewPath( Book book, string folder, string name )
     {
         name = name.Trim();
-        if ( !FileName.IsMatch( name ) )
+        if ( !FileName().IsMatch( name ) )
         {
             throw new InvalidDataException( ErrorText.EnterAFileName );
         }
@@ -370,8 +377,8 @@ public static class BookFiles
             .Select( attribute => ( attribute.ValueStart, attribute.ValueLength, attribute.Value ) );
     }
 
-    private static IEnumerable<( int Start, int Length, string Value )> CssValues( string source ) => CssUrl.Matches( source )
-        .Concat( CssImport.Matches( source ) )
+    private static IEnumerable<( int Start, int Length, string Value )> CssValues( string source ) => CssUrl().Matches( source )
+        .Concat( CssImport().Matches( source ) )
         .Select( match => match.Groups[ "value" ] )
         .Select( value => ( value.Index, value.Length, value.Value.Trim() ) );
 

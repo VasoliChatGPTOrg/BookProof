@@ -18,6 +18,12 @@ public sealed record SourceLandmark( string Label, string? Id, int Offset, int L
 
 public sealed partial class Book
 {
+    [ GeneratedRegex( @"(<meta\b[^>]*\bcharset\s*=\s*['""]?)[a-zA-Z0-9_-]+", RegexOptions.IgnoreCase ) ]
+    private static partial Regex MetaCharset();
+
+    [ GeneratedRegex( @"\s+" ) ]
+    private static partial Regex LandmarkWhitespace();
+
     public string GetDocumentSource( string path ) => FindDocument( path )?.Serialize()
         ?? throw new BookOperationRefusedException( ErrorText.SelectAnHTMLXHTMLContentDocument );
 
@@ -86,7 +92,7 @@ public sealed partial class Book
         }
         // The editor buffer is Unicode; its exported bytes are always UTF-8.
         source = XmlSyntax.NormalizeEncoding( source );
-        source = Regex.Replace( source, @"(<meta\b[^>]*\bcharset\s*=\s*['""]?)[a-zA-Z0-9_-]+", "${1}utf-8", RegexOptions.IgnoreCase );
+        source = MetaCharset().Replace( source, "${1}utf-8" );
         var replacement = await ParseContentAsync( path, source, ct );
         AttachStyles( replacement, ct );
         ct.ThrowIfCancellationRequested();
@@ -108,7 +114,7 @@ public sealed partial class Book
             .Where( e => e.SourceReference is not null && ( !string.IsNullOrEmpty( e.Id ) || Semantics.IsPage( e ) || HtmlGrammar.Headings.Contains( e.LocalName ) ) )
             .Select( e =>
             {
-                var text = Regex.Replace( e.TextContent, @"\s+", " " ).Trim();
+                var text = LandmarkWhitespace().Replace( e.TextContent, " " ).Trim();
                 if ( Semantics.IsPage( e ) )
                 {
                     return new SourceLandmark( ErrorText.Format( ErrorText.EpubPageLandmark, Semantics.PageLabel( e ) ) + ( !string.IsNullOrEmpty( e.Id ) ? ErrorText.Format( ErrorText.LandmarkIdSuffix, e.Id ) : "" ),

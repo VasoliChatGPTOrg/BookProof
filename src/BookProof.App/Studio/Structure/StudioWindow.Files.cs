@@ -103,7 +103,7 @@ public sealed partial class StudioWindow
         }
 
         var revision = Session.Project.After!;
-        var after = SelectedRevisionFile() is { } selected && revision.Documents.Any( document => document.Path == selected ) ? selected : revision.Documents.LastOrDefault()?.Path;
+        var after = SelectedRevisionFile() is { } selected && revision.Documents.Any( document => document.Path == selected ) ? selected : revision.Documents is [ .., var last ] ? last.Path : null;
         var choice = await Dialogs.FileNameAsync( this, new( UiText.AddDocument, NewDocumentName, UiText.NewDocumentTitle ) );
         if ( choice is null )
             return;

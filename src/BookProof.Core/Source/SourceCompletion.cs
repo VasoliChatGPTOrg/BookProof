@@ -44,25 +44,40 @@ public sealed record SourceCompletionEntry( string Text, string Description );
 public sealed record SourceCompletionResult( int Start, int End, string Context, IReadOnlyList<SourceCompletionEntry> Entries, int Total );
 
 /// <summary>Explicit local name/value suggestions. Insertion never applies a draft or repairs unrelated XML.</summary>
-public static class SourceCompletion
+public static partial class SourceCompletion
 {
     private const int MaximumSuggestions = 200;
     private const int IdCandidateLimit = 20;
     private const string DefaultIdSeed = "item";
     private const string XmlnsPrefix = "xmlns:";
     private const string XmlPrefix = "xml:";
-    private static readonly TimeSpan MatchTimeout = TimeSpan.FromSeconds( 2 );
-    private static readonly Regex Name = new( @"^/?(?<name>[\p{L}_][\p{L}\p{N}_.:\-]*)", RegexOptions.CultureInvariant, MatchTimeout );
-    private static readonly Regex ClassSelector = new( @"\.([\p{L}_\-][\p{L}\p{N}_\-]*)", RegexOptions.CultureInvariant, MatchTimeout );
-    private static readonly Regex AttributeAssignment = new( @"(?<name>[\p{L}_][\p{L}\p{N}_.:\-]*)\s*=\s*$", RegexOptions.CultureInvariant, MatchTimeout );
-    private static readonly Regex ExistingAttribute = new( @"(?:^|\s)([\p{L}_][\p{L}\p{N}_.:\-]*)\s*=\s*(?:""[^""]*""|'[^']*')", RegexOptions.CultureInvariant, MatchTimeout );
+    /// <summary>The longest a completion pattern may run on a damaged or very long source before it gives up.</summary>
+    internal const int MatchTimeoutMilliseconds = 2000;
+
+    [ GeneratedRegex( @"^/?(?<name>[\p{L}_][\p{L}\p{N}_.:\-]*)", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: MatchTimeoutMilliseconds ) ]
+    private static partial Regex Name();
+
+    [ GeneratedRegex( @"\.([\p{L}_\-][\p{L}\p{N}_\-]*)", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: MatchTimeoutMilliseconds ) ]
+    private static partial Regex ClassSelector();
+
+    [ GeneratedRegex( @"(?<name>[\p{L}_][\p{L}\p{N}_.:\-]*)\s*=\s*$", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: MatchTimeoutMilliseconds ) ]
+    private static partial Regex AttributeAssignment();
+
+    [ GeneratedRegex( @"(?:^|\s)([\p{L}_][\p{L}\p{N}_.:\-]*)\s*=\s*(?:""[^""]*""|'[^']*')", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: MatchTimeoutMilliseconds ) ]
+    private static partial Regex ExistingAttribute();
+
+    [ GeneratedRegex( @"""[^""]*""|'[^']*'", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: MatchTimeoutMilliseconds ) ]
+    private static partial Regex QuotedText();
+
+    [ GeneratedRegex( @"(?:^|\s)xmlns(?::(?<prefix>[\p{L}_][\p{L}\p{N}_.\-]*))?\s*=\s*(?:""(?<value>[^""]*)""|'(?<value>[^']*)')", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: MatchTimeoutMilliseconds ) ]
+    private static partial Regex NamespaceDeclaration();
 
     internal sealed record Scope( string Name, Dictionary<string, string> Namespaces );
 
     /// <summary>The unfinished tag around the caret and the elements open before it.</summary>
     internal sealed record OpenTag( int Start, IReadOnlyList<Scope> Stack, string Fragment, bool Closing, int NameStart, int NameEnd )
     {
-        internal Dictionary<string, string>? ParentNamespaces => Stack.LastOrDefault()?.Namespaces;
+        internal Dictionary<string, string>? ParentNamespaces => Stack is [ .., var parent ] ? parent.Namespaces : null;
     }
 
     internal sealed record QuotedValue( string Attribute, int ValueStart, char Quote );
@@ -189,7 +204,7 @@ public static class SourceCompletion
     /// <summary>Applies one complete tag to the open-element stack; false when it is unnamed or closes another element.</summary>
     private static bool Track( List<Scope> stack, string raw )
     {
-        var match = Name.Match( raw );
+        var match = Name().Match( raw );
         if ( !match.Success )
             return false;
         var name = match.Groups[ "name" ].Value;
@@ -201,7 +216,7 @@ public static class SourceCompletion
         }
         else if ( !raw.TrimEnd().EndsWith( "/>", StringComparison.Ordinal ) )
         {
-            stack.Add( new( name, Namespaces( raw, stack.LastOrDefault()?.Namespaces ) ) );
+            stack.Add( new( name, Namespaces( raw, stack is [ .., var enclosing ] ? enclosing.Namespaces : null ) ) );
         }
 
         return true;
@@ -227,14 +242,14 @@ public static class SourceCompletion
         if ( tag.Closing )
             return Result( tag.NameStart, tag.NameEnd, ErrorText.CompletionClosingTag, prefix, tag.Stack.TakeLast( 1 ).Select( scope => scope.Name ), ErrorText.CompletionElementHelp );
         var namespaces = Namespaces( tag.Fragment, tag.ParentNamespaces );
-        if ( tag.Stack.LastOrDefault() is { } owner && Namespace( owner.Name, owner.Namespaces ) != XmlNamespaces.Xhtml )
+        if ( tag.Stack is [ .., var owner ] && Namespace( owner.Name, owner.Namespaces ) != XmlNamespaces.Xhtml )
             return VocabularyCompletion.SuggestChild( owner, namespaces, prefix, tag );
         if ( tag.Stack.Count == 0 && XmlVocabulary.ForPath( path ) is { } rooted )
             return Result( tag.NameStart, tag.NameEnd, ErrorText.CompletionElementName, prefix, [ rooted.Root ], ErrorText.CompletionVocabularyElementHelp );
         var alias = XhtmlAlias( prefix, namespaces, tag.Stack.Count == 0 );
         if ( alias.Length > 0 && namespaces.GetValueOrDefault( alias[ .. ^ 1 ] ) != XmlNamespaces.Xhtml )
             return null;
-        var parent = tag.Stack.LastOrDefault()?.Name.Split( ':' ).Last();
+        var parent = tag.Stack is [ .., var enclosing ] ? enclosing.Name.Split( ':' )[ ^ 1 ] : null;
         var names = catalog.Elements
             .Where( name => !name.Contains( ':' ) && ValidName( name ) )
             .Where( name => HtmlGrammar.CanCompleteChild( parent, name ) )
@@ -271,7 +286,7 @@ public static class SourceCompletion
             }
             if ( c is not ( '\'' or '"' ) )
                 continue;
-            var assignment = AttributeAssignment.Match( source[ nameEnd .. scan ] );
+            var assignment = AttributeAssignment().Match( source[ nameEnd .. scan ] );
             if ( !assignment.Success )
                 return false;
             quoted = new( assignment.Groups[ "name" ].Value, scan + 1, c );
@@ -389,7 +404,7 @@ public static class SourceCompletion
             wordEnd ++;
         }
 
-        return ( word, wordEnd, ExistingAttribute.Matches( source[ nameEnd .. word ] ).Select( match => match.Groups[ 1 ].Value ).ToHashSet( StringComparer.Ordinal ) );
+        return ( word, wordEnd, ExistingAttribute().Matches( source[ nameEnd .. word ] ).Select( match => match.Groups[ 1 ].Value ).ToHashSet( StringComparer.Ordinal ) );
     }
 
     private static IEnumerable<string> StyleClasses( IEnumerable<string> sources, CancellationToken cancellationToken )
@@ -402,8 +417,8 @@ public static class SourceCompletion
             {
                 if ( rule.SelectorText.Contains( '\\' ) )
                     continue;
-                var selector = Regex.Replace( rule.SelectorText, @"""[^""]*""|'[^']*'", "", RegexOptions.CultureInvariant, MatchTimeout );
-                foreach ( Match match in ClassSelector.Matches( selector ) )
+                var selector = QuotedText().Replace( rule.SelectorText, "" );
+                foreach ( Match match in ClassSelector().Matches( selector ) )
                 {
                     yield return match.Groups[ 1 ].Value;
                 }
@@ -439,7 +454,7 @@ public static class SourceCompletion
                 XmlNamespaces.Xml
             }
         } : new( inherited, StringComparer.Ordinal );
-        foreach ( Match match in Regex.Matches( tag, @"(?:^|\s)xmlns(?::(?<prefix>[\p{L}_][\p{L}\p{N}_.\-]*))?\s*=\s*(?:""(?<value>[^""]*)""|'(?<value>[^']*)')", RegexOptions.CultureInvariant, MatchTimeout ) )
+        foreach ( Match match in NamespaceDeclaration().Matches( tag ) )
         {
             result[ match.Groups[ "prefix" ].Value ] = System.Net.WebUtility.HtmlDecode( match.Groups[ "value" ].Value );
         }

@@ -9,7 +9,7 @@ public sealed partial class StudioWindow
     private bool ContentUsesCode => State.Editor == EditorView.Code ||
         State.Editor == EditorView.Split && State.ActivePath is { } path && State.ViewFor( State.ActiveSide, path ).ActiveSubview == EditorView.Code;
 
-    private Control ContentCommandControls( IEnumerable<string> ids ) => Row( ids
+    private StackPanel ContentCommandControls( IEnumerable<string> ids ) => Row( ids
         .Select( id =>
     {
         var definition = StudioCommandCatalog.Definitions.Single( definition => definition.Id == id );
@@ -197,7 +197,7 @@ public sealed partial class StudioWindow
     private static Task<T> DescribeContentAsync<T>( ContentSelection input, LatestOperation.Ticket work, Func<string, int, int, CancellationToken, T> describe )
         => Task.Run( () => describe( input.Source.Text, input.Range.Anchor, input.Range.Active, work.Token ), work.Token );
 
-    private Task TransformContentAsync( Func<string, int, int, CancellationToken, SourceStructureResult> transform, string status )
+    private Task<bool> TransformContentAsync( Func<string, int, int, CancellationToken, SourceStructureResult> transform, string status )
         => TransformContentAsync( CaptureContentSelection(), transform, status );
 
     private async Task<bool> TransformContentAsync( ContentSelection input, Func<string, int, int, CancellationToken, SourceStructureResult> transform, string status, Func<bool>? stillCurrent = null )

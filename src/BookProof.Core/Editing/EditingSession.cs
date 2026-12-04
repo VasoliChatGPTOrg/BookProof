@@ -65,7 +65,7 @@ public sealed partial class EditingSession
         var remaining = side == BookSide.Original ? BookSide.Revision : BookSide.Original;
         Workspace.Mode = side == BookSide.Original || Project.Before is null ? WorkMode.Edit : WorkMode.Compare;
         Workspace.ActiveSide = remaining;
-        Workspace.ActivePath = BookFor( remaining )?.Documents.FirstOrDefault()?.Path;
+        Workspace.ActivePath = BookFor( remaining )?.Documents is [ var first, .. ] ? first.Path : null;
         Touch();
     }
 
@@ -133,7 +133,7 @@ public sealed partial class EditingSession
 
         Workspace.Mode = side == BookSide.Original ? WorkMode.Compare : Project.Before is null ? WorkMode.Edit : Workspace.Mode;
         Workspace.ActiveSide = side;
-        Workspace.ActivePath = book.Documents.FirstOrDefault()?.Path;
+        Workspace.ActivePath = book.Documents is [ var first, .. ] ? first.Path : null;
         Touch();
     }
 

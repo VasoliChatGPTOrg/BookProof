@@ -332,7 +332,7 @@ public sealed partial class StudioWindow
         return null;
     }
 
-    private Control LanguageMenu()
+    private Button LanguageMenu()
     {
         var button = Cmd( "language", UiText.Language2, "typography" );
         var menu = new ContextMenu();

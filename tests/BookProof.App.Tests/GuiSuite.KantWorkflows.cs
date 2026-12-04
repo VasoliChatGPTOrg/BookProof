@@ -1,9 +1,13 @@
 using System.Globalization;
+using System.Text.RegularExpressions;
 
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    [ GeneratedRegex( "aria-label=\"([^\"]+)\" id=\"page" ) ]
+    private static partial Regex PageMarkerLabel();
+
     /// <summary>The family the final EPUB embeds for its headings in libel-suit-rg.ttf.</summary>
     private const string KantEmbeddedFamily = "Libel Suit Rg";
 
@@ -181,6 +185,8 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        // Issue #215: on the Kant corpus the physical scan page, the EPUB's printed page label and its spine location are
+        // distinct, and three-way review keeps them apart.
         Test( "Kant corpus: three-way review keeps the scan's physical page, the EPUB's printed page label and its spine location apart",
             () =>
         {
@@ -192,7 +198,7 @@ internal sealed partial class GuiSuite
             var physical = studio.Session.Project.PdfPage;
             var passage = BlockText( revision, reading );
             var source = revision.GetDocumentSource( path );
-            var label = System.Text.RegularExpressions.Regex.Matches( source, "aria-label=\"([^\"]+)\" id=\"page" )
+            var label = PageMarkerLabel().Matches( source )
                 .Select( match => match.Groups[ 1 ].Value )
                 .FirstOrDefault();
             var found = ScanPageShare( scan, physical, passage );

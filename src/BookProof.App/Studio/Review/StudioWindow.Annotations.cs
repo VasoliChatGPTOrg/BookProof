@@ -164,7 +164,7 @@ public sealed partial class StudioWindow
         }
     }
 
-    private Control AnnotationsPanelContent()
+    private StackPanel AnnotationsPanelContent()
     {
         _annotationFilter = RegisterControl( _names, "StudioAnnotationFilter", new TextBox
         {

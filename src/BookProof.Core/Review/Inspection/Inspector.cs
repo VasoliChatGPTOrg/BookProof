@@ -9,6 +9,13 @@ namespace Vipl.BookProof.Core;
 
 public static partial class Inspector
 {
+    // The rule name holds no pattern metacharacter, so it matches literally.
+    [ GeneratedRegex( CssRules.ImportRule + @"\b", RegexOptions.IgnoreCase ) ]
+    private static partial Regex CssImport();
+
+    [ GeneratedRegex( "url\\(\\s*['\"]?\\s*(?:https?:|//|file:|javascript:)", RegexOptions.IgnoreCase ) ]
+    private static partial Regex ExternalCssUrl();
+
     public static List<InspectionRow> Inspect( Book book, ValidationProfile profile, BookSide side = BookSide.Revision, CancellationToken cancellationToken = default )
         => Inspect( book, profile, side, includeInventory: true, cancellationToken );
 
@@ -377,12 +384,12 @@ public static partial class Inspector
             {
                 var css = entry.Css;
                 issueSource = entry.Source;
-                if ( Regex.IsMatch( css, Regex.Escape( CssRules.ImportRule ) + @"\b", RegexOptions.IgnoreCase ) )
+                if ( CssImport().IsMatch( css ) )
                 {
                     Issue( InspectionRule.CSSImport, new InspectionMessage( nameof( ErrorText.InspectionCssImportHelp ) ), source );
                 }
 
-                if ( Regex.IsMatch( css, "url\\(\\s*['\"]?\\s*(?:https?:|//|file:|javascript:)", RegexOptions.IgnoreCase ) )
+                if ( ExternalCssUrl().IsMatch( css ) )
                 {
                     Issue( InspectionRule.ExternalCSSResource, new InspectionMessage( nameof( ErrorText.InspectionExternalCssResourceHelp ) ), source, ErrorSeverity );
                 }

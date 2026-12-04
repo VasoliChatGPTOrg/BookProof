@@ -26,7 +26,7 @@ public sealed partial class StudioWindow
     };
 
     /// <summary>The status bar's report of the running operation, with the button that cancels every running operation.</summary>
-    private Control WorkStatus()
+    private StackPanel WorkStatus()
     {
         _workCancelControl.Content = UiText.Cancel;
         Avalonia.Automation.AutomationProperties.SetName( _workCancelControl, UiText.CancelRunningWork );

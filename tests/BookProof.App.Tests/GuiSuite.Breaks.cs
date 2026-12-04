@@ -1,7 +1,12 @@
+using System.Text.RegularExpressions;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    [ GeneratedRegex( "doc-pagebreak" ) ]
+    private static partial Regex PageBreakRole();
+
     /// <summary>Runs a page marker command at <paramref name="text"/> in Code and returns the target its editor was offered.</summary>
     private SourcePageMarkerTarget? OfferedPageMarker( StudioWindow studio, string text, string command, Func<SourcePageMarkerTarget, PageMarkerEdit?> answer )
     {
@@ -98,6 +103,8 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        // Issue #271: auto-increment printed page proposes the label that follows the preceding marker, and the user
+        // corrects it or enters a nonnumeric one before the marker is inserted.
         Test( "Auto-increment printed page proposes the label after the preceding marker, lets the user correct it and asks for nonnumeric labels",
             () =>
         {
@@ -115,7 +122,7 @@ internal sealed partial class GuiSuite
             studio.DialogAnswers.PageMarker = ( target, _ ) => Task.FromResult<PageMarkerEdit?>( new( "XIV", target.Id ) );
             Execute( studio, "page-auto-increment" );
             Check( buffer.Draft.Contains( "aria-label=\"XIV\"", StringComparison.Ordinal ) && buffer.Draft.Contains( "aria-label='xii'", StringComparison.Ordinal )
-                && System.Text.RegularExpressions.Regex.Matches( buffer.Draft, "doc-pagebreak" ).Count == 3,
+                && PageBreakRole().Matches( buffer.Draft ).Count == 3,
                 "The corrected marker was not inserted: " + buffer.Draft );
             studio.CloseTestSession();
         } );

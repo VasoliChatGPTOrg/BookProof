@@ -191,7 +191,7 @@ internal sealed class ChangesPanel : ToolPanel
 
     private void UpdateOverviewSelection() => _overview.Select( _comparison, Results.SelectedItem as TextChange, _reviewedChanges );
 
-    private Control LocationLabel( TextChange change )
+    private TextBlock LocationLabel( TextChange change )
     {
         var label = Text( ChangeDescriptions.Location( _comparison, change, change.Category == ChangeKind.Removed ? BookSide.Original : BookSide.Revision ), "muted" );
         label.Classes.Add( "studio-change-location" );
@@ -201,7 +201,7 @@ internal sealed class ChangesPanel : ToolPanel
     /// <summary>A change's kind in its comparison: running text that holds the other book's footnote is a moved footnote.</summary>
     private ChangeAssessment AssessmentOf( TextChange change ) => _comparison?.AssessmentOf( change ) ?? change.Assessment;
 
-    private static Control TypeLabel( ChangeAssessment assessment )
+    private static TextBlock TypeLabel( ChangeAssessment assessment )
     {
         var label = Text( ChangeTypeText.Caption( assessment.Aspect ), "muted" );
         label.Classes.Add( "studio-change-type" );
@@ -210,7 +210,7 @@ internal sealed class ChangesPanel : ToolPanel
     }
 
     /// <summary>The review state as text, with the Reviewed icon once reviewed, so the state never depends on color alone.</summary>
-    private Control ReviewState( bool reviewed, string state )
+    private StackPanel ReviewState( bool reviewed, string state )
     {
         var label = Text( state, "muted" );
         var row = reviewed ? Row( _glyph( "reviewed" ), label ) : Row( label );

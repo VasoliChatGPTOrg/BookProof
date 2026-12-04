@@ -70,7 +70,7 @@ internal sealed class DocumentViews
             var path = side == workspace.ActiveSide ? workspace.ActivePath : workspace.ActiveResources.GetValueOrDefault( side );
             if ( path is null || !book.Resources.ContainsKey( path ) )
             {
-                path = book.Documents.FirstOrDefault()?.Path;
+                path = book.Documents is [ var first, .. ] ? first.Path : null;
             }
             if ( path is null )
                 continue;

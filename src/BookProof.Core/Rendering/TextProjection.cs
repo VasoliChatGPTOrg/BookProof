@@ -85,7 +85,7 @@ public sealed partial class TextProjection
 
     public PageMarker? PageAt( int position ) => Pages.LastOrDefault( p => p.Position <= position );
 
-    public ReadingBlock? BlockAt( int position ) => Blocks.FirstOrDefault( b => position >= b.Start && position <= b.Start + b.Length ) ?? Blocks.LastOrDefault();
+    public ReadingBlock? BlockAt( int position ) => Blocks.FirstOrDefault( b => position >= b.Start && position <= b.Start + b.Length ) ?? ( Blocks is [ .., var last ] ? last : null );
 
     public static TextProjection Build( Book book, CompareOptions options, CancellationToken cancellationToken = default )
         => new Builder( book, options, cancellationToken ).Create();

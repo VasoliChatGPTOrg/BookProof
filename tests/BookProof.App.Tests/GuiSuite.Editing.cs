@@ -1,3 +1,5 @@
+using System.Text.RegularExpressions;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -7,8 +9,8 @@ internal sealed partial class GuiSuite
     private static readonly Dictionary<string, string> ReservedIcons = new( StringComparer.Ordinal );
 
     // Icon arguments of the control helpers, named icon fields and tuple elements, and glyphs placed directly.
-    private static readonly System.Text.RegularExpressions.Regex PlacedIconSource = new(
-        "\\b(?:Cmd|IconCommand|OutlineCommand|RibbonSmall|RibbonLarge|RibbonSplit)\\(\\s*\"[^\"]*\",\\s*[^\"()]*,\\s*\"(?<icon>[a-z-]+)\"|\\bRibbon(?:Icon)?Menu\\(\\s*UiText\\.\\w+,\\s*\"(?<icon>[a-z-]+)\"|\\bGlyph\\(\\s*\"(?<icon>[a-z-]+)\"|\\b\\w*Icon\\s*[:=]\\s*\"(?<icon>[a-z-]+)\"" );
+    [ GeneratedRegex( "\\b(?:Cmd|IconCommand|OutlineCommand|RibbonSmall|RibbonLarge|RibbonSplit)\\(\\s*\"[^\"]*\",\\s*[^\"()]*,\\s*\"(?<icon>[a-z-]+)\"|\\bRibbon(?:Icon)?Menu\\(\\s*UiText\\.\\w+,\\s*\"(?<icon>[a-z-]+)\"|\\bGlyph\\(\\s*\"(?<icon>[a-z-]+)\"|\\b\\w*Icon\\s*[:=]\\s*\"(?<icon>[a-z-]+)\"" ) ]
+    private static partial Regex PlacedIconSource();
 
     private void Editing()
     {
@@ -514,6 +516,8 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        // Issue #53 (THEME-06): every supplied icon geometry is used by a command or a placed control, or reserved by name for
+        // the design issue that will place it, so an unused or unknown icon fails.
         Test( "Every supplied icon geometry represents a command or a placed control unless a planned command reserves it",
             () =>
         {
@@ -532,7 +536,7 @@ internal sealed partial class GuiSuite
             // Other ribbon tabs, dock menus and validation rows exist only while shown, so their sources name the placement.
             var sourcePlaced = Directory.EnumerateFiles( Path.Combine( root, "src/BookProof.App" ), "*.cs", SearchOption.AllDirectories )
                 .Where( path => !path.Split( Path.DirectorySeparatorChar ).Intersect( [ "bin", "obj" ] ).Any() )
-                .SelectMany( path => PlacedIconSource.Matches( File.ReadAllText( path ) ) )
+                .SelectMany( path => PlacedIconSource().Matches( File.ReadAllText( path ) ) )
                 .Select( match => match.Groups[ "icon" ].Value )
                 .ToHashSet( StringComparer.Ordinal );
             var unconnected = ids

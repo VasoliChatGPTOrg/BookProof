@@ -60,7 +60,7 @@ internal sealed class SourceImageDialog : StudioDialog, IDisposable
         RefreshActions();
     }
 
-    private Control Layout( bool canSet ) => ScrollingForm(
+    private DockPanel Layout( bool canSet ) => ScrollingForm(
         [ DialogTitle( UiText.InsertOrEditImage ), WrappedText( canSet ? UiText.ImageEditingHelp : UiText.ProfileDisallowsImagesHelp ), WrappedText( UiText.ImageImportCheckpointHelp ) ],
         _apply,
         FormFields( _resources,

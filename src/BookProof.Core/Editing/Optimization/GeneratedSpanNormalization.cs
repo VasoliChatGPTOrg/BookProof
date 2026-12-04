@@ -18,7 +18,7 @@ internal static class GeneratedSpanNormalization
         var candidates = body.QuerySelectorAll( HtmlTags.Span )
             .Where( element => element.SourceReference?.Position.Index is { } position && lexical.TryGetValue( position, out var written )
                 && OnlyOwnedAttributes( written, layer ) && StyleOptimizationSafety.NeutralInlineBox( element ) )
-            .Where( element => !element.QuerySelectorAll( HtmlGrammar.DesignBlockSelector ).Any() )
+            .Where( element => element.QuerySelector( HtmlGrammar.DesignBlockSelector ) is null )
             .ToArray();
         var byElement = candidates.ToDictionary( element => element,
             element => lexical[ element.SourceReference!.Position.Index ] );
@@ -34,7 +34,7 @@ internal static class GeneratedSpanNormalization
                 unwrap.Add( element );
                 continue;
             }
-            if ( element.ChildNodes.Count() != 1 || element.FirstChild is not IElement child
+            if ( element.ChildNodes.Length != 1 || element.FirstChild is not IElement child
                 || !byElement.TryGetValue( child, out var nested )
                 || written.Attribute( MarkupAttributes.Class, "" ) != nested.Attribute( MarkupAttributes.Class, "" )
                 || !pureGenerated.Contains( element ) )
