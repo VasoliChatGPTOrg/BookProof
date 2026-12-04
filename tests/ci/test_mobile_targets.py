@@ -1,5 +1,6 @@
 """Keep the mobile heads' minimum OS versions within what their SDKs build and equal to the shared code's claim."""
 from pathlib import Path
+import plistlib
 import re
 import unittest
 import xml.etree.ElementTree as ElementTree
@@ -41,6 +42,13 @@ class MobileTargetTests(unittest.TestCase):
     # head stated 13.6, below the SDK minimum, and nothing outside a macOS runner caught it.
     def test_the_ios_head_targets_at_least_the_sdk_minimum(self):
         self.assertGreaterEqual(head_minimum(HEADS['ios']), IOS_SDK_MINIMUM)
+
+    # Issue #518: mobile run 55 reached the iOS 27 SDK's scene lifecycle check and failed with MT7199.
+    def test_ios_enables_the_uikit_scene_lifecycle_for_one_workspace(self):
+        info = plistlib.loads(HEADS['ios'].with_name('Info.plist').read_bytes())
+        scene_manifest = info['UIApplicationSceneManifest']
+        self.assertIsInstance(scene_manifest, dict)
+        self.assertIs(scene_manifest['UIApplicationSupportsMultipleScenes'], False)
 
     # Issue #518 (validate the new runtime on every head): the shared code's platform claim follows each head's minimum,
     # so the analyzer checks API use against the version the app actually requires.
