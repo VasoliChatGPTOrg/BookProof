@@ -161,6 +161,9 @@ internal interface IStudioDialogs
     /// <summary>Shows the preflight of a print; true when its report should be saved.</summary>
     Task<bool> PrintPreflightAsync( Window owner, PrintPreflightReport report );
 
+    /// <summary>Shows the publication dashboard; the identifier of the command to run next, or null.</summary>
+    Task<string?> PublicationReadinessAsync( Window owner, PublicationReadiness readiness );
+
     Task<bool> ReviewBatchAsync( Window owner, ReviewBatchRequest request );
 
     /// <summary>Asks which recovery version to restore, whether to discard them all, or to decide at a later start.</summary>

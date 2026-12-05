@@ -703,6 +703,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "open-pdf", () => PickAndOpenAsync( UiText.OriginalPDF, [ FilePatterns.Pdf ], OpenPdfFromPathAsync ) );
         _commandRouter.Register( "save", () => SaveLiveAsync(), () => FileCommandUnavailable( "save" ) );
         _commandRouter.Register( "export", () => ExportLiveAsync(), () => FileCommandUnavailable( "export" ) );
+        _commandRouter.Register( PublicationReadinessCommand, ShowPublicationReadinessAsync );
         _commandRouter.Register( "open-project", () => PickAndOpenAsync( UiText.OpenProject, [ FilePatterns.Project ],
             path => LoadProjectLiveAsync( path, confirmReplacement: true ) ) );
         _commandRouter.Register( [ "report", "report-html", "report-text" ], ExportValidationReportAsync, _ => ReportUnavailable() );

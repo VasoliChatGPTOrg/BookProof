@@ -109,6 +109,7 @@ internal sealed partial class CoreSuite
         await TransformRuleChecks();
         await CssTransformChecks();
         await StyleInventoryChecks();
+        await PublicationReadinessChecks();
         await HtmlTransformChecks();
         await ClipboardTableChecks();
         await EndnoteChecks();

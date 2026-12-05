@@ -12,6 +12,45 @@ Issues taken by this runner carry the `runner: fable` label and no assignee. New
 - `native-desktop` and `avalonia-devtools` are unavailable in the cloud container (`scripts/preflight.py --task gui`);
   GUI evidence is the headless suite and `scripts/capture_gui.py`.
 
+## 2026-12-05 — #465 Publication dashboard and export readiness
+
+State: the dashboard slice implemented and verified locally; **not closed** (no CI run; a person approves the dialog;
+the points below are open). #465 labelled `runner: fable`.
+
+What already existed and was not rebuilt: the Metadata form, the cover choice, the contents editor, validation with its
+profile and report, Apply drafts and the EPUB export with its refusals (`FileCommandRules`).
+
+What this adds:
+
+- Core `PublicationReadiness` (`src/BookProof.Core/Publishing/`): `Read( revision, validationState, profile )` returns
+  one check each for the revision format, drafts, title, language, identifier, creator, cover, contents and validation,
+  with the value found or the count concerned. A check is **blocking exactly where the export refuses**: no EPUB
+  revision, an invalid draft, and (only while no draft is pending) a failed validation or errors the profile blocks on.
+  Missing metadata, cover or contents, pending drafts, a validation that was not run, is stale, has warnings or errors
+  the profile lets through are attention. Reading changes nothing and runs no validation.
+- App: command `publication-readiness` ("Publication readiness", File category of the command catalog, so the command
+  search offers it) opens `PublicationReadinessDialog`: the checks as rows, the first unsettled one selected,
+  "Settle selected" and "Export EPUB". The dialog closes with the identifier of an existing command (`metadata`,
+  `book-cover`, `toc`, `validation`, `apply-drafts`, `drafts`, `export`), which then runs after the dashboard's own
+  command returned (commands do not nest). There is no second export path: every refusal, confirmation and draft rule
+  of those commands applies unchanged.
+
+Tests: `CoreSuite.PublicationReadiness.cs` (2 checks: values and missing parts; blocking mirrors the export rules for
+errors, profile, failure, drafts) and `GuiSuite.PublicationReadiness.cs` (no revision; the sample's missing author
+settled through Metadata as one undoable edit; pending and invalid drafts against `CommandUnavailable( "export" )`;
+the native dialog; export to a file). Capture `publication-readiness-dialog.png` inspected: nine rows, the blocked
+summary, Export disabled; the last row was clipped at 520 px height, the dialog is now 580 px (not re-captured).
+
+Open points:
+
+- The command has no ribbon button. The EPUB tab's Package group is full and the V17 reference fixes ribbon geometry,
+  so the placement (Publishing workspace home, or a Package/Validation menu) is a design decision left to a person.
+- The dashboard reads the committed revision: metadata typed into a package draft counts only after Apply (the Drafts
+  row says that drafts are pending).
+- The dialog is modal and static; it does not refresh after the follow-up command. Reopen it to see the new state.
+- Not done from #465: a dashboard pane inside the Publishing workspace, print/PDF readiness in the same list (the print
+  preflight of #461 is its own dialog), cover preview, and target-specific checks (store profiles).
+
 ## 2026-12-05 — #466 Style catalog: class inventory with rules, uses and effect
 
 State: the missing parts of the catalog implemented and verified locally; **not closed** (no CI run; a person approves

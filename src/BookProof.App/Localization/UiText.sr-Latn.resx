@@ -10560,4 +10560,100 @@ Predlog: {4}</value>
   <data name="StyleInventoryOpened" xml:space="preserve">
     <value>Otvoreno: {0}, iz popisa klasa.</value>
   </data>
+  <data name="PublicationReadinessCommandTitle" xml:space="preserve">
+    <value>Spremnost publikacije</value>
+  </data>
+  <data name="PublicationReadinessHelp" xml:space="preserve">
+    <value>Šta revizija ima i šta njenom izvozu još treba. Blokirajuće stavke zaustavljaju izvoz EPUB-a; ostale vredi pogledati pre objavljivanja. Ovde se ništa ne menja.</value>
+  </data>
+  <data name="PublicationReadinessChecks" xml:space="preserve">
+    <value>Provere publikacije</value>
+  </data>
+  <data name="PublicationReadinessRow" xml:space="preserve">
+    <value>{0} · {1}: {2}</value>
+  </data>
+  <data name="PublicationReadinessReady" xml:space="preserve">
+    <value>Publikacija je spremna za izvoz.</value>
+  </data>
+  <data name="PublicationReadinessAttention" xml:space="preserve">
+    <value>Izvoz je moguć. Stavke koje traže pažnju: {0}.</value>
+  </data>
+  <data name="PublicationReadinessBlocked" xml:space="preserve">
+    <value>Izvoz je blokiran. Blokirajuće stavke: {0}.</value>
+  </data>
+  <data name="PublicationReadinessSettle" xml:space="preserve">
+    <value>Reši izabrano</value>
+  </data>
+  <data name="PublicationReadinessShown" xml:space="preserve">
+    <value>Spremnost publikacije: {0}</value>
+  </data>
+  <data name="PublicationLevelReady" xml:space="preserve">
+    <value>Spremno</value>
+  </data>
+  <data name="PublicationLevelAttention" xml:space="preserve">
+    <value>Pažnja</value>
+  </data>
+  <data name="PublicationLevelBlocking" xml:space="preserve">
+    <value>Blokira izvoz</value>
+  </data>
+  <data name="PublicationCheckRevision" xml:space="preserve">
+    <value>Revizija</value>
+  </data>
+  <data name="PublicationCheckDrafts" xml:space="preserve">
+    <value>Nacrti</value>
+  </data>
+  <data name="PublicationCheckTitle" xml:space="preserve">
+    <value>Naslov</value>
+  </data>
+  <data name="PublicationCheckIdentifier" xml:space="preserve">
+    <value>Identifikator</value>
+  </data>
+  <data name="PublicationCheckCreator" xml:space="preserve">
+    <value>Autor</value>
+  </data>
+  <data name="PublicationCheckCover" xml:space="preserve">
+    <value>Korice</value>
+  </data>
+  <data name="PublicationCheckContents" xml:space="preserve">
+    <value>Sadržaj</value>
+  </data>
+  <data name="PublicationFindingListed" xml:space="preserve">
+    <value>naveden u navigacionom dokumentu</value>
+  </data>
+  <data name="PublicationFindingMissing" xml:space="preserve">
+    <value>nedostaje</value>
+  </data>
+  <data name="PublicationFindingNoDrafts" xml:space="preserve">
+    <value>sve izmene su primenjene</value>
+  </data>
+  <data name="PublicationFindingPendingDrafts" xml:space="preserve">
+    <value>izmenjeni nacrti: {0}; izvoz ih primenjuje</value>
+  </data>
+  <data name="PublicationFindingInvalidDrafts" xml:space="preserve">
+    <value>neispravni nacrti: {0}; ispravite ih ili odbacite</value>
+  </data>
+  <data name="PublicationFindingValidationCurrent" xml:space="preserve">
+    <value>aktuelna, bez grešaka i upozorenja</value>
+  </data>
+  <data name="PublicationFindingValidationWarnings" xml:space="preserve">
+    <value>aktuelna, upozorenja: {0}</value>
+  </data>
+  <data name="PublicationFindingValidationErrors" xml:space="preserve">
+    <value>greške: {0}; profil dozvoljava izvoz</value>
+  </data>
+  <data name="PublicationFindingValidationBlocks" xml:space="preserve">
+    <value>greške koje blokiraju izvoz: {0}</value>
+  </data>
+  <data name="PublicationFindingValidationFailed" xml:space="preserve">
+    <value>nije uspela: {0}</value>
+  </data>
+  <data name="PublicationFindingValidationNotRun" xml:space="preserve">
+    <value>još nije pokrenuta</value>
+  </data>
+  <data name="PublicationFindingValidationStale" xml:space="preserve">
+    <value>zastarela; pokrenite je ponovo</value>
+  </data>
+  <data name="PublicationFindingValidationAwaitsDrafts" xml:space="preserve">
+    <value>rezultati opisuju potvrđenu reviziju, a ne izmenjene nacrte: {0}</value>
+  </data>
 </root>

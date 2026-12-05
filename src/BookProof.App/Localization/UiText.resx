@@ -10560,4 +10560,100 @@ Suggestion: {4}</value>
   <data name="StyleInventoryOpened" xml:space="preserve">
     <value>Opened {0} from the class inventory.</value>
   </data>
+  <data name="PublicationReadinessCommandTitle" xml:space="preserve">
+    <value>Publication readiness</value>
+  </data>
+  <data name="PublicationReadinessHelp" xml:space="preserve">
+    <value>What the revision has and what its export still needs. Blocking items stop the EPUB export; the others deserve a look before publishing. Nothing is changed here.</value>
+  </data>
+  <data name="PublicationReadinessChecks" xml:space="preserve">
+    <value>Publication checks</value>
+  </data>
+  <data name="PublicationReadinessRow" xml:space="preserve">
+    <value>{0} · {1}: {2}</value>
+  </data>
+  <data name="PublicationReadinessReady" xml:space="preserve">
+    <value>The publication is ready to export.</value>
+  </data>
+  <data name="PublicationReadinessAttention" xml:space="preserve">
+    <value>The export is possible. Items that need attention: {0}.</value>
+  </data>
+  <data name="PublicationReadinessBlocked" xml:space="preserve">
+    <value>The export is blocked. Blocking items: {0}.</value>
+  </data>
+  <data name="PublicationReadinessSettle" xml:space="preserve">
+    <value>Settle selected</value>
+  </data>
+  <data name="PublicationReadinessShown" xml:space="preserve">
+    <value>Publication readiness: {0}</value>
+  </data>
+  <data name="PublicationLevelReady" xml:space="preserve">
+    <value>Ready</value>
+  </data>
+  <data name="PublicationLevelAttention" xml:space="preserve">
+    <value>Attention</value>
+  </data>
+  <data name="PublicationLevelBlocking" xml:space="preserve">
+    <value>Blocks export</value>
+  </data>
+  <data name="PublicationCheckRevision" xml:space="preserve">
+    <value>Revision</value>
+  </data>
+  <data name="PublicationCheckDrafts" xml:space="preserve">
+    <value>Drafts</value>
+  </data>
+  <data name="PublicationCheckTitle" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="PublicationCheckIdentifier" xml:space="preserve">
+    <value>Identifier</value>
+  </data>
+  <data name="PublicationCheckCreator" xml:space="preserve">
+    <value>Author</value>
+  </data>
+  <data name="PublicationCheckCover" xml:space="preserve">
+    <value>Cover</value>
+  </data>
+  <data name="PublicationCheckContents" xml:space="preserve">
+    <value>Table of contents</value>
+  </data>
+  <data name="PublicationFindingListed" xml:space="preserve">
+    <value>listed in the navigation document</value>
+  </data>
+  <data name="PublicationFindingMissing" xml:space="preserve">
+    <value>missing</value>
+  </data>
+  <data name="PublicationFindingNoDrafts" xml:space="preserve">
+    <value>every change is applied</value>
+  </data>
+  <data name="PublicationFindingPendingDrafts" xml:space="preserve">
+    <value>modified drafts: {0}; the export applies them</value>
+  </data>
+  <data name="PublicationFindingInvalidDrafts" xml:space="preserve">
+    <value>invalid drafts: {0}; fix or discard them</value>
+  </data>
+  <data name="PublicationFindingValidationCurrent" xml:space="preserve">
+    <value>current, without errors or warnings</value>
+  </data>
+  <data name="PublicationFindingValidationWarnings" xml:space="preserve">
+    <value>current, warnings: {0}</value>
+  </data>
+  <data name="PublicationFindingValidationErrors" xml:space="preserve">
+    <value>errors: {0}; the profile lets the export through</value>
+  </data>
+  <data name="PublicationFindingValidationBlocks" xml:space="preserve">
+    <value>errors that block the export: {0}</value>
+  </data>
+  <data name="PublicationFindingValidationFailed" xml:space="preserve">
+    <value>failed: {0}</value>
+  </data>
+  <data name="PublicationFindingValidationNotRun" xml:space="preserve">
+    <value>not run yet</value>
+  </data>
+  <data name="PublicationFindingValidationStale" xml:space="preserve">
+    <value>out of date; run it again</value>
+  </data>
+  <data name="PublicationFindingValidationAwaitsDrafts" xml:space="preserve">
+    <value>the results describe the committed revision, not the modified drafts: {0}</value>
+  </data>
 </root>

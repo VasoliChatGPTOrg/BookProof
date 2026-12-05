@@ -1,0 +1,37 @@
+namespace Vipl.BookProof.App;
+
+public sealed partial class StudioWindow
+{
+    private const string PublicationReadinessCommand = "publication-readiness";
+
+    /// <summary>The command the publication dashboard was closed with, running after the dashboard's own; tests wait for it.</summary>
+    internal Task PublicationFollowUpTask { get; private set; } = Task.CompletedTask;
+
+    /// <summary>The readiness of the committed revision with the validation state of the live session.</summary>
+    internal PublicationReadiness ReadPublicationReadiness() => PublicationReadiness.Read( Session.Project.After, _analysis.StateFor( Session ), Session.Project.Profile );
+
+    /// <summary>
+    /// Shows the publication dashboard (#465) and then runs the existing command it was closed with: the one that
+    /// settles the chosen check, or the EPUB export. The dashboard has no engine of its own, so every refusal,
+    /// confirmation and draft rule of those commands applies unchanged.
+    /// </summary>
+    private async Task ShowPublicationReadinessAsync()
+    {
+        var readiness = ReadPublicationReadiness();
+        GlobalStatus.Text = UiText.Format( UiText.PublicationReadinessShown, PublicationReadinessText.Summary( readiness ) );
+        if ( await Dialogs.PublicationReadinessAsync( this, readiness ) is { } command && !_closed )
+        {
+            PublicationFollowUpTask = RunAfterCurrentCommandAsync( command );
+        }
+    }
+
+    /// <summary>Runs <paramref name="command"/> once the command that asked for it has returned, since commands do not nest.</summary>
+    private async Task RunAfterCurrentCommandAsync( string command )
+    {
+        await Task.Yield();
+        if ( !_closed )
+        {
+            await ExecuteAsync( command );
+        }
+    }
+}

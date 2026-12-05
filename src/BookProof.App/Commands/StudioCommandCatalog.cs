@@ -184,6 +184,7 @@ internal static class StudioCommandCatalog
         new( "open-project", UiText.OpenProject, UiText.File, Icon: "folder" ),
         new( "save", UiText.SaveProject, UiText.File, new( Key.S, ShortcutKeys.Command ), Icon: "save" ),
         new( "export", UiText.ExportEPUB, UiText.File, Icon: "export-epub" ),
+        new( "publication-readiness", UiText.PublicationReadinessCommandTitle, UiText.File, Icon: "validation" ),
         new( "mode-edit", UiText.EditMode, UiText.Workspace, Icon: "edit" ),
         new( "maximize-editor", UiText.MaximizeEditor, UiText.Workspace, Icon: "fit-width" ),
         new( "mode-compare", UiText.CompareMode, UiText.Workspace, Icon: "compare" ),
