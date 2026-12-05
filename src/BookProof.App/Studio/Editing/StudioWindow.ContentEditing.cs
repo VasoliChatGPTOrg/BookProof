@@ -150,8 +150,7 @@ public sealed partial class StudioWindow
         }
         var view = State.ViewFor( buffer.Side, buffer.Path );
         var selection = view.Selection ?? new( view.Position!, view.Position! );
-        var range = new SourceSelection( ResolveSourceOffset( buffer, selection.Anchor, 0 ), ResolveSourceOffset( buffer, selection.Active, 0 ) );
-        return new( CaptureSource( buffer ), range, view.Selection, view.Position );
+        return new( CaptureSource( buffer ), DesignSourceRange( buffer, selection ), view.Selection, view.Position );
     }
 
     private bool CurrentContentSelection( ContentSelection input )
@@ -163,8 +162,42 @@ public sealed partial class StudioWindow
             return false;
         if ( input.Source is SourceContext code )
             return ContentUsesCode && CurrentSourceContext( code );
-        var view = State.ViewFor( input.Source.Buffer.Side, input.Source.Buffer.Path );
-        return !ContentUsesCode && view.Selection == input.Design && view.Position == input.Position;
+        return CurrentDesignSourceRange( input );
+    }
+
+    private SourceSelection DesignSourceRange( SourceBuffer buffer, DocumentSelection selection ) =>
+        new( ResolveSourceOffset( buffer, selection.Anchor, 0 ), ResolveSourceOffset( buffer, selection.Active, 0 ) );
+
+    private bool CurrentDesignSourceRange( ContentSelection input )
+    {
+        if ( ContentUsesCode )
+            return false;
+        var buffer = input.Source.Buffer;
+        var view = State.ViewFor( buffer.Side, buffer.Path );
+        // The viewport can publish a new position while a dialog owns focus. An explicit selection still owns the edit.
+        var selection = DesignSelection( view.Selection, view.Position );
+        var captured = DesignSelection( input.Design, input.Position );
+        return selection is not null && captured is not null && SameDesignPoint( buffer, captured.Anchor, selection.Anchor ) &&
+            SameDesignPoint( buffer, captured.Active, selection.Active );
+    }
+
+    private static DocumentSelection? DesignSelection( DocumentSelection? selection, DocumentLocation? position ) =>
+        selection ?? ( position is { } caret ? new( caret, caret ) : null );
+
+    private bool SameDesignPoint( SourceBuffer buffer, DocumentLocation captured, DocumentLocation current )
+    {
+        if ( captured.SourceOffset is not null && current.SourceOffset is not null )
+            return ResolveSourceOffset( buffer, captured, 0 ) == ResolveSourceOffset( buffer, current, 0 );
+
+        // A rendered paragraph can report its text position without the raw offset restored from Code.
+        return ResolveSourceOffset( buffer, captured with
+        {
+            SourceOffset = null
+        }, 0 ) ==
+            ResolveSourceOffset( buffer, current with
+            {
+                SourceOffset = null
+            }, 0 );
     }
 
     private Task RunContentDialogAsync( string command, Func<ContentDialogContext, LatestOperation.Ticket, Task> edit ) => _sourceEdits.RunAsync( async work =>
@@ -240,7 +273,6 @@ public sealed partial class StudioWindow
     private async Task<bool> ApplyContentResultAsync( ContentSelection input, SourceStructureResult result )
     {
         var buffer = input.Source.Buffer;
-        var view = State.ViewFor( buffer.Side, buffer.Path );
         if ( input.Source is SourceContext code )
         {
             if ( !ContentUsesCode || !CurrentSourceContext( code ) )
@@ -250,7 +282,7 @@ public sealed partial class StudioWindow
         }
         else
         {
-            if ( ContentUsesCode || view.Selection != input.Design || view.Position != input.Position )
+            if ( !CurrentDesignSourceRange( input ) )
                 return false;
             Session.UpdateDraft( buffer, result.Text );
             RestoreContentResultSelection( input, result );

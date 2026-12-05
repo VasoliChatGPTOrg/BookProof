@@ -1,3 +1,4 @@
+using System.Xml.Linq;
 using Vipl.BookProof.App.Dialogs.References;
 using CoreErrorText = Vipl.BookProof.Core.Localization.ErrorText;
 
@@ -89,6 +90,44 @@ internal sealed partial class GuiSuite
 
             Execute( studio, "undo" );
             Check( buffer.Draft == before, "Undo did not remove the bibliography in one step" );
+            studio.CloseTestSession();
+        } );
+
+        // Issue #393 (native insertion at the actual caret, before the next block, with one Undo): the Design
+        // editor uses document positions for the same References command and keeps the neighboring citations.
+        Test( "Insert bibliography from Design keeps the surrounding paragraphs and undoes in one step",
+            () =>
+        {
+            var ( studio, original, originalBytes ) = OpenBibliographyBook();
+            var project = studio.Session.Project;
+            var revisionBytes = Snapshot( project.After! );
+            var library = project.Citations;
+            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+            var before = buffer.Draft;
+
+            PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "<p id='c2'>", 0 );
+            Execute( studio, "view-design" );
+            SelectDesignText( studio, "c2", 0, 0 );
+            var view = studio.State.ViewFor( BookSide.Revision, "book.xhtml" );
+            var ( dialog, inserting ) = OpenTextDialog<BibliographyDialog>( studio, "insert-bibliography" );
+            // A viewport reading can arrive while the dialog has focus. It must not replace the retained caret.
+            Check( view.Selection?.Active.ElementId == "c2", "The dialog did not retain the Design caret" );
+            view.Position = new( BookSide.Revision, "book.xhtml", "c1" );
+            InvokeTextDialogButton( dialog, UiText.BibliographyInsert, inserting );
+            Check( buffer.Draft != before, "The Design caret did not produce a bibliography draft: " + studio.GlobalStatus.Text );
+
+            var body = XDocument.Parse( buffer.Draft ).Descendants( XName.Get( HtmlTags.Body, XmlNamespaces.Xhtml ) ).Single();
+            var children = body.Elements().ToArray();
+            Check( children.Select( element => ( string? ) element.Attribute( MarkupAttributes.Id ) ).SequenceEqual( [ "c1", "bibliography", "c2" ] ),
+                "The bibliography did not land between the two Design paragraphs" );
+            Check( children[ 0 ].Value == "As shown (Kant, 1790) here." && children[ 2 ].Value == "Later (Kant, 1793).",
+                "Bibliography insertion changed the text surrounding the Design caret" );
+            var resultingProject = studio.Session.Project;
+            Check( Preserved( resultingProject.After!, revisionBytes ) && Preserved( original, originalBytes ) && ReferenceEquals( resultingProject.Citations, library ),
+                "The Design draft changed the committed books or citation library" );
+
+            Execute( studio, "undo" );
+            Check( buffer.Draft == before && !studio.Session.HasDrafts, "One Undo did not restore the original Design source" );
             studio.CloseTestSession();
         } );
     }
