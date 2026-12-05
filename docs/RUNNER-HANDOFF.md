@@ -19,9 +19,12 @@ checks, 17 approved capture baselines, 14 packaging checks, 83 CI policy checks,
 formatting and clone checks. Browser and release jobs track distribution separately.
 
 - Bibliography validation `9d740954` and immediate-open synchronization
-  `53233bf3` are on main and passed build 759. The bibliography fix still leaves
-  Design insertion coverage and the remaining #393 feature work open. The
-  local GUI run passed 668 checks and matched all 17 approved baselines.
+  `53233bf3` are on main and passed build 759. The local GUI run passed 668 checks
+  and matched all 17 approved baselines. `50a1fcdc` adds Design insertion
+  coverage for #393 and compares the editing endpoints when the viewport
+  refreshes or a raw source offset is absent. The targeted Design and Code
+  bibliography checks and the Design citation check passed locally. The
+  remaining bibliography settings and References-workspace scope stay open.
 - TD-66 (`68a6a9d8`, #520), TD-67 (`53233bf3`, #523) and TD-68
   (`5fee7863`, #525) are ancestors of the tested commit. The issue endpoints
   returned HTTP 404 from the connected account, so the test evidence is recorded
@@ -32,13 +35,53 @@ formatting and clone checks. Browser and release jobs track distribution separat
   `7419eac9` adds the UIKit scene manifest required by the iOS 27 SDK and relies
   on Avalonia's existing scene delegate. Simulator launch, emulator/device
   behavior and signed device execution still need verification for #518.
-- #470 and #464 share `claude/wip-470-464` and the approved findings layout,
-  including the compact summary line. Verify the replay against current main
-  and update only the owner-approved Problems panel and EPUB ribbon baselines.
-  #454 and #444 still have unfinished branches, and #489 needs the inspection
-  run against the final main before generating its baseline. #451–#453 have Core
-  work on main and need their native UI after #454. #385 still needs native
-  secure credential storage. #391 still reports unsupported CSL options
+- #470 and #464 are on main through `488ec8f5`, with 14 owner-approved
+  baseline updates for the Problems panel and EPUB ribbon. Both desktop test
+  jobs and the browser job passed in
+  [build 764](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47407316233).
+  The shared result registry and remaining accessibility and correction
+  integration stay open.
+- #454 landed as `3ce8ef75` with the text rule editor and one-step Apply.
+  Rule persistence, import and export, and remaining Automation integration
+  stay open. #444 landed as `3f4c970f` with profile findings and author CSS
+  sources in the Print inspector. Typed assets and dependent-view verification
+  stay open. The full local Core suite passed at each checkpoint, with 525 checks
+  for #454 and 528 for #444. Their focused GUI checks and 17 approved baselines
+  passed. Both commits passed [build 769](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47450933037).
+- The exact build 764 x86 package failed at SkiaSharp `SKTypeface.FromStream`.
+  `570ca4a2` aligns managed and native SkiaSharp at 4.151.1 on Windows x86 only.
+  [Build 765](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47449035149)
+  passed both desktop test jobs and all seven desktop packages, including
+  [standalone x86 verification](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47449035149/job/145459369719).
+  The [published release](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/build-0.3.0.765)
+  includes the verified Windows x64 and x86 executables. Native Intel and Apple
+  silicon both passed the [release-specific launch verification](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47453451862).
+  [#514](https://github.com/VasoliChatGPTOrg/BookProof/issues/514#issuecomment-7428135621)
+  closed with this passing desktop test job, all seven packages and native smoke tests.
+  [#515](https://github.com/VasoliChatGPTOrg/BookProof/issues/515#issuecomment-7428248205)
+  closed with desktop, browser and mobile upgrade evidence.
+- #489 (TD-43) and #526 (TD-69) also return HTTP 404 to the connected account.
+  `2abdbad8` fixes #526. The historical Zotero ribbon pair now fails with 462
+  of its 893 changed pixels in one comparison region. Two GUI comparison
+  regressions and all 17 approved baselines passed locally. The same baseline
+  comparison passed in [build 772](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47458380577).
+  That run's separate #409 stale-marker test failed and was corrected in
+  `673becaa`. Its verified [Windows x64 test executable](https://github.com/VasoliChatGPTOrg/BookProof/releases/download/windows-test-0.3.0.772/BookProof-0.3.0.772-win-x64.exe)
+  was still published.
+- #489 remains on the local `handover/resharper-inspection` branch at `313f2d34`.
+  Its six baseline-policy tests passed. The Release build now resolves PeachPDF
+  through its compiled assemblies. The environment restart interrupted the
+  full InspectCode run before it could write a complete SARIF report. Generate
+  the initial baseline from a completed run on current main before enabling
+  the gate. The empty baseline is still a placeholder on that branch.
+- #516 and #518 retain mobile runtime verification. `4dabe8e7` sets the iOS
+  deployment floor to 17. The PDFium framework linked by mobile build 59
+  declares that floor for the simulator and device. The Android APK contains
+  the three native graphics libraries for arm64 and x64. The four mobile
+  policy checks passed. [Mobile run 62](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47480373729)
+  built the Android APK and iOS simulator app from the amended target.
+- #451–#453 have Core work on main and need their native UI. #385 still needs
+  native secure credential storage. #391 still reports unsupported CSL options
   including given-name disambiguation, as documented in the citation model.
 
 The [December checkpoint](design/LOOP-STATUS.md#december-checkpoint) records
