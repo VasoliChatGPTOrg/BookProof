@@ -31,7 +31,8 @@ public sealed class BookPrintService
     private static async Task<PrintOutput> RenderOnWorkerAsync( BookSnapshot book, PrintProfile profile, CancellationToken cancellationToken )
     {
         var findings = ImmutableArray.CreateBuilder<PrintFinding>();
-        var flow = PrintFlow.Build( book, cancellationToken );
+        var styles = PrintStyles.Read( profile );
+        var flow = PrintFlow.Build( book, styles, cancellationToken );
         findings.AddRange( flow.Findings );
         var page = PrintPageStyle.Resolve( profile, PrintAuthorStyle.Read( flow.Stylesheets, cancellationToken ), findings );
         var language = book.Metadata.FirstOrDefault( item => item.Name == EpubElements.Language )?.Value;
@@ -45,7 +46,7 @@ public sealed class BookPrintService
         };
         page.Apply( options );
 
-        var context = new BookRenderContext( book, flow.BaseUri );
+        var context = new BookRenderContext( book, flow.BaseUri, styles );
         cancellationToken.ThrowIfCancellationRequested();
         using var document = await HtmlDocument.LoadAsync( flow.Xhtml, context, options );
         cancellationToken.ThrowIfCancellationRequested();
@@ -57,6 +58,7 @@ public sealed class BookPrintService
         var pages = Pages( document, flow.Anchors, cancellationToken );
         var pdf = await WritePdfAsync( document, context, Title( book ), language, cancellationToken );
         findings.AddRange( EngineFindings( document, context, pages ) );
+        findings.AddRange( styles.Findings() );
         return new( new( pages, findings.ToImmutable() ), pdf );
     }
 

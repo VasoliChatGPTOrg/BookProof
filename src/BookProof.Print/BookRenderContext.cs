@@ -17,6 +17,7 @@ internal sealed class BookRenderContext : PdfRenderContext
 {
     private const string ContentTypeHeader = "Content-Type";
     private const string DataScheme = "data";
+    private const string StylesheetMediaType = "text/css";
 
     /// <summary>
     /// Apple's last-resort font: it covers every code point with a glyph that only shows the block the character belongs
@@ -27,12 +28,14 @@ internal sealed class BookRenderContext : PdfRenderContext
     private static readonly Uri BookBase = new( EpubFormat.DocumentBase );
 
     private readonly BookSnapshot _book;
+    private readonly PrintStyles _styles;
     private readonly ConcurrentDictionary<int, byte> _missingCodePoints = new();
     private readonly ConcurrentDictionary<string, byte> _unavailableResources = new( StringComparer.Ordinal );
 
-    internal BookRenderContext( BookSnapshot book, Uri documentBase )
+    internal BookRenderContext( BookSnapshot book, Uri documentBase, PrintStyles styles )
     {
         _book = book;
+        _styles = styles;
         BaseUri = documentBase;
         foreach ( var ( keyword, generic ) in FontDefaults.GenericFamilies )
         {
@@ -67,9 +70,16 @@ internal sealed class BookRenderContext : PdfRenderContext
             return default;
         }
 
+        var mediaType = EpubFormat.MediaTypeFor( Path.GetExtension( path ).ToLowerInvariant() );
+        if ( mediaType == StylesheetMediaType )
+        {
+            // The engine reads a linked stylesheet here, so the profile's style filters apply to what it is served.
+            bytes = _styles.Stylesheet( bytes, path );
+        }
+
         var headers = new Dictionary<string, string[]>( StringComparer.OrdinalIgnoreCase )
         {
-            [ ContentTypeHeader ] = [ EpubFormat.MediaTypeFor( Path.GetExtension( path ).ToLowerInvariant() ) ]
+            [ ContentTypeHeader ] = [ mediaType ]
         };
         return ValueTask.FromResult<RNetworkResponse?>( new( new MemoryStream( bytes.ToArray(), false ), headers ) );
     }

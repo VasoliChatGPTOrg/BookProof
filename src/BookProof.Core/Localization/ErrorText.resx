@@ -2177,4 +2177,28 @@ AFTER
   <data name="HtmlRuleResultNotWellFormed" xml:space="preserve">
     <value>The accepted changes would leave {0} not well-formed: {1}</value>
   </data>
+  <data name="PrintOnlyCssTooLong" xml:space="preserve">
+    <value>The print-only CSS is longer than {0} characters; none of it is used.</value>
+  </data>
+  <data name="PrintOnlyCssNotClosed" xml:space="preserve">
+    <value>The print-only CSS has a block, string, comment or parenthesis that does not close; none of it is used.</value>
+  </data>
+  <data name="PrintOnlyCssImportRefused" xml:space="preserve">
+    <value>Print-only CSS, line {0}: @import is not used, because print-only CSS loads no other stylesheet.</value>
+  </data>
+  <data name="PrintOnlyCssRuleNotSupported" xml:space="preserve">
+    <value>Print-only CSS, line {0}: {1} is not used. Print-only CSS takes style rules, @media, @supports and @page.</value>
+  </data>
+  <data name="PrintOnlyCssResourceRefused" xml:space="preserve">
+    <value>Print-only CSS, line {0}: “{1}” is not used, because print-only CSS names no resource.</value>
+  </data>
+  <data name="PrintOnlyCssScriptRefused" xml:space="preserve">
+    <value>Print-only CSS, line {0}: “{1}” is not used, because it could run script or hides its value behind an escape.</value>
+  </data>
+  <data name="PrintStylePropertyNameNotValid" xml:space="preserve">
+    <value>“{0}” in the list of CSS properties to remove is not a property name; it is ignored.</value>
+  </data>
+  <data name="PrintShorthandsNotExpanded" xml:space="preserve">
+    <value>{0} shorthand declarations in {1} were kept as written, because their value cannot be split with certainty.</value>
+  </data>
 </root>

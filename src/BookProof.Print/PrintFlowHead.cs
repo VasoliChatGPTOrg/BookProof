@@ -8,7 +8,7 @@ namespace Vipl.BookProof.Print;
 /// flow every stylesheet applies to every document, so a document whose stylesheets differ from the first document's is
 /// a finding.
 /// </summary>
-internal sealed class PrintFlowHead( IDocument flow, BookSnapshot book )
+internal sealed class PrintFlowHead( IDocument flow, BookSnapshot book, PrintStyles styles )
 {
     private readonly HashSet<string> _linked = new( StringComparer.Ordinal );
     private readonly HashSet<string> _styles = new( StringComparer.Ordinal );
@@ -28,8 +28,10 @@ internal sealed class PrintFlowHead( IDocument flow, BookSnapshot book )
             }
             else if ( element.LocalName == HtmlTags.Style && _styles.Add( element.TextContent ) )
             {
-                _stylesheets.Add( element.TextContent );
-                flow.Head!.AppendChild( flow.Import( element, true ) );
+                var style = flow.Import( element, true );
+                style.TextContent = styles.Stylesheet( element.TextContent, document.Path );
+                _stylesheets.Add( style.TextContent );
+                flow.Head!.AppendChild( style );
             }
         }
 
@@ -39,6 +41,17 @@ internal sealed class PrintFlowHead( IDocument flow, BookSnapshot book )
             findings.Add( new( PrintFindingKind.StylesheetsApplyToWholeFlow, ErrorText.Format( ErrorText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook, document.Path ),
                 document.Path ) );
         }
+    }
+
+    /// <summary>Adds the profile's print-only CSS after every stylesheet of the book, so that it wins where the cascade compares order.</summary>
+    internal void AddPrintOnly( string css )
+    {
+        if ( css.Trim().Length == 0 )
+            return;
+        var style = flow.CreateElement( HtmlTags.Style );
+        style.TextContent = css;
+        flow.Head!.AppendChild( style );
+        _stylesheets.Add( css );
     }
 
     /// <summary>
@@ -75,7 +88,7 @@ internal sealed class PrintFlowHead( IDocument flow, BookSnapshot book )
             return;
         try
         {
-            _stylesheets.Add( Book.Decode( bytes ) );
+            _stylesheets.Add( styles.Stylesheet( Book.Decode( bytes ), path ) );
         }
         catch ( DecoderFallbackException )
         {

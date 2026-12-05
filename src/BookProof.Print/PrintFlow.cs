@@ -59,13 +59,14 @@ internal sealed class PrintFlow
 
     internal ImmutableArray<PrintFinding> Findings { get; }
 
-    internal static PrintFlow Build( BookSnapshot book, CancellationToken cancellationToken )
+    /// <param name="styles">The profile's CSS settings, applied to the copies of the documents and stylesheets the flow is built from.</param>
+    internal static PrintFlow Build( BookSnapshot book, PrintStyles styles, CancellationToken cancellationToken )
     {
         var findings = ImmutableArray.CreateBuilder<PrintFinding>();
         var documents = Parse( book, findings, cancellationToken );
         try
         {
-            return Compose( book, documents, findings, cancellationToken );
+            return Compose( book, documents, styles, findings, cancellationToken );
         }
         finally
         {
@@ -109,7 +110,8 @@ internal sealed class PrintFlow
         return documents;
     }
 
-    private static PrintFlow Compose( BookSnapshot book, List<SourceDocument> documents, ImmutableArray<PrintFinding>.Builder findings, CancellationToken cancellationToken )
+    private static PrintFlow Compose( BookSnapshot book, List<SourceDocument> documents, PrintStyles styles, ImmutableArray<PrintFinding>.Builder findings,
+        CancellationToken cancellationToken )
     {
         var flow = new HtmlParser().ParseDocument( "<html><head></head><body></body></html>" );
         var root = flow.DocumentElement;
@@ -124,12 +126,13 @@ internal sealed class PrintFlow
 
         var ids = new PrintIds( documents.SelectMany( document => document.Dom.All ).Select( element => element.Id ).OfType<string>().Where( id => id.Length > 0 ) );
         var sectionIds = documents.ToDictionary( document => document.Path, _ => ids.Next( DocumentIdPrefix ), StringComparer.Ordinal );
-        var head = new PrintFlowHead( flow, book );
+        var head = new PrintFlowHead( flow, book, styles );
         var anchors = new PrintAnchors();
         foreach ( var document in documents )
         {
             cancellationToken.ThrowIfCancellationRequested();
             DeclareNamespaces( document.Dom.DocumentElement, root );
+            styles.ApplyToStyleAttributes( document.Dom, document.Path );
             head.Add( document, findings );
             var section = Section( flow, document, sectionIds[ document.Path ], findings );
             AnchorElements( document, section.Id!, ids, anchors );
@@ -142,6 +145,7 @@ internal sealed class PrintFlow
             flow.Body!.AppendChild( section );
         }
 
+        head.AddPrintOnly( styles.PrintOnlyCss );
         var baseUri = documents is [ var first, .. ] ? BookRenderContext.ResourceUri( first.Path ) : new Uri( EpubFormat.DocumentBase );
         return new( root.ToHtml( Formatter ), baseUri, head.Stylesheets, anchors, findings.ToImmutable() );
     }

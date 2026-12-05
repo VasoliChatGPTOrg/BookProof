@@ -12,6 +12,44 @@ Issues taken by this runner carry the `runner: fable` label and no assignee. New
 - `native-desktop` and `avalonia-devtools` are unavailable in the cloud container (`scripts/preflight.py --task gui`);
   GUI evidence is the headless suite and `scripts/capture_gui.py`.
 
+## 2026-12-05 — #450 Print-only CSS cascade, filters and extra stylesheet
+
+State: Core policy and print-engine hooks implemented and verified locally (Core suite 550 passed, 0 failed; clone check
+exit 0; `tests/ci` 85 OK). Not closed: no CI run exists for this account, and the inspector diagnostics below are open.
+
+What exists
+- `src/BookProof.Core/Print/Styles/`: `CssSource` (source-preserving scanner), `CssShorthands`, `PrintStylePolicy`
+  (`sourceCss`, `filterFonts/Margins/Padding/Floats/Colors`, `otherCss`, `expandCss`) and `PrintExtraCss` (`extraCss`).
+- `src/BookProof.Print/PrintStyles.cs` applies the policy to style attributes, style elements, linked stylesheets and
+  stylesheets served to the renderer, appends the print-only CSS last and turns problems into layout findings
+  (`StyleFilterNameIgnored`, `PrintOnlyCssNotUsed`, `ShorthandNotExpanded`). The book's resources are never written.
+- Tests: `tests/BookProof.Tests/CoreSuite.PrintStyles.cs` (seven checks, each with its #450 provenance comment). Engine
+  expectations are the layout of a book whose CSS was filtered by hand, so they do not depend on absolute metrics.
+
+Decisions to review
+- Style attributes are dropped from a print unless `sourceCss` is on. This follows the registry default
+  (`sourceCss = false`, V17 label "Preserve source inline styles"). It changes the default print of books that rely on
+  style attributes; if that is not wanted, flip the registry default rather than the policy.
+- Filtering edits the CSS text and keeps every other character. AngleSharp.Css re-serialization was rejected after a
+  probe: it empties `font` longhands, emits non-standard `background-repeat-x` and rewrites colours.
+- Shorthand expansion covers `margin`, `padding`, `border`, `border-width/style/color`, `border-top/right/bottom/left`
+  and `outline`. `font`, `background` and others stay as written; the Fonts filter still removes `font` as a whole, but
+  the Colors filter does not take a colour out of `background`. A value with `var()`, an escape or an ambiguous part is
+  kept and reported once per stylesheet.
+- Descriptors of `@font-face` and `@page` are never filtered. A property written with a CSS escape in the book's own CSS
+  (`m\61rgin`) is not matched by a filter; in print-only CSS every escape outside a string is refused.
+- Print-only CSS allows style rules, `@media`, `@supports`, `@page` and margin boxes. `@import`, other at-rules
+  (including `@font-face`) and declarations with `url()`, `image-set()`, `src()`, `expression()`, `javascript:`,
+  `behavior`, `-moz-binding` are removed and reported with their line; CSS that does not close is not used at all.
+
+Open acceptance points
+- The Print inspector does not yet show these findings next to the `extraCss`/`otherCss` fields, and no GUI check or
+  capture covers them; findings reach the layout only.
+- Specificity is covered through "print-only CSS wins as a later stylesheet does"; there is no separate `!important`
+  engine check.
+- #417 (print engine, other runner) owns the surrounding engine; the hooks here are confined to `PrintStyles`,
+  `PrintFlow.Build`, `PrintFlowHead` and `BookRenderContext`.
+
 ## 2026-12-05 — #456 HTML/DOM transform rules
 
 State: implemented in Core and in the native rule editor; verified locally; **not closed** (no CI run, see above).

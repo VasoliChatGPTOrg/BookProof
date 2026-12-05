@@ -2177,4 +2177,28 @@ POSLE
   <data name="HtmlRuleResultNotWellFormed" xml:space="preserve">
     <value>Prihvaćene izmene bi ostavile {0} neispravno oblikovanim: {1}</value>
   </data>
+  <data name="PrintOnlyCssTooLong" xml:space="preserve">
+    <value>CSS samo za štampu je duži od {0} znakova; ne koristi se nijedan njegov deo.</value>
+  </data>
+  <data name="PrintOnlyCssNotClosed" xml:space="preserve">
+    <value>CSS samo za štampu ima blok, nisku, komentar ili zagradu koji nisu zatvoreni; ne koristi se nijedan njegov deo.</value>
+  </data>
+  <data name="PrintOnlyCssImportRefused" xml:space="preserve">
+    <value>CSS samo za štampu, red {0}: @import se ne koristi, jer CSS samo za štampu ne učitava druge stilove.</value>
+  </data>
+  <data name="PrintOnlyCssRuleNotSupported" xml:space="preserve">
+    <value>CSS samo za štampu, red {0}: {1} se ne koristi. CSS samo za štampu prima pravila stila, @media, @supports i @page.</value>
+  </data>
+  <data name="PrintOnlyCssResourceRefused" xml:space="preserve">
+    <value>CSS samo za štampu, red {0}: „{1}“ se ne koristi, jer CSS samo za štampu ne imenuje resurse.</value>
+  </data>
+  <data name="PrintOnlyCssScriptRefused" xml:space="preserve">
+    <value>CSS samo za štampu, red {0}: „{1}“ se ne koristi, jer bi moglo da pokrene skript ili krije vrednost iza izlazne sekvence.</value>
+  </data>
+  <data name="PrintStylePropertyNameNotValid" xml:space="preserve">
+    <value>„{0}“ u spisku CSS svojstava za uklanjanje nije ime svojstva; zanemaruje se.</value>
+  </data>
+  <data name="PrintShorthandsNotExpanded" xml:space="preserve">
+    <value>Skraćenih deklaracija zadržanih kako su napisane u {1}: {0}, jer se njihova vrednost ne može pouzdano razložiti.</value>
+  </data>
 </root>

@@ -39,7 +39,16 @@ public enum PrintFindingKind
     DocumentAttributesNotCarried,
 
     /// <summary>A document links stylesheets the earlier documents do not; every stylesheet applies to the whole flow.</summary>
-    StylesheetsApplyToWholeFlow
+    StylesheetsApplyToWholeFlow,
+
+    /// <summary>The profile's list of CSS properties to remove holds a name that is no property name; it is ignored.</summary>
+    StyleFilterNameIgnored,
+
+    /// <summary>A part of the profile's print-only CSS would load or run something, or is a rule it does not take; that part is not used.</summary>
+    PrintOnlyCssNotUsed,
+
+    /// <summary>Shorthand declarations were kept as written although the profile expands shorthands, because their value cannot be split with certainty.</summary>
+    ShorthandNotExpanded
 }
 
 /// <summary>Something the layout could not print as the book states it, with the localized explanation.</summary>
