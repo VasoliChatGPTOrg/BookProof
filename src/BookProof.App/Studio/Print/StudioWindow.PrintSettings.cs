@@ -319,7 +319,7 @@ public sealed partial class StudioWindow
         {
             switch ( command.Binding.Action )
             {
-                case PrintRibbonAction.Profile or PrintRibbonAction.Rules:
+                case PrintRibbonAction.Profile or PrintRibbonAction.Rules or PrintRibbonAction.Review:
                     continue;
                 case PrintRibbonAction.Preview:
                     var preview = command.Binding.Preview!.Value;
@@ -348,5 +348,6 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "print-profile-duplicate", () => StartPrintProfile( true ), RevisionUnavailable );
         _commandRouter.Register( "print-profile-export", ExportPrintProfileAsync, RevisionUnavailable );
         RegisterTransformRuleCommands();
+        RegisterPreparationReviewCommands();
     }
 }

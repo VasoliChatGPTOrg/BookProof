@@ -3,8 +3,15 @@ using Avalonia.Controls.Documents;
 
 namespace Vipl.BookProof.App.Dialogs.Transforms;
 
-/// <summary>The dry run, the list of its changes with their acceptance, and the comparison of the selected change in its source.</summary>
-internal abstract partial class OrderedRulesDialog<TRule, TSelection>
+/// <summary>
+/// A dialog that reviews the changes of a dry run over copies of the Revision: the dry run, the list of its changes with
+/// their acceptance, and the comparison of the selected change in its source (#454). Nothing changes while the dialog is
+/// open: a dry run reads copies, Cancel keeps nothing, and only the explicit Apply returns the accepted changes of a dry
+/// run that is current for what the dialog shows, which the owner writes as one undoable step after checking its sources
+/// again. A kind of review states how its dry run runs, when it is current and how its changes read.
+/// </summary>
+internal abstract class TransformReviewDialog<TSelection> : StudioDialog, IDisposable
+    where TSelection : class, ITransformSelection<TSelection>
 {
     private readonly LatestOperation _work = new();
     private readonly Button _apply;
@@ -34,13 +41,46 @@ internal abstract partial class OrderedRulesDialog<TRule, TSelection>
     /// <summary>Why the last dry run was refused, until the next one runs.</summary>
     private string? _refusal;
 
+    protected TransformReviewDialog()
+    {
+        _accept = ActionButton( "TransformAccept", UiText.TransformAccept, () => DecideSelected( true ) );
+        _reject = ActionButton( "TransformReject", UiText.TransformReject, () => DecideSelected( false ) );
+        _acceptAll = ActionButton( "TransformAcceptAll", UiText.TransformAcceptAll, () => Choose( selection => selection.WithAll( true ) ) );
+        _rejectAll = ActionButton( "TransformRejectAll", UiText.TransformRejectAll, () => Choose( selection => selection.WithAll( false ) ) );
+        _apply = PrimaryButton( UiText.TransformApply, Choice );
+        Register( "TransformApply", _apply, UiText.TransformApply );
+    }
+
+    /// <summary>The button that returns the accepted changes; it is enabled only for accepted changes of a current dry run.</summary>
+    protected Button ApplyButton => _apply;
+
     /// <summary>The dry run in progress, if any; a test or a closing dialog waits for it.</summary>
     internal Task PreviewTask { get; private set; } = Task.CompletedTask;
 
     /// <summary>The changes of the kept dry run the reviewer accepts, or null before a dry run and after a refused one.</summary>
     protected TSelection? Selection { get; private set; }
 
-    /// <summary>Whether the kept preview is the preview of the rules shown; an edited rule makes it stale.</summary>
+    /// <summary>Runs the dry run of what the dialog shows now over copies of the Revision; the selection it returns starts with every change accepted.</summary>
+    protected abstract Task<TSelection> PreviewAsync( CancellationToken ct );
+
+    /// <summary>Updates what the dialog shows beside the review once a dry run ended.</summary>
+    protected virtual void PreviewEnded()
+    {
+    }
+
+    /// <summary>The label of the button that runs the dry run.</summary>
+    protected virtual string PreviewLabel => UiText.TransformDryRun;
+
+    /// <summary>What the review says before the first dry run.</summary>
+    protected virtual string PreviewRequired => UiText.TransformDryRunRequired;
+
+    /// <summary>What the review says while a dry run runs.</summary>
+    protected virtual string PreviewRunning => UiText.TransformDryRunRunning;
+
+    /// <summary>What the review says once what the dialog shows no longer matches the kept dry run.</summary>
+    protected virtual string PreviewStale => UiText.TransformDryRunStale;
+
+    /// <summary>Whether the kept preview is the preview of what the dialog shows; an edit makes it stale.</summary>
     protected abstract bool PreviewCurrent { get; }
 
     /// <summary>What the kept preview found, in one sentence.</summary>
@@ -66,9 +106,10 @@ internal abstract partial class OrderedRulesDialog<TRule, TSelection>
     /// <summary>The rules as the editor leaves them and the accepted changes of their current dry run.</summary>
     protected abstract object Choice();
 
-    private Grid Review()
+    /// <summary>The review column: the dry run and its status, the decisions, the changes and the comparison of the selected one.</summary>
+    protected Grid Review()
     {
-        var dryRun = ActionButton( "TransformDryRun", UiText.TransformDryRun, () => Events.Start( () => PreviewTask = DryRunAsync() ) );
+        var dryRun = ActionButton( "TransformDryRun", PreviewLabel, () => Events.Start( () => PreviewTask = DryRunAsync() ) );
         Register( "TransformStatus", _status );
         Register( "TransformChanges", _changes, UiText.TransformChanges );
         Register( "TransformAcceptedCount", _acceptedCount );
@@ -135,7 +176,7 @@ internal abstract partial class OrderedRulesDialog<TRule, TSelection>
         var running = _work.RunAsync( RunRulesAsync );
         ShowReview();
         await running;
-        ShowRules( false );
+        PreviewEnded();
         ShowReview();
     }
 
@@ -144,7 +185,7 @@ internal abstract partial class OrderedRulesDialog<TRule, TSelection>
         _refusal = null;
         try
         {
-            var selection = await _preview( Rules, operation.Token );
+            var selection = await PreviewAsync( operation.Token );
             if ( !operation.IsCurrent )
                 return;
             Selection = selection;
@@ -200,10 +241,10 @@ internal abstract partial class OrderedRulesDialog<TRule, TSelection>
             ListChanges();
         }
 
-        _status.Text = _work.IsRunning ? UiText.TransformDryRunRunning
+        _status.Text = _work.IsRunning ? PreviewRunning
             : _refusal is not null ? _refusal
-            : Selection is null ? UiText.TransformDryRunRequired
-            : !current ? UiText.TransformDryRunStale
+            : Selection is null ? PreviewRequired
+            : !current ? PreviewStale
             : Summary;
         _status.Classes.Set( "studio-file-error", _refusal is not null );
         var reviewing = current && !_work.IsRunning;

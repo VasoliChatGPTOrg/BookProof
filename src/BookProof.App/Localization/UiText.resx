@@ -8829,6 +8829,9 @@ Suggestion: {4}</value>
   <data name="PrintCommandInputEncoding" xml:space="preserve">
     <value>Input encoding</value>
   </data>
+  <data name="PrintCommandNormalizeText" xml:space="preserve">
+    <value>Normalize book text</value>
+  </data>
   <data name="PrintCommandHeuristics" xml:space="preserve">
     <value>Heuristic processing</value>
   </data>
@@ -9137,6 +9140,75 @@ Suggestion: {4}</value>
   </data>
   <data name="TransformRulesNothingWritten" xml:space="preserve">
     <value>The accepted changes leave every document as it was, so nothing was written.</value>
+  </data>
+  <data name="PreparationPreview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="PreparationPreviewRequired" xml:space="preserve">
+    <value>Preview the changes to list them. Nothing changes until you apply the accepted ones.</value>
+  </data>
+  <data name="PreparationPreviewRunning" xml:space="preserve">
+    <value>Reading copies of the Revision…</value>
+  </data>
+  <data name="PreparationPreviewStale" xml:space="preserve">
+    <value>The options changed after the preview. Preview again to list the changes of these options.</value>
+  </data>
+  <data name="PreparationSummary" xml:space="preserve">
+    <value>Proposed changes: {0}. Documents changed: {1}. Places left as written: {2}.</value>
+  </data>
+  <data name="PreparationNotes" xml:space="preserve">
+    <value>Left as written</value>
+  </data>
+  <data name="PreparationNoteRow" xml:space="preserve">
+    <value>{0}: “{1}” · {2}</value>
+  </data>
+  <data name="PreparationCompareChange" xml:space="preserve">
+    <value>Change {0} ({1}) in {2} is {3}. {4}</value>
+  </data>
+  <data name="NormalizationHelp" xml:space="preserve">
+    <value>Normalizes the author text of every content document of the Revision, never its markup, attributes, comments, code or addresses. A preview reads copies of the Revision and its valid drafts; review each change and apply the accepted ones as one step that Undo reverses. The Original is never changed.</value>
+  </data>
+  <data name="NormalizationKind" xml:space="preserve">
+    <value>Normalization</value>
+  </data>
+  <data name="NormalizationLatinToCyrillic" xml:space="preserve">
+    <value>Serbian Latin to Cyrillic</value>
+  </data>
+  <data name="NormalizationCyrillicToLatin" xml:space="preserve">
+    <value>Serbian Cyrillic to Latin</value>
+  </data>
+  <data name="NormalizationSmartPunctuation" xml:space="preserve">
+    <value>Smart punctuation</value>
+  </data>
+  <data name="NormalizationPlainPunctuation" xml:space="preserve">
+    <value>Plain punctuation</value>
+  </data>
+  <data name="NormalizationAsciiFolding" xml:space="preserve">
+    <value>ASCII spelling (lossy)</value>
+  </data>
+  <data name="NormalizationScriptHelp" xml:space="preserve">
+    <value>Converts whole words of text whose language is Serbian. Text in another language, foreign words, Roman numerals, code and addresses stay as written; an ambiguous lj, nj or dž or a possible Roman numeral is converted with a warning.</value>
+  </data>
+  <data name="NormalizationSmartHelp" xml:space="preserve">
+    <value>Writes quotation marks, apostrophes, dashes and ellipses as the language of each text writes them: „…“ in Serbian, “…” in English. Text without a language follows the book's language; a mark without a partner is left as written.</value>
+  </data>
+  <data name="NormalizationPlainHelp" xml:space="preserve">
+    <value>Writes every quotation mark, ellipsis and dash in ASCII, for systems that accept nothing else.</value>
+  </data>
+  <data name="NormalizationAsciiHelp" xml:space="preserve">
+    <value>Spells letters with marks in ASCII, such as đ as dj and ß as ss. Every change loses information and carries a warning; a word without an ASCII spelling, such as a Cyrillic word, is left as written.</value>
+  </data>
+  <data name="NormalizationUnspecified" xml:space="preserve">
+    <value>Also convert text that declares no language</value>
+  </data>
+  <data name="NormalizationNoWarning" xml:space="preserve">
+    <value>It follows the documented rules without a doubt.</value>
+  </data>
+  <data name="NormalizationChangeWarned" xml:space="preserve">
+    <value>{0} ⚠</value>
+  </data>
+  <data name="NormalizationApplied" xml:space="preserve">
+    <value>Applied the accepted normalization changes ({0}) to the Revision’s documents ({1}) as one step; Undo reverses it.</value>
   </data>
   <data name="PrintGroupProfile" xml:space="preserve">
     <value>Profile</value>

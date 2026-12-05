@@ -1436,6 +1436,12 @@ POSLE
   <data name="AsciiFoldingNoSpelling" xml:space="preserve">
     <value>Ostavljeno kako je napisano: reč sadrži slova koja nemaju zapis u ASCII znacima.</value>
   </data>
+  <data name="PreparationDocumentRefused" xml:space="preserve">
+    <value>Dokument {0} ne može da se pripremi: {1}</value>
+  </data>
+  <data name="UnknownDeclaredEncoding" xml:space="preserve">
+    <value>Izvor navodi kodnu stranu „{0}“, koju BookProof ne može da pročita. Sačuvajte datoteku kao UTF-8 ili navedite podržanu kodnu stranu. Ništa nije uvezeno.</value>
+  </data>
   <data name="JoinOcrLineWrap" xml:space="preserve">
     <value>Spoji verovatan OCR prelom reda</value>
   </data>

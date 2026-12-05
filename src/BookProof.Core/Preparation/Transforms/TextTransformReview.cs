@@ -118,7 +118,7 @@ public sealed class TextTransformSelection : ITransformSelection<TextTransformSe
     }
 
     /// <summary>The stretch of <paramref name="source"/> around a range, never splitting a surrogate pair, and the range inside it.</summary>
-    private static ( string Text, SourceTextRange Range ) Excerpt( string source, int start, int end, int context )
+    internal static ( string Text, SourceTextRange Range ) Excerpt( string source, int start, int end, int context )
     {
         var first = Math.Max( 0, start - context );
         var last = Math.Min( source.Length, end + context );

@@ -77,8 +77,11 @@ public sealed partial class StudioWindow
             UiText.HtmlRulesApplied );
     } );
 
-    /// <summary>What a rule editor of any kind returned: how to keep its rules, how to write its accepted changes, how many they are and the status that reports them.</summary>
-    private sealed record RuleEditorOutcome( Action KeepRules, Func<CancellationToken, Task<ImmutableArray<SourceFileTransformation>>> Apply, int Accepted, string AppliedStatus );
+    /// <summary>
+    /// What a rule editor or a reviewed preparation returned: how to keep its rules, if it has any, how to write its accepted
+    /// changes, how many they are and the status that reports them.
+    /// </summary>
+    private sealed record RuleEditorOutcome( Action? KeepRules, Func<CancellationToken, Task<ImmutableArray<SourceFileTransformation>>> Apply, int Accepted, string AppliedStatus );
 
     /// <summary>
     /// Runs a rule editor over the Revision and writes what it returns. The rules are kept even if a changed draft
@@ -98,7 +101,7 @@ public sealed partial class StudioWindow
             return;
         }
 
-        outcome.KeepRules();
+        outcome.KeepRules?.Invoke();
         try
         {
             var written = await outcome.Apply( work.Token );

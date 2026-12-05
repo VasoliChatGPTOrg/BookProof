@@ -8829,6 +8829,9 @@ Predlog: {4}</value>
   <data name="PrintCommandInputEncoding" xml:space="preserve">
     <value>Kodna strana ulaza</value>
   </data>
+  <data name="PrintCommandNormalizeText" xml:space="preserve">
+    <value>Normalizuj tekst knjige</value>
+  </data>
   <data name="PrintCommandHeuristics" xml:space="preserve">
     <value>Heuristička obrada</value>
   </data>
@@ -9137,6 +9140,75 @@ Predlog: {4}</value>
   </data>
   <data name="TransformRulesNothingWritten" xml:space="preserve">
     <value>Prihvaćene izmene ostavljaju sve dokumente kakvi su bili, pa ništa nije upisano.</value>
+  </data>
+  <data name="PreparationPreview" xml:space="preserve">
+    <value>Pregledaj</value>
+  </data>
+  <data name="PreparationPreviewRequired" xml:space="preserve">
+    <value>Pregledajte izmene da biste ih videli. Ništa se ne menja dok ne primenite prihvaćene.</value>
+  </data>
+  <data name="PreparationPreviewRunning" xml:space="preserve">
+    <value>Čitaju se kopije revizije…</value>
+  </data>
+  <data name="PreparationPreviewStale" xml:space="preserve">
+    <value>Opcije su se promenile posle pregleda. Pregledajte ponovo da biste videli izmene sa ovim opcijama.</value>
+  </data>
+  <data name="PreparationSummary" xml:space="preserve">
+    <value>Predloženih izmena: {0}. Izmenjenih dokumenata: {1}. Mesta ostavljenih kako su napisana: {2}.</value>
+  </data>
+  <data name="PreparationNotes" xml:space="preserve">
+    <value>Ostavljeno kako je napisano</value>
+  </data>
+  <data name="PreparationNoteRow" xml:space="preserve">
+    <value>{0}: „{1}“ · {2}</value>
+  </data>
+  <data name="PreparationCompareChange" xml:space="preserve">
+    <value>Izmena {0} ({1}) u {2} je {3}. {4}</value>
+  </data>
+  <data name="NormalizationHelp" xml:space="preserve">
+    <value>Normalizuje autorski tekst svih sadržajnih dokumenata revizije, nikada njihove oznake, atribute, komentare, kôd ili adrese. Pregled čita kopije revizije i njenih ispravnih nacrta; pregledajte svaku izmenu i primenite prihvaćene kao jedan korak koji „Opozovi“ poništava. Original se nikada ne menja.</value>
+  </data>
+  <data name="NormalizationKind" xml:space="preserve">
+    <value>Normalizacija</value>
+  </data>
+  <data name="NormalizationLatinToCyrillic" xml:space="preserve">
+    <value>Srpska latinica u ćirilicu</value>
+  </data>
+  <data name="NormalizationCyrillicToLatin" xml:space="preserve">
+    <value>Srpska ćirilica u latinicu</value>
+  </data>
+  <data name="NormalizationSmartPunctuation" xml:space="preserve">
+    <value>Tipografska interpunkcija</value>
+  </data>
+  <data name="NormalizationPlainPunctuation" xml:space="preserve">
+    <value>Obična interpunkcija</value>
+  </data>
+  <data name="NormalizationAsciiFolding" xml:space="preserve">
+    <value>Zapis u ASCII znacima (sa gubitkom)</value>
+  </data>
+  <data name="NormalizationScriptHelp" xml:space="preserve">
+    <value>Preslovljava cele reči teksta čiji je jezik srpski. Tekst na drugom jeziku, strane reči, rimski brojevi, kôd i adrese ostaju kako su napisani; dvosmisleno lj, nj ili dž i mogući rimski broj preslovljavaju se uz upozorenje.</value>
+  </data>
+  <data name="NormalizationSmartHelp" xml:space="preserve">
+    <value>Piše navodnike, apostrofe, crte i tri tačke onako kako ih piše jezik svakog teksta: „…“ na srpskom, “…” na engleskom. Tekst bez jezika prati jezik knjige; znak bez para ostaje kako je napisan.</value>
+  </data>
+  <data name="NormalizationPlainHelp" xml:space="preserve">
+    <value>Piše sve navodnike, tri tačke i crte ASCII znacima, za sisteme koji ne prihvataju ništa drugo.</value>
+  </data>
+  <data name="NormalizationAsciiHelp" xml:space="preserve">
+    <value>Piše slova sa dijakritičkim znacima ASCII znacima, na primer đ kao dj i ß kao ss. Svaka izmena gubi podatke i nosi upozorenje; reč koja nema ASCII zapis, kao ćirilična reč, ostaje kako je napisana.</value>
+  </data>
+  <data name="NormalizationUnspecified" xml:space="preserve">
+    <value>Preslovi i tekst koji ne navodi jezik</value>
+  </data>
+  <data name="NormalizationNoWarning" xml:space="preserve">
+    <value>Izmena nesumnjivo prati dokumentovana pravila.</value>
+  </data>
+  <data name="NormalizationChangeWarned" xml:space="preserve">
+    <value>{0} ⚠</value>
+  </data>
+  <data name="NormalizationApplied" xml:space="preserve">
+    <value>Prihvaćene izmene normalizacije ({0}) primenjene su na dokumente revizije ({1}) kao jedan korak; „Opozovi“ ga poništava.</value>
   </data>
   <data name="PrintGroupProfile" xml:space="preserve">
     <value>Profil</value>

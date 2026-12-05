@@ -10,7 +10,7 @@ namespace Vipl.BookProof.Core;
 internal sealed class TextReview( string source )
 {
     /// <summary>Changes and unchanged places one preview may list before it asks for a smaller range.</summary>
-    private const int MaximumEntries = 250_000;
+    internal const int MaximumEntries = 250_000;
 
     private readonly List<SourceCleanupChange> _changes = [];
     private readonly List<SourceCleanupChange> _unchanged = [];

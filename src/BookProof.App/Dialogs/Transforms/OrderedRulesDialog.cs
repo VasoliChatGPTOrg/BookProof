@@ -10,7 +10,7 @@ internal sealed record RuleHead( string Id, string Name, bool Enabled, Transform
 /// dry run that is current for the rules shown, which the owner writes as one undoable step after checking its sources again.
 /// A kind of rule states its own fields, how a rule is created, checked and run, and how its changes read.
 /// </summary>
-internal abstract partial class OrderedRulesDialog<TRule, TSelection> : StudioDialog, IDisposable
+internal abstract class OrderedRulesDialog<TRule, TSelection> : TransformReviewDialog<TSelection>
     where TRule : class
     where TSelection : class, ITransformSelection<TSelection>
 {
@@ -67,13 +67,11 @@ internal abstract partial class OrderedRulesDialog<TRule, TSelection> : StudioDi
         _remove = ActionButton( "TransformRuleRemove", UiText.TransformRuleRemove, RemoveSelected );
         _moveUp = ActionButton( "TransformRuleMoveUp", UiText.TransformRuleMoveUp, () => MoveSelected( - 1 ) );
         _moveDown = ActionButton( "TransformRuleMoveDown", UiText.TransformRuleMoveDown, () => MoveSelected( 1 ) );
-        _accept = ActionButton( "TransformAccept", UiText.TransformAccept, () => DecideSelected( true ) );
-        _reject = ActionButton( "TransformReject", UiText.TransformReject, () => DecideSelected( false ) );
-        _acceptAll = ActionButton( "TransformAcceptAll", UiText.TransformAcceptAll, () => Choose( selection => selection.WithAll( true ) ) );
-        _rejectAll = ActionButton( "TransformRejectAll", UiText.TransformRejectAll, () => Choose( selection => selection.WithAll( false ) ) );
-        _apply = PrimaryButton( UiText.TransformApply, Choice );
-        Register( "TransformApply", _apply, UiText.TransformApply );
     }
+
+    protected override Task<TSelection> PreviewAsync( CancellationToken ct ) => _preview( Rules, ct );
+
+    protected override void PreviewEnded() => ShowRules( false );
 
     /// <summary>What the rule shares with every kind of rule.</summary>
     protected abstract RuleHead Head( TRule rule );
@@ -106,7 +104,7 @@ internal abstract partial class OrderedRulesDialog<TRule, TSelection> : StudioDi
     {
         Title = title;
         _editor = FormFields( [ _enabled, .. fields, Labeled( UiText.TransformRuleScope, _scope ), _documents ] );
-        Content = PreviewForm( [ DialogTitle( title ), WrappedText( help ) ], _apply, Body() );
+        Content = PreviewForm( [ DialogTitle( title ), WrappedText( help ) ], ApplyButton, Body() );
         ObserveEditor();
         if ( addRule )
         {

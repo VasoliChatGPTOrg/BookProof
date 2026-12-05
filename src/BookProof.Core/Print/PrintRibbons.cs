@@ -27,6 +27,12 @@ public enum PrintRibbonAction
     /// <summary>Opens the transform rule editor at its text rules, or with a new text rule added.</summary>
     Rules,
 
+    /// <summary>
+    /// Opens a reviewed preparation of the Revision that starts from its category's settings: a preview that changes
+    /// nothing, changes accepted one by one and an explicit apply as one undoable step.
+    /// </summary>
+    Review,
+
     /// <summary>Changes what the print preview shows, never the profile: its arrangement, surface, scale, guides or place.</summary>
     Preview,
 
@@ -177,6 +183,7 @@ public static class PrintRibbons
         Edit( "print-punctuation", NormalizationIssue, "punctuation" ),
         Edit( "print-transliterate", NormalizationIssue, "transliterate" ),
         Reveal( "print-input-encoding", NormalizationIssue, "encoding" ),
+        Reviews( "print-normalize-text", NormalizationIssue, PrintSettingCategory.TextNormalization ),
         Open( "print-heuristics", HeuristicsIssue, PrintSettingCategory.Heuristics ),
         Toggle( "print-heuristics-enable", HeuristicsIssue, "heuristics" ),
         Toggle( "print-unwrap-lines", HeuristicsIssue, "unwrap" ),
@@ -258,7 +265,8 @@ public static class PrintRibbons
         ] ),
         new( PrintSettingGroup.Preparation,
             [
-                Section( PrintRibbonSection.Text, 0, [], [ Field( "print-punctuation" ), Icon( "print-input-encoding" ) ], [ Field( "print-transliterate" ) ] ),
+                Section( PrintRibbonSection.Text, 0, [], [ Field( "print-punctuation" ), Icon( "print-input-encoding" ) ],
+                    [ Field( "print-transliterate" ), Icon( "print-normalize-text" ) ] ),
                 Section( PrintRibbonSection.Heuristics, 1, [ Large( "print-heuristics" ) ], [ Small( "print-heuristics-enable" ), Small( "print-unwrap-lines" ) ],
                     [ Small( "print-dehyphenate" ), Small( "print-detect-headings" ) ] ),
                 Section( PrintRibbonSection.Structure, 1, [], [ Small( "print-detect-chapters" ), Small( "print-page-break-rules" ) ],
@@ -308,6 +316,8 @@ public static class PrintRibbons
     private static PrintRibbonBinding Choose( string id, string key, string choice ) => new( id, ParagraphIssue, PrintRibbonAction.Choose, key, choice );
 
     private static PrintRibbonBinding Open( string id, int issue, PrintSettingCategory category ) => new( id, issue, PrintRibbonAction.Open, Category: category );
+
+    private static PrintRibbonBinding Reviews( string id, int issue, PrintSettingCategory category ) => new( id, issue, PrintRibbonAction.Review, Category: category );
 
     private static PrintRibbonBinding Shows( string id, PrintPreviewCommand preview ) => new( id, PreviewIssue, PrintRibbonAction.Preview, Preview: preview );
 

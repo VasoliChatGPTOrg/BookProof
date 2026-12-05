@@ -175,8 +175,24 @@ public sealed partial class Book
         Encoding.RegisterProvider( CodePagesEncodingProvider.Instance );
         var header = Encoding.Latin1.GetString( bytes.AsSpan( 0, Math.Min( EncodingDeclarationWindow, bytes.Length ) ) );
         var declaration = DeclaredEncoding().Match( header );
-        var encoding = declaration.Success ? Encoding.GetEncoding( declaration.Groups[ 1 ].Value, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback ) : new UTF8Encoding( false, true );
+        var encoding = declaration.Success ? ResolveDeclaredEncoding( declaration.Groups[ 1 ].Value ) : new UTF8Encoding( false, true );
         return new StreamReader( new MemoryStream( bytes ), encoding, true );
+    }
+
+    /// <summary>The encoding a source declares, decoding strictly so that bytes it cannot hold are refused rather than replaced.</summary>
+    /// <exception cref="InvalidDataException">The declared encoding is not one .NET or its code pages know; the message names it.</exception>
+    private static Encoding ResolveDeclaredEncoding( string name )
+    {
+        try
+        {
+            return Encoding.GetEncoding( name, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback );
+        }
+        catch ( ArgumentException unknown )
+        {
+            // Issue #451 (encoding at import, malformed encodings): an unknown declared encoding is a localized refusal of
+            // the source, never an unlocalized framework error and never a guess at another encoding.
+            throw new InvalidDataException( ErrorText.Format( ErrorText.UnknownDeclaredEncoding, name ), unknown );
+        }
     }
 
     public static bool IsRemote( string value ) => value.StartsWith( "//", StringComparison.Ordinal ) || ( Uri.TryCreate( value, UriKind.Absolute, out var uri ) && uri.Scheme is not "data" );

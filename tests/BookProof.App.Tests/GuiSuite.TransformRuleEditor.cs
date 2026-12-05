@@ -19,7 +19,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenTransformBooks();
-            var ( original, revision, history ) = TransformBaseline( studio );
+            var baseline = TransformBaseline( studio );
             ShowPreparationRibbon( studio );
             var catalog = PrintRibbonCommands.Create().ToDictionary( command => command.Id );
             // Issue #455 (Transform rules CSS tab) and issue #456 (Transform rules HTML tab) supersede the wait #454 recorded
@@ -72,8 +72,7 @@ internal sealed partial class GuiSuite
             Check( RuleRows( dialog ).SequenceEqual( [ "1. Crtice", "2. Navodnici" ] ) && rules.SelectedIndex == 1, "Remove did not take out the selected rule" );
 
             InvokeTextDialogButton( dialog, UiText.Cancel, command );
-            Check( Preserved( studio.Session.Project.Before!, original ) && Preserved( studio.Session.Project.After!, revision ) && !studio.Session.HasDrafts && studio.Session.Dirty == dirty
-                && studio.Session.ChangeVersion == version && studio.Session.HistoryCount == history && studio.TransformRules.Rules.IsEmpty,
+            Check( ReviewLeftUnchanged( studio, baseline, dirty, version ) && studio.TransformRules.Rules.IsEmpty,
                 "Cancel kept a rule or changed a book, a draft, the dirty state or the history" );
         } );
 
@@ -85,9 +84,8 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenTransformBooks();
-            var book = studio.Session.Project.After!;
-            var ( first, second ) = ( book.GetDocumentSource( "book.xhtml" ), book.GetDocumentSource( "second.xhtml" ) );
-            var ( original, revision, history ) = TransformBaseline( studio );
+            var ( book, first, second ) = TransformChapters( studio );
+            var baseline = TransformBaseline( studio );
             Execute( studio, "workspace-print" );
             var version = studio.Session.ChangeVersion;
             var ( dialog, command ) = OpenTextDialog<TransformRulesDialog>( studio, "print-text-rules" );
@@ -103,8 +101,9 @@ internal sealed partial class GuiSuite
                 && AcceptedChanges( dialog ).Count == 10
                 && RuleRows( dialog )[ 0 ] == UiText.Format( UiText.TransformRuleRowFound, "1. Crtice", 4, 4 ),
                 "The dry run did not list the ten changes of four rules over two documents: " + Find<TextBlock>( dialog, "TransformStatus" ).Text );
-            Check( book.GetDocumentSource( "book.xhtml" ) == first && Preserved( book, revision ) && !studio.Session.HasDrafts && studio.Session.HistoryCount == history
-                && studio.Session.ChangeVersion == version, "The dry run changed the Revision, a draft or the history" );
+            Check( book.GetDocumentSource( "book.xhtml" ) == first && Preserved( book, baseline.Revision ) && !studio.Session.HasDrafts && studio.Session.HistoryCount == baseline.History
+                && studio.Session.ChangeVersion == version,
+                "The dry run changed the Revision, a draft or the history" );
             Check( ChangeRows( dialog )[ 9 ] == UiText.Format( UiText.TransformChangeAccepted, 10, "Navodnici", "book.xhtml", "„Горски вијенац“", "«Горски вијенац»" ),
                 "A Cyrillic change was not listed with its text before and after" );
 
@@ -131,21 +130,12 @@ internal sealed partial class GuiSuite
             Check( AcceptedChanges( dialog ).SequenceEqual( [ 1, 2, 3, 4, 6, 7, 8, 10 ] ) && CompareMarked( dialog, "TransformCompareAfter" ) == "—",
                 "Single changes were not rejected one by one" );
 
-            InvokeTextDialogButton( dialog, UiText.TransformApply, command );
-            var written = studio.Session.Project.After!;
-            Check( written.GetDocumentSource( "book.xhtml" ) == first.Replace( "Његош -- песник „Горски вијенац“ (1847) -- крај.", "Његош — песник «Горски вијенац» (1847)\u2009—\u2009крај.", StringComparison.Ordinal )
-                    .Replace( "Djordje -- Đorđe", "Djordje\u2009—\u2009Đorđe", StringComparison.Ordinal )
-                && written.GetDocumentSource( "second.xhtml" ) == second.Replace( " -- ", "\u2009—\u2009", StringComparison.Ordinal ),
-                "Apply did not write exactly the accepted changes: " + written.GetDocumentSource( "book.xhtml" ) );
-            Check( studio.Session.HistoryCount == history + 1 && studio.Session.Dirty && studio.Session.ChangeVersion > version && Preserved( studio.Session.Project.Before!, original )
-                && studio.GlobalStatus.Text == UiText.Format( UiText.TransformRulesApplied, 8, 2 ) && studio.TransformRules.Rules.Length == 4,
-                "Apply was not one step, changed the Original or did not keep the rules: " + studio.GlobalStatus.Text );
-
-            Execute( studio, "undo" );
-            Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == first && studio.Session.Project.After!.GetDocumentSource( "second.xhtml" ) == second,
-                "One Undo did not restore both documents" );
-            Execute( studio, "redo" );
-            Check( studio.Session.Project.After!.GetDocumentSource( "second.xhtml" ) != second, "Redo did not write the changes again" );
+            var expected = ( Replaced( first, ( "Његош -- песник „Горски вијенац“ (1847) -- крај.", "Његош — песник «Горски вијенац» (1847)\u2009—\u2009крај." ),
+                ( "Djordje -- Đorđe", "Djordje\u2009—\u2009Đorđe" ) ),
+                Replaced( second, ( " -- ", "\u2009—\u2009" ) ) );
+            CheckReviewApplied( studio, dialog, command, expected, baseline, UiText.Format( UiText.TransformRulesApplied, 8, 2 ) );
+            Check( studio.Session.ChangeVersion > version && studio.TransformRules.Rules.Length == 4, "Apply did not advance the change version or did not keep the rules" );
+            CheckApplyUndoRedo( studio, first, second );
         } );
 
         // Issue #454 (validation and bounded execution, invalid regex, catastrophic patterns; preserve valid and invalid drafts):
@@ -213,32 +203,95 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenTransformBooks();
-            var ( original, revision, history ) = TransformBaseline( studio );
+            var baseline = TransformBaseline( studio );
             var ( dialog, command ) = OpenTextDialog<TransformRulesDialog>( studio, "print-add-rule" );
             EnterTransformRule( dialog, "Crtice", "--", "—" );
             RunTransformDryRun( dialog );
-            var ( buffer, draft ) = EditTransformDraft( studio, "Djordje", "Djordje Petrović" );
-            InvokeTextDialogButton( dialog, UiText.TransformApply, command );
-            Check( studio.GlobalStatus.Text == CoreErrorText.SourceTransformationChanged && studio.Session.HistoryCount == history && buffer.Draft == draft
-                && Preserved( studio.Session.Project.After!, revision ) && Preserved( studio.Session.Project.Before!, original ) && studio.TransformRules.Rules.Length == 1,
-                "Apply over a document changed since the dry run was not refused unwritten: " + studio.GlobalStatus.Text );
+            CheckStaleApplyRefused( studio, dialog, command, ( "Djordje", "Djordje Petrović" ), baseline );
+            Check( studio.TransformRules.Rules.Length == 1, "A refused Apply did not keep the rules" );
             studio.CloseTestSession();
-
-            var originalOnly = OpenStudio( "edit" );
-            Pump( originalOnly.LoadBookAsync( BookSide.Original, TransformRuleBook() ) );
-            var kept = Snapshot( originalOnly.Session.Project.Before! );
-            Execute( originalOnly, "print-text-rules" );
-            Check( originalOnly.CommandUnavailable( "print-add-rule" ) == UiText.OpenARevisionEPUBFirst && originalOnly.GlobalStatus.Text == UiText.OpenARevisionEPUBFirst
-                && !originalOnly.OwnedWindows.Any() && Preserved( originalOnly.Session.Project.Before!, kept ),
-                "The rule editor opened without a Revision, or changed the Original" );
-            originalOnly.CloseTestSession();
+            CheckReviewNeedsRevision( TransformRuleBook(), "print-text-rules", "print-add-rule" );
         } );
     }
 
     private StudioWindow OpenTransformBooks() => OpenBooks( TransformRuleBook(), TransformRuleBook() );
 
-    private static ( Dictionary<string, byte[]> Original, Dictionary<string, byte[]> Revision, int History ) TransformBaseline( StudioWindow studio ) =>
-        ( Snapshot( studio.Session.Project.Before! ), Snapshot( studio.Session.Project.After! ), studio.Session.HistoryCount );
+    /// <summary>The bytes of both books and the history count before a review opens, which every review leaves as they were until Apply.</summary>
+    private sealed record ReviewBaseline( Dictionary<string, byte[]> Original, Dictionary<string, byte[]> Revision, int History );
+
+    private static ReviewBaseline TransformBaseline( StudioWindow studio ) =>
+        new( Snapshot( studio.Session.Project.Before! ), Snapshot( studio.Session.Project.After! ), studio.Session.HistoryCount );
+
+    /// <summary>The Revision book with the sources of its two chapters before a review writes anything.</summary>
+    private static ( Book Book, string First, string Second ) TransformChapters( StudioWindow studio )
+    {
+        var book = studio.Session.Project.After!;
+        return ( book, book.GetDocumentSource( "book.xhtml" ), book.GetDocumentSource( "second.xhtml" ) );
+    }
+
+    /// <summary>Whether both books, the drafts, the dirty state, the change version and the history are as they were before a review opened.</summary>
+    private static bool ReviewLeftUnchanged( StudioWindow studio, ReviewBaseline baseline, bool dirty, long version ) =>
+        Preserved( studio.Session.Project.Before!, baseline.Original ) && Preserved( studio.Session.Project.After!, baseline.Revision ) && !studio.Session.HasDrafts
+        && studio.Session.Dirty == dirty && studio.Session.ChangeVersion == version && studio.Session.HistoryCount == baseline.History;
+
+    /// <summary>
+    /// Applies a review's accepted changes and checks that it wrote exactly the expected chapters as one history step that
+    /// keeps the Original and states the given status.
+    /// </summary>
+    private static void CheckReviewApplied( StudioWindow studio, Window dialog, Task command, ( string First, string Second ) expected, ReviewBaseline baseline, string status )
+    {
+        InvokeTextDialogButton( dialog, UiText.TransformApply, command );
+        var written = studio.Session.Project.After!;
+        Check( written.GetDocumentSource( "book.xhtml" ) == expected.First && written.GetDocumentSource( "second.xhtml" ) == expected.Second,
+            "Apply did not write exactly the accepted changes: " + written.GetDocumentSource( "book.xhtml" ) );
+        Check( studio.Session.HistoryCount == baseline.History + 1 && studio.Session.Dirty && Preserved( studio.Session.Project.Before!, baseline.Original ) && studio.GlobalStatus.Text == status,
+            "Apply was not one step or changed the Original: " + studio.GlobalStatus.Text );
+    }
+
+    /// <summary>The source with each stretch replaced in turn, as a review that writes those changes leaves it.</summary>
+    private static string Replaced( string source, params ReadOnlySpan<( string Before, string After )> replacements )
+    {
+        foreach ( var ( before, after ) in replacements )
+        {
+            source = source.Replace( before, after, StringComparison.Ordinal );
+        }
+
+        return source;
+    }
+
+    /// <summary>Checks that one Undo restores both chapters as they were before an Apply and that Redo writes the changes again.</summary>
+    private static void CheckApplyUndoRedo( StudioWindow studio, string first, string second )
+    {
+        Execute( studio, "undo" );
+        Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == first && studio.Session.Project.After!.GetDocumentSource( "second.xhtml" ) == second,
+            "One Undo did not restore both chapters" );
+        Execute( studio, "redo" );
+        Check( studio.Session.Project.After!.GetDocumentSource( "second.xhtml" ) != second, "Redo did not write the changes again" );
+    }
+
+    /// <summary>Edits the first chapter after a preview and checks that Apply is then refused with nothing written and the draft kept.</summary>
+    private static void CheckStaleApplyRefused( StudioWindow studio, Window dialog, Task command, ( string Before, string After ) edit, ReviewBaseline baseline )
+    {
+        var ( buffer, draft ) = EditTransformDraft( studio, edit.Before, edit.After );
+        InvokeTextDialogButton( dialog, UiText.TransformApply, command );
+        Check( studio.GlobalStatus.Text == CoreErrorText.SourceTransformationChanged && studio.Session.HistoryCount == baseline.History && buffer.Draft == draft
+            && Preserved( studio.Session.Project.After!, baseline.Revision ) && Preserved( studio.Session.Project.Before!, baseline.Original ),
+            "Apply over a document changed since the preview was not refused unwritten: " + studio.GlobalStatus.Text );
+    }
+
+    /// <summary>Checks that a review command does not open without a Revision, so the read-only Original is never its target.</summary>
+    /// <param name="unavailable">A command of the same review whose unavailability is checked, which may differ from the one executed.</param>
+    private void CheckReviewNeedsRevision( Book original, string command, string unavailable )
+    {
+        var originalOnly = OpenStudio( "edit" );
+        Pump( originalOnly.LoadBookAsync( BookSide.Original, original ) );
+        var kept = Snapshot( originalOnly.Session.Project.Before! );
+        Execute( originalOnly, command );
+        Check( originalOnly.CommandUnavailable( unavailable ) == UiText.OpenARevisionEPUBFirst && originalOnly.GlobalStatus.Text == UiText.OpenARevisionEPUBFirst
+            && !originalOnly.OwnedWindows.Any() && Preserved( originalOnly.Session.Project.Before!, kept ),
+            command + " opened without a Revision, or changed the Original" );
+        originalOnly.CloseTestSession();
+    }
 
     private static ( SourceBuffer Buffer, string Draft ) EditTransformDraft( StudioWindow studio, string before, string after )
     {
@@ -274,8 +327,7 @@ internal sealed partial class GuiSuite
         Find<TextBox>( dialog, "TransformRuleReplacement" ).Text = replacement;
     }
 
-    private static void RunTransformDryRun<TRule, TSelection>( OrderedRulesDialog<TRule, TSelection> dialog )
-        where TRule : class
+    private static void RunTransformDryRun<TSelection>( TransformReviewDialog<TSelection> dialog )
         where TSelection : class, ITransformSelection<TSelection>
     {
         ClickNamed( dialog, "TransformDryRun" );
@@ -349,7 +401,7 @@ internal sealed partial class GuiSuite
         [ .. Find<ListBox>( dialog, "TransformChanges" ).Items.OfType<ViewChoice<int>>().Select( row => row.Caption ) ];
 
     /// <summary>The numbers of the changes whose rows say they are accepted.</summary>
-    private static List<int> AcceptedChanges( TransformRulesDialog dialog ) =>
+    private static List<int> AcceptedChanges( Window dialog ) =>
         [ .. Find<ListBox>( dialog, "TransformChanges" ).Items.OfType<ViewChoice<int>>()
             .Where( row => row.Caption.StartsWith( UiText.TransformChangeAccepted[ .. UiText.TransformChangeAccepted.IndexOf( '{' ) ], StringComparison.Ordinal ) )
             .Select( row => row.Value ) ];

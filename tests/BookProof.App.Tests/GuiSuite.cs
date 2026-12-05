@@ -91,6 +91,7 @@ internal sealed partial class GuiSuite : IDisposable
         PrintPreviewChecks();
         PrintOutputChecks();
         TransformRuleEditorChecks();
+        TextNormalizationChecks();
         CssRuleEditorChecks();
         HtmlRuleEditorChecks();
         PrintSettingsInspector();

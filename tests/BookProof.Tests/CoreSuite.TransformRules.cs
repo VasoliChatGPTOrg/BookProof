@@ -354,17 +354,13 @@ internal sealed partial class CoreSuite
         await Test( "A session preview reads the Revision with its valid drafts and leaves both books, the drafts and the history unchanged, and an invalid draft refuses it",
             async () =>
         {
-            var session = await TransformSession();
-            var ( original, revision ) = BookSnapshots( session );
-            var buffer = ReplaceRevisionDraftText( session, "b.xhtml", "two", "two -- three" );
-            var draft = buffer.Draft;
-            var version = session.ChangeVersion;
+            var drafted = await WithRevisionDraft( TransformSession(), "b.xhtml", "two", "two -- three" );
+            var session = drafted.Session;
             var preview = await session.PreviewTextTransformsAsync( DashRules() );
-            Check( preview.Findings.Select( finding => finding.Path ).SequenceEqual( [ "a.xhtml", "b.xhtml", "b.xhtml" ] ) && preview.Resources[ 1 ].Before == draft
+            Check( preview.Findings.Select( finding => finding.Path ).SequenceEqual( [ "a.xhtml", "b.xhtml", "b.xhtml" ] ) && preview.Resources[ 1 ].Before == drafted.Draft
                 && preview.Resources[ 1 ].After.Contains( "Beta — two — three", StringComparison.Ordinal ),
                 "The preview did not read the valid draft" );
-            Check( SameBooks( session, original, revision ), "The preview changed a resource" );
-            Check( buffer.Draft == draft && buffer.Modified && session.ChangeVersion == version && !session.CanUndo, "The preview changed a draft or the history" );
+            Check( drafted.Unchanged, "The preview changed a resource, a draft or the history" );
 
             var invalid = ReplaceRevisionDraftText( session, "a.xhtml", "</html>", "</html><broken>" );
             var broken = invalid.Draft;
@@ -383,7 +379,7 @@ internal sealed partial class CoreSuite
             bool DocumentsHold( Func<TextTransformResource, string> side ) => preview.Resources.All( resource => session.Project.After!.GetDocumentSource( resource.Path ) == side( resource ) );
             var written = await session.ApplyTextTransformsAsync( preview );
             Check( written.Select( file => file.Path ).SequenceEqual( [ "a.xhtml", "b.xhtml" ] ) && DocumentsHold( resource => resource.After ), "The changes were not written to both documents" );
-            Check( session.HistoryCount == 1 && SameResources( original, session.Project.Before!.Resources.Snapshot() ), "The changes were not one history step, or the Original changed" );
+            Check( OriginalKeptAfter( session, original, 1 ), "The changes were not one history step, or the Original changed" );
             await session.UndoAsync();
             Check( DocumentsHold( resource => resource.Before ) && !session.CanUndo, "Undo did not restore both documents in one step" );
             await session.RedoAsync();
@@ -513,11 +509,42 @@ internal sealed partial class CoreSuite
     private static TransformRuleSet DashRules() => new( [ LiteralRule( "--", "—" ) ] );
 
     /// <summary>A session whose Original holds one chapter and whose Revision holds two, each with one double hyphen.</summary>
-    private static async Task<EditingSession> TransformSession() => new( new ReviewProject
+    private static Task<EditingSession> TransformSession() =>
+        ChapterSession( ( "a.xhtml", "<p>Alpha - one</p>" ), ( "a.xhtml", "<p>Alpha -- one</p>" ), ( "b.xhtml", "<p>Beta -- two</p>" ) );
+
+    /// <summary>A review session whose Original holds one chapter and whose Revision holds the given chapters.</summary>
+    private static async Task<EditingSession> ChapterSession( ( string Path, string Body ) original, params ( string Path, string Body )[] revision ) => new( new ReviewProject
     {
-        Before = await ChapterBook( ( "a.xhtml", "<p>Alpha - one</p>" ) ),
-        After = await ChapterBook( ( "a.xhtml", "<p>Alpha -- one</p>" ), ( "b.xhtml", "<p>Beta -- two</p>" ) )
+        Before = await ChapterBook( original ),
+        After = await ChapterBook( revision )
     } );
+
+    /// <summary>
+    /// A review session whose Revision has one valid draft, with both books, the draft and the change version as they stood
+    /// before a preview, which the preview must leave as they were.
+    /// </summary>
+    private sealed record DraftedSession( EditingSession Session, IReadOnlyDictionary<string, ImmutableArray<byte>> Original,
+        IReadOnlyDictionary<string, ImmutableArray<byte>> Revision, SourceBuffer Buffer, string Draft, long Version )
+    {
+        /// <summary>Whether both books, the draft, the change version and the empty history are as they stood.</summary>
+        public bool Unchanged => SameBooks( Session, Original, Revision ) && Buffer.Draft == Draft && Buffer.Modified && Session.ChangeVersion == Version && !Session.CanUndo;
+    }
+
+    /// <summary>Opens a valid Revision draft that replaces one text of a document, recording what a later preview must leave as it was.</summary>
+    private static async Task<DraftedSession> WithRevisionDraft( Task<EditingSession> created, string path, string before, string after )
+    {
+        var session = await created;
+        var ( original, revision ) = BookSnapshots( session );
+        var buffer = ReplaceRevisionDraftText( session, path, before, after );
+        return new( session, original, revision, buffer, buffer.Draft, session.ChangeVersion );
+    }
+
+    /// <summary>Whether the session's history holds the given number of steps and its Original still holds the captured resource bytes.</summary>
+    private static bool OriginalKeptAfter( EditingSession session, IReadOnlyDictionary<string, ImmutableArray<byte>> original, int steps ) =>
+        session.HistoryCount == steps && SameResources( original, session.Project.Before!.Resources.Snapshot() );
+
+    /// <summary>Whether a Revision document's source holds the given text.</summary>
+    private static bool RevisionHolds( EditingSession session, string path, string text ) => session.Project.After!.GetDocumentSource( path ).Contains( text, StringComparison.Ordinal );
 
     /// <summary>A fresh transform session and its preview of the dash rule, which changes both chapters of the Revision.</summary>
     private static async Task<( EditingSession Session, TextTransformPreview Preview )> DashPreview()

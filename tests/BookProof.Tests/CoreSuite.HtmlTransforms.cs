@@ -300,9 +300,8 @@ internal sealed partial class CoreSuite
                 "A cancelled preview or apply ran to its end or wrote something" );
 
             var files = await session.ApplyHtmlTransformsAsync( preview, [ 2 ] );
-            Check( files.Single().Path == "b.xhtml" && session.Project.After!.GetDocumentSource( "b.xhtml" ).Contains( "<h3>Beta -- two</h3>", StringComparison.Ordinal )
-                && session.Project.After!.GetDocumentSource( "a.xhtml" ).Contains( "<p>Alpha -- one</p>", StringComparison.Ordinal ) && session.HistoryCount == 1
-                && SameResources( original, session.Project.Before!.Resources.Snapshot() ),
+            Check( files.Single().Path == "b.xhtml" && RevisionHolds( session, "b.xhtml", "<h3>Beta -- two</h3>" ) && RevisionHolds( session, "a.xhtml", "<p>Alpha -- one</p>" )
+                && OriginalKeptAfter( session, original, 1 ),
                 "The accepted change was not written as one step, or the Original changed" );
             Check( await TransformRefusal( () => session.ApplyHtmlTransformsAsync( preview ) ) == ErrorText.SourceTransformationChanged && session.HistoryCount == 1, "A stale preview was applied again" );
             await session.UndoAsync();

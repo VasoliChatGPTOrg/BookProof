@@ -33,6 +33,118 @@ internal sealed partial class CoreSuite
         // Issue #451 (malformed input; limits; cancellation): malformed XHTML is refused with a message in the interface language, and a
         // cancelled or oversized preview fails without a result, so the source never changes.
         await Test( "Text normalization refuses malformed XHTML in the interface language, cancellation and oversized previews", CheckNormalizationRefusals );
+        // Issue #451 (preview exact before/after and warnings; output-only by default, explicit apply and Undo; unchanged EPUB): a
+        // whole-Revision preview reads copies of every content document with its valid drafts and changes nothing; a word that markup
+        // splits is one change, foreign words are listed as left as written, and the accepted changes are written as one undo step
+        // while the Original keeps its bytes.
+        await Test( "A Revision text normalization previews every document, keeps a word split by markup as one change and applies the accepted changes as one undo step",
+            CheckRevisionNormalization );
+        // Issue #451 (malformed encodings; stale and invalid input): an invalid draft refuses the preview unchanged, a preview of another
+        // session or of a document changed since is refused unwritten, and a cancelled apply writes nothing.
+        await Test( "A Revision text normalization refuses an invalid draft, a stale or foreign preview and a cancelled apply without a change",
+            CheckRevisionNormalizationRefusals );
+        // Issue #451 (encoding at import with valid declared/auto handling; malformed encodings): an unknown declared encoding is a
+        // localized refusal of the file rather than an unlocalized framework error or a silent reinterpretation.
+        await Test( "A document that declares an unknown encoding is refused in the interface language", CheckUnknownDeclaredEncoding );
+    }
+
+    /// <summary>
+    /// A session whose Original holds one Cyrillic chapter and whose Revision holds two: the first with a word that markup splits
+    /// and a foreign word, the second with plain Serbian text, both declared Serbian.
+    /// </summary>
+    private static Task<EditingSession> NormalizationSession() => ChapterSession( ( "a.xhtml", "<p lang='sr'>Љубав</p>" ),
+        ( "a.xhtml", "<p lang='sr'>Љубав и <i>Шекспир</i>ова драма, мысль</p>" ), ( "b.xhtml", "<p lang='sr'>Ђорђе чита</p>" ) );
+
+    private async Task CheckRevisionNormalization()
+    {
+        var drafted = await WithRevisionDraft( NormalizationSession(), "b.xhtml", "чита", "чита књигу" );
+        var ( session, draft ) = ( drafted.Session, drafted.Draft );
+        var preview = await session.PreviewTextNormalizationAsync( new( TextNormalizationKind.CyrillicToLatin ) );
+        Check( preview.Changes.Select( change => ( change.Path, change.Before, change.After ) ).SequenceEqual(
+            [ ( "a.xhtml", "Љубав", "Ljubav" ),
+                ( "a.xhtml", "и", "i" ),
+                ( "a.xhtml", "Шекспир</i>ова", "Šekspir</i>ova" ),
+                ( "a.xhtml", "драма", "drama" ),
+                ( "b.xhtml", "Ђорђе", "Đorđe" ),
+                ( "b.xhtml", "чита", "čita" ),
+                ( "b.xhtml", "књигу", "knjigu" ) ] ),
+            "The preview did not list each word of both documents and the valid draft once: "
+                + string.Join( " | ", preview.Changes.Select( change => change.Before + " → " + change.After ) ) );
+        Check( preview.Changes[ 2 ].Edits.Length == 2 && preview.Notes.Single() is { Path: "a.xhtml", Text: "мысль" } note
+            && note.Reason == ErrorText.TransliterationOutsideAlphabet && preview.Documents[ 1 ].Before == draft && preview.ChangedDocuments == 2,
+            "The split word was not one change, or the foreign word was not listed with its reason" );
+        Check( drafted.Unchanged, "The preview changed a book, a draft or the history" );
+
+        var selection = PreparationSelection<TextNormalizationOptions, TextNormalizationFinding>.All( preview ).Reject( 2 );
+        var comparison = selection.Compare( 3, 4 );
+        Check( comparison.Before.Substring( comparison.BeforeChange.Offset, comparison.BeforeChange.Length ) == "Шекспир</i>ова"
+            && comparison.After.Substring( comparison.AfterChange.Offset, comparison.AfterChange.Length ) == "Šekspir</i>ova" && !selection.Compare( 2, 0 ).Accepted,
+            "The compare did not show the accepted change where the rejected one left its text" );
+        var written = await session.ApplyPreparationAsync( preview, selection.Accepted );
+        Check( written.Select( file => file.Path ).SequenceEqual( [ "a.xhtml", "b.xhtml" ] )
+            && RevisionHolds( session, "a.xhtml", "<p lang='sr'>Ljubav и <i>Šekspir</i>ova drama, мысль</p>" ) && RevisionHolds( session, "b.xhtml", "<p lang='sr'>Đorđe čita knjigu</p>" ),
+            "Apply did not write exactly the accepted changes: " + session.Project.After!.GetDocumentSource( "a.xhtml" ) );
+        // The valid draft the preview read is committed as its own step first, so one Undo takes back exactly the normalization.
+        Check( OriginalKeptAfter( session, drafted.Original, 2 ), "Apply was not one step, or the Original changed" );
+        await session.UndoAsync();
+        Check( session.Project.After!.GetDocumentSource( "a.xhtml" ) == preview.Documents[ 0 ].Before && session.Project.After!.GetDocumentSource( "b.xhtml" ) == draft && session.CanUndo,
+            "Undo did not restore both documents as the preview read them in one step" );
+
+        var again = await session.PreviewTextNormalizationAsync( new( TextNormalizationKind.CyrillicToLatin ) );
+        Check( again.Changes.Select( change => change.After ).SequenceEqual( preview.Changes.Select( change => change.After ) ), "The same Revision gave another preview" );
+    }
+
+    private async Task CheckRevisionNormalizationRefusals()
+    {
+        var session = await NormalizationSession();
+        var ( original, revision ) = BookSnapshots( session );
+        var invalid = ReplaceRevisionDraftText( session, "a.xhtml", "</html>", "</html><broken>" );
+        var broken = invalid.Draft;
+        Check( await TransformRefusal( () => session.PreviewTextNormalizationAsync( new( TextNormalizationKind.CyrillicToLatin ) ) )
+                == ErrorText.Format( ErrorText.FixOrDiscardTheInvalidDraftOf, "a.xhtml" ) && invalid.Draft == broken && SameBooks( session, original, revision ),
+            "An invalid draft did not refuse the preview, or it was changed" );
+        invalid.Discard();
+
+        var preview = await session.PreviewTextNormalizationAsync( new( TextNormalizationKind.CyrillicToLatin ) );
+        var foreign = await ( await NormalizationSession() ).PreviewTextNormalizationAsync( new( TextNormalizationKind.CyrillicToLatin ) );
+        var loose = TextNormalization.Preview( [ .. preview.Documents.Select( document => new TransformSource( document.Path, document.Before ) ) ], preview.Options, null );
+        Check( await TransformRefusal( () => session.ApplyPreparationAsync( foreign, [ 1 ] ) ) == ErrorText.SourceTransformationChanged
+            && await TransformRefusal( () => session.ApplyPreparationAsync( loose, [ 1 ] ) ) == ErrorText.SourceTransformationChanged && !session.CanUndo,
+            "Another session's preview, or a preview of loose sources, was applied" );
+
+        var canceled = new CancellationToken( canceled: true );
+        Check( await TransformCanceled( () => session.ApplyPreparationAsync( preview, [ 1 ], canceled ) )
+            && await TransformCanceled( () => session.PreviewTextNormalizationAsync( new( TextNormalizationKind.AsciiFolding ), canceled ) ) && !session.CanUndo,
+            "A cancelled preview or apply ran to its end" );
+
+        var buffer = ReplaceRevisionDraftText( session, "b.xhtml", "чита", "пише" );
+        Check( await TransformRefusal( () => session.ApplyPreparationAsync( preview, [ 1, 5 ] ) ) == ErrorText.SourceTransformationChanged && buffer.Modified
+            && !session.CanUndo && SameBooks( session, original, revision ),
+            "A preview of a document changed since was applied" );
+    }
+
+    private async Task CheckUnknownDeclaredEncoding()
+    {
+        var bytes = System.Text.Encoding.ASCII.GetBytes( "<?xml version='1.0' encoding='x-bookproof-unknown'?><html xmlns='http://www.w3.org/1999/xhtml'><body><p>a</p></body></html>" );
+        var previous = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "sr-Latn-RS" );
+            try
+            {
+                await Book.LoadBytesAsync( "unknown.xhtml", bytes );
+                throw new CheckFailedException( "A document in an unknown encoding was imported" );
+            }
+            catch ( InvalidDataException refused )
+            {
+                Check( refused.Message == ErrorText.Format( ErrorText.UnknownDeclaredEncoding, "x-bookproof-unknown" ) && refused.Message.Contains( "kodnu stranu", StringComparison.Ordinal ),
+                    "The unknown encoding was refused with: " + refused.Message );
+            }
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = previous;
+        }
     }
 
     /// <summary>The text normalizations of issue #451, each previewing a whole XHTML source.</summary>

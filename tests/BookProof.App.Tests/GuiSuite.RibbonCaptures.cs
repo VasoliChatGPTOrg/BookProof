@@ -30,6 +30,7 @@ internal sealed partial class GuiSuite
         CaptureZoteroWebConnection();
         CapturePrintPageSetup();
         CaptureTransformRules();
+        CaptureTextNormalization();
         CapturePrintProfileFindings();
         CaptureProofingFindings();
         CaptureCitationStyle();
@@ -142,27 +143,52 @@ internal sealed partial class GuiSuite
     // dry run of ordered rules over Serbian Cyrillic and Latin text, with one change rejected and the selected change compared
     // in its source, so a person can review the rule list, the editor, the changes and the compare.
     private void CaptureTransformRules() => Test( "The text transform rule editor renders a dry run with a rejected change and its compare in each application theme",
-        () =>
+        () => CaptureReviewDialog<TransformRulesDialog>( OpenTransformBooks(), "print-add-rule", "transform-rules", DryRunCaptureRules, rejected: 3, selected: 4 ) );
+
+    /// <summary>Enters three ordered rules over Serbian Cyrillic and Latin text and runs their dry run, as the rule editor capture shows it.</summary>
+    private static void DryRunCaptureRules( TransformRulesDialog dialog )
     {
-        var report = _captureReport ?? throw new InvalidOperationException( "Transform rule captures need a capture report." );
-        var studio = OpenTransformBooks();
+        EnterTransformRule( dialog, "Crtice", "--", "—" );
+        AddTransformRule( dialog, "Razmaci oko crte", "\\s—\\s", "\u2009—\u2009", regex: true );
+        AddTransformRule( dialog, "Navodnici", "„([^“]*)“", "«$1»", regex: true );
+        RunTransformDryRun( dialog );
+    }
+
+    // Issue #451 (actual screenshots per #399): the text normalization review is rendered in every application theme after a
+    // preview of Serbian Cyrillic to Latin, with one word rejected, the word split by markup compared and the foreign word listed as
+    // left as written, so a person can review the options, the changes, the compare and the kept places.
+    private void CaptureTextNormalization() => Test( "The text normalization review renders a Cyrillic to Latin preview with a rejected word and its compare in each application theme",
+        () => CaptureReviewDialog<TextNormalizationDialog>( OpenNormalizationBooks(), "print-normalize-text", "text-normalization", PreviewCaptureNormalization, rejected: 1, selected: 2 ) );
+
+    /// <summary>Previews Serbian Cyrillic to Latin over the normalization books, as the normalization review capture shows it.</summary>
+    private static void PreviewCaptureNormalization( TextNormalizationDialog dialog )
+    {
+        Find<ComboBox>( dialog, "NormalizationKind" ).SelectedIndex = ( int ) TextNormalizationKind.CyrillicToLatin;
+        RunTransformDryRun( dialog );
+    }
+
+    /// <summary>
+    /// Renders a review dialog of the Print workspace in each application theme once <paramref name="preview"/> has run its
+    /// preview, with one change rejected and another selected for the compare, and closes the studio.
+    /// </summary>
+    private void CaptureReviewDialog<TDialog>( StudioWindow studio, string command, string name, Action<TDialog> preview, int rejected, int selected )
+        where TDialog : Window
+    {
+        var report = _captureReport ?? throw new InvalidOperationException( "Review dialog captures need a capture report." );
         Execute( studio, "workspace-print" );
         foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ) )
         {
-            var ( dialog, command ) = OpenTextDialog<TransformRulesDialog>( studio, "print-add-rule" );
-            EnterTransformRule( dialog, "Crtice", "--", "—" );
-            AddTransformRule( dialog, "Razmaci oko crte", "\\s—\\s", "\u2009—\u2009", regex: true );
-            AddTransformRule( dialog, "Navodnici", "„([^“]*)“", "«$1»", regex: true );
-            RunTransformDryRun( dialog );
+            var ( dialog, operation ) = OpenTextDialog<TDialog>( studio, command );
+            preview( dialog );
             var changes = Find<ListBox>( dialog, "TransformChanges" );
-            changes.SelectedIndex = 3;
+            changes.SelectedIndex = rejected;
             ClickNamed( dialog, "TransformReject" );
-            changes.SelectedIndex = 4;
-            CaptureAndCancel( report, dialog, command, "transform-rules-" + theme, theme );
+            changes.SelectedIndex = selected;
+            CaptureAndCancel( report, dialog, operation, name + "-" + theme, theme );
         }
 
         studio.CloseTestSession();
-    } );
+    }
 
     private static void CaptureAndCancel( GuiCaptureReport report, Window dialog, Task command, string name, string theme )
     {

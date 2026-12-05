@@ -1436,6 +1436,12 @@ AFTER
   <data name="AsciiFoldingNoSpelling" xml:space="preserve">
     <value>Left as written: the word has letters without an ASCII spelling.</value>
   </data>
+  <data name="PreparationDocumentRefused" xml:space="preserve">
+    <value>{0} could not be prepared: {1}</value>
+  </data>
+  <data name="UnknownDeclaredEncoding" xml:space="preserve">
+    <value>The source declares the encoding “{0}”, which BookProof cannot read. Save the file as UTF-8 or declare a supported encoding. Nothing was imported.</value>
+  </data>
   <data name="JoinOcrLineWrap" xml:space="preserve">
     <value>Join likely OCR line wrap</value>
   </data>

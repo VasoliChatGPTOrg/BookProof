@@ -93,6 +93,7 @@ internal static class PrintRibbonCommands
         new( "print-punctuation", UiText.PrintCommandPunctuation, "quote", UiText.PrintLabelPunctuation ),
         new( "print-transliterate", UiText.PrintCommandTransliterate, "languages", UiText.PrintLabelTransliterate ),
         new( "print-input-encoding", UiText.PrintCommandInputEncoding, "globe" ),
+        new( "print-normalize-text", UiText.PrintCommandNormalizeText, "unicode" ),
         new( "print-heuristics", UiText.PrintCommandHeuristics, "spelling", UiText.PrintLabelHeuristics ),
         new( "print-heuristics-enable", UiText.PrintCommandHeuristicsEnable, "accept", UiText.PrintLabelHeuristicsEnable ),
         new( "print-unwrap-lines", UiText.PrintCommandUnwrapLines, "continuous", UiText.PrintLabelUnwrapLines ),
