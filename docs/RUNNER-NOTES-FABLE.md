@@ -49,9 +49,50 @@ lists them under "Open points" / "Not done"):
 
 **C. Implemented in part after the list was first written:** #463 Structure surface — read-only overview (Core
 `BookStructure` and the structure overview dialog); belongs to group B: the editing operations and a docked pane remain. #471 Regression — command matrix,
-its CI ratchet and the refused-command check; group B as well: most of the audit remains.
+its CI ratchet and the refused-command check; group B as well: most of the audit remains. #440 Dictionary — Core only (StarDict reader and lookup); group B: the whole UI
+remains.
 
 **Labels to release if nobody continues:** `runner: fable` is on all issues above; #578 and #579 were released earlier.
+
+## 2026-12-05 — #440 Dictionary: offline lexical dictionaries and language-aware lookup (Core)
+
+State: Core slice implemented and verified locally; **not closed** (no CI run; there is no UI yet: no Reading popup,
+no dictionary settings, no command). #440 labelled `runner: fable`.
+
+Format evaluated: StarDict (versions 2.4.2 and 3.0.0). It is an open, documented container that most freely licensed
+dictionaries are distributed in; the licence belongs to each dictionary, not to the format. BookProof bundles none: the
+user imports their own files, and the reader shows the name, author and description the dictionary states.
+
+What this adds (`src/BookProof.Core/Lexicon/`):
+
+- `ILexicalDictionary` with `LexicalDictionaryInfo` (attribution, the language the user assigns, source file),
+  `LexicalEntry` and typed article parts (plain, HTML, phonetic, other markup). It is separate from the spelling
+  dictionaries: it answers what a word means, and a missing word is not a mistake.
+- `StarDictDictionary.LoadAsync( ifoPath, language )`: `.ifo`, `.idx` with 32- or 64-bit offsets, `.dict` or the
+  gzip-compatible `.dict.dz`, and `.syn` (other forms that lead to a headword, which is how StarDict carries inflected
+  forms). Articles with and without a type sequence; binary parts are skipped. Homographs are all returned. Files are
+  only read; wrong, unsupported, incomplete, damaged and oversized files are refused with a localized reason
+  (`ErrorText.StarDict*`). Index and forms are in memory, limits are named constants.
+- `LexicalLookup`: `WordAt( text, offset )` (Unicode letters, marks and digits with inner apostrophes and hyphens),
+  `Nearest( dictionaries, language )` (the word's primary language, else dictionaries without a language) and
+  `Find(...)` with the statuses Found, NotFound, NoDictionary and NoWord. Matches are ordered exact, case-folded,
+  inflected, transliterated. A Serbian word is also looked up in the other script through the existing
+  `SerbianScript` (new `OtherScript`); other languages are never transliterated.
+- Privacy: the lookup reads only the dictionaries it is given. There is no online provider and no network code.
+
+Tests: `CoreSuite.LexicalDictionaries.cs` (2 checks). The dictionaries are real StarDict files written by the test in
+the documented binary layout (plain and compressed, narrow and wide offsets, typed parts, type sequences, forms), not
+mocks; no third-party dictionary file is in the repository, so a published dictionary has not been read by a test.
+Core suite: 601 passed, 0 failed.
+
+Not done from #440:
+
+- The Reading popup (click or tap a word, anchored, keyboard and touch), the language dropdown, mark or note from the
+  popup, and respecting drawing/link/selection/drag modes.
+- Where imported dictionaries are kept (application settings), their management dialog and provider selection UI.
+- Lemmatisation beyond the dictionary's own form list (no morphological analyser for Serbian or English).
+- The optional explicit online lookup.
+- Rendering of HTML and other markup parts (they are returned typed, a view must sanitise them).
 
 ## 2026-12-05 — #471 Command matrix and the refused-command invariant
 

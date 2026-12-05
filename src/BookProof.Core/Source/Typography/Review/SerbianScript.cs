@@ -115,6 +115,24 @@ internal static class SerbianScript
     private readonly record struct LatinGrapheme( int Start, int Length, char Letter, string Accents, bool Composed );
 
     /// <summary>
+    /// The whole <paramref name="word"/> in the other script: Latin for a word of Serbian Cyrillic letters, Cyrillic for
+    /// one of Serbian Latin letters, or null when it is neither. A hyphenated word is spelled part by part.
+    /// </summary>
+    internal static string? OtherScript( string word )
+    {
+        var letters = CyrillicToLatin( word, 0, word.Length ) ?? LatinToCyrillic( word, 0, word.Length, out _ );
+        if ( letters is null )
+            return null;
+        var spelled = new StringBuilder( word );
+        foreach ( var letter in letters.OrderByDescending( letter => letter.Start ) )
+        {
+            spelled.Remove( letter.Start, letter.Length ).Insert( letter.Start, letter.Text );
+        }
+
+        return spelled.ToString();
+    }
+
+    /// <summary>
     /// The Latin spelling of each grapheme of the Cyrillic word text[start..end), or null when the word has a character outside the
     /// Serbian Cyrillic alphabet. Digits and underscores stay as written.
     /// </summary>

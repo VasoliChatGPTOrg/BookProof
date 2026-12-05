@@ -2282,4 +2282,22 @@ AFTER
   <data name="StructureSpineItemNotADocument" xml:space="preserve">
     <value>The spine item {0} is not a readable XHTML document.</value>
   </data>
+  <data name="StarDictInfoFileExpected" xml:space="preserve">
+    <value>Choose the .ifo file of a StarDict dictionary.</value>
+  </data>
+  <data name="StarDictInfoInvalid" xml:space="preserve">
+    <value>{0} is not a StarDict dictionary information file.</value>
+  </data>
+  <data name="StarDictVersionNotSupported" xml:space="preserve">
+    <value>StarDict version “{0}” is not supported.</value>
+  </data>
+  <data name="StarDictFileMissing" xml:space="preserve">
+    <value>The StarDict file {0} is missing.</value>
+  </data>
+  <data name="StarDictIndexInvalid" xml:space="preserve">
+    <value>The StarDict file {0} is damaged.</value>
+  </data>
+  <data name="StarDictFileTooLarge" xml:space="preserve">
+    <value>The StarDict file {0} is larger than the supported {1} MB.</value>
+  </data>
 </root>
