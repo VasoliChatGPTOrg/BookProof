@@ -37,6 +37,9 @@ public static class PrintMargins
         new( "borderless", 0, 0, 0, 0, false )
     ];
 
+    /// <summary>Whether the profile binds the book on its right edge, so that its first page is a left-hand page.</summary>
+    public static bool BoundRight( PrintProfile profile ) => PrintProfiles.Value( profile, BindingKey ).Text == RightBinding;
+
     /// <summary>The preset with this identifier, or null.</summary>
     public static PrintMarginPreset? Find( string id ) => Presets.FirstOrDefault( preset => preset.Id == id );
 
@@ -53,7 +56,7 @@ public static class PrintMargins
     public static PrintPageMargins ForPage( PrintMarginPreset preset, PrintProfile profile, bool oddPage )
     {
         var gutter = ( long ) Math.Round( PrintProfiles.Value( profile, GutterKey ).Number * MicrometersPerMillimeter, MidpointRounding.AwayFromZero );
-        var boundRight = PrintProfiles.Value( profile, BindingKey ).Text == RightBinding;
+        var boundRight = BoundRight( profile );
 
         // A mirrored page has its inside edge at the binding: the left edge of an odd page bound on the left.
         var swapped = preset.Mirrored && oddPage == boundRight;

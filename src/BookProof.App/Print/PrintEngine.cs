@@ -1,0 +1,26 @@
+using Vipl.BookProof.Print;
+
+namespace Vipl.BookProof.App.Print;
+
+/// <summary>The print engine of the desktop application; the single-view heads supply their own member set, which has none.</summary>
+internal static class PrintEngine
+{
+    /// <summary>Whether this platform can lay out and write a print.</summary>
+    internal static bool IsSupported => true;
+
+    /// <summary>Lays out the pages and imposes the sheets of a snapshot with a profile, off the caller's thread; the snapshot and profile are only read.</summary>
+    /// <exception cref="OperationCanceledException">The token was canceled.</exception>
+    internal static async Task<PrintArtifacts> RenderAsync( BookSnapshot book, PrintProfile profile, CancellationToken cancellationToken )
+    {
+        var output = await new BookPrintService().RenderAsync( book, profile, cancellationToken ).ConfigureAwait( false );
+        var imposed = await PrintImposer.ImposeAsync( output, profile, cancellationToken ).ConfigureAwait( false );
+        var pages = output.Layout.Pages;
+        return new( output.Pdf,
+            imposed.Pdf,
+            pages.Length,
+            pages.IsEmpty ? 0 : pages[ 0 ].WidthPoints,
+            pages.IsEmpty ? 0 : pages[ 0 ].HeightPoints,
+            imposed.Plan,
+            [ .. output.Layout.Findings.Select( finding => finding.Message ) ] );
+    }
+}

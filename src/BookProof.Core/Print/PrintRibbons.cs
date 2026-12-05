@@ -27,14 +27,23 @@ public enum PrintRibbonAction
     /// <summary>Opens the transform rule editor at its text rules, or with a new text rule added.</summary>
     Rules,
 
+    /// <summary>Changes what the print preview shows, never the profile: its arrangement, surface, scale, guides or place.</summary>
+    Preview,
+
     /// <summary>Waits for a part of the application that does not exist yet; it is unavailable and says which part and issue.</summary>
     Unavailable
+}
+
+/// <summary>What a print preview command changes in the view of the preview (#446).</summary>
+public enum PrintPreviewCommand
+{
+    Single, Facing, Multiple, FitPage, ActualSize, Previous, Next, Guides, Pages, Sheets
 }
 
 /// <summary>What an unavailable print command waits for.</summary>
 public enum PrintRibbonPrerequisite
 {
-    None, Engine, Preview
+    None, Engine, Comparison
 }
 
 /// <summary>How a placed command is drawn: a large command, a labelled small command, an icon or a compact field.</summary>
@@ -60,7 +69,8 @@ public sealed record PrintRibbonBinding( string Id,
     string? Key = null,
     string? Choice = null,
     PrintSettingCategory? Category = null,
-    PrintRibbonPrerequisite Prerequisite = PrintRibbonPrerequisite.None )
+    PrintRibbonPrerequisite Prerequisite = PrintRibbonPrerequisite.None,
+    PrintPreviewCommand? Preview = null )
 {
     /// <summary>The registry setting the command works on, when it works on one.</summary>
     public PrintSettingDefinition? Setting => Key is null ? null : PrintSettingRegistry.Find( Key );
@@ -68,7 +78,8 @@ public sealed record PrintRibbonBinding( string Id,
     /// <summary>The inspector category the command leads to: its setting's category, or the category it opens.</summary>
     public PrintSettingCategory? SettingCategory => Setting?.Category ?? Category;
 
-    public bool Checkable => Action is PrintRibbonAction.Toggle or PrintRibbonAction.Choose;
+    /// <summary>Whether the command shows a state: a profile toggle or choice, or a state of the preview; stepping through the preview shows none.</summary>
+    public bool Checkable => Action is PrintRibbonAction.Toggle or PrintRibbonAction.Choose || Preview is not ( null or PrintPreviewCommand.Previous or PrintPreviewCommand.Next );
 }
 
 public readonly record struct PrintRibbonPlacement( string Command, PrintRibbonSize Size );
@@ -91,8 +102,8 @@ public sealed record PrintRibbonLayout( PrintSettingGroup Group, ImmutableArray<
 /// <summary>
 /// The V17 print ribbons, one for each <see cref="PrintSettingGroup"/> in group order, and the commands they place. Every
 /// command that works on a setting names a registry key, so the ribbon edits the same profile values the settings inspector
-/// shows. A command that would need the print engine, its preview or a kind of transform rule the rule editor does not have
-/// yet says that it waits for it.
+/// shows. A preview command changes only what the preview shows. A command that would need a part of the application that
+/// does not exist yet says that it waits for it.
 /// </summary>
 public static class PrintRibbons
 {
@@ -120,14 +131,14 @@ public static class PrintRibbons
         Edit( "print-gutter", MarginsIssue, "gutter" ),
         Edit( "print-columns", ProfileIssue, "columns" ),
         Edit( "print-column-gap", ProfileIssue, "columnGap" ),
-        Waits( "print-view-single", PreviewIssue, PrintRibbonPrerequisite.Preview ),
-        Waits( "print-view-facing", PreviewIssue, PrintRibbonPrerequisite.Preview ),
-        Waits( "print-view-multiple", PreviewIssue, PrintRibbonPrerequisite.Preview ),
-        Waits( "print-fit-page", PreviewIssue, PrintRibbonPrerequisite.Preview ),
-        Waits( "print-previous-page", PreviewIssue, PrintRibbonPrerequisite.Preview ),
-        Waits( "print-next-page", PreviewIssue, PrintRibbonPrerequisite.Preview ),
-        Waits( "print-actual-size", PreviewIssue, PrintRibbonPrerequisite.Preview ),
-        Waits( "print-margin-guides", PreviewIssue, PrintRibbonPrerequisite.Preview ),
+        Shows( "print-view-single", PrintPreviewCommand.Single ),
+        Shows( "print-view-facing", PrintPreviewCommand.Facing ),
+        Shows( "print-view-multiple", PrintPreviewCommand.Multiple ),
+        Shows( "print-fit-page", PrintPreviewCommand.FitPage ),
+        Shows( "print-previous-page", PrintPreviewCommand.Previous ),
+        Shows( "print-next-page", PrintPreviewCommand.Next ),
+        Shows( "print-actual-size", PrintPreviewCommand.ActualSize ),
+        Shows( "print-margin-guides", PrintPreviewCommand.Guides ),
         Reveal( "print-page-offsets", MarginsIssue, "oddEven" ),
         new( "print-inspector", InspectorIssue, PrintRibbonAction.Inspector ),
         Edit( "print-font-family", FontIssue, "font" ),
@@ -152,7 +163,7 @@ public static class PrintRibbons
         Reveal( "print-css", CssIssue, "extraCss" ),
         Toggle( "print-source-styles", CssIssue, "sourceCss" ),
         Reveal( "print-filter-styles", CssIssue, "filterFonts" ),
-        Waits( "print-compare", PreviewIssue, PrintRibbonPrerequisite.Preview ),
+        Waits( "print-compare", PreviewIssue, PrintRibbonPrerequisite.Comparison ),
         Edit( "print-punctuation", NormalizationIssue, "punctuation" ),
         Edit( "print-transliterate", NormalizationIssue, "transliterate" ),
         Reveal( "print-input-encoding", NormalizationIssue, "encoding" ),
@@ -200,8 +211,8 @@ public static class PrintRibbons
         Edit( "print-copies", OutputIssue, "copies" ),
         Toggle( "print-crop-marks", SheetIssue, "cropMarks" ),
         Reveal( "print-bleed", SheetIssue, "bleed" ),
-        Waits( "print-view-logical", PreviewIssue, PrintRibbonPrerequisite.Preview ),
-        Waits( "print-view-sheet", PreviewIssue, PrintRibbonPrerequisite.Preview ),
+        Shows( "print-view-logical", PrintPreviewCommand.Pages ),
+        Shows( "print-view-sheet", PrintPreviewCommand.Sheets ),
         Waits( "print-preflight", PdfIssue, PrintRibbonPrerequisite.Engine ),
         Waits( "print-conversion-report", PdfIssue, PrintRibbonPrerequisite.Engine ),
         Toggle( "print-mark-links", PdfIssue, "debugLinks" ),
@@ -287,6 +298,8 @@ public static class PrintRibbons
     private static PrintRibbonBinding Choose( string id, string key, string choice ) => new( id, ParagraphIssue, PrintRibbonAction.Choose, key, choice );
 
     private static PrintRibbonBinding Open( string id, int issue, PrintSettingCategory category ) => new( id, issue, PrintRibbonAction.Open, Category: category );
+
+    private static PrintRibbonBinding Shows( string id, PrintPreviewCommand preview ) => new( id, PreviewIssue, PrintRibbonAction.Preview, Preview: preview );
 
     private static PrintRibbonBinding Waits( string id, int issue, PrintRibbonPrerequisite prerequisite ) =>
         new( id, issue, PrintRibbonAction.Unavailable, Prerequisite: prerequisite );

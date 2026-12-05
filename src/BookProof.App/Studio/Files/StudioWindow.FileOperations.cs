@@ -63,6 +63,7 @@ public sealed partial class StudioWindow
             QueuePositionStatus();
             QueueDraftReview();
             QueueLiveProofing();
+            QueuePrintPreview();
             if ( ToolPaneSelected( "find" ) )
             {
                 QueueFind( true );

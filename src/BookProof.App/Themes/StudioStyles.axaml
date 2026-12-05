@@ -640,6 +640,12 @@
   <Style Selector="Window.studio GridSplitter.studio-linked-divider:pointerover">
     <Setter Property="Background" Value="{DynamicResource Studio.Accent}" />
   </Style>
+  <Style Selector="Window.studio TextBlock.studio-print-preview-problems">
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Warning}" />
+  </Style>
+  <Style Selector="Window.studio ScrollViewer.studio-print-preview-viewport">
+    <Setter Property="Background" Value="{DynamicResource Studio.Border}" />
+  </Style>
   <Style Selector="Window.studio Border.studio-pdf-continuous-page">
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
   </Style>

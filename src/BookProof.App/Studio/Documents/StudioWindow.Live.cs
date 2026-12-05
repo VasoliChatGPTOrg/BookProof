@@ -234,6 +234,19 @@ public sealed partial class StudioWindow
                 continue;
             panes.Add( LivePane( side ) );
         }
+
+        // The Print workspace shows the print of the revision beside it.
+        _printPreviewPaneShown = PrintPreviewOffered && panes.Count == 1;
+        if ( _printPreviewPaneShown )
+        {
+            panes.Add( PrintPreviewPane() );
+        }
+        else
+        {
+            // Outside the Print workspace nobody looks at the print: work on it stops.
+            QueuePrintPreview();
+        }
+
         return panes;
     }
 

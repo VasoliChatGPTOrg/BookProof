@@ -21,6 +21,8 @@
     <Compile Include="$(AppSources)**/*.cs" Exclude="$(AppSources)bin/**;$(AppSources)obj/**;$(AppSources)Program.cs;$(AppSources)App.Desktop.cs;$(AppSources)Startup/DistributionVerification.cs" Link="App/%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Remove="$(AppSources)Pdf/PdfRasterizer.cs" Condition="'$(TargetFramework)' == 'net11.0-browser'" />
     <Compile Remove="Pdf/PdfRasterizer.Browser.cs" Condition="'$(TargetFramework)' != 'net11.0-browser'" />
+    <!-- No single-view head carries the print engine; Print/PrintEngine.SingleView.cs says so. -->
+    <Compile Remove="$(AppSources)Print/PrintEngine.cs" />
     <AvaloniaXaml Include="$(AppSources)**/*.axaml" Exclude="$(AppSources)bin/**;$(AppSources)obj/**" Link="%(RecursiveDir)%(Filename)%(Extension)" />
     <AvaloniaResource Include="$(AppSources)Assets/**" Link="Assets/%(RecursiveDir)%(Filename)%(Extension)" />
     <EmbeddedResource Include="$(AppSources)Localization/*.resx" Link="Localization/%(Filename)%(Extension)" />

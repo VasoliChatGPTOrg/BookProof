@@ -57,7 +57,7 @@ public class Window : ContentControl
     public string? Title
     {
         get => GetValue( TitleProperty );
-        init => SetValue( TitleProperty, value );
+        set => SetValue( TitleProperty, value );
     }
 
     public Window? Owner { get; private set; }

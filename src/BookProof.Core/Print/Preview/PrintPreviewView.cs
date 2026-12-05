@@ -1,6 +1,6 @@
 namespace Vipl.BookProof.Core;
 
-/// <summary>How many units the print preview shows at once: one, the two that face each other, or all of them as a grid.</summary>
+/// <summary>How many units the print preview shows at once: one, the two that face each other, or a grid of several.</summary>
 public enum PrintPreviewArrangement
 {
     Single, Facing, Multiple

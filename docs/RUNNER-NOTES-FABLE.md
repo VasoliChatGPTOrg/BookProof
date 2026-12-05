@@ -12,6 +12,61 @@ Issues taken by this runner carry the `runner: fable` label and no assignee. New
 - `native-desktop` and `avalonia-devtools` are unavailable in the cloud container (`scripts/preflight.py --task gui`);
   GUI evidence is the headless suite and `scripts/capture_gui.py`.
 
+## 2026-12-05 — #446 Native print preview (pages, sheet sides, zoom and guides)
+
+State: implemented and verified locally; **not closed** (no CI run; before/after comparison, print range and export are
+not part of this slice). Captures were rendered and inspected by the runner; a person still approves the design.
+
+What exists:
+
+- Core model, `src/BookProof.Core/Print/Preview/`: `PrintPreviewView` (arrangement single/facing/multiple, surface
+  pages/sheets, zoom fit/actual/custom, guides, place), `PrintPreviewScale` (10–800 %, steps, 96/72 px per point),
+  `PrintPreviewPlan` (spreads by binding side, groups of eight for Multiple, stepping, sheet sides) and
+  `PrintPreviewGuides` (bleed, text area and trim per page; printable area and placed pages per sheet side; problems).
+- `EditingSession.CaptureRevisionWithDraftsAsync`: the snapshot the preview prints, including valid and invalid drafts,
+  without changing the session, its drafts or history.
+- App, `src/BookProof.App/Print/`: `PrintEngine` (one render of the logical PDF and of the imposed sheets PDF through
+  `BookPrintService` and `PrintImposer`), `PrintArtifacts`, `PrintPreviewPanel` (thumbnails, viewport, status, problems)
+  and `PrintPreviewUnit` (page image with a separate guide overlay). The preview shows the same PDF bytes that export
+  will write; there is no second layout.
+- `Studio/Print/StudioWindow.PrintPreview.cs`: the pane in the Print / Typesetting workspace, refreshed after a debounce
+  (`Print:RefreshMilliseconds`) on edits, profile changes and session changes; a newer request cancels the older, a
+  finished render of an older source is dropped, and the previous print stays visible marked as updating.
+- Ribbon: `print-view-single`, `print-view-facing`, `print-view-multiple`, `print-fit-page`, `print-actual-size`,
+  `print-previous-page`, `print-next-page`, `print-margin-guides`, `print-view-logical` and `print-view-sheet` work in
+  every workspace tab that places them; `print-compare` alone still waits (`PrintRibbonPrerequisite.Comparison`).
+- Only the desktop App references `BookProof.Print`. The single-view heads (Android, iOS, browser) compile
+  `Print/PrintEngine.SingleView.cs`, which reports that the preview needs the desktop application.
+- Options `Print` in `appsettings.json` (`PrintPreviewOptions`): refresh delay, cached pages and bytes, preview DPI,
+  concurrent renders and display calibration. Geometry in `Themes/StudioLayout.axaml` (`Studio.Layout.PrintPreview.*`).
+
+Tests:
+
+- `tests/BookProof.Tests/CoreSuite.PrintPreview.cs`: scale, plan, guides and the draft snapshot (Core suite 593 passed).
+- `tests/BookProof.App.Tests/GuiSuite.PrintPreview.cs` (`PrintPreviewChecks`): thumbnails for every page, fitted single,
+  facing and multiple arrangements inside the viewport, guide boxes at the page scale, stepping with status and checked
+  commands, actual size, sheet sides of an imposed profile, stale prints replaced, state preserved. Print GUI checks: 13
+  passed. Captures `print-preview-page-guides`, `-facing`, `-multiple` and `-sheet-side` (via `BOOKPROOF_CAPTURE_DIR`)
+  were inspected: pages, guides and sheet sides are whole and unclipped at 1440×960.
+- Traceable test changes: the "waiting command" example of `GuiSuite.PrintRibbons.cs` and the waiting list of
+  `CoreSuite.PrintRibbons.cs` moved from the preview commands to `print-compare`, because #446 makes those commands work;
+  the invariant (a waiting command is unavailable and names its issue) is still asserted on the command that waits.
+
+Also fixed here: `OrderedRulesDialog` (#455/#456) assigned `Window.Title` outside an initializer, which the single-view
+`Window` stand-in did not allow, so both `BookProof.SingleView` targets failed to build since `8ea386a`. The stand-in's
+`Title` is now settable; `net11.0` and `net11.0-browser` build with 0 warnings. `BookProof.SingleView` is not in
+`BookProof.slnx`, so the solution build does not catch this.
+
+Not done for #446 / open points:
+
+- `print-compare` (before and after of two prints), print range and export commands.
+- Text-area guides come from the profile's margins. A book whose own CSS sets page margins is reported in the problem
+  line, not measured from the rendered page.
+- Page images are rasterized at one DPI (`Print:PreviewDpi`) and scaled; high zoom is not re-rendered sharper.
+- The preview pane shares the two-way pane weights with Compare instead of keeping its own.
+- With the default profile the problem line says that the pages do not fit the sheet's printable area, so sheet sides
+  are not offered; this is the profile's truth, but the wording deserves the owner's review.
+
 ## 2026-12-05 — #469 Automation: ordered stages, dry run and transactional apply (Core)
 
 State: Core slice implemented and verified locally; **not closed** (no CI run, and the Automation workspace UI is not

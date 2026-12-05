@@ -8982,8 +8982,8 @@ Suggestion: {4}</value>
   <data name="PrintCommandNeedsEngine" xml:space="preserve">
     <value>{0} is not available yet: it needs the print engine, which does not exist yet (issue #{1}).</value>
   </data>
-  <data name="PrintCommandNeedsPreview" xml:space="preserve">
-    <value>{0} is not available yet: it needs the print preview, which does not exist yet (issue #{1}).</value>
+  <data name="PrintCommandNeedsComparison" xml:space="preserve">
+    <value>{0} is not available yet: it needs the comparison of prints, which does not exist yet (issue #{1}).</value>
   </data>
   <data name="TransformRulesHelp" xml:space="preserve">
     <value>Rules run in the order listed over the text of the Revision's content documents, never over its markup. A dry run changes nothing; Apply writes the accepted changes as one step that Undo reverses. The Original is never changed.</value>
@@ -10379,5 +10379,65 @@ Suggestion: {4}</value>
   </data>
   <data name="HtmlRulesApplied" xml:space="preserve">
     <value>Applied the accepted HTML changes ({0}) to the Revision’s documents ({1}) as one step; Undo reverses it.</value>
+  </data>
+  <data name="PrintPreviewCaption" xml:space="preserve">
+    <value>Print preview</value>
+  </data>
+  <data name="PrintPreviewThumbnails" xml:space="preserve">
+    <value>Pages of the print</value>
+  </data>
+  <data name="PrintPreviewPreparing" xml:space="preserve">
+    <value>Preparing the print preview…</value>
+  </data>
+  <data name="PrintPreviewUpdating" xml:space="preserve">
+    <value>updating…</value>
+  </data>
+  <data name="PrintPreviewNoPages" xml:space="preserve">
+    <value>The print has no pages.</value>
+  </data>
+  <data name="PrintPreviewFailed" xml:space="preserve">
+    <value>The print preview could not be made: {0}</value>
+  </data>
+  <data name="PrintPreviewNeedsDesktop" xml:space="preserve">
+    <value>The print preview needs the desktop application; this build has no print engine.</value>
+  </data>
+  <data name="PrintPreviewPageOf" xml:space="preserve">
+    <value>Page {0} of {1}</value>
+  </data>
+  <data name="PrintPreviewSideOf" xml:space="preserve">
+    <value>Sheet {0} of {1}, {2}</value>
+  </data>
+  <data name="PrintPreviewFront" xml:space="preserve">
+    <value>front</value>
+  </data>
+  <data name="PrintPreviewBack" xml:space="preserve">
+    <value>back</value>
+  </data>
+  <data name="PrintPreviewScale" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="PrintPreviewNoTextArea" xml:space="preserve">
+    <value>The margins leave no area for the text.</value>
+  </data>
+  <data name="PrintPreviewNoPrintableArea" xml:space="preserve">
+    <value>The printer margins leave no printable area on the sheet.</value>
+  </data>
+  <data name="PrintPreviewPageOutsidePrintable" xml:space="preserve">
+    <value>A page with its bleed reaches outside the printable area of the sheet.</value>
+  </data>
+  <data name="PrintPreviewPagesDoNotFitSheet" xml:space="preserve">
+    <value>The pages do not fit the printable area of the sheet at their own size, so its sides cannot be shown; nothing is scaled.</value>
+  </data>
+  <data name="PrintPreviewFoldedNeedBothSides" xml:space="preserve">
+    <value>Folded sheets need both sides, but the profile prints one side only.</value>
+  </data>
+  <data name="PrintPreviewBookMargins" xml:space="preserve">
+    <value>The book’s own page margins decide, so the text may stand outside the margin guides.</value>
+  </data>
+  <data name="PrintPreviewActualSizeNote" xml:space="preserve">
+    <value>Actual size assumes the display reports its density truthfully.</value>
+  </data>
+  <data name="PrintPreviewFindings" xml:space="preserve">
+    <value>The layout has findings: {0}.</value>
   </data>
 </root>

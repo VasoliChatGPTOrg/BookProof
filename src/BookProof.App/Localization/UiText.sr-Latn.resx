@@ -8982,8 +8982,8 @@ Predlog: {4}</value>
   <data name="PrintCommandNeedsEngine" xml:space="preserve">
     <value>„{0}“ još nije dostupno: potreban je mehanizam štampe, koji još ne postoji (GitHub prijava #{1}).</value>
   </data>
-  <data name="PrintCommandNeedsPreview" xml:space="preserve">
-    <value>„{0}“ još nije dostupno: potreban je pregled štampe, koji još ne postoji (GitHub prijava #{1}).</value>
+  <data name="PrintCommandNeedsComparison" xml:space="preserve">
+    <value>„{0}“ još nije dostupno: potrebno je poređenje štampe, koje još ne postoji (GitHub prijava #{1}).</value>
   </data>
   <data name="TransformRulesHelp" xml:space="preserve">
     <value>Pravila se primenjuju redom kojim su navedena na tekst sadržajnih dokumenata revizije, nikada na njihove oznake. Probno pokretanje ništa ne menja; „Primeni“ upisuje prihvaćene izmene kao jedan korak koji „Opozovi“ poništava. Original se nikada ne menja.</value>
@@ -10379,5 +10379,65 @@ Predlog: {4}</value>
   </data>
   <data name="HtmlRulesApplied" xml:space="preserve">
     <value>Prihvaćene HTML izmene ({0}) primenjene su na dokumente revizije ({1}) kao jedan korak; „Opozovi“ ga poništava.</value>
+  </data>
+  <data name="PrintPreviewCaption" xml:space="preserve">
+    <value>Pregled štampe</value>
+  </data>
+  <data name="PrintPreviewThumbnails" xml:space="preserve">
+    <value>Strane štampe</value>
+  </data>
+  <data name="PrintPreviewPreparing" xml:space="preserve">
+    <value>Pregled štampe se priprema…</value>
+  </data>
+  <data name="PrintPreviewUpdating" xml:space="preserve">
+    <value>osvežava se…</value>
+  </data>
+  <data name="PrintPreviewNoPages" xml:space="preserve">
+    <value>Štampa nema strana.</value>
+  </data>
+  <data name="PrintPreviewFailed" xml:space="preserve">
+    <value>Pregled štampe nije mogao da se napravi: {0}</value>
+  </data>
+  <data name="PrintPreviewNeedsDesktop" xml:space="preserve">
+    <value>Za pregled štampe potrebna je desktop aplikacija; ovo izdanje nema štamparski motor.</value>
+  </data>
+  <data name="PrintPreviewPageOf" xml:space="preserve">
+    <value>Strana {0} od {1}</value>
+  </data>
+  <data name="PrintPreviewSideOf" xml:space="preserve">
+    <value>Tabak {0} od {1}, {2}</value>
+  </data>
+  <data name="PrintPreviewFront" xml:space="preserve">
+    <value>lice</value>
+  </data>
+  <data name="PrintPreviewBack" xml:space="preserve">
+    <value>naličje</value>
+  </data>
+  <data name="PrintPreviewScale" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="PrintPreviewNoTextArea" xml:space="preserve">
+    <value>Margine ne ostavljaju prostor za tekst.</value>
+  </data>
+  <data name="PrintPreviewNoPrintableArea" xml:space="preserve">
+    <value>Margine štampača ne ostavljaju površinu za štampu na tabaku.</value>
+  </data>
+  <data name="PrintPreviewPageOutsidePrintable" xml:space="preserve">
+    <value>Strana sa napustom izlazi izvan površine tabaka koja može da se štampa.</value>
+  </data>
+  <data name="PrintPreviewPagesDoNotFitSheet" xml:space="preserve">
+    <value>Strane u svojoj veličini ne staju na površinu tabaka koja može da se štampa, pa njegove strane ne mogu da se prikažu; ništa se ne skalira.</value>
+  </data>
+  <data name="PrintPreviewFoldedNeedBothSides" xml:space="preserve">
+    <value>Presavijeni tabaci traže obe strane, a profil štampa samo jednu.</value>
+  </data>
+  <data name="PrintPreviewBookMargins" xml:space="preserve">
+    <value>Odlučuju margine same knjige, pa tekst može da stoji izvan vođica margina.</value>
+  </data>
+  <data name="PrintPreviewActualSizeNote" xml:space="preserve">
+    <value>Stvarna veličina pretpostavlja da ekran tačno prijavljuje svoju gustinu.</value>
+  </data>
+  <data name="PrintPreviewFindings" xml:space="preserve">
+    <value>Prelom ima nalaza: {0}.</value>
   </data>
 </root>

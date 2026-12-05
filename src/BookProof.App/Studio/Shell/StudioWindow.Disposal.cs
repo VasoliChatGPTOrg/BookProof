@@ -16,6 +16,8 @@ public sealed partial class StudioWindow : IDisposable
         _changeTypesWork.Dispose();
         _changeWork.Dispose();
         _draftReviewRefresh.Dispose();
+        _printPreviewRefresh.Dispose();
+        _printPreview?.Dispose();
         _findWork.Dispose();
         _inputReplacement.Dispose();
         _liveProofing.Dispose();

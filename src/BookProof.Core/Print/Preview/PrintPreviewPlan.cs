@@ -24,15 +24,20 @@ public sealed record PrintPreviewSpread( ImmutableArray<int?> Units )
 /// </summary>
 public sealed class PrintPreviewPlan
 {
-    private readonly Lazy<ImmutableArray<PrintPreviewSpread>> _pages, _sides, _facingPages, _facingSides;
+    /// <summary>The units a <see cref="PrintPreviewArrangement.Multiple"/> arrangement shows at once, as a grid of <see cref="MultipleColumns"/> columns.</summary>
+    public const int MultipleUnits = 8, MultipleColumns = 4;
+
+    private readonly Lazy<ImmutableArray<PrintPreviewSpread>> _pages, _sides, _facingPages, _facingSides, _manyPages, _manySides;
 
     private PrintPreviewPlan( int pageCount, PrintImpositionPlan sheets, bool boundRight )
     {
         PageCount = pageCount;
         Sheets = sheets;
         BoundRight = boundRight;
-        _pages = new( () => Singles( PageCount ) );
-        _sides = new( () => Singles( Sheets.Sides.Length ) );
+        _pages = new( () => Groups( PageCount, 1 ) );
+        _sides = new( () => Groups( Sheets.Sides.Length, 1 ) );
+        _manyPages = new( () => Groups( PageCount, MultipleUnits ) );
+        _manySides = new( () => Groups( Sheets.Sides.Length, MultipleUnits ) );
         _facingPages = new( FacingPages );
         _facingSides = new( FacingSides );
     }
@@ -60,12 +65,17 @@ public sealed class PrintPreviewPlan
     public ImmutableArray<PrintPreviewSpread> Spreads( PrintPreviewArrangement arrangement, PrintPreviewSurface surface )
     {
         var sheets = surface == PrintPreviewSurface.Sheets;
-        if ( arrangement == PrintPreviewArrangement.Facing )
-            return ( sheets ? _facingSides : _facingPages ).Value;
-        return ( sheets ? _sides : _pages ).Value;
+        return arrangement switch
+        {
+            PrintPreviewArrangement.Facing => ( sheets ? _facingSides : _facingPages ).Value,
+            PrintPreviewArrangement.Multiple => ( sheets ? _manySides : _manyPages ).Value,
+            _ => ( sheets ? _sides : _pages ).Value
+        };
     }
 
-    private static ImmutableArray<PrintPreviewSpread> Singles( int count ) => [ .. Enumerable.Range( 0, count ).Select( unit => new PrintPreviewSpread( [ unit ] ) ) ];
+    /// <summary>The units in order, as many to a group as stated.</summary>
+    private static ImmutableArray<PrintPreviewSpread> Groups( int count, int size ) =>
+        [ .. Enumerable.Range( 0, count ).Chunk( size ).Select( units => new PrintPreviewSpread( [ .. units.Select( unit => ( int? ) unit ) ] ) ) ];
 
     /// <summary>The view standing inside the layout and its sheets: a place beyond the last unit becomes the last unit.</summary>
     public PrintPreviewView Normalize( PrintPreviewView view )

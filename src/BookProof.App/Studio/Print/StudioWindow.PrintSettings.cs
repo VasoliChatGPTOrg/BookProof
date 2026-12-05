@@ -105,7 +105,7 @@ public sealed partial class StudioWindow
     /// Takes a profile a command or a ribbon field changed into the project as one step that the inspector's undo returns.
     /// Successive values of one ribbon field share the merge key the inspector's own field uses, so they form one step.
     /// </summary>
-    private void ChangePrintProfile( PrintProfile profile, string description, string? mergeKey = null )
+    internal void ChangePrintProfile( PrintProfile profile, string description, string? mergeKey = null )
     {
         PrintSettings.Change( profile, description, mergeKey );
         KeepPrintProfile( profile );
@@ -142,6 +142,8 @@ public sealed partial class StudioWindow
             return null;
         var profile = PrintSettings.Profile;
         var binding = command.Binding;
+        if ( binding.Preview is { } preview )
+            return PrintPreviewCommandState( preview );
         return binding.Action == PrintRibbonAction.Toggle ? PrintProfiles.Value( profile, binding.Key! ).Flag : PrintProfiles.Value( profile, binding.Key! ).Text == binding.Choice;
     }
 
@@ -319,6 +321,10 @@ public sealed partial class StudioWindow
             {
                 case PrintRibbonAction.Profile or PrintRibbonAction.Rules:
                     continue;
+                case PrintRibbonAction.Preview:
+                    var preview = command.Binding.Preview!.Value;
+                    _commandRouter.Register( command.Id, () => RunPrintPreviewCommand( preview ), PrintPreviewUnavailable );
+                    break;
                 case PrintRibbonAction.Unavailable:
                     // Nothing runs: the router refuses the command with the reason, which the status line shows.
                     _commandRouter.Register( command.Id, () => Refused( command.Waiting ), () => command.Waiting );

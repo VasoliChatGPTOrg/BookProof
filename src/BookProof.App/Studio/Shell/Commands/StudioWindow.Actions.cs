@@ -247,6 +247,7 @@ public sealed partial class StudioWindow
             }
             CleanupLiveViews();
             DisposeLivePdf();
+            _printPreviewRefresh.Cancel();
             // A successor window shows the same comparison; it clears it when it closes.
             if ( !_handedOver )
             {

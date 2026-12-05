@@ -19,7 +19,7 @@ internal sealed record PrintRibbonCommand( PrintRibbonBinding Binding, string Ti
     public string? Waiting => Binding.Prerequisite switch
     {
         PrintRibbonPrerequisite.Engine => UiText.Format( UiText.PrintCommandNeedsEngine, Title, Issue ),
-        PrintRibbonPrerequisite.Preview => UiText.Format( UiText.PrintCommandNeedsPreview, Title, Issue ),
+        PrintRibbonPrerequisite.Comparison => UiText.Format( UiText.PrintCommandNeedsComparison, Title, Issue ),
         _ => null
     };
 }

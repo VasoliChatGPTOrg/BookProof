@@ -71,9 +71,15 @@ internal sealed partial class CoreSuite
             Check( PrintRibbons.Find( "print-html-rules" ) is { Action: PrintRibbonAction.Rules, Issue: 456 }, "HTML rules does not open the HTML transform rule editor" );
             Check( new[]
             {
-                "print-document", "print-export-pdf", "print-preflight", "print-conversion-report", "print-view-single", "print-fit-page", "print-compare-changes"
+                "print-document", "print-export-pdf", "print-preflight", "print-conversion-report", "print-compare", "print-compare-changes"
             }
                     .All( waiting.Contains )
+                // Issue #446 (print preview controls): since the preview exists, its arrangement, surface, scale, guide and
+                // step commands change the view of the preview and no longer wait; 5d4d26fc (#442) listed print-view-single
+                // and print-fit-page as waiting until then. Before and after (print-compare) still waits for its comparison.
+                && PrintRibbons.Commands.Where( command => command.Action == PrintRibbonAction.Preview ).Select( command => command.Preview ).Order().SequenceEqual( Enum.GetValues<PrintPreviewCommand>().Cast<PrintPreviewCommand?>() )
+                && PrintRibbons.Commands.Where( command => command.Preview is not null ).All( command => command is { Action: PrintRibbonAction.Preview, Issue: 446, Key: null } )
+                && PrintRibbons.Find( "print-next-page" ) is { Checkable: false } && PrintRibbons.Find( "print-margin-guides" ) is { Checkable: true }
                 && PrintRibbons.Commands.Where( command => command.Action == PrintRibbonAction.Edit ).Select( command => command.Key ).Order( StringComparer.Ordinal ).SequenceEqual(
                     [ "binding",
                         "columnGap",

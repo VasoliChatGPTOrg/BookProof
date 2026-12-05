@@ -1,0 +1,175 @@
+using Avalonia.Controls.Primitives;
+using Vipl.BookProof.App.Pdf;
+using Vipl.BookProof.App.Print;
+
+namespace Vipl.BookProof.App.Tests;
+
+internal sealed partial class GuiSuite
+{
+    /// <summary>States print settings in the project's profile the way a ribbon field does, as one step kept with the project.</summary>
+    private static void StatePrint( StudioWindow studio, params ( string Key, PrintSettingValue Value )[] settings ) =>
+        studio.ChangePrintProfile( settings.Aggregate( studio.PrintSettings.Profile, ( profile, setting ) => PrintProfiles.Set( profile, setting.Key, setting.Value ) ), "test" );
+
+    private static bool PrintCommandChecked( StudioWindow studio, string id ) => studio.Commands[ id ].OfType<ToggleButton>().All( toggle => toggle.IsChecked == true )
+        && studio.Commands[ id ].OfType<ToggleButton>().Any();
+
+    // Issue #446 ("Use same immutable paginated and imposed artifacts for preview/output, independent logical/sheet view
+    // and profile, thumbnail list actual count, page/sheet side navigation, range and zoom/actual size with calibrated
+    // limitations; trim/media/bleed/hard margins and guides separate, warnings on impossible layout, no clipping. Test
+    // same layout PDF inspection, booklet preserved on view change, all pages, long books, narrow widths and cancel/stale
+    // results."): the Print workspace shows the print of the revision beside it; the preview commands change only the
+    // view; a changed profile lays the print out again and only the newest result is shown.
+    private void PrintPreviewChecks() => Test( "The print preview shows every page and sheet side of the same print PDFs, steps and scales without clipping, draws separate guides and replaces stale prints",
+        () =>
+    {
+        // Two chapters of sixty paragraphs each: several A5 pages, enough for spreads, a grid and a booklet.
+        static string Chapter( string name ) => string.Concat( Enumerable.Range( 1, 60 ).Select( index => $"<p>{name} {index}: the quick brown fox jumps over the lazy dog and returns to the start of the line.</p>" ) );
+
+        var studio = OpenRevision( TwoChapterBook( Chapter( "First" ), Chapter( "Second" ) ) );
+        ResizeStudio( studio, 1440 );
+        var revision = Snapshot( studio.Session.Project.After! );
+        Execute( studio, "workspace-print" );
+        studio.UpdateLayout();
+        var preview = studio.PrintPreview;
+        Check( TopLevel.GetTopLevel( preview ) == studio && preview.IsEffectivelyVisible, "The Print workspace does not show the print preview" );
+        Pump( () => studio.PrintPreviewTask );
+        Pump( preview.ImagesTask );
+        studio.UpdateLayout();
+
+        // The preview shows the artifacts themselves: the PDF has the pages the layout counted, and every one has a thumbnail.
+        var print = preview.Artifacts ?? throw new InvalidOperationException( "No print was shown: " + preview.Message );
+        using ( var pdf = new MemoryStream( [ .. print.PagesPdf ] ) )
+        {
+            Check( print.PageCount > 2 && PdfRasterizer.PageCount( pdf ) == print.PageCount && preview.ThumbnailCount == print.PageCount && preview.Plan!.PageCount == print.PageCount,
+                $"The preview does not list the pages of the print PDF: {print.PageCount} pages, {preview.ThumbnailCount} thumbnails" );
+        }
+
+        var first = preview.ShownUnits.FirstOrDefault() ?? throw new InvalidOperationException( "No page is shown: " + preview.Message );
+        Check( preview.Message is null && preview.ShownUnits is [ { Unit: 0 } ] && first.Image is not null && preview.SelectedThumbnail == 0
+            && preview.StatusText.Contains( UiText.Format( UiText.PrintPreviewPageOf, 1, print.PageCount ), StringComparison.Ordinal ),
+            "The first page is not shown with its image and its place: " + preview.StatusText );
+
+        // Every preview command runs, and the ones that state the view show it.
+        string[] commands = [ "print-view-single", "print-view-facing", "print-view-multiple", "print-fit-page", "print-actual-size", "print-previous-page", "print-next-page", "print-margin-guides",
+            "print-view-logical", "print-view-sheet" ];
+        Check( commands.All( id => studio.CommandUnavailable( id ) is null && studio.Commands[ id ].All( control => control.IsEnabled ) ), "A print preview command is not available" );
+        Check( PrintCommandChecked( studio, "print-view-single" ) && PrintCommandChecked( studio, "print-fit-page" ) && PrintCommandChecked( studio, "print-margin-guides" )
+            && PrintCommandChecked( studio, "print-view-logical" ) && !PrintCommandChecked( studio, "print-view-facing" ) && !PrintCommandChecked( studio, "print-view-sheet" ),
+            "The preview commands do not show the default view" );
+
+        // A fitted page lies whole inside the viewport, and its guides are separate boxes: bleed, text area and trim.
+        bool Fitted() => preview.ShownUnits.All( unit => unit.Bounds.Width > 0 && unit.Bounds.Width <= preview.ViewportSize.Width && unit.Bounds.Height <= preview.ViewportSize.Height );
+        Check( Fitted() && preview.ShownPercent >= PrintPreviewScale.MinimumPercent, $"The fitted page is clipped: {first.Bounds.Size} in {preview.ViewportSize}" );
+        Check( first.GuidesShown && first.Guides.Select( guide => guide.Kind ).SequenceEqual( [ PrintGuideKind.Bleed, PrintGuideKind.Text, PrintGuideKind.Trim ] )
+            && first.Guides.Single( guide => guide.Kind == PrintGuideKind.Trim ).Box is { Left: 0, Top: 0 } trim && trim.Width == print.PageWidthMicrometers
+            && trim.Contains( first.Guides.Single( guide => guide.Kind == PrintGuideKind.Text ).Box ) && first.GuideBounds( first.Guides[ 2 ] ).Width is var drawn && Math.Abs( drawn - first.Bounds.Width ) < 1,
+            "The guides of a page are not its bleed, text area and trim at the page's scale" );
+        SaveCapture( studio, "print-preview-page-guides.png" );
+        Execute( studio, "print-margin-guides" );
+        Check( preview.ShownUnits.All( unit => !unit.GuidesShown ) && !PrintCommandChecked( studio, "print-margin-guides" ), "Margin guides did not hide the guides" );
+        Execute( studio, "print-margin-guides" );
+
+        // Stepping moves by group and the status, the thumbnails and the commands follow.
+        Execute( studio, "print-next-page" );
+        Check( preview.View.Page == 1 && preview.ShownUnits is [ { Unit: 1 } ] && preview.SelectedThumbnail == 1 && studio.GlobalStatus.Text == preview.StatusText
+            && preview.StatusText.Contains( UiText.Format( UiText.PrintPreviewPageOf, 2, print.PageCount ), StringComparison.Ordinal ),
+            "Next page did not show the second page: " + preview.StatusText );
+        Execute( studio, "print-view-facing" );
+        studio.UpdateLayout();
+        Check( preview.ShownUnits.Select( unit => unit.Unit ).SequenceEqual( [ 1, 2 ] ) && PrintCommandChecked( studio, "print-view-facing" ) && !PrintCommandChecked( studio, "print-view-single" ) && Fitted(),
+            "Facing pages did not show the spread of the second and third page, fitted" );
+        Pump( preview.ImagesTask );
+        SaveCapture( studio, "print-preview-facing.png" );
+        Execute( studio, "print-previous-page" );
+        Check( preview.ShownUnits is [ { Unit: 0 } ] && preview.View.Page == 0, "The first spread is not the first page alone" );
+        Execute( studio, "print-previous-page" );
+        Check( preview.View.Page == 0, "Stepping before the first page left the print" );
+        Execute( studio, "print-view-multiple" );
+        studio.UpdateLayout();
+        Check( preview.ShownUnits.Count == Math.Min( print.PageCount, PrintPreviewPlan.MultipleUnits ) && Fitted(), "Multiple pages did not show a fitted grid: " + preview.ShownUnits.Count );
+        Pump( preview.ImagesTask );
+        SaveCapture( studio, "print-preview-multiple.png" );
+
+        // Actual size is the paper's size on a truthful display, and says so; fitting returns.
+        Execute( studio, "print-view-single" );
+        Execute( studio, "print-actual-size" );
+        studio.UpdateLayout();
+        Check( preview.ShownPercent == PrintPreviewScale.ActualSizePercent && Math.Abs( preview.ShownUnits[ 0 ].Bounds.Width - print.PageWidthPoints * PrintPreviewScale.PixelsPerPoint ) < 1
+            && preview.ProblemText.Contains( UiText.PrintPreviewActualSizeNote, StringComparison.Ordinal ) && PrintCommandChecked( studio, "print-actual-size" ) && !PrintCommandChecked( studio, "print-fit-page" ),
+            "Actual size is not the size of the paper with its limitation stated: " + preview.ShownPercent );
+        Execute( studio, "print-fit-page" );
+        studio.UpdateLayout();
+        Check( Fitted() && PrintCommandChecked( studio, "print-fit-page" ), "Fit page did not fit the page again" );
+
+        // Narrow window: the fitted page still lies inside whatever viewport is left.
+        ResizeStudio( studio, 480 );
+        studio.UpdateLayout();
+        Check( preview.ViewportSize.Width <= 0 || Fitted(), $"A narrow window clips the fitted page: {preview.ShownUnits[ 0 ].Bounds.Size} in {preview.ViewportSize}" );
+        ResizeStudio( studio, 1440 );
+        studio.UpdateLayout();
+
+        // A booklet on a sheet whose printer margins cut into the pages cannot be printed: the sheet view says so and shows nothing scaled.
+        StatePrint( studio, ( "imposition", PrintSettingValue.Of( "booklet" ) ), ( "sheetPaper", PrintSettingValue.Of( "A4" ) ), ( "paper", PrintSettingValue.Of( "A5" ) ) );
+        Check( preview.Stale && preview.Artifacts == print, "A changed profile did not mark the shown print as stale while the new one is made" );
+        Pump( () => studio.PrintPreviewTask );
+        var booklet = preview.Artifacts!;
+        Check( !preview.Stale && booklet != print && booklet.Sheets.Settings.Kind == PrintImpositionKind.Booklet, "The print was not laid out again for the changed profile" );
+        Execute( studio, "print-view-sheet" );
+        if ( booklet.Sheets.Problems.Contains( PrintImpositionProblem.PagesDoNotFitSheet ) )
+        {
+            Check( booklet.SheetsPdf.IsEmpty && preview.Message == UiText.PrintPreviewPagesDoNotFitSheet && preview.ShownUnits.Count == 0, "Sheets that cannot be printed were shown instead of the warning: " + preview.Message );
+            Execute( studio, "print-view-logical" );
+            Check( preview.Message is null && preview.ProblemText.Contains( UiText.PrintPreviewPagesDoNotFitSheet, StringComparison.Ordinal ), "The page view does not warn about the sheets" );
+            StatePrint( studio, ( "hardMargin", PrintSettingValue.Of( 0m ) ) );
+            Pump( () => studio.PrintPreviewTask );
+            booklet = preview.Artifacts!;
+            Execute( studio, "print-view-sheet" );
+        }
+
+        // The sheet view shows every side of the imposed PDF; changing the view keeps the booklet and the place.
+        Pump( preview.ImagesTask );
+        studio.UpdateLayout();
+        using ( var pdf = new MemoryStream( [ .. booklet.SheetsPdf ] ) )
+        {
+            Check( booklet.Sheets.Problems.IsEmpty && PdfRasterizer.PageCount( pdf ) == booklet.Sheets.Sides.Length && preview.ThumbnailCount == booklet.Sheets.Sides.Length
+                && preview.View.Surface == PrintPreviewSurface.Sheets && PrintCommandChecked( studio, "print-view-sheet" ) && !PrintCommandChecked( studio, "print-view-logical" ),
+                $"The sheet view does not list the sides of the imposed PDF: {booklet.Sheets.Sides.Length} sides, {preview.ThumbnailCount} thumbnails" );
+        }
+
+        var side = preview.ShownUnits.Single();
+        Check( side.Guides.Count( guide => guide.Kind == PrintGuideKind.Printable ) == 1 && side.Guides.Count( guide => guide.Kind == PrintGuideKind.Trim ) == 2 && Fitted()
+            && Math.Abs( side.Bounds.Width / side.Bounds.Height - booklet.SheetWidthPoints / booklet.SheetHeightPoints ) < 0.01,
+            "A sheet side is not shown at the sheet's proportions with its printable area and the trim of both pages" );
+        SaveCapture( studio, "print-preview-sheet-side.png" );
+        Execute( studio, "print-next-page" );
+        var onSide = preview.View;
+        Execute( studio, "print-view-logical" );
+        Execute( studio, "print-view-facing" );
+        Execute( studio, "print-view-sheet" );
+        Check( preview.View.Side == onSide.Side && preview.View.Page == onSide.Page && preview.Artifacts == booklet && booklet.Sheets.Settings.Kind == PrintImpositionKind.Booklet
+            && PrintProfiles.Value( studio.PrintSettings.Profile, "imposition" ).Text == "booklet" && preview.ShownUnits.Count == 2,
+            "Changing the view lost the place, the booklet or the print" );
+
+        // Two quick changes: only the print of the last one is shown. Leaving the workspace stops the work on a third.
+        Execute( studio, "print-view-logical" );
+        Execute( studio, "print-view-single" );
+        StatePrint( studio, ( "paper", PrintSettingValue.Of( "A6" ) ) );
+        var superseded = studio.PrintPreviewTask;
+        StatePrint( studio, ( "paper", PrintSettingValue.Of( "A4" ) ) );
+        Pump( superseded );
+        Pump( () => studio.PrintPreviewTask );
+        var last = preview.Artifacts!;
+        Check( Math.Abs( last.PageWidthPoints - 595.28 ) < 1 && !preview.Stale, $"The shown print is not the one of the last profile: {last.PageWidthPoints} points wide" );
+        StatePrint( studio, ( "paper", PrintSettingValue.Of( "A5" ) ) );
+        Execute( studio, "workspace-edit" );
+        Pump( () => studio.PrintPreviewTask );
+        Check( preview.Artifacts == last && TopLevel.GetTopLevel( preview ) is null, "Work on a print went on after its workspace was left, or the preview stayed in the Edit workspace" );
+
+        // Back in Print the preview lays out the profile as it stands now.
+        Execute( studio, "workspace-print" );
+        Pump( () => studio.PrintPreviewTask );
+        Check( TopLevel.GetTopLevel( preview ) == studio && Math.Abs( preview.Artifacts!.PageWidthPoints - 419.53 ) < 1, "Returning to Print did not show the print of the current profile" );
+        Check( Preserved( studio.Session.Project.After!, revision ) && studio.Session.Buffers.All( buffer => !buffer.Modified ) && !studio.Session.CanUndo, "The print preview changed the book, a draft or the history" );
+        studio.CloseTestSession();
+    } );
+}
