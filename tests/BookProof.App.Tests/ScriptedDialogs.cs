@@ -1,4 +1,5 @@
 using Vipl.BookProof.App.Dialogs.References;
+using Vipl.BookProof.App.Print;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -273,6 +274,10 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
     internal Func<ComparisonDetails, Task<InspectionSource?>>? ComparisonDetails { get; set; }
 
     internal Func<ReviewBatchRequest, Task<bool>>? ReviewBatch { get; set; }
+
+    internal Func<PrintPreflightReport, Task<bool>>? PrintPreflight { get; set; }
+
+    public Task<bool> PrintPreflightAsync( Window owner, PrintPreflightReport report ) => PrintPreflight?.Invoke( report ) ?? _native.PrintPreflightAsync( owner, report );
 
     public Task<bool> ReviewBatchAsync( Window owner, ReviewBatchRequest request ) => ReviewBatch?.Invoke( request ) ?? _native.ReviewBatchAsync( owner, request );
 

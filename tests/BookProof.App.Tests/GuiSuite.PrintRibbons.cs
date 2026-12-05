@@ -84,7 +84,9 @@ internal sealed partial class GuiSuite
         // (waits for the print engine, #454) takes the place of the Preparation-ribbon example of a waiting command.
         // Issue #446 (print preview controls): the preview exists, so Fit page changes its view and no longer waits; Before
         // and after (print-compare, which waits for the comparison of prints) takes its place as the Preview-group example.
-        foreach ( var id in new[] { "print-export-pdf", "print-compare", "print-compare-changes", "print-preflight" } )
+        // Issues #418 and #461 (PDF export, preflight): Export PDF and Preflight work on the print now and no longer wait;
+        // Print (print-document, which waits for a printer) takes their place as the Print Output example.
+        foreach ( var id in new[] { "print-document", "print-compare", "print-compare-changes" } )
         {
             var command = catalog.Single( entry => entry.Id == id );
             Check( studio.SearchCommandsFor( command.Title ).Any( match => match.Id == id && match.Category == UiText.PrintCategory && match.DisabledReason == command.Waiting ), id + " is not found by its title with its reason" );

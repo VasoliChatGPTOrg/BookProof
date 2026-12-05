@@ -8979,8 +8979,8 @@ Predlog: {4}</value>
   <data name="PrintCommandAdvancedPdf" xml:space="preserve">
     <value>Napredna PDF podešavanja</value>
   </data>
-  <data name="PrintCommandNeedsEngine" xml:space="preserve">
-    <value>„{0}“ još nije dostupno: potreban je mehanizam štampe, koji još ne postoji (GitHub prijava #{1}).</value>
+  <data name="PrintCommandNeedsPrinter" xml:space="preserve">
+    <value>„{0}“ još nije dostupno: potrebno je slanje na štampač, koje još ne postoji (GitHub prijava #{1}). „Izvezi PDF“ upisuje istu štampu u datoteku.</value>
   </data>
   <data name="PrintCommandNeedsComparison" xml:space="preserve">
     <value>„{0}“ još nije dostupno: potrebno je poređenje štampe, koje još ne postoji (GitHub prijava #{1}).</value>
@@ -10080,8 +10080,8 @@ Predlog: {4}</value>
   <data name="PrintSettingsCategoryLabel" xml:space="preserve">
     <value>Kategorija podešavanja štampe</value>
   </data>
-  <data name="PrintSettingsStoredNotApplied" xml:space="preserve">
-    <value>Čuva se u profilu štampe „{0}”. Nijedan mehanizam štampe još ne primenjuje ova podešavanja (issue #417).</value>
+  <data name="PrintSettingsStored" xml:space="preserve">
+    <value>Čuva se u profilu štampe „{0}”. Štampa revizije se prelama sa ovim podešavanjima.</value>
   </data>
   <data name="PrintSettingsNoMatch" xml:space="preserve">
     <value>Nijedno podešavanje štampe ne odgovara.</value>
@@ -10399,7 +10399,7 @@ Predlog: {4}</value>
     <value>Pregled štampe nije mogao da se napravi: {0}</value>
   </data>
   <data name="PrintPreviewNeedsDesktop" xml:space="preserve">
-    <value>Za pregled štampe potrebna je desktop aplikacija; ovo izdanje nema štamparski motor.</value>
+    <value>Za štampu je potrebna desktop aplikacija; ovo izdanje nema mehanizam štampe.</value>
   </data>
   <data name="PrintPreviewPageOf" xml:space="preserve">
     <value>Strana {0} od {1}</value>
@@ -10439,5 +10439,62 @@ Predlog: {4}</value>
   </data>
   <data name="PrintPreviewFindings" xml:space="preserve">
     <value>Prelom ima nalaza: {0}.</value>
+  </data>
+  <data name="PrintOutputPreparing" xml:space="preserve">
+    <value>Štampa se prelama…</value>
+  </data>
+  <data name="PrintPdfExportedPages" xml:space="preserve">
+    <value>PDF sa {0} strana izvezen je u {1}.</value>
+  </data>
+  <data name="PrintPdfExportedSheets" xml:space="preserve">
+    <value>PDF sa {0} strana tabaka izvezen je u {1}.</value>
+  </data>
+  <data name="PrintOutputWarnings" xml:space="preserve">
+    <value>Provera pred štampu navodi {0} upozorenja.</value>
+  </data>
+  <data name="PrintPdfNotExported" xml:space="preserve">
+    <value>PDF nije upisan: {0}</value>
+  </data>
+  <data name="PrintReportExported" xml:space="preserve">
+    <value>Izveštaj o štampi sačuvan je u {0}.</value>
+  </data>
+  <data name="PrintReportNotExported" xml:space="preserve">
+    <value>Izveštaj o štampi nije sačuvan: {0}</value>
+  </data>
+  <data name="PrintPreflightTitle" xml:space="preserve">
+    <value>Provera pred štampu</value>
+  </data>
+  <data name="PrintPreflightHelp" xml:space="preserve">
+    <value>Šta sadrži štampa ove revizije sa trenutnim profilom i šta nije moglo da se odštampa onako kako knjiga i profil navode. Ništa se ne menja.</value>
+  </data>
+  <data name="PrintPreflightSummary" xml:space="preserve">
+    <value>Profil {0}: {1} strana na {2} tabaka ({3} strana tabaka).</value>
+  </data>
+  <data name="PrintPreflightOutputPages" xml:space="preserve">
+    <value>„Izvezi PDF“ upisuje strane knjige.</value>
+  </data>
+  <data name="PrintPreflightOutputSheets" xml:space="preserve">
+    <value>„Izvezi PDF“ upisuje montirane strane tabaka.</value>
+  </data>
+  <data name="PrintPreflightClean" xml:space="preserve">
+    <value>Ništa ne stoji na putu ovoj štampi.</value>
+  </data>
+  <data name="PrintPreflightBlocking" xml:space="preserve">
+    <value>Sprečava izlaz: {0}</value>
+  </data>
+  <data name="PrintPreflightWarning" xml:space="preserve">
+    <value>Upozorenje: {0}</value>
+  </data>
+  <data name="PrintPreflightNote" xml:space="preserve">
+    <value>Napomena: {0}</value>
+  </data>
+  <data name="PrintPreflightFindings" xml:space="preserve">
+    <value>Nalazi provere pred štampu</value>
+  </data>
+  <data name="PrintPreflightSaveReport" xml:space="preserve">
+    <value>Sačuvaj izveštaj…</value>
+  </data>
+  <data name="CloseDialog" xml:space="preserve">
+    <value>Zatvori</value>
   </data>
 </root>

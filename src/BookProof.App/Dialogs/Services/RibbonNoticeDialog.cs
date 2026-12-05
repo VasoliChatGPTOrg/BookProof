@@ -8,7 +8,7 @@ internal sealed class RibbonNoticeDialog : StudioDialog
         Title = title;
         SizeToContent = SizeToContent.WidthAndHeight;
         Classes.Add( "studio-ribbon-notice" );
-        var close = PrimaryButton( UiText.Close, () => null );
+        var close = PrimaryButton( UiText.CloseDialog, () => null );
         close.IsCancel = true;
         Control[] heading = detail is null ? [ DialogTitle( title ), StudioControls.WrappedText( message ) ] : [ DialogTitle( title ), StudioControls.WrappedText( message ), detail ];
         Content = ChoiceForm( heading, null, close );

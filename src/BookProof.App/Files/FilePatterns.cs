@@ -3,7 +3,7 @@ namespace Vipl.BookProof.App.Files;
 /// <summary>Storage picker patterns and default names composed from the owners of each file format.</summary>
 internal static class FilePatterns
 {
-    private const string PdfExtension = ".pdf";
+    private const string DefaultPrintName = "BookProof-print";
     internal const string AutocorrectListPattern = "*.tsv";
     private const string ReviewedBookSuffix = ".reviewed";
     private const string EditedBookSuffix = ".edited";
@@ -13,7 +13,7 @@ internal static class FilePatterns
 
     internal static string Epub { get; } = Pattern( EpubFormat.Extension );
 
-    internal static string Pdf { get; } = Pattern( PdfExtension );
+    internal static string Pdf { get; } = Pattern( PrintOutputFiles.PdfExtension );
 
     internal static string ProofingDictionaryPattern { get; } = Pattern( ProofingDictionaryFile.FileExtension );
 
@@ -36,6 +36,14 @@ internal static class FilePatterns
     internal static string PrintProfilePattern { get; } = Pattern( PrintProfileFile.FileExtension );
 
     internal static string PrintProfileFileName( string name ) => NamedFile( name, "BookProof-print-profile", PrintProfileFile.FileExtension );
+
+    /// <summary>The PDF of a book's print, named after the book.</summary>
+    internal static string PrintPdfFileName( string? bookName ) =>
+        ( Path.GetFileNameWithoutExtension( bookName ) is { Length: > 0 } stem ? stem : DefaultPrintName ) + PrintOutputFiles.PdfExtension;
+
+    internal static string PrintReportPattern { get; } = Pattern( PrintOutputFiles.ReportExtension );
+
+    internal const string PrintReportFileName = "BookProof-print-report" + PrintOutputFiles.ReportExtension;
 
     internal static string WorkspaceFileName( string name ) => NamedFile( name, "BookProof-workspace", CustomWorkspaceFile.FileExtension );
 

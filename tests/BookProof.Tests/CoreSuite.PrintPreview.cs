@@ -225,5 +225,54 @@ internal sealed partial class CoreSuite
             Check( ( await TransformRefusal( () => session.CaptureRevisionWithDraftsAsync() ) ).Length > 0 && SameBooks( session, before.Original, before.Revision ), "An invalid draft was staged into the snapshot" );
             Check( await TransformRefusal( () => new EditingSession( new ReviewProject() ).CaptureRevisionWithDraftsAsync() ) == ErrorText.OpenARevisionEPUBFirst, "A snapshot was taken without a Revision" );
         } );
+
+        // Issue #418 ("Output preflight, cancel/progress, atomic safe save, no source changes"): the PDF and the report of a
+        // print are written whole under their own extension and never over a file the project reads; an empty print, a
+        // foreign extension and a protected path are refused and leave the destination as it was.
+        await Test( "A print's PDF and report are written whole, only under their extension and never over an input or as an empty file",
+            async () =>
+        {
+            // A refused write says why: as a refusal of the operation, or as a destination that is not the right kind of file.
+            static async Task<string> OutputRefusal( Func<Task> write )
+            {
+                try
+                {
+                    await write();
+                    return "";
+                }
+                catch ( Exception refused ) when ( refused is BookOperationRefusedException or InvalidDataException )
+                {
+                    return refused.Message;
+                }
+            }
+
+            var folder = Directory.CreateTempSubdirectory( "bookproof-print-output" ).FullName;
+            try
+            {
+                var pdf = Path.Combine( folder, "book.pdf" );
+                ImmutableArray<byte> bytes = [ .. Encoding.ASCII.GetBytes( "%PDF-1.7 test" ) ];
+                await PrintOutputFiles.WritePdfAsync( bytes, pdf, [ null ] );
+                Check( ( await File.ReadAllBytesAsync( pdf ) ).SequenceEqual( bytes ) && Directory.GetFiles( folder ).Length == 1, "The PDF was not written whole, or a temporary file stayed" );
+
+                var refusals = new[]
+                {
+                    await OutputRefusal( () => PrintOutputFiles.WritePdfAsync( [], pdf, [] ) ),
+                    await OutputRefusal( () => PrintOutputFiles.WritePdfAsync( [ 1, 2 ], pdf, [ pdf ] ) ),
+                    await OutputRefusal( () => PrintOutputFiles.WritePdfAsync( [ 1, 2 ], Path.Combine( folder, "book.epub" ), [] ) ),
+                    await OutputRefusal( () => PrintOutputFiles.WriteReportAsync( "report", pdf, [] ) )
+                };
+                Check( refusals.SequenceEqual( [ ErrorText.ThePrintHasNothingToWrite, ErrorText.ThePrintPdfMustUseADifferentPath, ErrorText.ChoosePrintPdfDestination, ErrorText.ChoosePrintReportDestination ] ),
+                    "A refused output did not say why: " + string.Join( " | ", refusals ) );
+                Check( ( await File.ReadAllBytesAsync( pdf ) ).SequenceEqual( bytes ) && Directory.GetFiles( folder ).Length == 1, "A refused output changed the destination or left a file" );
+
+                var report = Path.Combine( folder, "report.txt" );
+                await PrintOutputFiles.WriteReportAsync( "first\nsecond", report, [ pdf ] );
+                Check( await File.ReadAllTextAsync( report ) == "first\nsecond", "The report was not written as given" );
+            }
+            finally
+            {
+                Directory.Delete( folder, true );
+            }
+        } );
     }
 }

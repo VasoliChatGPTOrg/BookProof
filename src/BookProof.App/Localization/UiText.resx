@@ -8979,8 +8979,8 @@ Suggestion: {4}</value>
   <data name="PrintCommandAdvancedPdf" xml:space="preserve">
     <value>Advanced PDF settings</value>
   </data>
-  <data name="PrintCommandNeedsEngine" xml:space="preserve">
-    <value>{0} is not available yet: it needs the print engine, which does not exist yet (issue #{1}).</value>
+  <data name="PrintCommandNeedsPrinter" xml:space="preserve">
+    <value>{0} is not available yet: it needs printing on a printer, which does not exist yet (issue #{1}). Export PDF writes the same print to a file.</value>
   </data>
   <data name="PrintCommandNeedsComparison" xml:space="preserve">
     <value>{0} is not available yet: it needs the comparison of prints, which does not exist yet (issue #{1}).</value>
@@ -10080,8 +10080,8 @@ Suggestion: {4}</value>
   <data name="PrintSettingsCategoryLabel" xml:space="preserve">
     <value>Print settings category</value>
   </data>
-  <data name="PrintSettingsStoredNotApplied" xml:space="preserve">
-    <value>Stored in the print profile "{0}". No print engine applies these settings yet (issue #417).</value>
+  <data name="PrintSettingsStored" xml:space="preserve">
+    <value>Stored in the print profile "{0}". The print of the revision is laid out with these settings.</value>
   </data>
   <data name="PrintSettingsNoMatch" xml:space="preserve">
     <value>No print setting matches.</value>
@@ -10399,7 +10399,7 @@ Suggestion: {4}</value>
     <value>The print preview could not be made: {0}</value>
   </data>
   <data name="PrintPreviewNeedsDesktop" xml:space="preserve">
-    <value>The print preview needs the desktop application; this build has no print engine.</value>
+    <value>Printing needs the desktop application; this build has no print engine.</value>
   </data>
   <data name="PrintPreviewPageOf" xml:space="preserve">
     <value>Page {0} of {1}</value>
@@ -10439,5 +10439,62 @@ Suggestion: {4}</value>
   </data>
   <data name="PrintPreviewFindings" xml:space="preserve">
     <value>The layout has findings: {0}.</value>
+  </data>
+  <data name="PrintOutputPreparing" xml:space="preserve">
+    <value>Laying out the print…</value>
+  </data>
+  <data name="PrintPdfExportedPages" xml:space="preserve">
+    <value>Exported the PDF of {0} pages to {1}.</value>
+  </data>
+  <data name="PrintPdfExportedSheets" xml:space="preserve">
+    <value>Exported the PDF of {0} sheet sides to {1}.</value>
+  </data>
+  <data name="PrintOutputWarnings" xml:space="preserve">
+    <value>Preflight lists {0} warnings.</value>
+  </data>
+  <data name="PrintPdfNotExported" xml:space="preserve">
+    <value>The PDF was not written: {0}</value>
+  </data>
+  <data name="PrintReportExported" xml:space="preserve">
+    <value>Saved the print report to {0}.</value>
+  </data>
+  <data name="PrintReportNotExported" xml:space="preserve">
+    <value>The print report was not saved: {0}</value>
+  </data>
+  <data name="PrintPreflightTitle" xml:space="preserve">
+    <value>Print preflight</value>
+  </data>
+  <data name="PrintPreflightHelp" xml:space="preserve">
+    <value>What the print of this revision with the current profile holds, and what could not be printed as the book and the profile state it. Nothing is changed.</value>
+  </data>
+  <data name="PrintPreflightSummary" xml:space="preserve">
+    <value>Profile {0}: {1} pages on {2} sheets ({3} sheet sides).</value>
+  </data>
+  <data name="PrintPreflightOutputPages" xml:space="preserve">
+    <value>Export PDF writes the pages of the book.</value>
+  </data>
+  <data name="PrintPreflightOutputSheets" xml:space="preserve">
+    <value>Export PDF writes the imposed sheet sides.</value>
+  </data>
+  <data name="PrintPreflightClean" xml:space="preserve">
+    <value>Nothing stands in the way of this print.</value>
+  </data>
+  <data name="PrintPreflightBlocking" xml:space="preserve">
+    <value>Blocks the output: {0}</value>
+  </data>
+  <data name="PrintPreflightWarning" xml:space="preserve">
+    <value>Warning: {0}</value>
+  </data>
+  <data name="PrintPreflightNote" xml:space="preserve">
+    <value>Note: {0}</value>
+  </data>
+  <data name="PrintPreflightFindings" xml:space="preserve">
+    <value>Preflight findings</value>
+  </data>
+  <data name="PrintPreflightSaveReport" xml:space="preserve">
+    <value>Save report…</value>
+  </data>
+  <data name="CloseDialog" xml:space="preserve">
+    <value>Close</value>
   </data>
 </root>

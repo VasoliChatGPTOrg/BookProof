@@ -233,7 +233,7 @@ internal sealed class PrintPreviewPanel : Border, IDisposable
         ClearStage();
         if ( pdf.IsDefaultOrEmpty || plan.UnitCount( View.Surface ) == 0 )
         {
-            ShowText( View.Surface == PrintPreviewSurface.Sheets && !artifacts.Sheets.Problems.IsEmpty ? SheetProblems( artifacts.Sheets ) : UiText.PrintPreviewNoPages );
+            ShowText( View.Surface == PrintPreviewSurface.Sheets && !artifacts.Sheets.Problems.IsEmpty ? PrintProblemText.Of( artifacts.Sheets ) : UiText.PrintPreviewNoPages );
         }
         else
         {
@@ -349,12 +349,6 @@ internal sealed class PrintPreviewPanel : Border, IDisposable
         return UiText.Format( UiText.PrintPreviewSideOf, side.Sheet + 1, artifacts.Sheets.SheetCount, side.Back ? UiText.PrintPreviewBack : UiText.PrintPreviewFront );
     }
 
-    private static string SheetProblems( PrintImpositionPlan sheets ) => string.Join( " ", sheets.Problems.Select( problem => problem switch
-    {
-        PrintImpositionProblem.FoldedSheetsNeedBothSides => UiText.PrintPreviewFoldedNeedBothSides,
-        _ => UiText.PrintPreviewPagesDoNotFitSheet
-    } ) );
-
     /// <summary>Says where the view stands and at what scale, and names what cannot be printed as stated; nothing is hidden or clamped.</summary>
     private void ShowStatus()
     {
@@ -373,17 +367,12 @@ internal sealed class PrintPreviewPanel : Border, IDisposable
         List<string> problems = [];
         foreach ( var problem in ShownUnits.SelectMany( unit => GuideProblems( artifacts, unit.Unit ) ).Distinct() )
         {
-            problems.Add( problem switch
-            {
-                PrintGuideProblem.TextAreaIsEmpty => UiText.PrintPreviewNoTextArea,
-                PrintGuideProblem.PrintableAreaIsEmpty => UiText.PrintPreviewNoPrintableArea,
-                _ => UiText.PrintPreviewPageOutsidePrintable
-            } );
+            problems.Add( PrintProblemText.Of( problem ) );
         }
 
         if ( View.Surface == PrintPreviewSurface.Pages && !artifacts.Sheets.Problems.IsEmpty )
         {
-            problems.Add( SheetProblems( artifacts.Sheets ) );
+            problems.Add( PrintProblemText.Of( artifacts.Sheets ) );
         }
 
         if ( View.Guides && View.Surface == PrintPreviewSurface.Pages && PrintPreviewGuides.ForPage( _profile!, View.Page, artifacts.PageWidthMicrometers, artifacts.PageHeightMicrometers ).BookMarginsMayDiffer )

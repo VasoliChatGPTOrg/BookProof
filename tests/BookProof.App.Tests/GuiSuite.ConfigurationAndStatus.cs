@@ -91,7 +91,10 @@ internal sealed partial class GuiSuite
             }
             File.WriteAllText( Path.Combine( TempDirectory, StudioRuntime.SettingsFileName ), settings.ToJsonString() );
             using var runtime = StudioRuntime.Create( configurationDirectory: TempDirectory );
-            Check( groups.Count == 4, "The embedded settings no longer hold the four option groups" );
+            // Issue #446 (print preview): the preview's refresh delay, image cache and display calibration are a fifth typed
+            // option group, Print; TD-52 (#499) counted the four groups that existed then. Every setting of every group,
+            // the new one included, must still reach its option.
+            Check( groups.Count == 5, "The embedded settings no longer hold the five option groups" );
             foreach ( var ( groupName, group ) in groups )
             {
                 var options = typeof( StudioOptions ).GetProperty( groupName )!.GetValue( runtime.Options )!;

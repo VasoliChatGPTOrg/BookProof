@@ -77,7 +77,15 @@ internal static class OutputFile
     }
 
     /// <summary>Writes UTF-8 text to a destination with the required extension that names none of the protected inputs, checked again before replacing it.</summary>
-    internal static async Task WriteTextAsync( string destination, string extension, string text, IEnumerable<string?> protectedPaths,
+    internal static Task WriteTextAsync( string destination, string extension, string text, IEnumerable<string?> protectedPaths,
+        string wrongExtension, string sameAsInput, CancellationToken ct = default )
+        => WriteBytesAsync( destination, extension, System.Text.Encoding.UTF8.GetBytes( text ), protectedPaths, wrongExtension, sameAsInput, ct );
+
+    /// <summary>
+    /// Writes bytes to a destination with the required extension that names none of the protected inputs, checked again
+    /// before replacing it. The destination keeps its earlier content unless the whole file was written.
+    /// </summary>
+    internal static async Task WriteBytesAsync( string destination, string extension, ReadOnlyMemory<byte> bytes, IEnumerable<string?> protectedPaths,
         string wrongExtension, string sameAsInput, CancellationToken ct = default )
     {
         var inputs = protectedPaths.ToArray();
@@ -94,7 +102,6 @@ internal static class OutputFile
         }
 
         var target = Validate( destination );
-        var bytes = System.Text.Encoding.UTF8.GetBytes( text );
         await WriteAsync( target, stream => stream.WriteAsync( bytes, ct ).AsTask(), () => Validate( target ), ct );
     }
 }

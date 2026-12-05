@@ -155,6 +155,9 @@ internal interface IStudioDialogs
 
     Task<InspectionSource?> ComparisonDetailsAsync( Window owner, ComparisonDetails report );
 
+    /// <summary>Shows the preflight of a print; true when its report should be saved.</summary>
+    Task<bool> PrintPreflightAsync( Window owner, PrintPreflightReport report );
+
     Task<bool> ReviewBatchAsync( Window owner, ReviewBatchRequest request );
 
     /// <summary>Asks which recovery version to restore, whether to discard them all, or to decide at a later start.</summary>

@@ -80,6 +80,10 @@ internal sealed class WorkspaceStorage : IWorkspaceStorage
 
     public Task WritePrintProfileAsync( PrintProfile profile, string path, IEnumerable<string?> protectedPaths ) => PrintProfileFile.WriteAsync( profile, path, protectedPaths );
 
+    public Task WritePrintPdfAsync( ImmutableArray<byte> pdf, string path, IEnumerable<string?> protectedPaths ) => PrintOutputFiles.WritePdfAsync( pdf, path, protectedPaths );
+
+    public Task WritePrintReportAsync( string report, string path, IEnumerable<string?> protectedPaths ) => PrintOutputFiles.WriteReportAsync( report, path, protectedPaths );
+
     public Task WriteProofingDictionaryAsync( string path, string language, IReadOnlyList<ProofingTerm> entries, IEnumerable<string?> protectedPaths )
         => ProofingDictionaryFile.WriteAsync( path, language, entries, protectedPaths );
 }

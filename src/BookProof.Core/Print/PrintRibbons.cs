@@ -30,6 +30,9 @@ public enum PrintRibbonAction
     /// <summary>Changes what the print preview shows, never the profile: its arrangement, surface, scale, guides or place.</summary>
     Preview,
 
+    /// <summary>Writes or checks the print the preview shows, never the profile or the book: its PDF, its preflight or its report.</summary>
+    Output,
+
     /// <summary>Waits for a part of the application that does not exist yet; it is unavailable and says which part and issue.</summary>
     Unavailable
 }
@@ -40,10 +43,16 @@ public enum PrintPreviewCommand
     Single, Facing, Multiple, FitPage, ActualSize, Previous, Next, Guides, Pages, Sheets
 }
 
-/// <summary>What an unavailable print command waits for.</summary>
+/// <summary>What a print output command does with the print (#418, #461).</summary>
+public enum PrintOutputCommand
+{
+    ExportPdf, Preflight, Report
+}
+
+/// <summary>What an unavailable print command waits for: sending a print to a printer, or comparing two prints.</summary>
 public enum PrintRibbonPrerequisite
 {
-    None, Engine, Comparison
+    None, Printer, Comparison
 }
 
 /// <summary>How a placed command is drawn: a large command, a labelled small command, an icon or a compact field.</summary>
@@ -70,7 +79,8 @@ public sealed record PrintRibbonBinding( string Id,
     string? Choice = null,
     PrintSettingCategory? Category = null,
     PrintRibbonPrerequisite Prerequisite = PrintRibbonPrerequisite.None,
-    PrintPreviewCommand? Preview = null )
+    PrintPreviewCommand? Preview = null,
+    PrintOutputCommand? Output = null )
 {
     /// <summary>The registry setting the command works on, when it works on one.</summary>
     public PrintSettingDefinition? Setting => Key is null ? null : PrintSettingRegistry.Find( Key );
@@ -181,8 +191,8 @@ public static class PrintRibbons
         new( "print-html-rules", HtmlRulesIssue, PrintRibbonAction.Rules ),
         new( "print-add-rule", TextRulesIssue, PrintRibbonAction.Rules ),
         Open( "print-all-rules", TextRulesIssue, PrintSettingCategory.TransformRules ),
-        Waits( "print-compare-changes", TextRulesIssue, PrintRibbonPrerequisite.Engine ),
-        Waits( "print-inspect-changes", TextRulesIssue, PrintRibbonPrerequisite.Engine ),
+        Waits( "print-compare-changes", TextRulesIssue, PrintRibbonPrerequisite.Comparison ),
+        Waits( "print-inspect-changes", TextRulesIssue, PrintRibbonPrerequisite.Comparison ),
         Profile( "print-reset-preparation" ),
         Open( "print-diagnostics", PdfIssue, PrintSettingCategory.Diagnostics ),
         Open( "print-cover", CoverIssue, PrintSettingCategory.CoverAndMetadata ),
@@ -198,8 +208,8 @@ public static class PrintRibbons
         Reveal( "print-running-templates", RunningIssue, "headerText" ),
         Reveal( "print-page-numbering", RunningIssue, "numberStart" ),
         Reveal( "print-footnotes", NotesIssue, "footnotePlacement" ),
-        Waits( "print-document", OutputIssue, PrintRibbonPrerequisite.Engine ),
-        Waits( "print-export-pdf", OutputIssue, PrintRibbonPrerequisite.Engine ),
+        Waits( "print-document", OutputIssue, PrintRibbonPrerequisite.Printer ),
+        Writes( "print-export-pdf", OutputIssue, PrintOutputCommand.ExportPdf ),
         Edit( "print-pdf-format", PdfIssue, "pdfFormat" ),
         Open( "print-pdf-options", PdfIssue, PrintSettingCategory.PdfSettings ),
         Reveal( "print-sheet-size", PaperIssue, "sheetPaper" ),
@@ -213,8 +223,8 @@ public static class PrintRibbons
         Reveal( "print-bleed", SheetIssue, "bleed" ),
         Shows( "print-view-logical", PrintPreviewCommand.Pages ),
         Shows( "print-view-sheet", PrintPreviewCommand.Sheets ),
-        Waits( "print-preflight", PdfIssue, PrintRibbonPrerequisite.Engine ),
-        Waits( "print-conversion-report", PdfIssue, PrintRibbonPrerequisite.Engine ),
+        Writes( "print-preflight", PdfIssue, PrintOutputCommand.Preflight ),
+        Writes( "print-conversion-report", PdfIssue, PrintOutputCommand.Report ),
         Toggle( "print-mark-links", PdfIssue, "debugLinks" ),
         Open( "print-advanced-pdf", PdfIssue, PrintSettingCategory.PdfSettings )
     ];
@@ -300,6 +310,8 @@ public static class PrintRibbons
     private static PrintRibbonBinding Open( string id, int issue, PrintSettingCategory category ) => new( id, issue, PrintRibbonAction.Open, Category: category );
 
     private static PrintRibbonBinding Shows( string id, PrintPreviewCommand preview ) => new( id, PreviewIssue, PrintRibbonAction.Preview, Preview: preview );
+
+    private static PrintRibbonBinding Writes( string id, int issue, PrintOutputCommand output ) => new( id, issue, PrintRibbonAction.Output, Output: output );
 
     private static PrintRibbonBinding Waits( string id, int issue, PrintRibbonPrerequisite prerequisite ) =>
         new( id, issue, PrintRibbonAction.Unavailable, Prerequisite: prerequisite );

@@ -44,6 +44,10 @@ internal sealed class ScriptedStorage : IWorkspaceStorage
 
     public Task WritePrintProfileAsync( PrintProfile profile, string path, IEnumerable<string?> protectedPaths ) => _native.WritePrintProfileAsync( profile, path, protectedPaths );
 
+    public Task WritePrintPdfAsync( ImmutableArray<byte> pdf, string path, IEnumerable<string?> protectedPaths ) => _native.WritePrintPdfAsync( pdf, path, protectedPaths );
+
+    public Task WritePrintReportAsync( string report, string path, IEnumerable<string?> protectedPaths ) => _native.WritePrintReportAsync( report, path, protectedPaths );
+
     public Task WriteReviewReportAsync( ComparisonReviewReport report, string path, IEnumerable<string?> protectedPaths ) => _native.WriteReviewReportAsync( report, path, protectedPaths );
 
     public Task WriteBookDesignAsync( BookTheme design, BookDesignPalette? palette, string path, IEnumerable<string?> protectedPaths )

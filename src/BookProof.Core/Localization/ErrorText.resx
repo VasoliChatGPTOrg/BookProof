@@ -2252,4 +2252,19 @@ AFTER
   <data name="UnsupportedAutomationPlanVersion" xml:space="preserve">
     <value>The automation plan file has version {0}, which this application does not read.</value>
   </data>
+  <data name="ThePrintHasNothingToWrite" xml:space="preserve">
+    <value>The print has no pages to write.</value>
+  </data>
+  <data name="ChoosePrintPdfDestination" xml:space="preserve">
+    <value>Choose a .pdf file for the print.</value>
+  </data>
+  <data name="ThePrintPdfMustUseADifferentPath" xml:space="preserve">
+    <value>The PDF must be saved to a different file than an open book or source.</value>
+  </data>
+  <data name="ChoosePrintReportDestination" xml:space="preserve">
+    <value>Choose a .txt file for the print report.</value>
+  </data>
+  <data name="ThePrintReportMustUseADifferentPath" xml:space="preserve">
+    <value>The print report must be saved to a different file than an open book or source.</value>
+  </data>
 </root>

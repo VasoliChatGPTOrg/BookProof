@@ -2252,4 +2252,19 @@ POSLE
   <data name="UnsupportedAutomationPlanVersion" xml:space="preserve">
     <value>Datoteka plana automatizacije ima verziju {0}, koju ova aplikacija ne čita.</value>
   </data>
+  <data name="ThePrintHasNothingToWrite" xml:space="preserve">
+    <value>Štampa nema strana za upis.</value>
+  </data>
+  <data name="ChoosePrintPdfDestination" xml:space="preserve">
+    <value>Izaberite .pdf datoteku za štampu.</value>
+  </data>
+  <data name="ThePrintPdfMustUseADifferentPath" xml:space="preserve">
+    <value>PDF mora da se sačuva u datoteku različitu od otvorene knjige ili izvora.</value>
+  </data>
+  <data name="ChoosePrintReportDestination" xml:space="preserve">
+    <value>Izaberite .txt datoteku za izveštaj o štampi.</value>
+  </data>
+  <data name="ThePrintReportMustUseADifferentPath" xml:space="preserve">
+    <value>Izveštaj o štampi mora da se sačuva u datoteku različitu od otvorene knjige ili izvora.</value>
+  </data>
 </root>

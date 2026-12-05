@@ -69,11 +69,16 @@ internal sealed partial class CoreSuite
             // Issue #456 (Transform rules HTML tab): the HTML rules command opens its rule editor since that kind of rule
             // exists; #454 and #455 listed it as waiting until then.
             Check( PrintRibbons.Find( "print-html-rules" ) is { Action: PrintRibbonAction.Rules, Issue: 456 }, "HTML rules does not open the HTML transform rule editor" );
-            Check( new[]
-            {
-                "print-document", "print-export-pdf", "print-preflight", "print-conversion-report", "print-compare", "print-compare-changes"
-            }
+            Check( new[] { "print-document", "print-compare", "print-compare-changes" }
                     .All( waiting.Contains )
+                // Issues #418 (PDF export) and #461 (preflight and its report): since the print engine is reachable from
+                // the workspace, Export PDF, Preflight and Conversion report work on the print and no longer wait;
+                // 5d4d26fc (#442) listed them as waiting until then. Print (print-document) still waits, for a printer.
+                && PrintRibbons.Find( "print-export-pdf" ) is { Action: PrintRibbonAction.Output, Output: PrintOutputCommand.ExportPdf, Issue: 418, Key: null }
+                && PrintRibbons.Find( "print-preflight" ) is { Action: PrintRibbonAction.Output, Output: PrintOutputCommand.Preflight, Issue: 461 }
+                && PrintRibbons.Find( "print-conversion-report" ) is { Action: PrintRibbonAction.Output, Output: PrintOutputCommand.Report, Issue: 461 }
+                && PrintRibbons.Find( "print-document" ) is { Prerequisite: PrintRibbonPrerequisite.Printer }
+                && PrintRibbons.Commands.Count( command => command.Output is not null ) == Enum.GetValues<PrintOutputCommand>().Length
                 // Issue #446 (print preview controls): since the preview exists, its arrangement, surface, scale, guide and
                 // step commands change the view of the preview and no longer wait; 5d4d26fc (#442) listed print-view-single
                 // and print-fit-page as waiting until then. Before and after (print-compare) still waits for its comparison.

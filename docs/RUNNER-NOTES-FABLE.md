@@ -12,6 +12,63 @@ Issues taken by this runner carry the `runner: fable` label and no assignee. New
 - `native-desktop` and `avalonia-devtools` are unavailable in the cloud container (`scripts/preflight.py --task gui`);
   GUI evidence is the headless suite and `scripts/capture_gui.py`.
 
+## 2026-12-05 — #418 Export PDF, with the preflight and report of #461
+
+State: Export PDF, Preflight and Conversion report implemented and verified locally; **not closed** (no CI run; native
+printer output, print ranges and the platform adapters of #418 are not built). #418 labelled `runner: fable`.
+
+What exists:
+
+- Core `PrintOutputFiles` (`src/BookProof.Core/Print/Pdf/`): the PDF and the text report of a print are written to a
+  temporary file and moved into place, only under `.pdf` / `.txt`, never over a file the project reads, and an empty
+  print is refused. `OutputFile.WriteBytesAsync` owns that write; `WriteTextAsync` now goes through it.
+- `PrintRibbonAction.Output` with `PrintOutputCommand` (`ExportPdf`, `Preflight`, `Report`): `print-export-pdf` (#418),
+  `print-preflight` and `print-conversion-report` (#461) work. `PrintRibbonPrerequisite.Engine` is gone: `print-document`
+  waits for `Printer`, and `print-compare`, `print-compare-changes` and `print-inspect-changes` wait for `Comparison`.
+- App `Studio/Print/StudioWindow.PrintOutput.cs`: the output uses the print the preview shows when that is current,
+  otherwise lays one out in the background (cancelled on close or by a newer request). Export PDF writes the surface the
+  preview shows: the pages of the book, or the imposed sheet sides. The written bytes are the previewed bytes.
+- `Print/PrintPreflightReport`: summary (profile, pages, sheets, sides), what Export PDF would write, and items as
+  blocking, warning or note: no pages; sheets that cannot be imposed (blocking for the sheet output, a note for pages);
+  impossible page boxes; every layout finding (`PrintFinding`, including settings this version does not apply).
+  `Dialogs/Output/PrintPreflightDialog` lists it and can save it; the report file is the same text.
+- A print with a blocking item is refused with its reasons and the destination file keeps its content.
+
+Tests:
+
+- `CoreSuite.PrintPreview.cs`: write whole, refuse empty, foreign extension and protected path, destination kept
+  (Core suite 594 passed).
+- `GuiSuite.PrintOutput.cs` (`PrintOutputChecks`): the command asks for a `.pdf`, the file equals the previewed PDF
+  byte for byte and has its page count; a draft is printed and stays a draft; a foreign extension and unimposable
+  sheets are refused and leave the earlier file; Preflight blocks sheets and notes pages; the report file equals the
+  report; the native dialog lists the same lines. Capture `print-preflight-dialog` inspected. Print GUI checks: 14 passed.
+- Traceable test changes: the waiting lists of `CoreSuite.PrintRibbons.cs` and `GuiSuite.PrintRibbons.cs` drop
+  `print-export-pdf`, `print-preflight` and `print-conversion-report` (they work now) and use `print-document` as the
+  Print Output example of a waiting command; the waiting-command invariant is unchanged.
+
+Found and fixed on the way:
+
+- `UiText.Close` is the format "Close {0}" for document tabs, but the comparison details and ribbon notice dialogs used
+  it as a button label and showed "Close {0}". New key `CloseDialog`; all three dialogs use it.
+- The complete GUI run after `3f59a5c` (#446) failed one check, "Generated application configuration binding gives every
+  embedded setting to its option" (TD-52, #499): the new `Print` option group made five groups, and its
+  `DisplayCalibration` of 1 became invalid when that check lowers every value by one. The option is now
+  `DisplayCalibrationPercent` (100, valid from 25 to 400), so the check still overrides every setting with a different
+  valid value; its group count is five with the #446 provenance next to it.
+- The print inspector said "No print engine applies these settings yet (issue #417)", which stopped being true with
+  the engine; it now says that the print of the revision is laid out with these settings. The same statement in
+  `docs/design/workspaces-v17/command-coverage.md` is corrected.
+
+Not done / open points:
+
+- `print-document` (native printer, copies, duplex capabilities) and the mobile/browser adapters of #418.
+- `range` (`all-pages`, `current-page`, `selection`) and `copies` are stored but not applied to the export; the export
+  always writes the whole print. Preflight does not yet say so; this needs the range semantics decided.
+- Export follows the preview's surface (pages or sheets). The alternative, always asking which to write, was not chosen
+  because the Print Output ribbon already has the Logical pages / Sheet preview pair next to Export PDF.
+- No progress bar: the status line says that the print is being laid out; cancellation is by closing or a newer request.
+- No PDF/A validation against an external validator; `pdfFormat` is applied as #461 implemented it.
+
 ## 2026-12-05 — #446 Native print preview (pages, sheet sides, zoom and guides)
 
 State: implemented and verified locally; **not closed** (no CI run; before/after comparison, print range and export are
@@ -631,3 +688,6 @@ Local verification (commit recorded in the git log entry that adds this section)
   (#461, #459): print GUI checks only (12 passed).
 - 2026-12-05, commit `69cc279` (#461 and #459 included): complete run, 679 GUI checks passed, 0 failed. Later commits
   (#462, #469) are Core and print-engine only and were verified with the Core suite.
+- 2026-12-05, commit `3f59a5c` (#462, #469 and #446 included): complete run, 679 GUI checks passed, 1 failed: "Generated
+  application configuration binding gives every embedded setting to its option", caused by the new `Print` option
+  group of #446 and fixed in the next commit (see the #418 entry); that check and the 14 print checks pass there.

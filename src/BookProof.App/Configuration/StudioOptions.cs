@@ -25,7 +25,7 @@ internal sealed class StudioOptions
 internal sealed class PrintPreviewOptions
 {
     private const int MaximumRefreshMilliseconds = 60_000;
-    private const double MinimumCalibration = 0.25, MaximumCalibration = 4;
+    private const double MinimumCalibrationPercent = 25, MaximumCalibrationPercent = 400, FullPercent = 100;
 
     public int RefreshMilliseconds { get; set; } = 400;
     public int CachedPages { get; set; } = 48;
@@ -33,8 +33,11 @@ internal sealed class PrintPreviewOptions
     public int PreviewDpi { get; set; } = 110;
     public int ConcurrentRenders { get; set; } = 2;
 
-    /// <summary>Device-independent pixels the display really shows for one it reports; 1 where a ruler agrees with actual size.</summary>
-    public double DisplayCalibration { get; set; } = 1;
+    /// <summary>What the display really shows of a length it reports, in percent; 100 where a ruler agrees with actual size.</summary>
+    public double DisplayCalibrationPercent { get; set; } = FullPercent;
+
+    /// <summary>Device-independent pixels the display really shows for one it reports.</summary>
+    internal double DisplayCalibration => DisplayCalibrationPercent / FullPercent;
 
     /// <summary>The page image cache of one print PDF, under the same limits as the scan's cache.</summary>
     internal PdfCacheOptions Cache => new()
@@ -46,7 +49,7 @@ internal sealed class PrintPreviewOptions
         MaximumInputMiB = 1
     };
 
-    internal bool IsValid => RefreshMilliseconds is >= 0 and <= MaximumRefreshMilliseconds && Cache.IsValid && DisplayCalibration is >= MinimumCalibration and <= MaximumCalibration;
+    internal bool IsValid => RefreshMilliseconds is >= 0 and <= MaximumRefreshMilliseconds && Cache.IsValid && DisplayCalibrationPercent is >= MinimumCalibrationPercent and <= MaximumCalibrationPercent;
 }
 
 internal sealed class DesignViewOptions

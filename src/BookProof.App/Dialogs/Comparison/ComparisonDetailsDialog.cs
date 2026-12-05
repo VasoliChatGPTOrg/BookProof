@@ -33,7 +33,7 @@ internal sealed class ComparisonDetailsDialog : StudioDialog
             () => Close( ( _rows.SelectedItem as ComparisonObservation )?.OriginalReference ) );
         _revisionReference = ActionButton( "ComparisonObservationRevisionReference", UiText.OpenRevisionReference,
             () => Close( ( _rows.SelectedItem as ComparisonObservation )?.RevisionReference ) );
-        var close = ActionButton( "ComparisonDetailsClose", UiText.Close, () => Close( null ) );
+        var close = ActionButton( "ComparisonDetailsClose", UiText.CloseDialog, () => Close( null ) );
         close.IsCancel = true;
         Content = ChoiceForm(
             [

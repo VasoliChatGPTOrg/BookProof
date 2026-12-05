@@ -131,7 +131,7 @@ result; none of them stands in for another.
 | Checks / Validate source (syntax of the active source) | `validate-active-source` | A source is active | `StudioWindow.RibbonCommands` | Implemented, [#409](https://github.com/VasoliChatGPTOrg/BookProof/issues/409) |
 | Checks / Accessibility audit | `accessibility-audit` | A revision is open | `StudioWindow.AccessibilityAudit` | Implemented, [#468](https://github.com/VasoliChatGPTOrg/BookProof/issues/468) |
 | Checks / EPUBCheck | `validation-epubcheck` | Never: EPUBCheck is not included, and the command says so instead of reporting a result | `StudioWindow.ValidationRibbon` | Explicitly unavailable, [#151](https://github.com/VasoliChatGPTOrg/BookProof/issues/151) |
-| Checks / Preflight | `print-preflight` | A revision is open | `Core/Print/PrintRibbons`, `Commands/Print/PrintRibbonCommands` | Unavailable: waits for the print engine, [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
+| Checks / Preflight | `print-preflight` | A revision is open | `Core/Print/PrintRibbons`, `StudioWindow.PrintOutput`, `Print/PrintPreflightReport` | Implemented: lists what the current print holds and what could not be printed as stated, [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
 | Findings / Problems | `focus-validation` | Always | `StudioWindow` docking | Implemented |
 | Findings / Previous and next problem | `problem-previous`, `problem-next` | Listed validation problems | `StudioWindow.Problems` | Implemented, #470 |
 | Findings / Severity (all, errors, warnings, suggestions) | `problem-filter-all`, `problem-filter-errors`, `problem-filter-warnings`, `problem-filter-suggestions` | A revision is open | `StudioWindow.ValidationRibbon`, `Review/ProblemsPanel` | Implemented, #470 |
@@ -190,11 +190,15 @@ small commands, icons and compact fields. `Commands/Print/PrintRibbonCommands` a
 and `StudioWindow.PrintRibbonFields` the compact fields. The settings inspector follows the open print ribbon to the
 categories of its group. No workspace other than Print offers them.
 
-**No print engine applies the settings yet** ([#417](https://github.com/VasoliChatGPTOrg/BookProof/issues/417)). A
-command bound to the profile changes only the project's print profile, as one step of the settings inspector's undo
-history (`PrintProfileHistory`), so Undo and Redo in the inspector take back a ribbon edit exactly like an inspector
-edit; successive values of one field are one step, as in the inspector. No command changes a book or a draft. A command
-that needs the print engine or its preview is registered, searchable and placed, but
+**The print engine reads the profile** ([#417](https://github.com/VasoliChatGPTOrg/BookProof/issues/417)): the preview
+([#446](https://github.com/VasoliChatGPTOrg/BookProof/issues/446)), Export PDF
+([#418](https://github.com/VasoliChatGPTOrg/BookProof/issues/418)) and Preflight
+([#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461)) show and write one print of the revision with its
+drafts. A command bound to the profile changes only the project's print profile, as one step of the settings
+inspector's undo history (`PrintProfileHistory`), so Undo and Redo in the inspector take back a ribbon edit exactly
+like an inspector edit; successive values of one field are one step, as in the inspector. No command changes a book or
+a draft. A command that needs a part that does not exist yet (printing on a printer, the comparison of two prints) is
+registered, searchable and placed, but
 unavailable: its control is disabled, and its tooltip, its search entry and the status line say what it waits for and
 which issue builds it. It leaves this state in the commit that implements that part.
 
@@ -277,8 +281,8 @@ settings stay in the inspector. Print offers the shared [Validation ribbon](#val
 | Preparation / Transform | `print-html-rules` | HTML transform rules | Opens the ordered HTML rule editor with dry run, the start tag before and after each change, link protection and explicit apply | [#456](https://github.com/VasoliChatGPTOrg/BookProof/issues/456) |
 | Preparation / Transform | `print-add-rule` | Add transform rule | Opens the same editor with a new text rule | [#454](https://github.com/VasoliChatGPTOrg/BookProof/issues/454) |
 | Preparation / Transform | `print-all-rules` | All transform rules | Opens the category in the Print inspector | [#454](https://github.com/VasoliChatGPTOrg/BookProof/issues/454) |
-| Preparation / Review | `print-compare-changes` | Compare preparation changes | Unavailable: waits for the print engine; the tooltip and status name the issue | [#454](https://github.com/VasoliChatGPTOrg/BookProof/issues/454) |
-| Preparation / Review | `print-inspect-changes` | Inspect preparation changes | Unavailable: waits for the print engine; the tooltip and status name the issue | [#454](https://github.com/VasoliChatGPTOrg/BookProof/issues/454) |
+| Preparation / Review | `print-compare-changes` | Compare preparation changes | Unavailable: waits for the before and after comparison of prints; the tooltip and status name the issue | [#454](https://github.com/VasoliChatGPTOrg/BookProof/issues/454) |
+| Preparation / Review | `print-inspect-changes` | Inspect preparation changes | Unavailable: waits for the before and after comparison of prints; the tooltip and status name the issue | [#454](https://github.com/VasoliChatGPTOrg/BookProof/issues/454) |
 | Preparation / Review | `print-reset-preparation` | Reset conversion options | Works on the project print profile | [#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444) |
 | Preparation / Review | `print-inspector` | Print settings inspector | placed again | #443 |
 | Preparation / Review | `print-diagnostics` | Conversion diagnostics | Opens the category in the Print inspector | [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
@@ -300,8 +304,8 @@ settings stay in the inspector. Print offers the shared [Validation ribbon](#val
 | Book Matter / Preview | `print-fit-page` | Fit page | placed again | #446 |
 | Book Matter / Preview | `print-inspector` | Print settings inspector | placed again | #443 |
 | Book Matter / Preview | `print-compare` | Before and after | placed again | #446 |
-| Print Output / Output | `print-document` | Print | Unavailable: waits for the print engine; the tooltip and status name the issue | [#418](https://github.com/VasoliChatGPTOrg/BookProof/issues/418) |
-| Print Output / Output | `print-export-pdf` | Export PDF | Unavailable: waits for the print engine; the tooltip and status name the issue | [#418](https://github.com/VasoliChatGPTOrg/BookProof/issues/418) |
+| Print Output / Output | `print-document` | Print | Unavailable: waits for printing on a printer; the tooltip and status name the issue | [#418](https://github.com/VasoliChatGPTOrg/BookProof/issues/418) |
+| Print Output / Output | `print-export-pdf` | Export PDF | Writes the PDF the preview shows (pages or sheet sides) with the drafts, whole or not at all; refuses with the reason what cannot be written | [#418](https://github.com/VasoliChatGPTOrg/BookProof/issues/418) |
 | Print Output / Output | `print-pdf-format` | PDF format | Compact field: shows the resolved value with its unit and edits it in the project print profile; the print writes PDF, PDF/A-2b or PDF/A-2u and reports PDF/UA-1 as not applied | [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
 | Print Output / Output | `print-pdf-options` | PDF options | Opens the category in the Print inspector; the print applies links and compression and reports the settings it cannot apply | [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
 | Print Output / Output | `print-profile-export` | Export print profile | placed again | #444 |
@@ -320,9 +324,9 @@ settings stay in the inspector. Print offers the shared [Validation ribbon](#val
 | Print Output / Preview | `print-previous-page` | Previous printed page | placed again | #446 |
 | Print Output / Preview | `print-next-page` | Next printed page | placed again | #446 |
 | Print Output / Preview | `print-inspector` | Print settings inspector | placed again | #443 |
-| Print Output / Preflight | `print-preflight` | Preflight | Unavailable: waits for the print engine; the tooltip and status name the issue | [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
+| Print Output / Preflight | `print-preflight` | Preflight | Lists what the current print holds and what could not be printed as stated; offers the report | [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
 | Print Output / Preflight | `print-diagnostics` | Conversion diagnostics | placed again | #461 |
-| Print Output / Preflight | `print-conversion-report` | Conversion report | Unavailable: waits for the print engine; the tooltip and status name the issue | [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
+| Print Output / Preflight | `print-conversion-report` | Conversion report | Saves the preflight of the current print as a text report | [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
 | Print Output / Preflight | `print-mark-links` | Mark PDF links | Stores the toggle in the project print profile; shown checked | [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
 | Print Output / Preflight | `print-advanced-pdf` | Advanced PDF settings | Opens the category in the Print inspector | [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
 
@@ -349,7 +353,7 @@ ribbon that is opened (Page Layout: page setup; Typography: fonts, paragraphs, C
 heuristics, structure, rules; Book Matter: cover, contents, running matter; Print Output: PDF, sheet, diagnostics)
 unless one of that ribbon's categories is listed already or the category is pinned. Edits are kept in the
 project's workspace state as a `.bpprint` profile file (`WorkspaceState.PrintProfile`); no book, draft or output
-changes, and the panel says that no print engine applies the values yet
+changes, and the panel says that the print of the revision is laid out with these settings
 ([#417](https://github.com/VasoliChatGPTOrg/BookProof/issues/417)).
 
 Ribbon commands bound to a setting in `PrintRibbons` edit it in a compact field, reveal and focus it, open its

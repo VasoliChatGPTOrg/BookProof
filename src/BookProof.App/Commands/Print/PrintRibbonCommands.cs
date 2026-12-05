@@ -18,7 +18,7 @@ internal sealed record PrintRibbonCommand( PrintRibbonBinding Binding, string Ti
     /// <summary>Why the command cannot run whatever the project holds: the part it waits for and the issue that builds it.</summary>
     public string? Waiting => Binding.Prerequisite switch
     {
-        PrintRibbonPrerequisite.Engine => UiText.Format( UiText.PrintCommandNeedsEngine, Title, Issue ),
+        PrintRibbonPrerequisite.Printer => UiText.Format( UiText.PrintCommandNeedsPrinter, Title, Issue ),
         PrintRibbonPrerequisite.Comparison => UiText.Format( UiText.PrintCommandNeedsComparison, Title, Issue ),
         _ => null
     };

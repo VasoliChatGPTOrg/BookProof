@@ -446,7 +446,7 @@ internal sealed class PrintSettingsPanel
     /// </summary>
     private void ShowStatus()
     {
-        Status.Text = UiText.Format( UiText.PrintSettingsStoredNotApplied, Profile.Name );
+        Status.Text = UiText.Format( UiText.PrintSettingsStored, Profile.Name );
         string[] fromBook = [ .. PrintSettingStatuses.StatedByBookCss( _bookStyle ).Select( PrintSettingText.Label ) ];
         BookStyle.Text = !_bookOpen ? UiText.PrintSettingsNoBook
             : fromBook.Length == 0 ? UiText.PrintSettingsBookCssNone

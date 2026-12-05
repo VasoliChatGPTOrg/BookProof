@@ -67,9 +67,7 @@ public sealed partial class StudioWindow
         }
 
         var session = Session;
-        var book = session.Project.After!;
-        var drafts = session.Buffers.Where( buffer => buffer.Modified ).Aggregate( 0, ( stamp, buffer ) => HashCode.Combine( stamp, buffer.Path, buffer.Revision ) );
-        var source = ( session, book, book.Resources.Revision, book.AllDocuments.Sum( document => document.Revision ), drafts, State.PrintProfile );
+        var source = PrintSourceStamp();
         if ( source == _printPreviewSource )
             return;
 
@@ -99,6 +97,16 @@ public sealed partial class StudioWindow
                 return;
             PrintPreview.Show( artifacts, profile );
         } );
+    }
+
+    /// <summary>What a print of the revision depends on, as it stands now: the book, its resources, documents and drafts, and the profile.</summary>
+    private ( EditingSession? Session, Book? Book, long Resources, long Documents, int Drafts, string? Profile ) PrintSourceStamp()
+    {
+        var session = Session;
+        if ( session.Project.After is not { } book )
+            return default;
+        var drafts = session.Buffers.Where( buffer => buffer.Modified ).Aggregate( 0, ( stamp, buffer ) => HashCode.Combine( stamp, buffer.Path, buffer.Revision ) );
+        return ( session, book, book.Resources.Revision, book.AllDocuments.Sum( document => document.Revision ), drafts, State.PrintProfile );
     }
 
     /// <summary>Changes what the preview shows; the profile, the book and the print stay as they are.</summary>

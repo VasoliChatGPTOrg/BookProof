@@ -29,5 +29,9 @@ internal interface IWorkspaceStorage
 
     Task WritePrintProfileAsync( PrintProfile profile, string path, IEnumerable<string?> protectedPaths );
 
+    Task WritePrintPdfAsync( ImmutableArray<byte> pdf, string path, IEnumerable<string?> protectedPaths );
+
+    Task WritePrintReportAsync( string report, string path, IEnumerable<string?> protectedPaths );
+
     Task WriteProofingDictionaryAsync( string path, string language, IReadOnlyList<ProofingTerm> entries, IEnumerable<string?> protectedPaths );
 }

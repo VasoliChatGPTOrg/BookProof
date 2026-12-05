@@ -13,6 +13,16 @@ internal sealed partial class GuiSuite
     private static bool PrintCommandChecked( StudioWindow studio, string id ) => studio.Commands[ id ].OfType<ToggleButton>().All( toggle => toggle.IsChecked == true )
         && studio.Commands[ id ].OfType<ToggleButton>().Any();
 
+    /// <summary>A revision of two chapters of that many paragraphs each, open in a window 1440 wide: several A5 pages.</summary>
+    private StudioWindow OpenPrintBook( int paragraphs )
+    {
+        string Chapter( string name ) => string.Concat( Enumerable.Range( 1, paragraphs ).Select( index => $"<p>{name} {index}: the quick brown fox jumps over the lazy dog and returns to the start of the line.</p>" ) );
+
+        var studio = OpenRevision( TwoChapterBook( Chapter( "First" ), Chapter( "Second" ) ) );
+        ResizeStudio( studio, 1440 );
+        return studio;
+    }
+
     // Issue #446 ("Use same immutable paginated and imposed artifacts for preview/output, independent logical/sheet view
     // and profile, thumbnail list actual count, page/sheet side navigation, range and zoom/actual size with calibrated
     // limitations; trim/media/bleed/hard margins and guides separate, warnings on impossible layout, no clipping. Test
@@ -22,11 +32,8 @@ internal sealed partial class GuiSuite
     private void PrintPreviewChecks() => Test( "The print preview shows every page and sheet side of the same print PDFs, steps and scales without clipping, draws separate guides and replaces stale prints",
         () =>
     {
-        // Two chapters of sixty paragraphs each: several A5 pages, enough for spreads, a grid and a booklet.
-        static string Chapter( string name ) => string.Concat( Enumerable.Range( 1, 60 ).Select( index => $"<p>{name} {index}: the quick brown fox jumps over the lazy dog and returns to the start of the line.</p>" ) );
-
-        var studio = OpenRevision( TwoChapterBook( Chapter( "First" ), Chapter( "Second" ) ) );
-        ResizeStudio( studio, 1440 );
+        // Sixty paragraphs a chapter: enough pages for spreads, a grid and a booklet.
+        var studio = OpenPrintBook( 60 );
         var revision = Snapshot( studio.Session.Project.After! );
         Execute( studio, "workspace-print" );
         studio.UpdateLayout();
