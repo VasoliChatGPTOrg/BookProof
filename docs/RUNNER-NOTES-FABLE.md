@@ -28,7 +28,7 @@ only if the remaining points ("Not done" in its section) are split into their ow
 | #471 Regression | `266c131` | Command matrix, its CI ratchet, the refused-command check. | Most of the audit. |
 | #440 Dictionary | `08b2af5`, `5933ff5` | StarDict reader, language-aware look-up, look-up command with dialog and imported dictionaries. | Reading popup, ribbon/context-menu placement, online look-up. |
 | #467 Research layout | `8c60a4f` | Read-only Used sources overview with citing places. | Docked Research pane, catalog search, item details, exact text selection. |
-| #439 Ink | `1d9c032`, next push | Core model; drawing and erasing on Design blocks with pen, pencil, marker and eraser tools. | Ribbon tools, custom color and width, margin canvas, touch/stylus and tablet evidence, orphan list. |
+| #439 Ink | `1d9c032`, next push | Core model; drawing and erasing on Design blocks with pen, pencil, marker and eraser tools. | Ribbon placement, custom color and width, margin canvas, touch/stylus and tablet evidence, orphan list. |
 
 ## 2026-12-05 — #439 Ink: anchored stroke model, eraser hit testing and undo (Core)
 
@@ -61,6 +61,8 @@ State: implemented and verified locally; **not closed** (no CI run; the points b
   preset (pressure from pen or touch, full pressure from a mouse) and selects or edits nothing; the eraser removes the
   whole stroke drawn last under the pointer. Each is one Undo step through `EditingSession.ChangeInk`. Orphaned
   strokes are kept in the project and not drawn.
+- The Annotations panel offers the four tools as icon buttons and shows the active one pressed (capture
+  `reading-ink-tools.png` inspected; pen and pencil share the same icon and differ by tooltip only).
 - GUI check `GuiSuite.ReadingInk.cs` with real headless pointer input: no ink without a tool, pen and marker drags,
   per-block rendering, eraser miss and hit, undo, save and reopen, orphan after a rewritten block, book bytes unchanged.
   Capture `reading-ink.png` inspected: blue pen line under the first paragraph, yellow marker behind the second.
@@ -68,7 +70,8 @@ State: implemented and verified locally; **not closed** (no CI run; the points b
 
 Not done from #439:
 
-- Ribbon placement of the tools in Annotations, custom color and width, brush presets the user can edit.
+- Ribbon placement of the tools (they are in the Annotations panel and command search), distinct pen and pencil
+  icons, custom color and width, brush presets the user can edit.
 - Ink in the margin between blocks or outside a block's box (points are clipped to the block's reach when stored, and
   drawing outside the block's bounds is not shown), ink on images and in paged or PDF views.
 - Touch and stylus evidence on a real device, pressure curves, palm rejection, draw versus scroll on touch.

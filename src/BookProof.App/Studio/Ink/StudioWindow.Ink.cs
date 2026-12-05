@@ -45,6 +45,25 @@ public sealed partial class StudioWindow
         }
     }
 
+    /// <summary>The ink tools as a row of icon buttons for the Annotations panel; the active tool is shown pressed.</summary>
+    private StackPanel InkToolControls()
+    {
+        var tools = ContentCommandControls( InkCommands.Select( entry => entry.Command ) );
+        ShowActiveInkTool();
+        return tools;
+    }
+
+    private void ShowActiveInkTool()
+    {
+        foreach ( var ( candidate, command ) in InkCommands )
+        {
+            foreach ( var control in Commands.GetValueOrDefault( command ) ?? [] )
+            {
+                control.Classes.Set( "studio-panel-shown", ActiveInkMode == candidate );
+            }
+        }
+    }
+
     /// <summary>Turns a mode on, or off when it is already on; while a mode is on the pointer draws or erases and selects nothing.</summary>
     private Task ToggleInkMode( InkMode mode )
     {
@@ -55,14 +74,7 @@ public sealed partial class StudioWindow
             block.TakesInk = ActiveInkMode is not null;
         }
 
-        foreach ( var ( candidate, command ) in InkCommands )
-        {
-            foreach ( var control in Commands.GetValueOrDefault( command ) ?? [] )
-            {
-                control.Classes.Set( "studio-panel-shown", ActiveInkMode == candidate );
-            }
-        }
-
+        ShowActiveInkTool();
         GlobalStatus.Text = ActiveInkMode switch
         {
             null => UiText.InkModeOff,

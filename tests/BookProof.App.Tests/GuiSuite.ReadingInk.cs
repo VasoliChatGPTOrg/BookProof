@@ -60,6 +60,14 @@ internal sealed partial class GuiSuite
         Check( Blocks() is [ { Strokes.Count: 1, StrokesDrawn: 1 }, { Strokes.Count: 1, StrokesDrawn: 1 } ], "Design did not draw each stroke on its own block" );
         SaveCapture( studio, "reading-ink.png" );
 
+        // The Annotations panel offers the tools and shows the active one pressed.
+        Execute( studio, "panel-annotations" );
+        Button[] Tools( string id ) => [ .. studio.Commands[ id ].OfType<Button>() ];
+        Check( Tools( "ink-marker" ) is [ var marker, .. ] && marker.Classes.Contains( "studio-panel-shown" ) && Tools( "ink-pen" ).All( tool => !tool.Classes.Contains( "studio-panel-shown" ) )
+            && Tools( "ink-eraser" ).Length > 0 && Tools( "ink-pencil" ).Length > 0,
+            "The Annotations panel does not offer the ink tools with the active one pressed" );
+        SaveCapture( studio, "reading-ink-tools.png" );
+
         // The eraser takes the whole stroke under it and nothing elsewhere.
         Execute( studio, "ink-eraser" );
         Drag( Blocks()[ 0 ], ( 0.5, 0.15 ) );

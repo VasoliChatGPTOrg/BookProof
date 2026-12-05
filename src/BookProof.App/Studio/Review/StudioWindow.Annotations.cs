@@ -190,7 +190,8 @@ public sealed partial class StudioWindow
                 Cmd( "annotation-go", UiText.RibbonGoToAnnotation, "next" ),
                 Cmd( "annotation-edit", UiText.RibbonEditAnnotation, "edit" ),
                 Cmd( "annotation-remove", UiText.RibbonRemoveAnnotation, "trash" ),
-                Cmd( "annotations-show", UiText.RibbonShowAnnotations, "eye" )
+                Cmd( "annotations-show", UiText.RibbonShowAnnotations, "eye" ),
+                InkToolControls()
             }
         };
     }
