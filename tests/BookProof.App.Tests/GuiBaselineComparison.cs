@@ -18,6 +18,11 @@ internal static class GuiBaselineComparison
     /// <summary>The share of differing pixels a capture may have and still match its baseline.</summary>
     private const double DifferingPixelLimit = 0.001;
 
+    // Scan 64-pixel squares at half-square intervals so changes can span cell boundaries.
+    private const int RegionStride = 32;
+    private const int RegionSize = 2 * RegionStride;
+    private const int RegionDifferingPixelLimit = RegionSize * RegionSize / 20;
+
     private static readonly SKColor DifferenceMark = new( 255, 0, 255 );
     private static readonly JsonSerializerOptions Indented = new()
     {
@@ -90,6 +95,10 @@ internal static class GuiBaselineComparison
 
         var marked = new SKBitmap( expected.Width, expected.Height );
         var differing = 0;
+        var cellColumns = ( expected.Width + RegionStride - 1 ) / RegionStride;
+        var cellRows = ( expected.Height + RegionStride - 1 ) / RegionStride;
+        // The extra row and column represent the empty pixels beyond the bottom and right edges.
+        var cells = new int[ cellRows + 1, cellColumns + 1 ];
         for ( var y = 0; y < expected.Height; y ++ )
         {
             for ( var x = 0; x < expected.Width; x ++ )
@@ -98,19 +107,52 @@ internal static class GuiBaselineComparison
                 var after = actual.GetPixel( x, y );
                 var changed = Math.Abs( before.Red - after.Red ) > ChannelTolerance || Math.Abs( before.Green - after.Green ) > ChannelTolerance ||
                     Math.Abs( before.Blue - after.Blue ) > ChannelTolerance || Math.Abs( before.Alpha - after.Alpha ) > ChannelTolerance;
-                differing += changed ? 1 : 0;
+                if ( changed )
+                {
+                    differing ++;
+                    cells[ y / RegionStride, x / RegionStride ] ++;
+                }
                 marked.SetPixel( x, y, changed ? DifferenceMark : Faded( before ) );
             }
         }
 
         var share = ( double ) differing / ( expected.Width * expected.Height );
-        if ( share <= DifferingPixelLimit )
+        var region = LargestRegion( cells );
+        if ( share <= DifferingPixelLimit && region.Count <= RegionDifferingPixelLimit )
         {
             marked.Dispose();
             return new( name, "match", differing, share, null );
         }
         difference = marked;
+        if ( share <= DifferingPixelLimit )
+        {
+            var width = Math.Min( RegionSize, expected.Width - region.X );
+            var height = Math.Min( RegionSize, expected.Height - region.Y );
+            return new( name,
+                "region",
+                differing,
+                share,
+                $"{region.Count} pixels differ beyond the channel tolerance of {ChannelTolerance} in the {width}x{height} region at ({region.X}, {region.Y}). The region allows {RegionDifferingPixelLimit}." );
+        }
         return new( name, "pixels", differing, share, $"{differing} pixels ({share:P2}) differ beyond the tolerance of {ChannelTolerance} per channel." );
+    }
+
+    private static ( int X, int Y, int Count ) LargestRegion( int[ , ] cells )
+    {
+        ( int X, int Y, int Count ) largest = default;
+        for ( var row = 0; row < cells.GetLength( 0 ) - 1; row ++ )
+        {
+            for ( var column = 0; column < cells.GetLength( 1 ) - 1; column ++ )
+            {
+                var count = cells[ row, column ] + cells[ row, column + 1 ] + cells[ row + 1, column ] + cells[ row + 1, column + 1 ];
+                if ( count > largest.Count )
+                {
+                    largest = ( column * RegionStride, row * RegionStride, count );
+                }
+            }
+        }
+
+        return largest;
     }
 
     private static SKColor Faded( SKColor color )
@@ -127,6 +169,8 @@ internal static class GuiBaselineComparison
             [ "skipped" ] = skipped,
             [ "channelTolerance" ] = ChannelTolerance,
             [ "differingPixelLimit" ] = DifferingPixelLimit,
+            [ "regionSize" ] = RegionSize,
+            [ "regionDifferingPixelLimit" ] = RegionDifferingPixelLimit,
             [ "results" ] = new JsonArray( [ .. results.Select( result => ( JsonNode ) new JsonObject
             {
                 [ "name" ] = result.Name,

@@ -66,24 +66,18 @@ internal sealed partial class GuiSuite
             fixture.Close();
         } );
 
+        // Issue #399 (be802d7a): tolerate minor rendering noise and report frame changes without rewriting a baseline.
         Test( "Baseline comparison accepts rendering noise, reports a changed region with a marked difference image and rejects a resized frame",
             () =>
         {
-            SkiaSharp.SKBitmap Frame( int width, int height )
-            {
-                var frame = new SkiaSharp.SKBitmap( width, height );
-                frame.Erase( SkiaSharp.SKColors.White );
-                return frame;
-            }
-
-            using var expected = Frame( 100, 100 );
-            using var noisy = Frame( 100, 100 );
+            using var expected = WhiteFrame( 100, 100 );
+            using var noisy = WhiteFrame( 100, 100 );
             noisy.SetPixel( 5, 5, new( 240, 240, 240 ) );
             noisy.SetPixel( 6, 5, SkiaSharp.SKColors.Black );
             var accepted = GuiBaselineComparison.Compare( "noise", expected, noisy, out var none );
             Check( accepted.Status == "match" && accepted.DifferingPixels == 1 && none is null, "Noise below both tolerances failed the comparison" );
 
-            using var moved = Frame( 100, 100 );
+            using var moved = WhiteFrame( 100, 100 );
             for ( var x = 20; x < 40; x ++ )
             {
                 moved.SetPixel( x, 50, SkiaSharp.SKColors.Black );
@@ -96,8 +90,38 @@ internal sealed partial class GuiSuite
                     "The difference image does not mark exactly the changed pixels" );
             }
 
-            using var resized = Frame( 120, 100 );
+            using var resized = WhiteFrame( 120, 100 );
             Check( GuiBaselineComparison.Compare( "resized", expected, resized, out _ ).Status == "size", "A resized frame matched its baseline" );
+        } );
+
+        // Issue #526 (TD-69): a visible ribbon change can fit within the full-window tolerance. The same
+        // number of isolated pixels remains acceptable, and a change can cross both region boundaries.
+        Test( "Baseline comparison finds localized changes even below the full-window pixel limit",
+            () =>
+        {
+            using var expected = WhiteFrame( 512, 512 );
+            using var isolated = WhiteFrame( 512, 512 );
+            using var clustered = WhiteFrame( 512, 512 );
+            for ( var y = 0; y < 15; y ++ )
+            {
+                for ( var x = 0; x < 15; x ++ )
+                {
+                    isolated.SetPixel( x * 32, y * 32, SkiaSharp.SKColors.Black );
+                    clustered.SetPixel( 57 + x, 57 + y, SkiaSharp.SKColors.Black );
+                }
+            }
+
+            var dispersed = GuiBaselineComparison.Compare( "isolated", expected, isolated, out var noDifference );
+            Check( dispersed.Status == "match" && dispersed.DifferingPixels == 225 && noDifference is null,
+                "Isolated pixels within the full-window limit failed the comparison" );
+
+            var change = GuiBaselineComparison.Compare( "clustered", expected, clustered, out var difference );
+            using ( difference )
+            {
+                Check( change.Status == "region" && change.DifferingPixels == dispersed.DifferingPixels && change.DifferingShare == dispersed.DifferingShare
+                    && change.Detail?.Contains( "225 pixels", StringComparison.Ordinal ) == true && difference is not null,
+                    "A localized change crossing region boundaries matched its baseline" );
+            }
         } );
 
         Test( "Every ribbon tab, the comparison workspace and the style editor expose no clipped or unnamed controls",
@@ -138,5 +162,12 @@ internal sealed partial class GuiSuite
             Check( Preserved( studio.Session.Project.After!, initial ) );
             studio.CloseTestSession();
         } );
+    }
+
+    private static SkiaSharp.SKBitmap WhiteFrame( int width, int height )
+    {
+        var frame = new SkiaSharp.SKBitmap( width, height );
+        frame.Erase( SkiaSharp.SKColors.White );
+        return frame;
     }
 }

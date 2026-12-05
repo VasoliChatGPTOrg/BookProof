@@ -61,10 +61,10 @@ clipped command and an unlabeled input and accepts scrolled content.
 
 `python3 scripts/capture_gui.py --compare` compares the captures with the approved baselines in
 `tests/BookProof.App.Tests/Baselines/<platform>/`. A pixel differs when a channel moves by more than
-24; a capture matches when at most 0.1 % of its pixels differ. A mismatch never rewrites a baseline:
-it writes `<name>.actual.png`, `<name>.expected.png`, `<name>.diff.png` (changed pixels in magenta)
-and `comparison.json` to `artifacts/gui-differences/`, and the test job publishes them as the
-`gui-differences` artifact.
+24. A capture matches when at most 0.1% of its pixels differ and no 64 × 64 region contains more
+than 204 differing pixels. Regions overlap by 32 pixels to detect localized changes across their
+boundaries. On a mismatch, the test job publishes the actual, expected and magenta-marked difference
+images along with `comparison.json` as the `gui-differences` artifact.
 
 A baseline changes only after a person has reviewed the new capture:
 `python3 scripts/capture_gui.py --approve <name> [<name> ...]`, committed with the change that caused
