@@ -1,0 +1,107 @@
+namespace Vipl.BookProof.Core;
+
+/// <summary>A rectangle on a page or a sheet, in micrometres from the top-left corner.</summary>
+public readonly record struct PrintBox( long Left, long Top, long Width, long Height )
+{
+    public long Right => Left + Width;
+
+    public long Bottom => Top + Height;
+
+    public bool IsEmpty => Width <= 0 || Height <= 0;
+
+    /// <summary>The box with each edge moved inwards by its own length; a negative length moves the edge outwards.</summary>
+    public PrintBox Inset( long left, long top, long right, long bottom ) => new( Left + left, Top + top, Width - left - right, Height - top - bottom );
+
+    /// <summary>The box as it lies after a half turn of the area of the given size it stands on.</summary>
+    public PrintBox Turned( long areaWidth, long areaHeight ) => new( areaWidth - Right, areaHeight - Bottom, Width, Height );
+
+    public bool Contains( PrintBox other ) => other.Left >= Left && other.Top >= Top && other.Right <= Right && other.Bottom <= Bottom;
+}
+
+/// <summary>Why the guides of a page or a side show a layout that cannot be printed as stated.</summary>
+public enum PrintGuideProblem
+{
+    /// <summary>The margins leave no area for the text.</summary>
+    TextAreaIsEmpty,
+
+    /// <summary>A page with its bleed reaches outside the printable area of the sheet.</summary>
+    PageOutsidePrintableArea,
+
+    /// <summary>The hard margins leave no printable area on the sheet.</summary>
+    PrintableAreaIsEmpty
+}
+
+/// <summary>
+/// The guides of one page (#446), each a separate box: the trim (the page itself), the bleed around it and the text area
+/// inside its margins. The margins are the profile's; where the profile lets the book's own page margins decide, the
+/// text of the layout may stand elsewhere, which <see cref="BookMarginsMayDiffer"/> says.
+/// </summary>
+public sealed record PrintPageGuides( PrintBox Trim, PrintBox Bleed, PrintBox Text, bool BookMarginsMayDiffer, ImmutableArray<PrintGuideProblem> Problems );
+
+/// <summary>A page as it stands on a side of a sheet: its position in the book, or null for a blank, its trim and its bleed.</summary>
+public sealed record PrintPlacedPage( int? Page, PrintBox Trim, PrintBox Bleed );
+
+/// <summary>
+/// The guides of one side of a sheet (#446), each a separate box: the media (the sheet), the area a printer can print
+/// inside its hard margins, and the trim and bleed of every page on the side as the side is printed, turned where the
+/// plan turns it.
+/// </summary>
+public sealed record PrintSheetGuides( PrintBox Media, PrintBox Printable, ImmutableArray<PrintPlacedPage> Pages, ImmutableArray<PrintGuideProblem> Problems );
+
+/// <summary>Works out the guides the print preview draws from the profile and the plan of the sheets; it reads and never clamps.</summary>
+public static class PrintPreviewGuides
+{
+    private const string DocumentMarginsKey = "docMargins";
+
+    /// <param name="profile">The print profile.</param>
+    /// <param name="pageIndex">The zero-based page; the first page and every second one after it take the odd margins.</param>
+    /// <param name="pageWidthMicrometers">The width of the page in the layout.</param>
+    /// <param name="pageHeightMicrometers">The height of the page in the layout.</param>
+    public static PrintPageGuides ForPage( PrintProfile profile, int pageIndex, long pageWidthMicrometers, long pageHeightMicrometers )
+    {
+        ArgumentNullException.ThrowIfNull( profile );
+        var margins = PrintMargins.ForPage( PrintMargins.Preset( profile ) ?? PrintMargins.Default, profile, pageIndex % 2 == 0 );
+        var bleed = PrintImpositionSettings.Read( profile ).BleedMicrometers;
+        var trim = new PrintBox( 0, 0, pageWidthMicrometers, pageHeightMicrometers );
+        var text = trim.Inset( margins.Left, margins.Top, margins.Right, margins.Bottom );
+        return new( trim,
+            trim.Inset( - bleed, - bleed, - bleed, - bleed ),
+            text,
+            PrintProfiles.Value( profile, DocumentMarginsKey ).Flag,
+            text.IsEmpty ? [ PrintGuideProblem.TextAreaIsEmpty ] : [] );
+    }
+
+    /// <param name="plan">The plan of the sheets.</param>
+    /// <param name="side">The zero-based side, in printing order.</param>
+    /// <param name="pageWidthMicrometers">The width of a page in the layout.</param>
+    /// <param name="pageHeightMicrometers">The height of a page in the layout.</param>
+    public static PrintSheetGuides ForSide( PrintImpositionPlan plan, int side, long pageWidthMicrometers, long pageHeightMicrometers )
+    {
+        ArgumentNullException.ThrowIfNull( plan );
+        var settings = plan.Settings;
+        var shown = plan.Sides[ side ];
+        var media = new PrintBox( 0, 0, settings.SheetWidthMicrometers, settings.SheetHeightMicrometers );
+        var hard = settings.HardMarginMicrometers;
+        var printable = media.Inset( hard, hard, hard, hard );
+        var bleed = settings.BleedMicrometers;
+        PrintBox AsPrinted( PrintBox box ) => shown.Rotated ? box.Turned( media.Width, media.Height ) : box;
+
+        var pages = shown.Pages.Select( ( page, position ) =>
+        {
+            var place = plan.Place( shown, position, pageWidthMicrometers, pageHeightMicrometers );
+            var trim = new PrintBox( place.LeftMicrometers, place.TopMicrometers, pageWidthMicrometers, pageHeightMicrometers );
+            return new PrintPlacedPage( page, AsPrinted( trim ), AsPrinted( trim.Inset( - bleed, - bleed, - bleed, - bleed ) ) );
+        } ).ToImmutableArray();
+        var problems = ImmutableArray.CreateBuilder<PrintGuideProblem>();
+        if ( printable.IsEmpty )
+        {
+            problems.Add( PrintGuideProblem.PrintableAreaIsEmpty );
+        }
+        else if ( pages.Any( page => !printable.Contains( page.Bleed ) ) )
+        {
+            problems.Add( PrintGuideProblem.PageOutsidePrintableArea );
+        }
+
+        return new( media, printable, pages, problems.ToImmutable() );
+    }
+}
