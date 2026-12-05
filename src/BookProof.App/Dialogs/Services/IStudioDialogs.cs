@@ -34,6 +34,9 @@ internal interface IStudioDialogs
 
     Task<StyleUse?> StyleUsageAsync( Window owner, string title, IReadOnlyList<StyleUsageEntry> usage, string? selectedStyleId );
 
+    /// <summary>Shows the classes of the book; the result is the rule or use to open, or null.</summary>
+    Task<StyleInventoryChoice?> StyleInventoryAsync( Window owner, StyleInventoryRequest request );
+
     Task<UnusedStyleRemoval?> UnusedStylesAsync( Window owner, UnusedStyles unused );
 
     Task<BookCoverChoice?> BookCoverAsync( Window owner, BookCoverState state );

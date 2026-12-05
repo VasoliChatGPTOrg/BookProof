@@ -12,6 +12,7 @@ public sealed partial class StudioWindow
     private const string DuplicateStyleCommand = "duplicate-style";
     private const string DeleteStyleCommand = "delete-style";
     private const string StyleUsageCommand = "style-usage";
+    private const string StyleInventoryCommand = "style-inventory";
     private const string RenameStyleCommand = "rename-style";
     private const string RenameStylePrefix = RenameStyleCommand + ":";
     private const string ModifyStylePrefix = ModifyStyleCommand + ":";
@@ -379,6 +380,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( StyleUsageCommand, ShowStyleUsageAsync, RevisionUnavailable );
         _commandRouter.Register( "remove-unused-styles", RemoveUnusedStylesAsync, RevisionUnavailable );
         _commandRouter.Register( "find-style-instances", FindStyleInstancesAsync, RevisionUnavailable );
+        _commandRouter.Register( StyleInventoryCommand, ShowStyleInventoryAsync, RevisionUnavailable );
         _commandRouter.Register( "replace-style", ReplaceStyleAsync, RevisionUnavailable );
         _commandRouter.Register( "merge-styles", MergeStylesAsync, RevisionUnavailable );
         _commandRouter.Register( "import-styles", ImportStylesAsync, RevisionUnavailable );
@@ -408,6 +410,39 @@ public sealed partial class StudioWindow
         var selected = usage.FirstOrDefault( entry => entry.Style.Id == _selectedStyleId ) ?? throw new BookOperationRefusedException( Core.Localization.ErrorText.TheNamedStyleNoLongerExists );
         return Dialogs.StyleUsageAsync( this, UiText.Format( UiText.StyleInstancesTitle, BookStyles.DisplayName( selected.Style ) ), [ selected ], selected.Style.Id );
     } );
+
+    /// <summary>
+    /// Lists every class of the book with its rules, uses and effect (#466), read from the live sources, and opens the
+    /// rule or use that was chosen. A place is only opened in the source it was found in: a document or stylesheet that
+    /// changed meanwhile, or a stylesheet with a draft, is not navigated.
+    /// </summary>
+    private async Task ShowStyleInventoryAsync()
+    {
+        var session = Session;
+        var book = session.Project.After!;
+        var sources = new Dictionary<string, string>( StringComparer.Ordinal );
+        string Source( string path ) => sources.TryGetValue( path, out var known ) ? known : sources[ path ] = LiveRevisionSource( book, path );
+
+        var selected = BookStyles.Catalog( book ).FirstOrDefault( style => style.Id == _selectedStyleId )?.ClassName;
+        var choice = await Dialogs.StyleInventoryAsync( this, new( StyleInventory.Read( book, Source ), name => StyleInventory.Effect( book, name, Source ), selected ) );
+        if ( choice is null )
+            return;
+        var document = book.FindDocument( choice.Resource ) is not null;
+        var current = !_closed && ReferenceEquals( Session, session ) && ReferenceEquals( book, session.Project.After )
+            && ( document ? LiveRevisionSource( book, choice.Resource ) == Source( choice.Resource ) : book.Resources.ContainsKey( choice.Resource ) && session.FindBuffer( BookSide.Revision, choice.Resource ) is not { Modified: true } );
+        if ( !current )
+        {
+            GlobalStatus.Text = UiText.StyleUsageContextChanged;
+            return;
+        }
+
+        await OpenExplorerLocationAsync( new DocumentLocation( BookSide.Revision, choice.Resource )
+        {
+            SourceOffset = choice.SourceOffset,
+            BlockIndex = choice.BlockIndex
+        } );
+        GlobalStatus.Text = UiText.Format( UiText.StyleInventoryOpened, choice.Resource );
+    }
 
     /// <summary>
     /// Locates the style uses in the live sources, lets the user choose one and opens it in place, keeping any draft. The

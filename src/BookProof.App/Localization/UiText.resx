@@ -10497,4 +10497,67 @@ Suggestion: {4}</value>
   <data name="CloseDialog" xml:space="preserve">
     <value>Close</value>
   </data>
+  <data name="StyleInventoryCommandTitle" xml:space="preserve">
+    <value>Class inventory</value>
+  </data>
+  <data name="StyleInventoryTitle" xml:space="preserve">
+    <value>Classes of the book</value>
+  </data>
+  <data name="StyleInventoryHelp" xml:space="preserve">
+    <value>Every class of the book: the rules that define it and where they stand, how often it is used, and what it does at its first use. Nothing is changed here.</value>
+  </data>
+  <data name="StyleInventoryClasses" xml:space="preserve">
+    <value>Classes</value>
+  </data>
+  <data name="StyleInventoryRules" xml:space="preserve">
+    <value>Rules that name the class</value>
+  </data>
+  <data name="StyleInventoryEffect" xml:space="preserve">
+    <value>Effect at the first use</value>
+  </data>
+  <data name="StyleInventoryRow" xml:space="preserve">
+    <value>{0} · .{1} · uses: {2} · documents: {3}</value>
+  </data>
+  <data name="StyleOriginNamed" xml:space="preserve">
+    <value>Named style</value>
+  </data>
+  <data name="StyleOriginGenerated" xml:space="preserve">
+    <value>Direct formatting</value>
+  </data>
+  <data name="StyleOriginAuthor" xml:space="preserve">
+    <value>Book CSS</value>
+  </data>
+  <data name="StyleOriginUndefined" xml:space="preserve">
+    <value>Not defined</value>
+  </data>
+  <data name="StyleInventoryRule" xml:space="preserve">
+    <value>{0} · {1}:{2}</value>
+  </data>
+  <data name="StyleInventoryRuleConditional" xml:space="preserve">
+    <value>{0} · {1}:{2} · inside {3}</value>
+  </data>
+  <data name="StyleInventoryProperty" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3}:{4}</value>
+  </data>
+  <data name="StyleInventoryEffectAt" xml:space="preserve">
+    <value>Effect at the first use: {0}</value>
+  </data>
+  <data name="StyleInventoryNoRules" xml:space="preserve">
+    <value>No stylesheet of the book defines this class.</value>
+  </data>
+  <data name="StyleInventoryNoUse" xml:space="preserve">
+    <value>No element carries this class, so it has no effect to show.</value>
+  </data>
+  <data name="StyleInventoryEmpty" xml:space="preserve">
+    <value>The book has no classes.</value>
+  </data>
+  <data name="StyleInventoryOpenRule" xml:space="preserve">
+    <value>Open rule</value>
+  </data>
+  <data name="StyleInventoryGoToUse" xml:space="preserve">
+    <value>Go to first use</value>
+  </data>
+  <data name="StyleInventoryOpened" xml:space="preserve">
+    <value>Opened {0} from the class inventory.</value>
+  </data>
 </root>

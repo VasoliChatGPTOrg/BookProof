@@ -118,6 +118,7 @@ The heading menu left the Home ribbon; headings remain in the block selector and
 | Style gallery / Cards, paging, expand | `select-style:*` | Editable | `StudioWindow.Galleries` | Implemented |
 | Definitions / New style, Duplicate, Rename | `new-style`, `duplicate-style`, `rename-style` | Book | `StudioWindow.AuthoringRibbon` | Implemented |
 | Definitions / Modify, Find instances, Delete | `modify-style`, `find-style-instances`, `delete-style` | Book | `StudioWindow.AuthoringRibbon` | Implemented |
+| Definitions / Style actions menu: Class inventory (V17 Styles catalog) | `style-inventory` | Book | `StudioWindow.Styles`, `Core/Editing/StyleInventory` | Implemented [#466](https://github.com/VasoliChatGPTOrg/BookProof/issues/466) |
 | Optimization / Optimize styles, Merge similar, Replace, Remove unused, Style usage | `optimize-styles`, `merge-styles`, `replace-style`, `remove-unused-styles`, `style-usage` | Book | `StudioWindow.AuthoringRibbon` | Implemented |
 | Library / Import, Export | `import-styles`, `export-styles` | Book | `StudioWindow.AuthoringRibbon` | Implemented |
 

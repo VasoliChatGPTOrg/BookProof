@@ -11,6 +11,10 @@ internal sealed partial class DirectStylesheet( string path, DirectStyleCatalog 
     private const string Header = "/* BookProof direct formatting v1\n";
     private const string StylesheetStem = "Styles/bookproof-overrides";
     private const string ClassNamespacePrefix = "bp-d-";
+
+    /// <summary>Whether a class is one this stylesheet generates for direct formatting.</summary>
+    internal static bool OwnsClass( string className ) => className.StartsWith( ClassNamespacePrefix, StringComparison.Ordinal );
+
     private const int NamespaceIdLength = 8;
     private static readonly byte[] HeaderBytes = Encoding.UTF8.GetBytes( Header );
 

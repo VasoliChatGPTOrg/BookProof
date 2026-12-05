@@ -197,6 +197,7 @@ internal sealed partial class GuiSuite : IDisposable
         MovedFootnoteChecks();
         OcrDifferenceChecks();
         StylesPanelChecks();
+        StyleInventoryChecks();
         BreakChecks();
         SkippedChangeChecks();
         SourceRemovalChecks();

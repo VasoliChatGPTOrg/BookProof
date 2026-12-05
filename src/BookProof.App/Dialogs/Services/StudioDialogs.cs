@@ -52,6 +52,8 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
     public Task<StyleUse?> StyleUsageAsync( Window owner, string title, IReadOnlyList<StyleUsageEntry> usage, string? selectedStyleId )
         => new StyleUsageDialog( title, usage, selectedStyleId ).ShowDialog<StyleUse?>( owner );
 
+    public Task<StyleInventoryChoice?> StyleInventoryAsync( Window owner, StyleInventoryRequest request ) => new StyleInventoryDialog( request ).ShowDialog<StyleInventoryChoice?>( owner );
+
     public Task<UnusedStyleRemoval?> UnusedStylesAsync( Window owner, UnusedStyles unused ) => new UnusedStylesDialog( unused ).ShowDialog<UnusedStyleRemoval?>( owner );
 
     public Task<ImmutableArray<ManifestItem>?> ManifestAsync( Window owner, ManifestForm form ) => new ManifestDialog( form ).ShowDialog<ImmutableArray<ManifestItem>?>( owner );

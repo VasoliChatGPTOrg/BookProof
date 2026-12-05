@@ -10497,4 +10497,67 @@ Predlog: {4}</value>
   <data name="CloseDialog" xml:space="preserve">
     <value>Zatvori</value>
   </data>
+  <data name="StyleInventoryCommandTitle" xml:space="preserve">
+    <value>Popis klasa</value>
+  </data>
+  <data name="StyleInventoryTitle" xml:space="preserve">
+    <value>Klase knjige</value>
+  </data>
+  <data name="StyleInventoryHelp" xml:space="preserve">
+    <value>Svaka klasa knjige: pravila koja je definišu i gde se nalaze, koliko se često koristi i šta radi na prvom mestu upotrebe. Ovde se ništa ne menja.</value>
+  </data>
+  <data name="StyleInventoryClasses" xml:space="preserve">
+    <value>Klase</value>
+  </data>
+  <data name="StyleInventoryRules" xml:space="preserve">
+    <value>Pravila koja navode klasu</value>
+  </data>
+  <data name="StyleInventoryEffect" xml:space="preserve">
+    <value>Dejstvo na prvom mestu upotrebe</value>
+  </data>
+  <data name="StyleInventoryRow" xml:space="preserve">
+    <value>{0} · .{1} · upotreba: {2} · dokumenata: {3}</value>
+  </data>
+  <data name="StyleOriginNamed" xml:space="preserve">
+    <value>Imenovani stil</value>
+  </data>
+  <data name="StyleOriginGenerated" xml:space="preserve">
+    <value>Neposredno oblikovanje</value>
+  </data>
+  <data name="StyleOriginAuthor" xml:space="preserve">
+    <value>CSS knjige</value>
+  </data>
+  <data name="StyleOriginUndefined" xml:space="preserve">
+    <value>Nije definisana</value>
+  </data>
+  <data name="StyleInventoryRule" xml:space="preserve">
+    <value>{0} · {1}:{2}</value>
+  </data>
+  <data name="StyleInventoryRuleConditional" xml:space="preserve">
+    <value>{0} · {1}:{2} · unutar {3}</value>
+  </data>
+  <data name="StyleInventoryProperty" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3}:{4}</value>
+  </data>
+  <data name="StyleInventoryEffectAt" xml:space="preserve">
+    <value>Dejstvo na prvom mestu upotrebe: {0}</value>
+  </data>
+  <data name="StyleInventoryNoRules" xml:space="preserve">
+    <value>Nijedan stilski list knjige ne definiše ovu klasu.</value>
+  </data>
+  <data name="StyleInventoryNoUse" xml:space="preserve">
+    <value>Nijedan element ne nosi ovu klasu, pa nema dejstva za prikaz.</value>
+  </data>
+  <data name="StyleInventoryEmpty" xml:space="preserve">
+    <value>Knjiga nema klasa.</value>
+  </data>
+  <data name="StyleInventoryOpenRule" xml:space="preserve">
+    <value>Otvori pravilo</value>
+  </data>
+  <data name="StyleInventoryGoToUse" xml:space="preserve">
+    <value>Idi na prvu upotrebu</value>
+  </data>
+  <data name="StyleInventoryOpened" xml:space="preserve">
+    <value>Otvoreno: {0}, iz popisa klasa.</value>
+  </data>
 </root>

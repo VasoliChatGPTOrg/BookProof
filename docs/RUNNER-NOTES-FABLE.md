@@ -12,6 +12,46 @@ Issues taken by this runner carry the `runner: fable` label and no assignee. New
 - `native-desktop` and `avalonia-devtools` are unavailable in the cloud container (`scripts/preflight.py --task gui`);
   GUI evidence is the headless suite and `scripts/capture_gui.py`.
 
+## 2026-12-05 — #466 Style catalog: class inventory with rules, uses and effect
+
+State: the missing parts of the catalog implemented and verified locally; **not closed** (no CI run; a person approves
+the dialog; the points below are open). #466 labelled `runner: fable`.
+
+What already existed and was not rebuilt: the Styles panel and gallery over the real document with live hover preview,
+style usage and Find instances, rename/replace/merge/remove unused through the session's transactions, and the
+Inspector's CSS cascade for the selected element (`CssInspection`).
+
+What this adds:
+
+- Core `StyleInventory` (`src/BookProof.Core/Editing/StyleInventory/`): `Read( book, sourceOf )` lists every class of
+  the book once, as named style (a style the user named here), generated (direct formatting, `bp-d-…`), author
+  (defined by the book's CSS) or undefined (carried by elements, defined nowhere), with the catalog style where the
+  catalog offers one, every rule that names the class (selector, stylesheet or document, offset, line, the condition
+  of an enclosing group such as `@media print`, declarations), its use count and the documents that use it.
+  `Effect( book, className, sourceOf )` is the cascade at the class's first use: computed value, winning declaration,
+  overridden ones and the ancestor of an inherited value. Both follow valid drafts and change nothing. They read the
+  book's stylesheets and documents only, so print-profile CSS and display styles never appear.
+- `CssRules.Located` now owns finding a rule's place in stylesheet text; `CssInspection` uses it (behaviour unchanged).
+- App: command `style-inventory` ("Class inventory", in the Styles ribbon's style actions menu and the command search)
+  opens `StyleInventoryDialog`: classes with origin and uses, the rules of the chosen class, its effect, Open rule and
+  Go to first use. A place is opened only in the source it was found in; a changed document, or a stylesheet with a
+  draft, is refused with the existing "context changed" status.
+
+Tests: `CoreSuite.StyleInventory.cs` (2 checks: two stylesheets, an embedded style element, a media group, an
+attribute selector that names no class, an unparsable declaration, drafts, a saved named style, a generated class, a
+print profile with extra CSS; Core suite 596 passed) and `GuiSuite.StyleInventory.cs` (request from the live draft,
+rule and use navigation, stale place refused, native dialog with capture `style-inventory-dialog`, book, draft and
+history unchanged). GUI checks with "style" in the name: 42 passed.
+
+Open points:
+
+- The catalog reads the author's class rules as catalog styles, so "named" here means a style the user created in the
+  application; an author class keeps the origin "Book CSS" even though the gallery offers it as a style.
+- Rules inside a conditional group are listed at the group's line, not their own.
+- Stylesheets are read as committed; a stylesheet draft is not inventoried and blocks navigation into that stylesheet.
+- No editing from the inventory (the existing style commands do that) and no separate Styles workspace surface: the
+  dialog is reached from the Styles ribbon. Whether V17 wants it docked as a panel is a design decision.
+
 ## 2026-12-05 — #418 Export PDF, with the preflight and report of #461
 
 State: Export PDF, Preflight and Conversion report implemented and verified locally; **not closed** (no CI run; native
@@ -691,3 +731,5 @@ Local verification (commit recorded in the git log entry that adds this section)
 - 2026-12-05, commit `3f59a5c` (#462, #469 and #446 included): complete run, 679 GUI checks passed, 1 failed: "Generated
   application configuration binding gives every embedded setting to its option", caused by the new `Print` option
   group of #446 and fixed in the next commit (see the #418 entry); that check and the 14 print checks pass there.
+- 2026-12-05, commit `f9d4f88` (#418 and #461 output included): complete run, 681 GUI checks passed, 0 failed. The #466
+  commit after it was verified with the Core suite and the 42 style GUI checks.
