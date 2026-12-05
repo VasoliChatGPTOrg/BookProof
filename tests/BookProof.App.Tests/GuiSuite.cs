@@ -200,6 +200,7 @@ internal sealed partial class GuiSuite : IDisposable
         StyleInventoryChecks();
         PublicationReadinessChecks();
         StructureOverviewChecks();
+        CommandMatrixChecks();
         BreakChecks();
         SkippedChangeChecks();
         SourceRemovalChecks();
@@ -295,6 +296,16 @@ internal sealed partial class GuiSuite : IDisposable
         {
             Pump( studio.ExecuteAsync( command ) );
         }
+    }
+
+    /// <summary>Drafts a paragraph at the end of the Revision's book.xhtml in the source editor; returns the buffer, its draft and the committed book's bytes.</summary>
+    private static ( SourceBuffer Buffer, string Draft, Dictionary<string, byte[]> Baseline ) DraftParagraph( StudioWindow studio, string text )
+    {
+        Execute( studio, "view-code" );
+        var buffer = studio.Session.FindBuffer( BookSide.Revision, "book.xhtml" )!;
+        var draft = buffer.Draft.Replace( "</body>", $"<p>{text}</p></body>", StringComparison.Ordinal );
+        studio.Session.UpdateDraft( buffer, draft );
+        return ( buffer, draft, Snapshot( studio.Session.Project.After! ) );
     }
 
     /// <summary>Closes a read-only dialog and its session after checking that the draft and the committed book are what they were.</summary>

@@ -22,11 +22,7 @@ internal sealed partial class GuiSuite
         () =>
     {
         var studio = OpenRevision( StructureBook() );
-        Execute( studio, "view-code" );
-        var buffer = studio.Session.FindBuffer( BookSide.Revision, "book.xhtml" )!;
-        var draft = buffer.Draft.Replace( "</body>", "<p>Drafted before the overview.</p></body>", StringComparison.Ordinal );
-        studio.Session.UpdateDraft( buffer, draft );
-        var baseline = Snapshot( studio.Session.Project.After! );
+        var ( buffer, draft, baseline ) = DraftParagraph( studio, "Drafted before the overview." );
         var version = studio.Session.ChangeVersion;
         Check( studio.SearchCommandsFor( UiText.StructureOverviewCommandTitle ).Any( match => match.Id == "structure-overview" && match.DisabledReason is null ), "The structure overview is not a searchable, available command" );
 

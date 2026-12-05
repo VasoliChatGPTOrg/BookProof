@@ -153,6 +153,17 @@ result; none of them stands in for another.
 | Bookmark states after edits, renaming, filter, reading progress | `CoreSuite.Bookmarks`, `GuiSuite.Bookmarks` |
 | Source pages from the page list and markers, Roman and repeated labels, unresolved entries, next, previous and go to | `CoreSuite.Contents`, `GuiSuite.SourcePages` |
 
+## Overview dialogs outside the ribbons
+
+These commands are in the command catalog and the command search; they have no ribbon button yet (placement is an open
+design decision). The complete list of commands with handlers, placements and tests is the generated
+[command matrix](command-matrix.md) ([#471](https://github.com/VasoliChatGPTOrg/BookProof/issues/471)).
+
+| Command | Title | Availability | Owner | State |
+| --- | --- | --- | --- | --- |
+| `publication-readiness` | Publication readiness | Always; states a missing EPUB revision | `Core/Publishing/PublicationReadiness`, `StudioWindow.Publication`, `PublicationReadinessDialog` | Implemented: checks that block exactly where the export refuses; settles a check or exports through the existing commands, [#465](https://github.com/VasoliChatGPTOrg/BookProof/issues/465) |
+| `structure-overview` | Structure overview | An EPUB revision without a package draft | `Core/Editing/Structure/BookStructure`, `StudioWindow.Contents`, `StructureOverviewDialog` | Implemented read-only: linked contents, spine and manifest nodes with broken references; editing stays with `toc` and `edit-manifest`, [#463](https://github.com/VasoliChatGPTOrg/BookProof/issues/463) |
+
 ## Ribbon editor
 
 `workspace-customize` (workspace picker, command palette) opens **Customize workspace and ribbon** on the open custom

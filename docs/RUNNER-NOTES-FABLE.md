@@ -48,9 +48,45 @@ lists them under "Open points" / "Not done"):
 | #465 Publication dashboard | `3145f88` | Dialog only; no ribbon placement, no dashboard pane in the Publishing workspace. |
 
 **C. Implemented in part after the list was first written:** #463 Structure surface — read-only overview (Core
-`BookStructure` and the structure overview dialog); belongs to group B: the editing operations and a docked pane remain.
+`BookStructure` and the structure overview dialog); belongs to group B: the editing operations and a docked pane remain. #471 Regression — command matrix,
+its CI ratchet and the refused-command check; group B as well: most of the audit remains.
 
 **Labels to release if nobody continues:** `runner: fable` is on all issues above; #578 and #579 were released earlier.
+
+## 2026-12-05 — #471 Command matrix and the refused-command invariant
+
+State: a first, automated slice implemented and verified locally; **not closed** (no CI run; most of #471 remains, see
+below). #471 labelled `runner: fable`.
+
+What this adds:
+
+- `scripts/command_matrix.py` derives the matrix of every catalog command from the sources: the file that registers its
+  handler (by literal or constant; for table-registered commands the window files that name it), the ribbon, menu or
+  workspace files that place it, the test files that name it and the coverage documents that describe it. It writes
+  `docs/design/workspaces-v17/command-matrix.md` (a snapshot; `--check` says whether it is current). Naming a command is
+  where to look, not proof of behaviour; the document says so.
+- `tests/ci/test_command_matrix.py`: every catalog definition is a row (the parser cannot silently drop a shape), every
+  row has a category, the rendered matrix lists each command once, and the commands named by no test may not grow
+  beyond the 28 counted when the matrix was introduced (the limit may only be lowered).
+- `GuiSuite.CommandMatrix.cs`: every catalog command is offered by the command search under its own title; every
+  command that states a reason for being unavailable changes nothing when invoked anyway, in an empty session and with
+  a revision that has a draft (book bytes, draft, history and change version).
+- `command-coverage.md` (V17) lists the two dialog commands of #465 and #463 and links the matrix.
+
+Findings of the first matrix (snapshot in the document): 324 commands; 263 registered by literal or constant, 52 from
+tables, 9 with identifiers composed at run time; 81 in no ribbon, menu or workspace file; 28 named by no test; 51
+described by no coverage document. The 28 untested and the undescribed ones are listed by name at the top of the matrix.
+
+Not done from #471 (kept open, no narrow issues created yet to keep GitHub activity low; they are the candidates):
+
+- Tests for the 28 commands that no test names (several are probably covered through loops that compose identifiers;
+  each needs a look before a test is written).
+- Coverage rows for the 51 commands no coverage document describes (mostly source editor, PDF view and tab commands
+  that predate the V17 documents).
+- Screenshot fixtures per workspace at width/scale/theme/locale, keyboard and touch passes, V8.2 visual parity,
+  custom workspace round-trip and Reading/Print independent state beyond the existing suites, the unsupported-platform
+  list, and the audit of the ten migrated V8.2 issues (#378, #384, #385, #387, #388, #391, #392, #393, #394, #396 —
+  several are labelled `runner: opus`).
 
 ## 2026-12-05 — #463 Structure: linked contents, spine and manifest overview
 

@@ -1,0 +1,49 @@
+"""The command matrix of issue #471 covers every catalog command, and commands without a test do not grow.
+
+Issue #471 ("Build auditable coverage matrix with actual native evidence, all command IDs/fields and owners, ... and
+tests"): scripts/command_matrix.py derives the matrix from the sources. These checks keep it complete and keep the
+number of commands that no test names from growing; they do not pin the generated file, which is a snapshot.
+"""
+from pathlib import Path
+import importlib.util
+import re
+import unittest
+
+ROOT = Path(__file__).resolve().parents[2]
+SPEC = importlib.util.spec_from_file_location('command_matrix', ROOT / 'scripts/command_matrix.py')
+command_matrix = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(command_matrix)
+
+# Commands that no test file names, counted when the matrix was introduced (#471). The limit may only be lowered:
+# a new command needs a test that names it, and a newly tested command lowers the limit.
+UNTESTED_LIMIT = 28
+
+
+class CommandMatrixTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.rows = list(command_matrix.rows())
+
+    def test_every_catalog_definition_is_a_row(self):
+        # #471 "all command IDs": the catalog parser must not silently skip a definition written in another shape.
+        definitions = re.findall(r'^\s*new\( "', command_matrix.CATALOG.read_text(encoding='utf-8'), re.MULTILINE)
+        identifiers = [row['id'] for row in self.rows]
+        self.assertEqual(len(definitions), len(identifiers))
+        self.assertEqual(len(identifiers), len(set(identifiers)), 'A command identifier is defined twice')
+
+    def test_every_row_has_a_category(self):
+        self.assertEqual([], [row['id'] for row in self.rows if not row['category']])
+
+    def test_commands_named_by_no_test_do_not_grow(self):
+        # #471 "screenshot fixtures and tests": a command added to the catalog comes with a test that names it.
+        untested = [row['id'] for row in self.rows if not row['tests']]
+        self.assertLessEqual(len(untested), UNTESTED_LIMIT, 'Commands named by no test: ' + ', '.join(untested))
+
+    def test_the_rendered_matrix_lists_every_command_once(self):
+        text = command_matrix.render()
+        for row in self.rows:
+            self.assertEqual(1, text.count(f'| `{row["id"]}` |'), row['id'])
+
+
+if __name__ == '__main__':
+    unittest.main()
