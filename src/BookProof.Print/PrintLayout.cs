@@ -12,7 +12,15 @@ public readonly record struct PrintRect( double Left, double Top, double Width, 
 public sealed record PrintTextRun( string Text, PrintRect Bounds, double Baseline, StructureAnchor? Source );
 
 /// <summary>One page of the layout: its zero-based index, its sheet in points and its text in reading order.</summary>
-public sealed record PrintPage( int Index, double WidthPoints, double HeightPoints, ImmutableArray<PrintTextRun> TextRuns );
+public sealed record PrintPage( int Index, double WidthPoints, double HeightPoints, ImmutableArray<PrintTextRun> TextRuns )
+{
+    /// <summary>
+    /// What the page carries beside its text (#459): the label the profile's numbering gives it, which differs from its
+    /// physical position <see cref="Index"/> where numbering starts later or elsewhere, and the header and footer painted
+    /// in its margins. Each is empty where the page has none.
+    /// </summary>
+    public PrintRunningPage Running { get; init; } = new( "", "", "" );
+}
 
 /// <summary>What a finding reports about the print layout of a book.</summary>
 public enum PrintFindingKind
@@ -78,7 +86,16 @@ public enum PrintFindingKind
     ContentsEntryLeadsNowhere,
 
     /// <summary>The profile states a PDF or diagnostics setting this version cannot apply; the PDF is written without it.</summary>
-    PdfSettingNotApplied
+    PdfSettingNotApplied,
+
+    /// <summary>A header or footer template names a token this version does not know; it is printed as written.</summary>
+    RunningTokenUnknown,
+
+    /// <summary>A header or footer has no room in the margin at its offset, or is wider than the text area; it is not printed, or is cut off.</summary>
+    RunningTextDoesNotFit,
+
+    /// <summary>The profile states a page-number map, which has no defined form yet; the numbering settings alone apply.</summary>
+    PageMapNotApplied
 }
 
 /// <summary>Something the layout could not print as the book states it, with the localized explanation.</summary>

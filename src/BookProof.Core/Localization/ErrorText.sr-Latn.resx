@@ -2231,4 +2231,13 @@ POSLE
   <data name="PrintPdfSettingNotApplied" xml:space="preserve">
     <value>Štampa ne primenjuje podešavanje „{0}“ onako kako ga profil navodi: ova verzija to ne ume.</value>
   </data>
+  <data name="PrintRunningTokenUnknown" xml:space="preserve">
+    <value>Zaglavlje ili podnožje navodi „{0}“, što nije poznata oznaka; štampa se kako je napisano.</value>
+  </data>
+  <data name="PrintRunningTextDoesNotFit" xml:space="preserve">
+    <value>Zaglavlje ili podnožje ne staje: margina nema mesta za njega na zadatom odstojanju ili je tekst širi od površine teksta.</value>
+  </data>
+  <data name="PrintPageMapNotApplied" xml:space="preserve">
+    <value>Mapa brojeva strana se ne primenjuje: ova verzija numeriše strane samo podešavanjima početka, preskakanja i rimskih brojeva.</value>
+  </data>
 </root>

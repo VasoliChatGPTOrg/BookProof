@@ -58,7 +58,7 @@ internal sealed record PrintPageStyle( double WidthPoints, double HeightPoints, 
         $"margin-top: {Number( Points( margins.Top ) )}pt{importance}; margin-right: {Number( Points( margins.Right ) )}pt{importance}; "
         + $"margin-bottom: {Number( Points( margins.Bottom ) )}pt{importance}; margin-left: {Number( Points( margins.Left ) )}pt{importance};";
 
-    private static double Points( long micrometers ) => micrometers * PointsPerInch / PaperUnits.MicrometersPerInch;
+    internal static double Points( long micrometers ) => micrometers * PointsPerInch / PaperUnits.MicrometersPerInch;
 
     private static string Number( double value ) => value.ToString( "0.####", CultureInfo.InvariantCulture );
 }

@@ -131,20 +131,52 @@ Local verification:
 - `scripts/check_clones.py`: exit 0. `python3 -m unittest discover -s tests/ci`: 85 tests OK.
 - Print GUI checks (filter `print`): 12 passed, 0 failed.
 
-## 2026-12-05 — #459 Running headers, footers and page numbering: not started, prerequisite found
+## 2026-12-05 — #459 Running headers, footers and page numbering
 
-The `runner: fable` label was set and released again the same day; nothing was committed for this issue.
+State: implemented in Core and the print service; verified locally; **not closed** (no CI run; points below remain).
+The label was released earlier the same day after the finding kept below, and taken again once a way to verify the
+output was found: the text of every PDF page and the PDF page labels can be read back from the PDF bytes.
 
-Finding (probe with `extraCss`, removed afterwards): the PeachPDF fork paints `@page` margin boxes, `counter(page)`,
-`counter(pages)` and `string-set` (the PDF bytes change with them), but the text of margin boxes is not part of
-`HtmlDocument.GetTextRuns`, and `HtmlDocument` exposes no page labels. `PrintLayout`, which the preview and every Core
-test read, therefore cannot show or verify a header, footer or page label. Mapping the settings to margin-box CSS
-would be untestable except by PDF byte differences.
+What exists:
 
-Prerequisite for whoever takes #459: either the fork records margin-box text runs and the page label per page
-(engine work under #417/#522), or BookProof computes labels and running text itself from the page model and paints
-them through a mechanism the model also reads. The settings (`header`, `footer`, `headerText`, `footerText`,
-`numberStart`, `skipNumber`, `frontRoman`, `pageMap`, `headerOffset`, `footerOffset`) have no engine mapping yet.
+- Core, `src/BookProof.Core/Print/Running/`: `PrintRunningSettings.Read( profile )` (`header`, `footer`, `headerText`,
+  `footerText`, `numberStart`, `skipNumber`, `frontRoman`, `headerOffset`, `footerOffset`, `pageMap`) and
+  `PrintRunningMatter`, which gives every physical page its label, header and footer from the settings and the page
+  count alone. Templates are plain text with `{page}`, `{pages}`, `{title}`, `{author}`, `{section}`; nothing is run.
+- Print, `src/BookProof.Print/Matter/PrintRunningLayer.cs` and `PrintRunningOverlay.cs`: the headers and footers are
+  a layer of their own, laid out by the engine and painted over each page of the book, so they take no part in the
+  book's pagination. `PrintPage.Running` states label, header and footer of each page; the PDF page labels follow the
+  numbering.
+- `{section}` is the label of the last first-level entry of the output's contents (#458) that starts on the page or
+  before it.
+- Tests: `tests/BookProof.Tests/CoreSuite.PrintRunning.cs` (3 checks), annotated with the #459 criteria.
+
+Decisions a reviewer should know:
+
+- The registry defaults apply: every print now has the book title as header and the page number as footer.
+- `skipNumber` is read as the count of leading pages outside the numbering. They carry no number and no running
+  matter, unless `frontRoman` numbers them i, ii, iii; `numberStart` is the number of the first page after them.
+- A header or footer without room in its margin at its offset is left out and reported; one wider than the text area
+  is cut off at the text area and reported. Running text is set in 9 pt on one line.
+- The printed contents of #458 still show physical page numbers; they equal the labels only with the default
+  numbering.
+
+Not done for #459:
+
+- `pageMap` (it has no defined form; a profile that states one gets a finding), first/odd/even and per-section
+  variants, mirrored positions, blank pages inserted by recto/verso chapter starts (#453 marks are not in the print
+  flow yet).
+- UI beyond the existing inspector settings; screenshots.
+
+Earlier finding, still true: the engine's own `@page` margin boxes are painted but are not part of
+`HtmlDocument.GetTextRuns`, and it has no `:nth()` page selector, which is why the running matter is a separate layer
+rather than margin-box CSS.
+
+Local verification:
+
+- `dotnet build BookProof.slnx -c Release`: 0 warnings, 0 errors. Core suite: 580 passed, 0 failed.
+- `scripts/check_clones.py`: exit 0. `python3 -m unittest discover -s tests/ci`: 85 tests OK.
+- Print GUI checks (filter `print`): 12 passed, 0 failed.
 
 ## 2026-12-05 — #457 Output-only cover and metadata overrides
 
@@ -457,3 +489,5 @@ Local verification (commit recorded in the git log entry that adds this section)
   are confined to Core print styles and the print engine.
 - 2026-12-05, commit `5aefb14` (#450, #448, #449, #447): complete run, 679 GUI checks passed, 0 failed. Later commits
   (#457, #460): print GUI checks only (12 passed).
+- 2026-12-05, commit `aa8b440` (#460 and #458 included): complete run, 679 GUI checks passed, 0 failed. Later commits
+  (#461, #459): print GUI checks only (12 passed).

@@ -291,9 +291,9 @@ settings stay in the inspector. Print offers the shared [Validation ribbon](#val
 | Book Matter / Contents and index | `print-toc-detection` | Contents detection | placed again | #458 |
 | Book Matter / Contents and index | `print-index` | Printed index | Stores the toggle in the project print profile; shown checked | [#460](https://github.com/VasoliChatGPTOrg/BookProof/issues/460) |
 | Book Matter / Running matter | `print-header` | Running header | Compact field: shows the resolved value with its unit and edits it in the project print profile | [#459](https://github.com/VasoliChatGPTOrg/BookProof/issues/459) |
-| Book Matter / Running matter | `print-running-templates` | Header and footer templates | Reveals and focuses the setting in the Print inspector | [#459](https://github.com/VasoliChatGPTOrg/BookProof/issues/459) |
+| Book Matter / Running matter | `print-running-templates` | Header and footer templates | Reveals and focuses the setting in the Print inspector; the print paints the templates with page, pages, title, author and section tokens in the margins | [#459](https://github.com/VasoliChatGPTOrg/BookProof/issues/459) |
 | Book Matter / Running matter | `print-footer` | Running footer | Compact field: shows the resolved value with its unit and edits it in the project print profile | [#459](https://github.com/VasoliChatGPTOrg/BookProof/issues/459) |
-| Book Matter / Running matter | `print-page-numbering` | Page numbering | Reveals and focuses the setting in the Print inspector | [#459](https://github.com/VasoliChatGPTOrg/BookProof/issues/459) |
+| Book Matter / Running matter | `print-page-numbering` | Page numbering | Reveals and focuses the setting in the Print inspector; the print numbers pages by start, skipped pages and Roman front matter, and writes the PDF page labels | [#459](https://github.com/VasoliChatGPTOrg/BookProof/issues/459) |
 | Book Matter / Running matter | `print-footnotes` | Print footnotes | Reveals and focuses the setting in the Print inspector; the print places footnotes at source, at the foot of the page, behind the chapter or behind the book | [#460](https://github.com/VasoliChatGPTOrg/BookProof/issues/460) |
 | Book Matter / Preview | `print-previous-page` | Previous printed page | placed again | #446 |
 | Book Matter / Preview | `print-next-page` | Next printed page | placed again | #446 |

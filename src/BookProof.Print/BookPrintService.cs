@@ -35,7 +35,14 @@ public sealed class BookPrintService
         var output = PrintOutputMetadata.Read( profile, book.Metadata, book.Name );
         var matter = PrintFrontMatter.Read( profile, output );
         var contents = PrintContentsSettings.Read( profile );
-        var additions = new PrintFlow.Additions( matter, PrintNotePlacements.Read( profile ), PrintContents.Read( book, contents, cancellationToken ), contents );
+        var running = PrintRunningSettings.Read( profile );
+
+        // A running text that names the section of a page needs the entries of the contents even where the output shows none.
+        var entries = PrintContents.Read( book, contents with
+        {
+            PdfOutline = contents.PdfOutline || running.UsesSections
+        }, cancellationToken );
+        var additions = new PrintFlow.Additions( matter, PrintNotePlacements.Read( profile ), entries, contents );
         var flow = PrintFlow.Build( book, styles, additions, cancellationToken );
         var author = PrintAuthorStyle.Read( flow.Stylesheets, cancellationToken );
         var fonts = PrintFontStyle.Read( profile, author );
@@ -95,7 +102,12 @@ public sealed class BookPrintService
         var pages = Pages( document, flow.Anchors, cancellationToken );
         var listed = PrintContentsPages.Locate( document, flow.Contents, flow.ElementOrder );
         var pdfSettings = PrintPdfSettings.Read( profile );
-        var pdf = await WritePdfAsync( document, context, new( output, pdfSettings, contents.PdfOutline ? listed : [] ), cancellationToken );
+        using var layer = await PrintRunningLayer.LayOutAsync( new( running, page, output, listed, context, fonts.Css, language ), pages.Length, findings );
+        pages = [ .. pages.Select( ( laidOut, index ) => laidOut with
+        {
+            Running = layer.Pages[ index ]
+        } ) ];
+        var pdf = await WritePdfAsync( document, context, new( output, pdfSettings, contents.PdfOutline ? listed : [], layer, running.NumbersDifferFromPages ), cancellationToken );
         findings.AddRange( pdfSettings.NotApplied.Select( key => new PrintFinding( PrintFindingKind.PdfSettingNotApplied, ErrorText.Format( ErrorText.PrintPdfSettingNotApplied, key ) ) ) );
         findings.AddRange( EngineFindings( document, context, pages ) );
         findings.AddRange( styles.Findings() );
@@ -143,15 +155,15 @@ public sealed class BookPrintService
         return pages.MoveToImmutable();
     }
 
-    /// <summary>What a PDF is written with: its document information, its PDF settings and the entries of its outline, of which those that lead nowhere are left out.</summary>
-    private sealed record PdfContent( PrintOutputMetadata Metadata, PrintPdfSettings Settings, ImmutableArray<PrintContentsLine> Outline );
+    /// <summary>What a PDF is written with: its document information, its PDF settings, the entries of its outline, of which those that lead nowhere are left out, the running matter painted over its pages, and whether each page states its label.</summary>
+    private sealed record PdfContent( PrintOutputMetadata Metadata, PrintPdfSettings Settings, ImmutableArray<PrintContentsLine> Outline, PrintRunningLayer Running, bool WritesPageLabels );
 
     /// <summary>The creation date of a PDF/A file whose book states no publication date: a PDF/A file must state one, and the clock would make every print differ.</summary>
     private static readonly DateTimeOffset UndatedCreation = DateTimeOffset.UnixEpoch;
 
     private static async Task<ImmutableArray<byte>> WritePdfAsync( HtmlDocument document, BookRenderContext context, PdfContent content, CancellationToken cancellationToken )
     {
-        var ( metadata, settings, outline ) = content;
+        var ( metadata, settings, outline, running, writesPageLabels ) = content;
         static string? Stated( string field ) => field.Length > 0 ? field : null;
 
         var options = new PdfComposerOptions
@@ -183,6 +195,7 @@ public sealed class BookPrintService
             cancellationToken.ThrowIfCancellationRequested();
             var target = composer.AddPage( page.WidthPoints, page.HeightPoints );
             await document.PaintPageAsync( page.Index, target.Canvas );
+            await running.PaintAsync( page.Index, target.Canvas );
             target.Finish();
         }
 
@@ -190,6 +203,12 @@ public sealed class BookPrintService
         foreach ( var page in settings.WritesLinks ? document.Pages : [] )
         {
             document.PaintLinks( page.Index, composer.Pages[ page.Index ].Canvas );
+        }
+
+        if ( writesPageLabels )
+        {
+            // Each page states its own label, so a viewer shows the numbers the profile gives rather than the positions of the pages.
+            composer.AddPageLabels( running.Pages.Select( ( page, index ) => new PdfPageLabelRange( index, PdfPageLabelStyle.None, page.Label ) ) );
         }
 
         composer.AddBookmarks( outline

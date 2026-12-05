@@ -2231,4 +2231,13 @@ AFTER
   <data name="PrintPdfSettingNotApplied" xml:space="preserve">
     <value>The print does not apply the setting "{0}" as the profile states it: this version cannot do it.</value>
   </data>
+  <data name="PrintRunningTokenUnknown" xml:space="preserve">
+    <value>The header or footer names "{0}", which is no token; it is printed as written.</value>
+  </data>
+  <data name="PrintRunningTextDoesNotFit" xml:space="preserve">
+    <value>The header or footer does not fit: the margin has no room for it at its offset, or its text is wider than the text area.</value>
+  </data>
+  <data name="PrintPageMapNotApplied" xml:space="preserve">
+    <value>The page-number map is not applied: this version numbers pages by the start, skip and Roman settings only.</value>
+  </data>
 </root>
