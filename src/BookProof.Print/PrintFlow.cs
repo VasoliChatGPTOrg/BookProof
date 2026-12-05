@@ -25,6 +25,12 @@ internal sealed class PrintFlow
     /// <summary>The style of the flow: every document is a block, and every document after the first starts a new page.</summary>
     internal const string Style = DocumentElement + " { display: block } " + DocumentElement + " + " + DocumentElement + " { break-before: page }";
 
+    private const string TitlePageClass = "bookproof-title-page", TitlePageAuthorClass = "bookproof-title-author";
+
+    /// <summary>The generated title page: centred, the title a little down the page, the author under it and the details below, small enough for the smallest paper.</summary>
+    internal const string TitlePageStyle = "." + TitlePageClass + " { text-align: center } ." + TitlePageClass + " h1 { margin-top: 10%; break-after: avoid } ."
+        + TitlePageAuthorClass + " { font-size: 1.2em; margin-bottom: 1.5em } ." + TitlePageClass + " p { text-indent: 0 }";
+
     private const string GeneratedIdPrefix = "bookproof-print-";
     private const string DocumentIdPrefix = "bookproof-document-";
     private const string XmlnsPrefix = "xmlns:";
@@ -60,13 +66,16 @@ internal sealed class PrintFlow
     internal ImmutableArray<PrintFinding> Findings { get; }
 
     /// <param name="styles">The profile's CSS settings, applied to the copies of the documents and stylesheets the flow is built from.</param>
-    internal static PrintFlow Build( BookSnapshot book, PrintStyles styles, CancellationToken cancellationToken )
+    internal static PrintFlow Build( BookSnapshot book, PrintStyles styles, PrintFrontMatter matter, CancellationToken cancellationToken )
     {
         var findings = ImmutableArray.CreateBuilder<PrintFinding>();
         var documents = Parse( book, findings, cancellationToken );
         try
         {
-            return Compose( book, documents, styles, findings, cancellationToken );
+            // The book's cover page is left out only where something else is left to print (#457).
+            var hasCover = documents.Count > 1 && PrintFrontMatter.IsCoverPage( documents[ 0 ].Dom );
+            var printed = hasCover && matter.OmitsSourceCover ? documents[ 1 .. ] : documents;
+            return Compose( book, printed, styles, new( matter.TitlePage, hasCover && !matter.OmitsSourceCover ), findings, cancellationToken );
         }
         finally
         {
@@ -110,7 +119,7 @@ internal sealed class PrintFlow
         return documents;
     }
 
-    private static PrintFlow Compose( BookSnapshot book, List<SourceDocument> documents, PrintStyles styles, ImmutableArray<PrintFinding>.Builder findings,
+    private static PrintFlow Compose( BookSnapshot book, List<SourceDocument> documents, PrintStyles styles, TitlePagePlace titlePage, ImmutableArray<PrintFinding>.Builder findings,
         CancellationToken cancellationToken )
     {
         var flow = new HtmlParser().ParseDocument( "<html><head></head><body></body></html>" );
@@ -131,6 +140,11 @@ internal sealed class PrintFlow
         foreach ( var document in documents )
         {
             cancellationToken.ThrowIfCancellationRequested();
+            if ( !titlePage.Lines.IsEmpty && flow.Body!.ChildElementCount == ( titlePage.AfterFirstDocument ? 1 : 0 ) )
+            {
+                flow.Body.AppendChild( TitlePage( flow, titlePage.Lines, ids.Next( DocumentIdPrefix ) ) );
+            }
+
             DeclareNamespaces( document.Dom.DocumentElement, root );
             styles.ApplyToStyleAttributes( document.Dom, document.Path );
             styles.ApplyToText( document.Dom );
@@ -150,6 +164,26 @@ internal sealed class PrintFlow
         var baseUri = documents is [ var first, .. ] ? BookRenderContext.ResourceUri( first.Path ) : new Uri( EpubFormat.DocumentBase );
         return new( root.ToHtml( Formatter ), baseUri, head.Stylesheets, anchors, findings.ToImmutable() );
     }
+
+    /// <summary>The generated title page as a document of the flow: a heading for the title and one paragraph for each further line (#457).</summary>
+    private static IElement TitlePage( IDocument flow, ImmutableArray<PrintTitleLine> lines, string id )
+    {
+        var page = flow.CreateElement( DocumentElement );
+        page.Id = id;
+        page.ClassName = TitlePageClass;
+        foreach ( var line in lines )
+        {
+            var element = flow.CreateElement( line.Kind == PrintTitleLineKind.Title ? HtmlTags.Heading1 : HtmlTags.Paragraph );
+            element.ClassName = line.Kind == PrintTitleLineKind.Author ? TitlePageAuthorClass : "";
+            element.TextContent = line.Text;
+            page.AppendChild( element );
+        }
+
+        return page;
+    }
+
+    /// <summary>The lines of the generated title page and whether it stands after the first document, the book's cover page, or before everything.</summary>
+    private readonly record struct TitlePagePlace( ImmutableArray<PrintTitleLine> Lines, bool AfterFirstDocument );
 
     /// <summary>Declares on the flow's root the namespace prefixes a document declares on its own, so that its attributes stay well formed.</summary>
     private static void DeclareNamespaces( IElement? source, IElement root )

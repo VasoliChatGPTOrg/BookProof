@@ -63,7 +63,13 @@ public enum PrintFindingKind
     FontSizeScaleNotValid,
 
     /// <summary>The profile switches font embedding or subsetting off, which the engine cannot do: a PDF always embeds subsets of its fonts.</summary>
-    FontEmbeddingNotAdjustable
+    FontEmbeddingNotAdjustable,
+
+    /// <summary>The language the profile states for the output is no language tag; the book's language is used.</summary>
+    OutputLanguageNotValid,
+
+    /// <summary>The profile names a replacement cover image, which a print does not read: it takes nothing from outside the book.</summary>
+    ReplacementCoverNotUsed
 }
 
 /// <summary>Something the layout could not print as the book states it, with the localized explanation.</summary>

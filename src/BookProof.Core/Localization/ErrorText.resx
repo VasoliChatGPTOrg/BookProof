@@ -2216,4 +2216,10 @@ AFTER
   <data name="PrintFontEmbeddingNotAdjustable" xml:space="preserve">
     <value>The profile switches font embedding or subsetting off. The PDF still embeds subsets of the fonts it uses.</value>
   </data>
+  <data name="PrintOutputLanguageNotValid" xml:space="preserve">
+    <value>The output language of the profile is not a language tag such as “sr-Latn”. The book’s language is used.</value>
+  </data>
+  <data name="PrintReplacementCoverNotUsed" xml:space="preserve">
+    <value>The profile names a replacement cover image. A print does not read files outside the book, so the image is not used.</value>
+  </data>
 </root>

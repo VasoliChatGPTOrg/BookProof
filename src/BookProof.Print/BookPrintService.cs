@@ -32,14 +32,16 @@ public sealed class BookPrintService
     {
         var findings = ImmutableArray.CreateBuilder<PrintFinding>();
         var styles = PrintStyles.Read( profile );
-        var flow = PrintFlow.Build( book, styles, cancellationToken );
+        var output = PrintOutputMetadata.Read( profile, book.Metadata, book.Name );
+        var matter = PrintFrontMatter.Read( profile, output );
+        var flow = PrintFlow.Build( book, styles, matter, cancellationToken );
         var author = PrintAuthorStyle.Read( flow.Stylesheets, cancellationToken );
         var fonts = PrintFontStyle.Read( profile, author );
         if ( fonts.Scale is { } scale )
         {
             // The scale needs the size of the book's own body text, which only the first reading of its stylesheets gives.
             styles = styles.Rescaling( scale );
-            flow = PrintFlow.Build( book, styles, cancellationToken );
+            flow = PrintFlow.Build( book, styles, matter, cancellationToken );
         }
 
         findings.AddRange( flow.Findings );
@@ -51,7 +53,18 @@ public sealed class BookPrintService
             findings.Add( new( PrintFindingKind.ParagraphSpacingModesConflict, ErrorText.PrintParagraphSpacingModesConflict ) );
         }
 
+        // The text is laid out and hyphenated in the book's own language; a language override names the output only.
         var language = book.Metadata.FirstOrDefault( item => item.Name == EpubElements.Language )?.Value;
+        if ( output.LanguageNotValid )
+        {
+            findings.Add( new( PrintFindingKind.OutputLanguageNotValid, ErrorText.PrintOutputLanguageNotValid ) );
+        }
+
+        if ( matter.ReplacementCoverNotUsed )
+        {
+            findings.Add( new( PrintFindingKind.ReplacementCoverNotUsed, ErrorText.PrintReplacementCoverNotUsed ) );
+        }
+
         if ( breaks.Hyphenates && string.IsNullOrWhiteSpace( language ) )
         {
             findings.Add( new( PrintFindingKind.HyphenationLanguageUnknown, ErrorText.PrintHyphenationNeedsTheBookLanguage ) );
@@ -63,7 +76,7 @@ public sealed class BookPrintService
             Syntax = DocumentSyntax.Xml,
             RecordTextRuns = true,
             DefaultLanguage = language,
-            UserStyleSheet = string.Join( " ", page.Css, fonts.Css, paragraphs.Css, breaks.Css, PrintFlow.Style, PrintFootnotes.Style )
+            UserStyleSheet = string.Join( " ", page.Css, fonts.Css, paragraphs.Css, breaks.Css, PrintFlow.Style, PrintFlow.TitlePageStyle, PrintFootnotes.Style )
         };
         page.Apply( options );
 
@@ -77,7 +90,7 @@ public sealed class BookPrintService
         }
 
         var pages = Pages( document, flow.Anchors, cancellationToken );
-        var pdf = await WritePdfAsync( document, context, Title( book ), language, cancellationToken );
+        var pdf = await WritePdfAsync( document, context, output, cancellationToken );
         findings.AddRange( EngineFindings( document, context, pages ) );
         findings.AddRange( styles.Findings() );
         findings.AddRange( FontFindings( fonts, context ) );
@@ -121,16 +134,27 @@ public sealed class BookPrintService
         return pages.MoveToImmutable();
     }
 
-    private static async Task<ImmutableArray<byte>> WritePdfAsync( HtmlDocument document, BookRenderContext context, string title, string? language, CancellationToken cancellationToken )
+    private static async Task<ImmutableArray<byte>> WritePdfAsync( HtmlDocument document, BookRenderContext context, PrintOutputMetadata metadata, CancellationToken cancellationToken )
     {
-        using var composer = new PdfComposer( context, new PdfComposerOptions
+        static string? Stated( string field ) => field.Length > 0 ? field : null;
+
+        var options = new PdfComposerOptions
         {
-            Title = title,
-            Language = language,
+            Title = metadata.Title,
+            Author = Stated( metadata.Author ),
+            Subject = Stated( metadata.Description ),
+            Keywords = Stated( metadata.Tags ),
+            Language = Stated( metadata.Language ),
             Creator = Creator,
             // The same book and profile give the same PDF bytes: no random document ID or font subset tag, no clock time.
             Deterministic = true
-        } );
+        };
+        if ( metadata.Producer.Length > 0 )
+        {
+            options.Producer = metadata.Producer;
+        }
+
+        using var composer = new PdfComposer( context, options );
         foreach ( var page in document.Pages )
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -169,6 +193,4 @@ public sealed class BookPrintService
             yield return new( PrintFindingKind.ClippedText, ErrorText.Format( ErrorText.ThePrintLayoutClipsText, clipped.Text ) );
         }
     }
-
-    private static string Title( BookSnapshot book ) => book.Metadata.FirstOrDefault( item => item.Name == EpubElements.Title )?.Value ?? book.Name;
 }

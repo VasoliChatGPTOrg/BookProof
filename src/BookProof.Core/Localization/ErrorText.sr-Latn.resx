@@ -2216,4 +2216,10 @@ POSLE
   <data name="PrintFontEmbeddingNotAdjustable" xml:space="preserve">
     <value>Profil isključuje ugrađivanje ili podskupove fontova. PDF i dalje ugrađuje podskupove fontova koje koristi.</value>
   </data>
+  <data name="PrintOutputLanguageNotValid" xml:space="preserve">
+    <value>Izlazni jezik u profilu nije jezička oznaka kao što je „sr-Latn“. Koristi se jezik knjige.</value>
+  </data>
+  <data name="PrintReplacementCoverNotUsed" xml:space="preserve">
+    <value>Profil navodi zamensku sliku korica. Štampa ne čita datoteke izvan knjige, pa se slika ne koristi.</value>
+  </data>
 </root>

@@ -12,6 +12,41 @@ Issues taken by this runner carry the `runner: fable` label and no assignee. New
 - `native-desktop` and `avalonia-devtools` are unavailable in the cloud container (`scripts/preflight.py --task gui`);
   GUI evidence is the headless suite and `scripts/capture_gui.py`.
 
+## 2026-12-05 — #457 Output-only cover and metadata overrides
+
+State: a Core and engine slice implemented and verified locally (Core suite 567 passed, 0 failed; print GUI checks 12
+passed; clone check exit 0; `tests/ci` 85 OK). Not closed: no CI run, and the points below are open.
+
+What exists
+- `src/BookProof.Core/Print/Matter/PrintOutputMetadata.cs`: each output field is the profile's `meta*` override or the
+  book's metadata (title, creators, publisher, language, ISBN identifier, collection and position, subjects, date,
+  description). `PrintFrontMatter.cs`: `coverMode`, `metaPage`, the lines of the generated title page and the
+  structural test for a cover page (a first document that shows one image and no text).
+- Engine: the PDF document information carries title, author, subject (description), keywords (tags), language and a
+  stated producer; `omit` and `generated-title-page` leave the book's cover page out when more than that page would
+  be printed; the title page is a generated document of the flow, after the cover page where that stays.
+- Findings: `OutputLanguageNotValid`, `ReplacementCoverNotUsed`.
+- Tests: `tests/BookProof.Tests/CoreSuite.PrintMatter.cs` (three checks with #457 provenance).
+
+Decisions to review
+- The title page prints values only (ISBN with its prefix), not "Publisher:" labels as the mockup does: the labels
+  would be in the application's language, not the book's.
+- With `metaPage` and the cover kept, the page order is cover, title page, text; the mockup puts the generated block
+  before everything.
+- A language override names the output (PDF `/Lang`) only; layout and hyphenation use the book's own language.
+- `metaAuthorSort`, `metaTitleSort`, `metaRating` have no PDF field and are not carried; `metaPublicationDate` is on
+  no page and in no PDF field yet (the PDF stays deterministic without dates).
+
+Open acceptance points
+- `coverFile`, `coverAspect`, `preferSourceCover`: no replacement cover is read; a named file is reported. Reading a
+  local image needs a decision on asset ownership (copy into the project or reference).
+- No GUI check or capture; reset/cancel/profile round-trip of these fields is the inspector's existing behaviour and
+  was not retested.
+
+Correction
+- The #450 documentation pass had appended its sentence about style attributes to ten unrelated rows of
+  `command-coverage.md` that share the wording "shown checked"; those rows are restored in this commit.
+
 ## 2026-12-05 — #447 Font rescaling, family mapping and embedding settings
 
 State: a Core and engine slice implemented and verified locally (Core suite 564 passed, 0 failed; print GUI checks 12
@@ -284,5 +319,5 @@ Local verification (commit recorded in the git log entry that adds this section)
 - 2026-12-05, #455 UI tree before #456: stopped by this runner at its time limit after 336 checks, all passed. Not a
   complete run.
 - 2026-12-05, commit `8ea386a` (#455 and #456 UI): complete run, 679 GUI checks passed, 0 failed.
-- 2026-12-05, commits for #450, #448, #449 and #447: only the print GUI checks were rerun (filter `print`, 12 passed); the changes
+- 2026-12-05, commits for #450, #448, #449, #447 and #457: only the print GUI checks were rerun (filter `print`, 12 passed); the changes
   are confined to Core print styles and the print engine.
