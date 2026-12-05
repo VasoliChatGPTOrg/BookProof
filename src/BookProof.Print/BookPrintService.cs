@@ -37,19 +37,25 @@ public sealed class BookPrintService
         var author = PrintAuthorStyle.Read( flow.Stylesheets, cancellationToken );
         var page = PrintPageStyle.Resolve( profile, author, findings );
         var paragraphs = PrintParagraphStyle.Read( profile, author );
+        var breaks = PrintBreakStyle.Read( profile, author );
         if ( paragraphs.SpacingModesConflict )
         {
             findings.Add( new( PrintFindingKind.ParagraphSpacingModesConflict, ErrorText.PrintParagraphSpacingModesConflict ) );
         }
 
         var language = book.Metadata.FirstOrDefault( item => item.Name == EpubElements.Language )?.Value;
+        if ( breaks.Hyphenates && string.IsNullOrWhiteSpace( language ) )
+        {
+            findings.Add( new( PrintFindingKind.HyphenationLanguageUnknown, ErrorText.PrintHyphenationNeedsTheBookLanguage ) );
+        }
+
         var options = new HtmlDocumentOptions
         {
             MediaType = MediaType.Print,
             Syntax = DocumentSyntax.Xml,
             RecordTextRuns = true,
             DefaultLanguage = language,
-            UserStyleSheet = string.Join( " ", page.Css, paragraphs.Css, PrintFlow.Style, PrintFootnotes.Style )
+            UserStyleSheet = string.Join( " ", page.Css, paragraphs.Css, breaks.Css, PrintFlow.Style, PrintFootnotes.Style )
         };
         page.Apply( options );
 

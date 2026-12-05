@@ -2204,4 +2204,7 @@ AFTER
   <data name="PrintParagraphSpacingModesConflict" xml:space="preserve">
     <value>The profile switches on both "no paragraph spacing" and "blank line between paragraphs". They exclude each other, so neither applies.</value>
   </data>
+  <data name="PrintHyphenationNeedsTheBookLanguage" xml:space="preserve">
+    <value>Hyphenation is on, but the book states no language. Words are hyphenated only where the text itself holds soft hyphens.</value>
+  </data>
 </root>

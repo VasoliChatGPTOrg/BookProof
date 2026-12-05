@@ -2204,4 +2204,7 @@ POSLE
   <data name="PrintParagraphSpacingModesConflict" xml:space="preserve">
     <value>Profil uključuje i „bez razmaka između pasusa“ i „prazan red između pasusa“. Oni se međusobno isključuju, pa se ne primenjuje nijedan.</value>
   </data>
+  <data name="PrintHyphenationNeedsTheBookLanguage" xml:space="preserve">
+    <value>Hifenacija je uključena, ali knjiga ne navodi jezik. Reči se dele samo tamo gde sam tekst sadrži meke crtice.</value>
+  </data>
 </root>

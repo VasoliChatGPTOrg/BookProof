@@ -60,8 +60,7 @@ public sealed record PrintParagraphStyle( PrintLineHeightRule LineHeightRule, st
     /// <summary>The minimum leading is a percentage of the font size; the leading is a factor of it.</summary>
     private const decimal PercentPerFactor = 100;
 
-    private const string RootSelector = HtmlTags.Html, BodyTextSelector = HtmlTags.Body + ", " + HtmlTags.Paragraph, ParagraphSelector = HtmlTags.Paragraph;
-    private const string Important = " !important", PointUnit = "pt", PixelUnit = "px", EmUnit = "em", Zero = "0";
+    private const string PointUnit = "pt", PixelUnit = "px", EmUnit = "em", Zero = "0";
 
     /// <summary>The settings read here, by key.</summary>
     public static ImmutableArray<string> SettingKeys { get; } =
@@ -88,8 +87,8 @@ public sealed record PrintParagraphStyle( PrintLineHeightRule LineHeightRule, st
         else
         {
             var after = spacing == PrintParagraphSpacing.None ? Zero : Number( PrintProfiles.Value( profile, BlankLineSizeKey ).Number ) + EmUnit;
-            rules.Add( Rule( ParagraphSelector, CssProperties.MarginTop, Zero, true ) );
-            rules.Add( Rule( ParagraphSelector, CssProperties.MarginBottom, after, true ) );
+            rules.Add( PrintUserCss.Rule( PrintUserCss.Paragraph, CssProperties.MarginTop, Zero, true ) );
+            rules.Add( PrintUserCss.Rule( PrintUserCss.Paragraph, CssProperties.MarginBottom, after, true ) );
         }
 
         return new( rule, lineHeight, spacing, none && blankLine, string.Join( " ", rules ) );
@@ -102,7 +101,7 @@ public sealed record PrintParagraphStyle( PrintLineHeightRule LineHeightRule, st
         if ( exact > 0 )
             return Override( PrintLineHeightRule.Exact, Number( exact ) + PointUnit, rules );
 
-        var leading = PrintSettingResolver.Resolve( profile, PrintSettingRegistry.Find( LeadingKey )!, author );
+        var leading = PrintUserCss.Resolve( profile, author, LeadingKey );
         var minimum = PrintProfiles.Value( profile, MinimumLeadingKey ).Number / PercentPerFactor;
         var raised = leading.Value.Number < minimum;
         if ( leading.Origin == PrintSettingOrigin.Profile )
@@ -113,13 +112,13 @@ public sealed record PrintParagraphStyle( PrintLineHeightRule LineHeightRule, st
             return ( PrintLineHeightRule.Book, null );
 
         var normal = Number( Math.Max( leading.Value.Number, minimum ) );
-        rules.Add( Rule( RootSelector, CssProperties.LineHeight, normal, false ) );
+        rules.Add( PrintUserCss.Rule( PrintUserCss.Root, CssProperties.LineHeight, normal, false ) );
         return ( raised ? PrintLineHeightRule.Minimum : PrintLineHeightRule.Normal, normal );
     }
 
     private static ( PrintLineHeightRule Rule, string? LineHeight ) Override( PrintLineHeightRule rule, string lineHeight, List<string> rules )
     {
-        rules.Add( Rule( BodyTextSelector, CssProperties.LineHeight, lineHeight, true ) );
+        rules.Add( PrintUserCss.Rule( PrintUserCss.BodyText, CssProperties.LineHeight, lineHeight, true ) );
         return ( rule, lineHeight );
     }
 
@@ -128,26 +127,18 @@ public sealed record PrintParagraphStyle( PrintLineHeightRule LineHeightRule, st
     /// The defaults (start alignment, no indent) are what the engine does without a declaration, and declaring "left"
     /// would turn a right-to-left book around.
     /// </summary>
-    private static void Inherited( PrintProfile profile, PrintAuthorStyle author, string key, string property, Func<PrintSettingValue, string> css, List<string> rules )
-    {
-        var resolved = PrintSettingResolver.Resolve( profile, PrintSettingRegistry.Find( key )!, author );
-        if ( resolved.Origin == PrintSettingOrigin.Profile )
-        {
-            rules.Add( Rule( ParagraphSelector, property, css( resolved.Value ), true ) );
-        }
-    }
+    private static void Inherited( PrintProfile profile, PrintAuthorStyle author, string key, string property, Func<PrintSettingValue, string> css, List<string> rules ) =>
+        PrintUserCss.Override( rules, profile, author, key, PrintUserCss.Paragraph, property, css );
 
     /// <summary>A paragraph margin in em: the profile's value overrides, the default yields to every declaration of the book.</summary>
     private static void Margin( PrintProfile profile, PrintAuthorStyle author, string key, string property, List<string> rules )
     {
-        var resolved = PrintSettingResolver.Resolve( profile, PrintSettingRegistry.Find( key )!, author );
+        var resolved = PrintUserCss.Resolve( profile, author, key );
         if ( resolved.Origin == PrintSettingOrigin.Document )
             return;
         var size = resolved.Value.Number == 0 ? Zero : Number( resolved.Value.Number ) + EmUnit;
-        rules.Add( Rule( ParagraphSelector, property, size, resolved.Origin == PrintSettingOrigin.Profile ) );
+        rules.Add( PrintUserCss.Rule( PrintUserCss.Paragraph, property, size, resolved.Origin == PrintSettingOrigin.Profile ) );
     }
-
-    private static string Rule( string selector, string property, string value, bool important ) => $"{selector} {{ {property}: {value}{( important ? Important : "" )} }}";
 
     private static string Number( decimal value ) => value.ToString( "0.####", CultureInfo.InvariantCulture );
 }

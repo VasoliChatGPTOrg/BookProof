@@ -213,14 +213,18 @@ internal sealed partial class CoreSuite
         layout.Pages.SelectMany( page => page.TextRuns.Select( run => string.Create( CultureInfo.InvariantCulture, $"{page.Index} {run.Bounds} {run.Baseline} {run.Text}" ) ) ) );
 
     /// <summary>A one-chapter Serbian book with a linked stylesheet, a style element and a paragraph that carries the given style attribute.</summary>
-    private static async Task<Book> PrintStyleBook( string stylesheet, string styleElement, string paragraphAttribute )
+    private static Task<Book> PrintStyleBook( string stylesheet, string styleElement, string paragraphAttribute ) =>
+        PrintBodyBook( stylesheet, styleElement, $"<h1>Štampa i stilovi</h1><p{paragraphAttribute}>{PrintLatinParagraph} {PrintLatinParagraph}</p><p>{PrintLatinParagraph}</p>" );
+
+    /// <summary>A one-chapter book with a linked stylesheet, a style element and the given body; without a language the package states none.</summary>
+    private static async Task<Book> PrintBodyBook( string stylesheet, string styleElement, string body, string? language = "sr-Latn" )
     {
-        const string package = "<package xmlns='http://www.idpf.org/2007/opf' version='3.0' unique-identifier='id'><metadata xmlns:dc='http://purl.org/dc/elements/1.1/'>"
-            + "<dc:identifier id='id'>stilovi</dc:identifier><dc:title>Stilovi</dc:title><dc:language>sr-Latn</dc:language></metadata><manifest>"
+        var stated = language is null ? "" : $"<dc:language>{language}</dc:language>";
+        var package = "<package xmlns='http://www.idpf.org/2007/opf' version='3.0' unique-identifier='id'><metadata xmlns:dc='http://purl.org/dc/elements/1.1/'>"
+            + $"<dc:identifier id='id'>stilovi</dc:identifier><dc:title>Stilovi</dc:title>{stated}</metadata><manifest>"
             + "<item id='glava' href='glava.xhtml' media-type='application/xhtml+xml'/><item id='css' href='knjiga.css' media-type='text/css'/></manifest><spine><itemref idref='glava'/></spine></package>";
-        var chapter = "<?xml version='1.0' encoding='utf-8'?><html xmlns='http://www.w3.org/1999/xhtml' lang='sr-Latn' xml:lang='sr-Latn'><head><title>Stilovi</title>"
-            + $"<link rel='stylesheet' href='knjiga.css'/><style>{styleElement}</style></head><body><h1>Štampa i stilovi</h1><p{paragraphAttribute}>{PrintLatinParagraph} {PrintLatinParagraph}</p>"
-            + $"<p>{PrintLatinParagraph}</p></body></html>";
+        var chapter = "<?xml version='1.0' encoding='utf-8'?><html xmlns='http://www.w3.org/1999/xhtml'><head><title>Stilovi</title>"
+            + $"<link rel='stylesheet' href='knjiga.css'/><style>{styleElement}</style></head><body>{body}</body></html>";
         return await Book.LoadBytesAsync( "stilovi.epub", await EpubBytes( "OEBPS/content.opf", new Dictionary<string, string>
         {
             [ "OEBPS/content.opf" ] = package,

@@ -12,6 +12,39 @@ Issues taken by this runner carry the `runner: fable` label and no assignee. New
 - `native-desktop` and `avalonia-devtools` are unavailable in the cloud container (`scripts/preflight.py --task gui`);
   GUI evidence is the headless suite and `scripts/capture_gui.py`.
 
+## 2026-12-05 — #449 Hyphenation, line breaking and keep constraints
+
+State: Core mapping and the engine hook implemented and verified locally (Core suite 559 passed, 0 failed; print GUI
+checks 12 passed; clone check exit 0; `tests/ci` 85 OK). Not closed: no CI run, and the points below are open.
+
+What exists
+- `src/BookProof.Core/Print/Styles/PrintBreakStyle.cs` turns `hyphenation`, `longWords`, `widows`, `orphans`,
+  `keepNext`, `keepTogether`, `linearizeTables` into user-stylesheet CSS; `PrintUserCss` is the shared owner of the
+  override/default rule writing for it and for `PrintParagraphStyle` (#448).
+- The PeachPDF fork already hyphenates by language with TeX patterns (Serbian Latin and Cyrillic, English and about
+  seventy others), honours widows, orphans, `break-after`, `break-inside` and `overflow-wrap`; the settings only had
+  no way to reach it. Nothing in the fork was changed.
+- Tests: `tests/BookProof.Tests/CoreSuite.PrintBreaks.cs` (five checks with #449 provenance): hyphenation in
+  sr-Latn, sr-Cyrl, sr and en with every source letter kept in order, long words inside the page, counted lines per
+  page for widows, orphans, heading keep and paragraph keep, a paragraph taller than two pages, layout tables.
+
+Decisions to review
+- `hyphenation` stated on is `hyphens: auto`, stated off is `hyphens: manual` (soft hyphens of the text still break);
+  unstated, the book's CSS decides. A book without `dc:language` with hyphenation on yields the finding
+  `HyphenationLanguageUnknown`. A language without patterns is not detected: the engine does not expose that.
+- The engine keeps headings with the next block by itself. `keepNext` unstated therefore declares nothing; stated on
+  is an important `break-after: avoid`; stated off is a normal `break-after: auto`, which removes the engine's keep
+  but not one the book states.
+- `linearizeTables` only reaches `table[role=presentation]` and `table[role=none]`, by child selectors, so a data
+  table (also one nested in a layout cell) is never flattened. There is no per-table "explicit selection" UI.
+- Fixing the line height below the font size (`exactLine` 12pt with 13pt text) makes the engine report `ClippedText`;
+  that is the engine's honest report, not a defect of these settings.
+
+Open acceptance points
+- Columns were not tested here (`columns`/`columnGap` have no engine mapping yet; they belong to page setup).
+- "Exact source text/anchor coverage" is tested as letters in order; anchors of hyphenated runs were not examined.
+- No GUI check or capture was added; the ribbon and inspector commands for these settings already existed.
+
 ## 2026-12-05 — #448 Paragraph metrics, line height and spacing precedence
 
 State: Core mapping and the engine hook implemented and verified locally (Core suite 554 passed, 0 failed; print GUI
@@ -210,5 +243,5 @@ Local verification (commit recorded in the git log entry that adds this section)
 - 2026-12-05, #455 UI tree before #456: stopped by this runner at its time limit after 336 checks, all passed. Not a
   complete run.
 - 2026-12-05, commit `8ea386a` (#455 and #456 UI): complete run, 679 GUI checks passed, 0 failed.
-- 2026-12-05, commits for #450 and #448: only the print GUI checks were rerun (filter `print`, 12 passed); the changes
+- 2026-12-05, commits for #450, #448 and #449: only the print GUI checks were rerun (filter `print`, 12 passed); the changes
   are confined to Core print styles and the print engine.

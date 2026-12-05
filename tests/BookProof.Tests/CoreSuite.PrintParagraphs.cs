@@ -14,15 +14,7 @@ internal sealed partial class CoreSuite
 
     private async Task PrintParagraphChecks()
     {
-        static PrintProfile Stating( params ( string Key, object Value )[] values ) => values.Aggregate( PrintProfiles.Create( "pasusi", "Pasusi" ),
-            ( profile, entry ) => PrintProfiles.Set( profile,
-                entry.Key,
-                entry.Value switch
-                {
-                    bool flag => PrintSettingValue.Of( flag ),
-                    string text => PrintSettingValue.Of( text ),
-                    _ => PrintSettingValue.Of( Convert.ToDecimal( entry.Value, System.Globalization.CultureInfo.InvariantCulture ) )
-                } ) );
+        static PrintProfile Stating( params ( string Key, object Value )[] values ) => PrintProfileStating( values );
 
         // Issue #448 ("define exact/min/normal precedence"; "preserve source unless overridden"; "precise physical/relative
         // units"): the exact line height wins over the leading and the minimum; otherwise the leading applies, raised to the
@@ -108,7 +100,7 @@ internal sealed partial class CoreSuite
             }
 
             var reset = PrintParagraphStyle.SettingKeys.Aggregate( PrintProfiles.Set( stated, "exactLine", PrintSettingValue.Of( 12m ) ), PrintProfiles.Reset );
-            Check( PrintParagraphStyle.Read( reset, book ) == PrintParagraphStyle.Read( Stating(), book ) && PrintParagraphStyle.SettingKeys.All( key => PrintSettingRegistry.Find( key ) is not null ),
+            Check( PrintParagraphStyle.Read( reset, book ) == PrintParagraphStyle.Read( Stating(), book ) && PrintSettingsAreKnown( PrintParagraphStyle.SettingKeys ),
                 "Resetting the paragraph settings did not give the book its own paragraphs back" );
             return Task.CompletedTask;
         } );
@@ -116,10 +108,7 @@ internal sealed partial class CoreSuite
         // Issue #448 ("test long paragraphs and measurements"; "accurate engine mapping"; "no loss of author block
         // structure, preserve source unless overridden"): the distances between the baselines of a long paragraph on the
         // laid-out page are the line height the settings decide, in points, against a book that states its own.
-        var service = new BookPrintService();
-
-        async Task<PrintOutput> Print( Book source, PrintProfile profile ) =>
-            await service.RenderAsync( BookSnapshot.Capture( source ), PrintProfiles.Set( PrintProfiles.Set( profile, "paper", PrintSettingValue.Of( "A6" ) ), "sourceCss", PrintSettingValue.Of( true ) ) );
+        static Task<PrintOutput> Print( Book source, PrintProfile profile ) => PrintOnA6( source, PrintProfiles.Set( profile, "sourceCss", PrintSettingValue.Of( true ) ) );
 
         var plain = await PrintStyleBook( PrintParagraphBase, "", "" );
         var styled = await PrintStyleBook( PrintParagraphBase + " body { line-height: 3 } p { margin: 0; text-indent: 0 }", "p { line-height: 2.5 }", " style='line-height: 1.6'" );
@@ -187,6 +176,24 @@ internal sealed partial class CoreSuite
             Check( SameResources( styled, before ) && styled.Documents.All( document => !document.Dirty ), "Laying the book out with paragraph settings changed the book" );
         } );
     }
+
+    /// <summary>The print of a book on A6 paper with the profile's other settings.</summary>
+    private static Task<PrintOutput> PrintOnA6( Book source, PrintProfile profile ) =>
+        new BookPrintService().RenderAsync( BookSnapshot.Capture( source ), PrintProfiles.Set( profile, "paper", PrintSettingValue.Of( "A6" ) ) );
+
+    /// <summary>Whether the registry defines every one of the settings a style reads.</summary>
+    private static bool PrintSettingsAreKnown( ImmutableArray<string> keys ) => keys.All( key => PrintSettingRegistry.Find( key ) is not null );
+
+    /// <summary>A profile that states the given settings: a toggle for a flag, a choice or text for a string, a number otherwise.</summary>
+    private static PrintProfile PrintProfileStating( params ( string Key, object Value )[] values ) => values.Aggregate( PrintProfiles.Create( "pasusi", "Pasusi" ),
+        ( profile, entry ) => PrintProfiles.Set( profile,
+            entry.Key,
+            entry.Value switch
+            {
+                bool flag => PrintSettingValue.Of( flag ),
+                string text => PrintSettingValue.Of( text ),
+                _ => PrintSettingValue.Of( Convert.ToDecimal( entry.Value, System.Globalization.CultureInfo.InvariantCulture ) )
+            } ) );
 
     /// <summary>The lines of the two paragraphs on the first page, below the one-line heading: baseline and the left and right edge of the text, in points.</summary>
     private static List<( double Baseline, double Left, double Right )> PrintParagraphLines( PrintLayout layout ) =>

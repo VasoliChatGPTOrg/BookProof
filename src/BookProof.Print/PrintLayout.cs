@@ -51,7 +51,10 @@ public enum PrintFindingKind
     ShorthandNotExpanded,
 
     /// <summary>The profile switches on both paragraph spacing modes, which exclude each other; neither applies.</summary>
-    ParagraphSpacingModesConflict
+    ParagraphSpacingModesConflict,
+
+    /// <summary>Hyphenation is on, but the book states no language, so the engine has no patterns to hyphenate by.</summary>
+    HyphenationLanguageUnknown
 }
 
 /// <summary>Something the layout could not print as the book states it, with the localized explanation.</summary>
