@@ -85,6 +85,7 @@ public sealed partial class WorkspaceState
         PrintProfile = PrintProfileFile.Restore( saved?.PrintProfile ) is { } printProfile ? PrintProfileFile.Serialize( printProfile ) : null,
         Bookmarks = BookBookmarks.Restore( saved?.Bookmarks ),
         Annotations = ReadingAnnotations.Restore( saved?.Annotations is { IsDefault: false } annotations ? annotations : null ),
+        Ink = ReadingInk.Restore( saved?.Ink is { IsDefault: false } ink ? ink : null ),
         AnnotationDisplay = AnnotationDisplay.Restore( saved?.AnnotationDisplay ),
         DisabledProofingLanguages = ProofingLanguages.Restore( saved?.DisabledProofingLanguages ),
         AutocorrectRules = AutocorrectRule.Restore( saved?.AutocorrectRules ),

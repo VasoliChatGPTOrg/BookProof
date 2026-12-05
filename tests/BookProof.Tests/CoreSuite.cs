@@ -43,6 +43,7 @@ internal sealed partial class CoreSuite
         await AccessibilityAuditChecks();
         await SourceLintChecks();
         await ReadingAnnotationChecks();
+        await ReadingInkChecks();
         await VocabularyCompletionChecks();
         await ReferenceProviderChecks();
         await ZoteroWebProviderChecks();

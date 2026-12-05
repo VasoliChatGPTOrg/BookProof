@@ -2300,4 +2300,10 @@ POSLE
   <data name="StarDictFileTooLarge" xml:space="preserve">
     <value>StarDict datoteka {0} je veća od podržanih {1} MB.</value>
   </data>
+  <data name="DrawOnTextToAddInk" xml:space="preserve">
+    <value>Crtajte po pasusu da biste dodali mastilo.</value>
+  </data>
+  <data name="InkChanged" xml:space="preserve">
+    <value>Mastilo je u međuvremenu promenjeno; pokušajte ponovo.</value>
+  </data>
 </root>

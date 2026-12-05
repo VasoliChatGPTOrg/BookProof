@@ -74,6 +74,7 @@ public sealed partial class WorkspaceState
 
         BookBookmarks.Rename( Bookmarks, side, from, to );
         Annotations = ReadingAnnotations.Rename( Annotations, side, from, to );
+        Ink = ReadingInk.Rename( Ink, side, from, to );
     }
 
     private static string ViewKey( BookSide side, string path ) => $"{side}:{path}";

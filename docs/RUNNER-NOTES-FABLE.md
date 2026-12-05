@@ -52,9 +52,33 @@ lists them under "Open points" / "Not done"):
 its CI ratchet and the refused-command check; group B as well: most of the audit remains. #440 Dictionary — Core (StarDict reader and lookup) and the look-up command with its dialog and the list of
 imported dictionaries; group B: the Reading popup, ribbon/context-menu placement and online lookup remain. #467 Research layout —
 read-only Used sources overview (Core `ReferenceUsage`, command and dialog); group B: the docked Research pane, catalog
-search, item details and exact text selection remain.
+search, item details and exact text selection remain. #439 Ink — Core model only (anchored strokes, hit testing, undo,
+persistence); group B: all pointer input, rendering and ribbon tools remain.
 
 **Labels to release if nobody continues:** `runner: fable` is on all issues above; #578 and #579 were released earlier.
+
+## 2026-12-05 — #439 Ink: anchored stroke model, eraser hit testing and undo (Core)
+
+State: Core slice implemented and verified locally; **not closed** (no CI run; no input or rendering yet, see below).
+#439 labelled `runner: fable`.
+
+- `src/BookProof.Core/Workspace/Ink/ReadingInk.cs`: `InkStroke` (tool pen/pencil/marker, `#RRGGBB` color, width, block
+  anchor as source range plus excerpt, points as fractions of the block's box with pressure; margin ink is a point
+  outside 0..1 within `MarginReach`), `ReadingInk.Create/Resolve/In/Orphans/Hits/Hit/Erase/Rename/Restore`. Anchoring
+  reuses `BookBookmarks.ResolveText`, so a stroke follows its block after edits and an orphan is reported, never moved
+  onto other text. Named limits: width 0.5–48, 2048 points per stroke (longer strokes are thinned evenly).
+- `EditingSession.ChangeInk` (`Workspace/Ink/EditingSession.Ink.cs`): each drawn or erased stroke is one Undo step that
+  restores only the ink; `WorkspaceState.Ink` is saved with the project, follows renamed resources and drops invalid
+  saved strokes.
+- Test `CoreSuite.ReadingInk.cs`: brush limits and refusals, thinning, undo/redo, stale change refused, eraser hit
+  testing at three block sizes (zoom/reflow) including margin ink and crossing strokes, moved and orphaned blocks,
+  rename, JSON save and restore, book bytes unchanged. Core suite 603 passed; `check_clones.py` exit 0.
+
+Not done from #439:
+
+- Native mouse/touch/stylus capture with pressure, the draw mode and its separation from selection, scrolling and
+  look-up; rendering strokes over text and in the margin; the Annotations ribbon tools (brush presets, color, width,
+  eraser); the orphaned-strokes list in the UI; zoom/rotation and tablet device evidence. No command exists yet.
 
 ## 2026-12-05 — #467 Research layout: used sources and their citing places
 

@@ -2300,4 +2300,10 @@ AFTER
   <data name="StarDictFileTooLarge" xml:space="preserve">
     <value>The StarDict file {0} is larger than the supported {1} MB.</value>
   </data>
+  <data name="DrawOnTextToAddInk" xml:space="preserve">
+    <value>Draw on a paragraph to add ink.</value>
+  </data>
+  <data name="InkChanged" xml:space="preserve">
+    <value>The ink changed meanwhile; try again.</value>
+  </data>
 </root>

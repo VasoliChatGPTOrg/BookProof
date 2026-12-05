@@ -236,6 +236,10 @@ public sealed partial class WorkspaceState
     [ JsonConverter( typeof( SavedEntryImmutableArray<ReadingAnnotation> ) ) ]
     public ImmutableArray<ReadingAnnotation> Annotations { get; set; } = [];
 
+    /// <summary>The reader's ink strokes in the order they were drawn; changing them goes through <see cref="EditingSession.ChangeInk"/> so Undo restores them.</summary>
+    [ JsonConverter( typeof( SavedEntryImmutableArray<InkStroke> ) ) ]
+    public ImmutableArray<InkStroke> Ink { get; set; } = [];
+
     public AnnotationDisplay AnnotationDisplay { get; set; } = new();
 
     public List<string> DisabledProofingLanguages { get; set; } = [];
