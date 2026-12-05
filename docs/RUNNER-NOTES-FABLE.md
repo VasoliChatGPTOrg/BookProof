@@ -28,7 +28,7 @@ only if the remaining points ("Not done" in its section) are split into their ow
 | #471 Regression | `266c131` | Command matrix, its CI ratchet, the refused-command check. | Most of the audit. |
 | #440 Dictionary | `08b2af5`, `5933ff5` | StarDict reader, language-aware look-up, look-up command with dialog and imported dictionaries. | Reading popup, ribbon/context-menu placement, online look-up. |
 | #467 Research layout | `8c60a4f` | Read-only Used sources overview with citing places. | Docked Research pane, catalog search, item details, exact text selection. |
-| #439 Ink | `1d9c032` | Core model only: anchored strokes, eraser hit testing, undo, persistence. | All pointer input, rendering and ribbon tools. |
+| #439 Ink | `1d9c032`, next push | Core model; drawing and erasing on Design blocks with pen, pencil, marker and eraser tools. | Ribbon tools, custom color and width, margin canvas, touch/stylus and tablet evidence, orphan list. |
 
 ## 2026-12-05 — #439 Ink: anchored stroke model, eraser hit testing and undo (Core)
 
@@ -47,11 +47,33 @@ State: Core slice implemented and verified locally; **not closed** (no CI run; n
   testing at three block sizes (zoom/reflow) including margin ink and crossing strokes, moved and orphaned blocks,
   rename, JSON save and restore, book bytes unchanged. Core suite 603 passed; `check_clones.py` exit 0.
 
+### #439 second slice — drawing and erasing on Design blocks (App)
+
+State: implemented and verified locally; **not closed** (no CI run; the points below remain).
+
+- `DesignDocument.BlockSourceRange` (Core) gives the source range a stroke is anchored to.
+- `Documents/Guides/InkMark.cs` and `DesignTextBlock.Strokes`: strokes are drawn in the block's own box from their
+  normalized points, the marker translucent behind the text, pen and pencil over it (pencil thinner at light
+  pressure); width follows the view zoom. While a tool is on the whole box takes pointer input (`TakesInk`), so a
+  stroke can start beside or below the letters.
+- `Studio/Ink/StudioWindow.Ink.cs`: commands `ink-pen`, `ink-pencil`, `ink-marker`, `ink-eraser` toggle the mode (the
+  same command again turns it off). While a mode is on, a drag on a Design block draws one stroke with the tool's
+  preset (pressure from pen or touch, full pressure from a mouse) and selects or edits nothing; the eraser removes the
+  whole stroke drawn last under the pointer. Each is one Undo step through `EditingSession.ChangeInk`. Orphaned
+  strokes are kept in the project and not drawn.
+- GUI check `GuiSuite.ReadingInk.cs` with real headless pointer input: no ink without a tool, pen and marker drags,
+  per-block rendering, eraser miss and hit, undo, save and reopen, orphan after a rewritten block, book bytes unchanged.
+  Capture `reading-ink.png` inspected: blue pen line under the first paragraph, yellow marker behind the second.
+- Test helper `RewriteDraft` replaces three copies of open-and-replace in the GUI suite; the clone allowlist shrank.
+
 Not done from #439:
 
-- Native mouse/touch/stylus capture with pressure, the draw mode and its separation from selection, scrolling and
-  look-up; rendering strokes over text and in the margin; the Annotations ribbon tools (brush presets, color, width,
-  eraser); the orphaned-strokes list in the UI; zoom/rotation and tablet device evidence. No command exists yet.
+- Ribbon placement of the tools in Annotations, custom color and width, brush presets the user can edit.
+- Ink in the margin between blocks or outside a block's box (points are clipped to the block's reach when stored, and
+  drawing outside the block's bounds is not shown), ink on images and in paged or PDF views.
+- Touch and stylus evidence on a real device, pressure curves, palm rejection, draw versus scroll on touch.
+- A list of orphaned strokes with a way to remove them; rotation.
+- Turning a tool on while a paragraph is being edited does not close that editor.
 
 ## 2026-12-05 — #467 Research layout: used sources and their citing places
 

@@ -22,8 +22,7 @@ internal sealed partial class GuiSuite
                     ( DraftStylesheet, "}", $"}} /* round {round} */" )
                 } )
                 {
-                    var buffer = studio.Session.Open( BookSide.Revision, path );
-                    studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( from, to, StringComparison.Ordinal ) );
+                    RewriteDraft( studio, path, from, to );
                 }
             }
 

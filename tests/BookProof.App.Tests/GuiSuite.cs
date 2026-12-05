@@ -224,6 +224,7 @@ internal sealed partial class GuiSuite : IDisposable
         AccessibilityAuditChecks();
         SourceLintChecks();
         ReadingAnnotationChecks();
+        ReadingInkChecks();
         KantCorpusChecks();
         Console.WriteLine( $"\n{_passed} GUI checks passed; {_failed} failed." );
         return _failed == 0 ? 0 : 1;
@@ -308,6 +309,14 @@ internal sealed partial class GuiSuite : IDisposable
         var draft = buffer.Draft.Replace( "</body>", $"<p>{text}</p></body>", StringComparison.Ordinal );
         studio.Session.UpdateDraft( buffer, draft );
         return ( buffer, draft, Snapshot( studio.Session.Project.After! ) );
+    }
+
+    /// <summary>Replaces a text in the draft of a Revision resource, as typing in its source would; returns the buffer.</summary>
+    private static SourceBuffer RewriteDraft( StudioWindow studio, string path, string from, string to )
+    {
+        var buffer = studio.Session.Open( BookSide.Revision, path );
+        studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( from, to, StringComparison.Ordinal ) );
+        return buffer;
     }
 
     /// <summary>Closes a read-only dialog and its session after checking that the draft and the committed book are what they were.</summary>

@@ -1,0 +1,88 @@
+using Avalonia.Input;
+
+namespace Vipl.BookProof.App.Tests;
+
+internal sealed partial class GuiSuite
+{
+    // Issue #439 ("Native mouse/touch/stylus strokes ..., brush presets ..., undo/erase by stroke, selection-mode
+    // separation. Store ink relative to semantic block/range and normalized local coordinates; handle reflow, changed
+    // anchors, orphaned strokes explicitly; ... no document edits"; "Test draw vs scroll/lookup, eraser hit testing,
+    // zoom/rotation, restart"): while a drawing tool is on, dragging over a Design block adds one stroke anchored to
+    // that block and selects nothing; the eraser removes the whole stroke under it; each is one Undo step; the strokes
+    // are drawn again after reopening the project and never on a block whose text was rewritten; the book is unchanged.
+    private void ReadingInkChecks() => Test( "Ink is drawn on Design blocks with the pointer while a tool is on, erased whole, undone, restored with the project and never changes the book",
+        () =>
+    {
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Ink</title></head><body><p>Kant writes about the beautiful.</p><p>The sublime follows.</p></body></html>";
+        var studio = OpenRevisionSource( source );
+        var bytes = Snapshot( studio.Session.Project.After! );
+        void ShowDesign()
+        {
+            Execute( studio, "view-design" );
+            RenderFrame( studio );
+        }
+
+        ShowDesign();
+        bool Shows( int first, int second ) => studio.State.Ink.Length == 2 && Blocks() is [ var one, var two ] && one.Strokes.Count == first && two.Strokes.Count == second;
+        DesignTextBlock[] Blocks() => [ .. studio.Views[ BookSide.Revision ].DesignBlocks.OrderBy( entry => entry.Key ).Select( entry => EditableDesignParagraph.DisplayOf( entry.Value ) ).OfType<DesignTextBlock>() ];
+        Point At( DesignTextBlock block, double x, double y ) => block.TranslatePoint( new Point( x * block.Bounds.Width, y * block.Bounds.Height ), studio )!.Value;
+        void Drag( DesignTextBlock block, params ( double X, double Y )[] path )
+        {
+            studio.MouseDown( At( block, path[ 0 ].X, path[ 0 ].Y ), MouseButton.Left );
+            foreach ( var ( x, y ) in path.Skip( 1 ) )
+            {
+                studio.MouseMove( At( block, x, y ) );
+            }
+
+            studio.MouseUp( At( block, path[ ^ 1 ].X, path[ ^ 1 ].Y ), MouseButton.Left );
+            Dispatcher.UIThread.RunJobs();
+        }
+
+        Check( new[] { "ink-pen", "ink-pencil", "ink-marker", "ink-eraser" }.All( id => studio.SearchCommandsFor( id ).Any( match => match.Id == id && match.DisabledReason is null ) ),
+            "The ink tools are not searchable, available commands" );
+        var history = studio.Session.HistoryCount;
+
+        // Without a tool the pointer selects text and adds no ink.
+        Drag( Blocks()[ 0 ], ( 0.1, 0.5 ), ( 0.6, 0.5 ) );
+        Check( studio.ActiveInkMode is null && studio.State.Ink.IsEmpty && !studio.DrawInk( Blocks()[ 0 ], [ new( 0.1, 0.5 ) ] ), "Ink was added while no drawing tool was on" );
+
+        // With the pen on, a drag adds one stroke anchored to the block under it and changes no selection.
+        Execute( studio, "ink-pen" );
+        var selection = studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Selection;
+        Drag( Blocks()[ 0 ], ( 0.1, 0.9 ), ( 0.5, 0.9 ), ( 0.9, 0.9 ) );
+        Check( studio.ActiveInkMode == StudioWindow.InkMode.Pen && studio.State.Ink is [ { Tool: InkTool.Pen, Excerpt: "<p>Kant writes about the beautiful.</p>", Path: "book.xhtml", Points: [ { Y: > 0.8 and < 1 }, .., { X: > 0.8 and < 1 } ] } ]
+            && studio.Session.HistoryCount == history + 1 && studio.GlobalStatus.Text == UiText.InkStrokeDrawn && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Selection == selection,
+            "Dragging with the pen did not add one anchored stroke without selecting: " + studio.GlobalStatus.Text );
+        Execute( studio, "ink-marker" );
+        Drag( Blocks()[ 1 ], ( 0.05, 0.5 ), ( 0.6, 0.5 ) );
+        Check( studio.State.Ink is [ _, { Tool: InkTool.Marker, Excerpt: "<p>The sublime follows.</p>" } ] && studio.Session.HistoryCount == history + 2, "The marker did not add a stroke to the second block" );
+        RenderFrame( studio );
+        Check( Blocks() is [ { Strokes.Count: 1, StrokesDrawn: 1 }, { Strokes.Count: 1, StrokesDrawn: 1 } ], "Design did not draw each stroke on its own block" );
+        SaveCapture( studio, "reading-ink.png" );
+
+        // The eraser takes the whole stroke under it and nothing elsewhere.
+        Execute( studio, "ink-eraser" );
+        Drag( Blocks()[ 0 ], ( 0.5, 0.15 ) );
+        Check( studio.State.Ink.Length == 2 && studio.GlobalStatus.Text == UiText.InkNothingToErase, "The eraser removed a stroke it did not touch" );
+        Drag( Blocks()[ 0 ], ( 0.3, 0.9 ) );
+        Check( studio.State.Ink is [ { Tool: InkTool.Marker } ] && studio.Session.HistoryCount == history + 3 && studio.GlobalStatus.Text == UiText.InkStrokeErased && Blocks()[ 0 ].Strokes.Count == 0,
+            "The eraser did not remove exactly the stroke under it" );
+        Execute( studio, "ink-eraser", "undo" );
+        RenderFrame( studio );
+        Check( studio.ActiveInkMode is null && studio.State.Ink.Length == 2 && Blocks()[ 0 ].Strokes.Count == 1, "Undo did not bring the erased stroke back to its block" );
+
+        // The strokes survive saving and reopening the project and are drawn on their blocks again.
+        ReopenProject( studio, "ink.bookproof" );
+        ShowDesign();
+        Check( Shows( 1, 1 ), "The ink did not survive reopening the project" );
+
+        // A stroke whose block was rewritten is kept as an orphan and is not drawn over the new text.
+        var buffer = RewriteDraft( studio, "book.xhtml", "The sublime follows.", "The sublime comes later." );
+        Execute( studio, "view-code" );
+        ShowDesign();
+        Check( Shows( 1, 0 ) && ReadingInk.Orphans( studio.State.Ink, BookSide.Revision, "book.xhtml", null, buffer.Draft ) is [ { Tool: InkTool.Marker } ],
+            "The stroke of a rewritten block was drawn over the new text or lost" );
+        Check( Preserved( studio.Session.Project.After!, bytes ), "Drawing or erasing changed the book" );
+        studio.CloseTestSession();
+    } );
+}

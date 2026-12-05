@@ -88,8 +88,7 @@ internal sealed partial class GuiSuite
             Check( pane.DesignFlow!.DeferredBlocks.Count( block => block.Child is not null ) < LargeResourceParagraphs / 4, "Scrolling realized most of the large resource" );
 
             watch.Restart();
-            var buffer = studio.Session.Open( BookSide.Revision, "second.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "Large paragraph 1999 ", "Edited large paragraph 1999 ", StringComparison.Ordinal ) );
+            var buffer = RewriteDraft( studio, "second.xhtml", "Large paragraph 1999 ", "Edited large paragraph 1999 " );
             Execute( studio, "apply-drafts" );
             Pump( studio.SaveProjectToAsync( Path.Combine( TempDirectory, "large-work.bookproof" ) ) );
             var save = watch.Elapsed;

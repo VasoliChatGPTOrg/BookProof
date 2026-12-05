@@ -10831,4 +10831,34 @@ Suggestion: {4}</value>
   <data name="ReferenceUsageNoPlaces" xml:space="preserve">
     <value>This source is not cited in the revision.</value>
   </data>
+  <data name="InkPenCommandTitle" xml:space="preserve">
+    <value>Draw with pen</value>
+  </data>
+  <data name="InkPencilCommandTitle" xml:space="preserve">
+    <value>Draw with pencil</value>
+  </data>
+  <data name="InkMarkerCommandTitle" xml:space="preserve">
+    <value>Draw with marker</value>
+  </data>
+  <data name="InkEraserCommandTitle" xml:space="preserve">
+    <value>Erase ink strokes</value>
+  </data>
+  <data name="InkDrawingOn" xml:space="preserve">
+    <value>Drawing is on: drag over the text in Design to draw. Choose the tool again to select text as usual.</value>
+  </data>
+  <data name="InkEraserOn" xml:space="preserve">
+    <value>The eraser is on: click a stroke in Design to erase it whole. Choose the eraser again to stop.</value>
+  </data>
+  <data name="InkModeOff" xml:space="preserve">
+    <value>Drawing is off; the pointer selects text.</value>
+  </data>
+  <data name="InkStrokeDrawn" xml:space="preserve">
+    <value>Added one ink stroke; the book is unchanged.</value>
+  </data>
+  <data name="InkStrokeErased" xml:space="preserve">
+    <value>Erased one ink stroke.</value>
+  </data>
+  <data name="InkNothingToErase" xml:space="preserve">
+    <value>There is no ink stroke here to erase.</value>
+  </data>
 </root>

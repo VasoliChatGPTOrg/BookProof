@@ -10831,4 +10831,34 @@ Predlog: {4}</value>
   <data name="ReferenceUsageNoPlaces" xml:space="preserve">
     <value>Ovaj izvor nije citiran u reviziji.</value>
   </data>
+  <data name="InkPenCommandTitle" xml:space="preserve">
+    <value>Crtaj olovkom za mastilo</value>
+  </data>
+  <data name="InkPencilCommandTitle" xml:space="preserve">
+    <value>Crtaj grafitnom olovkom</value>
+  </data>
+  <data name="InkMarkerCommandTitle" xml:space="preserve">
+    <value>Crtaj markerom</value>
+  </data>
+  <data name="InkEraserCommandTitle" xml:space="preserve">
+    <value>Briši poteze mastila</value>
+  </data>
+  <data name="InkDrawingOn" xml:space="preserve">
+    <value>Crtanje je uključeno: prevucite preko teksta u prikazu Dizajn da biste crtali. Ponovo izaberite alat da biste birali tekst kao obično.</value>
+  </data>
+  <data name="InkEraserOn" xml:space="preserve">
+    <value>Gumica je uključena: kliknite na potez u prikazu Dizajn da biste ga obrisali celog. Ponovo izaberite gumicu za kraj.</value>
+  </data>
+  <data name="InkModeOff" xml:space="preserve">
+    <value>Crtanje je isključeno; pokazivač bira tekst.</value>
+  </data>
+  <data name="InkStrokeDrawn" xml:space="preserve">
+    <value>Dodat je jedan potez mastila; knjiga nije menjana.</value>
+  </data>
+  <data name="InkStrokeErased" xml:space="preserve">
+    <value>Obrisan je jedan potez mastila.</value>
+  </data>
+  <data name="InkNothingToErase" xml:space="preserve">
+    <value>Ovde nema poteza mastila za brisanje.</value>
+  </data>
 </root>

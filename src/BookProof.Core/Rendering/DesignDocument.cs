@@ -167,6 +167,10 @@ public sealed partial class DesignDocument : IDisposable
         }
     }
 
+    /// <summary>The source range of a block, from its start tag to the end of its element, or null for a block the parser implied.</summary>
+    public ( int Start, int End )? BlockSourceRange( int index ) =>
+        index >= 0 && index < Blocks.Count && SourceStart( Blocks[ index ] ) is { } start && _sourceEnds.TryGetValue( start, out var end ) && end > start ? ( start, end ) : null;
+
     public int? BlockAtSourceOffset( int offset )
     {
         for ( var i = 0; i < Blocks.Count; i ++ )

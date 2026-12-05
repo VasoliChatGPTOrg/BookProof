@@ -257,6 +257,7 @@ public sealed partial class StudioWindow
         var display = renderer.CreateBlock( formatting, element.LocalName, zoom );
         renderer.Fill( display, element, positions );
         ApplyAnnotationMarks( document, index, display );
+        AttachInk( document, index, display, zoom );
         display.Tag = location;
         var paragraph = BindDesignParagraph( document, index, element, display, renderer, positions );
         RestoreDesignSelection( document.Buffer, index, display );
@@ -379,7 +380,7 @@ public sealed partial class StudioWindow
         AttachDesignDraftMenu( edit, buffer );
         var cell = new EditableDesignParagraph( display,
             edit,
-            () => buffer.Error is null && document.IsCurrent && document.OwnsControl( blockIndex, edit ) && !edit.IsReadOnly,
+            () => ActiveInkMode is null && buffer.Error is null && document.IsCurrent && document.OwnsControl( blockIndex, edit ) && !edit.IsReadOnly,
             ( text, source ) => document.Model.EditingOffset( element, text, source ) );
         AttachDesignParagraphKeys( edit, document, element );
 
