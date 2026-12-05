@@ -2240,4 +2240,16 @@ AFTER
   <data name="PrintPageMapNotApplied" xml:space="preserve">
     <value>The page-number map is not applied: this version numbers pages by the start, skip and Roman settings only.</value>
   </data>
+  <data name="AutomationPlanHasTooManyStages" xml:space="preserve">
+    <value>An automation plan can hold at most {0} stages.</value>
+  </data>
+  <data name="AutomationStageScopeIsNoDocument" xml:space="preserve">
+    <value>The stage "{0}" is limited to "{1}", which is no content document of the book.</value>
+  </data>
+  <data name="TheAutomationPlanFileCannotBeRead" xml:space="preserve">
+    <value>The automation plan file cannot be read.</value>
+  </data>
+  <data name="UnsupportedAutomationPlanVersion" xml:space="preserve">
+    <value>The automation plan file has version {0}, which this application does not read.</value>
+  </data>
 </root>

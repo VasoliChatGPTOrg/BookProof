@@ -270,16 +270,10 @@ internal sealed partial class CoreSuite
             preview = await session.PreviewCssTransformsAsync( rules );
             var files = await session.ApplyCssTransformsAsync( preview, [ 1, 3, 4 ] );
             var after = session.Project.After!;
-            Check( files.Select( file => file.Path ).SequenceEqual( [ "a.xhtml", "b.xhtml" ] ) && session.HistoryCount == steps + 1 && session.CanUndo, "The apply was not one undoable step over both documents" );
             Check( after.GetDocumentSource( "a.xhtml" ).Contains( "<p class='note' style=\"text-align: right\">Alpha</p>", StringComparison.Ordinal )
                 && after.GetDocumentSource( "b.xhtml" ).Contains( "<p class='note fixed' style=\"text-align: right; text-indent: 0\">Beta</p>", StringComparison.Ordinal ),
                 "The accepted subset was not written: " + after.GetDocumentSource( "a.xhtml" ) );
-            Check( SameResources( original, session.Project.Before!.Resources.Snapshot() ) && after.Resources[ CssSheet ].AsSpan().SequenceEqual( revision[ CssSheet ].AsSpan() ),
-                "The apply changed the Original or a stylesheet" );
-            Check( await TransformRefusal( () => session.ApplyCssTransformsAsync( preview ) ) == ErrorText.SourceTransformationChanged && session.HistoryCount == steps + 1, "A stale preview was applied again" );
-
-            await session.UndoAsync();
-            Check( SameResources( revision, session.Project.After!.Resources.Snapshot() ), "Undo did not restore every Revision byte" );
+            await StyledApplyWasOneUndoableStep( session, ( original, revision ), steps, files, () => session.ApplyCssTransformsAsync( preview ) );
 
             using var cancellation = new CancellationTokenSource();
             await cancellation.CancelAsync();
@@ -299,6 +293,27 @@ internal sealed partial class CoreSuite
         {
             [ CssSheet ] = [ .. Encoding.UTF8.GetBytes( stylesheet ) ]
         } );
+
+    /// <summary>
+    /// Checks what an apply over the styled session owes whatever rules made it (#455 one-transaction apply and unchanged
+    /// original; #469 atomic apply, Undo and stale revision guard): one undoable step over both chapters, the Original and
+    /// the stylesheet byte-identical, the same preview refused a second time, and undo restoring every Revision byte.
+    /// </summary>
+    private async Task StyledApplyWasOneUndoableStep( EditingSession session,
+        ( IReadOnlyDictionary<string, ImmutableArray<byte>> Original, IReadOnlyDictionary<string, ImmutableArray<byte>> Revision ) before,
+        int steps,
+        ImmutableArray<SourceFileTransformation> files,
+        Func<Task> applyAgain )
+    {
+        var after = session.Project.After!;
+        Check( files.Select( file => file.Path ).SequenceEqual( [ "a.xhtml", "b.xhtml" ] ) && session.HistoryCount == steps + 1 && session.CanUndo, "The apply was not one undoable step over both documents" );
+        Check( SameResources( before.Original, session.Project.Before!.Resources.Snapshot() ) && after.Resources[ CssSheet ].AsSpan().SequenceEqual( before.Revision[ CssSheet ].AsSpan() ),
+            "The apply changed the Original or a stylesheet" );
+        Check( await TransformRefusal( applyAgain ) == ErrorText.SourceTransformationChanged && session.HistoryCount == steps + 1, "A stale preview was applied again" );
+
+        await session.UndoAsync();
+        Check( SameResources( before.Revision, session.Project.After!.Resources.Snapshot() ), "Undo did not restore every Revision byte" );
+    }
 
     /// <summary>A session whose Revision holds two chapters that link one stylesheet with a class rule and an important rule.</summary>
     private static async Task<EditingSession> CssSession()

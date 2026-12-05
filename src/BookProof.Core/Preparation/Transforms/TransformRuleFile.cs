@@ -76,9 +76,7 @@ public static class TransformRuleFile
     /// <summary>Refuses a foreign file, a version this application does not read and a kind of rule the reader does not hold, before any rule is read.</summary>
     private static void RequireSupported( JsonElement root, string expectedKind )
     {
-        if ( root.ValueKind != JsonValueKind.Object || !root.TryGetProperty( FormatMember, out var format ) || format.ValueKind != JsonValueKind.String
-            || format.GetString() != FormatName || !root.TryGetProperty( VersionMember, out var version ) || version.ValueKind != JsonValueKind.Number
-            || !version.TryGetInt32( out var number ) || !root.TryGetProperty( RulesMember, out var rules ) || rules.ValueKind != JsonValueKind.Array )
+        if ( !TryReadHeader( root, FormatName, RulesMember, out var number, out var rules ) )
         {
             throw new InvalidDataException( ErrorText.TheTransformRulesFileCannotBeRead );
         }
@@ -96,6 +94,19 @@ public static class TransformRuleFile
                 throw new InvalidDataException( ErrorText.Format( ErrorText.UnsupportedTransformRuleKind, name ) );
             }
         }
+    }
+
+    /// <summary>
+    /// Reads what every BookProof JSON file states first: its format name, its version number and the list it holds
+    /// under <paramref name="listMember"/>. False for a file of another format or shape.
+    /// </summary>
+    internal static bool TryReadHeader( JsonElement root, string formatName, string listMember, out int version, out JsonElement entries )
+    {
+        version = 0;
+        entries = default;
+        return root.ValueKind == JsonValueKind.Object && root.TryGetProperty( FormatMember, out var format ) && format.ValueKind == JsonValueKind.String
+            && format.GetString() == formatName && root.TryGetProperty( VersionMember, out var number ) && number.ValueKind == JsonValueKind.Number
+            && number.TryGetInt32( out version ) && root.TryGetProperty( listMember, out entries ) && entries.ValueKind == JsonValueKind.Array;
     }
 
     private static TransformRuleFileEntry Entry( TextTransformRule rule ) => new( TextRuleKind,

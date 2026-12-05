@@ -12,6 +12,49 @@ Issues taken by this runner carry the `runner: fable` label and no assignee. New
 - `native-desktop` and `avalonia-devtools` are unavailable in the cloud container (`scripts/preflight.py --task gui`);
   GUI evidence is the headless suite and `scripts/capture_gui.py`.
 
+## 2026-12-05 — #469 Automation: ordered stages, dry run and transactional apply (Core)
+
+State: Core slice implemented and verified locally; **not closed** (no CI run, and the Automation workspace UI is not
+built). No command row was added to the V17 command coverage, because no command reaches this code yet.
+
+What exists, `src/BookProof.Core/Preparation/Automation/`:
+
+- `AutomationPlan` / `AutomationStage`: an ordered list of named stages (at most 64), each one set of the existing bounded
+  rules (text #454, CSS #455 or HTML #456), an enabled flag and an optional scope of content documents. Plans are values:
+  `Moved( from, to )` reorders, `With( index, change )` enables, disables or limits a stage.
+- `AutomationPipeline.Preview` / `EditingSession.PreviewAutomationAsync`: the dry run. Stages run in order over copies of
+  the sources, each reading what the earlier ones wrote; progress is reported per stage and cancellation is honoured
+  between stages and inside each stage's own pipeline. A stage that cannot run (invalid rule, scope that names no content
+  document, too many stages) stops the plan; `AutomationPreview.Refusal` says why and nothing of that plan can be applied.
+- `AutomationPreview`: per stage whether it ran, the number of changes and the changed documents; per changed document
+  the source before the first stage and after the last, with the per-rule steps of the stage pipelines for a diff.
+  `Accept( stageNumbers )` reruns the plan with only the chosen stages, since a later stage depends on earlier output.
+- `EditingSession.ApplyAutomationAsync`: writes the plan, or its chosen stages, through the same guarded path as the
+  other transforms: one undoable step, refused for a preview of another session or of a Revision that has changed since.
+- `AutomationPlanFile` (format `bookproof-automation-plan`, version 1): export and import. Each stage embeds the rules
+  file of its kind, so rule limits and refusals are the ones the rule editors already have; a foreign, newer, overlong or
+  damaged file is refused whole. `TransformRuleFile.TryReadHeader` now owns the format/version header check for both.
+
+Tests (`tests/BookProof.Tests/CoreSuite.Automation.cs`, 4 checks; Core suite 588 passed, 0 failed):
+
+- order, reorder, disable, scope, unknown scope, invalid rule and the stage limit;
+- session dry run and a run canceled between stages change neither book nor history; apply of chosen stages is one
+  undoable step; foreign and stale previews are refused; a plan with a refused stage writes nothing; undo restores bytes;
+- plan file round trip and ten refusals;
+- a book of 400 chapters through three stages, and cancellation between stages.
+
+The shared closing assertions of the #455 session test moved unchanged into `StyledApplyWasOneUndoableStep`, which the
+#469 session test also uses (clone check requires one owner); no #455 assertion was removed or weakened.
+
+Not done for #469:
+
+- The Automation workspace UI (batch queue, stage list, rule editor per stage, Before/After, progress and cancel),
+  screenshots, and GUI checks.
+- Selecting single changes inside a stage across stages: the unit of choice in a plan is the stage. Per-change accept
+  and reject exists inside each rule editor (#454–#456); carrying it through a chained plan needs a decision on how a
+  rejected change in stage N should invalidate dependent changes in later stages.
+- Stages for the structure operations of #185/#421 (only the three rule kinds are stages).
+
 ## 2026-12-05 — #462 Sheet imposition (with the Core of #419)
 
 State: sheet plan and imposed PDF implemented in Core and the print library; verified locally; **not closed** (no CI
@@ -531,3 +574,5 @@ Local verification (commit recorded in the git log entry that adds this section)
   (#457, #460): print GUI checks only (12 passed).
 - 2026-12-05, commit `aa8b440` (#460 and #458 included): complete run, 679 GUI checks passed, 0 failed. Later commits
   (#461, #459): print GUI checks only (12 passed).
+- 2026-12-05, commit `69cc279` (#461 and #459 included): complete run, 679 GUI checks passed, 0 failed. Later commits
+  (#462, #469) are Core and print-engine only and were verified with the Core suite.

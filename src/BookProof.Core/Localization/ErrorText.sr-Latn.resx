@@ -2240,4 +2240,16 @@ POSLE
   <data name="PrintPageMapNotApplied" xml:space="preserve">
     <value>Mapa brojeva strana se ne primenjuje: ova verzija numeriše strane samo podešavanjima početka, preskakanja i rimskih brojeva.</value>
   </data>
+  <data name="AutomationPlanHasTooManyStages" xml:space="preserve">
+    <value>Plan automatizacije može imati najviše {0} faza.</value>
+  </data>
+  <data name="AutomationStageScopeIsNoDocument" xml:space="preserve">
+    <value>Faza „{0}“ je ograničena na „{1}“, što nije dokument sadržaja ove knjige.</value>
+  </data>
+  <data name="TheAutomationPlanFileCannotBeRead" xml:space="preserve">
+    <value>Datoteka plana automatizacije ne može da se pročita.</value>
+  </data>
+  <data name="UnsupportedAutomationPlanVersion" xml:space="preserve">
+    <value>Datoteka plana automatizacije ima verziju {0}, koju ova aplikacija ne čita.</value>
+  </data>
 </root>
