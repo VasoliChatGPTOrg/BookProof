@@ -12,6 +12,47 @@ Issues taken by this runner carry the `runner: fable` label and no assignee. New
 - `native-desktop` and `avalonia-devtools` are unavailable in the cloud container (`scripts/preflight.py --task gui`);
   GUI evidence is the headless suite and `scripts/capture_gui.py`.
 
+## 2026-12-05 — #447 Font rescaling, family mapping and embedding settings
+
+State: a Core and engine slice implemented and verified locally (Core suite 564 passed, 0 failed; print GUI checks 12
+passed; clone check exit 0; `tests/ci` 85 OK). Not closed: no CI run, and several acceptance points are open below.
+
+What exists
+- `PrintFontScale` and `PrintFontStyle` in `src/BookProof.Core/Print/Styles/`; `PrintStylePolicy.WithFontScale`
+  rewrites only the values of absolute `font-size` declarations (lengths and the keywords `xx-small` to `xxx-large`)
+  as `rem`, in stylesheets, style elements and kept style attributes.
+- Engine: a stated `size` is the root font size; unless `preserveSize` is on, the flow is built a second time with the
+  scale, because the scale needs the book's own body size from the first reading. `font` with `fallback`, `monoSize`,
+  `fontLigatures` are user-stylesheet declarations; `serif`/`sans`/`mono` remap the generic keywords where the family
+  is installed; with `keepLigatures` off the flow copy prints the letters of U+FB00 to U+FB06.
+- Findings: `FontNotAvailable` (a stated family or `embedFamily` that is not installed), `FontSizeScaleNotValid`,
+  `FontEmbeddingNotAdjustable`.
+- Tests: `tests/BookProof.Tests/CoreSuite.PrintFonts.cs` (five checks with #447 provenance); sizes are measured on the
+  page through a leading of two.
+
+Decisions to review
+- Unstated defaults are normal declarations on `html` (`"Georgia", serif`, 11pt) and on `pre, code, kbd, samp, tt`
+  (10pt); a book that states its own wins. The default print of a book without sizes is therefore 11pt, not the
+  engine's 12pt.
+- The source base for rescaling is the book's root/body size where `PrintAuthorStyle` can read it, else 12pt.
+- The `font` shorthand is not rescaled; legacy `<font size>` is ignored.
+- The engine always embeds subsets of the fonts a PDF uses and exposes no switch, so `embedAll`/`subsetFonts` off is
+  reported instead of applied. `embedFamily` is only checked for presence.
+
+Open acceptance points
+- "Real installed font selector": the registry still offers fixed family names; no installed-font enumeration or UI.
+- License-aware embedding (OS/2 `fsType`) is not read anywhere.
+- Generic family remapping is not covered by an engine test, because no family is installed on every platform; only
+  the Core mapping and the missing-family finding are tested.
+- "Searchable PDF": the page model text is tested, the text layer of the PDF bytes is not extracted.
+- No GUI check or capture was added.
+
+Observed while testing
+- `Structure detection leaves the book and its valid and invalid drafts unchanged ...`
+  (`tests/BookProof.Tests/CoreSuite.StructureDetection.cs`, #453, other runner) failed once in three otherwise
+  identical Core runs with "Detection changed the book or a draft"; it compares two `ExportBytesAsync` results. Not
+  investigated here.
+
 ## 2026-12-05 — #449 Hyphenation, line breaking and keep constraints
 
 State: Core mapping and the engine hook implemented and verified locally (Core suite 559 passed, 0 failed; print GUI
@@ -243,5 +284,5 @@ Local verification (commit recorded in the git log entry that adds this section)
 - 2026-12-05, #455 UI tree before #456: stopped by this runner at its time limit after 336 checks, all passed. Not a
   complete run.
 - 2026-12-05, commit `8ea386a` (#455 and #456 UI): complete run, 679 GUI checks passed, 0 failed.
-- 2026-12-05, commits for #450, #448 and #449: only the print GUI checks were rerun (filter `print`, 12 passed); the changes
+- 2026-12-05, commits for #450, #448, #449 and #447: only the print GUI checks were rerun (filter `print`, 12 passed); the changes
   are confined to Core print styles and the print engine.

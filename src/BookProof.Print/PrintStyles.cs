@@ -8,11 +8,35 @@ namespace Vipl.BookProof.Print;
 /// stylesheets without the filtered declarations, and the print-only CSS that comes after the book's own. It changes
 /// only the copies the layout reads; what it leaves out or cannot do is a finding of the layout.
 /// </summary>
-internal sealed class PrintStyles( PrintStylePolicy policy, PrintExtraCss printOnly )
+internal sealed class PrintStyles( PrintStylePolicy policy, PrintExtraCss printOnly, bool decomposesLigatures )
 {
+    private const string UnicodeLigaturesKey = "keepLigatures";
+
     private readonly SortedDictionary<string, int> _notExpanded = new( StringComparer.Ordinal );
 
-    internal static PrintStyles Read( PrintProfile profile ) => new( PrintStylePolicy.Read( profile ), PrintExtraCss.Read( profile ) );
+    internal static PrintStyles Read( PrintProfile profile ) =>
+        new( PrintStylePolicy.Read( profile ), PrintExtraCss.Read( profile ), !PrintProfiles.Value( profile, UnicodeLigaturesKey ).Flag );
+
+    /// <summary>These styles with the book's absolute font sizes following the profile's base size (#447); what they count starts again.</summary>
+    internal PrintStyles Rescaling( PrintFontScale scale ) => new( policy.WithFontScale( scale ), printOnly, decomposesLigatures );
+
+    /// <summary>
+    /// Prints the letters of Unicode ligature characters where the profile does not keep them (#447). Only the copy the
+    /// flow is built from changes; the book keeps its characters.
+    /// </summary>
+    internal void ApplyToText( IDocument document )
+    {
+        if ( !decomposesLigatures || document.Body is not { } body )
+            return;
+        foreach ( var text in body.Descendants<IText>() )
+        {
+            var letters = PrintFontStyle.DecomposeLigatures( text.Data );
+            if ( letters.Length != text.Data.Length )
+            {
+                text.Data = letters;
+            }
+        }
+    }
 
     /// <summary>The print-only CSS that may be used, which applies after every stylesheet of the book.</summary>
     internal string PrintOnlyCss => printOnly.Css;

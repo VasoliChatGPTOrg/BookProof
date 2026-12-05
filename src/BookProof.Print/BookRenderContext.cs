@@ -32,7 +32,7 @@ internal sealed class BookRenderContext : PdfRenderContext
     private readonly ConcurrentDictionary<int, byte> _missingCodePoints = new();
     private readonly ConcurrentDictionary<string, byte> _unavailableResources = new( StringComparer.Ordinal );
 
-    internal BookRenderContext( BookSnapshot book, Uri documentBase, PrintStyles styles )
+    internal BookRenderContext( BookSnapshot book, Uri documentBase, PrintStyles styles, ImmutableArray<PrintGenericFont> genericFonts )
     {
         _book = book;
         _styles = styles;
@@ -40,6 +40,12 @@ internal sealed class BookRenderContext : PdfRenderContext
         foreach ( var ( keyword, generic ) in FontDefaults.GenericFamilies )
         {
             AddFontFamilyMapping( keyword, FontSet.ResolveGeneric( generic, IsFontExists ) ?? FontDefaults.DefaultFamily );
+        }
+
+        // The profile's family for a generic keyword replaces the engine's choice only where that family is installed (#447).
+        foreach ( var font in genericFonts.Where( font => IsFontExists( font.Family ) ) )
+        {
+            AddFontFamilyMapping( font.Keyword, font.Family );
         }
     }
 

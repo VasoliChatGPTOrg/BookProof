@@ -31,7 +31,10 @@ public enum PrintStyleFilters
 /// <param name="NotExpanded">The known shorthand declarations kept as written because their value could not be split with certainty.</param>
 public sealed record PrintStyleText( string Text, int Removed, int Expanded, int NotExpanded )
 {
-    public bool Changed => Removed + Expanded > 0;
+    /// <summary>How many absolute font sizes were rewritten to follow the profile's base size (#447).</summary>
+    public int Rescaled { get; init; }
+
+    public bool Changed => Removed + Expanded + Rescaled > 0;
 }
 
 /// <summary>
@@ -76,6 +79,12 @@ public sealed partial class PrintStylePolicy
     }
 
     /// <summary>A print that keeps style attributes and changes no style.</summary>
+    /// <summary>This policy with the book's absolute font sizes following a base size, or as the book states them for null.</summary>
+    public PrintStylePolicy WithFontScale( PrintFontScale? scale ) => new( KeepsInlineStyles, Filters, string.Join( ",", OtherProperties.Concat( UnusableProperties ) ), ExpandsShorthands )
+    {
+        FontScale = scale
+    };
+
     public static PrintStylePolicy KeepEverything { get; } = new( true, PrintStyleFilters.None, "", false );
 
     /// <summary>Whether style attributes take part in the print; without them only stylesheets style the text.</summary>
@@ -92,7 +101,10 @@ public sealed partial class PrintStylePolicy
     public bool ExpandsShorthands { get; }
 
     /// <summary>Whether the policy changes any declaration it keeps; without that a stylesheet is used as the book holds it.</summary>
-    public bool ChangesDeclarations => Filters != PrintStyleFilters.None || !OtherProperties.IsEmpty || ExpandsShorthands;
+    /// <summary>How the book's absolute font sizes follow the profile's base size (#447); null where they stay as the book states them.</summary>
+    public PrintFontScale? FontScale { get; init; }
+
+    public bool ChangesDeclarations => Filters != PrintStyleFilters.None || !OtherProperties.IsEmpty || ExpandsShorthands || FontScale is not null;
 
     [ GeneratedRegex( "^(?:--[A-Za-z0-9_-]+|-?[A-Za-z_][A-Za-z0-9_-]*)$" ) ]
     private static partial Regex PropertyName();
@@ -146,7 +158,7 @@ public sealed partial class PrintStylePolicy
     private PrintStyleText Filter( string text, CssSource source )
     {
         var result = new StringBuilder( text );
-        int removed = 0, expanded = 0, notExpanded = 0;
+        int removed = 0, expanded = 0, notExpanded = 0, rescaled = 0;
         foreach ( var declaration in source.Declarations.Where( declaration => !declaration.Descriptor ).Reverse() )
         {
             if ( Removes( declaration.Property ) )
@@ -156,9 +168,23 @@ public sealed partial class PrintStylePolicy
                 continue;
             }
 
+            var ( value, important ) = Core.InlineStyle.SplitImportance( text[ declaration.ValueStart .. declaration.ValueEnd ] );
+            if ( FontScale is not null && Normalized( declaration.Property ) == CssProperties.FontSize )
+            {
+                if ( FontScale.Rescale( value ) is { } size )
+                {
+                    rescaled ++;
+                    var written = text[ declaration.ValueStart .. declaration.ValueEnd ];
+                    var before = written[ .. ( written.Length - written.TrimStart().Length ) ];
+                    var after = written[ written.TrimEnd().Length .. ];
+                    result.Remove( declaration.ValueStart, written.Length ).Insert( declaration.ValueStart, before + size + Importance( important ) + after );
+                }
+
+                continue;
+            }
+
             if ( !ExpandsShorthands || !CssShorthands.IsKnown( declaration.Property ) )
                 continue;
-            var ( value, important ) = Core.InlineStyle.SplitImportance( text[ declaration.ValueStart .. declaration.ValueEnd ] );
             if ( CssShorthands.Expand( declaration.Property, value ) is not { } longhands )
             {
                 notExpanded ++;
@@ -169,10 +195,15 @@ public sealed partial class PrintStylePolicy
             var kept = longhands.Where( longhand => !Removes( longhand.Property ) ).ToArray();
             removed += longhands.Length - kept.Length;
             var terminated = declaration.End > declaration.ValueEnd;
-            var written = string.Join( "; ", kept.Select( longhand => longhand.Property + ": " + longhand.Value + ( important ? " " + Core.InlineStyle.ImportantMark : "" ) ) );
-            result.Remove( declaration.Start, declaration.End - declaration.Start ).Insert( declaration.Start, written.Length > 0 && terminated ? written + ";" : written );
+            var longhandText = string.Join( "; ", kept.Select( longhand => longhand.Property + ": " + longhand.Value + Importance( important ) ) );
+            result.Remove( declaration.Start, declaration.End - declaration.Start ).Insert( declaration.Start, longhandText.Length > 0 && terminated ? longhandText + ";" : longhandText );
         }
 
-        return new( result.ToString(), removed, expanded, notExpanded );
+        return new( result.ToString(), removed, expanded, notExpanded )
+        {
+            Rescaled = rescaled
+        };
     }
+
+    private static string Importance( bool important ) => important ? " " + Core.InlineStyle.ImportantMark : "";
 }

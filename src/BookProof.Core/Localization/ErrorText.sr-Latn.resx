@@ -2207,4 +2207,13 @@ POSLE
   <data name="PrintHyphenationNeedsTheBookLanguage" xml:space="preserve">
     <value>Hifenacija je uključena, ali knjiga ne navodi jezik. Reči se dele samo tamo gde sam tekst sadrži meke crtice.</value>
   </data>
+  <data name="PrintFontFamilyNotAvailable" xml:space="preserve">
+    <value>Familija fonta „{0}“ nije instalirana i knjiga je ne sadrži. Štampa koristi zamenski font.</value>
+  </data>
+  <data name="PrintFontSizeScaleNotValid" xml:space="preserve">
+    <value>Skala veličina fonta mora da navede {0} veličina u tačkama, od najmanje. Koristi se podrazumevana skala.</value>
+  </data>
+  <data name="PrintFontEmbeddingNotAdjustable" xml:space="preserve">
+    <value>Profil isključuje ugrađivanje ili podskupove fontova. PDF i dalje ugrađuje podskupove fontova koje koristi.</value>
+  </data>
 </root>

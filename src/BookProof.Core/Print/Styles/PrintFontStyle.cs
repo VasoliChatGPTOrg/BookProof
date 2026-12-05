@@ -1,0 +1,130 @@
+using System.Globalization;
+
+namespace Vipl.BookProof.Core;
+
+/// <summary>A family the profile asks a CSS generic family keyword to stand for.</summary>
+/// <param name="Keyword">The generic family keyword: <c>serif</c>, <c>sans-serif</c> or <c>monospace</c>.</param>
+/// <param name="Family">The family to use for it.</param>
+/// <param name="Stated">Whether the profile states the family; a default that is not installed is passed over without a warning.</param>
+public readonly record struct PrintGenericFont( string Keyword, string Family, bool Stated );
+
+/// <summary>
+/// The font settings of a print profile for the print engine (#447): the body font and its fallback, the base size with
+/// the rescaling of the book's absolute sizes, the monospace size, the families of the generic keywords, and ligatures.
+/// <list type="bullet">
+/// <item>The book is preserved unless the profile overrides it, as for the paragraph settings: a stated body font or
+/// base size is an important user declaration, the default a normal declaration on the root element.</item>
+/// <item>A stated base size is the root font size. Unless the profile preserves source sizes, the book's absolute font
+/// sizes are rescaled to it by <see cref="Scale"/>; preserved, they stay as the book states them.</item>
+/// <item>The body font is followed by the default generic family, so text the font has no glyphs for and a font that is
+/// not installed fall back within the same kind of face.</item>
+/// <item>Shaping ligatures switched off are a declaration; Unicode ligature characters are text, and
+/// <see cref="DecomposesLigatures"/> asks the layout to print their letters instead, without changing the book.</item>
+/// <item>The engine always embeds the fonts a PDF uses, as subsets. A profile that switches embedding or subsetting off
+/// asks for something the engine cannot do, and <see cref="EmbeddingNotAdjustable"/> reports it.</item>
+/// </list>
+/// </summary>
+public sealed record PrintFontStyle( string Css, PrintFontScale? Scale, ImmutableArray<PrintGenericFont> GenericFonts, ImmutableArray<string> StatedFamilies, bool DecomposesLigatures,
+    bool SizeScaleNotValid, bool EmbeddingNotAdjustable )
+{
+    private const string FontKey = "font", SizeKey = "size", PreserveSizeKey = "preserveSize", SizeScaleKey = "sizeMap", FallbackKey = "fallback", MonoSizeKey = "monoSize";
+    private const string EmbedFamilyKey = "embedFamily", EmbedAllKey = "embedAll", SubsetKey = "subsetFonts", UnicodeLigaturesKey = "keepLigatures", ShapingLigaturesKey = "fontLigatures";
+
+    private const string PointUnit = "pt", Everything = "*", FontVariantLigatures = "font-variant-ligatures", NoLigatures = "none";
+
+    /// <summary>The elements whose text is set in the monospace size.</summary>
+    private const string MonospaceElements = "pre, code, kbd, samp, tt";
+
+    /// <summary>The generic family keywords the profile maps, each with the setting that names its family.</summary>
+    private static readonly ImmutableArray<( string Key, string Keyword )> GenericKeys = [ ( "serif", "serif" ), ( "sans", "sans-serif" ), ( "mono", "monospace" ) ];
+
+    /// <summary>The settings read here, by key.</summary>
+    public static ImmutableArray<string> SettingKeys { get; } =
+    [
+        FontKey, SizeKey, PreserveSizeKey, SizeScaleKey, .. GenericKeys.Select( generic => generic.Key ), MonoSizeKey, FallbackKey, EmbedFamilyKey, EmbedAllKey, SubsetKey, UnicodeLigaturesKey,
+        ShapingLigaturesKey
+    ];
+
+    /// <summary>The Unicode ligature characters and the letters each stands for.</summary>
+    public static ImmutableArray<( char Ligature, string Letters )> UnicodeLigatures { get; } =
+        [ ( 'ﬀ', "ff" ),
+            ( 'ﬁ', "fi" ),
+            ( 'ﬂ', "fl" ),
+            ( 'ﬃ', "ffi" ),
+            ( 'ﬄ', "ffl" ),
+            ( 'ﬅ', "st" ),
+            ( 'ﬆ', "st" ) ];
+
+    /// <summary>The font style of a profile for a book whose CSS states what <paramref name="author"/> holds.</summary>
+    public static PrintFontStyle Read( PrintProfile profile, PrintAuthorStyle author )
+    {
+        ArgumentNullException.ThrowIfNull( profile );
+        ArgumentNullException.ThrowIfNull( author );
+        var rules = new List<string>();
+        var statedFamilies = ImmutableArray.CreateBuilder<string>();
+        var fallback = PrintProfiles.Value( profile, FallbackKey ).Text;
+        var font = PrintUserCss.Resolve( profile, author, FontKey );
+        if ( font.Origin != PrintSettingOrigin.Document )
+        {
+            var stated = font.Origin == PrintSettingOrigin.Profile;
+            var families = font.Value.Text == fallback ? fallback : FamilyName( font.Value.Text ) + ", " + fallback;
+            rules.Add( PrintUserCss.Rule( stated ? PrintUserCss.BodyText : PrintUserCss.Root, CssProperties.FontFamily, families, stated ) );
+            if ( stated )
+            {
+                statedFamilies.Add( font.Value.Text );
+            }
+        }
+
+        var scaleSizes = PrintFontScale.ParseScale( PrintProfiles.Value( profile, SizeScaleKey ).Text );
+        PrintFontScale? scale = null;
+        var size = PrintUserCss.Resolve( profile, author, SizeKey );
+        if ( size.Origin != PrintSettingOrigin.Document )
+        {
+            var stated = size.Origin == PrintSettingOrigin.Profile;
+            rules.Add( PrintUserCss.Rule( PrintUserCss.Root, CssProperties.FontSize, Points( size.Value.Number ), stated ) );
+            if ( stated && !PrintProfiles.Value( profile, PreserveSizeKey ).Flag )
+            {
+                var defaultSizes = PrintFontScale.ParseScale( PrintSettingRegistry.Find( SizeScaleKey )!.Default.Text )!.Value;
+                scale = new( author.Value( SizeKey )?.Number ?? PrintFontScale.InitialSizePoints, scaleSizes ?? defaultSizes );
+            }
+        }
+
+        rules.Add( PrintUserCss.Rule( MonospaceElements, CssProperties.FontSize, Points( PrintProfiles.Value( profile, MonoSizeKey ).Number ), PrintProfiles.States( profile, MonoSizeKey ) ) );
+        if ( !PrintProfiles.Value( profile, ShapingLigaturesKey ).Flag )
+        {
+            rules.Add( PrintUserCss.Rule( Everything, FontVariantLigatures, NoLigatures, true ) );
+        }
+
+        var generics = GenericKeys
+            .Select( generic => new PrintGenericFont( generic.Keyword, PrintProfiles.Value( profile, generic.Key ).Text, PrintProfiles.States( profile, generic.Key ) ) )
+            .Where( generic => generic.Family != generic.Keyword )
+            .ToImmutableArray();
+        statedFamilies.AddRange( generics.Where( generic => generic.Stated ).Select( generic => generic.Family ) );
+        if ( PrintProfiles.Value( profile, EmbedFamilyKey ).Text.Trim() is { Length: > 0 } embedded )
+        {
+            statedFamilies.Add( embedded );
+        }
+
+        return new( string.Join( " ", rules ),
+            scale,
+            generics,
+            [ .. statedFamilies.Where( family => !IsGeneric( family ) ).Distinct( StringComparer.OrdinalIgnoreCase ) ],
+            !PrintProfiles.Value( profile, UnicodeLigaturesKey ).Flag,
+            scaleSizes is null,
+            !PrintProfiles.Value( profile, EmbedAllKey ).Flag || !PrintProfiles.Value( profile, SubsetKey ).Flag );
+    }
+
+    /// <summary>The text with the letters of each Unicode ligature character in its place.</summary>
+    public static string DecomposeLigatures( string text )
+    {
+        ArgumentNullException.ThrowIfNull( text );
+        return UnicodeLigatures.Aggregate( text, ( current, entry ) => current.Replace( entry.Ligature.ToString(), entry.Letters, StringComparison.Ordinal ) );
+    }
+
+    private static bool IsGeneric( string family ) => GenericKeys.Any( generic => generic.Keyword == family );
+
+    /// <summary>A family as CSS names it: a generic keyword as it is, any other name quoted.</summary>
+    private static string FamilyName( string family ) => IsGeneric( family ) ? family : "\"" + family.Replace( "\\", "\\\\", StringComparison.Ordinal ).Replace( "\"", "\\\"", StringComparison.Ordinal ) + "\"";
+
+    private static string Points( decimal size ) => size.ToString( "0.####", CultureInfo.InvariantCulture ) + PointUnit;
+}

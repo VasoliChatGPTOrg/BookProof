@@ -33,8 +33,16 @@ public sealed class BookPrintService
         var findings = ImmutableArray.CreateBuilder<PrintFinding>();
         var styles = PrintStyles.Read( profile );
         var flow = PrintFlow.Build( book, styles, cancellationToken );
-        findings.AddRange( flow.Findings );
         var author = PrintAuthorStyle.Read( flow.Stylesheets, cancellationToken );
+        var fonts = PrintFontStyle.Read( profile, author );
+        if ( fonts.Scale is { } scale )
+        {
+            // The scale needs the size of the book's own body text, which only the first reading of its stylesheets gives.
+            styles = styles.Rescaling( scale );
+            flow = PrintFlow.Build( book, styles, cancellationToken );
+        }
+
+        findings.AddRange( flow.Findings );
         var page = PrintPageStyle.Resolve( profile, author, findings );
         var paragraphs = PrintParagraphStyle.Read( profile, author );
         var breaks = PrintBreakStyle.Read( profile, author );
@@ -55,11 +63,11 @@ public sealed class BookPrintService
             Syntax = DocumentSyntax.Xml,
             RecordTextRuns = true,
             DefaultLanguage = language,
-            UserStyleSheet = string.Join( " ", page.Css, paragraphs.Css, breaks.Css, PrintFlow.Style, PrintFootnotes.Style )
+            UserStyleSheet = string.Join( " ", page.Css, fonts.Css, paragraphs.Css, breaks.Css, PrintFlow.Style, PrintFootnotes.Style )
         };
         page.Apply( options );
 
-        var context = new BookRenderContext( book, flow.BaseUri, styles );
+        var context = new BookRenderContext( book, flow.BaseUri, styles, fonts.GenericFonts );
         cancellationToken.ThrowIfCancellationRequested();
         using var document = await HtmlDocument.LoadAsync( flow.Xhtml, context, options );
         cancellationToken.ThrowIfCancellationRequested();
@@ -72,7 +80,27 @@ public sealed class BookPrintService
         var pdf = await WritePdfAsync( document, context, Title( book ), language, cancellationToken );
         findings.AddRange( EngineFindings( document, context, pages ) );
         findings.AddRange( styles.Findings() );
+        findings.AddRange( FontFindings( fonts, context ) );
         return new( new( pages, findings.ToImmutable() ), pdf );
+    }
+
+    /// <summary>What the font settings ask for that this print could not do: families that are not installed, an unreadable size scale, embedding switched off.</summary>
+    private static IEnumerable<PrintFinding> FontFindings( PrintFontStyle fonts, BookRenderContext context )
+    {
+        foreach ( var family in fonts.StatedFamilies.Where( family => !context.IsFontExists( family ) ) )
+        {
+            yield return new( PrintFindingKind.FontNotAvailable, ErrorText.Format( ErrorText.PrintFontFamilyNotAvailable, family ) );
+        }
+
+        if ( fonts.SizeScaleNotValid )
+        {
+            yield return new( PrintFindingKind.FontSizeScaleNotValid, ErrorText.Format( ErrorText.PrintFontSizeScaleNotValid, PrintFontScale.Keywords.Length ) );
+        }
+
+        if ( fonts.EmbeddingNotAdjustable )
+        {
+            yield return new( PrintFindingKind.FontEmbeddingNotAdjustable, ErrorText.PrintFontEmbeddingNotAdjustable );
+        }
     }
 
     private static ImmutableArray<PrintPage> Pages( HtmlDocument document, PrintAnchors anchors, CancellationToken cancellationToken )

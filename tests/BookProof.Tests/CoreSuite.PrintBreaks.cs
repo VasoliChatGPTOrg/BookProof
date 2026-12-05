@@ -42,8 +42,7 @@ internal sealed partial class CoreSuite
             return Task.CompletedTask;
         } );
 
-        static Task<PrintOutput> Print( Book source, params ( string Key, object Value )[] values ) =>
-            PrintOnA6( source, PrintProfileStating( [ ( "exactLine", 12 ), ( "noParaSpace", true ), .. values ] ) );
+        static Task<PrintOutput> Print( Book source, params ( string Key, object Value )[] values ) => PrintLinesOnA6( source, ( "exactLine", 12 ), values );
 
         static string Letters( PrintLayout layout ) => string.Concat( layout.Pages.SelectMany( page => page.TextRuns ).SelectMany( run => run.Text ).Where( char.IsLetterOrDigit ) );
 

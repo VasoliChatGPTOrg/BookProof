@@ -54,7 +54,16 @@ public enum PrintFindingKind
     ParagraphSpacingModesConflict,
 
     /// <summary>Hyphenation is on, but the book states no language, so the engine has no patterns to hyphenate by.</summary>
-    HyphenationLanguageUnknown
+    HyphenationLanguageUnknown,
+
+    /// <summary>A font family the profile states is not installed and the book does not bring it; the engine's fallback is used.</summary>
+    FontNotAvailable,
+
+    /// <summary>The profile's font size scale is not one size for each absolute-size keyword; the default scale is used.</summary>
+    FontSizeScaleNotValid,
+
+    /// <summary>The profile switches font embedding or subsetting off, which the engine cannot do: a PDF always embeds subsets of its fonts.</summary>
+    FontEmbeddingNotAdjustable
 }
 
 /// <summary>Something the layout could not print as the book states it, with the localized explanation.</summary>

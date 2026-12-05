@@ -2207,4 +2207,13 @@ AFTER
   <data name="PrintHyphenationNeedsTheBookLanguage" xml:space="preserve">
     <value>Hyphenation is on, but the book states no language. Words are hyphenated only where the text itself holds soft hyphens.</value>
   </data>
+  <data name="PrintFontFamilyNotAvailable" xml:space="preserve">
+    <value>The font family “{0}” is not installed and the book does not provide it. The print uses a fallback font.</value>
+  </data>
+  <data name="PrintFontSizeScaleNotValid" xml:space="preserve">
+    <value>The font size scale must list {0} sizes in points, smallest first. The default scale is used.</value>
+  </data>
+  <data name="PrintFontEmbeddingNotAdjustable" xml:space="preserve">
+    <value>The profile switches font embedding or subsetting off. The PDF still embeds subsets of the fonts it uses.</value>
+  </data>
 </root>

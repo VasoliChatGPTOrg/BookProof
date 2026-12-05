@@ -133,6 +133,7 @@ internal sealed class PrintFlow
             cancellationToken.ThrowIfCancellationRequested();
             DeclareNamespaces( document.Dom.DocumentElement, root );
             styles.ApplyToStyleAttributes( document.Dom, document.Path );
+            styles.ApplyToText( document.Dom );
             head.Add( document, findings );
             var section = Section( flow, document, sectionIds[ document.Path ], findings );
             AnchorElements( document, section.Id!, ids, anchors );

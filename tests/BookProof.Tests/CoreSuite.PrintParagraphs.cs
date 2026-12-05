@@ -181,6 +181,10 @@ internal sealed partial class CoreSuite
     private static Task<PrintOutput> PrintOnA6( Book source, PrintProfile profile ) =>
         new BookPrintService().RenderAsync( BookSnapshot.Capture( source ), PrintProfiles.Set( profile, "paper", PrintSettingValue.Of( "A6" ) ) );
 
+    /// <summary>The print of a book on A6 paper with one stated line height and no space between paragraphs, so that lines can be counted and measured.</summary>
+    private static Task<PrintOutput> PrintLinesOnA6( Book source, ( string Key, object Value ) lineHeight, ( string Key, object Value )[] settings ) =>
+        PrintOnA6( source, PrintProfileStating( [ lineHeight, ( "noParaSpace", true ), .. settings ] ) );
+
     /// <summary>Whether the registry defines every one of the settings a style reads.</summary>
     private static bool PrintSettingsAreKnown( ImmutableArray<string> keys ) => keys.All( key => PrintSettingRegistry.Find( key ) is not null );
 
