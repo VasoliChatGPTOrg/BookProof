@@ -12,6 +12,46 @@ Issues taken by this runner carry the `runner: fable` label and no assignee. New
 - `native-desktop` and `avalonia-devtools` are unavailable in the cloud container (`scripts/preflight.py --task gui`);
   GUI evidence is the headless suite and `scripts/capture_gui.py`.
 
+## 2026-12-05 — #462 Sheet imposition (with the Core of #419)
+
+State: sheet plan and imposed PDF implemented in Core and the print library; verified locally; **not closed** (no CI
+run; not reachable from the UI yet). #419, which #462 extends, had no implementation; this is its first.
+
+What exists:
+
+- Core, `src/BookProof.Core/Print/Sheets/`: `PrintImpositionSettings.Read( profile )` (`imposition`, `duplex`,
+  `sheetPaper`, `sheetOrientation`, `hardMargin`, `bleed`, `creep`, `cropMarks`) and `PrintImpositionPlan.Create`,
+  which says which page stands where on which side of which sheet: sequential, 2-up, saddle-stitched booklet and
+  signatures of 16 or 32 pages, with blank padding, the back turned for the duplex edge, manual duplex order, creep
+  and the fit of the pages on the printable sheet.
+- Print, `src/BookProof.Print/Sheets/PrintImposer.cs`: `PrintImposer.ImposeAsync( output, profile )` reads the PDF of
+  a finished print and writes a second PDF with one page for each sheet side, every book page at its own size, with
+  optional crop marks. The print and the profile are not changed.
+- Tests: `tests/BookProof.Tests/CoreSuite.PrintSheets.cs` (4 checks), annotated with the #462 and #419 criteria: every
+  imposition with 0 to 70 pages places each page exactly once; the imposed PDF is read back for sheet size, the half
+  each page stands on, unscaled text and no duplicated or missing page.
+
+Decisions a reviewer should know:
+
+- Nothing is ever scaled. Pages that do not fit the printable sheet, and folded sheets with duplex off, are problems
+  of the plan, and then no PDF is written.
+- The back is turned by half a turn where the sheet is turned over its upper edge (long-edge on a landscape sheet,
+  short-edge on a portrait one). Manual duplex lists every front, then every back, without turning.
+- Creep grows evenly from zero on the outermost sheet of a booklet to the stated length on the innermost.
+- The sheet orientation setting orients the sheet; `PrintPageSizes.Sheet` alone returns it as the catalog has it.
+
+Not done for #462 / #419:
+
+- Any UI: preview of sheet sides, export of the imposed PDF, the problems shown as findings.
+- User-defined signature sizes, N-up beyond two, fold marks, bleed drawn outside the trim (pages are clipped to their
+  trim), printer offset calibration, output range and copies, right-to-left binding.
+- Screenshots; a real printer was not used.
+
+Local verification:
+
+- `dotnet build BookProof.slnx -c Release`: 0 warnings, 0 errors. Core suite: 584 passed, 0 failed.
+- `scripts/check_clones.py`: exit 0. `python3 -m unittest discover -s tests/ci`: 85 tests OK.
+
 ## 2026-12-05 — #461 PDF options: links, compression, PDF/A and the not-applied report
 
 State: first slice implemented in Core and the print service; verified locally; **not closed** (no CI run; most of the
