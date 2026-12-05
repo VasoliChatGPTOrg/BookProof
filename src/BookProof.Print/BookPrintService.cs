@@ -34,7 +34,14 @@ public sealed class BookPrintService
         var styles = PrintStyles.Read( profile );
         var flow = PrintFlow.Build( book, styles, cancellationToken );
         findings.AddRange( flow.Findings );
-        var page = PrintPageStyle.Resolve( profile, PrintAuthorStyle.Read( flow.Stylesheets, cancellationToken ), findings );
+        var author = PrintAuthorStyle.Read( flow.Stylesheets, cancellationToken );
+        var page = PrintPageStyle.Resolve( profile, author, findings );
+        var paragraphs = PrintParagraphStyle.Read( profile, author );
+        if ( paragraphs.SpacingModesConflict )
+        {
+            findings.Add( new( PrintFindingKind.ParagraphSpacingModesConflict, ErrorText.PrintParagraphSpacingModesConflict ) );
+        }
+
         var language = book.Metadata.FirstOrDefault( item => item.Name == EpubElements.Language )?.Value;
         var options = new HtmlDocumentOptions
         {
@@ -42,7 +49,7 @@ public sealed class BookPrintService
             Syntax = DocumentSyntax.Xml,
             RecordTextRuns = true,
             DefaultLanguage = language,
-            UserStyleSheet = string.Join( " ", page.Css, PrintFlow.Style, PrintFootnotes.Style )
+            UserStyleSheet = string.Join( " ", page.Css, paragraphs.Css, PrintFlow.Style, PrintFootnotes.Style )
         };
         page.Apply( options );
 

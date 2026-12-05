@@ -2201,4 +2201,7 @@ AFTER
   <data name="PrintShorthandsNotExpanded" xml:space="preserve">
     <value>{0} shorthand declarations in {1} were kept as written, because their value cannot be split with certainty.</value>
   </data>
+  <data name="PrintParagraphSpacingModesConflict" xml:space="preserve">
+    <value>The profile switches on both "no paragraph spacing" and "blank line between paragraphs". They exclude each other, so neither applies.</value>
+  </data>
 </root>

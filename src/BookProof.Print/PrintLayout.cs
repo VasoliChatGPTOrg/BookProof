@@ -48,7 +48,10 @@ public enum PrintFindingKind
     PrintOnlyCssNotUsed,
 
     /// <summary>Shorthand declarations were kept as written although the profile expands shorthands, because their value cannot be split with certainty.</summary>
-    ShorthandNotExpanded
+    ShorthandNotExpanded,
+
+    /// <summary>The profile switches on both paragraph spacing modes, which exclude each other; neither applies.</summary>
+    ParagraphSpacingModesConflict
 }
 
 /// <summary>Something the layout could not print as the book states it, with the localized explanation.</summary>

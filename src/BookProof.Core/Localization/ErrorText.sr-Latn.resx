@@ -2201,4 +2201,7 @@ POSLE
   <data name="PrintShorthandsNotExpanded" xml:space="preserve">
     <value>Skraćenih deklaracija zadržanih kako su napisane u {1}: {0}, jer se njihova vrednost ne može pouzdano razložiti.</value>
   </data>
+  <data name="PrintParagraphSpacingModesConflict" xml:space="preserve">
+    <value>Profil uključuje i „bez razmaka između pasusa“ i „prazan red između pasusa“. Oni se međusobno isključuju, pa se ne primenjuje nijedan.</value>
+  </data>
 </root>

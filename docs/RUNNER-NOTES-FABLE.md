@@ -12,6 +12,39 @@ Issues taken by this runner carry the `runner: fable` label and no assignee. New
 - `native-desktop` and `avalonia-devtools` are unavailable in the cloud container (`scripts/preflight.py --task gui`);
   GUI evidence is the headless suite and `scripts/capture_gui.py`.
 
+## 2026-12-05 — #448 Paragraph metrics, line height and spacing precedence
+
+State: Core mapping and the engine hook implemented and verified locally (Core suite 554 passed, 0 failed; print GUI
+checks 12 passed; clone check exit 0; `tests/ci` 85 OK). Not closed: no CI run, and the GUI points below are open.
+
+What exists
+- `src/BookProof.Core/Print/Styles/PrintParagraphStyle.cs` turns `leading`, `minLeading`, `exactLine`, `align`,
+  `indent`, `spaceBefore`, `spaceAfter`, `noParaSpace`, `blankLine`, `blankLineSize` into user-stylesheet CSS through
+  `PrintSettingResolver`, so the inspector's effective value and the engine agree. `BookPrintService` adds it to the
+  engine's user stylesheet; before this commit the engine applied page geometry only and no paragraph setting.
+- Tests: `tests/BookProof.Tests/CoreSuite.PrintParagraphs.cs` (four checks with #448 provenance). The engine checks
+  measure baseline distances, paragraph gaps and the indent on the laid-out page in points.
+
+Decisions to review
+- Precedence: `exactLine` above zero wins (points); otherwise `leading`, raised to `minLeading` percent of the font
+  size. A line height the book states is raised only when the profile states `minLeading` itself; the default 120 %
+  never changes a book.
+- Stated values are `!important` user declarations: line height on `body, p`; alignment, indent and margins on `p`
+  only. Elements with their own line height in the book (headings, classes) keep it. Unstated leading is a normal
+  declaration on `html` (1.45) and unstated margins a normal declaration on `p` (0 / 0.55em), which any declaration of
+  the book wins over. This changes the default print of a book that states no line height or paragraph margins from the
+  engine's defaults to the registry defaults the inspector already showed.
+- Unstated alignment and indent are not declared: `left` would turn a right-to-left book around.
+- `noParaSpace` and `blankLine` exclude each other; either wins over `spaceBefore`/`spaceAfter`. Both on applies
+  neither and yields the layout finding `ParagraphSpacingModesConflict`.
+- A profile's important user declarations also win over `extraCss` (#450), which is author-level CSS.
+
+Open acceptance points
+- The inspector does not switch one spacing mode off when the other is switched on, and does not show the conflict; the
+  ribbon has no commands for `minLeading`, `exactLine`, `noParaSpace`, `blankLine`, `blankLineSize` (inspector fields
+  only). No GUI check or capture was added.
+- The minimum cannot see a lower line height on an individual element or class of the book.
+
 ## 2026-12-05 — #450 Print-only CSS cascade, filters and extra stylesheet
 
 State: Core policy and print-engine hooks implemented and verified locally (Core suite 550 passed, 0 failed; clone check
@@ -176,3 +209,6 @@ Local verification (commit recorded in the git log entry that adds this section)
 
 - 2026-12-05, #455 UI tree before #456: stopped by this runner at its time limit after 336 checks, all passed. Not a
   complete run.
+- 2026-12-05, commit `8ea386a` (#455 and #456 UI): complete run, 679 GUI checks passed, 0 failed.
+- 2026-12-05, commits for #450 and #448: only the print GUI checks were rerun (filter `print`, 12 passed); the changes
+  are confined to Core print styles and the print engine.
