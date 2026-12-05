@@ -302,8 +302,8 @@ settings stay in the inspector. Print offers the shared [Validation ribbon](#val
 | Book Matter / Preview | `print-compare` | Before and after | placed again | #446 |
 | Print Output / Output | `print-document` | Print | Unavailable: waits for the print engine; the tooltip and status name the issue | [#418](https://github.com/VasoliChatGPTOrg/BookProof/issues/418) |
 | Print Output / Output | `print-export-pdf` | Export PDF | Unavailable: waits for the print engine; the tooltip and status name the issue | [#418](https://github.com/VasoliChatGPTOrg/BookProof/issues/418) |
-| Print Output / Output | `print-pdf-format` | PDF format | Compact field: shows the resolved value with its unit and edits it in the project print profile | [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
-| Print Output / Output | `print-pdf-options` | PDF options | Opens the category in the Print inspector | [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
+| Print Output / Output | `print-pdf-format` | PDF format | Compact field: shows the resolved value with its unit and edits it in the project print profile; the print writes PDF, PDF/A-2b or PDF/A-2u and reports PDF/UA-1 as not applied | [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
+| Print Output / Output | `print-pdf-options` | PDF options | Opens the category in the Print inspector; the print applies links and compression and reports the settings it cannot apply | [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
 | Print Output / Output | `print-profile-export` | Export print profile | placed again | #444 |
 | Print Output / Sheet and binding | `print-sheet-size` | Sheet size | Reveals and focuses the setting in the Print inspector | [#445](https://github.com/VasoliChatGPTOrg/BookProof/issues/445) |
 | Print Output / Sheet and binding | `print-imposition` | Imposition | Compact field: shows the resolved value with its unit and edits it in the project print profile | [#462](https://github.com/VasoliChatGPTOrg/BookProof/issues/462) |

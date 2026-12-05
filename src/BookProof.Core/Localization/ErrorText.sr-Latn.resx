@@ -2228,4 +2228,7 @@ POSLE
   <data name="PrintContentsEntryLeadsNowhere" xml:space="preserve">
     <value>Stavka sadržaja „{0}“ ne vodi ni do jednog mesta u odštampanoj knjizi; nema stranu.</value>
   </data>
+  <data name="PrintPdfSettingNotApplied" xml:space="preserve">
+    <value>Štampa ne primenjuje podešavanje „{0}“ onako kako ga profil navodi: ova verzija to ne ume.</value>
+  </data>
 </root>

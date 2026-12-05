@@ -94,7 +94,9 @@ public sealed class BookPrintService
 
         var pages = Pages( document, flow.Anchors, cancellationToken );
         var listed = PrintContentsPages.Locate( document, flow.Contents, flow.ElementOrder );
-        var pdf = await WritePdfAsync( document, context, output, contents.PdfOutline ? listed : [], cancellationToken );
+        var pdfSettings = PrintPdfSettings.Read( profile );
+        var pdf = await WritePdfAsync( document, context, new( output, pdfSettings, contents.PdfOutline ? listed : [] ), cancellationToken );
+        findings.AddRange( pdfSettings.NotApplied.Select( key => new PrintFinding( PrintFindingKind.PdfSettingNotApplied, ErrorText.Format( ErrorText.PrintPdfSettingNotApplied, key ) ) ) );
         findings.AddRange( EngineFindings( document, context, pages ) );
         findings.AddRange( styles.Findings() );
         findings.AddRange( FontFindings( fonts, context ) );
@@ -141,14 +143,15 @@ public sealed class BookPrintService
         return pages.MoveToImmutable();
     }
 
-    /// <param name="document">The laid-out flow.</param>
-    /// <param name="context">What serves the resources and fonts of the book.</param>
-    /// <param name="metadata">The document information of the PDF.</param>
-    /// <param name="outline">The entries of the PDF outline; those that lead nowhere are left out.</param>
-    /// <param name="cancellationToken">Cancels between pages.</param>
-    private static async Task<ImmutableArray<byte>> WritePdfAsync( HtmlDocument document, BookRenderContext context, PrintOutputMetadata metadata, ImmutableArray<PrintContentsLine> outline,
-        CancellationToken cancellationToken )
+    /// <summary>What a PDF is written with: its document information, its PDF settings and the entries of its outline, of which those that lead nowhere are left out.</summary>
+    private sealed record PdfContent( PrintOutputMetadata Metadata, PrintPdfSettings Settings, ImmutableArray<PrintContentsLine> Outline );
+
+    /// <summary>The creation date of a PDF/A file whose book states no publication date: a PDF/A file must state one, and the clock would make every print differ.</summary>
+    private static readonly DateTimeOffset UndatedCreation = DateTimeOffset.UnixEpoch;
+
+    private static async Task<ImmutableArray<byte>> WritePdfAsync( HtmlDocument document, BookRenderContext context, PdfContent content, CancellationToken cancellationToken )
     {
+        var ( metadata, settings, outline ) = content;
         static string? Stated( string field ) => field.Length > 0 ? field : null;
 
         var options = new PdfComposerOptions
@@ -160,8 +163,15 @@ public sealed class BookPrintService
             Language = Stated( metadata.Language ),
             Creator = Creator,
             // The same book and profile give the same PDF bytes: no random document ID or font subset tag, no clock time.
-            Deterministic = true
+            Deterministic = true,
+            CompressContentStreams = settings.Compresses
         };
+        if ( settings.Format != PrintPdfFormat.Pdf )
+        {
+            options.Conformance = settings.Format == PrintPdfFormat.PdfA2U ? PdfAConformance.PdfA2U : PdfAConformance.PdfA2B;
+            options.CreationDate = DateTimeOffset.TryParse( metadata.PublicationDate, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var published ) ? published : UndatedCreation;
+        }
+
         if ( metadata.Producer.Length > 0 )
         {
             options.Producer = metadata.Producer;
@@ -174,6 +184,12 @@ public sealed class BookPrintService
             var target = composer.AddPage( page.WidthPoints, page.HeightPoints );
             await document.PaintPageAsync( page.Index, target.Canvas );
             target.Finish();
+        }
+
+        // Every page is painted by now, which is when the engine knows where each link and its destination are.
+        foreach ( var page in settings.WritesLinks ? document.Pages : [] )
+        {
+            document.PaintLinks( page.Index, composer.Pages[ page.Index ].Canvas );
         }
 
         composer.AddBookmarks( outline

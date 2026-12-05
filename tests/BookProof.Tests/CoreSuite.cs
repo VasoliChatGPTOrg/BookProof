@@ -99,6 +99,7 @@ internal sealed partial class CoreSuite
         await PrintMatterChecks();
         await PrintNoteChecks();
         await PrintContentsChecks();
+        await PrintPdfChecks();
         await PrintRibbonChecks();
         await PaperCatalogChecks();
         await TransformRuleChecks();

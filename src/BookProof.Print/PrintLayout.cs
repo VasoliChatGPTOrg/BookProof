@@ -75,7 +75,10 @@ public enum PrintFindingKind
     ContentsSettingNotValid,
 
     /// <summary>An entry of the contents leads to no place in the printed book; it is listed without a page and left out of the PDF outline.</summary>
-    ContentsEntryLeadsNowhere
+    ContentsEntryLeadsNowhere,
+
+    /// <summary>The profile states a PDF or diagnostics setting this version cannot apply; the PDF is written without it.</summary>
+    PdfSettingNotApplied
 }
 
 /// <summary>Something the layout could not print as the book states it, with the localized explanation.</summary>

@@ -12,6 +12,45 @@ Issues taken by this runner carry the `runner: fable` label and no assignee. New
 - `native-desktop` and `avalonia-devtools` are unavailable in the cloud container (`scripts/preflight.py --task gui`);
   GUI evidence is the headless suite and `scripts/capture_gui.py`.
 
+## 2026-12-05 — #461 PDF options: links, compression, PDF/A and the not-applied report
+
+State: first slice implemented in Core and the print service; verified locally; **not closed** (no CI run; most of the
+issue remains, see below).
+
+What exists:
+
+- Core, `src/BookProof.Core/Print/Pdf/PrintPdfSettings.cs`: `PrintPdfSettings.Read( profile )` gives the format
+  (`pdfFormat`), whether links are written (`pdfLinks`), whether page contents are compressed (`pdfCompress`,
+  `debugUncompressed`) and `NotApplied`, the keys of the settings this version cannot apply as stated.
+- Print, `BookPrintService`: the book's links are written into the PDF (internal links with the page and place of
+  their target, web links with their address), page contents are written uncompressed on request, PDF/A-2b and
+  PDF/A-2u are written as the engine's conformance levels, and each not-applied setting is a finding
+  (`PdfSettingNotApplied`).
+- Tests: `tests/BookProof.Tests/CoreSuite.PrintPdf.cs` (3 checks), annotated with the #461 criteria; links,
+  conformance and text are read back from the PDF bytes.
+
+Decisions a reviewer should know:
+
+- The PDFs now carry link annotations by default (`pdfLinks` is on in the registry); they had none before.
+- A PDF/A file must state a creation date. To keep the same book and profile giving the same bytes, it is the book's
+  publication date, or the Unix epoch for a book without one. The owner may prefer the real time of the print.
+- "Validate PDF/A conformance rather than label": the level is read back from the written file, and the engine
+  enforces its own preconditions when writing it, but no independent validator (such as veraPDF) runs here. That
+  validation is still owed.
+- PDF/UA-1 and `pdfTagged` need the engine's tag recorder wired to the layout; until then they are reported, and the
+  file is written without the claim.
+
+Not done for #461:
+
+- Tagged PDF and PDF/UA-1, image resolution (`pdfImageDpi`), `pdfPretty`, `debugLinks`, `debugStages`, `verbose`.
+- Preflight of trim/media/bleed, stage snapshots, downloadable diagnostics, output range and copies.
+- Native controls beyond the existing inspector settings; screenshots.
+
+Local verification:
+
+- `dotnet build BookProof.slnx -c Release`: 0 warnings, 0 errors. Core suite: 577 passed, 0 failed.
+- `scripts/check_clones.py`: exit 0. `python3 -m unittest discover -s tests/ci`: 85 tests OK.
+
 ## 2026-12-05 — #458 Contents detection, printed contents and PDF outline
 
 State: implemented in Core and the print flow; verified locally; **not closed** (no CI run; points below remain).
