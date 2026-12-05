@@ -35,6 +35,8 @@ suspicion without evidence belongs in a comment, not in an issue.
 - [ ] Services constructed directly or reached through static state, `*Override` delegates or service lookups instead of the composition root in `StudioRuntime`.
 - [ ] HTML, CSS or XML vocabulary outside `Core/Markup`, and protocol names that are not invariant.
 
+- [ ] Command independence and agent context locality (AGENTS.md, #527): inspect horizontal coupling between handlers, implicit ordering and shared state, and vertical dependencies on cohesive domain contracts. For representative changes, assess the necessary implementation context, affected invariants, regression scope and parallel-work conflicts. Record concrete evidence of accidental coupling; do not optimize file/token counts alone or introduce speculative abstractions.
+
 ## State, concurrency and data safety
 
 - [ ] Shared mutable state without one owner, mutable data crossing a thread or task boundary, or a document tree changed outside `ContentDocument.Edit` or a session transaction.
