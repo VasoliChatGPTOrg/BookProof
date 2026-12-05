@@ -2222,4 +2222,10 @@ AFTER
   <data name="PrintReplacementCoverNotUsed" xml:space="preserve">
     <value>The profile names a replacement cover image. A print does not read files outside the book, so the image is not used.</value>
   </data>
+  <data name="PrintContentsFilterNotValid" xml:space="preserve">
+    <value>The contents filter "{0}" is not a regular expression that can be used; no entry was left out.</value>
+  </data>
+  <data name="PrintContentsEntryLeadsNowhere" xml:space="preserve">
+    <value>The contents entry "{0}" leads to no place in the printed book; it has no page.</value>
+  </data>
 </root>

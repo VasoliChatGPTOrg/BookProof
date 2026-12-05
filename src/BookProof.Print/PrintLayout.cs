@@ -69,11 +69,24 @@ public enum PrintFindingKind
     OutputLanguageNotValid,
 
     /// <summary>The profile names a replacement cover image, which a print does not read: it takes nothing from outside the book.</summary>
-    ReplacementCoverNotUsed
+    ReplacementCoverNotUsed,
+
+    /// <summary>A contents setting of the profile cannot be used as stated; the message names it.</summary>
+    ContentsSettingNotValid,
+
+    /// <summary>An entry of the contents leads to no place in the printed book; it is listed without a page and left out of the PDF outline.</summary>
+    ContentsEntryLeadsNowhere
 }
 
 /// <summary>Something the layout could not print as the book states it, with the localized explanation.</summary>
 public sealed record PrintFinding( PrintFindingKind Kind, string Message, string? DocumentPath = null, int? PageIndex = null );
+
+/// <summary>
+/// One entry of the contents of the output with where it landed: its label, its level from 1, the zero-based index of the
+/// page it leads to and how far below the top edge of that page its place is, in points. An entry that leads nowhere has
+/// no page.
+/// </summary>
+public sealed record PrintContentsLine( string Label, int Level, int? PageIndex, double TopPoints );
 
 /// <summary>
 /// The immutable page layout of a book revision: its pages and what the layout could not print as the book states it.
@@ -82,6 +95,9 @@ public sealed record PrintFinding( PrintFindingKind Kind, string Message, string
 public sealed record PrintLayout( ImmutableArray<PrintPage> Pages, ImmutableArray<PrintFinding> Findings )
 {
     public int PageCount => Pages.Length;
+
+    /// <summary>The contents of the output in reading order (#458): what its printed contents list and its PDF outline holds.</summary>
+    public ImmutableArray<PrintContentsLine> Contents { get; init; } = [];
 }
 
 /// <summary>A print layout and the PDF drawn from it.</summary>

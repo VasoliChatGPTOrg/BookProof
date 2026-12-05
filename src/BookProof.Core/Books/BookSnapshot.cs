@@ -12,7 +12,7 @@ public sealed class BookSnapshot
 {
     private readonly string _name, _main;
     private readonly ImmutableArray<string> _spine;
-    private readonly string? _sourcePath;
+    private readonly string? _sourcePath, _navigation;
     private readonly bool _epub;
     private readonly ImmutableArray<byte> _original;
     private readonly ImmutableDictionary<string, ImmutableArray<byte>> _resources;
@@ -30,6 +30,9 @@ public sealed class BookSnapshot
 
     /// <summary>The paths of the content documents in reading order: the spine of an EPUB, or the one standalone document.</summary>
     public ImmutableArray<string> ReadingOrder => _spine;
+
+    /// <summary>The book path of the EPUB navigation document, or null for a book without one.</summary>
+    public string? NavigationPath => _navigation;
 
     /// <summary>The package metadata of the revision.</summary>
     public ImmutableArray<MetadataItem> Metadata => _metadata;
@@ -51,6 +54,7 @@ public sealed class BookSnapshot
         _spine = [ .. book.Documents.Select( document => document.Path ) ];
         _resources = resources;
         _metadata = book.Metadata;
+        _navigation = TableOfContents.NavigationPath( book );
         _warnings = book.ImportWarnings.ToArray();
         _classReferences = book.CaptureClassReferences( resources, ct );
     }

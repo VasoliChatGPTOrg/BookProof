@@ -12,6 +12,48 @@ Issues taken by this runner carry the `runner: fable` label and no assignee. New
 - `native-desktop` and `avalonia-devtools` are unavailable in the cloud container (`scripts/preflight.py --task gui`);
   GUI evidence is the headless suite and `scripts/capture_gui.py`.
 
+## 2026-12-05 — #458 Contents detection, printed contents and PDF outline
+
+State: implemented in Core and the print flow; verified locally; **not closed** (no CI run; points below remain).
+
+What exists:
+
+- Core, `src/BookProof.Core/Print/Matter/`: `PrintContentsSettings.Read( profile )` (`tocMode`, `tocLevel1`–`3`,
+  `tocFilter`, `tocAutoChapters`, `chapterXpath`, `tocPlacement`, `tocTitle`, `pdfOutline`) and
+  `PrintContents.Read( snapshot, settings )`: entries from the navigation document, from headings `h1`–`h6` or from the
+  level expressions (through the structure detection of #453), filtered, nested one level at a time. Equal labels stay
+  separate entries. `BookSnapshot.NavigationPath` names the navigation document; nothing in the book changes.
+- Print: `PrintContentsPages` builds the printed contents (beginning: before the first document, behind a printed
+  cover and the title page; end: behind everything) and locates every entry in the final layout.
+  `PrintLayout.Contents` holds label, level, page and top of each entry; the PDF outline is written from the same
+  entries with `PdfComposer.AddBookmarks`, independent of the printed contents.
+- Page numbers of the printed contents come from the engine's `target-counter( attr( href ), page )`, which lays the
+  flow out again until the numbers stand, so contents that push the chapters back still name the final pages.
+- Tests: `tests/BookProof.Tests/CoreSuite.PrintContents.cs` (4 checks), annotated with the #458 criteria; the PDF
+  outline is read back from the PDF bytes.
+
+Decisions a reviewer should know:
+
+- `pdfOutline` is on by default in the registry, so every print now has an outline (it had none before).
+- A source without entries (no navigation document, no headings) lists the chapter starts of `chapterXpath` at level 1
+  when `tocAutoChapters` is on.
+- A label taken from an element is the structure detection's excerpt (at most 80 characters).
+- An entry that leads nowhere is listed without a page, left out of the outline and reported; an entry that leads to
+  the cover page the output omits is dropped without a finding.
+- The page number is the physical page number; page labels wait for #459.
+
+Not done for #458:
+
+- NCX (EPUB 2) as an existing source; fallback links (`tocMaxLinks`, `tocThreshold`) and `tocDuplicate`.
+- Clickable links in the PDF (the engine's `PaintLinks` is not called yet; belongs with `pdfLinks`, #461).
+- Leader dots in the printed contents; UI beyond the existing inspector settings; screenshots.
+
+Local verification:
+
+- `dotnet build BookProof.slnx -c Release`: 0 warnings, 0 errors. Core suite: 574 passed, 0 failed.
+- `scripts/check_clones.py`: exit 0. `python3 -m unittest discover -s tests/ci`: 85 tests OK.
+- Print GUI checks (filter `print`): 12 passed, 0 failed.
+
 ## 2026-12-05 — #460 Footnote placement in print
 
 State: placement implemented in Core and the print flow; verified locally; **not closed** (no CI run; printed index and

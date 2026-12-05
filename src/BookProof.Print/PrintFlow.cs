@@ -43,8 +43,10 @@ internal sealed class PrintFlow
 
     private static readonly XhtmlMarkupFormatter Formatter = new( false );
 
-    private PrintFlow( string xhtml, Uri baseUri, ImmutableArray<string> stylesheets, PrintAnchors anchors, ImmutableArray<PrintFinding> findings )
+    private PrintFlow( string xhtml, Uri baseUri, ImmutableArray<string> stylesheets, PrintAnchors anchors, ImmutableArray<PrintFinding> findings, FlowContents contents )
     {
+        Contents = contents.Targets;
+        ElementOrder = contents.ElementOrder;
         Xhtml = xhtml;
         BaseUri = baseUri;
         Stylesheets = stylesheets;
@@ -63,11 +65,23 @@ internal sealed class PrintFlow
 
     internal PrintAnchors Anchors { get; }
 
+    /// <summary>The entries of the contents with the flow elements they lead to (#458).</summary>
+    internal ImmutableArray<PrintContentsTarget> Contents { get; }
+
+    /// <summary>The position of every element ID in the flow, which orders the lines of the layout by where their elements stand.</summary>
+    internal IReadOnlyDictionary<string, int> ElementOrder { get; }
+
+    /// <summary>What a print adds to the documents of the book: front matter, where the footnotes go and the contents.</summary>
+    internal sealed record Additions( PrintFrontMatter Matter, PrintNotePlacement Notes, PrintContents Contents, PrintContentsSettings ContentsSettings );
+
+    private readonly record struct FlowContents( ImmutableArray<PrintContentsTarget> Targets, IReadOnlyDictionary<string, int> ElementOrder );
+
     internal ImmutableArray<PrintFinding> Findings { get; }
 
     /// <param name="styles">The profile's CSS settings, applied to the copies of the documents and stylesheets the flow is built from.</param>
-    internal static PrintFlow Build( BookSnapshot book, PrintStyles styles, PrintFrontMatter matter, PrintNotePlacement notes, CancellationToken cancellationToken )
+    internal static PrintFlow Build( BookSnapshot book, PrintStyles styles, Additions additions, CancellationToken cancellationToken )
     {
+        var matter = additions.Matter;
         var findings = ImmutableArray.CreateBuilder<PrintFinding>();
         var documents = Parse( book, findings, cancellationToken );
         try
@@ -75,7 +89,21 @@ internal sealed class PrintFlow
             // The book's cover page is left out only where something else is left to print (#457).
             var hasCover = documents.Count > 1 && PrintFrontMatter.IsCoverPage( documents[ 0 ].Dom );
             var printed = hasCover && matter.OmitsSourceCover ? documents[ 1 .. ] : documents;
-            return Compose( book, printed, styles, new( matter.TitlePage, hasCover && !matter.OmitsSourceCover ), notes, findings, cancellationToken );
+            var omitted = hasCover && matter.OmitsSourceCover ? documents[ 0 ].Path : null;
+            return Compose( book,
+                printed,
+                styles,
+                new( matter.TitlePage, hasCover && !matter.OmitsSourceCover ),
+                additions with
+                {
+                    // An entry that leads to the cover page the output leaves out has nothing to lead to and is no finding.
+                    Contents = additions.Contents with
+                    {
+                        Entries = [ .. additions.Contents.Entries.Where( entry => entry.Path != omitted ) ]
+                    }
+                },
+                findings,
+                cancellationToken );
         }
         finally
         {
@@ -119,9 +147,10 @@ internal sealed class PrintFlow
         return documents;
     }
 
-    private static PrintFlow Compose( BookSnapshot book, List<SourceDocument> documents, PrintStyles styles, TitlePagePlace titlePage, PrintNotePlacement notes,
+    private static PrintFlow Compose( BookSnapshot book, List<SourceDocument> documents, PrintStyles styles, TitlePagePlace titlePage, Additions additions,
         ImmutableArray<PrintFinding>.Builder findings, CancellationToken cancellationToken )
     {
+        var notes = additions.Notes;
         var flow = new HtmlParser().ParseDocument( "<html><head></head><body></body></html>" );
         var root = flow.DocumentElement;
         root.SetAttribute( MarkupAttributes.Xmlns, XmlNamespaces.Xhtml );
@@ -141,11 +170,6 @@ internal sealed class PrintFlow
         foreach ( var document in documents )
         {
             cancellationToken.ThrowIfCancellationRequested();
-            if ( !titlePage.Lines.IsEmpty && flow.Body!.ChildElementCount == ( titlePage.AfterFirstDocument ? 1 : 0 ) )
-            {
-                flow.Body.AppendChild( TitlePage( flow, titlePage.Lines, ids.Next( DocumentIdPrefix ) ) );
-            }
-
             DeclareNamespaces( document.Dom.DocumentElement, root );
             styles.ApplyToStyleAttributes( document.Dom, document.Path );
             styles.ApplyToText( document.Dom );
@@ -182,9 +206,48 @@ internal sealed class PrintFlow
             flow.Body!.AppendChild( last );
         }
 
+        var targets = PrintContentsPages.Resolve( additions.Contents, anchors, sectionIds );
+        findings.AddRange( additions.Contents.Problems.Select( problem => new PrintFinding( PrintFindingKind.ContentsSettingNotValid, problem ) ) );
+        findings.AddRange( targets.Where( target => target.ElementId is null )
+            .Select( target => new PrintFinding( PrintFindingKind.ContentsEntryLeadsNowhere, ErrorText.Format( ErrorText.PrintContentsEntryLeadsNowhere, target.Label ) ) ) );
+        AddGeneratedPages( flow, titlePage, additions.ContentsSettings, targets, ids );
+
         head.AddPrintOnly( styles.PrintOnlyCss );
         var baseUri = documents is [ var first, .. ] ? BookRenderContext.ResourceUri( first.Path ) : new Uri( EpubFormat.DocumentBase );
-        return new( root.ToHtml( Formatter ), baseUri, head.Stylesheets, anchors, findings.ToImmutable() );
+        var order = flow.Body!.QuerySelectorAll( "[id]" ).Select( ( element, index ) => ( element.Id!, index ) ).ToDictionary( item => item.Item1, item => item.index, StringComparer.Ordinal );
+        return new( root.ToHtml( Formatter ), baseUri, head.Stylesheets, anchors, findings.ToImmutable(), new( targets, order ) );
+    }
+
+    /// <summary>
+    /// Adds the pages a print generates around the documents of the book: the title page before them, or behind the
+    /// book's cover page where that is printed (#457), the contents behind the title page or behind the last document
+    /// (#458). A book without a document to print gets none of them.
+    /// </summary>
+    private static void AddGeneratedPages( IDocument flow, TitlePagePlace titlePage, PrintContentsSettings contents, ImmutableArray<PrintContentsTarget> targets, PrintIds ids )
+    {
+        var body = flow.Body!;
+        var front = titlePage.AfterFirstDocument ? 1 : 0;
+        if ( body.ChildElementCount <= front )
+            return;
+
+        var first = body.Children[ front ];
+        if ( !titlePage.Lines.IsEmpty )
+        {
+            body.InsertBefore( TitlePage( flow, titlePage.Lines, ids.Next( DocumentIdPrefix ) ), first );
+        }
+
+        if ( contents.Placement == PrintContentsPlacement.None || targets.IsEmpty )
+            return;
+
+        var page = PrintContentsPages.Page( flow, contents.Title, targets, ids.Next( DocumentIdPrefix ) );
+        if ( contents.Placement == PrintContentsPlacement.Beginning )
+        {
+            body.InsertBefore( page, first );
+        }
+        else
+        {
+            body.AppendChild( page );
+        }
     }
 
     /// <summary>The generated title page as a document of the flow: a heading for the title and one paragraph for each further line (#457).</summary>

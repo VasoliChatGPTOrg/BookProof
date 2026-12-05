@@ -2222,4 +2222,10 @@ POSLE
   <data name="PrintReplacementCoverNotUsed" xml:space="preserve">
     <value>Profil navodi zamensku sliku korica. Štampa ne čita datoteke izvan knjige, pa se slika ne koristi.</value>
   </data>
+  <data name="PrintContentsFilterNotValid" xml:space="preserve">
+    <value>Filter sadržaja „{0}“ nije upotrebljiv regularni izraz; nijedna stavka nije izostavljena.</value>
+  </data>
+  <data name="PrintContentsEntryLeadsNowhere" xml:space="preserve">
+    <value>Stavka sadržaja „{0}“ ne vodi ni do jednog mesta u odštampanoj knjizi; nema stranu.</value>
+  </data>
 </root>

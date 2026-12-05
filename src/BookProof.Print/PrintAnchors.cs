@@ -9,8 +9,20 @@ internal sealed class PrintAnchors
 {
     private readonly Dictionary<string, List<( int Document, StructureAnchor Anchor )>> _byId = new( StringComparer.Ordinal );
 
+    private readonly Dictionary<( string Path, string Fragment ), string> _ids = [];
+
+    /// <summary>The flow ID of the element of a document that an ID of its own or an element path names, or null when the flow has no such element.</summary>
+    internal string? Find( string path, string fragment ) => _ids.GetValueOrDefault( ( path, fragment ) );
+
     internal void Add( string id, int document, StructureAnchor anchor )
     {
+        _ids.TryAdd( ( anchor.Path, anchor.ElementPath ), id );
+        if ( anchor.ElementId is { } own )
+        {
+            _ids.TryAdd( ( anchor.Path, own ), id );
+        }
+
+
         if ( !_byId.TryGetValue( id, out var anchors ) )
         {
             anchors = [];

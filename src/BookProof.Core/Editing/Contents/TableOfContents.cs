@@ -67,6 +67,14 @@ public static partial class TableOfContents
         return new( path, source, [ .. entries.Select( ( entry, index ) => new TocEntry( entry.Label, entry.Href, entry.Level, index ) ) ] );
     }
 
+    /// <summary>The entries of the toc list in the source of a navigation document, or none when it has no such list.</summary>
+    internal static ImmutableArray<TocEntry> ReadEntries( string source )
+    {
+        if ( NavigationLists.Find( source, TocType ).List is null )
+            return [];
+        return [ .. Parse( source ).Entries.Select( ( entry, index ) => new TocEntry( entry.Label, entry.Href, entry.Level, index ) ) ];
+    }
+
     /// <summary>Links an entry can use: every spine document, followed by its headings that have an ID, relative to the navigation document.</summary>
     public static ImmutableArray<string> Targets( Book book, string navigationPath ) => [ .. book.Documents.SelectMany( document =>
     {

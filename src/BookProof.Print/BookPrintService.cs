@@ -34,15 +34,16 @@ public sealed class BookPrintService
         var styles = PrintStyles.Read( profile );
         var output = PrintOutputMetadata.Read( profile, book.Metadata, book.Name );
         var matter = PrintFrontMatter.Read( profile, output );
-        var notes = PrintNotePlacements.Read( profile );
-        var flow = PrintFlow.Build( book, styles, matter, notes, cancellationToken );
+        var contents = PrintContentsSettings.Read( profile );
+        var additions = new PrintFlow.Additions( matter, PrintNotePlacements.Read( profile ), PrintContents.Read( book, contents, cancellationToken ), contents );
+        var flow = PrintFlow.Build( book, styles, additions, cancellationToken );
         var author = PrintAuthorStyle.Read( flow.Stylesheets, cancellationToken );
         var fonts = PrintFontStyle.Read( profile, author );
         if ( fonts.Scale is { } scale )
         {
             // The scale needs the size of the book's own body text, which only the first reading of its stylesheets gives.
             styles = styles.Rescaling( scale );
-            flow = PrintFlow.Build( book, styles, matter, notes, cancellationToken );
+            flow = PrintFlow.Build( book, styles, additions, cancellationToken );
         }
 
         findings.AddRange( flow.Findings );
@@ -77,7 +78,8 @@ public sealed class BookPrintService
             Syntax = DocumentSyntax.Xml,
             RecordTextRuns = true,
             DefaultLanguage = language,
-            UserStyleSheet = string.Join( " ", page.Css, fonts.Css, paragraphs.Css, breaks.Css, PrintFlow.Style, PrintFlow.TitlePageStyle, PrintFootnotes.Style, PrintFootnotes.CollectedStyle )
+            UserStyleSheet = string.Join( " ", page.Css, fonts.Css, paragraphs.Css, breaks.Css, PrintFlow.Style, PrintFlow.TitlePageStyle, PrintFootnotes.Style, PrintFootnotes.CollectedStyle,
+                PrintContentsPages.Style )
         };
         page.Apply( options );
 
@@ -91,11 +93,15 @@ public sealed class BookPrintService
         }
 
         var pages = Pages( document, flow.Anchors, cancellationToken );
-        var pdf = await WritePdfAsync( document, context, output, cancellationToken );
+        var listed = PrintContentsPages.Locate( document, flow.Contents, flow.ElementOrder );
+        var pdf = await WritePdfAsync( document, context, output, contents.PdfOutline ? listed : [], cancellationToken );
         findings.AddRange( EngineFindings( document, context, pages ) );
         findings.AddRange( styles.Findings() );
         findings.AddRange( FontFindings( fonts, context ) );
-        return new( new( pages, findings.ToImmutable() ), pdf );
+        return new( new( pages, findings.ToImmutable() )
+        {
+            Contents = listed
+        }, pdf );
     }
 
     /// <summary>What the font settings ask for that this print could not do: families that are not installed, an unreadable size scale, embedding switched off.</summary>
@@ -135,7 +141,13 @@ public sealed class BookPrintService
         return pages.MoveToImmutable();
     }
 
-    private static async Task<ImmutableArray<byte>> WritePdfAsync( HtmlDocument document, BookRenderContext context, PrintOutputMetadata metadata, CancellationToken cancellationToken )
+    /// <param name="document">The laid-out flow.</param>
+    /// <param name="context">What serves the resources and fonts of the book.</param>
+    /// <param name="metadata">The document information of the PDF.</param>
+    /// <param name="outline">The entries of the PDF outline; those that lead nowhere are left out.</param>
+    /// <param name="cancellationToken">Cancels between pages.</param>
+    private static async Task<ImmutableArray<byte>> WritePdfAsync( HtmlDocument document, BookRenderContext context, PrintOutputMetadata metadata, ImmutableArray<PrintContentsLine> outline,
+        CancellationToken cancellationToken )
     {
         static string? Stated( string field ) => field.Length > 0 ? field : null;
 
@@ -163,6 +175,14 @@ public sealed class BookPrintService
             await document.PaintPageAsync( page.Index, target.Canvas );
             target.Finish();
         }
+
+        composer.AddBookmarks( outline
+            .Where( entry => entry.PageIndex is not null )
+            .Select( entry => new PdfBookmark( entry.Level, entry.Label, true )
+            {
+                PageIndex = entry.PageIndex,
+                TopPoints = entry.TopPoints
+            } ) );
 
         using var output = new MemoryStream();
         await composer.SaveAsync( output, cancellationToken );
