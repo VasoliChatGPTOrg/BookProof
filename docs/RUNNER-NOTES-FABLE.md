@@ -12,6 +12,21 @@ Issues taken by this runner carry the `runner: fable` label and no assignee. New
 - `native-desktop` and `avalonia-devtools` are unavailable in the cloud container (`scripts/preflight.py --task gui`);
   GUI evidence is the headless suite and `scripts/capture_gui.py`.
 
+## 2026-12-05 — #459 Running headers, footers and page numbering: not started, prerequisite found
+
+The `runner: fable` label was set and released again the same day; nothing was committed for this issue.
+
+Finding (probe with `extraCss`, removed afterwards): the PeachPDF fork paints `@page` margin boxes, `counter(page)`,
+`counter(pages)` and `string-set` (the PDF bytes change with them), but the text of margin boxes is not part of
+`HtmlDocument.GetTextRuns`, and `HtmlDocument` exposes no page labels. `PrintLayout`, which the preview and every Core
+test read, therefore cannot show or verify a header, footer or page label. Mapping the settings to margin-box CSS
+would be untestable except by PDF byte differences.
+
+Prerequisite for whoever takes #459: either the fork records margin-box text runs and the page label per page
+(engine work under #417/#522), or BookProof computes labels and running text itself from the page model and paints
+them through a mechanism the model also reads. The settings (`header`, `footer`, `headerText`, `footerText`,
+`numberStart`, `skipNumber`, `frontRoman`, `pageMap`, `headerOffset`, `footerOffset`) have no engine mapping yet.
+
 ## 2026-12-05 — #457 Output-only cover and metadata overrides
 
 State: a Core and engine slice implemented and verified locally (Core suite 567 passed, 0 failed; print GUI checks 12
