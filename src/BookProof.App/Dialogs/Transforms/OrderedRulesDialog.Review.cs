@@ -4,11 +4,8 @@ using Avalonia.Controls.Documents;
 namespace Vipl.BookProof.App.Dialogs.Transforms;
 
 /// <summary>The dry run, the list of its changes with their acceptance, and the comparison of the selected change in its source.</summary>
-internal sealed partial class TransformRulesDialog
+internal abstract partial class OrderedRulesDialog<TRule, TSelection>
 {
-    /// <summary>The characters of source shown on each side of a compared change.</summary>
-    private const int CompareContextCharacters = 160;
-
     private readonly LatestOperation _work = new();
     private readonly Button _apply;
     private readonly Button _accept, _reject, _acceptAll, _rejectAll;
@@ -33,14 +30,41 @@ internal sealed partial class TransformRulesDialog
     };
     private readonly SelectableTextBlock _before = CompareText(), _after = CompareText();
     private readonly SuppressionScope _listing = new();
-    private TextTransformPreview? _preview;
-    private TextTransformSelection? _selection;
 
     /// <summary>Why the last dry run was refused, until the next one runs.</summary>
     private string? _refusal;
 
     /// <summary>The dry run in progress, if any; a test or a closing dialog waits for it.</summary>
     internal Task PreviewTask { get; private set; } = Task.CompletedTask;
+
+    /// <summary>The changes of the kept dry run the reviewer accepts, or null before a dry run and after a refused one.</summary>
+    protected TSelection? Selection { get; private set; }
+
+    /// <summary>Whether the kept preview is the preview of the rules shown; an edited rule makes it stale.</summary>
+    protected abstract bool PreviewCurrent { get; }
+
+    /// <summary>What the kept preview found, in one sentence.</summary>
+    protected abstract string Summary { get; }
+
+    /// <summary>The one-line caption of a change, stating whether it is accepted.</summary>
+    protected abstract string ChangeCaption( int number );
+
+    /// <summary>A change in its context before any rule ran and as the accepted changes leave it.</summary>
+    protected abstract TextTransformComparison Comparison( int number );
+
+    /// <summary>What the review says about a compared change: its rule, its document and whether it is accepted.</summary>
+    protected abstract string CompareNote( int number, TextTransformComparison comparison );
+
+    /// <summary>The summary of a dry run of rules that select elements: its changes, the elements selected, the documents changed and the changes a kind of rule marks.</summary>
+    protected static string ElementSummary<TRules, TFinding>( string format, ElementTransformPreview<TRules, TFinding> preview, Func<TFinding, bool> marked )
+        where TFinding : IElementTransformFinding<TFinding> => UiText.Format( format,
+            preview.Findings.Length,
+            preview.RuleSummaries.Sum( summary => summary.Elements ),
+            preview.Resources.Count( resource => resource.Changes > 0 ),
+            preview.Findings.Count( marked ) );
+
+    /// <summary>The rules as the editor leaves them and the accepted changes of their current dry run.</summary>
+    protected abstract object Choice();
 
     private Grid Review()
     {
@@ -105,9 +129,6 @@ internal sealed partial class TransformRulesDialog
         FontFamily = Mono
     };
 
-    /// <summary>The preview of the last dry run while it is still the preview of the rules shown; an edited rule makes it stale.</summary>
-    private TextTransformPreview? CurrentPreview() => _preview is not null && _preview.Rules.Equals( _rules ) ? _preview : null;
-
     /// <summary>Runs the rules over copies of the Revision; a refusal is shown with its reason and the book is never changed.</summary>
     private async Task DryRunAsync()
     {
@@ -120,23 +141,20 @@ internal sealed partial class TransformRulesDialog
 
     private async Task RunRulesAsync( LatestOperation.Ticket operation )
     {
-        var rules = _rules;
         _refusal = null;
         try
         {
-            var preview = await _request.Preview( rules, operation.Token );
+            var selection = await _preview( Rules, operation.Token );
             if ( !operation.IsCurrent )
                 return;
-            _preview = preview;
-            _selection = TextTransformSelection.All( preview );
+            Selection = selection;
             ListChanges();
         }
         catch ( Exception refused ) when ( refused is BookOperationRefusedException or InvalidDataException )
         {
             if ( !operation.IsCurrent )
                 return;
-            _preview = null;
-            _selection = null;
+            Selection = null;
             _refusal = UiText.Format( UiText.TransformDryRunRefused, refused.Message );
             ListChanges();
         }
@@ -148,12 +166,9 @@ internal sealed partial class TransformRulesDialog
         using ( _listing.Enter() )
         {
             _changeRows.Clear();
-            if ( _selection is { } selection )
+            for ( var number = 1; number <= ( Selection?.ChangeCount ?? 0 ); number ++ )
             {
-                foreach ( var finding in selection.Preview.Findings )
-                {
-                    _changeRows.Add( ChangeRow( finding ) );
-                }
+                _changeRows.Add( new( number, ChangeCaption( number ) ) );
             }
 
             _changes.SelectedIndex = _changeRows.Count > 0 ? 0 : - 1;
@@ -162,22 +177,15 @@ internal sealed partial class TransformRulesDialog
         ShowComparison();
     }
 
-    private ViewChoice<int> ChangeRow( TextTransformFinding finding ) => new( finding.Number,
-        UiText.Format( _selection!.IsAccepted( finding.Number ) ? UiText.TransformChangeAccepted : UiText.TransformChangeRejected,
-            finding.Number,
-            _selection.Preview.Rules.Find( finding.RuleId )!.Name,
-            finding.Path,
-            Visible( finding.Before ),
-            Visible( finding.After ) ) );
-
     /// <summary>
     /// States what the review holds: a dry run to make, a refusal, a dry run the rules no longer match, or the changes of the
     /// current one and how many are accepted. Apply is offered only for accepted changes of a current dry run.
     /// </summary>
-    private void ShowReview()
+    protected void ShowReview()
     {
-        var current = CurrentPreview();
-        if ( _preview is not null && current is null && _changeRows.Count > 0 )
+        var current = Selection is not null && PreviewCurrent;
+        var count = Selection?.ChangeCount ?? 0;
+        if ( Selection is not null && !current && _changeRows.Count > 0 )
         {
             // An edited rule makes the listed changes those of other rules, so they leave the list rather than be accepted.
             using ( _listing.Enter() )
@@ -187,51 +195,45 @@ internal sealed partial class TransformRulesDialog
 
             ShowComparison();
         }
-        else if ( current is not null && _changeRows.Count == 0 && current.Findings.Length > 0 )
+        else if ( current && _changeRows.Count == 0 && count > 0 )
         {
             ListChanges();
         }
 
         _status.Text = _work.IsRunning ? UiText.TransformDryRunRunning
             : _refusal is not null ? _refusal
-            : _preview is null ? UiText.TransformDryRunRequired
-            : current is null ? UiText.TransformDryRunStale
-            : UiText.Format( UiText.TransformDryRunSummary, current.Findings.Length, current.TotalMatches, current.Resources.Length, current.EmptyMatches );
+            : Selection is null ? UiText.TransformDryRunRequired
+            : !current ? UiText.TransformDryRunStale
+            : Summary;
         _status.Classes.Set( "studio-file-error", _refusal is not null );
-        var reviewing = current is not null && _selection is not null && !_work.IsRunning;
-        _acceptedCount.Text = reviewing ? UiText.Format( UiText.TransformAcceptedCount, _selection!.Accepted.Count, current!.Findings.Length ) : "";
+        var reviewing = current && !_work.IsRunning;
+        _acceptedCount.Text = reviewing ? UiText.Format( UiText.TransformAcceptedCount, Selection!.Accepted.Count, count ) : "";
         var chosen = reviewing && _changes.SelectedItem is ViewChoice<int>;
         _accept.IsEnabled = _reject.IsEnabled = chosen;
-        _acceptAll.IsEnabled = _rejectAll.IsEnabled = reviewing && current!.Findings.Length > 0;
-        _apply.IsEnabled = reviewing && _selection!.Accepted.Count > 0;
+        _acceptAll.IsEnabled = _rejectAll.IsEnabled = reviewing && count > 0;
+        _apply.IsEnabled = reviewing && Selection!.Accepted.Count > 0;
     }
 
     /// <summary>Accepts or rejects the selected change; the changes it reads, or that read it, follow it, and their rows say so.</summary>
-    private void Decide( Func<TextTransformSelection, int, TextTransformSelection> decide )
+    private void DecideSelected( bool accept )
     {
-        if ( _selection is null || _changes.SelectedItem is not ViewChoice<int> row )
-            return;
-        Choose( decide( _selection, row.Value ) );
-    }
-
-    private void Choose( Func<TextTransformPreview, TextTransformSelection> choose )
-    {
-        if ( _selection is not null )
+        if ( _changes.SelectedItem is ViewChoice<int> row )
         {
-            Choose( choose( _selection.Preview ) );
+            Choose( selection => accept ? selection.Accept( row.Value ) : selection.Reject( row.Value ) );
         }
     }
 
-    private void Choose( TextTransformSelection chosen )
+    private void Choose( Func<TSelection, TSelection> decide )
     {
-        var previous = _selection!;
-        _selection = chosen;
+        if ( Selection is not { } previous )
+            return;
+        Selection = decide( previous );
         var selected = _changes.SelectedIndex;
         using ( _listing.Enter() )
         {
-            foreach ( var finding in chosen.Preview.Findings.Where( finding => previous.IsAccepted( finding.Number ) != chosen.IsAccepted( finding.Number ) ) )
+            foreach ( var number in previous.Accepted.SymmetricExcept( Selection.Accepted ) )
             {
-                _changeRows[ finding.Number - 1 ] = ChangeRow( finding );
+                _changeRows[ number - 1 ] = new( number, ChangeCaption( number ) );
             }
 
             _changes.SelectedIndex = selected;
@@ -243,7 +245,7 @@ internal sealed partial class TransformRulesDialog
     /// <summary>Shows the selected change in its source before any change and as the accepted changes leave it.</summary>
     private void ShowComparison()
     {
-        if ( _selection is null || _changes.SelectedItem is not ViewChoice<int> row )
+        if ( Selection is null || _changes.SelectedItem is not ViewChoice<int> row )
         {
             _compareNote.Text = _changeRows.Count == 0 ? "" : UiText.TransformCompareNone;
             Show( _before, null, "" );
@@ -252,13 +254,9 @@ internal sealed partial class TransformRulesDialog
             return;
         }
 
-        var finding = _selection.Preview.Findings[ row.Value - 1 ];
-        var comparison = _selection.Compare( row.Value, CompareContextCharacters );
-        var rule = _selection.Preview.Rules.Find( finding.RuleId )!.Name;
-        var state = comparison.Accepted ? UiText.TransformChangeStateAccepted : UiText.TransformChangeStateRejected;
-        _compareNote.Text = finding.DerivedOnly
-            ? UiText.Format( UiText.TransformCompareDerived, finding.Number, rule, finding.Path, state, string.Join( ", ", finding.DependsOn ) )
-            : UiText.Format( UiText.TransformCompareChange, finding.Number, rule, finding.Path, state );
+        var comparison = Comparison( row.Value );
+        var note = CompareNote( row.Value, comparison );
+        _compareNote.Text = note;
         Show( _before, comparison.BeforeChange, comparison.Before, "studio-transform-removed" );
         Show( _after, comparison.AfterChange, comparison.After, comparison.Accepted ? "studio-transform-added" : "studio-transform-kept" );
         ShowReview();
@@ -283,7 +281,7 @@ internal sealed partial class TransformRulesDialog
     }
 
     /// <summary>Text with line breaks and tabs drawn as visible marks, so that a change row stays one line and says what it changes.</summary>
-    private static string Visible( string text ) => text
+    protected static string Visible( string text ) => text
         .Replace( "\r", "", StringComparison.Ordinal )
         .Replace( "\n", UiText.TransformLineBreakMarker, StringComparison.Ordinal )
         .Replace( "\t", UiText.TransformTabMarker, StringComparison.Ordinal )

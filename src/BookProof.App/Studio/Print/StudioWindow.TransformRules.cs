@@ -4,6 +4,8 @@ public sealed partial class StudioWindow
 {
     private const string TextRulesCommand = "print-text-rules";
     private const string AddTextRuleCommand = "print-add-rule";
+    private const string CssRulesCommand = "print-css-rules";
+    private const string HtmlRulesCommand = "print-html-rules";
 
     /// <summary>
     /// The text transform rules of this window. The editor starts from them and updates them when the user confirms
@@ -11,10 +13,18 @@ public sealed partial class StudioWindow
     /// </summary>
     internal TransformRuleSet TransformRules { get; private set; } = TransformRuleSet.Empty;
 
+    /// <summary>The CSS transform rules of this window, kept like the text rules and not persisted yet.</summary>
+    internal CssTransformRuleSet CssTransformRules { get; private set; } = CssTransformRuleSet.Empty;
+
+    /// <summary>The HTML transform rules of this window, kept like the text rules and not persisted yet.</summary>
+    internal HtmlTransformRuleSet HtmlTransformRules { get; private set; } = HtmlTransformRuleSet.Empty;
+
     private void RegisterTransformRuleCommands()
     {
         _commandRouter.Register( TextRulesCommand, () => EditTransformRulesAsync( TextRulesCommand, false ), RevisionUnavailable );
         _commandRouter.Register( AddTextRuleCommand, () => EditTransformRulesAsync( AddTextRuleCommand, true ), RevisionUnavailable );
+        _commandRouter.Register( CssRulesCommand, EditCssRulesAsync, RevisionUnavailable );
+        _commandRouter.Register( HtmlRulesCommand, EditHtmlRulesAsync, RevisionUnavailable );
     }
 
     /// <summary>
@@ -22,15 +32,65 @@ public sealed partial class StudioWindow
     /// and change nothing; the accepted changes it returns are written as one undoable step only if every document they
     /// change still reads as it did in the dry run, so a draft or document changed meanwhile refuses them unwritten.
     /// </summary>
-    private Task EditTransformRulesAsync( string command, bool addRule ) => _sourceEdits.RunAsync( async work =>
+    private Task EditTransformRulesAsync( string command, bool addRule ) => EditRulesAsync( command,
+        async ( session, documents ) =>
+    {
+        var request = new TransformRulesRequest( TransformRules, addRule, documents, ( rules, ct ) => session.PreviewTextTransformsAsync( rules, ct ) );
+        if ( await Dialogs.TransformRulesAsync( this, request ) is not { } choice )
+            return null;
+        return new( () => TransformRules = choice.Rules,
+            ct => session.ApplyTextTransformsAsync( choice.Changes.Preview, choice.Changes.Accepted, ct ),
+            choice.Changes.Accepted.Count,
+            UiText.TransformRulesApplied );
+    } );
+
+    /// <summary>
+    /// Opens the CSS rule editor (#455) over the Revision under the same guards as the text rule editor: a dry run changes
+    /// nothing, and the accepted style changes are written as one undoable step only while their documents still read as they did.
+    /// </summary>
+    private Task EditCssRulesAsync() => EditRulesAsync( CssRulesCommand,
+        async ( session, documents ) =>
+    {
+        var request = new CssRulesRequest( CssTransformRules, documents, ( rules, ct ) => session.PreviewCssTransformsAsync( rules, ct ) );
+        if ( await Dialogs.CssRulesAsync( this, request ) is not { } choice )
+            return null;
+        return new( () => CssTransformRules = choice.Rules,
+            ct => session.ApplyCssTransformsAsync( choice.Changes.Preview, choice.Changes.Accepted, ct ),
+            choice.Changes.Accepted.Count,
+            UiText.CssRulesApplied );
+    } );
+
+    /// <summary>
+    /// Opens the HTML rule editor (#456) over the Revision under the same guards as the other rule editors: a dry run
+    /// changes nothing, and the accepted structural changes are written as one undoable step only while their documents
+    /// still read as they did.
+    /// </summary>
+    private Task EditHtmlRulesAsync() => EditRulesAsync( HtmlRulesCommand,
+        async ( session, documents ) =>
+    {
+        var request = new HtmlRulesRequest( HtmlTransformRules, documents, ( rules, ct ) => session.PreviewHtmlTransformsAsync( rules, ct ) );
+        if ( await Dialogs.HtmlRulesAsync( this, request ) is not { } choice )
+            return null;
+        return new( () => HtmlTransformRules = choice.Rules,
+            ct => session.ApplyHtmlTransformsAsync( choice.Changes.Preview, choice.Changes.Accepted, ct ),
+            choice.Changes.Accepted.Count,
+            UiText.HtmlRulesApplied );
+    } );
+
+    /// <summary>What a rule editor of any kind returned: how to keep its rules, how to write its accepted changes, how many they are and the status that reports them.</summary>
+    private sealed record RuleEditorOutcome( Action KeepRules, Func<CancellationToken, Task<ImmutableArray<SourceFileTransformation>>> Apply, int Accepted, string AppliedStatus );
+
+    /// <summary>
+    /// Runs a rule editor over the Revision and writes what it returns. The rules are kept even if a changed draft
+    /// prevents applying; a session or Revision replaced while the editor was open refuses the changes unwritten.
+    /// </summary>
+    private Task EditRulesAsync( string command, Func<EditingSession, ImmutableArray<string>, Task<RuleEditorOutcome?>> edit ) => _sourceEdits.RunAsync( async work =>
     {
         if ( CommandRefused( command ) )
             return;
         var session = Session;
         var book = session.Project.After!;
-        var request = new TransformRulesRequest( TransformRules, addRule, [ .. book.AllDocuments.Select( document => document.Path ) ],
-            ( rules, ct ) => session.PreviewTextTransformsAsync( rules, ct ) );
-        if ( await Dialogs.TransformRulesAsync( this, request ) is not { } choice )
+        if ( await edit( session, [ .. book.AllDocuments.Select( document => document.Path ) ] ) is not { } outcome )
             return;
         if ( !work.IsCurrent || _closed || !ReferenceEquals( session, Session ) || !ReferenceEquals( book, session.Project.After ) )
         {
@@ -38,10 +98,10 @@ public sealed partial class StudioWindow
             return;
         }
 
-        TransformRules = choice.Rules;
+        outcome.KeepRules();
         try
         {
-            var written = await session.ApplyTextTransformsAsync( choice.Changes.Preview, choice.Changes.Accepted, work.Token );
+            var written = await outcome.Apply( work.Token );
             if ( written.IsEmpty )
             {
                 GlobalStatus.Text = UiText.TransformRulesNothingWritten;
@@ -49,7 +109,7 @@ public sealed partial class StudioWindow
             }
 
             await RefreshLiveAsync( false );
-            GlobalStatus.Text = UiText.Format( UiText.TransformRulesApplied, choice.Changes.Accepted.Count, written.Length );
+            GlobalStatus.Text = UiText.Format( outcome.AppliedStatus, outcome.Accepted, written.Length );
         }
         catch ( BookOperationRefusedException refused )
         {

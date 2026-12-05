@@ -6,6 +6,40 @@ namespace Vipl.BookProof.Core;
 /// <summary>A resource a transform pipeline reads: its book-relative path and its current XHTML source.</summary>
 public sealed record TransformSource( string Path, string Source );
 
+/// <summary>
+/// The changes of one dry run a reviewer accepts, for any kind of rule. A selection can always be applied as it stands,
+/// because accepting or rejecting a change takes the changes linked to it along; each edit returns a new selection.
+/// </summary>
+public interface ITransformSelection<TSelection>
+    where TSelection : ITransformSelection<TSelection>
+{
+    /// <summary>The numbers of the accepted changes, in preview order.</summary>
+    ImmutableSortedSet<int> Accepted { get; }
+
+    /// <summary>The number of changes the dry run lists.</summary>
+    int ChangeCount { get; }
+
+    TSelection Accept( int number );
+
+    TSelection Reject( int number );
+
+    /// <summary>Every change accepted, or none.</summary>
+    TSelection WithAll( bool accepted );
+
+    /// <summary>How many changes one rule proposes and how many places it matched, or null when the rule did not run.</summary>
+    ( int Changes, int Matches )? Found( string ruleId );
+}
+
+/// <summary>What the changes of every kind of dry run share: a number and the earlier changes each one builds on.</summary>
+public interface ITransformFinding
+{
+    /// <summary>The change's number in its preview, from 1.</summary>
+    int Number { get; }
+
+    /// <summary>The numbers of the earlier changes this change can be accepted only with.</summary>
+    ImmutableArray<int> DependsOn { get; }
+}
+
 /// <summary>A dry run of transform rules of any kind whose accepted changes the session that made it can write.</summary>
 internal interface ITransformPreview
 {
@@ -61,6 +95,29 @@ public static class TransformPipeline
     }
 
     /// <summary>
+    /// The accepted numbers after one change is accepted or rejected together with every change linked to it: an accepted
+    /// change takes along the changes it reads, and a rejected one the changes that read it.
+    /// </summary>
+    internal static ImmutableSortedSet<int> Walk( ImmutableSortedSet<int> selected, int count, int number, bool accept, Func<int, IEnumerable<int>> linked )
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan( number, 1 );
+        ArgumentOutOfRangeException.ThrowIfGreaterThan( number, count );
+        var accepted = selected.ToBuilder();
+        var pending = new Stack<int>( [ number ] );
+        while ( pending.TryPop( out var change ) )
+        {
+            if ( accept ? !accepted.Add( change ) : !accepted.Remove( change ) )
+                continue;
+            foreach ( var next in linked( change ) )
+            {
+                pending.Push( next );
+            }
+        }
+
+        return accepted.ToImmutable();
+    }
+
+    /// <summary>
     /// Which changes of a preview a list of numbers accepts. A number outside the preview is a caller's error, and an
     /// accepted change that reads a change left out is refused with the message both kinds of preview name it by.
     /// </summary>
@@ -84,6 +141,30 @@ public static class TransformPipeline
         }
 
         return accepted;
+    }
+
+    /// <summary>Which changes of a preview a list of numbers accepts, by what each of its findings builds on.</summary>
+    internal static bool[] Accepted<TFinding>( IEnumerable<int> numbers, ImmutableArray<TFinding> findings, string needsEarlierChange )
+        where TFinding : ITransformFinding => Accepted( numbers, findings.Length, number => findings[ number - 1 ].DependsOn, needsEarlierChange );
+
+    /// <summary>The numbers of the later changes that build on a change.</summary>
+    internal static IEnumerable<int> Readers<TFinding>( ImmutableArray<TFinding> findings, int number )
+        where TFinding : ITransformFinding => findings.Where( finding => finding.DependsOn.Contains( number ) ).Select( finding => finding.Number );
+
+    /// <summary>The resources a rewrite changes, in resource order; a resource it leaves as it was is not listed.</summary>
+    internal static ImmutableArray<SourceFileTransformation> Files( int resources, Func<int, SourceFileTransformation?> rewrite, CancellationToken ct )
+    {
+        var files = ImmutableArray.CreateBuilder<SourceFileTransformation>();
+        for ( var resource = 0; resource < resources; resource ++ )
+        {
+            ct.ThrowIfCancellationRequested();
+            if ( rewrite( resource ) is { } file )
+            {
+                files.Add( file );
+            }
+        }
+
+        return files.ToImmutable();
     }
 
     /// <param name="owner">The session whose revision the documents come from; only it may apply the preview.</param>

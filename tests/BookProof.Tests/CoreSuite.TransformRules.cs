@@ -355,8 +355,7 @@ internal sealed partial class CoreSuite
             async () =>
         {
             var session = await TransformSession();
-            var original = session.Project.Before!.Resources.Snapshot();
-            var revision = session.Project.After!.Resources.Snapshot();
+            var ( original, revision ) = BookSnapshots( session );
             var buffer = ReplaceRevisionDraftText( session, "b.xhtml", "two", "two -- three" );
             var draft = buffer.Draft;
             var version = session.ChangeVersion;
@@ -496,6 +495,19 @@ internal sealed partial class CoreSuite
     /// <summary>Whether both books of a session still hold exactly the resource bytes captured earlier.</summary>
     private static bool SameBooks( EditingSession session, IReadOnlyDictionary<string, ImmutableArray<byte>> original, IReadOnlyDictionary<string, ImmutableArray<byte>> revision ) =>
         SameResources( original, session.Project.Before!.Resources.Snapshot() ) && SameResources( revision, session.Project.After!.Resources.Snapshot() );
+
+    /// <summary>Both books of a session as they stand, to compare with what later work leaves.</summary>
+    private static ( IReadOnlyDictionary<string, ImmutableArray<byte>> Original, IReadOnlyDictionary<string, ImmutableArray<byte>> Revision ) BookSnapshots( EditingSession session ) =>
+        ( session.Project.Before!.Resources.Snapshot(), session.Project.After!.Resources.Snapshot() );
+
+    /// <summary>The body the changes of an element preview write in its only changed document: every change, or the numbered ones.</summary>
+    private static string WrittenBody<TRules, TFinding>( ElementTransformPreview<TRules, TFinding> preview, params int[] numbers )
+        where TFinding : IElementTransformFinding<TFinding> => BodyOf( ( numbers.Length == 0 ? preview.AcceptAll() : preview.Accept( numbers ) ).Single().After ).Trim();
+
+    /// <summary>Whether a reader of another kind of rules file refuses a text rules file by its kind and a file of a newer version by its version.</summary>
+    private static bool RefusesForeignRuleFiles( string text, Func<string, string> read ) =>
+        read( TransformRuleFile.Serialize( DashRules() ) ) == ErrorText.Format( ErrorText.UnsupportedTransformRuleKind, "text" )
+        && read( text.Replace( "\"version\": 1", "\"version\": 2", StringComparison.Ordinal ) ) == ErrorText.Format( ErrorText.UnsupportedTransformRulesVersion, 2 );
 
     /// <summary>One rule that writes each double hyphen as an em dash.</summary>
     private static TransformRuleSet DashRules() => new( [ LiteralRule( "--", "—" ) ] );

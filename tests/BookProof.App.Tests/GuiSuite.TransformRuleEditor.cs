@@ -21,21 +21,15 @@ internal sealed partial class GuiSuite
         {
             var studio = OpenTransformBooks();
             var ( original, revision, history ) = TransformBaseline( studio );
-            Execute( studio, "workspace-print" );
-            SelectRibbonPage( studio, StudioRibbonTab.Preparation );
-            Dispatcher.UIThread.RunJobs();
+            ShowPreparationRibbon( studio );
             var catalog = PrintRibbonCommands.Create().ToDictionary( command => command.Id );
-            foreach ( var id in new[] { "print-text-rules", "print-add-rule" } )
+            // Issue #455 (Transform rules CSS tab) and issue #456 (Transform rules HTML tab) supersede the wait #454 recorded
+            // here for the CSS and HTML rules: both rule editors exist now, so no rule command waits for its kind of rule and
+            // each is enabled for the open Revision like the text rules.
+            foreach ( var id in new[] { "print-text-rules", "print-add-rule", "print-css-rules", "print-html-rules" } )
             {
                 Check( studio.CommandUnavailable( id ) is null && catalog[ id ].Waiting is null && studio.Commands[ id ].All( control => control.IsEnabled ),
                     id + " is not enabled for the open Revision" );
-            }
-
-            foreach ( var ( id, issue ) in new[] { ( "print-css-rules", 455 ), ( "print-html-rules", 456 ) } )
-            {
-                Check( studio.CommandUnavailable( id ) == UiText.Format( UiText.PrintCommandNeedsRuleEditor, catalog[ id ].Title, issue )
-                    && studio.Commands[ id ].All( control => !control.IsEnabled ),
-                    id + " does not wait for its kind of rule with its reason" );
             }
 
             var ( dirty, version ) = ( studio.Session.Dirty, studio.Session.ChangeVersion );
@@ -118,8 +112,7 @@ internal sealed partial class GuiSuite
 
             // The first dash reads " -- " in the source and the accepted changes write it with thin spaces; the spacing change
             // reads only the dash an earlier change wrote, so it is shown where that dash lies and named with the change it reads.
-            Check( CompareMarked( dialog, "TransformCompareBefore" ) == " -- " && CompareMarked( dialog, "TransformCompareAfter" ) == "\u2009—\u2009"
-                && Find<TextBlock>( dialog, "TransformCompareNote" ).Text == UiText.Format( UiText.TransformCompareChange, 1, "Crtice", "book.xhtml", UiText.TransformChangeStateAccepted ),
+            Check( Compares( dialog, " -- ", "\u2009—\u2009", UiText.Format( UiText.TransformCompareChange, 1, "Crtice", "book.xhtml", UiText.TransformChangeStateAccepted ) ),
                 "The first change was not compared in its source" );
             changes.SelectedIndex = 4;
             Check( Find<TextBlock>( dialog, "TransformCompareNote" ).Text == UiText.Format( UiText.TransformCompareDerived, 5, "Razmaci", "book.xhtml", UiText.TransformChangeStateAccepted, "1" ),
@@ -285,18 +278,78 @@ internal sealed partial class GuiSuite
         Find<TextBox>( dialog, "TransformRuleReplacement" ).Text = replacement;
     }
 
-    private static void RunTransformDryRun( TransformRulesDialog dialog )
+    private static void RunTransformDryRun<TRule, TSelection>( OrderedRulesDialog<TRule, TSelection> dialog )
+        where TRule : class
+        where TSelection : class, ITransformSelection<TSelection>
     {
         ClickNamed( dialog, "TransformDryRun" );
         Pump( () => dialog.PreviewTask );
     }
 
-    private static string RuleProblem( TransformRulesDialog dialog ) => Find<TextBlock>( dialog, "TransformRuleProblem" ).Text ?? "";
+    /// <summary>Shows the Preparation ribbon of the Print workspace, where the rule commands are.</summary>
+    private static void ShowPreparationRibbon( StudioWindow studio )
+    {
+        Execute( studio, "workspace-print" );
+        SelectRibbonPage( studio, StudioRibbonTab.Preparation );
+        Dispatcher.UIThread.RunJobs();
+    }
 
-    private static string[] RuleRows( TransformRulesDialog dialog ) =>
+    /// <summary>Whether the compare marks the given stretch on each side and states the given note.</summary>
+    private static bool Compares( Window dialog, string before, string after, string note ) => CompareMarked( dialog, "TransformCompareBefore" ) == before
+        && CompareMarked( dialog, "TransformCompareAfter" ) == after && Find<TextBlock>( dialog, "TransformCompareNote" ).Text == note;
+
+    /// <summary>Opens the editor of a kind of element rule from the Preparation ribbon, where its command is enabled for the open Revision.</summary>
+    private ( TDialog Dialog, Task Command ) OpenElementRuleEditor<TDialog>( StudioWindow studio, string command )
+        where TDialog : Window
+    {
+        ShowPreparationRibbon( studio );
+        Check( studio.CommandUnavailable( command ) is null && studio.Commands[ command ].All( control => control.IsEnabled ), command + " is not enabled for the open Revision" );
+        return OpenTextDialog<TDialog>( studio, command );
+    }
+
+    /// <summary>
+    /// Checks that an element rule editor opened with one new rule that says it needs a selector, and that it names a
+    /// malformed selector once the rule has the given name.
+    /// </summary>
+    private static void CheckNewElementRule( Window dialog, string name, string selectorField )
+    {
+        var unnamed = UiText.Format( UiText.TransformRuleDefaultName, 1 );
+        Check( RuleRows( dialog ).Length == 1 && RuleProblem( dialog ) == CoreErrorText.Format( CoreErrorText.CssRuleNeedsSelector, unnamed ) && !Find<Button>( dialog, "TransformApply" ).IsEnabled,
+            "The editor did not open with one new rule that says what it needs" );
+        Find<TextBox>( dialog, "TransformRuleName" ).Text = name;
+        Find<TextBox>( dialog, selectorField ).Text = "p[";
+        Check( RuleProblem( dialog ).StartsWith( CoreErrorText.Format( CoreErrorText.CssRuleSelectorNotValid, name, "" ), StringComparison.Ordinal ), "A malformed selector was not named: " + RuleProblem( dialog ) );
+    }
+
+    /// <summary>Writes a field of the selected rule and checks what the editor then says the rule needs; an empty problem means it can run.</summary>
+    private static void EnterRuleField( Window dialog, string field, string text, string problem, string fault )
+    {
+        Find<TextBox>( dialog, field ).Text = text;
+        Check( RuleProblem( dialog ) == problem, fault + ": " + RuleProblem( dialog ) );
+    }
+
+    /// <summary>Whether a dry run listed the given number of changes under the given summary.</summary>
+    private static bool DryRunLists( Window dialog, int changes, string summary ) => ChangeRows( dialog ).Length == changes && Find<TextBlock>( dialog, "TransformStatus" ).Text == summary;
+
+    /// <summary>
+    /// Rejects the second change of a dry run and checks that the count and the compared tag follow, and that neither the
+    /// dry run nor the decision changed the Revision or the history.
+    /// </summary>
+    private static void RejectSecondChange( StudioWindow studio, Window dialog, int accepted, int total, string tagAfter, Dictionary<string, byte[]> revision, int history )
+    {
+        Find<ListBox>( dialog, "TransformChanges" ).SelectedIndex = 1;
+        ClickNamed( dialog, "TransformReject" );
+        Check( Find<TextBlock>( dialog, "TransformAcceptedCount" ).Text == UiText.Format( UiText.TransformAcceptedCount, accepted, total )
+            && CompareMarked( dialog, "TransformCompareAfter" ) == tagAfter, "Rejecting one change did not leave it out of the tag" );
+        Check( Preserved( studio.Session.Project.After!, revision ) && studio.Session.HistoryCount == history, "A dry run or a decision changed the Revision" );
+    }
+
+    private static string RuleProblem( Window dialog ) => Find<TextBlock>( dialog, "TransformRuleProblem" ).Text ?? "";
+
+    private static string[] RuleRows( Window dialog ) =>
         [ .. Find<ListBox>( dialog, "TransformRuleList" ).Items.OfType<ViewChoice<string>>().Select( row => row.Caption ) ];
 
-    private static string[] ChangeRows( TransformRulesDialog dialog ) =>
+    private static string[] ChangeRows( Window dialog ) =>
         [ .. Find<ListBox>( dialog, "TransformChanges" ).Items.OfType<ViewChoice<int>>().Select( row => row.Caption ) ];
 
     /// <summary>The numbers of the changes whose rows say they are accepted.</summary>
@@ -306,6 +359,6 @@ internal sealed partial class GuiSuite
             .Select( row => row.Value ) ];
 
     /// <summary>The marked stretch of one side of the compare.</summary>
-    private static string CompareMarked( TransformRulesDialog dialog, string side ) =>
+    private static string CompareMarked( Window dialog, string side ) =>
         Find<SelectableTextBlock>( dialog, side ).Inlines!.OfType<Run>().Single( run => run.Classes.Count > 0 ).Text ?? "";
 }

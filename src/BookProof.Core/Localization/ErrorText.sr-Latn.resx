@@ -2165,4 +2165,16 @@ POSLE
   <data name="CssRuleChangeNeedsEarlierChange" xml:space="preserve">
     <value>Izmena stila {0} se oslanja na izmenu {1}, koja nije prihvaćena.</value>
   </data>
+  <data name="HtmlRuleOperationNotValid" xml:space="preserve">
+    <value>Pravilo „{0}“ nema operaciju koju može da izvrši. Upišite naziv elementa ili „rename to NAZIV“, „wrap in NAZIV“, „unwrap“, „remove“, „set NAZIV=VREDNOST“ ili „unset NAZIV“; skripte, obrađivači događaja, ugrađeni sadržaj i udaljene reference se odbijaju.</value>
+  </data>
+  <data name="HtmlRuleChangeNeedsEarlierChange" xml:space="preserve">
+    <value>Izmena {0} menja element koji izmena {1} menja pre nje; prihvatite i izmenu {1}.</value>
+  </data>
+  <data name="HtmlRuleChangeBreaksLink" xml:space="preserve">
+    <value>Izmena {0} bi uklonila „{1}“, na šta pokazuje veza u {2}. Najpre izmenite vezu ili izostavite ovu izmenu.</value>
+  </data>
+  <data name="HtmlRuleResultNotWellFormed" xml:space="preserve">
+    <value>Prihvaćene izmene bi ostavile {0} neispravno oblikovanim: {1}</value>
+  </data>
 </root>

@@ -78,7 +78,11 @@ internal sealed partial class GuiSuite
 
         // Issue #454 (Transform rules Text tab): Add rule opens the text rule editor now, so the CSS rules command stands for the
         // rule kinds that still wait; 5d4d26fc (#442) checked Add rule here.
-        foreach ( var id in new[] { "print-export-pdf", "print-fit-page", "print-css-rules", "print-preflight" } )
+        // Issue #455 (Transform rules CSS tab): the CSS rule editor exists too, so the HTML rules command (#456) now stands for
+        // the rule kinds that still wait.
+        // Issue #456 (Transform rules HTML tab): every rule kind has its editor now, so no rule command waits; Compare changes
+        // (waits for the print engine, #454) takes the place of the Preparation-ribbon example of a waiting command.
+        foreach ( var id in new[] { "print-export-pdf", "print-fit-page", "print-compare-changes", "print-preflight" } )
         {
             var command = catalog.Single( entry => entry.Id == id );
             Check( studio.SearchCommandsFor( command.Title ).Any( match => match.Id == id && match.Category == UiText.PrintCategory && match.DisabledReason == command.Waiting ), id + " is not found by its title with its reason" );

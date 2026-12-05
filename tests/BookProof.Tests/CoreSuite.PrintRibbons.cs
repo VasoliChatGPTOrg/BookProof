@@ -63,10 +63,15 @@ internal sealed partial class CoreSuite
             string[] waiting = [ .. PrintRibbons.Commands.Where( command => command.Action == PrintRibbonAction.Unavailable ).Select( command => command.Id ) ];
             Check( new[] { "print-text-rules", "print-add-rule" }.All( id => PrintRibbons.Find( id ) is { Action: PrintRibbonAction.Rules, Issue: 454 } ),
                 "Text rules and Add rule do not open the text transform rule editor" );
+            // Issue #455 (Transform rules CSS tab): the CSS rules command opens its rule editor since that kind of rule exists;
+            // #454 listed it as waiting until then, and the HTML rules (#456) still wait.
+            Check( PrintRibbons.Find( "print-css-rules" ) is { Action: PrintRibbonAction.Rules, Issue: 455 }, "CSS rules does not open the CSS transform rule editor" );
+            // Issue #456 (Transform rules HTML tab): the HTML rules command opens its rule editor since that kind of rule
+            // exists; #454 and #455 listed it as waiting until then.
+            Check( PrintRibbons.Find( "print-html-rules" ) is { Action: PrintRibbonAction.Rules, Issue: 456 }, "HTML rules does not open the HTML transform rule editor" );
             Check( new[]
             {
-                "print-document", "print-export-pdf", "print-preflight", "print-conversion-report", "print-view-single", "print-fit-page", "print-compare-changes", "print-css-rules",
-                "print-html-rules"
+                "print-document", "print-export-pdf", "print-preflight", "print-conversion-report", "print-view-single", "print-fit-page", "print-compare-changes"
             }
                     .All( waiting.Contains )
                 && PrintRibbons.Commands.Where( command => command.Action == PrintRibbonAction.Edit ).Select( command => command.Key ).Order( StringComparer.Ordinal ).SequenceEqual(

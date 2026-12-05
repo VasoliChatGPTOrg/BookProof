@@ -1,0 +1,265 @@
+using Vipl.BookProof.Core.Localization;
+
+namespace Vipl.BookProof.Tests;
+
+// Ordered HTML transform rules (#456): typed structural operations, the dry run over element source ranges, link
+// protection, the replay of accepted changes, the rules file and the explicit apply through the editing session.
+internal sealed partial class CoreSuite
+{
+    private async Task HtmlTransformChecks()
+    {
+        // Issue #456 (supported structural operations; no arbitrary scripts/remote load): the one-line operation text reads
+        // back to the same typed operation, and an operation that would add script, an event handler, embedded content, a
+        // namespace declaration or a remote reference is refused.
+        await Test( "Element operation text round-trips rename, wrap, unwrap, remove and attribute edits and refuses scripts, handlers and remote references",
+            () =>
+        {
+            ( string Text, HtmlElementOperation Operation )[] read =
+            [
+                ( "h2", new( HtmlElementOperationKind.Rename, "h2" ) ),
+                ( "rename to h3", new( HtmlElementOperationKind.Rename, "h3" ) ),
+                ( "wrap in blockquote", new( HtmlElementOperationKind.Wrap, "blockquote" ) ),
+                ( "unwrap", new( HtmlElementOperationKind.Unwrap ) ),
+                ( "remove", new( HtmlElementOperationKind.Remove ) ),
+                ( "set class=\"note big\"", new( HtmlElementOperationKind.SetAttribute, "class", "note big" ) ),
+                ( "set epub:type=footnote", new( HtmlElementOperationKind.SetAttribute, "epub:type", "footnote" ) ),
+                ( "set href=../text/a.xhtml#n1", new( HtmlElementOperationKind.SetAttribute, "href", "../text/a.xhtml#n1" ) ),
+                ( "unset lang", new( HtmlElementOperationKind.RemoveAttribute, "lang" ) )
+            ];
+            foreach ( var ( text, operation ) in read )
+            {
+                Check( HtmlElementOperations.Parse( text ) == operation && HtmlElementOperations.Parse( HtmlElementOperations.Format( operation ) ) == operation, "An operation did not round-trip: " + text );
+            }
+
+            string[] refused =
+            [
+                "script", "rename to iframe", "wrap in object", "wrap in style", "H2", "h:div", "set onclick=run()", "set ONLOAD=x", "set style=color:red", "set xmlns:x=urn:x", "set xmlns=urn:x",
+                "set href=https://example.com/a", "set src=//example.com/a.png", "set href=javascript:alert(1)", "set srcdoc=x", "set class", "unset onclick", "wrap", "remove all", ""
+            ];
+            foreach ( var text in refused )
+            {
+                Check( HtmlElementOperations.Parse( text ) is null, "An unsafe or unreadable operation was accepted: " + text );
+            }
+
+            return Task.CompletedTask;
+        } );
+
+        // Issue #456 (ordered selectors/XPath; structural operations; source integrity; preserve IDs, namespaces, EPUB
+        // markers): CSS selectors and XPath expressions choose elements of the body, each operation rewrites only the tags
+        // it changes, and every other character of the source, including attribute quoting, spacing, comments and
+        // entities, stays as written.
+        await Test( "HTML rules rename, wrap, unwrap, remove and edit attributes of selected elements and leave every other source character as written",
+            () =>
+        {
+            const string body = "<div class='old'  id=\"d\">\n  <p class=\"lead\" epub:type='bridgehead'>One &amp; <b>two</b></p>\n  <!-- note -->\n  <span lang=\"sr\">tri</span><br/>\n  <font size='2'>four</font>\n</div>\n<p>Five</p>";
+            var preview = HtmlPreview( body,
+                HtmlRule( "p.lead", "h2" ),
+                HtmlRule( "//h:span[@lang]", "unwrap" ),
+                HtmlRule( "font", "remove" ),
+                HtmlRule( "div.old", "set class=box" ),
+                HtmlRule( "div#d", "unset id" ),
+                HtmlRule( "body > p", "wrap in blockquote" ),
+                HtmlRule( "br", "set class=\"a&b\"" ),
+                HtmlRule( "p.lead", "set title=Lead" ) );
+            Check( preview.Findings.Length == 8 && preview.Findings.All( finding => !finding.Blocked ) && preview.RuleSummaries.All( summary => summary is { Elements: 1, Changes: 1 } ),
+                "Not every rule selected and changed its one element: " + string.Join( " ", preview.RuleSummaries.Select( summary => summary.Elements + "/" + summary.Changes ) ) );
+            Check( preview.Findings[ 0 ] is { Element: "p.lead", Before: "<p class=\"lead\" epub:type='bridgehead'>", After: "<h2 class=\"lead\" epub:type='bridgehead'>", Operation: HtmlElementOperationKind.Rename }
+                && preview.Findings[ 1 ] is { Element: "span", After: "" } && preview.Findings[ 7 ] is { Before: "<h2 class=\"lead\" epub:type='bridgehead'>", After: "<h2 class=\"lead\" epub:type='bridgehead' title=\"Lead\">" }
+                && preview.Findings[ 7 ].DependsOn.SequenceEqual( [ 1 ] ) && preview.Findings[ 4 ].DependsOn.SequenceEqual( [ 4 ] ),
+                "A finding did not show the tag before and after, or the change it builds on" );
+
+            var after = preview.AcceptAll().Single().After;
+            Check( BodyOf( after ) == "\n<div class='box'>\n  <h2 class=\"lead\" epub:type='bridgehead' title=\"Lead\">One &amp; <b>two</b></h2>\n  <!-- note -->\n  tri<br class=\"a&amp;b\"/>\n  \n</div>\n<blockquote><p>Five</p></blockquote>\n",
+                "The accepted changes wrote other source than expected: " + BodyOf( after ) );
+            XDocument.Parse( after );
+            Check( preview.Resources.Single().Before == HtmlChapter( body ), "The preview changed the source it was given" );
+
+            // Head elements and the body itself are never changed, and an operation that changes nothing is no change.
+            var outside = HtmlPreview( "<p class='a'>One</p>", HtmlRule( "title", "remove" ), HtmlRule( "body", "unwrap" ), HtmlRule( "p", "p" ), HtmlRule( "p", "set class=a" ), HtmlRule( "p", "unset id" ) );
+            Check( outside.Findings.IsEmpty && outside.AcceptAll().IsEmpty, "An element outside the body, or an operation that changes nothing, was listed" );
+            return Task.CompletedTask;
+        } );
+
+        // Issue #456 (test nested content; explicit selection; accept/reject): nested selected elements are each changed, a
+        // removed element takes the changes inside it along, an accepted subset writes exactly those changes, and a
+        // change cannot be written without the earlier change of the same element it builds on.
+        await Test( "Nested elements are changed independently, a removal takes the changes inside it along, and a subset writes only its changes",
+            async () =>
+        {
+            const string body = "<div><div><span>a</span></div><span>b</span></div>";
+            HtmlTransformRule[] rules = [ HtmlRule( "div", "section" ), HtmlRule( "span", "em" ), HtmlRule( "div > div", "remove" ), HtmlRule( "span", "set class=x" ) ];
+            var preview = HtmlPreview( body, rules );
+            Check( preview.Findings.Select( finding => ( finding.Element, finding.Operation ) ).SequenceEqual( [ ( "div", HtmlElementOperationKind.Rename ),
+                ( "div", HtmlElementOperationKind.Rename ),
+                ( "span", HtmlElementOperationKind.Rename ),
+                ( "span", HtmlElementOperationKind.Rename ),
+                ( "div", HtmlElementOperationKind.Remove ),
+                ( "span", HtmlElementOperationKind.SetAttribute ) ] ),
+                "The changes were not listed in rule order, with no change inside an element an earlier rule removed: " + string.Join( " ", preview.Findings.Select( finding => finding.Element + ":" + finding.Operation ) ) );
+            Check( WrittenBody( preview ) == "<section><em class=\"x\">b</em></section>" && WrittenBody( preview, 1, 3 ) == "<section><div><em>a</em></div><span>b</span></section>",
+                "All changes together, or a subset, wrote other source: " + WrittenBody( preview ) + " | " + WrittenBody( preview, 1, 3 ) );
+            Check( await TransformRefusal( () => Task.FromResult( preview.Accept( [ 5 ] ) ) ) == ErrorText.Format( ErrorText.HtmlRuleChangeNeedsEarlierChange, 5, 2 )
+                && await TransformRefusal( () => Task.FromResult( preview.Accept( [ 6 ] ) ) ) == ErrorText.Format( ErrorText.HtmlRuleChangeNeedsEarlierChange, 6, 4 ),
+                "A change was written without the earlier change of its element" );
+
+            var selection = HtmlTransformSelection.All( preview ).Reject( 2 );
+            Check( selection.Accepted.SequenceEqual( [ 1, 3, 4, 6 ] ) && selection.Accept( 5 ).Accepted.Count == 6 && selection.Found( rules[ 1 ].Id ) == ( 2, 2 )
+                && selection.Compare( 4 ) is { Before: "<span>", After: "<em class=\"x\">", Accepted: true } && selection.Reject( 4 ).Compare( 6 ) is { After: "<span>", Accepted: false },
+                "A selection did not take linked changes along or did not compare a change at its tag" );
+
+            var again = HtmlPreview( body, rules );
+            Check( preview.Findings.Select( finding => finding.ToString() ).SequenceEqual( again.Findings.Select( finding => finding.ToString() ) ), "Two dry runs of the same input differed" );
+        } );
+
+        // Issue #456 (preserve IDs, links; test broken links): a change that would take away an id a link points to, in the
+        // same or in another document, is listed as one that cannot be accepted and is never written; renaming keeps the
+        // id, and a change that builds on a blocked change cannot be accepted either.
+        await Test( "A change that would break a link in any document is listed as blocked and refused, while renaming a link target keeps it",
+            async () =>
+        {
+            TransformSource[] documents =
+            [
+                new( "text/a.xhtml", HtmlChapter( "<h2 id='t'>Title</h2><div id='box'><p id='inner'>x</p></div><p id='free'>y</p><a href='#t'>up</a>" ) ),
+                new( "text/b.xhtml", HtmlChapter( "<a href='a.xhtml#inner'>there</a><a href='https://example.com/#free'>out</a>" ) )
+            ];
+            var preview = HtmlTransformPipeline.Preview( new( [ HtmlRule( "h2", "h1" ), HtmlRule( "div#box", "remove" ), HtmlRule( "#free", "unwrap" ), HtmlRule( "h2", "unset id" ), HtmlRule( "h2", "set class=c" ) ] ),
+                documents );
+            Check( preview.Findings.Select( finding => ( finding.BrokenTarget, finding.LinkedFrom ) ).SequenceEqual( [ ( null, null ), ( "inner", "text/b.xhtml" ), ( null, null ), ( "t", "text/a.xhtml" ), ( null, null ) ] ),
+                "The changes that would break a link were not named with their target and linking document" );
+            Check( preview.Acceptable.SequenceEqual( [ 1, 3 ] ) && HtmlTransformSelection.All( preview ).Accept( 2 ).Accept( 5 ).Accepted.SequenceEqual( [ 1, 3 ] ),
+                "A blocked change, or a change that builds on one, could be accepted" );
+            Check( await TransformRefusal( () => Task.FromResult( preview.Accept( [ 2 ] ) ) ) == ErrorText.Format( ErrorText.HtmlRuleChangeBreaksLink, 2, "inner", "text/b.xhtml" ), "A change that breaks a link was written" );
+            var written = preview.AcceptAll().Single();
+            Check( written.Path == "text/a.xhtml" && BodyOf( written.After ).Trim() == "<h1 id='t'>Title</h1><div id='box'><p id='inner'>x</p></div>y<a href='#t'>up</a>", "The acceptable changes wrote other source: " + BodyOf( written.After ) );
+        } );
+
+        // Issue #456 (test invalid selectors; validate output; no arbitrary scripts): a rule that cannot run is named with its
+        // reason and refuses the whole dry run, a malformed document is refused with its path, and accepted changes that
+        // would leave a document not well-formed are refused instead of written.
+        await Test( "Invalid selectors, XPath expressions, operations and documents are diagnosed, and a result that is not well-formed is refused",
+            async () =>
+        {
+            var good = HtmlRule( "p", "h2" );
+            var blank = good with
+            {
+                Id = "blank",
+                Selector = ""
+            };
+            var broken = good with
+            {
+                Id = "broken",
+                Selector = "p["
+            };
+            var path = good with
+            {
+                Id = "path",
+                Selector = "//h:p["
+            };
+            var function = good with
+            {
+                Id = "function",
+                Selector = "//h:p[document('x')]"
+            };
+            var idle = good with
+            {
+                Id = "idle",
+                Operation = null
+            };
+            var script = good with
+            {
+                Id = "script",
+                Operation = new( HtmlElementOperationKind.Wrap, "script" )
+            };
+            var problems = new HtmlTransformRuleSet( [ good, blank, broken, path, function, idle, script ] ).Validate();
+            Check( problems.Select( problem => problem.RuleId ).SequenceEqual( [ "blank", "broken", "path", "function", "idle", "script" ] )
+                && problems[ 4 ].Message == ErrorText.Format( ErrorText.HtmlRuleOperationNotValid, good.Name ) && problems[ 5 ].Message == problems[ 4 ].Message
+                && problems[ 0 ].Message == ErrorText.Format( ErrorText.CssRuleNeedsSelector, good.Name ) && problems.Skip( 1 ).Take( 3 ).All( problem => problem.Message.StartsWith( ErrorText.Format( ErrorText.CssRuleSelectorNotValid, good.Name, "" ), StringComparison.Ordinal ) ),
+                "The rules that cannot run were not each named with their reason: " + string.Join( " | ", problems.Select( problem => problem.RuleId + ": " + problem.Message ) ) );
+
+            TransformSource[] documents = [ new( CssChapter, HtmlChapter( "<p>One</p>" ) ) ];
+            Check( await TransformRefusal( () => Task.FromResult( HtmlTransformPipeline.Preview( new( [ good, broken ] ), documents ) ) ) == problems[ 1 ].Message
+                && HtmlTransformPipeline.Preview( new( [ good, broken with
+                {
+                    Enabled = false
+                } ] ), documents ).Findings.Length == 1,
+                "A malformed enabled rule ran, or a disabled one stopped the dry run" );
+            var malformed = Refusal( () => HtmlTransformPipeline.Preview( new( [ good ] ), [ new( CssChapter, HtmlChapter( "<p>One" ) ) ] ) );
+            Check( malformed.StartsWith( CssChapter, StringComparison.Ordinal ), "A malformed document was read or was not named: " + malformed );
+
+            // The prefix epub is declared on the chapter's root; the prefix other is not, so writing it would not be well-formed.
+            var undeclared = HtmlPreview( "<p>One</p>", HtmlRule( "p", "set other:kind=x" ) );
+            Check( ( await TransformRefusal( () => Task.FromResult( undeclared.AcceptAll() ) ) ).StartsWith( ErrorText.Format( ErrorText.HtmlRuleResultNotWellFormed, CssChapter, "" ), StringComparison.Ordinal ),
+                "A result that is not well-formed was written" );
+            Check( HtmlPreview( "<p>One</p>", HtmlRule( "p", "set epub:type=note" ) ).AcceptAll().Single().After.Contains( "<p epub:type=\"note\">One</p>", StringComparison.Ordinal ), "A declared prefix was refused" );
+        } );
+
+        // Issue #456 (versioned import/export): an HTML rules file holds every field of every rule in order in the versioned
+        // transform rules format, reads back to an equal set, and is never read as rules of another kind (#454, #455).
+        await Test( "HTML rules files round-trip every rule in a stable versioned text and are never read as rules of another kind",
+            () =>
+        {
+            var rules = new HtmlTransformRuleSet( [ HtmlRule( "//h:div[@class='x']", "wrap in section" ), HtmlRule( "p.note", "set class=\"a b\"" ) with
+            {
+                Enabled = false,
+                Name = "Напомене",
+                Scope = TransformScope.Listed( [ "b.xhtml", CssChapter ] )
+            } ] );
+            var text = HtmlTransformRuleFile.Serialize( rules );
+            var read = HtmlTransformRuleFile.Parse( text );
+            Check( read.Equals( rules ) && HtmlTransformRuleFile.Serialize( read ) == text && text.Contains( "\"operation\": \"setAttribute\"", StringComparison.Ordinal )
+                && text.Contains( "\"version\": " + TransformRuleFile.CurrentVersion, StringComparison.Ordinal ),
+                "An HTML rules file did not round-trip exactly" );
+
+            string Read( string file ) => Refusal( () => HtmlTransformRuleFile.Parse( file ) );
+            Check( Refusal( () => TransformRuleFile.Parse( text ) ) == ErrorText.Format( ErrorText.UnsupportedTransformRuleKind, HtmlTransformRuleFile.RuleKind )
+                && Refusal( () => CssTransformRuleFile.Parse( text ) ) == ErrorText.Format( ErrorText.UnsupportedTransformRuleKind, HtmlTransformRuleFile.RuleKind )
+                && RefusesForeignRuleFiles( text, Read ),
+                "A rules file was read as rules of another kind, or a newer file was read" );
+            Check( Read( text.Replace( "\"target\": \"section\"", "\"target\": \"script\"", StringComparison.Ordinal ) ) == ErrorText.TheTransformRulesFileCannotBeRead
+                && Refusal( () => HtmlTransformRuleFile.Serialize( new( [ HtmlTransformRule.Create( "Idle", "p", null ) ] ) ) ) == ErrorText.Format( ErrorText.HtmlRuleOperationNotValid, "Idle" ),
+                "A file with an unsafe operation or a rule without an operation was accepted" );
+            return Task.CompletedTask;
+        } );
+
+        // Issue #456 (cancel/stale guards; explicit Automation Undo; preserve original): the session dry run reads the
+        // Revision with its drafts and changes nothing; the explicit apply writes the accepted changes as one undoable
+        // step and leaves the Original byte-identical; a stale or foreign preview and a cancelled run write nothing.
+        await Test( "A session HTML preview changes nothing, applying it is one undoable step that keeps the Original, and stale or cancelled work writes nothing",
+            async () =>
+        {
+            var rules = new HtmlTransformRuleSet( [ HtmlRule( "p", "h3" ) ] );
+            var session = await TransformSession();
+            var ( original, revision ) = BookSnapshots( session );
+            var version = session.ChangeVersion;
+            var preview = await session.PreviewHtmlTransformsAsync( rules );
+            Check( preview.Findings.Select( finding => finding.Path ).SequenceEqual( [ "a.xhtml", "b.xhtml" ] ) && SameBooks( session, original, revision ) && session.ChangeVersion == version && !session.CanUndo,
+                "The session preview did not read both chapters, or changed a resource or the history" );
+
+            var foreign = await ( await TransformSession() ).PreviewHtmlTransformsAsync( rules );
+            Check( await TransformRefusal( () => session.ApplyHtmlTransformsAsync( foreign ) ) == ErrorText.SourceTransformationChanged && !session.CanUndo, "Another session's preview was applied" );
+            using var cancellation = new CancellationTokenSource();
+            await cancellation.CancelAsync();
+            Check( await TransformCanceled( () => session.PreviewHtmlTransformsAsync( rules, cancellation.Token ) ) && await TransformCanceled( () => session.ApplyHtmlTransformsAsync( preview, null, cancellation.Token ) )
+                && SameBooks( session, original, revision ),
+                "A cancelled preview or apply ran to its end or wrote something" );
+
+            var files = await session.ApplyHtmlTransformsAsync( preview, [ 2 ] );
+            Check( files.Single().Path == "b.xhtml" && session.Project.After!.GetDocumentSource( "b.xhtml" ).Contains( "<h3>Beta -- two</h3>", StringComparison.Ordinal )
+                && session.Project.After!.GetDocumentSource( "a.xhtml" ).Contains( "<p>Alpha -- one</p>", StringComparison.Ordinal ) && session.HistoryCount == 1
+                && SameResources( original, session.Project.Before!.Resources.Snapshot() ),
+                "The accepted change was not written as one step, or the Original changed" );
+            Check( await TransformRefusal( () => session.ApplyHtmlTransformsAsync( preview ) ) == ErrorText.SourceTransformationChanged && session.HistoryCount == 1, "A stale preview was applied again" );
+            await session.UndoAsync();
+            Check( SameResources( revision, session.Project.After!.Resources.Snapshot() ), "Undo did not restore every Revision byte" );
+        } );
+    }
+
+    private static string HtmlChapter( string body ) =>
+        $"<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>t</title></head><body>\n{body}\n</body></html>";
+
+    /// <summary>An enabled rule named after its selector whose operation is read from its one-line text.</summary>
+    private static HtmlTransformRule HtmlRule( string selector, string operation ) => HtmlTransformRule.Create( selector, selector, HtmlElementOperations.Parse( operation ) );
+
+    /// <summary>The dry run of rules over one chapter.</summary>
+    private static HtmlTransformPreview HtmlPreview( string body, params HtmlTransformRule[] rules ) => HtmlTransformPipeline.Preview( new( rules ), [ new( CssChapter, HtmlChapter( body ) ) ] );
+}

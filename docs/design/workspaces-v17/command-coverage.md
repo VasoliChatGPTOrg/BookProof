@@ -194,7 +194,7 @@ categories of its group. No workspace other than Print offers them.
 command bound to the profile changes only the project's print profile, as one step of the settings inspector's undo
 history (`PrintProfileHistory`), so Undo and Redo in the inspector take back a ribbon edit exactly like an inspector
 edit; successive values of one field are one step, as in the inspector. No command changes a book or a draft. A command
-that needs the print engine, its preview or the transform rule editor is registered, searchable and placed, but
+that needs the print engine or its preview is registered, searchable and placed, but
 unavailable: its control is disabled, and its tooltip, its search entry and the status line say what it waits for and
 which issue builds it. It leaves this state in the commit that implements that part.
 
@@ -254,7 +254,7 @@ settings stay in the inspector. Print offers the shared [Validation ribbon](#val
 | Typography / CSS and styles | `print-css` | Print CSS | Reveals and focuses the setting in the Print inspector | [#450](https://github.com/VasoliChatGPTOrg/BookProof/issues/450) |
 | Typography / CSS and styles | `print-source-styles` | Preserve source styles | Stores the toggle in the project print profile; shown checked | [#450](https://github.com/VasoliChatGPTOrg/BookProof/issues/450) |
 | Typography / CSS and styles | `print-filter-styles` | Filter styles | Reveals and focuses the setting in the Print inspector | [#450](https://github.com/VasoliChatGPTOrg/BookProof/issues/450) |
-| Typography / CSS and styles | `print-css-rules` | CSS transform rules | Unavailable: waits for the transform rule editor; the tooltip and status name the issue | [#455](https://github.com/VasoliChatGPTOrg/BookProof/issues/455) |
+| Typography / CSS and styles | `print-css-rules` | CSS transform rules | Opens the ordered CSS rule editor with dry run, the cascade before and after each change and explicit apply | [#455](https://github.com/VasoliChatGPTOrg/BookProof/issues/455) |
 | Typography / Preview | `print-compare` | Before and after | Unavailable: waits for the print preview; the tooltip and status name the issue | [#446](https://github.com/VasoliChatGPTOrg/BookProof/issues/446) |
 | Typography / Preview | `print-inspector` | Print settings inspector | placed again | #443 |
 | Typography / Preview | `print-fit-page` | Fit page | placed again | #446 |
@@ -274,7 +274,7 @@ settings stay in the inspector. Print offers the shared [Validation ribbon](#val
 | Preparation / Structure | `print-fake-margins` | Remove fake margins | Stores the toggle in the project print profile; shown checked | [#453](https://github.com/VasoliChatGPTOrg/BookProof/issues/453) |
 | Preparation / Transform | `print-text-rules` | Text transform rules | Opens the ordered text rule editor with dry run, comparison and explicit apply | [#454](https://github.com/VasoliChatGPTOrg/BookProof/issues/454) |
 | Preparation / Transform | `print-css-rules` | CSS transform rules | placed again | #455 |
-| Preparation / Transform | `print-html-rules` | HTML transform rules | Unavailable: waits for the transform rule editor; the tooltip and status name the issue | [#456](https://github.com/VasoliChatGPTOrg/BookProof/issues/456) |
+| Preparation / Transform | `print-html-rules` | HTML transform rules | Opens the ordered HTML rule editor with dry run, the start tag before and after each change, link protection and explicit apply | [#456](https://github.com/VasoliChatGPTOrg/BookProof/issues/456) |
 | Preparation / Transform | `print-add-rule` | Add transform rule | Opens the same editor with a new text rule | [#454](https://github.com/VasoliChatGPTOrg/BookProof/issues/454) |
 | Preparation / Transform | `print-all-rules` | All transform rules | Opens the category in the Print inspector | [#454](https://github.com/VasoliChatGPTOrg/BookProof/issues/454) |
 | Preparation / Review | `print-compare-changes` | Compare preparation changes | Unavailable: waits for the print engine; the tooltip and status name the issue | [#454](https://github.com/VasoliChatGPTOrg/BookProof/issues/454) |
@@ -365,8 +365,19 @@ the devices of their role from the device profile catalog. A device sets the tri
 device-sized document, and never changes the sheet or the image resolution. Margin presets are a plain text field
 until their dialog exists (`print-margins` reveals that field). The text rule editor can reorder literal and regex
 rules, scope them to documents, and preview exact changes with accept and reject controls. Apply commits accepted changes
-to the current revision in one undoable step. The editor keeps its rules in the open window. Project persistence, rule
-file import and export, and the CSS and HTML editors are still separate work.
+to the current revision in one undoable step. The CSS rule editor (#455) is the same editor for another kind of rule: a
+selector and typed style operations (`color: red; remove margin; rename margin-left to margin-inline-start; replace
+color: red with green`) that change only the style attribute of the selected elements, each change listed with the value
+the cascade gives before and after and compared in its start tag. It never edits a stylesheet, loads or runs nothing, and
+a validation profile that forbids inline styles refuses its apply whole. The HTML rule editor (#456) is the third kind: a
+CSS selector or an XPath expression (one that starts with `/` or `(`, with the `h:` prefix for XHTML) and one structural
+operation written as a line (`h2` or `rename to h2`, `wrap in div`, `unwrap`, `remove`, `set class=note`, `unset lang`).
+It rewrites only the tags it changes, so every other character of the source stays as written; it never creates a script,
+an event handler, embedded content or a remote reference; a change that would take away an id a link in any content
+document points to is listed as one that cannot be accepted; and a result that is not well-formed is refused whole. All
+three editors keep their rules in the open window.
+Project persistence, rule file import and export in the editor (Core reads and writes both kinds of rules file), and the
+HTML editor (#456) are still separate work.
 
 ## Print profile model
 

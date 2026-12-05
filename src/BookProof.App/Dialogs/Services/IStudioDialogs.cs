@@ -24,6 +24,12 @@ internal interface IStudioDialogs
     /// <summary>The edited text transform rules and the accepted changes of their current dry run, or null when cancelled.</summary>
     Task<TransformRulesChoice?> TransformRulesAsync( Window owner, TransformRulesRequest request );
 
+    /// <summary>Edits the ordered CSS transform rules and reviews their dry run; null when cancelled.</summary>
+    Task<CssRulesChoice?> CssRulesAsync( Window owner, CssRulesRequest request );
+
+    /// <summary>Edits the ordered HTML transform rules and reviews their dry run; null when cancelled.</summary>
+    Task<HtmlRulesChoice?> HtmlRulesAsync( Window owner, HtmlRulesRequest request );
+
     Task<HistoryDirection?> HistoryAsync( Window owner, HistoryOverview overview );
 
     Task<StyleUse?> StyleUsageAsync( Window owner, string title, IReadOnlyList<StyleUsageEntry> usage, string? selectedStyleId );

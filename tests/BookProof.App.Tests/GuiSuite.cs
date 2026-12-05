@@ -89,6 +89,8 @@ internal sealed partial class GuiSuite : IDisposable
         PrintRibbons();
         PrintRibbonFields();
         TransformRuleEditorChecks();
+        CssRuleEditorChecks();
+        HtmlRuleEditorChecks();
         PrintSettingsInspector();
         PaperAndDevicePickers();
         PrintSettingStatusAndHistory();

@@ -20,7 +20,6 @@ internal sealed record PrintRibbonCommand( PrintRibbonBinding Binding, string Ti
     {
         PrintRibbonPrerequisite.Engine => UiText.Format( UiText.PrintCommandNeedsEngine, Title, Issue ),
         PrintRibbonPrerequisite.Preview => UiText.Format( UiText.PrintCommandNeedsPreview, Title, Issue ),
-        PrintRibbonPrerequisite.RuleEditor => UiText.Format( UiText.PrintCommandNeedsRuleEditor, Title, Issue ),
         _ => null
     };
 }

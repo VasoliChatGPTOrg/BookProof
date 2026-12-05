@@ -135,7 +135,8 @@ public static class TransformRuleFile
 /// </summary>
 [ JsonSourceGenerationOptions( WriteIndented = true, PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase, RespectNullableAnnotations = true,
     RespectRequiredConstructorParameters = true, UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
-    Converters = [ typeof( CamelCaseEnumConverter<TextMatchKind> ), typeof( CamelCaseEnumConverter<TransformScopeKind> ), typeof( CamelCaseEnumConverter<CssStyleOperationKind> ) ] ) ]
+    Converters = [ typeof( CamelCaseEnumConverter<TextMatchKind> ), typeof( CamelCaseEnumConverter<TransformScopeKind> ), typeof( CamelCaseEnumConverter<CssStyleOperationKind> ), typeof( CamelCaseEnumConverter<HtmlElementOperationKind> ) ] ) ]
 [ JsonSerializable( typeof( TransformRuleFileContent ) ) ]
 [ JsonSerializable( typeof( CssTransformRuleFileContent ) ) ]
+[ JsonSerializable( typeof( HtmlTransformRuleFileContent ) ) ]
 internal sealed partial class TransformRuleFileJson : JsonSerializerContext;

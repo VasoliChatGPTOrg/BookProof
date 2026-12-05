@@ -7,7 +7,7 @@ namespace Vipl.BookProof.Core;
 /// <param name="After">The replacement as a reader sees it; the source holds it XML-escaped.</param>
 /// <param name="DependsOn">The earlier changes whose written text the match reads; this change can be accepted only with them.</param>
 public sealed record TextTransformFinding( int Number, string RuleId, string Path, SourceTextRange? Original, string Before, string After,
-    ImmutableArray<int> DependsOn )
+    ImmutableArray<int> DependsOn ) : ITransformFinding
 {
     /// <summary>Whether the match reads only text earlier changes wrote or joined, so it has no range in the original source.</summary>
     public bool DerivedOnly => Original is null;
@@ -90,7 +90,7 @@ public sealed class TextTransformPreview : ITransformPreview
     /// <exception cref="BookOperationRefusedException">An accepted change reads text that a change left out writes.</exception>
     public ImmutableArray<SourceFileTransformation> Accept( IEnumerable<int> numbers, CancellationToken ct = default )
     {
-        var accepted = TransformPipeline.Accepted( numbers, Findings.Length, number => Findings[ number - 1 ].DependsOn, ErrorText.TransformChangeNeedsEarlierChange );
+        var accepted = TransformPipeline.Accepted( numbers, Findings, ErrorText.TransformChangeNeedsEarlierChange );
 
         var changes = Enumerable.Range( 0, Resources.Length ).Select( _ => new List<int>() ).ToArray();
         for ( var change = 0; change < _steps.Length; change ++ )

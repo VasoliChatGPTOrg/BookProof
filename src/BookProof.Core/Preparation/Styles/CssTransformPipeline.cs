@@ -1,5 +1,6 @@
 using AngleSharp.Dom;
 using System.Xml;
+using Change = Vipl.BookProof.Core.ElementChange<Vipl.BookProof.Core.CssTransformFinding, Vipl.BookProof.Core.CssTransformPreview.Step>;
 
 namespace Vipl.BookProof.Core;
 
@@ -26,36 +27,14 @@ public static class CssTransformPipeline
     {
         ArgumentNullException.ThrowIfNull( rules );
         var ( sources, paths ) = TransformPipeline.Sources( documents );
-        ImmutableArray<CssTransformRule> enabled = [ .. rules.Rules.Where( rule => rule.Enabled ) ];
-        foreach ( var rule in enabled )
-        {
-            if ( CssTransformRuleSet.Problem( rule ) is { } problem )
-            {
-                throw new BookOperationRefusedException( problem );
-            }
-
-            TransformPipeline.RequireListedDocuments( rule.Name, rule.Scope, paths );
-        }
-
-        var run = new CssTransformRun( enabled );
-        for ( var document = 0; document < sources.Length; document ++ )
-        {
-            ct.ThrowIfCancellationRequested();
-            if ( enabled.Any( rule => rule.Scope.Includes( sources[ document ].Path ) ) )
-            {
-                run.Read( document, sources[ document ], resources, ct );
-            }
-        }
-
-        return run.Complete( rules, sources, owner );
+        var run = new CssTransformRun( new( rules.Rules, CssTransformRuleSet.Problem, paths ) );
+        run.Changes.ReadEach( sources, ( document, source ) => run.Read( document, source, resources, ct ), ct );
+        return new( owner, rules, run.Changes.Complete( sources ), run.Elements );
     }
 
     /// <summary>What one preview accumulates: the changes of every document and what each rule selected and changed.</summary>
-    private sealed class CssTransformRun( ImmutableArray<CssTransformRule> rules )
+    private sealed class CssTransformRun( ElementTransformRun<CssTransformRule, CssTransformFinding, CssTransformPreview.Step> changes )
     {
-        /// <summary>A change before the preview numbers it: where it sorts, what it shows and the earlier changes it reads.</summary>
-        private sealed record Change( int Rule, int Document, int Sequence, CssTransformFinding Finding, CssTransformPreview.Step Step, ImmutableArray<Change> Reads );
-
         /// <summary>An element some rule changed: its place among the preview's elements, its declarations now and the last change of each property.</summary>
         private sealed class ElementState( int index, ImmutableArray<InlineDeclaration> original )
         {
@@ -73,9 +52,12 @@ public static class CssTransformPipeline
                 .Distinct();
         }
 
-        private readonly List<Change> _changes = [];
         private readonly List<CssTransformPreview.StyledElement> _elements = [];
-        private readonly int[] _selected = new int[ rules.Length ];
+
+        internal ElementTransformRun<CssTransformRule, CssTransformFinding, CssTransformPreview.Step> Changes => changes;
+
+        /// <summary>The elements some change changes, in the order first changed; a change names its element by its place here.</summary>
+        internal ImmutableArray<CssTransformPreview.StyledElement> Elements => [ .. _elements ];
 
         /// <summary>Runs every rule in scope over one document, in rule order, on a model that is discarded afterwards.</summary>
         internal void Read( int document, TransformSource source, IReadOnlyDictionary<string, ImmutableArray<byte>> resources, CancellationToken ct )
@@ -94,20 +76,12 @@ public static class CssTransformPipeline
             using var model = DesignDocument.WithResources( source.Source, source.Path, resources );
             var cascade = CssInspection.StylesheetCascade( model, source.Path );
             var states = new Dictionary<IElement, ElementState>();
-            var sequence = 0;
-            for ( var rule = 0; rule < rules.Length; rule ++ )
+            foreach ( var rule in changes.InScope( source.Path ) )
             {
-                if ( !rules[ rule ].Scope.Includes( source.Path ) )
-                    continue;
-                foreach ( var element in model.Document.QuerySelectorAll( rules[ rule ].Selector ).Where( element => Styleable( model, element ) ) )
+                foreach ( var element in model.Document.QuerySelectorAll( changes.Rules[ rule ].Selector ).Where( element => Styleable( model, element ) ) )
                 {
-                    ct.ThrowIfCancellationRequested();
-                    if ( ++ _selected[ rule ] > TransformPipeline.MaximumMatchesPerRule )
-                    {
-                        throw new BookOperationRefusedException( ErrorText.Format( ErrorText.TransformRuleTooManyMatches, rules[ rule ].Name, TransformPipeline.MaximumMatchesPerRule ) );
-                    }
-
-                    foreach ( var operation in rules[ rule ].Operations )
+                    changes.Select( rule, ct );
+                    foreach ( var operation in changes.Rules[ rule ].Operations )
                     {
                         if ( Planned( states.GetValueOrDefault( element )?.Declarations ?? [ .. InlineStyle.Parse( element.GetAttribute( MarkupAttributes.Style ) ) ], operation ) is not { } planned )
                             continue;
@@ -118,29 +92,10 @@ public static class CssTransformPipeline
                             _elements.Add( new( document, DesignDocument.SourceStart( element )!.Value, original ) );
                         }
 
-                        _changes.Add( Record( rule, document, sequence ++, source.Path, element, state, operation, planned, cascade ) );
+                        Record( rule, document, source.Path, element, state, operation, planned, cascade );
                     }
                 }
             }
-        }
-
-        internal CssTransformPreview Complete( CssTransformRuleSet set, ImmutableArray<TransformSource> sources, EditingSession? owner )
-        {
-            Change[] ordered = [ .. _changes.OrderBy( change => change.Rule ).ThenBy( change => change.Document ).ThenBy( change => change.Sequence ) ];
-            var numbers = new Dictionary<Change, int>( ReferenceEqualityComparer.Instance );
-            foreach ( var change in ordered )
-            {
-                numbers[ change ] = numbers.Count + 1;
-            }
-
-            ImmutableArray<CssTransformFinding> findings = [ .. ordered.Select( change => change.Finding with
-            {
-                Number = numbers[ change ],
-                DependsOn = [ .. change.Reads.Select( read => numbers[ read ] ).Order() ]
-            } ) ];
-            ImmutableArray<CssTransformResource> resources = [ .. sources.Select( ( source, document ) => new CssTransformResource( source.Path, source.Source, ordered.Count( change => change.Document == document ) ) ) ];
-            ImmutableArray<CssTransformRuleSummary> summaries = [ .. rules.Select( ( rule, index ) => new CssTransformRuleSummary( rule.Id, rule.Name, _selected[ index ], ordered.Count( change => change.Rule == index ) ) ) ];
-            return new( owner, set, resources, findings, [ .. _elements ], [ .. ordered.Select( change => change.Step ) ], summaries );
         }
 
         /// <summary>An element of the document's own body that has a start tag in the source; injected and head elements carry no style a reader sees.</summary>
@@ -180,9 +135,8 @@ public static class CssTransformPipeline
                 StringComparison.OrdinalIgnoreCase );
 
         /// <summary>Applies a planned operation to the element's declarations and lists it with the cascade before and after.</summary>
-        private Change Record( int rule,
+        private void Record( int rule,
             int document,
-            int sequence,
             string path,
             IElement element,
             ElementState state,
@@ -193,11 +147,11 @@ public static class CssTransformPipeline
             var result = planned.Sets?.Property ?? operation.Property;
             var before = state.Declared( operation.Property );
             var effectiveBefore = Effective( before, cascade( element, operation.Property ) );
-            ImmutableArray<Change> reads = [ .. state.LastChanges( operation.Property, result ) ];
+            Change[] reads = [ .. state.LastChanges( operation.Property, result ) ];
             InlineStyle.Apply( state.Declarations, planned.Removes, planned.Sets );
             var after = planned.Sets is null ? null : state.Declared( result );
             var finding = new CssTransformFinding( 0,
-                rules[ rule ].Id,
+                changes.Rules[ rule ].Id,
                 path,
                 CssInspection.Label( element ),
                 DesignDocument.SourceStart( element )!.Value,
@@ -209,14 +163,12 @@ public static class CssTransformPipeline
                 effectiveBefore,
                 Effective( after, cascade( element, result ) ),
                 [] );
-            var change = new Change( rule, document, sequence, finding, new( state.Index, planned.Removes, planned.Sets ), reads );
+            var change = changes.Add( rule, document, finding, new( state.Index, planned.Removes, planned.Sets ), reads );
             state.Changed.Add( ( operation.Property, change ) );
             if ( !InlineStyle.SameProperty( result, operation.Property ) )
             {
                 state.Changed.Add( ( result, change ) );
             }
-
-            return change;
         }
 
         /// <summary>The cascade between an element's own declaration and the winning stylesheet declaration: only an important stylesheet declaration beats an unimportant own one.</summary>

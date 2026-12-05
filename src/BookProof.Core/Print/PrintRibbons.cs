@@ -34,7 +34,7 @@ public enum PrintRibbonAction
 /// <summary>What an unavailable print command waits for.</summary>
 public enum PrintRibbonPrerequisite
 {
-    None, Engine, Preview, RuleEditor
+    None, Engine, Preview
 }
 
 /// <summary>How a placed command is drawn: a large command, a labelled small command, an icon or a compact field.</summary>
@@ -166,8 +166,8 @@ public static class PrintRibbons
         Toggle( "print-first-image", StructureIssue, "removeFirstImage" ),
         Toggle( "print-fake-margins", StructureIssue, "fakeMargins" ),
         new( "print-text-rules", TextRulesIssue, PrintRibbonAction.Rules ),
-        Waits( "print-css-rules", CssRulesIssue, PrintRibbonPrerequisite.RuleEditor ),
-        Waits( "print-html-rules", HtmlRulesIssue, PrintRibbonPrerequisite.RuleEditor ),
+        new( "print-css-rules", CssRulesIssue, PrintRibbonAction.Rules ),
+        new( "print-html-rules", HtmlRulesIssue, PrintRibbonAction.Rules ),
         new( "print-add-rule", TextRulesIssue, PrintRibbonAction.Rules ),
         Open( "print-all-rules", TextRulesIssue, PrintSettingCategory.TransformRules ),
         Waits( "print-compare-changes", TextRulesIssue, PrintRibbonPrerequisite.Engine ),

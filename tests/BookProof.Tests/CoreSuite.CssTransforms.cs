@@ -100,8 +100,8 @@ internal sealed partial class CoreSuite
                 ( "--accent", "--accent", "url('a;b.png')", "blue" ), ( "--Accent", "--brand", "#c00", "#c00" ),
                 ( "color", "COLOR", "var(--accent, rgb(1, 2, 3))", "var(--brand)" ), ( "border-color", "border-color", null, "var(--brand, red)" ) ] ),
                 "A custom property was matched without its case or a nested value was split: " + string.Join( " | ", preview.Findings.Select( finding => finding.Property + "=" + finding.Before + ">" + finding.After ) ) );
-            Check( BodyOf( preview.AcceptAll().Single().After ).Trim() == "<p style=\"--brand: #c00; --accent: blue; COLOR: var(--brand); font: 1em 'A; B'; border-color: var(--brand, red)\">One</p>",
-                "The custom properties were not written in place: " + BodyOf( preview.AcceptAll().Single().After ) );
+            Check( WrittenBody( preview ) == "<p style=\"--brand: #c00; --accent: blue; COLOR: var(--brand); font: 1em 'A; B'; border-color: var(--brand, red)\">One</p>",
+                "The custom properties were not written in place: " + WrittenBody( preview ) );
 
             var quoted = CssPreview( "<p style='margin:0'>One</p>", null, CssRule( "p", "font-family: \"Noto Serif\", 'A&B'" ) );
             var written = quoted.AcceptAll().Single().After;
@@ -163,15 +163,8 @@ internal sealed partial class CoreSuite
             } ] ), documents ) ) ) == ErrorText.Format( ErrorText.TransformRuleResourceNotContent, good.Name, CssSheet ),
                 "A listed path that is not a content document was ignored" );
 
-            try
-            {
-                CssTransformPipeline.Preview( new( [ good ] ), [ new( CssChapter, Chapter( "<p>One" ) ) ] );
-                throw new CheckFailedException( "A malformed document was read" );
-            }
-            catch ( InvalidDataException refused )
-            {
-                Check( refused.Message.StartsWith( CssChapter, StringComparison.Ordinal ), "The malformed document was not named: " + refused.Message );
-            }
+            var malformed = Refusal( () => CssTransformPipeline.Preview( new( [ good ] ), [ new( CssChapter, Chapter( "<p>One" ) ) ] ) );
+            Check( malformed.StartsWith( CssChapter, StringComparison.Ordinal ), "A malformed document was read or was not named: " + malformed );
 
             const string body = "<p class='a' style='color:; : red; broken; margin: 0 ; width: calc( 1px'>One</p>\n<h2 style=';;COLOR:red;;'>Two</h2>";
             var preview = CssPreview( body, null, CssRule( "h2", "color: red; remove margin" ), CssRule( "p.missing", "color: red" ) );
@@ -193,10 +186,20 @@ internal sealed partial class CoreSuite
             var preview = CssPreview( body, null, rules );
             Check( preview.Findings.Select( finding => ( finding.Offset == preview.Findings[ 0 ].Offset, finding.After ) ).SequenceEqual( [ ( true, "red" ), ( false, "red" ), ( true, "green" ), ( true, "0" ) ] ),
                 "The findings were not numbered in rule order, then document order" );
-            Check( BodyOf( preview.Accept( [ 2, 4 ] ).Single().After ).Trim() == "<p style=\"margin: 0\">One</p>\n<p style=\"color: red\">Two</p>", "A subset wrote other changes than the accepted ones" );
+            Check( WrittenBody( preview, 2, 4 ) == "<p style=\"margin: 0\">One</p>\n<p style=\"color: red\">Two</p>", "A subset wrote other changes than the accepted ones" );
             Check( await TransformRefusal( () => Task.FromResult( preview.Accept( [ 3 ] ) ) ) == ErrorText.Format( ErrorText.CssRuleChangeNeedsEarlierChange, 3, 1 ),
                 "A change was written without the change whose declaration it reads" );
             Check( preview.Accept( [] ).IsEmpty, "Accepting nothing wrote a document" );
+
+            // Issue #455 (preview matched nodes and effective changes; reject/accept individually): a selection takes along the
+            // changes linked to a decided change and compares a change in its exact start tag, before and as accepted.
+            var selection = CssTransformSelection.All( preview ).Reject( 1 );
+            Check( selection.Accepted.SequenceEqual( [ 2, 4 ] ) && selection.Accept( 3 ).Accepted.SequenceEqual( [ 1, 2, 3, 4 ] ) && selection.Found( rules[ 1 ].Id ) == ( 2, 1 ),
+                "Rejecting a change kept a change that reads it, or accepting one left out the change it reads" );
+            var compared = selection.Compare( 4 );
+            Check( compared is { Before: "<p>", After: "<p style=\"margin: 0\">", Accepted: true, BeforeChange.Length: 0 }
+                && compared.After.Substring( compared.AfterChange.Offset, compared.AfterChange.Length ) == " style=\"margin: 0\"" && selection.Compare( 1 ) is { After: "<p style=\"margin: 0\">", Accepted: false },
+                "A change was not compared in its start tag: " + compared.Before + " → " + compared.After );
 
             var again = CssPreview( body, null, rules );
             Check( preview.Findings.Select( Shown ).SequenceEqual( again.Findings.Select( Shown ) ) && preview.AcceptAll().Single().After == again.AcceptAll().Single().After,
@@ -225,10 +228,9 @@ internal sealed partial class CoreSuite
 
             string Read( string file ) => Refusal( () => CssTransformRuleFile.Parse( file ) );
             Check( Refusal( () => TransformRuleFile.Parse( text ) ) == ErrorText.Format( ErrorText.UnsupportedTransformRuleKind, CssTransformRuleFile.RuleKind )
-                && Read( TransformRuleFile.Serialize( DashRules() ) ) == ErrorText.Format( ErrorText.UnsupportedTransformRuleKind, "text" ),
-                "A rules file was read as rules of another kind" );
-            Check( Read( text.Replace( "\"version\": 1", "\"version\": 2", StringComparison.Ordinal ) ) == ErrorText.Format( ErrorText.UnsupportedTransformRulesVersion, 2 )
-                && Read( "{" ) == ErrorText.TheTransformRulesFileCannotBeRead && Read( text.Replace( "\"important\": true", "\"important\": true, \"script\": \"x\"", StringComparison.Ordinal ) ) == ErrorText.TheTransformRulesFileCannotBeRead
+                && RefusesForeignRuleFiles( text, Read ),
+                "A rules file was read as rules of another kind, or a newer file was read" );
+            Check( Read( "{" ) == ErrorText.TheTransformRulesFileCannotBeRead && Read( text.Replace( "\"important\": true", "\"important\": true, \"script\": \"x\"", StringComparison.Ordinal ) ) == ErrorText.TheTransformRulesFileCannotBeRead
                 && Read( text.Replace( "\"operation\": \"remove\"", "\"operation\": \"evaluate\"", StringComparison.Ordinal ) ) == ErrorText.TheTransformRulesFileCannotBeRead,
                 "A newer, malformed or extended file was read" );
             Check( text.Contains( "\"operation\": \"renameProperty\"", StringComparison.Ordinal ) && Read( text.Replace( "\"id\": \"" + rules.Rules[ 1 ].Id, "\"id\": \"" + rules.Rules[ 0 ].Id, StringComparison.Ordinal ) )
@@ -244,8 +246,7 @@ internal sealed partial class CoreSuite
             async () =>
         {
             var session = await CssSession();
-            var original = session.Project.Before!.Resources.Snapshot();
-            var revision = session.Project.After!.Resources.Snapshot();
+            var ( original, revision ) = BookSnapshots( session );
             var version = session.ChangeVersion;
             var rules = new CssTransformRuleSet( [ CssRule( "p.note", "text-align: right; text-indent: 0" ) ] );
             var preview = await session.PreviewCssTransformsAsync( rules );

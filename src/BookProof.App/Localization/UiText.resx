@@ -8985,9 +8985,6 @@ Suggestion: {4}</value>
   <data name="PrintCommandNeedsPreview" xml:space="preserve">
     <value>{0} is not available yet: it needs the print preview, which does not exist yet (issue #{1}).</value>
   </data>
-  <data name="PrintCommandNeedsRuleEditor" xml:space="preserve">
-    <value>{0} is not available yet: the transform rule editor does not have this kind of rule yet (issue #{1}).</value>
-  </data>
   <data name="TransformRulesHelp" xml:space="preserve">
     <value>Rules run in the order listed over the text of the Revision's content documents, never over its markup. A dry run changes nothing; Apply writes the accepted changes as one step that Undo reverses. The Original is never changed.</value>
   </data>
@@ -10313,5 +10310,74 @@ Suggestion: {4}</value>
   </data>
   <data name="RibbonAcceptListedSuggestions" xml:space="preserve">
     <value>Accept all listed suggestions</value>
+  </data>
+  <data name="CssRuleSelector" xml:space="preserve">
+    <value>Selector</value>
+  </data>
+  <data name="CssRuleOperations" xml:space="preserve">
+    <value>Style operations</value>
+  </data>
+  <data name="CssRuleOperationsExample" xml:space="preserve">
+    <value>font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green</value>
+  </data>
+  <data name="CssRulesHelp" xml:space="preserve">
+    <value>Rules run in the order listed. Each rule changes the style attribute of the elements its selector chooses in the Revision’s content documents; no stylesheet is edited and nothing is loaded or run. A dry run changes nothing; Apply writes the accepted changes as one step that Undo reverses. The Original is never changed.</value>
+  </data>
+  <data name="CssRulesDryRunSummary" xml:space="preserve">
+    <value>Proposed changes: {0}. Elements selected: {1}. Documents changed: {2}. Changes a stylesheet overrides: {3}.</value>
+  </data>
+  <data name="CssChangeAccepted" xml:space="preserve">
+    <value>Accepted · {0}. {1} · {2} · {3} · {4}: {5} → {6}</value>
+  </data>
+  <data name="CssChangeRejected" xml:space="preserve">
+    <value>Rejected · {0}. {1} · {2} · {3} · {4}: {5} → {6}</value>
+  </data>
+  <data name="CssValueNone" xml:space="preserve">
+    <value>not declared</value>
+  </data>
+  <data name="CssCompareChange" xml:space="preserve">
+    <value>Change {0} of rule “{1}” in {2} is {3}. Effective {4} before: {5}; after: {6}.</value>
+  </data>
+  <data name="CssCompareOverridden" xml:space="preserve">
+    <value>Change {0} of rule “{1}” in {2} is {3}. Effective {4} before: {5}; after: {6}. A stylesheet declaration marked important overrides the new declaration.</value>
+  </data>
+  <data name="CssEffectiveValue" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="CssSourceStyleAttribute" xml:space="preserve">
+    <value>style attribute</value>
+  </data>
+  <data name="CssRulesApplied" xml:space="preserve">
+    <value>Applied the accepted CSS changes ({0}) to the Revision’s documents ({1}) as one step; Undo reverses it.</value>
+  </data>
+  <data name="HtmlRuleSelector" xml:space="preserve">
+    <value>Selector or XPath</value>
+  </data>
+  <data name="HtmlRuleOperation" xml:space="preserve">
+    <value>Operation</value>
+  </data>
+  <data name="HtmlRuleOperationExample" xml:space="preserve">
+    <value>h2 · wrap in div · unwrap · remove · set class=note · unset class</value>
+  </data>
+  <data name="HtmlRulesHelp" xml:space="preserve">
+    <value>Rules run in the order listed. Each rule selects elements in the body of the Revision’s content documents, by a CSS selector or by an XPath expression that starts with a slash (element names take the prefix h:), and renames, wraps, unwraps or removes them or changes one attribute. Selectors read the documents as they are before any rule runs. Scripts, event handlers, embedded content and remote references are refused, and a change that would break a link cannot be accepted. A dry run changes nothing; Apply writes the accepted changes as one step that Undo reverses. The Original is never changed.</value>
+  </data>
+  <data name="HtmlRulesDryRunSummary" xml:space="preserve">
+    <value>Proposed changes: {0}. Elements selected: {1}. Documents changed: {2}. Changes that would break a link: {3}.</value>
+  </data>
+  <data name="HtmlChangeAccepted" xml:space="preserve">
+    <value>Accepted · {0}. {1} · {2} · {3}: {4} → {5}</value>
+  </data>
+  <data name="HtmlChangeRejected" xml:space="preserve">
+    <value>Rejected · {0}. {1} · {2} · {3}: {4} → {5}</value>
+  </data>
+  <data name="HtmlChangeBlocked" xml:space="preserve">
+    <value>Cannot be accepted · {0}. {1} · {2} · {3}: a link in {5} points to “{4}”</value>
+  </data>
+  <data name="HtmlTagsRemoved" xml:space="preserve">
+    <value>(removed)</value>
+  </data>
+  <data name="HtmlRulesApplied" xml:space="preserve">
+    <value>Applied the accepted HTML changes ({0}) to the Revision’s documents ({1}) as one step; Undo reverses it.</value>
   </data>
 </root>

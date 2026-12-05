@@ -8985,9 +8985,6 @@ Predlog: {4}</value>
   <data name="PrintCommandNeedsPreview" xml:space="preserve">
     <value>„{0}“ još nije dostupno: potreban je pregled štampe, koji još ne postoji (GitHub prijava #{1}).</value>
   </data>
-  <data name="PrintCommandNeedsRuleEditor" xml:space="preserve">
-    <value>„{0}“ još nije dostupno: uređivač pravila transformacije još nema ovu vrstu pravila (GitHub prijava #{1}).</value>
-  </data>
   <data name="TransformRulesHelp" xml:space="preserve">
     <value>Pravila se primenjuju redom kojim su navedena na tekst sadržajnih dokumenata revizije, nikada na njihove oznake. Probno pokretanje ništa ne menja; „Primeni“ upisuje prihvaćene izmene kao jedan korak koji „Opozovi“ poništava. Original se nikada ne menja.</value>
   </data>
@@ -10313,5 +10310,74 @@ Predlog: {4}</value>
   </data>
   <data name="RibbonAcceptListedSuggestions" xml:space="preserve">
     <value>Prihvati sve prikazane predloge</value>
+  </data>
+  <data name="CssRuleSelector" xml:space="preserve">
+    <value>Selektor</value>
+  </data>
+  <data name="CssRuleOperations" xml:space="preserve">
+    <value>Operacije nad stilom</value>
+  </data>
+  <data name="CssRuleOperationsExample" xml:space="preserve">
+    <value>font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green</value>
+  </data>
+  <data name="CssRulesHelp" xml:space="preserve">
+    <value>Pravila se primenjuju redom kojim su navedena. Svako pravilo menja atribut style elemenata koje njegov selektor izabere u sadržajnim dokumentima revizije; nijedan stil se ne menja u datoteci stilova i ništa se ne učitava niti izvršava. Probno pokretanje ništa ne menja; „Primeni“ upisuje prihvaćene izmene kao jedan korak koji „Opozovi“ poništava. Original se nikada ne menja.</value>
+  </data>
+  <data name="CssRulesDryRunSummary" xml:space="preserve">
+    <value>Predloženih izmena: {0}. Izabranih elemenata: {1}. Izmenjenih dokumenata: {2}. Izmena koje datoteka stilova nadjačava: {3}.</value>
+  </data>
+  <data name="CssChangeAccepted" xml:space="preserve">
+    <value>Prihvaćeno · {0}. {1} · {2} · {3} · {4}: {5} → {6}</value>
+  </data>
+  <data name="CssChangeRejected" xml:space="preserve">
+    <value>Odbijeno · {0}. {1} · {2} · {3} · {4}: {5} → {6}</value>
+  </data>
+  <data name="CssValueNone" xml:space="preserve">
+    <value>nije deklarisano</value>
+  </data>
+  <data name="CssCompareChange" xml:space="preserve">
+    <value>Izmena {0} pravila „{1}“ u {2} je {3}. Važeća vrednost {4} pre: {5}; posle: {6}.</value>
+  </data>
+  <data name="CssCompareOverridden" xml:space="preserve">
+    <value>Izmena {0} pravila „{1}“ u {2} je {3}. Važeća vrednost {4} pre: {5}; posle: {6}. Deklaracija iz datoteke stilova označena kao važna nadjačava novu deklaraciju.</value>
+  </data>
+  <data name="CssEffectiveValue" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="CssSourceStyleAttribute" xml:space="preserve">
+    <value>atribut style</value>
+  </data>
+  <data name="CssRulesApplied" xml:space="preserve">
+    <value>Prihvaćene CSS izmene ({0}) primenjene su na dokumente revizije ({1}) kao jedan korak; „Opozovi“ ga poništava.</value>
+  </data>
+  <data name="HtmlRuleSelector" xml:space="preserve">
+    <value>Selektor ili XPath</value>
+  </data>
+  <data name="HtmlRuleOperation" xml:space="preserve">
+    <value>Operacija</value>
+  </data>
+  <data name="HtmlRuleOperationExample" xml:space="preserve">
+    <value>h2 · wrap in div · unwrap · remove · set class=note · unset class</value>
+  </data>
+  <data name="HtmlRulesHelp" xml:space="preserve">
+    <value>Pravila se primenjuju redom kojim su navedena. Svako pravilo bira elemente u telu sadržajnih dokumenata revizije, CSS selektorom ili XPath izrazom koji počinje kosom crtom (nazivi elemenata nose prefiks h:), i preimenuje ih, obmotava, razmotava ili uklanja, ili menja jedan atribut. Selektori čitaju dokumente onakve kakvi su pre primene ijednog pravila. Skripte, obrađivači događaja, ugrađeni sadržaj i udaljene reference se odbijaju, a izmena koja bi prekinula vezu ne može da se prihvati. Probno pokretanje ništa ne menja; „Primeni“ upisuje prihvaćene izmene kao jedan korak koji „Opozovi“ poništava. Original se nikada ne menja.</value>
+  </data>
+  <data name="HtmlRulesDryRunSummary" xml:space="preserve">
+    <value>Predloženih izmena: {0}. Izabranih elemenata: {1}. Izmenjenih dokumenata: {2}. Izmena koje bi prekinule vezu: {3}.</value>
+  </data>
+  <data name="HtmlChangeAccepted" xml:space="preserve">
+    <value>Prihvaćeno · {0}. {1} · {2} · {3}: {4} → {5}</value>
+  </data>
+  <data name="HtmlChangeRejected" xml:space="preserve">
+    <value>Odbijeno · {0}. {1} · {2} · {3}: {4} → {5}</value>
+  </data>
+  <data name="HtmlChangeBlocked" xml:space="preserve">
+    <value>Ne može da se prihvati · {0}. {1} · {2} · {3}: veza u {5} pokazuje na „{4}“</value>
+  </data>
+  <data name="HtmlTagsRemoved" xml:space="preserve">
+    <value>(uklonjeno)</value>
+  </data>
+  <data name="HtmlRulesApplied" xml:space="preserve">
+    <value>Prihvaćene HTML izmene ({0}) primenjene su na dokumente revizije ({1}) kao jedan korak; „Opozovi“ ga poništava.</value>
   </data>
 </root>

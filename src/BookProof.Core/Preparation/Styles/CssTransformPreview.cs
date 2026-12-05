@@ -33,24 +33,24 @@ public sealed record CssTransformFinding( int Number,
     string? After,
     CssEffectiveValue? EffectiveBefore,
     CssEffectiveValue? EffectiveAfter,
-    ImmutableArray<int> DependsOn )
+    ImmutableArray<int> DependsOn ) : IElementTransformFinding<CssTransformFinding>
 {
     /// <summary>Whether a stylesheet declaration still decides the property after the change, so the declared value has no effect.</summary>
     public bool Overridden => After is not null && EffectiveAfter is { FromStyleAttribute: false };
+
+    public CssTransformFinding Numbered( int number, ImmutableArray<int> dependsOn ) => this with
+    {
+        Number = number,
+        DependsOn = dependsOn
+    };
 }
-
-/// <summary>What one enabled rule did: the elements its selector chose and the changes its operations made among them.</summary>
-public sealed record CssTransformRuleSummary( string RuleId, string Name, int Elements, int Changes );
-
-/// <summary>One resource the enabled rules change: its source before the first rule and its change count.</summary>
-public sealed record CssTransformResource( string Path, string Before, int Changes );
 
 /// <summary>
 /// The immutable result of a dry run of CSS transform rules. Any subset of its changes can be accepted, provided each
 /// accepted change comes with the earlier changes it reads; accepting writes exactly those changes into copies of the
 /// previewed sources, touching only the style attributes of the changed elements.
 /// </summary>
-public sealed class CssTransformPreview : ITransformPreview
+public sealed class CssTransformPreview : ElementTransformPreview<CssTransformRuleSet, CssTransformFinding>
 {
     /// <summary>An element whose style attribute a change edits: its resource, its start tag and the declarations it had.</summary>
     internal sealed record StyledElement( int Resource, int Offset, ImmutableArray<InlineDeclaration> Original );
@@ -61,56 +61,59 @@ public sealed class CssTransformPreview : ITransformPreview
     private readonly ImmutableArray<StyledElement> _elements;
     private readonly ImmutableArray<Step> _steps;
 
-    internal EditingSession? Owner { get; }
-
-    EditingSession? ITransformPreview.Owner => Owner;
-
-    public CssTransformRuleSet Rules { get; }
-    public ImmutableArray<CssTransformResource> Resources { get; }
-    public ImmutableArray<CssTransformFinding> Findings { get; }
-    public ImmutableArray<CssTransformRuleSummary> RuleSummaries { get; }
-
-    internal CssTransformPreview( EditingSession? owner, CssTransformRuleSet rules, ImmutableArray<CssTransformResource> resources, ImmutableArray<CssTransformFinding> findings,
-        ImmutableArray<StyledElement> elements, ImmutableArray<Step> steps, ImmutableArray<CssTransformRuleSummary> summaries )
+    internal CssTransformPreview( EditingSession? owner, CssTransformRuleSet rules, ElementTransformResult<CssTransformFinding, Step> result, ImmutableArray<StyledElement> elements )
+        : base( owner, rules, result.Resources, result.Findings, result.Summaries )
     {
-        Owner = owner;
-        Rules = rules;
-        Resources = resources;
-        Findings = findings;
         _elements = elements;
-        _steps = steps;
-        RuleSummaries = summaries;
+        _steps = result.Steps;
     }
 
     /// <summary>The resources as every change leaves them; all changes together never lack a change one of them reads.</summary>
-    public ImmutableArray<SourceFileTransformation> AcceptAll( CancellationToken ct = default ) => Write( [ .. Enumerable.Repeat( true, Findings.Length ) ], ct );
+    public override ImmutableArray<SourceFileTransformation> AcceptAll( CancellationToken ct = default ) => Write( [ .. Enumerable.Repeat( true, Findings.Length ) ], ct );
 
     /// <summary>
     /// The resources as the accepted changes leave them, each with its source before and after and the rewritten style
     /// attributes between them; a resource the accepted changes leave as it was is not listed.
     /// </summary>
     /// <exception cref="BookOperationRefusedException">An accepted change reads the result of a change left out.</exception>
-    public ImmutableArray<SourceFileTransformation> Accept( IEnumerable<int> numbers, CancellationToken ct = default ) =>
-        Write( TransformPipeline.Accepted( numbers, Findings.Length, number => Findings[ number - 1 ].DependsOn, ErrorText.CssRuleChangeNeedsEarlierChange ), ct );
+    public override ImmutableArray<SourceFileTransformation> Accept( IEnumerable<int> numbers, CancellationToken ct = default ) =>
+        Write( TransformPipeline.Accepted( numbers, Findings, ErrorText.CssRuleChangeNeedsEarlierChange ), ct );
 
-    private ImmutableArray<SourceFileTransformation> Write( bool[] accepted, CancellationToken ct )
+    /// <summary>
+    /// The start tag a change belongs to, as the source holds it and as the accepted changes of its element leave it,
+    /// each with the range of its style attribute.
+    /// </summary>
+    internal ( string Before, SourceTextRange BeforeStyle, string After, SourceTextRange AfterStyle ) Tag( int number, Func<int, bool> accepted )
     {
-        var files = ImmutableArray.CreateBuilder<SourceFileTransformation>();
-        var changed = Enumerable.Range( 0, _steps.Length ).Where( change => accepted[ change ] ).ToLookup( change => _elements[ _steps[ change ].Element ].Resource );
-        for ( var resource = 0; resource < Resources.Length; resource ++ )
+        var styled = _elements[ _steps[ number - 1 ].Element ];
+        var source = Resources[ styled.Resource ].Before;
+        var tag = source[ styled.Offset .. SourceFormatting.TagEnd( source, styled.Offset ) ];
+        var declarations = styled.Original.ToList();
+        for ( var change = 0; change < _steps.Length; change ++ )
         {
-            ct.ThrowIfCancellationRequested();
-            if ( Rewrite( Resources[ resource ], changed[ resource ] ) is { } file )
+            if ( _steps[ change ].Element == _steps[ number - 1 ].Element && accepted( change + 1 ) )
             {
-                files.Add( file );
+                InlineStyle.Apply( declarations, _steps[ change ].Removes, _steps[ change ].Sets );
             }
         }
 
-        return files.ToImmutable();
+        if ( declarations.SequenceEqual( styled.Original ) || XhtmlStyleAttribute.Edit( tag, 0, InlineStyle.Serialize( declarations ) ) is not { } edit )
+        {
+            var style = XhtmlStyleAttribute.Edit( tag, 0, "" ) is { } own ? new SourceTextRange( own.Start, own.Length ) : new( tag.Length - 1, 0 );
+            return ( tag, style, tag, style );
+        }
+
+        return ( tag, new( edit.Start, edit.Length ), tag.Remove( edit.Start, edit.Length ).Insert( edit.Start, edit.Replacement ), new( edit.Start, edit.Replacement.Length ) );
+    }
+
+    private ImmutableArray<SourceFileTransformation> Write( bool[] accepted, CancellationToken ct )
+    {
+        var changed = Enumerable.Range( 0, _steps.Length ).Where( change => accepted[ change ] ).ToLookup( change => _elements[ _steps[ change ].Element ].Resource );
+        return TransformPipeline.Files( Resources.Length, resource => Rewrite( Resources[ resource ], changed[ resource ] ), ct );
     }
 
     /// <summary>Writes the style attributes the accepted changes of one resource leave, last element first so earlier offsets stay true.</summary>
-    private SourceFileTransformation? Rewrite( CssTransformResource resource, IEnumerable<int> changes )
+    private SourceFileTransformation? Rewrite( ElementTransformResource resource, IEnumerable<int> changes )
     {
         var edits = new List<SourceCleanupChange>();
         foreach ( var element in changes.GroupBy( change => _steps[ change ].Element ) )
@@ -176,14 +179,14 @@ internal static class XhtmlStyleAttribute
                 return null;
             if ( name == MarkupAttributes.Style )
             {
-                return style.Length == 0 ? ( gap, close + 1 - gap, "" ) : ( index + 1, close - index - 1, Escaped( style, quote ) );
+                return style.Length == 0 ? ( gap, close + 1 - gap, "" ) : ( index + 1, close - index - 1, XmlSyntax.EscapeQuoted( style, quote ) );
             }
 
             index = close + 1;
             insertion = index;
         }
 
-        return style.Length == 0 ? null : ( insertion, 0, " " + MarkupAttributes.Style + "=\"" + Escaped( style, '"' ) + "\"" );
+        return style.Length == 0 ? null : ( insertion, 0, " " + MarkupAttributes.Style + "=\"" + XmlSyntax.EscapeQuoted( style, '"' ) + "\"" );
     }
 
     private static int NameEnd( string source, int index, int end )
@@ -195,9 +198,52 @@ internal static class XhtmlStyleAttribute
 
         return index;
     }
+}
 
-    private static string Escaped( string value, char quote ) => value
-        .Replace( "&", "&amp;", StringComparison.Ordinal )
-        .Replace( "<", "&lt;", StringComparison.Ordinal )
-        .Replace( quote.ToString(), quote == '"' ? "&quot;" : "&apos;", StringComparison.Ordinal );
+/// <summary>
+/// The changes of one CSS preview a reviewer accepts. A selection always holds every earlier change an accepted change
+/// reads, so it can be applied as it stands; each edit returns a new selection.
+/// </summary>
+public sealed class CssTransformSelection : ITransformSelection<CssTransformSelection>
+{
+    public CssTransformPreview Preview { get; }
+
+    /// <summary>The numbers of the accepted changes, in preview order.</summary>
+    public ImmutableSortedSet<int> Accepted { get; }
+
+    private CssTransformSelection( CssTransformPreview preview, ImmutableSortedSet<int> accepted )
+    {
+        Preview = preview;
+        Accepted = accepted;
+    }
+
+    /// <summary>Every change of the preview accepted, as a dry run proposes them.</summary>
+    public static CssTransformSelection All( CssTransformPreview preview ) => new( preview, [ .. preview.Findings.Select( finding => finding.Number ) ] );
+
+    /// <summary>No change accepted.</summary>
+    public static CssTransformSelection None( CssTransformPreview preview ) => new( preview, [] );
+
+    public bool IsAccepted( int number ) => Accepted.Contains( number );
+
+    public int ChangeCount => Preview.Findings.Length;
+
+    public CssTransformSelection WithAll( bool accepted ) => accepted ? All( Preview ) : None( Preview );
+
+    /// <summary>The changes a rule proposes and the elements it selected.</summary>
+    public ( int Changes, int Matches )? Found( string ruleId ) => ElementTransformRuleSummary.Found( Preview.RuleSummaries, ruleId );
+
+    /// <summary>Accepts a change together with every earlier change whose declaration it reads.</summary>
+    public CssTransformSelection Accept( int number ) => new( Preview, TransformPipeline.Walk( Accepted, Preview.Findings.Length, number, true, change => Preview.Findings[ change - 1 ].DependsOn ) );
+
+    /// <summary>Rejects a change together with every later change that reads its declaration.</summary>
+    public CssTransformSelection Reject( int number ) => new( Preview, TransformPipeline.Walk( Accepted, Preview.Findings.Length, number, false, Preview.Readers ) );
+
+    /// <summary>The start tag of a change before any rule ran and as the accepted changes leave it, with the style attribute marked in each.</summary>
+    public TextTransformComparison Compare( int number )
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan( number, 1 );
+        ArgumentOutOfRangeException.ThrowIfGreaterThan( number, Preview.Findings.Length );
+        var tag = Preview.Tag( number, IsAccepted );
+        return new( number, Preview.Findings[ number - 1 ].Path, IsAccepted( number ), tag.Before, tag.BeforeStyle, tag.After, tag.AfterStyle );
+    }
 }

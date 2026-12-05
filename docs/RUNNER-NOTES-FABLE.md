@@ -1,0 +1,140 @@
+# Runner notes: fable
+
+The single place where the `runner: fable` runner records evidence, findings and open points, instead of issue comments.
+Issues taken by this runner carry the `runner: fable` label and no assignee. Newest entries first.
+
+## Standing limitations
+
+- GitHub Actions is disabled for the account this runner pushes with, so its pushes start no workflow and it cannot
+  dispatch one. Verification below is therefore local (same commands as CI). CI evidence for these commits arrives only
+  with the next push from another account; nobody should close an issue on the local runs alone.
+- Pushes are batched: at most one push per 90 minutes unless the owner asks for one.
+- `native-desktop` and `avalonia-devtools` are unavailable in the cloud container (`scripts/preflight.py --task gui`);
+  GUI evidence is the headless suite and `scripts/capture_gui.py`.
+
+## 2026-12-05 — #456 HTML/DOM transform rules
+
+State: implemented in Core and in the native rule editor; verified locally; **not closed** (no CI run, see above).
+
+What exists:
+
+- Core, `src/BookProof.Core/Preparation/Elements/`: `HtmlElementOperation` (rename, wrap, unwrap, remove, set attribute,
+  remove attribute) with a one-line text form; `HtmlTransformRule`/`HtmlTransformRuleSet` (a CSS selector, or an XPath
+  expression when the selector starts with `/` or `(`); `HtmlTransformPipeline` (dry run; selects in the body of each
+  document as the source holds it); `HtmlElementEdit` (rewrites only the changed tags); `HtmlTransformPreview` and
+  `HtmlTransformSelection`; `HtmlTransformRuleFile` (kind `html` in the shared rules format);
+  `EditingSession.PreviewHtmlTransformsAsync` / `ApplyHtmlTransformsAsync` (one undoable step).
+- Shared by the CSS and HTML kinds, `Preparation/Transforms/ElementTransforms.cs`: `IElementTransformRule`,
+  `ElementTransformRuleSet<TRule>`, `ElementTransformRun` (enabled rules, selection counts, numbering),
+  `ElementTransformPreview<TRules, TFinding>`, and one `ElementTransformRuleSummary`/`ElementTransformResource` instead
+  of a pair per kind. The public types `CssTransformRuleSummary` and `CssTransformResource` of the unpushed #455 commit
+  were replaced by these before the first push.
+- App: `print-html-rules` opens `Dialogs/Transforms/HtmlRulesDialog`, a third thin subclass of `OrderedRulesDialog`.
+  No print command waits for a rule editor any more, so `PrintRibbonPrerequisite.RuleEditor` and the text
+  `PrintCommandNeedsRuleEditor` were removed.
+- Tests: `tests/BookProof.Tests/CoreSuite.HtmlTransforms.cs` (7 checks) and
+  `tests/BookProof.App.Tests/GuiSuite.HtmlRuleEditor.cs` (1 check), each annotated with the #456 criterion it protects.
+
+Decisions a reviewer should know:
+
+- Source integrity: only the start and end tags a change touches are rewritten; attribute quoting, spacing, comments,
+  entities and every untouched element stay byte-identical. Renaming keeps ids and all attributes.
+- Safety: an operation never creates `script`, `iframe`, `object`, `embed`, `style`, `link`, `meta`, `base`, `form` or
+  frame elements, never writes `on*`, `xmlns`, `style` or `srcdoc` attributes, and never points a reference attribute at
+  a scheme or protocol-relative address. Inline styles stay the business of the CSS rules.
+- Link protection: unwrapping or removing an element (or rewriting its `id`) whose id a link in any content document
+  points to is listed as blocked and cannot be accepted; a removal also protects the ids inside it. Links from the
+  navigation document or the NCX are **not** read yet (only XHTML content documents are given to the pipeline).
+- An element an earlier rule removed or unwrapped is not changed again; a later change of the same element depends on
+  the earlier ones and can only be accepted with them.
+- The written document is parsed again before it is returned; a result that is not well-formed (for example an
+  attribute with an undeclared prefix) is refused whole.
+
+Spec-driven test changes (authorised by #456 itself, which replaces the "waits for #456" state #454/#455 recorded):
+
+- `CoreSuite.PrintRibbons`: `print-html-rules` is asserted to open the rule editor (issue 456) and left the waiting list.
+- `GuiSuite.TransformRuleEditor`: the four rule commands are asserted enabled in one loop; no rule command waits.
+- `GuiSuite.PrintRibbons`: the Preparation-ribbon example of a waiting command is now `print-compare-changes`.
+- Mechanics only, assertions unchanged: Core helpers `BookSnapshots`, `WrittenBody`, `RefusesForeignRuleFiles`; GUI helpers
+  `OpenElementRuleEditor`, `CheckNewElementRule`, `EnterRuleField`, `DryRunLists`, `RejectSecondChange`, used by the CSS
+  and HTML editor checks (and `BookSnapshots` by one #454 check).
+
+Not done for #456 (remaining acceptance points): the same list as #455 below (import/export buttons, per-rule test,
+persistence, the V17 tab strip, screenshots and baselines), plus links from navigation documents in link protection and
+moving or reordering elements, which the issue's operation list does not name.
+
+Local verification of the combined #455 UI and #456 tree:
+
+- `dotnet build BookProof.slnx -c Release`: 0 warnings, 0 errors.
+- Core suite: 543 passed, 0 failed. Rule editor GUI checks (filter `rule`): 18 passed, 0 failed.
+- `scripts/check_clones.py`: exit 0. `python3 -m unittest discover -s tests/ci`: 85 tests OK.
+- Full GUI suite: see "Full GUI suite runs" at the end of this file.
+
+## 2026-12-05 — #455 CSS transform rules
+
+State: implemented in Core and in the native rule editor; verified locally; **not closed** (no CI run, see above).
+
+What exists:
+
+- Core, `src/BookProof.Core/Preparation/Styles/`: typed operations (`CssStyleOperation`: set, remove, rename property,
+  replace value) with a one-line text form; `CssTransformRule`/`CssTransformRuleSet` with deterministic diagnostics;
+  `CssTransformPipeline` (dry run, cascade before and after from the book's own stylesheets); `CssTransformPreview` and
+  `CssTransformSelection` (accept/reject with dependencies, tag comparison); `CssTransformRuleFile` (kind `css` in the
+  shared rules format); `EditingSession.PreviewCssTransformsAsync` / `ApplyCssTransformsAsync` (one undoable step).
+- App: `print-css-rules` opens `Dialogs/Transforms/CssRulesDialog`. The text rule editor of #454 and the CSS editor now
+  share `OrderedRulesDialog<TRule, TSelection>` (rule list, scope, dry run, accept/reject, compare, Apply); each kind
+  only states its own fields and how its changes read. #456 can add the HTML kind the same way.
+- Tests: `tests/BookProof.Tests/CoreSuite.CssTransforms.cs` (8 checks) and
+  `tests/BookProof.App.Tests/GuiSuite.CssRuleEditor.cs` (1 check), each annotated with the #455 criterion it protects.
+
+Decisions a reviewer should know:
+
+- A rule changes only the `style` attribute of the elements its selector chooses. No stylesheet is edited, so no
+  element outside the selection can change. Pseudo-element selectors are refused (they select no element).
+- A changed element's style attribute is rewritten in normalized form (`property: value; …`); attributes of untouched
+  elements keep their exact text, including malformed ones.
+- Values that would load a remote resource or leave the declaration (`url(http…)`, `url(//…)`, `expression(`,
+  `@import`, braces, angle brackets, `;`) are refused. Local relative `url(...)` values are allowed.
+- The existing edit-conformance policy applies: with a validation profile that forbids inline styles (the default),
+  Apply is refused whole with the profile's message, and the rules are kept. This is intended, not a defect; the owner
+  may prefer a clearer hint in the editor before Apply (not done).
+- Effective values come from AngleSharp's cascade and are shown as it serializes them (colours as `rgba(...)`).
+
+Spec-driven test changes (authorised by #455 itself, which replaces the "waits for #455" state #454 recorded):
+
+- `CoreSuite.PrintRibbons`: `print-css-rules` is asserted to open the rule editor (issue 455) and left the waiting list.
+- `GuiSuite.TransformRuleEditor`, `GuiSuite.PrintRibbons`: the waiting example became `print-html-rules` (#456), until
+  #456 above removed that wait too.
+- Mechanics only, assertions unchanged: shared helpers `SameBooks`, `ShowPreparationRibbon`, `Compares`, and rule editor
+  helpers typed to `Window` so both dialogs use them.
+
+Not done for #455 (remaining acceptance points):
+
+- Import/export buttons in the editor (Core supports both kinds of file; the text editor has no buttons either).
+- "Test each rule" as a per-rule dry run; today the dry run runs all enabled rules and reports per rule.
+- Persisting rules in the project/print profile (`PrintProfiles.WithRules` stores rules, the editors keep theirs in
+  the window, as #454 left it).
+- The V17 Text/CSS/HTML tab strip inside one panel; today each kind opens from its own ribbon command.
+- Screenshots per #399 and approved baselines for the CSS dialog.
+
+Local verification (commit recorded in the git log entry that adds this section):
+
+- `dotnet build BookProof.slnx -c Release`: 0 warnings, 0 errors.
+- Core suite: 536 passed, 0 failed (before #456 was added; see the #456 entry for the combined tree).
+- `scripts/check_clones.py`: exit 0. `python3 -m unittest discover -s tests/ci`: 85 tests OK.
+
+## Earlier findings
+
+- #577 (pin a document tab) is already implemented by `b55679b`, with its GUI check in `GuiSuite.BookContents.cs`; it
+  only needs its evidence recorded and closing by someone with CI evidence.
+- #578 (split a document) and #579 (float a document) need more than one view per document: `DocumentViews` and
+  `BookPaneViews` keep one editor per side and path. That is a refactor of its own; the label was released.
+- #443, #444: this runner's parts landed as `4216094`, `0a2df8c`, `88af440`, `e29e9d9`; the issues were then finished
+  by the `runner: opus` runner. #445 was implemented upstream first; this runner's version was discarded.
+- A fresh checkout needs `git submodule update --init` (PeachPDF) before `BookProof.Print` builds; `preflight.py` does
+  not report a missing submodule.
+
+## Full GUI suite runs
+
+- 2026-12-05, #455 UI tree before #456: stopped by this runner at its time limit after 336 checks, all passed. Not a
+  complete run.

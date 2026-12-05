@@ -15,7 +15,7 @@ public sealed record TextTransformComparison( int Number, string Path, bool Acce
 /// so it can be applied as it stands: accepting a change accepts the changes it reads, and rejecting one rejects every
 /// later change that reads it. Each edit returns a new selection.
 /// </summary>
-public sealed class TextTransformSelection
+public sealed class TextTransformSelection : ITransformSelection<TextTransformSelection>
 {
     public TextTransformPreview Preview { get; }
 
@@ -43,6 +43,12 @@ public sealed class TextTransformSelection
     }
 
     public bool IsAccepted( int number ) => Accepted.Contains( number );
+
+    public int ChangeCount => Preview.Findings.Length;
+
+    public TextTransformSelection WithAll( bool accepted ) => accepted ? All( Preview ) : None( Preview );
+
+    public ( int Changes, int Matches )? Found( string ruleId ) => Preview.RuleSummaries.Where( summary => summary.RuleId == ruleId ).Select( summary => ( ( int, int )? ) ( summary.Changes, summary.Matches ) ).FirstOrDefault();
 
     /// <summary>Accepts a change together with every earlier change whose written text it reads.</summary>
     public TextTransformSelection Accept( int number ) => Walk( number, true, finding => finding.DependsOn );
@@ -90,23 +96,8 @@ public sealed class TextTransformSelection
         return new( number, finding.Path, IsAccepted( number ), before, beforeChange, shown, afterChange );
     }
 
-    private TextTransformSelection Walk( int number, bool accept, Func<TextTransformFinding, IEnumerable<int>> next )
-    {
-        Finding( number );
-        var accepted = Accepted.ToBuilder();
-        var pending = new Stack<int>( [ number ] );
-        while ( pending.TryPop( out var change ) )
-        {
-            if ( accept ? !accepted.Add( change ) : !accepted.Remove( change ) )
-                continue;
-            foreach ( var linked in next( Preview.Findings[ change - 1 ] ) )
-            {
-                pending.Push( linked );
-            }
-        }
-
-        return new( Preview, accepted.ToImmutable() );
-    }
+    private TextTransformSelection Walk( int number, bool accept, Func<TextTransformFinding, IEnumerable<int>> next ) =>
+        new( Preview, TransformPipeline.Walk( Accepted, Preview.Findings.Length, number, accept, change => next( Preview.Findings[ change - 1 ] ) ) );
 
     private TextTransformFinding Finding( int number )
     {

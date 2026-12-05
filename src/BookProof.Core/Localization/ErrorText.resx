@@ -2165,4 +2165,16 @@ AFTER
   <data name="CssRuleChangeNeedsEarlierChange" xml:space="preserve">
     <value>Style change {0} builds on change {1}, which is not accepted.</value>
   </data>
+  <data name="HtmlRuleOperationNotValid" xml:space="preserve">
+    <value>Rule “{0}” has no operation it can run. Write an element name or “rename to NAME”, “wrap in NAME”, “unwrap”, “remove”, “set NAME=VALUE” or “unset NAME”; scripts, event handlers, embedded content and remote references are refused.</value>
+  </data>
+  <data name="HtmlRuleChangeNeedsEarlierChange" xml:space="preserve">
+    <value>Change {0} changes an element that change {1} changes first; accept change {1} as well.</value>
+  </data>
+  <data name="HtmlRuleChangeBreaksLink" xml:space="preserve">
+    <value>Change {0} would take away “{1}”, which a link in {2} points to. Change the link first or leave this change out.</value>
+  </data>
+  <data name="HtmlRuleResultNotWellFormed" xml:space="preserve">
+    <value>The accepted changes would leave {0} not well-formed: {1}</value>
+  </data>
 </root>
