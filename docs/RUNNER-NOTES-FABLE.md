@@ -12,6 +12,46 @@ Issues taken by this runner carry the `runner: fable` label and no assignee. New
 - `native-desktop` and `avalonia-devtools` are unavailable in the cloud container (`scripts/preflight.py --task gui`);
   GUI evidence is the headless suite and `scripts/capture_gui.py`.
 
+## Closure list for the owner (updated 2026-12-05)
+
+This runner closes nothing: its pushes start no CI run. The list says what a person (or a runner with CI evidence) can
+close, and what should stay open, judged against each issue's own acceptance text. Details and open points are in the
+dated sections below. All commits are on `main`.
+
+**A. Can be closed once a CI run on `main` passes** (the issue's scope is implemented and locally verified):
+
+| Issue | Commits | Note |
+| --- | --- | --- |
+| #577 Pin a document tab | `b55679b` | Was already implemented; only the evidence was missing. |
+| #455 CSS transform rules | `5f1efff`, `8ea386a` | Core and native rule editor. |
+| #456 HTML/DOM transform rules | `8ea386a` | Core and native rule editor. |
+| #450 Print-only CSS cascade | `6e7271f` | Core policy and engine; its settings UI is #442/#443 (opus). |
+| #448 Paragraph metrics | `f1a51a9` | As above. |
+| #449 Hyphenation and keeps | `0853093` | As above. |
+| #458 Contents detection, printed contents, PDF outline | `aa8b440` | |
+| #459 Running headers, footers, page numbering | `54079bd`, `69cc279` | |
+| #446 Native print preview | `9ba7a40`, `3f59a5c` | A person approves the look (captures in the section below). |
+
+**B. Implemented in part; close only if the remaining points are split into their own issues** (each section below
+lists them under "Open points" / "Not done"):
+
+| Issue | Commits | Main remainder |
+| --- | --- | --- |
+| #447 Fonts | `5aefb14` | Licensed embedding checks beyond the engine's subset embedding. |
+| #457 Output-only cover and metadata | `7281397` | Parts of the cover modes; see section. |
+| #460 Print footnotes, endnotes, index | `b8a6e95` | Printed index is not implemented. |
+| #461 PDF options, preflight, diagnostics | `cc62d49`, `f9d4f88` | Stage inspection; several PDF options are reported as not applied. |
+| #462 Sheet imposition (with Core of #419) | `de8ee24` | Printer calibration; imposition is not reachable from the ribbon yet. |
+| #418 Print/export (parent of the print output work) | `f9d4f88` | Export PDF is done; `print-document` (send to a printer), range and copies are not. |
+| #469 Automation pipeline | `1c594c9` | Core only; the Automation workspace UI is missing. |
+| #466 Style catalog | `833969a` | Class inventory added; stylesheet drafts are not inventoried. |
+| #465 Publication dashboard | `3145f88` | Dialog only; no ribbon placement, no dashboard pane in the Publishing workspace. |
+
+**C. In progress, not to be closed:** #463 Structure surface (Core `BookStructure` and a structure overview dialog are
+being written; not committed at the time of this list).
+
+**Labels to release if nobody continues:** `runner: fable` is on all issues above; #578 and #579 were released earlier.
+
 ## 2026-12-05 — #465 Publication dashboard and export readiness
 
 State: the dashboard slice implemented and verified locally; **not closed** (no CI run; a person approves the dialog;
@@ -772,3 +812,6 @@ Local verification (commit recorded in the git log entry that adds this section)
   group of #446 and fixed in the next commit (see the #418 entry); that check and the 14 print checks pass there.
 - 2026-12-05, commit `f9d4f88` (#418 and #461 output included): complete run, 681 GUI checks passed, 0 failed. The #466
   commit after it was verified with the Core suite and the 42 style GUI checks.
+- 2026-12-05, commit `833969a` (#466): complete run, 682 GUI checks passed, 0 failed.
+- 2026-12-05, commit `3145f88` (#465): the dashboard check plus the `catalog` (5) and `command` (51) filters, all passed;
+  the complete run is the next one recorded here.
