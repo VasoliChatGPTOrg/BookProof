@@ -86,6 +86,25 @@
 - Measure reduction with language syntax tokens, not identifier length, byte
   count or formatting compression. Report nonblank lines and token density too.
 
+## Architecture and agent context locality
+
+- Treat modularity as an optimization of agent context and token consumption,
+  parallel development capacity, and the marginal cost of future maintenance.
+  Minimize the context needed to understand, change and verify one responsibility.
+- Keep commands horizontally independent and vertically dependent on explicit,
+  cohesive domain contracts. A command should not need to know how unrelated
+  commands are implemented. Share document transactions, state ownership, undo,
+  validation and persistence through their appropriate owners rather than through
+  other handlers or ambient mutable state.
+- Judge a boundary by the knowledge, components, invariants and tests affected by
+  a representative change, not by line count, file count or formal separation
+  alone. Avoid speculative abstractions, god services and artificial independence
+  that duplicates domain policy. Accept necessary domain dependencies explicitly.
+- Use architecture review to reduce accidental coupling and the cost of future
+  diagnosis, correction and verification within finite human and AI resources.
+  Prefer evidence-backed, incremental improvements over perfection or blanket
+  rewrites. Audit this principle in periodic quality reviews (initial audit #527).
+
 ## Continuous execution and stopping conditions
 
 - When assigned an ongoing implementation batch, epic or backlog, treat the
