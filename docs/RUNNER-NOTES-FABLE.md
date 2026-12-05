@@ -1015,3 +1015,6 @@ Local verification (commit recorded in the git log entry that adds this section)
   the complete run is the next one recorded here.
 - 2026-12-05, commit `2c2a4b0` (#463): complete run, 684 GUI checks passed, 0 failed. Later commits (#471, #463 spine
   move, #440 Core): the new and changed GUI checks only, all passed; Core suite 601 passed.
+- 2026-12-05, commit `8c60a4f` (#440 look-up, #467 used sources): complete run, 688 GUI checks passed, 0 failed. The
+  later commit (#439 ink, Core only) was verified with the Core suite (603 passed), `tests/ci` (89 OK) and the clone
+  check; it changes no App code.
