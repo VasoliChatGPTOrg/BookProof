@@ -67,7 +67,7 @@ What this adds:
   where to look, not proof of behaviour; the document says so.
 - `tests/ci/test_command_matrix.py`: every catalog definition is a row (the parser cannot silently drop a shape), every
   row has a category, the rendered matrix lists each command once, and the commands named by no test may not grow
-  beyond the 28 counted when the matrix was introduced (the limit may only be lowered).
+  beyond the limit (28 when the matrix was introduced, 27 since `file-move-down` is tested; it may only be lowered).
 - `GuiSuite.CommandMatrix.cs`: every catalog command is offered by the command search under its own title; every
   command that states a reason for being unavailable changes nothing when invoked anyway, in an empty session and with
   a revision that has a draft (book bytes, draft, history and change version).
@@ -124,8 +124,10 @@ were clipped in the first capture; rows now wrap inside their column.
 Open points:
 
 - No ribbon button (same reason as #465: the V17 ribbon geometry is fixed; placement is a design decision).
-- Read-only: reorder, split, merge, rename and reparent stay with the existing commands; none was added. The acceptance
-  tests "move across chapters, save/reopen, Undo" belong to those operations and are not covered by this slice.
+- Read-only: reorder, split, merge, rename and reparent stay with the existing commands; none was added. A second
+  GUI check covers the existing spine move against the structure: `file-move-down` is one undoable step, node
+  identifiers and the contents stay, the overview shows the new order, Undo restores it and the order survives save
+  and reopen. Moving content across chapters, split and merge are not covered here.
 - DOM nodes are not a fourth list; Go to opens the document, where the existing DOM structure panel follows.
 - The overview reads the committed revision and is refused while the package has a draft (the Metadata rule); a
   navigation draft is not reflected.

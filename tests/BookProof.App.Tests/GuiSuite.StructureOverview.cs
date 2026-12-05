@@ -18,7 +18,47 @@ internal sealed partial class GuiSuite
     // demo tables"; "Test ... invalid refs and draft preservation"): the overview reads the open revision, follows one
     // selection across the three lists, states broken references, opens a node's place in the real editor and hands
     // editing to the existing commands, without changing the book or a draft.
-    private void StructureOverviewChecks() => Test( "The structure overview links contents, spine and manifest nodes of the open revision, follows one selection across them, states broken references and opens a node without changing the book or a draft",
+    private void StructureOverviewChecks()
+    {
+        StructureOverviewDialogChecks();
+
+        // Issue #463 ("Reorder/split/merge/rename/reparent through existing or individually tracked atomic operations;
+        // ... all relevant workspaces reflect changes. Test move across chapters, save/reopen, Undo ..."): the existing
+        // spine command moves a document as one undoable step, the structure keeps every node's identifier while the
+        // spine order changes, and the order survives saving and reopening the project.
+        Test( "Moving a document later in the spine is one undoable step that the structure reflects with unchanged node identifiers and that survives save and reopen",
+            () =>
+        {
+            var studio = OpenRevision( StructureBook() );
+            BookStructure Structure() => BookStructure.Read( studio.Session.Project.After! );
+            string[] Spine() => [ .. Structure().Spine.Select( node => node.Path! ) ];
+            var before = Structure();
+            var history = studio.Session.HistoryCount;
+            Check( Spine().SequenceEqual( [ "book.xhtml", "second.xhtml" ] ), "The fixture does not start in reading order" );
+
+            SelectRevisionFile( Find<TreeView>( studio, "StudioBookTree" ), "book.xhtml" );
+            Execute( studio, "file-move-down" );
+            var moved = Structure();
+            Check( Spine().SequenceEqual( [ "second.xhtml", "book.xhtml" ] ) && studio.Session.HistoryCount == history + 1 && studio.GlobalStatus.Text == UiText.Format( UiText.DocumentMoved, "book.xhtml" ),
+                "The document did not move later as one step: " + studio.GlobalStatus.Text );
+            Check( moved.Spine.Select( node => node.Id ).Order().SequenceEqual( before.Spine.Select( node => node.Id ).Order() ) && moved.Contents.SequenceEqual( before.Contents ) && moved.Manifest.SequenceEqual( before.Manifest ),
+                "Moving a spine item changed node identifiers, the contents or the manifest" );
+
+            StructureOverviewRequest? offered = null;
+            studio.DialogAnswers.StructureOverview = Cancelled<StructureOverviewRequest, StructureOverviewChoice?>( request => offered = request );
+            Execute( studio, "structure-overview" );
+            Check( offered!.Structure.Spine.Select( node => node.Path ).SequenceEqual( [ "second.xhtml", "book.xhtml" ] ), "The overview does not show the moved order" );
+
+            Execute( studio, "undo" );
+            Check( Spine().SequenceEqual( [ "book.xhtml", "second.xhtml" ] ) && Structure().Spine.SequenceEqual( before.Spine ), "Undo did not restore the reading order" );
+            Execute( studio, "redo" );
+            ReopenProject( studio, "structure-moved.bookproof" );
+            Check( Spine().SequenceEqual( [ "second.xhtml", "book.xhtml" ] ) && Structure().Contents.SequenceEqual( before.Contents ), "The moved order did not survive saving and reopening the project" );
+            studio.CloseTestSession();
+        } );
+    }
+
+    private void StructureOverviewDialogChecks() => Test( "The structure overview links contents, spine and manifest nodes of the open revision, follows one selection across them, states broken references and opens a node without changing the book or a draft",
         () =>
     {
         var studio = OpenRevision( StructureBook() );

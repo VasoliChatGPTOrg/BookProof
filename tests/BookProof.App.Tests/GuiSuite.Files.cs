@@ -9,6 +9,13 @@ internal sealed partial class GuiSuite
         return ( studio, Snapshot( studio.Session.Project.After! ), Find<TreeView>( studio, "StudioBookTree" ) );
     }
 
+    /// <summary>Selects the Revision file <paramref name="path"/> in the Book tree, as the file commands read their target from it.</summary>
+    private static void SelectRevisionFile( TreeView tree, string path )
+    {
+        tree.SelectedItem = TreeNodes( tree ).Single( node => node.Tag is DocumentLocation { Side: BookSide.Revision, SourceOffset: null, ElementId: null } location && location.Path == path );
+        Dispatcher.UIThread.RunJobs();
+    }
+
     private void FileStructureChecks()
     {
         // Issue #39 (EPUB-03): adding, renaming, removing and reordering files are explicit undoable operations that update the
@@ -19,11 +26,7 @@ internal sealed partial class GuiSuite
         {
             var ( studio, original, tree ) = OpenNavigationBookTree();
             string[] Spine() => [ .. studio.Session.Project.After!.Documents.Select( document => document.Path ) ];
-            void Select( string path )
-            {
-                tree.SelectedItem = TreeNodes( tree ).Single( node => node.Tag is DocumentLocation { Side: BookSide.Revision, SourceOffset: null, ElementId: null } location && location.Path == path );
-                Dispatcher.UIThread.RunJobs();
-            }
+            void Select( string path ) => SelectRevisionFile( tree, path );
 
             Select( "second.xhtml" );
             FileNameRequest? asked = null;
