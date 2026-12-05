@@ -111,7 +111,7 @@ internal sealed partial class CoreSuite
         // ... canonical EPUB"): on the laid-out pages the book's cover page is printed, replaced by the title page or left
         // out as the profile says, the metadata page follows the cover, a book without a cover page loses nothing, the PDF
         // carries the output metadata, limits are findings, and the book keeps every byte.
-        static string[] PageTexts( PrintLayout layout ) => [ .. layout.Pages.Select( page => string.Join( " ", page.TextRuns.Select( run => run.Text.Trim() ).Where( text => text.Length > 0 ) ) ) ];
+        static string[] PageTexts( PrintLayout layout ) => PrintPageTexts( layout );
 
         static Task<PrintOutput> Print( Book source, params ( string Key, object Value )[] values ) => PrintOnA6( source, PrintProfileStating( values ) );
 
@@ -157,6 +157,12 @@ internal sealed partial class CoreSuite
         } );
     }
 
+    /// <summary>Whether printing left a book as it was: every resource byte captured earlier and no document marked changed.</summary>
+    private static bool PrintLeftBook( Book book, Dictionary<string, byte[]> before ) => SameResources( book, before ) && book.Documents.All( document => !document.Dirty );
+
+    /// <summary>The text of each page of a layout: its runs in reading order, joined by single spaces.</summary>
+    private static string[] PrintPageTexts( PrintLayout layout ) => [ .. layout.Pages.Select( page => string.Join( " ", page.TextRuns.Select( run => run.Text.Trim() ).Where( text => text.Length > 0 ) ) ) ];
+
     /// <summary>Whether the bytes of a PDF hold a text of its document information as a literal string, as UTF-16 or as a hexadecimal string of either.</summary>
     private static bool PdfHoldsText( ImmutableArray<byte> pdf, string text )
     {
@@ -173,7 +179,7 @@ internal sealed partial class CoreSuite
             + "<item id='prva' href='prva.xhtml' media-type='application/xhtml+xml'/><item id='glava' href='glava.xhtml' media-type='application/xhtml+xml'/></manifest>"
             + "<spine><itemref idref='prva'/><itemref idref='glava'/></spine></package>";
 
-        static string Document( string body ) => "<?xml version='1.0' encoding='utf-8'?><html xmlns='http://www.w3.org/1999/xhtml'><head><title>Knjiga</title></head><body>" + body + "</body></html>";
+        static string Document( string body ) => "<?xml version='1.0' encoding='utf-8'?><html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Knjiga</title></head><body>" + body + "</body></html>";
 
         return await Book.LoadBytesAsync( "knjiga.epub", await EpubBytes( "OEBPS/content.opf", new Dictionary<string, string>
         {

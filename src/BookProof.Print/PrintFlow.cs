@@ -66,7 +66,7 @@ internal sealed class PrintFlow
     internal ImmutableArray<PrintFinding> Findings { get; }
 
     /// <param name="styles">The profile's CSS settings, applied to the copies of the documents and stylesheets the flow is built from.</param>
-    internal static PrintFlow Build( BookSnapshot book, PrintStyles styles, PrintFrontMatter matter, CancellationToken cancellationToken )
+    internal static PrintFlow Build( BookSnapshot book, PrintStyles styles, PrintFrontMatter matter, PrintNotePlacement notes, CancellationToken cancellationToken )
     {
         var findings = ImmutableArray.CreateBuilder<PrintFinding>();
         var documents = Parse( book, findings, cancellationToken );
@@ -75,7 +75,7 @@ internal sealed class PrintFlow
             // The book's cover page is left out only where something else is left to print (#457).
             var hasCover = documents.Count > 1 && PrintFrontMatter.IsCoverPage( documents[ 0 ].Dom );
             var printed = hasCover && matter.OmitsSourceCover ? documents[ 1 .. ] : documents;
-            return Compose( book, printed, styles, new( matter.TitlePage, hasCover && !matter.OmitsSourceCover ), findings, cancellationToken );
+            return Compose( book, printed, styles, new( matter.TitlePage, hasCover && !matter.OmitsSourceCover ), notes, findings, cancellationToken );
         }
         finally
         {
@@ -119,8 +119,8 @@ internal sealed class PrintFlow
         return documents;
     }
 
-    private static PrintFlow Compose( BookSnapshot book, List<SourceDocument> documents, PrintStyles styles, TitlePagePlace titlePage, ImmutableArray<PrintFinding>.Builder findings,
-        CancellationToken cancellationToken )
+    private static PrintFlow Compose( BookSnapshot book, List<SourceDocument> documents, PrintStyles styles, TitlePagePlace titlePage, PrintNotePlacement notes,
+        ImmutableArray<PrintFinding>.Builder findings, CancellationToken cancellationToken )
     {
         var flow = new HtmlParser().ParseDocument( "<html><head></head><body></body></html>" );
         var root = flow.DocumentElement;
@@ -137,6 +137,7 @@ internal sealed class PrintFlow
         var sectionIds = documents.ToDictionary( document => document.Path, _ => ids.Next( DocumentIdPrefix ), StringComparer.Ordinal );
         var head = new PrintFlowHead( flow, book, styles );
         var anchors = new PrintAnchors();
+        List<INode> endOfBook = [];
         foreach ( var document in documents )
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -151,13 +152,34 @@ internal sealed class PrintFlow
             head.Add( document, findings );
             var section = Section( flow, document, sectionIds[ document.Path ], findings );
             AnchorElements( document, section.Id!, ids, anchors );
-            PrintFootnotes.Place( document.Dom );
+            if ( notes is PrintNotePlacement.Unstated or PrintNotePlacement.BottomOfPage )
+            {
+                PrintFootnotes.Place( document.Dom );
+            }
+
             RewriteReferences( document, sectionIds );
+            INode[] moved = notes is PrintNotePlacement.EndOfChapter or PrintNotePlacement.EndOfBook ? [ .. PrintFootnotes.Collect( document.Dom ).Select( note => flow.Import( note, true ) ) ] : [];
             foreach ( var child in document.Dom.Body?.ChildNodes.ToArray() ?? [] )
             {
                 section.AppendChild( flow.Import( child, true ) );
             }
+
+            if ( notes == PrintNotePlacement.EndOfChapter && moved.Length > 0 )
+            {
+                section.AppendChild( PrintFootnotes.Collected( flow, moved ) );
+            }
+
+            endOfBook.AddRange( notes == PrintNotePlacement.EndOfBook ? moved : [] );
             flow.Body!.AppendChild( section );
+        }
+
+        if ( endOfBook.Count > 0 )
+        {
+            // The notes of the whole book are a document of their own behind the last one, so they start on a new page.
+            var last = flow.CreateElement( DocumentElement );
+            last.Id = ids.Next( DocumentIdPrefix );
+            last.AppendChild( PrintFootnotes.Collected( flow, endOfBook ) );
+            flow.Body!.AppendChild( last );
         }
 
         head.AddPrintOnly( styles.PrintOnlyCss );

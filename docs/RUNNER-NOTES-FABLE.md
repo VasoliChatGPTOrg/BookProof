@@ -12,6 +12,44 @@ Issues taken by this runner carry the `runner: fable` label and no assignee. New
 - `native-desktop` and `avalonia-devtools` are unavailable in the cloud container (`scripts/preflight.py --task gui`);
   GUI evidence is the headless suite and `scripts/capture_gui.py`.
 
+## 2026-12-05 — #460 Footnote placement in print
+
+State: placement implemented in Core and the print flow; verified locally; **not closed** (no CI run; printed index and
+several acceptance points remain, see below).
+
+What exists:
+
+- Core, `src/BookProof.Core/Print/Matter/PrintNotePlacement.cs`: `PrintNotePlacement` (unstated, at source, bottom of
+  page, end of chapter, end of book) and `PrintNotePlacements.Read( profile )` for the setting `footnotePlacement`.
+- Print, `PrintFootnotes`: the existing page-foot placement of #522 plus `Collect`/`Collected`, which take the called
+  footnotes of a document out of its flow in the order of their first calls. `PrintFlow` appends them to their
+  section (end of chapter) or to one final document (end of book); at source nothing moves.
+- Only what #522 already treats as a footnote moves (`epub:type="footnote"` / `role="doc-footnote"` with a call).
+  Endnotes, uncalled notes and all other text stay in place. Moved nodes keep their source anchors, IDs and links; the
+  book itself is never changed.
+- Tests: `tests/BookProof.Tests/CoreSuite.PrintNotes.cs` (3 checks), annotated with the #460 criteria.
+
+Decision needed from the owner:
+
+- The setting registry gives `footnotePlacement` the default `at-source`, but #522 and its tests print footnotes at
+  the foot of the page for a profile that states nothing. Both cannot hold. This runner kept #522: an unstated
+  profile behaves as `bottom-of-page`, and `at-source` applies only when stated. No existing test was changed. If the
+  registry default should win, the #522 tests need an authorised specification change.
+
+Not done for #460:
+
+- Printed index (`printIndex`), back-links from collected notes to their calls, a heading for the collected notes,
+  renumbering per chapter, and warnings for unresolved or duplicate note targets.
+- Notes at the foot of the page are not in the layout's text runs (engine limitation recorded under #459), so a long
+  note there is checked only through the text around it.
+- No UI beyond the existing inspector setting; no screenshots.
+
+Local verification:
+
+- `dotnet build BookProof.slnx -c Release`: 0 warnings, 0 errors. Core suite: 570 passed, 0 failed.
+- `scripts/check_clones.py`: exit 0. `python3 -m unittest discover -s tests/ci`: 85 tests OK.
+- Print GUI checks (filter `print`): 12 passed, 0 failed.
+
 ## 2026-12-05 — #459 Running headers, footers and page numbering: not started, prerequisite found
 
 The `runner: fable` label was set and released again the same day; nothing was committed for this issue.
@@ -336,3 +374,5 @@ Local verification (commit recorded in the git log entry that adds this section)
 - 2026-12-05, commit `8ea386a` (#455 and #456 UI): complete run, 679 GUI checks passed, 0 failed.
 - 2026-12-05, commits for #450, #448, #449, #447 and #457: only the print GUI checks were rerun (filter `print`, 12 passed); the changes
   are confined to Core print styles and the print engine.
+- 2026-12-05, commit `5aefb14` (#450, #448, #449, #447): complete run, 679 GUI checks passed, 0 failed. Later commits
+  (#457, #460): print GUI checks only (12 passed).

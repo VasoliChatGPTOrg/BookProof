@@ -34,14 +34,15 @@ public sealed class BookPrintService
         var styles = PrintStyles.Read( profile );
         var output = PrintOutputMetadata.Read( profile, book.Metadata, book.Name );
         var matter = PrintFrontMatter.Read( profile, output );
-        var flow = PrintFlow.Build( book, styles, matter, cancellationToken );
+        var notes = PrintNotePlacements.Read( profile );
+        var flow = PrintFlow.Build( book, styles, matter, notes, cancellationToken );
         var author = PrintAuthorStyle.Read( flow.Stylesheets, cancellationToken );
         var fonts = PrintFontStyle.Read( profile, author );
         if ( fonts.Scale is { } scale )
         {
             // The scale needs the size of the book's own body text, which only the first reading of its stylesheets gives.
             styles = styles.Rescaling( scale );
-            flow = PrintFlow.Build( book, styles, matter, cancellationToken );
+            flow = PrintFlow.Build( book, styles, matter, notes, cancellationToken );
         }
 
         findings.AddRange( flow.Findings );
@@ -76,7 +77,7 @@ public sealed class BookPrintService
             Syntax = DocumentSyntax.Xml,
             RecordTextRuns = true,
             DefaultLanguage = language,
-            UserStyleSheet = string.Join( " ", page.Css, fonts.Css, paragraphs.Css, breaks.Css, PrintFlow.Style, PrintFlow.TitlePageStyle, PrintFootnotes.Style )
+            UserStyleSheet = string.Join( " ", page.Css, fonts.Css, paragraphs.Css, breaks.Css, PrintFlow.Style, PrintFlow.TitlePageStyle, PrintFootnotes.Style, PrintFootnotes.CollectedStyle )
         };
         page.Apply( options );
 
