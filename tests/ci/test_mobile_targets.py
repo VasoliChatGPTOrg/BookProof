@@ -10,6 +10,7 @@ ASSEMBLY_INFO = ROOT / 'src' / 'BookProof.SingleView' / 'AssemblyInfo.cs'
 
 # The iOS SDK for net11.0 (Microsoft.iOS.Sdk 27.x) refuses a SupportedOSPlatformVersion below 15.0.
 IOS_SDK_MINIMUM = (15, 0)
+IOS_PDFIUM_MINIMUM = (17, 0)
 
 HEADS = {
     'ios': ROOT / 'src' / 'BookProof.iOS' / 'BookProof.iOS.csproj',
@@ -42,6 +43,10 @@ class MobileTargetTests(unittest.TestCase):
     # head stated 13.6, below the SDK minimum, and nothing outside a macOS runner caught it.
     def test_the_ios_head_targets_at_least_the_sdk_minimum(self):
         self.assertGreaterEqual(head_minimum(HEADS['ios']), IOS_SDK_MINIMUM)
+
+    # Issues #516 and #518: mobile run 59 linked PDFium 160.0.8193, whose device and simulator binaries require iOS 17.
+    def test_the_ios_head_targets_at_least_the_linked_pdfium_minimum(self):
+        self.assertGreaterEqual(head_minimum(HEADS['ios']), IOS_PDFIUM_MINIMUM)
 
     # Issue #518: mobile run 55 reached the iOS 27 SDK's scene lifecycle check and failed with MT7199.
     def test_ios_enables_the_uikit_scene_lifecycle_for_one_workspace(self):

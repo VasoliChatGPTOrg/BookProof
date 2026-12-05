@@ -64,8 +64,10 @@ packages' own license files ship under `licenses/` in every desktop package.
 - **Transitive packages owned by their parents.** Tmds.DBus.Protocol (Avalonia.FreeDesktop) and the
   `System.*` and `Microsoft.CodeAnalysis.Analyzers` packages of the netstandard2.0 generators resolve to the versions
   their parents were built and tested with. The report lists their newer releases for review.
-- **Mobile PDFium.** The Android and iOS PDFium packages target only their platform frameworks. Until the mobile heads
-  pin them (#518), those heads receive PDFtoImage's PDFium 152.0.7961.
+- **Mobile PDFium.** Android and iOS pin PDFium 160.0.8193. The iOS app directly links the PDFium framework,
+  whose device and simulator binaries declare iOS 17. The older 152.0.7961 binaries declare iOS 26.
+  [Mobile build 59](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47449034924) published the inspected
+  artifacts. Mobile runtime verification remains in #518.
 - **Java 21.** The Android job stays on JDK 21, the version the .NET for Android workload is documented with; JDK 25
   is not validated for it here.
 - **Microsoft.CodeAnalysis.CSharp** moves only with the SDK in `global.json`, because the generators load into that
