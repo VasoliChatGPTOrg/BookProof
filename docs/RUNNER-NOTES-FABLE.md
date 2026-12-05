@@ -50,9 +50,41 @@ lists them under "Open points" / "Not done"):
 **C. Implemented in part after the list was first written:** #463 Structure surface — read-only overview (Core
 `BookStructure` and the structure overview dialog); belongs to group B: the editing operations and a docked pane remain. #471 Regression — command matrix,
 its CI ratchet and the refused-command check; group B as well: most of the audit remains. #440 Dictionary — Core (StarDict reader and lookup) and the look-up command with its dialog and the list of
-imported dictionaries; group B: the Reading popup, ribbon/context-menu placement and online lookup remain.
+imported dictionaries; group B: the Reading popup, ribbon/context-menu placement and online lookup remain. #467 Research layout —
+read-only Used sources overview (Core `ReferenceUsage`, command and dialog); group B: the docked Research pane, catalog
+search, item details and exact text selection remain.
 
 **Labels to release if nobody continues:** `runner: fable` is on all issues above; #578 and #579 were released earlier.
+
+## 2026-12-05 — #467 Research layout: used sources and their citing places
+
+State: a first, read-only slice implemented and verified locally; **not closed** (no CI run; most of #467 remains, see
+below). #467 labelled `runner: fable`.
+
+- `src/BookProof.Core/References/ReferenceUsage.cs`: `ReferenceUsage.Read( library, revision )` lists every record of
+  the project's own `CitationLibrary`, used or not, with the places that cite it. It reuses `CitationReadingOrder` and
+  `CitationAnchors`, so order and found/lost state are those of the citation commands. Each place keeps its own
+  locator; a lost place states `Missing`, `Ambiguous` or `TextChanged` and keeps its saved anchor.
+- Command `reference-usage` (catalog group References, `StudioWindow.ReferenceUsage.cs`): unavailable without a revision
+  or with an empty library (same reason as Link citation — nothing is made up, no provider is contacted);
+  `ReferenceUsageDialog` shows records with citation counts and the places of the chosen record; Go to citation opens a
+  found place at its anchor element in the real editor while book and library are still the ones that were read.
+- Shared dialog helpers `WrappedList`, `Place` and `HeadedPanes` moved into `StudioDialog` (used by this dialog and the
+  dictionary look-up) to keep the clone check at zero new blocks.
+- Tests: `CoreSuite.ReferenceUsage.cs` (reading order, multiple locators, missing and ambiguous places, empty library,
+  no mutation); `GuiSuite.ReferenceUsage.cs` (disabled without a library, request content, opening a found place,
+  refusing a lost one, native dialog rows and enabled state, no change to session, library, draft or book). Capture
+  `reference-usage-dialog.png` inspected: both lists readable, nothing clipped.
+- Run locally: Core suite 602 passed; the two new GUI checks passed; `check_clones.py` exit 0; command matrix
+  regenerated; `tests/ci` see the run list below.
+
+Not done from #467:
+
+- The docked Research workspace layout (catalog, details and notes side by side) and its ribbon placement; the command
+  is reachable through command search only.
+- Catalog search and item details, notes/index/bibliography lists in the same surface.
+- Selecting the exact cited text range after navigation (the anchor element is opened), and following the caret.
+- Citation editing/Undo/export from the overview (the existing commands own these and are unchanged).
 
 ## 2026-12-05 — #440 Dictionary: offline lexical dictionaries and language-aware lookup (Core)
 

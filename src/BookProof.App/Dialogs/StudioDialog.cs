@@ -161,6 +161,44 @@ internal class StudioDialog : Window
         return form;
     }
 
+    /// <summary>A named list whose rows wrap inside its width, so a long row is never cut off or scrolled sideways.</summary>
+    protected ListBox WrappedList( string name, string label ) => Register( name,
+        new ListBox
+        {
+            ItemTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<object?>( ( option, _ ) => StudioControls.WrappedText( option?.ToString() ?? "" ) ),
+            [ ScrollViewer.HorizontalScrollBarVisibilityProperty ] = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled
+        },
+        label );
+
+    /// <summary>
+    /// Panes side by side, each under its heading; <paramref name="columns"/> names the layout metric of the column widths
+    /// and <paramref name="style"/> the class that spaces them.
+    /// </summary>
+    protected static Grid HeadedPanes( string columns, string style, params ( string Heading, Control Pane )[] panes )
+    {
+        var grid = new Grid
+        {
+            ColumnDefinitions = StudioLayout.Columns( columns ),
+            RowDefinitions = new( "Auto,*" ),
+            Classes = { style }
+        };
+        for ( var column = 0; column < panes.Length; column ++ )
+        {
+            Place( grid, StudioControls.Text( panes[ column ].Heading, "strong" ), column );
+            Place( grid, panes[ column ].Pane, column, 1 );
+        }
+
+        return grid;
+    }
+
+    /// <summary>Adds a control to a cell of a dialog's grid.</summary>
+    protected static void Place( Grid grid, Control control, int column, int row = 0 )
+    {
+        Grid.SetColumn( control, column );
+        Grid.SetRow( control, row );
+        grid.Children.Add( control );
+    }
+
     /// <summary>A named button that runs <paramref name="action"/> inside the dialog.</summary>
     protected Button ActionButton( string name, string label, Action action )
     {

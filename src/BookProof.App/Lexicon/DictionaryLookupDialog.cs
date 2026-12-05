@@ -1,4 +1,3 @@
-using Avalonia.Controls.Templates;
 using System.Net;
 using System.Text.RegularExpressions;
 
@@ -99,23 +98,13 @@ internal sealed class DictionaryLookupDialog : StudioDialog
         Place( query, find, 2 );
         _status = Register( "DictionaryLookupStatus", WrappedText( "" ) );
 
-        _results = WrappedList<LexicalMatch>( "DictionaryLookupResults", UiText.DictionaryLookupResults, [] );
-        _dictionaries = WrappedList( "DictionaryLookupDictionaries",
-            UiText.DictionaryLookupDictionaries,
-            [
-                .. request.Dictionaries.Available.Select( dictionary => new DialogOption<string>( dictionary.Info.Source, DictionaryLookupText.Row( dictionary.Info ) ) ),
-                .. request.Dictionaries.Unavailable.Select( missing => new DialogOption<string>( missing.Source.Path, DictionaryLookupText.Row( missing.Source, missing.Reason ) ) )
-            ] );
-        var body = new Grid
-        {
-            ColumnDefinitions = StudioLayout.Columns( "DictionaryLookup.Columns" ),
-            RowDefinitions = new( "Auto,*" ),
-            Classes = { "studio-dictionary-lookup" }
-        };
-        Place( body, Text( UiText.DictionaryLookupResults, "strong" ), 0 );
-        Place( body, Text( UiText.DictionaryLookupDictionaries, "strong" ), 1 );
-        Place( body, _results, 0, 1 );
-        Place( body, _dictionaries, 1, 1 );
+        _results = WrappedList( "DictionaryLookupResults", UiText.DictionaryLookupResults );
+        _dictionaries = WrappedList( "DictionaryLookupDictionaries", UiText.DictionaryLookupDictionaries );
+        _dictionaries.ItemsSource = request.Dictionaries.Available
+            .Select( dictionary => new DialogOption<string>( dictionary.Info.Source, DictionaryLookupText.Row( dictionary.Info ) ) )
+            .Concat( request.Dictionaries.Unavailable.Select( missing => new DialogOption<string>( missing.Source.Path, DictionaryLookupText.Row( missing.Source, missing.Reason ) ) ) )
+            .ToArray();
+        var body = HeadedPanes( "DictionaryLookup.Columns", "studio-dictionary-lookup", ( UiText.DictionaryLookupResults, _results ), ( UiText.DictionaryLookupDictionaries, _dictionaries ) );
 
         var close = ActionButton( "DictionaryLookupClose", UiText.CloseDialog, () => Close( null ) );
         close.IsCancel = true;
@@ -140,23 +129,5 @@ internal sealed class DictionaryLookupDialog : StudioDialog
             .ToArray();
         _status.Text = DictionaryLookupText.Status( Result );
         Describe( _status, _status.Text );
-    }
-
-    private ListBox WrappedList<T>( string name, string label, DialogOption<T>[] items ) => Register( name,
-        new ListBox
-        {
-            ItemsSource = items,
-            ItemTemplate = new FuncDataTemplate<DialogOption<T>?>( ( option, _ ) => WrappedText( option?.ToString() ?? "" ) ),
-
-            // An article wraps inside its column instead of running out of view.
-            [ ScrollViewer.HorizontalScrollBarVisibilityProperty ] = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled
-        },
-        label );
-
-    private static void Place( Grid grid, Control control, int column, int row = 0 )
-    {
-        Grid.SetColumn( control, column );
-        Grid.SetRow( control, row );
-        grid.Children.Add( control );
     }
 }

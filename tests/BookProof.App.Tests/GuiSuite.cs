@@ -216,6 +216,7 @@ internal sealed partial class GuiSuite : IDisposable
         LanguageProofingChecks();
         BookmarkPanelChecks();
         CitationLinkChecks();
+        ReferenceUsageChecks();
         CitationInsertionChecks();
         CitationStyleChecks();
         BibliographyChecks();

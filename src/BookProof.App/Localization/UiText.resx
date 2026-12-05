@@ -10780,4 +10780,55 @@ Suggestion: {4}</value>
   <data name="DictionaryLookupRefused" xml:space="preserve">
     <value>The dictionary was not added: {0}</value>
   </data>
+  <data name="ReferenceUsageCommandTitle" xml:space="preserve">
+    <value>Used sources</value>
+  </data>
+  <data name="ReferenceUsageHelp" xml:space="preserve">
+    <value>Lists the records of this project's own library and every place of the revision that cites them. Nothing is read from an online library and nothing is changed.</value>
+  </data>
+  <data name="ReferenceUsageSummary" xml:space="preserve">
+    <value>Records: {0} · cited: {1} · not cited: {2} · citations: {3} · places not found: {4}</value>
+  </data>
+  <data name="ReferenceUsageSources" xml:space="preserve">
+    <value>Sources</value>
+  </data>
+  <data name="ReferenceUsageLocations" xml:space="preserve">
+    <value>Places that cite the source</value>
+  </data>
+  <data name="ReferenceUsageSourceRow" xml:space="preserve">
+    <value>{0} · citations: {1}</value>
+  </data>
+  <data name="ReferenceUsageUnusedRow" xml:space="preserve">
+    <value>{0} · not cited</value>
+  </data>
+  <data name="ReferenceUsageLocationRow" xml:space="preserve">
+    <value>{0}. {1} — “{2}”</value>
+  </data>
+  <data name="ReferenceUsageLocatorRow" xml:space="preserve">
+    <value>{0} · {1} {2}</value>
+  </data>
+  <data name="ReferenceUsageLostRow" xml:space="preserve">
+    <value>{0} — “{1}” — {2}</value>
+  </data>
+  <data name="ReferenceUsageMissing" xml:space="preserve">
+    <value>the cited text is no longer in the book</value>
+  </data>
+  <data name="ReferenceUsageAmbiguous" xml:space="preserve">
+    <value>the cited text can no longer be told apart from the same text nearby</value>
+  </data>
+  <data name="ReferenceUsageTextChanged" xml:space="preserve">
+    <value>the cited text was changed</value>
+  </data>
+  <data name="ReferenceUsageGoTo" xml:space="preserve">
+    <value>Go to citation</value>
+  </data>
+  <data name="ReferenceUsageOpened" xml:space="preserve">
+    <value>Opened the citation in {0}.</value>
+  </data>
+  <data name="ReferenceUsageContextChanged" xml:space="preserve">
+    <value>The book or its library changed while the sources were open; nothing was opened.</value>
+  </data>
+  <data name="ReferenceUsageNoPlaces" xml:space="preserve">
+    <value>This source is not cited in the revision.</value>
+  </data>
 </root>

@@ -196,6 +196,8 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<DictionaryLookupChoice?> DictionaryLookupAsync( Window owner, DictionaryLookupRequest request ) => new DictionaryLookupDialog( request ).ShowDialog<DictionaryLookupChoice?>( owner );
 
+    public Task<ReferenceLocation?> ReferenceUsageAsync( Window owner, ReferenceUsage usage ) => new Vipl.BookProof.App.Dialogs.References.ReferenceUsageDialog( usage ).ShowDialog<ReferenceLocation?>( owner );
+
     public Task<string?> PublicationReadinessAsync( Window owner, PublicationReadiness readiness ) => new PublicationReadinessDialog( readiness ).ShowDialog<string?>( owner );
 
     public Task<bool> PrintPreflightAsync( Window owner, PrintPreflightReport report ) => new PrintPreflightDialog( report ).ShowDialog<bool>( owner );

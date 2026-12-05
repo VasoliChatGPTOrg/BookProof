@@ -10780,4 +10780,55 @@ Predlog: {4}</value>
   <data name="DictionaryLookupRefused" xml:space="preserve">
     <value>Rečnik nije dodat: {0}</value>
   </data>
+  <data name="ReferenceUsageCommandTitle" xml:space="preserve">
+    <value>Korišćeni izvori</value>
+  </data>
+  <data name="ReferenceUsageHelp" xml:space="preserve">
+    <value>Prikazuje zapise iz biblioteke ovog projekta i svako mesto revizije koje ih citira. Ništa se ne čita iz mrežne biblioteke i ništa se ne menja.</value>
+  </data>
+  <data name="ReferenceUsageSummary" xml:space="preserve">
+    <value>Zapisa: {0} · citirano: {1} · necitirano: {2} · citata: {3} · nepronađenih mesta: {4}</value>
+  </data>
+  <data name="ReferenceUsageSources" xml:space="preserve">
+    <value>Izvori</value>
+  </data>
+  <data name="ReferenceUsageLocations" xml:space="preserve">
+    <value>Mesta koja citiraju izvor</value>
+  </data>
+  <data name="ReferenceUsageSourceRow" xml:space="preserve">
+    <value>{0} · citata: {1}</value>
+  </data>
+  <data name="ReferenceUsageUnusedRow" xml:space="preserve">
+    <value>{0} · nije citiran</value>
+  </data>
+  <data name="ReferenceUsageLocationRow" xml:space="preserve">
+    <value>{0}. {1} — „{2}”</value>
+  </data>
+  <data name="ReferenceUsageLocatorRow" xml:space="preserve">
+    <value>{0} · {1} {2}</value>
+  </data>
+  <data name="ReferenceUsageLostRow" xml:space="preserve">
+    <value>{0} — „{1}” — {2}</value>
+  </data>
+  <data name="ReferenceUsageMissing" xml:space="preserve">
+    <value>citirani tekst više nije u knjizi</value>
+  </data>
+  <data name="ReferenceUsageAmbiguous" xml:space="preserve">
+    <value>citirani tekst više ne može da se razlikuje od istog teksta u blizini</value>
+  </data>
+  <data name="ReferenceUsageTextChanged" xml:space="preserve">
+    <value>citirani tekst je izmenjen</value>
+  </data>
+  <data name="ReferenceUsageGoTo" xml:space="preserve">
+    <value>Idi na citat</value>
+  </data>
+  <data name="ReferenceUsageOpened" xml:space="preserve">
+    <value>Otvoren je citat u {0}.</value>
+  </data>
+  <data name="ReferenceUsageContextChanged" xml:space="preserve">
+    <value>Knjiga ili njena biblioteka su se promenile dok su izvori bili otvoreni; ništa nije otvoreno.</value>
+  </data>
+  <data name="ReferenceUsageNoPlaces" xml:space="preserve">
+    <value>Ovaj izvor nije citiran u reviziji.</value>
+  </data>
 </root>
