@@ -11,10 +11,10 @@ look, not proof of behaviour.
 
 ## Summary
 
-- Commands in the catalog: 324
-- Registered by literal or constant: 263; registered from a table (the Handler column lists the files that name them): 52
+- Commands in the catalog: 325
+- Registered by literal or constant: 264; registered from a table (the Handler column lists the files that name them): 52
 - Named by no window file (their identifiers are composed at run time from a prefix): 9
-- Placed in no ribbon, menu or workspace file (reachable through the command search and shortcuts): 81
+- Placed in no ribbon, menu or workspace file (reachable through the command search and shortcuts): 82
 - Named by no test: 27
 - Described by no coverage document: 51
 
@@ -112,6 +112,7 @@ look, not proof of behaviour.
 | `autocorrect-options` | Review | `StudioWindow.Typography.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.Autocorrect.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `manage-languages` | Review | `StudioWindow.Typography.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.ProofingLanguages.cs` | ribbon-v7.1 |
 | `manage-dictionaries` | Review | `StudioWindow.Typography.cs` | `StudioWindow.RibbonPanels.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.ProofingDictionaries.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `dictionary-lookup` | Review | `StudioWindow.DictionaryLookup.cs` | — | `GuiSuite.DictionaryLookup.cs` | workspaces-v17 |
 | `import-dictionary` | RibbonDictionaries | `StudioWindow.Typography.cs` | `StudioWindow.RibbonPanels.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.ProofingDictionaryFiles.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `export-dictionary` | RibbonDictionaries | `StudioWindow.Typography.cs` | `StudioWindow.RibbonPanels.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.ProofingDictionaryFiles.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `add-project-word` | Review | `StudioWindow.Typography.cs` | `StudioWindow.DesignContextMenu.cs`<br>`StudioWindow.RibbonPanels.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.ProofingDictionaries.cs`<br>`GuiSuite.ProofingIssuesPanel.cs` | ribbon-v7.1, ribbon-v8.2 |

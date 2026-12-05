@@ -48,3 +48,4 @@ global using Vipl.BookProof.App.Review;
 global using Vipl.BookProof.App.References;
 global using Vipl.BookProof.Core.Markup;
 global using Vipl.BookProof.App.Files;
+global using Vipl.BookProof.App.Lexicon;

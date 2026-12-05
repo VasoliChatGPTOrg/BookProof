@@ -10704,4 +10704,80 @@ Suggestion: {4}</value>
   <data name="StructureOverviewContextChanged" xml:space="preserve">
     <value>The book changed while the structure overview was open; nothing was opened.</value>
   </data>
+  <data name="DictionaryLookupCommandTitle" xml:space="preserve">
+    <value>Look up word in dictionary</value>
+  </data>
+  <data name="DictionaryLookupHelp" xml:space="preserve">
+    <value>Looks the word up in the dictionaries imported for its language. Only those files are read and nothing is sent anywhere. A word a dictionary lacks is not a mistake. A dictionary you add is assigned the language in the Language field.</value>
+  </data>
+  <data name="DictionaryLookupWord" xml:space="preserve">
+    <value>Word</value>
+  </data>
+  <data name="DictionaryLookupFind" xml:space="preserve">
+    <value>Look up</value>
+  </data>
+  <data name="DictionaryLookupResults" xml:space="preserve">
+    <value>Articles</value>
+  </data>
+  <data name="DictionaryLookupDictionaries" xml:space="preserve">
+    <value>Imported dictionaries</value>
+  </data>
+  <data name="DictionaryLookupAdd" xml:space="preserve">
+    <value>Add dictionary…</value>
+  </data>
+  <data name="DictionaryLookupRemove" xml:space="preserve">
+    <value>Remove dictionary</value>
+  </data>
+  <data name="DictionaryLookupFound" xml:space="preserve">
+    <value>Articles found for “{1}”: {0}.</value>
+  </data>
+  <data name="DictionaryLookupNotFound" xml:space="preserve">
+    <value>No imported dictionary of this language has “{0}”. That does not make the word a mistake.</value>
+  </data>
+  <data name="DictionaryLookupNoDictionary" xml:space="preserve">
+    <value>No dictionary is imported for this language ({0}). Add a StarDict dictionary to look words up.</value>
+  </data>
+  <data name="DictionaryLookupNoLanguage" xml:space="preserve">
+    <value>language not set</value>
+  </data>
+  <data name="DictionaryLookupNoWord" xml:space="preserve">
+    <value>Type a word, or place the caret in a word before opening the look-up.</value>
+  </data>
+  <data name="DictionaryLookupMatchRow" xml:space="preserve">
+    <value>{0} — {1} ({2})
+{3}</value>
+  </data>
+  <data name="DictionaryLookupMatchExact" xml:space="preserve">
+    <value>exact</value>
+  </data>
+  <data name="DictionaryLookupMatchCase" xml:space="preserve">
+    <value>different case</value>
+  </data>
+  <data name="DictionaryLookupMatchForm" xml:space="preserve">
+    <value>word form</value>
+  </data>
+  <data name="DictionaryLookupMatchScript" xml:space="preserve">
+    <value>other script</value>
+  </data>
+  <data name="DictionaryLookupDictionaryRow" xml:space="preserve">
+    <value>{0} · {1} · headwords: {2}</value>
+  </data>
+  <data name="DictionaryLookupUnavailableRow" xml:space="preserve">
+    <value>{0} — cannot be read: {1}</value>
+  </data>
+  <data name="DictionaryLookupAdded" xml:space="preserve">
+    <value>Added the dictionary “{0}” (headwords: {1}).</value>
+  </data>
+  <data name="DictionaryLookupRemoved" xml:space="preserve">
+    <value>Removed {0} from the dictionary list; its files are untouched.</value>
+  </data>
+  <data name="DictionaryLookupNotSaved" xml:space="preserve">
+    <value>The dictionary list could not be saved.</value>
+  </data>
+  <data name="DictionaryLookupImportTitle" xml:space="preserve">
+    <value>Import a StarDict dictionary (.ifo)</value>
+  </data>
+  <data name="DictionaryLookupRefused" xml:space="preserve">
+    <value>The dictionary was not added: {0}</value>
+  </data>
 </root>

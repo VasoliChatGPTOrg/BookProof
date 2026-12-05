@@ -164,6 +164,9 @@ internal interface IStudioDialogs
     /// <summary>Shows the contents, spine and manifest as linked lists; the node to open or the command to run, or null.</summary>
     Task<StructureOverviewChoice?> StructureOverviewAsync( Window owner, StructureOverviewRequest request );
 
+    /// <summary>Looks a word up in the imported dictionaries; a request to add or remove a dictionary, or null when closed.</summary>
+    Task<DictionaryLookupChoice?> DictionaryLookupAsync( Window owner, DictionaryLookupRequest request );
+
     /// <summary>Shows the publication dashboard; the identifier of the command to run next, or null.</summary>
     Task<string?> PublicationReadinessAsync( Window owner, PublicationReadiness readiness );
 

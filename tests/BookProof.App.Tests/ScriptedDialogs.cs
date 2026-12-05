@@ -283,6 +283,10 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     public Task<StructureOverviewChoice?> StructureOverviewAsync( Window owner, StructureOverviewRequest request ) => StructureOverview?.Invoke( request ) ?? _native.StructureOverviewAsync( owner, request );
 
+    internal Func<DictionaryLookupRequest, Task<DictionaryLookupChoice?>>? DictionaryLookup { get; set; }
+
+    public Task<DictionaryLookupChoice?> DictionaryLookupAsync( Window owner, DictionaryLookupRequest request ) => DictionaryLookup?.Invoke( request ) ?? _native.DictionaryLookupAsync( owner, request );
+
     internal Func<PublicationReadiness, Task<string?>>? PublicationReadiness { get; set; }
 
     public Task<string?> PublicationReadinessAsync( Window owner, PublicationReadiness readiness ) => PublicationReadiness?.Invoke( readiness ) ?? _native.PublicationReadinessAsync( owner, readiness );

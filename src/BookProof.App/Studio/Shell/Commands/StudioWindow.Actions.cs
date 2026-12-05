@@ -344,6 +344,7 @@ public sealed partial class StudioWindow
         RegisterCommandMenus();
         RegisterClipboardCommands();
         RegisterTypographyCommands();
+        RegisterDictionaryLookupCommand();
         RegisterListCommands();
         RegisterLinkCommands();
         RegisterImageCommands();

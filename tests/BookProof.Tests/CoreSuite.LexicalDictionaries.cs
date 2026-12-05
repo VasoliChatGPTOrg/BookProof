@@ -216,6 +216,14 @@ internal sealed partial class CoreSuite
                 && LexicalLookup.WordAt( Sentence, Sentence.Length ) == "42" && LexicalLookup.WordAt( "", 0 ) is null,
                 "The word at an offset is not the Unicode word with its inner apostrophe or hyphen" );
 
+            // In markup the caret or selection gives the word, never a tag or attribute name.
+            const string Markup = "<p class='note'>Prva <em>ljubav</em>, друга.</p>";
+            int In( string fragment ) => Markup.IndexOf( fragment, StringComparison.Ordinal );
+            Check( LexicalLookup.WordInMarkup( Markup, In( "Prva" ), In( "Prva" ) ) == "Prva" && LexicalLookup.WordInMarkup( Markup, In( "</em>" ), In( "</em>" ) ) == "ljubav"
+                && LexicalLookup.WordInMarkup( Markup, In( "class" ) + 2, In( "class" ) + 2 ) is null && LexicalLookup.WordInMarkup( Markup, In( "<em>" ), In( "</p>" ) ) == "ljubav"
+                && LexicalLookup.WordInMarkup( Markup, In( "</p>" ), In( ", " ) ) == "друга" && LexicalLookup.WordInMarkup( Markup, 0, In( "Prva" ) ) is null && LexicalLookup.WordInMarkup( Markup, In( "em>" ) + 1, In( "em>" ) + 1 ) is null,
+                "The word of a caret or selection in markup is a tag name, or the first selected word is missed" );
+
             // The same spelling is a different word in each language; only the dictionaries of the language answer.
             var serbian = LexicalLookup.Find( all, "sat", "sr-Latn-RS" );
             var inEnglish = LexicalLookup.Find( all, "sat", "en-US" );

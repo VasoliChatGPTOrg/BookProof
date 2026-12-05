@@ -93,6 +93,43 @@ public static class LexicalLookup
         return text[ start .. ( end + 1 ) ].Normalize( NormalizationForm.FormC );
     }
 
+    /// <summary>
+    /// The word to look up in markup <paramref name="source"/> for a caret or selection: the word at a caret outside a
+    /// tag, or the first word of the selected text. Tag and attribute names are never words.
+    /// </summary>
+    public static string? WordInMarkup( string source, int anchor, int active )
+    {
+        var start = Math.Clamp( Math.Min( anchor, active ), 0, source.Length );
+        var end = Math.Clamp( Math.Max( anchor, active ), 0, source.Length );
+        bool InTag( int offset ) => offset > 0 && source.LastIndexOf( '<', offset - 1 ) > source.LastIndexOf( '>', offset - 1 );
+
+        if ( start == end )
+            return InTag( start ) ? null : WordAt( Text( source ), start );
+        for ( var offset = start; offset < end; offset ++ )
+        {
+            if ( IsWordCharacter( source[ offset ] ) && !InTag( offset ) )
+                return WordAt( Text( source ), offset );
+        }
+
+        return null;
+    }
+
+    /// <summary>The source with every tag blanked, so a word never runs into a tag name; offsets stay the same.</summary>
+    private static string Text( string source )
+    {
+        var text = source.ToCharArray();
+        var inTag = false;
+        for ( var index = 0; index < text.Length; index ++ )
+        {
+            inTag = text[ index ] == '<' || inTag;
+            var closes = text[ index ] == '>';
+            text[ index ] = inTag ? ' ' : text[ index ];
+            inTag &= !closes;
+        }
+
+        return new( text );
+    }
+
     /// <summary>The dictionaries nearest to <paramref name="language"/>: those of its primary language, else those without a language.</summary>
     public static ImmutableArray<ILexicalDictionary> Nearest( IEnumerable<ILexicalDictionary> dictionaries, string? language )
     {

@@ -200,6 +200,7 @@ internal sealed partial class GuiSuite : IDisposable
         StyleInventoryChecks();
         PublicationReadinessChecks();
         StructureOverviewChecks();
+        DictionaryLookupChecks();
         CommandMatrixChecks();
         BreakChecks();
         SkippedChangeChecks();

@@ -49,8 +49,8 @@ lists them under "Open points" / "Not done"):
 
 **C. Implemented in part after the list was first written:** #463 Structure surface — read-only overview (Core
 `BookStructure` and the structure overview dialog); belongs to group B: the editing operations and a docked pane remain. #471 Regression — command matrix,
-its CI ratchet and the refused-command check; group B as well: most of the audit remains. #440 Dictionary — Core only (StarDict reader and lookup); group B: the whole UI
-remains.
+its CI ratchet and the refused-command check; group B as well: most of the audit remains. #440 Dictionary — Core (StarDict reader and lookup) and the look-up command with its dialog and the list of
+imported dictionaries; group B: the Reading popup, ribbon/context-menu placement and online lookup remain.
 
 **Labels to release if nobody continues:** `runner: fable` is on all issues above; #578 and #579 were released earlier.
 
@@ -89,10 +89,30 @@ Not done from #440:
 
 - The Reading popup (click or tap a word, anchored, keyboard and touch), the language dropdown, mark or note from the
   popup, and respecting drawing/link/selection/drag modes.
-- Where imported dictionaries are kept (application settings), their management dialog and provider selection UI.
+- A ribbon or context-menu entry for the look-up (it is reachable through command search only) and a provider
+  selection UI beyond StarDict.
 - Lemmatisation beyond the dictionary's own form list (no morphological analyser for Serbian or English).
 - The optional explicit online lookup.
 - Rendering of HTML and other markup parts (they are returned typed, a view must sanitise them).
+
+### #440 second slice — look-up command, dialog and imported dictionaries (App)
+
+State: implemented and verified locally; **not closed** (no CI run; the points above remain).
+
+- `LexicalLookup.WordInMarkup` (Core): the word at a caret outside a tag, or the first word of a selection; tag and
+  attribute names are never words. Covered in `CoreSuite.LexicalDictionaries.cs`.
+- `src/BookProof.App/Lexicon/LexicalDictionaryLibrary.cs`: remembers the information file and language of each imported
+  dictionary in `lexical-dictionaries.json` next to the other preferences; dictionary files are only read, never copied
+  or changed; an unreadable one is listed with its reason. Registered in `StudioRuntime` as `Lexicon`.
+- Command `dictionary-lookup` (`StudioWindow.DictionaryLookup.cs`, catalog group Review): word and language at the
+  caret, `DictionaryLookupDialog` with word and language fields, articles with dictionary name and match kind,
+  the imported dictionaries with attribution, Add dictionary… (StarDict `.ifo`, assigned the language in the field) and
+  Remove dictionary; the dialog reopens on the same word after either. Markup in an article is shown as text only.
+- GUI check `GuiSuite.DictionaryLookup.cs` (1 check, passed): caret word and language, add, refused damaged file,
+  Serbian Cyrillic word found in a Latin dictionary, native dialog states (found, not found, no dictionary, no word),
+  unreadable dictionary after restart, remove keeps files, no change to session, draft or book. Capture
+  `dictionary-lookup-dialog.png` inspected: both lists readable, nothing clipped.
+- Also run: Core suite 601 passed; `check_clones.py` exit 0; `tests/ci` 89 OK; command matrix regenerated.
 
 ## 2026-12-05 — #471 Command matrix and the refused-command invariant
 
@@ -937,3 +957,5 @@ Local verification (commit recorded in the git log entry that adds this section)
 - 2026-12-05, commit `833969a` (#466): complete run, 682 GUI checks passed, 0 failed.
 - 2026-12-05, commit `3145f88` (#465): the dashboard check plus the `catalog` (5) and `command` (51) filters, all passed;
   the complete run is the next one recorded here.
+- 2026-12-05, commit `2c2a4b0` (#463): complete run, 684 GUI checks passed, 0 failed. Later commits (#471, #463 spine
+  move, #440 Core): the new and changed GUI checks only, all passed; Core suite 601 passed.

@@ -163,6 +163,7 @@ design decision). The complete list of commands with handlers, placements and te
 | --- | --- | --- | --- | --- |
 | `publication-readiness` | Publication readiness | Always; states a missing EPUB revision | `Core/Publishing/PublicationReadiness`, `StudioWindow.Publication`, `PublicationReadinessDialog` | Implemented: checks that block exactly where the export refuses; settles a check or exports through the existing commands, [#465](https://github.com/VasoliChatGPTOrg/BookProof/issues/465) |
 | `structure-overview` | Structure overview | An EPUB revision without a package draft | `Core/Editing/Structure/BookStructure`, `StudioWindow.Contents`, `StructureOverviewDialog` | Implemented read-only: linked contents, spine and manifest nodes with broken references; editing stays with `toc` and `edit-manifest`, [#463](https://github.com/VasoliChatGPTOrg/BookProof/issues/463) |
+| `dictionary-lookup` | Look up word in dictionary | An XHTML source without an invalid draft | `Core/Lexicon` (`LexicalLookup`, `StarDictDictionary`), `App/Lexicon` (`LexicalDictionaryLibrary`, `DictionaryLookupDialog`), `StudioWindow.DictionaryLookup` | Implemented read-only (#440): word and language at the caret, imported StarDict dictionaries with attribution, missing word/dictionary/unreadable file states; command search only, no ribbon or context-menu entry yet |
 
 ## Ribbon editor
 

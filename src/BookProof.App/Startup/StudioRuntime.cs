@@ -34,6 +34,7 @@ internal sealed class StudioRuntime : IDisposable
     internal ReferenceProviders ReferenceProviders { get; }
     internal PersonalProofingDictionary PersonalDictionary { get; }
     internal InstalledSpellingDictionaries SpellingDictionaries { get; }
+    internal LexicalDictionaryLibrary Lexicon { get; }
     internal RecoveryLocation Recovery { get; }
     internal CommandFailurePolicy Failures { get; }
     internal DraftStyleOptimizer StyleOptimizer { get; }
@@ -63,6 +64,7 @@ internal sealed class StudioRuntime : IDisposable
         ReferenceProviders = provider.GetRequiredService<ReferenceProviders>();
         PersonalDictionary = provider.GetRequiredService<PersonalProofingDictionary>();
         SpellingDictionaries = provider.GetRequiredService<InstalledSpellingDictionaries>();
+        Lexicon = provider.GetRequiredService<LexicalDictionaryLibrary>();
         UiLanguage = provider.GetRequiredService<InterfaceLanguageSetting>();
         Recovery = provider.GetRequiredService<RecoveryLocation>();
         Failures = provider.GetRequiredService<CommandFailurePolicy>();
@@ -121,6 +123,7 @@ internal sealed class StudioRuntime : IDisposable
         services.AddSingleton<ReferenceProviders>();
         services.AddSingleton( provider => new PersonalProofingDictionary( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "proofing-dictionary.json" ) ) );
         services.AddSingleton<InstalledSpellingDictionaries>();
+        services.AddSingleton( provider => new LexicalDictionaryLibrary( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, LexicalDictionaryLibrary.SettingsFileName ) ) );
         services.AddSingleton( _ => new RecoveryLocation( RecoveryLocation.DefaultRoot ) );
         configure?.Invoke( services );
         ServiceProvider? provider = null;
