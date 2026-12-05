@@ -161,6 +161,9 @@ internal interface IStudioDialogs
     /// <summary>Shows the preflight of a print; true when its report should be saved.</summary>
     Task<bool> PrintPreflightAsync( Window owner, PrintPreflightReport report );
 
+    /// <summary>Shows the contents, spine and manifest as linked lists; the node to open or the command to run, or null.</summary>
+    Task<StructureOverviewChoice?> StructureOverviewAsync( Window owner, StructureOverviewRequest request );
+
     /// <summary>Shows the publication dashboard; the identifier of the command to run next, or null.</summary>
     Task<string?> PublicationReadinessAsync( Window owner, PublicationReadiness readiness );
 

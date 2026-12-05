@@ -9,6 +9,37 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "toc", () => EditTableOfContentsAsync( null ), ContentsUnavailable );
         _commandRouter.Register( "generate-toc", GenerateTableOfContentsAsync, ContentsUnavailable );
         _commandRouter.Register( "page-list", EditPageListAsync, ContentsUnavailable );
+        _commandRouter.Register( StructureOverviewCommand, ShowStructureOverviewAsync, MetadataUnavailable );
+    }
+
+    private const string StructureOverviewCommand = "structure-overview";
+
+    /// <summary>
+    /// Shows the contents, spine and manifest of the committed revision as linked lists (#463), opened on the active
+    /// document, and then opens the chosen node's exact place or runs the existing command that edits a structure.
+    /// A node is opened only while the book it was read from is still the revision; drafts stay as they are.
+    /// </summary>
+    private async Task ShowStructureOverviewAsync()
+    {
+        var session = Session;
+        var book = session.Project.After!;
+        var documents = book.Documents.Concat( book.AuxiliaryDocuments ).Select( document => document.Path ).ToHashSet( StringComparer.Ordinal );
+        var active = State.ActiveSide == BookSide.Revision ? State.ActivePath : null;
+        if ( await Dialogs.StructureOverviewAsync( this, new( BookStructure.Read( book ), documents, active ) ) is not { } choice || _closed )
+            return;
+        if ( choice.Command is { } command )
+        {
+            FollowUpCommandTask = RunAfterCurrentCommandAsync( command );
+            return;
+        }
+        if ( choice.Node is not { Path: { } path } node || !ReferenceEquals( session, Session ) || !ReferenceEquals( book, session.Project.After ) || !documents.Contains( path ) )
+        {
+            GlobalStatus.Text = UiText.StructureOverviewContextChanged;
+            return;
+        }
+
+        await OpenExplorerLocationAsync( new DocumentLocation( BookSide.Revision, path, node.Problem is null ? node.ElementId : null ) );
+        GlobalStatus.Text = UiText.Format( UiText.StructureOverviewOpened, path );
     }
 
     /// <summary>

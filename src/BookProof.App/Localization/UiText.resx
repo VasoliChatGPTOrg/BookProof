@@ -10656,4 +10656,52 @@ Suggestion: {4}</value>
   <data name="PublicationFindingValidationAwaitsDrafts" xml:space="preserve">
     <value>the results describe the committed revision, not the modified drafts: {0}</value>
   </data>
+  <data name="StructureOverviewCommandTitle" xml:space="preserve">
+    <value>Structure overview</value>
+  </data>
+  <data name="StructureOverviewHelp" xml:space="preserve">
+    <value>The table of contents, the reading order and the manifest of the revision. Choosing a node selects the nodes in the other lists that lead to the same file; a broken reference is stated on its node. Nothing is changed here.</value>
+  </data>
+  <data name="StructureOverviewSummary" xml:space="preserve">
+    <value>Contents entries: {0}; spine items: {1}; manifest items: {2}; broken references: {3}.</value>
+  </data>
+  <data name="StructureOverviewContents" xml:space="preserve">
+    <value>Table of contents</value>
+  </data>
+  <data name="StructureOverviewSpine" xml:space="preserve">
+    <value>Reading order (spine)</value>
+  </data>
+  <data name="StructureOverviewManifest" xml:space="preserve">
+    <value>Manifest</value>
+  </data>
+  <data name="StructureOverviewContentsRow" xml:space="preserve">
+    <value>{0}{1} → {2}</value>
+  </data>
+  <data name="StructureOverviewSpineRow" xml:space="preserve">
+    <value>{0}. {1}</value>
+  </data>
+  <data name="StructureOverviewManifestRow" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="StructureOverviewProblemRow" xml:space="preserve">
+    <value>{0} — problem: {1}</value>
+  </data>
+  <data name="StructureOverviewLinked" xml:space="preserve">
+    <value>{0} — linked nodes: contents {1}, spine {2}, manifest {3}.</value>
+  </data>
+  <data name="StructureOverviewEmpty" xml:space="preserve">
+    <value>The revision has no structure nodes.</value>
+  </data>
+  <data name="StructureOverviewGoTo" xml:space="preserve">
+    <value>Go to</value>
+  </data>
+  <data name="StructureOverviewEditManifest" xml:space="preserve">
+    <value>Edit manifest</value>
+  </data>
+  <data name="StructureOverviewOpened" xml:space="preserve">
+    <value>Opened {0} from the structure overview.</value>
+  </data>
+  <data name="StructureOverviewContextChanged" xml:space="preserve">
+    <value>The book changed while the structure overview was open; nothing was opened.</value>
+  </data>
 </root>

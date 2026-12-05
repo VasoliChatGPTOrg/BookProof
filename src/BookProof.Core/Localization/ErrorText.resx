@@ -2267,4 +2267,19 @@ AFTER
   <data name="ThePrintReportMustUseADifferentPath" xml:space="preserve">
     <value>The print report must be saved to a different file than an open book or source.</value>
   </data>
+  <data name="StructureFileNotInManifest" xml:space="preserve">
+    <value>The manifest does not list this file.</value>
+  </data>
+  <data name="StructureFileMissing" xml:space="preserve">
+    <value>The file {0} is not in the book.</value>
+  </data>
+  <data name="StructureSpineItemNotInManifest" xml:space="preserve">
+    <value>The spine names the item “{0}”, which the manifest does not list.</value>
+  </data>
+  <data name="StructureSpineItemRepeated" xml:space="preserve">
+    <value>The spine lists {0} more than once.</value>
+  </data>
+  <data name="StructureSpineItemNotADocument" xml:space="preserve">
+    <value>The spine item {0} is not a readable XHTML document.</value>
+  </data>
 </root>

@@ -192,6 +192,8 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<InspectionSource?> ComparisonDetailsAsync( Window owner, ComparisonDetails report ) => new ComparisonDetailsDialog( report ).ShowDialog<InspectionSource?>( owner );
 
+    public Task<StructureOverviewChoice?> StructureOverviewAsync( Window owner, StructureOverviewRequest request ) => new StructureOverviewDialog( request ).ShowDialog<StructureOverviewChoice?>( owner );
+
     public Task<string?> PublicationReadinessAsync( Window owner, PublicationReadiness readiness ) => new PublicationReadinessDialog( readiness ).ShowDialog<string?>( owner );
 
     public Task<bool> PrintPreflightAsync( Window owner, PrintPreflightReport report ) => new PrintPreflightDialog( report ).ShowDialog<bool>( owner );

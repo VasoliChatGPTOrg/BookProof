@@ -10656,4 +10656,52 @@ Predlog: {4}</value>
   <data name="PublicationFindingValidationAwaitsDrafts" xml:space="preserve">
     <value>rezultati opisuju potvrđenu reviziju, a ne izmenjene nacrte: {0}</value>
   </data>
+  <data name="StructureOverviewCommandTitle" xml:space="preserve">
+    <value>Pregled strukture</value>
+  </data>
+  <data name="StructureOverviewHelp" xml:space="preserve">
+    <value>Sadržaj, redosled čitanja i manifest revizije. Izbor čvora bira čvorove u drugim listama koji vode do iste datoteke; neispravna veza je navedena na svom čvoru. Ovde se ništa ne menja.</value>
+  </data>
+  <data name="StructureOverviewSummary" xml:space="preserve">
+    <value>Stavke sadržaja: {0}; stavke redosleda čitanja: {1}; stavke manifesta: {2}; neispravne veze: {3}.</value>
+  </data>
+  <data name="StructureOverviewContents" xml:space="preserve">
+    <value>Sadržaj</value>
+  </data>
+  <data name="StructureOverviewSpine" xml:space="preserve">
+    <value>Redosled čitanja (spine)</value>
+  </data>
+  <data name="StructureOverviewManifest" xml:space="preserve">
+    <value>Manifest</value>
+  </data>
+  <data name="StructureOverviewContentsRow" xml:space="preserve">
+    <value>{0}{1} → {2}</value>
+  </data>
+  <data name="StructureOverviewSpineRow" xml:space="preserve">
+    <value>{0}. {1}</value>
+  </data>
+  <data name="StructureOverviewManifestRow" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="StructureOverviewProblemRow" xml:space="preserve">
+    <value>{0} — problem: {1}</value>
+  </data>
+  <data name="StructureOverviewLinked" xml:space="preserve">
+    <value>{0} — povezani čvorovi: sadržaj {1}, redosled čitanja {2}, manifest {3}.</value>
+  </data>
+  <data name="StructureOverviewEmpty" xml:space="preserve">
+    <value>Revizija nema čvorove strukture.</value>
+  </data>
+  <data name="StructureOverviewGoTo" xml:space="preserve">
+    <value>Idi na</value>
+  </data>
+  <data name="StructureOverviewEditManifest" xml:space="preserve">
+    <value>Uredi manifest</value>
+  </data>
+  <data name="StructureOverviewOpened" xml:space="preserve">
+    <value>Otvoreno {0} iz pregleda strukture.</value>
+  </data>
+  <data name="StructureOverviewContextChanged" xml:space="preserve">
+    <value>Knjiga je promenjena dok je pregled strukture bio otvoren; ništa nije otvoreno.</value>
+  </data>
 </root>

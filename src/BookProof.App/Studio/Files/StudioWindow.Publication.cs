@@ -4,8 +4,8 @@ public sealed partial class StudioWindow
 {
     private const string PublicationReadinessCommand = "publication-readiness";
 
-    /// <summary>The command the publication dashboard was closed with, running after the dashboard's own; tests wait for it.</summary>
-    internal Task PublicationFollowUpTask { get; private set; } = Task.CompletedTask;
+    /// <summary>The command a dashboard or overview was closed with, running after that dialog's own command; tests wait for it.</summary>
+    internal Task FollowUpCommandTask { get; private set; } = Task.CompletedTask;
 
     /// <summary>The readiness of the committed revision with the validation state of the live session.</summary>
     internal PublicationReadiness ReadPublicationReadiness() => PublicationReadiness.Read( Session.Project.After, _analysis.StateFor( Session ), Session.Project.Profile );
@@ -21,7 +21,7 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = UiText.Format( UiText.PublicationReadinessShown, PublicationReadinessText.Summary( readiness ) );
         if ( await Dialogs.PublicationReadinessAsync( this, readiness ) is { } command && !_closed )
         {
-            PublicationFollowUpTask = RunAfterCurrentCommandAsync( command );
+            FollowUpCommandTask = RunAfterCurrentCommandAsync( command );
         }
     }
 

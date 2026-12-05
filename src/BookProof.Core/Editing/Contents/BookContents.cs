@@ -33,18 +33,10 @@ public static partial class BookContents
 
     private static ImmutableArray<ContentsEntry> FromNavigation( Book book )
     {
-        if ( TableOfContents.NavigationPath( book ) is not { } navigation )
+        // A navigation document without a table of contents leaves the headings to speak.
+        if ( TableOfContents.TryRead( book ) is not { } form )
             return [];
-        TocForm form;
-        try
-        {
-            form = TableOfContents.Read( book );
-        }
-        catch ( InvalidDataException )
-        {
-            // A navigation document without a table of contents leaves the headings to speak.
-            return [];
-        }
+        var navigation = form.NavigationPath;
 
         return [ .. form.Entries
             .Where( entry => !Book.IsRemote( entry.Href ) )

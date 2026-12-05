@@ -279,6 +279,10 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     internal Func<ReviewBatchRequest, Task<bool>>? ReviewBatch { get; set; }
 
+    internal Func<StructureOverviewRequest, Task<StructureOverviewChoice?>>? StructureOverview { get; set; }
+
+    public Task<StructureOverviewChoice?> StructureOverviewAsync( Window owner, StructureOverviewRequest request ) => StructureOverview?.Invoke( request ) ?? _native.StructureOverviewAsync( owner, request );
+
     internal Func<PublicationReadiness, Task<string?>>? PublicationReadiness { get; set; }
 
     public Task<string?> PublicationReadinessAsync( Window owner, PublicationReadiness readiness ) => PublicationReadiness?.Invoke( readiness ) ?? _native.PublicationReadinessAsync( owner, readiness );

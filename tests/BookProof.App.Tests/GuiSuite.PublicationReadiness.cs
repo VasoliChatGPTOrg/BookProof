@@ -21,7 +21,7 @@ internal sealed partial class GuiSuite
         {
             answer = command;
             Execute( studio, "publication-readiness" );
-            Pump( studio.PublicationFollowUpTask );
+            Pump( studio.FollowUpCommandTask );
         }
 
         // Without a revision the one check is the blocking one, and the dashboard still opens to say so.

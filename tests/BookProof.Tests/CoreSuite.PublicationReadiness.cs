@@ -43,7 +43,7 @@ internal sealed partial class CoreSuite
             async () =>
         {
             var book = await PublicationBook( Complete, cover: true, navigation: true );
-            var before = book.Resources.ToDictionary( resource => resource.Key, resource => resource.Value );
+            var before = ResourceBytes( book );
             var ready = PublicationReadiness.Read( book, State( clean ), profile );
 
             Check( ready is { CanExport: true, Blocking: 0, Attention: 0 } && ready.Checks.Select( check => check.Kind ).SequenceEqual( Enum.GetValues<PublicationCheckKind>() ),
@@ -51,8 +51,7 @@ internal sealed partial class CoreSuite
             Check( ready[ PublicationCheckKind.Title ].Value == "Zapisi" && ready[ PublicationCheckKind.Language ].Value == "sr" && ready[ PublicationCheckKind.Identifier ].Value == "urn:isbn:9780000000002"
                 && ready[ PublicationCheckKind.Creator ].Value == "Ana Anić" && ready[ PublicationCheckKind.Cover ].Value == "cover.svg" && ready[ PublicationCheckKind.Format ].Value == "publication.epub",
                 "The dashboard does not state the values it found" );
-            Check( before.Count == book.Resources.Count && before.All( resource => resource.Value.SequenceEqual( book.Resources[ resource.Key ] ) ),
-                "Reading the readiness changed the book" );
+            Check( SameResources( book, before ), "Reading the readiness changed the book" );
 
             var bare = PublicationReadiness.Read( await PublicationBook( "<dc:title>  </dc:title><dc:language>sr</dc:language>", cover: false, navigation: false ), State( clean ), profile );
             PublicationCheckKind[] missing = [ PublicationCheckKind.Title, PublicationCheckKind.Identifier, PublicationCheckKind.Creator, PublicationCheckKind.Cover, PublicationCheckKind.Contents ];

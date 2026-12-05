@@ -85,9 +85,7 @@ internal sealed partial class GuiSuite
         classes.SelectedIndex = offered.Classes.ToList().FindIndex( entry => entry.ClassName == "ghost" );
         Check( rules.ItemCount == 0 && !open.IsEnabled && go.IsEnabled && Find<TextBlock>( dialog, "StyleInventoryNote" ).Text!.Contains( UiText.StyleInventoryNoRules, StringComparison.Ordinal ),
             "An undefined class does not say that no stylesheet defines it" );
-        dialog.Close();
-
-        Check( buffer.Draft == draft && buffer.Modified && Preserved( studio.Session.Project.After!, baseline ) && studio.Session.HistoryCount == undoDepth, "The class inventory changed the book, the draft or the history" );
-        studio.CloseTestSession();
+        Check( studio.Session.HistoryCount == undoDepth, "The class inventory changed the history" );
+        CloseKeepingDraft( studio, dialog, buffer, draft, baseline, "The class inventory changed the book or the draft" );
     } );
 }

@@ -47,10 +47,53 @@ lists them under "Open points" / "Not done"):
 | #466 Style catalog | `833969a` | Class inventory added; stylesheet drafts are not inventoried. |
 | #465 Publication dashboard | `3145f88` | Dialog only; no ribbon placement, no dashboard pane in the Publishing workspace. |
 
-**C. In progress, not to be closed:** #463 Structure surface (Core `BookStructure` and a structure overview dialog are
-being written; not committed at the time of this list).
+**C. Implemented in part after the list was first written:** #463 Structure surface — read-only overview (Core
+`BookStructure` and the structure overview dialog); belongs to group B: the editing operations and a docked pane remain.
 
 **Labels to release if nobody continues:** `runner: fable` is on all issues above; #578 and #579 were released earlier.
+
+## 2026-12-05 — #463 Structure: linked contents, spine and manifest overview
+
+State: a read-only overview slice implemented and verified locally; **not closed** (no CI run; a person approves the
+dialog; the points below are open). #463 labelled `runner: fable`.
+
+What already existed and was not rebuilt: the Contents pane, the Resources explorer with spine order commands
+(`file-move-up`, `file-move-down`), the contents editor (`toc`, `generate-toc`), the manifest editor (`edit-manifest`),
+the DOM structure panel and the resource inspection.
+
+What this adds:
+
+- Core `BookStructure` (`src/BookProof.Core/Editing/Structure/`): `Read( book )` returns the table of contents, the
+  spine and the manifest as three lists of `StructureNode` in their own order. A node has a stable identifier
+  (`manifest:<id>`, `spine:<idref>` with `#n` for a repeated item, `toc:<href>` with `#n` for a repeated target,
+  `file:<path>` for a file the manifest does not name), the file and anchor it leads to, and the problem of its own
+  reference: an unknown, repeated, missing or non-document spine item, a manifest item without its file, a file the
+  manifest does not list, and for contents entries the problem the contents editor already states (`TableOfContents.Rows`).
+  `Linked( node )` gives the nodes of the other structures that lead to the same file; `Find( kind, path )` the node of
+  the active document. It reads the committed book and changes nothing.
+- `TableOfContents.TryRead` now owns "the table of contents, if the book has one"; `BookContents` uses it (behaviour
+  unchanged, its checks pass).
+- App: command `structure-overview` ("Structure overview", EPUB category of the command catalog) opens
+  `StructureOverviewDialog` on the active document: three lists side by side, one selection followed across them, the
+  problem of the chosen node, Go to (opens the document, at the anchor when the reference is sound), and "Edit the
+  table of contents" / "Edit manifest", which run the existing commands after the overview closed. A node is opened
+  only while the book it was read from is still the revision.
+
+Tests: `CoreSuite.BookStructure.cs` (order, anchors, depth, every kind of broken reference, links across structures,
+identifiers after a spine reorder, book unchanged) and `GuiSuite.StructureOverview.cs` (request from the open revision,
+opening contents and spine nodes, missing anchor and missing file, hand-over to the manifest editor, selection followed
+in the native dialog, draft and book preserved). Capture `structure-overview-dialog.png` inspected twice: problem rows
+were clipped in the first capture; rows now wrap inside their column.
+
+Open points:
+
+- No ribbon button (same reason as #465: the V17 ribbon geometry is fixed; placement is a design decision).
+- Read-only: reorder, split, merge, rename and reparent stay with the existing commands; none was added. The acceptance
+  tests "move across chapters, save/reopen, Undo" belong to those operations and are not covered by this slice.
+- DOM nodes are not a fourth list; Go to opens the document, where the existing DOM structure panel follows.
+- The overview reads the committed revision and is refused while the package has a draft (the Metadata rule); a
+  navigation draft is not reflected.
+- It is a modal dialog, not a docked pane of the Structure workspace, and it does not refresh after a follow-up command.
 
 ## 2026-12-05 — #465 Publication dashboard and export readiness
 

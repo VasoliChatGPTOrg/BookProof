@@ -2267,4 +2267,19 @@ POSLE
   <data name="ThePrintReportMustUseADifferentPath" xml:space="preserve">
     <value>Izveštaj o štampi mora da se sačuva u datoteku različitu od otvorene knjige ili izvora.</value>
   </data>
+  <data name="StructureFileNotInManifest" xml:space="preserve">
+    <value>Manifest ne navodi ovu datoteku.</value>
+  </data>
+  <data name="StructureFileMissing" xml:space="preserve">
+    <value>Datoteka {0} nije u knjizi.</value>
+  </data>
+  <data name="StructureSpineItemNotInManifest" xml:space="preserve">
+    <value>Redosled čitanja navodi stavku „{0}“ koju manifest ne sadrži.</value>
+  </data>
+  <data name="StructureSpineItemRepeated" xml:space="preserve">
+    <value>Redosled čitanja navodi {0} više puta.</value>
+  </data>
+  <data name="StructureSpineItemNotADocument" xml:space="preserve">
+    <value>Stavka redosleda čitanja {0} nije čitljiv XHTML dokument.</value>
+  </data>
 </root>

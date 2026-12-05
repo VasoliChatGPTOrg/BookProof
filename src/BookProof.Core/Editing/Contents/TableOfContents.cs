@@ -67,6 +67,21 @@ public static partial class TableOfContents
         return new( path, source, [ .. entries.Select( ( entry, index ) => new TocEntry( entry.Label, entry.Href, entry.Level, index ) ) ] );
     }
 
+    /// <summary>The table of contents, or null when the book has no navigation document or that document has no toc list.</summary>
+    internal static TocForm? TryRead( Book book )
+    {
+        if ( NavigationPath( book ) is null )
+            return null;
+        try
+        {
+            return Read( book );
+        }
+        catch ( InvalidDataException )
+        {
+            return null;
+        }
+    }
+
     /// <summary>The entries of the toc list in the source of a navigation document, or none when it has no such list.</summary>
     internal static ImmutableArray<TocEntry> ReadEntries( string source )
     {

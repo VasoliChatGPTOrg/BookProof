@@ -199,6 +199,7 @@ internal sealed partial class GuiSuite : IDisposable
         StylesPanelChecks();
         StyleInventoryChecks();
         PublicationReadinessChecks();
+        StructureOverviewChecks();
         BreakChecks();
         SkippedChangeChecks();
         SourceRemovalChecks();
@@ -294,6 +295,14 @@ internal sealed partial class GuiSuite : IDisposable
         {
             Pump( studio.ExecuteAsync( command ) );
         }
+    }
+
+    /// <summary>Closes a read-only dialog and its session after checking that the draft and the committed book are what they were.</summary>
+    private static void CloseKeepingDraft( StudioWindow studio, Window dialog, SourceBuffer buffer, string draft, Dictionary<string, byte[]> baseline, string message )
+    {
+        dialog.Close();
+        Check( buffer.Draft == draft && buffer.Modified && Preserved( studio.Session.Project.After!, baseline ), message );
+        studio.CloseTestSession();
     }
 
     private static T Find<T>( Control owner, string name ) where T : Control => owner.FindControl<T>( name ) ?? throw new CheckFailedException( "Missing control " + name );
@@ -441,13 +450,19 @@ internal sealed partial class GuiSuite : IDisposable
         AppendPackageElement( book, "spine", "itemref", ( "idref", id ) );
     }
 
+    /// <summary>Replaces the navigation document of the sample and reloads the book from its exported bytes.</summary>
+    private static async Task<Book> WithNavigationAsync( Book book, string navigation )
+    {
+        book.Resources[ "nav.xhtml" ] = [ .. System.Text.Encoding.UTF8.GetBytes( navigation ) ];
+        return await Book.LoadBytesAsync( book.Name, await book.ExportBytesAsync() );
+    }
+
     Book NavigationBook() => Task.Run( async () =>
     {
         var book = await Book.LoadAsync( Path.Combine( _repositoryRoot, "samples/revision.epub" ) );
         var paragraphs = string.Join( "\n", Enumerable.Range( 0, 45 ).Select( i => $"<p>Paragraph {i}: Enough text to place the target beyond the initial viewport.</p>" ) );
         AddSpineDocument( book, "second", "second.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Navigation</title></head><body>\n<h1 id='start'>Shared title</h1>\n" + paragraphs + "\n<h2 id='target-heading'>Shared title</h2>\n<p id='target-paragraph'>Target <span id='inline-anchor'>inline anchor</span>.</p></body></html>" );
-        book.Resources[ "nav.xhtml" ] = [ .. System.Text.Encoding.UTF8.GetBytes( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Contents</title></head><body><h1 id='toc-heading'>Contents</h1><nav id='contents'><ol><li><a href='second.xhtml#target-heading'>Second chapter</a></li></ol></nav></body></html>" ) ];
-        return await Book.LoadBytesAsync( book.Name, await book.ExportBytesAsync() );
+        return await WithNavigationAsync( book, "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Contents</title></head><body><h1 id='toc-heading'>Contents</h1><nav id='contents'><ol><li><a href='second.xhtml#target-heading'>Second chapter</a></li></ol></nav></body></html>" );
     } ).GetAwaiter().GetResult();
 
     static void PumpPosition( StudioWindow studio )
