@@ -23,7 +23,7 @@ public sealed record TextTransformRuleSummary( string RuleId, string Name, int M
 /// The immutable result of a dry run. Any subset of its changes can be accepted, provided each accepted change comes
 /// with the earlier changes it reads; accepting writes exactly those changes into copies of the previewed sources.
 /// </summary>
-public sealed class TextTransformPreview
+public sealed class TextTransformPreview : ITransformPreview
 {
     /// <summary>Where a change lies: its resource, the rule's place among the enabled rules, and its first and last characters.</summary>
     internal sealed record Step( int Resource, int Stage, TransformedSource.Origin First, TransformedSource.Origin Last );
@@ -32,6 +32,8 @@ public sealed class TextTransformPreview
     private readonly ImmutableArray<string> _written;
 
     internal EditingSession? Owner { get; }
+
+    EditingSession? ITransformPreview.Owner => Owner;
 
     public TransformRuleSet Rules { get; }
     public ImmutableArray<TextTransformResource> Resources { get; }
@@ -88,22 +90,7 @@ public sealed class TextTransformPreview
     /// <exception cref="BookOperationRefusedException">An accepted change reads text that a change left out writes.</exception>
     public ImmutableArray<SourceFileTransformation> Accept( IEnumerable<int> numbers, CancellationToken ct = default )
     {
-        ArgumentNullException.ThrowIfNull( numbers );
-        var accepted = new bool[ Findings.Length ];
-        foreach ( var number in numbers )
-        {
-            ArgumentOutOfRangeException.ThrowIfLessThan( number, 1, nameof( numbers ) );
-            ArgumentOutOfRangeException.ThrowIfGreaterThan( number, Findings.Length, nameof( numbers ) );
-            accepted[ number - 1 ] = true;
-        }
-
-        foreach ( var finding in Findings.Where( finding => accepted[ finding.Number - 1 ] ) )
-        {
-            if ( finding.DependsOn.FirstOrDefault( earlier => !accepted[ earlier - 1 ] ) is var missing and > 0 )
-            {
-                throw new BookOperationRefusedException( ErrorText.Format( ErrorText.TransformChangeNeedsEarlierChange, finding.Number, missing ) );
-            }
-        }
+        var accepted = TransformPipeline.Accepted( numbers, Findings.Length, number => Findings[ number - 1 ].DependsOn, ErrorText.TransformChangeNeedsEarlierChange );
 
         var changes = Enumerable.Range( 0, Resources.Length ).Select( _ => new List<int>() ).ToArray();
         for ( var change = 0; change < _steps.Length; change ++ )

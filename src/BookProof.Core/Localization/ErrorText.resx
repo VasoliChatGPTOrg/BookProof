@@ -2147,4 +2147,22 @@ AFTER
   <data name="NoFontHasAGlyphForACharacter" xml:space="preserve">
     <value>No font has a glyph for “{0}” (U+{1}); the page shows an empty box in its place.</value>
   </data>
+  <data name="CssRuleNeedsSelector" xml:space="preserve">
+    <value>Rule “{0}” has no selector.</value>
+  </data>
+  <data name="CssRuleSelectsNoElement" xml:space="preserve">
+    <value>Rule “{0}” selects a pseudo-element, which has no style attribute to change.</value>
+  </data>
+  <data name="CssRuleSelectorNotValid" xml:space="preserve">
+    <value>Rule “{0}” has a selector that cannot be read: {1}</value>
+  </data>
+  <data name="CssRuleNeedsOperation" xml:space="preserve">
+    <value>Rule “{0}” has no style operation.</value>
+  </data>
+  <data name="CssRuleOperationNotValid" xml:space="preserve">
+    <value>Rule “{0}” has an operation on “{1}” that cannot run: a property name is not valid, or a value is empty, unbalanced, remote or executable.</value>
+  </data>
+  <data name="CssRuleChangeNeedsEarlierChange" xml:space="preserve">
+    <value>Style change {0} builds on change {1}, which is not accepted.</value>
+  </data>
 </root>

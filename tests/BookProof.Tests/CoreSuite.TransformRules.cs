@@ -364,8 +364,7 @@ internal sealed partial class CoreSuite
             Check( preview.Findings.Select( finding => finding.Path ).SequenceEqual( [ "a.xhtml", "b.xhtml", "b.xhtml" ] ) && preview.Resources[ 1 ].Before == draft
                 && preview.Resources[ 1 ].After.Contains( "Beta — two — three", StringComparison.Ordinal ),
                 "The preview did not read the valid draft" );
-            Check( SameResources( original, session.Project.Before!.Resources.Snapshot() ) && SameResources( revision, session.Project.After!.Resources.Snapshot() ),
-                "The preview changed a resource" );
+            Check( SameBooks( session, original, revision ), "The preview changed a resource" );
             Check( buffer.Draft == draft && buffer.Modified && session.ChangeVersion == version && !session.CanUndo, "The preview changed a draft or the history" );
 
             var invalid = ReplaceRevisionDraftText( session, "a.xhtml", "</html>", "</html><broken>" );
@@ -493,6 +492,10 @@ internal sealed partial class CoreSuite
     /// <summary>Whether two snapshots of a book's resources hold the same paths with the same bytes.</summary>
     private static bool SameResources( IReadOnlyDictionary<string, ImmutableArray<byte>> before, IReadOnlyDictionary<string, ImmutableArray<byte>> after ) =>
         before.Count == after.Count && before.All( entry => after.TryGetValue( entry.Key, out var bytes ) && bytes.AsSpan().SequenceEqual( entry.Value.AsSpan() ) );
+
+    /// <summary>Whether both books of a session still hold exactly the resource bytes captured earlier.</summary>
+    private static bool SameBooks( EditingSession session, IReadOnlyDictionary<string, ImmutableArray<byte>> original, IReadOnlyDictionary<string, ImmutableArray<byte>> revision ) =>
+        SameResources( original, session.Project.Before!.Resources.Snapshot() ) && SameResources( revision, session.Project.After!.Resources.Snapshot() );
 
     /// <summary>One rule that writes each double hyphen as an em dash.</summary>
     private static TransformRuleSet DashRules() => new( [ LiteralRule( "--", "—" ) ] );

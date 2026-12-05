@@ -290,7 +290,7 @@ public static class SourceNavigation
         }
     }
 
-    private static int SkipWhiteSpace( string source, int index, int end )
+    internal static int SkipWhiteSpace( string source, int index, int end )
     {
         while ( index < end && char.IsWhiteSpace( source[ index ] ) )
         {

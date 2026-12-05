@@ -48,6 +48,13 @@ public static class TransformRuleFile
     /// <exception cref="InvalidDataException">The file is not a usable transform rules file.</exception>
     public static TransformRuleSet Parse( string json )
     {
+        return Read( json, TextRuleKind, root => new TransformRuleSet( ( root.Deserialize( TransformRuleFileJson.Default.TransformRuleFileContent )
+            ?? throw new InvalidDataException( ErrorText.TheTransformRulesFileCannotBeRead ) ).Rules.Select( Rule ) ) );
+    }
+
+    /// <summary>Reads a rules file whose rules are all of one kind, under the limits and refusals every kind of rules file shares.</summary>
+    internal static TRules Read<TRules>( string json, string kind, Func<JsonElement, TRules> read )
+    {
         ArgumentNullException.ThrowIfNull( json );
         if ( json.Length > MaximumCharacters )
         {
@@ -57,10 +64,8 @@ public static class TransformRuleFile
         try
         {
             using var parsed = JsonDocument.Parse( json );
-            RequireSupported( parsed.RootElement );
-            var content = parsed.RootElement.Deserialize( TransformRuleFileJson.Default.TransformRuleFileContent )
-                ?? throw new InvalidDataException( ErrorText.TheTransformRulesFileCannotBeRead );
-            return new( content.Rules.Select( Rule ) );
+            RequireSupported( parsed.RootElement, kind );
+            return read( parsed.RootElement );
         }
         catch ( JsonException error )
         {
@@ -68,8 +73,8 @@ public static class TransformRuleFile
         }
     }
 
-    /// <summary>Refuses a foreign file, a version this application does not read and a kind of rule it does not know, before any rule is read.</summary>
-    private static void RequireSupported( JsonElement root )
+    /// <summary>Refuses a foreign file, a version this application does not read and a kind of rule the reader does not hold, before any rule is read.</summary>
+    private static void RequireSupported( JsonElement root, string expectedKind )
     {
         if ( root.ValueKind != JsonValueKind.Object || !root.TryGetProperty( FormatMember, out var format ) || format.ValueKind != JsonValueKind.String
             || format.GetString() != FormatName || !root.TryGetProperty( VersionMember, out var version ) || version.ValueKind != JsonValueKind.Number
@@ -86,7 +91,7 @@ public static class TransformRuleFile
         foreach ( var rule in rules.EnumerateArray() )
         {
             if ( rule.ValueKind == JsonValueKind.Object && rule.TryGetProperty( KindMember, out var kind ) && kind.ValueKind == JsonValueKind.String
-                && kind.GetString() is { } name && name != TextRuleKind )
+                && kind.GetString() is { } name && name != expectedKind )
             {
                 throw new InvalidDataException( ErrorText.Format( ErrorText.UnsupportedTransformRuleKind, name ) );
             }
@@ -125,11 +130,12 @@ public static class TransformRuleFile
 }
 
 /// <summary>
-/// The transform rules file's JSON, generated at build time: indented, with camel-case member and enum names. Every member
+/// The JSON of transform rules files of every kind, generated at build time: indented, with camel-case member and enum names. Every member
 /// must be present and non-null, and a member the format does not define refuses the file.
 /// </summary>
 [ JsonSourceGenerationOptions( WriteIndented = true, PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase, RespectNullableAnnotations = true,
     RespectRequiredConstructorParameters = true, UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
-    Converters = [ typeof( CamelCaseEnumConverter<TextMatchKind> ), typeof( CamelCaseEnumConverter<TransformScopeKind> ) ] ) ]
+    Converters = [ typeof( CamelCaseEnumConverter<TextMatchKind> ), typeof( CamelCaseEnumConverter<TransformScopeKind> ), typeof( CamelCaseEnumConverter<CssStyleOperationKind> ) ] ) ]
 [ JsonSerializable( typeof( TransformRuleFileContent ) ) ]
+[ JsonSerializable( typeof( CssTransformRuleFileContent ) ) ]
 internal sealed partial class TransformRuleFileJson : JsonSerializerContext;

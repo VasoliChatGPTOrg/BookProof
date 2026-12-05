@@ -2147,4 +2147,22 @@ POSLE
   <data name="NoFontHasAGlyphForACharacter" xml:space="preserve">
     <value>Nijedan font nema glif za „{0}” (U+{1}); na stranici se umesto njega vidi prazan pravougaonik.</value>
   </data>
+  <data name="CssRuleNeedsSelector" xml:space="preserve">
+    <value>Pravilo „{0}” nema selektor.</value>
+  </data>
+  <data name="CssRuleSelectsNoElement" xml:space="preserve">
+    <value>Pravilo „{0}” bira pseudoelement, koji nema atribut stila za izmenu.</value>
+  </data>
+  <data name="CssRuleSelectorNotValid" xml:space="preserve">
+    <value>Selektor pravila „{0}” ne može da se pročita: {1}</value>
+  </data>
+  <data name="CssRuleNeedsOperation" xml:space="preserve">
+    <value>Pravilo „{0}” nema operaciju nad stilom.</value>
+  </data>
+  <data name="CssRuleOperationNotValid" xml:space="preserve">
+    <value>Pravilo „{0}” ima operaciju nad „{1}” koja ne može da se izvrši: ime svojstva nije ispravno, ili je vrednost prazna, nezatvorena, udaljena ili izvršna.</value>
+  </data>
+  <data name="CssRuleChangeNeedsEarlierChange" xml:space="preserve">
+    <value>Izmena stila {0} se oslanja na izmenu {1}, koja nije prihvaćena.</value>
+  </data>
 </root>

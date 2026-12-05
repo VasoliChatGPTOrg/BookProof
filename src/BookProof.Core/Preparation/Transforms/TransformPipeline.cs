@@ -6,6 +6,17 @@ namespace Vipl.BookProof.Core;
 /// <summary>A resource a transform pipeline reads: its book-relative path and its current XHTML source.</summary>
 public sealed record TransformSource( string Path, string Source );
 
+/// <summary>A dry run of transform rules of any kind whose accepted changes the session that made it can write.</summary>
+internal interface ITransformPreview
+{
+    /// <summary>The session whose revision the preview read, or null for a preview of loose sources.</summary>
+    EditingSession? Owner { get; }
+
+    ImmutableArray<SourceFileTransformation> AcceptAll( CancellationToken ct = default );
+
+    ImmutableArray<SourceFileTransformation> Accept( IEnumerable<int> numbers, CancellationToken ct = default );
+}
+
 /// <summary>
 /// Runs ordered transform rules as a dry run over copies of the given sources. Each enabled rule reads what the rules
 /// before it wrote, so a later rule sees an earlier one's output, and each change is listed with its range in the
@@ -26,10 +37,9 @@ public static class TransformPipeline
     public static TextTransformPreview Preview( TransformRuleSet rules, IReadOnlyList<TransformSource> documents, CancellationToken ct = default )
         => Run( rules, documents, null, ct );
 
-    /// <param name="owner">The session whose revision the documents come from; only it may apply the preview.</param>
-    internal static TextTransformPreview Run( TransformRuleSet rules, IReadOnlyList<TransformSource> documents, EditingSession? owner, CancellationToken ct )
+    /// <summary>The documents of a dry run and their paths; every kind of rule reads documents that each have their own path.</summary>
+    internal static ( ImmutableArray<TransformSource> Sources, HashSet<string> Paths ) Sources( IReadOnlyList<TransformSource> documents )
     {
-        ArgumentNullException.ThrowIfNull( rules );
         ArgumentNullException.ThrowIfNull( documents );
         ImmutableArray<TransformSource> sources = [ .. documents ];
         var paths = sources.Select( document => document.Path ).ToHashSet( StringComparer.Ordinal );
@@ -38,16 +48,56 @@ public static class TransformPipeline
             throw new ArgumentException( "Each document needs its own path.", nameof( documents ) );
         }
 
+        return ( sources, paths );
+    }
+
+    /// <summary>Refuses a rule that lists a path which is not among the documents of the dry run.</summary>
+    internal static void RequireListedDocuments( string rule, TransformScope scope, HashSet<string> paths )
+    {
+        if ( scope.Paths.FirstOrDefault( path => !paths.Contains( path ) ) is { } missing )
+        {
+            throw new BookOperationRefusedException( ErrorText.Format( ErrorText.TransformRuleResourceNotContent, rule, missing ) );
+        }
+    }
+
+    /// <summary>
+    /// Which changes of a preview a list of numbers accepts. A number outside the preview is a caller's error, and an
+    /// accepted change that reads a change left out is refused with the message both kinds of preview name it by.
+    /// </summary>
+    internal static bool[] Accepted( IEnumerable<int> numbers, int count, Func<int, ImmutableArray<int>> dependsOn, string needsEarlierChange )
+    {
+        ArgumentNullException.ThrowIfNull( numbers );
+        var accepted = new bool[ count ];
+        foreach ( var number in numbers )
+        {
+            ArgumentOutOfRangeException.ThrowIfLessThan( number, 1, nameof( numbers ) );
+            ArgumentOutOfRangeException.ThrowIfGreaterThan( number, count, nameof( numbers ) );
+            accepted[ number - 1 ] = true;
+        }
+
+        for ( var number = 1; number <= count; number ++ )
+        {
+            if ( accepted[ number - 1 ] && dependsOn( number ).FirstOrDefault( earlier => !accepted[ earlier - 1 ] ) is var missing and > 0 )
+            {
+                throw new BookOperationRefusedException( ErrorText.Format( needsEarlierChange, number, missing ) );
+            }
+        }
+
+        return accepted;
+    }
+
+    /// <param name="owner">The session whose revision the documents come from; only it may apply the preview.</param>
+    internal static TextTransformPreview Run( TransformRuleSet rules, IReadOnlyList<TransformSource> documents, EditingSession? owner, CancellationToken ct )
+    {
+        ArgumentNullException.ThrowIfNull( rules );
+        var ( sources, paths ) = Sources( documents );
         var matchers = rules.Rules
             .Where( rule => rule.Enabled )
             .Select( TextRuleMatcher.Compile )
             .ToArray();
         foreach ( var rule in matchers.Select( matcher => matcher.Rule ) )
         {
-            if ( rule.Scope.Paths.FirstOrDefault( path => !paths.Contains( path ) ) is { } missing )
-            {
-                throw new BookOperationRefusedException( ErrorText.Format( ErrorText.TransformRuleResourceNotContent, rule.Name, missing ) );
-            }
+            RequireListedDocuments( rule.Name, rule.Scope, paths );
         }
 
         var run = new TransformRun( sources );

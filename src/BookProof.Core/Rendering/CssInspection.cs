@@ -55,6 +55,19 @@ public static class CssInspection
         return [ .. properties.Values ];
     }
 
+    /// <summary>
+    /// A lookup of the stylesheet declaration that wins for one property of one element of the document, leaving the
+    /// element's own style attribute and inherited values out; the stylesheets are read once for the whole lookup.
+    /// </summary>
+    internal static Func<IElement, string, CssDeclaration?> StylesheetCascade( DesignDocument model, string documentPath )
+    {
+        var rules = Rules( model, documentPath );
+        return ( element, property ) => Winners( Candidates( rules, element, documentPath, model )
+                .Where( candidate => !candidate.Inline && InlineStyle.SameProperty( candidate.Declaration.Property, property ) ) )
+            .Select( winner => winner.Declarations[ 0 ] )
+            .FirstOrDefault();
+    }
+
     /// <summary>An element's tag with its ID and classes, as Structure shows it.</summary>
     public static string Label( IElement element )
     {
