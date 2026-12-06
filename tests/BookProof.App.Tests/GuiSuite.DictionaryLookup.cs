@@ -39,6 +39,8 @@ internal sealed partial class GuiSuite
     // missing/ambiguous word, RTL/Serbian scripts ..., no document mutation"): the look-up command takes the word and
     // language at the caret, reads only the dictionaries the user imported, shows every article with its dictionary,
     // states a missing word, a missing dictionary and an unreadable dictionary, and changes neither book nor draft.
+    // ("Optional explicit online lookup with no automatic text transmission"; "Test ... privacy"): the word's online
+    // page is opened only by the explicit request.
     private void DictionaryLookupChecks() => Test( "Looking a word up reads the imported dictionaries of the caret's language, shows articles with attribution and states missing words and dictionaries without changing the book",
         () =>
     {
@@ -136,6 +138,14 @@ internal sealed partial class GuiSuite
         Find<ListBox>( dialog, "DictionaryLookupDictionaries" ).SelectedIndex = 0;
         Check( remove.IsEnabled, "A chosen dictionary cannot be removed" );
 
+        // #440 "Optional explicit online lookup with no automatic text transmission": the online page is offered only for
+        // a word, and looking words up above opened nothing.
+        var online = Find<Button>( dialog, "DictionaryLookupOnline" );
+        Check( online.IsEnabled && Equals( ToolTip.GetTip( online ), UiText.DictionaryLookupOnlineHelp ), "The online page is not offered for a word with its privacy note" );
+        word.Text = " ";
+        Check( !online.IsEnabled, "The online page is offered without a word" );
+        Check( studio.Links.Opened.Count == 0, "Looking words up opened an address: " + string.Join( ", ", studio.Links.Opened ) );
+
         // A dictionary whose file is gone is listed as unreadable when the application starts again; removing forgets it and deletes nothing.
         LexicalDictionaries Restarted()
         {
@@ -154,6 +164,16 @@ internal sealed partial class GuiSuite
         Check( removed is [ _, { Dictionaries.Available: [ { Info.Name: "srpski" } ] } ] && studio.Lexicon.Sources is [ { Path: var kept } ] && kept == serbian && File.Exists( english )
             && studio.GlobalStatus.Text == UiText.Format( UiText.DictionaryLookupRemoved, english ),
             "Removing a dictionary did not forget exactly that one and keep its files: " + studio.GlobalStatus.Text );
+
+        // Only the explicit request opens the word's page, in the edition of its language; the look-up then comes back.
+        static DictionaryLookupChoice Online( DictionaryLookupRequest request ) => new( DictionaryLookupAction.OpenOnline, request.Word, request.Language );
+        var sent = LookUp( "реч", null, Online );
+        Check( sent is [ { Word: "реч" }, { Word: "реч", Language: "sr" } ] && studio.Links.Opened is [ { AbsoluteUri: "https://sr.wiktionary.org/wiki/%D1%80%D0%B5%D1%87" } ]
+            && studio.GlobalStatus.Text == UiText.Format( UiText.DictionaryLookupOnlineOpened, "sr.wiktionary.org" ),
+            "The explicit online look-up did not open the word's page once: " + studio.GlobalStatus.Text );
+        studio.Links.Opens = false;
+        LookUp( "bank", null, Online );
+        Check( studio.Links.Opened.Count == 2 && studio.GlobalStatus.Text == UiText.Format( UiText.DictionaryLookupOnlineFailed, "en.wiktionary.org" ), "A browser that cannot be opened is not stated: " + studio.GlobalStatus.Text );
 
         Check( studio.Session.ChangeVersion == version, "The look-up changed the session" );
         CloseKeepingDraft( studio, dialog, buffer, draft, baseline, "The look-up changed the book or the draft" );

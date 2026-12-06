@@ -8,12 +8,12 @@ internal sealed record DictionaryLookupRequest( string Word, string? Language, L
 
 internal enum DictionaryLookupAction
 {
-    AddDictionary, RemoveDictionary
+    AddDictionary, RemoveDictionary, OpenOnline
 }
 
 /// <summary>
-/// What the look-up was closed with to change the list of dictionaries: the word and language to come back to, and
-/// the information file of the dictionary to forget.
+/// What the look-up was closed with to change the list of dictionaries or to open the word's online page: the word
+/// and language to come back to, and the information file of the dictionary to forget.
 /// </summary>
 internal sealed record DictionaryLookupChoice( DictionaryLookupAction Action, string Word, string? Language, string? Path = null );
 
@@ -112,8 +112,20 @@ internal sealed class DictionaryLookupDialog : StudioDialog
         var remove = ActionButton( "DictionaryLookupRemove", UiText.DictionaryLookupRemove,
             () => Close( Choice( DictionaryLookupAction.RemoveDictionary, ( _dictionaries.SelectedItem as DialogOption<string> )?.Value ) ) );
         remove.IsEnabled = false;
+        // The online page is opened only by this button; typing or looking a word up sends nothing.
+        var online = ActionButton( "DictionaryLookupOnline", UiText.DictionaryLookupOnline, () => Close( Choice( DictionaryLookupAction.OpenOnline ) ) );
+        ToolTip.SetTip( online, UiText.DictionaryLookupOnlineHelp );
+        void OfferOnline() => online.IsEnabled = OnlineLexicalLookup.Address( _word.Text, Language ) is not null;
+        _word.PropertyChanged += ( _, change ) =>
+        {
+            if ( change.Property == TextBox.TextProperty )
+            {
+                OfferOnline();
+            }
+        };
+        OfferOnline();
         _dictionaries.SelectionChanged += ( _, _ ) => remove.IsEnabled = _dictionaries.SelectedItem is not null;
-        Content = ChoiceForm( [ DialogTitle( UiText.DictionaryLookupCommandTitle ), WrappedText( UiText.DictionaryLookupHelp ), query, _status ], body, close, add, remove );
+        Content = ChoiceForm( [ DialogTitle( UiText.DictionaryLookupCommandTitle ), WrappedText( UiText.DictionaryLookupHelp ), query, _status ], body, close, add, remove, online );
         LookUp();
     }
 

@@ -245,6 +245,14 @@ internal sealed partial class CoreSuite
             using var cancelled = new CancellationTokenSource();
             cancelled.Cancel();
             Check( Cancelled( () => LexicalLookup.Find( all, "sat", "sr", cancelled.Token ) ), "A cancelled lookup was not stopped" );
+
+            // #440 "Optional explicit online lookup": the address carries only the word, in the edition of its language;
+            // an unusable language tag falls back to the default edition and no word gives no address.
+            Check( OnlineLexicalLookup.Address( " реч ", "sr-Cyrl" )?.AbsoluteUri == "https://sr.wiktionary.org/wiki/%D1%80%D0%B5%D1%87"
+                && OnlineLexicalLookup.Address( "river bank", null )?.AbsoluteUri == "https://en.wiktionary.org/wiki/river%20bank"
+                && OnlineLexicalLookup.Address( "a/b?c", "x.evil/" )?.AbsoluteUri == "https://en.wiktionary.org/wiki/a%2Fb%3Fc"
+                && OnlineLexicalLookup.Address( "  ", "en" ) is null && OnlineLexicalLookup.Address( null, "en" ) is null,
+                "The online address is not the escaped word in the edition of its language" );
         } ) );
     }
 }

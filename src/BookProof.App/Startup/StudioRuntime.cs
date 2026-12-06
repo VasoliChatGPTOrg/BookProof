@@ -21,6 +21,7 @@ internal sealed class StudioRuntime : IDisposable
     internal IStudioChoices Choices { get; }
     internal IStudioDialogs Dialogs { get; }
     internal IWorkspaceClipboard ClipboardService { get; }
+    internal IExternalLinks ExternalLinks { get; }
     internal StudioAppearance Appearance { get; }
     internal InterfaceLanguageSetting UiLanguage { get; }
     internal ReadingPreferenceStore Reading { get; }
@@ -52,6 +53,7 @@ internal sealed class StudioRuntime : IDisposable
         Choices = provider.GetRequiredService<IStudioChoices>();
         Dialogs = provider.GetRequiredService<IStudioDialogs>();
         ClipboardService = provider.GetRequiredService<IWorkspaceClipboard>();
+        ExternalLinks = provider.GetRequiredService<IExternalLinks>();
         Appearance = provider.GetRequiredService<StudioAppearance>();
         Reading = provider.GetRequiredService<ReadingPreferenceStore>();
         RecentFiles = provider.GetRequiredService<RecentWorkspaceFiles>();
@@ -106,6 +108,7 @@ internal sealed class StudioRuntime : IDisposable
         services.AddSingleton<IStudioChoices, StudioChoices>();
         services.AddSingleton<IStudioDialogs, StudioDialogs>();
         services.AddSingleton<IWorkspaceClipboard, WorkspaceClipboard>();
+        services.AddSingleton<IExternalLinks, ExternalLinks>();
         services.AddSingleton( _ => new StudioAppearance( StudioAppearance.DefaultSettingsPath ) );
         services.AddSingleton( _ => new InterfaceLanguageSetting( InterfaceLanguageSetting.DefaultSettingsPath ) );
         services.AddSingleton( provider => new ReadingPreferenceStore( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "reading.json" ) ) );

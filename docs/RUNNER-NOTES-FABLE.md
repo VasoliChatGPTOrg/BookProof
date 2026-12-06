@@ -26,7 +26,7 @@ only if the remaining points ("Not done" in its section) are split into their ow
 | --- | --- | --- | --- |
 | #463 Structure surface | `2c2a4b0`, `ed19c85` | Read-only overview of linked contents, spine and manifest; spine move checked against it. | Editing operations from the overview, a docked pane. |
 | #471 Regression | `266c131` | Command matrix, its CI ratchet, the refused-command check. | Most of the audit. |
-| #440 Dictionary | `08b2af5`, `5933ff5`, third slice below | StarDict reader, language-aware look-up, look-up command with dialog and imported dictionaries. | Reading popup, online look-up. |
+| #440 Dictionary | `08b2af5`, `5933ff5`, third and fourth slices below | StarDict reader, language-aware look-up, look-up command with dialog and imported dictionaries. | Anchored Reading popup, look-up on click. |
 | #467 Research layout | `8c60a4f`, second slice below | Read-only Used sources overview with citing places, search of the records, origin and identifiers of the chosen record, cited text selected on opening. | Docked Research pane, online catalog. |
 | #439 Ink | `1d9c032`, `93bf7e9`, `be021e0` | Core model; drawing and erasing on Design blocks with pen, pencil, marker and eraser tools. | Ribbon placement, custom color and width, margin canvas, touch/stylus and tablet evidence, orphan list. |
 
@@ -191,6 +191,18 @@ State: implemented and verified locally; **not closed** (no CI run; the points a
   menu beside the language command, so the clicked word is looked up without the command search.
 - Local evidence: GUI filter "Design text menu" 1 passed (the #367 check now also requires the look-up entry);
   clones 0. Not done: Reading popup, online look-up.
+
+### #440 fourth slice — explicit online look-up (2026-12-06)
+
+- `OnlineLexicalLookup.Address( word, language )` (Core) builds the word's Wiktionary page in the edition of its
+  language (escaped word; default edition for an unusable tag; null without a word). Building it sends nothing.
+- The dialog's "Open in Wiktionary" button is the only thing that opens it, through the new `IExternalLinks` service
+  (`ExternalLinks` uses the system launcher; the suite records addresses with `ScriptedLinks`). The look-up reopens
+  on the same word and the status says whether the browser opened.
+- Local evidence: Core suite 603 passed; GUI filter "Looking a word up" 1 passed (no address opened by ordinary
+  look-ups, exactly one per explicit request, failure stated); capture `dictionary-lookup-dialog.png` inspected;
+  clones 0; tests/ci 89 OK. The real system launcher was not exercised (headless container).
+- Not done: anchored Reading popup, look-up on click.
 
 ## 2026-12-05 — #471 Command matrix and the refused-command invariant
 

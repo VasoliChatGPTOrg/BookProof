@@ -15,6 +15,7 @@ internal static class ScriptedServices
         services.AddSingleton<IStudioChoices, ScriptedChoices>();
         services.AddSingleton<IStudioDialogs, ScriptedDialogs>();
         services.AddSingleton<IWorkspaceClipboard, ScriptedClipboard>();
+        services.AddSingleton<IExternalLinks, ScriptedLinks>();
         services.AddSingleton( new ZoteroConnection( Path.Combine( directory, ZoteroConnection.SettingsFileName ), () => new( new ScriptedZotero() ) ) );
         services.AddSingleton( _ => new ZoteroWebConnection( ScriptedZoteroWeb.Credentials = new(), () => new( new ScriptedZoteroWeb() ) ) );
     }
@@ -26,6 +27,9 @@ internal static class ScriptedServices
 
         /// <summary>Scripted answers to confirmation prompts.</summary>
         internal ScriptedChoices Answers => Scripted<ScriptedChoices>( studio.Choices );
+
+        /// <summary>The addresses the window asked the system to open.</summary>
+        internal ScriptedLinks Links => Scripted<ScriptedLinks>( studio.ExternalLinks );
 
         /// <summary>Scripted results of source, view, style and PDF editors.</summary>
         internal ScriptedDialogs DialogAnswers => Scripted<ScriptedDialogs>( studio.Dialogs );

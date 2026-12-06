@@ -7,11 +7,14 @@ public sealed partial class StudioWindow
 
     internal LexicalDictionaryLibrary Lexicon => _runtime.Lexicon;
 
+    internal IExternalLinks ExternalLinks => _runtime.ExternalLinks;
+
     private void RegisterDictionaryLookupCommand() => _commandRouter.Register( DictionaryLookupCommand, LookUpWordAsync, ContentSelectionUnavailable );
 
     /// <summary>
     /// Looks up the word at the caret, or the first selected word, in the imported dictionaries of its language (#440).
-    /// The look-up only reads; the dialog is shown again after a dictionary is added or removed, on the same word.
+    /// The look-up only reads; the dialog is shown again after a dictionary is added or removed or the word's online page
+    /// is opened, on the same word.
     /// </summary>
     private Task LookUpWordAsync() => RunContentDialogAsync( DictionaryLookupCommand,
         async ( context, work ) =>
@@ -26,11 +29,22 @@ public sealed partial class StudioWindow
             if ( await Dialogs.DictionaryLookupAsync( this, new( word, language, dictionaries ) ) is not { } choice || _closed )
                 return;
             ( word, language ) = ( choice.Word, choice.Language );
-            GlobalStatus.Text = choice.Action == DictionaryLookupAction.RemoveDictionary
-                ? RemoveLexicalDictionary( library, choice.Path )
-                : await AddLexicalDictionaryAsync( library, language, work.Token ) ?? GlobalStatus.Text;
+            GlobalStatus.Text = choice.Action switch
+            {
+                DictionaryLookupAction.RemoveDictionary => RemoveLexicalDictionary( library, choice.Path ),
+                DictionaryLookupAction.OpenOnline => await OpenOnlineLookupAsync( word, language ),
+                _ => await AddLexicalDictionaryAsync( library, language, work.Token ) ?? GlobalStatus.Text
+            };
         }
     } );
+
+    /// <summary>Opens the word's online page at the user's request; only the word and its language are in the address.</summary>
+    private async Task<string> OpenOnlineLookupAsync( string word, string? language )
+    {
+        if ( OnlineLexicalLookup.Address( word, language ) is not { } address )
+            return UiText.DictionaryLookupNoWord;
+        return UiText.Format( await ExternalLinks.OpenAsync( this, address ) ? UiText.DictionaryLookupOnlineOpened : UiText.DictionaryLookupOnlineFailed, address.Host );
+    }
 
     private static string RemoveLexicalDictionary( LexicalDictionaryLibrary library, string? path )
         => path is not null && library.Remove( path ) ? UiText.Format( UiText.DictionaryLookupRemoved, path ) : UiText.DictionaryLookupNotSaved;

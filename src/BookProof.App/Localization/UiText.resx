@@ -10708,7 +10708,7 @@ Suggestion: {4}</value>
     <value>Look up word in dictionary</value>
   </data>
   <data name="DictionaryLookupHelp" xml:space="preserve">
-    <value>Looks the word up in the dictionaries imported for its language. Only those files are read and nothing is sent anywhere. A word a dictionary lacks is not a mistake. A dictionary you add is assigned the language in the Language field.</value>
+    <value>Looks the word up in the dictionaries imported for its language. Only those files are read; the word is sent to wiktionary.org only when you press Open in Wiktionary. A word a dictionary lacks is not a mistake. A dictionary you add is assigned the language in the Language field.</value>
   </data>
   <data name="DictionaryLookupWord" xml:space="preserve">
     <value>Word</value>
@@ -10866,5 +10866,17 @@ Suggestion: {4}</value>
   </data>
   <data name="ReferenceUsageOrigin" xml:space="preserve">
     <value>From {0}, library {1}</value>
+  </data>
+  <data name="DictionaryLookupOnline" xml:space="preserve">
+    <value>Open in Wiktionary</value>
+  </data>
+  <data name="DictionaryLookupOnlineHelp" xml:space="preserve">
+    <value>Opens the word's page on wiktionary.org in your browser. The word is sent only when you press this button.</value>
+  </data>
+  <data name="DictionaryLookupOnlineOpened" xml:space="preserve">
+    <value>The word's page on {0} was opened in the browser.</value>
+  </data>
+  <data name="DictionaryLookupOnlineFailed" xml:space="preserve">
+    <value>The browser could not be opened for {0}; nothing was sent.</value>
   </data>
 </root>
