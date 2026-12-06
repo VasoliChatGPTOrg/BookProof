@@ -34,10 +34,26 @@ internal sealed partial class CoreSuite
                 "The classes are not listed once, defined before undefined: " + string.Join( ",", inventory.Select( entry => entry.ClassName ) ) );
             var note = Entry( "note" );
             Check( note is { Origin: StyleClassOrigin.Author, Uses: 3 } && note.Documents.SequenceEqual( [ "a.xhtml", "b.xhtml" ] )
-                && note.Rules.Select( rule => ( rule.Resource, rule.Line, rule.Condition ) ).SequenceEqual( [ ( First, 2, null ), ( First, 4, null ), ( First, 5, "@media print" ), ( Second, 1, null ) ] ),
+                && note.Rules.Select( rule => ( rule.Resource, rule.Line, rule.Condition ) ).SequenceEqual( [ ( First, 2, null ), ( First, 4, null ), ( First, 6, "@media print" ), ( Second, 1, null ) ] ),
                 "The rules of .note are not listed at their places: " + string.Join( " | ", note.Rules.Select( rule => $"{rule.Resource}:{rule.Line} {rule.Condition} {rule.Selector}" ) ) );
             Check( note.Rules[ 1 ].Declarations.All( declaration => declaration.Important ) && note.Rules[ 1 ].Declarations.Any( declaration => declaration.Property == "margin-top" ) && files[ First ][ note.Rules[ 1 ].Offset .. ].StartsWith( ".note { margin", StringComparison.Ordinal ),
                 "A rule does not state its declarations, as the cascade reads them, and the offset of its selector" );
+
+            // Issue #599 ("exact nested conditional rule locations", superseding the #466 slice that listed a nested rule at
+            // its group's condition): a rule inside conditional groups stands at its own selector and states every
+            // condition around it, and a rule after the group is still found at its own place.
+            Check( files[ First ][ note.Rules[ 2 ].Offset .. ].StartsWith( ".note { color: black", StringComparison.Ordinal ), "A rule inside a media group is not at its own selector" );
+            const string Nested = "@media screen {\n  .deep { color: red; }\n  @supports (display: grid) {\n    .deep { color: blue; }\n  }\n}\n.deep { color: green; }\n";
+            var deep = StyleInventory.Read( book, path => path == Second ? Nested : null ).Single( entry => entry.ClassName == "deep" );
+            Check( deep.Rules.Select( rule => ( rule.Line, rule.Condition, Nested[ rule.Offset .. ].Split( '}' )[ 0 ].Trim() ) ).SequenceEqual(
+                [ ( 2, "@media screen", ".deep { color: red;" ), ( 4, "@media screen @supports (display: grid)", ".deep { color: blue;" ), ( 7, null, ".deep { color: green;" ) ] ),
+                "Nested conditional rules are not at their own places: " + string.Join( " | ", deep.Rules.Select( rule => $"{rule.Line} {rule.Condition}" ) ) );
+
+            // Issue #599 ("Inventory valid stylesheet drafts"): a stylesheet's draft source replaces its committed text, so
+            // the classes, rules and places are the draft's, and the committed bytes stay as they were.
+            Check( StyleInventory.Read( book, path => path == Second ? Nested : null ).All( entry => entry.ClassName != "aside" || entry.Rules.Length == 1 )
+                && Entry( "aside" ).Rules.Length == 2 && inventory.All( entry => entry.ClassName != "deep" ),
+                "A stylesheet draft did not replace the committed rules of that stylesheet only" );
 
             // An attribute test that ends in ".note" names no class; a rule that does not parse states nothing but still names its class.
             Check( note.Rules.All( rule => !rule.Selector.Contains( "href", StringComparison.Ordinal ) ) && StyleInventory.ClassNames( "a[href$='.x'].b:not(.c) > p.d\\.e" ).SequenceEqual( [ "b", "c", "d.e" ] ),
@@ -61,8 +77,9 @@ internal sealed partial class CoreSuite
                     effect.Properties.Select( property => property.Property + "=" + property.Specified + "@" + property.InheritedFrom + "#" + string.Join( ";", property.Declarations.Select( declaration => declaration.Selector + "<" + declaration.Origin + ( declaration.Applied ? "!" : "" ) ) ) ) ) );
             Check( StyleInventory.Effect( book, "broken" ) is null && StyleInventory.Effect( book, "note" ) is { Use.Excerpt: "Alpha" }, "A class without a use has an effect, or the effect is not that of the first use" );
 
-            // A valid draft is read in place of the committed document; the book itself is never changed.
-            var drafted = StyleInventory.Read( book, path => path == "b.xhtml" ? files[ "b.xhtml" ].Replace( "<p>Delta</p>", "<p class='ghost aside'>Delta</p>", StringComparison.Ordinal ) : book.GetDocumentSource( path ) );
+            // A valid draft is read in place of the committed document; the book itself is never changed. Since #599 the
+            // source provider is also asked for stylesheets, so it answers null for everything it has no draft of.
+            var drafted = StyleInventory.Read( book, path => path == "b.xhtml" ? files[ "b.xhtml" ].Replace( "<p>Delta</p>", "<p class='ghost aside'>Delta</p>", StringComparison.Ordinal ) : null );
             Check( drafted.Single( entry => entry.ClassName == "ghost" ).Uses == 2 && drafted.Single( entry => entry.ClassName == "aside" ).Documents.SequenceEqual( [ "a.xhtml", "b.xhtml" ] )
                 && book.Resources.Count == before.Count && before.All( resource => book.Resources[ resource.Key ].SequenceEqual( resource.Value ) ),
                 "The inventory did not follow the draft, or it changed the book" );
@@ -88,7 +105,7 @@ internal sealed partial class CoreSuite
 
             // A class with the direct-formatting prefix is generated whether or not a rule defines it.
             var generated = StyleInventory.Read( book,
-                path => path == "a.xhtml" ? book.GetDocumentSource( path ).Replace( "class='note'", "class='note bp-d-0123abcd-1'", StringComparison.Ordinal ).Replace( "class=\"note\"", "class=\"note bp-d-0123abcd-1\"", StringComparison.Ordinal ) : book.GetDocumentSource( path ) );
+                path => path == "a.xhtml" ? book.GetDocumentSource( path ).Replace( "class='note'", "class='note bp-d-0123abcd-1'", StringComparison.Ordinal ).Replace( "class=\"note\"", "class=\"note bp-d-0123abcd-1\"", StringComparison.Ordinal ) : null );
             Check( generated.Single( entry => entry.ClassName == "bp-d-0123abcd-1" ) is { Origin: StyleClassOrigin.Generated, Uses: 1 }, "A direct-formatting class is not listed as generated" );
 
             // The print profile states its own CSS for the print only: the inventory of the book is the same with it.

@@ -46,13 +46,24 @@ internal static class CssRules
         var cursor = 0;
         foreach ( var rule in sheet.Rules.OfType<ICssStyleRule>().Where( Parsed ) )
         {
-            var first = rule.SelectorText.Split( ',' )[ 0 ].Trim();
-            var match = first.Length == 0 ? Match.Empty : new Regex( Regex.Escape( first ) + @"(?=\s*[{,])" ).Match( text, cursor );
-            var index = match.Success ? match.Index : cursor;
-            cursor = match.Success ? match.Index + match.Length : cursor;
-            yield return ( rule, index, text[ .. index ].Count( character => character == '\n' ) + 1 );
+            ( var index, cursor ) = SelectorPlace( rule, text, cursor );
+            yield return ( rule, index, LineAt( text, index ) );
         }
     }
+
+    /// <summary>
+    /// Where a rule's first selector stands at or after <paramref name="cursor"/>, followed by a comma or its block, and
+    /// where the search goes on; a rule that cannot be found stays at the cursor.
+    /// </summary>
+    internal static ( int Index, int Next ) SelectorPlace( ICssStyleRule rule, string text, int cursor )
+    {
+        var first = rule.SelectorText.Split( ',' )[ 0 ].Trim();
+        var match = first.Length == 0 ? Match.Empty : new Regex( Regex.Escape( first ) + @"(?=\s*[{,])" ).Match( text, cursor );
+        return match.Success ? ( match.Index, match.Index + match.Length ) : ( cursor, cursor );
+    }
+
+    /// <summary>The one-based line of an offset in a text.</summary>
+    internal static int LineAt( string text, int offset ) => text[ .. offset ].Count( character => character == '\n' ) + 1;
 
     internal static IEnumerable<ICssRule> Descendants( IEnumerable<ICssRule> rules, CancellationToken cancellationToken = default )
     {

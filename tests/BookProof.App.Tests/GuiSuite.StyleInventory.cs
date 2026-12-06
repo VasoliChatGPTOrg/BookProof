@@ -88,4 +88,67 @@ internal sealed partial class GuiSuite
         Check( studio.Session.HistoryCount == undoDepth, "The class inventory changed the history" );
         CloseKeepingDraft( studio, dialog, buffer, draft, baseline, "The class inventory changed the book or the draft" );
     } );
+
+    // Issue #599 ("Inventory valid stylesheet drafts (currently committed only; drafts block navigation), exact nested
+    // conditional rule locations"; "Preserve ... draft/history safety"; "Test invalid/multiple draft CSS, undo"),
+    // follow-up to #466: the inventory reads the drafts of several stylesheets, opens a nested rule at its own place in
+    // the draft, refuses a place in a source that changed or whose draft is invalid, and changes neither the committed
+    // stylesheets, the drafts nor the history.
+    private void StyleInventoryStylesheetDraftChecks() => Test( "The class inventory reads stylesheet drafts, opens a nested rule in the draft and does not navigate a changed or invalid source",
+        () =>
+    {
+        const string Second = "extra.css", FirstDraft = "p { margin: 0 }\n@media screen {\n  .fresh { color: red; }\n}\n", SecondDraft = ".fresh.more { color: blue; }\n";
+        var fixture = NavigationBook();
+        AddManifestResource( fixture, "style", DraftStylesheet, "text/css", "p { margin: 0 }" );
+        AddManifestResource( fixture, "extra", Second, "text/css", ".old { color: gray; }" );
+        var studio = OpenRevision( Completed( Book.LoadBytesAsync( fixture.Name, Completed( fixture.ExportBytesAsync() ) ) ) );
+        var book = studio.Session.Project.After!;
+        var ( first, second ) = ( studio.Session.Open( BookSide.Revision, DraftStylesheet ), studio.Session.Open( BookSide.Revision, Second ) );
+        studio.Session.UpdateDraft( first, FirstDraft );
+        studio.Session.UpdateDraft( second, SecondDraft );
+        var baseline = Snapshot( book );
+        var undoDepth = studio.Session.HistoryCount;
+
+        StyleInventoryRequest? offered = null;
+        Func<StyleInventoryRequest, StyleInventoryChoice?> choose = request =>
+        {
+            var rule = request.Classes.Single( entry => entry.ClassName == "fresh" ).Rules[ 0 ];
+            return new( rule.Resource, rule.Offset );
+        };
+        studio.DialogAnswers.StyleInventory = request =>
+        {
+            offered = request;
+            return Task.FromResult( choose( request ) );
+        };
+        Execute( studio, "style-inventory" );
+        var fresh = offered!.Classes.Single( entry => entry.ClassName == "fresh" );
+        Check( fresh is { Origin: StyleClassOrigin.Author, Uses: 0 } && fresh.Rules.Select( rule => ( rule.Resource, rule.Line, rule.Condition ) ).SequenceEqual( [ ( Second, 1, null ), ( DraftStylesheet, 3, "@media screen" ) ] )
+            && offered.Classes.All( entry => entry.ClassName != "old" ) && FirstDraft[ fresh.Rules[ 1 ].Offset .. ].StartsWith( ".fresh { color: red", StringComparison.Ordinal ),
+            "The inventory does not read the drafts of both stylesheets with the nested rule at its place: " + string.Join( " | ", fresh.Rules.Select( rule => $"{rule.Resource}:{rule.Line} {rule.Condition}" ) ) );
+        Check( studio.GlobalStatus.Text == UiText.Format( UiText.StyleInventoryOpened, Second ) && studio.State.ActivePath == Second, "A rule of a stylesheet draft was not opened: " + studio.GlobalStatus.Text );
+
+        // A stylesheet whose draft changed while the dialog was open is not navigated.
+        choose = request =>
+        {
+            var rule = request.Classes.Single( entry => entry.ClassName == "fresh" ).Rules[ 1 ];
+            studio.Session.UpdateDraft( first, FirstDraft + "/* later */" );
+            return new( rule.Resource, rule.Offset );
+        };
+        Execute( studio, "style-inventory" );
+        Check( studio.GlobalStatus.Text == UiText.StyleUsageContextChanged && studio.State.ActivePath == Second, "A place in a changed stylesheet draft was opened: " + studio.GlobalStatus.Text );
+        studio.Session.UpdateDraft( first, FirstDraft );
+
+        // A document whose draft is invalid is read as it last was valid, and no place in it is opened.
+        var chapter = studio.Session.Open( BookSide.Revision, "second.xhtml" );
+        var valid = chapter.Draft;
+        studio.Session.UpdateDraft( chapter, valid.Replace( "</body>", "<p class='fresh'>unclosed</body>", StringComparison.Ordinal ) );
+        choose = _ => new( "second.xhtml", 0 );
+        Execute( studio, "style-inventory" );
+        Check( chapter.Error is not null && offered.Classes.Single( entry => entry.ClassName == "fresh" ).Uses == 0 && studio.GlobalStatus.Text == UiText.StyleUsageContextChanged,
+            "A place in a document with an invalid draft was opened, or the invalid draft was read: " + studio.GlobalStatus.Text );
+        studio.Session.UpdateDraft( chapter, valid );
+
+        Check( first.Draft == FirstDraft && second.Draft == SecondDraft && first.Modified && second.Modified && studio.Session.HistoryCount == undoDepth && Preserved( studio.Session.Project.After!, baseline ),
+            "The class inventory changed a stylesheet, a draft or the history" );
+    } );
 }

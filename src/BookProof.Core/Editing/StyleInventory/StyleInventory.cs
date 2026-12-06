@@ -56,10 +56,11 @@ public static partial class StyleInventory
     private static partial Regex NotClassText();
 
     /// <summary>
-    /// Every class of the book in the order named styles, generated, author and undefined, each group by class name. A
-    /// document's source comes from <paramref name="sourceOf"/> when given, so uses and embedded styles follow a valid draft.
+    /// Every class of the book in the order named styles, generated, author and undefined, each group by class name. The
+    /// source of a document or stylesheet comes from <paramref name="sourceOf"/> when given, so rules, uses and embedded
+    /// styles follow a valid draft and a rule's place is its place in that draft (#599).
     /// </summary>
-    public static ImmutableArray<StyleClassEntry> Read( Book book, Func<string, string>? sourceOf = null, CancellationToken cancellationToken = default )
+    public static ImmutableArray<StyleClassEntry> Read( Book book, Func<string, string?>? sourceOf = null, CancellationToken cancellationToken = default )
     {
         ArgumentNullException.ThrowIfNull( book );
         var rules = new Dictionary<string, List<StyleClassRule>>( StringComparer.Ordinal );
@@ -83,7 +84,7 @@ public static partial class StyleInventory
         foreach ( var path in book.StylesheetPaths.Order( StringComparer.Ordinal ) )
         {
             cancellationToken.ThrowIfCancellationRequested();
-            if ( book.Resources.TryGetValue( path, out var bytes ) && Decoded( bytes ) is { } css )
+            if ( book.Resources.TryGetValue( path, out var bytes ) && ( sourceOf?.Invoke( path ) ?? Decoded( bytes ) ) is { } css )
             {
                 Collect( path, css, 0, 0 );
             }
@@ -138,7 +139,7 @@ public static partial class StyleInventory
     /// value, the declaration that wins, the ones it overrides and the ancestor an inherited value comes from. Null when
     /// no element carries the class.
     /// </summary>
-    public static StyleClassEffect? Effect( Book book, string className, Func<string, string>? sourceOf = null, CancellationToken cancellationToken = default )
+    public static StyleClassEffect? Effect( Book book, string className, Func<string, string?>? sourceOf = null, CancellationToken cancellationToken = default )
     {
         ArgumentNullException.ThrowIfNull( book );
         foreach ( var document in book.AllDocuments )
@@ -164,22 +165,36 @@ public static partial class StyleInventory
             .Distinct( StringComparer.Ordinal )
     ];
 
-    /// <summary>The style rules of a stylesheet with their places, including the rules inside conditional groups.</summary>
+    /// <summary>
+    /// The style rules of a stylesheet in the order they are written, each at the place of its own selector, also inside
+    /// conditional groups (#599). A rule inside groups states their conditions, outermost first. A rule is found by its
+    /// first selector followed by a comma or its block, after the rule before it; one that cannot be found keeps the
+    /// place the search had reached.
+    /// </summary>
     private static IEnumerable<StyleClassRule> Rules( ICssStyleSheet sheet, string css, string resource, int offset, int lines )
     {
-        foreach ( var ( rule, index, line ) in CssRules.Located( sheet, css ) )
-        {
-            yield return Rule( rule, resource, offset + index, lines + line, null );
-        }
+        var cursor = 0;
+        return Within( sheet.Rules, null );
 
-        // A rule inside a group has no place of its own in the top-level search; it is listed at its group's condition.
-        foreach ( var group in sheet.Rules.OfType<ICssGroupingRule>() )
+        IEnumerable<StyleClassRule> Within( IEnumerable<ICssRule> rules, string? condition )
         {
-            var condition = group.CssText.Split( '{' )[ 0 ].Trim();
-            var index = Math.Max( 0, css.IndexOf( condition, StringComparison.Ordinal ) );
-            foreach ( var rule in CssRules.Descendants( group.Rules ).OfType<ICssStyleRule>().Where( CssRules.Parsed ) )
+            foreach ( var rule in rules )
             {
-                yield return Rule( rule, resource, offset + index, lines + css[ .. index ].Count( character => character == '\n' ) + 1, condition );
+                if ( rule is ICssStyleRule style && CssRules.Parsed( style ) )
+                {
+                    ( var index, cursor ) = CssRules.SelectorPlace( style, css, cursor );
+                    yield return Rule( style, resource, offset + index, lines + CssRules.LineAt( css, index ), condition );
+                }
+                else if ( rule is ICssGroupingRule group )
+                {
+                    var own = group.CssText.Split( '{' )[ 0 ].Trim();
+                    var opened = css.IndexOf( own, cursor, StringComparison.Ordinal );
+                    cursor = opened < 0 ? cursor : opened + own.Length;
+                    foreach ( var nested in Within( group.Rules, condition is null ? own : condition + " " + own ) )
+                    {
+                        yield return nested;
+                    }
+                }
             }
         }
     }

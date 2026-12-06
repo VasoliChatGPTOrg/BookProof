@@ -198,6 +198,7 @@ internal sealed partial class GuiSuite : IDisposable
         OcrDifferenceChecks();
         StylesPanelChecks();
         StyleInventoryChecks();
+        StyleInventoryStylesheetDraftChecks();
         PublicationReadinessChecks();
         StructureOverviewChecks();
         DictionaryLookupChecks();

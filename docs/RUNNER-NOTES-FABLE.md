@@ -29,7 +29,28 @@ only if the remaining points ("Not done" in its section) are split into their ow
 | #440 Dictionary | `08b2af5`, `5933ff5`, third and fourth slices below | StarDict reader, language-aware look-up, look-up command with dialog and imported dictionaries. | Anchored Reading popup, look-up on click. |
 | #467 Research layout | `8c60a4f`, second slice below | Read-only Used sources overview with citing places, search of the records, origin and identifiers of the chosen record, cited text selected on opening. | Docked Research pane, online catalog. |
 | #586 Nav/NCX link protection | section below | Ids that the EPUB nav, the NCX and documents outside a stage's scope point to are protected in HTML rules and automation stages, also inside a removed subtree. | Protecting the navigation document's own structure from rules; move/reorder operations (evaluation below). |
+| #599 Styles inventory | section below | Inventory reads valid stylesheet drafts; nested conditional rules at their own place with all conditions; navigation into drafts, refused for changed or invalid sources. | Draft-aware effect cascade, author vs user-named review, docked Styles surface, edits through style commands, capture approval. |
 | #439 Ink | `1d9c032`, `93bf7e9`, `be021e0` | Core model; drawing and erasing on Design blocks with pen, pencil, marker and eraser tools. | Ribbon placement, custom color and width, margin canvas, touch/stylus and tablet evidence, orphan list. |
+
+## 2026-12-06 — #599 Draft-aware class inventory and exact nested rule places
+
+- Labelled `runner: fable`; follow-up to #466.
+- `StyleInventory.Read`: the source provider is now asked for stylesheets too, so rules and places come from a valid
+  stylesheet draft. Rules are located in written order with one cursor; a rule inside conditional groups stands at
+  its own selector and states every condition around it, outermost first (`CssRules.SelectorPlace`, `LineAt` shared
+  with `CssRules.Located`).
+- App: the inventory command reads live stylesheet drafts and opens a rule inside a draft. A place is refused when
+  the resource reads differently than when it was listed, or when its draft is invalid (before: any stylesheet with
+  a draft was refused, and an invalid document draft was not checked).
+- Test changes with provenance: the #466 Core check expected a nested rule at its group's condition line (5); #599
+  requires the exact place, so it now expects line 6 and the offset of the nested selector. Two #466 fixtures passed
+  a source provider that threw for stylesheets; they now answer null there, assertions unchanged.
+- New: Core checks for nested groups and a stylesheet draft; GUI test "The class inventory reads stylesheet drafts,
+  opens a nested rule in the draft and does not navigate a changed or invalid source" (two CSS drafts, changed
+  draft, invalid XHTML draft, history and bytes unchanged).
+- Local evidence: Core suite 604 passed; GUI filter "class inventory" 2 passed; clones 0; tests/ci 89 OK.
+- Not done: `StyleInventory.Effect` still computes the cascade from committed stylesheets (documents follow drafts);
+  author vs user-named distinction review; docked Styles surface; edits through the style commands; no new capture.
 
 ## 2026-12-06 — #586 Protect navigation and NCX references in DOM transforms (Core)
 

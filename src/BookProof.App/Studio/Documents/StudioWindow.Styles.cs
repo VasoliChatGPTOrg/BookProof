@@ -413,23 +413,26 @@ public sealed partial class StudioWindow
 
     /// <summary>
     /// Lists every class of the book with its rules, uses and effect (#466), read from the live sources, and opens the
-    /// rule or use that was chosen. A place is only opened in the source it was found in: a document or stylesheet that
-    /// changed meanwhile, or a stylesheet with a draft, is not navigated.
+    /// rule or use that was chosen. Documents and stylesheets are read with their valid drafts (#599). A place is only
+    /// opened in the source it was found in: a resource that changed meanwhile, or one with an invalid draft, is not
+    /// navigated.
     /// </summary>
     private async Task ShowStyleInventoryAsync()
     {
         var session = Session;
         var book = session.Project.After!;
         var sources = new Dictionary<string, string>( StringComparer.Ordinal );
-        string Source( string path ) => sources.TryGetValue( path, out var known ) ? known : sources[ path ] = LiveRevisionSource( book, path );
+        string Live( string path ) => book.FindDocument( path ) is not null ? LiveRevisionSource( book, path ) : session.FindBuffer( BookSide.Revision, path )?.ValidPreview ?? book.GetResourceSource( path );
+        string Source( string path ) => sources.TryGetValue( path, out var known ) ? known : sources[ path ] = Live( path );
 
         var selected = BookStyles.Catalog( book ).FirstOrDefault( style => style.Id == _selectedStyleId )?.ClassName;
         var choice = await Dialogs.StyleInventoryAsync( this, new( StyleInventory.Read( book, Source ), name => StyleInventory.Effect( book, name, Source ), selected ) );
         if ( choice is null )
             return;
-        var document = book.FindDocument( choice.Resource ) is not null;
-        var current = !_closed && ReferenceEquals( Session, session ) && ReferenceEquals( book, session.Project.After )
-            && ( document ? LiveRevisionSource( book, choice.Resource ) == Source( choice.Resource ) : book.Resources.ContainsKey( choice.Resource ) && session.FindBuffer( BookSide.Revision, choice.Resource ) is not { Modified: true } );
+        // A place holds for the source it was read from: the resource must still read the same, and an invalid draft,
+        // whose text is not the one that was read, is not navigated.
+        var current = !_closed && ReferenceEquals( Session, session ) && ReferenceEquals( book, session.Project.After ) && book.Resources.ContainsKey( choice.Resource )
+            && session.FindBuffer( BookSide.Revision, choice.Resource ) is not { Error: not null } && Live( choice.Resource ) == Source( choice.Resource );
         if ( !current )
         {
             GlobalStatus.Text = UiText.StyleUsageContextChanged;
