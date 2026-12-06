@@ -172,7 +172,7 @@ internal sealed partial class CoreSuite
             var touched = CssPreview( body, null, CssRule( "p", "remove margin" ) ).AcceptAll().Single().After;
             Check( touched.Contains( "<h2 style=';;COLOR:red;;'>Two</h2>", StringComparison.Ordinal ) && !touched.Contains( "margin", StringComparison.Ordinal ),
                 "An element no rule changed was rewritten, or the removed declaration stayed: " + BodyOf( touched ) );
-            XDocument.Parse( touched );
+            _ = XDocument.Parse( touched );
         } );
 
         // Issue #455 (reject/accept individually; diagnostics deterministic): accepting a subset writes exactly those changes,
