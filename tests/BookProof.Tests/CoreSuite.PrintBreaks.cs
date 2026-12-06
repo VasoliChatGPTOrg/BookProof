@@ -67,7 +67,7 @@ internal sealed partial class CoreSuite
             var before = ResourceBytes( multilingual );
             var plain = ( await Print( multilingual ) ).Layout;
             Check( LineEndHyphens( plain ) == 0 && Letters( plain ) == source && plain.Findings.IsEmpty,
-                $"A print without hyphenation broke a word or lost text: {LineEndHyphens( plain )} / {Letters( plain ) == source} / {string.Join( " | ", plain.Findings.Select( finding => finding.Kind + ": " + finding.Message ) )}" );
+                $"A print without hyphenation broke a word or lost text: {LineEndHyphens( plain )} / {Letters( plain ) == source} / {string.Join( " | ", plain.Findings.Select( reported => reported.Kind + ": " + reported.Message ) )}" );
 
             var hyphenated = ( await Print( multilingual, ( "hyphenation", true ) ) ).Layout;
             Check( Letters( hyphenated ) == source, "Hyphenation changed or lost letters of the source: " + Letters( hyphenated ) );
