@@ -1,11 +1,16 @@
-"""Owner request of 2026-12-06 and #543: all analyzers gate the build; InspectCode permits no warning."""
+"""Owner request of 2026-12-06 and #543: all analyzers gate the build; InspectCode permits no warning.
+
+A later owner request of the same day (#543) moves InspectCode to the hint level: a warning stays forbidden, and suggestions
+and hints are permitted up to one committed number, starting at 10,000, that may only shrink.
+"""
+import json
 from pathlib import Path
 import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from check_sarif import findings
+from check_sarif import BASELINE_KEY, findings, ratchet
 
 
 def sarif(results):
@@ -31,6 +36,26 @@ class SarifGateTests(unittest.TestCase):
             findings(report)
 
 
+class InspectionRatchetTests(unittest.TestCase):
+    """#543, owner request of 2026-12-06: suggestions and hints are counted against a number that cannot grow."""
+
+    def test_a_count_within_the_baseline_passes(self):
+        problems, hints = ratchet([{'ruleId': 'A', 'level': 'note'}], 2)
+        self.assertEqual(([], 1), (problems, hints))
+
+    def test_a_larger_count_fails(self):
+        problems, _ = ratchet([{'ruleId': 'A', 'level': 'note'}, {'ruleId': 'C', 'level': 'note'}], 1)
+        self.assertEqual(1, len(problems))
+
+    def test_a_warning_fails_whatever_the_baseline_permits(self):
+        problems, _ = ratchet([{'ruleId': 'A', 'level': 'warning'}], 5)
+        self.assertEqual(1, len(problems))
+
+    def test_the_committed_baseline_is_a_number_no_higher_than_the_owners_starting_point(self):
+        baseline = json.loads((ROOT / 'scripts/inspectcode-baseline.json').read_text(encoding='utf-8'))
+        self.assertTrue(0 <= baseline[BASELINE_KEY] <= 10000)
+
+
 class WorkflowGateTests(unittest.TestCase):
     def test_required_checks_and_publication_dependencies(self):
         workflow = (ROOT / '.github/workflows/build.yml').read_text(encoding='utf-8')
@@ -39,8 +64,9 @@ class WorkflowGateTests(unittest.TestCase):
         self.assertIn('needs: [prepare, prepare-release, desktop, quality-gate]', workflow)
         self.assertIn('needs: [prepare, quality-gate]', workflow)
         self.assertIn('PACKAGES_RESULT: ${{ needs.quality-gate.result }}', workflow)
-        self.assertIn('--severity=WARNING', workflow)
-        self.assertIn('scripts/check_sarif.py artifacts/inspectcode/inspectcode.sarif', workflow)
+        # The owner raised the inspection from WARNING to HINT with a shrinking baseline on 2026-12-06 (#543).
+        self.assertIn('--severity=HINT', workflow)
+        self.assertIn('scripts/check_sarif.py --baseline scripts/inspectcode-baseline.json artifacts/inspectcode/inspectcode.sarif', workflow)
         self.assertIn('scripts/check_sarif.py artifacts/codeql/*.sarif', workflow)
         self.assertIn('uses: ./.github/workflows/qodana.yml', workflow)
         qodana = (ROOT / '.github/workflows/qodana.yml').read_text(encoding='utf-8')
