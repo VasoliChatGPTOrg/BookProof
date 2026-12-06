@@ -124,7 +124,8 @@ public sealed record PrintContents( ImmutableArray<PrintContentsEntry> Entries, 
             try
             {
                 var matches = StructureDetection.Preview( sources, levelXPaths[ level - 1 ], ct ).Matches;
-                selected.AddRange( matches.Select( match => ( documents[ match.Anchor.Path ], match, level ) ) );
+                var depth = level;
+                selected.AddRange( matches.Select( match => ( documents[ match.Anchor.Path ], match, depth ) ) );
             }
             catch ( InvalidDataException refused )
             {
