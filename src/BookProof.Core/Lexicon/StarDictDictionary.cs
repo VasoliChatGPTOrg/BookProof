@@ -14,7 +14,7 @@ public sealed class StarDictDictionary : ILexicalDictionary
     public const string InfoExtension = ".ifo";
     private const string InfoHeader = "StarDict's dict ifo file";
     private const string IndexExtension = ".idx", ArticlesExtension = ".dict", CompressedArticlesExtension = ".dict.dz", FormsExtension = ".syn";
-    private const string VersionKey = "version", NameKey = "bookname", WordCountKey = "wordcount", OffsetBitsKey = "idxoffsetbits", SequenceKey = "sametypesequence";
+    private const string VersionKey = "version", NameKey = "bookname", OffsetBitsKey = "idxoffsetbits", SequenceKey = "sametypesequence";
     private const string AuthorKey = "author", DescriptionKey = "description";
     private const string WideOffsets = "64";
     private static readonly ImmutableHashSet<string> SupportedVersions = [ "2.4.2", "3.0.0" ];
