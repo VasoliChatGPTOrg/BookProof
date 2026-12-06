@@ -14,14 +14,20 @@ public static class CssTransformPipeline
 {
     private static readonly IReadOnlyDictionary<string, ImmutableArray<byte>> NoResources = ImmutableDictionary<string, ImmutableArray<byte>>.Empty;
 
+    /// <param name="rules">The rules, run in the order listed.</param>
     /// <param name="documents">The XHTML content documents the rules may change, each under its own path.</param>
     /// <param name="resources">The book's resources by path, from which each document's stylesheets are read; none when omitted.</param>
+    /// <param name="ct">Cancels the dry run.</param>
     /// <exception cref="BookOperationRefusedException">An enabled rule cannot run, lists a resource that is not given or selects too many elements.</exception>
     /// <exception cref="InvalidDataException">A source in a rule's scope is not well-formed XML.</exception>
     public static CssTransformPreview Preview( CssTransformRuleSet rules, IReadOnlyList<TransformSource> documents,
         IReadOnlyDictionary<string, ImmutableArray<byte>>? resources = null, CancellationToken ct = default ) => Run( rules, documents, resources ?? NoResources, null, ct );
 
+    /// <param name="rules">As for <see cref="Preview"/>.</param>
+    /// <param name="documents">As for <see cref="Preview"/>.</param>
+    /// <param name="resources">As for <see cref="Preview"/>, never omitted.</param>
     /// <param name="owner">The session whose revision the documents come from; only it may apply the preview.</param>
+    /// <param name="ct">Cancels the dry run.</param>
     internal static CssTransformPreview Run( CssTransformRuleSet rules, IReadOnlyList<TransformSource> documents, IReadOnlyDictionary<string, ImmutableArray<byte>> resources,
         EditingSession? owner, CancellationToken ct )
     {
