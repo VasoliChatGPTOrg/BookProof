@@ -42,7 +42,7 @@ public static class CitationAnchors
             return null;
 
         var source = revision.GetDocumentSource( path );
-        if ( SourceXml.Read( source, ct ).FirstOrDefault( element => element.Id == id ) is not { } element )
+        if ( SourceXml.Read( source, ct ).FirstOrDefault( candidate => candidate.Id == id ) is not { } element )
             return null;
 
         // Markup or an entity inside the cited text makes the source differ from what is read; the element is then the place.
