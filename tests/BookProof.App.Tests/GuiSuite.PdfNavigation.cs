@@ -742,7 +742,7 @@ internal sealed partial class GuiSuite
             Check( studio.State.Scope == BookViewScope.EntireEpub && studio.State.ActivePath == "nav.xhtml" && studio.Views[ BookSide.Revision ].Editors.ContainsKey( "nav.xhtml" ) );
             var auxiliary = studio.Views[ BookSide.Revision ].Editors[ "nav.xhtml" ];
             var point = auxiliary.TranslatePoint( new Point( 20, Math.Min( 20, auxiliary.Bounds.Height / 2 ) ), studio )!.Value;
-            studio.MouseWheel( point, new Vector( 0, 20 ), RawInputModifiers.None );
+            studio.MouseWheel( point, new Vector( 0, 20 ) );
             Dispatcher.UIThread.RunJobs();
             studio.UpdateLayout();
             PumpPosition( studio );

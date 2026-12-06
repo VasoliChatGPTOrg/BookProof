@@ -106,7 +106,7 @@ internal sealed partial class CoreSuite
                 }
                 try
                 {
-                    SourceNavigation.AtLine( source, 999, 1 );
+                    SourceNavigation.AtLine( source, 999 );
                     throw new CheckFailedException( "Invalid source line was accepted." );
                 }
                 catch ( InvalidDataException error )

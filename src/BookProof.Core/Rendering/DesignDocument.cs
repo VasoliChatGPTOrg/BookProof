@@ -157,7 +157,7 @@ public sealed partial class DesignDocument : IDisposable
             if ( _xhtml is not null )
                 return _xhtml.Source;
 
-            using var clone = ( IDocument ) _document.Clone( true );
+            using var clone = ( IDocument ) _document.Clone();
             foreach ( var style in clone.QuerySelectorAll( HtmlGrammar.InjectedDecoration ) )
             {
                 style.Remove();

@@ -171,7 +171,7 @@ public sealed partial class StudioWindow : Window
             Content = _inspector.Root,
             Classes = { "studio-side-panel" }
         } );
-        Place( Body, LeftHost, 0, 0 );
+        Place( Body, LeftHost, 0 );
         Place( Body, Splitter(), 0, 1 );
         Place( Body, DocumentHost, 0, 2 );
         Place( Body, Splitter(), 0, 3 );

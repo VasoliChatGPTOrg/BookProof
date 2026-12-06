@@ -28,7 +28,7 @@ internal sealed class PrintFlowHead( IDocument flow, BookSnapshot book, PrintSty
             }
             else if ( element.LocalName == HtmlTags.Style && _styles.Add( element.TextContent ) )
             {
-                var style = flow.Import( element, true );
+                var style = flow.Import( element );
                 style.TextContent = styles.Stylesheet( element.TextContent, document.Path );
                 _stylesheets.Add( style.TextContent );
                 flow.Head!.AppendChild( style );
@@ -66,7 +66,7 @@ internal sealed class PrintFlowHead( IDocument flow, BookSnapshot book, PrintSty
             links.Add( href );
             if ( _linked.Add( href ) )
             {
-                flow.Head!.AppendChild( flow.Import( element, true ) );
+                flow.Head!.AppendChild( flow.Import( element ) );
             }
             return;
         }
@@ -81,7 +81,7 @@ internal sealed class PrintFlowHead( IDocument flow, BookSnapshot book, PrintSty
         if ( !_linked.Add( path ) )
             return;
 
-        var link = ( IElement ) flow.Import( element, true );
+        var link = ( IElement ) flow.Import( element );
         link.SetAttribute( MarkupAttributes.Href, BookRenderContext.ResourceUri( path ).AbsoluteUri );
         flow.Head!.AppendChild( link );
         if ( !book.TryGetResource( path, out var bytes ) )

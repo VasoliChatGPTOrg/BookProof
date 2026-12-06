@@ -126,7 +126,7 @@ internal sealed class SourceDiagnosticMarkers : IBackgroundRenderer, IDisposable
                 StartOffset = start,
                 Length = Math.Min( finding.Length, length - start )
             };
-            var pen = new Pen( Brush( finding.Severity ), 1 );
+            var pen = new Pen( Brush( finding.Severity ) );
             var rectangles = segment.Length == 0 ? EmptyRange( textView, start ) : BackgroundGeometryBuilder.GetRectsForSegment( textView, segment );
             foreach ( var rectangle in rectangles )
             {

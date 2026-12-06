@@ -185,10 +185,10 @@ internal sealed class PrintFlow
             }
 
             RewriteReferences( document, sectionIds );
-            INode[] moved = notes is PrintNotePlacement.EndOfChapter or PrintNotePlacement.EndOfBook ? [ .. PrintFootnotes.Collect( document.Dom ).Select( note => flow.Import( note, true ) ) ] : [];
+            INode[] moved = notes is PrintNotePlacement.EndOfChapter or PrintNotePlacement.EndOfBook ? [ .. PrintFootnotes.Collect( document.Dom ).Select( note => flow.Import( note ) ) ] : [];
             foreach ( var child in document.Dom.Body?.ChildNodes.ToArray() ?? [] )
             {
-                section.AppendChild( flow.Import( child, true ) );
+                section.AppendChild( flow.Import( child ) );
             }
 
             if ( notes == PrintNotePlacement.EndOfChapter && moved.Length > 0 )

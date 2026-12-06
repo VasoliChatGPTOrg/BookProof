@@ -105,7 +105,7 @@ public sealed class ContentDocument
 
     private string SerializeDom()
     {
-        using var clone = ( IDocument ) Dom.Clone( true );
+        using var clone = ( IDocument ) Dom.Clone();
         foreach ( var item in clone.QuerySelectorAll( HtmlGrammar.InjectedDecoration ) )
         {
             item.Remove();

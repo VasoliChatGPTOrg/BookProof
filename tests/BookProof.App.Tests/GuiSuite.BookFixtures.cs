@@ -261,8 +261,7 @@ internal sealed partial class GuiSuite
     /// <summary>Turns the wheel over the middle of a pane's viewport, as a reader does when starting to scroll it.</summary>
     private static void WheelOver( StudioWindow studio, ScrollViewer scroll ) =>
         studio.MouseWheel( scroll.TranslatePoint( new Point( scroll.Bounds.Width / 2, scroll.Bounds.Height / 2 ), studio )!.Value,
-            new Vector( 0, - 1 ),
-            RawInputModifiers.None );
+            new Vector( 0, - 1 ) );
 
     /// <summary>Lays out pending viewport changes, publishes their readings and waits for the synchronization they start.</summary>
     private static void SettleSynchronization( StudioWindow studio )

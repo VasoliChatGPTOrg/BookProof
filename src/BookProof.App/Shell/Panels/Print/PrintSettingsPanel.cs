@@ -128,7 +128,7 @@ internal sealed class PrintSettingsPanel
             Children = { Search }
         };
         Grid.SetColumnSpan( Search, 5 );
-        Place( top, ModifiedOnly, 1, 0 );
+        Place( top, ModifiedOnly, 1 );
         Place( top, KeepCategory, 1, 1 );
         Place( top, Undo, 1, 3 );
         Place( top, Redo, 1, 4 );

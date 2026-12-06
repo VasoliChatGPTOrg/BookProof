@@ -236,7 +236,7 @@ public sealed partial class DocumentFlowPanel : Panel
         for ( var i = 0; i < _papers.Count; i ++ )
         {
             var p = _papers[ i ];
-            context.DrawRectangle( Paper, Edge is null ? null : new Pen( Edge, 1 ), p, radius, radius );
+            context.DrawRectangle( Paper, Edge is null ? null : new Pen( Edge ), p, radius, radius );
             if ( Flow != DocumentFlow.Pages || _sheetLabels.ElementAtOrDefault( i ) is not { } label )
                 continue;
             var number = new FormattedText( label, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, Typeface.Default, fontSize, Ink );
@@ -263,7 +263,7 @@ public sealed partial class DocumentFlowPanel : Panel
         }
         if ( ChangeAccent is not null && BoundsInPaper( SelectedElementBlock ) is { } element )
         {
-            context.DrawRectangle( null, new Pen( ChangeAccent, 1 ), element.Inflate( 4 ), 2, 2 );
+            context.DrawRectangle( null, new Pen( ChangeAccent ), element.Inflate( 4 ), 2, 2 );
         }
     }
 

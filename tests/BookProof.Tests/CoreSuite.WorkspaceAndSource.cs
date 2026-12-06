@@ -585,7 +585,7 @@ internal sealed partial class CoreSuite
             {
                 SourceOffset = 8
             }, .25 );
-            view.DesignReading = new( new( BookSide.Revision, "book.xhtml", "page1", 0 ), .5 );
+            view.DesignReading = new( new( BookSide.Revision, "book.xhtml", "page1" ), .5 );
             state.ViewFor( BookSide.Revision, "nav.xhtml" ).Editor = EditorView.Code;
             state.OpenDocuments[ BookSide.Revision ] = [ "nav.xhtml", "book.xhtml", "nav.xhtml", "missing.xhtml" ];
             state.PdfView = new()
@@ -1348,7 +1348,7 @@ internal sealed partial class CoreSuite
             () =>
         {
             const string text = "<r>\r\n<p title='>'>😀<b>text</b></p>\r<x/>\n</r>";
-            Check( SourceNavigation.AtLine( text, 2, 1 ).Offset == 5 );
+            Check( SourceNavigation.AtLine( text, 2 ).Offset == 5 );
             Check( SourceNavigation.AtLine( text, 2, 15 ).Column == 14, "Caret must not split an emoji scalar" );
             Check( SourceNavigation.AtLine( text, 3 ).Offset == text.IndexOf( "<x/>", StringComparison.Ordinal ) );
             foreach ( var position in new[]

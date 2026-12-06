@@ -359,7 +359,7 @@ internal sealed partial class CoreSuite
             var revision = await Html( "<p id='q'>Alpha stable text</p>", name: "b.html" );
             var buffer = new SourceBuffer( BookSide.Revision, "b.html", revision.Documents[ 0 ].OriginalHtml, false );
             buffer.Update( buffer.Draft.Replace( "Alpha", "Inserted Alpha" ), false );
-            buffer.Update( "<html", true );
+            buffer.Update( "<html" );
             Check( buffer.Error is not null );
             using var map = new NavigationMap( NavigationInput.Capture( original, [] ), NavigationInput.Capture( revision, [ buffer ] ) );
             Check( map.Map( new( BookSide.Original, "a.html", "p", 6 ), BookSide.Revision )?.Location.TextOffset == 15 );

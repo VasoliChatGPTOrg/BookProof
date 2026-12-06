@@ -261,7 +261,7 @@ internal sealed partial class CoreSuite
             () =>
         {
             const string source = "<?xml version='1.0'?>\r\n<html xmlns='http://www.w3.org/1999/xhtml' xmlns:c='urn:custom'><head><title>Clean</title></head><body><p class='  '>Čć <b class='x x y'>bold <i>italic</i></b> &amp; text.</p><c:b class='x x'>foreign</c:b><!-- <b class='x x'> --> <![CDATA[<b>raw</b>]]></body></html>";
-            var none = SourceCleanup.Preview( source, new( false, false, false ) );
+            var none = SourceCleanup.Preview( source, new( false ) );
             Check( none.After == source && none.Changes.Count == 0 );
             var empty = SourceCleanup.Preview( source, new() );
             Check( empty.Changes.Count == 1 && !empty.After.Contains( "class='  '" ) && empty.After.Contains( "<b class='x x y'>" ) );

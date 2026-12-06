@@ -236,7 +236,7 @@ internal sealed class SourceEditorFeatures : IBackgroundRenderer, IDisposable
         using var clip = context.PushClip( visible );
         if ( _view.SourceIndentationGuides && Brush( "Studio.Border" ) is { } guide )
         {
-            var pen = new Pen( guide, 1 );
+            var pen = new Pen( guide );
             foreach ( var visual in textView.VisualLines )
             {
                 if ( visual.VisualTop + visual.Height - textView.ScrollOffset.Y < visible.Top || visual.VisualTop - textView.ScrollOffset.Y > visible.Bottom )

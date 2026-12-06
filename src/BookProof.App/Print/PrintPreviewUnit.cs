@@ -120,7 +120,7 @@ internal sealed partial class PrintPreviewUnit : Panel
                     continue;
 
                 // The trim is the edge of the page itself and is drawn solid; every other guide is dashed.
-                var pen = guide.Kind == PrintGuideKind.Trim ? new Pen( brush, GuideThickness ) : new Pen( brush, GuideThickness, GuideDashes );
+                var pen = guide.Kind == PrintGuideKind.Trim ? new Pen( brush ) : new Pen( brush, GuideThickness, GuideDashes );
                 context.DrawRectangle( null, pen, owner.GuideBounds( guide ) );
             }
         }

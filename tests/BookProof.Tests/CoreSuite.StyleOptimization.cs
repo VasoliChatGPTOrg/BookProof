@@ -193,7 +193,7 @@ internal sealed partial class CoreSuite
             var target = new CharacterTarget( "a.xhtml", source, start + 4, start );
             var preview = await OptimizationPreview( session, scope: StyleOptimizationScope.Selection, selection: target );
             var file = preview.Files.Single( file => file.Path == target.Path );
-            var position = new DocumentLocation( BookSide.Revision, target.Path, "first", 0 )
+            var position = new DocumentLocation( BookSide.Revision, target.Path, "first" )
             {
                 SourceOffset = start,
                 BlockIndex = 0

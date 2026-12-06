@@ -38,7 +38,7 @@ internal sealed class LinkedSplitLayout : IDisposable
         Grid.SizeChanged += Resize;
         _first.PropertyChanged += Remember;
         _last.PropertyChanged += Remember;
-        Place( Grid, firstPane, 0, 0 );
+        Place( Grid, firstPane, 0 );
         Place( Grid, Divider(), stacked ? 1 : 0, stacked ? 0 : 1 );
         Place( Grid, lastPane, stacked ? 2 : 0, stacked ? 0 : 2 );
     }

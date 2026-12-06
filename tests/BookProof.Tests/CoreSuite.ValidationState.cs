@@ -108,7 +108,7 @@ internal sealed partial class CoreSuite
                 && check.FamilyCounts.Select( count => count.Family ).SequenceEqual( findings.Select( row => row.Family ).Distinct().Order() )
                 && check.FamilyCounts.All( count => count.Count == findings.Count( row => row.Family == count.Family ) ),
                 "The family counters did not count each listed family once in family order" );
-            Check( new InspectionRow( InspectionRow.IssueCategory, "Manual inspection", "value", "book", "Info" ).Family == ValidationRuleFamily.Other
+            Check( new InspectionRow( InspectionRow.IssueCategory, "Manual inspection", "value", "book" ).Family == ValidationRuleFamily.Other
                 && new InspectionRow( InspectionRow.ChangeCategory, "Metadata", "value", "book", "Warning" ).Family == ValidationRuleFamily.OriginalAudit
                 && new ValidationCheck().FamilyCounts.IsEmpty && new ValidationCheck( failure: "Inspector failed" ).FamilyCounts.IsEmpty,
                 "A finding without an internal rule was given a rule family, or an empty validation counted a family" );
