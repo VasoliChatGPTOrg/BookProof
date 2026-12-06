@@ -1,4 +1,5 @@
 using Avalonia.Automation;
+using Avalonia.Controls.Primitives;
 using System.Globalization;
 
 namespace Vipl.BookProof.App;
@@ -85,7 +86,7 @@ public sealed partial class StudioWindow
     {
         ZoomSlider.PropertyChanged += ( _, e ) => Events.Start( async () =>
         {
-            if ( e.Property == Slider.ValueProperty && !_updatingZoom.Suppressed )
+            if ( e.Property == RangeBase.ValueProperty && !_updatingZoom.Suppressed )
             {
                 await ExecuteAsync( "zoom-active" );
             }
