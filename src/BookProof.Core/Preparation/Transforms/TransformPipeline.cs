@@ -65,7 +65,9 @@ public static class TransformPipeline
     /// <summary>The most matches one rule may have in one preview; a rule with more is refused rather than listed.</summary>
     public const int MaximumMatchesPerRule = 100_000;
 
+    /// <param name="rules">The rules, run in the order listed.</param>
     /// <param name="documents">The XHTML content documents the rules may change, each under its own path.</param>
+    /// <param name="ct">Cancels the dry run.</param>
     /// <exception cref="BookOperationRefusedException">An enabled rule cannot run, lists a resource that is not given, splits a character, runs too long or matches too often.</exception>
     /// <exception cref="InvalidDataException">A source in a rule's scope is not well-formed XML.</exception>
     public static TextTransformPreview Preview( TransformRuleSet rules, IReadOnlyList<TransformSource> documents, CancellationToken ct = default )
@@ -79,7 +81,7 @@ public static class TransformPipeline
         var paths = sources.Select( document => document.Path ).ToHashSet( StringComparer.Ordinal );
         if ( paths.Count != sources.Length )
         {
-            throw new ArgumentException( "Each document needs its own path.", nameof( documents ) );
+            throw new ArgumentException( ErrorText.TransformDocumentPathRepeated, nameof( documents ) );
         }
 
         return ( sources, paths );
@@ -167,7 +169,10 @@ public static class TransformPipeline
         return files.ToImmutable();
     }
 
+    /// <param name="rules">As for <see cref="Preview"/>.</param>
+    /// <param name="documents">As for <see cref="Preview"/>.</param>
     /// <param name="owner">The session whose revision the documents come from; only it may apply the preview.</param>
+    /// <param name="ct">Cancels the dry run.</param>
     internal static TextTransformPreview Run( TransformRuleSet rules, IReadOnlyList<TransformSource> documents, EditingSession? owner, CancellationToken ct )
     {
         ArgumentNullException.ThrowIfNull( rules );

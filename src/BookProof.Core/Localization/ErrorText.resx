@@ -2315,4 +2315,13 @@ AFTER
   <data name="InkChanged" xml:space="preserve">
     <value>The ink changed meanwhile; try again.</value>
   </data>
+  <data name="TransformDocumentPathRepeated" xml:space="preserve">
+    <value>Each document needs its own path.</value>
+  </data>
+  <data name="TransformRuleIdUnknown" xml:space="preserve">
+    <value>No rule has the id {0}</value>
+  </data>
+  <data name="PrintSettingUnknown" xml:space="preserve">
+    <value>Unknown print setting: {0}</value>
+  </data>
 </root>

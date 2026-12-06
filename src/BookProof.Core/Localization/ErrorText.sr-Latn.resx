@@ -2315,4 +2315,13 @@ POSLE
   <data name="InkChanged" xml:space="preserve">
     <value>Mastilo je u međuvremenu promenjeno; pokušajte ponovo.</value>
   </data>
+  <data name="TransformDocumentPathRepeated" xml:space="preserve">
+    <value>Svaki dokument mora imati svoju putanju.</value>
+  </data>
+  <data name="TransformRuleIdUnknown" xml:space="preserve">
+    <value>Nijedno pravilo nema id {0}</value>
+  </data>
+  <data name="PrintSettingUnknown" xml:space="preserve">
+    <value>Nepoznato podešavanje štampe: {0}</value>
+  </data>
 </root>
