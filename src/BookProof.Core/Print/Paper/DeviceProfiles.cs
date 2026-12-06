@@ -28,8 +28,6 @@ public static class DeviceProfileCatalog
 
     private const string TableResource = "BookProof.DeviceProfiles.json";
 
-    public static int Version { get; private set; }
-
     /// <summary>Where the screen sizes and resolutions were checked.</summary>
     public static string Source { get; private set; } = "";
 
@@ -46,7 +44,6 @@ public static class DeviceProfileCatalog
     private static ImmutableArray<DeviceProfile> Load() => EmbeddedTable.Read( TableResource,
         root =>
     {
-        Version = root.GetProperty( "version" ).GetInt32();
         Source = root.GetProperty( "source" ).GetString()!;
         return root.GetProperty( "profiles" ).EnumerateArray().Select( Profile ).ToImmutableArray();
     } );
