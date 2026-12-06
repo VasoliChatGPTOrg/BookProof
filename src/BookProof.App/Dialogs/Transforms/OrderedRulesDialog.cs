@@ -47,6 +47,8 @@ internal abstract class OrderedRulesDialog<TRule, TSelection> : TransformReviewD
 
     protected TextBox NameField { get; }
 
+    /// <param name="rules">The rules in the order they run when the editor opens.</param>
+    /// <param name="documents">The documents of the Revision the rules can be limited to.</param>
     /// <param name="preview">Runs rules over copies of the Revision; the selection it returns starts with every change accepted.</param>
     protected OrderedRulesDialog( ImmutableArray<TRule> rules, ImmutableArray<string> documents, Func<ImmutableArray<TRule>, CancellationToken, Task<TSelection>> preview )
     {
