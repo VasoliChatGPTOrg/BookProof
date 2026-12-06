@@ -327,8 +327,8 @@ internal sealed class DesignTextRenderer( Control theme,
             {
                 var original = side == BookSide.Original;
                 var role = original ? "Delete" : "Insert";
-                run.Bind( Run.BackgroundProperty, theme.GetResourceObservable( $"Studio.Diff.{role}Background" ) );
-                run.Bind( Run.ForegroundProperty, theme.GetResourceObservable( $"Studio.Diff.{role}Text" ) );
+                run.Bind( TextElement.BackgroundProperty, theme.GetResourceObservable( $"Studio.Diff.{role}Background" ) );
+                run.Bind( TextElement.ForegroundProperty, theme.GetResourceObservable( $"Studio.Diff.{role}Text" ) );
                 run.TextDecorations = StylePresentation.MergeDecorations( run.TextDecorations, original ? TextDecorations.Strikethrough : TextDecorations.Underline );
             }
             target.Add( run );
