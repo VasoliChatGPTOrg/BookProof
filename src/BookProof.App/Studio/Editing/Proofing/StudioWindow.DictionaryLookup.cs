@@ -43,7 +43,7 @@ public sealed partial class StudioWindow
     {
         if ( OnlineLexicalLookup.Address( word, language ) is not { } address )
             return UiText.DictionaryLookupNoWord;
-        return UiText.Format( await ExternalLinks.OpenAsync( this, address ) ? UiText.DictionaryLookupOnlineOpened : UiText.DictionaryLookupOnlineFailed, address.Host );
+        return UiText.Format( await ExternalLinks.OpenAsync( TopLevel.GetTopLevel( this )!, address ) ? UiText.DictionaryLookupOnlineOpened : UiText.DictionaryLookupOnlineFailed, address.Host );
     }
 
     private static string RemoveLexicalDictionary( LexicalDictionaryLibrary library, string? path )
