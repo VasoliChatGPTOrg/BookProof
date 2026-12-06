@@ -24,7 +24,7 @@ public sealed record CssTransformRule( string Id, string Name, bool Enabled, str
 
 /// <summary>
 /// An ordered set of CSS transform rules, run in the order listed. A set refuses a rule a rules file could not hold;
-/// whether each rule can run is a separate question <see cref="Validate"/> answers, so an unfinished rule can be kept.
+/// whether each rule can run is a separate question <see cref="ElementTransformRuleSet{TRule}.Validate"/> answers, so an unfinished rule can be kept.
 /// </summary>
 public sealed class CssTransformRuleSet : ElementTransformRuleSet<CssTransformRule>
 {
