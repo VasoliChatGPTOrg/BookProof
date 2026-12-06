@@ -11,7 +11,7 @@ internal sealed partial class GuiSuite
         const string valid = """{"version":1,"language":"sr-Latn","terms":["čita","čita","knjiga"]}""";
         var path = Path.Combine( TempDirectory, "serbian.bookproofdict" );
         var encoding = Encoding.Unicode;
-        studio.Files.Pick = ( _, patterns ) => Task.FromResult<string?>( patterns.Contains( "*.bookproofdict" ) ? path : null );
+        studio.Files.Pick = ( _, patterns ) => Task.FromResult( patterns.Contains( "*.bookproofdict" ) ? path : null );
         studio.State.ProjectDictionary.Add( ProofingTerm.Create( "sr-Latn", "knjiga" ) );
         File.WriteAllText( path, """{"version":1,"language":"sr-Latn","terms":["new",42]}""", encoding );
         Execute( studio, "import-dictionary" );
@@ -44,7 +44,7 @@ internal sealed partial class GuiSuite
         Choose();
         Check( File.ReadAllText( path ) == "previous contents" );
 
-        studio.Files.SavePath = ( _, pattern ) => Task.FromResult<string?>( pattern == "*.bookproofdict" ? path : null );
+        studio.Files.SavePath = ( _, pattern ) => Task.FromResult( pattern == "*.bookproofdict" ? path : null );
         Choose();
         var exported = ProofingDictionaryFile.Parse( File.ReadAllBytes( path ) );
         Check( exported.Language == "sr-Latn" && exported.Encoding == "UTF-8" && exported.Terms.Single().Text == "čita" );
