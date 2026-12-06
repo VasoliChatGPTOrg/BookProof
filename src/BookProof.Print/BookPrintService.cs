@@ -103,9 +103,10 @@ public sealed class BookPrintService
         var listed = PrintContentsPages.Locate( document, flow.Contents, flow.ElementOrder );
         var pdfSettings = PrintPdfSettings.Read( profile );
         using var layer = await PrintRunningLayer.LayOutAsync( new( running, page, output, listed, context, fonts.Css, language ), pages.Length, findings );
+        var runningPages = layer.Pages;
         pages = [ .. pages.Select( ( laidOut, index ) => laidOut with
         {
-            Running = layer.Pages[ index ]
+            Running = runningPages[ index ]
         } ) ];
         var pdf = await WritePdfAsync( document, context, new( output, pdfSettings, contents.PdfOutline ? listed : [], layer, running.NumbersDifferFromPages ), cancellationToken );
         findings.AddRange( pdfSettings.NotApplied.Select( key => new PrintFinding( PrintFindingKind.PdfSettingNotApplied, ErrorText.Format( ErrorText.PrintPdfSettingNotApplied, key ) ) ) );
