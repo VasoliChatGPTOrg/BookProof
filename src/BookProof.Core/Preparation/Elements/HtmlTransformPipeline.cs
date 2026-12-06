@@ -8,7 +8,8 @@ namespace Vipl.BookProof.Core;
 /// Runs ordered HTML transform rules as a dry run over copies of the given sources. Each enabled rule selects elements
 /// in the body of a document as it reads before any rule runs, by a CSS selector or an XPath expression, and changes
 /// them in rule order; an element an earlier rule removed or unwrapped is not changed again. A change that would take
-/// away an id a link in the given documents points to is listed as one that cannot be accepted. Nothing is fetched or
+/// away an id a link in the given documents, or an entry of the book's NCX, points to is listed as one that cannot be
+/// accepted. Nothing is fetched or
 /// run, and the sources given are never changed.
 /// </summary>
 public static class HtmlTransformPipeline
@@ -16,33 +17,53 @@ public static class HtmlTransformPipeline
     /// <summary>The attributes whose value may point at an element of a document by its id.</summary>
     private static readonly string[] LinkAttributes = [ "href", "xlink:href" ];
 
+    /// <summary>The attribute by which an NCX navigation point or page target names its place in a content document.</summary>
+    private const string NcxTargetAttribute = "src";
+
     /// <param name="documents">The XHTML content documents of the book, each under its own path; links in all of them are honoured.</param>
+    /// <param name="references">
+    /// Sources that are never changed but whose references are honoured (#586): the book's NCX files and content
+    /// documents the rules do not run over, each under its own path. An id one of them points to is protected like
+    /// the target of a link in a given document.
+    /// </param>
     /// <exception cref="BookOperationRefusedException">An enabled rule cannot run, lists a resource that is not given or selects too many elements.</exception>
     /// <exception cref="InvalidDataException">A source in a rule's scope is not well-formed XML.</exception>
-    public static HtmlTransformPreview Preview( HtmlTransformRuleSet rules, IReadOnlyList<TransformSource> documents, CancellationToken ct = default ) => Run( rules, documents, null, ct );
+    public static HtmlTransformPreview Preview( HtmlTransformRuleSet rules, IReadOnlyList<TransformSource> documents, IReadOnlyList<TransformSource>? references = null, CancellationToken ct = default )
+        => Run( rules, documents, references, null, ct );
 
     /// <param name="owner">The session whose revision the documents come from; only it may apply the preview.</param>
-    internal static HtmlTransformPreview Run( HtmlTransformRuleSet rules, IReadOnlyList<TransformSource> documents, EditingSession? owner, CancellationToken ct )
+    internal static HtmlTransformPreview Run( HtmlTransformRuleSet rules, IReadOnlyList<TransformSource> documents, IReadOnlyList<TransformSource>? references, EditingSession? owner, CancellationToken ct )
     {
         ArgumentNullException.ThrowIfNull( rules );
         var ( sources, paths ) = TransformPipeline.Sources( documents );
-        var run = new HtmlTransformRun( new( rules.Rules, HtmlTransformRuleSet.Problem, paths ), LinkTargets( sources, ct ) );
+        var targets = new Dictionary<( string, string ), string>();
+        AddLinkTargets( targets, sources, LinkAttributes, ct );
+        AddLinkTargets( targets, references ?? [], [ .. LinkAttributes, NcxTargetAttribute ], ct );
+        var run = new HtmlTransformRun( new( rules.Rules, HtmlTransformRuleSet.Problem, paths ), targets );
         run.Changes.ReadEach( sources, ( document, source ) => run.Read( document, source, ct ), ct );
         return new( owner, rules, run.Changes.Complete( sources ), run.Elements );
     }
 
+    /// <summary>The NCX files of a book, which name places in its content documents without being content themselves.</summary>
+    internal static TransformSource[] NavigationSources( IReadOnlyDictionary<string, ImmutableArray<byte>> resources ) =>
+    [
+        .. resources
+            .Where( resource => resource.Key.EndsWith( EpubFormat.NcxExtension, StringComparison.OrdinalIgnoreCase ) )
+            .OrderBy( resource => resource.Key, StringComparer.Ordinal )
+            .Select( resource => new TransformSource( resource.Key, System.Text.Encoding.UTF8.GetString( resource.Value.AsSpan() ) ) )
+    ];
+
     /// <summary>
-    /// Every element id a link in the documents points to, by document path and id, with the first document that links
-    /// to it. A document that is not well-formed contributes no link here; it is refused when a rule reads it.
+    /// Adds every element id a link in the sources points to, by document path and id, with the first source that
+    /// links to it. A source that is not well-formed contributes no link here; a document is refused when a rule reads it.
     /// </summary>
-    private static Dictionary<( string Path, string Id ), string> LinkTargets( ImmutableArray<TransformSource> sources, CancellationToken ct )
+    private static void AddLinkTargets( Dictionary<( string Path, string Id ), string> targets, IEnumerable<TransformSource> sources, string[] attributes, CancellationToken ct )
     {
-        var targets = new Dictionary<( string, string ), string>();
         foreach ( var source in sources )
         {
             try
             {
-                foreach ( var link in SourceXml.Read( source.Source, ct ).SelectMany( element => element.Attributes ).Where( attribute => LinkAttributes.Contains( attribute.Name ) ) )
+                foreach ( var link in SourceXml.Read( source.Source, ct ).SelectMany( element => element.Attributes ).Where( attribute => attributes.Contains( attribute.Name ) ) )
                 {
                     var fragment = link.Value.IndexOf( '#' );
                     if ( fragment < 0 || fragment == link.Value.Length - 1 || Book.IsRemote( link.Value ) )
@@ -55,8 +76,6 @@ public static class HtmlTransformPipeline
             {
             }
         }
-
-        return targets;
     }
 
     /// <summary>What one preview accumulates: the changes of every document and what each rule selected and changed.</summary>

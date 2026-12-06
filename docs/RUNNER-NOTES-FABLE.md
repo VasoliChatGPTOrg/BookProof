@@ -28,7 +28,30 @@ only if the remaining points ("Not done" in its section) are split into their ow
 | #471 Regression | `266c131` | Command matrix, its CI ratchet, the refused-command check. | Most of the audit. |
 | #440 Dictionary | `08b2af5`, `5933ff5`, third and fourth slices below | StarDict reader, language-aware look-up, look-up command with dialog and imported dictionaries. | Anchored Reading popup, look-up on click. |
 | #467 Research layout | `8c60a4f`, second slice below | Read-only Used sources overview with citing places, search of the records, origin and identifiers of the chosen record, cited text selected on opening. | Docked Research pane, online catalog. |
+| #586 Nav/NCX link protection | section below | Ids that the EPUB nav, the NCX and documents outside a stage's scope point to are protected in HTML rules and automation stages, also inside a removed subtree. | Protecting the navigation document's own structure from rules; move/reorder operations (evaluation below). |
 | #439 Ink | `1d9c032`, `93bf7e9`, `be021e0` | Core model; drawing and erasing on Design blocks with pen, pencil, marker and eraser tools. | Ribbon placement, custom color and width, margin canvas, touch/stylus and tablet evidence, orphan list. |
+
+## 2026-12-06 — #586 Protect navigation and NCX references in DOM transforms (Core)
+
+- Labelled `runner: fable`; follow-up to #456.
+- Finding: the EPUB navigation document was already read (it is an auxiliary content document of the Revision), so
+  its nested links were protected; the NCX was not read at all, and an automation stage with a scope ignored links
+  from documents outside that scope.
+- `HtmlTransformPipeline.Preview/Run` take `references`: sources that are never changed but whose `href`,
+  `xlink:href` and NCX `content@src` references are honoured. The session passes the Revision's `.ncx` resources;
+  an automation HTML stage passes the documents outside its scope and the NCX. Percent-encoded fragments and ids
+  inside a removed subtree are covered. The NCX stays byte-identical.
+- Test: `CoreSuite.HtmlTransforms` "An id that the navigation document, the NCX or a document outside the scope
+  points to cannot be taken away, also inside a removed subtree" (nested nav entry, nested navPoint, pageTarget,
+  cross-document link, scoped stage, session with a real NCX resource, and the negative case without the NCX).
+- Local evidence: Core suite 604 passed; clones 0; tests/ci 89 OK. No App code changed; the existing dialog already
+  shows a blocked change with its target and the referring file.
+- Evaluation of move/reorder (asked by the issue, not implemented): both need a destination selector and a position,
+  change two places of one document at once, and must re-anchor ids, notes and reading positions (#185/#421). They do
+  not fit the present one-element edit model; they should be a separate operation kind with its own preview rows, as
+  a separate issue under #429.
+- Not done: rules still run over the navigation document itself like over any content document (an `ol` rule can
+  restructure it); excluding or guarding it is an open decision for the owner.
 
 ## 2026-12-05 — #439 Ink: anchored stroke model, eraser hit testing and undo (Core)
 

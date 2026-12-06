@@ -1,3 +1,4 @@
+using System.Text;
 using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.Tests;
@@ -131,6 +132,62 @@ internal sealed partial class CoreSuite
             Check( await TransformRefusal( () => Task.FromResult( preview.Accept( [ 2 ] ) ) ) == ErrorText.Format( ErrorText.HtmlRuleChangeBreaksLink, 2, "inner", "text/b.xhtml" ), "A change that breaks a link was written" );
             var written = preview.AcceptAll().Single();
             Check( written.Path == "text/a.xhtml" && BodyOf( written.After ).Trim() == "<h1 id='t'>Title</h1><div id='box'><p id='inner'>x</p></div>y<a href='#t'>up</a>", "The acceptable changes wrote other source: " + BodyOf( written.After ) );
+        } );
+
+        // Issue #586 ("Extend [link protection] to EPUB nav and NCX, including IDs inside removed subtrees ...; Test
+        // nested and cross-document links"), follow-up to #456: an id that a nested entry of the EPUB navigation document,
+        // an NCX navigation point or page target, or a document outside an automation stage's scope points to is
+        // protected like the target of a link in a content document; the NCX is never changed.
+        await Test( "An id that the navigation document, the NCX or a document outside the scope points to cannot be taken away, also inside a removed subtree",
+            async () =>
+        {
+            const string ncx = "<ncx xmlns='http://www.daisy.org/z3986/2005/ncx/' version='2005-1'><navMap><navPoint id='n1' playOrder='1'><navLabel><text>One</text></navLabel><content src='text/a.xhtml#deep'/>"
+                + "<navPoint id='n2' playOrder='2'><navLabel><text>Two</text></navLabel><content src='text/a.xhtml#sp%20ace'/></navPoint></navPoint></navMap>"
+                + "<pageList><pageTarget id='p1' type='normal'><navLabel><text>1</text></navLabel><content src='text/b.xhtml#page1'/></pageTarget></pageList></ncx>";
+            var chapter = new TransformSource( "text/a.xhtml", HtmlChapter( "<section id='outer'><div><p id='deep'>x</p></div></section><p id='sp ace'>y</p><p id='navonly'>z</p><p id='free'>w</p>" ) );
+            var pages = new TransformSource( "text/b.xhtml", HtmlChapter( "<span id='page1'/><p id='other'>v</p>" ) );
+            var nav = new TransformSource( "nav.xhtml", HtmlChapter( "<nav xmlns:epub='http://www.idpf.org/2007/ops' epub:type='toc'><ol><li><a href='text/a.xhtml'>A</a><ol><li><a href='text/a.xhtml#navonly'>Nested</a></li></ol></li></ol></nav>" ) );
+            var rules = new HtmlTransformRuleSet( [ HtmlRule( "section#outer", "remove" ), HtmlRule( "p", "unset id" ), HtmlRule( "span", "unwrap" ) ] );
+            TransformSource[] references = [ new( "toc.ncx", ncx ) ];
+            var preview = HtmlTransformPipeline.Preview( rules, [ chapter, pages, nav ], references );
+            Check( preview.Findings.Where( finding => finding.Blocked ).Select( finding => ( finding.Path, finding.BrokenTarget, finding.LinkedFrom ) ).Order().SequenceEqual(
+                [ ( "text/a.xhtml", "deep", "toc.ncx" ), ( "text/a.xhtml", "navonly", "nav.xhtml" ), ( "text/a.xhtml", "sp ace", "toc.ncx" ), ( "text/b.xhtml", "page1", "toc.ncx" ) ] ),
+                "The ids the navigation document and the NCX point to were not protected: " + string.Join( "; ", preview.Findings.Select( finding => ( finding.Path, finding.BrokenTarget, finding.LinkedFrom ) ) ) );
+            var written = preview.AcceptAll();
+            Check( written.Select( file => file.Path ).SequenceEqual( [ "text/a.xhtml", "text/b.xhtml" ] )
+                && BodyOf( written[ 0 ].After ).Trim() == "<section id='outer'><div><p id='deep'>x</p></div></section><p id='sp ace'>y</p><p id='navonly'>z</p><p>w</p>"
+                && BodyOf( written[ 1 ].After ).Trim() == "<span id='page1'/><p>v</p>",
+                "The acceptable changes did not keep every navigation target: " + string.Join( " | ", written.Select( file => BodyOf( file.After ) ) ) );
+
+            // Without the NCX the same rules may take those ids away, so the protection is the reference's and not a general refusal.
+            Check( HtmlTransformPipeline.Preview( rules, [ chapter, pages, nav ] ).Findings.Where( finding => finding.Blocked ).Select( finding => finding.BrokenTarget ).SequenceEqual( [ "navonly" ] ),
+                "An id only the NCX points to was protected without the NCX" );
+
+            // A stage scoped to one document still honours a link from a document outside its scope and the book's NCX.
+            TransformSource[] book = [ new( "a.xhtml", HtmlChapter( "<p id='t'>x</p><p id='n'>y</p><p id='f'>z</p>" ) ), new( "b.xhtml", HtmlChapter( "<a href='a.xhtml#t'>there</a>" ) ) ];
+            var stage = AutomationStage.Of( "Ids", new HtmlTransformRuleSet( [ HtmlRule( "p", "unset id" ) ] ) ) with
+            {
+                Scope = [ "a.xhtml" ]
+            };
+            var resources = ImmutableDictionary<string, ImmutableArray<byte>>.Empty.Add( "toc.ncx",
+                [ .. Encoding.UTF8.GetBytes( "<ncx xmlns='http://www.daisy.org/z3986/2005/ncx/'><navMap><navPoint id='n1'><content src='a.xhtml#n'/></navPoint></navMap></ncx>" ) ] );
+            var staged = AutomationPipeline.Preview( new( [ stage ] ), book, resources );
+            Check( staged.Files is [ { Path: "a.xhtml" } file ] && BodyOf( file.After ).Trim() == "<p id='t'>x</p><p id='n'>y</p><p>z</p>", "A scoped stage took away an id that a document outside its scope or the NCX points to" );
+
+            // The session reads the NCX of the Revision itself and leaves it byte-identical.
+            var revision = await SpineBook( "navigation.epub", [ ( "a.xhtml", HtmlChapter( "<p id='t'>x</p><p id='f'>z</p>" ) ) ],
+                ( "nav.xhtml", HtmlChapter( "<nav xmlns:epub='http://www.idpf.org/2007/ops' epub:type='toc'><ol><li><a href='a.xhtml'>A</a></li></ol></nav>" ), "nav" ) );
+            ImmutableArray<byte> toc = [ .. Encoding.UTF8.GetBytes( "<ncx xmlns='http://www.daisy.org/z3986/2005/ncx/'><navMap><navPoint id='n1'><content src='a.xhtml#t'/></navPoint></navMap></ncx>" ) ];
+            revision.Resources[ "toc.ncx" ] = toc;
+            var session = new EditingSession( new ReviewProject
+            {
+                After = revision
+            } );
+            var own = await session.PreviewHtmlTransformsAsync( new( [ HtmlRule( "p", "unset id" ) ] ) );
+            Check( own.Findings.Select( finding => ( finding.BrokenTarget, finding.LinkedFrom ) ).SequenceEqual( [ ( "t", "toc.ncx" ), ( null, null ) ] ), "The session did not protect the target of its Revision's NCX" );
+            await session.ApplyHtmlTransformsAsync( own );
+            Check( BodyOf( session.Project.After!.GetDocumentSource( "a.xhtml" ) ).Trim() == "<p id='t'>x</p><p>z</p>" && session.Project.After.Resources[ "toc.ncx" ].SequenceEqual( toc ),
+                "Applying the session preview took away the NCX target or changed the NCX" );
         } );
 
         // Issue #456 (test invalid selectors; validate output; no arbitrary scripts): a rule that cannot run is named with its

@@ -149,7 +149,12 @@ public static class AutomationPipeline
                 var styles = CssTransformPipeline.Run( stage.CssRules!, sources, resources, null, ct );
                 return ( styles.Findings.Length, styles.AcceptAll( ct ) );
             case AutomationStageKind.Html:
-                var elements = HtmlTransformPipeline.Run( stage.HtmlRules!, sources, null, ct );
+                // Documents outside the stage's scope and the book's NCX still point into the documents it changes (#586).
+                TransformSource[] references = [ .. documents
+                    .Where( document => sources.All( source => source.Path != document.Path ) )
+                    .Select( document => new TransformSource( document.Path, current[ document.Path ] ) ),
+                    .. HtmlTransformPipeline.NavigationSources( resources ) ];
+                var elements = HtmlTransformPipeline.Run( stage.HtmlRules!, sources, references, null, ct );
                 return ( elements.Findings.Length, elements.AcceptAll( ct ) );
             default:
                 var text = TransformPipeline.Run( stage.TextRules!, sources, null, ct );
