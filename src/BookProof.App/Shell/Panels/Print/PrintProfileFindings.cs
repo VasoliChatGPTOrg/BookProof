@@ -17,6 +17,7 @@ internal sealed class PrintProfileFindings
     private readonly Action<PrintSettingDefinition, bool> _reveal;
     private readonly SuppressionScope _showing = new();
 
+    /// <param name="names">The name scope the findings list registers in.</param>
     /// <param name="reveal">Shows a setting's field in the inspector, and moves the focus to it when the flag is set.</param>
     internal PrintProfileFindings( INameScope names, Action<PrintSettingDefinition, bool> reveal )
     {
