@@ -98,21 +98,70 @@ placeholder (see RUNNER-HANDOFF.md). TD-58 to TD-63 (#558–#563) were not start
 | #464 Findings table | `39350af6`, `a03611c0`, `abcebab8`, `2638ce50`, `51d93dd6`, `4bc2a0a0`, `37bbab9d`, `41b297f8` | One findings table for validation and proofing, with filter, context, a choice of suggestions, accept-all as one Undo step and a narrow-dock summary. Build 764; 14 owner-approved baselines. | Shared result registry; accessibility and correction integration. |
 | #470 Validation ribbon | `15bbcdc3`, `e271000b`, `39167ee7`, `7b1ca02f`, `0615b97b`, `9ee6e251`, `bd76eb96` | One Validation ribbon in every checking workspace, with previous and next problem, cancel, and category counts and filter. Build 764. | Shared result registry (with #464). |
 
-## 2026-12-06: work in progress (not pushed to main)
+## 2026-12-06: stopped work on branches (not on main)
 
-These run as local worktrees. Each will be verified in full (build, Core, full GUI, captures) and then pushed to main.
-The SHAs will be added here once pushed. Nothing below is on main yet.
+The owner stopped the runner on 2026-12-06 for a general inspection. The three pieces of work below are committed on
+their own branches and are **not** on main. None of them passed the full verification (full GUI suite and captures).
+Merge none of them on these notes alone.
 
-- **#451–#453 Preparation UI.** The native UI over the Core previews already on main.
-  - The #451 slice is committed locally.
-  - The #452 and #453 UI are in progress.
-- **#537 (restored #483) large EPUB export in the browser head.** Fix the export and restore the browser regression
-  check that `3600945` removed. RUNNER-HANDOFF.md asks for this fix before new feature work.
-- **#442/#443 print ribbon and inspector.**
-  - Enable the print ribbon commands whose features have since landed: preview (#446), PDF export and preflight
-    (#418/#461), and the rule editors (#454–#456). Keep a truthful disabled reason for whatever is still missing.
-  - Reconcile the inspector diagnostics of #448–#450.
-  - Implement the no-space/blank-line mutual exclusion.
+### `claude/opus-451-452-preparation-review` (`39971e85`, on main `c7546e33`)
+
+- `3041d2a8` #451 adds *Normalize book text* in the Preparation ribbon's Text group.
+  - It converts Serbian Latin to Cyrillic and back, and offers smart or plain punctuation and opt-in lossy ASCII.
+  - Its preview covers every content document and lists each change with its exact source before and after.
+    Unchanged foreign words are listed with their reason.
+  - Changes are accepted or rejected one by one, then applied as one Undo step, with a guard against documents edited
+    after the preview.
+  - An unknown declared encoding is refused with a localized message.
+- `b6cc1fa5` #452: the Heuristics button opens a review instead of the inspector section.
+  - The rules are unwrap, dehyphenation, blank paragraphs, scene breaks and headings. All start off while heuristics
+    are off in the profile.
+  - Each proposal shows its rule, confidence, before and after, and the evidence for and against.
+  - Both dialogs build on #454's `TransformReviewDialog` and `PreparationReviewDialog`. An invalid draft is kept and
+    refuses the preview, and the Original is never changed.
+- `39971e85` #453 is test-only. The flaky structure-detection check compared two exports that differ only in ZIP entry
+  timestamps; it now compares the archive entries.
+- **Evidence.**
+  - On `c7546e33`: Release build with 0 warnings, formatting 0, clones exit 0.
+  - In the agent's worktree on `5fa59861`: Core 609/609 and the focused GUI subsets (heuristic 3, rule editor 5, dry
+    run 4, text normalization 2, ASCII 1, print ribbons 1).
+  - Captures: 17 of 17 baselines match.
+  - The full GUI suite and the single-view checks did not run.
+- **Open.**
+  - The #453 structure-detection UI was not started.
+  - `<hr class="scene-break"/>` is refused by the default validation profile and needs an owner decision: allow the
+    class or offer a choice.
+  - The renumberHeadings, italicize and entityIndent rules have no Core yet.
+  - In the full capture run, the new dialogs and the existing #454 `transform-rules-*` capture render overlapped and
+    clipped on unmodified main as well. This is probably caused by the capture order. It renders correctly alone.
+  - The "Left as written" list leaves empty space.
+
+### `claude/opus-537-browser-export` (`7a10d350`)
+
+- `84ca1bac` #537 (restored #483): in the browser head, a large EPUB export waited about 12.5 s for a
+  navigation-map rebuild queued by the status bar's position lookup.
+  - Position lookups now wait while a file write runs and resume after it.
+  - In a local Chromium build, the 41-chapter download arrives after 2.7 to 3.1 s instead of 15.7 s. The bytes and
+    the book are unchanged.
+  - It restores the browser regression check. The agent was stopped while its rebased smoke runs were running.
+- `7a10d350` fixes a single-view build failure on current main, caused by `453ca201` (#440):
+  `ExternalLinks.OpenAsync` needs a `TopLevel`, and the single-view `StudioWindow` is a control. Not yet verified.
+
+### `claude/opus-442-443-print-inspector` (`e13e084c`)
+
+- **#443.**
+  - Each row of `PrintSettings.json` now states what the print does with the setting: `notApplied` (with its issue),
+    `interfaceOnly`, `excludes` (no-space and blank-line spacing are mutually exclusive) and `appliesWhen`.
+  - A Core test keeps these marks equal to the settings the engine mappings read.
+  - The inspector shows notes and problems at each field. `PrintProfiles.Edit` switches the excluded mode off in the
+    same Undo step.
+- **#442.** No waiting print command had a feature that exists now. The commands keep truthful reasons with corrected
+  owners:
+  - *Before*/*after* waits for #591;
+  - *Compare changes* waits for an output-only preparation (#454);
+  - *Print* waits for a printer (#418).
+- **Evidence.** The commit includes Core and GUI tests. The agent was stopped during formatting and the CI checks, so
+  formatting, clones, the full suites and the captures are unverified.
 
 ## Decisions and actions for the owner
 
