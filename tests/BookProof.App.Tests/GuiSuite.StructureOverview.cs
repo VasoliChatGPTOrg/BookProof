@@ -97,7 +97,7 @@ internal sealed partial class GuiSuite
         static Func<BookStructure, StructureNode> Entry( string label ) => shown => shown.Contents.Single( node => node.Label == label );
         var openedSecond = UiText.Format( UiText.StructureOverviewOpened, "second.xhtml" );
         Opens( Entry( "Target" ), "second.xhtml", openedSecond, "A contents node was not opened" );
-        Check( offered!.ActivePath == "book.xhtml", "The overview was not opened on the document that was active" );
+        Check( offered.ActivePath == "book.xhtml", "The overview was not opened on the document that was active" );
         Opens( shown => shown.Spine[ 0 ], "book.xhtml", UiText.Format( UiText.StructureOverviewOpened, "book.xhtml" ), "A spine node was not opened" );
         Opens( Entry( "Lost" ), "second.xhtml", openedSecond, "An entry with a missing anchor did not open its document" );
         Opens( Entry( "Missing" ), "second.xhtml", UiText.StructureOverviewContextChanged, "A node without a file was opened" );
