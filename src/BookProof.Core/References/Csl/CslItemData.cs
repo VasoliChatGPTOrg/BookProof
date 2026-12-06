@@ -215,7 +215,7 @@ public sealed partial record CslItemData( string Id, string Type, ImmutableDicti
                 return new( [ .. points.Select( point => point!.Value.Month == 0 && seasonMonth != 0 ? point.Value with
                 {
                     Month = seasonMonth
-                } : point!.Value ) ],
+                } : point.Value ) ],
                     Circa: circa );
             }
         }
@@ -256,7 +256,7 @@ public sealed partial record CslItemData( string Id, string Type, ImmutableDicti
         var points = ends.Select( end => IsoDate().Match( end.Trim() ) ).ToArray();
         if ( ends.Length is 1 or 2 && points.All( match => match.Success ) )
         {
-            var parsed = points.Select( match => new CslDatePoint( Number( match.Groups[ 1 ] ), Number( match.Groups[ 2 ] ), Number( match.Groups[ 3 ] ) ) );
+            CslDatePoint[] parsed = [ .. points.Select( match => new CslDatePoint( Number( match.Groups[ 1 ] ), Number( match.Groups[ 2 ] ), Number( match.Groups[ 3 ] ) ) ) ];
             if ( parsed.All( point => point.Month is >= 0 and <= 12 && point.Day is >= 0 and <= 31 ) )
                 return new( [ .. parsed ] );
         }
@@ -308,10 +308,13 @@ public sealed partial record CslItemData( string Id, string Type, ImmutableDicti
         static CslName Name( BibliographicCreator creator )
         {
             if ( creator.Literal is not null )
+            {
                 return new()
                 {
                     Literal = creator.Literal
                 };
+            }
+
             var ( particle, family ) = creator.Family is null ? ( null, null ) : SplitParticle( creator.Family );
             return new()
             {
