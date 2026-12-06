@@ -14,8 +14,9 @@ public static partial class SourceSearch
     /// Rejects a limit below one, resolves the options and pattern of the query and runs the search with them; an empty query
     /// matches nothing, so the search does not run.
     /// </summary>
-    private static SourceSearchResult Search( string query, SourceSearchOptions? options, Func<SourceSearchOptions, Regex?, SourceSearchResult> search )
+    private static SourceSearchResult Search( string query, int limit, SourceSearchOptions? options, Func<SourceSearchOptions, Regex?, SourceSearchResult> search )
     {
+        ArgumentOutOfRangeException.ThrowIfLessThan( limit, 1 );
         if ( query.Length == 0 )
             return new( [], false );
         var settings = options ?? new();
