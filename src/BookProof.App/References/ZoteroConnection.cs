@@ -1,5 +1,3 @@
-using System.Net.Http;
-
 namespace Vipl.BookProof.App.References;
 
 /// <summary>Whether the reader chose to read references from Zotero Desktop on this computer.</summary>

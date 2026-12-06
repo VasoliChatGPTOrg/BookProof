@@ -1,9 +1,7 @@
 using Avalonia.Input;
-using Avalonia.Media;
 using Avalonia.Threading;
 using TextEditor = AvaloniaEdit.TextEditor;
 using AvaloniaEdit;
-using AvaloniaEdit.Document;
 using AvaloniaEdit.Editing;
 using AvaloniaEdit.Rendering;
 

@@ -1,4 +1,3 @@
-using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Automation;
 using Vipl.BookProof.App.Shell.Geometry;

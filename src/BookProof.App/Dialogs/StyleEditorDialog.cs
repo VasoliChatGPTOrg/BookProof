@@ -1,5 +1,4 @@
 using Avalonia.Layout;
-using Vipl.BookProof.App.Documents.Fonts;
 using Vipl.BookProof.Core.Editing.Characters;
 
 namespace Vipl.BookProof.App.Dialogs;

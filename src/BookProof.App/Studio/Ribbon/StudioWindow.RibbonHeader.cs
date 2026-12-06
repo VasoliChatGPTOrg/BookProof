@@ -1,8 +1,6 @@
 using AngleSharp.Dom;
 using Avalonia.Controls.Chrome;
-using Avalonia.Controls.Primitives;
 using Avalonia.Input;
-using Avalonia.Layout;
 using Avalonia.VisualTree;
 
 namespace Vipl.BookProof.App;

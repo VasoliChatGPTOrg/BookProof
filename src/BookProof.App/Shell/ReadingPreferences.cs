@@ -1,5 +1,3 @@
-using Avalonia.Media;
-
 namespace Vipl.BookProof.App.Shell;
 
 internal enum ReadingScheme

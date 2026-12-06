@@ -1,5 +1,3 @@
-using Vipl.BookProof.App.Dialogs.Typography;
-
 namespace Vipl.BookProof.App.Dialogs.Validation;
 
 /// <summary>Lists the accessibility findings by severity, rule, resource and evidence; Go to opens the exact element.</summary>

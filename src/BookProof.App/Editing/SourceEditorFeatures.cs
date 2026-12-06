@@ -1,5 +1,4 @@
 using Avalonia.Threading;
-using Avalonia.VisualTree;
 using TextEditor = AvaloniaEdit.TextEditor;
 using AvaloniaEdit.Document;
 using AvaloniaEdit.Folding;

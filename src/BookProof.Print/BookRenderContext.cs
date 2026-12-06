@@ -1,5 +1,4 @@
 using System.Collections.Concurrent;
-using System.Text;
 using PeachBrackets;
 using PeachDrawing.Core;
 using PeachDrawing.PDF;

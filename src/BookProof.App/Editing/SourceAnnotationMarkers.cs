@@ -1,4 +1,3 @@
-using Avalonia.Media;
 using AvaloniaEdit.Rendering;
 using TextEditor = AvaloniaEdit.TextEditor;
 

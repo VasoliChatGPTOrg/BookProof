@@ -1,5 +1,4 @@
 using Avalonia.Controls.Primitives;
-using Avalonia.Layout;
 
 namespace Vipl.BookProof.App.Shell.Ribbon;
 

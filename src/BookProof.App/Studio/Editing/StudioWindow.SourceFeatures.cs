@@ -1,4 +1,3 @@
-using Avalonia.Automation;
 using Avalonia.Controls.Templates;
 using AvaloniaEdit.Editing;
 using AvaloniaEdit.Rendering;

@@ -1,4 +1,3 @@
-using Vipl.BookProof.App.Shell.Panels;
 using static Vipl.BookProof.Core.WorkspaceDockingState;
 
 namespace Vipl.BookProof.App;

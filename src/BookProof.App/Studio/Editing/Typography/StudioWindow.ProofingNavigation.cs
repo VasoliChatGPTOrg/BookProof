@@ -1,5 +1,4 @@
 using Vipl.BookProof.App.Dialogs.Proofing;
-using Vipl.BookProof.App.Shell.Panels;
 
 namespace Vipl.BookProof.App;
 

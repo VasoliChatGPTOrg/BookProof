@@ -1,5 +1,4 @@
 using Avalonia.Threading;
-using Vipl.BookProof.App.Dialogs;
 
 namespace Vipl.BookProof.App;
 

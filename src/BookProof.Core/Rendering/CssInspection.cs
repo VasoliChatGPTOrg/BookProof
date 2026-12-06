@@ -2,7 +2,6 @@ using AngleSharp.Css;
 using AngleSharp.Css.Dom;
 using AngleSharp.Dom;
 using AngleSharp.Html.Dom;
-using System.Text.RegularExpressions;
 
 namespace Vipl.BookProof.Core;
 

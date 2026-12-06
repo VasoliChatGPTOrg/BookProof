@@ -1,5 +1,3 @@
-using Vipl.BookProof.App.Shell.Panels;
-
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow

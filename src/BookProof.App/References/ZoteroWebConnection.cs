@@ -1,5 +1,3 @@
-using System.Net.Http;
-
 namespace Vipl.BookProof.App.References;
 
 /// <summary>

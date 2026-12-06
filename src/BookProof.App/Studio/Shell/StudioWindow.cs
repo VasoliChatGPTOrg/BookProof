@@ -1,8 +1,6 @@
-using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Platform;
-using Avalonia.Styling;
 using System.Text.Json;
 using static Vipl.BookProof.Core.WorkspaceDockingState;
 

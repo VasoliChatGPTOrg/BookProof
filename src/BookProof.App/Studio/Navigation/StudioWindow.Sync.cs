@@ -1,5 +1,4 @@
 using Avalonia.Automation;
-using Avalonia.VisualTree;
 
 namespace Vipl.BookProof.App;
 

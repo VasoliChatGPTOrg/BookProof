@@ -1,4 +1,3 @@
-using System.Globalization;
 using Avalonia.Layout;
 
 namespace Vipl.BookProof.App.Dialogs;

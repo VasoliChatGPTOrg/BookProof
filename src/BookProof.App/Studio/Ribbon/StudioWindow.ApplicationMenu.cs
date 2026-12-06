@@ -1,6 +1,4 @@
-using Avalonia.Controls.Primitives;
 using Avalonia.Input;
-using Avalonia.Layout;
 
 namespace Vipl.BookProof.App;
 

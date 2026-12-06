@@ -1,6 +1,5 @@
 using Avalonia.VisualTree;
 using System.Globalization;
-using Vipl.BookProof.App.Documents.Guides;
 using Vipl.BookProof.App.Shell.Geometry;
 
 namespace Vipl.BookProof.App.Documents;
