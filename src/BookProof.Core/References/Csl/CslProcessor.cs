@@ -201,10 +201,10 @@ public static class CslProcessor
         private SortValue[] SortValues( CslElement sort, CslElement context, CslItemData item, CslCiteState? cite )
         {
             _ct.ThrowIfCancellationRequested();
-            return [ .. sort.ChildrenNamed( Elements.Key ).Select( key => SortValue( key, context, item, cite ) ) ];
+            return [ .. sort.ChildrenNamed( Elements.Key ).Select( key => SortValueOf( key, context, item, cite ) ) ];
         }
 
-        private SortValue SortValue( CslElement key, CslElement context, CslItemData item, CslCiteState? cite )
+        private SortValue SortValueOf( CslElement key, CslElement context, CslItemData item, CslCiteState? cite )
         {
             var scope = new CslScope( item, cite, context, _ct )
             {
