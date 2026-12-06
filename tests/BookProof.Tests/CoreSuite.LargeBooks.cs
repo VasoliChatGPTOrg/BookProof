@@ -12,7 +12,7 @@ internal sealed partial class CoreSuite
     private static class LargeBookBudgets
     {
         internal static readonly TimeSpan Load = TimeSpan.FromSeconds( 20 );
-        internal static readonly TimeSpan Compare = TimeSpan.FromSeconds( 30 );
+        internal static readonly TimeSpan Comparison = TimeSpan.FromSeconds( 30 );
         internal static readonly TimeSpan Inspect = TimeSpan.FromSeconds( 20 );
         internal static readonly TimeSpan Export = TimeSpan.FromSeconds( 20 );
         internal const long ManagedBytes = 800L * 1024 * 1024;
@@ -61,7 +61,7 @@ internal sealed partial class CoreSuite
                 $"inspect {inspect.TotalMilliseconds:N0} ms, export {export.TotalMilliseconds:N0} ms, {held / 1024 / 1024:N0} MiB held." );
             Check( comparison.Changes.Count == LargeChapters * ( LargeParagraphs / LargeRevisionInterval ), $"The large comparison found {comparison.Changes.Count} changes" );
             Check( original.Documents.Count == LargeChapters && exported.Length > 0, "The large book did not load or export completely" );
-            Check( load <= LargeBookBudgets.Load && compare <= LargeBookBudgets.Compare && inspect <= LargeBookBudgets.Inspect && export <= LargeBookBudgets.Export,
+            Check( load <= LargeBookBudgets.Load && compare <= LargeBookBudgets.Comparison && inspect <= LargeBookBudgets.Inspect && export <= LargeBookBudgets.Export,
                 "A large book operation exceeded its budget" );
             Check( held <= LargeBookBudgets.ManagedBytes, $"The large books held {held / 1024 / 1024:N0} MiB of managed memory" );
             GC.KeepAlive( comparison );
@@ -75,12 +75,12 @@ internal sealed partial class CoreSuite
             string Word( int index ) => $"w{index:D5}";
             const int wordCount = 9000;
             var edits = Enumerable.Range( 1, 120 ).Select( edit => edit * 70 ).ToHashSet();
-            string Chapter( bool revised ) => string.Join( "\n",
+            string ChapterText( bool revised ) => string.Join( "\n",
                 Enumerable.Range( 0, wordCount / 30 ).Select( paragraph =>
                 "<p>" + string.Join( " ", Enumerable.Range( paragraph * 30, 30 ).Select( index => revised && edits.Contains( index ) ? "x" + Word( index ) : Word( index ) ) ) + "</p>" ) )
                 + "\n<p>" + string.Join( " ", Enumerable.Repeat( revised ? "same same changed same" : "same same same same", 50 ) ) + "</p>";
-            var original = await ChapterBook( ( "long.xhtml", Chapter( false ) ) );
-            var revision = await ChapterBook( ( "long.xhtml", Chapter( true ) ) );
+            var original = await ChapterBook( ( "long.xhtml", ChapterText( false ) ) );
+            var revision = await ChapterBook( ( "long.xhtml", ChapterText( true ) ) );
             var comparison = ComparisonEngine.Compare( original, revision, new CompareOptions() );
             var edited = comparison.Changes.Where( change => change.BeforeText.StartsWith( 'w' ) ).ToArray();
             Check( edited.Length == edits.Count && edited.All( change => change.AfterText == "x" + change.BeforeText && edits.Contains( int.Parse( change.BeforeText[ 1 .. ], CultureInfo.InvariantCulture ) ) ),
