@@ -43,10 +43,13 @@ csharp_indent_switch_labels = true
 # inserts; the style command owns the exception for a single simple return, break or continue.
 csharp_prefer_braces = when_multiline:warning
 resharper_braces_redundant = false
-# Object creation (TD-59, owner decision 2026-12-03): target-typed new() is the rule wherever the declaration,
-# signature or return type states the type, so an argument such as new( first, last ) is not a missing type.
+# Object creation (TD-59, owner decision 2026-12-03): target-typed new() is the rule where the declaration beside it
+# states the type. Elsewhere (an argument, a return value, a branch of a conditional) either form is accepted and
+# nothing is reported: new( first, last ) is not a missing type, and return new StudioWindow( ... ) is not a
+# redundant one, because there the written type is the only place a reader sees it.
 resharper_object_creation_when_type_evident = target_typed
 resharper_object_creation_when_type_not_evident = target_typed
+resharper_arrange_object_creation_when_type_not_evident_highlighting = none
 csharp_style_namespace_declarations = file_scoped:suggestion
 csharp_style_prefer_primary_constructors = true:suggestion
 csharp_style_pattern_matching_over_is_with_cast_check = true:suggestion

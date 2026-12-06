@@ -246,9 +246,15 @@ jobs:
         with:
           submodules: true
           persist-credentials: false
+      # The runner image also carries older runtimes in its shared .NET directory, and the inspection tool started there
+      # fails to load System.Runtime 10. A directory of its own holds only the pinned SDK and the current LTS runtime.
       - uses: actions/setup-dotnet@v6
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
         with:
           dotnet-version: '11.0.100'
+      - name: Report the .NET runtimes the inspection tool can start on
+        run: dotnet --list-runtimes
       - name: Install pinned ReSharper command line tools
         run: dotnet tool install --tool-path "$RUNNER_TEMP/resharper" JetBrains.ReSharper.GlobalTools --version 2026.3.0.2 --allow-roll-forward
       - name: Inspect entire solution at hint severity or higher
