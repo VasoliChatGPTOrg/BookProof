@@ -164,7 +164,7 @@ public static class SourceTables
             ct.ThrowIfCancellationRequested();
             // The row's cells are built now, while the row number still names this row.
             var rowIndex = row;
-            XElement[] cells = [ .. Enumerable.Range( 0, edit.Columns ).Select( column =>
+            List<XElement> cells = [ .. Enumerable.Range( 0, edit.Columns ).Select( column =>
             {
                 var cell = TableStructure.NewCell( rowIndex == 0 && edit.HeaderRow, HtmlGrammar.TableColumnScope, profile );
                 cell.Value = contents?.Cell( rowIndex, column ) ?? "";
