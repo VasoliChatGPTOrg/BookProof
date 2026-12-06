@@ -1,0 +1,26 @@
+# Qodana configuration for .github/workflows/qodana.yml.
+# https://www.jetbrains.com/help/qodana/qodana-yaml.html
+version: "1.0"
+
+linter: jetbrains/qodana-dotnet:2026.3
+
+dotnet:
+  solution: BookProof.slnx
+  configuration: Release
+
+# The linter image does not carry the SDK that global.json pins.
+bootstrap: curl -fsSL https://dot.net/v1/dotnet-install.sh | bash -s -- --jsonfile /data/project/global.json -i /usr/share/dotnet
+
+profile:
+  name: qodana.recommended
+
+# Third-party sources are inspected in their own repository.
+exclude:
+  - name: All
+    paths:
+      - external
+
+# Every reported problem, whatever its severity, fails the analysis and with it the job.
+failureConditions:
+  severityThresholds:
+    any: 0
