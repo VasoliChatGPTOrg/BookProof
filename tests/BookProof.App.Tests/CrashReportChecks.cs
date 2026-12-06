@@ -1,8 +1,5 @@
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
-using Avalonia.Headless;
-using Avalonia.Threading;
-using Vipl.BookProof.App;
 
 namespace Vipl.BookProof.App.Tests;
 

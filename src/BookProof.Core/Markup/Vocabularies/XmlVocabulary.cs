@@ -34,7 +34,7 @@ public sealed record XmlVocabulary( string Namespace, string Root, IReadOnlyDict
     /// <summary>The known vocabularies, built on first use: each vocabulary is itself built with this type's helpers.</summary>
     private static class Known
     {
-        internal static readonly Dictionary<string, XmlVocabulary> ByNamespace = new XmlVocabulary[]
+        internal static readonly Dictionary<string, XmlVocabulary> ByNamespace = new[]
         {
             PackageVocabulary.Package, PackageVocabulary.DublinCore, NavigationVocabulary.Ncx, GraphicsVocabulary.Svg, GraphicsVocabulary.MathMl
         }.ToDictionary( vocabulary => vocabulary.Namespace, StringComparer.Ordinal );

@@ -128,7 +128,7 @@ internal abstract class TransformReviewDialog<TSelection> : StudioDialog, IDispo
         {
             Classes = { "studio-transform-dry-run" }
         };
-        top.Children.Add( Docked( dryRun, Avalonia.Controls.Dock.Left ) );
+        top.Children.Add( Docked( dryRun, Dock.Left ) );
         top.Children.Add( _status );
         var review = new Grid
         {

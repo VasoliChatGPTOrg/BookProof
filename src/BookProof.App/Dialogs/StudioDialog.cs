@@ -138,11 +138,11 @@ internal class StudioDialog : Window
         {
             Classes = { "studio-dialog-panel" }
         };
-        shell.Children.Add( Docked( actions, Avalonia.Controls.Dock.Bottom ) );
+        shell.Children.Add( Docked( actions, Dock.Bottom ) );
         // A dialog whose fields name themselves has no heading section and no gap for one.
         if ( top.Children.Count > 0 && body is not null )
         {
-            shell.Children.Add( Docked( top, Avalonia.Controls.Dock.Top ) );
+            shell.Children.Add( Docked( top, Dock.Top ) );
         }
 
         // Without a body the heading is the content and fills the space above the actions.
@@ -211,7 +211,7 @@ internal class StudioDialog : Window
     }
 
     /// <summary>Places a control at one edge of a dialog's dock panel.</summary>
-    protected static Control Docked( Control control, Avalonia.Controls.Dock dock )
+    protected static Control Docked( Control control, Dock dock )
     {
         DockPanel.SetDock( control, dock );
         return control;

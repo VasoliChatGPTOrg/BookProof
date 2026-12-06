@@ -182,7 +182,7 @@ internal sealed class StyleEditorDialog : StudioDialog
         Content = PreviewForm( [ header ], _apply, new DockPanel
         {
             Classes = { "studio-dialog-detail-list" },
-            Children = { Docked( _error, Avalonia.Controls.Dock.Bottom ), content }
+            Children = { Docked( _error, Dock.Bottom ), content }
         } );
         _name.TextChanged += ( _, _ ) => Refresh();
         _tag.SelectionChanged += ( _, _ ) => Refresh();
@@ -245,7 +245,7 @@ internal sealed class StyleEditorDialog : StudioDialog
         var flyout = new Flyout
         {
             Content = list,
-            Placement = Avalonia.Controls.PlacementMode.BottomEdgeAlignedRight
+            Placement = PlacementMode.BottomEdgeAlignedRight
         };
         var showing = false;
         flyout.Opening += ( _, _ ) =>
@@ -301,7 +301,7 @@ internal sealed class StyleEditorDialog : StudioDialog
         var flyout = new Flyout
         {
             Content = choices,
-            Placement = Avalonia.Controls.PlacementMode.BottomEdgeAlignedRight
+            Placement = PlacementMode.BottomEdgeAlignedRight
         };
 
         foreach ( var color in Palette )
@@ -418,7 +418,7 @@ internal sealed class StyleEditorDialog : StudioDialog
             } );
             _css.Text = Candidate.Css;
             var inherited = _values.Keys.Where( key => !Candidate.Properties.ContainsKey( key ) ).ToArray();
-            _inheritance.Text = UiText.Format( UiText.StyleDeclaredAndInherited, Candidate.Properties.Count, inherited.Length == 0 ? Vipl.BookProof.App.Shell.Panels.InspectorPanel.NoValue : string.Join( ", ", inherited ) );
+            _inheritance.Text = UiText.Format( UiText.StyleDeclaredAndInherited, Candidate.Properties.Count, inherited.Length == 0 ? InspectorPanel.NoValue : string.Join( ", ", inherited ) );
             _apply.IsEnabled = true;
             _error.Text = "";
             var p = Candidate.Properties;

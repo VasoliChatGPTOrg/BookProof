@@ -16,7 +16,7 @@ internal sealed partial class CoreSuite
                 var path = Path.Combine( Path.GetTempPath(), $"bookproof-{Guid.NewGuid():N}.bookproof" );
                 try
                 {
-                    var html = System.Text.Encoding.UTF8.GetBytes( "<html><body><p>Captured original</p></body></html>" );
+                    var html = Encoding.UTF8.GetBytes( "<html><body><p>Captured original</p></body></html>" );
                     var original = await Book.LoadBytesAsync( "original.html", html );
                     var pdf = new byte[] { 1, 2, 3 };
                     var project = new ReviewProject
@@ -26,7 +26,7 @@ internal sealed partial class CoreSuite
                     };
                     html[ 0 ] = 0;
                     pdf[ 0 ] = 0;
-                    var replacement = await Book.LoadBytesAsync( "replacement.html", System.Text.Encoding.UTF8.GetBytes( "<html><body><p>Replacement</p></body></html>" ) );
+                    var replacement = await Book.LoadBytesAsync( "replacement.html", Encoding.UTF8.GetBytes( "<html><body><p>Replacement</p></body></html>" ) );
                     var session = new EditingSession( project );
 
                     var saving = project.SaveAsync( path );

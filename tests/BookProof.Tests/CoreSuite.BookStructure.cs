@@ -72,7 +72,7 @@ internal sealed partial class CoreSuite
                     "A reordered spine changed the identifiers of the nodes: " + ListedNodes( moved.Spine ) );
                 Check( SameResources( book, before ), "Reading the structure changed the book" );
 
-                var plain = await Book.LoadBytesAsync( "plain.html", System.Text.Encoding.UTF8.GetBytes( Page( "<p>Plain</p>" ) ) );
+                var plain = await Book.LoadBytesAsync( "plain.html", Encoding.UTF8.GetBytes( Page( "<p>Plain</p>" ) ) );
                 Check( BookStructure.Read( plain ) is { Problems: 0 } none && !none.Nodes.Any(), "A book without a package has structure nodes" );
                 return;
 

@@ -23,7 +23,7 @@ internal sealed partial class GuiSuite
             };
             Execute( studio, "element-attributes" );
             Check( offered is { Target.Element: "h2" } && offered.Target.Attributes.SequenceEqual( new ElementAttribute[] { new( "id", "target-heading" ) } ) && offered.Permitted.Contains( "class" )
-                && studio.GlobalStatus.Text == UiText.Format( UiText.AttributesCouldNotBeChanged, Vipl.BookProof.Core.Localization.ErrorText.Format( Vipl.BookProof.Core.Localization.ErrorText.TheIDIsAlreadyUsedInThisDocument, "start" ) )
+                && studio.GlobalStatus.Text == UiText.Format( UiText.AttributesCouldNotBeChanged, Core.Localization.ErrorText.Format( Core.Localization.ErrorText.TheIDIsAlreadyUsedInThisDocument, "start" ) )
                 && Chapter() == chapter,
                 "A duplicate ID was not refused: " + studio.GlobalStatus.Text );
 

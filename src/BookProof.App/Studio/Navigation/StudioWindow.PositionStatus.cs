@@ -187,7 +187,7 @@ public sealed partial class StudioWindow
         }
         if ( path != State.ActivePath )
         {
-            text = JoinPosition( System.IO.Path.GetFileName( path ), text );
+            text = JoinPosition( Path.GetFileName( path ), text );
         }
         SetPositionText( text,
             string.Join( "\n",

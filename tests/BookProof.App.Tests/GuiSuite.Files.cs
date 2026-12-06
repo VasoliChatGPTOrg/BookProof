@@ -43,7 +43,7 @@ internal sealed partial class GuiSuite
             var version = studio.Session.ChangeVersion;
             Execute( studio, "file-remove" );
             Check( studio.Session.ChangeVersion == version && studio.Session.Project.After!.Resources.ContainsKey( "chapter-two.xhtml" )
-                && studio.GlobalStatus.Text == UiText.Format( UiText.FileOperationFailed, Vipl.BookProof.Core.Localization.ErrorText.Format( Vipl.BookProof.Core.Localization.ErrorText.TheFileIsStillReferenced, "chapter-two.xhtml", 1, "nav.xhtml" ) ),
+                && studio.GlobalStatus.Text == UiText.Format( UiText.FileOperationFailed, Core.Localization.ErrorText.Format( Core.Localization.ErrorText.TheFileIsStillReferenced, "chapter-two.xhtml", 1, "nav.xhtml" ) ),
                 "A linked file was removed: " + studio.GlobalStatus.Text );
 
             Select( "chapter-two.xhtml" );

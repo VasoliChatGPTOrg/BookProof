@@ -25,7 +25,7 @@ internal sealed partial class CoreSuite
 
                 await session.SetCoverAsync( null, ImageAsset.Create( "cover.png", Convert.FromBase64String( ImagePng ) ) );
                 revision = session.Project.After!;
-                var opf = System.Text.Encoding.UTF8.GetString( [ .. revision.Resources[ revision.PackagePath! ] ] );
+                var opf = Encoding.UTF8.GetString( [ .. revision.Resources[ revision.PackagePath! ] ] );
                 Check( BookCover.Read( revision ).Path is { } cover && cover != "shared.png" && revision.Resources.ContainsKey( "shared.png" )
                        && opf.Split( BookCover.CoverProperty ).Length == 2,
                     "Replacing the cover did not move the single cover-image property: " + opf );

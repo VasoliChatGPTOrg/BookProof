@@ -1,5 +1,3 @@
-using Avalonia.Layout;
-using Avalonia.Styling;
 
 namespace Vipl.BookProof.App;
 

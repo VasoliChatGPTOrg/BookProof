@@ -59,7 +59,7 @@ internal abstract class OrderedRulesDialog<TRule, TSelection> : TransformReviewD
         _enabled = Toggle( "TransformRuleEnabled", UiText.TransformRuleEnabled );
         NameField = TextField( "TransformRuleName", "", UiText.TransformRuleName );
         NameField.MaxLength = TransformRuleSet.MaximumNameLength;
-        _scope = ChoiceField<TransformScopeKind>( "TransformRuleScope",
+        _scope = ChoiceField( "TransformRuleScope",
             [ new( TransformScopeKind.AllContentDocuments, UiText.TransformRuleScopeAll ), new( TransformScopeKind.ListedResources, UiText.TransformRuleScopeListed ) ],
             TransformScopeKind.AllContentDocuments, UiText.TransformRuleScope );
         _documents.ItemsSource = documents;

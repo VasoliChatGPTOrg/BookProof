@@ -118,15 +118,15 @@ public sealed partial class Book
 
     private async Task LoadHtmlAssetsAsync( string sourcePath, CancellationToken ct )
     {
-        var root = System.IO.Path.GetDirectoryName( System.IO.Path.GetFullPath( sourcePath ) )!;
+        var root = Path.GetDirectoryName( Path.GetFullPath( sourcePath ) )!;
         foreach ( var element in Documents[ 0 ].Dom.QuerySelectorAll( HtmlGrammar.StandaloneAssets ) )
         {
             var href = element.GetAttribute( element.LocalName == HtmlTags.Link ? MarkupAttributes.Href : MarkupAttributes.Src ) ?? "";
             if ( IsRemote( href ) || href.StartsWith( "data:", StringComparison.OrdinalIgnoreCase ) )
                 continue;
             var key = ResolvePath( Name, href );
-            var full = System.IO.Path.GetFullPath( System.IO.Path.Combine( root, key.Replace( '/', System.IO.Path.DirectorySeparatorChar ) ) );
-            if ( !full.StartsWith( root + System.IO.Path.DirectorySeparatorChar, StringComparison.Ordinal ) )
+            var full = Path.GetFullPath( Path.Combine( root, key.Replace( '/', Path.DirectorySeparatorChar ) ) );
+            if ( !full.StartsWith( root + Path.DirectorySeparatorChar, StringComparison.Ordinal ) )
                 continue;
             if ( File.Exists( full ) && new FileInfo( full ).Length < MaximumResourceBytes )
             {

@@ -143,7 +143,7 @@ public static partial class BookBookmarks
             return label.Trim();
         var text = string.Join( ' ', MarkupTags().Replace( excerpt, " " )
             .Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries ) );
-        return text.Length == 0 ? System.IO.Path.GetFileName( path ) : text.Length <= LabelLength ? text : text[ .. LabelLength ] + "…";
+        return text.Length == 0 ? Path.GetFileName( path ) : text.Length <= LabelLength ? text : text[ .. LabelLength ] + "…";
     }
 
     [ GeneratedRegex( "<[^>]*>?" ) ]

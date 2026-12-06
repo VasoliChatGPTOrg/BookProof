@@ -33,8 +33,8 @@ internal sealed partial class CoreSuite
                 var spare = BookStyles.CreateUserStyle( BookStyles.Defaults[ 0 ], "Spare" );
                 BookStyles.Save( book, spare );
                 Check( BookStyles.FindUnused( book ).Styles.Single().Id == spare.Id, "The saved spare style was not unused" );
-                var path = book.StylesheetPaths.Single( candidate => System.Text.Encoding.UTF8.GetString( book.Resources[ candidate ].AsSpan() ).StartsWith( "/* BookProof named styles", StringComparison.Ordinal ) );
-                book.Resources[ path ] = [ .. book.Resources[ path ], .. System.Text.Encoding.UTF8.GetBytes( "\n.broken { color: red; " ) ];
+                var path = book.StylesheetPaths.Single( candidate => Encoding.UTF8.GetString( book.Resources[ candidate ].AsSpan() ).StartsWith( "/* BookProof named styles", StringComparison.Ordinal ) );
+                book.Resources[ path ] = [ .. book.Resources[ path ], .. Encoding.UTF8.GetBytes( "\n.broken { color: red; " ) ];
                 var resources = book.Resources.ToDictionary( pair => pair.Key, pair => pair.Value.ToArray() );
                 var refused = false;
                 try

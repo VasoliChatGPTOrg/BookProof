@@ -15,7 +15,7 @@ internal sealed partial class CoreSuite
                 Check( changes.Take( 4 ).Select( change => change.After ).SequenceEqual( [ "„", "“", "", "…" ] ), "Serbian findings were wrong: " + ListedChanges() );
                 Check( changes.Skip( 4 ).Take( 5 ).Select( change => change.After ).SequenceEqual( [ "’", "“", "”", " – ", " " ] ),
                     "English findings were wrong: " + ListedChanges() );
-                Check( changes.Skip( 9 ).Select( change => change.Description ).SequenceEqual( [ Vipl.BookProof.Core.Localization.ErrorText.TypographyMissingHardSpace, Vipl.BookProof.Core.Localization.ErrorText.TypographyMissingHardSpace ] ),
+                Check( changes.Skip( 9 ).Select( change => change.Description ).SequenceEqual( [ Core.Localization.ErrorText.TypographyMissingHardSpace, Core.Localization.ErrorText.TypographyMissingHardSpace ] ),
                     "French hard spaces were not reported: " + ListedChanges() );
                 Check( changes.All( change => TypographySource.Substring( change.Start, change.Length ) == change.Before ) && !changes.Any( change => change.Before.Contains( "raw" ) ),
                     "A finding pointed outside its text or read preformatted text" );

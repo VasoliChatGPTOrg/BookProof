@@ -777,8 +777,8 @@ internal sealed partial class CoreSuite
         await Test( "Language tags normalize BCP 47 scripts regions extensions and grandfathered forms without changing culture",
             () =>
             {
-                var culture = System.Globalization.CultureInfo.CurrentCulture;
-                var ui = System.Globalization.CultureInfo.CurrentUICulture;
+                var culture = CultureInfo.CurrentCulture;
+                var ui = CultureInfo.CurrentUICulture;
                 foreach ( var ( input, expected ) in new[]
                          {
                              ( "SR-latn-rs", "sr-Latn-RS" ),
@@ -835,7 +835,7 @@ internal sealed partial class CoreSuite
                     }
                     Check( rejected, input );
                 }
-                Check( ReferenceEquals( culture, System.Globalization.CultureInfo.CurrentCulture ) && ReferenceEquals( ui, System.Globalization.CultureInfo.CurrentUICulture ) );
+                Check( ReferenceEquals( culture, CultureInfo.CurrentCulture ) && ReferenceEquals( ui, CultureInfo.CurrentUICulture ) );
                 return Task.CompletedTask;
             } );
         // Issue #176 (EDIT-14): element language changes only the element; this protects IDs, references, comments,
@@ -1023,8 +1023,8 @@ internal sealed partial class CoreSuite
                         ( "html-pdf", html, true, true ),
                         ( "epub-compare", epub, true, false ),
                         ( "epub-pdf", epub, true, true ),
-                        ( "edit-only", ( Book? ) null, true, false ),
-                        ( "edit-pdf", ( Book? ) null, true, true ),
+                        ( "edit-only", null, true, false ),
+                        ( "edit-pdf", null, true, true ),
                         ( "original-only", html, false, false )
                     };
                     var expected = new Dictionary<string, ReviewProject>();
@@ -1523,7 +1523,7 @@ internal sealed partial class CoreSuite
     {
         var bytes = await RewriteWorkspace( path, damage );
         var loaded = await ReviewProject.LoadAsync( path );
-        Check( loaded.LoadWarnings.Contains( Vipl.BookProof.Core.Localization.ErrorText.InvalidWorkspaceSettings ) && loaded.RequiresCompatibilityCopy
+        Check( loaded.LoadWarnings.Contains( Core.Localization.ErrorText.InvalidWorkspaceSettings ) && loaded.RequiresCompatibilityCopy
             && ( await File.ReadAllBytesAsync( path ) ).SequenceEqual( bytes ),
             "Damaged workspace settings were restored instead of reported" );
         return loaded;

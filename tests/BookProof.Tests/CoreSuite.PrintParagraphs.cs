@@ -71,7 +71,7 @@ internal sealed partial class CoreSuite
                 Check( both is { Spacing: PrintParagraphSpacing.Stated, SpacingModesConflict: true, Css: "p { margin-top: 0 } p { margin-bottom: 3em !important }" },
                     "Both spacing modes together did not leave the stated space and report the conflict: " + both.Css );
 
-                foreach ( var ( key, value ) in new ( string, decimal )[]
+                foreach ( var ( key, value ) in new[]
                          {
                              ( "leading", 0.9m ),
                              ( "leading", 3.05m ),

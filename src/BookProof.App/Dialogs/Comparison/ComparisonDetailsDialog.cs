@@ -16,7 +16,7 @@ internal sealed class ComparisonDetailsDialog : StudioDialog
         _report = report;
         Classes.Add( "studio-comparison-details-dialog" );
         Title = UiText.ChangeTypes;
-        _filter = ChoiceField<ChangeAspect?>( "ChangeAspectFilter",
+        _filter = ChoiceField( "ChangeAspectFilter",
             [ new( null, UiText.AllChangeTypes ), .. Enum.GetValues<ChangeAspect>().Select( aspect => new DialogOption<ChangeAspect?>( aspect, ChangeTypeText.Caption( aspect ) ) ) ],
             null,
             UiText.ChangeTypeFilter );
@@ -45,7 +45,7 @@ internal sealed class ComparisonDetailsDialog : StudioDialog
             new DockPanel
             {
                 Classes = { "studio-dialog-detail-list" },
-                Children = { Docked( _position, Avalonia.Controls.Dock.Bottom ), _rows }
+                Children = { Docked( _position, Dock.Bottom ), _rows }
             },
             close,
             _original,

@@ -181,6 +181,6 @@ internal sealed class LanguageDialog : StudioDialog
             throw new InvalidDataException( UiText.TheActiveProfileDoesNotPermitLanguageAttributesHere );
         }
 
-        return new( mode, mode == LanguageMode.Tag ? Vipl.BookProof.Core.LanguageTag.Normalize( ( _tag.Text ?? "" ).Trim() ) : null );
+        return new( mode, mode == LanguageMode.Tag ? LanguageTag.Normalize( ( _tag.Text ?? "" ).Trim() ) : null );
     }
 }

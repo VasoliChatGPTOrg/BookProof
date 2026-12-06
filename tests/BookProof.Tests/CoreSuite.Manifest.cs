@@ -58,7 +58,7 @@ internal sealed partial class CoreSuite
                 {
                     Id = "chapter-a"
                 } ) );
-                var opf = System.Text.Encoding.UTF8.GetString( [ .. session.Project.After!.Resources[ book.PackagePath! ] ] );
+                var opf = Encoding.UTF8.GetString( [ .. session.Project.After!.Resources[ book.PackagePath! ] ] );
                 Check( opf.Contains( "id=\"chapter-a\"" ) && opf.Contains( "idref=\"chapter-a\"" ) && !opf.Contains( "idref=\"a\"" ) && session.Project.After!.Documents[ 0 ].Path == "a.xhtml",
                     "The renamed ID was not replaced in the spine: " + opf );
                 await session.UndoAsync();

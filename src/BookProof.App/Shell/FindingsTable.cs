@@ -48,7 +48,7 @@ internal static class FindingsTable
         {
             FindingLevel.Error => ( ErrorIcon, DangerTone ),
             FindingLevel.Warning => ( WarningIcon, WarningTone ),
-            _ => ( InformationIcon, ( string? ) null )
+            _ => ( InformationIcon, null )
         };
         var severity = Caption( row.Severity );
         var summary = string.Join( DescriptionSeparator, severity, row.Category, row.Status );

@@ -9,7 +9,7 @@ internal static class ChangeDescriptions
         var projection = original ? comparison?.Before : comparison?.After;
         var start = original ? change.BeforeStart : change.AfterStart;
         var block = projection?.BlockAt( start );
-        var file = System.IO.Path.GetFileName( block?.Document ?? "" );
+        var file = Path.GetFileName( block?.Document ?? "" );
         var part = string.IsNullOrEmpty( block?.Label ) ? block?.Kind ?? UiText.Text : block.Label;
         if ( projection?.LocationAt( start ) is not { } location )
             return UiText.Format( UiText.TwoPartDetail, file, part );

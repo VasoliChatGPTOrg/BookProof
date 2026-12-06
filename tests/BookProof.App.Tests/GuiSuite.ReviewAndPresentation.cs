@@ -80,7 +80,7 @@ internal sealed partial class GuiSuite
             foreach ( var card in list.GetVisualDescendants().OfType<Border>().Where( border => border.Classes.Contains( "studio-change-card" ) ) )
             {
                 var kind = card.GetVisualDescendants().OfType<TextBlock>().First().Text ?? "";
-                Check( card.GetVisualDescendants().OfType<Viewbox>().Any() && Enum.GetValues<ChangeKind>().Any( value => kind.Contains( Vipl.BookProof.App.Review.ChangesPanel.KindLabel( value ), StringComparison.Ordinal ) ),
+                Check( card.GetVisualDescendants().OfType<Viewbox>().Any() && Enum.GetValues<ChangeKind>().Any( value => kind.Contains( ChangesPanel.KindLabel( value ), StringComparison.Ordinal ) ),
                     "A change row shows its kind only by color" );
             }
 
@@ -281,7 +281,7 @@ internal sealed partial class GuiSuite
         Test( "Normal startup opens a single EPUB from the editor and keeps its draft when entering Compare",
             () =>
         {
-            var studio = Track( ( StudioWindow ) Vipl.BookProof.App.App.CreateMainWindow( [], Scripted ) );
+            var studio = Track( ( StudioWindow ) App.CreateMainWindow( [], Scripted ) );
             studio.Show();
             Pump( studio.RefreshLiveAsync() );
             Check( studio is { Mockup: false, State: { Mode: WorkMode.Edit, RibbonTab: StudioRibbonTab.Home } } );

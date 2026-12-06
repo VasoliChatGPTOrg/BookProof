@@ -89,23 +89,23 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<string?> IndexEntryAsync( Window owner, SourceIndexTarget target ) => new IndexEntryDialog( target ).ShowDialog<string?>( owner );
 
-    public Task<Vipl.BookProof.App.Dialogs.Notes.AnnotationNoteChoice?> AnnotationNoteAsync( Window owner, string excerpt, string? note, string color )
-        => new Vipl.BookProof.App.Dialogs.Notes.AnnotationNoteDialog( excerpt, note, color ).ShowDialog<Vipl.BookProof.App.Dialogs.Notes.AnnotationNoteChoice?>( owner );
+    public Task<AnnotationNoteChoice?> AnnotationNoteAsync( Window owner, string excerpt, string? note, string color )
+        => new AnnotationNoteDialog( excerpt, note, color ).ShowDialog<AnnotationNoteChoice?>( owner );
 
     public Task<AccessibilityFinding?> AccessibilityFindingsAsync( Window owner, IReadOnlyList<AccessibilityFinding> findings )
-        => new Vipl.BookProof.App.Dialogs.Validation.AccessibilityFindingsDialog( findings ).ShowDialog<AccessibilityFinding?>( owner );
+        => new AccessibilityFindingsDialog( findings ).ShowDialog<AccessibilityFinding?>( owner );
 
-    public Task<Vipl.BookProof.App.Dialogs.References.CitationInsertChoice?> CitationInsertAsync( Window owner, CitationInsertionContext context )
-        => new Vipl.BookProof.App.Dialogs.References.CitationInsertDialog( context ).ShowDialog<Vipl.BookProof.App.Dialogs.References.CitationInsertChoice?>( owner );
+    public Task<References.CitationInsertChoice?> CitationInsertAsync( Window owner, CitationInsertionContext context )
+        => new References.CitationInsertDialog( context ).ShowDialog<References.CitationInsertChoice?>( owner );
 
     public Task<CitationItem[]?> CitationLinkAsync( Window owner, CitationLinkTarget target, IReadOnlyList<BibliographicItem> records )
-        => new Vipl.BookProof.App.Dialogs.References.CitationLinkDialog( target, records ).ShowDialog<CitationItem[]?>( owner );
+        => new References.CitationLinkDialog( target, records ).ShowDialog<CitationItem[]?>( owner );
 
     public Task<CitationItem[]?> CitationEditAsync( Window owner, CitationOccurrence occurrence, IReadOnlyList<BibliographicItem> records )
-        => new Vipl.BookProof.App.Dialogs.References.CitationEditDialog( occurrence, records ).ShowDialog<CitationItem[]?>( owner );
+        => new References.CitationEditDialog( occurrence, records ).ShowDialog<CitationItem[]?>( owner );
 
     public Task<CitationUnlinkScope?> UnlinkCitationsAsync( Window owner, IReadOnlyDictionary<CitationUnlinkScope, ImmutableArray<CitationOccurrence>> scopes, CitationUnlinkScope initial )
-        => new Vipl.BookProof.App.Dialogs.References.UnlinkCitationsDialog( scopes, initial ).ShowDialog<CitationUnlinkScope?>( owner );
+        => new References.UnlinkCitationsDialog( scopes, initial ).ShowDialog<CitationUnlinkScope?>( owner );
 
     public Task<string?> CrossReferenceAsync( Window owner, IReadOnlyList<CrossReferenceTarget> targets ) => new CrossReferenceDialog( targets ).ShowDialog<string?>( owner );
 
@@ -210,7 +210,7 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<DictionaryLookupChoice?> DictionaryLookupAsync( Window owner, DictionaryLookupRequest request ) => new DictionaryLookupDialog( request ).ShowDialog<DictionaryLookupChoice?>( owner );
 
-    public Task<ReferenceLocation?> ReferenceUsageAsync( Window owner, ReferenceUsage usage ) => new Vipl.BookProof.App.Dialogs.References.ReferenceUsageDialog( usage ).ShowDialog<ReferenceLocation?>( owner );
+    public Task<ReferenceLocation?> ReferenceUsageAsync( Window owner, ReferenceUsage usage ) => new References.ReferenceUsageDialog( usage ).ShowDialog<ReferenceLocation?>( owner );
 
     public Task<string?> PublicationReadinessAsync( Window owner, PublicationReadiness readiness ) => new PublicationReadinessDialog( readiness ).ShowDialog<string?>( owner );
 

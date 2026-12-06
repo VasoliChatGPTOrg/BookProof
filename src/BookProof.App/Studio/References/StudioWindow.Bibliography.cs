@@ -25,7 +25,7 @@ public sealed partial class StudioWindow
             return;
         if ( existing is not null )
         {
-            GlobalStatus.Text = Vipl.BookProof.Core.Localization.ErrorText.Format( Vipl.BookProof.Core.Localization.ErrorText.BibliographyAlreadyGenerated, existing );
+            GlobalStatus.Text = Core.Localization.ErrorText.Format( Core.Localization.ErrorText.BibliographyAlreadyGenerated, existing );
             return;
         }
 

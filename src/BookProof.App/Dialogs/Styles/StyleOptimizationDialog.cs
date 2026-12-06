@@ -23,7 +23,7 @@ internal sealed class StyleOptimizationOptionsDialog : StudioDialog
             new( StyleOptimizationScope.EntireEpub, UiText.OptimizationEntireEpub )
         ];
         var scope = ChoiceField( "OptimizationScope", scopes, scopes[ 0 ].Value, UiText.OptimizationScope );
-        var mode = ChoiceField<StyleOptimizationMode>( "OptimizationMode",
+        var mode = ChoiceField( "OptimizationMode",
             [
                 new( StyleOptimizationMode.Conservative, UiText.OptimizationConservative ),
                 new( StyleOptimizationMode.Consolidate, UiText.OptimizationConsolidate ),

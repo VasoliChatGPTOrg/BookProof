@@ -1,4 +1,3 @@
-using Vipl.BookProof.App.Files;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -55,7 +54,7 @@ internal sealed partial class GuiSuite
         var directory = Path.Combine( TempDirectory, "preference-fallbacks" );
         foreach ( var ( state, content ) in new[]
         {
-            ( "missing", ( string? ) null ), ( "damaged", "{ not json" ), ( "refused", "42" )
+            ( "missing", null ), ( "damaged", "{ not json" ), ( "refused", "42" )
         } )
         {
             Directory.CreateDirectory( directory );

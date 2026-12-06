@@ -194,7 +194,7 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.SelectMatchingDocumentObject;
             return;
         }
-        var target = Vipl.BookProof.Core.SourceNavigation.Resolve( book, buffer.Path, href );
+        var target = SourceNavigation.Resolve( book, buffer.Path, href );
         await OpenExplorerLocationAsync( new DocumentLocation( buffer.Side, target.Path )
         {
             ElementId = target.Fragment

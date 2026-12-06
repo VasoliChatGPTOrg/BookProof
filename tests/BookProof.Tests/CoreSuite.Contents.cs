@@ -80,9 +80,9 @@ internal sealed partial class CoreSuite
                 Check( notes.Select( note => ( note.Kind, note.Label, note.ReferenceId, note.NotePath, note.NoteId, note.Problem ) ).SequenceEqual( new[]
                     {
                         ( NoteKind.Footnote, "1", "r1", "a.xhtml", "n1", NoteProblem.None ),
-                        ( NoteKind.Unknown, "2", "r2", ( string? ) null, ( string? ) null, NoteProblem.MissingNote ),
+                        ( NoteKind.Unknown, "2", "r2", null, null, NoteProblem.MissingNote ),
                         ( NoteKind.Endnote, "3", "r3", "b.xhtml", "e1", NoteProblem.None ),
-                        ( NoteKind.Footnote, "4", ( string? ) null, "a.xhtml", "n1", NoteProblem.UnidentifiedReference ),
+                        ( NoteKind.Footnote, "4", null, "a.xhtml", "n1", NoteProblem.UnidentifiedReference ),
                         ( NoteKind.Footnote, "", null, "a.xhtml", "alone", NoteProblem.Unreferenced )
                     } ),
                     "Notes: " + string.Join( "; ", notes ) );

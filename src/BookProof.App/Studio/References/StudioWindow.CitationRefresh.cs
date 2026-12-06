@@ -39,7 +39,7 @@ public sealed partial class StudioWindow
         }
         if ( await new CitationRefreshDialog( plan ).ShowDialog<bool?>( this ) != true )
             return;
-        if ( ( work.IsCurrent ? Session.CitationRefreshRefusal( plan ) : Vipl.BookProof.Core.Localization.ErrorText.CitationRefreshOutOfDate ) is { } stale )
+        if ( ( work.IsCurrent ? Session.CitationRefreshRefusal( plan ) : Core.Localization.ErrorText.CitationRefreshOutOfDate ) is { } stale )
         {
             GlobalStatus.Text = stale;
             return;

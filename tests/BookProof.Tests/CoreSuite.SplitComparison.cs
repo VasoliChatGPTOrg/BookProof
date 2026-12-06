@@ -21,7 +21,7 @@ internal sealed partial class CoreSuite
                     "A change in a split chapter was not found once, in its own file" );
 
                 var files = SourceComparison.Compare( whole, edited );
-                Check( files.Select( file => ( file.BeforePath, file.AfterPath ) ).SequenceEqual( new ( string?, string? )[] { ( "one.xhtml", "part-1.xhtml" ), ( null, "part-2.xhtml" ) } ),
+                Check( files.Select( file => ( file.BeforePath, file.AfterPath ) ).SequenceEqual( [ ( "one.xhtml", "part-1.xhtml" ), ( null, "part-2.xhtml" ) ] ),
                     "The source comparison did not list the split files by reading order: " + string.Join( ", ", files.Select( file => file.Path ) ) );
             } );
     }

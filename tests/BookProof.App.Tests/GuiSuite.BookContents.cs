@@ -552,7 +552,7 @@ internal sealed partial class GuiSuite
         Check( ToolTip.GetTip( grow ) as string == UiText.RibbonIncreaseFontSize, "A command without a shortcut does not show its plain name" );
 
         SelectRibbonPage( studio, StudioRibbonTab.View );
-        var blocks = studio.Commands[ "show-blocks" ].OfType<Avalonia.Controls.Primitives.ToggleButton>().First();
+        var blocks = studio.Commands[ "show-blocks" ].OfType<ToggleButton>().First();
         var on = studio.State.ShowBlockBoundaries;
         Check( State().EndsWith( on ? UiText.CommandStateOn : UiText.CommandStateOff, StringComparison.Ordinal ) && State().StartsWith( UiText.RibbonBlockBoundaries, StringComparison.Ordinal ),
             "The toggle tip does not say its state: " + State() );

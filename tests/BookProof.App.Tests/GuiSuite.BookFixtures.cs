@@ -45,8 +45,8 @@ internal sealed partial class GuiSuite
 
     private static Control OpenRibbonGroup( TabItem tab, string caption )
     {
-        var strip = ( Vipl.BookProof.App.Shell.Ribbon.RibbonStrip ) tab.Content!;
-        var group = strip.Children.OfType<Vipl.BookProof.App.Shell.Ribbon.RibbonGroup>().Single( item => Avalonia.Automation.AutomationProperties.GetName( item ) == caption );
+        var strip = ( Shell.Ribbon.RibbonStrip ) tab.Content!;
+        var group = strip.Children.OfType<Shell.Ribbon.RibbonGroup>().Single( item => Avalonia.Automation.AutomationProperties.GetName( item ) == caption );
         if ( group.Child is Button { Flyout: Flyout menu } trigger )
         {
             menu.ShowAt( trigger );
@@ -204,11 +204,11 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>The text runs of the Revision's Design paragraphs, in reading order.</summary>
-    private static IEnumerable<Avalonia.Controls.Documents.Run> RevisionDesignRuns( StudioWindow studio ) => studio.Views[ BookSide.Revision ].DesignBlocks
+    private static IEnumerable<Run> RevisionDesignRuns( StudioWindow studio ) => studio.Views[ BookSide.Revision ].DesignBlocks
         .OrderBy( entry => entry.Key.Index )
         .Select( entry => EditableDesignParagraph.DisplayOf( entry.Value ) )
         .OfType<SelectableTextBlock>()
-        .SelectMany( display => display.Inlines!.OfType<Avalonia.Controls.Documents.Run>() );
+        .SelectMany( display => display.Inlines!.OfType<Run>() );
 
     /// <summary>Whether every menu item of a command shows it checked.</summary>
     private static bool MenuChecked( StudioWindow studio, string id ) => studio.Commands[ id ].OfType<MenuItem>().All( item => item.IsChecked );

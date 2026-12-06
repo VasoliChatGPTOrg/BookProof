@@ -73,7 +73,7 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
         _structure = Register( "WorkspaceDesignerStructure", new ListBox(), UiText.WorkspaceOwnTabs );
         _entryName = TextField( "WorkspaceDesignerEntryName", "", UiText.WorkspaceEntryName );
         _entryName.MaxLength = CustomWorkspaces.MaximumNameLength;
-        _size = ChoiceField<RibbonCommandSize>( "WorkspaceDesignerSize",
+        _size = ChoiceField( "WorkspaceDesignerSize",
             [ new( RibbonCommandSize.Large, UiText.CommandSizeLarge ), new( RibbonCommandSize.Small, UiText.CommandSizeSmall ), new( RibbonCommandSize.Icon, UiText.CommandSizeIcon ) ],
             RibbonCommandSize.Small,
             UiText.CommandSize );
@@ -142,10 +142,10 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
             Classes = { "studio-workspace-designer-column" },
             Children =
             {
-                Docked( StudioControls.Text( UiText.WorkspaceOwnTabs, "strong" ), Avalonia.Controls.Dock.Top ),
-                Docked( StudioControls.Row( _moveUp, _moveDown, _remove, _undoButton ), Avalonia.Controls.Dock.Bottom ),
-                Docked( Pair( UiText.WorkspaceEntryName, _entryName, UiText.CommandSize, _size ), Avalonia.Controls.Dock.Bottom ),
-                Docked( StudioControls.Row( addTab, _addGroup ), Avalonia.Controls.Dock.Bottom ),
+                Docked( StudioControls.Text( UiText.WorkspaceOwnTabs, "strong" ), Dock.Top ),
+                Docked( StudioControls.Row( _moveUp, _moveDown, _remove, _undoButton ), Dock.Bottom ),
+                Docked( Pair( UiText.WorkspaceEntryName, _entryName, UiText.CommandSize, _size ), Dock.Bottom ),
+                Docked( StudioControls.Row( addTab, _addGroup ), Dock.Bottom ),
                 _structure
             }
         };
@@ -154,9 +154,9 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
             Classes = { "studio-workspace-designer-column" },
             Children =
             {
-                Docked( StudioControls.Text( UiText.CommandCatalog, "strong" ), Avalonia.Controls.Dock.Top ),
-                Docked( _search, Avalonia.Controls.Dock.Top ),
-                Docked( StudioControls.Row( _addCommand ), Avalonia.Controls.Dock.Bottom ),
+                Docked( StudioControls.Text( UiText.CommandCatalog, "strong" ), Dock.Top ),
+                Docked( _search, Dock.Top ),
+                Docked( StudioControls.Row( _addCommand ), Dock.Bottom ),
                 _catalog
             }
         };

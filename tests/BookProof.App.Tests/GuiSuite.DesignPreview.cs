@@ -1,5 +1,4 @@
 using Avalonia.Automation;
-using Avalonia.Input;
 using Avalonia.Media;
 
 namespace Vipl.BookProof.App.Tests;

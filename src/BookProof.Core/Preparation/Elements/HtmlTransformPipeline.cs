@@ -1,4 +1,3 @@
-using AngleSharp.Dom;
 using System.Xml;
 using Change = Vipl.BookProof.Core.ElementChange<Vipl.BookProof.Core.HtmlTransformFinding, Vipl.BookProof.Core.HtmlTransformPreview.Step>;
 

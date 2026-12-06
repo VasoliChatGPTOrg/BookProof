@@ -125,7 +125,7 @@ internal sealed partial class GuiSuite
             var applied = studio.Session.Project.After;
             Execute( studio, "delete-style:" + id );
             Check( ReferenceEquals( applied, studio.Session.Project.After )
-                && studio.GlobalStatus.Text!.Contains( Vipl.BookProof.Core.Localization.ErrorText.StyleIsStillUsed, StringComparison.Ordinal ),
+                && studio.GlobalStatus.Text!.Contains( Core.Localization.ErrorText.StyleIsStillUsed, StringComparison.Ordinal ),
                 "Delete removed a style still used by a paragraph" );
         } );
 

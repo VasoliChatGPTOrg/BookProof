@@ -57,7 +57,7 @@ internal sealed partial class GuiSuite
         var foreign = Path.Combine( TempDirectory, "print-output.epub" );
         File.Delete( foreign );
         Pump( studio.ExportPrintPdfToAsync( foreign ) );
-        Check( !File.Exists( foreign ) && studio.GlobalStatus.Text == UiText.Format( UiText.PrintPdfNotExported, Vipl.BookProof.Core.Localization.ErrorText.ChoosePrintPdfDestination ),
+        Check( !File.Exists( foreign ) && studio.GlobalStatus.Text == UiText.Format( UiText.PrintPdfNotExported, Core.Localization.ErrorText.ChoosePrintPdfDestination ),
             "A destination that is not a PDF was written or not explained: " + studio.GlobalStatus.Text );
         StatePrint( studio, ( "imposition", PrintSettingValue.Of( "booklet" ) ), ( "duplex", PrintSettingValue.Of( "off" ) ) );
         Execute( studio, "print-view-sheet" );

@@ -35,7 +35,7 @@ internal sealed partial class CoreSuite
                                                                && ResourceReplacement.FilePatterns( image ).SequenceEqual( new[] { "*.png" } ),
                     "Replacement was not limited to binary images and fonts of a recognized format" );
 
-                foreach ( var ( path, replacement, refusal ) in new ( string, byte[], string )[]
+                foreach ( var ( path, replacement, refusal ) in new[]
                          {
                              ( "images/cover.png", jpeg, ErrorText.Format( ErrorText.TheReplacementFormatDiffersFromTheResource, "image/jpeg", "images/cover.png", "image/png" ) ),
                              ( "images/cover.png", [ 1, 2, 3 ], ErrorText.TheReplacementIsNotARecognizedImageOrFont ),

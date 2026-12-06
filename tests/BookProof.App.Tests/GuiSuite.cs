@@ -25,7 +25,7 @@ internal sealed partial class GuiSuite : IDisposable
         {
             if ( _fixtureWindow is not null )
                 return _fixtureWindow;
-            var studio = Track( ( StudioWindow ) Vipl.BookProof.App.App.CreateMainWindow( [], Scripted ) );
+            var studio = Track( ( StudioWindow ) App.CreateMainWindow( [], Scripted ) );
             studio.Show();
             Pump( studio.LoadBookAsync( BookSide.Original, FixtureProject.Before! ) );
             Pump( studio.LoadBookAsync( BookSide.Revision, FixtureProject.After! ) );
@@ -383,7 +383,7 @@ internal sealed partial class GuiSuite : IDisposable
 
     private StudioWindow StartupDemo()
     {
-        var studio = ( StudioWindow ) Track( Vipl.BookProof.App.App.CreateMainWindow( [ "--demo" ], Scripted ) );
+        var studio = ( StudioWindow ) Track( App.CreateMainWindow( [ "--demo" ], Scripted ) );
         studio.Show();
         Dispatcher.UIThread.RunJobs();
         Pump( studio.StartupTask );

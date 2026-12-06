@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using Vipl.BookProof.App.Dialogs.Notes;
 
 namespace Vipl.BookProof.App;
 

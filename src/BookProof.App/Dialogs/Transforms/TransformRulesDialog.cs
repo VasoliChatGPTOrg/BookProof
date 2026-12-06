@@ -25,7 +25,7 @@ internal sealed class TransformRulesDialog : OrderedRulesDialog<TextTransformRul
         _wholeWord = Toggle( "TransformRuleWholeWord", UiText.TransformRuleWholeWord );
         _pattern = SourceField( "TransformRulePattern", UiText.TransformRulePattern );
         _replacement = SourceField( "TransformRuleReplacement", UiText.TransformRuleReplacement );
-        _kind = ChoiceField<TextMatchKind>( "TransformRuleKind", [ new( TextMatchKind.Literal, UiText.TransformRuleLiteral ), new( TextMatchKind.Regex, UiText.TransformRuleRegex ) ],
+        _kind = ChoiceField( "TransformRuleKind", [ new( TextMatchKind.Literal, UiText.TransformRuleLiteral ), new( TextMatchKind.Regex, UiText.TransformRuleRegex ) ],
             TextMatchKind.Literal, UiText.TransformRuleKind );
         _matchCase.IsCheckedChanged += ( _, _ ) => EditSelected( rule => rule with
         {

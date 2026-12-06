@@ -8,7 +8,7 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var html = "<html><body>" + string.Concat( Enumerable.Range( 0, 60 ).Select( index => $"<p>{Sentence( index )}</p>" ) ) + "</body></html>";
-                var book = await Book.LoadBytesAsync( "aligned.html", System.Text.Encoding.UTF8.GetBytes( html ) );
+                var book = await Book.LoadBytesAsync( "aligned.html", Encoding.UTF8.GetBytes( html ) );
                 var options = new CompareOptions( Scope: TextScope.All );
                 var projection = TextProjection.Build( book, options );
 
@@ -706,7 +706,7 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var original = await Book.LoadBytesAsync( "loose.html",
-                    System.Text.Encoding.UTF8.GetBytes( "<html><body><p>Alpha beta gamma.</p>Loose delta epsilon zeta.<p>Eta theta iota.</p></body></html>" ) );
+                    Encoding.UTF8.GetBytes( "<html><body><p>Alpha beta gamma.</p>Loose delta epsilon zeta.<p>Eta theta iota.</p></body></html>" ) );
                 var revision = await ChapterBook( ( "one.xhtml",
                     "<p>Alpha beta gamma.</p><aside id='n1' role='doc-footnote'><p>A shown note.</p></aside><p>Delta epsilon zeta.</p><p>Eta theta iota.</p>" ) );
                 using var map = new NavigationMap( NavigationInput.Capture( original, [] ), NavigationInput.Capture( revision, [] ) );

@@ -64,7 +64,7 @@ internal sealed class PendingDraftsDialog : StudioDialog
             new DockPanel
             {
                 Classes = { "studio-dialog-detail-list" },
-                Children = { Docked( detail, Avalonia.Controls.Dock.Bottom ), drafts }
+                Children = { Docked( detail, Dock.Bottom ), drafts }
             },
             CancelButton(),
             open,

@@ -141,7 +141,7 @@ internal sealed partial class GuiSuite
                     CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( language );
                     var studio = ComparisonWorkspace();
                     var map = Find<ChangeOverview>( studio, "StudioChangeOverview" );
-                    foreach ( var platform in new Avalonia.Platform.PlatformColorValues?[] { null, HighContrastPlatform( Avalonia.Platform.PlatformThemeVariant.Dark ) } )
+                    foreach ( var platform in new[] { null, HighContrastPlatform( Avalonia.Platform.PlatformThemeVariant.Dark ) } )
                     {
                         foreach ( var theme in new[] { AppearancePreference.Light, AppearancePreference.Dark } )
                         {

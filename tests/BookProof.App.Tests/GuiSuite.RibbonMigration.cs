@@ -10,7 +10,7 @@ internal sealed partial class GuiSuite
         {
             var studio = OpenRevision( Sample( "revision.epub" ) );
             var tab = SelectRibbonPage( studio, StudioRibbonTab.Home );
-            var strip = ( Vipl.BookProof.App.Shell.Ribbon.RibbonStrip ) tab.Content!;
+            var strip = ( Shell.Ribbon.RibbonStrip ) tab.Content!;
             foreach ( var width in new[]
             {
                 1440, 1280, 1024, 800, 480

@@ -184,7 +184,7 @@ public sealed partial class StudioWindow
         var location = ( DocumentLocation ) tab.Tag!;
         var draft = buffer?.Modified == true;
         var invalid = draft && buffer?.Error is not null;
-        SetDocumentTabState( tab, System.IO.Path.GetFileName( location.Path ), readOnly, draft, invalid );
+        SetDocumentTabState( tab, Path.GetFileName( location.Path ), readOnly, draft, invalid );
         var pinned = State.IsPinned( location.Side, location.Path );
         tab.Classes.Set( "studio-pinned", pinned );
         // The tab's menu names the action that is possible now.
@@ -230,7 +230,7 @@ public sealed partial class StudioWindow
 
     private TabItem DocumentTab( DocumentLocation location )
     {
-        var header = ChromeText( System.IO.Path.GetFileName( location.Path ), "document-tab-title" );
+        var header = ChromeText( Path.GetFileName( location.Path ), "document-tab-title" );
         var tab = new TabItem
         {
             Classes = { "studio-document-tab" },

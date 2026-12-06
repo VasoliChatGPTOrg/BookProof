@@ -17,7 +17,7 @@ internal sealed class FloatingToolWindow : Window
             Child = header,
             Classes = { "studio-source", "studio-floating-tool-header" }
         };
-        DockPanel.SetDock( chrome, Avalonia.Controls.Dock.Top );
+        DockPanel.SetDock( chrome, Dock.Top );
         _panel.Children.Add( chrome );
         _panel.Children.Add( content );
         Content = _panel;

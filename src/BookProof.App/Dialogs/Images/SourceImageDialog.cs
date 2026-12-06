@@ -131,7 +131,7 @@ internal sealed class SourceImageDialog : StudioDialog, IDisposable
             return null;
         if ( int.TryParse( field.Text, NumberStyles.None, CultureInfo.InvariantCulture, out var value ) && value > 0 )
             return value;
-        throw new InvalidDataException( Vipl.BookProof.Core.Localization.ErrorText.ImageDimensionsMustBePositive );
+        throw new InvalidDataException( Core.Localization.ErrorText.ImageDimensionsMustBePositive );
     }
 
     public void Dispose() => _load.Dispose();

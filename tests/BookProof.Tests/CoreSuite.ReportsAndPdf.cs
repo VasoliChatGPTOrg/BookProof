@@ -39,7 +39,7 @@ internal sealed partial class CoreSuite
                 Check( failed is { ValidationCompleted: false, Failure: "Profile failed", Scope: "Committed revision", Findings.Count: 0 } );
                 var html = ValidationReportExport.ToHtml( exported );
                 Check( html.Contains( "Real &lt;s&gt;content&lt;/s&gt;", StringComparison.Ordinal ) && !html.Contains( "<s>", StringComparison.Ordinal ) );
-                Check( html.Contains( System.Net.WebUtility.HtmlEncode( Vipl.BookProof.Core.Localization.ErrorText.ValidationReportStale ), StringComparison.Ordinal ) && html.Contains( "book.xhtml#ref", StringComparison.Ordinal ) );
+                Check( html.Contains( System.Net.WebUtility.HtmlEncode( Core.Localization.ErrorText.ValidationReportStale ), StringComparison.Ordinal ) && html.Contains( "book.xhtml#ref", StringComparison.Ordinal ) );
                 Check( ValidationReportExport.ToHtml( failed ).Contains( "<tbody></tbody>", StringComparison.Ordinal ) );
                 var findings = exported.Findings.Select( finding => finding with
                 {
@@ -55,8 +55,8 @@ internal sealed partial class CoreSuite
                     ValidationCompleted = true,
                     Failure = null
                 };
-                Check( ValidationReportExport.ToText( empty ).Contains( Vipl.BookProof.Core.Localization.ErrorText.ValidationReportNoFindings, StringComparison.Ordinal ) );
-                Check( !ValidationReportExport.ToText( failed ).Contains( Vipl.BookProof.Core.Localization.ErrorText.ValidationReportNoFindings, StringComparison.Ordinal ) );
+                Check( ValidationReportExport.ToText( empty ).Contains( Core.Localization.ErrorText.ValidationReportNoFindings, StringComparison.Ordinal ) );
+                Check( !ValidationReportExport.ToText( failed ).Contains( Core.Localization.ErrorText.ValidationReportNoFindings, StringComparison.Ordinal ) );
             } );
         // Issue #499 (TD-52): validation reports are written through a generated JSON contract instead of reflection. The text
         // and the bytes of a saved report must stay exactly what the reflection serializer wrote, including the embedded

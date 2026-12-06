@@ -69,7 +69,7 @@ public static partial class BookContents
                 .ToArray();
             if ( headings.Length == 0 )
             {
-                entries.Add( new( System.IO.Path.GetFileName( document.Path ), document.Path, null, 0 ) );
+                entries.Add( new( Path.GetFileName( document.Path ), document.Path, null, 0 ) );
                 continue;
             }
 

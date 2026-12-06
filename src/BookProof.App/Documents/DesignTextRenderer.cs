@@ -177,9 +177,9 @@ internal sealed class DesignTextRenderer( Control theme,
         {
             Location = TextDecorationLocation.Underline,
             Stroke = theme.FindResource( "Studio.Accent" ) as IBrush ?? Ink,
-            StrokeThickness = StudioLayout.Number( "DirectFormatting.MarkThickness", theme as StyledElement ),
+            StrokeThickness = StudioLayout.Number( "DirectFormatting.MarkThickness", theme ),
             StrokeDashArray = [ 1, 2 ],
-            StrokeOffset = StudioLayout.Number( "DirectFormatting.MarkOffset", theme as StyledElement ),
+            StrokeOffset = StudioLayout.Number( "DirectFormatting.MarkOffset", theme ),
             StrokeOffsetUnit = TextDecorationUnit.Pixel
         }
     ];

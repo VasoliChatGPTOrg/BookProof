@@ -88,8 +88,8 @@ internal sealed class TableOfContentsDialog : StudioDialog
                 Classes = { "studio-dialog-detail-list" },
                 Children =
                 {
-                    Docked( _problem, Avalonia.Controls.Dock.Bottom ),
-                    Docked( Pair( UiText.ContentsEntryLabel, _label, UiText.ContentsEntryTarget, _target ), Avalonia.Controls.Dock.Bottom ),
+                    Docked( _problem, Dock.Bottom ),
+                    Docked( Pair( UiText.ContentsEntryLabel, _label, UiText.ContentsEntryTarget, _target ), Dock.Bottom ),
                     _list
                 }
             } );

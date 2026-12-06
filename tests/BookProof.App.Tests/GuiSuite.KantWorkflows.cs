@@ -160,7 +160,7 @@ internal sealed partial class GuiSuite
                 .Where( block => block.Key.Path == path )
                 .Select( block => block.Value )
                 .OfType<EditableDesignParagraph>()
-                .First( block => string.Concat( block.Display.Inlines!.OfType<Avalonia.Controls.Documents.Run>().Select( run => run.Text ) ).StartsWith( edited, StringComparison.Ordinal ) );
+                .First( block => string.Concat( block.Display.Inlines!.OfType<Run>().Select( run => run.Text ) ).StartsWith( edited, StringComparison.Ordinal ) );
             paragraph.Display.Focus();
             paragraph.Display.SelectionStart = 0;
             paragraph.Display.SelectionEnd = word.Length;

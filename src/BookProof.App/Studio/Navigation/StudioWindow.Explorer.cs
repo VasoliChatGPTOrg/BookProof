@@ -126,7 +126,7 @@ public sealed partial class StudioWindow
         {
             Header = title,
             HeaderTemplate = TreeChromeHeader( build.Tree, 3 ),
-            Tag = resource.IsText ? ( object ) location : new ExplorerResource( side, resource.Path ),
+            Tag = resource.IsText ? location : new ExplorerResource( side, resource.Path ),
             IsExpanded = build.Expanded.Contains( location )
         };
         Describe( file, UiText.Format( UiText.ExplorerResourceDescription, side, resource.Path, role, resource.MediaType, resource.ByteLength ) );

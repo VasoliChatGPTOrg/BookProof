@@ -37,7 +37,7 @@ internal sealed partial class GuiSuite
                 Check( hit is not null && ( ReferenceEquals( hit, button ) || hit.GetVisualAncestors().Contains( button ) ),
                     $"The divider does not pass the pointer to its {Avalonia.Automation.AutomationProperties.GetName( button )} button at {center} in {studio.Bounds}: "
                     + string.Join( " < ",
-                        ( hit is null ? [] : hit.GetVisualAncestors().Prepend( hit ) ).Take( 6 ).Select( visual => visual.GetType().FullName + string.Concat( ( visual as StyledElement )?.Classes.Select( name => "." + name ) ?? [] ) ) )
+                        ( hit is null ? [] : hit.GetVisualAncestors().Prepend( hit ) ).Take( 6 ).Select( visual => visual.GetType().FullName + string.Concat( ( visual )?.Classes.Select( name => "." + name ) ?? [] ) ) )
                     + " · open popups: " + string.Join( ", ",
                         studio.GetLogicalDescendants().OfType<Avalonia.Controls.Primitives.Popup>().Where( popup => popup.IsOpen ).Select( popup => ( popup.PlacementTarget ?? popup.Parent as Control )?.GetType().Name + "/" + popup.Child?.GetType().Name ) ) );
             }

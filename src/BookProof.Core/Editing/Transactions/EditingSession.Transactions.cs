@@ -68,7 +68,7 @@ public sealed partial class EditingSession
 
         var version = ChangeVersion;
         var revision = BookRevision.Capture( after );
-        var buffered = Buffers.Select( b => ( Buffer: b, Revision: b.Revision, Draft: b.Draft, Baseline: b.Baseline, Modified: b.Modified ) ).ToArray();
+        var buffered = Buffers.Select( b => ( Buffer: b, b.Revision, b.Draft, b.Baseline, b.Modified ) ).ToArray();
         var before = Capture( after, ct );
         var decisions = CaptureReviewDecisions( ct );
         var reviewInputs = decisions.Inputs;

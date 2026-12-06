@@ -477,7 +477,7 @@ public sealed partial class StudioWindow : Window
 
     internal Button Cmd( string id, string label, string? icon = null, bool primary = false, bool checkable = false )
     {
-        Button button = checkable ? new Avalonia.Controls.Primitives.ToggleButton() : new Button();
+        Button button = checkable ? new ToggleButton() : new Button();
         button.Tag = id;
         button.VerticalAlignment = VerticalAlignment.Center;
         button.Classes.Add( "studio-command-surface" );

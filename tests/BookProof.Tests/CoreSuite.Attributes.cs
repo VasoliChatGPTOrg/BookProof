@@ -105,7 +105,7 @@ internal sealed partial class CoreSuite
             {
                 const string css = "body { font-family: serif; line-height: 1.5 }\np { font-size: 1em; margin-left: 0 }\np.first { font-size: 1.2em }\np:unknown(x) { font-size: 9em }";
                 var book = await ContentsBook( ContentsNavigation );
-                book.Resources[ "style.css" ] = [ .. System.Text.Encoding.UTF8.GetBytes( css ) ];
+                book.Resources[ "style.css" ] = [ .. Encoding.UTF8.GetBytes( css ) ];
                 const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title><link rel='stylesheet' href='style.css'/></head><body><p class='first' style='font-size: 2em'>Text</p></body></html>";
                 using var model = new DesignDocument( source, book, "a.xhtml" );
                 var paragraph = model.Blocks.Single();
@@ -171,7 +171,7 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Locations</title></head><body>\n<p id='target'>Before\n<em>Nested</em> after</p>\n</body></html>";
-                var book = await Book.LoadBytesAsync( "locations.xhtml", System.Text.Encoding.UTF8.GetBytes( source ) );
+                var book = await Book.LoadBytesAsync( "locations.xhtml", Encoding.UTF8.GetBytes( source ) );
                 var document = book.Documents.Single();
                 document.Edit( dom =>
                 {
@@ -184,7 +184,7 @@ internal sealed partial class CoreSuite
                 var projection = TextProjection.Build( book, new CompareOptions() );
                 var position = projection.Text.IndexOf( "Nested", StringComparison.Ordinal );
                 Check( projection.LocationAt( position )?.Line == expectedLine, "Inline text did not use the current paragraph source line" );
-                Check( System.Text.Encoding.UTF8.GetString( book.OriginalContent.AsSpan() ) == source, "Location indexing changed the original bytes" );
+                Check( Encoding.UTF8.GetString( book.OriginalContent.AsSpan() ) == source, "Location indexing changed the original bytes" );
             } );
     }
 
@@ -198,9 +198,9 @@ internal sealed partial class CoreSuite
                 var after = await ContentsBook( ContentsNavigation );
                 await before.ReplaceDocumentSourceAsync( "b.xhtml", chapter );
                 await after.ReplaceDocumentSourceAsync( "b.xhtml", chapter.Replace( "<p>Two</p>", "<p>Two!</p>\n<p>Extra</p>", StringComparison.Ordinal ) );
-                after.Resources[ "style.css" ] = [ .. System.Text.Encoding.UTF8.GetBytes( "p { margin: 0 }" ) ];
+                after.Resources[ "style.css" ] = [ .. Encoding.UTF8.GetBytes( "p { margin: 0 }" ) ];
                 var files = SourceComparison.Compare( before, after );
-                Check( files.Select( file => ( file.BeforePath, file.AfterPath ) ).SequenceEqual( new ( string?, string? )[] { ( "b.xhtml", "b.xhtml" ), ( null, "style.css" ) } ),
+                Check( files.Select( file => ( file.BeforePath, file.AfterPath ) ).SequenceEqual( [ ( "b.xhtml", "b.xhtml" ), ( null, "style.css" ) ] ),
                     "Only the changed chapter and the added stylesheet should be listed: " + string.Join( ", ", files.Select( file => file.Path ) ) );
                 Check( files[ 0 ].Lines.Select( line => ( line.Kind, line.BeforeLine, line.AfterLine ) ).SequenceEqual( new ( SourceLineKind, int?, int? )[]
                     {

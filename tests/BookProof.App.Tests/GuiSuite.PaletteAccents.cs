@@ -60,7 +60,7 @@ internal sealed partial class GuiSuite
             var shades = family.Select( color => ( color!.Value.R, color.Value.G, color.Value.B ) ).ToHashSet();
 
             // Default controls resolve their accent paint inside that family, in the main window and in a dialog.
-            foreach ( var host in new Window[] { studio, dialog } )
+            foreach ( var host in new[] { studio, dialog } )
             {
                 var painted = AccentPaintedResources
                     .Select( key => ( Key: key, Brush: host.FindResource( host.ActualThemeVariant, key ) as ISolidColorBrush ) )

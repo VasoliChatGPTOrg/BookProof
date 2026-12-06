@@ -82,7 +82,7 @@ public sealed partial class Book
 
     private BookResource DescribeResource( string path, long storedLength, ContentDocument? document, int? spineIndex, string? manifestType )
     {
-        var extension = System.IO.Path.GetExtension( path ).ToLowerInvariant();
+        var extension = Path.GetExtension( path ).ToLowerInvariant();
         var media = manifestType ?? EpubFormat.MediaTypeFor( extension );
         var isContent = document is not null;
         var group = isContent ? ResourceGroup.Text : media == EpubFormat.Css ? ResourceGroup.Styles :

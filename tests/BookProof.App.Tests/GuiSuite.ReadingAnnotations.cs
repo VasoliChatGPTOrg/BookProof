@@ -40,7 +40,7 @@ internal sealed partial class GuiSuite
             studio.DialogAnswers.AnnotationNote = ( excerpt, _, _ ) => Task.FromResult<AnnotationNoteChoice?>( excerpt == "sublime" ? new( "Compare §23", "green" ) : null );
             var code = AnnotateWord( studio, "sublime", "annotate-note" );
             Check( studio.State.Annotations.Select( annotation => ( annotation.Kind, annotation.Excerpt, annotation.Note, annotation.Color ) ).SequenceEqual( [
-                ( AnnotationKind.Highlight, "beautiful", ( string? ) null, "yellow" ), ( AnnotationKind.Note, "sublime", "Compare §23", "green" ) ] )
+                ( AnnotationKind.Highlight, "beautiful", null, "yellow" ), ( AnnotationKind.Note, "sublime", "Compare §23", "green" ) ] )
                 && studio.Session.HistoryCount == history + 2 && Preserved( book, bytes ),
                 "The annotations were not recorded as two Undo steps without changing the book" );
             RenderFrame( studio );

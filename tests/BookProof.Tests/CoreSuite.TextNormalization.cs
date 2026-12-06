@@ -115,7 +115,7 @@ internal sealed partial class CoreSuite
 
     private async Task CheckUnknownDeclaredEncoding()
     {
-        var bytes = System.Text.Encoding.ASCII.GetBytes( "<?xml version='1.0' encoding='x-bookproof-unknown'?><html xmlns='http://www.w3.org/1999/xhtml'><body><p>a</p></body></html>" );
+        var bytes = Encoding.ASCII.GetBytes( "<?xml version='1.0' encoding='x-bookproof-unknown'?><html xmlns='http://www.w3.org/1999/xhtml'><body><p>a</p></body></html>" );
         var previous = CultureInfo.CurrentUICulture;
         try
         {

@@ -7,7 +7,7 @@ internal sealed class ProofingRulesDialog : StudioDialog
         Title = UiText.RibbonProofingRules;
         Classes.Add( "studio-presentation-dialog" );
         var settings = disabled.ToHashSet();
-        var language = ChoiceField<string?>( "ProofingRuleLanguage", [ new( null, UiText.ProofingRulesAllLanguages ),
+        var language = ChoiceField( "ProofingRuleLanguage", [ new( null, UiText.ProofingRulesAllLanguages ),
             .. languages.Select( tag => new DialogOption<string?>( tag, tag ) ) ], null, UiText.Language );
         var rules = new StackPanel
         {

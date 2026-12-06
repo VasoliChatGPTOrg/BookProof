@@ -43,7 +43,7 @@ public sealed partial class StudioWindow
             return;
         if ( id == "table-caption" && !target.Existing )
         {
-            throw new InvalidDataException( Vipl.BookProof.Core.Localization.ErrorText.SelectTableCellFirst );
+            throw new InvalidDataException( Core.Localization.ErrorText.SelectTableCellFirst );
         }
         var initial = TableEditingCommands.Actions.Single( action => action.Id == id ).Operation;
         var choice = await Dialogs.TableAsync( this, target, initial );
@@ -99,7 +99,7 @@ public sealed partial class StudioWindow
         var unlinked = figures.Count( figure => figure.Id is null );
         string[] lines = [ .. figures.Select( ( figure, index ) => UiText.Format( UiText.FigureListPreviewLine, index + 1, figure.Label, figure.Path ) ) ];
         var message = unlinked == 0 ? UiText.Format( UiText.FigureListPreview, figures.Length ) : UiText.Format( UiText.FigureListPreviewUnlinked, figures.Length, unlinked );
-        if ( !await new Vipl.BookProof.App.Dialogs.Publication.GeneratedListDialog( UiText.RibbonListOfFigures, message, lines ).ShowDialog<bool>( this ) )
+        if ( !await new GeneratedListDialog( UiText.RibbonListOfFigures, message, lines ).ShowDialog<bool>( this ) )
             return;
         if ( !Current() )
         {

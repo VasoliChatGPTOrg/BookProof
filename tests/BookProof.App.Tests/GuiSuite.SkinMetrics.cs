@@ -43,7 +43,7 @@ internal sealed partial class GuiSuite
 
             // Gallery paging arrows are the documented exception: the full-size expand button beside them reaches every card.
             static bool Measured( Button button ) => button is { IsEffectivelyVisible: true, IsEffectivelyEnabled: true, TemplatedParent: not TreeViewItem } && !button.Classes.Contains( "studio-gallery-page" ) &&
-                                                     !button.GetVisualAncestors().Any( ancestor => ancestor is Avalonia.Controls.Primitives.ScrollBar or Slider or AvaloniaEdit.TextEditor or Vipl.BookProof.App.Documents.DocumentFlowPanel );
+                                                     !button.GetVisualAncestors().Any( ancestor => ancestor is Avalonia.Controls.Primitives.ScrollBar or Slider or AvaloniaEdit.TextEditor or DocumentFlowPanel );
         } );
 
         Test( "Workspace skin controls shell defaults and updates ribbon density in an open window",
@@ -214,13 +214,13 @@ internal sealed partial class GuiSuite
                 ( "view", () => new SourceViewDialog( new( 13, 1, false ) ) ),
                 ( "line", () => new SourceLineDialog( "chapter.xhtml", [ 20, 30 ], new( 1, 1 ) ) ),
                 ( "link", () => new SourceLinkDialog( new( new( false, "" ), [ "chapter.xhtml#a" ], true ) ) ),
-                ( "page marker", () => new Vipl.BookProof.App.Dialogs.Pages.PageMarkerDialog( new( false, "12", "page-12" ), true ) ),
+                ( "page marker", () => new PageMarkerDialog( new( false, "12", "page-12" ), true ) ),
                 ( "PDF region", () => new PdfRegionDialog( PdfReferenceRegion.Default( new string( 'a', 64 ), 1 ), 1 ) ),
                 ( "language", () => new LanguageDialog( "chapter.xhtml", SourceLanguage.Describe( shellSource, shellSource.IndexOf( "Text", StringComparison.Ordinal ), shellSource.IndexOf( "Text", StringComparison.Ordinal ) ), true ) ),
                 ( "image", () => new SourceImageDialog( owner.Storage, new( new( false, "", "", "", "", "" ), null, [], true ) ) ),
                 ( "validation profile", () => new ValidationProfileDialog( new() ) ),
                 ( "clean HTML", () => new SourceCleanupDialog( shellSource ) ),
-                ( "typography", () => new Vipl.BookProof.App.Dialogs.Typography.TypographyDialog( new( shellSource, 0, 0, "en", new() ) ) ),
+                ( "typography", () => new TypographyDialog( new( shellSource, 0, 0, "en", new() ) ) ),
                 ( "style editor", () => new StyleEditorDialog( BookStyles.Defaults[ 0 ] ) )
             ];
 
@@ -238,10 +238,10 @@ internal sealed partial class GuiSuite
             // Dialogs with their own set of choices use the same shell: every action is in the right-aligned row.
             ( string Role, Func<Window> Create, int Actions, bool Preview )[] choices = [
                 ( "notice", () => new RibbonNoticeDialog( "Notice", "A command notice." ), 1, false ),
-                ( "proofing run", () => new Vipl.BookProof.App.Dialogs.Proofing.ProofingRunDialog( "chapter.xhtml", 2 ), 1, false ),
-                ( "recovery", () => new Vipl.BookProof.App.Dialogs.Recovery.RecoveryDialog( [ new( "", DateTimeOffset.Now, null, "revision.epub", 2, 1 ) ] ), 3, true ),
-                ( "history", () => new Vipl.BookProof.App.Dialogs.History.HistoryDialog( owner.Session.CaptureHistory( null ) ), 3, true ),
-                ( "pending drafts", () => new Vipl.BookProof.App.Dialogs.Drafts.PendingDraftsDialog( owner.Session.CaptureChanges(), null ), 3, true )
+                ( "proofing run", () => new Dialogs.Proofing.ProofingRunDialog( "chapter.xhtml", 2 ), 1, false ),
+                ( "recovery", () => new RecoveryDialog( [ new( "", DateTimeOffset.Now, null, "revision.epub", 2, 1 ) ] ), 3, true ),
+                ( "history", () => new HistoryDialog( owner.Session.CaptureHistory( null ) ), 3, true ),
+                ( "pending drafts", () => new PendingDraftsDialog( owner.Session.CaptureChanges(), null ), 3, true )
             ];
             foreach ( var ( role, create, count, preview ) in choices )
             {

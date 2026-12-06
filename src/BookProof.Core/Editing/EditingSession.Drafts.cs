@@ -21,7 +21,7 @@ public sealed partial class EditingSession
     {
         var modified = Buffers
             .Where( b => b.Modified && ( selected is null || b.Side == BookSide.Revision && selected.Contains( b.Path ) ) )
-            .Select( b => ( Buffer: b, Revision: b.Revision, Draft: b.Draft, Baseline: b.Baseline ) )
+            .Select( b => ( Buffer: b, b.Revision, b.Draft, b.Baseline ) )
             .ToArray();
         if ( selected is not null && modified.Length != selected.Count )
         {
@@ -29,7 +29,7 @@ public sealed partial class EditingSession
         }
         if ( modified.Length == 0 )
             return;
-        var buffered = Buffers.Select( buffer => ( Buffer: buffer, Revision: buffer.Revision ) ).ToArray();
+        var buffered = Buffers.Select( buffer => ( Buffer: buffer, buffer.Revision ) ).ToArray();
         var after = Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionFirst );
         var revision = BookRevision.Capture( after );
         var version = ChangeVersion;
@@ -40,7 +40,7 @@ public sealed partial class EditingSession
         var decisions = CaptureReviewDecisions( ct );
         var reviewInputs = decisions.Inputs;
         var inputs = modified.Select( entry =>
-            ( Path: entry.Buffer.Path, entry.Draft, MatchesBaseline: after.Resources.ContainsKey( entry.Buffer.Path ) && after.GetResourceSource( entry.Buffer.Path ) == entry.Baseline ) ).ToArray();
+            ( entry.Buffer.Path, entry.Draft, MatchesBaseline: after.Resources.ContainsKey( entry.Buffer.Path ) && after.GetResourceSource( entry.Buffer.Path ) == entry.Baseline ) ).ToArray();
         ImmutableArray<DraftStyleInput> styleInputs = [ .. modified.Select( entry => new DraftStyleInput( entry.Buffer.Path, entry.Baseline, entry.Draft ) ) ];
         string[] unselected = selected is null ? [] : [ .. Buffers.Where( buffer => buffer.Modified && !selected.Contains( buffer.Path ) ).Select( buffer => buffer.Path ) ];
         var profile = Project.Profile;

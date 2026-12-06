@@ -36,7 +36,7 @@ internal sealed partial class CoreSuite
             [ .. Enumerable.Range( 0, 3 * ReadingInk.MaximumPoints ).Select( index => new InkPoint( index / ( 3.0 * ReadingInk.MaximumPoints ), 0.5 ) ) ] );
         Check( lengthy.Points.Length == ReadingInk.MaximumPoints && lengthy.Points[ 0 ].X == 0 && lengthy.Points[ ^ 1 ].X == ( 3 * ReadingInk.MaximumPoints - 1 ) / ( 3.0 * ReadingInk.MaximumPoints ),
             "A very long stroke was not thinned to the limit with both ends kept" );
-        foreach ( var refused in new Func<InkStroke>[]
+        foreach ( var refused in new[]
         {
             () => Draw( InkTool.Pen, "blue", 2, first, new InkPoint( 0, 0 ) ),
             () => Draw( InkTool.Pen, "#12345G", 2, first, new InkPoint( 0, 0 ) ),

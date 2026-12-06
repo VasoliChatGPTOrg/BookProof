@@ -57,7 +57,7 @@ internal sealed partial class GuiSuite
         Check( faults.Count == 0, string.Join( "; ", faults.Distinct().Take( 8 ) ) );
         Check( placed.SetEquals( catalog.Select( command => command.Id ) ),
             "Placed and catalogued print commands differ: " + string.Join( ", ", catalog.Select( command => command.Id ).Except( placed ).Concat( placed.Except( catalog.Select( command => command.Id ) ) ) ) );
-        Check( catalog.Select( command => command.Title ).Distinct().Count() == catalog.Length && catalog.Select( command => command.Id ).SequenceEqual( Vipl.BookProof.Core.PrintRibbons.Commands.Select( command => command.Id ) ),
+        Check( catalog.Select( command => command.Title ).Distinct().Count() == catalog.Length && catalog.Select( command => command.Id ).SequenceEqual( Core.PrintRibbons.Commands.Select( command => command.Id ) ),
             "Two print commands share a title, or the interface catalog differs from the Core commands" );
 
         // A command whose feature does not exist yet is disabled, says what it waits for and which issue builds it, wherever it

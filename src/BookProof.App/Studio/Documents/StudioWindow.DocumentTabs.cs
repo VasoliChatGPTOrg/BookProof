@@ -336,7 +336,7 @@ public sealed partial class StudioWindow
         var pinned = State.TogglePinned( book, location );
         Session.Touch();
         await RefreshLiveAsync( false );
-        GlobalStatus.Text = UiText.Format( pinned ? UiText.TabPinned : UiText.TabUnpinned, System.IO.Path.GetFileName( location.Path ) );
+        GlobalStatus.Text = UiText.Format( pinned ? UiText.TabPinned : UiText.TabUnpinned, Path.GetFileName( location.Path ) );
     }
 
     private const string PinMenuItem = "pin";

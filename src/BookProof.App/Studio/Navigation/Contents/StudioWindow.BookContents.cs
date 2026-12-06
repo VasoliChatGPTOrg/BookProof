@@ -257,7 +257,7 @@ public sealed partial class StudioWindow
     private void RegisterBookContents() => _commandRouter.Register( ShowContentsCommand,
         async () =>
     {
-        await FocusToolAsync( Vipl.BookProof.Core.WorkspaceDockingState.BookPane );
+        await FocusToolAsync( WorkspaceDockingState.BookPane );
         ShowBookView( false );
         // The marked entry takes the focus so the arrow keys continue from the document being read.
         UpdateLayout();

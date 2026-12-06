@@ -134,7 +134,7 @@ internal sealed partial class GuiSuite
             Check( dialog.Candidate().Entries[ 1 ].Depth == 1 && list.SelectedIndex == 1 && label.Text == "Second chapter", "Indent did not nest the selected entry" );
 
             Click( "ContentsAdd" );
-            Check( list is { ItemCount: 3, SelectedIndex: 2 } && !apply.IsEnabled && problem.Text?.Contains( Vipl.BookProof.Core.Localization.ErrorText.EnterATableOfContentsLabel, StringComparison.Ordinal ) == true,
+            Check( list is { ItemCount: 3, SelectedIndex: 2 } && !apply.IsEnabled && problem.Text?.Contains( Core.Localization.ErrorText.EnterATableOfContentsLabel, StringComparison.Ordinal ) == true,
                 "A new empty entry did not block Apply: " + problem.Text );
             label.Text = "Start";
             target.Text = "second.xhtml#start";

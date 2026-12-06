@@ -58,7 +58,7 @@ internal sealed partial class CoreSuite
                     && written.Contains( "unique-identifier=\"id\"", StringComparison.Ordinal ),
                     "The edit did not write the changed values while keeping every other field: " + written );
 
-                foreach ( var ( change, message ) in new ( MetadataForm, string )[]
+                foreach ( var ( change, message ) in new[]
                          {
                              ( reread with
                              {

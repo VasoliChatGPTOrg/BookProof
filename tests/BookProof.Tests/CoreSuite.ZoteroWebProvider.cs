@@ -1,6 +1,5 @@
 using System.Globalization;
 using System.Net;
-using System.Text;
 
 namespace Vipl.BookProof.Tests;
 
@@ -175,7 +174,7 @@ internal sealed partial class CoreSuite
                 Check( await provider.CheckAsync() == new ReferenceProviderState( ReferenceProviderStatus.Connected, "user:7001" ) && provider.AccountName == "reader", "A valid key is not connected to its account" );
 
                 var libraries = await provider.LibrariesAsync();
-                Check( libraries.Select( library => ( library.Id, library.Name, library.Group ) ).SequenceEqual( [ ( "user:7001", Vipl.BookProof.Core.Localization.ErrorText.ReferenceProviderOwnLibrary, false ), ( "group:88", "Seminar", true ) ] ),
+                Check( libraries.Select( library => ( library.Id, library.Name, library.Group ) ).SequenceEqual( [ ( "user:7001", Core.Localization.ErrorText.ReferenceProviderOwnLibrary, false ), ( "group:88", "Seminar", true ) ] ),
                     "The libraries are not the owner's and the one authorized group: " + string.Join( ", ", libraries ) );
                 Check( api.Requests.Count( request => request.Address.AbsolutePath == "/users/7001/groups" ) == 2, "The group listing was not followed to its second page" );
 
