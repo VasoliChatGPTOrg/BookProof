@@ -27,7 +27,7 @@ only if the remaining points ("Not done" in its section) are split into their ow
 | #463 Structure surface | `2c2a4b0`, `ed19c85` | Read-only overview of linked contents, spine and manifest; spine move checked against it. | Editing operations from the overview, a docked pane. |
 | #471 Regression | `266c131` | Command matrix, its CI ratchet, the refused-command check. | Most of the audit. |
 | #440 Dictionary | `08b2af5`, `5933ff5`, third slice below | StarDict reader, language-aware look-up, look-up command with dialog and imported dictionaries. | Reading popup, online look-up. |
-| #467 Research layout | `8c60a4f`, second slice below | Read-only Used sources overview with citing places, search of the records, origin and identifiers of the chosen record. | Docked Research pane, exact text selection, online catalog. |
+| #467 Research layout | `8c60a4f`, second slice below | Read-only Used sources overview with citing places, search of the records, origin and identifiers of the chosen record, cited text selected on opening. | Docked Research pane, online catalog. |
 | #439 Ink | `1d9c032`, `93bf7e9`, `be021e0` | Core model; drawing and erasing on Design blocks with pen, pencil, marker and eraser tools. | Ribbon placement, custom color and width, margin canvas, touch/stylus and tablet evidence, orphan list. |
 
 ## 2026-12-05 — #439 Ink: anchored stroke model, eraser hit testing and undo (Core)
@@ -117,6 +117,13 @@ Not done from #467:
 - Local evidence: Core suite 603 passed; GUI filter "Used sources" 1 passed; capture `reference-usage-dialog.png`
   inspected (search field, origin line, both lists); clones 0; tests/ci 89 OK.
 - Not done: docked Research pane, selecting the exact cited text after opening, online catalog search.
+
+### #467 third slice — exact cited text selected on opening (2026-12-06)
+
+- `CitationAnchors.SourceRange( revision, anchor )` (Core) gives the source range of a resolved citation: the cited
+  text itself (the right one of several equal texts), or the whole anchor element when markup or an entity splits it.
+- "Go to citation" now opens the place in Code with that range selected, like annotations and accessibility findings.
+- Local evidence: Core suite 603 passed; GUI filter "Used sources" 1 passed; clones 0; tests/ci 89 OK.
 
 ## 2026-12-05 — #440 Dictionary: offline lexical dictionaries and language-aware lookup (Core)
 

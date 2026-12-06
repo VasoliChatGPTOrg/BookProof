@@ -32,6 +32,42 @@ public static class CitationAnchors
         return ResolveIn( documents.Where( document => document != saved ), anchor ) ?? new( CitationAnchorStatus.Missing );
     }
 
+    /// <summary>
+    /// Where a resolved citation is in its document's source: the cited text itself when it is written there as it
+    /// reads, otherwise its whole anchor element. Null when the anchor does not resolve.
+    /// </summary>
+    public static ( string Path, int Offset, int Length )? SourceRange( Book revision, CitationAnchor anchor, CancellationToken ct = default )
+    {
+        if ( Resolve( revision, anchor ) is not { Status: CitationAnchorStatus.Resolved, Path: { } path, ElementId: { } id, Start: { } start } )
+            return null;
+
+        var source = revision.GetDocumentSource( path );
+        if ( SourceXml.Read( source, ct ).FirstOrDefault( element => element.Id == id ) is not { } element )
+            return null;
+
+        // Markup or an entity inside the cited text makes the source differ from what is read; the element is then the place.
+        var text = revision.Documents.First( document => document.Path == path ).Dom.All.First( candidate => candidate.Id == id ).TextContent;
+        var written = Occurrences( source.AsSpan( element.Start, element.End - element.Start ), anchor.Text );
+        var read = Occurrences( text, anchor.Text );
+        var ordinal = read.IndexOf( start );
+        return ordinal >= 0 && written.Count == read.Count
+            ? ( path, element.Start + written[ ordinal ], anchor.Text.Length )
+            : ( path, element.Start, element.End - element.Start );
+    }
+
+    private static List<int> Occurrences( ReadOnlySpan<char> text, string quote )
+    {
+        List<int> found = [];
+        for ( var at = text.IndexOf( quote, StringComparison.Ordinal ); at >= 0; )
+        {
+            found.Add( at );
+            var next = text[ ( at + 1 ) .. ].IndexOf( quote, StringComparison.Ordinal );
+            at = next < 0 ? - 1 : at + 1 + next;
+        }
+
+        return found;
+    }
+
     internal static CitationLibrary? Relocate( CitationLibrary library, Book revision, string from, string to )
     {
         if ( library.Occurrences.IsEmpty || revision.Documents.FirstOrDefault( document => document.Path == to ) is not { } target )

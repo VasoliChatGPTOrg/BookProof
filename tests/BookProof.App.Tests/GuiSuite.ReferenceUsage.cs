@@ -63,6 +63,8 @@ internal sealed partial class GuiSuite
         Execute( studio, "view-design" );
         Show( shown => shown.References[ 1 ].Locations[ 1 ] );
         Check( studio.State.ActivePath == "book.xhtml" && studio.GlobalStatus.Text == UiText.Format( UiText.ReferenceUsageOpened, "book.xhtml" ), "A found citation was not opened: " + studio.GlobalStatus.Text );
+        var opened = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+        Check( studio.State.Editor == EditorView.Code && opened.SelectedText == "(Kant 1793, 12)", "The opened citation's text is not selected in Code: " + opened.SelectedText );
         Show( shown => shown.References[ 0 ].Locations[ 1 ] );
         Check( studio.GlobalStatus.Text == UiText.ReferenceUsageContextChanged, "A lost citation was opened: " + studio.GlobalStatus.Text );
 
