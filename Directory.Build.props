@@ -1,6 +1,7 @@
 <Project>
   <PropertyGroup>
-    <TargetFramework>net11.0</TargetFramework>
+    <!-- Compiler extensions declare their own host-compatible framework; do not default them to the application TFM. -->
+    <TargetFramework Condition="'$(MSBuildProjectName)' != 'BookProof.Generators'">net11.0</TargetFramework>
     <!-- Every first-party namespace starts with Vipl.; assembly, package and executable names do not change. -->
     <RootNamespace>Vipl.$(MSBuildProjectName)</RootNamespace>
     <PackageLicenseExpression>AGPL-3.0-only</PackageLicenseExpression>
