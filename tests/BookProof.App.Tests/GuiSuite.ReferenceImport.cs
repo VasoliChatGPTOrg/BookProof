@@ -21,7 +21,7 @@ internal sealed partial class GuiSuite
             studio.Files.Pick = ( title, patterns ) =>
             {
                 Check( title == UiText.ImportBibliographicLibrary && patterns.SequenceEqual( [ "*.bib", "*.ris", "*.json" ] ) );
-                return Task.FromResult<string?>( File.Exists( path ) ? path : null );
+                return Task.FromResult( File.Exists( path ) ? path : null );
             };
             Check( studio.SearchCommandsFor( UiText.ImportBibliographicLibrary ).Any( match => match.Id == command && match.DisabledReason is null ) );
             Execute( studio, command );
