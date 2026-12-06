@@ -71,7 +71,10 @@ public sealed partial class PrintStylePolicy
 
     private readonly ImmutableHashSet<string> _other;
 
+    /// <param name="keepsInlineStyles">Whether style attributes take part in the print.</param>
+    /// <param name="filters">The families of properties taken out of the book's styles.</param>
     /// <param name="otherProperties">Further property names to take out, as a person lists them: separated by commas, semicolons or white space.</param>
+    /// <param name="expandsShorthands">Whether shorthand declarations are split into their longhands.</param>
     public PrintStylePolicy( bool keepsInlineStyles, PrintStyleFilters filters, string otherProperties, bool expandsShorthands )
     {
         ArgumentNullException.ThrowIfNull( otherProperties );
