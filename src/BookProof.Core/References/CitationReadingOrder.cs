@@ -118,7 +118,7 @@ public sealed class CitationReadingOrder
                 ( citation.Document < current ? before : after ).Add( cluster );
                 continue;
             }
-            if ( elements.FirstOrDefault( element => element.Id == anchor.ElementId ) is not { } element )
+            if ( elements.FirstOrDefault( candidate => candidate.Id == anchor.ElementId ) is not { } element )
                 continue;
 
             bool precedes;
