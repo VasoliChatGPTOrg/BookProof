@@ -20,7 +20,7 @@ internal sealed partial class CoreSuite
         ];
         var book = await PrintContentsBook( nav, bodies );
 
-        static string Listed( PrintContents contents ) => string.Join( " | ",
+        static string ListedEntries( PrintContents contents ) => string.Join( " | ",
             contents.Entries.Select( entry => $"{entry.Level} {entry.Label} > {entry.Path[ "OEBPS/".Length .. ]}#{entry.Fragment}" ) );
 
         static PrintContents Read( Book source, params ( string Key, object Value )[] settings ) =>
@@ -33,16 +33,16 @@ internal sealed partial class CoreSuite
         await Test( "The contents of a print come from the book's navigation, its headings or XPath levels, nested one level at a time, with equal labels kept as separate entries",
             () =>
         {
-            Check( Listed( Read( book ) ) == "1 Uvod > prva.xhtml# | 2 Prvi deo > prva.xhtml#deo | 3 Tačka > prva.xhtml#tacka | 1 Uvod > druga.xhtml# | 1 Трећа глава > treca.xhtml#kraj",
-                "The navigation document's contents were not read as nested entries: " + Listed( Read( book ) ) );
+            Check( ListedEntries( Read( book ) ) == "1 Uvod > prva.xhtml# | 2 Prvi deo > prva.xhtml#deo | 3 Tačka > prva.xhtml#tacka | 1 Uvod > druga.xhtml# | 1 Трећа глава > treca.xhtml#kraj",
+                "The navigation document's contents were not read as nested entries: " + ListedEntries( Read( book ) ) );
 
             var headings = Read( book, ( "tocMode", "generate-from-headings" ) );
-            Check( Listed( headings ) == "1 Uvod > prva.xhtml#/html/body[1]/h1[1] | 2 Prvi deo > prva.xhtml#deo | 3 Tačka > prva.xhtml#tacka | 1 Uvod > druga.xhtml#/html/body[1]/h1[1]"
-                + " | 2 Podnaslov > druga.xhtml#/html/body[1]/h3[1] | 1 Трећа глава > treca.xhtml#kraj", "The headings were not listed by rank, a skipped rank one level deeper: " + Listed( headings ) );
+            Check( ListedEntries( headings ) == "1 Uvod > prva.xhtml#/html/body[1]/h1[1] | 2 Prvi deo > prva.xhtml#deo | 3 Tačka > prva.xhtml#tacka | 1 Uvod > druga.xhtml#/html/body[1]/h1[1]"
+                + " | 2 Podnaslov > druga.xhtml#/html/body[1]/h3[1] | 1 Трећа глава > treca.xhtml#kraj", "The headings were not listed by rank, a skipped rank one level deeper: " + ListedEntries( headings ) );
 
             var rules = Read( book, ( "tocMode", "force-xpath-rules" ), ( "tocLevel1", "//h:p[1]" ), ( "tocLevel2", "//*[@class='pod'] | //h:h2" ), ( "tocLevel3", "" ) );
-            Check( Listed( rules ) == "1 Tekst uvoda. > prva.xhtml#/html/body[1]/p[1] | 2 Prvi deo > prva.xhtml#deo | 1 Drugi uvod. > druga.xhtml#/html/body[1]/p[1] | 2 Podnaslov > druga.xhtml#/html/body[1]/h3[1]"
-                + " | 1 Pre naslova. > treca.xhtml#/html/body[1]/p[1]" && rules.Problems.IsEmpty, "The level expressions did not give their own levels: " + Listed( rules ) );
+            Check( ListedEntries( rules ) == "1 Tekst uvoda. > prva.xhtml#/html/body[1]/p[1] | 2 Prvi deo > prva.xhtml#deo | 1 Drugi uvod. > druga.xhtml#/html/body[1]/p[1] | 2 Podnaslov > druga.xhtml#/html/body[1]/h3[1]"
+                + " | 1 Pre naslova. > treca.xhtml#/html/body[1]/p[1]" && rules.Problems.IsEmpty, "The level expressions did not give their own levels: " + ListedEntries( rules ) );
 
             var settings = PrintContentsSettings.Read( PrintProfileStating() );
             Check( settings is { Source: PrintContentsSource.ExistingNavigation, Placement: PrintContentsPlacement.None, PdfOutline: true, ListsDetectedChapters: true, IsUsed: true }
@@ -59,19 +59,19 @@ internal sealed partial class CoreSuite
         await Test( "A contents filter leaves out matching entries, an unusable filter or level expression is reported, and a book without navigation lists its detected chapters",
             async () =>
         {
-            Check( Listed( Read( book, ( "tocFilter", "^Uvod$|глава" ) ) ) == "1 Prvi deo > prva.xhtml#deo | 2 Tačka > prva.xhtml#tacka", "The filter did not leave out the entries it matches and close the levels: "
-                + Listed( Read( book, ( "tocFilter", "^Uvod$|глава" ) ) ) );
+            Check( ListedEntries( Read( book, ( "tocFilter", "^Uvod$|глава" ) ) ) == "1 Prvi deo > prva.xhtml#deo | 2 Tačka > prva.xhtml#tacka", "The filter did not leave out the entries it matches and close the levels: "
+                + ListedEntries( Read( book, ( "tocFilter", "^Uvod$|глава" ) ) ) );
 
             var unusable = Read( book, ( "tocFilter", "(Uvod" ) );
             Check( unusable.Entries.Length == 5 && unusable.Problems.SequenceEqual( [ ErrorText.Format( ErrorText.PrintContentsFilterNotValid, "(Uvod" ) ] ), "An unusable filter was not reported, or left entries out" );
 
             var refused = Read( book, ( "tocMode", "force-xpath-rules" ), ( "tocLevel1", "//h1[" ), ( "tocLevel2", "//h2" ), ( "tocLevel3", "" ) );
-            Check( Listed( refused ) == "1 Prvi deo > prva.xhtml#deo" && refused.Problems.Length == 1, "A refused level expression was not reported, or stopped the other levels: " + Listed( refused ) );
+            Check( ListedEntries( refused ) == "1 Prvi deo > prva.xhtml#deo" && refused.Problems.Length == 1, "A refused level expression was not reported, or stopped the other levels: " + ListedEntries( refused ) );
 
             var plain = await PrintContentsBook( null, bodies );
-            Check( Listed( Read( plain ) ) == "1 Uvod > prva.xhtml#/html/body[1]/h1[1] | 1 Prvi deo > prva.xhtml#deo | 1 Uvod > druga.xhtml#/html/body[1]/h1[1] | 1 Трећа глава > treca.xhtml#kraj",
-                "A book without navigation did not list its detected chapters at the first level: " + Listed( Read( plain ) ) );
-            Check( Read( plain, ( "tocAutoChapters", false ) ).Entries.IsEmpty && Listed( Read( plain, ( "chapterXpath", "//h:h3" ) ) ) == "1 Podnaslov > druga.xhtml#/html/body[1]/h3[1]",
+            Check( ListedEntries( Read( plain ) ) == "1 Uvod > prva.xhtml#/html/body[1]/h1[1] | 1 Prvi deo > prva.xhtml#deo | 1 Uvod > druga.xhtml#/html/body[1]/h1[1] | 1 Трећа глава > treca.xhtml#kraj",
+                "A book without navigation did not list its detected chapters at the first level: " + ListedEntries( Read( plain ) ) );
+            Check( Read( plain, ( "tocAutoChapters", false ) ).Entries.IsEmpty && ListedEntries( Read( plain, ( "chapterXpath", "//h:h3" ) ) ) == "1 Podnaslov > druga.xhtml#/html/body[1]/h3[1]",
                 "Detected chapters were listed against the profile, or not by its chapter expression" );
         } );
 
