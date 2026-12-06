@@ -32,7 +32,7 @@ internal sealed partial class GuiSuite
             Ribbons = [ new( "my-tools", "My tools", [ new( "clipboard", "Clipboard", [ new( "paste", RibbonCommandSize.Large ), new( "future-command", RibbonCommandSize.Icon ) ] ) ] ) ]
         };
         File.WriteAllText( file, CustomWorkspaceFile.Serialize( desk ) );
-        studio.Files.Pick = ( _, patterns ) => Task.FromResult<string?>( patterns.Contains( FilePatterns.WorkspacePattern ) ? file : null );
+        studio.Files.Pick = ( _, patterns ) => Task.FromResult( patterns.Contains( FilePatterns.WorkspacePattern ) ? file : null );
         Execute( studio, "workspace-import" );
         Check( Kept().SequenceEqual( [ "Proofing desk" ] ) && File.Exists( store )
             && studio.GlobalStatus.Text == UiText.Format( UiText.WorkspaceImportedUnresolved, "Proofing desk", 1, "future-command" ) && Untouched(),
@@ -253,7 +253,7 @@ internal sealed partial class GuiSuite
         studio.DialogAnswers.WorkspaceDesign = request =>
         {
             asked = request;
-            return Task.FromResult<CustomWorkspace?>( CustomRibbonEditing.Rename( request.Workspace, new( 0 ), "Bench" ) );
+            return Task.FromResult( CustomRibbonEditing.Rename( request.Workspace, new( 0 ), "Bench" ) );
         };
         Execute( studio, "workspace-customize" );
         Check( asked.TakenNames.Count == 0 && asked.Workspace is { Name: "Writing desk", Ribbons.Length: 1 } && studio.KeptWorkspaceNames().SequenceEqual( [ "Writing desk" ] )
