@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Replace `NN` with the next free number after the highest `TD-` issue, and add this issue as a sub-issue of the
-        [code quality epic](https://github.com/VasoliChatGPTOrg/BookProof/issues/200). Keep one finding per issue.
+        [code quality epic](https://github.com/VasoliChatGPTOrg/BookProof/issues/611). Keep one finding per issue.
   - type: dropdown
     id: category
     attributes:
