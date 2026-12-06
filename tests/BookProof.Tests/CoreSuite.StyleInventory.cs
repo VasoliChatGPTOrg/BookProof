@@ -1,5 +1,3 @@
-using System.Text;
-
 namespace Vipl.BookProof.Tests;
 
 // The classes of a book with their definitions, uses and effect (#466).

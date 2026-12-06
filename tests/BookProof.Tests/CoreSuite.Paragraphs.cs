@@ -1,4 +1,3 @@
-using System.Xml.Linq;
 using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.Tests;

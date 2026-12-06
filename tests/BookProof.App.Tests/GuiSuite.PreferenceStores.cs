@@ -1,4 +1,3 @@
-using Vipl.BookProof.App.Configuration;
 using Vipl.BookProof.App.Files;
 
 namespace Vipl.BookProof.App.Tests;

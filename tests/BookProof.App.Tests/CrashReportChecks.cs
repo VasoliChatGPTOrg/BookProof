@@ -1,7 +1,5 @@
 using System.Diagnostics;
-using System.Reflection;
 using System.Runtime.CompilerServices;
-using Avalonia;
 using Avalonia.Headless;
 using Avalonia.Threading;
 using Vipl.BookProof.App;

@@ -1,7 +1,5 @@
 using System.Globalization;
-using System.IO.Compression;
 using System.Net;
-using System.Net.Http;
 using System.Text;
 
 namespace Vipl.BookProof.Tests;

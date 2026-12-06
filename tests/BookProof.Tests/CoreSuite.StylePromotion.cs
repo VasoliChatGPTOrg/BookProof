@@ -1,5 +1,3 @@
-using AngleSharp.Dom;
-
 namespace Vipl.BookProof.Tests;
 
 internal sealed partial class CoreSuite

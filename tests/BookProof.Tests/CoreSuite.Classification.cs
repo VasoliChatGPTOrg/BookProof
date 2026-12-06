@@ -1,5 +1,3 @@
-using System.Text;
-
 namespace Vipl.BookProof.Tests;
 
 internal sealed partial class CoreSuite

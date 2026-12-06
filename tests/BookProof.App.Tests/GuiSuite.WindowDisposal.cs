@@ -1,4 +1,3 @@
-using System.Reflection;
 using Vipl.BookProof.App.Pdf;
 
 namespace Vipl.BookProof.App.Tests;

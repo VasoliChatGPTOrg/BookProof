@@ -1,5 +1,4 @@
 using Avalonia.Controls.Primitives;
-using Vipl.BookProof.App.Pdf;
 using Vipl.BookProof.App.Print;
 
 namespace Vipl.BookProof.App.Tests;

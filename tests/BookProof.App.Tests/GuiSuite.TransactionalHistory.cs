@@ -1,4 +1,3 @@
-using Avalonia.LogicalTree;
 using Avalonia.Automation;
 
 namespace Vipl.BookProof.App.Tests;

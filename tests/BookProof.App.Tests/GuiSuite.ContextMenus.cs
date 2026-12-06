@@ -1,5 +1,4 @@
 using System.Text.RegularExpressions;
-using Avalonia.Input;
 using Vipl.BookProof.App.Workspace;
 
 namespace Vipl.BookProof.App.Tests;

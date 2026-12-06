@@ -1,6 +1,5 @@
 using Avalonia.Automation;
 using Avalonia.Media;
-using Vipl.BookProof.App.Documents.Fonts;
 using Vipl.BookProof.Core.Editing.Characters;
 
 namespace Vipl.BookProof.App.Tests;

@@ -1,5 +1,4 @@
 using Vipl.BookProof.App.Dialogs.Output;
-using Vipl.BookProof.App.Pdf;
 using Vipl.BookProof.App.Print;
 
 namespace Vipl.BookProof.App.Tests;

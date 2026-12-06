@@ -1,6 +1,4 @@
-using System.Text;
 using System.Text.Json;
-using System.Xml.Linq;
 using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.Tests;

@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Text;
 using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.Tests;

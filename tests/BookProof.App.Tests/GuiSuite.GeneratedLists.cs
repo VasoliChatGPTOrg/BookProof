@@ -1,5 +1,4 @@
 using System.Xml.Linq;
-using Vipl.BookProof.App.Dialogs.Publication;
 
 namespace Vipl.BookProof.App.Tests;
 

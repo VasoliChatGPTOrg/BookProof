@@ -1,5 +1,3 @@
-using Avalonia.VisualTree;
-
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite

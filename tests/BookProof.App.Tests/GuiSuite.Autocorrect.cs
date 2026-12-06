@@ -1,4 +1,3 @@
-using Avalonia.Input.Platform;
 using Avalonia.Input.TextInput;
 using Vipl.BookProof.App.Dialogs.Proofing;
 
