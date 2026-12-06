@@ -94,7 +94,7 @@ internal sealed partial class GuiSuite
 
         // A Serbian word in Cyrillic takes the language of its element and is found in a dictionary written in Latin.
         var cyrillic = LookUp( "реч", serbian, Add );
-        Check( cyrillic is [ { Word: "реч", Language: "sr" }, { Dictionaries.Available.Length: 2 } ] && studio.Lexicon.Sources.Any( kept => kept.Path == serbian && kept.Language == "sr" ),
+        Check( cyrillic is [ { Word: "реч", Language: "sr" }, { Dictionaries.Available.Length: 2 } ] && studio.Lexicon.Sources.Any( source => source.Path == serbian && source.Language == "sr" ),
             "The Serbian word did not carry its language to the look-up and its dictionary" );
         var transliterated = LexicalLookup.Find( cyrillic[ 1 ].Dictionaries.Available, cyrillic[ 1 ].Word, cyrillic[ 1 ].Language );
         Check( transliterated is { Status: LexicalLookupStatus.Found, Matches: [ { Kind: LexicalMatchKind.Transliterated, Entry.Headword: "reč", Dictionary.Name: "srpski" } ] },
@@ -112,7 +112,7 @@ internal sealed partial class GuiSuite
         var results = Find<ListBox>( dialog, "DictionaryLookupResults" );
         var status = Find<TextBlock>( dialog, "DictionaryLookupStatus" );
         var remove = Find<Button>( dialog, "DictionaryLookupRemove" );
-        string[] Rows() => [ .. results.Items.Select( row => row!.ToString()! ) ];
+        string[] Rows() => [ .. results.Items.Select( item => item!.ToString()! ) ];
         void Ask( string text, string? inLanguage )
         {
             ( word.Text, language.Text ) = ( text, inLanguage );
@@ -123,7 +123,7 @@ internal sealed partial class GuiSuite
             && Rows()[ 2 ] == UiText.Format( UiText.DictionaryLookupMatchRow, "Bank", "english", UiText.DictionaryLookupMatchCase, "a proper name" )
             && status.Text == UiText.Format( UiText.DictionaryLookupFound, 3, "bank" ) && !remove.IsEnabled,
             "The dialog does not list the homographs with their dictionary, exact spelling first: " + status.Text );
-        Check( Find<ListBox>( dialog, "DictionaryLookupDictionaries" ).Items.Select( row => row!.ToString()! ).SequenceEqual( cyrillic[ 1 ].Dictionaries.Available.Select( dictionary => DictionaryLookupText.Row( dictionary.Info ) ) )
+        Check( Find<ListBox>( dialog, "DictionaryLookupDictionaries" ).Items.Select( item => item!.ToString()! ).SequenceEqual( cyrillic[ 1 ].Dictionaries.Available.Select( dictionary => DictionaryLookupText.Row( dictionary.Info ) ) )
             && DictionaryLookupText.Row( cyrillic[ 1 ].Dictionaries.Available[ 0 ].Info ).Contains( "Test Lexicographer", StringComparison.Ordinal ),
             "The imported dictionaries are not listed with their attribution" );
         SaveCapture( dialog, "dictionary-lookup-dialog.png" );
