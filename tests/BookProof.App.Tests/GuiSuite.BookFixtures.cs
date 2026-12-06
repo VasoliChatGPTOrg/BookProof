@@ -147,6 +147,14 @@ internal sealed partial class GuiSuite
         return studio;
     }
 
+    /// <summary>The sample revision open in Code, with the editor of its book.xhtml.</summary>
+    private ( StudioWindow Studio, AvaloniaEdit.TextEditor Editor ) OpenSampleRevisionCode()
+    {
+        var studio = OpenRevision( Sample( "revision.epub" ) );
+        Execute( studio, "view-code" );
+        return ( studio, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] );
+    }
+
     /// <summary>Runs Undo, checks that the Revision's book.xhtml is <paramref name="before"/> again and closes the session.</summary>
     private static void UndoRestoresBook( StudioWindow studio, string before, string message )
     {

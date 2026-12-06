@@ -140,6 +140,14 @@ waits for the large book's title to paint before starting the export, then compa
 archive entry with the input. Each browser downloaded an 86,754-byte EPUB with identical
 uncompressed entry contents and no upload requests.
 
+The large export then opens the downloaded copy in a fresh workspace, and `smoke.json` records
+how long the download took (`largeExportMs`). The browser runs .NET on its only thread, so work
+that a desktop build moves to the thread pool still holds the page there. The status bar's position
+lookup used to rebuild the navigation map during the export's own refresh. For the 41-chapter fixture
+that rebuild reparsed every document, took 11 to 14 seconds and grew the managed heap from about 200
+to 800 MiB, and the download waited behind it. Position lookups now wait until a file write ends.
+In local Chromium the same download takes about 3 seconds.
+
 
 `dotnet publish src/BookProof.Android -c Release` needs
 the `android` workload (37.2 for SDK 11.0.100), a JDK (the workflow installs Microsoft OpenJDK 21) and the

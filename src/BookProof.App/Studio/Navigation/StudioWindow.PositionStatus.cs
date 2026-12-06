@@ -5,14 +5,43 @@ namespace Vipl.BookProof.App;
 public sealed partial class StudioWindow
 {
     private readonly LatestOperation _positionWork = new();
+    private bool _positionAfterFileWrite;
     internal Task PositionStatusTask = Task.CompletedTask;
 
     private void CancelPositionStatus() => _positionWork.Cancel();
+
+    /// <summary>
+    /// Holds the position lookup back until the current file write ends. A lookup can build the navigation map, which
+    /// parses every document of both books again; the browser runs that on its only thread, where it held a large EPUB
+    /// download back.
+    /// </summary>
+    private void DeferPositionStatus()
+    {
+        CancelPositionStatus();
+        _positionAfterFileWrite = true;
+        PositionStatusTask = Task.CompletedTask;
+    }
+
+    /// <summary>Resolves the position that a file write held back.</summary>
+    private void ResumePositionStatus()
+    {
+        if ( _positionAfterFileWrite )
+        {
+            QueuePositionStatus();
+        }
+    }
 
     private void QueuePositionStatus()
     {
         if ( _closed || _rendering.Suppressed || _restoringLocations.Suppressed || _capturingWorkspaceReading.Suppressed )
             return;
+        if ( FileWriteInProgress )
+        {
+            DeferPositionStatus();
+            return;
+        }
+
+        _positionAfterFileWrite = false;
         CancelPositionStatus();
         if ( !PdfFocused && State.ActivePath is { } active && ReadingInput( State.ActiveSide ) == EditorView.Code && Session.Buffers.Any( b => b.Side == State.ActiveSide && b.Path == active && b.Error is not null ) )
         {

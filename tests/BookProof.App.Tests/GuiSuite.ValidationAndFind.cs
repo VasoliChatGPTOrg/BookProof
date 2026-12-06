@@ -633,12 +633,12 @@ internal sealed partial class GuiSuite
             Check( Find<ListBox>( studio, "StudioFindResults" ).ItemCount > 0 && Find<TextBlock>( studio, "StudioFindStatus" ).Text!.Contains( "1 unreadable resources" ) && studio.State.PdfFocused );
         } );
 
+        // MODE-05 (67d4e7a0, semantic locations and directional selections): a backward Code selection survives reopen.
+        // Issue #537 gave opening the sample revision in Code one owner, OpenSampleRevisionCode.
         Test( "Directional Code selections retain semantic and source locations through project reopen",
             () =>
         {
-            var studio = OpenRevision( Sample( "revision.epub" ) );
-            Execute( studio, "view-code" );
-            var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+            var ( studio, editor ) = OpenSampleRevisionCode();
             editor.TextArea.Focus();
             var start = editor.Text.IndexOf( "judgement", StringComparison.Ordinal );
             var end = start + "judgement".Length;

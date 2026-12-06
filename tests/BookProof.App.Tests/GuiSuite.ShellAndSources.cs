@@ -608,12 +608,12 @@ internal sealed partial class GuiSuite
             Check( book.GetDocumentSource( "second.xhtml" ) == second.Baseline );
         } );
 
+        // CODE-01 (9ba2090e, native XHTML source editor): highlighting, line numbers and the shared draft. Issue #537 gave
+        // opening the sample revision in Code one owner, OpenSampleRevisionCode.
         Test( "Native code editor highlights XHTML, numbers lines and updates the shared draft",
             () =>
         {
-            var studio = OpenRevision( Sample( "revision.epub" ) );
-            Execute( studio, "view-code" );
-            var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+            var ( studio, editor ) = OpenSampleRevisionCode();
             Check( editor.ShowLineNumbers && editor.SyntaxHighlighting is not null && !editor.IsReadOnly );
             editor.Text = editor.Text.Replace( "OCR error", "Native editor draft" );
             Dispatcher.UIThread.RunJobs();

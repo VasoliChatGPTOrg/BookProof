@@ -280,6 +280,11 @@ public sealed partial class StudioWindow
         try
         {
             CancelSynchronization();
+            if ( !PositionStatusTask.IsCompleted )
+            {
+                DeferPositionStatus();
+            }
+
             inputs = _inputGate.Lock( DocumentHost, LeftHost, InspectorHost );
             await write();
         }
@@ -316,6 +321,8 @@ public sealed partial class StudioWindow
             {
                 ResumeAfterFileWrite();
             }
+
+            ResumePositionStatus();
         }
     }
 

@@ -362,24 +362,14 @@ internal sealed partial class GuiSuite
             Execute( studio, "validation" );
             Check( studio.SearchCommandsFor( "blocking Save" ).Single().DisabledReason is not null );
         } );
+        // UI-09 (7536605d, stateful Save and Export with safe busy states): a busy export locks input and keeps a late draft.
+        // Issue #537 moved its held export into StartHeldExport, which the position lookup check shares.
         Test( "Busy export locks input and defers closing without losing a late draft",
             () =>
         {
             var studio = OpenRevision( Sample( "revision.epub" ) );
             Execute( studio, "view-code" );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Export snapshot" ) );
-            var entered = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
-            var release = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
-            studio.Files.WriteRevision = async ( book, path, inputs ) =>
-                    {
-                        entered.SetResult();
-                        await release.Task;
-                        await EpubExport.WriteCopyAsync( book, path, inputs );
-                    };
-            var path = Path.Combine( TempDirectory, "busy-export.epub" );
-            var exporting = studio.ExportRevisionToAsync( path );
-            Pump( entered.Task );
+            var ( buffer, path, exporting, release ) = StartHeldExport( studio, "busy-export.epub" );
             Check( !studio.DocumentHost.IsEnabled && studio.Commands[ "save" ].All( c => !c.IsEnabled ) && studio.Commands[ "export" ].All( c => !c.IsEnabled ) );
             Check( studio.Commands[ "export" ].All( c => Avalonia.Automation.AutomationProperties.GetName( c ) == "Exporting…" ) );
             studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "Export snapshot", "Late export draft" ) );
@@ -410,6 +400,32 @@ internal sealed partial class GuiSuite
             Check( exported.GetDocumentSource( "book.xhtml" ).Contains( "Export snapshot" ) && !exported.GetDocumentSource( "book.xhtml" ).Contains( "Late export draft" ) );
             Check( studio.IsVisible && confirms == 1 && studio.DocumentHost.IsEnabled && buffer.Modified && buffer.Draft.Contains( "Late export draft" ) && studio.Session.Dirty );
             Check( studio.Commands[ "export" ].All( c => c.IsEnabled ) && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].IsKeyboardFocusWithin );
+        } );
+        // Issue #537 (a large EPUB export completes and downloads in the browser head): the refresh inside the export
+        // queued a position lookup that rebuilt the navigation map, and the single-threaded browser ran that rebuild
+        // before the download continued. The lookup now waits for the write and still resolves afterwards.
+        Test( "Export holds the position lookup and its navigation map build until the file write ends",
+            () =>
+        {
+            var ( studio, editor ) = OpenSampleRevisionCode();
+            editor.TextArea.Focus();
+            editor.CaretOffset = editor.Text.IndexOf( "OCR error", StringComparison.Ordinal );
+            Dispatcher.UIThread.RunJobs();
+            PumpPosition( studio );
+            var built = studio.NavigationMapBuild;
+            Check( built is { IsCompletedSuccessfully: true } && studio.PositionStatus.Text!.Length > 0, "The caret position did not build the navigation map" );
+
+            var ( _, _, exporting, release ) = StartHeldExport( studio, "position-export.epub" );
+            PumpPosition( studio );
+            Check( ReferenceEquals( studio.NavigationMapBuild, built ), "A position lookup rebuilt the navigation map while the export was writing" );
+
+            release.SetResult();
+            Pump( exporting );
+            PumpPosition( studio );
+            var rebuilt = studio.NavigationMapBuild;
+            Check( rebuilt is { IsCompletedSuccessfully: true } && !ReferenceEquals( rebuilt, built ) && studio.PositionStatus.Text!.Length > 0,
+                $"The held position lookup did not resolve after the export: {studio.PositionStatus.Text}" );
+            studio.CloseTestSession();
         } );
         Test( "Export failure retains output and shows an accessible retry state until success",
             () =>
@@ -586,5 +602,26 @@ internal sealed partial class GuiSuite
             studio.UpdateLayout();
             Check( studio.State.ActiveSide == BookSide.Revision && studio.State.ActivePath == "nav.xhtml" && studio.State.Scope == BookViewScope.EntireEpub && studio.State.ViewFor( BookSide.Revision, "nav.xhtml" ).Position?.ElementId == "toc-heading" );
         } );
+    }
+
+    private sealed record HeldExport( SourceBuffer Buffer, string Path, Task Exporting, TaskCompletionSource Release );
+
+    /// <summary>Exports the revision with a pending draft and holds the file write, after the draft is applied, until Release completes.</summary>
+    private HeldExport StartHeldExport( StudioWindow studio, string fileName )
+    {
+        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+        studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Export snapshot" ) );
+        var entered = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
+        var release = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
+        studio.Files.WriteRevision = async ( book, path, inputs ) =>
+                {
+                    entered.SetResult();
+                    await release.Task;
+                    await EpubExport.WriteCopyAsync( book, path, inputs );
+                };
+        var path = Path.Combine( TempDirectory, fileName );
+        var exporting = studio.ExportRevisionToAsync( path );
+        Pump( entered.Task );
+        return new( buffer, path, exporting, release );
     }
 }
