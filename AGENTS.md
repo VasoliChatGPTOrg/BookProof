@@ -136,7 +136,7 @@
   Implement one feature at a time and write the regression tests it needs.
   Commit and push each completed change to main. Record its SHA on the issue, then close it with the passing GitHub test job. Add new design issues to the appropriate epic and area label.
 - Track technical debt as `technical-debt` issues with a `TD-NN` ID in the
-  [code quality epic](https://github.com/VasoliChatGPTOrg/BookProof/issues/200), one finding per issue,
+  [code quality epic](https://github.com/VasoliChatGPTOrg/BookProof/issues/611), one finding per issue,
   closed like a feature. The monthly `code-quality-review` issue lists what to inspect across the whole code base.
 - GitHub Actions owns routine verification, including builds, formatting, tests
   and packaging. While it runs or waits for a runner, start the next independent
