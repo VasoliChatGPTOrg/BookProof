@@ -362,13 +362,13 @@ public sealed partial class StudioWindow
             throw new BookOperationRefusedException( UiText.SelectAParagraphInTheActiveSourceFirst );
         }
 
-        await Session.ApplyStyleAsync( selection, id ).ConfigureAwait(false);
+        await Session.ApplyStyleAsync( selection, id );
         _selectedStyleId = id;
         StyleSelection = selection with
         {
             Revision = Session.Open( selection.Side, selection.Path ).Revision
         };
-        await RefreshLiveAsync().ConfigureAwait(false);
+        await RefreshLiveAsync();
         GlobalStatus.Text = UiText.ParagraphStyleAppliedReusableCSSUndoAvailable;
     }
 
@@ -424,7 +424,7 @@ public sealed partial class StudioWindow
         var sources = new Dictionary<string, string>( StringComparer.Ordinal );
 
         var selected = BookStyles.Catalog( book ).FirstOrDefault( style => style.Id == _selectedStyleId )?.ClassName;
-        var choice = await Dialogs.StyleInventoryAsync( this, new( StyleInventory.Read( book, Source ), name => StyleInventory.Effect( book, name, Source ), selected ) ).ConfigureAwait(false);
+        var choice = await Dialogs.StyleInventoryAsync( this, new( StyleInventory.Read( book, Source ), name => StyleInventory.Effect( book, name, Source ), selected ) );
         if ( choice is null )
             return;
         // A place holds for the source it was read from: the resource must still read the same, and an invalid draft,
@@ -441,7 +441,7 @@ public sealed partial class StudioWindow
         {
             SourceOffset = choice.SourceOffset,
             BlockIndex = choice.BlockIndex
-        } ).ConfigureAwait(false);
+        } );
         GlobalStatus.Text = UiText.Format( UiText.StyleInventoryOpened, choice.Resource );
         return;
 
@@ -461,7 +461,7 @@ public sealed partial class StudioWindow
         var book = session.Project.After!;
         var sources = new Dictionary<string, string>( StringComparer.Ordinal );
         var usage = StyleUsage.Locate( book, BookStyles.Catalog( book ), path => sources[ path ] = LiveRevisionSource( book, path ) );
-        var use = await choose( usage ).ConfigureAwait(false);
+        var use = await choose( usage );
         if ( use is null )
             return;
         if ( _closed || !ReferenceEquals( Session, session ) || !ReferenceEquals( book, session.Project.After ) || book.FindDocument( use.Path ) is null
@@ -475,7 +475,7 @@ public sealed partial class StudioWindow
         {
             SourceOffset = use.SourceOffset,
             BlockIndex = use.BlockIndex
-        } ).ConfigureAwait(false);
+        } );
         GlobalStatus.Text = UiText.Format( UiText.StyleUseOpened, use.Path, use.BlockIndex + 1 );
     }
 }

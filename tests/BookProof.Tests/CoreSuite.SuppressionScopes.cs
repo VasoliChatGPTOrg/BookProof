@@ -23,6 +23,6 @@ internal sealed partial class CoreSuite
                 outer.Dispose();
                 Check( !restoring.Suppressed, "The outermost scope did not end the suppression" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
     }
 }

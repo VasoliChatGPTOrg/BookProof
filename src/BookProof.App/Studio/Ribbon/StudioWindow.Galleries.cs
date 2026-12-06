@@ -127,7 +127,7 @@ public sealed partial class StudioWindow
         {
             ClearGalleryPreview();
             flyout?.Hide();
-            await ExecuteAsync( id ).ConfigureAwait(false);
+            await ExecuteAsync( id );
         } );
         return button;
     }
@@ -233,7 +233,7 @@ public sealed partial class StudioWindow
             item.Click += ( _, _ ) => Events.Start( async () =>
             {
                 flyout.Hide();
-                await ExecuteAsync( definition.Id ).ConfigureAwait(false);
+                await ExecuteAsync( definition.Id );
             } );
             menu.Items.Add( item );
         }
@@ -260,7 +260,7 @@ public sealed partial class StudioWindow
         {
             ClearGalleryPreview();
             flyout.Hide();
-            await ExecuteAsync( id ).ConfigureAwait(false);
+            await ExecuteAsync( id );
         } );
         return button;
     }
@@ -340,7 +340,7 @@ public sealed partial class StudioWindow
                 ClearGalleryPreview();
                 _candidateDesign = theme.Id;
                 flyout?.Hide();
-                await ExecuteAsync( id ).ConfigureAwait(false);
+                await ExecuteAsync( id );
             } );
             menu.Items.Add( item );
         }

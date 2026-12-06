@@ -20,7 +20,7 @@ internal sealed partial class CoreSuite
                 Check( output.IndexOf( "internal static string Alpha => Get();", StringComparison.Ordinal ) < output.IndexOf( "internal static string Zeta => Get();", StringComparison.Ordinal ) );
                 Check( !output.Contains( "#error" ) && GenerateCatalog( Catalog( "<data name='Alpha'><value>a</value></data>" ), access: null ).Length == 0 );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         await Test( "Catalog generation turns invalid, duplicate, reserved, non-string and malformed entries into compile errors",
             () =>
             {
@@ -30,7 +30,7 @@ internal sealed partial class CoreSuite
                 Check( output.Contains( "#error Resource 'Logo' is not a string" ) && !output.Contains( "bad key =>" ) && !output.Contains( "string Get =>" ) );
                 Check( GenerateCatalog( "<root><data name='Open'>" ).Contains( "#error Strings.resx is not valid XML" ) );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         await Test( "Styled properties are registered or shared with their declared modifiers, accessors, nullability and default",
             () =>
             {
@@ -54,7 +54,7 @@ internal sealed partial class CoreSuite
                 Check( output.Contains( "internal partial string? Label" ) && output.Contains( "get => GetValue( LabelProperty );" ) && output.Contains( "private set => SetValue( LabelProperty, value );" ) );
                 Check( output.Contains( "global::Sample.Owner.ItemsProperty.AddOwner<global::Sample.Sharer>();" ) && output.Contains( "init => SetValue( ItemsProperty, value );" ) );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         await Test( "Styled properties that are implemented, static, nested or defaulted from a field become compile errors",
             () =>
             {
@@ -76,7 +76,7 @@ internal sealed partial class CoreSuite
                 Check( output.Contains( "#error Default 'Fallback' of styled property 'Text' must be a static property or a constant." ) );
                 Check( output.Contains( "#error Styled property 'Nested' must be declared in a non-nested, non-generic class." ) && !output.Contains( "StyledProperty<" ) );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
     }
 
     /// <summary>Runs the styled-property generator over declarations in namespace Sample and returns every generated source.</summary>

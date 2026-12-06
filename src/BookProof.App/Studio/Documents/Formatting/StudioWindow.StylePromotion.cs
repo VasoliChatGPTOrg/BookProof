@@ -12,7 +12,7 @@ public sealed partial class StudioWindow
             return;
         var context = CaptureParagraphDialog();
         var preview = Session.PreviewStyleUpdate( context.Selection, id, context.Range, work.Token );
-        var changes = await Dialogs.StyleUpdateAsync( this, preview ).ConfigureAwait(false);
+        var changes = await Dialogs.StyleUpdateAsync( this, preview );
         if ( changes is null || !work.IsCurrent )
             return;
         if ( !ParagraphDialogCurrent( context ) )
@@ -21,12 +21,12 @@ public sealed partial class StudioWindow
             return;
         }
 
-        await Session.UpdateStyleFromSelectionAsync( preview, changes, work.Token ).ConfigureAwait(false);
+        await Session.UpdateStyleFromSelectionAsync( preview, changes, work.Token );
         StyleSelection = context.Selection with
         {
             Revision = Session.Open( context.Selection.Side, context.Selection.Path ).Revision
         };
-        await RefreshLiveAsync().ConfigureAwait(false);
+        await RefreshLiveAsync();
         GlobalStatus.Text = UiText.Format( UiText.NamedStyleUpdatedFromSelection, preview.Name );
     } );
 
@@ -40,7 +40,7 @@ public sealed partial class StudioWindow
             return;
         var context = CaptureParagraphDialog();
         var seed = Session.PreviewStyleFromSelection( context.Selection, UiText.NewStyle, context.Range, work.Token );
-        var choice = await Dialogs.StyleFromSelectionAsync( this, seed, UiText.Format( UiText.StyleFromSelectionName, BookStyles.DisplayName( seed.Template ) ) ).ConfigureAwait(false);
+        var choice = await Dialogs.StyleFromSelectionAsync( this, seed, UiText.Format( UiText.StyleFromSelectionName, BookStyles.DisplayName( seed.Template ) ) );
         if ( choice is null || !work.IsCurrent )
             return;
         if ( !ParagraphDialogCurrent( context ) )
@@ -49,9 +49,9 @@ public sealed partial class StudioWindow
             return;
         }
 
-        var created = await Session.CreateStyleFromSelectionAsync( seed, choice.Name, choice.Properties, work.Token ).ConfigureAwait(false);
+        var created = await Session.CreateStyleFromSelectionAsync( seed, choice.Name, choice.Properties, work.Token );
         _selectedStyleId = created.Id;
-        await RefreshLiveAsync().ConfigureAwait(false);
+        await RefreshLiveAsync();
         GlobalStatus.Text = UiText.Format( UiText.StyleCreatedFromSelection, BookStyles.DisplayName( created ), created.Selector );
     } );
 }

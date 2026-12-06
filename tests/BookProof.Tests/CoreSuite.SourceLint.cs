@@ -10,7 +10,7 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var session = new EditingSession();
-                session.SetBook( BookSide.Revision, await ResourceBook().ConfigureAwait(false) );
+                session.SetBook( BookSide.Revision, await ResourceBook().ConfigureAwait( false ) );
                 var css = session.Open( BookSide.Revision, "theme.css" );
                 const string draft = "p { colr: red; -webkit-hyphens: auto; --accent: blue; hyphens: auto; }\nh1 { color: red; ; }\nh2 { margin: 1em }} em { font-weight: bold }";
                 session.UpdateDraft( css, draft );
@@ -22,13 +22,13 @@ internal sealed partial class CoreSuite
                        && findings.Items.Select( item => item.Offset ).SequenceEqual( findings.Items.Select( item => item.Offset ).Order() ) && !findings.Truncated,
                     "The CSS findings were not the unknown property and the syntax errors in order" );
                 Check( css.Diagnostic is null || findings.Items[ 0 ] == css.Diagnostic || findings.Items.Contains( css.Diagnostic ), "The authoritative syntax error was not among the findings" );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "Source lint reports duplicate IDs, missing link targets and embedded CSS in well-formed XHTML, and only the syntax error in malformed XHTML",
             async () =>
             {
                 var session = new EditingSession();
-                session.SetBook( BookSide.Revision, await ResourceBook().ConfigureAwait(false) );
+                session.SetBook( BookSide.Revision, await ResourceBook().ConfigureAwait( false ) );
                 var page = session.Open( BookSide.Revision, "book.xhtml" );
                 var lead = page.Draft[ .. page.Draft.IndexOf( "<body", StringComparison.Ordinal ) ];
                 var draft = lead.Replace( "</head>", "<style>p { colr: red }</style></head>", StringComparison.Ordinal )
@@ -36,10 +36,10 @@ internal sealed partial class CoreSuite
                 session.UpdateDraft( page, draft );
                 var findings = SourceLint.Analyze( page, session.Project.After );
                 Check( findings.Items.Select( item => ( item.Rule, item.Severity, Text( item ) ) ).SequenceEqual( [
-                           ( ErrorText.CssLintRule, SourceDiagnosticSeverity.Warning, "colr" ),
-                           ( ErrorText.DuplicateIdRule, SourceDiagnosticSeverity.Error, "a" ),
-                           ( ErrorText.BrokenLinkRule, SourceDiagnosticSeverity.Warning, "#missing" ),
-                           ( ErrorText.BrokenLinkRule, SourceDiagnosticSeverity.Warning, "gone.xhtml" ) ] )
+                    ( ErrorText.CssLintRule, SourceDiagnosticSeverity.Warning, "colr" ),
+                    ( ErrorText.DuplicateIdRule, SourceDiagnosticSeverity.Error, "a" ),
+                    ( ErrorText.BrokenLinkRule, SourceDiagnosticSeverity.Warning, "#missing" ),
+                    ( ErrorText.BrokenLinkRule, SourceDiagnosticSeverity.Warning, "gone.xhtml" ) ] )
                        && page.Diagnostic is null,
                     "The XHTML lint findings were wrong: " + string.Join( " | ", findings.Items.Select( item => $"{item.Rule} {Text( item )}" ) ) );
 
@@ -53,6 +53,6 @@ internal sealed partial class CoreSuite
                 Check( bounded.Items.Length == SourceLint.MaximumFindings && bounded.Truncated && bounded.Draft == many, "The findings were not bounded with the cut reported" );
                 return;
                 string Text( SourceDiagnostic item ) => draft.Substring( item.Offset, item.Length );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
     }
 }

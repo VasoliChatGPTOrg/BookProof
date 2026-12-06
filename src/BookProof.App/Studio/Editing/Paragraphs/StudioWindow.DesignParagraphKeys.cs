@@ -44,7 +44,7 @@ public sealed partial class StudioWindow
                 return;
             }
 
-            if ( result is not null && await ApplyContentResultAsync( input, result ).ConfigureAwait(false) )
+            if ( result is not null && await ApplyContentResultAsync( input, result ) )
             {
                 ResumeContentParagraph( document.Buffer );
                 GlobalStatus.Text = merge ? UiText.DesignParagraphsMerged : soft ? UiText.DesignSoftBreakInserted : UiText.DesignParagraphBreakInserted;

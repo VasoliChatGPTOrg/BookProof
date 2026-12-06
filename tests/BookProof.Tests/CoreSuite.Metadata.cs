@@ -9,7 +9,7 @@ internal sealed partial class CoreSuite
         await Test( "Metadata editing writes changed title, author, language, identifier and existing values into the package, keeps unknown fields, refuses invalid values and undoes as one step",
             async () =>
             {
-                var book = await Sample( "revision.epub" ).ConfigureAwait(false);
+                var book = await Sample( "revision.epub" ).ConfigureAwait( false );
                 var path = book.PackagePath!;
                 var package = Book.Decode( book.Resources[ path ] )
                     .Replace( "<dc:language>en</dc:language>", "<dc:language>EN</dc:language>", StringComparison.Ordinal )
@@ -36,7 +36,7 @@ internal sealed partial class CoreSuite
                 Check( await MetadataEditRefusal( form with
                 {
                     Creator = "Ana Autor"
-                } ).ConfigureAwait(false) == ErrorText.Format( ErrorText.TheActiveProfileDoesNotPermitMetadata, "creator" ), "An author the profile does not permit was added" );
+                } ).ConfigureAwait( false ) == ErrorText.Format( ErrorText.TheActiveProfileDoesNotPermitMetadata, "creator" ), "An author the profile does not permit was added" );
                 session.ChangeValidationProfile( profile );
 
                 await session.EditMetadataAsync( form with
@@ -47,7 +47,7 @@ internal sealed partial class CoreSuite
                     {
                         Value = "New House"
                     } : entry ) ]
-                } ).ConfigureAwait(false);
+                } ).ConfigureAwait( false );
                 var revised = session.Project.After!;
                 var written = Book.Decode( revised.Resources[ path ] );
                 var reread = PackageMetadata.Read( revised );
@@ -88,22 +88,22 @@ internal sealed partial class CoreSuite
                              }, ErrorText.TheMetadataChangedBeforeItWasApplied )
                          } )
                 {
-                    var refusal = await MetadataEditRefusal( change ).ConfigureAwait(false);
+                    var refusal = await MetadataEditRefusal( change ).ConfigureAwait( false );
                     Check( refusal == message, $"Expected the refusal '{message}' but got '{refusal}'" );
                 }
 
                 Check( await MetadataEditRefusal( reread with
                 {
                     Language = "not a language"
-                } ).ConfigureAwait(false) is not null, "An invalid language tag was accepted" );
+                } ).ConfigureAwait( false ) is not null, "An invalid language tag was accepted" );
 
                 await session.EditMetadataAsync( reread with
                 {
                     Language = "sr-latn"
-                } ).ConfigureAwait(false);
+                } ).ConfigureAwait( false );
                 Check( PackageMetadata.Read( session.Project.After! ).Language == "sr-Latn", "The changed language was not written in its conventional form" );
-                await session.UndoAsync().ConfigureAwait(false);
-                await session.UndoAsync().ConfigureAwait(false);
+                await session.UndoAsync().ConfigureAwait( false );
+                await session.UndoAsync().ConfigureAwait( false );
                 Check( Book.Decode( session.Project.After!.Resources[ path ] ) == package && session.Project.After!.Title == "A small editorial test", "Undo did not restore the package" );
                 return;
 
@@ -113,7 +113,7 @@ internal sealed partial class CoreSuite
                     var committed = session.Project.After!.Resources[ path ];
                     try
                     {
-                        await session.EditMetadataAsync( change ).ConfigureAwait(false);
+                        await session.EditMetadataAsync( change ).ConfigureAwait( false );
                     }
                     catch ( Exception error ) when ( error is InvalidDataException or InvalidOperationException )
                     {
@@ -123,6 +123,6 @@ internal sealed partial class CoreSuite
 
                     return null;
                 }
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
     }
 }

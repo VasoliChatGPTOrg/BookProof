@@ -17,7 +17,7 @@ public sealed partial class StudioWindow
         var source = PrintSourceStamp();
         if ( PrintPreviewOffered && source == _printPreviewSource )
         {
-            await PrintPreviewTask.ConfigureAwait(false);
+            await PrintPreviewTask;
             if ( !_closed && source == _printPreviewSource && source == PrintSourceStamp() && PrintPreview is { Stale: false, Artifacts: { } shown } )
                 return ( shown, profile );
         }
@@ -26,13 +26,13 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = UiText.PrintOutputPreparing;
         await _printOutput.RunAsync( async work =>
         {
-            var snapshot = await session.CaptureRevisionWithDraftsAsync( work.Token ).ConfigureAwait(false);
-            var rendered = await PrintEngine.RenderAsync( snapshot, profile, work.Token ).ConfigureAwait(false);
+            var snapshot = await session.CaptureRevisionWithDraftsAsync( work.Token );
+            var rendered = await PrintEngine.RenderAsync( snapshot, profile, work.Token );
             if ( work.IsCurrent && !_closed && ReferenceEquals( Session, session ) )
             {
                 print = rendered;
             }
-        } ).ConfigureAwait(false);
+        } );
         return print is null ? null : ( print, profile );
     }
 
@@ -43,7 +43,7 @@ public sealed partial class StudioWindow
             return null;
         try
         {
-            return await CurrentPrintAsync().ConfigureAwait(false) is { } current ? PrintPreflightReport.Create( current.Print, current.Profile, PrintPreview.View.Surface ) : null;
+            return await CurrentPrintAsync() is { } current ? PrintPreflightReport.Create( current.Print, current.Profile, PrintPreview.View.Surface ) : null;
         }
         catch ( Exception error ) when ( error is not OperationCanceledException )
         {
@@ -57,21 +57,21 @@ public sealed partial class StudioWindow
         switch ( command )
         {
             case PrintOutputCommand.ExportPdf:
-                if ( await SaveLivePathAsync( FilePatterns.PrintPdfFileName( Session.Project.After?.Name ), FilePatterns.Pdf ).ConfigureAwait(false) is { } pdf && !_closed )
+                if ( await SaveLivePathAsync( FilePatterns.PrintPdfFileName( Session.Project.After?.Name ), FilePatterns.Pdf ) is { } pdf && !_closed )
                 {
-                    await ExportPrintPdfToAsync( pdf ).ConfigureAwait(false);
+                    await ExportPrintPdfToAsync( pdf );
                 }
 
                 break;
             case PrintOutputCommand.Preflight:
-                if ( await PreflightPrintAsync().ConfigureAwait(false) is { } report && !_closed && await Dialogs.PrintPreflightAsync( this, report ).ConfigureAwait(false) )
+                if ( await PreflightPrintAsync() is { } report && !_closed && await Dialogs.PrintPreflightAsync( this, report ) )
                 {
-                    await SavePrintReportAsync( report ).ConfigureAwait(false);
+                    await SavePrintReportAsync( report );
                 }
 
                 break;
             default:
-                await SavePrintReportAsync( null ).ConfigureAwait(false);
+                await SavePrintReportAsync( null );
                 break;
         }
     }
@@ -82,7 +82,7 @@ public sealed partial class StudioWindow
     /// </summary>
     internal async Task ExportPrintPdfToAsync( string path )
     {
-        if ( await PreflightPrintAsync().ConfigureAwait(false) is not { } report || _closed )
+        if ( await PreflightPrintAsync() is not { } report || _closed )
             return;
         if ( !report.CanWrite )
         {
@@ -90,7 +90,7 @@ public sealed partial class StudioWindow
             return;
         }
 
-        if ( !await WritePrintOutputAsync( () => Storage.WritePrintPdfAsync( report.Pdf, path, ProtectedFileInputs() ), UiText.PrintPdfNotExported ).ConfigureAwait(false) )
+        if ( !await WritePrintOutputAsync( () => Storage.WritePrintPdfAsync( report.Pdf, path, ProtectedFileInputs() ), UiText.PrintPdfNotExported ) )
             return;
         var written = UiText.Format( report.Surface == PrintPreviewSurface.Sheets ? UiText.PrintPdfExportedSheets : UiText.PrintPdfExportedPages, report.OutputPages, Path.GetFileName( path ) );
         GlobalStatus.Text = report.Warnings == 0 ? written : written + " " + UiText.Format( UiText.PrintOutputWarnings, report.Warnings );
@@ -98,19 +98,19 @@ public sealed partial class StudioWindow
 
     private async Task SavePrintReportAsync( PrintPreflightReport? report )
     {
-        if ( await SaveLivePathAsync( FilePatterns.PrintReportFileName, FilePatterns.PrintReportPattern ).ConfigureAwait(false) is { } path && !_closed )
+        if ( await SaveLivePathAsync( FilePatterns.PrintReportFileName, FilePatterns.PrintReportPattern ) is { } path && !_closed )
         {
-            await ExportPrintReportToAsync( path, report ).ConfigureAwait(false);
+            await ExportPrintReportToAsync( path, report );
         }
     }
 
     /// <summary>Writes the preflight of the current print as text.</summary>
     internal async Task ExportPrintReportToAsync( string path, PrintPreflightReport? report = null )
     {
-        report ??= await PreflightPrintAsync().ConfigureAwait(false);
+        report ??= await PreflightPrintAsync();
         if ( report is null || _closed )
             return;
-        if ( await WritePrintOutputAsync( () => Storage.WritePrintReportAsync( report.ToText(), path, ProtectedFileInputs() ), UiText.PrintReportNotExported ).ConfigureAwait(false) )
+        if ( await WritePrintOutputAsync( () => Storage.WritePrintReportAsync( report.ToText(), path, ProtectedFileInputs() ), UiText.PrintReportNotExported ) )
         {
             GlobalStatus.Text = UiText.Format( UiText.PrintReportExported, Path.GetFileName( path ) );
         }
@@ -121,7 +121,7 @@ public sealed partial class StudioWindow
     {
         try
         {
-            await write().ConfigureAwait(false);
+            await write();
             return true;
         }
         catch ( Exception refused ) when ( refused is BookOperationRefusedException or InvalidDataException or IOException or UnauthorizedAccessException )

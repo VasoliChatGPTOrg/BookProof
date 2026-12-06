@@ -55,7 +55,7 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = forward ? UiText.NoNextSourcePage : UiText.NoPreviousSourcePage;
             return;
         }
-        await GoToSourcePageAsync( buffer.Side, set, target ).ConfigureAwait(false);
+        await GoToSourcePageAsync( buffer.Side, set, target );
     }
 
     /// <summary>Asks for a page by its label among the book's own pages and goes to the chosen one.</summary>
@@ -65,7 +65,7 @@ public sealed partial class StudioWindow
             return;
         var session = Session;
         var ( document, offset ) = SourcePagePlace( book, buffer );
-        if ( await Dialogs.SourcePageAsync( this, new( set, SourcePages.Current( set.Pages, document, offset ) ) ).ConfigureAwait(false) is not { } chosen )
+        if ( await Dialogs.SourcePageAsync( this, new( set, SourcePages.Current( set.Pages, document, offset ) ) ) is not { } chosen )
             return;
         // The book may have changed while the dialog was open; a page that is no longer there is not guessed at.
         if ( _closed || !ReferenceEquals( session, Session ) || ReadSourcePages() is not { } current || chosen < 0 || chosen >= current.Pages.Length || current.Pages[ chosen ] != set.Pages[ chosen ] )
@@ -73,7 +73,7 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.SourcePagesChanged;
             return;
         }
-        await GoToSourcePageAsync( buffer.Side, current, chosen ).ConfigureAwait(false);
+        await GoToSourcePageAsync( buffer.Side, current, chosen );
     }
 
     /// <summary>
@@ -86,7 +86,7 @@ public sealed partial class StudioWindow
         await OpenExplorerLocationAsync( new DocumentLocation( side, page.Path, page.ElementId )
         {
             SourceOffset = page.Offset
-        } ).ConfigureAwait(false);
+        } );
         _reachedSourcePage = new( side, page, ReadingPlace()?.Offset );
         var place = UiText.Format( UiText.SourcePagePlace, page.Label, index + 1, set.Pages.Length );
         var same = SourcePages.Find( set.Pages, page.Label ).Length;

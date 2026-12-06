@@ -426,7 +426,7 @@ internal sealed partial class GuiSuite
             Book ExternalNote( string text ) => Task.Run( async () =>
             {
                 var book = NavigationBook();
-                await book.ReplaceDocumentSourceAsync( "nav.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Notes</title></head><body><aside id='outside' epub:type='footnote'><p>" + text + " note.</p></aside></body></html>" ).ConfigureAwait(false);
+                await book.ReplaceDocumentSourceAsync( "nav.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Notes</title></head><body><aside id='outside' epub:type='footnote'><p>" + text + " note.</p></aside></body></html>" );
                 return book;
             } ).GetAwaiter().GetResult();
         } );

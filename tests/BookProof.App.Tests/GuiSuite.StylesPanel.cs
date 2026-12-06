@@ -427,7 +427,7 @@ internal sealed partial class GuiSuite
                 return Task.FromResult<ImmutableArray<StyleImportAction>?>( null );
             };
             Execute( studio, "import-styles" );
-            Check( offered is [ { Collides: true, CanReplace: true, DefaultAction: StyleImportAction.Copy }, _] && offered[ 0 ].Actions.Contains( StyleImportAction.Replace )
+            Check( offered is [ { Collides: true, CanReplace: true, DefaultAction: StyleImportAction.Copy }, _ ] && offered[ 0 ].Actions.Contains( StyleImportAction.Replace )
                 && offered[ 1 ] is { Collides: false, DefaultAction: StyleImportAction.Add },
                 "The import preview did not report the collision" );
             Check( Preserved( studio.Session.Project.After!, baseline ) && studio.Session.HistoryCount == undoDepth, "Cancelling the import changed the book" );

@@ -16,14 +16,14 @@ public sealed partial class StudioWindow
                     UiText.Format( UiText.ProofingTemporaryIgnore, item.Finding.Evidence, item.Finding.Path, item.Finding.Range.Offset ), Occurrence: item ) ) : [] )
             .ToArray();
         var dialog = new ProofingIgnoreDialog( entries.Select( entry => entry.Caption ).ToArray() );
-        if ( await dialog.ShowDialog<ProofingIgnoreChoice?>( this ).ConfigureAwait(false) is not { } choice || !isCurrent() )
+        if ( await dialog.ShowDialog<ProofingIgnoreChoice?>( this ) is not { } choice || !isCurrent() )
             return;
         var selected = choice.Index >= 0 && choice.Index < entries.Length ? entries[ choice.Index ] : null;
         if ( choice.Action == ProofingIgnoreAction.Reveal )
         {
             if ( selected is not null )
             {
-                await RevealIgnoredProofingSourceAsync( book, selected, isCurrent, token ).ConfigureAwait(false);
+                await RevealIgnoredProofingSourceAsync( book, selected, isCurrent, token );
             }
             return;
         }
@@ -34,7 +34,7 @@ public sealed partial class StudioWindow
         var confirmation = new ConfirmationDialog( "StudioConfirmRemoveProofingIgnores", "studio-confirm-changes-dialog", title,
             all ? UiText.ConfirmRemoveAllProofingIgnores : UiText.Format( UiText.ConfirmRemoveOneProofingIgnore, selected!.Caption ),
             ( title, ConfirmationChoice.Discard ) );
-        if ( await confirmation.ShowDialog<ConfirmationChoice>( this ).ConfigureAwait(false) != ConfirmationChoice.Discard || !isCurrent() )
+        if ( await confirmation.ShowDialog<ConfirmationChoice>( this ) != ConfirmationChoice.Discard || !isCurrent() )
             return;
         RemoveProofingIgnores( all ? entries : [ selected! ] );
     } );
@@ -67,7 +67,7 @@ public sealed partial class StudioWindow
     {
         var sources = CaptureRevisionTextSources( book, entry.Occurrence?.Finding.Path ?? entry.Rule?.Path );
         var defaultLanguage = book.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value;
-        var found = await Task.Run( () => Find(), ct ).ConfigureAwait(false);
+        var found = await Task.Run( () => Find(), ct );
         if ( !current() )
             return;
         if ( found is null )
@@ -78,7 +78,7 @@ public sealed partial class StudioWindow
         await OpenExplorerLocationAsync( new DocumentLocation( BookSide.Revision, found.Path )
         {
             SourceOffset = found.Range.Offset
-        } ).ConfigureAwait(false);
+        } );
         return;
 
         ProofingDiagnostic? Find()

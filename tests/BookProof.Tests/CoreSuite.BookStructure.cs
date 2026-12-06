@@ -29,7 +29,7 @@ internal sealed partial class CoreSuite
                     [ "book.css" ] = "p { margin: 0; }",
                     [ "stray.css" ] = "p { color: red; }"
                 };
-                var book = await EpubBook( "structure.epub", "package.opf", files ).ConfigureAwait(false);
+                var book = await EpubBook( "structure.epub", "package.opf", files ).ConfigureAwait( false );
                 var before = ResourceBytes( book );
                 var structure = BookStructure.Read( book );
 
@@ -46,7 +46,7 @@ internal sealed partial class CoreSuite
                 Check( structure.Contents.Select( node => node.Problem is not null ).SequenceEqual( [ false, false, true, false, true, false ] ),
                     "A contents entry to a missing anchor or file is not the one that states a problem: " + ListedNodes( structure.Contents ) );
                 Check( structure.Spine.Select( node => ( node.Id, node.Path ) ).SequenceEqual(
-                           [ ( "spine:b", "text/b.xhtml" ), ( "spine:a", "text/a.xhtml" ), ( "spine:ghost", null ), ( "spine:a#2", "text/a.xhtml" ), ( "spine:gone", "text/gone.xhtml" ), ( "spine:css", "book.css" ) ] )
+                    [ ( "spine:b", "text/b.xhtml" ), ( "spine:a", "text/a.xhtml" ), ( "spine:ghost", null ), ( "spine:a#2", "text/a.xhtml" ), ( "spine:gone", "text/gone.xhtml" ), ( "spine:css", "book.css" ) ] )
                        && structure.Spine.Select( node => node.Problem is not null ).SequenceEqual( [ false, false, true, true, true, true ] ),
                     "The spine is not listed in reading order with an unknown, repeated, missing and non-document item marked: " + ListedNodes( structure.Spine ) );
                 Check( structure.Spine[ 2 ].Problem == ErrorText.Format( ErrorText.StructureSpineItemNotInManifest, "ghost" ) && structure.Spine[ 3 ].Problem == ErrorText.Format( ErrorText.StructureSpineItemRepeated, "text/a.xhtml" )
@@ -66,19 +66,19 @@ internal sealed partial class CoreSuite
 
                 // Identifiers hold when another item moves: the same nodes are found after the spine is reordered.
                 var reordered = files.ToDictionary( file => file.Key, file => file.Key == "package.opf" ? file.Value.Replace( "<itemref idref='b'/><itemref idref='a'/>", "<itemref idref='a'/><itemref idref='b'/>" ) : file.Value );
-                var moved = BookStructure.Read( await EpubBook( "structure.epub", "package.opf", reordered ).ConfigureAwait(false) );
+                var moved = BookStructure.Read( await EpubBook( "structure.epub", "package.opf", reordered ).ConfigureAwait( false ) );
                 Check( moved.Spine.Select( node => node.Id ).SequenceEqual( [ "spine:a", "spine:b", "spine:ghost", "spine:a#2", "spine:gone", "spine:css" ] )
                        && moved.Contents.Select( node => node.Id ).SequenceEqual( structure.Contents.Select( node => node.Id ) ) && moved.Manifest.Select( node => node.Id ).SequenceEqual( structure.Manifest.Select( node => node.Id ) ),
                     "A reordered spine changed the identifiers of the nodes: " + ListedNodes( moved.Spine ) );
                 Check( SameResources( book, before ), "Reading the structure changed the book" );
 
-                var plain = await Book.LoadBytesAsync( "plain.html", System.Text.Encoding.UTF8.GetBytes( Page( "<p>Plain</p>" ) ) ).ConfigureAwait(false);
+                var plain = await Book.LoadBytesAsync( "plain.html", System.Text.Encoding.UTF8.GetBytes( Page( "<p>Plain</p>" ) ) ).ConfigureAwait( false );
                 Check( BookStructure.Read( plain ) is { Problems: 0 } none && !none.Nodes.Any(), "A book without a package has structure nodes" );
                 return;
 
                 string ListedNodes( ImmutableArray<StructureNode> nodes ) => string.Join( " | ",
                     nodes.Select( node => $"{node.Id} → {node.Path}{( node.ElementId is null ? "" : "#" + node.ElementId )}{( node.Problem is null ? "" : " !" )}" ) );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         return;
 
         static string Page( string body ) => $"<html xmlns='http://www.w3.org/1999/xhtml'><head><title>t</title></head><body>{body}</body></html>";

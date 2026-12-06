@@ -36,12 +36,12 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var managed = GC.GetTotalMemory( true );
-                var bytes = await ( await ChapterBook( LargeChapterBodies( false ) ).ConfigureAwait(false) ).ExportBytesAsync().ConfigureAwait(false);
-                var revisedBytes = await ( await ChapterBook( LargeChapterBodies( true ) ).ConfigureAwait(false) ).ExportBytesAsync().ConfigureAwait(false);
+                var bytes = await ( await ChapterBook( LargeChapterBodies( false ) ).ConfigureAwait( false ) ).ExportBytesAsync().ConfigureAwait( false );
+                var revisedBytes = await ( await ChapterBook( LargeChapterBodies( true ) ).ConfigureAwait( false ) ).ExportBytesAsync().ConfigureAwait( false );
 
                 var watch = System.Diagnostics.Stopwatch.StartNew();
-                var original = await Book.LoadBytesAsync( "large-original.epub", bytes ).ConfigureAwait(false);
-                var revision = await Book.LoadBytesAsync( "large-revision.epub", revisedBytes ).ConfigureAwait(false);
+                var original = await Book.LoadBytesAsync( "large-original.epub", bytes ).ConfigureAwait( false );
+                var revision = await Book.LoadBytesAsync( "large-revision.epub", revisedBytes ).ConfigureAwait( false );
                 var load = watch.Elapsed;
 
                 watch.Restart();
@@ -53,7 +53,7 @@ internal sealed partial class CoreSuite
                 var inspect = watch.Elapsed;
 
                 watch.Restart();
-                var exported = await revision.ExportBytesAsync().ConfigureAwait(false);
+                var exported = await revision.ExportBytesAsync().ConfigureAwait( false );
                 var export = watch.Elapsed;
                 var held = GC.GetTotalMemory( true ) - managed;
 
@@ -66,15 +66,15 @@ internal sealed partial class CoreSuite
                 Check( held <= LargeBookBudgets.ManagedBytes, $"The large books held {held / 1024 / 1024:N0} MiB of managed memory" );
                 GC.KeepAlive( comparison );
                 GC.KeepAlive( findings );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "A book-length comparison with many differences splits at common unique words and reports exactly the edited words",
             async () =>
             {
                 const int wordCount = 9000;
                 var edits = Enumerable.Range( 1, 120 ).Select( edit => edit * 70 ).ToHashSet();
-                var original = await ChapterBook( ( "long.xhtml", ChapterText( false ) ) ).ConfigureAwait(false);
-                var revision = await ChapterBook( ( "long.xhtml", ChapterText( true ) ) ).ConfigureAwait(false);
+                var original = await ChapterBook( ( "long.xhtml", ChapterText( false ) ) ).ConfigureAwait( false );
+                var revision = await ChapterBook( ( "long.xhtml", ChapterText( true ) ) ).ConfigureAwait( false );
                 var comparison = ComparisonEngine.Compare( original, revision, new CompareOptions() );
                 var edited = comparison.Changes.Where( change => change.BeforeText.StartsWith( 'w' ) ).ToArray();
                 Check( edited.Length == edits.Count && edited.All( change => change.AfterText == "x" + change.BeforeText && edits.Contains( int.Parse( change.BeforeText[ 1 .. ], CultureInfo.InvariantCulture ) ) ),
@@ -90,11 +90,11 @@ internal sealed partial class CoreSuite
                 string Word( int index ) => $"w{index:D5}";
 
                 string ChapterText( bool revised ) => string.Join( "\n",
-                                                          Enumerable.Range( 0, wordCount / 30 ).Select( paragraph =>
+                    Enumerable.Range( 0, wordCount / 30 ).Select( paragraph =>
                                                               "<p>" + string.Join( " ", Enumerable.Range( paragraph * 30, 30 ).Select( index => revised && edits.Contains( index ) ? "x" + Word( index ) : Word( index ) ) ) + "</p>" ) )
                                                       + "\n<p>" + string.Join( " ", Enumerable.Repeat( revised ? "same same changed same" : "same same same same", 50 ) ) + "</p>";
 
                 int Count( IEnumerable<string> texts, string word ) => texts.Sum( text => text.Split( ' ', StringSplitOptions.RemoveEmptyEntries ).Count( token => token == word ) );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
     }
 }

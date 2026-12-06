@@ -10,7 +10,7 @@ internal sealed partial class CoreSuite
     private Task ReferenceUsageChecks() => Test( "Reference usage lists every library record with its citing places in reading order, their own locators and the places that are no longer found",
         async () =>
     {
-        var book = await ChapterBook( ( "one.xhtml", "<p id='a'>First (A 1) and (A 2).</p>" ), ( "two.xhtml", "<p id='b'>Second (B).</p><p id='c'>Third (C) and (C).</p>" ) ).ConfigureAwait(false);
+        var book = await ChapterBook( ( "one.xhtml", "<p id='a'>First (A 1) and (A 2).</p>" ), ( "two.xhtml", "<p id='b'>Second (B).</p><p id='c'>Third (C) and (C).</p>" ) ).ConfigureAwait( false );
         var bytes = ResourceBytes( book );
 
         var ( first, second, unused ) = ( Record( "a", "First work" ), Record( "b", "Second work" ), Record( "c", "Unused work" ) );
@@ -49,7 +49,7 @@ internal sealed partial class CoreSuite
             && CitationAnchors.SourceRange( book, new( "two.xhtml", "c", "(C)", "Third (C) and ".Length ) ) == ( "two.xhtml", two.LastIndexOf( "(C)", StringComparison.Ordinal ), 3 )
             && CitationAnchors.SourceRange( book, removed.Anchor ) is null,
             "A citation's source range is not its own cited text" );
-        var marked = await ChapterBook( ( "one.xhtml", "<p id='a'>See (A <i>1</i>) there.</p>" ) ).ConfigureAwait(false);
+        var marked = await ChapterBook( ( "one.xhtml", "<p id='a'>See (A <i>1</i>) there.</p>" ) ).ConfigureAwait( false );
         Check( Selected( marked, new( "one.xhtml", "a", "(A 1)", 4 ) ) == "<p id='a'>See (A <i>1</i>) there.</p>", "A citation split by markup does not fall back to its element: " + Selected( marked, new( "one.xhtml", "a", "(A 1)", 4 ) ) );
 
         Check( ReferenceUsage.Read( new(), book ) is { References.IsEmpty: true, Citations: 0, NotFound: 0, Used: 0 }, "An empty library is not an empty usage" );

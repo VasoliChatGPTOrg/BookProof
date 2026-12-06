@@ -58,7 +58,7 @@ internal static class OutputFile
         try
         {
             var output = new FileStream( temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None, WriteBufferBytes, true );
-            await using (output.ConfigureAwait(false))
+            await using ( output.ConfigureAwait( false ) )
             {
                 await write( output ).ConfigureAwait( false );
                 await output.FlushAsync( ct ).ConfigureAwait( false );
@@ -92,7 +92,7 @@ internal static class OutputFile
         var inputs = protectedPaths.ToArray();
 
         var target = Validate( destination );
-        await WriteAsync( target, stream => stream.WriteAsync( bytes, ct ).AsTask(), () => Validate( target ), ct ).ConfigureAwait(false);
+        await WriteAsync( target, stream => stream.WriteAsync( bytes, ct ).AsTask(), () => Validate( target ), ct ).ConfigureAwait( false );
         return;
 
         string Validate( string candidate )

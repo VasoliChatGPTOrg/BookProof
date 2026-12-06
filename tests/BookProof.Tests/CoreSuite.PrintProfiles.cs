@@ -24,7 +24,7 @@ internal sealed partial class CoreSuite
                 Check( all.SelectMany( definition => new[] { definition.YieldsToDocumentWhen, definition.YieldsToDeviceWhen } ).OfType<string>().All( toggle => PrintSettingRegistry.Find( toggle )?.Kind == PrintSettingKind.Toggle ),
                     "A hand-over names something that is not a toggle" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "A print profile states only what it is told, tells an explicit zero from an inherited setting, refuses values out of range and resets a setting or a category",
             () =>
@@ -53,7 +53,7 @@ internal sealed partial class CoreSuite
                        && Refusal( () => PrintProfiles.ValidName( "  " ) ).Length > 0 && PrintProfiles.ValidName( "  Novel " ) == "Novel",
                     "Too many rules or an empty name were accepted" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "A print setting resolves from the profile, then the book's CSS, then the device, then the default, and a hand-over toggle lets the document or device decide",
             () =>
@@ -82,7 +82,7 @@ internal sealed partial class CoreSuite
                        && PrintSettingResolver.Resolve( sized, paper, document: Of( "A4" ), device: Of( "custom:90000x120000" ) ) == new ResolvedPrintSetting( Of( "custom:90000x120000" ), PrintSettingOrigin.Device ),
                     "A hand-over toggle did not let the document or the device decide, or decided without a value" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #444 (exact profile round-trip, since the profile file of 33ef8bb1): a profile file round-trips one stated
         // value of every category, an explicit zero, the ordered rules and the settings of a newer application, and refuses
@@ -132,7 +132,7 @@ internal sealed partial class CoreSuite
                        && Refusal( () => PrintProfileFile.Parse( gutter.Replace( "\"id\": \"p\"", "\"id\": \"../p\"", StringComparison.Ordinal ) ) ) == ErrorText.ThePrintProfileFileCannotBeRead,
                     "A stated gutter was not read, or an empty name or an unsafe identity did not refuse the file" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #444 (invalid values): a known setting whose value the file states in a form or range it does not accept is
         // refused alone, so that one damaged or newer value no longer costs the whole profile. The field falls back to the
@@ -170,14 +170,14 @@ internal sealed partial class CoreSuite
                     && loaded.RefusedSettings[ "gutter" ] == "9.0E1" && loaded.RefusedSettings[ "align" ] == "\"dijagonal\\u0161no\"" && loaded.UnknownSettings.ContainsKey( "futureScale" ),
                     "A refused value cost another field, was taken, or was not kept as written" );
                 Check( PrintProfileFile.Findings( loaded ).Select( finding => ( finding.Kind, finding.Path, finding.WrittenValue ) ).SequenceEqual( [
-                           ( PrintProfileFindingKind.RefusedValue, "settings.paper", "\"A13\"" ),
-                           ( PrintProfileFindingKind.RefusedValue, "settings.margin", "{ \"top\":10 }" ),
-                           ( PrintProfileFindingKind.RefusedValue, "settings.gutter", "9.0E1" ),
-                           ( PrintProfileFindingKind.RefusedValue, "settings.size", "\"big\"" ),
-                           ( PrintProfileFindingKind.RefusedValue, "settings.align", "\"dijagonal\\u0161no\"" ),
-                           ( PrintProfileFindingKind.RefusedValue, "settings.hyphenation", "1" ),
-                           ( PrintProfileFindingKind.RefusedValue, "settings.widows", "null" ),
-                           ( PrintProfileFindingKind.UnsupportedSetting, "settings.futureScale", "1.25" ) ] )
+                    ( PrintProfileFindingKind.RefusedValue, "settings.paper", "\"A13\"" ),
+                    ( PrintProfileFindingKind.RefusedValue, "settings.margin", "{ \"top\":10 }" ),
+                    ( PrintProfileFindingKind.RefusedValue, "settings.gutter", "9.0E1" ),
+                    ( PrintProfileFindingKind.RefusedValue, "settings.size", "\"big\"" ),
+                    ( PrintProfileFindingKind.RefusedValue, "settings.align", "\"dijagonal\\u0161no\"" ),
+                    ( PrintProfileFindingKind.RefusedValue, "settings.hyphenation", "1" ),
+                    ( PrintProfileFindingKind.RefusedValue, "settings.widows", "null" ),
+                    ( PrintProfileFindingKind.UnsupportedSetting, "settings.futureScale", "1.25" ) ] )
                        && PrintProfileFile.Findings( loaded )[ 0 ].Setting == PrintSettingRegistry.Find( "paper" ),
                     "The refused values and the unsupported setting were not reported once each, in file order, with what the file wrote" );
 
@@ -214,7 +214,7 @@ internal sealed partial class CoreSuite
                     "Undo did not return the refused value as one step" );
                 return Task.CompletedTask;
                 PrintSettingStatus Status( PrintProfile profile, string key ) => PrintSettingStatuses.Of( profile, PrintSettingRegistry.Find( key )!, author );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #444 (unknown and unsupported fields survive import/export with validation): a newer application's fields in
         // the settings, in a rule and beside the settings and rules are kept as written, are each reported as a finding
@@ -284,7 +284,7 @@ internal sealed partial class CoreSuite
                 Check( PrintProfileFile.Findings( edited ).SequenceEqual( findings ) && PrintProfileFile.Parse( PrintProfileFile.Serialize( edited ) ).Equals( edited ),
                     "Editing a setting dropped a field of a newer application" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #444 (saved profiles stay readable): a file in the layout 33ef8bb1 introduced, written before the fields of
         // a newer application were kept beside the settings and in rules, reads as before and is written back byte for byte.
@@ -319,7 +319,7 @@ internal sealed partial class CoreSuite
                        && PrintProfileFile.Serialize( read ).ReplaceLineEndings( "\n" ) == earlier.ReplaceLineEndings( "\n" ),
                     "A file of the earlier layout was read differently or written back changed" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #444 (typed preparation, typography, metadata and output settings; reset): every category belongs to one
         // group, so resetting a group returns exactly its settings to inheriting (and removes the rules for preparation),
@@ -367,7 +367,7 @@ internal sealed partial class CoreSuite
                     "Resetting every group did not return each setting to its default, or dropped a field of a newer application" );
                 return Task.CompletedTask;
                 static string[] StatedKeys( PrintProfile reset ) => [ .. reset.Values.Keys.Order( StringComparer.Ordinal ) ];
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "Kept print profiles replace or keep both on a collision, duplicate under a numbered name, and never change the list they start from",
             () =>
@@ -378,10 +378,10 @@ internal sealed partial class CoreSuite
                 var replaced = PrintProfileLibrary.Add( kept, incoming, PrintProfileCollision.Replace );
                 var both = PrintProfileLibrary.Add( kept, incoming, PrintProfileCollision.KeepBoth );
                 Check( PrintProfileLibrary.Collisions( kept, incoming ).SequenceEqual( [ novel ] ) && replaced.Select( profile => profile.Id ).SequenceEqual( [ "poetry", "other" ] )
-                    && both is [_, _, { Name: "NOVEL 2", Id: not ( "other" or "novel" ) } ] && kept.Length == 2,
+                    && both is [ _, _, { Name: "NOVEL 2", Id: not ( "other" or "novel" ) } ] && kept.Length == 2,
                     "A collision was not replaced or kept beside under a numbered name" );
                 var doubled = PrintProfileLibrary.Duplicate( both, "novel" );
-                Check( doubled is [_, { Name: "Novel 3" }, _, _] && doubled[ 1 ].Values[ "gutter" ] == Of( 6m ) && doubled[ 1 ].Id != "novel"
+                Check( doubled is [ _, { Name: "Novel 3" }, _, _ ] && doubled[ 1 ].Values[ "gutter" ] == Of( 6m ) && doubled[ 1 ].Id != "novel"
                        && PrintProfileLibrary.Duplicate( kept, "missing" ) == kept && PrintProfileLibrary.Remove( kept, "novel" ).Select( profile => profile.Id ).SequenceEqual( [ "poetry" ] ),
                     "Duplicate did not copy the settings under the next free name, or Remove took the wrong profile" );
                 ImmutableArray<PrintProfile> full = [ .. Enumerable.Range( 0, PrintProfileLibrary.MaximumCount ).Select( number => PrintProfiles.Create( "p" + number, "Profile " + number ) ) ];
@@ -389,7 +389,7 @@ internal sealed partial class CoreSuite
                        && Refusal( () => PrintProfileLibrary.Duplicate( full, "p0" ) ).Length > 0 && full.Length == PrintProfileLibrary.MaximumCount,
                     "A full list accepted another profile" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "A project's workspace state carries its print profile as a profile file and drops one that is no longer a profile",
             () =>
@@ -409,7 +409,7 @@ internal sealed partial class CoreSuite
                 }
 
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #444 (per-profile settings apart from user presets): a project carries its own copy of the profile, so
         // replacing or removing the preset it started from never changes the project, a change to the project's copy never
@@ -432,7 +432,7 @@ internal sealed partial class CoreSuite
                                                                 && PrintProfileLibrary.Add( kept, edited, PrintProfileCollision.KeepBoth ) is [ { Name: "Novel" }, { Name: "Novel 2" } ] added && added[ 1 ].Values[ "gutter" ] == Of( 10m ),
                     "A change to the project's copy reached the preset, or keeping it beside the preset lost the change" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #444 (view state and preview selection kept separate): the V17 reference keeps the previewed page, page
         // count, zoom, actual size, sheet view, sheet index and guides as view state beside the profile fields; none is a
@@ -455,7 +455,7 @@ internal sealed partial class CoreSuite
                 }, null, null, false );
                 Check( viewed.PrintProfile == stored && viewed.RibbonTab == StudioRibbonTab.PrintOutput, "A view choice of the workspace changed the profile it carries" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
     }
 
     /// <summary>The message a print model operation is refused with, or an empty text when it is accepted.</summary>

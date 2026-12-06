@@ -81,7 +81,7 @@ internal sealed partial class CoreSuite
     {
         try
         {
-            await load().ConfigureAwait(false);
+            await load().ConfigureAwait( false );
         }
         catch ( TError error )
         {
@@ -97,7 +97,7 @@ internal sealed partial class CoreSuite
         var folder = Directory.CreateTempSubdirectory( "bookproof-lexicon" ).FullName;
         try
         {
-            await body( folder ).ConfigureAwait(false);
+            await body( folder ).ConfigureAwait( false );
         }
         finally
         {
@@ -116,16 +116,16 @@ internal sealed partial class CoreSuite
             () => InLexiconFolder( async folder =>
             {
                 var english = await StarDictDictionary.LoadAsync( WriteStarDict( folder,
-                        "english",
-                        [
-                            ( "Bank", Text( "a proper name" ) ),
-                            ( "bank", Text( "an institution that keeps money" ) ),
-                            ( "bank", Text( "the land beside a river" ) ),
-                            ( "go", Text( "to move from one place to another" ) ),
-                            ( "naïve", Text( "showing a lack of experience" ) )
+                    "english",
+                    [
+                        ( "Bank", Text( "a proper name" ) ),
+                        ( "bank", Text( "an institution that keeps money" ) ),
+                        ( "bank", Text( "the land beside a river" ) ),
+                        ( "go", Text( "to move from one place to another" ) ),
+                        ( "naïve", Text( "showing a lack of experience" ) )
                         ],
-                        forms: [ ( "went", 3 ), ( "gone", 3 ), ( "banks", 1 ), ( "broken", 99 ) ] ),
-                    "en-GB" ).ConfigureAwait(false);
+                    forms: [ ( "went", 3 ), ( "gone", 3 ), ( "banks", 1 ), ( "broken", 99 ) ] ),
+                    "en-GB" ).ConfigureAwait( false );
                 Check( english.Info is { Name: "english dictionary", Language: "en-GB", WordCount: 5, Author: "Test Lexicographer", Description: "Written by the test in the StarDict format" } && english.Info.Source.EndsWith( "english.ifo", StringComparison.Ordinal ),
                     "The dictionary does not state its attribution: " + english.Info );
 
@@ -142,52 +142,53 @@ internal sealed partial class CoreSuite
 
                 // Typed parts without a type sequence, wide offsets and compressed articles.
                 var typed = await StarDictDictionary.LoadAsync( WriteStarDict( folder,
-                        "typed",
-                        [
-                            ( "kuća", Joined( Text( "t" ),
-                                Text( "kûtɕa" ),
-                                [ 0 ],
-                                Text( "h" ),
-                                Text( "<b>house</b>, home" ),
-                                [ 0 ],
-                                Text( "W" ),
-                                [ 0, 0, 0, 2, 7, 7 ],
-                                Text( "m" ),
-                                Text( "noun, feminine" ),
-                                [ 0 ] ) ),
-                            ( "more", Joined( Text( "m" ), Text( "sea" ), [ 0 ] ) )
+                    "typed",
+                    [
+                        ( "kuća", Joined( Text( "t" ),
+                            Text( "kûtɕa" ),
+                            [ 0 ],
+                            Text( "h" ),
+                            Text( "<b>house</b>, home" ),
+                            [ 0 ],
+                            Text( "W" ),
+                            [ 0, 0, 0, 2, 7, 7 ],
+                            Text( "m" ),
+                            Text( "noun, feminine" ),
+                            [ 0 ] ) ),
+                        ( "more", Joined( Text( "m" ), Text( "sea" ), [ 0 ] ) )
                         ],
-                        sequence: null,
-                        wide: true,
-                        compressed: true ),
-                    null ).ConfigureAwait(false);
+                    sequence: null,
+                    wide: true,
+                    compressed: true ),
+                    null ).ConfigureAwait( false );
                 Check( typed.Info.Language is null && typed.Find( "kuća" ) is [ { Entry.Parts: [ { Kind: LexicalTextKind.Phonetic, Text: "kûtɕa" }, { Kind: LexicalTextKind.Html, Text: "<b>house</b>, home" }, { Kind: LexicalTextKind.Plain, Text: "noun, feminine" } ] } ]
                                                    && typed.Find( "more" ) is [ { Entry.Parts: [ { Text: "sea" } ] } ],
                     "Typed parts, wide offsets or compressed articles are not read; a binary part is not skipped" );
-                var sequenced = await StarDictDictionary.LoadAsync( WriteStarDict( folder, "sequenced", [ ( "reč", Joined( Text( "rêːtʃ" ), [ 0 ], Text( "word" ) ) ) ], sequence: "tm", version: "3.0.0" ), "sr-Latn" ).ConfigureAwait(false);
+                var sequenced = await StarDictDictionary.LoadAsync( WriteStarDict( folder, "sequenced", [ ( "reč", Joined( Text( "rêːtʃ" ), [ 0 ], Text( "word" ) ) ) ], sequence: "tm", version: "3.0.0" ), "sr-Latn" ).ConfigureAwait( false );
                 Check( sequenced.Find( "reč" ) is [ { Entry.Parts: [ { Kind: LexicalTextKind.Phonetic, Text: "rêːtʃ" }, { Kind: LexicalTextKind.Plain, Text: "word" } ] } ],
                     "A type sequence of two parts is not read" );
 
                 using var cancelled = new CancellationTokenSource();
                 cancelled.Cancel();
-                Check( Cancelled( () => english.Find( "bank", cancelled.Token ) ) && await RefusedAsync<OperationCanceledException>( () => StarDictDictionary.LoadAsync( Path.Combine( folder, "english.ifo" ), "en", cancelled.Token ) ).ConfigureAwait(false),
+                Check( Cancelled( () => english.Find( "bank", cancelled.Token ) ) && await RefusedAsync<OperationCanceledException>( () => StarDictDictionary.LoadAsync( Path.Combine( folder, "english.ifo" ), "en", cancelled.Token ) ).ConfigureAwait( false ),
                     "A cancelled lookup or load was not stopped" );
 
                 // Refusals name what is wrong and nothing is written to the folder.
                 var files = Directory.GetFiles( folder ).Order().ToArray();
-                Check( await Refuses<InvalidDataException>( () => StarDictDictionary.LoadAsync( Path.Combine( folder, "english.idx" ), "en" ), ErrorText.StarDictInfoFileExpected ).ConfigureAwait(false), "A file that is not an .ifo was accepted" );
+                Check( await Refuses<InvalidDataException>( () => StarDictDictionary.LoadAsync( Path.Combine( folder, "english.idx" ), "en" ), ErrorText.StarDictInfoFileExpected ).ConfigureAwait( false ), "A file that is not an .ifo was accepted" );
                 File.WriteAllText( Path.Combine( folder, "other.ifo" ), "Some other file\nversion=2.4.2\n" );
-                Check( await Refuses<InvalidDataException>( () => StarDictDictionary.LoadAsync( Path.Combine( folder, "other.ifo" ), "en" ), ErrorText.Format( ErrorText.StarDictInfoInvalid, "other.ifo" ) ).ConfigureAwait(false), "A foreign information file was accepted" );
+                Check( await Refuses<InvalidDataException>( () => StarDictDictionary.LoadAsync( Path.Combine( folder, "other.ifo" ), "en" ), ErrorText.Format( ErrorText.StarDictInfoInvalid, "other.ifo" ) ).ConfigureAwait( false ),
+                    "A foreign information file was accepted" );
                 var old = WriteStarDict( folder, "old", [ ( "a", Text( "b" ) ) ], version: "1.0" );
-                Check( await Refuses<InvalidDataException>( () => StarDictDictionary.LoadAsync( old, "en" ), ErrorText.Format( ErrorText.StarDictVersionNotSupported, "1.0" ) ).ConfigureAwait(false), "An unsupported version was accepted" );
+                Check( await Refuses<InvalidDataException>( () => StarDictDictionary.LoadAsync( old, "en" ), ErrorText.Format( ErrorText.StarDictVersionNotSupported, "1.0" ) ).ConfigureAwait( false ), "An unsupported version was accepted" );
                 var lonely = WriteStarDict( folder, "lonely", [ ( "a", Text( "b" ) ) ] );
                 File.Delete( Path.Combine( folder, "lonely.dict" ) );
-                Check( await Refuses<FileNotFoundException>( () => StarDictDictionary.LoadAsync( lonely, "en" ), ErrorText.Format( ErrorText.StarDictFileMissing, "lonely.dict.dz" ) ).ConfigureAwait(false), "A dictionary without its articles was accepted" );
+                Check( await Refuses<FileNotFoundException>( () => StarDictDictionary.LoadAsync( lonely, "en" ), ErrorText.Format( ErrorText.StarDictFileMissing, "lonely.dict.dz" ) ).ConfigureAwait( false ), "A dictionary without its articles was accepted" );
                 var damaged = WriteStarDict( folder, "damaged", [ ( "a", Text( "b" ) ) ] );
                 File.WriteAllBytes( Path.Combine( folder, "damaged.idx" ), [ ( byte ) 'a', 0, 0, 0 ] );
-                Check( await Refuses<InvalidDataException>( () => StarDictDictionary.LoadAsync( damaged, "en" ), ErrorText.Format( ErrorText.StarDictIndexInvalid, "damaged.idx" ) ).ConfigureAwait(false), "A truncated index was accepted" );
+                Check( await Refuses<InvalidDataException>( () => StarDictDictionary.LoadAsync( damaged, "en" ), ErrorText.Format( ErrorText.StarDictIndexInvalid, "damaged.idx" ) ).ConfigureAwait( false ), "A truncated index was accepted" );
                 Check( files.All( File.Exists ), "Reading a dictionary removed one of its files" );
-            } ) ).ConfigureAwait(false);
+            } ) ).ConfigureAwait( false );
 
         // Issue #440 ("Unicode words, nearest lang/xml:lang, lemma/inflection (Serbian Latin/Cyrillic and English),
         // provider selection, ... missing/error states"; "Test ... missing/ambiguous word, language ..."): the lookup
@@ -196,10 +197,10 @@ internal sealed partial class CoreSuite
         await Test( "Lexical lookup takes the Unicode word at an offset, asks the dictionaries of its language, reads Serbian in either script and tells a missing word from a missing dictionary",
             () => InLexiconFolder( async folder =>
             {
-                var english = await Load( "en", "en", [ ( "sat", Text( "past tense of sit" ) ), ( "well-being", Text( "the state of being comfortable" ) ) ] ).ConfigureAwait(false);
-                var latin = await Load( "sr-latin", "sr-Latn", [ ( "sat", Text( "hour; clock" ) ), ( "ljubav", Text( "love" ) ), ( "Beograd", Text( "the capital of Serbia" ) ) ], [ ( "sati", 0 ) ] ).ConfigureAwait(false);
-                var cyrillic = await Load( "sr-cyrillic", "sr-Cyrl", [ ( "књига", Text( "book" ) ) ] ).ConfigureAwait(false);
-                var general = await Load( "general", null, [ ( "sat", Text( "an abbreviation" ) ) ] ).ConfigureAwait(false);
+                var english = await Load( "en", "en", [ ( "sat", Text( "past tense of sit" ) ), ( "well-being", Text( "the state of being comfortable" ) ) ] ).ConfigureAwait( false );
+                var latin = await Load( "sr-latin", "sr-Latn", [ ( "sat", Text( "hour; clock" ) ), ( "ljubav", Text( "love" ) ), ( "Beograd", Text( "the capital of Serbia" ) ) ], [ ( "sati", 0 ) ] ).ConfigureAwait( false );
+                var cyrillic = await Load( "sr-cyrillic", "sr-Cyrl", [ ( "књига", Text( "book" ) ) ] ).ConfigureAwait( false );
+                var general = await Load( "general", null, [ ( "sat", Text( "an abbreviation" ) ) ] ).ConfigureAwait( false );
                 ILexicalDictionary[] all = [ english, latin, cyrillic, general ];
 
                 const string Sentence = "Ljubav je; don’t — well-being, «књига»! 42";
@@ -251,7 +252,7 @@ internal sealed partial class CoreSuite
 
                 string? At( string fragment, int inside = 1 ) => LexicalLookup.WordAt( Sentence, Sentence.IndexOf( fragment, StringComparison.Ordinal ) + inside );
                 int In( string fragment ) => Markup.IndexOf( fragment, StringComparison.Ordinal );
-            } ) ).ConfigureAwait(false);
+            } ) ).ConfigureAwait( false );
         return;
 
         static byte[] Text( string text ) => Encoding.UTF8.GetBytes( text );

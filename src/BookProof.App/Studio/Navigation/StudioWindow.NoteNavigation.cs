@@ -29,7 +29,7 @@ public sealed partial class StudioWindow
             : here.LastOrDefault( entry => entry.Offset < caret ).Reference;
         if ( inDocument is not null )
         {
-            await GoToNoteAsync( book, buffer.Side, buffer.Path, inDocument ).ConfigureAwait(false);
+            await GoToNoteAsync( book, buffer.Side, buffer.Path, inDocument );
             return;
         }
 
@@ -41,7 +41,7 @@ public sealed partial class StudioWindow
             var references = NoteReferences( book.FindDocument( path )?.Dom ).ToArray();
             if ( ( forward ? references.FirstOrDefault() : references.LastOrDefault() ) is { } reference )
             {
-                await GoToNoteAsync( book, buffer.Side, path, reference ).ConfigureAwait(false);
+                await GoToNoteAsync( book, buffer.Side, path, reference );
                 return;
             }
         }
@@ -55,7 +55,7 @@ public sealed partial class StudioWindow
     /// </summary>
     private async Task GoToNoteAsync( Book book, BookSide side, string path, IElement reference )
     {
-        await OpenExplorerLocationAsync( NoteLocation( side, path, reference ) ).ConfigureAwait(false);
+        await OpenExplorerLocationAsync( NoteLocation( side, path, reference ) );
         var before = 0;
         var total = 0;
         foreach ( var document in book.Documents )

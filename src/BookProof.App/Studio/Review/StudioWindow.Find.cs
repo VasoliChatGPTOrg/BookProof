@@ -54,7 +54,7 @@ public sealed partial class StudioWindow
             if ( e.Key != Key.F3 || string.IsNullOrEmpty( _findPanel.Query ) )
                 return;
             e.Handled = true;
-            await ExecuteAsync( e.KeyModifiers.HasFlag( KeyModifiers.Shift ) ? "find-previous" : "find-next" ).ConfigureAwait(false);
+            await ExecuteAsync( e.KeyModifiers.HasFlag( KeyModifiers.Shift ) ? "find-previous" : "find-next" );
         } ),
             Avalonia.Interactivity.RoutingStrategies.Tunnel,
             true );
@@ -98,7 +98,7 @@ public sealed partial class StudioWindow
                 return;
             }
 
-            await Task.Delay( Options.Timing.FindMilliseconds, ct ).ConfigureAwait(false);
+            await Task.Delay( Options.Timing.FindMilliseconds, ct );
             ct.ThrowIfCancellationRequested();
             var scope = _findPanel.Scope;
             var rendered = _findPanel.Rendered;
@@ -109,7 +109,7 @@ public sealed partial class StudioWindow
                 return;
             }
 
-            var snapshot = await _search.FindAsync( Session, new( State.ActiveSide, State.ActivePath, State.PdfFocused, scope, rendered, settings, query ), ct ).ConfigureAwait(false);
+            var snapshot = await _search.FindAsync( Session, new( State.ActiveSide, State.ActivePath, State.PdfFocused, scope, rendered, settings, query ), ct );
             if ( !operation.IsCurrent || _closed )
                 return;
             _search.Current = snapshot;
@@ -165,15 +165,15 @@ public sealed partial class StudioWindow
 
     private async Task MoveFindAsync( int direction )
     {
-        await FindTask.ConfigureAwait(false);
+        await FindTask;
         if ( !_findPanel.MoveSelection( direction ) )
         {
             QueueFind( true );
-            await FindTask.ConfigureAwait(false);
+            await FindTask;
             if ( !_findPanel.MoveSelection( direction ) )
                 return;
         }
-        await NavigateFindResultAsync().ConfigureAwait(false);
+        await NavigateFindResultAsync();
     }
 
     private async Task NavigateFindResultAsync()
@@ -188,7 +188,7 @@ public sealed partial class StudioWindow
         {
             if ( result.Target is SourceSearchMatch hit )
             {
-                await NavigateSourceMatchAsync( hit, _search.Current?.Books ).ConfigureAwait(false);
+                await NavigateSourceMatchAsync( hit, _search.Current?.Books );
                 return;
             }
             if ( result.Target is TextChange change )
@@ -200,7 +200,7 @@ public sealed partial class StudioWindow
                     GlobalStatus.Text = UiText.SearchResultsChangedRunFindAgain;
                     return;
                 }
-                await FocusToolAsync( WorkspaceDockingState.ChangesPane ).ConfigureAwait(false);
+                await FocusToolAsync( WorkspaceDockingState.ChangesPane );
                 _navigation.Changes.Results.SelectedItem = current;
             }
         }
@@ -230,14 +230,14 @@ public sealed partial class StudioWindow
                 GlobalStatus.Text = UiText.TheBookChangedSinceRenderedSearchRunFindAgain;
                 return;
             }
-            await NavigateRenderedFindAsync( hit, buffer ).ConfigureAwait(false);
+            await NavigateRenderedFindAsync( hit, buffer );
             return;
         }
         State.ViewFor( hit.Document.Side, hit.Document.Path ).Editor = EditorView.Code;
         await OpenExplorerLocationAsync( new DocumentLocation( hit.Document.Side, hit.Document.Path )
         {
             SourceOffset = hit.Offset
-        } ).ConfigureAwait(false);
+        } );
         var editor = Views[ hit.Document.Side ].Editors[ hit.Document.Path ];
         editor.Select( hit.Offset, hit.Length );
         editor.TextArea.Focus();
@@ -259,7 +259,7 @@ public sealed partial class StudioWindow
             view.ActiveSubview = prior?.ActiveSubview ?? EditorView.Design;
         }
         var renderer = view.Editor == EditorView.Code ? EditorView.Code : view.Editor == EditorView.Design ? EditorView.Design : view.ActiveSubview;
-        await OpenExplorerLocationAsync( selection.Anchor ).ConfigureAwait(false);
+        await OpenExplorerLocationAsync( selection.Anchor );
         if ( buffer.Draft != hit.Document.Source )
             return;
         using ( _restoringLocations.Enter() )
@@ -303,7 +303,7 @@ public sealed partial class StudioWindow
 
     private async Task PreviewFindReplacementAsync( bool all )
     {
-        await FindTask.ConfigureAwait(false);
+        await FindTask;
         if ( !ReferenceEquals( FindSession, Session ) )
         {
             throw new BookOperationRefusedException( UiText.RunFindInTheCurrentSessionBeforeReplacing );
@@ -317,11 +317,11 @@ public sealed partial class StudioWindow
         var list = _findPanel.Results;
         var hits = ( all ? list.Items.OfType<FindPanelResult>() : list.SelectedItem is FindPanelResult selected ? [ selected ] : Array.Empty<FindPanelResult>() ).Select( row => row.Target ).OfType<SourceSearchMatch>().ToArray();
         var plan = Session.PreviewReplacement( hits, _findPanel.Replacement );
-        if ( !await new ReplacementPreviewDialog( plan ).ShowDialog<bool>( this ).ConfigureAwait(false) )
+        if ( !await new ReplacementPreviewDialog( plan ).ShowDialog<bool>( this ) )
             return;
         _replacementUndo = Session.ApplyReplacement( plan );
         UpdateReplacementUndo();
-        await RefreshLiveAsync().ConfigureAwait(false);
+        await RefreshLiveAsync();
         QueueFind( true );
         GlobalStatus.Text = UiText.Format( UiText.ReplacedMatchesInRevisionDraftFilesUndoReplacementRestores, plan.Matches, plan.Edits.Count );
     }
@@ -333,7 +333,7 @@ public sealed partial class StudioWindow
         Session.ApplyReplacement( _replacementUndo );
         _replacementUndo = null;
         UpdateReplacementUndo();
-        await RefreshLiveAsync().ConfigureAwait(false);
+        await RefreshLiveAsync();
         QueueFind( true );
         GlobalStatus.Text = UiText.ReplacementBatchUndoneOtherDraftsRetained;
     }
@@ -352,7 +352,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "find-run", async () =>
         {
             QueueFind( true );
-            await FindTask.ConfigureAwait(false);
+            await FindTask;
         } );
         _commandRouter.Register( "find-next", () => MoveFindAsync( 1 ) );
         _commandRouter.Register( "find-previous", () => MoveFindAsync( - 1 ) );

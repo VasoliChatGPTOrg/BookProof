@@ -133,7 +133,7 @@ public static class ReadingInk
     internal static long HistoryBytes( ImmutableArray<InkStroke> strokes ) =>
         strokes.Sum( stroke => ( long ) ( stroke.Excerpt.Length + stroke.Path.Length + stroke.Color.Length ) * sizeof( char ) + ( long ) stroke.Points.Length * 3 * sizeof( double ) );
 
-    private static bool IsColor( string? color ) => color is ['#', _, _, _, _, _, _] &&
+    private static bool IsColor( string? color ) => color is [ '#', _, _, _, _, _, _ ] &&
                                                     int.TryParse( color.AsSpan( 1 ), NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out _ );
 
     private static bool IsFinite( InkPoint point ) => double.IsFinite( point.X ) && double.IsFinite( point.Y ) && double.IsFinite( point.Pressure );

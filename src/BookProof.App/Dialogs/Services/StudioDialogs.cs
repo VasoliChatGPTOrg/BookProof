@@ -14,7 +14,7 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
     public async Task<ImageDialogChoice?> ImageAsync( Window owner, ImageDialogRequest request )
     {
         using var dialog = new SourceImageDialog( storage, request );
-        return await dialog.ShowDialog<ImageDialogChoice?>( owner ).ConfigureAwait(false);
+        return await dialog.ShowDialog<ImageDialogChoice?>( owner );
     }
 
     public Task<TableEdit?> TableAsync( Window owner, SourceTableTarget target, TableOperation initial ) => new SourceTableDialog( target, initial ).ShowDialog<TableEdit?>( owner );
@@ -28,37 +28,37 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
     public async Task<TypographyPreview?> TypographyAsync( Window owner, TypographyDialogRequest request )
     {
         using var dialog = new TypographyDialog( request );
-        return await dialog.ShowDialog<TypographyPreview?>( owner ).ConfigureAwait(false);
+        return await dialog.ShowDialog<TypographyPreview?>( owner );
     }
 
     public async Task<TransformRulesChoice?> TransformRulesAsync( Window owner, TransformRulesRequest request )
     {
         using var dialog = new TransformRulesDialog( request );
-        return await dialog.ShowDialog<TransformRulesChoice?>( owner ).ConfigureAwait(false);
+        return await dialog.ShowDialog<TransformRulesChoice?>( owner );
     }
 
     public async Task<CssRulesChoice?> CssRulesAsync( Window owner, CssRulesRequest request )
     {
         using var dialog = new CssRulesDialog( request );
-        return await dialog.ShowDialog<CssRulesChoice?>( owner ).ConfigureAwait(false);
+        return await dialog.ShowDialog<CssRulesChoice?>( owner );
     }
 
     public async Task<HtmlRulesChoice?> HtmlRulesAsync( Window owner, HtmlRulesRequest request )
     {
         using var dialog = new HtmlRulesDialog( request );
-        return await dialog.ShowDialog<HtmlRulesChoice?>( owner ).ConfigureAwait(false);
+        return await dialog.ShowDialog<HtmlRulesChoice?>( owner );
     }
 
     public async Task<PreparationSelection<TextNormalizationOptions, TextNormalizationFinding>?> TextNormalizationAsync( Window owner, TextNormalizationRequest request )
     {
         using var dialog = new TextNormalizationDialog( request );
-        return await dialog.ShowDialog<PreparationSelection<TextNormalizationOptions, TextNormalizationFinding>?>( owner ).ConfigureAwait(false);
+        return await dialog.ShowDialog<PreparationSelection<TextNormalizationOptions, TextNormalizationFinding>?>( owner );
     }
 
     public async Task<PreparationSelection<OcrHeuristicOptions, HeuristicProposal>?> OcrHeuristicsAsync( Window owner, OcrHeuristicsRequest request )
     {
         using var dialog = new OcrHeuristicsDialog( request );
-        return await dialog.ShowDialog<PreparationSelection<OcrHeuristicOptions, HeuristicProposal>?>( owner ).ConfigureAwait(false);
+        return await dialog.ShowDialog<PreparationSelection<OcrHeuristicOptions, HeuristicProposal>?>( owner );
     }
 
     public Task<HistoryDirection?> HistoryAsync( Window owner, HistoryOverview overview ) => new HistoryDialog( overview ).ShowDialog<HistoryDirection?>( owner );
@@ -216,8 +216,8 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<bool> PrintPreflightAsync( Window owner, PrintPreflightReport report ) => new PrintPreflightDialog( report ).ShowDialog<bool>( owner );
 
-    public async Task<bool> ReviewBatchAsync( Window owner, ReviewBatchRequest request ) => await new ReviewBatchDialog( request ).ShowDialog<bool?>( owner ).ConfigureAwait(false) == true;
+    public async Task<bool> ReviewBatchAsync( Window owner, ReviewBatchRequest request ) => await new ReviewBatchDialog( request ).ShowDialog<bool?>( owner ) == true;
 
     public async Task<RecoveryDecision> RecoveryAsync( Window owner, IReadOnlyList<RecoveryVersion> versions )
-        => await new RecoveryDialog( versions ).ShowDialog<RecoveryDecision?>( owner ).ConfigureAwait(false) ?? new( RecoveryAction.Later );
+        => await new RecoveryDialog( versions ).ShowDialog<RecoveryDecision?>( owner ) ?? new( RecoveryAction.Later );
 }

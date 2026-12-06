@@ -137,7 +137,7 @@ public static class SourceNavigation
             throw new InvalidDataException( ErrorText.Format( ErrorText.ReferenceTargetIsNotAResourceInThisLoaded, path ) );
         }
 
-        var fragment = parts is [_, { Length: > 0 } ] ? Uri.UnescapeDataString( parts[ 1 ] ) : null;
+        var fragment = parts is [ _, { Length: > 0 } ] ? Uri.UnescapeDataString( parts[ 1 ] ) : null;
         return new( path, fragment );
     }
 

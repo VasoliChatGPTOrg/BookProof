@@ -20,7 +20,7 @@ public sealed partial class StudioWindow
         var ( target, notes ) = await DescribeContentAsync( input,
             work,
             ( _, anchor, active, ct ) =>
-                ( SourceFootnotes.Describe( catalog, path, anchor, active, ct ), endnote ? SourceFootnotes.EndnoteDocument( catalog, ct ) : null ) ).ConfigureAwait(false);
+                ( SourceFootnotes.Describe( catalog, path, anchor, active, ct ), endnote ? SourceFootnotes.EndnoteDocument( catalog, ct ) : null ) );
         if ( !Current() )
             return;
         if ( endnote && target.Existing )
@@ -34,7 +34,7 @@ public sealed partial class StudioWindow
         var choice = await Dialogs.FootnoteAsync( this, notes is null ? target : target with
         {
             NotePath = notes
-        }, canSet ).ConfigureAwait(false);
+        }, canSet );
         if ( choice is null )
             return;
         if ( !Current() )
@@ -45,9 +45,9 @@ public sealed partial class StudioWindow
 
         var ( anchorOffset, activeOffset ) = ( input.Range.Anchor, input.Range.Active );
         var result = notes is null
-            ? await Session.EditFootnoteAsync( input.Source.Buffer, anchorOffset, activeOffset, choice, work.Token ).ConfigureAwait(false)
-            : await Session.InsertEndnoteAsync( input.Source.Buffer, anchorOffset, activeOffset, choice, notes, work.Token ).ConfigureAwait(false);
-        await ShowContentTransactionAsync( input, result, notes is null ? UiText.FootnoteUpdated : UiText.Format( UiText.EndnoteInserted, notes ) ).ConfigureAwait(false);
+            ? await Session.EditFootnoteAsync( input.Source.Buffer, anchorOffset, activeOffset, choice, work.Token )
+            : await Session.InsertEndnoteAsync( input.Source.Buffer, anchorOffset, activeOffset, choice, notes, work.Token );
+        await ShowContentTransactionAsync( input, result, notes is null ? UiText.FootnoteUpdated : UiText.Format( UiText.EndnoteInserted, notes ) );
         return;
 
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
@@ -64,25 +64,25 @@ public sealed partial class StudioWindow
         var input = context.Selection;
         var language = input.Source.Book.Metadata.FirstOrDefault( entry => entry.Name == "language" )?.Value;
         var catalog = FootnoteCatalog.Capture( Session );
-        var plan = await Task.Run( () => SourceIndex.Plan( catalog, language, work.Token ), work.Token ).ConfigureAwait(false);
+        var plan = await Task.Run( () => SourceIndex.Plan( catalog, language, work.Token ), work.Token );
         if ( !Current() )
             return;
         if ( plan.Entries.Count == 0 )
         {
-            await new RibbonNoticeDialog( UiText.RibbonInsertIndex, UiText.NoIndexTerms ).ShowDialog( this ).ConfigureAwait(false);
+            await new RibbonNoticeDialog( UiText.RibbonInsertIndex, UiText.NoIndexTerms ).ShowDialog( this );
             return;
         }
         string[] lines = [ .. plan.Entries.Select( entry => UiText.Format( UiText.IndexPreviewLine, entry.Term, entry.Locators ) ) ];
         var message = UiText.Format( UiText.IndexPreview, plan.Entries.Count, plan.IndexPath, plan.AddedOccurrences, plan.RemovedLocators );
-        if ( !await new Vipl.BookProof.App.Dialogs.Publication.GeneratedListDialog( UiText.RibbonInsertIndex, message, lines ).ShowDialog<bool>( this ).ConfigureAwait(false) )
+        if ( !await new Vipl.BookProof.App.Dialogs.Publication.GeneratedListDialog( UiText.RibbonInsertIndex, message, lines ).ShowDialog<bool>( this ) )
             return;
         if ( !Current() )
         {
             GlobalStatus.Text = UiText.FootnoteEditContextChanged;
             return;
         }
-        var result = await Session.RegenerateIndexAsync( input.Source.Buffer, input.Range.Anchor, input.Range.Active, language, work.Token ).ConfigureAwait(false);
-        await ShowContentTransactionAsync( input, result, UiText.Format( UiText.IndexGenerated, plan.Entries.Count, plan.IndexPath ) ).ConfigureAwait(false);
+        var result = await Session.RegenerateIndexAsync( input.Source.Buffer, input.Range.Anchor, input.Range.Active, language, work.Token );
+        await ShowContentTransactionAsync( input, result, UiText.Format( UiText.IndexGenerated, plan.Entries.Count, plan.IndexPath ) );
         return;
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
@@ -93,8 +93,8 @@ public sealed partial class StudioWindow
         var input = context.Selection;
         var catalog = FootnoteCatalog.Capture( Session );
         var path = input.Source.Buffer.Path;
-        var target = await DescribeContentAsync( input, work, ( _, anchor, active, ct ) => SourceIndex.Describe( catalog, path, anchor, active, ct ) ).ConfigureAwait(false);
-        if ( !Current() || await Dialogs.IndexEntryAsync( this, target ).ConfigureAwait(false) is not { } term )
+        var target = await DescribeContentAsync( input, work, ( _, anchor, active, ct ) => SourceIndex.Describe( catalog, path, anchor, active, ct ) );
+        if ( !Current() || await Dialogs.IndexEntryAsync( this, target ) is not { } term )
             return;
         if ( !Current() )
         {
@@ -102,8 +102,8 @@ public sealed partial class StudioWindow
             return;
         }
 
-        var result = await Session.AddIndexEntryAsync( input.Source.Buffer, input.Range.Anchor, input.Range.Active, term, work.Token ).ConfigureAwait(false);
-        await ShowContentTransactionAsync( input, result, UiText.Format( UiText.IndexEntryAdded, term, target.IndexPath ) ).ConfigureAwait(false);
+        var result = await Session.AddIndexEntryAsync( input.Source.Buffer, input.Range.Anchor, input.Range.Active, term, work.Token );
+        await ShowContentTransactionAsync( input, result, UiText.Format( UiText.IndexEntryAdded, term, target.IndexPath ) );
         return;
 
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
@@ -121,7 +121,7 @@ public sealed partial class StudioWindow
     {
         var catalog = FootnoteCatalog.Capture( Session );
         var path = input.Source.Buffer.Path;
-        var removal = await DescribeContentAsync( input, work, ( _, anchor, active, ct ) => SourceFootnotes.DescribeRemoval( catalog, path, anchor, active, ct ) ).ConfigureAwait(false);
+        var removal = await DescribeContentAsync( input, work, ( _, anchor, active, ct ) => SourceFootnotes.DescribeRemoval( catalog, path, anchor, active, ct ) );
         return removal.RemovesBody
             ? UiText.Format( UiText.RemoveFootnoteAndBody, removal.Label, removal.NotePath, removal.Text )
             : UiText.Format( UiText.RemoveFootnoteReferenceOnly, removal.Label, removal.RemainingReferences );
@@ -142,7 +142,7 @@ public sealed partial class StudioWindow
             return;
         }
 
-        var excluded = await Dialogs.FootnoteNumberingAsync( this, keys => FootnoteNumbering.Preview( catalog, keys ) ).ConfigureAwait(false);
+        var excluded = await Dialogs.FootnoteNumberingAsync( this, keys => FootnoteNumbering.Preview( catalog, keys ) );
         if ( excluded is null )
             return;
         if ( !ReferenceEquals( session, Session ) || session.ChangeVersion != version )
@@ -151,8 +151,8 @@ public sealed partial class StudioWindow
             return;
         }
 
-        var changed = await session.RenumberFootnotesAsync( excluded ).ConfigureAwait(false);
-        await RefreshLiveAsync().ConfigureAwait(false);
+        var changed = await session.RenumberFootnotesAsync( excluded );
+        await RefreshLiveAsync();
         GlobalStatus.Text = UiText.Format( UiText.FootnotesRenumbered, changed );
     }
 

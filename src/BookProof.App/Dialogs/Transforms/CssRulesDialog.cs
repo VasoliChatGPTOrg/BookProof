@@ -20,7 +20,7 @@ internal sealed class CssRulesDialog : OrderedRulesDialog<CssTransformRule, CssT
     private readonly Dictionary<string, string> _unreadable = new( StringComparer.Ordinal );
 
     internal CssRulesDialog( CssRulesRequest request )
-        : base( request.Rules.Rules, request.Documents, async ( rules, ct ) => CssTransformSelection.All( await request.Preview( new( rules ), ct ).ConfigureAwait(false) ) )
+        : base( request.Rules.Rules, request.Documents, async ( rules, ct ) => CssTransformSelection.All( await request.Preview( new( rules ), ct ) ) )
     {
         _selector = SourceField( "CssRuleSelector", UiText.CssRuleSelector );
         _operations = SourceField( "CssRuleOperations", UiText.CssRuleOperations );

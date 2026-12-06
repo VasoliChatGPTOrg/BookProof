@@ -14,7 +14,7 @@ public sealed partial class StudioWindow
     {
         var before = State.Autocorrect;
         var dialog = new AutocorrectOptionsDialog( before );
-        if ( await dialog.ShowDialog<AutocorrectOptions?>( this ).ConfigureAwait(false) is { } choice && isCurrent() && choice != before )
+        if ( await dialog.ShowDialog<AutocorrectOptions?>( this ) is { } choice && isCurrent() && choice != before )
         {
             ChangeProofingSettings( () => State.Autocorrect = choice );
         }

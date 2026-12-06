@@ -83,7 +83,7 @@ public sealed partial class StudioWindow
         ResourcePreview preview;
         try
         {
-            preview = await Task.Run( () => ResourcePreview.Create( resource, bytes ), operation.Token ).ConfigureAwait(false);
+            preview = await Task.Run( () => ResourcePreview.Create( resource, bytes ), operation.Token );
         }
         catch ( OperationCanceledException )
         {
@@ -134,14 +134,14 @@ public sealed partial class StudioWindow
 
         var session = Session;
         var resource = session.Project.After!.GetResource( _inspectedResource!.Path );
-        var file = await PickLiveAsync( UiText.Format( UiText.ReplaceResourceTitle, resource.Path ), ResourceReplacement.FilePatterns( resource ) ).ConfigureAwait(false);
+        var file = await PickLiveAsync( UiText.Format( UiText.ReplaceResourceTitle, resource.Path ), ResourceReplacement.FilePatterns( resource ) );
         if ( file is null || !ReferenceEquals( session, Session ) )
             return;
         ImmutableArray<byte> bytes;
         try
         {
-            bytes = await Storage.ReadResourceAsync( file, CancellationToken.None ).ConfigureAwait(false);
-            await session.ReplaceResourceAsync( resource.Path, bytes ).ConfigureAwait(false);
+            bytes = await Storage.ReadResourceAsync( file, CancellationToken.None );
+            await session.ReplaceResourceAsync( resource.Path, bytes );
         }
         catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
         {
@@ -149,7 +149,7 @@ public sealed partial class StudioWindow
             return;
         }
 
-        await RefreshLiveAsync().ConfigureAwait(false);
+        await RefreshLiveAsync();
         if ( _inspectedResource is { } inspected )
         {
             ShowResourceInspection( inspected, false );

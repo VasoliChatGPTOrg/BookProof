@@ -26,7 +26,7 @@ internal sealed partial class CoreSuite
                 Check( split.Text.Contains( "<td id=\"a\">A<em>1</em> B D E</td><td></td><td>C</td>" ) && split.Text.Contains( "<tr><td></td><td></td><td>F</td></tr>" ),
                     "Splitting did not restore the logical grid: " + split.Text );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "Merge cells refuses non-rectangular selections, mixed header cells and single cells without changing the table",
             () =>
@@ -53,6 +53,6 @@ internal sealed partial class CoreSuite
 
                 Check( TableRange( irregular, "C</td>", "F</td>", TableOperation.MergeCells ).Text.Contains( "rowspan=\"2\">C F</td>" ), "A rectangle beside a spanning cell was not merged" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
     }
 }

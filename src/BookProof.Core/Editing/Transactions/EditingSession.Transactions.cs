@@ -98,7 +98,7 @@ public sealed partial class EditingSession
                 return ( Revision: await reviewInputs.PrepareAsync( committed, ct ).ConfigureAwait( false ),
                     Checkpoint: checkpoint, Transformations: transformations, Citations: relocated );
             },
-            ct ).ConfigureAwait(false);
+            ct ).ConfigureAwait( false );
         ct.ThrowIfCancellationRequested();
         if ( !revision.MatchesCurrent( Project.After ) || !decisions.IsCurrent( Project ) || version != ChangeVersion ||
             Buffers.Count != buffered.Length || buffered.Any( b => b.Buffer.Revision != b.Revision ) )

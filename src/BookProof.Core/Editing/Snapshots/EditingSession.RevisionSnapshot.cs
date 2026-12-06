@@ -22,6 +22,6 @@ public sealed partial class EditingSession
                 staged = await staged.ApplyTextSourcesAsync( drafts, ct ).ConfigureAwait( false );
                 return BookSnapshot.Capture( staged, ct );
             },
-            ct ).ConfigureAwait(false);
+            ct ).ConfigureAwait( false );
     }
 }

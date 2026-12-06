@@ -33,7 +33,7 @@ public sealed partial class StudioWindow
             return;
         var input = CaptureContentSelection();
         if ( await TransformContentAsync( input, ( source, anchor, active, ct ) => SourceLists.Apply( source, anchor, active, edit, ct ),
-                UiText.ListStructureUpdatedDraft ).ConfigureAwait(false) && input.Design is not null )
+            UiText.ListStructureUpdatedDraft ) && input.Design is not null )
         {
             HighlightDesignSelection( input.Source.Buffer, expandCaretElement: false );
         }

@@ -9,7 +9,7 @@ internal sealed partial class CoreSuite
         await Test( "Paragraph values read linked CSS inheritance and paragraph overrides without using inline-child values",
             async () =>
             {
-                var book = await Sample( "revision.epub" ).ConfigureAwait(false);
+                var book = await Sample( "revision.epub" ).ConfigureAwait( false );
                 book.Resources[ "layout.css" ] = [ .. Encoding.UTF8.GetBytes( "body { text-align: right; line-height: 1.75; } p { margin-left: 12px; margin-right: 20px; text-indent: 8px; margin-top: 4px; margin-bottom: 9px; } span { line-height: 3; }" ) ];
                 const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Layout</title><link rel='stylesheet' href='layout.css'/></head><body><p id='a'>First <span>inline</span> paragraph</p></body></html>";
                 using var model = new DesignDocument( source, book, "book.xhtml" );
@@ -30,7 +30,7 @@ internal sealed partial class CoreSuite
                     Check( values.Values[ property ] == new SelectedCssValue( value, false ), "Unexpected paragraph value for " + property );
                 }
                 Check( model.Source == source );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #15 (EDIT-04): paragraph settings show the actual values of the selection; this protects mixed values
         // in both selection directions and the values the paragraphs share.
@@ -55,7 +55,7 @@ internal sealed partial class CoreSuite
                 }
                 Check( model.Source == ParagraphFormattingSource );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #15 (EDIT-04): paragraph settings apply to the selected paragraphs; this protects excluding an empty
         // final endpoint and resolving whole-body and caret selections.
@@ -74,9 +74,9 @@ internal sealed partial class CoreSuite
                     Check( ParagraphFormatting.Read( model, selection ).Values[ CssProperties.MarginLeft ].Value == "4px" );
                 }
                 var body = new DocumentSelection( new( BookSide.Revision, "book.xhtml" )
-                    {
-                        SourceOffset = ParagraphFormattingSource.IndexOf( "<body>", StringComparison.Ordinal ) + "<body>".Length
-                    },
+                {
+                    SourceOffset = ParagraphFormattingSource.IndexOf( "<body>", StringComparison.Ordinal ) + "<body>".Length
+                },
                     new( BookSide.Revision, "book.xhtml" )
                     {
                         SourceOffset = ParagraphFormattingSource.IndexOf( "</body>", StringComparison.Ordinal )
@@ -88,7 +88,7 @@ internal sealed partial class CoreSuite
                     Path = "other.xhtml"
                 } ) ).Count == 0 );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
     }
 
     private const string ParagraphFormattingSource = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Layout</title><style>p { text-align: center; margin-top: 5px; margin-bottom: 6px; line-height: 1.5; } #a { margin-left: 4px; } #b { margin-left: 12px; line-height: 2; }</style></head><body><p id='a'>Alpha</p><p id='b'>Beta</p></body></html>";

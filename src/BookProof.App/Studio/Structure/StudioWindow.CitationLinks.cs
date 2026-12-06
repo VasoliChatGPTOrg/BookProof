@@ -26,8 +26,8 @@ public sealed partial class StudioWindow
         var library = Session.Project.Citations;
         var style = CitationStyles.For( library );
         var ( revision, path, source ) = ( input.Source.Book, input.Source.Buffer.Path, input.Source.Text );
-        var target = await Task.Run( () => CitationInsertion.Describe( library, revision, style, path, source, range.Anchor, range.Active, work.Token ), work.Token ).ConfigureAwait(false);
-        if ( !Current() || await Dialogs.CitationInsertAsync( this, target ).ConfigureAwait(false) is not { } choice )
+        var target = await Task.Run( () => CitationInsertion.Describe( library, revision, style, path, source, range.Anchor, range.Active, work.Token ), work.Token );
+        if ( !Current() || await Dialogs.CitationInsertAsync( this, target ) is not { } choice )
             return;
         if ( !Current() )
         {
@@ -35,8 +35,8 @@ public sealed partial class StudioWindow
             return;
         }
 
-        var result = await Session.InsertCitationAsync( input.Source.Buffer, range.Anchor, range.Active, choice.Placement, choice.Items, library, style, work.Token ).ConfigureAwait(false);
-        await ShowContentTransactionAsync( input, result, UiText.Format( UiText.CitationInserted, Session.Project.Citations.Occurrences[ ^ 1 ].Anchor.Text, path ) ).ConfigureAwait(false);
+        var result = await Session.InsertCitationAsync( input.Source.Buffer, range.Anchor, range.Active, choice.Placement, choice.Items, library, style, work.Token );
+        await ShowContentTransactionAsync( input, result, UiText.Format( UiText.CitationInserted, Session.Project.Citations.Occurrences[ ^ 1 ].Anchor.Text, path ) );
         return;
 
         bool Current() => work.IsCurrent && CurrentContentDialog( context ) && ReferenceEquals( Session.Project.Citations, library );
@@ -51,8 +51,8 @@ public sealed partial class StudioWindow
     {
         var input = context.Selection;
         var path = input.Source.Buffer.Path;
-        var target = await DescribeCitationAsync( input, work, CitationLinks.Describe ).ConfigureAwait(false);
-        if ( !Current() || await Dialogs.CitationLinkAsync( this, target, Session.Project.Citations.Items ).ConfigureAwait(false) is not { Length: > 0 } items )
+        var target = await DescribeCitationAsync( input, work, CitationLinks.Describe );
+        if ( !Current() || await Dialogs.CitationLinkAsync( this, target, Session.Project.Citations.Items ) is not { Length: > 0 } items )
             return;
         if ( !Current() )
         {
@@ -60,7 +60,7 @@ public sealed partial class StudioWindow
             return;
         }
 
-        await Session.LinkExistingCitationAsync( input.Source.Buffer, input.Range.Anchor, input.Range.Active, [ .. items ], work.Token ).ConfigureAwait(false);
+        await Session.LinkExistingCitationAsync( input.Source.Buffer, input.Range.Anchor, input.Range.Active, [ .. items ], work.Token );
         var status = UiText.Format( UiText.CitationLinked, target.Text, items.Length );
         if ( target.NewId is null )
         {
@@ -71,7 +71,7 @@ public sealed partial class StudioWindow
 
         var shift = $" {MarkupAttributes.Id}=\"{target.NewId}\"".Length;
         var text = Session.Project.After!.GetDocumentSource( path );
-        await ShowContentTransactionAsync( input, new( text, input.Range.Anchor + shift, input.Range.Active + shift ), status ).ConfigureAwait(false);
+        await ShowContentTransactionAsync( input, new( text, input.Range.Anchor + shift, input.Range.Active + shift ), status );
         return;
 
         bool Current() => work.IsCurrent && CurrentContentDialog( context );

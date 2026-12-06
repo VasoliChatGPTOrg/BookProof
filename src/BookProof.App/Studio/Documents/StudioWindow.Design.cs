@@ -291,7 +291,7 @@ public sealed partial class StudioWindow
             SourceOffset = offset
         };
         ActivateBookSource( buffer.Side, buffer.Path );
-        await SetActiveEditorAsync( EditorView.Code ).ConfigureAwait(false);
+        await SetActiveEditorAsync( EditorView.Code );
         if ( _closed || !ReferenceEquals( session, Session ) )
             return;
         NavigateToBookLocation( location, buffer );

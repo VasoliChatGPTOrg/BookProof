@@ -18,8 +18,8 @@ public sealed partial class StudioWindow
     private async Task UseDesignColorsAsync()
     {
         var context = CaptureStyleManagement();
-        await Session.UseDesignColorsAsync().ConfigureAwait(false);
-        await CompleteStyleManagementAsync( context, UiText.BookUsesDesignColors ).ConfigureAwait(false);
+        await Session.UseDesignColorsAsync();
+        await CompleteStyleManagementAsync( context, UiText.BookUsesDesignColors );
     }
 
     private static IEnumerable<string> PresetPaletteNames => BookPalettes.Select( palette => UiText.Lookup( palette.Name ) );
@@ -33,10 +33,10 @@ public sealed partial class StudioWindow
         var context = CaptureStyleManagement();
         var current = BookPalette.Read( context.Book )?.Colors ?? [ .. BookPalettes[ 0 ].Colors ];
         string[] taken = [ .. PresetPaletteNames, .. BookPalette.CustomPalettes( context.Book ).Select( palette => palette.Name ) ];
-        if ( await Dialogs.CustomBookPaletteAsync( this, current, taken ).ConfigureAwait(false) is not { } customPalette || !StyleManagementCurrent( context ) )
+        if ( await Dialogs.CustomBookPaletteAsync( this, current, taken ) is not { } customPalette || !StyleManagementCurrent( context ) )
             return;
-        await Session.SaveCustomPaletteAsync( customPalette, PresetPaletteNames ).ConfigureAwait(false);
-        await CompleteStyleManagementAsync( context, UiText.Format( UiText.BookColorsApplied, customPalette.Name ) ).ConfigureAwait(false);
+        await Session.SaveCustomPaletteAsync( customPalette, PresetPaletteNames );
+        await CompleteStyleManagementAsync( context, UiText.Format( UiText.BookColorsApplied, customPalette.Name ) );
     }
 
     /// <summary>Asks for one of the book palettes and commits it; cancelling leaves the book as it is.</summary>
@@ -46,9 +46,9 @@ public sealed partial class StudioWindow
             .Select( palette => new ViewChoice<string>( palette.Name, UiText.Lookup( palette.Name ) ) )
             .Concat( BookPalette.CustomPalettes( Session.Project.After! ).Select( palette => new ViewChoice<string>( CustomPalettePrefix + palette.Name, palette.Name ) ) )
             .ToArray();
-        if ( await Dialogs.ChooseBookPaletteAsync( this, options ).ConfigureAwait(false) is { } key )
+        if ( await Dialogs.ChooseBookPaletteAsync( this, options ) is { } key )
         {
-            await ApplyBookColorsAsync( key ).ConfigureAwait(false);
+            await ApplyBookColorsAsync( key );
         }
     }
 
@@ -64,7 +64,7 @@ public sealed partial class StudioWindow
             : BookPalettes.Where( entry => entry.Name == key ).Select( entry => new BookDesignPalette( UiText.Lookup( entry.Name ), [ .. entry.Colors ] ) ).FirstOrDefault();
         if ( palette is null || !StyleManagementCurrent( context ) )
             return;
-        await Session.ApplyBookPaletteAsync( palette ).ConfigureAwait(false);
-        await CompleteStyleManagementAsync( context, UiText.Format( UiText.BookColorsApplied, palette.Name ) ).ConfigureAwait(false);
+        await Session.ApplyBookPaletteAsync( palette );
+        await CompleteStyleManagementAsync( context, UiText.Format( UiText.BookColorsApplied, palette.Name ) );
     }
 }

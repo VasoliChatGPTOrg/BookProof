@@ -132,19 +132,19 @@ public sealed partial class StudioWindow
             if ( command is not null && AcrossDesignBlocks( range ) )
             {
                 args.Handled = true;
-                await ExecuteAsync( command ).ConfigureAwait(false);
+                await ExecuteAsync( command );
             }
         }
         else if ( args is { Key: Key.Enter, KeyModifiers: KeyModifiers.None or KeyModifiers.Shift } )
         {
             args.Handled = true;
             var soft = args.KeyModifiers == KeyModifiers.Shift;
-            await EditDesignRangeAsync( ( source, start, end, token ) => SourceParagraphKeys.Break( source, start, end, soft, token ) ).ConfigureAwait(false);
+            await EditDesignRangeAsync( ( source, start, end, token ) => SourceParagraphKeys.Break( source, start, end, soft, token ) );
         }
         else if ( args is { KeyModifiers: KeyModifiers.None, Key: Key.Back or Key.Delete } )
         {
             args.Handled = true;
-            await ReplaceDesignRangeAsync( "" ).ConfigureAwait(false);
+            await ReplaceDesignRangeAsync( "" );
         }
     }
 
@@ -153,7 +153,7 @@ public sealed partial class StudioWindow
         if ( CurrentDesignRange is null || args.Text is not { Length: > 0 } value || value.Any( char.IsControl ) )
             return;
         args.Handled = true;
-        await ReplaceDesignRangeAsync( value ).ConfigureAwait(false);
+        await ReplaceDesignRangeAsync( value );
     }
 
     private DocumentLocation? DesignRangeHit( ScrollViewer scroll, BookSide side, Point point )
@@ -348,7 +348,7 @@ public sealed partial class StudioWindow
         var input = CaptureContentSelection();
         try
         {
-            if ( await TransformContentAsync( input, transform, UiText.DesignRangeEdited ).ConfigureAwait(false) )
+            if ( await TransformContentAsync( input, transform, UiText.DesignRangeEdited ) )
             {
                 ResumeContentParagraph( input.Source.Buffer );
             }

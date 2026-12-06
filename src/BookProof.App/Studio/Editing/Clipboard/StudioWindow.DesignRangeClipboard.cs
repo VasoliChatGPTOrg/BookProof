@@ -34,10 +34,10 @@ public sealed partial class StudioWindow
         }
         var data = new DataTransfer();
         data.Add( item );
-        await clipboard.SetDataAsync( data ).ConfigureAwait(false);
+        await clipboard.SetDataAsync( data );
         if ( cut && CurrentDesignRange == range )
         {
-            await ReplaceDesignRangeAsync( "" ).ConfigureAwait(false);
+            await ReplaceDesignRangeAsync( "" );
         }
         else if ( !cut )
         {

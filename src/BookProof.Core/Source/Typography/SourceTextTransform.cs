@@ -73,7 +73,7 @@ public static class SourceTextTransform
                     TextTransform.SentenceCase => Sentence( original, culture, ref sentenceStart ),
                     TextTransform.Compose => original.Normalize( NormalizationForm.FormC ),
                     TextTransform.Decompose => original.Normalize( NormalizationForm.FormD ),
-                    TextTransform.ExpandLigatures => original is [>= '\ufb00' and <= '\ufb06'] ? original.Normalize( NormalizationForm.FormKC ) : original,
+                    TextTransform.ExpandLigatures => original is [ >= '\ufb00' and <= '\ufb06' ] ? original.Normalize( NormalizationForm.FormKC ) : original,
                     _ => throw new ArgumentOutOfRangeException( nameof( transform ) )
                 };
                 if ( changed != original )

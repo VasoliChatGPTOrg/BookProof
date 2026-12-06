@@ -212,7 +212,7 @@ internal sealed class RibbonColorDialog : StudioDialog
         input.TextChanged += ( _, _ ) =>
         {
             var color = input.Text;
-            apply.IsEnabled = color is ['#', _, _, _, _, _, _] && Color.TryParse( color, out _ );
+            apply.IsEnabled = color is [ '#', _, _, _, _, _, _ ] && Color.TryParse( color, out _ );
             if ( apply.IsEnabled )
             {
                 swatch.Background = Brush.Parse( color! );

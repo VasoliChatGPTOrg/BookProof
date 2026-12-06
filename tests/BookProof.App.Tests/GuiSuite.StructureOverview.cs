@@ -5,12 +5,12 @@ internal sealed partial class GuiSuite
     /// <summary>The sample with a second chapter, a contents entry to a missing anchor and one to a missing file, and a file the manifest does not name.</summary>
     private Book StructureBook() => Task.Run( async () =>
     {
-        var book = await Book.LoadAsync( Path.Combine( _repositoryRoot, "samples/revision.epub" ) ).ConfigureAwait(false);
+        var book = await Book.LoadAsync( Path.Combine( _repositoryRoot, "samples/revision.epub" ) );
         AddSpineDocument( book, "second", "second.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Second</title></head><body>\n<h1 id='start'>Second chapter</h1>\n<h2 id='target-heading'>Target</h2>\n<p>Text.</p></body></html>" );
         book.Resources[ "stray.css" ] = [ .. System.Text.Encoding.UTF8.GetBytes( "p { color: red; }" ) ];
         return await WithNavigationAsync( book, "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Contents</title></head><body><nav epub:type='toc'><ol>"
                                                 + "<li><a href='book.xhtml'>First chapter</a></li><li><a href='second.xhtml'>Second chapter</a><ol><li><a href='second.xhtml#target-heading'>Target</a></li><li><a href='second.xhtml#lost'>Lost</a></li></ol></li>"
-                                                + "<li><a href='missing.xhtml'>Missing</a></li></ol></nav></body></html>" ).ConfigureAwait(false);
+                                                + "<li><a href='missing.xhtml'>Missing</a></li></ol></nav></body></html>" );
     } ).GetAwaiter().GetResult();
 
     // Issue #463 ("Use actual shared document session, show linked but distinct TOC/spine/manifest/DOM nodes and stable

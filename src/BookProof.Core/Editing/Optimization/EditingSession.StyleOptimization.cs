@@ -17,7 +17,7 @@ public sealed partial class EditingSession
                 var staged = await StageRevisionDraftsAsync( snapshot, drafts, profile, ct ).ConfigureAwait( false );
                 return await StyleOptimizer.PreviewAsync( staged, request, profile, ct ).ConfigureAwait( false );
             },
-            ct ).ConfigureAwait(false);
+            ct ).ConfigureAwait( false );
         ct.ThrowIfCancellationRequested();
         RequireOptimizationStamp( stamp );
         return new( request, plan.Files, plan.Suggestions, plan.Notices, plan.Summary, stamp, plan.Prepared );
@@ -31,7 +31,7 @@ public sealed partial class EditingSession
             if ( preview.Files.IsEmpty )
                 return [];
             await RevisionTransactionAsync( async ( _, token ) => new RevisionEdit( await preview.Prepared.RestoreAsync( token ).ConfigureAwait( false ), preview.Files ),
-                ErrorText.OptimizationTargetChanged, ct ).ConfigureAwait(false);
+                ErrorText.OptimizationTargetChanged, ct ).ConfigureAwait( false );
             return preview.Files;
         }
         var suggestion = preview.Suggestions.FirstOrDefault( candidate => candidate.Style.Id == suggestionId );
@@ -51,7 +51,7 @@ public sealed partial class EditingSession
                 return new RevisionEdit( book, files );
             },
             ErrorText.OptimizationTargetChanged,
-            ct ).ConfigureAwait(false);
+            ct ).ConfigureAwait( false );
         return files;
     }
 

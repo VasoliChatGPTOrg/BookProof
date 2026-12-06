@@ -12,7 +12,7 @@ public sealed partial class EditingSession
                 return Task.CompletedTask;
             },
             ErrorText.TheFilesChangedBeforeTheOperationWasApplied,
-            ct ).ConfigureAwait(false);
+            ct ).ConfigureAwait( false );
         return path!;
     }
 
@@ -26,7 +26,7 @@ public sealed partial class EditingSession
                 return Task.FromResult( new RevisionEdit( book, [], ( path, renamed ) ) );
             },
             ErrorText.TheFilesChangedBeforeTheOperationWasApplied,
-            ct ).ConfigureAwait(false);
+            ct ).ConfigureAwait( false );
         Workspace.RenameResource( BookSide.Revision, path, renamed! );
         ReleaseMissingBuffers();
         return renamed!;
@@ -42,7 +42,7 @@ public sealed partial class EditingSession
                 return Task.FromResult( new RevisionEdit( book, [], ( path, created ) ) );
             },
             ErrorText.TheFilesChangedBeforeTheOperationWasApplied,
-            ct ).ConfigureAwait(false);
+            ct ).ConfigureAwait( false );
         return created!;
     }
 
@@ -55,7 +55,7 @@ public sealed partial class EditingSession
                 return Task.CompletedTask;
             },
             ErrorText.TheFilesChangedBeforeTheOperationWasApplied,
-            ct ).ConfigureAwait(false);
+            ct ).ConfigureAwait( false );
         ReleaseMissingBuffers();
     }
 

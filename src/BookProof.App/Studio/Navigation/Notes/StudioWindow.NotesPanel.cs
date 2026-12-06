@@ -59,7 +59,7 @@ public sealed partial class StudioWindow
         {
             if ( SelectedNote is { } note )
             {
-                await OpenNotePlaceAsync( note.ReferenceId is not null ? ( note.ReferencePath, note.ReferenceId ) : ( note.NotePath, note.NoteId ) ).ConfigureAwait(false);
+                await OpenNotePlaceAsync( note.ReferenceId is not null ? ( note.ReferencePath, note.ReferenceId ) : ( note.NotePath, note.NoteId ) );
             }
         } );
         UpdateNoteActions();
@@ -85,7 +85,7 @@ public sealed partial class StudioWindow
         {
             if ( SelectedNote is { } note )
             {
-                await OpenNotePlaceAsync( place( note ) ).ConfigureAwait(false);
+                await OpenNotePlaceAsync( place( note ) );
             }
         } );
         return button;
@@ -104,7 +104,7 @@ public sealed partial class StudioWindow
             return;
         try
         {
-            await OpenExplorerLocationAsync( new DocumentLocation( NotesSide, path, id ) ).ConfigureAwait(false);
+            await OpenExplorerLocationAsync( new DocumentLocation( NotesSide, path, id ) );
         }
         catch ( Exception ex )
         {
@@ -181,7 +181,7 @@ public sealed partial class StudioWindow
     private void RegisterNotesPanel() => _commandRouter.Register( "show-notes",
         async () =>
     {
-        await FocusToolAsync( NotesPane ).ConfigureAwait(false);
+        await FocusToolAsync( NotesPane );
         RefreshNotesPanel();
         _notesSearch.Focus();
     } );

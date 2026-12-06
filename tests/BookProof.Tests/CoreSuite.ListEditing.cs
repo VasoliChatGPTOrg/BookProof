@@ -33,7 +33,7 @@ internal sealed partial class CoreSuite
                     Check( removed.Anchor == removed.Text.IndexOf( "Beta", StringComparison.Ordinal ) + 4 );
                 }
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "Partial list type changes preserve untouched counters and keep every author identity unique",
             () =>
@@ -54,7 +54,7 @@ internal sealed partial class CoreSuite
                 xml = XDocument.Parse( result.Text, LoadOptions.PreserveWhitespace );
                 Check( ListElement( xml, "b" ).Name.LocalName == "p" && !xml.Descendants().Any( element => element.Name.LocalName == "ul" ) );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "Indent and outdent preserve nested item identities and keep the parent's own text as an editable paragraph",
             () =>
@@ -72,7 +72,7 @@ internal sealed partial class CoreSuite
                 Check( ListElement( xml, "list" ).Elements().Select( element => ( string? ) element.Attribute( "id" ) ).SequenceEqual( new[] { "a", "b", "c" } ) );
                 Check( ListElement( xml, "mark" ).Parent == ListElement( xml, "b" ) );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "Outdenting a nested item retains its following siblings as a nested group and preserves deeper lists",
             () =>
@@ -87,7 +87,7 @@ internal sealed partial class CoreSuite
                 Check( ListElement( xml, "nested" ).Name.LocalName == "div" );
                 Check( ListElement( xml, "a" ).Value == "Alpha" && ListElement( xml, "b" ).Value == "BetaGammaDeep" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "List guards retain trailing content and reject invalid nesting targets",
             () =>
@@ -114,16 +114,16 @@ internal sealed partial class CoreSuite
                 }
                 Check( ListNumbering.Ordinals( "5", true, [ null, "2", null ] ).SequenceEqual( new long[] { 5, 2, 1 } ) );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #16 (EDIT-05): list edits share draft Undo history and export valid XHTML without changing unrelated resources.
         // Issue #500 (TD-53): the exported source was parsed and the result dropped; the parsed root is checked now.
         await Test( "List edits share draft Undo history and export valid XHTML without changing unrelated EPUB resources",
             async () =>
             {
-                var book = await Sample( "revision.epub" ).ConfigureAwait(false);
+                var book = await Sample( "revision.epub" ).ConfigureAwait( false );
                 var source = XhtmlSource( "<p id='a'>Alpha</p><p id='b'>Beta</p>" );
-                await book.ReplaceDocumentSourceAsync( "book.xhtml", source ).ConfigureAwait(false);
+                await book.ReplaceDocumentSourceAsync( "book.xhtml", source ).ConfigureAwait( false );
                 var original = book.Resources.ToDictionary( item => item.Key, item => item.Value );
                 var session = new EditingSession();
                 session.SetBook( BookSide.Revision, book );
@@ -137,11 +137,11 @@ internal sealed partial class CoreSuite
                 Check( buffer.Error is null && book.GetDocumentSource( buffer.Path ) == source );
                 Check( session.UndoDraft( buffer ) && buffer.Draft == created );
                 Check( session.RedoDraft( buffer ) && buffer.Draft == result.Text );
-                await session.ApplyDraftsAsync().ConfigureAwait(false);
-                var reloaded = await Book.LoadBytesAsync( "lists.epub", await session.Project.After!.ExportBytesAsync().ConfigureAwait(false) ).ConfigureAwait(false);
+                await session.ApplyDraftsAsync().ConfigureAwait( false );
+                var reloaded = await Book.LoadBytesAsync( "lists.epub", await session.Project.After!.ExportBytesAsync().ConfigureAwait( false ) ).ConfigureAwait( false );
                 CheckXhtmlDocument( reloaded.GetDocumentSource( buffer.Path ) );
                 Check( original.Where( item => item.Key != buffer.Path ).All( item => reloaded.Resources[ item.Key ].SequenceEqual( item.Value ) ) );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
     }
 
     private static XElement ListElement( XContainer xml, string id ) => xml.Descendants().Single( element => ( string? ) element.Attribute( "id" ) == id );

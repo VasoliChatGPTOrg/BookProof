@@ -11,7 +11,7 @@ public sealed partial class EditingSession
     public async Task<CssTransformPreview> PreviewCssTransformsAsync( CssTransformRuleSet rules, CancellationToken ct = default )
     {
         ArgumentNullException.ThrowIfNull( rules );
-        return await PreviewRevisionTransformsAsync( staged => CssTransformPipeline.Run( rules, ContentSources( staged ), staged.Resources.Snapshot(), this, ct ), ct ).ConfigureAwait(false);
+        return await PreviewRevisionTransformsAsync( staged => CssTransformPipeline.Run( rules, ContentSources( staged ), staged.Resources.Snapshot(), this, ct ), ct ).ConfigureAwait( false );
     }
 
     /// <summary>
@@ -23,6 +23,6 @@ public sealed partial class EditingSession
     public async Task<ImmutableArray<SourceFileTransformation>> ApplyCssTransformsAsync( CssTransformPreview preview, IEnumerable<int>? accepted = null,
         CancellationToken ct = default )
     {
-        return await ApplyAcceptedTransformsAsync( preview, accepted, ct ).ConfigureAwait(false);
+        return await ApplyAcceptedTransformsAsync( preview, accepted, ct ).ConfigureAwait( false );
     }
 }

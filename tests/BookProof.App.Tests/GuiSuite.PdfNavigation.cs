@@ -659,7 +659,7 @@ internal sealed partial class GuiSuite
             var book = Task.Run( async () =>
             {
                 var value = NavigationBook();
-                await value.ReplaceDocumentSourceAsync( "nav.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Appendix</title></head><body><h1 id='aux-heading'>Appendix</h1><p id='aux-text'><span role='doc-pagebreak' aria-label='iv'></span>First text. <span role='doc-pagebreak' aria-label='ix'></span>Later text.</p></body></html>" ).ConfigureAwait(false);
+                await value.ReplaceDocumentSourceAsync( "nav.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Appendix</title></head><body><h1 id='aux-heading'>Appendix</h1><p id='aux-text'><span role='doc-pagebreak' aria-label='iv'></span>First text. <span role='doc-pagebreak' aria-label='ix'></span>Later text.</p></body></html>" );
                 return value;
             } ).GetAwaiter().GetResult();
             var bytes = Snapshot( book );

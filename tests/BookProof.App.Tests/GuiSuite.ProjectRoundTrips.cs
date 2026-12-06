@@ -62,8 +62,8 @@ internal sealed partial class GuiSuite
         studio.Files.SaveProject = async ( saved, target ) =>
                 {
                     entered.SetResult();
-                    await release.Task.ConfigureAwait(false);
-                    await saved.SaveAsync( target ).ConfigureAwait(false);
+                    await release.Task;
+                    await saved.SaveAsync( target );
                 };
         var path = Path.Combine( TempDirectory, name );
         var saving = studio.SaveProjectToAsync( path );

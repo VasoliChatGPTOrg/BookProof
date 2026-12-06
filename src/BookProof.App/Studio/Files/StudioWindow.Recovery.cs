@@ -29,14 +29,14 @@ public sealed partial class StudioWindow
         using var lifetime = operation;
         try
         {
-            await Task.Delay( Options.Timing.RecoveryMilliseconds, operation.Token ).ConfigureAwait(false);
+            await Task.Delay( Options.Timing.RecoveryMilliseconds, operation.Token );
         }
         catch ( OperationCanceledException )
         {
             return;
         }
 
-        await WriteRecoveryVersionAsync().ConfigureAwait(false);
+        await WriteRecoveryVersionAsync();
     }
 
     /// <summary>
@@ -59,7 +59,7 @@ public sealed partial class StudioWindow
             return;
         try
         {
-            await _recovery.SaveAsync( Session, _liveProjectPath ).ConfigureAwait(false);
+            await _recovery.SaveAsync( Session, _liveProjectPath );
             _recorded = signature;
         }
         catch ( Exception error )
@@ -82,7 +82,7 @@ public sealed partial class StudioWindow
         if ( _recovery is null )
             return;
         _recoveryWork.Cancel();
-        await _recoveryWrite.ConfigureAwait(false);
+        await _recoveryWrite;
         if ( _closed )
             return;
         _recovery.Clear();
@@ -110,7 +110,7 @@ public sealed partial class StudioWindow
 
         if ( versions.Count == 0 )
             return;
-        var decision = await Dialogs.RecoveryAsync( this, versions ).ConfigureAwait(false);
+        var decision = await Dialogs.RecoveryAsync( this, versions );
         switch ( decision )
         {
             case { Action: RecoveryAction.Discard }:
@@ -118,7 +118,7 @@ public sealed partial class StudioWindow
                 GlobalStatus.Text = UiText.RecoveryVersionsDiscarded;
                 break;
             case { Action: RecoveryAction.Restore, Version: { } version }:
-                await RestoreRecoveryAsync( version, versions ).ConfigureAwait(false);
+                await RestoreRecoveryAsync( version, versions );
                 break;
         }
     }
@@ -127,9 +127,9 @@ public sealed partial class StudioWindow
     {
         try
         {
-            var drafts = await RecoverySession.LoadDraftsAsync( version ).ConfigureAwait(false);
+            var drafts = await RecoverySession.LoadDraftsAsync( version );
             var restored = false;
-            await ReplaceInputAsync( async request => restored = await LoadProjectAsync( RecoverySession.ProjectArchive( version ), false, request, new( version, drafts ) ).ConfigureAwait(false) ).ConfigureAwait(false);
+            await ReplaceInputAsync( async request => restored = await LoadProjectAsync( RecoverySession.ProjectArchive( version ), false, request, new( version, drafts ) ) );
             if ( !restored )
                 return;
             RecoverySession.Discard( offered );

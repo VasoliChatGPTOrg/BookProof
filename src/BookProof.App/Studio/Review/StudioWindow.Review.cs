@@ -293,7 +293,7 @@ public sealed partial class StudioWindow
             list.ScrollIntoView( list.SelectedItem );
         }
 
-        await SelectedChangeTask.ConfigureAwait(false);
+        await SelectedChangeTask;
     }
 
     private void RegisterComparisonCommands()
@@ -331,12 +331,12 @@ public sealed partial class StudioWindow
             await _reviewRefresh.RunAsync( async work =>
             {
                 using var report = Work.Begin( WorkKind.Validating, UiText.WorkValidating, _reviewRefresh.Cancel );
-                if ( !await _analysis.PrepareAsync( Session.Project, Session.ChangeVersion, true, work.Token ).ConfigureAwait(false) || !work.IsCurrent )
+                if ( !await _analysis.PrepareAsync( Session.Project, Session.ChangeVersion, true, work.Token ) || !work.IsCurrent )
                     return;
                 RenderValidationState();
                 UpdateFileCommands();
-                await FocusToolAsync( WorkspaceDockingState.ValidationPane ).ConfigureAwait(false);
-            } ).ConfigureAwait(false);
+                await FocusToolAsync( WorkspaceDockingState.ValidationPane );
+            } );
         } );
         _commandRouter.Register( [ "validation-epub2", "validation-epub3" ],
             id => ChangeValidationProfileAsync( Session.Project.Profile with
@@ -359,10 +359,10 @@ public sealed partial class StudioWindow
         var changed = await Dialogs.ValidationProfileAsync( this, current with
         {
             Ruleset = EpubRuleset.Custom
-        } ).ConfigureAwait(false);
+        } );
         if ( changed is null || !ReferenceEquals( session, Session ) || changed.ToJson() == current.ToJson() )
             return;
-        await ChangeValidationProfileAsync( changed ).ConfigureAwait(false);
+        await ChangeValidationProfileAsync( changed );
     }
 
     private async Task ChangeValidationProfileAsync( ValidationProfile changed )
@@ -370,7 +370,7 @@ public sealed partial class StudioWindow
         if ( changed.ToJson() == Session.Project.Profile.ToJson() )
             return;
         Session.ChangeValidationProfile( changed );
-        await RefreshLiveAsync().ConfigureAwait(false);
+        await RefreshLiveAsync();
         RenderValidationState();
         UpdateFileCommands();
         GlobalStatus.Text = UiText.ValidationProfileChanged;
@@ -428,7 +428,7 @@ public sealed partial class StudioWindow
         FilterLiveChanges();
         UpdateLiveCorrection();
         UpdateFileCommands();
-        await MoveLiveChangeAsync( 1 ).ConfigureAwait(false);
+        await MoveLiveChangeAsync( 1 );
         GlobalStatus.Text = UiText.Format( UiText.ChangeSkipped, change.Number );
     }
 }

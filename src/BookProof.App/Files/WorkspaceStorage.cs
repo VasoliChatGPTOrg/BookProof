@@ -9,7 +9,7 @@ internal sealed class WorkspaceStorage : IWorkspaceStorage
 {
     public async Task<ImageAsset> ReadImageAsync( string path, CancellationToken ct )
     {
-        var bytes = await ReadWithinLimitAsync( path, ErrorText.ImageExceedsResourceLimit, ct ).ConfigureAwait(false);
+        var bytes = await ReadWithinLimitAsync( path, ErrorText.ImageExceedsResourceLimit, ct );
         return ImageAsset.Create( path, bytes.AsSpan() );
     }
 
@@ -44,7 +44,7 @@ internal sealed class WorkspaceStorage : IWorkspaceStorage
             {
                 Patterns = patterns
             } ]
-        } ).ConfigureAwait(false);
+        } );
         return picked is [ var file, .. ] ? file.TryGetLocalPath() : null;
     }
 
@@ -59,7 +59,7 @@ internal sealed class WorkspaceStorage : IWorkspaceStorage
             {
                 Patterns = [ pattern ]
             } ]
-        } ).ConfigureAwait(false);
+        } );
         return picked?.TryGetLocalPath() is { } path ? FilePatterns.WithExtension( path, pattern, File.Exists ) : null;
     }
 

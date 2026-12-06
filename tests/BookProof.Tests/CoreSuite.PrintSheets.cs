@@ -26,25 +26,25 @@ internal sealed partial class CoreSuite
             () =>
             {
                 Check( PrintImpositionSettings.Read( PrintProfileStating() ) is
-                    {
-                        Kind: PrintImpositionKind.Sequential, Duplex: PrintSheetDuplex.LongEdge, SheetWidthMicrometers: 297_000, SheetHeightMicrometers: 210_000, HardMarginMicrometers: 3_000,
-                        BleedMicrometers: 0, CreepMicrometers: 0, CropMarks: false, PagesAcross: 1, Folds: false
-                    } && PrintSettingsAreKnown( PrintImpositionSettings.SettingKeys ),
+                {
+                    Kind: PrintImpositionKind.Sequential, Duplex: PrintSheetDuplex.LongEdge, SheetWidthMicrometers: 297_000, SheetHeightMicrometers: 210_000, HardMarginMicrometers: 3_000,
+                    BleedMicrometers: 0, CreepMicrometers: 0, CropMarks: false, PagesAcross: 1, Folds: false
+                } && PrintSettingsAreKnown( PrintImpositionSettings.SettingKeys ),
                     "An unstated profile does not read the registry's sheet defaults" );
                 Check( PrintImpositionSettings.Read( PrintProfileStating( ( "imposition", "signature-16" ),
-                            ( "duplex", "short-edge" ),
-                            ( "sheetOrientation", "portrait" ),
-                            ( "sheetPaper", "A3" ),
-                            ( "creep", 0.5m ),
-                            ( "bleed", 3m ),
-                            ( "cropMarks", true ) ) ) is
-                        {
-                            Kind: PrintImpositionKind.Signatures, SignaturePages: 16, Duplex: PrintSheetDuplex.ShortEdge, SheetWidthMicrometers: 297_000, SheetHeightMicrometers: 420_000, CreepMicrometers: 500,
-                            BleedMicrometers: 3_000, CropMarks: true, PagesAcross: 2, Folds: true
-                        },
+                    ( "duplex", "short-edge" ),
+                    ( "sheetOrientation", "portrait" ),
+                    ( "sheetPaper", "A3" ),
+                    ( "creep", 0.5m ),
+                    ( "bleed", 3m ),
+                    ( "cropMarks", true ) ) ) is
+                {
+                    Kind: PrintImpositionKind.Signatures, SignaturePages: 16, Duplex: PrintSheetDuplex.ShortEdge, SheetWidthMicrometers: 297_000, SheetHeightMicrometers: 420_000, CreepMicrometers: 500,
+                    BleedMicrometers: 3_000, CropMarks: true, PagesAcross: 2, Folds: true
+                },
                     "The stated sheet and binding settings were not read" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #462 ("standard/user signatures, N-up and saddle stitch", "sheet-side mapping and padding"; "Test
         // permutations, no duplicate/omitted pages") and #419 ("Unit tests for page permutation (no omissions/duplicates
@@ -79,7 +79,7 @@ internal sealed partial class CoreSuite
                 }
 
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #462 ("creep, manual duplex, binding edge", "sheet fit", "actual-size/fit explicit", "Logical vs imposed
         // preview never changes profile") and #419 ("ordering/front-back duplex long/short edge, manual duplex", "no
@@ -109,7 +109,7 @@ internal sealed partial class CoreSuite
                     && PrintPlan( 12, ( "sheetPaper", "A3" ) ).Problems.IsEmpty,
                     "A sheet that cannot hold the pages at their size, or folded sheets printed on one side, were not problems" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #462 ("Logical vs imposed preview never changes profile", "Test ... no duplicate/omitted pages, sheet fit
         // ... actual print/PDF", "actual-size/fit explicit") and #419 ("Export imposed PDF ... keep normal sequential PDF
@@ -118,16 +118,16 @@ internal sealed partial class CoreSuite
         // the half the plan gives it, the back turned where the plan turns it; a plan with a problem gives no PDF; the
         // print it was made from is not changed.
         var filler = string.Concat( Enumerable.Range( 1, 30 ).Select( number => $"<p>Red {number}.</p>" ) );
-        var book = await PrintContentsBook( null, "<h1>Glava</h1>" + filler, "<h1>Kraj</h1><p>Poslednji red.</p>" ).ConfigureAwait(false);
+        var book = await PrintContentsBook( null, "<h1>Glava</h1>" + filler, "<h1>Kraj</h1><p>Poslednji red.</p>" ).ConfigureAwait( false );
         await Test( "An imposed PDF holds one sheet side per page with every book page drawn once at its own size on the half its plan gives it, and a plan with a problem gives no PDF",
             async () =>
             {
                 ( string Key, object Value )[] running = [ ( "footer", "custom" ), ( "footerText", "Strana {page}" ), ( "header", "none" ) ];
-                var print = await PrintOnA6( book, PrintProfileStating( running ) ).ConfigureAwait(false);
+                var print = await PrintOnA6( book, PrintProfileStating( running ) ).ConfigureAwait( false );
                 var printed = print.Pdf.ToArray();
                 Check( print.Layout.PageCount == 4, $"The book for imposition does not have four pages: {print.Layout.PageCount}" );
 
-                var booklet = await PrintImposer.ImposeAsync( print, PrintProfileStating( [ .. running, ( "imposition", "booklet" ) ] ) ).ConfigureAwait(false);
+                var booklet = await PrintImposer.ImposeAsync( print, PrintProfileStating( [ .. running, ( "imposition", "booklet" ) ] ) ).ConfigureAwait( false );
                 var sheets = PdfPageSource.Open( [ .. booklet.Pdf ] );
                 const double a4Long = 297 * 72 / 25.4, a4Short = 210 * 72 / 25.4, half = a4Long / 2;
                 Check( PrintSides( booklet.Plan ) == "1F[4,1] 1B[2,3]R" && Math.Abs( sheets.GetPageSize( 0 ).Width - a4Long ) < PrintMeasureTolerance && Math.Abs( sheets.GetPageSize( 1 ).Height - a4Short ) < PrintMeasureTolerance,
@@ -142,16 +142,16 @@ internal sealed partial class CoreSuite
                 Check( Enumerable.Range( 1, 30 ).All( number => all.Split( $"Red {number}.\n" ).Length == 2 ) && all.Split( "Poslednji red." ).Length == 2 && all.Split( "Strana " ).Length == 5,
                     "A page of the book is missing from the sheets or drawn twice" );
 
-                var flat = await PrintImposer.ImposeAsync( print, PrintProfileStating( [ .. running, ( "imposition", "2-up" ), ( "duplex", "off" ), ( "cropMarks", true ) ] ) ).ConfigureAwait(false);
-                var unmarked = await PrintImposer.ImposeAsync( print, PrintProfileStating( [ .. running, ( "imposition", "2-up" ), ( "duplex", "off" ) ] ) ).ConfigureAwait(false);
+                var flat = await PrintImposer.ImposeAsync( print, PrintProfileStating( [ .. running, ( "imposition", "2-up" ), ( "duplex", "off" ), ( "cropMarks", true ) ] ) ).ConfigureAwait( false );
+                var unmarked = await PrintImposer.ImposeAsync( print, PrintProfileStating( [ .. running, ( "imposition", "2-up" ), ( "duplex", "off" ) ] ) ).ConfigureAwait( false );
                 var flatSheets = PdfPageSource.Open( [ .. flat.Pdf ] );
                 Check( PrintSides( flat.Plan ) == "1F[1,2] 2F[3,4]" && Found( flatSheets, 0, "Strana 1" ).Left < half && Found( flatSheets, 0, "Strana 2" ).Left > half && Found( flatSheets, 1, "Strana 4" ).Left > half
                        && !flat.Pdf.SequenceEqual( unmarked.Pdf ) && flatSheets.GetText( 0 ).Text == PdfPageSource.Open( [ .. unmarked.Pdf ] ).GetText( 0 ).Text,
                     "Two-up sheets do not hold the pages in reading order, or crop marks changed more than the marks" );
 
-                var small = await PrintImposer.ImposeAsync( print, PrintProfileStating( [ .. running, ( "imposition", "booklet" ), ( "sheetPaper", "A5" ) ] ) ).ConfigureAwait(false);
+                var small = await PrintImposer.ImposeAsync( print, PrintProfileStating( [ .. running, ( "imposition", "booklet" ), ( "sheetPaper", "A5" ) ] ) ).ConfigureAwait( false );
                 Check( small.Pdf.IsEmpty && small.Plan.Problems.SequenceEqual( [ PrintImpositionProblem.PagesDoNotFitSheet ] ), "A sheet too small for the pages still gave a PDF" );
-                Check( booklet.Pdf.SequenceEqual( ( await PrintImposer.ImposeAsync( print, PrintProfileStating( [ .. running, ( "imposition", "booklet" ) ] ) ).ConfigureAwait(false) ).Pdf ) && print.Pdf.SequenceEqual( printed ),
+                Check( booklet.Pdf.SequenceEqual( ( await PrintImposer.ImposeAsync( print, PrintProfileStating( [ .. running, ( "imposition", "booklet" ) ] ) ).ConfigureAwait( false ) ).Pdf ) && print.Pdf.SequenceEqual( printed ),
                     "The same print did not give the same sheets, or imposing changed the print" );
                 return;
 
@@ -161,6 +161,6 @@ internal sealed partial class CoreSuite
                     var bounds = content.GetBounds( content.Text.IndexOf( text, StringComparison.Ordinal ), text.Length );
                     return ( bounds.Min( rectangle => rectangle.X ), bounds.Max( rectangle => rectangle.X + rectangle.Width ) - bounds.Min( rectangle => rectangle.X ) );
                 }
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
     }
 }

@@ -20,7 +20,7 @@ public sealed partial class StudioWindow
                 return;
             }
             ActivateRenderedSubview( buffer.Side, buffer.Path, renderer );
-            await ExecuteAsync( redo ? "redo" : "undo" ).ConfigureAwait(false);
+            await ExecuteAsync( redo ? "redo" : "undo" );
         } ),
             Avalonia.Interactivity.RoutingStrategies.Tunnel,
             true );
@@ -47,7 +47,7 @@ public sealed partial class StudioWindow
                 if ( !Available() )
                     return;
                 ActivateRenderedSubview( buffer.Side, buffer.Path, renderer );
-                await ExecuteAsync( id ).ConfigureAwait(false);
+                await ExecuteAsync( id );
             } );
             menu.Items.Add( item );
             continue;
@@ -113,7 +113,7 @@ public sealed partial class StudioWindow
             ActiveSourceCompletion?.Close();
             CaptureWorkspaceReading();
             var designFocused = _activeText?.IsKeyboardFocusWithin == true;
-            await Session.StepHistoryAsync( buffer, redo ).ConfigureAwait(false);
+            await Session.StepHistoryAsync( buffer, redo );
 
             if ( !designFocused && State.ViewFor( buffer.Side, buffer.Path ).ActiveSubview == EditorView.Code && Views[ buffer.Side ].Editors.TryGetValue( buffer.Path, out var code ) )
             {
@@ -123,7 +123,7 @@ public sealed partial class StudioWindow
             if ( State.Editor == EditorView.Design || designFocused )
             {
                 _focusRestoredDocument = designFocused;
-                await RefreshLiveAsync( false ).ConfigureAwait(false);
+                await RefreshLiveAsync( false );
             }
             else
             {
@@ -133,9 +133,9 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.Format( UiText.DraftEditSharedCodeDesignHistoryCommittedBookUnchanged, redo ? UiText.Redid : UiText.Undid, buffer.Path );
             return;
         }
-        await Session.StepHistoryAsync( buffer, redo ).ConfigureAwait(false);
+        await Session.StepHistoryAsync( buffer, redo );
 
-        await RefreshLiveAsync().ConfigureAwait(false);
+        await RefreshLiveAsync();
     }
 
     private void UpdateHistoryCommands()

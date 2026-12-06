@@ -36,7 +36,7 @@ public sealed partial class StudioWindow
             return;
         }
         var current = Session.Project.PdfRegions.LastOrDefault( r => r.Page == page && r.SourceHash == hash && r.IsValid( _scan.PageCount ) ) ?? PdfReferenceRegion.Default( hash, page );
-        var candidate = await Dialogs.PdfRegionAsync( this, current, _scan.PageCount ).ConfigureAwait(false);
+        var candidate = await Dialogs.PdfRegionAsync( this, current, _scan.PageCount );
         if ( candidate is null || _closed )
             return;
         if ( _scan.Identity != hash || Session.Project.PdfPage != page || candidate.SourceHash != hash || candidate.Page != page || !candidate.IsValid( _scan.PageCount ) )
@@ -206,7 +206,7 @@ public sealed partial class StudioWindow
         Session.Touch();
         UpdatePdfAppearanceControls();
         _livePdfContinuous?.RenderAgain();
-        await RenderLivePdfAsync().ConfigureAwait(false);
+        await RenderLivePdfAsync();
         GlobalStatus.Text = State.PdfView.NightColors ? UiText.PDFNightColorsDisplayOnlyOriginalPDFUnchanged : UiText.PDFOriginalColorsRestoredOriginalPDFUnchanged;
     }
 

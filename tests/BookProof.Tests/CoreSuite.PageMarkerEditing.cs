@@ -7,7 +7,7 @@ internal sealed partial class CoreSuite
         await Test( "Inserting a page marker inside a word leaves text tokens inline formatting and exact surrounding source unchanged",
             async () =>
             {
-                var session = await NoteSession( "<p id='paragraph'>Al<em id='word'>phač😀</em> end.</p>" ).ConfigureAwait(false);
+                var session = await NoteSession( "<p id='paragraph'>Al<em id='word'>phač😀</em> end.</p>" ).ConfigureAwait( false );
                 var book = session.Project.After!;
                 var before = TextProjection.Build( book, new() );
                 var buffer = session.Open( BookSide.Revision, "book.xhtml" );
@@ -15,7 +15,7 @@ internal sealed partial class CoreSuite
                 var caret = source.IndexOf( "pha", StringComparison.Ordinal ) + 1;
                 var target = SourcePageMarkers.Describe( source, caret, caret );
                 Check( target is { Existing: false, Id: "bookproof-page-1" } );
-                var result = await session.EditPageMarkerAsync( buffer, caret, caret, new( "xvii", target.Id ) ).ConfigureAwait(false);
+                var result = await session.EditPageMarkerAsync( buffer, caret, caret, new( "xvii", target.Id ) ).ConfigureAwait( false );
                 var xml = XDocument.Parse( result.Text );
                 var marker = ListElement( xml, target.Id );
                 Check( marker.Value.Length == 0 && !marker.IsEmpty && marker.Attribute( "role" )?.Value == "doc-pagebreak" );
@@ -26,11 +26,11 @@ internal sealed partial class CoreSuite
                 Check( after.Text == before.Text && after.Tokens.Select( token => token.Value ).SequenceEqual( before.Tokens.Select( token => token.Value ) ) );
                 Check( after.Pages.Single() is { Label: "xvii" } && after.Pages[ 0 ].Position == before.Text.IndexOf( "pha", StringComparison.Ordinal ) + 1 );
                 Check( SourcePageMarkers.Describe( result.Text, result.Anchor, result.Active ) is { Existing: true, Label: "xvii", Id: "bookproof-page-1" } );
-                await session.UndoAsync().ConfigureAwait(false);
+                await session.UndoAsync().ConfigureAwait( false );
                 Check( buffer.Draft == source );
-                await session.RedoAsync().ConfigureAwait(false);
+                await session.RedoAsync().ConfigureAwait( false );
                 Check( buffer.Draft == result.Text );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "Editing page labels and IDs preserves marker children author attributes and reverse selections without changing body text",
             () =>
@@ -48,14 +48,14 @@ internal sealed partial class CoreSuite
                 Check( xml.Root!.Value == XDocument.Parse( source ).Root!.Value && result.Anchor > result.Active );
                 Check( result.Text.StartsWith( source[ .. start ], StringComparison.Ordinal ) && result.Text.EndsWith( source[ end .. ], StringComparison.Ordinal ) );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "Renaming a page ID atomically updates local XHTML and navigation XML links while preserving queries external links and unrelated resources",
             async () =>
             {
-                var session = await NoteSession( "<p><a href='#old-page'>Page</a>word<span id='old-page' role='doc-pagebreak' aria-label='1'></span>end</p>" ).ConfigureAwait(false);
+                var session = await NoteSession( "<p><a href='#old-page'>Page</a>word<span id='old-page' role='doc-pagebreak' aria-label='1'></span>end</p>" ).ConfigureAwait( false );
                 var book = session.Project.After!;
-                await book.ReplaceDocumentSourceAsync( "chapters/next.xhtml", NoteSource( "<p><a href='../book.xhtml?x=1&amp;y=2#old-page'>Go</a><a href='https://example.org/book.xhtml#old-page'>External</a></p>" ) ).ConfigureAwait(false);
+                await book.ReplaceDocumentSourceAsync( "chapters/next.xhtml", NoteSource( "<p><a href='../book.xhtml?x=1&amp;y=2#old-page'>Go</a><a href='https://example.org/book.xhtml#old-page'>External</a></p>" ) ).ConfigureAwait( false );
                 book.Resources[ "navigation.xml" ] = [ .. Encoding.UTF8.GetBytes( "<nav><content src='book.xhtml#old-page'/><a xmlns:xlink='http://www.w3.org/1999/xlink' xlink:href='book.xhtml#old-page'/></nav>" ) ];
                 var baseline = book.Resources.ToDictionary( entry => entry.Key, entry => entry.Value );
                 var buffer = session.Open( BookSide.Revision, "book.xhtml" );
@@ -64,24 +64,24 @@ internal sealed partial class CoreSuite
                 session.UpdateDraft( other, other.Draft + "<!-- previous draft -->" );
                 var otherDraft = other.Draft;
                 var caret = buffer.Draft.IndexOf( "<span", StringComparison.Ordinal );
-                var result = await session.EditPageMarkerAsync( buffer, caret, caret, new( "ii", "new-page" ) ).ConfigureAwait(false);
+                var result = await session.EditPageMarkerAsync( buffer, caret, caret, new( "ii", "new-page" ) ).ConfigureAwait( false );
                 Check( result.Text.Contains( "href='#new-page'", StringComparison.Ordinal ) );
                 Check( other.Draft.Contains( "../book.xhtml?x=1&amp;y=2#new-page", StringComparison.Ordinal ) );
                 Check( other.Draft.Contains( "https://example.org/book.xhtml#old-page", StringComparison.Ordinal ) );
                 var navigation = session.Project.After!.GetResourceSource( "navigation.xml" );
                 Check( XDocument.Parse( navigation ).Descendants().Attributes().Count( attribute => attribute.Value == "book.xhtml#new-page" ) == 2 );
-                var reloaded = await Book.LoadBytesAsync( "pages.epub", await session.Project.After.ExportBytesAsync().ConfigureAwait(false) ).ConfigureAwait(false);
+                var reloaded = await Book.LoadBytesAsync( "pages.epub", await session.Project.After.ExportBytesAsync().ConfigureAwait( false ) ).ConfigureAwait( false );
                 Check( reloaded.GetDocumentSource( buffer.Path ) == result.Text && reloaded.GetResourceSource( "navigation.xml" ) == navigation );
                 Check( baseline.Where( entry => entry.Key != buffer.Path && entry.Key != other.Path && entry.Key != "navigation.xml" ).All( entry => reloaded.Resources[ entry.Key ].SequenceEqual( entry.Value ) ) );
-                await session.UndoAsync().ConfigureAwait(false);
+                await session.UndoAsync().ConfigureAwait( false );
                 Check( buffer.Draft == before && other.Draft == otherDraft );
                 Check( session.Project.After!.Resources[ "navigation.xml" ].SequenceEqual( baseline[ "navigation.xml" ] ) );
-                await session.UndoAsync().ConfigureAwait(false);
+                await session.UndoAsync().ConfigureAwait( false );
                 Check( other.Draft != otherDraft );
-                await session.RedoAsync().ConfigureAwait(false);
-                await session.RedoAsync().ConfigureAwait(false);
+                await session.RedoAsync().ConfigureAwait( false );
+                await session.RedoAsync().ConfigureAwait( false );
                 Check( buffer.Draft == result.Text && other.Draft.Contains( "#new-page", StringComparison.Ordinal ) );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "Page marker editing rejects duplicate and invalid IDs empty labels partial entities incompatible carets and restricted profiles",
             () =>
@@ -105,18 +105,18 @@ internal sealed partial class CoreSuite
                     AllowedAttributes = ValidationProfile.Set( [] )
                 } ) );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "Invalid other drafts and ambiguous base URI references leave page edits book resources and history unchanged",
             async () =>
             {
                 foreach ( var scenario in new[] { "draft", "base" } )
                 {
-                    var session = await NoteSession( "<p>word<span id='page-old' role='doc-pagebreak' aria-label='1'></span>end</p>" ).ConfigureAwait(false);
+                    var session = await NoteSession( "<p>word<span id='page-old' role='doc-pagebreak' aria-label='1'></span>end</p>" ).ConfigureAwait( false );
                     var book = session.Project.After!;
                     if ( scenario == "base" )
                     {
-                        await book.ReplaceDocumentSourceAsync( "chapters/next.xhtml", NoteSource( "<p xml:base='../'><a href='book.xhtml#page-old'>Go</a></p>" ) ).ConfigureAwait(false);
+                        await book.ReplaceDocumentSourceAsync( "chapters/next.xhtml", NoteSource( "<p xml:base='../'><a href='book.xhtml#page-old'>Go</a></p>" ) ).ConfigureAwait( false );
                     }
                     var buffer = session.Open( BookSide.Revision, "book.xhtml" );
                     var other = session.Open( BookSide.Revision, "chapters/next.xhtml" );
@@ -130,7 +130,7 @@ internal sealed partial class CoreSuite
                     var rejected = false;
                     try
                     {
-                        await session.EditPageMarkerAsync( buffer, caret, caret, new( "2", "page-new" ) ).ConfigureAwait(false);
+                        await session.EditPageMarkerAsync( buffer, caret, caret, new( "2", "page-new" ) ).ConfigureAwait( false );
                     }
                     catch ( Exception error ) when ( error is InvalidDataException or BookOperationRefusedException )
                     {
@@ -139,6 +139,6 @@ internal sealed partial class CoreSuite
                     Check( rejected && ReferenceEquals( book, session.Project.After ) && session.HistoryCount == count );
                     Check( baseline.All( entry => book.Resources[ entry.Key ] == entry.Value ) );
                 }
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
     }
 }

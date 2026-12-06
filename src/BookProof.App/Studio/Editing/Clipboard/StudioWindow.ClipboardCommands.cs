@@ -40,7 +40,7 @@ public sealed partial class StudioWindow
             return;
         if ( CurrentDesignRange is { } range && ActiveBuffer is { } buffer )
         {
-            await CopyDesignRangeAsync( buffer, range, cut ).ConfigureAwait(false);
+            await CopyDesignRangeAsync( buffer, range, cut );
             return;
         }
         switch ( SelectedTextControl() )

@@ -17,7 +17,7 @@ internal sealed class EventWork( Action<Exception> report )
     {
         try
         {
-            await work().ConfigureAwait(false);
+            await work();
         }
         catch ( Exception error )
         {

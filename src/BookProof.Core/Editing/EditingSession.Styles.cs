@@ -116,7 +116,7 @@ public sealed partial class EditingSession
     public async Task<int> ImportStylesAsync( IReadOnlyList<( StyleImportEntry Entry, StyleImportAction Action )> mapping, CancellationToken ct = default )
     {
         var saved = 0;
-        await StyleTransactionAsync( book => saved = StyleLibraryImport.Apply( book, mapping ), ct ).ConfigureAwait(false);
+        await StyleTransactionAsync( book => saved = StyleLibraryImport.Apply( book, mapping ), ct ).ConfigureAwait( false );
         return saved;
     }
 

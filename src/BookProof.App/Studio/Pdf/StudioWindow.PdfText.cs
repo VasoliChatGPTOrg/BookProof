@@ -29,7 +29,7 @@ public sealed partial class StudioWindow
         using var lifetime = operation;
         try
         {
-            var text = await Task.Run( () => PdfTextReader.Read( pdf, operation.Token ), operation.Token ).ConfigureAwait(false);
+            var text = await Task.Run( () => PdfTextReader.Read( pdf, operation.Token ), operation.Token );
             if ( !operation.IsCurrent || _closed || pdf != Session.Project.PdfContent )
                 return;
             _pdfText = text;

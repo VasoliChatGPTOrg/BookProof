@@ -65,7 +65,7 @@ public sealed partial class StudioWindow
         var session = Session;
         var version = session.ChangeVersion;
         var buffer = ActiveDraftBuffer;
-        var choice = await Dialogs.HistoryAsync( this, session.CaptureHistory( buffer ) ).ConfigureAwait(false);
+        var choice = await Dialogs.HistoryAsync( this, session.CaptureHistory( buffer ) );
         if ( choice is null )
             return;
         if ( _closed || !ReferenceEquals( Session, session ) || session.ChangeVersion != version || !ReferenceEquals( ActiveDraftBuffer, buffer ) )
@@ -73,6 +73,6 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.HistoryContextChanged;
             return;
         }
-        await UndoOrRedoAsync( choice == HistoryDirection.Redo ).ConfigureAwait(false);
+        await UndoOrRedoAsync( choice == HistoryDirection.Redo );
     }
 }

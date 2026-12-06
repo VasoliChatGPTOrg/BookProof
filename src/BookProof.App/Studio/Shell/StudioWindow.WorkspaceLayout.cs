@@ -134,7 +134,7 @@ public sealed partial class StudioWindow
             return;
         e.Handled = true;
         FloatingToolCommandTask = ExecuteAsync( id );
-        await FloatingToolCommandTask.ConfigureAwait(false);
+        await FloatingToolCommandTask;
     }
 
     private bool ToolPaneSelected( string id ) => ToolDock?.IsSelected( id ) ?? ( id == FindPane && SelectedPane( _document.Tools ) == FindPane );
@@ -229,7 +229,7 @@ public sealed partial class StudioWindow
         if ( id == CorrectionPane && action != "hide" && State.Mode != WorkMode.Compare )
         {
             SetWorkMode( WorkMode.Compare );
-            await RefreshLiveAsync().ConfigureAwait(false);
+            await RefreshLiveAsync();
         }
         CaptureWorkspaceReading();
         switch ( action )
@@ -580,7 +580,7 @@ public sealed partial class StudioWindow
         var kind = LayoutTarget( command, current );
         var custom = command != "layout-reset" && State.LayoutPresets.TryGetValue( kind, out _ );
         var preset = custom ? WorkspaceLayouts.Normalize( State.LayoutPresets[ kind ], kind ) : WorkspaceLayouts.Default( kind );
-        await ApplyLayoutPresetAsync( kind, preset ).ConfigureAwait(false);
+        await ApplyLayoutPresetAsync( kind, preset );
         GlobalStatus.Text = command == "layout-reset" ? UiText.Format( UiText.DefaultLayoutRestoredSavedSlotsRetained, LayoutTitle( kind ) ) : UiText.Format( UiText.LayoutLoadedDraftsAndReadingPositionsRetained, LayoutTitle( kind ), custom ? UiText.SavedLayoutSuffix : UiText.DefaultLayoutSuffix );
     }
 
@@ -592,7 +592,7 @@ public sealed partial class StudioWindow
             ApplyLayoutPanels( kind, preset );
             ApplyLayoutSources( preset );
             _focusRestoredDocument = true;
-            await RefreshLiveAsync( false ).ConfigureAwait(false);
+            await RefreshLiveAsync( false );
             ApplyToolLayout( preset.Tools );
             ToolDock?.RestoreProjectSelections( preset.Docking );
             RestoreDockReading();
@@ -765,7 +765,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "paper-theme", async () =>
         {
             State.DarkPaper = !State.DarkPaper;
-            await RefreshLiveAsync().ConfigureAwait(false);
+            await RefreshLiveAsync();
             GlobalStatus.Text = State.DarkPaper ? UiText.DarkDocumentPaper : UiText.LightDocumentPaper;
         } );
     }
@@ -785,9 +785,9 @@ public sealed partial class StudioWindow
     /// </summary>
     private async Task StartComparisonAsync()
     {
-        if ( await ComparisonSourcesReadyAsync().ConfigureAwait(false) )
+        if ( await ComparisonSourcesReadyAsync() )
         {
-            await SwitchWorkModeAsync( WorkMode.Compare ).ConfigureAwait(false);
+            await SwitchWorkModeAsync( WorkMode.Compare );
         }
     }
 
@@ -796,7 +796,7 @@ public sealed partial class StudioWindow
     {
         if ( Session.Project.After is null || Session.Project.Before is not null || !Session.Project.PdfContent.IsDefault )
             return true;
-        await ChooseBookSourceAsync( BookSide.Original ).ConfigureAwait(false);
+        await ChooseBookSourceAsync( BookSide.Original );
         if ( _closed )
             return false;
         if ( Session.Project.Before is null )
@@ -817,7 +817,7 @@ public sealed partial class StudioWindow
         }
 
         SetWorkMode( mode );
-        await RefreshLiveAsync().ConfigureAwait(false);
+        await RefreshLiveAsync();
     }
 
     private void RegisterDocumentTabCommands()
@@ -830,7 +830,7 @@ public sealed partial class StudioWindow
         {
             if ( !PdfFocused && State.ActivePath is { } moving )
             {
-                await MoveDocumentTabAsync( new( State.ActiveSide, moving ), id == "move-tab-left" ? - 1 : 1 ).ConfigureAwait(false);
+                await MoveDocumentTabAsync( new( State.ActiveSide, moving ), id == "move-tab-left" ? - 1 : 1 );
             }
         },
             _ => HasActiveBookTab ? null : UiText.SelectAnOpenBookDocumentToReorder );
@@ -839,7 +839,7 @@ public sealed partial class StudioWindow
         {
             if ( !PdfFocused && State.ActivePath is { } closing )
             {
-                await CloseDocumentTabAsync( new( State.ActiveSide, closing ) ).ConfigureAwait(false);
+                await CloseDocumentTabAsync( new( State.ActiveSide, closing ) );
             }
         },
             () => HasActiveBookTab ? null : UiText.SelectAnOpenBookDocumentToClose );
@@ -855,7 +855,7 @@ public sealed partial class StudioWindow
         {
             if ( ToolDock is not null )
             {
-                await ChangeToolDockAsync( "hide", "inspector" ).ConfigureAwait(false);
+                await ChangeToolDockAsync( "hide", "inspector" );
             }
             else
             {
@@ -875,7 +875,7 @@ public sealed partial class StudioWindow
             var parts = id.Split( ':', 3 );
             if ( parts.Length == 3 && ToolDock?.PaneIds.Contains( parts[ 2 ] ) == true )
             {
-                await ChangeToolDockAsync( parts[ 1 ], parts[ 2 ] ).ConfigureAwait(false);
+                await ChangeToolDockAsync( parts[ 1 ], parts[ 2 ] );
             }
         },
             () => ToolDock is null || _closingDocument.Suppressed ? UiText.WaitForTheCurrentToolOrDocumentOperation : null );

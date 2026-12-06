@@ -13,7 +13,7 @@ internal sealed partial class CoreSuite
                 var rules = typeof( InspectionRow ).Assembly.GetType( "Vipl.BookProof.Core.InspectionRule", throwOnError: true )!;
                 Check( Enum.GetNames( rules ).All( rule => ErrorText.Resources.GetString( "InspectionRule" + rule, CultureInfo.InvariantCulture ) is { Length: > 0 } ) );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         await Test( "Design source mapping gives parser-implied paragraphs no source range and keeps their neighbors mapped",
             async () =>
             {
@@ -37,18 +37,18 @@ internal sealed partial class CoreSuite
                        && model.LocationAtSource( BookSide.Revision, "book.xhtml", omega + 3 ) is { ElementId: "after", TextOffset: 3 },
                     "The paragraphs around the implied one lost their source ranges" );
 
-                using var map = new NavigationMap( NavigationInput.Capture( await StrayEndTagBook().ConfigureAwait(false), [] ), NavigationInput.Capture( await StrayEndTagBook().ConfigureAwait(false), [] ) );
+                using var map = new NavigationMap( NavigationInput.Capture( await StrayEndTagBook().ConfigureAwait( false ), [] ), NavigationInput.Capture( await StrayEndTagBook().ConfigureAwait( false ), [] ) );
                 Check( map.Map( new( BookSide.Original, "book.xhtml", "after", 2 ), BookSide.Revision )?.Location is { Path: "book.xhtml", ElementId: "after", TextOffset: 2 },
                     "Navigation did not map across documents with an implied paragraph" );
                 return;
 
                 async Task<Book> StrayEndTagBook()
                 {
-                    var book = await Sample( "revision.epub" ).ConfigureAwait(false);
-                    await book.ReplaceDocumentSourceAsync( "book.xhtml", source ).ConfigureAwait(false);
+                    var book = await Sample( "revision.epub" ).ConfigureAwait( false );
+                    await book.ReplaceDocumentSourceAsync( "book.xhtml", source ).ConfigureAwait( false );
                     return book;
                 }
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         // Introduced by 7230f37a "Centralize markup policies, error resources and theme geometry" (no issue cited): shared
         // markup policies keep distinct structural, Design projection and completion boundaries.
         await Test( "Shared markup policies retain distinct structural Design projection and completion boundaries",
@@ -76,7 +76,7 @@ internal sealed partial class CoreSuite
                 {
                 }
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Introduced by 7230f37a "Centralize markup policies, error resources and theme geometry" (no issue cited): domain
         // errors come from neutral resources with culture fallback, valid templates and preserved parameters.
@@ -123,6 +123,6 @@ internal sealed partial class CoreSuite
                     CultureInfo.CurrentUICulture = previous;
                 }
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
     }
 }

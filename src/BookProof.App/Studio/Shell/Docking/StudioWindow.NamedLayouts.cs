@@ -27,7 +27,7 @@ public sealed partial class StudioWindow
     private async Task SaveLayoutAsAsync()
     {
         var layouts = SavedLayouts();
-        if ( await Dialogs.LayoutNameAsync( this, new( layouts, BuiltInLayoutNames() ) ).ConfigureAwait(false) is not { Length: > 0 } name || _closed )
+        if ( await Dialogs.LayoutNameAsync( this, new( layouts, BuiltInLayoutNames() ) ) is not { Length: > 0 } name || _closed )
             return;
         if ( NamedLayouts.Check( layouts, BuiltInLayoutNames(), name ) is not ( LayoutNameProblem.None or LayoutNameProblem.Taken ) )
         {
@@ -57,14 +57,14 @@ public sealed partial class StudioWindow
         CaptureWorkspaceReading();
         CancelSynchronization();
         ActiveSourceCompletion?.Close();
-        await ApplyLayoutPresetAsync( layout.Kind, WorkspaceLayouts.Normalize( layout.Preset, layout.Kind ) ).ConfigureAwait(false);
+        await ApplyLayoutPresetAsync( layout.Kind, WorkspaceLayouts.Normalize( layout.Preset, layout.Kind ) );
         GlobalStatus.Text = UiText.Format( UiText.NamedLayoutLoaded, layout.Name );
     }
 
     private async Task ManageLayoutsAsync()
     {
         var layouts = SavedLayouts();
-        if ( await Dialogs.ManageLayoutsAsync( this, new( layouts, BuiltInLayoutNames() ), LayoutTitle ).ConfigureAwait(false) is not { } edited || _closed )
+        if ( await Dialogs.ManageLayoutsAsync( this, new( layouts, BuiltInLayoutNames() ), LayoutTitle ) is not { } edited || _closed )
             return;
         var kept = NamedLayouts.Normalize( edited, BuiltInLayoutNames() );
         GlobalStatus.Text = _runtime.NamedLayouts.Write( kept ) ? UiText.Format( UiText.SavedLayoutsUpdated, kept.Length ) : UiText.LayoutCouldNotBeStored;

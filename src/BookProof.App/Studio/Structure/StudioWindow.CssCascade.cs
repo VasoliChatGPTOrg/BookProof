@@ -67,7 +67,7 @@ public sealed partial class StudioWindow
             await OpenExplorerLocationAsync( new DocumentLocation( side, declaration.Origin )
             {
                 SourceOffset = declaration.Offset
-            } ).ConfigureAwait(false);
+            } );
         }
         catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
         {

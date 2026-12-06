@@ -123,7 +123,7 @@ internal sealed partial class GuiSuite
                         var input = NavigationBook();
                         EditPackage( input, ( package, _ ) => package.Descendants().First( e => e.Name.LocalName == "title" ).Value = title );
                         AddSpineDocument( input, "long-chrome", path, "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Long path</title></head><body><p>Keep this draft intact.</p></body></html>" );
-                        return await Book.LoadBytesAsync( name, await input.ExportBytesAsync().ConfigureAwait(false) ).ConfigureAwait(false);
+                        return await Book.LoadBytesAsync( name, await input.ExportBytesAsync() );
                     } ).GetAwaiter().GetResult();
             var studio = OpenBooks( Task.Run( () => Book.LoadBytesAsync( "original-" + name, book.OriginalContent.ToArray() ) ).GetAwaiter().GetResult(), book, "edit" );
             Execute( studio, "mode-edit" );
@@ -580,7 +580,7 @@ internal sealed partial class GuiSuite
         {
             var book = Sample( "revision.epub" );
             AddSpineDocument( book, "second", "second.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Second</title></head><body><h1>Second chapter</h1><p>Independent source.</p></body></html>" );
-            book = Task.Run( async () => await Book.LoadBytesAsync( book.Name, await book.ExportBytesAsync().ConfigureAwait(false) ).ConfigureAwait(false) ).GetAwaiter().GetResult();
+            book = Task.Run( async () => await Book.LoadBytesAsync( book.Name, await book.ExportBytesAsync() ) ).GetAwaiter().GetResult();
             var studio = OpenRevision( book );
             Execute( studio, "continuous", "entire-epub" );
             Check( studio.Session.Buffers.Any( b => b.Path == "book.xhtml" ) && studio.Session.Buffers.Any( b => b.Path == "second.xhtml" ) );

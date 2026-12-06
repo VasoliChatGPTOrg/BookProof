@@ -9,10 +9,10 @@ public sealed partial class StudioWindow
     {
         var input = context.Selection;
         var resumeEditing = !ContentUsesCode && _activeText?.IsKeyboardFocusWithin == true;
-        var language = await DescribeContentAsync( input, work, SourceTypography.LanguageAt ).ConfigureAwait(false);
+        var language = await DescribeContentAsync( input, work, SourceTypography.LanguageAt );
         if ( !Current() )
             return;
-        var preview = await Dialogs.TypographyAsync( this, new( input.Source.Text, input.Range.Anchor, input.Range.Active, language, State.TypographyCorrections ) ).ConfigureAwait(false);
+        var preview = await Dialogs.TypographyAsync( this, new( input.Source.Text, input.Range.Anchor, input.Range.Active, language, State.TypographyCorrections ) );
         if ( preview is null )
             return;
         if ( !Current() )
@@ -25,7 +25,7 @@ public sealed partial class StudioWindow
             throw new InvalidDataException( UiText.TypographyPreviewDoesNotMatchDraft );
         }
         var applied = await TransformContentAsync( input, ( _, anchor, active, _ ) => preview.Result( anchor, active ),
-            UiText.Format( UiText.TypographyApplied, preview.Changes.Length ), Current ).ConfigureAwait(false);
+            UiText.Format( UiText.TypographyApplied, preview.Changes.Length ), Current );
         if ( applied && OwnsSource( input.Source ) )
         {
             State.TypographyCorrections = preview.Options;
@@ -53,7 +53,7 @@ public sealed partial class StudioWindow
                 var range = ContentTextRange( input );
                 return SourceCharacters.Insert( source, range.Anchor, range.Active, character, ct );
             },
-            command == "insert-nbsp" ? UiText.NonbreakingSpaceInserted : UiText.SoftHyphenInserted ).ConfigureAwait(false);
+            command == "insert-nbsp" ? UiText.NonbreakingSpaceInserted : UiText.SoftHyphenInserted );
         if ( applied && resumeEditing && OwnsSource( input.Source ) )
         {
             ResumeContentParagraph( input.Source.Buffer );
@@ -93,7 +93,7 @@ public sealed partial class StudioWindow
     private Task WrapInQuotationMarksAsync() => RunContentDialogAsync( "quote-pairs",
         async ( context, work ) =>
     {
-        if ( await new TextChoiceDialog( UiText.RibbonQuotes, QuotationChoices(), UiText.Insert ).ShowDialog<string?>( this ).ConfigureAwait(false) is not { } chosen )
+        if ( await new TextChoiceDialog( UiText.RibbonQuotes, QuotationChoices(), UiText.Insert ).ShowDialog<string?>( this ) is not { } chosen )
             return;
         if ( !Current() )
         {
@@ -106,7 +106,7 @@ public sealed partial class StudioWindow
         await TransformContentAsync( input,
             ( source, _, _, ct ) => SourceQuotes.Wrap( source, range.Anchor, range.Active, pair, ct ),
             UiText.QuotationMarksInserted,
-            Current ).ConfigureAwait(false);
+            Current );
         return;
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
@@ -114,7 +114,7 @@ public sealed partial class StudioWindow
     private Task InsertCharacterAsync( string command, Func<StudioDialog> createDialog ) => RunContentDialogAsync( command,
         async ( context, work ) =>
     {
-        if ( await createDialog().ShowDialog<string?>( this ).ConfigureAwait(false) is not { } character )
+        if ( await createDialog().ShowDialog<string?>( this ) is not { } character )
             return;
         if ( !Current() )
         {
@@ -126,7 +126,7 @@ public sealed partial class StudioWindow
         await TransformContentAsync( input,
             ( source, _, _, ct ) => SourcePaste.Apply( source, range.Anchor, range.Active, new( character, null ), PasteMode.MatchTargetStyle, context.Profile, ct ),
             UiText.CharacterInserted,
-            Current ).ConfigureAwait(false);
+            Current );
         return;
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
@@ -154,10 +154,10 @@ public sealed partial class StudioWindow
         RunContentDialogAsync( command,
             async ( context, work ) =>
         {
-            var choices = await Task.Run( () => plan( context.Selection, work.Token ), work.Token ).ConfigureAwait(false);
+            var choices = await Task.Run( () => plan( context.Selection, work.Token ), work.Token );
             if ( !Current() )
                 return;
-            var result = await new TextTransformDialog( title, choices, selectOccurrences ).ShowDialog<SourceCleanupPreview?>( this ).ConfigureAwait(false);
+            var result = await new TextTransformDialog( title, choices, selectOccurrences ).ShowDialog<SourceCleanupPreview?>( this );
             if ( result is null )
                 return;
             if ( !Current() )
@@ -168,7 +168,7 @@ public sealed partial class StudioWindow
             await TransformContentAsync( context.Selection,
                 ( _, anchor, active, _ ) => new( result.After, result.MapOffset( anchor ), result.MapOffset( active ) ),
                 UiText.Format( UiText.TypographyApplied, result.Changes.Count ),
-                Current ).ConfigureAwait(false);
+                Current );
             return;
             bool Current() => work.IsCurrent && CurrentContentDialog( context );
         } );
@@ -220,15 +220,15 @@ public sealed partial class StudioWindow
     {
         var input = context.Selection;
         var ( start, end, scope ) = ReviewTextScope( input );
-        var findings = await Task.Run( () => inspect( input.Source.Text, start, end, work.Token ), work.Token ).ConfigureAwait(false);
+        var findings = await Task.Run( () => inspect( input.Source.Text, start, end, work.Token ), work.Token );
         if ( !Current() )
             return;
-        if ( await createDialog( findings, scope ).ShowDialog<SourceTextRange?>( this ).ConfigureAwait(false) is { } target && Current() )
+        if ( await createDialog( findings, scope ).ShowDialog<SourceTextRange?>( this ) is { } target && Current() )
         {
             await OpenExplorerLocationAsync( new DocumentLocation( input.Source.Buffer.Side, input.Source.Buffer.Path )
             {
                 SourceOffset = target.Offset
-            } ).ConfigureAwait(false);
+            } );
         }
 
         return;

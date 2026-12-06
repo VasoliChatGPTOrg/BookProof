@@ -73,8 +73,8 @@ public sealed partial class StudioWindow
             () => project.PdfContent.IsDefault
                 ? RefreshLiveAsync()
                 : LoadLivePdfContentAsync( project.PdfContent, project.PdfName ?? "source.pdf", preserveMapping: true, markDirty: false, sourcePath: pdfSource ),
-            UpdateFileCommands ).ConfigureAwait(false);
+            UpdateFileCommands );
         GlobalStatus.Text = UiText.Format( UiText.InterfaceLanguageApplied, language );
-        await WriteRecoveryVersionAsync().ConfigureAwait(false);
+        await WriteRecoveryVersionAsync();
     }
 }

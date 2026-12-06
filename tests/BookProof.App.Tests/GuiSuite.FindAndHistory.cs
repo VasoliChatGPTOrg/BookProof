@@ -413,7 +413,8 @@ internal sealed partial class GuiSuite
             Check( source.Text == buffer.Draft && buffer.Draft.Contains( "Design edit" ) && buffer.CanUndo && source.Document.UndoStack.SizeLimit == 0 && !edit.IsUndoEnabled );
             KeyStroke( studio, Key.Z, CommandKey, PhysicalKey.Z, "z" );
             Check( buffer.Draft.Contains( "Code edit" ) && !buffer.Draft.Contains( "Design edit" ) && buffer.CanRedo );
-            Check( studio.EditorHost.GetVisualDescendants().OfType<TextBox>().Any( t => t is { IsVisible: true, IsKeyboardFocusWithin: true } && t.Text!.Contains( "Code edit" ) ), "Undo lost the Design typing focus" );
+            Check( studio.EditorHost.GetVisualDescendants().OfType<TextBox>().Any( t => t is { IsVisible: true, IsKeyboardFocusWithin: true } && t.Text!.Contains( "Code edit" ) ),
+                "Undo lost the Design typing focus" );
             KeyStroke( studio, Key.Z, CommandKey | RawInputModifiers.Shift, PhysicalKey.Z, "z" );
             Check( buffer.Draft.Contains( "Design edit" ) );
             Execute( studio, "view-code", "view-design", "view-split" );

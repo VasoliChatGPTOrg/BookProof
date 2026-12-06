@@ -26,7 +26,7 @@ public sealed partial class StudioWindow
         var current = _sourceScope ?? CurrentSourceScope;
         var dialog = new TextChoiceDialog( UiText.RibbonSourceOperationScope,
             [ options.Single( option => option.Value == current ), .. options.Where( option => option.Value != current ) ], UiText.Apply );
-        if ( await dialog.ShowDialog<string?>( this ).ConfigureAwait(false) is { } choice && !CommandRefused( "source-scope" ) )
+        if ( await dialog.ShowDialog<string?>( this ) is { } choice && !CommandRefused( "source-scope" ) )
         {
             SetSourceScope( choice );
         }
@@ -57,25 +57,25 @@ public sealed partial class StudioWindow
         }
         var files = CaptureRevisionTextSources( input.Source.Book, scope == WholeBookSourceScope ? null : input.Source.Buffer.Path );
         var format = clean ? null : State.ViewFor( input.Source.Buffer.Side, input.Source.Buffer.Path ).SourceFormat;
-        var options = clean ? await new ScopedSourceCleanupOptionsDialog().ShowDialog<SourceCleanupOptions?>( this ).ConfigureAwait(false) : null;
+        var options = clean ? await new ScopedSourceCleanupOptionsDialog().ShowDialog<SourceCleanupOptions?>( this ) : null;
         if ( clean && options is null || !Current() )
             return;
-        var previews = await Task.Run( () => files.Select( file => Preview( file.Path, file.Text ) ).ToArray(), work.Token ).ConfigureAwait(false);
+        var previews = await Task.Run( () => files.Select( file => Preview( file.Path, file.Text ) ).ToArray(), work.Token );
         if ( !Current() )
             return;
         var changes = previews.Where( file => file.Before != file.After ).ToArray();
         var report = format is null ? null : UiText.Format( UiText.SourceFormattingLongLines,
             previews.Sum( change => SourceFormatting.CountLongLines( change.After, format ) ), format.Width );
         var preview = new ScopedSourcePreviewDialog( title, SourceScopes.Single( option => option.Value == scope ).Caption, changes, report );
-        if ( await preview.ShowDialog<bool>( this ).ConfigureAwait(false) != true )
+        if ( await preview.ShowDialog<bool>( this ) != true )
             return;
         if ( !Current() )
         {
             GlobalStatus.Text = UiText.SourceContextChangedWhileTheCleanupPreviewWasOpen;
             return;
         }
-        await session.ApplySourceTransformationsAsync( changes, work.Token ).ConfigureAwait(false);
-        await RefreshLiveAsync( false ).ConfigureAwait(false);
+        await session.ApplySourceTransformationsAsync( changes, work.Token );
+        await RefreshLiveAsync( false );
         return;
 
         bool Current() => work.IsCurrent && !_closed && scope == _sourceScope && CurrentContentDialog( context );

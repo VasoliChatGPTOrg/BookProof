@@ -51,8 +51,8 @@ internal sealed partial class CoreSuite
             {
                 var folder = Directory.CreateTempSubdirectory( "bookproof-workspace" ).FullName;
                 var path = Path.Combine( folder, "desk.bpworkspace" );
-                await CustomWorkspaceFile.WriteAsync( DeskWorkspace(), path, [] ).ConfigureAwait(false);
-                var json = await File.ReadAllTextAsync( path ).ConfigureAwait(false);
+                await CustomWorkspaceFile.WriteAsync( DeskWorkspace(), path, [] ).ConfigureAwait( false );
+                var json = await File.ReadAllTextAsync( path ).ConfigureAwait( false );
                 var read = CustomWorkspaceFile.Parse( json, Known );
                 var workspace = read.Workspace;
                 Check( !read.Migrated && read.Unresolved.SequenceEqual( [ "future-command" ] ), "The unknown command was not reported: " + string.Join( ", ", read.Unresolved ) );
@@ -80,7 +80,7 @@ internal sealed partial class CoreSuite
                 Check( migrated is { Migrated: true, Unresolved.Length: 0, Workspace: { Name: "Wide compare", Base: WorkspaceKind.Compare, Layout: WorkspaceLayoutKind.Compare, Preset.InspectorPinned: true } }
                        && migrated.Workspace.Tabs.SequenceEqual( WorkspaceCatalog.For( WorkspaceKind.Compare ).Tabs ) && migrated.Workspace.InitialTab == nameof( StudioRibbonTab.Compare ),
                     "A saved layout was not migrated into a workspace over its built-in one" );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #432 (versioned custom workspace import and export): a malformed, oversized, foreign, newer or
         // contradictory workspace file is refused as a whole and names the reason. Issue #503 (TD-56): the reasons come
@@ -102,12 +102,12 @@ internal sealed partial class CoreSuite
                     InitialTab = nameof( StudioRibbonTab.Epub )
                 } ) == ErrorText.Format( ErrorText.WorkspaceInitialTabNotOffered, "Epub" ), "A workspace may open with a tab it only offers on request" );
                 Check( Checked( desk with
-                       {
-                           Ribbons = [ ribbon, ribbon with
+                {
+                    Ribbons = [ ribbon, ribbon with
                            {
                                Groups = []
                            } ]
-                       } ) == ErrorText.Format( ErrorText.WorkspaceDuplicateEntry, "my-tools" )
+                } ) == ErrorText.Format( ErrorText.WorkspaceDuplicateEntry, "my-tools" )
                        && Checked( desk with
                        {
                            Ribbons = [ ribbon with
@@ -132,9 +132,9 @@ internal sealed partial class CoreSuite
                        } ) == ErrorText.Format( ErrorText.WorkspaceDuplicateEntry, "paste" ),
                     "A duplicate ribbon, tab or placement inside one group was accepted" );
                 Check( Checked( desk with
-                       {
-                           Layout = WorkspaceLayoutKind.Compare
-                       } ) == ErrorText.WorkspaceLayoutDoesNotFit
+                {
+                    Layout = WorkspaceLayoutKind.Compare
+                } ) == ErrorText.WorkspaceLayoutDoesNotFit
                        && Checked( desk with
                        {
                            Name = " "
@@ -149,7 +149,7 @@ internal sealed partial class CoreSuite
                 return Task.CompletedTask;
                 string Read( string text ) => Refusal( () => CustomWorkspaceFile.Parse( text, Known ) );
                 string Checked( CustomWorkspace workspace ) => Refusal( () => CustomWorkspaces.Validate( workspace, Known ) );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await RibbonEditTest( "Ribbon edits add, place, resize, rename, move and remove entries of a workspace's own tabs without changing the definition they start from",
             start =>
@@ -187,7 +187,7 @@ internal sealed partial class CoreSuite
                 Check( hidden.Tabs.IsEmpty && hidden.InitialTab == "tab-1" && shown.Tabs.SequenceEqual( [ StudioRibbonTab.Epub ] ) && shown.Optional.IsEmpty
                        && CustomWorkspaces.Validate( shown, Known ).Unresolved.IsEmpty,
                     "Hiding and showing built-in tabs did not keep a valid definition" );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await RibbonEditTest( "Dragging a ribbon entry carries a placement to another group, a group to another tab and a tab to another place, and refuses a drop that would repeat a command",
             start =>
@@ -230,7 +230,7 @@ internal sealed partial class CoreSuite
                 static bool DropsRefused( CustomWorkspace workspace, params ( RibbonEntry From, RibbonEntry Onto )[] drops ) => drops.All( drop => CustomRibbonEditing.Drop( workspace, drop.From, drop.Onto ) is null );
 
                 string[] Placed( CustomWorkspace workspace, int tabIndex, int group ) => [ .. workspace.Ribbons[ tabIndex ].Groups[ group ].Commands.Select( placement => placement.Command ) ];
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #432 (versioned custom workspace import and export): an import replaces or keeps both workspaces on a
         // collision and a full list refuses it unchanged. Issue #503 (TD-56): the refusal comes from the suite's shared
@@ -272,6 +272,6 @@ internal sealed partial class CoreSuite
                     } ] ) is [ { Id: "desk-1" }, { Id: "desk-2", Name: "Second" } ],
                     "A stored list kept an invalid or duplicate workspace" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
     }
 }

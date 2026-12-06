@@ -19,7 +19,7 @@ internal sealed partial class CoreSuite
         // Issue #457 ("inherit or override output fields without changing canonical metadata"; "test ... metadata Unicode";
         // mockup help "Empty = inherit EPUB metadata"): each output field is the profile's where it states one, else the
         // book's; an override that is no language tag takes no part and is reported; the book keeps its metadata.
-        var withCover = await PrintMatterBook( PrintMatterMetadata, PrintMatterCover, "<h1>Prva glava</h1><p>" + PrintLatinParagraph + "</p>" ).ConfigureAwait(false);
+        var withCover = await PrintMatterBook( PrintMatterMetadata, PrintMatterCover, "<h1>Prva glava</h1><p>" + PrintLatinParagraph + "</p>" ).ConfigureAwait( false );
 
         await Test( "The output metadata of a print inherits each field from the book and takes a profile's override, Unicode included, without changing the book's metadata",
             () =>
@@ -28,10 +28,10 @@ internal sealed partial class CoreSuite
                 var canonical = withCover.Metadata.ToArray();
                 var inherited = PrintOutputMetadata.Read( PrintProfileStating(), metadata, "knjiga.epub" );
                 Check( inherited is
-                    {
-                        Title: "Štampa i „korice“", Author: "Петар Петровић, Ana Anić", Publisher: "Издавач д.о.о.", Language: "sr-Latn", Isbn: "9788652100001", Series: "Edicija", SeriesIndex: "3",
-                        Tags: "proza, ogled", PublicationDate: "2026-05-01", Producer: "", Description: "Opis — knjige.", LanguageNotValid: false, Overridden.IsEmpty: true
-                    },
+                {
+                    Title: "Štampa i „korice“", Author: "Петар Петровић, Ana Anić", Publisher: "Издавач д.о.о.", Language: "sr-Latn", Isbn: "9788652100001", Series: "Edicija", SeriesIndex: "3",
+                    Tags: "proza, ogled", PublicationDate: "2026-05-01", Producer: "", Description: "Opis — knjige.", LanguageNotValid: false, Overridden.IsEmpty: true
+                },
                     "The output metadata does not inherit the book's fields: " + inherited );
 
                 var overriding = PrintProfileStating( ( "metaTitle", "  Наслов за штампу  " ),
@@ -44,10 +44,10 @@ internal sealed partial class CoreSuite
                     ( "metaSeries", "" ) );
                 var stated = PrintOutputMetadata.Read( overriding, metadata, "knjiga.epub" );
                 Check( stated is
-                    {
-                        Title: "Наслов за штампу", Author: "Јован Јовановић Змај", Publisher: "Издавач д.о.о.", Language: "sr-Cyrl-RS", Isbn: "978-86-521-0000-1", Series: "Edicija", Tags: "штампа", Producer: "Štamparija",
-                        Description: "Опис „за“ штампу.", LanguageNotValid: false
-                    } && stated.Overridden.SequenceEqual( [ "metaTitle", "metaAuthor", "metaLanguage", "metaISBN", "metaTags", "metaProducer", "metaDescription" ] ),
+                {
+                    Title: "Наслов за штампу", Author: "Јован Јовановић Змај", Publisher: "Издавач д.о.о.", Language: "sr-Cyrl-RS", Isbn: "978-86-521-0000-1", Series: "Edicija", Tags: "штампа", Producer: "Štamparija",
+                    Description: "Опис „за“ штампу.", LanguageNotValid: false
+                } && stated.Overridden.SequenceEqual( [ "metaTitle", "metaAuthor", "metaLanguage", "metaISBN", "metaTags", "metaProducer", "metaDescription" ] ),
                     "The profile's overrides are not the output metadata, or an empty override did not inherit: " + stated );
 
                 var unreadable = PrintOutputMetadata.Read( PrintProfileStating( ( "metaLanguage", "srpski jezik!" ) ), metadata, "knjiga.epub" );
@@ -56,7 +56,7 @@ internal sealed partial class CoreSuite
                 Check( withCover.Metadata.SequenceEqual( canonical ) && withCover.Documents.All( document => !document.Dirty ) && PrintSettingsAreKnown( PrintOutputMetadata.SettingKeys )
                        && PrintSettingsAreKnown( PrintFrontMatter.SettingKeys ), "Reading the output metadata changed the book's metadata" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #457 ("use actual source/.../generated/omit cover"; "optional title/metadata page"; mockup: a generated title
         // page or an inserted metadata page holds the title and author, the metadata page also publisher, language, ISBN,
@@ -73,9 +73,9 @@ internal sealed partial class CoreSuite
                 }.Select( text => new PrintTitleLine( PrintTitleLineKind.Detail, text ) ) ];
 
                 Check( Matter() is { OmitsSourceCover: false, TitlePage.IsEmpty: true, ReplacementCoverNotUsed: false } && Matter( ( "coverMode", "source-existing" ) ) == PrintFrontMatter.None with
-                    {
-                        TitlePage = Matter().TitlePage
-                    },
+                {
+                    TitlePage = Matter().TitlePage
+                },
                     "A profile that states nothing does not print the book as it is" );
                 Check( Matter( ( "coverMode", "omit" ) ) is { OmitsSourceCover: true, TitlePage.IsEmpty: true }, "Omitting the cover generated a page" );
                 Check( Matter( ( "coverMode", "generated-title-page" ) ) is { OmitsSourceCover: true } generated && generated.TitlePage.SequenceEqual( title ), "A generated title page is not the title and the author in place of the cover" );
@@ -105,48 +105,48 @@ internal sealed partial class CoreSuite
                 return Task.CompletedTask;
 
                 PrintFrontMatter Matter( params ( string Key, object Value )[] values ) => PrintFrontMatter.Read( PrintProfileStating( values ), output );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "A print shows the book's cover page, a generated title page or neither as the profile says, puts the metadata page after the cover and carries the output metadata into the PDF",
             async () =>
             {
                 var before = ResourceBytes( withCover );
-                var source = PageTexts( ( await Print( withCover ).ConfigureAwait(false) ).Layout );
-                Check( source is [ { Length: 0 }, _, ..] && source[ 1 ].StartsWith( "Prva glava", StringComparison.Ordinal ), "The book's own cover page is not the first page of a print: " + string.Join( " | ", source ) );
+                var source = PageTexts( ( await Print( withCover ).ConfigureAwait( false ) ).Layout );
+                Check( source is [ { Length: 0 }, _, .. ] && source[ 1 ].StartsWith( "Prva glava", StringComparison.Ordinal ), "The book's own cover page is not the first page of a print: " + string.Join( " | ", source ) );
 
-                var omitted = PageTexts( ( await Print( withCover, ( "coverMode", "omit" ) ).ConfigureAwait(false) ).Layout );
+                var omitted = PageTexts( ( await Print( withCover, ( "coverMode", "omit" ) ).ConfigureAwait( false ) ).Layout );
                 Check( omitted.SequenceEqual( source[ 1 .. ] ), "Omitting the cover did not leave exactly the cover page out: " + string.Join( " | ", omitted ) );
 
-                var generated = PageTexts( ( await Print( withCover, ( "coverMode", "generated-title-page" ) ).ConfigureAwait(false) ).Layout );
+                var generated = PageTexts( ( await Print( withCover, ( "coverMode", "generated-title-page" ) ).ConfigureAwait( false ) ).Layout );
                 Check( generated.Length == source.Length && generated[ 0 ] == "Štampa i „korice“ Петар Петровић, Ana Anić" && generated[ 1 .. ].SequenceEqual( source[ 1 .. ] ),
                     "The generated title page did not take the place of the cover page: " + string.Join( " | ", generated ) );
 
-                var detailed = PageTexts( ( await Print( withCover, ( "metaPage", true ), ( "metaTitle", "Наслов за штампу" ) ).ConfigureAwait(false) ).Layout );
+                var detailed = PageTexts( ( await Print( withCover, ( "metaPage", true ), ( "metaTitle", "Наслов за штампу" ) ).ConfigureAwait( false ) ).Layout );
                 Check( detailed.Length == source.Length + 1 && detailed[ 0 ].Length == 0 && detailed[ 2 .. ].SequenceEqual( source[ 1 .. ] )
                        && detailed[ 1 ].StartsWith( "Наслов за штампу Петар Петровић, Ana Anić Издавач д.о.о. sr-Latn ISBN 9788652100001 Edicija, 3 Opis", StringComparison.Ordinal ),
                     "The metadata page does not follow the cover page with the output metadata: " + string.Join( " | ", detailed ) );
 
-                var coverless = await PrintMatterBook( PrintMatterMetadata, "<h1>Uvod</h1><p>Tekst uvoda.</p>", "<h1>Prva glava</h1><p>" + PrintLatinParagraph + "</p>" ).ConfigureAwait(false);
-                var plain = PageTexts( ( await Print( coverless ).ConfigureAwait(false) ).Layout );
-                Check( PageTexts( ( await Print( coverless, ( "coverMode", "omit" ) ).ConfigureAwait(false) ).Layout ).SequenceEqual( plain ), "A book without a cover page lost a document when the cover was omitted" );
-                var titled = PageTexts( ( await Print( coverless, ( "coverMode", "generated-title-page" ) ).ConfigureAwait(false) ).Layout );
+                var coverless = await PrintMatterBook( PrintMatterMetadata, "<h1>Uvod</h1><p>Tekst uvoda.</p>", "<h1>Prva glava</h1><p>" + PrintLatinParagraph + "</p>" ).ConfigureAwait( false );
+                var plain = PageTexts( ( await Print( coverless ).ConfigureAwait( false ) ).Layout );
+                Check( PageTexts( ( await Print( coverless, ( "coverMode", "omit" ) ).ConfigureAwait( false ) ).Layout ).SequenceEqual( plain ), "A book without a cover page lost a document when the cover was omitted" );
+                var titled = PageTexts( ( await Print( coverless, ( "coverMode", "generated-title-page" ) ).ConfigureAwait( false ) ).Layout );
                 Check( titled.Length == plain.Length + 1 && titled[ 0 ].StartsWith( "Štampa i „korice“", StringComparison.Ordinal ) && titled[ 1 .. ].SequenceEqual( plain ),
                     "A book without a cover page did not get its generated title page before the text" );
 
-                var limited = await Print( withCover, ( "coverFile", "korice.png" ), ( "metaLanguage", "nije jezik!" ) ).ConfigureAwait(false);
+                var limited = await Print( withCover, ( "coverFile", "korice.png" ), ( "metaLanguage", "nije jezik!" ) ).ConfigureAwait( false );
                 Check( limited.Layout.Findings.Where( finding => finding.Kind is PrintFindingKind.OutputLanguageNotValid or PrintFindingKind.ReplacementCoverNotUsed ).Select( finding => finding.Message )
                         .SequenceEqual( [ ErrorText.PrintOutputLanguageNotValid, ErrorText.PrintReplacementCoverNotUsed ] ) && PageTexts( limited.Layout ).SequenceEqual( source ),
                     "A replacement cover and an unreadable output language were not findings that leave the print as it is" );
 
-                var inherited = await Print( withCover ).ConfigureAwait(false);
-                var overridden = await Print( withCover, ( "metaTitle", "Output Title 457" ), ( "metaAuthor", "Output Author 457" ), ( "metaTags", "output-tag-457" ) ).ConfigureAwait(false);
+                var inherited = await Print( withCover ).ConfigureAwait( false );
+                var overridden = await Print( withCover, ( "metaTitle", "Output Title 457" ), ( "metaAuthor", "Output Author 457" ), ( "metaTags", "output-tag-457" ) ).ConfigureAwait( false );
                 Check( PrintPagesText( overridden.Layout ) == PrintPagesText( inherited.Layout ) && !overridden.Pdf.SequenceEqual( inherited.Pdf )
-                    && overridden.Pdf.SequenceEqual( ( await Print( withCover, ( "metaTitle", "Output Title 457" ), ( "metaAuthor", "Output Author 457" ), ( "metaTags", "output-tag-457" ) ).ConfigureAwait(false) ).Pdf ),
+                    && overridden.Pdf.SequenceEqual( ( await Print( withCover, ( "metaTitle", "Output Title 457" ), ( "metaAuthor", "Output Author 457" ), ( "metaTags", "output-tag-457" ) ).ConfigureAwait( false ) ).Pdf ),
                     "Output metadata changed the pages, did not change the PDF, or equal metadata gave different bytes" );
                 Check( PdfHoldsText( overridden.Pdf, "Output Title 457" ) && PdfHoldsText( overridden.Pdf, "Output Author 457" ) && PdfHoldsText( overridden.Pdf, "output-tag-457" )
                        && !PdfHoldsText( inherited.Pdf, "Output Title 457" ), "The PDF does not carry the overridden title, author and keywords" );
                 Check( SameResources( withCover, before ) && withCover.Documents.All( document => !document.Dirty ), "Printing with cover and metadata settings changed the book" );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         return;
 
         // Issue #457 ("preview cover and new pagination"; "test source cover, missing cover ... PDF metadata"; "preserve
@@ -180,12 +180,13 @@ internal sealed partial class CoreSuite
             + "<item id='prva' href='prva.xhtml' media-type='application/xhtml+xml'/><item id='glava' href='glava.xhtml' media-type='application/xhtml+xml'/></manifest>"
             + "<spine><itemref idref='prva'/><itemref idref='glava'/></spine></package>";
 
-        return await Book.LoadBytesAsync( "knjiga.epub", await EpubBytes( "OEBPS/content.opf", new Dictionary<string, string>
-        {
-            [ "OEBPS/content.opf" ] = package,
-            [ "OEBPS/prva.xhtml" ] = Document( firstBody ),
-            [ "OEBPS/glava.xhtml" ] = Document( chapterBody )
-        } ).ConfigureAwait(false) ).ConfigureAwait(false);
+        return await Book.LoadBytesAsync( "knjiga.epub",
+            await EpubBytes( "OEBPS/content.opf", new Dictionary<string, string>
+            {
+                [ "OEBPS/content.opf" ] = package,
+                [ "OEBPS/prva.xhtml" ] = Document( firstBody ),
+                [ "OEBPS/glava.xhtml" ] = Document( chapterBody )
+            } ).ConfigureAwait( false ) ).ConfigureAwait( false );
 
         static string Document( string body ) => "<?xml version='1.0' encoding='utf-8'?><html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Knjiga</title></head><body>" + body + "</body></html>";
     }

@@ -5,7 +5,7 @@ internal sealed partial class CoreSuite
     private async Task VocabularyCompletionChecks() => await Test( "Completion offers package, NCX, SVG and MathML names with the prefixes in scope, manifest IDs from the draft, local resources and epub:type terms",
         async () =>
         {
-            await Task.CompletedTask.ConfigureAwait(false);
+            await Task.CompletedTask.ConfigureAwait( false );
             var catalog = new SourceCompletionCatalog( Elements: [ "p", "span", "svg" ],
                 Attributes: [ "class", "id" ],
                 Classes: [],
@@ -65,5 +65,5 @@ internal sealed partial class CoreSuite
                 var mark = source.IndexOf( '|' );
                 return SourceCompletion.Suggest( catalog, source.Replace( "|", "" ), path, mark )?.Entries.Select( entry => entry.Text ).ToArray();
             }
-        } ).ConfigureAwait(false);
+        } ).ConfigureAwait( false );
 }

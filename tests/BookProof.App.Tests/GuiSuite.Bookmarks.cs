@@ -68,7 +68,7 @@ internal sealed partial class GuiSuite
 
         // Workspaces share the bookmarks and the reopened project keeps them with their names.
         Execute( studio, "workspace-reading" );
-        Check( studio.State.Bookmarks is [ { Label: "Key passage" }, _], "Changing the workspace changed the bookmarks" );
+        Check( studio.State.Bookmarks is [ { Label: "Key passage" }, _ ], "Changing the workspace changed the bookmarks" );
         ReopenProject( studio, "bookmark-states.bookproof" );
         Check( studio.State.Bookmarks.Count == 2 && studio.State.Bookmarks[ 0 ] == renamed, "The renamed bookmark did not survive reopening the project" );
         studio.CloseTestSession();

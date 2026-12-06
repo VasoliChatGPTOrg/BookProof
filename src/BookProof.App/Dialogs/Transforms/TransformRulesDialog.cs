@@ -19,7 +19,7 @@ internal sealed class TransformRulesDialog : OrderedRulesDialog<TextTransformRul
     private readonly ComboBox _kind;
 
     internal TransformRulesDialog( TransformRulesRequest request )
-        : base( request.Rules.Rules, request.Documents, async ( rules, ct ) => TextTransformSelection.All( await request.Preview( new( rules ), ct ).ConfigureAwait(false) ) )
+        : base( request.Rules.Rules, request.Documents, async ( rules, ct ) => TextTransformSelection.All( await request.Preview( new( rules ), ct ) ) )
     {
         _matchCase = Toggle( "TransformRuleMatchCase", UiText.TransformRuleMatchCase );
         _wholeWord = Toggle( "TransformRuleWholeWord", UiText.TransformRuleWholeWord );

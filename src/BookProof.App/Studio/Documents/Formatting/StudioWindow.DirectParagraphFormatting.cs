@@ -16,7 +16,7 @@ public sealed partial class StudioWindow
             var value = formatting.Values[ field.Property ];
             return new ParagraphFormatField( field.Property, field.Label, value.Value, value.Mixed );
         } ).ToImmutableArray();
-        var requested = await Dialogs.ParagraphFormattingAsync( this, new( formatting.Count, fields ) ).ConfigureAwait(false);
+        var requested = await Dialogs.ParagraphFormattingAsync( this, new( formatting.Count, fields ) );
         if ( requested is null || !work.IsCurrent )
             return;
         if ( !ParagraphDialogCurrent( context ) )
@@ -26,6 +26,6 @@ public sealed partial class StudioWindow
         }
 
         await ChangeParagraphsAsync( DirectParagraphCommand,
-            ( selected, indices ) => Session.ApplyParagraphPropertiesAsync( selected, indices, requested, work.Token ), UiText.DirectParagraphFormattingApplied ).ConfigureAwait(false);
+            ( selected, indices ) => Session.ApplyParagraphPropertiesAsync( selected, indices, requested, work.Token ), UiText.DirectParagraphFormattingApplied );
     } );
 }

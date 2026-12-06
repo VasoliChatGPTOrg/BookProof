@@ -12,7 +12,7 @@ public sealed partial class StudioWindow
     {
         try
         {
-            await _runtime.StyleOptimizer.QueueAsync( Session, ApplyDraftStyles ).ConfigureAwait(false);
+            await _runtime.StyleOptimizer.QueueAsync( Session, ApplyDraftStyles );
         }
         catch ( Exception error )
         {
@@ -71,7 +71,7 @@ public sealed partial class StudioWindow
         _runtime.StyleOptimizer.Reset();
         using ( _optimizingStyles.Enter() )
         {
-            var settings = await Dialogs.StyleOptimizationOptionsAsync( this, path is not null, selected ).ConfigureAwait(false);
+            var settings = await Dialogs.StyleOptimizationOptionsAsync( this, path is not null, selected );
             if ( settings is null || !work.IsCurrent || !StyleManagementCurrent( context ) )
                 return;
             if ( settings.Scope == StyleOptimizationScope.Selection && ( !selected || content is null || !CurrentContentSourceSelection( content ) ) )
@@ -84,11 +84,11 @@ public sealed partial class StudioWindow
             StyleOptimizationPreview preview;
             using ( Work.Begin( WorkKind.OptimizingStyles, UiText.OptimizationPreparing, _sourceEdits.Cancel ) )
             {
-                preview = await Session.PreviewStyleOptimizationAsync( request, work.Token ).ConfigureAwait(false);
+                preview = await Session.PreviewStyleOptimizationAsync( request, work.Token );
             }
             if ( !work.IsCurrent || !StyleManagementCurrent( context ) )
                 return;
-            var choice = await Dialogs.StyleOptimizationPreviewAsync( this, preview ).ConfigureAwait(false);
+            var choice = await Dialogs.StyleOptimizationPreviewAsync( this, preview );
             if ( choice is null || !work.IsCurrent )
                 return;
             if ( !StyleManagementCurrent( context ) || settings.Scope == StyleOptimizationScope.Selection && ( content is null || !CurrentContentSourceSelection( content ) ) )
@@ -97,10 +97,10 @@ public sealed partial class StudioWindow
                 return;
             }
             CaptureWorkspaceReading();
-            var files = await Session.ApplyStyleOptimizationAsync( preview, choice.SuggestionId, choice.Name, work.Token ).ConfigureAwait(false);
+            var files = await Session.ApplyStyleOptimizationAsync( preview, choice.SuggestionId, choice.Name, work.Token );
             if ( !work.IsCurrent || _closed || !ReferenceEquals( Session, context.Session ) )
                 return;
-            await CompleteStyleManagementAsync( context, UiText.Format( UiText.OptimizationApplied, files.Length ), captureLocations: false ).ConfigureAwait(false);
+            await CompleteStyleManagementAsync( context, UiText.Format( UiText.OptimizationApplied, files.Length ), captureLocations: false );
         }
     } );
 }

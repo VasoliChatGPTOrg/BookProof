@@ -10,7 +10,7 @@ internal sealed partial class CoreSuite
     private async Task PrintRunningChecks()
     {
         var filler = string.Concat( Enumerable.Range( 1, 30 ).Select( number => $"<p>Red {number}.</p>" ) );
-        var book = await PrintContentsBook( null, "<h1>Prva глава</h1>" + filler, "<h1>Druga glava</h1><p>Kraj.</p>" ).ConfigureAwait(false);
+        var book = await PrintContentsBook( null, "<h1>Prva глава</h1>" + filler, "<h1>Druga glava</h1><p>Kraj.</p>" ).ConfigureAwait( false );
 
         var title = "Štampa i „korice“";
 
@@ -42,7 +42,7 @@ internal sealed partial class CoreSuite
                     == "1: A & B: {page} <b>{script}</b> {Page} ~ " && PrintRunningMatter.UnknownTokens( "{author}: {title} <b>{script}</b> {Page} {script}" ).SequenceEqual( [ "{script}", "{Page}" ] ),
                     "A template was read as more than plain text and tokens, or its unknown names were not listed" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #459 ("Use real pagination", "first/odd/even and section variants", "test section breaks ... Unicode and
         // same PDF layout"): every page of the real layout carries its header and footer in the PDF, read back as text,
@@ -52,8 +52,8 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var before = ResourceBytes( book );
-                var bare = await PrintOnA6( book, PrintProfileStating( ( "header", "none" ), ( "footer", "none" ) ) ).ConfigureAwait(false);
-                var plain = await PrintOnA6( book, PrintProfileStating() ).ConfigureAwait(false);
+                var bare = await PrintOnA6( book, PrintProfileStating( ( "header", "none" ), ( "footer", "none" ) ) ).ConfigureAwait( false );
+                var plain = await PrintOnA6( book, PrintProfileStating() ).ConfigureAwait( false );
                 Check( plain.Layout.PageCount == 4 && PrintPagesText( plain.Layout ) == PrintPagesText( bare.Layout ) && bare.Layout.Pages.All( page => page.Running is { Label.Length: > 0, Header: "", Footer: "" } ),
                     "Running matter changed the pagination of the book, or a profile without it still carries some" );
                 Check( Carried( plain.Layout.Pages.Select( page => page.Running ) ) == string.Join( " | ", Enumerable.Range( 1, 4 ).Select( number => $"{number}: {title} ~ {number}" ) )
@@ -61,21 +61,21 @@ internal sealed partial class CoreSuite
                        && PdfPages( bare ).All( text => !text.Contains( title, StringComparison.Ordinal ) ),
                     "The default header and footer are not on every page of the PDF: " + string.Join( " || ", PdfPages( plain ) ) );
 
-                var sectioned = await PrintOnA6( book, PrintProfileStating( ( "header", "chapter-title" ), ( "footer", "custom" ), ( "skipNumber", 1m ), ( "frontRoman", true ), ( "numberStart", 10m ) ) ).ConfigureAwait(false);
+                var sectioned = await PrintOnA6( book, PrintProfileStating( ( "header", "chapter-title" ), ( "footer", "custom" ), ( "skipNumber", 1m ), ( "frontRoman", true ), ( "numberStart", 10m ) ) ).ConfigureAwait( false );
                 Check( Carried( sectioned.Layout.Pages.Select( page => page.Running ) ) == "i: Prva глава ~ i / 12 | 10: Prva глава ~ 10 / 12 | 11: Prva глава ~ 11 / 12 | 12: Druga glava ~ 12 / 12",
                     "The pages do not carry their section and the profile's numbering: " + Carried( sectioned.Layout.Pages.Select( page => page.Running ) ) );
                 Check( PdfPageSource.Open( [ .. sectioned.Pdf ] ).GetPageLabels().SequenceEqual( [ "i", "10", "11", "12" ] ) && PdfPages( sectioned )[ 3 ].EndsWith( "Druga glava / Kraj. / Druga glava / 12 / 12", StringComparison.Ordinal )
                     && PdfPages( sectioned )[ 0 ].EndsWith( " / Prva глава / i / 12", StringComparison.Ordinal ),
                     "The PDF does not hold the page labels or the running text of the numbering: " + string.Join( " || ", PdfPages( sectioned ) ) );
 
-                var skipped = await PrintOnA6( book, PrintProfileStating( ( "skipNumber", 1m ) ) ).ConfigureAwait(false);
+                var skipped = await PrintOnA6( book, PrintProfileStating( ( "skipNumber", 1m ) ) ).ConfigureAwait( false );
                 Check( skipped.Layout.Pages[ 0 ].Running == new PrintRunningPage( "", "", "" ) && !PdfPages( skipped )[ 0 ].Contains( title, StringComparison.Ordinal )
                     && PdfPages( skipped )[ 1 ].EndsWith( $" / {title} / 1", StringComparison.Ordinal ),
                     "A skipped page carries running matter, or the numbering did not start after it" );
-                Check( sectioned.Pdf.SequenceEqual( ( await PrintOnA6( book, PrintProfileStating( ( "header", "chapter-title" ), ( "footer", "custom" ), ( "skipNumber", 1m ), ( "frontRoman", true ), ( "numberStart", 10m ) ) ).ConfigureAwait(false) ).Pdf )
+                Check( sectioned.Pdf.SequenceEqual( ( await PrintOnA6( book, PrintProfileStating( ( "header", "chapter-title" ), ( "footer", "custom" ), ( "skipNumber", 1m ), ( "frontRoman", true ), ( "numberStart", 10m ) ) ).ConfigureAwait( false ) ).Pdf )
                        && plain.Layout.Findings.IsEmpty && sectioned.Layout.Findings.IsEmpty && PrintLeftBook( book, before ),
                     "The same running matter did not give the same PDF, was reported as a problem, or changed the book" );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #459 ("offsets", "ensure no overflow", "Safe visual header/footer templates"): the header stands above the
         // text area and the footer below it, each at its offset; a header or footer without room in its margin is left
@@ -84,8 +84,8 @@ internal sealed partial class CoreSuite
         await Test( "Headers and footers stand in the margins at their offsets, and one that does not fit, an unknown token or a page-number map is reported rather than printed over the text",
             async () =>
             {
-                var near = await PrintOnA6( book, PrintProfileStating( ( "headerOffset", 2m ), ( "footerOffset", 2m ) ) ).ConfigureAwait(false);
-                var far = await PrintOnA6( book, PrintProfileStating( ( "headerOffset", 5m ), ( "footerOffset", 5m ) ) ).ConfigureAwait(false);
+                var near = await PrintOnA6( book, PrintProfileStating( ( "headerOffset", 2m ), ( "footerOffset", 2m ) ) ).ConfigureAwait( false );
+                var far = await PrintOnA6( book, PrintProfileStating( ( "headerOffset", 5m ), ( "footerOffset", 5m ) ) ).ConfigureAwait( false );
                 var text = near.Layout.Pages[ 0 ].TextRuns;
                 var ( top, bottom ) = ( text.Min( run => run.Bounds.Top ), text.Max( run => run.Bounds.Top + run.Bounds.Height ) );
                 const double threeMillimeters = 3 * 72 / 25.4;
@@ -94,12 +94,12 @@ internal sealed partial class CoreSuite
                 Check( Line( near, "1" ).Top >= bottom && Line( far, "1" ).Bottom <= near.Layout.Pages[ 0 ].HeightPoints && Math.Abs( Line( far, "1" ).Top - Line( near, "1" ).Top - threeMillimeters ) < PrintMeasureTolerance,
                     $"The footer does not stand below the text at its offset: {Line( near, "1" )} and {Line( far, "1" )} below {bottom}" );
 
-                var crowded = await PrintOnA6( book, PrintProfileStating( ( "headerOffset", 30m ) ) ).ConfigureAwait(false);
+                var crowded = await PrintOnA6( book, PrintProfileStating( ( "headerOffset", 30m ) ) ).ConfigureAwait( false );
                 Check( crowded.Layout.Pages.All( page => page.Running is { Header: "", Footer.Length: > 0 } ) && !PdfPages( crowded )[ 0 ].Contains( title, StringComparison.Ordinal )
                     && crowded.Layout.Findings.Select( finding => ( finding.Kind, finding.Message ) ).SequenceEqual( [ ( PrintFindingKind.RunningTextDoesNotFit, ErrorText.PrintRunningTextDoesNotFit ) ] ),
                     "A header without room in the margin was printed, or not reported" );
 
-                var wide = await PrintOnA6( book, PrintProfileStating( ( "header", "custom" ), ( "headerText", string.Concat( Enumerable.Repeat( "Предугачко zaglavlje ", 8 ) ) + "{glava}" ), ( "pageMap", "1=i" ) ) ).ConfigureAwait(false);
+                var wide = await PrintOnA6( book, PrintProfileStating( ( "header", "custom" ), ( "headerText", string.Concat( Enumerable.Repeat( "Предугачко zaglavlje ", 8 ) ) + "{glava}" ), ( "pageMap", "1=i" ) ) ).ConfigureAwait( false );
                 Check( wide.Layout.Findings.Select( finding => finding.Kind ).SequenceEqual( [ PrintFindingKind.RunningTokenUnknown, PrintFindingKind.PageMapNotApplied, PrintFindingKind.RunningTextDoesNotFit ] )
                        && wide.Layout.Findings[ 0 ].Message == ErrorText.Format( ErrorText.PrintRunningTokenUnknown, "{glava}" ) && wide.Layout.Findings[ 1 ].Message == ErrorText.PrintPageMapNotApplied
                        && PrintPagesText( wide.Layout ) == PrintPagesText( near.Layout ),
@@ -113,7 +113,7 @@ internal sealed partial class CoreSuite
                     var bounds = page.GetBounds( page.Text.LastIndexOf( text, StringComparison.Ordinal ), text.Length );
                     return ( bounds.Min( rectangle => rectangle.Y ), bounds.Max( rectangle => rectangle.Y + rectangle.Height ) );
                 }
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         return;
 
         static PrintRunningSettings Settings( params ( string Key, object Value )[] settings ) => PrintRunningSettings.Read( PrintProfileStating( settings ) );

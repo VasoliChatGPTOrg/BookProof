@@ -137,11 +137,11 @@ internal sealed class SourceEditorFeatures : IBackgroundRenderer, IDisposable
         var text = _editor.Text;
         try
         {
-            await Workers.WaitAsync( token ).ConfigureAwait(false);
+            await Workers.WaitAsync( token );
             SourceLayoutAnalysis result;
             try
             {
-                result = await Task.Run( () => SourceLayout.Analyze( text, _grammar == SourceGrammar.Css, token ), token ).ConfigureAwait(false);
+                result = await Task.Run( () => SourceLayout.Analyze( text, _grammar == SourceGrammar.Css, token ), token );
             }
             finally
             {

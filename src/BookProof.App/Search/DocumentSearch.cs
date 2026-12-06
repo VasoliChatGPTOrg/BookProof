@@ -18,7 +18,7 @@ internal sealed class DocumentSearch : IDisposable
     internal async Task<SearchSnapshot> FindAsync( EditingSession session, SearchRequest request, CancellationToken ct )
     {
         var captured = new SearchInputCapture( session, request ).Capture();
-        var result = await MatchAsync( captured, request, ct ).ConfigureAwait(false);
+        var result = await MatchAsync( captured, request, ct );
         return new( session, captured.Books, result, captured.Target, captured.Skipped.AddRange( result.SkippedResources ) );
     }
 
@@ -27,9 +27,9 @@ internal sealed class DocumentSearch : IDisposable
         var inputs = captured.Inputs;
         var resources = captured.Resources;
         if ( !request.Rendered )
-            return await Task.Run( () => SourceSearch.Find( inputs, request.Query, ct: ct, options: request.Settings ), ct ).ConfigureAwait(false);
-        using var slot = await _rendered.EnterAsync( ct ).ConfigureAwait(false);
-        return await Task.Run( () => SourceSearch.FindRendered( inputs, request.Query, resources, ct: ct, options: request.Settings ), ct ).ConfigureAwait(false);
+            return await Task.Run( () => SourceSearch.Find( inputs, request.Query, ct: ct, options: request.Settings ), ct );
+        using var slot = await _rendered.EnterAsync( ct );
+        return await Task.Run( () => SourceSearch.FindRendered( inputs, request.Query, resources, ct: ct, options: request.Settings ), ct );
     }
 
     public void Dispose() => _rendered.Dispose();

@@ -9,42 +9,42 @@ internal sealed partial class CoreSuite
             {
                 var body = string.Join( "",
                     Enumerable.Range( 0, 120 ).Select( i => $"<p id='p{i}'>Paragraph {i} alpha{i} beta{i} gamma{i} delta{i} epsilon{i} zeta{i} eta{i} theta{i} final{i}.</p>" ) );
-                var before = await Html( body, name: "original.html" ).ConfigureAwait(false);
+                var before = await Html( body, name: "original.html" ).ConfigureAwait( false );
                 var text = body.Replace( "gamma20", "changed20" ).Replace( "gamma80", "changed80" );
-                var after = await Html( text, name: "revision.html" ).ConfigureAwait(false);
+                var after = await Html( text, name: "revision.html" ).ConfigureAwait( false );
                 var previous = ComparisonEngine.Compare( before, after, new() );
                 var selected = previous.Changes.Last();
-                var revised = await Html( text.Replace( "gamma50", "changed50" ), name: "revision.html" ).ConfigureAwait(false);
+                var revised = await Html( text.Replace( "gamma50", "changed50" ), name: "revision.html" ).ConfigureAwait( false );
                 var updated = ComparisonEngine.Update( previous, before, revised, new() );
                 var full = ComparisonEngine.Compare( before, revised, new() );
                 Check( updated.Changes.SequenceEqual( full.Changes ) );
                 Check( updated.RecomputedTokens < full.RecomputedTokens / 2 );
                 Check( ComparisonEngine.RetainSelection( previous, selected, updated )?.Fingerprint == selected.Fingerprint );
-                var edited = await Html( text.Replace( "changed80", "revised80" ), name: "revision.html" ).ConfigureAwait(false);
+                var edited = await Html( text.Replace( "changed80", "revised80" ), name: "revision.html" ).ConfigureAwait( false );
                 var next = ComparisonEngine.Update( previous, before, edited, new() );
                 var retained = ComparisonEngine.RetainSelection( previous, selected, next );
                 Check( retained is not null && retained.BeforeStart == selected.BeforeStart && retained.Fingerprint != selected.Fingerprint );
-                var resolved = await Html( text.Replace( "changed80", "gamma80" ), name: "revision.html" ).ConfigureAwait(false);
+                var resolved = await Html( text.Replace( "changed80", "gamma80" ), name: "revision.html" ).ConfigureAwait( false );
                 Check( ComparisonEngine.RetainSelection( previous, selected, ComparisonEngine.Update( previous, before, resolved, new() ) ) is null );
                 for ( var round = 0; round < 12; round ++ )
                 {
-                    var current = await Html( body.Replace( $"gamma{10 + round * 8}", $"updated{round} čćž" ), name: "revision.html" ).ConfigureAwait(false);
+                    var current = await Html( body.Replace( $"gamma{10 + round * 8}", $"updated{round} čćž" ), name: "revision.html" ).ConfigureAwait( false );
                     var actual = ComparisonEngine.Update( previous, before, current, new() );
                     var expected = ComparisonEngine.Compare( before, current, new() );
                     Check( actual.Changes.SequenceEqual( expected.Changes ), "Incremental result differs from a fresh comparison." );
                     previous = actual;
                 }
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         // Issue #138 (DIFF-13): after revision edits only the necessary diff regions are recomputed; repeated anchors fall
         // back to a full comparison, and changed options invalidate the incremental state.
         await Test( "Incremental comparison falls back for repeated anchors and invalidates changed options",
             async () =>
             {
                 var repeated = Enumerable.Repeat( "<p>The same repeated sentence has many common words and no unique textual anchor at all.</p>", 100 ).ToArray();
-                var before = await Html( string.Concat( repeated ) ).ConfigureAwait(false);
+                var before = await Html( string.Concat( repeated ) ).ConfigureAwait( false );
                 var old = ComparisonEngine.Compare( before, before, new() );
                 repeated[ 50 ] = "<p>A changed sentence with punctuation!</p>";
-                var after = await Html( string.Concat( repeated ) ).ConfigureAwait(false);
+                var after = await Html( string.Concat( repeated ) ).ConfigureAwait( false );
                 var updated = ComparisonEngine.Update( old, before, after, new() );
                 var full = ComparisonEngine.Compare( before, after, new() );
                 Check( updated.Changes.SequenceEqual( full.Changes ) && updated.RecomputedTokens == full.RecomputedTokens );
@@ -52,7 +52,7 @@ internal sealed partial class CoreSuite
                 var changed = ComparisonEngine.Update( updated, before, after, options );
                 Check( changed.Changes.SequenceEqual( ComparisonEngine.Compare( before, after, options ).Changes ) );
                 using var cancel = new CancellationTokenSource();
-                await cancel.CancelAsync().ConfigureAwait(false);
+                await cancel.CancelAsync().ConfigureAwait( false );
                 try
                 {
                     ComparisonEngine.Update( old, before, after, new(), cancel.Token );
@@ -61,7 +61,7 @@ internal sealed partial class CoreSuite
                 catch ( OperationCanceledException )
                 {
                 }
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         await Test( "PDF reference rectangles validate explicit coordinates and persist their exact source identity",
             async () =>
             {
@@ -88,15 +88,15 @@ internal sealed partial class CoreSuite
                 var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
                 try
                 {
-                    await project.SaveAsync( path ).ConfigureAwait(false);
-                    var loaded = await ReviewProject.LoadAsync( path ).ConfigureAwait(false);
+                    await project.SaveAsync( path ).ConfigureAwait( false );
+                    var loaded = await ReviewProject.LoadAsync( path ).ConfigureAwait( false );
                     Check( loaded.PdfRegions.Single() == region );
                 }
                 finally
                 {
                     File.Delete( path );
                 }
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         await Test( "PDF verification records exact change and source context and ignores only its display timestamp",
             async () =>
             {
@@ -128,14 +128,14 @@ internal sealed partial class CoreSuite
                 var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
                 try
                 {
-                    await project.SaveAsync( path ).ConfigureAwait(false);
-                    Check( ( await ReviewProject.LoadAsync( path ).ConfigureAwait(false) ).PdfVerifications.Single() == proof );
+                    await project.SaveAsync( path ).ConfigureAwait( false );
+                    Check( ( await ReviewProject.LoadAsync( path ).ConfigureAwait( false ) ).PdfVerifications.Single() == proof );
                 }
                 finally
                 {
                     File.Delete( path );
                 }
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         await Test( "PDF scans rectangles verifications anchors offset and comparison options change only through the session and each edit advances its version",
             () =>
             {
@@ -183,7 +183,7 @@ internal sealed partial class CoreSuite
                 Check( session.Project.PdfRegions.Count == 0 && session.Project.PdfVerifications.Count == 0 && session.Project.PageMapping is { Offset: 0, Anchors.Count: 0 } );
                 Check( session.Project is { PdfPage: 1, PdfName: "new.pdf" } && session.Project.PdfContent.SequenceEqual( new byte[] { 3 } ) && session.ChangeVersion == version + 1 );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         // Introduced by 09ab2960 "Implement safe undoable XHTML source formatting" (no issue cited): source formatting
         // preserves mixed text, opaque XML sections and selection offsets.
         await Test( "Safe source formatting preserves mixed text opaque XML sections and selection offsets",
@@ -207,7 +207,7 @@ internal sealed partial class CoreSuite
                 {
                 }
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         await Test( "Configured source formatting preserves whitespace-sensitive XHTML and CSS tokens",
             () =>
             {
@@ -223,38 +223,38 @@ internal sealed partial class CoreSuite
                 Check( formatted.Text.Contains( url, StringComparison.Ordinal ) && formatted.Text.Contains( "\n   color:red", StringComparison.Ordinal ) );
                 Check( SourceFormatting.FormatLongCss( formatted.Text, options ).Edits.Count == 0 );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         // Issue #351 (context decision matrix), introduced by 34e72858: Enter and Shift-Enter in headings, links, lists, quotes,
         // definition lists, table cells, containers, captions and pre keep the local XHTML structure and whitespace. Issue #500
         // (TD-53): its unchanged cases run through DesignBreakTest, which it shares with the selection test after it.
         await DesignBreakTest( "Contextual Design breaks preserve local XHTML structure and whitespace",
-        [
-            ( "<h2 id='a'>|Text</h2>", false, "<p></p><h2 id='a'>Text</h2>" ),
-            ( "<h2 id='a'>Text|</h2>", false, "<h2 id='a'>Text</h2><p></p>" ),
-            ( "<h2 id='a'>Te|xt</h2>", false, "<h2 id='a'>Te</h2><h2 >xt</h2>" ),
-            ( "<p><a href='#x'>Te|xt</a></p>", false, "<p><a href='#x'>Te</a></p><p><a href='#x'>xt</a></p>" ),
-            ( "<p><a href='#x'>Text|</a> tail</p>", true, "<p><a href='#x'>Text</a><br/> tail</p>" ),
-            ( "<ol><li>One|Two</li></ol>", false, "<ol><li>One</li><li>Two</li></ol>" ),
-            ( "<ul><li><p>One|Two</p><ul><li>Nested</li></ul></li></ul>", false,
+            [
+                ( "<h2 id='a'>|Text</h2>", false, "<p></p><h2 id='a'>Text</h2>" ),
+                ( "<h2 id='a'>Text|</h2>", false, "<h2 id='a'>Text</h2><p></p>" ),
+                ( "<h2 id='a'>Te|xt</h2>", false, "<h2 id='a'>Te</h2><h2 >xt</h2>" ),
+                ( "<p><a href='#x'>Te|xt</a></p>", false, "<p><a href='#x'>Te</a></p><p><a href='#x'>xt</a></p>" ),
+                ( "<p><a href='#x'>Text|</a> tail</p>", true, "<p><a href='#x'>Text</a><br/> tail</p>" ),
+                ( "<ol><li>One|Two</li></ol>", false, "<ol><li>One</li><li>Two</li></ol>" ),
+                ( "<ul><li><p>One|Two</p><ul><li>Nested</li></ul></li></ul>", false,
                 "<ul><li><p>One</p></li><li><p>Two</p><ul><li>Nested</li></ul></li></ul>" ),
-            ( "<ul><li>First</li><li>|</li></ul>", false, "<ul><li>First</li></ul><p></p>" ),
-            ( "<blockquote><p>First</p><p>|</p></blockquote>", false, "<blockquote><p>First</p></blockquote><p></p>" ),
-            ( "<dl><dt>Term|</dt></dl>", false, "<dl><dt>Term</dt><dd></dd></dl>" ),
-            ( "<table><tbody><tr><td>A|B</td></tr></tbody></table>", false, "<table><tbody><tr><td><p>A</p><p>B</p></td></tr></tbody></table>" ),
-            ( "<div>A|B</div>", false, "<div><p>A</p><p>B</p></div>" ),
-            ( "<figure><figcaption>A|B</figcaption></figure>", false, "<figure><figcaption>A<br/>B</figcaption></figure>" ),
-            ( "<pre> A|B</pre>", false, "<pre> A\nB</pre>" )
-        ] ).ConfigureAwait(false);
+                ( "<ul><li>First</li><li>|</li></ul>", false, "<ul><li>First</li></ul><p></p>" ),
+                ( "<blockquote><p>First</p><p>|</p></blockquote>", false, "<blockquote><p>First</p></blockquote><p></p>" ),
+                ( "<dl><dt>Term|</dt></dl>", false, "<dl><dt>Term</dt><dd></dd></dl>" ),
+                ( "<table><tbody><tr><td>A|B</td></tr></tbody></table>", false, "<table><tbody><tr><td><p>A</p><p>B</p></td></tr></tbody></table>" ),
+                ( "<div>A|B</div>", false, "<div><p>A</p><p>B</p></div>" ),
+                ( "<figure><figcaption>A|B</figcaption></figure>", false, "<figure><figcaption>A<br/>B</figcaption></figure>" ),
+                ( "<pre> A|B</pre>", false, "<pre> A\nB</pre>" )
+        ] ).ConfigureAwait( false );
         // Issue #351: Enter and Shift-Enter first delete a selection, across blocks through the range edit of #348, and then
         // break at the caret that remains. Issue #500 (TD-53): the break reads the source again after each deletion in a loop
         // instead of calling itself; this pins a selection inside one block and one across two blocks, in both directions, to
         // the results of the recursive version.
         await DesignBreakTest( "A Design break replaces a selection inside one block or across two blocks and leaves the caret after the break",
-        [
-            ( "<p id='a'>Alpha [Beta ]Gamma</p>", false, "<p id='a'>Alpha </p><p >Gamma</p>" ),
-            ( "<p id='a'>Alpha [Beta] Gamma</p>", true, "<p id='a'>Alpha <br/> Gamma</p>" ),
-            ( "<p id='a'>One [two</p><p id='b'>three] four</p>", false, "<p id='a'>One </p><p ><span id='b'></span> four</p>" )
-        ] ).ConfigureAwait(false);
+            [
+                ( "<p id='a'>Alpha [Beta ]Gamma</p>", false, "<p id='a'>Alpha </p><p >Gamma</p>" ),
+                ( "<p id='a'>Alpha [Beta] Gamma</p>", true, "<p id='a'>Alpha <br/> Gamma</p>" ),
+                ( "<p id='a'>One [two</p><p id='b'>three] four</p>", false, "<p id='a'>One </p><p ><span id='b'></span> four</p>" )
+        ] ).ConfigureAwait( false );
         // Introduced by 3678ce7f "Preview opt-in HTML cleanup before editing source drafts" (no issue cited): cleanup
         // previews list the exact opt-in source edits and change neither text nor foreign markup.
         await Test( "Cleanup previews enumerate exact opt-in source edits without changing text or foreign markup",
@@ -282,7 +282,7 @@ internal sealed partial class CoreSuite
                 {
                 }
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         // Introduced by 464488f1 "Add conservative source wrap unwrap and rename commands" (no issue cited): structural
         // source commands preserve ranges, identities and Unicode and reject unsafe boundaries.
         await Test( "Source structural commands preserve ranges identities Unicode and reject unsafe boundaries",
@@ -335,14 +335,14 @@ internal sealed partial class CoreSuite
                     {
                     }
                 }
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         // Issue #150 (CODE-03): completion offers valid elements, attributes, classes, IDs and resources from the
         // active EPUB; this protects the profile context, namespaces and exact replacement ranges.
         await Test( "XHTML completion uses local profile context classes IDs resources namespaces and exact ranges",
             async () =>
             {
                 var profile = new ValidationProfile();
-                var book = await Html( "<p class='book-class' id='other'>Book</p>" ).ConfigureAwait(false);
+                var book = await Html( "<p class='book-class' id='other'>Book</p>" ).ConfigureAwait( false );
                 book.Resources[ "styles/site.css" ] = [ .. Encoding.UTF8.GetBytes( ".style-only { color: red; background: url('image.svg'); } /* .ghost {} */ @media screen { [title='.fake'] .nested { color: blue; } }" ) ];
                 var catalog = SourceCompletionCatalog.Capture( book, profile, "Text/chapter.xhtml" ) with
                 {
@@ -402,7 +402,7 @@ internal sealed partial class CoreSuite
                     var source = header + fragment.Replace( "|", "" );
                     return SourceCompletion.Suggest( catalog, source, "Text/chapter.xhtml", header.Length + mark );
                 }
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         await Test( "CSS completion offers properties, keywords, custom properties, at-rules, selectors and local resources in stylesheets, style elements and style attributes",
             async () =>
             {
@@ -416,7 +416,7 @@ internal sealed partial class CoreSuite
                 {
                     Stylesheet = true
                 };
-                await Task.CompletedTask.ConfigureAwait(false);
+                await Task.CompletedTask.ConfigureAwait( false );
 
                 // Property names replace exactly the word at the caret, and custom properties are offered beside them.
                 Check( Css( "p { text-al|ign: left }" )!.SequenceEqual( [ "4", "14", "text-align" ] ), "A property name is not completed over its exact word" );
@@ -471,7 +471,7 @@ internal sealed partial class CoreSuite
                         result.End.ToString( System.Globalization.CultureInfo.InvariantCulture ),
                         .. result.Entries.Select( entry => entry.Text ) ];
                 }
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         // Issue #154 (CODE-04): diagnostics identify the actual line, column and range; this protects CRLF, Unicode,
         // end-of-file and root ranges and clearing only once the text is valid.
         await Test( "Source diagnostics retain exact CRLF Unicode EOF and root ranges and clear only with valid text",
@@ -490,9 +490,9 @@ internal sealed partial class CoreSuite
                 Check( buffer.Diagnostic is { Rule: "XHTML root", Line: 2, Column: 1 } root && buffer.Draft.Substring( root.Offset, root.Length ) == "<html>" );
                 buffer.Discard();
                 Check( buffer is { Draft: valid, Error: null, Diagnostic: null } );
-                var book = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/revision.epub" ) ) ).ConfigureAwait(false);
+                var book = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/revision.epub" ) ) ).ConfigureAwait( false );
                 book.Resources[ "book.xhtml" ] = [ .. Encoding.UTF8.GetBytes( bad ) ];
-                var imported = await Book.LoadBytesAsync( book.Name, await book.ExportBytesAsync().ConfigureAwait(false) ).ConfigureAwait(false);
+                var imported = await Book.LoadBytesAsync( book.Name, await book.ExportBytesAsync().ConfigureAwait( false ) ).ConfigureAwait( false );
                 var session = new EditingSession();
                 session.SetBook( BookSide.Revision, imported );
                 var baseline = session.Open( BookSide.Revision, "book.xhtml" );
@@ -501,7 +501,7 @@ internal sealed partial class CoreSuite
                 Check( baseline.Diagnostic is null );
                 baseline.Discard();
                 Check( baseline is { Modified: false, Diagnostic: not null, Draft: bad } );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
     }
 
     /// <summary>

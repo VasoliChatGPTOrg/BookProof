@@ -10,19 +10,19 @@ public sealed partial class StudioWindow
         var sources = CaptureRevisionTextSources( book );
         var metadata = book.Metadata.Where( item => item.Name == "language" ).Select( item => item.Value ).ToArray();
         var languages = await Task.Run( () => sources
-                .SelectMany( source => ContentLanguages.Read( source.Path, source.Text, token ) )
-                .Select( use => use.Language )
-                .Concat( metadata )
-                .Where( tag => !string.IsNullOrWhiteSpace( tag ) )
+            .SelectMany( source => ContentLanguages.Read( source.Path, source.Text, token ) )
+            .Select( use => use.Language )
+            .Concat( metadata )
+            .Where( tag => !string.IsNullOrWhiteSpace( tag ) )
                 .OfType<string>()
                 .Distinct( StringComparer.OrdinalIgnoreCase )
                 .Order( StringComparer.OrdinalIgnoreCase )
                 .ToArray(),
-            token ).ConfigureAwait(false);
+            token );
         if ( !isCurrent() )
             return;
         var rules = State.DisabledProofingRules;
-        var choice = await new ProofingRulesDialog( languages, rules ).ShowDialog<ProofingRuleSetting[]?>( this ).ConfigureAwait(false);
+        var choice = await new ProofingRulesDialog( languages, rules ).ShowDialog<ProofingRuleSetting[]?>( this );
         if ( choice is null || !isCurrent() || rules.ToHashSet().SetEquals( choice ) )
             return;
         ChangeProofingSettings( () => State.DisabledProofingRules = [ .. choice ] );

@@ -115,7 +115,7 @@ public sealed partial class Book
             }
 
             var input = entry.Open();
-            await using var input1 = input.ConfigureAwait(false);
+            await using var input1 = input.ConfigureAwait( false );
             using var memory = new MemoryStream();
             await input.CopyToAsync( memory, ct ).ConfigureAwait( false );
             Resources[ key ] = ImmutableCollectionsMarshal.AsImmutableArray( memory.ToArray() );

@@ -58,7 +58,7 @@ internal sealed class DesignImages( Book? book, string documentPath ) : IDisposa
 
     private async Task<Bitmap?> DecodeAsync( Func<Bitmap?> decode )
     {
-        var image = await Task.Run( decode ).ConfigureAwait(false);
+        var image = await Task.Run( decode );
         if ( image is null )
             return null;
         if ( _disposed )

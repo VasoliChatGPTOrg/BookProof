@@ -153,7 +153,7 @@ public sealed partial class StudioWindow
             await OpenExplorerLocationAsync( new DocumentLocation( side, path )
             {
                 SourceOffset = node.Start
-            } ).ConfigureAwait(false);
+            } );
         }
         catch ( Exception error )
         {

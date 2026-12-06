@@ -37,8 +37,8 @@ public sealed partial class StudioWindow
             throw new BookOperationRefusedException( UiText.WaitForTheFileWriteBeforeReplacingTheSource );
         }
 
-        var ( count, identity ) = prepared ?? await _files.PreparePdfAsync( bytes, default ).ConfigureAwait(false);
-        var pageSizes = await Task.Run( () => PdfPageSizes( bytes ) ).ConfigureAwait(false);
+        var ( count, identity ) = prepared ?? await _files.PreparePdfAsync( bytes, default );
+        var pageSizes = await Task.Run( () => PdfPageSizes( bytes ) );
         if ( _pdfRetired )
             return;
         var replaced = !Session.Project.PdfContent.IsDefault && !preserveMapping;
@@ -62,10 +62,10 @@ public sealed partial class StudioWindow
 
         using ( _restoringPdf.Enter() )
         {
-            await RenderLivePdfAsync().ConfigureAwait(false);
+            await RenderLivePdfAsync();
             if ( !_pdfRetired && ( bytes == Session.Project.PdfContent ) )
             {
-                await RefreshLiveAsync( false ).ConfigureAwait(false);
+                await RefreshLiveAsync( false );
             }
         }
         if ( replaced )
@@ -117,7 +117,7 @@ public sealed partial class StudioWindow
         {
             if ( ReferenceEquals( _livePdfPageInput, pageInput ) )
             {
-                await SetLivePdfPageAsync( ( int ) ( pageInput.Value ?? 1 ), synchronize: true ).ConfigureAwait(false);
+                await SetLivePdfPageAsync( ( int ) ( pageInput.Value ?? 1 ), synchronize: true );
             }
         } );
         _livePdfZoomLabel = Text( UiText.FitWidth, "muted" );
@@ -314,10 +314,10 @@ public sealed partial class StudioWindow
         UpdatePdfRenderStatus();
         try
         {
-            var png = await PdfRenderer.GetAsync( page ).ConfigureAwait(false);
+            var png = await PdfRenderer.GetAsync( page );
             if ( !Current() )
                 return;
-            var image = await CreatePdfDisplayBitmapAsync( png, night, Current, display.Token ).ConfigureAwait(false);
+            var image = await CreatePdfDisplayBitmapAsync( png, night, Current, display.Token );
             if ( image is null )
                 return;
             if ( !Current() )
@@ -360,10 +360,10 @@ public sealed partial class StudioWindow
     /// <summary>Prepares one display bitmap at a time; returns null when the render became stale while it waited.</summary>
     private async Task<Bitmap?> CreatePdfDisplayBitmapAsync( byte[] png, bool night, Func<bool> current, CancellationToken ct )
     {
-        using var slot = await _pdfDisplayGate.EnterAsync( ct ).ConfigureAwait(false);
+        using var slot = await _pdfDisplayGate.EnterAsync( ct );
         if ( !current() )
             return null;
-        return await Task.Run( () => PdfDisplayBitmap.Create( png, night ), ct ).ConfigureAwait(false);
+        return await Task.Run( () => PdfDisplayBitmap.Create( png, night ), ct );
     }
 
     /// <summary>Swaps the displayed scan, releases the previous raster and restores the PDF reading position on the new page.</summary>
@@ -463,7 +463,7 @@ public sealed partial class StudioWindow
 
         try
         {
-            await RenderLivePdfAsync().ConfigureAwait(false);
+            await RenderLivePdfAsync();
         }
         catch ( Exception error )
         {
@@ -563,7 +563,7 @@ public sealed partial class StudioWindow
         Session.ShowPdfPage( resolved.Value );
         try
         {
-            await RenderLivePdfAsync().ConfigureAwait(false);
+            await RenderLivePdfAsync();
         }
         catch ( Exception ex )
         {
@@ -582,7 +582,7 @@ public sealed partial class StudioWindow
         if ( Session.Project.PdfContent.IsDefault )
             return;
         var session = Session;
-        if ( await Choices.RemoveSourceAsync( this, Session.Project.PdfName ?? UiText.PDF, UiText.RemovePdfConsequence ).ConfigureAwait(false) != ConfirmationChoice.Discard
+        if ( await Choices.RemoveSourceAsync( this, Session.Project.PdfName ?? UiText.PDF, UiText.RemovePdfConsequence ) != ConfirmationChoice.Discard
             || !ReferenceEquals( session, Session ) || Session.Project.PdfContent.IsDefault )
             return;
         if ( FileWriteInProgress )
@@ -596,7 +596,7 @@ public sealed partial class StudioWindow
         State.OriginalReferenceHidden = false;
         State.PdfView = new();
         Session.RemovePdf();
-        await RefreshLiveAsync().ConfigureAwait(false);
+        await RefreshLiveAsync();
         GlobalStatus.Text = UiText.PdfSourceRemoved;
     }
 
@@ -675,7 +675,7 @@ public sealed partial class StudioWindow
         {
             Session.RemovePdfAnchor( selectedAnchor );
             _pdfSelectedAnchor = null;
-            await ShowChangedMappingAsync().ConfigureAwait(false);
+            await ShowChangedMappingAsync();
             return;
         }
         if ( marker is null || Session.Project.PdfContent.IsDefault )
@@ -692,14 +692,14 @@ public sealed partial class StudioWindow
             Session.RemovePdfAnchors( marker.Key );
         }
 
-        await ShowChangedMappingAsync().ConfigureAwait(false);
+        await ShowChangedMappingAsync();
     }
 
     private async Task ResetPdfAnchorsAsync()
     {
         CancelSynchronization();
         Session.ResetPdfAnchors();
-        await ShowChangedMappingAsync().ConfigureAwait(false);
+        await ShowChangedMappingAsync();
     }
 
     /// <summary>Marks the project unsaved and follows the PDF to the page the changed mapping selects.</summary>

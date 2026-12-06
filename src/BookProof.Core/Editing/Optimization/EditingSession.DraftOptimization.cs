@@ -45,12 +45,12 @@ public sealed partial class EditingSession
             {
                 var inputs = GeneratedStyleNormalization.LocalInputs( source, path, resources, change.Offset, change.Offset + change.Length, true, ct )
                     with
-                    {
-                        AllowedElements = allowed
-                    };
+                {
+                    AllowedElements = allowed
+                };
                 return GeneratedStyleNormalization.Preview( inputs, layer, ct );
             },
-            ct ).ConfigureAwait(false);
+            ct ).ConfigureAwait( false );
         if ( result.Source.Text == source )
             return null;
         return new( new( path, source, result.Source.Text, result.Source.Stages ), stamp, buffer );

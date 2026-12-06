@@ -66,7 +66,7 @@ public sealed partial class StudioWindow
                 item.Click += ( _, _ ) => Events.Start( async () =>
                 {
                     activate();
-                    await ExecuteAsync( id ).ConfigureAwait(false);
+                    await ExecuteAsync( id );
                 } );
                 ( submenu?.Items ?? menu.Items ).Add( item );
                 items.Add( ( item, id ) );

@@ -56,7 +56,7 @@ public sealed partial class EditingSession
                 return new RevisionEdit( book, [], Citations: linked );
             },
             ErrorText.CitationAnchorChanged,
-            ct ).ConfigureAwait(false);
+            ct ).ConfigureAwait( false );
         return target;
     }
 

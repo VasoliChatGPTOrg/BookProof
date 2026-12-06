@@ -13,7 +13,7 @@ internal sealed partial class CoreSuite
         await Test( "Comparison review report lists stable IDs with unresolved, reviewed, skipped and restored status, excerpts, PDF evidence and file names only",
             async () =>
             {
-                var ( before, after, comparison ) = await ComparedChapters( "<p>alpha one beta two gamma three delta</p>", "<p>alpha uno beta dos gamma tres delta</p>" ).ConfigureAwait(false);
+                var ( before, after, comparison ) = await ComparedChapters( "<p>alpha one beta two gamma three delta</p>", "<p>alpha uno beta dos gamma tres delta</p>" ).ConfigureAwait( false );
                 var ( reviewed, skipped, open ) = ( comparison.Changes[ 0 ], comparison.Changes[ 1 ], comparison.Changes[ 2 ] );
                 var project = new ReviewProject
                 {
@@ -26,7 +26,7 @@ internal sealed partial class CoreSuite
                 };
                 var report = ComparisonReviewReports.Create( comparison, project, [ skipped.Fingerprint, reviewed.Fingerprint ], [ "gone", open.Fingerprint ] );
                 Check( report.Rows.Select( row => ( row.Id, row.Status ) ).SequenceEqual( [ ( reviewed.Fingerprint, ChangeReviewStatus.Reviewed ), ( skipped.Fingerprint, ChangeReviewStatus.Skipped ),
-                           ( open.Fingerprint, ChangeReviewStatus.Unresolved ), ( "gone", ChangeReviewStatus.Restored ) ] )
+                    ( open.Fingerprint, ChangeReviewStatus.Unresolved ), ( "gone", ChangeReviewStatus.Restored ) ] )
                        && ( report.Unresolved, report.Reviewed, report.Skipped, report.Restored ) == ( 1, 1, 1, 1 ),
                     "The report did not keep each identity's decision" );
                 var first = report.Rows[ 0 ];
@@ -42,8 +42,8 @@ internal sealed partial class CoreSuite
                     After = after,
                     PdfName = Path.Combine( folder, "private", "scan.pdf" )
                 }, [], [] );
-                await ComparisonReviewReports.WriteAsync( located, destination, [] ).ConfigureAwait(false);
-                var json = await File.ReadAllTextAsync( destination ).ConfigureAwait(false);
+                await ComparisonReviewReports.WriteAsync( located, destination, [] ).ConfigureAwait( false );
+                var json = await File.ReadAllTextAsync( destination ).ConfigureAwait( false );
                 using var document = JsonDocument.Parse( json );
                 Check( document.RootElement.GetProperty( "format" ).GetString() == ComparisonReviewReports.FormatName
                        && document.RootElement.GetProperty( "rows" )[ 1 ].GetProperty( "status" ).GetString() == "unresolved",
@@ -52,7 +52,7 @@ internal sealed partial class CoreSuite
                 var refused = false;
                 try
                 {
-                    await ComparisonReviewReports.WriteAsync( report, Path.Combine( folder, "review.txt" ), [] ).ConfigureAwait(false);
+                    await ComparisonReviewReports.WriteAsync( report, Path.Combine( folder, "review.txt" ), [] ).ConfigureAwait( false );
                 }
                 catch ( InvalidDataException )
                 {
@@ -61,7 +61,7 @@ internal sealed partial class CoreSuite
 
                 Check( refused && !File.Exists( Path.Combine( folder, "review.txt" ) ), "A non-JSON report destination was accepted" );
                 Directory.Delete( folder, true );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #499 (TD-52): the report is written through a generated JSON contract instead of reflection. It must keep the
         // exact text the reflection serializer wrote (member order, camel-case names and enum values, nulls, escaping and
@@ -94,6 +94,6 @@ internal sealed partial class CoreSuite
                     }
                 }
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
     }
 }

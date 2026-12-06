@@ -39,7 +39,7 @@ public sealed partial class StudioWindow
         }
 
         SetWorkMode( State.Mode );
-        await RefreshLiveAsync().ConfigureAwait(false);
+        await RefreshLiveAsync();
     }
 
     /// <summary>
@@ -57,7 +57,7 @@ public sealed partial class StudioWindow
         var consequence = side == BookSide.Original ? UiText.RemoveOriginalConsequence
             : drafts.Length == 0 ? UiText.RemoveRevisionConsequence
             : UiText.RemoveRevisionConsequence + " " + UiText.Format( UiText.RemoveRevisionDiscardsDrafts, drafts.Length );
-        if ( await Choices.RemoveSourceAsync( this, book.Title, consequence ).ConfigureAwait(false) != ConfirmationChoice.Discard
+        if ( await Choices.RemoveSourceAsync( this, book.Title, consequence ) != ConfirmationChoice.Discard
             || !ReferenceEquals( session, Session ) || !ReferenceEquals( Session.BookFor( side ), book )
             || Session.Buffers.Count( buffer => buffer.Side == side && buffer.Modified ) != drafts.Length )
             return;
@@ -81,7 +81,7 @@ public sealed partial class StudioWindow
         }
 
         SetWorkMode( State.Mode );
-        await RefreshLiveAsync().ConfigureAwait(false);
+        await RefreshLiveAsync();
         GlobalStatus.Text = UiText.Format( UiText.BookSourceRemoved, SideCaption( side ) );
     }
 
@@ -91,7 +91,7 @@ public sealed partial class StudioWindow
         => _closed ? Task.CompletedTask : _reviewRefresh.RunAsync( async work =>
         {
             using var report = Work.Begin( WorkKind.Refreshing, UiText.WorkRefreshing, _reviewRefresh.Cancel );
-            await RefreshWorkspaceAsync( captureLocations, work ).ConfigureAwait(false);
+            await RefreshWorkspaceAsync( captureLocations, work );
         } );
 
     private async Task RefreshWorkspaceAsync( bool captureLocations, LatestOperation.Ticket work )
@@ -102,7 +102,7 @@ public sealed partial class StudioWindow
         var previousComparison = LiveComparison;
         var previousChange = _liveChange;
         var previousOriginal = _analysis.ComparedOriginal;
-        if ( !await _analysis.PrepareAsync( session.Project, session.ChangeVersion, ct: work.Token ).ConfigureAwait(false) || !work.IsCurrent || _closed || !ReferenceEquals( session, Session ) )
+        if ( !await _analysis.PrepareAsync( session.Project, session.ChangeVersion, ct: work.Token ) || !work.IsCurrent || _closed || !ReferenceEquals( session, Session ) )
             return;
         _analysis.ReconcileReviewDecisions( session );
         if ( captureLocations )
@@ -119,7 +119,7 @@ public sealed partial class StudioWindow
             RestoreRefreshedReading( restoring );
         }
         QueuePositionStatus();
-        await FollowLivePdfAsync().ConfigureAwait(false);
+        await FollowLivePdfAsync();
     }
 
     /// <summary>Rebuilds panes, changes, explorer, tabs, status and commands for the prepared comparison.</summary>
@@ -600,7 +600,7 @@ public sealed partial class StudioWindow
         using var operation = work.Begin();
         try
         {
-            await Task.Delay( Options.Timing.DraftPreviewMilliseconds, operation.Token ).ConfigureAwait(false);
+            await Task.Delay( Options.Timing.DraftPreviewMilliseconds, operation.Token );
             if ( !operation.IsCurrent )
                 return;
             preview.Content = LiveDesignDocuments( buffers, split: true );

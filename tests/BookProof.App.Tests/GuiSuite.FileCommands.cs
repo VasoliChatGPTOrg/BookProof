@@ -616,8 +616,8 @@ internal sealed partial class GuiSuite
         studio.Files.WriteRevision = async ( book, path, inputs ) =>
                 {
                     entered.SetResult();
-                    await release.Task.ConfigureAwait(false);
-                    await EpubExport.WriteCopyAsync( book, path, inputs ).ConfigureAwait(false);
+                    await release.Task;
+                    await EpubExport.WriteCopyAsync( book, path, inputs );
                 };
         var path = Path.Combine( TempDirectory, fileName );
         var exporting = studio.ExportRevisionToAsync( path );

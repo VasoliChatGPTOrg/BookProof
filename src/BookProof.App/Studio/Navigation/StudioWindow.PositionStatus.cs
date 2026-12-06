@@ -85,7 +85,7 @@ public sealed partial class StudioWindow
         var ct = operation.Token;
         try
         {
-            await Task.Delay( Options.Timing.PositionMilliseconds, ct ).ConfigureAwait(false);
+            await Task.Delay( Options.Timing.PositionMilliseconds, ct );
             var pdfFocused = PdfFocused;
             var side = State.ActiveSide;
             var path = State.ActivePath;
@@ -108,7 +108,7 @@ public sealed partial class StudioWindow
                 SetPositionText( UiText.EPUBPositionUnavailableInvalidCode, UiText.TheSourceDraftIsInvalidPrintedPagePositionsAre );
                 return;
             }
-            var map = await GetNavigationMapAsync( ct ).ConfigureAwait(false);
+            var map = await GetNavigationMapAsync( ct );
             ct.ThrowIfCancellationRequested();
             if ( pdfFocused != PdfFocused || side != State.ActiveSide || physical != Session.Project.PdfPage )
                 return;

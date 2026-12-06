@@ -18,7 +18,7 @@ internal sealed partial class CoreSuite
             "<h1>Uvod</h1><p>Drugi uvod.</p><h3 class='pod'>Podnaslov</h3><p>Tekst.</p>",
             "<p>Pre naslova.</p><h1 id='kraj'>Трећа глава</h1><p>Kraj knjige.</p>"
         ];
-        var book = await PrintContentsBook( nav, bodies ).ConfigureAwait(false);
+        var book = await PrintContentsBook( nav, bodies ).ConfigureAwait( false );
 
         // Issue #458 ("Existing EPUB nav/NCX vs generated headings vs XPath levels, arbitrarily nested and distinct
         // duplicate labels"; "test duplicated titles, nested chapters"; mockup fields tocMode, tocLevel1-3): each source
@@ -45,7 +45,7 @@ internal sealed partial class CoreSuite
                 Check( Read( book, ( "pdfOutline", false ) ).Entries.IsEmpty && !Read( book, ( "pdfOutline", false ), ( "tocPlacement", "end" ) ).Entries.IsEmpty,
                     "Contents nothing shows were read, or printed contents without an outline were not" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #458 ("exclude/filter, detected chapters"; mockup fields tocFilter, tocAutoChapters; chapterXpath of
         // #453): the filter leaves out the entries whose label it matches; a filter or level expression that cannot be
@@ -62,12 +62,12 @@ internal sealed partial class CoreSuite
                 var refused = Read( book, ( "tocMode", "force-xpath-rules" ), ( "tocLevel1", "//h1[" ), ( "tocLevel2", "//h2" ), ( "tocLevel3", "" ) );
                 Check( ListedEntries( refused ) == "1 Prvi deo > prva.xhtml#deo" && refused.Problems.Length == 1, "A refused level expression was not reported, or stopped the other levels: " + ListedEntries( refused ) );
 
-                var plain = await PrintContentsBook( null, bodies ).ConfigureAwait(false);
+                var plain = await PrintContentsBook( null, bodies ).ConfigureAwait( false );
                 Check( ListedEntries( Read( plain ) ) == "1 Uvod > prva.xhtml#/html/body[1]/h1[1] | 1 Prvi deo > prva.xhtml#deo | 1 Uvod > druga.xhtml#/html/body[1]/h1[1] | 1 Трећа глава > treca.xhtml#kraj",
                     "A book without navigation did not list its detected chapters at the first level: " + ListedEntries( Read( plain ) ) );
                 Check( Read( plain, ( "tocAutoChapters", false ) ).Entries.IsEmpty && ListedEntries( Read( plain, ( "chapterXpath", "//h:h3" ) ) ) == "1 Podnaslov > druga.xhtml#/html/body[1]/h3[1]",
                     "Detected chapters were listed against the profile, or not by its chapter expression" );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #458 ("Printable TOC beginning/end/none with actual final page labels and resolved anchors", "PDF outline
         // independent; no canonical nav changes"; "test ... valid PDF destinations"; mockup fields tocPlacement, tocTitle,
@@ -78,17 +78,17 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var before = ResourceBytes( book );
-                var none = await PrintOnA6( book, PrintProfileStating( ( "tocTitle", "Sadržaj" ) ) ).ConfigureAwait(false);
+                var none = await PrintOnA6( book, PrintProfileStating( ( "tocTitle", "Sadržaj" ) ) ).ConfigureAwait( false );
                 const string chapters = "Uvod Tekst uvoda. Prvi deo Tekst dela. Tačka Tekst tačke. | Uvod Drugi uvod. Podnaslov Tekst. | Pre naslova. Трећа глава Kraj knjige.";
                 Check( string.Join( " | ", PrintPageTexts( none.Layout ) ) == chapters && Lines( none.Layout ) == "1 Uvod 0 | 2 Prvi deo 0 | 3 Tačka 0 | 1 Uvod 1 | 1 Трећа глава 2" && Outline( none ) == Lines( none.Layout ),
                     "Without printed contents the pages or the outline are not the book's: " + Lines( none.Layout ) + " / " + Outline( none ) );
 
-                var beginning = await PrintOnA6( book, PrintProfileStating( ( "tocPlacement", "beginning" ), ( "tocTitle", "Sadržaj" ) ) ).ConfigureAwait(false);
+                var beginning = await PrintOnA6( book, PrintProfileStating( ( "tocPlacement", "beginning" ), ( "tocTitle", "Sadržaj" ) ) ).ConfigureAwait( false );
                 Check( string.Join( " | ", PrintPageTexts( beginning.Layout ) ) == "Sadržaj Uvod 2 Prvi deo 2 Tačka 2 Uvod 3 Трећа глава 4 | " + chapters
                        && Lines( beginning.Layout ) == "1 Uvod 1 | 2 Prvi deo 1 | 3 Tačka 1 | 1 Uvod 2 | 1 Трећа глава 3" && Outline( beginning ) == Lines( beginning.Layout ),
                     "Contents at the beginning do not name the pages of the final layout: " + string.Join( " | ", PrintPageTexts( beginning.Layout ) ) );
 
-                var end = await PrintOnA6( book, PrintProfileStating( ( "tocPlacement", "end" ), ( "tocTitle", "" ), ( "pdfOutline", false ) ) ).ConfigureAwait(false);
+                var end = await PrintOnA6( book, PrintProfileStating( ( "tocPlacement", "end" ), ( "tocTitle", "" ), ( "pdfOutline", false ) ) ).ConfigureAwait( false );
                 Check( string.Join( " | ", PrintPageTexts( end.Layout ) ) == chapters + " | Uvod 1 Prvi deo 1 Tačka 1 Uvod 2 Трећа глава 3" && Outline( end ).Length == 0 && Lines( end.Layout ) == Lines( none.Layout ),
                     "Contents at the end without a title or an outline are not as stated: " + string.Join( " | ", PrintPageTexts( end.Layout ) ) + " / " + Outline( end ) );
 
@@ -96,10 +96,10 @@ internal sealed partial class CoreSuite
                 var heading = none.Layout.Pages[ 0 ].TextRuns.First( run => run.Text.Trim() == "Prvi deo" );
                 Check( deo.PageIndex == 0 && Math.Abs( deo.TopPoints - heading.Bounds.Top ) < PrintMeasureTolerance && heading.Source is { Path: "OEBPS/prva.xhtml", ElementId: "deo" },
                     "An entry does not lead to the line of its heading" );
-                Check( beginning.Pdf.SequenceEqual( ( await PrintOnA6( book, PrintProfileStating( ( "tocPlacement", "beginning" ), ( "tocTitle", "Sadržaj" ) ) ).ConfigureAwait(false) ).Pdf ) && beginning.Layout.Findings.IsEmpty,
+                Check( beginning.Pdf.SequenceEqual( ( await PrintOnA6( book, PrintProfileStating( ( "tocPlacement", "beginning" ), ( "tocTitle", "Sadržaj" ) ) ).ConfigureAwait( false ) ).Pdf ) && beginning.Layout.Findings.IsEmpty,
                     "The same contents did not give the same PDF, or were reported as a problem" );
                 Check( PrintLeftBook( book, before ), "Printing contents changed the book or its navigation document" );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #458 ("iterate pagination safely"; "test ... TOC changing page count, missing links"): contents long
         // enough to need two pages move every chapter two pages on, and each printed number is still the page its
@@ -111,8 +111,8 @@ internal sealed partial class CoreSuite
                 var many = string.Concat( Enumerable.Range( 1, 40 ).Select( number => $"<h2 id='g{number}'>Glava {number}</h2><p>Tekst {number}.</p>" ) );
                 var missing = "<nav epub:type='toc'><ol>" + string.Concat( Enumerable.Range( 1, 40 ).Select( number => $"<li><a href='prva.xhtml#g{number}'>Glava {number}</a></li>" ) )
                                                           + "<li><a href='prva.xhtml#nema'>Izgubljena</a></li><li><a href='nema.xhtml'>Bez dokumenta</a></li></ol></nav>";
-                var longBook = await PrintContentsBook( missing, many ).ConfigureAwait(false);
-                var output = await PrintOnA6( longBook, PrintProfileStating( ( "tocPlacement", "beginning" ), ( "tocTitle", "Sadržaj" ) ) ).ConfigureAwait(false);
+                var longBook = await PrintContentsBook( missing, many ).ConfigureAwait( false );
+                var output = await PrintOnA6( longBook, PrintProfileStating( ( "tocPlacement", "beginning" ), ( "tocTitle", "Sadržaj" ) ) ).ConfigureAwait( false );
                 var layout = output.Layout;
                 var first = layout.Contents[ 0 ].PageIndex ?? - 1;
                 Check( first >= 2 && PrintPageTexts( layout )[ first ].StartsWith( "Glava 1 Tekst 1.", StringComparison.Ordinal ), $"The contents do not take the pages before the first chapter: it starts on page index {first}" );
@@ -129,10 +129,10 @@ internal sealed partial class CoreSuite
                     && !Outline( output ).Contains( "Izgubljena", StringComparison.Ordinal ) && Outline( output ).Split( " | " ).Length == 40,
                     "Entries that lead nowhere were not listed without a page and left out of the outline: " + printed );
                 Check( layout.Findings.Select( finding => ( finding.Kind, finding.Message ) ).SequenceEqual( [
-                        ( PrintFindingKind.ContentsEntryLeadsNowhere, ErrorText.Format( ErrorText.PrintContentsEntryLeadsNowhere, "Izgubljena" ) ),
-                        ( PrintFindingKind.ContentsEntryLeadsNowhere, ErrorText.Format( ErrorText.PrintContentsEntryLeadsNowhere, "Bez dokumenta" ) ) ] ),
+                    ( PrintFindingKind.ContentsEntryLeadsNowhere, ErrorText.Format( ErrorText.PrintContentsEntryLeadsNowhere, "Izgubljena" ) ),
+                    ( PrintFindingKind.ContentsEntryLeadsNowhere, ErrorText.Format( ErrorText.PrintContentsEntryLeadsNowhere, "Bez dokumenta" ) ) ] ),
                     "The entries that lead nowhere were not the findings of the layout: " + string.Join( "; ", layout.Findings.Select( finding => finding.Message ) ) );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         return;
 
         static string ListedEntries( PrintContents contents ) => string.Join( " | ",
@@ -164,7 +164,7 @@ internal sealed partial class CoreSuite
             files[ "OEBPS/nav.xhtml" ] = Document( navigation );
         }
 
-        return await Book.LoadBytesAsync( "knjiga.epub", await EpubBytes( "OEBPS/content.opf", files ).ConfigureAwait(false) ).ConfigureAwait(false);
+        return await Book.LoadBytesAsync( "knjiga.epub", await EpubBytes( "OEBPS/content.opf", files ).ConfigureAwait( false ) ).ConfigureAwait( false );
 
         static string Document( string body ) => "<?xml version='1.0' encoding='utf-8'?><html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Knjiga</title></head><body>" + body + "</body></html>";
     }

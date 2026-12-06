@@ -28,7 +28,7 @@ internal sealed partial class CoreSuite
                 var fallback = ClipboardSanitizer.Prepare( new( "literal fallback", "<script>run()</script>" ), PasteMode.SupportedFormatting, new() );
                 Check( fallback is { Text: "literal fallback", HasFormatting: false } );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "Plain and target-style paste use native clipboard text with XML escaping Unicode and explicit line breaks",
             () =>
@@ -42,7 +42,7 @@ internal sealed partial class CoreSuite
                     Check( sanitized.Xhtml.Contains( "&lt;literal&gt;", StringComparison.Ordinal ) && sanitized.Xhtml.Contains( "&amp;", StringComparison.Ordinal ) );
                 }
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "Paste modes distinguish paragraph defaults supported clipboard emphasis and existing target inline styles without duplicating IDs",
             () =>
@@ -71,14 +71,14 @@ internal sealed partial class CoreSuite
                     }
                 }
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "Reverse selections across partial inline owners retain surviving IDs markup and unrelated source while sharing draft Undo and export",
             async () =>
             {
-                var session = await SourceSession().ConfigureAwait(false);
+                var session = await SourceSession().ConfigureAwait( false );
                 var source = XhtmlSource( "<p id='target'>Al<strong id='one'>pha</strong>be<em id='two'>ta</em>end</p><!-- exact --><p id='outside'>Untouched</p>" );
-                await session.Project.After!.ReplaceDocumentSourceAsync( "book.xhtml", source ).ConfigureAwait(false);
+                await session.Project.After!.ReplaceDocumentSourceAsync( "book.xhtml", source ).ConfigureAwait( false );
                 var buffer = session.Open( BookSide.Revision, "book.xhtml" );
                 var other = session.Open( BookSide.Revision, "chapters/next.xhtml" );
                 session.UpdateDraft( other, "<html" );
@@ -93,10 +93,10 @@ internal sealed partial class CoreSuite
                 Check( session.UndoDraft( buffer ) && buffer.Draft == source && other.Draft == "<html" );
                 Check( session.RedoDraft( buffer ) && buffer.Draft == result.Text );
                 session.UpdateDraft( other, other.Baseline );
-                await session.ApplyDraftsAsync().ConfigureAwait(false);
-                var reloaded = await Book.LoadBytesAsync( "paste.epub", await session.Project.After!.ExportBytesAsync().ConfigureAwait(false) ).ConfigureAwait(false);
+                await session.ApplyDraftsAsync().ConfigureAwait( false );
+                var reloaded = await Book.LoadBytesAsync( "paste.epub", await session.Project.After!.ExportBytesAsync().ConfigureAwait( false ) ).ConfigureAwait( false );
                 Check( reloaded.GetDocumentSource( buffer.Path ) == result.Text );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "Paste refuses partial entities protected semantics complete ID owners incompatible ranges invalid characters and excessive clipboard markup",
             () =>
@@ -119,7 +119,7 @@ internal sealed partial class CoreSuite
                     AllowedElements = ValidationProfile.Set( [] )
                 } ) );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
     }
 
     private static XElement PasteXml( string fragment ) => XElement.Parse( "<span xmlns='http://www.w3.org/1999/xhtml'>" + fragment + "</span>" );

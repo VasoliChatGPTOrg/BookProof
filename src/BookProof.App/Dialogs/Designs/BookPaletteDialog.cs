@@ -50,7 +50,7 @@ internal sealed class BookPaletteDialog : StudioDialog
         void Refresh()
         {
             var values = inputs.Select( field => field.Text ).ToArray();
-            var colorsValid = values.All( text => text is ['#', _, _, _, _, _, _] && Color.TryParse( text, out _ ) );
+            var colorsValid = values.All( text => text is [ '#', _, _, _, _, _, _ ] && Color.TryParse( text, out _ ) );
             var nameTaken = takenNames.Contains( name.Text?.Trim() ?? "", StringComparer.CurrentCultureIgnoreCase );
             apply.IsEnabled = colorsValid && !string.IsNullOrWhiteSpace( name.Text ) && !nameTaken;
             error.Text = nameTaken ? UiText.BookPaletteNameTaken : UiText.BookColorInvalid;

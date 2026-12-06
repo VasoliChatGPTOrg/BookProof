@@ -28,12 +28,12 @@ internal sealed class ReferenceProviders( ZoteroConnection desktop, ZoteroWebCon
         if ( desktop.Connected )
         {
             var reader = desktop.Reader;
-            libraries.AddRange( ( await desktop.LibrariesAsync( ct ).ConfigureAwait(false) ).Select( library => new ReferenceSourceLibrary( reader, library, UiText.ZoteroDesktopSource ) ) );
+            libraries.AddRange( ( await desktop.LibrariesAsync( ct ) ).Select( library => new ReferenceSourceLibrary( reader, library, UiText.ZoteroDesktopSource ) ) );
         }
 
         if ( web.Reader is { } webReader )
         {
-            libraries.AddRange( ( await web.LibrariesAsync( ct ).ConfigureAwait(false) ).Select( library => new ReferenceSourceLibrary( webReader, library, UiText.ZoteroWebSource ) ) );
+            libraries.AddRange( ( await web.LibrariesAsync( ct ) ).Select( library => new ReferenceSourceLibrary( webReader, library, UiText.ZoteroWebSource ) ) );
         }
 
         return libraries.ToImmutable();

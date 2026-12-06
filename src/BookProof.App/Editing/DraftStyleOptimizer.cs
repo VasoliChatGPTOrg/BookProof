@@ -42,10 +42,10 @@ internal sealed class DraftStyleOptimizer( IOptions<StudioOptions> options ) : I
         }
         return _work.RunAsync( async ticket =>
         {
-            await Task.Delay( options.Value.Timing.StyleOptimizationMilliseconds, ticket.Token ).ConfigureAwait(false);
+            await Task.Delay( options.Value.Timing.StyleOptimizationMilliseconds, ticket.Token );
             foreach ( var buffer in _pending.ToArray() )
             {
-                var result = await session.PreviewDraftStyleOptimizationAsync( buffer, ticket.Token ).ConfigureAwait(false);
+                var result = await session.PreviewDraftStyleOptimizationAsync( buffer, ticket.Token );
                 if ( !ticket.IsCurrent )
                     return;
                 if ( result is not null )

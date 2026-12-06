@@ -38,7 +38,7 @@ public sealed partial class StudioWindow
         {
             if ( command == "source-go-line" )
             {
-                await GoToSourceLineAsync( context ).ConfigureAwait(false);
+                await GoToSourceLineAsync( context );
                 return;
             }
             var resource = context.Book.GetResource( context.Buffer.Path );
@@ -46,11 +46,11 @@ public sealed partial class StudioWindow
             if ( command is "source-match-tag" or "source-match-bracket" )
             {
                 GlobalStatus.Text = UiText.FindingThePairedSourceTagOrBracket;
-                await MatchSourcePairAsync( context, css, operation.Token ).ConfigureAwait(false);
+                await MatchSourcePairAsync( context, css, operation.Token );
                 return;
             }
             GlobalStatus.Text = UiText.ResolvingALocalSourceReference;
-            await FollowSourceReferenceAsync( context, resource, css, operation.Token ).ConfigureAwait(false);
+            await FollowSourceReferenceAsync( context, resource, css, operation.Token );
         }
         catch ( OperationCanceledException )
         {
@@ -70,7 +70,7 @@ public sealed partial class StudioWindow
     {
         var current = new SourceLineChoice( context.Editor.TextArea.Caret.Line, context.Editor.TextArea.Caret.Column );
         var lengths = context.Editor.Document.Lines.Select( line => line.Length ).ToArray();
-        var choice = await Dialogs.SourceLineAsync( this, context.Buffer.Path, lengths, current ).ConfigureAwait(false);
+        var choice = await Dialogs.SourceLineAsync( this, context.Buffer.Path, lengths, current );
         if ( choice is null )
             return;
         if ( !CurrentSourceContext( context ) )
@@ -94,7 +94,7 @@ public sealed partial class StudioWindow
                 var layout = SourceLayout.Analyze( context.Text, true, token );
                 return new SourceTagTarget( layout.MatchAt( caret ) ?? throw new InvalidDataException( layout.Truncated ? UiText.CSSBracketIndexingReachedItsRegionLimitUseExplicit : UiText.PlaceTheCaretOnAPairedCSSDelimiter ), UiText.PairedCSSBracket, false );
             },
-            token ).ConfigureAwait(false);
+            token );
         if ( !CurrentSourceContext( context ) )
         {
             GlobalStatus.Text = UiText.SourceOrCaretChangedPairedSourceNavigationWasNot;
@@ -108,7 +108,7 @@ public sealed partial class StudioWindow
     private async Task FollowSourceReferenceAsync( SourceContext context, BookResource resource, bool css, CancellationToken token )
     {
         var html = !context.Book.IsEpub && resource.IsContent;
-        var reference = await Task.Run( () => Vipl.BookProof.Core.SourceNavigation.ReferenceAt( context.Text, context.Caret, css, html, token ), token ).ConfigureAwait(false);
+        var reference = await Task.Run( () => Vipl.BookProof.Core.SourceNavigation.ReferenceAt( context.Text, context.Caret, css, html, token ), token );
         var destination = Vipl.BookProof.Core.SourceNavigation.Resolve( context.Book, context.Buffer.Path, reference.Value );
         if ( !CurrentSourceContext( context ) )
         {
@@ -131,7 +131,7 @@ public sealed partial class StudioWindow
                 throw new InvalidDataException( UiText.TheTargetSourceHasAnInvalidDraftFixIt );
             }
 
-            range = await Task.Run( () => Vipl.BookProof.Core.SourceNavigation.FindId( target.Text, id, !context.Book.IsEpub && targetResource.IsContent, token ), token ).ConfigureAwait(false);
+            range = await Task.Run( () => Vipl.BookProof.Core.SourceNavigation.FindId( target.Text, id, !context.Book.IsEpub && targetResource.IsContent, token ), token );
         }
         if ( !CurrentSourceContext( context ) || !target.DraftUnchanged )
         {
@@ -142,7 +142,7 @@ public sealed partial class StudioWindow
         await OpenExplorerLocationAsync( new DocumentLocation( context.Buffer.Side, destination.Path )
         {
             SourceOffset = range.Offset
-        } ).ConfigureAwait(false);
+        } );
         if ( !OwnsSource( target ) || !target.DraftUnchanged || !Views[ context.Buffer.Side ].Editors.TryGetValue( destination.Path, out var targetEditor ) )
             return;
         SelectSourceRange( targetEditor, target.Buffer, range );
@@ -168,7 +168,7 @@ public sealed partial class StudioWindow
             e.Handled = true;
             ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code );
             SourceNavigationTask = ExecuteAsync( id );
-            await SourceNavigationTask.ConfigureAwait(false);
+            await SourceNavigationTask;
         } );
         editor.AddHandler( KeyDownEvent, handler, RoutingStrategies.Tunnel );
         Views.Register( () => editor.RemoveHandler( KeyDownEvent, handler ) );
@@ -178,7 +178,7 @@ public sealed partial class StudioWindow
     {
         if ( Refused( SourceNavigationUnavailable( replace ? "source-replace" : "source-find" ) ) )
             return;
-        await FocusToolAsync( WorkspaceDockingState.FindPane ).ConfigureAwait(false);
+        await FocusToolAsync( WorkspaceDockingState.FindPane );
         _findPanel.FocusSource( replace );
     }
 }

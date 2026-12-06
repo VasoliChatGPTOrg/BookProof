@@ -83,7 +83,7 @@ internal sealed class ZoteroWebConnectionDialog : StudioDialog, IDisposable
         ReferenceProviderStatus status;
         try
         {
-            status = await _connect( key, _closing.Token ).ConfigureAwait(false);
+            status = await _connect( key, _closing.Token );
         }
         catch ( OperationCanceledException )
         {

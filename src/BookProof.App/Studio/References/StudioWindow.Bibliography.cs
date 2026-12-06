@@ -20,7 +20,7 @@ public sealed partial class StudioWindow
         var revision = Session.Project.After!;
         // The project style comes from the one style seam; a saved style that cannot be resolved refuses with its reason.
         var ( choice, scope, existing ) = await Task.Run( () => ( CitationStyles.Choice( library, work.Token ), CitationScope.Collect( library, revision, work.Token ),
-            BibliographyGeneration.GeneratedIn( revision ) ), work.Token ).ConfigureAwait(false);
+            BibliographyGeneration.GeneratedIn( revision ) ), work.Token );
         if ( !Current() )
             return;
         if ( existing is not null )
@@ -29,11 +29,11 @@ public sealed partial class StudioWindow
             return;
         }
 
-        var preview = await Task.Run( () => BibliographyGeneration.Prepare( scope, choice, UiText.BibliographyDefaultHeading, work.Token ), work.Token ).ConfigureAwait(false);
+        var preview = await Task.Run( () => BibliographyGeneration.Prepare( scope, choice, UiText.BibliographyDefaultHeading, work.Token ), work.Token );
         if ( !Current() )
             return;
         var dialog = new BibliographyDialog( preview, choice.Option.Title, context.Selection.Source.Buffer.Path, scope.Occurrences.Length );
-        if ( await dialog.ShowDialog<string?>( this ).ConfigureAwait(false) is not { } heading )
+        if ( await dialog.ShowDialog<string?>( this ) is not { } heading )
             return;
         if ( !Current() )
         {
@@ -45,7 +45,7 @@ public sealed partial class StudioWindow
         await TransformContentAsync( context.Selection,
             ( source, anchor, active, ct ) => BibliographyGeneration.Insert( source, anchor, active, bibliography, ct ),
             UiText.Format( UiText.BibliographyInserted, bibliography.Entries.Length ),
-            Current ).ConfigureAwait(false);
+            Current );
         return;
 
         bool Current() => work.IsCurrent && CurrentContentDialog( context );

@@ -20,7 +20,7 @@ public sealed partial class EditingSession
                 return edited;
             },
             staleContext,
-            ct ).ConfigureAwait(false);
+            ct ).ConfigureAwait( false );
         return result ?? throw new InvalidOperationException( staleContext );
     }
 }

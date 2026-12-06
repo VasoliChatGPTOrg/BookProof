@@ -13,7 +13,7 @@ public sealed partial class StudioWindow
     {
         var library = Session.Project.Citations;
         var occurrence = await DescribeCitationAsync( context.Selection, work,
-            ( revision, path, source, anchor, active, ct ) => CitationEditing.At( library, revision, path, source, anchor, active, ct ) ).ConfigureAwait(false);
+            ( revision, path, source, anchor, active, ct ) => CitationEditing.At( library, revision, path, source, anchor, active, ct ) );
         if ( !Current() )
             return;
         if ( occurrence is null )
@@ -22,7 +22,7 @@ public sealed partial class StudioWindow
             return;
         }
 
-        if ( await Dialogs.CitationEditAsync( this, occurrence, library.Items ).ConfigureAwait(false) is not { Length: > 0 } items || !Current() )
+        if ( await Dialogs.CitationEditAsync( this, occurrence, library.Items ) is not { Length: > 0 } items || !Current() )
             return;
         Session.ChangeCitations( library, CitationEditing.Replace( library, Session.Project.After!, occurrence.Id, [ .. items ] ) );
         UpdateContentCommands();

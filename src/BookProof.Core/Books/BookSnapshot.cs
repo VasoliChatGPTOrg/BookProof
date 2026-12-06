@@ -75,9 +75,9 @@ public sealed class BookSnapshot
         {
             var mime = archive.CreateEntry( EpubFormat.MimetypePath, CompressionLevel.NoCompression );
             var stream = mime.Open();
-            await using (stream.ConfigureAwait(false))
+            await using ( stream.ConfigureAwait( false ) )
             {
-                await stream.WriteAsync( Encoding.ASCII.GetBytes( EpubFormat.MimeType ), ct ).ConfigureAwait(false);
+                await stream.WriteAsync( Encoding.ASCII.GetBytes( EpubFormat.MimeType ), ct ).ConfigureAwait( false );
             }
 
             foreach ( var ( path, bytes ) in _resources )
@@ -86,8 +86,8 @@ public sealed class BookSnapshot
                     continue;
                 var entry = archive.CreateEntry( path, CompressionLevel.Optimal );
                 var entryStream = entry.Open();
-                await using var entryStreamScope = entryStream.ConfigureAwait(false);
-                await entryStream.WriteAsync( bytes.AsMemory(), ct ).ConfigureAwait(false);
+                await using var entryStreamScope = entryStream.ConfigureAwait( false );
+                await entryStream.WriteAsync( bytes.AsMemory(), ct ).ConfigureAwait( false );
             }
         }
         return memory.ToArray();

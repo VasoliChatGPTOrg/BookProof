@@ -79,7 +79,7 @@ public sealed partial class StudioWindow
                 return;
             if ( id == InspectorPane )
             {
-                await ExecuteAsync( "hide-inspector" ).ConfigureAwait(false);
+                await ExecuteAsync( "hide-inspector" );
                 return;
             }
             ToolDock!.Hide( id );

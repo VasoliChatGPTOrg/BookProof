@@ -228,7 +228,7 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
         };
         host.Loaded += ( _, _ ) => events.Start( async () =>
         {
-            var bitmap = inlineSvg ? await document.Images.FindInlineSvgAsync( element.OuterHtml, zoom ).ConfigureAwait(false) : await document.Images.FindAsync( source, zoom ).ConfigureAwait(false);
+            var bitmap = inlineSvg ? await document.Images.FindInlineSvgAsync( element.OuterHtml, zoom ) : await document.Images.FindAsync( source, zoom );
             if ( !document.IsOpen )
                 return;
             if ( bitmap is null )

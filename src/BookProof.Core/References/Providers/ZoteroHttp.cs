@@ -68,7 +68,7 @@ internal static class ZoteroHttp
         try
         {
             var body = await response.Content.ReadAsStreamAsync( limit.Token ).ConfigureAwait( false );
-            await using var body1 = body.ConfigureAwait(false);
+            await using var body1 = body.ConfigureAwait( false );
             using var buffer = new MemoryStream();
             var chunk = new byte[ ReadChunkBytes ];
             int read;

@@ -180,7 +180,7 @@ public sealed partial class StudioWindow
             await OpenExplorerLocationAsync( new DocumentLocation( row.Side, row.Path )
             {
                 SourceOffset = row.Diagnostic.Offset
-            } ).ConfigureAwait(false);
+            } );
             if ( !ReferenceEquals( session, Session ) || buffer.Draft != row.Source || !Views[ row.Side ].Editors.TryGetValue( row.Path, out var editor ) )
                 return;
             editor.Select( row.Diagnostic.Offset, row.Diagnostic.Length );

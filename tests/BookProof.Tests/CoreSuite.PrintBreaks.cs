@@ -26,8 +26,11 @@ internal sealed partial class CoreSuite
                     "Hyphenation and line counts the book states were declared again" );
 
                 var stated = PrintBreakStyle.Read( PrintProfileStating( ( "hyphenation", true ), ( "longWords", true ), ( "widows", 1 ), ( "orphans", 5 ), ( "keepNext", true ), ( "keepTogether", true ) ), book );
-                Check( stated is { Hyphenates: true, HyphenationFromBook: false, Css: "body, p { hyphens: auto !important } body, p { overflow-wrap: break-word !important } body, p { widows: 1 !important } "
-                    + "body, p { orphans: 5 !important } h1, h2, h3, h4, h5, h6 { break-after: avoid !important } p { break-inside: avoid !important }" }, "The stated breaking settings do not override the book: " + stated.Css );
+                Check( stated is
+                {
+                    Hyphenates: true, HyphenationFromBook: false, Css: "body, p { hyphens: auto !important } body, p { overflow-wrap: break-word !important } body, p { widows: 1 !important } "
+                    + "body, p { orphans: 5 !important } h1, h2, h3, h4, h5, h6 { break-after: avoid !important } p { break-inside: avoid !important }"
+                }, "The stated breaking settings do not override the book: " + stated.Css );
 
                 var off = PrintBreakStyle.Read( PrintProfileStating( ( "hyphenation", false ), ( "keepNext", false ), ( "longWords", false ), ( "keepTogether", false ), ( "linearizeTables", false ) ), book );
                 Check( off is { Hyphenates: false, Css: "body, p { hyphens: manual !important } h1, h2, h3, h4, h5, h6 { break-after: auto }" },
@@ -40,7 +43,7 @@ internal sealed partial class CoreSuite
                     "Linearizing reaches a table without a presentation role or a table nested in a cell: " + linearized );
                 Check( PrintSettingsAreKnown( PrintBreakStyle.SettingKeys ), "A breaking setting is not in the registry" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #449 ("language-aware hyphenation and wrapping without modifying canonical text"; "test long words,
         // multilingual"; "exact source text ... coverage, no truncation"; "clear exceptions/warnings"): with hyphenation on,
@@ -50,18 +53,18 @@ internal sealed partial class CoreSuite
         const string cyrillic = "Непрестаним разговорима о међународним односима, најразличитијим непредвидљивостима, предузетништву, самоуправљању и одговорностима.";
         const string english = "Internationalization characteristically demonstrates misunderstandings, responsibilities, interchangeability and counterproductive disproportionality.";
         var words = $"<p>{latin} {latin}</p><p lang='sr-Cyrl' xml:lang='sr-Cyrl'>{cyrillic} {cyrillic}</p><p lang='en' xml:lang='en'>{english} {english}</p>";
-        var multilingual = await PrintBodyBook( PrintBreakBase + " p { padding: 0 45pt }", "", words ).ConfigureAwait(false);
+        var multilingual = await PrintBodyBook( PrintBreakBase + " p { padding: 0 45pt }", "", words ).ConfigureAwait( false );
         var source = string.Concat( ( latin + latin + cyrillic + cyrillic + english + english ).Where( char.IsLetterOrDigit ) );
 
         await Test( "Hyphenation breaks Serbian Latin, Serbian Cyrillic and English words by their language, keeps every letter of the source and reports a book without a language",
             async () =>
             {
                 var before = ResourceBytes( multilingual );
-                var plain = ( await Print( multilingual ).ConfigureAwait(false) ).Layout;
+                var plain = ( await Print( multilingual ).ConfigureAwait( false ) ).Layout;
                 Check( LineEndHyphens( plain ) == 0 && Letters( plain ) == source && plain.Findings.IsEmpty,
                     $"A print without hyphenation broke a word or lost text: {LineEndHyphens( plain )} / {Letters( plain ) == source} / {string.Join( " | ", plain.Findings.Select( reported => reported.Kind + ": " + reported.Message ) )}" );
 
-                var hyphenated = ( await Print( multilingual, ( "hyphenation", true ) ).ConfigureAwait(false) ).Layout;
+                var hyphenated = ( await Print( multilingual, ( "hyphenation", true ) ).ConfigureAwait( false ) ).Layout;
                 Check( Letters( hyphenated ) == source, "Hyphenation changed or lost letters of the source: " + Letters( hyphenated ) );
                 Check( hyphenated.Findings.IsEmpty && PrintPagesText( hyphenated ) != PrintPagesText( plain ), "Hyphenation did not change the lines or reported a finding" );
                 foreach ( var ( language, body ) in new[]
@@ -72,17 +75,17 @@ internal sealed partial class CoreSuite
                              ( "sr", $"<p>{cyrillic} {latin}</p>" )
                          } )
                 {
-                    var one = ( await Print( await PrintBodyBook( PrintBreakBase + " p { padding: 0 45pt }", "", body, language ).ConfigureAwait(false), ( "hyphenation", true ) ).ConfigureAwait(false) ).Layout;
+                    var one = ( await Print( await PrintBodyBook( PrintBreakBase + " p { padding: 0 45pt }", "", body, language ).ConfigureAwait( false ), ( "hyphenation", true ) ).ConfigureAwait( false ) ).Layout;
                     Check( LineEndHyphens( one ) > 0 && one.Findings.IsEmpty, $"No word was hyphenated in a book whose language is {language}" );
                 }
 
-                var nameless = await PrintBodyBook( PrintBreakBase + " p { padding: 0 45pt }", "", $"<p>{latin} {latin}</p>", null ).ConfigureAwait(false);
-                var unknown = ( await Print( nameless, ( "hyphenation", true ) ).ConfigureAwait(false) ).Layout;
+                var nameless = await PrintBodyBook( PrintBreakBase + " p { padding: 0 45pt }", "", $"<p>{latin} {latin}</p>", null ).ConfigureAwait( false );
+                var unknown = ( await Print( nameless, ( "hyphenation", true ) ).ConfigureAwait( false ) ).Layout;
                 Check( unknown.Findings is [ { Kind: PrintFindingKind.HyphenationLanguageUnknown } finding ] && finding.Message == ErrorText.PrintHyphenationNeedsTheBookLanguage && LineEndHyphens( unknown ) == 0
-                       && ( await Print( nameless ).ConfigureAwait(false) ).Layout.Findings.IsEmpty,
+                       && ( await Print( nameless ).ConfigureAwait( false ) ).Layout.Findings.IsEmpty,
                     "A book without a language was hyphenated or the missing language was not reported once" );
                 Check( SameResources( multilingual, before ) && multilingual.Documents.All( document => !document.Dirty ), "Hyphenation changed the book" );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #449 ("test long words"; "no truncation"): a word wider than the line runs over the edge of the page unless
         // the profile breaks long words; then every piece is inside the page and no letter is lost.
@@ -90,55 +93,55 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var word = string.Concat( Enumerable.Repeat( "nepredvidljivostima", 12 ) );
-                var book = await PrintBodyBook( PrintBreakBase, "", $"<p>Pre {word} posle.</p>" ).ConfigureAwait(false);
-                var whole = ( await Print( book ).ConfigureAwait(false) ).Layout;
-                var broken = ( await Print( book, ( "longWords", true ) ).ConfigureAwait(false) ).Layout;
+                var book = await PrintBodyBook( PrintBreakBase, "", $"<p>Pre {word} posle.</p>" ).ConfigureAwait( false );
+                var whole = ( await Print( book ).ConfigureAwait( false ) ).Layout;
+                var broken = ( await Print( book, ( "longWords", true ) ).ConfigureAwait( false ) ).Layout;
                 Check( RightEdge( whole ) > whole.Pages[ 0 ].WidthPoints && RightEdge( broken ) <= broken.Pages[ 0 ].WidthPoints,
                     $"The long word is not inside the page only with the setting: {RightEdge( whole )} / {RightEdge( broken )}" );
                 Check( Letters( broken ) == "Pre" + word + "posle" && Letters( whole ) == Letters( broken ), "Breaking a long word lost or changed letters: " + Letters( broken ) );
                 return;
                 static double RightEdge( PrintLayout layout ) => layout.Pages.SelectMany( page => page.TextRuns ).Max( run => run.Bounds.Left + run.Bounds.Width );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
-        var perPage = LinesPerPage( ( await Print( await PrintBodyBook( PrintBreakBase, "", $"<p>{Lines( "r", 90 )}</p>" ).ConfigureAwait(false) ).ConfigureAwait(false) ).Layout )[ 0 ];
+        var perPage = LinesPerPage( ( await Print( await PrintBodyBook( PrintBreakBase, "", $"<p>{Lines( "r", 90 )}</p>" ).ConfigureAwait( false ) ).ConfigureAwait( false ) ).Layout )[ 0 ];
 
         await Test( "Widows, orphans, headings kept with what follows and paragraphs kept together decide the lines at a page break, and a paragraph taller than a page still ends",
             async () =>
             {
                 Check( perPage > 12, $"The page holds too few lines to test breaks: {perPage}" );
                 var orphan = $"<p>{Lines( "a", perPage - 1 )}</p><p>{Lines( "b", 6 )}</p>";
-                Check( ( await Pages( orphan ).ConfigureAwait(false) ).SequenceEqual( [ perPage - 1, 6 ] ) && ( await Pages( orphan, ( "orphans", 1 ) ).ConfigureAwait(false) ).SequenceEqual( [ perPage, 5 ] ),
-                    $"One line of a paragraph at the foot of a page did not follow the orphans setting: {string.Join( ",", await Pages( orphan ).ConfigureAwait(false) )} / {string.Join( ",", await Pages( orphan, ( "orphans", 1 ) ).ConfigureAwait(false) )}" );
+                Check( ( await Pages( orphan ).ConfigureAwait( false ) ).SequenceEqual( [ perPage - 1, 6 ] ) && ( await Pages( orphan, ( "orphans", 1 ) ).ConfigureAwait( false ) ).SequenceEqual( [ perPage, 5 ] ),
+                    $"One line of a paragraph at the foot of a page did not follow the orphans setting: {string.Join( ",", await Pages( orphan ).ConfigureAwait( false ) )} / {string.Join( ",", await Pages( orphan, ( "orphans", 1 ) ).ConfigureAwait( false ) )}" );
 
                 var widow = $"<p>{Lines( "a", perPage - 5 )}</p><p>{Lines( "b", 6 )}</p>";
-                Check( ( await Pages( widow ).ConfigureAwait(false) ).SequenceEqual( [ perPage - 1, 2 ] ) && ( await Pages( widow, ( "widows", 1 ) ).ConfigureAwait(false) ).SequenceEqual( [ perPage, 1 ] ) && ( await Pages( widow, ( "widows", 4 ) ).ConfigureAwait(false) ).SequenceEqual( [ perPage - 3, 4 ] ),
-                    $"The last lines of a paragraph at the head of a page did not follow the widows setting: {string.Join( ",", await Pages( widow ).ConfigureAwait(false) )} / {string.Join( ",", await Pages( widow, ( "widows", 1 ) ).ConfigureAwait(false) )} / {string.Join( ",", await Pages( widow, ( "widows", 4 ) ).ConfigureAwait(false) )}" );
+                Check( ( await Pages( widow ).ConfigureAwait( false ) ).SequenceEqual( [ perPage - 1, 2 ] ) && ( await Pages( widow, ( "widows", 1 ) ).ConfigureAwait( false ) ).SequenceEqual( [ perPage, 1 ] ) && ( await Pages( widow, ( "widows", 4 ) ).ConfigureAwait( false ) ).SequenceEqual( [ perPage - 3, 4 ] ),
+                    $"The last lines of a paragraph at the head of a page did not follow the widows setting: {string.Join( ",", await Pages( widow ).ConfigureAwait( false ) )} / {string.Join( ",", await Pages( widow, ( "widows", 1 ) ).ConfigureAwait( false ) )} / {string.Join( ",", await Pages( widow, ( "widows", 4 ) ).ConfigureAwait( false ) )}" );
 
                 var heading = $"<p>{Lines( "a", perPage - 1 )}</p><h2>Naslov</h2><p>{Lines( "b", 4 )}</p>";
-                Check( ( await Pages( heading ).ConfigureAwait(false) ).SequenceEqual( [ perPage - 1, 5 ] ) && ( await Pages( heading, ( "keepNext", false ) ).ConfigureAwait(false) ).SequenceEqual( [ perPage, 4 ] ),
-                    $"A heading at the foot of a page did not follow the keep-with-next setting: {string.Join( ",", await Pages( heading ).ConfigureAwait(false) )} / {string.Join( ",", await Pages( heading, ( "keepNext", false ) ).ConfigureAwait(false) )}" );
-                var free = await PrintBodyBook( PrintBreakBase + " h2 { break-after: auto }", "", heading ).ConfigureAwait(false);
-                var bound = await PrintBodyBook( PrintBreakBase + " h2 { break-after: avoid }", "", heading ).ConfigureAwait(false);
-                var ownBreak = LinesPerPage( ( await Print( free ).ConfigureAwait(false) ).Layout );
-                var overridden = LinesPerPage( ( await Print( free, ( "keepNext", true ) ).ConfigureAwait(false) ).Layout );
-                var ownKeep = LinesPerPage( ( await Print( bound, ( "keepNext", false ) ).ConfigureAwait(false) ).Layout );
+                Check( ( await Pages( heading ).ConfigureAwait( false ) ).SequenceEqual( [ perPage - 1, 5 ] ) && ( await Pages( heading, ( "keepNext", false ) ).ConfigureAwait( false ) ).SequenceEqual( [ perPage, 4 ] ),
+                    $"A heading at the foot of a page did not follow the keep-with-next setting: {string.Join( ",", await Pages( heading ).ConfigureAwait( false ) )} / {string.Join( ",", await Pages( heading, ( "keepNext", false ) ).ConfigureAwait( false ) )}" );
+                var free = await PrintBodyBook( PrintBreakBase + " h2 { break-after: auto }", "", heading ).ConfigureAwait( false );
+                var bound = await PrintBodyBook( PrintBreakBase + " h2 { break-after: avoid }", "", heading ).ConfigureAwait( false );
+                var ownBreak = LinesPerPage( ( await Print( free ).ConfigureAwait( false ) ).Layout );
+                var overridden = LinesPerPage( ( await Print( free, ( "keepNext", true ) ).ConfigureAwait( false ) ).Layout );
+                var ownKeep = LinesPerPage( ( await Print( bound, ( "keepNext", false ) ).ConfigureAwait( false ) ).Layout );
                 Check( ownBreak.SequenceEqual( [ perPage, 4 ] ) && overridden.SequenceEqual( [ perPage - 1, 5 ] ) && ownKeep.SequenceEqual( [ perPage - 1, 5 ] ),
                     $"The book's own break after a heading did not apply by default, yield to the stated keep and survive the keep switched off: {string.Join( ",", ownBreak )} / {string.Join( ",", overridden )} / {string.Join( ",", ownKeep )}" );
 
                 var together = $"<p>{Lines( "a", perPage - 4 )}</p><p>{Lines( "b", 8 )}</p>";
-                Check( ( await Pages( together ).ConfigureAwait(false) ).SequenceEqual( [ perPage, 4 ] ) && ( await Pages( together, ( "keepTogether", true ) ).ConfigureAwait(false) ).SequenceEqual( [ perPage - 4, 8 ] ),
-                    $"A paragraph kept together did not move whole to the next page: {string.Join( ",", await Pages( together ).ConfigureAwait(false) )} / {string.Join( ",", await Pages( together, ( "keepTogether", true ) ).ConfigureAwait(false) )}" );
+                Check( ( await Pages( together ).ConfigureAwait( false ) ).SequenceEqual( [ perPage, 4 ] ) && ( await Pages( together, ( "keepTogether", true ) ).ConfigureAwait( false ) ).SequenceEqual( [ perPage - 4, 8 ] ),
+                    $"A paragraph kept together did not move whole to the next page: {string.Join( ",", await Pages( together ).ConfigureAwait( false ) )} / {string.Join( ",", await Pages( together, ( "keepTogether", true ) ).ConfigureAwait( false ) )}" );
 
-                var tall = await PrintBodyBook( PrintBreakBase, "", $"<p>{Lines( "a", 3 )}</p><p>{Lines( "b", perPage * 2 + 5 )}</p><p>{Lines( "c", 3 )}</p>" ).ConfigureAwait(false);
-                var kept = await Print( tall, ( "keepTogether", true ) ).ConfigureAwait(false);
+                var tall = await PrintBodyBook( PrintBreakBase, "", $"<p>{Lines( "a", 3 )}</p><p>{Lines( "b", perPage * 2 + 5 )}</p><p>{Lines( "c", 3 )}</p>" ).ConfigureAwait( false );
+                var kept = await Print( tall, ( "keepTogether", true ) ).ConfigureAwait( false );
                 var pages = LinesPerPage( kept.Layout );
                 Check( pages.Sum() == perPage * 2 + 11 && pages.Length is >= 3 and <= 5 && pages.All( count => count <= perPage ),
                     "A paragraph taller than a page did not end with every line on a page: " + string.Join( ",", pages ) );
-                Check( kept.Pdf.SequenceEqual( ( await Print( tall, ( "keepTogether", true ) ).ConfigureAwait(false) ).Pdf ), "The same book and breaking settings did not give the same PDF" );
+                Check( kept.Pdf.SequenceEqual( ( await Print( tall, ( "keepTogether", true ) ).ConfigureAwait( false ) ).Pdf ), "The same book and breaking settings did not give the same PDF" );
                 return;
 
-                async Task<int[]> Pages( string body, params ( string Key, object Value )[] values ) => LinesPerPage( ( await Print( await PrintBodyBook( PrintBreakBase, "", body ).ConfigureAwait(false), values ).ConfigureAwait(false) ).Layout );
-            } ).ConfigureAwait(false);
+                async Task<int[]> Pages( string body, params ( string Key, object Value )[] values ) => LinesPerPage( ( await Print( await PrintBodyBook( PrintBreakBase, "", body ).ConfigureAwait( false ), values ).ConfigureAwait( false ) ).Layout );
+            } ).ConfigureAwait( false );
 
         // Issue #449 ("preserve semantic tables unless explicit output-only layout-table linearization"; "tables"): with
         // the setting on, the cells of a layout table stand one under the other while a data table keeps its row, and
@@ -147,11 +150,11 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var book = await PrintBodyBook( PrintBreakBase, "", "<table role='presentation'><tr><td>levo</td><td>desno</td></tr><tr><td>dole</td><td><table><tr><td>unutra1</td><td>unutra2</td></tr></table></td></tr></table>"
-                                                                    + "<table><tr><th>zaglavlje1</th><th>zaglavlje2</th></tr><tr><td>podatak1</td><td>podatak2</td></tr></table>" ).ConfigureAwait(false);
+                                                                    + "<table><tr><th>zaglavlje1</th><th>zaglavlje2</th></tr><tr><td>podatak1</td><td>podatak2</td></tr></table>" ).ConfigureAwait( false );
                 var before = ResourceBytes( book );
 
-                var rows = ( await Print( book ).ConfigureAwait(false) ).Layout;
-                var linear = ( await Print( book, ( "linearizeTables", true ) ).ConfigureAwait(false) ).Layout;
+                var rows = ( await Print( book ).ConfigureAwait( false ) ).Layout;
+                var linear = ( await Print( book, ( "linearizeTables", true ) ).ConfigureAwait( false ) ).Layout;
                 Check( SameRow( rows, "levo", "desno" ) && SameRow( rows, "unutra1", "unutra2" ) && SameRow( rows, "podatak1", "podatak2" ), "A print without the setting did not lay the tables out in rows" );
                 Check( !SameRow( linear, "levo", "desno" ) && BaselineOf( linear, "levo" ) < BaselineOf( linear, "desno" ) && BaselineOf( linear, "desno" ) < BaselineOf( linear, "dole" ),
                     "The cells of the layout table do not stand one under the other in reading order" );
@@ -162,7 +165,7 @@ internal sealed partial class CoreSuite
                 static double BaselineOf( PrintLayout layout, string word ) => Math.Round( layout.Pages.SelectMany( page => page.TextRuns ).First( run => run.Text.Contains( word, StringComparison.Ordinal ) ).Baseline, 1 );
 
                 static bool SameRow( PrintLayout layout, string left, string right ) => BaselineOf( layout, left ) == BaselineOf( layout, right );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         return;
 
         static Task<PrintOutput> Print( Book source, params ( string Key, object Value )[] values ) => PrintLinesOnA6( source, ( "exactLine", 12 ), values );

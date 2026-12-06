@@ -33,6 +33,6 @@ internal sealed partial class CoreSuite
                     "A declared book language was reported, or an HTML document without one was not" );
                 return Task.CompletedTask;
                 int Count( AccessibilityRule rule ) => findings.Count( finding => finding.Rule == rule );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
     }
 }

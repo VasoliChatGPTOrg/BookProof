@@ -23,14 +23,14 @@ internal sealed partial class CoreSuite
                 var low = mixedSource.IndexOf( "low", StringComparison.Ordinal );
                 var high = mixedSource.IndexOf( "high", StringComparison.Ordinal ) + "high".Length;
                 var mixed = SourceInlineFormatting.Inspect( mixedSource, low, high );
-                Check( mixed is { Common: InlineFormat.None, Present: (InlineFormat.Superscript | InlineFormat.Subscript) } );
+                Check( mixed is { Common: InlineFormat.None, Present: ( InlineFormat.Superscript | InlineFormat.Subscript ) } );
                 var parsed = XDocument.Parse( result.Text );
                 Check( parsed.Descendants().Single( element => element.Name.LocalName == "sup" ).Value == "Č😀" );
                 Check( parsed.Descendants().Where( element => element.Name.LocalName == "sub" ).Select( element => element.Value ).SequenceEqual( [ "AB", "D" ] ) );
                 Check( parsed.Descendants().Count( element => element.Attribute( "id" )?.Value == "original" ) == 1 );
                 Check( parsed.Descendants().Single( element => element.Name.LocalName == "a" ).Attribute( "href" )?.Value == "#anchor" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "Format capture reads the first selected text or caret and keeps plain formatting as an explicit empty set",
             () =>
@@ -42,7 +42,7 @@ internal sealed partial class CoreSuite
                 Check( SourceInlineFormatting.Capture( source, selection.Active, selection.Anchor ) == marked );
                 Check( SourceInlineFormatting.Capture( source, selection.Active - 2, selection.Active - 2 ) == InlineFormat.None );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "Clearing mixed nested marks retains links footnotes page markers every ID and the formatting outside a reverse selection",
             () =>
@@ -64,7 +64,7 @@ internal sealed partial class CoreSuite
                 Check( xml.Root!.Value == XDocument.Parse( source ).Root!.Value && result.Anchor > result.Active );
                 Check( result.Text.EndsWith( source[ source.IndexOf( "<aside", StringComparison.Ordinal ) .. ], StringComparison.Ordinal ) );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "Format painting replaces existing direct marks exactly while retaining semantic anchors and surrounding source",
             () =>
@@ -84,14 +84,14 @@ internal sealed partial class CoreSuite
                 Check( DirectMarks( xml.DescendantNodes().OfType<XText>().Single( text => text.Value == "Target" ) ) == InlineFormat.None );
                 Check( DirectMarks( xml.DescendantNodes().OfType<XText>().Single( text => text.Value == "Source" ) ) == formats );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "Clear and paint share draft history and export without changing unrelated archive bytes",
             async () =>
             {
-                var session = await SourceSession().ConfigureAwait(false);
+                var session = await SourceSession().ConfigureAwait( false );
                 var book = session.Project.After!;
-                await book.ReplaceDocumentSourceAsync( "book.xhtml", XhtmlSource( "<p id='target'><b id='word'>Alpha</b></p>" ) ).ConfigureAwait(false);
+                await book.ReplaceDocumentSourceAsync( "book.xhtml", XhtmlSource( "<p id='target'><b id='word'>Alpha</b></p>" ) ).ConfigureAwait( false );
                 var baseline = book.Resources.ToDictionary( entry => entry.Key, entry => entry.Value );
                 var buffer = session.Open( BookSide.Revision, "book.xhtml" );
                 var source = buffer.Draft;
@@ -102,11 +102,11 @@ internal sealed partial class CoreSuite
                 Check( session.RedoDraft( buffer ) && buffer.Draft == result.Text );
                 result = SourceInlineFormatting.Paint( result.Text, result.Anchor, result.Active, InlineFormat.Italic | InlineFormat.Strikethrough, new() );
                 session.UpdateDraft( buffer, result.Text );
-                await session.ApplyDraftsAsync().ConfigureAwait(false);
-                var reloaded = await Book.LoadBytesAsync( "paint.epub", await session.Project.After!.ExportBytesAsync().ConfigureAwait(false) ).ConfigureAwait(false);
+                await session.ApplyDraftsAsync().ConfigureAwait( false );
+                var reloaded = await Book.LoadBytesAsync( "paint.epub", await session.Project.After!.ExportBytesAsync().ConfigureAwait( false ) ).ConfigureAwait( false );
                 Check( reloaded.GetDocumentSource( buffer.Path ) == result.Text );
                 Check( baseline.Where( entry => entry.Key != buffer.Path ).All( entry => reloaded.Resources[ entry.Key ].SequenceEqual( entry.Value ) ) );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "Plain-format operations are exact no-ops and invalid boundaries unsupported flags and forbidden marks are refused",
             () =>
@@ -124,7 +124,7 @@ internal sealed partial class CoreSuite
                     AllowedElements = ValidationProfile.Set( [] )
                 } ) );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
     }
 
     private static InlineFormat DirectMarks( XText text ) => text.Ancestors().Aggregate( InlineFormat.None,

@@ -33,7 +33,7 @@ internal sealed partial class CoreSuite
                 }
 
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #455 (test selectors; ordered rules; selected elements only): rules run in order over the elements their
         // selectors choose, a later rule reads what an earlier one declared, and everything outside the changed style
@@ -64,7 +64,7 @@ internal sealed partial class CoreSuite
                 Check( only.Findings.IsEmpty && only.AcceptAll().IsEmpty && only.RuleSummaries.Select( summary => summary.Elements ).SequenceEqual( [ 1, 0 ] ),
                     "A rule that declares what an element already declares, or selects nothing, reported a change" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #455 (test specificity; preview cascade/effective value before and after): each change lists the value the
         // cascade gives before and after with its source, so a declaration a stylesheet's !important overrides is shown
@@ -87,7 +87,7 @@ internal sealed partial class CoreSuite
                 Check( important.Findings.Single() is { After: "right !important", Overridden: false, EffectiveAfter: { Value: "right", Important: true, FromStyleAttribute: true } },
                     "An important declaration on the element did not win over an important stylesheet declaration" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #455 (test CSS variables): custom properties keep their letter case and their whole value, including
         // semicolons and commas inside parentheses and quotes, while ordinary property names are matched without case.
@@ -97,8 +97,8 @@ internal sealed partial class CoreSuite
                 var preview = CssPreview( "<p style=\"--Accent: #c00; --accent: url('a;b.png'); COLOR: var(--accent, rgb(1, 2, 3)); font: 1em 'A; B'\">One</p>", null,
                     CssRule( "p", "--accent: blue; rename --Accent to --brand; replace color: var(--accent, rgb(1,  2, 3)) with var(--brand); border-color: var(--brand, red)" ) );
                 Check( preview.Findings.Select( finding => ( finding.Property, finding.ResultProperty, finding.Before, finding.After ) ).SequenceEqual( [
-                        ( "--accent", "--accent", "url('a;b.png')", "blue" ), ( "--Accent", "--brand", "#c00", "#c00" ),
-                        ( "color", "COLOR", "var(--accent, rgb(1, 2, 3))", "var(--brand)" ), ( "border-color", "border-color", null, "var(--brand, red)" ) ] ),
+                    ( "--accent", "--accent", "url('a;b.png')", "blue" ), ( "--Accent", "--brand", "#c00", "#c00" ),
+                    ( "color", "COLOR", "var(--accent, rgb(1, 2, 3))", "var(--brand)" ), ( "border-color", "border-color", null, "var(--brand, red)" ) ] ),
                     "A custom property was matched without its case or a nested value was split: " + string.Join( " | ", preview.Findings.Select( finding => finding.Property + "=" + finding.Before + ">" + finding.After ) ) );
                 Check( WrittenBody( preview ) == "<p style=\"--brand: #c00; --accent: blue; COLOR: var(--brand); font: 1em 'A; B'; border-color: var(--brand, red)\">One</p>",
                     "The custom properties were not written in place: " + WrittenBody( preview ) );
@@ -108,7 +108,7 @@ internal sealed partial class CoreSuite
                 Check( XDocument.Parse( written ).Descendants().Single( element => element.Name.LocalName == "p" ).Attribute( "style" )!.Value == "margin: 0; font-family: \"Noto Serif\", 'A&B'",
                     "A quoted value was not escaped into a well-formed attribute: " + written );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #455 (test malformed syntax; no remote/script evaluation; deterministic diagnostics): a rule that cannot run is
         // named with its reason and refuses the whole dry run, a malformed document is refused with its path, and a
@@ -151,7 +151,7 @@ internal sealed partial class CoreSuite
                     "The rules that cannot run were not each named with their reason: " + string.Join( " | ", problems.Select( problem => problem.RuleId + ": " + problem.Message ) ) );
 
                 TransformSource[] documents = [ new( CssChapter, Chapter( "<p>One</p>" ) ) ];
-                Check( await TransformRefusal( () => Task.FromResult( CssTransformPipeline.Preview( new( [ good, broken ] ), documents ) ) ).ConfigureAwait(false) == problems[ 1 ].Message,
+                Check( await TransformRefusal( () => Task.FromResult( CssTransformPipeline.Preview( new( [ good, broken ] ), documents ) ) ).ConfigureAwait( false ) == problems[ 1 ].Message,
                     "A set with a malformed selector ran" );
                 Check( CssTransformPipeline.Preview( new( [ good, broken with
                 {
@@ -160,7 +160,7 @@ internal sealed partial class CoreSuite
                 Check( await TransformRefusal( () => Task.FromResult( CssTransformPipeline.Preview( new( [ good with
                     {
                         Scope = TransformScope.Listed( [ CssSheet ] )
-                    } ] ), documents ) ) ).ConfigureAwait(false) == ErrorText.Format( ErrorText.TransformRuleResourceNotContent, good.Name, CssSheet ),
+                    } ] ), documents ) ) ).ConfigureAwait( false ) == ErrorText.Format( ErrorText.TransformRuleResourceNotContent, good.Name, CssSheet ),
                     "A listed path that is not a content document was ignored" );
 
                 var malformed = Refusal( () => CssTransformPipeline.Preview( new( [ good ] ), [ new( CssChapter, Chapter( "<p>One" ) ) ] ) );
@@ -173,7 +173,7 @@ internal sealed partial class CoreSuite
                 Check( touched.Contains( "<h2 style=';;COLOR:red;;'>Two</h2>", StringComparison.Ordinal ) && !touched.Contains( "margin", StringComparison.Ordinal ),
                     "An element no rule changed was rewritten, or the removed declaration stayed: " + BodyOf( touched ) );
                 _ = XDocument.Parse( touched );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #455 (reject/accept individually; diagnostics deterministic): accepting a subset writes exactly those changes,
         // a change that reads an earlier change of the same declaration cannot be written without it, and the same input
@@ -187,7 +187,7 @@ internal sealed partial class CoreSuite
                 Check( preview.Findings.Select( finding => ( finding.Offset == preview.Findings[ 0 ].Offset, finding.After ) ).SequenceEqual( [ ( true, "red" ), ( false, "red" ), ( true, "green" ), ( true, "0" ) ] ),
                     "The findings were not numbered in rule order, then document order" );
                 Check( WrittenBody( preview, 2, 4 ) == "<p style=\"margin: 0\">One</p>\n<p style=\"color: red\">Two</p>", "A subset wrote other changes than the accepted ones" );
-                Check( await TransformRefusal( () => Task.FromResult( preview.Accept( [ 3 ] ) ) ).ConfigureAwait(false) == ErrorText.Format( ErrorText.CssRuleChangeNeedsEarlierChange, 3, 1 ),
+                Check( await TransformRefusal( () => Task.FromResult( preview.Accept( [ 3 ] ) ) ).ConfigureAwait( false ) == ErrorText.Format( ErrorText.CssRuleChangeNeedsEarlierChange, 3, 1 ),
                     "A change was written without the change whose declaration it reads" );
                 Check( preview.Accept( [] ).IsEmpty, "Accepting nothing wrote a document" );
 
@@ -207,7 +207,7 @@ internal sealed partial class CoreSuite
                 return;
 
                 static string Shown( CssTransformFinding finding ) => $"{finding.Number} {finding.Path} {finding.Offset} {finding.Element} {finding.Property} {finding.Before} {finding.After} {string.Join( ',', finding.DependsOn )}";
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #455 (import/export): a CSS rules file holds every field of every rule and operation in order, reads back to an
         // equal set and writes the same text again; the text rules reader (#454) and this reader refuse each other's files by
@@ -239,7 +239,7 @@ internal sealed partial class CoreSuite
                 return Task.CompletedTask;
 
                 string Read( string file ) => Refusal( () => CssTransformRuleFile.Parse( file ) );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #455 (no mutation; unchanged original; one-transaction apply; selected elements only): the session dry run
         // reads the Revision with its drafts and linked stylesheet and changes nothing; the explicit apply writes the
@@ -247,40 +247,40 @@ internal sealed partial class CoreSuite
         await Test( "A session CSS preview changes nothing, and applying it writes one undoable step that leaves the Original and every stylesheet byte-identical",
             async () =>
             {
-                var session = await CssSession().ConfigureAwait(false);
+                var session = await CssSession().ConfigureAwait( false );
                 var ( original, revision ) = BookSnapshots( session );
                 var version = session.ChangeVersion;
                 var rules = new CssTransformRuleSet( [ CssRule( "p.note", "text-align: right; text-indent: 0" ) ] );
-                var preview = await session.PreviewCssTransformsAsync( rules ).ConfigureAwait(false);
+                var preview = await session.PreviewCssTransformsAsync( rules ).ConfigureAwait( false );
                 Check( preview.Findings.Select( finding => ( finding.Path, finding.Property ) ).SequenceEqual( [ ( "a.xhtml", "text-align" ), ( "a.xhtml", "text-indent" ), ( "b.xhtml", "text-align" ), ( "b.xhtml", "text-indent" ) ] )
                        && preview.Findings[ 0 ].EffectiveBefore is { Value: "justify", Source: "p.note" } && preview.Findings[ 2 ] is { Overridden: true, EffectiveAfter.Source: ".fixed" },
                     "The session preview did not read both chapters with the linked stylesheet" );
                 Check( SameBooks( session, original, revision ) && session.ChangeVersion == version && !session.CanUndo,
                     "The preview changed a resource or the history" );
 
-                var foreign = await ( await CssSession().ConfigureAwait(false) ).PreviewCssTransformsAsync( rules ).ConfigureAwait(false);
-                Check( await TransformRefusal( () => session.ApplyCssTransformsAsync( foreign ) ).ConfigureAwait(false) == ErrorText.SourceTransformationChanged && !session.CanUndo, "Another session's preview was applied" );
+                var foreign = await ( await CssSession().ConfigureAwait( false ) ).PreviewCssTransformsAsync( rules ).ConfigureAwait( false );
+                Check( await TransformRefusal( () => session.ApplyCssTransformsAsync( foreign ) ).ConfigureAwait( false ) == ErrorText.SourceTransformationChanged && !session.CanUndo, "Another session's preview was applied" );
 
                 // The existing edit-conformance policy also governs rule changes: a profile without inline styles refuses the apply whole.
-                Check( ( await TransformRefusal( () => session.ApplyCssTransformsAsync( preview ) ).ConfigureAwait(false) ).Length > 0 && !session.CanUndo && SameResources( revision, session.Project.After!.Resources.Snapshot() ),
+                Check( ( await TransformRefusal( () => session.ApplyCssTransformsAsync( preview ) ).ConfigureAwait( false ) ).Length > 0 && !session.CanUndo && SameResources( revision, session.Project.After!.Resources.Snapshot() ),
                     "A profile that forbids inline styles let the apply through or was left partly applied" );
                 session.ChangeValidationProfile( session.Project.Profile with
                 {
                     AllowInlineStyles = true
                 } );
                 var steps = session.HistoryCount;
-                preview = await session.PreviewCssTransformsAsync( rules ).ConfigureAwait(false);
-                var files = await session.ApplyCssTransformsAsync( preview, [ 1, 3, 4 ] ).ConfigureAwait(false);
+                preview = await session.PreviewCssTransformsAsync( rules ).ConfigureAwait( false );
+                var files = await session.ApplyCssTransformsAsync( preview, [ 1, 3, 4 ] ).ConfigureAwait( false );
                 var after = session.Project.After!;
                 Check( after.GetDocumentSource( "a.xhtml" ).Contains( "<p class='note' style=\"text-align: right\">Alpha</p>", StringComparison.Ordinal )
                        && after.GetDocumentSource( "b.xhtml" ).Contains( "<p class='note fixed' style=\"text-align: right; text-indent: 0\">Beta</p>", StringComparison.Ordinal ),
                     "The accepted subset was not written: " + after.GetDocumentSource( "a.xhtml" ) );
-                await StyledApplyWasOneUndoableStep( session, ( original, revision ), steps, files, () => session.ApplyCssTransformsAsync( preview ) ).ConfigureAwait(false);
+                await StyledApplyWasOneUndoableStep( session, ( original, revision ), steps, files, () => session.ApplyCssTransformsAsync( preview ) ).ConfigureAwait( false );
 
                 using var cancellation = new CancellationTokenSource();
-                await cancellation.CancelAsync().ConfigureAwait(false);
-                Check( await TransformCanceled( () => session.PreviewCssTransformsAsync( rules, cancellation.Token ) ).ConfigureAwait(false), "A cancelled preview ran to its end" );
-            } ).ConfigureAwait(false);
+                await cancellation.CancelAsync().ConfigureAwait( false );
+                Check( await TransformCanceled( () => session.PreviewCssTransformsAsync( rules, cancellation.Token ) ).ConfigureAwait( false ), "A cancelled preview ran to its end" );
+            } ).ConfigureAwait( false );
     }
 
     private static string Chapter( string body ) => $"<html xmlns='http://www.w3.org/1999/xhtml'><head><title>t</title><link rel='stylesheet' href='{CssSheet}'/></head><body>\n{body}\n</body></html>";
@@ -311,9 +311,9 @@ internal sealed partial class CoreSuite
         Check( files.Select( file => file.Path ).SequenceEqual( [ "a.xhtml", "b.xhtml" ] ) && session.HistoryCount == steps + 1 && session.CanUndo, "The apply was not one undoable step over both documents" );
         Check( SameResources( before.Original, session.Project.Before!.Resources.Snapshot() ) && after.Resources[ CssSheet ].AsSpan().SequenceEqual( before.Revision[ CssSheet ].AsSpan() ),
             "The apply changed the Original or a stylesheet" );
-        Check( await TransformRefusal( applyAgain ).ConfigureAwait(false) == ErrorText.SourceTransformationChanged && session.HistoryCount == steps + 1, "A stale preview was applied again" );
+        Check( await TransformRefusal( applyAgain ).ConfigureAwait( false ) == ErrorText.SourceTransformationChanged && session.HistoryCount == steps + 1, "A stale preview was applied again" );
 
-        await session.UndoAsync().ConfigureAwait(false);
+        await session.UndoAsync().ConfigureAwait( false );
         Check( SameResources( before.Revision, session.Project.After!.Resources.Snapshot() ), "Undo did not restore every Revision byte" );
     }
 
@@ -322,8 +322,8 @@ internal sealed partial class CoreSuite
     {
         return new( new ReviewProject
         {
-            Before = await Styled( ( "a.xhtml", "<p class='note'>Alpha</p>" ) ).ConfigureAwait(false),
-            After = await Styled( ( "a.xhtml", "<p class='note'>Alpha</p>" ), ( "b.xhtml", "<p class='note fixed'>Beta</p>" ) ).ConfigureAwait(false)
+            Before = await Styled( ( "a.xhtml", "<p class='note'>Alpha</p>" ) ).ConfigureAwait( false ),
+            After = await Styled( ( "a.xhtml", "<p class='note'>Alpha</p>" ), ( "b.xhtml", "<p class='note fixed'>Beta</p>" ) ).ConfigureAwait( false )
         } );
 
         static Task<Book> Styled( params ( string Path, string Body )[] chapters )

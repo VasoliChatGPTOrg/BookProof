@@ -42,7 +42,7 @@ internal sealed partial class CoreSuite
                 }
 
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #456 (ordered selectors/XPath; structural operations; source integrity; preserve IDs, namespaces, EPUB
         // markers): CSS selectors and XPath expressions choose elements of the body, each operation rewrites only the tags
@@ -78,7 +78,7 @@ internal sealed partial class CoreSuite
                 var outside = HtmlPreview( "<p class='a'>One</p>", HtmlRule( "title", "remove" ), HtmlRule( "body", "unwrap" ), HtmlRule( "p", "p" ), HtmlRule( "p", "set class=a" ), HtmlRule( "p", "unset id" ) );
                 Check( outside.Findings.IsEmpty && outside.AcceptAll().IsEmpty, "An element outside the body, or an operation that changes nothing, was listed" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #456 (test nested content; explicit selection; accept/reject): nested selected elements are each changed, a
         // removed element takes the changes inside it along, an accepted subset writes exactly those changes, and a
@@ -90,16 +90,16 @@ internal sealed partial class CoreSuite
                 HtmlTransformRule[] rules = [ HtmlRule( "div", "section" ), HtmlRule( "span", "em" ), HtmlRule( "div > div", "remove" ), HtmlRule( "span", "set class=x" ) ];
                 var preview = HtmlPreview( body, rules );
                 Check( preview.Findings.Select( finding => ( finding.Element, finding.Operation ) ).SequenceEqual( [ ( "div", HtmlElementOperationKind.Rename ),
-                        ( "div", HtmlElementOperationKind.Rename ),
-                        ( "span", HtmlElementOperationKind.Rename ),
-                        ( "span", HtmlElementOperationKind.Rename ),
-                        ( "div", HtmlElementOperationKind.Remove ),
-                        ( "span", HtmlElementOperationKind.SetAttribute ) ] ),
+                    ( "div", HtmlElementOperationKind.Rename ),
+                    ( "span", HtmlElementOperationKind.Rename ),
+                    ( "span", HtmlElementOperationKind.Rename ),
+                    ( "div", HtmlElementOperationKind.Remove ),
+                    ( "span", HtmlElementOperationKind.SetAttribute ) ] ),
                     "The changes were not listed in rule order, with no change inside an element an earlier rule removed: " + string.Join( " ", preview.Findings.Select( finding => finding.Element + ":" + finding.Operation ) ) );
                 Check( WrittenBody( preview ) == "<section><em class=\"x\">b</em></section>" && WrittenBody( preview, 1, 3 ) == "<section><div><em>a</em></div><span>b</span></section>",
                     "All changes together, or a subset, wrote other source: " + WrittenBody( preview ) + " | " + WrittenBody( preview, 1, 3 ) );
-                Check( await TransformRefusal( () => Task.FromResult( preview.Accept( [ 5 ] ) ) ).ConfigureAwait(false) == ErrorText.Format( ErrorText.HtmlRuleChangeNeedsEarlierChange, 5, 2 )
-                       && await TransformRefusal( () => Task.FromResult( preview.Accept( [ 6 ] ) ) ).ConfigureAwait(false) == ErrorText.Format( ErrorText.HtmlRuleChangeNeedsEarlierChange, 6, 4 ),
+                Check( await TransformRefusal( () => Task.FromResult( preview.Accept( [ 5 ] ) ) ).ConfigureAwait( false ) == ErrorText.Format( ErrorText.HtmlRuleChangeNeedsEarlierChange, 5, 2 )
+                       && await TransformRefusal( () => Task.FromResult( preview.Accept( [ 6 ] ) ) ).ConfigureAwait( false ) == ErrorText.Format( ErrorText.HtmlRuleChangeNeedsEarlierChange, 6, 4 ),
                     "A change was written without the earlier change of its element" );
 
                 var selection = HtmlTransformSelection.All( preview ).Reject( 2 );
@@ -109,7 +109,7 @@ internal sealed partial class CoreSuite
 
                 var again = HtmlPreview( body, rules );
                 Check( preview.Findings.Select( finding => finding.ToString() ).SequenceEqual( again.Findings.Select( finding => finding.ToString() ) ), "Two dry runs of the same input differed" );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #456 (preserve IDs, links; test broken links): a change that would take away an id a link points to, in the
         // same or in another document, is listed as one that cannot be accepted and is never written; renaming keeps the
@@ -128,10 +128,11 @@ internal sealed partial class CoreSuite
                     "The changes that would break a link were not named with their target and linking document" );
                 Check( preview.Acceptable.SequenceEqual( [ 1, 3 ] ) && HtmlTransformSelection.All( preview ).Accept( 2 ).Accept( 5 ).Accepted.SequenceEqual( [ 1, 3 ] ),
                     "A blocked change, or a change that builds on one, could be accepted" );
-                Check( await TransformRefusal( () => Task.FromResult( preview.Accept( [ 2 ] ) ) ).ConfigureAwait(false) == ErrorText.Format( ErrorText.HtmlRuleChangeBreaksLink, 2, "inner", "text/b.xhtml" ), "A change that breaks a link was written" );
+                Check( await TransformRefusal( () => Task.FromResult( preview.Accept( [ 2 ] ) ) ).ConfigureAwait( false ) == ErrorText.Format( ErrorText.HtmlRuleChangeBreaksLink, 2, "inner", "text/b.xhtml" ),
+                    "A change that breaks a link was written" );
                 var written = preview.AcceptAll().Single();
                 Check( written.Path == "text/a.xhtml" && BodyOf( written.After ).Trim() == "<h1 id='t'>Title</h1><div id='box'><p id='inner'>x</p></div>y<a href='#t'>up</a>", "The acceptable changes wrote other source: " + BodyOf( written.After ) );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #586 ("Extend [link protection] to EPUB nav and NCX, including IDs inside removed subtrees ...; Test
         // nested and cross-document links"), follow-up to #456: an id that a nested entry of the EPUB navigation document,
@@ -150,7 +151,7 @@ internal sealed partial class CoreSuite
                 TransformSource[] references = [ new( "toc.ncx", ncx ) ];
                 var preview = HtmlTransformPipeline.Preview( rules, [ chapter, pages, nav ], references );
                 Check( preview.Findings.Where( finding => finding.Blocked ).Select( finding => ( finding.Path, finding.BrokenTarget, finding.LinkedFrom ) ).Order().SequenceEqual(
-                        [ ( "text/a.xhtml", "deep", "toc.ncx" ), ( "text/a.xhtml", "navonly", "nav.xhtml" ), ( "text/a.xhtml", "sp ace", "toc.ncx" ), ( "text/b.xhtml", "page1", "toc.ncx" ) ] ),
+                    [ ( "text/a.xhtml", "deep", "toc.ncx" ), ( "text/a.xhtml", "navonly", "nav.xhtml" ), ( "text/a.xhtml", "sp ace", "toc.ncx" ), ( "text/b.xhtml", "page1", "toc.ncx" ) ] ),
                     "The ids the navigation document and the NCX point to were not protected: " + string.Join( "; ", preview.Findings.Select( finding => ( finding.Path, finding.BrokenTarget, finding.LinkedFrom ) ) ) );
                 var written = preview.AcceptAll();
                 Check( written.Select( change => change.Path ).SequenceEqual( [ "text/a.xhtml", "text/b.xhtml" ] )
@@ -175,19 +176,19 @@ internal sealed partial class CoreSuite
 
                 // The session reads the NCX of the Revision itself and leaves it byte-identical.
                 var revision = await SpineBook( "navigation.epub", [ ( "a.xhtml", HtmlChapter( "<p id='t'>x</p><p id='f'>z</p>" ) ) ],
-                    ( "nav.xhtml", HtmlChapter( "<nav xmlns:epub='http://www.idpf.org/2007/ops' epub:type='toc'><ol><li><a href='a.xhtml'>A</a></li></ol></nav>" ), "nav" ) ).ConfigureAwait(false);
+                    ( "nav.xhtml", HtmlChapter( "<nav xmlns:epub='http://www.idpf.org/2007/ops' epub:type='toc'><ol><li><a href='a.xhtml'>A</a></li></ol></nav>" ), "nav" ) ).ConfigureAwait( false );
                 ImmutableArray<byte> toc = [ .. Encoding.UTF8.GetBytes( "<ncx xmlns='http://www.daisy.org/z3986/2005/ncx/'><navMap><navPoint id='n1'><content src='a.xhtml#t'/></navPoint></navMap></ncx>" ) ];
                 revision.Resources[ "toc.ncx" ] = toc;
                 var session = new EditingSession( new ReviewProject
                 {
                     After = revision
                 } );
-                var own = await session.PreviewHtmlTransformsAsync( new( [ HtmlRule( "p", "unset id" ) ] ) ).ConfigureAwait(false);
+                var own = await session.PreviewHtmlTransformsAsync( new( [ HtmlRule( "p", "unset id" ) ] ) ).ConfigureAwait( false );
                 Check( own.Findings.Select( finding => ( finding.BrokenTarget, finding.LinkedFrom ) ).SequenceEqual( [ ( "t", "toc.ncx" ), ( null, null ) ] ), "The session did not protect the target of its Revision's NCX" );
-                await session.ApplyHtmlTransformsAsync( own ).ConfigureAwait(false);
+                await session.ApplyHtmlTransformsAsync( own ).ConfigureAwait( false );
                 Check( BodyOf( session.Project.After!.GetDocumentSource( "a.xhtml" ) ).Trim() == "<p id='t'>x</p><p>z</p>" && session.Project.After.Resources[ "toc.ncx" ].SequenceEqual( toc ),
                     "Applying the session preview took away the NCX target or changed the NCX" );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #456 (test invalid selectors; validate output; no arbitrary scripts): a rule that cannot run is named with its
         // reason and refuses the whole dry run, a malformed document is refused with its path, and accepted changes that
@@ -233,7 +234,7 @@ internal sealed partial class CoreSuite
                     "The rules that cannot run were not each named with their reason: " + string.Join( " | ", problems.Select( problem => problem.RuleId + ": " + problem.Message ) ) );
 
                 TransformSource[] documents = [ new( CssChapter, HtmlChapter( "<p>One</p>" ) ) ];
-                Check( await TransformRefusal( () => Task.FromResult( HtmlTransformPipeline.Preview( new( [ good, broken ] ), documents ) ) ).ConfigureAwait(false) == problems[ 1 ].Message
+                Check( await TransformRefusal( () => Task.FromResult( HtmlTransformPipeline.Preview( new( [ good, broken ] ), documents ) ) ).ConfigureAwait( false ) == problems[ 1 ].Message
                        && HtmlTransformPipeline.Preview( new( [ good, broken with
                        {
                            Enabled = false
@@ -244,10 +245,10 @@ internal sealed partial class CoreSuite
 
                 // The prefix epub is declared on the chapter's root; the prefix other is not, so writing it would not be well-formed.
                 var undeclared = HtmlPreview( "<p>One</p>", HtmlRule( "p", "set other:kind=x" ) );
-                Check( ( await TransformRefusal( () => Task.FromResult( undeclared.AcceptAll() ) ).ConfigureAwait(false) ).StartsWith( ErrorText.Format( ErrorText.HtmlRuleResultNotWellFormed, CssChapter, "" ), StringComparison.Ordinal ),
+                Check( ( await TransformRefusal( () => Task.FromResult( undeclared.AcceptAll() ) ).ConfigureAwait( false ) ).StartsWith( ErrorText.Format( ErrorText.HtmlRuleResultNotWellFormed, CssChapter, "" ), StringComparison.Ordinal ),
                     "A result that is not well-formed was written" );
                 Check( HtmlPreview( "<p>One</p>", HtmlRule( "p", "set epub:type=note" ) ).AcceptAll().Single().After.Contains( "<p epub:type=\"note\">One</p>", StringComparison.Ordinal ), "A declared prefix was refused" );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #456 (versioned import/export): an HTML rules file holds every field of every rule in order in the versioned
         // transform rules format, reads back to an equal set, and is never read as rules of another kind (#454, #455).
@@ -276,7 +277,7 @@ internal sealed partial class CoreSuite
                 return Task.CompletedTask;
 
                 string Read( string file ) => Refusal( () => HtmlTransformRuleFile.Parse( file ) );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #456 (cancel/stale guards; explicit Automation Undo; preserve original): the session dry run reads the
         // Revision with its drafts and changes nothing; the explicit apply writes the accepted changes as one undoable
@@ -285,29 +286,29 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var rules = new HtmlTransformRuleSet( [ HtmlRule( "p", "h3" ) ] );
-                var session = await TransformSession().ConfigureAwait(false);
+                var session = await TransformSession().ConfigureAwait( false );
                 var ( original, revision ) = BookSnapshots( session );
                 var version = session.ChangeVersion;
-                var preview = await session.PreviewHtmlTransformsAsync( rules ).ConfigureAwait(false);
+                var preview = await session.PreviewHtmlTransformsAsync( rules ).ConfigureAwait( false );
                 Check( preview.Findings.Select( finding => finding.Path ).SequenceEqual( [ "a.xhtml", "b.xhtml" ] ) && SameBooks( session, original, revision ) && session.ChangeVersion == version && !session.CanUndo,
                     "The session preview did not read both chapters, or changed a resource or the history" );
 
-                var foreign = await ( await TransformSession().ConfigureAwait(false) ).PreviewHtmlTransformsAsync( rules ).ConfigureAwait(false);
-                Check( await TransformRefusal( () => session.ApplyHtmlTransformsAsync( foreign ) ).ConfigureAwait(false) == ErrorText.SourceTransformationChanged && !session.CanUndo, "Another session's preview was applied" );
+                var foreign = await ( await TransformSession().ConfigureAwait( false ) ).PreviewHtmlTransformsAsync( rules ).ConfigureAwait( false );
+                Check( await TransformRefusal( () => session.ApplyHtmlTransformsAsync( foreign ) ).ConfigureAwait( false ) == ErrorText.SourceTransformationChanged && !session.CanUndo, "Another session's preview was applied" );
                 using var cancellation = new CancellationTokenSource();
-                await cancellation.CancelAsync().ConfigureAwait(false);
-                Check( await TransformCanceled( () => session.PreviewHtmlTransformsAsync( rules, cancellation.Token ) ).ConfigureAwait(false) && await TransformCanceled( () => session.ApplyHtmlTransformsAsync( preview, null, cancellation.Token ) ).ConfigureAwait(false)
+                await cancellation.CancelAsync().ConfigureAwait( false );
+                Check( await TransformCanceled( () => session.PreviewHtmlTransformsAsync( rules, cancellation.Token ) ).ConfigureAwait( false ) && await TransformCanceled( () => session.ApplyHtmlTransformsAsync( preview, null, cancellation.Token ) ).ConfigureAwait( false )
                     && SameBooks( session, original, revision ),
                     "A cancelled preview or apply ran to its end or wrote something" );
 
-                var files = await session.ApplyHtmlTransformsAsync( preview, [ 2 ] ).ConfigureAwait(false);
+                var files = await session.ApplyHtmlTransformsAsync( preview, [ 2 ] ).ConfigureAwait( false );
                 Check( files.Single().Path == "b.xhtml" && RevisionHolds( session, "b.xhtml", "<h3>Beta -- two</h3>" ) && RevisionHolds( session, "a.xhtml", "<p>Alpha -- one</p>" )
                        && OriginalKeptAfter( session, original, 1 ),
                     "The accepted change was not written as one step, or the Original changed" );
-                Check( await TransformRefusal( () => session.ApplyHtmlTransformsAsync( preview ) ).ConfigureAwait(false) == ErrorText.SourceTransformationChanged && session.HistoryCount == 1, "A stale preview was applied again" );
-                await session.UndoAsync().ConfigureAwait(false);
+                Check( await TransformRefusal( () => session.ApplyHtmlTransformsAsync( preview ) ).ConfigureAwait( false ) == ErrorText.SourceTransformationChanged && session.HistoryCount == 1, "A stale preview was applied again" );
+                await session.UndoAsync().ConfigureAwait( false );
                 Check( SameResources( revision, session.Project.After!.Resources.Snapshot() ), "Undo did not restore every Revision byte" );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
     }
 
     private static string HtmlChapter( string body ) =>

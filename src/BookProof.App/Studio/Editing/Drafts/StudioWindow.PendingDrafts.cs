@@ -19,15 +19,15 @@ public sealed partial class StudioWindow
     {
         var input = context.Selection;
         var dialog = new PendingDraftsDialog( Session.CaptureChanges(), input.Source.Buffer.Path, selectSubset: true );
-        if ( await dialog.ShowDialog<PendingDraftChoice?>( this ).ConfigureAwait(false) is not { SelectedPaths: { Count: > 0 } selected } )
+        if ( await dialog.ShowDialog<PendingDraftChoice?>( this ) is not { SelectedPaths: { Count: > 0 } selected } )
             return;
         if ( !work.IsCurrent || !CurrentContentDialog( context ) || SelectedDraftsUnavailable() is not null )
         {
             GlobalStatus.Text = UiText.PendingDraftListChanged;
             return;
         }
-        await Session.ApplySelectedDraftsAsync( selected, work.Token ).ConfigureAwait(false);
-        await RefreshLiveAsync( false ).ConfigureAwait(false);
+        await Session.ApplySelectedDraftsAsync( selected, work.Token );
+        await RefreshLiveAsync( false );
     } );
 
     private async Task ShowPendingDraftsAsync()
@@ -36,7 +36,7 @@ public sealed partial class StudioWindow
             return;
         var session = Session;
         var version = session.ChangeVersion;
-        var choice = await Dialogs.PendingDraftsAsync( this, session.CaptureChanges(), State.ActivePath ).ConfigureAwait(false);
+        var choice = await Dialogs.PendingDraftsAsync( this, session.CaptureChanges(), State.ActivePath );
         if ( choice is null )
             return;
         if ( _closed || !ReferenceEquals( Session, session ) || version != session.ChangeVersion )
@@ -48,7 +48,7 @@ public sealed partial class StudioWindow
         {
             if ( !CommandRefused( FileCommandRules.Apply ) )
             {
-                await ApplySourceDraftsAsync().ConfigureAwait(false);
+                await ApplySourceDraftsAsync();
             }
             return;
         }
@@ -56,18 +56,18 @@ public sealed partial class StudioWindow
             return;
         if ( buffer.Diagnostic is { } diagnostic )
         {
-            await NavigateSourceDiagnosticAsync( new( buffer, buffer.Draft, diagnostic, buffer.Modified ) ).ConfigureAwait(false);
+            await NavigateSourceDiagnosticAsync( new( buffer, buffer.Draft, diagnostic, buffer.Modified ) );
         }
         else
         {
             ActivateBookSource( BookSide.Revision, path );
-            await SetActiveEditorAsync( EditorView.Code ).ConfigureAwait(false);
+            await SetActiveEditorAsync( EditorView.Code );
         }
     }
 
     private async Task ApplySourceDraftsAsync()
     {
-        await Session.ApplyDraftsAsync().ConfigureAwait(false);
-        await RefreshLiveAsync().ConfigureAwait(false);
+        await Session.ApplyDraftsAsync();
+        await RefreshLiveAsync();
     }
 }

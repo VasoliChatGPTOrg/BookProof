@@ -16,17 +16,17 @@ public sealed partial class StudioWindow
         var settings = State.ViewFor( buffer.Side, buffer.Path ).SourceFormat;
         if ( ActiveSourceIsCss )
         {
-            await FormatConfiguredSourceAsync( buffer, settings ?? new(), true ).ConfigureAwait(false);
+            await FormatConfiguredSourceAsync( buffer, settings ?? new(), true );
             return;
         }
         if ( _sourceScope is not null )
         {
-            await TransformScopedSourceAsync( "format-source", UiText.FormatSource, false ).ConfigureAwait(false);
+            await TransformScopedSourceAsync( "format-source", UiText.FormatSource, false );
             return;
         }
         if ( settings is not null )
         {
-            await FormatConfiguredSourceAsync( buffer, settings, false ).ConfigureAwait(false);
+            await FormatConfiguredSourceAsync( buffer, settings, false );
             return;
         }
         var result = SourceFormatting.FormatXhtml( buffer.Draft );
@@ -35,7 +35,7 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.SourceAttributesAreAlreadyFormatted;
             return;
         }
-        await ReplaceSourceAsync( buffer, result.Text, result.MapOffset ).ConfigureAwait(false);
+        await ReplaceSourceAsync( buffer, result.Text, result.MapOffset );
         GlobalStatus.Text = UiText.Format( UiText.SourceTagAttributesFormattedTextWhitespacePreserved, UndoShortcut );
     }
 
@@ -56,7 +56,7 @@ public sealed partial class StudioWindow
         var editors = Views[ buffer.Side ].Editors;
         if ( !editors.ContainsKey( buffer.Path ) )
         {
-            await SetActiveEditorAsync( EditorView.Code ).ConfigureAwait(false);
+            await SetActiveEditorAsync( EditorView.Code );
         }
 
         SourceSelection.Replace( editors[ buffer.Path ], text, map );
@@ -68,11 +68,11 @@ public sealed partial class StudioWindow
             return;
         if ( _sourceScope is not null )
         {
-            await TransformScopedSourceAsync( "clean-html", UiText.PreviewCleanHTML, true ).ConfigureAwait(false);
+            await TransformScopedSourceAsync( "clean-html", UiText.PreviewCleanHTML, true );
             return;
         }
         var snapshot = CaptureSource( Session.Open( BookSide.Revision, State.ActivePath! ) );
-        var preview = await Dialogs.CleanupAsync( this, snapshot.Text ).ConfigureAwait(false);
+        var preview = await Dialogs.CleanupAsync( this, snapshot.Text );
         if ( preview is null || _closed )
             return;
         if ( !OwnsSource( snapshot ) || !snapshot.DraftUnchanged )
@@ -91,7 +91,7 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.NoCleanupChangesSelected;
             return;
         }
-        await ReplaceSourceAsync( snapshot.Buffer, preview.After, preview.MapOffset ).ConfigureAwait(false);
+        await ReplaceSourceAsync( snapshot.Buffer, preview.After, preview.MapOffset );
         GlobalStatus.Text = UiText.Format( UiText.CleanupEditsPlacedInTheActiveDraft, preview.Changes.Count, UndoShortcut );
     }
 
@@ -106,7 +106,7 @@ public sealed partial class StudioWindow
         if ( command != "source-unwrap" )
         {
             var wrap = command == "source-wrap";
-            tag = await Dialogs.SourceTagAsync( this, wrap ).ConfigureAwait(false);
+            tag = await Dialogs.SourceTagAsync( this, wrap );
             if ( tag is null || _closed )
                 return;
         }
@@ -202,10 +202,10 @@ public sealed partial class StudioWindow
             return;
         TypingCompletionTask = _sourceEdits.RunAsync( async work =>
         {
-            await Task.Delay( TypingCompletionDelay, work.Token ).ConfigureAwait(false);
+            await Task.Delay( TypingCompletionDelay, work.Token );
             if ( work.IsCurrent && editor.CaretOffset == caret && ActiveSourceCompletion is null && CommandUnavailable( "source-complete" ) is null )
             {
-                await CompleteSourceAsync( work, true ).ConfigureAwait(false);
+                await CompleteSourceAsync( work, true );
             }
         } );
     }
@@ -230,7 +230,7 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.CollectingLocalXHTMLSuggestions;
         }
 
-        var result = await Task.Run( () => SourceCompletion.Suggest( catalog, source, path, caret, work.Token ), work.Token ).ConfigureAwait(false);
+        var result = await Task.Run( () => SourceCompletion.Suggest( catalog, source, path, caret, work.Token ), work.Token );
         if ( !work.IsCurrent || !CurrentSourceOwner( context ) || !context.DraftUnchanged || profile != ValidationProfileKey() || editor.CaretOffset != caret || CommandUnavailable( "source-complete" ) is not null )
             return;
         if ( result is null || result.Entries.Count == 0 )
@@ -289,7 +289,7 @@ public sealed partial class StudioWindow
                 return;
             e.Handled = true;
             ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code );
-            await ExecuteAsync( "source-complete" ).ConfigureAwait(false);
+            await ExecuteAsync( "source-complete" );
         } ),
             Avalonia.Interactivity.RoutingStrategies.Tunnel,
             true );
@@ -369,7 +369,7 @@ public sealed partial class StudioWindow
         CancelSynchronization();
         var context = CaptureLanguageContext();
         GlobalStatus.Text = UiText.ReadingTheLanguageTarget;
-        var target = await Task.Run( () => DescribeLanguageTarget( context, document, work.Token ), work.Token ).ConfigureAwait(false);
+        var target = await Task.Run( () => DescribeLanguageTarget( context, document, work.Token ), work.Token );
         if ( !work.IsCurrent )
             return;
         if ( !CurrentLanguageContext( context, document ) )
@@ -379,7 +379,7 @@ public sealed partial class StudioWindow
         }
         var profile = ValidationProfile.FromJson( context.Profile );
         var canSet = profile.AllowedElements.Contains( target.LocalName ) && SourceLanguage.AllowsAttributes( profile );
-        var choice = await Dialogs.LanguageAsync( this, context.Buffer.Path, target, canSet ).ConfigureAwait(false);
+        var choice = await Dialogs.LanguageAsync( this, context.Buffer.Path, target, canSet );
         if ( choice is null )
         {
             GlobalStatus.Text = UiText.LanguageEditCanceled;
@@ -392,7 +392,7 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.SourceProfileOrSelectionChangedTheLanguageEditWas;
             return;
         }
-        var preview = await Task.Run( () => SourceLanguage.Preview( context.Text, target, choice, profile, work.Token ), work.Token ).ConfigureAwait(false);
+        var preview = await Task.Run( () => SourceLanguage.Preview( context.Text, target, choice, profile, work.Token ), work.Token );
         if ( !work.IsCurrent )
             return;
         if ( !CurrentLanguageContext( context, document ) )
@@ -483,7 +483,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( [ "element-language", "document-language" ], async id =>
         {
             LanguageTask = EditLanguageAsync( id == "document-language" );
-            await LanguageTask.ConfigureAwait(false);
+            await LanguageTask;
         }, id => LanguageUnavailable( id == "document-language" ) );
         _commandRouter.Register( "format-source", FormatSourceAsync, FormatSourceUnavailable );
         _commandRouter.Register( "source-format-options", ConfigureSourceFormattingAsync, FormatSourceUnavailable );
@@ -493,7 +493,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( [ "source-go-line", "source-match-bracket", "source-match-tag", "source-open-reference" ], async id =>
         {
             SourceNavigationTask = NavigateSourceAsync( id );
-            await SourceNavigationTask.ConfigureAwait(false);
+            await SourceNavigationTask;
         }, SourceNavigationUnavailable );
         _commandRouter.Register( "source-find", () => FindSourceAsync( false ), () => SourceNavigationUnavailable( "source-find" ) );
         _commandRouter.Register( "source-replace", () => FindSourceAsync( true ), () => SourceNavigationUnavailable( "source-replace" ) );
@@ -506,7 +506,7 @@ public sealed partial class StudioWindow
         {
             var current = ActiveBuffer;
             current?.Discard();
-            await RefreshLiveAsync().ConfigureAwait(false);
+            await RefreshLiveAsync();
         },
             () => ActiveBuffer?.Modified == true ? null : UiText.TheActiveResourceHasNoDraftToDiscard );
         _commandRouter.Register( "undo", () => UndoOrRedoAsync( false ), () => HistoryUnavailable( false ) );
@@ -521,7 +521,7 @@ public sealed partial class StudioWindow
                 State.Scope = BookViewScope.CurrentHtml;
                 State.ViewFor( BookSide.Revision, css ).Editor = EditorView.Code;
                 State.Editor = EditorView.Code;
-                await RefreshLiveAsync().ConfigureAwait(false);
+                await RefreshLiveAsync();
             }
         },
             () => FirstRevisionStylesheet is null ? UiText.ThisRevisionHasNoStylesheetResource : null );

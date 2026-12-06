@@ -21,17 +21,17 @@ public sealed partial class StudioWindow
                     .Where( finding => finding.OcrArtifact is not null && !disabled.Any( rule => rule.Blocks( finding ) ) && !ProofingLanguages.Excludes( excluded, finding ) )
                     .Select( finding => ( finding.Path, Finding: new OcrFinding( finding.Range, finding.Evidence, finding.OcrArtifact!.Value ) ) );
             } ).ToArray(),
-            work.Token ).ConfigureAwait(false);
+            work.Token );
         if ( !Current() )
             return;
         var dialog = new OcrFindingsDialog( request.Label, findings );
-        if ( await dialog.ShowDialog<DocumentLocation?>( this ).ConfigureAwait(false) is { } target && Current() )
+        if ( await dialog.ShowDialog<DocumentLocation?>( this ) is { } target && Current() )
         {
             if ( ContentUsesCode )
             {
                 State.ViewFor( target.Side, target.Path ).Editor = EditorView.Code;
             }
-            await OpenExplorerLocationAsync( target ).ConfigureAwait(false);
+            await OpenExplorerLocationAsync( target );
         }
 
         return;

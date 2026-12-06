@@ -125,7 +125,7 @@ public sealed partial class StudioWindow
                 _contentsChosen = target.Index;
                 ShowContentsBreadcrumb( target.Index );
                 UpdateContentsHistoryCommands();
-                await OpenExplorerLocationAsync( place ).ConfigureAwait(false);
+                await OpenExplorerLocationAsync( place );
             }
             catch ( Exception ex )
             {
@@ -245,7 +245,7 @@ public sealed partial class StudioWindow
         var location = place is ExplorerHeading heading ? heading.Location : ( DocumentLocation ) place;
         _contentsChosen = ContentsNavigation.Find( _contentsEntries, location.Path, location.ElementId, location.SourceOffset );
         UpdateContentsHistoryCommands();
-        await OpenExplorerLocationAsync( place ).ConfigureAwait(false);
+        await OpenExplorerLocationAsync( place );
     }
 
     private void RegisterContentsHistory()
@@ -257,7 +257,7 @@ public sealed partial class StudioWindow
     private void RegisterBookContents() => _commandRouter.Register( ShowContentsCommand,
         async () =>
     {
-        await FocusToolAsync( Vipl.BookProof.Core.WorkspaceDockingState.BookPane ).ConfigureAwait(false);
+        await FocusToolAsync( Vipl.BookProof.Core.WorkspaceDockingState.BookPane );
         ShowBookView( false );
         // The marked entry takes the focus so the arrow keys continue from the document being read.
         UpdateLayout();

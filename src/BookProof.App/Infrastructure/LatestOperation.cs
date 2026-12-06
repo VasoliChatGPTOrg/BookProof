@@ -13,7 +13,7 @@ internal sealed class LatestOperation : IDisposable
         using var ticket = Begin();
         try
         {
-            await operation( ticket ).ConfigureAwait(false);
+            await operation( ticket );
         }
         catch ( OperationCanceledException ) when ( ticket.Token.IsCancellationRequested )
         {

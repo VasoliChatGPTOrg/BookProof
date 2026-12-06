@@ -151,7 +151,7 @@ internal sealed class CommandRouter( Func<string?> unavailable )
         CurrentId = id;
         try
         {
-            await binding.Execute( id ).ConfigureAwait(false);
+            await binding.Execute( id );
             return null;
         }
         finally

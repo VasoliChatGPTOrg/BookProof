@@ -20,7 +20,7 @@ public sealed partial class StudioWindow
 
         var session = Session;
         var form = PackageManifest.Read( session.Project.After! );
-        if ( await Dialogs.ManifestAsync( this, form ).ConfigureAwait(false) is not { } items || !ReferenceEquals( session, Session ) )
+        if ( await Dialogs.ManifestAsync( this, form ) is not { } items || !ReferenceEquals( session, Session ) )
             return;
         if ( items.SequenceEqual( form.Items ) )
         {
@@ -30,7 +30,7 @@ public sealed partial class StudioWindow
 
         try
         {
-            await session.EditManifestAsync( form, items ).ConfigureAwait(false);
+            await session.EditManifestAsync( form, items );
         }
         catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
         {
@@ -38,7 +38,7 @@ public sealed partial class StudioWindow
             return;
         }
 
-        await RefreshLiveAsync().ConfigureAwait(false);
+        await RefreshLiveAsync();
         GlobalStatus.Text = UiText.Format( UiText.ManifestChanged, items.Zip( form.Items ).Count( pair => pair.First != pair.Second ) );
     }
 
@@ -56,14 +56,14 @@ public sealed partial class StudioWindow
 
         var session = Session;
         var version = session.ChangeVersion;
-        if ( await Dialogs.BookCoverAsync( this, BookCover.Read( session.Project.After! ) ).ConfigureAwait(false) is not { } choice )
+        if ( await Dialogs.BookCoverAsync( this, BookCover.Read( session.Project.After! ) ) is not { } choice )
             return;
         ImageAsset? asset = null;
         if ( choice.Import )
         {
-            if ( await Storage.PickAsync( StorageProvider, UiText.ImportCoverImage, ImageAsset.FilePatterns.ToArray() ).ConfigureAwait(false) is not { } file )
+            if ( await Storage.PickAsync( StorageProvider, UiText.ImportCoverImage, ImageAsset.FilePatterns.ToArray() ) is not { } file )
                 return;
-            asset = await Storage.ReadImageAsync( file, CancellationToken.None ).ConfigureAwait(false);
+            asset = await Storage.ReadImageAsync( file, CancellationToken.None );
         }
 
         if ( !ReferenceEquals( session, Session ) || session.ChangeVersion != version )
@@ -74,7 +74,7 @@ public sealed partial class StudioWindow
 
         try
         {
-            await session.SetCoverAsync( choice.Path, asset ).ConfigureAwait(false);
+            await session.SetCoverAsync( choice.Path, asset );
         }
         catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
         {
@@ -82,7 +82,7 @@ public sealed partial class StudioWindow
             return;
         }
 
-        await RefreshLiveAsync().ConfigureAwait(false);
+        await RefreshLiveAsync();
         GlobalStatus.Text = UiText.Format( UiText.BookCoverChanged, BookCover.Read( session.Project.After! ).Path );
     }
 
@@ -117,7 +117,7 @@ public sealed partial class StudioWindow
             return;
         }
 
-        var changed = await Dialogs.MetadataAsync( this, current ).ConfigureAwait(false);
+        var changed = await Dialogs.MetadataAsync( this, current );
         if ( changed is null || !ReferenceEquals( session, Session ) )
             return;
         if ( changed.SameValues( current ) )
@@ -128,7 +128,7 @@ public sealed partial class StudioWindow
 
         try
         {
-            await session.EditMetadataAsync( changed ).ConfigureAwait(false);
+            await session.EditMetadataAsync( changed );
         }
         catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
         {
@@ -136,7 +136,7 @@ public sealed partial class StudioWindow
             return;
         }
 
-        await RefreshLiveAsync().ConfigureAwait(false);
+        await RefreshLiveAsync();
         GlobalStatus.Text = UiText.MetadataChanged;
     }
 }

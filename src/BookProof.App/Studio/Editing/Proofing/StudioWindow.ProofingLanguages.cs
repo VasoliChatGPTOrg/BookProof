@@ -9,7 +9,7 @@ public sealed partial class StudioWindow
     {
         var sources = CaptureRevisionTextSources( book );
         var project = State.ProjectDictionary.ToArray();
-        var personal = await _runtime.PersonalDictionary.RefreshAsync( token ).ConfigureAwait(false);
+        var personal = await _runtime.PersonalDictionary.RefreshAsync( token );
         if ( !isCurrent() )
             return;
         var disabled = State.DisabledProofingLanguages.ToArray();
@@ -17,11 +17,11 @@ public sealed partial class StudioWindow
         var languageTags = packageLanguages.Concat( project.Concat( personal ).Select( term => term.Language ) ).Concat( disabled ).ToArray();
         var languages = await Task.Run( () => ProofingLanguages.Catalog( sources.SelectMany( source => ContentLanguages.Read( source.Path, source.Text, token ) )
                 .Select( use => use.Language ).Concat( languageTags ) ),
-            token ).ConfigureAwait(false);
+            token );
         if ( !isCurrent() )
             return;
         var dialog = new ProofingLanguagesDialog( languages, disabled, project, personal );
-        if ( await dialog.ShowDialog<string[]?>( this ).ConfigureAwait(false) is not { } excluded || !isCurrent() ||
+        if ( await dialog.ShowDialog<string[]?>( this ) is not { } excluded || !isCurrent() ||
             disabled.ToHashSet( StringComparer.OrdinalIgnoreCase ).SetEquals( excluded ) )
             return;
         ChangeProofingSettings( () => State.DisabledProofingLanguages = [ .. excluded ] );

@@ -11,11 +11,11 @@ public sealed partial class StudioWindow
         var sources = CaptureRevisionTextSources( book );
         var metadata = book.Metadata.Where( item => item.Name == "language" ).Select( item => item.Value ).Distinct( StringComparer.OrdinalIgnoreCase ).ToArray();
         var excluded = session.Buffers.Count( buffer => buffer is { Side: BookSide.Revision, Error: not null } );
-        var uses = await Task.Run( () => sources.SelectMany( source => ContentLanguages.Read( source.Path, source.Text, work.Token ) ).ToArray(), work.Token ).ConfigureAwait(false);
+        var uses = await Task.Run( () => sources.SelectMany( source => ContentLanguages.Read( source.Path, source.Text, work.Token ) ).ToArray(), work.Token );
         if ( !Current() )
             return;
         var dialog = new LanguageInventoryDialog( uses, metadata, excluded );
-        if ( await dialog.ShowDialog<ContentLanguageUse?>( this ).ConfigureAwait(false) is not { } use )
+        if ( await dialog.ShowDialog<ContentLanguageUse?>( this ) is not { } use )
             return;
         if ( !Current() )
         {
@@ -25,7 +25,7 @@ public sealed partial class StudioWindow
         await OpenExplorerLocationAsync( new DocumentLocation( BookSide.Revision, use.Path )
         {
             SourceOffset = use.Offset
-        } ).ConfigureAwait(false);
+        } );
         return;
         bool Current() => work.IsCurrent && !_closed && ReferenceEquals( Session, session ) && ReferenceEquals( session.Project.After, book ) && session.ChangeVersion == version;
     } );

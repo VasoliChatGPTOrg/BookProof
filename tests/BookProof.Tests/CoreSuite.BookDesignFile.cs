@@ -11,7 +11,7 @@ internal sealed partial class CoreSuite
         await Test( "Book design files round-trip a custom definition with relative sizes, author colors and an optional palette, and refuse other versions, bad palettes and null members or entries",
             async () =>
             {
-                var ( book, _ ) = await ContentsSession().ConfigureAwait(false);
+                var ( book, _ ) = await ContentsSession().ConfigureAwait( false );
                 var captured = BookThemes.Capture( book, "Custom" );
                 var first = captured.Styles[ 0 ];
                 var custom = captured with
@@ -25,8 +25,8 @@ internal sealed partial class CoreSuite
                 var before = book.Resources.ToDictionary( pair => pair.Key, pair => pair.Value.ToArray() );
                 var folder = Directory.CreateTempSubdirectory( "bookproof-design" ).FullName;
                 var path = Path.Combine( folder, "custom.bpdesign" );
-                await BookDesignFile.WriteAsync( custom, palette, path, [] ).ConfigureAwait(false);
-                var ( design, readPalette ) = BookDesignFile.Parse( await File.ReadAllTextAsync( path ).ConfigureAwait(false) );
+                await BookDesignFile.WriteAsync( custom, palette, path, [] ).ConfigureAwait( false );
+                var ( design, readPalette ) = BookDesignFile.Parse( await File.ReadAllTextAsync( path ).ConfigureAwait( false ) );
                 Check( design.Name == "Custom" && design.Id != custom.Id && JsonSerializer.Serialize( design.Styles ) == JsonSerializer.Serialize( BookThemes.Validate( custom ).Styles )
                        && readPalette is { Name: "Warm" } && readPalette.Colors.SequenceEqual( palette.Colors ),
                     "The design did not round-trip" );
@@ -40,7 +40,7 @@ internal sealed partial class CoreSuite
                 };
                 Check( BookDesignFile.PreviewImport( book, classic, null ) is { CollidedName: "Classic", Design.Name: "Classic (2)" }, "A built-in name collision was not renamed" );
 
-                var json = await File.ReadAllTextAsync( path ).ConfigureAwait(false);
+                var json = await File.ReadAllTextAsync( path ).ConfigureAwait( false );
 
                 Check( BookDesignFile.Parse( Edited( node => node.Remove( "palette" ) ) ) is ( { Name: "Custom" }, null ), "A design file without a palette was refused" );
                 foreach ( var damaged in new[]
@@ -76,6 +76,6 @@ internal sealed partial class CoreSuite
                     change( node );
                     return node.ToJsonString();
                 }
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
     }
 }

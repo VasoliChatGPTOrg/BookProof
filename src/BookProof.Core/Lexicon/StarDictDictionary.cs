@@ -152,9 +152,9 @@ public sealed class StarDictDictionary : ILexicalDictionary
     private static async Task<byte[]> InflateAsync( string path, CancellationToken cancellationToken )
     {
         var file = File.OpenRead( path );
-        await using var file1 = file.ConfigureAwait(false);
+        await using var file1 = file.ConfigureAwait( false );
         var gzip = new GZipStream( file, CompressionMode.Decompress );
-        await using var gzip1 = gzip.ConfigureAwait(false);
+        await using var gzip1 = gzip.ConfigureAwait( false );
         using var inflated = new MemoryStream();
         var buffer = new byte[ 81920 ];
         int read;

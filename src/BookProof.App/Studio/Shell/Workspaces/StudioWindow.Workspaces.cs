@@ -91,7 +91,7 @@ public sealed partial class StudioWindow
         if ( Refused( WorkspaceUnavailable( kind ) ) )
             return;
         var descriptor = WorkspaceCatalog.For( kind );
-        if ( descriptor.Mode == WorkMode.Compare && !await ComparisonSourcesReadyAsync().ConfigureAwait(false) )
+        if ( descriptor.Mode == WorkMode.Compare && !await ComparisonSourcesReadyAsync() )
             return;
 
         CaptureWorkspaceReading();
@@ -111,11 +111,11 @@ public sealed partial class StudioWindow
         if ( WorkspaceCatalog.Restorable( descriptor, saved ) && WorkspaceLayoutUnavailable( LayoutCommand( saved!.Layout ) ) is null )
         {
             State.EditingArrangement = saved.Arrangement;
-            await ApplyLayoutPresetAsync( saved.Layout, WorkspaceLayouts.Normalize( saved.Preset, saved.Layout ) ).ConfigureAwait(false);
+            await ApplyLayoutPresetAsync( saved.Layout, WorkspaceLayouts.Normalize( saved.Preset, saved.Layout ) );
         }
         else
         {
-            await OpenDefaultSurfaceAsync( descriptor ).ConfigureAwait(false);
+            await OpenDefaultSurfaceAsync( descriptor );
         }
 
         SelectRibbonTab( WorkspaceCatalog.Ribbon( descriptor, saved?.RibbonTab ) );

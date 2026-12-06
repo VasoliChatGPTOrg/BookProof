@@ -28,7 +28,7 @@ public sealed partial class StudioWindow
         await OpenExplorerLocationAsync( new DocumentLocation( source.Side, source.Path )
         {
             SourceOffset = source.Offset ?? 0
-        } ).ConfigureAwait(false);
+        } );
         if ( _closed || !current() || !ReferenceEquals( session, Session ) || !ReferenceEquals( book, session.BookFor( source.Side ) ) ||
             buffer.Draft != source.Text || !Views[ source.Side ].Editors.TryGetValue( source.Path, out var editor ) )
             return;

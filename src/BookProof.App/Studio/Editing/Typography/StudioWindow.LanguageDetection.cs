@@ -9,11 +9,11 @@ public sealed partial class StudioWindow
         async ( context, work ) =>
     {
         var input = context.Selection;
-        var candidate = await DescribeContentAsync( input, work, SourceLanguageDetection.Inspect ).ConfigureAwait(false);
+        var candidate = await DescribeContentAsync( input, work, SourceLanguageDetection.Inspect );
         if ( !Current() )
             return;
         var canApply = context.Profile.AllowedElements.Contains( HtmlTags.Span ) && SourceLanguage.AllowsAttributes( context.Profile );
-        if ( await new LanguageDetectionDialog( candidate, canApply ).ShowDialog<string?>( this ).ConfigureAwait(false) is not { } tag )
+        if ( await new LanguageDetectionDialog( candidate, canApply ).ShowDialog<string?>( this ) is not { } tag )
             return;
         if ( !Current() )
         {
@@ -21,8 +21,8 @@ public sealed partial class StudioWindow
             return;
         }
         var range = input.Range;
-        var result = await Session.ApplyDetectedLanguageAsync( input.Source.Buffer, range.Anchor, range.Active, tag, work.Token ).ConfigureAwait(false);
-        await ShowContentTransactionAsync( input, result, UiText.DetectedLanguageApplied ).ConfigureAwait(false);
+        var result = await Session.ApplyDetectedLanguageAsync( input.Source.Buffer, range.Anchor, range.Active, tag, work.Token );
+        await ShowContentTransactionAsync( input, result, UiText.DetectedLanguageApplied );
         return;
 
         bool Current() => work.IsCurrent && CurrentContentDialog( context );

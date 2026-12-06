@@ -38,7 +38,7 @@ public sealed partial class StudioWindow
                 _pdfCalibrationKey = key;
                 _pdfSelectedAnchor = null;
                 RefreshPdfAnchorChoices();
-                await FollowLivePdfAsync( false ).ConfigureAwait(false);
+                await FollowLivePdfAsync( false );
             } ) );
         };
         _pdfAlignment.Anchors.SelectionChanged += ( _, _ ) => Events.Start( async () =>
@@ -48,7 +48,7 @@ public sealed partial class StudioWindow
             _pdfSelectedAnchor = choice.Anchor;
             _pdfCalibrationKey = choice.Anchor.MarkerKey;
             RefreshPdfAnchorChoices();
-            await FollowLivePdfAsync( false ).ConfigureAwait(false);
+            await FollowLivePdfAsync( false );
         } );
     }
 

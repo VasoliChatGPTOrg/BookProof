@@ -23,7 +23,7 @@ public sealed partial class EditingSession
                 return await book.ApplyTextSourcesAsync( changes, token ).ConfigureAwait( false );
             },
             ErrorText.PageMarkerContextChanged,
-            ct ).ConfigureAwait(false);
+            ct ).ConfigureAwait( false );
         return result ?? throw new InvalidOperationException( ErrorText.PageMarkerContextChanged );
     }
 }

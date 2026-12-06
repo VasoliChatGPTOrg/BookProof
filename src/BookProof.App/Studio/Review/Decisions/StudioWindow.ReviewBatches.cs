@@ -54,7 +54,7 @@ public sealed partial class StudioWindow
         var filters = scope == ReviewBatchScope.WholeBook
             ? UiText.Format( UiText.ReviewBatchWholeBookFilters, ContentScopeLabel( comparison.Options.Scope ), visible.Length )
             : UiText.Format( UiText.ReviewBatchFilters, filter, string.IsNullOrEmpty( query ) ? UiText.ReviewBatchNoSearch : query, ContentScopeLabel( comparison.Options.Scope ) );
-        if ( !await Dialogs.ReviewBatchAsync( this, new( preview, filters, session.CaptureChanges().Drafts.Length ) ).ConfigureAwait(false) )
+        if ( !await Dialogs.ReviewBatchAsync( this, new( preview, filters, session.CaptureChanges().Drafts.Length ) ) )
             return;
         if ( !Current() )
         {
@@ -66,7 +66,7 @@ public sealed partial class StudioWindow
             return;
         }
 
-        await CommitReviewBatchAsync( session, preview, work ).ConfigureAwait(false);
+        await CommitReviewBatchAsync( session, preview, work );
         return;
 
         bool Current() => work.IsCurrent && !_closed && ReferenceEquals( session, Session ) && session.ChangeVersion == preview.Version &&
@@ -82,7 +82,7 @@ public sealed partial class StudioWindow
         {
             using var gate = _inputGate.Lock( _correction.After, _navigation.Changes );
             GlobalStatus.Text = UiText.ProcessingReviewAction;
-            result = await session.AcceptBatchAsync( preview, work.Token ).ConfigureAwait(false);
+            result = await session.AcceptBatchAsync( preview, work.Token );
         }
         finally
         {

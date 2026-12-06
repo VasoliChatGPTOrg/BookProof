@@ -14,7 +14,7 @@ internal sealed partial class GuiSuite
             var book = NavigationBook();
             foreach ( var ( path, find, replace ) in edits )
             {
-                await book.ReplaceDocumentSourceAsync( path, book.GetDocumentSource( path ).Replace( find, replace ) ).ConfigureAwait(false);
+                await book.ReplaceDocumentSourceAsync( path, book.GetDocumentSource( path ).Replace( find, replace ) );
             }
 
             return book;

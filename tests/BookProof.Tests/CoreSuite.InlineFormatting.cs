@@ -30,7 +30,7 @@ internal sealed partial class CoreSuite
                     Check( paragraph.Value == "Before A&😀B C after" );
                 }
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "Partial removal preserves formatting outside the selection and unrelated nested marks",
             () =>
@@ -62,16 +62,16 @@ internal sealed partial class CoreSuite
                     Check( result.Anchor < result.Active );
                 }
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #14 (EDIT-02): inline formatting behaves consistently for mixed selections; this protects formatting
         // across paragraph text, namespace prefixes and the draft history entry.
         await Test( "Inline formatting crosses paragraph text preserves namespace prefixes and stays in draft history",
             async () =>
             {
-                var book = await Sample( "revision.epub" ).ConfigureAwait(false);
+                var book = await Sample( "revision.epub" ).ConfigureAwait( false );
                 const string source = "<h:html xmlns:h='http://www.w3.org/1999/xhtml'><h:head><h:title>Test</h:title></h:head><h:body><h:p id='a'>First</h:p><!-- exact --><h:p id='b'>Second</h:p></h:body></h:html>";
-                await book.ReplaceDocumentSourceAsync( "book.xhtml", source ).ConfigureAwait(false);
+                await book.ReplaceDocumentSourceAsync( "book.xhtml", source ).ConfigureAwait( false );
                 var session = new EditingSession();
                 session.SetBook( BookSide.Revision, book );
                 var buffer = session.Open( BookSide.Revision, "book.xhtml" );
@@ -83,16 +83,16 @@ internal sealed partial class CoreSuite
                 Check( result.Text.Contains( "<!-- exact -->", StringComparison.Ordinal ) );
                 Check( session.UndoDraft( buffer ) && buffer.Draft == source );
                 Check( session.RedoDraft( buffer ) && buffer.Draft == result.Text );
-                await session.ApplyDraftsAsync().ConfigureAwait(false);
-                var reloaded = await Book.LoadBytesAsync( "formatted.epub", await session.Project.After!.ExportBytesAsync().ConfigureAwait(false) ).ConfigureAwait(false);
+                await session.ApplyDraftsAsync().ConfigureAwait( false );
+                var reloaded = await Book.LoadBytesAsync( "formatted.epub", await session.Project.After!.ExportBytesAsync().ConfigureAwait( false ) ).ConfigureAwait( false );
                 Check( reloaded.GetDocumentSource( buffer.Path ) == result.Text );
                 Check( !Inspector.Inspect( reloaded, session.Project.Profile ).Any( row => row.Name == "Unapproved element" ),
                     "An XHTML namespace prefix changed the allowed element name" );
                 var foreign = result.Text.Replace( "<h:b>", "<h:b xmlns:h='urn:foreign'>", StringComparison.Ordinal );
-                await reloaded.ReplaceDocumentSourceAsync( buffer.Path, foreign ).ConfigureAwait(false);
+                await reloaded.ReplaceDocumentSourceAsync( buffer.Path, foreign ).ConfigureAwait( false );
                 Check( Inspector.Inspect( reloaded, session.Project.Profile ).Any( row => row is { Name: "Unapproved element", Value: "<h:b>" } ),
                     "A foreign namespace borrowed the XHTML profile permission" );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "Inline commands reject markup entity Unicode and unsupported-content boundaries without editing source",
             () =>
@@ -119,7 +119,7 @@ internal sealed partial class CoreSuite
                     Check( rejected, "An unsafe formatting range was accepted" );
                 }
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
     }
 
     private static readonly ( InlineFormat Format, string Tag )[] InlineFormatCases =

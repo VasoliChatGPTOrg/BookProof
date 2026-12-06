@@ -58,7 +58,7 @@ internal sealed partial class CoreSuite
                 {
                     Name = new string( 'n', 101 )
                 } ) ).Contains( "100", StringComparison.Ordinal ) );
-                await Task.CompletedTask.ConfigureAwait(false);
+                await Task.CompletedTask.ConfigureAwait( false );
                 return;
 
                 string Rejection( Action action )
@@ -74,7 +74,7 @@ internal sealed partial class CoreSuite
 
                     return "";
                 }
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         await Test( "Analysis snapshots stay immutable and superseded results cannot publish",
             async () =>
             {
@@ -84,7 +84,7 @@ internal sealed partial class CoreSuite
                 var calls = 0;
                 var project = new ReviewProject
                 {
-                    After = await Sample( "revision.epub" ).ConfigureAwait(false)
+                    After = await Sample( "revision.epub" ).ConfigureAwait( false )
                 };
                 var source = project.After.GetDocumentSource( "book.xhtml" );
                 var analysis = new ReviewAnalysis( snapshot =>
@@ -101,12 +101,12 @@ internal sealed partial class CoreSuite
                     return ReviewAnalysis.Inspect( snapshot );
                 } );
                 var old = analysis.PrepareAsync( project, 1 );
-                Check( await Task.Run( () => entered.Wait( TimeSpan.FromSeconds( 20 ) ) ).ConfigureAwait(false) );
-                await project.After.ReplaceDocumentSourceAsync( "book.xhtml", source.Replace( "</body>", "<p>new content</p></body>" ) ).ConfigureAwait(false);
+                Check( await Task.Run( () => entered.Wait( TimeSpan.FromSeconds( 20 ) ) ).ConfigureAwait( false ) );
+                await project.After.ReplaceDocumentSourceAsync( "book.xhtml", source.Replace( "</body>", "<p>new content</p></body>" ) ).ConfigureAwait( false );
                 var current = analysis.PrepareAsync( project, 2 );
                 release.Set();
-                Check( !await old.ConfigureAwait(false) && await current.ConfigureAwait(false) && firstSource == source && analysis.Validation.Version == 2 );
-            } ).ConfigureAwait(false);
+                Check( !await old.ConfigureAwait( false ) && await current.ConfigureAwait( false ) && firstSource == source && analysis.Validation.Version == 2 );
+            } ).ConfigureAwait( false );
         // Introduced by d76ec3f5 "Freeze resource snapshots and split text projection into focused phases" (no issue
         // cited): resources expose immutable content, and revisions track every observable change across all read paths.
         // Issue #501 (TD-54): the step that wrote to an array from ToArray and never read it is removed; ToArray always
@@ -154,36 +154,36 @@ internal sealed partial class CoreSuite
                 resources.Clear();
                 Check( resources is { Revision: 3, Count: 0 } );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         await Test( "Immutable resource versions freeze navigation inputs and invalidate comparison only on replacement",
             async () =>
             {
                 var project = new ReviewProject
                 {
-                    Before = await Sample( "original.html" ).ConfigureAwait(false),
-                    After = await Sample( "revision.epub" ).ConfigureAwait(false)
+                    Before = await Sample( "original.html" ).ConfigureAwait( false ),
+                    After = await Sample( "revision.epub" ).ConfigureAwait( false )
                 };
                 byte[] input = [ 1, 2, 3 ];
                 var book = project.After;
                 book.Resources[ "asset.bin" ] = [ .. input ];
                 var analysis = new ReviewAnalysis();
-                await analysis.PrepareAsync( project, 1 ).ConfigureAwait(false);
+                await analysis.PrepareAsync( project, 1 ).ConfigureAwait( false );
                 var captured = NavigationInput.Capture( book, [] );
                 var revision = book.Resources.Revision;
                 input[ 0 ] = 8;
                 book.Resources[ "asset.bin" ] = [ 1, 2, 3 ];
                 Check( book.Resources.Revision == revision && analysis.IsComparisonCurrent( project ) );
-                await analysis.PrepareAsync( project, 2 ).ConfigureAwait(false);
+                await analysis.PrepareAsync( project, 2 ).ConfigureAwait( false );
                 Check( analysis is { ComparisonRuns: 1, ValidationRuns: 1 } );
                 book.Resources[ "asset.bin" ] = book.Resources[ "asset.bin" ].SetItem( 0, 9 );
                 Check( book.Resources.Revision == revision + 1 && !analysis.IsComparisonCurrent( project ) && captured.Resources[ "asset.bin" ][ 0 ] == 1 );
-                await analysis.PrepareAsync( project, 3 ).ConfigureAwait(false);
+                await analysis.PrepareAsync( project, 3 ).ConfigureAwait( false );
                 Check( analysis.IsComparisonCurrent( project ) && analysis is { ComparisonRuns: 2, ValidationRuns: 2 } );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         await Test( "Committed snapshots share unchanged assets and retain independent bytes after caller mutation",
             async () =>
             {
-                var book = await Sample( "revision.epub" ).ConfigureAwait(false);
+                var book = await Sample( "revision.epub" ).ConfigureAwait( false );
                 var asset = new byte[ 1024 * 1024 ];
                 new Random( 47 ).NextBytes( asset );
                 book.Resources[ "large.bin" ] = [ .. asset ];
@@ -193,93 +193,93 @@ internal sealed partial class CoreSuite
                 for ( var round = 0; round < 3; round ++ )
                 {
                     session.UpdateDraft( buffer, buffer.Draft.Replace( "</body>", $"<p>asset{round}</p></body>" ) );
-                    await session.ApplyDraftsAsync().ConfigureAwait(false);
+                    await session.ApplyDraftsAsync().ConfigureAwait( false );
                 }
                 var style = BookStyles.Copy( BookStyles.Defaults[ 0 ] );
                 style.Properties[ "color" ] = "#334455";
-                await session.ModifyStyleAsync( style ).ConfigureAwait(false);
+                await session.ModifyStyleAsync( style ).ConfigureAwait( false );
                 Check( session.HistoryCount == 4 && session.HistoryBytes < 2L * asset.Length );
                 asset[ 0 ] ^= 255;
-                await session.UndoAsync().ConfigureAwait(false);
-                await session.UndoAsync().ConfigureAwait(false);
+                await session.UndoAsync().ConfigureAwait( false );
+                await session.UndoAsync().ConfigureAwait( false );
                 Check( session.Project.After!.Resources[ "large.bin" ][ 0 ] != asset[ 0 ] && !buffer.Draft.Contains( "asset2" ) );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         await Test( "Review analysis caches content work across view changes and invalidates tracked resources documents and profiles",
             async () =>
             {
                 var project = new ReviewProject
                 {
-                    Before = await Sample( "original.html" ).ConfigureAwait(false),
-                    After = await Sample( "revision.epub" ).ConfigureAwait(false)
+                    Before = await Sample( "original.html" ).ConfigureAwait( false ),
+                    After = await Sample( "revision.epub" ).ConfigureAwait( false )
                 };
                 var analysis = new ReviewAnalysis();
-                await analysis.PrepareAsync( project, 1 ).ConfigureAwait(false);
+                await analysis.PrepareAsync( project, 1 ).ConfigureAwait( false );
                 var comparison = analysis.Comparison;
                 var validation = analysis.Validation;
                 project.Workspace.ThreeWay = true;
                 new EditingSession( project ).ShowPdfPage( 2 );
-                await analysis.PrepareAsync( project, 2 ).ConfigureAwait(false);
+                await analysis.PrepareAsync( project, 2 ).ConfigureAwait( false );
                 Check( ReferenceEquals( comparison, analysis.Comparison ) && ReferenceEquals( validation, analysis.Validation ) && analysis is { ComparisonRuns: 1, ValidationRuns: 1 } );
                 project.After.Resources[ "unused.bin" ] = [ 1, 2, 3 ];
-                await analysis.PrepareAsync( project, 3 ).ConfigureAwait(false);
+                await analysis.PrepareAsync( project, 3 ).ConfigureAwait( false );
                 Check( analysis is { ComparisonRuns: 2, ValidationRuns: 2 } );
                 var paragraph = project.After.Documents[ 0 ].Dom.QuerySelector( "p" )!;
                 paragraph.TextContent += " changed";
                 Check( project.After.Documents[ 0 ].Dirty );
-                await analysis.PrepareAsync( project, 4 ).ConfigureAwait(false);
+                await analysis.PrepareAsync( project, 4 ).ConfigureAwait( false );
                 Check( analysis is { ComparisonRuns: 3, ValidationRuns: 3 } );
                 new EditingSession( project ).ChangeValidationProfile( project.Profile with
                 {
                     AllowInlineStyles = !project.Profile.AllowInlineStyles
                 } );
-                await analysis.PrepareAsync( project, 5 ).ConfigureAwait(false);
+                await analysis.PrepareAsync( project, 5 ).ConfigureAwait( false );
                 Check( analysis.ValidationRuns == 4 );
-                await analysis.PrepareAsync( project, 6, true ).ConfigureAwait(false);
+                await analysis.PrepareAsync( project, 6, true ).ConfigureAwait( false );
                 Check( analysis is { ValidationRuns: 5, Validation.Version: 6 } );
                 analysis.Clear();
                 Check( analysis.Comparison is null && analysis.Validation.Report is null );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         await Test( "Committed history enforces shared entry and byte budgets while retaining the nearest snapshot",
             async () =>
             {
                 var session = new EditingSession( historyLimit: 2 );
-                session.SetBook( BookSide.Revision, await Sample( "revision.epub" ).ConfigureAwait(false) );
+                session.SetBook( BookSide.Revision, await Sample( "revision.epub" ).ConfigureAwait( false ) );
                 var buffer = session.Open( BookSide.Revision, "book.xhtml" );
                 for ( var round = 0; round < 3; round ++ )
                 {
                     session.UpdateDraft( buffer, buffer.Draft.Replace( "</body>", $"<p>round{round}</p></body>" ) );
-                    await session.ApplyDraftsAsync().ConfigureAwait(false);
+                    await session.ApplyDraftsAsync().ConfigureAwait( false );
                 }
                 Check( session is { HistoryCount: 2, TrimmedHistoryCount: 1, HistoryBytes: > 0 } );
-                await session.UndoAsync().ConfigureAwait(false);
-                await session.UndoAsync().ConfigureAwait(false);
+                await session.UndoAsync().ConfigureAwait( false );
+                await session.UndoAsync().ConfigureAwait( false );
                 Check( session is { CanUndo: false, CanRedo: true } && buffer.Draft.Contains( "round0" ) && !buffer.Draft.Contains( "round1" ) );
-                await session.RedoAsync().ConfigureAwait(false);
+                await session.RedoAsync().ConfigureAwait( false );
                 Check( buffer.Draft.Contains( "round1" ) && !buffer.Draft.Contains( "round2" ) && session.HistoryCount == 2 );
                 var bounded = new EditingSession( historyByteLimit: 1 );
-                bounded.SetBook( BookSide.Revision, await Sample( "revision.epub" ).ConfigureAwait(false) );
+                bounded.SetBook( BookSide.Revision, await Sample( "revision.epub" ).ConfigureAwait( false ) );
                 var draft = bounded.Open( BookSide.Revision, "book.xhtml" );
                 for ( var round = 0; round < 3; round ++ )
                 {
                     bounded.UpdateDraft( draft, draft.Draft.Replace( "</body>", $"<p>budget{round}</p></body>" ) );
-                    await bounded.ApplyDraftsAsync().ConfigureAwait(false);
+                    await bounded.ApplyDraftsAsync().ConfigureAwait( false );
                 }
                 Check( bounded is { HistoryCount: 1, TrimmedHistoryCount: 2 } );
-                await bounded.UndoAsync().ConfigureAwait(false);
+                await bounded.UndoAsync().ConfigureAwait( false );
                 Check( bounded is { CanUndo: false, CanRedo: true } && !draft.Draft.Contains( "budget2" ) );
                 var growing = new EditingSession( historyByteLimit: 50_000 );
-                growing.SetBook( BookSide.Revision, await Sample( "revision.epub" ).ConfigureAwait(false) );
+                growing.SetBook( BookSide.Revision, await Sample( "revision.epub" ).ConfigureAwait( false ) );
                 var current = growing.Open( BookSide.Revision, "book.xhtml" );
                 for ( var round = 0; round < 2; round ++ )
                 {
                     growing.UpdateDraft( current, current.Draft.Replace( "</body>", $"<p>growth{round}</p></body>" ) );
-                    await growing.ApplyDraftsAsync().ConfigureAwait(false);
+                    await growing.ApplyDraftsAsync().ConfigureAwait( false );
                 }
                 Check( growing.HistoryCount == 2 );
                 growing.Project.After!.Resources[ "oversize.bin" ] = [ .. new byte[ 100_000 ] ];
-                await growing.UndoAsync().ConfigureAwait(false);
+                await growing.UndoAsync().ConfigureAwait( false );
                 Check( growing is { CanRedo: true, CanUndo: false, HistoryCount: 1, HistoryBytes: > 50_000 }, "Oversize Undo must preserve its immediate Redo instead of a more distant Undo." );
-                await growing.RedoAsync().ConfigureAwait(false);
+                await growing.RedoAsync().ConfigureAwait( false );
                 Check( current.Draft.Contains( "growth1" ) && growing.Project.After!.Resources[ "oversize.bin" ].Length == 100_000 );
                 var invalid = false;
                 try
@@ -291,12 +291,12 @@ internal sealed partial class CoreSuite
                     invalid = error.ParamName == "historyByteLimit";
                 }
                 Check( invalid );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         await Test( "Session tracks direct buffer discard and exposes a read-only buffer collection",
             async () =>
             {
                 var session = new EditingSession();
-                session.SetBook( BookSide.Revision, await Sample( "revision.epub" ).ConfigureAwait(false) );
+                session.SetBook( BookSide.Revision, await Sample( "revision.epub" ).ConfigureAwait( false ) );
                 var buffer = session.Open( BookSide.Revision, "book.xhtml" );
                 session.MarkSaved();
                 var original = buffer.Draft;
@@ -306,11 +306,11 @@ internal sealed partial class CoreSuite
                 buffer.Discard();
                 Check( session.ChangeVersion == version + 1 && !session.HasDrafts && buffer.Draft == original );
                 Check( session.Buffers is ICollection<SourceBuffer> { IsReadOnly: true } );
-                session.SetBook( BookSide.Revision, await Sample( "revision.epub" ).ConfigureAwait(false) );
+                session.SetBook( BookSide.Revision, await Sample( "revision.epub" ).ConfigureAwait( false ) );
                 var detachedVersion = session.ChangeVersion;
                 buffer.Update( original + "<!-- detached -->" );
                 Check( session.ChangeVersion == detachedVersion && !session.HasDrafts );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         await Test( "Docking state normalizes clones and preserves logical groups hidden floating pins and selected identities",
             () =>
             {
@@ -343,7 +343,7 @@ internal sealed partial class CoreSuite
                     Version = 999
                 } ).Panes[ "find" ].Region == ToolDockRegion.Bottom );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         await Test( "Floating tool bounds remain reachable after monitor removal negative origins and DPI changes without mutating saved coordinates",
             () =>
             {
@@ -359,13 +359,13 @@ internal sealed partial class CoreSuite
                 var fitted = WorkspaceDockingState.KeepReachable( saved, [ new( 0, 40, 1600, 860, 2 ) ] );
                 Check( fitted is { X: 0, Y: 40, Width: 800, Height: 430, Scale: 2 } && saved is { X: 6000, Width: 1800 } );
                 var left = WorkspaceDockingState.KeepReachable( new()
-                    {
-                        HasPosition = true,
-                        X = - 1200,
-                        Y = 20,
-                        Width = 600,
-                        Height = 400
-                    },
+                {
+                    HasPosition = true,
+                    X = - 1200,
+                    Y = 20,
+                    Width = 600,
+                    Height = 400
+                },
                     [ new( 0, 0, 1920, 1080 ), new( - 1280, 0, 1280, 1024 ) ] );
                 Check( left is { X: - 1200, Y: 20 } );
                 var fallback = WorkspaceDockingState.KeepReachable( new()
@@ -375,7 +375,7 @@ internal sealed partial class CoreSuite
                 }, [] );
                 Check( double.IsFinite( fallback.X ) && double.IsFinite( fallback.Y ) && fallback is { Width: <= 1920, Height: <= 1080 } );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         // Introduced by a75a91bf "Persist dock layouts and keep floating tools reachable across displays" (no issue cited):
         // a future docking version restores safe tool defaults and requires a compatibility copy, so the original project
         // bytes stay unchanged. Issue #512 (TD-65): the manifest is rewritten through the asynchronous RewriteProjectJson
@@ -388,26 +388,26 @@ internal sealed partial class CoreSuite
                 var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
                 try
                 {
-                    await project.SaveAsync( path ).ConfigureAwait(false);
-                    var bytes = await RewriteProjectJson( path, node => node[ "Workspace" ]![ "Docking" ]![ "Version" ] = 999 ).ConfigureAwait(false);
-                    var loaded = await ReviewProject.LoadAsync( path ).ConfigureAwait(false);
+                    await project.SaveAsync( path ).ConfigureAwait( false );
+                    var bytes = await RewriteProjectJson( path, node => node[ "Workspace" ]![ "Docking" ]![ "Version" ] = 999 ).ConfigureAwait( false );
+                    var loaded = await ReviewProject.LoadAsync( path ).ConfigureAwait( false );
                     Check( loaded.RequiresCompatibilityCopy && loaded.LoadWarnings.Any( warning => warning.Contains( "docking" ) ) && loaded.Workspace.Docking!.Version == WorkspaceDockingState.CurrentVersion );
                     var rejected = false;
                     try
                     {
-                        await loaded.SaveAsync( path ).ConfigureAwait(false);
+                        await loaded.SaveAsync( path ).ConfigureAwait( false );
                     }
                     catch ( InvalidOperationException )
                     {
                         rejected = true;
                     }
-                    Check( rejected && ( await File.ReadAllBytesAsync( path ).ConfigureAwait(false) ).SequenceEqual( bytes ) );
+                    Check( rejected && ( await File.ReadAllBytesAsync( path ).ConfigureAwait( false ) ).SequenceEqual( bytes ) );
                 }
                 finally
                 {
                     File.Delete( path );
                 }
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         // Issue #502 (TD-55): saved docking and layout members are init-only, set by initializers and the project reader;
         // this protects saved panes, tool selections and a layout preset that reopen with their values, and a null pane
         // map that reopens with default docking and the invalid workspace warning while the project file stays unchanged.
@@ -462,8 +462,8 @@ internal sealed partial class CoreSuite
                     await new ReviewProject
                     {
                         Workspace = state
-                    }.SaveAsync( path ).ConfigureAwait(false);
-                    var loaded = await ReviewProject.LoadAsync( path ).ConfigureAwait(false);
+                    }.SaveAsync( path ).ConfigureAwait( false );
+                    var loaded = await ReviewProject.LoadAsync( path ).ConfigureAwait( false );
                     Check( loaded.LoadWarnings.Count == 0 && loaded.Workspace.Docking is { } reopened
                                                           && reopened.Panes[ WorkspaceDockingState.FindPane ] is { Region: ToolDockRegion.Left, Order: 3, Hidden: false, Pinned: true, Bounds: { HasPosition: true, X: 120, Width: 600, Height: 400, Scale: 1.5 } }
                                                           && reopened.Selected[ ToolDockRegion.Left ] == WorkspaceDockingState.FindPane,
@@ -474,19 +474,19 @@ internal sealed partial class CoreSuite
                            && preset.Docking?.Panes[ WorkspaceDockingState.FindPane ].Pinned == true,
                         "The saved layout preset did not reopen" );
 
-                    var damaged = await ReopenWithInvalidWorkspace( path, workspace => workspace[ "Docking" ]![ "Panes" ] = null ).ConfigureAwait(false);
+                    var damaged = await ReopenWithInvalidWorkspace( path, workspace => workspace[ "Docking" ]![ "Panes" ] = null ).ConfigureAwait( false );
                     Check( damaged.Workspace.Docking is null, "A null pane map was restored instead of reported" );
                 }
                 finally
                 {
                     File.Delete( path );
                 }
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "Explicit empty document lists preserve closed views while retaining resources and inactive editor context",
             async () =>
             {
-                var book = await Html( "<p>Retained book.</p>", name: "closed.html" ).ConfigureAwait(false);
+                var book = await Html( "<p>Retained book.</p>", name: "closed.html" ).ConfigureAwait( false );
                 var state = new WorkspaceState
                 {
                     Mode = WorkMode.Compare,
@@ -503,8 +503,8 @@ internal sealed partial class CoreSuite
                     {
                         Before = book,
                         Workspace = state
-                    }.SaveAsync( path ).ConfigureAwait(false);
-                    var loaded = await ReviewProject.LoadAsync( path ).ConfigureAwait(false);
+                    }.SaveAsync( path ).ConfigureAwait( false );
+                    var loaded = await ReviewProject.LoadAsync( path ).ConfigureAwait( false );
                     Check( loaded.Workspace.ActivePath is null && loaded.Workspace.OpenDocuments[ BookSide.Original ].Count == 0 && loaded.Workspace.ResourceFor( BookSide.Original, loaded.Before! ) is null && loaded.Workspace.ViewFor( BookSide.Original, "closed.html" ).SelectionStart == 4 && loaded.Before!.GetDocumentSource( "closed.html" ) == book.GetDocumentSource( "closed.html" ) );
                     loaded.Workspace.ActivePath = "closed.html";
                     Check( loaded.Workspace.OpenDocumentPathsFor( BookSide.Original, loaded.Before! ).SequenceEqual( new[] { "closed.html" } ) );
@@ -513,16 +513,16 @@ internal sealed partial class CoreSuite
                 {
                     File.Delete( path );
                 }
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Introduced by 51f56cb2 "Persist open document state and validate versioned project review data" (no issue cited):
         // a versioned manifest keeps the review, proof calibration, profile and independent editor locations together.
         await Test( "Versioned project manifests retain review proof calibration profile and independent editor locations together",
             async () =>
             {
-                var before = await Sample( "original.html" ).ConfigureAwait(false);
-                var after = await Sample( "revision.epub" ).ConfigureAwait(false);
-                var pdf = await File.ReadAllBytesAsync( Path.Combine( SamplesDirectory, "source.pdf" ) ).ConfigureAwait(false);
+                var before = await Sample( "original.html" ).ConfigureAwait( false );
+                var after = await Sample( "revision.epub" ).ConfigureAwait( false );
+                var pdf = await File.ReadAllBytesAsync( Path.Combine( SamplesDirectory, "source.pdf" ) ).ConfigureAwait( false );
                 var options = new CompareOptions( false, false, true, TextScope.All );
                 var comparison = ComparisonEngine.Compare( before, after, options );
                 var change = comparison.Changes.First();
@@ -600,17 +600,17 @@ internal sealed partial class CoreSuite
                 var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
                 try
                 {
-                    await project.SaveAsync( path ).ConfigureAwait(false);
-                    var zip = await ZipFile.OpenReadAsync( path ).ConfigureAwait(false);
-                    await using (zip.ConfigureAwait(false))
+                    await project.SaveAsync( path ).ConfigureAwait( false );
+                    var zip = await ZipFile.OpenReadAsync( path ).ConfigureAwait( false );
+                    await using ( zip.ConfigureAwait( false ) )
                     {
-                        using ( var json = await System.Text.Json.JsonDocument.ParseAsync( await zip.GetEntry( "project.json" )!.OpenAsync().ConfigureAwait(false) ).ConfigureAwait(false) )
+                        using ( var json = await System.Text.Json.JsonDocument.ParseAsync( await zip.GetEntry( "project.json" )!.OpenAsync().ConfigureAwait( false ) ).ConfigureAwait( false ) )
                         {
                             Check( json.RootElement.GetProperty( "Version" ).GetInt32() == ReviewProject.CurrentVersion && json.RootElement.GetProperty( "Workspace" ).GetProperty( "Version" ).GetInt32() == WorkspaceState.CurrentVersion );
                         }
                     }
 
-                    var loaded = await ReviewProject.LoadAsync( path ).ConfigureAwait(false);
+                    var loaded = await ReviewProject.LoadAsync( path ).ConfigureAwait( false );
                     Check( loaded is { RequiresCompatibilityCopy: false, LoadWarnings.Count: 0 } && loaded.Reviewed.SetEquals( project.Reviewed ) && loaded.PdfVerifications.Single() == proof && loaded.PdfRegions.Single() == region && loaded.PageMapping.Offset == 3 && loaded.PageMapping.Anchors.SequenceEqual( project.PageMapping.Anchors ) && loaded.Profile.AllowedClasses.SetEquals( project.Profile.AllowedClasses ) && loaded.Profile.AllowedCssProperties.SetEquals( project.Profile.AllowedCssProperties ) && loaded.Profile.AllowInlineStyles && loaded.Options == options );
                     var restored = loaded.Workspace.ViewFor( BookSide.Revision, "book.xhtml" );
                     Check( restored is { Editor: EditorView.Split, ActiveSubview: EditorView.Code } && restored.Selection!.Anchor.SourceOffset == 20 && restored.Selection.Active.SourceOffset == 8 && restored.CodeReading?.Fraction == .25 && restored.DesignReading?.Fraction == .5 && loaded.Workspace.Documents.ContainsKey( "Revision:nav.xhtml" ) && loaded.Workspace.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[] { "nav.xhtml", "book.xhtml" } ) && loaded.Workspace.PdfView is { ViewportY: .4, Zoom: 1.3 } );
@@ -620,7 +620,7 @@ internal sealed partial class CoreSuite
                 {
                     File.Delete( path );
                 }
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         // Introduced by 51f56cb2 "Persist open document state and validate versioned project review data" (no issue cited):
         // invalid profile collections, calibration entries and comparison scope are rejected before any file changes.
         // Issue #512 (TD-65): the manifest is rewritten through the asynchronous RewriteProjectJson fixture.
@@ -642,7 +642,7 @@ internal sealed partial class CoreSuite
                     var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
                     try
                     {
-                        await new ReviewProject().SaveAsync( path ).ConfigureAwait(false);
+                        await new ReviewProject().SaveAsync( path ).ConfigureAwait( false );
                         var bytes = await RewriteProjectJson( path,
                             json =>
                             {
@@ -658,24 +658,24 @@ internal sealed partial class CoreSuite
                                 {
                                     json[ "Profile" ]![ field ] = null;
                                 }
-                            } ).ConfigureAwait(false);
+                            } ).ConfigureAwait( false );
                         var rejected = false;
                         try
                         {
-                            await ReviewProject.LoadAsync( path ).ConfigureAwait(false);
+                            await ReviewProject.LoadAsync( path ).ConfigureAwait( false );
                         }
                         catch ( InvalidDataException ex )
                         {
                             rejected = ex.Message.Contains( field == "null-anchor" ? "calibration anchor" : field == "unknown-scope" ? "comparison scope" : field ) && ex.Message.Contains( "not been opened or changed" );
                         }
-                        Check( rejected && ( await File.ReadAllBytesAsync( path ).ConfigureAwait(false) ).SequenceEqual( bytes ), field );
+                        Check( rejected && ( await File.ReadAllBytesAsync( path ).ConfigureAwait( false ) ).SequenceEqual( bytes ), field );
                     }
                     finally
                     {
                         File.Delete( path );
                     }
                 }
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "Workspace layout slots normalize and isolate sizes tabs source renderers and defaults without touching document state",
             async () =>
@@ -711,7 +711,7 @@ internal sealed partial class CoreSuite
                 Check( WorkspaceLayouts.Current( state ) == WorkspaceLayoutKind.PdfCompare );
                 state.Mode = WorkMode.Edit;
                 Check( WorkspaceLayouts.Current( state ) == WorkspaceLayoutKind.Edit );
-                var book = await Sample( "revision.epub" ).ConfigureAwait(false);
+                var book = await Sample( "revision.epub" ).ConfigureAwait( false );
                 var original = book.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
                 state.ToolLayout = new()
                 {
@@ -732,15 +732,15 @@ internal sealed partial class CoreSuite
                     {
                         After = book,
                         Workspace = state
-                    }.SaveAsync( path ).ConfigureAwait(false);
-                    var loaded = await ReviewProject.LoadAsync( path ).ConfigureAwait(false);
+                    }.SaveAsync( path ).ConfigureAwait( false );
+                    var loaded = await ReviewProject.LoadAsync( path ).ConfigureAwait( false );
                     Check( !loaded.RequiresCompatibilityCopy && loaded.Workspace.ToolLayout!.NavigatorWidth == 310 && loaded.Workspace.ToolLayout.ToolTab == BottomTool.Find && loaded.Workspace.LayoutPresets[ WorkspaceLayoutKind.Compare ].Sources[ BookSide.Revision ].Stacked && loaded.Workspace.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom == 1.7 && original.All( r => loaded.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
                 }
                 finally
                 {
                     File.Delete( path );
                 }
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         // Introduced by 921241d4 "Add project-scoped Edit Compare and PDF workspace layouts" (no issue cited): a future
         // saved layout version recovers safe defaults, and saving over the unmodified original project is refused.
         // Issue #512 (TD-65): the manifest is rewritten through the asynchronous RewriteProjectJson fixture.
@@ -749,32 +749,32 @@ internal sealed partial class CoreSuite
             {
                 var project = new ReviewProject
                 {
-                    After = await Sample( "revision.epub" ).ConfigureAwait(false)
+                    After = await Sample( "revision.epub" ).ConfigureAwait( false )
                 };
                 project.Workspace.LayoutPresets[ WorkspaceLayoutKind.Edit ] = WorkspaceLayouts.Default( WorkspaceLayoutKind.Edit );
                 var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
                 try
                 {
-                    await project.SaveAsync( path ).ConfigureAwait(false);
-                    var original = await RewriteProjectJson( path, json => json[ "Workspace" ]![ "LayoutPresets" ]![ "Edit" ]![ "Version" ] = 999 ).ConfigureAwait(false);
-                    var loaded = await ReviewProject.LoadAsync( path ).ConfigureAwait(false);
+                    await project.SaveAsync( path ).ConfigureAwait( false );
+                    var original = await RewriteProjectJson( path, json => json[ "Workspace" ]![ "LayoutPresets" ]![ "Edit" ]![ "Version" ] = 999 ).ConfigureAwait( false );
+                    var loaded = await ReviewProject.LoadAsync( path ).ConfigureAwait( false );
                     Check( loaded.RequiresCompatibilityCopy && loaded.LoadWarnings.Any( message => message.Contains( "saved workspace layout" ) ) && !loaded.Workspace.LayoutPresets[ WorkspaceLayoutKind.Edit ].Tools.BottomVisible );
                     var rejected = false;
                     try
                     {
-                        await loaded.SaveAsync( path ).ConfigureAwait(false);
+                        await loaded.SaveAsync( path ).ConfigureAwait( false );
                     }
                     catch ( InvalidOperationException )
                     {
                         rejected = true;
                     }
-                    Check( rejected && ( await File.ReadAllBytesAsync( path ).ConfigureAwait(false) ).SequenceEqual( original ) );
+                    Check( rejected && ( await File.ReadAllBytesAsync( path ).ConfigureAwait( false ) ).SequenceEqual( original ) );
                 }
                 finally
                 {
                     File.Delete( path );
                 }
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         await Test( "Language tags normalize BCP 47 scripts regions extensions and grandfathered forms without changing culture",
             () =>
             {
@@ -838,7 +838,7 @@ internal sealed partial class CoreSuite
                 }
                 Check( ReferenceEquals( culture, System.Globalization.CultureInfo.CurrentCulture ) && ReferenceEquals( ui, System.Globalization.CultureInfo.CurrentUICulture ) );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         // Issue #176 (EDIT-14): element language changes only the element; this protects IDs, references, comments,
         // bytes and an exact Unicode selection while the inherited language is kept.
         await Test( "Element language patches preserve IDs references comments bytes and exact Unicode selection while retaining inherited language",
@@ -860,7 +860,7 @@ internal sealed partial class CoreSuite
                 using var json = System.Text.Json.JsonDocument.Parse( System.Text.Json.JsonSerializer.Serialize( target ) );
                 Check( !json.RootElement.TryGetProperty( "Source", out _ ) );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         // Issue #176 (EDIT-14): document language changes only its scope; this protects child overrides, the active
         // profile and the stale-source guards for unknown and inherited languages.
         await Test( "Document unknown and inherit language scopes preserve child overrides and active profile and stale-source guards",
@@ -907,7 +907,7 @@ internal sealed partial class CoreSuite
                 Check( unchanged.Changes.Count == 0 && unchanged.After == source );
                 Canceled( () => SourceLanguage.Describe( source, 0, 0, ct: new CancellationToken( true ) ) );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         // Issue #173 (CODE-02): the source editor folds and matches tags; this protects multiline XML folds and paired
         // names through quotes, namespaces, comments and CRLF.
         await Test( "Source layout maps multiline XML folds and exact paired names through quotes namespaces comments and CRLF",
@@ -933,7 +933,7 @@ internal sealed partial class CoreSuite
                 }
                 Check( rejected );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         // Issue #173 (CODE-02): the source editor matches brackets; this protects CSS delimiters that ignore escaped
         // text, comments, strings and URL payloads and never pair mismatched brackets.
         await Test( "Source layout CSS delimiters exclude escaped text comments strings and URL payloads and avoid mismatched pairs",
@@ -952,7 +952,7 @@ internal sealed partial class CoreSuite
                 var url = css.IndexOf( "url(", StringComparison.Ordinal ) + 3;
                 Check( result.MatchAt( url ) == new SourceSpan( css.IndexOf( ");", url, StringComparison.Ordinal ), 1 ) );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         // Issue #173 (CODE-02): Code and Split keep resource-local folding, guide, indentation and word-wrap preferences;
         // this protects bounded fold storage, cancellation and the preferences restored from saved and older workspaces.
         await Test( "Source layout bounds region storage cancels work and restores resource-local editing preferences",
@@ -962,7 +962,7 @@ internal sealed partial class CoreSuite
                 var result = SourceLayout.Analyze( large );
                 Check( result is { Truncated: true, Folds.Count: SourceLayout.MaximumRegions, Pairs.Count: SourceLayout.MaximumRegions } );
                 Canceled( () => SourceLayout.Analyze( large, ct: new CancellationToken( true ) ) );
-                var book = await Sample( "revision.epub" ).ConfigureAwait(false);
+                var book = await Sample( "revision.epub" ).ConfigureAwait( false );
                 var state = new WorkspaceState();
                 var view = state.ViewFor( BookSide.Revision, "book.xhtml" );
                 view.SourceWordWrap = true;
@@ -984,8 +984,8 @@ internal sealed partial class CoreSuite
                     {
                         After = book,
                         Workspace = state
-                    }.SaveAsync( path ).ConfigureAwait(false);
-                    var project = await ReviewProject.LoadAsync( path ).ConfigureAwait(false);
+                    }.SaveAsync( path ).ConfigureAwait( false );
+                    var project = await ReviewProject.LoadAsync( path ).ConfigureAwait( false );
                     var saved = project.Workspace.ViewFor( BookSide.Revision, "book.xhtml" );
                     Check( !project.RequiresCompatibilityCopy && saved is { SourceWordWrap: true, SourceIndentationSize: 8, SourceTabsToSpaces: false, SourceFolding: true, SourceIndentationGuides: true, SourceMatchBrackets: false } );
                 }
@@ -993,7 +993,7 @@ internal sealed partial class CoreSuite
                 {
                     File.Delete( path );
                 }
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         // Introduced by a8248cbe "Verify portable project payloads and moved Edit-only sessions" (no issue cited): a
         // project reopens moved HTML, EPUB, optional PDF and Edit-only sessions after all its input files are removed.
         await Test( "Portable projects reopen moved HTML EPUB optional PDF and Edit-only sessions after all input files are removed",
@@ -1008,16 +1008,16 @@ internal sealed partial class CoreSuite
                 Directory.CreateDirectory( moved );
                 try
                 {
-                    await File.WriteAllTextAsync( Path.Combine( inputs, "baseline.html" ), "<html><head><title>Portable baseline</title><link rel='stylesheet' href='assets/book.css'/></head><body><p class='hidden'>Hidden original</p><p id='text'>Portable čćж original</p><img src='assets/pixel.png' alt='Pixel'/></body></html>" ).ConfigureAwait(false);
-                    await File.WriteAllTextAsync( Path.Combine( inputs, "assets/book.css" ), ".hidden { display:none; }" ).ConfigureAwait(false);
-                    await File.WriteAllBytesAsync( Path.Combine( inputs, "assets/pixel.png" ), Convert.FromBase64String( "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=" ) ).ConfigureAwait(false);
+                    await File.WriteAllTextAsync( Path.Combine( inputs, "baseline.html" ), "<html><head><title>Portable baseline</title><link rel='stylesheet' href='assets/book.css'/></head><body><p class='hidden'>Hidden original</p><p id='text'>Portable čćж original</p><img src='assets/pixel.png' alt='Pixel'/></body></html>" ).ConfigureAwait( false );
+                    await File.WriteAllTextAsync( Path.Combine( inputs, "assets/book.css" ), ".hidden { display:none; }" ).ConfigureAwait( false );
+                    await File.WriteAllBytesAsync( Path.Combine( inputs, "assets/pixel.png" ), Convert.FromBase64String( "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=" ) ).ConfigureAwait( false );
                     File.Copy( Path.Combine( SamplesDirectory, "revision.epub" ), Path.Combine( inputs, "baseline.epub" ) );
                     File.Copy( Path.Combine( SamplesDirectory, "revision.epub" ), Path.Combine( inputs, "revision.epub" ) );
                     File.Copy( Path.Combine( SamplesDirectory, "source.pdf" ), Path.Combine( inputs, "scan.pdf" ) );
-                    var html = await Book.LoadAsync( Path.Combine( inputs, "baseline.html" ) ).ConfigureAwait(false);
-                    var epub = await Book.LoadAsync( Path.Combine( inputs, "baseline.epub" ) ).ConfigureAwait(false);
-                    var revision = await Book.LoadAsync( Path.Combine( inputs, "revision.epub" ) ).ConfigureAwait(false);
-                    var pdf = await File.ReadAllBytesAsync( Path.Combine( inputs, "scan.pdf" ) ).ConfigureAwait(false);
+                    var html = await Book.LoadAsync( Path.Combine( inputs, "baseline.html" ) ).ConfigureAwait( false );
+                    var epub = await Book.LoadAsync( Path.Combine( inputs, "baseline.epub" ) ).ConfigureAwait( false );
+                    var revision = await Book.LoadAsync( Path.Combine( inputs, "revision.epub" ) ).ConfigureAwait( false );
+                    var pdf = await File.ReadAllBytesAsync( Path.Combine( inputs, "scan.pdf" ) ).ConfigureAwait( false );
                     var cases = new[]
                     {
                         ( "html-compare", html, true, false ),
@@ -1045,14 +1045,14 @@ internal sealed partial class CoreSuite
                             Reviewed = [ "proof-state" ]
                         };
                         expected.Add( name, project );
-                        await project.SaveAsync( Path.Combine( packages, name + ".bookproof" ) ).ConfigureAwait(false);
+                        await project.SaveAsync( Path.Combine( packages, name + ".bookproof" ) ).ConfigureAwait( false );
                     }
                     Directory.Delete( inputs, true );
                     foreach ( var ( name, project ) in expected )
                     {
                         var path = Path.Combine( moved, name + ".bookproof" );
                         File.Move( Path.Combine( packages, name + ".bookproof" ), path );
-                        var loaded = await ReviewProject.LoadAsync( path ).ConfigureAwait(false);
+                        var loaded = await ReviewProject.LoadAsync( path ).ConfigureAwait( false );
                         Check( loaded is { RequiresCompatibilityCopy: false, LoadWarnings.Count: 0 } && loaded.Reviewed.Contains( "proof-state" ), name );
                         foreach ( var pair in new[]
                                  {
@@ -1077,8 +1077,8 @@ internal sealed partial class CoreSuite
                             Check( loaded is { Workspace: { Mode: WorkMode.Edit, ActiveSide: BookSide.Revision }, Before: null } );
                         }
 
-                        var zip = await ZipFile.OpenReadAsync( path ).ConfigureAwait(false);
-                        await using var zip1 = zip.ConfigureAwait(false);
+                        var zip = await ZipFile.OpenReadAsync( path ).ConfigureAwait( false );
+                        await using var zip1 = zip.ConfigureAwait( false );
                         Check( ( zip.GetEntry( "before.bin" ) is not null ) == ( project.Before is not null ) && ( zip.GetEntry( "after.bin" ) is not null ) == ( project.After is not null ) && ( zip.GetEntry( "source.pdf" ) is not null ) == ( project.PdfContent.IsDefault == false ),
                             name + " payloads" );
                     }
@@ -1087,7 +1087,7 @@ internal sealed partial class CoreSuite
                 {
                     Directory.Delete( directory, true );
                 }
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         // Introduced by cb85e58d "Preserve project compatibility data and protect recovered inputs" (no issue cited):
         // unsupported, ambiguous and malformed manifests are rejected without changing the file. Issue #512 (TD-65): the
         // manifest is rewritten through the asynchronous RewriteProjectJson fixture.
@@ -1096,7 +1096,7 @@ internal sealed partial class CoreSuite
             {
                 var project = new ReviewProject
                 {
-                    After = await Html( "<p>Book</p>" ).ConfigureAwait(false)
+                    After = await Html( "<p>Book</p>" ).ConfigureAwait( false )
                 };
                 var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
                 try
@@ -1119,7 +1119,7 @@ internal sealed partial class CoreSuite
                                  "unsafe-entry"
                              } )
                     {
-                        await project.SaveAsync( path ).ConfigureAwait(false);
+                        await project.SaveAsync( path ).ConfigureAwait( false );
                         var original = await RewriteProjectJson( path,
                             node =>
                             {
@@ -1167,25 +1167,25 @@ internal sealed partial class CoreSuite
                                 "duplicate-nested" => json.Replace( "\"Profile\":{", "\"Profile\":{\"AllowInlineStyles\":false," ),
                                 _ => json
                             },
-                            zip => kind is "duplicate-entry" or "unsafe-entry" ? AddEntry( zip, kind == "duplicate-entry" ? "project.json" : "../outside.txt", [ 42 ] ) : Task.CompletedTask ).ConfigureAwait(false);
+                            zip => kind is "duplicate-entry" or "unsafe-entry" ? AddEntry( zip, kind == "duplicate-entry" ? "project.json" : "../outside.txt", [ 42 ] ) : Task.CompletedTask ).ConfigureAwait( false );
                         var rejected = false;
                         try
                         {
-                            await ReviewProject.LoadAsync( path ).ConfigureAwait(false);
+                            await ReviewProject.LoadAsync( path ).ConfigureAwait( false );
                         }
                         catch ( InvalidDataException ex )
                         {
                             rejected = true;
                             Check( ex.Message.Length > 30 && ( kind != "future" || ex.Message.Contains( "999" ) && ex.Message.Contains( "versions 1 and 2" ) ), ex.Message );
                         }
-                        Check( rejected && ( await File.ReadAllBytesAsync( path ).ConfigureAwait(false) ).SequenceEqual( original ), kind );
+                        Check( rejected && ( await File.ReadAllBytesAsync( path ).ConfigureAwait( false ) ).SequenceEqual( original ), kind );
                     }
                 }
                 finally
                 {
                     File.Delete( path );
                 }
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         // Introduced by cb85e58d "Preserve project compatibility data and protect recovered inputs" (no issue cited):
         // unknown top-level settings and attachments survive repeated saves. Issue #512 (TD-65): the manifest is rewritten
         // through the asynchronous RewriteProjectJson fixture.
@@ -1194,7 +1194,7 @@ internal sealed partial class CoreSuite
             {
                 var project = new ReviewProject
                 {
-                    After = await Html( "<p id='x'>Book</p>" ).ConfigureAwait(false),
+                    After = await Html( "<p id='x'>Book</p>" ).ConfigureAwait( false ),
                     Reviewed = [ "reviewed" ],
                     PageMapping = new()
                     {
@@ -1208,22 +1208,22 @@ internal sealed partial class CoreSuite
                 var attachment = new byte[] { 0, 1, 255, 17 };
                 try
                 {
-                    await project.SaveAsync( path ).ConfigureAwait(false);
+                    await project.SaveAsync( path ).ConfigureAwait( false );
                     await RewriteProjectJson( path, node => node[ "FutureOptionalData" ] = System.Text.Json.Nodes.JsonNode.Parse( "{\"nested\":[1,\"Unicode čćж\",null]}" ),
-                        changeEntries: zip => AddEntry( zip, "extensions/future.bin", attachment ) ).ConfigureAwait(false);
-                    var loaded = await ReviewProject.LoadAsync( path ).ConfigureAwait(false);
+                        changeEntries: zip => AddEntry( zip, "extensions/future.bin", attachment ) ).ConfigureAwait( false );
+                    var loaded = await ReviewProject.LoadAsync( path ).ConfigureAwait( false );
                     Check( loaded is { RequiresCompatibilityCopy: false, LoadWarnings.Count: 0 } );
-                    await loaded.SaveAsync( copy ).ConfigureAwait(false);
-                    loaded = await ReviewProject.LoadAsync( copy ).ConfigureAwait(false);
-                    await loaded.SaveAsync( copy ).ConfigureAwait(false);
-                    var saved = await ZipFile.OpenReadAsync( copy ).ConfigureAwait(false);
-                    await using var saved1 = saved.ConfigureAwait(false);
-                    using var document = await System.Text.Json.JsonDocument.ParseAsync( await saved.GetEntry( "project.json" )!.OpenAsync().ConfigureAwait(false) ).ConfigureAwait(false);
+                    await loaded.SaveAsync( copy ).ConfigureAwait( false );
+                    loaded = await ReviewProject.LoadAsync( copy ).ConfigureAwait( false );
+                    await loaded.SaveAsync( copy ).ConfigureAwait( false );
+                    var saved = await ZipFile.OpenReadAsync( copy ).ConfigureAwait( false );
+                    await using var saved1 = saved.ConfigureAwait( false );
+                    using var document = await System.Text.Json.JsonDocument.ParseAsync( await saved.GetEntry( "project.json" )!.OpenAsync().ConfigureAwait( false ) ).ConfigureAwait( false );
                     Check( document.RootElement.GetProperty( "Version" ).GetInt32() == ReviewProject.CurrentVersion && document.RootElement.GetProperty( "FutureOptionalData" ).GetProperty( "nested" )[ 1 ].GetString() == "Unicode čćж" );
-                    var stream = await saved.GetEntry( "extensions/future.bin" )!.OpenAsync().ConfigureAwait(false);
-                    await using var stream1 = stream.ConfigureAwait(false);
+                    var stream = await saved.GetEntry( "extensions/future.bin" )!.OpenAsync().ConfigureAwait( false );
+                    await using var stream1 = stream.ConfigureAwait( false );
                     using var memory = new MemoryStream();
-                    await stream.CopyToAsync( memory ).ConfigureAwait(false);
+                    await stream.CopyToAsync( memory ).ConfigureAwait( false );
                     Check( memory.ToArray().SequenceEqual( attachment ) );
                     Check( loaded.Reviewed.Contains( "reviewed" ) && loaded.PageMapping.Offset == 4 && loaded.After!.Resources.All( r => project.After.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
                 }
@@ -1231,7 +1231,7 @@ internal sealed partial class CoreSuite
                 {
                     Directory.Delete( directory, true );
                 }
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         // Introduced by cb85e58d "Preserve project compatibility data and protect recovered inputs" (no issue cited): a
         // recovered project refuses saving over its input or a symlink alias of it and allows an explicit copy. Issue #512
         // (TD-65): the manifest is rewritten through the asynchronous RewriteProjectJson fixture.
@@ -1246,12 +1246,12 @@ internal sealed partial class CoreSuite
                 {
                     var project = new ReviewProject
                     {
-                        After = await Html( "<p>Book</p>" ).ConfigureAwait(false),
+                        After = await Html( "<p>Book</p>" ).ConfigureAwait( false ),
                         Reviewed = [ "retained" ]
                     };
-                    await project.SaveAsync( path ).ConfigureAwait(false);
-                    var original = await RewriteProjectJson( path, node => node[ "Workspace" ]![ "UnknownViewPreference" ] = 17 ).ConfigureAwait(false);
-                    var loaded = await ReviewProject.LoadAsync( path ).ConfigureAwait(false);
+                    await project.SaveAsync( path ).ConfigureAwait( false );
+                    var original = await RewriteProjectJson( path, node => node[ "Workspace" ]![ "UnknownViewPreference" ] = 17 ).ConfigureAwait( false );
+                    var loaded = await ReviewProject.LoadAsync( path ).ConfigureAwait( false );
                     Check( loaded.RequiresCompatibilityCopy && loaded.LoadWarnings.Last().Contains( "different filename" ) && loaded.Reviewed.Contains( "retained" ) );
                     var destinations = new List<string>
                     {
@@ -1269,23 +1269,23 @@ internal sealed partial class CoreSuite
                         var rejected = false;
                         try
                         {
-                            await loaded.SaveAsync( destination ).ConfigureAwait(false);
+                            await loaded.SaveAsync( destination ).ConfigureAwait( false );
                         }
                         catch ( InvalidOperationException ex )
                         {
                             rejected = ex.Message.Contains( "compatibility copy" );
                         }
-                        Check( rejected && ( await File.ReadAllBytesAsync( path ).ConfigureAwait(false) ).SequenceEqual( original ) && !Directory.GetFiles( directory, "*.tmp" ).Any() );
+                        Check( rejected && ( await File.ReadAllBytesAsync( path ).ConfigureAwait( false ) ).SequenceEqual( original ) && !Directory.GetFiles( directory, "*.tmp" ).Any() );
                     }
-                    await loaded.SaveAsync( copy ).ConfigureAwait(false);
-                    var restored = await ReviewProject.LoadAsync( copy ).ConfigureAwait(false);
-                    Check( !restored.RequiresCompatibilityCopy && restored.Reviewed.Contains( "retained" ) && ( await File.ReadAllBytesAsync( path ).ConfigureAwait(false) ).SequenceEqual( original ) );
+                    await loaded.SaveAsync( copy ).ConfigureAwait( false );
+                    var restored = await ReviewProject.LoadAsync( copy ).ConfigureAwait( false );
+                    Check( !restored.RequiresCompatibilityCopy && restored.Reviewed.Contains( "retained" ) && ( await File.ReadAllBytesAsync( path ).ConfigureAwait( false ) ).SequenceEqual( original ) );
                 }
                 finally
                 {
                     Directory.Delete( directory, true );
                 }
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         // Issue #498 (TD-51): saved workspaces are read against their nullable annotations. Optional members default, an
         // unreadable list entry is dropped alone, and a required member that is null makes the workspace settings invalid
         // without changing the saved bytes. Issue #512 (TD-65): RewriteWorkspace rewrites the manifest through the
@@ -1298,14 +1298,14 @@ internal sealed partial class CoreSuite
                 var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
                 try
                 {
-                    var book = await Html( body ).ConfigureAwait(false);
+                    var book = await Html( body ).ConfigureAwait( false );
                     var document = book.Documents.Single().Path;
                     var mark = BookBookmarks.Create( BookSide.Revision, document, book.Documents.Single().Serialize(), 0, 4 );
                     await new ReviewProject
                     {
                         After = book,
                         Reviewed = [ "kept" ]
-                    }.SaveAsync( path ).ConfigureAwait(false);
+                    }.SaveAsync( path ).ConfigureAwait( false );
 
                     System.Text.Json.Nodes.JsonObject Entry( Action<System.Text.Json.Nodes.JsonObject> change )
                     {
@@ -1332,13 +1332,13 @@ internal sealed partial class CoreSuite
                                 Entry( entry => entry.Remove( "Excerpt" ) ),
                                 Entry( entry => entry[ "Path" ] = null ),
                                 Entry( entry => entry[ "Unknown" ] = 1 ) );
-                        } ).ConfigureAwait(false);
-                    var loaded = await ReviewProject.LoadAsync( path ).ConfigureAwait(false);
+                        } ).ConfigureAwait( false );
+                    var loaded = await ReviewProject.LoadAsync( path ).ConfigureAwait( false );
                     Check( loaded.LoadWarnings.Count == 0 && loaded.Workspace.Bookmarks is [ { } restored ] && restored.Id == mark.Id && restored.Excerpt == mark.Excerpt
                            && loaded.Workspace.Annotations.IsEmpty && loaded.Workspace.TypographyCorrections is { Language: "" } && loaded.Reviewed.Contains( "kept" ),
                         "Omitted optional members or unreadable entries changed the restored workspace: " + string.Join( "; ", loaded.LoadWarnings ) );
 
-                    loaded = await ReopenWithInvalidWorkspace( path, workspace => workspace[ "OpenDocuments" ] = null ).ConfigureAwait(false);
+                    loaded = await ReopenWithInvalidWorkspace( path, workspace => workspace[ "OpenDocuments" ] = null ).ConfigureAwait( false );
                     Check( loaded.Workspace.Bookmarks.Count == 0 && loaded.After is not null && loaded.Reviewed.Contains( "kept" ),
                         "Invalid workspace settings kept their bookmarks or lost the book and its review decisions" );
                 }
@@ -1346,7 +1346,7 @@ internal sealed partial class CoreSuite
                 {
                     File.Delete( path );
                 }
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         // Issue #170 (CODE-08): the source editor goes to a line and a matching tag; this protects exact lines, Unicode
         // and paired XML tags without modifying the source.
         await Test( "Source navigation resolves exact lines Unicode and paired XML tags without modifying source",
@@ -1396,7 +1396,7 @@ internal sealed partial class CoreSuite
                 Check( invalid );
                 Canceled( () => SourceNavigation.MatchingTag( text, 0, new CancellationToken( true ) ) );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         // Issue #170 (CODE-08): the source editor navigates to referenced resources; this protects parsed XML, HTML and
         // CSS references instead of lookalikes in comments or strings.
         await Test( "Source navigation parses XML HTML and CSS references rather than comment or string lookalikes",
@@ -1431,13 +1431,13 @@ internal sealed partial class CoreSuite
                     Check( rejected, tuple.Item1 );
                 }
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         // Issue #170 (CODE-08): navigation goes to referenced resources across tabs; this protects targets limited to
         // loaded book resources and unambiguous current IDs.
         await Test( "Source navigation resolves only loaded book resources and unambiguous current IDs",
             async () =>
             {
-                var book = await Html( "<p id='a'>Text</p>" ).ConfigureAwait(false);
+                var book = await Html( "<p id='a'>Text</p>" ).ConfigureAwait( false );
                 var path = book.AllDocuments.Single().Path;
                 book.Resources[ "folder/other file.xhtml" ] = [ .. Encoding.UTF8.GetBytes( "<r id='a b'/>" ) ];
                 Check( SourceNavigation.Resolve( book, path, "#a" ) == new LocalSourceTarget( path, "a" ) );
@@ -1484,7 +1484,7 @@ internal sealed partial class CoreSuite
                     }
                     Check( rejected );
                 }
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         await Test( "Workspace axes and source locations stay independent",
             () =>
             {
@@ -1502,17 +1502,17 @@ internal sealed partial class CoreSuite
                 Check( original.Position.ElementId == "p12" && original.SelectionStart == 9 );
                 Check( WorkspaceState.ForPreview( "split" ).Editor == EditorView.Split );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         await Test( "Markup and chapter splits do not create lexical changes",
             async () =>
             {
-                var a = await Html( "<p>Ovo je <i>isti</i> tekst.</p>" ).ConfigureAwait(false);
-                var b = await Html( "<section class='chapter'><h1>Ovo je <em>isti</em> tekst.</h1></section>" ).ConfigureAwait(false);
+                var a = await Html( "<p>Ovo je <i>isti</i> tekst.</p>" ).ConfigureAwait( false );
+                var b = await Html( "<section class='chapter'><h1>Ovo je <em>isti</em> tekst.</h1></section>" ).ConfigureAwait( false );
                 Check( Compare( a, b ).Changes.Count == 0 );
-            } ).ConfigureAwait(false);
-        await Test( "Inline tag boundaries do not split words", async () => Check( Compare( await Html( "<p>filo<i>zofija</i></p>" ).ConfigureAwait(false), await Html( "<p>filozofija</p>" ).ConfigureAwait(false) ).Changes.Count == 0 ) ).ConfigureAwait(false);
-        await Test( "NFC and decomposed Unicode compare equal", async () => Check( Compare( await Html( "<p>c\u0301</p>" ).ConfigureAwait(false), await Html( "<p>ć</p>" ).ConfigureAwait(false) ).Changes.Count == 0 ) ).ConfigureAwait(false);
-        await Test( "NBSP, wrapping and ordinary spaces compare equal", async () => Check( Compare( await Html( "<p>Ovo&nbsp;je\n tekst.</p>" ).ConfigureAwait(false), await Html( "<p>Ovo je tekst.</p>" ).ConfigureAwait(false) ).Changes.Count == 0 ) ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
+        await Test( "Inline tag boundaries do not split words", async () => Check( Compare( await Html( "<p>filo<i>zofija</i></p>" ).ConfigureAwait( false ), await Html( "<p>filozofija</p>" ).ConfigureAwait( false ) ).Changes.Count == 0 ) ).ConfigureAwait( false );
+        await Test( "NFC and decomposed Unicode compare equal", async () => Check( Compare( await Html( "<p>c\u0301</p>" ).ConfigureAwait( false ), await Html( "<p>ć</p>" ).ConfigureAwait( false ) ).Changes.Count == 0 ) ).ConfigureAwait( false );
+        await Test( "NBSP, wrapping and ordinary spaces compare equal", async () => Check( Compare( await Html( "<p>Ovo&nbsp;je\n tekst.</p>" ).ConfigureAwait( false ), await Html( "<p>Ovo je tekst.</p>" ).ConfigureAwait( false ) ).Changes.Count == 0 ) ).ConfigureAwait( false );
     }
 
     /// <summary>Rewrites the workspace of the project saved at <paramref name="path"/> and returns the bytes of the rewritten file.</summary>
@@ -1525,10 +1525,11 @@ internal sealed partial class CoreSuite
     /// </summary>
     private static async Task<ReviewProject> ReopenWithInvalidWorkspace( string path, Action<System.Text.Json.Nodes.JsonObject> damage )
     {
-        var bytes = await RewriteWorkspace( path, damage ).ConfigureAwait(false);
-        var loaded = await ReviewProject.LoadAsync( path ).ConfigureAwait(false);
+        var bytes = await RewriteWorkspace( path, damage ).ConfigureAwait( false );
+        var loaded = await ReviewProject.LoadAsync( path ).ConfigureAwait( false );
         Check( loaded.LoadWarnings.Contains( Vipl.BookProof.Core.Localization.ErrorText.InvalidWorkspaceSettings ) && loaded.RequiresCompatibilityCopy
-            && ( await File.ReadAllBytesAsync( path ).ConfigureAwait(false) ).SequenceEqual( bytes ), "Damaged workspace settings were restored instead of reported" );
+            && ( await File.ReadAllBytesAsync( path ).ConfigureAwait( false ) ).SequenceEqual( bytes ),
+            "Damaged workspace settings were restored instead of reported" );
         return loaded;
     }
 }

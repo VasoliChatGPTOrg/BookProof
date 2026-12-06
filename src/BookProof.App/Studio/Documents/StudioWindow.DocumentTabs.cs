@@ -62,14 +62,14 @@ public sealed partial class StudioWindow
                 e.Handled = true;
                 var shift = e.KeyModifiers.HasFlag( KeyModifiers.Shift );
                 DocumentTabActionTask = ExecuteAsync( e.Key == Key.PageUp ? shift ? "move-tab-left" : "previous-document-tab" : shift ? "move-tab-right" : "next-document-tab" );
-                await DocumentTabActionTask.ConfigureAwait(false);
+                await DocumentTabActionTask;
                 return;
             }
             if ( e.Key != Key.W || e.KeyModifiers.HasFlag( KeyModifiers.Alt ) || e.KeyModifiers.HasFlag( KeyModifiers.Shift ) || !command )
                 return;
             e.Handled = true;
             DocumentTabActionTask = ExecuteAsync( "close-document" );
-            await DocumentTabActionTask.ConfigureAwait(false);
+            await DocumentTabActionTask;
         } ),
             RoutingStrategies.Tunnel,
             true );
@@ -86,7 +86,7 @@ public sealed partial class StudioWindow
         {
             e.Handled = true;
             DocumentTabActionTask = CloseDocumentTabAsync( location );
-            await DocumentTabActionTask.ConfigureAwait(false);
+            await DocumentTabActionTask;
         } );
         tab.ContextMenu = new ContextMenu
         {
@@ -140,7 +140,7 @@ public sealed partial class StudioWindow
             if ( buffer?.Modified == true )
             {
                 var snapshot = CaptureSource( buffer );
-                var choice = await Choices.CloseDocumentAsync( this, location ).ConfigureAwait(false);
+                var choice = await Choices.CloseDocumentAsync( this, location );
                 if ( !SourceLive( snapshot ) || !snapshot.DraftUnchanged )
                 {
                     GlobalStatus.Text = UiText.TheDocumentChangedWhileTheClosePromptWasOpen;
@@ -148,7 +148,7 @@ public sealed partial class StudioWindow
                 }
                 if ( choice == ConfirmationChoice.Save )
                 {
-                    await SaveLiveAsync().ConfigureAwait(false);
+                    await SaveLiveAsync();
                     if ( _closed || !ReferenceEquals( session, Session ) || session.Dirty || session.HasDrafts )
                     {
                         GlobalStatus.Text = UiText.TheProjectWasNotFullySavedTheDocumentRemains;
@@ -173,7 +173,7 @@ public sealed partial class StudioWindow
                 StopLiveProofing();
             }
             _focusRestoredDocument = true;
-            await RefreshLiveAsync( false ).ConfigureAwait(false);
+            await RefreshLiveAsync( false );
             GlobalStatus.Text = UiText.Format( UiText.ClosedEPUBResourceRetained, location.Path );
         }
         catch ( Exception ex )
@@ -217,7 +217,7 @@ public sealed partial class StudioWindow
         ActivateBookSource( location.Side, location.Path );
         State.OpenDocumentPathsFor( location.Side, book );
         _focusRestoredDocument = true;
-        await RefreshLiveAsync( false ).ConfigureAwait(false);
+        await RefreshLiveAsync( false );
     }
 
     private void AttachDocumentTabOrdering( TabItem tab, DocumentLocation location )
@@ -258,7 +258,7 @@ public sealed partial class StudioWindow
             item.Click += ( _, _ ) => Events.Start( async () =>
             {
                 DocumentTabActionTask = MoveDocumentTabAsync( location, direction );
-                await DocumentTabActionTask.ConfigureAwait(false);
+                await DocumentTabActionTask;
             } );
             return item;
         }
@@ -284,7 +284,7 @@ public sealed partial class StudioWindow
         menu.Items.Add( Item( UiText.RevealInResources, async () =>
         {
             ActivateBookSource( location.Side, location.Path );
-            await ExecuteAsync( "focus-book" ).ConfigureAwait(false);
+            await ExecuteAsync( "focus-book" );
         } ) );
         menu.Opening += ( _, _ ) =>
         {
@@ -303,7 +303,7 @@ public sealed partial class StudioWindow
             item.Click += ( _, _ ) => Events.Start( async () =>
             {
                 DocumentTabActionTask = action();
-                await DocumentTabActionTask.ConfigureAwait(false);
+                await DocumentTabActionTask;
             } );
             return item;
         }
@@ -317,12 +317,12 @@ public sealed partial class StudioWindow
         // Pinned tabs are the ones a person asked to keep; Close others leaves them open.
         foreach ( var path in State.OpenDocumentPathsFor( keep.Side, book ).Where( path => path != keep.Path && !State.IsPinned( keep.Side, path ) ).ToArray() )
         {
-            await CloseDocumentTabAsync( new( keep.Side, path ) ).ConfigureAwait(false);
+            await CloseDocumentTabAsync( new( keep.Side, path ) );
             if ( _closed || Session.BookFor( keep.Side ) is not { } current || State.OpenDocumentPathsFor( keep.Side, current ).Contains( path ) )
                 return;
         }
         ActivateBookSource( keep.Side, keep.Path );
-        await RefreshLiveAsync( false ).ConfigureAwait(false);
+        await RefreshLiveAsync( false );
     }
 
     /// <summary>
@@ -335,7 +335,7 @@ public sealed partial class StudioWindow
             return;
         var pinned = State.TogglePinned( book, location );
         Session.Touch();
-        await RefreshLiveAsync( false ).ConfigureAwait(false);
+        await RefreshLiveAsync( false );
         GlobalStatus.Text = UiText.Format( pinned ? UiText.TabPinned : UiText.TabUnpinned, System.IO.Path.GetFileName( location.Path ) );
     }
 
@@ -379,13 +379,13 @@ public sealed partial class StudioWindow
             if ( !moved )
             {
                 DocumentTabActionTask = OpenDocumentTabAsync( location );
-                await DocumentTabActionTask.ConfigureAwait(false);
+                await DocumentTabActionTask;
                 return;
             }
             if ( !new Rect( DocumentTabs.Bounds.Size ).Contains( point ) )
                 return;
             DocumentTabActionTask = ReorderDocumentTabAsync( location, DocumentTabDropIndex( tab, point ) );
-            await DocumentTabActionTask.ConfigureAwait(false);
+            await DocumentTabActionTask;
         } );
         handle.PointerCaptureLost += ( _, _ ) => EndDrag();
         return;

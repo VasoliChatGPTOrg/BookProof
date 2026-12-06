@@ -17,13 +17,13 @@ public sealed partial class StudioWindow
         var library = session.Project.Citations;
         var revision = session.Project.After!;
         var ( bundled, saved, scope ) = await Task.Run( () => ( CitationStyleCatalog.Bundled, CitationStyleCatalog.Resolve( library, work.Token ),
-            CitationScope.Collect( library, revision, work.Token ) ), work.Token ).ConfigureAwait(false);
+            CitationScope.Collect( library, revision, work.Token ) ), work.Token );
         if ( !Current() )
             return;
 
         var dialog = new CitationStyleDialog( bundled, saved, library.StyleLocale, scope.Occurrences.Length, scope.Unresolved,
             ( choice, ct ) => CitationScope.Preview( scope, library, choice, ct ), ReadCitationStyleFileAsync );
-        if ( await dialog.ShowDialog<CitationStyleChoice?>( this ).ConfigureAwait(false) is not { } chosen || !Current() )
+        if ( await dialog.ShowDialog<CitationStyleChoice?>( this ) is not { } chosen || !Current() )
             return;
 
         session.ChangeCitations( library, CitationStyleCatalog.Choose( library, chosen ) );
@@ -37,8 +37,8 @@ public sealed partial class StudioWindow
     private async Task<ImmutableArray<byte>?> ReadCitationStyleFileAsync( Window owner, CancellationToken ct )
     {
         if ( TopLevel.GetTopLevel( owner ) is not { } top
-            || await Storage.PickAsync( top.StorageProvider, UiText.CitationStyleImport, [ CitationStylePattern ] ).ConfigureAwait(false) is not { } path )
+            || await Storage.PickAsync( top.StorageProvider, UiText.CitationStyleImport, [ CitationStylePattern ] ) is not { } path )
             return null;
-        return await Storage.ReadResourceAsync( path, ct ).ConfigureAwait(false);
+        return await Storage.ReadResourceAsync( path, ct );
     }
 }

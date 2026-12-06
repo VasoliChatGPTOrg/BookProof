@@ -87,7 +87,7 @@ public sealed partial class StudioWindow
 
     private Task LoadUniformMatchesAsync( Comparison comparison ) => _uniformMatchWork.RunAsync( async work =>
     {
-        var pairs = await Task.Run( () => ReadingBlockMatches.Find( comparison, work.Token ), work.Token ).ConfigureAwait(false);
+        var pairs = await Task.Run( () => ReadingBlockMatches.Find( comparison, work.Token ), work.Token );
         if ( work.IsCurrent && !_closed && ReferenceEquals( comparison, LiveComparison ) )
         {
             _uniformPairs = pairs;
@@ -120,10 +120,10 @@ public sealed partial class StudioWindow
     {
         var state = State;
         var dialog = new UniformComparisonDialog( state.UniformComparison );
-        var settings = await dialog.ShowDialog<UniformComparison?>( this ).ConfigureAwait(false);
+        var settings = await dialog.ShowDialog<UniformComparison?>( this );
         if ( settings is not null && !_closed && ReferenceEquals( state, State ) )
         {
-            await ChangeUniformComparisonAsync( settings ).ConfigureAwait(false);
+            await ChangeUniformComparisonAsync( settings );
         }
     }
 
@@ -137,6 +137,6 @@ public sealed partial class StudioWindow
         {
             ResetUniformMatches();
         }
-        await RefreshLiveAsync( false ).ConfigureAwait(false);
+        await RefreshLiveAsync( false );
     }
 }

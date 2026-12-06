@@ -57,7 +57,7 @@ internal sealed partial class CoreSuite
                 }
 
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #447 ("relative-size mapping vs source preservation"; #450 "byte identity"): with a scale the policy rewrites
         // only the values of absolute font-size declarations and keeps every other character, the importance included; the
@@ -69,8 +69,11 @@ internal sealed partial class CoreSuite
                                    + "p.rel { font-size: 1.5em; font: 12pt serif }\nsmall { font-size:x-small }\n@media print { td { font-size: 7.5pt} }";
                 var scaled = PrintStylePolicy.KeepEverything.WithFontScale( new( 10, PrintFontScale.ParseScale( "8, 9, 10, 11, 14, 18, 24, 32" )!.Value ) );
                 var rewritten = scaled.Stylesheet( css );
-                Check( rewritten is { Rescaled: 4, Removed: 0, Expanded: 0, Changed: true, Text: "@font-face { font-family: K; font-size: 12pt }\nbody { font-size: 1rem }\nh1 { FONT-SIZE : 2rem !important ; color: red }\n"
-                    + "p.rel { font-size: 1.5em; font: 12pt serif }\nsmall { font-size:0.8182rem }\n@media print { td { font-size: 0.75rem} }" }, "The absolute font sizes were not the only values rewritten: " + rewritten.Text );
+                Check( rewritten is
+                {
+                    Rescaled: 4, Removed: 0, Expanded: 0, Changed: true, Text: "@font-face { font-family: K; font-size: 12pt }\nbody { font-size: 1rem }\nh1 { FONT-SIZE : 2rem !important ; color: red }\n"
+                    + "p.rel { font-size: 1.5em; font: 12pt serif }\nsmall { font-size:0.8182rem }\n@media print { td { font-size: 0.75rem} }"
+                }, "The absolute font sizes were not the only values rewritten: " + rewritten.Text );
                 Check( scaled.InlineStyle( "font-size: 15pt; margin: 0" ) is { Rescaled: 1, Text: "font-size: 1.5rem; margin: 0" } && scaled.InlineStyle( "font-size: 110%" ) is { Changed: false },
                     "A style attribute did not follow the scale" );
                 Check( scaled.ChangesDeclarations && !scaled.WithFontScale( null ).ChangesDeclarations && ReferenceEquals( PrintStylePolicy.KeepEverything.Stylesheet( css ).Text, css ),
@@ -81,7 +84,7 @@ internal sealed partial class CoreSuite
                     && filtering.UnusableProperties.SequenceEqual( [ "9px" ] ) && filtering.Stylesheet( "p { color: red; font-size: 5pt; widows: 3 }" ).Text == "p {  font-size: 0.5rem;  }",
                     "Adding a scale lost the filters of the policy" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #447 ("generic families/fallback"; "separate Unicode ligature codepoints from shaping ligatures";
         // "embedding/subset rights"; "profile reset"): each font setting is a declaration, a family for the engine, a text
@@ -97,15 +100,15 @@ internal sealed partial class CoreSuite
                 Check( PrintFontStyle.Read( PrintProfileStating(), book ) is { Scale: null, Css: "pre, code, kbd, samp, tt { font-size: 10pt }" }, "A font or size the book states was declared again" );
 
                 var stated = PrintFontStyle.Read( PrintProfileStating( ( "font", "Times New Roman" ),
-                        ( "fallback", "sans-serif" ),
-                        ( "size", 12.5 ),
-                        ( "monoSize", 8 ),
-                        ( "serif", "Times New Roman" ),
-                        ( "sans", "sans-serif" ),
-                        ( "mono", "Courier New" ),
-                        ( "fontLigatures", false ),
-                        ( "keepLigatures", false ),
-                        ( "embedFamily", " Moja Familija " ) ),
+                    ( "fallback", "sans-serif" ),
+                    ( "size", 12.5 ),
+                    ( "monoSize", 8 ),
+                    ( "serif", "Times New Roman" ),
+                    ( "sans", "sans-serif" ),
+                    ( "mono", "Courier New" ),
+                    ( "fontLigatures", false ),
+                    ( "keepLigatures", false ),
+                    ( "embedFamily", " Moja Familija " ) ),
                     book );
                 Check( stated.Css == "body, p { font-family: \"Times New Roman\", sans-serif !important } html { font-size: 12.5pt !important } pre, code, kbd, samp, tt { font-size: 8pt !important } "
                     + "* { font-variant-ligatures: none !important }", "The stated font settings do not override the book: " + stated.Css );
@@ -126,11 +129,11 @@ internal sealed partial class CoreSuite
                        && inherited.Css == PrintFontStyle.Read( PrintProfileStating(), book ).Css && PrintSettingsAreKnown( PrintFontStyle.SettingKeys ),
                     "Resetting the font settings did not give the book its own fonts back" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         const string sizedBody = "<p>a1<br/>a2</p><p class='big'>b1<br/>b2</p><p class='rel'>c1<br/>c2</p><p class='key'>d1<br/>d2</p><pre>m1\nm2</pre>";
-        var sized = await PrintBodyBook( "body { font-size: 10pt } p.big { font-size: 15pt } p.rel { font-size: 1.5em } p.key { font-size: large } pre { margin: 0; line-height: 2 }", "", sizedBody ).ConfigureAwait(false);
-        var unsized = await PrintBodyBook( "pre { margin: 0; line-height: 2 }", "", sizedBody ).ConfigureAwait(false);
+        var sized = await PrintBodyBook( "body { font-size: 10pt } p.big { font-size: 15pt } p.rel { font-size: 1.5em } p.key { font-size: large } pre { margin: 0; line-height: 2 }", "", sizedBody ).ConfigureAwait( false );
+        var unsized = await PrintBodyBook( "pre { margin: 0; line-height: 2 }", "", sizedBody ).ConfigureAwait( false );
 
         await Test( "A stated base size rescales the book's absolute, relative and keyword font sizes in proportion, preserved source sizes stay, and the monospace size applies",
             async () =>
@@ -147,19 +150,19 @@ internal sealed partial class CoreSuite
                 ];
                 foreach ( var ( book, settings, body, big, relative, keyword, mono, what ) in cases )
                 {
-                    var layout = ( await Print( book, settings ).ConfigureAwait(false) ).Layout;
+                    var layout = ( await Print( book, settings ).ConfigureAwait( false ) ).Layout;
                     double[] measured = [ SizeOf( layout, "a" ), SizeOf( layout, "b" ), SizeOf( layout, "c" ), SizeOf( layout, "d" ), SizeOf( layout, "m" ) ];
                     Check( Math.Abs( measured[ 0 ] - body ) < PrintMeasureTolerance && Math.Abs( measured[ 1 ] - big ) < PrintMeasureTolerance && Math.Abs( measured[ 2 ] - relative ) < PrintMeasureTolerance
                            && ( keyword is null || Math.Abs( measured[ 3 ] - keyword.Value ) < PrintMeasureTolerance ) && Math.Abs( measured[ 4 ] - mono ) < PrintMeasureTolerance,
                         $"The font sizes on the page are not {what}: {string.Join( " ", measured.Select( size => size.ToString( "0.##", System.Globalization.CultureInfo.InvariantCulture ) ) )}" );
                 }
 
-                var inline = await PrintBodyBook( "body { font-size: 10pt }", "", TwoLines( "a" ) + TwoLines( "b", " style='font-size: 20pt'" ) ).ConfigureAwait(false);
-                var kept = ( await Print( inline, ( "size", 12 ), ( "sourceCss", true ) ).ConfigureAwait(false) ).Layout;
+                var inline = await PrintBodyBook( "body { font-size: 10pt }", "", TwoLines( "a" ) + TwoLines( "b", " style='font-size: 20pt'" ) ).ConfigureAwait( false );
+                var kept = ( await Print( inline, ( "size", 12 ), ( "sourceCss", true ) ).ConfigureAwait( false ) ).Layout;
                 Check( Math.Abs( SizeOf( kept, "b" ) - 24 ) < PrintMeasureTolerance && Math.Abs( SizeOf( kept, "a" ) - 12 ) < PrintMeasureTolerance,
                     $"A size in a style attribute did not follow the base size: {SizeOf( kept, "b" )}" );
                 Check( SameResources( sized, before ) && sized.Documents.All( document => !document.Dirty ), "Rescaling font sizes changed the book" );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #447 ("generic families/fallback"; "missing font warning"; "test mixed scripts, inline emphasis ... fallback
         // ... profile reset"; "separate Unicode ligature codepoints"): a stated body font overrides the book's, also for
@@ -170,42 +173,43 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 const string mixed = "<p>Štampa <em>kurzivom</em> i <strong>masno</strong>, Друго поглавље, ﬁnansije i ﬂota.</p><p>" + PrintLatinParagraph + "</p>";
-                var plain = await PrintBodyBook( "", "", mixed ).ConfigureAwait(false);
-                var monospaced = await PrintBodyBook( "body { font-family: monospace }", "", mixed ).ConfigureAwait(false);
+                var plain = await PrintBodyBook( "", "", mixed ).ConfigureAwait( false );
+                var monospaced = await PrintBodyBook( "body { font-family: monospace }", "", mixed ).ConfigureAwait( false );
                 var before = ResourceBytes( monospaced );
 
-                var own = ( await Print( monospaced ).ConfigureAwait(false) ).Layout;
-                var overridden = ( await Print( monospaced, ( "font", "serif" ) ).ConfigureAwait(false) ).Layout;
-                var serif = ( await Print( plain, ( "font", "serif" ) ).ConfigureAwait(false) ).Layout;
-                var mono = ( await Print( plain, ( "font", "monospace" ) ).ConfigureAwait(false) ).Layout;
+                var own = ( await Print( monospaced ).ConfigureAwait( false ) ).Layout;
+                var overridden = ( await Print( monospaced, ( "font", "serif" ) ).ConfigureAwait( false ) ).Layout;
+                var serif = ( await Print( plain, ( "font", "serif" ) ).ConfigureAwait( false ) ).Layout;
+                var mono = ( await Print( plain, ( "font", "monospace" ) ).ConfigureAwait( false ) ).Layout;
                 Check( PrintPagesText( overridden ) == PrintPagesText( serif ) && PrintPagesText( own ) == PrintPagesText( mono ) && PrintPagesText( serif ) != PrintPagesText( mono ),
                     "A stated body font did not override the book's font, or the book's own font did not stand without one" );
                 const string source = "Štampakurzivomimasno,Другопоглавље,ﬁnansijeiﬂota.";
                 Check( Text( own ).StartsWith( source, StringComparison.Ordinal ) && Text( serif ).StartsWith( source, StringComparison.Ordinal ) && OnlyGlyphFindings( own ) && OnlyGlyphFindings( serif ),
                     "Mixed scripts, emphasis or the ligature characters did not reach the page as the source holds them: " + Text( serif ) );
 
-                var letters = ( await Print( plain, ( "keepLigatures", false ) ).ConfigureAwait(false) ).Layout;
+                var letters = ( await Print( plain, ( "keepLigatures", false ) ).ConfigureAwait( false ) ).Layout;
                 Check( Text( letters ).StartsWith( "Štampakurzivomimasno,Другопоглавље,finansijeiflota.", StringComparison.Ordinal ) && letters.Findings.IsEmpty,
                     "The Unicode ligatures were not printed as their letters: " + Text( letters ) );
 
-                var limited = await Print( plain, ( "embedFamily", "Nepostojeća Familija 447" ), ( "sizeMap", "1, 2" ), ( "embedAll", false ), ( "keepLigatures", false ) ).ConfigureAwait(false);
+                var limited = await Print( plain, ( "embedFamily", "Nepostojeća Familija 447" ), ( "sizeMap", "1, 2" ), ( "embedAll", false ), ( "keepLigatures", false ) ).ConfigureAwait( false );
                 Check( limited.Layout.Findings.Select( finding => ( finding.Kind, finding.Message ) ).SequenceEqual( [
-                           ( PrintFindingKind.FontNotAvailable, ErrorText.Format( ErrorText.PrintFontFamilyNotAvailable, "Nepostojeća Familija 447" ) ),
-                           ( PrintFindingKind.FontSizeScaleNotValid, ErrorText.Format( ErrorText.PrintFontSizeScaleNotValid, 8 ) ),
-                           ( PrintFindingKind.FontEmbeddingNotAdjustable, ErrorText.PrintFontEmbeddingNotAdjustable ) ] )
+                    ( PrintFindingKind.FontNotAvailable, ErrorText.Format( ErrorText.PrintFontFamilyNotAvailable, "Nepostojeća Familija 447" ) ),
+                    ( PrintFindingKind.FontSizeScaleNotValid, ErrorText.Format( ErrorText.PrintFontSizeScaleNotValid, 8 ) ),
+                    ( PrintFindingKind.FontEmbeddingNotAdjustable, ErrorText.PrintFontEmbeddingNotAdjustable ) ] )
                        && PrintPagesText( limited.Layout ) == PrintPagesText( letters ),
                     "A family that is not installed, an unreadable scale and embedding switched off were not findings that leave the print as it is: "
                     + string.Join( " | ", limited.Layout.Findings.Select( finding => finding.Kind + ": " + finding.Message ) ) );
 
-                var again = await Print( plain, ( "embedFamily", "Nepostojeća Familija 447" ), ( "sizeMap", "1, 2" ), ( "embedAll", false ), ( "keepLigatures", false ) ).ConfigureAwait(false);
-                Check( again.Pdf.SequenceEqual( limited.Pdf ) && !limited.Pdf.SequenceEqual( ( await Print( plain, ( "font", "monospace" ) ).ConfigureAwait(false) ).Pdf ), "Equal font settings did not give equal PDF bytes, or a different font the same" );
+                var again = await Print( plain, ( "embedFamily", "Nepostojeća Familija 447" ), ( "sizeMap", "1, 2" ), ( "embedAll", false ), ( "keepLigatures", false ) ).ConfigureAwait( false );
+                Check( again.Pdf.SequenceEqual( limited.Pdf ) && !limited.Pdf.SequenceEqual( ( await Print( plain, ( "font", "monospace" ) ).ConfigureAwait( false ) ).Pdf ),
+                    "Equal font settings did not give equal PDF bytes, or a different font the same" );
                 Check( SameResources( monospaced, before ) && monospaced.Documents.All( document => !document.Dirty ), "Printing with font settings changed the book" );
                 return;
 
                 static string Text( PrintLayout layout ) => string.Concat( layout.Pages.SelectMany( page => page.TextRuns ).SelectMany( run => run.Text ).Where( character => !char.IsWhiteSpace( character ) ) );
 
                 static bool OnlyGlyphFindings( PrintLayout layout ) => layout.Findings.All( finding => finding.Kind == PrintFindingKind.MissingGlyph );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         return;
 
         // Issue #447 ("test ... relative sizes"; "deterministic glyph metrics same preview/output"): with a leading of two

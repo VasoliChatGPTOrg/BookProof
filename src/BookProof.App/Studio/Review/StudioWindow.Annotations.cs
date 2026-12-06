@@ -72,7 +72,7 @@ public sealed partial class StudioWindow
             Session.BookFor( buffer.Side )?.Name );
         if ( kind == AnnotationKind.Note )
         {
-            if ( await Dialogs.AnnotationNoteAsync( this, annotation.Excerpt, null, annotation.Color ).ConfigureAwait(false) is not { } choice || expected != State.Annotations )
+            if ( await Dialogs.AnnotationNoteAsync( this, annotation.Excerpt, null, annotation.Color ) is not { } choice || expected != State.Annotations )
                 return;
             annotation = annotation with
             {
@@ -81,14 +81,14 @@ public sealed partial class StudioWindow
             };
         }
 
-        await ChangeAnnotationsAsync( expected, expected.Add( annotation ), annotation.Id, UiText.Format( UiText.AnnotationAdded, annotation.Excerpt ) ).ConfigureAwait(false);
+        await ChangeAnnotationsAsync( expected, expected.Add( annotation ), annotation.Id, UiText.Format( UiText.AnnotationAdded, annotation.Excerpt ) );
     }
 
     private async Task EditSelectedAnnotationAsync()
     {
         var annotation = SelectedAnnotation!;
         var expected = State.Annotations;
-        if ( await Dialogs.AnnotationNoteAsync( this, annotation.Excerpt, annotation.Note, annotation.Color ).ConfigureAwait(false) is not { } choice || expected != State.Annotations )
+        if ( await Dialogs.AnnotationNoteAsync( this, annotation.Excerpt, annotation.Note, annotation.Color ) is not { } choice || expected != State.Annotations )
             return;
         var edited = ReadingAnnotations.Edit( expected,
             annotation.Id,
@@ -98,7 +98,7 @@ public sealed partial class StudioWindow
                 Color = choice.Color,
                 Kind = string.IsNullOrWhiteSpace( choice.Note ) || item.Kind != AnnotationKind.Highlight ? item.Kind : AnnotationKind.Note
             } );
-        await ChangeAnnotationsAsync( expected, edited, annotation.Id, UiText.Format( UiText.AnnotationEdited, annotation.Excerpt ) ).ConfigureAwait(false);
+        await ChangeAnnotationsAsync( expected, edited, annotation.Id, UiText.Format( UiText.AnnotationEdited, annotation.Excerpt ) );
     }
 
     private Task RemoveSelectedAnnotationAsync()
@@ -122,14 +122,14 @@ public sealed partial class StudioWindow
         await RevealSourceRangeAsync( new DocumentLocation( annotation.Side, annotation.Path )
         {
             SourceOffset = place.Offset
-        }, place.Length ).ConfigureAwait(false);
+        }, place.Length );
         GlobalStatus.Text = place.State == BookmarkState.Ambiguous ? UiText.AnnotationAmbiguous : UiText.Format( UiText.AnnotationOpened, annotation.Excerpt );
     }
 
     private async Task ChangeAnnotationsAsync( ImmutableArray<ReadingAnnotation> expected, ImmutableArray<ReadingAnnotation> updated, string? select, string status )
     {
         Session.ChangeAnnotations( expected, updated );
-        await ShowAnnotationsAsync( select ).ConfigureAwait(false);
+        await ShowAnnotationsAsync( select );
         GlobalStatus.Text = status;
     }
 
@@ -137,7 +137,7 @@ public sealed partial class StudioWindow
     {
         State.AnnotationDisplay = change( State.AnnotationDisplay );
         Session.Touch();
-        await ShowAnnotationsAsync( SelectedAnnotation?.Id ).ConfigureAwait(false);
+        await ShowAnnotationsAsync( SelectedAnnotation?.Id );
         UpdateAnnotationToggles();
     }
 
@@ -145,7 +145,7 @@ public sealed partial class StudioWindow
     private async Task ShowAnnotationsAsync( string? select = null )
     {
         _annotationSpans.Clear();
-        await RefreshLiveAsync( false ).ConfigureAwait(false);
+        await RefreshLiveAsync( false );
         foreach ( var editor in SourceAnnotations.Keys )
         {
             editor.TextArea.TextView.InvalidateLayer( SourceAnnotationMarkers.DrawLayer );

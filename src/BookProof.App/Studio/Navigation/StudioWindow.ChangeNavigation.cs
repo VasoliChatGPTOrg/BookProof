@@ -92,12 +92,12 @@ public sealed partial class StudioWindow
         var ct = operation.Token;
         try
         {
-            await Task.Delay( Options.Timing.ChangeNavigationMilliseconds, ct ).ConfigureAwait(false);
+            await Task.Delay( Options.Timing.ChangeNavigationMilliseconds, ct );
             var leader = ActiveSyncPane;
             var visible = VisibleSyncPanes;
             var linked = State is { EffectiveSyncMode: SynchronizationMode.Locked, SyncScrolling: true } && State.EffectiveSyncGroup.HasFlag( leader );
             var targets = ( leader | ( linked ? State.EffectiveSyncGroup : 0 ) ) & visible;
-            var map = await GetNavigationMapAsync( ct ).ConfigureAwait(false);
+            var map = await GetNavigationMapAsync( ct );
             ct.ThrowIfCancellationRequested();
             if ( _liveChange?.Fingerprint != change.Fingerprint || LiveComparison is null || leader != ActiveSyncPane )
                 return;
@@ -128,7 +128,7 @@ public sealed partial class StudioWindow
                     UpdateLayout();
                 }
             }
-            if ( targets.HasFlag( SyncPanes.Pdf ) && !Session.Project.PdfContent.IsDefault && !await FollowChangeInPdfAsync( comparison, change ).ConfigureAwait(false) )
+            if ( targets.HasFlag( SyncPanes.Pdf ) && !Session.Project.PdfContent.IsDefault && !await FollowChangeInPdfAsync( comparison, change ) )
             {
                 messages.Add( UiText.ChangeNavigationPdfUnmapped );
             }
@@ -183,7 +183,7 @@ public sealed partial class StudioWindow
         if ( mapped != Session.Project.PdfPage )
         {
             Session.ShowPdfPage( mapped );
-            await RenderLivePdfAsync().ConfigureAwait(false);
+            await RenderLivePdfAsync();
         }
 
         return true;

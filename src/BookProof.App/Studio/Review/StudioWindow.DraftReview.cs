@@ -19,11 +19,11 @@ public sealed partial class StudioWindow
         var session = Session;
         DraftReviewTask = _draftReviewRefresh.RunAsync( async work =>
         {
-            await Task.Delay( Options.Timing.DraftPreviewMilliseconds, work.Token ).ConfigureAwait(false);
+            await Task.Delay( Options.Timing.DraftPreviewMilliseconds, work.Token );
             DraftReview? result;
             try
             {
-                result = await _analysis.PreviewDraftsAsync( session, work.Token ).ConfigureAwait(false);
+                result = await _analysis.PreviewDraftsAsync( session, work.Token );
             }
             catch ( Exception error ) when ( error is not OperationCanceledException )
             {

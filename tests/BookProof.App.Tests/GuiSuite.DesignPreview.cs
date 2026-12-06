@@ -90,7 +90,7 @@ internal sealed partial class GuiSuite
         }
 
         string Look() => string.Join( "|",
-                             pane.VisibleDesignText().Select( text => $"{text.Display.FontFamily.Name}/{text.Display.FontSize:0.##}/{text.Display.FontWeight}/{text.Display.FontStyle}/{( text.Display.Foreground as ISolidColorBrush )?.Color}" ) )
+            pane.VisibleDesignText().Select( text => $"{text.Display.FontFamily.Name}/{text.Display.FontSize:0.##}/{text.Display.FontWeight}/{text.Display.FontStyle}/{( text.Display.Foreground as ISolidColorBrush )?.Color}" ) )
                          + "#" + ( pane.DesignFlow!.Paper as ISolidColorBrush )?.Color;
 
         bool Untouched() => Preserved( studio.Session.Project.After!, revision ) && studio.Session.Buffers.All( buffer => !buffer.Modified ) && studio.CommandUnavailable( "undo" ) is not null;

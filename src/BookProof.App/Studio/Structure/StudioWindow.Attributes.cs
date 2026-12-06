@@ -15,7 +15,7 @@ public sealed partial class StudioWindow
         AttributeTarget target;
         try
         {
-            target = await DescribeContentAsync( input, work, ( source, anchor, active, ct ) => ElementAttributes.Describe( input.Source.Buffer.Path, source, anchor, active, ct ) ).ConfigureAwait(false);
+            target = await DescribeContentAsync( input, work, ( source, anchor, active, ct ) => ElementAttributes.Describe( input.Source.Buffer.Path, source, anchor, active, ct ) );
         }
         catch ( InvalidDataException error )
         {
@@ -25,7 +25,7 @@ public sealed partial class StudioWindow
 
         if ( !Current() )
             return;
-        var desired = await Dialogs.AttributesAsync( this, new( target, [ .. context.Profile.AllowedAttributes ] ) ).ConfigureAwait(false);
+        var desired = await Dialogs.AttributesAsync( this, new( target, [ .. context.Profile.AllowedAttributes ] ) );
         if ( desired is null )
             return;
         if ( !Current() )
@@ -42,7 +42,7 @@ public sealed partial class StudioWindow
 
         try
         {
-            await Session.EditElementAttributesAsync( target, desired.Value ).ConfigureAwait(false);
+            await Session.EditElementAttributesAsync( target, desired.Value );
         }
         catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
         {
@@ -50,7 +50,7 @@ public sealed partial class StudioWindow
             return;
         }
 
-        await RefreshLiveAsync().ConfigureAwait(false);
+        await RefreshLiveAsync();
         GlobalStatus.Text = UiText.AttributesChanged;
         return;
 

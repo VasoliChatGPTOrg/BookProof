@@ -60,9 +60,9 @@ public sealed partial class StudioWindow
     private async Task ExportWorkspaceAsync()
     {
         var definition = CaptureWorkspaceDefinition();
-        if ( await SaveLivePathAsync( FilePatterns.WorkspaceFileName( definition.Name ), FilePatterns.WorkspacePattern ).ConfigureAwait(false) is not { } path || _closed )
+        if ( await SaveLivePathAsync( FilePatterns.WorkspaceFileName( definition.Name ), FilePatterns.WorkspacePattern ) is not { } path || _closed )
             return;
-        await Storage.WriteWorkspaceAsync( definition, path, ProtectedFileInputs() ).ConfigureAwait(false);
+        await Storage.WriteWorkspaceAsync( definition, path, ProtectedFileInputs() );
         GlobalStatus.Text = UiText.Format( UiText.WorkspaceExported, definition.Name, Path.GetFileName( path ) );
     }
 
@@ -73,18 +73,18 @@ public sealed partial class StudioWindow
     /// </summary>
     private async Task ImportWorkspaceAsync()
     {
-        if ( await PickLiveAsync( UiText.ImportWorkspaceCommand, [ FilePatterns.WorkspacePattern ] ).ConfigureAwait(false) is not { } path || _closed )
+        if ( await PickLiveAsync( UiText.ImportWorkspaceCommand, [ FilePatterns.WorkspacePattern ] ) is not { } path || _closed )
             return;
         var file = Path.GetFileName( path );
         try
         {
-            var bytes = await Storage.ReadResourceAsync( path, CancellationToken.None ).ConfigureAwait(false);
+            var bytes = await Storage.ReadResourceAsync( path, CancellationToken.None );
             var read = CustomWorkspaceFile.Parse( System.Text.Encoding.UTF8.GetString( bytes.AsSpan() ), KnownCommand );
             var kept = KeptWorkspaces();
             var collision = WorkspaceCollision.Replace;
             if ( CustomWorkspaces.Collisions( kept, read.Workspace ).Length > 0 )
             {
-                var choice = await Choices.WorkspaceCollisionAsync( this, read.Workspace.Name ).ConfigureAwait(false);
+                var choice = await Choices.WorkspaceCollisionAsync( this, read.Workspace.Name );
                 if ( choice == ConfirmationChoice.Cancel || _closed )
                 {
                     GlobalStatus.Text = UiText.Format( UiText.WorkspaceImportCancelled, file );
@@ -126,7 +126,7 @@ public sealed partial class StudioWindow
 
         if ( workspace.Base != State.ActiveWorkspace )
         {
-            await SwitchWorkspaceAsync( workspace.Base ).ConfigureAwait(false);
+            await SwitchWorkspaceAsync( workspace.Base );
             if ( workspace.Base != State.ActiveWorkspace || _closed )
                 return;
         }
@@ -137,7 +137,7 @@ public sealed partial class StudioWindow
             CancelSynchronization();
             ActiveSourceCompletion?.Close();
             State.EditingArrangement = workspace.Arrangement;
-            await ApplyLayoutPresetAsync( workspace.Layout, WorkspaceLayouts.Normalize( preset, workspace.Layout ) ).ConfigureAwait(false);
+            await ApplyLayoutPresetAsync( workspace.Layout, WorkspaceLayouts.Normalize( preset, workspace.Layout ) );
         }
 
         ShowCustomWorkspace( workspace );
@@ -271,7 +271,7 @@ public sealed partial class StudioWindow
             .Where( tab => tab.Tag is StudioRibbonTab id && descriptor.Offers( id ) )
             .Select( tab => ( ( StudioRibbonTab ) tab.Tag!, ( string ) tab.Header! ) ) ];
         string[] taken = [ .. kept.Where( workspace => workspace.Id != start.Id ).Select( workspace => workspace.Name ) ];
-        if ( await Dialogs.WorkspaceDesignAsync( this, new( start, StudioCommandCatalog.Definitions, builtIn, taken, new( CustomRibbonStrip, ReleaseCommandControls ) ) ).ConfigureAwait(false) is not { } designed || _closed )
+        if ( await Dialogs.WorkspaceDesignAsync( this, new( start, StudioCommandCatalog.Definitions, builtIn, taken, new( CustomRibbonStrip, ReleaseCommandControls ) ) ) is not { } designed || _closed )
             return;
         ImmutableArray<CustomWorkspace> next = [ .. kept.Where( workspace => workspace.Id != designed.Id ), designed ];
         if ( next.Length > CustomWorkspaces.MaximumCount || !_runtime.CustomWorkspaces.Write( next ) )

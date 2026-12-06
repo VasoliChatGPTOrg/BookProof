@@ -22,7 +22,7 @@ internal sealed partial class CoreSuite
                     [ "package.opf" ] = $"<package xmlns='http://www.idpf.org/2007/opf' version='3.0'><metadata/><manifest><item id='s1' href='{First}' media-type='text/css'/><item id='s2' href='{Second}' media-type='text/css'/>"
                                         + "<item id='a' href='a.xhtml' media-type='application/xhtml+xml'/><item id='b' href='b.xhtml' media-type='application/xhtml+xml'/></manifest><spine><itemref idref='a'/><itemref idref='b'/></spine></package>"
                 };
-                var book = await EpubBook( "inventory.epub", "package.opf", files ).ConfigureAwait(false);
+                var book = await EpubBook( "inventory.epub", "package.opf", files ).ConfigureAwait( false );
                 var before = book.Resources.ToDictionary( resource => resource.Key, resource => resource.Value );
                 var inventory = StyleInventory.Read( book );
 
@@ -42,7 +42,7 @@ internal sealed partial class CoreSuite
                 const string Nested = "@media screen {\n  .deep { color: red; }\n  @supports (display: grid) {\n    .deep { color: blue; }\n  }\n}\n.deep { color: green; }\n";
                 var deep = StyleInventory.Read( book, path => path == Second ? Nested : null ).Single( entry => entry.ClassName == "deep" );
                 Check( deep.Rules.Select( rule => ( rule.Line, rule.Condition, Nested[ rule.Offset .. ].Split( '}' )[ 0 ].Trim() ) ).SequenceEqual(
-                        [ ( 2, "@media screen", ".deep { color: red;" ), ( 4, "@media screen @supports (display: grid)", ".deep { color: blue;" ), ( 7, null, ".deep { color: green;" ) ] ),
+                    [ ( 2, "@media screen", ".deep { color: red;" ), ( 4, "@media screen @supports (display: grid)", ".deep { color: blue;" ), ( 7, null, ".deep { color: green;" ) ] ),
                     "Nested conditional rules are not at their own places: " + string.Join( " | ", deep.Rules.Select( rule => $"{rule.Line} {rule.Condition}" ) ) );
 
                 // Issue #599 ("Inventory valid stylesheet drafts"): a stylesheet's draft source replaces its committed text, so
@@ -85,7 +85,7 @@ internal sealed partial class CoreSuite
                 StyleClassEntry Entry( string name ) => inventory.Single( entry => entry.ClassName == name );
 
                 CssPropertyInspection Property( string name ) => effect.Properties.Single( property => property.Property == name );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #466 ("catalog named/generated styles"; "explicit style operations via existing transactions; no print
         // override leakage"): a saved named style is listed as named with its catalog style and the rule the catalog
@@ -93,9 +93,9 @@ internal sealed partial class CoreSuite
         await Test( "The style inventory names catalog styles and generated classes and reads nothing but the book",
             async () =>
             {
-                var session = await CssSession().ConfigureAwait(false);
+                var session = await CssSession().ConfigureAwait( false );
                 var style = BookStyles.CreateUserStyle( BookStyles.Defaults[ 0 ], "Lead" );
-                await session.ModifyStyleAsync( style ).ConfigureAwait(false);
+                await session.ModifyStyleAsync( style ).ConfigureAwait( false );
                 var book = session.Project.After!;
                 var inventory = StyleInventory.Read( book );
                 var named = inventory.Single( entry => entry.ClassName == style.ClassName );
@@ -115,6 +115,6 @@ internal sealed partial class CoreSuite
                 Check( PrintProfiles.IsModified( profile, "extraCss" ) && StyleInventory.Read( book ).Select( entry => entry.ClassName ).SequenceEqual( inventory.Select( entry => entry.ClassName ) )
                                                                        && inventory.All( entry => entry.ClassName != "printonly" && entry.Rules.All( found => book.Resources.ContainsKey( found.Resource ) ) ),
                     "The inventory lists something the book does not hold" );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
     }
 }

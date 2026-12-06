@@ -10,21 +10,21 @@ internal sealed class WorkspaceClipboard : IWorkspaceClipboard
     {
         ct.ThrowIfCancellationRequested();
         var clipboard = TopLevel.GetTopLevel( owner )?.Clipboard ?? throw new InvalidOperationException( UiText.ClipboardUnavailable );
-        using var data = await clipboard.TryGetDataAsync().ConfigureAwait(false);
+        using var data = await clipboard.TryGetDataAsync();
         if ( data is null )
             return new( null, null );
-        var text = await data.TryGetTextAsync().ConfigureAwait(false);
+        var text = await data.TryGetTextAsync();
         string? html = null;
         foreach ( var format in data.Formats.Where( format => format.Identifier is "text/html" or "HTML Format" or "public.html" ) )
         {
             ct.ThrowIfCancellationRequested();
             if ( format is DataFormat<string> characters )
             {
-                html = await data.TryGetValueAsync( characters ).ConfigureAwait(false);
+                html = await data.TryGetValueAsync( characters );
             }
             else if ( format is DataFormat<byte[]> binary )
             {
-                var bytes = await data.TryGetValueAsync( binary ).ConfigureAwait(false);
+                var bytes = await data.TryGetValueAsync( binary );
                 if ( bytes is not null )
                 {
                     html = Encoding.UTF8.GetString( bytes ).TrimEnd( '\0' );

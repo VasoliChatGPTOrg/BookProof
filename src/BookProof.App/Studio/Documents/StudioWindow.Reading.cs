@@ -101,7 +101,7 @@ public sealed partial class StudioWindow
         }
 
         State.Scope = scope;
-        await RefreshLiveAsync( false ).ConfigureAwait(false);
+        await RefreshLiveAsync( false );
     }
 
     private void CaptureWorkspaceReading()

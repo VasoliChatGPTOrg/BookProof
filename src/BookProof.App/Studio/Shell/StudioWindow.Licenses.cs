@@ -28,6 +28,6 @@ public sealed partial class StudioWindow
             Classes = { "studio", "studio-licenses-dialog" },
             Content = tabs
         };
-        await dialog.ShowDialog( this ).ConfigureAwait(false);
+        await dialog.ShowDialog( this );
     }
 }

@@ -24,7 +24,7 @@ public sealed partial class StudioWindow
         var options = new TextNormalizationOptions( SuggestedNormalization( PrintSettings.Profile ),
             TextNormalization.IsSerbian( TextNormalization.BookLanguage( session.Project.After!.Metadata ) ) );
         var request = new TextNormalizationRequest( options, ( chosen, ct ) => session.PreviewTextNormalizationAsync( chosen, ct ) );
-        if ( await Dialogs.TextNormalizationAsync( this, request ).ConfigureAwait(false) is not { } choice )
+        if ( await Dialogs.TextNormalizationAsync( this, request ) is not { } choice )
             return null;
         return PreparationOutcome( session, choice, UiText.NormalizationApplied );
     } );
@@ -38,7 +38,7 @@ public sealed partial class StudioWindow
         async ( session, _ ) =>
     {
         var request = new OcrHeuristicsRequest( OcrHeuristicOptions.FromProfile( PrintSettings.Profile ), ( chosen, ct ) => session.PreviewOcrHeuristicsAsync( chosen, ct ) );
-        if ( await Dialogs.OcrHeuristicsAsync( this, request ).ConfigureAwait(false) is not { } choice )
+        if ( await Dialogs.OcrHeuristicsAsync( this, request ) is not { } choice )
             return null;
         return PreparationOutcome( session, choice, UiText.HeuristicsApplied );
     } );

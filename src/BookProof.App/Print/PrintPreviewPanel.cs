@@ -442,8 +442,8 @@ internal sealed class PrintPreviewPanel : Border, IDisposable
         var generation = _generation;
         try
         {
-            var png = await _images.GetAsync( unit + 1 ).ConfigureAwait(false);
-            var bitmap = await Task.Run( () => PdfDisplayBitmap.Create( png, false ) ).ConfigureAwait(false);
+            var png = await _images.GetAsync( unit + 1 );
+            var bitmap = await Task.Run( () => PdfDisplayBitmap.Create( png, false ) );
             if ( generation != _generation || _disposed )
             {
                 bitmap.Dispose();

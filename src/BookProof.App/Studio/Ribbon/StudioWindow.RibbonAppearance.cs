@@ -186,9 +186,9 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "reading-settings",
             async () =>
         {
-            if ( await Dialogs.ReadingAsync( this, _runtime.Reading.Current, State.PresentationFor( State.ActiveSide ) ).ConfigureAwait(false) is { } choice )
+            if ( await Dialogs.ReadingAsync( this, _runtime.Reading.Current, State.PresentationFor( State.ActiveSide ) ) is { } choice )
             {
-                await ChooseReadingAsync( choice ).ConfigureAwait(false);
+                await ChooseReadingAsync( choice );
             }
         } );
     }
@@ -196,7 +196,7 @@ public sealed partial class StudioWindow
     private async Task ChooseReadingAsync( ReadingPreferences reading )
     {
         _runtime.Reading.Choose( reading );
-        await RefreshLiveAsync().ConfigureAwait(false);
+        await RefreshLiveAsync();
     }
 
     private void RegisterColorCommands()
@@ -206,9 +206,9 @@ public sealed partial class StudioWindow
             async id =>
         {
             var target = CaptureContentSelection();
-            if ( await Dialogs.ColorAsync( this ).ConfigureAwait(false) is { } color && CurrentContentSelection( target ) )
+            if ( await Dialogs.ColorAsync( this ) is { } color && CurrentContentSelection( target ) )
             {
-                await ApplyCharacterStyleAsync( id, id == "custom-highlight" ? CssProperties.BackgroundColor : CssProperties.Color, color ).ConfigureAwait(false);
+                await ApplyCharacterStyleAsync( id, id == "custom-highlight" ? CssProperties.BackgroundColor : CssProperties.Color, color );
             }
         },
             _ => InlineFormattingUnavailable() );

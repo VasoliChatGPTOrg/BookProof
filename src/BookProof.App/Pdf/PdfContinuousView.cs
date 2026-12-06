@@ -207,7 +207,7 @@ internal sealed class PdfContinuousView : IDisposable
         Bitmap? raster = null;
         try
         {
-            raster = await _render( page, work.Token ).ConfigureAwait(false);
+            raster = await _render( page, work.Token );
         }
         catch ( OperationCanceledException )
         {

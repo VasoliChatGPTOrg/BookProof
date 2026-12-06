@@ -19,7 +19,7 @@ internal sealed partial class CoreSuite
     private static async Task<( EditingSession Session, SourceBuffer Buffer, Func<bool> OriginalPreserved, BibliographicKey[] Keys )> RefreshSession(
         CitationStyleChoice choice, string first, string later )
     {
-        var ( session, buffer, originalPreserved ) = await CitationInsertionSession( ( InsertionChapter, first ), ( RefreshLater, later ) ).ConfigureAwait(false);
+        var ( session, buffer, originalPreserved ) = await CitationInsertionSession( ( InsertionChapter, first ), ( RefreshLater, later ) ).ConfigureAwait( false );
         UseProjectStyle( session, choice );
         return ( session, buffer, originalPreserved, RecordKeys( session ) );
     }
@@ -32,7 +32,7 @@ internal sealed partial class CoreSuite
     private static async Task<CitationPreview> CiteAfter( EditingSession session, SourceBuffer buffer, string marker, params BibliographicKey[] keys )
     {
         var caret = buffer.Draft.IndexOf( marker, StringComparison.Ordinal ) + marker.Length;
-        var ( _, preview ) = await InsertCitation( session, buffer, caret, caret, [ .. keys.Select( key => new CitationItem( key ) ) ], style: ProjectStyle( session ) ).ConfigureAwait(false);
+        var ( _, preview ) = await InsertCitation( session, buffer, caret, caret, [ .. keys.Select( key => new CitationItem( key ) ) ], style: ProjectStyle( session ) ).ConfigureAwait( false );
         return preview;
     }
 
@@ -43,7 +43,7 @@ internal sealed partial class CoreSuite
         var bibliography = BibliographyGeneration.Prepare( CitationScope.Collect( library, session.Project.After! ), CitationStyles.Choice( library ), "Literatura" );
         var caret = buffer.Draft.IndexOf( "</body>", StringComparison.Ordinal );
         session.UpdateDraft( buffer, BibliographyGeneration.Insert( buffer.Draft, caret, caret, bibliography ).Text );
-        await session.ApplyDraftsAsync().ConfigureAwait(false);
+        await session.ApplyDraftsAsync().ConfigureAwait( false );
     }
 
     private static Dictionary<string, string> DocumentSources( Book book ) => book.Documents.ToDictionary( document => document.Path, document => book.GetDocumentSource( document.Path ) );
@@ -54,7 +54,7 @@ internal sealed partial class CoreSuite
     {
         try
         {
-            await refresh().ConfigureAwait(false);
+            await refresh().ConfigureAwait( false );
         }
         catch ( BookOperationRefusedException error )
         {
@@ -73,12 +73,12 @@ internal sealed partial class CoreSuite
         await Test( "Refresh renumbers a generated citation and the generated bibliography after an earlier insert, keeps linked text, repeats nothing and undoes in one step",
             async () =>
             {
-                var ( session, buffer, originalPreserved, keys ) = await IeeeRefreshSession( "<p id='a'>First (Kant, 1790) claim.</p>" ).ConfigureAwait(false);
-                await LinkPrintedKant( session, buffer ).ConfigureAwait(false);
+                var ( session, buffer, originalPreserved, keys ) = await IeeeRefreshSession( "<p id='a'>First (Kant, 1790) claim.</p>" ).ConfigureAwait( false );
+                await LinkPrintedKant( session, buffer ).ConfigureAwait( false );
                 var later = session.Open( BookSide.Revision, RefreshLater );
-                var petrovic = await CiteAfter( session, later, "Later", keys[ 1 ] ).ConfigureAwait(false);
-                await InsertRefreshBibliography( session, later ).ConfigureAwait(false);
-                var zic = await CiteAfter( session, buffer, "First", keys[ 2 ] ).ConfigureAwait(false);
+                var petrovic = await CiteAfter( session, later, "Later", keys[ 1 ] ).ConfigureAwait( false );
+                await InsertRefreshBibliography( session, later ).ConfigureAwait( false );
+                var zic = await CiteAfter( session, buffer, "First", keys[ 2 ] ).ConfigureAwait( false );
                 Check( petrovic.Text == "[2]" && zic.Text == "[1]", $"Add citation did not number the citations where they were added: {petrovic.Text} / {zic.Text}" );
 
                 var ( history, library, revision ) = ( session.HistoryCount, session.Project.Citations, session.Project.After! );
@@ -102,7 +102,7 @@ internal sealed partial class CoreSuite
                 Check( plan.Kept.Single() == new CitationRefreshKept( CitationRefreshKeptReason.LinkedText, InsertionChapter, "a", "(Kant, 1790)", "[2]" ) && plan.LeftOut == 0,
                     "The linked printed citation was not kept as written and reported" );
 
-                await session.RefreshCitationsAsync( plan ).ConfigureAwait(false);
+                await session.RefreshCitationsAsync( plan ).ConfigureAwait( false );
                 var refreshed = session.Project.After!.GetDocumentSource( RefreshLater );
                 var updated = session.Project.Citations.Occurrences.Single( occurrence => occurrence.Id == generated.Id );
                 Check( plan.Paths.SequenceEqual( [ RefreshLater ] ) && refreshed.Contains( $"<span id=\"{generated.Anchor.ElementId}\">[3]</span>", StringComparison.Ordinal ) &&
@@ -110,17 +110,17 @@ internal sealed partial class CoreSuite
                        session.Project.After!.GetDocumentSource( InsertionChapter ) == sources[ InsertionChapter ],
                     "The refresh did not rewrite exactly the stale citation and bibliography: " + refreshed );
                 Check( updated.Anchor == generated.Anchor with
-                       {
-                           Text = "[3]"
-                       } && CitationAnchors.Resolve( session.Project.After!, updated.Anchor ).Status == CitationAnchorStatus.Resolved &&
+                {
+                    Text = "[3]"
+                } && CitationAnchors.Resolve( session.Project.After!, updated.Anchor ).Status == CitationAnchorStatus.Resolved &&
                        session.Project.Citations.Occurrences.Where( occurrence => occurrence.Id != generated.Id ).SequenceEqual( library.Occurrences.Where( occurrence => occurrence.Id != generated.Id ) ) &&
                        session.HistoryCount == history + 1 && originalPreserved(),
                     "The library, the history or the original did not record one atomic refresh" );
                 Check( CitationRefresh.Prepare( session.Project.Citations, session.Project.After! ).Changes.IsEmpty, "A second refresh found changes after the first" );
 
-                await session.UndoAsync().ConfigureAwait(false);
+                await session.UndoAsync().ConfigureAwait( false );
                 Check( SameSources( session.Project.After!, sources ) && session.Project.Citations.HasSameContent( library ), "Undo did not restore the book and the library in one step" );
-                await session.RedoAsync().ConfigureAwait(false);
+                await session.RedoAsync().ConfigureAwait( false );
                 Check( session.Project.After!.GetDocumentSource( RefreshLater ) == refreshed, "Redo did not restore the refresh" );
 
                 // Unlinking the first citation leaves its text in the book and renumbers the rest; its record leaves the bibliography.
@@ -134,7 +134,7 @@ internal sealed partial class CoreSuite
                        removal.Changes.Any( change => change is { Target: CitationRefreshTarget.BibliographyEntry, After.Length: 0 } && change.Before.Contains( "Жић", StringComparison.Ordinal ) ) &&
                        removal.Kept.Single().Rendered == "[1]",
                     "Removing a citation did not renumber the others and remove its entry" );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #394 (recompute generated citations in reading order using CSL; numbering changes; preserve linked-existing literal text):
         // a later citation of another work by the same author and year gives the earlier generated citation its year suffix (in the
@@ -143,7 +143,7 @@ internal sealed partial class CoreSuite
         await Test( "Refresh adds the year suffix a later citation calls for and shifts the anchor of linked text after the rewritten citation",
             async () =>
             {
-                var ( session, buffer, _ ) = await CitationInsertionSession( ( InsertionChapter, "<p id='a'>First claim. Then (Kant, 1790) said.</p>" ) ).ConfigureAwait(false);
+                var ( session, buffer, _ ) = await CitationInsertionSession( ( InsertionChapter, "<p id='a'>First claim. Then (Kant, 1790) said.</p>" ) ).ConfigureAwait( false );
                 var second = new BibliographicItem( new( "bibtex", "works.bib", "kant-b" ), new()
                 {
                     Type = "book",
@@ -155,10 +155,10 @@ internal sealed partial class CoreSuite
                 {
                     Items = session.Project.Citations.Items.Add( second )
                 } );
-                var generated = await CiteAfter( session, buffer, "First", second.Key ).ConfigureAwait(false);
+                var generated = await CiteAfter( session, buffer, "First", second.Key ).ConfigureAwait( false );
                 var linkStart = buffer.Draft.IndexOf( "Then (", StringComparison.Ordinal ) + "Then ".Length;
                 await session.LinkExistingCitationAsync( buffer, linkStart, buffer.Draft.IndexOf( " said", StringComparison.Ordinal ),
-                    [ new( session.Project.Citations.Items[ 0 ].Key ) ] ).ConfigureAwait(false);
+                    [ new( session.Project.Citations.Items[ 0 ].Key ) ] ).ConfigureAwait( false );
                 var linked = session.Project.Citations.Occurrences.Single( occurrence => occurrence.Ownership == CitationOwnership.LinkedExisting );
 
                 var plan = CitationRefresh.Prepare( session.Project.Citations, session.Project.After! );
@@ -166,16 +166,16 @@ internal sealed partial class CoreSuite
                 Check( generated.Text == "(Kant, 1790)" && change is { Target: CitationRefreshTarget.Citation, Position: 1, Before: "(Kant, 1790)", After: "(Kant, 1790b)" } &&
                        plan.Kept.Single() is { Reason: CitationRefreshKeptReason.LinkedText, Text: "(Kant, 1790)", Rendered: "(Kant, 1790a)" },
                     "The year suffix was not previewed for the generated citation alone: " + change );
-                await session.RefreshCitationsAsync( plan ).ConfigureAwait(false);
+                await session.RefreshCitationsAsync( plan ).ConfigureAwait( false );
                 var moved = session.Project.Citations.Occurrences.Single( occurrence => occurrence.Id == linked.Id );
                 var resolved = CitationAnchors.Resolve( session.Project.After!, moved.Anchor );
                 Check( moved.Anchor == linked.Anchor with
-                       {
-                           Start = linked.Anchor.Start + 1
-                       } && resolved is { Status: CitationAnchorStatus.Resolved, Start: { } start } && start == moved.Anchor.Start &&
+                {
+                    Start = linked.Anchor.Start + 1
+                } && resolved is { Status: CitationAnchorStatus.Resolved, Start: { } start } && start == moved.Anchor.Start &&
                        session.Project.After!.GetDocumentSource( InsertionChapter ).Contains( "Then (Kant, 1790) said", StringComparison.Ordinal ),
                     "The linked citation after the rewritten one lost its exact anchor or its text: " + moved.Anchor );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #394 (recompute generated citations in reading order using CSL; numbering changes) with the #391 position support: in a
         // note style a citation added between two citations of one work turns the second from ibid into a short subsequent form.
@@ -183,17 +183,17 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var ( session, buffer, _, keys ) = await RefreshSession( new( CitationStyleCatalog.Import( Encoding.UTF8.GetBytes( CslNoteStyleFixture ) ), null ),
-                    "<p>One. Two.</p>", "<p>Three.</p>" ).ConfigureAwait(false);
-                await CiteAfter( session, buffer, "One", keys[ 1 ] ).ConfigureAwait(false);
-                var ibid = await CiteAfter( session, session.Open( BookSide.Revision, RefreshLater ), "Three", keys[ 1 ] ).ConfigureAwait(false);
-                await CiteAfter( session, buffer, "Two", keys[ 2 ] ).ConfigureAwait(false);
+                    "<p>One. Two.</p>", "<p>Three.</p>" ).ConfigureAwait( false );
+                await CiteAfter( session, buffer, "One", keys[ 1 ] ).ConfigureAwait( false );
+                var ibid = await CiteAfter( session, session.Open( BookSide.Revision, RefreshLater ), "Three", keys[ 1 ] ).ConfigureAwait( false );
+                await CiteAfter( session, buffer, "Two", keys[ 2 ] ).ConfigureAwait( false );
 
                 var plan = CitationRefresh.Prepare( session.Project.Citations, session.Project.After! );
                 var change = plan.Changes.Single();
                 Check( ibid.Text == "Ibid." && change is { Path: RefreshLater, Position: 3, Before: "Ibid." } && change.After.StartsWith( "Petrović", StringComparison.Ordinal ) &&
                        plan.Kept.IsEmpty,
                     "The ibid citation was not previewed in its subsequent form: " + change );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #394 (preserve linked-existing/manual literal text and warn on manual edits instead of silently overwriting; stale-source
         // guard; invalid drafts; cancellation; queries/preview/cancel leave dirty/history unchanged; interrupted refresh): an edited
@@ -202,13 +202,13 @@ internal sealed partial class CoreSuite
         await Test( "Refresh keeps an edited generated citation and refuses a stale book or library, an invalid or pending draft, cancellation and an empty book",
             async () =>
             {
-                var ( session, buffer, originalPreserved, keys ) = await IeeeRefreshSession( "<p id='a'>First claim. Second claim.</p>" ).ConfigureAwait(false);
-                await RefreshRefused( () => Task.FromResult( CitationRefresh.Prepare( session.Project.Citations, session.Project.After! ) ), ErrorText.CitationRefreshHasNothing ).ConfigureAwait(false);
-                await CiteAfter( session, buffer, "First", keys[ 0 ] ).ConfigureAwait(false);
-                await CiteAfter( session, buffer, "Second", keys[ 1 ] ).ConfigureAwait(false);
-                await CiteAfter( session, buffer, "<p id='a'>", keys[ 2 ] ).ConfigureAwait(false);
+                var ( session, buffer, originalPreserved, keys ) = await IeeeRefreshSession( "<p id='a'>First claim. Second claim.</p>" ).ConfigureAwait( false );
+                await RefreshRefused( () => Task.FromResult( CitationRefresh.Prepare( session.Project.Citations, session.Project.After! ) ), ErrorText.CitationRefreshHasNothing ).ConfigureAwait( false );
+                await CiteAfter( session, buffer, "First", keys[ 0 ] ).ConfigureAwait( false );
+                await CiteAfter( session, buffer, "Second", keys[ 1 ] ).ConfigureAwait( false );
+                await CiteAfter( session, buffer, "<p id='a'>", keys[ 2 ] ).ConfigureAwait( false );
                 session.UpdateDraft( buffer, buffer.Draft.Replace( ">[2]</span>", ">[2], ed.</span>", StringComparison.Ordinal ) );
-                await session.ApplyDraftsAsync().ConfigureAwait(false);
+                await session.ApplyDraftsAsync().ConfigureAwait( false );
 
                 var plan = CitationRefresh.Prepare( session.Project.Citations, session.Project.After! );
                 Check( plan.Changes.Single() is { Target: CitationRefreshTarget.Citation, Before: "[1]", After: "[2]", Position: 2 } &&
@@ -217,48 +217,48 @@ internal sealed partial class CoreSuite
                 var ( history, library, sources ) = ( session.HistoryCount, session.Project.Citations, DocumentSources( session.Project.After! ) );
 
                 using var cancelled = new CancellationTokenSource();
-                await cancelled.CancelAsync().ConfigureAwait(false);
+                await cancelled.CancelAsync().ConfigureAwait( false );
                 Canceled( () => CitationRefresh.Prepare( library, session.Project.After!, cancelled.Token ) );
-                Check( await InsertionRefused( () => session.RefreshCitationsAsync( plan, cancelled.Token ) ).ConfigureAwait(false) && Unchanged(), "A cancelled refresh changed the book" );
+                Check( await InsertionRefused( () => session.RefreshCitationsAsync( plan, cancelled.Token ) ).ConfigureAwait( false ) && Unchanged(), "A cancelled refresh changed the book" );
 
                 var later = session.Open( BookSide.Revision, RefreshLater );
                 session.UpdateDraft( later, "<html><p>" );
-                await RefreshRefused( () => session.RefreshCitationsAsync( plan ), ErrorText.Format( ErrorText.FixOrDiscardTheInvalidDraftOf, RefreshLater ) ).ConfigureAwait(false);
+                await RefreshRefused( () => session.RefreshCitationsAsync( plan ), ErrorText.Format( ErrorText.FixOrDiscardTheInvalidDraftOf, RefreshLater ) ).ConfigureAwait( false );
                 Check( later is { Draft: "<html><p>", Error: not null } && Unchanged(), "An invalid draft was replaced or the book changed" );
                 later.Discard();
                 session.UpdateDraft( buffer, buffer.Draft.Replace( "Second", "Next", StringComparison.Ordinal ) );
-                await RefreshRefused( () => session.RefreshCitationsAsync( plan ), ErrorText.Format( ErrorText.CitationRefreshDraftPending, InsertionChapter ) ).ConfigureAwait(false);
+                await RefreshRefused( () => session.RefreshCitationsAsync( plan ), ErrorText.Format( ErrorText.CitationRefreshDraftPending, InsertionChapter ) ).ConfigureAwait( false );
                 Check( buffer.Draft.Contains( "Next", StringComparison.Ordinal ) && Unchanged(), "A pending draft of a rewritten document was lost or committed" );
                 buffer.Discard();
 
                 // A valid draft of a document the refresh does not rewrite becomes its own preceding step.
                 session.UpdateDraft( later, later.Draft.Replace( "Later", "Afterwards", StringComparison.Ordinal ) );
-                await session.RefreshCitationsAsync( plan ).ConfigureAwait(false);
+                await session.RefreshCitationsAsync( plan ).ConfigureAwait( false );
                 Check( session.HistoryCount == history + 2 && session.Project.After!.GetDocumentSource( RefreshLater ).Contains( "Afterwards", StringComparison.Ordinal ) &&
                        plan.Paths.SequenceEqual( [ InsertionChapter ] ) && session.Project.After!.GetDocumentSource( InsertionChapter ) != sources[ InsertionChapter ] &&
                        CitationRefresh.Prepare( session.Project.Citations, session.Project.After! ).Changes.IsEmpty,
                     "The refresh did not keep the other draft as its own step" );
-                await session.UndoAsync().ConfigureAwait(false);
+                await session.UndoAsync().ConfigureAwait( false );
                 Check( session.Project.After!.GetDocumentSource( InsertionChapter ) == sources[ InsertionChapter ] &&
                        session.Project.After!.GetDocumentSource( RefreshLater ).Contains( "Afterwards", StringComparison.Ordinal ) && session.Project.Citations.HasSameContent( library ),
                     "Undoing the refresh did not keep the preceding draft" );
 
                 var stale = CitationRefresh.Prepare( session.Project.Citations, session.Project.After! );
                 session.UpdateDraft( later, later.Draft.Replace( "Afterwards", "Then", StringComparison.Ordinal ) );
-                await session.ApplyDraftsAsync().ConfigureAwait(false);
-                await RefreshRefused( () => session.RefreshCitationsAsync( stale ), ErrorText.CitationRefreshOutOfDate ).ConfigureAwait(false);
+                await session.ApplyDraftsAsync().ConfigureAwait( false );
+                await RefreshRefused( () => session.RefreshCitationsAsync( stale ), ErrorText.CitationRefreshOutOfDate ).ConfigureAwait( false );
                 var current = CitationRefresh.Prepare( session.Project.Citations, session.Project.After! );
                 session.ChangeCitations( session.Project.Citations, session.Project.Citations with
                 {
                     StyleLocale = "sr-Latn-RS"
                 } );
-                await RefreshRefused( () => session.RefreshCitationsAsync( current ), ErrorText.CitationLibraryChanged ).ConfigureAwait(false);
+                await RefreshRefused( () => session.RefreshCitationsAsync( current ), ErrorText.CitationLibraryChanged ).ConfigureAwait( false );
                 Check( session.Project.After!.GetDocumentSource( InsertionChapter ) == sources[ InsertionChapter ] && originalPreserved(),
                     "A refused stale refresh changed the chapter or the original" );
                 return;
 
                 bool Unchanged() => session.HistoryCount == history && ReferenceEquals( session.Project.Citations, library ) && SameSources( session.Project.After!, sources ) &&
                                     originalPreserved();
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
     }
 }

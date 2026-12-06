@@ -11,7 +11,7 @@ internal sealed partial class CoreSuite
     {
         var book = await PrintContentsBook( null,
             "<h1 id='prva'>Prva glava</h1><p>Vidi <a href='druga.xhtml#cilj'>drugu glavu</a> i <a href='https://example.com/knjiga'>sajt</a>.</p>",
-            "<h1>Druga glava</h1><p id='cilj'>Ciljni pasus.</p><p><a href='prva.xhtml'>Nazad</a></p>" ).ConfigureAwait(false);
+            "<h1>Druga glava</h1><p id='cilj'>Ciljni pasus.</p><p><a href='prva.xhtml'>Nazad</a></p>" ).ConfigureAwait( false );
 
         // Issue #461 ("Native typed controls for PDF variants, embedding/subsets ... compression, link/debug options";
         // "report warnings and applied/unsupported settings"; mockup fields pdfFormat, pdfLinks, pdfTagged, pdfCompress,
@@ -36,7 +36,7 @@ internal sealed partial class CoreSuite
                 Check( unsupported.Format == PrintPdfFormat.Pdf && unsupported.NotApplied.SequenceEqual( [ "pdfFormat", "pdfTagged", "pdfImageDpi", "pdfPretty", "debugLinks", "debugStages", "verbose" ] ),
                     "The settings this version cannot apply were not named: " + string.Join( ", ", unsupported.NotApplied ) );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #461 ("link/debug options"; "use actual engine capabilities"; "Test PDF structure/text/vector fidelity";
         // "no fake export/print"): the PDF holds the book's links, a link inside the book leading to the page and place of
@@ -46,7 +46,7 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var before = ResourceBytes( book );
-                var linked = await PrintOnA6( book, PrintProfileStating() ).ConfigureAwait(false);
+                var linked = await PrintOnA6( book, PrintProfileStating() ).ConfigureAwait( false );
                 Check( Links( linked ) == "0>1 | 0>https://example.com/knjiga | 1>0", "The PDF does not hold the book's links with their target pages: " + Links( linked ) );
 
                 var target = linked.Layout.Pages[ 1 ].TextRuns.First( run => run.Text.Contains( "Ciljni", StringComparison.Ordinal ) );
@@ -54,13 +54,13 @@ internal sealed partial class CoreSuite
                 Check( destination is not null && destination.TopPoints <= target.Bounds.Top + PrintMeasureTolerance && destination.TopPoints > target.Bounds.Top - target.Bounds.Height * 2,
                     $"A link inside the book does not lead to the place of its target: {destination?.TopPoints} for a line at {target.Bounds.Top}" );
 
-                var unlinked = await PrintOnA6( book, PrintProfileStating( ( "pdfLinks", false ) ) ).ConfigureAwait(false);
+                var unlinked = await PrintOnA6( book, PrintProfileStating( ( "pdfLinks", false ) ) ).ConfigureAwait( false );
                 Check( Links( unlinked ).Length == 0 && PrintPagesText( unlinked.Layout ) == PrintPagesText( linked.Layout ), "Switching links off did not leave them out, or changed the pages" );
 
                 var text = Opened( linked ).GetText( 0 ).Text;
                 Check( text.Contains( "Prva glava", StringComparison.Ordinal ) && text.Contains( "drugu glavu", StringComparison.Ordinal ), "The first page of the PDF does not hold its text as text: " + text );
                 Check( PrintLeftBook( book, before ), "Writing links changed the book" );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #461 ("PDF variants", "compression"; "validate PDF/A conformance rather than label"; "report matches actual
         // engine"): page contents are written uncompressed when compression is off, by either setting; the PDF/A formats
@@ -70,9 +70,9 @@ internal sealed partial class CoreSuite
         await Test( "A print writes uncompressed page contents on request and the PDF/A level the profile states, and reports each PDF setting it did not apply",
             async () =>
             {
-                var compressed = await PrintOnA6( book, PrintProfileStating() ).ConfigureAwait(false);
-                var plain = await PrintOnA6( book, PrintProfileStating( ( "pdfCompress", false ) ) ).ConfigureAwait(false);
-                var debugging = await PrintOnA6( book, PrintProfileStating( ( "debugUncompressed", true ) ) ).ConfigureAwait(false);
+                var compressed = await PrintOnA6( book, PrintProfileStating() ).ConfigureAwait( false );
+                var plain = await PrintOnA6( book, PrintProfileStating( ( "pdfCompress", false ) ) ).ConfigureAwait( false );
+                var debugging = await PrintOnA6( book, PrintProfileStating( ( "debugUncompressed", true ) ) ).ConfigureAwait( false );
 
                 Check( ShowsOperators( plain ) && !ShowsOperators( compressed ) && plain.Pdf.Length > compressed.Pdf.Length && plain.Pdf.SequenceEqual( debugging.Pdf )
                        && Opened( plain ).GetText( 0 ).Text == Opened( compressed ).GetText( 0 ).Text,
@@ -81,13 +81,13 @@ internal sealed partial class CoreSuite
                 ( string Stated, PdfAConformance Level )[] formats = [ ( "pdf", PdfAConformance.None ), ( "pdf-a-2b", PdfAConformance.PdfA2B ), ( "pdf-a-2u", PdfAConformance.PdfA2U ) ];
                 foreach ( var ( stated, level ) in formats )
                 {
-                    var output = await PrintOnA6( book, PrintProfileStating( ( "pdfFormat", stated ) ) ).ConfigureAwait(false);
+                    var output = await PrintOnA6( book, PrintProfileStating( ( "pdfFormat", stated ) ) ).ConfigureAwait( false );
                     Check( Opened( output ).GetConformance().PdfA == level && output.Layout.Findings.IsEmpty && Links( output ) == Links( compressed )
-                           && output.Pdf.SequenceEqual( ( await PrintOnA6( book, PrintProfileStating( ( "pdfFormat", stated ) ) ).ConfigureAwait(false) ).Pdf ),
+                           && output.Pdf.SequenceEqual( ( await PrintOnA6( book, PrintProfileStating( ( "pdfFormat", stated ) ) ).ConfigureAwait( false ) ).Pdf ),
                         $"The format {stated} was not written as {level}, or not the same twice: {Opened( output ).GetConformance().PdfA}" );
                 }
 
-                var accessible = await PrintOnA6( book, PrintProfileStating( ( "pdfFormat", "pdf-ua-1" ), ( "pdfTagged", true ) ) ).ConfigureAwait(false);
+                var accessible = await PrintOnA6( book, PrintProfileStating( ( "pdfFormat", "pdf-ua-1" ), ( "pdfTagged", true ) ) ).ConfigureAwait( false );
                 Check( Opened( accessible ).GetConformance().PdfA == PdfAConformance.None && accessible.Pdf.SequenceEqual( compressed.Pdf )
                     && accessible.Layout.Findings.Select( finding => ( finding.Kind, finding.Message ) ).SequenceEqual( [
                         ( PrintFindingKind.PdfSettingNotApplied, ErrorText.Format( ErrorText.PrintPdfSettingNotApplied, "pdfFormat" ) ),
@@ -97,7 +97,7 @@ internal sealed partial class CoreSuite
 
                 // An uncompressed content stream shows its text operators; a compressed one does not.
                 static bool ShowsOperators( PrintOutput output ) => Encoding.Latin1.GetString( [ .. output.Pdf ] ).Contains( "\nBT\n", StringComparison.Ordinal );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         return;
 
         static PdfPageSource Opened( PrintOutput output ) => PdfPageSource.Open( [ .. output.Pdf ] );

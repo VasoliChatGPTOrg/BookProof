@@ -51,7 +51,7 @@ internal sealed partial class GuiSuite
             Check( !ReferenceEquals( revisionModel, views[ revision.Side ].SourceModel( revision, null ) ) );
             views.Clear();
             views.Clear();
-            Check( originalHost.Content is null && !views.Editors.Any() && releases is [_, _, BookSide.Original] && workspaceReleases == 1 );
+            Check( originalHost.Content is null && !views.Editors.Any() && releases is [ _, _, BookSide.Original ] && workspaceReleases == 1 );
             return;
 
             Control Build( SourceBuffer buffer )

@@ -44,7 +44,7 @@ internal sealed partial class TypographyDialog
         try
         {
             var options = ReadOptions();
-            var result = await Task.Run( () => SourceTypography.Preview( _request.Source, _request.Anchor, _request.Active, options, operation.Token ), operation.Token ).ConfigureAwait(false);
+            var result = await Task.Run( () => SourceTypography.Preview( _request.Source, _request.Anchor, _request.Active, options, operation.Token ), operation.Token );
             if ( !operation.IsCurrent )
                 return;
             _result = result;

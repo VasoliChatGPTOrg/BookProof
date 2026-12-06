@@ -8,10 +8,10 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var session = new EditingSession();
-                session.SetBook( BookSide.Original, await Sample( "revision.epub" ).ConfigureAwait(false) );
-                session.SetBook( BookSide.Revision, await Sample( "revision.epub" ).ConfigureAwait(false) );
+                session.SetBook( BookSide.Original, await Sample( "revision.epub" ).ConfigureAwait( false ) );
+                session.SetBook( BookSide.Revision, await Sample( "revision.epub" ).ConfigureAwait( false ) );
                 var analysis = new ReviewAnalysis();
-                await analysis.PrepareAsync( session.Project, session.ChangeVersion ).ConfigureAwait(false);
+                await analysis.PrepareAsync( session.Project, session.ChangeVersion ).ConfigureAwait( false );
                 var committed = analysis.Comparison;
                 var validation = analysis.Validation;
                 var book = session.Project.After!;
@@ -19,7 +19,7 @@ internal sealed partial class CoreSuite
                 var buffer = session.Open( BookSide.Revision, "book.xhtml" );
                 session.UpdateDraft( buffer, source.Replace( "universal", "restricted" ) );
 
-                var preview = await analysis.PreviewDraftsAsync( session ).ConfigureAwait(false);
+                var preview = await analysis.PreviewDraftsAsync( session ).ConfigureAwait( false );
                 Check( preview?.Version == session.ChangeVersion );
                 Check( preview?.Comparison?.After.Text.Contains( "restricted", StringComparison.Ordinal ) == true );
                 Check( preview?.Validation.Version == session.ChangeVersion );
@@ -27,9 +27,9 @@ internal sealed partial class CoreSuite
                 Check( book.GetDocumentSource( buffer.Path ) == source, "Draft analysis changed committed XHTML" );
 
                 session.UpdateDraft( buffer, "<html" );
-                Check( await analysis.PreviewDraftsAsync( session ).ConfigureAwait(false) is null );
+                Check( await analysis.PreviewDraftsAsync( session ).ConfigureAwait( false ) is null );
                 Check( buffer is { Draft: "<html", Error: not null } );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "Validation owns one immutable finding enumeration and cached typed counts without changing raw severity codes",
             () =>
@@ -72,7 +72,7 @@ internal sealed partial class CoreSuite
                         yield return row;
                     }
                 }
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #470 (category/severity counters): validation counts its findings by the rule family that reported them
         // (links and IDs, CSS, notes, pages, package, markup and the audit against an original), so the ribbon counter and
@@ -82,8 +82,8 @@ internal sealed partial class CoreSuite
             {
                 const string body = "<p id='same'>One</p><p id='same' style='color:red'>Two</p><a href='#missing'>Link</a><p hidden='hidden'>Hidden</p>"
                                     + "<aside epub:type='footnote' id='lonely'><p>Unreferenced note</p></aside><span id='unlabelled' role='doc-pagebreak'></span>";
-                var original = await Html( "<span id='old-page' role='doc-pagebreak' aria-label='1'></span><p>Text</p>" ).ConfigureAwait(false);
-                var revision = await Html( body ).ConfigureAwait(false);
+                var original = await Html( "<span id='old-page' role='doc-pagebreak' aria-label='1'></span><p>Text</p>" ).ConfigureAwait( false );
+                var revision = await Html( body ).ConfigureAwait( false );
                 var profile = new ValidationProfile
                 {
                     Ruleset = EpubRuleset.Epub3
@@ -114,7 +114,7 @@ internal sealed partial class CoreSuite
                     "A finding without an internal rule was given a rule family, or an empty validation counted a family" );
                 return;
                 ValidationRuleFamily FamilyOf( string rule ) => findings.First( row => row.Name == rule ).Family;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "Validation phase prioritizes missing failed pending and invalid draft states without treating view changes as content edits",
             async () =>
@@ -122,9 +122,9 @@ internal sealed partial class CoreSuite
                 var session = new EditingSession();
                 var analysis = new ReviewAnalysis();
                 Check( analysis.StateFor( session ).Phase == ValidationPhase.NoRevision );
-                session.SetBook( BookSide.Revision, await Sample( "revision.epub" ).ConfigureAwait(false) );
+                session.SetBook( BookSide.Revision, await Sample( "revision.epub" ).ConfigureAwait( false ) );
                 Check( analysis.StateFor( session ).Phase == ValidationPhase.Pending );
-                Check( await analysis.PrepareAsync( session.Project, session.ChangeVersion ).ConfigureAwait(false) );
+                Check( await analysis.PrepareAsync( session.Project, session.ChangeVersion ).ConfigureAwait( false ) );
                 var version = analysis.Validation.Version;
                 session.ShowPdfPage( session.Project.PdfPage + 1 );
                 session.Touch();
@@ -145,20 +145,20 @@ internal sealed partial class CoreSuite
                 {
                     AllowedElements = null!
                 } );
-                Check( await analysis.PrepareAsync( session.Project, session.ChangeVersion ).ConfigureAwait(false) );
+                Check( await analysis.PrepareAsync( session.Project, session.ChangeVersion ).ConfigureAwait( false ) );
                 Check( analysis.StateFor( session ).Phase == ValidationPhase.Failed && analysis.Validation.Counts == default );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "Validation currency detects same-instance DOM resource metadata and provenance changes and rejects old finding identities",
             async () =>
             {
                 var project = new ReviewProject
                 {
-                    After = await Sample( "revision.epub" ).ConfigureAwait(false)
+                    After = await Sample( "revision.epub" ).ConfigureAwait( false )
                 };
                 var session = new EditingSession( project );
                 var analysis = new ReviewAnalysis( _ => [ new( "Issues", "Test rule", "Finding", "book.xhtml", "Warning" ) ] );
-                Check( await analysis.PrepareAsync( project, session.ChangeVersion ).ConfigureAwait(false) );
+                Check( await analysis.PrepareAsync( project, session.ChangeVersion ).ConfigureAwait( false ) );
                 var finding = analysis.Validation.Issues.Single();
                 Check( analysis.IsFindingCurrent( project, finding ) );
                 Check( !analysis.IsFindingCurrent( project, finding with
@@ -181,17 +181,17 @@ internal sealed partial class CoreSuite
                 var report = state.Check.Report!.Export( "test", session.ChangeVersion, state.ContentChanged, state.ProfileChanged, session.Buffers );
                 Check( report.AtExport is { CommittedResultsStale: true, ContentChanged: true, HasUnvalidatedDrafts: false } );
 
-                Check( await analysis.PrepareAsync( project, session.ChangeVersion ).ConfigureAwait(false) );
+                Check( await analysis.PrepareAsync( project, session.ChangeVersion ).ConfigureAwait( false ) );
                 book.Resources[ "extra.bin" ] = [ 1, 2, 3 ];
                 Check( !analysis.IsContentCurrent( project ) );
-                Check( await analysis.PrepareAsync( project, session.ChangeVersion ).ConfigureAwait(false) );
+                Check( await analysis.PrepareAsync( project, session.ChangeVersion ).ConfigureAwait( false ) );
                 book.Resources[ "extra.bin" ] = [ 1, 2, 3 ];
                 Check( analysis.IsContentCurrent( project ) );
                 book.ReplaceMetadata( [] );
                 Check( !analysis.IsContentCurrent( project ) );
-                Check( await analysis.PrepareAsync( project, session.ChangeVersion ).ConfigureAwait(false) );
-                session.SetBook( BookSide.Revision, await Sample( "revision.epub" ).ConfigureAwait(false) );
+                Check( await analysis.PrepareAsync( project, session.ChangeVersion ).ConfigureAwait( false ) );
+                session.SetBook( BookSide.Revision, await Sample( "revision.epub" ).ConfigureAwait( false ) );
                 Check( !analysis.IsContentCurrent( project ) && analysis.StateFor( session ).ContentChanged );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
     }
 }

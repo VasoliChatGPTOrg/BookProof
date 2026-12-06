@@ -43,7 +43,7 @@ internal sealed partial class CoreSuite
                 }
 
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #448 ("native direct controls and accurate engine mapping"; "mutually exclusive no-space/blank-line modes";
         // "reset and invalid ranges"): alignment, indent and spacing override the paragraph only where the profile states
@@ -100,10 +100,10 @@ internal sealed partial class CoreSuite
                 Check( PrintParagraphStyle.Read( reset, book ) == PrintParagraphStyle.Read( Stating(), book ) && PrintSettingsAreKnown( PrintParagraphStyle.SettingKeys ),
                     "Resetting the paragraph settings did not give the book its own paragraphs back" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
-        var plain = await PrintStyleBook( PrintParagraphBase, "", "" ).ConfigureAwait(false);
-        var styled = await PrintStyleBook( PrintParagraphBase + " body { line-height: 3 } p { margin: 0; text-indent: 0 }", "p { line-height: 2.5 }", " style='line-height: 1.6'" ).ConfigureAwait(false);
+        var plain = await PrintStyleBook( PrintParagraphBase, "", "" ).ConfigureAwait( false );
+        var styled = await PrintStyleBook( PrintParagraphBase + " body { line-height: 3 } p { margin: 0; text-indent: 0 }", "p { line-height: 2.5 }", " style='line-height: 1.6'" ).ConfigureAwait( false );
 
         await Test( "The baselines of a long paragraph are apart by the line height that the exact, minimum and leading settings decide, and a book's own line height is preserved",
             async () =>
@@ -118,11 +118,11 @@ internal sealed partial class CoreSuite
                 ];
                 foreach ( var ( book, profile, first, second, what ) in cases )
                 {
-                    var gaps = PrintParagraphGaps( ( await Print( book, profile ).ConfigureAwait(false) ).Layout );
+                    var gaps = PrintParagraphGaps( ( await Print( book, profile ).ConfigureAwait( false ) ).Layout );
                     Check( gaps.Count >= 6 && Math.Abs( gaps[ 0 ] - first ) < PrintMeasureTolerance && Math.Abs( gaps[ ^ 1 ] - second ) < PrintMeasureTolerance,
                         $"The lines are not apart by {what} ({first}pt, {second}pt): {string.Join( " ", gaps.Select( gap => gap.ToString( "0.##", System.Globalization.CultureInfo.InvariantCulture ) ) )}" );
                 }
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #448 ("mutually exclusive no-space/blank-line modes"; "precise physical/relative units"; "preview and PDF
         // equality"): the space between two paragraphs on the page is the stated space, none, or one blank line of the
@@ -143,30 +143,30 @@ internal sealed partial class CoreSuite
                 ];
                 foreach ( var ( book, profile, space, what ) in cases )
                 {
-                    var gaps = PrintParagraphGaps( ( await Print( book, profile ).ConfigureAwait(false) ).Layout );
+                    var gaps = PrintParagraphGaps( ( await Print( book, profile ).ConfigureAwait( false ) ).Layout );
                     Check( gaps.Count( gap => Math.Abs( gap - 12 ) < PrintMeasureTolerance ) == gaps.Count - ( space > 0 ? 1 : 0 ) && Math.Abs( gaps.Max() - 12 - space ) < PrintMeasureTolerance,
                         $"The paragraphs are not apart by {what} ({space}pt): {string.Join( " ", gaps.Select( gap => gap.ToString( "0.##", System.Globalization.CultureInfo.InvariantCulture ) ) )}" );
                 }
 
-                var both = await Print( styled, Stating( exact, ( "blankLine", true ), ( "noParaSpace", true ) ) ).ConfigureAwait(false);
-                var neither = await Print( styled, Stating( exact ) ).ConfigureAwait(false);
+                var both = await Print( styled, Stating( exact, ( "blankLine", true ), ( "noParaSpace", true ) ) ).ConfigureAwait( false );
+                var neither = await Print( styled, Stating( exact ) ).ConfigureAwait( false );
                 Check( both.Layout.Findings is [ { Kind: PrintFindingKind.ParagraphSpacingModesConflict } conflict ] && conflict.Message == ErrorText.PrintParagraphSpacingModesConflict
                     && PrintPagesText( both.Layout ) == PrintPagesText( neither.Layout ) && neither.Layout.Findings.IsEmpty,
                     "Both spacing modes together were not a finding that leaves the paragraphs as stated" );
 
-                var indented = PrintParagraphLines( ( await Print( styled, Stating( exact, ( "indent", 30 ), ( "align", "left" ) ) ).ConfigureAwait(false) ).Layout );
+                var indented = PrintParagraphLines( ( await Print( styled, Stating( exact, ( "indent", 30 ), ( "align", "left" ) ) ).ConfigureAwait( false ) ).Layout );
                 Check( Math.Abs( indented[ 0 ].Left - indented[ 1 ].Left - 22.5 ) < PrintMeasureTolerance,
                     $"A first-line indent of 30px is not 22.5pt on the page: {indented[ 0 ].Left - indented[ 1 ].Left}" );
-                var right = PrintParagraphLines( ( await Print( styled, Stating( exact, ( "align", "right" ) ) ).ConfigureAwait(false) ).Layout );
+                var right = PrintParagraphLines( ( await Print( styled, Stating( exact, ( "align", "right" ) ) ).ConfigureAwait( false ) ).Layout );
                 var left = PrintParagraphLines( neither.Layout );
                 Check( right.Select( line => line.Right ).Distinct().Count() == 1 && left.Select( line => line.Left ).Distinct().Count() == 1 && right[ ^ 1 ].Left > left[ ^ 1 ].Left + 1,
                     "Right alignment did not set every line of the paragraphs against the right margin" );
 
-                var again = await Print( styled, Stating( exact, ( "blankLine", true ), ( "noParaSpace", true ) ) ).ConfigureAwait(false);
-                Check( again.Pdf.SequenceEqual( both.Pdf ) && !both.Pdf.SequenceEqual( ( await Print( styled, Stating( exact, ( "blankLine", true ) ) ).ConfigureAwait(false) ).Pdf ),
+                var again = await Print( styled, Stating( exact, ( "blankLine", true ), ( "noParaSpace", true ) ) ).ConfigureAwait( false );
+                Check( again.Pdf.SequenceEqual( both.Pdf ) && !both.Pdf.SequenceEqual( ( await Print( styled, Stating( exact, ( "blankLine", true ) ) ).ConfigureAwait( false ) ).Pdf ),
                     "The PDF did not follow the page model: equal paragraph settings gave different bytes or a changed setting the same" );
                 Check( SameResources( styled, before ) && styled.Documents.All( document => !document.Dirty ), "Laying the book out with paragraph settings changed the book" );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
         return;
 
         static PrintProfile Stating( params ( string Key, object Value )[] values ) => PrintProfileStating( values );

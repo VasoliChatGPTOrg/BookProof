@@ -134,7 +134,7 @@ public sealed partial class StudioWindow
     private async Task RenameSelectedBookmarkAsync()
     {
         var bookmark = SelectedBookmark!;
-        if ( await Dialogs.BookmarkNameAsync( this, bookmark ).ConfigureAwait(false) is not { } name || _closed || !State.Bookmarks.Contains( bookmark ) )
+        if ( await Dialogs.BookmarkNameAsync( this, bookmark ) is not { } name || _closed || !State.Bookmarks.Contains( bookmark ) )
             return;
         if ( !BookBookmarks.Relabel( State.Bookmarks, bookmark.Id, name ) )
             return;
@@ -171,10 +171,10 @@ public sealed partial class StudioWindow
         await OpenExplorerLocationAsync( new DocumentLocation( bookmark.Side, bookmark.Path )
         {
             SourceOffset = range.Offset
-        } ).ConfigureAwait(false);
+        } );
         if ( !ContentUsesCode )
         {
-            await SetActiveEditorAsync( EditorView.Code ).ConfigureAwait(false);
+            await SetActiveEditorAsync( EditorView.Code );
         }
 
         if ( Views[ bookmark.Side ].Editors.TryGetValue( bookmark.Path, out var editor ) )

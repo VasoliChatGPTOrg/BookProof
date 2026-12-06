@@ -382,8 +382,8 @@ internal sealed partial class GuiSuite
             var gate = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
             studio.Files.SaveProject = async ( project, path ) =>
                     {
-                        await gate.Task.ConfigureAwait(false);
-                        await project.SaveAsync( path ).ConfigureAwait(false);
+                        await gate.Task;
+                        await project.SaveAsync( path );
                     };
             var task = studio.SaveProjectToAsync( Path.Combine( TempDirectory, "floating-input-lock.bookproof" ) );
             Check( !window.IsEnabled );

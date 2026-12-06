@@ -76,12 +76,12 @@ public sealed partial class StudioWindow
         PrintPreview.ShowStale();
         PrintPreviewTask = _printPreviewRefresh.RunAsync( async work =>
         {
-            await Task.Delay( Options.Print.RefreshMilliseconds, work.Token ).ConfigureAwait(false);
+            await Task.Delay( Options.Print.RefreshMilliseconds, work.Token );
             PrintArtifacts artifacts;
             try
             {
-                var snapshot = await session.CaptureRevisionWithDraftsAsync( work.Token ).ConfigureAwait(false);
-                artifacts = await PrintEngine.RenderAsync( snapshot, profile, work.Token ).ConfigureAwait(false);
+                var snapshot = await session.CaptureRevisionWithDraftsAsync( work.Token );
+                artifacts = await PrintEngine.RenderAsync( snapshot, profile, work.Token );
             }
             catch ( Exception error ) when ( error is not OperationCanceledException )
             {

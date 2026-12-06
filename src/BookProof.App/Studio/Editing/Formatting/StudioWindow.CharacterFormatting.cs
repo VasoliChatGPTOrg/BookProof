@@ -10,7 +10,7 @@ public sealed partial class StudioWindow
         if ( CommandRefused( "copy-formatting" ) )
             return;
         var input = CaptureContentSelection();
-        var formats = await DescribeContentAsync( input, work, SourceInlineFormatting.Capture ).ConfigureAwait(false);
+        var formats = await DescribeContentAsync( input, work, SourceInlineFormatting.Capture );
         if ( !work.IsCurrent || !CurrentContentSourceSelection( input ) )
             return;
         _copiedInlineFormatting = formats;
@@ -22,7 +22,7 @@ public sealed partial class StudioWindow
     {
         if ( CommandRefused( "clear-formatting" ) )
             return;
-        await TransformContentAsync( SourceInlineFormatting.Clear, UiText.InlineFormattingCleared ).ConfigureAwait(false);
+        await TransformContentAsync( SourceInlineFormatting.Clear, UiText.InlineFormattingCleared );
     }
 
     private async Task ApplyCopiedFormattingAsync()
@@ -35,7 +35,7 @@ public sealed partial class StudioWindow
         await TransformContentAsync( CaptureContentSelection(),
             ( source, anchor, active, ct ) => SourceInlineFormatting.Paint( source, anchor, active, formats, profile, ct ),
             UiText.CopiedFormattingApplied,
-            () => Session.ChangeVersion == version ).ConfigureAwait(false);
+            () => Session.ChangeVersion == version );
     }
 
     private void RegisterCharacterFormattingCommands()

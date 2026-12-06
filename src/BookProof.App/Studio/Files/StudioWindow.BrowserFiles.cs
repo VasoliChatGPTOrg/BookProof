@@ -18,16 +18,15 @@ public sealed partial class StudioWindow
                 {
                     Patterns = patterns, MimeTypes = mimeTypes
                 } ]
-            } ).ConfigureAwait(false);
+            } );
             using var file = files is [ var chosen, .. ] ? chosen : null;
             if ( file is null || !request.IsCurrent )
                 return;
             await OpenBookAsync( side, async token =>
             {
-                var stream = await file.OpenReadAsync().ConfigureAwait(false);
-                await using var stream1 = stream.ConfigureAwait(false);
-                return await Book.LoadStreamAsync( file.Name, stream, token ).ConfigureAwait(false);
-            }, null, request ).ConfigureAwait(false);
+                await using var stream = await file.OpenReadAsync();
+                return await Book.LoadStreamAsync( file.Name, stream, token );
+            }, null, request );
         } );
 
     private async Task ExportBrowserBookAsync( string name )
@@ -43,17 +42,16 @@ public sealed partial class StudioWindow
             {
                 Patterns = [ FilePatterns.Epub ], MimeTypes = [ EpubFormat.MimeType ]
             } ]
-        } ).ConfigureAwait(false);
+        } );
         if ( file is null || !ReplacementSessionCurrent( session ) || session.ChangeVersion != version )
             return;
 
         await ExportRevisionAsync( ( book, _ ) => EpubExport.ValidateDestination( book, file.Name, [] ),
             async ( book, _ ) =>
             {
-                var bytes = await book.ExportBytesAsync().ConfigureAwait(false);
-                var stream = await file.OpenWriteAsync().ConfigureAwait(false);
-                await using var stream1 = stream.ConfigureAwait(false);
-                await stream.WriteAsync( bytes ).ConfigureAwait(false);
-            } ).ConfigureAwait(false);
+                var bytes = await book.ExportBytesAsync();
+                await using var stream = await file.OpenWriteAsync();
+                await stream.WriteAsync( bytes );
+            } );
     }
 }

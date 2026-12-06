@@ -9,7 +9,7 @@ internal sealed partial class CoreSuite
             {
                 var book = await ChapterBook(
                     ( "one.xhtml", "<p class='prose lead'>First <span class='prose'>inline</span> words.</p><p>Plain body text.</p>" ),
-                    ( "two.xhtml", "<h1>Heading</h1><p class='prose'>Second chapter prose.</p>" ) ).ConfigureAwait(false);
+                    ( "two.xhtml", "<h1>Heading</h1><p class='prose'>Second chapter prose.</p>" ) ).ConfigureAwait( false );
                 var catalog = BookStyles.Catalog( book );
                 var counts = StyleUsage.Counts( book, catalog );
                 Check( counts[ "class:prose" ] == 3 && counts[ "class:lead" ] == 1 && counts[ BookStyles.BodyId ] == 1 && counts[ BookStyles.HeadingId( 1 ) ] == 1 && counts[ BookStyles.QuoteId ] == 0,
@@ -24,12 +24,12 @@ internal sealed partial class CoreSuite
                 Check( prose.Select( use => ( use.Path, use.BlockIndex, use.Tag ) ).SequenceEqual( [ ( "one.xhtml", 0, "p" ), ( "one.xhtml", 0, "span" ), ( "two.xhtml", 1, "p" ) ] )
                        && prose[ 1 ].Excerpt == "inline" && prose[ 2 ].SourceOffset is { } offset && source[ offset .. ].StartsWith( "<p class='prose'>", StringComparison.Ordinal ),
                     "Style uses were not located at their elements: " + string.Join( "; ", prose ) );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "Removing unused styles refuses a damaged named stylesheet and leaves every resource unchanged",
             async () =>
             {
-                var book = await ChapterBook( ( "one.xhtml", "<p>Body text.</p>" ) ).ConfigureAwait(false);
+                var book = await ChapterBook( ( "one.xhtml", "<p>Body text.</p>" ) ).ConfigureAwait( false );
                 var spare = BookStyles.CreateUserStyle( BookStyles.Defaults[ 0 ], "Spare" );
                 BookStyles.Save( book, spare );
                 Check( BookStyles.FindUnused( book ).Styles.Single().Id == spare.Id, "The saved spare style was not unused" );
@@ -47,7 +47,7 @@ internal sealed partial class CoreSuite
                 }
 
                 Check( refused && resources.All( pair => book.Resources[ pair.Key ].SequenceEqual( pair.Value ) ), "A damaged named stylesheet was rewritten by the removal" );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "A style library keeps selectors, units and CSS values through a round trip and refuses other versions and repeated identities",
             () =>
@@ -85,7 +85,7 @@ internal sealed partial class CoreSuite
                 }
 
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #268: Insert offers a thematic break at a block boundary; this protects splitting paragraph text with
         // attributes and IDs kept on one side and the refusal inside headings, lists and inline formatting.
@@ -121,12 +121,12 @@ internal sealed partial class CoreSuite
                 }
 
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "An anchor inserts an empty target with a unique ID at the caret, keeps existing IDs and becomes a link picker target",
             async () =>
             {
-                var book = await ChapterBook( ( "one.xhtml", "<p id='first'>Before after.</p><ul><li id='item'>Item</li></ul>" ) ).ConfigureAwait(false);
+                var book = await ChapterBook( ( "one.xhtml", "<p id='first'>Before after.</p><ul><li id='item'>Item</li></ul>" ) ).ConfigureAwait( false );
                 var source = book.GetDocumentSource( "one.xhtml" );
                 var caret = source.IndexOf( " after", StringComparison.Ordinal );
                 Check( SourceAnchors.UsedIds( source ).SetEquals( [ "first", "item" ] ), "The used IDs were not read" );
@@ -150,13 +150,13 @@ internal sealed partial class CoreSuite
                     Check( refused, $"The anchor {id} at {offset} was not refused" );
                 }
 
-                await book.ReplaceDocumentSourceAsync( "one.xhtml", inserted.Text ).ConfigureAwait(false);
+                await book.ReplaceDocumentSourceAsync( "one.xhtml", inserted.Text ).ConfigureAwait( false );
                 var targets = LinkTargets.Capture( new EditingSession( new ReviewProject
                 {
                     After = book
                 } ) );
                 Check( targets.Suggestions( "one.xhtml" ).Contains( "#mark" ), "The link picker did not offer the anchor" );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #271: a new page marker proposes the next printed page label; this protects Arabic width, Roman case
         // and labels for which nothing is proposed.
@@ -176,14 +176,14 @@ internal sealed partial class CoreSuite
                 Check( fromEarlier == new PageLabelSuggestion( "xii", "xiii" ) && fromCurrent == new PageLabelSuggestion( "41", "42" ) && first == new PageLabelSuggestion( null, "1" ),
                     $"The preceding marker was not found in reading order: {fromEarlier} / {fromCurrent} / {first}" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         await Test( "A section break splits a spine document between top-level blocks, places the new document after it and repoints moved targets and backlinks",
             async () =>
             {
                 var book = await ChapterBook(
                     ( "one.xhtml", "<p id='r'>Text<a id='ref1' href='#n1'>1</a></p><p id='second'>Second part.</p><aside id='n1'><a href='#ref1'>back</a> Note.</aside>" ),
-                    ( "two.xhtml", "<p><a href='one.xhtml#second'>Jump</a> and <a href='one.xhtml#r'>stay</a></p>" ) ).ConfigureAwait(false);
+                    ( "two.xhtml", "<p><a href='one.xhtml#second'>Jump</a> and <a href='one.xhtml#r'>stay</a></p>" ) ).ConfigureAwait( false );
                 var session = new EditingSession( new ReviewProject
                 {
                     After = book
@@ -193,7 +193,7 @@ internal sealed partial class CoreSuite
                 var refused = false;
                 try
                 {
-                    await session.SplitDocumentAsync( "one.xhtml", source, inside, "one-2.xhtml" ).ConfigureAwait(false);
+                    await session.SplitDocumentAsync( "one.xhtml", source, inside, "one-2.xhtml" ).ConfigureAwait( false );
                 }
                 catch ( InvalidDataException )
                 {
@@ -202,7 +202,7 @@ internal sealed partial class CoreSuite
 
                 Check( refused && session.Project.After!.GetDocumentSource( "one.xhtml" ) == source && !session.CanUndo, "A split inside paragraph text was not refused" );
                 var boundary = source.IndexOf( "<p id='second'>", StringComparison.Ordinal );
-                var created = await session.SplitDocumentAsync( "one.xhtml", source, boundary, "one-2.xhtml" ).ConfigureAwait(false);
+                var created = await session.SplitDocumentAsync( "one.xhtml", source, boundary, "one-2.xhtml" ).ConfigureAwait( false );
                 book = session.Project.After!;
                 var first = book.GetDocumentSource( "one.xhtml" );
                 var second = book.GetDocumentSource( created );
@@ -213,6 +213,6 @@ internal sealed partial class CoreSuite
                     $"The halves or their note links were wrong: {first} / {second}" );
                 var other = book.GetDocumentSource( "two.xhtml" );
                 Check( other.Contains( "href='one-2.xhtml#second'", StringComparison.Ordinal ) && other.Contains( "href='one.xhtml#r'", StringComparison.Ordinal ), "A link to a moved ID was not repointed: " + other );
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
     }
 }

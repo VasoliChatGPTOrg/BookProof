@@ -108,7 +108,7 @@ public sealed partial class ReviewProject
             }
 
             var stream = archive.CreateEntry( name, compression ).Open();
-            await using var stream1 = stream.ConfigureAwait(false);
+            await using var stream1 = stream.ConfigureAwait( false );
             await stream.WriteAsync( data, cancellationToken ).ConfigureAwait( false );
         }
 
@@ -191,7 +191,7 @@ public sealed partial class ReviewProject
 
             _consumed.Add( name );
             var stream = entry.Open();
-            await using var stream1 = stream.ConfigureAwait(false);
+            await using var stream1 = stream.ConfigureAwait( false );
             using var memory = new MemoryStream();
             await stream.CopyToAsync( memory, cancellationToken ).ConfigureAwait( false );
             return memory.ToArray();

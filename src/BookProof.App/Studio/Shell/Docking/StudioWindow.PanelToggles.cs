@@ -74,11 +74,11 @@ public sealed partial class StudioWindow
             return;
         if ( PanelVisible( pane ) )
         {
-            await ChangeToolDockAsync( "hide", pane ).ConfigureAwait(false);
+            await ChangeToolDockAsync( "hide", pane );
         }
         else
         {
-            await FocusToolAsync( pane ).ConfigureAwait(false);
+            await FocusToolAsync( pane );
         }
 
         UpdatePanelToggles();

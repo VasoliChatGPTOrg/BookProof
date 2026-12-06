@@ -13,8 +13,8 @@ internal sealed partial class CoreSuite
                 {
                     var project = new ReviewProject
                     {
-                        Before = await Sample( "original.html" ).ConfigureAwait(false),
-                        After = await Sample( "revision.epub" ).ConfigureAwait(false)
+                        Before = await Sample( "original.html" ).ConfigureAwait( false ),
+                        After = await Sample( "revision.epub" ).ConfigureAwait( false )
                     };
                     var committed = project.After.Resources.ToDictionary( pair => pair.Key, pair => pair.Value.ToArray() );
                     var session = new EditingSession( project );
@@ -29,7 +29,7 @@ internal sealed partial class CoreSuite
                     RecoveryVersion? first = null;
                     for ( var write = 0; write < RecoverySession.RetainedVersions + 2; write ++ )
                     {
-                        var written = await recording.SaveAsync( session, projectPath ).ConfigureAwait(false);
+                        var written = await recording.SaveAsync( session, projectPath ).ConfigureAwait( false );
                         first ??= written;
                     }
 
@@ -44,7 +44,7 @@ internal sealed partial class CoreSuite
                     Check( versions.All( version => version.Directory != first!.Directory ), "The oldest version was retained beyond the limit" );
                     Check( versions[ 0 ] is { Drafts: 2, InvalidDrafts: 1 } && versions[ 0 ].ProjectPath == projectPath && versions[ 0 ].RevisionName == project.After.Name );
 
-                    var recovered = await RecoverySession.LoadAsync( versions[ 0 ] ).ConfigureAwait(false);
+                    var recovered = await RecoverySession.LoadAsync( versions[ 0 ] ).ConfigureAwait( false );
                     Check( recovered.ProjectPath == projectPath && recovered.Drafts.Count == 2
                                                                 && recovered.Drafts.Any( draft => draft is { Side: BookSide.Revision, Path: "book.xhtml" } && draft.Source == valid )
                                                                 && recovered.Drafts.Any( draft => draft is { Side: BookSide.Revision, Path: "nav.xhtml", Source: "<invalid" } ),
@@ -56,7 +56,7 @@ internal sealed partial class CoreSuite
                     Check( RecoverySession.FindAbandoned( root ).Count == 0 && !Directory.EnumerateDirectories( root ).Any(), "Discarded versions remained" );
                     using ( var closing = RecoverySession.Start( root ) )
                     {
-                        await closing.SaveAsync( session, null ).ConfigureAwait(false);
+                        await closing.SaveAsync( session, null ).ConfigureAwait( false );
                     }
 
                     Check( RecoverySession.FindAbandoned( root ).Count == 0 && !Directory.EnumerateDirectories( root ).Any(), "A normally closed workspace left recovery versions" );
@@ -68,6 +68,6 @@ internal sealed partial class CoreSuite
                         Directory.Delete( root, true );
                     }
                 }
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
     }
 }

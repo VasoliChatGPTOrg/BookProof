@@ -10,16 +10,16 @@ public sealed partial class StudioWindow
         var targets = LinkTargets.Capture( Session );
         var path = input.Source.Buffer.Path;
         var request = await Task.Run( () => new LinkDialogRequest(
-                SourceLinks.Describe( input.Source.Text, input.Range.Anchor, input.Range.Active, work.Token ),
-                targets.Suggestions( path, work.Token ),
-                profile.AllowedElements.Contains( HtmlTags.Anchor ) && profile.AllowedAttributes.Contains( MarkupAttributes.Href ) ),
-            work.Token ).ConfigureAwait(false);
+            SourceLinks.Describe( input.Source.Text, input.Range.Anchor, input.Range.Active, work.Token ),
+            targets.Suggestions( path, work.Token ),
+            profile.AllowedElements.Contains( HtmlTags.Anchor ) && profile.AllowedAttributes.Contains( MarkupAttributes.Href ) ),
+            work.Token );
         if ( !Current() )
             return;
-        var choice = await Dialogs.LinkAsync( this, request ).ConfigureAwait(false);
+        var choice = await Dialogs.LinkAsync( this, request );
         if ( choice is null )
             return;
-        await ApplyLinkAsync( input, choice, profile, targets, UiText.LinkUpdatedDraft, Current ).ConfigureAwait(false);
+        await ApplyLinkAsync( input, choice, profile, targets, UiText.LinkUpdatedDraft, Current );
         return;
 
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
@@ -41,10 +41,10 @@ public sealed partial class StudioWindow
 
         var targets = LinkTargets.Capture( Session );
         var path = input.Source.Buffer.Path;
-        var choices = await Task.Run( () => targets.CrossReferences( path, work.Token ), work.Token ).ConfigureAwait(false);
-        if ( !Current() || await Dialogs.CrossReferenceAsync( this, choices ).ConfigureAwait(false) is not { } href )
+        var choices = await Task.Run( () => targets.CrossReferences( path, work.Token ), work.Token );
+        if ( !Current() || await Dialogs.CrossReferenceAsync( this, choices ) is not { } href )
             return;
-        await ApplyLinkAsync( input, new( href ), context.Profile, targets, UiText.Format( UiText.CrossReferenceInserted, href ), Current ).ConfigureAwait(false);
+        await ApplyLinkAsync( input, new( href ), context.Profile, targets, UiText.Format( UiText.CrossReferenceInserted, href ), Current );
         return;
 
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
@@ -60,7 +60,7 @@ public sealed partial class StudioWindow
         }
 
         var path = input.Source.Buffer.Path;
-        await TransformContentAsync( input, ( source, anchor, active, ct ) => SourceLinks.Apply( source, anchor, active, edit, profile, targets, path, ct ), status, current ).ConfigureAwait(false);
+        await TransformContentAsync( input, ( source, anchor, active, ct ) => SourceLinks.Apply( source, anchor, active, edit, profile, targets, path, ct ), status, current );
     }
 
     private void RegisterLinkCommands()

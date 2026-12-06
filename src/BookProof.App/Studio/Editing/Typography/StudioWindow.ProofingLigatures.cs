@@ -23,12 +23,12 @@ public sealed partial class StudioWindow
         var request = CaptureProofingScope();
         var language = request.Book.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value;
         var previews = await Task.Run( () => request.Sources.ToDictionary( item => item.Path,
-                item => SourceTextTransform.PreviewProofingLigatures( item.Text, item.Anchor, item.Active, language, work.Token ),
-                StringComparer.Ordinal ),
-            work.Token ).ConfigureAwait(false);
+            item => SourceTextTransform.PreviewProofingLigatures( item.Text, item.Anchor, item.Active, language, work.Token ),
+            StringComparer.Ordinal ),
+            work.Token );
         if ( !Current() )
             return;
-        var accepted = await new ScopedLigaturesDialog( request.Label, previews ).ShowDialog<SourceFileTransformation[]?>( this ).ConfigureAwait(false);
+        var accepted = await new ScopedLigaturesDialog( request.Label, previews ).ShowDialog<SourceFileTransformation[]?>( this );
         if ( accepted is not { Length: > 0 } )
             return;
         if ( !Current() )
@@ -36,8 +36,8 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.TypographyContextChanged;
             return;
         }
-        await request.Session.ApplySourceTransformationsAsync( accepted, work.Token ).ConfigureAwait(false);
-        await RefreshLiveAsync( false ).ConfigureAwait(false);
+        await request.Session.ApplySourceTransformationsAsync( accepted, work.Token );
+        await RefreshLiveAsync( false );
         GlobalStatus.Text = UiText.Format( UiText.TypographyApplied, accepted.Sum( file => file.Stages.Sum( preview => preview.Changes.Count ) ) );
         return;
 

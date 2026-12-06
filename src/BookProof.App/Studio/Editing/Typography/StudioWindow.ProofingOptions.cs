@@ -26,7 +26,7 @@ public sealed partial class StudioWindow
         var session = Session;
         var version = session.ChangeVersion;
         var current = State.Proofing;
-        var answer = await new ProofingSettingsDialog( current ).ShowDialog<ProofingSettings?>( this ).ConfigureAwait(false);
+        var answer = await new ProofingSettingsDialog( current ).ShowDialog<ProofingSettings?>( this );
         if ( answer is null || answer == current )
             return;
         if ( _closed || !ReferenceEquals( session, Session ) || version != session.ChangeVersion || State.Proofing != current )

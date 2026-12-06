@@ -74,7 +74,7 @@ internal sealed class PdfPageCache : IDisposable
         {
             var rendering = RenderInSlotAsync( source, page, cancellationToken );
             _ = rendering.ContinueWith( ObserveAbandonedFailure, CancellationToken.None, TaskContinuationOptions.OnlyOnFaulted | TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default );
-            var png = await rendering.WaitAsync( cancellationToken ).ConfigureAwait(false);
+            var png = await rendering.WaitAsync( cancellationToken );
             if ( !_disposed && epoch == _epoch && source == _source && png.LongLength <= _maxBytes )
             {
                 while ( _cache.Count >= _maxPages || CachedBytes + png.LongLength > _maxBytes )
@@ -109,8 +109,8 @@ internal sealed class PdfPageCache : IDisposable
     /// <summary>Holds a worker slot until the native render really ends, even when its caller stopped waiting.</summary>
     private async Task<byte[]> RenderInSlotAsync( ImmutableArray<byte> source, int page, CancellationToken cancellationToken )
     {
-        using var worker = await _workers.EnterAsync( cancellationToken ).ConfigureAwait(false);
-        return await Task.Run( () => _render( source, page ), cancellationToken ).ConfigureAwait(false);
+        using var worker = await _workers.EnterAsync( cancellationToken );
+        return await Task.Run( () => _render( source, page ), cancellationToken );
     }
 
     /// <summary>Observes the failure of a render whose caller stopped waiting for it.</summary>

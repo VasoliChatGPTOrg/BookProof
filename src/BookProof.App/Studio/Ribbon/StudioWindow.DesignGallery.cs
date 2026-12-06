@@ -30,7 +30,7 @@ public sealed partial class StudioWindow
         {
             var design = CurrentBookDesign();
             var dialog = new RibbonNoticeDialog( UiText.PreviewBookDesign, BookThemes.DisplayName( design ), DesignDefinitionDialog.PageSample( design, false ) );
-            await dialog.ShowDialog( this ).ConfigureAwait(false);
+            await dialog.ShowDialog( this );
         },
             RevisionUnavailable );
     }
@@ -41,18 +41,18 @@ public sealed partial class StudioWindow
         var definition = DesignCatalog().FirstOrDefault( theme => theme.Id == id );
         if ( definition is null )
             return;
-        await Session.ChangeBookThemeAsync( new( operation, definition ) ).ConfigureAwait(false);
+        await Session.ChangeBookThemeAsync( new( operation, definition ) );
         _candidateDesign = operation == BookThemeOperation.Delete ? null : id;
-        await CompleteStyleManagementAsync( context, operation == BookThemeOperation.Delete ? UiText.BookThemeDeleted : UiText.BookThemeApplied ).ConfigureAwait(false);
+        await CompleteStyleManagementAsync( context, operation == BookThemeOperation.Delete ? UiText.BookThemeDeleted : UiText.BookThemeApplied );
     }
 
     /// <summary>Restores the stylesheets the book had before its first design; text edits made since then stay, and Undo brings the design back.</summary>
     private async Task RestoreOriginalDesignAsync()
     {
         var context = CaptureStyleManagement();
-        await Session.RestoreOriginalDesignAsync().ConfigureAwait(false);
+        await Session.RestoreOriginalDesignAsync();
         _candidateDesign = null;
-        await CompleteStyleManagementAsync( context, UiText.OriginalBookDesignRestored ).ConfigureAwait(false);
+        await CompleteStyleManagementAsync( context, UiText.OriginalBookDesignRestored );
     }
 
     /// <summary>
@@ -62,14 +62,14 @@ public sealed partial class StudioWindow
     private async Task ExportBookDesignAsync()
     {
         var design = CurrentBookDesign();
-        if ( await SaveLivePathAsync( FilePatterns.BookDesignFileName( BookThemes.DisplayName( design ) ), FilePatterns.BookDesignPattern ).ConfigureAwait(false) is not { } path )
+        if ( await SaveLivePathAsync( FilePatterns.BookDesignFileName( BookThemes.DisplayName( design ) ), FilePatterns.BookDesignPattern ) is not { } path )
             return;
         await WriteFileAsync( FileWrite.StyleLibrary,
             async () =>
             {
-                await Storage.WriteBookDesignAsync( design, null, path, ProtectedFileInputs() ).ConfigureAwait(false);
+                await Storage.WriteBookDesignAsync( design, null, path, ProtectedFileInputs() );
                 GlobalStatus.Text = UiText.Format( UiText.BookDesignExported, BookThemes.DisplayName( design ), Path.GetFileName( path ) );
-            } ).ConfigureAwait(false);
+            } );
     }
 
     /// <summary>
@@ -79,16 +79,16 @@ public sealed partial class StudioWindow
     private async Task ImportBookDesignAsync()
     {
         var context = CaptureStyleManagement();
-        if ( await PickLiveAsync( UiText.RibbonImportBookDesign, [ FilePatterns.BookDesignPattern ] ).ConfigureAwait(false) is not { } path )
+        if ( await PickLiveAsync( UiText.RibbonImportBookDesign, [ FilePatterns.BookDesignPattern ] ) is not { } path )
             return;
-        var bytes = await Storage.ReadResourceAsync( path, CancellationToken.None ).ConfigureAwait(false);
+        var bytes = await Storage.ReadResourceAsync( path, CancellationToken.None );
         var ( design, palette ) = BookDesignFile.Parse( System.Text.Encoding.UTF8.GetString( bytes.AsSpan() ) );
         var import = BookDesignFile.PreviewImport( context.Book, design, palette );
-        if ( !await Dialogs.ImportBookDesignAsync( this, import ).ConfigureAwait(false) || !StyleManagementCurrent( context ) )
+        if ( !await Dialogs.ImportBookDesignAsync( this, import ) || !StyleManagementCurrent( context ) )
             return;
-        await Session.ChangeBookThemeAsync( new( BookThemeOperation.Save, import.Design ) ).ConfigureAwait(false);
+        await Session.ChangeBookThemeAsync( new( BookThemeOperation.Save, import.Design ) );
         _candidateDesign = import.Design.Id;
-        await CompleteStyleManagementAsync( context, UiText.Format( UiText.BookDesignImported, import.Design.Name ) ).ConfigureAwait(false);
+        await CompleteStyleManagementAsync( context, UiText.Format( UiText.BookDesignImported, import.Design.Name ) );
     }
 
     /// <summary>Renames the selected saved design in one undoable step; its identity, styles, applied state and the book's palette stay.</summary>
@@ -96,11 +96,11 @@ public sealed partial class StudioWindow
     {
         var context = CaptureStyleManagement();
         var design = CurrentBookDesign();
-        if ( await Dialogs.RenameBookDesignAsync( this, design ).ConfigureAwait(false) is not { } name || !StyleManagementCurrent( context ) )
+        if ( await Dialogs.RenameBookDesignAsync( this, design ) is not { } name || !StyleManagementCurrent( context ) )
             return;
-        await Session.ChangeBookThemeAsync( new( BookThemeOperation.Save, BookThemes.Rename( design, name ) ) ).ConfigureAwait(false);
+        await Session.ChangeBookThemeAsync( new( BookThemeOperation.Save, BookThemes.Rename( design, name ) ) );
         _candidateDesign = design.Id;
-        await CompleteStyleManagementAsync( context, UiText.Format( UiText.BookDesignRenamed, name.Trim() ) ).ConfigureAwait(false);
+        await CompleteStyleManagementAsync( context, UiText.Format( UiText.BookDesignRenamed, name.Trim() ) );
     }
 
     private async Task EditDesignDefinitionAsync( string command )
@@ -110,11 +110,11 @@ public sealed partial class StudioWindow
         var create = command == "new-book-design" || command == "duplicate-book-design" || BookThemes.IsPreset( selected );
         var initial = command == "new-book-design" ? BookThemes.Capture( context.Book, UiText.NewBookTheme )
             : create ? BookThemes.Duplicate( selected, UiText.Format( UiText.NamedStyleCopy, BookThemes.DisplayName( selected ) ) ) : selected;
-        var result = await Dialogs.DesignDefinitionAsync( this, initial, create ).ConfigureAwait(false);
+        var result = await Dialogs.DesignDefinitionAsync( this, initial, create );
         if ( result is null || !StyleManagementCurrent( context ) )
             return;
-        await Session.ChangeBookThemeAsync( new( BookThemeOperation.Save, result ) ).ConfigureAwait(false);
+        await Session.ChangeBookThemeAsync( new( BookThemeOperation.Save, result ) );
         _candidateDesign = result.Id;
-        await CompleteStyleManagementAsync( context, UiText.BookThemeSaved ).ConfigureAwait(false);
+        await CompleteStyleManagementAsync( context, UiText.BookThemeSaved );
     }
 }

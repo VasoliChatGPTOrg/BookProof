@@ -385,7 +385,7 @@ public sealed partial class StudioWindow
                 waiting?.Invoke();
             }
 
-            var map = await build.WaitAsync( ct ).ConfigureAwait(false);
+            var map = await build.WaitAsync( ct );
             if ( ReferenceEquals( build, _navigationMapBuild ) )
                 return map;
         }
@@ -443,7 +443,7 @@ public sealed partial class StudioWindow
                 _syncWaiting = true;
                 try
                 {
-                    await Task.Delay( Options.Timing.SynchronizationMilliseconds, ct ).ConfigureAwait(false);
+                    await Task.Delay( Options.Timing.SynchronizationMilliseconds, ct );
                 }
                 finally
                 {
@@ -481,7 +481,7 @@ public sealed partial class StudioWindow
                 SetSyncResult( UiText.ActiveSourceDraftIsInvalidFixItBeforeAligning, manual );
                 return;
             }
-            var map = await GetNavigationMapAsync( ct, () => SetSyncResult( UiText.SyncPreparing, manual ) ).ConfigureAwait(false);
+            var map = await GetNavigationMapAsync( ct, () => SetSyncResult( UiText.SyncPreparing, manual ) );
             ct.ThrowIfCancellationRequested();
             if ( !operation.IsCurrent || ActiveSyncPane != leader || group != ( State.EffectiveSyncGroup & VisibleSyncPanes ) )
                 return;
@@ -497,11 +497,11 @@ public sealed partial class StudioWindow
                 }
                 else
                 {
-                    await RenderLivePdfAsync().ConfigureAwait(false);
+                    await RenderLivePdfAsync();
                 }
             }
 
-            await Task.WhenAll( motions ).WaitAsync( ct ).ConfigureAwait(false);
+            await Task.WhenAll( motions ).WaitAsync( ct );
             if ( ct.IsCancellationRequested || !operation.IsCurrent )
                 return;
             SetSyncResult( messages.Count == 0 ? UiText.SelectedSourcesAlignedPDFLinkageUsesPageAnchors : string.Join( " · ", messages ), manual );

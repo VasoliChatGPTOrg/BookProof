@@ -44,7 +44,7 @@ internal sealed partial class CoreSuite
                     && empty.Go( PrintPreviewView.Default, 7 ) == PrintPreviewView.Default,
                     "A layout without pages offers something to show or somewhere to go" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #446 ("page/sheet side navigation", "booklet preserved on view change", "long books"): stepping moves by
         // group and stops at either end; the view stands on a page and on the side that carries it, so changing surface
@@ -121,7 +121,7 @@ internal sealed partial class CoreSuite
                        && longBook.UnitCount( PrintPreviewSurface.Sheets ) == longBook.Sheets.Sides.Length,
                     "A long book lost a page in its spreads, on its sides or on the way through: " + steps );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #446 ("range and zoom/actual size with calibrated limitations", "narrow widths", "no clipping"): fitting
         // shows the whole content inside the viewport within the limits; actual size is the paper's size on a display that
@@ -143,9 +143,9 @@ internal sealed partial class CoreSuite
                 Check( 419.53 * pixels <= 333 && 595.28 * pixels <= 517 && 419.53 * PrintPreviewScale.PixelsPerPointAt( percent + 0.2m ) > 333, "A fitted page is clipped by its viewport or smaller than it needs to be: " + percent );
 
                 Check( PrintPreviewScale.Percent( fit with
-                    {
-                        Zoom = PrintPreviewZoom.ActualSize
-                    }, 300, 600, 10, 10 ) == 100 && Near( PrintPreviewScale.PixelsPerPointAt( 100 ), 96.0 / 72 ) && Near( PrintPreviewScale.PixelsPerPointAt( 150 ), 2 ) && Near( PrintPreviewScale.PixelsPerPointAt( 100, 1.5 ), 2 ),
+                {
+                    Zoom = PrintPreviewZoom.ActualSize
+                }, 300, 600, 10, 10 ) == 100 && Near( PrintPreviewScale.PixelsPerPointAt( 100 ), 96.0 / 72 ) && Near( PrintPreviewScale.PixelsPerPointAt( 150 ), 2 ) && Near( PrintPreviewScale.PixelsPerPointAt( 100, 1.5 ), 2 ),
                     "Actual size is not 96 pixels to the inch times the calibration" );
                 Check( PrintPreviewScale.Percent( Custom( 250 ), 300, 600, 10, 10 ) == 250 && PrintPreviewScale.Percent( Custom( 5000 ), 300, 600, 10, 10 ) == 800 && PrintPreviewScale.Percent( Custom( 1 ), 300, 600, 10, 10 ) == 10,
                     "A stated percentage was not used or left the limits" );
@@ -161,7 +161,7 @@ internal sealed partial class CoreSuite
                     Zoom = PrintPreviewZoom.Custom,
                     ZoomPercent = stated
                 };
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #446 ("trim/media/bleed/hard margins and guides separate, warnings on impossible layout, no clipping";
         // #416 "trim/bleed/safe areas separately", "no silent clamping"): each guide is its own box worked out from the
@@ -201,7 +201,7 @@ internal sealed partial class CoreSuite
                 var tiny = PrintImpositionPlan.Create( 1, 20_000, 20_000, new( PrintImpositionKind.Sequential, 0, PrintSheetDuplex.Off, 50_000, 50_000, 30_000, 0, 0, false ) );
                 Check( PrintPreviewGuides.ForSide( tiny, 0, 20_000, 20_000 ).Problems.SequenceEqual( [ PrintGuideProblem.PrintableAreaIsEmpty ] ), "Hard margins that leave no printable area were not reported" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #446 ("Use same immutable paginated and imposed artifacts for preview/output"; "Preserve ... canonical
         // EPUB"): the print is made from an immutable snapshot of the Revision as it reads with its valid drafts, and
@@ -209,24 +209,24 @@ internal sealed partial class CoreSuite
         await Test( "The Revision snapshot for output reads valid drafts, leaves the book, drafts and history untouched, and refuses an invalid draft",
             async () =>
             {
-                var session = await CssSession().ConfigureAwait(false);
+                var session = await CssSession().ConfigureAwait( false );
                 var before = BookSnapshots( session );
-                Check( Source( await session.CaptureRevisionWithDraftsAsync().ConfigureAwait(false), "a.xhtml" ).Contains( "Alpha", StringComparison.Ordinal ), "The snapshot of a Revision without drafts is not the Revision" );
+                Check( Source( await session.CaptureRevisionWithDraftsAsync().ConfigureAwait( false ), "a.xhtml" ).Contains( "Alpha", StringComparison.Ordinal ), "The snapshot of a Revision without drafts is not the Revision" );
 
                 var buffer = session.Open( BookSide.Revision, "a.xhtml" );
                 buffer.Update( buffer.Draft.Replace( "Alpha", "Omega", StringComparison.Ordinal ) );
                 var version = session.ChangeVersion;
-                var drafted = Source( await session.CaptureRevisionWithDraftsAsync().ConfigureAwait(false), "a.xhtml" );
+                var drafted = Source( await session.CaptureRevisionWithDraftsAsync().ConfigureAwait( false ), "a.xhtml" );
                 Check( drafted.Contains( "Omega", StringComparison.Ordinal ) && !drafted.Contains( "Alpha", StringComparison.Ordinal ), "The snapshot does not read the draft: " + drafted );
                 Check( SameBooks( session, before.Original, before.Revision ) && buffer.Modified && session.ChangeVersion == version && !session.CanUndo, "Taking the snapshot changed the book, the draft or the history" );
 
                 buffer.Update( "<html" );
-                Check( ( await TransformRefusal( () => session.CaptureRevisionWithDraftsAsync() ).ConfigureAwait(false) ).Length > 0 && SameBooks( session, before.Original, before.Revision ), "An invalid draft was staged into the snapshot" );
-                Check( await TransformRefusal( () => new EditingSession( new ReviewProject() ).CaptureRevisionWithDraftsAsync() ).ConfigureAwait(false) == ErrorText.OpenARevisionEPUBFirst, "A snapshot was taken without a Revision" );
+                Check( ( await TransformRefusal( () => session.CaptureRevisionWithDraftsAsync() ).ConfigureAwait( false ) ).Length > 0 && SameBooks( session, before.Original, before.Revision ), "An invalid draft was staged into the snapshot" );
+                Check( await TransformRefusal( () => new EditingSession( new ReviewProject() ).CaptureRevisionWithDraftsAsync() ).ConfigureAwait( false ) == ErrorText.OpenARevisionEPUBFirst, "A snapshot was taken without a Revision" );
                 return;
 
                 static string Source( BookSnapshot snapshot, string path ) => snapshot.TryGetResource( path, out var bytes ) ? Encoding.UTF8.GetString( bytes.AsSpan() ) : "";
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
 
         // Issue #418 ("Output preflight, cancel/progress, atomic safe save, no source changes"): the PDF and the report of a
         // print are written whole under their own extension and never over a file the project reads; an empty print, a
@@ -239,23 +239,23 @@ internal sealed partial class CoreSuite
                 {
                     var pdf = Path.Combine( folder, "book.pdf" );
                     ImmutableArray<byte> bytes = [ .. Encoding.ASCII.GetBytes( "%PDF-1.7 test" ) ];
-                    await PrintOutputFiles.WritePdfAsync( bytes, pdf, [ null ] ).ConfigureAwait(false);
-                    Check( ( await File.ReadAllBytesAsync( pdf ).ConfigureAwait(false) ).SequenceEqual( bytes ) && Directory.GetFiles( folder ).Length == 1, "The PDF was not written whole, or a temporary file stayed" );
+                    await PrintOutputFiles.WritePdfAsync( bytes, pdf, [ null ] ).ConfigureAwait( false );
+                    Check( ( await File.ReadAllBytesAsync( pdf ).ConfigureAwait( false ) ).SequenceEqual( bytes ) && Directory.GetFiles( folder ).Length == 1, "The PDF was not written whole, or a temporary file stayed" );
 
                     var refusals = new[]
                     {
-                        await OutputRefusal( () => PrintOutputFiles.WritePdfAsync( [], pdf, [] ) ).ConfigureAwait(false),
-                        await OutputRefusal( () => PrintOutputFiles.WritePdfAsync( [ 1, 2 ], pdf, [ pdf ] ) ).ConfigureAwait(false),
-                        await OutputRefusal( () => PrintOutputFiles.WritePdfAsync( [ 1, 2 ], Path.Combine( folder, "book.epub" ), [] ) ).ConfigureAwait(false),
-                        await OutputRefusal( () => PrintOutputFiles.WriteReportAsync( "report", pdf, [] ) ).ConfigureAwait(false)
+                        await OutputRefusal( () => PrintOutputFiles.WritePdfAsync( [], pdf, [] ) ).ConfigureAwait( false ),
+                        await OutputRefusal( () => PrintOutputFiles.WritePdfAsync( [ 1, 2 ], pdf, [ pdf ] ) ).ConfigureAwait( false ),
+                        await OutputRefusal( () => PrintOutputFiles.WritePdfAsync( [ 1, 2 ], Path.Combine( folder, "book.epub" ), [] ) ).ConfigureAwait( false ),
+                        await OutputRefusal( () => PrintOutputFiles.WriteReportAsync( "report", pdf, [] ) ).ConfigureAwait( false )
                     };
                     Check( refusals.SequenceEqual( [ ErrorText.ThePrintHasNothingToWrite, ErrorText.ThePrintPdfMustUseADifferentPath, ErrorText.ChoosePrintPdfDestination, ErrorText.ChoosePrintReportDestination ] ),
                         "A refused output did not say why: " + string.Join( " | ", refusals ) );
-                    Check( ( await File.ReadAllBytesAsync( pdf ).ConfigureAwait(false) ).SequenceEqual( bytes ) && Directory.GetFiles( folder ).Length == 1, "A refused output changed the destination or left a file" );
+                    Check( ( await File.ReadAllBytesAsync( pdf ).ConfigureAwait( false ) ).SequenceEqual( bytes ) && Directory.GetFiles( folder ).Length == 1, "A refused output changed the destination or left a file" );
 
                     var report = Path.Combine( folder, "report.txt" );
-                    await PrintOutputFiles.WriteReportAsync( "first\nsecond", report, [ pdf ] ).ConfigureAwait(false);
-                    Check( await File.ReadAllTextAsync( report ).ConfigureAwait(false) == "first\nsecond", "The report was not written as given" );
+                    await PrintOutputFiles.WriteReportAsync( "first\nsecond", report, [ pdf ] ).ConfigureAwait( false );
+                    Check( await File.ReadAllTextAsync( report ).ConfigureAwait( false ) == "first\nsecond", "The report was not written as given" );
                 }
                 finally
                 {
@@ -269,7 +269,7 @@ internal sealed partial class CoreSuite
                 {
                     try
                     {
-                        await write().ConfigureAwait(false);
+                        await write().ConfigureAwait( false );
                         return "";
                     }
                     catch ( Exception refused ) when ( refused is BookOperationRefusedException or InvalidDataException )
@@ -277,6 +277,6 @@ internal sealed partial class CoreSuite
                         return refused.Message;
                     }
                 }
-            } ).ConfigureAwait(false);
+            } ).ConfigureAwait( false );
     }
 }

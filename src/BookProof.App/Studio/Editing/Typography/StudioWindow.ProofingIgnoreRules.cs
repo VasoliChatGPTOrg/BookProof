@@ -16,7 +16,7 @@ public sealed partial class StudioWindow
         var message = UiText.Format( UiText.ProofingIgnoreAllConfirmation, text, issue.Language ?? UiText.NotSpecified, request.Label );
         var dialog = new ConfirmationDialog( "StudioIgnoreMatchingProofingIssues", "studio-confirm-changes-dialog", UiText.RibbonIgnoreAll,
             message, ( UiText.RibbonIgnoreAll, ConfirmationChoice.Discard ) );
-        if ( await dialog.ShowDialog<ConfirmationChoice>( this ).ConfigureAwait(false) != ConfirmationChoice.Discard )
+        if ( await dialog.ShowDialog<ConfirmationChoice>( this ) != ConfirmationChoice.Discard )
             return;
         if ( !ReferenceEquals( queue, CurrentProofingQueue ) || _activeProofingIssue != issue )
         {
