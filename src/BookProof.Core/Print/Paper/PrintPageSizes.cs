@@ -21,6 +21,7 @@ public static class PrintPageSizes
     public static ImmutableArray<string> SettingKeys { get; } = [ PaperKey, OrientationKey, OutputDeviceKey, SheetKey ];
 
     /// <summary>The trim size of each page.</summary>
+    /// <param name="profile">The print profile whose paper, orientation and output device settings are read.</param>
     /// <param name="documentPaper">The paper the book's CSS states, if any, as a catalog identifier or custom size.</param>
     /// <param name="documentOrientation">The orientation the book's CSS states, if any.</param>
     public static PrintPageSize Trim( PrintProfile profile, string? documentPaper = null, string? documentOrientation = null )
