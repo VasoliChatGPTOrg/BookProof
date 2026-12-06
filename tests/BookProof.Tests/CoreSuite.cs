@@ -192,11 +192,31 @@ internal sealed partial class CoreSuite
 
     private static string XhtmlSource( string body ) => "<html xmlns='http://www.w3.org/1999/xhtml'><head><title></title></head><body>" + body + "</body></html>";
 
+    // Shared by the font class and structural source command tests: one owner for the ordinal offset of a text in a
+    // source, required by the duplicate-code gate (scripts/check_clones.py);
+    // owner request 2026-12-06 to refactor instead of extending the test clone list.
+    private static int OffsetOf( string source, string text ) => source.IndexOf( text, StringComparison.Ordinal );
+
+    // Shared by the source comparison and split comparison tests: one owner for checking which files a source comparison
+    // lists as before/after pairs, with the listed paths appended to the test's own failure message. Same gate and owner
+    // request as above.
+    private static void CheckComparedFiles( IEnumerable<SourceFileComparison> files, ( string? Before, string? After )[] expected, string message ) =>
+        Check( files.Select( file => ( file.BeforePath, file.AfterPath ) ).SequenceEqual( expected ),
+            message + string.Join( ", ", files.Select( file => file.Path ) ) );
+
     private static async Task<EditingSession> SourceSession()
     {
         var book = await Sample( "revision.epub" );
         await book.ReplaceDocumentSourceAsync( "book.xhtml", XhtmlSource( "<p id='target'>Alpha</p>" ) );
         book.Resources[ "chapters/next.xhtml" ] = [ .. Encoding.UTF8.GetBytes( XhtmlSource( "<p id='other'>Other</p>" ) ) ];
+        return RevisionSession( book );
+    }
+
+    // Shared by SourceSession and the draft and replacement preview tests: one owner for an editing session whose only
+    // book is the given revision, required by the duplicate-code gate (scripts/check_clones.py);
+    // owner request 2026-12-06 to refactor instead of extending the test clone list.
+    private static EditingSession RevisionSession( Book book )
+    {
         var session = new EditingSession();
         session.SetBook( BookSide.Revision, book );
         return session;

@@ -61,7 +61,7 @@ internal sealed partial class GuiSuite
             Check( studio.State.ActiveWorkspace == WorkspaceKind.Review && studio.State.Surfaces.ContainsKey( WorkspaceKind.Styles ),
                 "The open workspace or another workspace's state did not survive reopening the project" );
             return;
-            TabItem Tab( StudioRibbonTab kind ) => studio.Ribbon.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, kind ) );
+            TabItem Tab( StudioRibbonTab kind ) => RibbonTab( studio, kind );
             bool Kept() => buffer.Draft == draft && buffer is { Modified: true, CanUndo: true } && Preserved( studio.Session.Project.After!, revision );
         } );
 
@@ -94,7 +94,7 @@ internal sealed partial class GuiSuite
             Check( empty.State.ActiveWorkspace != WorkspaceKind.Review, "A workspace opened without its sources" );
             empty.CloseTestSession();
             return;
-            TabItem Tab( StudioRibbonTab kind ) => studio.Ribbon.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, kind ) );
+            TabItem Tab( StudioRibbonTab kind ) => RibbonTab( studio, kind );
         } );
     }
 }

@@ -309,9 +309,7 @@ internal sealed partial class GuiSuite
             var other = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             studio.Session.UpdateDraft( other, "<invalid" );
             var draft = buffer.Draft;
-            var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-            editor.Select( 12, 4 );
-            editor.TextArea.Focus();
+            var editor = SelectRevisionCode( studio, "book.xhtml", 12, 4 );
             var scope = studio.State.Scope;
             var flow = studio.State.Flow;
             Check( Option( "ignore-whitespace" ).IsChecked && Option( "ignore-soft-hyphens" ).IsChecked && !Option( "include-hidden" ).IsChecked && Option( "ignore-soft-hyphens" ).ToggleType == MenuItemToggleType.CheckBox );
@@ -456,8 +454,7 @@ internal sealed partial class GuiSuite
             studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
             Pump( studio.RefreshLiveAsync( false ) );
             Check( ShownResource( Label( BookSide.Revision, "File" ) ) == "second.xhtml" && ShownResource( Label( BookSide.Original, "File" ) ) == "book.xhtml" );
-            var buffer = studio.Session.Open( BookSide.Revision, "second.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- roles retain draft -->" );
+            var buffer = AppendToDraft( studio, "second.xhtml", "<!-- roles retain draft -->" );
             var draft = buffer.Draft;
             studio.PdfRenderer = new PdfPageCache( studio.Options.Pdf, ( _, page ) => PdfPng( 80 + page ) );
             var bytes = SampleBytes( "source.pdf" );
@@ -663,8 +660,7 @@ internal sealed partial class GuiSuite
             var studio = OpenStudio( "edit" );
             var book = NavigationBook();
             Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- keep draft -->" );
+            var buffer = AppendToDraft( studio, "book.xhtml", "<!-- keep draft -->" );
             var draft = buffer.Draft;
             var bytes = Snapshot( book );
             var style = BookStyles.Defaults[ 0 ] with
@@ -695,22 +691,20 @@ internal sealed partial class GuiSuite
                 dialog.UpdateLayout();
                 color.Text = "#203040";
                 Dispatcher.UIThread.RunJobs();
-                Check( dialog.Candidate!.Css == expected && Brush( preview.Foreground ) == Avalonia.Media.Color.Parse( "#203040" ) && Brush( preview.Background ) == Avalonia.Media.Color.Parse( "#f4ecd8" ) );
-                Check( Brush( paper.Background ) == Brush( ( Avalonia.Media.IBrush ) studio.FindResource( "Studio.Document.LightPaper" )! ) && Brush( paper.BorderBrush ) == Brush( ( Avalonia.Media.IBrush ) studio.FindResource( "Studio.Document.LightEdge" )! ) );
-                Check( Brush( apply.Background ) == Brush( ( Avalonia.Media.IBrush ) studio.FindResource( studio.ActualThemeVariant, "Studio.PrimaryBackground" )! ) && Brush( apply.Foreground ) == Brush( ( Avalonia.Media.IBrush ) studio.FindResource( studio.ActualThemeVariant, "Studio.OnPrimary" )! ) );
+                Check( dialog.Candidate!.Css == expected && SolidColor( preview.Foreground ) == Avalonia.Media.Color.Parse( "#203040" ) && SolidColor( preview.Background ) == Avalonia.Media.Color.Parse( "#f4ecd8" ) );
+                Check( SolidColor( paper.Background ) == SolidColor( ( Avalonia.Media.IBrush ) studio.FindResource( "Studio.Document.LightPaper" )! ) && SolidColor( paper.BorderBrush ) == SolidColor( ( Avalonia.Media.IBrush ) studio.FindResource( "Studio.Document.LightEdge" )! ) );
+                Check( SolidColor( apply.Background ) == SolidColor( ( Avalonia.Media.IBrush ) studio.FindResource( studio.ActualThemeVariant, "Studio.PrimaryBackground" )! ) && SolidColor( apply.Foreground ) == SolidColor( ( Avalonia.Media.IBrush ) studio.FindResource( studio.ActualThemeVariant, "Studio.OnPrimary" )! ) );
                 color.Text = "not-a-color";
                 Dispatcher.UIThread.RunJobs();
-                Check( dialog.Candidate is null && !apply.IsEnabled && !string.IsNullOrWhiteSpace( error.Text ) && Brush( error.Foreground ) == Brush( ( Avalonia.Media.IBrush ) studio.FindResource( studio.ActualThemeVariant, "Studio.Danger" )! ) );
+                Check( dialog.Candidate is null && !apply.IsEnabled && !string.IsNullOrWhiteSpace( error.Text ) && SolidColor( error.Foreground ) == SolidColor( ( Avalonia.Media.IBrush ) studio.FindResource( studio.ActualThemeVariant, "Studio.Danger" )! ) );
                 SaveCapture( dialog, "shared-style-palette-" + name + ".png" );
             }
             color.Text = "";
             Dispatcher.UIThread.RunJobs();
-            Check( Brush( preview.Foreground ) == Brush( ( Avalonia.Media.IBrush ) studio.FindResource( "Studio.Document.LightInk" )! ) && !dialog.Candidate!.Properties.ContainsKey( "color" ) );
+            Check( SolidColor( preview.Foreground ) == SolidColor( ( Avalonia.Media.IBrush ) studio.FindResource( "Studio.Document.LightInk" )! ) && !dialog.Candidate!.Properties.ContainsKey( "color" ) );
             Check( buffer.Draft == draft && Preserved( book, bytes ) );
             dialog.Close();
             StudioAppearance.Show( AppearancePreference.Light );
-            return;
-            Avalonia.Media.Color Brush( Avalonia.Media.IBrush? brush ) => ( ( Avalonia.Media.ISolidColorBrush ) brush! ).Color;
         } );
         Test( "Shared UI palette reaches detached docking headers and real unsaved-project dialogs through live theme changes",
             () =>
@@ -739,8 +733,8 @@ internal sealed partial class GuiSuite
             {
                 StudioAppearance.Show( preference );
                 Dispatcher.UIThread.RunJobs();
-                Check( floating.Classes.Contains( "studio" ) && unsaved.Classes.Contains( "studio" ) && Brush( header.Background ) == Brush( ( Avalonia.Media.IBrush ) studio.FindResource( studio.ActualThemeVariant, "Studio.Source" )! ) );
-                Check( Brush( floating.Background ) == Brush( unsaved.Background ) && Brush( unsaved.Background ) == Brush( ( Avalonia.Media.IBrush ) studio.FindResource( studio.ActualThemeVariant, "Studio.Canvas" )! ) && Brush( floating.Foreground ) == Brush( unsaved.Foreground ) && content.Text == "Retained floating content" );
+                Check( floating.Classes.Contains( "studio" ) && unsaved.Classes.Contains( "studio" ) && SolidColor( header.Background ) == SolidColor( ( Avalonia.Media.IBrush ) studio.FindResource( studio.ActualThemeVariant, "Studio.Source" )! ) );
+                Check( SolidColor( floating.Background ) == SolidColor( unsaved.Background ) && SolidColor( unsaved.Background ) == SolidColor( ( Avalonia.Media.IBrush ) studio.FindResource( studio.ActualThemeVariant, "Studio.Canvas" )! ) && SolidColor( floating.Foreground ) == SolidColor( unsaved.Foreground ) && content.Text == "Retained floating content" );
             }
             unsaved.GetVisualDescendants().OfType<Button>().Single( button => button.Content?.ToString() == "Cancel" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( task );
@@ -749,10 +743,13 @@ internal sealed partial class GuiSuite
             Check( content.Parent is TabItem );
             host.Close();
             StudioAppearance.Show( AppearancePreference.Light );
-            return;
-            Avalonia.Media.Color Brush( Avalonia.Media.IBrush? brush ) => ( ( Avalonia.Media.ISolidColorBrush ) brush! ).Color;
         } );
     }
+
+    // Shared by the two shared UI palette tests: one owner for reading the color of a solid brush,
+    // required by the duplicate-code gate (scripts/check_clones.py);
+    // owner request 2026-12-06 to refactor instead of extending the test clone list.
+    private static Avalonia.Media.Color SolidColor( Avalonia.Media.IBrush? brush ) => ( ( Avalonia.Media.ISolidColorBrush ) brush! ).Color;
 
     /// <summary>The width a text block's text needs on one line in its font, without trimming.</summary>
     private static double NaturalTextWidth( TextBlock text )

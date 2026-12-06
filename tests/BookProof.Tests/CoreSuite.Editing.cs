@@ -169,8 +169,7 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var book = await Sample( "revision.epub" );
-                var session = new EditingSession();
-                session.SetBook( BookSide.Revision, book );
+                var session = RevisionSession( book );
                 Check( session.Workspace.Mode == WorkMode.Edit && session.Project.Before is null );
                 var buffer = session.Open( BookSide.Revision, "book.xhtml" );
                 var nav = session.Open( BookSide.Revision, "nav.xhtml" );

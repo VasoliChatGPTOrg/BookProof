@@ -172,8 +172,7 @@ internal sealed partial class GuiSuite
             Pump( studio.SelectedChangeTask );
             var selected = ( TextChange ) list.SelectedItem!;
             Execute( studio, "reviewed" );
-            var buffer = studio.Session.Open( BookSide.Revision, "second.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "Paragraph twenty:", "Paragraph thirty:" ) );
+            var buffer = RewriteDraft( studio, "second.xhtml", "Paragraph twenty:", "Paragraph thirty:" );
             Check( Find<TextBlock>( studio, "StudioChangeCount" ).Text!.Contains( "drafts pending" ) && ( ( TextChange ) list.SelectedItem! ).Fingerprint == selected.Fingerprint );
             Execute( studio, "apply-drafts" );
             var retained = ( TextChange ) list.SelectedItem!;

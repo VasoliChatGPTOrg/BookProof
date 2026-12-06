@@ -20,8 +20,7 @@ internal sealed partial class GuiSuite
         InvokeTextDialogButton( dialog, UiText.Apply, saving );
         Check( studio.State.ProjectDictionary.Single().Text == "accepted" );
         Check( ReadProofingCandidates( studio, "issue-navigation" ).Single().Evidence == "pаssage" );
-        Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source && studio.Session.HistoryCount == 0 );
-        studio.CloseTestSession();
+        CloseUnchangedSource( studio, source );
 
         var second = OpenRevisionSource( source );
         var ( reopened, pending ) = OpenTextDialog<ProofingDictionariesDialog>( second, "manage-dictionaries" );

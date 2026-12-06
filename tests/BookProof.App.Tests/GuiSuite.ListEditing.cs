@@ -53,10 +53,9 @@ internal sealed partial class GuiSuite
         var last = code.Text.IndexOf( "Beta", StringComparison.Ordinal ) + 4;
         new SourceSelection( last, first ).Restore( code, true );
         ClickListCommand( studio, "list" );
-        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-        Check( buffer is { Modified: true, Error: null } );
+        var buffer = ModifiedValidDraft( studio, "book.xhtml" );
         var xml = XDocument.Parse( buffer.Draft, LoadOptions.PreserveWhitespace );
-        Check( GuiListElement( xml, "a" ).Ancestors().Any( element => element.Name.LocalName == "ul" ) );
+        Check( InsideElement( xml, "a", "ul" ) );
         Execute( studio, mode );
         if ( mode == "view-code" )
         {
@@ -85,12 +84,12 @@ internal sealed partial class GuiSuite
         Check( alpha.Parent == beta.Parent );
         ClickListCommand( studio, "ordered-list" );
         xml = XDocument.Parse( buffer.Draft, LoadOptions.PreserveWhitespace );
-        Check( GuiListElement( xml, "b" ).Ancestors().Any( element => element.Name.LocalName == "ol" ) );
+        Check( InsideElement( xml, "b", "ol" ) );
         ClickListCommand( studio, "list" );
         var beforeRemoval = buffer.Draft;
         ClickListCommand( studio, "list" );
         xml = XDocument.Parse( buffer.Draft, LoadOptions.PreserveWhitespace );
-        Check( !GuiListElement( xml, "b" ).Ancestors().Any( element => element.Name.LocalName == "li" ) );
+        Check( !InsideElement( xml, "b", "li" ) );
         var removed = buffer.Draft;
         Execute( studio, "undo" );
         Check( buffer.Draft == beforeRemoval );
@@ -123,4 +122,9 @@ internal sealed partial class GuiSuite
     }
 
     private static XElement GuiListElement( XContainer xml, string id ) => xml.Descendants().Single( element => ( string? ) element.Attribute( "id" ) == id );
+
+    // Shared by the list, ordered list and list removal steps of the list workflow: one owner for asking whether the
+    // element with an id lies inside an element of a given name, required by the duplicate-code gate (scripts/check_clones.py);
+    // owner request 2026-12-06 to refactor instead of extending the test clone list.
+    private static bool InsideElement( XContainer xml, string id, string name ) => GuiListElement( xml, id ).Ancestors().Any( element => element.Name.LocalName == name );
 }

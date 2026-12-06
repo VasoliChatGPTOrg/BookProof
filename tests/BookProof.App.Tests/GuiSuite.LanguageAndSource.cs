@@ -653,17 +653,8 @@ internal sealed partial class GuiSuite
             var path = Path.Combine( TempDirectory, "incompatible-candidate.bookproof" );
             Pump( candidate.SaveAsync( path ) );
             RewriteProjectJson( path, node => node[ "Version" ] = 999 );
-            var unchanged = File.ReadAllBytes( path );
             var rejected = false;
-            try
-            {
-                Pump( studio.LoadProjectLiveAsync( path, confirmReplacement: true ) );
-            }
-            catch ( InvalidDataException ex )
-            {
-                rejected = ex.Message.Contains( "versions 1 and 2" );
-            }
-            Check( rejected && prompts == 0 && ReferenceEquals( studio.Session, session ) && ReferenceEquals( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ], editor ) && buffer.Draft == draft && buffer.Modified && editor is { SelectionStart: 8, SelectionLength: 3 } && unchanged.SequenceEqual( File.ReadAllBytes( path ) ) );
+            CheckCandidateRejected( "versions 1 and 2" );
             foreach ( var field in new[] { "AllowedCssProperties", "null-anchor", "unknown-scope" } )
             {
                 Pump( candidate.SaveAsync( path ) );
@@ -683,17 +674,7 @@ internal sealed partial class GuiSuite
                         node[ "Profile" ]![ field ] = null;
                     }
                 } );
-                unchanged = File.ReadAllBytes( path );
-                rejected = false;
-                try
-                {
-                    Pump( studio.LoadProjectLiveAsync( path, confirmReplacement: true ) );
-                }
-                catch ( InvalidDataException ex )
-                {
-                    rejected = ex.Message.Contains( field == "null-anchor" ? "calibration anchor" : field == "unknown-scope" ? "comparison scope" : field );
-                }
-                Check( rejected && prompts == 0 && ReferenceEquals( studio.Session, session ) && ReferenceEquals( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ], editor ) && buffer.Draft == draft && buffer.Modified && editor is { SelectionStart: 8, SelectionLength: 3 } && unchanged.SequenceEqual( File.ReadAllBytes( path ) ) );
+                CheckCandidateRejected( field == "null-anchor" ? "calibration anchor" : field == "unknown-scope" ? "comparison scope" : field );
             }
             Pump( new ReviewProject
             {
@@ -721,6 +702,26 @@ internal sealed partial class GuiSuite
             studio.Answers.Unsaved = () => Task.FromResult( ConfirmationChoice.Discard );
             Pump( studio.LoadProjectLiveAsync( path, confirmReplacement: true ) );
             Check( !ReferenceEquals( studio.Session, session ) && !studio.Session.HasDrafts );
+            return;
+
+            // Shared by the version and field candidates of this test: one owner for loading the rewritten candidate and
+            // checking that it was refused for the expected reason before any prompt, with the session, editor, draft,
+            // selection and file untouched, required by the duplicate-code gate (scripts/check_clones.py);
+            // owner request 2026-12-06 to refactor instead of extending the test clone list.
+            void CheckCandidateRejected( string expectedMessagePart )
+            {
+                var unchanged = File.ReadAllBytes( path );
+                rejected = false;
+                try
+                {
+                    Pump( studio.LoadProjectLiveAsync( path, confirmReplacement: true ) );
+                }
+                catch ( InvalidDataException ex )
+                {
+                    rejected = ex.Message.Contains( expectedMessagePart );
+                }
+                Check( rejected && prompts == 0 && ReferenceEquals( studio.Session, session ) && ReferenceEquals( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ], editor ) && buffer.Draft == draft && buffer.Modified && editor is { SelectionStart: 8, SelectionLength: 3 } && unchanged.SequenceEqual( File.ReadAllBytes( path ) ) );
+            }
         } );
         Test( "Project compatibility workspace recovery explains copy-only Save and blocks overwrite before applying drafts",
             () =>

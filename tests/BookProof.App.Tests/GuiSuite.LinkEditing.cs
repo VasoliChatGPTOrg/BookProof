@@ -144,8 +144,7 @@ internal sealed partial class GuiSuite
             return Task.FromResult<LinkEdit?>( new( "#target" ) );
         };
         Execute( studio, "insert-link" );
-        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-        Check( buffer is { Modified: true, Error: null } && Preserved( book, baseline ) );
+        var buffer = ModifiedValidDraft( studio, "book.xhtml", () => Preserved( book, baseline ) );
         var inserted = buffer.Draft;
         var xml = XDocument.Parse( inserted );
         var anchor = GuiListElement( xml, "a" ).Descendants().Single( element => element.Name.LocalName == "a" );

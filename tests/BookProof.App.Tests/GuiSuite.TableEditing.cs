@@ -141,8 +141,7 @@ internal sealed partial class GuiSuite
             return Task.FromResult<TableEdit?>( new( TableOperation.Insert, 2, 2, "Data" ) );
         };
         Execute( studio, "insert-table" );
-        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-        Check( buffer is { Modified: true, Error: null } );
+        var buffer = ModifiedValidDraft( studio, "book.xhtml" );
         var xml = XDocument.Parse( buffer.Draft );
         Check( xml.Descendants().Count( element => element.Name.LocalName == "th" ) == 2 );
         Execute( studio, "table-row-below", "table-column-after", "table-header-column" );

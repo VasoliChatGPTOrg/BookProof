@@ -172,7 +172,7 @@ internal sealed partial class CoreSuite
         await Test( "PDF night colors persist as view preferences without changing book or PDF data and default off for older projects",
             async () =>
             {
-                var book = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/revision.epub" ) ) );
+                var book = await Sample( "revision.epub" );
                 var bytes = new byte[] { 1, 2, 3 };
                 var project = new ReviewProject
                 {

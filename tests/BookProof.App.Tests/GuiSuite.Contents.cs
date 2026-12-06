@@ -25,6 +25,19 @@ internal sealed partial class GuiSuite
         return Task.FromResult<TocForm?>( null );
     };
 
+    // Shared by the Generate TOC and Contents dialog tests: one owner for reading the Revision's navigation document,
+    // required by the duplicate-code gate (scripts/check_clones.py);
+    // owner request 2026-12-06 to refactor instead of extending the test clone list.
+    private static string ContentsSource( StudioWindow studio ) => studio.Session.Project.After!.GetDocumentSource( "nav.xhtml" );
+
+    // Shared by the Generate TOC and Contents dialog tests: one owner for the closing Undo and the check that it restored
+    // the fixture's navigation document, with the test's own failure message. Same gate and owner request as above.
+    private static void UndoRestoresContents( StudioWindow studio, string message )
+    {
+        Execute( studio, "undo" );
+        Check( ContentsSource( studio ) == ContentsNavigation, message );
+    }
+
     private void ContentsChecks()
     {
         // Issue #273: Generate TOC proposes the headings in spine order, keeps manual entries and writes the navigation only
@@ -53,10 +66,9 @@ internal sealed partial class GuiSuite
                 && Navigation().Contains( "<a href=\"second.xhtml#target-heading\">Second chapter</a>", StringComparison.Ordinal )
                 && TargetHeadingReference().Matches( Navigation() ).Count == 1,
                 "The level 1 proposal did not add the heading and keep the manual entry: " + Navigation() );
-            Execute( studio, "undo" );
-            Check( Navigation() == ContentsNavigation, "Undo did not restore the previous table of contents" );
+            UndoRestoresContents( studio, "Undo did not restore the previous table of contents" );
             return;
-            string Navigation() => studio.Session.Project.After!.GetDocumentSource( "nav.xhtml" );
+            string Navigation() => ContentsSource( studio );
         } );
 
         // Issue #44 (EPUB-08): the table-of-contents editor validates every applied change; the dialog rewrites the
@@ -108,10 +120,9 @@ internal sealed partial class GuiSuite
             Check( studio.GlobalStatus.Text == UiText.ApplyOrDiscardTheNavigationDraftFirst && Navigation() == written, "Contents opened over a pending navigation draft" );
             draft.Discard();
 
-            Execute( studio, "undo" );
-            Check( Navigation() == ContentsNavigation, "Undo did not restore the navigation document" );
+            UndoRestoresContents( studio, "Undo did not restore the navigation document" );
             return;
-            string Navigation() => studio.Session.Project.After!.GetDocumentSource( "nav.xhtml" );
+            string Navigation() => ContentsSource( studio );
         } );
 
         Test( "The contents dialog shows each entry's level, target and spine order, edits entries, and keeps Apply disabled while an entry has a new problem",

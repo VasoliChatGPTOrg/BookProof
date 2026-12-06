@@ -734,8 +734,7 @@ internal sealed partial class GuiSuite
             Check( changes.Items.OfType<TextChange>().All( c => ( c.BeforeText + c.AfterText ).Contains( "main", StringComparison.OrdinalIgnoreCase ) || ( c.BeforeText + c.AfterText ).Contains( "Alpha" ) ) );
             var mainChanges = changes.Items.OfType<TextChange>().ToArray();
             Check( mainChanges.Length > 0 );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "Beta main.", "Pending main draft." ) );
+            var buffer = RewriteDraft( studio, "book.xhtml", "Beta main.", "Pending main draft." );
             var draft = buffer.Draft;
             Execute( studio, "compare-notes" );
             Check( studio.State is { Scope: BookViewScope.EntireEpub, Editor: EditorView.Code } && buffer.Modified && buffer.Draft == draft );

@@ -108,8 +108,7 @@ internal sealed partial class GuiSuite
         Check( ReadProofingCandidates( studio, "issue-navigation" ).Single().OcrArtifact == OcrArtifact.LineWrap );
         ReopenProject( studio, "proofing-rules.bookproof" );
         Check( ReadProofingCandidates( studio ).Single().OcrArtifact == OcrArtifact.LineWrap );
-        Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source && studio.Session.HistoryCount == 0 );
-        studio.CloseTestSession();
+        CloseUnchangedSource( studio, source );
     }
 
     private void CheckProofingExclusion()
@@ -126,8 +125,7 @@ internal sealed partial class GuiSuite
 
         Pick( 1 );
         Check( ReadProofingCandidates( studio ).Length == 2 && studio.State.ProofingExclusions.Count == 0 );
-        Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source && studio.Session.HistoryCount == 0 );
-        studio.CloseTestSession();
+        CloseUnchangedSource( studio, source );
         return;
 
         void Pick( int option )
@@ -158,8 +156,7 @@ internal sealed partial class GuiSuite
         Check( ReadProofingCandidates( studio ).Length == 1 );
         Remove( UiText.RemoveAllProofingIgnores, UiText.RemoveAllProofingIgnores );
         Check( ReadProofingCandidates( studio ).Length == 2 );
-        Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source && studio.Session.HistoryCount == 0 );
-        studio.CloseTestSession();
+        CloseUnchangedSource( studio, source );
         return;
 
         void Remove( string command, string confirmation )
@@ -215,8 +212,7 @@ internal sealed partial class GuiSuite
         var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
         code.Text = code.Text.Replace( "ﬀ first", "ﬁ first", StringComparison.Ordinal );
         CheckCandidates( 2 );
-        Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source && studio.Session.HistoryCount == 0 );
-        studio.CloseTestSession();
+        CloseUnchangedSource( studio, source );
         return;
 
         void CheckCandidates( int expected )

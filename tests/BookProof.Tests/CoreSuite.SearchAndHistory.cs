@@ -152,9 +152,8 @@ internal sealed partial class CoreSuite
         await Test( "Replacement previews validate all files and undo a whole draft batch without touching committed content",
             async () =>
             {
-                var book = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/revision.epub" ) ) );
-                var session = new EditingSession();
-                session.SetBook( BookSide.Revision, book );
+                var book = await Sample( "revision.epub" );
+                var session = RevisionSession( book );
                 const string body = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>NeedleNeedle čć</p></body></html>";
                 var a = session.Open( BookSide.Revision, "book.xhtml" );
                 var b = session.Open( BookSide.Revision, "nav.xhtml" );
@@ -388,8 +387,8 @@ internal sealed partial class CoreSuite
         await Test( "Shared draft history restores valid previews through invalid edits and clears redo only on a new branch",
             async () =>
             {
-                var book = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/revision.epub" ) ) );
-                var original = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/original.html" ) ) );
+                var book = await Sample( "revision.epub" );
+                var original = await Sample( "original.html" );
                 var session = new EditingSession( new ReviewProject
                 {
                     Before = original

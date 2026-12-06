@@ -609,8 +609,7 @@ internal sealed partial class GuiSuite
             }
             Execute( studio, "view-code" );
             Check( Avalonia.Automation.AutomationProperties.GetHelpText( studio.DocumentStatus )!.Contains( "Raw source view" ) );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- uncommitted difference test -->" );
+            var buffer = AppendToDraft( studio, "book.xhtml", "<!-- uncommitted difference test -->" );
             Execute( studio, "view-design" );
             Check( Avalonia.Automation.AutomationProperties.GetHelpText( studio.DocumentStatus )!.Contains( "without committed difference marks" ) && Preserved( book, bytes ) && buffer.Modified );
         } );
@@ -621,8 +620,7 @@ internal sealed partial class GuiSuite
             var studio = OpenRevision( NavigationBook() );
             Execute( studio, "view-code" );
             var book = studio.Session.Project.After!;
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- preserve input draft -->" );
+            var buffer = AppendToDraft( studio, "book.xhtml", "<!-- preserve input draft -->" );
             var other = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             studio.Session.UpdateDraft( other, "<invalid" );
             var draft = buffer.Draft;
@@ -665,8 +663,7 @@ internal sealed partial class GuiSuite
         {
             var studio = OpenRevision( NavigationBook() );
             var before = studio.Session.Project.After!;
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- save picker canceled -->" );
+            var buffer = AppendToDraft( studio, "book.xhtml", "<!-- save picker canceled -->" );
             var draft = buffer.Draft;
 
             studio.Files.SavePath = ( _, _ ) => Task.FromResult<string?>( null );

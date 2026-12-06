@@ -19,8 +19,7 @@ internal sealed partial class GuiSuite
             editor.Document.Replace( offset, "margin-left:12px".Length, "margin-left:36px" );
             editor.CaretOffset = editor.Text.IndexOf( "Alpha", StringComparison.Ordinal ) + 2;
             CheckParagraphValues( studio, "36px", "1.75" );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            Check( buffer is { Modified: true, Error: null } && Preserved( book, baseline ) );
+            ModifiedValidDraft( studio, "book.xhtml", () => Preserved( book, baseline ) );
             Execute( studio, "view-design" );
             var paragraph = studio.Views[ BookSide.Revision ].DesignBlocks
                 .Single( item => item.Value.Tag is DocumentLocation { ElementId: "a" } );

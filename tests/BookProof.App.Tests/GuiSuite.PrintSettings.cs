@@ -137,7 +137,7 @@ internal sealed partial class GuiSuite
         ClosePrintSession( studio, Untouched, "A print setting" );
         return;
 
-        bool Untouched() => studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && booksPreserved();
+        bool Untouched() => PrintSessionUntouched( studio, draft, booksPreserved );
 
         PrintSettingValue Value( string key ) => PrintProfiles.Value( PrintProfileFile.Parse( studio.State.PrintProfile! ), key );
 
@@ -221,7 +221,7 @@ internal sealed partial class GuiSuite
         Check( Value( "outputProfile" ).Text == "kindle_pw" && Value( "paper" ).Text.StartsWith( "custom:", StringComparison.Ordinal ) && PrintPageSizes.Trim( panel.Profile ).Origin == PrintSettingOrigin.Profile,
             "Choosing an output device changed the trim without a device-sized document" );
 
-        Check( studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && booksPreserved(), "A paper or device choice changed a book or a draft" );
+        Check( PrintSessionUntouched( studio, draft, booksPreserved ), "A paper or device choice changed a book or a draft" );
         studio.CloseTestSession();
         return;
         PrintSettingValue Value( string key ) => PrintProfiles.Value( panel.Profile, key );
@@ -239,8 +239,15 @@ internal sealed partial class GuiSuite
     {
         var ( studio, booksPreserved ) = OpenNavigationBooks( PrintStyledBook( stylesheet ) );
         var draft = DraftBefore( studio, "<p", " " );
-        return ( studio, () => studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && booksPreserved() );
+        return ( studio, () => PrintSessionUntouched( studio, draft, booksPreserved ) );
     }
+
+    // Shared by the print settings inspector, ribbon field, picker, styled-book and unstyled-session tests: one owner for
+    // the condition that the Revision's book.xhtml draft and both books are as they were opened,
+    // required by the duplicate-code gate (scripts/check_clones.py);
+    // owner request 2026-12-06 to refactor instead of extending the test clone list.
+    private static bool PrintSessionUntouched( StudioWindow studio, string draft, Func<bool> booksPreserved ) =>
+        studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && booksPreserved();
 
     /// <summary>Checks that a print settings test left the books and the one typed draft alone, and closes the session.</summary>
     private static void CloseUntouchedPrintBook( StudioWindow studio, Func<bool> untouched, string message )
@@ -465,11 +472,7 @@ internal sealed partial class GuiSuite
     private void PrintSettingDependencies() => Test( "The print settings inspector switches off the excluded spacing mode in one undo step, shows dependent values at once and reports a stated conflict",
         () =>
     {
-        var ( studio, untouched ) = OpenUnstyledPrintSession();
-        var panel = studio.PrintSettings;
-        Execute( studio, "workspace-print" );
-        Execute( studio, "print-paragraph-settings" );
-        Dispatcher.UIThread.RunJobs();
+        var ( studio, untouched, panel ) = OpenUnstyledPrintInspector( "print-paragraph-settings" );
 
         Toggle( "noParaSpace" ).IsChecked = true;
         Dispatcher.UIThread.RunJobs();
@@ -523,11 +526,7 @@ internal sealed partial class GuiSuite
     private void PrintSettingDiagnostics() => Test( "The print settings inspector lists the print-only CSS and property name problems under their fields as they are typed and clears them once corrected",
         () =>
     {
-        var ( studio, untouched ) = OpenUnstyledPrintSession();
-        var panel = studio.PrintSettings;
-        Execute( studio, "workspace-print" );
-        Execute( studio, "print-css" );
-        Dispatcher.UIThread.RunJobs();
+        var ( studio, untouched, panel ) = OpenUnstyledPrintInspector( "print-css" );
         var css = ( TextBox ) panel.Editor( "extraCss" )!;
         Check( panel.ShownCategory == PrintSettingCategory.Css && css.IsKeyboardFocusWithin && panel.ProblemsOf( "extraCss" ) is null, "Print CSS did not reveal its field without problems" );
 
@@ -560,6 +559,20 @@ internal sealed partial class GuiSuite
     private ( StudioWindow Studio, Func<bool> Untouched ) OpenUnstyledPrintSession()
     {
         var ( studio, booksPreserved, _, draft ) = OpenWithoutPreference( PrintProfileStore.SettingsFileName );
-        return ( studio, () => studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && booksPreserved() );
+        return ( studio, () => PrintSessionUntouched( studio, draft, booksPreserved ) );
+    }
+
+    // Shared by the print setting dependency and diagnostics tests: one owner for opening the unstyled print session,
+    // taking its inspector, entering the Print workspace and running the command that reveals the tested fields,
+    // required by the duplicate-code gate (scripts/check_clones.py);
+    // owner request 2026-12-06 to refactor instead of extending the test clone list.
+    private ( StudioWindow Studio, Func<bool> Untouched, Shell.Panels.PrintSettingsPanel Panel ) OpenUnstyledPrintInspector( string revealCommand )
+    {
+        var ( studio, untouched ) = OpenUnstyledPrintSession();
+        var panel = studio.PrintSettings;
+        Execute( studio, "workspace-print" );
+        Execute( studio, revealCommand );
+        Dispatcher.UIThread.RunJobs();
+        return ( studio, untouched, panel );
     }
 }

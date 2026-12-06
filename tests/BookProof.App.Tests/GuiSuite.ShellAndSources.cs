@@ -517,8 +517,7 @@ internal sealed partial class GuiSuite
             var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
             studio.ActivateBookSource( BookSide.Revision, "nav.xhtml" );
             Execute( studio, "view-code" );
-            var buffer = studio.Session.Open( BookSide.Revision, "nav.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "</title>", " pending</title>" ) );
+            var buffer = RewriteDraft( studio, "nav.xhtml", "</title>", " pending</title>" );
             studio.ActivateBookSource( BookSide.Original, "original.html" );
             Execute( studio, "view-code" );
             Check( studio.Views[ BookSide.Revision ].Editors.ContainsKey( "nav.xhtml" ) && studio.Views[ BookSide.Original ].Editors.ContainsKey( "original.html" ), "Changing source replaced another pane's file" );

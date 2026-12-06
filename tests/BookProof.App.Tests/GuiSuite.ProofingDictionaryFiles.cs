@@ -48,8 +48,7 @@ internal sealed partial class GuiSuite
         Choose();
         var exported = ProofingDictionaryFile.Parse( File.ReadAllBytes( path ) );
         Check( exported is { Language: "sr-Latn", Encoding: "UTF-8" } && exported.Terms.Single().Text == "čita" );
-        Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source && studio.Session.HistoryCount == 0 );
-        studio.CloseTestSession();
+        CloseUnchangedSource( studio, source );
         return;
 
         void Choose()

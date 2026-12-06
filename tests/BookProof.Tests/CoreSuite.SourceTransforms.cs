@@ -289,14 +289,14 @@ internal sealed partial class CoreSuite
             () =>
             {
                 const string source = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:c='urn:custom'><head><title>Structure</title></head><body><p id='p'>Čć word <em id='mark' title='1 > 0'>nested</em> tail.</p><p>Second</p><c:box>foreign</c:box></body></html>";
-                var start = source.IndexOf( "word", StringComparison.Ordinal );
-                var end = source.IndexOf( " tail", StringComparison.Ordinal );
+                var start = OffsetOf( source, "word" );
+                var end = OffsetOf( source, " tail" );
                 var wrapped = SourceStructure.Wrap( source, end, start, "strong" );
                 Check( wrapped.Text.Contains( "<strong>word <em id='mark' title='1 > 0'>nested</em></strong>" ) );
                 Check( wrapped.Anchor > wrapped.Active && wrapped.Text[ wrapped.Active .. wrapped.Anchor ] == source[ start .. end ] );
                 var unwrapped = SourceStructure.Unwrap( wrapped.Text, wrapped.Anchor, wrapped.Active );
                 Check( unwrapped.Text == source && unwrapped.Anchor == end && unwrapped.Active == start );
-                var nested = source.IndexOf( "nested", StringComparison.Ordinal );
+                var nested = OffsetOf( source, "nested" );
                 var renamed = SourceStructure.Rename( source, nested, nested + 6, "strong" );
                 Check( renamed.Text.Contains( "<strong id='mark' title='1 > 0'>nested</strong>" ) && renamed.Text[ renamed.Anchor .. renamed.Active ] == "nested" );
                 var paragraph = SourceStructure.Rename( source, start, start + 4, "h2" );

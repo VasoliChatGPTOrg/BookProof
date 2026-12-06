@@ -15,9 +15,14 @@ internal sealed partial class GuiSuite
         return studio;
     }
 
+    // Shared by the workspace and Validation ribbon tests and SelectRibbonPage: one owner for finding a ribbon page by
+    // its kind, required by the duplicate-code gate (scripts/check_clones.py);
+    // owner request 2026-12-06 to refactor instead of extending the test clone list.
+    private static TabItem RibbonTab( StudioWindow studio, StudioRibbonTab kind ) => studio.Ribbon.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, kind ) );
+
     private static TabItem SelectRibbonPage( StudioWindow studio, StudioRibbonTab kind )
     {
-        var tab = studio.Ribbon.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, kind ) );
+        var tab = RibbonTab( studio, kind );
         studio.Ribbon.SelectedItem = tab;
         studio.UpdateLayout();
         return tab;
@@ -171,6 +176,16 @@ internal sealed partial class GuiSuite
         return OpenRevision( book );
     }
 
+    // Shared by the proofing rule, exclusion, ignore, navigation and dictionary tests: one owner for the closing check
+    // that the Revision's book.xhtml is still the opened source with no history step, and for closing the session,
+    // required by the duplicate-code gate (scripts/check_clones.py);
+    // owner request 2026-12-06 to refactor instead of extending the test clone list.
+    private static void CloseUnchangedSource( StudioWindow studio, string source )
+    {
+        Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source && studio.Session.HistoryCount == 0 );
+        studio.CloseTestSession();
+    }
+
     private StudioWindow OpenTwoChapterRevision( string first, string second )
     {
         var book = LinkBook();
@@ -289,6 +304,27 @@ internal sealed partial class GuiSuite
         var editor = studio.Views[ BookSide.Revision ].Editors[ path ];
         editor.TextArea.Focus();
         return editor;
+    }
+
+    // Shared by the comparison option and Compare/Edit tab tests: one owner for selecting a range in the Revision editor
+    // of a resource and then focusing it, required by the duplicate-code gate (scripts/check_clones.py);
+    // owner request 2026-12-06 to refactor instead of extending the test clone list.
+    private static AvaloniaEdit.TextEditor SelectRevisionCode( StudioWindow studio, string path, int start, int length )
+    {
+        var editor = studio.Views[ BookSide.Revision ].Editors[ path ];
+        editor.Select( start, length );
+        editor.TextArea.Focus();
+        return editor;
+    }
+
+    // Shared by the view continuity and DOM structure tests: one owner for opening the navigation book as the
+    // revision with one of its resources active in the given view. Same gate and owner request as above.
+    private StudioWindow OpenNavigationRevisionAt( string path, string viewCommand )
+    {
+        var studio = OpenRevision( NavigationBook() );
+        studio.ActivateBookSource( BookSide.Revision, path );
+        Execute( studio, viewCommand );
+        return studio;
     }
 
     private ( StudioWindow Studio, Book Original, Dictionary<string, byte[]> OriginalBytes ) OpenNavigationBooks( string? screen = null )

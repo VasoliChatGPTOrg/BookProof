@@ -200,8 +200,7 @@ internal sealed partial class CoreSuite
                 await after.ReplaceDocumentSourceAsync( "b.xhtml", chapter.Replace( "<p>Two</p>", "<p>Two!</p>\n<p>Extra</p>", StringComparison.Ordinal ) );
                 after.Resources[ "style.css" ] = [ .. Encoding.UTF8.GetBytes( "p { margin: 0 }" ) ];
                 var files = SourceComparison.Compare( before, after );
-                Check( files.Select( file => ( file.BeforePath, file.AfterPath ) ).SequenceEqual( [ ( "b.xhtml", "b.xhtml" ), ( null, "style.css" ) ] ),
-                    "Only the changed chapter and the added stylesheet should be listed: " + string.Join( ", ", files.Select( file => file.Path ) ) );
+                CheckComparedFiles( files, [ ( "b.xhtml", "b.xhtml" ), ( null, "style.css" ) ], "Only the changed chapter and the added stylesheet should be listed: " );
                 Check( files[ 0 ].Lines.Select( line => ( line.Kind, line.BeforeLine, line.AfterLine ) ).SequenceEqual( new ( SourceLineKind, int?, int? )[]
                     {
                         ( SourceLineKind.Same, 1, 1 ),

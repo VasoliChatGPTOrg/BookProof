@@ -325,6 +325,17 @@ internal sealed partial class GuiSuite : IDisposable
         return buffer;
     }
 
+    // Shared by the link, table, list and paragraph formatting workflows: one owner for opening the Revision draft an
+    // edit produced and checking that it is modified and valid, with the caller's further condition in the same check,
+    // required by the duplicate-code gate (scripts/check_clones.py);
+    // owner request 2026-12-06 to refactor instead of extending the test clone list.
+    private static SourceBuffer ModifiedValidDraft( StudioWindow studio, string path, Func<bool>? alsoHolds = null )
+    {
+        var buffer = studio.Session.Open( BookSide.Revision, path );
+        Check( buffer is { Modified: true, Error: null } && ( alsoHolds is null || alsoHolds() ) );
+        return buffer;
+    }
+
     /// <summary>Closes a read-only dialog and its session after checking that the draft and the committed book are what they were.</summary>
     private static void CloseKeepingDraft( StudioWindow studio, Window dialog, SourceBuffer buffer, string draft, Dictionary<string, byte[]> baseline, string message )
     {

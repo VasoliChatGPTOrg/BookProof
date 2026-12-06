@@ -217,7 +217,7 @@ internal sealed partial class GuiSuite
         ClosePrintSession( studio, Untouched, "A print ribbon" );
         return;
 
-        bool Untouched() => studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && booksPreserved();
+        bool Untouched() => PrintSessionUntouched( studio, draft, booksPreserved );
 
         PrintSettingValue Stored( string key ) => PrintProfiles.Value( PrintProfileFile.Parse( studio.State.PrintProfile! ), key );
 

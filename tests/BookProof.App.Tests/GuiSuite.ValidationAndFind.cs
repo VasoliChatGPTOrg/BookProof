@@ -337,7 +337,7 @@ internal sealed partial class GuiSuite
                 "The Validation ribbon changed the draft or the book" );
             studio.CloseTestSession();
             return;
-            TabItem Tab( StudioRibbonTab kind ) => studio.Ribbon.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, kind ) );
+            TabItem Tab( StudioRibbonTab kind ) => RibbonTab( studio, kind );
         } );
         // Issue #470 (category/severity counters, filter, accessibility): the ribbon counts the shared validation by rule family
         // beside its severity counter, and its category filter drives the Problems panel's category filter, which combines
@@ -533,15 +533,21 @@ internal sealed partial class GuiSuite
             Check( document.Dirty );
             var studio = OpenBooks( original, revision );
             var scope = Find<TextBlock>( studio, "StudioValidationScope" );
-            Check( scope.Text!.Contains( "original semantic audit" ) && Find<ListBox>( studio, "StudioProblems" ).Items.OfType<InspectionRow>().Any( r => r is { Name: "Page marker removed", Severity: "Error" } ) );
+            Check( scope.Text!.Contains( "original semantic audit" ) && ListsProblem( r => r is { Name: "Page marker removed", Severity: "Error" } ) );
             ChangeProfile( studio, profile => profile with
             {
                 AllowedElements = Without( profile.AllowedElements, "p" )
             } );
             Check( scope.Text!.Contains( "Stale results" ) && scope.Classes.Contains( "studio-validation-stale" ) );
             Execute( studio, "validation" );
-            Check( !scope.Text!.Contains( "Stale results" ) && Find<ListBox>( studio, "StudioProblems" ).Items.OfType<InspectionRow>().Any( r => r is { Name: "Unapproved element", Value: "<p>" } ) );
+            Check( !scope.Text!.Contains( "Stale results" ) && ListsProblem( r => r is { Name: "Unapproved element", Value: "<p>" } ) );
             Check( original.Resources[ "book.xhtml" ].SequenceEqual( Sample( "revision.epub" ).Resources[ "book.xhtml" ] ) );
+            return;
+
+            // Shared by the audit and retry checks of this test: one owner for asking whether the Problems list holds a
+            // row the caller describes, required by the duplicate-code gate (scripts/check_clones.py);
+            // owner request 2026-12-06 to refactor instead of extending the test clone list.
+            bool ListsProblem( Func<InspectionRow, bool> describes ) => Find<ListBox>( studio, "StudioProblems" ).Items.OfType<InspectionRow>().Any( describes );
         } );
 
         Test( "Find scopes distinguish the current original from complete revision drafts and open the actual source",
@@ -562,8 +568,7 @@ internal sealed partial class GuiSuite
                 $"Find navigation: {studio.GlobalStatus.Text}; {studio.State.ActiveSide}/{studio.State.ActivePath}/{studio.State.Editor}; selected={results.SelectedIndex}" );
             var editor = studio.Views[ BookSide.Original ].Editors[ "second.xhtml" ];
             Check( editor.IsReadOnly && editor.Text.Substring( editor.SelectionStart, editor.SelectionLength ) == "Shared title" );
-            var buffer = studio.Session.Open( BookSide.Revision, "second.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "Shared title", "Revision draft target" ) );
+            var buffer = RewriteDraft( studio, "second.xhtml", "Shared title", "Revision draft target" );
             var draft = buffer.Draft;
             RunFind( studio, "Revision draft target", 1 );
             Check( results.ItemCount == 2 && results.Items.OfType<FindPanelResult>().All( r => r.Target is SourceSearchMatch { Document: { Side: BookSide.Revision, Path: "second.xhtml" } } ) );
@@ -683,11 +688,8 @@ internal sealed partial class GuiSuite
         Test( "View continuity maps a reverse selection between Code Design and Split without applying its draft",
             () =>
         {
-            var studio = OpenRevision( NavigationBook() );
-            studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
-            Execute( studio, "view-code" );
-            var buffer = studio.Session.Open( BookSide.Revision, "second.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "Target <span", "Pending target <span" ) );
+            var studio = OpenNavigationRevisionAt( "second.xhtml", "view-code" );
+            var buffer = RewriteDraft( studio, "second.xhtml", "Target <span", "Pending target <span" );
             var editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
             editor.TextArea.Focus();
             var start = editor.Text.IndexOf( "inline anchor", StringComparison.Ordinal );

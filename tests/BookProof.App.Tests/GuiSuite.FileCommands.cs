@@ -34,8 +34,7 @@ internal sealed partial class GuiSuite
         {
             var studio = OpenRevision( Sample( "revision.epub" ) );
             Execute( studio, "view-code" );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Saved snapshot" ) );
+            var buffer = RewriteDraft( studio, "book.xhtml", "OCR error", "Saved snapshot" );
             var ( path, saving, release ) = StartHeldSave( studio, "save-snapshot.bookproof" );
             var repeatedPath = Path.Combine( TempDirectory, "repeated-save.bookproof" );
             var repeatedSave = studio.SaveProjectToAsync( repeatedPath );
@@ -62,8 +61,7 @@ internal sealed partial class GuiSuite
             Pump( studio.Session.Project.SaveAsync( path ) );
             var previous = File.ReadAllBytes( path );
             studio.Session.MarkSaved();
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Retained after failure" ) );
+            var buffer = RewriteDraft( studio, "book.xhtml", "OCR error", "Retained after failure" );
             studio.Files.SaveProject = ( _, _ ) => Task.FromException( new IOException( "Simulated write failure" ) );
             var failed = false;
             try
