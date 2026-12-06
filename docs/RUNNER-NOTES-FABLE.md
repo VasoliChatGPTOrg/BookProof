@@ -31,7 +31,7 @@ only if the remaining points ("Not done" in its section) are split into their ow
 | #586 Nav/NCX link protection | section below | Ids that the EPUB nav, the NCX and documents outside a stage's scope point to are protected in HTML rules and automation stages, also inside a removed subtree. | Protecting the navigation document's own structure from rules; move/reorder operations (evaluation below). |
 | #599 Styles inventory | section below | Inventory reads valid stylesheet drafts; nested conditional rules at their own place with all conditions; navigation into drafts, refused for changed or invalid sources. | Draft-aware effect cascade, author vs user-named review, docked Styles surface, edits through style commands, capture approval. |
 | #580 TD-28 flaky GUI checks | section below | Cause per check traced to fixes already on main (`68a6a9d` TD-66/#520, `53233bf` #523); 16 loaded runs of each check, 0 failures. No code change. | Owner decision: close as fixed by those commits, or keep open for CI evidence over more builds. |
-| (no issue) Technical debt, epic #200 | `bafa4f0`, `1cbde2d` | Two findings fixed without a `TD-NN` issue: one owner for synchronous text-change reactions; shared capture helpers in GUI checks. | Owner may file TD issues after the fact and close them with these commits, or leave them as recorded here. |
+| (no issue) Technical debt, epic #200 | `bafa4f0`, `1cbde2d`, `0a5f81f`, `d2a8207` | Four findings fixed without a `TD-NN` issue: one owner for synchronous text-change reactions; shared capture helpers, case-owned studio closing and a named draft step in GUI checks. | Owner may file TD issues after the fact and close them with these commits, or leave them as recorded here. |
 | #439 Ink | `1d9c032`, `93bf7e9`, `be021e0` | Core model; drawing and erasing on Design blocks with pen, pencil, marker and eraser tools. | Ribbon placement, custom color and width, margin canvas, touch/stylus and tablet evidence, orphan list. |
 
 ## 2026-12-06 — Technical debt without an issue: text-change subscriptions and capture blocks
@@ -53,6 +53,20 @@ They call `SaveCapture( studio, file )` (as rendered),
 layout pass). No assertion, fixture or capture file name changed. Test syntax
 tokens 556260 -> 555064, nonblank lines 48678 -> 48580; duplicated test blocks
 453 -> 428 (25773 -> 24045 tokens). Seven irregular capture blocks stay as written.
+
+**`0a5f81f` The GUI case closes the studio its check opened (test-only).**
+`GuiCase.Dispose` already calls `CloseTestSession` on every tracked
+`StudioWindow` straight after the check body; 333 checks repeated the call as
+their last statement. Removed only in `Test( name, () => { ... } )` bodies with
+exactly one studio and no other close. Mid-check closes, checks with several
+studios and 14 places where the removal would have produced a new duplicated
+block stay as written. Test syntax tokens 555064 -> 553066, nonblank lines
+48580 -> 48247; duplicated test blocks 428 -> 402.
+
+**`d2a8207` `AppendToDraft( studio, path, suffix )` (test-only).** Twelve checks
+and `ArrangeCodeDraft` opened a revision source and appended to its draft in two
+copied statements. Test syntax tokens 553066 -> 552888, lines 48247 -> 48241;
+duplicated test blocks 402 -> 394.
 
 Local evidence: build 0 warnings; clone check exit 0; five of the touched checks
 run with a capture directory passed and wrote their PNG files. A full GUI run on
@@ -393,3 +407,5 @@ Open points:
 - 2026-12-06, commit `aaccee7` (#440 placement, #467 cited text selected): complete run, 689 GUI checks passed,
   0 failed. `453ca20` (#440 online look-up): GUI filter "ictionar" 10 passed; Core suite 603 passed.
 - 2026-12-06, commit `453ca20` (#440 online look-up): complete run, 689 GUI checks passed, 0 failed.
+- 2026-12-06, commit `5ab1c3a` (#586 Core protection, #599 draft-aware inventory): complete run, 690 GUI checks
+  passed, 0 failed; Core suite 604 passed.
