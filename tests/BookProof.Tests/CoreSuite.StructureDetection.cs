@@ -300,7 +300,10 @@ internal sealed partial class CoreSuite
                 "The same book gave different results" );
             Check( !Listed( preview.Matches ).Contains( "Draft only", StringComparison.Ordinal ) && !Listed( preview.Matches ).Contains( "Unclosed", StringComparison.Ordinal ),
                 "Detection read a draft instead of the committed revision" );
-            Check( ( await book.ExportBytesAsync() ).SequenceEqual( bytes ) && book.Documents.Select( document => document.Dirty ).SequenceEqual( dirty )
+            // Issue #453 (Preserve V8.2 and canonical EPUB): the export is compared entry by entry, since every entry carries
+            // the time it was written and two exports a clock tick apart differ only in those times; raw bytes made this check
+            // fail intermittently although detection changed nothing.
+            Check( await SameArchiveEntries( await book.ExportBytesAsync(), bytes ) && book.Documents.Select( document => document.Dirty ).SequenceEqual( dirty )
                 && session.Buffers.Select( buffer => ( buffer.Path, buffer.Draft, buffer.ValidPreview, buffer.Error, buffer.Revision, buffer.Modified ) ).SequenceEqual( drafts ),
                 "Detection changed the book or a draft" );
         } );
