@@ -53,6 +53,7 @@ internal static class CssShorthands
     /// The longhands a shorthand declaration sets, in the order CSS lists them, or null when the property is not a
     /// known shorthand or its value cannot be split with certainty.
     /// </summary>
+    /// <param name="property">The shorthand property name, in any letter case.</param>
     /// <param name="value">The value without an importance mark.</param>
     internal static ImmutableArray<( string Property, string Value )>? Expand( string property, string value )
     {
