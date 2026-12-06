@@ -171,10 +171,61 @@ The first CI run on main is the first verification of the merged result.
 - **Evidence.** The commit includes Core and GUI tests. The agent was stopped during formatting and the CI checks, so
   formatting, clones, the full suites and the captures are unverified.
 
+## Handoff for the next runner (2026-12-06)
+
+This runner stops here. In order of urgency:
+
+1. **Check the first CI run on `f84d3506`.** The merge above was not built or tested. Likely failures:
+   - The test clone check. The allowlist kept main's version, so new duplicated test blocks from #451/#452 must be
+     refactored into shared helpers. Removed or shrunk blocks are recorded with `python3 scripts/check_clones.py --write`.
+   - Formatting and warnings in `7a2514ab` (#442/#443), whose agent stopped before its format check.
+   - The four resolved conflicts listed above.
+   - Fix a failure before taking new work.
+2. **#537:** the agent stopped while its rebased browser smoke runs were running. The browser job on main is the
+   evidence. The original timeouts in runs 725 and 726 came from the .NET 10 browser build and were not reproduced.
+3. **#453:** the structure-detection UI was not started. It needs the XPath match list with source anchors, break rules
+   and the profile fields, built on the shared `PreparationReviewDialog` like #451/#452.
+4. **Owner decision for #452:** the scene-break rule writes `<hr class="scene-break"/>`, which the default validation
+   profile refuses. Allow the class, or offer a class choice.
+5. **Capture-run defect, worth a TD issue:** in a full `capture_gui.py` run, the #454 `transform-rules-*` capture and
+   the new #451/#452 dialogs render overlapped and clipped, also on unmodified main. Each renders correctly alone, so
+   an earlier capture probably leaves layout state behind (suspect: the print inspector page setup). It is not covered
+   by an approved baseline.
+6. **#543 (TD-43, restored #489), ReSharper inspection gate.**
+   - The handover branch `313f2d34` was deleted with the other branches. An earlier WIP, `7bd4c3a0`, exists only in this
+     runner's ephemeral container. It added `scripts/check_inspections.py`, an inspection baseline, a CI step and
+     `tests/ci/test_inspections.py`.
+   - Main now has a Qodana gate with a falling baseline (`4d8e95e7`, `628b4c82`). Decide whether that gate satisfies
+     #543 before rebuilding the ReSharper one.
+7. **References remainders** (all partly done, see the table above):
+   - #391: unsupported CSL options such as given-name disambiguation.
+   - #388: *Add citation* should render with the saved project locale.
+   - #392/#393: bibliography settings and the References workspace.
+   - #394: note-style citations moved into footnotes.
+   - #385: native secure storage for the Zotero key.
+8. **Mobile runtime evidence for #516/#518:** simulator, emulator and device runs.
+
+### Local verification recipe used by this runner
+
+- **Commands**, run in a separate worktree:
+  - `dotnet build BookProof.slnx -c Release`
+  - `python3 scripts/format_code.py`, which must report 0
+  - `python3 scripts/check_clones.py`, which must exit 0
+  - `python3 -m unittest discover -s tests/ci`
+  - the Core suite (`dotnet run --project tests/BookProof.Tests -c Release --no-build`)
+  - the single-view build and run (`tests/BookProof.SingleView.Tests`)
+  - the GUI suite (`tests/BookProof.App.Tests`; `BOOKPROOF_TEST_FILTER` selects a subset)
+  - `python3 scripts/capture_gui.py --no-build --output <worktree>/artifacts/gui-captures --compare`
+- **Captures folder:** always pass `--output` inside your own worktree. A shared captures folder is overwritten by
+  parallel runs.
+- **Folder limit:** a `src` folder holds at most 12 `.cs` files. A subfolder keeps the parent namespace, as
+  `Dialogs/References/Zotero` does.
+- **Disk:** the container's disk fills up with several worktrees. Delete `bin` and `obj` of finished ones.
+
 ## Decisions and actions for the owner
 
 - **Workflow runs.** Run the desktop, browser and mobile workflows manually on main after this runner's pushes. Its own
   pushes start nothing.
-- **Old branches.** Delete the obsolete `claude/*` branches. The proxy blocks deletion from this runner.
+- **Old branches.** The owner deleted every branch except main on 2026-12-06.
 - **Duplicate issues.** The originals #473–#526 were closed as `duplicate` of their restored copies #528–#581.
   Deleting them needs an admin and GraphQL, which this runner does not have.
