@@ -415,8 +415,12 @@ internal sealed partial class GuiSuite
         ResizeStudio( studio, 1440 );
         Execute( studio, "workspace-print" );
 
-        // The fields: heuristic processing waits for #452, and unwrapping also waits for that toggle.
-        Execute( studio, "print-heuristics" );
+        // The fields: heuristic processing waits for #452, and unwrapping also waits for that toggle. A revealing
+        // command opens the inspector and the category is then shown directly: since #452 (f60d0313) the print-heuristics
+        // command opens the OCR heuristics review dialog instead of revealing its category, which
+        // GuiSuite.OcrHeuristicReview.cs covers.
+        Execute( studio, "print-input-encoding" );
+        panel.Reveal( PrintSettingCategory.Heuristics );
         Dispatcher.UIThread.RunJobs();
         Check( panel.StateOf( "heuristics" ) == Joined( UiText.Format( UiText.PrintSettingStateInherited, UiText.PrintSettingOff ), NotApplied( 452 ) )
             && panel.StateOf( "unwrap" ) == Joined( UiText.Format( UiText.PrintSettingStateInherited, UiText.PrintSettingOn ), UiText.Format( UiText.PrintSettingStateWaitsFor, Label( "heuristics" ) ), NotApplied( 452 ) )
