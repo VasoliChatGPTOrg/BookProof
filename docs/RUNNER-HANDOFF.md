@@ -8,6 +8,16 @@ StudioWindow is the only production UI. Commit and push each completed change.
 
 ## Current state
 
+### 6 December final runner reconciliation
+
+Latest inspected source: `7df327bc004fd623255f2472fa693dc664f79655`. [Fable archive](https://github.com/VasoliChatGPTOrg/BookProof/blob/7df327bc004fd623255f2472fa693dc664f79655/docs/RUNNER-NOTES-FABLE.md) · [Opus archive](https://github.com/VasoliChatGPTOrg/BookProof/blob/7df327bc004fd623255f2472fa693dc664f79655/docs/RUNNER-NOTES-OPUS.md). These are immutable snapshots; new evidence belongs in the current runner notes and linked issues.
+
+- Latest completed successful desktop run at reconciliation: [776](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47552849938) on `ec38fbd7`. Build [784](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47641841680) and mobile [66](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47641645722) failed before the final merged launcher fixes. Build [785](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47664953112) and Qodana [1](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47665133797) were in progress on `628b4c82`, which predates the final Opus cherry-picks. A new CI run on a descendant of `7df327bc` must verify the merged tree; do not close new fixes on an older run.
+- #580 closed on historical fixes `68a6a9d8` and `53233bf3`, passing descendant build 776, and 64/64 local loaded checks. Fable #582, #558, #599 and #610 remain open; #612–#615 track the four already implemented technical-debt refactors awaiting CI. #616 tracks the unimplemented capture-order defect.
+- Opus cherry-picks `a80e388c`, `f60d0313`, `b2a9460c`, `bb1e3567`, `f2cb34b7`, `7a2514ab` are on main but not verified together. #451/#452 native review, #453 archive comparison test, #537 browser export, #610 launcher, #442/#443 print diagnostics. Prioritize build/format/clone failures, browser regression and mobile builds, then remaining #453 UI and #452 owner decision. #543 Qodana evaluation pending.
+- Active code quality epic is #611 (historical #200 closed); the checklist includes #612–#616. The stopped Opus runner's active labels are cleared, runner provenance retained. Earlier historical issue numbers and evidence below are retained, not current ownership.
+- The owner must still choose scene-break validation policy and whether Qodana meets #543's policy. Native simulator/emulator/device execution is unverified.
+
 ### 4 December Opus handoff
 
 [Desktop build 759](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47393640642)
