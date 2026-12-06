@@ -338,17 +338,11 @@ public sealed partial class StudioWindow
                 case PrintRibbonAction.Profile or PrintRibbonAction.Rules or PrintRibbonAction.Review:
                     continue;
                 case PrintRibbonAction.Preview:
-                {
-                    var preview = command.Binding.Preview!.Value;
-                    _commandRouter.Register( command.Id, () => RunPrintPreviewCommand( preview ), PrintPreviewUnavailable );
+                    RegisterPrintPreviewCommand( command.Id, command.Binding.Preview!.Value );
                     break;
-                }
                 case PrintRibbonAction.Output:
-                {
-                    var output = command.Binding.Output!.Value;
-                    _commandRouter.Register( command.Id, () => RunPrintOutputCommandAsync( output ), PrintPreviewUnavailable );
+                    RegisterPrintOutputCommand( command.Id, command.Binding.Output!.Value );
                     break;
-                }
                 case PrintRibbonAction.Unavailable:
                     // Nothing runs: the router refuses the command with the reason, which the status line shows.
                     _commandRouter.Register( command.Id, () => Refused( command.Waiting ), () => command.Waiting );
@@ -370,4 +364,10 @@ public sealed partial class StudioWindow
         RegisterTransformRuleCommands();
         RegisterPreparationReviewCommands();
     }
+
+    private void RegisterPrintPreviewCommand( string id, PrintPreviewCommand preview ) =>
+        _commandRouter.Register( id, () => RunPrintPreviewCommand( preview ), PrintPreviewUnavailable );
+
+    private void RegisterPrintOutputCommand( string id, PrintOutputCommand output ) =>
+        _commandRouter.Register( id, () => RunPrintOutputCommandAsync( output ), PrintPreviewUnavailable );
 }
