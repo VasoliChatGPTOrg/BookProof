@@ -65,10 +65,48 @@ internal static class PrintSettingText
     /// Says where a setting's effective value comes from: the default, the book's CSS and its rule, the output device, a
     /// value the profile sets, or an explicit zero or empty text; and when a hand-over toggle keeps the profile's value from applying.
     /// A value the profile file wrote that this version refused is named first, as written, since the field inherits instead.
+    /// Issue #443 (contextual dependencies, engine-not-applied status): what else keeps the value from the print follows: a
+    /// toggle it conflicts with, a toggle it waits for, and a print that does not apply the setting yet.
     /// </summary>
-    internal static string Status( PrintSettingStatus status ) => status.RefusedValue is { } refused
-        ? UiText.Format( UiText.PrintSettingStateRefused, WrittenValue( refused ), Resolved( status ) )
-        : Resolved( status );
+    internal static string Status( PrintSettingStatus status )
+    {
+        var resolved = status.RefusedValue is { } refused ? UiText.Format( UiText.PrintSettingStateRefused, WrittenValue( refused ), Resolved( status ) ) : Resolved( status );
+        return Notes( status ).Aggregate( resolved, ( text, note ) => UiText.Format( UiText.TwoPartDetail, text, note ) );
+    }
+
+    /// <summary>
+    /// Issue #443 (engine-not-applied status, no fake effect): that the print does not apply the setting yet and which issue
+    /// builds it, or that the setting changes only the interface; null for a setting the print applies.
+    /// </summary>
+    internal static string? Effect( PrintSettingDefinition definition ) => definition.NotAppliedIssue is { } issue ? UiText.Format( UiText.PrintSettingStateNotApplied, issue )
+        : definition.InterfaceOnly ? UiText.PrintSettingStateInterfaceOnly
+        : null;
+
+    /// <summary>
+    /// What a command that stated a value says: the setting and its value as stored, and whether the print uses it or which
+    /// issue it waits for. No print command states a setting that changes only the interface.
+    /// </summary>
+    internal static string Stored( PrintSettingDefinition definition, PrintSettingValue value ) => definition.NotAppliedIssue is { } issue
+        ? UiText.Format( UiText.PrintSettingStoredNotApplied, Label( definition ), Value( definition, value ), issue )
+        : UiText.Format( UiText.PrintSettingStored, Label( definition ), Value( definition, value ) );
+
+    private static IEnumerable<string> Notes( PrintSettingStatus status )
+    {
+        if ( status.Conflict is { } conflict )
+        {
+            yield return UiText.Format( UiText.PrintSettingStateConflict, Label( conflict ) );
+        }
+
+        if ( status.WaitingFor is { } toggle )
+        {
+            yield return UiText.Format( UiText.PrintSettingStateWaitsFor, Label( toggle ) );
+        }
+
+        if ( Effect( status.Definition ) is { } effect )
+        {
+            yield return effect;
+        }
+    }
 
     private static string Resolved( PrintSettingStatus status )
     {

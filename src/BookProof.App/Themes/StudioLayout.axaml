@@ -1096,6 +1096,10 @@
     <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.PrintSettings.Gap}" />
     <Setter Property="RowSpacing" Value="{DynamicResource Studio.Layout.PrintSettings.Gap}" />
   </Style>
+  <!-- Issue #443 (cosmetic): the filter and pin toggles share the width of the Undo and Redo icon commands beside them. -->
+  <Style Selector="Window.studio Grid.studio-print-settings-top ToggleButton.studio-icon-command">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.IconCommand.Width}" />
+  </Style>
   <Style Selector="Window.studio StackPanel.studio-print-settings-fields">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.PrintSettings.FieldGap}" />
   </Style>

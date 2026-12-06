@@ -1,3 +1,4 @@
+using Vipl.BookProof.Core.Localization;
 using static Vipl.BookProof.Core.PrintSettingValue;
 
 namespace Vipl.BookProof.Tests;
@@ -18,7 +19,7 @@ internal sealed partial class CoreSuite
             var profile = PrintProfiles.Set( PrintProfiles.Set( PrintProfiles.Set( PrintProfiles.Set( empty, "size", Of( 10m ) ), "indent", Of( 0m ) ), "tocTitle", Of( "" ) ),
                 "gutter",
                 Of( 7m ) );
-            PrintSettingStatus Status( PrintProfile stated, string key ) => PrintSettingStatuses.Of( stated, PrintSettingRegistry.Find( key )!, author );
+            PrintSettingStatus Status( PrintProfile stated, string key ) => SettingStatus( stated, key, author );
 
             Check( Status( empty, "gutter" ) is { Kind: PrintSettingStatusKind.Default, Stated: false, Overrides: false, BookCss: null }
                 && Status( empty, "size" ) is { Kind: PrintSettingStatusKind.BookCss, BookCss.Source: PrintAuthorSource.StyleRule, Effective.Value.Number: 12m }
@@ -43,6 +44,121 @@ internal sealed partial class CoreSuite
                 && PrintSettingStatuses.StatedByBookCss( author ).Select( definition => definition.Key ).SequenceEqual( [ "paper", "orientation", "size", "indent", "hyphenation" ] )
                 && !PrintSettingStatuses.StatedByBookCss( PrintAuthorStyle.None ).Any(),
                 "A status disagrees with the resolver, or the settings the book's CSS states are not listed in registry order" );
+            return Task.CompletedTask;
+        } );
+
+        // Issue #443 (engine-not-applied status; no fake effect): a field the print does not apply must say so and name the
+        // issue that builds it, and a field it applies must not. The registry's marks are checked against the keys the
+        // existing engine mappings read, less those they read only to report as not applied, so a mark cannot drift from
+        // what a print does when a mapping gains or loses a setting.
+        await Test( "Every print setting is marked as applied exactly when an engine mapping applies it, and each one the print does not apply yet names its issue",
+            () =>
+        {
+            ImmutableArray<string>[] mappings =
+            [
+                PrintMargins.SettingKeys,
+                PrintPageSizes.SettingKeys,
+                PrintStylePolicy.SettingKeys,
+                [ PrintExtraCss.SettingKey ],
+                PrintFontStyle.SettingKeys,
+                PrintParagraphStyle.SettingKeys,
+                PrintBreakStyle.SettingKeys,
+                PrintFrontMatter.SettingKeys,
+                PrintOutputMetadata.SettingKeys,
+                PrintContentsSettings.SettingKeys,
+                PrintNotePlacements.SettingKeys,
+                PrintRunningSettings.SettingKeys,
+                PrintPdfSettings.SettingKeys,
+                PrintImpositionSettings.SettingKeys
+            ];
+            var applied = mappings
+                .SelectMany( keys => keys )
+                .Except( [ .. PrintPdfSettings.UnappliedKeys, .. PrintRunningSettings.UnappliedKeys, .. PrintFrontMatter.UnappliedKeys ], StringComparer.Ordinal )
+                .ToHashSet( StringComparer.Ordinal );
+
+            // A toggle that hands an applied setting to the book or the device takes effect through the resolver.
+            applied.UnionWith( PrintSettingRegistry.All
+                .Where( definition => applied.Contains( definition.Key ) )
+                .SelectMany( definition => new[] { definition.YieldsToDocumentWhen, definition.YieldsToDeviceWhen } )
+                .OfType<string>() );
+            var marked = PrintSettingRegistry.All.Where( definition => definition.Printed ).Select( definition => definition.Key ).ToHashSet( StringComparer.Ordinal );
+            Check( marked.SetEquals( applied ),
+                "Marked as applied but read by no mapping: " + string.Join( ", ", marked.Except( applied ) ) + "; applied but marked otherwise: " + string.Join( ", ", applied.Except( marked ) ) );
+            Check( PrintSettingRegistry.All.Where( definition => !definition.Printed ).All( definition => definition.NotAppliedIssue is > 0 != definition.InterfaceOnly )
+                && PrintSettingRegistry.All.Where( definition => definition.InterfaceOnly ).Select( definition => definition.Key ).SequenceEqual( [ "unit" ] )
+                && PrintSettingRegistry.Find( "heuristics" ) is { NotAppliedIssue: 452, Printed: false } && PrintSettingRegistry.Find( "hyphenation" ) is { NotAppliedIssue: null, Printed: true },
+                "A setting the print does not apply names no issue, or is marked both as waiting and as changing only the interface" );
+            Check( PrintRibbons.Commands.All( command => command.Setting is not { InterfaceOnly: true } ), "A print ribbon command states a setting that changes only the interface" );
+            return Task.CompletedTask;
+        } );
+
+        // Issue #443 (contextual dependencies) and #448 (mutually exclusive no-space and blank-line modes): an edit that switches
+        // one spacing mode on switches the other off in the same change, so a person never asks the print for both; a profile
+        // file that states both keeps them and both fields report the conflict the print itself reports. A setting that takes
+        // effect only under a toggle says which toggle holds it back, matching what the engine mappings read.
+        await Test( "Switching on one paragraph spacing mode switches the other off in one edit, a profile stating both reports the print's conflict, and a setting names the toggle it waits for",
+            () =>
+        {
+            var author = PrintAuthorStyle.Read( [ "p { margin: 0 0 1em }" ] );
+            var empty = PrintProfiles.Create( "pasusi", "Pasusi" );
+            PrintSettingStatus Status( PrintProfile stated, string key ) => SettingStatus( stated, key, author );
+            PrintProfile Stating( PrintProfile profile, string key, object value ) =>
+                PrintProfiles.Set( profile, key, value is bool flag ? Of( flag ) : Of( Convert.ToDecimal( value, System.Globalization.CultureInfo.InvariantCulture ) ) );
+
+            var blank = PrintProfiles.Edit( empty, "blankLine", Of( true ) );
+            var none = PrintProfiles.Edit( blank, "noParaSpace", Of( true ) );
+            var back = PrintProfiles.Edit( none, "blankLine", Of( true ) );
+            Check( PrintProfiles.Value( none, "noParaSpace" ).Flag && !PrintProfiles.States( none, "blankLine" )
+                && PrintProfiles.Value( back, "blankLine" ).Flag && !PrintProfiles.States( back, "noParaSpace" )
+                && PrintProfiles.Edit( blank, "noParaSpace", Of( false ) ) == PrintProfiles.Set( blank, "noParaSpace", Of( false ) )
+                && PrintProfiles.Edit( empty, "gutter", Of( 5m ) ) == PrintProfiles.Set( empty, "gutter", Of( 5m ) ),
+                "Switching on one spacing mode did not switch the other off, or an edit that excludes nothing changed more than its setting" );
+
+            var both = PrintProfiles.Set( blank, "noParaSpace", Of( true ) );
+            Check( Status( both, "noParaSpace" ).Conflict?.Key == "blankLine" && Status( both, "blankLine" ).Conflict?.Key == "noParaSpace"
+                && PrintParagraphStyle.Read( both, author ).SpacingModesConflict
+                && Status( blank, "blankLine" ).Conflict is null && Status( none, "noParaSpace" ).Conflict is null && !PrintParagraphStyle.Read( none, author ).SpacingModesConflict,
+                "A profile stating both spacing modes does not report the conflict the print reports, or a single mode reports one" );
+            Check( PrintSettingRegistry.All.Where( definition => definition.Excludes is not null )
+                    .All( definition => definition.Kind == PrintSettingKind.Toggle && PrintSettingRegistry.Find( definition.Excludes! ) is { Kind: PrintSettingKind.Toggle } other && other.Excludes == definition.Key )
+                && PrintSettingRegistry.All.Where( definition => definition.AppliesWhen is not null ).All( definition => PrintSettingRegistry.Find( definition.AppliesWhen! ) is { Kind: PrintSettingKind.Toggle } ),
+                "An exclusion is not mutual between toggles, or a setting waits for something that is no toggle" );
+
+            // The blank line size takes effect only with the blank line, as the paragraph mapping reads it.
+            Check( Status( empty, "blankLineSize" ).WaitingFor?.Key == "blankLine" && Status( blank, "blankLineSize" ).WaitingFor is null
+                && PrintParagraphStyle.Read( Stating( empty, "blankLineSize", 2 ), author ).Css == PrintParagraphStyle.Read( empty, author ).Css
+                && PrintParagraphStyle.Read( Stating( blank, "blankLineSize", 2 ), author ).Css != PrintParagraphStyle.Read( blank, author ).Css,
+                "The blank line size does not report the blank line it waits for, or the print does not ignore it without one" );
+
+            // The heuristic rules take effect only with heuristic processing, and the unwrap factor only with unwrapping too.
+            var unwrapping = Stating( empty, "unwrap", true );
+            var processing = Stating( Stating( empty, "heuristics", true ), "unwrap", false );
+            Check( Status( unwrapping, "unwrapFactor" ).WaitingFor?.Key == "heuristics" && Status( processing, "unwrapFactor" ).WaitingFor?.Key == "unwrap"
+                && Status( Stating( processing, "unwrap", true ), "unwrapFactor" ).WaitingFor is null && Status( unwrapping, "dehyphenate" ).WaitingFor?.Key == "heuristics"
+                && !OcrHeuristicOptions.FromProfile( unwrapping ).AnyEnabled && OcrHeuristicOptions.FromProfile( Stating( processing, "unwrap", true ) ).Unwrap,
+                "A heuristic setting does not report the toggle that holds it back, or the heuristics read differ" );
+            return Task.CompletedTask;
+        } );
+
+        // Issue #443 (errors at the field) and #450 (inspector diagnostics for print-only CSS and filter names): the fields
+        // whose text the print reads in parts list exactly what the print reports for the stated value, so a person sees a
+        // refused @import, a resource or a name that is no property where they typed it, not only in a print's findings.
+        await Test( "The print-only CSS and further property fields list exactly the problems the print reports for their stated values",
+            () =>
+        {
+            var empty = PrintProfiles.Create( "stil", "Stil" );
+            var profile = PrintProfiles.Set( PrintProfiles.Set( empty, "extraCss", Of( "@import 'x.css';\np { color: red }\nh1 { background: url(a.png) }" ) ), "otherCss",
+                Of( "margin-left, 1bad, color" ) );
+            PrintSettingStatus Status( PrintProfile stated, string key ) => SettingStatus( stated, key, PrintAuthorStyle.None );
+
+            Check( Status( profile, "extraCss" ).Problems.SequenceEqual( PrintExtraCss.Read( profile ).Problems.Select( problem => problem.Message ) )
+                && Status( profile, "extraCss" ).Problems.SequenceEqual( [ ErrorText.Format( ErrorText.PrintOnlyCssImportRefused, 1 ), ErrorText.Format( ErrorText.PrintOnlyCssResourceRefused, 3, "background" ) ] )
+                && Status( profile, "otherCss" ).Problems.SequenceEqual( [ ErrorText.Format( ErrorText.PrintStylePropertyNameNotValid, "1bad" ) ] )
+                && Status( profile, "otherCss" ).Problems.SequenceEqual( PrintStylePolicy.Read( profile ).UnusablePropertyMessages ),
+                "The CSS fields do not list the print's own problems: " + string.Join( " | ", Status( profile, "extraCss" ).Problems.Concat( Status( profile, "otherCss" ).Problems ) ) );
+            Check( Status( empty, "extraCss" ).Problems.IsEmpty && Status( empty, "otherCss" ).Problems.IsEmpty && Status( profile, "gutter" ).Problems.IsEmpty
+                && Status( PrintProfiles.Set( empty, "extraCss", Of( "p { color: red" ) ), "extraCss" ).Problems.SequenceEqual( [ ErrorText.PrintOnlyCssNotClosed ] ),
+                "A field without problems lists some, or CSS that does not close is not reported at its field" );
             return Task.CompletedTask;
         } );
 
@@ -135,4 +251,8 @@ internal sealed partial class CoreSuite
             return Task.CompletedTask;
         } );
     }
+
+    /// <summary>The inspector's status of the registry setting with this key, resolved with the book's CSS.</summary>
+    private static PrintSettingStatus SettingStatus( PrintProfile profile, string key, PrintAuthorStyle author ) =>
+        PrintSettingStatuses.Of( profile, PrintSettingRegistry.Find( key )!, author );
 }

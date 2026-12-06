@@ -8988,6 +8988,9 @@ Suggestion: {4}</value>
   <data name="PrintCommandNeedsComparison" xml:space="preserve">
     <value>{0} is not available yet: it needs the comparison of prints, which does not exist yet (issue #{1}).</value>
   </data>
+  <data name="PrintCommandNeedsPreparation" xml:space="preserve">
+    <value>{0} is not available yet: the print does not apply the preparation settings and transform rules yet, so there are no preparation changes to show (issue #{1}). The Text, CSS and HTML rule editors show the changes of their rules before they are applied.</value>
+  </data>
   <data name="TransformRulesHelp" xml:space="preserve">
     <value>Rules run in the order listed over the text of the Revision's content documents, never over its markup. A dry run changes nothing; Apply writes the accepted changes as one step that Undo reverses. The Original is never changed.</value>
   </data>
@@ -10192,7 +10195,10 @@ Suggestion: {4}</value>
     <value>Print settings category</value>
   </data>
   <data name="PrintSettingsStored" xml:space="preserve">
-    <value>Stored in the print profile "{0}". The print of the revision is laid out with these settings.</value>
+    <value>Stored in the print profile "{0}". The print of the revision is laid out with these settings, except those whose field says the print does not apply them yet.</value>
+  </data>
+  <data name="PrintSettingsStatesNotApplied" xml:space="preserve">
+    <value>The profile states {0} settings that the print does not apply yet: {1}.</value>
   </data>
   <data name="PrintSettingsNoMatch" xml:space="preserve">
     <value>No print setting matches.</value>
@@ -10214,6 +10220,18 @@ Suggestion: {4}</value>
   </data>
   <data name="PrintSettingStateChanged" xml:space="preserve">
     <value>Changed from {0}</value>
+  </data>
+  <data name="PrintSettingStateNotApplied" xml:space="preserve">
+    <value>Not applied by the print yet (issue #{0})</value>
+  </data>
+  <data name="PrintSettingStateInterfaceOnly" xml:space="preserve">
+    <value>Changes only how the interface shows values; the print does not use it</value>
+  </data>
+  <data name="PrintSettingStateConflict" xml:space="preserve">
+    <value>Excludes {0}, which is also on: the print applies neither</value>
+  </data>
+  <data name="PrintSettingStateWaitsFor" xml:space="preserve">
+    <value>Takes effect only while {0} is on</value>
   </data>
   <data name="PrintSettingStateFromBookCss" xml:space="preserve">
     <value>From the book's CSS ({1}): {0}</value>
@@ -10303,7 +10321,10 @@ Suggestion: {4}</value>
     <value>{0} is in the print settings inspector.</value>
   </data>
   <data name="PrintSettingStored" xml:space="preserve">
-    <value>{0}: {1}. Stored in the print profile; not applied to any output yet.</value>
+    <value>{0}: {1}. Stored in the print profile; the print of the revision uses it.</value>
+  </data>
+  <data name="PrintSettingStoredNotApplied" xml:space="preserve">
+    <value>{0}: {1}. Stored in the print profile; the print does not apply it yet (issue #{2}).</value>
   </data>
   <data name="PrintSettingOn" xml:space="preserve">
     <value>on</value>

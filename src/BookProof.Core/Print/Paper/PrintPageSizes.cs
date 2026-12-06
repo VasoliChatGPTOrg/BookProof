@@ -17,6 +17,9 @@ public static class PrintPageSizes
     private const string SheetKey = "sheetPaper";
     private const string Landscape = "landscape";
 
+    /// <summary>The settings read here, by key.</summary>
+    public static ImmutableArray<string> SettingKeys { get; } = [ PaperKey, OrientationKey, OutputDeviceKey, SheetKey ];
+
     /// <summary>The trim size of each page.</summary>
     /// <param name="documentPaper">The paper the book's CSS states, if any, as a catalog identifier or custom size.</param>
     /// <param name="documentOrientation">The orientation the book's CSS states, if any.</param>

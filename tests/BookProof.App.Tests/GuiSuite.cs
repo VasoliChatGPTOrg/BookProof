@@ -98,6 +98,9 @@ internal sealed partial class GuiSuite : IDisposable
         PrintSettingsInspector();
         PaperAndDevicePickers();
         PrintSettingStatusAndHistory();
+        PrintSettingEffects();
+        PrintSettingDependencies();
+        PrintSettingDiagnostics();
         PrintProfileFindingsAndParagraphCss();
         TypingCompletion();
         StylesheetCompletion();

@@ -10,19 +10,24 @@ namespace Vipl.BookProof.App.Shell.Panels;
 /// the changed ones. Each field says where its effective value comes from, resolved with the book's CSS, and what the
 /// profile keeps without applying (refused values and fields of a newer file) is listed, a refused value with its field.
 /// Every edit and every field, category or group reset is one profile change that undo returns; the inspector never
-/// applies a setting to any output.
+/// applies a setting to any output. Issue #443 (contextual dependencies, engine-not-applied status, diagnostics): a field
+/// says when the print does not apply it yet, when it conflicts with or waits for a toggle, and lists what the print takes
+/// no part of in its value; switching on a toggle switches off the one it excludes, and fields whose value follows an edit
+/// show their new value at once.
 /// </summary>
 internal sealed class PrintSettingsPanel
 {
     /// <summary>
     /// What a setting's row shows: its editor, the line that says where the value comes from, and its reset. The row
-    /// remembers the value its editor shows, so that an editor reporting that value back states nothing.
+    /// remembers the value its editor shows, so that an editor reporting that value back states nothing. The problems line
+    /// lists what the print takes no part of in the stated value, and is hidden while there is none.
     /// </summary>
-    private sealed class Row( PrintSettingDefinition definition, Control editor, TextBlock state, Button reset, PrintSettingValue shown )
+    private sealed class Row( PrintSettingDefinition definition, Control editor, TextBlock state, TextBlock problems, Button reset, PrintSettingValue shown )
     {
         public PrintSettingDefinition Definition { get; } = definition;
         public Control Editor { get; } = editor;
         public TextBlock State { get; } = state;
+        public TextBlock Problems { get; } = problems;
         public Button Reset { get; } = reset;
         public PrintSettingValue Shown { get; set; } = shown;
     }
@@ -183,6 +188,9 @@ internal sealed class PrintSettingsPanel
     internal PaperPicker? PaperPickerOf( string key ) => _paperPickers.GetValueOrDefault( key );
 
     internal string? StateOf( string key ) => _rows.GetValueOrDefault( key )?.State.Text;
+
+    /// <summary>What a listed field's problems line shows, or null while it shows none.</summary>
+    internal string? ProblemsOf( string key ) => _rows.GetValueOrDefault( key )?.Problems is { IsVisible: true } problems ? problems.Text : null;
 
     internal Button? ResetOf( string key ) => _rows.GetValueOrDefault( key )?.Reset;
 
@@ -350,9 +358,10 @@ internal sealed class PrintSettingsPanel
     }
 
     /// <summary>
-    /// States a value from a field. A field that only reports the value it already shows states nothing: text fields
-    /// report their first text after they are listed. Successive values of one field are one undoable step. A refused
-    /// value leaves the profile alone and is explained on the field's own line.
+    /// States a value from a field as a person's edit, which switches off a toggle it excludes. A field that only reports the
+    /// value it already shows states nothing: text fields report their first text after they are listed. Successive values
+    /// of one field are one undoable step. A refused value leaves the profile alone and is explained on the field's own line.
+    /// When another listed field's value follows the edit, the fields are listed again with the focus kept where it was.
     /// </summary>
     private void State( PrintSettingDefinition definition, PrintSettingValue value )
     {
@@ -361,7 +370,7 @@ internal sealed class PrintSettingsPanel
         PrintProfile edited;
         try
         {
-            edited = PrintProfiles.Set( Profile, definition.Key, value );
+            edited = PrintProfiles.Edit( Profile, definition.Key, value );
         }
         catch ( InvalidDataException refused )
         {
@@ -373,12 +382,25 @@ internal sealed class PrintSettingsPanel
         _history.Record( Profile, edited, UiText.Format( UiText.PrintSettingsChangeField, PrintSettingText.Label( definition ) ), definition.Key );
         Profile = edited;
         row.Shown = value;
-        foreach ( var listed in _rows.Values )
+        if ( _rows.Values.Any( listed => listed != row && StatusOf( listed.Definition.Key ).Effective.Value != listed.Shown ) )
         {
-            ShowState( listed );
+            var focused = row.Editor.IsKeyboardFocusWithin;
+            Render();
+            if ( focused )
+            {
+                Editor( definition.Key )?.Focus();
+            }
+        }
+        else
+        {
+            foreach ( var listed in _rows.Values )
+            {
+                ShowState( listed );
+            }
+
+            ShowStatus();
         }
 
-        ShowStatus();
         Edited?.Invoke( Profile );
     }
 
@@ -447,6 +469,12 @@ internal sealed class PrintSettingsPanel
     private void ShowStatus()
     {
         Status.Text = UiText.Format( UiText.PrintSettingsStored, Profile.Name );
+        string[] notApplied = [ .. PrintSettingRegistry.All.Where( definition => !definition.Printed && PrintProfiles.States( Profile, definition.Key ) ).Select( PrintSettingText.Label ) ];
+        if ( notApplied.Length > 0 )
+        {
+            Status.Text += " " + UiText.Format( UiText.PrintSettingsStatesNotApplied, notApplied.Length, string.Join( ", ", notApplied ) );
+        }
+
         string[] fromBook = [ .. PrintSettingStatuses.StatedByBookCss( _bookStyle ).Select( PrintSettingText.Label ) ];
         BookStyle.Text = !_bookOpen ? UiText.PrintSettingsNoBook
             : fromBook.Length == 0 ? UiText.PrintSettingsBookCssNone
@@ -500,7 +528,10 @@ internal sealed class PrintSettingsPanel
         };
         Describe( reset, UiText.Format( UiText.PrintSettingsResetField, PrintSettingText.Label( definition ) ) );
         reset.Click += ( _, _ ) => Commit( PrintProfiles.Reset( Profile, definition.Key ), UiText.Format( UiText.PrintSettingsResetField, PrintSettingText.Label( definition ) ) );
-        var row = new Row( definition, editor, Text( "", "muted" ), reset, shown );
+        var problems = WrappedText( "" );
+        problems.Name = "PrintSettingProblems_" + definition.Key;
+        problems.Classes.Add( "studio-error" );
+        var row = new Row( definition, editor, Text( "", "muted" ), problems, reset, shown );
         row.State.TextWrapping = TextWrapping.Wrap;
         _rows[ definition.Key ] = row;
         ShowState( row );
@@ -521,6 +552,7 @@ internal sealed class PrintSettingsPanel
 
         field.Children.Add( line );
         field.Children.Add( row.State );
+        field.Children.Add( row.Problems );
         if ( PrintSettingText.Help( definition ) is { } help )
         {
             var explained = WrappedText( help );
@@ -610,14 +642,17 @@ internal sealed class PrintSettingsPanel
 
     /// <summary>
     /// Says where the row's value comes from, resolved with the book's CSS, and gives the same words to assistive
-    /// technology as the editor's status. The reset is offered while the profile states the setting or holds a refused value for it.
+    /// technology as the editor's status, followed by what the print takes no part of in the value. The reset is offered while
+    /// the profile states the setting or holds a refused value for it.
     /// </summary>
     private void ShowState( Row row )
     {
         var status = StatusOf( row.Definition.Key );
         row.State.Classes.Set( "studio-error", false );
         row.State.Text = PrintSettingText.Status( status );
-        AutomationProperties.SetItemStatus( row.Editor, row.State.Text );
+        row.Problems.Text = string.Join( Environment.NewLine, status.Problems );
+        row.Problems.IsVisible = !status.Problems.IsEmpty;
+        AutomationProperties.SetItemStatus( row.Editor, status.Problems.Aggregate( row.State.Text, ( text, problem ) => UiText.Format( UiText.TwoPartDetail, text, problem ) ) );
         row.Reset.IsEnabled = status.Resettable;
     }
 }

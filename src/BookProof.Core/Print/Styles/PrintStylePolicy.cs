@@ -54,7 +54,10 @@ public sealed record PrintStyleText( string Text, int Removed, int Expanded, int
 /// </summary>
 public sealed partial class PrintStylePolicy
 {
-    private const string KeepInlineKey = "sourceCss", OtherKey = "otherCss", ExpandKey = "expandCss", CustomPropertyPrefix = "--";
+    /// <summary>The key of the setting that lists further properties to take out.</summary>
+    public const string OtherPropertiesKey = "otherCss";
+
+    private const string KeepInlineKey = "sourceCss", ExpandKey = "expandCss", CustomPropertyPrefix = "--";
 
     /// <summary>The toggle of each filter.</summary>
     private static readonly ImmutableArray<( string Key, PrintStyleFilters Filter )> FilterKeys =
@@ -62,6 +65,9 @@ public sealed partial class PrintStylePolicy
         ( "filterFonts", PrintStyleFilters.Fonts ), ( "filterMargins", PrintStyleFilters.Margins ), ( "filterPadding", PrintStyleFilters.Padding ),
         ( "filterFloats", PrintStyleFilters.Floats ), ( "filterColors", PrintStyleFilters.Colors )
     ];
+
+    /// <summary>The settings read here, by key.</summary>
+    public static ImmutableArray<string> SettingKeys { get; } = [ KeepInlineKey, .. FilterKeys.Select( entry => entry.Key ), OtherPropertiesKey, ExpandKey ];
 
     private readonly ImmutableHashSet<string> _other;
 
@@ -98,6 +104,9 @@ public sealed partial class PrintStylePolicy
     /// <summary>What the list of further properties holds that is no property name; it takes no part.</summary>
     public ImmutableArray<string> UnusableProperties { get; }
 
+    /// <summary>Why each entry of <see cref="UnusableProperties"/> takes no part, as the print and the settings inspector report it.</summary>
+    public IEnumerable<string> UnusablePropertyMessages => UnusableProperties.Select( name => ErrorText.Format( ErrorText.PrintStylePropertyNameNotValid, name ) );
+
     public bool ExpandsShorthands { get; }
 
     /// <summary>Whether the policy changes any declaration it keeps; without that a stylesheet is used as the book holds it.</summary>
@@ -114,7 +123,7 @@ public sealed partial class PrintStylePolicy
     {
         ArgumentNullException.ThrowIfNull( profile );
         var filters = FilterKeys.Where( entry => PrintProfiles.Value( profile, entry.Key ).Flag ).Aggregate( PrintStyleFilters.None, ( all, entry ) => all | entry.Filter );
-        return new( PrintProfiles.Value( profile, KeepInlineKey ).Flag, filters, PrintProfiles.Value( profile, OtherKey ).Text, PrintProfiles.Value( profile, ExpandKey ).Flag );
+        return new( PrintProfiles.Value( profile, KeepInlineKey ).Flag, filters, PrintProfiles.Value( profile, OtherPropertiesKey ).Text, PrintProfiles.Value( profile, ExpandKey ).Flag );
     }
 
     /// <summary>Whether the policy takes a property out, by its name alone.</summary>

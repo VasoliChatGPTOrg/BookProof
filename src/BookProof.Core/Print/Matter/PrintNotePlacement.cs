@@ -28,6 +28,9 @@ public static class PrintNotePlacements
 {
     private const string SettingKey = "footnotePlacement";
 
+    /// <summary>The settings read here, by key.</summary>
+    public static ImmutableArray<string> SettingKeys { get; } = [ SettingKey ];
+
     public static PrintNotePlacement Read( PrintProfile profile )
     {
         ArgumentNullException.ThrowIfNull( profile );

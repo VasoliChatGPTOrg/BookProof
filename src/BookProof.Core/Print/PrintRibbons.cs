@@ -55,10 +55,13 @@ public enum PrintOutputCommand
     ExportPdf, Preflight, Report
 }
 
-/// <summary>What an unavailable print command waits for: sending a print to a printer, or comparing two prints.</summary>
+/// <summary>
+/// What an unavailable print command waits for: sending a print to a printer, comparing two prints, or a print that applies
+/// the preparation settings and transform rules, whose changes could then be compared and inspected.
+/// </summary>
 public enum PrintRibbonPrerequisite
 {
-    None, Printer, Comparison
+    None, Printer, Comparison, Preparation
 }
 
 /// <summary>How a placed command is drawn: a large command, a labelled small command, an icon or a compact field.</summary>
@@ -129,7 +132,7 @@ public static class PrintRibbons
     private const int ProfileIssue = 444, PaperIssue = 445, PreviewIssue = 446, FontIssue = 447, ParagraphIssue = 448, FlowIssue = 449, CssIssue = 450,
         NormalizationIssue = 451, HeuristicsIssue = 452, StructureIssue = 453, TextRulesIssue = 454, CssRulesIssue = 455, HtmlRulesIssue = 456,
         CoverIssue = 457, ContentsIssue = 458, RunningIssue = 459, NotesIssue = 460, PdfIssue = 461, SheetIssue = 462, MarginsIssue = 416,
-        InspectorIssue = 443, OutputIssue = 418;
+        InspectorIssue = 443, OutputIssue = 418, PrintComparisonIssue = 591;
 
     public static ImmutableArray<PrintRibbonBinding> Commands { get; } =
     [
@@ -179,7 +182,7 @@ public static class PrintRibbons
         Reveal( "print-css", CssIssue, "extraCss" ),
         Toggle( "print-source-styles", CssIssue, "sourceCss" ),
         Reveal( "print-filter-styles", CssIssue, "filterFonts" ),
-        Waits( "print-compare", PreviewIssue, PrintRibbonPrerequisite.Comparison ),
+        Waits( "print-compare", PrintComparisonIssue, PrintRibbonPrerequisite.Comparison ),
         Edit( "print-punctuation", NormalizationIssue, "punctuation" ),
         Edit( "print-transliterate", NormalizationIssue, "transliterate" ),
         Reveal( "print-input-encoding", NormalizationIssue, "encoding" ),
@@ -198,8 +201,8 @@ public static class PrintRibbons
         new( "print-html-rules", HtmlRulesIssue, PrintRibbonAction.Rules ),
         new( "print-add-rule", TextRulesIssue, PrintRibbonAction.Rules ),
         Open( "print-all-rules", TextRulesIssue, PrintSettingCategory.TransformRules ),
-        Waits( "print-compare-changes", TextRulesIssue, PrintRibbonPrerequisite.Comparison ),
-        Waits( "print-inspect-changes", TextRulesIssue, PrintRibbonPrerequisite.Comparison ),
+        Waits( "print-compare-changes", TextRulesIssue, PrintRibbonPrerequisite.Preparation ),
+        Waits( "print-inspect-changes", TextRulesIssue, PrintRibbonPrerequisite.Preparation ),
         Profile( "print-reset-preparation" ),
         Open( "print-diagnostics", PdfIssue, PrintSettingCategory.Diagnostics ),
         Open( "print-cover", CoverIssue, PrintSettingCategory.CoverAndMetadata ),

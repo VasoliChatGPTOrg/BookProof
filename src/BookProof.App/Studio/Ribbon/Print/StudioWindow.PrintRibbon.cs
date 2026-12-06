@@ -12,13 +12,14 @@ public sealed partial class StudioWindow
 
     /// <summary>
     /// Names a control that shows a command's short label by the command's full title, for assistive technology and the
-    /// tooltip. A command that waits for a missing part says why in its tooltip, which a disabled control still shows.
+    /// tooltip. A command that waits for a missing part says why in its tooltip, which a disabled control still shows, and
+    /// one whose setting the print does not apply yet says that too.
     /// </summary>
     private T Titled<T>( T control ) where T : Control
     {
         var command = _printCommands[ ( string ) control.Tag! ];
         Describe( control, command.Title );
-        ToolTip.SetTip( control, command.Waiting ?? CommandTip( command.Id, command.Title ) );
+        ToolTip.SetTip( control, command.Waiting ?? PrintSettingTip( command ) ?? CommandTip( command.Id, command.Title ) );
         ToolTip.SetShowOnDisabled( control, true );
         return control;
     }

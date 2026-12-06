@@ -89,9 +89,9 @@ internal sealed class PrintStyles( PrintStylePolicy policy, PrintExtraCss printO
     /// <summary>What the CSS settings could not do as stated: ignored property names, unused print-only CSS and shorthands kept as written.</summary>
     internal IEnumerable<PrintFinding> Findings()
     {
-        foreach ( var name in policy.UnusableProperties )
+        foreach ( var message in policy.UnusablePropertyMessages )
         {
-            yield return new( PrintFindingKind.StyleFilterNameIgnored, ErrorText.Format( ErrorText.PrintStylePropertyNameNotValid, name ) );
+            yield return new( PrintFindingKind.StyleFilterNameIgnored, message );
         }
 
         foreach ( var problem in printOnly.Problems )

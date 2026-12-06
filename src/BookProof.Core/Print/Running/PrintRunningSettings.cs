@@ -26,6 +26,9 @@ public sealed record PrintRunningSettings( string HeaderTemplate, string FooterT
     /// <summary>The settings read here, by key.</summary>
     public static ImmutableArray<string> SettingKeys { get; } = [ HeaderKey, FooterKey, HeaderTextKey, FooterTextKey, NumberStartKey, SkipKey, RomanKey, PageMapKey, HeaderOffsetKey, FooterOffsetKey ];
 
+    /// <summary>The settings among <see cref="SettingKeys"/> that are read only to report that the print does not apply them.</summary>
+    public static ImmutableArray<string> UnappliedKeys { get; } = [ PageMapKey ];
+
     /// <summary>Whether any page can carry a header or a footer.</summary>
     public bool HasRunningText => HeaderTemplate.Length > 0 || FooterTemplate.Length > 0;
 

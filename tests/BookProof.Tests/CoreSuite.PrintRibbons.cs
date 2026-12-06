@@ -75,6 +75,15 @@ internal sealed partial class CoreSuite
             Check( PrintRibbons.Find( "print-normalize-text" ) is { Action: PrintRibbonAction.Review, Issue: 451, Category: PrintSettingCategory.TextNormalization, Key: null }
                 && PrintRibbons.Find( "print-heuristics" ) is { Action: PrintRibbonAction.Review, Issue: 452, Category: PrintSettingCategory.Heuristics, Key: null },
                 "Normalize book text or Heuristic processing does not open its review" );
+            // Issue #442 (no fake effects; separate linked issues for missing operations): with the preview, PDF export,
+            // preflight and every rule editor built, exactly four commands still wait, each for the part that is really
+            // missing and the open issue that owns it: a printer (#418), the before and after comparison of two prints, which
+            // #446 handed to #591, and a print that applies the preparation, without which there are no preparation changes
+            // to compare or inspect (#454).
+            Check( waiting.Order( StringComparer.Ordinal ).SequenceEqual( [ "print-compare", "print-compare-changes", "print-document", "print-inspect-changes" ], StringComparer.Ordinal )
+                && PrintRibbons.Find( "print-compare" ) is { Prerequisite: PrintRibbonPrerequisite.Comparison, Issue: 591 }
+                && new[] { "print-compare-changes", "print-inspect-changes" }.All( id => PrintRibbons.Find( id ) is { Prerequisite: PrintRibbonPrerequisite.Preparation, Issue: 454 } ),
+                "The waiting print commands are not exactly the printer, the print comparison and the preparation review, each with its owning issue: " + string.Join( ", ", waiting ) );
             Check( new[] { "print-document", "print-compare", "print-compare-changes" }
                     .All( waiting.Contains )
                 // Issues #418 (PDF export) and #461 (preflight and its report): since the print engine is reachable from

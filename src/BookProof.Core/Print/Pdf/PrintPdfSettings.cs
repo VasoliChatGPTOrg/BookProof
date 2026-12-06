@@ -35,6 +35,9 @@ public sealed record PrintPdfSettings( PrintPdfFormat Format, bool WritesLinks, 
     /// <summary>The settings read here, by key.</summary>
     public static ImmutableArray<string> SettingKeys { get; } = [ FormatKey, LinksKey, TaggedKey, CompressKey, ImageDpiKey, PrettyKey, DebugLinksKey, DebugStagesKey, UncompressedKey, VerboseKey ];
 
+    /// <summary>The settings among <see cref="SettingKeys"/> that are read only to report that the print does not apply them.</summary>
+    public static ImmutableArray<string> UnappliedKeys { get; } = [ TaggedKey, ImageDpiKey, PrettyKey, DebugLinksKey, DebugStagesKey, VerboseKey ];
+
     public static PrintPdfSettings Read( PrintProfile profile )
     {
         ArgumentNullException.ThrowIfNull( profile );

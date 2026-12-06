@@ -61,8 +61,8 @@ internal sealed partial class GuiSuite
         Check( catalog.Select( command => command.Title ).Distinct().Count() == catalog.Length && catalog.Select( command => command.Id ).SequenceEqual( Vipl.BookProof.Core.PrintRibbons.Commands.Select( command => command.Id ) ),
             "Two print commands share a title, or the interface catalog differs from the Core commands" );
 
-        // No engine is behind output, preview, preflight or the rule editor yet: each such command is disabled, says what it
-        // waits for and which issue builds it, wherever it is found, and running it changes nothing.
+        // A command whose feature does not exist yet is disabled, says what it waits for and which issue builds it, wherever it
+        // is found, and running it changes nothing.
         ResizeStudio( studio, 1440 );
         var waiting = catalog.Where( command => command.Binding.Action == PrintRibbonAction.Unavailable ).ToArray();
         Check( waiting.Length > 0 && waiting.All( command => command.Waiting!.Contains( "#" + command.Issue, StringComparison.Ordinal ) && command.Waiting.Contains( command.Title, StringComparison.Ordinal ) )
@@ -85,7 +85,13 @@ internal sealed partial class GuiSuite
         // and after (print-compare, which waits for the comparison of prints) takes its place as the Preview-group example.
         // Issues #418 and #461 (PDF export, preflight): Export PDF and Preflight work on the print now and no longer wait;
         // Print (print-document, which waits for a printer) takes their place as the Print Output example.
-        foreach ( var id in new[] { "print-document", "print-compare", "print-compare-changes" } )
+        // Issue #442 (disabled commands state their missing prerequisite; no fake effects): Before and after waits for the
+        // comparison of prints (#591), and Compare changes and Inspect changes wait for an output-only preparation, which the
+        // print does not apply yet (#454), so each of the four waiting commands says so in search and the status.
+        foreach ( var id in new[]
+        {
+            "print-document", "print-compare", "print-compare-changes", "print-inspect-changes"
+        } )
         {
             var command = catalog.Single( entry => entry.Id == id );
             Check( studio.SearchCommandsFor( command.Title ).Any( match => match.Id == id && match.Category == UiText.PrintCategory && match.DisabledReason == command.Waiting ), id + " is not found by its title with its reason" );

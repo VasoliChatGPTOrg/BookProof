@@ -25,6 +25,9 @@ public static class PrintMargins
     private const string RightBinding = "right";
     private const long MicrometersPerMillimeter = 1_000;
 
+    /// <summary>The settings read here, by key.</summary>
+    public static ImmutableArray<string> SettingKeys { get; } = [ SettingKey, GutterKey, BindingKey ];
+
     public static ImmutableArray<PrintMarginPreset> Presets { get; } =
     [
         new( "normal", 25_400, 25_400, 25_400, 25_400, false ),

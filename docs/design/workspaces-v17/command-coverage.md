@@ -211,7 +211,8 @@ categories of its group. No workspace other than Print offers them.
 drafts. A command bound to the profile changes only the project's print profile, as one step of the settings
 inspector's undo history (`PrintProfileHistory`), so Undo and Redo in the inspector take back a ribbon edit exactly
 like an inspector edit; successive values of one field are one step, as in the inspector. No command changes a book or
-a draft. A command that needs a part that does not exist yet (printing on a printer, the comparison of two prints) is
+a draft. A command that needs a part that does not exist yet (printing on a printer, the comparison of two prints, an
+output-only preparation of the text) is
 registered, searchable and placed, but
 unavailable: its control is disabled, and its tooltip, its search entry and the status line say what it waits for and
 which issue builds it. It leaves this state in the commit that implements that part.
@@ -235,11 +236,11 @@ settings stay in the inspector. Print offers the shared [Validation ribbon](#val
 | Page Layout / Page setup | `print-margins` | Margins | Reveals and focuses the setting in the Print inspector | [#416](https://github.com/VasoliChatGPTOrg/BookProof/issues/416) |
 | Page Layout / Page setup | `print-orientation` | Orientation | Compact field: shows the resolved value with its unit and edits it in the project print profile | [#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444) |
 | Page Layout / Page setup | `print-page-setup` | Advanced page setup | Opens the category in the Print inspector | [#443](https://github.com/VasoliChatGPTOrg/BookProof/issues/443) |
-| Page Layout / Page setup | `print-sections` | Chapter and section breaks | Reveals and focuses the setting in the Print inspector | [#453](https://github.com/VasoliChatGPTOrg/BookProof/issues/453) |
+| Page Layout / Page setup | `print-sections` | Chapter and section breaks | Reveals and focuses the setting in the Print inspector; the print does not apply it yet ([#453](https://github.com/VasoliChatGPTOrg/BookProof/issues/453)), as its inspector field, tooltip and status say | [#453](https://github.com/VasoliChatGPTOrg/BookProof/issues/453) |
 | Page Layout / Binding | `print-binding-edge` | Binding edge | Compact field: shows the resolved value with its unit and edits it in the project print profile | [#416](https://github.com/VasoliChatGPTOrg/BookProof/issues/416) |
 | Page Layout / Binding | `print-gutter` | Gutter | Compact field: shows the resolved value with its unit and edits it in the project print profile | [#416](https://github.com/VasoliChatGPTOrg/BookProof/issues/416) |
-| Page Layout / Columns | `print-columns` | Columns | Compact field: shows the resolved value with its unit and edits it in the project print profile | [#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444) |
-| Page Layout / Columns | `print-column-gap` | Column gap | Compact field: shows the resolved value with its unit and edits it in the project print profile | [#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444) |
+| Page Layout / Columns | `print-columns` | Columns | Compact field: shows the resolved value with its unit and edits it in the project print profile; the print does not apply it yet ([#588](https://github.com/VasoliChatGPTOrg/BookProof/issues/588)), as its inspector field, tooltip and status say | [#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444) |
+| Page Layout / Columns | `print-column-gap` | Column gap | Compact field: shows the resolved value with its unit and edits it in the project print profile; the print does not apply it yet ([#588](https://github.com/VasoliChatGPTOrg/BookProof/issues/588)), as its inspector field, tooltip and status say | [#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444) |
 | Page Layout / Preview | `print-view-single` | Single page | Works on the native print preview of the Revision; unavailable with its reason while there is no print to show | [#446](https://github.com/VasoliChatGPTOrg/BookProof/issues/446) |
 | Page Layout / Preview | `print-view-facing` | Facing pages | Works on the native print preview of the Revision; unavailable with its reason while there is no print to show | [#446](https://github.com/VasoliChatGPTOrg/BookProof/issues/446) |
 | Page Layout / Preview | `print-view-multiple` | Multiple pages | Works on the native print preview of the Revision; unavailable with its reason while there is no print to show | [#446](https://github.com/VasoliChatGPTOrg/BookProof/issues/446) |
@@ -248,7 +249,7 @@ settings stay in the inspector. Print offers the shared [Validation ribbon](#val
 | Page Layout / Preview | `print-next-page` | Next printed page | Works on the native print preview of the Revision; unavailable with its reason while there is no print to show | [#446](https://github.com/VasoliChatGPTOrg/BookProof/issues/446) |
 | Page Layout / Preview | `print-actual-size` | Actual size | Works on the native print preview of the Revision; unavailable with its reason while there is no print to show | [#446](https://github.com/VasoliChatGPTOrg/BookProof/issues/446) |
 | Page Layout / Preview | `print-margin-guides` | Margin guides | Works on the native print preview of the Revision; unavailable with its reason while there is no print to show | [#446](https://github.com/VasoliChatGPTOrg/BookProof/issues/446) |
-| Page Layout / Settings | `print-page-offsets` | Page offsets | Reveals and focuses the setting in the Print inspector | [#416](https://github.com/VasoliChatGPTOrg/BookProof/issues/416) |
+| Page Layout / Settings | `print-page-offsets` | Page offsets | Reveals and focuses the setting in the Print inspector; the print does not apply it yet ([#416](https://github.com/VasoliChatGPTOrg/BookProof/issues/416)), as its inspector field, tooltip and status say | [#416](https://github.com/VasoliChatGPTOrg/BookProof/issues/416) |
 | Page Layout / Settings | `print-inspector` | Print settings inspector | Shows the Print inspector at the category it lists, which follows the open ribbon | [#443](https://github.com/VasoliChatGPTOrg/BookProof/issues/443) |
 | Typography / Fonts | `print-font-family` | Print font | Compact field: shows the resolved value with its unit and edits it in the project print profile. The print engine sets a stated font over the book's, followed by the default generic family | [#447](https://github.com/VasoliChatGPTOrg/BookProof/issues/447) |
 | Typography / Fonts | `print-font-size` | Print font size | Compact field: shows the resolved value with its unit and edits it in the project print profile. The print engine uses a stated size as the base size and rescales the book's absolute sizes to it unless source sizes are preserved | [#447](https://github.com/VasoliChatGPTOrg/BookProof/issues/447) |
@@ -273,31 +274,31 @@ settings stay in the inspector. Print offers the shared [Validation ribbon](#val
 | Typography / CSS and styles | `print-source-styles` | Preserve source styles | Stores the toggle in the project print profile; shown checked. The print keeps or drops style attributes accordingly and never changes the book | [#450](https://github.com/VasoliChatGPTOrg/BookProof/issues/450) |
 | Typography / CSS and styles | `print-filter-styles` | Filter styles | Reveals and focuses the setting in the Print inspector; the print lays the book out without the filtered property families and listed properties, optionally after expanding box shorthands | [#450](https://github.com/VasoliChatGPTOrg/BookProof/issues/450) |
 | Typography / CSS and styles | `print-css-rules` | CSS transform rules | Opens the ordered CSS rule editor with dry run, the cascade before and after each change and explicit apply | [#455](https://github.com/VasoliChatGPTOrg/BookProof/issues/455) |
-| Typography / Preview | `print-compare` | Before and after | Unavailable: waits for the before and after comparison of prints; the tooltip and status name the issue | [#446](https://github.com/VasoliChatGPTOrg/BookProof/issues/446) |
+| Typography / Preview | `print-compare` | Before and after | Unavailable: waits for the before and after comparison of prints; the tooltip, search and status name the issue | [#591](https://github.com/VasoliChatGPTOrg/BookProof/issues/591) |
 | Typography / Preview | `print-inspector` | Print settings inspector | placed again | #443 |
 | Typography / Preview | `print-fit-page` | Fit page | placed again | #446 |
 | Typography / Preview | `print-margin-guides` | Margin guides | placed again | #446 |
-| Preparation / Text | `print-punctuation` | Punctuation normalization | Compact field: shows the resolved value with its unit and edits it in the project print profile | [#451](https://github.com/VasoliChatGPTOrg/BookProof/issues/451) |
-| Preparation / Text | `print-input-encoding` | Input encoding | Reveals and focuses the setting in the Print inspector | [#451](https://github.com/VasoliChatGPTOrg/BookProof/issues/451) |
-| Preparation / Text | `print-transliterate` | Transliteration | Compact field: shows the resolved value with its unit and edits it in the project print profile | [#451](https://github.com/VasoliChatGPTOrg/BookProof/issues/451) |
+| Preparation / Text | `print-punctuation` | Punctuation normalization | Compact field: shows the resolved value with its unit and edits it in the project print profile; the print does not apply it yet ([#451](https://github.com/VasoliChatGPTOrg/BookProof/issues/451)), as its inspector field, tooltip and status say | [#451](https://github.com/VasoliChatGPTOrg/BookProof/issues/451) |
+| Preparation / Text | `print-input-encoding` | Input encoding | Reveals and focuses the setting in the Print inspector; the print does not apply it yet ([#451](https://github.com/VasoliChatGPTOrg/BookProof/issues/451)), as its inspector field, tooltip and status say | [#451](https://github.com/VasoliChatGPTOrg/BookProof/issues/451) |
+| Preparation / Text | `print-transliterate` | Transliteration | Compact field: shows the resolved value with its unit and edits it in the project print profile; the print does not apply it yet ([#451](https://github.com/VasoliChatGPTOrg/BookProof/issues/451)), as its inspector field, tooltip and status say | [#451](https://github.com/VasoliChatGPTOrg/BookProof/issues/451) |
 | Preparation / Text | `print-normalize-text` | Normalize book text | Opens the text normalization review: Serbian Latin/Cyrillic, smart or plain punctuation or opt-in ASCII spelling previewed over the Revision with warnings and words left as written, accepted change by change and applied as one undoable step | [#451](https://github.com/VasoliChatGPTOrg/BookProof/issues/451) |
 | Preparation / Heuristics | `print-heuristics` | Heuristic processing | Opens the OCR heuristics review: unwrap, dehyphenation, blank paragraphs, scene breaks and headings switched on and tuned one by one, each proposal previewed over the Revision with its rule, confidence, evidence and the count per rule, accepted one by one and applied as one undoable step | [#452](https://github.com/VasoliChatGPTOrg/BookProof/issues/452) |
-| Preparation / Heuristics | `print-heuristics-enable` | Enable heuristic processing | Stores the toggle in the project print profile; shown checked | [#452](https://github.com/VasoliChatGPTOrg/BookProof/issues/452) |
-| Preparation / Heuristics | `print-unwrap-lines` | Unwrap lines | Stores the toggle in the project print profile; shown checked | [#452](https://github.com/VasoliChatGPTOrg/BookProof/issues/452) |
-| Preparation / Heuristics | `print-dehyphenate` | Remove line-end hyphens | Stores the toggle in the project print profile; shown checked | [#452](https://github.com/VasoliChatGPTOrg/BookProof/issues/452) |
-| Preparation / Heuristics | `print-detect-headings` | Detect headings | Stores the toggle in the project print profile; shown checked | [#452](https://github.com/VasoliChatGPTOrg/BookProof/issues/452) |
+| Preparation / Heuristics | `print-heuristics-enable` | Enable heuristic processing | Stores the toggle in the project print profile; shown checked; the print does not apply it yet ([#452](https://github.com/VasoliChatGPTOrg/BookProof/issues/452)), as its inspector field, tooltip and status say | [#452](https://github.com/VasoliChatGPTOrg/BookProof/issues/452) |
+| Preparation / Heuristics | `print-unwrap-lines` | Unwrap lines | Stores the toggle in the project print profile; shown checked; the print does not apply it yet ([#452](https://github.com/VasoliChatGPTOrg/BookProof/issues/452)), as its inspector field, tooltip and status say | [#452](https://github.com/VasoliChatGPTOrg/BookProof/issues/452) |
+| Preparation / Heuristics | `print-dehyphenate` | Remove line-end hyphens | Stores the toggle in the project print profile; shown checked; the print does not apply it yet ([#452](https://github.com/VasoliChatGPTOrg/BookProof/issues/452)), as its inspector field, tooltip and status say | [#452](https://github.com/VasoliChatGPTOrg/BookProof/issues/452) |
+| Preparation / Heuristics | `print-detect-headings` | Detect headings | Stores the toggle in the project print profile; shown checked; the print does not apply it yet ([#452](https://github.com/VasoliChatGPTOrg/BookProof/issues/452)), as its inspector field, tooltip and status say | [#452](https://github.com/VasoliChatGPTOrg/BookProof/issues/452) |
 | Preparation / Structure | `print-detect-chapters` | Detect chapters | Reveals and focuses the setting in the Print inspector | [#453](https://github.com/VasoliChatGPTOrg/BookProof/issues/453) |
-| Preparation / Structure | `print-page-break-rules` | Page break rules | Reveals and focuses the setting in the Print inspector | [#453](https://github.com/VasoliChatGPTOrg/BookProof/issues/453) |
+| Preparation / Structure | `print-page-break-rules` | Page break rules | Reveals and focuses the setting in the Print inspector; the print does not apply it yet ([#453](https://github.com/VasoliChatGPTOrg/BookProof/issues/453)), as its inspector field, tooltip and status say | [#453](https://github.com/VasoliChatGPTOrg/BookProof/issues/453) |
 | Preparation / Structure | `print-toc-detection` | Contents detection | Reveals and focuses the setting in the Print inspector; the print reads its contents from the navigation, the headings or the XPath levels | [#458](https://github.com/VasoliChatGPTOrg/BookProof/issues/458) |
-| Preparation / Structure | `print-first-image` | First image and alternative text | Stores the toggle in the project print profile; shown checked | [#453](https://github.com/VasoliChatGPTOrg/BookProof/issues/453) |
-| Preparation / Structure | `print-fake-margins` | Remove fake margins | Stores the toggle in the project print profile; shown checked | [#453](https://github.com/VasoliChatGPTOrg/BookProof/issues/453) |
+| Preparation / Structure | `print-first-image` | First image and alternative text | Stores the toggle in the project print profile; shown checked; the print does not apply it yet ([#453](https://github.com/VasoliChatGPTOrg/BookProof/issues/453)), as its inspector field, tooltip and status say | [#453](https://github.com/VasoliChatGPTOrg/BookProof/issues/453) |
+| Preparation / Structure | `print-fake-margins` | Remove fake margins | Stores the toggle in the project print profile; shown checked; the print does not apply it yet ([#453](https://github.com/VasoliChatGPTOrg/BookProof/issues/453)), as its inspector field, tooltip and status say | [#453](https://github.com/VasoliChatGPTOrg/BookProof/issues/453) |
 | Preparation / Transform | `print-text-rules` | Text transform rules | Opens the ordered text rule editor with dry run, comparison and explicit apply | [#454](https://github.com/VasoliChatGPTOrg/BookProof/issues/454) |
 | Preparation / Transform | `print-css-rules` | CSS transform rules | placed again | #455 |
 | Preparation / Transform | `print-html-rules` | HTML transform rules | Opens the ordered HTML rule editor with dry run, the start tag before and after each change, link protection and explicit apply | [#456](https://github.com/VasoliChatGPTOrg/BookProof/issues/456) |
 | Preparation / Transform | `print-add-rule` | Add transform rule | Opens the same editor with a new text rule | [#454](https://github.com/VasoliChatGPTOrg/BookProof/issues/454) |
 | Preparation / Transform | `print-all-rules` | All transform rules | Opens the category in the Print inspector | [#454](https://github.com/VasoliChatGPTOrg/BookProof/issues/454) |
-| Preparation / Review | `print-compare-changes` | Compare preparation changes | Unavailable: waits for the before and after comparison of prints; the tooltip and status name the issue | [#454](https://github.com/VasoliChatGPTOrg/BookProof/issues/454) |
-| Preparation / Review | `print-inspect-changes` | Inspect preparation changes | Unavailable: waits for the before and after comparison of prints; the tooltip and status name the issue | [#454](https://github.com/VasoliChatGPTOrg/BookProof/issues/454) |
+| Preparation / Review | `print-compare-changes` | Compare preparation changes | Unavailable: waits for an output-only preparation, which the print does not apply yet (no heuristics, normalization, structure detection or profile rules reach the print); the tooltip, search and status name the issue | [#454](https://github.com/VasoliChatGPTOrg/BookProof/issues/454) |
+| Preparation / Review | `print-inspect-changes` | Inspect preparation changes | Unavailable: waits for an output-only preparation, which the print does not apply yet (no heuristics, normalization, structure detection or profile rules reach the print); the tooltip, search and status name the issue | [#454](https://github.com/VasoliChatGPTOrg/BookProof/issues/454) |
 | Preparation / Review | `print-reset-preparation` | Reset conversion options | Works on the project print profile | [#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444) |
 | Preparation / Review | `print-inspector` | Print settings inspector | placed again | #443 |
 | Preparation / Review | `print-diagnostics` | Conversion diagnostics | Opens the category in the Print inspector | [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
@@ -308,7 +309,7 @@ settings stay in the inspector. Print offers the shared [Validation ribbon](#val
 | Book Matter / Contents and index | `print-contents` | Printed contents | Opens the category in the Print inspector | [#458](https://github.com/VasoliChatGPTOrg/BookProof/issues/458) |
 | Book Matter / Contents and index | `print-toc-placement` | Contents placement | Compact field: shows the resolved value with its unit and edits it in the project print profile; the print lists the contents at the beginning or the end with final pages, and writes the PDF outline | [#458](https://github.com/VasoliChatGPTOrg/BookProof/issues/458) |
 | Book Matter / Contents and index | `print-toc-detection` | Contents detection | placed again | #458 |
-| Book Matter / Contents and index | `print-index` | Printed index | Stores the toggle in the project print profile; shown checked | [#460](https://github.com/VasoliChatGPTOrg/BookProof/issues/460) |
+| Book Matter / Contents and index | `print-index` | Printed index | Stores the toggle in the project print profile; shown checked; the print does not apply it yet ([#595](https://github.com/VasoliChatGPTOrg/BookProof/issues/595)), as its inspector field, tooltip and status say | [#460](https://github.com/VasoliChatGPTOrg/BookProof/issues/460) |
 | Book Matter / Running matter | `print-header` | Running header | Compact field: shows the resolved value with its unit and edits it in the project print profile | [#459](https://github.com/VasoliChatGPTOrg/BookProof/issues/459) |
 | Book Matter / Running matter | `print-running-templates` | Header and footer templates | Reveals and focuses the setting in the Print inspector; the print paints the templates with page, pages, title, author and section tokens in the margins | [#459](https://github.com/VasoliChatGPTOrg/BookProof/issues/459) |
 | Book Matter / Running matter | `print-footer` | Running footer | Compact field: shows the resolved value with its unit and edits it in the project print profile | [#459](https://github.com/VasoliChatGPTOrg/BookProof/issues/459) |
@@ -318,19 +319,19 @@ settings stay in the inspector. Print offers the shared [Validation ribbon](#val
 | Book Matter / Preview | `print-next-page` | Next printed page | placed again | #446 |
 | Book Matter / Preview | `print-fit-page` | Fit page | placed again | #446 |
 | Book Matter / Preview | `print-inspector` | Print settings inspector | placed again | #443 |
-| Book Matter / Preview | `print-compare` | Before and after | placed again | #446 |
+| Book Matter / Preview | `print-compare` | Before and after | placed again | #591 |
 | Print Output / Output | `print-document` | Print | Unavailable: waits for printing on a printer; the tooltip and status name the issue | [#418](https://github.com/VasoliChatGPTOrg/BookProof/issues/418) |
 | Print Output / Output | `print-export-pdf` | Export PDF | Writes the PDF the preview shows (pages or sheet sides) with the drafts, whole or not at all; refuses with the reason what cannot be written | [#418](https://github.com/VasoliChatGPTOrg/BookProof/issues/418) |
 | Print Output / Output | `print-pdf-format` | PDF format | Compact field: shows the resolved value with its unit and edits it in the project print profile; the print writes PDF, PDF/A-2b or PDF/A-2u and reports PDF/UA-1 as not applied | [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
 | Print Output / Output | `print-pdf-options` | PDF options | Opens the category in the Print inspector; the print applies links and compression and reports the settings it cannot apply | [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
 | Print Output / Output | `print-profile-export` | Export print profile | placed again | #444 |
 | Print Output / Sheet and binding | `print-sheet-size` | Sheet size | Reveals and focuses the setting in the Print inspector | [#445](https://github.com/VasoliChatGPTOrg/BookProof/issues/445) |
-| Print Output / Sheet and binding | `print-imposition` | Imposition | Compact field: shows the resolved value with its unit and edits it in the project print profile; Core plans the sheets (sequential, 2-up, booklet, signatures) and `PrintImposer` writes the imposed PDF, not yet reachable from the UI | [#462](https://github.com/VasoliChatGPTOrg/BookProof/issues/462) |
+| Print Output / Sheet and binding | `print-imposition` | Imposition | Compact field: shows the resolved value with its unit and edits it in the project print profile; Core plans the sheets (sequential, 2-up, booklet, signatures) and `PrintImposer` writes the imposed PDF that the preview, Export PDF and Preflight use | [#462](https://github.com/VasoliChatGPTOrg/BookProof/issues/462) |
 | Print Output / Sheet and binding | `print-duplex` | Duplex | Compact field: shows the resolved value with its unit and edits it in the project print profile | [#462](https://github.com/VasoliChatGPTOrg/BookProof/issues/462) |
 | Print Output / Sheet and binding | `print-sheet-orientation` | Sheet orientation | Compact field: shows the resolved value with its unit and edits it in the project print profile | [#462](https://github.com/VasoliChatGPTOrg/BookProof/issues/462) |
 | Print Output / Sheet and binding | `print-sheet-settings` | Sheet settings | Opens the category in the Print inspector | [#462](https://github.com/VasoliChatGPTOrg/BookProof/issues/462) |
-| Print Output / Output range | `print-page-range` | Page range | Compact field: shows the resolved value with its unit and edits it in the project print profile | [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
-| Print Output / Output range | `print-copies` | Copies | Compact field: shows the resolved value with its unit and edits it in the project print profile | [#418](https://github.com/VasoliChatGPTOrg/BookProof/issues/418) |
+| Print Output / Output range | `print-page-range` | Page range | Compact field: shows the resolved value with its unit and edits it in the project print profile; the print does not apply it yet ([#418](https://github.com/VasoliChatGPTOrg/BookProof/issues/418)), as its inspector field, tooltip and status say | [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
+| Print Output / Output range | `print-copies` | Copies | Compact field: shows the resolved value with its unit and edits it in the project print profile; the print does not apply it yet ([#418](https://github.com/VasoliChatGPTOrg/BookProof/issues/418)), as its inspector field, tooltip and status say | [#418](https://github.com/VasoliChatGPTOrg/BookProof/issues/418) |
 | Print Output / Output range | `print-crop-marks` | Crop marks | Stores the toggle in the project print profile; shown checked | [#462](https://github.com/VasoliChatGPTOrg/BookProof/issues/462) |
 | Print Output / Output range | `print-bleed` | Bleed and printer margins | Reveals and focuses the setting in the Print inspector | [#462](https://github.com/VasoliChatGPTOrg/BookProof/issues/462) |
 | Print Output / Preview | `print-view-logical` | Logical pages | Works on the native print preview of the Revision; unavailable with its reason while there is no print to show | [#446](https://github.com/VasoliChatGPTOrg/BookProof/issues/446) |
@@ -342,7 +343,7 @@ settings stay in the inspector. Print offers the shared [Validation ribbon](#val
 | Print Output / Preflight | `print-preflight` | Preflight | Lists what the current print holds and what could not be printed as stated; offers the report | [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
 | Print Output / Preflight | `print-diagnostics` | Conversion diagnostics | placed again | #461 |
 | Print Output / Preflight | `print-conversion-report` | Conversion report | Saves the preflight of the current print as a text report | [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
-| Print Output / Preflight | `print-mark-links` | Mark PDF links | Stores the toggle in the project print profile; shown checked | [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
+| Print Output / Preflight | `print-mark-links` | Mark PDF links | Stores the toggle in the project print profile; shown checked; the print does not apply it yet ([#596](https://github.com/VasoliChatGPTOrg/BookProof/issues/596)), as its inspector field, tooltip and status say | [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
 | Print Output / Preflight | `print-advanced-pdf` | Advanced PDF settings | Opens the category in the Print inspector | [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
 
 New icons for these ribbons are in the icon manifest (group `print`): `print`, `pdf-export`, `print-profile`,
@@ -356,7 +357,10 @@ grids, bindings of the right registry kind, every category of a group reachable 
 placement agree, accessible names and tooltips, distinct neighbouring glyphs, no group past the ribbon at 480, 800,
 1024 and 1440 DIP, waiting commands disabled with their reason, book and drafts unchanged) and "Each print ribbon's
 fields and commands edit the inspector's profile in one undoable step each…" (a field of each ribbon, toggles, choices
-and size steps through the history with undo and redo, inspector edits shown in the field).
+and size steps through the history with undo and redo, inspector edits shown in the field). `CoreSuite.PrintInspector`
+checks the registry marks against the engine mappings, the spacing-mode exclusion and dependencies, and the field
+problems; `GuiSuite.PrintSettings` "…say which settings the print does not apply yet…", "…switches off the excluded
+spacing mode…" and "…lists the print-only CSS and property name problems…" check them in the inspector and the ribbons.
 
 ### Print settings inspector
 
@@ -369,7 +373,24 @@ heuristics, structure, rules; Book Matter: cover, contents, running matter; Prin
 unless one of that ribbon's categories is listed already or the category is pinned. Edits are kept in the
 project's workspace state as a `.bpprint` profile file (`WorkspaceState.PrintProfile`); no book, draft or output
 changes, and the panel says that the print of the revision is laid out with these settings
-([#417](https://github.com/VasoliChatGPTOrg/BookProof/issues/417)).
+([#417](https://github.com/VasoliChatGPTOrg/BookProof/issues/417)) except those whose field says otherwise.
+
+Each registry row says what the print does with it ([#443](https://github.com/VasoliChatGPTOrg/BookProof/issues/443)):
+`notApplied` names the issue that builds a setting the print stores but does not apply yet (columns, page offsets, input
+device, text normalization, heuristics, structure detection, cover and metadata, contents detection, the printed index,
+range and copies, the advanced and debugging PDF options, page maps), and `interfaceOnly` marks the measurement unit,
+which changes only how the interface shows lengths. A Core test keeps these marks equal to the settings the engine
+mappings (`SettingKeys` of `PrintPageSizes`, `PrintMargins`, `PrintStylePolicy` and the others) read. The field, the
+ribbon command's tooltip, the status after a command stores the setting and the inspector status (which lists the
+stated settings the print does not apply yet) all say so with the issue. `excludes` makes no paragraph spacing and the
+blank line between paragraphs mutually exclusive ([#448](https://github.com/VasoliChatGPTOrg/BookProof/issues/448)):
+switching one on switches the other off in the same undo step (`PrintProfiles.Edit`, used by the inspector and the
+ribbon), and
+a profile file stating both reports the conflict at both fields. `appliesWhen` notes that a field takes effect only
+while its toggle is on (the blank line size, the heuristic options), and a field whose value another field decides,
+such as the paper of a device-sized document, shows its new value at once with the focus kept. The print-only CSS and
+the further property names list what the print takes no part of under their fields, as they are typed
+([#450](https://github.com/VasoliChatGPTOrg/BookProof/issues/450)).
 
 Ribbon commands bound to a setting in `PrintRibbons` edit it in a compact field, reveal and focus it, open its
 category, or store a toggle or choice and show it checked. `print-profile-save` keeps the profile with the person's presets

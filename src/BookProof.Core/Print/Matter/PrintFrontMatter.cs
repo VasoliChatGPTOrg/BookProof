@@ -39,6 +39,9 @@ public sealed record PrintFrontMatter( bool OmitsSourceCover, ImmutableArray<Pri
     /// <summary>The settings read here, by key.</summary>
     public static ImmutableArray<string> SettingKeys { get; } = [ CoverModeKey, MetadataPageKey, CoverFileKey ];
 
+    /// <summary>The settings among <see cref="SettingKeys"/> that are read only to report that the print does not apply them.</summary>
+    public static ImmutableArray<string> UnappliedKeys { get; } = [ CoverFileKey ];
+
     /// <summary>The front matter of a profile with the metadata of its output.</summary>
     public static PrintFrontMatter Read( PrintProfile profile, PrintOutputMetadata metadata )
     {

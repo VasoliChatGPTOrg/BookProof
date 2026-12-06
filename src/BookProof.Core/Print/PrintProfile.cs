@@ -104,6 +104,20 @@ public static class PrintProfiles
         };
     }
 
+    /// <summary>
+    /// States a value as a person edits it. Issue #443 (contextual dependencies) and #448 (mutually exclusive no-space and
+    /// blank-line modes): switching on a toggle that excludes another switches that one off in the same change, so an edit
+    /// never asks the print for both. A profile file keeps what it states; the inspector reports such a conflict instead.
+    /// </summary>
+    /// <exception cref="InvalidDataException">The setting does not accept the value; the message names the setting.</exception>
+    public static PrintProfile Edit( PrintProfile profile, string key, PrintSettingValue value )
+    {
+        var edited = Set( profile, key, value );
+        if ( Definition( key ).Excludes is not { } excluded || !value.Flag || !Value( edited, excluded ).Flag )
+            return edited;
+        return Definition( excluded ).Default.Flag ? Set( edited, excluded, PrintSettingValue.Of( false ) ) : Reset( edited, excluded );
+    }
+
     /// <summary>Keeps a value the file holds for a known setting that the setting does not accept, as written; the setting inherits.</summary>
     internal static PrintProfile Refuse( PrintProfile profile, string key, string writtenValue ) => profile with
     {

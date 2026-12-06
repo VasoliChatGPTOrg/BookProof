@@ -84,6 +84,10 @@ public readonly record struct PrintSettingValue
 /// state is marked, and may name the profile toggle that lets the document or the output device decide instead.
 /// Choices are invariant tokens the interface translates, unless they are names such as font families; a setting may
 /// have a help text in the interface catalog.
+/// Issue #443 (engine-not-applied status, contextual dependencies, no fake effect): a setting the print does not apply
+/// yet names the issue that builds it (<see cref="NotAppliedIssue"/>), and one that only changes how the interface shows
+/// values says so (<see cref="InterfaceOnly"/>). A toggle may exclude another toggle (<see cref="Excludes"/>), and a
+/// setting may take effect only while a toggle is on (<see cref="AppliesWhen"/>).
 /// </summary>
 public sealed record PrintSettingDefinition( string Key,
     PrintSettingCategory Category,
@@ -98,10 +102,17 @@ public sealed record PrintSettingDefinition( string Key,
     string? YieldsToDocumentWhen = null,
     string? YieldsToDeviceWhen = null,
     bool ChoicesAreNames = false,
-    bool HasHelp = false )
+    bool HasHelp = false,
+    int? NotAppliedIssue = null,
+    bool InterfaceOnly = false,
+    string? Excludes = null,
+    string? AppliesWhen = null )
 {
     /// <summary>The longest text a profile holds in one setting; a stylesheet or a description fits, a pasted book does not.</summary>
     public const int MaximumTextLength = 64 * 1024;
+
+    /// <summary>Whether a print uses the setting: it changes the print, rather than waiting for an issue or changing only the interface.</summary>
+    public bool Printed => NotAppliedIssue is null && !InterfaceOnly;
 
     public PrintValueKind ValueKind => Kind switch
     {

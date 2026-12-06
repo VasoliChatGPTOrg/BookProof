@@ -116,10 +116,23 @@ public sealed partial class StudioWindow
     {
         foreach ( var command in _printCommands.Values.Where( command => command.Checkable ) )
         {
-            ShowCommandToggle( command.Id, PrintCommandState( command.Id ) );
+            var state = PrintCommandState( command.Id );
+            ShowCommandToggle( command.Id, state, PrintSettingTip( command, state ) );
         }
 
         ShowPrintRibbonFields();
+    }
+
+    /// <summary>
+    /// Issue #443 (engine-not-applied status, no fake effect) and #442 (tooltips): a command whose setting the print does not
+    /// apply yet says so beside its name, and beside its state where it shows one; null for any other command.
+    /// </summary>
+    private string? PrintSettingTip( PrintRibbonCommand command, bool? state = null )
+    {
+        if ( command.Waiting is not null || command.Binding.Setting is not { } definition || PrintSettingText.Effect( definition ) is not { } effect )
+            return null;
+        var named = CommandTip( command.Id, command.Title );
+        return UiText.Format( UiText.TwoPartDetail, state is { } on ? UiText.Format( UiText.TwoPartDetail, named, on ? UiText.CommandStateOn : UiText.CommandStateOff ) : named, effect );
     }
 
     /// <summary>Enables each print command that can run now; one that waits for a missing part stays disabled and its tooltip says why.</summary>
@@ -186,14 +199,17 @@ public sealed partial class StudioWindow
         }
     }
 
-    /// <summary>States a setting from a command and says that it is stored, not applied. A refused value changes nothing and is explained.</summary>
+    /// <summary>
+    /// States a setting from a command as a person's edit, which switches off a toggle the setting excludes, and says whether
+    /// the print uses it or which issue it waits for. A refused value changes nothing and is explained.
+    /// </summary>
     private void StatePrintSetting( string key, PrintSettingValue value, string? mergeKey = null )
     {
         var definition = PrintSettingRegistry.Find( key )!;
         try
         {
-            ChangePrintProfile( PrintProfiles.Set( PrintSettings.Profile, key, value ), UiText.Format( UiText.PrintSettingsChangeField, PrintSettingText.Label( definition ) ), mergeKey );
-            GlobalStatus.Text = UiText.Format( UiText.PrintSettingStored, PrintSettingText.Label( definition ), PrintSettingText.Value( definition, value ) );
+            ChangePrintProfile( PrintProfiles.Edit( PrintSettings.Profile, key, value ), UiText.Format( UiText.PrintSettingsChangeField, PrintSettingText.Label( definition ) ), mergeKey );
+            GlobalStatus.Text = PrintSettingText.Stored( definition, value );
         }
         catch ( InvalidDataException refused )
         {

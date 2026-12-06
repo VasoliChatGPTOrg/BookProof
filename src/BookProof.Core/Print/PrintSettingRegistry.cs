@@ -47,7 +47,11 @@ public static class PrintSettingRegistry
             Text( row, "yieldsToDocumentWhen" ),
             Text( row, "yieldsToDeviceWhen" ),
             Flag( row, "choicesAreNames" ),
-            Flag( row, "help" ) );
+            Flag( row, "help" ),
+            row.TryGetProperty( "notApplied", out var issue ) ? issue.GetInt32() : null,
+            Flag( row, "interfaceOnly" ),
+            Text( row, "excludes" ),
+            Text( row, "appliesWhen" ) );
     }
 
     private static string? Text( JsonElement row, string property ) => row.TryGetProperty( property, out var value ) ? value.GetString() : null;

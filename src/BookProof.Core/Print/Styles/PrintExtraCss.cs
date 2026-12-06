@@ -39,6 +39,9 @@ public sealed record PrintStyleProblem( PrintStyleProblemKind Kind, int Line, st
 /// </summary>
 public sealed record PrintExtraCss( string Css, ImmutableArray<PrintStyleProblem> Problems )
 {
+    /// <summary>The key of the setting that holds the print-only CSS.</summary>
+    public const string SettingKey = "extraCss";
+
     private const string ImportRule = "import";
 
     /// <summary>The at-rules the print-only CSS may hold.</summary>
@@ -60,7 +63,7 @@ public sealed record PrintExtraCss( string Css, ImmutableArray<PrintStyleProblem
     public static PrintExtraCss Read( PrintProfile profile )
     {
         ArgumentNullException.ThrowIfNull( profile );
-        return Read( PrintProfiles.Value( profile, "extraCss" ).Text );
+        return Read( PrintProfiles.Value( profile, SettingKey ).Text );
     }
 
     public static PrintExtraCss Read( string css )

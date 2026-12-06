@@ -8988,6 +8988,9 @@ Predlog: {4}</value>
   <data name="PrintCommandNeedsComparison" xml:space="preserve">
     <value>„{0}“ još nije dostupno: potrebno je poređenje štampe, koje još ne postoji (GitHub prijava #{1}).</value>
   </data>
+  <data name="PrintCommandNeedsPreparation" xml:space="preserve">
+    <value>„{0}“ još nije dostupno: štampa još ne primenjuje podešavanja pripreme i pravila transformacije, pa nema izmena pripreme koje bi se prikazale (GitHub prijava #{1}). Uređivači pravila za tekst, CSS i HTML prikazuju izmene svojih pravila pre primene.</value>
+  </data>
   <data name="TransformRulesHelp" xml:space="preserve">
     <value>Pravila se primenjuju redom kojim su navedena na tekst sadržajnih dokumenata revizije, nikada na njihove oznake. Probno pokretanje ništa ne menja; „Primeni“ upisuje prihvaćene izmene kao jedan korak koji „Opozovi“ poništava. Original se nikada ne menja.</value>
   </data>
@@ -10192,7 +10195,10 @@ Predlog: {4}</value>
     <value>Kategorija podešavanja štampe</value>
   </data>
   <data name="PrintSettingsStored" xml:space="preserve">
-    <value>Čuva se u profilu štampe „{0}”. Štampa revizije se prelama sa ovim podešavanjima.</value>
+    <value>Čuva se u profilu štampe „{0}”. Štampa revizije se prelama sa ovim podešavanjima, osim onih za koja polje kaže da ih štampa još ne primenjuje.</value>
+  </data>
+  <data name="PrintSettingsStatesNotApplied" xml:space="preserve">
+    <value>Profil navodi podešavanja koja štampa još ne primenjuje ({0}): {1}.</value>
   </data>
   <data name="PrintSettingsNoMatch" xml:space="preserve">
     <value>Nijedno podešavanje štampe ne odgovara.</value>
@@ -10214,6 +10220,18 @@ Predlog: {4}</value>
   </data>
   <data name="PrintSettingStateChanged" xml:space="preserve">
     <value>Izmenjeno, bilo {0}</value>
+  </data>
+  <data name="PrintSettingStateNotApplied" xml:space="preserve">
+    <value>Štampa ovo još ne primenjuje (GitHub prijava #{0})</value>
+  </data>
+  <data name="PrintSettingStateInterfaceOnly" xml:space="preserve">
+    <value>Menja samo prikaz vrednosti u interfejsu; štampa ga ne koristi</value>
+  </data>
+  <data name="PrintSettingStateConflict" xml:space="preserve">
+    <value>Isključuje „{0}“, koje je takođe uključeno: štampa ne primenjuje nijedno</value>
+  </data>
+  <data name="PrintSettingStateWaitsFor" xml:space="preserve">
+    <value>Deluje samo dok je „{0}“ uključeno</value>
   </data>
   <data name="PrintSettingStateFromBookCss" xml:space="preserve">
     <value>Iz CSS-a knjige ({1}): {0}</value>
@@ -10303,7 +10321,10 @@ Predlog: {4}</value>
     <value>{0} je u inspektoru podešavanja štampe.</value>
   </data>
   <data name="PrintSettingStored" xml:space="preserve">
-    <value>{0}: {1}. Sačuvano u profilu štampe; još se ne primenjuje ni na jedan izlaz.</value>
+    <value>{0}: {1}. Sačuvano u profilu štampe; štampa revizije ga koristi.</value>
+  </data>
+  <data name="PrintSettingStoredNotApplied" xml:space="preserve">
+    <value>{0}: {1}. Sačuvano u profilu štampe; štampa ga još ne primenjuje (GitHub prijava #{2}).</value>
   </data>
   <data name="PrintSettingOn" xml:space="preserve">
     <value>uključeno</value>

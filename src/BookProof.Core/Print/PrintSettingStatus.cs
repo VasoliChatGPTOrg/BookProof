@@ -28,6 +28,18 @@ public enum PrintSettingStatusKind
 public sealed record PrintSettingStatus( PrintSettingDefinition Definition, ResolvedPrintSetting Effective, ResolvedPrintSetting Inherited, PrintSettingValue? ProfileValue,
     AuthorPrintValue? BookCss, string? RefusedValue = null )
 {
+    /// <summary>
+    /// Issue #443 (contextual dependencies): the toggle this toggle excludes while both are on, so that the print applies
+    /// neither; null while they do not conflict.
+    /// </summary>
+    public PrintSettingDefinition? Conflict { get; init; }
+
+    /// <summary>Issue #443 (contextual dependencies): the first toggle the setting takes effect under that is off, or null while nothing holds it back.</summary>
+    public PrintSettingDefinition? WaitingFor { get; init; }
+
+    /// <summary>Issue #443 (diagnostics at the field): the parts of the stated value the print takes no part of, each as the print reports it.</summary>
+    public ImmutableArray<string> Problems { get; init; } = [];
+
     /// <summary>Whether the profile states the setting at all, whatever the value.</summary>
     public bool Stated => ProfileValue is not null;
 
@@ -67,8 +79,38 @@ public static class PrintSettingStatuses
         var inherited = PrintSettingResolver.Resolve( PrintProfiles.Reset( profile, definition.Key ), definition, author, device );
         var bookCss = definition.DocumentCanSupply ? author.Find( definition.Key ) : null;
         PrintSettingValue? stated = profile.Values.TryGetValue( definition.Key, out var value ) ? value : null;
-        return new( definition, effective, inherited, stated, bookCss, profile.RefusedSettings.GetValueOrDefault( definition.Key ) );
+        return new( definition, effective, inherited, stated, bookCss, profile.RefusedSettings.GetValueOrDefault( definition.Key ) )
+        {
+            Conflict = definition.Excludes is { } excluded && IsOn( profile, definition, author ) && IsOn( profile, Toggle( excluded )!, author ) ? Toggle( excluded ) : null,
+            WaitingFor = WaitingFor( profile, definition, author ),
+            Problems = ProblemsOf( profile, definition )
+        };
     }
+
+    /// <summary>The first toggle of the chain the setting takes effect under that resolves to off.</summary>
+    private static PrintSettingDefinition? WaitingFor( PrintProfile profile, PrintSettingDefinition definition, PrintAuthorStyle author )
+    {
+        for ( var toggle = Toggle( definition.AppliesWhen ); toggle is not null; toggle = Toggle( toggle.AppliesWhen ) )
+        {
+            if ( !IsOn( profile, toggle, author ) )
+                return toggle;
+        }
+
+        return null;
+    }
+
+    /// <summary>What the print reports about the stated value of a setting whose text it reads in parts: print-only CSS and further property names.</summary>
+    private static ImmutableArray<string> ProblemsOf( PrintProfile profile, PrintSettingDefinition definition ) => definition.Key switch
+    {
+        PrintExtraCss.SettingKey => [ .. PrintExtraCss.Read( profile ).Problems.Select( problem => problem.Message ) ],
+        PrintStylePolicy.OtherPropertiesKey => [ .. PrintStylePolicy.Read( profile ).UnusablePropertyMessages ],
+        _ => []
+    };
+
+    private static bool IsOn( PrintProfile profile, PrintSettingDefinition toggle, PrintAuthorStyle author ) =>
+        PrintSettingResolver.Resolve( profile, toggle, author, PrintPageSizes.DeviceOffer( profile, toggle ) ).Value.Flag;
+
+    private static PrintSettingDefinition? Toggle( string? key ) => key is null ? null : PrintSettingRegistry.Find( key );
 
     /// <summary>The settings whose value the book's CSS supplies or would supply, in registry order.</summary>
     public static IEnumerable<PrintSettingDefinition> StatedByBookCss( PrintAuthorStyle author ) =>
