@@ -11,7 +11,7 @@ internal sealed partial class CoreSuite
     private Task ReadingInkChecks() => Test( "Ink strokes are anchored to a block with normalized points, change as one Undo step each, are erased whole by hit testing, follow edits and renames and never touch the book",
         async () =>
     {
-        var book = await ChapterBook( ( "a.xhtml", "<p>Kant writes about the beautiful.</p><p>The sublime follows.</p>" ) ).ConfigureAwait( false );
+        var book = await ChapterBook( ( "a.xhtml", "<p>Kant writes about the beautiful.</p><p>The sublime follows.</p>" ) );
         var bytes = ResourceBytes( book );
         var session = new EditingSession( new ReviewProject
         {
@@ -47,7 +47,7 @@ internal sealed partial class CoreSuite
             () => Draw( ( InkTool ) 9, "#000000", 2, first, new InkPoint( 0, 0 ) )
         } )
         {
-            Check( await Refused<InvalidDataException>( () => refused() ).ConfigureAwait( false ), "A stroke without a usable color, width, block or point was accepted" );
+            Check( await Refused<InvalidDataException>( () => refused() ), "A stroke without a usable color, width, block or point was accepted" );
         }
 
         // Each stroke drawn or erased is one Undo step; a change against an older list is refused.
@@ -56,11 +56,11 @@ internal sealed partial class CoreSuite
         session.ChangeInk( session.Workspace.Ink, [ underline, margin ] );
         session.ChangeInk( session.Workspace.Ink, [ underline, margin, dot ] );
         Check( session.HistoryCount == history + 3 && session.Dirty, "Each stroke was not its own Undo step" );
-        await session.UndoAsync().ConfigureAwait( false );
+        await session.UndoAsync();
         Check( session.Workspace.Ink.SequenceEqual( [ underline, margin ] ), "Undo did not remove only the last stroke" );
-        await session.RedoAsync().ConfigureAwait( false );
+        await session.RedoAsync();
         Check( session.Workspace.Ink.SequenceEqual( [ underline, margin, dot ] ), "Redo did not draw the stroke again" );
-        Check( await Refused<BookOperationRefusedException>( () => session.ChangeInk( [ underline ], [] ) ).ConfigureAwait( false ) && session.Workspace.Ink.Length == 3, "A change against older ink was accepted" );
+        Check( await Refused<BookOperationRefusedException>( () => session.ChangeInk( [ underline ], [] ) ) && session.Workspace.Ink.Length == 3, "A change against older ink was accepted" );
 
         // The eraser removes the whole stroke it touches, the same at any block size, and the one drawn last where two cross.
         var inSecond = ReadingInk.In( session.Workspace.Ink, BookSide.Revision, "a.xhtml", null ).Where( stroke => stroke.Offset == second.Start ).ToArray();
@@ -81,7 +81,7 @@ internal sealed partial class CoreSuite
         Check( ReadingInk.Hit( [ .. inSecond, crossing ], new( 0.5, 0.5 ), 400, 40, 4 ) == crossing, "Where strokes cross the eraser did not take the one drawn last" );
         session.ChangeInk( session.Workspace.Ink, ReadingInk.Erase( session.Workspace.Ink, margin.Id ) );
         Check( session.Workspace.Ink.SequenceEqual( [ underline, dot ] ) && session.HistoryCount == history + 4, "Erasing did not remove exactly one whole stroke as one step" );
-        await session.UndoAsync().ConfigureAwait( false );
+        await session.UndoAsync();
         Check( session.Workspace.Ink.SequenceEqual( [ underline, margin, dot ] ), "Undo did not bring the erased stroke back" );
 
         // After edits a stroke follows its block; a stroke whose block text is gone is an orphan and is reported, not moved.

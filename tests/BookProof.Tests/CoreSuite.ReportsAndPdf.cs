@@ -6,12 +6,12 @@ internal sealed partial class CoreSuite
 {
     private async Task ReportsAndPdf()
     {
-        await Test( "EPUB 2 rules check the spine NCX mapping and flag incompatible XHTML", CheckEpub2Ruleset ).ConfigureAwait( false );
-        await Test( "EPUB 3 rules report package version and missing navigation with an OPF location", CheckEpub3Ruleset ).ConfigureAwait( false );
+        await Test( "EPUB 2 rules check the spine NCX mapping and flag incompatible XHTML", CheckEpub2Ruleset );
+        await Test( "EPUB 3 rules report package version and missing navigation with an OPF location", CheckEpub3Ruleset );
         await Test( "Validation reports freeze semantic findings profile scope versions and unvalidated draft metadata",
             async () =>
             {
-                var book = await Html( "<p id='p'>Text</p>" ).ConfigureAwait( false );
+                var book = await Html( "<p id='p'>Text</p>" );
                 var profile = new ValidationProfile();
                 var rows = new List<InspectionRow>
                 {
@@ -57,7 +57,7 @@ internal sealed partial class CoreSuite
                 };
                 Check( ValidationReportExport.ToText( empty ).Contains( Vipl.BookProof.Core.Localization.ErrorText.ValidationReportNoFindings, StringComparison.Ordinal ) );
                 Check( !ValidationReportExport.ToText( failed ).Contains( Vipl.BookProof.Core.Localization.ErrorText.ValidationReportNoFindings, StringComparison.Ordinal ) );
-            } ).ConfigureAwait( false );
+            } );
         // Issue #499 (TD-52): validation reports are written through a generated JSON contract instead of reflection. The text
         // and the bytes of a saved report must stay exactly what the reflection serializer wrote, including the embedded
         // profile, the computed export state and an audit without an original, so earlier readers keep working.
@@ -69,7 +69,7 @@ internal sealed partial class CoreSuite
                     WriteIndented = true,
                     PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase
                 };
-                var book = await Html( "<p id='p'>Text</p>" ).ConfigureAwait( false );
+                var book = await Html( "<p id='p'>Text</p>" );
                 var rows = new List<InspectionRow>
                 {
                     new( "Issues", "Broken internal link", "missing", "čitanje.xhtml#ref", "Error", "Real <s>content</s> & \"quotes\"" ),
@@ -90,8 +90,8 @@ internal sealed partial class CoreSuite
                     {
                         Check( ValidationReportExport.ToJson( report ) == System.Text.Json.JsonSerializer.Serialize( report, reflection ), "The generated report JSON differs from the reflection output" );
                         var path = Path.Combine( directory, "report.json" );
-                        await ValidationReportExport.WriteAsync( report, path, [] ).ConfigureAwait( false );
-                        Check( ( await File.ReadAllBytesAsync( path ).ConfigureAwait( false ) ).AsSpan().SequenceEqual( System.Text.Json.JsonSerializer.SerializeToUtf8Bytes( report, reflection ) ),
+                        await ValidationReportExport.WriteAsync( report, path, [] );
+                        Check( ( await File.ReadAllBytesAsync( path ) ).AsSpan().SequenceEqual( System.Text.Json.JsonSerializer.SerializeToUtf8Bytes( report, reflection ) ),
                             "The saved report bytes differ from the reflection output" );
                     }
                 }
@@ -99,7 +99,7 @@ internal sealed partial class CoreSuite
                 {
                     Directory.Delete( directory, true );
                 }
-            } ).ConfigureAwait( false );
+            } );
         // Issue #161 (VALID-09): a JSON report is written atomically, so cancellation keeps the previous report, and it never
         // replaces a known input, even through an alias, or accepts a non-JSON destination, so a failed export cannot destroy
         // data (27816614). Issue #512 (TD-65): the pre-cancelled token source covers only the calls that must observe it.
@@ -109,18 +109,18 @@ internal sealed partial class CoreSuite
                 var directory = Directory.CreateTempSubdirectory( "bookproof-report-" ).FullName;
                 try
                 {
-                    var book = await Html( "<p>Source</p>" ).ConfigureAwait( false );
+                    var book = await Html( "<p>Source</p>" );
                     var report = ValidationReportSnapshot.Capture( book, null, new(), 7, [] ).Export( "0.3.0.105", 7, false, false, [] );
                     var path = Path.Combine( directory, "report.json" );
                     var input = Path.Combine( directory, "input.json" );
-                    await File.WriteAllTextAsync( input, "Original input" ).ConfigureAwait( false );
-                    await File.WriteAllTextAsync( path, "Previous report" ).ConfigureAwait( false );
+                    await File.WriteAllTextAsync( input, "Original input" );
+                    await File.WriteAllTextAsync( path, "Previous report" );
                     using ( var cancellation = new CancellationTokenSource() )
                     {
-                        await cancellation.CancelAsync().ConfigureAwait( false );
+                        await cancellation.CancelAsync();
                         try
                         {
-                            await ValidationReportExport.WriteAsync( report, path, [ input ], cancellation.Token ).ConfigureAwait( false );
+                            await ValidationReportExport.WriteAsync( report, path, [ input ], cancellation.Token );
                             throw new CheckFailedException( "Cancellation ignored" );
                         }
                         catch ( OperationCanceledException )
@@ -128,16 +128,16 @@ internal sealed partial class CoreSuite
                         }
                     }
 
-                    Check( await File.ReadAllTextAsync( path ).ConfigureAwait( false ) == "Previous report" && !Directory.EnumerateFiles( directory, "*.tmp" ).Any() );
+                    Check( await File.ReadAllTextAsync( path ) == "Previous report" && !Directory.EnumerateFiles( directory, "*.tmp" ).Any() );
                     try
                     {
-                        await ValidationReportExport.WriteAsync( report, input, [ input ] ).ConfigureAwait( false );
+                        await ValidationReportExport.WriteAsync( report, input, [ input ] );
                         throw new CheckFailedException( "Known input overwritten" );
                     }
                     catch ( InvalidOperationException )
                     {
                     }
-                    Check( await File.ReadAllTextAsync( input ).ConfigureAwait( false ) == "Original input" );
+                    Check( await File.ReadAllTextAsync( input ) == "Original input" );
                     try
                     {
                         ValidationReportExport.ValidateDestination( Path.Combine( directory, "report.epub" ), [] );
@@ -152,27 +152,27 @@ internal sealed partial class CoreSuite
                         File.CreateSymbolicLink( alias, input );
                         try
                         {
-                            await ValidationReportExport.WriteAsync( report, alias, [ input ] ).ConfigureAwait( false );
+                            await ValidationReportExport.WriteAsync( report, alias, [ input ] );
                             throw new CheckFailedException( "Input alias overwritten" );
                         }
                         catch ( InvalidOperationException )
                         {
                         }
-                        Check( await File.ReadAllTextAsync( input ).ConfigureAwait( false ) == "Original input" );
+                        Check( await File.ReadAllTextAsync( input ) == "Original input" );
                     }
-                    await ValidationReportExport.WriteAsync( report, path, [ input ] ).ConfigureAwait( false );
-                    using var json = System.Text.Json.JsonDocument.Parse( await File.ReadAllTextAsync( path ).ConfigureAwait( false ) );
+                    await ValidationReportExport.WriteAsync( report, path, [ input ] );
+                    using var json = System.Text.Json.JsonDocument.Parse( await File.ReadAllTextAsync( path ) );
                     Check( json.RootElement.GetProperty( "capturedProjectVersion" ).GetInt64() == 7 && !Directory.EnumerateFiles( directory, "*.tmp" ).Any() );
                 }
                 finally
                 {
                     Directory.Delete( directory, true );
                 }
-            } ).ConfigureAwait( false );
+            } );
         await Test( "PDF night colors persist as view preferences without changing book or PDF data and default off for older projects",
             async () =>
             {
-                var book = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/revision.epub" ) ) ).ConfigureAwait( false );
+                var book = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/revision.epub" ) ) );
                 var bytes = new byte[] { 1, 2, 3 };
                 var project = new ReviewProject
                 {
@@ -184,8 +184,8 @@ internal sealed partial class CoreSuite
                 var path = Path.Combine( Path.GetTempPath(), "pdf-night-" + Guid.NewGuid() + ".bookproof" );
                 try
                 {
-                    await project.SaveAsync( path ).ConfigureAwait( false );
-                    var loaded = await ReviewProject.LoadAsync( path ).ConfigureAwait( false );
+                    await project.SaveAsync( path );
+                    var loaded = await ReviewProject.LoadAsync( path );
                     Check( loaded.Workspace.PdfView.NightColors && loaded.PdfContent.SequenceEqual( bytes ) && original.All( r => loaded.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
                 }
                 finally
@@ -195,12 +195,12 @@ internal sealed partial class CoreSuite
                 Check( !WorkspaceState.Restore( project.Workspace, null, book, false ).PdfView.NightColors );
                 var legacy = System.Text.Json.JsonSerializer.Deserialize<WorkspaceState>( "{\"Version\":1,\"PdfView\":{\"Zoom\":1}}" );
                 Check( !WorkspaceState.Restore( legacy, null, book, true ).PdfView.NightColors );
-            } ).ConfigureAwait( false );
+            } );
     }
 
     private async Task CheckEpub3Ruleset()
     {
-        var session = await SourceSession().ConfigureAwait( false );
+        var session = await SourceSession();
         var book = session.Project.After!;
         var packagePath = book.PackagePath!;
         var profile = ValidationProfile.FromJson( new ValidationProfile
@@ -223,7 +223,7 @@ internal sealed partial class CoreSuite
 
     private async Task CheckEpub2Ruleset()
     {
-        var session = await SourceSession().ConfigureAwait( false );
+        var session = await SourceSession();
         var book = session.Project.After!;
         var profile = new ValidationProfile
         {

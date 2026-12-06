@@ -37,6 +37,6 @@ internal sealed partial class CoreSuite
                        && inserted.Text.Contains( "data-keep='q'>Unchanged</p>" ),
                     "The clipboard table was not inserted with its cells: " + inserted.Text );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
     }
 }

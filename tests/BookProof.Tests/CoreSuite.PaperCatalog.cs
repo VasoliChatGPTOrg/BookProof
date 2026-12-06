@@ -24,7 +24,7 @@ internal sealed partial class CoreSuite
                     "A format of a withdrawn standard lost its historical label" );
                 Check( PaperCatalog.Find( "nonexistent" ) is null && PaperCatalog.Resolve( "Kindle" ) is null, "An unknown name or a device resolved to paper" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         await Test( "Physical and typographic units convert sizes exactly, and every catalog size survives a round trip in every unit",
             () =>
@@ -42,7 +42,7 @@ internal sealed partial class CoreSuite
                 Check( units.All( unit => PaperUnits.Parse( PaperUnitSetting( unit ) ) == unit ) && PaperUnits.Parse( "device-px" ) is null,
                     "A unit setting does not name its unit, or device pixels were taken for a physical unit" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         await Test( "Custom paper sizes stay within physical limits and give the catalog format that already has the size",
             () =>
@@ -56,7 +56,7 @@ internal sealed partial class CoreSuite
                     "A custom size outside the limits or written another way was accepted" );
                 Check( Refusal( () => PaperCatalog.Custom( 5_000, 100_000 ) ).Contains( "10", StringComparison.Ordinal ), "An undersized custom format was not refused with its limits" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         await Test( "Paper search matches names, aliases, standards and typed dimensions in millimeters or inches",
             () =>
@@ -69,7 +69,7 @@ internal sealed partial class CoreSuite
                 return Task.CompletedTask;
 
                 static string[] Found( string query ) => [ .. PaperCatalog.Search( query ).Select( format => format.Id ) ];
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #445 (versioned paper catalog and devices by role), from 09ffab34: a profile accepts only catalog papers,
         // custom sizes and devices. Issue #444 (invalid values) changed what a profile file with an unknown paper does: the
@@ -100,7 +100,7 @@ internal sealed partial class CoreSuite
                     && PrintPageSizes.Trim( unknownPaper ).Origin == PrintSettingOrigin.Default,
                     "An unknown paper in a profile file was taken, or not refused alone and reported" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         await Test( "The trim follows paper and orientation, a device sets it only for a device-sized document, and the sheet and image resolution never follow a device",
             () =>
@@ -126,7 +126,7 @@ internal sealed partial class CoreSuite
                        && PrintProfiles.Value( sized, "pdfImageDpi" ).Number == 300,
                     "The device changed the sheet or the image resolution" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
     }
 
     private static string PaperUnitSetting( PaperUnit unit ) => unit switch

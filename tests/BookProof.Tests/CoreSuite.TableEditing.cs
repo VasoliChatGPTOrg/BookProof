@@ -32,7 +32,7 @@ internal sealed partial class CoreSuite
                 var target = SourceTables.Describe( result.Text, result.Anchor, result.Active );
                 Check( target is { Existing: true, Rows: 2, Columns: 3, Row: 0, Column: 0 } );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         await Test( "Row insertion extends spanning cells inside their group and preserves zero spans and all inline identities",
             () =>
@@ -49,7 +49,7 @@ internal sealed partial class CoreSuite
                     Check( result.Text.EndsWith( TableTail, StringComparison.Ordinal ) );
                 }
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         await Test( "Column insertion and deletion preserve merged headers colgroup metadata and original cell identities",
             () =>
@@ -68,7 +68,7 @@ internal sealed partial class CoreSuite
                 Check( SourceTables.Describe( removed.Text, removed.Anchor, removed.Active ).Columns == 3 );
                 Check( removed.Text.EndsWith( TableTail, StringComparison.Ordinal ) );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         await Test( "Deleting rows moves shared rowspan content and removes only retired explicit header references",
             () =>
@@ -81,7 +81,7 @@ internal sealed partial class CoreSuite
                 Check( ListElement( xml, "c" ).Attribute( "headers" )?.Value == "h23 row-header" );
                 Check( SourceTables.Describe( result.Text, result.Anchor, result.Active ) is { Rows: 2, Columns: 3 } );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         await Test( "Header toggles and formatted captions preserve scope author attributes IDs inline markup and directional selections",
             () =>
@@ -102,7 +102,7 @@ internal sealed partial class CoreSuite
                 Check( ListElement( xml, "c" ).Name.LocalName == "th" && ListElement( xml, "c" ).Attribute( "scope" )?.Value == "row" );
                 Check( xml.Descendants().Attributes( "id" ).Select( attribute => attribute.Value ).Distinct().Count() == xml.Descendants().Attributes( "id" ).Count() );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         await Test( "Unsupported tables last-cell deletion and profile refusal retain source while valid edits share draft history and EPUB export",
             async () =>
@@ -123,9 +123,9 @@ internal sealed partial class CoreSuite
                 {
                     AllowedElements = ValidationProfile.Set( [] )
                 } ) );
-                var session = await SourceSession().ConfigureAwait( false );
+                var session = await SourceSession();
                 var book = session.Project.After!;
-                await book.ReplaceDocumentSourceAsync( "book.xhtml", valid ).ConfigureAwait( false );
+                await book.ReplaceDocumentSourceAsync( "book.xhtml", valid );
                 var baseline = book.Resources.ToDictionary( entry => entry.Key, entry => entry.Value );
                 var buffer = session.Open( BookSide.Revision, "book.xhtml" );
                 var result = TableAt( valid, "Alpha", TableOperation.ColumnAfter );
@@ -133,11 +133,11 @@ internal sealed partial class CoreSuite
                 Check( buffer.Error is null && book.GetDocumentSource( buffer.Path ) == valid );
                 Check( session.UndoDraft( buffer ) && buffer.Draft == valid );
                 Check( session.RedoDraft( buffer ) && buffer.Draft == result.Text );
-                await session.ApplyDraftsAsync().ConfigureAwait( false );
-                var reloaded = await Book.LoadBytesAsync( "tables.epub", await session.Project.After!.ExportBytesAsync().ConfigureAwait( false ) ).ConfigureAwait( false );
+                await session.ApplyDraftsAsync();
+                var reloaded = await Book.LoadBytesAsync( "tables.epub", await session.Project.After!.ExportBytesAsync() );
                 Check( reloaded.GetDocumentSource( buffer.Path ) == result.Text );
                 Check( baseline.Where( entry => entry.Key != buffer.Path ).All( entry => reloaded.Resources[ entry.Key ].SequenceEqual( entry.Value ) ) );
-            } ).ConfigureAwait( false );
+            } );
     }
 
     private Task TableRemoval() =>
@@ -146,14 +146,14 @@ internal sealed partial class CoreSuite
         Test( "Deleting a table preserves adjacent tables and accepts references contained in the removed subtree",
             async () =>
         {
-            var session = await SourceSession().ConfigureAwait( false );
+            var session = await SourceSession();
             const string kept = "<table><tr><td>Neighbor</td></tr></table>";
             var buffer = session.Open( BookSide.Revision, "book.xhtml" );
             const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Tables</title></head><body>"
                 + "<p>Before</p>" + TableMarkup + kept + "<p>After</p></body></html>";
             session.UpdateDraft( buffer, source );
             var start = source.IndexOf( "Alpha", StringComparison.Ordinal );
-            var result = await session.DeleteTableAsync( buffer, start, start ).ConfigureAwait( false );
+            var result = await session.DeleteTableAsync( buffer, start, start );
             Check( result.Text.Contains( "<p>Before</p>" + kept + "<p>After</p>", StringComparison.Ordinal ) );
             Check( !result.Text.Contains( "caption-word", StringComparison.Ordinal ) && result.Anchor == result.Active );
         } );

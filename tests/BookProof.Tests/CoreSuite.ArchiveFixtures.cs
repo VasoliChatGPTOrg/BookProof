@@ -13,14 +13,13 @@ internal sealed partial class CoreSuite
     private static async Task<byte[]> EpubBytes( string package, IEnumerable<KeyValuePair<string, byte[]>> files )
     {
         using var memory = new MemoryStream();
-        var zip = new ZipArchive( memory, ZipArchiveMode.Create, true );
-        await using ( zip.ConfigureAwait( false ) )
+        await using ( var zip = new ZipArchive( memory, ZipArchiveMode.Create, true ) )
         {
-            await AddEntry( zip, "mimetype", Encoding.ASCII.GetBytes( "application/epub+zip" ) ).ConfigureAwait( false );
-            await AddEntry( zip, "META-INF/container.xml", Encoding.UTF8.GetBytes( $"<container><rootfiles><rootfile full-path='{package}'/></rootfiles></container>" ) ).ConfigureAwait( false );
+            await AddEntry( zip, "mimetype", Encoding.ASCII.GetBytes( "application/epub+zip" ) );
+            await AddEntry( zip, "META-INF/container.xml", Encoding.UTF8.GetBytes( $"<container><rootfiles><rootfile full-path='{package}'/></rootfiles></container>" ) );
             foreach ( var ( path, content ) in files )
             {
-                await AddEntry( zip, path, content ).ConfigureAwait( false );
+                await AddEntry( zip, path, content );
             }
         }
 
@@ -33,7 +32,7 @@ internal sealed partial class CoreSuite
 
     /// <summary>The book <paramref name="name"/> loaded from an EPUB whose <paramref name="files"/> hold UTF-8 text.</summary>
     private static async Task<Book> EpubBook( string name, string package, IEnumerable<KeyValuePair<string, string>> files ) =>
-        await Book.LoadBytesAsync( name, await EpubBytes( package, files ).ConfigureAwait( false ) ).ConfigureAwait( false );
+        await Book.LoadBytesAsync( name, await EpubBytes( package, files ) );
 
     /// <summary>
     /// The book <paramref name="name"/> whose spine lists the <paramref name="spine"/> content documents in their order. Its
@@ -66,15 +65,13 @@ internal sealed partial class CoreSuite
     /// </summary>
     private static async Task<( string Name, byte[] Content )[]> ArchiveEntries( byte[] archive )
     {
-        var zip = await ZipArchive.CreateAsync( new MemoryStream( archive ), ZipArchiveMode.Read, false, null ).ConfigureAwait( false );
-        await using var zip1 = zip.ConfigureAwait( false );
+        await using var zip = await ZipArchive.CreateAsync( new MemoryStream( archive ), ZipArchiveMode.Read, false, null );
         var entries = new List<( string, byte[] )>();
         foreach ( var entry in zip.Entries )
         {
-            var input = await entry.OpenAsync().ConfigureAwait( false );
-            await using var input1 = input.ConfigureAwait( false );
+            await using var input = await entry.OpenAsync();
             using var content = new MemoryStream();
-            await input.CopyToAsync( content ).ConfigureAwait( false );
+            await input.CopyToAsync( content );
             entries.Add( ( entry.FullName, content.ToArray() ) );
         }
 
@@ -84,16 +81,15 @@ internal sealed partial class CoreSuite
     /// <summary>Whether two archives hold the same entries in the same order with the same contents.</summary>
     private static async Task<bool> SameArchiveEntries( byte[] first, byte[] second )
     {
-        var ( before, after ) = ( await ArchiveEntries( first ).ConfigureAwait( false ), await ArchiveEntries( second ).ConfigureAwait( false ) );
+        var ( before, after ) = ( await ArchiveEntries( first ), await ArchiveEntries( second ) );
         return before.Length == after.Length && before.Zip( after ).All( pair => pair.First.Name == pair.Second.Name && pair.First.Content.SequenceEqual( pair.Second.Content ) );
     }
 
     /// <summary>Adds an entry that holds <paramref name="content"/>, beside any entry of the same name that the archive holds.</summary>
     private static async Task AddEntry( ZipArchive zip, string path, byte[] content )
     {
-        var output = await zip.CreateEntry( path ).OpenAsync().ConfigureAwait( false );
-        await using var output1 = output.ConfigureAwait( false );
-        await output.WriteAsync( content ).ConfigureAwait( false );
+        await using var output = await zip.CreateEntry( path ).OpenAsync();
+        await output.WriteAsync( content );
     }
 
     /// <summary>
@@ -104,27 +100,25 @@ internal sealed partial class CoreSuite
     private static async Task<byte[]> RewriteProjectJson( string path, Action<JsonObject> edit, Func<string, string>? damage = null,
         Func<ZipArchive, Task>? changeEntries = null )
     {
-        var zip = await ZipFile.OpenAsync( path, ZipArchiveMode.Update ).ConfigureAwait( false );
-        await using ( zip.ConfigureAwait( false ) )
+        await using ( var zip = await ZipFile.OpenAsync( path, ZipArchiveMode.Update ) )
         {
             var manifest = zip.GetEntry( "project.json" )!;
             JsonObject node;
-            var input = await manifest.OpenAsync().ConfigureAwait( false );
-            await using ( input.ConfigureAwait( false ) )
+            await using ( var input = await manifest.OpenAsync() )
             {
-                node = ( await JsonNode.ParseAsync( input ).ConfigureAwait( false ) )!.AsObject();
+                node = ( await JsonNode.ParseAsync( input ) )!.AsObject();
             }
 
             edit( node );
             var text = node.ToJsonString();
             manifest.Delete();
-            await AddEntry( zip, "project.json", Encoding.UTF8.GetBytes( damage is null ? text : damage( text ) ) ).ConfigureAwait( false );
+            await AddEntry( zip, "project.json", Encoding.UTF8.GetBytes( damage is null ? text : damage( text ) ) );
             if ( changeEntries is not null )
             {
-                await changeEntries( zip ).ConfigureAwait( false );
+                await changeEntries( zip );
             }
         }
 
-        return await File.ReadAllBytesAsync( path ).ConfigureAwait( false );
+        return await File.ReadAllBytesAsync( path );
     }
 }

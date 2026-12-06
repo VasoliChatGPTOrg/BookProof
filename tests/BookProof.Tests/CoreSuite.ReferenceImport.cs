@@ -67,7 +67,7 @@ internal sealed partial class CoreSuite
                     Check( item.Metadata is { Edition: "2", Doi: "10.1234/read", Isbn: "9780306406157", Issn: "2049-3630" } );
                 }
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
         await Test( "Import rejects malformed data and deduplicates only matching scoped identities",
             () =>
             {
@@ -83,11 +83,11 @@ internal sealed partial class CoreSuite
                 Check( changed is { Conflicts: 1, Duplicates: 0 } && changed.Apply( existing ).HasSameContent( existing ) );
                 Check( ReferenceImport.Parse( "works.json", "other", Encoding.UTF8.GetBytes( CslImportFixture ) ).Preview( existing ).Added.Length == 1 );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
         await Test( "Imported snapshots support a linked offline citation without altering book content",
             async () =>
             {
-                var revision = await CitationBook().ConfigureAwait( false );
+                var revision = await CitationBook();
                 var project = new ReviewProject
                 {
                     After = revision
@@ -105,9 +105,9 @@ internal sealed partial class CoreSuite
                 } );
                 Check( CitationAnchors.Resolve( revision, anchor ).Status == CitationAnchorStatus.Resolved );
                 Check( revision.GetDocumentSource( CitationChapter ) == before && session.HistoryCount == 2 );
-                await session.UndoAsync().ConfigureAwait( false );
+                await session.UndoAsync();
                 Check( project.Citations.Items.Single() == item && project.Citations.Occurrences.IsEmpty );
-            } ).ConfigureAwait( false );
+            } );
         // Issue #500 (TD-53): citation records keep creators, cited items, references and clusters in immutable arrays, whose own
         // equality compares array identity. The records compare and hash those arrays by content, so a record built again from
         // equal parts equals the first one, and reordering or changing one element makes them differ.
@@ -152,7 +152,7 @@ internal sealed partial class CoreSuite
                 {
                     Creators = default
                 };
-            } ).ConfigureAwait( false );
+            } );
     }
 
     private static ReferenceImport ParseReferences( string name, string text ) =>

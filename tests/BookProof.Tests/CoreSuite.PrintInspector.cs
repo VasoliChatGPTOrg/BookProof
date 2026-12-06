@@ -46,7 +46,7 @@ internal sealed partial class CoreSuite
                 return Task.CompletedTask;
 
                 PrintSettingStatus Status( PrintProfile stated, string key ) => SettingStatus( stated, key, author );
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #443 (engine-not-applied status; no fake effect): a field the print does not apply must say so and name the
         // issue that builds it, and a field it applies must not. The registry's marks are checked against the keys the
@@ -91,7 +91,7 @@ internal sealed partial class CoreSuite
                     "A setting the print does not apply names no issue, or is marked both as waiting and as changing only the interface" );
                 Check( PrintRibbons.Commands.All( command => command.Setting is not { InterfaceOnly: true } ), "A print ribbon command states a setting that changes only the interface" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #443 (contextual dependencies) and #448 (mutually exclusive no-space and blank-line modes): an edit that switches
         // one spacing mode on switches the other off in the same change, so a person never asks the print for both; a profile
@@ -141,7 +141,7 @@ internal sealed partial class CoreSuite
 
                 PrintProfile Stating( PrintProfile profile, string key, object value ) =>
                     PrintProfiles.Set( profile, key, value is bool flag ? Of( flag ) : Of( Convert.ToDecimal( value, System.Globalization.CultureInfo.InvariantCulture ) ) );
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #443 (errors at the field) and #450 (inspector diagnostics for print-only CSS and filter names): the fields
         // whose text the print reads in parts list exactly what the print reports for the stated value, so a person sees a
@@ -164,7 +164,7 @@ internal sealed partial class CoreSuite
                 return Task.CompletedTask;
 
                 PrintSettingStatus Status( PrintProfile stated, string key ) => SettingStatus( stated, key, PrintAuthorStyle.None );
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #443 (bind canonical typed print setting registry, inherited status): the inspector resolves the fields
         // with the CSS a print of the open book uses. The stylesheets come in reading order, each once where it is first
@@ -185,9 +185,9 @@ internal sealed partial class CoreSuite
                         [ "Text/b.xhtml" ] = Document( "<link rel='stylesheet' href='../Styles/base.css'/><link rel='stylesheet' href='../Styles/late.css'/>" ),
                         [ "Styles/base.css" ] = "@page { size: A4 } body { font-size: 12pt; text-align: left }",
                         [ "Styles/late.css" ] = "body { text-align: center }"
-                    } ).ConfigureAwait( false );
+                    } );
                 var original = bytes.ToArray();
-                var book = await Book.LoadBytesAsync( "linked.epub", bytes ).ConfigureAwait( false );
+                var book = await Book.LoadBytesAsync( "linked.epub", bytes );
                 var resources = book.Resources.Snapshot();
                 var read = PrintAuthorStyle.Read( book );
                 Check( read.Value( "size" ) == Of( 14m ) && read.Value( "align" ) == Of( "center" ) && read.Value( "paper" ) == Of( "A4" ),
@@ -197,7 +197,7 @@ internal sealed partial class CoreSuite
                 Check( PrintAuthorStyle.Read( book ).Values.Count == read.Values.Count && PrintAuthorStyle.Read( book ).Value( "size" ) == Of( 14m ),
                     "The styles added for display were read as the book's CSS" );
                 using var cancelled = new CancellationTokenSource();
-                await cancelled.CancelAsync().ConfigureAwait( false );
+                await cancelled.CancelAsync();
                 var refused = false;
                 try
                 {
@@ -212,7 +212,7 @@ internal sealed partial class CoreSuite
                     "Reading the book's CSS was not cancellable, or it changed the book" );
                 return;
                 static string Document( string head ) => $"<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Č</title>{head}</head><body><p>Šđ</p></body></html>";
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #443 (reset per group and per field; persistence): a field edit, a field, category or group reset and a
         // profile taken into the project are each one step that undo returns exactly, fields a newer file wrote included.
@@ -254,7 +254,7 @@ internal sealed partial class CoreSuite
                 history.Clear();
                 Check( history.NextUndo is null && history.NextRedo is null && history.Undo() is null, "A cleared history still had steps" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
     }
 
     /// <summary>The inspector's status of the registry setting with this key, resolved with the book's CSS.</summary>

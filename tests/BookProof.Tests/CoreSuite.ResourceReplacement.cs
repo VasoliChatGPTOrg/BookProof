@@ -20,7 +20,7 @@ internal sealed partial class CoreSuite
                        && BinaryFormat.Extension( "<svg/>"u8 ) is null && BinaryFormat.ImageExtension( trueType ) is null && BinaryFormat.FontExtension( png ) is null,
                     "Image and font signatures were not recognized" );
 
-                var book = await Sample( "revision.epub" ).ConfigureAwait( false );
+                var book = await Sample( "revision.epub" );
                 book.Resources[ "images/cover.png" ] = [ .. png ];
                 book.Resources[ "fonts/body.ttf" ] = [ .. trueType ];
                 book.Resources[ "images/logo.svg" ] = [ .. "<svg xmlns='http://www.w3.org/2000/svg'/>"u8 ];
@@ -49,7 +49,7 @@ internal sealed partial class CoreSuite
                     string? message = null;
                     try
                     {
-                        await session.ReplaceResourceAsync( path, [ .. replacement ] ).ConfigureAwait( false );
+                        await session.ReplaceResourceAsync( path, [ .. replacement ] );
                     }
                     catch ( InvalidDataException error )
                     {
@@ -59,20 +59,20 @@ internal sealed partial class CoreSuite
                     Check( message == refusal && session.ChangeVersion == version && session.Project.After!.Resources[ path ] == current, $"Replacing {path} was not refused as expected: {message}" );
                 }
 
-                await session.ReplaceResourceAsync( "images/cover.png", [ .. otherPng ] ).ConfigureAwait( false );
-                await session.ReplaceResourceAsync( "fonts/body.ttf", [ 0, 1, 0, 0, 0, 13 ] ).ConfigureAwait( false );
+                await session.ReplaceResourceAsync( "images/cover.png", [ .. otherPng ] );
+                await session.ReplaceResourceAsync( "fonts/body.ttf", [ 0, 1, 0, 0, 0, 13 ] );
                 var replaced = session.Project.After!;
                 Check( replaced.Resources[ "images/cover.png" ].AsSpan().SequenceEqual( otherPng ) && replaced.Resources[ "fonts/body.ttf" ][ 5 ] == 13 && session.Dirty
                        && replaced.Resources[ replaced.PackagePath! ].AsSpan().SequenceEqual( package.AsSpan() ) && replaced.GetResource( "images/cover.png" ).MediaType == "image/png",
                     "A replacement did not keep its path, media type and manifest" );
 
-                await session.UndoAsync().ConfigureAwait( false );
+                await session.UndoAsync();
                 Check( session.Project.After!.Resources[ "fonts/body.ttf" ].AsSpan().SequenceEqual( trueType ) && session.Project.After!.Resources[ "images/cover.png" ].AsSpan().SequenceEqual( otherPng ),
                     "Undo did not restore only the latest replacement" );
-                await session.UndoAsync().ConfigureAwait( false );
+                await session.UndoAsync();
                 Check( session.Project.After!.Resources[ "images/cover.png" ].AsSpan().SequenceEqual( png ), "Undo did not restore the previous image bytes" );
-                await session.RedoAsync().ConfigureAwait( false );
+                await session.RedoAsync();
                 Check( session.Project.After!.Resources[ "images/cover.png" ].AsSpan().SequenceEqual( otherPng ), "Redo did not repeat the replacement" );
-            } ).ConfigureAwait( false );
+            } );
     }
 }

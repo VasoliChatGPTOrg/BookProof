@@ -8,7 +8,7 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var ( session, chapter, _, _, _ ) = await NotesSession( "<h1 id='intro'>Intro <em>text</em></h1><p id='dup'>a</p><p id='dup'>b</p><p>Link me</p>",
-                    "<figure id='fig-1'><img src='x.png' alt=''/><figcaption>Figure &amp; caption</figcaption></figure><table id='t'><caption>Data</caption><tr><td>1</td></tr></table><a id='spot'>Spot</a>" ).ConfigureAwait( false );
+                    "<figure id='fig-1'><img src='x.png' alt=''/><figcaption>Figure &amp; caption</figcaption></figure><table id='t'><caption>Data</caption><tr><td>1</td></tr></table><a id='spot'>Spot</a>" );
                 var targets = LinkTargets.Capture( session );
                 var found = targets.CrossReferences( "notes.xhtml" );
                 Check( found.Select( target => ( target.Href, target.Label, target.Kind ) ).SequenceEqual( [
@@ -33,8 +33,8 @@ internal sealed partial class CoreSuite
                 }
 
                 Check( refused, "A duplicate ID was accepted as a target" );
-                var spaced = LinkTargets.Capture( await RevisionSession( ( "part one.xhtml", "<h1 id='h'>Heading</h1>" ), ( "other.xhtml", "<p>x</p>" ) ).ConfigureAwait( false ) );
+                var spaced = LinkTargets.Capture( await RevisionSession( ( "part one.xhtml", "<h1 id='h'>Heading</h1>" ), ( "other.xhtml", "<p>x</p>" ) ) );
                 Check( spaced.CrossReferences( "other.xhtml" ).Single().Href == "part%20one.xhtml#h", "A path with a space was not escaped" );
-            } ).ConfigureAwait( false );
+            } );
     }
 }

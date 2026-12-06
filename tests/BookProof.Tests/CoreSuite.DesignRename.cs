@@ -7,13 +7,13 @@ internal sealed partial class CoreSuite
         await Test( "Renaming a saved book design keeps its identity and styles and refuses built-in, duplicate and Unicode-equivalent names",
             async () =>
             {
-                var ( book, session ) = await ContentsSession().ConfigureAwait( false );
+                var ( book, session ) = await ContentsSession();
                 var mine = BookThemes.Capture( book, "Mine" );
                 var other = BookThemes.Capture( book, "My Design" );
-                await session.ChangeBookThemeAsync( new( BookThemeOperation.Save, mine ) ).ConfigureAwait( false );
-                await session.ChangeBookThemeAsync( new( BookThemeOperation.Save, other ) ).ConfigureAwait( false );
+                await session.ChangeBookThemeAsync( new( BookThemeOperation.Save, mine ) );
+                await session.ChangeBookThemeAsync( new( BookThemeOperation.Save, other ) );
 
-                await session.ChangeBookThemeAsync( new( BookThemeOperation.Save, BookThemes.Rename( mine, "Renamed" ) ) ).ConfigureAwait( false );
+                await session.ChangeBookThemeAsync( new( BookThemeOperation.Save, BookThemes.Rename( mine, "Renamed" ) ) );
                 var renamed = BookThemes.Catalog( session.Project.After! ).Single( theme => theme.Id == mine.Id );
                 Check( renamed.Name == "Renamed" && System.Text.Json.JsonSerializer.Serialize( renamed.Styles ) == System.Text.Json.JsonSerializer.Serialize( mine.Styles ), "Renaming changed the identity or styles" );
 
@@ -22,7 +22,7 @@ internal sealed partial class CoreSuite
                     var refused = false;
                     try
                     {
-                        await session.ChangeBookThemeAsync( new( BookThemeOperation.Save, BookThemes.Rename( renamed, name ) ) ).ConfigureAwait( false );
+                        await session.ChangeBookThemeAsync( new( BookThemeOperation.Save, BookThemes.Rename( renamed, name ) ) );
                     }
                     catch ( BookOperationRefusedException )
                     {
@@ -32,8 +32,8 @@ internal sealed partial class CoreSuite
                     Check( refused && BookThemes.Catalog( session.Project.After! ).Single( theme => theme.Id == mine.Id ).Name == "Renamed", $"The name {name} was accepted" );
                 }
 
-                await session.UndoAsync().ConfigureAwait( false );
+                await session.UndoAsync();
                 Check( BookThemes.Catalog( session.Project.After! ).Single( theme => theme.Id == mine.Id ).Name == "Mine", "Undo did not restore the old name" );
-            } ).ConfigureAwait( false );
+            } );
     }
 }

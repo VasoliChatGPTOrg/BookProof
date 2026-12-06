@@ -9,24 +9,24 @@ internal sealed partial class CoreSuite
         await Test( "File operations rename with every link, source and CSS URL, remove only unreferenced files with their manifest entries, reorder the spine, add linked documents, and undo each step",
             async () =>
             {
-                var book = await ContentsBook( ContentsNavigation ).ConfigureAwait( false );
+                var book = await ContentsBook( ContentsNavigation );
                 book.Resources[ "style.css" ] = [ .. Encoding.UTF8.GetBytes( "@import 'base.css';\np { background: url(\"pic.png\"); }" ) ];
                 book.Resources[ "base.css" ] = [ .. Encoding.UTF8.GetBytes( "p { margin: 0; }" ) ];
                 book.Resources[ "pic.png" ] = [ .. Convert.FromBase64String( "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==" ) ];
                 await book.ReplaceDocumentSourceAsync( "a.xhtml",
-                    "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title><link rel='stylesheet' href='style.css'/></head><body><h1>A</h1><p id='detail'>See <a href='b.xhtml#section'>B</a>.</p></body></html>" ).ConfigureAwait( false );
+                    "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title><link rel='stylesheet' href='style.css'/></head><body><h1>A</h1><p id='detail'>See <a href='b.xhtml#section'>B</a>.</p></body></html>" );
                 var original = book.Resources.ToDictionary( pair => pair.Key, pair => pair.Value.ToArray() );
                 var session = new EditingSession( new ReviewProject
                 {
                     After = book
                 } );
 
-                Check( await session.RenameResourceAsync( "b.xhtml", "chapter-two.xhtml" ).ConfigureAwait( false ) == "chapter-two.xhtml" && !session.Project.After!.Resources.ContainsKey( "b.xhtml" )
+                Check( await session.RenameResourceAsync( "b.xhtml", "chapter-two.xhtml" ) == "chapter-two.xhtml" && !session.Project.After!.Resources.ContainsKey( "b.xhtml" )
                     && Spine().SequenceEqual( new[] { "a.xhtml", "chapter-two.xhtml" } ) && Source( "nav.xhtml" ).Contains( "<a href=\"chapter-two.xhtml\">Second chapter</a>", StringComparison.Ordinal )
                     && Source( "a.xhtml" ).Contains( "href='chapter-two.xhtml#section'", StringComparison.Ordinal ) && Source( "package.opf" ).Contains( "href='chapter-two.xhtml'", StringComparison.Ordinal )
                     && TableOfContents.Rows( session.Project.After!, TableOfContents.Read( session.Project.After! ), TableOfContents.Read( session.Project.After! ).Entries ).All( row => row.Problem is null ),
                     "Renaming a document did not move it and every link, the manifest and the table of contents with it" );
-                await session.RenameResourceAsync( "pic.png", "picture.png" ).ConfigureAwait( false );
+                await session.RenameResourceAsync( "pic.png", "picture.png" );
                 Check( Source( "style.css" ).Contains( "url(\"picture.png\")", StringComparison.Ordinal ) && Source( "style.css" ).StartsWith( "@import 'base.css';", StringComparison.Ordinal ),
                     "Renaming an image did not rewrite its CSS URL" );
 
@@ -45,22 +45,22 @@ internal sealed partial class CoreSuite
                              ( () => session.AddDocumentAsync( "notes.xhtml", " ", "a.xhtml" ), ErrorText.EnterADocumentTitle )
                          } )
                 {
-                    var refusal = await FileOperationRefusal( operation ).ConfigureAwait( false );
+                    var refusal = await FileOperationRefusal( operation );
                     Check( refusal == message, $"Expected the refusal '{message}' but got '{refusal}'" );
                 }
 
-                await session.RemoveResourceAsync( "extra.xhtml" ).ConfigureAwait( false );
+                await session.RemoveResourceAsync( "extra.xhtml" );
                 Check( !session.Project.After!.Resources.ContainsKey( "extra.xhtml" ) && !Source( "package.opf" ).Contains( "extra.xhtml", StringComparison.Ordinal ), "An unreferenced file was not removed with its manifest item" );
-                await session.MoveInSpineAsync( "chapter-two.xhtml", - 1 ).ConfigureAwait( false );
+                await session.MoveInSpineAsync( "chapter-two.xhtml", - 1 );
                 Check( Spine().SequenceEqual( new[] { "chapter-two.xhtml", "a.xhtml" } ), "The spine was not reordered" );
-                Check( await session.AddDocumentAsync( "appendix.xhtml", "Appendix & notes", "a.xhtml" ).ConfigureAwait( false ) == "appendix.xhtml"
+                Check( await session.AddDocumentAsync( "appendix.xhtml", "Appendix & notes", "a.xhtml" ) == "appendix.xhtml"
                        && Spine().SequenceEqual( new[] { "chapter-two.xhtml", "a.xhtml", "appendix.xhtml" } )
                        && Source( "appendix.xhtml" ).Contains( "<h1>Appendix &amp; notes</h1>", StringComparison.Ordinal ) && Source( "appendix.xhtml" ).Contains( "href=\"style.css\"", StringComparison.Ordinal ),
                     "A new document was not added after the selected one with its title and stylesheet" );
 
                 for ( var step = 0; step < 5; step ++ )
                 {
-                    await session.UndoAsync().ConfigureAwait( false );
+                    await session.UndoAsync();
                 }
 
                 var restored = session.Project.After!.Resources;
@@ -77,7 +77,7 @@ internal sealed partial class CoreSuite
                     var version = session.ChangeVersion;
                     try
                     {
-                        await operation().ConfigureAwait( false );
+                        await operation();
                     }
                     catch ( InvalidDataException error )
                     {
@@ -87,6 +87,6 @@ internal sealed partial class CoreSuite
 
                     return null;
                 }
-            } ).ConfigureAwait( false );
+            } );
     }
 }

@@ -7,7 +7,7 @@ internal sealed partial class CoreSuite
         await Test( "Link insertion preserves selected inline markup reversed ranges entities and exact surrounding source",
             async () =>
             {
-                var session = await SourceSession().ConfigureAwait( false );
+                var session = await SourceSession();
                 var targets = LinkTargets.Capture( session );
                 var source = XhtmlSource( "<p id='a'>Before Alpha <em id='word'>č&amp;😀</em> after</p><p id='target' class='author'>Unchanged</p>" );
                 var start = source.IndexOf( "Alpha", StringComparison.Ordinal );
@@ -20,12 +20,12 @@ internal sealed partial class CoreSuite
                 Check( result.Text.StartsWith( source[ .. start ], StringComparison.Ordinal ) && result.Text.EndsWith( source[ end .. ], StringComparison.Ordinal ) );
                 Check( result.Anchor > result.Active && result.Text[ result.Active .. result.Anchor ] == source[ start .. end ] );
                 Check( SourceLinks.Describe( result.Text, result.Active, result.Active ).Href == "#target" );
-            } ).ConfigureAwait( false );
+            } );
 
         await Test( "Editing and removing links retain author IDs classes languages inline nodes and unrelated source",
             async () =>
             {
-                var session = await SourceSession().ConfigureAwait( false );
+                var session = await SourceSession();
                 var targets = LinkTargets.Capture( session );
                 var source = XhtmlSource( "<p><a id='author' class='reference' lang='sr' href='#target'><strong id='mark'>Word</strong></a> exact <a href='#target'>plain</a></p>" );
                 var caret = source.IndexOf( "Word", StringComparison.Ordinal ) + 2;
@@ -46,12 +46,12 @@ internal sealed partial class CoreSuite
                 var plain = removed.Text.IndexOf( "plain", StringComparison.Ordinal );
                 var unwrapped = SourceLinks.Apply( removed.Text, plain, plain, new( "", Remove: true ), blocked, targets, "book.xhtml" );
                 Check( unwrapped.Text.Contains( " exact plain</p>", StringComparison.Ordinal ) );
-            } ).ConfigureAwait( false );
+            } );
 
         await Test( "Internal link targets use immutable current drafts with unique escaped IDs and reject missing ambiguous invalid and escaping references",
             async () =>
             {
-                var session = await SourceSession().ConfigureAwait( false );
+                var session = await SourceSession();
                 var draft = session.Open( BookSide.Revision, "chapters/next.xhtml" );
                 session.UpdateDraft( draft, XhtmlSource( "<p id='ново'>Draft</p><p id='duplicate'>One</p><p id='duplicate'>Two</p>" ) );
                 var targets = LinkTargets.Capture( session );
@@ -72,12 +72,12 @@ internal sealed partial class CoreSuite
                 var newer = LinkTargets.Capture( session );
                 Check( !newer.Suggestions( "book.xhtml" ).Contains( reference ) );
                 SourceRejected( () => newer.Validate( "book.xhtml", reference ) );
-            } ).ConfigureAwait( false );
+            } );
 
         await Test( "Active profiles and URI policy block executable URLs without preventing removal of existing unsafe links",
             async () =>
             {
-                var session = await SourceSession().ConfigureAwait( false );
+                var session = await SourceSession();
                 var targets = LinkTargets.Capture( session );
                 foreach ( var safe in new[]
                          {
@@ -113,12 +113,12 @@ internal sealed partial class CoreSuite
                 var caret = source.IndexOf( "unsafe", StringComparison.Ordinal );
                 var result = SourceLinks.Apply( source, caret, caret, new( "", Remove: true ), session.Project.Profile, targets, "book.xhtml" );
                 Check( result.Text.Contains( "Alpha unsafe</p>", StringComparison.Ordinal ) );
-            } ).ConfigureAwait( false );
+            } );
 
         await Test( "Link structure rejects partial markup nested anchors and base URIs while preserving prefixed XHTML",
             async () =>
             {
-                var session = await SourceSession().ConfigureAwait( false );
+                var session = await SourceSession();
                 var targets = LinkTargets.Capture( session );
                 foreach ( var ( body, first, last ) in new[]
                          {
@@ -137,15 +137,15 @@ internal sealed partial class CoreSuite
                 var linked = SourceLinks.Apply( prefixed, offset, offset + 5, new( "#target" ), session.Project.Profile, targets, "book.xhtml" );
                 var anchor = XDocument.Parse( linked.Text ).Descendants().Single( element => element.Name.LocalName == "a" );
                 Check( anchor.Name.NamespaceName == XmlNamespaces.Xhtml && anchor.Value == "Alpha" );
-            } ).ConfigureAwait( false );
+            } );
 
         await Test( "Link edits share draft history and export valid XHTML while Original and unrelated resources retain their bytes",
             async () =>
             {
-                var session = await SourceSession().ConfigureAwait( false );
+                var session = await SourceSession();
                 var book = session.Project.After!;
                 var baseline = book.Resources.ToDictionary( entry => entry.Key, entry => entry.Value );
-                var original = await Sample( "original.html" ).ConfigureAwait( false );
+                var original = await Sample( "original.html" );
                 session.SetBook( BookSide.Original, original );
                 var originalBytes = original.OriginalContent;
                 var buffer = session.Open( BookSide.Revision, "book.xhtml" );
@@ -156,12 +156,12 @@ internal sealed partial class CoreSuite
                 Check( buffer.Error is null && book.GetDocumentSource( buffer.Path ) == source );
                 Check( session.UndoDraft( buffer ) && buffer.Draft == source );
                 Check( session.RedoDraft( buffer ) && buffer.Draft == result.Text );
-                await session.ApplyDraftsAsync().ConfigureAwait( false );
-                var reloaded = await Book.LoadBytesAsync( "links.epub", await session.Project.After!.ExportBytesAsync().ConfigureAwait( false ) ).ConfigureAwait( false );
+                await session.ApplyDraftsAsync();
+                var reloaded = await Book.LoadBytesAsync( "links.epub", await session.Project.After!.ExportBytesAsync() );
                 var xml = XDocument.Parse( reloaded.GetDocumentSource( buffer.Path ) );
                 Check( xml.Descendants().Single( element => element.Name.LocalName == "a" ).Attribute( "href" )?.Value == "#target" );
                 Check( baseline.Where( entry => entry.Key != buffer.Path ).All( entry => reloaded.Resources[ entry.Key ].SequenceEqual( entry.Value ) ) );
                 Check( original.OriginalContent == originalBytes && ReferenceEquals( session.Project.Before, original ) );
-            } ).ConfigureAwait( false );
+            } );
     }
 }

@@ -127,6 +127,6 @@ internal sealed partial class CoreSuite
                            StringComparer.Ordinal ),
                     "The print engine's commands are not waiting, or the ribbon fields are not the V17 direct settings: " + string.Join( ", ", waiting ) );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
     }
 }

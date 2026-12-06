@@ -26,8 +26,8 @@ internal sealed partial class CoreSuite
     /// <summary>The styled session with an original book, an uncited library record and a cited title that needs escaping.</summary>
     private static async Task<( EditingSession Session, CitationLibrary Library, byte[] Original )> BibliographySession()
     {
-        var original = await Html( "<p>Original</p>" ).ConfigureAwait( false );
-        var ( session, library ) = await StyledCitationSession( original ).ConfigureAwait( false );
+        var original = await Html( "<p>Original</p>" );
+        var ( session, library ) = await StyledCitationSession( original );
         var escaped = library with
         {
             Items =
@@ -60,7 +60,7 @@ internal sealed partial class CoreSuite
         await Test( "The generated bibliography lists each cited record once in the style's order as one safe XHTML section with stable entry IDs",
             async () =>
             {
-                var ( session, library, _ ) = await BibliographySession().ConfigureAwait( false );
+                var ( session, library, _ ) = await BibliographySession();
                 var revision = session.Project.After!;
                 var scope = CitationScope.Collect( WithRemovedAnchor( library ), revision );
                 var bibliography = BibliographyGeneration.Prepare( scope, BundledStyle( ApaStyleId ), "  " + BibliographyHeading + " " );
@@ -85,11 +85,11 @@ internal sealed partial class CoreSuite
                 var ieee = BibliographyGeneration.Prepare( scope, BundledStyle( IeeeStyleId ), "References" );
                 var regenerated = BibliographyGeneration.Insert( source, caret, caret, ieee );
                 SameTexts( EntryIds( regenerated.Text ), [ .. ids.Reverse() ] );
-                await revision.ReplaceDocumentSourceAsync( "b.xhtml", inserted.Text ).ConfigureAwait( false );
-                var exported = await Book.LoadBytesAsync( "bibliography.epub", await revision.ExportBytesAsync().ConfigureAwait( false ) ).ConfigureAwait( false );
+                await revision.ReplaceDocumentSourceAsync( "b.xhtml", inserted.Text );
+                var exported = await Book.LoadBytesAsync( "bibliography.epub", await revision.ExportBytesAsync() );
                 Check( exported.GetDocumentSource( "b.xhtml" ).Contains( "role=\"doc-bibliography\"", StringComparison.Ordinal ) && BibliographyGeneration.GeneratedIn( exported ) == "b.xhtml",
                     "The exported EPUB did not keep the generated bibliography" );
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #393 (valid XHTML; insert as a validated atomic undoable transaction): BookProof writes the generated section's
         // classes and its generated marker itself, so applying an inserted bibliography under the default validation profile must
@@ -97,34 +97,34 @@ internal sealed partial class CoreSuite
         await Test( "An inserted bibliography applies under the default profile, while its vocabulary outside a generated bibliography stays unapproved",
             async () =>
             {
-                var ( session, buffer, _ ) = await CitationInsertionSession( ( InsertionChapter, "<p>Claim.</p>" ) ).ConfigureAwait( false );
+                var ( session, buffer, _ ) = await CitationInsertionSession( ( InsertionChapter, "<p>Claim.</p>" ) );
                 UseProjectStyle( session, BundledStyle( IeeeStyleId ) );
                 var keys = RecordKeys( session );
                 var marker = "Claim";
                 var caret = buffer.Draft.IndexOf( marker, StringComparison.Ordinal ) + marker.Length;
-                await InsertCitation( session, buffer, caret, caret, [ new CitationItem( keys[ 0 ] ) ], style: ProjectStyle( session ) ).ConfigureAwait( false );
+                await InsertCitation( session, buffer, caret, caret, [ new CitationItem( keys[ 0 ] ) ], style: ProjectStyle( session ) );
                 Check( session.Project.Profile.AllowedClasses.SetEquals( new ValidationProfile().AllowedClasses ) && !session.Project.Profile.AllowInlineStyles, "The session does not use the default profile" );
 
-                await InsertRefreshBibliography( session, buffer ).ConfigureAwait( false );
+                await InsertRefreshBibliography( session, buffer );
                 var applied = session.Project.After!;
                 Check( BibliographyGeneration.GeneratedIn( applied ) is not null && applied.GetDocumentSource( InsertionChapter ).Contains( BibliographySemantics.LeftMarginClass, StringComparison.Ordinal ),
                     "The IEEE bibliography with its CSL display classes was not applied" );
                 Check( !Inspector.Inspect( applied, session.Project.Profile ).Any( row => row.Name is UnapprovedClassFinding or UnapprovedAttributeFinding ),
                     "The generated bibliography's own markup was reported as unapproved" );
 
-                var handwritten = await Html( $"<p class=\"{BibliographySemantics.EntryClass}\">Entry</p><div {MarkupAttributes.DataBookproofGenerated}=\"{BibliographySemantics.Generated}\">Not a section</div>" ).ConfigureAwait( false );
+                var handwritten = await Html( $"<p class=\"{BibliographySemantics.EntryClass}\">Entry</p><div {MarkupAttributes.DataBookproofGenerated}=\"{BibliographySemantics.Generated}\">Not a section</div>" );
                 var findings = Inspector.Inspect( handwritten, new ValidationProfile() );
                 Check( findings.Any( row => row is { Name: UnapprovedClassFinding, Value: "." + BibliographySemantics.EntryClass } ) &&
                        findings.Any( row => row is { Name: UnapprovedAttributeFinding, Value: MarkupAttributes.DataBookproofGenerated } ),
                     "Bibliography vocabulary outside a generated bibliography section was approved" );
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #393 (no citations, unresolved record, repeated generation/idempotence; preserve manually authored bibliography;
         // read-only Original refused; original EPUB bytes unchanged): every refusal must leave the book as it was.
         await Test( "Bibliography generation refuses no citations, a style without a bibliography, empty entries, a bad heading or caret and a second generated bibliography",
             async () =>
             {
-                var ( session, library, original ) = await BibliographySession().ConfigureAwait( false );
+                var ( session, library, original ) = await BibliographySession();
                 var revision = session.Project.After!;
                 var bytes = ResourceBytes( revision );
                 var scope = CitationScope.Collect( library, revision );
@@ -178,7 +178,7 @@ internal sealed partial class CoreSuite
                 Check( BibliographyGeneration.GeneratedIn( revision ) is null, "A book without a generated bibliography reported one" );
 
                 Check( SameResources( revision, bytes ) && session.Project.Before!.OriginalContent.SequenceEqual( original ), "Preparing or refusing a bibliography changed a book" );
-            } ).ConfigureAwait( false );
+            } );
     }
 
     private static string[] EntryIds( string source ) => [ .. BibliographyEntryId().Matches( source ).Select( match => match.Groups[ 1 ].Value ) ];

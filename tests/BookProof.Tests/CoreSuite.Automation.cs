@@ -62,7 +62,7 @@ internal sealed partial class CoreSuite
                 Check( tooMany.Refusal == ErrorText.Format( ErrorText.AutomationPlanHasTooManyStages, AutomationPlan.MaximumStages ) && tooMany.Stages.All( stage => !stage.Ran ),
                     "A plan with more stages than the limit ran" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #469 (distinct explicit canonical mutation; no mutation on dry run/cancel; select changes; stale revision
         // guard; atomic apply/Undo and history; progress/cancel): the session dry run leaves the Revision, the Original and
@@ -70,12 +70,12 @@ internal sealed partial class CoreSuite
         await Test( "A session automation dry run and a canceled run change nothing, and applying writes one undoable step that a stale or foreign preview cannot repeat",
             async () =>
             {
-                var session = await CssSession().ConfigureAwait( false );
+                var session = await CssSession();
                 var before = BookSnapshots( session );
                 var version = session.ChangeVersion;
                 var plan = AutomationHeadingPlan();
                 var reported = new AutomationProgressLog();
-                var preview = await session.PreviewAutomationAsync( plan, reported ).ConfigureAwait( false );
+                var preview = await session.PreviewAutomationAsync( plan, reported );
                 Check( preview.Files.Select( file => file.Path ).SequenceEqual( [ "a.xhtml", "b.xhtml" ] ) && preview.Stages.All( stage => stage.Ran )
                     && reported.Stages.SequenceEqual( [ ( 1, 3, "Headings" ), ( 2, 3, "Rename" ), ( 3, 3, "Title class" ) ] ),
                     "The session dry run did not read both chapters or report its stages: " + string.Join( " ", reported.Stages ) );
@@ -83,29 +83,29 @@ internal sealed partial class CoreSuite
 
                 using var cancellation = new CancellationTokenSource();
                 var canceling = new AutomationProgressLog( stage => stage == 2 ? cancellation : null );
-                Check( await TransformCanceled( () => session.PreviewAutomationAsync( plan, canceling, cancellation.Token ) ).ConfigureAwait( false ) && canceling.Stages.Count == 2
+                Check( await TransformCanceled( () => session.PreviewAutomationAsync( plan, canceling, cancellation.Token ) ) && canceling.Stages.Count == 2
                     && SameBooks( session, before.Original, before.Revision ) && session.ChangeVersion == version && !session.CanUndo,
                     "A run canceled between stages ran on or changed the book" );
 
-                var foreign = await ( await CssSession().ConfigureAwait( false ) ).PreviewAutomationAsync( plan ).ConfigureAwait( false );
-                Check( await TransformRefusal( () => session.ApplyAutomationAsync( foreign ) ).ConfigureAwait( false ) == ErrorText.SourceTransformationChanged && !session.CanUndo, "Another session's preview was applied" );
+                var foreign = await ( await CssSession() ).PreviewAutomationAsync( plan );
+                Check( await TransformRefusal( () => session.ApplyAutomationAsync( foreign ) ) == ErrorText.SourceTransformationChanged && !session.CanUndo, "Another session's preview was applied" );
 
                 var steps = session.HistoryCount;
-                var files = await session.ApplyAutomationAsync( preview, [ 1, 3 ] ).ConfigureAwait( false );
+                var files = await session.ApplyAutomationAsync( preview, [ 1, 3 ] );
                 var written = session.Project.After!;
                 Check( written.GetDocumentSource( "a.xhtml" ).Contains( "<h2 class='title'>Alpha</h2>", StringComparison.Ordinal ) && written.GetDocumentSource( "b.xhtml" ).Contains( "<h2 class='title'>Beta</h2>", StringComparison.Ordinal ),
                     "The chosen stages were not written, or the stage left out was: " + written.GetDocumentSource( "a.xhtml" ) );
-                await StyledApplyWasOneUndoableStep( session, before, steps, files, () => session.ApplyAutomationAsync( preview ) ).ConfigureAwait( false );
+                await StyledApplyWasOneUndoableStep( session, before, steps, files, () => session.ApplyAutomationAsync( preview ) );
 
                 // A plan with a refused stage writes nothing at all, not even what its earlier stages would have changed.
                 var refused = await session.PreviewAutomationAsync( plan.With( 2, stage => stage with
                 {
                     Scope = [ "missing.xhtml" ]
-                } ) ).ConfigureAwait( false );
-                Check( ( await TransformRefusal( () => session.ApplyAutomationAsync( refused ) ).ConfigureAwait( false ) ) == refused.Refusal && refused.Refusal is not null
+                } ) );
+                Check( ( await TransformRefusal( () => session.ApplyAutomationAsync( refused ) ) ) == refused.Refusal && refused.Refusal is not null
                     && SameResources( before.Revision, session.Project.After!.Resources.Snapshot() ),
                     "A plan with a refused stage was partly applied" );
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #469 (import/export; invalid rules; safe bounded rules): a plan file states the stages in order with their
         // rules, reads back to the same plan, and a foreign, newer, overlong or damaged file is refused whole.
@@ -144,7 +144,7 @@ internal sealed partial class CoreSuite
                 }
 
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #469 (large books; progress/cancel): a plan runs over a book of several hundred chapters, changes every
         // one of them through all its stages, and stops between stages when canceled.
@@ -175,7 +175,7 @@ internal sealed partial class CoreSuite
 
                 Check( canceled && canceling.Stages.Count == 2, "A canceled run over a large book ran to its end" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
     }
 
     /// <summary>A plan whose stages depend on each other: paragraphs of class note become headings, one word is replaced, and headings get the class title.</summary>

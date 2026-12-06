@@ -16,7 +16,7 @@ internal sealed partial class CoreSuite
     private static async Task<( EditingSession Session, CitationLibrary Library )> StyledCitationSession( Book? original = null )
     {
         var book = await ChapterBook( ( "a.xhtml", "<p id='a1'>Prvo (Žić 2024)</p><p id='a2'>Drugo (Nikolić 2020)</p>" ),
-            ( "b.xhtml", "<p id='b1'>Треће (Жић 2024)</p>" ) ).ConfigureAwait( false );
+            ( "b.xhtml", "<p id='b1'>Треће (Жић 2024)</p>" ) );
         var session = new EditingSession( new ReviewProject
         {
             Before = original,
@@ -98,7 +98,7 @@ internal sealed partial class CoreSuite
                 SameTexts( styles.Select( option => option.Style.CitationFormat ?? "" ), "author-date", "author-date", "author-date", "note", "numeric" );
                 Check( styles.Count( option => option.Style.IsNoteStyle ) == 1 && BundledStyle( ChicagoNotesStyleId ).Option.Style.IsNoteStyle, "Only Chicago notes is a note style" );
 
-                var ( session, library ) = await StyledCitationSession().ConfigureAwait( false );
+                var ( session, library ) = await StyledCitationSession();
                 var scope = CitationScope.Collect( library, session.Project.After! );
                 var apa = scope.Render( BundledStyle( ApaStyleId ) );
                 SameTexts( apa.Citations.Select( citation => citation.Text ), "(Жић, 2024, p. 12)", "(Nikolić, 2020)", "(Жић, 2024)" );
@@ -109,7 +109,7 @@ internal sealed partial class CoreSuite
                 SameTexts( ieee.Bibliography.Select( entry => entry.Text ), "[1]А. Жић, О читању. 2024.", "[2]N. Nikolić, Tipografija. 2020." );
                 var notes = scope.Render( BundledStyle( ChicagoNotesStyleId ) );
                 SameTexts( notes.Citations.Select( citation => citation.Text ), "Ана Жић, О читању (2024), 12.", "Nada Nikolić, Tipografija (2020).", "Жић, О читању." );
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #392 (test APA/Chicago note/numeric variants): the bundled Chicago styles put their parts in a delimited group through
         // choose; CSL 1.0.2 applies the group's delimiter within the chosen branch, without which every Chicago citation runs together.
@@ -129,7 +129,7 @@ internal sealed partial class CoreSuite
                     [ CslClusterOf( "c1", new CslCite( "nikolic2020a" ) ) ] );
                 SameText( undelimited.Citations.Single().Text, "TipografijaClio" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #392 (switching style previews affected generated citations; queries/preview/cancel leave dirty/history unchanged;
         // persist project style ID/version and locale): previewing must not touch the book, and committing a style changes only the
@@ -137,7 +137,7 @@ internal sealed partial class CoreSuite
         await Test( "Choosing a citation style previews without changes, then saves its ID, version and locale as one Undo step without touching the book",
             async () =>
             {
-                var ( session, library ) = await StyledCitationSession().ConfigureAwait( false );
+                var ( session, library ) = await StyledCitationSession();
                 var revision = session.Project.After!;
                 var bytes = ResourceBytes( revision );
                 var ( history, version ) = ( session.HistoryCount, session.ChangeVersion );
@@ -157,15 +157,15 @@ internal sealed partial class CoreSuite
                 session.ChangeCitations( chosen, CitationStyleCatalog.Choose( chosen, choice ) );
                 Check( session.HistoryCount == history + 1, "Choosing the current style again created a step" );
 
-                var reopened = await SavedAndReopened( session.Project ).ConfigureAwait( false );
+                var reopened = await SavedAndReopened( session.Project );
                 var resolved = CitationStyleCatalog.Resolve( reopened.Citations );
                 Check( resolved is { Problem: null, VersionChanged: false, Option.Id: ApaStyleId } && reopened.Citations.StyleLocale == "sr-Cyrl-RS",
                     "The reopened project did not resolve its saved style and locale" );
                 Check( SameResources( reopened.After!, bytes ), "Saving the style setting changed the saved book" );
 
-                await session.UndoAsync().ConfigureAwait( false );
+                await session.UndoAsync();
                 Check( session.Project.Citations.Style is null && session.Project.Citations.StyleLocale is null && SameResources( revision, bytes ), "Undo did not restore the previous setting" );
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #392 (import valid local .csl style; validate dependent styles/parent availability; invalid file; offline reopen):
         // an imported style must render after reopening without its file, and unusable files must be refused with the processor's
@@ -173,7 +173,7 @@ internal sealed partial class CoreSuite
         await Test( "An imported CSL style is saved in the project and renders after reopening offline, while dependent, malformed and oversized files are refused",
             async () =>
             {
-                var ( session, library ) = await StyledCitationSession().ConfigureAwait( false );
+                var ( session, library ) = await StyledCitationSession();
                 var imported = CitationStyleCatalog.Import( CslFixtureBytes( "bookproof-author-date.csl" ) );
                 Check( imported is { Origin: CitationStyleOrigin.Imported, Id: "urn:bookproof:test:author-date" } && imported.Source!.Contains( "BookProof test author-date", StringComparison.Ordinal ),
                     "The imported style lost its ID or source" );
@@ -182,7 +182,7 @@ internal sealed partial class CoreSuite
                 session.ChangeCitations( library, CitationStyleCatalog.Choose( library, choice ) );
                 Check( session.Project.Citations.CustomStyle == imported.Source, "The project did not keep the imported style's source" );
 
-                var reopened = await SavedAndReopened( session.Project ).ConfigureAwait( false );
+                var reopened = await SavedAndReopened( session.Project );
                 var resolved = CitationStyleCatalog.Resolve( reopened.Citations );
                 Check( resolved is { Problem: null, Option.Origin: CitationStyleOrigin.Imported }, "The reopened project could not read its imported style" );
                 var rendered = CitationScope.Collect( reopened.Citations, reopened.After! ).Render( new( resolved.Option!, reopened.Citations.StyleLocale ) );
@@ -216,7 +216,7 @@ internal sealed partial class CoreSuite
                     CustomStyle = new string( ' ', 2 ) + new string( 'x', CslLimits.MaximumStyleCharacters )
                 } ) );
                 Check( session.Project.Citations.CustomStyle == imported.Source, "A refused style setting replaced the saved one" );
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #392 (handle unavailable style without corrupting existing rendering; persist style ID/version; older projects load):
         // a saved style this BookProof cannot use must be reported, never silently replaced, and older project files still open.
@@ -224,12 +224,12 @@ internal sealed partial class CoreSuite
         await Test( "An older project without style settings loads, and an unavailable, unreadable or updated saved style is reported without changing the setting",
             async () =>
             {
-                var ( session, library ) = await StyledCitationSession().ConfigureAwait( false );
+                var ( session, library ) = await StyledCitationSession();
                 session.ChangeCitations( library, library with
                 {
                     Style = "chicago-author-date"
                 } );
-                var older = await SavedAndReopened( session.Project, RemoveStyleSettings ).ConfigureAwait( false );
+                var older = await SavedAndReopened( session.Project, RemoveStyleSettings );
                 Check( older.Citations is { Style: "chicago-author-date", StyleVersion: null, StyleLocale: null, CustomStyle: null } &&
                        older.Citations.Occurrences.Length == library.Occurrences.Length, "The older project did not load its citation library" );
                 var unavailable = CitationStyleCatalog.Resolve( older.Citations );
@@ -256,20 +256,20 @@ internal sealed partial class CoreSuite
                 {
                     Style = IeeeStyleId
                 } ), BundledStyle( IeeeStyleId ).Option.Style ), "The style seam did not resolve the project's chosen style" );
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #392 (switching style previews affected generated citations) and #393 (CSL output over actual document citation scope):
         // the processor must see citations in reading order, cited records only, and no citation whose anchor is gone.
         await Test( "The citation scope follows spine, element and offset order, cites each record once and leaves unresolved citations out",
             async () =>
             {
-                var ( session, library ) = await StyledCitationSession().ConfigureAwait( false );
+                var ( session, library ) = await StyledCitationSession();
                 var scope = CitationScope.Collect( WithRemovedAnchor( library ), session.Project.After! );
                 SameTexts( scope.Occurrences.Select( occurrence => occurrence.Anchor.ElementId ), "a1", "a2", "b1" );
                 SameTexts( scope.Items.Select( item => item.Id ), CslItemData.IdOf( ZicRecord ), CslItemData.IdOf( NikolicRecord ) );
                 Check( scope.Unresolved == 1, "The citation without an anchor was not counted" );
                 using var canceled = new CancellationTokenSource();
-                await canceled.CancelAsync().ConfigureAwait( false );
+                await canceled.CancelAsync();
                 Canceled( () => CitationScope.Collect( library, session.Project.After!, canceled.Token ) );
 
                 var uncited = CitationScope.Preview( CitationScope.Collect( library with
@@ -277,7 +277,7 @@ internal sealed partial class CoreSuite
                     Occurrences = []
                 }, session.Project.After! ), library, BundledStyle( IeeeStyleId ) );
                 Check( uncited.Citations.IsEmpty && uncited.Bibliography.Length == 2, "Without citations the preview did not list the library records" );
-            } ).ConfigureAwait( false );
+            } );
     }
 
     /// <summary>The project saved to a temporary file, optionally rewritten there, and loaded again; the file is removed afterwards.</summary>
@@ -286,9 +286,9 @@ internal sealed partial class CoreSuite
         var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ReviewProject.FileExtension );
         try
         {
-            await project.SaveAsync( path ).ConfigureAwait( false );
+            await project.SaveAsync( path );
             rewrite?.Invoke( path );
-            return await ReviewProject.LoadAsync( path ).ConfigureAwait( false );
+            return await ReviewProject.LoadAsync( path );
         }
         finally
         {

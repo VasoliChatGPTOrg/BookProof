@@ -22,7 +22,7 @@ internal sealed partial class CoreSuite
                 Check( caret.Length == 0 && caret.Excerpt == BookmarkSource[ start .. Math.Min( BookmarkSource.Length, start + BookBookmarks.CaretExcerptLength ) ] && caret.Label.StartsWith( "Second mark", StringComparison.Ordinal ),
                     "A caret bookmark had no identifying text: " + caret.Label );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         await Test( "Bookmarks follow a renamed resource and invalid saved bookmarks are dropped on restore",
             () =>
@@ -54,7 +54,7 @@ internal sealed partial class CoreSuite
                 Check( restored.Count == 2 && restored[ 0 ] == state.Bookmarks[ 0 ] && restored[ 1 ].Label == "a.xhtml" && restored[ 1 ].Id == other.Id,
                     "Restore kept an invalid or duplicate bookmark" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #437: bookmarks name moved, ambiguous or missing text without rewriting the bookmark and show reading
         // progress; this protects those states, relabelling in place and progress that follows the documents.
@@ -90,6 +90,6 @@ internal sealed partial class CoreSuite
                     "Progress is not measured in the documents of the reading order" );
                 Check( ReadingProgress.Percent( .999 ) == 99 && ReadingProgress.Percent( 1 ) == 100 && ReadingProgress.Percent( 0 ) == 0, "Only the end of the book may read as one hundred percent" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
     }
 }

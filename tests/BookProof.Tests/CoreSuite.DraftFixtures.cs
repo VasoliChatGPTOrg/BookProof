@@ -11,7 +11,7 @@ internal sealed partial class CoreSuite
 
     private static async Task CheckStyleUndoAsync( EditingSession session, Dictionary<string, byte[]> before )
     {
-        await session.UndoAsync().ConfigureAwait( false );
-        Check( await HistoryMatchesAsync( session.Project.After!, before ).ConfigureAwait( false ), "Undo did not restore all preceding book resources" );
+        await session.UndoAsync();
+        Check( await HistoryMatchesAsync( session.Project.After!, before ), "Undo did not restore all preceding book resources" );
     }
 }

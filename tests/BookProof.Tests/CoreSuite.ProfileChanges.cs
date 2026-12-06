@@ -7,15 +7,15 @@ internal sealed partial class CoreSuite
         await Test( "Applying drafts refuses new duplicate IDs, broken internal links and unlabeled page markers by name, keeps the drafts and allows findings the book already had",
             async () =>
             {
-                var book = await Sample( "revision.epub" ).ConfigureAwait( false );
-                await book.ReplaceDocumentSourceAsync( "book.xhtml", book.GetDocumentSource( "book.xhtml" ).Replace( "</body>", "<p id='known'>One</p><p id='known'>Two</p></body>", StringComparison.Ordinal ) ).ConfigureAwait( false );
+                var book = await Sample( "revision.epub" );
+                await book.ReplaceDocumentSourceAsync( "book.xhtml", book.GetDocumentSource( "book.xhtml" ).Replace( "</body>", "<p id='known'>One</p><p id='known'>Two</p></body>", StringComparison.Ordinal ) );
                 var session = new EditingSession( new ReviewProject
                 {
                     After = book
                 } );
                 var buffer = session.Open( BookSide.Revision, "book.xhtml" );
                 session.UpdateDraft( buffer, buffer.Draft.Replace( "</body>", "<p id='known'>Three</p><p>Unrelated edit</p></body>", StringComparison.Ordinal ) );
-                await session.ApplyDraftsAsync().ConfigureAwait( false );
+                await session.ApplyDraftsAsync();
                 Check( !session.HasDrafts && session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "Unrelated edit", StringComparison.Ordinal ), "A duplicate ID the book already had blocked an edit" );
 
                 foreach ( var ( addition, named ) in new[]
@@ -31,7 +31,7 @@ internal sealed partial class CoreSuite
                     string? refusal = null;
                     try
                     {
-                        await session.ApplyDraftsAsync().ConfigureAwait( false );
+                        await session.ApplyDraftsAsync();
                     }
                     catch ( InvalidOperationException error )
                     {
@@ -42,20 +42,20 @@ internal sealed partial class CoreSuite
                     Check( buffer.Draft == draft && session.Project.After!.GetDocumentSource( "book.xhtml" ) == committed, "A refused apply changed the book or the draft" );
                     buffer.Discard();
                 }
-            } ).ConfigureAwait( false );
+            } );
 
         await Test( "Applying drafts refuses kinds of profile findings they introduce by name, keeps the drafts, and allows existing findings, copies of them and an explicitly widened profile",
             async () =>
             {
-                var book = await Sample( "revision.epub" ).ConfigureAwait( false );
-                await book.ReplaceDocumentSourceAsync( "book.xhtml", book.GetDocumentSource( "book.xhtml" ).Replace( "</body>", "<p><mark>Existing</mark></p></body>", StringComparison.Ordinal ) ).ConfigureAwait( false );
+                var book = await Sample( "revision.epub" );
+                await book.ReplaceDocumentSourceAsync( "book.xhtml", book.GetDocumentSource( "book.xhtml" ).Replace( "</body>", "<p><mark>Existing</mark></p></body>", StringComparison.Ordinal ) );
                 var session = new EditingSession( new ReviewProject
                 {
                     After = book
                 } );
                 var buffer = session.Open( BookSide.Revision, "book.xhtml" );
                 session.UpdateDraft( buffer, buffer.Draft.Replace( "</body>", "<p><mark>Another</mark></p></body>", StringComparison.Ordinal ) );
-                await session.ApplyDraftsAsync().ConfigureAwait( false );
+                await session.ApplyDraftsAsync();
                 Check( !session.HasDrafts && session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "Another", StringComparison.Ordinal ),
                     "A copy of an element the book already had was refused" );
 
@@ -65,7 +65,7 @@ internal sealed partial class CoreSuite
                 string? refusal = null;
                 try
                 {
-                    await session.ApplyDraftsAsync().ConfigureAwait( false );
+                    await session.ApplyDraftsAsync();
                 }
                 catch ( InvalidOperationException error )
                 {
@@ -84,9 +84,9 @@ internal sealed partial class CoreSuite
                     AllowedClasses = ValidationProfile.Set( profile.AllowedClasses.Append( "unlisted-class" ) ),
                     AllowInlineStyles = true
                 } );
-                await session.ApplyDraftsAsync().ConfigureAwait( false );
+                await session.ApplyDraftsAsync();
                 Check( !session.HasDrafts && session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "<blink>New</blink>", StringComparison.Ordinal ),
                     "Drafts were refused after the profile explicitly permitted them" );
-            } ).ConfigureAwait( false );
+            } );
     }
 }

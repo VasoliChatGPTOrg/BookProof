@@ -26,7 +26,7 @@ internal sealed partial class CoreSuite
                     "The proofing run did not report scoped typography findings with their language" );
                 return Task.CompletedTask;
                 string ListedChanges() => string.Join( " | ", changes.Select( change => $"{change.Description}:{change.Before}>{change.After}" ) );
-            } ).ConfigureAwait( false );
+            } );
         // Issue #464: the selected finding shows its exact range with its context, so the reader sees the text around it and
         // where it stands in the source.
         await Test( "A proofing finding's context is the reader's text around its exact range, without markup or cut tags, with its line and column",
@@ -54,7 +54,7 @@ internal sealed partial class CoreSuite
                 Check( ProofingFindingContext.Of( source, new( source.Length - 2, 3 ) ) is null && ProofingFindingContext.Of( source, new( - 1, 1 ) ) is null,
                     "A range outside the source produced a context" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
         // Issue #464 (a choice of several suggestions): an unknown word offers every close dictionary word, so the reader can
         // pick the right one instead of the first; the choice keeps the exact range and a finding found again stays equal.
         await Test( "A misspelling offers its dictionary's close words in its own casing, at most five, and applies the one chosen",
@@ -86,6 +86,6 @@ internal sealed partial class CoreSuite
                     "A cancelled check went on" );
                 return Task.CompletedTask;
                 ImmutableArray<ProofingDiagnostic> Inspect() => ProofingRun.Inspect( "book.xhtml", source, 0, source.Length, "en", settings, new( lexicons ) );
-            } ).ConfigureAwait( false );
+            } );
     }
 }

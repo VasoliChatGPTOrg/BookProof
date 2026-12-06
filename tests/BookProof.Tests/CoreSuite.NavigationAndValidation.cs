@@ -8,7 +8,7 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var html = "<html><body>" + string.Concat( Enumerable.Range( 0, 60 ).Select( index => $"<p>{Sentence( index )}</p>" ) ) + "</body></html>";
-                var book = await Book.LoadBytesAsync( "aligned.html", System.Text.Encoding.UTF8.GetBytes( html ) ).ConfigureAwait( false );
+                var book = await Book.LoadBytesAsync( "aligned.html", System.Text.Encoding.UTF8.GetBytes( html ) );
                 var options = new CompareOptions( Scope: TextScope.All );
                 var projection = TextProjection.Build( book, options );
 
@@ -34,7 +34,7 @@ internal sealed partial class CoreSuite
                         .Replace( "with care", page == 4 ? "w1th caer" : "with care" ) + $"\n{page}";
 
                 int Offset( int sentence ) => projection.Text.IndexOf( $"Sentence {sentence} ", StringComparison.Ordinal );
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #109 (EPUB-02): selecting a heading or ID navigates to its actual location; this protects duplicate
         // headings, inline IDs and containers without inventing hidden blocks.
@@ -47,11 +47,11 @@ internal sealed partial class CoreSuite
                 Check( model.BlockAtAnchor( "inline", null ) == 1 && model.BlockAtAnchor( "chapter", null ) == 0 );
                 Check( model.BlockAtAnchor( "hidden", null ) is null && model.BlockAtAnchor( "missing", null ) is null );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
         await Test( "Validation source ranges identify duplicate IDs and anonymous elements in exact serialized Unicode source",
             async () =>
             {
-                var book = await Html( "<p id='same'>😀 First</p>\r\n<p id='same' data-special='x>y'>Second</p><p hidden='hidden'>Hidden</p>", "<link rel='stylesheet' href='rules.css'/>" ).ConfigureAwait( false );
+                var book = await Html( "<p id='same'>😀 First</p>\r\n<p id='same' data-special='x>y'>Second</p><p hidden='hidden'>Hidden</p>", "<link rel='stylesheet' href='rules.css'/>" );
                 book.Resources[ "rules.css" ] = [ .. Encoding.UTF8.GetBytes( "p{display:none;position:absolute}" ) ];
                 book.AttachStyles();
                 var source = book.Documents[ 0 ].Serialize();
@@ -74,31 +74,31 @@ internal sealed partial class CoreSuite
                 duplicate = Inspector.Inspect( book, new ValidationProfile() ).Single( row => row.Name == "Duplicate ID" ).Source!;
                 source = doc.Serialize();
                 Check( duplicate.Text == source && duplicate.Offset == source.IndexOf( "<p id=\"same\" data-special", StringComparison.Ordinal ) && !source.Contains( "data-bookproof-injected" ) );
-            } ).ConfigureAwait( false );
+            } );
         await Test( "Semantic problem navigation distinguishes original removals revision additions and ambiguous markers",
             async () =>
             {
-                var before = await Html( "<span id='old' role='doc-pagebreak' aria-label='1'></span><p>Text</p>" ).ConfigureAwait( false );
-                var after = await Html( "<span id='new' role='doc-pagebreak' aria-label='2'></span><p>Text</p>" ).ConfigureAwait( false );
+                var before = await Html( "<span id='old' role='doc-pagebreak' aria-label='1'></span><p>Text</p>" );
+                var after = await Html( "<span id='new' role='doc-pagebreak' aria-label='2'></span><p>Text</p>" );
                 var rows = Inspector.CompareSemantics( before, after );
                 var removed = rows.Single( row => row.Name == "Page marker removed" ).Source!;
                 var added = rows.Single( row => row.Name == "Page marker added" ).Source!;
                 Check( removed.Side == BookSide.Original && removed.Text.Substring( removed.Offset!.Value, removed.Length ).Contains( "id='old'" ) );
                 Check( added.Side == BookSide.Revision && added.Text.Substring( added.Offset!.Value, added.Length ).Contains( "id='new'" ) );
-                var revisedContext = await Html( "<span id='old' role='doc-pagebreak' aria-label='1'></span><p>Changed text</p>" ).ConfigureAwait( false );
+                var revisedContext = await Html( "<span id='old' role='doc-pagebreak' aria-label='1'></span><p>Changed text</p>" );
                 var context = Inspector.CompareSemantics( before, revisedContext ).Single( row => row.Name == "Page context changed" );
                 Check( context.DisplayDetail == context.Detail && context.Detail.Contains( "BEFORE" ) && context.Detail.Contains( "AFTER" ) );
                 using var json = System.Text.Json.JsonDocument.Parse( System.Text.Json.JsonSerializer.Serialize( context ) );
                 Check( json.RootElement.GetProperty( nameof( InspectionRow.Detail ) ).GetString() == context.Detail &&
                        !json.RootElement.TryGetProperty( nameof( InspectionRow.DisplayDetail ), out _ ) );
-                var duplicate = await Html( "<span id='same' role='doc-pagebreak' aria-label='1'></span><span id='same' role='doc-pagebreak' aria-label='2'></span>" ).ConfigureAwait( false );
-                Check( Inspector.CompareSemantics( await Html( "<p>No pages</p>" ).ConfigureAwait( false ), duplicate ).Where( row => row.Name == "Page marker added" ).All( row => row.Source is { Offset: null } ) );
-            } ).ConfigureAwait( false );
+                var duplicate = await Html( "<span id='same' role='doc-pagebreak' aria-label='1'></span><span id='same' role='doc-pagebreak' aria-label='2'></span>" );
+                Check( Inspector.CompareSemantics( await Html( "<p>No pages</p>" ), duplicate ).Where( row => row.Name == "Page marker added" ).All( row => row.Source is { Offset: null } ) );
+            } );
         await Test( "Source overview preferences persist by source and resource and default off in older workspace JSON",
             async () =>
             {
-                var before = await Html( "<p>Original</p>" ).ConfigureAwait( false );
-                var after = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/revision.epub" ) ) ).ConfigureAwait( false );
+                var before = await Html( "<p>Original</p>" );
+                var after = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/revision.epub" ) ) );
                 var project = new ReviewProject
                 {
                     Before = before,
@@ -110,8 +110,8 @@ internal sealed partial class CoreSuite
                 var bytes = after.Resources.ToDictionary( item => item.Key, item => item.Value.ToArray() );
                 try
                 {
-                    await project.SaveAsync( path ).ConfigureAwait( false );
-                    var loaded = await ReviewProject.LoadAsync( path ).ConfigureAwait( false );
+                    await project.SaveAsync( path );
+                    var loaded = await ReviewProject.LoadAsync( path );
                     Check( loaded.Workspace.ViewFor( BookSide.Original, before.Documents[ 0 ].Path ).ShowSourceOverview && loaded.Workspace.ViewFor( BookSide.Revision, "book.xhtml" ).ShowSourceOverview );
                     Check( bytes.All( item => loaded.After!.Resources[ item.Key ].SequenceEqual( item.Value ) ) && !loaded.Workspace.ViewFor( BookSide.Revision, "nav.xhtml" ).ShowSourceOverview );
                     var json = System.Text.Json.Nodes.JsonNode.Parse( System.Text.Json.JsonSerializer.Serialize( loaded.Workspace, ValidationProfile.JsonOptions ) )!;
@@ -128,11 +128,11 @@ internal sealed partial class CoreSuite
                 {
                     File.Delete( path );
                 }
-            } ).ConfigureAwait( false );
+            } );
         await Test( "Incomplete validation profiles fail explicitly instead of producing successful counters",
             async () =>
             {
-                var book = await Html( "<p>Validate</p>" ).ConfigureAwait( false );
+                var book = await Html( "<p>Validate</p>" );
                 var profile = new ValidationProfile
                 {
                     AllowedElements = null!
@@ -148,7 +148,7 @@ internal sealed partial class CoreSuite
                 }
                 Check( rejected );
                 Check( Inspector.Inspect( book, new ValidationProfile() ).All( r => r.Severity != "Error" ) );
-            } ).ConfigureAwait( false );
+            } );
         // Issue #111 (FIND-01): search states what it targets; this protects literal source search with Unicode
         // offsets, case rules and the actual line positions of its matches.
         await Test( "Literal source search preserves Unicode offsets, case rules and actual line positions",
@@ -162,7 +162,7 @@ internal sealed partial class CoreSuite
                 Check( result.Matches.All( m => m.Document.ReadOnly && source.Substring( m.Offset, m.Length ).Equals( "č ć", StringComparison.OrdinalIgnoreCase ) ) );
                 Check( SourceSearch.Find( [ input ], "c c" ).Matches.Count == 0 && SourceSearch.Find( [ input ], "c\u030c" ).Matches.Count == 0 );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
         await Test( "Source search never crosses resources and identifies truncated or cancelled work",
             () =>
             {
@@ -188,7 +188,7 @@ internal sealed partial class CoreSuite
                 }
                 Check( stopped );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
         // Issue #112 (MODE-05): a location holds the source, resource, element and text offset and the selection
         // direction; this protects those parts instead of lines or pixels.
         await Test( "Document locations retain semantic offsets, source positions and directional selection",
@@ -206,11 +206,11 @@ internal sealed partial class CoreSuite
                 Check( second is { BlockIndex: 1, ElementId: null, TextOffset: 3 } );
                 Check( model.LocationAtSource( BookSide.Original, "text.xhtml", 0 ) is { SourceOffset: 0, BlockIndex: null } );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
         await Test( "Portable workspace preserves reverse selections and sanitizes malformed selection locations",
             async () =>
             {
-                var book = await Sample( "revision.epub" ).ConfigureAwait( false );
+                var book = await Sample( "revision.epub" );
                 var project = new ReviewProject
                 {
                     After = book
@@ -227,8 +227,8 @@ internal sealed partial class CoreSuite
                 var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
                 try
                 {
-                    await project.SaveAsync( path ).ConfigureAwait( false );
-                    var loaded = await ReviewProject.LoadAsync( path ).ConfigureAwait( false );
+                    await project.SaveAsync( path );
+                    var loaded = await ReviewProject.LoadAsync( path );
                     var restored = loaded.Workspace.ViewFor( BookSide.Revision, "book.xhtml" );
                     Check( restored is { Selection: { Direction: SelectionDirection.Backward, Anchor.SourceOffset: 120, Active.SourceOffset: 100 }, SelectionStart: 100, SelectionEnd: 120 } );
                     Check( book.Resources.All( r => loaded.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
@@ -247,7 +247,7 @@ internal sealed partial class CoreSuite
                 {
                     File.Delete( path );
                 }
-            } ).ConfigureAwait( false );
+            } );
         // Issue #113 (MODE-06): changing views keeps the selection and reading location; this protects semantic
         // locations that resolve back to entity-aware source boundaries, including in original HTML.
         await Test( "Semantic locations resolve back to entity-aware source boundaries including original HTML",
@@ -268,13 +268,13 @@ internal sealed partial class CoreSuite
                 var exact = model.LocationAtSource( BookSide.Original, "original.html", raw );
                 Check( model.SourceOffsetAtLocation( exact ) == raw && model.SourceOffsetAtLocation( new( BookSide.Original, "original.html", "missing" ) ) is null );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
         await Test( "Reading and PDF view preferences restore safely and replacing one book retains its peer",
             async () =>
             {
                 var session = new EditingSession();
-                session.SetBook( BookSide.Original, await Sample( "original.html" ).ConfigureAwait( false ) );
-                session.SetBook( BookSide.Revision, await Sample( "revision.epub" ).ConfigureAwait( false ) );
+                session.SetBook( BookSide.Original, await Sample( "original.html" ) );
+                session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
                 var original = session.Workspace.ViewFor( BookSide.Original, "original.html" );
                 original.Reading = new( new( BookSide.Original, "original.html" )
                 {
@@ -297,13 +297,13 @@ internal sealed partial class CoreSuite
                 var restored = WorkspaceState.Restore( session.Workspace, session.Project.Before, session.Project.After, true );
                 Check( restored.ViewFor( BookSide.Revision, "book.xhtml" ).Reading is { Fraction: 0, Location: { BlockIndex: null } } && restored.ViewFor( BookSide.Revision, "book.xhtml" ).SourceHorizontalOffset == 0 );
                 Check( restored.PdfView is { Zoom: 1, ViewportX: 0, ViewportY: 0, Page: 1 } && restored.ReadingResources[ BookSide.Original ] == "original.html" );
-                session.SetBook( BookSide.Revision, await Sample( "revision.epub" ).ConfigureAwait( false ) );
+                session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
                 Check( ReferenceEquals( original, session.Workspace.ViewFor( BookSide.Original, "original.html" ) ) && !session.Workspace.Documents.ContainsKey( "Revision:book.xhtml" ) && session.Workspace.ReadingResources[ BookSide.Original ] == "original.html" );
-            } ).ConfigureAwait( false );
+            } );
         await Test( "Synchronization groups persist every pair and migrate legacy preferences",
             async () =>
             {
-                var book = await Sample( "revision.epub" ).ConfigureAwait( false );
+                var book = await Sample( "revision.epub" );
                 var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
                 try
                 {
@@ -320,8 +320,8 @@ internal sealed partial class CoreSuite
                             After = book
                         };
                         project.Workspace.SyncGroup = group;
-                        await project.SaveAsync( path ).ConfigureAwait( false );
-                        var loaded = await ReviewProject.LoadAsync( path ).ConfigureAwait( false );
+                        await project.SaveAsync( path );
+                        var loaded = await ReviewProject.LoadAsync( path );
                         Check( loaded.Workspace.EffectiveSyncGroup == group );
                         Check( WorkspaceState.Restore( loaded.Workspace, null, book, false ).EffectiveSyncGroup == group );
                     }
@@ -338,14 +338,14 @@ internal sealed partial class CoreSuite
                 {
                     File.Delete( path );
                 }
-            } ).ConfigureAwait( false );
+            } );
         await Test( "Navigation aligns matched tokens across different wrapping inline markup and resource splits",
             async () =>
             {
-                var original = await Html( "<h1>Title</h1><p id='first'>Alpha <em>unchanged</em> text with old ending.</p><p id='last'>Gamma end.</p>", name: "original.html" ).ConfigureAwait( false );
+                var original = await Html( "<h1>Title</h1><p id='first'>Alpha <em>unchanged</em> text with old ending.</p><p id='last'>Gamma end.</p>", name: "original.html" );
                 var revision = await MultiDocumentFixture(
                     ( "one.html", "<h1>Title</h1>" ),
-                    ( "two.html", "<p id='different'>Alpha&#160;  \n<strong>unchanged</strong> text with new ending.</p><p>Gamma end.</p>" ) ).ConfigureAwait( false );
+                    ( "two.html", "<p id='different'>Alpha&#160;  \n<strong>unchanged</strong> text with new ending.</p><p>Gamma end.</p>" ) );
                 using var map = new NavigationMap( NavigationInput.Capture( original, [] ), NavigationInput.Capture( revision, [] ) );
                 var target = map.Map( new( BookSide.Original, "original.html", "first", 8 ), BookSide.Revision );
                 Check( target is { Location: { Path: "two.html", ElementId: "different" }, Approximate: false } );
@@ -356,12 +356,12 @@ internal sealed partial class CoreSuite
                 var raw = comparison.Before.Text.IndexOf( "old", StringComparison.Ordinal );
                 Check( NavigationMap.MapOffset( comparison, BookSide.Original, raw ) is { Approximate: true } );
                 Check( original.Documents.All( d => !d.Dirty ) && revision.Documents.All( d => !d.Dirty ) );
-            } ).ConfigureAwait( false );
+            } );
         await Test( "Navigation snapshots use valid drafts and reject ambiguous absent and unrelated anchors",
             async () =>
             {
-                var original = await Html( "<p id='p'>Alpha stable text</p>", name: "a.html" ).ConfigureAwait( false );
-                var revision = await Html( "<p id='q'>Alpha stable text</p>", name: "b.html" ).ConfigureAwait( false );
+                var original = await Html( "<p id='p'>Alpha stable text</p>", name: "a.html" );
+                var revision = await Html( "<p id='q'>Alpha stable text</p>", name: "b.html" );
                 var buffer = new SourceBuffer( BookSide.Revision, "b.html", revision.Documents[ 0 ].OriginalHtml, false );
                 buffer.Update( buffer.Draft.Replace( "Alpha", "Inserted Alpha" ), false );
                 buffer.Update( "<html" );
@@ -369,18 +369,18 @@ internal sealed partial class CoreSuite
                 using var map = new NavigationMap( NavigationInput.Capture( original, [] ), NavigationInput.Capture( revision, [ buffer ] ) );
                 Check( map.Map( new( BookSide.Original, "a.html", "p", 6 ), BookSide.Revision )?.Location.TextOffset == 15 );
                 Check( map.Map( new( BookSide.Original, "a.html", "missing" ), BookSide.Revision ) is null );
-                var other = await Html( "<p>Different</p>" ).ConfigureAwait( false );
+                var other = await Html( "<p>Different</p>" );
                 using var unrelated = new NavigationMap( NavigationInput.Capture( original, [] ), NavigationInput.Capture( other, [] ) );
                 Check( unrelated.Map( new( BookSide.Original, "a.html", "p" ), BookSide.Revision ) is null );
-                var duplicate = await Html( "<p id='p'>Alpha</p><p id='p'>stable text</p>", name: "dup.html" ).ConfigureAwait( false );
+                var duplicate = await Html( "<p id='p'>Alpha</p><p id='p'>stable text</p>", name: "dup.html" );
                 using var ambiguous = new NavigationMap( NavigationInput.Capture( duplicate, [] ), NavigationInput.Capture( revision, [] ) );
                 Check( ambiguous.Map( new( BookSide.Original, "dup.html", "p" ), BookSide.Revision ) is null );
-            } ).ConfigureAwait( false );
+            } );
         await Test( "PDF inverse navigation requires one calibrated physical page and preserves printed labels",
             async () =>
             {
-                var original = await Html( "<p>Start <span id='i' role='doc-pagebreak' aria-label='i'></span>Alpha.</p><p><span id='ii' role='doc-pagebreak' aria-label='ii'></span>Beta.</p>", name: "original.html" ).ConfigureAwait( false );
-                var revision = await Html( "<p>Start Alpha.</p><p id='beta'>Beta.</p>", name: "revision.html" ).ConfigureAwait( false );
+                var original = await Html( "<p>Start <span id='i' role='doc-pagebreak' aria-label='i'></span>Alpha.</p><p><span id='ii' role='doc-pagebreak' aria-label='ii'></span>Beta.</p>", name: "original.html" );
+                var revision = await Html( "<p>Start Alpha.</p><p id='beta'>Beta.</p>", name: "revision.html" );
                 using var map = new NavigationMap( NavigationInput.Capture( original, [] ), NavigationInput.Capture( revision, [] ) );
                 var mapping = new PageMapping();
                 Check( map.FromPdf( 2, mapping, BookSide.Revision ) is null );
@@ -390,7 +390,7 @@ internal sealed partial class CoreSuite
                 mapping.Calibrate( map.OriginalPages[ 1 ], 1 );
                 Check( map.FromPdf( 1, mapping, BookSide.Revision ) is null );
                 Check( map.FromPdf( 3, mapping, BookSide.Original ) is null && map.OriginalPages[ 0 ].Label == "i" );
-            } ).ConfigureAwait( false );
+            } );
         await Test( "Synchronization mode copies safely and migrates an unlocked legacy workspace",
             () =>
             {
@@ -407,12 +407,12 @@ internal sealed partial class CoreSuite
                     SyncMode = ( SynchronizationMode ) 99
                 }, null, null, false ).EffectiveSyncMode == SynchronizationMode.Locked );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
         await Test( "Navigation ranges retain exact inline source endpoints and independent footnote scope",
             async () =>
             {
-                var original = await Html( "<p id='p'>Alpha <em>changed</em> text.</p><p>With" + NoteReferenceMarkup + "</p>" + FootnoteMarkup, name: "a.html" ).ConfigureAwait( false );
-                var revision = await Html( "<p id='p'>Alpha <em>corrected</em> text.</p><p>With" + NoteReferenceMarkup + "</p>" + FootnoteMarkup.Replace( "Tekst", "Changed" ), name: "b.html" ).ConfigureAwait( false );
+                var original = await Html( "<p id='p'>Alpha <em>changed</em> text.</p><p>With" + NoteReferenceMarkup + "</p>" + FootnoteMarkup, name: "a.html" );
+                var revision = await Html( "<p id='p'>Alpha <em>corrected</em> text.</p><p>With" + NoteReferenceMarkup + "</p>" + FootnoteMarkup.Replace( "Tekst", "Changed" ), name: "b.html" );
                 using var map = new NavigationMap( NavigationInput.Capture( original, [] ), NavigationInput.Capture( revision, [] ) );
                 var comparison = Compare( original, revision );
                 var change = comparison.Changes.Single();
@@ -425,16 +425,16 @@ internal sealed partial class CoreSuite
                 change = notes.Changes.Single();
                 range = map.RangeAt( notes.After, BookSide.Revision, change.AfterStart, change.AfterLength )!;
                 Check( range.Start is { BlockIndex: 2, TextOffset: 0 } && source[ range.Start.SourceOffset!.Value .. range.End.SourceOffset!.Value ] == "Changed" );
-            } ).ConfigureAwait( false );
+            } );
         await Test( "Navigation ranges stop at source boundaries instead of selecting an unrelated file",
             async () =>
             {
-                var original = await Html( "<p>First old text</p><p>Second old text</p>", name: "original.html" ).ConfigureAwait( false );
-                var revision = await MultiDocumentFixture( ( "first.html", "<p>First new text</p>" ), ( "second.html", "<p>Second new text</p>" ) ).ConfigureAwait( false );
+                var original = await Html( "<p>First old text</p><p>Second old text</p>", name: "original.html" );
+                var revision = await MultiDocumentFixture( ( "first.html", "<p>First new text</p>" ), ( "second.html", "<p>Second new text</p>" ) );
                 using var map = new NavigationMap( NavigationInput.Capture( original, [] ), NavigationInput.Capture( revision, [] ) );
                 var range = map.RangeAt( BookSide.Revision, 0, map.Comparison!.After.Text.Length )!;
                 Check( range is { Start: { Path: "first.html" }, End: { Path: "first.html" }, Truncated: true } && range.End.SourceOffset > range.Start.SourceOffset );
-            } ).ConfigureAwait( false );
+            } );
         // Issue #120 (CODE-12): a source element selection maps to its Design element and DOM inspection; this protects
         // inline IDs and the exact enclosing tag ranges.
         await Test( "Source element inspection resolves inline IDs and exact enclosing tag ranges",
@@ -446,7 +446,7 @@ internal sealed partial class CoreSuite
                 Check( model.ElementAtSourceOffset( source.IndexOf( "inside", StringComparison.Ordinal ) )?.LocalName == "em" );
                 Check( model.ElementAtSourceOffset( source.IndexOf( "tail", StringComparison.Ordinal ) )?.Id == "p" && model.ElementAtSourceOffset( - 1 ) is null );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
         // Issue #120 (CODE-12): element selection links source and Design; this protects duplicate block IDs, which use
         // an explicit structural location instead of a guessed ID.
         await Test( "Duplicate block IDs use an explicit structural location and never guess an ambiguous ID",
@@ -460,11 +460,11 @@ internal sealed partial class CoreSuite
                 } ) == source.IndexOf( "Second", StringComparison.Ordinal ) + 3 );
                 Check( model.SourceOffsetAtLocation( new( BookSide.Revision, "text.xhtml", "same", 3 ) ) is null );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
         await Test( "Split scroll settings and separate viewport anchors persist and sanitize safely",
             async () =>
             {
-                var book = await Sample( "revision.epub" ).ConfigureAwait( false );
+                var book = await Sample( "revision.epub" );
                 var project = new ReviewProject
                 {
                     After = book
@@ -485,8 +485,8 @@ internal sealed partial class CoreSuite
                 var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
                 try
                 {
-                    await project.SaveAsync( path ).ConfigureAwait( false );
-                    var loaded = await ReviewProject.LoadAsync( path ).ConfigureAwait( false );
+                    await project.SaveAsync( path );
+                    var loaded = await ReviewProject.LoadAsync( path );
                     var restored = loaded.Workspace.ViewFor( BookSide.Revision, "book.xhtml" );
                     Check( !loaded.Workspace.IsSplitScrollLinked( BookSide.Revision ) && !loaded.Workspace.IsSplitScrollLinked( BookSide.Original ) );
                     Check( restored.CodeReading?.Location.BlockIndex == 1 && restored.DesignReading?.Location.BlockIndex == 2 && restored.DesignReading.Fraction == .6 );
@@ -505,12 +505,12 @@ internal sealed partial class CoreSuite
                 {
                     File.Delete( path );
                 }
-            } ).ConfigureAwait( false );
+            } );
         await Test( "Printed source labels remain separate from original PDF mapping labels",
             async () =>
             {
-                var original = await Html( "<p id='text'><span id='page' role='doc-pagebreak' aria-label='12'></span>Same text.</p>", name: "original.html" ).ConfigureAwait( false );
-                var revision = await Html( "<p id='text'><span id='page' role='doc-pagebreak' aria-label='xii'></span>Same text.</p>", name: "revision.html" ).ConfigureAwait( false );
+                var original = await Html( "<p id='text'><span id='page' role='doc-pagebreak' aria-label='12'></span>Same text.</p>", name: "original.html" );
+                var revision = await Html( "<p id='text'><span id='page' role='doc-pagebreak' aria-label='xii'></span>Same text.</p>", name: "revision.html" );
                 using var map = new NavigationMap( NavigationInput.Capture( original, [] ), NavigationInput.Capture( revision, [] ) );
                 var location = new DocumentLocation( BookSide.Revision, "revision.html", "text", 3 )
                 {
@@ -518,7 +518,7 @@ internal sealed partial class CoreSuite
                 };
                 Check( map.SourcePageAt( location )?.Label == "xii" && map.PageFor( location )?.Label == "12" );
                 Check( map.SourcePageAt( new( BookSide.Revision, "revision.html", "missing" ) ) is null );
-            } ).ConfigureAwait( false );
+            } );
         // Issue #125 (FLOW-07): printed EPUB page labels stay distinct from editor pages; this protects the source
         // outline entries for printed pages, including labels without IDs.
         await Test( "Source outline explicitly identifies printed EPUB pages including labels without IDs",
@@ -531,7 +531,7 @@ internal sealed partial class CoreSuite
                 Check( pages[ 1 ].Label == "EPUB page 42 · #numbered" && source[ pages[ 0 ].Offset .. ].StartsWith( "<span role=", StringComparison.Ordinal ) );
                 Check( outline.Single( m => m.Kind == SourceLandmarkKind.Heading ).Label.StartsWith( "h1", StringComparison.Ordinal ) );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
         await Test( "PDF mapping exposes exact numeric ordinal and unresolved provenance without inventing identities",
             () =>
             {
@@ -578,7 +578,7 @@ internal sealed partial class CoreSuite
                 mapping.Anchors.Add( new( pages[ 0 ].Key, 3 ) );
                 Check( mapping.Describe( pages[ 1 ], pages ) is { PdfPage: null, Problem: not null } );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
         // Issue #363: named workspace layouts keep unique names and survive damaged entries. Issue #498 (TD-51): stored layouts
         // drop only the entries that are null or unreadable.
         await Test( "Named layouts keep unique names, protect built-in names, survive damaged entries and change only through new lists",
@@ -658,11 +658,11 @@ internal sealed partial class CoreSuite
                     Kind = WorkspaceLayoutKind.Edit
                 }, 3 ), reserved ).Length == 1 );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
         await Test( "Source column weights and explicit Inspector hiding persist with conservative layout defaults",
             async () =>
             {
-                var book = await Html( "<p>Layout preferences do not change book content.</p>" ).ConfigureAwait( false );
+                var book = await Html( "<p>Layout preferences do not change book content.</p>" );
                 var saved = new WorkspaceState
                 {
                     InspectorHidden = true,
@@ -684,8 +684,8 @@ internal sealed partial class CoreSuite
                 var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
                 try
                 {
-                    await project.SaveAsync( path ).ConfigureAwait( false );
-                    var loaded = await ReviewProject.LoadAsync( path ).ConfigureAwait( false );
+                    await project.SaveAsync( path );
+                    var loaded = await ReviewProject.LoadAsync( path );
                     Check( loaded.Workspace.EditingArrangement == EditingArrangement.Proofreading, "The editing arrangement did not survive the project file" );
                     Check( loaded.Workspace.InspectorHidden && loaded.Workspace.TwoWayPaneWeights.SequenceEqual( clean.TwoWayPaneWeights ) && loaded.Workspace.ThreeWayPaneWeights.SequenceEqual( clean.ThreeWayPaneWeights ) );
                     saved.TwoWayPaneWeights = [ double.NaN, 1 ];
@@ -701,14 +701,14 @@ internal sealed partial class CoreSuite
                 {
                     File.Delete( path );
                 }
-            } ).ConfigureAwait( false );
+            } );
         await Test( "Loose text outside Design blocks and blocks without compared text still synchronize to the nearest compared text",
             async () =>
             {
                 var original = await Book.LoadBytesAsync( "loose.html",
-                    System.Text.Encoding.UTF8.GetBytes( "<html><body><p>Alpha beta gamma.</p>Loose delta epsilon zeta.<p>Eta theta iota.</p></body></html>" ) ).ConfigureAwait( false );
+                    System.Text.Encoding.UTF8.GetBytes( "<html><body><p>Alpha beta gamma.</p>Loose delta epsilon zeta.<p>Eta theta iota.</p></body></html>" ) );
                 var revision = await ChapterBook( ( "one.xhtml",
-                    "<p>Alpha beta gamma.</p><aside id='n1' role='doc-footnote'><p>A shown note.</p></aside><p>Delta epsilon zeta.</p><p>Eta theta iota.</p>" ) ).ConfigureAwait( false );
+                    "<p>Alpha beta gamma.</p><aside id='n1' role='doc-footnote'><p>A shown note.</p></aside><p>Delta epsilon zeta.</p><p>Eta theta iota.</p>" ) );
                 using var map = new NavigationMap( NavigationInput.Capture( original, [] ), NavigationInput.Capture( revision, [] ) );
                 var loose = map.ProjectionText( BookSide.Original )!.IndexOf( "epsilon", StringComparison.Ordinal );
                 Check( map.LocationAt( BookSide.Original, loose )?.Location is { BlockIndex: 1, Path: "loose.html" },
@@ -718,7 +718,7 @@ internal sealed partial class CoreSuite
                     BlockIndex = 1
                 }, BookSide.Original );
                 Check( note?.Location is { BlockIndex: 0 or 1 }, $"A shown footnote did not synchronize to the nearest compared text: {note?.Location}" );
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #132 (FLOW-12): heading, ID, page and change navigation work in every layout and scope; this protects
         // auxiliary documents and repeated page labels without IDs outside the lexical comparison.
@@ -738,11 +738,11 @@ internal sealed partial class CoreSuite
                 Check( map.Map( new( BookSide.Revision, "aux.xhtml", "heading" ), BookSide.Revision )?.Location is { BlockIndex: 0 } );
                 Check( map.Map( new( BookSide.Revision, "aux.xhtml", "missing" ), BookSide.Revision ) is null && map.Map( location, BookSide.Original ) is null );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
         await Test( "Document reading geometry normalizes and persists independently for each source",
             async () =>
             {
-                var book = await Html( "<p>Reading preferences preserve source content.</p>" ).ConfigureAwait( false );
+                var book = await Html( "<p>Reading preferences preserve source content.</p>" );
                 var workspace = new WorkspaceState();
                 workspace.Presentations[ BookSide.Revision ] = new()
                 {
@@ -762,8 +762,8 @@ internal sealed partial class CoreSuite
                 var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
                 try
                 {
-                    await project.SaveAsync( path ).ConfigureAwait( false );
-                    var loaded = await ReviewProject.LoadAsync( path ).ConfigureAwait( false );
+                    await project.SaveAsync( path );
+                    var loaded = await ReviewProject.LoadAsync( path );
                     var paper = loaded.Workspace.PresentationFor( BookSide.Revision );
                     Check( paper is { Width: 960, Height: 1200, Left: 60, Right: 70, Top: 40, Bottom: 50, FitToPane: false } );
                     Check( loaded.Workspace.PresentationFor( BookSide.Original ) is { Width: 740, Left: 25, FitToPane: true } );
@@ -781,11 +781,11 @@ internal sealed partial class CoreSuite
                 {
                     File.Delete( path );
                 }
-            } ).ConfigureAwait( false );
+            } );
         await Test( "Code appearance and Split orientation persist independently of reading zoom",
             async () =>
             {
-                var book = await Html( "<p>Code view settings are not book content.</p>" ).ConfigureAwait( false );
+                var book = await Html( "<p>Code view settings are not book content.</p>" );
                 var state = new WorkspaceState();
                 var view = state.ViewFor( BookSide.Revision, book.Documents[ 0 ].Path );
                 state.GroupChangesByFile = true;
@@ -801,8 +801,8 @@ internal sealed partial class CoreSuite
                 var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
                 try
                 {
-                    await project.SaveAsync( path ).ConfigureAwait( false );
-                    var loaded = await ReviewProject.LoadAsync( path ).ConfigureAwait( false );
+                    await project.SaveAsync( path );
+                    var loaded = await ReviewProject.LoadAsync( path );
                     var restored = loaded.Workspace.ViewFor( BookSide.Revision, book.Documents[ 0 ].Path );
                     Check( loaded.Workspace.GroupChangesByFile && restored is { SourceFontSize: 21, SourceZoom: 1.7, Zoom: 1.2 } && loaded.Workspace.StackedSplits[ BookSide.Revision ] );
                     view.SourceZoom = double.NaN;
@@ -812,7 +812,7 @@ internal sealed partial class CoreSuite
                 {
                     File.Delete( path );
                 }
-            } ).ConfigureAwait( false );
+            } );
     }
 
     private static Task<Book> MultiDocumentFixture( params ( string Path, string Body )[] chapters )

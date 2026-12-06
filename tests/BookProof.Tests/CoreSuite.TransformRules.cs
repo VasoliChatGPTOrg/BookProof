@@ -59,7 +59,7 @@ internal sealed partial class CoreSuite
                 } ) ) == ErrorText.Format( ErrorText.TransformRuleScopeNotValid, "a" ),
                     "A scope that lists a path twice was accepted" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #454 (validation): each rule that cannot run is named with its reason, enabled or not, so an editor can mark
         // every unfinished rule, while only an enabled one stops a preview.
@@ -92,9 +92,9 @@ internal sealed partial class CoreSuite
                 Check( DerivedBody( PreviewBody( "<p>ab</p>", rules[ 1 ] with
                 {
                     Enabled = false
-                }, LiteralRule( "a", "c" ) ) ) == "<p>cb</p>" && await PreviewRefusal( "<p>ab</p>", rules[ 1 ] ).ConfigureAwait( false ) == problems[ 1 ].Message,
+                }, LiteralRule( "a", "c" ) ) ) == "<p>cb</p>" && await PreviewRefusal( "<p>ab</p>", rules[ 1 ] ) == problems[ 1 ].Message,
                     "A disabled invalid rule stopped the preview, or an enabled one ran" );
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #454 (bounded execution, catastrophic patterns): a user pattern cannot stall a preview: a nested repetition runs
         // in linear time, a back-reference that has to backtrack is stopped by the match timeout and refused, and a rule that
@@ -104,12 +104,12 @@ internal sealed partial class CoreSuite
             {
                 var nested = PreviewBody( "<p>" + new string( 'a', 50_000 ) + "!</p>", RegexRule( "(a+)+$", "x" ) );
                 Check( nested is { TotalMatches: 0, Resources.IsEmpty: true }, "A nested repetition matched" );
-                Check( await PreviewRefusal( "<p>" + new string( 'a', 40 ) + "!</p>", RegexRule( "(a+)+\\1$", "x" ) ).ConfigureAwait( false ) == ErrorText.Format( ErrorText.TransformRuleTimedOut, "(a+)+\\1$", TransformChapter ),
+                Check( await PreviewRefusal( "<p>" + new string( 'a', 40 ) + "!</p>", RegexRule( "(a+)+\\1$", "x" ) ) == ErrorText.Format( ErrorText.TransformRuleTimedOut, "(a+)+\\1$", TransformChapter ),
                     "A backtracking pattern was not stopped" );
-                Check( await PreviewRefusal( "<p>" + new string( 'x', TransformPipeline.MaximumMatchesPerRule + 1 ) + "</p>", LiteralRule( "x", "y" ) ).ConfigureAwait( false )
+                Check( await PreviewRefusal( "<p>" + new string( 'x', TransformPipeline.MaximumMatchesPerRule + 1 ) + "</p>", LiteralRule( "x", "y" ) )
                        == ErrorText.Format( ErrorText.TransformRuleTooManyMatches, "x", TransformPipeline.MaximumMatchesPerRule ),
                     "A rule that matches too often was listed" );
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #454 (markup boundary, safe replacement): a rule reads each text node of the body on its own, so no match crosses
         // an element and no tag, attribute, comment, head, script, formula or note label changes; references read as their
@@ -132,7 +132,7 @@ internal sealed partial class CoreSuite
                 return Task.CompletedTask;
 
                 TextTransformPreview PreviewRule( TextTransformRule rule ) => TransformPipeline.Preview( new TransformRuleSet( [ rule ] ), [ new( TransformChapter, source ) ] );
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #454 (zero-length): an empty match is counted and skipped, never written, so a pattern that can match nothing
         // cannot insert text at every position; whole words are judged as Find judges them.
@@ -150,7 +150,7 @@ internal sealed partial class CoreSuite
                     WholeWord = true
                 } ) ) == "<p>dog concat cat_s cats dog</p>", "A whole-word rule changed part of a word" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #454 (Unicode): rules read whole characters, including combining marks, Serbian Cyrillic and Latin case and
         // astral characters written raw or as references; a pattern or replacement that would split one is refused, never written.
@@ -167,10 +167,10 @@ internal sealed partial class CoreSuite
                 Check( faces.Findings.Select( finding => source.Substring( finding.Original!.Offset, finding.Original.Length ) ).SequenceEqual( [ "\U0001F600", "&#x1F600;" ] )
                        && DerivedBody( faces ) == "<p>a*b*c</p>",
                     "An astral character was not anchored to its raw or referenced source" );
-                Check( await PreviewRefusal( "<p>a\U0001F600</p>", RegexRule( ".", "x" ) ).ConfigureAwait( false ) == ErrorText.Format( ErrorText.TransformRuleSplitsCharacter, ".", TransformChapter )
-                       && await PreviewRefusal( "<p>\U0001F600</p>", RegexRule( "(.)(.)", "$2$1" ) ).ConfigureAwait( false ) == ErrorText.Format( ErrorText.TransformRuleSplitsCharacter, "(.)(.)", TransformChapter ),
+                Check( await PreviewRefusal( "<p>a\U0001F600</p>", RegexRule( ".", "x" ) ) == ErrorText.Format( ErrorText.TransformRuleSplitsCharacter, ".", TransformChapter )
+                       && await PreviewRefusal( "<p>\U0001F600</p>", RegexRule( "(.)(.)", "$2$1" ) ) == ErrorText.Format( ErrorText.TransformRuleSplitsCharacter, "(.)(.)", TransformChapter ),
                     "A rule split a surrogate pair" );
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #454 (rule ordering, original/derived anchors): each rule reads what the rules before it wrote, so a match of
         // written or joined text has no range in the original source and names the changes it reads, while every other match
@@ -195,7 +195,7 @@ internal sealed partial class CoreSuite
                        && joined.Findings[ 3 ] is { DerivedOnly: false, DependsOn.IsEmpty: true },
                     "Text joined by a deletion inside a match, or next to one, was anchored wrongly" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #454 (reject/accept individually): any subset of changes can be written, provided it holds the earlier changes
         // whose text its changes read, and accepting all of them reproduces the preview exactly.
@@ -206,13 +206,13 @@ internal sealed partial class CoreSuite
                 Check( AcceptedBody( chain, 1 ) == "<p>bb</p>" && AcceptedBody( chain, 3 ) == "<p>ac</p>" && AcceptedBody( chain, 1, 2 ) == "<p>cb</p>" && AcceptedBody( chain, 1, 3 ) == "<p>bc</p>",
                     "A subset wrote other changes than the accepted ones" );
                 Check( chain.AcceptAll().Single().After == chain.Resources.Single().After && chain.Accept( [] ).IsEmpty, "Accepting every change or none did not match the preview" );
-                Check( await TransformRefusal( () => Task.FromResult( chain.Accept( [ 2 ] ) ) ).ConfigureAwait( false ) == ErrorText.Format( ErrorText.TransformChangeNeedsEarlierChange, 2, 1 ),
+                Check( await TransformRefusal( () => Task.FromResult( chain.Accept( [ 2 ] ) ) ) == ErrorText.Format( ErrorText.TransformChangeNeedsEarlierChange, 2, 1 ),
                     "A change was written without the change whose text it reads" );
 
                 var joined = PreviewBody( "<p>a-b -ab</p>", LiteralRule( "-", "" ), LiteralRule( "ab", "X" ) );
                 Check( AcceptedBody( joined, 4 ) == "<p>a-b -X</p>" && AcceptedBody( joined, 2, 4 ) == "<p>a-b X</p>" && AcceptedBody( joined, 1, 3 ) == "<p>X -ab</p>",
                     "A subset next to or around a deletion wrote other text than the accepted changes" );
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #454 (reject/accept individually, original/derived anchors): the rule editor accepts and rejects one change at a
         // time, so its selection takes along the earlier changes an accepted change reads and the later changes that read a
@@ -249,7 +249,7 @@ internal sealed partial class CoreSuite
                         return true;
                     }
                 }
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #454 (preview exact original/derived anchors, Unicode): the editor's before/after compare shows each change in its
         // source as the accepted changes leave it, a rejected change as unchanged text, a change that reads only written text
@@ -287,7 +287,7 @@ internal sealed partial class CoreSuite
                 static bool Paired( string text ) => Enumerable.Range( 0, text.Length ).All( index => char.IsHighSurrogate( text[ index ] )
                     ? index + 1 < text.Length && char.IsLowSurrogate( text[ index + 1 ] )
                     : !char.IsLowSurrogate( text[ index ] ) || ( index > 0 && char.IsHighSurrogate( text[ index - 1 ] ) ) );
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #454 (scope): a rule with listed resources changes only them, and a listed path that is not a content document
         // of the preview is refused by name instead of being ignored.
@@ -297,7 +297,7 @@ internal sealed partial class CoreSuite
                 TransformSource[] documents = [ new( "a.xhtml", XhtmlSource( "<p>x</p>" ) ), new( "b.xhtml", XhtmlSource( "<p>x</p>" ) ) ];
                 Check( TransformPipeline.Preview( ListedRules( "b.xhtml" ), documents ).Resources.Select( resource => resource.Path ).SequenceEqual( [ "b.xhtml" ] ),
                     "A listed scope changed a document it does not list" );
-                Check( await TransformRefusal( () => Task.FromResult( TransformPipeline.Preview( ListedRules( "styles/book.css" ), documents ) ) ).ConfigureAwait( false )
+                Check( await TransformRefusal( () => Task.FromResult( TransformPipeline.Preview( ListedRules( "styles/book.css" ), documents ) ) )
                        == ErrorText.Format( ErrorText.TransformRuleResourceNotContent, "x", "styles/book.css" ),
                     "A listed path that is not a content document was ignored" );
                 return;
@@ -306,7 +306,7 @@ internal sealed partial class CoreSuite
                 {
                     Scope = TransformScope.Listed( [ path ] )
                 } ] );
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #454 (import/export, round-trip): a rules file holds every field of every rule in order, reads back to an equal
         // set and writes the same text again; a newer, foreign, malformed or unusable file is refused with its reason.
@@ -355,7 +355,7 @@ internal sealed partial class CoreSuite
                 string Read( string file ) => Refusal( () => TransformRuleFile.Parse( file ) );
 
                 string Edited( string from, string to ) => text.Replace( from, to, StringComparison.Ordinal );
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #454 (no implicit canonical edit, unchanged original): a session dry run reads the Revision with its valid
         // drafts and leaves every resource byte of both books, every draft and the history as they were; an invalid draft
@@ -363,9 +363,9 @@ internal sealed partial class CoreSuite
         await Test( "A session preview reads the Revision with its valid drafts and leaves both books, the drafts and the history unchanged, and an invalid draft refuses it",
             async () =>
             {
-                var drafted = await WithRevisionDraft( TransformSession(), "b.xhtml", "two", "two -- three" ).ConfigureAwait( false );
+                var drafted = await WithRevisionDraft( TransformSession(), "b.xhtml", "two", "two -- three" );
                 var session = drafted.Session;
-                var preview = await session.PreviewTextTransformsAsync( DashRules() ).ConfigureAwait( false );
+                var preview = await session.PreviewTextTransformsAsync( DashRules() );
                 Check( preview.Findings.Select( finding => finding.Path ).SequenceEqual( [ "a.xhtml", "b.xhtml", "b.xhtml" ] ) && preview.Resources[ 1 ].Before == drafted.Draft
                     && preview.Resources[ 1 ].After.Contains( "Beta — two — three", StringComparison.Ordinal ),
                     "The preview did not read the valid draft" );
@@ -373,72 +373,72 @@ internal sealed partial class CoreSuite
 
                 var invalid = ReplaceRevisionDraftText( session, "a.xhtml", "</html>", "</html><broken>" );
                 var broken = invalid.Draft;
-                Check( await TransformRefusal( () => session.PreviewTextTransformsAsync( DashRules() ) ).ConfigureAwait( false ) == ErrorText.Format( ErrorText.FixOrDiscardTheInvalidDraftOf, "a.xhtml" )
+                Check( await TransformRefusal( () => session.PreviewTextTransformsAsync( DashRules() ) ) == ErrorText.Format( ErrorText.FixOrDiscardTheInvalidDraftOf, "a.xhtml" )
                        && invalid.Draft == broken && invalid.Error is not null,
                     "An invalid draft did not refuse the preview, or it was changed" );
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #454 (explicit Automation transaction/Undo, unchanged original): an apply writes the accepted changes of every
         // document as one undoable step; the Original keeps its bytes, and Undo and Redo restore and rewrite both documents.
         await Test( "Applying a preview writes its changes to every document as one undo step, keeps the Original byte-identical and writes only an accepted subset",
             async () =>
             {
-                var ( session, preview ) = await DashPreview().ConfigureAwait( false );
+                var ( session, preview ) = await DashPreview();
                 var original = session.Project.Before!.Resources.Snapshot();
-                var written = await session.ApplyTextTransformsAsync( preview ).ConfigureAwait( false );
+                var written = await session.ApplyTextTransformsAsync( preview );
                 Check( written.Select( file => file.Path ).SequenceEqual( [ "a.xhtml", "b.xhtml" ] ) && DocumentsHold( resource => resource.After ), "The changes were not written to both documents" );
                 Check( OriginalKeptAfter( session, original, 1 ), "The changes were not one history step, or the Original changed" );
-                await session.UndoAsync().ConfigureAwait( false );
+                await session.UndoAsync();
                 Check( DocumentsHold( resource => resource.Before ) && !session.CanUndo, "Undo did not restore both documents in one step" );
-                await session.RedoAsync().ConfigureAwait( false );
+                await session.RedoAsync();
                 Check( DocumentsHold( resource => resource.After ), "Redo did not write the changes again" );
 
-                var ( subset, chosen ) = await DashPreview().ConfigureAwait( false );
-                await subset.ApplyTextTransformsAsync( chosen, [ 2 ] ).ConfigureAwait( false );
+                var ( subset, chosen ) = await DashPreview();
+                await subset.ApplyTextTransformsAsync( chosen, [ 2 ] );
                 Check( subset.Project.After!.GetDocumentSource( "a.xhtml" ) == chosen.Resources[ 0 ].Before && subset.Project.After!.GetDocumentSource( "b.xhtml" ) == chosen.Resources[ 1 ].After,
                     "Accepting one change wrote another" );
                 return;
                 bool DocumentsHold( Func<TextTransformResource, string> side ) => preview.Resources.All( resource => session.Project.After!.GetDocumentSource( resource.Path ) == side( resource ) );
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #454 (stale revision guard): a preview applies only to the session and the sources it read; a later change to a
         // document it changes, an earlier apply of part of it or another session's preview refuses it and writes nothing.
         await Test( "A preview whose document changed since, that was partly applied already or that another session made is refused without a change",
             async () =>
             {
-                var ( session, preview ) = await DashPreview().ConfigureAwait( false );
-                var ( _, foreign ) = await DashPreview().ConfigureAwait( false );
+                var ( session, preview ) = await DashPreview();
+                var ( _, foreign ) = await DashPreview();
                 var loose = TransformPipeline.Preview( DashRules(), [ .. preview.Resources.Select( resource => new TransformSource( resource.Path, resource.Before ) ) ] );
-                Check( await Stale( foreign ).ConfigureAwait( false ) == ErrorText.SourceTransformationChanged && await Stale( loose ).ConfigureAwait( false ) == ErrorText.SourceTransformationChanged && !session.CanUndo,
+                Check( await Stale( foreign ) == ErrorText.SourceTransformationChanged && await Stale( loose ) == ErrorText.SourceTransformationChanged && !session.CanUndo,
                     "Another session's preview, or a preview of loose sources, was applied" );
 
                 var buffer = ReplaceRevisionDraftText( session, "a.xhtml", "Alpha", "Alef" );
                 var draft = buffer.Draft;
-                Check( await Stale( preview ).ConfigureAwait( false ) == ErrorText.SourceTransformationChanged && buffer.Draft == draft && buffer.Modified && !session.CanUndo
+                Check( await Stale( preview ) == ErrorText.SourceTransformationChanged && buffer.Draft == draft && buffer.Modified && !session.CanUndo
                        && session.Project.After!.GetDocumentSource( "a.xhtml" ) == preview.Resources[ 0 ].Before,
                     "A preview of a document changed since was applied" );
 
                 buffer.Discard();
-                await session.ApplyTextTransformsAsync( preview, [ 1 ] ).ConfigureAwait( false );
+                await session.ApplyTextTransformsAsync( preview, [ 1 ] );
                 var history = session.HistoryCount;
-                Check( await Stale( preview ).ConfigureAwait( false ) == ErrorText.SourceTransformationChanged && session.HistoryCount == history, "A partly applied preview was applied again" );
+                Check( await Stale( preview ) == ErrorText.SourceTransformationChanged && session.HistoryCount == history, "A partly applied preview was applied again" );
                 return;
                 Task<string> Stale( TextTransformPreview stale ) => TransformRefusal( () => session.ApplyTextTransformsAsync( stale ) );
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #454 (cancel): a cancelled dry run or apply stops with nothing written, so a long preview can be abandoned safely.
         await Test( "A cancelled preview or apply stops and leaves the Revision and the history as they were",
             async () =>
             {
-                var ( session, preview ) = await DashPreview().ConfigureAwait( false );
+                var ( session, preview ) = await DashPreview();
                 using var cancellation = new CancellationTokenSource();
-                await cancellation.CancelAsync().ConfigureAwait( false );
-                Check( await TransformCanceled( () => session.PreviewTextTransformsAsync( DashRules(), cancellation.Token ) ).ConfigureAwait( false )
-                       && await TransformCanceled( () => Task.FromResult( TransformPipeline.Preview( DashRules(), [ new( "a.xhtml", preview.Resources[ 0 ].Before ) ], cancellation.Token ) ) ).ConfigureAwait( false )
-                       && await TransformCanceled( () => session.ApplyTextTransformsAsync( preview, null, cancellation.Token ) ).ConfigureAwait( false ),
+                await cancellation.CancelAsync();
+                Check( await TransformCanceled( () => session.PreviewTextTransformsAsync( DashRules(), cancellation.Token ) )
+                       && await TransformCanceled( () => Task.FromResult( TransformPipeline.Preview( DashRules(), [ new( "a.xhtml", preview.Resources[ 0 ].Before ) ], cancellation.Token ) ) )
+                       && await TransformCanceled( () => session.ApplyTextTransformsAsync( preview, null, cancellation.Token ) ),
                     "A cancelled preview or apply ran to its end" );
                 Check( !session.CanUndo && session.Project.After!.GetDocumentSource( "a.xhtml" ) == preview.Resources[ 0 ].Before, "A cancelled apply changed the Revision" );
-            } ).ConfigureAwait( false );
+            } );
     }
 
     /// <summary>An enabled literal rule that ignores case, named after its pattern.</summary>
@@ -469,7 +469,7 @@ internal sealed partial class CoreSuite
     {
         try
         {
-            await operation().ConfigureAwait( false );
+            await operation();
             return "";
         }
         catch ( BookOperationRefusedException refused )
@@ -486,7 +486,7 @@ internal sealed partial class CoreSuite
     {
         try
         {
-            await operation().ConfigureAwait( false );
+            await operation();
             return false;
         }
         catch ( OperationCanceledException )
@@ -526,8 +526,8 @@ internal sealed partial class CoreSuite
     /// <summary>A review session whose Original holds one chapter and whose Revision holds the given chapters.</summary>
     private static async Task<EditingSession> ChapterSession( ( string Path, string Body ) original, params ( string Path, string Body )[] revision ) => new( new ReviewProject
     {
-        Before = await ChapterBook( original ).ConfigureAwait( false ),
-        After = await ChapterBook( revision ).ConfigureAwait( false )
+        Before = await ChapterBook( original ),
+        After = await ChapterBook( revision )
     } );
 
     /// <summary>
@@ -544,7 +544,7 @@ internal sealed partial class CoreSuite
     /// <summary>Opens a valid Revision draft that replaces one text of a document, recording what a later preview must leave as it was.</summary>
     private static async Task<DraftedSession> WithRevisionDraft( Task<EditingSession> created, string path, string before, string after )
     {
-        var session = await created.ConfigureAwait( false );
+        var session = await created;
         var ( original, revision ) = BookSnapshots( session );
         var buffer = ReplaceRevisionDraftText( session, path, before, after );
         return new( session, original, revision, buffer, buffer.Draft, session.ChangeVersion );
@@ -559,12 +559,12 @@ internal sealed partial class CoreSuite
         params ( string Path, string Text )[] expected )
     {
         var session = drafted.Session;
-        var written = await session.ApplyPreparationAsync( preview, accepted ).ConfigureAwait( false );
+        var written = await session.ApplyPreparationAsync( preview, accepted );
         Check( written.Select( file => file.Path ).SequenceEqual( [ "a.xhtml", "b.xhtml" ] ) && expected.All( text => RevisionHolds( session, text.Path, text.Text ) ),
             "Apply did not write exactly the accepted changes: " + session.Project.After!.GetDocumentSource( "a.xhtml" ) );
         // The valid draft the preview read is committed as its own step first, so one Undo takes back exactly the preparation.
         Check( OriginalKeptAfter( session, drafted.Original, 2 ), "Apply was not one step, or the Original changed" );
-        await session.UndoAsync().ConfigureAwait( false );
+        await session.UndoAsync();
         Check( session.Project.After!.GetDocumentSource( "a.xhtml" ) == preview.Documents[ 0 ].Before && session.Project.After!.GetDocumentSource( "b.xhtml" ) == drafted.Draft
             && session.CanUndo,
             "Undo did not restore both documents as the preview read them in one step" );
@@ -579,7 +579,7 @@ internal sealed partial class CoreSuite
         IReadOnlyDictionary<string, ImmutableArray<byte>> revision )
     {
         var buffer = ReplaceRevisionDraftText( session, edit.Path, edit.Before, edit.After );
-        Check( await TransformRefusal( () => session.ApplyPreparationAsync( preview, accepted ) ).ConfigureAwait( false ) == ErrorText.SourceTransformationChanged && buffer.Modified
+        Check( await TransformRefusal( () => session.ApplyPreparationAsync( preview, accepted ) ) == ErrorText.SourceTransformationChanged && buffer.Modified
             && !session.CanUndo && SameBooks( session, original, revision ),
             "A preview of a document changed since was applied" );
     }
@@ -594,7 +594,7 @@ internal sealed partial class CoreSuite
     /// <summary>A fresh transform session and its preview of the dash rule, which changes both chapters of the Revision.</summary>
     private static async Task<( EditingSession Session, TextTransformPreview Preview )> DashPreview()
     {
-        var session = await TransformSession().ConfigureAwait( false );
-        return ( session, await session.PreviewTextTransformsAsync( DashRules() ).ConfigureAwait( false ) );
+        var session = await TransformSession();
+        return ( session, await session.PreviewTextTransformsAsync( DashRules() ) );
     }
 }

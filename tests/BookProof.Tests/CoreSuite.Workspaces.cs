@@ -18,7 +18,7 @@ internal sealed partial class CoreSuite
                            && WorkspaceCatalog.Ribbon( descriptor, null ) == descriptor.First );
                 }
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #470 (shared contextual validation ribbon): the V17 reference shows one Validation ribbon in the Structure,
         // Review, Publishing, Accessibility and Automation workspaces and offers it in Print and Compare, so each context
@@ -40,7 +40,7 @@ internal sealed partial class CoreSuite
                 Check( WorkspaceCatalog.Ribbon( WorkspaceCatalog.For( WorkspaceKind.Edit ), StudioRibbonTab.Validation ) == StudioRibbonTab.Home,
                     "Edit keeps its EPUB validation group and must not open a Validation ribbon it does not offer" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         await Test( "A project saved before workspaces existed opens in its work mode's workspace and unusable workspace states are left out",
             () =>
@@ -80,6 +80,6 @@ internal sealed partial class CoreSuite
                     "A workspace state was restorable in the wrong work mode or without a preset" );
                 Check( WorkspaceCatalog.Ribbon( WorkspaceCatalog.For( WorkspaceKind.Styles ), styles.RibbonTab ) == StudioRibbonTab.Styles, "A ribbon the workspace does not offer was selected" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
     }
 }

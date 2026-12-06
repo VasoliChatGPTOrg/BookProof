@@ -41,7 +41,7 @@ internal sealed partial class CoreSuite
                     "A property was filtered that no filter names, or one was kept: " + string.Join( ",", removed.Where( name => !policy.Removes( name ) ).Concat( kept.Where( policy.Removes ) ) ) );
                 Check( !PrintStylePolicy.KeepEverything.Removes( "color" ) && PrintStylePolicy.KeepEverything.KeepsInlineStyles, "The policy that keeps everything filters something" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #450 ("property filters ... without unrelated semantic changes; preserve ... byte identity"; "inline/external
         // CSS"): a filtered stylesheet is the book's text without exactly the filtered declarations. Comments, strings that
@@ -64,7 +64,7 @@ internal sealed partial class CoreSuite
                 Check( untouched is { Changed: false } && !ReferenceEquals( untouched.Text, css ) && untouched.Text == css, "A stylesheet no filter names was changed" );
                 Check( ReferenceEquals( PrintStylePolicy.KeepEverything.Stylesheet( css ).Text, css ), "A policy that changes nothing did not hand the stylesheet back as it is" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #450 (mockup field sourceCss "Preserve source inline styles"; "inline/external CSS, filtering"): style
         // attributes take part only where the profile keeps them, then without the filtered declarations; an attribute
@@ -79,7 +79,7 @@ internal sealed partial class CoreSuite
                 Check( filtered is { Removed: 2, Text: " margin-left:2em;text-align:center" }, "The filtered style attribute is not the source without the filtered declarations: " + filtered?.Text );
                 Check( new PrintStylePolicy( true, PrintStyleFilters.Colors, "", false ).InlineStyle( " color : red ; " ) is null, "A style attribute with nothing left was kept" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #450 (mockup field expandCss; "shorthand expansion without unrelated semantic changes ... exact errors and
         // unsupported rules"): with expansion a box shorthand is written as its longhands, with the initial value for a part
@@ -111,7 +111,7 @@ internal sealed partial class CoreSuite
                 Check( uncertain is { Expanded: 0, NotExpanded: 3, Removed: 0, Changed: false } && uncertain.Text.Contains( "margin: var(--gap) 0; border: thin thick; padding: 1px 2px 3px 4px 5px; font: 12pt serif", StringComparison.Ordinal ),
                     "A value that cannot be split with certainty was split or not counted: " + uncertain );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #450 (mockup field extraCss "No URL/import"; "no external fetch or script ... exact errors and unsupported
         // rules"): print-only CSS is used as written except for the parts that would load or run something or that it does
@@ -155,40 +155,40 @@ internal sealed partial class CoreSuite
                 var profile = PrintProfiles.Set( PrintProfiles.Create( "p", "P" ), "extraCss", PrintSettingValue.Of( "p { orphans: 2 }" ) );
                 Check( PrintExtraCss.Read( profile ).Css == "p { orphans: 2 }" && PrintExtraCss.Read( PrintProfiles.Create( "q", "Q" ) ) == PrintExtraCss.None, "The print-only CSS of a profile was not read from its setting" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #450 ("Safe output-only CSS cascade/filters ... preserve EPUB resources"; "test cascade, specificity,
         // inline/external CSS, filtering and byte identity"): the print engine lays the book out as if its style
         // attributes, style elements and linked stylesheets were the filtered ones and the print-only CSS came last, while
         // the book itself keeps every byte. Each expectation is the layout of a book written that way by hand.
         var service = new BookPrintService();
-        var book = await PrintStyleBook( "p { font-size: 9pt; margin: 0 } h1 { color: #333 }", "h1 { margin-top: 40pt; font-size: 14pt }", " style='font-size: 22pt; margin-left: 30pt'" ).ConfigureAwait( false );
+        var book = await PrintStyleBook( "p { font-size: 9pt; margin: 0 } h1 { color: #333 }", "h1 { margin-top: 40pt; font-size: 14pt }", " style='font-size: 22pt; margin-left: 30pt'" );
 
         await Test( "A print lays the book out with the filtered style attributes, style elements and linked stylesheets, and leaves the book's bytes unchanged",
             async () =>
             {
                 var before = ResourceBytes( book );
                 var keep = PrintStyleProfile( ( "sourceCss", true ) );
-                var plain = await Pages( book, PrintStyleProfile() ).ConfigureAwait( false );
-                var kept = await Pages( book, keep ).ConfigureAwait( false );
-                Check( plain == await Pages( await PrintStyleBook( "p { font-size: 9pt; margin: 0 } h1 { color: #333 }", "h1 { margin-top: 40pt; font-size: 14pt }", "" ).ConfigureAwait( false ), keep ).ConfigureAwait( false ),
+                var plain = await Pages( book, PrintStyleProfile() );
+                var kept = await Pages( book, keep );
+                Check( plain == await Pages( await PrintStyleBook( "p { font-size: 9pt; margin: 0 } h1 { color: #333 }", "h1 { margin-top: 40pt; font-size: 14pt }", "" ), keep ),
                     "A profile that does not keep style attributes did not lay the book out without them" );
                 Check( kept != plain, "Keeping style attributes laid the book out as without them" );
 
-                var filtered = await Pages( book, PrintStyleProfile( ( "sourceCss", true ), ( "filterFonts", true ), ( "filterMargins", true ) ) ).ConfigureAwait( false );
-                Check( filtered == await Pages( await PrintStyleBook( "p {   } h1 { color: #333 }", "h1 {   }", " style=''" ).ConfigureAwait( false ), keep ).ConfigureAwait( false ) && filtered != kept && filtered != plain,
+                var filtered = await Pages( book, PrintStyleProfile( ( "sourceCss", true ), ( "filterFonts", true ), ( "filterMargins", true ) ) );
+                Check( filtered == await Pages( await PrintStyleBook( "p {   } h1 { color: #333 }", "h1 {   }", " style=''" ), keep ) && filtered != kept && filtered != plain,
                     "The font and margin filters did not apply to the style attribute, the style element and the linked stylesheet alike" );
 
                 Check( SameResources( book, before ) && book.Documents.All( document => !document.Dirty ), "Laying the book out with style filters changed the book" );
-            } ).ConfigureAwait( false );
+            } );
 
         await Test( "Print-only CSS applies after the book's stylesheets, loads nothing, and each unused part and ignored filter name is a finding of the layout",
             async () =>
             {
                 var extra = PrintProfiles.Set( PrintStyleProfile(), "extraCss", PrintSettingValue.Of( "p { font-size: 15pt }\n@import url('http://example.com/a.css');\nh1 { background: url(http://example.com/a.png) }" ) );
                 extra = PrintProfiles.Set( extra, "otherCss", PrintSettingValue.Of( "widows, 12px" ) );
-                var layout = ( await BookPrintService.RenderAsync( BookSnapshot.Capture( book ), extra ).ConfigureAwait( false ) ).Layout;
-                var expected = await Pages( await PrintStyleBook( "p { font-size: 9pt; margin: 0 } h1 { color: #333 }", "h1 { margin-top: 40pt; font-size: 14pt } p { font-size: 15pt }", "" ).ConfigureAwait( false ), PrintStyleProfile( ( "sourceCss", true ) ) ).ConfigureAwait( false );
+                var layout = ( await BookPrintService.RenderAsync( BookSnapshot.Capture( book ), extra ) ).Layout;
+                var expected = await Pages( await PrintStyleBook( "p { font-size: 9pt; margin: 0 } h1 { color: #333 }", "h1 { margin-top: 40pt; font-size: 14pt } p { font-size: 15pt }", "" ), PrintStyleProfile( ( "sourceCss", true ) ) );
                 Check( PrintPagesText( layout ) == expected, "The print-only CSS did not win over the book's stylesheets as a later stylesheet does" );
                 Check( layout.Findings.Select( reported => ( reported.Kind, reported.Message ) ).SequenceEqual( [
                     ( PrintFindingKind.StyleFilterNameIgnored, ErrorText.Format( ErrorText.PrintStylePropertyNameNotValid, "12px" ) ),
@@ -196,14 +196,14 @@ internal sealed partial class CoreSuite
                     ( PrintFindingKind.PrintOnlyCssNotUsed, ErrorText.Format( ErrorText.PrintOnlyCssResourceRefused, 3, "background" ) ) ] ),
                     "The unused parts were not the layout's only findings, so something was loaded or went unreported: " + string.Join( " | ", layout.Findings.Select( reported => reported.Kind + ": " + reported.Message ) ) );
 
-                var uncertain = ( await BookPrintService.RenderAsync( BookSnapshot.Capture( await PrintStyleBook( "p { margin: var(--gap) 0 }", "", "" ).ConfigureAwait( false ) ), PrintStyleProfile( ( "expandCss", true ) ) ).ConfigureAwait( false ) ).Layout;
+                var uncertain = ( await BookPrintService.RenderAsync( BookSnapshot.Capture( await PrintStyleBook( "p { margin: var(--gap) 0 }", "", "" ) ), PrintStyleProfile( ( "expandCss", true ) ) ) ).Layout;
                 Check( uncertain.Findings is [ { Kind: PrintFindingKind.ShorthandNotExpanded, DocumentPath: PrintStyleSheet } finding ]
                        && finding.Message == ErrorText.Format( ErrorText.PrintShorthandsNotExpanded, 1, PrintStyleSheet ),
                     "A shorthand that could not be expanded was not reported once with its stylesheet: " + string.Join( " | ", uncertain.Findings.Select( item => item.Kind + ": " + item.Message ) ) );
-            } ).ConfigureAwait( false );
+            } );
         return;
 
-        async Task<string> Pages( Book source, PrintProfile profile ) => PrintPagesText( ( await BookPrintService.RenderAsync( BookSnapshot.Capture( source ), profile ).ConfigureAwait( false ) ).Layout );
+        async Task<string> Pages( Book source, PrintProfile profile ) => PrintPagesText( ( await BookPrintService.RenderAsync( BookSnapshot.Capture( source ), profile ) ).Layout );
     }
 
     /// <summary>An A6 profile with the given CSS toggles.</summary>
@@ -233,6 +233,6 @@ internal sealed partial class CoreSuite
             [ "OEBPS/content.opf" ] = package,
             [ PrintStyleSheet ] = stylesheet,
             [ PrintStyleChapter ] = chapter
-        } ).ConfigureAwait( false ) ).ConfigureAwait( false );
+        } ) );
     }
 }

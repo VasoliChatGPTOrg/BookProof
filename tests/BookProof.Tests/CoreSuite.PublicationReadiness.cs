@@ -40,7 +40,7 @@ internal sealed partial class CoreSuite
         await Test( "Publication readiness names the title, language, identifier, creator, cover and contents of a revision and lists what is missing as attention",
             async () =>
             {
-                var book = await PublicationBook( Complete, cover: true, navigation: true ).ConfigureAwait( false );
+                var book = await PublicationBook( Complete, cover: true, navigation: true );
                 var before = ResourceBytes( book );
                 var ready = PublicationReadiness.Read( book, State( clean ), profile );
 
@@ -51,7 +51,7 @@ internal sealed partial class CoreSuite
                     "The dashboard does not state the values it found" );
                 Check( SameResources( book, before ), "Reading the readiness changed the book" );
 
-                var bare = PublicationReadiness.Read( await PublicationBook( "<dc:title>  </dc:title><dc:language>sr</dc:language>", cover: false, navigation: false ).ConfigureAwait( false ), State( clean ), profile );
+                var bare = PublicationReadiness.Read( await PublicationBook( "<dc:title>  </dc:title><dc:language>sr</dc:language>", cover: false, navigation: false ), State( clean ), profile );
                 PublicationCheckKind[] missing = [ PublicationCheckKind.Title, PublicationCheckKind.Identifier, PublicationCheckKind.Creator, PublicationCheckKind.Cover, PublicationCheckKind.Contents ];
                 Check( bare is { CanExport: true, Attention: 5 } && missing.All( kind => bare[ kind ] is { Level: PublicationCheckLevel.Attention, Finding: PublicationFinding.Missing, Value: null } )
                                                                  && bare[ PublicationCheckKind.Language ] is { Level: PublicationCheckLevel.Ready, Value: "sr" },
@@ -59,7 +59,7 @@ internal sealed partial class CoreSuite
 
                 var none = PublicationReadiness.Read( null, new( new(), false, false, false, 0, 0 ), profile );
                 Check( none is { CanExport: false, Checks: [ { Kind: PublicationCheckKind.Format, Level: PublicationCheckLevel.Blocking, Finding: PublicationFinding.NotAnEpub } ] }, "A missing revision is not the one blocking check" );
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #465 ("export readiness", "do not export an invalid state without warning"): a check is blocking exactly
         // where the EPUB export refuses (invalid drafts; a failed validation or blocking errors while no draft is pending,
@@ -67,7 +67,7 @@ internal sealed partial class CoreSuite
         await Test( "Publication readiness blocks exactly where the export refuses and marks pending drafts and unsettled validation as attention",
             async () =>
             {
-                var book = await PublicationBook( Complete, cover: true, navigation: true ).ConfigureAwait( false );
+                var book = await PublicationBook( Complete, cover: true, navigation: true );
                 var errors = new ValidationCheck( version: 1, findings: [ Finding( InspectionRow.ErrorSeverity ), Finding( InspectionRow.ErrorSeverity ), Finding( InspectionRow.WarningSeverity ) ] );
                 var warnings = new ValidationCheck( version: 1, findings: [ Finding( InspectionRow.WarningSeverity ) ] );
                 var failed = new ValidationCheck( version: 1, failure: "epubcheck stopped" );
@@ -96,7 +96,7 @@ internal sealed partial class CoreSuite
                     "An invalid draft does not block the readiness" );
                 return;
                 PublicationReadiness Read( ValidationState state, ValidationProfile? used = null ) => PublicationReadiness.Read( book, state, used ?? profile );
-            } ).ConfigureAwait( false );
+            } );
         return;
 
         static InspectionRow Finding( string severity ) => new( InspectionRow.IssueCategory, "rule", "value", "a.xhtml", severity );

@@ -4,19 +4,19 @@ internal sealed partial class CoreSuite
 {
     private async Task TextTransforms()
     {
-        await Test( "Sentence case follows Serbian digraphs across inline tags", CheckSentenceCase ).ConfigureAwait( false );
-        await Test( "OCR line-wrap review distinguishes likely joins, compounds and soft hyphens", CheckDehyphenation ).ConfigureAwait( false );
-        await Test( "Serbian transliteration respects digraph cases lexical exceptions and declared foreign spans", CheckSerbianTransliteration ).ConfigureAwait( false );
-        await Test( "Confusable corrections apply only approved characters in the effective language", CheckConfusableSelection ).ConfigureAwait( false );
-        await Test( "Mixed-script findings explain exact source ranges and leave foreign words and identifiers untouched", CheckMixedScripts ).ConfigureAwait( false );
-        await Test( "Repeated text diagnostics report both adjacent ranges and protect code examples", CheckRepeatedText ).ConfigureAwait( false );
-        await Test( "Canonical normalization preserves IDs links and code examples", CheckNormalization ).ConfigureAwait( false );
+        await Test( "Sentence case follows Serbian digraphs across inline tags", CheckSentenceCase );
+        await Test( "OCR line-wrap review distinguishes likely joins, compounds and soft hyphens", CheckDehyphenation );
+        await Test( "Serbian transliteration respects digraph cases lexical exceptions and declared foreign spans", CheckSerbianTransliteration );
+        await Test( "Confusable corrections apply only approved characters in the effective language", CheckConfusableSelection );
+        await Test( "Mixed-script findings explain exact source ranges and leave foreign words and identifiers untouched", CheckMixedScripts );
+        await Test( "Repeated text diagnostics report both adjacent ranges and protect code examples", CheckRepeatedText );
+        await Test( "Canonical normalization preserves IDs links and code examples", CheckNormalization );
         // Issue #315 (replace-all-proof): matching proofing findings are replaced together, and overlapping suggestions are
         // refused before any edit is applied.
-        await Test( "Batch proofing replacement refuses overlapping suggestions before applying edits", RefuseOverlappingProofingReplacements ).ConfigureAwait( false );
-        await Test( "Ligature proofing accepts untagged text without book metadata and preserves explicit language exceptions", CheckLigatureLanguageFallback ).ConfigureAwait( false );
-        await Test( "Content language inventory records explicit inherited and unknown text ranges", CheckContentLanguages ).ConfigureAwait( false );
-        await Test( "Unicode whitespace cleanup keeps nonbreaking space and CSS-defined preservation when requested", CheckWhitespace ).ConfigureAwait( false );
+        await Test( "Batch proofing replacement refuses overlapping suggestions before applying edits", RefuseOverlappingProofingReplacements );
+        await Test( "Ligature proofing accepts untagged text without book metadata and preserves explicit language exceptions", CheckLigatureLanguageFallback );
+        await Test( "Content language inventory records explicit inherited and unknown text ranges", CheckContentLanguages );
+        await Test( "Unicode whitespace cleanup keeps nonbreaking space and CSS-defined preservation when requested", CheckWhitespace );
     }
 
     private Task RefuseOverlappingProofingReplacements()
@@ -74,7 +74,7 @@ internal sealed partial class CoreSuite
     {
         const string preserved = "<p style='white-space:pre-wrap'>keep   exactly</p>";
         var source = XhtmlSource( "<p>Join&#160;terms   on\nthis line</p>" + preserved + "<pre>Keep   code</pre>" );
-        var book = await Html( "<p>Baseline</p>" ).ConfigureAwait( false );
+        var book = await Html( "<p>Baseline</p>" );
         var path = book.AllDocuments.Single().Path;
         var keep = SourceTextTransform.PreviewWhitespace( source, 0, source.Length, book, path, false );
         Check( keep.After.Contains( "Join&#160;terms on this line", StringComparison.Ordinal ) );

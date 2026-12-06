@@ -45,7 +45,7 @@ internal sealed partial class CoreSuite
                 ResolvedPrintSetting Resolved( PrintProfile profile, string key, PrintSettingValue? device = null ) => PrintSettingResolver.Resolve( profile, PrintSettingRegistry.Find( key )!, author, device );
 
                 static ResolvedPrintSetting From( PrintSettingValue value, PrintSettingOrigin origin ) => new( value, origin );
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #444 (author CSS and @page in the precedence): the author CSS step reads the book's own stylesheets
         // deterministically: the rules a print uses, the cascade between the root element and the body, the @page rule for
@@ -103,7 +103,7 @@ internal sealed partial class CoreSuite
                     var read = PrintAuthorStyle.Read( stylesheets );
                     return ( read.Value( "paper" )?.Text, read.Value( "orientation" )?.Text );
                 }
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #444 (author CSS in the precedence, beyond the root, body and @page rules): the registry lets the document
         // supply paragraph settings, and the paragraph spacing exists only on paragraphs, so an exact p rule is read. The
@@ -143,7 +143,7 @@ internal sealed partial class CoreSuite
                     "A paragraph value did not resolve between the profile and the default" );
                 return Task.CompletedTask;
                 bool States( string key, PrintSettingValue value, PrintAuthorSource source = PrintAuthorSource.ParagraphRule ) => paragraph.Find( key ) == new AuthorPrintValue( value, source );
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #444 (author CSS in the precedence; deterministic): the reader takes whatever a book holds. Malformed CSS is
         // read the way CSS error recovery reads it, so a broken rule states nothing and never stops the rules after it or a
@@ -172,7 +172,7 @@ internal sealed partial class CoreSuite
                 cancelled.Cancel();
                 Check( Cancelled( () => PrintAuthorStyle.Read( [ "body { font-size: 12pt }" ], cancelled.Token ) ), "Reading the book's CSS did not stop when cancelled" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #444 (source EPUB untouched): reading the book's CSS for print and stating, resolving, resetting or exporting
         // a profile work on the profile alone, so the book keeps the bytes and resources it was opened with.
@@ -185,9 +185,9 @@ internal sealed partial class CoreSuite
                     [ "package.opf" ] = "<package xmlns='http://www.idpf.org/2007/opf' version='3.0'><metadata/><manifest><item id='a' href='a.xhtml' media-type='application/xhtml+xml'/><item id='css' href='style.css' media-type='text/css'/></manifest><spine><itemref idref='a'/></spine></package>",
                     [ "a.xhtml" ] = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title><link rel='stylesheet' type='text/css' href='style.css'/></head><body><p>Text</p></body></html>",
                     [ "style.css" ] = stylesheet
-                } ).ConfigureAwait( false );
+                } );
                 var original = bytes.ToArray();
-                var book = await Book.LoadBytesAsync( "styled.epub", bytes ).ConfigureAwait( false );
+                var book = await Book.LoadBytesAsync( "styled.epub", bytes );
                 var resources = book.Resources.Snapshot();
                 var author = PrintAuthorStyle.Read( book.StylesheetPaths.Select( path => Book.Decode( book.Resources[ path ] ) ) );
                 var profile = PrintProfiles.Set( PrintProfiles.Set( PrintProfiles.Create( "novel", "Novel" ), "indent", Of( 0m ) ), "gutter", Of( 6m ) );
@@ -199,6 +199,6 @@ internal sealed partial class CoreSuite
                 Check( bytes.SequenceEqual( original ) && book.OriginalContent.SequenceEqual( original ) && ReferenceEquals( book.Resources.Snapshot(), resources )
                        && Book.Decode( book.Resources[ "style.css" ] ) == stylesheet,
                     "Reading the book for print or changing a profile changed the source EPUB or its resources" );
-            } ).ConfigureAwait( false );
+            } );
     }
 }

@@ -39,13 +39,13 @@ internal sealed partial class CoreSuite
         await Test( "Reading contents follow the table of contents into the book and fall back to spine headings with stable anchors",
             async () =>
             {
-                var listed = BookContents.Read( await ContentsBook( ContentsNavigation ).ConfigureAwait( false ) );
+                var listed = BookContents.Read( await ContentsBook( ContentsNavigation ) );
                 Check( Lists( listed, ( "First chapter", "a.xhtml", null, 0 ), ( "Detail", "a.xhtml", "detail", 1 ), ( "Second chapter", "b.xhtml", null, 0 ) ),
                     "The table of contents was not read as reading contents: " + string.Join( "; ", listed ) );
 
                 // Without a table of contents the spine documents speak through their headings; other resources are not contents.
                 const string landmarksOnly = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>N</title></head><body><nav epub:type='landmarks'><ol><li><a href='a.xhtml'>Start</a></li></ol></nav></body></html>";
-                var book = await ContentsBook( landmarksOnly ).ConfigureAwait( false );
+                var book = await ContentsBook( landmarksOnly );
                 var headings = BookContents.Read( book );
                 Check( Lists( headings, ( "A", "a.xhtml", null, 0 ), ( "B", "b.xhtml", null, 0 ), ( "Section", "b.xhtml", "section", 1 ) ) && headings.All( entry => entry.SourceOffset is not null ) && headings.All( entry => entry.Path != "extra.xhtml" ),
                     "Spine headings were not read as reading contents: " + string.Join( "; ", headings ) );
@@ -63,7 +63,7 @@ internal sealed partial class CoreSuite
 
                 static bool Lists( IEnumerable<ContentsEntry> entries, params ( string Label, string Path, string? ElementId, int Depth )[] expected ) =>
                     entries.Select( entry => ( entry.Label, entry.Path, entry.ElementId, entry.Depth ) ).SequenceEqual( expected );
-            } ).ConfigureAwait( false );
+            } );
     }
 
     private async Task NotesOfABook()
@@ -71,11 +71,11 @@ internal sealed partial class CoreSuite
         await Test( "The notes of a book list every reference with its note across documents, name missing notes and unidentified references, and add unreferenced notes",
             async () =>
             {
-                var book = await ContentsBook( ContentsNavigation ).ConfigureAwait( false );
+                var book = await ContentsBook( ContentsNavigation );
                 const string open = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>N</title></head><body>";
                 await book.ReplaceDocumentSourceAsync( "a.xhtml", open + "<p>One<a id='r1' epub:type='noteref' href='#n1'>1</a> lost<a id='r2' epub:type='noteref' href='#gone'>2</a> far<a id='r3' role='doc-noteref' href='b.xhtml#e1'>3</a> bare<a epub:type='noteref' href='#n1'>4</a></p>"
-                                                                       + "<aside id='n1' epub:type='footnote'><p>First   note\n text</p></aside><aside id='alone' epub:type='footnote'><p>Nobody refers here</p></aside></body></html>" ).ConfigureAwait( false );
-                await book.ReplaceDocumentSourceAsync( "b.xhtml", open + "<section epub:type='endnotes'><ol><li id='e1' epub:type='endnote'><p>" + new string( 'x', 200 ) + "</p></li></ol></section></body></html>" ).ConfigureAwait( false );
+                                                                       + "<aside id='n1' epub:type='footnote'><p>First   note\n text</p></aside><aside id='alone' epub:type='footnote'><p>Nobody refers here</p></aside></body></html>" );
+                await book.ReplaceDocumentSourceAsync( "b.xhtml", open + "<section epub:type='endnotes'><ol><li id='e1' epub:type='endnote'><p>" + new string( 'x', 200 ) + "</p></li></ol></section></body></html>" );
                 var notes = BookNotes.Read( book );
                 Check( notes.Select( note => ( note.Kind, note.Label, note.ReferenceId, note.NotePath, note.NoteId, note.Problem ) ).SequenceEqual( new[]
                     {
@@ -88,7 +88,7 @@ internal sealed partial class CoreSuite
                     "Notes: " + string.Join( "; ", notes ) );
                 Check( notes[ 0 ].Text == "First note text" && notes[ 0 ].ReferencePath == "a.xhtml" && notes[ 2 ].Text.Length == 141 && notes[ 2 ].Text.EndsWith( '…' ) && notes[ 4 ].ReferencePath is null,
                     "Note excerpts or positions are wrong" );
-            } ).ConfigureAwait( false );
+            } );
     }
 
     private async Task TableOfContentsEditing()
@@ -96,7 +96,7 @@ internal sealed partial class CoreSuite
         await Test( "The table of contents reads hierarchy, targets and spine order, rewrites only the toc list with original attributes and markup, refuses new broken entries and undoes as one step",
             async () =>
             {
-                var book = await ContentsBook( ContentsNavigation ).ConfigureAwait( false );
+                var book = await ContentsBook( ContentsNavigation );
                 var session = new EditingSession( new ReviewProject
                 {
                     After = book
@@ -131,7 +131,7 @@ internal sealed partial class CoreSuite
                         await session.EditTableOfContentsAsync( form with
                         {
                             Entries = [ .. entries ]
-                        } ).ConfigureAwait( false );
+                        } );
                     }
                     catch ( InvalidDataException error )
                     {
@@ -148,7 +148,7 @@ internal sealed partial class CoreSuite
                     {
                         Label = "Chapter two"
                     }, new( "Section", "b.xhtml#section", 1 ) ]
-                } ).ConfigureAwait( false );
+                } );
                 var written = session.Project.After!.GetDocumentSource( "nav.xhtml" );
                 var reread = TableOfContents.Read( session.Project.After! );
                 Check( reread.Entries.Select( entry => ( entry.Label, entry.Href, entry.Depth ) )
@@ -164,10 +164,10 @@ internal sealed partial class CoreSuite
                 await session.EditTableOfContentsAsync( reread with
                 {
                     Entries = [ reread.Entries[ 0 ], reread.Entries[ 1 ], reread.Entries[ 2 ] ]
-                } ).ConfigureAwait( false );
+                } );
                 Check( TableOfContents.Read( session.Project.After! ).Entries.Length == 3, "An entry was not removed" );
-                await session.UndoAsync().ConfigureAwait( false );
-                await session.UndoAsync().ConfigureAwait( false );
+                await session.UndoAsync();
+                await session.UndoAsync();
                 Check( session.Project.After!.GetDocumentSource( "nav.xhtml" ) == form.Source, "Undo did not restore the navigation document" );
 
                 var stale = form with
@@ -177,7 +177,7 @@ internal sealed partial class CoreSuite
                 var staleRefusal = "";
                 try
                 {
-                    await session.EditTableOfContentsAsync( stale ).ConfigureAwait( false );
+                    await session.EditTableOfContentsAsync( stale );
                 }
                 catch ( InvalidOperationException error )
                 {
@@ -185,12 +185,12 @@ internal sealed partial class CoreSuite
                 }
 
                 Check( staleRefusal == ErrorText.TheTableOfContentsChangedBeforeItWasApplied, "A table of contents read from another source was applied" );
-            } ).ConfigureAwait( false );
+            } );
 
         await Test( "A table of contents keeps problems it already had out of the way of unrelated changes",
             async () =>
             {
-                var book = await ContentsBook( ContentsNavigation.Replace( "b.xhtml\">Second chapter", "missing.xhtml\">Second chapter", StringComparison.Ordinal ) ).ConfigureAwait( false );
+                var book = await ContentsBook( ContentsNavigation.Replace( "b.xhtml\">Second chapter", "missing.xhtml\">Second chapter", StringComparison.Ordinal ) );
                 var session = new EditingSession( new ReviewProject
                 {
                     After = book
@@ -204,16 +204,16 @@ internal sealed partial class CoreSuite
                     {
                         Label = "Renamed"
                     }, form.Entries[ 1 ], form.Entries[ 2 ] ]
-                } ).ConfigureAwait( false );
+                } );
                 Check( TableOfContents.Read( session.Project.After! ).Entries[ 0 ].Label == "Renamed", "An unrelated change was blocked by an existing problem" );
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #436: the reading contents filter with ancestors, show the path to an entry, mark missing targets and
         // keep a back and forward history; this protects those behaviours and the bound on the history.
         await Test( "Contents navigation filters with ancestors, names the path to an entry, finds the entry being read, marks missing targets and keeps a bounded back and forward history",
             async () =>
             {
-                var book = await ContentsBook( ContentsNavigation ).ConfigureAwait( false );
+                var book = await ContentsBook( ContentsNavigation );
                 var entries = BookContents.Read( book );
                 Check( BookContents.Listed( book ), "A book with a table of contents is not reported as listed" );
                 Check( Vipl.BookProof.Core.ContentsNavigation.Filter( entries, " " ).SequenceEqual( [ 0, 1, 2 ] ), "An empty filter hides entries" );
@@ -226,12 +226,12 @@ internal sealed partial class CoreSuite
                     "An entry is not found by its exact place" );
                 Check( Vipl.BookProof.Core.ContentsNavigation.MissingAnchors( entries, book.GetDocumentSource ).IsEmpty, "An existing target is reported missing" );
 
-                var broken = await ContentsBook( ContentsNavigation.Replace( "a.xhtml#detail", "a.xhtml#gone", StringComparison.Ordinal ) ).ConfigureAwait( false );
+                var broken = await ContentsBook( ContentsNavigation.Replace( "a.xhtml#detail", "a.xhtml#gone", StringComparison.Ordinal ) );
                 Check( Vipl.BookProof.Core.ContentsNavigation.MissingAnchors( BookContents.Read( broken ), broken.GetDocumentSource ).SequenceEqual( [ 1 ] ), "A missing target element is not reported" );
 
                 // Without a table of contents the place inside a document selects the heading it stands under.
                 const string landmarksOnly = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>N</title></head><body><nav epub:type='landmarks'><ol><li><a href='a.xhtml'>Start</a></li></ol></nav></body></html>";
-                var unlisted = await ContentsBook( landmarksOnly ).ConfigureAwait( false );
+                var unlisted = await ContentsBook( landmarksOnly );
                 var headings = BookContents.Read( unlisted );
                 Check( !BookContents.Listed( unlisted ), "Headings are reported as a table of contents" );
                 Check( Vipl.BookProof.Core.ContentsNavigation.Current( headings, "b.xhtml", null ) == 1 && Vipl.BookProof.Core.ContentsNavigation.Current( headings, "b.xhtml", headings[ 2 ].SourceOffset ) == 2
@@ -254,7 +254,7 @@ internal sealed partial class CoreSuite
                 Check( history.Count == NavigationHistory<string>.Capacity && history.Current == "p" + ( NavigationHistory<string>.Capacity + 4 ), "The history is not bounded" );
                 history.Clear();
                 Check( history is { Count: 0, Current: null, CanGoBack: false }, "Clear left places" );
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #435: source pages come from the EPUB page list and the page markers in reading order with the book's
         // own labels; this protects Roman and repeated labels, entries that lead nowhere and locating a reading place.
@@ -272,7 +272,7 @@ internal sealed partial class CoreSuite
                                           </ol></nav>
                                           </body></html>
                                           """;
-                var book = await ContentsBook( navigation ).ConfigureAwait( false );
+                var book = await ContentsBook( navigation );
                 var set = SourcePages.Read( book );
                 Check( set is { Origin: SourcePageOrigin.PageList, Unresolved: 2 }
                        && set.Pages.Select( page => ( page.Label, page.Path, page.ElementId, page.Document ) ).SequenceEqual( [ ( "xii", "a.xhtml", "detail", 0 ), ( "12", "b.xhtml", "section", 1 ) ] ),
@@ -297,10 +297,10 @@ internal sealed partial class CoreSuite
                     "The next or previous page is wrong" );
 
                 // A book with neither a page list nor markers has no source pages; none are invented.
-                var none = SourcePages.Read( await ContentsBook( ContentsNavigation ).ConfigureAwait( false ) );
+                var none = SourcePages.Read( await ContentsBook( ContentsNavigation ) );
                 Check( none is { Origin: SourcePageOrigin.None, Pages.IsEmpty: true, Unresolved: 0 }, "Source pages were invented for a book without any" );
-                var markersOnly = await ContentsBook( ContentsNavigation ).ConfigureAwait( false );
+                var markersOnly = await ContentsBook( ContentsNavigation );
                 Check( SourcePages.Read( markersOnly, path => path == "a.xhtml" ? marked : markersOnly.GetDocumentSource( path ) ) is { Origin: SourcePageOrigin.Markers, Pages.Length: 2 }, "Markers alone are not read as source pages" );
-            } ).ConfigureAwait( false );
+            } );
     }
 }

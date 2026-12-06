@@ -15,7 +15,7 @@ internal sealed partial class CoreSuite
         await Test( "Renumber footnotes follows spine reading order, shares a number per note, updates backlinks, keeps symbols, markup, IDs and exclusions",
             async () =>
             {
-                var book = await ChapterBook( ( "chapter.xhtml", NumberingChapter ), ( "second.xhtml", NumberingSecond ), ( "notes.xhtml", NumberingNotes ) ).ConfigureAwait( false );
+                var book = await ChapterBook( ( "chapter.xhtml", NumberingChapter ), ( "second.xhtml", NumberingSecond ), ( "notes.xhtml", NumberingNotes ) );
                 var session = new EditingSession( new ReviewProject
                 {
                     After = book
@@ -29,19 +29,19 @@ internal sealed partial class CoreSuite
                 var partial = FootnoteNumbering.Preview( FootnoteCatalog.Capture( session ), excluded );
                 Check( partial.Labels.Select( label => label.Proposed ).SequenceEqual( [ "3", "1", "2" ] ), "An exclusion did not keep its label or still consumed a number" );
 
-                await session.RenumberFootnotesAsync( new HashSet<string>() ).ConfigureAwait( false );
+                await session.RenumberFootnotesAsync( new HashSet<string>() );
                 var chapter = Source( "chapter.xhtml" );
                 var notes = Source( "notes.xhtml" );
                 Check( chapter.Contains( "id='a' epub:type='noteref' href='notes.xhtml#n1'>[<em>1</em>]" ) && chapter.Contains( ">*</a>" ) && chapter.Contains( "id='c' epub:type='noteref' href='notes.xhtml#n1'>1<" )
                        && Source( "second.xhtml" ).Contains( ">2</a>" ) && notes.Contains( ">↩1</a>" ) && notes.Contains( "#c'>1</a>" ) && notes.Contains( ">back</a>" ) && notes.Contains( "#d'>2</a>" ),
                     "Renumbering changed the wrong text: " + chapter + notes );
-                await session.UndoAsync().ConfigureAwait( false );
+                await session.UndoAsync();
                 Check( sources.All( pair => Source( pair.Key ) == pair.Value ), "One Undo did not restore every renumbered document" );
 
-                await session.RenumberFootnotesAsync( excluded ).ConfigureAwait( false );
+                await session.RenumberFootnotesAsync( excluded );
                 Check( Source( "chapter.xhtml" ).Contains( "[<em>3</em>]" ) && Source( "notes.xhtml" ).Contains( ">↩3</a>" ), "An excluded reference or its backlink changed" );
                 return;
                 string Source( string path ) => session.Project.After!.GetDocumentSource( path );
-            } ).ConfigureAwait( false );
+            } );
     }
 }

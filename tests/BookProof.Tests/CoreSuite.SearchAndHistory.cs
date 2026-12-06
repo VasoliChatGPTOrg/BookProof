@@ -97,7 +97,7 @@ internal sealed partial class CoreSuite
                 {
                 }
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
         // Introduced by 9a41013f "Add explicit Unicode case word and bounded regex search options" (no issue cited): find
         // options keep Unicode distinctions and bound literal, whole-word, regex and zero-length matching.
         // Issue #501 (TD-54): rendered search gets no resources, so it is given the empty map instead of a dictionary
@@ -145,14 +145,14 @@ internal sealed partial class CoreSuite
                 Check( caret.Matches is [ { Length: 0 } ] && html.Source[ caret.Matches[ 0 ].Offset ] == 'Č' );
                 return Task.CompletedTask;
                 int Count( string query, SourceSearchOptions? options = null ) => SourceSearch.Find( new[] { input }, query, options: options ).Matches.Count;
-            } ).ConfigureAwait( false );
+            } );
         // Introduced by 44c49c41 "Preview revision replacements and undo complete draft batches" (no issue cited):
         // replacement previews validate every file, and Undo reverts a whole draft batch without touching committed
         // content.
         await Test( "Replacement previews validate all files and undo a whole draft batch without touching committed content",
             async () =>
             {
-                var book = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/revision.epub" ) ) ).ConfigureAwait( false );
+                var book = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/revision.epub" ) ) );
                 var session = new EditingSession();
                 session.SetBook( BookSide.Revision, book );
                 const string body = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>NeedleNeedle čć</p></body></html>";
@@ -234,7 +234,7 @@ internal sealed partial class CoreSuite
                         new SourceSearchInput( BookSide.Revision, b.Path, b.Draft, false )
                     },
                     "Needle" ).Matches.ToArray();
-            } ).ConfigureAwait( false );
+            } );
         // Issue #159 (FIND-06): replacement preserves structure and produces clear errors; this protects the
         // tokenization it relies on, which keeps supplementary scalars and never normalizes isolated surrogate halves.
         await Test( "Projection tokenization retains supplementary scalars and never normalizes isolated surrogate halves",
@@ -246,14 +246,14 @@ internal sealed partial class CoreSuite
                 Check( tokens.All( token => raw.Substring( token.Start, token.Length ) == token.Value ) && tokens[ 1 ].Length == 2 && tokens[ 2 ].Length == 2 );
                 var malformed = TextProjection.Tokenize( "bad\uD83D", new() );
                 Check( malformed.Last().Value == "\uD83D" && malformed.Last().Key == "\uD83D" );
-                Check( Compare( await Html( "<p>Čaj 😀</p>" ).ConfigureAwait( false ), await Html( "<p>Čaj 😃</p>" ).ConfigureAwait( false ) ).Changes.Count == 1 );
-            } ).ConfigureAwait( false );
+                Check( Compare( await Html( "<p>Čaj 😀</p>" ), await Html( "<p>Čaj 😃</p>" ) ).Changes.Count == 1 );
+            } );
         // Issue #159 (FIND-06): replacement across inline tags preserves structure; this protects inline markup, hidden
         // text, entities and references byte for byte.
         await Test( "Rendered replacement preserves inline markup hidden text entities and references byte for byte",
             async () =>
             {
-                var ( book, session, buffer ) = await RevisionDocumentSession().ConfigureAwait( false );
+                var ( book, session, buffer ) = await RevisionDocumentSession();
                 const string body = "<p id='p' data-keep='x > y'>A <em id='e'>bo<strong>ld</strong></em><span hidden='hidden'>SECRET</span> &amp; Čć <a id='page12' role='doc-pagebreak' aria-label='12'>12</a>end<a id='ref' href='#note' epub:type='noteref'>1</a></p>";
                 const string source = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head/><body>" + body + "<!-- keep comment --><aside id='note' epub:type='footnote'><p>Note <em>body</em> &amp; stuff<a href='#ref' epub:type='backlink'>Back</a></p></aside></body></html>";
                 session.UpdateDraft( buffer, source );
@@ -298,7 +298,7 @@ internal sealed partial class CoreSuite
                 {
                     RequireXhtml = true
                 } ], query, resources, options: settings );
-            } ).ConfigureAwait( false );
+            } );
         // Introduced by 2006166f "Preserve inline source structure during rendered text replacement" (no issue cited):
         // replacement refuses generated gaps, cross-file ranges, partial scalars and unsupported regex substitutions.
         // Issue #501 (TD-54): rendered search gets no resources, so it is given the empty map instead of a dictionary
@@ -306,7 +306,7 @@ internal sealed partial class CoreSuite
         await Test( "Replacement refuses generated gaps cross-file ranges partial scalars and unsupported regex substitutions",
             async () =>
             {
-                var ( _, session, buffer ) = await RevisionDocumentSession().ConfigureAwait( false );
+                var ( _, session, buffer ) = await RevisionDocumentSession();
                 const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>Needle &amp; &#x1F600; 😀</p><p>Next</p></body></html>";
                 session.UpdateDraft( buffer, source );
                 var resources = ImmutableDictionary<BookSide, IReadOnlyDictionary<string, ImmutableArray<byte>>>.Empty;
@@ -382,14 +382,14 @@ internal sealed partial class CoreSuite
                     }
                     Check( buffer.Draft == source );
                 }
-            } ).ConfigureAwait( false );
+            } );
         // Introduced by b6e06da8 "Share document draft undo history between Code Design and Split" (no issue cited): shared
         // draft history restores valid previews through invalid edits and clears Redo only on a new branch.
         await Test( "Shared draft history restores valid previews through invalid edits and clears redo only on a new branch",
             async () =>
             {
-                var book = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/revision.epub" ) ) ).ConfigureAwait( false );
-                var original = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/original.html" ) ) ).ConfigureAwait( false );
+                var book = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/revision.epub" ) ) );
+                var original = await Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples/original.html" ) ) );
                 var session = new EditingSession( new ReviewProject
                 {
                     Before = original
@@ -436,38 +436,38 @@ internal sealed partial class CoreSuite
                 catch ( InvalidOperationException )
                 {
                 }
-            } ).ConfigureAwait( false );
+            } );
         // Issue #160 (MODE-08): Code, Design and Split share one document session and one dirty/Undo model; this protects
         // Apply as a boundary of the draft history that keeps only the text typed while the drafts were applied.
         await Test( "Draft history forms a commit boundary and retains only unapplied concurrent text after Apply",
             async () =>
             {
-                var ( _, session, buffer ) = await RevisionDocumentSession().ConfigureAwait( false );
+                var ( _, session, buffer ) = await RevisionDocumentSession();
                 var baseline = buffer.Draft;
                 session.UpdateDraft( buffer, baseline.Replace( "OCR error", "Committed edit" ) );
-                await session.ApplyDraftsAsync().ConfigureAwait( false );
+                await session.ApplyDraftsAsync();
                 Check( buffer is { CanUndo: false, CanRedo: false, Modified: false } && session.CanUndo );
-                await session.UndoAsync().ConfigureAwait( false );
+                await session.UndoAsync();
                 Check( buffer.Draft == baseline && !buffer.CanUndo );
-                await session.RedoAsync().ConfigureAwait( false );
+                await session.RedoAsync();
                 Check( buffer.Draft.Contains( "Committed edit" ) && !buffer.CanUndo );
                 session.UpdateDraft( buffer, buffer.Draft.Replace( "Committed edit", "Staged edit" ) );
                 var staged = buffer.Draft;
-                var ( pending, resume ) = await StartWithDeferredContinuation( () => session.ApplyDraftsAsync() ).ConfigureAwait( false );
+                var ( pending, resume ) = await StartWithDeferredContinuation( () => session.ApplyDraftsAsync() );
                 session.UpdateDraft( buffer, staged.Replace( "Staged edit", "Later typing" ) );
                 resume();
-                await pending.ConfigureAwait( false );
+                await pending;
                 Check( buffer.Baseline == staged && buffer.Draft.Contains( "Later typing" ) && buffer is { Modified: true, CanUndo: true } );
                 Check( session.UndoDraft( buffer ) && buffer.Draft == staged && !buffer.Modified );
                 Check( buffer is { CanUndo: false, CanRedo: true } );
                 Check( session.RedoDraft( buffer ) && buffer.Draft.Contains( "Later typing" ) );
-            } ).ConfigureAwait( false );
+            } );
         // Introduced by 40987858 "Reject stale book transactions and stage drafts off the UI thread" (no issue cited):
         // applying drafts to a book that changed after staging is refused and keeps both the draft and the newer resource.
         await Test( "Apply rejects a stale staged book and retains both the draft and the newer resource",
             async () =>
             {
-                var book = await Sample( "revision.epub" ).ConfigureAwait( false );
+                var book = await Sample( "revision.epub" );
                 var session = new EditingSession( new ReviewProject
                 {
                     After = book
@@ -476,12 +476,12 @@ internal sealed partial class CoreSuite
                 var draft = buffer.Draft.Replace( "OCR error", "Pending edit" );
                 session.UpdateDraft( buffer, draft );
 
-                var ( apply, resume ) = await StartWithDeferredContinuation( () => session.ApplyDraftsAsync() ).ConfigureAwait( false );
+                var ( apply, resume ) = await StartWithDeferredContinuation( () => session.ApplyDraftsAsync() );
                 book.Resources[ "updated.txt" ] = [ 1, 2, 3 ];
                 resume();
                 try
                 {
-                    await apply.ConfigureAwait( false );
+                    await apply;
                     throw new CheckFailedException( "Apply replaced the newer committed book." );
                 }
                 catch ( InvalidOperationException error )
@@ -491,15 +491,15 @@ internal sealed partial class CoreSuite
 
                 Check( ReferenceEquals( session.Project.After, book ) && book.Resources.ContainsKey( "updated.txt" ) );
                 Check( buffer.Draft == draft && buffer.Modified && !session.CanUndo );
-                await session.ApplyDraftsAsync().ConfigureAwait( false );
+                await session.ApplyDraftsAsync();
                 Check( session.Project.After!.Resources.ContainsKey( "updated.txt" ) && !buffer.Modified && session.CanUndo );
-            } ).ConfigureAwait( false );
+            } );
         // Issue #160 (MODE-08): each source buffer owns a bounded minimal-patch draft history shared by Code, Design and
         // Split; this protects the bound on retained edits, kept without whole document snapshots.
         await Test( "Shared draft history bounds retained edits without retaining whole valid document snapshots",
             async () =>
             {
-                var ( _, session, buffer ) = await RevisionDocumentSession().ConfigureAwait( false );
+                var ( _, session, buffer ) = await RevisionDocumentSession();
                 var baseline = buffer.Draft;
                 for ( var i = 0; i < 300; i ++ )
                 {
@@ -517,13 +517,13 @@ internal sealed partial class CoreSuite
                 {
                 }
                 Check( buffer.Draft == baseline + "<!-- 299 -->" );
-            } ).ConfigureAwait( false );
+            } );
     }
 
     /// <summary>A session over the revision sample with its book.xhtml open, where the replacement and history checks start.</summary>
     private static async Task<( Book Book, EditingSession Session, SourceBuffer Buffer )> RevisionDocumentSession()
     {
-        var book = await Sample( "revision.epub" ).ConfigureAwait( false );
+        var book = await Sample( "revision.epub" );
         var session = new EditingSession();
         session.SetBook( BookSide.Revision, book );
         return ( book, session, session.Open( BookSide.Revision, "book.xhtml" ) );
@@ -547,7 +547,7 @@ internal sealed partial class CoreSuite
             SynchronizationContext.SetSynchronizationContext( previous );
         }
 
-        return ( operation, await context.Pending.Task.WaitAsync( DeferredContinuationTimeout ).ConfigureAwait( false ) );
+        return ( operation, await context.Pending.Task.WaitAsync( DeferredContinuationTimeout ) );
     }
 
     private sealed class DeferredContinuation : SynchronizationContext

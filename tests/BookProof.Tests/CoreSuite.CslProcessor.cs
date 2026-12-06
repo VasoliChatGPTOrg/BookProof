@@ -159,7 +159,7 @@ internal sealed partial class CoreSuite
                     "[4]J. Jovanović, I. Ilić, and Ђ. Ђорђевић, “Fusnote i napomene,” in Priručnik za urednike, L. Lukić, Ed., Novi Sad: Prosveta, 2021, pp. 101–9." );
                 SameText( rendering.Bibliography[ 5 ].Text, "[6]“Pravopis na mreži.” [Online]. Available: https://example.org/pravopis?a=1&b=2" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #391 (author-date styles, disambiguation, same author/year, locators, name particles, missing metadata; no
         // hardcoded APA imitation): an APA-like style written as CSL decides every detail of this output, including year suffixes
@@ -183,7 +183,7 @@ internal sealed partial class CoreSuite
                                                              "<i>12</i>(3), 45–67. https://doi.org/10.1234/abc" );
                 Check( rendering.BibliographyLayout is { HangingIndent: true } );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #391 (citation order changes, repeated references): numbers belong to the order of first citation, so moving a
         // citation earlier renumbers the bibliography, and a repeated reference keeps its number.
@@ -205,7 +205,7 @@ internal sealed partial class CoreSuite
                         new CslCite( "jovanovic2021", "7" ) ) );
                 SameText( RenderCsl( collapsing, clusters ).Citations[ ^ 1 ].Text, "[1–3,4,5]" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #391 (note styles, ibid/subsequent logic, locators): positions follow reading order across clusters: ibid repeats
         // the immediately preceding source (in the same cluster, or a previous cluster with that one cite), ibid with locator adds
@@ -234,7 +234,7 @@ internal sealed partial class CoreSuite
                     "Ana Marija Petrović and Milan Žić, Čitanje knjiga u digitalnom dobu, 2020, 45.", "Ibid.", "Ibid., 50.", "Nada Nikolić, Tipografija, 2020.",
                     "Petrović, Žić.", "Nikolić, 9.", "Petrović, Žić, 7, see n. 1.", "Nikolić, see n. 4; Ibid., 3.", "Nikolić, 3.", "Ibid.", "Nikolić, see n. 4." );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #391 (Serbian styles and locales; Serbian names in both scripts; stated collation): a Serbian rendering takes the
         // bundled sr-Latn-RS or sr-Cyrl-RS terms and sorts by the Serbian alphabet of its script, treating dž, lj and nj as letters
@@ -272,7 +272,7 @@ internal sealed partial class CoreSuite
 
                 string SortedNames( string language ) =>
                     string.Join( " ", RenderCslBibliography( byName, CslSerbianNamesFixture, language ).Bibliography.Select( entry => entry.Text ) );
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #391 (deterministic output; culture-invariant sorting with a stated collation): the result depends only on the
         // request, not on the current culture (Turkish dotted and dotless i, Serbian Cyrillic) or on the order of the items.
@@ -310,7 +310,7 @@ internal sealed partial class CoreSuite
                         var rendering = RenderCsl( style, CslReadingOrder(), json: json );
                         return rendering.Citations.Select( citation => citation.Xhtml ).Concat( rendering.Bibliography.Select( entry => entry.Xhtml ) );
                     } ) );
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #391 (malformed CSL; safe processing without network): a style or locale is read without a DTD, entities or a
         // resolver and within named limits, so entity expansion, external entities, oversized or deeply nested input, invalid
@@ -362,7 +362,7 @@ internal sealed partial class CoreSuite
                 CslRefused( () => CslLocale.Parse( new string( ' ', CslLimits.MaximumLocaleCharacters + 1 ) ),
                     ErrorText.Format( ErrorText.CslLocaleTooLarge, CslLimits.MaximumLocaleCharacters ) );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #391 (report unsupported CSL instead of dropping output silently; document processor limitations): each element,
         // attribute and value outside the supported vocabulary is a finding with its style line, while the supported parts of the
@@ -396,7 +396,7 @@ internal sealed partial class CoreSuite
                 Check( rendering.Findings.Take( style.Findings.Length ).SequenceEqual( style.Findings ) );
                 SameText( rendering.Citations[ 0 ].Xhtml, "<sup>Tipografija</sup>Nada Nikolić" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #391 (unknown locale; missing metadata; locale and style resources with license verification): a language without
         // a bundled locale falls back to en-US with a finding, a supplied locale file replaces the bundled one, and data the style
@@ -427,7 +427,7 @@ internal sealed partial class CoreSuite
                 SameText( withLocale.Citations[ 0 ].Text, "und Tipografija" );
                 Check( withLocale.Language == "de-DE" && !withLocale.Findings.Any( finding => finding.Kind == CslFindingKind.LocaleFallback ) );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #391 (return safe semantic XHTML fragments, never raw untrusted markup): data cannot add elements or attributes;
         // only the CSL JSON formatting tags become formatting, nocase text keeps its case, and characters XML cannot hold are
@@ -447,7 +447,7 @@ internal sealed partial class CoreSuite
                 Check( fragment.Descendants().All( element => element.Name.LocalName == "i" ) && !fragment.Descendants().Any( element => element.HasAttributes ) );
                 Check( !citation.Text.Contains( '\u0001' ) && citation.Text.Contains( "📖", StringComparison.Ordinal ) );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #391 (process the canonical semantic citation model; separate pure rendering from persistence): the project's
         // offline record snapshots and citation clusters render through the same processor without changing the library.
@@ -486,7 +486,7 @@ internal sealed partial class CoreSuite
                     Occurrences = [ occurrence ]
                 } );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #391 (named limits; cancellation; malformed metadata): item data and requests beyond the named limits, malformed
         // CSL JSON and repeated item IDs are refused, and a canceled token stops parsing and rendering.
@@ -512,6 +512,6 @@ internal sealed partial class CoreSuite
                 Canceled( () => CslItemData.ParseJson( Encoding.UTF8.GetBytes( CslItemsFixture ), canceled.Token ) );
                 Canceled( () => CslProcessor.Render( new( style, CslItems(), CslReadingOrder() ), canceled.Token ) );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
     }
 }

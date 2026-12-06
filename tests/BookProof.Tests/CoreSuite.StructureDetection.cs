@@ -67,7 +67,7 @@ internal sealed partial class CoreSuite
                 return Task.CompletedTask;
 
                 string Elements( string expression ) => string.Join( ",", StructureDetection.Preview( sources, expression ).Matches.Select( match => match.Element ) );
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #453 (validate invalid XPath): an expression that cannot select elements is refused with a message that
         // names it, before any document is read, and an empty expression or "/" turns detection off instead of failing.
@@ -103,7 +103,7 @@ internal sealed partial class CoreSuite
                        && StructureDetection.Detect( broken, new( "/", ChapterMark.Both, "", " ", false ) ) is { Marks.IsEmpty: true, Start: null, RemovedImage: null, Unreadable.IsEmpty: true },
                     "An expression that is off read the book or matched something" );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #453 (no external access): DTDs, entities and resolvers are never read, so a hostile content document cannot
         // pull a local file or a network resource into a preview or the output; the document is reported, not searched.
@@ -111,7 +111,7 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var secret = Path.Combine( Path.GetTempPath(), Path.GetRandomFileName() );
-                await File.WriteAllTextAsync( secret, "<!ENTITY injected 'SECRET-453'>" ).ConfigureAwait( false );
+                await File.WriteAllTextAsync( secret, "<!ENTITY injected 'SECRET-453'>" );
                 try
                 {
                     var location = new Uri( secret ).AbsoluteUri;
@@ -122,7 +122,7 @@ internal sealed partial class CoreSuite
                         ( "parameter.xhtml", StructureXhtml( "<h1>Parameter</h1>", $"<!DOCTYPE html [<!ENTITY % remote SYSTEM '{location}'> %remote;]>" ) ),
                         ( "injected.xhtml", StructureXhtml( "<h1>&injected;</h1>", $"<!DOCTYPE html [<!ENTITY % remote SYSTEM '{location}'> %remote;]>" ) )
                     ];
-                    var sources = StructureDetection.Capture( await SpineBook( "entities.epub", spine ).ConfigureAwait( false ) );
+                    var sources = StructureDetection.Capture( await SpineBook( "entities.epub", spine ) );
                     var preview = StructureDetection.Preview( sources, "//h1" );
                     var output = StructureDetection.Detect( sources, new( "//h1", ChapterMark.PageBreak, "", "", false ) );
 
@@ -142,7 +142,7 @@ internal sealed partial class CoreSuite
                 {
                     File.Delete( secret );
                 }
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #453 (stable anchors; source anchor preview): a match names its element by its unique ID, otherwise by its
         // element path, and shows its name, text and source position, so a preview row and an output mark point at the
@@ -175,7 +175,7 @@ internal sealed partial class CoreSuite
                     "A long excerpt was not bounded at a whole character or a text at the limit was shortened" );
                 return Task.CompletedTask;
                 string Anchors( string text ) => string.Join( " ", StructureDetection.Preview( [ new StructureSource( "OEBPS/ch1.xhtml", text ) ], "//h1" ).Matches.Select( match => match.Anchor.Fragment ) );
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #453 (matched-element preview/count; bounded evaluator): matches come in spine order with the count of each
         // document, and named limits stop a broad expression; output detection refuses rather than drop a chapter.
@@ -183,7 +183,7 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 // The union names h2 first, but each document gives its matches in document order.
-                var preview = StructureDetection.Preview( StructureDetection.Capture( await StructureFixture().ConfigureAwait( false ) ), "//h2 | //h1" );
+                var preview = StructureDetection.Preview( StructureDetection.Capture( await StructureFixture() ), "//h2 | //h1" );
                 Check( preview.Matches.Select( match => match.Anchor.Path + ":" + match.Excerpt ).SequenceEqual( [ "ch1.xhtml:One", "ch1.xhtml:Part", "ch2.xhtml:Two" ] ) && preview.Total == 3
                     && preview.Documents.SequenceEqual( [ new StructureDocumentCount( "front.xhtml", 0, false ), new( "ch1.xhtml", 2, false ), new( "ch2.xhtml", 1, false ) ] )
                     && preview is { LimitReached: false, Unreadable.IsEmpty: true },
@@ -204,7 +204,7 @@ internal sealed partial class CoreSuite
                 Check( Refusal( () => StructureDetection.Detect( [ new StructureSource( "crowded.xhtml", crowded ) ], new( "", ChapterMark.None, "//p", "", false ) ) )
                        == ErrorText.Format( ErrorText.XPathMatchLimitReached, "//p", StructureDetection.MaximumMatchesPerDocument, StructureDetection.MaximumMatches ),
                     "Output detection dropped marks instead of refusing an expression over the limit" );
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #453 (chapter markers None/Rule/Break/Both/Recto/Verso, start anchor, exact break parity, output detection
         // separate from canonical TOC): each policy gives exactly its rule and break, an element that is both a chapter and a
@@ -212,7 +212,7 @@ internal sealed partial class CoreSuite
         await Test( "Output chapter detection marks chapters by each policy, merges break elements with exact parity, finds the start and first image and keeps the book's contents",
             async () =>
             {
-                var book = await StructureFixture().ConfigureAwait( false );
+                var book = await StructureFixture();
                 var contents = BookContents.Read( book );
                 var navigation = book.GetResourceSource( "nav.xhtml" );
                 var sources = StructureDetection.Capture( book );
@@ -247,7 +247,7 @@ internal sealed partial class CoreSuite
 
                 string Marked( OutputStructure output ) => string.Join( "; ",
                     output.Marks.Select( mark => $"{mark.Element.Anchor.Path}#{mark.Element.Anchor.Fragment}:{mark.Chapter}:{mark.Rule}:{mark.Break}" ) );
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #453 (cancellable bounded evaluation): a cancelled preview or detection stops before the next document and
         // returns nothing partial, so a superseded preview cannot replace a newer one.
@@ -277,19 +277,19 @@ internal sealed partial class CoreSuite
                         midway.Cancel();
                     }
                 }
-            } ).ConfigureAwait( false );
+            } );
 
         // Issue #453 (source untouched; deterministic results): evaluation reads captured text only, so the book, its valid
         // and invalid drafts and their states stay byte-identical and the same input always gives the same result.
         await Test( "Structure detection leaves the book and its valid and invalid drafts unchanged and gives the same result every time",
             async () =>
             {
-                var book = await StructureFixture().ConfigureAwait( false );
+                var book = await StructureFixture();
                 var session = new EditingSession();
                 session.SetBook( BookSide.Revision, book );
                 var valid = ReplaceRevisionDraftText( session, "ch1.xhtml", "</body>", "<h1>Draft only</h1></body>" );
                 var invalid = ReplaceRevisionDraftText( session, "ch2.xhtml", "</body>", "<h1>Unclosed</body>" );
-                var bytes = await book.ExportBytesAsync().ConfigureAwait( false );
+                var bytes = await book.ExportBytesAsync();
                 var drafts = session.Buffers.Select( buffer => ( buffer.Path, buffer.Draft, buffer.ValidPreview, buffer.Error, buffer.Revision, buffer.Modified ) ).ToArray();
                 var dirty = book.Documents.Select( document => document.Dirty ).ToArray();
                 Check( valid.Error is null && invalid.Error is not null, "The fixture did not hold a valid and an invalid draft" );
@@ -307,9 +307,9 @@ internal sealed partial class CoreSuite
                 // Issue #453 (Preserve V8.2 and canonical EPUB): the export is compared entry by entry, since every entry carries
                 // the time it was written and two exports a clock tick apart differ only in those times; raw bytes made this check
                 // fail intermittently although detection changed nothing.
-                Check( await SameArchiveEntries( await book.ExportBytesAsync().ConfigureAwait( false ), bytes ).ConfigureAwait( false ) && book.Documents.Select( document => document.Dirty ).SequenceEqual( dirty )
+                Check( await SameArchiveEntries( await book.ExportBytesAsync(), bytes ) && book.Documents.Select( document => document.Dirty ).SequenceEqual( dirty )
                     && session.Buffers.Select( buffer => ( buffer.Path, buffer.Draft, buffer.ValidPreview, buffer.Error, buffer.Revision, buffer.Modified ) ).SequenceEqual( drafts ),
                     "Detection changed the book or a draft" );
-            } ).ConfigureAwait( false );
+            } );
     }
 }

@@ -35,7 +35,7 @@ internal sealed partial class CoreSuite
                 } );
                 Check( configured.After.Contains( "<p lang='fr'>“Mot”</p>", StringComparison.Ordinal ) );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         await Test( "Nonbreaking word rules cross inline markup and zero-width page markers while protecting note labels code and other languages",
             () =>
@@ -57,7 +57,7 @@ internal sealed partial class CoreSuite
                 Check( preview.After.Contains( "<code>u kodu</code><span lang='en'>u town</span>", StringComparison.Ordinal ) );
                 Check( preview.After.Contains( "<span id='page' role='doc-pagebreak' aria-label='3'></span>", StringComparison.Ordinal ) );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         await Test( "NFC OCR and soft-hyphen passes retain inline IDs comments opaque content and exact unrelated source",
             () =>
@@ -84,7 +84,7 @@ internal sealed partial class CoreSuite
                 Check( preview.After.EndsWith( "<!-- exact --><pre>c\u030C rn po\u00ADred</pre><p lang='en'>rn</p><p lang='sr'>r<img alt='rn'/>n</p></body></html>", StringComparison.Ordinal ) );
                 Check( preview.After.Contains( "<![CDATA[p::after { content: 'rn'; }]]>", StringComparison.Ordinal ) );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         await Test( "A backward typography selection maps through all passes and cannot change surrounding author text",
             () =>
@@ -107,13 +107,13 @@ internal sealed partial class CoreSuite
                 var again = SourceTypography.Preview( result.Text, result.Anchor, result.Active, options );
                 Check( again.Changes.IsEmpty && again.After == result.Text );
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
 
         await Test( "Typography corrections and explicit author characters share draft Undo and lossless export while preserving other drafts Original and PDF",
             async () =>
             {
-                var session = await SourceSession().ConfigureAwait( false );
-                session.SetBook( BookSide.Original, await Sample( "original.html" ).ConfigureAwait( false ) );
+                var session = await SourceSession();
+                session.SetBook( BookSide.Original, await Sample( "original.html" ) );
                 session.ReplacePdf( [ 1, 2, 3 ], null, 1, preserveAlignment: false );
                 var original = session.Project.Before!.OriginalContent.ToArray();
                 var before = session.Project.After!.Resources.ToDictionary( pair => pair.Key, pair => pair.Value.ToArray() );
@@ -140,17 +140,17 @@ internal sealed partial class CoreSuite
                 session.UpdateDraft( buffer, preview.After );
                 Check( session.UndoDraft( buffer ) && buffer.Draft == baseline && session.RedoDraft( buffer ) );
                 session.UpdateDraft( other, other.Baseline );
-                await session.ApplyDraftsAsync().ConfigureAwait( false );
-                var reload = await Book.LoadBytesAsync( "typography.epub", await session.Project.After!.ExportBytesAsync().ConfigureAwait( false ) ).ConfigureAwait( false );
+                await session.ApplyDraftsAsync();
+                var reload = await Book.LoadBytesAsync( "typography.epub", await session.Project.After!.ExportBytesAsync() );
                 Check( reload.GetDocumentSource( buffer.Path ) == preview.After && session.Project.Before.OriginalContent.SequenceEqual( original ) );
                 Check( session.Project.PdfContent.SequenceEqual( new byte[] { 1, 2, 3 } ) );
                 Check( before.Where( pair => pair.Key != buffer.Path ).All( pair => reload.Resources[ pair.Key ].SequenceEqual( pair.Value ) ) );
-            } ).ConfigureAwait( false );
+            } );
 
         await Test( "Typography preferences survive project saving without applying corrections and malformed saved preferences use safe defaults",
             async () =>
             {
-                var session = await SourceSession().ConfigureAwait( false );
+                var session = await SourceSession();
                 var preferences = new TypographyOptions
                 {
                     Scope = TypographyScope.CurrentHtml,
@@ -168,8 +168,8 @@ internal sealed partial class CoreSuite
                 var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
                 try
                 {
-                    await session.Project.SaveAsync( path ).ConfigureAwait( false );
-                    var loaded = await ReviewProject.LoadAsync( path ).ConfigureAwait( false );
+                    await session.Project.SaveAsync( path );
+                    var loaded = await ReviewProject.LoadAsync( path );
                     var saved = loaded.Workspace.TypographyCorrections;
                     Check( saved.Scope == preferences.Scope && saved.Language == preferences.Language && saved.Quotes == preferences.Quotes
                            && saved is { SmartQuotes: true, BindWords: true, NormalizeDiacritics: true, RemoveSoftHyphens: true } );
@@ -186,7 +186,7 @@ internal sealed partial class CoreSuite
                 {
                     File.Delete( path );
                 }
-            } ).ConfigureAwait( false );
+            } );
 
         await Test( "Typography rejects ambiguous options entity and surrogate boundaries semantic character targets and cancelled work",
             () =>
@@ -233,6 +233,6 @@ internal sealed partial class CoreSuite
                 {
                 }
                 return Task.CompletedTask;
-            } ).ConfigureAwait( false );
+            } );
     }
 }

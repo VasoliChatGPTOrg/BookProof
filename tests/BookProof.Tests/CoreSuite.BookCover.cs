@@ -7,9 +7,9 @@ internal sealed partial class CoreSuite
         await Test( "Book cover names one image with cover-image, keeps a shared image and its references, moves the property on replacement and refuses other media types",
             async () =>
             {
-                var book = await ContentsBook( ContentsNavigation ).ConfigureAwait( false );
+                var book = await ContentsBook( ContentsNavigation );
                 book.Resources[ "shared.png" ] = [ .. Convert.FromBase64String( ImagePng ) ];
-                await book.ReplaceDocumentSourceAsync( "a.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title></head><body><h1>A</h1><img src='shared.png' alt='Shared'/></body></html>" ).ConfigureAwait( false );
+                await book.ReplaceDocumentSourceAsync( "a.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title></head><body><h1>A</h1><img src='shared.png' alt='Shared'/></body></html>" );
                 var session = new EditingSession( new ReviewProject
                 {
                     After = book
@@ -18,12 +18,12 @@ internal sealed partial class CoreSuite
                 var package = book.Resources[ book.PackagePath! ].ToArray();
                 Check( BookCover.Read( book ) is { Path: null } state && state.Candidates.Contains( "shared.png" ), "The shared image was not offered as a cover" );
 
-                await session.SetCoverAsync( "shared.png", null ).ConfigureAwait( false );
+                await session.SetCoverAsync( "shared.png", null );
                 var revision = session.Project.After!;
                 Check( BookCover.Read( revision ).Path == "shared.png" && revision.GetDocumentSource( "a.xhtml" ) == chapter
                                                                        && revision.Resources[ "shared.png" ].SequenceEqual( Convert.FromBase64String( ImagePng ) ), "Choosing the shared image changed its bytes or references" );
 
-                await session.SetCoverAsync( null, ImageAsset.Create( "cover.png", Convert.FromBase64String( ImagePng ) ) ).ConfigureAwait( false );
+                await session.SetCoverAsync( null, ImageAsset.Create( "cover.png", Convert.FromBase64String( ImagePng ) ) );
                 revision = session.Project.After!;
                 var opf = System.Text.Encoding.UTF8.GetString( [ .. revision.Resources[ revision.PackagePath! ] ] );
                 Check( BookCover.Read( revision ).Path is { } cover && cover != "shared.png" && revision.Resources.ContainsKey( "shared.png" )
@@ -33,7 +33,7 @@ internal sealed partial class CoreSuite
                 var refused = false;
                 try
                 {
-                    await session.SetCoverAsync( "nav.xhtml", null ).ConfigureAwait( false );
+                    await session.SetCoverAsync( "nav.xhtml", null );
                 }
                 catch ( InvalidDataException )
                 {
@@ -41,9 +41,9 @@ internal sealed partial class CoreSuite
                 }
 
                 Check( refused && BookCover.Read( session.Project.After! ).Path == BookCover.Read( revision ).Path, "A document was accepted as the cover" );
-                await session.UndoAsync().ConfigureAwait( false );
-                await session.UndoAsync().ConfigureAwait( false );
+                await session.UndoAsync();
+                await session.UndoAsync();
                 Check( session.Project.After!.Resources[ book.PackagePath! ].SequenceEqual( package ), "Undo did not restore the package" );
-            } ).ConfigureAwait( false );
+            } );
     }
 }
