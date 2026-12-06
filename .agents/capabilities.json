@@ -29,6 +29,15 @@
       "cost": "Free."
     },
     {
+      "id": "submodules",
+      "scope": "baseline",
+      "required": true,
+      "probe": "submodules",
+      "purpose": "Provide the sources of the Git submodules the solution compiles (external/PeachPDF for BookProof.Print).",
+      "request": "Run `git submodule update --init --recursive` in the repository root; the checkout needs read access to the submodule repositories. The preflight never downloads them itself.",
+      "cost": "Free."
+    },
+    {
       "id": "build",
       "scope": "baseline",
       "required": true,

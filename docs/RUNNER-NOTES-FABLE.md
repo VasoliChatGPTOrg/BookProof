@@ -32,7 +32,22 @@ only if the remaining points ("Not done" in its section) are split into their ow
 | #599 Styles inventory | section below | Inventory reads valid stylesheet drafts; nested conditional rules at their own place with all conditions; navigation into drafts, refused for changed or invalid sources. | Draft-aware effect cascade, author vs user-named review, docked Styles surface, edits through style commands, capture approval. |
 | #580 TD-28 flaky GUI checks | section below | Cause per check traced to fixes already on main (`68a6a9d` TD-66/#520, `53233bf` #523); 16 loaded runs of each check, 0 failures. No code change. | Owner decision: close as fixed by those commits, or keep open for CI evidence over more builds. |
 | (no issue) Technical debt, epic #200 | `bafa4f0`, `1cbde2d`, `0a5f81f`, `d2a8207` | Four findings fixed without a `TD-NN` issue: one owner for synchronous text-change reactions; shared capture helpers, case-owned studio closing and a named draft step in GUI checks. | Owner may file TD issues after the fact and close them with these commits, or leave them as recorded here. |
+| #582 Preflight submodule | section below | Required `submodules` capability: a declared submodule that is absent or empty is reported with `git submodule update --init --recursive`, the build is reported blocked by it, nothing is downloaded. Four regression checks. | Nothing known; closable once CI passes. |
 | #439 Ink | `1d9c032`, `93bf7e9`, `be021e0` | Core model; drawing and erasing on Design blocks with pen, pencil, marker and eraser tools. | Ribbon placement, custom color and width, margin canvas, touch/stylus and tablet evidence, orphan list. |
+
+## 2026-12-06 — #582 Preflight detects an uninitialized submodule
+
+- `scripts/preflight.py`: `declared_submodules()` reads the paths from `.gitmodules` (no working git needed);
+  the `submodules` probe reports a path that is absent or empty as misconfigured, with the command to run. The
+  `build` probe depends on it, so a build is reported as blocked rather than attempted. The preflight runs no
+  fetching command.
+- `.agents/capabilities.json`: required baseline capability `submodules` with purpose, request and cost.
+- `tests/ci/test_preflight.py`: `SubmodulePreflightTests` runs a copy of the script in a scratch workspace
+  (absent directory, empty directory, initialized, no `.gitmodules`) and checks that the fake `git` was never
+  asked for anything but its version. The fake-toolchain helpers moved to a shared base class; the existing
+  assertions are unchanged.
+- Local evidence: `python3 -m unittest discover -s tests/ci` 93 tests OK; the real workspace reports
+  `submodules` working (`external/PeachPDF`).
 
 ## 2026-12-06 — Technical debt without an issue: text-change subscriptions and capture blocks
 

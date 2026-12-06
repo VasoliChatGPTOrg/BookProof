@@ -16,6 +16,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -33,6 +34,7 @@ BLOCKING = (MISCONFIGURED, UNAVAILABLE)
 DOCS_MCP_URL = 'https://docs-mcp.avaloniaui.net/mcp'
 PROBE_TIMEOUT_SECONDS = 20
 DEEP_TIMEOUT_SECONDS = 900
+SUBMODULE_COMMAND = 'git submodule update --init --recursive'
 
 
 def run(arguments, timeout=PROBE_TIMEOUT_SECONDS):
@@ -42,6 +44,14 @@ def run(arguments, timeout=PROBE_TIMEOUT_SECONDS):
         return result.returncode, result.stdout + result.stderr
     except (OSError, subprocess.TimeoutExpired) as error:
         return 1, str(error)
+
+
+def declared_submodules():
+    """The paths .gitmodules lists; read from the file so the answer does not depend on a working git."""
+    modules = ROOT / '.gitmodules'
+    if not modules.is_file():
+        return []
+    return re.findall(r'^\s*path\s*=\s*(\S+)\s*$', modules.read_text(encoding='utf-8'), re.MULTILINE)
 
 
 def last_line(output):
@@ -79,6 +89,14 @@ class Probes:
     def probe_gh(self):
         return self.tool('gh', '--version')
 
+    def probe_submodules(self):
+        """A declared submodule that was never initialized is an empty directory; the build needs its sources."""
+        declared = declared_submodules()
+        empty = [path for path in declared if not (ROOT / path).is_dir() or not any((ROOT / path).iterdir())]
+        if empty:
+            return MISCONFIGURED, f'Not initialized: {", ".join(empty)}. Run `{SUBMODULE_COMMAND}` in the repository root.'
+        return WORKING, ', '.join(declared) if declared else 'The repository declares no submodules.'
+
     def pinned_sdk(self):
         return json.loads((ROOT / 'global.json').read_text(encoding='utf-8'))['sdk']['version']
 
@@ -111,6 +129,9 @@ class Probes:
         sdk, detail = self.probe('dotnet-sdk')
         if sdk != WORKING:
             return UNAVAILABLE, 'Needs the pinned .NET SDK: ' + detail
+        sources, detail = self.probe('submodules')
+        if sources != WORKING:
+            return UNAVAILABLE, 'Needs the submodule sources: ' + detail
         if not self.deep:
             return UNVERIFIED, 'Not built in this run; pass --deep to restore and compile.'
         code, output = run([self.dotnet, 'build', str(ROOT / 'BookProof.slnx'), '-c', 'Release', '--nologo', '-v:q'], DEEP_TIMEOUT_SECONDS)
