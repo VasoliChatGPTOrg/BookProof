@@ -7,7 +7,7 @@ namespace Vipl.BookProof.Core;
 /// Renders CSL dates: localized and style-defined formats, date parts, seasons, eras, ranges that share their larger parts, and
 /// the year suffix that disambiguates works of one author and year.
 /// </summary>
-internal sealed class CslDates
+internal static class CslDates
 {
     private const string DefaultRangeDelimiter = "–";
     private const string YearPart = "year";
@@ -177,11 +177,11 @@ internal sealed class CslDates
     /// <summary>A sort key that orders dates chronologically, ranges by start and then end; a literal date sorts after dated ones.</summary>
     internal static string SortKey( CslDate date )
     {
-        const int YearOffset = 100_000;
+        const int yearOffset = 100_000;
         if ( date.Points.IsDefaultOrEmpty )
             return "~" + date.Literal;
         return string.Join( "/",
-            date.Points.Select( point => ( point.Year + YearOffset ).ToString( "000000", CultureInfo.InvariantCulture ) +
+            date.Points.Select( point => ( point.Year + yearOffset ).ToString( "000000", CultureInfo.InvariantCulture ) +
             point.Month.ToString( "00", CultureInfo.InvariantCulture ) + point.Day.ToString( "00", CultureInfo.InvariantCulture ) ) );
     }
 }

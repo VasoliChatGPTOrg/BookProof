@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Text.RegularExpressions;
 
 namespace Vipl.BookProof.Core;
@@ -80,14 +81,17 @@ public static partial class CssStyleOperations
     } ) );
 
     /// <summary>Whether an operation names real properties and safe values for its kind.</summary>
-    public static bool IsValid( CssStyleOperation operation ) => operation is not null && Enum.IsDefined( operation.Kind ) && operation.Property is not null
-        && operation.Value is not null && operation.Replacement is not null && IsPropertyName( operation.Property ) && operation.Kind switch
+    public static bool IsValid( CssStyleOperation? operation ) => operation is not null && Enum.IsDefined( operation.Kind ) && IsStated( operation.Property )
+        && IsStated( operation.Value ) && IsStated( operation.Replacement ) && IsPropertyName( operation.Property ) && operation.Kind switch
         {
             CssStyleOperationKind.Set => IsSafeValue( operation.Value ),
             CssStyleOperationKind.RenameProperty => IsPropertyName( operation.Replacement ) && !InlineStyle.SameProperty( operation.Property, operation.Replacement ),
             CssStyleOperationKind.ReplaceValue => IsSafeValue( operation.Value ) && IsSafeValue( operation.Replacement ),
             _ => true
         };
+
+    /// <summary>Whether a text of an operation is there at all; a rules file can leave one out, whatever the annotations promise.</summary>
+    private static bool IsStated( [ NotNullWhen( true ) ] string? text ) => text is not null;
 
     private static CssStyleOperation? Read( string piece )
     {

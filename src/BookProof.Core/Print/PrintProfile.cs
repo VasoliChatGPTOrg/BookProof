@@ -162,8 +162,7 @@ public static class PrintProfiles
     public static PrintProfile WithRules( PrintProfile profile, ImmutableArray<PrintTransformRule> rules )
     {
         if ( rules.IsDefault || rules.Length > MaximumRules
-            || rules.Any( rule => rule is null || !Enum.IsDefined( rule.Kind ) || rule.Match is null || rule.Replacement is null || rule.Match.Length > MaximumRuleTextLength
-                || rule.Replacement.Length > MaximumRuleTextLength ) )
+            || rules.Any( rule => rule is not { Match.Length: <= MaximumRuleTextLength, Replacement.Length: <= MaximumRuleTextLength } || !Enum.IsDefined( rule.Kind ) ) )
         {
             throw new InvalidDataException( ErrorText.ThePrintProfileRulesAreNotValid );
         }

@@ -80,7 +80,7 @@ internal sealed partial class GuiSuite
 
         // A Serbian word in Cyrillic takes the language of its element and is found in a dictionary written in Latin.
         var cyrillic = LookUp( "реч", serbian, Add );
-        Check( cyrillic is [ { Word: "реч", Language: "sr" }, { Dictionaries.Available.Length: 2 } ] && studio.Lexicon.Sources.Any( source => source.Path == serbian && source.Language == "sr" ),
+        Check( cyrillic is [ { Word: "реч", Language: "sr" }, { Dictionaries.Available.Length: 2 } ] && studio.Lexicon.Sources.Any( remembered => remembered.Path == serbian && remembered.Language == "sr" ),
             "The Serbian word did not carry its language to the look-up and its dictionary" );
         var transliterated = LexicalLookup.Find( cyrillic[ 1 ].Dictionaries.Available, cyrillic[ 1 ].Word, cyrillic[ 1 ].Language );
         Check( transliterated is { Status: LexicalLookupStatus.Found, Matches: [ { Kind: LexicalMatchKind.Transliterated, Entry.Headword: "reč", Dictionary.Name: "srpski" } ] },

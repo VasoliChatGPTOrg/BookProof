@@ -17,7 +17,6 @@ internal sealed partial class CoreSuite
         var book = await Book.LoadBytesAsync( "uzorak.epub", bytes );
         var snapshot = BookSnapshot.Capture( book );
         var a6 = PrintProfiles.Set( PrintProfiles.Create( "a6", "A6" ), "paper", PrintSettingValue.Of( "A6" ) );
-        var service = new BookPrintService();
 
         // Issue #522 (page model): the spine documents form one flow in reading order on the profile's trim, each starting a
         // new page, and every page reports its size in points and its lines with the source anchor they came from, including

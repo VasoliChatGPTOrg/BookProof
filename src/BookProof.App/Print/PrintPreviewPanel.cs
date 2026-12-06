@@ -408,7 +408,7 @@ internal sealed class PrintPreviewPanel : Border, IDisposable
                 image, StudioControls.Text( ( thumbnail.Unit + 1 ).ToString( System.Globalization.CultureInfo.CurrentCulture ), "muted" )
             }
         };
-        var attached = false;
+        bool attached;
 
         row.AttachedToVisualTree += ( _, _ ) =>
         {

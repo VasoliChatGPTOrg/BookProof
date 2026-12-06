@@ -172,7 +172,7 @@ internal sealed partial class GuiSuite
             return;
 
             EditableDesignParagraph Paragraph( string text ) => studio.EditorHost.GetVisualDescendants().OfType<EditableDesignParagraph>()
-                .Single( paragraph => paragraph.Tag is DocumentLocation { Side: BookSide.Revision, Path: path } && paragraph.Editor.Text?.Contains( text ) == true );
+                .Single( candidate => candidate.Tag is DocumentLocation { Side: BookSide.Revision, Path: path } && candidate.Editor.Text?.Contains( text ) == true );
 
             bool HasEmphasis( string text ) => presenter.TextLayout.TextLines.SelectMany( line => line.TextRuns ).OfType<ShapedTextRun>()
                 .Any( run => run.Text.Span.Contains( text, StringComparison.Ordinal ) && run.Properties.Typeface is { Weight: FontWeight.Bold, Style: FontStyle.Italic } );
