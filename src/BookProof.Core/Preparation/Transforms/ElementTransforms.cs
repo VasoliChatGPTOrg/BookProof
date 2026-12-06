@@ -35,6 +35,8 @@ public abstract class ElementTransformRuleSet<TRule>
 {
     public ImmutableArray<TRule> Rules { get; }
 
+    /// <param name="rules">The rules, run in the order listed.</param>
+    /// <param name="maximumLength">The text length that the refusal of a too long rule names.</param>
     /// <param name="tooLong">Whether a rule holds more text than a rules file keeps for its kind.</param>
     /// <exception cref="InvalidDataException">A rule has a missing, unusable or repeated id, an unusable name or scope, or holds too much text.</exception>
     private protected ElementTransformRuleSet( IEnumerable<TRule> rules, int maximumLength, Func<TRule, bool> tooLong )
@@ -145,6 +147,7 @@ internal sealed class ElementTransformRun<TRule, TFinding, TStep>
 
     internal ImmutableArray<TRule> Rules { get; }
 
+    /// <param name="rules">The rules of the set in order; only the enabled ones run.</param>
     /// <param name="problem">Why a rule cannot run, or null.</param>
     /// <param name="paths">The paths of the documents of the dry run.</param>
     /// <exception cref="BookOperationRefusedException">An enabled rule cannot run or lists a resource that is not given.</exception>
@@ -170,9 +173,10 @@ internal sealed class ElementTransformRun<TRule, TFinding, TStep>
         for ( var document = 0; document < sources.Length; document ++ )
         {
             ct.ThrowIfCancellationRequested();
-            if ( Rules.Any( rule => rule.Scope.Includes( sources[ document ].Path ) ) )
+            var source = sources[ document ];
+            if ( Rules.Any( rule => rule.Scope.Includes( source.Path ) ) )
             {
-                read( document, sources[ document ] );
+                read( document, source );
             }
         }
     }
