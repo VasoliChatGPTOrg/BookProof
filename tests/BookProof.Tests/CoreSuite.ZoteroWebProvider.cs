@@ -139,8 +139,6 @@ internal sealed partial class CoreSuite
 
         internal SteppedClock Clock { get; } = new();
 
-        internal string Key => key;
-
         internal HttpMessageInvoker Transport => field ??= new( Api );
 
         internal ZoteroWebProvider Provider => field ??= new( Transport, key, backoff, Clock );
@@ -218,7 +216,7 @@ internal sealed partial class CoreSuite
                 && await RefusedAsync<ArgumentOutOfRangeException>( () => provider.ItemsAsync( new( "user:7001", Start: ZoteroWebProvider.MaximumRecords ) ) )
                 && await RefusedAsync<ArgumentException>( () => provider.ItemsAsync( new( "elsewhere:1" ) ) ) && web.Api.Requests.Count == 0,
                 "An oversized, out-of-range or unknown page was requested" );
-            web.Api.Override = request => ZoteroAnswer( "[]", int.MaxValue );
+            web.Api.Override = _ => ZoteroAnswer( "[]", int.MaxValue );
             Check( ( await provider.ItemsAsync( new( "user:7001" ) ) ).Total == ZoteroWebProvider.MaximumRecords, "An implausible total was not capped" );
 
             using var other = new HttpMessageInvoker( new SimulatedZoteroWeb() );
@@ -265,7 +263,7 @@ internal sealed partial class CoreSuite
             using var revokedKey = new ZoteroWebFixture();
             var ( revoked, revokedApi ) = ( revokedKey.Provider, revokedKey.Api );
             Check( ( await revoked.CheckAsync() ).Status == ReferenceProviderStatus.Connected );
-            revokedApi.Override = request => ZoteroAnswer( "Forbidden", status: HttpStatusCode.Unauthorized );
+            revokedApi.Override = _ => ZoteroAnswer( "Forbidden", status: HttpStatusCode.Unauthorized );
             Check( await ProviderFailure( () => revoked.ItemsAsync( new( "user:7001" ) ) ) == ReferenceProviderStatus.Unauthorized, "A revoked key is not reported while reading" );
             var sent = revokedApi.Requests.Count;
             revokedApi.Override = null;
@@ -280,14 +278,14 @@ internal sealed partial class CoreSuite
             using var web = new ZoteroWebFixture();
             var ( provider, api, clock ) = ( web.Provider, web.Api, web.Clock );
             var overloaded = 1;
-            api.Override = request => overloaded -- > 0 ? WithRetryAfter( ZoteroAnswer( "Too many requests", status: HttpStatusCode.TooManyRequests ), 3 ) : null;
+            api.Override = _ => overloaded -- > 0 ? WithRetryAfter( ZoteroAnswer( "Too many requests", status: HttpStatusCode.TooManyRequests ), 3 ) : null;
             Check( ( await provider.ItemsAsync( new( "user:7001" ) ) ).Items.Length == ReferenceQuery.MaximumPage && clock.Waits.SequenceEqual( [ TimeSpan.FromSeconds( 3 ) ] ) && api.Requests.Count == 2,
                 "A 429 with Retry-After was not waited out and asked once more: " + string.Join( ", ", clock.Waits ) );
 
             // Without a named wait the policy's first wait doubles; after its retries the API counts as throttled.
             clock.Waits.Clear();
             api.Requests.Clear();
-            api.Override = request => ZoteroAnswer( "Service unavailable", status: HttpStatusCode.ServiceUnavailable );
+            api.Override = _ => ZoteroAnswer( "Service unavailable", status: HttpStatusCode.ServiceUnavailable );
             Check( await ProviderFailure( () => provider.ItemsAsync( new( "user:7001" ) ) ) == ReferenceProviderStatus.Throttled
                 && clock.Waits.SequenceEqual( [ ZoteroWebBackoff.Default.FirstWait, ZoteroWebBackoff.Default.FirstWait * 2 ] ) && api.Requests.Count == ZoteroWebBackoff.Default.MaximumRetries + 1,
                 "A lasting 503 was not retried within the policy: " + string.Join( ", ", clock.Waits ) );
@@ -296,7 +294,7 @@ internal sealed partial class CoreSuite
             clock.Waits.Clear();
             api.Requests.Clear();
             clock.Now += TimeSpan.FromMinutes( 1 );
-            api.Override = request => WithRetryAfter( ZoteroAnswer( "Too many requests", status: HttpStatusCode.TooManyRequests ), 600 );
+            api.Override = _ => WithRetryAfter( ZoteroAnswer( "Too many requests", status: HttpStatusCode.TooManyRequests ), 600 );
             Check( await ProviderFailure( () => provider.ItemsAsync( new( "user:7001" ) ) ) == ReferenceProviderStatus.Throttled && clock.Waits.Count == 0 && api.Requests.Count == 1,
                 "A long Retry-After was waited or retried" );
             api.Override = null;
@@ -312,7 +310,7 @@ internal sealed partial class CoreSuite
             Check( clock.Waits.SequenceEqual( [ TimeSpan.FromSeconds( 5 ) ] ), "The Backoff of the previous answer was not waited: " + string.Join( ", ", clock.Waits ) );
 
             using var strict = new ZoteroWebFixture( backoff: new( TimeSpan.FromSeconds( 1 ), 0, TimeSpan.FromSeconds( 1 ) ) );
-            strict.Api.Override = request => ZoteroAnswer( "Busy", status: HttpStatusCode.ServiceUnavailable );
+            strict.Api.Override = _ => ZoteroAnswer( "Busy", status: HttpStatusCode.ServiceUnavailable );
             Check( ( await strict.Provider.CheckAsync() ).Status == ReferenceProviderStatus.Throttled && strict.Api.Requests.Count == 1, "A policy without retries asked again" );
         } );
 
@@ -339,7 +337,7 @@ internal sealed partial class CoreSuite
             Check( citations.Items.Length == 2 && citations.Items.All( item => item.Key.Provider == "zotero" ), "Records read before going offline cannot be added to the project" );
 
             api.Offline = false;
-            api.Override = request => ZoteroAnswer( "Forbidden", status: HttpStatusCode.Forbidden );
+            api.Override = _ => ZoteroAnswer( "Forbidden", status: HttpStatusCode.Forbidden );
             var refused = await reader.ReadAsync( new( "user:7001" ) );
             Check( refused is { Offline: true, Status: ReferenceProviderStatus.Unauthorized } && refused.Page.Items.SequenceEqual( live.Page.Items ), "A refused key does not leave the records read earlier available" );
 
@@ -349,7 +347,7 @@ internal sealed partial class CoreSuite
             await cancelled.CancelAsync();
             Check( await RefusedAsync<OperationCanceledException>( () => fresh.ItemsAsync( new( "user:7001" ), cancelled.Token ) ), "A cancelled read was not cancelled" );
             freshClock.Frozen = true;
-            freshApi.Override = request => WithRetryAfter( ZoteroAnswer( "Too many requests", status: HttpStatusCode.TooManyRequests ), 2 );
+            freshApi.Override = _ => WithRetryAfter( ZoteroAnswer( "Too many requests", status: HttpStatusCode.TooManyRequests ), 2 );
             using var waiting = new CancellationTokenSource();
             var read = fresh.ItemsAsync( new( "user:7001" ), waiting.Token );
             for ( var spin = 0; spin < 200 && freshClock.Waits.Count == 0; spin ++ )
@@ -367,10 +365,10 @@ internal sealed partial class CoreSuite
         await Test( "A Zotero item read from the web API is the desktop provider's record for the same library and key, and never merges with another library or an imported file",
             async () =>
         {
-            using var desktopTransport = new HttpMessageInvoker( new ScriptedTransport( request => ZoteroAnswer( ZoteroItemsPage, 4 ) ) );
+            using var desktopTransport = new HttpMessageInvoker( new ScriptedTransport( _ => ZoteroAnswer( ZoteroItemsPage, 4 ) ) );
             var desktop = await new ZoteroLocalProvider( desktopTransport ).ItemsAsync( new( "user:7001" ) );
             using var fixture = new ZoteroWebFixture();
-            fixture.Api.Override = request => ZoteroAnswer( ZoteroItemsPage, 4 );
+            fixture.Api.Override = _ => ZoteroAnswer( ZoteroItemsPage, 4 );
             var web = await fixture.Provider.ItemsAsync( new( "user:7001" ) );
             Check( web.Items.SequenceEqual( desktop.Items ) && web.Items[ 0 ].Key == new BibliographicKey( "zotero", "user:7001", "KANT1781" ), "The web API and the desktop name the same items differently" );
 
