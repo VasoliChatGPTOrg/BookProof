@@ -377,7 +377,7 @@ internal sealed partial class CoreSuite
         {
             try
             {
-                XDocument.Parse( text );
+                _ = XDocument.Parse( text );
             }
             catch ( System.Xml.XmlException error )
             {
