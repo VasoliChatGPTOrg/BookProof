@@ -20,18 +20,24 @@ public static class HtmlTransformPipeline
     /// <summary>The attribute by which an NCX navigation point or page target names its place in a content document.</summary>
     private const string NcxTargetAttribute = "src";
 
+    /// <param name="rules">The rules, run in the order listed.</param>
     /// <param name="documents">The XHTML content documents of the book, each under its own path; links in all of them are honoured.</param>
     /// <param name="references">
     /// Sources that are never changed but whose references are honoured (#586): the book's NCX files and content
     /// documents the rules do not run over, each under its own path. An id one of them points to is protected like
     /// the target of a link in a given document.
     /// </param>
+    /// <param name="ct">Cancels the dry run.</param>
     /// <exception cref="BookOperationRefusedException">An enabled rule cannot run, lists a resource that is not given or selects too many elements.</exception>
     /// <exception cref="InvalidDataException">A source in a rule's scope is not well-formed XML.</exception>
     public static HtmlTransformPreview Preview( HtmlTransformRuleSet rules, IReadOnlyList<TransformSource> documents, IReadOnlyList<TransformSource>? references = null, CancellationToken ct = default )
         => Run( rules, documents, references, null, ct );
 
+    /// <param name="rules">As for <see cref="Preview"/>.</param>
+    /// <param name="documents">As for <see cref="Preview"/>.</param>
+    /// <param name="references">As for <see cref="Preview"/>.</param>
     /// <param name="owner">The session whose revision the documents come from; only it may apply the preview.</param>
+    /// <param name="ct">Cancels the dry run.</param>
     internal static HtmlTransformPreview Run( HtmlTransformRuleSet rules, IReadOnlyList<TransformSource> documents, IReadOnlyList<TransformSource>? references, EditingSession? owner, CancellationToken ct )
     {
         ArgumentNullException.ThrowIfNull( rules );
