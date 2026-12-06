@@ -85,9 +85,9 @@ public sealed class BookSnapshot
                 if ( path == EpubFormat.MimetypePath )
                     continue;
                 var entry = archive.CreateEntry( path, CompressionLevel.Optimal );
-                var stream = entry.Open();
-                await using var stream1 = stream.ConfigureAwait(false);
-                await stream.WriteAsync( bytes.AsMemory(), ct ).ConfigureAwait(false);
+                var entryStream = entry.Open();
+                await using var entryStreamScope = entryStream.ConfigureAwait(false);
+                await entryStream.WriteAsync( bytes.AsMemory(), ct ).ConfigureAwait(false);
             }
         }
         return memory.ToArray();

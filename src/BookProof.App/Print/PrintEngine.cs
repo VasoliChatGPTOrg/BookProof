@@ -12,7 +12,7 @@ internal static class PrintEngine
     /// <exception cref="OperationCanceledException">The token was canceled.</exception>
     internal static async Task<PrintArtifacts> RenderAsync( BookSnapshot book, PrintProfile profile, CancellationToken cancellationToken )
     {
-        var output = await new BookPrintService().RenderAsync( book, profile, cancellationToken ).ConfigureAwait( false );
+        var output = await BookPrintService.RenderAsync( book, profile, cancellationToken ).ConfigureAwait( false );
         var imposed = await PrintImposer.ImposeAsync( output, profile, cancellationToken ).ConfigureAwait( false );
         var pages = output.Layout.Pages;
         return new( output.Pdf,

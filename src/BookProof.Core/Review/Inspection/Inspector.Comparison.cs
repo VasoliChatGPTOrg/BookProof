@@ -184,6 +184,6 @@ public static partial class Inspector
     [ GeneratedRegex( @"\s+" ) ]
     private static partial Regex ExcerptWhitespace();
 
-    private static string Clip( string value ) => ExcerptWhitespace().Replace( value, " " ).Trim() is { Length: > MaximumInspectionExcerpt } t
+    private static string Clip( string value ) => ExcerptWhitespace().Replace( value, " " ).Trim() is var t && t.Length > MaximumInspectionExcerpt
         ? t[ .. MaximumInspectionExcerpt ] + "…" : t;
 }

@@ -179,7 +179,7 @@ internal sealed partial class CoreSuite
 
     /// <summary>The print of a book on A6 paper with the profile's other settings.</summary>
     private static Task<PrintOutput> PrintOnA6( Book source, PrintProfile profile ) =>
-        new BookPrintService().RenderAsync( BookSnapshot.Capture( source ), PrintProfiles.Set( profile, "paper", PrintSettingValue.Of( "A6" ) ) );
+        BookPrintService.RenderAsync( BookSnapshot.Capture( source ), PrintProfiles.Set( profile, "paper", PrintSettingValue.Of( "A6" ) ) );
 
     /// <summary>The print of a book on A6 paper with one stated line height and no space between paragraphs, so that lines can be counted and measured.</summary>
     private static Task<PrintOutput> PrintLinesOnA6( Book source, ( string Key, object Value ) lineHeight, ( string Key, object Value )[] settings ) =>
