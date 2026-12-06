@@ -326,11 +326,7 @@ internal sealed partial class GuiSuite
                 }
             }
 
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
-            {
-                Directory.CreateDirectory( captures );
-                studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "selected-change-navigation.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
-            }
+            SaveCapture( studio, "selected-change-navigation.png" );
             studio.CloseTestSession();
         } );
         Test( "Selected change retains pending revision drafts and locates committed footnotes independently",
@@ -527,11 +523,7 @@ internal sealed partial class GuiSuite
             var view = code.TextArea.TextView;
             var caret = view.TranslatePoint( view.GetVisualPosition( code.TextArea.Caret.Position, AvaloniaEdit.Rendering.VisualYPosition.LineMiddle ) - view.ScrollOffset, outer )!.Value;
             Check( caret.X >= 0 && caret.X <= outer.Bounds.Width && caret.Y >= 0 && caret.Y <= outer.Bounds.Height, "The mapped source caret is clipped outside its viewport" );
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
-            {
-                Directory.CreateDirectory( captures );
-                studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "linked-element-selection.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
-            }
+            SaveCapture( studio, "linked-element-selection.png" );
 
             Check( studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Selection?.Direction == SelectionDirection.Backward && Find<TextBlock>( studio, "StudioParagraphTag" ).Text == "p" );
             Check( !studio.Session.HasDrafts && studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).ActiveSubview == EditorView.Design );

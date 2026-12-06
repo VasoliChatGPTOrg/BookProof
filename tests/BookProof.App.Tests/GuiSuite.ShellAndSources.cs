@@ -177,10 +177,9 @@ internal sealed partial class GuiSuite
                         Check( label.Bounds.Width <= tree.Bounds.Width && label.TextTrimming == Avalonia.Media.TextTrimming.CharacterEllipsis && ToolTip.GetTip( node )!.ToString()!.Contains( path ) );
                     }
                     Check( buffer.Draft == draft && Preserved( book, baseline ) );
-                    if ( width == 1480 && Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
+                    if ( width == 1480 )
                     {
-                        Directory.CreateDirectory( captures );
-                        studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "long-chrome-" + theme + ".png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
+                        SaveCapture( studio, "long-chrome-" + theme + ".png" );
                     }
                 }
             }

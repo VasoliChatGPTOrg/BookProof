@@ -443,12 +443,7 @@ internal sealed partial class GuiSuite
             Pump( studio.RefreshLiveAsync() );
             Check( studio.Commands[ "export" ].All( c => c.IsEnabled && c.Classes.Contains( "studio-file-error" ) && Avalonia.Automation.AutomationProperties.GetName( c ) == "Retry export" ) );
             Check( studio.Commands[ "export" ].All( c => Avalonia.Automation.AutomationProperties.GetHelpText( c )?.Contains( "Export target is unavailable" ) == true ) );
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
-            {
-                Directory.CreateDirectory( captures );
-                studio.UpdateLayout();
-                studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "file-command-error.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
-            }
+            SaveLaidOutCapture( studio, "file-command-error.png" );
             studio.Files.WriteRevision = null;
             Pump( studio.ExportRevisionToAsync( path ) );
             Check( studio.Commands[ "export" ].All( c => !c.Classes.Contains( "studio-file-error" ) && Avalonia.Automation.AutomationProperties.GetName( c ) == "Export EPUB" ) );
@@ -504,12 +499,7 @@ internal sealed partial class GuiSuite
             tree.SelectedItem = TreeNodes( tree ).Single( n => n.Tag is DocumentLocation { Path: "invalid.css", SourceOffset: null } );
             Dispatcher.UIThread.RunJobs();
             Check( studio.GlobalStatus.Text!.StartsWith( "Could not open resource:", StringComparison.Ordinal ) && studio.State.ActivePath == "book.xhtml" && buffer.Draft == draft && !studio.Session.Buffers.Any( b => b.Path == "invalid.css" ) );
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
-            {
-                Directory.CreateDirectory( captures );
-                studio.UpdateLayout();
-                studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "resource-explorer.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
-            }
+            SaveLaidOutCapture( studio, "resource-explorer.png" );
             studio.CloseTestSession();
         } );
 

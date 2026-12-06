@@ -53,16 +53,6 @@ internal sealed partial class GuiSuite
         Pump( currentTask );
     }
 
-    /// <summary>Saves the rendered workspace for a visual check when a capture folder is named.</summary>
-    private static void SaveCapture( StudioWindow studio, string name )
-    {
-        var folder = Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" );
-        if ( string.IsNullOrEmpty( folder ) )
-            return;
-        Directory.CreateDirectory( folder );
-        studio.CaptureRenderedFrame()?.Save( Path.Combine( folder, name ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
-    }
-
     private static ScrollViewer DesignScrollOf( StudioWindow studio, BookSide side ) => studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>()
         .Single( flow => flow.GetVisualDescendants().OfType<Control>().Any( control => control.Tag is DocumentLocation location && location.Side == side ) )
         .GetVisualAncestors()

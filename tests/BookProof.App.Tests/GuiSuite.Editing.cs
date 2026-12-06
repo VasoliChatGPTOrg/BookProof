@@ -38,12 +38,7 @@ internal sealed partial class GuiSuite
             Check( typography.SelectedItem is ViewChoice<DocumentTypography> { Value: DocumentTypography.Book } );
             Check( font.SelectedItem is ViewChoice<ReadingFont> { Value: ReadingFont.Book } );
             Check( paper.Width == 960 && paper.Left == 40 && !paper.FitToPane );
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
-            {
-                Directory.CreateDirectory( captures );
-                dialog.UpdateLayout();
-                dialog.CaptureRenderedFrame()?.Save( Path.Combine( captures, "document-view-preferences.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
-            }
+            SaveCapture( dialog, "document-view-preferences.png" );
             dialog.Close();
         } );
         // Issue #135 (FLOW-08): page size, margins, zoom and wrapping are view preferences of one source with a clear
@@ -221,11 +216,7 @@ internal sealed partial class GuiSuite
             Check( image.Region == region && Math.Abs( image.RegionBounds.Y - image.Bounds.Height * .3 ) < .01 );
             Execute( studio, "pdf-fit" );
             studio.UpdateLayout();
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
-            {
-                Directory.CreateDirectory( captures );
-                studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "pdf-reference-rectangle.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
-            }
+            SaveCapture( studio, "pdf-reference-rectangle.png" );
             Execute( studio, "pdf-next" );
             Check( image.Region is null );
             Execute( studio, "pdf-previous" );

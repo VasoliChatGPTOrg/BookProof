@@ -340,7 +340,22 @@ internal sealed partial class GuiSuite
     private static EditableDesignParagraph DesignParagraphWithId( StudioWindow studio, string id ) =>
         studio.EditorHost.GetVisualDescendants().OfType<EditableDesignParagraph>().Single( item => item.Tag is DocumentLocation location && location.ElementId == id );
 
-    /// <summary>Saves the window as rendered when a capture directory is configured; otherwise does nothing.</summary>
+    /// <summary>
+    /// Saves the workspace as it is rendered now, without a layout pass of its own, when a capture directory is
+    /// configured; otherwise does nothing. The checks that follow see the window exactly as without the capture.
+    /// </summary>
+    private static void SaveCapture( StudioWindow studio, string file )
+    {
+        if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is not { Length: > 0 } captures )
+            return;
+        Directory.CreateDirectory( captures );
+        studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, file ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
+    }
+
+    /// <summary>Saves the workspace after a layout pass when a capture directory is configured; otherwise does nothing.</summary>
+    private static void SaveLaidOutCapture( StudioWindow studio, string file ) => SaveCapture( ( Window ) studio, file );
+
+    /// <summary>Saves the window after a layout pass when a capture directory is configured; otherwise does nothing.</summary>
     private static void SaveCapture( Window window, string file )
     {
         if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is not { Length: > 0 } captures )

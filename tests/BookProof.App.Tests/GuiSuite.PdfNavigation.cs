@@ -66,11 +66,7 @@ internal sealed partial class GuiSuite
             PumpPosition( studio );
             Check( !studio.PositionStatus.Text!.Contains( "Editor sheet" ) );
             Check( studio.Session.Project.PdfPage == 2 && !studio.Session.HasDrafts );
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
-            {
-                Directory.CreateDirectory( captures );
-                studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "source-position-numbering.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
-            }
+            SaveCapture( studio, "source-position-numbering.png" );
             studio.CloseTestSession();
         } );
         Test( "Position status uses calibrated roman labels and refuses ambiguous or missing inverse pages",
@@ -577,11 +573,7 @@ internal sealed partial class GuiSuite
             ResizeStudio( studio, 980 );
             Check( columns.ColumnDefinitions.Where( ( _, i ) => i % 2 == 0 ).All( c => c.ActualWidth >= 179 ) && !studio.LeftHost.IsVisible );
             Check( buffer.Modified && buffer.Draft == draft && source.SelectionLength == 7 && pdf.SequenceEqual( studio.Session.Project.PdfContent ) && original.SequenceEqual( studio.Session.Project.Before.OriginalContent ) );
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
-            {
-                Directory.CreateDirectory( captures );
-                studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "resizable-three-source-columns.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
-            }
+            SaveCapture( studio, "resizable-three-source-columns.png" );
             studio.CloseTestSession();
         } );
         Test( "Source column layouts remain independent through mode changes project reopen and explicit panel hiding",

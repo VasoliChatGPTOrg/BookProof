@@ -211,11 +211,7 @@ internal sealed partial class GuiSuite
                 studio.InvalidateVisual();
                 Dispatcher.UIThread.RunJobs();
                 studio.UpdateLayout();
-                if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
-                {
-                    Directory.CreateDirectory( captures );
-                    studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "document-states-" + theme + ".png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
-                }
+                SaveCapture( studio, "document-states-" + theme + ".png" );
             }
             studio.CloseTestSession();
         } );
@@ -482,11 +478,7 @@ internal sealed partial class GuiSuite
                     Check( role.IsEffectivelyVisible && role.Bounds.Width + 0.5 >= NaturalTextWidth( role ) && role.Bounds.Height > 10, $"The {role.Text} role was clipped at minimum width" );
                 }
 
-                if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
-                {
-                    Directory.CreateDirectory( captures );
-                    studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "source-identities-" + theme + ".png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
-                }
+                SaveCapture( studio, "source-identities-" + theme + ".png" );
             }
             Check( buffer.Draft == draft && buffer.Modified && Preserved( original, baseline ) && studio.Session.Project.PdfContent.SequenceEqual( bytes ) );
             studio.CloseTestSession();

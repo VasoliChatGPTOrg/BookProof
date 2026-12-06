@@ -151,12 +151,7 @@ internal sealed partial class GuiSuite
             Check( scope.Text!.Contains( "Drafts not validated" ) && scope.Text.Contains( "1 invalid" ) && summary.Text!.StartsWith( "Drafts not validated", StringComparison.Ordinal ) && scope.Classes.Contains( "studio-validation-stale" ) );
             Execute( studio, "validation" );
             Check( scope.Text!.Contains( "Drafts not validated" ) && buffer.Draft == "<html><broken>" );
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
-            {
-                Directory.CreateDirectory( captures );
-                studio.UpdateLayout();
-                studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "validation-pending-draft.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
-            }
+            SaveLaidOutCapture( studio, "validation-pending-draft.png" );
             studio.Session.UpdateDraft( buffer, valid.Replace( "</body>", "<p id='duplicate'>One</p><p id='duplicate'>Two</p></body>" ) );
             Check( scope.Text!.Contains( "Drafts not validated" ) && !scope.Text.Contains( "1 invalid" ) );
             Execute( studio, "apply-drafts" );
@@ -583,12 +578,7 @@ internal sealed partial class GuiSuite
             Check( original.Resources[ "second.xhtml" ].SequenceEqual( NavigationBook().Resources[ "second.xhtml" ] ) );
             studio.UpdateLayout();
             Check( results.Bounds.Height >= 64, "The Find result list is not tall enough to read its rows" );
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
-            {
-                Directory.CreateDirectory( captures );
-                studio.UpdateLayout();
-                studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "find-source-scopes.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
-            }
+            SaveLaidOutCapture( studio, "find-source-scopes.png" );
             studio.CloseTestSession();
         } );
         Test( "Find Changes scope uses committed excerpts and the visible review filter",
@@ -798,11 +788,7 @@ internal sealed partial class GuiSuite
             Check( studio.State.PdfView.Zoom == 2 && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom == 1.5 && studio.Session.Project.PdfPage == page );
             Check( Math.Abs( viewport.Offset.Y - 400 ) < 3, $"Project reopen lost the saved physical PDF viewport: {viewport.Offset}" );
             Check( originalBytes.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && revisionBytes.All( r => studio.Session.Project.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && studio.Session.Project.PdfContent.SequenceEqual( pdfBytes ) );
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
-            {
-                Directory.CreateDirectory( captures );
-                studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "three-source-view-continuity.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
-            }
+            SaveCapture( studio, "three-source-view-continuity.png" );
             studio.CloseTestSession();
         } );
         Test( "View continuity enters Edit on the revision when the original was active",

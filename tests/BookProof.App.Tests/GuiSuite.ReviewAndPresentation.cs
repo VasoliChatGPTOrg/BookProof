@@ -217,11 +217,7 @@ internal sealed partial class GuiSuite
             split = studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( g => g.Classes.Contains( "studio-linked-split" ) );
             Check( studio.State.Editor == EditorView.Split && Math.Abs( split.ColumnDefinitions[ 0 ].ActualWidth / ( split.ColumnDefinitions[ 0 ].ActualWidth + split.ColumnDefinitions[ 2 ].ActualWidth ) - .64 ) < .01 );
             Check( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Text.Contains( "Source in Split" ) );
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
-            {
-                Directory.CreateDirectory( captures );
-                studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "linked-split.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
-            }
+            SaveCapture( studio, "linked-split.png" );
             Pump( studio.LoadBookAsync( BookSide.Original, Sample( "revision.epub" ) ) );
             Execute( studio, "view-split" );
             studio.UpdateLayout();
@@ -289,11 +285,7 @@ internal sealed partial class GuiSuite
             Check( !studio.LeftHost.IsVisible && !studio.InspectorHost.IsVisible && sources.ColumnDefinitions.Count == 5 );
             Check( new[] { 0, 2, 4 }.All( i => sources.ColumnDefinitions[ i ].ActualWidth > 300 ) );
             Check( studio.Session.Project.PdfContent.SequenceEqual( pdf ) && !studio.Session.HasDrafts );
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
-            {
-                Directory.CreateDirectory( captures );
-                studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "narrow-three-way.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
-            }
+            SaveCapture( studio, "narrow-three-way.png" );
             studio.CloseTestSession();
         } );
 
@@ -376,12 +368,7 @@ internal sealed partial class GuiSuite
         {
             var studio = StartupDemo();
             Check( studio.LivePdfCount > 0 );
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } compareCaptures )
-            {
-                Directory.CreateDirectory( compareCaptures );
-                studio.UpdateLayout();
-                studio.CaptureRenderedFrame()?.Save( Path.Combine( compareCaptures, "live-compare.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
-            }
+            SaveLaidOutCapture( studio, "live-compare.png" );
             var pdf = studio.Session.Project.PdfContent;
             Execute( studio, "three-way" );
             studio.UpdateLayout();
@@ -389,11 +376,7 @@ internal sealed partial class GuiSuite
             Check( studio.EditorHost.GetVisualDescendants().OfType<Image>().Any( i => i.Source is not null && i.Bounds.Width > 100 ) );
             var headers = studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Select( t => t.Text ).ToArray();
             Check( headers.Contains( "ORIGINAL PDF" ) && headers.Contains( studio.Session.Project.Before!.IsEpub ? UiText.OriginalEpubSourceHeader : UiText.OriginalOcrSourceHeader ) && headers.Contains( UiText.CurrentEpubSourceHeader ) );
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
-            {
-                Directory.CreateDirectory( captures );
-                studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "live-three-way.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
-            }
+            SaveCapture( studio, "live-three-way.png" );
             var currentPage = studio.Session.Project.PdfPage;
             ClickCommandButton( studio, "pdf-zoom-in" );
             Check( studio.Session.Project.PdfPage == currentPage && studio.Session.Project.PdfContent.SequenceEqual( pdf ) );
@@ -508,12 +491,7 @@ internal sealed partial class GuiSuite
             Find<TextBox>( dialog, "Style-color" ).Text = "#445566";
             Dispatcher.UIThread.RunJobs();
             Check( dialog.Candidate is not null );
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
-            {
-                Directory.CreateDirectory( captures );
-                dialog.UpdateLayout();
-                dialog.CaptureRenderedFrame()?.Save( Path.Combine( captures, "modify-style.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
-            }
+            SaveCapture( dialog, "modify-style.png" );
             var chosen = dialog.Candidate;
             dialog.Close();
             var studio = OpenRevision( Sample( "revision.epub" ) );
@@ -614,12 +592,7 @@ internal sealed partial class GuiSuite
             Check( Find<TextBlock>( studio, "StudioParagraphTag" ).Text == "h2" );
             var styled = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().ElementAt( 1 );
             Check( styled.FontSize > 18 && styled.FontWeight == Avalonia.Media.FontWeight.Bold, "Design did not render the saved CSS style" );
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
-            {
-                Directory.CreateDirectory( captures );
-                studio.UpdateLayout();
-                studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "live-home.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
-            }
+            SaveLaidOutCapture( studio, "live-home.png" );
             Execute( studio, "view-code" );
             var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             editor.Focus();
@@ -654,18 +627,21 @@ internal sealed partial class GuiSuite
             var source = buffer.Draft;
             var dirty = studio.Session.Dirty;
             var canUndo = studio.Session.CanUndo;
+            void PaperShows( Avalonia.Media.Color paper, string text, string capture )
+            {
+                Check( ( ( Avalonia.Media.ISolidColorBrush ) studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().Single().Paper! ).Color == paper );
+                Check( ( ( Avalonia.Media.ISolidColorBrush ) studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().ElementAt( 1 ).Foreground! ).Color == Avalonia.Media.Color.Parse( text ) );
+                SaveCapture( studio, capture );
+            }
+
             Execute( studio, "theme-dark" );
             studio.UpdateLayout();
             Check( StudioThemes.IsDark( studio.ActualThemeVariant ) && studio.FindControl<TextBlock>( "StudioAppearanceStatus" ) is null );
-            Check( ( ( Avalonia.Media.ISolidColorBrush ) studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().Single().Paper! ).Color == Avalonia.Media.Colors.White );
-            Check( ( ( Avalonia.Media.ISolidColorBrush ) studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().ElementAt( 1 ).Foreground! ).Color == Avalonia.Media.Color.Parse( "#334455" ) );
-            Capture( "dark-light-paper.png" );
+            PaperShows( Avalonia.Media.Colors.White, "#334455", "dark-light-paper.png" );
             Execute( studio, "paper-theme" );
             studio.UpdateLayout();
             Check( studio.State.DarkPaper );
-            Check( ( ( Avalonia.Media.ISolidColorBrush ) studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().Single().Paper! ).Color == Avalonia.Media.Color.Parse( "#1F242C" ) );
-            Check( ( ( Avalonia.Media.ISolidColorBrush ) studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().ElementAt( 1 ).Foreground! ).Color == Avalonia.Media.Color.Parse( "#E4E8EF" ) );
-            Capture( "dark-dark-paper.png" );
+            PaperShows( Avalonia.Media.Color.Parse( "#1F242C" ), "#E4E8EF", "dark-dark-paper.png" );
             Execute( studio, "theme-light" );
             Check( studio.State.DarkPaper );
             Execute( studio, "paper-theme" );
@@ -674,13 +650,6 @@ internal sealed partial class GuiSuite
             Check( resources.All( p => studio.Session.Project.After.Resources[ p.Key ].SequenceEqual( p.Value ) ) && resources.Count == studio.Session.Project.After.Resources.Count );
             Check( studio.Session.Project.Before.OriginalContent.SequenceEqual( original ) && studio.Session.Project.PdfContent.SequenceEqual( pdf ) );
             studio.CloseTestSession();
-            void Capture( string name )
-            {
-                if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is not { Length: > 0 } captures )
-                    return;
-                Directory.CreateDirectory( captures );
-                studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, name ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
-            }
         } );
 
         // Introduced by 346ebd8c "Implement MODE-10 versioned project workspace persistence": a reopened project
@@ -757,11 +726,7 @@ internal sealed partial class GuiSuite
             Check( ( ( Avalonia.Media.ISolidColorBrush ) ruler.Ink! ).Color != lightInk, "Ruler ink must keep responding to Avalonia theme resources." );
             StudioAppearance.Show( appearance );
             Check( studio.State.ShowRuler && buffer.Modified && buffer.Draft == pending && studio.Session.Project.After.GetDocumentSource( buffer.Path ) == committed );
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
-            {
-                Directory.CreateDirectory( captures );
-                studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "optional-ruler.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
-            }
+            SaveCapture( studio, "optional-ruler.png" );
             Execute( studio, "view-code" );
             Check( studio.State.ShowRuler && !studio.EditorHost.GetVisualDescendants().OfType<DocumentRuler>().Any() && studio.Commands[ "ruler" ].All( c => !c.IsEnabled ) );
             Execute( studio, "view-split" );

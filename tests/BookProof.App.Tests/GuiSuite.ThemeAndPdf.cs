@@ -507,11 +507,7 @@ internal sealed partial class GuiSuite
                     studio.UpdateLayout();
                     Check( logo.Bounds.Width == size && logo.Bounds.Height == size && mark.Bounds.Width > 0 && mark.Bounds.Height > 0 );
                 }
-                if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
-                {
-                    Directory.CreateDirectory( captures );
-                    studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "brand-" + theme + ".png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
-                }
+                SaveCapture( studio, "brand-" + theme + ".png" );
             }
             Check( light != dark );
             studio.CloseTestSession();
