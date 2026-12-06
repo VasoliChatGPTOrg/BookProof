@@ -33,7 +33,21 @@ only if the remaining points ("Not done" in its section) are split into their ow
 | #580 TD-28 flaky GUI checks | section below | Cause per check traced to fixes already on main (`68a6a9d` TD-66/#520, `53233bf` #523); 16 loaded runs of each check, 0 failures. No code change. | Owner decision: close as fixed by those commits, or keep open for CI evidence over more builds. |
 | (no issue) Technical debt, epic #200 | `bafa4f0`, `1cbde2d`, `0a5f81f`, `d2a8207` | Four findings fixed without a `TD-NN` issue: one owner for synchronous text-change reactions; shared capture helpers, case-owned studio closing and a named draft step in GUI checks. | Owner may file TD issues after the fact and close them with these commits, or leave them as recorded here. |
 | #582 Preflight submodule | section below | Required `submodules` capability: a declared submodule that is absent or empty is reported with `git submodule update --init --recursive`, the build is reported blocked by it, nothing is downloaded. Four regression checks. | Nothing known; closable once CI passes. |
+| #558 TD-58 redundant code | `dce3373`, `8612319` | Slice: 98 unused using directives removed (50 src, 48 tests). | Every other inspection of the issue (static qualifiers, name qualifiers, parentheses, casts, default arguments, ...) needs Rider or `jb inspectcode`, which this workspace does not have. Keep open. |
 | #439 Ink | `1d9c032`, `93bf7e9`, `be021e0` | Core model; drawing and erasing on Design blocks with pen, pencil, marker and eraser tools. | Ribbon placement, custom color and width, margin canvas, touch/stylus and tablet evidence, orphan list. |
+
+## 2026-12-06 — #558 TD-58 slice: unused using directives; single-view build repair
+
+- `dce3373` (src, 50 directives) and `8612319` (tests, 48 directives): found with IDE0005 in a command-line
+  build (`EnforceCodeStyleInBuild`, documentation mode on, severity raised in a temporary, uncommitted
+  `.editorconfig` change). Application syntax tokens 933067 -> 932719, test tokens 552888 -> 552562.
+  `HeadlessApplication.cs` keeps its directive because the single-view test project compiles that file.
+- `75640fd`: while checking the single-view build, `453ca20` (#440 online look-up, already pushed) turned out
+  not to compile there: it passed the studio as a `TopLevel`. `IExternalLinks.OpenAsync` now takes a `Visual`.
+  The CI single-view and mobile jobs for `453ca20`..`2563687` were most likely red for this reason; not
+  checked on GitHub.
+- Local evidence: solution and `tests/BookProof.SingleView.Tests` build with 0 warnings; Core suite 604 passed;
+  `tests/ci` 93 OK; GUI filter "ictionar" 10 passed.
 
 ## 2026-12-06 — #582 Preflight detects an uninitialized submodule
 
@@ -424,3 +438,6 @@ Open points:
 - 2026-12-06, commit `453ca20` (#440 online look-up): complete run, 689 GUI checks passed, 0 failed.
 - 2026-12-06, commit `5ab1c3a` (#586 Core protection, #599 draft-aware inventory): complete run, 690 GUI checks
   passed, 0 failed; Core suite 604 passed.
+- 2026-12-06, tree of `d2a8207` (technical-debt test refactors `1cbde2d`, `0a5f81f`, `d2a8207` and `bafa4f0`): run not complete when the session stopped,
+  534 GUI checks passed, 0 failed at the time of writing. Later commits (`a896798`, `75640fd`, `dce3373`,
+  `8612319`) have no full GUI run; only the filters named in their sections.
