@@ -63,6 +63,7 @@ internal sealed class PrintStyles( PrintStylePolicy policy, PrintExtraCss printO
     }
 
     /// <summary>A stylesheet as the print uses it.</summary>
+    /// <param name="css">The stylesheet's text as the book holds it.</param>
     /// <param name="origin">The book path of the stylesheet, or of the document whose style element holds it.</param>
     internal string Stylesheet( string css, string origin )
     {
