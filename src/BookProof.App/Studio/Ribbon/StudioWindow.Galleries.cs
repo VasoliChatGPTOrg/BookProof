@@ -394,7 +394,7 @@ public sealed partial class StudioWindow
             {
                 if ( Views[ BookSide.Revision ].DesignFlow is { } flow )
                 {
-                    var brushes = colors.Select( color => ( IBrush ) Brush.Parse( color ) ).ToArray();
+                    var brushes = colors.Select( color => Brush.Parse( color ) ).ToArray();
                     PreviewValue( flow, DocumentFlowPanel.PaperProperty, brushes[ 0 ] );
                     PreviewValue( flow, DocumentFlowPanel.ChangeAccentProperty, brushes[ 3 ] );
                     foreach ( var ( element, text ) in Views[ BookSide.Revision ].VisibleDesignText() )
