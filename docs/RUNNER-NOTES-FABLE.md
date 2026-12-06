@@ -26,7 +26,7 @@ only if the remaining points ("Not done" in its section) are split into their ow
 | --- | --- | --- | --- |
 | #463 Structure surface | `2c2a4b0`, `ed19c85` | Read-only overview of linked contents, spine and manifest; spine move checked against it. | Editing operations from the overview, a docked pane. |
 | #471 Regression | `266c131` | Command matrix, its CI ratchet, the refused-command check. | Most of the audit. |
-| #440 Dictionary | `08b2af5`, `5933ff5` | StarDict reader, language-aware look-up, look-up command with dialog and imported dictionaries. | Reading popup, ribbon/context-menu placement, online look-up. |
+| #440 Dictionary | `08b2af5`, `5933ff5`, third slice below | StarDict reader, language-aware look-up, look-up command with dialog and imported dictionaries. | Reading popup, online look-up. |
 | #467 Research layout | `8c60a4f`, second slice below | Read-only Used sources overview with citing places, search of the records, origin and identifiers of the chosen record. | Docked Research pane, exact text selection, online catalog. |
 | #439 Ink | `1d9c032`, `93bf7e9`, `be021e0` | Core model; drawing and erasing on Design blocks with pen, pencil, marker and eraser tools. | Ribbon placement, custom color and width, margin canvas, touch/stylus and tablet evidence, orphan list. |
 
@@ -177,6 +177,13 @@ State: implemented and verified locally; **not closed** (no CI run; the points a
   unreadable dictionary after restart, remove keeps files, no change to session, draft or book. Capture
   `dictionary-lookup-dialog.png` inspected: both lists readable, nothing clipped.
 - Also run: Core suite 601 passed; `check_clones.py` exit 0; `tests/ci` 89 OK; command matrix regenerated.
+
+### #440 third slice — ribbon and context-menu placement (2026-12-06)
+
+- `dictionary-lookup` is the first entry of the Review ribbon's Dictionaries menu and an entry of the Design text
+  menu beside the language command, so the clicked word is looked up without the command search.
+- Local evidence: GUI filter "Design text menu" 1 passed (the #367 check now also requires the look-up entry);
+  clones 0. Not done: Reading popup, online look-up.
 
 ## 2026-12-05 — #471 Command matrix and the refused-command invariant
 

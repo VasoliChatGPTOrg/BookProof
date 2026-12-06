@@ -10,7 +10,7 @@ internal sealed partial class GuiSuite
     private static partial Regex BoldPlainText();
 
     // Issue #367: the Design text menu offers the ribbon's own commands for the clicked target, including table actions
-    // only inside a table.
+    // only inside a table. Issue #440 ("ribbon/context-menu placement"): looking the clicked word up is one of them.
     private void DesignTextContextMenu() => Test( "The Design text menu offers the ribbon's own commands for the clicked target and hides table actions outside a table",
         () =>
     {
@@ -33,7 +33,7 @@ internal sealed partial class GuiSuite
 
         // A paragraph offers text, paragraph, style, language, link, note and source commands under the ribbon's own names.
         var plain = MenuAt( "plain" );
-        string[] general = [ "bold", "italic", "underline", "clear-formatting", "element-language", "insert-link", "insert-footnote", "view-code" ];
+        string[] general = [ "bold", "italic", "underline", "clear-formatting", "element-language", "dictionary-lookup", "insert-link", "insert-footnote", "view-code" ];
         Check( general.All( command => Entry( plain, command ) is { IsVisible: true, IsEnabled: true } item && Equals( item.Header, Title( command ) ) ), "A general command is missing, disabled or renamed in the paragraph's menu" );
         Check( Entry( plain, "bold" ).InputGesture is { } gesture && gesture.Key == StudioCommandCatalog.Definitions.Single( definition => definition.Id == "bold" ).Shortcut!.Key, "Bold does not show the ribbon's shortcut" );
         Check( Group( plain, UiText.Paragraph ).IsVisible && Entry( Group( plain, UiText.Paragraph ), "paragraph-properties" ).IsEnabled && Group( plain, UiText.Styles ).IsVisible
