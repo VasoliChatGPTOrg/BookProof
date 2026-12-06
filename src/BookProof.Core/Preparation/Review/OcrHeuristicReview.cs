@@ -20,7 +20,7 @@ public static class OcrHeuristicReview
         var result = Analyze( input, options, ct );
         var documents = input.Documents.Select( document => new PreparationDocument( document.Path, document.Source ) );
         var proposed = result.Proposals.Select( proposal => ( proposal.Path, Edits( proposal ), proposal ) );
-        var unreadable = result.UnreadableDocuments.Select( path => new PreparationNote( path, 0, "", ErrorText.HeuristicDocumentUnreadable ) );
+        var unreadable = result.UnreadableDocuments.Select( path => new PreparationNote( path, "", ErrorText.HeuristicDocumentUnreadable ) );
         return PreparationPreview<OcrHeuristicOptions, HeuristicProposal>.Create( owner, options, documents, proposed, unreadable );
     }
 

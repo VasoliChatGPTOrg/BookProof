@@ -13,8 +13,8 @@ public sealed record TextTransformFinding( int Number, string RuleId, string Pat
     public bool DerivedOnly => Original is null;
 }
 
-/// <summary>One resource the enabled rules change: its source before the first rule and after the last, and its change count.</summary>
-public sealed record TextTransformResource( string Path, string Before, string After, int Changes );
+/// <summary>One resource the enabled rules change: its source before the first rule and after the last.</summary>
+public sealed record TextTransformResource( string Path, string Before, string After );
 
 /// <summary>What one enabled rule did: its non-empty matches, the changes among them and the empty matches it skipped.</summary>
 public sealed record TextTransformRuleSummary( string RuleId, string Name, int Matches, int Changes, int EmptyMatches );

@@ -144,7 +144,6 @@ public static class HtmlTransformPipeline
                         changes.Rules[ rule ].Id,
                         source.Path,
                         Label( element ),
-                        element.Start,
                         operation.Kind,
                         before,
                         changed.Edit.Open(),

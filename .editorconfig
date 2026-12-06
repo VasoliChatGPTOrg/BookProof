@@ -170,3 +170,18 @@ resharper_dispose_on_using_variable_highlighting = none
 # such as doc-pagebreak, are a vocabulary the HTML inspection does not know, so it cannot resolve those values.
 [samples/**]
 resharper_html_attribute_value_not_resolved_highlighting = none
+
+# Level and Kind are read by the record's value equality, which compares owner sets: the same value on another
+# wrapper, or as another kind of owner, stays a different owner. No code names them, so the inspection sees no reader.
+[src/BookProof.Core/Rendering/Projection/SourceOwnerParts.cs]
+resharper_not_accessed_positional_property_global_highlighting = none
+
+# C# accepts a named attribute argument only for a property with both accessors, and StyledPropertyGenerator reads
+# DefaultMember from the attribute's syntax at build time, so nothing calls its getter at run time.
+[src/BookProof.App/Infrastructure/StyledPropertyAttribute.cs]
+resharper_unused_auto_property_accessor_global_highlighting = none
+
+# The navigators of an XPathDocument implement IXmlLineInfo through an internal framework type the inspection cannot
+# see, so it finds no type that is both an XPathNavigator and an IXmlLineInfo.
+[src/BookProof.Core/Preparation/Structure/StructureDocument.cs]
+resharper_suspicious_type_conversion_global_highlighting = none

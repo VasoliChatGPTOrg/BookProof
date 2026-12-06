@@ -15,7 +15,6 @@ public sealed record CslName
     public string? NonDroppingParticle { get; init; }
     public string? Suffix { get; init; }
     public bool CommaSuffix { get; init; }
-    public bool StaticOrdering { get; init; }
 
     internal bool IsEmpty => string.IsNullOrWhiteSpace( Literal ) && string.IsNullOrWhiteSpace( Family ) && string.IsNullOrWhiteSpace( Given );
 }
@@ -181,8 +180,7 @@ public sealed partial record CslItemData( string Id, string Type, ImmutableDicti
             DroppingParticle = JsonFields.Text( name, "dropping-particle" ),
             NonDroppingParticle = particle,
             Suffix = JsonFields.Text( name, "suffix" ),
-            CommaSuffix = IsTrue( JsonFields.Property( name, "comma-suffix" ) ),
-            StaticOrdering = IsTrue( JsonFields.Property( name, "static-ordering" ) )
+            CommaSuffix = IsTrue( JsonFields.Property( name, "comma-suffix" ) )
         };
     }
 

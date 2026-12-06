@@ -8,7 +8,7 @@ namespace Vipl.BookProof.Core;
 /// <param name="BeforeChange">The range in <paramref name="Before"/> the change reads.</param>
 /// <param name="After">The same source as the accepted changes of its resource leave it.</param>
 /// <param name="AfterChange">The range in <paramref name="After"/> that replaces <paramref name="BeforeChange"/>; equal text while the change is rejected.</param>
-public sealed record TextTransformComparison( int Number, string Path, bool Accepted, string Before, SourceTextRange BeforeChange, string After, SourceTextRange AfterChange );
+public sealed record TextTransformComparison( string Path, bool Accepted, string Before, SourceTextRange BeforeChange, string After, SourceTextRange AfterChange );
 
 /// <summary>
 /// The changes of one preview a reviewer accepts. A selection always holds every earlier change an accepted change reads,
@@ -93,7 +93,7 @@ public sealed class TextTransformSelection : ITransformSelection<TextTransformSe
 
         var ( before, beforeChange ) = Excerpt( resource.Before, start, end, context );
         var ( shown, afterChange ) = Excerpt( after, start + shift, end + shift + growth, context );
-        return new( number, finding.Path, IsAccepted( number ), before, beforeChange, shown, afterChange );
+        return new( finding.Path, IsAccepted( number ), before, beforeChange, shown, afterChange );
     }
 
     private TextTransformSelection Walk( int number, bool accept, Func<TextTransformFinding, IEnumerable<int>> next ) =>

@@ -297,7 +297,7 @@ public static class TransformPipeline
                 positions[ document ] = resources.Count;
                 if ( counts[ document ] > 0 )
                 {
-                    resources.Add( new( _documents[ document ].Path, _documents[ document ].Source, _sources[ document ].Text, counts[ document ] ) );
+                    resources.Add( new( _documents[ document ].Path, _documents[ document ].Source, _sources[ document ].Text ) );
                 }
             }
 

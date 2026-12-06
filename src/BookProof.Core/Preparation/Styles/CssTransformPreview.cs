@@ -244,6 +244,6 @@ public sealed class CssTransformSelection : ITransformSelection<CssTransformSele
         ArgumentOutOfRangeException.ThrowIfLessThan( number, 1 );
         ArgumentOutOfRangeException.ThrowIfGreaterThan( number, Preview.Findings.Length );
         var tag = Preview.Tag( number, IsAccepted );
-        return new( number, Preview.Findings[ number - 1 ].Path, IsAccepted( number ), tag.Before, tag.BeforeStyle, tag.After, tag.AfterStyle );
+        return new( Preview.Findings[ number - 1 ].Path, IsAccepted( number ), tag.Before, tag.BeforeStyle, tag.After, tag.AfterStyle );
     }
 }
