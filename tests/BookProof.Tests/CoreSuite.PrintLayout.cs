@@ -104,13 +104,13 @@ internal sealed partial class CoreSuite
             async () =>
         {
             var output = await service.RenderAsync( snapshot, a6 );
-            var missing = output.Layout.Findings.Where( finding => finding.Kind == PrintFindingKind.MissingGlyph ).ToArray();
+            var missing = output.Layout.Findings.Where( reported => reported.Kind == PrintFindingKind.MissingGlyph ).ToArray();
             var page = output.Layout.Pages.Single( page => page.TextRuns.Any( run => run.Text.Contains( PrintUncoveredCharacter, StringComparison.Ordinal ) ) );
             Check( missing is [ { DocumentPath: "OEBPS/latinica.xhtml" } finding ] && finding.PageIndex == page.Index && finding.Message.Contains( "U+10FFFD", StringComparison.Ordinal ),
                 "The missing glyph was not reported once with its code point, document and page" );
-            Check( output.Layout.Findings.All( finding => finding.Kind == PrintFindingKind.MissingGlyph ),
+            Check( output.Layout.Findings.All( reported => reported.Kind == PrintFindingKind.MissingGlyph ),
                 "The sample book has another finding: "
-                + string.Join( "; ", output.Layout.Findings.Select( finding => finding.Message ) ) );
+                + string.Join( "; ", output.Layout.Findings.Select( reported => reported.Message ) ) );
         } );
 
         // Issue #522 (PDF from the same layout): the PDF has one page for every page of the model, and the same input gives
@@ -162,7 +162,7 @@ internal sealed partial class CoreSuite
     /// </summary>
     private static Task<byte[]> PrintSampleBytes()
     {
-        static string Chapter( string language, string body ) =>
+        static string ChapterDocument( string language, string body ) =>
             $"<?xml version='1.0' encoding='utf-8'?><html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops' lang='{language}' xml:lang='{language}'>"
             + $"<head><title>{language}</title><link rel='stylesheet' href='knjiga.css'/></head><body>{body}</body></html>";
 
@@ -177,9 +177,9 @@ internal sealed partial class CoreSuite
             {
                 [ "OEBPS/content.opf" ] = package,
                 [ "OEBPS/knjiga.css" ] = "body { font-family: serif; font-size: 11pt; text-align: justify; hyphens: auto } aside { font-size: 9pt }",
-                [ "OEBPS/latinica.xhtml" ] = Chapter( "sr-Latn", $"<h1 id='glava-1'>Prvo poglavlje</h1><p>{latin}<a id='poziv-1' href='#napomena-1' epub:type='noteref'>1</a> kraj.</p>"
+                [ "OEBPS/latinica.xhtml" ] = ChapterDocument( "sr-Latn", $"<h1 id='glava-1'>Prvo poglavlje</h1><p>{latin}<a id='poziv-1' href='#napomena-1' epub:type='noteref'>1</a> kraj.</p>"
                 + $"<p>Znak {PrintUncoveredCharacter} bez glifa.</p><aside id='napomena-1' epub:type='footnote'><p>Tekst fusnote na latinici.</p></aside>" ),
-                [ "OEBPS/cirilica.xhtml" ] = Chapter( "sr-Cyrl", $"<h1>Друго поглавље</h1><p>{cyrillic}</p>" )
+                [ "OEBPS/cirilica.xhtml" ] = ChapterDocument( "sr-Cyrl", $"<h1>Друго поглавље</h1><p>{cyrillic}</p>" )
             } );
     }
 }
