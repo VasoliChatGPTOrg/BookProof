@@ -49,7 +49,6 @@ internal sealed partial class GuiSuite
             var changed = XDocument.Parse( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) );
             Check( GuiListElement( changed, "b" ).Attribute( "class" )?.Value == "bp-body", "The local command changed another paragraph" );
             UndoSingleStyleChange( studio, "book.xhtml", source );
-            studio.CloseTestSession();
         } );
 
         Test( "Canceled or stale paragraph approvals preserve current source drafts selections and history",
@@ -131,7 +130,6 @@ internal sealed partial class GuiSuite
             Check( GuiListElement( xml, "importance" ).Name.LocalName == "strong", "Clear removed semantic importance" );
             Check( GuiListElement( xml, "emphasis" ).Name.LocalName == "em" && GuiListElement( xml, "emphasis" ).Attribute( "lang" )?.Value == "sr", "Clear removed semantic emphasis or language" );
             Check( GuiListElement( xml, "link" ).Attribute( "href" )?.Value == "#a", "Clear changed the link" );
-            studio.CloseTestSession();
         } );
     }
 }

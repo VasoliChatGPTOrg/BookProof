@@ -47,7 +47,6 @@ internal sealed partial class GuiSuite
             CheckSourceToken( split, "Proof &amp;", "Entity", "Proof ".Length );
             CheckSourceToken( split, "</body>", "XmlTag" );
             Check( studio.Session.Open( BookSide.Revision, "book.xhtml" ).Error is null );
-            studio.CloseTestSession();
         } );
 
         Test( "Resource grammar recognizes EPUB XML media types and leaves plain text plain",

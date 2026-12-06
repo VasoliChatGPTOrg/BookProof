@@ -205,7 +205,6 @@ internal sealed partial class GuiSuite
             var activeTab = studio.DocumentTabs.Items.OfType<TabItem>().Single( item => item.Tag is BookSide.Original );
             Check( activeTab.Header is TextBlock activeLabel && activeLabel.TextTrimming == Avalonia.Media.TextTrimming.CharacterEllipsis && ToolTip.GetTip( activeTab ) as string == "Original · original-" + name && activeTab.Bounds.Width <= 230.1 );
             Check( buffer.Draft == draft && Preserved( book, baseline ) );
-            studio.CloseTestSession();
         } );
         Test( "Compact ribbon collapses and expands",
             () =>
@@ -251,7 +250,6 @@ internal sealed partial class GuiSuite
             studio.Commands[ "collapse-ribbon" ].OfType<Button>().Single( b => b.Classes.Contains( "studio-ribbon-toggle" ) ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Dispatcher.UIThread.RunJobs();
             Check( !studio.State.RibbonCollapsed );
-            studio.CloseTestSession();
         } );
         Test( "Task ribbon exposes its selected tab and stable content geometry",
             () =>
@@ -441,7 +439,6 @@ internal sealed partial class GuiSuite
             Check( studio.State.Mode == WorkMode.Edit );
             Check( Find<TextBlock>( studio, "StudioProjectTitle" ).Text == book.Title );
             Check( studio.Session.Buffers.Any( b => b.Side == BookSide.Revision && !b.ReadOnly ) );
-            studio.CloseTestSession();
         } );
 
         Test( "Edit and Compare switches retain the same pending revision draft",
@@ -456,7 +453,6 @@ internal sealed partial class GuiSuite
             Check( buffer.Modified && buffer.Draft.Contains( "Pending draft" ) );
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "OCR error" ) );
             Check( Find<ListBox>( studio, "StudioChanges" ).ItemCount > 0 );
-            studio.CloseTestSession();
         } );
 
         Test( "Contextual editor switch changes one source and original stays read only",
@@ -480,7 +476,6 @@ internal sealed partial class GuiSuite
                 rejected = true;
             }
             Check( rejected && buffer.ReadOnly );
-            studio.CloseTestSession();
         } );
 
         Test( "Edit chrome hides review tools and contextual editor actions sit in the global status bar below the document",
@@ -511,7 +506,6 @@ internal sealed partial class GuiSuite
             Check( studio.State.RibbonTab == StudioRibbonTab.Compare && Find<TabControl>( studio, "StudioNavigator" ).SelectedIndex == 0 && Find<TabItem>( studio, "StudioCorrectionTab" ).IsVisible );
             Check( buffer.Modified && buffer.Draft.Contains( "Pending edit" ) && studio.State.Flow == flow && studio.State.Scope == scope );
             Check( studio.Session.Project.Before.GetDocumentSource( "original.html" ) == original );
-            studio.CloseTestSession();
         } );
 
         Test( "Source focus keeps independent files and background synchronization cannot steal context",
@@ -543,7 +537,6 @@ internal sealed partial class GuiSuite
             studio.Views[ BookSide.Revision ].Editors[ "nav.xhtml" ].Text = "<html><broken>";
             Dispatcher.UIThread.RunJobs();
             Check( studio.DocumentStatus.Text!.Contains( "nav.xhtml" ) && studio.DocumentStatus.Text.Contains( "Invalid draft" ) );
-            studio.CloseTestSession();
         } );
         Test( "PDF toolbar focus identifies the read-only scan and scopes editor actions",
             () =>
@@ -558,7 +551,6 @@ internal sealed partial class GuiSuite
             Check( studio.Commands[ "view-code" ].All( c => !c.IsVisible ) );
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
             Check( studio.DocumentStatus.Text!.StartsWith( "Revision · book.xhtml", StringComparison.Ordinal ) && studio.Commands[ "view-code" ].All( c => c.IsVisible ) );
-            studio.CloseTestSession();
         } );
 
         Test( "Pages and Continuous are view-only layouts of the same document",
@@ -575,7 +567,6 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Check( studio.State.Flow == DocumentFlow.Continuous );
             Check( book.GetDocumentSource( "book.xhtml" ) == before && !studio.Session.HasDrafts );
-            studio.CloseTestSession();
         } );
 
         // Issue #70 (FLOW-02): the entire EPUB flows across both spine documents while each keeps its own source buffer. Issue #76
@@ -615,7 +606,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "current-html" );
             Check( studio.State.Scope == BookViewScope.CurrentHtml );
             Check( book.GetDocumentSource( "second.xhtml" ) == second.Baseline );
-            studio.CloseTestSession();
         } );
 
         Test( "Native code editor highlights XHTML, numbers lines and updates the shared draft",
@@ -635,7 +625,6 @@ internal sealed partial class GuiSuite
             studio.State.Scope = BookViewScope.CurrentHtml;
             Execute( studio, "view-code" );
             Check( studio.Views[ BookSide.Revision ].Editors[ "test.css" ].SyntaxHighlighting.Name == "CSS" );
-            studio.CloseTestSession();
         } );
     }
 }

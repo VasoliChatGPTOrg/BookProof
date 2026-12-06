@@ -48,7 +48,6 @@ internal sealed partial class GuiSuite
             Check( dock.IsFloating( "validation" ) && Marked( "validation" ), "A floating panel was not marked as visible" );
             Execute( studio, "toggle-panel:validation" );
             Check( dock.IsHidden( "validation" ) && !Marked( "validation" ), "The toggle did not hide the floating panel" );
-            studio.CloseTestSession();
         } );
         Test( "Inspector content renders in the single pane dock before and after redocking",
             () =>
@@ -122,7 +121,6 @@ internal sealed partial class GuiSuite
             Check( !studio.Views[ BookSide.Revision ].Editors[ css ].IsReadOnly && studio.Views[ BookSide.Revision ].Editors[ css ].SelectionStart == 7 && studio.Views[ BookSide.Revision ].Editors[ css ].SelectionLength == 3 && studio.State.ViewFor( BookSide.Revision, css ).Selection == cssSelection );
             Pump( studio.OpenDocumentTabAsync( new( BookSide.Revision, "second.xhtml" ) ) );
             Check( studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].Text == draft && studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].SelectionStart == 12 && other.Draft == "<invalid" );
-            studio.CloseTestSession();
         } );
         Test( "Docking context transactions capture and restore reading once across nested region and visibility changes",
             () =>
@@ -143,7 +141,6 @@ internal sealed partial class GuiSuite
                 studio.ToolDock.Pin( "find", true );
             }
             Check( changing == 1 && changed == 1 && ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && editor.Text == before && editor.SelectionStart == 12 && editor.SelectionLength == 4 );
-            studio.CloseTestSession();
         } );
 
         Test( "A docking transaction that runs a nested synchronization still restores the reading and selection it captured",
@@ -223,7 +220,6 @@ internal sealed partial class GuiSuite
             validation.Close();
             Dispatcher.UIThread.RunJobs();
             Check( tabs.Items.OfType<TabItem>().Select( tab => tab.Tag as string ).SequenceEqual( order ) && source.Text == draft && ReferenceEquals( source, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) );
-            studio.CloseTestSession();
         } );
 
         Test( "Closing floating production tools returns them to their original group slot once and retains live controls and draft selection",
@@ -248,7 +244,6 @@ internal sealed partial class GuiSuite
                 Dispatcher.UIThread.RunJobs();
                 Check( !studio.ToolDock.IsFloating( "find" ) && tabs.Items.OfType<TabItem>().Select( tab => tab.Tag as string ).SequenceEqual( order ) && ReferenceEquals( find, studio.FindControl<TextBox>( "StudioFind" ) ) && editor.Text == draft && editor.SelectionStart == 12 && editor.SelectionLength == 4 );
             }
-            studio.CloseTestSession();
         } );
         Test( "Canceled owner closing keeps floating tool redocking active and search exposes every pane action without pointer dragging",
             () =>
@@ -285,7 +280,6 @@ internal sealed partial class GuiSuite
             Check( studio.ToolDock.IsHidden( "find" ) );
             Execute( studio, "tool:show:find" );
             Check( !studio.ToolDock.IsHidden( "find" ) );
-            studio.CloseTestSession();
         } );
 
         Test( "Docked hidden and floating Find keeps live draft search controls and result navigation connected",
@@ -352,7 +346,6 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadProjectLiveAsync( paths[ 1 ], confirmReplacement: true ) );
             Pump( studio.FindTask );
             Check( studio.Session.ChangeVersion == version && studio.ToolDock!.IsFloating( "find" ) && list.ItemCount == 0 );
-            studio.CloseTestSession();
         } );
 
         Test( "Floating validation remains connected to profile findings and command shortcuts across project writes",
@@ -380,7 +373,6 @@ internal sealed partial class GuiSuite
             var reading = ReviewProject.LoadAsync( path );
             Pump( reading );
             Check( reading.GetAwaiter().GetResult().After!.GetDocumentSource( "book.xhtml" ).Contains( "floating shortcut save" ) && window.IsVisible && window.IsEnabled && ReferenceEquals( content, studio.ToolDock.ContentFor( "validation" ) ) );
-            studio.CloseTestSession();
         } );
         Test( "Floating tool file-write locks block layout mutations and redocking close until the snapshot finishes",
             () =>
@@ -402,7 +394,6 @@ internal sealed partial class GuiSuite
             gate.SetResult();
             Pump( task );
             Check( window.IsEnabled && window.IsVisible && studio.ToolDock.IsFloating( "find" ) );
-            studio.CloseTestSession();
         } );
 
         Test( "Production tool docking moves real panes keeps content instances and supports hiding pinning and floating without changing drafts",
@@ -430,7 +421,6 @@ internal sealed partial class GuiSuite
             Check( studio.ToolDock.IsHidden( "correction" ) );
             Execute( studio, "focus-correction" );
             Check( !studio.ToolDock.IsHidden( "correction" ) && ReferenceEquals( correction, studio.FindControl<TextBox>( "StudioAfterChange" ) ) && studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectionStart == 16 && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectionLength == 4 );
-            studio.CloseTestSession();
         } );
         Test( "Production tool docking preserves default hierarchy and reveals hidden panes by their stable identities after region changes",
             () =>
@@ -457,7 +447,6 @@ internal sealed partial class GuiSuite
             Pump( studio.ChangeToolDockAsync( "bottom", "inspector" ) );
             Execute( studio, "focus-inspector" );
             Check( ReferenceEquals( inspector, studio.FindControl<TabControl>( "StudioInspectorTabs" ) ) && dock.IsSelected( "inspector" ) );
-            studio.CloseTestSession();
         } );
 
         Test( "Document tab reordering retains source editor identity selection focus and all valid or invalid drafts",
@@ -494,7 +483,6 @@ internal sealed partial class GuiSuite
             tab.ContextMenu!.Items.OfType<MenuItem>().Single( item => item.Header as string == "Move tab right" ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
             Pump( studio.DocumentTabActionTask );
             Check( studio.State.OpenDocuments[ BookSide.Revision ][ 1 ] == "book.xhtml" && source.Text == draft && sibling.Draft == "<invalid" );
-            studio.CloseTestSession();
         } );
         Test( "Document tab title dragging changes order without changing the active document or applying content",
             () =>
@@ -513,7 +501,6 @@ internal sealed partial class GuiSuite
             studio.MouseUp( to, MouseButton.Left );
             Pump( studio.DocumentTabActionTask );
             Check( studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[] { "second.xhtml", "book.xhtml" } ) && studio.State.ActivePath == "book.xhtml" && ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && !studio.Session.HasDrafts );
-            studio.CloseTestSession();
         } );
         // Introduced by ce1b8628 "Reorder source tabs by drag keyboard and context commands" (no issue cited):
         // reopening a tab restores its cached selection and keeps unrelated drafts, and reordered tab groups persist
@@ -545,7 +532,6 @@ internal sealed partial class GuiSuite
             var original = studio.State.OpenDocuments[ BookSide.Original ].ToArray();
             ReopenProject( studio, "reordered-tabs.bookproof" );
             Check( studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( revision ) && studio.State.OpenDocuments[ BookSide.Original ].SequenceEqual( original ) );
-            studio.CloseTestSession();
         } );
 
         // Introduced by ceed3ee5 "Add safe document tab closing and retained empty workspaces" (no issue cited): close
@@ -640,7 +626,6 @@ internal sealed partial class GuiSuite
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
             Pump( studio.RefreshLiveAsync() );
             Check( studio.DocumentTabs.Items.Count == 1 && studio.State.OpenDocuments[ BookSide.Revision ].SequenceEqual( new[] { "book.xhtml" } ) );
-            studio.CloseTestSession();
         } );
     }
 }

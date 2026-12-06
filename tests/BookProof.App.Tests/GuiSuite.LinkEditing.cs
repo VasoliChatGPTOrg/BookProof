@@ -45,7 +45,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "insert-link" );
             var xml = XDocument.Parse( buffer.Draft );
             Check( GuiListElement( xml, "old" ).Name.LocalName == "span" && GuiListElement( xml, "old" ).Value == "existing", studio.GlobalStatus.Text ?? "Link removal did not update the active draft" );
-            studio.CloseTestSession();
         } );
         Test( "A link dialog rejects changed selection source target drafts profile and active resource",
             () =>
@@ -102,7 +101,6 @@ internal sealed partial class GuiSuite
                 Pump( editing );
                 Check( buffer.Draft == expected && studio.GlobalStatus.Text == UiText.LinkContextChanged, change );
             }
-            studio.CloseTestSession();
         } );
         Test( "The link editor exposes accessible reference and ID choices with themed geometry and profile-aware actions",
             () =>

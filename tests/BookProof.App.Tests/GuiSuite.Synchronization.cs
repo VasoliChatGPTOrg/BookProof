@@ -54,7 +54,6 @@ internal sealed partial class GuiSuite
             Check( studio.Session.Project.PdfPage == 1, "Excluded PDF moved" );
             Execute( studio, "two-way" );
             Check( studio.State.EffectiveSyncGroup == SyncPanes.Books );
-            studio.CloseTestSession();
         } );
 
         Test( "Manual synchronization aligns across resources only on demand and preserves leader focus",
@@ -106,7 +105,6 @@ internal sealed partial class GuiSuite
             var original = studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position;
             Check( studio.State.ActiveResources[ BookSide.Original ] == "second.xhtml" && original is { TextOffset: 5 } && original.BlockIndex == caret?.BlockIndex,
                 $"Sync now did not align the Original with the caret: {original} for {caret} · {studio.GlobalStatus.Text}" );
-            studio.CloseTestSession();
         } );
 
         Test( "Locked synchronization follows semantic caret and scrolling without replacing either current editor",
@@ -195,7 +193,6 @@ internal sealed partial class GuiSuite
             studio.Session.ShowPdfPage( 2 );
             Execute( studio, "sync-now" );
             Check( studio.State.ViewFor( BookSide.Original, "original.html" ).Position?.BlockIndex is not null && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position?.BlockIndex is not null );
-            studio.CloseTestSession();
         } );
         Test( "Synchronization retains invalid drafts and reports unavailable or ambiguous page anchors",
             () =>
@@ -241,7 +238,6 @@ internal sealed partial class GuiSuite
                 Check( peer is not null && peer.Location.BlockIndex == reading.Location.BlockIndex && Math.Abs( peer.Fraction - reading.Fraction ) < .01, studio.GlobalStatus.Text! );
                 Check( studio.State.ActiveSide == BookSide.Revision && studio.State.ReadingResources[ BookSide.Original ] == "second.xhtml" );
             }
-            studio.CloseTestSession();
         } );
         Test( "Locked PDF page navigation leads only selected sources and manual shortcut aligns on demand",
             () =>
@@ -273,7 +269,6 @@ internal sealed partial class GuiSuite
                 studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "synchronization-options.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
                 button.ContextMenu!.Close();
             }
-            studio.CloseTestSession();
         } );
 
         Test( "Selected change locates exact Code ranges in both sources Correction and Inspector without stealing focus",
@@ -300,7 +295,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "sync-manual", "next" );
             Pump( studio.SelectedChangeTask );
             Check( studio.State.ViewFor( BookSide.Original, "original.html" ).Position == before && studio.Session.Project.PdfPage == page && leader.IsKeyboardFocusWithin );
-            studio.CloseTestSession();
         } );
         Test( "Selected change navigates cross-file Design anchors in both flows and both book scopes",
             () =>
@@ -327,7 +321,6 @@ internal sealed partial class GuiSuite
             }
 
             SaveCapture( studio, "selected-change-navigation.png" );
-            studio.CloseTestSession();
         } );
         Test( "Selected change retains pending revision drafts and locates committed footnotes independently",
             () =>
@@ -354,7 +347,6 @@ internal sealed partial class GuiSuite
             Check( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectedText == "may" && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].IsKeyboardFocusWithin,
                 studio.GlobalStatus.Text! );
             Check( studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position?.BlockIndex == 5 );
-            studio.CloseTestSession();
         } );
 
         Test( "Selected change retains Code presentation typing focus and active tab across a file boundary",
@@ -372,7 +364,6 @@ internal sealed partial class GuiSuite
             Check( studio.Views[ BookSide.Revision ].Editors.TryGetValue( "second.xhtml", out var revision ) && revision.IsKeyboardFocusWithin && revision.SelectedText == "twenty", studio.GlobalStatus.Text! );
             Check( studio.DocumentTabs.SelectedItem is TabItem { Tag: BookSide.Revision } && studio.State.ActivePath == "second.xhtml" );
             Check( studio.StyleSelection is { Side: BookSide.Revision, Path: "second.xhtml" } && Find<TextBlock>( studio, "StudioParagraphTag" ).Text == "p" );
-            studio.CloseTestSession();
         } );
 
         Test( "Selected change locates external notes in both scopes without changing the visible scope",
@@ -436,7 +427,6 @@ internal sealed partial class GuiSuite
             Pump( studio.SelectedChangeTask );
             Check( invalid.Draft == "<html" && studio.State.ViewFor( BookSide.Revision, "nav.xhtml" ).Position == before && studio.GlobalStatus.Text!.Contains( "Revision drafts retained" ) );
             Check( bytes.All( r => studio.Session.Project.Before.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
-            studio.CloseTestSession();
         } );
 
         Test( "Previous Next change shortcuts cross files and scopes respect filters and never edit Code",
@@ -558,7 +548,6 @@ internal sealed partial class GuiSuite
             preview.SelectionEnd = 4;
             Dispatcher.UIThread.RunJobs();
             Check( buffer.Draft == "<html" && buffer.Error is not null && code.Text == "<html" && code.CaretOffset == caret );
-            studio.CloseTestSession();
         } );
         Test( "Linked element selection supports a read-only original without changing either book",
             () =>
@@ -580,7 +569,6 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Check( code.SelectedText == "inline anchor" && code.IsReadOnly );
             Check( !studio.Session.HasDrafts && before.All( p => studio.Session.Project.Before.Resources[ p.Key ].SequenceEqual( p.Value ) ) );
-            studio.CloseTestSession();
         } );
 
         Test( "Split scrolling follows semantic positions in both directions without moving selection or focus",
@@ -623,7 +611,6 @@ internal sealed partial class GuiSuite
                 }
                 Check( Math.Abs( scroll.Offset.Y - y ) < 1 && Math.Abs( code.VerticalOffset - sourceY ) < 1, "Split scrolling oscillated after layout callbacks" );
             }
-            studio.CloseTestSession();
         } );
         Test( "Split scrolling can stay independent across view rebuild and project reopen without losing a draft",
             () =>
@@ -689,7 +676,6 @@ internal sealed partial class GuiSuite
             studio.UpdateLayout();
             Dispatcher.UIThread.RunJobs();
             Check( code.Text == "<html" && studio.Session.Open( BookSide.Revision, "second.xhtml" ).Error is not null && Math.Abs( scroll.Offset.Y - before ) < 1 );
-            studio.CloseTestSession();
         } );
 
         Test( "Split scrolling preferences remain independent per source with read-only originals",
@@ -721,7 +707,6 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             var revised = studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().Single( f => f.Children.Any( c => c.Tag is DocumentLocation { Side: BookSide.Revision } ) );
             Check( revised.GetVisualAncestors().OfType<ScrollViewer>().First().Offset.Y > 0 && Math.Abs( ( studio.Views[ BookSide.Original ].CodeScroll?.Offset.Y ?? original.VerticalOffset ) - originalY ) < 1 && Math.Abs( originalScroll.Offset.Y - start ) < 1 && !studio.Session.HasDrafts );
-            studio.CloseTestSession();
         } );
     }
 

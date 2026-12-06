@@ -67,7 +67,6 @@ internal sealed partial class GuiSuite
             Check( !studio.PositionStatus.Text!.Contains( "Editor sheet" ) );
             Check( studio.Session.Project.PdfPage == 2 && !studio.Session.HasDrafts );
             SaveCapture( studio, "source-position-numbering.png" );
-            studio.CloseTestSession();
         } );
         Test( "Position status uses calibrated roman labels and refuses ambiguous or missing inverse pages",
             () =>
@@ -82,7 +81,6 @@ internal sealed partial class GuiSuite
             UnmapRomanPdfPages( studio );
             status = PdfPositionStatus( studio );
             Check( status.Contains( "unmapped" ) && status.Contains( "PDF page 2/3" ) && studio.Session.Project.PdfPage == 2 );
-            studio.CloseTestSession();
         } );
         Test( "Position status follows reading separately from the caret and never describes invalid Code as a known page",
             () =>
@@ -105,7 +103,6 @@ internal sealed partial class GuiSuite
             code.Text = "<html";
             PumpPosition( studio );
             Check( studio.PositionStatus.Text!.Contains( "unavailable" ) && studio.PositionStatus.Text.Contains( "invalid Code" ), studio.PositionStatus.Text! );
-            studio.CloseTestSession();
         } );
 
         // Issue #125 (FLOW-07): editor page numbers, printed EPUB page labels and PDF page indices stay distinct in
@@ -129,7 +126,6 @@ internal sealed partial class GuiSuite
                 Check( studio.PositionStatus.Text.Contains( "Editor sheet" ) == ( flow == "pages" ) );
             }
             Check( !studio.Session.HasDrafts && studio.Session.Project.Before!.Resources[ "printed.html" ].SequenceEqual( System.Text.Encoding.UTF8.GetBytes( source ) ) );
-            studio.CloseTestSession();
         } );
 
         Test( "Three-source semantic navigation retains independent zoom and distinct paragraph geometry",
@@ -178,7 +174,6 @@ internal sealed partial class GuiSuite
             }
 
             Check( project.Preserved( studio, ProjectPart.Original | ProjectPart.Revision | ProjectPart.Pdf ) && !studio.Session.HasDrafts );
-            studio.CloseTestSession();
         } );
 
         Test( "PDF anchor manager selects adjusts removes and reopens piecewise calibration without moving source views",
@@ -258,7 +253,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "remove-anchor" );
             Check( studio.Session.Project.PageMapping.Anchors.Count == 0 && studio.Session.Project.PdfPage == page );
             Check( studio.SearchCommandsFor( "Reset PDF page anchors" ).Single().DisabledReason is not null && !studio.Session.HasDrafts );
-            studio.CloseTestSession();
         } );
 
         // Issue #128 (PDF-12): hiding the PDF retains its calibration, an invalid replacement is rejected, and a new scan
@@ -613,7 +607,6 @@ internal sealed partial class GuiSuite
             Check( studio.State.TwoWayPaneWeights.Zip( two ).All( p => Math.Abs( p.First - p.Second ) < 1e-9 ) );
             Execute( studio, "focus-inspector" );
             Check( !studio.State.InspectorHidden && studio.InspectorHost.IsVisible );
-            studio.CloseTestSession();
         } );
 
         Test( "Source editor groups compose independent Code Split and PDF layouts without crossing input ownership",
@@ -656,7 +649,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "two-way" );
             Check( ( ( Grid ) studio.EditorHost.Content! ).ColumnDefinitions.Count == 3 && studio.State.ViewFor( BookSide.Original, "original.html" ).Editor == EditorView.Code && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Editor == EditorView.Split );
             Check( ReferenceEquals( buffer, studio.Session.Open( BookSide.Revision, "book.xhtml" ) ) && buffer.Draft == draft && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).SplitRatio == ratio );
-            studio.CloseTestSession();
         } );
 
         Test( "Heading ID and printed-page navigation reveals spine and auxiliary resources in every book view",
@@ -758,7 +750,6 @@ internal sealed partial class GuiSuite
             var reading = studio.State.ReadingResources[ BookSide.Revision ];
             Execute( studio, "current-html" );
             Check( studio.State.ActivePath == reading && !studio.Session.HasDrafts );
-            studio.CloseTestSession();
         } );
 
         Test( "Whole-book source selection and invalid typing remain inside one explained resource boundary",
@@ -778,7 +769,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "view-split" );
             Check( studio.Session.Open( BookSide.Revision, "book.xhtml" ) is { Draft: "<html", Error: not null } && studio.Session.Open( BookSide.Revision, "second.xhtml" ).Draft == preserved );
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) != "<html" && studio.Session.Project.After.GetDocumentSource( "second.xhtml" ) == preserved );
-            studio.CloseTestSession();
         } );
 
         Test( "Split immediately labels invalid and updating previews without letting stale Design overwrite Code",
@@ -803,7 +793,6 @@ internal sealed partial class GuiSuite
             WaitForUi( () => !label.IsVisible );
             Check( !label.IsVisible && buffer.Error is null && buffer.Draft.Contains( "Recovered source" ) && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == original );
             Check( studio.EditorHost.GetVisualDescendants().OfType<TextBox>().Any( t => t.Text?.Contains( "Recovered source" ) == true ) );
-            studio.CloseTestSession();
         } );
     }
 }

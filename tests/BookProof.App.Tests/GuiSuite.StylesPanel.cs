@@ -80,7 +80,6 @@ internal sealed partial class GuiSuite
             Check( StyleUsage.Counts( applied, BookStyles.Catalog( applied ) )[ "class:prose" ] == 3, "The panel's command did not apply the style: " + applied.GetDocumentSource( "book.xhtml" ) );
             Check( StylesPanelCount( studio, "class:prose" ) == UiText.Format( UiText.StyleParagraphCount, 3 ) && StylesPanelCount( studio, BookStyles.BodyId ) == UiText.Format( UiText.StyleParagraphCount, bodyUses - 1 ),
                 "The Styles panel did not follow the book's change" );
-            studio.CloseTestSession();
         } );
 
         Test( "Style usage lists every use of each style, opens the chosen one in Design and refuses a use whose draft changed",
@@ -115,7 +114,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "style-usage" );
             Check( studio.GlobalStatus.Text == UiText.StyleUsageContextChanged,
                 "Style usage opened a use whose source changed after counting: " + studio.GlobalStatus.Text );
-            studio.CloseTestSession();
         } );
 
         // Issue #251: Remove unused styles offers only unreferenced user styles and removes the approved ones in one undoable
@@ -157,8 +155,6 @@ internal sealed partial class GuiSuite
                 "Only the approved style was not removed in one step: " + studio.GlobalStatus.Text );
             Execute( studio, "undo" );
             Check( BookStyles.Catalog( studio.Session.Project.After! ).Any( style => style.Id == spare.Id ), "Undo did not restore the removed style" );
-
-            studio.CloseTestSession();
         } );
 
         // Issue #251: resources with uncertain references are named, and every style is kept unless the removal is approved.
@@ -193,7 +189,6 @@ internal sealed partial class GuiSuite
             studio.DialogAnswers.UnusedStyles = _ => Task.FromResult<UnusedStyleRemoval?>( new( [ spare.Id ], true ) );
             Execute( studio, "remove-unused-styles" );
             Check( BookStyles.Catalog( studio.Session.Project.After! ).All( style => style.Id != spare.Id ), "An approved removal with uncertain references did not remove the style" );
-            studio.CloseTestSession();
         } );
 
         Test( "Find instances lists only elements carrying the selected style's class, in the live draft, and opens one without losing the draft",
@@ -226,7 +221,6 @@ internal sealed partial class GuiSuite
             studio.DialogAnswers.StyleUsage = _ => Task.FromResult<StyleUse?>( null );
             Execute( studio, "find-style-instances" );
             Check( buffer.Draft == draft && studio.StyleSelection is { Index: 4 }, "Cancelling Find instances moved the selection or changed the draft" );
-            studio.CloseTestSession();
         } );
 
         // Issue #246: renaming a style keeps its identity and selector and leaves every spine document unchanged. Issue #500
@@ -314,7 +308,6 @@ internal sealed partial class GuiSuite
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == linked && buffer.Draft.Contains( "Drafted" ) && buffer.Modified
                 && studio.GlobalStatus.Text!.Contains( Vipl.BookProof.Core.Localization.ErrorText.Format( Vipl.BookProof.Core.Localization.ErrorText.StyleReplacementBlockedByDrafts, "book.xhtml" ) ),
                 "A replacement went through a document with a pending draft: " + studio.GlobalStatus.Text );
-            studio.CloseTestSession();
         } );
 
         Test( "Merge styles proposes only same-tag look-alikes, moves the merged references to the survivor and removes the merged definition in one step",

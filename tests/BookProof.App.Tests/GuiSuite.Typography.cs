@@ -30,7 +30,6 @@ internal sealed partial class GuiSuite
             insert.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( command );
             Check( XDocument.Parse( code.Text ).Descendants().Single( element => element.Name.LocalName == "p" ).Value == "Before 😀after" );
-            studio.CloseTestSession();
         } );
 
         Test( "A dash replaces selected text inside its author markup and Undo restores it",
@@ -44,7 +43,6 @@ internal sealed partial class GuiSuite
             Check( ReplacedInsideElement( code.Text, "Keep\u00a0— tail", "—" ) );
             Execute( studio, "undo" );
             Check( code.Text == source );
-            studio.CloseTestSession();
         } );
 
         foreach ( var view in new[] { "view-code", "view-design" } )
@@ -97,7 +95,6 @@ internal sealed partial class GuiSuite
             answer.SetResult( preview );
             Pump( editing );
             Check( buffer.Draft == newer && studio.GlobalStatus.Text == UiText.TypographyContextChanged );
-            studio.CloseTestSession();
         } );
         Test( "The typography dialog requires a fresh preview exposes accessible options and follows shared theme dimensions",
             () =>
@@ -129,7 +126,6 @@ internal sealed partial class GuiSuite
             var result = editing.GetAwaiter().GetResult();
             Check( result is not null && result.Options.Language == "en" && result.After.Contains( "“Word”", StringComparison.Ordinal )
                 && result.After.Contains( "\"Reč\"", StringComparison.Ordinal ) );
-            studio.CloseTestSession();
         } );
     }
 

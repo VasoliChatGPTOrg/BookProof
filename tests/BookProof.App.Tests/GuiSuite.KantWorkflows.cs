@@ -107,7 +107,6 @@ internal sealed partial class GuiSuite
             }
 
             Check( Preserved( studio.Session.Project.After!, bytes ) && !studio.Session.HasDrafts, "Scrolling or selecting changed the EPUB" );
-            studio.CloseTestSession();
         } );
 
         Test( "Kant corpus: reviewing the final EPUB against the intermediate HTML marks and scan-verifies changes on both sides of the midpoint, keeps book tabs and persists the decisions",
@@ -182,7 +181,6 @@ internal sealed partial class GuiSuite
             Check( reopened.Resources[ "libel-suit-rg.ttf" ].SequenceEqual( revision.Resources[ "libel-suit-rg.ttf" ] )
                 && Book.Decode( reopened.Resources[ "style.css" ] ).Contains( KantEmbeddedFamily, StringComparison.Ordinal ),
                 "Exporting changed the embedded face or its declaration" );
-            studio.CloseTestSession();
         } );
 
         // Issue #215: on the Kant corpus the physical scan page, the EPUB's printed page label and its spine location are

@@ -397,7 +397,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "three-way" );
             Frame( studio, "compare-three-way" );
             Check( Preserved( studio.Session.Project.After!, initial ) );
-            studio.CloseTestSession();
         } );
     }
 }

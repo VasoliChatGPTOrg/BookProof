@@ -46,7 +46,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "insert-image" );
             Check( other.Draft == "<html" && buffer.Draft == before && studio.Session.Project.After!.Resources.Count == resources );
             Check( Preserved( original, baseline ) );
-            studio.CloseTestSession();
         } );
         Test( "Image dialogs discard source selection profile and resource changes before import",
             () =>
@@ -99,7 +98,6 @@ internal sealed partial class GuiSuite
                 Check( buffer.Draft == expected && studio.GlobalStatus.Text == UiText.ImageEditContextChanged, change );
                 Check( studio.Session.Project.After!.Resources.Count == resourceCount );
             }
-            studio.CloseTestSession();
         } );
         Test( "The native image editor reads an injected picker file retries bad images and validates dimensions with themed accessible fields",
             () =>
@@ -136,7 +134,6 @@ internal sealed partial class GuiSuite
             Pump( editing );
             var choice = editing.GetAwaiter().GetResult();
             Check( choice is { Asset: { Name: "import.png" }, Image: { Width: 12, Height: null, AlternativeText: "Read diagram", Description: "Detailed diagram" } } );
-            studio.CloseTestSession();
         } );
     }
 

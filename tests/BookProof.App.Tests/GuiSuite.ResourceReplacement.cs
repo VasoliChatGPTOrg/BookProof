@@ -122,7 +122,6 @@ internal sealed partial class GuiSuite
             Inspect( BookSide.Revision, "images/cover.png" );
             Check( studio.Session.Project.After!.Resources[ "images/cover.png" ].AsSpan().SequenceEqual( image ) && Previewed( 2, 3 ), "Undo did not restore the image bytes and preview" );
             Check( Preserved( original, originalBytes ) && Preserved( studio.Session.Project.Before!, originalBytes ), "Replacement changed the Original" );
-            studio.CloseTestSession();
         } );
     }
 }

@@ -29,7 +29,6 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Check( ReferenceEquals( revision, studio.Session.Project.After ) && !work.IsVisible && studio.GlobalStatus.Text == UiText.RunningWorkCanceled,
                 "Cancel did not stop the opening without replacing the book, or left its report" );
-            studio.CloseTestSession();
         } );
     }
 }

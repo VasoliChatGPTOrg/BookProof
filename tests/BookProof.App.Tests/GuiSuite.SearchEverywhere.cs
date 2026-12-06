@@ -51,7 +51,6 @@ internal sealed partial class GuiSuite
                 && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position?.SourceOffset == ( ( DocumentLocation ) heading.Target ).SourceOffset,
                 "The chosen heading was not opened" );
             Check( Preserved( studio.Session.Project.Before!, before ) && !studio.Session.HasDrafts, "Searching changed a book or left a draft" );
-            studio.CloseTestSession();
         } );
 
         Test( "Double Shift opens Search Everywhere while Shift held for another key does not",
@@ -78,7 +77,6 @@ internal sealed partial class GuiSuite
             } );
             Dispatcher.UIThread.RunJobs();
             Check( studio.ActiveCommandPalette is null, "Escape did not close Search Everywhere" );
-            studio.CloseTestSession();
         } );
     }
 }

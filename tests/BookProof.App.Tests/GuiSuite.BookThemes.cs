@@ -34,7 +34,6 @@ internal sealed partial class GuiSuite
             var element = XDocument.Parse( book.GetDocumentSource( buffer.Path ) ).Descendants().Single( element => ( string? ) element.Attribute( "id" ) == "a" );
             Check( ( ( string? ) element.Attribute( "class" ) )?.Split( ' ', StringSplitOptions.RemoveEmptyEntries ).Contains( applied.ClassName ) == true,
                 "The replacement selector did not dispatch the real named-style command" );
-            studio.CloseTestSession();
         } );
 
         Test( "Home uses compact clipboard and themed font choices while Styles owns previews management and separate book themes",
@@ -93,7 +92,6 @@ internal sealed partial class GuiSuite
             Pump( studio.CommandTask );
             Check( Find<TextBox>( studio, "StudioFind" ).IsKeyboardFocusWithin && studio.ActiveCommandPalette is null,
                 "Document Find was removed or replaced by command search" );
-            studio.CloseTestSession();
         } );
 
         Test( "Style duplicate and delete context actions retain style identity separate shared rules and refuse used styles",
@@ -129,7 +127,6 @@ internal sealed partial class GuiSuite
             Check( ReferenceEquals( applied, studio.Session.Project.After )
                 && studio.GlobalStatus.Text!.Contains( Vipl.BookProof.Core.Localization.ErrorText.StyleIsStillUsed, StringComparison.Ordinal ),
                 "Delete removed a style still used by a paragraph" );
-            studio.CloseTestSession();
         } );
 
         Test( "Book theme command manages saved sets and applied CSS without changing app appearance Code selections or reading preferences",
@@ -174,7 +171,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "book-themes", "undo" );
             Check( BookThemes.Catalog( studio.Session.Project.After! ).Any( theme => theme.Id == saved!.Id ),
                 "Theme library deletion did not participate in Undo" );
-            studio.CloseTestSession();
         } );
 
         Test( "Book theme dialog uses named themed controls and canceled or stale approvals preserve the current book and drafts",
@@ -210,7 +206,6 @@ internal sealed partial class GuiSuite
                 Check( cancel || buffer.Modified && studio.GlobalStatus.Text == UiText.BookStyleTargetChanged,
                     "The stale theme approval lost the newer draft or its explanation" );
             }
-            studio.CloseTestSession();
         } );
     }
 }

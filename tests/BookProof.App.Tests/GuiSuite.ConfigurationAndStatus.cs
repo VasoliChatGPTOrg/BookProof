@@ -61,7 +61,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "view-split", "view-code" );
             SettleAnnouncer();
             Check( announcer.SpokenCount == saved, "An unchanged save state was announced again" );
-            studio.CloseTestSession();
         } );
         Test( "Embedded settings work without an external JSON file and create independent workspaces",
             () =>

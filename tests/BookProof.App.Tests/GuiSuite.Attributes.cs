@@ -44,7 +44,6 @@ internal sealed partial class GuiSuite
 
             Execute( studio, "undo" );
             Check( Chapter() == chapter && Navigation() == navigation, "Undo did not restore both documents" );
-            studio.CloseTestSession();
         } );
 
         Test( "The attributes dialog edits, removes and adds attributes and yields the written attributes when unchanged",

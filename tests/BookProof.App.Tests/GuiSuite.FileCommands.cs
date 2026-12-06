@@ -53,7 +53,6 @@ internal sealed partial class GuiSuite
             Check( saved.After!.GetDocumentSource( buffer.Path ).Contains( "Saved snapshot" ) && !saved.After.GetDocumentSource( buffer.Path ).Contains( "Newer unsaved draft" ) );
             Check( studio.Session.Dirty && buffer.Modified && buffer.Draft.Contains( "Newer unsaved draft" ) && studio.SaveLabel.Text != "✓ Saved" );
             Check( studio.DocumentHost.IsEnabled && studio.Commands[ "save" ].All( c => c.IsEnabled ) && studio.GlobalStatus.Text!.Contains( "newer changes" ) );
-            studio.CloseTestSession();
         } );
         Test( "Failed save preserves the existing file and never displays Saved",
             () =>
@@ -83,7 +82,6 @@ internal sealed partial class GuiSuite
             studio.Files.SaveProject = null;
             Pump( studio.SaveProjectToAsync( path ) );
             Check( studio.SaveLabel.Text == "✓ Saved" && studio.Commands[ "save" ].All( c => !c.Classes.Contains( "studio-file-error" ) ) && !File.ReadAllBytes( path ).SequenceEqual( previous ) );
-            studio.CloseTestSession();
         } );
         // Introduced by 527928c7 "Implement SAVE-04 atomic save acknowledgement and retained late drafts": closing
         // during a save waits until the atomic project file is complete. Issue #503 (TD-56): the held save comes from
@@ -142,7 +140,6 @@ internal sealed partial class GuiSuite
             } );
             Dispatcher.UIThread.RunJobs();
             Check( studio.ActiveCommandPalette is null && !studio.Session.Dirty );
-            studio.CloseTestSession();
         } );
         Test( "Command search runs a real content command and navigates to Inspector without losing three sources",
             () =>
@@ -180,7 +177,6 @@ internal sealed partial class GuiSuite
             Check( studio.InspectorHost.IsVisible && studio.State.ThreeWay && studio.State.InspectorPinned && ( ( Grid ) studio.EditorHost.Content! ).ColumnDefinitions.Count == 5 );
             Pump( studio.RefreshLiveAsync() );
             Check( studio.InspectorHost.IsVisible && buffer.Draft == draft );
-            studio.CloseTestSession();
         } );
 
         Test( "EPUB export protects every live input before applying pending drafts",
@@ -220,8 +216,6 @@ internal sealed partial class GuiSuite
             {
                 Check( File.ReadAllBytes( paths[ i ] ).SequenceEqual( before[ i ] ) );
             }
-
-            studio.CloseTestSession();
         } );
         Test( "EPUB export writes a revision copy and malformed drafts cannot reach the destination",
             () =>
@@ -247,7 +241,6 @@ internal sealed partial class GuiSuite
                 rejected = true;
             }
             Check( rejected && buffer.Modified && buffer.Draft == invalid && File.ReadAllBytes( path ).SequenceEqual( bytes ) );
-            studio.CloseTestSession();
         } );
 
         Test( "File commands follow live inputs, invalid drafts and export validation",
@@ -281,7 +274,6 @@ internal sealed partial class GuiSuite
             Check( studio.Commands[ "save" ].All( c => c.IsEnabled ) && studio.Commands[ "export" ].All( c => !c.IsEnabled ),
                 "Committed validation errors did not block Export independently of Save" );
             Check( studio.SearchCommandsFor( "export" ).Single( c => c.Id == "export" ).DisabledReason == UiText.ValidationExportBlocked );
-            studio.CloseTestSession();
         } );
         // Introduced by 0ef5d224 "Open guarded source errors when Save or Export is blocked" (no issue cited): blocked Save
         // and Export navigate to inactive invalid drafts without applying source or writing files.
@@ -339,7 +331,6 @@ internal sealed partial class GuiSuite
             {
             }
             Check( !File.Exists( path ) && saves == 0 && first.Modified && second.Draft == bad && Preserved( book, bytes ) );
-            studio.CloseTestSession();
         } );
         Test( "Blocked semantic Export navigates committed errors and profile failures without claiming a write",
             () =>
@@ -370,7 +361,6 @@ internal sealed partial class GuiSuite
             } );
             Execute( studio, "validation" );
             Check( studio.SearchCommandsFor( "blocking Save" ).Single().DisabledReason is not null );
-            studio.CloseTestSession();
         } );
         Test( "Busy export locks input and defers closing without losing a late draft",
             () =>
@@ -420,7 +410,6 @@ internal sealed partial class GuiSuite
             Check( exported.GetDocumentSource( "book.xhtml" ).Contains( "Export snapshot" ) && !exported.GetDocumentSource( "book.xhtml" ).Contains( "Late export draft" ) );
             Check( studio.IsVisible && confirms == 1 && studio.DocumentHost.IsEnabled && buffer.Modified && buffer.Draft.Contains( "Late export draft" ) && studio.Session.Dirty );
             Check( studio.Commands[ "export" ].All( c => c.IsEnabled ) && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].IsKeyboardFocusWithin );
-            studio.CloseTestSession();
         } );
         Test( "Export failure retains output and shows an accessible retry state until success",
             () =>
@@ -448,7 +437,6 @@ internal sealed partial class GuiSuite
             Pump( studio.ExportRevisionToAsync( path ) );
             Check( studio.Commands[ "export" ].All( c => !c.Classes.Contains( "studio-file-error" ) && Avalonia.Automation.AutomationProperties.GetName( c ) == "Export EPUB" ) );
             Check( !studio.Session.Dirty && File.ReadAllBytes( path ).Take( 2 ).SequenceEqual( new byte[] { 0x50, 0x4b } ) );
-            studio.CloseTestSession();
         } );
 
         Test( "Book explorer lists every resource and exposes original roles and real source navigation",
@@ -478,7 +466,6 @@ internal sealed partial class GuiSuite
             Check( folder.IsExpanded );
             Pump( studio.RefreshLiveAsync() );
             Check( TreeNodes( tree ).Single( n => Equals( n.Tag, "Revision:group:Styles" ) ).IsExpanded );
-            studio.CloseTestSession();
         } );
         Test( "Book explorer binary inspection and failed text opening preserve the current editor and drafts",
             () =>
@@ -500,7 +487,6 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Check( studio.GlobalStatus.Text!.StartsWith( "Could not open resource:", StringComparison.Ordinal ) && studio.State.ActivePath == "book.xhtml" && buffer.Draft == draft && !studio.Session.Buffers.Any( b => b.Path == "invalid.css" ) );
             SaveLaidOutCapture( studio, "resource-explorer.png" );
-            studio.CloseTestSession();
         } );
 
         Test( "Explorer navigation reveals actual Design anchors in both flows and book scopes",
@@ -555,7 +541,6 @@ internal sealed partial class GuiSuite
             tree.SelectedItem = TreeNodes( tree ).Single( n => n.Tag is ExplorerHeading { Location: { Path: "second.xhtml", ElementId: "target-heading" } } );
             Dispatcher.UIThread.RunJobs();
             Check( editor.Text == "<html><broken>" && editor.CaretOffset == 3 && ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ] ) && studio.GlobalStatus.Text!.Contains( "invalid source draft" ) );
-            studio.CloseTestSession();
         } );
         Test( "Explorer navigation refreshes ambiguous draft headings before selecting a current source location",
             () =>
@@ -578,7 +563,6 @@ internal sealed partial class GuiSuite
             tree.SelectedItem = TreeNodes( tree ).Last( n => n.Tag is ExplorerHeading { Location: { Path: "second.xhtml", ElementId: null }, Label: "h2 · Duplicate" } );
             Dispatcher.UIThread.RunJobs();
             Check( studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].CaretOffset == changed.LastIndexOf( "<h2>Duplicate</h2>", StringComparison.Ordinal ) && buffer.Draft == changed );
-            studio.CloseTestSession();
         } );
 
         Test( "Explorer navigation retains original bytes and opens auxiliary document anchors",
@@ -601,7 +585,6 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             studio.UpdateLayout();
             Check( studio.State.ActiveSide == BookSide.Revision && studio.State.ActivePath == "nav.xhtml" && studio.State.Scope == BookViewScope.EntireEpub && studio.State.ViewFor( BookSide.Revision, "nav.xhtml" ).Position?.ElementId == "toc-heading" );
-            studio.CloseTestSession();
         } );
     }
 }

@@ -44,7 +44,6 @@ internal sealed partial class GuiSuite
             var status = studio.GetVisualDescendants().OfType<Grid>().First( grid => grid.Classes.Contains( "studio-status" ) );
             Check( studio.Shell.RowDefinitions[ ^ 1 ].ActualHeight + tolerance >= status.DesiredSize.Height && status.Bounds.Height + tolerance >= studio.ValidationStatus.Bounds.Height,
                 "The status bar row clipped its larger text" );
-            studio.CloseTestSession();
         } );
 
         Test( "Workspace skin controls shell defaults and updates ribbon density in an open window",
@@ -276,7 +275,6 @@ internal sealed partial class GuiSuite
             studio.UpdateLayout();
             Check( Find<NumericUpDown>( studio, "StudioPdfOffset" ).Width == StudioLayout.Number( "PdfAlignment.Offset.Width", studio ) && Find<ComboBox>( studio, "StudioPdfMarkers" ).MinHeight == StudioLayout.Number( "PdfAlignment.Markers.MinHeight", studio ),
                 "PDF calibration controls ignored their skin roles" );
-            studio.CloseTestSession();
         } );
         Test( "Find changes palette dock code and icon geometry come from skin roles and the icon manifest",
             () =>
@@ -298,7 +296,6 @@ internal sealed partial class GuiSuite
             Check( row.Margin == StudioLayout.Metric<Thickness>( "CommandPalette.Row.Margin", palette ) && row.Opacity == StudioLayout.Number( "CommandPalette.Unavailable.Opacity", palette ),
                 "Unavailable palette commands ignored their skin roles" );
             palette.Close();
-            studio.CloseTestSession();
         } );
         Test( "Shared command geometry and new floating tools use skin metrics without hardcoded constructor sizes",
             () =>
@@ -348,7 +345,6 @@ internal sealed partial class GuiSuite
                     resources.Remove( key );
                 }
             }
-            studio.CloseTestSession();
         } );
     }
 }

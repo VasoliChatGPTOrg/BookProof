@@ -161,7 +161,6 @@ internal sealed partial class GuiSuite
                 && Find<ComboBox>( options, "OptimizationMode" ).Items.Count == 3,
                 "The scope chooser offered an unavailable selection or lost an optimization mode" );
             options.Close();
-            studio.CloseTestSession();
         } );
 
         Test( "Optimizing the EPUB retains a caret in an unchanged generated CSS rule while unused rules retire",
@@ -183,7 +182,6 @@ internal sealed partial class GuiSuite
             var current = studio.Views[ BookSide.Revision ].Editors[ sheet ];
             Check( current.CaretOffset == current.Text.LastIndexOf( "font-family: monospace;", StringComparison.Ordinal ) + 5
                 && !current.Text.Contains( "24pt", StringComparison.Ordinal ), "CSS cleanup moved the caret away from its retained declaration" );
-            studio.CloseTestSession();
         } );
 
         Test( "Named style refactoring is an explicit suggested pattern and name approval in the Styles workflow",
@@ -219,7 +217,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "optimize-styles" );
             Check( BookStyles.Catalog( studio.Session.Project.After! ).Any( style => style.Id == approved && style.Name == "Pasus Ћ" ),
                 "The approved refactor suggestion did not create its named style" );
-            studio.CloseTestSession();
         } );
     }
 }

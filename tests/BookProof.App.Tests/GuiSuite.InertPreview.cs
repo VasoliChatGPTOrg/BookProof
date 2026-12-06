@@ -83,7 +83,6 @@ internal sealed partial class GuiSuite
             Check( probe.Connections == 0, "The preview or validation attempted resource connections: " + probe.Connections );
             Check( Preserved( revision, baseline ) && studio.Session.Project.After!.Documents.All( document => document.Dom.Body?.GetAttribute( ExecutedMarker ) is null ),
                 "Preview executed book script or changed the book" );
-            studio.CloseTestSession();
         } );
     }
 }

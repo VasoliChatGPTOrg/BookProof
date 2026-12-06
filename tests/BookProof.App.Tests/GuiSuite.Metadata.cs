@@ -76,7 +76,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "undo" );
             Check( Written() == package && studio.Session.Project.After!.Title == "A small editorial test" && Preserved( studio.Session.Project.Before!, originalBytes ),
                 "Undo did not restore the package, or the Original changed" );
-            studio.CloseTestSession();
         } );
 
         Test( "The metadata dialog shows the main fields and every other element, edits single values and keeps the rest unchanged",

@@ -165,7 +165,6 @@ internal sealed partial class GuiSuite
             Check( !Find<ListBox>( studio, "StudioProblems" ).Items.OfType<InspectionRow>().Any( row => row.Name == "Duplicate ID" )
                 && studio.Commands[ "export" ].All( command => command.IsEnabled ),
                 "Repaired drafts did not receive fresh validation" );
-            studio.CloseTestSession();
         } );
         Test( "Validation problems filter severities and open exact duplicate source ranges while retaining other drafts",
             () =>
@@ -264,7 +263,6 @@ internal sealed partial class GuiSuite
             filter.SelectedIndex = 3;
             Check( list.ItemCount == 0 && studio.CommandUnavailable( "problem-previous" ) == UiText.NoValidationProblemsListed
                 && studio.Commands[ "problem-next" ].All( control => !control.IsEnabled ), "An empty filter must leave nothing to step through" );
-            studio.CloseTestSession();
         } );
         // Issue #470 (shared contextual validation ribbon): every checking workspace reaches one validation state through the
         // same ribbon, with its severity counter, filter, previous and next, profile and report; the internal checks, the
@@ -472,7 +470,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "validation" );
             Check( analysis.ValidationRuns == runs + 1 && !ReferenceEquals( analysis.Validation, completed ) && !counter.Classes.Contains( "studio-validation-stale" ),
                 "Validation after a cancel did not run normally" );
-            studio.CloseTestSession();
         } );
         Test( "Validation source navigation refuses changed drafts stale profiles and replaced snapshots and opens removed original markers read only",
             () =>
@@ -506,7 +503,6 @@ internal sealed partial class GuiSuite
             Pump( studio.NavigateProblemAsync( removed ) );
             var editor = studio.Views[ BookSide.Original ].Editors[ "book.xhtml" ];
             Check( studio.State.ActiveSide == BookSide.Original && editor.IsReadOnly && editor.SelectedText.Contains( "id='removed-problem-page'" ) && Preserved( original, bytes ) && buffer.Draft == source );
-            studio.CloseTestSession();
         } );
         Test( "Validation failure clears result counters and a successful retry restores the real result",
             () =>
@@ -524,7 +520,6 @@ internal sealed partial class GuiSuite
             studio.Session.ChangeValidationProfile( new ValidationProfile() );
             Execute( studio, "validation" );
             Check( scope.Text!.Contains( "Committed revision" ) && !scope.Text.Contains( "failed" ) && !scope.Classes.Contains( "studio-validation-stale" ) && studio.Commands[ "export" ].All( c => c.IsEnabled ) );
-            studio.CloseTestSession();
         } );
         Test( "Validation includes original semantic audit and marks profile changes stale before retry",
             () =>
@@ -545,7 +540,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "validation" );
             Check( !scope.Text!.Contains( "Stale results" ) && Find<ListBox>( studio, "StudioProblems" ).Items.OfType<InspectionRow>().Any( r => r.Name == "Unapproved element" && r.Value == "<p>" ) );
             Check( original.Resources[ "book.xhtml" ].SequenceEqual( Sample( "revision.epub" ).Resources[ "book.xhtml" ] ) );
-            studio.CloseTestSession();
         } );
 
         Test( "Find scopes distinguish the current original from complete revision drafts and open the actual source",
@@ -579,7 +573,6 @@ internal sealed partial class GuiSuite
             studio.UpdateLayout();
             Check( results.Bounds.Height >= 64, "The Find result list is not tall enough to read its rows" );
             SaveLaidOutCapture( studio, "find-source-scopes.png" );
-            studio.CloseTestSession();
         } );
         Test( "Find Changes scope uses committed excerpts and the visible review filter",
             () =>
@@ -626,7 +619,6 @@ internal sealed partial class GuiSuite
                 $"Find draft navigation: {studio.GlobalStatus.Text}; {studio.State.ActivePath}/{studio.State.Editor}" );
             var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             Check( editor.Text.Substring( editor.SelectionStart, editor.SelectionLength ) == "needle draft" && buffer.Draft == "<html><broken>needle draft" && buffer.Error is not null && buffer.Modified );
-            studio.CloseTestSession();
         } );
         Test( "Find identifies PDF context and reports unreadable revision resources without losing valid results",
             () =>
@@ -639,7 +631,6 @@ internal sealed partial class GuiSuite
             studio.Session.Project.After!.Resources[ "unreadable.css" ] = [ 0xff, 0xff ];
             RunFind( studio, "error", 1 );
             Check( Find<ListBox>( studio, "StudioFindResults" ).ItemCount > 0 && Find<TextBlock>( studio, "StudioFindStatus" ).Text!.Contains( "1 unreadable resources" ) && studio.State.PdfFocused );
-            studio.CloseTestSession();
         } );
 
         Test( "Directional Code selections retain semantic and source locations through project reopen",
@@ -665,7 +656,6 @@ internal sealed partial class GuiSuite
             editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             view = studio.State.ViewFor( BookSide.Revision, "book.xhtml" );
             Check( editor.CaretOffset == start && editor.SelectionStart == start && editor.SelectionLength == end - start && view.Selection?.Direction == SelectionDirection.Backward );
-            studio.CloseTestSession();
         } );
         Test( "Design and read-only original selections record semantic anchors without editing book data",
             () =>
@@ -687,7 +677,6 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             var original = studio.State.ViewFor( BookSide.Original, "original.html" ).Selection;
             Check( original?.Direction == SelectionDirection.Backward && original.Anchor.Side == BookSide.Original && original.Active.Path == "original.html" && !studio.Session.Dirty && !studio.Session.HasDrafts );
-            studio.CloseTestSession();
         } );
 
         Test( "View continuity maps a reverse selection between Code Design and Split without applying its draft",
@@ -718,7 +707,6 @@ internal sealed partial class GuiSuite
             Check( editor.CaretOffset == start && editor.SelectionLength == 6 && buffer.Modified && buffer.Draft == draft && studio.State.ActivePath == "second.xhtml" );
             Execute( studio, "view-split" );
             Check( studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].CaretOffset == start && buffer.Draft == draft );
-            studio.CloseTestSession();
         } );
         Test( "View continuity retains the visible second resource through flow and scope changes",
             () =>
@@ -741,7 +729,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "entire-epub", "pages" );
             studio.UpdateLayout();
             Check( studio.State.ReadingResources[ BookSide.Revision ] == "second.xhtml" && !studio.Session.HasDrafts );
-            studio.CloseTestSession();
         } );
         Test( "View continuity preserves independent book zoom and PDF viewport across modes and project reopen",
             () =>
@@ -789,7 +776,6 @@ internal sealed partial class GuiSuite
             Check( Math.Abs( viewport.Offset.Y - 400 ) < 3, $"Project reopen lost the saved physical PDF viewport: {viewport.Offset}" );
             Check( originalBytes.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && revisionBytes.All( r => studio.Session.Project.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && studio.Session.Project.PdfContent.SequenceEqual( pdfBytes ) );
             SaveCapture( studio, "three-source-view-continuity.png" );
-            studio.CloseTestSession();
         } );
         Test( "View continuity enters Edit on the revision when the original was active",
             () =>
@@ -801,7 +787,6 @@ internal sealed partial class GuiSuite
             Pump( studio.RefreshLiveAsync() );
             Execute( studio, "mode-edit" );
             Check( studio.State.ActiveSide == BookSide.Revision && studio.DocumentStatus.Text!.StartsWith( "Revision", StringComparison.Ordinal ) && ( ( Grid ) studio.EditorHost.Content! ).ColumnDefinitions.Count == 1 );
-            studio.CloseTestSession();
         } );
     }
 

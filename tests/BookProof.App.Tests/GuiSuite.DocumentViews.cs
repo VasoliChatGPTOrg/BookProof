@@ -100,7 +100,6 @@ internal sealed partial class GuiSuite
                 Execute( studio, "view-code" );
             }
             Check( Preserved( studio.Session.Project.Before!, originalBytes ) );
-            studio.CloseTestSession();
         } );
 
         Test( "Retired Design controls cannot replace an invalid Code draft after view replacement",
@@ -115,7 +114,6 @@ internal sealed partial class GuiSuite
             retired.Text = "Stale paragraph edit";
             Dispatcher.UIThread.RunJobs();
             Check( buffer.Draft == "<html" && buffer.Error is not null && studio.Session.ChangeVersion == version && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Text == "<html" );
-            studio.CloseTestSession();
         } );
 
         Test( "Rich Design editing keeps inline typography while typing and preserves XHTML through Code and EPUB export",
@@ -173,7 +171,6 @@ internal sealed partial class GuiSuite
             Check( content.GetElementById( "ref1" )?.GetAttribute( MarkupAttributes.Href ) == "#note1", "Export lost the footnote reference" );
             Check( content.GetElementById( "page2" ) is not null, "Export lost the page marker" );
             Check( Preserved( original, originalBytes ), "Revision editing changed the Original" );
-            studio.CloseTestSession();
         } );
 
         Test( "Source folding analysis runs without StudioWindow and rejects superseded or disposed work",

@@ -50,7 +50,6 @@ internal sealed partial class GuiSuite
             Check( buffer.Draft == valid, "View toggles added a draft history entry" );
             Execute( studio, "redo" );
             Check( buffer.Draft == draft );
-            studio.CloseTestSession();
         } );
 
         Test( "Native Design guides paint over the presenter while retaining focus caret Unicode copy and IME composition",
@@ -83,7 +82,6 @@ internal sealed partial class GuiSuite
             var copied = studio.Clipboard!.TryGetTextAsync();
             Pump( copied );
             Check( copied.GetAwaiter().GetResult() == text, "Formatting marks entered the copied author text" );
-            studio.CloseTestSession();
         } );
 
         Test( "Displayed guides preserve shaped text geometry inline selection and Original bytes and disappear independently",
@@ -112,7 +110,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "whitespace", "formatting-marks" );
             PaintGuideControl( display );
             Check( display.MarksDrawn == 0 && display.SelectedText == selected && Preserved( book, original ) );
-            studio.CloseTestSession();
         } );
 
         Test( "Guide and ruler preferences survive project saving and EPUB export stays byte-identical",
@@ -166,7 +163,6 @@ internal sealed partial class GuiSuite
                 Check( !flow.ShowBlockBoundaries && flow.BlockBoundaries.SequenceEqual( boundaries ) );
             }
             Check( Preserved( book, baseline ) && !studio.Session.HasDrafts );
-            studio.CloseTestSession();
         } );
 
         Test( "Direct formatting marks underline only directly formatted text and leave the book and history unchanged",
@@ -192,7 +188,6 @@ internal sealed partial class GuiSuite
             Check( !studio.State.ShowDirectFormatting && DirectFormattingRuns( studio ).Length == 0, "Turning the marks off left them drawn" );
             Check( Preserved( book, baseline ) && !studio.Session.HasDrafts && !studio.Session.CanUndo && book.GetDocumentSource( "book.xhtml" ) == source,
                 "Direct formatting marks changed the book or its history" );
-            studio.CloseTestSession();
         } );
 
         Test( "Deferred Design paragraphs adopt current guide preferences when first realized",
@@ -214,7 +209,6 @@ internal sealed partial class GuiSuite
             Check( ( ( DesignTextBlock ) paragraph.Display ).Guides is { Whitespace: true, Formatting: true }
                 && ( ( DesignParagraphTextBox ) paragraph.Editor ).Guides is { Whitespace: true, Formatting: true } );
             Check( !studio.Session.HasDrafts && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
-            studio.CloseTestSession();
         } );
     }
 

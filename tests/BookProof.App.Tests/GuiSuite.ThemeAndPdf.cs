@@ -173,7 +173,6 @@ internal sealed partial class GuiSuite
             } );
             Execute( studio, "source-view-preferences" );
             Check( !studio.EditorHost.GetVisualDescendants().OfType<SourceOverview>().Any() && !studio.Session.HasDrafts );
-            studio.CloseTestSession();
         } );
         Test( "Themed diff text validation icons and read-only source overview retain semantic roles across theme changes",
             () =>
@@ -230,7 +229,6 @@ internal sealed partial class GuiSuite
                 Key = Key.End
             } );
             Check( studio.Views[ BookSide.Original ].Editors[ "original.html" ].IsReadOnly && Avalonia.Automation.AutomationProperties.GetName( map )!.Contains( "read-only" ) && Preserved( original, bytes ) && !studio.Session.HasDrafts );
-            studio.CloseTestSession();
         } );
         Test( "Inspector PDF preview shares the current raster retains collapsed state and leaves Edit source drafts intact",
             () =>
@@ -332,7 +330,6 @@ internal sealed partial class GuiSuite
             Pump( withoutPdf.SaveAsync( path ) );
             Pump( studio.LoadProjectLiveAsync( path ) );
             Check( preview.Source is null && !preview.IsVisible && status.Text!.Contains( "No PDF" ) && expander.IsExpanded && !Find<Button>( studio, "StudioInspectorPdfNext" ).IsEnabled );
-            studio.CloseTestSession();
         } );
         Test( "PDF zoom fits width or the whole page inside its inset and manual steps stay within view bounds",
             () =>
@@ -467,7 +464,6 @@ internal sealed partial class GuiSuite
             Pump( old );
             Pump( night );
             Check( studio.Session.Project.PdfPage == 1 && studio.State.PdfView.NightColors && PdfPixel( ( Avalonia.Media.Imaging.Bitmap ) image.Source!, 1 ).Red <= 28 );
-            studio.CloseTestSession();
         } );
 
         // The themed brand mark of 437b68eb. #503 (TD-56: no local function hides a suite member): the contrast checks call
@@ -510,7 +506,6 @@ internal sealed partial class GuiSuite
                 SaveCapture( studio, "brand-" + theme + ".png" );
             }
             Check( light != dark );
-            studio.CloseTestSession();
         } );
 
         Test( "Appearance persists and native System restores OS tracking",

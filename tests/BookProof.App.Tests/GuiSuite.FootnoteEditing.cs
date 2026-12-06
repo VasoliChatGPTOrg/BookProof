@@ -50,7 +50,6 @@ internal sealed partial class GuiSuite
             Pump( editing );
             Check( buffer.Draft == before && other.Draft == newer && studio.GlobalStatus.Text == UiText.FootnoteEditContextChanged );
             Check( Preserved( original, baseline ) );
-            studio.CloseTestSession();
         } );
 
         Test( "The native footnote dialog exposes accessible fields and themed geometry and returns the complete edit",
@@ -74,7 +73,6 @@ internal sealed partial class GuiSuite
             apply.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( editing );
             Check( editing.GetAwaiter().GetResult() is { Label: "[1]", Text: "Č & 😀", Backlink: "return" } );
-            studio.CloseTestSession();
         } );
     }
 

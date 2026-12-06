@@ -71,7 +71,6 @@ internal sealed partial class GuiSuite
             // A committed transaction rebuilds the pane, so the book's own source is read instead of the earlier editor.
             Check( XDocument.Parse( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) ).Descendants().Count( element => ( string? ) element.Attribute( "id" ) == FigureList.SectionId ) == 1,
                 "Generating again added a second list: " + studio.GlobalStatus.Text );
-            studio.CloseTestSession();
         } );
 
         Test( "Insert index rebuilds the entry list from marked terms, drops locators without an occurrence, sorts for the book and undoes in one step",
@@ -97,7 +96,6 @@ internal sealed partial class GuiSuite
             Check( Targets( entries[ 2 ] ).SequenceEqual( [ "book.xhtml#bookproof-index-1", "book.xhtml#bookproof-index-3" ] ) && entries[ 2 ].Elements().Where( element => element.Name.LocalName == "a" ).Select( element => element.Value ).SequenceEqual( [ "1", "2" ] ),
                 "The zebra entry kept a dead locator or missed an occurrence: " + index );
             UndoRestores( studio, () => Preserved( studio.Session.Project.After!, baseline ), "Undo did not restore both documents" );
-            studio.CloseTestSession();
         } );
 
         Test( "Compare names each pane by its role, swapping changes only their order and the status bar repeats no editor mode",
@@ -141,7 +139,6 @@ internal sealed partial class GuiSuite
             Pump( studio.DocumentTabActionTask );
             Settle( studio );
             Check( studio.State.OpenDocumentPathsFor( BookSide.Revision, studio.Session.Project.After! ).SequenceEqual( [ "second.xhtml" ] ), "Close others did not leave exactly the chosen tab" );
-            studio.CloseTestSession();
         } );
     }
 }

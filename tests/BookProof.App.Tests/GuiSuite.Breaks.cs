@@ -42,7 +42,6 @@ internal sealed partial class GuiSuite
                 "The thematic break did not split the paragraph in the draft: " + buffer.Draft );
             Execute( studio, "undo" );
             Check( buffer.Draft == chapter, "Undo did not remove the split and the break together: " + buffer.Draft );
-            studio.CloseTestSession();
         } );
 
         Test( "Insert page break makes the selected paragraph start a page with EPUB CSS, keeps its text and classes and undoes in one step",
@@ -100,7 +99,6 @@ internal sealed partial class GuiSuite
                 "The anchor was not inserted at the caret: " + buffer.Draft );
             Execute( studio, "undo" );
             Check( buffer.Draft == chapter, "Undo did not remove the anchor" );
-            studio.CloseTestSession();
         } );
 
         // Issue #271: auto-increment printed page proposes the label that follows the preceding marker, and the user
@@ -124,7 +122,6 @@ internal sealed partial class GuiSuite
             Check( buffer.Draft.Contains( "aria-label=\"XIV\"", StringComparison.Ordinal ) && buffer.Draft.Contains( "aria-label='xii'", StringComparison.Ordinal )
                 && PageBreakRole().Matches( buffer.Draft ).Count == 3,
                 "The corrected marker was not inserted: " + buffer.Draft );
-            studio.CloseTestSession();
         } );
 
         Test( "Use PDF page for marker proposes the calibrated label of the current PDF page and refuses missing or ambiguous labels",
@@ -148,7 +145,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "page-from-pdf" );
             Check( buffer.Draft == inserted && studio.GlobalStatus.Text!.Contains( UiText.Format( UiText.PdfPageHasNoPrintedLabel, 2 ) ), "An unmapped PDF page invented a label: " + studio.GlobalStatus.Text );
             Check( draft != inserted, "The approved marker was not kept" );
-            studio.CloseTestSession();
         } );
 
         Test( "Insert section break splits the document into a named spine document after it, keeps note links working and refuses paragraph text",
@@ -184,7 +180,6 @@ internal sealed partial class GuiSuite
                 "The split did not place the new document or repoint the note links: " + string.Join( ", ", paths ) );
             Execute( studio, "undo" );
             Check( !studio.Session.Project.After!.Resources.ContainsKey( "book-part.xhtml" ) && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == chapter, "Undo did not restore the single document" );
-            studio.CloseTestSession();
         } );
     }
 }

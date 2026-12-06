@@ -13,7 +13,6 @@ internal sealed partial class GuiSuite
             var studio = OpenRevisionSource( source );
             CheckLanguageFinding( studio, source, ProofingDiagnosticKind.Grammar, "en", "is", "are",
                 UiText.Format( UiText.GrammarProofingUnavailable, "fr" ) );
-            studio.CloseTestSession();
         } );
 
         // Issue #285 (installed spelling dictionaries, a7368d47): spelling follows the range language and reports a language

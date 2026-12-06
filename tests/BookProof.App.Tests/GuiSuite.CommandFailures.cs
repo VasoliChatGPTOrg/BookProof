@@ -131,7 +131,6 @@ internal sealed partial class GuiSuite
             Check( reports.Items.Count == 2, "An event failure was reported more than once" );
             dialog.Close();
             Pump( showing );
-            studio.CloseTestSession();
         } );
 
         Test( "Repeated recovered errors share one counted error report while distinct and fatal errors keep their own",
@@ -188,7 +187,6 @@ internal sealed partial class GuiSuite
             Check( studio.GlobalStatus.Text == "Fixture status before cancellation" && studio.Session.ChangeVersion == version && studio.Session.Project.After is null,
                 "Cancellation changed the status or loaded book" );
             Check( reports.Items.Count == 0 && studio.SearchCommandsFor( UiText.OpenEpub ).Any( match => match.Id == "open-revision" && match.DisabledReason is null ), "Cancellation reported a crash or left the command disabled" );
-            studio.CloseTestSession();
         } );
     }
 

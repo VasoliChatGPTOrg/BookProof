@@ -75,7 +75,6 @@ internal sealed partial class GuiSuite
                 "The zigzag, plain and hidden page breaks did not draw differently between the paragraphs" );
             Check( !studio.Session.HasDrafts && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == PrintedPagesChapter,
                 "Showing printed page breaks changed the book" );
-            studio.CloseTestSession();
         } );
 
         Test( "A book without printed page markers keeps one sheet in Pages however long it is",
@@ -87,7 +86,6 @@ internal sealed partial class GuiSuite
             var flow = RevisionFlow( studio );
             Check( flow.PrintedMarks.Count == 0 && flow.PageCount == 1 && flow.Bounds.Height > studio.Views[ BookSide.Revision ].DesignScroll!.Viewport.Height * 2,
                 $"BookProof invented page breaks for a book without markers: {flow.PageCount} sheets" );
-            studio.CloseTestSession();
         } );
     }
 

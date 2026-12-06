@@ -47,7 +47,6 @@ internal sealed partial class GuiSuite
             choice.SetResult( new( "1", "page-test" ) );
             Pump( editing );
             Check( buffer.Draft == newer && studio.GlobalStatus.Text == UiText.PageMarkerEditContextChanged );
-            studio.CloseTestSession();
         } );
         Test( "The native page marker editor exposes accessible label and ID fields with theme-owned geometry",
             () =>
@@ -65,7 +64,6 @@ internal sealed partial class GuiSuite
             dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, UiText.ApplyPageMarker ) ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( editing );
             Check( editing.GetAwaiter().GetResult() is { Label: "xvii", Id: "page-seventeen" } );
-            studio.CloseTestSession();
         } );
     }
 

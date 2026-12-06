@@ -34,7 +34,6 @@ internal sealed partial class GuiSuite
             studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Text = "<html";
             Check( Find<TextBlock>( studio, "StudioParagraphAlignment" ).Text == "—" );
             Check( Find<TextBlock>( studio, "StudioParagraphLeftIndent" ).Text == "—" );
-            studio.CloseTestSession();
         } );
 
         Test( "Paragraph Inspector reports mixed values in reverse and whole-body Code selections and excludes empty endpoints",
@@ -63,7 +62,6 @@ internal sealed partial class GuiSuite
                 editor.Text.IndexOf( "</body>", StringComparison.Ordinal ) ).Restore( editor, true );
             CheckParagraphValues( studio, UiText.MixedFormattingValues, UiText.MixedFormattingValues );
             Check( Preserved( book, baseline ) && !studio.Session.HasDrafts );
-            studio.CloseTestSession();
         } );
 
         Test( "Paragraph Inspector reads Original formatting without enabling author edits or changing imported bytes",
@@ -80,7 +78,6 @@ internal sealed partial class GuiSuite
             CheckParagraphValues( studio, "12px", "1.75" );
             Check( editor.IsReadOnly && !Find<ComboBox>( studio, "StudioInspectorStyle" ).IsEnabled );
             Check( Preserved( book, baseline ) && !studio.Session.HasDrafts );
-            studio.CloseTestSession();
         } );
     }
 
@@ -104,7 +101,6 @@ internal sealed partial class GuiSuite
             var css = Find<TextBox>( studio, "StudioParagraphCss" ).Text ?? "";
             Check( Find<TextBlock>( studio, "StudioParagraphLeftIndent" ).Text == "16px" && css.Contains( "min-height: 921.6px;", StringComparison.Ordinal ),
                 "The inspector did not follow the Code caret into the heading: " + css );
-            studio.CloseTestSession();
         } );
     }
 

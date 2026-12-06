@@ -25,7 +25,6 @@ internal sealed partial class GuiSuite
                 var saved = Completed( ReviewProject.LoadAsync( path ) );
                 Check( saved.Profile.Ruleset == ruleset && saved.Profile.AllowedClasses.SetEquals( [ "custom-class" ] ) );
             }
-            studio.CloseTestSession();
         } );
 
         Test( "Validation presentation distinguishes every phase while retaining committed counts scope and pending draft details",

@@ -196,7 +196,6 @@ internal sealed partial class GuiSuite
                 "A step on a mixed selection changed the characters: " + studio.GlobalStatus.Text );
             Execute( studio, "undo", "undo" );
             UndoRestores( studio, () => Preserved( studio.Session.Project.After!, baseline ), "Undo did not remove the font size step exactly" );
-            studio.CloseTestSession();
         } );
     }
 }

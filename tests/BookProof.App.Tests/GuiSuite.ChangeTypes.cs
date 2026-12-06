@@ -49,8 +49,6 @@ internal sealed partial class GuiSuite
                 Check( AutomationProperties.GetName( card )!.Contains( label.Text! ), "The accessible card name hid its type" );
                 Check( !string.IsNullOrWhiteSpace( AutomationProperties.GetHelpText( label ) ), "A type label did not explain its evidence" );
             }
-
-            studio.CloseTestSession();
         } );
 
         Test( "A stale change type dialog cannot navigate over a newer draft",
@@ -68,7 +66,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "change-types" );
             Check( buffer.Draft.EndsWith( "<broken>", StringComparison.Ordinal ) && buffer.Error is not null, "A returned observation replaced the newer invalid draft" );
             Check( studio.State.ActiveSide == active && ReferenceEquals( studio.Views[ BookSide.Revision ].Editors[ buffer.Path ], code ), "Stale evidence changed the active editor" );
-            studio.CloseTestSession();
         } );
 
         Test( "Evidence navigation refuses a pending source draft and opens a matching Original source read-only",
@@ -168,7 +165,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "change-types" );
             Check( !called && studio.GlobalStatus.Text == UiText.ChangeTypesUnavailable, "An unavailable comparison opened an evidence dialog" );
             Check( CommandMenuItems( studio, "change-types" ).All( item => !item.IsEnabled ), "The comparison menu offered unavailable analysis" );
-            studio.CloseTestSession();
         } );
     }
 }

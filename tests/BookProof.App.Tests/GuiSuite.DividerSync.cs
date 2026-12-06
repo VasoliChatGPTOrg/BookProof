@@ -72,7 +72,6 @@ internal sealed partial class GuiSuite
             Check( studio.State.EffectiveSyncMode == SynchronizationMode.Locked && locked.Classes.Contains( "locked" ) && items.Single( item => Equals( item.Tag, "sync-locked" ) ).IsChecked,
                 "Choosing Locked in the options menu did not lock synchronization" );
             menu.Hide();
-            studio.CloseTestSession();
         } );
 
         Test( "A synchronization cancelled by the next one leaves the shared map build running and new drafts replace it",

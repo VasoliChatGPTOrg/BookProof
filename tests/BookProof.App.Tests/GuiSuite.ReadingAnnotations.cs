@@ -72,7 +72,6 @@ internal sealed partial class GuiSuite
             ReopenProject( studio, "annotations.bookproof" );
             Check( studio.State.Annotations.Length == 2 && studio.State.AnnotationDisplay.Margin == AnnotationMargin.Left && Preserved( studio.Session.Project.After!, bytes ),
                 "The annotations or their margin did not survive reopening, or the book changed" );
-            studio.CloseTestSession();
         } );
     }
 }

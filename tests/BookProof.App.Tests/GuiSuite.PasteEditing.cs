@@ -48,7 +48,6 @@ internal sealed partial class GuiSuite
             answer.SetResult( PasteMode.SupportedFormatting );
             Pump( pasting );
             Check( buffer.Draft == newer && studio.GlobalStatus.Text == UiText.PasteContextChanged );
-            studio.CloseTestSession();
         } );
         // Introduced by fd52392b "Add sanitized paste choices with shared source ranges and clipboard injection" (no issue
         // cited): a superseded asynchronous clipboard read opens no paste dialog and cannot overwrite newer source.
@@ -75,7 +74,6 @@ internal sealed partial class GuiSuite
             content.SetResult( new( "OLD", "<em>OLD</em>" ) );
             Pump( pasting );
             Check( code.Text == newer );
-            studio.CloseTestSession();
         } );
         Test( "The native Design Paste event routes through the injected clipboard and sanitized paste options exactly once",
             () =>
@@ -92,7 +90,6 @@ internal sealed partial class GuiSuite
             WaitForUi( () => buffer.Draft.Contains( "NEW", StringComparison.Ordinal ) );
             Check( clipboard.Reads == 1 && !buffer.Draft.Contains( "run()", StringComparison.Ordinal ) );
             Check( XDocument.Parse( buffer.Draft ).Descendants().Single( element => ( string? ) element.Attribute( "id" ) == "a" ).Value == "AlNEWpha bold" );
-            studio.CloseTestSession();
         } );
         Test( "Pasting identical text keeps the native editing caret and focus without adding draft history",
             () =>
@@ -107,7 +104,6 @@ internal sealed partial class GuiSuite
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             Check( !buffer.Modified && !buffer.CanUndo );
             Check( paragraph.Editor.IsKeyboardFocusWithin && paragraph.Editor.CaretIndex == 5 && paragraph.Editor.SelectionStart == paragraph.Editor.SelectionEnd );
-            studio.CloseTestSession();
         } );
         Test( "The native paste dialog exposes all three accessible choices and an inert text preview with themed dimensions",
             () =>
@@ -126,7 +122,6 @@ internal sealed partial class GuiSuite
             dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, UiText.Paste ) ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( editing );
             Check( editing.GetAwaiter().GetResult() == PasteMode.SupportedFormatting );
-            studio.CloseTestSession();
         } );
     }
 

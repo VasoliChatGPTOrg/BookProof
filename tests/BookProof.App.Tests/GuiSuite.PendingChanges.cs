@@ -31,7 +31,6 @@ internal sealed partial class GuiSuite
             Pump( studio.SaveProjectToAsync( Path.Combine( TempDirectory, "source-states.bookproof" ) ) );
             Check( !studio.Session.CaptureChanges().RequiresSave && studio.SaveLabel.Text == UiText.Saved
                 && studio.Session.Project.After!.GetDocumentSource( buffer.Path ) == draft );
-            studio.CloseTestSession();
         } );
 
         Test( "Pending drafts lists inactive XHTML and CSS and opens an exact syntax error without applying any source",
@@ -59,7 +58,6 @@ internal sealed partial class GuiSuite
             Check( studio.Views[ BookSide.Revision ].Header!.Role.Text == UiText.InvalidDraft && Preserved( book, baseline ) );
             var help = UiText.Format( UiText.ProjectHasPendingDraftsHelp, 3, 1 );
             Check( Equals( ToolTip.GetTip( studio.SaveLabel ), help ) && AutomationProperties.GetHelpText( studio.SaveLabel ) == help );
-            studio.CloseTestSession();
         } );
 
         Test( "Apply from the pending overview commits one global transaction keeps Original intact and still requires project Save",
@@ -90,7 +88,6 @@ internal sealed partial class GuiSuite
             Check( Preserved( studio.Session.Project.After!, baseline ) && !studio.Session.HasDrafts );
             Execute( studio, "redo" );
             Check( first.Draft == sourceDraft && css.Draft == styleDraft && Preserved( original, originalBytes ) );
-            studio.CloseTestSession();
         } );
 
         Test( "A changed or cancelled pending overview cannot apply newer drafts",
@@ -118,7 +115,6 @@ internal sealed partial class GuiSuite
             answer.SetResult( new( PendingDraftAction.ApplyAll ) );
             Pump( showing );
             Check( buffer.Draft == newer && buffer.Modified && studio.GlobalStatus.Text == UiText.PendingDraftListChanged );
-            studio.CloseTestSession();
         } );
 
         Test( "The native pending overview explains Apply separately from Save disables invalid bulk application and exposes accessible themed rows",
@@ -143,7 +139,6 @@ internal sealed partial class GuiSuite
             Find<Button>( dialog, "PendingDraftOpen" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( shown );
             Check( shown.GetAwaiter().GetResult() is { Action: PendingDraftAction.Open, Path: DraftStylesheet } && css.Modified && first.Modified );
-            studio.CloseTestSession();
         } );
     }
 

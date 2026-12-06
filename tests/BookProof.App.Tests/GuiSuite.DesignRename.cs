@@ -35,7 +35,6 @@ internal sealed partial class GuiSuite
             Check( Renamed( "Press style" ) == "Press style" && studio.GlobalStatus.Text == UiText.Format( UiText.BookDesignRenamed, "Press style" ),
                 "The saved design was not renamed: " + studio.GlobalStatus.Text );
             Check( Renamed( "Classic" ) == "Press style", "A built-in name was accepted" );
-            studio.CloseTestSession();
         } );
 
         // Issue #261: exporting a book design writes a portable file without changing the book; issue #260 added importing it,
@@ -72,7 +71,6 @@ internal sealed partial class GuiSuite
             Check( BookThemes.Catalog( studio.Session.Project.After! ).Any( theme => theme.Name == previewed!.Design.Name && !BookThemes.IsPreset( theme ) )
                 && studio.GlobalStatus.Text == UiText.Format( UiText.BookDesignImported, previewed!.Design.Name ),
                 "The confirmed import was not saved: " + studio.GlobalStatus.Text );
-            studio.CloseTestSession();
         } );
 
         Test( "Book colors apply a chosen palette as the book's own stylesheet, cancel without edits and undo",

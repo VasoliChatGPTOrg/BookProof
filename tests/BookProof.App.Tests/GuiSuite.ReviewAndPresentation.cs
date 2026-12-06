@@ -26,7 +26,6 @@ internal sealed partial class GuiSuite
             Check( runs.Any( r => r.Text?.Contains( "eror" ) == true && r.TextDecorations == Avalonia.Media.TextDecorations.Strikethrough ) );
             Check( runs.Any( r => r.Text?.Contains( "error" ) == true && r.TextDecorations == Avalonia.Media.TextDecorations.Underline ) );
             Check( studio.Session.Project.After.GetDocumentSource( "book.xhtml" ) == source && !studio.Session.HasDrafts );
-            studio.CloseTestSession();
         } );
 
         Test( "Correction fields always refer to the same selected change",
@@ -42,7 +41,6 @@ internal sealed partial class GuiSuite
                 var after = Find<TextBox>( studio, "StudioAfterChange" );
                 Check( before.IsReadOnly && before.Text == change.BeforeText && !after.IsReadOnly && after.Text == change.AfterText );
             }
-            studio.CloseTestSession();
         } );
 
         Test( "Reviewed toggles back to pending without editing either book",
@@ -71,7 +69,6 @@ internal sealed partial class GuiSuite
             Check( !studio.Session.Project.Reviewed.Contains( selected.Fingerprint ) );
             Check( studio.Session.Project.Before.GetDocumentSource( "original.html" ) == before );
             Check( studio.Session.Project.After.GetDocumentSource( "book.xhtml" ) == after && !studio.Session.HasDrafts );
-            studio.CloseTestSession();
         } );
 
         Test( "Change kinds, Accept, Restore and review states carry an icon shape or text in addition to color",
@@ -95,7 +92,6 @@ internal sealed partial class GuiSuite
                         $"{command} relies on color without an icon and a name" );
                 }
             }
-            studio.CloseTestSession();
         } );
 
         Test( "Apply and next is atomic and an invalid draft keeps the current change",
@@ -116,7 +112,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "apply-next" );
             Check( ReferenceEquals( book, studio.Session.Project.After ) && ReferenceEquals( list.SelectedItem, next ) );
             Check( Find<TextBlock>( studio, "StudioStatus" ).Text!.Contains( "draft", StringComparison.OrdinalIgnoreCase ) );
-            studio.CloseTestSession();
         } );
 
         Test( "Split refreshes valid source and keeps caret and invalid drafts intact",
@@ -141,7 +136,6 @@ internal sealed partial class GuiSuite
             Check( buffer.Draft == "<html><broken>" && buffer.Error is not null && buffer.ValidPreview == lastValid );
             Check( studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Any( t => t.Text?.Contains( "last valid XHTML" ) == true ) );
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "OCR error" ) );
-            studio.CloseTestSession();
         } );
 
         Test( "Linked Split resizes by keyboard and mouse without replacing its shared editor or draft",
@@ -176,7 +170,6 @@ internal sealed partial class GuiSuite
             studio.UpdateLayout();
             Check( Math.Abs( split.ColumnDefinitions[ 0 ].ActualWidth - split.ColumnDefinitions[ 2 ].ActualWidth ) < 2 && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).SplitRatio == .5 );
             Check( Avalonia.Automation.AutomationProperties.GetHelpText( divider )?.Contains( "Left/Right" ) == true );
-            studio.CloseTestSession();
         } );
         Test( "Linked Split edits both views in one buffer and restores its divider from the project",
             () =>
@@ -223,7 +216,6 @@ internal sealed partial class GuiSuite
             studio.UpdateLayout();
             var originalSplit = studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( g => g.Classes.Contains( "studio-linked-split" ) && g.Tag is DocumentLocation { Side: BookSide.Original } );
             Check( studio.Views[ BookSide.Original ].Editors[ "book.xhtml" ].IsReadOnly && !originalSplit.GetVisualDescendants().OfType<TextBox>().Any( t => t.AcceptsReturn ) );
-            studio.CloseTestSession();
         } );
 
         Test( "Responsive workspace gives documents room without recreating the editor or losing pane sizes",
@@ -250,7 +242,6 @@ internal sealed partial class GuiSuite
             ResizeStudio( studio, 1480 );
             Check( studio.LeftHost.IsVisible && studio.InspectorHost.IsVisible && studio.Body.ColumnDefinitions[ 0 ].Width.Value == 286 && studio.Body.ColumnDefinitions[ 4 ].Width.Value == 230 );
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "OCR error" ) && buffer.Modified );
-            studio.CloseTestSession();
         } );
         Test( "Responsive workspace panels remain reachable from the View ribbon and retain explicit visibility in the project",
             () =>
@@ -272,7 +263,6 @@ internal sealed partial class GuiSuite
             studio.UpdateLayout();
             Check( studio.LeftHost.IsVisible && studio.State.NavigatorPinned && !studio.InspectorHost.IsVisible );
             Execute( studio, "auto-panels" );
-            studio.CloseTestSession();
         } );
         Test( "Responsive workspace keeps three full sources usable at the minimum window width",
             () =>
@@ -286,7 +276,6 @@ internal sealed partial class GuiSuite
             Check( new[] { 0, 2, 4 }.All( i => sources.ColumnDefinitions[ i ].ActualWidth > 300 ) );
             Check( studio.Session.Project.PdfContent.SequenceEqual( pdf ) && !studio.Session.HasDrafts );
             SaveCapture( studio, "narrow-three-way.png" );
-            studio.CloseTestSession();
         } );
 
         Test( "Normal startup opens a single EPUB from the editor and keeps its draft when entering Compare",
@@ -319,7 +308,6 @@ internal sealed partial class GuiSuite
             Check( studio.Session.Project.Before is not null && ReferenceEquals( buffer, studio.Session.FindBuffer( BookSide.Revision, buffer.Path ) ) );
             Execute( studio, "three-way", "mode-edit" );
             Check( studio.State.Mode == WorkMode.Edit && studio.State.RibbonTab == StudioRibbonTab.Home && buffer.Draft == "<invalid" && buffer.Modified );
-            studio.CloseTestSession();
         } );
         Test( "Demo opens its editable EPUB with the OCR sources available on Compare",
             () =>
@@ -360,7 +348,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "view-design" );
             Check( studio.Commands[ "pages" ].All( c => c.IsEnabled ) && studio.Commands[ "ruler" ].All( c => c.IsEnabled ) );
             Check( !studio.Session.HasDrafts );
-            studio.CloseTestSession();
         } );
 
         Test( "Three-way workspace renders a full PDF pane with independent controls",
@@ -388,7 +375,6 @@ internal sealed partial class GuiSuite
             Check( studio.Commands[ "view-code" ].All( c => c.IsVisible ) );
             Execute( studio, "two-way" );
             Check( ( ( Grid ) studio.EditorHost.Content! ).ColumnDefinitions.Count == 3 && studio.InspectorHost.IsVisible );
-            studio.CloseTestSession();
         } );
 
         Test( "PDF alignment follows page markers, offsets and calibrated anchors",
@@ -409,7 +395,6 @@ internal sealed partial class GuiSuite
             Check( studio.Session.Project.PdfPage == 1 );
             Execute( studio, "reset-anchors" );
             Check( studio.Session.Project.PageMapping.Offset == 1 && studio.Session.Project.PdfPage == 3 );
-            studio.CloseTestSession();
         } );
         // Introduced by 4704d2c3 "Implement PDF-05 page mapping and explicit source calibration": a nonnumeric printed
         // page stays unresolved until explicit calibration. Issue #503 (TD-56): the roman-labelled books come from
@@ -426,7 +411,6 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Execute( studio, "set-anchor" );
             Check( studio.Session.Project.PdfPage == 2 && Find<TextBlock>( studio, "StudioPdfMapping" ).Text!.Contains( "calibrated" ) );
-            studio.CloseTestSession();
         } );
 
         Test( "PDF page controls navigate and fit the source without changing its bytes",
@@ -447,7 +431,6 @@ internal sealed partial class GuiSuite
             var viewport = image.GetVisualAncestors().OfType<ScrollViewer>().First();
             Check( image.Bounds.Width <= viewport.Bounds.Width && image.Bounds.Height <= viewport.Bounds.Height );
             Check( bytes.SequenceEqual( studio.Session.Project.PdfContent ) );
-            studio.CloseTestSession();
         } );
 
         Test( "PDF follow is optional and invalid mappings do not move to an invented page",
@@ -467,7 +450,6 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Check( studio.Session.Project.PdfPage == originalPage );
             Check( Find<TextBlock>( studio, "StudioPdfMapping" ).Text!.Contains( "calibration required" ) );
-            studio.CloseTestSession();
         } );
 
         Test( "Word-style dialog validates CSS, previews it and commits through the actual ribbon",
@@ -507,8 +489,6 @@ internal sealed partial class GuiSuite
             {
                 studio.CaptureRenderedFrame()?.Save( Path.Combine( homeCaptures, "home-styles.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
             }
-
-            studio.CloseTestSession();
         } );
 
         Test( "Named style gallery, editor and inspector share CSS presentation and caption-independent choices",
@@ -570,7 +550,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "new-style" );
             Check( offered is { } created && created.Name == UiText.NewStyle && created.Tag == HtmlTags.Paragraph && BookStyles.Catalog( studio.Session.Project.After! ).All( existing => existing.Id != created.Id && existing.ClassName != created.ClassName ),
                 "New style did not start from a unique localized managed copy" );
-            studio.CloseTestSession();
         } );
 
         Test( "Design and Code paragraph selection apply semantic styles through the Styles gallery",
@@ -606,7 +585,6 @@ internal sealed partial class GuiSuite
             studio.ActivatePdfSource();
             Execute( studio, "select-style:body" );
             Check( ReferenceEquals( after, studio.Session.Project.After ) );
-            studio.CloseTestSession();
         } );
 
         Test( "Document paper and ink switch independently of the app theme without changing EPUB or PDF",
@@ -649,7 +627,6 @@ internal sealed partial class GuiSuite
             Check( source == buffer.Draft && studio.Session.Dirty == dirty && studio.Session.CanUndo == canUndo );
             Check( resources.All( p => studio.Session.Project.After.Resources[ p.Key ].SequenceEqual( p.Value ) ) && resources.Count == studio.Session.Project.After.Resources.Count );
             Check( studio.Session.Project.Before.OriginalContent.SequenceEqual( original ) && studio.Session.Project.PdfContent.SequenceEqual( pdf ) );
-            studio.CloseTestSession();
         } );
 
         // Introduced by 346ebd8c "Implement MODE-10 versioned project workspace persistence": a reopened project
@@ -799,7 +776,6 @@ internal sealed partial class GuiSuite
             Check( studio.SourcePositionStatus.Text!.Contains( "UTF-8 on Apply" ) && studio.DocumentStatus.Text!.Contains( "Draft" ) );
             Execute( studio, "view-design" );
             Check( !studio.SourcePositionStatus.IsVisible );
-            studio.CloseTestSession();
         } );
     }
 }

@@ -56,7 +56,6 @@ internal sealed partial class GuiSuite
             Check( studio.Session.Project.After!.Title == book.Title && buffer.Draft == originalCss );
             Execute( studio, "redo" );
             Check( studio.Session.Project.After!.Title == "Resource editor title" && buffer.Draft == editedCss );
-            studio.CloseTestSession();
         } );
     }
 }

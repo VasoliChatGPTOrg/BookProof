@@ -37,7 +37,6 @@ internal sealed partial class GuiSuite
             Check( studio.Session.Project.Reviewed.Count == 2 );
             Execute( studio, "undo" );
             Check( studio.Session.Project.Reviewed.Count == 0 );
-            studio.CloseTestSession();
         } );
 
         Test( "Accepting visible file hunks is one decision Undo and Redo without replacing either book",
@@ -90,7 +89,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "accept-visible" );
             Check( !called && correction.Text == "pending correction", "Batch acceptance discarded the unapplied correction" );
             Check( studio.GlobalStatus.Text == UiText.ReviewBatchPendingCorrection, "The pending-correction policy was not explained" );
-            studio.CloseTestSession();
         } );
 
         Test( "Committed batch review excludes and preserves invalid source drafts",

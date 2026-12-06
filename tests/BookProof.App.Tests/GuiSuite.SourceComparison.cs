@@ -24,7 +24,6 @@ internal sealed partial class GuiSuite
             Check( buffer.Draft == draft && buffer.Modified && !studio.Session.CanUndo
                 && ReferenceEquals( before, studio.Session.Project.Before ) && ReferenceEquals( after, studio.Session.Project.After ),
                 "Choosing Semantic Text changed a book, a draft or committed history" );
-            studio.CloseTestSession();
         } );
 
         Test( "Compare sources lists the changed XHTML and CSS files of the Original and the revision without changing either book",
@@ -48,7 +47,6 @@ internal sealed partial class GuiSuite
             Check( shown.Length == 2 && shown[ 0 ] is { BeforePath: "original.html", AfterPath: "book.xhtml" } && shown[ 1 ] is { BeforePath: null, AfterPath: "nav.xhtml" }
                 && studio.GlobalStatus.Text == UiText.Format( UiText.SourceFilesDiffer, 2 ) && Preserved( original, originalBytes ) && Preserved( revision, revisionBytes ),
                 "The changed source files were not listed: " + string.Join( ", ", shown.Select( file => file.Path ) ) );
-            studio.CloseTestSession();
         } );
 
         Test( "The source comparison shows each file side by side or inline with each side's line numbers and moves between changes and files",

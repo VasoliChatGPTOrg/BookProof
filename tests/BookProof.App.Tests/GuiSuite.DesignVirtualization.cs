@@ -74,7 +74,6 @@ internal sealed partial class GuiSuite
                 }
             }
             Check( Preserved( book, baseline ), "Virtualization changed committed book resources" );
-            studio.CloseTestSession();
         } );
     }
 }

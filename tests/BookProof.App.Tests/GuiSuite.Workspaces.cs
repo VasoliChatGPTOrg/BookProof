@@ -63,7 +63,6 @@ internal sealed partial class GuiSuite
             ReopenProject( studio, "workspace-review.bookproof" );
             Check( studio.State.ActiveWorkspace == WorkspaceKind.Review && studio.State.Surfaces.ContainsKey( WorkspaceKind.Styles ),
                 "The open workspace or another workspace's state did not survive reopening the project" );
-            studio.CloseTestSession();
         } );
 
         Test( "Work mode commands and workspaces stay consistent and a workspace without its sources explains why",

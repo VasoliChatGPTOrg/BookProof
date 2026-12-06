@@ -95,7 +95,6 @@ internal sealed partial class GuiSuite
             }
             StudioAppearance.Show( AppearancePreference.Light );
             Check( studio.ActualThemeVariant == ThemeVariant.Light );
-            studio.CloseTestSession();
         } );
 
         // Issue #54 (THEME-10): every icon stays inside its 24-unit grid and draws visible strokes at each size and

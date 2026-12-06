@@ -38,7 +38,6 @@ internal sealed partial class GuiSuite
             var before = buffer.Draft;
             Execute( studio, "indent-list" );
             Check( buffer.Draft == before && !buffer.Modified );
-            studio.CloseTestSession();
         } );
     }
 

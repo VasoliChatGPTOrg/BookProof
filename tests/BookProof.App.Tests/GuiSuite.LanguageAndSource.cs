@@ -74,7 +74,6 @@ internal sealed partial class GuiSuite
             Check( buffer.Draft == source && other.Draft == pending );
             Execute( studio, "redo" );
             Check( buffer.Draft == changed && other.Draft == pending );
-            studio.CloseTestSession();
         } );
         Test( "Language editing separates current HTML scope from Design element overrides and leaves package language and other files intact",
             () =>
@@ -125,7 +124,6 @@ internal sealed partial class GuiSuite
             }
 
             Check( other.Draft == otherSource && book.Resources[ book.PackagePath! ].SequenceEqual( package ) && book.GetDocumentSource( "book.xhtml" ) == source );
-            studio.CloseTestSession();
         } );
         // Issue #176 (EDIT-14): a language change applies only to the scope it names; this protects cancellation, the
         // refusal of a stale caret, profile or resource, read-only sources and a removed profile.
@@ -209,7 +207,6 @@ internal sealed partial class GuiSuite
             studio.ActivateBookSource( BookSide.Original, "book.xhtml" );
             Execute( studio, "view-code", "document-language" );
             Check( !invoked && studio.SearchCommandsFor( "document-language" ).Single().DisabledReason is not null && Preserved( original, bytes ) );
-            studio.CloseTestSession();
         } );
         // Issue #176 (EDIT-14): the language dialog validates BCP 47 tags, states its scope and offers inheritance
         // without attributes the active profile forbids.
@@ -361,7 +358,6 @@ internal sealed partial class GuiSuite
             Settle( studio );
             Check( probe.Connections == 0, "Local workflows attempted resource connections: " + probe.Connections );
             Check( original.Documents.Single().Dom.Body!.GetAttribute( "data-bookproof-executed" ) is null && Preserved( original, baseline ) && studio.Session.Project.Before!.Documents.Single().Dom.Body!.GetAttribute( "data-bookproof-executed" ) is null );
-            studio.CloseTestSession();
         } );
 
         Test( "Source layout folding wrapping indentation and matching stay view-local and reveal targets without applying drafts",
@@ -509,7 +505,6 @@ internal sealed partial class GuiSuite
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
             Execute( studio, "view-code" );
             Check( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Options.IndentationSize == 4 && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Options.ConvertTabsToSpaces && !studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).SourceFolding );
-            studio.CloseTestSession();
         } );
         Test( "The Source Word Wrap command changes visual rows without changing the draft, caret, history, flow or scope",
             () =>
@@ -557,7 +552,6 @@ internal sealed partial class GuiSuite
             var apply = Find<Button>( dialog, "SourceViewApply" );
             Check( apply.IsEffectivelyVisible && apply.TranslatePoint( new Point( 0, apply.Bounds.Height ), dialog )!.Value.Y <= dialog.Bounds.Height, "Apply must remain reachable without scrolling" );
             dialog.Close();
-            studio.CloseTestSession();
         } );
 
         Test( "Source layout guides clip to the physical viewport inside an unbounded whole EPUB source stack",
@@ -579,7 +573,6 @@ internal sealed partial class GuiSuite
             var features = studio.SourceFeatures[ editor ];
             Check( features.GuideSegmentsDrawn > 0 && features.GuideSegmentsDrawn < 100, "Guide draw work must follow the physical viewport, not all 500 document lines: " + features.GuideSegmentsDrawn );
             Check( !studio.Session.HasDrafts && book.GetDocumentSource( "second.xhtml" ) == source );
-            studio.CloseTestSession();
         } );
 
         Test( "Portable Edit-only projects retain applied text source selection and optional PDF after moving away from deleted inputs",
@@ -724,7 +717,6 @@ internal sealed partial class GuiSuite
             studio.Answers.Unsaved = () => Task.FromResult( ConfirmationChoice.Discard );
             Pump( studio.LoadProjectLiveAsync( path, confirmReplacement: true ) );
             Check( !ReferenceEquals( studio.Session, session ) && !studio.Session.HasDrafts );
-            studio.CloseTestSession();
         } );
         Test( "Project compatibility workspace recovery explains copy-only Save and blocks overwrite before applying drafts",
             () =>
@@ -762,7 +754,6 @@ internal sealed partial class GuiSuite
             Pump( loading );
             var loaded = loading.GetAwaiter().GetResult();
             Check( !loaded.RequiresCompatibilityCopy && loaded.Reviewed.SetEquals( studio.Session.Project.Reviewed ) && loaded.After!.GetDocumentSource( "book.xhtml" ).Contains( "retained edit" ) );
-            studio.CloseTestSession();
         } );
 
         Test( "Project compatibility retains recovered input protection for EPUB and JSON outputs after saving a copy",
@@ -841,7 +832,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "source-match-tag" );
             Check( editor.Text == "<html><broken>" && buffer.Error is not null && studio.GlobalStatus.Text!.StartsWith( "Source navigation unavailable", StringComparison.Ordinal ) );
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
-            studio.CloseTestSession();
         } );
         Test( "Source navigation local references open current target drafts across tabs and protect originals and external resources",
             () =>
@@ -890,7 +880,6 @@ internal sealed partial class GuiSuite
             Check( studio.SearchCommandsFor( "source-replace" ).Single().DisabledReason is not null );
             Execute( studio, "source-open-reference" );
             Check( studio.State.ActiveSide == BookSide.Original && studio.State.ActivePath == "second.xhtml" && studio.Views[ BookSide.Original ].Editors[ "second.xhtml" ].IsReadOnly && Preserved( original, bytes ) && target.Modified );
-            studio.CloseTestSession();
         } );
         Test( "Source navigation line dialog uses bounded source coordinates and cancellation leaves the editor unchanged",
             () =>
@@ -912,7 +901,6 @@ internal sealed partial class GuiSuite
             dialog.Close();
             Execute( studio, "view-design" );
             Check( studio.SearchCommandsFor( "source-go-line" ).Single().DisabledReason is not null );
-            studio.CloseTestSession();
         } );
     }
 }

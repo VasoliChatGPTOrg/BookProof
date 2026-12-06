@@ -379,7 +379,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "previous-note" );
             Check( At() == "r1", "Previous note did not return to the first reference: " + At() );
             Check( Preserved( studio.Session.Project.After!, baseline ) && code.Text.Contains( "First note", StringComparison.Ordinal ), "Note navigation changed the book" );
-            studio.CloseTestSession();
         } );
 
         Test( "A collapsed ribbon group shows its whole caption",
@@ -396,7 +395,6 @@ internal sealed partial class GuiSuite
                 Check( caption.Text == AutomationProperties.GetName( group ) && caption.TextTrimming == Avalonia.Media.TextTrimming.None && caption.TextLayout.TextLines.All( line => !line.HasCollapsed ),
                     "A collapsed group truncates its caption: " + caption.Text );
             }
-            studio.CloseTestSession();
         } );
     }
 

@@ -38,7 +38,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "mode-edit" );
             Check( studio.SearchCommandsFor( "show-ocr-diffs" ).Single( match => match.Id == "show-ocr-diffs" ).DisabledReason == UiText.OcrDifferencesRequireCompare,
                 "Edit offered OCR difference marks without a comparison" );
-            studio.CloseTestSession();
         } );
     }
 }

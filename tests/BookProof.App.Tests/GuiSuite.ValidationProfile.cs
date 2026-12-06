@@ -44,7 +44,6 @@ internal sealed partial class GuiSuite
             Pump( studio.SaveProjectToAsync( path ) );
             var saved = Completed( ReviewProject.LoadAsync( path ) ).Profile;
             Check( saved.ToJson() == studio.Session.Project.Profile.ToJson() && !saved.BlockExportOnErrors && saved.AllowedElements.Contains( "mark" ), "The project did not keep the changed profile" );
-            studio.CloseTestSession();
         } );
 
         Test( "Wrap and list commands refuse elements the active profile does not permit before the draft changes, and Apply refuses typed ones by name",
@@ -75,7 +74,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "apply-drafts" );
             Check( buffer.Draft == typed && Preserved( studio.Session.Project.After!, committed ) && studio.GlobalStatus.Text?.Contains( "<ul>", StringComparison.Ordinal ) == true,
                 "Apply did not refuse a typed element by name: " + studio.GlobalStatus.Text );
-            studio.CloseTestSession();
         } );
 
         Test( "The validation profile dialog lists every allowed set, refuses names with whitespace and yields an equal profile when unchanged",

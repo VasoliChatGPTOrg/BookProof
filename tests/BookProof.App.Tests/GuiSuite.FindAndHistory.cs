@@ -159,7 +159,6 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Pump( studio.FindTask );
             Check( !representation.IsEnabled );
-            studio.CloseTestSession();
         } );
 
         Test( "Find options expose case word and regex modes without normalizing text or claiming invalid regex success",
@@ -210,7 +209,6 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Pump( studio.FindTask );
             Check( Find<Button>( studio, "StudioFindOptions" ).IsEnabled && buffer.Draft == draft );
-            studio.CloseTestSession();
         } );
 
         Test( "Rendered Find Next Previous retains Code Design Split flow scope roles and draft selections",
@@ -291,7 +289,6 @@ internal sealed partial class GuiSuite
             Check( studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Selection!.Direction == SelectionDirection.None && studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().Where( t => t.Tag is DocumentLocation { Side: BookSide.Revision, Path: "second.xhtml" } ).All( t => string.IsNullOrEmpty( t.SelectedText ) ),
                 "Zero-length rendered match expanded to its inline element" );
             Check( Preserved( original, before ) && Preserved( revision, after ) );
-            studio.CloseTestSession();
         } );
 
         Test( "Replacement preview cancellation application and batch undo retain other drafts and original data",
@@ -383,7 +380,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "replace-all" );
             Check( studio.GlobalStatus.Text!.Contains( "cross-file/unmapped" ) );
             Check( Preserved( book, saved ) );
-            studio.CloseTestSession();
         } );
 
         Test( "Shared draft history spans Code Design Split view rebuilds keyboard Undo Redo and commit boundaries",
@@ -500,7 +496,6 @@ internal sealed partial class GuiSuite
             }
 
             Check( buffer.Draft == draft && Preserved( book, baseline ) );
-            studio.CloseTestSession();
         } );
         // Introduced by 27816614 "Export immutable scoped validation reports as protected JSON snapshots" (no issue cited):
         // a failed validation JSON write restores the controls, and concurrent edits do not change the exported snapshot.
@@ -552,7 +547,6 @@ internal sealed partial class GuiSuite
                 var document = File.ReadAllText( destination );
                 Check( document.Length > 0 && buffer.Modified && ( extension == ".html" ? document.Contains( "<table>", StringComparison.Ordinal ) : !document.StartsWith( "<!doctype", StringComparison.Ordinal ) ) );
             }
-            studio.CloseTestSession();
         } );
 
         // Introduced by f45a6fa5 "Cover Design review mark isolation through copy preview and persistence" (no issue
@@ -590,7 +584,6 @@ internal sealed partial class GuiSuite
             Pump( studio.RefreshLiveAsync() );
             var ( loaded, exported ) = SaveAndExport( studio, "design-review-isolation" );
             Check( loaded.Reviewed.Contains( change.Fingerprint ) && revisionBytes.All( r => loaded.After!.Resources[ r.Key ].SequenceEqual( r.Value ) && exported.Resources[ r.Key ].SequenceEqual( r.Value ) ) && originalBytes.All( r => loaded.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
-            studio.CloseTestSession();
         } );
 
         Test( "Difference shape cues and accessible legend remain explicit across themes Code and edited Design without changing book markup",
@@ -613,7 +606,6 @@ internal sealed partial class GuiSuite
             studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- uncommitted difference test -->" );
             Execute( studio, "view-design" );
             Check( Avalonia.Automation.AutomationProperties.GetHelpText( studio.DocumentStatus )!.Contains( "without committed difference marks" ) && Preserved( book, bytes ) && buffer.Modified );
-            studio.CloseTestSession();
         } );
 
         Test( "Input opening picker cancellation invalid candidates and stale confirmation preserve every current draft and source",
@@ -656,7 +648,6 @@ internal sealed partial class GuiSuite
                     };
             Pump( studio.OpenBookFromPathAsync( BookSide.Revision, Path.Combine( _repositoryRoot, "samples/revision.epub" ) ) );
             Check( prompts == 1 && ReferenceEquals( book, studio.Session.Project.After ) && buffer.Modified && buffer.Draft.Contains( "newer input" ) && other.Draft == "<invalid" );
-            studio.CloseTestSession();
         } );
         // Introduced by 1e027128 "Guard every input replacement and pending-draft close decision" (no issue cited):
         // replacing a book input honors a cancelled Save picker, Cancel and an explicit scoped Discard. Issue #503
@@ -683,7 +674,6 @@ internal sealed partial class GuiSuite
             Check( ReferenceEquals( before, studio.Session.Project.After ) && buffer.Draft == draft );
             ReplaceRevision( ConfirmationChoice.Discard );
             Check( !ReferenceEquals( before, studio.Session.Project.After ) && !studio.Session.HasDrafts );
-            studio.CloseTestSession();
         } );
         Test( "PDF replacement validates before prompting and retains unrelated valid or invalid book drafts on unsaved replacement",
             () =>
@@ -729,7 +719,6 @@ internal sealed partial class GuiSuite
                     };
             Pump( studio.OpenPdfFromPathAsync( Path.Combine( _repositoryRoot, "samples/source.pdf" ) ) );
             Check( prompts == 2 && studio.Session.Project.PdfName == "source.pdf" && buffer.Draft == draft && other.Draft == "<invalid" && buffer.Modified && other.Modified );
-            studio.CloseTestSession();
         } );
     }
 }

@@ -60,7 +60,6 @@ internal sealed partial class GuiSuite
             };
             Execute( studio, "batch-selected" );
             Check( studio.Session.Project.Reviewed.Count == 0, "Cancelling recorded decisions" );
-            studio.CloseTestSession();
         } );
     }
 }

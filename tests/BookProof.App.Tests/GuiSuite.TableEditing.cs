@@ -51,7 +51,6 @@ internal sealed partial class GuiSuite
             Pump( editing );
             Check( buffer.Draft == newer && studio.GlobalStatus.Text == UiText.TableEditContextChanged );
             Check( Preserved( original, baseline ) );
-            studio.CloseTestSession();
         } );
         Test( "The native table dialog exposes accessible dimensions caption and operation choices and rejects invalid creation sizes",
             () =>
@@ -74,7 +73,6 @@ internal sealed partial class GuiSuite
             apply.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( editing );
             Check( editing.GetAwaiter().GetResult() is { Operation: TableOperation.Insert, Rows: 2, Columns: 3, Caption: "Caption & identity", HeaderRow: true } );
-            studio.CloseTestSession();
         } );
     }
 

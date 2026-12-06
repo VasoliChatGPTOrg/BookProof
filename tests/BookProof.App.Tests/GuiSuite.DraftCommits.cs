@@ -65,7 +65,6 @@ internal sealed partial class GuiSuite
             var exportPath = Path.Combine( TempDirectory, "drafts.epub" );
             Pump( studio.ExportRevisionToAsync( exportPath ) );
             Check( !studio.Session.HasDrafts && Committed( Completed( Book.LoadAsync( exportPath ) ) ), "Export did not commit every draft" );
-            studio.CloseTestSession();
         } );
     }
 

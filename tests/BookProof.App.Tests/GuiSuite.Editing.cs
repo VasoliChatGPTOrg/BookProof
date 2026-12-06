@@ -115,7 +115,6 @@ internal sealed partial class GuiSuite
             studio.DialogAnswers.SourceView = _ => Task.FromResult<SourceViewChoice?>( new( 13, 1, false ) );
             Execute( studio, "source-view-preferences" );
             Check( studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( g => g.Classes.Contains( "studio-linked-split" ) ).ColumnDefinitions.Count == 3 );
-            studio.CloseTestSession();
         } );
 
         // Introduced by 89cbb73a "Implement REVIEW-02 file grouping and stable visible review selection": file grouping
@@ -158,7 +157,6 @@ internal sealed partial class GuiSuite
             Check( list.ItemCount == 2 );
             ReopenProject( studio, "grouped-review.bookproof" );
             Check( studio.State.GroupChangesByFile && bytes.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && !studio.Session.HasDrafts );
-            studio.CloseTestSession();
         } );
 
         Test( "Comparison update retains the original change anchor marks pending drafts and clears resolved selection",
@@ -186,7 +184,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "apply-drafts" );
             Check( list.ItemCount == 1 && list.SelectedItem is null && Find<TextBlock>( studio, "StudioCorrectionCaption" ).Text == "No selected change", studio.GlobalStatus.Text! );
             Check( bytes.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
-            studio.CloseTestSession();
         } );
 
         Test( "PDF reference rectangles require explicit coordinates follow zoom and never imply verification",
@@ -251,7 +248,6 @@ internal sealed partial class GuiSuite
             Check( image.Region is not null );
             Pump( studio.LoadLivePdfAsync( bytes.ToArray(), "replacement.pdf" ) );
             Check( studio.Session.Project.PdfRegions.Count == 0 && bytes.SequenceEqual( studio.Session.Project.PdfContent ) );
-            studio.CloseTestSession();
         } );
 
         Test( "PDF region dialog rejects empty and out-of-page coordinates",
@@ -298,7 +294,6 @@ internal sealed partial class GuiSuite
             Check( studio.CurrentPdfVerification() == proof && Find<TextBlock>( studio, "StudioSelectedChangeDetails" ).Text!.Contains( "Manually verified" ) );
             Pump( studio.LoadLivePdfAsync( pdf.ToArray(), "replacement.pdf" ) );
             Check( studio.Session.Project.PdfVerifications.Count == 0 && studio.CurrentPdfVerification() is null && pdf.SequenceEqual( studio.Session.Project.PdfContent ) && reviewed.SequenceEqual( studio.Session.Project.Reviewed ) );
-            studio.CloseTestSession();
         } );
 
         Test( "PDF verification becomes stale after moved edited recalibrated or reselected-region change context",
@@ -345,7 +340,6 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Pump( studio.SelectedChangeTask );
             Check( studio.CurrentPdfVerification() is null && original.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && studio.Session.Project.Reviewed.Count == 0 );
-            studio.CloseTestSession();
         } );
 
         Test( "Format source is one native undoable draft edit and never applies other resources",
@@ -371,7 +365,6 @@ internal sealed partial class GuiSuite
             editor.Text = "<html";
             Execute( studio, "format-source" );
             Check( editor.Text == "<html" && studio.GlobalStatus.Text!.Contains( "invalid" ) );
-            studio.CloseTestSession();
         } );
 
         Test( "Clean HTML requires an exact preview and preserves cancellation concurrent drafts and native Undo",
@@ -510,7 +503,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "theme-dark" );
             Check( label.Text!.Contains( "warnings" ) && studio.ValidationStatus.IsVisible );
             Execute( studio, "theme-light" );
-            studio.CloseTestSession();
         } );
 
         // Issue #53 (THEME-06): every supplied icon geometry is used by a command or a placed control, or reserved by
@@ -545,7 +537,6 @@ internal sealed partial class GuiSuite
             Check( unconnected.SequenceEqual( ReservedIcons.Keys.Order( StringComparer.Ordinal ) ),
                 "Icons without a command or control: " + string.Join( ", ", unconnected.Except( ReservedIcons.Keys ) ) + "; reserved icons now in use: " + string.Join( ", ", ReservedIcons.Keys.Except( unconnected ) ) );
             Check( studio.SearchCommandsFor( "theme" ).Any( match => match.Icon == "dark" ), "Command search lost the command icons" );
-            studio.CloseTestSession();
         } );
 
         // Introduced by cebdef47 "Reuse native icon geometry across light and dark themes" (no issue cited): every
@@ -784,7 +775,6 @@ internal sealed partial class GuiSuite
             Check( studio.State.PresentationFor( BookSide.Revision ) is { Typography: DocumentTypography.Proofing, Font: ReadingFont.Monospace } );
             Check( baseline.All( r => studio.Session.Project.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
             Execute( studio, "theme-system", "theme-light" );
-            studio.CloseTestSession();
         } );
     }
 

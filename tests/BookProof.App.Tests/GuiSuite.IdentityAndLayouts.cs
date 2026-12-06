@@ -94,7 +94,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "three-way" );
             studio.ActivatePdfSource();
             Check( new[] { "view-code", "view-design", "view-split" }.SelectMany( id => studio.Commands[ id ] ).All( control => !control.IsVisible && !Avalonia.Automation.AutomationProperties.GetName( control )!.Contains( "(active)" ) ) );
-            studio.CloseTestSession();
         } );
         Test( "Accessible icon commands retain meaningful automation peer names with tooltips removed across ribbon panels and live PDF controls",
             () =>
@@ -123,7 +122,6 @@ internal sealed partial class GuiSuite
             }
 
             Check( count >= 40, "Too few live icon controls were audited" );
-            studio.CloseTestSession();
         } );
 
         Test( "Document states expose active sources read-only roles and dirty invalid drafts without changing inputs or losing selection",
@@ -164,7 +162,6 @@ internal sealed partial class GuiSuite
             var pdf = studio.EditorHost.GetVisualDescendants().OfType<Border>().Single( item => item.Name == "StudioPdfSourceHeader" );
             Check( pdf.Classes.Contains( "studio-active-source" ) && pdf.Classes.Contains( "studio-read-only" ) && !Header( BookSide.Revision ).Classes.Contains( "studio-active-source" ) );
             Check( Preserved( original, bytes ) && sibling.Draft == "<invalid" && buffer.Draft == source );
-            studio.CloseTestSession();
         } );
         Test( "Document states keep keyboard focus selected tabs and hover distinct in both themes",
             () =>
@@ -213,7 +210,6 @@ internal sealed partial class GuiSuite
                 studio.UpdateLayout();
                 SaveCapture( studio, "document-states-" + theme + ".png" );
             }
-            studio.CloseTestSession();
         } );
 
         // Issue #181 (DIFF-14): comparison decorations stay apart from source and semantic formatting and are never
@@ -288,7 +284,6 @@ internal sealed partial class GuiSuite
                 "Saved or exported book bytes contain view decorations" );
             Check( original.All( r => before.Resources[ r.Key ].SequenceEqual( r.Value ) && restored.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
             Check( exported.GetDocumentSource( "book.xhtml" ).Contains( "text-decoration: underline" ) && exported.GetDocumentSource( "book.xhtml" ).Contains( "<s>author strike</s>" ) );
-            studio.CloseTestSession();
         } );
 
         Test( "Comparison normalization options update checked states and actual committed diffs while preserving draft selections and source bytes",
@@ -334,7 +329,6 @@ internal sealed partial class GuiSuite
             var help = Avalonia.Automation.AutomationProperties.GetHelpText( Find<MenuItem>( studio, "StudioComparisonOptions" ) )!;
             Check( help.Contains( "Ignore whitespace: On" ) && help.Contains( "Ignore soft hyphens: On" ) && help.Contains( "pending drafts are not compared" ) && help.Contains( "Hidden text: Excluded" ) );
             Check( Avalonia.Automation.AutomationProperties.GetHelpText( Option( "ignore-soft-hyphens" ) )!.Contains( "U+00AD" ) );
-            studio.CloseTestSession();
         } );
         Test( "Comparison, Find, Explorer and review labels come from the UI catalog and one command table",
             () =>
@@ -391,7 +385,6 @@ internal sealed partial class GuiSuite
             }
             Check( Toned( "reviewed", tones[ 0 ] ) && Toned( "accept", tones[ 1 ] ) && Toned( "open-pdf", tones[ 2 ] ) && Toned( "export" ),
                 "A placed command lost or gained the tone of its definition" );
-            studio.CloseTestSession();
         } );
         // Introduced by 2cdf9ebe "Wire explicit persistent semantic comparison options" (no issue cited):
         // normalization, hidden content and footnote scope stay explicit, independent and portable through a saved
@@ -436,7 +429,6 @@ internal sealed partial class GuiSuite
                 Pump( studio.ExecuteAsync( command ) );
                 Check( studio.Session.Project.Options == expected && !studio.Session.Dirty && studio.GlobalStatus.Text!.Contains( "Open an original and revision" ) );
             }
-            studio.CloseTestSession();
         } );
 
         Test( "Source pane identities show independent files and persistent readable roles across both sources renderers and PDF",
@@ -481,7 +473,6 @@ internal sealed partial class GuiSuite
                 SaveCapture( studio, "source-identities-" + theme + ".png" );
             }
             Check( buffer.Draft == draft && buffer.Modified && Preserved( original, baseline ) && studio.Session.Project.PdfContent.SequenceEqual( bytes ) );
-            studio.CloseTestSession();
         } );
         Test( "Source pane Revision metadata and CSS resources are editable and identities survive repeated pane rebuilds",
             () =>
@@ -510,7 +501,6 @@ internal sealed partial class GuiSuite
                 Pump( studio.RefreshLiveAsync( false ) );
                 Check( studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single( item => item.Name == "StudioRevisionSourceFile" ).Text!.EndsWith( resource, StringComparison.Ordinal ) && studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single( item => item.Name == "StudioRevisionSourceRole" ).Text == UiText.Editable );
             }
-            studio.CloseTestSession();
         } );
 
         Test( "Workspace layouts preserve valid and invalid drafts selections source views and custom panel slots",
@@ -561,7 +551,6 @@ internal sealed partial class GuiSuite
             Check( buffer.Draft == draft && buffer.Modified && sibling.Draft == "<invalid" && sibling.Modified && Preserved( original, bytes ) && studio.Session.ChangeVersion == version + 1, "Layout applied or changed book drafts" );
             ResizeStudio( studio, 980 );
             Check( studio.Body.ColumnDefinitions[ 0 ].Width.Value + studio.Body.ColumnDefinitions[ 4 ].Width.Value <= 478.01 && studio.EditorHost.Bounds.Width >= 470, "Pinned panels starved the editor" );
-            studio.CloseTestSession();
         } );
         // Issue #470 (shared contextual validation ribbon): the Validation ribbon joins the header after the print ribbons
         // (#442, c9c6ed9a) and before Compare and View. The check came with typed workspace tab identities (d0a1a0f6), which
@@ -609,7 +598,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "layout-edit" );
             Execute( studio, "layout-compare" );
             Check( ReferenceEquals( inspector.SelectedItem, css ) && ReferenceEquals( studio.Ribbon.SelectedItem, compare ) && studio.State.RibbonTab == StudioRibbonTab.Compare );
-            studio.CloseTestSession();
         } );
         Test( "Workspace layouts restore PDF slots reset without deleting presets and reopen saved tools without moving scan data",
             () =>
@@ -660,7 +648,6 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
             Execute( studio, "layout-edit", "layout-save", "layout-reset" );
             Check( studio.State.Mode == WorkMode.Edit && studio.State.LayoutPresets.ContainsKey( WorkspaceLayoutKind.Edit ) && !studio.BottomHost.IsVisible );
-            studio.CloseTestSession();
         } );
 
         Test( "Shared UI palette themes primary actions and style errors while preserving author colors preview paper and CSS",
@@ -716,7 +703,6 @@ internal sealed partial class GuiSuite
             Check( buffer.Draft == draft && Preserved( book, bytes ) );
             dialog.Close();
             StudioAppearance.Show( AppearancePreference.Light );
-            studio.CloseTestSession();
         } );
         Test( "Shared UI palette reaches detached docking headers and real unsaved-project dialogs through live theme changes",
             () =>
@@ -756,7 +742,6 @@ internal sealed partial class GuiSuite
             Check( content.Parent is TabItem );
             host.Close();
             StudioAppearance.Show( AppearancePreference.Light );
-            studio.CloseTestSession();
         } );
     }
 

@@ -57,7 +57,6 @@ internal sealed partial class GuiSuite
             Check( HasSummary( repeated, 0, 2 ) && !ImportButton( repeated ).IsEnabled );
             InvokeTextDialogButton( repeated, UiText.Cancel, unchanged );
             Check( buffer.Draft == malformed && studio.Session.Project.Citations.Items.Length == 1 );
-            studio.CloseTestSession();
         } );
     }
 

@@ -53,7 +53,6 @@ internal sealed partial class GuiSuite
             Find<TextBox>( dialog, "HtmlRuleSelector" ).Text = "h1";
             InvokeTextDialogButton( dialog, UiText.Cancel, command );
             Check( Preserved( studio.Session.Project.After!, revision ) && studio.HtmlTransformRules.Rules.Single().Selector == "p", "Cancel kept an edited rule or changed the book" );
-            studio.CloseTestSession();
         } );
     }
 }

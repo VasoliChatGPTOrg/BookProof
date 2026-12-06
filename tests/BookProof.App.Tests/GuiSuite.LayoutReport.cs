@@ -160,7 +160,6 @@ internal sealed partial class GuiSuite
             Clean( editor, "Style editor" );
             editor.Close();
             Check( Preserved( studio.Session.Project.After!, initial ) );
-            studio.CloseTestSession();
         } );
     }
 

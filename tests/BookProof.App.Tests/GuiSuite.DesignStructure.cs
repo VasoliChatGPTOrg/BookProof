@@ -40,7 +40,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "view-design" );
             Check( studio.EditorHost.GetVisualDescendants().OfType<Button>().Any( item => item.Tag is DocumentLocation { ElementId: "book-widget" } ) );
             Check( buffer.Draft == draft, "Returning to Design changed the unsupported source" );
-            studio.CloseTestSession();
         } );
 
         // Issue #9 (DESIGN-06): neutral proofing typography and reading fonts are kept apart from the EPUB styles and change
@@ -77,7 +76,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "reset-document-view" );
             Check( Paragraph() is { FontSize: 30, TextAlignment: TextAlignment.Right }, "Reset did not restore EPUB typography" );
             Check( studio.State.PresentationFor( BookSide.Revision ).Font == ReadingFont.Book );
-            studio.CloseTestSession();
         } );
 
         Test( "Design renders lists table spans quotations notes and local images while preserving media source",
@@ -146,7 +144,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "view-code" );
             var editor = studio.Views[ BookSide.Revision ].Editors[ path ];
             Check( editor.Text == source, "Rendering changed the XHTML source" );
-            studio.CloseTestSession();
         } );
 
         Test( "Design applies its CSS subset and offers Code help for preserved source",
@@ -179,7 +176,6 @@ internal sealed partial class GuiSuite
 
             Execute( studio, "view-code" );
             Check( studio.Views[ BookSide.Revision ].Editors[ path ].Text == source, "Code lost source outside the CSS subset" );
-            studio.CloseTestSession();
         } );
     }
 }

@@ -56,7 +56,6 @@ internal sealed partial class GuiSuite
             var embedded = Rendered( "e" );
             Check( embedded.Name == "Embedded Face" && Avalonia.Media.FontManager.Current.TryGetGlyphTypeface( new Avalonia.Media.Typeface( embedded ), out var face ) && face.FamilyName == "DejaVu Sans Mono",
                 "The family the book embeds was not rendered with its own face: " + embedded );
-            studio.CloseTestSession();
         } );
     }
 
@@ -121,7 +120,6 @@ internal sealed partial class GuiSuite
             Check( WordSpan( written, "marked" ).Attribute( "class" )?.Value == fontClasses, "Undo did not remove only the size" );
             Execute( studio, "undo" );
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source, "Undo did not restore the document" );
-            studio.CloseTestSession();
         } );
     }
 }

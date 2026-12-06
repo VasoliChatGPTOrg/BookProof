@@ -49,7 +49,6 @@ internal sealed partial class GuiSuite
             studio.DialogAnswers.History = _ => Task.FromResult<HistoryDirection?>( HistoryDirection.Redo );
             Execute( studio, "history" );
             Check( buffer.Draft == draft && studio.Session.Project.After!.GetDocumentSource( buffer.Path ) == draft );
-            studio.CloseTestSession();
         } );
 
         Test( "A source context menu offers the same committed transaction step and explicitly names its Revision scope",
@@ -72,7 +71,6 @@ internal sealed partial class GuiSuite
             menu.Close();
             Execute( studio, "redo" );
             Check( buffer.Draft == source + "<!-- committed from source -->" );
-            studio.CloseTestSession();
         } );
 
         Test( "A cancelled or stale history overview cannot step newer drafts or a different active source",
@@ -112,7 +110,6 @@ internal sealed partial class GuiSuite
             answer.SetResult( HistoryDirection.Undo );
             Pump( showing );
             Check( buffer.Draft == newer && other.Draft == unchanged && studio.GlobalStatus.Text == UiText.HistoryContextChanged );
-            studio.CloseTestSession();
         } );
 
         Test( "The native history overview lists inactive invalid drafts and keeps committed steps disabled with accessible themed controls",
@@ -137,7 +134,6 @@ internal sealed partial class GuiSuite
             dialog.Close();
             Pump( shown );
             Check( other.Draft == "<html" && !active.Modified );
-            studio.CloseTestSession();
         } );
 
         Test( "Original source context history stays read-only while the Revision retains its committed transactions",
@@ -161,7 +157,6 @@ internal sealed partial class GuiSuite
             undo.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
             Check( version == studio.Session.ChangeVersion && Preserved( original, bytes ) );
             menu.Close();
-            studio.CloseTestSession();
         } );
 
         Test( "The History panel docks the same history as the dialog, follows edits and undo, and hides and reopens without touching drafts",
@@ -205,7 +200,6 @@ internal sealed partial class GuiSuite
             ( _, undo, redo, _ ) = HistoryPanelTexts( studio );
             Check( buffer.Draft == source && redo == UiText.HistoryRevisionTarget && undo != UiText.HistoryRevisionTarget,
                 $"The History panel did not follow the dialog's undo: {undo} / {redo}" );
-            studio.CloseTestSession();
         } );
     }
 }

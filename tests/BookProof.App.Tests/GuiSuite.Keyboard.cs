@@ -78,7 +78,6 @@ internal sealed partial class GuiSuite
             Check( Focused() is Visual after && !after.GetSelfAndVisualAncestors().OfType<SourceTextArea>().Any() && editor.Text == draft, "Ctrl+Tab did not leave the Code editor without editing it" );
             KeyStroke( studio, Key.Tab, RawInputModifiers.Shift, PhysicalKey.Tab, null );
             Check( Focused() is Visual back && back.GetSelfAndVisualAncestors().OfType<SourceTextArea>().Any() && editor.Text == draft, "Shift+Tab did not return to the Code editor" );
-            studio.CloseTestSession();
         } );
 
         Test( "Document tabs switch with the command key and Page Up or Page Down, ribbon tabs with arrow keys, and ribbon menus open and close from the keyboard",
@@ -119,7 +118,6 @@ internal sealed partial class GuiSuite
             KeyStroke( TopLevel.GetTopLevel( choices.Items.OfType<MenuItem>().First() ) ?? studio, Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
             Dispatcher.UIThread.RunJobs();
             Check( !choices.IsOpen && ReferenceEquals( Focused(), menu ), "Escape did not close the ribbon menu back to its button" );
-            studio.CloseTestSession();
         } );
 
         Test( "Shortcuts use the platform's command key and notation: Ctrl+ text elsewhere and ⌥⇧⌘ symbols with Cmd on macOS",
@@ -149,7 +147,6 @@ internal sealed partial class GuiSuite
             var studio = OpenStudio();
             var search = studio.GetVisualDescendants().OfType<Control>().Single( control => control.Classes.Contains( "studio-command-search" ) );
             Check( ToolTip.GetTip( search ) is string tip && tip.Contains( native.CommandSearchShortcuts, StringComparison.Ordinal ), $"The command search tooltip does not show {native.CommandSearchShortcuts}" );
-            studio.CloseTestSession();
         } );
     }
 

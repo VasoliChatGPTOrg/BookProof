@@ -56,7 +56,6 @@ internal sealed partial class GuiSuite
                 "The level 1 proposal did not add the heading and keep the manual entry: " + Navigation() );
             Execute( studio, "undo" );
             Check( Navigation() == ContentsNavigation, "Undo did not restore the previous table of contents" );
-            studio.CloseTestSession();
         } );
 
         // Issue #44 (EPUB-08): the table-of-contents editor validates every applied change; the dialog rewrites the
@@ -111,7 +110,6 @@ internal sealed partial class GuiSuite
 
             Execute( studio, "undo" );
             Check( Navigation() == ContentsNavigation, "Undo did not restore the navigation document" );
-            studio.CloseTestSession();
         } );
 
         Test( "The contents dialog shows each entry's level, target and spine order, edits entries, and keeps Apply disabled while an entry has a new problem",

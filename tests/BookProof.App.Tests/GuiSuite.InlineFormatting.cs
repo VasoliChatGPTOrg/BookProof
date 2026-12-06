@@ -49,7 +49,6 @@ internal sealed partial class GuiSuite
             Pump( studio.CommandTask );
             Check( original.Text == source && original.IsReadOnly && buffer.Draft == revision );
             Check( studio.SearchCommandsFor( "bold" ).Single( match => match.Id == "bold" ).DisabledReason is not null );
-            studio.CloseTestSession();
         } );
     }
 

@@ -54,7 +54,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "redo" );
             ReopenProject( studio, "structure-moved.bookproof" );
             Check( Spine().SequenceEqual( [ "second.xhtml", "book.xhtml" ] ) && Structure().Contents.SequenceEqual( before.Contents ), "The moved order did not survive saving and reopening the project" );
-            studio.CloseTestSession();
         } );
     }
 

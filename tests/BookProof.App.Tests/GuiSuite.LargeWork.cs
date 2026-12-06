@@ -109,7 +109,6 @@ internal sealed partial class GuiSuite
                 $"{LargeScanPages}-page scan {scan.TotalMilliseconds:N0} ms, page turn {turn.TotalMilliseconds:N0} ms." );
             Check( open <= LargeWorkBudgets.Open && slowest <= LargeWorkBudgets.ScrollStep && save <= LargeWorkBudgets.ApplyAndSave
                 && scan <= LargeWorkBudgets.OpenScan && turn <= LargeWorkBudgets.PageTurn, "A large-input operation exceeded its budget" );
-            studio.CloseTestSession();
         } );
     }
 }

@@ -24,7 +24,6 @@ internal sealed partial class GuiSuite
             Execute( studio, UniformToggle );
             Check( studio.State.ThreeWay && studio.State.PdfFocused && studio.LivePdfCount > 0 );
             Check( studio.State.PdfView.Zoom == zoom && zoom == 1.3 && studio.State.UniformComparison.Zoom == DocumentViewState.DefaultZoom );
-            studio.CloseTestSession();
         } );
     }
 

@@ -51,7 +51,6 @@ internal sealed partial class GuiSuite
                 "The page list was not applied: " + studio.GlobalStatus.Text );
             Execute( studio, "undo" );
             Check( NavigationSource( studio ) == original, "Undo did not remove the page list" );
-            studio.CloseTestSession();
         } );
 
         Test( "Book cover chooses an existing image or imports a file, keeps the shared image and its text, cancels without edits and undoes",

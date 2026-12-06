@@ -43,7 +43,6 @@ internal sealed partial class GuiSuite
             Check( !studio.State.PdfView.Continuous && studio.Session.Project.PdfPage == 2
                 && studio.EditorHost.GetVisualDescendants().OfType<Control>().Any( control => control.Classes.Contains( "studio-pdf-image" ) ),
                 "Leaving the continuous view did not return to the single shown page" );
-            studio.CloseTestSession();
         } );
     }
 }

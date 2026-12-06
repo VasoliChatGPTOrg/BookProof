@@ -76,7 +76,6 @@ internal sealed partial class GuiSuite
             Check( Preserved( studio.Session.Project.Before!, original ) && Preserved( studio.Session.Project.After!, revision ) && !studio.Session.HasDrafts && studio.Session.Dirty == dirty
                 && studio.Session.ChangeVersion == version && studio.Session.HistoryCount == history && studio.TransformRules.Rules.IsEmpty,
                 "Cancel kept a rule or changed a book, a draft, the dirty state or the history" );
-            studio.CloseTestSession();
         } );
 
         // Issue #454 (preview exact match count and original/derived anchors, reject/accept individually, explicit
@@ -148,7 +147,6 @@ internal sealed partial class GuiSuite
                 "One Undo did not restore both documents" );
             Execute( studio, "redo" );
             Check( studio.Session.Project.After!.GetDocumentSource( "second.xhtml" ) != second, "Redo did not write the changes again" );
-            studio.CloseTestSession();
         } );
 
         // Issue #454 (validation and bounded execution, invalid regex, catastrophic patterns; preserve valid and invalid drafts):
@@ -207,7 +205,6 @@ internal sealed partial class GuiSuite
             InvokeTextDialogButton( dialog, UiText.Cancel, command );
             Check( Preserved( studio.Session.Project.After!, revision ) && studio.Session.HistoryCount == history && buffer.Draft == broken && studio.TransformRules.Rules.IsEmpty,
                 "A refused dry run or Cancel changed the book, the draft or the history" );
-            studio.CloseTestSession();
         } );
 
         // Issue #454 (stale revision guard, no implicit canonical edit, unchanged original): a document edited while the editor is

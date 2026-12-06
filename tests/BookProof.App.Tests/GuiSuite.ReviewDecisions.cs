@@ -45,7 +45,6 @@ internal sealed partial class GuiSuite
             studio.Session.UpdateDraft( buffer, buffer.Baseline.Replace( "OCR mistake", "OCR corrected", StringComparison.Ordinal ) );
             Execute( studio, "apply-drafts" );
             Check( !buffer.Modified && studio.Session.Project.Reviewed.SetEquals( [ retained.Fingerprint ] ), "Apply did not preserve the untouched file's decision" );
-            studio.CloseTestSession();
         } );
 
         Test( "Refreshing changed committed content prunes only obsolete review cards without writing Original",
@@ -60,7 +59,6 @@ internal sealed partial class GuiSuite
             Pump( studio.RefreshLiveAsync() );
             Check( studio.Session.Project.Reviewed.Count == 1 && studio.Session.Dirty, "Refresh retained stale decisions or cleared the other file" );
             Check( Preserved( original, originalBytes ), "Review reconciliation changed Original bytes" );
-            studio.CloseTestSession();
         } );
     }
 }

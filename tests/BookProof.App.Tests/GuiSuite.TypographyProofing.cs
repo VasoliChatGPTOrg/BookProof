@@ -17,7 +17,6 @@ internal sealed partial class GuiSuite
                 "The typography findings were wrong or the text changed" );
             Execute( studio, "proof-issue-next" );
             Check( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectedText == "\"", "The first finding's exact range was not selected" );
-            studio.CloseTestSession();
         } );
 
         Test( "Source panel shares the active live buffer and caret, keeps an invalid draft and leaves the main view when hidden",

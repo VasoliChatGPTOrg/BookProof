@@ -24,7 +24,6 @@ internal sealed partial class GuiSuite
                 var clipboard = OpenRibbonGroup( tab, UiText.Clipboard );
                 Check( clipboard.GetVisualDescendants().OfType<SplitButton>().Any( button => Equals( button.Tag, "paste" ) ) );
             }
-            studio.CloseTestSession();
         } );
 
         Test( "Real source selections expose only the matching contextual tabs",
@@ -52,7 +51,6 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Check( Has( StudioRibbonTab.Source ) && !Has( StudioRibbonTab.Footnote ) );
             Check( code.Text == openedSource );
-            studio.CloseTestSession();
         } );
 
         Test( "Reading settings survive reopening independently of the document presentation",

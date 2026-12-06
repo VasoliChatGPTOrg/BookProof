@@ -56,7 +56,6 @@ internal sealed partial class GuiSuite
             editor.Select( 0, 0 );
             Execute( studio, "copy" );
             Check( studio.GlobalStatus.Text == UiText.SelectTextToCopyOrCut, "Copy without selected text gave no reason" );
-            studio.CloseTestSession();
         } );
     }
 }

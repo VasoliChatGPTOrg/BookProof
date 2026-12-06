@@ -43,7 +43,6 @@ internal sealed partial class GuiSuite
             code = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
             Check( Selects( "<h2 id='target-heading'>", "</h2>" ) && Crumbs().SequenceEqual( new[] { "body", "h2#target-heading" } ),
                 $"Choosing a DOM tree node did not select the element in Code and Design: {string.Join( " ", Crumbs() )}, caret {code.CaretOffset}, position {view.Position?.SourceOffset}" );
-            studio.CloseTestSession();
         } );
     }
 }

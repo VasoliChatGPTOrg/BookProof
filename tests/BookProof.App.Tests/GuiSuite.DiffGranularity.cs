@@ -33,7 +33,6 @@ internal sealed partial class GuiSuite
             Check( studio.Session.Project.Options.Granularity == DiffGranularity.Word && list.Items.OfType<TextChange>().Select( change => change.Fingerprint ).SequenceEqual( words.Select( change => change.Fingerprint ) )
                 && studio.Session.Project.Reviewed.Contains( stable.Fingerprint ) && !studio.Session.Project.Reviewed.Contains( split.Fingerprint ),
                 "Word granularity did not restore the original change identities" );
-            studio.CloseTestSession();
         } );
 
         Test( "Text granularity is unavailable without a comparison and leaves the default option",
@@ -43,7 +42,6 @@ internal sealed partial class GuiSuite
             Check( studio.SearchCommandsFor( "diff-granularity" ).Single( match => match.Id == "diff-granularity" ).DisabledReason is not null, "Granularity was offered without an original" );
             Execute( studio, "diff-granularity" );
             Check( studio.Session.Project.Options.Granularity == DiffGranularity.Word, "An unavailable granularity command changed the option" );
-            studio.CloseTestSession();
         } );
     }
 }

@@ -52,7 +52,6 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Check( result.IsCompleted && result.Result is { Path: "book.xhtml" } source && source.Text[ source.Offset!.Value .. ].StartsWith( "<a id='r1'", StringComparison.Ordinal ),
                 "The reference button did not return the Revision reference" );
-            studio.CloseTestSession();
         } );
     }
 }
