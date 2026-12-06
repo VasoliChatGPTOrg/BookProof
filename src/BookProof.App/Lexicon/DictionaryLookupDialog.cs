@@ -116,13 +116,7 @@ internal sealed class DictionaryLookupDialog : StudioDialog
         var online = ActionButton( "DictionaryLookupOnline", UiText.DictionaryLookupOnline, () => Close( Choice( DictionaryLookupAction.OpenOnline ) ) );
         ToolTip.SetTip( online, UiText.DictionaryLookupOnlineHelp );
         void OfferOnline() => online.IsEnabled = OnlineLexicalLookup.Address( _word.Text, Language ) is not null;
-        _word.PropertyChanged += ( _, change ) =>
-        {
-            if ( change.Property == TextBox.TextProperty )
-            {
-                OfferOnline();
-            }
-        };
+        _word.WhenTextChanges( OfferOnline );
         OfferOnline();
         _dictionaries.SelectionChanged += ( _, _ ) => remove.IsEnabled = _dictionaries.SelectedItem is not null;
         Content = ChoiceForm( [ DialogTitle( UiText.DictionaryLookupCommandTitle ), WrappedText( UiText.DictionaryLookupHelp ), query, _status ], body, close, add, remove, online );

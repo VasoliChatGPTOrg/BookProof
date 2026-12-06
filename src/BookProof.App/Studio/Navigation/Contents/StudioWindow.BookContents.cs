@@ -87,13 +87,13 @@ public sealed partial class StudioWindow
             }
         };
         // The text property changes at once; the list follows without waiting for a layout pass and without navigating.
-        _contentsFilter.PropertyChanged += ( _, change ) =>
+        _contentsFilter.WhenTextChanges( () =>
         {
-            if ( change.Property == TextBox.TextProperty && !_closed )
+            if ( !_closed )
             {
                 FillContents();
             }
-        };
+        } );
         var views = new Grid
         {
             RowDefinitions = new( "Auto,*" ),

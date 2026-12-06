@@ -32,13 +32,7 @@ internal sealed class BookmarksPanel
         _list.DoubleTapped += ( _, _ ) => reveal();
         _list.SelectionChanged += ( _, _ ) => selectionChanged();
         // The text property changes at once; TextChanged would follow only after the next layout pass.
-        _filter.PropertyChanged += ( _, change ) =>
-        {
-            if ( change.Property == TextBox.TextProperty )
-            {
-                ShowRows( null );
-            }
-        };
+        _filter.WhenTextChanges( () => ShowRows( null ) );
         var content = new StackPanel
         {
             Classes = { "studio-dialog-form" },

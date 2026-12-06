@@ -54,16 +54,13 @@ internal sealed class TableOfContentsDialog : StudioDialog
         };
         _apply.Click += ( _, _ ) => Close( Candidate() );
         _list.SelectionChanged += ( _, _ ) => ShowSelected();
-        _label.PropertyChanged += ( _, change ) =>
+        _label.WhenTextChanges( () =>
         {
-            if ( change.Property == TextBox.TextProperty )
+            EditSelected( entry => entry with
             {
-                EditSelected( entry => entry with
-                {
-                    Label = _label.Text ?? ""
-                } );
-            }
-        };
+                Label = _label.Text ?? ""
+            } );
+        } );
         _target.PropertyChanged += ( _, change ) =>
         {
             if ( change.Property == AutoCompleteBox.TextProperty )

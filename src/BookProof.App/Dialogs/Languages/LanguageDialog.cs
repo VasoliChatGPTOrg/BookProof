@@ -49,13 +49,7 @@ internal sealed class LanguageDialog : StudioDialog
             Classes = { "studio-file-error" }
         }, UiText.LanguageValidationError );
         _setting.SelectionChanged += ( _, _ ) => RefreshMode();
-        _tag.PropertyChanged += ( _, args ) =>
-        {
-            if ( args.Property == TextBox.TextProperty )
-            {
-                _error.IsVisible = false;
-            }
-        };
+        _tag.WhenTextChanges( () => _error.IsVisible = false );
         RefreshMode();
 
         var apply = Register( "LanguageApply", new Button

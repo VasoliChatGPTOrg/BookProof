@@ -22,6 +22,19 @@ internal static class StudioControls
         return control;
     }
 
+    /// <summary>
+    /// Runs <paramref name="changed"/> as soon as the field's text changes, also when code sets it. The field's own
+    /// text-changed event is raised later, after the caller has gone on, so a dialog that must be consistent at once
+    /// follows the text property through this one owner.
+    /// </summary>
+    internal static void WhenTextChanges( this TextBox field, Action changed ) => field.PropertyChanged += ( _, change ) =>
+    {
+        if ( change.Property == TextBox.TextProperty )
+        {
+            changed();
+        }
+    };
+
     /// <summary>Pointer travel, in device-independent pixels, before a press becomes a drag.</summary>
     private const double DragThreshold = 8;
 

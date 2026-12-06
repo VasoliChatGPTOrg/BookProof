@@ -70,13 +70,7 @@ internal class CssPropertyDialog : StudioDialog
                     Refresh();
                 }
             };
-            value.PropertyChanged += ( _, args ) =>
-            {
-                if ( args.Property == TextBox.TextProperty )
-                {
-                    Refresh();
-                }
-            };
+            value.WhenTextChanges( Refresh );
         }
 
         Refresh();

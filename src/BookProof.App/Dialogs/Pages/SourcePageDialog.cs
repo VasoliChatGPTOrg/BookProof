@@ -43,13 +43,7 @@ internal sealed class SourcePageDialog : StudioDialog
             go.IsEnabled = list.SelectedItem is not null;
         }
 
-        label.PropertyChanged += ( _, change ) =>
-        {
-            if ( change.Property == TextBox.TextProperty )
-            {
-                ShowMatchingPages();
-            }
-        };
+        label.WhenTextChanges( ShowMatchingPages );
         list.SelectionChanged += ( _, _ ) => go.IsEnabled = list.SelectedItem is not null;
         list.DoubleTapped += ( _, _ ) =>
         {

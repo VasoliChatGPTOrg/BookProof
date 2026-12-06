@@ -201,13 +201,7 @@ internal abstract partial class OrderedRulesDialog<TRule, TSelection> : StudioDi
     private void EditHead( Func<RuleHead, RuleHead> edit ) => EditSelected( rule => WithHead( rule, edit( Head( rule ) ) ) );
 
     /// <summary>Edits the selected rule from a field's text as soon as the text changes, before any later input is read.</summary>
-    protected void OnText( TextBox field, Func<string, Func<TRule, TRule>> edit ) => field.PropertyChanged += ( _, change ) =>
-    {
-        if ( change.Property == TextBox.TextProperty )
-        {
-            EditSelected( edit( field.Text ?? "" ) );
-        }
-    };
+    protected void OnText( TextBox field, Func<string, Func<TRule, TRule>> edit ) => field.WhenTextChanges( () => EditSelected( edit( field.Text ?? "" ) ) );
 
     protected static T Chosen<T>( ComboBox choice ) => ( ( DialogOption<T> ) choice.SelectedItem! ).Value;
 

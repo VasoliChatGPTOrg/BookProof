@@ -43,13 +43,13 @@ internal sealed class ProofingIssuesPanel
         } );
         StudioControls.Describe( _search, UiText.FilterProofingIssues, UiText.FilterProofingIssuesHelp );
         // The text property changes at once; TextChanged would follow only after the next layout pass.
-        _search.PropertyChanged += ( _, change ) =>
+        _search.WhenTextChanges( () =>
         {
-            if ( change.Property == TextBox.TextProperty && !_refreshing.Suppressed )
+            if ( !_refreshing.Suppressed )
             {
                 search( _search.Text ?? "" );
             }
-        };
+        } );
         _findings = RegisterControl( names,
             "StudioProofingIssues",
             new ListBox

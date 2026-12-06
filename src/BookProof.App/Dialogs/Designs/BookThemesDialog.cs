@@ -54,13 +54,7 @@ internal sealed class BookThemesDialog : StudioDialog
         };
         Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.BookThemesExplanation ) ], _apply, fields );
         _themes.SelectionChanged += ( _, _ ) => Refresh();
-        _name.PropertyChanged += ( _, args ) =>
-        {
-            if ( args.Property == TextBox.TextProperty )
-            {
-                _save.IsEnabled = !string.IsNullOrWhiteSpace( _name.Text );
-            }
-        };
+        _name.WhenTextChanges( () => _save.IsEnabled = !string.IsNullOrWhiteSpace( _name.Text ) );
         Refresh();
     }
 

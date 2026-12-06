@@ -112,13 +112,7 @@ internal sealed class StyleOptimizationPreviewDialog : StudioDialog
             } );
         _suggestions.SelectionChanged += ( _, _ ) => RefreshFiles();
         _files.SelectionChanged += ( _, _ ) => RefreshSource();
-        _name.PropertyChanged += ( _, args ) =>
-        {
-            if ( args.Property == TextBox.TextProperty )
-            {
-                RefreshSource();
-            }
-        };
+        _name.WhenTextChanges( RefreshSource );
         RefreshFiles();
     }
 

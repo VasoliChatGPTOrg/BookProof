@@ -91,13 +91,7 @@ internal sealed class ReferenceUsageDialog : StudioDialog
         _locations.SelectionChanged += ( _, _ ) => _goTo.IsEnabled = Chosen is { Found: true };
 
         // The text property is followed directly: the text-changed event is raised later, after the list was read.
-        _filter.PropertyChanged += ( _, change ) =>
-        {
-            if ( change.Property == TextBox.TextProperty )
-            {
-                ShowSources();
-            }
-        };
+        _filter.WhenTextChanges( ShowSources );
         ShowSources();
     }
 
