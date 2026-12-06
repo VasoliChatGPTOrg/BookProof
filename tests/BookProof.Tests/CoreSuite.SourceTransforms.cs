@@ -301,7 +301,7 @@ internal sealed partial class CoreSuite
             Check( renamed.Text.Contains( "<strong id='mark' title='1 > 0'>nested</strong>" ) && renamed.Text[ renamed.Anchor .. renamed.Active ] == "nested" );
             var paragraph = SourceStructure.Rename( source, start, start + 4, "h2" );
             Check( paragraph.Text.Contains( "<h2 id='p'>" ) && paragraph.Text.Contains( "</h2><p>Second" ) );
-            void Refuses( Action action )
+            void RefusesEdit( Action action )
             {
                 try
                 {
@@ -315,21 +315,21 @@ internal sealed partial class CoreSuite
                 {
                 }
             }
-            Refuses( () => SourceStructure.Unwrap( source, nested, nested ) );
-            Refuses( () => SourceStructure.Rename( source, start, start, "span" ) );
-            Refuses( () => SourceStructure.Wrap( source, source.IndexOf( "<p id=", StringComparison.Ordinal ), source.IndexOf( "<c:box>", StringComparison.Ordinal ), "span" ) );
-            Refuses( () => SourceStructure.Wrap( source, source.IndexOf( "id='p'", StringComparison.Ordinal ) + 4, start, "em" ) );
-            Refuses( () => SourceStructure.Rename( source, source.IndexOf( "foreign", StringComparison.Ordinal ), source.IndexOf( "foreign", StringComparison.Ordinal ), "span" ) );
+            RefusesEdit( () => SourceStructure.Unwrap( source, nested, nested ) );
+            RefusesEdit( () => SourceStructure.Rename( source, start, start, "span" ) );
+            RefusesEdit( () => SourceStructure.Wrap( source, source.IndexOf( "<p id=", StringComparison.Ordinal ), source.IndexOf( "<c:box>", StringComparison.Ordinal ), "span" ) );
+            RefusesEdit( () => SourceStructure.Wrap( source, source.IndexOf( "id='p'", StringComparison.Ordinal ) + 4, start, "em" ) );
+            RefusesEdit( () => SourceStructure.Rename( source, source.IndexOf( "foreign", StringComparison.Ordinal ), source.IndexOf( "foreign", StringComparison.Ordinal ), "span" ) );
             var title = source.IndexOf( "Structure", StringComparison.Ordinal );
-            Refuses( () => SourceStructure.Wrap( source, title, title + 9, "em" ) );
+            RefusesEdit( () => SourceStructure.Wrap( source, title, title + 9, "em" ) );
             const string restricted = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><style>text</style><ul> </ul></body></html>";
             var raw = restricted.IndexOf( "text", StringComparison.Ordinal );
-            Refuses( () => SourceStructure.Wrap( restricted, raw, raw + 4, "span" ) );
+            RefusesEdit( () => SourceStructure.Wrap( restricted, raw, raw + 4, "span" ) );
             var space = restricted.IndexOf( "<ul>", StringComparison.Ordinal ) + 4;
-            Refuses( () => SourceStructure.Wrap( restricted, space, space + 1, "span" ) );
+            RefusesEdit( () => SourceStructure.Wrap( restricted, space, space + 1, "span" ) );
             var unicode = source.Replace( "Čć", "😀" );
             var split = unicode.IndexOf( "😀", StringComparison.Ordinal ) + 1;
-            Refuses( () => SourceStructure.Wrap( unicode, split, split + 1, "em" ) );
+            RefusesEdit( () => SourceStructure.Wrap( unicode, split, split + 1, "em" ) );
             const string prefixed = "<h:html xmlns:h='http://www.w3.org/1999/xhtml'>\r<h:head/><h:body><h:em>word</h:em></h:body></h:html>";
             var caret = prefixed.IndexOf( "word", StringComparison.Ordinal );
             Check( SourceStructure.Rename( prefixed, caret, caret, "strong" ).Text.Contains( "<h:strong>word</h:strong>" ) );
