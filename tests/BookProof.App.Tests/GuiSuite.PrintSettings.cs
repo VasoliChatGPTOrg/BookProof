@@ -247,7 +247,7 @@ internal sealed partial class GuiSuite
     {
         var file = Path.Combine( TempDirectory, fileName );
         File.WriteAllText( file, text );
-        studio.Files.Pick = ( _, patterns ) => Task.FromResult<string?>( patterns.Contains( FilePatterns.PrintProfilePattern ) ? file : null );
+        studio.Files.Pick = ( _, patterns ) => Task.FromResult( patterns.Contains( FilePatterns.PrintProfilePattern ) ? file : null );
         Pump( studio.ImportPrintProfileAsync() );
     }
 
