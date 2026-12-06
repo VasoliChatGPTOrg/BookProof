@@ -291,11 +291,18 @@ internal sealed partial class GuiSuite
         return ( OpenBooks( original, NavigationBook(), screen ), original, bytes );
     }
 
-    private static ( SourceBuffer Buffer, AvaloniaEdit.TextEditor Editor, string Draft ) ArrangeCodeDraft( StudioWindow studio,
-        string path, string suffix, int? selectionStart = null, int selectionLength = 0 )
+    // Opens the revision source and extends its draft, the usual way a check leaves unsaved work behind.
+    private static SourceBuffer AppendToDraft( StudioWindow studio, string path, string suffix )
     {
         var buffer = studio.Session.Open( BookSide.Revision, path );
         studio.Session.UpdateDraft( buffer, buffer.Draft + suffix );
+        return buffer;
+    }
+
+    private static ( SourceBuffer Buffer, AvaloniaEdit.TextEditor Editor, string Draft ) ArrangeCodeDraft( StudioWindow studio,
+        string path, string suffix, int? selectionStart = null, int selectionLength = 0 )
+    {
+        var buffer = AppendToDraft( studio, path, suffix );
         var editor = studio.Views[ BookSide.Revision ].Editors[ path ];
         if ( selectionStart is { } start )
         {

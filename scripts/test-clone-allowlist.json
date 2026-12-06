@@ -41,11 +41,6 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ChangeTypes.cs",
-    "tokens": 44,
-    "code": ") ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft + L ) ; var draft = buffer . Draft ; studio . DialogAnswers ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ChangeTypes.cs",
     "tokens": 59,
     "code": ", L ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var culture = CultureInfo . CurrentUICulture ; try { foreach ( var language in new [ ] { L , L } ) { CultureInfo . CurrentUICulture = CultureInfo . GetCultureInfo ( language ) ; var studio ="
   },
@@ -501,18 +496,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FindAndHistory.cs",
-    "tokens": 44,
-    "code": ") ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft + L ) ; Pump ( studio . RefreshLiveAsync ( ) ) ; Check ("
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.FindAndHistory.cs",
     "tokens": 60,
     "code": ". Inlines ?. OfType < Run > ( ) ?? [ ] ) . ToArray ( ) ; Check ( runs . Any ( run => run . TextDecorations == Avalonia . Media . TextDecorations . Strikethrough ) && runs . Any ( run => run . TextDecorations == Avalonia . Media . TextDecorations . Underline ) ) ; var"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.FindAndHistory.cs",
-    "tokens": 41,
-    "code": ") ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft + L ) ; Execute ( studio , L ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FindAndHistory.cs",
@@ -596,8 +581,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.IdentityAndLayouts.cs",
-    "tokens": 43,
-    "code": "L ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft + L ) ; var draft = buffer . Draft ; studio ."
+    "tokens": 40,
+    "code": ") ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft + L ) ; var draft = buffer . Draft ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.IdentityAndLayouts.cs",
@@ -611,8 +596,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.IdentityAndLayouts.cs",
-    "tokens": 83,
-    "code": ") ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( L ) ; var book = NavigationBook ( ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , book ) ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft + L ) ; var draft = buffer . Draft ; var bytes ="
+    "tokens": 81,
+    "code": ") ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( L ) ; var book = NavigationBook ( ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , book ) ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft + L ) ; var draft = buffer . Draft ; var"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ImageEditing.cs",
@@ -1000,11 +985,6 @@
     "code": ") ; } ) ; Test ( L , ( ) => { var ( original , revision ) = ReviewBooks ( ) ; var studio = OpenComparison ( original , revision ) ; var list = Find < ListBox > ( studio , L ) ;"
   },
   {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ReviewActions.cs",
-    "tokens": 41,
-    "code": "L ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft + L ) ; var draft = buffer . Draft ;"
-  },
-  {
     "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
     "tokens": 40,
     "code": "} ) ; Test ( L , ( ) => { var studio = OpenBooks ( Sample ( L ) , Sample ( L ) ) ; var list = Find < ListBox > ( studio , L ) ;"
@@ -1091,11 +1071,6 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ReviewBatches.cs",
-    "tokens": 44,
-    "code": ") ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft + L ) ; var draft = buffer . Draft ; studio . DialogAnswers ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ReviewBatches.cs",
     "tokens": 58,
     "code": ") , L ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var culture = CultureInfo . CurrentUICulture ; try { foreach ( var language in new [ ] { L , L } ) { CultureInfo . CurrentUICulture = CultureInfo . GetCultureInfo ( language ) ; var"
   },
@@ -1113,11 +1088,6 @@
     "path": "tests/BookProof.App.Tests/GuiSuite.ReviewDecisions.cs",
     "tokens": 65,
     "code": ", L ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var ( original , revision ) = ReviewBooks ( ) ; var studio = OpenComparison ( original , revision ) ; studio . DialogAnswers . ReviewBatch = _ => Task . FromResult ( true ) ; Execute ( studio , L ) ; var"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ReviewDecisions.cs",
-    "tokens": 44,
-    "code": ") ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft + L ) ; Pump ( studio . RefreshLiveAsync ( ) ) ; Check ("
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ShellAndSources.cs",
@@ -1260,11 +1230,6 @@
     "code": ". Bounds . Height / L ) , studio ) ! . Value ; studio . MouseDown ( point , MouseButton . Left ) ; studio . MouseUp ( point , MouseButton . Left ) ; Dispatcher . UIThread . RunJobs ( ) ; Check ("
   },
   {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ThemeAndPdf.cs",
-    "tokens": 43,
-    "code": ") ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft + L ) ; var draft = buffer . Draft ; var bytes ="
-  },
-  {
     "path": "tests/BookProof.App.Tests/GuiSuite.TransactionalHistory.cs",
     "tokens": 42,
     "code": "Test ( L , ( ) => { var studio = OpenRevision ( LinkBook ( ) ) ; Execute ( studio , L ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; var"
@@ -1293,11 +1258,6 @@
     "path": "tests/BookProof.App.Tests/GuiSuite.TransactionalHistory.cs",
     "tokens": 49,
     "code": ") ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( LinkBook ( ) ) ; Execute ( studio , L ) ; var code = studio . Views [ BookSide . Revision ] . Editors [ L ] ; code ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.TransactionalHistory.cs",
-    "tokens": 41,
-    "code": ") ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft + L ) ; Execute ( studio , L ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.TransactionalHistory.cs",

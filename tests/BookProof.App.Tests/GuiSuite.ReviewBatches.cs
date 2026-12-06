@@ -96,8 +96,7 @@ internal sealed partial class GuiSuite
         {
             var ( original, revision ) = ReviewBooks();
             var studio = OpenComparison( original, revision );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft + "<broken>" );
+            var buffer = AppendToDraft( studio, "book.xhtml", "<broken>" );
             var draft = buffer.Draft;
             studio.DialogAnswers.ReviewBatch = request =>
             {

@@ -140,8 +140,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenRevision( LinkBook() );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- revision transaction -->" );
+            var buffer = AppendToDraft( studio, "book.xhtml", "<!-- revision transaction -->" );
             Execute( studio, "apply-drafts" );
             var original = LinkBook();
             var bytes = Snapshot( original );

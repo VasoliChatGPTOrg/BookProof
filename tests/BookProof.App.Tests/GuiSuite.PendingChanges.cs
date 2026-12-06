@@ -94,8 +94,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenRevision( StylesheetNavigationBook() );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- pending -->" );
+            var buffer = AppendToDraft( studio, "book.xhtml", "<!-- pending -->" );
             var source = buffer.Draft;
             var version = studio.Session.ChangeVersion;
             studio.DialogAnswers.PendingDrafts = ( _, _ ) => Task.FromResult<PendingDraftChoice?>( null );

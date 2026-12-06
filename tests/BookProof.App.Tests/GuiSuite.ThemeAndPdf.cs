@@ -242,8 +242,7 @@ internal sealed partial class GuiSuite
             expander.IsExpanded = true;
             studio.UpdateLayout();
             Check( preview.Source is null && status.Text!.Contains( "No PDF" ) && !Find<Button>( studio, "StudioInspectorPdfNext" ).IsEnabled );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- preview draft -->" );
+            var buffer = AppendToDraft( studio, "book.xhtml", "<!-- preview draft -->" );
             var draft = buffer.Draft;
             var bytes = SampleBytes( "source.pdf" );
             var calls = 0;

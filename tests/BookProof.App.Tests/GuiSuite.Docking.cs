@@ -249,8 +249,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenRevision( NavigationBook() );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- canceled owner close -->" );
+            var buffer = AppendToDraft( studio, "book.xhtml", "<!-- canceled owner close -->" );
             studio.Answers.Unsaved = () => Task.FromResult( ConfirmationChoice.Cancel );
             foreach ( var action in new[]
             {
@@ -364,8 +363,7 @@ internal sealed partial class GuiSuite
             Check( problems.ItemCount > 0 && ReferenceEquals( content, studio.ToolDock.ContentFor( "validation" ) ) );
             var path = Path.Combine( TempDirectory, "floating-shortcut-save.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- floating shortcut save -->" );
+            var buffer = AppendToDraft( studio, "book.xhtml", "<!-- floating shortcut save -->" );
             var window = studio.ToolDock.FloatingWindow( "validation" )!;
             window.KeyPress( Key.S, CommandKey, PhysicalKey.S, "s" );
             window.KeyRelease( Key.S, CommandKey, PhysicalKey.S, "s" );
@@ -602,8 +600,7 @@ internal sealed partial class GuiSuite
         {
             var studio = OpenRevision( NavigationBook() );
             Execute( studio, "current-html", "view-code" );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- first draft -->" );
+            var buffer = AppendToDraft( studio, "book.xhtml", "<!-- first draft -->" );
             studio.Answers.CloseDocument = _ =>
                     {
                         studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- changed while prompting -->" );

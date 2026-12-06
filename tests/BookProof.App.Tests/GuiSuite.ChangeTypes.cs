@@ -72,8 +72,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = ComparisonWorkspace();
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft + "<broken>" );
+            var buffer = AppendToDraft( studio, "book.xhtml", "<broken>" );
             var draft = buffer.Draft;
             studio.DialogAnswers.ComparisonDetails = report => Task.FromResult( report.Observations.Select( row => row.Revision ).OfType<InspectionSource>().FirstOrDefault( source => source.Path == buffer.Path ) );
             Execute( studio, "change-types" );

@@ -93,8 +93,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "apply-next" );
             Check( ( list.SelectedItem as TextChange )?.Fingerprint == selected.Fingerprint && correction.Text == "\0", "A rejected correction lost the current edit or selection" );
             Check( ReferenceEquals( revision, studio.Session.Project.After ) && !studio.Session.CanUndo, "A rejected correction changed source or history" );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft + "<broken>" );
+            var buffer = AppendToDraft( studio, "book.xhtml", "<broken>" );
             var draft = buffer.Draft;
             Execute( studio, "restore" );
             Check( studio.GlobalStatus.Text == ErrorText.Format( ErrorText.FixOrDiscardTheInvalidDraftOf, "book.xhtml" ), "The blocked correction did not explain the pending draft policy" );

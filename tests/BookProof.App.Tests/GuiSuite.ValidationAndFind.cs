@@ -647,8 +647,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             var view = studio.State.ViewFor( BookSide.Revision, "book.xhtml" );
             Check( view.Selection?.Direction == SelectionDirection.Backward && view.Selection.Anchor.SourceOffset == end && view.Selection.Active.SourceOffset == start && view.Position?.BlockIndex is not null );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- source update -->" );
+            var buffer = AppendToDraft( studio, "book.xhtml", "<!-- source update -->" );
             Check( editor.Document.GetOffset( editor.TextArea.Selection.StartPosition.Location ) == end && editor.CaretOffset == start, "A shared buffer update reversed the selection anchor" );
             var path = Path.Combine( TempDirectory, "reverse-selection.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
