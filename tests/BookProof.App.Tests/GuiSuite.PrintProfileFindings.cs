@@ -70,7 +70,7 @@ internal sealed partial class GuiSuite
         Dispatcher.UIThread.RunJobs();
         KeyStroke( studio, Key.Enter, RawInputModifiers.None, PhysicalKey.Enter, null );
         Dispatcher.UIThread.RunJobs();
-        Check( panel.Editor( "size" )!.IsKeyboardFocusWithin, "Enter on a refused value did not move to its field: " + TopLevel.GetTopLevel( findings.List )?.FocusManager?.GetFocusedElement() );
+        Check( panel.Editor( "size" )!.IsKeyboardFocusWithin, "Enter on a refused value did not move to its field: " + TopLevel.GetTopLevel( findings.List )?.FocusManager.GetFocusedElement() );
         Select( "rules[0].scope" );
         Check( panel.ShownCategory == PrintSettingCategory.Fonts, "Selecting a field this version does not know revealed a setting" );
         Select( "settings.gutter" );
