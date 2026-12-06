@@ -1,6 +1,7 @@
 using AngleSharp.Css.Dom;
 using AngleSharp.Css.Parser;
 using AngleSharp.Dom;
+using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 
 namespace Vipl.BookProof.Core;
@@ -173,7 +174,8 @@ public static partial class StyleInventory
     /// </summary>
     private static IEnumerable<StyleClassRule> Rules( ICssStyleSheet sheet, string css, string resource, int offset, int lines )
     {
-        var cursor = 0;
+        // The place the search has reached, which nested groups move on for the rules after them.
+        var cursor = new StrongBox<int>( 0 );
         return Within( sheet.Rules, null );
 
         IEnumerable<StyleClassRule> Within( IEnumerable<ICssRule> rules, string? condition )
@@ -182,14 +184,14 @@ public static partial class StyleInventory
             {
                 if ( rule is ICssStyleRule style && CssRules.Parsed( style ) )
                 {
-                    ( var index, cursor ) = CssRules.SelectorPlace( style, css, cursor );
+                    ( var index, cursor.Value ) = CssRules.SelectorPlace( style, css, cursor.Value );
                     yield return Rule( style, resource, offset + index, lines + CssRules.LineAt( css, index ), condition );
                 }
                 else if ( rule is ICssGroupingRule group )
                 {
                     var own = group.CssText.Split( '{' )[ 0 ].Trim();
-                    var opened = css.IndexOf( own, cursor, StringComparison.Ordinal );
-                    cursor = opened < 0 ? cursor : opened + own.Length;
+                    var opened = css.IndexOf( own, cursor.Value, StringComparison.Ordinal );
+                    cursor.Value = opened < 0 ? cursor.Value : opened + own.Length;
                     foreach ( var nested in Within( group.Rules, condition is null ? own : condition + " " + own ) )
                     {
                         yield return nested;
