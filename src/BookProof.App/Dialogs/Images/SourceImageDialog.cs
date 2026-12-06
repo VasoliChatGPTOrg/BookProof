@@ -78,10 +78,10 @@ internal sealed class SourceImageDialog : StudioDialog, IDisposable
         RefreshActions();
         try
         {
-            var path = await _storage.PickAsync( StorageProvider, UiText.ImportImageFile, ImageAsset.FilePatterns.ToArray() );
+            var path = await _storage.PickAsync( StorageProvider, UiText.ImportImageFile, ImageAsset.FilePatterns.ToArray() ).ConfigureAwait(false);
             if ( path is null || !work.IsCurrent )
                 return;
-            var asset = await _storage.ReadImageAsync( path, work.Token );
+            var asset = await _storage.ReadImageAsync( path, work.Token ).ConfigureAwait(false);
             if ( !work.IsCurrent )
                 return;
             _resources.SelectedIndex = - 1;

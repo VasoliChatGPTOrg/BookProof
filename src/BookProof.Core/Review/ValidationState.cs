@@ -51,7 +51,7 @@ public sealed class ValidationCheck
 
     public bool BlocksExport( ValidationProfile profile ) => Failure is not null || profile.BlockExportOnErrors && Counts.Errors > 0;
 
-    public InspectionRow? FirstError => Issues.FirstOrDefault( row => row.Level == FindingLevel.Error && row.Source is not null )
+    public InspectionRow? FirstError => Issues.FirstOrDefault( row => row is { Level: FindingLevel.Error, Source: not null } )
         ?? Issues.FirstOrDefault( row => row.Level == FindingLevel.Error );
 }
 

@@ -77,6 +77,8 @@ internal static class WorkspaceCapture
             studio.CloseTestSession();
         }
 
+        return;
+
         void Command( string id )
         {
             Pump( studio.ExecuteAsync( id ) );

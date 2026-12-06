@@ -34,7 +34,7 @@ internal sealed partial class GuiSuite
             panel.Text = "<html";
             Dispatcher.UIThread.RunJobs();
             var buffer = studio.Session.FindBuffer( BookSide.Revision, "book.xhtml" )!;
-            Check( buffer.Draft == "<html" && buffer.Error is not null, "The invalid draft did not reach the shared buffer" );
+            Check( buffer is { Draft: "<html", Error: not null }, "The invalid draft did not reach the shared buffer" );
             Execute( studio, "panel-source" );
             Dispatcher.UIThread.RunJobs();
             Check( studio.ToolDock!.IsHidden( "source" ) && buffer.Draft == "<html" && studio.State.ActivePath == "book.xhtml", "Hiding the panel changed the draft or the main view" );

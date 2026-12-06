@@ -25,8 +25,6 @@ internal sealed partial class GuiSuite
             () =>
         {
             var ( studio, original, tree ) = OpenNavigationBookTree();
-            string[] Spine() => [ .. studio.Session.Project.After!.Documents.Select( document => document.Path ) ];
-            void Select( string path ) => SelectRevisionFile( tree, path );
 
             Select( "second.xhtml" );
             FileNameRequest? asked = null;
@@ -62,6 +60,11 @@ internal sealed partial class GuiSuite
             Execute( studio, "undo", "undo", "undo" );
             Check( studio.Session.Project.After!.Resources.Count == original.Count && Preserved( studio.Session.Project.After!, original ), "Undo did not restore the files" );
             studio.CloseTestSession();
+            return;
+
+            string[] Spine() => [ .. studio.Session.Project.After!.Documents.Select( document => document.Path ) ];
+
+            void Select( string path ) => SelectRevisionFile( tree, path );
         } );
 
         Test( "Find references lists where the Revision names the file selected in Book and changes nothing",

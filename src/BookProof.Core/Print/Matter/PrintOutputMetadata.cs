@@ -50,24 +50,6 @@ public sealed partial record PrintOutputMetadata( string Title,
         ArgumentNullException.ThrowIfNull( bookName );
         var overridden = ImmutableArray.CreateBuilder<string>();
 
-        string Field( string key, string inherited )
-        {
-            var value = PrintProfiles.Value( profile, key ).Text.Trim();
-            if ( value.Length == 0 )
-                return inherited;
-            overridden.Add( key );
-            return value;
-        }
-
-        IEnumerable<string> All( string name ) => metadata
-            .Where( item => item.Name == name && item.Property is null )
-            .Select( item => item.Value.Trim() )
-            .Where( value => value.Length > 0 );
-
-        string First( string name ) => All( name ).FirstOrDefault() ?? "";
-
-        string Refined( string property ) => metadata.FirstOrDefault( item => item.Property == property )?.Value.Trim() ?? "";
-
         var bookLanguage = First( EpubElements.Language );
         var statedLanguage = PrintProfiles.Value( profile, LanguageKey ).Text.Trim();
         var languageValid = statedLanguage.Length == 0 || LanguageTag().IsMatch( statedLanguage );
@@ -88,12 +70,30 @@ public sealed partial record PrintOutputMetadata( string Title,
             Field( DescriptionKey, First( DescriptionElement ) ),
             overridden.ToImmutable(),
             !languageValid );
+
+        string Field( string key, string inherited )
+        {
+            var value = PrintProfiles.Value( profile, key ).Text.Trim();
+            if ( value.Length == 0 )
+                return inherited;
+            overridden.Add( key );
+            return value;
+        }
+
+        IEnumerable<string> All( string name ) => metadata
+            .Where( item => item.Name == name && item.Property is null )
+            .Select( item => item.Value.Trim() )
+            .Where( value => value.Length > 0 );
+
+        string First( string name ) => All( name ).FirstOrDefault() ?? "";
+
+        string Refined( string property ) => metadata.FirstOrDefault( item => item.Property == property )?.Value.Trim() ?? "";
     }
 
     /// <summary>The ISBN among the book's identifiers: the value after <c>urn:isbn:</c>, or the value of an identifier whose attributes name the ISBN scheme.</summary>
     private static string BookIsbn( ImmutableArray<MetadataItem> metadata )
     {
-        foreach ( var identifier in metadata.Where( item => item.Name == EpubElements.Identifier && item.Property is null ) )
+        foreach ( var identifier in metadata.Where( item => item is { Name: EpubElements.Identifier, Property: null } ) )
         {
             var value = identifier.Value.Trim();
             if ( value.StartsWith( IsbnUrn, StringComparison.OrdinalIgnoreCase ) )

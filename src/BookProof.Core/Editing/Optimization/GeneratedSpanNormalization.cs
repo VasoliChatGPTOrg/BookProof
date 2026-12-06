@@ -11,8 +11,7 @@ internal static class GeneratedSpanNormalization
         ImmutableDictionary<string, ImmutableArray<byte>> resources, DirectStylesheet layer,
         IReadOnlySet<int>? blocks, IReadOnlySet<int> generated, CancellationToken ct )
     {
-        var lexical = SourceXml.Read( source, ct ).Where( element => element.Local == HtmlTags.Span
-            && element.Namespace == XmlNamespaces.Xhtml && element.InBody && generated.Contains( element.Start ) )
+        var lexical = SourceXml.Read( source, ct ).Where( element => element is { Local: HtmlTags.Span, Namespace: XmlNamespaces.Xhtml, InBody: true } && generated.Contains( element.Start ) )
             .ToDictionary( element => element.Start );
         var body = model.Body ?? throw new InvalidDataException( ErrorText.SelectAnXHTMLParagraph );
         var candidates = body.QuerySelectorAll( HtmlTags.Span )

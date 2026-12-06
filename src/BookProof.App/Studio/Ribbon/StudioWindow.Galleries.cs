@@ -52,19 +52,6 @@ public sealed partial class StudioWindow
 
     private void PreviewOn( Button button, Action show )
     {
-        void Begin()
-        {
-            ClearGalleryPreview();
-            _previewOwner = button;
-            show();
-        }
-        void End()
-        {
-            if ( _previewOwner == button )
-            {
-                ClearGalleryPreview();
-            }
-        }
         button.PointerEntered += ( _, _ ) => Begin();
         button.GotFocus += ( _, _ ) => Begin();
         button.PointerExited += ( _, _ ) => End();
@@ -78,6 +65,22 @@ public sealed partial class StudioWindow
             }
         };
         button.DetachedFromVisualTree += ( _, _ ) => End();
+        return;
+
+        void Begin()
+        {
+            ClearGalleryPreview();
+            _previewOwner = button;
+            show();
+        }
+
+        void End()
+        {
+            if ( _previewOwner == button )
+            {
+                ClearGalleryPreview();
+            }
+        }
     }
 
     private void PreviewValue<T>( AvaloniaObject target, StyledProperty<T> property, T value )
@@ -124,7 +127,7 @@ public sealed partial class StudioWindow
         {
             ClearGalleryPreview();
             flyout?.Hide();
-            await ExecuteAsync( id );
+            await ExecuteAsync( id ).ConfigureAwait(false);
         } );
         return button;
     }
@@ -230,7 +233,7 @@ public sealed partial class StudioWindow
             item.Click += ( _, _ ) => Events.Start( async () =>
             {
                 flyout.Hide();
-                await ExecuteAsync( definition.Id );
+                await ExecuteAsync( definition.Id ).ConfigureAwait(false);
             } );
             menu.Items.Add( item );
         }
@@ -257,7 +260,7 @@ public sealed partial class StudioWindow
         {
             ClearGalleryPreview();
             flyout.Hide();
-            await ExecuteAsync( id );
+            await ExecuteAsync( id ).ConfigureAwait(false);
         } );
         return button;
     }
@@ -281,7 +284,7 @@ public sealed partial class StudioWindow
             _designBook = current;
         }
 
-        var cards = Row( [ .. themes.Select( theme => ( Control ) DesignCard( theme ) ) ] );
+        var cards = Row( [ .. themes.Select( Control ( theme ) => DesignCard( theme ) ) ] );
         cards.Classes.Add( "studio-design-gallery" );
         _designGallery.Content = RibbonGallery.Create( cards,
             UiText.RibbonMoreThemes,
@@ -337,7 +340,7 @@ public sealed partial class StudioWindow
                 ClearGalleryPreview();
                 _candidateDesign = theme.Id;
                 flyout?.Hide();
-                await ExecuteAsync( id );
+                await ExecuteAsync( id ).ConfigureAwait(false);
             } );
             menu.Items.Add( item );
         }
@@ -384,7 +387,7 @@ public sealed partial class StudioWindow
         foreach ( var ( key, colors ) in BookPalettes )
         {
             var title = UiText.Lookup( key );
-            var swatches = Row( [ .. colors.Select( color => ( Control ) new Border
+            var swatches = Row( [ .. colors.Select( Control ( color ) => new Border
             {
                 Background = Brush.Parse( color ), Classes = { "studio-palette-sample" }
             } ) ] );

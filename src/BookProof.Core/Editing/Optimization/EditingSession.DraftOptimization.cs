@@ -42,15 +42,15 @@ public sealed partial class EditingSession
         var resources = book.CaptureSourceResources( ct );
         var allowed = Project.Profile.AllowedElements.ToImmutableHashSet( StringComparer.Ordinal );
         var result = await Task.Run( () =>
-        {
-            var inputs = GeneratedStyleNormalization.LocalInputs( source, path, resources, change.Offset, change.Offset + change.Length, true, ct )
-                with
             {
-                AllowedElements = allowed
-            };
-            return GeneratedStyleNormalization.Preview( inputs, layer, ct );
-        },
-            ct );
+                var inputs = GeneratedStyleNormalization.LocalInputs( source, path, resources, change.Offset, change.Offset + change.Length, true, ct )
+                    with
+                    {
+                        AllowedElements = allowed
+                    };
+                return GeneratedStyleNormalization.Preview( inputs, layer, ct );
+            },
+            ct ).ConfigureAwait(false);
         if ( result.Source.Text == source )
             return null;
         return new( new( path, source, result.Source.Text, result.Source.Stages ), stamp, buffer );

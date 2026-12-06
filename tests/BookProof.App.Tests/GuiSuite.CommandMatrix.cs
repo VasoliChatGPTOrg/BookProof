@@ -19,8 +19,6 @@ internal sealed partial class GuiSuite
             .ToArray();
         Check( unsearchable.Length == 0, "Commands that the command search does not offer under their title: " + string.Join( ", ", unsearchable ) );
 
-        // Without any book: every refused command leaves the empty session as it is and says why.
-        string[] Refused() => [ .. definitions.Where( definition => studio.CommandUnavailable( definition.Id ) is not null ).Select( definition => definition.Id ) ];
         var version = studio.Session.ChangeVersion;
         var refusedEmpty = Refused();
         foreach ( var command in refusedEmpty )
@@ -47,5 +45,9 @@ internal sealed partial class GuiSuite
 
         Check( refusedRevision.Length > 0 && refusedRevision.Length < refusedEmpty.Length, $"A revision did not make commands available: {refusedEmpty.Length} refused without a book, {refusedRevision.Length} with one" );
         studio.CloseTestSession();
+        return;
+
+        // Without any book: every refused command leaves the empty session as it is and says why.
+        string[] Refused() => [ .. definitions.Where( definition => studio.CommandUnavailable( definition.Id ) is not null ).Select( definition => definition.Id ) ];
     } );
 }

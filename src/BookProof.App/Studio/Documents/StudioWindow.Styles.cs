@@ -91,10 +91,10 @@ public sealed partial class StudioWindow
     private StyleGalleryPresentation StyleGallery( IReadOnlyList<NamedStyle> styles )
     {
         List<( string Id, Control Control )> commands = [];
-        Control Strip( bool quick ) => RibbonGallery.Create( StyleCards( styles, commands ), UiText.RibbonMoreStyles, flyout => ExpandedStyles( styles, flyout ), ClearGalleryPreview, quick );
         var content = Strip( false );
         var quick = Strip( true );
         return new( content, quick, [ .. commands ] );
+        Control Strip( bool quick ) => RibbonGallery.Create( StyleCards( styles, commands ), UiText.RibbonMoreStyles, flyout => ExpandedStyles( styles, flyout ), ClearGalleryPreview, quick );
     }
 
     /// <summary>One strip of style cards; every card applies its style, previews it on hover and offers the style's actions.</summary>
@@ -362,13 +362,13 @@ public sealed partial class StudioWindow
             throw new BookOperationRefusedException( UiText.SelectAParagraphInTheActiveSourceFirst );
         }
 
-        await Session.ApplyStyleAsync( selection, id );
+        await Session.ApplyStyleAsync( selection, id ).ConfigureAwait(false);
         _selectedStyleId = id;
         StyleSelection = selection with
         {
             Revision = Session.Open( selection.Side, selection.Path ).Revision
         };
-        await RefreshLiveAsync();
+        await RefreshLiveAsync().ConfigureAwait(false);
         GlobalStatus.Text = UiText.ParagraphStyleAppliedReusableCSSUndoAvailable;
     }
 
@@ -422,11 +422,9 @@ public sealed partial class StudioWindow
         var session = Session;
         var book = session.Project.After!;
         var sources = new Dictionary<string, string>( StringComparer.Ordinal );
-        string Live( string path ) => book.FindDocument( path ) is not null ? LiveRevisionSource( book, path ) : session.FindBuffer( BookSide.Revision, path )?.ValidPreview ?? book.GetResourceSource( path );
-        string Source( string path ) => sources.TryGetValue( path, out var known ) ? known : sources[ path ] = Live( path );
 
         var selected = BookStyles.Catalog( book ).FirstOrDefault( style => style.Id == _selectedStyleId )?.ClassName;
-        var choice = await Dialogs.StyleInventoryAsync( this, new( StyleInventory.Read( book, Source ), name => StyleInventory.Effect( book, name, Source ), selected ) );
+        var choice = await Dialogs.StyleInventoryAsync( this, new( StyleInventory.Read( book, Source ), name => StyleInventory.Effect( book, name, Source ), selected ) ).ConfigureAwait(false);
         if ( choice is null )
             return;
         // A place holds for the source it was read from: the resource must still read the same, and an invalid draft,
@@ -443,8 +441,13 @@ public sealed partial class StudioWindow
         {
             SourceOffset = choice.SourceOffset,
             BlockIndex = choice.BlockIndex
-        } );
+        } ).ConfigureAwait(false);
         GlobalStatus.Text = UiText.Format( UiText.StyleInventoryOpened, choice.Resource );
+        return;
+
+        string Live( string path ) => book.FindDocument( path ) is not null ? LiveRevisionSource( book, path ) : session.FindBuffer( BookSide.Revision, path )?.ValidPreview ?? book.GetResourceSource( path );
+
+        string Source( string path ) => sources.TryGetValue( path, out var known ) ? known : sources[ path ] = Live( path );
     }
 
     /// <summary>
@@ -458,7 +461,7 @@ public sealed partial class StudioWindow
         var book = session.Project.After!;
         var sources = new Dictionary<string, string>( StringComparer.Ordinal );
         var usage = StyleUsage.Locate( book, BookStyles.Catalog( book ), path => sources[ path ] = LiveRevisionSource( book, path ) );
-        var use = await choose( usage );
+        var use = await choose( usage ).ConfigureAwait(false);
         if ( use is null )
             return;
         if ( _closed || !ReferenceEquals( Session, session ) || !ReferenceEquals( book, session.Project.After ) || book.FindDocument( use.Path ) is null
@@ -472,7 +475,7 @@ public sealed partial class StudioWindow
         {
             SourceOffset = use.SourceOffset,
             BlockIndex = use.BlockIndex
-        } );
+        } ).ConfigureAwait(false);
         GlobalStatus.Text = UiText.Format( UiText.StyleUseOpened, use.Path, use.BlockIndex + 1 );
     }
 }

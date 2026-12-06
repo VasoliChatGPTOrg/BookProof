@@ -106,8 +106,6 @@ internal sealed class CslNames
     {
         var context = scope.Context;
         var root = evaluator.Style.Root;
-        string? Inherited( string attribute, string? contextAttribute = null ) =>
-            name?[ attribute ] ?? context[ contextAttribute ?? attribute ] ?? root[ contextAttribute ?? attribute ];
 
         return new(
             Inherited( "and" ),
@@ -124,6 +122,9 @@ internal sealed class CslNames
             Inherited( "sort-separator" ) ?? DefaultDelimiter,
             Inherited( "form", "name-form" ) ?? "long",
             root[ "demote-non-dropping-particle" ] ?? DefaultDemotion );
+
+        string? Inherited( string attribute, string? contextAttribute = null ) =>
+            name?[ attribute ] ?? context[ contextAttribute ?? attribute ] ?? root[ contextAttribute ?? attribute ];
     }
 
     /// <summary>How many names an et-al rule shows, and whether it truncates; a sort key's names-min and names-use-first replace the rule.</summary>
@@ -135,11 +136,10 @@ internal sealed class CslNames
         return ( truncated ? useFirst : total, truncated );
     }
 
-    private List<CslSegment> NameList( CslEvaluator evaluator, ImmutableArray<CslName> names, CslNameOptions options, CslElement? nameElement,
+    private static List<CslSegment> NameList( CslEvaluator evaluator, ImmutableArray<CslName> names, CslNameOptions options, CslElement? nameElement,
         CslElement? etAl, CslScope scope )
     {
         var ( shown, truncated ) = Shown( names.Length, options, scope );
-        bool Inverted( int index ) => scope.SortKey is not null || options.NameAsSortOrder == "all" || options.NameAsSortOrder == "first" && index == 0;
 
         var output = new List<CslSegment>();
         for ( var index = 0; index < shown; index ++ )
@@ -187,6 +187,8 @@ internal sealed class CslNames
             CslOutput.Affix( output, nameElement[ "prefix" ], nameElement[ "suffix" ] );
         }
         return output;
+
+        bool Inverted( int index ) => scope.SortKey is not null || options.NameAsSortOrder == "all" || options.NameAsSortOrder == "first" && index == 0;
     }
 
     private static bool Precedes( string rule, int shown, int contextualMinimum, bool afterInverted ) => rule switch
@@ -207,7 +209,7 @@ internal sealed class CslNames
             return CslOutput.RichText( name.Literal );
         var family = name.Family ?? "";
         var given = name.Given ?? "";
-        if ( options.Initialize && options.InitializeWith is { } initializeWith )
+        if ( options is { Initialize: true, InitializeWith: { } initializeWith } )
         {
             given = Initials( given, initializeWith, options.InitializeWithHyphen );
         }

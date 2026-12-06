@@ -29,14 +29,14 @@ public sealed partial class StudioWindow
         using var lifetime = operation;
         try
         {
-            await Task.Delay( Options.Timing.RecoveryMilliseconds, operation.Token );
+            await Task.Delay( Options.Timing.RecoveryMilliseconds, operation.Token ).ConfigureAwait(false);
         }
         catch ( OperationCanceledException )
         {
             return;
         }
 
-        await WriteRecoveryVersionAsync();
+        await WriteRecoveryVersionAsync().ConfigureAwait(false);
     }
 
     /// <summary>
@@ -53,13 +53,13 @@ public sealed partial class StudioWindow
     private async Task WriteChangedRecoveryVersionAsync()
     {
         var signature = RecoverySignature();
-        if ( _recovery is null || _closed || signature == _recorded || !Session.Dirty && !Session.HasDrafts )
+        if ( _recovery is null || _closed || signature == _recorded || Session is { Dirty: false, HasDrafts: false } )
             return;
         if ( Session.Project.Before is null && Session.Project.After is null )
             return;
         try
         {
-            await _recovery.SaveAsync( Session, _liveProjectPath );
+            await _recovery.SaveAsync( Session, _liveProjectPath ).ConfigureAwait(false);
             _recorded = signature;
         }
         catch ( Exception error )
@@ -82,7 +82,7 @@ public sealed partial class StudioWindow
         if ( _recovery is null )
             return;
         _recoveryWork.Cancel();
-        await _recoveryWrite;
+        await _recoveryWrite.ConfigureAwait(false);
         if ( _closed )
             return;
         _recovery.Clear();
@@ -110,7 +110,7 @@ public sealed partial class StudioWindow
 
         if ( versions.Count == 0 )
             return;
-        var decision = await Dialogs.RecoveryAsync( this, versions );
+        var decision = await Dialogs.RecoveryAsync( this, versions ).ConfigureAwait(false);
         switch ( decision )
         {
             case { Action: RecoveryAction.Discard }:
@@ -118,7 +118,7 @@ public sealed partial class StudioWindow
                 GlobalStatus.Text = UiText.RecoveryVersionsDiscarded;
                 break;
             case { Action: RecoveryAction.Restore, Version: { } version }:
-                await RestoreRecoveryAsync( version, versions );
+                await RestoreRecoveryAsync( version, versions ).ConfigureAwait(false);
                 break;
         }
     }
@@ -127,9 +127,9 @@ public sealed partial class StudioWindow
     {
         try
         {
-            var drafts = await RecoverySession.LoadDraftsAsync( version );
+            var drafts = await RecoverySession.LoadDraftsAsync( version ).ConfigureAwait(false);
             var restored = false;
-            await ReplaceInputAsync( async request => restored = await LoadProjectAsync( RecoverySession.ProjectArchive( version ), false, request, new( version, drafts ) ) );
+            await ReplaceInputAsync( async request => restored = await LoadProjectAsync( RecoverySession.ProjectArchive( version ), false, request, new( version, drafts ) ).ConfigureAwait(false) ).ConfigureAwait(false);
             if ( !restored )
                 return;
             RecoverySession.Discard( offered );

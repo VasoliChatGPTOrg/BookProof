@@ -72,7 +72,6 @@ public static partial class BookPalette
     {
         var valid = BookDesignFile.ValidatePalette( palette ) ?? throw new InvalidDataException( ErrorText.TheBookDesignPaletteIsInvalid );
         var ( path, palettes ) = ReadCatalog( book );
-        static string Key( string name ) => name.Trim().Normalize( NormalizationForm.FormKC ).ToUpperInvariant();
         if ( palettes.Select( entry => entry.Name ).Concat( reserved ).Any( name => Key( name ) == Key( valid.Name ) ) )
         {
             throw new BookOperationRefusedException( ErrorText.BookPaletteNameAlreadyExists );
@@ -81,6 +80,8 @@ public static partial class BookPalette
         path ??= BookAssets.AvailablePath( book, CatalogStem, EpubFormat.JsonExtension );
         book.Resources[ path ] = [ .. JsonSerializer.SerializeToUtf8Bytes( new Catalog( CatalogFormat, [ .. palettes, valid ] ) ) ];
         BookAssets.Register( book, path, EpubFormat.Json, CatalogStem.Replace( "Styles/", "", StringComparison.Ordinal ) );
+        return;
+        static string Key( string name ) => name.Trim().Normalize( NormalizationForm.FormKC ).ToUpperInvariant();
     }
 
     private static ( string? Path, ImmutableArray<BookDesignPalette> Palettes ) ReadCatalog( Book book )

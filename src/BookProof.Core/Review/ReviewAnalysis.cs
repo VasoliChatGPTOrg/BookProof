@@ -62,7 +62,7 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
     {
         ct.ThrowIfCancellationRequested();
         var generation = ++ _previewGeneration;
-        var buffers = session.Buffers.Where( buffer => buffer.Side == BookSide.Revision && buffer.Modified ).ToArray();
+        var buffers = session.Buffers.Where( buffer => buffer is { Side: BookSide.Revision, Modified: true } ).ToArray();
         var after = session.Project.After;
         if ( buffers.Length == 0 || buffers.Any( buffer => buffer.Error is not null ) || after is null )
             return null;
@@ -85,13 +85,13 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
         {
             Drafts = [ .. buffers.Select( buffer => new TextResourceEdit( buffer.Path, buffer.Draft ) ) ]
         };
-        await _worker.WaitAsync( ct );
+        await _worker.WaitAsync( ct ).ConfigureAwait(false);
         AnalysisOutput output;
         try
         {
             if ( generation != _previewGeneration )
                 return null;
-            output = await Task.Run( () => AnalyzeAsync( input, ct ), ct );
+            output = await Task.Run( () => AnalyzeAsync( input, ct ), ct ).ConfigureAwait(false);
         }
         finally
         {
@@ -134,13 +134,13 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
         }
         var input = new AnalysisInput( original, revision, options, profile, version, originalChanged, compare, validate,
             Comparison, Validation, OriginalPages );
-        await _worker.WaitAsync( ct );
+        await _worker.WaitAsync( ct ).ConfigureAwait(false);
         AnalysisOutput computed;
         try
         {
             if ( generation != _generation )
                 return false;
-            computed = await Task.Run( () => AnalyzeAsync( input, ct ), ct );
+            computed = await Task.Run( () => AnalyzeAsync( input, ct ), ct ).ConfigureAwait(false);
         }
         finally
         {

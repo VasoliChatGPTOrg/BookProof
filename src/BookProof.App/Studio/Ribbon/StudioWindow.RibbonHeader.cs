@@ -162,7 +162,7 @@ public sealed partial class StudioWindow
         var model = SourceLocationModel( buffer );
         var offset = position.SourceOffset ?? model.SourceOffsetAtLocation( position );
         return offset is { } value ? model.ElementAtSourceOffset( value ) :
-            position.BlockIndex is { } index && index >= 0 && index < model.Blocks.Count ? model.Blocks[ index ] : null;
+            position.BlockIndex is { } index and >= 0 && index < model.Blocks.Count ? model.Blocks[ index ] : null;
     }
 
     private bool RibbonElementIsInside( string tag )

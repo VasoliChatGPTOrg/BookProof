@@ -87,7 +87,7 @@ internal sealed class GuiCaptureReport
         var controls = new JsonArray();
         var reported = surface.GetVisualDescendants()
             .OfType<Control>()
-            .Where( control => control.IsEffectivelyVisible && control.Bounds is { Width: > 0, Height: > 0 } )
+            .Where( control => control is { IsEffectivelyVisible: true, Bounds: { Width: > 0, Height: > 0 } } )
             .Where( control => !IsScrollPart( control ) && ( IsInteractive( control ) || Identity( control ) is not null ) );
 
         foreach ( var control in reported )

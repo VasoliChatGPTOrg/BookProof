@@ -17,32 +17,31 @@ internal sealed partial class CoreSuite
         // that is no property name takes no part and is reported.
         await Test( "A print profile's CSS settings read as one policy that filters properties by name and reports listed names that are no properties",
             () =>
-        {
-            var defaults = PrintStylePolicy.Read( PrintProfiles.Create( "p", "P" ) );
-            Check( defaults is { KeepsInlineStyles: false, Filters: PrintStyleFilters.None, ExpandsShorthands: false, ChangesDeclarations: false } && defaults.OtherProperties.IsEmpty,
-                "A profile that states nothing does not read as the registry's defaults" );
+            {
+                var defaults = PrintStylePolicy.Read( PrintProfiles.Create( "p", "P" ) );
+                Check( defaults is { KeepsInlineStyles: false, Filters: PrintStyleFilters.None, ExpandsShorthands: false, ChangesDeclarations: false, OtherProperties.IsEmpty: true },
+                    "A profile that states nothing does not read as the registry's defaults" );
 
-            var profile = PrintStyleProfile( ( "sourceCss", true ),
-                ( "filterFonts", true ),
-                ( "filterMargins", true ),
-                ( "filterPadding", true ),
-                ( "filterFloats", true ),
-                ( "filterColors", true ),
-                ( "expandCss", true ) );
-            profile = PrintProfiles.Set( profile, "otherCss", PrintSettingValue.Of( "Text-Indent, letter-spacing;--Accent  9px url(x)" ) );
-            var policy = PrintStylePolicy.Read( profile );
-            Check( policy is { KeepsInlineStyles: true, ExpandsShorthands: true, ChangesDeclarations: true }
-                && policy.Filters == ( PrintStyleFilters.Fonts | PrintStyleFilters.Margins | PrintStyleFilters.Padding | PrintStyleFilters.Floats | PrintStyleFilters.Colors )
-                && policy.OtherProperties.SequenceEqual( [ "text-indent", "letter-spacing", "--Accent" ] ) && policy.UnusableProperties.SequenceEqual( [ "9px", "url(x)" ] ),
-                "The policy does not state the profile's settings: " + string.Join( ",", policy.OtherProperties ) + " / " + string.Join( ",", policy.UnusableProperties ) );
+                var profile = PrintStyleProfile( ( "sourceCss", true ),
+                    ( "filterFonts", true ),
+                    ( "filterMargins", true ),
+                    ( "filterPadding", true ),
+                    ( "filterFloats", true ),
+                    ( "filterColors", true ),
+                    ( "expandCss", true ) );
+                profile = PrintProfiles.Set( profile, "otherCss", PrintSettingValue.Of( "Text-Indent, letter-spacing;--Accent  9px url(x)" ) );
+                var policy = PrintStylePolicy.Read( profile );
+                Check( policy is { KeepsInlineStyles: true, ExpandsShorthands: true, ChangesDeclarations: true, Filters: (PrintStyleFilters.Fonts | PrintStyleFilters.Margins | PrintStyleFilters.Padding | PrintStyleFilters.Floats | PrintStyleFilters.Colors) }
+                       && policy.OtherProperties.SequenceEqual( [ "text-indent", "letter-spacing", "--Accent" ] ) && policy.UnusableProperties.SequenceEqual( [ "9px", "url(x)" ] ),
+                    "The policy does not state the profile's settings: " + string.Join( ",", policy.OtherProperties ) + " / " + string.Join( ",", policy.UnusableProperties ) );
 
-            string[] removed = [ "font", "FONT-SIZE", "font-family", "margin", "margin-left", "padding-top", "float", "clear", "color", "background-color", "border-top-color", "text-indent", "--Accent" ];
-            string[] kept = [ "line-height", "fontsize", "border", "border-top-width", "background", "text-align", "--accent", "colorful", "display" ];
-            Check( removed.All( policy.Removes ) && !kept.Any( policy.Removes ),
-                "A property was filtered that no filter names, or one was kept: " + string.Join( ",", removed.Where( name => !policy.Removes( name ) ).Concat( kept.Where( policy.Removes ) ) ) );
-            Check( !PrintStylePolicy.KeepEverything.Removes( "color" ) && PrintStylePolicy.KeepEverything.KeepsInlineStyles, "The policy that keeps everything filters something" );
-            return Task.CompletedTask;
-        } );
+                string[] removed = [ "font", "FONT-SIZE", "font-family", "margin", "margin-left", "padding-top", "float", "clear", "color", "background-color", "border-top-color", "text-indent", "--Accent" ];
+                string[] kept = [ "line-height", "fontsize", "border", "border-top-width", "background", "text-align", "--accent", "colorful", "display" ];
+                Check( removed.All( policy.Removes ) && !kept.Any( policy.Removes ),
+                    "A property was filtered that no filter names, or one was kept: " + string.Join( ",", removed.Where( name => !policy.Removes( name ) ).Concat( kept.Where( policy.Removes ) ) ) );
+                Check( !PrintStylePolicy.KeepEverything.Removes( "color" ) && PrintStylePolicy.KeepEverything.KeepsInlineStyles, "The policy that keeps everything filters something" );
+                return Task.CompletedTask;
+            } ).ConfigureAwait(false);
 
         // Issue #450 ("property filters ... without unrelated semantic changes; preserve ... byte identity"; "inline/external
         // CSS"): a filtered stylesheet is the book's text without exactly the filtered declarations. Comments, strings that
@@ -50,37 +49,37 @@ internal sealed partial class CoreSuite
         // @font-face and @page are not element styles and are never filtered.
         await Test( "A filtered stylesheet loses exactly the filtered declarations and keeps every other character, including descriptors of @font-face and @page",
             () =>
-        {
-            const string css = "@charset \"utf-8\";\n/* p { color: red } */\n@font-face { font-family: \"Knjiga\"; src: url(fonts/k.woff2) }\n"
-                + "p, li::before { content: \"}; color: red\" ; COLOR : Red !important; text-indent: 1em;font-size:11pt }\n"
-                + "@media print { h1 { margin: 0 auto; float: left; break-before: page } }\n@page :left { margin: 2cm; color: black }\nq { quotes: '«' '»'; background-color: #fff";
-            var policy = new PrintStylePolicy( true, PrintStyleFilters.Fonts | PrintStyleFilters.Margins | PrintStyleFilters.Floats | PrintStyleFilters.Colors, "", false );
-            var filtered = policy.Stylesheet( css );
-            const string expected = "@charset \"utf-8\";\n/* p { color: red } */\n@font-face { font-family: \"Knjiga\"; src: url(fonts/k.woff2) }\n"
-                + "p, li::before { content: \"}; color: red\" ;  text-indent: 1em; }\n"
-                + "@media print { h1 {   break-before: page } }\n@page :left { margin: 2cm; color: black }\nq { quotes: '«' '»'; ";
-            Check( filtered is { Removed: 5, Expanded: 0, NotExpanded: 0, Changed: true } && filtered.Text == expected, "The filtered stylesheet is not the source without the filtered declarations: " + filtered.Text );
+            {
+                const string css = "@charset \"utf-8\";\n/* p { color: red } */\n@font-face { font-family: \"Knjiga\"; src: url(fonts/k.woff2) }\n"
+                                   + "p, li::before { content: \"}; color: red\" ; COLOR : Red !important; text-indent: 1em;font-size:11pt }\n"
+                                   + "@media print { h1 { margin: 0 auto; float: left; break-before: page } }\n@page :left { margin: 2cm; color: black }\nq { quotes: '«' '»'; background-color: #fff";
+                var policy = new PrintStylePolicy( true, PrintStyleFilters.Fonts | PrintStyleFilters.Margins | PrintStyleFilters.Floats | PrintStyleFilters.Colors, "", false );
+                var filtered = policy.Stylesheet( css );
+                const string expected = "@charset \"utf-8\";\n/* p { color: red } */\n@font-face { font-family: \"Knjiga\"; src: url(fonts/k.woff2) }\n"
+                                        + "p, li::before { content: \"}; color: red\" ;  text-indent: 1em; }\n"
+                                        + "@media print { h1 {   break-before: page } }\n@page :left { margin: 2cm; color: black }\nq { quotes: '«' '»'; ";
+                Check( filtered is { Removed: 5, Expanded: 0, NotExpanded: 0, Changed: true, Text: expected }, "The filtered stylesheet is not the source without the filtered declarations: " + filtered.Text );
 
-            var untouched = new PrintStylePolicy( true, PrintStyleFilters.Padding, "widows", false ).Stylesheet( css );
-            Check( untouched is { Changed: false } && !ReferenceEquals( untouched.Text, css ) && untouched.Text == css, "A stylesheet no filter names was changed" );
-            Check( ReferenceEquals( PrintStylePolicy.KeepEverything.Stylesheet( css ).Text, css ), "A policy that changes nothing did not hand the stylesheet back as it is" );
-            return Task.CompletedTask;
-        } );
+                var untouched = new PrintStylePolicy( true, PrintStyleFilters.Padding, "widows", false ).Stylesheet( css );
+                Check( untouched is { Changed: false } && !ReferenceEquals( untouched.Text, css ) && untouched.Text == css, "A stylesheet no filter names was changed" );
+                Check( ReferenceEquals( PrintStylePolicy.KeepEverything.Stylesheet( css ).Text, css ), "A policy that changes nothing did not hand the stylesheet back as it is" );
+                return Task.CompletedTask;
+            } ).ConfigureAwait(false);
 
         // Issue #450 (mockup field sourceCss "Preserve source inline styles"; "inline/external CSS, filtering"): style
         // attributes take part only where the profile keeps them, then without the filtered declarations; an attribute
         // with nothing left is dropped.
         await Test( "Style attributes take part in a print only where the profile keeps them, without the filtered declarations",
             () =>
-        {
-            const string style = "color: red; font: italic 12pt/1.2 'A; B', serif ;margin-left:2em;text-align:center";
-            Check( new PrintStylePolicy( false, PrintStyleFilters.None, "", false ).InlineStyle( style ) is null, "A profile that does not keep style attributes kept one" );
-            Check( PrintStylePolicy.KeepEverything.InlineStyle( style ) is { Changed: false } same && same.Text == style, "A kept style attribute was rewritten" );
-            var filtered = new PrintStylePolicy( true, PrintStyleFilters.Fonts | PrintStyleFilters.Colors, "", false ).InlineStyle( style );
-            Check( filtered is { Removed: 2 } && filtered.Text == " margin-left:2em;text-align:center", "The filtered style attribute is not the source without the filtered declarations: " + filtered?.Text );
-            Check( new PrintStylePolicy( true, PrintStyleFilters.Colors, "", false ).InlineStyle( " color : red ; " ) is null, "A style attribute with nothing left was kept" );
-            return Task.CompletedTask;
-        } );
+            {
+                const string style = "color: red; font: italic 12pt/1.2 'A; B', serif ;margin-left:2em;text-align:center";
+                Check( new PrintStylePolicy( false, PrintStyleFilters.None, "", false ).InlineStyle( style ) is null, "A profile that does not keep style attributes kept one" );
+                Check( PrintStylePolicy.KeepEverything.InlineStyle( style ) is { Changed: false, Text: style }, "A kept style attribute was rewritten" );
+                var filtered = new PrintStylePolicy( true, PrintStyleFilters.Fonts | PrintStyleFilters.Colors, "", false ).InlineStyle( style );
+                Check( filtered is { Removed: 2, Text: " margin-left:2em;text-align:center" }, "The filtered style attribute is not the source without the filtered declarations: " + filtered?.Text );
+                Check( new PrintStylePolicy( true, PrintStyleFilters.Colors, "", false ).InlineStyle( " color : red ; " ) is null, "A style attribute with nothing left was kept" );
+                return Task.CompletedTask;
+            } ).ConfigureAwait(false);
 
         // Issue #450 (mockup field expandCss; "shorthand expansion without unrelated semantic changes ... exact errors and
         // unsupported rules"): with expansion a box shorthand is written as its longhands, with the initial value for a part
@@ -88,119 +87,120 @@ internal sealed partial class CoreSuite
         // with certainty is kept and counted; shorthands this reader does not know are kept as written.
         await Test( "Expanded box shorthands are written as their longhands so a filter takes out one part, and a value that cannot be split is kept and counted",
             () =>
-        {
-            var expand = new PrintStylePolicy( true, PrintStyleFilters.None, "", true );
-            Check( expand.InlineStyle( "margin: 1em 2em 3em" )!.Text == "margin-top: 1em; margin-right: 2em; margin-bottom: 3em; margin-left: 2em"
-                && expand.InlineStyle( "padding:0 calc( 1em + 2px )!important;" )!.Text
-                    == "padding-top: 0 !important; padding-right: calc( 1em + 2px ) !important; padding-bottom: 0 !important; padding-left: calc( 1em + 2px ) !important;",
-                "A four-sided shorthand was not written as its four sides: " + expand.InlineStyle( "padding:0 calc( 1em + 2px )!important;" )!.Text );
-            Check( expand.InlineStyle( "border-bottom: solid" )!.Text == "border-bottom-width: medium; border-bottom-style: solid; border-bottom-color: currentcolor"
-                && expand.InlineStyle( "outline: rgb(1, 2, 3) 2px dotted" )!.Text == "outline-width: 2px; outline-style: dotted; outline-color: rgb(1, 2, 3)",
-                "A line shorthand was not written with the initial value of the parts it leaves out" );
+            {
+                var expand = new PrintStylePolicy( true, PrintStyleFilters.None, "", true );
+                Check( expand.InlineStyle( "margin: 1em 2em 3em" )!.Text == "margin-top: 1em; margin-right: 2em; margin-bottom: 3em; margin-left: 2em"
+                       && expand.InlineStyle( "padding:0 calc( 1em + 2px )!important;" )!.Text
+                       == "padding-top: 0 !important; padding-right: calc( 1em + 2px ) !important; padding-bottom: 0 !important; padding-left: calc( 1em + 2px ) !important;",
+                    "A four-sided shorthand was not written as its four sides: " + expand.InlineStyle( "padding:0 calc( 1em + 2px )!important;" )!.Text );
+                Check( expand.InlineStyle( "border-bottom: solid" )!.Text == "border-bottom-width: medium; border-bottom-style: solid; border-bottom-color: currentcolor"
+                       && expand.InlineStyle( "outline: rgb(1, 2, 3) 2px dotted" )!.Text == "outline-width: 2px; outline-style: dotted; outline-color: rgb(1, 2, 3)",
+                    "A line shorthand was not written with the initial value of the parts it leaves out" );
 
-            var colors = new PrintStylePolicy( true, PrintStyleFilters.Colors, "margin-left", true );
-            var filtered = colors.Stylesheet( "p { border: 1px solid red; margin: 0 2em; color: blue }" );
-            Check( filtered is { Removed: 6, Expanded: 2, NotExpanded: 0 } && filtered.Text == "p { border-top-width: 1px; border-top-style: solid; border-right-width: 1px; border-right-style: solid; "
-                + "border-bottom-width: 1px; border-bottom-style: solid; border-left-width: 1px; border-left-style: solid; margin-top: 0; margin-right: 2em; margin-bottom: 0;  }",
-                "A filter did not take one part out of an expanded shorthand: " + filtered.Text );
-            Check( new PrintStylePolicy( true, PrintStyleFilters.Colors, "", false ).Stylesheet( "p { border: 1px solid red }" ) is { Changed: false }, "A shorthand was split although the profile does not expand shorthands" );
+                var colors = new PrintStylePolicy( true, PrintStyleFilters.Colors, "margin-left", true );
+                var filtered = colors.Stylesheet( "p { border: 1px solid red; margin: 0 2em; color: blue }" );
+                Check( filtered is { Removed: 6, Expanded: 2, NotExpanded: 0, Text: "p { border-top-width: 1px; border-top-style: solid; border-right-width: 1px; border-right-style: solid; "
+                        + "border-bottom-width: 1px; border-bottom-style: solid; border-left-width: 1px; border-left-style: solid; margin-top: 0; margin-right: 2em; margin-bottom: 0;  }" },
+                    "A filter did not take one part out of an expanded shorthand: " + filtered.Text );
+                Check( new PrintStylePolicy( true, PrintStyleFilters.Colors, "", false ).Stylesheet( "p { border: 1px solid red }" ) is { Changed: false }, "A shorthand was split although the profile does not expand shorthands" );
 
-            var uncertain = expand.Stylesheet( "p { margin: var(--gap) 0; border: thin thick; padding: 1px 2px 3px 4px 5px; font: 12pt serif; background: red }" );
-            Check( uncertain is { Expanded: 0, NotExpanded: 3, Removed: 0, Changed: false } && uncertain.Text.Contains( "margin: var(--gap) 0; border: thin thick; padding: 1px 2px 3px 4px 5px; font: 12pt serif", StringComparison.Ordinal ),
-                "A value that cannot be split with certainty was split or not counted: " + uncertain );
-            return Task.CompletedTask;
-        } );
+                var uncertain = expand.Stylesheet( "p { margin: var(--gap) 0; border: thin thick; padding: 1px 2px 3px 4px 5px; font: 12pt serif; background: red }" );
+                Check( uncertain is { Expanded: 0, NotExpanded: 3, Removed: 0, Changed: false } && uncertain.Text.Contains( "margin: var(--gap) 0; border: thin thick; padding: 1px 2px 3px 4px 5px; font: 12pt serif", StringComparison.Ordinal ),
+                    "A value that cannot be split with certainty was split or not counted: " + uncertain );
+                return Task.CompletedTask;
+            } ).ConfigureAwait(false);
 
         // Issue #450 (mockup field extraCss "No URL/import"; "no external fetch or script ... exact errors and unsupported
         // rules"): print-only CSS is used as written except for the parts that would load or run something or that it does
         // not take, each reported with its line; CSS that does not close is not used at all.
         await Test( "Print-only CSS is used as written without the parts that would load or run something, each reported with its line",
             () =>
-        {
-            const string safe = "/* naslovi */\nh1, h2 { break-after: avoid; content: \"url(x) \\201C\" }\n@media print { p { orphans: 3 } }\n@page :first { margin-top: 3cm; @top-center { content: none } }\n"
-                + "@supports ( hyphens: auto ) { p { hyphens: auto } }";
-            Check( PrintExtraCss.Read( safe ) is { Problems.IsEmpty: true } kept && kept.Css == safe && PrintExtraCss.Read( "  \n" ) is { Css: "", Problems.IsEmpty: true },
-                "Safe print-only CSS was changed or reported" );
-
-            const string mixed = "@import url(\"http://example.com/a.css\");\np { color: red;\n  background: URL( 'http://example.com/a.png' ) no-repeat;\n  width: expression( alert(1) ); text-indent: 0 }\n"
-                + "@font-face { font-family: X; src: url(x.woff) }\nh1 { behavior: none; b\\61 ckground: red; list-style: \\75rl(x); margin: 0 }\n@namespace svg url(http://www.w3.org/2000/svg);\n"
-                + "@media print { @import 'b.css'; li { list-style-image: image-set( 'a.png' 1x ) } }";
-            var read = PrintExtraCss.Read( mixed );
-            Check( read.Css == "\np { color: red;\n  \n   text-indent: 0 }\n\nh1 {    margin: 0 }\n\n@media print {  li {  } }", "The parts that load or run something were not exactly the parts taken out: " + read.Css );
-            Check( read.Problems.Select( problem => ( problem.Kind, problem.Line ) ).SequenceEqual( [ ( PrintStyleProblemKind.Import, 1 ),
-                ( PrintStyleProblemKind.Resource, 3 ),
-                ( PrintStyleProblemKind.Script, 4 ),
-                ( PrintStyleProblemKind.UnsupportedRule, 5 ),
-                ( PrintStyleProblemKind.Script, 6 ),
-                ( PrintStyleProblemKind.Script, 6 ),
-                ( PrintStyleProblemKind.Script, 6 ),
-                ( PrintStyleProblemKind.UnsupportedRule, 7 ),
-                ( PrintStyleProblemKind.Import, 8 ),
-                ( PrintStyleProblemKind.Resource, 8 ) ] )
-                && read.Problems[ 0 ].Message == ErrorText.Format( ErrorText.PrintOnlyCssImportRefused, 1 ) && read.Problems[ 1 ].Message == ErrorText.Format( ErrorText.PrintOnlyCssResourceRefused, 3, "background" )
-                && read.Problems[ 2 ].Message == ErrorText.Format( ErrorText.PrintOnlyCssScriptRefused, 4, "width" ) && read.Problems[ 3 ].Message == ErrorText.Format( ErrorText.PrintOnlyCssRuleNotSupported, 5, "@font-face" ),
-                "The refused parts were not each reported with their kind, line and reason: " + string.Join( " | ", read.Problems.Select( problem => problem.Kind + "@" + problem.Line ) ) );
-
-            foreach ( var open in new[]
             {
-                "p { color: red", "p { content: \"a }", "/* p { }", "p { width: calc( 1px }", "p { } }"
-            } )
-            {
-                Check( PrintExtraCss.Read( open ) is { Css: "", Problems: [ { Kind: PrintStyleProblemKind.NotClosed } problem ] } && problem.Message == ErrorText.PrintOnlyCssNotClosed,
-                    "Print-only CSS that does not close was used: " + open );
-            }
+                const string safe = "/* naslovi */\nh1, h2 { break-after: avoid; content: \"url(x) \\201C\" }\n@media print { p { orphans: 3 } }\n@page :first { margin-top: 3cm; @top-center { content: none } }\n"
+                                    + "@supports ( hyphens: auto ) { p { hyphens: auto } }";
+                Check( PrintExtraCss.Read( safe ) is { Problems.IsEmpty: true, Css: safe } && PrintExtraCss.Read( "  \n" ) is { Css: "", Problems.IsEmpty: true },
+                    "Safe print-only CSS was changed or reported" );
 
-            var profile = PrintProfiles.Set( PrintProfiles.Create( "p", "P" ), "extraCss", PrintSettingValue.Of( "p { orphans: 2 }" ) );
-            Check( PrintExtraCss.Read( profile ).Css == "p { orphans: 2 }" && PrintExtraCss.Read( PrintProfiles.Create( "q", "Q" ) ) == PrintExtraCss.None, "The print-only CSS of a profile was not read from its setting" );
-            return Task.CompletedTask;
-        } );
+                const string mixed = "@import url(\"http://example.com/a.css\");\np { color: red;\n  background: URL( 'http://example.com/a.png' ) no-repeat;\n  width: expression( alert(1) ); text-indent: 0 }\n"
+                                     + "@font-face { font-family: X; src: url(x.woff) }\nh1 { behavior: none; b\\61 ckground: red; list-style: \\75rl(x); margin: 0 }\n@namespace svg url(http://www.w3.org/2000/svg);\n"
+                                     + "@media print { @import 'b.css'; li { list-style-image: image-set( 'a.png' 1x ) } }";
+                var read = PrintExtraCss.Read( mixed );
+                Check( read.Css == "\np { color: red;\n  \n   text-indent: 0 }\n\nh1 {    margin: 0 }\n\n@media print {  li {  } }", "The parts that load or run something were not exactly the parts taken out: " + read.Css );
+                Check( read.Problems.Select( problem => ( problem.Kind, problem.Line ) ).SequenceEqual( [ ( PrintStyleProblemKind.Import, 1 ),
+                           ( PrintStyleProblemKind.Resource, 3 ),
+                           ( PrintStyleProblemKind.Script, 4 ),
+                           ( PrintStyleProblemKind.UnsupportedRule, 5 ),
+                           ( PrintStyleProblemKind.Script, 6 ),
+                           ( PrintStyleProblemKind.Script, 6 ),
+                           ( PrintStyleProblemKind.Script, 6 ),
+                           ( PrintStyleProblemKind.UnsupportedRule, 7 ),
+                           ( PrintStyleProblemKind.Import, 8 ),
+                           ( PrintStyleProblemKind.Resource, 8 ) ] )
+                       && read.Problems[ 0 ].Message == ErrorText.Format( ErrorText.PrintOnlyCssImportRefused, 1 ) && read.Problems[ 1 ].Message == ErrorText.Format( ErrorText.PrintOnlyCssResourceRefused, 3, "background" )
+                       && read.Problems[ 2 ].Message == ErrorText.Format( ErrorText.PrintOnlyCssScriptRefused, 4, "width" ) && read.Problems[ 3 ].Message == ErrorText.Format( ErrorText.PrintOnlyCssRuleNotSupported, 5, "@font-face" ),
+                    "The refused parts were not each reported with their kind, line and reason: " + string.Join( " | ", read.Problems.Select( problem => problem.Kind + "@" + problem.Line ) ) );
+
+                foreach ( var open in new[]
+                         {
+                             "p { color: red", "p { content: \"a }", "/* p { }", "p { width: calc( 1px }", "p { } }"
+                         } )
+                {
+                    Check( PrintExtraCss.Read( open ) is { Css: "", Problems: [ { Kind: PrintStyleProblemKind.NotClosed } problem ] } && problem.Message == ErrorText.PrintOnlyCssNotClosed,
+                        "Print-only CSS that does not close was used: " + open );
+                }
+
+                var profile = PrintProfiles.Set( PrintProfiles.Create( "p", "P" ), "extraCss", PrintSettingValue.Of( "p { orphans: 2 }" ) );
+                Check( PrintExtraCss.Read( profile ).Css == "p { orphans: 2 }" && PrintExtraCss.Read( PrintProfiles.Create( "q", "Q" ) ) == PrintExtraCss.None, "The print-only CSS of a profile was not read from its setting" );
+                return Task.CompletedTask;
+            } ).ConfigureAwait(false);
 
         // Issue #450 ("Safe output-only CSS cascade/filters ... preserve EPUB resources"; "test cascade, specificity,
         // inline/external CSS, filtering and byte identity"): the print engine lays the book out as if its style
         // attributes, style elements and linked stylesheets were the filtered ones and the print-only CSS came last, while
         // the book itself keeps every byte. Each expectation is the layout of a book written that way by hand.
         var service = new BookPrintService();
-        var book = await PrintStyleBook( "p { font-size: 9pt; margin: 0 } h1 { color: #333 }", "h1 { margin-top: 40pt; font-size: 14pt }", " style='font-size: 22pt; margin-left: 30pt'" );
-
-        async Task<string> Pages( Book source, PrintProfile profile ) => PrintPagesText( ( await service.RenderAsync( BookSnapshot.Capture( source ), profile ) ).Layout );
+        var book = await PrintStyleBook( "p { font-size: 9pt; margin: 0 } h1 { color: #333 }", "h1 { margin-top: 40pt; font-size: 14pt }", " style='font-size: 22pt; margin-left: 30pt'" ).ConfigureAwait(false);
 
         await Test( "A print lays the book out with the filtered style attributes, style elements and linked stylesheets, and leaves the book's bytes unchanged",
             async () =>
-        {
-            var before = ResourceBytes( book );
-            var keep = PrintStyleProfile( ( "sourceCss", true ) );
-            var plain = await Pages( book, PrintStyleProfile() );
-            var kept = await Pages( book, keep );
-            Check( plain == await Pages( await PrintStyleBook( "p { font-size: 9pt; margin: 0 } h1 { color: #333 }", "h1 { margin-top: 40pt; font-size: 14pt }", "" ), keep ),
-                "A profile that does not keep style attributes did not lay the book out without them" );
-            Check( kept != plain, "Keeping style attributes laid the book out as without them" );
+            {
+                var before = ResourceBytes( book );
+                var keep = PrintStyleProfile( ( "sourceCss", true ) );
+                var plain = await Pages( book, PrintStyleProfile() ).ConfigureAwait(false);
+                var kept = await Pages( book, keep ).ConfigureAwait(false);
+                Check( plain == await Pages( await PrintStyleBook( "p { font-size: 9pt; margin: 0 } h1 { color: #333 }", "h1 { margin-top: 40pt; font-size: 14pt }", "" ).ConfigureAwait(false), keep ).ConfigureAwait(false),
+                    "A profile that does not keep style attributes did not lay the book out without them" );
+                Check( kept != plain, "Keeping style attributes laid the book out as without them" );
 
-            var filtered = await Pages( book, PrintStyleProfile( ( "sourceCss", true ), ( "filterFonts", true ), ( "filterMargins", true ) ) );
-            Check( filtered == await Pages( await PrintStyleBook( "p {   } h1 { color: #333 }", "h1 {   }", " style=''" ), keep ) && filtered != kept && filtered != plain,
-                "The font and margin filters did not apply to the style attribute, the style element and the linked stylesheet alike" );
+                var filtered = await Pages( book, PrintStyleProfile( ( "sourceCss", true ), ( "filterFonts", true ), ( "filterMargins", true ) ) ).ConfigureAwait(false);
+                Check( filtered == await Pages( await PrintStyleBook( "p {   } h1 { color: #333 }", "h1 {   }", " style=''" ).ConfigureAwait(false), keep ).ConfigureAwait(false) && filtered != kept && filtered != plain,
+                    "The font and margin filters did not apply to the style attribute, the style element and the linked stylesheet alike" );
 
-            Check( SameResources( book, before ) && book.Documents.All( document => !document.Dirty ), "Laying the book out with style filters changed the book" );
-        } );
+                Check( SameResources( book, before ) && book.Documents.All( document => !document.Dirty ), "Laying the book out with style filters changed the book" );
+            } ).ConfigureAwait(false);
 
         await Test( "Print-only CSS applies after the book's stylesheets, loads nothing, and each unused part and ignored filter name is a finding of the layout",
             async () =>
-        {
-            var extra = PrintProfiles.Set( PrintStyleProfile(), "extraCss", PrintSettingValue.Of( "p { font-size: 15pt }\n@import url('http://example.com/a.css');\nh1 { background: url(http://example.com/a.png) }" ) );
-            extra = PrintProfiles.Set( extra, "otherCss", PrintSettingValue.Of( "widows, 12px" ) );
-            var layout = ( await service.RenderAsync( BookSnapshot.Capture( book ), extra ) ).Layout;
-            var expected = await Pages( await PrintStyleBook( "p { font-size: 9pt; margin: 0 } h1 { color: #333 }", "h1 { margin-top: 40pt; font-size: 14pt } p { font-size: 15pt }", "" ), PrintStyleProfile( ( "sourceCss", true ) ) );
-            Check( PrintPagesText( layout ) == expected, "The print-only CSS did not win over the book's stylesheets as a later stylesheet does" );
-            Check( layout.Findings.Select( reported => ( reported.Kind, reported.Message ) ).SequenceEqual( [
-                ( PrintFindingKind.StyleFilterNameIgnored, ErrorText.Format( ErrorText.PrintStylePropertyNameNotValid, "12px" ) ),
-                ( PrintFindingKind.PrintOnlyCssNotUsed, ErrorText.Format( ErrorText.PrintOnlyCssImportRefused, 2 ) ),
-                ( PrintFindingKind.PrintOnlyCssNotUsed, ErrorText.Format( ErrorText.PrintOnlyCssResourceRefused, 3, "background" ) ) ] ),
-                "The unused parts were not the layout's only findings, so something was loaded or went unreported: " + string.Join( " | ", layout.Findings.Select( reported => reported.Kind + ": " + reported.Message ) ) );
+            {
+                var extra = PrintProfiles.Set( PrintStyleProfile(), "extraCss", PrintSettingValue.Of( "p { font-size: 15pt }\n@import url('http://example.com/a.css');\nh1 { background: url(http://example.com/a.png) }" ) );
+                extra = PrintProfiles.Set( extra, "otherCss", PrintSettingValue.Of( "widows, 12px" ) );
+                var layout = ( await BookPrintService.RenderAsync( BookSnapshot.Capture( book ), extra ).ConfigureAwait(false) ).Layout;
+                var expected = await Pages( await PrintStyleBook( "p { font-size: 9pt; margin: 0 } h1 { color: #333 }", "h1 { margin-top: 40pt; font-size: 14pt } p { font-size: 15pt }", "" ).ConfigureAwait(false), PrintStyleProfile( ( "sourceCss", true ) ) ).ConfigureAwait(false);
+                Check( PrintPagesText( layout ) == expected, "The print-only CSS did not win over the book's stylesheets as a later stylesheet does" );
+                Check( layout.Findings.Select( reported => ( reported.Kind, reported.Message ) ).SequenceEqual( [
+                        ( PrintFindingKind.StyleFilterNameIgnored, ErrorText.Format( ErrorText.PrintStylePropertyNameNotValid, "12px" ) ),
+                        ( PrintFindingKind.PrintOnlyCssNotUsed, ErrorText.Format( ErrorText.PrintOnlyCssImportRefused, 2 ) ),
+                        ( PrintFindingKind.PrintOnlyCssNotUsed, ErrorText.Format( ErrorText.PrintOnlyCssResourceRefused, 3, "background" ) ) ] ),
+                    "The unused parts were not the layout's only findings, so something was loaded or went unreported: " + string.Join( " | ", layout.Findings.Select( reported => reported.Kind + ": " + reported.Message ) ) );
 
-            var uncertain = ( await service.RenderAsync( BookSnapshot.Capture( await PrintStyleBook( "p { margin: var(--gap) 0 }", "", "" ) ), PrintStyleProfile( ( "expandCss", true ) ) ) ).Layout;
-            Check( uncertain.Findings is [ { Kind: PrintFindingKind.ShorthandNotExpanded, DocumentPath: PrintStyleSheet } finding ]
-                && finding.Message == ErrorText.Format( ErrorText.PrintShorthandsNotExpanded, 1, PrintStyleSheet ),
-                "A shorthand that could not be expanded was not reported once with its stylesheet: " + string.Join( " | ", uncertain.Findings.Select( item => item.Kind + ": " + item.Message ) ) );
-        } );
+                var uncertain = ( await BookPrintService.RenderAsync( BookSnapshot.Capture( await PrintStyleBook( "p { margin: var(--gap) 0 }", "", "" ).ConfigureAwait(false) ), PrintStyleProfile( ( "expandCss", true ) ) ).ConfigureAwait(false) ).Layout;
+                Check( uncertain.Findings is [ { Kind: PrintFindingKind.ShorthandNotExpanded, DocumentPath: PrintStyleSheet } finding ]
+                       && finding.Message == ErrorText.Format( ErrorText.PrintShorthandsNotExpanded, 1, PrintStyleSheet ),
+                    "A shorthand that could not be expanded was not reported once with its stylesheet: " + string.Join( " | ", uncertain.Findings.Select( item => item.Kind + ": " + item.Message ) ) );
+            } ).ConfigureAwait(false);
+        return;
+
+        async Task<string> Pages( Book source, PrintProfile profile ) => PrintPagesText( ( await BookPrintService.RenderAsync( BookSnapshot.Capture( source ), profile ).ConfigureAwait(false) ).Layout );
     }
 
     /// <summary>An A6 profile with the given CSS toggles.</summary>
@@ -230,6 +230,6 @@ internal sealed partial class CoreSuite
             [ "OEBPS/content.opf" ] = package,
             [ PrintStyleSheet ] = stylesheet,
             [ PrintStyleChapter ] = chapter
-        } ) );
+        } ).ConfigureAwait(false) ).ConfigureAwait(false);
     }
 }

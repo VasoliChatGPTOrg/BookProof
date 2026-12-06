@@ -61,8 +61,8 @@ public static partial class SourceParagraphKeys
     }
 
     private static SourceElement? BlockAt( SourceElement[] elements, int position ) =>
-        elements.Where( item => item.InBody && item.Namespace == XmlNamespaces.Xhtml && ( HtmlGrammar.ContextTextBlocks.Contains( item.Local ) || HtmlGrammar.ContextParagraphContainers.Contains( item.Local ) ) &&
-            item.OpenEnd <= position && position <= item.CloseStart ).MaxBy( item => item.Depth );
+        elements.Where( item => item is { InBody: true, Namespace: XmlNamespaces.Xhtml } && ( HtmlGrammar.ContextTextBlocks.Contains( item.Local ) || HtmlGrammar.ContextParagraphContainers.Contains( item.Local ) ) &&
+                                item.OpenEnd <= position && position <= item.CloseStart ).MaxBy( item => item.Depth );
 
     private static SourceElement[] InlineAt( SourceElement[] elements, SourceElement block, int position ) =>
         elements.Where( item => item.Depth > block.Depth && !item.Empty && item.OpenEnd <= position && position <= item.CloseStart ).ToArray();

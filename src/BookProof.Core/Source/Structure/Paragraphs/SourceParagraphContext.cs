@@ -205,7 +205,7 @@ public static partial class SourceParagraphKeys
     private static string Reopen( string source, SourceElement element ) => StartTag( source, element, element.Local, attribute => CanTransfer( element, attribute ) );
 
     private static bool CanTransfer( SourceElement element, SourceAttribute attribute ) => attribute.Namespace == XmlNamespaces.Xmlns ||
-        attribute.Namespace == XmlNamespaces.Xml && attribute.Local is MarkupAttributes.Lang or MarkupAttributes.Space ||
+        attribute is { Namespace: XmlNamespaces.Xml, Local: MarkupAttributes.Lang or MarkupAttributes.Space } ||
         attribute.Namespace.Length == 0 && ( attribute.Local is MarkupAttributes.Class or MarkupAttributes.Lang or MarkupAttributes.Style or MarkupAttributes.Direction or MarkupAttributes.Title ||
             element.Local == HtmlTags.Anchor && attribute.Local is MarkupAttributes.Href or MarkupAttributes.Rel );
 

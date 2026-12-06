@@ -47,8 +47,8 @@ public static class PrintPageSizes
     /// the paper to the device. Otherwise the device offers nothing, not even a fallback.
     /// </summary>
     public static PrintSettingValue? DeviceOffer( PrintProfile profile, PrintSettingDefinition definition ) =>
-        definition.Key == PaperKey && definition.YieldsToDeviceWhen is { } toggle && PrintProfiles.Value( profile, toggle ).Flag
-            && DevicePaper( PrintProfiles.Value( profile, OutputDeviceKey ).Text ) is { } page
+        definition is { Key: PaperKey, YieldsToDeviceWhen: { } toggle } && PrintProfiles.Value( profile, toggle ).Flag
+                                                                        && DevicePaper( PrintProfiles.Value( profile, OutputDeviceKey ).Text ) is { } page
             ? PrintSettingValue.Of( page.Id )
             : null;
 

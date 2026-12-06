@@ -102,8 +102,8 @@ internal sealed partial class GuiSuite
             studio.DialogAnswers.Paste = _ => Task.FromResult<PasteMode?>( PasteMode.MatchTargetStyle );
             Execute( studio, "paste" );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            Check( !buffer.Modified && !buffer.CanUndo );
-            Check( paragraph.Editor.IsKeyboardFocusWithin && paragraph.Editor.CaretIndex == 5 && paragraph.Editor.SelectionStart == paragraph.Editor.SelectionEnd );
+            Check( buffer is { Modified: false, CanUndo: false } );
+            Check( paragraph.Editor is { IsKeyboardFocusWithin: true, CaretIndex: 5 } && paragraph.Editor.SelectionStart == paragraph.Editor.SelectionEnd );
         } );
         Test( "The native paste dialog exposes all three accessible choices and an inert text preview with themed dimensions",
             () =>
@@ -115,7 +115,7 @@ internal sealed partial class GuiSuite
             var modes = dialog.FindControl<ComboBox>( "PasteMode" )!;
             var preview = dialog.FindControl<TextBox>( "PastePreview" )!;
             Check( modes.Items.Count == 3 && AutomationProperties.GetName( modes ) == UiText.PasteMode );
-            Check( preview.IsReadOnly && preview.Text == "<literal> č😀" && AutomationProperties.GetName( preview ) == UiText.PastePreview );
+            Check( preview is { IsReadOnly: true, Text: "<literal> č😀" } && AutomationProperties.GetName( preview ) == UiText.PastePreview );
             Check( dialog.Width == ( double ) dialog.FindResource( "Studio.Layout.PasteDialog.Width" )! );
             Check( preview.Height == ( double ) dialog.FindResource( "Studio.Layout.PasteDialog.PreviewHeight" )! );
             modes.SelectedIndex = 1;
@@ -150,13 +150,13 @@ internal sealed partial class GuiSuite
         clipboard.Content = new( "NEW", "<em id='clipboard-id' onclick='run()'>NEW</em>" );
         studio.DialogAnswers.Paste = preview =>
         {
-            Check( preview.Text == "NEW" && preview.HasFormatting );
+            Check( preview is { Text: "NEW", HasFormatting: true } );
             return Task.FromResult<PasteMode?>( mode );
         };
         Execute( studio, "paste" );
         var updated = buffer.Draft;
         var xml = XDocument.Parse( updated );
-        Check( buffer.Modified && buffer.Error is null && GuiListElement( xml, "a" ).Value == "Alpha boNEWld", studio.GlobalStatus.Text ?? "Paste did not update the draft" );
+        Check( buffer is { Modified: true, Error: null } && GuiListElement( xml, "a" ).Value == "Alpha boNEWld", studio.GlobalStatus.Text ?? "Paste did not update the draft" );
         Check( xml.Descendants().Count( element => ( string? ) element.Attribute( "id" ) == "mark" ) == 1 );
         Check( !updated.Contains( "clipboard-id", StringComparison.Ordinal ) && !updated.Contains( "onclick", StringComparison.Ordinal ) );
         Check( studio.Session.Project.After!.GetDocumentSource( buffer.Path ) == before && clipboard.Reads == 1 );

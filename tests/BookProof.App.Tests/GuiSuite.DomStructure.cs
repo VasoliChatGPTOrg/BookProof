@@ -20,7 +20,6 @@ internal sealed partial class GuiSuite
             studio.UpdateLayout();
             var breadcrumb = Find<WrapPanel>( studio, "StudioBreadcrumb" );
             var tree = Find<TreeView>( studio, "StudioDomTree" );
-            string?[] Crumbs() => [ .. breadcrumb.Children.OfType<Button>().Select( crumb => crumb.Content as string ) ];
             Check( Crumbs().SequenceEqual( new[] { "body", "p#target-paragraph", "span#inline-anchor" } ), "The breadcrumb did not show the element's path: " + string.Join( " ", Crumbs() ) );
             var root = tree.Items.OfType<TreeViewItem>().Single();
             Check( root.Header as string == "body" && root.Items.OfType<TreeViewItem>().Any( item => item.Header as string == "h1#start" )
@@ -31,9 +30,7 @@ internal sealed partial class GuiSuite
             Pump( studio.DomStructureTask );
             Dispatcher.UIThread.RunJobs();
             code = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
-            // Split view keeps Code and Design on the chosen element; Design may place the Code caret in its text.
-            bool Selects( string start, string end ) => code.Text.IndexOf( start, StringComparison.Ordinal ) is var from && code.CaretOffset >= from
-                && code.CaretOffset < code.Text.IndexOf( end, from, StringComparison.Ordinal ) + end.Length && view.Position?.SourceOffset is { } position && position >= from;
+
             Check( Selects( "<p id='target-paragraph'>", "</p>" ) && Crumbs().SequenceEqual( new[] { "body", "p#target-paragraph" } ),
                 $"Choosing a breadcrumb item did not select the element in Code and Design: {string.Join( " ", Crumbs() )}, caret {code.CaretOffset}, position {view.Position?.SourceOffset}" );
 
@@ -43,6 +40,13 @@ internal sealed partial class GuiSuite
             code = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
             Check( Selects( "<h2 id='target-heading'>", "</h2>" ) && Crumbs().SequenceEqual( new[] { "body", "h2#target-heading" } ),
                 $"Choosing a DOM tree node did not select the element in Code and Design: {string.Join( " ", Crumbs() )}, caret {code.CaretOffset}, position {view.Position?.SourceOffset}" );
+            return;
+
+            string?[] Crumbs() => [ .. breadcrumb.Children.OfType<Button>().Select( crumb => crumb.Content as string ) ];
+
+            // Split view keeps Code and Design on the chosen element; Design may place the Code caret in its text.
+            bool Selects( string start, string end ) => code.Text.IndexOf( start, StringComparison.Ordinal ) is var from && code.CaretOffset >= from
+                                                                                                                         && code.CaretOffset < code.Text.IndexOf( end, from, StringComparison.Ordinal ) + end.Length && view.Position?.SourceOffset is { } position && position >= from;
         } );
     }
 }

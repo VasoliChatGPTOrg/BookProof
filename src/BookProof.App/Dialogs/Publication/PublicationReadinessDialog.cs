@@ -86,7 +86,6 @@ internal sealed class PublicationReadinessDialog : StudioDialog
                 ItemTemplate = new FuncDataTemplate<DialogOption<PublicationCheck>?>( ( option, _ ) => WrappedText( option?.ToString() ?? "" ) )
             },
             UiText.PublicationReadinessChecks );
-        string? Chosen() => ( checks.SelectedItem as DialogOption<PublicationCheck> )?.Value is { } check ? PublicationReadinessText.Command( check ) : null;
 
         var close = ActionButton( "PublicationReadinessClose", UiText.CloseDialog, () => Close( null ) );
         close.IsCancel = true;
@@ -110,5 +109,8 @@ internal sealed class PublicationReadinessDialog : StudioDialog
             close,
             settle,
             export );
+        return;
+
+        string? Chosen() => ( checks.SelectedItem as DialogOption<PublicationCheck> )?.Value is { } check ? PublicationReadinessText.Command( check ) : null;
     }
 }

@@ -32,6 +32,26 @@ internal sealed class StyleReplacementDialog : StyleCatalogDialog
         var status = Register( "StyleReplacementStatus", StudioControls.WrappedText( "" ) );
         var replace = PrimaryButton( UiText.StyleReplacementAction, () => _choice );
         Register( "StyleReplacementReplace", replace );
+
+        foreach ( var field in new[] { source, target, scope } )
+        {
+            field.SelectionChanged += ( _, _ ) => Refresh();
+        }
+
+        Refresh();
+        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.StyleReplacementHelp ) ],
+            replace,
+            new StackPanel
+            {
+                Classes = { "studio-dialog-form" },
+                Children =
+                {
+                    StudioControls.Text( UiText.StyleReplacementSource ), source, StudioControls.Text( UiText.StyleReplacementTarget ), target,
+                    StudioControls.Text( UiText.OptimizationScope ), scope, matches, status
+                }
+            } );
+        return;
+
         void Refresh()
         {
             _choice = null;
@@ -57,23 +77,5 @@ internal sealed class StyleReplacementDialog : StyleCatalogDialog
 
             replace.IsEnabled = _choice is not null;
         }
-
-        foreach ( var field in new[] { source, target, scope } )
-        {
-            field.SelectionChanged += ( _, _ ) => Refresh();
-        }
-
-        Refresh();
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.StyleReplacementHelp ) ],
-            replace,
-            new StackPanel
-            {
-                Classes = { "studio-dialog-form" },
-                Children =
-                {
-                    StudioControls.Text( UiText.StyleReplacementSource ), source, StudioControls.Text( UiText.StyleReplacementTarget ), target,
-                    StudioControls.Text( UiText.OptimizationScope ), scope, matches, status
-                }
-            } );
     }
 }

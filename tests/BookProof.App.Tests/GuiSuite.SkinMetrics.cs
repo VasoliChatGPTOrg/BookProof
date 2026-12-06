@@ -10,10 +10,7 @@ internal sealed partial class GuiSuite
             const double target = 24;
             const double tolerance = .5;
             var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
-            // Gallery paging arrows are the documented exception: the full-size expand button beside them reaches every card.
-            static bool Measured( Button button ) => button.IsEffectivelyVisible && button.IsEffectivelyEnabled &&
-                button.TemplatedParent is not TreeViewItem && !button.Classes.Contains( "studio-gallery-page" ) &&
-                !button.GetVisualAncestors().Any( ancestor => ancestor is Avalonia.Controls.Primitives.ScrollBar or Slider or AvaloniaEdit.TextEditor or Vipl.BookProof.App.Documents.DocumentFlowPanel );
+
             foreach ( var mode in new[] { "mode-edit", "mode-compare" } )
             {
                 Execute( studio, mode );
@@ -42,6 +39,11 @@ internal sealed partial class GuiSuite
             var status = studio.GetVisualDescendants().OfType<Grid>().First( grid => grid.Classes.Contains( "studio-status" ) );
             Check( studio.Shell.RowDefinitions[ ^ 1 ].ActualHeight + tolerance >= status.DesiredSize.Height && status.Bounds.Height + tolerance >= studio.ValidationStatus.Bounds.Height,
                 "The status bar row clipped its larger text" );
+            return;
+
+            // Gallery paging arrows are the documented exception: the full-size expand button beside them reaches every card.
+            static bool Measured( Button button ) => button is { IsEffectivelyVisible: true, IsEffectivelyEnabled: true, TemplatedParent: not TreeViewItem } && !button.Classes.Contains( "studio-gallery-page" ) &&
+                                                     !button.GetVisualAncestors().Any( ancestor => ancestor is Avalonia.Controls.Primitives.ScrollBar or Slider or AvaloniaEdit.TextEditor or Vipl.BookProof.App.Documents.DocumentFlowPanel );
         } );
 
         Test( "Workspace skin controls shell defaults and updates ribbon density in an open window",
@@ -87,7 +89,7 @@ internal sealed partial class GuiSuite
                 var dialog = Track( new SourceViewDialog( new( 13, 1, false ) ) );
                 dialog.Show( owner );
                 Dispatcher.UIThread.RunJobs();
-                Check( dialog.Width == 610 && dialog.MinWidth == 460 );
+                Check( dialog is { Width: 610, MinWidth: 460 } );
                 resources[ key ] = 660d;
                 resources[ minimum ] = 480d;
                 Dispatcher.UIThread.RunJobs();
@@ -103,7 +105,7 @@ internal sealed partial class GuiSuite
                 var next = Track( new SourceViewDialog( new( 13, 1, false ) ) );
                 next.Show( owner );
                 Dispatcher.UIThread.RunJobs();
-                Check( next.Width == 680 && next.MinWidth == 480 );
+                Check( next is { Width: 680, MinWidth: 480 } );
                 next.Close();
             }
             finally
@@ -163,14 +165,6 @@ internal sealed partial class GuiSuite
             var owner = OpenStudio();
             const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>Text</p></body></html>";
             var offset = source.IndexOf( "Text", StringComparison.Ordinal );
-            T Open<T>( T dialog ) where T : Window
-            {
-                Track( dialog ).Show( owner );
-                Dispatcher.UIThread.RunJobs();
-                return dialog;
-            }
-            TControl Classed<TControl>( Window dialog, string name ) where TControl : Control => dialog.GetVisualDescendants().OfType<TControl>().First( control => control.Classes.Contains( name ) );
-            Thickness Inset( string name ) => StudioLayout.Metric<Thickness>( name );
 
             var language = Open( new LanguageDialog( "chapter.xhtml", SourceLanguage.Describe( source, offset, offset ), true ) );
             Check( Classed<StackPanel>( language, "studio-dialog-fields" ).Margin == Inset( "LanguageDialog.FieldsInset" ) && Classed<StackPanel>( language, "studio-dialog-actions" ).Margin == Inset( "Dialog.ActionsInset" ) );
@@ -197,6 +191,18 @@ internal sealed partial class GuiSuite
                 Application.Current!.Resources.Remove( titleKey );
             }
             owner.CloseTestSession();
+            return;
+
+            T Open<T>( T dialog ) where T : Window
+            {
+                Track( dialog ).Show( owner );
+                Dispatcher.UIThread.RunJobs();
+                return dialog;
+            }
+
+            TControl Classed<TControl>( Window dialog, string name ) where TControl : Control => dialog.GetVisualDescendants().OfType<TControl>().First( control => control.Classes.Contains( name ) );
+
+            Thickness Inset( string name ) => StudioLayout.Metric<Thickness>( name );
         } );
         Test( "Source, insertion and preview dialogs share the dialog shell with right-aligned actions around scrolling fields or a preview",
             () =>
@@ -217,16 +223,6 @@ internal sealed partial class GuiSuite
                 ( "typography", () => new Vipl.BookProof.App.Dialogs.Typography.TypographyDialog( new( shellSource, 0, 0, "en", new() ) ) ),
                 ( "style editor", () => new StyleEditorDialog( BookStyles.Defaults[ 0 ] ) )
             ];
-            // Shows a dialog over the window; its shell's action row is right-aligned and holds the returned buttons.
-            ( Window Dialog, Button[] Buttons ) ShownShell( Func<Window> create )
-            {
-                var dialog = Track( create() );
-                dialog.Show( owner );
-                Dispatcher.UIThread.RunJobs();
-                var ( actions, buttons ) = ShellActions( dialog );
-                Check( actions.HorizontalAlignment == Avalonia.Layout.HorizontalAlignment.Right, dialog.Title + " does not align its actions to the right." );
-                return ( dialog, buttons );
-            }
 
             foreach ( var ( role, create ) in cases )
             {
@@ -259,6 +255,18 @@ internal sealed partial class GuiSuite
             }
 
             owner.CloseTestSession();
+            return;
+
+            // Shows a dialog over the window; its shell's action row is right-aligned and holds the returned buttons.
+            ( Window Dialog, Button[] Buttons ) ShownShell( Func<Window> create )
+            {
+                var dialog = Track( create() );
+                dialog.Show( owner );
+                Dispatcher.UIThread.RunJobs();
+                var ( actions, buttons ) = ShellActions( dialog );
+                Check( actions.HorizontalAlignment == Avalonia.Layout.HorizontalAlignment.Right, dialog.Title + " does not align its actions to the right." );
+                return ( dialog, buttons );
+            }
         } );
         Test( "PDF toolbar inspector and calibration controls take their geometry from skin roles",
             () =>
@@ -286,7 +294,7 @@ internal sealed partial class GuiSuite
             var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             Check( editor.Padding == StudioLayout.Metric<Thickness>( "CodeSurface.Padding", studio ), "The code surface ignored its skin padding" );
             var glyph = studio.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().First( path => path.Classes.Contains( "studio-icon" ) );
-            Check( glyph.Width == 24 && glyph.StrokeThickness == 1.75, "Icon glyphs ignored the icon manifest grid or stroke" );
+            Check( glyph is { Width: 24, StrokeThickness: 1.75 }, "Icon glyphs ignored the icon manifest grid or stroke" );
             var palette = Track( new CommandPaletteWindow( _ => [ new CommandMatch( "save", "Save", "File", null, "Unavailable for this test" ) ] ) );
             palette.Show( studio );
             Dispatcher.UIThread.RunJobs();
@@ -314,7 +322,7 @@ internal sealed partial class GuiSuite
                 Check( studio.Commands[ "save" ].OfType<Button>().Any( button => button.Classes.Contains( "studio-icon-command" ) ) );
                 Execute( studio, "application-menu" );
                 Dispatcher.UIThread.RunJobs();
-                Check( menuSave.MinHeight == 38 && menuSave.IsEffectivelyVisible, "The application menu lost the shared command height" );
+                Check( menuSave is { MinHeight: 38, IsEffectivelyVisible: true }, "The application menu lost the shared command height" );
                 var root = new Grid();
                 var owner = Track( new Window
                 {
@@ -324,7 +332,7 @@ internal sealed partial class GuiSuite
                 var dock = DockTools( owner, root, ( "find", "Find", new TextBox() ) );
                 dock.Float( "find" );
                 var floating = dock.FloatingWindow( "find" )!;
-                Check( floating.Width == 1120 && floating.MinWidth == 390 );
+                Check( floating is { Width: 1120, MinWidth: 390 } );
                 floating.Width = 970;
                 floating.UpdateLayout();
                 Dispatcher.UIThread.RunJobs();

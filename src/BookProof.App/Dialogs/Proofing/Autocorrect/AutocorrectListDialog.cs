@@ -35,6 +35,7 @@ internal sealed class AutocorrectListDialog : StudioDialog
             } );
         input.WhenTextChanges( () => Validate( null ) );
         Validate( error );
+        return;
 
         void Validate( string? currentError )
         {

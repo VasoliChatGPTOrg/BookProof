@@ -50,17 +50,11 @@ public sealed partial class StudioWindow
             label.Text = UiText.NoSelectedChange;
             return;
         }
-        string Detail( TextProjection projection, int start, string role )
-        {
-            var block = projection.BlockAt( start );
-            var page = projection.PageAt( start );
-            var source = UiText.Format( UiText.ChangeSourceAnchor, role, block?.Document ?? UiText.NoChangeTextAnchor );
-            return page is null ? source : JoinPosition( source, UiText.Format( UiText.PdfPositionLabel, page.Label ) );
-        }
+
         var text = UiText.Format( UiText.CommittedChangeHeader, change.Number, ChangesPanel.KindLabel( change.Category ) )
-            + "\n" + Detail( comparison.Before, change.BeforeStart, UiText.Original )
-            + "\n" + Detail( comparison.After, change.AfterStart, UiText.Revision );
-        if ( Session.Buffers.Any( b => b.Side == BookSide.Revision && b.Modified ) )
+                   + "\n" + Detail( comparison.Before, change.BeforeStart, UiText.Original )
+                   + "\n" + Detail( comparison.After, change.AfterStart, UiText.Revision );
+        if ( Session.Buffers.Any( b => b is { Side: BookSide.Revision, Modified: true } ) )
         {
             text += "\n" + UiText.CommittedChangeDraftsExcluded;
         }
@@ -81,6 +75,15 @@ public sealed partial class StudioWindow
 
         label.Text = text;
         Describe( label, text );
+        return;
+
+        string Detail( TextProjection projection, int start, string role )
+        {
+            var block = projection.BlockAt( start );
+            var page = projection.PageAt( start );
+            var source = UiText.Format( UiText.ChangeSourceAnchor, role, block?.Document ?? UiText.NoChangeTextAnchor );
+            return page is null ? source : JoinPosition( source, UiText.Format( UiText.PdfPositionLabel, page.Label ) );
+        }
     }
 
     private async Task NavigateSelectedChangeAsync( TextChange change, DocumentLocation? codeFocused, bool designFocused, LatestOperation.Ticket operation )
@@ -89,12 +92,12 @@ public sealed partial class StudioWindow
         var ct = operation.Token;
         try
         {
-            await Task.Delay( Options.Timing.ChangeNavigationMilliseconds, ct );
+            await Task.Delay( Options.Timing.ChangeNavigationMilliseconds, ct ).ConfigureAwait(false);
             var leader = ActiveSyncPane;
             var visible = VisibleSyncPanes;
-            var linked = State.EffectiveSyncMode == SynchronizationMode.Locked && State.SyncScrolling && State.EffectiveSyncGroup.HasFlag( leader );
+            var linked = State is { EffectiveSyncMode: SynchronizationMode.Locked, SyncScrolling: true } && State.EffectiveSyncGroup.HasFlag( leader );
             var targets = ( leader | ( linked ? State.EffectiveSyncGroup : 0 ) ) & visible;
-            var map = await GetNavigationMapAsync( ct );
+            var map = await GetNavigationMapAsync( ct ).ConfigureAwait(false);
             ct.ThrowIfCancellationRequested();
             if ( _liveChange?.Fingerprint != change.Fingerprint || LiveComparison is null || leader != ActiveSyncPane )
                 return;
@@ -125,7 +128,7 @@ public sealed partial class StudioWindow
                     UpdateLayout();
                 }
             }
-            if ( targets.HasFlag( SyncPanes.Pdf ) && !Session.Project.PdfContent.IsDefault && !await FollowChangeInPdfAsync( comparison, change ) )
+            if ( targets.HasFlag( SyncPanes.Pdf ) && !Session.Project.PdfContent.IsDefault && !await FollowChangeInPdfAsync( comparison, change ).ConfigureAwait(false) )
             {
                 messages.Add( UiText.ChangeNavigationPdfUnmapped );
             }
@@ -180,7 +183,7 @@ public sealed partial class StudioWindow
         if ( mapped != Session.Project.PdfPage )
         {
             Session.ShowPdfPage( mapped );
-            await RenderLivePdfAsync();
+            await RenderLivePdfAsync().ConfigureAwait(false);
         }
 
         return true;

@@ -21,6 +21,7 @@ internal sealed class UnlinkCitationsDialog : StudioDialog
         Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.UnlinkCitationsKeepsText ) ], unlink, FormFields( scope, summary, listed ) );
         scope.SelectionChanged += ( _, _ ) => Update();
         Update();
+        return;
 
         CitationUnlinkScope Selected() => ( ( DialogOption<CitationUnlinkScope> ) scope.SelectedItem! ).Value;
 

@@ -47,9 +47,10 @@ internal sealed partial class GuiSuite
         studio.Files.SavePath = ( _, pattern ) => Task.FromResult( pattern == "*.bookproofdict" ? path : null );
         Choose();
         var exported = ProofingDictionaryFile.Parse( File.ReadAllBytes( path ) );
-        Check( exported.Language == "sr-Latn" && exported.Encoding == "UTF-8" && exported.Terms.Single().Text == "čita" );
+        Check( exported is { Language: "sr-Latn", Encoding: "UTF-8" } && exported.Terms.Single().Text == "čita" );
         Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source && studio.Session.HistoryCount == 0 );
         studio.CloseTestSession();
+        return;
 
         void Choose()
         {

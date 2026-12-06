@@ -102,8 +102,6 @@ public sealed record PrintImpositionPlan( PrintImpositionSettings Settings, Immu
     /// <summary>Unfolded sheets: the pages in reading order, as many beside each other as the imposition states, on one side or on both.</summary>
     private static List<Sheet> Flat( int pageCount, int across, bool bothSides )
     {
-        ImmutableArray<int?> Side( int first ) => [ .. Enumerable.Range( first, across ).Select( page => page < pageCount ? page : ( int? ) null ) ];
-
         List<Sheet> sheets = [];
         for ( var first = 0; first < pageCount; first += bothSides ? 2 * across : across )
         {
@@ -111,6 +109,8 @@ public sealed record PrintImpositionPlan( PrintImpositionSettings Settings, Immu
         }
 
         return sheets;
+
+        ImmutableArray<int?> Side( int first ) => [ .. Enumerable.Range( first, across ).Select( page => page < pageCount ? page : ( int? ) null ) ];
     }
 
     /// <summary>Folded sheets: one booklet of the whole book, or one booklet for every signature.</summary>
@@ -123,7 +123,6 @@ public sealed record PrintImpositionPlan( PrintImpositionSettings Settings, Immu
             var pages = Math.Min( signature, pageCount - first );
             var folded = ( pages + PagesPerFoldedSheet - 1 ) / PagesPerFoldedSheet;
             var padded = folded * PagesPerFoldedSheet;
-            int? Page( int position ) => position < pages ? first + position : null;
 
             for ( var sheet = 0; sheet < folded; sheet ++ )
             {
@@ -132,6 +131,10 @@ public sealed record PrintImpositionPlan( PrintImpositionSettings Settings, Immu
                     [ Page( 2 * sheet + 1 ), Page( padded - 2 - 2 * sheet ) ],
                     creep ) );
             }
+
+            continue;
+
+            int? Page( int position ) => position < pages ? first + position : null;
         }
 
         return sheets;

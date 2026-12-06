@@ -31,6 +31,7 @@ internal sealed partial class GuiSuite
         Execute( studio, "undo" );
         CheckTwoChapterSources( studio, first, second );
         studio.CloseTestSession();
+        return;
 
         void SelectFirst()
         {
@@ -55,7 +56,7 @@ internal sealed partial class GuiSuite
 
         var ( dialog, applying ) = OpenTextDialog<ProofingReplacementSelectionDialog>( studio, "replace-listed-proof" );
         var list = Find<ListBox>( dialog, "ProofingReplacementChoices" );
-        Check( dialog.Title == UiText.RibbonAcceptListedSuggestions && list.ItemCount == 2 && list.SelectedItems?.Count == 2,
+        Check( dialog.Title == UiText.RibbonAcceptListedSuggestions && list is { ItemCount: 2, SelectedItems.Count: 2 },
             "The dialog did not list exactly the filtered suggestions" );
         InvokeTextDialogButton( dialog, UiText.Apply, applying );
         CheckTwoChapterSources( studio, first, second.Replace( "ﬀ", "ff", StringComparison.Ordinal ) );

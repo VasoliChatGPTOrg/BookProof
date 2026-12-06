@@ -34,8 +34,7 @@ internal static class CrashReporting
     private static string FindApplicationDirectory()
     {
         var directory = new DirectoryInfo( AppContext.BaseDirectory );
-        if ( OperatingSystem.IsMacOS() && directory.Name == "MacOS" && directory.Parent?.Name == "Contents" &&
-            directory.Parent.Parent is { } bundle && bundle.Name.EndsWith( ".app", StringComparison.OrdinalIgnoreCase ) )
+        if ( OperatingSystem.IsMacOS() && directory is { Name: "MacOS", Parent: { Name: "Contents", Parent: { } bundle } } && bundle.Name.EndsWith( ".app", StringComparison.OrdinalIgnoreCase ) )
             return bundle.Parent?.FullName ?? AppContext.BaseDirectory;
         return AppContext.BaseDirectory;
     }

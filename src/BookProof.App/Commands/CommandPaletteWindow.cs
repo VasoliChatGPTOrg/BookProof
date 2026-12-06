@@ -160,7 +160,7 @@ internal sealed class CommandPaletteWindow : StudioDialog, IDisposable
         using var lifetime = operation;
         try
         {
-            var places = await _places!( query, category, operation.Token );
+            var places = await _places!( query, category, operation.Token ).ConfigureAwait(false);
             if ( operation.IsCurrent )
             {
                 Show( commands, places );

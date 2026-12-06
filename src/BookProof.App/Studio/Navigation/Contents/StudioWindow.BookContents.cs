@@ -104,11 +104,6 @@ public sealed partial class StudioWindow
         };
         views.Children[ 0 ].Classes.Add( "studio-book-views" );
 
-        void SelectBookView( bool showResources )
-        {
-            _contentsView.IsChecked = contents.IsVisible = !showResources;
-            _resourcesView.IsChecked = resources.IsVisible = showResources;
-        }
         _contentsView.Click += ( _, _ ) => SelectBookView( false );
         _resourcesView.Click += ( _, _ ) => SelectBookView( true );
         SelectBookView( false );
@@ -130,7 +125,7 @@ public sealed partial class StudioWindow
                 _contentsChosen = target.Index;
                 ShowContentsBreadcrumb( target.Index );
                 UpdateContentsHistoryCommands();
-                await OpenExplorerLocationAsync( place );
+                await OpenExplorerLocationAsync( place ).ConfigureAwait(false);
             }
             catch ( Exception ex )
             {
@@ -138,6 +133,12 @@ public sealed partial class StudioWindow
             }
         } );
         return views;
+
+        void SelectBookView( bool showResources )
+        {
+            _contentsView.IsChecked = contents.IsVisible = !showResources;
+            _resourcesView.IsChecked = resources.IsVisible = showResources;
+        }
     }
 
     private void ShowBookView( bool resources ) =>
@@ -244,7 +245,7 @@ public sealed partial class StudioWindow
         var location = place is ExplorerHeading heading ? heading.Location : ( DocumentLocation ) place;
         _contentsChosen = ContentsNavigation.Find( _contentsEntries, location.Path, location.ElementId, location.SourceOffset );
         UpdateContentsHistoryCommands();
-        await OpenExplorerLocationAsync( place );
+        await OpenExplorerLocationAsync( place ).ConfigureAwait(false);
     }
 
     private void RegisterContentsHistory()
@@ -256,7 +257,7 @@ public sealed partial class StudioWindow
     private void RegisterBookContents() => _commandRouter.Register( ShowContentsCommand,
         async () =>
     {
-        await FocusToolAsync( Vipl.BookProof.Core.WorkspaceDockingState.BookPane );
+        await FocusToolAsync( Vipl.BookProof.Core.WorkspaceDockingState.BookPane ).ConfigureAwait(false);
         ShowBookView( false );
         // The marked entry takes the focus so the arrow keys continue from the document being read.
         UpdateLayout();

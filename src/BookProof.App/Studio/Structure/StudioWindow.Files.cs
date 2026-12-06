@@ -33,7 +33,7 @@ public sealed partial class StudioWindow
         var suggested = Enumerable.Range( 2, MaximumSectionNameNumber )
             .Select( number => $"{stem}-{number}{extension}" )
             .First( name => !book.Resources.ContainsKey( BookFiles.Folder( path ) + name ) );
-        var choice = await Dialogs.FileNameAsync( this, new( UiText.Format( UiText.SectionBreakHeading, path ), suggested ) );
+        var choice = await Dialogs.FileNameAsync( this, new( UiText.Format( UiText.SectionBreakHeading, path ), suggested ) ).ConfigureAwait(false);
         if ( choice is null )
             return;
         if ( !work.IsCurrent || !CurrentContentDialog( context ) )
@@ -43,11 +43,11 @@ public sealed partial class StudioWindow
         }
 
         var caret = Math.Max( input.Range.Anchor, input.Range.Active );
-        if ( await RunFileStructureAsync( session => session.SplitDocumentAsync( path, input.Source.Text, caret, choice.Name, work.Token ) ) is not { } created )
+        if ( await RunFileStructureAsync( session => session.SplitDocumentAsync( path, input.Source.Text, caret, choice.Name, work.Token ) ).ConfigureAwait(false) is not { } created )
             return;
         State.ActiveSide = BookSide.Revision;
         State.ActivePath = created;
-        await RefreshLiveAsync();
+        await RefreshLiveAsync().ConfigureAwait(false);
         GlobalStatus.Text = UiText.Format( UiText.SectionBreakInserted, path, created );
     } );
 
@@ -69,7 +69,7 @@ public sealed partial class StudioWindow
         if ( Refused( FileStructureUnavailable( true ) ) )
             return;
         var name = Path.GetFileName( SelectedRevisionFile()! );
-        await FocusToolAsync( WorkspaceDockingState.FindPane );
+        await FocusToolAsync( WorkspaceDockingState.FindPane ).ConfigureAwait(false);
         _findPanel.FocusRevisionSource( name );
         QueueFind( true );
         // Changing the panel's scope and query queues searches of its own; the count belongs to the last one.
@@ -77,7 +77,7 @@ public sealed partial class StudioWindow
         do
         {
             search = FindTask;
-            await search;
+            await search.ConfigureAwait(false);
         }
         while ( !ReferenceEquals( search, FindTask ) );
 
@@ -104,14 +104,14 @@ public sealed partial class StudioWindow
 
         var revision = Session.Project.After!;
         var after = SelectedRevisionFile() is { } selected && revision.Documents.Any( document => document.Path == selected ) ? selected : revision.Documents is [ .., var last ] ? last.Path : null;
-        var choice = await Dialogs.FileNameAsync( this, new( UiText.AddDocument, NewDocumentName, UiText.NewDocumentTitle ) );
+        var choice = await Dialogs.FileNameAsync( this, new( UiText.AddDocument, NewDocumentName, UiText.NewDocumentTitle ) ).ConfigureAwait(false);
         if ( choice is null )
             return;
-        if ( await RunFileStructureAsync( session => session.AddDocumentAsync( choice.Name, choice.DocumentTitle ?? "", after ) ) is not { } path )
+        if ( await RunFileStructureAsync( session => session.AddDocumentAsync( choice.Name, choice.DocumentTitle ?? "", after ) ).ConfigureAwait(false) is not { } path )
             return;
         State.ActiveSide = BookSide.Revision;
         State.ActivePath = path;
-        await RefreshLiveAsync();
+        await RefreshLiveAsync().ConfigureAwait(false);
         GlobalStatus.Text = UiText.Format( UiText.DocumentAdded, path );
     }
 
@@ -124,12 +124,12 @@ public sealed partial class StudioWindow
         }
 
         var path = SelectedRevisionFile()!;
-        var choice = await Dialogs.FileNameAsync( this, new( UiText.RenameFile, Path.GetFileName( path ) ) );
+        var choice = await Dialogs.FileNameAsync( this, new( UiText.RenameFile, Path.GetFileName( path ) ) ).ConfigureAwait(false);
         if ( choice is null || choice.Name == Path.GetFileName( path ) )
             return;
-        if ( await RunFileStructureAsync( session => session.RenameResourceAsync( path, choice.Name ) ) is { } renamed )
+        if ( await RunFileStructureAsync( session => session.RenameResourceAsync( path, choice.Name ) ).ConfigureAwait(false) is { } renamed )
         {
-            await RefreshLiveAsync();
+            await RefreshLiveAsync().ConfigureAwait(false);
             GlobalStatus.Text = UiText.Format( UiText.FileRenamed, path, renamed );
         }
     }
@@ -144,12 +144,12 @@ public sealed partial class StudioWindow
 
         var path = SelectedRevisionFile()!;
         if ( await RunFileStructureAsync( async session =>
-        {
-            await change( session, path );
-            return path;
-        } ) is null )
+            {
+                await change( session, path ).ConfigureAwait(false);
+                return path;
+            } ).ConfigureAwait(false) is null )
             return;
-        await RefreshLiveAsync();
+        await RefreshLiveAsync().ConfigureAwait(false);
         GlobalStatus.Text = UiText.Format( status, path );
     }
 
@@ -158,7 +158,7 @@ public sealed partial class StudioWindow
     {
         try
         {
-            return await operation( Session );
+            return await operation( Session ).ConfigureAwait(false);
         }
         catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
         {

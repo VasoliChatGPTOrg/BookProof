@@ -23,7 +23,7 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
         {
             yield break;
         }
-        if ( element.NamespaceUri == XmlNamespaces.Svg && element.LocalName == HtmlTags.Svg )
+        if ( element is { NamespaceUri: XmlNamespaces.Svg, LocalName: HtmlTags.Svg } )
         {
             if ( IsMediaVisible( element ) )
             {
@@ -228,7 +228,7 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
         };
         host.Loaded += ( _, _ ) => events.Start( async () =>
         {
-            var bitmap = inlineSvg ? await document.Images.FindInlineSvgAsync( element.OuterHtml, zoom ) : await document.Images.FindAsync( source, zoom );
+            var bitmap = inlineSvg ? await document.Images.FindInlineSvgAsync( element.OuterHtml, zoom ).ConfigureAwait(false) : await document.Images.FindAsync( source, zoom ).ConfigureAwait(false);
             if ( !document.IsOpen )
                 return;
             if ( bitmap is null )

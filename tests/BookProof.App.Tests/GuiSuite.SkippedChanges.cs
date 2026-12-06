@@ -14,7 +14,7 @@ internal sealed partial class GuiSuite
             var book = NavigationBook();
             foreach ( var ( path, find, replace ) in edits )
             {
-                await book.ReplaceDocumentSourceAsync( path, book.GetDocumentSource( path ).Replace( find, replace ) );
+                await book.ReplaceDocumentSourceAsync( path, book.GetDocumentSource( path ).Replace( find, replace ) ).ConfigureAwait(false);
             }
 
             return book;
@@ -71,7 +71,6 @@ internal sealed partial class GuiSuite
             var ( studio, list, first ) = OpenFirstOfTwoChanges();
             var ( original, revision ) = SnapshotBooks( studio );
             var menu = list.ContextMenu!;
-            MenuItem Item( string id ) => menu.Items.OfType<MenuItem>().Single( item => item.Tag as string == id );
             // A menu opens only on a list that is on screen: the differences are a tab of the navigator.
             var navigator = Find<TabControl>( studio, "StudioNavigator" );
             navigator.SelectedItem = navigator.Items.OfType<TabItem>().Single( tab => tab.GetLogicalDescendants().Contains( list ) );
@@ -87,6 +86,8 @@ internal sealed partial class GuiSuite
             Pump( studio.CommandTask );
             Check( studio.State.SkippedChanges.SequenceEqual( [ first.Fingerprint ] ) && BooksPreserved( studio, original, revision ), "The menu did not skip the clicked difference: " + studio.GlobalStatus.Text );
             studio.CloseTestSession();
+            return;
+            MenuItem Item( string id ) => menu.Items.OfType<MenuItem>().Single( item => item.Tag as string == id );
         } );
         Test( "Skip change records a distinct skipped state, advances in the queue, keeps the books and survives reopening the project",
             () =>
@@ -136,7 +137,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "reviewed" );
             SelectChange( list, second );
             Execute( studio, "skip-change" );
-            string[] Visible() => [ .. list.Items.OfType<TextChange>().Select( change => change.Fingerprint ) ];
             Execute( studio, "review-filter-reviewed" );
             Check( Visible().SequenceEqual( [ first.Fingerprint ] ) && ( list.SelectedItem as TextChange )?.Fingerprint == first.Fingerprint, "Confirmed did not show the reviewed change" );
             Execute( studio, "review-filter-skipped" );
@@ -154,6 +154,8 @@ internal sealed partial class GuiSuite
             ReopenProject( studio, "statuses.bookproof" );
             Check( studio.Session.Project.Reviewed.Contains( first.Fingerprint ) && studio.State.RestoredChanges.SequenceEqual( [ second.Fingerprint ] ), "Reopening lost the decisions" );
             studio.CloseTestSession();
+            return;
+            string[] Visible() => [ .. list.Items.OfType<TextChange>().Select( change => change.Fingerprint ) ];
         } );
     }
 }

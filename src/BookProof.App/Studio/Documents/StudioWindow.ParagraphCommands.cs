@@ -45,7 +45,7 @@ public sealed partial class StudioWindow
             {
                 _paragraphTagChoice.AfterDropDownCloses( () => Events.Start( async () =>
                 {
-                    await ExecuteAsync( ParagraphTagPrefix + tag );
+                    await ExecuteAsync( ParagraphTagPrefix + tag ).ConfigureAwait(false);
                     UpdateStyleInspector();
                 } ) );
             }
@@ -69,7 +69,7 @@ public sealed partial class StudioWindow
         var indices = SourceLocationModel( buffer ).SelectedBlockIndices( State.ViewFor( selection.Side, selection.Path ).Selection, selection.Index );
         try
         {
-            await change( selection, indices );
+            await change( selection, indices ).ConfigureAwait(false);
         }
         catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
         {
@@ -81,7 +81,7 @@ public sealed partial class StudioWindow
         {
             Revision = Session.Open( selection.Side, selection.Path ).Revision
         };
-        await RefreshLiveAsync();
+        await RefreshLiveAsync().ConfigureAwait(false);
         GlobalStatus.Text = status;
     }
 

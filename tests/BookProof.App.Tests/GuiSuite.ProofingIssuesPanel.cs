@@ -63,7 +63,7 @@ internal sealed partial class GuiSuite
         list.SelectedIndex = 0;
 
         search.Text = "ﬃ";
-        Check( list.ItemCount == 1 && list.SelectedIndex == - 1 && studio.CommandUnavailable( "replace-proof-issue" ) is not null,
+        Check( list is { ItemCount: 1, SelectedIndex: - 1 } && studio.CommandUnavailable( "replace-proof-issue" ) is not null,
             "The search did not hide the other finding or left the hidden finding active" );
         Execute( studio, "proof-issue-next" );
         Execute( studio, "proof-issue-next" );
@@ -127,6 +127,7 @@ internal sealed partial class GuiSuite
         Execute( studio, "undo" );
         Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
         studio.CloseTestSession();
+        return;
 
         string Row( int index ) => list.Items[ index ]?.ToString() ?? "";
     }
@@ -178,7 +179,6 @@ internal sealed partial class GuiSuite
         var bytes = Snapshot( book );
         Execute( validation, "validation", "focus-validation" );
         var problems = Find<ListBox>( validation, "StudioProblems" );
-        string[] Expected( InspectionRow row, string status ) => [ FindingsTable.Caption( row.Level ), UiText.Caption( row.Family ), status ];
         CheckFindingsTable( validation, problems, false, item => Expected( ( InspectionRow ) item, UiText.FindingStatusCurrent ) );
         Check( problems.ItemCount == analysis.Validation.Issues.Length, "The Problems table did not list every validation finding" );
         problems.SelectedIndex = 1;
@@ -191,13 +191,15 @@ internal sealed partial class GuiSuite
 
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Proofing</title></head><body><p>ﬀ and ﬃ.</p></body></html>";
         var ( proofing, _, findings ) = OpenProofingIssues( source );
-        string[] Proofed( object item, string status ) => [ UiText.SuggestionLabel, ProofingResultsDialog.KindCaption( ( ( ViewChoice<ProofingFindingRow> ) item ).Value.Finding ), status ];
         CheckFindingsTable( proofing, findings, true, item => Proofed( item, UiText.RibbonUnresolved ) );
         findings.SelectedIndex = 0;
         Execute( proofing, "ignore-once" );
         CheckFindingsTable( proofing, findings, true, item => Proofed( item, findings.Items.IndexOf( item ) == 0 ? UiText.ProofingStatusIgnored : UiText.RibbonUnresolved ) );
         Check( proofing.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source && !proofing.Session.HasDrafts, "Listing the proofing table changed the book" );
         proofing.CloseTestSession();
+        return;
+        string[] Expected( InspectionRow row, string status ) => [ FindingsTable.Caption( row.Level ), UiText.Caption( row.Family ), status ];
+        string[] Proofed( object item, string status ) => [ UiText.SuggestionLabel, ProofingResultsDialog.KindCaption( ( ( ViewChoice<ProofingFindingRow> ) item ).Value.Finding ), status ];
     }
 
     /// <summary>

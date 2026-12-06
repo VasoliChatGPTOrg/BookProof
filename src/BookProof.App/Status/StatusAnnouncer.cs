@@ -51,7 +51,7 @@ internal sealed class StatusAnnouncer : IDisposable
         using var lifetime = operation;
         try
         {
-            await Task.Delay( QuietPeriod, operation.Token );
+            await Task.Delay( QuietPeriod, operation.Token ).ConfigureAwait(false);
         }
         catch ( OperationCanceledException )
         {

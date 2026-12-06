@@ -48,6 +48,7 @@ internal sealed class CitationInsertDialog : CitationDialog
             preview ],
             insert,
             FormFields( [ .. fields ] ) );
+        return;
 
         void Update()
         {

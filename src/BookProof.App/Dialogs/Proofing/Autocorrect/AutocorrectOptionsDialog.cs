@@ -17,6 +17,7 @@ internal sealed class AutocorrectOptionsDialog : StudioDialog
                 Classes = { "studio-dialog-form" },
                 Children = { enabled, casing, punctuation }
             } );
+        return;
 
         CheckBox Option( string name, string label, bool selected ) => Register( name, new CheckBox
         {

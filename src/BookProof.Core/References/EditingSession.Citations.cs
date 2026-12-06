@@ -51,12 +51,12 @@ public sealed partial class EditingSession
         }
 
         await RevisionTransactionAsync( async ( book, token ) =>
-        {
-            await book.ReplaceDocumentSourceAsync( buffer.Path, CitationLinks.GiveId( book.GetDocumentSource( buffer.Path ), target, token ), token ).ConfigureAwait( false );
-            return new RevisionEdit( book, [], Citations: linked );
-        },
+            {
+                await book.ReplaceDocumentSourceAsync( buffer.Path, CitationLinks.GiveId( book.GetDocumentSource( buffer.Path ), target, token ), token ).ConfigureAwait( false );
+                return new RevisionEdit( book, [], Citations: linked );
+            },
             ErrorText.CitationAnchorChanged,
-            ct );
+            ct ).ConfigureAwait(false);
         return target;
     }
 

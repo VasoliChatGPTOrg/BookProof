@@ -151,7 +151,7 @@ internal sealed class CommandRouter( Func<string?> unavailable )
         CurrentId = id;
         try
         {
-            await binding.Execute( id );
+            await binding.Execute( id ).ConfigureAwait(false);
             return null;
         }
         finally
@@ -164,7 +164,6 @@ internal sealed class CommandRouter( Func<string?> unavailable )
     internal IReadOnlyList<CommandMatch> Search( string query, IEnumerable<CommandDefinition> extra )
     {
         var terms = query.Split( ' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries );
-        static string Compact( string value ) => new( value.Where( char.IsLetterOrDigit ).ToArray() );
         return StudioCommandCatalog.Definitions
             .Concat( extra )
             .Where( definition => terms.All( term => ( definition.Title + " " + definition.Category + " " + definition.Id ).Contains( term, StringComparison.OrdinalIgnoreCase ) || Compact( definition.Title + definition.Id ).Contains( Compact( term ), StringComparison.OrdinalIgnoreCase ) ) )
@@ -174,6 +173,7 @@ internal sealed class CommandRouter( Func<string?> unavailable )
             .Take( MaximumResults )
             .Select( definition => new CommandMatch( definition.Id, definition.Title, definition.Category, definition.Shortcut?.ToString(), Unavailable( definition.Id ), definition.Icon ) )
             .ToArray();
+        static string Compact( string value ) => new( value.Where( char.IsLetterOrDigit ).ToArray() );
     }
 
     internal static string? Shortcut( KeyEventArgs key, bool source = false )

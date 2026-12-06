@@ -33,7 +33,6 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenRevision( ContentsBook() );
-            string Navigation() => studio.Session.Project.After!.GetDocumentSource( "nav.xhtml" );
             studio.DialogAnswers.TocLevel = () => Task.FromResult<int?>( null );
             TocDialogRequest? offered = null;
             CancelContents( studio, request => offered = request );
@@ -43,8 +42,8 @@ internal sealed partial class GuiSuite
             studio.DialogAnswers.TocLevel = () => Task.FromResult<int?>( 2 );
             Execute( studio, "generate-toc" );
             var entries = offered?.Current.Entries ?? [];
-            Check( entries.Any( entry => entry.Href == "second.xhtml#start" && entry.Depth == 0 ) && entries.Any( entry => entry.Href == "second.xhtml#target-heading" && entry.Depth == 1 )
-                && entries.Any( entry => entry.Label == "Book" && entry.Href == "book.xhtml" ) && offered!.Describe( entries ).All( row => !row.Blocking ) && Navigation() == ContentsNavigation,
+            Check( entries.Any( entry => entry is { Href: "second.xhtml#start", Depth: 0 } ) && entries.Any( entry => entry is { Href: "second.xhtml#target-heading", Depth: 1 } )
+                                                                                                                  && entries.Any( entry => entry is { Label: "Book", Href: "book.xhtml" } ) && offered!.Describe( entries ).All( row => !row.Blocking ) && Navigation() == ContentsNavigation,
                 "The proposal did not hold the headings and the manual entry: " + string.Join( "; ", entries.Select( entry => $"{entry.Depth} {entry.Label} {entry.Href}" ) ) );
 
             studio.DialogAnswers.TocLevel = () => Task.FromResult<int?>( 1 );
@@ -56,6 +55,8 @@ internal sealed partial class GuiSuite
                 "The level 1 proposal did not add the heading and keep the manual entry: " + Navigation() );
             Execute( studio, "undo" );
             Check( Navigation() == ContentsNavigation, "Undo did not restore the previous table of contents" );
+            return;
+            string Navigation() => studio.Session.Project.After!.GetDocumentSource( "nav.xhtml" );
         } );
 
         // Issue #44 (EPUB-08): the table-of-contents editor validates every applied change; the dialog rewrites the
@@ -65,7 +66,6 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenRevision( ContentsBook() );
-            string Navigation() => studio.Session.Project.After!.GetDocumentSource( "nav.xhtml" );
             var version = studio.Session.ChangeVersion;
             TocDialogRequest? offered = null;
             CancelContents( studio, request => offered = request );
@@ -110,6 +110,8 @@ internal sealed partial class GuiSuite
 
             Execute( studio, "undo" );
             Check( Navigation() == ContentsNavigation, "Undo did not restore the navigation document" );
+            return;
+            string Navigation() => studio.Session.Project.After!.GetDocumentSource( "nav.xhtml" );
         } );
 
         Test( "The contents dialog shows each entry's level, target and spine order, edits entries, and keeps Apply disabled while an entry has a new problem",
@@ -124,20 +126,15 @@ internal sealed partial class GuiSuite
             var target = dialog.FindControl<AutoCompleteBox>( "ContentsTarget" )!;
             var problem = dialog.FindControl<TextBlock>( "ContentsProblem" )!;
             var apply = dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, UiText.ApplyTableOfContents ) );
-            void Click( string name )
-            {
-                dialog.FindControl<Button>( name )!.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-                Dispatcher.UIThread.RunJobs();
-            }
 
-            Check( list.ItemCount == 2 && list.SelectedIndex == 0 && label.Text == "Book" && target.Text == "book.xhtml" && apply.IsEnabled, "The dialog did not show the first entry" );
+            Check( list is { ItemCount: 2, SelectedIndex: 0 } && label.Text == "Book" && target.Text == "book.xhtml" && apply.IsEnabled, "The dialog did not show the first entry" );
             list.SelectedIndex = 1;
             Dispatcher.UIThread.RunJobs();
             Click( "ContentsIndent" );
             Check( dialog.Candidate().Entries[ 1 ].Depth == 1 && list.SelectedIndex == 1 && label.Text == "Second chapter", "Indent did not nest the selected entry" );
 
             Click( "ContentsAdd" );
-            Check( list.ItemCount == 3 && list.SelectedIndex == 2 && !apply.IsEnabled && problem.Text?.Contains( Vipl.BookProof.Core.Localization.ErrorText.EnterATableOfContentsLabel, StringComparison.Ordinal ) == true,
+            Check( list is { ItemCount: 3, SelectedIndex: 2 } && !apply.IsEnabled && problem.Text?.Contains( Vipl.BookProof.Core.Localization.ErrorText.EnterATableOfContentsLabel, StringComparison.Ordinal ) == true,
                 "A new empty entry did not block Apply: " + problem.Text );
             label.Text = "Start";
             target.Text = "second.xhtml#start";
@@ -152,6 +149,13 @@ internal sealed partial class GuiSuite
             Check( dialog.Candidate().Entries.Select( entry => ( entry.Label, entry.Depth ) ).SequenceEqual( new[] { ( "Start", 0 ), ( "Second chapter", 0 ) } ),
                 "Removing an entry did not move its nested entries up a level" );
             dialog.Close();
+            return;
+
+            void Click( string name )
+            {
+                dialog.FindControl<Button>( name )!.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+                Dispatcher.UIThread.RunJobs();
+            }
         } );
     }
 }

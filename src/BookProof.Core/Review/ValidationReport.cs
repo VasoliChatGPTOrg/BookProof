@@ -69,7 +69,7 @@ public sealed class ValidationReportSnapshot
     public ValidationReportDocument Export( string applicationVersion, long currentVersion, bool contentChanged, bool profileChanged, IEnumerable<SourceBuffer> buffers, DateTimeOffset? generatedAt = null )
     {
         var drafts = Array.AsReadOnly( buffers
-            .Where( buffer => buffer.Side == BookSide.Revision && buffer.Modified )
+            .Where( buffer => buffer is { Side: BookSide.Revision, Modified: true } )
             .Select( buffer => new ValidationReportDraft( buffer.Path, buffer.Revision, buffer.Error is not null ) )
             .ToArray() );
         return new( SchemaVersion,
@@ -171,7 +171,7 @@ public static class ValidationReportExport
             _ => JsonSerializer.SerializeToUtf8Bytes( report, ValidationReportJson.Default.ValidationReportDocument )
         };
         await OutputFile.WriteAsync( path, stream => stream.WriteAsync( bytes, ct ).AsTask(),
-            () => ValidateDestination( path, inputs ), ct );
+            () => ValidateDestination( path, inputs ), ct ).ConfigureAwait(false);
     }
 }
 

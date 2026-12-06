@@ -99,7 +99,6 @@ internal static class BibTeXImport
 
         private BibliographicItem Item( string key, string type, Dictionary<string, string> fields )
         {
-            string? Field( string field ) => fields.GetValueOrDefault( field ) is { } value ? Plain( value ) : null;
             return new( new( "bibtex", library, key ),
                 new()
                 {
@@ -114,6 +113,7 @@ internal static class BibTeXImport
                     Container = Field( "journal" ) ?? Field( "journaltitle" ) ?? Field( "booktitle" ),
                     Creators = [ .. Names( fields, "author" ), .. Names( fields, "editor" ), .. Names( fields, "translator" ) ]
                 } );
+            string? Field( string field ) => fields.GetValueOrDefault( field ) is { } value ? Plain( value ) : null;
         }
 
         private static IEnumerable<BibliographicCreator> Names( Dictionary<string, string> fields, string role )

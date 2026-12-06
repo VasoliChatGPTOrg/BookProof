@@ -45,11 +45,10 @@ public sealed partial class StudioWindow
                 _proofingIssuesPanel = new( _names, Cmd( "proof-issue-reveal", UiText.StyleUsageGoTo, "edit" ), ShowSelectedProofingIssue, SetProofingSearch,
                     ProofingIssueContext, ChooseProofingReplacement );
                 actions.Children.Add( _proofingIssuesPanel.Content );
-                string Title( string id ) => _ribbonGaps.GetValueOrDefault( id )?.Title ?? CommandTitle( id );
                 foreach ( var id in new[]
-                {
-                    "proof-check", "replace-proof-issue", "replace-all-proof", "replace-listed-proof", "ignore-once", "ignore-all", "add-project-word", "add-personal-word"
-                } )
+                         {
+                             "proof-check", "replace-proof-issue", "replace-all-proof", "replace-listed-proof", "ignore-once", "ignore-all", "add-project-word", "add-personal-word"
+                         } )
                 {
                     actions.Children.Add( Cmd( id, Title( id ) ) );
                 }
@@ -57,6 +56,7 @@ public sealed partial class StudioWindow
                 // A right-clicked finding is selected by the list, so the menu's commands act on that finding.
                 _proofingIssuesPanel.Findings.ContextMenu = CommandMenu( ProofingIssueMenuCommands.Select( id => id is null ? ( ( string, string )? ) null : ( id, Title( id ) ) ) );
                 break;
+                string Title( string id ) => _ribbonGaps.GetValueOrDefault( id )?.Title ?? CommandTitle( id );
             case "source":
                 actions.Children.Add( _sourcePanelEditor );
                 actions.Children.Add( Cmd( "view-code", UiText.RibbonEditHtml, "code" ) );

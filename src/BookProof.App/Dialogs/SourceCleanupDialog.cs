@@ -18,20 +18,6 @@ internal sealed class SourceCleanupDialog : StudioDialog
         {
             Classes = { "studio-source-cleanup-edit-list" }
         };
-        TextBox Source( string name, string value )
-        {
-            var box = new TextBox
-            {
-                Text = value,
-                IsReadOnly = true,
-                AcceptsReturn = true,
-                TextWrapping = TextWrapping.NoWrap,
-                FontFamily = new FontFamily( "monospace" )
-            };
-            AutomationProperties.SetName( box, name );
-            ScrollViewer.SetHorizontalScrollBarVisibility( box, Avalonia.Controls.Primitives.ScrollBarVisibility.Auto );
-            return box;
-        }
         var before = Source( UiText.CurrentXhtmlSource, source );
         var after = Source( UiText.ProposedXhtmlSource, source );
         var columns = new Grid
@@ -49,14 +35,6 @@ internal sealed class SourceCleanupDialog : StudioDialog
             Classes = { "studio-primary" }
         };
         SourceCleanupPreview? proposed = null;
-        void Refresh()
-        {
-            proposed = SourceCleanup.Preview( source, options.Options );
-            after.Text = proposed.After;
-            changes.ItemsSource = proposed.Changes.Select( c => UiText.Format( UiText.CleanupChangeRow, c.Start, c.Description, c.Before, c.After ) ).ToArray();
-            summary.Text = UiText.Format( UiText.ProposedEditsTextNodesUnchangedNoElementsRemovedOr, proposed.Changes.Count );
-            apply.IsEnabled = proposed.Changes.Count > 0;
-        }
         options.Changed += ( _, _ ) => Refresh();
         apply.Click += ( _, _ ) => Close( proposed );
         // The proposed edits keep their own height; the two sources share what a resized dialog leaves.
@@ -69,5 +47,30 @@ internal sealed class SourceCleanupDialog : StudioDialog
         Place( preview, columns, 1 );
         Content = PreviewForm( [ DialogTitle( UiText.CleanHTMLReviewBeforeChangingTheDraft ), options, summary ], apply, preview );
         Refresh();
+        return;
+
+        TextBox Source( string name, string value )
+        {
+            var box = new TextBox
+            {
+                Text = value,
+                IsReadOnly = true,
+                AcceptsReturn = true,
+                TextWrapping = TextWrapping.NoWrap,
+                FontFamily = new FontFamily( "monospace" )
+            };
+            AutomationProperties.SetName( box, name );
+            ScrollViewer.SetHorizontalScrollBarVisibility( box, Avalonia.Controls.Primitives.ScrollBarVisibility.Auto );
+            return box;
+        }
+
+        void Refresh()
+        {
+            proposed = SourceCleanup.Preview( source, options.Options );
+            after.Text = proposed.After;
+            changes.ItemsSource = proposed.Changes.Select( c => UiText.Format( UiText.CleanupChangeRow, c.Start, c.Description, c.Before, c.After ) ).ToArray();
+            summary.Text = UiText.Format( UiText.ProposedEditsTextNodesUnchangedNoElementsRemovedOr, proposed.Changes.Count );
+            apply.IsEnabled = proposed.Changes.Count > 0;
+        }
     }
 }

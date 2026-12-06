@@ -34,7 +34,7 @@ public sealed partial class StudioWindow
     private async Task InsertPdfPageMarkerAsync()
     {
         var physical = Session.Project.PdfPage;
-        var map = await GetNavigationMapAsync( CancellationToken.None );
+        var map = await GetNavigationMapAsync( CancellationToken.None ).ConfigureAwait(false);
         var page = map.PrintedPagesOn( physical, Session.Project.PageMapping ) switch
         {
             [ var only ] => only,
@@ -44,18 +44,18 @@ public sealed partial class StudioWindow
         await EditPageMarkerAsync( PageFromPdfCommand, ( _, target ) => target.Existing ? target : target with
         {
             Label = page.Label
-        } );
+        } ).ConfigureAwait(false);
     }
 
     private Task EditPageMarkerAsync( string command, Func<ContentSelection, SourcePageMarkerTarget, SourcePageMarkerTarget>? propose ) => RunContentDialogAsync( command,
         async ( context, work ) =>
     {
         var input = context.Selection;
-        var described = await DescribeContentAsync( input, work, SourcePageMarkers.Describe );
+        var described = await DescribeContentAsync( input, work, SourcePageMarkers.Describe ).ConfigureAwait(false);
         var target = propose?.Invoke( input, described ) ?? described;
         if ( !Current() )
             return;
-        var choice = await Dialogs.PageMarkerAsync( this, target, SourcePageMarkers.Allows( context.Profile, target ) );
+        var choice = await Dialogs.PageMarkerAsync( this, target, SourcePageMarkers.Allows( context.Profile, target ) ).ConfigureAwait(false);
         if ( choice is null )
             return;
         if ( !Current() )
@@ -63,8 +63,9 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.PageMarkerEditContextChanged;
             return;
         }
-        var result = await Session.EditPageMarkerAsync( input.Source.Buffer, input.Range.Anchor, input.Range.Active, choice, work.Token );
-        await ShowContentTransactionAsync( input, result, UiText.PageMarkerUpdated );
+        var result = await Session.EditPageMarkerAsync( input.Source.Buffer, input.Range.Anchor, input.Range.Active, choice, work.Token ).ConfigureAwait(false);
+        await ShowContentTransactionAsync( input, result, UiText.PageMarkerUpdated ).ConfigureAwait(false);
+        return;
 
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
@@ -91,7 +92,7 @@ public sealed partial class StudioWindow
         var input = context.Selection;
         var used = SourceAnchors.UsedIds( input.Source.Text, work.Token );
         var suggested = Enumerable.Range( 1, used.Count + 1 ).Select( number => AnchorIdPrefix + number ).First( id => !used.Contains( id ) );
-        var id = await Dialogs.AnchorAsync( this, input.Source.Buffer.Path, used, suggested );
+        var id = await Dialogs.AnchorAsync( this, input.Source.Buffer.Path, used, suggested ).ConfigureAwait(false);
         if ( string.IsNullOrWhiteSpace( id ) )
             return;
         if ( !work.IsCurrent || !CurrentContentDialog( context ) )
@@ -100,7 +101,7 @@ public sealed partial class StudioWindow
             return;
         }
 
-        await TransformContentAsync( input, ( source, anchor, active, ct ) => SourceAnchors.Insert( source, anchor, active, id, ct ), UiText.Format( UiText.AnchorInserted, id ) );
+        await TransformContentAsync( input, ( source, anchor, active, ct ) => SourceAnchors.Insert( source, anchor, active, id, ct ), UiText.Format( UiText.AnchorInserted, id ) ).ConfigureAwait(false);
     } );
 
     private const string ThematicBreakCommand = "insert-thematic-break";
@@ -110,6 +111,6 @@ public sealed partial class StudioWindow
     {
         if ( CommandRefused( ThematicBreakCommand ) )
             return;
-        await TransformContentAsync( SourceBreaks.InsertThematicBreak, UiText.ThematicBreakInserted );
+        await TransformContentAsync( SourceBreaks.InsertThematicBreak, UiText.ThematicBreakInserted ).ConfigureAwait(false);
     }
 }

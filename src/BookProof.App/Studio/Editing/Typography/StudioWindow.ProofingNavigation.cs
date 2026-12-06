@@ -168,9 +168,9 @@ public sealed partial class StudioWindow
         if ( CommandRefused( "issue-navigation" ) || CurrentProofingQueue is not { } queue )
             return;
         var dialog = new ProofingResultsDialog( queue.Request.Label, queue.Settings, VisibleProofingIssues(), queue.Providers, _runtime.SpellingDictionaries.Root );
-        if ( await dialog.ShowDialog<ProofingDiagnostic?>( this ) is { } finding )
+        if ( await dialog.ShowDialog<ProofingDiagnostic?>( this ).ConfigureAwait(false) is { } finding )
         {
-            await RevealProofingIssueAsync( queue, finding );
+            await RevealProofingIssueAsync( queue, finding ).ConfigureAwait(false);
         }
     }
 
@@ -192,7 +192,7 @@ public sealed partial class StudioWindow
             next = ( next + direction + listed.Length ) % listed.Length;
         }
         while ( listed[ next ].Status != ProofingFindingStatus.Unresolved );
-        await RevealProofingIssueAsync( queue, listed[ next ].Finding );
+        await RevealProofingIssueAsync( queue, listed[ next ].Finding ).ConfigureAwait(false);
     }
 
     private void ShowSelectedProofingIssue( ProofingDiagnostic? issue )
@@ -215,7 +215,7 @@ public sealed partial class StudioWindow
         await OpenExplorerLocationAsync( new DocumentLocation( BookSide.Revision, finding.Path )
         {
             SourceOffset = finding.Range.Offset
-        } );
+        } ).ConfigureAwait(false);
         var end = finding.Range.Offset + finding.Range.Length;
         if ( finding.Category is ( ProofingDiagnosticKind.Grammar or ProofingDiagnosticKind.Spelling ) && !ContentUsesCode && ReferenceEquals( queue, CurrentProofingQueue ) &&
             Session.FindBuffer( BookSide.Revision, finding.Path ) is { } buffer &&
@@ -228,7 +228,7 @@ public sealed partial class StudioWindow
         {
             if ( !ContentUsesCode )
             {
-                await SetActiveEditorAsync( EditorView.Code );
+                await SetActiveEditorAsync( EditorView.Code ).ConfigureAwait(false);
             }
             if ( !ReferenceEquals( queue, CurrentProofingQueue ) || Session.FindBuffer( BookSide.Revision, finding.Path ) is not { } source ||
                 !Views[ BookSide.Revision ].Editors.TryGetValue( finding.Path, out var editor ) )

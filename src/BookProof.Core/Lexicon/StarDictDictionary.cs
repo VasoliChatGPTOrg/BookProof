@@ -151,8 +151,10 @@ public sealed class StarDictDictionary : ILexicalDictionary
     /// <summary>A .dict.dz file is a gzip file with a random-access table that is not needed to read it whole.</summary>
     private static async Task<byte[]> InflateAsync( string path, CancellationToken cancellationToken )
     {
-        await using var file = File.OpenRead( path );
-        await using var gzip = new GZipStream( file, CompressionMode.Decompress );
+        var file = File.OpenRead( path );
+        await using var file1 = file.ConfigureAwait(false);
+        var gzip = new GZipStream( file, CompressionMode.Decompress );
+        await using var gzip1 = gzip.ConfigureAwait(false);
         using var inflated = new MemoryStream();
         var buffer = new byte[ 81920 ];
         int read;

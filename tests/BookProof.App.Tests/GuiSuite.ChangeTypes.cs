@@ -123,7 +123,7 @@ internal sealed partial class GuiSuite
                     filter.SelectedItem = filter.Items.Cast<object>().Single( item => item.ToString() == UiText.ChangeAspectMissingWords );
                     Dispatcher.UIThread.RunJobs();
                     dialog.UpdateLayout();
-                    Check( rows.ItemCount == 1 && rows.SelectedItem is ComparisonObservation { Suggested: true }, "The native filter hid uncertainty or included another type" );
+                    Check( rows is { ItemCount: 1, SelectedItem: ComparisonObservation { Suggested: true } }, "The native filter hid uncertainty or included another type" );
                     Check( rows.GetVisualDescendants().OfType<TextBlock>().Any( label => label.Text?.Contains( UiText.ChangeTypeSuggestion ) == true ), "An automatic omission was presented as fact" );
                     foreach ( var theme in new[] { AppearancePreference.Light, AppearancePreference.Dark } )
                     {

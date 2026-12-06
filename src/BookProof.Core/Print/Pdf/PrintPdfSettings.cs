@@ -41,7 +41,6 @@ public sealed record PrintPdfSettings( PrintPdfFormat Format, bool WritesLinks, 
     public static PrintPdfSettings Read( PrintProfile profile )
     {
         ArgumentNullException.ThrowIfNull( profile );
-        bool On( string key ) => PrintProfiles.Value( profile, key ).Flag;
 
         var stated = PrintProfiles.Value( profile, FormatKey ).Text;
         var format = stated switch
@@ -61,5 +60,7 @@ public sealed record PrintPdfSettings( PrintPdfFormat Format, bool WritesLinks, 
             PrintProfiles.IsModified( profile, VerboseKey ) ? VerboseKey : null
         ];
         return new( format, On( LinksKey ), On( CompressKey ) && !On( UncompressedKey ), [ .. notApplied.OfType<string>() ] );
+
+        bool On( string key ) => PrintProfiles.Value( profile, key ).Flag;
     }
 }

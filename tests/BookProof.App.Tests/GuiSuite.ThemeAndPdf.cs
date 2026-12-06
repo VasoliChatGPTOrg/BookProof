@@ -41,7 +41,7 @@ internal sealed partial class GuiSuite
             {
                 Pump( studio.ExecuteAsync( theme ) );
                 studio.UpdateLayout();
-                Check( ReferenceEquals( xml, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && buffer.Draft == draft && buffer.Revision == revision && xml.SelectionStart == 20 && xml.SelectionLength == 5 && xml.CaretOffset == 25 && original.IsReadOnly && buffer.CanUndo );
+                Check( ReferenceEquals( xml, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && buffer.Draft == draft && buffer.Revision == revision && xml is { SelectionStart: 20, SelectionLength: 5, CaretOffset: 25 } && original.IsReadOnly && buffer.CanUndo );
                 CheckPalette( xml );
                 CheckPalette( original );
                 Check( global.GetNamedColor( "AttributeValue" ).Foreground!.GetColor( null ) == globalColor, "Theme changed the shared library grammar" );
@@ -72,20 +72,23 @@ internal sealed partial class GuiSuite
             }
             Check( buffer.Draft == draft && Preserved( book, bytes ) );
             studio.CloseTestSession();
+            return;
+
             void CheckPalette( AvaloniaEdit.TextEditor editor )
             {
-                Avalonia.Media.Color Color( Avalonia.Media.IBrush? brush ) => ( ( Avalonia.Media.ISolidColorBrush ) brush! ).Color;
                 var background = Color( editor.Background );
                 Check( Color( editor.Foreground ).A == 255 && Contrast( Color( editor.Foreground ), background ) >= 4.5 );
                 foreach ( var color in editor.SyntaxHighlighting.NamedHighlightingColors )
                 {
-                    Check( color.Foreground?.GetColor( null ) is { } foreground && foreground.A == 255 && Contrast( foreground, background ) >= 4.5,
+                    Check( color.Foreground?.GetColor( null ) is { A: 255 } foreground && Contrast( foreground, background ) >= 4.5,
                         $"Low source contrast: {editor.SyntaxHighlighting.Name}/{color.Name} in {studio.ActualThemeVariant}" );
                 }
 
                 Check( Contrast( Color( editor.TextArea.SelectionForeground ), Color( editor.TextArea.SelectionBrush ) ) >= 4.5 && Contrast( Color( editor.TextArea.CaretBrush ), background ) >= 3 && Contrast( Color( editor.LineNumbersForeground ), background ) >= 4.5 );
                 Check( Contrast( Color( editor.Foreground ), Color( editor.SearchResultsBrush ) ) >= 4.5 && Color( editor.TextArea.Caret.CaretBrush ) == Color( editor.TextArea.CaretBrush ) );
                 Check( Contrast( Color( editor.TextArea.TextView.LinkTextForegroundBrush ), background ) >= 4.5, "Native hyperlink overlay bypassed the source palette" );
+                return;
+                Avalonia.Media.Color Color( Avalonia.Media.IBrush? brush ) => ( ( Avalonia.Media.ISolidColorBrush ) brush! ).Color;
             }
         } );
         // Introduced by 0517f6db "Theme live source editors and add a bounded accessible source overview" (no issue
@@ -113,7 +116,7 @@ internal sealed partial class GuiSuite
             studio.UpdateLayout();
             var map = studio.EditorHost.GetVisualDescendants().OfType<SourceOverview>().Single();
             var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-            Check( map.Tag is DocumentLocation { Side: BookSide.Revision, Path: "book.xhtml" } && map.Bounds.Width == 16 && map.Bounds.Height <= 320 && map.Bounds.Height > 0 );
+            Check( map is { Tag: DocumentLocation { Side: BookSide.Revision, Path: "book.xhtml" }, Bounds: { Width: 16, Height: <= 320 and > 0 } } );
             var peer = Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement( map );
             Check( peer.GetName().Contains( "book.xhtml" ) && peer.GetHelpText().Contains( "source line" ), "Source overview must expose its descriptions through an automation peer" );
             foreach ( var theme in new[] { "theme-dark", "theme-light" } )
@@ -121,8 +124,8 @@ internal sealed partial class GuiSuite
                 Pump( studio.ExecuteAsync( theme ) );
                 studio.UpdateLayout();
                 using var frame = studio.CaptureRenderedFrame();
-                Check( frame is not null && map.SamplesDrawn > 0 && map.SamplesDrawn <= 512 );
-                Check( map.Surface is Avalonia.Media.ISolidColorBrush && map.Density is Avalonia.Media.ISolidColorBrush && map.Accent is Avalonia.Media.ISolidColorBrush && map.Error is Avalonia.Media.ISolidColorBrush );
+                Check( frame is not null && map.SamplesDrawn is > 0 and <= 512 );
+                Check( map is { Surface: Avalonia.Media.ISolidColorBrush, Density: Avalonia.Media.ISolidColorBrush, Accent: Avalonia.Media.ISolidColorBrush, Error: Avalonia.Media.ISolidColorBrush } );
                 map.RaiseEvent( new KeyEventArgs
                 {
                     RoutedEvent = InputElement.KeyDownEvent,
@@ -191,18 +194,22 @@ internal sealed partial class GuiSuite
                 Check( runs.Length > 0 && runs.Any( run => run.TextDecorations == Avalonia.Media.TextDecorations.Strikethrough ) && runs.Any( run => run.TextDecorations == Avalonia.Media.TextDecorations.Underline ) );
                 foreach ( var run in runs )
                 {
-                    Check( run.Foreground is Avalonia.Media.ISolidColorBrush && run.Background is Avalonia.Media.ISolidColorBrush );
+                    Check( run is { Foreground: Avalonia.Media.ISolidColorBrush, Background: Avalonia.Media.ISolidColorBrush } );
                     var ink = ( ( Avalonia.Media.ISolidColorBrush ) run.Foreground! ).Color;
                     var paper = ( ( Avalonia.Media.ISolidColorBrush ) run.Background! ).Color;
+
+                    var a = Light( ink );
+                    var b = Light( paper );
+                    Check( ( Math.Max( a, b ) + .05 ) / ( Math.Min( a, b ) + .05 ) >= 4.5, "Low rendered diff contrast" );
+                    continue;
+
                     double Linear( byte value )
                     {
                         var channel = value / 255d;
                         return channel <= .04045 ? channel / 12.92 : Math.Pow( ( channel + .055 ) / 1.055, 2.4 );
                     }
+
                     double Light( Avalonia.Media.Color color ) => .2126 * Linear( color.R ) + .7152 * Linear( color.G ) + .0722 * Linear( color.B );
-                    var a = Light( ink );
-                    var b = Light( paper );
-                    Check( ( Math.Max( a, b ) + .05 ) / ( Math.Min( a, b ) + .05 ) >= 4.5, "Low rendered diff contrast" );
                 }
                 var background = ( ( Avalonia.Media.ISolidColorBrush ) runs[ 0 ].Background! ).Color;
                 if ( previousBackground is { } old )
@@ -264,7 +271,7 @@ internal sealed partial class GuiSuite
             Check( ReferenceEquals( raster, preview.Source ) && calls == 1 && studio.Session.ChangeVersion == version && editor.SelectionLength == 5 );
             Find<Button>( studio, "StudioInspectorPdfNext" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( studio.PdfRenderTask );
-            Check( studio.Session.Project.PdfPage == 2 && !studio.State.PdfFocused && studio.State.Mode == WorkMode.Edit && studio.State.ActivePath == "book.xhtml" && ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && buffer.Draft == draft );
+            Check( studio.Session.Project.PdfPage == 2 && studio.State is { PdfFocused: false, Mode: WorkMode.Edit, ActivePath: "book.xhtml" } && ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && buffer.Draft == draft );
             Execute( studio, "pdf-night-colors" );
             Check( status.Text!.Contains( "Night colors" ) && Avalonia.Automation.AutomationProperties.GetName( preview )!.Contains( "display only" ) );
             Execute( studio, "three-way" );
@@ -500,7 +507,7 @@ internal sealed partial class GuiSuite
                 {
                     logo.Width = logo.Height = size;
                     studio.UpdateLayout();
-                    Check( logo.Bounds.Width == size && logo.Bounds.Height == size && mark.Bounds.Width > 0 && mark.Bounds.Height > 0 );
+                    Check( logo.Bounds.Width == size && logo.Bounds.Height == size && mark.Bounds is { Width: > 0, Height: > 0 } );
                 }
                 SaveCapture( studio, "brand-" + theme + ".png" );
             }

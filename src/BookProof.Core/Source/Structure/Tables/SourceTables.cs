@@ -79,14 +79,15 @@ public static class SourceTables
         var table = found ?? throw new InvalidDataException( ErrorText.SelectTableCellsToMerge );
         var span = XhtmlSourceEdit.Span( table );
         var grid = new TableGrid( table, ct );
-        // The cells holding the selection's two ends are opposite corners of the rectangle to merge.
-        TableCell? Corner( int offset ) => grid.Cells.FirstOrDefault( cell => XhtmlSourceEdit.Span( cell.Element ) is { } bounds && bounds.Start <= offset && bounds.End > offset );
         var first = Corner( start ) ?? throw new InvalidDataException( ErrorText.SelectTableCellsToMerge );
         var last = Corner( Math.Max( start, end - 1 ) ) ?? throw new InvalidDataException( ErrorText.SelectTableCellsToMerge );
         var target = TableSpans.Merge( grid, first == last ? [ first ] : [ first, last ], profile, ct );
         _ = new TableGrid( table, ct );
         var pointer = new XhtmlSourceEdit.Pointer( target, 0 );
         return tree.Complete( table, span.Start, span.End, new( pointer, pointer, false ), ct );
+
+        // The cells holding the selection's two ends are opposite corners of the rectangle to merge.
+        TableCell? Corner( int offset ) => grid.Cells.FirstOrDefault( cell => XhtmlSourceEdit.Span( cell.Element ) is { } bounds && bounds.Start <= offset && bounds.End > offset );
     }
 
     /// <summary>The ordered selection bounds and the innermost body table that contains them.</summary>

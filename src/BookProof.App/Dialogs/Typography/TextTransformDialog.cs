@@ -34,6 +34,7 @@ internal sealed class TextTransformDialog : StudioDialog
         } );
         choice.SelectionChanged += ( _, _ ) => Refresh();
         Refresh();
+        return;
 
         SourceCleanupPreview Selected() => ( ( ViewChoice<SourceCleanupPreview> ) choice.SelectedItem! ).Value;
 

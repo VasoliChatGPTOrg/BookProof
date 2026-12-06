@@ -50,7 +50,7 @@ internal sealed partial class GuiSuite
             RenderFrame( studio );
             var flow = studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().Single( panel => panel.Children.Any( child => child.Tag is DocumentLocation { Side: BookSide.Revision } ) );
             var block = studio.Views[ BookSide.Revision ].DesignBlocks.Select( entry => EditableDesignParagraph.DisplayOf( entry.Value ) ).OfType<DesignTextBlock>().First();
-            Check( block.Annotations.Count == 2 && block.AnnotationsDrawn >= 2 && flow.NotesDrawn == 1 && flow.NoteMargin.Side == AnnotationMargin.Left,
+            Check( block.Annotations.Count == 2 && block.AnnotationsDrawn >= 2 && flow is { NotesDrawn: 1, NoteMargin.Side: AnnotationMargin.Left },
                 $"Design did not draw the marks or the margin note: {block.Annotations.Count} marks, {block.AnnotationsDrawn} drawn, {flow.NotesDrawn} notes" );
             SaveCapture( studio, "reading-annotations.png" );
 

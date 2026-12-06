@@ -16,7 +16,7 @@ public sealed partial class StudioWindow
         }
 
         var ( before, after ) = ( Session.Project.Before, Session.Project.After );
-        var files = await Task.Run( () => SourceComparison.Compare( before, after ) );
+        var files = await Task.Run( () => SourceComparison.Compare( before, after ) ).ConfigureAwait(false);
         if ( files.IsEmpty )
         {
             GlobalStatus.Text = UiText.TheSourcesAreIdentical;
@@ -24,6 +24,6 @@ public sealed partial class StudioWindow
         }
 
         GlobalStatus.Text = UiText.Format( UiText.SourceFilesDiffer, files.Length );
-        await Dialogs.SourceComparisonAsync( this, files );
+        await Dialogs.SourceComparisonAsync( this, files ).ConfigureAwait(false);
     }
 }

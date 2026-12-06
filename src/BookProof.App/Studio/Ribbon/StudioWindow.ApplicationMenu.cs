@@ -85,10 +85,10 @@ public sealed partial class StudioWindow
         AddHandler( KeyDownEvent,
             ( _, e ) => Events.Start( async () =>
         {
-            if ( e.Key == Key.F && e.KeyModifiers == KeyModifiers.Alt )
+            if ( e is { Key: Key.F, KeyModifiers: KeyModifiers.Alt } )
             {
                 e.Handled = true;
-                await ExecuteAsync( "application-menu" );
+                await ExecuteAsync( "application-menu" ).ConfigureAwait(false);
             }
         } ),
             Avalonia.Interactivity.RoutingStrategies.Tunnel );
@@ -156,7 +156,7 @@ public sealed partial class StudioWindow
             button.Click += ( _, _ ) => Events.Start( async () =>
             {
                 _applicationMenu.Hide();
-                await ExecuteAsync( RecentCommand( entry ) );
+                await ExecuteAsync( RecentCommand( entry ) ).ConfigureAwait(false);
             } );
             panel.Children.Add( button );
         }
@@ -173,9 +173,9 @@ public sealed partial class StudioWindow
             async () =>
         {
             var session = Session;
-            if ( await SaveLivePathAsync( FilePatterns.ProjectFileName( session.Project ), FilePatterns.Project ) is { } path && ReplacementSessionCurrent( session ) )
+            if ( await SaveLivePathAsync( FilePatterns.ProjectFileName( session.Project ), FilePatterns.Project ).ConfigureAwait(false) is { } path && ReplacementSessionCurrent( session ) )
             {
-                await SaveProjectToAsync( path );
+                await SaveProjectToAsync( path ).ConfigureAwait(false);
             }
         },
             () => FileCommandUnavailable( "save" ) );
@@ -184,9 +184,9 @@ public sealed partial class StudioWindow
         {
             var session = Session;
             var path = _liveProjectPath;
-            if ( path is not null && await ConfirmLiveReplacementAsync() && ReplacementSessionCurrent( session ) )
+            if ( path is not null && await ConfirmLiveReplacementAsync().ConfigureAwait(false) && ReplacementSessionCurrent( session ) )
             {
-                await LoadProjectLiveAsync( path );
+                await LoadProjectLiveAsync( path ).ConfigureAwait(false);
             }
         },
             () => _liveProjectPath is null ? UiText.NoSavedProject : null );
@@ -202,7 +202,7 @@ public sealed partial class StudioWindow
                 RecentFileKind.Project => LoadProjectLiveAsync( entry.Path, true ),
                 RecentFileKind.Pdf => OpenPdfFromPathAsync( entry.Path ),
                 _ => OpenBookFromPathAsync( entry.Kind == RecentFileKind.Original ? BookSide.Original : BookSide.Revision, entry.Path )
-            } );
+            } ).ConfigureAwait(false);
         } );
     }
 
@@ -211,12 +211,12 @@ public sealed partial class StudioWindow
     private async Task ResetProjectAsync()
     {
         var session = Session;
-        if ( !await ConfirmLiveReplacementAsync() || !ReplacementSessionCurrent( session ) )
+        if ( !await ConfirmLiveReplacementAsync().ConfigureAwait(false) || !ReplacementSessionCurrent( session ) )
             return;
         var project = new ReviewProject();
         project.Workspace.Mode = WorkMode.Edit;
         project.Workspace.RibbonTab = StudioRibbonTab.Home;
-        await PresentWorkspaceAsync( () => AdoptProject( project, null ), () => RefreshLiveAsync(), UpdateFileCommands );
+        await PresentWorkspaceAsync( () => AdoptProject( project, null ), () => RefreshLiveAsync(), UpdateFileCommands ).ConfigureAwait(false);
     }
 
     private Task ShowProjectPropertiesAsync()

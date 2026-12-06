@@ -11,7 +11,7 @@ internal sealed class PrintProfileStore( string settingsPath )
 {
     internal const string SettingsFileName = "print-profiles.json";
 
-    private static readonly object Gate = new();
+    private static readonly Lock Gate = new();
 
     internal ImmutableArray<PrintProfile> Read()
     {

@@ -18,7 +18,6 @@ internal sealed partial class GuiSuite
         Check( studio.SearchCommandsFor( UiText.ReferenceUsageCommandTitle ).Single( match => match.Id == "reference-usage" ).DisabledReason == UiText.ImportABibliographicLibraryFirst,
             "Used sources were offered for a project without a bibliographic library" );
 
-        static CitationOccurrence Cited( string element, string text, int start, params CitationItem[] items ) => new( Guid.NewGuid(), CitationOwnership.LinkedExisting, new( "book.xhtml", element, text, start ), [ .. items ] );
         var ( first, second ) = ( CitationLinkRecords[ 0 ].Key, CitationLinkRecords[ 1 ].Key );
         CitationItem early = new( first, "page", "5" ), also = new( second ), late = new( second, "chapter", "12" ), lost = new( first );
         studio.Session.ChangeCitations( studio.Session.Project.Citations,
@@ -45,11 +44,6 @@ internal sealed partial class GuiSuite
             offered = usage;
             return Task.FromResult( answer( usage ) );
         };
-        void Show( Func<ReferenceUsage, ReferenceLocation?> choose )
-        {
-            answer = choose;
-            Execute( studio, "reference-usage" );
-        }
 
         // The request is the project's own library: both records, their places in reading order and the lost place.
         Show( _ => null );
@@ -75,9 +69,8 @@ internal sealed partial class GuiSuite
         var sources = Find<ListBox>( dialog, "ReferenceUsageSources" );
         var places = Find<ListBox>( dialog, "ReferenceUsageLocations" );
         var go = Find<Button>( dialog, "ReferenceUsageGoTo" );
-        string[] Rows( ListBox list ) => [ .. list.Items.Select( row => row!.ToString()! ) ];
         Check( sources.SelectedIndex == 0 && Rows( sources ).SequenceEqual( usage.References.Select( ReferenceUsageText.Row ) ) && Rows( sources )[ 0 ] == UiText.Format( UiText.ReferenceUsageSourceRow, CitationRecordText.Describe( CitationLinkRecords[ 0 ] ), 2 )
-            && Find<TextBlock>( dialog, "ReferenceUsageSummary" ).Text == UiText.Format( UiText.ReferenceUsageSummary, 2, 2, 0, 3, 1 ),
+               && Find<TextBlock>( dialog, "ReferenceUsageSummary" ).Text == UiText.Format( UiText.ReferenceUsageSummary, 2, 2, 0, 3, 1 ),
             "The dialog does not list the records with their citation counts" );
         Check( Rows( places ).SequenceEqual(
             [
@@ -107,5 +100,16 @@ internal sealed partial class GuiSuite
 
         Check( studio.Session.ChangeVersion == version && ReferenceEquals( studio.Session.Project.Citations, library ), "Used sources changed the session or the library" );
         CloseKeepingDraft( studio, dialog, buffer, draft, baseline, "Used sources changed the book or the draft" );
+        return;
+
+        static CitationOccurrence Cited( string element, string text, int start, params CitationItem[] items ) => new( Guid.NewGuid(), CitationOwnership.LinkedExisting, new( "book.xhtml", element, text, start ), [ .. items ] );
+
+        void Show( Func<ReferenceUsage, ReferenceLocation?> choose )
+        {
+            answer = choose;
+            Execute( studio, "reference-usage" );
+        }
+
+        string[] Rows( ListBox list ) => [ .. list.Items.Select( row => row!.ToString()! ) ];
     } );
 }

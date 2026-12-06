@@ -83,7 +83,7 @@ public sealed partial class StudioWindow
             if ( location.Side == State.ActiveSide && location.Path == State.ActivePath )
                 return;
             ActivateBookSource( location.Side, location.Path );
-            await RefreshLiveAsync();
+            await RefreshLiveAsync().ConfigureAwait(false);
         } );
         _navigation.Tree.SelectionChanged += ( _, _ ) => Events.Start( async () =>
         {
@@ -96,7 +96,7 @@ public sealed partial class StudioWindow
                 return;
             try
             {
-                await OpenExplorerLocationAsync( ( _navigation.Tree.SelectedItem as TreeViewItem )?.Tag );
+                await OpenExplorerLocationAsync( ( _navigation.Tree.SelectedItem as TreeViewItem )?.Tag ).ConfigureAwait(false);
             }
             catch ( Exception ex )
             {
@@ -134,7 +134,7 @@ public sealed partial class StudioWindow
         {
             if ( !_settingPdfAlignment.Suppressed )
             {
-                await SetLivePdfPageAsync( ( int ) ( _pdfAlignment.Page.Value ?? 1 ), synchronize: false );
+                await SetLivePdfPageAsync( ( int ) ( _pdfAlignment.Page.Value ?? 1 ), synchronize: false ).ConfigureAwait(false);
             }
         } );
         _pdfAlignment.Offset.ValueChanged += ( _, _ ) => Events.Start( async () =>
@@ -147,7 +147,7 @@ public sealed partial class StudioWindow
             CancelSynchronization();
             Session.SetPdfPageOffset( offset );
             SaveLabel.Text = UiText.Unsaved;
-            await FollowLivePdfAsync();
+            await FollowLivePdfAsync().ConfigureAwait(false);
         } );
         _pdfAlignment.Follow.IsCheckedChanged += ( _, _ ) =>
         {
@@ -177,7 +177,7 @@ public sealed partial class StudioWindow
                 return;
             e.Handled = true;
             ChangeShortcutTask = ExecuteAsync( e.Key == Key.Down ? "next" : "previous" );
-            await ChangeShortcutTask;
+            await ChangeShortcutTask.ConfigureAwait(false);
         } ),
             Avalonia.Interactivity.RoutingStrategies.Tunnel,
             true );
@@ -186,7 +186,7 @@ public sealed partial class StudioWindow
             if ( e.Key == Key.F5 && _navigation.Tree.IsKeyboardFocusWithin )
             {
                 e.Handled = true;
-                await ExecuteAsync( "refresh-outline" );
+                await ExecuteAsync( "refresh-outline" ).ConfigureAwait(false);
                 return;
             }
             if ( e.KeyModifiers.HasFlag( KeyModifiers.Alt ) )
@@ -195,7 +195,7 @@ public sealed partial class StudioWindow
             if ( id is not null && !InlineCommandIds.Contains( id ) )
             {
                 e.Handled = true;
-                await ExecuteAsync( id );
+                await ExecuteAsync( id ).ConfigureAwait(false);
             }
         } );
     }
@@ -211,7 +211,7 @@ public sealed partial class StudioWindow
                 GlobalStatus.Text = UiText.FinishingTheFileWriteBeforeClosing;
                 return;
             }
-            if ( _liveClosingApproved || ( !Session.Dirty && !Session.HasDrafts ) )
+            if ( _liveClosingApproved || Session is { Dirty: false, HasDrafts: false } )
                 return;
             e.Cancel = true;
             if ( _confirmingClose.Suppressed )
@@ -219,7 +219,7 @@ public sealed partial class StudioWindow
             var confirming = _confirmingClose.Enter();
             try
             {
-                if ( await ConfirmLiveReplacementAsync() )
+                if ( await ConfirmLiveReplacementAsync().ConfigureAwait(false) )
                 {
                     _liveClosingApproved = true;
                     Avalonia.Threading.Dispatcher.UIThread.Post( Close );
@@ -262,7 +262,7 @@ public sealed partial class StudioWindow
         System.Globalization.CultureInfo.CurrentUICulture = _interfaceCulture;
         try
         {
-            await ExecuteCommandAsync( id );
+            await ExecuteCommandAsync( id ).ConfigureAwait(false);
         }
         catch ( Exception error )
         {
@@ -286,14 +286,14 @@ public sealed partial class StudioWindow
         }
         if ( id is "command-search" or "search-everywhere" )
         {
-            await ShowCommandSearchAsync( id == "command-search" ? SearchCategory.Actions : SearchCategory.All );
+            await ShowCommandSearchAsync( id == "command-search" ? SearchCategory.Actions : SearchCategory.All ).ConfigureAwait(false);
             return;
         }
         if ( ( id is "save" or "export" ) && FileCommandUnavailable( id ) is { } unavailable )
         {
             if ( BlockingFileIssue() is not null )
             {
-                await ShowFileBlockAsync( unavailable );
+                await ShowFileBlockAsync( unavailable ).ConfigureAwait(false);
             }
             else
             {
@@ -319,7 +319,7 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.SelectAnEPUBSourceToChangeItsEditorOr;
             return;
         }
-        if ( await _commandRouter.ExecuteAsync( id ) is { } reason )
+        if ( await _commandRouter.ExecuteAsync( id ).ConfigureAwait(false) is { } reason )
         {
             GlobalStatus.Text = reason;
         }
@@ -409,7 +409,7 @@ public sealed partial class StudioWindow
 
         State.Editor = editor;
         _focusRestoredDocument = true;
-        await RefreshLiveAsync( false );
+        await RefreshLiveAsync( false ).ConfigureAwait(false);
     }
 
     private Task<string?> PickLiveAsync( string title, string[] patterns )
@@ -421,10 +421,10 @@ public sealed partial class StudioWindow
     private async Task SaveLiveAsync()
     {
         var session = Session;
-        var path = _liveProjectPath ?? await SaveLivePathAsync( FilePatterns.ProjectFileName( Session.Project ), FilePatterns.Project );
+        var path = _liveProjectPath ?? await SaveLivePathAsync( FilePatterns.ProjectFileName( Session.Project ), FilePatterns.Project ).ConfigureAwait(false);
         if ( path is null || !ReplacementSessionCurrent( session ) )
             return;
-        await SaveProjectToAsync( path );
+        await SaveProjectToAsync( path ).ConfigureAwait(false);
     }
 
     private async Task ExportLiveAsync()
@@ -435,26 +435,26 @@ public sealed partial class StudioWindow
         var name = FilePatterns.ExportBookFileName( book.Name, State.Mode );
         if ( OperatingSystem.IsBrowser() )
         {
-            await ExportBrowserBookAsync( name );
+            await ExportBrowserBookAsync( name ).ConfigureAwait(false);
             return;
         }
-        var path = await SaveLivePathAsync( name, FilePatterns.Epub );
+        var path = await SaveLivePathAsync( name, FilePatterns.Epub ).ConfigureAwait(false);
         if ( path is null )
             return;
-        await ExportRevisionToAsync( path );
+        await ExportRevisionToAsync( path ).ConfigureAwait(false);
     }
 
     internal async Task LoadDemoLiveAsync()
     {
-        await LoadBookAsync( BookSide.Original, await Book.LoadBytesAsync( "original.html", BundledAssets.Sample( "original.html" ) ) );
-        await LoadBookAsync( BookSide.Revision, await Book.LoadBytesAsync( "revision.epub", BundledAssets.Sample( "revision.epub" ) ) );
+        await LoadBookAsync( BookSide.Original, await Book.LoadBytesAsync( "original.html", BundledAssets.Sample( "original.html" ) ).ConfigureAwait(false) ).ConfigureAwait(false);
+        await LoadBookAsync( BookSide.Revision, await Book.LoadBytesAsync( "revision.epub", BundledAssets.Sample( "revision.epub" ) ).ConfigureAwait(false) ).ConfigureAwait(false);
         if ( PdfRasterizer.IsSupported )
         {
-            await LoadLivePdfAsync( BundledAssets.Sample( "source.pdf" ), "source.pdf", markDirty: false );
+            await LoadLivePdfAsync( BundledAssets.Sample( "source.pdf" ), "source.pdf", markDirty: false ).ConfigureAwait(false);
         }
         SetWorkMode( WorkMode.Edit );
         Session.MarkSaved();
-        await RefreshLiveAsync();
+        await RefreshLiveAsync().ConfigureAwait(false);
         SaveLabel.Text = UiText.Demo;
         GlobalStatus.Text = UiText.DemoLoadedLocalProcessing;
     }
@@ -465,9 +465,9 @@ public sealed partial class StudioWindow
             return false;
         var session = Session;
         var version = session.ChangeVersion;
-        if ( !session.Dirty && !session.HasDrafts )
+        if ( session is { Dirty: false, HasDrafts: false } )
             return true;
-        var result = await Choices.UnsavedProjectAsync( this );
+        var result = await Choices.UnsavedProjectAsync( this ).ConfigureAwait(false);
         if ( !ReplacementSessionCurrent( session ) || session.ChangeVersion != version )
         {
             GlobalStatus.Text = UiText.ProjectChangedWhileTheConfirmationWasOpenRepeatThe;
@@ -475,8 +475,8 @@ public sealed partial class StudioWindow
         }
         if ( result == ConfirmationChoice.Save )
         {
-            await SaveLiveAsync();
-            return ReplacementSessionCurrent( session ) && !session.Dirty && !session.HasDrafts;
+            await SaveLiveAsync().ConfigureAwait(false);
+            return ReplacementSessionCurrent( session ) && session is { Dirty: false, HasDrafts: false };
         }
         if ( result != ConfirmationChoice.Discard )
             return false;

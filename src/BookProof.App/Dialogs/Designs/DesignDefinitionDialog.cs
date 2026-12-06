@@ -105,7 +105,6 @@ internal sealed class DesignDefinitionDialog : StudioDialog
     /// <summary>Body text first, then the headings by level and the design's other styles, and the page last.</summary>
     private static Role[] Roles( BookTheme theme )
     {
-        int Order( NamedStyleSnapshot style ) => style.Id == BookStyles.BodyId ? 0 : style.Tag is { } tag && HtmlGrammar.Headings.Contains( tag ) ? 1 : 2;
         var styles = theme.Styles
             .OrderBy( Order )
             .ThenBy( style => Order( style ) == 1 ? style.Tag : style.ToString(), StringComparer.CurrentCulture )
@@ -113,6 +112,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
 
         // The page is not a style of its own: its paper and side margins live in the body style.
         return [ .. styles, new Role( BookStyles.BodyId, UiText.DesignPageLayout, PageFields ) ];
+        int Order( NamedStyleSnapshot style ) => style.Id == BookStyles.BodyId ? 0 : style.Tag is { } tag && HtmlGrammar.Headings.Contains( tag ) ? 1 : 2;
     }
 
     private Role Current => ( Role ) _roles.SelectedItem!;

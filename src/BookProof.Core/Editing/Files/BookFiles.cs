@@ -106,7 +106,7 @@ public static partial class BookFiles
         }
 
         var split = SectionBoundary( source, offset );
-        var body = SourceXml.Read( source ).First( element => element.Local == HtmlTags.Body && element.Namespace == XmlNamespaces.Xhtml );
+        var body = SourceXml.Read( source ).First( element => element is { Local: HtmlTags.Body, Namespace: XmlNamespaces.Xhtml } );
         var first = source[ .. split ] + source[ body.CloseStart .. ];
         var second = source[ .. body.OpenEnd ] + source[ split .. ];
         SourceBuffer.ValidateXhtml( first );
@@ -168,7 +168,7 @@ public static partial class BookFiles
     private static int SectionBoundary( string source, int offset )
     {
         var elements = SourceXml.Read( source ).ToArray();
-        var body = elements.FirstOrDefault( element => element.Local == HtmlTags.Body && element.Namespace == XmlNamespaces.Xhtml )
+        var body = elements.FirstOrDefault( element => element is { Local: HtmlTags.Body, Namespace: XmlNamespaces.Xhtml } )
             ?? throw new InvalidDataException( ErrorText.SectionBreaksBelongBetweenTopLevelBlocks );
         var blocks = elements.Where( element => element.Depth == body.Depth + 1 && element.Start >= body.OpenEnd && element.End <= body.CloseStart ).ToArray();
         var holder = blocks.FirstOrDefault( block => block.Start < offset && offset < block.End );
@@ -292,7 +292,7 @@ public static partial class BookFiles
         PackageDocument.Write( book, package );
     }
 
-    private static XDocument Package( Book book ) => book.IsEpub && book.PackagePath is not null ? PackageDocument.Read( book ) : throw new InvalidDataException( ErrorText.OpenAnEPUBRevisionToChangeItsFiles );
+    private static XDocument Package( Book book ) => book is { IsEpub: true, PackagePath: not null } ? PackageDocument.Read( book ) : throw new InvalidDataException( ErrorText.OpenAnEPUBRevisionToChangeItsFiles );
 
     private static XElement Section( XDocument package, string name ) => package.Root?.Elements().FirstOrDefault( element => element.Name.LocalName == name )
         ?? throw new InvalidDataException( ErrorText.Format( ErrorText.ThePackageHasNoSection, name ) );

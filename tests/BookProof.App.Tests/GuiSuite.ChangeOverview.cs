@@ -150,7 +150,7 @@ internal sealed partial class GuiSuite
                             studio.UpdateLayout();
                             using var frame = studio.CaptureRenderedFrame();
                             Check( frame is not null && map.BandsDrawn > 0, "The themed overview did not render its hunks" );
-                            Check( map.OriginalInk is ISolidColorBrush && map.RevisionInk is ISolidColorBrush && map.OutlineInk is ISolidColorBrush, "The overview did not resolve semantic theme brushes" );
+                            Check( map is { OriginalInk: ISolidColorBrush, RevisionInk: ISolidColorBrush, OutlineInk: ISolidColorBrush }, "The overview did not resolve semantic theme brushes" );
                             Check( AutomationProperties.GetName( map )!.StartsWith( UiText.Format( UiText.ChangeOverviewAccessible, "" ), StringComparison.Ordinal ), "The overview name did not follow the interface language" );
                             var selected = Find<ListBox>( studio, "StudioChanges" ).SelectedItem;
                             map.IsEnabled = false;

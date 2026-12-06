@@ -15,7 +15,7 @@ internal sealed partial class GuiSuite
             studio.UpdateLayout();
             var column = studio.EditorHost.GetVisualDescendants().OfType<StackPanel>().Single( panel => panel.Classes.Contains( "studio-pdf-continuous" ) );
             var pages = column.GetVisualDescendants().OfType<Image>().ToArray();
-            Check( studio.State.PdfView.Continuous && pages.Length == studio.LivePdfCount && pages.All( page => page.Height > 0 && page.Width > 0 )
+            Check( studio.State.PdfView.Continuous && pages.Length == studio.LivePdfCount && pages.All( page => page is { Height: > 0, Width: > 0 } )
                 && !studio.EditorHost.GetVisualDescendants().OfType<Control>().Any( control => control.Classes.Contains( "studio-pdf-image" ) ),
                 "The continuous view did not replace the single page with one sized slot per page" );
             WaitForUi( () => pages[ 0 ].Source is not null );

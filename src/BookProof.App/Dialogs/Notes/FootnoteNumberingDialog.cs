@@ -21,18 +21,6 @@ internal sealed class FootnoteNumberingDialog : StudioDialog
             Tag = label.Key
         } ) ) ];
 
-        void Refresh()
-        {
-            current = preview( excluded );
-            foreach ( var ( row, label ) in rows.Zip( current.Labels ) )
-            {
-                row.Content = UiText.Format( UiText.FootnoteNumberingRow, label.Path, label.Current, label.Proposed, label.Backlinks );
-            }
-
-            summary.Text = UiText.Format( UiText.FootnoteNumberingSummary, current.Labels.Length, current.Changed );
-            apply.IsEnabled = current.Changed > 0;
-        }
-
         foreach ( var row in rows )
         {
             row.IsCheckedChanged += ( _, _ ) =>
@@ -58,5 +46,18 @@ internal sealed class FootnoteNumberingDialog : StudioDialog
         };
         fields.Children.AddRange( rows );
         Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.FootnoteNumberingHelp ), summary ], apply, fields );
+        return;
+
+        void Refresh()
+        {
+            current = preview( excluded );
+            foreach ( var ( row, label ) in rows.Zip( current.Labels ) )
+            {
+                row.Content = UiText.Format( UiText.FootnoteNumberingRow, label.Path, label.Current, label.Proposed, label.Backlinks );
+            }
+
+            summary.Text = UiText.Format( UiText.FootnoteNumberingSummary, current.Labels.Length, current.Changed );
+            apply.IsEnabled = current.Changed > 0;
+        }
     }
 }

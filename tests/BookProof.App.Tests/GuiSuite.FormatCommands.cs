@@ -12,7 +12,6 @@ internal sealed partial class GuiSuite
             const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Formats</title></head><body><p id='a'>Alpha beta gamma</p><p id='b'>Second paragraph</p></body></html>";
             var studio = OpenRevisionSource( source );
             Execute( studio, "view-design" );
-            Color? RunColor( Func<Run, IBrush?> brush ) => brush( SelectDesignText( studio, "a", "Alpha ".Length, "Alpha beta".Length ).Display.Inlines!.OfType<Run>().Single( run => run.Text == "beta" ) ) is ISolidColorBrush solid ? solid.Color : null;
             SelectDesignText( studio, "a", "Alpha ".Length, "Alpha beta".Length );
             Execute( studio, "text-color:#8b0000" );
             Execute( studio, "highlight:#fff59d" );
@@ -56,6 +55,8 @@ internal sealed partial class GuiSuite
             editor.Select( 0, 0 );
             Execute( studio, "copy" );
             Check( studio.GlobalStatus.Text == UiText.SelectTextToCopyOrCut, "Copy without selected text gave no reason" );
+            return;
+            Color? RunColor( Func<Run, IBrush?> brush ) => brush( SelectDesignText( studio, "a", "Alpha ".Length, "Alpha beta".Length ).Display.Inlines!.OfType<Run>().Single( run => run.Text == "beta" ) ) is ISolidColorBrush solid ? solid.Color : null;
         } );
     }
 }

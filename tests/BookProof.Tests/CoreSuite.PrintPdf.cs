@@ -11,13 +11,7 @@ internal sealed partial class CoreSuite
     {
         var book = await PrintContentsBook( null,
             "<h1 id='prva'>Prva glava</h1><p>Vidi <a href='druga.xhtml#cilj'>drugu glavu</a> i <a href='https://example.com/knjiga'>sajt</a>.</p>",
-            "<h1>Druga glava</h1><p id='cilj'>Ciljni pasus.</p><p><a href='prva.xhtml'>Nazad</a></p>" );
-
-        static PdfPageSource Opened( PrintOutput output ) => PdfPageSource.Open( [ .. output.Pdf ] );
-
-        static string Links( PrintOutput output ) => string.Join( " | ",
-            Enumerable.Range( 0, output.Layout.PageCount )
-            .SelectMany( page => Opened( output ).GetLinks( page ).Select( link => $"{page}>{link.Uri}{link.Destination?.PageIndex}" ) ) );
+            "<h1>Druga glava</h1><p id='cilj'>Ciljni pasus.</p><p><a href='prva.xhtml'>Nazad</a></p>" ).ConfigureAwait(false);
 
         // Issue #461 ("Native typed controls for PDF variants, embedding/subsets ... compression, link/debug options";
         // "report warnings and applied/unsupported settings"; mockup fields pdfFormat, pdfLinks, pdfTagged, pdfCompress,
@@ -25,24 +19,24 @@ internal sealed partial class CoreSuite
         // this version applies, and each one it cannot apply as stated is named instead of being claimed.
         await Test( "The PDF settings of a print profile are read as the format, links and compression this version applies, and each setting it cannot apply is named",
             () =>
-        {
-            Check( PrintPdfSettings.Read( PrintProfileStating() ) is { Format: PrintPdfFormat.Pdf, WritesLinks: true, Compresses: true, NotApplied.IsEmpty: true } && PrintSettingsAreKnown( PrintPdfSettings.SettingKeys ),
-                "An unstated profile does not read the registry's PDF defaults" );
-            Check( PrintPdfSettings.Read( PrintProfileStating( ( "pdfFormat", "pdf-a-2u" ), ( "pdfLinks", false ), ( "debugUncompressed", true ) ) )
-                is { Format: PrintPdfFormat.PdfA2U, WritesLinks: false, Compresses: false, NotApplied.IsEmpty: true },
-                "The stated format, links and compression were not read" );
+            {
+                Check( PrintPdfSettings.Read( PrintProfileStating() ) is { Format: PrintPdfFormat.Pdf, WritesLinks: true, Compresses: true, NotApplied.IsEmpty: true } && PrintSettingsAreKnown( PrintPdfSettings.SettingKeys ),
+                    "An unstated profile does not read the registry's PDF defaults" );
+                Check( PrintPdfSettings.Read( PrintProfileStating( ( "pdfFormat", "pdf-a-2u" ), ( "pdfLinks", false ), ( "debugUncompressed", true ) ) )
+                        is { Format: PrintPdfFormat.PdfA2U, WritesLinks: false, Compresses: false, NotApplied.IsEmpty: true },
+                    "The stated format, links and compression were not read" );
 
-            var unsupported = PrintPdfSettings.Read( PrintProfileStating( ( "pdfFormat", "pdf-ua-1" ),
-                ( "pdfTagged", true ),
-                ( "pdfImageDpi", 150m ),
-                ( "pdfPretty", true ),
-                ( "debugLinks", true ),
-                ( "debugStages", true ),
-                ( "verbose", "trace" ) ) );
-            Check( unsupported.Format == PrintPdfFormat.Pdf && unsupported.NotApplied.SequenceEqual( [ "pdfFormat", "pdfTagged", "pdfImageDpi", "pdfPretty", "debugLinks", "debugStages", "verbose" ] ),
-                "The settings this version cannot apply were not named: " + string.Join( ", ", unsupported.NotApplied ) );
-            return Task.CompletedTask;
-        } );
+                var unsupported = PrintPdfSettings.Read( PrintProfileStating( ( "pdfFormat", "pdf-ua-1" ),
+                    ( "pdfTagged", true ),
+                    ( "pdfImageDpi", 150m ),
+                    ( "pdfPretty", true ),
+                    ( "debugLinks", true ),
+                    ( "debugStages", true ),
+                    ( "verbose", "trace" ) ) );
+                Check( unsupported.Format == PrintPdfFormat.Pdf && unsupported.NotApplied.SequenceEqual( [ "pdfFormat", "pdfTagged", "pdfImageDpi", "pdfPretty", "debugLinks", "debugStages", "verbose" ] ),
+                    "The settings this version cannot apply were not named: " + string.Join( ", ", unsupported.NotApplied ) );
+                return Task.CompletedTask;
+            } ).ConfigureAwait(false);
 
         // Issue #461 ("link/debug options"; "use actual engine capabilities"; "Test PDF structure/text/vector fidelity";
         // "no fake export/print"): the PDF holds the book's links, a link inside the book leading to the page and place of
@@ -50,23 +44,23 @@ internal sealed partial class CoreSuite
         // nothing else; the text of a page is text in the PDF.
         await Test( "The PDF holds the book's links with the page and place of each target, none when links are switched off, and its pages hold their text as text",
             async () =>
-        {
-            var before = ResourceBytes( book );
-            var linked = await PrintOnA6( book, PrintProfileStating() );
-            Check( Links( linked ) == "0>1 | 0>https://example.com/knjiga | 1>0", "The PDF does not hold the book's links with their target pages: " + Links( linked ) );
+            {
+                var before = ResourceBytes( book );
+                var linked = await PrintOnA6( book, PrintProfileStating() ).ConfigureAwait(false);
+                Check( Links( linked ) == "0>1 | 0>https://example.com/knjiga | 1>0", "The PDF does not hold the book's links with their target pages: " + Links( linked ) );
 
-            var target = linked.Layout.Pages[ 1 ].TextRuns.First( run => run.Text.Contains( "Ciljni", StringComparison.Ordinal ) );
-            var destination = Opened( linked ).GetLinks( 0 )[ 0 ].Destination;
-            Check( destination is not null && destination.TopPoints <= target.Bounds.Top + PrintMeasureTolerance && destination.TopPoints > target.Bounds.Top - target.Bounds.Height * 2,
-                $"A link inside the book does not lead to the place of its target: {destination?.TopPoints} for a line at {target.Bounds.Top}" );
+                var target = linked.Layout.Pages[ 1 ].TextRuns.First( run => run.Text.Contains( "Ciljni", StringComparison.Ordinal ) );
+                var destination = Opened( linked ).GetLinks( 0 )[ 0 ].Destination;
+                Check( destination is not null && destination.TopPoints <= target.Bounds.Top + PrintMeasureTolerance && destination.TopPoints > target.Bounds.Top - target.Bounds.Height * 2,
+                    $"A link inside the book does not lead to the place of its target: {destination?.TopPoints} for a line at {target.Bounds.Top}" );
 
-            var unlinked = await PrintOnA6( book, PrintProfileStating( ( "pdfLinks", false ) ) );
-            Check( Links( unlinked ).Length == 0 && PrintPagesText( unlinked.Layout ) == PrintPagesText( linked.Layout ), "Switching links off did not leave them out, or changed the pages" );
+                var unlinked = await PrintOnA6( book, PrintProfileStating( ( "pdfLinks", false ) ) ).ConfigureAwait(false);
+                Check( Links( unlinked ).Length == 0 && PrintPagesText( unlinked.Layout ) == PrintPagesText( linked.Layout ), "Switching links off did not leave them out, or changed the pages" );
 
-            var text = Opened( linked ).GetText( 0 ).Text;
-            Check( text.Contains( "Prva glava", StringComparison.Ordinal ) && text.Contains( "drugu glavu", StringComparison.Ordinal ), "The first page of the PDF does not hold its text as text: " + text );
-            Check( PrintLeftBook( book, before ), "Writing links changed the book" );
-        } );
+                var text = Opened( linked ).GetText( 0 ).Text;
+                Check( text.Contains( "Prva glava", StringComparison.Ordinal ) && text.Contains( "drugu glavu", StringComparison.Ordinal ), "The first page of the PDF does not hold its text as text: " + text );
+                Check( PrintLeftBook( book, before ), "Writing links changed the book" );
+            } ).ConfigureAwait(false);
 
         // Issue #461 ("PDF variants", "compression"; "validate PDF/A conformance rather than label"; "report matches actual
         // engine"): page contents are written uncompressed when compression is off, by either setting; the PDF/A formats
@@ -75,33 +69,41 @@ internal sealed partial class CoreSuite
         // runs here, see docs/RUNNER-NOTES-FABLE.md.
         await Test( "A print writes uncompressed page contents on request and the PDF/A level the profile states, and reports each PDF setting it did not apply",
             async () =>
-        {
-            var compressed = await PrintOnA6( book, PrintProfileStating() );
-            var plain = await PrintOnA6( book, PrintProfileStating( ( "pdfCompress", false ) ) );
-            var debugging = await PrintOnA6( book, PrintProfileStating( ( "debugUncompressed", true ) ) );
-
-            // An uncompressed content stream shows its text operators; a compressed one does not.
-            static bool ShowsOperators( PrintOutput output ) => Encoding.Latin1.GetString( [ .. output.Pdf ] ).Contains( "\nBT\n", StringComparison.Ordinal );
-
-            Check( ShowsOperators( plain ) && !ShowsOperators( compressed ) && plain.Pdf.Length > compressed.Pdf.Length && plain.Pdf.SequenceEqual( debugging.Pdf )
-                && Opened( plain ).GetText( 0 ).Text == Opened( compressed ).GetText( 0 ).Text,
-                $"Compression off did not write plain page contents with the same text: {plain.Pdf.Length} and {compressed.Pdf.Length} bytes" );
-
-            ( string Stated, PdfAConformance Level )[] formats = [ ( "pdf", PdfAConformance.None ), ( "pdf-a-2b", PdfAConformance.PdfA2B ), ( "pdf-a-2u", PdfAConformance.PdfA2U ) ];
-            foreach ( var ( stated, level ) in formats )
             {
-                var output = await PrintOnA6( book, PrintProfileStating( ( "pdfFormat", stated ) ) );
-                Check( Opened( output ).GetConformance().PdfA == level && output.Layout.Findings.IsEmpty && Links( output ) == Links( compressed )
-                    && output.Pdf.SequenceEqual( ( await PrintOnA6( book, PrintProfileStating( ( "pdfFormat", stated ) ) ) ).Pdf ),
-                    $"The format {stated} was not written as {level}, or not the same twice: {Opened( output ).GetConformance().PdfA}" );
-            }
+                var compressed = await PrintOnA6( book, PrintProfileStating() ).ConfigureAwait(false);
+                var plain = await PrintOnA6( book, PrintProfileStating( ( "pdfCompress", false ) ) ).ConfigureAwait(false);
+                var debugging = await PrintOnA6( book, PrintProfileStating( ( "debugUncompressed", true ) ) ).ConfigureAwait(false);
 
-            var accessible = await PrintOnA6( book, PrintProfileStating( ( "pdfFormat", "pdf-ua-1" ), ( "pdfTagged", true ) ) );
-            Check( Opened( accessible ).GetConformance().PdfA == PdfAConformance.None && accessible.Pdf.SequenceEqual( compressed.Pdf )
-                && accessible.Layout.Findings.Select( finding => ( finding.Kind, finding.Message ) ).SequenceEqual( [
-                    ( PrintFindingKind.PdfSettingNotApplied, ErrorText.Format( ErrorText.PrintPdfSettingNotApplied, "pdfFormat" ) ),
-                    ( PrintFindingKind.PdfSettingNotApplied, ErrorText.Format( ErrorText.PrintPdfSettingNotApplied, "pdfTagged" ) ) ] ),
-                "A format that needs tagging was claimed, or not reported: " + string.Join( "; ", accessible.Layout.Findings.Select( finding => finding.Message ) ) );
-        } );
+                Check( ShowsOperators( plain ) && !ShowsOperators( compressed ) && plain.Pdf.Length > compressed.Pdf.Length && plain.Pdf.SequenceEqual( debugging.Pdf )
+                       && Opened( plain ).GetText( 0 ).Text == Opened( compressed ).GetText( 0 ).Text,
+                    $"Compression off did not write plain page contents with the same text: {plain.Pdf.Length} and {compressed.Pdf.Length} bytes" );
+
+                ( string Stated, PdfAConformance Level )[] formats = [ ( "pdf", PdfAConformance.None ), ( "pdf-a-2b", PdfAConformance.PdfA2B ), ( "pdf-a-2u", PdfAConformance.PdfA2U ) ];
+                foreach ( var ( stated, level ) in formats )
+                {
+                    var output = await PrintOnA6( book, PrintProfileStating( ( "pdfFormat", stated ) ) ).ConfigureAwait(false);
+                    Check( Opened( output ).GetConformance().PdfA == level && output.Layout.Findings.IsEmpty && Links( output ) == Links( compressed )
+                           && output.Pdf.SequenceEqual( ( await PrintOnA6( book, PrintProfileStating( ( "pdfFormat", stated ) ) ).ConfigureAwait(false) ).Pdf ),
+                        $"The format {stated} was not written as {level}, or not the same twice: {Opened( output ).GetConformance().PdfA}" );
+                }
+
+                var accessible = await PrintOnA6( book, PrintProfileStating( ( "pdfFormat", "pdf-ua-1" ), ( "pdfTagged", true ) ) ).ConfigureAwait(false);
+                Check( Opened( accessible ).GetConformance().PdfA == PdfAConformance.None && accessible.Pdf.SequenceEqual( compressed.Pdf )
+                    && accessible.Layout.Findings.Select( finding => ( finding.Kind, finding.Message ) ).SequenceEqual( [
+                        ( PrintFindingKind.PdfSettingNotApplied, ErrorText.Format( ErrorText.PrintPdfSettingNotApplied, "pdfFormat" ) ),
+                        ( PrintFindingKind.PdfSettingNotApplied, ErrorText.Format( ErrorText.PrintPdfSettingNotApplied, "pdfTagged" ) ) ] ),
+                    "A format that needs tagging was claimed, or not reported: " + string.Join( "; ", accessible.Layout.Findings.Select( finding => finding.Message ) ) );
+                return;
+
+                // An uncompressed content stream shows its text operators; a compressed one does not.
+                static bool ShowsOperators( PrintOutput output ) => Encoding.Latin1.GetString( [ .. output.Pdf ] ).Contains( "\nBT\n", StringComparison.Ordinal );
+            } ).ConfigureAwait(false);
+        return;
+
+        static PdfPageSource Opened( PrintOutput output ) => PdfPageSource.Open( [ .. output.Pdf ] );
+
+        static string Links( PrintOutput output ) => string.Join( " | ",
+            Enumerable.Range( 0, output.Layout.PageCount )
+                .SelectMany( page => Opened( output ).GetLinks( page ).Select( link => $"{page}>{link.Uri}{link.Destination?.PageIndex}" ) ) );
     }
 }

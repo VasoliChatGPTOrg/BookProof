@@ -375,7 +375,7 @@ internal sealed class PrintPreviewPanel : Border, IDisposable
             problems.Add( PrintProblemText.Of( artifacts.Sheets ) );
         }
 
-        if ( View.Guides && View.Surface == PrintPreviewSurface.Pages && PrintPreviewGuides.ForPage( _profile!, View.Page, artifacts.PageWidthMicrometers, artifacts.PageHeightMicrometers ).BookMarginsMayDiffer )
+        if ( View is { Guides: true, Surface: PrintPreviewSurface.Pages } && PrintPreviewGuides.ForPage( _profile!, View.Page, artifacts.PageWidthMicrometers, artifacts.PageHeightMicrometers ).BookMarginsMayDiffer )
         {
             problems.Add( UiText.PrintPreviewBookMargins );
         }
@@ -410,18 +410,6 @@ internal sealed class PrintPreviewPanel : Border, IDisposable
         };
         var attached = false;
 
-        void ShowThumbnail( Bitmap bitmap )
-        {
-            if ( !attached )
-            {
-                bitmap.Dispose();
-                return;
-            }
-
-            ( image.Source as IDisposable )?.Dispose();
-            image.Source = bitmap;
-        }
-
         row.AttachedToVisualTree += ( _, _ ) =>
         {
             attached = true;
@@ -434,6 +422,18 @@ internal sealed class PrintPreviewPanel : Border, IDisposable
             image.Source = null;
         };
         return row;
+
+        void ShowThumbnail( Bitmap bitmap )
+        {
+            if ( !attached )
+            {
+                bitmap.Dispose();
+                return;
+            }
+
+            ( image.Source as IDisposable )?.Dispose();
+            image.Source = bitmap;
+        }
     }
 
     /// <summary>Renders one unit of the bound PDF on a worker and hands its image over, unless another print is shown by then.</summary>
@@ -442,8 +442,8 @@ internal sealed class PrintPreviewPanel : Border, IDisposable
         var generation = _generation;
         try
         {
-            var png = await _images.GetAsync( unit + 1 );
-            var bitmap = await Task.Run( () => PdfDisplayBitmap.Create( png, false ) );
+            var png = await _images.GetAsync( unit + 1 ).ConfigureAwait(false);
+            var bitmap = await Task.Run( () => PdfDisplayBitmap.Create( png, false ) ).ConfigureAwait(false);
             if ( generation != _generation || _disposed )
             {
                 bitmap.Dispose();

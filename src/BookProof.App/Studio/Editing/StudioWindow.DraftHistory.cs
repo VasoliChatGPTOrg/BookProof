@@ -20,7 +20,7 @@ public sealed partial class StudioWindow
                 return;
             }
             ActivateRenderedSubview( buffer.Side, buffer.Path, renderer );
-            await ExecuteAsync( redo ? "redo" : "undo" );
+            await ExecuteAsync( redo ? "redo" : "undo" ).ConfigureAwait(false);
         } ),
             Avalonia.Interactivity.RoutingStrategies.Tunnel,
             true );
@@ -34,7 +34,6 @@ public sealed partial class StudioWindow
             {
                 Header = id == "undo" ? UiText.UndoDocumentDraftEdit : UiText.RedoDocumentDraftEdit
             };
-            bool Available() => !buffer.ReadOnly && Session.Buffers.Contains( buffer ) && Session.DescribeHistory( buffer, id == "redo" ).CanStep;
             menu.Opening += ( _, _ ) =>
             {
                 item.IsEnabled = Available();
@@ -48,9 +47,11 @@ public sealed partial class StudioWindow
                 if ( !Available() )
                     return;
                 ActivateRenderedSubview( buffer.Side, buffer.Path, renderer );
-                await ExecuteAsync( id );
+                await ExecuteAsync( id ).ConfigureAwait(false);
             } );
             menu.Items.Add( item );
+            continue;
+            bool Available() => !buffer.ReadOnly && Session.Buffers.Contains( buffer ) && Session.DescribeHistory( buffer, id == "redo" ).CanStep;
         }
         menu.Items.Add( new Separator() );
     }
@@ -85,6 +86,14 @@ public sealed partial class StudioWindow
         }
 
         var showCommands = AddDesignContextCommands( menu, () => ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Design ) );
+
+        // The menu carries the action that shows its state, so the state can also be shown without a pointer.
+        menu.Tag = ( Action ) ShowState;
+        menu.Opening += ( _, _ ) => ShowState();
+
+        edit.ContextMenu = menu;
+        return;
+
         void ShowState()
         {
             cut.IsEnabled = !edit.IsReadOnly && edit.SelectionStart != edit.SelectionEnd;
@@ -92,12 +101,6 @@ public sealed partial class StudioWindow
             paste.IsEnabled = !edit.IsReadOnly;
             showCommands();
         }
-
-        // The menu carries the action that shows its state, so the state can also be shown without a pointer.
-        menu.Tag = ( Action ) ShowState;
-        menu.Opening += ( _, _ ) => ShowState();
-
-        edit.ContextMenu = menu;
     }
 
     private async Task UndoOrRedoAsync( bool redo )
@@ -110,7 +113,7 @@ public sealed partial class StudioWindow
             ActiveSourceCompletion?.Close();
             CaptureWorkspaceReading();
             var designFocused = _activeText?.IsKeyboardFocusWithin == true;
-            await Session.StepHistoryAsync( buffer, redo );
+            await Session.StepHistoryAsync( buffer, redo ).ConfigureAwait(false);
 
             if ( !designFocused && State.ViewFor( buffer.Side, buffer.Path ).ActiveSubview == EditorView.Code && Views[ buffer.Side ].Editors.TryGetValue( buffer.Path, out var code ) )
             {
@@ -120,7 +123,7 @@ public sealed partial class StudioWindow
             if ( State.Editor == EditorView.Design || designFocused )
             {
                 _focusRestoredDocument = designFocused;
-                await RefreshLiveAsync( false );
+                await RefreshLiveAsync( false ).ConfigureAwait(false);
             }
             else
             {
@@ -130,9 +133,9 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.Format( UiText.DraftEditSharedCodeDesignHistoryCommittedBookUnchanged, redo ? UiText.Redid : UiText.Undid, buffer.Path );
             return;
         }
-        await Session.StepHistoryAsync( buffer, redo );
+        await Session.StepHistoryAsync( buffer, redo ).ConfigureAwait(false);
 
-        await RefreshLiveAsync();
+        await RefreshLiveAsync().ConfigureAwait(false);
     }
 
     private void UpdateHistoryCommands()

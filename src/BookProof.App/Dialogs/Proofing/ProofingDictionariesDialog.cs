@@ -46,6 +46,7 @@ internal sealed class ProofingDictionariesDialog : StudioDialog
         scope.SelectionChanged += ( _, _ ) => Refresh();
         entries.SelectionChanged += ( _, _ ) => Display();
         Refresh();
+        return;
 
         List<ProofingTerm> Current() => lists[ Math.Max( scope.SelectedIndex, 0 ) ];
 

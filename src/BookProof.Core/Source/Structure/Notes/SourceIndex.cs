@@ -88,7 +88,7 @@ public static partial class SourceIndex
     {
         var start = Math.Min( anchor, active );
         var wrapped = SourceStructure.Wrap( source, anchor, active, HtmlTags.Span ).Text;
-        var span = SourceXml.Read( wrapped, ct ).Single( element => element.Start == start && element.Local == HtmlTags.Span && element.AttributeCount == 0 );
+        var span = SourceXml.Read( wrapped, ct ).Single( element => element.Start == start && element is { Local: HtmlTags.Span, AttributeCount: 0 } );
         var attributes = $" {MarkupAttributes.Id}=\"{id}\" {EpubNamespace} epub:type=\"{TermType}\"";
         var text = wrapped[ .. ( span.OpenEnd - 1 ) ] + attributes + wrapped[ ( span.OpenEnd - 1 ) .. ];
         SourceBuffer.ValidateXhtml( text );
@@ -123,7 +123,7 @@ public static partial class SourceIndex
     private static int Container( string source, CancellationToken ct )
     {
         var ( section, list ) = IndexParts( source, ct );
-        return list?.CloseStart ?? section?.CloseStart ?? SourceXml.Read( source, ct ).Single( element => element.Local == HtmlTags.Body && element.Namespace == XmlNamespaces.Xhtml ).CloseStart;
+        return list?.CloseStart ?? section?.CloseStart ?? SourceXml.Read( source, ct ).Single( element => element is { Local: HtmlTags.Body, Namespace: XmlNamespaces.Xhtml } ).CloseStart;
     }
 
     private static string Insert( string source, int offset, string markup, bool newIndex = false )

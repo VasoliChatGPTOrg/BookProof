@@ -89,7 +89,7 @@ internal sealed class SourceDiagnosticMarkers : IBackgroundRenderer, IDisposable
         using var operation = _work.Begin();
         try
         {
-            var findings = await Task.Run( () => SourceLint.Analyze( input.Request, input.Book, operation.Token ), operation.Token );
+            var findings = await Task.Run( () => SourceLint.Analyze( input.Request, input.Book, operation.Token ), operation.Token ).ConfigureAwait(false);
             if ( _disposed || !operation.IsCurrent || findings.Draft != _editor.Text )
                 return;
             Findings = findings;

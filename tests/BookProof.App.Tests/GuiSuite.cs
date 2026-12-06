@@ -482,15 +482,15 @@ internal sealed partial class GuiSuite : IDisposable
     private static async Task<Book> WithNavigationAsync( Book book, string navigation )
     {
         book.Resources[ "nav.xhtml" ] = [ .. System.Text.Encoding.UTF8.GetBytes( navigation ) ];
-        return await Book.LoadBytesAsync( book.Name, await book.ExportBytesAsync() );
+        return await Book.LoadBytesAsync( book.Name, await book.ExportBytesAsync().ConfigureAwait(false) ).ConfigureAwait(false);
     }
 
     Book NavigationBook() => Task.Run( async () =>
     {
-        var book = await Book.LoadAsync( Path.Combine( _repositoryRoot, "samples/revision.epub" ) );
+        var book = await Book.LoadAsync( Path.Combine( _repositoryRoot, "samples/revision.epub" ) ).ConfigureAwait(false);
         var paragraphs = string.Join( "\n", Enumerable.Range( 0, 45 ).Select( i => $"<p>Paragraph {i}: Enough text to place the target beyond the initial viewport.</p>" ) );
         AddSpineDocument( book, "second", "second.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Navigation</title></head><body>\n<h1 id='start'>Shared title</h1>\n" + paragraphs + "\n<h2 id='target-heading'>Shared title</h2>\n<p id='target-paragraph'>Target <span id='inline-anchor'>inline anchor</span>.</p></body></html>" );
-        return await WithNavigationAsync( book, "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Contents</title></head><body><h1 id='toc-heading'>Contents</h1><nav id='contents'><ol><li><a href='second.xhtml#target-heading'>Second chapter</a></li></ol></nav></body></html>" );
+        return await WithNavigationAsync( book, "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Contents</title></head><body><h1 id='toc-heading'>Contents</h1><nav id='contents'><ol><li><a href='second.xhtml#target-heading'>Second chapter</a></li></ol></nav></body></html>" ).ConfigureAwait(false);
     } ).GetAwaiter().GetResult();
 
     static void PumpPosition( StudioWindow studio )

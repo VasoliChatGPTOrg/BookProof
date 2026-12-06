@@ -168,7 +168,7 @@ public static partial class Inspector
             }
 
             InspectLinks( doc, e, location );
-            if ( includeInventory && e.LocalName.Length == 2 && e.LocalName[ 0 ] == 'h' && char.IsDigit( e.LocalName[ 1 ] ) )
+            if ( includeInventory && e.LocalName is ['h', _] && char.IsDigit( e.LocalName[ 1 ] ) )
             {
                 _rows.Add( new InspectionRow( "Structure", e.LocalName, Clip( e.TextContent ), location, Detail: e.OuterHtml ) );
             }

@@ -129,7 +129,7 @@ public static partial class BookBookmarks
     internal static List<BookBookmark> Restore( IEnumerable<BookBookmark>? bookmarks ) =>
         bookmarks?
             .Where( bookmark => !string.IsNullOrWhiteSpace( bookmark.Id ) && Enum.IsDefined( bookmark.Side ) &&
-                !string.IsNullOrWhiteSpace( bookmark.Path ) && bookmark.Offset >= 0 && bookmark.Length >= 0 )
+                                !string.IsNullOrWhiteSpace( bookmark.Path ) && bookmark is { Offset: >= 0, Length: >= 0 } )
                 .Select( bookmark => bookmark with
                 {
                     Label = Label( bookmark.Label, bookmark.Excerpt, bookmark.Path )

@@ -10,7 +10,7 @@ internal sealed partial class GuiSuite
             using var map = new NavigationMap( NavigationInput.Capture( NavigationBook(), [] ), NavigationInput.Capture( NavigationBook(), [] ) );
             var location = new DocumentLocation( BookSide.Original, "second.xhtml", "target-paragraph" );
             var all = SyncPlanner.Plan( map, SyncPanes.Original, SyncPanes.All, location, 1, new PageMapping(), 0 );
-            Check( all.Targets is [ { Location: { Side: BookSide.Revision, Path: "second.xhtml" } } ] && all.PdfPage is null && all.Messages.Count == 1 );
+            Check( all is { Targets: [ { Location: { Side: BookSide.Revision, Path: "second.xhtml" } } ], PdfPage: null, Messages.Count: 1 } );
             var books = SyncPlanner.Plan( map, SyncPanes.Original, SyncPanes.Original | SyncPanes.Revision, location, 1, new PageMapping(), 0 );
             Check( books.Targets.Count == 1 && books.PdfPage is null && books.Messages.Count == 0 );
             var excluded = SyncPlanner.Plan( map, SyncPanes.Original, SyncPanes.Original | SyncPanes.Pdf, location, 1, new PageMapping(), 0 );
@@ -81,7 +81,7 @@ internal sealed partial class GuiSuite
             Pump( studio.SaveProjectToAsync( path ) );
             var restored = OpenStudio();
             Pump( restored.LoadProjectLiveAsync( path ) );
-            Check( restored.State.EffectiveSyncMode == SynchronizationMode.Manual && restored.State.EffectiveSyncGroup == SyncPanes.Books );
+            Check( restored.State is { EffectiveSyncMode: SynchronizationMode.Manual, EffectiveSyncGroup: SyncPanes.Books } );
             restored.CloseTestSession();
             studio.CloseTestSession();
         } );
@@ -333,7 +333,7 @@ internal sealed partial class GuiSuite
             var caret = editor.CaretOffset;
             Execute( studio, "next" );
             Pump( studio.SelectedChangeTask );
-            Check( buffer.Draft == draft && buffer.Modified && editor.CaretOffset == caret && editor.SelectionLength == 4 && editor.IsKeyboardFocusWithin );
+            Check( buffer.Draft == draft && buffer.Modified && editor.CaretOffset == caret && editor is { SelectionLength: 4, IsKeyboardFocusWithin: true } );
             Check( studio.GlobalStatus.Text!.Contains( "drafts retained" ) && Find<TextBlock>( studio, "StudioSelectedChangeDetails" ).Text!.Contains( "revision drafts not located" ) );
             buffer.Discard();
             Execute( studio, "compare-notes" );
@@ -361,7 +361,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Pump( studio.SelectedChangeTask );
             Check( studio.Views[ BookSide.Original ].Editors.TryGetValue( "second.xhtml", out var original ) && original.IsReadOnly, studio.GlobalStatus.Text! );
-            Check( studio.Views[ BookSide.Revision ].Editors.TryGetValue( "second.xhtml", out var revision ) && revision.IsKeyboardFocusWithin && revision.SelectedText == "twenty", studio.GlobalStatus.Text! );
+            Check( studio.Views[ BookSide.Revision ].Editors.TryGetValue( "second.xhtml", out var revision ) && revision is { IsKeyboardFocusWithin: true, SelectedText: "twenty" }, studio.GlobalStatus.Text! );
             Check( studio.DocumentTabs.SelectedItem is TabItem { Tag: BookSide.Revision } && studio.State.ActivePath == "second.xhtml" );
             Check( studio.StyleSelection is { Side: BookSide.Revision, Path: "second.xhtml" } && Find<TextBlock>( studio, "StudioParagraphTag" ).Text == "p" );
         } );
@@ -369,12 +369,6 @@ internal sealed partial class GuiSuite
         Test( "Selected change locates external notes in both scopes without changing the visible scope",
             () =>
         {
-            Book ExternalNote( string text ) => Task.Run( async () =>
-            {
-                var book = NavigationBook();
-                await book.ReplaceDocumentSourceAsync( "nav.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Notes</title></head><body><aside id='outside' epub:type='footnote'><p>" + text + " note.</p></aside></body></html>" );
-                return book;
-            } ).GetAwaiter().GetResult();
             var studio = OpenBooks( ExternalNote( "Original" ), ExternalNote( "Revised" ) );
             Execute( studio, "compare-notes" );
             var bytes = studio.Session.Project.Before!.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
@@ -427,6 +421,14 @@ internal sealed partial class GuiSuite
             Pump( studio.SelectedChangeTask );
             Check( invalid.Draft == "<html" && studio.State.ViewFor( BookSide.Revision, "nav.xhtml" ).Position == before && studio.GlobalStatus.Text!.Contains( "Revision drafts retained" ) );
             Check( bytes.All( r => studio.Session.Project.Before.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
+            return;
+
+            Book ExternalNote( string text ) => Task.Run( async () =>
+            {
+                var book = NavigationBook();
+                await book.ReplaceDocumentSourceAsync( "nav.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Notes</title></head><body><aside id='outside' epub:type='footnote'><p>" + text + " note.</p></aside></body></html>" ).ConfigureAwait(false);
+                return book;
+            } ).GetAwaiter().GetResult();
         } );
 
         Test( "Previous Next change shortcuts cross files and scopes respect filters and never edit Code",
@@ -493,12 +495,12 @@ internal sealed partial class GuiSuite
             var flow = cell.GetVisualAncestors().OfType<DocumentFlowPanel>().First();
             var display = cell.Children.OfType<SelectableTextBlock>().Single();
             Check( flow.SelectedElementBlock == cell && code.IsKeyboardFocusWithin );
-            Check( display.SelectionStart == 20 && display.SelectionEnd == 7 && studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Selection?.Direction == SelectionDirection.Backward );
+            Check( display is { SelectionStart: 20, SelectionEnd: 7 } && studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Selection?.Direction == SelectionDirection.Backward );
             Check( Find<TextBlock>( studio, "StudioParagraphStructure" ).Text!.Contains( "span" ) && Find<TextBlock>( studio, "StudioParagraphStructure" ).Text!.Contains( "inline-anchor" ) );
             code.Select( start + 3, 0 );
             code.CaretOffset = start + 3;
             Dispatcher.UIThread.RunJobs();
-            Check( display.SelectionStart == 7 && display.SelectionEnd == 20 && studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Selection?.Direction == SelectionDirection.None );
+            Check( display is { SelectionStart: 7, SelectionEnd: 20 } && studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Selection?.Direction == SelectionDirection.None );
             var edit = cell.Children.OfType<TextBox>().Single();
             display.IsVisible = false;
             edit.IsVisible = true;
@@ -518,7 +520,7 @@ internal sealed partial class GuiSuite
             Check( studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Selection?.Direction == SelectionDirection.Backward && Find<TextBlock>( studio, "StudioParagraphTag" ).Text == "p" );
             Check( !studio.Session.HasDrafts && studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).ActiveSubview == EditorView.Design );
             Execute( studio, "view-design" );
-            var designOnly = studio.EditorHost.GetVisualDescendants().OfType<TextBox>().Single( t => t.IsVisible && t.Text == "Target inline anchor." );
+            var designOnly = studio.EditorHost.GetVisualDescendants().OfType<TextBox>().Single( t => t is { IsVisible: true, Text: "Target inline anchor." } );
             designOnly.SelectionStart = designOnly.SelectionEnd = designOnly.CaretIndex = 10;
             Dispatcher.UIThread.RunJobs();
             Check( !studio.Views.Editors.Any() && Find<TextBlock>( studio, "StudioParagraphStructure" ).Text!.Contains( "inline-anchor" ) );
@@ -537,7 +539,7 @@ internal sealed partial class GuiSuite
             code.CaretOffset = code.Text.IndexOf( "Draft target", StringComparison.Ordinal ) + 2;
             Settle( studio );
             var target = studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( c => c.Tag is DocumentLocation { Side: BookSide.Revision, ElementId: "target-paragraph" } );
-            Check( target.GetVisualAncestors().OfType<DocumentFlowPanel>().First().SelectedElementBlock == target && code.IsKeyboardFocusWithin && buffer.Modified && buffer.Error is null );
+            Check( target.GetVisualAncestors().OfType<DocumentFlowPanel>().First().SelectedElementBlock == target && code.IsKeyboardFocusWithin && buffer is { Modified: true, Error: null } );
             Check( !studio.Session.Project.After!.GetDocumentSource( "second.xhtml" ).Contains( "Draft target" ) );
             code.Text = "<html";
             code.CaretOffset = 2;
@@ -547,7 +549,7 @@ internal sealed partial class GuiSuite
             preview.SelectionStart = 0;
             preview.SelectionEnd = 4;
             Dispatcher.UIThread.RunJobs();
-            Check( buffer.Draft == "<html" && buffer.Error is not null && code.Text == "<html" && code.CaretOffset == caret );
+            Check( buffer is { Draft: "<html", Error: not null } && code.Text == "<html" && code.CaretOffset == caret );
         } );
         Test( "Linked element selection supports a read-only original without changing either book",
             () =>
@@ -567,7 +569,7 @@ internal sealed partial class GuiSuite
             display.SelectionStart = 7;
             display.SelectionEnd = 20;
             Dispatcher.UIThread.RunJobs();
-            Check( code.SelectedText == "inline anchor" && code.IsReadOnly );
+            Check( code is { SelectedText: "inline anchor", IsReadOnly: true } );
             Check( !studio.Session.HasDrafts && before.All( p => studio.Session.Project.Before.Resources[ p.Key ].SequenceEqual( p.Value ) ) );
         } );
 
@@ -659,7 +661,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "view-split" );
             var code = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
             code.TextArea.Focus();
-            Check( studio.State.Editor == EditorView.Split && studio.State.ActivePath == "second.xhtml",
+            Check( studio.State is { Editor: EditorView.Split, ActivePath: "second.xhtml" },
                 $"Actual {studio.State.Editor}/{studio.State.ActivePath}; focus={code.IsKeyboardFocusWithin}; document={studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Editor}" );
             var outer = code.GetVisualAncestors().OfType<ScrollViewer>().First( s => s.Content is StackPanel );
             var block = studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( c => c.Tag is DocumentLocation { ElementId: "target-paragraph" } );

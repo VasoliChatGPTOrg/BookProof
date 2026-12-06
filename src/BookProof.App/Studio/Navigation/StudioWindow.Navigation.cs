@@ -45,7 +45,7 @@ public sealed partial class StudioWindow
             view.Selection = new( target, target );
             view.SelectionStart = view.SelectionEnd = offset;
         }
-        await RefreshLiveAsync( false );
+        await RefreshLiveAsync( false ).ConfigureAwait(false);
         if ( location.SourceOffset is not null || location.ElementId is not null )
         {
             NavigateToBookLocation( location, buffer );

@@ -57,8 +57,7 @@ public sealed record ProofingExclusion( string Path, int Start, int Length, stri
     }
 
     internal static List<ProofingExclusion> Restore( IEnumerable<ProofingExclusion>? saved ) =>
-        saved?.Where( entry => !string.IsNullOrWhiteSpace( entry.Path ) && entry.Start >= 0 && entry.Length > 0 &&
-            entry.Fingerprint is { Length: FingerprintLength } ).Distinct().ToList() ?? [];
+        saved?.Where( entry => !string.IsNullOrWhiteSpace( entry.Path ) && entry is { Start: >= 0, Length: > 0, Fingerprint.Length: FingerprintLength } ).Distinct().ToList() ?? [];
 
     private static string FingerprintOf( string source, int start, int length )
     {

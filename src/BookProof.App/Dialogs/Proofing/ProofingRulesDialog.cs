@@ -23,6 +23,7 @@ internal sealed class ProofingRulesDialog : StudioDialog
             fields );
         language.SelectionChanged += ( _, _ ) => Refresh();
         Refresh();
+        return;
 
         void Refresh()
         {
@@ -34,6 +35,7 @@ internal sealed class ProofingRulesDialog : StudioDialog
             Add( ProofingRuleKind.OcrRepetition, UiText.PossibleOcrRepetition );
             rules.Children.Add( StudioControls.Text( UiText.TypographyGroup ) );
             Add( ProofingRuleKind.PresentationLigature, UiText.ProofingLigatureRule );
+            return;
 
             void Add( ProofingRuleKind kind, string label )
             {

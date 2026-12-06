@@ -224,6 +224,11 @@ internal class StudioDialog : Window
             ColumnDefinitions = new( "*,*" ),
             Classes = { "studio-dialog-pair" }
         };
+
+        row.Children.Add( Label( left, leftControl ) );
+        StudioControls.Place( row, Label( right, rightControl ), 0, 1 );
+        return row;
+
         Control Label( string text, Control field )
         {
             StudioControls.NameField( field, text );
@@ -240,9 +245,5 @@ internal class StudioDialog : Window
                 }
             };
         }
-
-        row.Children.Add( Label( left, leftControl ) );
-        StudioControls.Place( row, Label( right, rightControl ), 0, 1 );
-        return row;
     }
 }

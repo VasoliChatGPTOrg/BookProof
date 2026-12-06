@@ -41,6 +41,10 @@ public sealed partial class StudioWindow
             tiles.Children.Add( button );
         }
 
+        flyout.Opening += ( _, _ ) => ShowChosen();
+        ShowChosen();
+        return ChoiceTrigger( UiText.ApplicationTheme, flyout, () => UiText.Caption( StudioAppearance.Current ) );
+
         void ShowChosen()
         {
             foreach ( var ( preference, tile, mark ) in marks )
@@ -50,24 +54,11 @@ public sealed partial class StudioWindow
                 tile.Classes.Set( "selected", chosen );
             }
         }
-        flyout.Opening += ( _, _ ) => ShowChosen();
-        ShowChosen();
-        return ChoiceTrigger( UiText.ApplicationTheme, flyout, () => UiText.Caption( StudioAppearance.Current ) );
     }
 
     /// <summary>A miniature of the workspace in the palette of the theme scope it is placed in.</summary>
     private static Border ThemeMiniature()
     {
-        static Border Part( string brush, string kind )
-        {
-            var part = new Border
-            {
-                Classes = { "studio-theme-miniature-" + kind }
-            };
-            part.Bind( Border.BackgroundProperty, part.GetResourceObservable( brush ) );
-            return part;
-        }
-
         var body = new Grid
         {
             ColumnDefinitions = new( "Auto,*" ),
@@ -91,6 +82,16 @@ public sealed partial class StudioWindow
         window.Bind( Border.BackgroundProperty, window.GetResourceObservable( "Studio.Canvas" ) );
         window.Bind( Border.BorderBrushProperty, window.GetResourceObservable( "Studio.Border" ) );
         return window;
+
+        static Border Part( string brush, string kind )
+        {
+            var part = new Border
+            {
+                Classes = { "studio-theme-miniature-" + kind }
+            };
+            part.Bind( Border.BackgroundProperty, part.GetResourceObservable( brush ) );
+            return part;
+        }
     }
 
     private Button ReadingGallery()
@@ -185,9 +186,9 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "reading-settings",
             async () =>
         {
-            if ( await Dialogs.ReadingAsync( this, _runtime.Reading.Current, State.PresentationFor( State.ActiveSide ) ) is { } choice )
+            if ( await Dialogs.ReadingAsync( this, _runtime.Reading.Current, State.PresentationFor( State.ActiveSide ) ).ConfigureAwait(false) is { } choice )
             {
-                await ChooseReadingAsync( choice );
+                await ChooseReadingAsync( choice ).ConfigureAwait(false);
             }
         } );
     }
@@ -195,7 +196,7 @@ public sealed partial class StudioWindow
     private async Task ChooseReadingAsync( ReadingPreferences reading )
     {
         _runtime.Reading.Choose( reading );
-        await RefreshLiveAsync();
+        await RefreshLiveAsync().ConfigureAwait(false);
     }
 
     private void RegisterColorCommands()
@@ -205,9 +206,9 @@ public sealed partial class StudioWindow
             async id =>
         {
             var target = CaptureContentSelection();
-            if ( await Dialogs.ColorAsync( this ) is { } color && CurrentContentSelection( target ) )
+            if ( await Dialogs.ColorAsync( this ).ConfigureAwait(false) is { } color && CurrentContentSelection( target ) )
             {
-                await ApplyCharacterStyleAsync( id, id == "custom-highlight" ? CssProperties.BackgroundColor : CssProperties.Color, color );
+                await ApplyCharacterStyleAsync( id, id == "custom-highlight" ? CssProperties.BackgroundColor : CssProperties.Color, color ).ConfigureAwait(false);
             }
         },
             _ => InlineFormattingUnavailable() );

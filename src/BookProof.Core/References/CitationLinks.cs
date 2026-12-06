@@ -28,7 +28,7 @@ public static partial class CitationLinks
     public static CitationLinkTarget Describe( Book revision, string path, string source, int anchor, int active, CancellationToken ct = default )
     {
         var ( start, end ) = ( Math.Min( anchor, active ), Math.Max( anchor, active ) );
-        var elements = SourceXml.Read( source, ct ).Where( element => element.InBody && !element.Empty ).ToArray();
+        var elements = SourceXml.Read( source, ct ).Where( element => element is { InBody: true, Empty: false } ).ToArray();
         if ( start < 0 || end > source.Length || elements.Any( element => InsideTag( element, start ) || InsideTag( element, end ) ) )
         {
             throw new InvalidDataException( ErrorText.SelectExistingCitationText );

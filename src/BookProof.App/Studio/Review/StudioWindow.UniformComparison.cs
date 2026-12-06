@@ -14,7 +14,7 @@ public sealed partial class StudioWindow
     private IReadOnlyList<( ReadingBlock Original, ReadingBlock Revision )>? _uniformPairs;
 
     private UniformComparison? ActiveUniformComparison =>
-        State.Mode == WorkMode.Compare && State.UniformComparison.Enabled && ComparisonContentUnavailable() is null
+        State is { Mode: WorkMode.Compare, UniformComparison.Enabled: true } && ComparisonContentUnavailable() is null
             ? State.UniformComparison : null;
 
     private double? UniformZoomFor( BookSide side, string path ) =>
@@ -87,7 +87,7 @@ public sealed partial class StudioWindow
 
     private Task LoadUniformMatchesAsync( Comparison comparison ) => _uniformMatchWork.RunAsync( async work =>
     {
-        var pairs = await Task.Run( () => ReadingBlockMatches.Find( comparison, work.Token ), work.Token );
+        var pairs = await Task.Run( () => ReadingBlockMatches.Find( comparison, work.Token ), work.Token ).ConfigureAwait(false);
         if ( work.IsCurrent && !_closed && ReferenceEquals( comparison, LiveComparison ) )
         {
             _uniformPairs = pairs;
@@ -120,10 +120,10 @@ public sealed partial class StudioWindow
     {
         var state = State;
         var dialog = new UniformComparisonDialog( state.UniformComparison );
-        var settings = await dialog.ShowDialog<UniformComparison?>( this );
+        var settings = await dialog.ShowDialog<UniformComparison?>( this ).ConfigureAwait(false);
         if ( settings is not null && !_closed && ReferenceEquals( state, State ) )
         {
-            await ChangeUniformComparisonAsync( settings );
+            await ChangeUniformComparisonAsync( settings ).ConfigureAwait(false);
         }
     }
 
@@ -137,6 +137,6 @@ public sealed partial class StudioWindow
         {
             ResetUniformMatches();
         }
-        await RefreshLiveAsync( false );
+        await RefreshLiveAsync( false ).ConfigureAwait(false);
     }
 }

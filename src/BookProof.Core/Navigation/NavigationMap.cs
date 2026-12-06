@@ -178,7 +178,7 @@ public sealed partial class NavigationMap : IDisposable
             return null;
         if ( target.FirstOrDefault() is { } marker && Semantics.IsPage( marker ) )
             return source.Projection.Pages.FirstOrDefault( p => p.Key == location.Path + "#" + marker.Id )?.Position;
-        var element = target.FirstOrDefault() ?? ( location.BlockIndex is { } index && index >= 0 && index < model.Blocks.Count ? model.Blocks[ index ] : null );
+        var element = target.FirstOrDefault() ?? ( location.BlockIndex is { } index and >= 0 && index < model.Blocks.Count ? model.Blocks[ index ] : null );
         if ( element is null && location.SourceOffset is { } raw )
         {
             var semantic = model.LocationAtSource( location.Side, location.Path, raw );
@@ -398,8 +398,6 @@ public sealed partial class NavigationMap : IDisposable
         var runs = comparison.Matches;
         lo = 0;
         hi = runs.Count;
-        int Start( TokenMatchRun run ) => from == BookSide.Original ? run.BeforeIndex : run.AfterIndex;
-        int TargetStart( TokenMatchRun run ) => from == BookSide.Original ? run.AfterIndex : run.BeforeIndex;
         while ( lo < hi )
         {
             var mid = ( lo + hi ) / 2;
@@ -427,6 +425,8 @@ public sealed partial class NavigationMap : IDisposable
         if ( beforeToken is not null && ( afterToken is null || offset - beforeToken.End <= afterToken.Start - offset ) )
             return ( target.Tokens[ TargetStart( before! ) + before!.Count - 1 ].End, true );
         return after is null ? null : ( target.Tokens[ TargetStart( after ) ].Start, true );
+        int Start( TokenMatchRun run ) => from == BookSide.Original ? run.BeforeIndex : run.AfterIndex;
+        int TargetStart( TokenMatchRun run ) => from == BookSide.Original ? run.AfterIndex : run.BeforeIndex;
     }
 
     public void Dispose()

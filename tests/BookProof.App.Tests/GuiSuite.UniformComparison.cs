@@ -22,7 +22,7 @@ internal sealed partial class GuiSuite
             Settle( studio );
             var zoom = studio.State.PdfView.Zoom;
             Execute( studio, UniformToggle );
-            Check( studio.State.ThreeWay && studio.State.PdfFocused && studio.LivePdfCount > 0 );
+            Check( studio is { State: { ThreeWay: true, PdfFocused: true }, LivePdfCount: > 0 } );
             Check( studio.State.PdfView.Zoom == zoom && zoom == 1.3 && studio.State.UniformComparison.Zoom == DocumentViewState.DefaultZoom );
         } );
     }
@@ -84,6 +84,7 @@ internal sealed partial class GuiSuite
         Execute( studio, UniformToggle );
         Check( Flow( BookSide.Revision ).ComparisonAlignment is null && buffer.Draft == draft );
         studio.CloseTestSession();
+        return;
 
         static string Xhtml( string body ) => "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Alignment</title></head><body>" + body + "</body></html>";
 
@@ -177,18 +178,19 @@ internal sealed partial class GuiSuite
         Check( toggle.IsChecked == false && Block( BookSide.Original, "reading" ).FontSize != Block( BookSide.Revision, "reading" ).FontSize );
         var restored = OpenStudio();
         Pump( restored.LoadProjectLiveAsync( projectPath ) );
-        Check( restored.State.UniformComparison.Enabled && restored.State.UniformComparison.PointSize == 17 && restored.State.UniformComparison.ColumnWidth == 280 );
+        Check( restored.State.UniformComparison is { Enabled: true, PointSize: 17, ColumnWidth: 280 } );
         Check( restored.State.UniformComparison.Zoom == 1.25 && restored.Session.Project.After!.GetDocumentSource( path ) == second );
         var reading = DesignParagraphWithId( restored, "reading" );
         reading.OpenEditor( 1, 1 );
         var editor = ( DesignParagraphTextBox ) reading.Editor;
-        Check( editor.IsKeyboardFocusWithin && editor.CaretIndex == 1 && editor.InlineStyles.All( span => span.Weight is null && span.Slant is null ) );
+        Check( editor is { IsKeyboardFocusWithin: true, CaretIndex: 1 } && editor.InlineStyles.All( span => span.Weight is null && span.Slant is null ) );
         restored.KeyTextInput( "x" );
         var edited = restored.Session.Open( BookSide.Revision, path );
         WaitForUi( () => edited.Draft.Contains( "Čxitanje", StringComparison.Ordinal ) );
         Check( edited.Draft.Contains( "font-size:90%", StringComparison.Ordinal ) && restored.Session.Open( BookSide.Original, path ).Draft == first );
         studio.CloseTestSession();
         restored.CloseTestSession();
+        return;
 
         SelectableTextBlock Block( BookSide side, string id ) => studio.Views[ side ].DesignScroll!.GetVisualDescendants().OfType<SelectableTextBlock>()
             .Single( block => block.Tag is DocumentLocation location && location.ElementId == id );

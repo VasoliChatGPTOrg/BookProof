@@ -36,6 +36,7 @@ internal sealed partial class GuiSuite
         Execute( studio, "undo" );
         CheckTwoChapterSources( studio, first, second );
         studio.CloseTestSession();
+        return;
 
         static string Expected( string source, string action ) => action == UiText.Cancel ? source : source.Replace( "class=''", "", StringComparison.Ordinal );
     }
@@ -53,7 +54,7 @@ internal sealed partial class GuiSuite
         Find<NumericUpDown>( options, "SourceFormatIndentation" ).Value = 3;
         var firstPreview = OpenSourceTransformPreview( studio, options, configuring );
         InvokeTextDialogButton( firstPreview, UiText.Cancel, configuring );
-        Check( buffer.Draft == source && !buffer.CanUndo );
+        Check( buffer is { Draft: source, CanUndo: false } );
 
         var ( preview, formatting ) = OpenTextDialog<ScopedSourcePreviewDialog>( studio, "format-source" );
         InvokeTextDialogButton( preview, UiText.Apply, formatting );

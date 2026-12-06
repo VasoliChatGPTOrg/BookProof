@@ -38,8 +38,8 @@ public sealed partial class StudioWindow
         var language = book.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value;
         LiveProofingTask = _liveProofing.RunAsync( async work =>
         {
-            await Task.Delay( Options.Timing.DraftPreviewMilliseconds, work.Token );
-            var scanned = await Task.Run( () => Inspect( work.Token ), work.Token );
+            await Task.Delay( Options.Timing.DraftPreviewMilliseconds, work.Token ).ConfigureAwait(false);
+            var scanned = await Task.Run( () => Inspect( work.Token ), work.Token ).ConfigureAwait(false);
             if ( work.IsCurrent && !_closed && State.Proofing.Live && ReferenceEquals( session, Session ) && session.ChangeVersion == version &&
                 OwnsSource( snapshot ) && snapshot.DraftUnchanged && State.ActivePath == buffer.Path &&
                 State.OpenDocumentPathsFor( BookSide.Revision, book ).Contains( buffer.Path ) )
@@ -49,6 +49,7 @@ public sealed partial class StudioWindow
                 SetProofingResults( request, settings, scanned.Findings, live: true, providers: scanned.Providers );
             }
         } );
+        return;
 
         ( ScopedProofingSource Source, ProofingDiagnostic[] Findings, ProofingProviders Providers ) Inspect( CancellationToken ct )
         {

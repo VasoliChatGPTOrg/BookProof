@@ -26,6 +26,7 @@ internal sealed class ProofingTermDialog : StudioDialog
         term.WhenTextChanges( Validate );
         language.WhenTextChanges( Validate );
         Validate();
+        return;
 
         void Validate()
         {

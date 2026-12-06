@@ -51,8 +51,8 @@ internal sealed partial class GuiSuite
         InvokeTextDialogButton( stale, UiText.Apply, editing );
         Check( second.GlobalStatus.Text?.Contains( UiText.PersonalDictionaryChanged, StringComparison.Ordinal ) == true );
         Check( File.ReadAllText( settings ).Contains( "livre", StringComparison.Ordinal ) && second.State.ProjectDictionary.Count == 0 );
-        Check( buffer.Draft == draft && buffer.Error is not null && second.Session.ChangeVersion == version &&
-            second.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
+        Check( buffer is { Draft: draft, Error: not null } && second.Session.ChangeVersion == version &&
+               second.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
         second.CloseTestSession();
     }
 

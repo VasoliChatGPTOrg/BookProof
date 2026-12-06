@@ -45,12 +45,6 @@ internal sealed class SourceTableDialog : StudioDialog
         }, _caption
             }
         };
-        void ShowFields()
-        {
-            var operation = ( _operation.SelectedItem as TableAction )?.Operation;
-            size.IsVisible = _headers.IsVisible = operation == TableOperation.Insert;
-            caption.IsVisible = operation is TableOperation.Insert or TableOperation.Caption;
-        }
         _operation.SelectionChanged += ( _, _ ) => ShowFields();
         var apply = new Button
         {
@@ -67,6 +61,14 @@ internal sealed class SourceTableDialog : StudioDialog
             apply,
             FormFields( _operation, size, _headers, caption, _status ) );
         ShowFields();
+        return;
+
+        void ShowFields()
+        {
+            var operation = ( _operation.SelectedItem as TableAction )?.Operation;
+            size.IsVisible = _headers.IsVisible = operation == TableOperation.Insert;
+            caption.IsVisible = operation is TableOperation.Insert or TableOperation.Caption;
+        }
     }
 
     private void Apply()

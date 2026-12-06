@@ -27,8 +27,6 @@ internal sealed partial class GuiSuite
             () =>
         {
             var serbian = CultureInfo.GetCultureInfo( InterfaceLanguageSetting.SerbianLatinTag );
-            string Home( StudioWindow window ) => ( string ) window.Ribbon.Items.OfType<TabItem>().Single( item => item.Tag is StudioRibbonTab.Home ).Header!;
-            string OceanPalette( StudioWindow window ) => OfferedPalettes( window ).Single( choice => choice.Value == nameof( UiText.BookPaletteOcean ) ).Caption;
             WithInterfaceLanguageRestored( () =>
             {
                 var studio = OpenStudio();
@@ -62,6 +60,9 @@ internal sealed partial class GuiSuite
                 Check( OceanPalette( english ) == englishOcean, $"The preset palette caption stayed in Serbian: {OceanPalette( english )}" );
                 english.CloseTestSession();
             } );
+            return;
+            string Home( StudioWindow window ) => ( string ) window.Ribbon.Items.OfType<TabItem>().Single( item => item.Tag is StudioRibbonTab.Home ).Header!;
+            string OceanPalette( StudioWindow window ) => OfferedPalettes( window ).Single( choice => choice.Value == nameof( UiText.BookPaletteOcean ) ).Caption;
         } );
 
         Test( "The interface language is saved per user and applies English or Serbian text at the next start without changing the book language or bytes",

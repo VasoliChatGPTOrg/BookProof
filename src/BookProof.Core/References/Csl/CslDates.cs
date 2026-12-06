@@ -19,7 +19,7 @@ internal sealed class CslDates
 
     private static readonly string[] PartOrder = [ YearPart, MonthPart, DayPart ];
 
-    internal CslResult Render( CslEvaluator evaluator, CslElement element, CslScope scope )
+    internal static CslResult Render( CslEvaluator evaluator, CslElement element, CslScope scope )
     {
         if ( element[ "variable" ] is not { } variable || scope.Suppressed.Contains( variable ) ||
             !scope.Item.Dates.TryGetValue( variable, out var date ) || date.IsEmpty )
@@ -84,7 +84,6 @@ internal sealed class CslDates
     private static List<CslSegment> Range( CslEvaluator evaluator, List<CslElement> parts, string? delimiter, CslDatePoint start, CslDatePoint end, CslScope scope )
     {
         var largest = start.Year != end.Year ? 0 : start.Month != end.Month ? 1 : 2;
-        bool Differs( CslElement part ) => Array.IndexOf( PartOrder, part[ "name" ] ) >= largest;
         var differing = parts
             .Select( ( part, index ) => ( part, index ) )
             .Where( entry => Differs( entry.part ) )
@@ -105,6 +104,7 @@ internal sealed class CslDates
         var before = Point( evaluator, parts.GetRange( 0, differing[ 0 ] ), delimiter, start, scope, false, false );
         var after = Point( evaluator, parts.GetRange( differing[ ^ 1 ] + 1, parts.Count - differing[ ^ 1 ] - 1 ), delimiter, start, scope, false, false );
         return CslOutput.Join( [ before, range, after ], delimiter );
+        bool Differs( CslElement part ) => Array.IndexOf( PartOrder, part[ "name" ] ) >= largest;
     }
 
     private static List<CslSegment> Part( CslEvaluator evaluator, CslElement part, CslDatePoint point, CslScope scope, bool dropPrefix, bool dropSuffix )
@@ -138,8 +138,8 @@ internal sealed class CslDates
         {
             text += evaluator.Locale.Term( "ad" );
         }
-        if ( !evaluator.Style.RendersYearSuffix && !scope.YearSuffixPlaced && scope.SortKey is null &&
-            evaluator.YearSuffixes.TryGetValue( scope.Item.Id, out var suffix ) )
+        if ( !evaluator.Style.RendersYearSuffix && scope is { YearSuffixPlaced: false, SortKey: null } &&
+             evaluator.YearSuffixes.TryGetValue( scope.Item.Id, out var suffix ) )
         {
             scope.YearSuffixPlaced = true;
             text += suffix;

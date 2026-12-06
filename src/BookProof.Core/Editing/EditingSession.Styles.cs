@@ -71,7 +71,7 @@ public sealed partial class EditingSession
             sourceId,
             targetId,
             path,
-            Buffers.Where( buffer => buffer.Side == BookSide.Revision && buffer.Modified ).Select( buffer => buffer.Path ),
+            Buffers.Where( buffer => buffer is { Side: BookSide.Revision, Modified: true } ).Select( buffer => buffer.Path ),
             ChangeVersion );
 
     /// <summary>Replaces the previewed references as one undoable transaction after checking that the book did not change since.</summary>
@@ -94,7 +94,7 @@ public sealed partial class EditingSession
         => StyleMerge.Preview( Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionEPUBFirst ),
             survivorId,
             mergedIds,
-            Buffers.Where( buffer => buffer.Side == BookSide.Revision && buffer.Modified ).Select( buffer => buffer.Path ),
+            Buffers.Where( buffer => buffer is { Side: BookSide.Revision, Modified: true } ).Select( buffer => buffer.Path ),
             ChangeVersion );
 
     /// <summary>Merges the previewed styles as one undoable transaction after checking that the book did not change since.</summary>
@@ -116,7 +116,7 @@ public sealed partial class EditingSession
     public async Task<int> ImportStylesAsync( IReadOnlyList<( StyleImportEntry Entry, StyleImportAction Action )> mapping, CancellationToken ct = default )
     {
         var saved = 0;
-        await StyleTransactionAsync( book => saved = StyleLibraryImport.Apply( book, mapping ), ct );
+        await StyleTransactionAsync( book => saved = StyleLibraryImport.Apply( book, mapping ), ct ).ConfigureAwait(false);
         return saved;
     }
 

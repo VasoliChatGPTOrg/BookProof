@@ -25,16 +25,17 @@ internal sealed partial class GuiSuite
             Execute( studio, "new-book-design" );
             var saved = BookThemes.Catalog( studio.Session.Project.After! ).Single( theme => theme.Name == "House style" );
 
+            Check( Renamed( "Press style" ) == "Press style" && studio.GlobalStatus.Text == UiText.Format( UiText.BookDesignRenamed, "Press style" ),
+                "The saved design was not renamed: " + studio.GlobalStatus.Text );
+            Check( Renamed( "Classic" ) == "Press style", "A built-in name was accepted" );
+            return;
+
             string? Renamed( string name )
             {
                 studio.DialogAnswers.RenameBookDesign = _ => Task.FromResult<string?>( name );
                 Execute( studio, "rename-book-design" );
                 return BookThemes.Catalog( studio.Session.Project.After! ).Single( theme => theme.Id == saved.Id ).Name;
             }
-
-            Check( Renamed( "Press style" ) == "Press style" && studio.GlobalStatus.Text == UiText.Format( UiText.BookDesignRenamed, "Press style" ),
-                "The saved design was not renamed: " + studio.GlobalStatus.Text );
-            Check( Renamed( "Classic" ) == "Press style", "A built-in name was accepted" );
         } );
 
         // Issue #261: exporting a book design writes a portable file without changing the book; issue #260 added importing it,

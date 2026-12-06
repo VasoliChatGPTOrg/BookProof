@@ -101,7 +101,7 @@ public static class SourceCleanup
                 }
             }
 
-            var attribute = element.Attributes.FirstOrDefault( item => item.Name == MarkupAttributes.Class && item.Namespace.Length == 0 );
+            var attribute = element.Attributes.FirstOrDefault( item => item is { Name: MarkupAttributes.Class, Namespace.Length: 0 } );
             if ( attribute is null || attribute.Start < start || attribute.End > end )
                 continue;
             var parts = attribute.Value.Split( [ ' ', '\t', '\r', '\n' ], StringSplitOptions.RemoveEmptyEntries );

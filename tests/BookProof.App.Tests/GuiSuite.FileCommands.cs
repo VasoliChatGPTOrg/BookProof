@@ -174,7 +174,7 @@ internal sealed partial class GuiSuite
                 Key = Key.Enter
             } );
             Pump( task );
-            Check( studio.InspectorHost.IsVisible && studio.State.ThreeWay && studio.State.InspectorPinned && ( ( Grid ) studio.EditorHost.Content! ).ColumnDefinitions.Count == 5 );
+            Check( studio.InspectorHost.IsVisible && studio.State is { ThreeWay: true, InspectorPinned: true } && ( ( Grid ) studio.EditorHost.Content! ).ColumnDefinitions.Count == 5 );
             Pump( studio.RefreshLiveAsync() );
             Check( studio.InspectorHost.IsVisible && buffer.Draft == draft );
         } );
@@ -311,7 +311,7 @@ internal sealed partial class GuiSuite
                 KeyModifiers = CommandKeyModifiers
             } );
             Pump( studio.FileBlockNavigationTask );
-            Check( studio.State.ActivePath == "second.xhtml" && studio.State.Editor == EditorView.Code && studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].SelectedText == "wrong" && studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].IsKeyboardFocusWithin );
+            Check( studio.State is { ActivePath: "second.xhtml", Editor: EditorView.Code } && studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].SelectedText == "wrong" && studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].IsKeyboardFocusWithin );
             Check( Find<TabControl>( studio, "StudioToolTabs" ).SelectedIndex == 1 && studio.GlobalStatus.Text!.Contains( "No files were written" ) && studio.GlobalStatus.Text.Contains( "second.xhtml" ) );
             Check( first.Draft == pending && second.Draft == bad && studio.Session.ChangeVersion == version && Preserved( book, bytes ) && saves == 0 && exports == 0 );
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
@@ -477,7 +477,7 @@ internal sealed partial class GuiSuite
             Check( nodes.Where( n => n.Tag is ExplorerResource { Side: BookSide.Original } || n.Tag is DocumentLocation { Side: BookSide.Original, SourceOffset: null } ).All( n => Avalonia.Automation.AutomationProperties.GetName( n )?.Contains( "Read-only" ) == true ) );
             tree.SelectedItem = nodes.Single( n => n.Tag is DocumentLocation { Side: BookSide.Revision, Path: "reader.css", SourceOffset: null } );
             Dispatcher.UIThread.RunJobs();
-            Check( studio.State.ActivePath == "reader.css" && studio.State.Editor == EditorView.Code && !studio.Views[ BookSide.Revision ].Editors[ "reader.css" ].IsReadOnly && studio.Views[ BookSide.Revision ].Editors[ "reader.css" ].SyntaxHighlighting.Name == "CSS" );
+            Check( studio.State is { ActivePath: "reader.css", Editor: EditorView.Code } && !studio.Views[ BookSide.Revision ].Editors[ "reader.css" ].IsReadOnly && studio.Views[ BookSide.Revision ].Editors[ "reader.css" ].SyntaxHighlighting.Name == "CSS" );
             var folder = TreeNodes( tree ).Single( n => Equals( n.Tag, "Revision:group:Styles" ) );
             Check( folder.IsExpanded );
             Pump( studio.RefreshLiveAsync() );
@@ -527,7 +527,7 @@ internal sealed partial class GuiSuite
                     var y = target.TranslatePoint( default, scroll )!.Value.Y;
                     Check( scroll.Offset.Y > 0 && y >= - 2 && y < scroll.Bounds.Height,
                         $"Design anchor stayed outside {flow}/{scope}: offset={scroll.Offset.Y}, y={y}, viewport={scroll.Bounds.Height}" );
-                    Check( studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Position?.ElementId == "target-heading" && !studio.Session.Dirty && !studio.Session.HasDrafts );
+                    Check( studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Position?.ElementId == "target-heading" && studio.Session is { Dirty: false, HasDrafts: false } );
                     studio.CloseTestSession();
                 }
             }
@@ -556,7 +556,7 @@ internal sealed partial class GuiSuite
             editor.CaretOffset = 3;
             tree.SelectedItem = TreeNodes( tree ).Single( n => n.Tag is ExplorerHeading { Location: { Path: "second.xhtml", ElementId: "target-heading" } } );
             Dispatcher.UIThread.RunJobs();
-            Check( editor.Text == "<html><broken>" && editor.CaretOffset == 3 && ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ] ) && studio.GlobalStatus.Text!.Contains( "invalid source draft" ) );
+            Check( editor is { Text: "<html><broken>", CaretOffset: 3 } && ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ] ) && studio.GlobalStatus.Text!.Contains( "invalid source draft" ) );
         } );
         Test( "Explorer navigation refreshes ambiguous draft headings before selecting a current source location",
             () =>
@@ -593,14 +593,14 @@ internal sealed partial class GuiSuite
             tree.SelectedItem = TreeNodes( tree ).Single( n => n.Tag is ExplorerHeading { Location: { Side: BookSide.Original, Path: "second.xhtml", ElementId: "inline-anchor" } } );
             Dispatcher.UIThread.RunJobs();
             studio.UpdateLayout();
-            Check( studio.State.ActiveSide == BookSide.Original && studio.State.ActivePath == "second.xhtml" && studio.Session.Open( BookSide.Original, "second.xhtml" ).ReadOnly );
+            Check( studio.State is { ActiveSide: BookSide.Original, ActivePath: "second.xhtml" } && studio.Session.Open( BookSide.Original, "second.xhtml" ).ReadOnly );
             Check( studio.State.ViewFor( BookSide.Original, "second.xhtml" ).Position?.ElementId == "inline-anchor" && Preserved( book, bytes ) );
             studio.State.Scope = BookViewScope.EntireEpub;
             Pump( studio.RefreshLiveAsync() );
             tree.SelectedItem = TreeNodes( tree ).Single( n => n.Tag is ExplorerHeading { Location: { Side: BookSide.Revision, Path: "nav.xhtml", ElementId: "toc-heading" } } );
             Dispatcher.UIThread.RunJobs();
             studio.UpdateLayout();
-            Check( studio.State.ActiveSide == BookSide.Revision && studio.State.ActivePath == "nav.xhtml" && studio.State.Scope == BookViewScope.EntireEpub && studio.State.ViewFor( BookSide.Revision, "nav.xhtml" ).Position?.ElementId == "toc-heading" );
+            Check( studio.State is { ActiveSide: BookSide.Revision, ActivePath: "nav.xhtml", Scope: BookViewScope.EntireEpub } && studio.State.ViewFor( BookSide.Revision, "nav.xhtml" ).Position?.ElementId == "toc-heading" );
         } );
     }
 
@@ -616,8 +616,8 @@ internal sealed partial class GuiSuite
         studio.Files.WriteRevision = async ( book, path, inputs ) =>
                 {
                     entered.SetResult();
-                    await release.Task;
-                    await EpubExport.WriteCopyAsync( book, path, inputs );
+                    await release.Task.ConfigureAwait(false);
+                    await EpubExport.WriteCopyAsync( book, path, inputs ).ConfigureAwait(false);
                 };
         var path = Path.Combine( TempDirectory, fileName );
         var exporting = studio.ExportRevisionToAsync( path );

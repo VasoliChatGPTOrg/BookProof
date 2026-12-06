@@ -7,12 +7,12 @@ public sealed partial class StudioWindow
     private Task ManageProofingDictionariesAsync() => RunDictionaryDialogAsync( "manage-dictionaries",
         async ( project, personal, isCurrent, token ) =>
     {
-        var choice = await new ProofingDictionariesDialog( project, personal ).ShowDialog<ProofingDictionariesEdit?>( this );
+        var choice = await new ProofingDictionariesDialog( project, personal ).ShowDialog<ProofingDictionariesEdit?>( this ).ConfigureAwait(false);
         if ( choice is null || !isCurrent() )
             return;
         if ( !personal.SequenceEqual( choice.Personal ) )
         {
-            await _runtime.PersonalDictionary.ReplaceAsync( personal, choice.Personal, token );
+            await _runtime.PersonalDictionary.ReplaceAsync( personal, choice.Personal, token ).ConfigureAwait(false);
             if ( !isCurrent() )
                 return;
         }
@@ -33,16 +33,16 @@ public sealed partial class StudioWindow
     {
         var input = context.Selection;
         var fallback = input.Source.Book.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value;
-        var selected = await Task.Run( () => ProofingTerm.CaptureSelection( input.Source.Text, input.Range.Anchor, input.Range.Active, fallback, work.Token ), work.Token );
+        var selected = await Task.Run( () => ProofingTerm.CaptureSelection( input.Source.Text, input.Range.Anchor, input.Range.Active, fallback, work.Token ), work.Token ).ConfigureAwait(false);
         if ( !Current() )
             return;
         var personal = command == "add-personal-word";
-        IReadOnlyList<ProofingTerm> dictionary = personal ? await _runtime.PersonalDictionary.RefreshAsync( work.Token ) : State.ProjectDictionary.ToArray();
+        IReadOnlyList<ProofingTerm> dictionary = personal ? await _runtime.PersonalDictionary.RefreshAsync( work.Token ).ConfigureAwait(false) : State.ProjectDictionary.ToArray();
         if ( !Current() )
             return;
         var title = personal ? UiText.RibbonPersonalDictionary : UiText.RibbonProjectDictionary;
         var dialog = new ProofingTermDialog( title, selected.Text, selected.Language );
-        if ( await dialog.ShowDialog<ProofingTerm?>( this ) is not { } term || !Current() )
+        if ( await dialog.ShowDialog<ProofingTerm?>( this ).ConfigureAwait(false) is not { } term || !Current() )
             return;
         if ( dictionary.Any( term.SameAs ) )
         {
@@ -52,7 +52,7 @@ public sealed partial class StudioWindow
         ProofingTerm[] updated = [ .. dictionary, term ];
         if ( personal )
         {
-            await _runtime.PersonalDictionary.ReplaceAsync( dictionary, updated, work.Token );
+            await _runtime.PersonalDictionary.ReplaceAsync( dictionary, updated, work.Token ).ConfigureAwait(false);
             if ( !Current() )
                 return;
         }
@@ -62,6 +62,7 @@ public sealed partial class StudioWindow
         }
         UpdateContentCommands();
         GlobalStatus.Text = UiText.ProofingDictionaryTermAdded;
+        return;
 
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
@@ -69,17 +70,17 @@ public sealed partial class StudioWindow
     private Task ImportProofingDictionaryAsync() => RunProofingProjectDialogAsync( "import-dictionary",
         async ( _, _, isCurrent, token ) =>
     {
-        if ( await PickLiveAsync( UiText.RibbonImport, [ FilePatterns.ProofingDictionaryPattern ] ) is not { } path || !isCurrent() )
+        if ( await PickLiveAsync( UiText.RibbonImport, [ FilePatterns.ProofingDictionaryPattern ] ).ConfigureAwait(false) is not { } path || !isCurrent() )
             return;
-        var bytes = await Storage.ReadResourceAsync( path, token );
-        var import = await Task.Run( () => ProofingDictionaryFile.Parse( bytes.AsSpan() ), token );
+        var bytes = await Storage.ReadResourceAsync( path, token ).ConfigureAwait(false);
+        var import = await Task.Run( () => ProofingDictionaryFile.Parse( bytes.AsSpan() ), token ).ConfigureAwait(false);
         if ( !isCurrent() )
             return;
         var project = State.ProjectDictionary.ToArray();
-        var personal = await _runtime.PersonalDictionary.RefreshAsync( token );
+        var personal = await _runtime.PersonalDictionary.RefreshAsync( token ).ConfigureAwait(false);
         if ( !isCurrent() )
             return;
-        var selected = await new ProofingDictionaryImportDialog( import, project, personal ).ShowDialog<ProofingDictionaryScope?>( this );
+        var selected = await new ProofingDictionaryImportDialog( import, project, personal ).ShowDialog<ProofingDictionaryScope?>( this ).ConfigureAwait(false);
         if ( selected is not { } scope || !isCurrent() )
             return;
         var before = scope == ProofingDictionaryScope.Project ? project : personal;
@@ -92,7 +93,7 @@ public sealed partial class StudioWindow
         }
         else
         {
-            await _runtime.PersonalDictionary.ReplaceAsync( before, changes, token );
+            await _runtime.PersonalDictionary.ReplaceAsync( before, changes, token ).ConfigureAwait(false);
             if ( !isCurrent() )
                 return;
         }
@@ -106,20 +107,20 @@ public sealed partial class StudioWindow
         async ( project, personal, isCurrent, token ) =>
     {
         var dialog = new ProofingDictionaryExportDialog( project, personal );
-        if ( await dialog.ShowDialog<ProofingDictionaryExportChoice?>( this ) is not { } choice || !isCurrent() )
+        if ( await dialog.ShowDialog<ProofingDictionaryExportChoice?>( this ).ConfigureAwait(false) is not { } choice || !isCurrent() )
             return;
         var name = "BookProof-" + choice.Language + ProofingDictionaryFile.FileExtension;
-        if ( await SaveLivePathAsync( name, FilePatterns.ProofingDictionaryPattern ) is not { } path || !isCurrent() || FileWriteInProgress )
+        if ( await SaveLivePathAsync( name, FilePatterns.ProofingDictionaryPattern ).ConfigureAwait(false) is not { } path || !isCurrent() || FileWriteInProgress )
             return;
         var entries = choice.Scope == ProofingDictionaryScope.Project ? project : personal;
         var protectedPaths = ProtectedFileInputs().Append( _runtime.PersonalDictionary.SettingsPath );
         token.ThrowIfCancellationRequested();
         await WriteFileAsync( FileWrite.ProofingDictionary,
             async () =>
-        {
-            await Storage.WriteProofingDictionaryAsync( path, choice.Language, entries, protectedPaths );
-            GlobalStatus.Text = UiText.Format( UiText.ProofingDictionaryExported, Path.GetFileName( path ) );
-        } );
+            {
+                await Storage.WriteProofingDictionaryAsync( path, choice.Language, entries, protectedPaths ).ConfigureAwait(false);
+                GlobalStatus.Text = UiText.Format( UiText.ProofingDictionaryExported, Path.GetFileName( path ) );
+            } ).ConfigureAwait(false);
     } );
 
     private Task RunDictionaryDialogAsync( string command,
@@ -128,10 +129,10 @@ public sealed partial class StudioWindow
             async ( _, _, current, token ) =>
         {
             var project = State.ProjectDictionary.ToArray();
-            var personal = await _runtime.PersonalDictionary.RefreshAsync( token );
+            var personal = await _runtime.PersonalDictionary.RefreshAsync( token ).ConfigureAwait(false);
             if ( current() )
             {
-                await show( project, personal, current, token );
+                await show( project, personal, current, token ).ConfigureAwait(false);
             }
         } );
 

@@ -56,7 +56,7 @@ internal sealed partial class GuiSuite
             var before = BlockBounds( RevisionBlock( studio, 0 ), flow );
             var opened = BlockBounds( RevisionBlock( studio, 1 ), flow );
             var between = flow.BreakPosition( flow.PrintedMarks[ 0 ] );
-            Check( flow.PageCount == 1 && flow.PageBreaks == PageBreakDisplay.Zigzag && between is { Column: null } line && line.Top > before.Bottom && line.Top < opened.Top,
+            Check( flow is { PageCount: 1, PageBreaks: PageBreakDisplay.Zigzag } && between is { Column: null } line && line.Top > before.Bottom && line.Top < opened.Top,
                 $"Continuous flow did not draw the marker between its paragraphs: {flow.PageCount} sheets, {between} between {before} and {opened}" );
             SaveCapture( studio, "page-breaks-zigzag.png" );
             var zigzag = RenderPixels( flow, 1, out var stride );

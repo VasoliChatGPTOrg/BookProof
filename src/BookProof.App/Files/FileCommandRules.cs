@@ -23,7 +23,7 @@ internal static class FileCommandRules
             return UiText.OpenARevisionEPUBFirst;
         if ( command == Save && project.Before is null && project.After is null && project.PdfContent.IsDefault )
             return UiText.OpenABookOrSourcePDFBeforeSavingA;
-        if ( session.Buffers.FirstOrDefault( b => b.Modified && b.Error is not null ) is { } invalid )
+        if ( session.Buffers.FirstOrDefault( b => b is { Modified: true, Error: not null } ) is { } invalid )
         {
             return UiText.Format( UiText.FixOrDiscardTheInvalidDraftInBefore, invalid.Path, command switch
             {
@@ -43,7 +43,7 @@ internal static class FileCommandRules
     /// <summary>The Save or Export block that error navigation can show: a source diagnostic first, then committed validation errors.</summary>
     internal static string? BlockingIssue( FileWrite? active, EditingSession session, ValidationCheck validation )
     {
-        if ( session.Buffers.Any( buffer => buffer.Modified && buffer.Diagnostic is not null ) )
+        if ( session.Buffers.Any( buffer => buffer is { Modified: true, Diagnostic: not null } ) )
             return Unavailable( Save, active, session, validation );
         return session.Project.After is not null && !session.HasDrafts && validation.BlocksExport( session.Project.Profile ) ? Unavailable( Export, active, session, validation ) : null;
     }

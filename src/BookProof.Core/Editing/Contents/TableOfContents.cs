@@ -270,7 +270,6 @@ public static partial class TableOfContents
     {
         var lineStart = source.LastIndexOf( '\n', Math.Max( 0, list.Start - 1 ) ) + 1;
         var indent = string.Concat( source[ lineStart .. list.Start ].TakeWhile( char.IsWhiteSpace ) );
-        string Line( int level ) => "\n" + indent + IndentUnit + string.Concat( Enumerable.Repeat( IndentUnit + IndentUnit, level ) );
         var markup = new StringBuilder();
         var current = - 1;
         foreach ( var entry in entries )
@@ -304,6 +303,7 @@ public static partial class TableOfContents
         }
 
         return markup.Append( '\n' ).Append( indent ).ToString();
+        string Line( int level ) => "\n" + indent + IndentUnit + string.Concat( Enumerable.Repeat( IndentUnit + IndentUnit, level ) );
     }
 
     /// <summary>An open list item with its link or heading span; the caller closes the item after any nested list.</summary>

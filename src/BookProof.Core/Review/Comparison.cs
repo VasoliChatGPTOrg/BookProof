@@ -28,7 +28,7 @@ public sealed record TextChange( int Number, int BeforeStart, int BeforeLength, 
 
     private string Summary => $"{Number:000} · {Kind} · " + Short( AfterText.Length > 0 ? AfterText : BeforeText );
 
-    private static string Short( string value ) => value.Replace( '\n', ' ' ).Trim() is var t && t.Length > SummaryExcerptLength ? t[ .. SummaryExcerptLength ] + "…" : t;
+    private static string Short( string value ) => value.Replace( '\n', ' ' ).Trim() is { Length: > SummaryExcerptLength } t ? t[ .. SummaryExcerptLength ] + "…" : t;
 
     public override string ToString() => Summary;
 }
@@ -83,16 +83,17 @@ public static partial class ComparisonEngine
     private static List<TokenHunk> DiffRegion( TextProjection left, TextProjection right, int l, int lc, int r, int rc, CompareOptions options, CancellationToken ct )
     {
         ct.ThrowIfCancellationRequested();
-        string Region( TextProjection projection, int start, int count )
-        {
-            var ( offset, length ) = Range( projection, start, count );
-            return count == 0 ? "" : projection.Text.Substring( offset, length );
-        }
         var diffs = new Differ().CreateCustomDiffs( Region( left, l, lc ),
             Region( right, r, rc ),
             false,
             text => TextProjection.Tokenize( text, options, ct ).Select( t => t.Key ).ToArray() );
         return diffs.DiffBlocks.Select( b => new TokenHunk( l + b.DeleteStartA, b.DeleteCountA, r + b.InsertStartB, b.InsertCountB ) ).ToList();
+
+        string Region( TextProjection projection, int start, int count )
+        {
+            var ( offset, length ) = Range( projection, start, count );
+            return count == 0 ? "" : projection.Text.Substring( offset, length );
+        }
     }
 
     private static Comparison Build( TextProjection left, TextProjection right, CompareOptions options, List<TokenHunk> hunks, int recomputed, CancellationToken ct )

@@ -57,7 +57,7 @@ internal sealed partial class GuiSuite
             Check( !( ( Button ) names.Find( "StudioFindOptions" )! ).IsEnabled );
             find.FocusSource( true );
             find.Query = "word";
-            Check( find.Scope == 0 && !find.Rendered && changes > 0 && ( ( Expander ) names.Find( "StudioReplacementTools" )! ).IsExpanded );
+            Check( find is { Scope: 0, Rendered: false } && changes > 0 && ( ( Expander ) names.Find( "StudioReplacementTools" )! ).IsExpanded );
             var status = ( TextBlock ) names.Find( "StudioFindStatus" )!;
             Check( status.Text == "No matches" && Avalonia.Automation.AutomationProperties.GetName( status ) == "No matches" );
             var error = new InspectionRow( "Issues", "Rule", "Error finding", "one.xhtml", "Error" )
@@ -205,7 +205,7 @@ internal sealed partial class GuiSuite
             Check( ReferenceEquals( list.SelectedItem, list.Items.OfType<InspectionRow>().Single( row => row.Name == "Duplicate ID" ) ), "The retained selection must belong to the current validation snapshot" );
             filter.SelectedIndex = 2;
             Check( list.ItemCount > 0 && list.Items.OfType<InspectionRow>().All( row => row.Severity == "Warning" ) );
-            var css = list.Items.OfType<InspectionRow>().First( row => row.Name == "CSS hides content" && row.Source?.Path == cssPath );
+            var css = list.Items.OfType<InspectionRow>().First( row => row is { Name: "CSS hides content", Source.Path: cssPath } );
             list.SelectedItem = css;
             Find<Button>( studio, "StudioProblemOpenSource" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( studio.ProblemNavigationTask );
@@ -277,7 +277,6 @@ internal sealed partial class GuiSuite
                 "The Validation ribbon commands must say why they wait for a revision" );
             var book = LoadSecondChapterProblems( studio, "<p id='twice'>One</p><p id='twice' class='a'>Two</p>" );
             var bytes = Snapshot( book );
-            TabItem Tab( StudioRibbonTab kind ) => studio.Ribbon.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, kind ) );
             var validationTab = Tab( StudioRibbonTab.Validation );
             Check( !validationTab.IsVisible, "Edit keeps validation in its EPUB ribbon and does not show the shared Validation ribbon" );
 
@@ -337,6 +336,8 @@ internal sealed partial class GuiSuite
             Check( buffer.Modified && buffer.Draft == pending && Preserved( book, bytes ),
                 "The Validation ribbon changed the draft or the book" );
             studio.CloseTestSession();
+            return;
+            TabItem Tab( StudioRibbonTab kind ) => studio.Ribbon.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, kind ) );
         } );
         // Issue #470 (category/severity counters, filter, accessibility): the ribbon counts the shared validation by rule family
         // beside its severity counter, and its category filter drives the Problems panel's category filter, which combines
@@ -370,7 +371,6 @@ internal sealed partial class GuiSuite
             // The ribbon's category filter is the panel's own, and it combines with the severity filter.
             var category = Find<ComboBox>( studio, "StudioProblemCategoryFilter" );
             var list = Find<ListBox>( studio, "StudioProblems" );
-            InspectionRow[] Listed() => [ .. list.Items.OfType<InspectionRow>() ];
             menu.Flyout!.Hide();
             Execute( studio, "problem-category-css" );
             menu.Flyout.ShowAt( menu );
@@ -380,7 +380,7 @@ internal sealed partial class GuiSuite
                 "The ribbon's category filter did not list only CSS problems" );
             menu.Flyout.Hide();
             Execute( studio, "problem-category-links-ids", "problem-filter-errors" );
-            var errors = analysis.Validation.Issues.Where( row => row.Family == ValidationRuleFamily.LinksAndIds && row.Level == FindingLevel.Error ).ToArray();
+            var errors = analysis.Validation.Issues.Where( row => row is { Family: ValidationRuleFamily.LinksAndIds, Level: FindingLevel.Error } ).ToArray();
             Check( errors.Length > 0 && Listed().Length == errors.Length && Listed().All( errors.Contains ), "The category and severity filters did not combine" );
             Execute( studio, "problem-next" );
             Pump( studio.ProblemNavigationTask );
@@ -413,6 +413,8 @@ internal sealed partial class GuiSuite
                 && Find<TextBlock>( studio, "StudioValidationCounter" ).Classes.Contains( "studio-validation-stale" ),
                 "A pending draft left the category counter current, or the category filter changed the draft or the book" );
             studio.CloseTestSession();
+            return;
+            InspectionRow[] Listed() => [ .. list.Items.OfType<InspectionRow>() ];
         } );
         // Issue #470 (run/cancel, stale results invalidation, no false pass): Cancel stops the running validation from the
         // Validation ribbon although that run holds the command router; the last completed result stays listed with its own
@@ -498,7 +500,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "validation" );
             Pump( studio.NavigateProblemAsync( duplicate ) );
             Check( studio.GlobalStatus.Text!.Contains( "stale" ) );
-            var removed = list.Items.OfType<InspectionRow>().Single( row => row.Name == "Page marker removed" && row.Value == "ProblemPage" );
+            var removed = list.Items.OfType<InspectionRow>().Single( row => row is { Name: "Page marker removed", Value: "ProblemPage" } );
             var bytes = Snapshot( original );
             Pump( studio.NavigateProblemAsync( removed ) );
             var editor = studio.Views[ BookSide.Original ].Editors[ "book.xhtml" ];
@@ -531,14 +533,14 @@ internal sealed partial class GuiSuite
             Check( document.Dirty );
             var studio = OpenBooks( original, revision );
             var scope = Find<TextBlock>( studio, "StudioValidationScope" );
-            Check( scope.Text!.Contains( "original semantic audit" ) && Find<ListBox>( studio, "StudioProblems" ).Items.OfType<InspectionRow>().Any( r => r.Name == "Page marker removed" && r.Severity == "Error" ) );
+            Check( scope.Text!.Contains( "original semantic audit" ) && Find<ListBox>( studio, "StudioProblems" ).Items.OfType<InspectionRow>().Any( r => r is { Name: "Page marker removed", Severity: "Error" } ) );
             ChangeProfile( studio, profile => profile with
             {
                 AllowedElements = Without( profile.AllowedElements, "p" )
             } );
             Check( scope.Text!.Contains( "Stale results" ) && scope.Classes.Contains( "studio-validation-stale" ) );
             Execute( studio, "validation" );
-            Check( !scope.Text!.Contains( "Stale results" ) && Find<ListBox>( studio, "StudioProblems" ).Items.OfType<InspectionRow>().Any( r => r.Name == "Unapproved element" && r.Value == "<p>" ) );
+            Check( !scope.Text!.Contains( "Stale results" ) && Find<ListBox>( studio, "StudioProblems" ).Items.OfType<InspectionRow>().Any( r => r is { Name: "Unapproved element", Value: "<p>" } ) );
             Check( original.Resources[ "book.xhtml" ].SequenceEqual( Sample( "revision.epub" ).Resources[ "book.xhtml" ] ) );
         } );
 
@@ -618,7 +620,7 @@ internal sealed partial class GuiSuite
             Check( studio.Views[ BookSide.Revision ].Editors.ContainsKey( "book.xhtml" ),
                 $"Find draft navigation: {studio.GlobalStatus.Text}; {studio.State.ActivePath}/{studio.State.Editor}" );
             var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-            Check( editor.Text.Substring( editor.SelectionStart, editor.SelectionLength ) == "needle draft" && buffer.Draft == "<html><broken>needle draft" && buffer.Error is not null && buffer.Modified );
+            Check( editor.Text.Substring( editor.SelectionStart, editor.SelectionLength ) == "needle draft" && buffer is { Draft: "<html><broken>needle draft", Error: not null, Modified: true } );
         } );
         Test( "Find identifies PDF context and reports unreadable revision resources without losing valid results",
             () =>
@@ -669,13 +671,13 @@ internal sealed partial class GuiSuite
             edit.CaretIndex = 7;
             Dispatcher.UIThread.RunJobs();
             var selection = studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Selection;
-            Check( selection?.Direction == SelectionDirection.Backward && selection.Anchor.BlockIndex is not null && selection.Anchor.TextOffset == 18 && selection.Active.TextOffset == 7 && selection.Active.SourceOffset is null );
+            Check( selection is { Direction: SelectionDirection.Backward, Anchor: { BlockIndex: not null, TextOffset: 18 }, Active: { TextOffset: 7, SourceOffset: null } } );
             var display = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().First( t => t.Tag is DocumentLocation { Side: BookSide.Original } && t.Inlines!.OfType<Run>().Sum( r => r.Text?.Length ?? 0 ) > 20 );
             display.SelectionStart = 18;
             display.SelectionEnd = 7;
             Dispatcher.UIThread.RunJobs();
             var original = studio.State.ViewFor( BookSide.Original, "original.html" ).Selection;
-            Check( original?.Direction == SelectionDirection.Backward && original.Anchor.Side == BookSide.Original && original.Active.Path == "original.html" && !studio.Session.Dirty && !studio.Session.HasDrafts );
+            Check( original is { Direction: SelectionDirection.Backward, Anchor.Side: BookSide.Original, Active.Path: "original.html" } && studio.Session is { Dirty: false, HasDrafts: false } );
         } );
 
         Test( "View continuity maps a reverse selection between Code Design and Split without applying its draft",

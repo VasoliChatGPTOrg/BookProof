@@ -44,7 +44,6 @@ public sealed record PrintContentsSettings( PrintContentsSource Source, Immutabl
     public static PrintContentsSettings Read( PrintProfile profile )
     {
         ArgumentNullException.ThrowIfNull( profile );
-        string Text( string key ) => PrintProfiles.Value( profile, key ).Text.Trim();
 
         var source = Text( ModeKey ) switch
         {
@@ -66,5 +65,7 @@ public sealed record PrintContentsSettings( PrintContentsSource Source, Immutabl
             placement,
             Text( TitleKey ),
             PrintProfiles.Value( profile, OutlineKey ).Flag );
+
+        string Text( string key ) => PrintProfiles.Value( profile, key ).Text.Trim();
     }
 }

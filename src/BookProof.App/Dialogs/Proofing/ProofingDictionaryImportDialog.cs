@@ -25,6 +25,7 @@ internal sealed class ProofingDictionaryImportDialog : StudioDialog
                 Children = { destination, duplicate }
             } );
         Update();
+        return;
 
         ProofingDictionaryScope Scope() => ( ( DialogOption<ProofingDictionaryScope> ) destination.SelectedItem! ).Value;
 

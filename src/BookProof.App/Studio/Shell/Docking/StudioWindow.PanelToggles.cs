@@ -29,7 +29,7 @@ public sealed partial class StudioWindow
     /// <summary>One icon per panel: it shows a hidden panel and hides a visible one, and its marked state follows the panel.</summary>
     private StackPanel PanelToggleControls()
     {
-        Control[] toggles = [ .. ToggledPanels.Where( panel => panel.Pane is not ( BookPane or FindPane ) ).Select( panel => ( Control ) IconCommand( TogglePanelPrefix + panel.Pane, ToolTitle( panel.Pane ), panel.Icon ) ) ];
+        Control[] toggles = [ .. ToggledPanels.Where( panel => panel.Pane is not ( BookPane or FindPane ) ).Select( Control ( panel ) => IconCommand( TogglePanelPrefix + panel.Pane, ToolTitle( panel.Pane ), panel.Icon ) ) ];
         // The toggles stand on the ribbon's two icon rows like the panel icons beside them.
         var upper = ( toggles.Length + 1 ) / 2;
         return Column( Row( toggles[ .. upper ] ), Row( toggles[ upper .. ] ) );
@@ -74,11 +74,11 @@ public sealed partial class StudioWindow
             return;
         if ( PanelVisible( pane ) )
         {
-            await ChangeToolDockAsync( "hide", pane );
+            await ChangeToolDockAsync( "hide", pane ).ConfigureAwait(false);
         }
         else
         {
-            await FocusToolAsync( pane );
+            await FocusToolAsync( pane ).ConfigureAwait(false);
         }
 
         UpdatePanelToggles();

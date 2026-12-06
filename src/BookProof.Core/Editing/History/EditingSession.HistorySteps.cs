@@ -42,7 +42,7 @@ public sealed partial class EditingSession
         }
         else if ( step.Scope == HistoryScope.Revision )
         {
-            await RestoreAsync( redo, ct );
+            await RestoreAsync( redo, ct ).ConfigureAwait(false);
         }
         return step;
     }

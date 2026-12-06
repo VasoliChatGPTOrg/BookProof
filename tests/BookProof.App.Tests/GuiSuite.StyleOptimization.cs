@@ -127,8 +127,7 @@ internal sealed partial class GuiSuite
             code.Focus();
             Pump( () => studio.BackgroundStyleTask );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            Check( ReferenceEquals( code, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && code.IsKeyboardFocusWithin
-                && code.SelectedText == "newword" && code.Text.Contains( ">newword tail</span>", StringComparison.Ordinal ),
+            Check( ReferenceEquals( code, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && code is { IsKeyboardFocusWithin: true, SelectedText: "newword" } && code.Text.Contains( ">newword tail</span>", StringComparison.Ordinal ),
                 "Background cleanup replaced the editor, stole focus or moved the selected text" );
             Check( ReferenceEquals( committed, studio.Session.Project.After ) && buffer.Modified && !studio.Session.CanUndo,
                 "Background draft cleanup committed a separate book transaction" );

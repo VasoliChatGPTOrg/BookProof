@@ -149,7 +149,7 @@ internal sealed class HeuristicBookContext
     }
 
     private static IEnumerable<int> LineLengths( HeuristicDocumentModel document ) => document.Blocks
-        .Where( block => block.RunningText && block.IsLine && !block.IsBlank )
+        .Where( block => block is { RunningText: true, IsLine: true, IsBlank: false } )
         .Select( block => block.VisibleText.Length );
 
     private static double? Median( IEnumerable<int> lengths )

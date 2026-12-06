@@ -72,7 +72,6 @@ internal static class RisImport
     private static BibliographicItem ReadItem( List<( string Tag, string Text )> fields, string library )
     {
         var values = fields.ToLookup( field => field.Tag, field => field.Text, StringComparer.Ordinal );
-        string? First( params string[] tags ) => tags.SelectMany( tag => values[ tag ] ).FirstOrDefault( value => value.Length > 0 );
         var identity = First( "ID" ) is { } id ? "id:" + id : First( "DO" ) is { } doi ? "doi:" + doi.ToLowerInvariant() :
             "record:" + ReferenceImport.Fingerprint( string.Join( '\n', fields.Select( field => field.Tag + "  - " + field.Text ) ) );
         var serialNumbers = values[ "SN" ].Where( number => number.Length > 0 ).ToLookup( IsIssn );
@@ -91,6 +90,7 @@ internal static class RisImport
                 Creators = [ .. fields.Where( field => field.Text.Length > 0 && field.Tag is "AU" or "A1" or "ED" or "A2" )
                 .Select( field => ReferenceImport.Creator( field.Tag is "ED" or "A2" ? "editor" : "author", field.Text ) ) ]
             } );
+        string? First( params string[] tags ) => tags.SelectMany( tag => values[ tag ] ).FirstOrDefault( value => value.Length > 0 );
     }
 
     private static bool IsIssn( string value )

@@ -38,6 +38,7 @@ internal sealed class CitationLinkDialog : CitationDialog
         locatorType.SelectionChanged += ( _, _ ) => Update();
         locatorValue.TextChanged += ( _, _ ) => Update();
         Update();
+        return;
 
         string? Locator() => LocatorOf( locatorType );
 

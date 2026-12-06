@@ -204,6 +204,7 @@ internal static class ListStructure
             }
         }
         Flush();
+        return;
 
         void Flush()
         {

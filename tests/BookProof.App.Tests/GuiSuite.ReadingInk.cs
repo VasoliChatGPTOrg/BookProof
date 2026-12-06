@@ -14,27 +14,8 @@ internal sealed partial class GuiSuite
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Ink</title></head><body><p>Kant writes about the beautiful.</p><p>The sublime follows.</p></body></html>";
         var studio = OpenRevisionSource( source );
         var bytes = Snapshot( studio.Session.Project.After! );
-        void ShowDesign()
-        {
-            Execute( studio, "view-design" );
-            RenderFrame( studio );
-        }
 
         ShowDesign();
-        bool Shows( int first, int second ) => studio.State.Ink.Length == 2 && Blocks() is [ var one, var two ] && one.Strokes.Count == first && two.Strokes.Count == second;
-        DesignTextBlock[] Blocks() => [ .. studio.Views[ BookSide.Revision ].DesignBlocks.OrderBy( entry => entry.Key ).Select( entry => EditableDesignParagraph.DisplayOf( entry.Value ) ).OfType<DesignTextBlock>() ];
-        Point At( DesignTextBlock block, double x, double y ) => block.TranslatePoint( new Point( x * block.Bounds.Width, y * block.Bounds.Height ), studio )!.Value;
-        void Drag( DesignTextBlock block, params ( double X, double Y )[] path )
-        {
-            studio.MouseDown( At( block, path[ 0 ].X, path[ 0 ].Y ), MouseButton.Left );
-            foreach ( var ( x, y ) in path.Skip( 1 ) )
-            {
-                studio.MouseMove( At( block, x, y ) );
-            }
-
-            studio.MouseUp( At( block, path[ ^ 1 ].X, path[ ^ 1 ].Y ), MouseButton.Left );
-            Dispatcher.UIThread.RunJobs();
-        }
 
         Check( new[] { "ink-pen", "ink-pencil", "ink-marker", "ink-eraser" }.All( id => studio.SearchCommandsFor( id ).Any( match => match.Id == id && match.DisabledReason is null ) ),
             "The ink tools are not searchable, available commands" );
@@ -48,8 +29,8 @@ internal sealed partial class GuiSuite
         Execute( studio, "ink-pen" );
         var selection = studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Selection;
         Drag( Blocks()[ 0 ], ( 0.1, 0.9 ), ( 0.5, 0.9 ), ( 0.9, 0.9 ) );
-        Check( studio.ActiveInkMode == StudioWindow.InkMode.Pen && studio.State.Ink is [ { Tool: InkTool.Pen, Excerpt: "<p>Kant writes about the beautiful.</p>", Path: "book.xhtml", Points: [ { Y: > 0.8 and < 1 }, .., { X: > 0.8 and < 1 } ] } ]
-            && studio.Session.HistoryCount == history + 1 && studio.GlobalStatus.Text == UiText.InkStrokeDrawn && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Selection == selection,
+        Check( studio is { ActiveInkMode: StudioWindow.InkMode.Pen, State.Ink: [ { Tool: InkTool.Pen, Excerpt: "<p>Kant writes about the beautiful.</p>", Path: "book.xhtml", Points: [ { Y: > 0.8 and < 1 }, .., { X: > 0.8 and < 1 } ] } ] }
+               && studio.Session.HistoryCount == history + 1 && studio.GlobalStatus.Text == UiText.InkStrokeDrawn && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Selection == selection,
             "Dragging with the pen did not add one anchored stroke without selecting: " + studio.GlobalStatus.Text );
         Execute( studio, "ink-marker" );
         Drag( Blocks()[ 1 ], ( 0.05, 0.5 ), ( 0.6, 0.5 ) );
@@ -60,9 +41,8 @@ internal sealed partial class GuiSuite
 
         // The Annotations panel offers the tools and shows the active one pressed.
         Execute( studio, "panel-annotations" );
-        Button[] Tools( string id ) => [ .. studio.Commands[ id ].OfType<Button>() ];
         Check( Tools( "ink-marker" ) is [ var marker, .. ] && marker.Classes.Contains( "studio-panel-shown" ) && Tools( "ink-pen" ).All( tool => !tool.Classes.Contains( "studio-panel-shown" ) )
-            && Tools( "ink-eraser" ).Length > 0 && Tools( "ink-pencil" ).Length > 0,
+               && Tools( "ink-eraser" ).Length > 0 && Tools( "ink-pencil" ).Length > 0,
             "The Annotations panel does not offer the ink tools with the active one pressed" );
         SaveCapture( studio, "reading-ink-tools.png" );
 
@@ -90,5 +70,32 @@ internal sealed partial class GuiSuite
             "The stroke of a rewritten block was drawn over the new text or lost" );
         Check( Preserved( studio.Session.Project.After!, bytes ), "Drawing or erasing changed the book" );
         studio.CloseTestSession();
+        return;
+
+        void ShowDesign()
+        {
+            Execute( studio, "view-design" );
+            RenderFrame( studio );
+        }
+
+        bool Shows( int first, int second ) => studio.State.Ink.Length == 2 && Blocks() is [ var one, var two ] && one.Strokes.Count == first && two.Strokes.Count == second;
+
+        DesignTextBlock[] Blocks() => [ .. studio.Views[ BookSide.Revision ].DesignBlocks.OrderBy( entry => entry.Key ).Select( entry => EditableDesignParagraph.DisplayOf( entry.Value ) ).OfType<DesignTextBlock>() ];
+
+        Point At( DesignTextBlock block, double x, double y ) => block.TranslatePoint( new Point( x * block.Bounds.Width, y * block.Bounds.Height ), studio )!.Value;
+
+        void Drag( DesignTextBlock block, params ( double X, double Y )[] path )
+        {
+            studio.MouseDown( At( block, path[ 0 ].X, path[ 0 ].Y ), MouseButton.Left );
+            foreach ( var ( x, y ) in path.Skip( 1 ) )
+            {
+                studio.MouseMove( At( block, x, y ) );
+            }
+
+            studio.MouseUp( At( block, path[ ^ 1 ].X, path[ ^ 1 ].Y ), MouseButton.Left );
+            Dispatcher.UIThread.RunJobs();
+        }
+
+        Button[] Tools( string id ) => [ .. studio.Commands[ id ].OfType<Button>() ];
     } );
 }

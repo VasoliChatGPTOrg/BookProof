@@ -50,7 +50,7 @@ public sealed partial class StudioWindow
         var tree = _navigation.Tree;
         var build = new ExplorerBuild( tree,
             tree.ItemCount == 0,
-            ExplorerNodes( tree ).Where( n => n.IsExpanded && n.Tag is not null ).Select( n => n.Tag! ).ToHashSet() );
+            ExplorerNodes( tree ).Where( n => n is { IsExpanded: true, Tag: not null } ).Select( n => n.Tag! ).ToHashSet() );
         var selected = ( tree.SelectedItem as TreeViewItem )?.Tag;
         if ( selected is ExplorerResource && _inspectedResource is null )
         {

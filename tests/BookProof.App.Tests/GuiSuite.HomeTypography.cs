@@ -124,21 +124,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "view-design" );
             var baseline = Snapshot( studio.Session.Project.After! );
 
-            void SelectHello()
-            {
-                var paragraph = InlineParagraph( studio );
-                paragraph.Display.Focus();
-                paragraph.Display.SelectionStart = "Say ".Length;
-                paragraph.Display.SelectionEnd = "Say hello".Length;
-            }
-            bool Styled( string declaration )
-            {
-                var after = studio.Session.Project.After!;
-                return after.StylesheetPaths.Any( path => Book.Decode( after.Resources[ path ] ).Contains( declaration, StringComparison.Ordinal ) );
-            }
-
-            bool CharactersKept() => XDocument.Parse( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) ).Descendants().Single( element => element.Name.LocalName == "p" ).Value == "Say hello now";
-
             SelectHello();
             Execute( studio, "small-caps" );
             Check( Styled( "font-variant-caps: small-caps;" ), "Small caps were not written as a managed rule: " + studio.GlobalStatus.Text );
@@ -147,8 +132,6 @@ internal sealed partial class GuiSuite
 
             // Design shows the selection in small capitals, the command shows the state and its second use removes them.
             Pump( studio.RefreshLiveAsync() );
-            bool Shown() => InlineParagraph( studio ).Display.Inlines!.OfType<Run>().Any( run => run.Text == "hello" && run.FontFeatures?.Any( feature => feature.Tag == "smcp" ) == true );
-            Avalonia.Controls.Primitives.ToggleButton State() => studio.Commands[ "small-caps" ].OfType<Avalonia.Controls.Primitives.ToggleButton>().First();
             Check( Shown(), "Design does not render the small capitals" );
             SelectHello();
             Settle( studio );
@@ -171,9 +154,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "font-size-increase" );
             Check( Styled( "font-size: 1.1em;" ), "A larger size relative to the inherited one was not written: " + studio.GlobalStatus.Text );
 
-            // The size choice shows the stepped size, and the next step continues from it on the same range instead of nesting another one.
-            string Paragraph() => XDocument.Parse( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) ).Descendants().Single( element => element.Name.LocalName == "p" ).ToString( SaveOptions.DisableFormatting );
-            int Spans() => XDocument.Parse( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) ).Descendants().Count( element => element.Name.LocalName == "span" );
             Pump( studio.RefreshLiveAsync() );
             SelectHello();
             Settle( studio );
@@ -196,6 +176,31 @@ internal sealed partial class GuiSuite
                 "A step on a mixed selection changed the characters: " + studio.GlobalStatus.Text );
             Execute( studio, "undo", "undo" );
             UndoRestores( studio, () => Preserved( studio.Session.Project.After!, baseline ), "Undo did not remove the font size step exactly" );
+            return;
+
+            void SelectHello()
+            {
+                var paragraph = InlineParagraph( studio );
+                paragraph.Display.Focus();
+                paragraph.Display.SelectionStart = "Say ".Length;
+                paragraph.Display.SelectionEnd = "Say hello".Length;
+            }
+
+            bool Styled( string declaration )
+            {
+                var after = studio.Session.Project.After!;
+                return after.StylesheetPaths.Any( path => Book.Decode( after.Resources[ path ] ).Contains( declaration, StringComparison.Ordinal ) );
+            }
+
+            bool CharactersKept() => XDocument.Parse( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) ).Descendants().Single( element => element.Name.LocalName == "p" ).Value == "Say hello now";
+
+            bool Shown() => InlineParagraph( studio ).Display.Inlines!.OfType<Run>().Any( run => run.Text == "hello" && run.FontFeatures?.Any( feature => feature.Tag == "smcp" ) == true );
+            Avalonia.Controls.Primitives.ToggleButton State() => studio.Commands[ "small-caps" ].OfType<Avalonia.Controls.Primitives.ToggleButton>().First();
+
+            // The size choice shows the stepped size, and the next step continues from it on the same range instead of nesting another one.
+            string Paragraph() => XDocument.Parse( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) ).Descendants().Single( element => element.Name.LocalName == "p" ).ToString( SaveOptions.DisableFormatting );
+
+            int Spans() => XDocument.Parse( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) ).Descendants().Count( element => element.Name.LocalName == "span" );
         } );
     }
 }

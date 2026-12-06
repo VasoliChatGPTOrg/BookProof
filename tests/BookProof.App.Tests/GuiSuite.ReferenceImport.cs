@@ -23,7 +23,7 @@ internal sealed partial class GuiSuite
                 Check( title == UiText.ImportBibliographicLibrary && patterns.SequenceEqual( [ "*.bib", "*.ris", "*.json" ] ) );
                 return Task.FromResult( File.Exists( path ) ? path : null );
             };
-            Check( studio.SearchCommandsFor( UiText.ImportBibliographicLibrary ).Any( match => match.Id == command && match.DisabledReason is null ) );
+            Check( studio.SearchCommandsFor( UiText.ImportBibliographicLibrary ).Any( match => match is { Id: command, DisabledReason: null } ) );
             Execute( studio, command );
             Check( studio.Session.ChangeVersion == version && !File.Exists( local ) );
             File.WriteAllText( path, """
@@ -42,7 +42,7 @@ internal sealed partial class GuiSuite
             SelectScope( project, UiText.ReferenceImportProject );
             InvokeTextDialogButton( project, UiText.RibbonImport, importing );
             Check( studio.Session.Project.Citations.Items.Single().Metadata.Title == "Čitanka" && studio.Session.HistoryCount == history + 1 );
-            Check( buffer.Draft == malformed && buffer.Error is not null && !File.Exists( local ) );
+            Check( buffer is { Draft: malformed, Error: not null } && !File.Exists( local ) );
 
             var ( saving, storing ) = OpenTextDialog<ReferenceImportDialog>( studio, command );
             SelectScope( saving, UiText.ReferenceImportProject );

@@ -340,8 +340,6 @@ public static class CslProcessor
             if ( _style.Citation[ "collapse" ] != CitationNumber )
                 return CslOutput.Join( cites, delimiter );
             var afterCollapse = _style.Citation[ "after-collapse-delimiter" ] ?? delimiter;
-            bool Collapsible( int index ) => states[ index ].Cite is { Locator: null, Prefix: null, Suffix: null };
-            int NumberOf( int index ) => _evaluator.Numbers[ states[ index ].Cite.ItemId ];
 
             var output = new List<CslSegment>();
             var collapsedBefore = false;
@@ -364,6 +362,10 @@ public static class CslProcessor
                 start = collapsed ? end + 1 : start + 1;
             }
             return output;
+
+            bool Collapsible( int index ) => states[ index ].Cite is { Locator: null, Prefix: null, Suffix: null };
+
+            int NumberOf( int index ) => _evaluator.Numbers[ states[ index ].Cite.ItemId ];
         }
 
         private ImmutableArray<CslBibliographyEntry> RenderBibliography( List<string> order )

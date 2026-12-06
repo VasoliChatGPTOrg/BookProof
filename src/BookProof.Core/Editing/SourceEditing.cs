@@ -93,7 +93,7 @@ public sealed partial class Book
         // The editor buffer is Unicode; its exported bytes are always UTF-8.
         source = XmlSyntax.NormalizeEncoding( source );
         source = MetaCharset().Replace( source, "${1}utf-8" );
-        var replacement = await ParseContentAsync( path, source, ct );
+        var replacement = await ParseContentAsync( path, source, ct ).ConfigureAwait(false);
         AttachStyles( replacement, ct );
         ct.ThrowIfCancellationRequested();
         var documents = _documents.Contains( previous ) ? _documents : _auxiliaryDocuments;

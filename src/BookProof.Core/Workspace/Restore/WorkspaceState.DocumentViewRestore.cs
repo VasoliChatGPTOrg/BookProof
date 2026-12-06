@@ -12,7 +12,7 @@ public sealed partial class WorkspaceState
                 return null;
             var id = value.ElementId;
             var target = string.IsNullOrEmpty( id ) ? null : Document?.Dom.GetElementById( id );
-            int? index = value.BlockIndex is { } candidate && candidate >= 0 && candidate < Blocks.Count && ( id is null || target is not null ) ? candidate : null;
+            int? index = value.BlockIndex is { } candidate and >= 0 && candidate < Blocks.Count && ( id is null || target is not null ) ? candidate : null;
             if ( index is null && target is not null )
             {
                 index = DesignDocument.BlockContaining( Blocks, target );

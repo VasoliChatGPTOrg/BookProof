@@ -21,6 +21,7 @@ internal sealed class ProofingDictionariesPanel
                 _project.Title, _project.Entries, _personal.Title, _personal.Entries
             }
         };
+        return;
 
         DictionarySection Section( string name, string label )
         {

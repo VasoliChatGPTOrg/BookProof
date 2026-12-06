@@ -48,7 +48,7 @@ internal sealed class ZoteroConnection( string settingsPath, Func<HttpMessageInv
     {
         try
         {
-            _libraries = await Task.Run( () => Provider.LibrariesAsync( ct ), ct );
+            _libraries = await Task.Run( () => Provider.LibrariesAsync( ct ), ct ).ConfigureAwait(false);
         }
         catch ( ReferenceProviderException )
         {

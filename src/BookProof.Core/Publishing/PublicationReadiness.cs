@@ -94,7 +94,6 @@ public sealed record PublicationReadiness( ImmutableArray<PublicationCheck> Chec
     private static PublicationCheck Validation( ValidationState validation, ValidationProfile profile )
     {
         var check = validation.Check;
-        PublicationCheck Result( PublicationCheckLevel level, PublicationFinding finding, int count = 0 ) => new( PublicationCheckKind.Validation, level, finding, check.Failure, count );
 
         if ( validation.PendingDrafts > 0 )
             return Result( PublicationCheckLevel.Attention, PublicationFinding.ValidationAwaitsDrafts, validation.PendingDrafts );
@@ -111,5 +110,7 @@ public sealed record PublicationReadiness( ImmutableArray<PublicationCheck> Chec
         return check.Counts.Warnings > 0
             ? Result( PublicationCheckLevel.Attention, PublicationFinding.ValidationWarnings, check.Counts.Warnings )
             : Result( PublicationCheckLevel.Ready, PublicationFinding.ValidationCurrent );
+
+        PublicationCheck Result( PublicationCheckLevel level, PublicationFinding finding, int count = 0 ) => new( PublicationCheckKind.Validation, level, finding, check.Failure, count );
     }
 }

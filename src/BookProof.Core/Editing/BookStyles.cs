@@ -539,7 +539,7 @@ public static partial class BookStyles
     /// <summary>Older character classes can be replaced without rewriting their named-styles stylesheet.</summary>
     internal static IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> LegacyDirectClasses( Book book ) => ReadCatalog( book )
         .Where( CharacterStyles.Owns )
-        .ToDictionary( style => style.ClassName, style => ( IReadOnlyDictionary<string, string> ) style.Properties, StringComparer.Ordinal );
+        .ToDictionary( style => style.ClassName, IReadOnlyDictionary<string, string> ( style ) => style.Properties, StringComparer.Ordinal );
 
     internal static ImmutableHashSet<string> ApprovedGeneratedClasses( Book book, ValidationProfile profile )
     {

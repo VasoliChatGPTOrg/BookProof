@@ -76,12 +76,12 @@ public sealed partial class StudioWindow
         PrintPreview.ShowStale();
         PrintPreviewTask = _printPreviewRefresh.RunAsync( async work =>
         {
-            await Task.Delay( Options.Print.RefreshMilliseconds, work.Token );
+            await Task.Delay( Options.Print.RefreshMilliseconds, work.Token ).ConfigureAwait(false);
             PrintArtifacts artifacts;
             try
             {
-                var snapshot = await session.CaptureRevisionWithDraftsAsync( work.Token );
-                artifacts = await PrintEngine.RenderAsync( snapshot, profile, work.Token );
+                var snapshot = await session.CaptureRevisionWithDraftsAsync( work.Token ).ConfigureAwait(false);
+                artifacts = await PrintEngine.RenderAsync( snapshot, profile, work.Token ).ConfigureAwait(false);
             }
             catch ( Exception error ) when ( error is not OperationCanceledException )
             {
@@ -174,7 +174,7 @@ public sealed partial class StudioWindow
     /// <summary>Shows the view of the preview in the commands that state it.</summary>
     private void ShowPrintPreviewState()
     {
-        foreach ( var command in _printCommands.Values.Where( command => command.Checkable && command.Binding.Preview is not null ) )
+        foreach ( var command in _printCommands.Values.Where( command => command is { Checkable: true, Binding.Preview: not null } ) )
         {
             ShowCommandToggle( command.Id, PrintPreviewCommandState( command.Binding.Preview!.Value ) );
         }

@@ -37,7 +37,7 @@ internal sealed partial class GuiSuite
             Check( Find<NumericUpDown>( dialog, "PresentationWidth" ).Value == 740 && Find<NumericUpDown>( dialog, "PresentationZoom" ).Value == 100 && Find<CheckBox>( dialog, "PresentationFit" ).IsChecked == true );
             Check( typography.SelectedItem is ViewChoice<DocumentTypography> { Value: DocumentTypography.Book } );
             Check( font.SelectedItem is ViewChoice<ReadingFont> { Value: ReadingFont.Book } );
-            Check( paper.Width == 960 && paper.Left == 40 && !paper.FitToPane );
+            Check( paper is { Width: 960, Left: 40, FitToPane: false } );
             SaveCapture( dialog, "document-view-preferences.png" );
             dialog.Close();
         } );
@@ -101,7 +101,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "source-view-preferences" );
             studio.UpdateLayout();
             code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-            Check( Math.Abs( code.FontSize - 23.75 ) < .01 && code.SelectionLength == 7 && code.CaretOffset == 19 && buffer.Draft == draft && buffer.Modified );
+            Check( Math.Abs( code.FontSize - 23.75 ) < .01 && code is { SelectionLength: 7, CaretOffset: 19 } && buffer.Draft == draft && buffer.Modified );
             var split = studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( g => g.Classes.Contains( "studio-linked-split" ) );
             var divider = split.Children.OfType<GridSplitter>().Single();
             Check( split.RowDefinitions.Count == 3 && divider.ResizeDirection == GridResizeDirection.Rows && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom == 1 );
@@ -182,7 +182,7 @@ internal sealed partial class GuiSuite
             buffer = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "Paragraph thirty:", "Paragraph 20:" ) );
             Execute( studio, "apply-drafts" );
-            Check( list.ItemCount == 1 && list.SelectedItem is null && Find<TextBlock>( studio, "StudioCorrectionCaption" ).Text == "No selected change", studio.GlobalStatus.Text! );
+            Check( list is { ItemCount: 1, SelectedItem: null } && Find<TextBlock>( studio, "StudioCorrectionCaption" ).Text == "No selected change", studio.GlobalStatus.Text! );
             Check( bytes.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
         } );
 
@@ -665,12 +665,6 @@ internal sealed partial class GuiSuite
             var revision = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             studio.Session.UpdateDraft( revision, revision.Draft + "<!-- pending revision -->" );
             var pending = revision.Draft;
-            string? ClipboardText()
-            {
-                var task = Avalonia.Input.Platform.ClipboardExtensions.TryGetTextAsync( studio.Clipboard! );
-                Pump( task );
-                return task.GetAwaiter().GetResult();
-            }
             foreach ( var scope in new[] { BookViewScope.CurrentHtml, BookViewScope.EntireEpub } )
             {
                 foreach ( var flow in new[] { DocumentFlow.Pages, DocumentFlow.Continuous } )
@@ -713,7 +707,7 @@ internal sealed partial class GuiSuite
                             Dispatcher.UIThread.RunJobs();
                             Check( display.SelectedText == selected && Avalonia.Automation.AutomationProperties.GetHelpText( display )!.Contains( "Read-only original" ) );
                         }
-                        Check( studio.Session.Buffers.Where( b => b.Side == BookSide.Original ).All( b => b.ReadOnly && !b.Modified ) && revision.Draft == pending && Preserved( original, bytes ) );
+                        Check( studio.Session.Buffers.Where( b => b.Side == BookSide.Original ).All( b => b is { ReadOnly: true, Modified: false } ) && revision.Draft == pending && Preserved( original, bytes ) );
                     }
                 }
             }
@@ -730,6 +724,14 @@ internal sealed partial class GuiSuite
             }
             Check( refused && Preserved( original, bytes ) );
             studio.CloseTestSession();
+            return;
+
+            string? ClipboardText()
+            {
+                var task = Avalonia.Input.Platform.ClipboardExtensions.TryGetTextAsync( studio.Clipboard! );
+                Pump( task );
+                return task.GetAwaiter().GetResult();
+            }
         } );
 
         // Introduced by 83ccd10e "Verify presentation preferences never enter EPUB exports" (no issue cited): the
@@ -769,9 +771,9 @@ internal sealed partial class GuiSuite
             var first = Task.Run( () => Book.LoadAsync( before ) ).GetAwaiter().GetResult();
             var second = Task.Run( () => Book.LoadAsync( after ) ).GetAwaiter().GetResult();
             Check( baseline.Count == first.Resources.Count && first.Resources.Count == second.Resources.Count && baseline.All( r => first.Resources[ r.Key ].SequenceEqual( r.Value ) && second.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
-            Check( !studio.Session.HasDrafts && studio.State.DarkPaper && studio.State.ShowRuler && studio.State.PresentationFor( BookSide.Revision ).Width == 920 && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).SourceFontSize == 23 );
+            Check( !studio.Session.HasDrafts && studio.State is { DarkPaper: true, ShowRuler: true } && studio.State.PresentationFor( BookSide.Revision ).Width == 920 && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).SourceFontSize == 23 );
             ReopenProject( studio, "presentation-only.bookproof" );
-            Check( studio.State.DarkPaper && studio.State.ShowRuler && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).SourceFontSize == 23 );
+            Check( studio.State is { DarkPaper: true, ShowRuler: true } && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).SourceFontSize == 23 );
             Check( studio.State.PresentationFor( BookSide.Revision ) is { Typography: DocumentTypography.Proofing, Font: ReadingFont.Monospace } );
             Check( baseline.All( r => studio.Session.Project.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
             Execute( studio, "theme-system", "theme-light" );

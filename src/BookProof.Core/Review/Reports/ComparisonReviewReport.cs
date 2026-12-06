@@ -63,7 +63,6 @@ public static class ComparisonReviewReports
             .Where( fingerprint => listed.Add( fingerprint ) )
             .Select( fingerprint => new ComparisonReviewRow( fingerprint, null, ChangeReviewStatus.Restored, null, null, null, null, null, null ) );
         ImmutableArray<ComparisonReviewRow> rows = [ .. current, .. gone ];
-        int Count( ChangeReviewStatus status ) => rows.Count( row => row.Status == status );
         return new( FormatName,
             CurrentVersion,
             FileName( project.Before?.Name ),
@@ -76,6 +75,7 @@ public static class ComparisonReviewReports
             Count( ChangeReviewStatus.Skipped ),
             Count( ChangeReviewStatus.Restored ),
             rows );
+        int Count( ChangeReviewStatus status ) => rows.Count( row => row.Status == status );
     }
 
     public static string Serialize( ComparisonReviewReport report ) => JsonSerializer.Serialize( report, ComparisonReviewReportJson.Default.ComparisonReviewReport );

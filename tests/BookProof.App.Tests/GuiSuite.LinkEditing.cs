@@ -145,14 +145,14 @@ internal sealed partial class GuiSuite
         };
         Execute( studio, "insert-link" );
         var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-        Check( buffer.Modified && buffer.Error is null && Preserved( book, baseline ) );
+        Check( buffer is { Modified: true, Error: null } && Preserved( book, baseline ) );
         var inserted = buffer.Draft;
         var xml = XDocument.Parse( inserted );
         var anchor = GuiListElement( xml, "a" ).Descendants().Single( element => element.Name.LocalName == "a" );
         Check( anchor.Attribute( "href" )?.Value == "#target" && anchor.Value == "Alpha" );
         studio.DialogAnswers.Link = request =>
         {
-            Check( request.Target.Existing && request.Target.Href == "#target" );
+            Check( request.Target is { Existing: true, Href: "#target" } );
             return Task.FromResult<LinkEdit?>( new( "https://example.com/" ) );
         };
         Execute( studio, "insert-link" );

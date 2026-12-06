@@ -63,7 +63,7 @@ public sealed partial class DesignDocument : IDisposable
     /// The source index of an element's start tag, or null for an element the HTML parser implied, such as the empty
     /// paragraph a stray end tag creates; AngleSharp reports a negative position for those.
     /// </summary>
-    public static int? SourceStart( IElement element ) => element.SourceReference?.Position.Index is { } index && index >= 0 ? index : null;
+    public static int? SourceStart( IElement element ) => element.SourceReference?.Position.Index is { } index and >= 0 ? index : null;
 
     /// <summary>
     /// Ends each block the XHTML reader did not measure at its end tag or, without one, where the next block in the source
@@ -119,8 +119,6 @@ public sealed partial class DesignDocument : IDisposable
     /// <summary>Selected paragraph indices, excluding an empty endpoint at the next paragraph's start.</summary>
     public ImmutableArray<int> SelectedBlockIndices( DocumentSelection? selection, int fallback = - 1 )
     {
-        ImmutableArray<int> SingleBlock() => fallback >= 0 && fallback < Blocks.Count ? [ fallback ] : [];
-
         if ( selection is null || selection.Anchor == selection.Active )
             return SingleBlock();
         if ( selection.Anchor.Side != selection.Active.Side || selection.Anchor.Path != selection.Active.Path )
@@ -148,6 +146,8 @@ public sealed partial class DesignDocument : IDisposable
             .Select( ( element, index ) => ( Element: element, Index: index ) )
             .Where( item => SourceStart( item.Element ) is { } opening && opening < end && ElementSourceEnd( item.Element, opening ) > start )
             .Select( item => item.Index ) ];
+
+        ImmutableArray<int> SingleBlock() => fallback >= 0 && fallback < Blocks.Count ? [ fallback ] : [];
     }
 
     public string Source
@@ -248,7 +248,7 @@ public sealed partial class DesignDocument : IDisposable
     /// </summary>
     private bool TryResolveElement( DocumentLocation location, out IElement? element )
     {
-        var known = location.BlockIndex is { } candidate && candidate >= 0 && candidate < Blocks.Count ? candidate : ( int? ) null;
+        var known = location.BlockIndex is { } candidate and >= 0 && candidate < Blocks.Count ? candidate : ( int? ) null;
         if ( string.IsNullOrEmpty( location.ElementId ) )
         {
             element = ( known ?? BlockAtAnchor( location.ElementId, null ) ) is { } block ? Blocks[ block ] : null;
@@ -432,6 +432,8 @@ public sealed partial class DesignDocument : IDisposable
             }
             offset += length;
         }
+
+        return;
 
         void SetText( IText node, string text )
         {

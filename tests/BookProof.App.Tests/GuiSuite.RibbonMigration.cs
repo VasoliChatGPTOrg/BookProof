@@ -34,7 +34,6 @@ internal sealed partial class GuiSuite
             var studio = OpenRevisionSource( source );
             var code = PlaceCodeCaret( studio, BookSide.Revision, path, "Cell", 1 );
             var openedSource = code.Text;
-            bool Has( StudioRibbonTab kind ) => studio.Ribbon.Items.OfType<TabItem>().Any( tab => Equals( tab.Tag, kind ) );
             Check( Has( StudioRibbonTab.Source ) && Has( StudioRibbonTab.Table ) );
             foreach ( var ( marker, expected ) in new[]
             {
@@ -49,6 +48,8 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Check( Has( StudioRibbonTab.Source ) && !Has( StudioRibbonTab.Footnote ) );
             Check( code.Text == openedSource );
+            return;
+            bool Has( StudioRibbonTab kind ) => studio.Ribbon.Items.OfType<TabItem>().Any( tab => Equals( tab.Tag, kind ) );
         } );
 
         Test( "Reading settings survive reopening independently of the document presentation",
@@ -65,8 +66,8 @@ internal sealed partial class GuiSuite
                 Font = ReadingFont.Book
             };
             var display = preferences.ApplyTo( original );
-            Check( display.Width == 760 && display.Font == ReadingFont.Serif && display.Left == 42 );
-            Check( original.Width == 980 && original.Font == ReadingFont.Book );
+            Check( display is { Width: 760, Font: ReadingFont.Serif, Left: 42 } );
+            Check( original is { Width: 980, Font: ReadingFont.Book } );
             settings.Choose( new() );
             Check( settings.Current == new ReadingPreferences() );
         } );

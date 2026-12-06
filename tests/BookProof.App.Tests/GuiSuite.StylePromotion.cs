@@ -87,7 +87,7 @@ internal sealed partial class GuiSuite
             studio.DialogAnswers.StyleUpdate = preview =>
             {
                 inspected = true;
-                Check( preview.StyleId == BookStyles.BodyId && preview.Consumers == 2, "The approval targeted the wrong named style or scope" );
+                Check( preview is { StyleId: BookStyles.BodyId, Consumers: 2 }, "The approval targeted the wrong named style or scope" );
                 return ChoosePromotionFont();
             };
             var gallery = Find<ContentControl>( studio, "StudioStyleGallery" );

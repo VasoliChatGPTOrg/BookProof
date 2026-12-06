@@ -62,6 +62,7 @@ internal sealed partial class GuiSuite
         TypeSpace();
         Check( ( paragraph.Editor.Text ?? "" ).StartsWith( "Teh", StringComparison.Ordinal ) );
         studio.CloseTestSession();
+        return;
 
         void TypeSpace()
         {

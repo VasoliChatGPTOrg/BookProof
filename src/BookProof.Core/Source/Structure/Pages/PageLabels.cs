@@ -46,7 +46,7 @@ public static partial class PageLabels
     {
         if ( Digits().IsMatch( label ) && long.TryParse( label, NumberStyles.None, CultureInfo.InvariantCulture, out var number ) )
             return ( number + 1 ).ToString( new string( '0', label.Length ), CultureInfo.InvariantCulture );
-        if ( RomanValue( label ) is { } value && value < MaximumRoman )
+        if ( RomanValue( label ) is { } value and < MaximumRoman )
         {
             var next = Roman( value + 1 );
             return HasNoLowercase( label ) ? next.ToUpperInvariant() : next;

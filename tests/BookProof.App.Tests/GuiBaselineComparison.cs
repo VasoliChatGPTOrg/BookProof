@@ -171,7 +171,7 @@ internal static class GuiBaselineComparison
             [ "differingPixelLimit" ] = DifferingPixelLimit,
             [ "regionSize" ] = RegionSize,
             [ "regionDifferingPixelLimit" ] = RegionDifferingPixelLimit,
-            [ "results" ] = new JsonArray( [ .. results.Select( result => ( JsonNode ) new JsonObject
+            [ "results" ] = new JsonArray( [ .. results.Select( JsonNode ( result ) => new JsonObject
             {
                 [ "name" ] = result.Name,
                 [ "status" ] = result.Status,

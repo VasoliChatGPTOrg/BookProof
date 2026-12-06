@@ -15,11 +15,11 @@ internal sealed partial class GuiSuite
     /// <summary>A revision of two chapters of that many paragraphs each, open in a window 1440 wide: several A5 pages.</summary>
     private StudioWindow OpenPrintBook( int paragraphs )
     {
-        string Chapter( string name ) => string.Concat( Enumerable.Range( 1, paragraphs ).Select( index => $"<p>{name} {index}: the quick brown fox jumps over the lazy dog and returns to the start of the line.</p>" ) );
-
         var studio = OpenRevision( TwoChapterBook( Chapter( "First" ), Chapter( "Second" ) ) );
         ResizeStudio( studio, 1440 );
         return studio;
+
+        string Chapter( string name ) => string.Concat( Enumerable.Range( 1, paragraphs ).Select( index => $"<p>{name} {index}: the quick brown fox jumps over the lazy dog and returns to the start of the line.</p>" ) );
     }
 
     // Issue #446 ("Use same immutable paginated and imposed artifacts for preview/output, independent logical/sheet view
@@ -63,8 +63,6 @@ internal sealed partial class GuiSuite
             && PrintCommandChecked( studio, "print-view-logical" ) && !PrintCommandChecked( studio, "print-view-facing" ) && !PrintCommandChecked( studio, "print-view-sheet" ),
             "The preview commands do not show the default view" );
 
-        // A fitted page lies whole inside the viewport, and its guides are separate boxes: bleed, text area and trim.
-        bool Fitted() => preview.ShownUnits.All( unit => unit.Bounds.Width > 0 && unit.Bounds.Width <= preview.ViewportSize.Width && unit.Bounds.Height <= preview.ViewportSize.Height );
         Check( Fitted() && preview.ShownPercent >= PrintPreviewScale.MinimumPercent, $"The fitted page is clipped: {first.Bounds.Size} in {preview.ViewportSize}" );
         Check( first.GuidesShown && first.Guides.Select( guide => guide.Kind ).SequenceEqual( [ PrintGuideKind.Bleed, PrintGuideKind.Text, PrintGuideKind.Trim ] )
             && first.Guides.Single( guide => guide.Kind == PrintGuideKind.Trim ).Box is { Left: 0, Top: 0 } trim && trim.Width == print.PageWidthMicrometers
@@ -77,8 +75,8 @@ internal sealed partial class GuiSuite
 
         // Stepping moves by group and the status, the thumbnails and the commands follow.
         Execute( studio, "print-next-page" );
-        Check( preview.View.Page == 1 && preview.ShownUnits is [ { Unit: 1 } ] && preview.SelectedThumbnail == 1 && studio.GlobalStatus.Text == preview.StatusText
-            && preview.StatusText.Contains( UiText.Format( UiText.PrintPreviewPageOf, 2, print.PageCount ), StringComparison.Ordinal ),
+        Check( preview.View.Page == 1 && preview is { ShownUnits: [ { Unit: 1 } ], SelectedThumbnail: 1 } && studio.GlobalStatus.Text == preview.StatusText
+               && preview.StatusText.Contains( UiText.Format( UiText.PrintPreviewPageOf, 2, print.PageCount ), StringComparison.Ordinal ),
             "Next page did not show the second page: " + preview.StatusText );
         Execute( studio, "print-view-facing" );
         studio.UpdateLayout();
@@ -87,7 +85,7 @@ internal sealed partial class GuiSuite
         Pump( preview.ImagesTask );
         SaveCapture( studio, "print-preview-facing.png" );
         Execute( studio, "print-previous-page" );
-        Check( preview.ShownUnits is [ { Unit: 0 } ] && preview.View.Page == 0, "The first spread is not the first page alone" );
+        Check( preview is { ShownUnits: [ { Unit: 0 } ], View.Page: 0 }, "The first spread is not the first page alone" );
         Execute( studio, "print-previous-page" );
         Check( preview.View.Page == 0, "Stepping before the first page left the print" );
         Execute( studio, "print-view-multiple" );
@@ -177,5 +175,9 @@ internal sealed partial class GuiSuite
         Check( TopLevel.GetTopLevel( preview ) == studio && Math.Abs( preview.Artifacts!.PageWidthPoints - 419.53 ) < 1, "Returning to Print did not show the print of the current profile" );
         Check( Preserved( studio.Session.Project.After!, revision ) && studio.Session.Buffers.All( buffer => !buffer.Modified ) && !studio.Session.CanUndo, "The print preview changed the book, a draft or the history" );
         studio.CloseTestSession();
+        return;
+
+        // A fitted page lies whole inside the viewport, and its guides are separate boxes: bleed, text area and trim.
+        bool Fitted() => preview.ShownUnits.All( unit => unit.Bounds.Width > 0 && unit.Bounds.Width <= preview.ViewportSize.Width && unit.Bounds.Height <= preview.ViewportSize.Height );
     } );
 }

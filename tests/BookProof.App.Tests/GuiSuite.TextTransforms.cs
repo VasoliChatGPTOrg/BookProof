@@ -121,13 +121,14 @@ internal sealed partial class GuiSuite
         Pump( studio.SaveProjectToAsync( path ) );
         Pump( studio.LoadProjectLiveAsync( path ) );
         var result = ReadProofingCandidates( studio ).Single();
-        Check( result.MatchText == "ﬃ" && result.Language == "en" );
+        Check( result is { MatchText: "ﬃ", Language: "en" } );
         Check( studio.State.ProofingExclusions.Single().Start == source.IndexOf( 'ﬀ', StringComparison.Ordinal ) );
 
         Pick( 1 );
         Check( ReadProofingCandidates( studio ).Length == 2 && studio.State.ProofingExclusions.Count == 0 );
         Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source && studio.Session.HistoryCount == 0 );
         studio.CloseTestSession();
+        return;
 
         void Pick( int option )
         {
@@ -159,6 +160,7 @@ internal sealed partial class GuiSuite
         Check( ReadProofingCandidates( studio ).Length == 2 );
         Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source && studio.Session.HistoryCount == 0 );
         studio.CloseTestSession();
+        return;
 
         void Remove( string command, string confirmation )
         {
@@ -195,7 +197,7 @@ internal sealed partial class GuiSuite
         Pump( studio.SaveProjectToAsync( path ) );
         Pump( studio.LoadProjectLiveAsync( path ) );
         var remaining = ReadProofingCandidates( studio ).Single();
-        Check( remaining.Language == "fr" && remaining.Evidence == "pаssage" );
+        Check( remaining is { Language: "fr", Evidence: "pаssage" } );
         Check( studio.State.ProofingIgnoreRules.Single().Language == "en" );
         Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
         studio.CloseTestSession();
@@ -215,6 +217,7 @@ internal sealed partial class GuiSuite
         CheckCandidates( 2 );
         Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source && studio.Session.HistoryCount == 0 );
         studio.CloseTestSession();
+        return;
 
         void CheckCandidates( int expected )
         {

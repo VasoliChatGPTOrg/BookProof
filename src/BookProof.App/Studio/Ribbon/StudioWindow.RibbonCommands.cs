@@ -55,8 +55,8 @@ public sealed partial class StudioWindow
             "small-caps" => SmallCapsShown,
             "maximize-editor" => EditorMaximized,
             "swap-text-panes" => State.TextPanesSwapped,
-            OriginalReferenceCommand => State.Mode == WorkMode.Compare && State.OriginalPaneShown && Session.Project.Before is not null,
-            PdfReferenceCommand => State.Mode == WorkMode.Compare && State.ThreeWay,
+            OriginalReferenceCommand => State is { Mode: WorkMode.Compare, OriginalPaneShown: true } && Session.Project.Before is not null,
+            PdfReferenceCommand => State is { Mode: WorkMode.Compare, ThreeWay: true },
             "validation-epub2" => Session.Project.Profile.Ruleset == EpubRuleset.Epub2,
             "validation-epub3" => Session.Project.Profile.Ruleset == EpubRuleset.Epub3,
             "validation-profile" => Session.Project.Profile.Ruleset == EpubRuleset.Custom,
@@ -77,13 +77,13 @@ public sealed partial class StudioWindow
             async () =>
         {
             State.PresentationFor( State.ActiveSide ).FitToPane = true;
-            await RefreshLiveAsync();
+            await RefreshLiveAsync().ConfigureAwait(false);
         },
             () => State.ActivePath is null || PdfFocused ? UiText.NoDocumentSelected : null );
         _commandRouter.Register( "toggle-page-markers", async () =>
         {
             State.PageBreaks = State.PageBreaks == PageBreakDisplay.Hidden ? PageBreakDisplay.Zigzag : PageBreakDisplay.Hidden;
-            await RefreshLiveAsync();
+            await RefreshLiveAsync().ConfigureAwait(false);
         } );
         _commandRouter.Register( "open-link-target", () => FollowRibbonLinkAsync( false ), () => ContextUnavailable( StudioRibbonTab.Link ) );
         _commandRouter.Register( "footnote-go-reference", () => FollowRibbonLinkAsync( true ), () => ContextUnavailable( StudioRibbonTab.Footnote ) );
@@ -93,11 +93,11 @@ public sealed partial class StudioWindow
             var buffer = ActiveBuffer!;
             if ( buffer.Diagnostic is { } diagnostic )
             {
-                await NavigateSourceDiagnosticAsync( new( buffer, buffer.Draft, diagnostic, buffer.Modified ) );
+                await NavigateSourceDiagnosticAsync( new( buffer, buffer.Draft, diagnostic, buffer.Modified ) ).ConfigureAwait(false);
             }
             else
             {
-                await new RibbonNoticeDialog( UiText.RibbonValidateSource, UiText.Format( UiText.SourceHasNoDiagnostics, buffer.Path ) ).ShowDialog( this );
+                await new RibbonNoticeDialog( UiText.RibbonValidateSource, UiText.Format( UiText.SourceHasNoDiagnostics, buffer.Path ) ).ShowDialog( this ).ConfigureAwait(false);
             }
         },
             () => ActiveBuffer is null ? UiText.NoDocumentSelected : null );
@@ -108,7 +108,7 @@ public sealed partial class StudioWindow
         {
             CaptureWorkspaceReading();
             State.TextPanesSwapped = !State.TextPanesSwapped;
-            await RefreshLiveAsync( false );
+            await RefreshLiveAsync( false ).ConfigureAwait(false);
         },
             ComparisonContentUnavailable );
         RegisterRibbonChoices();
@@ -198,7 +198,7 @@ public sealed partial class StudioWindow
         await OpenExplorerLocationAsync( new DocumentLocation( buffer.Side, target.Path )
         {
             ElementId = target.Fragment
-        } );
+        } ).ConfigureAwait(false);
     }
 
     private void RegisterRibbonLayouts() =>
@@ -214,17 +214,17 @@ public sealed partial class StudioWindow
                 WorkspaceLayoutKind.PdfCompare => "layout-pdf",
                 WorkspaceLayoutKind.Compare => "layout-compare",
                 _ => "layout-edit"
-            } );
+            } ).ConfigureAwait(false);
             return;
         }
 
-        await ChangeWorkspaceLayoutAsync( EditingLayout );
+        await ChangeWorkspaceLayoutAsync( EditingLayout ).ConfigureAwait(false);
         RememberEditingArrangement( id );
-        await SetActiveEditorAsync( id == "layout-source" ? EditorView.Code : EditorView.Design );
+        await SetActiveEditorAsync( id == "layout-source" ? EditorView.Code : EditorView.Design ).ConfigureAwait(false);
         if ( id is "layout-proofreading" or "layout-validation" )
         {
             SelectRibbonTab( id == "layout-proofreading" ? StudioRibbonTab.Proofing : StudioRibbonTab.Epub );
-            await FocusToolAsync( id == "layout-proofreading" ? "issues" : WorkspaceDockingState.ValidationPane );
+            await FocusToolAsync( id == "layout-proofreading" ? "issues" : WorkspaceDockingState.ValidationPane ).ConfigureAwait(false);
         }
         ShowActiveLayoutName();
     }

@@ -28,19 +28,19 @@ public sealed partial class EditingSession
         }
 
         if ( action == ChangeReviewAction.AcceptRevision )
-            return await AcceptChangeAsync( change, ct );
+            return await AcceptChangeAsync( change, ct ).ConfigureAwait(false);
         var replacement = action == ChangeReviewAction.RestoreOriginal ? change.BeforeText : correction ?? "";
         var drafted = HasDrafts;
         if ( replacement == change.AfterText && !drafted )
             return new( false, false );
-        return new( await CorrectChangeAsync( change.Fingerprint, action, correction ?? "", ct ) || drafted, false );
+        return new( await CorrectChangeAsync( change.Fingerprint, action, correction ?? "", ct ).ConfigureAwait(false) || drafted, false );
     }
 
     private async Task<ChangeReviewResult> AcceptChangeAsync( TextChange change, CancellationToken ct )
     {
         var context = CaptureReviewContext( ct );
         var inputs = context.Inputs;
-        var target = await Task.Run( () => FindReviewTargetAsync( inputs, change.Fingerprint, ct ), ct );
+        var target = await Task.Run( () => FindReviewTargetAsync( inputs, change.Fingerprint, ct ), ct ).ConfigureAwait(false);
         ct.ThrowIfCancellationRequested();
         if ( !context.IsCurrent( this ) )
         {

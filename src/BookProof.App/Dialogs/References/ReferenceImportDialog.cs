@@ -26,6 +26,7 @@ internal sealed class ReferenceImportDialog : StudioDialog
             } );
         destination.SelectionChanged += ( _, _ ) => Update();
         Update();
+        return;
 
         ReferenceImportScope? Scope() => ( destination.SelectedItem as DialogOption<ReferenceImportScope?> )?.Value;
 

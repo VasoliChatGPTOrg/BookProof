@@ -74,9 +74,10 @@ public sealed class BookSnapshot
         using ( var archive = new ZipArchive( memory, ZipArchiveMode.Create, true ) )
         {
             var mime = archive.CreateEntry( EpubFormat.MimetypePath, CompressionLevel.NoCompression );
-            await using ( var stream = mime.Open() )
+            var stream = mime.Open();
+            await using (stream.ConfigureAwait(false))
             {
-                await stream.WriteAsync( Encoding.ASCII.GetBytes( EpubFormat.MimeType ), ct );
+                await stream.WriteAsync( Encoding.ASCII.GetBytes( EpubFormat.MimeType ), ct ).ConfigureAwait(false);
             }
 
             foreach ( var ( path, bytes ) in _resources )
@@ -84,8 +85,9 @@ public sealed class BookSnapshot
                 if ( path == EpubFormat.MimetypePath )
                     continue;
                 var entry = archive.CreateEntry( path, CompressionLevel.Optimal );
-                await using var stream = entry.Open();
-                await stream.WriteAsync( bytes.AsMemory(), ct );
+                var stream = entry.Open();
+                await using var stream1 = stream.ConfigureAwait(false);
+                await stream.WriteAsync( bytes.AsMemory(), ct ).ConfigureAwait(false);
             }
         }
         return memory.ToArray();

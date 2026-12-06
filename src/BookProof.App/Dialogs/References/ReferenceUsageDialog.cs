@@ -27,7 +27,6 @@ internal static class ReferenceUsageText
     internal static string Details( BibliographicItem item )
     {
         var metadata = item.Metadata;
-        string? Labelled( string label, string? value ) => string.IsNullOrWhiteSpace( value ) ? null : label + " " + value;
         string?[] parts = [ metadata.Type,
             metadata.Container,
             Labelled( "DOI", metadata.Doi ),
@@ -36,6 +35,7 @@ internal static class ReferenceUsageText
             metadata.Language,
             UiText.Format( UiText.ReferenceUsageOrigin, item.Key.Provider, item.Key.Library ) ];
         return string.Join( " · ", parts.Where( part => !string.IsNullOrWhiteSpace( part ) ) );
+        string? Labelled( string label, string? value ) => string.IsNullOrWhiteSpace( value ) ? null : label + " " + value;
     }
 
     private static string Problem( CitationAnchorStatus status ) => status switch

@@ -76,29 +76,29 @@ public sealed partial class EditingSession
         var profile = Project.Profile;
         var citations = Project.Citations;
         var prepared = await Task.Run( async () =>
-        {
-            var staged = await StageRevisionDraftsAsync( before.Book, drafts, profile, ct ).ConfigureAwait( false );
-
-            // Valid drafts form a separate checkpoint so Undo retains preceding source edits.
-            var draftDecisions = modified.Length == 0 ? null : await reviewInputs.PrepareAsync( staged, ct ).ConfigureAwait( false );
-            var checkpoint = draftDecisions is null ? before : new Snapshot( BookSnapshot.Capture( staged, ct ), [ .. draftDecisions.Reviewed ] );
-            var sourceInputs = staged.CaptureSourceResources( ct );
-            var edited = await edit( staged, ct ).ConfigureAwait( false );
-            staged = edited.Book;
-            var transformations = edited.Transformations.AddRange( SourceOffsetMapping.MetadataChanges( sourceInputs, staged, ct )
-                .Where( file => !edited.Transformations.Any( existing => existing.Path == file.Path ) ) );
-            foreach ( var document in staged.AllDocuments.Where( d => d.Dirty ) )
             {
-                SourceBuffer.ValidateXhtml( document.Serialize() );
-            }
+                var staged = await StageRevisionDraftsAsync( before.Book, drafts, profile, ct ).ConfigureAwait( false );
 
-            var committed = await BookSnapshot.Capture( staged, ct ).RestoreAsync( ct ).ConfigureAwait( false );
-            var relocated = edited.Citations is { } library ? ValidateCitations( citations, library, committed )
-                : edited.ResourceMove is { } move ? CitationAnchors.Relocate( citations, committed, move.From, move.To ) : null;
-            return ( Revision: await reviewInputs.PrepareAsync( committed, ct ).ConfigureAwait( false ),
-                Checkpoint: checkpoint, Transformations: transformations, Citations: relocated );
-        },
-            ct );
+                // Valid drafts form a separate checkpoint so Undo retains preceding source edits.
+                var draftDecisions = modified.Length == 0 ? null : await reviewInputs.PrepareAsync( staged, ct ).ConfigureAwait( false );
+                var checkpoint = draftDecisions is null ? before : new Snapshot( BookSnapshot.Capture( staged, ct ), [ .. draftDecisions.Reviewed ] );
+                var sourceInputs = staged.CaptureSourceResources( ct );
+                var edited = await edit( staged, ct ).ConfigureAwait( false );
+                staged = edited.Book;
+                var transformations = edited.Transformations.AddRange( SourceOffsetMapping.MetadataChanges( sourceInputs, staged, ct )
+                    .Where( file => !edited.Transformations.Any( existing => existing.Path == file.Path ) ) );
+                foreach ( var document in staged.AllDocuments.Where( d => d.Dirty ) )
+                {
+                    SourceBuffer.ValidateXhtml( document.Serialize() );
+                }
+
+                var committed = await BookSnapshot.Capture( staged, ct ).RestoreAsync( ct ).ConfigureAwait( false );
+                var relocated = edited.Citations is { } library ? ValidateCitations( citations, library, committed )
+                    : edited.ResourceMove is { } move ? CitationAnchors.Relocate( citations, committed, move.From, move.To ) : null;
+                return ( Revision: await reviewInputs.PrepareAsync( committed, ct ).ConfigureAwait( false ),
+                    Checkpoint: checkpoint, Transformations: transformations, Citations: relocated );
+            },
+            ct ).ConfigureAwait(false);
         ct.ThrowIfCancellationRequested();
         if ( !revision.MatchesCurrent( Project.After ) || !decisions.IsCurrent( Project ) || version != ChangeVersion ||
             Buffers.Count != buffered.Length || buffered.Any( b => b.Buffer.Revision != b.Revision ) )

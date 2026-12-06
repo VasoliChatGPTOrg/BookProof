@@ -10,14 +10,9 @@ internal sealed partial class CoreSuite
     private Task ReferenceUsageChecks() => Test( "Reference usage lists every library record with its citing places in reading order, their own locators and the places that are no longer found",
         async () =>
     {
-        var book = await ChapterBook( ( "one.xhtml", "<p id='a'>First (A 1) and (A 2).</p>" ), ( "two.xhtml", "<p id='b'>Second (B).</p><p id='c'>Third (C) and (C).</p>" ) );
+        var book = await ChapterBook( ( "one.xhtml", "<p id='a'>First (A 1) and (A 2).</p>" ), ( "two.xhtml", "<p id='b'>Second (B).</p><p id='c'>Third (C) and (C).</p>" ) ).ConfigureAwait(false);
         var bytes = ResourceBytes( book );
-        BibliographicItem Record( string id, string title ) => new( new( "bibtex", "works.bib", id ), new()
-        {
-            Title = title
-        } );
-        static CitationOccurrence Cited( string path, string element, string text, params CitationItem[] items ) => new( Guid.NewGuid(), CitationOwnership.LinkedExisting, new( path, element, text ), [ .. items ] );
-        static CitationItem Item( BibliographicItem record, string? locator = null, string? value = null ) => new( record.Key, locator, value );
+
         var ( first, second, unused ) = ( Record( "a", "First work" ), Record( "b", "Second work" ), Record( "c", "Unused work" ) );
         var later = Cited( "two.xhtml", "b", "(B)", Item( second ), Item( first, "page", "5" ) );
         var middle = Cited( "one.xhtml", "a", "(A 2)", Item( first, "page", "9" ) );
@@ -48,19 +43,29 @@ internal sealed partial class CoreSuite
         Check( usage.Matching( "  second WORK " ).Select( reference => reference.Item ).SequenceEqual( [ second ] ) && usage.Matching( "work" ).Length == 3 && usage.Matching( null ).Length == 3
             && usage.Matching( "c" ).Select( reference => reference.Item ).SequenceEqual( [ second, unused ] ) && usage.Matching( "absent" ).IsEmpty,
             "Searching the records does not match their title or key regardless of case" );
-        // #467 "Exact anchor selection": the source range is the cited text itself, the second of two equal texts when
-        // that one is cited, the whole element when markup splits the text, and nothing for a place that is gone.
-        string Selected( Book from, CitationAnchor anchor ) => CitationAnchors.SourceRange( from, anchor ) is { } range ? from.GetDocumentSource( range.Path ).Substring( range.Offset, range.Length ) : "";
         var one = book.GetDocumentSource( "one.xhtml" );
         var two = book.GetDocumentSource( "two.xhtml" );
         Check( CitationAnchors.SourceRange( book, middle.Anchor ) == ( "one.xhtml", one.IndexOf( "(A 2)", StringComparison.Ordinal ), 5 )
             && CitationAnchors.SourceRange( book, new( "two.xhtml", "c", "(C)", "Third (C) and ".Length ) ) == ( "two.xhtml", two.LastIndexOf( "(C)", StringComparison.Ordinal ), 3 )
             && CitationAnchors.SourceRange( book, removed.Anchor ) is null,
             "A citation's source range is not its own cited text" );
-        var marked = await ChapterBook( ( "one.xhtml", "<p id='a'>See (A <i>1</i>) there.</p>" ) );
+        var marked = await ChapterBook( ( "one.xhtml", "<p id='a'>See (A <i>1</i>) there.</p>" ) ).ConfigureAwait(false);
         Check( Selected( marked, new( "one.xhtml", "a", "(A 1)", 4 ) ) == "<p id='a'>See (A <i>1</i>) there.</p>", "A citation split by markup does not fall back to its element: " + Selected( marked, new( "one.xhtml", "a", "(A 1)", 4 ) ) );
 
         Check( ReferenceUsage.Read( new(), book ) is { References.IsEmpty: true, Citations: 0, NotFound: 0, Used: 0 }, "An empty library is not an empty usage" );
         Check( SameResources( book, bytes ), "Reading the usage changed the book" );
+        return;
+
+        BibliographicItem Record( string id, string title ) => new( new( "bibtex", "works.bib", id ), new()
+        {
+            Title = title
+        } );
+
+        static CitationOccurrence Cited( string path, string element, string text, params CitationItem[] items ) => new( Guid.NewGuid(), CitationOwnership.LinkedExisting, new( path, element, text ), [ .. items ] );
+        static CitationItem Item( BibliographicItem record, string? locator = null, string? value = null ) => new( record.Key, locator, value );
+
+        // #467 "Exact anchor selection": the source range is the cited text itself, the second of two equal texts when
+        // that one is cited, the whole element when markup splits the text, and nothing for a place that is gone.
+        string Selected( Book from, CitationAnchor anchor ) => CitationAnchors.SourceRange( from, anchor ) is { } range ? from.GetDocumentSource( range.Path ).Substring( range.Offset, range.Length ) : "";
     } );
 }

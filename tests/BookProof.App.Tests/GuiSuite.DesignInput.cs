@@ -76,7 +76,7 @@ internal sealed partial class GuiSuite
             paragraph = studio.EditorHost.GetVisualDescendants().OfType<EditableDesignParagraph>()
                 .Single( item => item.Tag is DocumentLocation { ElementId: "design-input" } );
             editor = paragraph.Editor;
-            Check( editor.IsKeyboardFocusWithin && editor.Text == "Start čĐorđe и ЊегошЏ finish.", "Paste did not resume typing at the edited paragraph" );
+            Check( editor is { IsKeyboardFocusWithin: true, Text: "Start čĐorđe и ЊегошЏ finish." }, "Paste did not resume typing at the edited paragraph" );
             var pastedStrong = XDocument.Parse( buffer.Draft ).Descendants( XName.Get( HtmlTags.Strong, XmlNamespaces.Xhtml ) ).Single();
             Check( pastedStrong.Value == "čĐorđe и Његош", "Paste crossed the strong span and line-break boundary" );
 
@@ -259,7 +259,6 @@ internal sealed partial class GuiSuite
         var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
         var before = buffer.Draft;
         var scroll = studio.Views[ BookSide.Revision ].DesignScroll!;
-        DocumentSelection? Range() => studio.State.ViewFor( BookSide.Revision, buffer.Path ).Selection;
 
         var start = DesignTextPoint( studio, DesignParagraphWithId( studio, "p1" ).Display, "Paragraph" );
         studio.MouseDown( start, MouseButton.Left );
@@ -277,6 +276,9 @@ internal sealed partial class GuiSuite
         Check( scroll.Offset.Y == released && Range() == range && buffer.Draft == before,
             $"The drag kept scrolling after release: {released:0} → {scroll.Offset.Y:0}" );
         studio.CloseTestSession();
+        return;
+
+        DocumentSelection? Range() => studio.State.ViewFor( BookSide.Revision, buffer.Path ).Selection;
     }
 
     /// <summary>Enough paragraphs that the Design pane scrolls well beyond one viewport.</summary>
@@ -307,6 +309,7 @@ internal sealed partial class GuiSuite
         Execute( studio, "undo", "redo" );
         CheckList( HtmlTags.UnorderedList );
         studio.CloseTestSession();
+        return;
 
         void PressListButton( string command )
         {

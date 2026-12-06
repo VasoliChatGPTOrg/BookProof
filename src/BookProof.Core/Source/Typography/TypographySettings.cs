@@ -30,7 +30,7 @@ internal static class TypographySettings
         {
             throw new InvalidDataException( ErrorText.InvalidTypographyOptions );
         }
-        if ( !options.SmartQuotes && !options.BindWords && !options.RemoveSoftHyphens && !options.NormalizeDiacritics && options.Substitutions.Length == 0 )
+        if ( options is { SmartQuotes: false, BindWords: false, RemoveSoftHyphens: false, NormalizeDiacritics: false, Substitutions.Length: 0 } )
         {
             throw new InvalidDataException( ErrorText.SelectTypographyCorrections );
         }

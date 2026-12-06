@@ -41,8 +41,6 @@ public sealed record PrintRunningSettings( string HeaderTemplate, string FooterT
     public static PrintRunningSettings Read( PrintProfile profile )
     {
         ArgumentNullException.ThrowIfNull( profile );
-        string Text( string key ) => PrintProfiles.Value( profile, key ).Text.Trim();
-        double Points( string key ) => ( double ) PrintProfiles.Value( profile, key ).Number * PointsPerMillimeter;
 
         var header = Text( HeaderKey ) switch
         {
@@ -66,5 +64,9 @@ public sealed record PrintRunningSettings( string HeaderTemplate, string FooterT
             Points( HeaderOffsetKey ),
             Points( FooterOffsetKey ),
             Text( PageMapKey ).Length > 0 );
+
+        string Text( string key ) => PrintProfiles.Value( profile, key ).Text.Trim();
+
+        double Points( string key ) => ( double ) PrintProfiles.Value( profile, key ).Number * PointsPerMillimeter;
     }
 }

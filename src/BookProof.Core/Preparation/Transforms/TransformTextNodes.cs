@@ -50,8 +50,8 @@ internal static class TransformTextNodes
     }
 
     private static bool Readable( SourceTextRun run ) =>
-        run.Ancestors.Any( element => element.Local == HtmlTags.Body && element.Namespace == XmlNamespaces.Xhtml )
-        && run.Ancestors.All( element => element.Namespace == XmlNamespaces.Xhtml && element.Local is not ( HtmlTags.Script or HtmlTags.Style ) && !element.IsSemanticReference );
+        run.Ancestors.Any( element => element is { Local: HtmlTags.Body, Namespace: XmlNamespaces.Xhtml } )
+        && run.Ancestors.All( element => element is { Namespace: XmlNamespaces.Xhtml, Local: not ( HtmlTags.Script or HtmlTags.Style ), IsSemanticReference: false } );
 
     private static TransformTextNode Decode( string source, int start, int end, CancellationToken ct )
     {

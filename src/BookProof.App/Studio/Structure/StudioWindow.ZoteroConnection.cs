@@ -12,7 +12,7 @@ public sealed partial class StudioWindow
     {
         var zotero = _runtime.Zotero;
         using var dialog = new ZoteroConnectionDialog( zotero.Connected, zotero.CheckAsync );
-        if ( await dialog.ShowDialog<bool?>( this ) is not { } connect || _closed )
+        if ( await dialog.ShowDialog<bool?>( this ).ConfigureAwait(false) is not { } connect || _closed )
             return;
         zotero.Remember( connect );
         UpdateContentCommands();
@@ -60,7 +60,7 @@ public sealed partial class StudioWindow
     {
         var web = ZoteroWeb;
         using var dialog = new ZoteroWebConnectionDialog( web.KeepsKeyAcrossSessions, web.ConnectAsync );
-        if ( await dialog.ShowDialog<bool?>( this ) is not true || _closed )
+        if ( await dialog.ShowDialog<bool?>( this ).ConfigureAwait(false) is not true || _closed )
             return;
         UpdateContentCommands();
         GlobalStatus.Text = ZoteroWebConnectionDialog.Describe( ReferenceProviderStatus.Connected, web.AccountName );
@@ -70,7 +70,7 @@ public sealed partial class StudioWindow
     private Task RefreshZoteroWebAsync() => _zoteroWebWork.RunAsync( async work =>
     {
         var web = ZoteroWeb;
-        var status = await web.RefreshAsync( work.Token );
+        var status = await web.RefreshAsync( work.Token ).ConfigureAwait(false);
         if ( !work.IsCurrent || _closed )
             return;
         UpdateContentCommands();
@@ -93,7 +93,7 @@ public sealed partial class StudioWindow
     private Task BrowseZoteroLibraryAsync() => _sourceEdits.RunAsync( async work =>
     {
         var session = Session;
-        var libraries = await _runtime.ReferenceProviders.LibrariesAsync( work.Token );
+        var libraries = await _runtime.ReferenceProviders.LibrariesAsync( work.Token ).ConfigureAwait(false);
         if ( !Current() )
             return;
         if ( libraries.IsEmpty )
@@ -104,12 +104,13 @@ public sealed partial class StudioWindow
 
         var project = session.Project.Citations;
         using var dialog = new ZoteroLibraryDialog( libraries, project.Items.Select( item => item.Key ).ToHashSet() );
-        if ( await dialog.ShowDialog<BibliographicItem[]?>( this ) is not { Length: > 0 } chosen || !Current() )
+        if ( await dialog.ShowDialog<BibliographicItem[]?>( this ).ConfigureAwait(false) is not { Length: > 0 } chosen || !Current() )
             return;
         var preview = new ReferenceImport( [ .. chosen ], 0 ).Preview( project, work.Token );
         session.ChangeCitations( project, preview.Apply( project ) );
         UpdateContentCommands();
         GlobalStatus.Text = UiText.Format( UiText.ZoteroRecordsAdded, preview.Added.Length, preview.Duplicates, preview.Conflicts );
+        return;
 
         bool Current() => work.IsCurrent && !_closed && ReferenceEquals( Session, session ) && session.Project.After is not null;
     } );

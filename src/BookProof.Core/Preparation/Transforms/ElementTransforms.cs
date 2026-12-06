@@ -79,7 +79,7 @@ public abstract class ElementTransformRuleSet<TRule>
     {
         if ( rule.Selector.Trim().Length == 0 )
             return ErrorText.Format( ErrorText.CssRuleNeedsSelector, rule.Name );
-        return rule.Scope.Kind == TransformScopeKind.ListedResources && rule.Scope.Paths.IsEmpty ? ErrorText.Format( ErrorText.TransformRuleListsNoResources, rule.Name ) : null;
+        return rule.Scope is { Kind: TransformScopeKind.ListedResources, Paths.IsEmpty: true } ? ErrorText.Format( ErrorText.TransformRuleListsNoResources, rule.Name ) : null;
     }
 }
 

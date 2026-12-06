@@ -39,7 +39,7 @@ public sealed partial class StudioWindow
         }
 
         SetWorkMode( State.Mode );
-        await RefreshLiveAsync();
+        await RefreshLiveAsync().ConfigureAwait(false);
     }
 
     /// <summary>
@@ -57,7 +57,7 @@ public sealed partial class StudioWindow
         var consequence = side == BookSide.Original ? UiText.RemoveOriginalConsequence
             : drafts.Length == 0 ? UiText.RemoveRevisionConsequence
             : UiText.RemoveRevisionConsequence + " " + UiText.Format( UiText.RemoveRevisionDiscardsDrafts, drafts.Length );
-        if ( await Choices.RemoveSourceAsync( this, book.Title, consequence ) != ConfirmationChoice.Discard
+        if ( await Choices.RemoveSourceAsync( this, book.Title, consequence ).ConfigureAwait(false) != ConfirmationChoice.Discard
             || !ReferenceEquals( session, Session ) || !ReferenceEquals( Session.BookFor( side ), book )
             || Session.Buffers.Count( buffer => buffer.Side == side && buffer.Modified ) != drafts.Length )
             return;
@@ -81,7 +81,7 @@ public sealed partial class StudioWindow
         }
 
         SetWorkMode( State.Mode );
-        await RefreshLiveAsync();
+        await RefreshLiveAsync().ConfigureAwait(false);
         GlobalStatus.Text = UiText.Format( UiText.BookSourceRemoved, SideCaption( side ) );
     }
 
@@ -91,7 +91,7 @@ public sealed partial class StudioWindow
         => _closed ? Task.CompletedTask : _reviewRefresh.RunAsync( async work =>
         {
             using var report = Work.Begin( WorkKind.Refreshing, UiText.WorkRefreshing, _reviewRefresh.Cancel );
-            await RefreshWorkspaceAsync( captureLocations, work );
+            await RefreshWorkspaceAsync( captureLocations, work ).ConfigureAwait(false);
         } );
 
     private async Task RefreshWorkspaceAsync( bool captureLocations, LatestOperation.Ticket work )
@@ -102,7 +102,7 @@ public sealed partial class StudioWindow
         var previousComparison = LiveComparison;
         var previousChange = _liveChange;
         var previousOriginal = _analysis.ComparedOriginal;
-        if ( !await _analysis.PrepareAsync( session.Project, session.ChangeVersion, ct: work.Token ) || !work.IsCurrent || _closed || !ReferenceEquals( session, Session ) )
+        if ( !await _analysis.PrepareAsync( session.Project, session.ChangeVersion, ct: work.Token ).ConfigureAwait(false) || !work.IsCurrent || _closed || !ReferenceEquals( session, Session ) )
             return;
         _analysis.ReconcileReviewDecisions( session );
         if ( captureLocations )
@@ -119,7 +119,7 @@ public sealed partial class StudioWindow
             RestoreRefreshedReading( restoring );
         }
         QueuePositionStatus();
-        await FollowLivePdfAsync();
+        await FollowLivePdfAsync().ConfigureAwait(false);
     }
 
     /// <summary>Rebuilds panes, changes, explorer, tabs, status and commands for the prepared comparison.</summary>
@@ -127,7 +127,7 @@ public sealed partial class StudioWindow
     {
         UpdateWorkModeControls();
         CleanupLiveViews();
-        var triple = State.ThreeWay && State.Mode == WorkMode.Compare;
+        var triple = State is { ThreeWay: true, Mode: WorkMode.Compare };
         PdfFocused &= triple;
         ApplyResponsiveWorkspace();
         if ( !triple )
@@ -224,7 +224,7 @@ public sealed partial class StudioWindow
         {
             panes.Add( LivePdfPane() );
         }
-        BookSide[] order = State.Mode == WorkMode.Compare && State.TextPanesSwapped ? [ BookSide.Revision, BookSide.Original ] : [ BookSide.Original, BookSide.Revision ];
+        BookSide[] order = State is { Mode: WorkMode.Compare, TextPanesSwapped: true } ? [ BookSide.Revision, BookSide.Original ] : [ BookSide.Original, BookSide.Revision ];
         foreach ( var side in order )
         {
             if ( State.Mode == WorkMode.Edit && ( side == BookSide.Original || !hasRevision ) )
@@ -433,14 +433,26 @@ public sealed partial class StudioWindow
     private void AttachCodeDraftSync( NativeCodeEditor source, SourceBuffer buffer, DocumentViewState state )
     {
         var syncing = false;
+        source.TextArea.SelectionChanged += SelectionChanged;
+        source.TextArea.Caret.PositionChanged += SelectionChanged;
+        buffer.Changed += SyncSource;
+        Views.Register( () => buffer.Changed -= SyncSource );
+        source.TextChanged += ( _, _ ) =>
+        {
+            if ( _rendering.Suppressed || !Views.IsCurrent( buffer, source ) || buffer.ReadOnly || source.Text == buffer.Draft )
+                return;
+            Session.UpdateDraft( buffer, source.Text );
+            PublishSourceSelection();
+        };
+        return;
+
         void SelectionChanged( object? sender, EventArgs args )
         {
             if ( syncing || _rendering.Suppressed || _restoringLocations.Suppressed || !Views.IsCurrent( buffer, source ) || source.Text != buffer.Draft )
                 return;
             PublishSourceSelection();
         }
-        source.TextArea.SelectionChanged += SelectionChanged;
-        source.TextArea.Caret.PositionChanged += SelectionChanged;
+
         void SyncSource( object? sender, EventArgs args )
         {
             if ( source.Text == buffer.Draft )
@@ -464,15 +476,7 @@ public sealed partial class StudioWindow
                 syncing = false;
             }
         }
-        buffer.Changed += SyncSource;
-        Views.Register( () => buffer.Changed -= SyncSource );
-        source.TextChanged += ( _, _ ) =>
-        {
-            if ( _rendering.Suppressed || !Views.IsCurrent( buffer, source ) || buffer.ReadOnly || source.Text == buffer.Draft )
-                return;
-            Session.UpdateDraft( buffer, source.Text );
-            PublishSourceSelection();
-        };
+
         void PublishSourceSelection()
         {
             CaptureCodeSelection( buffer, source, state );
@@ -506,14 +510,15 @@ public sealed partial class StudioWindow
             Content = stack
         };
         Views[ buffers[ 0 ].Side ].CodeScroll = scroll;
-        void ActivateCode()
-        {
-            ActivateRenderedSubview( buffers[ 0 ].Side, State.ActiveResources.GetValueOrDefault( buffers[ 0 ].Side, buffers[ 0 ].Path ), EditorView.Code );
-        }
         scroll.AddHandler( PointerWheelChangedEvent, ( _, _ ) => ActivateCode(), Avalonia.Interactivity.RoutingStrategies.Tunnel, true );
         scroll.AddHandler( PointerPressedEvent, ( _, _ ) => ActivateCode(), Avalonia.Interactivity.RoutingStrategies.Tunnel, true );
         scroll.ScrollChanged += ( _, _ ) => QueueViewportReading( buffers[ 0 ].Side, EditorView.Code );
         return scroll;
+
+        void ActivateCode()
+        {
+            ActivateRenderedSubview( buffers[ 0 ].Side, State.ActiveResources.GetValueOrDefault( buffers[ 0 ].Side, buffers[ 0 ].Path ), EditorView.Code );
+        }
     }
 
     private Grid LiveSplit( SourceBuffer[] buffers )
@@ -567,13 +572,6 @@ public sealed partial class StudioWindow
     {
         var work = new LatestOperation();
         Views.Own( work );
-        void RefreshPreview( object? sender, EventArgs args )
-        {
-            if ( ReferenceEquals( sender, _designChanging ) )
-                return;
-            UpdateSplitPreviewStatus( buffers, preview, validity );
-            PreviewUpdateTask = RefreshSplitPreviewAsync( buffers, preview, validity, work );
-        }
         foreach ( var buffer in buffers )
         {
             buffer.Changed += RefreshPreview;
@@ -586,6 +584,15 @@ public sealed partial class StudioWindow
                 buffer.Changed -= RefreshPreview;
             }
         } );
+        return;
+
+        void RefreshPreview( object? sender, EventArgs args )
+        {
+            if ( ReferenceEquals( sender, _designChanging ) )
+                return;
+            UpdateSplitPreviewStatus( buffers, preview, validity );
+            PreviewUpdateTask = RefreshSplitPreviewAsync( buffers, preview, validity, work );
+        }
     }
 
     private async Task RefreshSplitPreviewAsync( SourceBuffer[] buffers, ContentControl preview, TextBlock validity, LatestOperation work )
@@ -593,7 +600,7 @@ public sealed partial class StudioWindow
         using var operation = work.Begin();
         try
         {
-            await Task.Delay( Options.Timing.DraftPreviewMilliseconds, operation.Token );
+            await Task.Delay( Options.Timing.DraftPreviewMilliseconds, operation.Token ).ConfigureAwait(false);
             if ( !operation.IsCurrent )
                 return;
             preview.Content = LiveDesignDocuments( buffers, split: true );

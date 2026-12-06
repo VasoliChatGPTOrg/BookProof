@@ -225,8 +225,8 @@ public static class CitationInsertion
 
     /// <summary>The innermost body element whose content holds the range, when it accepts phrasing content.</summary>
     private static SourceElement? ContentParent( SourceElement[] elements, int start, int end ) => elements
-        .Where( element => !element.Empty && element.OpenEnd <= start && end <= element.CloseStart )
-        .MaxBy( element => element.Depth ) is { } parent && parent.Namespace == XmlNamespaces.Xhtml && HtmlGrammar.PhrasingParents.Contains( parent.Local ) &&
+            .Where( element => !element.Empty && element.OpenEnd <= start && end <= element.CloseStart )
+            .MaxBy( element => element.Depth ) is { Namespace: XmlNamespaces.Xhtml } parent && HtmlGrammar.PhrasingParents.Contains( parent.Local ) &&
         ( parent.InBody || parent.Local == HtmlTags.Body ) ? parent : null;
 
     /// <summary>A selection can be replaced when it lies in one phrasing parent and holds only whole inline elements without IDs and no citation text.</summary>

@@ -21,7 +21,7 @@ internal sealed partial class GuiSuite
             var sync = buttons.Single( button => button.Classes.Contains( "studio-divider-sync-now" ) );
             var locked = buttons.Single( button => button.Classes.Contains( "studio-divider-sync-lock" ) );
             var options = buttons.Single( button => button.Classes.Contains( "studio-divider-sync-options" ) );
-            Check( buttons.All( button => button.IsEffectivelyVisible && button.Bounds.Width > 0 ) && sync.IsEnabled && !locked.Classes.Contains( "locked" ),
+            Check( buttons.All( button => button is { IsEffectivelyVisible: true, Bounds.Width: > 0 } ) && sync.IsEnabled && !locked.Classes.Contains( "locked" ),
                 "Manual synchronization did not show the sync, lock and options buttons with the lock released" );
             // Pointer hit testing uses the rendered scene, and a disabled workspace passes the pointer through to the window: the
             // check waits for an enabled workspace and renders the laid-out divider before pointing at it.
@@ -105,7 +105,6 @@ internal sealed partial class GuiSuite
             // In freshly opened books the navigation map may still be building when the selection's automatic
             // synchronization asks for it, which is when it used to report its waiting message.
             var ( studio, leader ) = OpenLockedSecondChapter();
-            string SyncDetail() => Avalonia.Automation.AutomationProperties.GetHelpText( studio.Commands[ "sync" ].First() ) ?? "";
             var locked = SyncDetail();
             Check( leader.TextArea.Focus(), "The Revision Code editor could not receive keyboard focus" );
             leader.Select( leader.Text.IndexOf( "Paragraph 20", StringComparison.Ordinal ), "Paragraph".Length );
@@ -123,6 +122,8 @@ internal sealed partial class GuiSuite
             Check( studio.GlobalStatus.Text != UiText.ContentSelectionUnchanged && SyncDetail().EndsWith( studio.GlobalStatus.Text!, StringComparison.Ordinal ),
                 $"Sync now did not report its result in both places: {studio.GlobalStatus.Text} · detail {SyncDetail()}" );
             studio.CloseTestSession();
+            return;
+            string SyncDetail() => Avalonia.Automation.AutomationProperties.GetHelpText( studio.Commands[ "sync" ].First() ) ?? "";
         } );
 
         Test( "Scrolling the other book with the wheel makes it lead locked synchronization",

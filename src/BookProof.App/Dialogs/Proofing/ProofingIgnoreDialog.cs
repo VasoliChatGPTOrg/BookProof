@@ -32,6 +32,7 @@ internal sealed class ProofingIgnoreDialog : StudioDialog
                 Classes = { "studio-dialog-form" },
                 Children = { list, StudioControls.Row( remove, all ) }
             } );
+        return;
 
         ProofingIgnoreChoice Choose( ProofingIgnoreAction action ) => new( action, list.SelectedIndex );
 

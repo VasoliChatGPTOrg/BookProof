@@ -40,8 +40,8 @@ public sealed partial class StudioWindow
     private async Task<Bitmap?> RenderContinuousPdfPageAsync( int page, CancellationToken ct )
     {
         var pdf = Session.Project.PdfContent;
-        var png = await PdfRenderer.GetAsync( page ).WaitAsync( ct );
-        return await CreatePdfDisplayBitmapAsync( png, State.PdfView.NightColors, () => !ct.IsCancellationRequested && pdf == Session.Project.PdfContent, ct );
+        var png = await PdfRenderer.GetAsync( page ).WaitAsync( ct ).ConfigureAwait(false);
+        return await CreatePdfDisplayBitmapAsync( png, State.PdfView.NightColors, () => !ct.IsCancellationRequested && pdf == Session.Project.PdfContent, ct ).ConfigureAwait(false);
     }
 
     /// <summary>The reader scrolled another page under the reading line: it becomes the shown page and leads locked synchronization.</summary>
@@ -59,7 +59,7 @@ public sealed partial class StudioWindow
 
         QueuePositionStatus();
         UpdateSelectedChangeDetails();
-        if ( State.ThreeWay && State.Mode == WorkMode.Compare )
+        if ( State is { ThreeWay: true, Mode: WorkMode.Compare } )
         {
             PdfNavigationChanged();
         }
@@ -135,10 +135,10 @@ public sealed partial class StudioWindow
         CapturePdfReading();
         State.PdfView.Continuous = !State.PdfView.Continuous;
         Session.Touch();
-        await RefreshLiveAsync( false );
+        await RefreshLiveAsync( false ).ConfigureAwait(false);
         if ( !State.PdfView.Continuous )
         {
-            await RenderLivePdfAsync();
+            await RenderLivePdfAsync().ConfigureAwait(false);
         }
 
         UpdatePdfContinuousControls();

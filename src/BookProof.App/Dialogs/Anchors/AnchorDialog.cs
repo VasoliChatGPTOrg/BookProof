@@ -14,13 +14,6 @@ internal sealed class AnchorDialog : StudioDialog
         var status = Register( "AnchorStatus", StudioControls.WrappedText( "" ) );
         var insert = PrimaryButton( UiText.InsertAnchorAction, () => name.Text?.Trim() );
         Register( "AnchorInsert", insert );
-        void Update()
-        {
-            var id = name.Text?.Trim() ?? "";
-            status.Text = usedIds.Contains( id ) ? Core.Localization.ErrorText.Format( Core.Localization.ErrorText.AnchorIdAlreadyUsed, id )
-                : IsName( id ) ? "" : Core.Localization.ErrorText.AnchorIdInvalid;
-            insert.IsEnabled = status.Text.Length == 0;
-        }
 
         name.TextChanged += ( _, _ ) => Update();
         Update();
@@ -31,6 +24,15 @@ internal sealed class AnchorDialog : StudioDialog
                 Classes = { "studio-dialog-form" },
                 Children = { StudioControls.Text( UiText.AnchorId ), name, status }
             } );
+        return;
+
+        void Update()
+        {
+            var id = name.Text?.Trim() ?? "";
+            status.Text = usedIds.Contains( id ) ? Core.Localization.ErrorText.Format( Core.Localization.ErrorText.AnchorIdAlreadyUsed, id )
+                : IsName( id ) ? "" : Core.Localization.ErrorText.AnchorIdInvalid;
+            insert.IsEnabled = status.Text.Length == 0;
+        }
     }
 
     private static bool IsName( string id )

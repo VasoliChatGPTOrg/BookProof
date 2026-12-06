@@ -66,7 +66,7 @@ public sealed partial class StudioWindow
                 if ( _closed || path is null )
                     return;
                 ActivateBookSource( side, path );
-                await ExecuteAsync( command );
+                await ExecuteAsync( command ).ConfigureAwait(false);
             } );
             row.Children.Add( choice );
         }
@@ -96,7 +96,7 @@ public sealed partial class StudioWindow
         {
             if ( !_closed )
             {
-                await ExecuteAsync( id );
+                await ExecuteAsync( id ).ConfigureAwait(false);
             }
         } );
         return button;

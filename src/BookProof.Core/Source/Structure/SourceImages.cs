@@ -75,5 +75,5 @@ public static class SourceImages
     }
 
     private static SourceElement? At( SourceElement[] elements, int anchor, int active ) => SourceXml.At( elements.Where( element =>
-        element.InBody && element.Namespace == XmlNamespaces.Xhtml && element.Local == HtmlTags.Image ), anchor, active );
+        element is { InBody: true, Namespace: XmlNamespaces.Xhtml, Local: HtmlTags.Image } ), anchor, active );
 }

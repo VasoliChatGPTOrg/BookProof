@@ -67,7 +67,7 @@ internal sealed class BookRenderContext : PdfRenderContext
 
     public override ValueTask<RNetworkResponse?> GetResourceStream( Uri uri )
     {
-        if ( uri.IsAbsoluteUri && uri.Scheme == DataScheme )
+        if ( uri is { IsAbsoluteUri: true, Scheme: DataScheme } )
             return HostResourceLoader.LoadAsync( uri, allowNetwork: false, allowLocalFiles: false );
         if ( BookPath( uri ) is not { } path || !_book.TryGetResource( path, out var bytes ) )
         {

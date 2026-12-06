@@ -335,6 +335,8 @@ internal static class CslOutput
             position += length;
         }
 
+        return;
+
         void Map( int start, int end, Func<char, char> map )
         {
             for ( var index = start; index < end; index ++ )

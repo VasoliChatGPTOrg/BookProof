@@ -154,8 +154,7 @@ internal static partial class HeadingHeuristic
     private static int DefaultLevel( HeadingKind kind, HeadingSurvey survey ) => kind == HeadingKind.Part || !survey.HasParts ? HighestLevel : HighestLevel + 1;
 
     private static bool IsCandidate( HeuristicTextBlock block ) =>
-        block is { RunningText: true, IsLine: true, IsBlank: false, HasEmbeddedContent: false, HasOpaqueMarkup: false } &&
-        block.VisibleText.Length <= MaximumHeadingLength;
+        block is { RunningText: true, IsLine: true, IsBlank: false, HasEmbeddedContent: false, HasOpaqueMarkup: false, VisibleText.Length: <= MaximumHeadingLength };
 
     /// <summary>The heading a block's first line names, if it is a keyword with a number, a section word or a bare chapter number.</summary>
     private static Heading? Classify( HeuristicTextBlock block )

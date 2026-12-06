@@ -37,7 +37,7 @@ public static class SourceTextTransform
 
     public static SourceCleanupPreview PreviewProofingLigatures( string source, int anchor, int active, string? bookLanguage, CancellationToken ct = default )
     {
-        var documentLanguage = SourceXml.Read( source, ct ).FirstOrDefault( element => element.Local == HtmlTags.Html && element.Namespace == XmlNamespaces.Xhtml )?.Effective;
+        var documentLanguage = SourceXml.Read( source, ct ).FirstOrDefault( element => element is { Local: HtmlTags.Html, Namespace: XmlNamespaces.Xhtml } )?.Effective;
         var language = LanguageTag.NormalizeOrNull( bookLanguage ) ?? LanguageTag.NormalizeOrNull( documentLanguage ) ?? "";
         return Preview( source, anchor, active, TextTransform.ExpandLigatures, language, language, ct );
     }
@@ -73,7 +73,7 @@ public static class SourceTextTransform
                     TextTransform.SentenceCase => Sentence( original, culture, ref sentenceStart ),
                     TextTransform.Compose => original.Normalize( NormalizationForm.FormC ),
                     TextTransform.Decompose => original.Normalize( NormalizationForm.FormD ),
-                    TextTransform.ExpandLigatures => original.Length == 1 && original[ 0 ] is >= '\ufb00' and <= '\ufb06' ? original.Normalize( NormalizationForm.FormKC ) : original,
+                    TextTransform.ExpandLigatures => original is [>= '\ufb00' and <= '\ufb06'] ? original.Normalize( NormalizationForm.FormKC ) : original,
                     _ => throw new ArgumentOutOfRangeException( nameof( transform ) )
                 };
                 if ( changed != original )

@@ -14,12 +14,12 @@ internal static class SourceStylesheetLink
     internal static SourceCleanupPreview Preview( string path, string source, string stylesheet, CancellationToken ct )
     {
         var elements = SourceXml.Read( source, ct ).ToArray();
-        var head = elements.FirstOrDefault( element => element.Local == HtmlTags.Head && element.Namespace == XmlNamespaces.Xhtml && !element.Empty )
+        var head = elements.FirstOrDefault( element => element is { Local: HtmlTags.Head, Namespace: XmlNamespaces.Xhtml, Empty: false } )
             ?? throw new InvalidDataException( ErrorText.Format( ErrorText.NeedsAnXHTMLHeadForItsStylesheetLink, path ) );
         var links = elements.Where( element => element.Start > head.Start && element.End <= head.End &&
-            element.Local == HtmlTags.Link && element.Namespace == XmlNamespaces.Xhtml &&
-            element.Attribute( MarkupAttributes.Rel, "" )?.Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries ).Contains( HtmlGrammar.StylesheetRelation, StringComparer.OrdinalIgnoreCase ) == true &&
-            ResolvesTo( path, element.Attribute( MarkupAttributes.Href, "" ), stylesheet ) ).ToArray();
+                                               element is { Local: HtmlTags.Link, Namespace: XmlNamespaces.Xhtml } &&
+                                               element.Attribute( MarkupAttributes.Rel, "" )?.Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries ).Contains( HtmlGrammar.StylesheetRelation, StringComparer.OrdinalIgnoreCase ) == true &&
+                                               ResolvesTo( path, element.Attribute( MarkupAttributes.Href, "" ), stylesheet ) ).ToArray();
         if ( links.Length == 1 && !elements.Any( element => element.Start > links[ 0 ].End && element.Start < head.CloseStart &&
             element.Local is HtmlTags.Link or HtmlTags.Style ) )
             return SourceCleanupPreview.Apply( source, [], ct );

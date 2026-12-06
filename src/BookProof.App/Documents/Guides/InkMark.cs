@@ -31,9 +31,7 @@ internal readonly record struct InkMark( ImmutableArray<InkPoint> Points, InkToo
 
     private void Draw( DrawingContext context, Size box )
     {
-        Point At( InkPoint point ) => new( point.X * box.Width, point.Y * box.Height );
         var ( tool, width ) = ( Tool, Width );
-        double Thickness( InkPoint point ) => tool == InkTool.Pencil ? width * ( LightestPencil + ( 1 - LightestPencil ) * point.Pressure ) : width;
 
         if ( Points.Length == 1 )
         {
@@ -46,5 +44,10 @@ internal readonly record struct InkMark( ImmutableArray<InkPoint> Points, InkToo
         {
             context.DrawLine( new Pen( Brush, Thickness( Points[ index ] ), lineCap: PenLineCap.Round ), At( Points[ index - 1 ] ), At( Points[ index ] ) );
         }
+
+        return;
+
+        Point At( InkPoint point ) => new( point.X * box.Width, point.Y * box.Height );
+        double Thickness( InkPoint point ) => tool == InkTool.Pencil ? width * ( LightestPencil + ( 1 - LightestPencil ) * point.Pressure ) : width;
     }
 }

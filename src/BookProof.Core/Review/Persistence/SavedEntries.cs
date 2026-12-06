@@ -21,7 +21,7 @@ public static class SavedEntries
     public static JsonSerializerOptions ForEntries<T>() where T : class => EntryOptions<T>.Value;
 
     /// <summary>A copy of the options that refuses a null or missing value its annotation does not allow.</summary>
-    public static JsonSerializerOptions Annotated( JsonSerializerOptions options ) => options.RespectNullableAnnotations && options.RespectRequiredConstructorParameters
+    public static JsonSerializerOptions Annotated( JsonSerializerOptions options ) => options is { RespectNullableAnnotations: true, RespectRequiredConstructorParameters: true }
         ? options
         : AnnotatedCopies.GetValue( options, static source => new( source )
         {

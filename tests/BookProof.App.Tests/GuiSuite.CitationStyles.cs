@@ -35,8 +35,6 @@ internal sealed partial class GuiSuite
         var book = NavigationBook();
         Pump( book.ReplaceDocumentSourceAsync( "book.xhtml", CitationStyleBookSource ) );
         var studio = OpenRevision( book );
-        CitationOccurrence Cited( string id, string text, int start, BibliographicItem record ) =>
-            new( Guid.NewGuid(), CitationOwnership.LinkedExisting, new( "book.xhtml", id, text, start ), [ new( record.Key ) ] );
         studio.Session.ChangeCitations( studio.Session.Project.Citations,
             new()
             {
@@ -47,6 +45,9 @@ internal sealed partial class GuiSuite
         studio.Session.UpdateDraft( draft, "<html><p>" );
         studio.Session.MarkSaved();
         return ( studio, draft );
+
+        CitationOccurrence Cited( string id, string text, int start, BibliographicItem record ) =>
+            new( Guid.NewGuid(), CitationOwnership.LinkedExisting, new( "book.xhtml", id, text, start ), [ new( record.Key ) ] );
     }
 
     private static void SelectCitationStyle( CitationStyleDialog dialog, string title )
@@ -104,8 +105,8 @@ internal sealed partial class GuiSuite
             SelectCitationLocale( choosing, UiText.CitationLocaleSerbianLatin );
             InvokeTextDialogButton( choosing, UiText.CitationStyleUse, choose );
             var chosen = studio.Session.Project.Citations;
-            Check( chosen is { Style: "http://www.zotero.org/styles/ieee", StyleLocale: "sr-Latn-RS", CustomStyle: null } && chosen.StyleVersion is not null &&
-                chosen.Occurrences.SequenceEqual( library.Occurrences ) && studio.Session.HistoryCount == history + 1 && studio.Session.Dirty,
+            Check( chosen is { Style: "http://www.zotero.org/styles/ieee", StyleLocale: "sr-Latn-RS", CustomStyle: null, StyleVersion: not null } &&
+                   chosen.Occurrences.SequenceEqual( library.Occurrences ) && studio.Session.HistoryCount == history + 1 && studio.Session.Dirty,
                 "Use style did not save the style and locale as one step" );
             Check( Preserved( studio.Session.Project.After!, book ) && draft.Draft == "<html><p>" && draft.Error is not null,
                 "Choosing a style changed the book or the pending draft" );

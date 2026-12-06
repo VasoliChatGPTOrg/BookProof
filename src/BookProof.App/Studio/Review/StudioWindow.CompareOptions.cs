@@ -154,7 +154,7 @@ public sealed partial class StudioWindow
         {
             Scope = scope
         } );
-        await RefreshLiveAsync();
+        await RefreshLiveAsync().ConfigureAwait(false);
         GlobalStatus.Text = UiText.Format( UiText.ComparisonContentCommittedSources, ContentScopeLabel( scope ) );
     }
 
@@ -180,7 +180,7 @@ public sealed partial class StudioWindow
         {
             Granularity = granularity
         } );
-        await RefreshLiveAsync();
+        await RefreshLiveAsync().ConfigureAwait(false);
         GlobalStatus.Text = UiText.Format( UiText.DiffGranularityChanged, granularity == DiffGranularity.Word ? UiText.DiffGranularityWords : UiText.DiffGranularityCharacters );
     }
 
@@ -206,7 +206,7 @@ public sealed partial class StudioWindow
             _ => throw new ArgumentOutOfRangeException( nameof( command ) )
         };
         Session.ChangeComparisonOptions( updated );
-        await RefreshLiveAsync();
+        await RefreshLiveAsync().ConfigureAwait(false);
         GlobalStatus.Text = UiText.ComparisonOptionsUpdatedCommittedSourcesDraftsRetained;
     }
 }

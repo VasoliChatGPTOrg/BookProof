@@ -2,7 +2,7 @@ namespace Vipl.BookProof.Core;
 
 internal sealed record SourceTextRun( int Start, int End, SourceElement[] Ancestors )
 {
-    internal bool Supported => Ancestors.Any( element => element.Local == HtmlTags.Body && element.Namespace == XmlNamespaces.Xhtml ) &&
+    internal bool Supported => Ancestors.Any( element => element is { Local: HtmlTags.Body, Namespace: XmlNamespaces.Xhtml } ) &&
         Ancestors.Where( element => element.InBody ).All( element => element.Namespace == XmlNamespaces.Xhtml && HtmlGrammar.DesignSupportedElements.Contains( element.Local ) );
 }
 

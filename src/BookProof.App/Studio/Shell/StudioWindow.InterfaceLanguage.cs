@@ -64,17 +64,17 @@ public sealed partial class StudioWindow
         var project = predecessor.Session.Project;
         var pdfSource = predecessor._scan.SourcePath;
         await PresentWorkspaceAsync( () =>
-        {
-            State = predecessor.State;
-            Session = predecessor.Session;
-            _liveProjectPath = predecessor._liveProjectPath;
-            ObserveFileSession();
-        },
+            {
+                State = predecessor.State;
+                Session = predecessor.Session;
+                _liveProjectPath = predecessor._liveProjectPath;
+                ObserveFileSession();
+            },
             () => project.PdfContent.IsDefault
-            ? RefreshLiveAsync()
-            : LoadLivePdfContentAsync( project.PdfContent, project.PdfName ?? "source.pdf", preserveMapping: true, markDirty: false, sourcePath: pdfSource ),
-            UpdateFileCommands );
+                ? RefreshLiveAsync()
+                : LoadLivePdfContentAsync( project.PdfContent, project.PdfName ?? "source.pdf", preserveMapping: true, markDirty: false, sourcePath: pdfSource ),
+            UpdateFileCommands ).ConfigureAwait(false);
         GlobalStatus.Text = UiText.Format( UiText.InterfaceLanguageApplied, language );
-        await WriteRecoveryVersionAsync();
+        await WriteRecoveryVersionAsync().ConfigureAwait(false);
     }
 }

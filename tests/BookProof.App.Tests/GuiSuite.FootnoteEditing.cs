@@ -94,7 +94,7 @@ internal sealed partial class GuiSuite
         var created = buffer.Draft;
         var xml = XDocument.Parse( created );
         Check( xml.Descendants().Any( element => element.Attribute( "role" )?.Value == "doc-footnote" ), studio.GlobalStatus.Text ?? "Footnote was not inserted" );
-        Check( !buffer.Modified && buffer.Error is null );
+        Check( buffer is { Modified: false, Error: null } );
         studio.DialogAnswers.Footnote = ( target, _ ) =>
         {
             Check( target is { Existing: true, Label: "[1]", Text: "First note", References: 1 } );

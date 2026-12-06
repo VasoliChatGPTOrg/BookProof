@@ -89,7 +89,7 @@ public static partial class BibliographyGeneration
     {
         SourceAttribute[] differing =
         [
-            .. section.Attributes.Where( attribute => attribute.Local == MarkupAttributes.Lang && ( attribute.Namespace is "" or XmlNamespaces.Xml ) && attribute.Value != language )
+            .. section.Attributes.Where( attribute => attribute is { Local: MarkupAttributes.Lang, Namespace: "" or XmlNamespaces.Xml } && attribute.Value != language )
         ];
         if ( differing.Length == 0 )
             return null;

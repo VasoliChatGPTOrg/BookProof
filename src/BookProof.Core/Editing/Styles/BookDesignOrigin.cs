@@ -55,7 +55,7 @@ public static class BookDesignOrigin
             BookFiles.Remove( book, snapshot.ManagedPath );
         }
 
-        if ( snapshot.Palette is { } palette && snapshot.PalettePath is { } palettePath )
+        if ( snapshot is { Palette: { } palette, PalettePath: { } palettePath } )
         {
             if ( BookPalette.StylesheetPath( book ) is { } current && current != palettePath )
             {

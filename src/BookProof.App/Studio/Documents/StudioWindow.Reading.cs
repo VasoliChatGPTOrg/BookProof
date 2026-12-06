@@ -101,7 +101,7 @@ public sealed partial class StudioWindow
         }
 
         State.Scope = scope;
-        await RefreshLiveAsync( false );
+        await RefreshLiveAsync( false ).ConfigureAwait(false);
     }
 
     private void CaptureWorkspaceReading()
@@ -303,21 +303,10 @@ public sealed partial class StudioWindow
             var active = State.ResourceFor( side, book );
             if ( active is null )
                 continue;
-            string ReadingResource( IReadOnlyDictionary<BookSide, string> resources ) =>
-                State.ScopeFor( side, book ) == BookViewScope.EntireEpub && resources.TryGetValue( side, out var remembered ) &&
-                book.FindDocument( remembered ) is not null ? remembered : active;
             var path = ReadingResource( State.ReadingResources );
             var view = State.ViewFor( side, path );
             var reading = view.Reading ?? ( view.Position is null ? null : new ReadingPosition( view.Position ) );
             var independent = HasSplit( side, active ) && !State.IsSplitScrollLinked( side );
-            ReadingPosition? RendererReading( EditorView renderer )
-            {
-                if ( !independent )
-                    return reading;
-                var resources = renderer == EditorView.Code ? State.CodeReadingResources : State.DesignReadingResources;
-                var preference = State.ViewFor( side, ReadingResource( resources ) );
-                return ( renderer == EditorView.Code ? preference.CodeReading : preference.DesignReading ) ?? reading;
-            }
             RestoreCodeViewport( side, RendererReading( EditorView.Code ) );
             var design = RendererReading( EditorView.Design );
             if ( design is { Location: { BlockIndex: null, ElementId: null } } && Session.Open( side, design.Location.Path ).Error is not null )
@@ -326,6 +315,20 @@ public sealed partial class StudioWindow
             }
 
             RestoreDesignViewport( side, design );
+            continue;
+
+            string ReadingResource( IReadOnlyDictionary<BookSide, string> resources ) =>
+                State.ScopeFor( side, book ) == BookViewScope.EntireEpub && resources.TryGetValue( side, out var remembered ) &&
+                book.FindDocument( remembered ) is not null ? remembered : active;
+
+            ReadingPosition? RendererReading( EditorView renderer )
+            {
+                if ( !independent )
+                    return reading;
+                var resources = renderer == EditorView.Code ? State.CodeReadingResources : State.DesignReadingResources;
+                var preference = State.ViewFor( side, ReadingResource( resources ) );
+                return ( renderer == EditorView.Code ? preference.CodeReading : preference.DesignReading ) ?? reading;
+            }
         }
         foreach ( var ( key, target ) in Views.Blocks )
         {

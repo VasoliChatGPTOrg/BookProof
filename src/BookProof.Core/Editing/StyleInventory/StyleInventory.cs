@@ -66,21 +66,6 @@ public static partial class StyleInventory
         ArgumentNullException.ThrowIfNull( book );
         var rules = new Dictionary<string, List<StyleClassRule>>( StringComparer.Ordinal );
         var parser = new CssParser();
-        void Collect( string resource, string css, int offset, int lines )
-        {
-            foreach ( var rule in Rules( parser.ParseStyleSheet( css ), css, resource, offset, lines ) )
-            {
-                foreach ( var name in ClassNames( rule.Selector ) )
-                {
-                    if ( !rules.TryGetValue( name, out var named ) )
-                    {
-                        rules[ name ] = named = [];
-                    }
-
-                    named.Add( rule );
-                }
-            }
-        }
 
         foreach ( var path in book.StylesheetPaths.Order( StringComparer.Ordinal ) )
         {
@@ -133,6 +118,22 @@ public static partial class StyleInventory
                 .OrderBy( entry => entry.Origin )
                 .ThenBy( entry => entry.ClassName, StringComparer.Ordinal )
         ];
+
+        void Collect( string resource, string css, int offset, int lines )
+        {
+            foreach ( var rule in Rules( parser.ParseStyleSheet( css ), css, resource, offset, lines ) )
+            {
+                foreach ( var name in ClassNames( rule.Selector ) )
+                {
+                    if ( !rules.TryGetValue( name, out var named ) )
+                    {
+                        rules[ name ] = named = [];
+                    }
+
+                    named.Add( rule );
+                }
+            }
+        }
     }
 
     /// <summary>

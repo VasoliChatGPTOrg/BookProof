@@ -44,7 +44,7 @@ internal sealed partial class GuiSuite
             var source = buffer.Draft;
             Check( studio.SearchCommandsFor( "formatting" ).Single( command => command.Id == "apply-formatting" ).DisabledReason is not null );
             Execute( studio, "clear-formatting" );
-            Check( buffer.Draft == source && !buffer.Modified && !buffer.CanUndo && studio.GlobalStatus.Text == UiText.ContentSelectionUnchanged );
+            Check( buffer.Draft == source && buffer is { Modified: false, CanUndo: false } && studio.GlobalStatus.Text == UiText.ContentSelectionUnchanged );
             Execute( studio, "copy-formatting" );
             SelectCharacterText( studio, "view-code", "to", "Target", 0, 6 );
             Execute( studio, "apply-formatting" );

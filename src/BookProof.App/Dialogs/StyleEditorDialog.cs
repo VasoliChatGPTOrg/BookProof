@@ -271,6 +271,9 @@ internal sealed class StyleEditorDialog : StudioDialog
     private Grid Stepped( string property, string placeholder, string label, Func<string?, bool, string> step )
     {
         var field = Value( property, placeholder );
+
+        return WithHelpers( field, label, Step( false ), Step( true ) );
+
         Button Step( bool larger )
         {
             var caption = UiText.Format( larger ? UiText.IncreaseValue : UiText.DecreaseValue, label );
@@ -278,8 +281,6 @@ internal sealed class StyleEditorDialog : StudioDialog
             button.Click += ( _, _ ) => field.Text = step( field.Text, larger );
             return button;
         }
-
-        return WithHelpers( field, label, Step( false ), Step( true ) );
     }
 
     private Control Length( string property, string placeholder, string label, double minimum = 0 ) =>
@@ -302,23 +303,6 @@ internal sealed class StyleEditorDialog : StudioDialog
             Content = choices,
             Placement = Avalonia.Controls.PlacementMode.BottomEdgeAlignedRight
         };
-        void Offer( string caption, string value, Control content )
-        {
-            var choice = new Button
-            {
-                Content = content,
-                Tag = value,
-                Classes = { "studio-style-editor-color" }
-            };
-            StudioControls.Describe( choice, caption );
-            ToolTip.SetTip( choice, caption );
-            choice.Click += ( _, _ ) =>
-            {
-                field.Text = value;
-                flyout.Hide();
-            };
-            choices.Children.Add( choice );
-        }
 
         foreach ( var color in Palette )
         {
@@ -340,6 +324,24 @@ internal sealed class StyleEditorDialog : StudioDialog
         pick.Flyout = flyout;
         _swatchUpdates.Add( () => sample.Background = StylePresentation.Brush( field.Text?.Trim() ) );
         return WithHelpers( field, label, pick );
+
+        void Offer( string caption, string value, Control content )
+        {
+            var choice = new Button
+            {
+                Content = content,
+                Tag = value,
+                Classes = { "studio-style-editor-color" }
+            };
+            StudioControls.Describe( choice, caption );
+            ToolTip.SetTip( choice, caption );
+            choice.Click += ( _, _ ) =>
+            {
+                field.Text = value;
+                flyout.Hide();
+            };
+            choices.Children.Add( choice );
+        }
     }
 
     /// <summary>Marks each field whose own value the style cannot hold, so the error is visible where it was typed.</summary>

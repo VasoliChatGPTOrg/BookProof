@@ -50,8 +50,8 @@ public sealed partial class StudioWindow
                 var b = key.Index == last ? end.TextOffset : model.Blocks[ key.Index ].TextContent.Length;
                 DesignTextSelection.Select( display, backward ? b : a, backward ? a : b );
             }
-            if ( expandCaretElement && selection.Direction == SelectionDirection.None && selection.Active.SourceOffset is { } offset && model.ElementAtSourceOffset( offset ) is { } inline &&
-                inline != model.Blocks[ active ] && inline.Ancestors<IElement>().Contains( model.Blocks[ active ] ) && DesignDocument.SourceStart( inline ) is { } opening )
+            if ( expandCaretElement && selection is { Direction: SelectionDirection.None, Active.SourceOffset: { } offset } && model.ElementAtSourceOffset( offset ) is { } inline &&
+                 inline != model.Blocks[ active ] && inline.Ancestors<IElement>().Contains( model.Blocks[ active ] ) && DesignDocument.SourceStart( inline ) is { } opening )
             {
                 var display = EditableDesignParagraph.DisplayOf( target );
                 var begin = model.LocationAtSource( buffer.Side, buffer.Path, opening ).TextOffset;

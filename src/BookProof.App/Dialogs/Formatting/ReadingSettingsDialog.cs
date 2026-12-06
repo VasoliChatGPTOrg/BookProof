@@ -53,7 +53,6 @@ internal sealed class ReadingSettingsDialog : StudioDialog
         {
             Classes = { "studio-design-paper" }
         };
-        ReadingPreferences Choice() => new( scheme(), font(), scale(), leading(), width(), margin(), alignment() );
         refresh = () =>
         {
             var choice = Choice();
@@ -83,6 +82,9 @@ internal sealed class ReadingSettingsDialog : StudioDialog
         Content = ScrollingForm( [ DialogTitle( Title ) ],
             PrimaryButton( UiText.Apply, Choice ),
             form );
+        return;
+
+        ReadingPreferences Choice() => new( scheme(), font(), scale(), leading(), width(), margin(), alignment() );
 
         void AddRow( string label, Control field, Control? state = null )
         {
@@ -100,7 +102,6 @@ internal sealed class ReadingSettingsDialog : StudioDialog
         Func<T> Field<T>( string label, T current, T followed, params ( T Value, string Caption )[] items )
         {
             var choices = items.Select( item => new ViewChoice<T>( item.Value, item.Caption ) ).ToArray();
-            ViewChoice<T> Find( T wanted ) => choices.FirstOrDefault( choice => EqualityComparer<T>.Default.Equals( choice.Value, wanted ) ) ?? choices[ 0 ];
             var box = new ComboBox
             {
                 ItemsSource = choices,
@@ -110,6 +111,7 @@ internal sealed class ReadingSettingsDialog : StudioDialog
             _followBook.Add( () => box.SelectedItem = Find( followed ) );
             AddRow( label, box );
             return () => ( ( ViewChoice<T> ) box.SelectedItem! ).Value;
+            ViewChoice<T> Find( T wanted ) => choices.FirstOrDefault( choice => EqualityComparer<T>.Default.Equals( choice.Value, wanted ) ) ?? choices[ 0 ];
         }
 
         Func<double?> Number( string label, double? current, double followed, decimal min, decimal max, decimal step, string format )
@@ -129,13 +131,6 @@ internal sealed class ReadingSettingsDialog : StudioDialog
             };
             StudioControls.Describe( follows, UiText.Format( UiText.TwoPartDetail, label, UiText.FollowBookCss ) );
             var restoring = false;
-            void Follow()
-            {
-                restoring = true;
-                input.Value = ( decimal ) followed;
-                follows.IsChecked = true;
-                restoring = false;
-            }
 
             // An edited value is the reader's own; following the book again shows the book's value.
             input.ValueChanged += ( _, _ ) =>
@@ -159,6 +154,14 @@ internal sealed class ReadingSettingsDialog : StudioDialog
             _followBook.Add( Follow );
             AddRow( label, input, follows );
             return () => follows.IsChecked == true || input.Value is null ? null : ( double ) input.Value;
+
+            void Follow()
+            {
+                restoring = true;
+                input.Value = ( decimal ) followed;
+                follows.IsChecked = true;
+                restoring = false;
+            }
         }
     }
 
@@ -209,7 +212,7 @@ internal sealed class RibbonColorDialog : StudioDialog
         input.TextChanged += ( _, _ ) =>
         {
             var color = input.Text;
-            apply.IsEnabled = color is { Length: 7 } && color[ 0 ] == '#' && Color.TryParse( color, out _ );
+            apply.IsEnabled = color is ['#', _, _, _, _, _, _] && Color.TryParse( color, out _ );
             if ( apply.IsEnabled )
             {
                 swatch.Background = Brush.Parse( color! );

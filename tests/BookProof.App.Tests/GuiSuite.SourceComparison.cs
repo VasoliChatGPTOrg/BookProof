@@ -19,7 +19,7 @@ internal sealed partial class GuiSuite
             Check( semantic.IsEnabled && !studio.Commands.ContainsKey( "semantic" ), "Semantic Text remained an unimplemented placement" );
             semantic.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
             Pump( studio.CommandTask );
-            Check( studio.State.Mode == WorkMode.Compare && studio.State.ThreeWay && Find<ListBox>( studio, "StudioChanges" ).ItemCount > 0,
+            Check( studio.State is { Mode: WorkMode.Compare, ThreeWay: true } && Find<ListBox>( studio, "StudioChanges" ).ItemCount > 0,
                 "Semantic Text did not activate the existing comparison arrangement" );
             Check( buffer.Draft == draft && buffer.Modified && !studio.Session.CanUndo
                 && ReferenceEquals( before, studio.Session.Project.Before ) && ReferenceEquals( after, studio.Session.Project.After ),
@@ -44,8 +44,8 @@ internal sealed partial class GuiSuite
                 return Task.CompletedTask;
             };
             Execute( studio, "source-diff" );
-            Check( shown.Length == 2 && shown[ 0 ] is { BeforePath: "original.html", AfterPath: "book.xhtml" } && shown[ 1 ] is { BeforePath: null, AfterPath: "nav.xhtml" }
-                && studio.GlobalStatus.Text == UiText.Format( UiText.SourceFilesDiffer, 2 ) && Preserved( original, originalBytes ) && Preserved( revision, revisionBytes ),
+            Check( shown is [ { BeforePath: "original.html", AfterPath: "book.xhtml" }, { BeforePath: null, AfterPath: "nav.xhtml" } ]
+                   && studio.GlobalStatus.Text == UiText.Format( UiText.SourceFilesDiffer, 2 ) && Preserved( original, originalBytes ) && Preserved( revision, revisionBytes ),
                 "The changed source files were not listed: " + string.Join( ", ", shown.Select( file => file.Path ) ) );
         } );
 

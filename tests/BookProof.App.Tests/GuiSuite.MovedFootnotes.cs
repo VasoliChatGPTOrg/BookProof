@@ -46,11 +46,11 @@ internal sealed partial class GuiSuite
             rows.SelectedItem = rows.Items.OfType<ComparisonObservation>().Single( row => row.RevisionReference is not null );
             Dispatcher.UIThread.RunJobs();
             var reference = Find<Button>( dialog, "ComparisonObservationRevisionReference" );
-            Check( Find<Button>( dialog, "ComparisonObservationOriginalReference" ).IsVisible && reference.IsVisible && reference.IsEnabled,
+            Check( Find<Button>( dialog, "ComparisonObservationOriginalReference" ).IsVisible && reference is { IsVisible: true, IsEnabled: true },
                 "The footnote evidence did not offer its reference" );
             reference.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Dispatcher.UIThread.RunJobs();
-            Check( result.IsCompleted && result.Result is { Path: "book.xhtml" } source && source.Text[ source.Offset!.Value .. ].StartsWith( "<a id='r1'", StringComparison.Ordinal ),
+            Check( result is { IsCompleted: true, Result: { Path: "book.xhtml" } source } && source.Text[ source.Offset!.Value .. ].StartsWith( "<a id='r1'", StringComparison.Ordinal ),
                 "The reference button did not return the Revision reference" );
         } );
     }

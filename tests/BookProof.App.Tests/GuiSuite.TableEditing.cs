@@ -142,7 +142,7 @@ internal sealed partial class GuiSuite
         };
         Execute( studio, "insert-table" );
         var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-        Check( buffer.Modified && buffer.Error is null );
+        Check( buffer is { Modified: true, Error: null } );
         var xml = XDocument.Parse( buffer.Draft );
         Check( xml.Descendants().Count( element => element.Name.LocalName == "th" ) == 2 );
         Execute( studio, "table-row-below", "table-column-after", "table-header-column" );

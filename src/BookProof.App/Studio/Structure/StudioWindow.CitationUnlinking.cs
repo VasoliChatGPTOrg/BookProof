@@ -17,27 +17,28 @@ public sealed partial class StudioWindow
         var revision = session.Project.After!;
         var input = ContentEditingUnavailable() is null ? PeekContentSelection() : null;
         var scopes = await Task.Run( () => ( input is null ? [ CitationUnlinkScope.Book ] : Enum.GetValues<CitationUnlinkScope>() )
-            .ToDictionary( scope => scope,
-                scope => CitationUnlinking.Select( library,
-                    revision,
-                    scope,
-                    input?.Source.Buffer.Path ?? "",
-                    input?.Source.Text ?? "",
-                    input?.Range.Anchor ?? 0,
-                    input?.Range.Active ?? 0,
-                    work.Token ) ),
-            work.Token );
+                .ToDictionary( scope => scope,
+                    scope => CitationUnlinking.Select( library,
+                        revision,
+                        scope,
+                        input?.Source.Buffer.Path ?? "",
+                        input?.Source.Text ?? "",
+                        input?.Range.Anchor ?? 0,
+                        input?.Range.Active ?? 0,
+                        work.Token ) ),
+            work.Token ).ConfigureAwait(false);
         if ( !Current() )
             return;
 
         var initial = scopes.First( scope => !scope.Value.IsEmpty ).Key;
-        if ( await Dialogs.UnlinkCitationsAsync( this, scopes, initial ) is not { } chosen || !Current() )
+        if ( await Dialogs.UnlinkCitationsAsync( this, scopes, initial ).ConfigureAwait(false) is not { } chosen || !Current() )
             return;
 
         var removed = scopes[ chosen ];
         session.ChangeCitations( library, CitationUnlinking.Without( library, removed ) );
         UpdateContentCommands();
         GlobalStatus.Text = UiText.Format( UiText.CitationsUnlinked, removed.Length );
+        return;
 
         bool Current() => work.IsCurrent && ReferenceEquals( Session, session ) && ReferenceEquals( session.Project.Citations, library ) && !FileWriteInProgress;
     } );

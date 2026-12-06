@@ -57,7 +57,7 @@ internal sealed class ZoteroWebConnection( ICredentialStore credentials, Func<Ht
     internal async Task<ReferenceProviderStatus> ConnectAsync( string apiKey, CancellationToken ct )
     {
         var provider = new ZoteroWebProvider( _transport ??= openTransport(), apiKey, backoff );
-        var status = ( await Task.Run( () => provider.CheckAsync( ct ), ct ) ).Status;
+        var status = ( await Task.Run( () => provider.CheckAsync( ct ), ct ).ConfigureAwait(false) ).Status;
         if ( status != ReferenceProviderStatus.Connected )
             return status;
         credentials.Write( CredentialName, apiKey );
@@ -80,11 +80,11 @@ internal sealed class ZoteroWebConnection( ICredentialStore credentials, Func<Ht
         }
 
         var provider = _provider!;
-        var status = ( await Task.Run( () => provider.CheckAsync( ct ), ct ) ).Status;
+        var status = ( await Task.Run( () => provider.CheckAsync( ct ), ct ).ConfigureAwait(false) ).Status;
         Record( provider, status );
         if ( status == ReferenceProviderStatus.Connected )
         {
-            await ListAsync( provider, ct );
+            await ListAsync( provider, ct ).ConfigureAwait(false);
         }
 
         return Status;
@@ -95,7 +95,7 @@ internal sealed class ZoteroWebConnection( ICredentialStore credentials, Func<Ht
     {
         if ( _provider is { } provider )
         {
-            await ListAsync( provider, ct );
+            await ListAsync( provider, ct ).ConfigureAwait(false);
         }
 
         return _libraries;
@@ -124,7 +124,7 @@ internal sealed class ZoteroWebConnection( ICredentialStore credentials, Func<Ht
     {
         try
         {
-            var libraries = await Task.Run( () => provider.LibrariesAsync( ct ), ct );
+            var libraries = await Task.Run( () => provider.LibrariesAsync( ct ), ct ).ConfigureAwait(false);
             if ( Record( provider, ReferenceProviderStatus.Connected ) )
             {
                 _libraries = libraries;

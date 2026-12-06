@@ -52,8 +52,8 @@ public static class SourceLinks
         var end = Math.Max( anchor, active );
         var elements = SourceXml.Read( wrapped.Text, ct ).ToArray();
         var parent = elements.Single( element => element.Start == start && element.Local == HtmlTags.Span );
-        if ( elements.Any( element => element.Namespace == XmlNamespaces.Xhtml && element.Local == HtmlTags.Anchor &&
-            ( element.Start < parent.Start && element.End > parent.End || element.Start > parent.Start && element.End < parent.End ) ) )
+        if ( elements.Any( element => element is { Namespace: XmlNamespaces.Xhtml, Local: HtmlTags.Anchor } &&
+                                      ( element.Start < parent.Start && element.End > parent.End || element.Start > parent.Start && element.End < parent.End ) ) )
         {
             throw new InvalidDataException( ErrorText.LinkSelectionOverlapsAnchor );
         }
@@ -100,7 +100,7 @@ public static class SourceLinks
     }
 
     private static SourceElement? ContainingLink( SourceElement[] elements, int anchor, int active ) => elements
-        .Where( element => element.InBody && element.Namespace == XmlNamespaces.Xhtml && element.Local == HtmlTags.Anchor &&
-            element.Start <= Math.Min( anchor, active ) && element.End >= Math.Max( anchor, active ) && ( anchor != active || active < element.End ) )
+        .Where( element => element is { InBody: true, Namespace: XmlNamespaces.Xhtml, Local: HtmlTags.Anchor } &&
+                           element.Start <= Math.Min( anchor, active ) && element.End >= Math.Max( anchor, active ) && ( anchor != active || active < element.End ) )
         .MinBy( element => element.End - element.Start );
 }

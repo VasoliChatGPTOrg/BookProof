@@ -17,7 +17,7 @@ internal sealed partial class GuiSuite
         var baseline = Snapshot( studio.Session.Project.After! );
         var undoDepth = studio.Session.HistoryCount;
         Check( buffer.Modified && studio.CommandUnavailable( "style-inventory" ) is null
-            && studio.SearchCommandsFor( UiText.StyleInventoryCommandTitle ).Any( match => match.Id == "style-inventory" && match.DisabledReason is null ),
+            && studio.SearchCommandsFor( UiText.StyleInventoryCommandTitle ).Any( match => match is { Id: "style-inventory", DisabledReason: null } ),
             "The class inventory is not an available, searchable command over a revision" );
 
         // The request holds the classes of the draft; the chosen rule is opened where it stands.
@@ -33,7 +33,7 @@ internal sealed partial class GuiSuite
         Execute( studio, "style-inventory" );
         var prose = offered?.Classes.Single( entry => entry.ClassName == "prose" );
         var ghost = offered?.Classes.Single( entry => entry.ClassName == "ghost" );
-        Check( prose is { Origin: StyleClassOrigin.Author, Uses: 3, Rules: [ { Resource: "book.xhtml", Selector: ".prose" } ] } && prose.Style is not null && prose.Documents.SequenceEqual( [ "book.xhtml" ] )
+        Check( prose is { Origin: StyleClassOrigin.Author, Uses: 3, Rules: [ { Resource: "book.xhtml", Selector: ".prose" } ], Style: not null } && prose.Documents.SequenceEqual( [ "book.xhtml" ] )
             && ghost is { Origin: StyleClassOrigin.Undefined, Uses: 1, Rules.Length: 0 },
             "The inventory does not list the classes of the draft with their rules and uses: " + string.Join( "; ", offered?.Classes.Select( entry => $"{entry.Origin} {entry.ClassName} {entry.Uses}" ) ?? [] ) );
         Check( effect is { Use: { Path: "book.xhtml", BlockIndex: 0, Excerpt: "Alpha paragraph." } }

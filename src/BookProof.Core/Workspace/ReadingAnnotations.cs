@@ -133,8 +133,8 @@ public static class ReadingAnnotations
     internal static ImmutableArray<ReadingAnnotation> Restore( IEnumerable<ReadingAnnotation>? saved ) =>
         [ .. saved?
             .Where( annotation => !string.IsNullOrWhiteSpace( annotation.Id ) && Enum.IsDefined( annotation.Kind ) &&
-                Enum.IsDefined( annotation.Side ) && Colors.Contains( annotation.Color ) && !string.IsNullOrWhiteSpace( annotation.Path ) &&
-                annotation.Offset >= 0 && annotation.Length > 0 && !string.IsNullOrEmpty( annotation.Excerpt ) )
+                                  Enum.IsDefined( annotation.Side ) && Colors.Contains( annotation.Color ) && !string.IsNullOrWhiteSpace( annotation.Path ) &&
+                                  annotation is { Offset: >= 0, Length: > 0 } && !string.IsNullOrEmpty( annotation.Excerpt ) )
             .DistinctBy( annotation => annotation.Id, StringComparer.Ordinal ) ?? [] ];
 
     private static string? Normalize( string? note ) => string.IsNullOrWhiteSpace( note ) ? null : note.Trim();

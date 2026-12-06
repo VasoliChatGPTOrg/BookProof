@@ -85,7 +85,7 @@ public static class SourceLists
             .Where( element => XhtmlSourceEdit.Span( element ) is { InBody: true } span && span.Start <= offset && span.End > offset )
             .OrderBy( element => XhtmlSourceEdit.Span( element ).End - XhtmlSourceEdit.Span( element ).Start )
             .ToArray();
-        return containing.FirstOrDefault( element => element.Name.NamespaceName == XmlNamespaces.Xhtml && element.Name.LocalName == HtmlTags.ListItem )
+        return containing.FirstOrDefault( element => element.Name is { NamespaceName: XmlNamespaces.Xhtml, LocalName: HtmlTags.ListItem } )
             ?? containing.FirstOrDefault( IsEditableBlock )
             ?? throw new InvalidDataException( ErrorText.SelectAdjacentParagraphsOrListItems );
     }

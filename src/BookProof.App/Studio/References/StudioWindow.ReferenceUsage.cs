@@ -17,8 +17,8 @@ public sealed partial class StudioWindow
     {
         var session = Session;
         var ( book, library ) = ( session.Project.After!, session.Project.Citations );
-        var usage = await Task.Run( () => ReferenceUsage.Read( library, book ) );
-        if ( _closed || await Dialogs.ReferenceUsageAsync( this, usage ) is not { } location || _closed )
+        var usage = await Task.Run( () => ReferenceUsage.Read( library, book ) ).ConfigureAwait(false);
+        if ( _closed || await Dialogs.ReferenceUsageAsync( this, usage ).ConfigureAwait(false) is not { } location || _closed )
             return;
         if ( !location.Found || !ReferenceEquals( session, Session ) || !ReferenceEquals( book, session.Project.After ) || !ReferenceEquals( library, session.Project.Citations ) )
         {
@@ -27,16 +27,16 @@ public sealed partial class StudioWindow
         }
 
         var anchor = location.Occurrence.Anchor;
-        if ( await Task.Run( () => CitationAnchors.SourceRange( book, anchor ) ) is { } cited && !_closed && ReferenceEquals( book, session.Project.After ) )
+        if ( await Task.Run( () => CitationAnchors.SourceRange( book, anchor ) ).ConfigureAwait(false) is { } cited && !_closed && ReferenceEquals( book, session.Project.After ) )
         {
             await RevealSourceRangeAsync( new DocumentLocation( BookSide.Revision, cited.Path )
             {
                 SourceOffset = cited.Offset
-            }, cited.Length );
+            }, cited.Length ).ConfigureAwait(false);
         }
         else
         {
-            await OpenExplorerLocationAsync( new DocumentLocation( BookSide.Revision, anchor.Path, anchor.ElementId ) );
+            await OpenExplorerLocationAsync( new DocumentLocation( BookSide.Revision, anchor.Path, anchor.ElementId ) ).ConfigureAwait(false);
         }
 
         GlobalStatus.Text = UiText.Format( UiText.ReferenceUsageOpened, anchor.Path );

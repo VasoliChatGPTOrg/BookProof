@@ -20,7 +20,7 @@ public sealed partial class StudioWindow
         var session = Session;
         var version = session.ChangeVersion;
         var report = ComparisonReviewReports.Create( comparison, session.Project, State.SkippedChanges, State.RestoredChanges );
-        var path = await SaveLivePathAsync( FilePatterns.ReviewReportFileName, FilePatterns.ReviewReportPattern );
+        var path = await SaveLivePathAsync( FilePatterns.ReviewReportFileName, FilePatterns.ReviewReportPattern ).ConfigureAwait(false);
         if ( path is null )
             return;
         if ( !ReferenceEquals( session, Session ) || session.ChangeVersion != version || !ReferenceEquals( comparison, LiveComparison ) )
@@ -31,9 +31,9 @@ public sealed partial class StudioWindow
 
         await WriteFileAsync( FileWrite.Report,
             async () =>
-        {
-            await Storage.WriteReviewReportAsync( report, path, ProtectedFileInputs() );
-            GlobalStatus.Text = UiText.Format( UiText.ReviewReportExported, report.Rows.Length, report.Unresolved, report.Reviewed, report.Skipped, report.Restored );
-        } );
+            {
+                await Storage.WriteReviewReportAsync( report, path, ProtectedFileInputs() ).ConfigureAwait(false);
+                GlobalStatus.Text = UiText.Format( UiText.ReviewReportExported, report.Rows.Length, report.Unresolved, report.Reviewed, report.Skipped, report.Restored );
+            } ).ConfigureAwait(false);
     }
 }

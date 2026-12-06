@@ -112,7 +112,7 @@ internal static class HeuristicMarkup
         return first > 0 && source[ first - 1 ] == '>' ? first : start;
     }
 
-    private static bool IsClass( SourceAttribute attribute ) => attribute.Local == MarkupAttributes.Class && attribute.Namespace.Length == 0;
+    private static bool IsClass( SourceAttribute attribute ) => attribute is { Local: MarkupAttributes.Class, Namespace.Length: 0 };
 
     private static string Prefix( SourceElement element ) => element.Name[ .. ( element.Name.IndexOf( ':' ) + 1 ) ];
 

@@ -39,7 +39,6 @@ public sealed partial class StudioWindow
         flow.Bind( DocumentFlowPanel.ChangeAccentProperty, this.GetResourceObservable( "Studio.Accent" ) );
 
         var documents = buffers.Select( buffer => pane.OpenDesign( buffer, Session.BookFor( side ) ) ).ToArray();
-        void InvalidateAlignment( object? sender, EventArgs args ) => QueueUniformComparisonWidth();
         if ( flow.ComparisonAlignment is not null )
         {
             foreach ( var buffer in buffers )
@@ -81,8 +80,6 @@ public sealed partial class StudioWindow
             }
             QueueViewportReading( side, EditorView.Design );
         };
-        void ActivateDesign() => ActivateRenderedSubview( side,
-            State.DesignReadingResources.GetValueOrDefault( side, firstPath ), EditorView.Design );
         scroll.AddHandler( PointerWheelChangedEvent, ( _, _ ) => ActivateDesign(), RoutingStrategies.Tunnel, true );
         scroll.AddHandler( PointerPressedEvent, ( _, _ ) => ActivateDesign(), RoutingStrategies.Tunnel, true );
         pane.DesignScroll = scroll;
@@ -106,6 +103,11 @@ public sealed partial class StudioWindow
         } );
         Place( ruled, scroll, 1 );
         return ruled;
+
+        void InvalidateAlignment( object? sender, EventArgs args ) => QueueUniformComparisonWidth();
+
+        void ActivateDesign() => ActivateRenderedSubview( side,
+            State.DesignReadingResources.GetValueOrDefault( side, firstPath ), EditorView.Design );
     }
 
     private void PopulateDesignDocument( DocumentFlowPanel flow, DesignTextRenderer renderer, RenderedDesignDocument document, bool split, bool virtualize )
@@ -143,7 +145,6 @@ public sealed partial class StudioWindow
                 SourceOffset = DesignDocument.SourceStart( element ),
                 BlockIndex = blockIndex
             };
-            Control Build() => CreateDesignParagraph( document, blockIndex, renderer, positions, zoom, formatting, location );
             Control block;
             if ( virtualize )
             {
@@ -161,6 +162,8 @@ public sealed partial class StudioWindow
             block.Classes.Add( DocumentFlowPanel.BoundaryClass );
             document.Blocks.Add( index, block );
             presented.Add( element, block );
+            continue;
+            Control Build() => CreateDesignParagraph( document, blockIndex, renderer, positions, zoom, formatting, location );
         }
         if ( document.Model.Body is { } body )
         {
@@ -288,7 +291,7 @@ public sealed partial class StudioWindow
             SourceOffset = offset
         };
         ActivateBookSource( buffer.Side, buffer.Path );
-        await SetActiveEditorAsync( EditorView.Code );
+        await SetActiveEditorAsync( EditorView.Code ).ConfigureAwait(false);
         if ( _closed || !ReferenceEquals( session, Session ) )
             return;
         NavigateToBookLocation( location, buffer );
@@ -384,17 +387,6 @@ public sealed partial class StudioWindow
             ( text, source ) => document.Model.EditingOffset( element, text, source ) );
         AttachDesignParagraphKeys( edit, document, element );
 
-        void RememberEditorSelection()
-        {
-            if ( !CanRememberDesignSelection( document, blockIndex, edit ) )
-                return;
-            var start = Math.Min( edit.SelectionStart, edit.SelectionEnd );
-            var end = Math.Max( edit.SelectionStart, edit.SelectionEnd );
-            var anchor = start == end ? edit.CaretIndex : edit.CaretIndex <= start ? end : start;
-            var first = document.Model.EditingPosition( element, anchor );
-            var last = document.Model.EditingPosition( element, edit.CaretIndex );
-            CaptureDesignSelection( buffer, blockIndex, element.Id, first.TextOffset, last.TextOffset, element.TextContent.Length, first.SourceOffset, last.SourceOffset );
-        }
         edit.PropertyChanged += ( _, args ) =>
         {
             if ( args.Property == TextBox.CaretIndexProperty || args.Property == TextBox.SelectionStartProperty || args.Property == TextBox.SelectionEndProperty )
@@ -428,6 +420,18 @@ public sealed partial class StudioWindow
             }
         };
         return cell;
+
+        void RememberEditorSelection()
+        {
+            if ( !CanRememberDesignSelection( document, blockIndex, edit ) )
+                return;
+            var start = Math.Min( edit.SelectionStart, edit.SelectionEnd );
+            var end = Math.Max( edit.SelectionStart, edit.SelectionEnd );
+            var anchor = start == end ? edit.CaretIndex : edit.CaretIndex <= start ? end : start;
+            var first = document.Model.EditingPosition( element, anchor );
+            var last = document.Model.EditingPosition( element, edit.CaretIndex );
+            CaptureDesignSelection( buffer, blockIndex, element.Id, first.TextOffset, last.TextOffset, element.TextContent.Length, first.SourceOffset, last.SourceOffset );
+        }
     }
 
     private void UpdateDesignDraft( RenderedDesignDocument document, IElement element, DesignParagraphTextBox edit, int blockIndex, Action rememberSelection )

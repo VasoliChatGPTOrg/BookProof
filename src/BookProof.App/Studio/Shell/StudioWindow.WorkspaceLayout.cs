@@ -134,7 +134,7 @@ public sealed partial class StudioWindow
             return;
         e.Handled = true;
         FloatingToolCommandTask = ExecuteAsync( id );
-        await FloatingToolCommandTask;
+        await FloatingToolCommandTask.ConfigureAwait(false);
     }
 
     private bool ToolPaneSelected( string id ) => ToolDock?.IsSelected( id ) ?? ( id == FindPane && SelectedPane( _document.Tools ) == FindPane );
@@ -229,7 +229,7 @@ public sealed partial class StudioWindow
         if ( id == CorrectionPane && action != "hide" && State.Mode != WorkMode.Compare )
         {
             SetWorkMode( WorkMode.Compare );
-            await RefreshLiveAsync();
+            await RefreshLiveAsync().ConfigureAwait(false);
         }
         CaptureWorkspaceReading();
         switch ( action )
@@ -449,7 +449,6 @@ public sealed partial class StudioWindow
     private WorkspaceToolLayout CaptureToolLayout()
     {
         var editor = ( Grid ) DocumentHost.Content!;
-        double Width( int column, GridLength remembered, double fallback ) => Body.ColumnDefinitions[ column ].Width.Value > 0 ? Body.ColumnDefinitions[ column ].Width.Value : remembered.IsAbsolute ? remembered.Value : fallback;
         var result = WorkspaceToolLayout.Normalize( new()
         {
             NavigatorWidth = Width( 0, _navigatorPanelWidth, WorkspaceToolLayout.DefaultNavigatorWidth ),
@@ -466,6 +465,7 @@ public sealed partial class StudioWindow
         }
 
         return result;
+        double Width( int column, GridLength remembered, double fallback ) => Body.ColumnDefinitions[ column ].Width.Value > 0 ? Body.ColumnDefinitions[ column ].Width.Value : remembered.IsAbsolute ? remembered.Value : fallback;
     }
 
     private void ApplyToolLayout( WorkspaceToolLayout? saved )
@@ -580,7 +580,7 @@ public sealed partial class StudioWindow
         var kind = LayoutTarget( command, current );
         var custom = command != "layout-reset" && State.LayoutPresets.TryGetValue( kind, out _ );
         var preset = custom ? WorkspaceLayouts.Normalize( State.LayoutPresets[ kind ], kind ) : WorkspaceLayouts.Default( kind );
-        await ApplyLayoutPresetAsync( kind, preset );
+        await ApplyLayoutPresetAsync( kind, preset ).ConfigureAwait(false);
         GlobalStatus.Text = command == "layout-reset" ? UiText.Format( UiText.DefaultLayoutRestoredSavedSlotsRetained, LayoutTitle( kind ) ) : UiText.Format( UiText.LayoutLoadedDraftsAndReadingPositionsRetained, LayoutTitle( kind ), custom ? UiText.SavedLayoutSuffix : UiText.DefaultLayoutSuffix );
     }
 
@@ -592,7 +592,7 @@ public sealed partial class StudioWindow
             ApplyLayoutPanels( kind, preset );
             ApplyLayoutSources( preset );
             _focusRestoredDocument = true;
-            await RefreshLiveAsync( false );
+            await RefreshLiveAsync( false ).ConfigureAwait(false);
             ApplyToolLayout( preset.Tools );
             ToolDock?.RestoreProjectSelections( preset.Docking );
             RestoreDockReading();
@@ -674,7 +674,7 @@ public sealed partial class StudioWindow
 
         FitRibbonHeader();
         ArrangeGlobalStatus( width );
-        var triple = State.Mode == WorkMode.Compare && State.ThreeWay;
+        var triple = State is { Mode: WorkMode.Compare, ThreeWay: true };
         var hideNavigator = _layoutBeforeMaximize is not null || ToolDock?.Count( DockRegion.Left ) == 0 || width < StudioLayout.Number( "Shell.NavigatorHideBelow" ) && !State.NavigatorPinned;
         var hideInspector = _layoutBeforeMaximize is not null || ToolDock?.Count( DockRegion.Right ) == 0 || State.InspectorHidden || ( width < StudioLayout.Number( "Shell.InspectorHideBelow" ) || triple ) && !State.InspectorPinned;
         ConstrainPanelWidths( width, hideNavigator, hideInspector );
@@ -696,7 +696,6 @@ public sealed partial class StudioWindow
         var minimum = ( left > 0 ? leftMinimum : 0 ) + ( right > 0 ? rightMinimum : 0 );
         var extra = Math.Max( 0, budget - minimum );
         var requested = Math.Max( 0, left - leftMinimum ) + Math.Max( 0, right - rightMinimum );
-        double Fit( double value, double min ) => min + ( requested > 0 ? extra * Math.Max( 0, value - min ) / requested : 0 );
         if ( left > 0 )
         {
             _navigatorPanelWidth = new( Fit( left, leftMinimum ) );
@@ -707,6 +706,10 @@ public sealed partial class StudioWindow
             _inspectorPanelWidth = new( Fit( right, rightMinimum ) );
             Body.ColumnDefinitions[ 4 ].Width = _inspectorPanelWidth;
         }
+
+        return;
+
+        double Fit( double value, double min ) => min + ( requested > 0 ? extra * Math.Max( 0, value - min ) / requested : 0 );
     }
 
     private void ApplyPanel( Control panel, int column, int gutter, bool hide, ref GridLength remembered )
@@ -762,7 +765,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "paper-theme", async () =>
         {
             State.DarkPaper = !State.DarkPaper;
-            await RefreshLiveAsync();
+            await RefreshLiveAsync().ConfigureAwait(false);
             GlobalStatus.Text = State.DarkPaper ? UiText.DarkDocumentPaper : UiText.LightDocumentPaper;
         } );
     }
@@ -782,9 +785,9 @@ public sealed partial class StudioWindow
     /// </summary>
     private async Task StartComparisonAsync()
     {
-        if ( await ComparisonSourcesReadyAsync() )
+        if ( await ComparisonSourcesReadyAsync().ConfigureAwait(false) )
         {
-            await SwitchWorkModeAsync( WorkMode.Compare );
+            await SwitchWorkModeAsync( WorkMode.Compare ).ConfigureAwait(false);
         }
     }
 
@@ -793,7 +796,7 @@ public sealed partial class StudioWindow
     {
         if ( Session.Project.After is null || Session.Project.Before is not null || !Session.Project.PdfContent.IsDefault )
             return true;
-        await ChooseBookSourceAsync( BookSide.Original );
+        await ChooseBookSourceAsync( BookSide.Original ).ConfigureAwait(false);
         if ( _closed )
             return false;
         if ( Session.Project.Before is null )
@@ -814,7 +817,7 @@ public sealed partial class StudioWindow
         }
 
         SetWorkMode( mode );
-        await RefreshLiveAsync();
+        await RefreshLiveAsync().ConfigureAwait(false);
     }
 
     private void RegisterDocumentTabCommands()
@@ -827,7 +830,7 @@ public sealed partial class StudioWindow
         {
             if ( !PdfFocused && State.ActivePath is { } moving )
             {
-                await MoveDocumentTabAsync( new( State.ActiveSide, moving ), id == "move-tab-left" ? - 1 : 1 );
+                await MoveDocumentTabAsync( new( State.ActiveSide, moving ), id == "move-tab-left" ? - 1 : 1 ).ConfigureAwait(false);
             }
         },
             _ => HasActiveBookTab ? null : UiText.SelectAnOpenBookDocumentToReorder );
@@ -836,7 +839,7 @@ public sealed partial class StudioWindow
         {
             if ( !PdfFocused && State.ActivePath is { } closing )
             {
-                await CloseDocumentTabAsync( new( State.ActiveSide, closing ) );
+                await CloseDocumentTabAsync( new( State.ActiveSide, closing ) ).ConfigureAwait(false);
             }
         },
             () => HasActiveBookTab ? null : UiText.SelectAnOpenBookDocumentToClose );
@@ -852,7 +855,7 @@ public sealed partial class StudioWindow
         {
             if ( ToolDock is not null )
             {
-                await ChangeToolDockAsync( "hide", "inspector" );
+                await ChangeToolDockAsync( "hide", "inspector" ).ConfigureAwait(false);
             }
             else
             {
@@ -872,7 +875,7 @@ public sealed partial class StudioWindow
             var parts = id.Split( ':', 3 );
             if ( parts.Length == 3 && ToolDock?.PaneIds.Contains( parts[ 2 ] ) == true )
             {
-                await ChangeToolDockAsync( parts[ 1 ], parts[ 2 ] );
+                await ChangeToolDockAsync( parts[ 1 ], parts[ 2 ] ).ConfigureAwait(false);
             }
         },
             () => ToolDock is null || _closingDocument.Suppressed ? UiText.WaitForTheCurrentToolOrDocumentOperation : null );

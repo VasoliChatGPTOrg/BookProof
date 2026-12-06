@@ -7,7 +7,7 @@ public sealed partial class EditingSession
     {
         RequireRevisionContent( buffer );
         var profile = Project.Profile;
-        return await FootnoteTransactionAsync( ( catalog, token ) => SourceFootnotes.Apply( catalog, buffer.Path, anchor, active, edit, profile, token ), ct );
+        return await FootnoteTransactionAsync( ( catalog, token ) => SourceFootnotes.Apply( catalog, buffer.Path, anchor, active, edit, profile, token ), ct ).ConfigureAwait(false);
     }
 
     /// <summary>Inserts a reference at the caret and a new endnote with its backlink in <paramref name="notesPath"/> as one Undo step.</summary>
@@ -45,19 +45,19 @@ public sealed partial class EditingSession
     {
         SourceStructureResult? result = null;
         await RevisionTransactionAsync( async ( book, token ) =>
-        {
-            var changes = plan( FootnoteCatalog.Capture( book ), token );
-            foreach ( var document in changes.Documents )
             {
-                if ( book.GetDocumentSource( document.Path ) != document.Source )
+                var changes = plan( FootnoteCatalog.Capture( book ), token );
+                foreach ( var document in changes.Documents )
                 {
-                    await book.ReplaceDocumentSourceAsync( document.Path, document.Source, token ).ConfigureAwait( false );
+                    if ( book.GetDocumentSource( document.Path ) != document.Source )
+                    {
+                        await book.ReplaceDocumentSourceAsync( document.Path, document.Source, token ).ConfigureAwait( false );
+                    }
                 }
-            }
-            result = changes.Active;
-        },
+                result = changes.Active;
+            },
             ErrorText.FootnoteContextChanged,
-            ct );
+            ct ).ConfigureAwait(false);
         return result ?? throw new InvalidOperationException( ErrorText.FootnoteContextChanged );
     }
 
@@ -66,17 +66,17 @@ public sealed partial class EditingSession
     {
         var changed = 0;
         await RevisionTransactionAsync( async ( book, token ) =>
-        {
-            var documents = FootnoteNumbering.Renumber( FootnoteCatalog.Capture( book ), excluded, token );
-            foreach ( var document in documents )
             {
-                await book.ReplaceDocumentSourceAsync( document.Path, document.Source, token ).ConfigureAwait( false );
-            }
+                var documents = FootnoteNumbering.Renumber( FootnoteCatalog.Capture( book ), excluded, token );
+                foreach ( var document in documents )
+                {
+                    await book.ReplaceDocumentSourceAsync( document.Path, document.Source, token ).ConfigureAwait( false );
+                }
 
-            changed = documents.Count;
-        },
+                changed = documents.Count;
+            },
             ErrorText.FootnoteContextChanged,
-            ct );
+            ct ).ConfigureAwait(false);
         return changed;
     }
 }

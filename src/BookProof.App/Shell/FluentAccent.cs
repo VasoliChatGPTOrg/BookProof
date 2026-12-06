@@ -109,7 +109,7 @@ internal static class FluentAccent
         ThemeVariant[] names = brightness == ThemeVariant.Light ? [ ThemeVariant.Light, ThemeVariant.Default ] : [ brightness ];
         var themed = names
             .Where( dictionary.ThemeDictionaries.ContainsKey )
-            .Select( name => ( IResourceProvider ) dictionary.ThemeDictionaries[ name ] );
+            .Select( IResourceProvider ( name ) => dictionary.ThemeDictionaries[ name ] );
         var nested = dictionary.MergedDictionaries.Concat( themed );
         foreach ( var key in nested.SelectMany( inner => BrushKeys( inner, brightness ) ) )
         {

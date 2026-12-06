@@ -36,16 +36,6 @@ internal sealed class ManifestDialog : StudioDialog
     private StackPanel ItemEditor( int index )
     {
         var item = _items[ index ];
-        TextBox Field( string name, string value, string label, Func<ManifestItem, string, ManifestItem> change )
-        {
-            var box = TextField( name + "-" + index, value, label );
-            box.TextChanged += ( _, _ ) =>
-            {
-                _items[ index ] = change( _items[ index ], box.Text ?? "" );
-                Validate();
-            };
-            return box;
-        }
 
         return StudioControls.Row(
             Field( "ManifestId", item.Id, UiText.ManifestId, ( entry, text ) => entry with
@@ -61,6 +51,17 @@ internal sealed class ManifestDialog : StudioDialog
             {
                 Properties = text
             } ) );
+
+        TextBox Field( string name, string value, string label, Func<ManifestItem, string, ManifestItem> change )
+        {
+            var box = TextField( name + "-" + index, value, label );
+            box.TextChanged += ( _, _ ) =>
+            {
+                _items[ index ] = change( _items[ index ], box.Text ?? "" );
+                Validate();
+            };
+            return box;
+        }
     }
 
     private void Validate()

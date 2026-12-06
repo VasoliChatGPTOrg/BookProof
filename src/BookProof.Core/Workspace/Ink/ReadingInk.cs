@@ -92,7 +92,6 @@ public static class ReadingInk
     public static bool Hits( InkStroke stroke, InkPoint at, double blockWidth, double blockHeight, double tolerance )
     {
         var reach = tolerance + stroke.Width / 2;
-        ( double X, double Y ) Pixels( InkPoint point ) => ( point.X * blockWidth, point.Y * blockHeight );
         var target = Pixels( at );
         var previous = Pixels( stroke.Points[ 0 ] );
         if ( Distance( target, previous, previous ) <= reach )
@@ -106,6 +105,7 @@ public static class ReadingInk
         }
 
         return false;
+        ( double X, double Y ) Pixels( InkPoint point ) => ( point.X * blockWidth, point.Y * blockHeight );
     }
 
     /// <summary>The stroke an eraser at a point of a block removes: the one drawn last among those it touches, or null.</summary>
@@ -125,30 +125,30 @@ public static class ReadingInk
     internal static ImmutableArray<InkStroke> Restore( IEnumerable<InkStroke>? saved ) =>
         [ .. saved?
             .Where( stroke => !string.IsNullOrWhiteSpace( stroke.Id ) && Enum.IsDefined( stroke.Tool ) && Enum.IsDefined( stroke.Side ) && IsColor( stroke.Color ) &&
-                double.IsFinite( stroke.Width ) && stroke.Width is >= MinimumWidth and <= MaximumWidth && !string.IsNullOrWhiteSpace( stroke.Path ) &&
-                stroke.Offset >= 0 && stroke.Length > 0 && !string.IsNullOrEmpty( stroke.Excerpt ) &&
-                stroke.Points is { IsDefaultOrEmpty: false, Length: <= MaximumPoints } && stroke.Points.All( IsFinite ) )
+                              double.IsFinite( stroke.Width ) && stroke.Width is >= MinimumWidth and <= MaximumWidth && !string.IsNullOrWhiteSpace( stroke.Path ) &&
+                              stroke is { Offset: >= 0, Length: > 0 } && !string.IsNullOrEmpty( stroke.Excerpt ) &&
+                              stroke.Points is { IsDefaultOrEmpty: false, Length: <= MaximumPoints } && stroke.Points.All( IsFinite ) )
             .DistinctBy( stroke => stroke.Id, StringComparer.Ordinal ) ?? [] ];
 
     internal static long HistoryBytes( ImmutableArray<InkStroke> strokes ) =>
         strokes.Sum( stroke => ( long ) ( stroke.Excerpt.Length + stroke.Path.Length + stroke.Color.Length ) * sizeof( char ) + ( long ) stroke.Points.Length * 3 * sizeof( double ) );
 
-    private static bool IsColor( string? color ) => color is { Length: ColorLength } && color[ 0 ] == '#' &&
-        int.TryParse( color.AsSpan( 1 ), NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out _ );
+    private static bool IsColor( string? color ) => color is ['#', _, _, _, _, _, _] &&
+                                                    int.TryParse( color.AsSpan( 1 ), NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out _ );
 
     private static bool IsFinite( InkPoint point ) => double.IsFinite( point.X ) && double.IsFinite( point.Y ) && double.IsFinite( point.Pressure );
 
     /// <summary>The points within reach of the block and with pressure in range, thinned evenly when there are too many.</summary>
     private static ImmutableArray<InkPoint> Sampled( IReadOnlyList<InkPoint> points )
     {
-        static InkPoint Kept( InkPoint point ) => new( Math.Clamp( point.X, - MarginReach, 1 + MarginReach ),
-            Math.Clamp( point.Y, - MarginReach, 1 + MarginReach ),
-            Math.Clamp( point.Pressure, 0, InkPoint.FullPressure ) );
-
         if ( points.Count <= MaximumPoints )
             return [ .. points.Select( Kept ) ];
         var last = points.Count - 1;
         return [ .. Enumerable.Range( 0, MaximumPoints ).Select( index => Kept( points[ ( int ) ( ( long ) index * last / ( MaximumPoints - 1 ) ) ] ) ) ];
+
+        static InkPoint Kept( InkPoint point ) => new( Math.Clamp( point.X, - MarginReach, 1 + MarginReach ),
+            Math.Clamp( point.Y, - MarginReach, 1 + MarginReach ),
+            Math.Clamp( point.Pressure, 0, InkPoint.FullPressure ) );
     }
 
     /// <summary>The distance from a point to the segment between two points, all in pixels.</summary>

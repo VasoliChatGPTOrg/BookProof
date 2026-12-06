@@ -13,7 +13,7 @@ public sealed partial class StudioWindow
         var input = context.Selection;
         var dialog = new TextChoiceDialog( UiText.RibbonExcludeSelectionFromProofing,
             [ new( ExcludeProofing, UiText.ProofingExcludeRange ), new( RestoreProofing, UiText.ProofingRestoreRange ) ], UiText.Apply );
-        if ( await dialog.ShowDialog<string?>( this ) is not { } choice )
+        if ( await dialog.ShowDialog<string?>( this ).ConfigureAwait(false) is not { } choice )
             return;
         if ( !work.IsCurrent || !CurrentContentDialog( context ) )
         {

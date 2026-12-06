@@ -28,7 +28,7 @@ internal sealed class LexicalDictionaryLibrary( string path )
     /// </summary>
     internal async Task<LexicalDictionaryInfo?> AddAsync( string infoPath, string? language, CancellationToken cancellationToken )
     {
-        var dictionary = await StarDictDictionary.LoadAsync( infoPath, language, cancellationToken );
+        var dictionary = await StarDictDictionary.LoadAsync( infoPath, language, cancellationToken ).ConfigureAwait(false);
         var source = new LexicalDictionarySource( infoPath, dictionary.Info.Language );
         if ( !_store.TryWrite( [ .. _store.Current.Where( kept => kept.Path != infoPath ), source ] ) )
             return null;
@@ -57,7 +57,7 @@ internal sealed class LexicalDictionaryLibrary( string path )
             {
                 if ( !_loaded.TryGetValue( source, out var dictionary ) )
                 {
-                    _loaded[ source ] = dictionary = await StarDictDictionary.LoadAsync( source.Path, source.Language, cancellationToken );
+                    _loaded[ source ] = dictionary = await StarDictDictionary.LoadAsync( source.Path, source.Language, cancellationToken ).ConfigureAwait(false);
                 }
 
                 available.Add( dictionary );

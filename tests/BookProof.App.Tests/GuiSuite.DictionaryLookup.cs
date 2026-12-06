@@ -11,11 +11,6 @@ internal sealed partial class GuiSuite
         var stem = Path.Combine( folder, name );
         List<byte> index = [], articles = [];
         var number = new byte[ sizeof( uint ) ];
-        void Number( int value )
-        {
-            BinaryPrimitives.WriteUInt32BigEndian( number, ( uint ) value );
-            index.AddRange( number );
-        }
 
         foreach ( var ( headword, article ) in entries )
         {
@@ -31,6 +26,12 @@ internal sealed partial class GuiSuite
         File.WriteAllText( stem + StarDictDictionary.InfoExtension,
             $"StarDict's dict ifo file\nversion=2.4.2\nbookname={name}\nwordcount={entries.Length}\nidxfilesize={index.Count}\nauthor=Test Lexicographer\nsametypesequence=m\n" );
         return stem + StarDictDictionary.InfoExtension;
+
+        void Number( int value )
+        {
+            BinaryPrimitives.WriteUInt32BigEndian( number, ( uint ) value );
+            index.AddRange( number );
+        }
     }
 
     // Issue #440 ("Provider-neutral offline lexical dictionaries distinct from spelling lists; ... Unicode words,
@@ -53,7 +54,7 @@ internal sealed partial class GuiSuite
         var serbian = WriteLexicon( folder, "srpski", ( "reč", "jedinica jezika" ) );
         var damaged = Path.Combine( folder, "damaged" + StarDictDictionary.InfoExtension );
         File.WriteAllText( damaged, "not a dictionary" );
-        Check( studio.SearchCommandsFor( UiText.DictionaryLookupCommandTitle ).Any( match => match.Id == "dictionary-lookup" && match.DisabledReason is null ), "The look-up is not a searchable, available command" );
+        Check( studio.SearchCommandsFor( UiText.DictionaryLookupCommandTitle ).Any( match => match is { Id: "dictionary-lookup", DisabledReason: null } ), "The look-up is not a searchable, available command" );
 
         List<DictionaryLookupRequest> offered = [];
         Queue<Func<DictionaryLookupRequest, DictionaryLookupChoice?>> answers = [];
@@ -64,21 +65,6 @@ internal sealed partial class GuiSuite
         };
         string? picked = null;
         studio.Files.Pick = ( _, patterns ) => Task.FromResult( patterns.Contains( "*.ifo" ) ? picked : null );
-        DictionaryLookupRequest[] LookUp( string at, string? pick, params Func<DictionaryLookupRequest, DictionaryLookupChoice?>[] choose )
-        {
-            offered.Clear();
-            picked = pick;
-            foreach ( var answer in choose )
-            {
-                answers.Enqueue( answer );
-            }
-
-            PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", at, 2 );
-            Execute( studio, "dictionary-lookup" );
-            return [ .. offered ];
-        }
-
-        static DictionaryLookupChoice Add( DictionaryLookupRequest request ) => new( DictionaryLookupAction.AddDictionary, request.Word, request.Language );
 
         // Without a dictionary the word and language of the caret are offered; adding one reopens the look-up on the same word.
         var first = LookUp( "bank", english, Add );
@@ -112,16 +98,10 @@ internal sealed partial class GuiSuite
         var results = Find<ListBox>( dialog, "DictionaryLookupResults" );
         var status = Find<TextBlock>( dialog, "DictionaryLookupStatus" );
         var remove = Find<Button>( dialog, "DictionaryLookupRemove" );
-        string[] Rows() => [ .. results.Items.Select( item => item!.ToString()! ) ];
-        void Ask( string text, string? inLanguage )
-        {
-            ( word.Text, language.Text ) = ( text, inLanguage );
-            Find<Button>( dialog, "DictionaryLookupFind" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-        }
 
         Check( Rows().Length == 3 && Rows()[ 0 ] == UiText.Format( UiText.DictionaryLookupMatchRow, "bank", "english", UiText.DictionaryLookupMatchExact, "an institution that keeps money" )
-            && Rows()[ 2 ] == UiText.Format( UiText.DictionaryLookupMatchRow, "Bank", "english", UiText.DictionaryLookupMatchCase, "a proper name" )
-            && status.Text == UiText.Format( UiText.DictionaryLookupFound, 3, "bank" ) && !remove.IsEnabled,
+                                  && Rows()[ 2 ] == UiText.Format( UiText.DictionaryLookupMatchRow, "Bank", "english", UiText.DictionaryLookupMatchCase, "a proper name" )
+                                  && status.Text == UiText.Format( UiText.DictionaryLookupFound, 3, "bank" ) && !remove.IsEnabled,
             "The dialog does not list the homographs with their dictionary, exact spelling first: " + status.Text );
         Check( Find<ListBox>( dialog, "DictionaryLookupDictionaries" ).Items.Select( item => item!.ToString()! ).SequenceEqual( cyrillic[ 1 ].Dictionaries.Available.Select( dictionary => DictionaryLookupText.Row( dictionary.Info ) ) )
             && DictionaryLookupText.Row( cyrillic[ 1 ].Dictionaries.Available[ 0 ].Info ).Contains( "Test Lexicographer", StringComparison.Ordinal ),
@@ -146,14 +126,6 @@ internal sealed partial class GuiSuite
         Check( !online.IsEnabled, "The online page is offered without a word" );
         Check( studio.Links.Opened.Count == 0, "Looking words up opened an address: " + string.Join( ", ", studio.Links.Opened ) );
 
-        // A dictionary whose file is gone is listed as unreadable when the application starts again; removing forgets it and deletes nothing.
-        LexicalDictionaries Restarted()
-        {
-            var loading = new LexicalDictionaryLibrary( studio.Lexicon.SettingsPath ).LoadAsync( default );
-            Pump( loading );
-            return loading.Result;
-        }
-
         var restarted = Restarted();
         Check( restarted is { Available.Length: 2, Unavailable.IsEmpty: true }, "The remembered dictionaries are not read again from their files" );
         File.Delete( serbian );
@@ -165,8 +137,6 @@ internal sealed partial class GuiSuite
             && studio.GlobalStatus.Text == UiText.Format( UiText.DictionaryLookupRemoved, english ),
             "Removing a dictionary did not forget exactly that one and keep its files: " + studio.GlobalStatus.Text );
 
-        // Only the explicit request opens the word's page, in the edition of its language; the look-up then comes back.
-        static DictionaryLookupChoice Online( DictionaryLookupRequest request ) => new( DictionaryLookupAction.OpenOnline, request.Word, request.Language );
         var sent = LookUp( "реч", null, Online );
         Check( sent is [ { Word: "реч" }, { Word: "реч", Language: "sr" } ] && studio.Links.Opened is [ { AbsoluteUri: "https://sr.wiktionary.org/wiki/%D1%80%D0%B5%D1%87" } ]
             && studio.GlobalStatus.Text == UiText.Format( UiText.DictionaryLookupOnlineOpened, "sr.wiktionary.org" ),
@@ -177,5 +147,41 @@ internal sealed partial class GuiSuite
 
         Check( studio.Session.ChangeVersion == version, "The look-up changed the session" );
         CloseKeepingDraft( studio, dialog, buffer, draft, baseline, "The look-up changed the book or the draft" );
+        return;
+
+        DictionaryLookupRequest[] LookUp( string at, string? pick, params Func<DictionaryLookupRequest, DictionaryLookupChoice?>[] choose )
+        {
+            offered.Clear();
+            picked = pick;
+            foreach ( var answer in choose )
+            {
+                answers.Enqueue( answer );
+            }
+
+            PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", at, 2 );
+            Execute( studio, "dictionary-lookup" );
+            return [ .. offered ];
+        }
+
+        static DictionaryLookupChoice Add( DictionaryLookupRequest request ) => new( DictionaryLookupAction.AddDictionary, request.Word, request.Language );
+
+        string[] Rows() => [ .. results.Items.Select( item => item!.ToString()! ) ];
+
+        void Ask( string text, string? inLanguage )
+        {
+            ( word.Text, language.Text ) = ( text, inLanguage );
+            Find<Button>( dialog, "DictionaryLookupFind" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        }
+
+        // A dictionary whose file is gone is listed as unreadable when the application starts again; removing forgets it and deletes nothing.
+        LexicalDictionaries Restarted()
+        {
+            var loading = new LexicalDictionaryLibrary( studio.Lexicon.SettingsPath ).LoadAsync( default );
+            Pump( loading );
+            return loading.Result;
+        }
+
+        // Only the explicit request opens the word's page, in the edition of its language; the look-up then comes back.
+        static DictionaryLookupChoice Online( DictionaryLookupRequest request ) => new( DictionaryLookupAction.OpenOnline, request.Word, request.Language );
     } );
 }

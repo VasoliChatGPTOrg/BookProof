@@ -33,7 +33,7 @@ public sealed partial class EditingSession
     {
         ct.ThrowIfCancellationRequested();
         if ( preview.Version != ChangeVersion || preview.Options != Project.Options || !Enum.IsDefined( preview.Scope ) || preview.Targets.IsDefault ||
-            preview.Scope == ReviewBatchScope.SelectedFile && preview.File is null ||
+            preview is { Scope: ReviewBatchScope.SelectedFile, File: null } ||
             preview.Targets.Select( target => target.Change.Fingerprint ).Distinct( StringComparer.Ordinal ).Count() != preview.Targets.Length )
         {
             throw new BookOperationRefusedException( ErrorText.ReviewBatchIsStale );
@@ -41,7 +41,7 @@ public sealed partial class EditingSession
 
         var context = CaptureReviewContext( ct );
         var inputs = context.Inputs;
-        await Task.Run( () => ValidateReviewBatchAsync( inputs, preview, ct ), ct );
+        await Task.Run( () => ValidateReviewBatchAsync( inputs, preview, ct ), ct ).ConfigureAwait(false);
         ct.ThrowIfCancellationRequested();
         if ( !context.IsCurrent( this ) )
         {

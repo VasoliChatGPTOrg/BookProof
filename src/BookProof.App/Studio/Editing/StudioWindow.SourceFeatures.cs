@@ -180,7 +180,7 @@ public sealed partial class StudioWindow
             await OpenExplorerLocationAsync( new DocumentLocation( row.Side, row.Path )
             {
                 SourceOffset = row.Diagnostic.Offset
-            } );
+            } ).ConfigureAwait(false);
             if ( !ReferenceEquals( session, Session ) || buffer.Draft != row.Source || !Views[ row.Side ].Editors.TryGetValue( row.Path, out var editor ) )
                 return;
             editor.Select( row.Diagnostic.Offset, row.Diagnostic.Length );
@@ -212,6 +212,19 @@ public sealed partial class StudioWindow
             editor.TextArea.Bind( TextArea.SelectionForegroundProperty, this.GetResourceObservable( "Studio.Editor.SelectionInk" ) ),
             editor.TextArea.Bind( TextArea.SelectionBorderProperty, this.GetResourceObservable( "Studio.Editor.SelectionBorder" ) )
         };
+
+        UpdateSyntax();
+        ActualThemeVariantChanged += ThemeChanged;
+        Views.Register( () =>
+        {
+            ActualThemeVariantChanged -= ThemeChanged;
+            foreach ( var binding in bindings )
+            {
+                binding.Dispose();
+            }
+        } );
+        return;
+
         void UpdateSyntax()
         {
             if ( language == SourceGrammar.PlainText )
@@ -223,16 +236,7 @@ public sealed partial class StudioWindow
                 this.FindResource( ActualThemeVariant, "Studio.Syntax." + role ) is ISolidColorBrush brush ? brush.Color : throw new InvalidDataException( UiText.Format( UiText.MissingSourceSyntaxColor, role ) ) );
             editor.SyntaxHighlighting = SourceSyntax.Get( language, palette );
         }
+
         void ThemeChanged( object? sender, EventArgs args ) => UpdateSyntax();
-        UpdateSyntax();
-        ActualThemeVariantChanged += ThemeChanged;
-        Views.Register( () =>
-        {
-            ActualThemeVariantChanged -= ThemeChanged;
-            foreach ( var binding in bindings )
-            {
-                binding.Dispose();
-            }
-        } );
     }
 }

@@ -20,7 +20,6 @@ internal sealed partial class GuiSuite
         var studio = OpenRevision( Sample( "revision.epub" ) );
         ResizeStudio( studio, 1440 );
         var revision = Snapshot( studio.Session.Project.After! );
-        StudioRibbonTab[] Shown() => [ .. studio.Ribbon.Items.OfType<TabItem>().Where( tab => tab.IsVisible ).Select( tab => tab.Tag ).OfType<StudioRibbonTab>() ];
         Check( !Shown().Intersect( PrintRibbonTabs ).Any(), "The Edit workspace shows a print ribbon" );
 
         Execute( studio, "workspace-print" );
@@ -106,6 +105,8 @@ internal sealed partial class GuiSuite
         Execute( studio, "workspace-edit" );
         Check( !Shown().Intersect( PrintRibbonTabs ).Any() && Shown().Contains( StudioRibbonTab.Home ), "The print ribbons stayed in the Edit workspace" );
         studio.CloseTestSession();
+        return;
+        StudioRibbonTab[] Shown() => [ .. studio.Ribbon.Items.OfType<TabItem>().Where( tab => tab.IsVisible ).Select( tab => tab.Tag ).OfType<StudioRibbonTab>() ];
     } );
 
     // Issue #442 (direct access to common settings, advanced settings via inspector; consistent units/current values):
@@ -119,10 +120,6 @@ internal sealed partial class GuiSuite
         var panel = studio.PrintSettings;
         ResizeStudio( studio, 1440 );
         Execute( studio, "workspace-print" );
-        bool Untouched() => studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && booksPreserved();
-        PrintSettingValue Stored( string key ) => PrintProfiles.Value( PrintProfileFile.Parse( studio.State.PrintProfile! ), key );
-        T Field<T>( string id ) where T : Control => studio.Commands[ id ].OfType<T>().Single();
-        string UndoName( string key ) => UiText.Format( UiText.PrintSettingsUndoNamed, UiText.Format( UiText.PrintSettingsChangeField, PrintSettingText.Label( PrintSettingRegistry.Find( key )! ) ) );
 
         // The fields show the resolved value of their setting, say where it comes from and carry the setting's unit.
         var gutter = Field<NumericUpDown>( "print-gutter" );
@@ -143,6 +140,12 @@ internal sealed partial class GuiSuite
             var choice = Field<ComboBox>( id );
             var shown = choice.GetVisualDescendants().OfType<TextBlock>().Single( text => text.Text == ( choice.SelectedItem as ViewChoice<string> )?.Caption );
             var glyph = choice.GetVisualDescendants().OfType<Control>().Single( part => part.Name == "DropDownGlyph" );
+
+            var textEnd = shown.TranslatePoint( new Point( choice.Items.OfType<ViewChoice<string>>().Max( Measured ), 0 ), choice )!.Value.X;
+            var glyphStart = glyph.TranslatePoint( new Point( 0, 0 ), choice )!.Value.X;
+            Check( textEnd <= glyphStart + 0.5, id + " puts its longest choice under the drop-down button: it ends at " + textEnd + ", the button starts at " + glyphStart );
+            continue;
+
             double Measured( ViewChoice<string> option )
             {
                 var text = new TextBlock
@@ -155,10 +158,6 @@ internal sealed partial class GuiSuite
                 text.Measure( Size.Infinity );
                 return text.DesiredSize.Width;
             }
-
-            var textEnd = shown.TranslatePoint( new Point( choice.Items.OfType<ViewChoice<string>>().Max( Measured ), 0 ), choice )!.Value.X;
-            var glyphStart = glyph.TranslatePoint( new Point( 0, 0 ), choice )!.Value.X;
-            Check( textEnd <= glyphStart + 0.5, id + " puts its longest choice under the drop-down button: it ends at " + textEnd + ", the button starts at " + glyphStart );
         }
 
         SelectRibbonPage( studio, StudioRibbonTab.PageLayout );
@@ -216,6 +215,15 @@ internal sealed partial class GuiSuite
         Execute( studio, "print-copies" );
         Check( panel.ShownCategory == PrintSettingCategory.SheetAndBinding && panel.Editor( "copies" ) is NumericUpDown && panel.Profile == revealed, "The copies command did not reveal its setting" );
         ClosePrintSession( studio, Untouched, "A print ribbon" );
+        return;
+
+        bool Untouched() => studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && booksPreserved();
+
+        PrintSettingValue Stored( string key ) => PrintProfiles.Value( PrintProfileFile.Parse( studio.State.PrintProfile! ), key );
+
+        T Field<T>( string id ) where T : Control => studio.Commands[ id ].OfType<T>().Single();
+
+        string UndoName( string key ) => UiText.Format( UiText.PrintSettingsUndoNamed, UiText.Format( UiText.PrintSettingsChangeField, PrintSettingText.Label( PrintSettingRegistry.Find( key )! ) ) );
     } );
 
     /// <summary>Gives a print ribbon field a value as a person would: a typed number or a chosen entry.</summary>

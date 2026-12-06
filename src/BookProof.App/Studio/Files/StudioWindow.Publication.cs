@@ -19,7 +19,7 @@ public sealed partial class StudioWindow
     {
         var readiness = ReadPublicationReadiness();
         GlobalStatus.Text = UiText.Format( UiText.PublicationReadinessShown, PublicationReadinessText.Summary( readiness ) );
-        if ( await Dialogs.PublicationReadinessAsync( this, readiness ) is { } command && !_closed )
+        if ( await Dialogs.PublicationReadinessAsync( this, readiness ).ConfigureAwait(false) is { } command && !_closed )
         {
             FollowUpCommandTask = RunAfterCurrentCommandAsync( command );
         }
@@ -31,7 +31,7 @@ public sealed partial class StudioWindow
         await Task.Yield();
         if ( !_closed )
         {
-            await ExecuteAsync( command );
+            await ExecuteAsync( command ).ConfigureAwait(false);
         }
     }
 }

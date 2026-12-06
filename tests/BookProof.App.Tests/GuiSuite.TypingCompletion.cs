@@ -27,29 +27,6 @@ internal sealed partial class GuiSuite
         var bodyEnd = baseline.LastIndexOf( "</body>", StringComparison.Ordinal );
         editor.TextArea.Focus();
 
-        // What typing leaves behind: the popup once the pause has passed, or nothing.
-        AvaloniaEdit.CodeCompletion.CompletionWindow? Typed( string text )
-        {
-            foreach ( var character in text )
-            {
-                studio.KeyTextInput( character.ToString() );
-            }
-
-            Dispatcher.UIThread.RunJobs();
-            WaitForUi( () => studio.TypingCompletionTask.IsCompleted );
-            Dispatcher.UIThread.RunJobs();
-            return studio.ActiveSourceCompletion;
-        }
-
-        void Restart( string text, int caret )
-        {
-            studio.ActiveSourceCompletion?.Close();
-            editor.Text = text;
-            editor.CaretOffset = caret;
-            editor.TextArea.Focus();
-            Dispatcher.UIThread.RunJobs();
-        }
-
         // Opening a tag offers element names; the prefix typed next filters the same popup and nothing is inserted unasked.
         Restart( baseline, bodyEnd );
         var popup = Typed( "<" ) ?? throw new CheckFailedException( "Typing < offered nothing: " + studio.GlobalStatus.Text );
@@ -91,6 +68,30 @@ internal sealed partial class GuiSuite
         Execute( studio, "source-auto-complete" );
         Check( !studio.State.ManualCompletionOnly && studio.GlobalStatus.Text == UiText.CompletionOfferedWhileTyping && book.GetDocumentSource( "book.xhtml" ) == baseline, "The preference did not switch back, or the committed book changed" );
         studio.CloseTestSession();
+        return;
+
+        // What typing leaves behind: the popup once the pause has passed, or nothing.
+        AvaloniaEdit.CodeCompletion.CompletionWindow? Typed( string text )
+        {
+            foreach ( var character in text )
+            {
+                studio.KeyTextInput( character.ToString() );
+            }
+
+            Dispatcher.UIThread.RunJobs();
+            WaitForUi( () => studio.TypingCompletionTask.IsCompleted );
+            Dispatcher.UIThread.RunJobs();
+            return studio.ActiveSourceCompletion;
+        }
+
+        void Restart( string text, int caret )
+        {
+            studio.ActiveSourceCompletion?.Close();
+            editor.Text = text;
+            editor.CaretOffset = caret;
+            editor.TextArea.Focus();
+            Dispatcher.UIThread.RunJobs();
+        }
     } );
 
     /// <summary>Opens <paramref name="path"/> of the Revision in its source editor, focused and with completion available.</summary>

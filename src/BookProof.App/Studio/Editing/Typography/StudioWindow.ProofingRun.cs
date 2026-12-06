@@ -27,11 +27,11 @@ public sealed partial class StudioWindow
             return;
         var request = CaptureProofingScope();
         var settings = configure( State.Proofing );
-        var result = await ScanProofingAsync( request, settings, work.Token );
+        var result = await ScanProofingAsync( request, settings, work.Token ).ConfigureAwait(false);
         if ( result is null || !work.IsCurrent || !CurrentProofingScope( request ) )
             return;
         SetProofingResults( request, settings, result.Value.Findings, providers: result.Value.Providers );
-        await ShowProofingIssuesAsync();
+        await ShowProofingIssuesAsync().ConfigureAwait(false);
     } );
 
     private async Task<( List<ProofingDiagnostic> Findings, ProofingProviders Providers )?> ScanProofingAsync( ProofingScope request,
@@ -47,7 +47,7 @@ public sealed partial class StudioWindow
         var language = request.Book.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value;
         try
         {
-            return await Task.Run( Scan, token );
+            return await Task.Run( Scan, token ).ConfigureAwait(false);
         }
         catch ( OperationCanceledException ) when ( token.IsCancellationRequested )
         {
@@ -56,7 +56,7 @@ public sealed partial class StudioWindow
         finally
         {
             progress.Finish();
-            await showing;
+            await showing.ConfigureAwait(false);
         }
 
         ( List<ProofingDiagnostic>, ProofingProviders ) Scan()

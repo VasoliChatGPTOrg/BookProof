@@ -8,7 +8,7 @@ internal static class SourceClassEditing
     internal static SourceCleanupChange? Replace( string source, SourceElement element, IEnumerable<string> tokens, string reason )
     {
         var value = string.Join( ' ', tokens );
-        var written = element.Attributes.FirstOrDefault( attribute => attribute.Local == MarkupAttributes.Class && attribute.Namespace.Length == 0 );
+        var written = element.Attributes.FirstOrDefault( attribute => attribute is { Local: MarkupAttributes.Class, Namespace.Length: 0 } );
         if ( written is null )
         {
             if ( value.Length == 0 )

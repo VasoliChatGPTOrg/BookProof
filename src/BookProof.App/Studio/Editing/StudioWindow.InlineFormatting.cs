@@ -36,7 +36,7 @@ public sealed partial class StudioWindow
         {
             throw new InvalidDataException( Vipl.BookProof.Core.Localization.ErrorText.ProfileDisallowsInlineFormatting );
         }
-        await TransformContentAsync( ( source, anchor, active, ct ) => SourceInlineFormatting.Toggle( source, anchor, active, format, ct ), UiText.InlineFormattingUpdatedDraft );
+        await TransformContentAsync( ( source, anchor, active, ct ) => SourceInlineFormatting.Toggle( source, anchor, active, format, ct ), UiText.InlineFormattingUpdatedDraft ).ConfigureAwait(false);
     }
 
     private void UpdateScriptFormattingState()
@@ -80,7 +80,7 @@ public sealed partial class StudioWindow
             if ( id is null || !InlineCommandIds.Contains( id ) || Views[ State.ActiveSide ].Host?.IsKeyboardFocusWithin != true )
                 return;
             args.Handled = true;
-            await ExecuteAsync( id );
+            await ExecuteAsync( id ).ConfigureAwait(false);
         } ),
             RoutingStrategies.Tunnel );
     }

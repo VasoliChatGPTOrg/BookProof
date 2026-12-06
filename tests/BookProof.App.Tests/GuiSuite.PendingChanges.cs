@@ -54,7 +54,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "drafts" );
             Check( studio.State.ActivePath == css.Path && studio.State.Editor == EditorView.Code );
             var editor = studio.Views[ BookSide.Revision ].Editors[ css.Path ];
-            Check( editor.CaretOffset == css.Diagnostic!.Offset + css.Diagnostic.Length && css.Modified && css.Error is not null );
+            Check( editor.CaretOffset == css.Diagnostic!.Offset + css.Diagnostic.Length && css is { Modified: true, Error: not null } );
             Check( studio.Views[ BookSide.Revision ].Header!.Role.Text == UiText.InvalidDraft && Preserved( book, baseline ) );
             var help = UiText.Format( UiText.ProjectHasPendingDraftsHelp, 3, 1 );
             Check( Equals( ToolTip.GetTip( studio.SaveLabel ), help ) && AutomationProperties.GetHelpText( studio.SaveLabel ) == help );
@@ -81,7 +81,7 @@ internal sealed partial class GuiSuite
                 return Task.FromResult<PendingDraftChoice?>( new( PendingDraftAction.ApplyAll ) );
             };
             Execute( studio, "drafts" );
-            Check( !studio.Session.HasDrafts && studio.Session.Dirty && studio.SaveLabel.Text == UiText.Unsaved );
+            Check( studio.Session is { HasDrafts: false, Dirty: true } && studio.SaveLabel.Text == UiText.Unsaved );
             Check( studio.Session.Project.After!.GetResourceSource( first.Path ) == sourceDraft
                 && studio.Session.Project.After.GetResourceSource( css.Path ) == styleDraft && Preserved( original, originalBytes ) );
             Execute( studio, "undo" );
@@ -176,6 +176,7 @@ internal sealed partial class GuiSuite
         Execute( studio, "redo" );
         CheckSources( edited );
         studio.CloseTestSession();
+        return;
 
         void CheckSources( string committed )
         {
@@ -185,5 +186,5 @@ internal sealed partial class GuiSuite
     }
 
     private static TabItem PendingTab( StudioWindow studio, string path ) => studio.DocumentTabs.Items.OfType<TabItem>()
-        .Single( tab => tab.Tag is DocumentLocation location && location.Side == BookSide.Revision && location.Path == path );
+        .Single( tab => tab.Tag is DocumentLocation { Side: BookSide.Revision } location && location.Path == path );
 }

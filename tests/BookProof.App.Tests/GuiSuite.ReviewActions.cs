@@ -10,8 +10,8 @@ internal sealed partial class GuiSuite
         var revision = Task.Run( async () =>
         {
             var book = NavigationBook();
-            await book.ReplaceDocumentSourceAsync( "book.xhtml", book.GetDocumentSource( "book.xhtml" ).Replace( "OCR error", first, StringComparison.Ordinal ) );
-            await book.ReplaceDocumentSourceAsync( "second.xhtml", book.GetDocumentSource( "second.xhtml" ).Replace( "Paragraph 20:", second, StringComparison.Ordinal ) );
+            await book.ReplaceDocumentSourceAsync( "book.xhtml", book.GetDocumentSource( "book.xhtml" ).Replace( "OCR error", first, StringComparison.Ordinal ) ).ConfigureAwait(false);
+            await book.ReplaceDocumentSourceAsync( "second.xhtml", book.GetDocumentSource( "second.xhtml" ).Replace( "Paragraph 20:", second, StringComparison.Ordinal ) ).ConfigureAwait(false);
             return book;
         } ).GetAwaiter().GetResult();
         return ( original, revision );

@@ -9,43 +9,43 @@ internal sealed partial class CoreSuite
     {
         // Issue #451 (Serbian script transformation): every letter of both alphabets converts and converts back, so a book can change
         // script without losing a letter, and the capitals of lj, nj and dž follow the case of the text around them.
-        await Test( "Serbian transliteration converts all thirty letters both ways and writes digraph capitals in context", CheckSerbianAlphabet );
+        await Test( "Serbian transliteration converts all thirty letters both ways and writes digraph capitals in context", CheckSerbianAlphabet ).ConfigureAwait(false);
         // Issue #451 (Serbian script transformation): Latin lj, nj and dž are two letters where a prefix meets a root; the documented list
         // decides known words, and an undecided pair after such a prefix is converted as one letter but reported instead of guessed silently.
-        await Test( "Latin to Cyrillic transliteration follows the digraph exception list and reports undecided prefix digraphs", CheckDigraphBoundaries );
+        await Test( "Latin to Cyrillic transliteration follows the digraph exception list and reports undecided prefix digraphs", CheckDigraphBoundaries ).ConfigureAwait(false);
         // Issue #451 (handle quotes, Unicode and markup): code, keyboard input, sample output, variables, preformatted text, addresses and
         // Roman numerals stay in Latin letters, foreign words are listed instead of half converted, and uncertain numerals are reported.
-        await Test( "Transliteration changes only Serbian prose and keeps code, addresses, Roman numerals and foreign words", CheckTransliterationScope );
+        await Test( "Transliteration changes only Serbian prose and keeps code, addresses, Roman numerals and foreign words", CheckTransliterationScope ).ConfigureAwait(false);
         // Issue #451 (test languages): the nearest xml:lang or lang decides, and text already declared in the target script stays as written.
-        await Test( "Transliteration follows the nearest language and skips text declared in the target script", CheckTransliterationLanguages );
+        await Test( "Transliteration follows the nearest language and skips text declared in the target script", CheckTransliterationLanguages ).ConfigureAwait(false);
         // Issue #451 (preserve/smart/plain punctuation; handle quotes): smart punctuation writes the marks of each text's language, pairs
         // marks across inline markup and entities, and lists the marks it cannot pair instead of guessing.
-        await Test( "Smart punctuation pairs quotation marks for Serbian and English and lists marks it cannot pair", CheckSmartPunctuation );
+        await Test( "Smart punctuation pairs quotation marks for Serbian and English and lists marks it cannot pair", CheckSmartPunctuation ).ConfigureAwait(false);
         // Issue #451 (deterministic repeatability): every normalization gives the same result twice and under another regional format,
         // and run again on its own output it changes nothing and reports the same places.
-        await Test( "Plain punctuation writes ASCII marks and every normalization repeats deterministically on its own output", CheckNormalizationRepeatability );
+        await Test( "Plain punctuation writes ASCII marks and every normalization repeats deterministically on its own output", CheckNormalizationRepeatability ).ConfigureAwait(false);
         // Issue #451 (opt-in lossy ASCII): ASCII spelling loses information by design, so every change carries a warning, and words
         // without an ASCII spelling stay as written and are listed.
-        await Test( "ASCII folding warns on every lossy change and lists words without an ASCII spelling", CheckAsciiFolding );
+        await Test( "ASCII folding warns on every lossy change and lists words without an ASCII spelling", CheckAsciiFolding ).ConfigureAwait(false);
         // Issue #451 (preview exact before/after; unchanged EPUB): each change names its exact source slice and nothing outside the changes
         // moves: markup, attributes, comments, entities and line endings stay byte for byte, and a letter split by markup stays unchanged.
-        await Test( "Text normalization changes only text and keeps markup, attributes, comments, entities and line endings byte for byte", CheckNormalizationBytes );
+        await Test( "Text normalization changes only text and keeps markup, attributes, comments, entities and line endings byte for byte", CheckNormalizationBytes ).ConfigureAwait(false);
         // Issue #451 (malformed input; limits; cancellation): malformed XHTML is refused with a message in the interface language, and a
         // cancelled or oversized preview fails without a result, so the source never changes.
-        await Test( "Text normalization refuses malformed XHTML in the interface language, cancellation and oversized previews", CheckNormalizationRefusals );
+        await Test( "Text normalization refuses malformed XHTML in the interface language, cancellation and oversized previews", CheckNormalizationRefusals ).ConfigureAwait(false);
         // Issue #451 (preview exact before/after and warnings; output-only by default, explicit apply and Undo; unchanged EPUB): a
         // whole-Revision preview reads copies of every content document with its valid drafts and changes nothing; a word that markup
         // splits is one change, foreign words are listed as left as written, and the accepted changes are written as one undo step
         // while the Original keeps its bytes.
         await Test( "A Revision text normalization previews every document, keeps a word split by markup as one change and applies the accepted changes as one undo step",
-            CheckRevisionNormalization );
+            CheckRevisionNormalization ).ConfigureAwait(false);
         // Issue #451 (malformed encodings; stale and invalid input): an invalid draft refuses the preview unchanged, a preview of another
         // session or of a document changed since is refused unwritten, and a cancelled apply writes nothing.
         await Test( "A Revision text normalization refuses an invalid draft, a stale or foreign preview and a cancelled apply without a change",
-            CheckRevisionNormalizationRefusals );
+            CheckRevisionNormalizationRefusals ).ConfigureAwait(false);
         // Issue #451 (encoding at import with valid declared/auto handling; malformed encodings): an unknown declared encoding is a
         // localized refusal of the file rather than an unlocalized framework error or a silent reinterpretation.
-        await Test( "A document that declares an unknown encoding is refused in the interface language", CheckUnknownDeclaredEncoding );
+        await Test( "A document that declares an unknown encoding is refused in the interface language", CheckUnknownDeclaredEncoding ).ConfigureAwait(false);
     }
 
     /// <summary>
@@ -57,9 +57,9 @@ internal sealed partial class CoreSuite
 
     private async Task CheckRevisionNormalization()
     {
-        var drafted = await WithRevisionDraft( NormalizationSession(), "b.xhtml", "чита", "чита књигу" );
+        var drafted = await WithRevisionDraft( NormalizationSession(), "b.xhtml", "чита", "чита књигу" ).ConfigureAwait(false);
         var ( session, draft ) = ( drafted.Session, drafted.Draft );
-        var preview = await session.PreviewTextNormalizationAsync( new( TextNormalizationKind.CyrillicToLatin ) );
+        var preview = await session.PreviewTextNormalizationAsync( new( TextNormalizationKind.CyrillicToLatin ) ).ConfigureAwait(false);
         Check( preview.Changes.Select( change => ( change.Path, change.Before, change.After ) ).SequenceEqual(
             [ ( "a.xhtml", "Љубав", "Ljubav" ),
                 ( "a.xhtml", "и", "i" ),
@@ -81,36 +81,36 @@ internal sealed partial class CoreSuite
             && comparison.After.Substring( comparison.AfterChange.Offset, comparison.AfterChange.Length ) == "Šekspir</i>ova" && !selection.Compare( 2, 0 ).Accepted,
             "The compare did not show the accepted change where the rejected one left its text" );
         await CheckPreparationApplied( drafted, preview, selection.Accepted, ( "a.xhtml", "<p lang='sr'>Ljubav и <i>Šekspir</i>ova drama, мысль</p>" ),
-            ( "b.xhtml", "<p lang='sr'>Đorđe čita knjigu</p>" ) );
+            ( "b.xhtml", "<p lang='sr'>Đorđe čita knjigu</p>" ) ).ConfigureAwait(false);
 
-        var again = await session.PreviewTextNormalizationAsync( new( TextNormalizationKind.CyrillicToLatin ) );
+        var again = await session.PreviewTextNormalizationAsync( new( TextNormalizationKind.CyrillicToLatin ) ).ConfigureAwait(false);
         Check( again.Changes.Select( change => change.After ).SequenceEqual( preview.Changes.Select( change => change.After ) ), "The same Revision gave another preview" );
     }
 
     private async Task CheckRevisionNormalizationRefusals()
     {
-        var session = await NormalizationSession();
+        var session = await NormalizationSession().ConfigureAwait(false);
         var ( original, revision ) = BookSnapshots( session );
         var invalid = ReplaceRevisionDraftText( session, "a.xhtml", "</html>", "</html><broken>" );
         var broken = invalid.Draft;
-        Check( await TransformRefusal( () => session.PreviewTextNormalizationAsync( new( TextNormalizationKind.CyrillicToLatin ) ) )
+        Check( await TransformRefusal( () => session.PreviewTextNormalizationAsync( new( TextNormalizationKind.CyrillicToLatin ) ) ).ConfigureAwait(false)
                 == ErrorText.Format( ErrorText.FixOrDiscardTheInvalidDraftOf, "a.xhtml" ) && invalid.Draft == broken && SameBooks( session, original, revision ),
             "An invalid draft did not refuse the preview, or it was changed" );
         invalid.Discard();
 
-        var preview = await session.PreviewTextNormalizationAsync( new( TextNormalizationKind.CyrillicToLatin ) );
-        var foreign = await ( await NormalizationSession() ).PreviewTextNormalizationAsync( new( TextNormalizationKind.CyrillicToLatin ) );
+        var preview = await session.PreviewTextNormalizationAsync( new( TextNormalizationKind.CyrillicToLatin ) ).ConfigureAwait(false);
+        var foreign = await ( await NormalizationSession().ConfigureAwait(false) ).PreviewTextNormalizationAsync( new( TextNormalizationKind.CyrillicToLatin ) ).ConfigureAwait(false);
         var loose = TextNormalization.Preview( [ .. preview.Documents.Select( document => new TransformSource( document.Path, document.Before ) ) ], preview.Options, null );
-        Check( await TransformRefusal( () => session.ApplyPreparationAsync( foreign, [ 1 ] ) ) == ErrorText.SourceTransformationChanged
-            && await TransformRefusal( () => session.ApplyPreparationAsync( loose, [ 1 ] ) ) == ErrorText.SourceTransformationChanged && !session.CanUndo,
+        Check( await TransformRefusal( () => session.ApplyPreparationAsync( foreign, [ 1 ] ) ).ConfigureAwait(false) == ErrorText.SourceTransformationChanged
+            && await TransformRefusal( () => session.ApplyPreparationAsync( loose, [ 1 ] ) ).ConfigureAwait(false) == ErrorText.SourceTransformationChanged && !session.CanUndo,
             "Another session's preview, or a preview of loose sources, was applied" );
 
         var canceled = new CancellationToken( canceled: true );
-        Check( await TransformCanceled( () => session.ApplyPreparationAsync( preview, [ 1 ], canceled ) )
-            && await TransformCanceled( () => session.PreviewTextNormalizationAsync( new( TextNormalizationKind.AsciiFolding ), canceled ) ) && !session.CanUndo,
+        Check( await TransformCanceled( () => session.ApplyPreparationAsync( preview, [ 1 ], canceled ) ).ConfigureAwait(false)
+            && await TransformCanceled( () => session.PreviewTextNormalizationAsync( new( TextNormalizationKind.AsciiFolding ), canceled ) ).ConfigureAwait(false) && !session.CanUndo,
             "A cancelled preview or apply ran to its end" );
 
-        await CheckStalePreparationRefused( session, preview, [ 1, 5 ], ( "b.xhtml", "чита", "пише" ), original, revision );
+        await CheckStalePreparationRefused( session, preview, [ 1, 5 ], ( "b.xhtml", "чита", "пише" ), original, revision ).ConfigureAwait(false);
     }
 
     private async Task CheckUnknownDeclaredEncoding()
@@ -122,7 +122,7 @@ internal sealed partial class CoreSuite
             CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "sr-Latn-RS" );
             try
             {
-                await Book.LoadBytesAsync( "unknown.xhtml", bytes );
+                await Book.LoadBytesAsync( "unknown.xhtml", bytes ).ConfigureAwait(false);
                 throw new CheckFailedException( "A document in an unknown encoding was imported" );
             }
             catch ( InvalidDataException refused )
@@ -222,15 +222,15 @@ internal sealed partial class CoreSuite
     {
         const string head = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>\"Naslov\" -- 'x'</title></head><body>";
         const string tail = "<p lang='sr'>Visok je 6\" i \"tek tako</p><p lang='ja'>\"x\" it's</p>";
-        var source = head + "<p lang='sr-Latn' title='\"atribut\"'>\"Rekao je 'zdravo' i otišao\" -- rekao je... O'Nil</p>" +
-            "<p lang='en'>&quot;Don't say <em>'no'</em>,&quot; she said... The '90s---gone.</p>" +
-            "<p lang='sr'>„Već je \"ovde\" bio“ <!-- \"komentar\" --> <code>\"kod\"</code></p>" + tail + "<p>\"Da\"</p></body></html>";
+        const string source = head + "<p lang='sr-Latn' title='\"atribut\"'>\"Rekao je 'zdravo' i otišao\" -- rekao je... O'Nil</p>" +
+                              "<p lang='en'>&quot;Don't say <em>'no'</em>,&quot; she said... The '90s---gone.</p>" +
+                              "<p lang='sr'>„Već je \"ovde\" bio“ <!-- \"komentar\" --> <code>\"kod\"</code></p>" + tail + "<p>\"Da\"</p></body></html>";
         var preview = SourceTypography.PreviewPunctuation( source, 0, source.Length, PunctuationStyle.Smart, "sr" );
         Check( preview.After == head + "<p lang='sr-Latn' title='\"atribut\"'>„Rekao je ‚zdravo‘ i otišao“ – rekao je… O’Nil</p>" +
             "<p lang='en'>“Don’t say <em>‘no’</em>,” she said… The ’90s—gone.</p>" +
             "<p lang='sr'>„Već je „ovde“ bio“ <!-- \"komentar\" --> <code>\"kod\"</code></p>" + tail.Replace( "it's", "it’s", StringComparison.Ordinal ) +
             "<p>„Da“</p></body></html>", "Smart punctuation was wrong: " + preview.After );
-        Check( preview.Changes.Any( change => change.Before == "&quot;" && change.After == "“" ) &&
+        Check( preview.Changes.Any( change => change is { Before: "&quot;", After: "“" } ) &&
             preview.Changes.All( change => source.Substring( change.Start, change.Length ) == change.Before && change.Warning is null ) );
         Check( preview.Unchanged.Select( place => place.Warning ).SequenceEqual( [ ErrorText.PunctuationUnpairedQuote, ErrorText.PunctuationUnpairedQuote,
             ErrorText.PunctuationUnknownQuoteConvention, ErrorText.PunctuationUnknownQuoteConvention ] ) &&
@@ -238,8 +238,7 @@ internal sealed partial class CoreSuite
             "Unpaired marks were not listed" );
 
         var withoutLanguage = XhtmlSource( "<p>\"Da\"</p>" );
-        Check( SourceTypography.PreviewPunctuation( withoutLanguage, 0, withoutLanguage.Length, PunctuationStyle.Smart ) is { Changes.Count: 0 } unknown &&
-            unknown.Unchanged.Length == 2 && unknown.After == withoutLanguage,
+        Check( SourceTypography.PreviewPunctuation( withoutLanguage, 0, withoutLanguage.Length, PunctuationStyle.Smart ) is { Changes.Count: 0, Unchanged.Length: 2 } unknown && unknown.After == withoutLanguage,
             "Quotation marks were guessed for text without a language" );
         return Task.CompletedTask;
     }
@@ -258,7 +257,7 @@ internal sealed partial class CoreSuite
         foreach ( var ( name, preview ) in TextNormalizations() )
         {
             var first = preview( source, CancellationToken.None );
-            var again = await UnderCulture( CultureInfo.GetCultureInfo( "tr-TR" ), () => Task.FromResult( preview( source, CancellationToken.None ) ) );
+            var again = await UnderCulture( CultureInfo.GetCultureInfo( "tr-TR" ), () => Task.FromResult( preview( source, CancellationToken.None ) ) ).ConfigureAwait(false);
             Check( again.After == first.After && again.Changes.SequenceEqual( first.Changes ) && again.Unchanged.SequenceEqual( first.Unchanged ),
                 $"{name} was not deterministic" );
             var repeated = preview( first.After, CancellationToken.None );

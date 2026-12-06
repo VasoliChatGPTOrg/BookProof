@@ -83,18 +83,18 @@ public static partial class PrintRunningMatter
             if ( label.Length == 0 )
                 return new PrintRunningPage( "", "", "" );
 
+            return new PrintRunningPage( label, Filled( settings.HeaderTemplate ), Filled( settings.FooterTemplate ) );
+
             string Filled( string template ) => Trimmed( TokenPattern().Replace( template,
                 token => token.Value switch
-            {
-                PageToken => label,
-                PagesToken => last,
-                TitleToken => title,
-                AuthorToken => author,
-                SectionToken => index < sections.Count ? sections[ index ] : "",
-                _ => token.Value
-            } ) );
-
-            return new PrintRunningPage( label, Filled( settings.HeaderTemplate ), Filled( settings.FooterTemplate ) );
+                {
+                    PageToken => label,
+                    PagesToken => last,
+                    TitleToken => title,
+                    AuthorToken => author,
+                    SectionToken => index < sections.Count ? sections[ index ] : "",
+                    _ => token.Value
+                } ) );
         } ) ];
     }
 

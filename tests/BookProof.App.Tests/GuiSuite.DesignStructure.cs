@@ -56,8 +56,6 @@ internal sealed partial class GuiSuite
             var studio = OpenRevision( book );
             var buffer = studio.Session.Open( BookSide.Revision, path );
 
-            SelectableTextBlock Paragraph() => studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>()
-                .Single( paragraph => paragraph.Tag is DocumentLocation { ElementId: "proofing-text" } );
             Check( Paragraph() is { FontSize: 30, TextAlignment: TextAlignment.Right }, "EPUB typography did not reach Design" );
             studio.DialogAnswers.Presentation = ( paper, _ ) =>
             {
@@ -70,12 +68,16 @@ internal sealed partial class GuiSuite
             Check( proofing.FontSize == StylePresentation.DefaultFontSize * 1.25, "Neutral proofing used the book font size" );
             Check( proofing.TextAlignment == TextAlignment.Left, "Neutral proofing retained book alignment" );
             Check( proofing.FontFamily == StudioControls.Mono, "The reading font override was ignored" );
-            Check( proofing.Inlines!.OfType<Run>().Any( run => run.Text == "emphasis" && run.FontStyle == FontStyle.Italic ) );
+            Check( proofing.Inlines!.OfType<Run>().Any( run => run is { Text: "emphasis", FontStyle: FontStyle.Italic } ) );
             Check( buffer.Draft == source && !buffer.Modified, "Reading preferences changed the draft" );
 
             Execute( studio, "reset-document-view" );
             Check( Paragraph() is { FontSize: 30, TextAlignment: TextAlignment.Right }, "Reset did not restore EPUB typography" );
             Check( studio.State.PresentationFor( BookSide.Revision ).Font == ReadingFont.Book );
+            return;
+
+            SelectableTextBlock Paragraph() => studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>()
+                .Single( paragraph => paragraph.Tag is DocumentLocation { ElementId: "proofing-text" } );
         } );
 
         Test( "Design renders lists table spans quotations notes and local images while preserving media source",

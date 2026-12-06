@@ -134,6 +134,7 @@ public static partial class Inspector
                 pair.Revision is { Reference: { } reference, ReferenceDocument: { } document } ? _afterSource.Element( document, reference ) : revised );
             Report( FootnoteChange.TextChanged, InspectionRule.FootnoteTextChanged, pair.Label, WarningSeverity, revised,
                 new InspectionMessage( nameof( ErrorText.InspectionNoteContext ), pair.Original?.Text, pair.Revision?.Text ) );
+            return;
 
             void Report( FootnoteChange change, InspectionRule rule, string value, string severity, InspectionSource? source, InspectionMessage? detail = null )
             {
@@ -183,6 +184,6 @@ public static partial class Inspector
     [ GeneratedRegex( @"\s+" ) ]
     private static partial Regex ExcerptWhitespace();
 
-    private static string Clip( string value ) => ExcerptWhitespace().Replace( value, " " ).Trim() is var t && t.Length > MaximumInspectionExcerpt
+    private static string Clip( string value ) => ExcerptWhitespace().Replace( value, " " ).Trim() is { Length: > MaximumInspectionExcerpt } t
         ? t[ .. MaximumInspectionExcerpt ] + "…" : t;
 }

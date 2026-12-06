@@ -24,7 +24,6 @@ internal sealed partial class GuiSuite
                 StringComparison.Ordinal );
             revision.Resources[ path ] = [ .. System.Text.Encoding.UTF8.GetBytes( package ) ];
             Pump( studio.LoadBookAsync( BookSide.Revision, revision ) );
-            string Written() => Book.Decode( studio.Session.Project.After!.Resources[ path ] );
 
             var version = studio.Session.ChangeVersion;
             MetadataForm? shown = null;
@@ -34,7 +33,7 @@ internal sealed partial class GuiSuite
                 return Task.FromResult<MetadataForm?>( null );
             };
             Execute( studio, "metadata" );
-            Check( shown is { Title: "A small editorial test", Creator: "", Language: "en", Identifier: "urn:bookproof:sample" } && shown.Others.Any( entry => entry.Name == "x:custom" && entry.Value == "Unknown field" )
+            Check( shown is { Title: "A small editorial test", Creator: "", Language: "en", Identifier: "urn:bookproof:sample" } && shown.Others.Any( entry => entry is { Name: "x:custom", Value: "Unknown field" } )
                 && studio.Session.ChangeVersion == version && Written() == package,
                 "Cancel changed the metadata or the form was incomplete" );
 
@@ -76,6 +75,9 @@ internal sealed partial class GuiSuite
             Execute( studio, "undo" );
             Check( Written() == package && studio.Session.Project.After!.Title == "A small editorial test" && Preserved( studio.Session.Project.Before!, originalBytes ),
                 "Undo did not restore the package, or the Original changed" );
+            return;
+
+            string Written() => Book.Decode( studio.Session.Project.After!.Resources[ path ] );
         } );
 
         Test( "The metadata dialog shows the main fields and every other element, edits single values and keeps the rest unchanged",

@@ -45,11 +45,12 @@ internal sealed class BookPaletteDialog : StudioDialog
         fields.Children.AddRange( [ error, preview ] );
         Content = ScrollingForm( [ DialogTitle( Title ) ], apply, fields );
         Refresh();
+        return;
 
         void Refresh()
         {
             var values = inputs.Select( field => field.Text ).ToArray();
-            var colorsValid = values.All( text => text is { Length: 7 } && text[ 0 ] == '#' && Color.TryParse( text, out _ ) );
+            var colorsValid = values.All( text => text is ['#', _, _, _, _, _, _] && Color.TryParse( text, out _ ) );
             var nameTaken = takenNames.Contains( name.Text?.Trim() ?? "", StringComparer.CurrentCultureIgnoreCase );
             apply.IsEnabled = colorsValid && !string.IsNullOrWhiteSpace( name.Text ) && !nameTaken;
             error.Text = nameTaken ? UiText.BookPaletteNameTaken : UiText.BookColorInvalid;

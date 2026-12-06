@@ -43,19 +43,7 @@ internal sealed class PdfRegionDialog : StudioDialog
             Classes = { "studio-primary" }
         };
         Register( "RegionApply", apply );
-        PdfReferenceRegion Candidate() => current with
-        {
-            X = ( double ) ( fields[ "X" ].Value ?? 0 ) / 100,
-            Y = ( double ) ( fields[ "Y" ].Value ?? 0 ) / 100,
-            Width = ( double ) ( fields[ "Width" ].Value ?? 0 ) / 100,
-            Height = ( double ) ( fields[ "Height" ].Value ?? 0 ) / 100
-        };
-        void Validate()
-        {
-            var valid = fields.Values.All( f => f.Value is not null ) && Candidate().IsValid( pages );
-            apply.IsEnabled = valid;
-            error.Text = valid ? "" : UiText.UseANonemptyRectangleCompletelyInsideThePage;
-        }
+
         apply.Click += ( _, _ ) =>
         {
             if ( Candidate().IsValid( pages ) )
@@ -72,5 +60,21 @@ internal sealed class PdfRegionDialog : StudioDialog
         }
 
         Validate();
+        return;
+
+        PdfReferenceRegion Candidate() => current with
+        {
+            X = ( double ) ( fields[ "X" ].Value ?? 0 ) / 100,
+            Y = ( double ) ( fields[ "Y" ].Value ?? 0 ) / 100,
+            Width = ( double ) ( fields[ "Width" ].Value ?? 0 ) / 100,
+            Height = ( double ) ( fields[ "Height" ].Value ?? 0 ) / 100
+        };
+
+        void Validate()
+        {
+            var valid = fields.Values.All( f => f.Value is not null ) && Candidate().IsValid( pages );
+            apply.IsEnabled = valid;
+            error.Text = valid ? "" : UiText.UseANonemptyRectangleCompletelyInsideThePage;
+        }
     }
 }

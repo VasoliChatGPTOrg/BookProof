@@ -50,7 +50,7 @@ public static class ProofingRun
         ProofingProviders? providers = null, CancellationToken ct = default )
     {
         var findings = new List<ProofingDiagnostic>();
-        if ( settings.CheckOcr && settings.OcrProvider == OcrProofingProvider.BuiltIn )
+        if ( settings is { CheckOcr: true, OcrProvider: OcrProofingProvider.BuiltIn } )
         {
             findings.AddRange( OcrFindings.Read( source, anchor, active, ct )
                 .Select( issue => new ProofingDiagnostic( path, issue.Range, issue.Evidence, issue.Artifact, Suggestion: issue.Suggestion ) ) );

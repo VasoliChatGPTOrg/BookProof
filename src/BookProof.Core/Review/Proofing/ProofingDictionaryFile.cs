@@ -45,7 +45,7 @@ public static class ProofingDictionaryFile
         }
         try
         {
-            var encoding = bytes.StartsWith( Utf16Le.Preamble ) ? ( Encoding ) Utf16Le : bytes.StartsWith( Utf16Be.Preamble ) ? Utf16Be : Utf8;
+            Encoding encoding = bytes.StartsWith( Utf16Le.Preamble ) ? Utf16Le : bytes.StartsWith( Utf16Be.Preamble ) ? Utf16Be : Utf8;
             var signature = encoding is UTF8Encoding ? Encoding.UTF8.Preamble : encoding.Preamble;
             var data = bytes.StartsWith( signature ) ? bytes[ signature.Length .. ] : bytes;
             var dictionary = JsonSerializer.Deserialize<Document>( encoding.GetString( data ), Json );

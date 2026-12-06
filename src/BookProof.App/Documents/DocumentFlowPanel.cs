@@ -76,7 +76,7 @@ public sealed partial class DocumentFlowPanel : Panel
         .Skip( DecoratorCount )
         .SelectMany( child => child.GetSelfAndVisualDescendants().OfType<Control>() )
         .Where( child => child.IsEffectivelyVisible && child.Classes.Contains( BoundaryClass ) )
-        .Select( BoundsInPaper ).OfType<Rect>().Where( bounds => bounds.Width > 1 && bounds.Height > 1 );
+        .Select( BoundsInPaper ).OfType<Rect>().Where( bounds => bounds is { Width: > 1, Height: > 1 } );
 
     public DocumentFlowPanel()
     {

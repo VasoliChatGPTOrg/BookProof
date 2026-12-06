@@ -75,7 +75,7 @@ internal sealed class ZoteroLibraryDialog : StudioDialog, IDisposable
         ImmutableArray<ReferenceCollection> collections = [];
         try
         {
-            collections = await Task.Run( () => source.Reader.Provider.CollectionsAsync( source.Library.Id, token ), token );
+            collections = await Task.Run( () => source.Reader.Provider.CollectionsAsync( source.Library.Id, token ), token ).ConfigureAwait(false);
         }
         catch ( Exception error ) when ( error is ReferenceProviderException or OperationCanceledException )
         {
@@ -88,7 +88,7 @@ internal sealed class ZoteroLibraryDialog : StudioDialog, IDisposable
         _collection.ItemsSource = choices;
         _collection.SelectedIndex = 0;
         _showing = false;
-        await LoadAsync( false, false, token );
+        await LoadAsync( false, false, token ).ConfigureAwait(false);
     }
 
     private void Load( bool typed, bool append )
@@ -108,12 +108,12 @@ internal sealed class ZoteroLibraryDialog : StudioDialog, IDisposable
         {
             if ( typed )
             {
-                await Task.Delay( SearchDelay, token );
+                await Task.Delay( SearchDelay, token ).ConfigureAwait(false);
             }
 
             var source = Source;
             var query = new ReferenceQuery( source.Library.Id, ( _collection.SelectedItem as DialogOption<string?> )?.Value, _search.Text, append ? _shown.Count : 0 );
-            var reading = await Task.Run( () => source.Reader.ReadAsync( query, token ), token );
+            var reading = await Task.Run( () => source.Reader.ReadAsync( query, token ), token ).ConfigureAwait(false);
             if ( token.IsCancellationRequested )
                 return;
             Show( reading, append );

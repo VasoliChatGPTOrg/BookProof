@@ -93,6 +93,8 @@ public sealed partial class DesignDocument
             logical += node is IText ? length : 0;
         }
 
+        yield break;
+
         static IEnumerable<INode> Nodes( INode parent )
         {
             foreach ( var node in parent.ChildNodes )

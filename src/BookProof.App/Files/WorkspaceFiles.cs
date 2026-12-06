@@ -12,16 +12,16 @@ internal sealed class WorkspaceFiles( PdfCacheOptions pdf )
 
     internal async Task<( ReviewProject Project, PdfSourceInfo? Pdf )> ReadProjectAsync( string path, CancellationToken cancellationToken )
     {
-        var project = await Task.Run( () => ReviewProject.LoadAsync( path, cancellationToken ), cancellationToken );
-        var prepared = project.PdfContent.IsDefault ? null : await PreparePdfAsync( project.PdfContent, cancellationToken );
+        var project = await Task.Run( () => ReviewProject.LoadAsync( path, cancellationToken ), cancellationToken ).ConfigureAwait(false);
+        var prepared = project.PdfContent.IsDefault ? null : await PreparePdfAsync( project.PdfContent, cancellationToken ).ConfigureAwait(false);
         return ( project, prepared );
     }
 
     internal async Task<( ImmutableArray<byte> Content, PdfSourceInfo Pdf )> ReadPdfAsync( string path, CancellationToken cancellationToken )
     {
         ValidatePdfSize( new FileInfo( path ).Length );
-        var content = ImmutableCollectionsMarshal.AsImmutableArray( await File.ReadAllBytesAsync( path, cancellationToken ) );
-        return ( content, await PreparePdfAsync( content, cancellationToken ) );
+        var content = ImmutableCollectionsMarshal.AsImmutableArray( await File.ReadAllBytesAsync( path, cancellationToken ).ConfigureAwait(false) );
+        return ( content, await PreparePdfAsync( content, cancellationToken ).ConfigureAwait(false) );
     }
 
     internal Task<PdfSourceInfo> PreparePdfAsync( ImmutableArray<byte> content, CancellationToken cancellationToken )

@@ -333,18 +333,8 @@ public sealed partial class StudioWindow
     /// <summary>A small drawing of a layout: the header strip, then the navigator, editors and inspector over the tools.</summary>
     private static Border LayoutSchematic( LayoutChoice choice )
     {
-        static Border Block( string kind ) => new()
-        {
-            Classes = { "studio-layout-schematic-" + kind }
-        };
-
         var columns = new List<string>();
         var middle = new Grid();
-        void Place( string kind, string width )
-        {
-            columns.Add( width );
-            middle.Children.Add( At( Block( kind ), 0, columns.Count - 1 ) );
-        }
 
         if ( choice.Navigator )
         {
@@ -374,6 +364,17 @@ public sealed partial class StudioWindow
             Child = drawing,
             Classes = { "studio-layout-schematic" }
         };
+
+        static Border Block( string kind ) => new()
+        {
+            Classes = { "studio-layout-schematic-" + kind }
+        };
+
+        void Place( string kind, string width )
+        {
+            columns.Add( width );
+            middle.Children.Add( At( Block( kind ), 0, columns.Count - 1 ) );
+        }
     }
 
     private void ShowActiveLayoutName()

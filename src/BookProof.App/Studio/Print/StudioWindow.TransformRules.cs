@@ -36,7 +36,7 @@ public sealed partial class StudioWindow
         async ( session, documents ) =>
     {
         var request = new TransformRulesRequest( TransformRules, addRule, documents, ( rules, ct ) => session.PreviewTextTransformsAsync( rules, ct ) );
-        if ( await Dialogs.TransformRulesAsync( this, request ) is not { } choice )
+        if ( await Dialogs.TransformRulesAsync( this, request ).ConfigureAwait(false) is not { } choice )
             return null;
         return new( () => TransformRules = choice.Rules,
             ct => session.ApplyTextTransformsAsync( choice.Changes.Preview, choice.Changes.Accepted, ct ),
@@ -52,7 +52,7 @@ public sealed partial class StudioWindow
         async ( session, documents ) =>
     {
         var request = new CssRulesRequest( CssTransformRules, documents, ( rules, ct ) => session.PreviewCssTransformsAsync( rules, ct ) );
-        if ( await Dialogs.CssRulesAsync( this, request ) is not { } choice )
+        if ( await Dialogs.CssRulesAsync( this, request ).ConfigureAwait(false) is not { } choice )
             return null;
         return new( () => CssTransformRules = choice.Rules,
             ct => session.ApplyCssTransformsAsync( choice.Changes.Preview, choice.Changes.Accepted, ct ),
@@ -69,7 +69,7 @@ public sealed partial class StudioWindow
         async ( session, documents ) =>
     {
         var request = new HtmlRulesRequest( HtmlTransformRules, documents, ( rules, ct ) => session.PreviewHtmlTransformsAsync( rules, ct ) );
-        if ( await Dialogs.HtmlRulesAsync( this, request ) is not { } choice )
+        if ( await Dialogs.HtmlRulesAsync( this, request ).ConfigureAwait(false) is not { } choice )
             return null;
         return new( () => HtmlTransformRules = choice.Rules,
             ct => session.ApplyHtmlTransformsAsync( choice.Changes.Preview, choice.Changes.Accepted, ct ),
@@ -93,7 +93,7 @@ public sealed partial class StudioWindow
             return;
         var session = Session;
         var book = session.Project.After!;
-        if ( await edit( session, [ .. book.AllDocuments.Select( document => document.Path ) ] ) is not { } outcome )
+        if ( await edit( session, [ .. book.AllDocuments.Select( document => document.Path ) ] ).ConfigureAwait(false) is not { } outcome )
             return;
         if ( !work.IsCurrent || _closed || !ReferenceEquals( session, Session ) || !ReferenceEquals( book, session.Project.After ) )
         {
@@ -104,14 +104,14 @@ public sealed partial class StudioWindow
         outcome.KeepRules?.Invoke();
         try
         {
-            var written = await outcome.Apply( work.Token );
+            var written = await outcome.Apply( work.Token ).ConfigureAwait(false);
             if ( written.IsEmpty )
             {
                 GlobalStatus.Text = UiText.TransformRulesNothingWritten;
                 return;
             }
 
-            await RefreshLiveAsync( false );
+            await RefreshLiveAsync( false ).ConfigureAwait(false);
             GlobalStatus.Text = UiText.Format( outcome.AppliedStatus, outcome.Accepted, written.Length );
         }
         catch ( BookOperationRefusedException refused )

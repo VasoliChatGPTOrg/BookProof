@@ -16,19 +16,6 @@ internal sealed partial class GuiSuite
         var dialog = Track( new StyleEditorDialog( BookStyles.Copy( body ), false, new( book, 3 ) ) );
         dialog.Show( studio );
         Dispatcher.UIThread.RunJobs();
-        TextBox Field( string property ) => dialog.FindControl<TextBox>( "Style-" + property )!;
-        void Click( string name )
-        {
-            dialog.FindControl<Button>( name )!.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            Dispatcher.UIThread.RunJobs();
-        }
-
-        string Stepped( string property, string from, bool larger )
-        {
-            Field( property ).Text = from;
-            Click( $"Style-{property}-{( larger ? "up" : "down" )}" );
-            return Field( property ).Text ?? "";
-        }
 
         // The usage line names the number of elements a saved definition changes.
         var usage = dialog.FindControl<TextBlock>( "StyleUsage" )!;
@@ -72,15 +59,6 @@ internal sealed partial class GuiSuite
             Check( stepped == to && dialog.Candidate is not null, $"{property}: {from} stepped {( larger ? "up" : "down" )} gave {stepped}, not {to}, or an invalid style" );
         }
 
-        // A palette color, Inherit and a removed highlight each write the field and show in the swatch.
-        Button Picker( string property ) => dialog.FindControl<Button>( "Style-" + property + "-picker" )!;
-        void Choose( string property, string caption )
-        {
-            var colors = ( Panel ) ( ( Flyout ) Picker( property ).Flyout! ).Content!;
-            colors.Children.OfType<Button>().Single( choice => AutomationProperties.GetName( choice ) == caption ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            Dispatcher.UIThread.RunJobs();
-        }
-
         Choose( CssProperties.Color, "#8b0000" );
         Check( Field( CssProperties.Color ).Text == "#8b0000" && ( ( Border ) Picker( CssProperties.Color ).Content! ).Background is ISolidColorBrush { Color: var shown } && shown == Color.Parse( "#8b0000" )
             && dialog.Candidate?.Properties[ CssProperties.Color ] == "#8b0000",
@@ -118,6 +96,32 @@ internal sealed partial class GuiSuite
         Check( studio.DialogAnswers.StyleContext is { } context && ReferenceEquals( context.Book, book ) && context.Uses == expected && expected > 0, "The command did not give the editor the book and the number of uses" );
         Check( BookUntouched( studio, revision ), "Cancelling the editor changed the book" );
         studio.CloseTestSession();
+        return;
+
+        TextBox Field( string property ) => dialog.FindControl<TextBox>( "Style-" + property )!;
+
+        void Click( string name )
+        {
+            dialog.FindControl<Button>( name )!.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            Dispatcher.UIThread.RunJobs();
+        }
+
+        string Stepped( string property, string from, bool larger )
+        {
+            Field( property ).Text = from;
+            Click( $"Style-{property}-{( larger ? "up" : "down" )}" );
+            return Field( property ).Text ?? "";
+        }
+
+        // A palette color, Inherit and a removed highlight each write the field and show in the swatch.
+        Button Picker( string property ) => dialog.FindControl<Button>( "Style-" + property + "-picker" )!;
+
+        void Choose( string property, string caption )
+        {
+            var colors = ( Panel ) ( ( Flyout ) Picker( property ).Flyout! ).Content!;
+            colors.Children.OfType<Button>().Single( choice => AutomationProperties.GetName( choice ) == caption ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            Dispatcher.UIThread.RunJobs();
+        }
     } );
 
     // Issue #376: the book design editor edits each role on its own and saves the definition without applying it. Issue #500
@@ -133,14 +137,7 @@ internal sealed partial class GuiSuite
         Dispatcher.UIThread.RunJobs();
         var roles = dialog.FindControl<ListBox>( "DesignRoles" )!;
         var save = dialog.GetVisualDescendants().OfType<Button>().Single( button => button.IsDefault );
-        TextBox Field( string property ) => dialog.FindControl<TextBox>( "Design-" + property )!;
-        void Select( string caption )
-        {
-            roles.SelectedItem = roles.Items.Cast<object>().Single( role => role.ToString() == caption );
-            Dispatcher.UIThread.RunJobs();
-        }
 
-        NamedStyleSnapshot Style( BookTheme theme, string id ) => theme.Styles.Single( style => style.Id == id );
         var heading = Style( initial, BookStyles.HeadingId( 1 ) );
         var quote = Style( initial, BookStyles.QuoteId );
         string[] captions = [ .. roles.Items.Cast<object>().Select( role => role.ToString()! ) ];
@@ -200,6 +197,17 @@ internal sealed partial class GuiSuite
             "The saved design is not in the book's catalog: " + studio.GlobalStatus.Text );
         Check( book.Documents.All( document => revision[ document.Path ].SequenceEqual( book.Resources[ document.Path ] ) ), "Saving a design definition restyled the documents" );
         studio.CloseTestSession();
+        return;
+
+        TextBox Field( string property ) => dialog.FindControl<TextBox>( "Design-" + property )!;
+
+        void Select( string caption )
+        {
+            roles.SelectedItem = roles.Items.Cast<object>().Single( role => role.ToString() == caption );
+            Dispatcher.UIThread.RunJobs();
+        }
+
+        NamedStyleSnapshot Style( BookTheme theme, string id ) => theme.Styles.Single( style => style.Id == id );
     } );
 
     private static bool NoFieldInvalid( Window dialog ) => dialog.GetVisualDescendants().OfType<TextBox>().Where( field => field.IsEffectivelyVisible ).All( field => !field.Classes.Contains( "studio-field-invalid" ) );

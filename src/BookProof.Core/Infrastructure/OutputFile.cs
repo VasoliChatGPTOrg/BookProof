@@ -57,7 +57,8 @@ internal static class OutputFile
         var temporary = path + "." + Guid.NewGuid().ToString( "N" ) + ".tmp";
         try
         {
-            await using ( var output = new FileStream( temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None, WriteBufferBytes, true ) )
+            var output = new FileStream( temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None, WriteBufferBytes, true );
+            await using (output.ConfigureAwait(false))
             {
                 await write( output ).ConfigureAwait( false );
                 await output.FlushAsync( ct ).ConfigureAwait( false );
@@ -89,6 +90,11 @@ internal static class OutputFile
         string wrongExtension, string sameAsInput, CancellationToken ct = default )
     {
         var inputs = protectedPaths.ToArray();
+
+        var target = Validate( destination );
+        await WriteAsync( target, stream => stream.WriteAsync( bytes, ct ).AsTask(), () => Validate( target ), ct ).ConfigureAwait(false);
+        return;
+
         string Validate( string candidate )
         {
             var path = Path.GetFullPath( candidate );
@@ -100,8 +106,5 @@ internal static class OutputFile
             ProtectInputs( path, inputs, sameAsInput );
             return path;
         }
-
-        var target = Validate( destination );
-        await WriteAsync( target, stream => stream.WriteAsync( bytes, ct ).AsTask(), () => Validate( target ), ct );
     }
 }

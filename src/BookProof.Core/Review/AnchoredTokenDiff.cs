@@ -71,9 +71,9 @@ internal static class AnchoredTokenDiff
     {
         if ( region.BeforeCount == 0 || region.AfterCount == 0 )
             return region.Size == 0 ? [] : [ new( region.Before, region.BeforeCount, region.After, region.AfterCount ) ];
-        string Joined( IReadOnlyList<string> keys, int start, int count ) => string.Join( '\n', Enumerable.Range( start, count ).Select( index => keys[ index ] ) );
         var diff = new Differ().CreateCustomDiffs( Joined( left, region.Before, region.BeforeCount ), Joined( right, region.After, region.AfterCount ), false, text => text.Split( '\n' ) );
         return diff.DiffBlocks.Select( block => new TokenHunk( region.Before + block.DeleteStartA, block.DeleteCountA, region.After + block.InsertStartB, block.InsertCountB ) );
+        string Joined( IReadOnlyList<string> keys, int start, int count ) => string.Join( '\n', Enumerable.Range( start, count ).Select( index => keys[ index ] ) );
     }
 
     /// <summary>The token pairs that the hunks leave equal, as runs in order.</summary>

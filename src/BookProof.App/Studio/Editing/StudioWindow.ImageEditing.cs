@@ -8,12 +8,12 @@ public sealed partial class StudioWindow
         var input = context.Selection;
         var profile = context.Profile;
         var resources = input.Source.Book.GetResourceCatalog().Where( resource => resource.Group == ResourceGroup.Images ).ToImmutableArray();
-        var target = await DescribeContentAsync( input, work, SourceImages.Describe );
+        var target = await DescribeContentAsync( input, work, SourceImages.Describe ).ConfigureAwait(false);
         if ( !Current() )
             return;
         var path = CurrentImagePath( input.Source.Buffer.Path, target.Reference, resources );
         var canSet = profile.AllowedElements.Contains( HtmlTags.Image ) && new[] { MarkupAttributes.Src, MarkupAttributes.Alt }.All( profile.AllowedAttributes.Contains );
-        var choice = await Dialogs.ImageAsync( this, new( target, path, resources, canSet ) );
+        var choice = await Dialogs.ImageAsync( this, new( target, path, resources, canSet ) ).ConfigureAwait(false);
         if ( choice is null )
             return;
         if ( !Current() )
@@ -23,15 +23,16 @@ public sealed partial class StudioWindow
         }
         if ( choice.Asset is not null || !BookImages.IsRegistered( input.Source.Book, choice.Image.Path ) )
         {
-            var result = await Session.ImportImageAsync( input.Source.Buffer, input.Range.Anchor, input.Range.Active, choice.Image, choice.Asset, work.Token );
-            await ShowContentTransactionAsync( input, result, UiText.ImageImportedWithManifest );
+            var result = await Session.ImportImageAsync( input.Source.Buffer, input.Range.Anchor, input.Range.Active, choice.Image, choice.Asset, work.Token ).ConfigureAwait(false);
+            await ShowContentTransactionAsync( input, result, UiText.ImageImportedWithManifest ).ConfigureAwait(false);
             return;
         }
         var resource = resources.SingleOrDefault( item => item.Path == choice.Image.Path ) ?? throw new InvalidDataException( UiText.ChooseBookImage );
         await TransformContentAsync( input,
             ( source, anchor, active, ct ) => SourceImages.Apply( source, anchor, active, choice.Image, resource, input.Source.Buffer.Path, profile, ct ),
             UiText.ImageUpdatedDraft,
-            Current );
+            Current ).ConfigureAwait(false);
+        return;
 
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
@@ -58,9 +59,9 @@ public sealed partial class StudioWindow
         async ( context, work ) =>
     {
         var input = context.Selection;
-        if ( !await DescribeContentAsync( input, work, SourceImages.CanAlign ) || !CurrentContentDialog( context ) )
+        if ( !await DescribeContentAsync( input, work, SourceImages.CanAlign ).ConfigureAwait(false) || !CurrentContentDialog( context ) )
             return;
-        var alignment = await new ImageAlignmentDialog().ShowDialog<string?>( this );
+        var alignment = await new ImageAlignmentDialog().ShowDialog<string?>( this ).ConfigureAwait(false);
         if ( alignment is null )
             return;
         if ( !work.IsCurrent || !CurrentContentDialog( context ) )
@@ -68,8 +69,8 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.ImageEditContextChanged;
             return;
         }
-        var change = await Session.AlignImageAsync( input.Source.Buffer, input.Range.Anchor, input.Range.Active, alignment, work.Token );
-        await ShowContentTransactionAsync( input, change, UiText.ImageAlignmentApplied );
+        var change = await Session.AlignImageAsync( input.Source.Buffer, input.Range.Anchor, input.Range.Active, alignment, work.Token ).ConfigureAwait(false);
+        await ShowContentTransactionAsync( input, change, UiText.ImageAlignmentApplied ).ConfigureAwait(false);
     } );
 
     private void RegisterImageCommands()

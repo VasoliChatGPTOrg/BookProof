@@ -166,7 +166,7 @@ public static class ElementAttributes
             {
                 foreach ( var attribute in element.Attributes )
                 {
-                    if ( attribute.Local == MarkupAttributes.Href && attribute.Namespace.Length == 0 && Targets( paths, document.Path, attribute.Value, path, id ) )
+                    if ( attribute is { Local: MarkupAttributes.Href, Namespace.Length: 0 } && Targets( paths, document.Path, attribute.Value, path, id ) )
                     {
                         yield return ( document.Path, new( attribute.ValueStart, attribute.ValueLength, SecurityElement.Escape( attribute.Value[ .. ( attribute.Value.IndexOf( '#' ) + 1 ) ] + replacement ) ) );
                     }

@@ -45,7 +45,7 @@ public sealed partial class StudioWindow
                 return;
             }
             await OpenAnalyzedSourceAsync( source, () => _analysis.IsFindingCurrent( Session.Project, row ),
-                UiText.ValidationSourceChangedRunValidationBeforeNavigatingThisFinding );
+                UiText.ValidationSourceChangedRunValidationBeforeNavigatingThisFinding ).ConfigureAwait(false);
         }
         catch ( Exception ex )
         {

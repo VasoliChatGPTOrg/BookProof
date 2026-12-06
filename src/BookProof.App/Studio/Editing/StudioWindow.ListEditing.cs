@@ -33,7 +33,7 @@ public sealed partial class StudioWindow
             return;
         var input = CaptureContentSelection();
         if ( await TransformContentAsync( input, ( source, anchor, active, ct ) => SourceLists.Apply( source, anchor, active, edit, ct ),
-            UiText.ListStructureUpdatedDraft ) && input.Design is not null )
+                UiText.ListStructureUpdatedDraft ).ConfigureAwait(false) && input.Design is not null )
         {
             HighlightDesignSelection( input.Source.Buffer, expandCaretElement: false );
         }
@@ -44,6 +44,7 @@ public sealed partial class StudioWindow
         var kinds = ActiveListKinds();
         ShowCommandToggle( "list", StateOf( HtmlTags.UnorderedList ) );
         ShowCommandToggle( "ordered-list", StateOf( HtmlTags.OrderedList ) );
+        return;
 
         bool? StateOf( string tag ) => !kinds.Contains( tag ) ? false : kinds.Length == 1 ? true : null;
     }
@@ -66,7 +67,7 @@ public sealed partial class StudioWindow
             .Skip( start )
             .Take( end - start + 1 )
             .Select( item => item.Ancestors<IElement>()
-            .FirstOrDefault( parent => parent.NamespaceUri == XmlNamespaces.Xhtml && parent.LocalName is HtmlTags.OrderedList or HtmlTags.UnorderedList )?.LocalName )
+            .FirstOrDefault( parent => parent is { NamespaceUri: XmlNamespaces.Xhtml, LocalName: HtmlTags.OrderedList or HtmlTags.UnorderedList } )?.LocalName )
             .Distinct( StringComparer.Ordinal )
             .ToArray();
     }

@@ -33,6 +33,7 @@ internal sealed class RepeatedTextDialog : StudioDialog
         list.SelectionChanged += ( _, _ ) => UpdateActions();
         Refresh();
         UpdateActions();
+        return;
 
         RepeatedTextFinding? Selected() => ( list.SelectedItem as ViewChoice<RepeatedTextFinding> )?.Value;
 

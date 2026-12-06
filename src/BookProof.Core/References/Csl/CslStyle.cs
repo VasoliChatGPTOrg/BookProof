@@ -122,6 +122,8 @@ public sealed class CslStyle
             }
         }
 
+        return;
+
         int Depth( string name )
         {
             ct.ThrowIfCancellationRequested();

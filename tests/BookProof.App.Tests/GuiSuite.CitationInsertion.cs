@@ -135,7 +135,7 @@ internal sealed partial class GuiSuite
             code.Text = "<html";
             Dispatcher.UIThread.RunJobs();
             Execute( studio, "add-citation" );
-            Check( AddCitationRefusal( studio ) == UiText.FixTheInvalidSourceDraftBeforeTransformingIt && buffer.Draft == "<html" && buffer.Error is not null,
+            Check( AddCitationRefusal( studio ) == UiText.FixTheInvalidSourceDraftBeforeTransformingIt && buffer is { Draft: "<html", Error: not null },
                 "An invalid draft was offered the citation or lost" );
             Execute( studio, "undo" );
 

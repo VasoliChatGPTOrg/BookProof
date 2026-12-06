@@ -21,6 +21,17 @@ internal sealed class LayoutNameDialog : StudioDialog
         var confirm = PrimaryButton( renaming ? UiText.RibbonRename : UiText.Save, () => name.Text?.Trim() );
         Register( "LayoutNameConfirm", confirm );
 
+        name.TextChanged += ( _, _ ) => Update();
+        Update();
+        Content = ScrollingForm( [ DialogTitle( Title ) ],
+            confirm,
+            new StackPanel
+            {
+                Classes = { "studio-dialog-form" },
+                Children = { StudioControls.Text( UiText.LayoutName ), name, note }
+            } );
+        return;
+
         void Update()
         {
             var problem = NamedLayouts.Check( request.Layouts, request.Reserved, name.Text, request.Renaming );
@@ -35,15 +46,6 @@ internal sealed class LayoutNameDialog : StudioDialog
                 _ => UiText.LayoutNameHelp
             };
         }
-        name.TextChanged += ( _, _ ) => Update();
-        Update();
-        Content = ScrollingForm( [ DialogTitle( Title ) ],
-            confirm,
-            new StackPanel
-            {
-                Classes = { "studio-dialog-form" },
-                Children = { StudioControls.Text( UiText.LayoutName ), name, note }
-            } );
     }
 }
 
@@ -64,33 +66,8 @@ internal sealed class ManageLayoutsDialog : StudioDialog
         var name = TextField( "ManagedLayoutName", "", UiText.LayoutName );
         name.MaxLength = NamedLayouts.MaximumNameLength;
         var note = Register( "ManagedLayoutNote", StudioControls.WrappedText( "" ) );
-        string? Selected() => ( list.SelectedItem as ListBoxItem )?.Tag as string;
-
-        void ShowLayouts( string? select )
-        {
-            list.Items.Clear();
-            foreach ( var layout in _layouts )
-            {
-                list.Items.Add( new ListBoxItem
-                {
-                    Tag = layout.Name,
-                    Content = UiText.Format( UiText.TwoPartDetail, layout.Name, kindTitle( layout.Kind ) )
-                } );
-            }
-            list.SelectedItem = list.Items.OfType<ListBoxItem>().FirstOrDefault( item => string.Equals( item.Tag as string, select, StringComparison.OrdinalIgnoreCase ) );
-            note.Text = _layouts.IsEmpty ? UiText.NoSavedLayouts : UiText.ManageLayoutsHelp;
-        }
 
         Button rename, duplicate, delete;
-        void Update()
-        {
-            var selected = Selected();
-            var problem = selected is null ? LayoutNameProblem.Empty : NamedLayouts.Check( _layouts, reserved, name.Text, selected );
-            rename.IsEnabled = selected is not null && problem == LayoutNameProblem.None && name.Text?.Trim() != selected;
-            duplicate.IsEnabled = selected is not null && _layouts.Length < NamedLayouts.MaximumCount;
-            delete.IsEnabled = selected is not null;
-            name.IsEnabled = selected is not null;
-        }
         rename = ActionButton( "ManagedLayoutRename",
             UiText.RibbonRename,
             () =>
@@ -131,5 +108,33 @@ internal sealed class ManageLayoutsDialog : StudioDialog
                     list, StudioControls.Text( UiText.LayoutName ), name, StudioControls.Row( rename, duplicate, delete )
                 }
             } );
+        return;
+
+        string? Selected() => ( list.SelectedItem as ListBoxItem )?.Tag as string;
+
+        void ShowLayouts( string? select )
+        {
+            list.Items.Clear();
+            foreach ( var layout in _layouts )
+            {
+                list.Items.Add( new ListBoxItem
+                {
+                    Tag = layout.Name,
+                    Content = UiText.Format( UiText.TwoPartDetail, layout.Name, kindTitle( layout.Kind ) )
+                } );
+            }
+            list.SelectedItem = list.Items.OfType<ListBoxItem>().FirstOrDefault( item => string.Equals( item.Tag as string, select, StringComparison.OrdinalIgnoreCase ) );
+            note.Text = _layouts.IsEmpty ? UiText.NoSavedLayouts : UiText.ManageLayoutsHelp;
+        }
+
+        void Update()
+        {
+            var selected = Selected();
+            var problem = selected is null ? LayoutNameProblem.Empty : NamedLayouts.Check( _layouts, reserved, name.Text, selected );
+            rename.IsEnabled = selected is not null && problem == LayoutNameProblem.None && name.Text?.Trim() != selected;
+            duplicate.IsEnabled = selected is not null && _layouts.Length < NamedLayouts.MaximumCount;
+            delete.IsEnabled = selected is not null;
+            name.IsEnabled = selected is not null;
+        }
     }
 }

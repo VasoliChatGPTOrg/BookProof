@@ -44,12 +44,13 @@ internal sealed partial class GuiSuite
         var flow = studio.Views[ BookSide.Revision ].DesignFlow!;
         WaitForUi( () => flow.GetVisualDescendants().OfType<Image>().Count( image => image.Source is Bitmap ) == 3, DescribeImages );
         var external = FindSvgImage( "External SVG" );
-        Check( external.PixelSize.Width == 80 && external.PixelSize.Height == 40 && Pixel( external ).Red > 240 );
+        Check( external.PixelSize is { Width: 80, Height: 40 } && Pixel( external ).Red > 240 );
         Check( Pixel( FindSvgImage( "Inline gradient" ) ).Green > 150 );
         Check( Pixel( FindSvgImage( "Cover SVG" ) ).Blue > 240 );
         WaitForUi( () => flow.GetVisualDescendants().OfType<TextBlock>().Any( label => label.Text == UiText.Format( UiText.DesignImageOpenInCode, "Invalid SVG" ) ) );
         Check( Preserved( book, snapshot ) && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
         studio.CloseTestSession();
+        return;
 
         // Names each rendered image and replays one direct render, so a runner-specific failure reports its cause.
         string DescribeImages()

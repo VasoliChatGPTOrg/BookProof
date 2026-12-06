@@ -125,7 +125,7 @@ public static class SourceLanguage
     private static List<SourceElement> Read( string source, CancellationToken ct )
     {
         var elements = SourceXml.Read( source, ct ).ToList();
-        if ( elements.Count( element => element.Depth == 0 && element.Local == HtmlTags.Html && element.Namespace == XmlNamespaces.Xhtml ) != 1 )
+        if ( elements.Count( element => element is { Depth: 0, Local: HtmlTags.Html, Namespace: XmlNamespaces.Xhtml } ) != 1 )
         {
             throw new InvalidDataException( ErrorText.LanguageEditingRequiresOneXHTMLDocumentRoot );
         }

@@ -58,7 +58,7 @@ public sealed partial class StudioWindow
             if ( CommandRouter.Shortcut( e ) != "command-search" )
                 return;
             e.Handled = true;
-            await ExecuteAsync( "command-search" );
+            await ExecuteAsync( "command-search" ).ConfigureAwait(false);
         } ),
             Avalonia.Interactivity.RoutingStrategies.Tunnel,
             true );
@@ -68,7 +68,7 @@ public sealed partial class StudioWindow
             if ( !doubleShift.KeyUp( e.Key, TimeSpan.FromMilliseconds( Environment.TickCount64 ) ) )
                 return;
             e.Handled = true;
-            await ExecuteAsync( "search-everywhere" );
+            await ExecuteAsync( "search-everywhere" ).ConfigureAwait(false);
         } ),
             Avalonia.Interactivity.RoutingStrategies.Tunnel,
             true );
@@ -86,7 +86,7 @@ public sealed partial class StudioWindow
         try
         {
             ActiveCommandPalette = new CommandPaletteWindow( SearchCommandsFor, SearchPlacesAsync, category );
-            choice = await ActiveCommandPalette.ShowDialog<object?>( this );
+            choice = await ActiveCommandPalette.ShowDialog<object?>( this ).ConfigureAwait(false);
         }
         finally
         {
@@ -96,7 +96,7 @@ public sealed partial class StudioWindow
             return;
         if ( choice is PlaceMatch place )
         {
-            await OpenSearchPlaceAsync( place );
+            await OpenSearchPlaceAsync( place ).ConfigureAwait(false);
             return;
         }
         if ( choice is not string command )
@@ -107,7 +107,7 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = reason;
             return;
         }
-        await ExecuteAsync( command );
+        await ExecuteAsync( command ).ConfigureAwait(false);
         if ( ( command is "view-code" or "view-split" ) && State.ActivePath is { } path && Views[ State.ActiveSide ].Editors.TryGetValue( path, out var editor ) )
         {
             editor.TextArea.Focus();
@@ -120,16 +120,15 @@ public sealed partial class StudioWindow
     /// </summary>
     private async Task<IReadOnlyList<PlaceMatch>> SearchPlacesAsync( string query, SearchCategory category, CancellationToken ct )
     {
-        await Task.Delay( Options.Timing.FindMilliseconds, ct );
+        await Task.Delay( Options.Timing.FindMilliseconds, ct ).ConfigureAwait(false);
         var limit = category == SearchCategory.All ? SearchEverywhere.GroupPreviewLimit : SearchEverywhere.GroupLimit;
-        bool Wants( SearchCategory group ) => category == SearchCategory.All || category == group;
         var places = new List<PlaceMatch>();
         try
         {
             var request = new SearchRequest( State.ActiveSide, null, false, FindScope.LoadedBooks, true, new(), query );
             if ( Wants( SearchCategory.Text ) )
             {
-                var snapshot = await _search.FindAsync( Session, request, ct );
+                var snapshot = await _search.FindAsync( Session, request, ct ).ConfigureAwait(false);
                 places.AddRange( snapshot.Result.Matches
                     .Take( limit )
                     .Select( match => new PlaceMatch( SearchCategory.Text, match.Excerpt, FindResults.Location( match ), match )
@@ -141,7 +140,7 @@ public sealed partial class StudioWindow
             if ( Wants( SearchCategory.Structure ) )
             {
                 var documents = new SearchInputCapture( Session, request ).Capture().Inputs;
-                places.AddRange( await Task.Run( () => SearchEverywhere.Structure( documents, query, limit, ct ), ct ) );
+                places.AddRange( await Task.Run( () => SearchEverywhere.Structure( documents, query, limit, ct ), ct ).ConfigureAwait(false) );
             }
 
             if ( Wants( SearchCategory.Files ) )
@@ -160,6 +159,7 @@ public sealed partial class StudioWindow
         }
 
         return places;
+        bool Wants( SearchCategory group ) => category == SearchCategory.All || category == group;
     }
 
     private IEnumerable<( BookSide Side, Book Book )> LoadedBooks()
@@ -181,13 +181,13 @@ public sealed partial class StudioWindow
             switch ( place.Target )
             {
                 case SourceSearchMatch hit:
-                    await NavigateSourceMatchAsync( hit, place.SearchedBooks );
+                    await NavigateSourceMatchAsync( hit, place.SearchedBooks ).ConfigureAwait(false);
                     break;
                 case DocumentLocation location when Session.BookFor( location.Side )?.Resources.ContainsKey( location.Path ) == true:
-                    await OpenExplorerLocationAsync( location );
+                    await OpenExplorerLocationAsync( location ).ConfigureAwait(false);
                     break;
                 case TextChange change:
-                    await SelectSearchedChangeAsync( change );
+                    await SelectSearchedChangeAsync( change ).ConfigureAwait(false);
                     break;
                 default:
                     GlobalStatus.Text = UiText.SearchEverywherePlaceUnavailable;
@@ -203,7 +203,6 @@ public sealed partial class StudioWindow
     /// <summary>Selects a searched change in Changes, clearing the Changes text filter when it hides the change.</summary>
     private async Task SelectSearchedChangeAsync( TextChange change )
     {
-        TextChange? Listed() => _navigation.Changes.Results.Items.OfType<TextChange>().FirstOrDefault( listed => listed.Fingerprint == change.Fingerprint );
         if ( Listed() is null && !string.IsNullOrEmpty( _navigation.Changes.Query.Text ) )
         {
             _navigation.Changes.Query.Text = "";
@@ -215,8 +214,10 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.SearchEverywhereChangeHidden;
             return;
         }
-        await FocusToolAsync( WorkspaceDockingState.ChangesPane );
+        await FocusToolAsync( WorkspaceDockingState.ChangesPane ).ConfigureAwait(false);
         _navigation.Changes.Results.SelectedItem = current;
+        return;
+        TextChange? Listed() => _navigation.Changes.Results.Items.OfType<TextChange>().FirstOrDefault( listed => listed.Fingerprint == change.Fingerprint );
     }
 
     private async Task FocusToolAsync( string pane )
@@ -226,7 +227,7 @@ public sealed partial class StudioWindow
         if ( pane == CorrectionPane && State.Mode != WorkMode.Compare )
         {
             SetWorkMode( WorkMode.Compare );
-            await RefreshLiveAsync();
+            await RefreshLiveAsync().ConfigureAwait(false);
         }
         SelectToolPane( pane );
         // Focusing the book panel by its resources command shows the resources; the contents have their own command.

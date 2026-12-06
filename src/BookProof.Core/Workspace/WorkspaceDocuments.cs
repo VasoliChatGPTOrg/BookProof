@@ -5,7 +5,6 @@ public sealed partial class WorkspaceState
     public IReadOnlyList<string> OpenDocumentPathsFor( BookSide side, Book book )
     {
         var html = book.AllDocuments.Select( document => document.Path ).ToHashSet( StringComparer.Ordinal );
-        bool Available( string? path ) => path is not null && book.Resources.ContainsKey( path ) && ( html.Contains( path ) || IsTextResource( book, path ) );
         var paths = ( OpenDocuments.GetValueOrDefault( side ) ?? book.Documents.Select( document => document.Path ).ToList() )
             .Where( Available )
             .Distinct( StringComparer.Ordinal )
@@ -22,6 +21,7 @@ public sealed partial class WorkspaceState
         paths = [ .. pinned, .. paths.Where( path => !pinned.Contains( path, StringComparer.Ordinal ) ) ];
         OpenDocuments[ side ] = paths;
         return paths;
+        bool Available( string? path ) => path is not null && book.Resources.ContainsKey( path ) && ( html.Contains( path ) || IsTextResource( book, path ) );
     }
 
     public bool IsPinned( BookSide side, string path ) => PinnedDocuments.GetValueOrDefault( side )?.Contains( path, StringComparer.Ordinal ) == true;
@@ -115,7 +115,6 @@ public sealed partial class WorkspaceState
 
     public string? ResourceFor( BookSide side, Book book )
     {
-        bool Available( string? candidate ) => Scope == BookViewScope.EntireEpub ? book.FindDocument( candidate ) is not null : IsTextResource( book, candidate );
         if ( OpenDocuments.GetValueOrDefault( side ) is { Count: 0 } && ( side != ActiveSide || !Available( ActivePath ) ) )
         {
             ActiveResources.Remove( side );
@@ -138,6 +137,7 @@ public sealed partial class WorkspaceState
             }
         }
         return path;
+        bool Available( string? candidate ) => Scope == BookViewScope.EntireEpub ? book.FindDocument( candidate ) is not null : IsTextResource( book, candidate );
     }
 
     public static bool IsTextResource( Book book, string? path ) => path is not null && book.Resources.ContainsKey( path ) &&

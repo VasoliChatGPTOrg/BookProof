@@ -148,7 +148,6 @@ internal sealed partial class GuiSuite
             var ( dialog, command ) = OpenTextDialog<TransformRulesDialog>( studio, "print-add-rule" );
             var status = Find<TextBlock>( dialog, "TransformStatus" );
             var apply = Find<Button>( dialog, "TransformApply" );
-            string Refused( string message ) => UiText.Format( UiText.TransformDryRunRefused, message );
 
             EnterTransformRule( dialog, "Izraz", "(ab", "x", regex: true );
             Check( RuleProblem( dialog ) == CoreErrorText.Format( CoreErrorText.TransformRuleInvalidRegex, "Izraz", 3 ), "An invalid expression was not named" );
@@ -189,6 +188,9 @@ internal sealed partial class GuiSuite
             InvokeTextDialogButton( dialog, UiText.Cancel, command );
             Check( Preserved( studio.Session.Project.After!, revision ) && studio.Session.HistoryCount == history && buffer.Draft == broken && studio.TransformRules.Rules.IsEmpty,
                 "A refused dry run or Cancel changed the book, the draft or the history" );
+            return;
+
+            string Refused( string message ) => UiText.Format( UiText.TransformDryRunRefused, message );
         } );
 
         // Issue #454 (stale revision guard, no implicit canonical edit, unchanged original): a document edited while the editor is

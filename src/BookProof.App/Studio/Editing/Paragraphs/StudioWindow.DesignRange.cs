@@ -132,19 +132,19 @@ public sealed partial class StudioWindow
             if ( command is not null && AcrossDesignBlocks( range ) )
             {
                 args.Handled = true;
-                await ExecuteAsync( command );
+                await ExecuteAsync( command ).ConfigureAwait(false);
             }
         }
-        else if ( args.Key == Key.Enter && args.KeyModifiers is KeyModifiers.None or KeyModifiers.Shift )
+        else if ( args is { Key: Key.Enter, KeyModifiers: KeyModifiers.None or KeyModifiers.Shift } )
         {
             args.Handled = true;
             var soft = args.KeyModifiers == KeyModifiers.Shift;
-            await EditDesignRangeAsync( ( source, start, end, token ) => SourceParagraphKeys.Break( source, start, end, soft, token ) );
+            await EditDesignRangeAsync( ( source, start, end, token ) => SourceParagraphKeys.Break( source, start, end, soft, token ) ).ConfigureAwait(false);
         }
-        else if ( args.KeyModifiers == KeyModifiers.None && args.Key is Key.Back or Key.Delete )
+        else if ( args is { KeyModifiers: KeyModifiers.None, Key: Key.Back or Key.Delete } )
         {
             args.Handled = true;
-            await ReplaceDesignRangeAsync( "" );
+            await ReplaceDesignRangeAsync( "" ).ConfigureAwait(false);
         }
     }
 
@@ -153,7 +153,7 @@ public sealed partial class StudioWindow
         if ( CurrentDesignRange is null || args.Text is not { Length: > 0 } value || value.Any( char.IsControl ) )
             return;
         args.Handled = true;
-        await ReplaceDesignRangeAsync( value );
+        await ReplaceDesignRangeAsync( value ).ConfigureAwait(false);
     }
 
     private DocumentLocation? DesignRangeHit( ScrollViewer scroll, BookSide side, Point point )
@@ -173,9 +173,8 @@ public sealed partial class StudioWindow
                     SourceOffset = null
                 };
             }
-            if ( visual is EditableDesignParagraph { Tag: DocumentLocation editing } paragraph &&
-                paragraph.Editor.IsVisible && paragraph.Editor.GetVisualDescendants().OfType<TextPresenter>().FirstOrDefault() is { } presenter &&
-                scroll.TranslatePoint( clamped, presenter ) is { } editPoint && Session.FindBuffer( side, editing.Path ) is { } buffer )
+            if ( visual is EditableDesignParagraph { Tag: DocumentLocation editing, Editor.IsVisible: true } paragraph && paragraph.Editor.GetVisualDescendants().OfType<TextPresenter>().FirstOrDefault() is { } presenter &&
+                 scroll.TranslatePoint( clamped, presenter ) is { } editPoint && Session.FindBuffer( side, editing.Path ) is { } buffer )
             {
                 var model = SourceLocationModel( buffer );
                 if ( editing.BlockIndex is { } index && index < model.Blocks.Count )
@@ -244,7 +243,7 @@ public sealed partial class StudioWindow
             var edge = collapseToAnchor ? range.Anchor : active;
             args.Handled = true;
             SetDesignRange( buffer, new( edge, edge ), true );
-            if ( !buffer.ReadOnly && buffer.Error is null )
+            if ( buffer is { ReadOnly: false, Error: null } )
             {
                 ResumeContentParagraph( buffer );
             }
@@ -349,7 +348,7 @@ public sealed partial class StudioWindow
         var input = CaptureContentSelection();
         try
         {
-            if ( await TransformContentAsync( input, transform, UiText.DesignRangeEdited ) )
+            if ( await TransformContentAsync( input, transform, UiText.DesignRangeEdited ).ConfigureAwait(false) )
             {
                 ResumeContentParagraph( input.Source.Buffer );
             }

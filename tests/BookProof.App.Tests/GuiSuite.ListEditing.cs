@@ -31,7 +31,7 @@ internal sealed partial class GuiSuite
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             code.Text = "<html";
             Execute( studio, "ordered-list" );
-            Check( buffer.Draft == "<html" && buffer.Error is not null );
+            Check( buffer is { Draft: "<html", Error: not null } );
             Execute( studio, "undo" );
             code.CaretOffset = code.Text.IndexOf( "Alpha", StringComparison.Ordinal );
             code.TextArea.Focus();
@@ -54,7 +54,7 @@ internal sealed partial class GuiSuite
         new SourceSelection( last, first ).Restore( code, true );
         ClickListCommand( studio, "list" );
         var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-        Check( buffer.Modified && buffer.Error is null );
+        Check( buffer is { Modified: true, Error: null } );
         var xml = XDocument.Parse( buffer.Draft, LoadOptions.PreserveWhitespace );
         Check( GuiListElement( xml, "a" ).Ancestors().Any( element => element.Name.LocalName == "ul" ) );
         Execute( studio, mode );

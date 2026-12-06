@@ -11,7 +11,6 @@ public sealed partial class StudioWindow
         ImmutableArray<CssPropertyInspection> cascade = formatting.Count == 1 ? CssInspection.Inspect( model, inspected, selection.Path ) : [];
         var characters = formatting.Count == 1 ? WithAuthoredFontSize( inspected, cascade ) : null;
         _inspectedCharacters = characters;
-        string? Shown( string property ) => characters is not null ? characters.GetValueOrDefault( property ) : formatting.Count > 1 && formatting.Values[ property ] is { Mixed: false } value ? value.Value : null;
         ShowSelectionCharacters( Session.BookFor( selection.Side ), Shown( CssProperties.FontFamily ), Shown( CssProperties.FontSize ) );
         foreach ( var ( property, control ) in _inspector.Formatting )
         {
@@ -26,6 +25,7 @@ public sealed partial class StudioWindow
             ShowValueSource( control, cascade.FirstOrDefault( entry => entry.Property == property ), value.Mixed );
         }
         return formatting.Count;
+        string? Shown( string property ) => characters is not null ? characters.GetValueOrDefault( property ) : formatting.Count > 1 && formatting.Values[ property ] is { Mixed: false } value ? value.Value : null;
     }
 
     /// <summary>

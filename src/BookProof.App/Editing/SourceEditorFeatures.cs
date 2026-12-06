@@ -137,11 +137,11 @@ internal sealed class SourceEditorFeatures : IBackgroundRenderer, IDisposable
         var text = _editor.Text;
         try
         {
-            await Workers.WaitAsync( token );
+            await Workers.WaitAsync( token ).ConfigureAwait(false);
             SourceLayoutAnalysis result;
             try
             {
-                result = await Task.Run( () => SourceLayout.Analyze( text, _grammar == SourceGrammar.Css, token ), token );
+                result = await Task.Run( () => SourceLayout.Analyze( text, _grammar == SourceGrammar.Css, token ), token ).ConfigureAwait(false);
             }
             finally
             {
@@ -229,7 +229,6 @@ internal sealed class SourceEditorFeatures : IBackgroundRenderer, IDisposable
         GuideSegmentsDrawn = BracketRectanglesDrawn = 0;
         if ( _disposed || !textView.VisualLinesValid )
             return;
-        IBrush? Brush( string key ) => _themeHost.FindResource( _themeHost.ActualThemeVariant, key ) as IBrush;
         var visible = ViewportClip.VisibleBounds( textView );
         if ( visible.Width <= 0 || visible.Height <= 0 )
             return;
@@ -278,6 +277,10 @@ internal sealed class SourceEditorFeatures : IBackgroundRenderer, IDisposable
                 }
             }
         }
+
+        return;
+
+        IBrush? Brush( string key ) => _themeHost.FindResource( _themeHost.ActualThemeVariant, key ) as IBrush;
     }
 
     public void Dispose()

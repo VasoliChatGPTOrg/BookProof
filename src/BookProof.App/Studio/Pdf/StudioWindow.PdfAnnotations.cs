@@ -36,7 +36,7 @@ public sealed partial class StudioWindow
             return;
         }
         var current = Session.Project.PdfRegions.LastOrDefault( r => r.Page == page && r.SourceHash == hash && r.IsValid( _scan.PageCount ) ) ?? PdfReferenceRegion.Default( hash, page );
-        var candidate = await Dialogs.PdfRegionAsync( this, current, _scan.PageCount );
+        var candidate = await Dialogs.PdfRegionAsync( this, current, _scan.PageCount ).ConfigureAwait(false);
         if ( candidate is null || _closed )
             return;
         if ( _scan.Identity != hash || Session.Project.PdfPage != page || candidate.SourceHash != hash || candidate.Page != page || !candidate.IsValid( _scan.PageCount ) )
@@ -108,7 +108,7 @@ public sealed partial class StudioWindow
             return null;
         if ( PdfRegionUnavailable() is { } unavailable )
             return unavailable;
-        if ( Session.Buffers.Any( b => b.Side == BookSide.Revision && b.Modified ) )
+        if ( Session.Buffers.Any( b => b is { Side: BookSide.Revision, Modified: true } ) )
             return UiText.ApplyOrDiscardRevisionDraftsBeforeRecordingPDFVerification;
         return VerificationContext( Session.Project.PdfPage ) is null ? UiText.ShowTheSelectedChangeSResolvedPhysicalPDFPage : null;
     }
@@ -151,7 +151,7 @@ public sealed partial class StudioWindow
     private void UpdatePdfInspector()
     {
         var loaded = !_pdfRetired && !Session.Project.PdfContent.IsDefault && _scan.PageCount > 0;
-        var ready = loaded && !_scan.Rendering && _scan.RenderError is null && _scan.Raster is not null && _scan.RenderedPage == Session.Project.PdfPage;
+        var ready = loaded && _scan is { Rendering: false, RenderError: null, Raster: not null } && _scan.RenderedPage == Session.Project.PdfPage;
         // Both views borrow one owned display bitmap. Collapse releases the binding, not the cache.
         var visible = ready && _pdfInspection.Root.IsExpanded;
         _pdfInspection.Image.Source = visible ? _scan.Raster : null;
@@ -206,7 +206,7 @@ public sealed partial class StudioWindow
         Session.Touch();
         UpdatePdfAppearanceControls();
         _livePdfContinuous?.RenderAgain();
-        await RenderLivePdfAsync();
+        await RenderLivePdfAsync().ConfigureAwait(false);
         GlobalStatus.Text = State.PdfView.NightColors ? UiText.PDFNightColorsDisplayOnlyOriginalPDFUnchanged : UiText.PDFOriginalColorsRestoredOriginalPDFUnchanged;
     }
 

@@ -53,19 +53,19 @@ internal sealed class LinkedSplitLayout : IDisposable
     private ( AvaloniaObject First, AvaloniaObject Last ) CreateAxis<TDefinition>( double ratio, Action<IEnumerable<TDefinition>> add )
         where TDefinition : AvaloniaObject, new()
     {
-        TDefinition Definition( double value, GridUnitType unit = GridUnitType.Star )
-        {
-            var definition = new TDefinition();
-            definition.SetValue( _lengthProperty, new( value, unit ) );
-            return definition;
-        }
-
         var first = Definition( ratio );
         var last = Definition( 1 - ratio );
         first.SetValue( _minimumProperty, _minimumSize );
         last.SetValue( _minimumProperty, _minimumSize );
         add( [ first, Definition( _dividerWidth, GridUnitType.Pixel ), last ] );
         return ( first, last );
+
+        TDefinition Definition( double value, GridUnitType unit = GridUnitType.Star )
+        {
+            var definition = new TDefinition();
+            definition.SetValue( _lengthProperty, new( value, unit ) );
+            return definition;
+        }
     }
 
     private void Resize( object? sender, SizeChangedEventArgs args )

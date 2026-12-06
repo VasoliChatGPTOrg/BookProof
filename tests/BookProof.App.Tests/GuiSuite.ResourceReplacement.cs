@@ -24,13 +24,6 @@ internal sealed partial class GuiSuite
             var replacementImage = Convert.FromBase64String( ReplacementPng );
             var regular = InterFont( "Regular" );
             var bold = InterFont( "Bold" );
-            Book WithResources()
-            {
-                var book = Sample( "revision.epub" );
-                book.Resources[ "images/cover.png" ] = [ .. image ];
-                book.Resources[ "fonts/body.ttf" ] = [ .. regular ];
-                return book;
-            }
 
             var studio = OpenStudio( "edit" );
             var original = WithResources();
@@ -43,20 +36,7 @@ internal sealed partial class GuiSuite
             var preview = Find<Image>( studio, "StudioResourcePreview" );
             var previewStatus = Find<TextBlock>( studio, "StudioResourcePreviewStatus" );
             var replace = studio.Commands[ "replace-resource" ].Single();
-            void SettlePreview()
-            {
-                Dispatcher.UIThread.RunJobs();
-                Pump( studio.ResourcePreviewTask );
-                Dispatcher.UIThread.RunJobs();
-            }
 
-            void Inspect( BookSide side, string path )
-            {
-                tree.SelectedItem = TreeNodes( tree ).Single( node => node.Tag is ExplorerResource resource && resource.Side == side && resource.Path == path );
-                SettlePreview();
-            }
-
-            bool Previewed( int width, int height ) => preview.IsVisible && preview.Source is Bitmap bitmap && bitmap.PixelSize.Width == width && bitmap.PixelSize.Height == height;
             string? picked = null;
             string[]? offered = null;
             studio.Files.Pick = ( _, patterns ) =>
@@ -70,8 +50,8 @@ internal sealed partial class GuiSuite
                 && details.Text!.Contains( "image/png", StringComparison.Ordinal ) && details.Text.Contains( UiText.ReplacementKeepsThePathReferencesAndManifestEntry, StringComparison.Ordinal ),
                 "The inspector did not preview a replaceable revision image: " + previewStatus.Text );
             Inspect( BookSide.Revision, "fonts/body.ttf" );
-            Check( preview.IsVisible && preview.Source is Bitmap
-                && previewStatus.Text?.StartsWith( "Inter", StringComparison.Ordinal ) == true && previewStatus.Text.Contains( "400", StringComparison.Ordinal ) && replace.IsEnabled,
+            Check( preview is { IsVisible: true, Source: Bitmap }
+                   && previewStatus.Text?.StartsWith( "Inter", StringComparison.Ordinal ) == true && previewStatus.Text.Contains( "400", StringComparison.Ordinal ) && replace.IsEnabled,
                 "The inspector did not draw a sample with the committed font: " + previewStatus.Text );
 
             Inspect( BookSide.Original, "images/cover.png" );
@@ -121,6 +101,30 @@ internal sealed partial class GuiSuite
             Inspect( BookSide.Revision, "images/cover.png" );
             Check( studio.Session.Project.After!.Resources[ "images/cover.png" ].AsSpan().SequenceEqual( image ) && Previewed( 2, 3 ), "Undo did not restore the image bytes and preview" );
             Check( Preserved( original, originalBytes ) && Preserved( studio.Session.Project.Before!, originalBytes ), "Replacement changed the Original" );
+            return;
+
+            Book WithResources()
+            {
+                var book = Sample( "revision.epub" );
+                book.Resources[ "images/cover.png" ] = [ .. image ];
+                book.Resources[ "fonts/body.ttf" ] = [ .. regular ];
+                return book;
+            }
+
+            void SettlePreview()
+            {
+                Dispatcher.UIThread.RunJobs();
+                Pump( studio.ResourcePreviewTask );
+                Dispatcher.UIThread.RunJobs();
+            }
+
+            void Inspect( BookSide side, string path )
+            {
+                tree.SelectedItem = TreeNodes( tree ).Single( node => node.Tag is ExplorerResource resource && resource.Side == side && resource.Path == path );
+                SettlePreview();
+            }
+
+            bool Previewed( int width, int height ) => preview is { IsVisible: true, Source: Bitmap bitmap } && bitmap.PixelSize.Width == width && bitmap.PixelSize.Height == height;
         } );
     }
 }

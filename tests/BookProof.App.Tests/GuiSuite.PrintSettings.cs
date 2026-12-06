@@ -15,11 +15,6 @@ internal sealed partial class GuiSuite
         var ( studio, booksPreserved, store, draft ) = OpenWithoutPreference( PrintProfileStore.SettingsFileName );
         var panel = studio.PrintSettings;
         var tabs = Find<TabControl>( studio, "StudioInspectorTabs" );
-        bool Untouched() => studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && booksPreserved();
-        PrintSettingValue Value( string key ) => PrintProfiles.Value( PrintProfileFile.Parse( studio.State.PrintProfile! ), key );
-        bool Checked( string id ) => studio.Commands[ id ].OfType<ToggleButton>().All( button => button.IsChecked == true );
-        void OpenRibbon( StudioRibbonTab opened ) => studio.Ribbon.SelectedItem = studio.Ribbon.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, opened ) );
-        TabItem PrintTab() => tabs.Items.OfType<TabItem>().Single( tab => tab.Tag is InspectorTab.Print );
 
         // The Print tab is offered by the Print workspace only, so the other workspaces keep their three inspector tabs.
         Check( !PrintTab().IsVisible, "The Print inspector tab is offered outside the Print workspace" );
@@ -140,6 +135,17 @@ internal sealed partial class GuiSuite
         Check( !PrintTab().IsVisible && !PrintTab().IsSelected, "Leaving the Print workspace kept its inspector tab" );
 
         ClosePrintSession( studio, Untouched, "A print setting" );
+        return;
+
+        bool Untouched() => studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && booksPreserved();
+
+        PrintSettingValue Value( string key ) => PrintProfiles.Value( PrintProfileFile.Parse( studio.State.PrintProfile! ), key );
+
+        bool Checked( string id ) => studio.Commands[ id ].OfType<ToggleButton>().All( button => button.IsChecked == true );
+
+        void OpenRibbon( StudioRibbonTab opened ) => studio.Ribbon.SelectedItem = studio.Ribbon.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, opened ) );
+
+        TabItem PrintTab() => tabs.Items.OfType<TabItem>().Single( tab => tab.Tag is InspectorTab.Print );
     } );
 
     /// <summary>Ends a print test that changed only the project's print profile: the books and the one pending draft are as they were.</summary>
@@ -154,7 +160,6 @@ internal sealed partial class GuiSuite
     {
         var ( studio, booksPreserved, store, draft ) = OpenWithoutPreference( Shell.Panels.PaperFavorites.SettingsFileName );
         var panel = studio.PrintSettings;
-        PrintSettingValue Value( string key ) => PrintProfiles.Value( panel.Profile, key );
         Execute( studio, "workspace-print" );
         panel.Reveal( PrintSettingCategory.PageSetup );
         var paper = panel.PaperPickerOf( "paper" )!;
@@ -209,9 +214,8 @@ internal sealed partial class GuiSuite
         // The device pickers list input devices for the input profile and output devices for the output profile.
         var input = ( ComboBox ) panel.Editor( "inputProfile" )!;
         var output = ( ComboBox ) panel.Editor( "outputProfile" )!;
-        string[] Offered( ComboBox picker ) => [ .. picker.Items.OfType<ViewChoice<string>>().Select( choice => choice.Value ) ];
         Check( Offered( input ).SequenceEqual( DeviceProfileCatalog.Inputs.Select( device => device.Id ) ) && Offered( output ).SequenceEqual( DeviceProfileCatalog.Outputs.Select( device => device.Id ) )
-            && ( input.SelectedItem as ViewChoice<string> )?.Value == "default",
+                                                                                                           && ( input.SelectedItem as ViewChoice<string> )?.Value == "default",
             "The device pickers do not offer the devices of their role" );
         output.SelectedItem = output.Items.OfType<ViewChoice<string>>().Single( choice => choice.Value == "kindle_pw" );
         Check( Value( "outputProfile" ).Text == "kindle_pw" && Value( "paper" ).Text.StartsWith( "custom:", StringComparison.Ordinal ) && PrintPageSizes.Trim( panel.Profile ).Origin == PrintSettingOrigin.Profile,
@@ -219,6 +223,9 @@ internal sealed partial class GuiSuite
 
         Check( studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && booksPreserved(), "A paper or device choice changed a book or a draft" );
         studio.CloseTestSession();
+        return;
+        PrintSettingValue Value( string key ) => PrintProfiles.Value( panel.Profile, key );
+        string[] Offered( ComboBox picker ) => [ .. picker.Items.OfType<ViewChoice<string>>().Select( choice => choice.Value ) ];
     } );
 
     /// <summary>The stylesheet the styled revision links: it states the trim for every page and the body's size and indent.</summary>
@@ -273,11 +280,6 @@ internal sealed partial class GuiSuite
     {
         var ( studio, untouched ) = OpenPrintStyledBook();
         var panel = studio.PrintSettings;
-        bool Untouched() => untouched();
-        PrintSettingDefinition Definition( string key ) => PrintSettingRegistry.Find( key )!;
-        string Shown( string key, PrintSettingValue value ) => PrintSettingText.Value( Definition( key ), value );
-        string ChangeOf( string key ) => UiText.Format( UiText.PrintSettingsChangeField, PrintSettingText.Label( Definition( key ) ) );
-        void Click( Button button ) => button.RaiseEvent( new( Button.ClickEvent ) );
         Execute( studio, "workspace-print" );
         Execute( studio, "print-gutter" );
         Dispatcher.UIThread.RunJobs();
@@ -386,6 +388,12 @@ internal sealed partial class GuiSuite
         Check( panel.Profile == edited && PrintProfileFile.Parse( studio.State.PrintProfile! ) == edited && panel.FindingsShown.Count == 0, "Undo did not return the profile before the import" );
 
         CloseUntouchedPrintBook( studio, untouched, "A print setting, a reset or an undo changed a book or a draft" );
+        return;
+        bool Untouched() => untouched();
+        PrintSettingDefinition Definition( string key ) => PrintSettingRegistry.Find( key )!;
+        string Shown( string key, PrintSettingValue value ) => PrintSettingText.Value( Definition( key ), value );
+        string ChangeOf( string key ) => UiText.Format( UiText.PrintSettingsChangeField, PrintSettingText.Label( Definition( key ) ) );
+        void Click( Button button ) => button.RaiseEvent( new( Button.ClickEvent ) );
     } );
 
     // Issue #443 (engine-not-applied status; no fake effect; field/command consistency) and #442 (tooltips; no fake
@@ -397,11 +405,6 @@ internal sealed partial class GuiSuite
     {
         var ( studio, untouched ) = OpenUnstyledPrintSession();
         var panel = studio.PrintSettings;
-        string Label( string key ) => PrintSettingText.Label( PrintSettingRegistry.Find( key )! );
-        string Title( string id ) => PrintRibbonCommands.Create().Single( command => command.Id == id ).Title;
-        string NotApplied( int issue ) => UiText.Format( UiText.PrintSettingStateNotApplied, issue );
-        string Joined( params string[] parts ) => parts.Aggregate( ( text, part ) => UiText.Format( UiText.TwoPartDetail, text, part ) );
-        object? Tip( string id ) => ToolTip.GetTip( studio.Commands[ id ][ 0 ] );
         ResizeStudio( studio, 1440 );
         Execute( studio, "workspace-print" );
 
@@ -447,6 +450,12 @@ internal sealed partial class GuiSuite
         Check( panel.UndoChange() && panel.UndoChange() && panel.Profile.Values.IsEmpty && panel.Status.Text == UiText.Format( UiText.PrintSettingsStored, panel.Profile.Name ),
             "Undo did not return the profile before the two toggles" );
         ClosePrintSession( studio, untouched, "A print setting's effect notice" );
+        return;
+        string Label( string key ) => PrintSettingText.Label( PrintSettingRegistry.Find( key )! );
+        string Title( string id ) => PrintRibbonCommands.Create().Single( command => command.Id == id ).Title;
+        string NotApplied( int issue ) => UiText.Format( UiText.PrintSettingStateNotApplied, issue );
+        string Joined( params string[] parts ) => parts.Aggregate( ( text, part ) => UiText.Format( UiText.TwoPartDetail, text, part ) );
+        object? Tip( string id ) => ToolTip.GetTip( studio.Commands[ id ][ 0 ] );
     } );
 
     // Issue #443 (contextual dependencies; focus) and #448 (mutually exclusive no-space and blank-line modes): switching on
@@ -458,11 +467,6 @@ internal sealed partial class GuiSuite
     {
         var ( studio, untouched ) = OpenUnstyledPrintSession();
         var panel = studio.PrintSettings;
-        PrintSettingDefinition Definition( string key ) => PrintSettingRegistry.Find( key )!;
-        CheckBox Toggle( string key ) => ( CheckBox ) panel.Editor( key )!;
-        string Conflict( string key, string other ) => UiText.Format( UiText.TwoPartDetail,
-            UiText.Format( UiText.PrintSettingStateChanged, PrintSettingText.Value( Definition( key ), Definition( key ).Default ) ),
-            UiText.Format( UiText.PrintSettingStateConflict, PrintSettingText.Label( Definition( other ) ) ) );
         Execute( studio, "workspace-print" );
         Execute( studio, "print-paragraph-settings" );
         Dispatcher.UIThread.RunJobs();
@@ -503,6 +507,14 @@ internal sealed partial class GuiSuite
             && panel.StateOf( "noParaSpace" ) == Conflict( "noParaSpace", "blankLine" ) && panel.StateOf( "blankLine" ) == Conflict( "blankLine", "noParaSpace" ),
             "A profile stating both spacing modes does not report the conflict at both fields: " + panel.StateOf( "noParaSpace" ) );
         ClosePrintSession( studio, untouched, "A dependent print setting" );
+        return;
+
+        PrintSettingDefinition Definition( string key ) => PrintSettingRegistry.Find( key )!;
+        CheckBox Toggle( string key ) => ( CheckBox ) panel.Editor( key )!;
+
+        string Conflict( string key, string other ) => UiText.Format( UiText.TwoPartDetail,
+            UiText.Format( UiText.PrintSettingStateChanged, PrintSettingText.Value( Definition( key ), Definition( key ).Default ) ),
+            UiText.Format( UiText.PrintSettingStateConflict, PrintSettingText.Label( Definition( other ) ) ) );
     } );
 
     // Issue #443 (errors at the field; search, focus) and #450 (inspector diagnostics for print-only CSS and filter names):

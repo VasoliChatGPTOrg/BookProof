@@ -56,9 +56,9 @@ internal static partial class StylePresentation
     /// <summary>A brush for a computed rgb() or rgba() color; a fully transparent color paints nothing.</summary>
     private static IBrush? RgbBrush( Match rgb )
     {
-        byte Channel( int group ) => ( byte ) Math.Clamp( int.Parse( rgb.Groups[ group ].Value, CultureInfo.InvariantCulture ), 0, byte.MaxValue );
         var alpha = rgb.Groups[ 4 ].Success ? double.Parse( rgb.Groups[ 4 ].Value, CultureInfo.InvariantCulture ) : 1;
         return alpha <= 0 ? null : new SolidColorBrush( Color.FromArgb( ( byte ) Math.Round( Math.Clamp( alpha, 0, 1 ) * byte.MaxValue ), Channel( 1 ), Channel( 2 ), Channel( 3 ) ) );
+        byte Channel( int group ) => ( byte ) Math.Clamp( int.Parse( rgb.Groups[ group ].Value, CultureInfo.InvariantCulture ), 0, byte.MaxValue );
     }
 
     internal static TextAlignment Alignment( string? css ) => css switch

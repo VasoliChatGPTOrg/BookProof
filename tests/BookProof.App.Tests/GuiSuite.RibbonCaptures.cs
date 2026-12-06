@@ -283,23 +283,6 @@ internal sealed partial class GuiSuite
             }
         }
 
-        void CaptureTab( StudioRibbonTab tab, string theme, ( string Name, double Width ) size )
-        {
-            ResizeStudio( studio, size.Width );
-            SelectRibbonPage( studio, tab );
-            Dispatcher.UIThread.RunJobs();
-            studio.UpdateLayout();
-            report.Add( studio, "ribbon-" + tab.ToString().ToLowerInvariant() + "-" + theme + "-" + size.Name, "ribbon-tab", theme );
-        }
-
-        void CaptureLightTab( StudioRibbonTab tab )
-        {
-            foreach ( var size in CaptureWidths )
-            {
-                CaptureTab( tab, "light", size );
-            }
-        }
-
         // The contextual Compare tab exists only in the comparison workspace.
         Execute( studio, "theme-light", "two-way" );
         CaptureLightTab( StudioRibbonTab.Compare );
@@ -327,6 +310,24 @@ internal sealed partial class GuiSuite
 
         Check( Preserved( studio.Session.Project.After!, initial ) );
         studio.CloseTestSession();
+        return;
+
+        void CaptureTab( StudioRibbonTab tab, string theme, ( string Name, double Width ) size )
+        {
+            ResizeStudio( studio, size.Width );
+            SelectRibbonPage( studio, tab );
+            Dispatcher.UIThread.RunJobs();
+            studio.UpdateLayout();
+            report.Add( studio, "ribbon-" + tab.ToString().ToLowerInvariant() + "-" + theme + "-" + size.Name, "ribbon-tab", theme );
+        }
+
+        void CaptureLightTab( StudioRibbonTab tab )
+        {
+            foreach ( var size in CaptureWidths )
+            {
+                CaptureTab( tab, "light", size );
+            }
+        }
     } );
 
     private void CaptureRibbonSurfaces( string? output = null )
@@ -339,6 +340,46 @@ internal sealed partial class GuiSuite
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.SelectParagraph( buffer, 1 );
             var initial = Snapshot( studio.Session.Project.After! );
+
+            foreach ( var ( id, scheme ) in StudioThemes.Choices.Where( choice => choice.Preference != AppearancePreference.System ) )
+            {
+                Execute( studio, id );
+                SelectRibbonPage( studio, StudioRibbonTab.Home );
+                Frame( studio, "home-" + scheme.ToString().ToLowerInvariant() );
+            }
+            Execute( studio, "theme-light", "application-menu" );
+            var save = studio.Commands[ "save" ].OfType<Button>().Single( button => !button.Classes.Contains( "studio-icon-command" ) );
+            FlyoutFrame( save, "application-menu" );
+            KeyStroke( TopLevel.GetTopLevel( save )!, Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
+            var picker = studio.GetVisualDescendants().OfType<Button>().Single( button => button.Classes.Contains( "studio-layout-picker" ) );
+            var layouts = ( Flyout ) picker.Flyout!;
+            layouts.ShowAt( picker );
+            Dispatcher.UIThread.RunJobs();
+            FlyoutFrame( ( Control ) layouts.Content!, "workspace-layouts" );
+            layouts.Hide();
+            OpenGallery( StudioRibbonTab.Styles, UiText.RibbonStyleGallery, UiText.RibbonMoreStyles, "styles-expanded" );
+            OpenGallery( StudioRibbonTab.Design, UiText.RibbonBookThemeGallery, UiText.RibbonMoreThemes, "design-expanded" );
+            OpenGallery( StudioRibbonTab.Design, UiText.RibbonColors, UiText.RibbonColors, "book-colors" );
+            OpenGallery( StudioRibbonTab.View, UiText.Appearance, UiText.ApplicationTheme, "appearance" );
+            DialogFrame( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ), "style-editor" );
+            DialogFrame( new DesignDefinitionDialog( BookThemes.Presets[ 0 ], false ), "design-editor" );
+            var reading = Track( new ReadingSettingsDialog( new() ) );
+            reading.Show( studio );
+            var choices = reading.GetVisualDescendants().OfType<ComboBox>().Single( box => AutomationProperties.GetName( box ) == UiText.RibbonReadingStyle );
+            choices.SelectedItem = choices.Items.OfType<ViewChoice<ReadingScheme>>().Single( choice => choice.Value == ReadingScheme.Sepia );
+            Frame( reading, "reading-settings" );
+            var sample = reading.GetVisualDescendants().OfType<Border>().Single( border => border.Classes.Contains( "studio-design-paper" ) );
+            Check( Equals( sample.Background, reading.FindResource( "Studio.Document.SepiaPaper" ) ) );
+            reading.Close();
+            SelectRibbonPage( studio, StudioRibbonTab.Proofing );
+            Frame( studio, "review" );
+            Execute( studio, "two-way" );
+            SelectRibbonPage( studio, StudioRibbonTab.Compare );
+            Frame( studio, "compare-two-way" );
+            Execute( studio, "three-way" );
+            Frame( studio, "compare-three-way" );
+            Check( Preserved( studio.Session.Project.After!, initial ) );
+            return;
 
             void Frame( TopLevel surface, string name )
             {
@@ -391,45 +432,6 @@ internal sealed partial class GuiSuite
                 Frame( dialog, name );
                 dialog.Close();
             }
-
-            foreach ( var ( id, scheme ) in StudioThemes.Choices.Where( choice => choice.Preference != AppearancePreference.System ) )
-            {
-                Execute( studio, id );
-                SelectRibbonPage( studio, StudioRibbonTab.Home );
-                Frame( studio, "home-" + scheme.ToString().ToLowerInvariant() );
-            }
-            Execute( studio, "theme-light", "application-menu" );
-            var save = studio.Commands[ "save" ].OfType<Button>().Single( button => !button.Classes.Contains( "studio-icon-command" ) );
-            FlyoutFrame( save, "application-menu" );
-            KeyStroke( TopLevel.GetTopLevel( save )!, Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
-            var picker = studio.GetVisualDescendants().OfType<Button>().Single( button => button.Classes.Contains( "studio-layout-picker" ) );
-            var layouts = ( Flyout ) picker.Flyout!;
-            layouts.ShowAt( picker );
-            Dispatcher.UIThread.RunJobs();
-            FlyoutFrame( ( Control ) layouts.Content!, "workspace-layouts" );
-            layouts.Hide();
-            OpenGallery( StudioRibbonTab.Styles, UiText.RibbonStyleGallery, UiText.RibbonMoreStyles, "styles-expanded" );
-            OpenGallery( StudioRibbonTab.Design, UiText.RibbonBookThemeGallery, UiText.RibbonMoreThemes, "design-expanded" );
-            OpenGallery( StudioRibbonTab.Design, UiText.RibbonColors, UiText.RibbonColors, "book-colors" );
-            OpenGallery( StudioRibbonTab.View, UiText.Appearance, UiText.ApplicationTheme, "appearance" );
-            DialogFrame( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ), "style-editor" );
-            DialogFrame( new DesignDefinitionDialog( BookThemes.Presets[ 0 ], false ), "design-editor" );
-            var reading = Track( new ReadingSettingsDialog( new() ) );
-            reading.Show( studio );
-            var choices = reading.GetVisualDescendants().OfType<ComboBox>().Single( box => AutomationProperties.GetName( box ) == UiText.RibbonReadingStyle );
-            choices.SelectedItem = choices.Items.OfType<ViewChoice<ReadingScheme>>().Single( choice => choice.Value == ReadingScheme.Sepia );
-            Frame( reading, "reading-settings" );
-            var sample = reading.GetVisualDescendants().OfType<Border>().Single( border => border.Classes.Contains( "studio-design-paper" ) );
-            Check( Equals( sample.Background, reading.FindResource( "Studio.Document.SepiaPaper" ) ) );
-            reading.Close();
-            SelectRibbonPage( studio, StudioRibbonTab.Proofing );
-            Frame( studio, "review" );
-            Execute( studio, "two-way" );
-            SelectRibbonPage( studio, StudioRibbonTab.Compare );
-            Frame( studio, "compare-two-way" );
-            Execute( studio, "three-way" );
-            Frame( studio, "compare-three-way" );
-            Check( Preserved( studio.Session.Project.After!, initial ) );
         } );
     }
 }

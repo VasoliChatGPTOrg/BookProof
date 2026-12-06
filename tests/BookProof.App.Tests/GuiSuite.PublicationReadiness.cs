@@ -17,15 +17,9 @@ internal sealed partial class GuiSuite
             offered = readiness;
             return Task.FromResult( answer );
         };
-        void Show( string? command = null )
-        {
-            answer = command;
-            Execute( studio, "publication-readiness" );
-            Pump( studio.FollowUpCommandTask );
-        }
 
         // Without a revision the one check is the blocking one, and the dashboard still opens to say so.
-        Check( studio.SearchCommandsFor( UiText.PublicationReadinessCommandTitle ).Any( match => match.Id == "publication-readiness" && match.DisabledReason is null ), "The dashboard is not a searchable, available command" );
+        Check( studio.SearchCommandsFor( UiText.PublicationReadinessCommandTitle ).Any( match => match is { Id: "publication-readiness", DisabledReason: null } ), "The dashboard is not a searchable, available command" );
         Show();
         Check( offered is { CanExport: false, Checks: [ { Finding: PublicationFinding.NotAnEpub } ] } && studio.CommandUnavailable( "export" ) is not null
             && studio.GlobalStatus.Text == UiText.Format( UiText.PublicationReadinessShown, UiText.Format( UiText.PublicationReadinessBlocked, 1 ) ),
@@ -98,5 +92,13 @@ internal sealed partial class GuiSuite
         Show( FileCommandRules.Export );
         Check( File.Exists( target ), "Export from the dashboard did not run the EPUB export: " + studio.GlobalStatus.Text );
         studio.CloseTestSession();
+        return;
+
+        void Show( string? command = null )
+        {
+            answer = command;
+            Execute( studio, "publication-readiness" );
+            Pump( studio.FollowUpCommandTask );
+        }
     } );
 }

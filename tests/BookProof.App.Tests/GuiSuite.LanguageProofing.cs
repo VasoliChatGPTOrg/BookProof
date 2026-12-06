@@ -49,7 +49,7 @@ internal sealed partial class GuiSuite
                 "The misspellings did not offer their suggestions: " + string.Join( "; ", findings.Select( finding => finding.MatchText + ": " + string.Join( ", ", finding.Replacements ) ) ) );
             Execute( studio, "panel-issues", "proof-issue-next" );
             var suggestions = Find<ListBox>( studio, "StudioProofingSuggestions" );
-            Check( suggestions.IsVisible && suggestions.ItemCount == 3 && suggestions.SelectedIndex == 0, "The panel did not list the selected finding's suggestions" );
+            Check( suggestions is { IsVisible: true, ItemCount: 3, SelectedIndex: 0 }, "The panel did not list the selected finding's suggestions" );
             suggestions.SelectedIndex = 1;
             Check( ( Find<TextBlock>( studio, "StudioProofingIssueDetail" ).Text ?? "" ).EndsWith( "Ten", StringComparison.Ordinal ), "The detail did not name the chosen suggestion" );
             var ( confirmation, apply ) = OpenTextDialog<ConfirmationDialog>( studio, "replace-proof-issue" );
@@ -67,6 +67,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "undo" );
             ExpectBook( source, "Undo did not restore the book" );
             Check( !suggestions.IsVisible, "A stale finding still offered suggestions" );
+            return;
 
             void ExpectBook( string expected, string message ) => Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == expected, message );
         } );

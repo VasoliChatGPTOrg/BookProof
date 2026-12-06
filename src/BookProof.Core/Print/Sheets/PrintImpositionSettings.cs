@@ -50,7 +50,6 @@ public sealed record PrintImpositionSettings( PrintImpositionKind Kind, int Sign
     public static PrintImpositionSettings Read( PrintProfile profile )
     {
         ArgumentNullException.ThrowIfNull( profile );
-        long Length( string key ) => ( long ) ( PrintProfiles.Value( profile, key ).Number * MicrometersPerMillimeter );
 
         var ( kind, signature ) = PrintProfiles.Value( profile, ImpositionKey ).Text switch
         {
@@ -79,5 +78,7 @@ public sealed record PrintImpositionSettings( PrintImpositionKind Kind, int Sign
             Length( BleedKey ),
             Length( CreepKey ),
             PrintProfiles.Value( profile, CropMarksKey ).Flag );
+
+        long Length( string key ) => ( long ) ( PrintProfiles.Value( profile, key ).Number * MicrometersPerMillimeter );
     }
 }

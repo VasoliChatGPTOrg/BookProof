@@ -20,9 +20,8 @@ public sealed partial class StudioWindow
         var session = Session;
         var version = session.ChangeVersion;
         var comparison = LiveComparison!;
-        bool Current() => work.IsCurrent && !_closed && ReferenceEquals( session, Session ) && session.ChangeVersion == version && ReferenceEquals( comparison, LiveComparison );
         GlobalStatus.Text = UiText.AnalyzingChangeTypes;
-        var report = await ComparisonClassifier.DescribeAsync( comparison, work.Token );
+        var report = await ComparisonClassifier.DescribeAsync( comparison, work.Token ).ConfigureAwait(false);
         if ( !Current() )
         {
             if ( work.IsCurrent && !_closed && ReferenceEquals( session, Session ) && GlobalStatus.Text == UiText.AnalyzingChangeTypes )
@@ -33,9 +32,11 @@ public sealed partial class StudioWindow
             return;
         }
         GlobalStatus.Text = UiText.Format( UiText.ChangeTypesSummary, report.Observations.Length, ContentScopeLabel( report.Options.Scope ) );
-        var source = await Dialogs.ComparisonDetailsAsync( this, report );
+        var source = await Dialogs.ComparisonDetailsAsync( this, report ).ConfigureAwait(false);
         if ( source is null || !Current() )
             return;
-        await OpenAnalyzedSourceAsync( source, Current, UiText.ChangeTypesStale );
+        await OpenAnalyzedSourceAsync( source, Current, UiText.ChangeTypesStale ).ConfigureAwait(false);
+        return;
+        bool Current() => work.IsCurrent && !_closed && ReferenceEquals( session, Session ) && session.ChangeVersion == version && ReferenceEquals( comparison, LiveComparison );
     } );
 }

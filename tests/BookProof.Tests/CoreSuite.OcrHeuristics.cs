@@ -48,41 +48,41 @@ internal sealed partial class CoreSuite
         // Issue #452 (Independently toggle and tune ... off by default): no rule runs unless it is enabled, and the print profile's
         // heuristic switch is off until the user turns it on, so opening or printing a book never proposes OCR edits by itself.
         await Test( "OCR heuristics are off by default, follow the print profile's switch, toggles and tuning, and each rule proposes only its own edits",
-            CheckOcrHeuristicSwitches );
+            CheckOcrHeuristicSwitches ).ConfigureAwait(false);
         // Issue #452 (test noisy OCR and clean books): every rule stays silent on a well-formed book, so proposals appear only where
         // OCR damage leaves evidence and a clean book is never rewritten by guesswork.
-        await Test( "Every OCR heuristic leaves the clean sample books without a proposal", CheckOcrHeuristicsOnCleanBooks );
+        await Test( "Every OCR heuristic leaves the clean sample books without a proposal", CheckOcrHeuristicsOnCleanBooks ).ConfigureAwait(false);
         // Issue #452 (unwrap ... use evidence and context; preserve notes and links): paragraphs OCR split mid-sentence join in every
         // script with the evidence that supports them, the unwrap factor grades short lines, and no join crosses a heading, list,
         // table, quotation, note or an ID a link targets.
         await Test( "OCR unwrap joins split running text with its evidence, keeps IDs and never crosses headings, lists, tables, quotations, notes or link targets",
-            CheckOcrUnwrap );
+            CheckOcrUnwrap ).ConfigureAwait(false);
         // Issue #452 (dehyphenation ... use evidence and context rather than unconditional guess): the existing OCR line-wrap review
         // finds the split words, and the book's other forms decide whether each joins or keeps a compound's hyphen, with low confidence
         // when the book offers no evidence; markers in the word stay and a note reference stops the join.
         await Test( "OCR dehyphenation weighs the line-wrap review's split words against the book's forms in every script and keeps markers",
-            CheckOcrDehyphenation );
+            CheckOcrDehyphenation ).ConfigureAwait(false);
         // Issue #452 (blank paragraphs ... preserve meaningful empty markers): only empty paragraphs that carry nothing are removed,
         // graded by where they stand, while empty markers with an ID, semantics, a page, an anchor, a comment or an image stay.
         await Test( "OCR blank paragraph removal keeps every meaningful empty marker and grades soft scene breaks and styled spacers lower",
-            CheckOcrBlankParagraphs );
+            CheckOcrBlankParagraphs ).ConfigureAwait(false);
         // Issue #452 (scene breaks ... preserve meaningful empty markers): an ornament paragraph becomes the configured thematic break or
         // marker text with its ID kept, an ambiguous marker is graded lower, a marker holding an anchor is left alone, and an invalid
         // replacement is refused before anything is read.
-        await Test( "OCR scene breaks become the configured break or marker with their IDs and refuse an invalid replacement", CheckOcrSceneBreaks );
+        await Test( "OCR scene breaks become the configured break or marker with their IDs and refuse an invalid replacement", CheckOcrSceneBreaks ).ConfigureAwait(false);
         // Issue #452 (headings/levels ... use evidence and context): unmarked chapter lines in English, Serbian Latin and Serbian
         // Cyrillic followed by body text are proposed at the level the book already uses, and a page number inside a sentence is not.
         await Test( "OCR heading detection proposes CHAPTER 3, Glava III and ГЛАВА III at the book's level and skips a page number inside a sentence",
-            CheckOcrHeadings );
+            CheckOcrHeadings ).ConfigureAwait(false);
         // Issue #452 (Each rule reports locations/confidence and before/after, allow acceptance/rejection; no hidden mutation):
         // overlapping candidates resolve the same way on every run, any accepted subset changes exactly its own ranges, and a stale
         // source, a foreign document or overlapping proposals are refused.
         await Test( "OCR heuristic proposals are deterministic and never overlap, and applying any subset changes exactly those ranges or refuses a stale source",
-            CheckOcrHeuristicAcceptance );
+            CheckOcrHeuristicAcceptance ).ConfigureAwait(false);
         // Issue #452 (Reuse shared pipeline ... no hidden mutation): the analysis reads the revision's current drafts, reports an invalid
         // draft as unreadable instead of guessing, treats every ID as a possible link target meanwhile, and changes no draft or book.
         await Test( "OCR heuristics read current revision drafts, report an invalid draft as unreadable and change neither drafts nor the book",
-            CheckOcrHeuristicDrafts );
+            CheckOcrHeuristicDrafts ).ConfigureAwait(false);
     }
 
     private Task CheckOcrHeuristicSwitches()
@@ -115,7 +115,7 @@ internal sealed partial class CoreSuite
     {
         foreach ( var name in new[] { "revision.epub", "original.html" } )
         {
-            var input = OcrHeuristicInput.Capture( await Sample( name ) );
+            var input = OcrHeuristicInput.Capture( await Sample( name ).ConfigureAwait(false) );
             var result = OcrHeuristics.Analyze( input, EveryHeuristic );
             Check( input.Documents.Length > 0 && result is { Proposals.Length: 0, UnreadableDocuments.Length: 0 },
                 $"{name} was not read or got proposals: " + string.Join( " | ", result.Proposals.Select( proposal => proposal.Description ) ) );
@@ -133,7 +133,7 @@ internal sealed partial class CoreSuite
                 ( "</p>\n<p>", " ", HeuristicConfidence.Medium ) ] );
         Check( joins[ 0 ].Evidence.Select( item => item.Kind ).SequenceEqual( [ HeuristicEvidenceKind.OpenSentence, HeuristicEvidenceKind.LowercaseContinuation, HeuristicEvidenceKind.LongLine ] )
             && joins[ 3 ].Evidence is [ _, _, { Kind: HeuristicEvidenceKind.ShortLine, Supports: false, Threshold: OcrHeuristicOptions.DefaultUnwrapFactor } ]
-            && joins.All( join => join.Action == HeuristicAction.JoinParagraphs && join.Description.Length > 0 && join.Evidence.All( item => item.Description.Length > 0 ) ),
+            && joins.All( join => join is { Action: HeuristicAction.JoinParagraphs, Description.Length: > 0 } && join.Evidence.All( item => item.Description.Length > 0 ) ),
             "The evidence did not explain the joins" );
         Check( Proposals( UnwrapBody, Only( HeuristicRule.Unwrap, new( UnwrapFactor: 0.1 ) ) ).All( join => join.Confidence == HeuristicConfidence.High ),
             "A lower unwrap factor did not accept the short line" );
@@ -286,7 +286,7 @@ internal sealed partial class CoreSuite
     private async Task CheckOcrHeuristicDrafts()
     {
         var chapters = await ChapterBook( ( "one.xhtml", "<p>The line runs on and</p>\n<p id='next'>continues in the next paragraph.</p>\n<p>Short and</p>\n<p>closed.</p>" ),
-            ( "two.xhtml", "<p>Second chapter.</p>" ) );
+            ( "two.xhtml", "<p>Second chapter.</p>" ) ).ConfigureAwait(false);
         var saved = chapters.GetResourceSource( "one.xhtml" );
         var session = new EditingSession( new()
         {

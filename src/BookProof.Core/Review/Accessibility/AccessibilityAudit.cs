@@ -71,7 +71,7 @@ public static partial class AccessibilityAudit
 
     private static void CheckLanguage( List<AccessibilityFinding> findings, string path, SourceElement[] elements )
     {
-        if ( elements.FirstOrDefault( element => element.Local == HtmlTags.Html ) is { } root && root.Language is null && root.XmlLanguage is null )
+        if ( elements.FirstOrDefault( element => element.Local == HtmlTags.Html ) is { Language: null, XmlLanguage: null } root )
         {
             findings.Add( new( AccessibilityRule.MissingDocumentLanguage, AccessibilitySeverity.Error, path, root.Start, root.OpenEnd - root.Start, HtmlTags.Html ) );
         }
@@ -85,7 +85,6 @@ public static partial class AccessibilityAudit
         {
             var level = heading.Local[ 1 ] - '0';
             var text = Text( source, heading );
-            AccessibilityFinding Finding( AccessibilityRule rule, AccessibilitySeverity severity ) => new( rule, severity, path, heading.Start, heading.OpenEnd - heading.Start, text );
             if ( text.Length == 0 && !Named( heading ) )
             {
                 findings.Add( Finding( AccessibilityRule.EmptyHeading, AccessibilitySeverity.Error ) );
@@ -101,6 +100,8 @@ public static partial class AccessibilityAudit
             }
 
             previousLevel = level;
+            continue;
+            AccessibilityFinding Finding( AccessibilityRule rule, AccessibilitySeverity severity ) => new( rule, severity, path, heading.Start, heading.OpenEnd - heading.Start, text );
         }
 
         return previousLevel;
@@ -108,14 +109,12 @@ public static partial class AccessibilityAudit
 
     private static AccessibilityFinding? Check( string path, string source, SourceElement[] elements, SourceElement element )
     {
-        AccessibilityFinding Finding( AccessibilityRule rule, AccessibilitySeverity severity, string evidence ) =>
-            new( rule, severity, path, element.Start, element.OpenEnd - element.Start, evidence );
         var src = element.Attribute( MarkupAttributes.Src, "" ) ?? element.Local;
-        if ( element.Local == HtmlTags.Image && element.Namespace == XmlNamespaces.Xhtml && element.Attribute( MarkupAttributes.Alt, "" ) is null && !Hidden( element ) )
+        if ( element is { Local: HtmlTags.Image, Namespace: XmlNamespaces.Xhtml } && element.Attribute( MarkupAttributes.Alt, "" ) is null && !Hidden( element ) )
             return Finding( AccessibilityRule.ImageWithoutAlternative, AccessibilitySeverity.Error, src );
-        if ( element.Local == HtmlTags.Svg && element.Namespace == XmlNamespaces.Svg && !Hidden( element ) && !Named( element ) &&
-            !elements.Any( child => child.Local == HtmlTags.Title && child.Start > element.Start && child.End <= element.End && Text( source, child ).Length > 0 ) &&
-            !elements.Any( parent => parent.Local == HtmlTags.Svg && parent.Start < element.Start && parent.End >= element.End ) )
+        if ( element is { Local: HtmlTags.Svg, Namespace: XmlNamespaces.Svg } && !Hidden( element ) && !Named( element ) &&
+             !elements.Any( child => child.Local == HtmlTags.Title && child.Start > element.Start && child.End <= element.End && Text( source, child ).Length > 0 ) &&
+             !elements.Any( parent => parent.Local == HtmlTags.Svg && parent.Start < element.Start && parent.End >= element.End ) )
             return Finding( AccessibilityRule.SvgWithoutName, AccessibilitySeverity.Warning, HtmlTags.Svg );
         if ( element.Local == HtmlTags.Anchor && element.Attribute( MarkupAttributes.Href, "" ) is not null && !element.Empty && !Hidden( element ) &&
             Text( source, element ).Length == 0 && !Named( element ) &&
@@ -125,6 +124,9 @@ public static partial class AccessibilityAudit
             !elements.Any( cell => cell.Local == HtmlTags.TableHeader && cell.Start > element.Start && cell.End <= element.End ) )
             return Finding( AccessibilityRule.TableWithoutHeaders, AccessibilitySeverity.Warning, HtmlTags.Table );
         return null;
+
+        AccessibilityFinding Finding( AccessibilityRule rule, AccessibilitySeverity severity, string evidence ) =>
+            new( rule, severity, path, element.Start, element.OpenEnd - element.Start, evidence );
     }
 
     private static bool Named( SourceElement element ) =>

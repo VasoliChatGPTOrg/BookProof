@@ -54,11 +54,7 @@ public sealed partial class StudioWindow
         var filters = scope == ReviewBatchScope.WholeBook
             ? UiText.Format( UiText.ReviewBatchWholeBookFilters, ContentScopeLabel( comparison.Options.Scope ), visible.Length )
             : UiText.Format( UiText.ReviewBatchFilters, filter, string.IsNullOrEmpty( query ) ? UiText.ReviewBatchNoSearch : query, ContentScopeLabel( comparison.Options.Scope ) );
-        bool Current() => work.IsCurrent && !_closed && ReferenceEquals( session, Session ) && session.ChangeVersion == preview.Version &&
-            ReferenceEquals( comparison, LiveComparison ) && Equals( filter, _navigation.Changes.Filter.SelectedItem ) && query == ( _navigation.Changes.Query.Text ?? "" ) &&
-            ( scope != ReviewBatchScope.SelectedFile || _liveChange is { } selected && comparison.FileOf( selected ) == file ) &&
-            ( scope != ReviewBatchScope.SelectedChanges || SelectedVisibleChanges().SequenceEqual( selection ) ) && ReviewBatchUnavailable( scope ) is null;
-        if ( !await Dialogs.ReviewBatchAsync( this, new( preview, filters, session.CaptureChanges().Drafts.Length ) ) )
+        if ( !await Dialogs.ReviewBatchAsync( this, new( preview, filters, session.CaptureChanges().Drafts.Length ) ).ConfigureAwait(false) )
             return;
         if ( !Current() )
         {
@@ -70,7 +66,13 @@ public sealed partial class StudioWindow
             return;
         }
 
-        await CommitReviewBatchAsync( session, preview, work );
+        await CommitReviewBatchAsync( session, preview, work ).ConfigureAwait(false);
+        return;
+
+        bool Current() => work.IsCurrent && !_closed && ReferenceEquals( session, Session ) && session.ChangeVersion == preview.Version &&
+                          ReferenceEquals( comparison, LiveComparison ) && Equals( filter, _navigation.Changes.Filter.SelectedItem ) && query == ( _navigation.Changes.Query.Text ?? "" ) &&
+                          ( scope != ReviewBatchScope.SelectedFile || _liveChange is { } selected && comparison.FileOf( selected ) == file ) &&
+                          ( scope != ReviewBatchScope.SelectedChanges || SelectedVisibleChanges().SequenceEqual( selection ) ) && ReviewBatchUnavailable( scope ) is null;
     } );
 
     private async Task CommitReviewBatchAsync( EditingSession session, ReviewBatchPreview preview, LatestOperation.Ticket work )
@@ -80,7 +82,7 @@ public sealed partial class StudioWindow
         {
             using var gate = _inputGate.Lock( _correction.After, _navigation.Changes );
             GlobalStatus.Text = UiText.ProcessingReviewAction;
-            result = await session.AcceptBatchAsync( preview, work.Token );
+            result = await session.AcceptBatchAsync( preview, work.Token ).ConfigureAwait(false);
         }
         finally
         {

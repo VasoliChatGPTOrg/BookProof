@@ -42,7 +42,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "formatting-marks" );
             Check( code.Options.ShowEndOfLine && code.Options.ShowBoxForControlCharacters );
             Check( ReferenceEquals( code, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && code.IsKeyboardFocusWithin );
-            Check( code.SelectionLength == 8 && code.CaretOffset == 10 && buffer.Draft == draft && studio.Session.ChangeVersion == version );
+            Check( code is { SelectionLength: 8, CaretOffset: 10 } && buffer.Draft == draft && studio.Session.ChangeVersion == version );
             Check( MenuChecked( studio, "whitespace" ) && MenuChecked( studio, "formatting-marks" ) );
             Execute( studio, "whitespace" );
             Check( !code.Options.ShowSpaces && !code.Options.ShowTabs && code.Options.ShowEndOfLine );
@@ -65,12 +65,12 @@ internal sealed partial class GuiSuite
             var source = buffer.Draft;
             var version = studio.Session.ChangeVersion;
             Execute( studio, "whitespace", "formatting-marks" );
-            Check( ReferenceEquals( paragraph, GuideParagraph( studio ) ) && edit.IsKeyboardFocusWithin && edit.CaretIndex == 3 );
+            Check( ReferenceEquals( paragraph, GuideParagraph( studio ) ) && edit is { IsKeyboardFocusWithin: true, CaretIndex: 3 } );
             Check( edit.Text == text && buffer.Draft == source && studio.Session.ChangeVersion == version && !buffer.CanUndo );
             studio.UpdateLayout();
             var overlay = edit.GetVisualDescendants().OfType<DesignEditorGuides>().Single();
             PaintGuideControl( edit );
-            Check( overlay.Presenter is DesignParagraphPresenter && overlay.MarksDrawn >= 5 && !overlay.IsHitTestVisible,
+            Check( overlay is { Presenter: DesignParagraphPresenter, MarksDrawn: >= 5, IsHitTestVisible: false },
                 "The native editor did not draw its noninteractive guide overlay" );
             var presenter = overlay.Presenter!;
             presenter.PreeditText = "č ";
@@ -130,7 +130,7 @@ internal sealed partial class GuiSuite
             Pump( studio.SaveProjectToAsync( path ) );
             var restored = OpenStudio( "edit" );
             Pump( restored.LoadProjectLiveAsync( path ) );
-            Check( restored.State.ShowWhitespace && restored.State.ShowFormattingMarks && restored.State.ShowRuler && restored.State.ShowBlockBoundaries );
+            Check( restored.State is { ShowWhitespace: true, ShowFormattingMarks: true, ShowRuler: true, ShowBlockBoundaries: true } );
             Check( restored.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Options.ShowSpaces
                 && restored.EditorHost.GetVisualDescendants().OfType<DocumentRuler>().Any() );
             Check( Preserved( restored.Session.Project.After!, original ) );
@@ -186,7 +186,7 @@ internal sealed partial class GuiSuite
                 "Assistive technology did not hear which paragraphs carry direct formatting" );
             Execute( studio, "show-formatting" );
             Check( !studio.State.ShowDirectFormatting && DirectFormattingRuns( studio ).Length == 0, "Turning the marks off left them drawn" );
-            Check( Preserved( book, baseline ) && !studio.Session.HasDrafts && !studio.Session.CanUndo && book.GetDocumentSource( "book.xhtml" ) == source,
+            Check( Preserved( book, baseline ) && studio.Session is { HasDrafts: false, CanUndo: false } && book.GetDocumentSource( "book.xhtml" ) == source,
                 "Direct formatting marks changed the book or its history" );
         } );
 

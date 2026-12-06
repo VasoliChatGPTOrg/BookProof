@@ -107,7 +107,6 @@ public static class SourceInlineFormatting
         var range = ReadSelection( source, anchor, active, false, ct );
         var tag = InlineFormats.TagFor( format );
         var changes = new List<SourceCleanupChange>();
-        bool Visual( SourceTextRun run ) => run.Ancestors.Any( element => InlineFormats.VisualForTag( element.Local ) == format );
         if ( clear || range.Selected.All( Visual ) )
         {
             RemoveFormat( source, range.Runs, range.Selected, format, range.Start, range.End, changes );
@@ -120,6 +119,7 @@ public static class SourceInlineFormatting
             }
         }
         return Result( source, anchor, active, range, changes, ct );
+        bool Visual( SourceTextRun run ) => run.Ancestors.Any( element => InlineFormats.VisualForTag( element.Local ) == format );
     }
 
     private static SourceStructureResult Result( string source, int anchor, int active, InlineRange range, List<SourceCleanupChange> changes, CancellationToken ct )
@@ -195,7 +195,7 @@ public static class SourceInlineFormatting
 
     /// <summary>The innermost XHTML span around the whole selection whose every nonblank text run lies inside the selection.</summary>
     private static SourceElement? CoveredSpan( InlineRange range ) => range.Selected[ 0 ].Ancestors
-        .Where( element => element.Local == HtmlTags.Span && element.Namespace == XmlNamespaces.Xhtml && element.InBody )
+        .Where( element => element is { Local: HtmlTags.Span, Namespace: XmlNamespaces.Xhtml, InBody: true } )
         .Where( span => range.Selected.All( run => run.Ancestors.Contains( span ) ) )
         .Where( span => range.Runs.Where( run => run.Ancestors.Contains( span ) ).All( run => run.Start >= range.Start && run.End <= range.End ) )
         .LastOrDefault();

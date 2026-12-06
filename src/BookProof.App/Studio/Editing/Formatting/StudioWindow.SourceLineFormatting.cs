@@ -20,10 +20,10 @@ public sealed partial class StudioWindow
         var snapshot = CaptureSource( buffer );
         var view = State.ViewFor( buffer.Side, buffer.Path );
         var current = view.SourceFormat ?? new SourceLineFormat( Indentation: view.SourceIndentationSize, Tabs: !view.SourceTabsToSpaces );
-        if ( await new SourceFormatOptionsDialog( current ).ShowDialog<SourceLineFormat?>( this ) is not { } options || !OwnsSource( snapshot ) || !snapshot.DraftUnchanged )
+        if ( await new SourceFormatOptionsDialog( current ).ShowDialog<SourceLineFormat?>( this ).ConfigureAwait(false) is not { } options || !OwnsSource( snapshot ) || !snapshot.DraftUnchanged )
             return;
         view.SourceFormat = options;
-        await FormatSourceAsync();
+        await FormatSourceAsync().ConfigureAwait(false);
     }
 
     private Task FormatConfiguredSourceAsync( SourceBuffer buffer, SourceLineFormat options, bool css ) => _sourceEdits.RunAsync( async work =>
@@ -31,14 +31,14 @@ public sealed partial class StudioWindow
         var snapshot = CaptureSource( buffer );
         var source = snapshot.Text;
         var formatted = await Task.Run( () => css ? SourceFormatting.FormatLongCss( source, options, work.Token )
-            : SourceFormatting.FormatLongXhtml( source, 0, source.Length, options, work.Token ), work.Token );
+            : SourceFormatting.FormatLongXhtml( source, 0, source.Length, options, work.Token ), work.Token ).ConfigureAwait(false);
         if ( !work.IsCurrent || !OwnsSource( snapshot ) || !snapshot.DraftUnchanged )
             return;
         var review = FormatLinePreview( source, formatted );
         var change = new SourceFileTransformation( buffer.Path, source, formatted.Text, [ review ] );
         var report = UiText.Format( UiText.SourceFormattingLongLines, SourceFormatting.CountLongLines( formatted.Text, options ), options.Width );
         var dialog = new ScopedSourcePreviewDialog( UiText.FormatSource, buffer.Path, formatted.Edits.Count == 0 ? [] : [ change ], report );
-        if ( await dialog.ShowDialog<bool>( this ) != true )
+        if ( await dialog.ShowDialog<bool>( this ).ConfigureAwait(false) != true )
             return;
         if ( !work.IsCurrent || !OwnsSource( snapshot ) || !snapshot.DraftUnchanged )
         {
@@ -46,7 +46,7 @@ public sealed partial class StudioWindow
             return;
         }
         CaptureWorkspaceReading();
-        await ReplaceSourceAsync( buffer, formatted.Text, formatted.MapOffset );
+        await ReplaceSourceAsync( buffer, formatted.Text, formatted.MapOffset ).ConfigureAwait(false);
         GlobalStatus.Text = report;
     } );
 

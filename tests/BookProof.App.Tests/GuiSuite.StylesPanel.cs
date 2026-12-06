@@ -52,7 +52,7 @@ internal sealed partial class GuiSuite
             var book = studio.Session.Project.After!;
             var baseline = Snapshot( book );
             var inspectorShown = studio.InspectorHost.IsVisible;
-            Check( dock.IsHidden( "styles" ) && !studio.SearchCommandsFor( "panel-styles" ).Any( match => match.Id == "panel-styles" && match.DisabledReason is not null ),
+            Check( dock.IsHidden( "styles" ) && !studio.SearchCommandsFor( "panel-styles" ).Any( match => match is { Id: "panel-styles", DisabledReason: not null } ),
                 "The Styles panel was not a hidden, available panel at start" );
 
             ShowPanelByCommand( studio, "styles", studio.StylesPanelList );
@@ -73,7 +73,7 @@ internal sealed partial class GuiSuite
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.SelectParagraph( buffer, 2 );
             var apply = studio.StylesPanelList.Children.OfType<StackPanel>().SelectMany( row => row.Children.OfType<Button>() ).Single( button => button.Tag as string == "select-style:class:prose" );
-            Check( apply.IsEnabled && apply.ContextMenu is not null, "The panel's style row was not an enabled gallery command with style actions" );
+            Check( apply is { IsEnabled: true, ContextMenu: not null }, "The panel's style row was not an enabled gallery command with style actions" );
             Execute( studio, "select-style:class:prose" );
             studio.UpdateLayout();
             var applied = studio.Session.Project.After!;
@@ -99,7 +99,7 @@ internal sealed partial class GuiSuite
             var prose = shown?.Single( entry => entry.Style.Id == "class:prose" ).Uses ?? [];
             Check( prose.Select( use => use.BlockIndex ).SequenceEqual( [ 0, 1 ] ) && shown!.Single( entry => entry.Style.Id == BookStyles.QuoteId ).Uses.IsEmpty,
                 "Style usage did not list the prose uses and the unused quote style" );
-            Check( Preserved( book, baseline ) && !studio.Session.HasDrafts && !studio.Session.CanUndo, "Cancelling style usage changed the book or its history" );
+            Check( Preserved( book, baseline ) && studio.Session is { HasDrafts: false, CanUndo: false }, "Cancelling style usage changed the book or its history" );
 
             studio.DialogAnswers.StyleUsage = usage => Task.FromResult<StyleUse?>( usage.Single( entry => entry.Style.Id == "class:prose" ).Uses[ 1 ] );
             Execute( studio, "style-usage" );
@@ -231,7 +231,6 @@ internal sealed partial class GuiSuite
             var ( studio, lead ) = OpenWithUserStyle( "Lead" );
             Pump( studio.Session.ApplyStyleAsync( new ParagraphSelection( BookSide.Revision, "book.xhtml", 2, studio.Session.Open( BookSide.Revision, "book.xhtml" ).Revision ), lead.Id ) );
             Pump( studio.RefreshLiveAsync() );
-            Dictionary<string, string> Documents() => studio.Session.Project.After!.AllDocuments.ToDictionary( document => document.Path, document => studio.Session.Project.After!.GetDocumentSource( document.Path ) );
             var documents = Documents();
             var baseline = Snapshot( studio.Session.Project.After! );
             var undoDepth = studio.Session.HistoryCount;
@@ -264,6 +263,8 @@ internal sealed partial class GuiSuite
             Execute( studio, "undo" );
             Check( BookStyles.Catalog( studio.Session.Project.After! ).Single( style => style.Id == lead.Id ).Name == "Lead", "Undo did not restore the old name" );
             studio.CloseTestSession();
+            return;
+            Dictionary<string, string> Documents() => studio.Session.Project.After!.AllDocuments.ToDictionary( document => document.Path, document => studio.Session.Project.After!.GetDocumentSource( document.Path ) );
         } );
 
         Test( "Replace style changes only the chosen class on matched elements, keeps other classes and inline styles, and refuses scopes with drafts",
@@ -293,9 +294,8 @@ internal sealed partial class GuiSuite
             Execute( studio, "replace-style" );
             var source = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
             var replaced = System.Xml.Linq.XDocument.Parse( source ).Descendants().Where( element => element.Name.LocalName is "p" or "span" ).ToArray();
-            string? Classes( int index ) => ( string? ) replaced[ index ].Attribute( "class" );
             Check( Classes( 0 ) == "extra " + lead.ClassName && ( string? ) replaced[ 0 ].Attribute( "style" ) == "color: red" && Classes( 1 ) == "prose" && Classes( 2 ) == lead.ClassName
-                && studio.Session.HistoryCount == undoDepth + 1 && studio.GlobalStatus.Text == UiText.Format( UiText.StyleReplaced, 2, "prose", "Lead" ),
+                   && studio.Session.HistoryCount == undoDepth + 1 && studio.GlobalStatus.Text == UiText.Format( UiText.StyleReplaced, 2, "prose", "Lead" ),
                 $"The replacement did not change exactly the matched classes: {source} / {studio.GlobalStatus.Text}" );
             Execute( studio, "undo" );
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == linked, "Undo did not restore the replaced classes" );
@@ -308,6 +308,8 @@ internal sealed partial class GuiSuite
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == linked && buffer.Draft.Contains( "Drafted" ) && buffer.Modified
                 && studio.GlobalStatus.Text!.Contains( Vipl.BookProof.Core.Localization.ErrorText.Format( Vipl.BookProof.Core.Localization.ErrorText.StyleReplacementBlockedByDrafts, "book.xhtml" ) ),
                 "A replacement went through a document with a pending draft: " + studio.GlobalStatus.Text );
+            return;
+            string? Classes( int index ) => ( string? ) replaced[ index ].Attribute( "class" );
         } );
 
         Test( "Merge styles proposes only same-tag look-alikes, moves the merged references to the survivor and removes the merged definition in one step",
@@ -425,7 +427,7 @@ internal sealed partial class GuiSuite
                 return Task.FromResult<ImmutableArray<StyleImportAction>?>( null );
             };
             Execute( studio, "import-styles" );
-            Check( offered.Length == 2 && offered[ 0 ] is { Collides: true, CanReplace: true, DefaultAction: StyleImportAction.Copy } && offered[ 0 ].Actions.Contains( StyleImportAction.Replace )
+            Check( offered is [ { Collides: true, CanReplace: true, DefaultAction: StyleImportAction.Copy }, _] && offered[ 0 ].Actions.Contains( StyleImportAction.Replace )
                 && offered[ 1 ] is { Collides: false, DefaultAction: StyleImportAction.Add },
                 "The import preview did not report the collision" );
             Check( Preserved( studio.Session.Project.After!, baseline ) && studio.Session.HistoryCount == undoDepth, "Cancelling the import changed the book" );

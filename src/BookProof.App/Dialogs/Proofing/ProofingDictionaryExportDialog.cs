@@ -26,6 +26,7 @@ internal sealed class ProofingDictionaryExportDialog : StudioDialog
                 }
             } );
         ShowLanguages();
+        return;
 
         ProofingDictionaryScope Scope() => ( ( DialogOption<ProofingDictionaryScope> ) scope.SelectedItem! ).Value;
 

@@ -56,7 +56,7 @@ public static class SourceLint
         {
             findings.Add( syntax );
         }
-        else if ( request.RequiresXhtml && request.Syntax is null )
+        else if ( request is { RequiresXhtml: true, Syntax: null } )
         {
             Xhtml( findings, request.Path, draft, book, ct );
         }
@@ -75,7 +75,7 @@ public static class SourceLint
         foreach ( var element in elements )
         {
             ct.ThrowIfCancellationRequested();
-            if ( element.Attributes.FirstOrDefault( attribute => attribute.Local == MarkupAttributes.Id && attribute.Namespace == "" ) is { } id && !ids.Add( id.Value ) )
+            if ( element.Attributes.FirstOrDefault( attribute => attribute is { Local: MarkupAttributes.Id, Namespace: "" } ) is { } id && !ids.Add( id.Value ) )
             {
                 findings.Add( At( draft, id.ValueStart, id.ValueLength, ErrorText.DuplicateIdRule, ErrorText.Format( ErrorText.DuplicateIdMessage, id.Value ), SourceDiagnosticSeverity.Error ) );
             }
@@ -83,14 +83,14 @@ public static class SourceLint
 
         foreach ( var element in elements )
         {
-            if ( element.Attributes.FirstOrDefault( attribute => attribute.Local == MarkupAttributes.Href && attribute.Namespace == "" ) is { } href &&
+            if ( element.Attributes.FirstOrDefault( attribute => attribute is { Local: MarkupAttributes.Href, Namespace: "" } ) is { } href &&
                 MissingTarget( path, href.Value, ids, book ) )
             {
                 findings.Add( At( draft, href.ValueStart, href.ValueLength, ErrorText.BrokenLinkRule, ErrorText.Format( ErrorText.BrokenLinkMessage, href.Value ),
                     SourceDiagnosticSeverity.Warning ) );
             }
 
-            if ( element.Local == HtmlTags.Style && !element.Empty )
+            if ( element is { Local: HtmlTags.Style, Empty: false } )
             {
                 Css( findings, draft, draft[ element.OpenEnd .. element.CloseStart ], element.OpenEnd, ct );
             }
@@ -167,6 +167,10 @@ public static class SourceLint
     private static HashSet<string> Names( AngleSharp.Css.Dom.ICssStyleSheet sheet )
     {
         HashSet<string> names = new( StringComparer.OrdinalIgnoreCase );
+
+        Visit( sheet.Rules );
+        return names;
+
         void Visit( AngleSharp.Css.Dom.ICssRuleList rules )
         {
             foreach ( var rule in rules )
@@ -181,9 +185,6 @@ public static class SourceLint
                 }
             }
         }
-
-        Visit( sheet.Rules );
-        return names;
     }
 
     private static SourceDiagnostic At( string draft, int offset, int length, string rule, string message, SourceDiagnosticSeverity severity )

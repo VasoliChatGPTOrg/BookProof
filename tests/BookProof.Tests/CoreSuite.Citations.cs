@@ -46,51 +46,51 @@ internal sealed partial class CoreSuite
 
     private async Task CitationChecks()
     {
-        await Test( "Offline citation metadata and readable inline text survive project and EPUB round trips", CitationRoundTrip );
+        await Test( "Offline citation metadata and readable inline text survive project and EPUB round trips", CitationRoundTrip ).ConfigureAwait(false);
         await Test( "An exported EPUB carries the readable citation text but no provider identity, record version or uncited library record",
             async () =>
-        {
-            var session = new EditingSession( new ReviewProject
             {
-                After = await CitationBook()
-            } );
-            var cited = CitedWorks();
-            var uncited = new BibliographicItem( new( "zotero", "group:424242", "UNCITEDKEY9" ),
-                new()
+                var session = new EditingSession( new ReviewProject
                 {
-                    Title = "Private uncited manuscript",
-                    Creators = [ new( "author", "Confidential" ) ]
-                },
-                "7001337" );
-            session.ChangeCitations( session.Project.Citations, cited with
-            {
-                Items = cited.Items.Add( uncited )
-            } );
+                    After = await CitationBook().ConfigureAwait(false)
+                } );
+                var cited = CitedWorks();
+                var uncited = new BibliographicItem( new( "zotero", "group:424242", "UNCITEDKEY9" ),
+                    new()
+                    {
+                        Title = "Private uncited manuscript",
+                        Creators = [ new( "author", "Confidential" ) ]
+                    },
+                    "7001337" );
+                session.ChangeCitations( session.Project.Citations, cited with
+                {
+                    Items = cited.Items.Add( uncited )
+                } );
 
-            var bytes = await session.Project.After!.ExportBytesAsync();
-            var exported = await Book.LoadBytesAsync( "plain.epub", bytes );
-            var text = string.Concat( exported.Resources.Values.Select( Book.Decode ) ) + Encoding.Latin1.GetString( bytes );
-            string[] projectOnly = [ uncited.Key.Item,
-                uncited.Key.Library,
-                uncited.Version!,
-                uncited.Metadata.Title!,
-                "Confidential",
-                .. cited.Occurrences.Select( occurrence => occurrence.Id.ToString() ) ];
-            var leaked = projectOnly.Where( value => text.Contains( value, StringComparison.Ordinal ) ).ToArray();
-            Check( leaked.Length == 0, "The exported EPUB carries project-only citation data: " + string.Join( ", ", leaked ) );
-            Check( CitationAnchors.Resolve( exported, cited.Occurrences.Single().Anchor ).Status == CitationAnchorStatus.Resolved, "The readable citation text is not in the exported EPUB" );
-        } );
-        await Test( "Invalid citation updates and pending drafts keep the previous library and history", CitationValidation );
-        await Test( "Citation ranges follow revision splits, renames, merged content and undo", CitationStructuralEdits );
+                var bytes = await session.Project.After!.ExportBytesAsync().ConfigureAwait(false);
+                var exported = await Book.LoadBytesAsync( "plain.epub", bytes ).ConfigureAwait(false);
+                var text = string.Concat( exported.Resources.Values.Select( Book.Decode ) ) + Encoding.Latin1.GetString( bytes );
+                string[] projectOnly = [ uncited.Key.Item,
+                    uncited.Key.Library,
+                    uncited.Version!,
+                    uncited.Metadata.Title!,
+                    "Confidential",
+                    .. cited.Occurrences.Select( occurrence => occurrence.Id.ToString() ) ];
+                var leaked = projectOnly.Where( value => text.Contains( value, StringComparison.Ordinal ) ).ToArray();
+                Check( leaked.Length == 0, "The exported EPUB carries project-only citation data: " + string.Join( ", ", leaked ) );
+                Check( CitationAnchors.Resolve( exported, cited.Occurrences.Single().Anchor ).Status == CitationAnchorStatus.Resolved, "The readable citation text is not in the exported EPUB" );
+            } ).ConfigureAwait(false);
+        await Test( "Invalid citation updates and pending drafts keep the previous library and history", CitationValidation ).ConfigureAwait(false);
+        await Test( "Citation ranges follow revision splits, renames, merged content and undo", CitationStructuralEdits ).ConfigureAwait(false);
         // Issue #383: citations keep stable document anchors; this protects reporting ambiguous and manually changed
         // ranges without changing the book.
-        await Test( "Ambiguous and manually changed citation ranges are reported without changing the book", CitationUnresolved );
+        await Test( "Ambiguous and manually changed citation ranges are reported without changing the book", CitationUnresolved ).ConfigureAwait(false);
     }
 
     private async Task CitationRoundTrip()
     {
-        var original = await Html( "<p>Original</p>" );
-        var revision = await CitationBook();
+        var original = await Html( "<p>Original</p>" ).ConfigureAwait(false);
+        var revision = await CitationBook().ConfigureAwait(false);
         var project = new ReviewProject
         {
             Before = original,
@@ -100,20 +100,20 @@ internal sealed partial class CoreSuite
         var session = new EditingSession( project );
         var library = CitedWorks();
         session.ChangeCitations( session.Project.Citations, library );
-        Check( session.Dirty && session.HistoryCount == 1, "Citation metadata did not create one transaction" );
+        Check( session is { Dirty: true, HistoryCount: 1 }, "Citation metadata did not create one transaction" );
         session.MarkSaved();
         var version = session.ChangeVersion;
         session.ChangeCitations( session.Project.Citations, library );
         Check( !session.Dirty && version == session.ChangeVersion && session.HistoryCount == 1 );
-        await session.UndoAsync();
+        await session.UndoAsync().ConfigureAwait(false);
         Check( project.Citations.Items.IsEmpty && project.Citations.Occurrences.IsEmpty, "Undo left citation metadata behind" );
-        await session.RedoAsync();
+        await session.RedoAsync().ConfigureAwait(false);
 
         var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ReviewProject.FileExtension );
         try
         {
-            await project.SaveAsync( path );
-            var saved = await ReviewProject.LoadAsync( path );
+            await project.SaveAsync( path ).ConfigureAwait(false);
+            var saved = await ReviewProject.LoadAsync( path ).ConfigureAwait(false);
             var restored = saved.Citations;
             session.MarkSaved();
             var savedVersion = session.ChangeVersion;
@@ -134,7 +134,7 @@ internal sealed partial class CoreSuite
                     Creators = source.Metadata.Creators
                 } ) == source.Metadata );
             }
-            var exported = await Book.LoadBytesAsync( "plain.epub", await saved.After!.ExportBytesAsync() );
+            var exported = await Book.LoadBytesAsync( "plain.epub", await saved.After!.ExportBytesAsync().ConfigureAwait(false) ).ConfigureAwait(false);
             var result = CitationAnchors.Resolve( exported, occurrence.Anchor );
             Check( result.Status == CitationAnchorStatus.Resolved && result.Start == CitationLead.Length && result.Length == CitationQuote.Length );
             Check( revision.Resources.All( entry => entry.Value.SequenceEqual( exported.Resources[ entry.Key ] ) ),
@@ -151,7 +151,7 @@ internal sealed partial class CoreSuite
     {
         var session = new EditingSession( new()
         {
-            After = await CitationBook()
+            After = await CitationBook().ConfigureAwait(false)
         } );
         var library = CitedWorks();
         var occurrence = library.Occurrences.Single();
@@ -179,7 +179,7 @@ internal sealed partial class CoreSuite
         {
             Occurrences = [ incomplete ]
         } ) );
-        Check( !session.Dirty && !session.CanUndo && session.Project.Citations.Items.IsEmpty );
+        Check( session is { Dirty: false, CanUndo: false } && session.Project.Citations.Items.IsEmpty );
 
         var buffer = session.Open( BookSide.Revision, CitationChapter );
         const string malformed = "<html><p>";
@@ -192,7 +192,7 @@ internal sealed partial class CoreSuite
         }
         catch ( BookOperationRefusedException )
         {
-            Check( buffer.Draft == malformed && buffer.Error is not null && session.ChangeVersion == version );
+            Check( buffer is { Draft: malformed, Error: not null } && session.ChangeVersion == version );
         }
         Check( !session.CanUndo && session.Project.Citations.Occurrences.IsEmpty && buffer.CanUndo );
 
@@ -212,23 +212,23 @@ internal sealed partial class CoreSuite
         {
             Check( session.Project.Citations.Occurrences.IsEmpty && session.HistoryCount == 1 );
         }
-        await session.UndoAsync();
-        Check( session.Project.Citations.Items.IsEmpty && buffer.Draft == malformed && buffer.Error is not null );
-        await session.RedoAsync();
-        Check( session.Project.Citations.Items.Length == 2 && buffer.Draft == malformed && buffer.CanUndo );
+        await session.UndoAsync().ConfigureAwait(false);
+        Check( session.Project.Citations.Items.IsEmpty && buffer is { Draft: malformed, Error: not null } );
+        await session.RedoAsync().ConfigureAwait(false);
+        Check( session.Project.Citations.Items.Length == 2 && buffer is { Draft: malformed, CanUndo: true } );
     }
 
     private async Task CitationStructuralEdits()
     {
         var session = new EditingSession( new()
         {
-            After = await CitationBook()
+            After = await CitationBook().ConfigureAwait(false)
         } );
         session.ChangeCitations( session.Project.Citations, CitedWorks() );
         var source = session.Project.After!.GetDocumentSource( CitationChapter );
-        var split = await session.SplitDocumentAsync( CitationChapter, source, source.IndexOf( "<p ", StringComparison.Ordinal ), "part.xhtml" );
+        var split = await session.SplitDocumentAsync( CitationChapter, source, source.IndexOf( "<p ", StringComparison.Ordinal ), "part.xhtml" ).ConfigureAwait(false);
         CheckRange( split );
-        var renamed = await session.RenameResourceAsync( split, "renamed.xhtml" );
+        var renamed = await session.RenameResourceAsync( split, "renamed.xhtml" ).ConfigureAwait(false);
         CheckRange( renamed );
 
         var moved = session.Open( BookSide.Revision, renamed );
@@ -242,13 +242,15 @@ internal sealed partial class CoreSuite
         appendixXml.Descendants( chapterBody.Name ).Single().Add( citation );
         session.UpdateDraft( moved, movedXml.ToString() );
         session.UpdateDraft( appendix, appendixXml.ToString() );
-        await session.ApplyDraftsAsync();
+        await session.ApplyDraftsAsync().ConfigureAwait(false);
         CheckRange( appendix.Path );
         foreach ( var path in new[] { renamed, split, CitationChapter } )
         {
-            await session.UndoAsync();
+            await session.UndoAsync().ConfigureAwait(false);
             CheckRange( path );
         }
+
+        return;
 
         void CheckRange( string path )
         {
@@ -264,7 +266,7 @@ internal sealed partial class CoreSuite
     {
         var anchor = CitedWorks().Occurrences.Single().Anchor;
         const string repeated = "<p id='ref'>x" + CitationQuote + CitationQuote + "</p>";
-        var book = await ChapterBook( ( CitationChapter, repeated ), ( "copy.xhtml", CitationParagraph ) );
+        var book = await ChapterBook( ( CitationChapter, repeated ), ( "copy.xhtml", CitationParagraph ) ).ConfigureAwait(false);
         var resources = book.Resources.ToDictionary();
         Check( CitationAnchors.Resolve( book, anchor ).Status == CitationAnchorStatus.Ambiguous );
         var moved = anchor with
@@ -285,7 +287,7 @@ internal sealed partial class CoreSuite
             Path = "copy.xhtml",
             Start = 0
         } );
-        Check( shifted.Status == CitationAnchorStatus.Resolved && shifted.Path == "copy.xhtml" && shifted.Start == CitationLead.Length );
+        Check( shifted is { Status: CitationAnchorStatus.Resolved, Path: "copy.xhtml" } && shifted.Start == CitationLead.Length );
         Check( resources.All( entry => entry.Value.SequenceEqual( book.Resources[ entry.Key ] ) ) );
     }
 }

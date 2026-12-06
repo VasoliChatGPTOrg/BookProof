@@ -15,24 +15,26 @@ public sealed partial class StudioWindow
         var language = request.Book.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value;
         var settings = new ProofingSettings( CheckSpelling: false, CheckGrammar: false, CheckTypography: false );
         var findings = await Task.Run( () => request.Sources.SelectMany( source =>
-        {
-            var scanned = ProofingRun.Inspect( source.Path, source.Text, source.Anchor, source.Active, language, settings, ct: work.Token );
-            return source.Included( scanned, finding => finding.Range )
-                .Where( finding => finding.OcrArtifact is not null && !disabled.Any( rule => rule.Blocks( finding ) ) && !ProofingLanguages.Excludes( excluded, finding ) )
-                .Select( finding => ( finding.Path, Finding: new OcrFinding( finding.Range, finding.Evidence, finding.OcrArtifact!.Value ) ) );
-        } ).ToArray(),
-            work.Token );
+            {
+                var scanned = ProofingRun.Inspect( source.Path, source.Text, source.Anchor, source.Active, language, settings, ct: work.Token );
+                return source.Included( scanned, finding => finding.Range )
+                    .Where( finding => finding.OcrArtifact is not null && !disabled.Any( rule => rule.Blocks( finding ) ) && !ProofingLanguages.Excludes( excluded, finding ) )
+                    .Select( finding => ( finding.Path, Finding: new OcrFinding( finding.Range, finding.Evidence, finding.OcrArtifact!.Value ) ) );
+            } ).ToArray(),
+            work.Token ).ConfigureAwait(false);
         if ( !Current() )
             return;
         var dialog = new OcrFindingsDialog( request.Label, findings );
-        if ( await dialog.ShowDialog<DocumentLocation?>( this ) is { } target && Current() )
+        if ( await dialog.ShowDialog<DocumentLocation?>( this ).ConfigureAwait(false) is { } target && Current() )
         {
             if ( ContentUsesCode )
             {
                 State.ViewFor( target.Side, target.Path ).Editor = EditorView.Code;
             }
-            await OpenExplorerLocationAsync( target );
+            await OpenExplorerLocationAsync( target ).ConfigureAwait(false);
         }
+
+        return;
 
         bool Current() => work.IsCurrent && CurrentProofingScope( request );
     } );

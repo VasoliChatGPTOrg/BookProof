@@ -25,7 +25,7 @@ public sealed partial class StudioWindow
         var session = Session;
         var correction = _correction.After.Text ?? "";
         GlobalStatus.Text = UiText.ProcessingReviewAction;
-        var result = await session.ReviewChangeAsync( comparison, change, action, correction, work.Token );
+        var result = await session.ReviewChangeAsync( comparison, change, action, correction, work.Token ).ConfigureAwait(false);
         if ( !work.IsCurrent || _closed || !ReferenceEquals( session, Session ) )
             return;
         var advance = _liveChange?.Fingerprint == change.Fingerprint;
@@ -33,7 +33,7 @@ public sealed partial class StudioWindow
         var version = session.ChangeVersion;
         if ( result.ContentChanged )
         {
-            await RefreshLiveAsync();
+            await RefreshLiveAsync().ConfigureAwait(false);
         }
         else
         {
@@ -51,7 +51,7 @@ public sealed partial class StudioWindow
             if ( _liveChange?.Fingerprint != change.Fingerprint )
             {
                 QueueSelectedChange();
-                await SelectedChangeTask;
+                await SelectedChangeTask.ConfigureAwait(false);
             }
 
             return;
@@ -75,7 +75,7 @@ public sealed partial class StudioWindow
             queue.ScrollIntoView( queue.SelectedItem );
         }
 
-        await SelectedChangeTask;
+        await SelectedChangeTask.ConfigureAwait(false);
     } );
 
     private void UpdateReviewCommandAvailability()

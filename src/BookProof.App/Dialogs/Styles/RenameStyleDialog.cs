@@ -14,7 +14,6 @@ internal abstract class RenameDialog : StudioDialog
         name.MaxLength = maximumLength;
         var rename = PrimaryButton( action, () => name.Text?.Trim() );
         Register( controls.Confirm, rename );
-        void Update() => rename.IsEnabled = !string.IsNullOrWhiteSpace( name.Text ) && name.Text.Trim() != current;
         name.TextChanged += ( _, _ ) => Update();
         Update();
         Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( help ) ],
@@ -24,6 +23,8 @@ internal abstract class RenameDialog : StudioDialog
                 Classes = { "studio-dialog-form" },
                 Children = { StudioControls.Text( label ), name }
             } );
+        return;
+        void Update() => rename.IsEnabled = !string.IsNullOrWhiteSpace( name.Text ) && name.Text.Trim() != current;
     }
 }
 

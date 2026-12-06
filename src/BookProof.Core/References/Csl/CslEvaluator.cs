@@ -164,7 +164,7 @@ internal sealed partial class CslEvaluator( CslStyle style, CslLocaleChain local
             Elements.Text => TextElement( element, scope ),
             Elements.Number => NumberElement( element, scope ),
             Elements.Label => LabelElement( element, scope ),
-            Elements.Date => _dates.Render( this, element, scope ),
+            Elements.Date => CslDates.Render( this, element, scope ),
             Elements.Names => _names.Render( this, element, scope ),
             Elements.Group => GroupElement( element, scope ),
             Elements.Choose => ChooseElement( element, scope ),
@@ -349,7 +349,7 @@ internal sealed partial class CslEvaluator( CslStyle style, CslLocaleChain local
     private CslResult GroupElement( CslElement element, CslScope scope )
     {
         var children = Children( element.Children, scope, element[ "delimiter" ] );
-        if ( children.Called && !children.HasContent )
+        if ( children is { Called: true, HasContent: false } )
             return CslResult.Empty( called: true );
         return Decorate( element, children, scope );
     }

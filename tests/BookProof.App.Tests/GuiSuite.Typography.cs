@@ -163,7 +163,7 @@ internal sealed partial class GuiSuite
         var path = Path.Combine( TempDirectory, "typography.bookproof" );
         Pump( studio.SaveProjectToAsync( path ) );
         var saved = Completed( ReviewProject.LoadAsync( path ) ).Workspace.TypographyCorrections;
-        Check( saved.Language == "sr-Latn" && saved.BindWords && saved.NonbreakingWords.SequenceEqual( new[] { "u" } ) );
+        Check( saved is { Language: "sr-Latn", BindWords: true } && saved.NonbreakingWords.SequenceEqual( new[] { "u" } ) );
         studio.CloseTestSession();
     }
 
@@ -183,7 +183,7 @@ internal sealed partial class GuiSuite
             {
                 var block = studio.Views[ BookSide.Revision ].DesignBlocks.Single( item => item.Value.Tag is DocumentLocation { ElementId: "type" } ).Value;
                 var paragraph = ( EditableDesignParagraph ) block;
-                Check( paragraph.Editor.IsKeyboardFocusWithin && paragraph.Editor.CaretIndex == 3 );
+                Check( paragraph.Editor is { IsKeyboardFocusWithin: true, CaretIndex: 3 } );
             }
             Execute( studio, "undo" );
             Check( buffer.Draft == source );

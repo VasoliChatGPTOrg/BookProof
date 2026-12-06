@@ -38,7 +38,7 @@ public sealed partial class StudioWindow
                 _pdfCalibrationKey = key;
                 _pdfSelectedAnchor = null;
                 RefreshPdfAnchorChoices();
-                await FollowLivePdfAsync( false );
+                await FollowLivePdfAsync( false ).ConfigureAwait(false);
             } ) );
         };
         _pdfAlignment.Anchors.SelectionChanged += ( _, _ ) => Events.Start( async () =>
@@ -48,7 +48,7 @@ public sealed partial class StudioWindow
             _pdfSelectedAnchor = choice.Anchor;
             _pdfCalibrationKey = choice.Anchor.MarkerKey;
             RefreshPdfAnchorChoices();
-            await FollowLivePdfAsync( false );
+            await FollowLivePdfAsync( false ).ConfigureAwait(false);
         } );
     }
 
@@ -130,7 +130,7 @@ public sealed partial class StudioWindow
             PageMappingBasis.OrdinalFromAnchor => UiText.PdfMappingOrdinal,
             _ => UiText.PdfMappingUnresolved
         } );
-        if ( mapping.Anchor is { } anchor && mapping.AnchorMarker is { } source )
+        if ( mapping is { Anchor: { } anchor, AnchorMarker: { } source } )
         {
             text += "\n" + UiText.Format( UiText.PdfMappingBasedOnAnchor, source.Label, source.Key, anchor.PdfPage );
         }

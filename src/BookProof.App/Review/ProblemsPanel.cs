@@ -115,13 +115,6 @@ internal sealed class ProblemsPanel : ToolPanel
 
     private void AttachNavigation( Action<InspectionRow> navigate )
     {
-        void Navigate()
-        {
-            if ( _list.SelectedItem is InspectionRow row )
-            {
-                navigate( row );
-            }
-        }
         _list.KeyDown += ( _, args ) =>
         {
             if ( args.Key == Key.Enter )
@@ -143,6 +136,15 @@ internal sealed class ProblemsPanel : ToolPanel
                 _open.IsEnabled = _list.SelectedItem is InspectionRow { Source: not null };
             }
         };
+        return;
+
+        void Navigate()
+        {
+            if ( _list.SelectedItem is InspectionRow row )
+            {
+                navigate( row );
+            }
+        }
     }
 
     /// <summary>A problem as a row of the shared findings table; its status says whether the validation is still current.</summary>

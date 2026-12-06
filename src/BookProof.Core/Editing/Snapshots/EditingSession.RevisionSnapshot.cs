@@ -17,11 +17,11 @@ public sealed partial class EditingSession
             return snapshot;
 
         return await Task.Run( async () =>
-        {
-            var staged = await snapshot.RestoreAsync( ct ).ConfigureAwait( false );
-            staged = await staged.ApplyTextSourcesAsync( drafts, ct ).ConfigureAwait( false );
-            return BookSnapshot.Capture( staged, ct );
-        },
-            ct );
+            {
+                var staged = await snapshot.RestoreAsync( ct ).ConfigureAwait( false );
+                staged = await staged.ApplyTextSourcesAsync( drafts, ct ).ConfigureAwait( false );
+                return BookSnapshot.Capture( staged, ct );
+            },
+            ct ).ConfigureAwait(false);
     }
 }

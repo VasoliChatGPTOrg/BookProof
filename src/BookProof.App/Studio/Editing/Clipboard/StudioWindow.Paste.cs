@@ -10,13 +10,13 @@ public sealed partial class StudioWindow
     {
         var acrossBlocks = AcrossDesignBlocks( context.Selection.Design );
         var resumeEditing = acrossBlocks || !ContentUsesCode && _activeText?.IsKeyboardFocusWithin == true;
-        var content = await ClipboardService.ReadAsync( this, work.Token );
+        var content = await ClipboardService.ReadAsync( this, work.Token ).ConfigureAwait(false);
         if ( !Current() )
             return;
-        var preview = await Task.Run( () => ClipboardSanitizer.Prepare( content, PasteMode.SupportedFormatting, context.Profile, work.Token ), work.Token );
+        var preview = await Task.Run( () => ClipboardSanitizer.Prepare( content, PasteMode.SupportedFormatting, context.Profile, work.Token ), work.Token ).ConfigureAwait(false);
         if ( !Current() )
             return;
-        var mode = requested ?? await Dialogs.PasteAsync( this, preview );
+        var mode = requested ?? await Dialogs.PasteAsync( this, preview ).ConfigureAwait(false);
         if ( mode is null )
             return;
         if ( !Current() )
@@ -36,11 +36,13 @@ public sealed partial class StudioWindow
                 return SourcePaste.Apply( source, range.Anchor, range.Active, content, mode.Value, context.Profile, ct );
             },
             UiText.PasteAddedToDraft,
-            Current );
+            Current ).ConfigureAwait(false);
         if ( applied && resumeEditing )
         {
             ResumeContentParagraph( context.Selection.Source.Buffer );
         }
+
+        return;
 
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
@@ -52,11 +54,11 @@ public sealed partial class StudioWindow
     private Task InsertClipboardTableAsync() => RunContentDialogAsync( "table-from-clipboard",
         async ( context, work ) =>
     {
-        var content = await ClipboardService.ReadAsync( this, work.Token );
+        var content = await ClipboardService.ReadAsync( this, work.Token ).ConfigureAwait(false);
         if ( !Current() )
             return;
-        var table = await Task.Run( () => ClipboardTables.Read( content, work.Token ), work.Token );
-        if ( await Dialogs.ClipboardTableAsync( this, table ) is not { } headerRow || !work.IsCurrent )
+        var table = await Task.Run( () => ClipboardTables.Read( content, work.Token ), work.Token ).ConfigureAwait(false);
+        if ( await Dialogs.ClipboardTableAsync( this, table ).ConfigureAwait(false) is not { } headerRow || !work.IsCurrent )
             return;
         if ( !Current() )
         {
@@ -67,7 +69,8 @@ public sealed partial class StudioWindow
         await TransformContentAsync( context.Selection,
             ( source, anchor, active, ct ) => SourceTables.InsertRows( source, anchor, active, table, headerRow, context.Profile, ct ),
             UiText.TableUpdatedDraft,
-            Current );
+            Current ).ConfigureAwait(false);
+        return;
 
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
@@ -85,11 +88,11 @@ public sealed partial class StudioWindow
             ( _, args ) => Events.Start( async () =>
         {
             var paste = args.Key == Key.V && ShortcutConvention.Current.IsCommand( args.KeyModifiers ) && !args.KeyModifiers.HasFlag( KeyModifiers.Alt ) ||
-                args.Key == Key.Insert && args.KeyModifiers == KeyModifiers.Shift;
+                args is { Key: Key.Insert, KeyModifiers: KeyModifiers.Shift };
             if ( !paste || ContentUsesCode || Views[ State.ActiveSide ].Host?.IsKeyboardFocusWithin != true )
                 return;
             args.Handled = true;
-            await ExecuteAsync( "paste" );
+            await ExecuteAsync( "paste" ).ConfigureAwait(false);
         } ),
             RoutingStrategies.Tunnel );
         AddHandler( TextBox.PastingFromClipboardEvent,
@@ -98,7 +101,7 @@ public sealed partial class StudioWindow
             if ( args.Source is not DesignParagraphTextBox )
                 return;
             args.Handled = true;
-            await ExecuteAsync( "paste" );
+            await ExecuteAsync( "paste" ).ConfigureAwait(false);
         } ),
             RoutingStrategies.Bubble );
     }

@@ -25,16 +25,6 @@ internal sealed partial class GuiSuite
         var ( studio, untouched ) = OpenPrintStyledBook( PrintParagraphCss );
         var panel = studio.PrintSettings;
         var findings = panel.Findings;
-        PrintSettingDefinition Definition( string key ) => PrintSettingRegistry.Find( key )!;
-        string Shown( string key, decimal value ) => PrintSettingText.Value( Definition( key ), PrintSettingValue.Of( value ) );
-        string FromBook( string key, decimal value, string rule ) => UiText.Format( UiText.PrintSettingStateFromBookCss, Shown( key, value ), rule );
-        string Refused( string key, string written ) =>
-            UiText.Format( UiText.PrintSettingsFindingRefusedValue, PrintSettingText.Label( Definition( key ) ), "settings." + key, written );
-        void Select( string path )
-        {
-            findings.List.SelectedIndex = findings.Shown.Select( finding => finding.Path ).ToList().IndexOf( path );
-            Dispatcher.UIThread.RunJobs();
-        }
 
         Execute( studio, "workspace-print" );
         Execute( studio, "print-gutter" );
@@ -90,5 +80,21 @@ internal sealed partial class GuiSuite
             "Undo did not return the refused gutter" );
 
         CloseUntouchedPrintBook( studio, untouched, "Reading the book's CSS, importing a profile or a reset changed a book or a draft" );
+        return;
+
+        PrintSettingDefinition Definition( string key ) => PrintSettingRegistry.Find( key )!;
+
+        string Shown( string key, decimal value ) => PrintSettingText.Value( Definition( key ), PrintSettingValue.Of( value ) );
+
+        string FromBook( string key, decimal value, string rule ) => UiText.Format( UiText.PrintSettingStateFromBookCss, Shown( key, value ), rule );
+
+        string Refused( string key, string written ) =>
+            UiText.Format( UiText.PrintSettingsFindingRefusedValue, PrintSettingText.Label( Definition( key ) ), "settings." + key, written );
+
+        void Select( string path )
+        {
+            findings.List.SelectedIndex = findings.Shown.Select( finding => finding.Path ).ToList().IndexOf( path );
+            Dispatcher.UIThread.RunJobs();
+        }
     } );
 }

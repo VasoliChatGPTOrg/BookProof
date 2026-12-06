@@ -17,18 +17,6 @@ internal sealed partial class GuiSuite
         var studio = OpenRevisionSource( source );
         Execute( studio, "view-design" );
         Settle( studio );
-        ContextMenu MenuAt( string id )
-        {
-            var paragraph = SelectDesignText( studio, id, 0, 4 );
-            Settle( studio );
-            var menu = paragraph.Editor.ContextMenu!;
-            ( ( Action ) menu.Tag! )();
-            return menu;
-        }
-
-        MenuItem Entry( ItemsControl owner, string command ) => owner.Items.OfType<MenuItem>().Single( item => Equals( item.Tag, command ) );
-        MenuItem Group( ContextMenu menu, string caption ) => menu.Items.OfType<MenuItem>().Single( item => Equals( item.Header, caption ) );
-        string Title( string command ) => StudioCommandCatalog.Definitions.Single( definition => definition.Id == command ).Title;
 
         // A paragraph offers text, paragraph, style, language, link, note and source commands under the ribbon's own names.
         var plain = MenuAt( "plain" );
@@ -72,6 +60,22 @@ internal sealed partial class GuiSuite
         var rows = System.Xml.Linq.XDocument.Parse( studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft ).Descendants().Count( element => element.Name.LocalName == "tr" );
         Check( rows == 2, "Row below from the menu did not add a row to the clicked table: " + studio.GlobalStatus.Text );
         studio.CloseTestSession();
+        return;
+
+        ContextMenu MenuAt( string id )
+        {
+            var paragraph = SelectDesignText( studio, id, 0, 4 );
+            Settle( studio );
+            var menu = paragraph.Editor.ContextMenu!;
+            ( ( Action ) menu.Tag! )();
+            return menu;
+        }
+
+        MenuItem Entry( ItemsControl owner, string command ) => owner.Items.OfType<MenuItem>().Single( item => Equals( item.Tag, command ) );
+
+        MenuItem Group( ContextMenu menu, string caption ) => menu.Items.OfType<MenuItem>().Single( item => Equals( item.Header, caption ) );
+
+        string Title( string command ) => StudioCommandCatalog.Definitions.Single( definition => definition.Id == command ).Title;
     } );
 
     private void DockDropPreview() => Test( "Dragging a tool panel shades the edge or tab group it would dock into, names it, and a release docks there without changing a draft",
@@ -87,7 +91,6 @@ internal sealed partial class GuiSuite
         var dock = studio.ToolDock!;
         var root = dock.CoordinateRoot;
         var size = root.Bounds.Size;
-        Point InWindow( double x, double y ) => root.TranslatePoint( new( x, y ), studio )!.Value;
 
         // The bounds of a preview are the visible tab group, or the edge a drop there opens.
         var strip = new Rect( 10, 20, 200, 300 );
@@ -107,10 +110,10 @@ internal sealed partial class GuiSuite
         studio.MouseDown( from, MouseButton.Left );
         studio.MouseMove( InWindow( 12, size.Height / 2 ) );
         Dispatcher.UIThread.RunJobs();
-        Check( dock.DropPreviewRegion == DockRegion.Left && dock.DropPreviewBounds is { Width: > 0 } left && left.Right < size.Width / 2,
+        Check( dock is { DropPreviewRegion: DockRegion.Left, DropPreviewBounds: { Width: > 0 } left } && left.Right < size.Width / 2,
             "Dragging to the left edge does not shade the left dock: " + dock.DropPreviewRegion + " " + dock.DropPreviewBounds );
         var preview = studio.GetVisualDescendants().OfType<Border>().Single( border => border.Classes.Contains( "studio-dock-drop-preview" ) );
-        Check( preview.IsVisible && !preview.IsHitTestVisible && ( ( TextBlock ) preview.Child! ).Text == UiText.DockLeft, "The preview is not a named, click-through shade" );
+        Check( preview is { IsVisible: true, IsHitTestVisible: false } && ( ( TextBlock ) preview.Child! ).Text == UiText.DockLeft, "The preview is not a named, click-through shade" );
 
         studio.MouseMove( InWindow( size.Width / 2, size.Height - 6 ) );
         Dispatcher.UIThread.RunJobs();
@@ -123,6 +126,9 @@ internal sealed partial class GuiSuite
         Check( dock.RegionFor( pane ) == DockRegion.Left && !dock.IsHidden( pane ) && dock.DropPreviewBounds is null && !preview.IsVisible, "The release did not dock the panel where the preview was or left the preview" );
         Check( studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ), "Docking by drag changed the draft or replaced its editor" );
         studio.CloseTestSession();
+        return;
+
+        Point InWindow( double x, double y ) => root.TranslatePoint( new( x, y ), studio )!.Value;
     } );
 
     private void InspectorValueSources() => Test( "The Inspector marks each paragraph value as inherited, declared by a rule or set locally and names the source without changing the document",
@@ -133,7 +139,6 @@ internal sealed partial class GuiSuite
         var studio = OpenRevisionSource( source );
         Execute( studio, "view-design" );
         Settle( studio );
-        TextBlock Value( string name ) => Find<TextBlock>( studio, name );
         SelectDesignText( studio, "lead", 0, 4 );
         Settle( studio );
 
@@ -152,5 +157,7 @@ internal sealed partial class GuiSuite
         Check( !before.Classes.Contains( "studio-property-local" ) && !alignment.Classes.Contains( "studio-property-local" ) && font.Classes.Contains( "studio-property-inherited" ), "A mark of the previous paragraph stayed on the next one" );
         Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source && studio.Session.Buffers.All( buffer => !buffer.Modified ), "Inspecting changed the document" );
         studio.CloseTestSession();
+        return;
+        TextBlock Value( string name ) => Find<TextBlock>( studio, name );
     } );
 }

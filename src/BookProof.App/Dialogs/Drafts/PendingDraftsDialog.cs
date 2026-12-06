@@ -70,6 +70,7 @@ internal sealed class PendingDraftsDialog : StudioDialog
             open,
             apply );
         SizeToContent = SizeToContent.Height;
+        return;
 
         IEnumerable<DraftRow> Selected() => drafts.SelectedItems!.OfType<DraftRow>();
 

@@ -10,7 +10,7 @@ public static class DraftPolicy
 {
     /// <summary>Why a Revision change cannot commit the pending drafts with it, or null when every pending draft is valid.</summary>
     public static string? RevisionChangeBlocked( IEnumerable<SourceBuffer> buffers ) =>
-        buffers.FirstOrDefault( buffer => buffer.Modified && buffer.Error is not null ) is { } invalid
+        buffers.FirstOrDefault( buffer => buffer is { Modified: true, Error: not null } ) is { } invalid
             ? ErrorText.Format( ErrorText.FixOrDiscardTheInvalidDraftOf, invalid.Path )
             : null;
 

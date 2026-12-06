@@ -9,7 +9,7 @@ internal static class TextGuidePainter
 {
     internal static int Draw( DrawingContext context, Control host, TextLayout layout, string text, Point origin, double fontSize, TextGuideOptions? options )
     {
-        if ( options is null || !options.Whitespace && !options.Formatting )
+        if ( options is null || options is { Whitespace: false, Formatting: false } )
             return 0;
         var visible = ViewportClip.VisibleBounds( host );
         if ( visible.Width <= 0 || visible.Height <= 0 )

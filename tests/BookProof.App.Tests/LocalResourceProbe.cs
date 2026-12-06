@@ -30,11 +30,11 @@ internal sealed class LocalResourceProbe : IDisposable
         {
             while ( !_stop.IsCancellationRequested )
             {
-                using var client = await _listener.AcceptTcpClientAsync( _stop.Token );
+                using var client = await _listener.AcceptTcpClientAsync( _stop.Token ).ConfigureAwait(false);
                 Interlocked.Increment( ref _connections );
                 try
                 {
-                    await client.GetStream().WriteAsync( response, _stop.Token );
+                    await client.GetStream().WriteAsync( response, _stop.Token ).ConfigureAwait(false);
                 }
                 catch ( IOException )
                 {

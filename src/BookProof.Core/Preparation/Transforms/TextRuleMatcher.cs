@@ -114,7 +114,7 @@ internal sealed class TextRuleMatcher
     {
         if ( rule.Pattern.Length == 0 )
             return ( null, ErrorText.Format( ErrorText.TransformRuleNeedsPattern, rule.Name ) );
-        if ( rule.Scope.Kind == TransformScopeKind.ListedResources && rule.Scope.Paths.IsEmpty )
+        if ( rule.Scope is { Kind: TransformScopeKind.ListedResources, Paths.IsEmpty: true } )
             return ( null, ErrorText.Format( ErrorText.TransformRuleListsNoResources, rule.Name ) );
         if ( !IsXmlText( rule.Replacement ) )
             return ( null, ErrorText.Format( ErrorText.TransformRuleReplacementNotText, rule.Name ) );

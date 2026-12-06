@@ -293,7 +293,6 @@ internal sealed class PrintFlow
         section.SetAttribute( DocumentPathAttribute, document.Path );
         var root = document.Dom.DocumentElement;
         var body = document.Dom.Body;
-        string? Stated( string name ) => body?.GetAttribute( name ) ?? root?.GetAttribute( name );
         if ( ( Stated( MarkupAttributes.Lang ) ?? Stated( MarkupAttributes.XmlLang ) ) is { } language )
         {
             section.SetAttribute( MarkupAttributes.Lang, language );
@@ -319,6 +318,7 @@ internal sealed class PrintFlow
                 document.Path ) );
         }
         return section;
+        string? Stated( string name ) => body?.GetAttribute( name ) ?? root?.GetAttribute( name );
     }
 
     /// <summary>
@@ -411,7 +411,7 @@ internal sealed class PrintFlow
         if ( ResolvePath( documentPath, value ) is not { } path )
             return null;
 
-        var fragment = value.Split( FragmentStart, 2 ) is [ _, var stated ] && stated.Length > 0 ? stated : null;
+        var fragment = value.Split( FragmentStart, 2 ) is [ _, { Length: > 0 } stated ] ? stated : null;
         if ( link && sectionIds.TryGetValue( path, out var sectionId ) )
             return FragmentStart + ( fragment ?? sectionId );
         var address = BookRenderContext.ResourceUri( path ).AbsoluteUri;

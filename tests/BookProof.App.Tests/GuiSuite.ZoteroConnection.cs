@@ -99,7 +99,7 @@ internal sealed partial class GuiSuite
             add.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( command );
             var added = studio.Session.Project.Citations.Items;
-            Check( added.Select( item => item.Key.Item ).SequenceEqual( [ "KANT1781", "KANT1787", "ANDR1954" ] ) && added.All( item => item.Key is { Provider: "zotero", Library: "user:7001" } && item.Version == "7" )
+            Check( added.Select( item => item.Key.Item ).SequenceEqual( [ "KANT1781", "KANT1787", "ANDR1954" ] ) && added.All( item => item is { Key: { Provider: "zotero", Library: "user:7001" }, Version: "7" } )
                 && studio.GlobalStatus.Text == UiText.Format( UiText.ZoteroRecordsAdded, 3, 0, 0 ),
                 "The chosen records were not added with their identity and version: " + studio.GlobalStatus.Text );
             Check( Preserved( studio.Session.Project.After!, initial ) && !studio.Session.HasDrafts, "Adding records changed the book" );

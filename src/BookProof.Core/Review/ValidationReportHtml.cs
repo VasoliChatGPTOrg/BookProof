@@ -11,7 +11,6 @@ internal static class ValidationReportHtml
 
     internal static string Render( ValidationReportDocument report )
     {
-        static string Encode( string? value ) => WebUtility.HtmlEncode( value ?? "" );
         var title = Encode( ErrorText.ValidationReportTitle );
         var html = new StringBuilder();
         html.Append( Markup, $"<!doctype html><html lang=\"{Encode( CultureInfo.CurrentUICulture.Name )}\"><head><meta charset=\"utf-8\"><title>{title}</title></head><body><h1>{title}</h1>" );
@@ -48,5 +47,6 @@ internal static class ValidationReportHtml
                 $"<tr><td>{Encode( finding.Severity )}</td><td>{Encode( finding.Rule )}</td><td>{Encode( finding.Location )}</td><td>{Encode( finding.Message )}</td><td>{Encode( finding.Detail )}</td></tr>" );
         }
         return html.Append( "</tbody></table></body></html>" ).ToString();
+        static string Encode( string? value ) => WebUtility.HtmlEncode( value ?? "" );
     }
 }

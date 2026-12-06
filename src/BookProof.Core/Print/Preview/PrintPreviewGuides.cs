@@ -84,7 +84,6 @@ public static class PrintPreviewGuides
         var hard = settings.HardMarginMicrometers;
         var printable = media.Inset( hard, hard, hard, hard );
         var bleed = settings.BleedMicrometers;
-        PrintBox AsPrinted( PrintBox box ) => shown.Rotated ? box.Turned( media.Width, media.Height ) : box;
 
         var pages = shown.Pages.Select( ( page, position ) =>
         {
@@ -103,5 +102,7 @@ public static class PrintPreviewGuides
         }
 
         return new( media, printable, pages, problems.ToImmutable() );
+
+        PrintBox AsPrinted( PrintBox box ) => shown.Rotated ? box.Turned( media.Width, media.Height ) : box;
     }
 }

@@ -175,7 +175,7 @@ internal abstract class TransformReviewDialog<TSelection> : StudioDialog, IDispo
     {
         var running = _work.RunAsync( RunRulesAsync );
         ShowReview();
-        await running;
+        await running.ConfigureAwait(false);
         PreviewEnded();
         ShowReview();
     }
@@ -185,7 +185,7 @@ internal abstract class TransformReviewDialog<TSelection> : StudioDialog, IDispo
         _refusal = null;
         try
         {
-            var selection = await PreviewAsync( operation.Token );
+            var selection = await PreviewAsync( operation.Token ).ConfigureAwait(false);
             if ( !operation.IsCurrent )
                 return;
             Selection = selection;

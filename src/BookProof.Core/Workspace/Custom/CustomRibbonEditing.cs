@@ -232,7 +232,7 @@ public static class CustomRibbonEditing
     private static CustomRibbonTab? Tab( CustomWorkspace workspace, RibbonEntry at ) => at.Tab >= 0 && at.Tab < workspace.Ribbons.Length ? workspace.Ribbons[ at.Tab ] : null;
 
     private static CustomRibbonGroup? Group( CustomWorkspace workspace, RibbonEntry at ) =>
-        Tab( workspace, at ) is { } tab && at.Group is { } index && index >= 0 && index < tab.Groups.Length ? tab.Groups[ index ] : null;
+        Tab( workspace, at ) is { } tab && at.Group is { } index and >= 0 && index < tab.Groups.Length ? tab.Groups[ index ] : null;
 
     private static CustomWorkspace WithTab( CustomWorkspace workspace, int index, CustomRibbonTab tab ) => workspace with
     {

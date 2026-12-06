@@ -146,6 +146,11 @@ public sealed partial class StudioWindow
         options.Items.Add( settings );
         options.Opening += ( _, _ ) => settings.IsEnabled = CommandUnavailable( UniformTypographySettingsCommand ) is null;
 
+        _dividerUniformUpdates.Add( UpdateUniformToggle );
+        Views.Register( () => _dividerUniformUpdates.Remove( UpdateUniformToggle ) );
+        UpdateUniformToggle();
+        return uniform;
+
         void UpdateUniformToggle()
         {
             var on = ActiveUniformComparison is not null;
@@ -153,10 +158,6 @@ public sealed partial class StudioWindow
             uniform.IsEnabled = CommandUnavailable( UniformTypographyCommand ) is null;
             ToolTip.SetTip( uniform, UiText.Format( UiText.TwoPartDetail, UiText.UniformTypography, on ? UiText.CommandStateOn : UiText.CommandStateOff ) );
         }
-        _dividerUniformUpdates.Add( UpdateUniformToggle );
-        Views.Register( () => _dividerUniformUpdates.Remove( UpdateUniformToggle ) );
-        UpdateUniformToggle();
-        return uniform;
     }
 
     private readonly List<Action> _dividerUniformUpdates = [];
@@ -262,7 +263,7 @@ public sealed partial class StudioWindow
 
     private SyncPanes VisibleSyncPanes =>
         ( Views[ BookSide.Original ].Host is not null ? SyncPanes.Original : 0 ) | ( Views[ BookSide.Revision ].Host is not null ? SyncPanes.Revision : 0 ) |
-        ( State.Mode == WorkMode.Compare && State.ThreeWay && _scan.PageCount > 0 ? SyncPanes.Pdf : 0 );
+        ( State is { Mode: WorkMode.Compare, ThreeWay: true } && _scan.PageCount > 0 ? SyncPanes.Pdf : 0 );
 
     private string? SyncUnavailable()
     {
@@ -343,7 +344,7 @@ public sealed partial class StudioWindow
 
     private void SynchronizeIfLocked()
     {
-        if ( State.EffectiveSyncMode == SynchronizationMode.Locked && State.SyncScrolling && SyncUnavailable() is null )
+        if ( State is { EffectiveSyncMode: SynchronizationMode.Locked, SyncScrolling: true } && SyncUnavailable() is null )
         {
             // While the reader keeps scrolling, the waiting synchronization takes the latest reading when its interval ends,
             // so followers move at that pace during the scroll instead of only after it stops.
@@ -384,7 +385,7 @@ public sealed partial class StudioWindow
                 waiting?.Invoke();
             }
 
-            var map = await build.WaitAsync( ct );
+            var map = await build.WaitAsync( ct ).ConfigureAwait(false);
             if ( ReferenceEquals( build, _navigationMapBuild ) )
                 return map;
         }
@@ -392,7 +393,6 @@ public sealed partial class StudioWindow
 
     private Task<NavigationMap> CurrentNavigationMapBuild()
     {
-        NavigationInput? Capture( BookSide side ) => Session.BookFor( side ) is { } book ? NavigationInput.Capture( book, Session.Buffers.Where( b => b.Side == side ) ) : null;
         var before = Capture( BookSide.Original );
         var after = Capture( BookSide.Revision );
         var pdf = _pdfText;
@@ -405,6 +405,7 @@ public sealed partial class StudioWindow
         _navigationAfter = after;
         _navigationPdf = pdf;
         return _navigationMapBuild = Task.Run( () => new NavigationMap( before, after, pdf, work ), work );
+        NavigationInput? Capture( BookSide side ) => Session.BookFor( side ) is { } book ? NavigationInput.Capture( book, Session.Buffers.Where( b => b.Side == side ) ) : null;
     }
 
     /// <summary>The navigation map build that synchronization currently waits for, if any.</summary>
@@ -442,7 +443,7 @@ public sealed partial class StudioWindow
                 _syncWaiting = true;
                 try
                 {
-                    await Task.Delay( Options.Timing.SynchronizationMilliseconds, ct );
+                    await Task.Delay( Options.Timing.SynchronizationMilliseconds, ct ).ConfigureAwait(false);
                 }
                 finally
                 {
@@ -480,7 +481,7 @@ public sealed partial class StudioWindow
                 SetSyncResult( UiText.ActiveSourceDraftIsInvalidFixItBeforeAligning, manual );
                 return;
             }
-            var map = await GetNavigationMapAsync( ct, () => SetSyncResult( UiText.SyncPreparing, manual ) );
+            var map = await GetNavigationMapAsync( ct, () => SetSyncResult( UiText.SyncPreparing, manual ) ).ConfigureAwait(false);
             ct.ThrowIfCancellationRequested();
             if ( !operation.IsCurrent || ActiveSyncPane != leader || group != ( State.EffectiveSyncGroup & VisibleSyncPanes ) )
                 return;
@@ -496,11 +497,11 @@ public sealed partial class StudioWindow
                 }
                 else
                 {
-                    await RenderLivePdfAsync();
+                    await RenderLivePdfAsync().ConfigureAwait(false);
                 }
             }
 
-            await Task.WhenAll( motions ).WaitAsync( ct );
+            await Task.WhenAll( motions ).WaitAsync( ct ).ConfigureAwait(false);
             if ( ct.IsCancellationRequested || !operation.IsCurrent )
                 return;
             SetSyncResult( messages.Count == 0 ? UiText.SelectedSourcesAlignedPDFLinkageUsesPageAnchors : string.Join( " · ", messages ), manual );

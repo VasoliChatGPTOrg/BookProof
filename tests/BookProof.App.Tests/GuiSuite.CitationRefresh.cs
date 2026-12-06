@@ -130,8 +130,8 @@ internal sealed partial class GuiSuite
             code.Text = "<html><p>";
             Dispatcher.UIThread.RunJobs();
             Execute( studio, "refresh-citations" );
-            Check( buffer.Draft == "<html><p>" && buffer.Error is not null && studio.GlobalStatus.Text == CoreErrorText.Format( CoreErrorText.FixOrDiscardTheInvalidDraftOf, "book.xhtml" ) &&
-                studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == before && Preserved( original, originalBytes ),
+            Check( buffer is { Draft: "<html><p>", Error: not null } && studio.GlobalStatus.Text == CoreErrorText.Format( CoreErrorText.FixOrDiscardTheInvalidDraftOf, "book.xhtml" ) &&
+                   studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == before && Preserved( original, originalBytes ),
                 "An invalid draft was replaced or the refresh ran: " + studio.GlobalStatus.Text );
             studio.CloseTestSession();
         } );

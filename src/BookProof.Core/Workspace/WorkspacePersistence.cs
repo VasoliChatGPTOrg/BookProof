@@ -42,7 +42,7 @@ public sealed partial class WorkspaceState
             view.Editor = active!.FindDocument( selected ) is not null ? view.Editor ?? state.Editor : EditorView.Code;
             state.Editor = view.Editor.Value;
         }
-        state.PdfFocused = saved?.PdfFocused == true && hasPdf && state.ThreeWay && state.Mode == WorkMode.Compare;
+        state.PdfFocused = saved?.PdfFocused == true && hasPdf && state is { ThreeWay: true, Mode: WorkMode.Compare };
         return state;
     }
 

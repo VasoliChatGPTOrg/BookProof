@@ -23,7 +23,7 @@ public sealed partial class StudioWindow
         var book = session.Project.After!;
         var documents = book.Documents.Concat( book.AuxiliaryDocuments ).Select( document => document.Path ).ToHashSet( StringComparer.Ordinal );
         var active = State.ActiveSide == BookSide.Revision ? State.ActivePath : null;
-        if ( await Dialogs.StructureOverviewAsync( this, new( BookStructure.Read( book ), documents, active ) ) is not { } choice || _closed )
+        if ( await Dialogs.StructureOverviewAsync( this, new( BookStructure.Read( book ), documents, active ) ).ConfigureAwait(false) is not { } choice || _closed )
             return;
         if ( choice.Command is { } command )
         {
@@ -36,7 +36,7 @@ public sealed partial class StudioWindow
             return;
         }
 
-        await OpenExplorerLocationAsync( new DocumentLocation( BookSide.Revision, path, node.Problem is null ? node.ElementId : null ) );
+        await OpenExplorerLocationAsync( new DocumentLocation( BookSide.Revision, path, node.Problem is null ? node.ElementId : null ) ).ConfigureAwait(false);
         GlobalStatus.Text = UiText.Format( UiText.StructureOverviewOpened, path );
     }
 
@@ -52,7 +52,7 @@ public sealed partial class StudioWindow
             return;
         }
 
-        if ( await Dialogs.TocLevelAsync( this ) is not { } level )
+        if ( await Dialogs.TocLevelAsync( this ).ConfigureAwait(false) is not { } level )
             return;
         ImmutableArray<string> skipped = [];
         await EditTableOfContentsAsync( current =>
@@ -63,7 +63,7 @@ public sealed partial class StudioWindow
             {
                 Entries = generation.Entries
             };
-        } );
+        } ).ConfigureAwait(false);
         if ( !skipped.IsEmpty )
         {
             GlobalStatus.Text = UiText.Format( UiText.TocHeadingsSkipped, GlobalStatus.Text, string.Join( "; ", skipped ) );
@@ -97,7 +97,7 @@ public sealed partial class StudioWindow
 
         var request = new PageListDialogRequest( current.Entries, PageList.Markers( revision, current.NavigationPath ),
             entries => PageList.Rows( revision, current.NavigationPath, entries ) );
-        if ( await Dialogs.PageListAsync( this, request ) is not { } changed || !ReferenceEquals( session, Session ) )
+        if ( await Dialogs.PageListAsync( this, request ).ConfigureAwait(false) is not { } changed || !ReferenceEquals( session, Session ) )
             return;
         if ( changed.SequenceEqual( current.Entries ) )
         {
@@ -107,7 +107,7 @@ public sealed partial class StudioWindow
 
         try
         {
-            await session.EditPageListAsync( current, changed );
+            await session.EditPageListAsync( current, changed ).ConfigureAwait(false);
         }
         catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
         {
@@ -115,7 +115,7 @@ public sealed partial class StudioWindow
             return;
         }
 
-        await RefreshLiveAsync();
+        await RefreshLiveAsync().ConfigureAwait(false);
         GlobalStatus.Text = UiText.Format( UiText.PageListChanged, changed.Length );
     }
 
@@ -153,7 +153,7 @@ public sealed partial class StudioWindow
 
         var shown = propose?.Invoke( current ) ?? current;
         var request = new TocDialogRequest( shown, entries => TableOfContents.Rows( revision, current, entries ), TableOfContents.Targets( revision, current.NavigationPath ) );
-        var changed = await Dialogs.TableOfContentsAsync( this, request );
+        var changed = await Dialogs.TableOfContentsAsync( this, request ).ConfigureAwait(false);
         if ( changed is null || !ReferenceEquals( session, Session ) )
             return;
         if ( changed.Entries.SequenceEqual( current.Entries ) )
@@ -164,7 +164,7 @@ public sealed partial class StudioWindow
 
         try
         {
-            await session.EditTableOfContentsAsync( changed );
+            await session.EditTableOfContentsAsync( changed ).ConfigureAwait(false);
         }
         catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
         {
@@ -172,7 +172,7 @@ public sealed partial class StudioWindow
             return;
         }
 
-        await RefreshLiveAsync();
+        await RefreshLiveAsync().ConfigureAwait(false);
         GlobalStatus.Text = UiText.TableOfContentsChanged;
     }
 }

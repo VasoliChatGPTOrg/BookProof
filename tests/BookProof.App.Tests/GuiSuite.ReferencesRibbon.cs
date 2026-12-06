@@ -25,7 +25,6 @@ internal sealed partial class GuiSuite
         var studio = OpenBooks( NavigationBook(), NavigationBook() );
         ResizeStudio( studio, 1440 );
         var picker = studio.GetVisualDescendants().OfType<Button>().Single( button => button.Classes.Contains( "studio-layout-picker" ) );
-        string Shown() => picker.GetVisualDescendants().OfType<TextBlock>().Single().Text!;
 
         Execute( studio, "layout-edit" );
         Check( Shown() == UiText.RibbonEditing && AutomationProperties.GetName( picker ) == UiText.RibbonLayoutPreset, "The picker does not name the editing layout: " + Shown() );
@@ -59,6 +58,9 @@ internal sealed partial class GuiSuite
         ResizeStudio( studio, 800 );
         Check( picker.IsEffectivelyVisible && !picker.GetVisualDescendants().OfType<TextBlock>().Single().IsVisible, "A narrow header does not reduce the picker to its icon" );
         studio.CloseTestSession();
+        return;
+
+        string Shown() => picker.GetVisualDescendants().OfType<TextBlock>().Single().Text!;
     } );
 
     private void ContextualCompareTab() => Test( "The Compare tab exists only in the comparison workspace and Start comparison opens it without changing the books",
@@ -73,7 +75,7 @@ internal sealed partial class GuiSuite
         Check( studio.Commands[ "mode-compare" ].Any( control => control.GetVisualAncestors().Contains( view ) ), "View has no Start comparison command" );
 
         Execute( studio, "mode-compare" );
-        Check( compare.IsVisible && studio.State.Mode == WorkMode.Compare && studio.State.RibbonTab == StudioRibbonTab.Compare, "Start comparison did not open the Compare tab" );
+        Check( compare.IsVisible && studio.State is { Mode: WorkMode.Compare, RibbonTab: StudioRibbonTab.Compare }, "Start comparison did not open the Compare tab" );
         SelectRibbonPage( studio, StudioRibbonTab.Home );
         Check( compare.IsVisible, "Compare left the header when another tab was selected" );
 
@@ -94,12 +96,6 @@ internal sealed partial class GuiSuite
         var compare = studio.Ribbon.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, StudioRibbonTab.Compare ) );
         var asked = new List<string>();
 
-        // Every choice is recorded and cancelled until a file is scripted.
-        Task<string?> Cancel( string title, string[] patterns )
-        {
-            asked.Add( title );
-            return Task.FromResult<string?>( null );
-        }
         studio.Files.Pick = Cancel;
         Execute( studio, "mode-compare" );
         Check( asked.SequenceEqual( [ UiText.OpenOriginalBook ] ), "Start comparison did not ask for the original: " + string.Join( ", ", asked ) );
@@ -119,6 +115,14 @@ internal sealed partial class GuiSuite
         Execute( studio, "mode-edit", "mode-compare" );
         Check( asked.Count == 0 && studio.State.Mode == WorkMode.Compare, "A complete project was asked for a source again" );
         studio.CloseTestSession();
+        return;
+
+        // Every choice is recorded and cancelled until a file is scripted.
+        Task<string?> Cancel( string title, string[] patterns )
+        {
+            asked.Add( title );
+            return Task.FromResult<string?>( null );
+        }
     } );
 
     private void PaneEditorModes() => Test( "Each textual pane switches Code, Split and Design from its own header without changing the other pane or its draft",
@@ -126,17 +130,6 @@ internal sealed partial class GuiSuite
     {
         var ( studio, booksPreserved ) = OpenTwoNavigationBooks();
         Execute( studio, "two-way" );
-
-        Avalonia.Controls.Primitives.ToggleButton Mode( BookSide side, EditorView view ) => studio.GetVisualDescendants()
-            .OfType<Avalonia.Controls.Primitives.ToggleButton>()
-            .Single( button => button.Name == $"Studio{side}Mode{view}" );
-        EditorView Shown( BookSide side ) => Enum.GetValues<EditorView>().Single( view => Mode( side, view ).IsChecked == true );
-        void Choose( BookSide side, EditorView view )
-        {
-            Mode( side, view ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            Pump( studio.CommandTask );
-            Settle( studio );
-        }
 
         var revisionBefore = Shown( BookSide.Revision );
         Choose( BookSide.Original, EditorView.Code );
@@ -157,6 +150,20 @@ internal sealed partial class GuiSuite
             "The editing pane shows more than one mode as chosen" );
         Check( booksPreserved(), "Switching a pane mode changed a book" );
         studio.CloseTestSession();
+        return;
+
+        Avalonia.Controls.Primitives.ToggleButton Mode( BookSide side, EditorView view ) => studio.GetVisualDescendants()
+            .OfType<Avalonia.Controls.Primitives.ToggleButton>()
+            .Single( button => button.Name == $"Studio{side}Mode{view}" );
+
+        EditorView Shown( BookSide side ) => Enum.GetValues<EditorView>().Single( view => Mode( side, view ).IsChecked == true );
+
+        void Choose( BookSide side, EditorView view )
+        {
+            Mode( side, view ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            Pump( studio.CommandTask );
+            Settle( studio );
+        }
     } );
 
     private void StatusSegments() => Test( "The status bar shows save state, drafts, issues and validation as separate segments and steps the zoom",
@@ -166,7 +173,6 @@ internal sealed partial class GuiSuite
         var save = Find<TextBlock>( studio, "StudioStatusSaveState" );
         var drafts = Find<Button>( studio, "StudioStatusDrafts" );
         var issues = Find<Button>( studio, "StudioStatusIssues" );
-        string Shown( Button segment ) => ( ( TextBlock ) segment.Content! ).Text!;
 
         Check( save.Text == studio.SaveLabel.Text && Shown( drafts ) == UiText.Format( UiText.StatusDraftCount, 0 ) && Shown( issues ) == UiText.Format( UiText.StatusIssueCount, 0 ),
             "The segments do not start from the saved book: " + save.Text + ", " + Shown( drafts ) + ", " + Shown( issues ) );
@@ -181,16 +187,14 @@ internal sealed partial class GuiSuite
 
         // The editor header reads title, book file, resource and edit state from the left.
         var header = SourceHeader( studio, BookSide.Revision );
-        TextBlock Label( string name ) => header.GetVisualDescendants().OfType<TextBlock>().Single( label => label.Name == "StudioRevisionSource" + name );
         Check( header.GetVisualDescendants().OfType<TextBlock>().First().Text == UiText.CurrentEpubTitle && Label( "Book" ) is { IsVisible: true } bookName && bookName.Text == studio.Session.Project.After!.Name
-            && Label( "File" ).Text == "book.xhtml" && Label( "Role" ).FindAncestorOfType<Border>()!.Classes.Contains( "studio-source-badge" ),
+               && Label( "File" ).Text == "book.xhtml" && Label( "Role" ).FindAncestorOfType<Border>()!.Classes.Contains( "studio-source-badge" ),
             "The editor header does not identify the book, resource and state" );
         var paneCommands = header.GetVisualDescendants().OfType<Button>()
             .Where( button => button.Classes.Contains( "studio-pane-command" ) )
             .Select( button => AutomationProperties.GetName( button ) )
             .ToArray();
         Check( paneCommands.SequenceEqual( [ UiText.RibbonStartComparison, UiText.MaximizeEditor ] ), "The editing header lacks its comparison and maximize commands: " + string.Join( ", ", paneCommands ) );
-        double Left( string name ) => Label( name ).TranslatePoint( default, studio )!.Value.X;
         Check( Left( "Book" ) < Left( "File" ) && Left( "File" ) < Left( "Role" ), "The header identity is out of order" );
 
         var zoom = Find<Slider>( studio, "StudioZoom" );
@@ -205,6 +209,12 @@ internal sealed partial class GuiSuite
         Dispatcher.UIThread.RunJobs();
         Check( zoom.Value < enlarged, "Zoom out did not move the slider back: " + zoom.Value + " after " + enlarged );
         studio.CloseTestSession();
+        return;
+
+        string Shown( Button segment ) => ( ( TextBlock ) segment.Content! ).Text!;
+
+        TextBlock Label( string name ) => header.GetVisualDescendants().OfType<TextBlock>().Single( label => label.Name == "StudioRevisionSource" + name );
+        double Left( string name ) => Label( name ).TranslatePoint( default, studio )!.Value.X;
     } );
 
     private void DockHeaders() => Test( "Side panels carry a header that names the selected panel and pins, configures and hides it",
@@ -212,10 +222,6 @@ internal sealed partial class GuiSuite
     {
         var ( studio, booksPreserved ) = OpenTwoNavigationBooks();
         var dock = studio.ToolDock!;
-        Grid Header( string region ) => Find<Grid>( studio, $"Studio{region}DockHeader" );
-        string Title( string region ) => Header( region ).GetVisualDescendants().OfType<TextBlock>().First().Text!;
-        Control Action( string region, string name ) => Header( region ).GetVisualDescendants().OfType<Control>().Single( action => AutomationProperties.GetName( action ) == name );
-        void Click( Control action ) => action.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
 
         Execute( studio, "focus-book" );
         Check( Title( "Left" ) == UiText.Contents && Title( "Right" ) == UiText.Inspector, $"Headers name {Title( "Left" )} and {Title( "Right" )}" );
@@ -243,6 +249,15 @@ internal sealed partial class GuiSuite
         Check( !reviewed.IsVisible, "The editing workspace still shows review progress" );
         Check( booksPreserved(), "Panel headers changed a book" );
         studio.CloseTestSession();
+        return;
+
+        Grid Header( string region ) => Find<Grid>( studio, $"Studio{region}DockHeader" );
+
+        string Title( string region ) => Header( region ).GetVisualDescendants().OfType<TextBlock>().First().Text!;
+
+        Control Action( string region, string name ) => Header( region ).GetVisualDescendants().OfType<Control>().Single( action => AutomationProperties.GetName( action ) == name );
+
+        void Click( Control action ) => action.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
     } );
 
     private void ApplicationMenuSections() => Test( "The application menu groups its commands in captioned sections beside the recent projects and files",
@@ -289,7 +304,6 @@ internal sealed partial class GuiSuite
     {
         var studio = OpenNavigationRevision();
         SelectRibbonPage( studio, StudioRibbonTab.View );
-        Avalonia.Controls.Primitives.ToggleButton Option( string id ) => studio.Commands[ id ].OfType<Avalonia.Controls.Primitives.ToggleButton>().Single( option => option.Classes.Contains( "studio-ribbon-check" ) );
         string[] options = [ "toggle-page-markers", "show-blocks", "formatting-marks", "whitespace", "show-formatting", "show-ocr-diffs" ];
         Check( options.All( id => Option( id ).GetVisualDescendants().OfType<Border>().Any( box => box.Classes.Contains( "studio-check-box" ) ) ), "A display option has no check box" );
 
@@ -301,23 +315,9 @@ internal sealed partial class GuiSuite
         Execute( studio, "toggle-page-markers" );
         Check( Option( "toggle-page-markers" ).IsChecked == ( studio.State.PageBreaks != PageBreakDisplay.Hidden ), "Page markers show a stale state" );
 
-        // The appearance choices read like drop-down lists: their label and the value in use.
-        string Shown( string label ) => studio.Ribbon.GetVisualDescendants().OfType<Button>()
-            .Single( trigger => trigger.Classes.Contains( "studio-choice-trigger" ) && AutomationProperties.GetName( trigger ) == label )
-            .GetVisualDescendants().OfType<Border>().Single( value => value.Classes.Contains( "studio-choice-value" ) )
-            .GetVisualDescendants().OfType<TextBlock>().Single().Text!;
         Check( Shown( UiText.ApplicationTheme ) == UiText.Caption( StudioAppearance.Current ), "The application theme choice does not show the theme in use: " + Shown( UiText.ApplicationTheme ) );
         // The theme gallery draws each theme as a small workspace and marks exactly the one in use; choosing another moves the mark.
         var themes = studio.Ribbon.GetVisualDescendants().OfType<Button>().Single( trigger => trigger.Classes.Contains( "studio-choice-trigger" ) && AutomationProperties.GetName( trigger ) == UiText.ApplicationTheme );
-        Button[] Tiles() => [ .. ( ( Control ) ( ( Flyout ) themes.Flyout! ).Content! ).GetLogicalDescendants().OfType<Button>().Where( tile => tile.Classes.Contains( "studio-theme-tile" ) ) ];
-        string[] Marked()
-        {
-            ( ( Flyout ) themes.Flyout! ).ShowAt( themes );
-            Dispatcher.UIThread.RunJobs();
-            string[] marked = [ .. Tiles().Where( tile => tile.Classes.Contains( "selected" ) && tile.GetLogicalDescendants().OfType<Border>().Single( mark => mark.Classes.Contains( "studio-gallery-check" ) ).IsVisible ).Select( tile => ( string ) tile.Tag! ) ];
-            ( ( Flyout ) themes.Flyout! ).Hide();
-            return marked;
-        }
         var before = StudioAppearance.Current;
         Check( Tiles().Length == StudioThemes.Choices.Length && Tiles().All( tile => tile.GetLogicalDescendants().OfType<Border>().Any( part => part.Classes.Contains( "studio-theme-miniature" ) ) ),
             "A theme has no miniature" );
@@ -331,6 +331,26 @@ internal sealed partial class GuiSuite
         Check( Shown( UiText.RibbonReadingStyle ) != reading && Shown( UiText.RibbonReadingStyle ).Length > 0, "The reading style choice kept its previous value" );
         Execute( studio, "reading-book" );
         studio.CloseTestSession();
+        return;
+
+        Avalonia.Controls.Primitives.ToggleButton Option( string id ) => studio.Commands[ id ].OfType<Avalonia.Controls.Primitives.ToggleButton>().Single( option => option.Classes.Contains( "studio-ribbon-check" ) );
+
+        // The appearance choices read like drop-down lists: their label and the value in use.
+        string Shown( string label ) => studio.Ribbon.GetVisualDescendants().OfType<Button>()
+            .Single( trigger => trigger.Classes.Contains( "studio-choice-trigger" ) && AutomationProperties.GetName( trigger ) == label )
+            .GetVisualDescendants().OfType<Border>().Single( value => value.Classes.Contains( "studio-choice-value" ) )
+            .GetVisualDescendants().OfType<TextBlock>().Single().Text!;
+
+        Button[] Tiles() => [ .. ( ( Control ) ( ( Flyout ) themes.Flyout! ).Content! ).GetLogicalDescendants().OfType<Button>().Where( tile => tile.Classes.Contains( "studio-theme-tile" ) ) ];
+
+        string[] Marked()
+        {
+            ( ( Flyout ) themes.Flyout! ).ShowAt( themes );
+            Dispatcher.UIThread.RunJobs();
+            string[] marked = [ .. Tiles().Where( tile => tile.Classes.Contains( "selected" ) && tile.GetLogicalDescendants().OfType<Border>().Single( mark => mark.Classes.Contains( "studio-gallery-check" ) ).IsVisible ).Select( tile => ( string ) tile.Tag! ) ];
+            ( ( Flyout ) themes.Flyout! ).Hide();
+            return marked;
+        }
     } );
 
     private void WorkspaceFocus()
@@ -341,7 +361,6 @@ internal sealed partial class GuiSuite
             var ( studio, booksPreserved ) = OpenTwoNavigationBooks();
             Execute( studio, "layout-edit" );
             var body = studio.Body;
-            double[] Widths() => [ .. body.ColumnDefinitions.Select( column => column.Width.Value ) ];
             var before = Widths();
             var tabs = studio.State.OpenDocuments.ToDictionary( entry => entry.Key, entry => entry.Value.ToArray() );
             var layout = studio.State.ToolLayout;
@@ -355,6 +374,8 @@ internal sealed partial class GuiSuite
             Check( studio.State.OpenDocuments.All( entry => entry.Value.SequenceEqual( tabs[ entry.Key ] ) ), "Maximize closed or reordered a document tab" );
             Check( booksPreserved(), "Maximize changed a book" );
             studio.CloseTestSession();
+            return;
+            double[] Widths() => [ .. body.ColumnDefinitions.Select( column => column.Width.Value ) ];
         } );
 
         Test( "Next and previous note move across the book's note references in reading order and report the ends",
@@ -368,7 +389,6 @@ internal sealed partial class GuiSuite
             var studio = OpenRevision( book );
             var baseline = Snapshot( studio.Session.Project.After! );
             var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "One", 0 );
-            string? At() => studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position?.ElementId;
 
             Execute( studio, "next-note" );
             Check( At() == "r1", "Next note did not reach the first reference: " + At() );
@@ -379,6 +399,9 @@ internal sealed partial class GuiSuite
             Execute( studio, "previous-note" );
             Check( At() == "r1", "Previous note did not return to the first reference: " + At() );
             Check( Preserved( studio.Session.Project.After!, baseline ) && code.Text.Contains( "First note", StringComparison.Ordinal ), "Note navigation changed the book" );
+            return;
+
+            string? At() => studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position?.ElementId;
         } );
 
         Test( "A collapsed ribbon group shows its whole caption",

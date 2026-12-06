@@ -7,7 +7,7 @@ public sealed partial class StudioWindow
     private sealed record ContentDialogContext( ContentSelection Selection, long Version, ValidationProfile Profile );
 
     private bool ContentUsesCode => State.Editor == EditorView.Code ||
-        State.Editor == EditorView.Split && State.ActivePath is { } path && State.ViewFor( State.ActiveSide, path ).ActiveSubview == EditorView.Code;
+        State is { Editor: EditorView.Split, ActivePath: { } path } && State.ViewFor( State.ActiveSide, path ).ActiveSubview == EditorView.Code;
 
     private StackPanel ContentCommandControls( IEnumerable<string> ids ) => Row( ids
         .Select( id =>
@@ -205,7 +205,7 @@ public sealed partial class StudioWindow
         if ( CommandRefused( command ) )
             return;
         var context = new ContentDialogContext( CaptureContentSelection(), Session.ChangeVersion, Session.Project.Profile );
-        await edit( context, work );
+        await edit( context, work ).ConfigureAwait(false);
     } );
 
     /// <summary>Confirms and commits a removal at the content selection; <paramref name="describe"/> may replace the message with a preview of the target.</summary>
@@ -219,11 +219,11 @@ public sealed partial class StudioWindow
         Func<ContentSelection, LatestOperation.Ticket, Task<string>>? describe = null ) => RunContentDialogAsync( command,
             async ( context, work ) =>
     {
-        var detail = describe is null ? message : await describe( context.Selection, work );
+        var detail = describe is null ? message : await describe( context.Selection, work ).ConfigureAwait(false);
         if ( !work.IsCurrent )
             return;
         var dialog = new ConfirmationDialog( name, "studio-confirm-changes-dialog", title, detail, ( title, ConfirmationChoice.Discard ) );
-        if ( await dialog.ShowDialog<ConfirmationChoice>( this ) != ConfirmationChoice.Discard )
+        if ( await dialog.ShowDialog<ConfirmationChoice>( this ).ConfigureAwait(false) != ConfirmationChoice.Discard )
             return;
         if ( !work.IsCurrent || !CurrentContentDialog( context ) )
         {
@@ -231,8 +231,8 @@ public sealed partial class StudioWindow
             return;
         }
         var input = context.Selection;
-        var change = await remove( input.Source.Buffer, input.Range.Anchor, input.Range.Active, work.Token );
-        await ShowContentTransactionAsync( input, change, status );
+        var change = await remove( input.Source.Buffer, input.Range.Anchor, input.Range.Active, work.Token ).ConfigureAwait(false);
+        await ShowContentTransactionAsync( input, change, status ).ConfigureAwait(false);
     } );
 
     private bool CurrentContentDialog( ContentDialogContext context ) => CurrentContentSelection( context.Selection ) && context.Version == Session.ChangeVersion;
@@ -249,7 +249,7 @@ public sealed partial class StudioWindow
         SourceStructureResult result;
         try
         {
-            result = await Task.Run( () => transform( input.Source.Text, input.Range.Anchor, input.Range.Active, work.Token ), work.Token );
+            result = await Task.Run( () => transform( input.Source.Text, input.Range.Anchor, input.Range.Active, work.Token ), work.Token ).ConfigureAwait(false);
         }
         catch ( OperationCanceledException ) when ( work.Token.IsCancellationRequested )
         {
@@ -263,7 +263,7 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.ContentSelectionUnchanged;
             return true;
         }
-        if ( !await ApplyContentResultAsync( input, result ) )
+        if ( !await ApplyContentResultAsync( input, result ).ConfigureAwait(false) )
             return false;
         GlobalStatus.Text = status;
         UpdateDocumentStatus();
@@ -286,7 +286,7 @@ public sealed partial class StudioWindow
                 return false;
             Session.UpdateDraft( buffer, result.Text );
             RestoreContentResultSelection( input, result );
-            await RefreshLiveAsync( false );
+            await RefreshLiveAsync( false ).ConfigureAwait(false);
         }
         return true;
     }
@@ -320,7 +320,7 @@ public sealed partial class StudioWindow
         {
             SetContentSelection( buffer, result );
         }
-        await RefreshLiveAsync( false );
+        await RefreshLiveAsync( false ).ConfigureAwait(false);
         if ( ContentUsesCode && Views[ buffer.Side ].Editors.TryGetValue( buffer.Path, out var code ) && State.ActiveSide == buffer.Side && State.ActivePath == buffer.Path )
         {
             new SourceSelection( result.Anchor, result.Active ).Restore( code, true );

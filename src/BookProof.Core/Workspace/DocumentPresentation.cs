@@ -63,7 +63,6 @@ public sealed class DocumentPresentation
 
     public static DocumentPresentation Normalize( DocumentPresentation? value )
     {
-        static double Number( double? value, double min, double max, double fallback ) => value is { } n && double.IsFinite( n ) ? Math.Clamp( n, min, max ) : fallback;
         var width = Number( value?.Width, MinimumDimension, MaximumWidth, DefaultWidth );
         var height = Number( value?.Height, MinimumDimension, MaximumHeight, DefaultHeight );
         return new()
@@ -78,5 +77,6 @@ public sealed class DocumentPresentation
             Left = Number( value?.Left, 0, width * MaximumMarginFraction, DefaultMargin ),
             Right = Number( value?.Right, 0, width * MaximumMarginFraction, DefaultMargin )
         };
+        static double Number( double? value, double min, double max, double fallback ) => value is { } n && double.IsFinite( n ) ? Math.Clamp( n, min, max ) : fallback;
     }
 }

@@ -37,6 +37,7 @@ internal sealed class ProofingSettingsDialog : StudioDialog
                     StudioControls.WrappedText( UiText.ProofingProviderAvailability )
                 }
             } );
+        return;
 
         CheckBox Check( string name, string label, bool value ) => Register( name, new CheckBox
         {

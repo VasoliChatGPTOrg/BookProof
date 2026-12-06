@@ -59,16 +59,6 @@ internal sealed partial class GuiSuite
         } )
         {
             Directory.CreateDirectory( directory );
-            string Prepared( string name )
-            {
-                var path = Path.Combine( directory, name );
-                File.Delete( path );
-                if ( content is not null )
-                {
-                    File.WriteAllText( path, content );
-                }
-                return path;
-            }
 
             var personal = new PersonalProofingDictionary( Prepared( "proofing-dictionary.json" ) );
             var refreshed = personal.RefreshAsync( CancellationToken.None );
@@ -80,6 +70,18 @@ internal sealed partial class GuiSuite
             Check( new StudioAppearance( Prepared( "appearance.json" ) ).Saved == AppearancePreference.System, $"The appearance read a {state} file." );
             Check( new InterfaceLanguageSetting( Prepared( "interface-language.json" ) ).Saved == InterfaceLanguage.System,
                 $"The interface language read a {state} file." );
+            continue;
+
+            string Prepared( string name )
+            {
+                var path = Path.Combine( directory, name );
+                File.Delete( path );
+                if ( content is not null )
+                {
+                    File.WriteAllText( path, content );
+                }
+                return path;
+            }
         }
     }
 }

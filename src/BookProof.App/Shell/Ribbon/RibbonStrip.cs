@@ -136,16 +136,17 @@ internal sealed class RibbonGroup : Border
             return _collapsedCaptionWidth;
         var caption = _shortLabel.Text ?? "";
         var probe = StudioControls.Text( caption );
+
+        var longestWord = caption.Split( ' ', StringSplitOptions.RemoveEmptyEntries ).Select( Measured ).DefaultIfEmpty( 0 ).Max();
+        var whole = Measured( caption );
+        return _collapsedCaptionWidth = Math.Ceiling( Math.Max( longestWord, whole / CollapsedCaptionLines ) + CollapsedCaptionInset );
+
         double Measured( string text )
         {
             probe.Text = text;
             probe.Measure( Avalonia.Size.Infinity );
             return probe.DesiredSize.Width;
         }
-
-        var longestWord = caption.Split( ' ', StringSplitOptions.RemoveEmptyEntries ).Select( Measured ).DefaultIfEmpty( 0 ).Max();
-        var whole = Measured( caption );
-        return _collapsedCaptionWidth = Math.Ceiling( Math.Max( longestWord, whole / CollapsedCaptionLines ) + CollapsedCaptionInset );
     }
 
     private double MeasureCommands()

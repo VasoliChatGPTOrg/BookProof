@@ -18,7 +18,7 @@ internal sealed class HtmlRulesDialog : OrderedRulesDialog<HtmlTransformRule, Ht
     private readonly TextBox _selector, _operation;
 
     internal HtmlRulesDialog( HtmlRulesRequest request )
-        : base( request.Rules.Rules, request.Documents, async ( rules, ct ) => HtmlTransformSelection.All( await request.Preview( new( rules ), ct ) ) )
+        : base( request.Rules.Rules, request.Documents, async ( rules, ct ) => HtmlTransformSelection.All( await request.Preview( new( rules ), ct ).ConfigureAwait(false) ) )
     {
         _selector = SourceField( "HtmlRuleSelector", UiText.HtmlRuleSelector );
         _operation = SourceField( "HtmlRuleOperation", UiText.HtmlRuleOperation );

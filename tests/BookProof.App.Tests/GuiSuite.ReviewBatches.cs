@@ -29,7 +29,7 @@ internal sealed partial class GuiSuite
             studio.DialogAnswers.ReviewBatch = request =>
             {
                 var preview = request.Preview;
-                Check( preview.Scope == ReviewBatchScope.WholeBook && preview.Targets.Length == 2 && preview.ExcludedChanges == 0 );
+                Check( preview is { Scope: ReviewBatchScope.WholeBook, Targets.Length: 2, ExcludedChanges: 0 } );
                 Check( preview.Files.Select( file => file.File?.Path ).ToHashSet().SetEquals( [ "book.xhtml", "second.xhtml" ] ) );
                 return Task.FromResult( true );
             };
@@ -51,7 +51,7 @@ internal sealed partial class GuiSuite
             var revisionBytes = Snapshot( revision );
             studio.DialogAnswers.ReviewBatch = request =>
             {
-                Check( request.Preview.Scope == ReviewBatchScope.SelectedFile && request.Preview.File?.Path == "book.xhtml", "The selected-file preview named another scope" );
+                Check( request.Preview is { Scope: ReviewBatchScope.SelectedFile, File.Path: "book.xhtml" }, "The selected-file preview named another scope" );
                 return Task.FromResult( true );
             };
             Execute( studio, "accept-file" );

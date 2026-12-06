@@ -52,7 +52,7 @@ public partial class App : Application
                 try
                 {
                     window.StartupTask = window.LoadDemoLiveAsync();
-                    await window.StartupTask;
+                    await window.StartupTask.ConfigureAwait(false);
                 }
                 catch ( Exception ex )
                 {

@@ -6,7 +6,7 @@ public static partial class SourceParagraphKeys
     {
         SourceStructure.CheckRange( source, blockStart, blockStart, ct );
         var elements = SourceXml.Read( source, ct ).ToArray();
-        var block = elements.FirstOrDefault( item => item.Start == blockStart && item.InBody && item.Namespace == XmlNamespaces.Xhtml );
+        var block = elements.FirstOrDefault( item => item.Start == blockStart && item is { InBody: true, Namespace: XmlNamespaces.Xhtml } );
         if ( block is null || block.Local is not ( HtmlTags.Paragraph or HtmlTags.ListItem ) || block.Empty )
         {
             throw new InvalidDataException( ErrorText.DesignParagraphMergeUnavailable );
@@ -44,10 +44,10 @@ public static partial class SourceParagraphKeys
     internal static bool CompatibleMerge( IReadOnlyList<SourceElement> elements, SourceElement parent, SourceElement left, SourceElement right ) =>
         left.Namespace == XmlNamespaces.Xhtml && left.Namespace == right.Namespace && left.Local == right.Local && !left.Empty && !right.Empty &&
         !left.IsSemanticReference && !right.IsSemanticReference && !left.IsNote && !right.IsNote &&
-        ( left.Local != HtmlTags.ListItem || parent.Namespace == XmlNamespaces.Xhtml && parent.Local is HtmlTags.OrderedList or HtmlTags.UnorderedList ) &&
+        ( left.Local != HtmlTags.ListItem || parent is { Namespace: XmlNamespaces.Xhtml, Local: HtmlTags.OrderedList or HtmlTags.UnorderedList } ) &&
         right.Attributes.Where( attribute => !IsIdentity( attribute ) ).All( attribute => left.Attribute( attribute.Local, attribute.Namespace ) == attribute.Value ) &&
         ( left.Local != HtmlTags.ListItem || !elements.Any( item => left.Start < item.Start && item.Start < right.End &&
-            item.Namespace == XmlNamespaces.Xhtml && item.Local is HtmlTags.OrderedList or HtmlTags.UnorderedList ) );
+                                                                    item is { Namespace: XmlNamespaces.Xhtml, Local: HtmlTags.OrderedList or HtmlTags.UnorderedList } ) );
 
     private static bool XmlSpaces( ReadOnlySpan<char> text )
     {
@@ -60,7 +60,7 @@ public static partial class SourceParagraphKeys
     }
 
     private static bool IsIdentity( SourceAttribute attribute ) =>
-        attribute.Local == MarkupAttributes.Id && attribute.Namespace is "" or XmlNamespaces.Xml;
+        attribute is { Local: MarkupAttributes.Id, Namespace: "" or XmlNamespaces.Xml };
 
     /// <summary>An empty span carrying a block's IDs, so links to the block keep working after it joins another; empty without IDs.</summary>
     internal static string IdentityAnchor( string source, SourceElement block )

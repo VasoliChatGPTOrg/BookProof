@@ -127,7 +127,7 @@ public sealed partial class StudioWindow
     /// Issue #443 (engine-not-applied status, no fake effect) and #442 (tooltips): a command whose setting the print does not
     /// apply yet says so beside its name, and beside its state where it shows one; null for any other command.
     /// </summary>
-    private string? PrintSettingTip( PrintRibbonCommand command, bool? state = null )
+    private static string? PrintSettingTip( PrintRibbonCommand command, bool? state = null )
     {
         if ( command.Waiting is not null || command.Binding.Setting is not { } definition || PrintSettingText.Effect( definition ) is not { } effect )
             return null;
@@ -272,9 +272,9 @@ public sealed partial class StudioWindow
     private async Task ExportPrintProfileAsync()
     {
         var profile = PrintSettings.Profile;
-        if ( await SaveLivePathAsync( FilePatterns.PrintProfileFileName( profile.Name ), FilePatterns.PrintProfilePattern ) is not { } path || _closed )
+        if ( await SaveLivePathAsync( FilePatterns.PrintProfileFileName( profile.Name ), FilePatterns.PrintProfilePattern ).ConfigureAwait(false) is not { } path || _closed )
             return;
-        await Storage.WritePrintProfileAsync( profile, path, ProtectedFileInputs() );
+        await Storage.WritePrintProfileAsync( profile, path, ProtectedFileInputs() ).ConfigureAwait(false);
         GlobalStatus.Text = UiText.Format( UiText.PrintProfileExported, profile.Name, Path.GetFileName( path ) );
     }
 
@@ -295,11 +295,11 @@ public sealed partial class StudioWindow
     /// <summary>Reads a profile file into the project. A file that is not a usable profile changes nothing and is explained.</summary>
     internal async Task ImportPrintProfileAsync()
     {
-        if ( await PickLiveAsync( UiText.PrintProfileImport, [ FilePatterns.PrintProfilePattern ] ) is not { } path || _closed )
+        if ( await PickLiveAsync( UiText.PrintProfileImport, [ FilePatterns.PrintProfilePattern ] ).ConfigureAwait(false) is not { } path || _closed )
             return;
         try
         {
-            var bytes = await Storage.ReadResourceAsync( path, CancellationToken.None );
+            var bytes = await Storage.ReadResourceAsync( path, CancellationToken.None ).ConfigureAwait(false);
             if ( _closed )
                 return;
             var profile = PrintProfileFile.Parse( System.Text.Encoding.UTF8.GetString( bytes.AsSpan() ) );

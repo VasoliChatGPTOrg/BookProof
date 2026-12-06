@@ -73,8 +73,6 @@ internal sealed partial class GuiSuite
         ScriptedZoteroWeb.Requests.Clear();
         var studio = OpenRevision( Sample( "revision.epub" ) );
         var statuses = new List<string>();
-        void Status() => statuses.Add( studio.GlobalStatus.Text ?? "" );
-        string? StoredKey() => ScriptedZoteroWeb.Credentials.Read( ZoteroWebConnection.CredentialName );
         try
         {
             var initial = Snapshot( studio.Session.Project.After! );
@@ -97,8 +95,8 @@ internal sealed partial class GuiSuite
             var key = Find<TextBox>( dialog, "ZoteroWebKey" );
             var connect = Find<Button>( dialog, "ZoteroWebConnect" );
             var status = Find<TextBlock>( dialog, "ZoteroWebStatus" );
-            Check( key.PasswordChar != default && !connect.IsEnabled && connect.IsDefault && Find<TextBlock>( dialog, "ZoteroWebStorage" ).Text == UiText.ZoteroWebSessionOnlyNote
-                && AutomationProperties.GetName( key ) == UiText.ZoteroWebKeyLabel && ShellActions( dialog ).Buttons.Last() == connect && ShellActions( dialog ).Buttons.First().IsCancel,
+            Check( key.PasswordChar != default && connect is { IsEnabled: false, IsDefault: true } && Find<TextBlock>( dialog, "ZoteroWebStorage" ).Text == UiText.ZoteroWebSessionOnlyNote
+                   && AutomationProperties.GetName( key ) == UiText.ZoteroWebKeyLabel && ShellActions( dialog ).Buttons.Last() == connect && ShellActions( dialog ).Buttons.First().IsCancel,
                 "The key field, its storage note or the dialog's keyboard actions are wrong" );
             key.Text = "not a key!";
             Dispatcher.UIThread.RunJobs();
@@ -212,5 +210,10 @@ internal sealed partial class GuiSuite
             ScriptedZotero.State = ReferenceProviderStatus.NotRunning;
             studio.CloseTestSession();
         }
+
+        return;
+
+        void Status() => statuses.Add( studio.GlobalStatus.Text ?? "" );
+        string? StoredKey() => ScriptedZoteroWeb.Credentials.Read( ZoteroWebConnection.CredentialName );
     } );
 }

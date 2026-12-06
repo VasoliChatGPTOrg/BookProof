@@ -23,6 +23,7 @@ internal sealed class ScopedLigaturesDialog : StudioDialog
         choices.SelectionChanged += ( _, _ ) => apply.IsEnabled = choices.SelectedItems!.Count > 0;
         Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( scope ),
             StudioControls.Text( UiText.Format( UiText.TypographyProposedCount, findings.Length ) ) ], apply, choices );
+        return;
 
         SourceFileTransformation[] Selected() => choices.SelectedItems!.OfType<ViewChoice<Occurrence>>()
             .GroupBy( row => row.Value.Path, StringComparer.Ordinal )

@@ -30,9 +30,9 @@ public sealed partial class StudioWindow
         var message = UiText.Format( UiText.ProofingReplaceConfirmation, finding.Path, finding.Range.Offset, suggestion.Before, suggestion.After );
         var dialog = new ConfirmationDialog( "StudioReplaceProofingSuggestion", "studio-confirm-changes-dialog", UiText.RibbonReplaceProofingSuggestion,
             message, ( UiText.Apply, ConfirmationChoice.Discard ) );
-        if ( await dialog.ShowDialog<ConfirmationChoice>( this ) != ConfirmationChoice.Discard )
+        if ( await dialog.ShowDialog<ConfirmationChoice>( this ).ConfigureAwait(false) != ConfirmationChoice.Discard )
             return;
-        await ApplyConfirmedProofingReplacementsAsync( work, queue, [ chosen ], finding );
+        await ApplyConfirmedProofingReplacementsAsync( work, queue, [ chosen ], finding ).ConfigureAwait(false);
     } );
 
     private Task ReplaceMatchingProofingIssuesAsync() => _sourceEdits.RunAsync( async work =>
@@ -45,7 +45,8 @@ public sealed partial class StudioWindow
             .Where( Matches )
             .Select( finding => finding.WithReplacement( OfferedAs( finding )! ) )
             .ToArray();
-        await ApplyChosenProofingReplacementsAsync( work, queue, choices, active );
+        await ApplyChosenProofingReplacementsAsync( work, queue, choices, active ).ConfigureAwait(false);
+        return;
 
         // A matching finding offers the replacement chosen for the active one, in its own casing, and then applies it.
         bool Matches( ProofingDiagnostic finding ) => finding.Category == active.Category && finding.OcrArtifact == active.OcrArtifact &&
@@ -66,7 +67,7 @@ public sealed partial class StudioWindow
     {
         if ( CommandRefused( "replace-listed-proof" ) || CurrentProofingQueue is not { } queue )
             return;
-        await ApplyChosenProofingReplacementsAsync( work, queue, ListedProofingReplacements(), null, UiText.RibbonAcceptListedSuggestions );
+        await ApplyChosenProofingReplacementsAsync( work, queue, ListedProofingReplacements(), null, UiText.RibbonAcceptListedSuggestions ).ConfigureAwait(false);
     } );
 
     // The dialog names the checked scope and lists every suggestion it would apply, all chosen at first, so accepting
@@ -75,9 +76,9 @@ public sealed partial class StudioWindow
         ProofingDiagnostic? startedFrom, string? title = null )
     {
         var dialog = new ProofingReplacementSelectionDialog( queue.Request.Label, choices, title );
-        if ( await dialog.ShowDialog<ProofingDiagnostic[]?>( this ) is not { Length: > 0 } selected )
+        if ( await dialog.ShowDialog<ProofingDiagnostic[]?>( this ).ConfigureAwait(false) is not { Length: > 0 } selected )
             return;
-        await ApplyConfirmedProofingReplacementsAsync( work, queue, selected, startedFrom );
+        await ApplyConfirmedProofingReplacementsAsync( work, queue, selected, startedFrom ).ConfigureAwait(false);
     }
 
     /// <summary>Applies confirmed replacements unless the queue, or the finding the command started from, changed while a dialog was open.</summary>
@@ -89,7 +90,7 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.ProofingQueueRequiresCheck;
             return;
         }
-        await ApplyProofingReplacementsAsync( queue, findings, work.Token );
+        await ApplyProofingReplacementsAsync( queue, findings, work.Token ).ConfigureAwait(false);
     }
 
     /// <summary>The queue, the active finding and that finding with the replacement chosen for it.</summary>
@@ -101,10 +102,10 @@ public sealed partial class StudioWindow
     {
         var request = queue.Request;
         var sources = request.Sources.ToDictionary( item => item.Path, item => item.Text, StringComparer.Ordinal );
-        var files = await Task.Run( () => ProofingRun.PrepareReplacements( sources, findings, ct ), ct );
+        var files = await Task.Run( () => ProofingRun.PrepareReplacements( sources, findings, ct ), ct ).ConfigureAwait(false);
         if ( files.IsEmpty || !ReferenceEquals( queue, CurrentProofingQueue ) )
             return;
-        await request.Session.ApplySourceTransformationsAsync( files, ct );
+        await request.Session.ApplySourceTransformationsAsync( files, ct ).ConfigureAwait(false);
         if ( _closed || !ReferenceEquals( request.Session, Session ) || Session.Project.After is not { } book )
             return;
 
@@ -120,11 +121,11 @@ public sealed partial class StudioWindow
         var replacedSources = updated.Sources.Where( source => byPath.ContainsKey( source.Path ) ).ToArray();
         var providers = new ProofingProviders( queue.Providers?.Lexicons );
         var recounted = await Task.Run( () => replacedSources
-            .SelectMany( source =>
-            source.Included( ProofingRun.Inspect( source.Path, source.Text, source.Anchor, source.Active, language, queue.Settings, providers, ct ), finding => finding.Range ) )
-            .Concat( remaining )
-            .ToLookup( finding => finding.Path, StringComparer.Ordinal ),
-            ct );
+                .SelectMany( source =>
+                    source.Included( ProofingRun.Inspect( source.Path, source.Text, source.Anchor, source.Active, language, queue.Settings, providers, ct ), finding => finding.Range ) )
+                .Concat( remaining )
+                .ToLookup( finding => finding.Path, StringComparer.Ordinal ),
+            ct ).ConfigureAwait(false);
         if ( CurrentProofingQueueRequest( updated ) )
         {
             // The accepted findings, and those resolved before, stay listed at their ranges in the corrected text.
@@ -136,9 +137,11 @@ public sealed partial class StudioWindow
                 } ) ];
             SetProofingResults( updated, queue.Settings, updated.Sources.SelectMany( source => recounted[ source.Path ] ).ToArray(), providers: queue.Providers,
                 resolved: resolved );
-            await RefreshLiveAsync( false );
+            await RefreshLiveAsync( false ).ConfigureAwait(false);
             GlobalStatus.Text = UiText.Format( UiText.ProofingReplacementsApplied, findings.Count );
         }
+
+        return;
 
         static ProofingDiagnostic MapRange( ProofingDiagnostic finding, SourceFileTransformation? change )
         {

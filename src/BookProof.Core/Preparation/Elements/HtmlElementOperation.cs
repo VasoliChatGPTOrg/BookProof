@@ -127,5 +127,5 @@ public static partial class HtmlElementOperations
     private static string? Tail( string text, string word ) => text.StartsWith( word, StringComparison.OrdinalIgnoreCase ) ? text[ word.Length .. ].Trim() : null;
 
     /// <summary>A value without the pair of quotes around it, if it has one.</summary>
-    private static string Unquoted( string value ) => value.Length >= 2 && value[ 0 ] is '"' or '\'' && value[ ^ 1 ] == value[ 0 ] ? value[ 1 .. ^ 1 ] : value;
+    private static string Unquoted( string value ) => value is ['"' or '\'', _, ..] && value[ ^ 1 ] == value[ 0 ] ? value[ 1 .. ^ 1 ] : value;
 }

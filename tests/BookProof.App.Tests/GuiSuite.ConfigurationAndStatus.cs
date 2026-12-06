@@ -22,15 +22,6 @@ internal sealed partial class GuiSuite
                 Check( Avalonia.Automation.AutomationProperties.GetLiveSetting( status ) == Avalonia.Automation.AutomationLiveSetting.Off, status.Name + " announces every update" );
             }
 
-            void SettleAnnouncer()
-            {
-                var until = DateTime.UtcNow + StatusAnnouncer.QuietPeriod * 2;
-                while ( DateTime.UtcNow < until )
-                {
-                    Dispatcher.UIThread.RunJobs();
-                    Thread.Sleep( 5 );
-                }
-            }
             SettleAnnouncer();
             var settled = announcer.SpokenCount;
             for ( var step = 0; step < 5; step ++ )
@@ -61,6 +52,17 @@ internal sealed partial class GuiSuite
             Execute( studio, "view-split", "view-code" );
             SettleAnnouncer();
             Check( announcer.SpokenCount == saved, "An unchanged save state was announced again" );
+            return;
+
+            void SettleAnnouncer()
+            {
+                var until = DateTime.UtcNow + StatusAnnouncer.QuietPeriod * 2;
+                while ( DateTime.UtcNow < until )
+                {
+                    Dispatcher.UIThread.RunJobs();
+                    Thread.Sleep( 5 );
+                }
+            }
         } );
         Test( "Embedded settings work without an external JSON file and create independent workspaces",
             () =>
@@ -112,7 +114,7 @@ internal sealed partial class GuiSuite
             var analysis = new ReviewAnalysis();
             using var runtime = ScriptedRuntime( analysis, TempDirectory );
             var studio = Track( new StudioWindow( runtime ) );
-            Check( studio.Width == 1250 && studio.MinWidth == 480 && studio.Options.Timing.FindMilliseconds == 25 && studio.Options.Pdf.CachedPages == 1 );
+            Check( studio is { Width: 1250, MinWidth: 480, Options: { Timing.FindMilliseconds: 25, Pdf.CachedPages: 1 } } );
             Check( ReferenceEquals( runtime.Analysis, analysis ) && ReferenceEquals( studio.PdfRenderer, runtime.Pdf ) );
             studio.Show();
             studio.CloseTestSession();

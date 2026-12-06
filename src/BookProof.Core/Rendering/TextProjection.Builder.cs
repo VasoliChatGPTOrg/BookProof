@@ -123,7 +123,7 @@ public sealed partial class TextProjection
             cancellationToken.ThrowIfCancellationRequested();
             switch ( node )
             {
-                case IText text when text.Data.Length > 0:
+                case IText { Data.Length: > 0 } text:
                     _segments.Add( new TextSegment( text, Document, _text.Length, text.Data.Length, inherited ) );
                     _text.Append( text.Data );
                     break;

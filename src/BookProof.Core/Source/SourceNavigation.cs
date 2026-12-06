@@ -137,14 +137,14 @@ public static class SourceNavigation
             throw new InvalidDataException( ErrorText.Format( ErrorText.ReferenceTargetIsNotAResourceInThisLoaded, path ) );
         }
 
-        var fragment = parts.Length == 2 && parts[ 1 ].Length > 0 ? Uri.UnescapeDataString( parts[ 1 ] ) : null;
+        var fragment = parts is [_, { Length: > 0 } ] ? Uri.UnescapeDataString( parts[ 1 ] ) : null;
         return new( path, fragment );
     }
 
     public static string Relative( string from, string to )
     {
-        static Uri Resource( string path ) => new( EpubFormat.DocumentBase + string.Join( '/', path.Split( '/' ).Select( Uri.EscapeDataString ) ) );
         return Resource( from ).MakeRelativeUri( Resource( to ) ).ToString();
+        static Uri Resource( string path ) => new( EpubFormat.DocumentBase + string.Join( '/', path.Split( '/' ).Select( Uri.EscapeDataString ) ) );
     }
 
     public static SourceSpan FindId( string source, string id, bool html = false, CancellationToken ct = default )

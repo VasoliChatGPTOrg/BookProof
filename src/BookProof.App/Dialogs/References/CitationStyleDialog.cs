@@ -209,7 +209,7 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
         CslRendering rendering;
         try
         {
-            rendering = await Task.Run( () => _render( choice, ticket.Token ), ticket.Token );
+            rendering = await Task.Run( () => _render( choice, ticket.Token ), ticket.Token ).ConfigureAwait(false);
         }
         catch ( InvalidDataException error )
         {
@@ -257,8 +257,8 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
         CitationStyleOption? imported;
         try
         {
-            imported = await _readStyleFile( this, ticket.Token ) is { } bytes
-                ? await Task.Run( () => CitationStyleCatalog.Import( bytes.AsMemory(), ticket.Token ), ticket.Token )
+            imported = await _readStyleFile( this, ticket.Token ).ConfigureAwait(false) is { } bytes
+                ? await Task.Run( () => CitationStyleCatalog.Import( bytes.AsMemory(), ticket.Token ), ticket.Token ).ConfigureAwait(false)
                 : null;
         }
         catch ( Exception error ) when ( error is InvalidDataException or IOException or UnauthorizedAccessException )

@@ -60,8 +60,8 @@ internal sealed partial class GuiSuite
             {
                 var second = model.Blocks[ 1 ];
                 Check( DesignDocument.ComputedValue( second, CssProperties.BreakBefore ) == "page" && DesignDocument.ComputedValue( second, CssProperties.PageBreakBefore ) == "always" && DesignDocument.ComputedValue( model.Blocks[ 0 ], CssProperties.BreakBefore ) != "page"
-                    && second.ClassList.Contains( "lead" ) && second.ClassList.Contains( "quiet" ) && second.Id == "b" && second.TextContent == "Second text."
-                    && !book.GetDocumentSource( "book.xhtml" ).Contains( "doc-pagebreak", StringComparison.Ordinal ),
+                       && second.ClassList.Contains( "lead" ) && second.ClassList.Contains( "quiet" ) && second is { Id: "b", TextContent: "Second text." }
+                       && !book.GetDocumentSource( "book.xhtml" ).Contains( "doc-pagebreak", StringComparison.Ordinal ),
                     "The page break was not a CSS break on the selected paragraph: " + book.GetDocumentSource( "book.xhtml" ) );
             }
 

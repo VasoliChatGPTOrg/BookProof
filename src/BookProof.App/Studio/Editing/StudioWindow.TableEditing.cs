@@ -20,7 +20,7 @@ public sealed partial class StudioWindow
     {
         if ( id is "insert-table" or "table-caption" )
         {
-            await EditTableDialogAsync( id );
+            await EditTableDialogAsync( id ).ConfigureAwait(false);
             return;
         }
         if ( CommandRefused( id ) )
@@ -31,14 +31,14 @@ public sealed partial class StudioWindow
         await TransformContentAsync( CaptureContentSelection(),
             ( source, anchor, active, ct ) => SourceTables.Apply( source, anchor, active, new( operation ), profile, ct ),
             UiText.TableUpdatedDraft,
-            () => version == Session.ChangeVersion );
+            () => version == Session.ChangeVersion ).ConfigureAwait(false);
     }
 
     private Task EditTableDialogAsync( string id ) => RunContentDialogAsync( id,
         async ( context, work ) =>
     {
         var input = context.Selection;
-        var target = await DescribeContentAsync( input, work, SourceTables.Describe );
+        var target = await DescribeContentAsync( input, work, SourceTables.Describe ).ConfigureAwait(false);
         if ( !Current() )
             return;
         if ( id == "table-caption" && !target.Existing )
@@ -46,7 +46,7 @@ public sealed partial class StudioWindow
             throw new InvalidDataException( Vipl.BookProof.Core.Localization.ErrorText.SelectTableCellFirst );
         }
         var initial = TableEditingCommands.Actions.Single( action => action.Id == id ).Operation;
-        var choice = await Dialogs.TableAsync( this, target, initial );
+        var choice = await Dialogs.TableAsync( this, target, initial ).ConfigureAwait(false);
         if ( choice is null )
             return;
         if ( !Current() )
@@ -55,7 +55,8 @@ public sealed partial class StudioWindow
             return;
         }
         await TransformContentAsync( input, ( source, anchor, active, ct ) => SourceTables.Apply( source, anchor, active, choice, context.Profile, ct ),
-            UiText.TableUpdatedDraft, Current );
+            UiText.TableUpdatedDraft, Current ).ConfigureAwait(false);
+        return;
 
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
@@ -64,10 +65,10 @@ public sealed partial class StudioWindow
         async ( context, work ) =>
     {
         var input = context.Selection;
-        var target = await DescribeContentAsync( input, work, SourceCaptions.Describe );
+        var target = await DescribeContentAsync( input, work, SourceCaptions.Describe ).ConfigureAwait(false);
         if ( target is null || !work.IsCurrent || !CurrentContentDialog( context ) )
             return;
-        var text = await new CaptionDialog( target ).ShowDialog<string?>( this );
+        var text = await new CaptionDialog( target ).ShowDialog<string?>( this ).ConfigureAwait(false);
         if ( text is null || text == target.Text )
             return;
         if ( !work.IsCurrent || !CurrentContentDialog( context ) )
@@ -75,8 +76,8 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.TableEditContextChanged;
             return;
         }
-        var result = await Session.ApplyCaptionAsync( input.Source.Buffer, input.Range.Anchor, input.Range.Active, text, work.Token );
-        await ShowContentTransactionAsync( input, result, UiText.CaptionApplied );
+        var result = await Session.ApplyCaptionAsync( input.Source.Buffer, input.Range.Anchor, input.Range.Active, text, work.Token ).ConfigureAwait(false);
+        await ShowContentTransactionAsync( input, result, UiText.CaptionApplied ).ConfigureAwait(false);
     } );
 
     /// <summary>
@@ -87,27 +88,28 @@ public sealed partial class StudioWindow
         async ( context, work ) =>
     {
         var input = context.Selection;
-        var figures = await Task.Run( () => FigureList.Discover( input.Source.Book, work.Token ), work.Token );
-        bool Current() => work.IsCurrent && CurrentContentDialog( context );
+        var figures = await Task.Run( () => FigureList.Discover( input.Source.Book, work.Token ), work.Token ).ConfigureAwait(false);
         if ( !Current() )
             return;
         if ( figures.Length == 0 )
         {
-            await new RibbonNoticeDialog( UiText.RibbonListOfFigures, UiText.NoCaptionedFigures ).ShowDialog( this );
+            await new RibbonNoticeDialog( UiText.RibbonListOfFigures, UiText.NoCaptionedFigures ).ShowDialog( this ).ConfigureAwait(false);
             return;
         }
         var unlinked = figures.Count( figure => figure.Id is null );
         string[] lines = [ .. figures.Select( ( figure, index ) => UiText.Format( UiText.FigureListPreviewLine, index + 1, figure.Label, figure.Path ) ) ];
         var message = unlinked == 0 ? UiText.Format( UiText.FigureListPreview, figures.Length ) : UiText.Format( UiText.FigureListPreviewUnlinked, figures.Length, unlinked );
-        if ( !await new Vipl.BookProof.App.Dialogs.Publication.GeneratedListDialog( UiText.RibbonListOfFigures, message, lines ).ShowDialog<bool>( this ) )
+        if ( !await new Vipl.BookProof.App.Dialogs.Publication.GeneratedListDialog( UiText.RibbonListOfFigures, message, lines ).ShowDialog<bool>( this ).ConfigureAwait(false) )
             return;
         if ( !Current() )
         {
             GlobalStatus.Text = UiText.TableEditContextChanged;
             return;
         }
-        var result = await Session.ApplyFigureListAsync( input.Source.Buffer, input.Range.Anchor, input.Range.Active, UiText.RibbonListOfFigures, figures, work.Token );
-        await ShowContentTransactionAsync( input, result, UiText.Format( UiText.FigureListGenerated, figures.Length ) );
+        var result = await Session.ApplyFigureListAsync( input.Source.Buffer, input.Range.Anchor, input.Range.Active, UiText.RibbonListOfFigures, figures, work.Token ).ConfigureAwait(false);
+        await ShowContentTransactionAsync( input, result, UiText.Format( UiText.FigureListGenerated, figures.Length ) ).ConfigureAwait(false);
+        return;
+        bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
 
     private void RegisterTableCommands()

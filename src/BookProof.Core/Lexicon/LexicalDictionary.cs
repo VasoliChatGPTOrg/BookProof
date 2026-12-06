@@ -68,8 +68,6 @@ public static class LexicalLookup
     {
         if ( offset < 0 || offset > text.Length )
             return null;
-        bool Inside( int index ) => index >= 0 && index < text.Length && ( IsWordCharacter( text[ index ] )
-            || InnerWordMarks.Contains( text[ index ] ) && index > 0 && index < text.Length - 1 && IsWordCharacter( text[ index - 1 ] ) && IsWordCharacter( text[ index + 1 ] ) );
 
         var start = offset;
         if ( !Inside( start ) )
@@ -91,6 +89,9 @@ public static class LexicalLookup
         }
 
         return text[ start .. ( end + 1 ) ].Normalize( NormalizationForm.FormC );
+
+        bool Inside( int index ) => index >= 0 && index < text.Length && ( IsWordCharacter( text[ index ] )
+                                                                           || InnerWordMarks.Contains( text[ index ] ) && index > 0 && index < text.Length - 1 && IsWordCharacter( text[ index - 1 ] ) && IsWordCharacter( text[ index + 1 ] ) );
     }
 
     /// <summary>
@@ -101,7 +102,6 @@ public static class LexicalLookup
     {
         var start = Math.Clamp( Math.Min( anchor, active ), 0, source.Length );
         var end = Math.Clamp( Math.Max( anchor, active ), 0, source.Length );
-        bool InTag( int offset ) => offset > 0 && source.LastIndexOf( '<', offset - 1 ) > source.LastIndexOf( '>', offset - 1 );
 
         if ( start == end )
             return InTag( start ) ? null : WordAt( Text( source ), start );
@@ -112,6 +112,8 @@ public static class LexicalLookup
         }
 
         return null;
+
+        bool InTag( int offset ) => offset > 0 && source.LastIndexOf( '<', offset - 1 ) > source.LastIndexOf( '>', offset - 1 );
     }
 
     /// <summary>The source with every tag blanked, so a word never runs into a tag name; offsets stay the same.</summary>

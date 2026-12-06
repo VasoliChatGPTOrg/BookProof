@@ -142,7 +142,7 @@ public sealed partial class EditingSession
     {
         AcceptBuffers( () =>
         {
-            foreach ( var buffer in Buffers.Where( b => !b.Modified && b.Side == BookSide.Revision ) )
+            foreach ( var buffer in Buffers.Where( b => b is { Modified: false, Side: BookSide.Revision } ) )
             {
                 if ( Project.After?.FindResource( buffer.Path ) is { IsText: true } )
                 {

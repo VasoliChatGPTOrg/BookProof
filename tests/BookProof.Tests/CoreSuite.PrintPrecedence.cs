@@ -11,39 +11,41 @@ internal sealed partial class CoreSuite
         // a real override and a missing one inherits. Each row of that table is checked with CSS read from a stylesheet.
         await Test( "A print setting takes the profile's value, an explicit zero or empty one included, and inherits a missing one from the book's CSS and @page rule, then the device, then the default",
             () =>
-        {
-            var author = PrintAuthorStyle.Read( [ "@page { size: A4 landscape } body { font-size: 12pt; text-indent: 16px; line-height: 1.2; hyphens: auto }" ] );
-            var empty = PrintProfiles.Create( "novel", "Novel" );
-            var stated = PrintProfiles.Set( PrintProfiles.Set( PrintProfiles.Set( empty, "indent", Of( 0m ) ), "tocTitle", Of( "" ) ), "size", Of( 10m ) );
-            ResolvedPrintSetting Resolved( PrintProfile profile, string key, PrintSettingValue? device = null ) => PrintSettingResolver.Resolve( profile, PrintSettingRegistry.Find( key )!, author, device );
-            static ResolvedPrintSetting From( PrintSettingValue value, PrintSettingOrigin origin ) => new( value, origin );
+            {
+                var author = PrintAuthorStyle.Read( [ "@page { size: A4 landscape } body { font-size: 12pt; text-indent: 16px; line-height: 1.2; hyphens: auto }" ] );
+                var empty = PrintProfiles.Create( "novel", "Novel" );
+                var stated = PrintProfiles.Set( PrintProfiles.Set( PrintProfiles.Set( empty, "indent", Of( 0m ) ), "tocTitle", Of( "" ) ), "size", Of( 10m ) );
 
-            Check( Resolved( empty, "gutter" ) == From( Of( 4m ), PrintSettingOrigin.Default ) && Resolved( empty, "tocTitle" ) == From( Of( "Contents" ), PrintSettingOrigin.Default )
-                && PrintSettingResolver.Resolve( empty, PrintSettingRegistry.Find( "size" )!, PrintAuthorStyle.None ) == From( Of( 11m ), PrintSettingOrigin.Default ),
-                "A setting nothing states did not take its default" );
-            Check( Resolved( empty, "size" ) == From( Of( 12m ), PrintSettingOrigin.Document ) && Resolved( empty, "hyphenation" ) == From( Of( true ), PrintSettingOrigin.Document )
-                && Resolved( empty, "leading", Of( 1.3m ) ) == From( Of( 1.2m ), PrintSettingOrigin.Document ) && Resolved( empty, "widows", Of( 3m ) ) == From( Of( 3m ), PrintSettingOrigin.Device ),
-                "A missing setting did not inherit the book's CSS before the device, or the device before the default" );
-            Check( Resolved( empty, "paper" ) == From( Of( "A4" ), PrintSettingOrigin.Document ) && Resolved( empty, "orientation" ) == From( Of( "landscape" ), PrintSettingOrigin.Document )
-                && PrintPageSizes.Trim( empty, author ) is { WidthMicrometers: 297_000, HeightMicrometers: 210_000, Origin: PrintSettingOrigin.Document },
-                "The @page rule did not give an unstated trim its paper and orientation" );
-            Check( Resolved( stated, "indent" ) == From( Of( 0m ), PrintSettingOrigin.Profile ) && Resolved( stated, "tocTitle" ) == From( Of( "" ), PrintSettingOrigin.Profile )
-                && Resolved( stated, "size" ) == From( Of( 10m ), PrintSettingOrigin.Profile ),
-                "An explicit zero, an explicit empty text or a stated value did not override the book and the default" );
-            Check( Resolved( stated, "leading" ) == From( Of( 1.2m ), PrintSettingOrigin.Document ) && Resolved( PrintProfiles.Reset( stated, "indent" ), "indent" ) == From( Of( 16m ), PrintSettingOrigin.Document ),
-                "A setting the profile does not state, or no longer states, did not inherit" );
+                Check( Resolved( empty, "gutter" ) == From( Of( 4m ), PrintSettingOrigin.Default ) && Resolved( empty, "tocTitle" ) == From( Of( "Contents" ), PrintSettingOrigin.Default )
+                    && PrintSettingResolver.Resolve( empty, PrintSettingRegistry.Find( "size" )!, PrintAuthorStyle.None ) == From( Of( 11m ), PrintSettingOrigin.Default ),
+                    "A setting nothing states did not take its default" );
+                Check( Resolved( empty, "size" ) == From( Of( 12m ), PrintSettingOrigin.Document ) && Resolved( empty, "hyphenation" ) == From( Of( true ), PrintSettingOrigin.Document )
+                    && Resolved( empty, "leading", Of( 1.3m ) ) == From( Of( 1.2m ), PrintSettingOrigin.Document ) && Resolved( empty, "widows", Of( 3m ) ) == From( Of( 3m ), PrintSettingOrigin.Device ),
+                    "A missing setting did not inherit the book's CSS before the device, or the device before the default" );
+                Check( Resolved( empty, "paper" ) == From( Of( "A4" ), PrintSettingOrigin.Document ) && Resolved( empty, "orientation" ) == From( Of( "landscape" ), PrintSettingOrigin.Document )
+                    && PrintPageSizes.Trim( empty, author ) is { WidthMicrometers: 297_000, HeightMicrometers: 210_000, Origin: PrintSettingOrigin.Document },
+                    "The @page rule did not give an unstated trim its paper and orientation" );
+                Check( Resolved( stated, "indent" ) == From( Of( 0m ), PrintSettingOrigin.Profile ) && Resolved( stated, "tocTitle" ) == From( Of( "" ), PrintSettingOrigin.Profile )
+                    && Resolved( stated, "size" ) == From( Of( 10m ), PrintSettingOrigin.Profile ),
+                    "An explicit zero, an explicit empty text or a stated value did not override the book and the default" );
+                Check( Resolved( stated, "leading" ) == From( Of( 1.2m ), PrintSettingOrigin.Document ) && Resolved( PrintProfiles.Reset( stated, "indent" ), "indent" ) == From( Of( 16m ), PrintSettingOrigin.Document ),
+                    "A setting the profile does not state, or no longer states, did not inherit" );
 
-            // Field by field: a stated paper keeps the orientation of the @page rule, and a profile that hands the page to its device lets the device decide.
-            var paper = PrintProfiles.Set( empty, "paper", Of( "B5" ) );
-            var sized = PrintProfiles.Set( PrintProfiles.Set( paper, "outputProfile", Of( "kindle_pw" ) ), "profileSize", Of( true ) );
-            Check( PrintPageSizes.Trim( paper, author ) is { Format.Id: "B5", WidthMicrometers: 250_000, HeightMicrometers: 176_000, Origin: PrintSettingOrigin.Profile }
-                && PrintPageSizes.Trim( sized, author ) is { Origin: PrintSettingOrigin.Device, Format.IsCustom: true },
-                "A stated paper did not keep the book's orientation, or a hand-over to the device did not win over the @page rule" );
-            Check( PrintSettingRegistry.All.Select( definition => PrintSettingResolver.Resolve( stated, definition, author ) )
-                .SequenceEqual( PrintSettingRegistry.All.Select( definition => PrintSettingResolver.Resolve( stated, definition, PrintAuthorStyle.Read( [ "@page { size: A4 landscape } body { font-size: 12pt; text-indent: 16px; line-height: 1.2; hyphens: auto }" ] ) ) ) ),
-                "The same profile and CSS resolved differently" );
-            return Task.CompletedTask;
-        } );
+                // Field by field: a stated paper keeps the orientation of the @page rule, and a profile that hands the page to its device lets the device decide.
+                var paper = PrintProfiles.Set( empty, "paper", Of( "B5" ) );
+                var sized = PrintProfiles.Set( PrintProfiles.Set( paper, "outputProfile", Of( "kindle_pw" ) ), "profileSize", Of( true ) );
+                Check( PrintPageSizes.Trim( paper, author ) is { Format.Id: "B5", WidthMicrometers: 250_000, HeightMicrometers: 176_000, Origin: PrintSettingOrigin.Profile }
+                       && PrintPageSizes.Trim( sized, author ) is { Origin: PrintSettingOrigin.Device, Format.IsCustom: true },
+                    "A stated paper did not keep the book's orientation, or a hand-over to the device did not win over the @page rule" );
+                Check( PrintSettingRegistry.All.Select( definition => PrintSettingResolver.Resolve( stated, definition, author ) )
+                        .SequenceEqual( PrintSettingRegistry.All.Select( definition => PrintSettingResolver.Resolve( stated, definition, PrintAuthorStyle.Read( [ "@page { size: A4 landscape } body { font-size: 12pt; text-indent: 16px; line-height: 1.2; hyphens: auto }" ] ) ) ) ),
+                    "The same profile and CSS resolved differently" );
+                return Task.CompletedTask;
+
+                ResolvedPrintSetting Resolved( PrintProfile profile, string key, PrintSettingValue? device = null ) => PrintSettingResolver.Resolve( profile, PrintSettingRegistry.Find( key )!, author, device );
+
+                static ResolvedPrintSetting From( PrintSettingValue value, PrintSettingOrigin origin ) => new( value, origin );
+            } ).ConfigureAwait(false);
 
         // Issue #444 (author CSS and @page in the precedence): the author CSS step reads the book's own stylesheets
         // deterministically: the rules a print uses, the cascade between the root element and the body, the @page rule for
@@ -52,55 +54,56 @@ internal sealed partial class CoreSuite
         // classed paragraph, since an exact p rule states the paragraph settings (covered by the paragraph test below).
         await Test( "The book's CSS states print settings from the root, body and @page rules a print uses, by the cascade, and only where a value converts exactly",
             () =>
-        {
-            Check( PrintAuthorStyle.SettingKeys.All( key => PrintSettingRegistry.Find( key ) is { DocumentCanSupply: true } ) && PrintAuthorStyle.Read( [] ).Values.IsEmpty
-                && PrintAuthorStyle.None.Values.IsEmpty && CssPagedMedia.PageSizes.All( size => PaperCatalog.Find( size ) is not null ),
-                "The reader names a setting the book cannot supply, an empty book states something, or a CSS page size has no catalog format" );
-            // Ten points are 13.333… pixels: decimal rounding must not make a conversion that never ends look exact.
-            Check( CssLengths.ToExact( "9pt", "px" ) == 12m && CssLengths.ToExact( "13px", "pt" ) == 9.75m && CssLengths.ToExact( "0", "mm" ) == 0m
-                && CssLengths.ToExact( "10pt", "px" ) is null && CssLengths.ToExact( "12pt", "mm" ) is null && CssLengths.ToExact( "1.5em", "pt" ) is null
-                && CssLengths.ToExact( "2000000mm", "mm" ) is null && CssLengths.ToMicrometers( "6in" ) == 152_400 && CssLengths.ToMicrometers( "auto" ) is null,
-                "An absolute length did not convert exactly, or one that needs rounding, a relative one or an oversized one was taken" );
-
-            var cascade = PrintAuthorStyle.Read( [
-                "html { font-size: 9pt; line-height: 1.6 } :root { font-size: 10pt } body { font-size: 12pt !important; text-align: JUSTIFY } body { font-size: 14pt; widows: 3 }",
-                "body { widows: 4; orphans: 3 } html { orphans: 5 } body { -webkit-hyphens: auto } :root { text-indent: 12pt } body { text-indent: inherit }" ] );
-            Check( cascade.Value( "size" ) == Of( 12m ) && cascade.Value( "leading" ) == Of( 1.6m ) && cascade.Value( "align" ) == Of( "justify" ) && cascade.Value( "widows" ) == Of( 4m )
-                && cascade.Value( "orphans" ) == Of( 3m ) && cascade.Value( "hyphenation" ) == Of( true ) && cascade.Value( "indent" ) == Of( 16m )
-                && cascade.Find( "size" ) == new AuthorPrintValue( Of( 12m ), PrintAuthorSource.StyleRule ),
-                "The body over the root element, :root over html, importance, order, later sheets or inherit were not followed" );
-
-            var converted = PrintAuthorStyle.Read( [
-                "@media print { body { font: italic 10pt/1.4 georgia, serif } } @media only screen, print { body { column-count: 2; column-gap: 5mm } }"
-                + " @media all { html { text-indent: 9pt } } body { widows: 9; orphans: 1 }" ] );
-            Check( converted.Value( "font" ) == Of( "Georgia" ) && converted.Value( "size" ) == Of( 10m ) && converted.Value( "leading" ) == Of( 1.4m ) && converted.Value( "columns" ) == Of( 2m )
-                && converted.Value( "columnGap" ) == Of( 5m ) && converted.Value( "indent" ) == Of( 12m ) && converted.Value( "widows" ) is null && converted.Value( "orphans" ) == Of( 1m ),
-                "A value for print did not convert exactly into the setting's unit or choice, or a value the setting refuses was taken" );
-
-            // A rule a print does not use states nothing, and a winning value that cannot convert exactly hides the weaker ones.
-            var excluded = PrintAuthorStyle.Read( [
-                "@media screen { body { font-size: 8pt } } @media print and (min-width: 10cm) { body { widows: 5 } } @supports (hyphens: auto) { body { hyphens: auto } }"
-                + " div p { text-align: center } p.first { widows: 3 } body.calibre { orphans: 4 } * { line-height: 2 } html body { column-count: 2 } html { font-size: 12pt; line-height: 1.5 }"
-                + " body { font-size: 1.2em; text-indent: 10pt; column-gap: 12pt; font-family: 'Palatino Linotype', Georgia } :root { text-align: start; line-height: 140% }" ] );
-            var shorthand = PrintAuthorStyle.Read( [ "html { line-height: 1.5 } body { line-height: 1.3; font: 10px serif }" ] );
-            Check( excluded.Values.IsEmpty && shorthand.Value( "size" ) == Of( 7.5m ) && shorthand.Value( "font" ) == Of( "serif" ) && shorthand.Value( "leading" ) is null,
-                "A rule a print does not use or a value that does not convert exactly stated a setting, or the font shorthand did not reset the line height: "
-                + string.Join( ", ", excluded.Values.Keys.Concat( shorthand.Values.Keys ) ) );
-
-            static ( string? Paper, string? Orientation ) Page( params string[] stylesheets )
             {
-                var read = PrintAuthorStyle.Read( stylesheets );
-                return ( read.Value( "paper" )?.Text, read.Value( "orientation" )?.Text );
-            }
-            Check( Page( "@page { size: 6in 9in } @page :first { size: A3 } @page cover { size: letter } @page { size: sideways }" ) == ( "Trade-6x9", "portrait" )
-                && Page( "@page { size: 210mm 148mm }" ) == ( "A5", "landscape" ) && Page( "@page { size: 100mm 120mm }" ) == ( "custom:100000x120000", "portrait" )
-                && Page( "@page { size: landscape LEDGER }" ) == ( "Tabloid", "landscape" ) && Page( "@page { size: landscape }" ) == ( null, "landscape" )
-                && Page( "@page { size: A4 !important } @page { size: A5 }", "@page { size: auto }" ) == ( "A4", "portrait" ) && Page( "@page { size: A4 } @page { size: auto }" ) == ( null, null )
-                && Page( "@media print { @page { size: B5 } } @media screen { @page { size: A3 } } @page { size: 1mm 2mm }" ) == ( "B5", "portrait" )
-                && PrintAuthorStyle.Read( [ "@page { size: JIS-B5 }" ] ).Find( "paper" ) == new AuthorPrintValue( Of( "JIS-B5" ), PrintAuthorSource.PageRule ),
-                "Page-size keywords, lengths, orientations, page selectors, importance or auto were not read as CSS defines them" );
-            return Task.CompletedTask;
-        } );
+                Check( PrintAuthorStyle.SettingKeys.All( key => PrintSettingRegistry.Find( key ) is { DocumentCanSupply: true } ) && PrintAuthorStyle.Read( [] ).Values.IsEmpty
+                    && PrintAuthorStyle.None.Values.IsEmpty && CssPagedMedia.PageSizes.All( size => PaperCatalog.Find( size ) is not null ),
+                    "The reader names a setting the book cannot supply, an empty book states something, or a CSS page size has no catalog format" );
+                // Ten points are 13.333… pixels: decimal rounding must not make a conversion that never ends look exact.
+                Check( CssLengths.ToExact( "9pt", "px" ) == 12m && CssLengths.ToExact( "13px", "pt" ) == 9.75m && CssLengths.ToExact( "0", "mm" ) == 0m
+                       && CssLengths.ToExact( "10pt", "px" ) is null && CssLengths.ToExact( "12pt", "mm" ) is null && CssLengths.ToExact( "1.5em", "pt" ) is null
+                       && CssLengths.ToExact( "2000000mm", "mm" ) is null && CssLengths.ToMicrometers( "6in" ) == 152_400 && CssLengths.ToMicrometers( "auto" ) is null,
+                    "An absolute length did not convert exactly, or one that needs rounding, a relative one or an oversized one was taken" );
+
+                var cascade = PrintAuthorStyle.Read( [
+                    "html { font-size: 9pt; line-height: 1.6 } :root { font-size: 10pt } body { font-size: 12pt !important; text-align: JUSTIFY } body { font-size: 14pt; widows: 3 }",
+                    "body { widows: 4; orphans: 3 } html { orphans: 5 } body { -webkit-hyphens: auto } :root { text-indent: 12pt } body { text-indent: inherit }" ] );
+                Check( cascade.Value( "size" ) == Of( 12m ) && cascade.Value( "leading" ) == Of( 1.6m ) && cascade.Value( "align" ) == Of( "justify" ) && cascade.Value( "widows" ) == Of( 4m )
+                       && cascade.Value( "orphans" ) == Of( 3m ) && cascade.Value( "hyphenation" ) == Of( true ) && cascade.Value( "indent" ) == Of( 16m )
+                       && cascade.Find( "size" ) == new AuthorPrintValue( Of( 12m ), PrintAuthorSource.StyleRule ),
+                    "The body over the root element, :root over html, importance, order, later sheets or inherit were not followed" );
+
+                var converted = PrintAuthorStyle.Read( [
+                    "@media print { body { font: italic 10pt/1.4 georgia, serif } } @media only screen, print { body { column-count: 2; column-gap: 5mm } }"
+                    + " @media all { html { text-indent: 9pt } } body { widows: 9; orphans: 1 }" ] );
+                Check( converted.Value( "font" ) == Of( "Georgia" ) && converted.Value( "size" ) == Of( 10m ) && converted.Value( "leading" ) == Of( 1.4m ) && converted.Value( "columns" ) == Of( 2m )
+                       && converted.Value( "columnGap" ) == Of( 5m ) && converted.Value( "indent" ) == Of( 12m ) && converted.Value( "widows" ) is null && converted.Value( "orphans" ) == Of( 1m ),
+                    "A value for print did not convert exactly into the setting's unit or choice, or a value the setting refuses was taken" );
+
+                // A rule a print does not use states nothing, and a winning value that cannot convert exactly hides the weaker ones.
+                var excluded = PrintAuthorStyle.Read( [
+                    "@media screen { body { font-size: 8pt } } @media print and (min-width: 10cm) { body { widows: 5 } } @supports (hyphens: auto) { body { hyphens: auto } }"
+                    + " div p { text-align: center } p.first { widows: 3 } body.calibre { orphans: 4 } * { line-height: 2 } html body { column-count: 2 } html { font-size: 12pt; line-height: 1.5 }"
+                    + " body { font-size: 1.2em; text-indent: 10pt; column-gap: 12pt; font-family: 'Palatino Linotype', Georgia } :root { text-align: start; line-height: 140% }" ] );
+                var shorthand = PrintAuthorStyle.Read( [ "html { line-height: 1.5 } body { line-height: 1.3; font: 10px serif }" ] );
+                Check( excluded.Values.IsEmpty && shorthand.Value( "size" ) == Of( 7.5m ) && shorthand.Value( "font" ) == Of( "serif" ) && shorthand.Value( "leading" ) is null,
+                    "A rule a print does not use or a value that does not convert exactly stated a setting, or the font shorthand did not reset the line height: "
+                    + string.Join( ", ", excluded.Values.Keys.Concat( shorthand.Values.Keys ) ) );
+
+                Check( Page( "@page { size: 6in 9in } @page :first { size: A3 } @page cover { size: letter } @page { size: sideways }" ) == ( "Trade-6x9", "portrait" )
+                       && Page( "@page { size: 210mm 148mm }" ) == ( "A5", "landscape" ) && Page( "@page { size: 100mm 120mm }" ) == ( "custom:100000x120000", "portrait" )
+                       && Page( "@page { size: landscape LEDGER }" ) == ( "Tabloid", "landscape" ) && Page( "@page { size: landscape }" ) == ( null, "landscape" )
+                       && Page( "@page { size: A4 !important } @page { size: A5 }", "@page { size: auto }" ) == ( "A4", "portrait" ) && Page( "@page { size: A4 } @page { size: auto }" ) == ( null, null )
+                       && Page( "@media print { @page { size: B5 } } @media screen { @page { size: A3 } } @page { size: 1mm 2mm }" ) == ( "B5", "portrait" )
+                       && PrintAuthorStyle.Read( [ "@page { size: JIS-B5 }" ] ).Find( "paper" ) == new AuthorPrintValue( Of( "JIS-B5" ), PrintAuthorSource.PageRule ),
+                    "Page-size keywords, lengths, orientations, page selectors, importance or auto were not read as CSS defines them" );
+                return Task.CompletedTask;
+
+                static ( string? Paper, string? Orientation ) Page( params string[] stylesheets )
+                {
+                    var read = PrintAuthorStyle.Read( stylesheets );
+                    return ( read.Value( "paper" )?.Text, read.Value( "orientation" )?.Text );
+                }
+            } ).ConfigureAwait(false);
 
         // Issue #444 (author CSS in the precedence, beyond the root, body and @page rules): the registry lets the document
         // supply paragraph settings, and the paragraph spacing exists only on paragraphs, so an exact p rule is read. The
@@ -109,38 +112,38 @@ internal sealed partial class CoreSuite
         // not read, and every setting the registry lets the document supply has a reader except the page margins.
         await Test( "The book's CSS states the paragraph settings from exact p rules before the body and the root element, and its spacing from p alone",
             () =>
-        {
-            Check( PrintSettingRegistry.All.Where( definition => definition.DocumentCanSupply ).Select( definition => definition.Key ).Except( PrintAuthorStyle.SettingKeys )
-                .SequenceEqual( [ PrintMargins.SettingKey ] ),
-                "A setting the book's CSS may supply has no reader, or the page margins are read" );
-            var paragraph = PrintAuthorStyle.Read( [
-                "html { line-height: 1.5; widows: 5 } body { text-align: left; text-indent: 12pt; font-size: 12pt; orphans: 4 }"
-                + " p { text-align: justify; text-indent: 0; margin: 0 0 0.5em; hyphens: auto; font-size: 9pt; orphans: inherit }"
-                + " h1, p { line-height: 1.25 } P { margin-top: 0.25em !important } p { margin-top: 1em }" ] );
-            bool States( string key, PrintSettingValue value, PrintAuthorSource source = PrintAuthorSource.ParagraphRule ) => paragraph.Find( key ) == new AuthorPrintValue( value, source );
-            Check( States( "align", Of( "justify" ) ) && States( "indent", Of( 0m ) ) && States( "leading", Of( 1.25m ) ) && States( "hyphenation", Of( true ) )
-                && States( "spaceAfter", Of( 0.5m ) ) && States( "spaceBefore", Of( 0.25m ) ) && States( "size", Of( 12m ), PrintAuthorSource.StyleRule )
-                && States( "widows", Of( 5m ), PrintAuthorSource.StyleRule ) && States( "orphans", Of( 4m ), PrintAuthorSource.StyleRule ),
-                "An exact p rule did not win over the body and the root element, its importance was ignored, or it took the body's font size" );
+            {
+                Check( PrintSettingRegistry.All.Where( definition => definition.DocumentCanSupply ).Select( definition => definition.Key ).Except( PrintAuthorStyle.SettingKeys )
+                        .SequenceEqual( [ PrintMargins.SettingKey ] ),
+                    "A setting the book's CSS may supply has no reader, or the page margins are read" );
+                var paragraph = PrintAuthorStyle.Read( [
+                    "html { line-height: 1.5; widows: 5 } body { text-align: left; text-indent: 12pt; font-size: 12pt; orphans: 4 }"
+                    + " p { text-align: justify; text-indent: 0; margin: 0 0 0.5em; hyphens: auto; font-size: 9pt; orphans: inherit }"
+                    + " h1, p { line-height: 1.25 } P { margin-top: 0.25em !important } p { margin-top: 1em }" ] );
+                Check( States( "align", Of( "justify" ) ) && States( "indent", Of( 0m ) ) && States( "leading", Of( 1.25m ) ) && States( "hyphenation", Of( true ) )
+                       && States( "spaceAfter", Of( 0.5m ) ) && States( "spaceBefore", Of( 0.25m ) ) && States( "size", Of( 12m ), PrintAuthorSource.StyleRule )
+                       && States( "widows", Of( 5m ), PrintAuthorSource.StyleRule ) && States( "orphans", Of( 4m ), PrintAuthorSource.StyleRule ),
+                    "An exact p rule did not win over the body and the root element, its importance was ignored, or it took the body's font size" );
 
-            // A paragraph value that does not convert hides the body's; the spacing never comes from the body or a classed paragraph.
-            var unconverted = PrintAuthorStyle.Read( [
-                "body { text-indent: 16px; margin-bottom: 2em; line-height: 1.4 } p { text-indent: 1.5em; margin-bottom: 12pt; line-height: normal; margin-top: 1rem }"
-                + " p.first, div p, body > p, p:first-child { margin-top: 1em; text-align: center } p { margin-bottom: -1em }" ] );
-            Check( unconverted.Value( "indent" ) is null && unconverted.Value( "spaceAfter" ) is null && unconverted.Value( "spaceBefore" ) is null
-                && unconverted.Value( "leading" ) is null && unconverted.Value( "align" ) is null
-                && PrintAuthorStyle.Read( [ "body { margin: 0 0 1em }" ] ).Value( "spaceAfter" ) is null,
-                "A relative, negative or classed paragraph value, or the body's margin, stated a paragraph setting: " + string.Join( ", ", unconverted.Values.Keys ) );
+                // A paragraph value that does not convert hides the body's; the spacing never comes from the body or a classed paragraph.
+                var unconverted = PrintAuthorStyle.Read( [
+                    "body { text-indent: 16px; margin-bottom: 2em; line-height: 1.4 } p { text-indent: 1.5em; margin-bottom: 12pt; line-height: normal; margin-top: 1rem }"
+                    + " p.first, div p, body > p, p:first-child { margin-top: 1em; text-align: center } p { margin-bottom: -1em }" ] );
+                Check( unconverted.Value( "indent" ) is null && unconverted.Value( "spaceAfter" ) is null && unconverted.Value( "spaceBefore" ) is null
+                       && unconverted.Value( "leading" ) is null && unconverted.Value( "align" ) is null
+                       && PrintAuthorStyle.Read( [ "body { margin: 0 0 1em }" ] ).Value( "spaceAfter" ) is null,
+                    "A relative, negative or classed paragraph value, or the body's margin, stated a paragraph setting: " + string.Join( ", ", unconverted.Values.Keys ) );
 
-            // The paragraph's value takes its place in the precedence: the profile still wins, and without it the book's p rule decides.
-            var empty = PrintProfiles.Create( "novel", "Novel" );
-            Check( PrintSettingResolver.Resolve( empty, PrintSettingRegistry.Find( "spaceAfter" )!, paragraph ) == new ResolvedPrintSetting( Of( 0.5m ), PrintSettingOrigin.Document )
-                && PrintSettingResolver.Resolve( PrintProfiles.Set( empty, "spaceAfter", Of( 0m ) ), PrintSettingRegistry.Find( "spaceAfter" )!, paragraph )
-                == new ResolvedPrintSetting( Of( 0m ), PrintSettingOrigin.Profile )
-                && PrintSettingStatuses.Of( empty, PrintSettingRegistry.Find( "align" )!, paragraph ) is { Kind: PrintSettingStatusKind.BookCss, BookCss.Source: PrintAuthorSource.ParagraphRule },
-                "A paragraph value did not resolve between the profile and the default" );
-            return Task.CompletedTask;
-        } );
+                // The paragraph's value takes its place in the precedence: the profile still wins, and without it the book's p rule decides.
+                var empty = PrintProfiles.Create( "novel", "Novel" );
+                Check( PrintSettingResolver.Resolve( empty, PrintSettingRegistry.Find( "spaceAfter" )!, paragraph ) == new ResolvedPrintSetting( Of( 0.5m ), PrintSettingOrigin.Document )
+                       && PrintSettingResolver.Resolve( PrintProfiles.Set( empty, "spaceAfter", Of( 0m ) ), PrintSettingRegistry.Find( "spaceAfter" )!, paragraph )
+                       == new ResolvedPrintSetting( Of( 0m ), PrintSettingOrigin.Profile )
+                       && PrintSettingStatuses.Of( empty, PrintSettingRegistry.Find( "align" )!, paragraph ) is { Kind: PrintSettingStatusKind.BookCss, BookCss.Source: PrintAuthorSource.ParagraphRule },
+                    "A paragraph value did not resolve between the profile and the default" );
+                return Task.CompletedTask;
+                bool States( string key, PrintSettingValue value, PrintAuthorSource source = PrintAuthorSource.ParagraphRule ) => paragraph.Find( key ) == new AuthorPrintValue( value, source );
+            } ).ConfigureAwait(false);
 
         // Issue #444 (author CSS in the precedence; deterministic): the reader takes whatever a book holds. Malformed CSS is
         // read the way CSS error recovery reads it, so a broken rule states nothing and never stops the rules after it or a
@@ -148,54 +151,54 @@ internal sealed partial class CoreSuite
         // the other sheets. Reading checks for cancellation between sheets.
         await Test( "The book's CSS for print reads malformed stylesheets by CSS error recovery and skips and counts an oversized one",
             () =>
-        {
-            var malformed = PrintAuthorStyle.Read( [
-                "}}} {{{ body { widows: 3 } ;;; p { orphans: 2 }",
-                "body { font-size: 12pt; text-indent: ; widows: x } \0 @media print { body { orphans: 3 } ",
-                "@page { size: A4 landscape",
-                "p { text-align: justify; margin-bottom: 2 em; line-height: 1..5 }" ] );
-            Check( malformed.Value( "size" ) == Of( 12m ) && malformed.Value( "orphans" ) == Of( 3m ) && malformed.Value( "widows" ) is null && malformed.Value( "indent" ) is null
-                && malformed.Value( "paper" ) == Of( "A4" ) && malformed.Value( "orientation" ) == Of( "landscape" ) && malformed.Value( "align" ) == Of( "justify" )
-                && malformed.Value( "spaceAfter" ) is null && malformed.Value( "leading" ) is null && malformed.TooLargeStylesheets == 0,
-                "Malformed CSS was not read by error recovery: " + string.Join( ", ", malformed.Values.Select( entry => entry.Key + "=" + entry.Value.Value ) ) );
+            {
+                var malformed = PrintAuthorStyle.Read( [
+                    "}}} {{{ body { widows: 3 } ;;; p { orphans: 2 }",
+                    "body { font-size: 12pt; text-indent: ; widows: x } \0 @media print { body { orphans: 3 } ",
+                    "@page { size: A4 landscape",
+                    "p { text-align: justify; margin-bottom: 2 em; line-height: 1..5 }" ] );
+                Check( malformed.Value( "size" ) == Of( 12m ) && malformed.Value( "orphans" ) == Of( 3m ) && malformed.Value( "widows" ) is null && malformed.Value( "indent" ) is null
+                       && malformed.Value( "paper" ) == Of( "A4" ) && malformed.Value( "orientation" ) == Of( "landscape" ) && malformed.Value( "align" ) == Of( "justify" )
+                       && malformed.Value( "spaceAfter" ) is null && malformed.Value( "leading" ) is null && malformed.TooLargeStylesheets == 0,
+                    "Malformed CSS was not read by error recovery: " + string.Join( ", ", malformed.Values.Select( entry => entry.Key + "=" + entry.Value.Value ) ) );
 
-            var oversized = "body { font-size: 10pt } p { margin-bottom: 1em } " + new string( ' ', PrintAuthorStyle.MaximumStylesheetLength );
-            var largest = "body { widows: 4 }" + new string( ' ', PrintAuthorStyle.MaximumStylesheetLength - "body { widows: 4 }".Length );
-            var limited = PrintAuthorStyle.Read( [ oversized, "body { font-size: 12pt }", largest, oversized ] );
-            Check( limited.TooLargeStylesheets == 2 && limited.Value( "size" ) == Of( 12m ) && limited.Value( "spaceAfter" ) is null && limited.Value( "widows" ) == Of( 4m )
-                && PrintAuthorStyle.None.TooLargeStylesheets == 0,
-                "An oversized stylesheet took part, was not counted, or stopped the others" );
-            using var cancelled = new CancellationTokenSource();
-            cancelled.Cancel();
-            Check( Cancelled( () => PrintAuthorStyle.Read( [ "body { font-size: 12pt }" ], cancelled.Token ) ), "Reading the book's CSS did not stop when cancelled" );
-            return Task.CompletedTask;
-        } );
+                var oversized = "body { font-size: 10pt } p { margin-bottom: 1em } " + new string( ' ', PrintAuthorStyle.MaximumStylesheetLength );
+                var largest = "body { widows: 4 }" + new string( ' ', PrintAuthorStyle.MaximumStylesheetLength - "body { widows: 4 }".Length );
+                var limited = PrintAuthorStyle.Read( [ oversized, "body { font-size: 12pt }", largest, oversized ] );
+                Check( limited.TooLargeStylesheets == 2 && limited.Value( "size" ) == Of( 12m ) && limited.Value( "spaceAfter" ) is null && limited.Value( "widows" ) == Of( 4m )
+                       && PrintAuthorStyle.None.TooLargeStylesheets == 0,
+                    "An oversized stylesheet took part, was not counted, or stopped the others" );
+                using var cancelled = new CancellationTokenSource();
+                cancelled.Cancel();
+                Check( Cancelled( () => PrintAuthorStyle.Read( [ "body { font-size: 12pt }" ], cancelled.Token ) ), "Reading the book's CSS did not stop when cancelled" );
+                return Task.CompletedTask;
+            } ).ConfigureAwait(false);
 
         // Issue #444 (source EPUB untouched): reading the book's CSS for print and stating, resolving, resetting or exporting
         // a profile work on the profile alone, so the book keeps the bytes and resources it was opened with.
         await Test( "Reading the book's CSS for print and editing, resolving, resetting or exporting a profile leave the source EPUB and its resources unchanged",
             async () =>
-        {
-            const string stylesheet = "@page { size: B5 } body { font-size: 12pt; text-indent: 16px }";
-            var bytes = await EpubBytes( "package.opf", new Dictionary<string, string>
             {
-                [ "package.opf" ] = "<package xmlns='http://www.idpf.org/2007/opf' version='3.0'><metadata/><manifest><item id='a' href='a.xhtml' media-type='application/xhtml+xml'/><item id='css' href='style.css' media-type='text/css'/></manifest><spine><itemref idref='a'/></spine></package>",
-                [ "a.xhtml" ] = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title><link rel='stylesheet' type='text/css' href='style.css'/></head><body><p>Text</p></body></html>",
-                [ "style.css" ] = stylesheet
-            } );
-            var original = bytes.ToArray();
-            var book = await Book.LoadBytesAsync( "styled.epub", bytes );
-            var resources = book.Resources.Snapshot();
-            var author = PrintAuthorStyle.Read( book.StylesheetPaths.Select( path => Book.Decode( book.Resources[ path ] ) ) );
-            var profile = PrintProfiles.Set( PrintProfiles.Set( PrintProfiles.Create( "novel", "Novel" ), "indent", Of( 0m ) ), "gutter", Of( 6m ) );
-            var resolved = PrintSettingRegistry.All.Select( definition => PrintSettingResolver.Resolve( profile, definition, author ) ).ToArray();
-            var reset = Enum.GetValues<PrintSettingGroup>().Aggregate( PrintProfileFile.Parse( PrintProfileFile.Serialize( profile ) ), PrintProfiles.Reset );
-            Check( resolved.Count( setting => setting.Origin == PrintSettingOrigin.Document ) == 3 && PrintPageSizes.Trim( profile, author ) is { Format.Id: "B5", Origin: PrintSettingOrigin.Document }
-                && PrintProfileFile.Serialize( reset ).Length > 0 && reset.Values.IsEmpty,
-                "The book's CSS was not read for print, or the profile was not reset" );
-            Check( bytes.SequenceEqual( original ) && book.OriginalContent.SequenceEqual( original ) && ReferenceEquals( book.Resources.Snapshot(), resources )
-                && Book.Decode( book.Resources[ "style.css" ] ) == stylesheet,
-                "Reading the book for print or changing a profile changed the source EPUB or its resources" );
-        } );
+                const string stylesheet = "@page { size: B5 } body { font-size: 12pt; text-indent: 16px }";
+                var bytes = await EpubBytes( "package.opf", new Dictionary<string, string>
+                {
+                    [ "package.opf" ] = "<package xmlns='http://www.idpf.org/2007/opf' version='3.0'><metadata/><manifest><item id='a' href='a.xhtml' media-type='application/xhtml+xml'/><item id='css' href='style.css' media-type='text/css'/></manifest><spine><itemref idref='a'/></spine></package>",
+                    [ "a.xhtml" ] = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title><link rel='stylesheet' type='text/css' href='style.css'/></head><body><p>Text</p></body></html>",
+                    [ "style.css" ] = stylesheet
+                } ).ConfigureAwait(false);
+                var original = bytes.ToArray();
+                var book = await Book.LoadBytesAsync( "styled.epub", bytes ).ConfigureAwait(false);
+                var resources = book.Resources.Snapshot();
+                var author = PrintAuthorStyle.Read( book.StylesheetPaths.Select( path => Book.Decode( book.Resources[ path ] ) ) );
+                var profile = PrintProfiles.Set( PrintProfiles.Set( PrintProfiles.Create( "novel", "Novel" ), "indent", Of( 0m ) ), "gutter", Of( 6m ) );
+                var resolved = PrintSettingRegistry.All.Select( definition => PrintSettingResolver.Resolve( profile, definition, author ) ).ToArray();
+                var reset = Enum.GetValues<PrintSettingGroup>().Aggregate( PrintProfileFile.Parse( PrintProfileFile.Serialize( profile ) ), PrintProfiles.Reset );
+                Check( resolved.Count( setting => setting.Origin == PrintSettingOrigin.Document ) == 3 && PrintPageSizes.Trim( profile, author ) is { Format.Id: "B5", Origin: PrintSettingOrigin.Document }
+                    && PrintProfileFile.Serialize( reset ).Length > 0 && reset.Values.IsEmpty,
+                    "The book's CSS was not read for print, or the profile was not reset" );
+                Check( bytes.SequenceEqual( original ) && book.OriginalContent.SequenceEqual( original ) && ReferenceEquals( book.Resources.Snapshot(), resources )
+                       && Book.Decode( book.Resources[ "style.css" ] ) == stylesheet,
+                    "Reading the book for print or changing a profile changed the source EPUB or its resources" );
+            } ).ConfigureAwait(false);
     }
 }

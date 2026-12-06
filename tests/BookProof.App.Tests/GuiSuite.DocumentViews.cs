@@ -17,26 +17,6 @@ internal sealed partial class GuiSuite
             var original = new SourceBuffer( BookSide.Original, "same.xhtml", source, true );
             var revision = new SourceBuffer( BookSide.Revision, "same.xhtml", source, false );
             var updates = 0;
-            Control Build( SourceBuffer buffer )
-            {
-                var editor = new AvaloniaEdit.TextEditor()
-                {
-                    Text = buffer.Draft
-                };
-                views[ buffer.Side ].Editors[ buffer.Path ] = editor;
-                var design = views[ buffer.Side ].OpenDesign( buffer, null );
-                design.Blocks.Add( 0, new TextBlock() );
-                views[ buffer.Side ].DesignScroll = new ScrollViewer();
-                views[ buffer.Side ].CodeScroll = new ScrollViewer();
-                void Changed( object? sender, EventArgs args ) => updates ++;
-                buffer.Changed += Changed;
-                views.Register( () =>
-                {
-                    buffer.Changed -= Changed;
-                    releases.Add( buffer.Side );
-                } );
-                return editor;
-            }
             var originalHost = views.Render( BookSide.Original, () => Build( original ) );
             var originalEditor = views[ original.Side ].Editors[ original.Path ];
             var originalModel = views[ original.Side ].SourceModel( original, null );
@@ -71,7 +51,29 @@ internal sealed partial class GuiSuite
             Check( !ReferenceEquals( revisionModel, views[ revision.Side ].SourceModel( revision, null ) ) );
             views.Clear();
             views.Clear();
-            Check( originalHost.Content is null && !views.Editors.Any() && releases.Count == 3 && releases[ 2 ] == BookSide.Original && workspaceReleases == 1 );
+            Check( originalHost.Content is null && !views.Editors.Any() && releases is [_, _, BookSide.Original] && workspaceReleases == 1 );
+            return;
+
+            Control Build( SourceBuffer buffer )
+            {
+                var editor = new AvaloniaEdit.TextEditor()
+                {
+                    Text = buffer.Draft
+                };
+                views[ buffer.Side ].Editors[ buffer.Path ] = editor;
+                var design = views[ buffer.Side ].OpenDesign( buffer, null );
+                design.Blocks.Add( 0, new TextBlock() );
+                views[ buffer.Side ].DesignScroll = new ScrollViewer();
+                views[ buffer.Side ].CodeScroll = new ScrollViewer();
+                buffer.Changed += Changed;
+                views.Register( () =>
+                {
+                    buffer.Changed -= Changed;
+                    releases.Add( buffer.Side );
+                } );
+                return editor;
+                void Changed( object? sender, EventArgs args ) => updates ++;
+            }
         } );
 
         Test( "Retired Code controls cannot replace current valid or invalid drafts and no longer follow buffer changes",
@@ -90,7 +92,7 @@ internal sealed partial class GuiSuite
                 retired.Select( 1, 3 );
                 Execute( studio, "view-split" );
                 var current = studio.Views[ buffer.Side ].Editors[ buffer.Path ];
-                Check( current != retired && current.Text == draft && current.SelectionStart == 1 && current.SelectionLength == 3 );
+                Check( current != retired && current.Text == draft && current is { SelectionStart: 1, SelectionLength: 3 } );
                 var retainedText = retired.Text;
                 studio.Session.UpdateDraft( buffer, draft + "<!-- current -->" );
                 Check( current.Text == buffer.Draft && retired.Text == retainedText );
@@ -113,7 +115,7 @@ internal sealed partial class GuiSuite
             var version = studio.Session.ChangeVersion;
             retired.Text = "Stale paragraph edit";
             Dispatcher.UIThread.RunJobs();
-            Check( buffer.Draft == "<html" && buffer.Error is not null && studio.Session.ChangeVersion == version && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Text == "<html" );
+            Check( buffer is { Draft: "<html", Error: not null } && studio.Session.ChangeVersion == version && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Text == "<html" );
         } );
 
         Test( "Rich Design editing keeps inline typography while typing and preserves XHTML through Code and EPUB export",
@@ -133,15 +135,11 @@ internal sealed partial class GuiSuite
             studio.ActivateBookSource( BookSide.Revision, path );
             Execute( studio, "current-html", "view-design" );
 
-            EditableDesignParagraph Paragraph( string text ) => studio.EditorHost.GetVisualDescendants().OfType<EditableDesignParagraph>()
-                .Single( paragraph => paragraph.Tag is DocumentLocation { Side: BookSide.Revision, Path: path } && paragraph.Editor.Text?.Contains( text ) == true );
             var paragraph = Paragraph( word );
             var start = paragraph.Editor.Text!.IndexOf( word, StringComparison.Ordinal );
             paragraph.OpenEditor( start, start + word.Length );
             studio.UpdateLayout();
             var presenter = paragraph.Editor.GetVisualDescendants().OfType<DesignParagraphPresenter>().Single();
-            bool HasEmphasis( string text ) => presenter.TextLayout.TextLines.SelectMany( line => line.TextRuns ).OfType<ShapedTextRun>()
-                .Any( run => run.Text.Span.Contains( text, StringComparison.Ordinal ) && run.Properties.Typeface is { Weight: FontWeight.Bold, Style: FontStyle.Italic } );
             Check( paragraph.Editor.IsKeyboardFocusWithin && HasEmphasis( word ), "Entering the editor lost inline emphasis" );
             Check( paragraph.Editor.SelectedText == word, "Entering the editor lost the selection" );
             studio.KeyTextInput( replacement );
@@ -171,6 +169,13 @@ internal sealed partial class GuiSuite
             Check( content.GetElementById( "ref1" )?.GetAttribute( MarkupAttributes.Href ) == "#note1", "Export lost the footnote reference" );
             Check( content.GetElementById( "page2" ) is not null, "Export lost the page marker" );
             Check( Preserved( original, originalBytes ), "Revision editing changed the Original" );
+            return;
+
+            EditableDesignParagraph Paragraph( string text ) => studio.EditorHost.GetVisualDescendants().OfType<EditableDesignParagraph>()
+                .Single( paragraph => paragraph.Tag is DocumentLocation { Side: BookSide.Revision, Path: path } && paragraph.Editor.Text?.Contains( text ) == true );
+
+            bool HasEmphasis( string text ) => presenter.TextLayout.TextLines.SelectMany( line => line.TextRuns ).OfType<ShapedTextRun>()
+                .Any( run => run.Text.Span.Contains( text, StringComparison.Ordinal ) && run.Properties.Typeface is { Weight: FontWeight.Bold, Style: FontStyle.Italic } );
         } );
 
         Test( "Source folding analysis runs without StudioWindow and rejects superseded or disposed work",
@@ -196,12 +201,12 @@ internal sealed partial class GuiSuite
             editor.Text = "<root><broken>";
             var latest = features.UpdateNow();
             Pump( Task.WhenAll( previous, latest ) );
-            Check( !features.HasCurrentAnalysis && features.AnalysisError is not null && !features.Manager!.AllFoldings.Any() );
+            Check( features is { HasCurrentAnalysis: false, AnalysisError: not null } && !features.Manager!.AllFoldings.Any() );
             current = false;
             editor.Text = "<root/>";
             var before = notifications;
             Pump( features.UpdateNow() );
-            Check( notifications == before && !features.HasCurrentAnalysis && features.AnalysisError is null );
+            Check( notifications == before && features is { HasCurrentAnalysis: false, AnalysisError: null } );
             current = true;
             var pending = features.UpdateNow();
             before = notifications;

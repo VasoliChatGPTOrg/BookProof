@@ -109,7 +109,7 @@ public sealed class WorkspaceDockingState
         foreach ( var region in Enum.GetValues<ToolDockRegion>() )
         {
             var id = saved?.Selected?.GetValueOrDefault( region );
-            if ( id is not null && result.Panes.TryGetValue( id, out var pane ) && pane.Region == region && !pane.Hidden && !pane.Floating )
+            if ( id is not null && result.Panes.TryGetValue( id, out var pane ) && pane.Region == region && pane is { Hidden: false, Floating: false } )
             {
                 result.Selected[ region ] = id;
             }
@@ -137,13 +137,12 @@ public sealed class WorkspaceDockingState
             area.Width,
             area.Height,
             area.Scale
-        }.All( double.IsFinite ) && area.Width > 0 && area.Height > 0 && area.Scale > 0 ).ToArray();
+        }.All( double.IsFinite ) && area is { Width: > 0, Height: > 0, Scale: > 0 } ).ToArray();
         if ( areas.Length == 0 )
         {
             areas = [ DefaultWorkArea ];
         }
 
-        double Intersection( MonitorWorkArea area ) => Math.Max( 0, Math.Min( bounds.X + bounds.Width * bounds.Scale, area.X + area.Width ) - Math.Max( bounds.X, area.X ) ) * Math.Max( 0, Math.Min( bounds.Y + bounds.Height * bounds.Scale, area.Y + area.Height ) - Math.Max( bounds.Y, area.Y ) );
         var target = areas.OrderByDescending( Intersection ).First();
         bounds.Scale = target.Scale;
         bounds.Width = Math.Min( bounds.Width, target.Width / target.Scale );
@@ -152,6 +151,8 @@ public sealed class WorkspaceDockingState
         bounds.Y = Math.Clamp( bounds.Y, target.Y, Math.Max( target.Y, target.Y + target.Height - bounds.Height * target.Scale ) );
         bounds.HasPosition = true;
         return bounds;
+
+        double Intersection( MonitorWorkArea area ) => Math.Max( 0, Math.Min( bounds.X + bounds.Width * bounds.Scale, area.X + area.Width ) - Math.Max( bounds.X, area.X ) ) * Math.Max( 0, Math.Min( bounds.Y + bounds.Height * bounds.Scale, area.Y + area.Height ) - Math.Max( bounds.Y, area.Y ) );
     }
 
     private static double Bound( double value, double min, double max, double fallback ) => double.IsFinite( value ) ? Math.Clamp( value, min, max ) : fallback;

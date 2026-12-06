@@ -115,12 +115,13 @@ internal sealed class DictionaryLookupDialog : StudioDialog
         // The online page is opened only by this button; typing or looking a word up sends nothing.
         var online = ActionButton( "DictionaryLookupOnline", UiText.DictionaryLookupOnline, () => Close( Choice( DictionaryLookupAction.OpenOnline ) ) );
         ToolTip.SetTip( online, UiText.DictionaryLookupOnlineHelp );
-        void OfferOnline() => online.IsEnabled = OnlineLexicalLookup.Address( _word.Text, Language ) is not null;
         _word.WhenTextChanges( OfferOnline );
         OfferOnline();
         _dictionaries.SelectionChanged += ( _, _ ) => remove.IsEnabled = _dictionaries.SelectedItem is not null;
         Content = ChoiceForm( [ DialogTitle( UiText.DictionaryLookupCommandTitle ), WrappedText( UiText.DictionaryLookupHelp ), query, _status ], body, close, add, remove, online );
         LookUp();
+        return;
+        void OfferOnline() => online.IsEnabled = OnlineLexicalLookup.Address( _word.Text, Language ) is not null;
     }
 
     private string? Language => string.IsNullOrWhiteSpace( _language.Text ) ? null : _language.Text.Trim();

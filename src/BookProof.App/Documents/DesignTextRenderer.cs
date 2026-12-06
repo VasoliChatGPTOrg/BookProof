@@ -49,7 +49,6 @@ internal sealed class DesignTextRenderer( Control theme,
     {
         zoom *= reading?.Scale ?? 1;
         var proofing = presentation.Typography == DocumentTypography.Proofing;
-        string? Value( string property ) => proofing ? null : css.GetValueOrDefault( property );
         var fontSize = StylePresentation.Length( Value( CssProperties.FontSize ), StylePresentation.DefaultFontSize );
         var block = new DesignTextBlock
         {
@@ -78,6 +77,7 @@ internal sealed class DesignTextRenderer( Control theme,
 
         ApplyUniformTypography( block );
         return block;
+        string? Value( string property ) => proofing ? null : css.GetValueOrDefault( property );
     }
 
     internal void ApplyUniformTypography( TextBlock block )
@@ -109,6 +109,9 @@ internal sealed class DesignTextRenderer( Control theme,
         var byPath = _segmentsByPath ??= _projection.Segments.ToLookup( segment => segment.Document.Path, StringComparer.Ordinal );
         var segments = byPath[ buffer.Path ].ToDictionary( segment => segment.Node, segment => segment.Start );
         var positions = new Dictionary<IText, int>();
+        Map( original, copy );
+        return positions;
+
         void Map( INode left, INode right )
         {
             if ( left is IText originalText && right is IText previewText && originalText.Data == previewText.Data && segments.TryGetValue( originalText, out var position ) )
@@ -123,8 +126,6 @@ internal sealed class DesignTextRenderer( Control theme,
                 Map( left.ChildNodes[ index ], right.ChildNodes[ index ] );
             }
         }
-        Map( original, copy );
-        return positions;
     }
 
     internal void Fill( SelectableTextBlock display, IElement element, IReadOnlyDictionary<IText, int>? positions )
@@ -137,6 +138,7 @@ internal sealed class DesignTextRenderer( Control theme,
         Append( element );
         // Direct formatting marks are a view decoration: they describe the paragraph to assistive technology and never reach the book.
         AutomationProperties.SetItemStatus( display, directRanges > 0 ? UiText.Format( UiText.DirectFormattingRanges, directRanges ) : null );
+        return;
 
         void Append( INode node )
         {
@@ -288,6 +290,36 @@ internal sealed class DesignTextRenderer( Control theme,
         var text = node.Data;
         if ( text.Length == 0 )
             return;
+
+        if ( positions?.TryGetValue( node, out var start ) != true )
+        {
+            Add( text );
+            return;
+        }
+
+        var end = start + text.Length;
+        var changes = _changes.Where( change => change.End > start && change.Start < end ).ToArray();
+        if ( changes.Length == 0 )
+        {
+            Add( text );
+            return;
+        }
+
+        var cuts = new SortedSet<int> { start, end };
+        foreach ( var change in changes )
+        {
+            cuts.Add( Math.Max( change.Start, start ) );
+            cuts.Add( Math.Min( change.End, end ) );
+        }
+        var previous = start;
+        foreach ( var cut in cuts.Skip( 1 ) )
+        {
+            Add( text[ ( previous - start ) .. ( cut - start ) ], changes.Any( change => change.Start < cut && change.End > previous ) );
+            previous = cut;
+        }
+
+        return;
+
         void Add( string content, bool changed = false )
         {
             var run = new Run( content )
@@ -332,33 +364,6 @@ internal sealed class DesignTextRenderer( Control theme,
                 run.TextDecorations = StylePresentation.MergeDecorations( run.TextDecorations, original ? TextDecorations.Strikethrough : TextDecorations.Underline );
             }
             target.Add( run );
-        }
-
-        if ( positions?.TryGetValue( node, out var start ) != true )
-        {
-            Add( text );
-            return;
-        }
-
-        var end = start + text.Length;
-        var changes = _changes.Where( change => change.End > start && change.Start < end ).ToArray();
-        if ( changes.Length == 0 )
-        {
-            Add( text );
-            return;
-        }
-
-        var cuts = new SortedSet<int> { start, end };
-        foreach ( var change in changes )
-        {
-            cuts.Add( Math.Max( change.Start, start ) );
-            cuts.Add( Math.Min( change.End, end ) );
-        }
-        var previous = start;
-        foreach ( var cut in cuts.Skip( 1 ) )
-        {
-            Add( text[ ( previous - start ) .. ( cut - start ) ], changes.Any( change => change.Start < cut && change.End > previous ) );
-            previous = cut;
         }
     }
 }

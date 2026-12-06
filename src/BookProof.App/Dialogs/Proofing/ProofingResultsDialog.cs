@@ -30,7 +30,7 @@ internal sealed class ProofingResultsDialog : FindingNavigationDialog<ProofingDi
         {
             lines.Add( UiText.Format( UiText.GrammarProofingUnavailable, Languages( grammarUnsupported ) ) );
         }
-        if ( settings.CheckOcr && settings.OcrProvider == OcrProofingProvider.Disabled )
+        if ( settings is { CheckOcr: true, OcrProvider: OcrProofingProvider.Disabled } )
         {
             lines.Add( UiText.OcrProofingProviderUnavailable );
         }

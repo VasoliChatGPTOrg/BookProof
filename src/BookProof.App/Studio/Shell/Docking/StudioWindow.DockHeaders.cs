@@ -59,7 +59,6 @@ public sealed partial class StudioWindow
             Track( "hide-inspector", hide );
         }
 
-        string? Selected() => ToolDock?.SelectedId( region );
         pin.Click += ( _, _ ) =>
         {
             if ( Selected() is { } id )
@@ -80,11 +79,24 @@ public sealed partial class StudioWindow
                 return;
             if ( id == InspectorPane )
             {
-                await ExecuteAsync( "hide-inspector" );
+                await ExecuteAsync( "hide-inspector" ).ConfigureAwait(false);
                 return;
             }
             ToolDock!.Hide( id );
         } );
+
+        _dockHeaderUpdates.Add( Update );
+        tabs.SelectionChanged += ( _, _ ) => Update();
+
+        var frame = new Grid
+        {
+            RowDefinitions = new( "Auto,*" ),
+            Children = { header }
+        };
+        Place( frame, tabs, 1 );
+        return frame;
+
+        string? Selected() => ToolDock?.SelectedId( region );
 
         void Update()
         {
@@ -96,16 +108,6 @@ public sealed partial class StudioWindow
             title.Text = ToolTitle( id );
             pin.IsChecked = ToolDock!.IsPinned( id );
         }
-        _dockHeaderUpdates.Add( Update );
-        tabs.SelectionChanged += ( _, _ ) => Update();
-
-        var frame = new Grid
-        {
-            RowDefinitions = new( "Auto,*" ),
-            Children = { header }
-        };
-        Place( frame, tabs, 1 );
-        return frame;
     }
 
     private static Button DockAction( string icon, string title )

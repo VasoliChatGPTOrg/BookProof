@@ -62,14 +62,14 @@ public sealed partial class StudioWindow
         _commandRouter.Register( [ "font-size-increase", "font-size-decrease" ],
             async command =>
         {
-            await ApplyCharacterStyleAsync( command, CssProperties.FontSize, FontSizeSteps.Step( _inspectedCharacters?.GetValueOrDefault( CssProperties.FontSize ), command == "font-size-increase" ) );
+            await ApplyCharacterStyleAsync( command, CssProperties.FontSize, FontSizeSteps.Step( _inspectedCharacters?.GetValueOrDefault( CssProperties.FontSize ), command == "font-size-increase" ) ).ConfigureAwait(false);
             UpdateStyleInspector();
         },
             _ => InlineFormattingUnavailable() );
         _commandRouter.Register( "small-caps",
             async () =>
         {
-            await ApplyCharacterStyleAsync( "small-caps", CssProperties.FontVariantCaps, SmallCapsShown ? "normal" : SmallCapsValue );
+            await ApplyCharacterStyleAsync( "small-caps", CssProperties.FontVariantCaps, SmallCapsShown ? "normal" : SmallCapsValue ).ConfigureAwait(false);
             UpdateStyleInspector();
         },
             InlineFormattingUnavailable );
@@ -86,7 +86,7 @@ public sealed partial class StudioWindow
     /// <summary>Applies a picked family or size; a refused or failed pick shows the selection's actual values again.</summary>
     private async Task ApplyChosenCharactersAsync( string command )
     {
-        await ExecuteAsync( command );
+        await ExecuteAsync( command ).ConfigureAwait(false);
         UpdateStyleInspector();
     }
 
@@ -103,14 +103,14 @@ public sealed partial class StudioWindow
         SourceStructureResult result;
         try
         {
-            result = await Session.ApplyCharacterStyleAsync( target, property, value, work.Token );
+            result = await Session.ApplyCharacterStyleAsync( target, property, value, work.Token ).ConfigureAwait(false);
         }
         catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
         {
             ShowOperationFailure( error, UiText.Font, UiText.CharacterFormattingCouldNotBeApplied );
             return;
         }
-        await ShowContentTransactionAsync( input, result, UiText.CharacterFormattingApplied );
+        await ShowContentTransactionAsync( input, result, UiText.CharacterFormattingApplied ).ConfigureAwait(false);
     } );
 
     /// <summary>

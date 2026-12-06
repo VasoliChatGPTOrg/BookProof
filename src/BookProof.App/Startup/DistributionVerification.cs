@@ -25,8 +25,8 @@ internal static class DistributionVerification
         Console.Error.WriteLine( nameof( StudioRuntime.Create ) );
         using var runtime = StudioRuntime.Create();
         var applicationName = UiText.ApplicationName;
-        var original = await Book.LoadBytesAsync( "original.html", BundledAssets.Sample( "original.html" ) );
-        var revision = await Book.LoadBytesAsync( "revision.epub", BundledAssets.Sample( "revision.epub" ) );
+        var original = await Book.LoadBytesAsync( "original.html", BundledAssets.Sample( "original.html" ) ).ConfigureAwait(false);
+        var revision = await Book.LoadBytesAsync( "revision.epub", BundledAssets.Sample( "revision.epub" ) ).ConfigureAwait(false);
         var comparison = ComparisonEngine.Compare( original, revision, new() );
         if ( comparison.Changes.Count == 0 )
         {
@@ -88,7 +88,7 @@ internal static class DistributionVerification
             ReportOptions );
         if ( reportPath is not null )
         {
-            await File.WriteAllTextAsync( reportPath, report );
+            await File.WriteAllTextAsync( reportPath, report ).ConfigureAwait(false);
         }
 
         Console.WriteLine( report );

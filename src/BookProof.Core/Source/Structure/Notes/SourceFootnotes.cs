@@ -230,7 +230,7 @@ public static class SourceFootnotes
     private static int NoteInsertion( IReadOnlyList<SourceElement> elements, bool endnote )
     {
         var section = endnote ? elements.Where( element => element.InBody && IsEndnotesSection( element ) && !element.Empty ).MinBy( element => element.Start ) : null;
-        return section?.CloseStart ?? elements.Single( element => element.Local == HtmlTags.Body && element.Namespace == XmlNamespaces.Xhtml ).CloseStart;
+        return section?.CloseStart ?? elements.Single( element => element is { Local: HtmlTags.Body, Namespace: XmlNamespaces.Xhtml } ).CloseStart;
     }
 
     private static FootnoteChanges Update( FootnoteSources sources, NoteContext context, string path, int anchor, int active, FootnoteEdit edit, ValidationProfile profile, CancellationToken ct )

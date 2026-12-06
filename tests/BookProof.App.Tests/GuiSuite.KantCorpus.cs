@@ -239,7 +239,7 @@ internal sealed partial class GuiSuite
             var outOfText = footnotes.Count( pair => pair.Changes.HasFlag( FootnoteChange.OutOfText ) );
             var noteChanges = comparison.Changes.Count( change => comparison.AssessmentOf( change ).Aspect == ChangeAspect.Footnote );
             Console.WriteLine( $"  Kant corpus: {footnotes.Count} EPUB footnotes, {outOfText} found in the HTML running text, {noteChanges} running-text changes are moved footnotes" );
-            Check( footnotes.Count == 80 && outOfText >= KantCorpusNotesInHtml && outOfText <= KantCorpusNotesPartlyInHtml && noteChanges > 0,
+            Check( footnotes.Count == 80 && outOfText is >= KantCorpusNotesInHtml and <= KantCorpusNotesPartlyInHtml && noteChanges > 0,
                 $"The corpus notes kept in the HTML running text were not paired: {outOfText} of {footnotes.Count}" );
             studio.CloseTestSession();
         } );

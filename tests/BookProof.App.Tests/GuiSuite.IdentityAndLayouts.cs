@@ -34,7 +34,6 @@ internal sealed partial class GuiSuite
             studio.State.OpenDocuments[ BookSide.Original ] = [ "second.xhtml", "book.xhtml" ];
             studio.State.ViewFor( BookSide.Revision, "nav.xhtml" ).Editor = EditorView.Code;
             Pump( studio.RefreshLiveAsync() );
-            string[] Tabs( StudioWindow window ) => window.State.OpenDocumentPathsFor( window.State.ActiveSide, window.Session.BookFor( window.State.ActiveSide )! ).ToArray();
             Check( Tabs( studio ).SequenceEqual( new[] { "nav.xhtml", css, "book.xhtml" } ) );
             studio.ActivateBookSource( BookSide.Revision, "nav.xhtml" );
             Pump( studio.RefreshLiveAsync() );
@@ -57,6 +56,8 @@ internal sealed partial class GuiSuite
             Pump( reopened.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
             Check( Tabs( reopened ).SequenceEqual( new[] { "book.xhtml", "second.xhtml" } ) && reopened.State.OpenDocuments[ BookSide.Original ].SequenceEqual( new[] { "second.xhtml", "book.xhtml" } ) );
             reopened.CloseTestSession();
+            return;
+            string[] Tabs( StudioWindow window ) => window.State.OpenDocumentPathsFor( window.State.ActiveSide, window.Session.BookFor( window.State.ActiveSide )! ).ToArray();
         } );
 
         Test( "Accessible command names identify active Code Design and Split independently of tooltips and name focused source owners",
@@ -135,7 +136,6 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadBookAsync( BookSide.Revision, revision ) );
             studio.State.ViewFor( BookSide.Original, "book.xhtml" ).Editor = EditorView.Code;
             Execute( studio, "view-code" );
-            Border Header( BookSide side ) => SourceHeader( studio, side );
             studio.Views[ BookSide.Original ].Editors[ "book.xhtml" ].TextArea.Focus();
             Dispatcher.UIThread.RunJobs();
             Check( Header( BookSide.Original ).Classes.Contains( "studio-active-source" ) && !Header( BookSide.Revision ).Classes.Contains( "studio-active-source" ) && Header( BookSide.Original ).Classes.Contains( "studio-read-only" ) );
@@ -154,7 +154,7 @@ internal sealed partial class GuiSuite
                 $"Active revision classes {string.Join( ",", Header( BookSide.Revision ).Classes )}, border {Header( BookSide.Revision ).BorderThickness}" );
             Check( tab.Classes.Contains( "studio-draft" ) && Avalonia.Automation.AutomationProperties.GetHelpText( tab )!.Contains( "Invalid unapplied draft" ) );
             Execute( studio, "undo" );
-            Check( buffer.Draft == source && sibling.Draft == "<invalid" && tab.Classes.Contains( "studio-draft" ) && editor.SelectionStart == 12 && editor.SelectionLength == 4 );
+            Check( buffer.Draft == source && sibling.Draft == "<invalid" && tab.Classes.Contains( "studio-draft" ) && editor is { SelectionStart: 12, SelectionLength: 4 } );
             studio.PdfRenderer = new PdfPageCache( studio.Options.Pdf, ( _, page ) => PdfPng( 80 + page ) );
             Pump( studio.LoadLivePdfAsync( SampleBytes( "source.pdf" ), "state-scan.pdf" ) );
             Execute( studio, "three-way" );
@@ -162,6 +162,8 @@ internal sealed partial class GuiSuite
             var pdf = studio.EditorHost.GetVisualDescendants().OfType<Border>().Single( item => item.Name == "StudioPdfSourceHeader" );
             Check( pdf.Classes.Contains( "studio-active-source" ) && pdf.Classes.Contains( "studio-read-only" ) && !Header( BookSide.Revision ).Classes.Contains( "studio-active-source" ) );
             Check( Preserved( original, bytes ) && sibling.Draft == "<invalid" && buffer.Draft == source );
+            return;
+            Border Header( BookSide side ) => SourceHeader( studio, side );
         } );
         Test( "Document states keep keyboard focus selected tabs and hover distinct in both themes",
             () =>
@@ -187,7 +189,7 @@ internal sealed partial class GuiSuite
                 studio.UpdateLayout();
                 var outline = tab.GetVisualDescendants().OfType<Border>().Single( border => border.Name == "FocusOutline" );
                 var line = tab.GetVisualDescendants().OfType<Border>().Single( border => border.Name == "SelectionLine" );
-                Check( outline.IsVisible && outline.BorderThickness.Left == 2 && line.IsVisible, "Keyboard focus outline and selected-tab line were not distinct" );
+                Check( outline is { IsVisible: true, BorderThickness.Left: 2 } && line.IsVisible, "Keyboard focus outline and selected-tab line were not distinct" );
                 var command = studio.Commands[ "search-everywhere" ].OfType<Button>().Single();
                 Check( command.Focus( NavigationMethod.Tab ) );
                 Dispatcher.UIThread.RunJobs();
@@ -198,7 +200,7 @@ internal sealed partial class GuiSuite
                 studio.MouseMove( point );
                 Dispatcher.UIThread.RunJobs();
                 studio.UpdateLayout();
-                Check( other.IsPointerOver && !other.IsSelected && other.Background is Avalonia.Media.ISolidColorBrush, "Hover did not remain separate from selection" );
+                Check( other is { IsPointerOver: true, IsSelected: false, Background: Avalonia.Media.ISolidColorBrush }, "Hover did not remain separate from selection" );
                 PumpPosition( studio );
                 foreach ( var visual in studio.GetVisualDescendants() )
                 {
@@ -312,7 +314,6 @@ internal sealed partial class GuiSuite
             editor.TextArea.Focus();
             var scope = studio.State.Scope;
             var flow = studio.State.Flow;
-            MenuItem Option( string command ) => ComparisonOption( studio, command );
             Check( Option( "ignore-whitespace" ).IsChecked && Option( "ignore-soft-hyphens" ).IsChecked && !Option( "include-hidden" ).IsChecked && Option( "ignore-soft-hyphens" ).ToggleType == MenuItemToggleType.CheckBox );
             Option( "ignore-soft-hyphens" ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
             Pump( studio.CommandTask );
@@ -325,16 +326,17 @@ internal sealed partial class GuiSuite
             Execute( studio, "ignore-whitespace" );
             Check( list.ItemCount == 0 && Option( "ignore-whitespace" ).IsChecked );
             editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-            Check( editor.SelectionStart == 12 && editor.SelectionLength == 4 && buffer.Draft == draft && other.Draft == "<invalid" && other.Modified && before.Resources.All( r => r.Value.SequenceEqual( original[ r.Key ] ) ) && after.GetDocumentSource( "book.xhtml" ) == changed && studio.State.Scope == scope && studio.State.Flow == flow );
+            Check( editor is { SelectionStart: 12, SelectionLength: 4 } && buffer.Draft == draft && other is { Draft: "<invalid", Modified: true } && before.Resources.All( r => r.Value.SequenceEqual( original[ r.Key ] ) ) && after.GetDocumentSource( "book.xhtml" ) == changed && studio.State.Scope == scope && studio.State.Flow == flow );
             var help = Avalonia.Automation.AutomationProperties.GetHelpText( Find<MenuItem>( studio, "StudioComparisonOptions" ) )!;
             Check( help.Contains( "Ignore whitespace: On" ) && help.Contains( "Ignore soft hyphens: On" ) && help.Contains( "pending drafts are not compared" ) && help.Contains( "Hidden text: Excluded" ) );
             Check( Avalonia.Automation.AutomationProperties.GetHelpText( Option( "ignore-soft-hyphens" ) )!.Contains( "U+00AD" ) );
+            return;
+            MenuItem Option( string command ) => ComparisonOption( studio, command );
         } );
         Test( "Comparison, Find, Explorer and review labels come from the UI catalog and one command table",
             () =>
         {
             var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
-            MenuItem Option( string command ) => ComparisonOption( studio, command );
             var options = Find<MenuItem>( studio, "StudioComparisonOptions" );
             foreach ( var ( command, label, caption ) in new[]
             {
@@ -378,13 +380,17 @@ internal sealed partial class GuiSuite
             Check( Avalonia.Automation.AutomationProperties.GetName( reviewed ) == UiText.MarkPending, "Review toggle did not offer the pending state" );
 
             string[] tones = [ "studio-accent-command", "studio-success-command", "studio-danger-command" ];
+            Check( Toned( "reviewed", tones[ 0 ] ) && Toned( "accept", tones[ 1 ] ) && Toned( "open-pdf", tones[ 2 ] ) && Toned( "export" ),
+                "A placed command lost or gained the tone of its definition" );
+            return;
+
+            MenuItem Option( string command ) => ComparisonOption( studio, command );
+
             bool Toned( string command, params string[] expected )
             {
                 var buttons = studio.Commands[ command ].OfType<Button>().ToArray();
                 return buttons.Length > 0 && buttons.All( button => button.Classes.Intersect( tones ).SequenceEqual( expected ) );
             }
-            Check( Toned( "reviewed", tones[ 0 ] ) && Toned( "accept", tones[ 1 ] ) && Toned( "open-pdf", tones[ 2 ] ) && Toned( "export" ),
-                "A placed command lost or gained the tone of its definition" );
         } );
         // Introduced by 2cdf9ebe "Wire explicit persistent semantic comparison options" (no issue cited):
         // normalization, hidden content and footnote scope stay explicit, independent and portable through a saved
@@ -408,7 +414,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "include-hidden" );
             Check( studio.Session.Project.Options.IncludeHidden && MenuChecked( studio, "include-hidden" ) && list.ItemCount > 0 && list.Items.OfType<TextChange>().All( change => !change.BeforeText.Contains( "ignored" ) && !change.AfterText.Contains( "ignored" ) ) );
             Execute( studio, "compare-notes" );
-            Check( studio.Session.Project.Options.Scope == TextScope.Footnotes && studio.Session.Project.Options.IncludeHidden && list.ItemCount == 0 );
+            Check( studio.Session.Project.Options is { Scope: TextScope.Footnotes, IncludeHidden: true } && list.ItemCount == 0 );
             Execute( studio, "compare-all" );
             Check( list.ItemCount > 0 && studio.Session.Project.Options.IncludeHidden );
             Execute( studio, "ignore-whitespace", "ignore-soft-hyphens" );
@@ -441,8 +447,6 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadBookAsync( BookSide.Original, original ) );
             Pump( studio.LoadBookAsync( BookSide.Revision, revision ) );
             Execute( studio, "sync-manual" );
-            TextBlock Label( BookSide side, string suffix ) => studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single( item => item.Name == $"Studio{side}Source{suffix}" );
-            Border Heading( BookSide side ) => studio.EditorHost.GetVisualDescendants().OfType<Border>().Single( item => item.Name == $"Studio{side}SourceHeader" );
             foreach ( var command in new[] { "view-code", "view-split", "view-design" } )
             {
                 Pump( studio.ExecuteAsync( command ) );
@@ -473,6 +477,9 @@ internal sealed partial class GuiSuite
                 SaveCapture( studio, "source-identities-" + theme + ".png" );
             }
             Check( buffer.Draft == draft && buffer.Modified && Preserved( original, baseline ) && studio.Session.Project.PdfContent.SequenceEqual( bytes ) );
+            return;
+            TextBlock Label( BookSide side, string suffix ) => studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single( item => item.Name == $"Studio{side}Source{suffix}" );
+            Border Heading( BookSide side ) => studio.EditorHost.GetVisualDescendants().OfType<Border>().Single( item => item.Name == $"Studio{side}SourceHeader" );
         } );
         Test( "Source pane Revision metadata and CSS resources are editable and identities survive repeated pane rebuilds",
             () =>
@@ -539,16 +546,16 @@ internal sealed partial class GuiSuite
             host.RowDefinitions[ StudioWindow.DocumentToolRow ].Height = new( 220 );
             Execute( studio, "layout-save" );
             var saved = studio.State.LayoutPresets[ WorkspaceLayoutKind.Compare ];
-            Check( saved.Tools.NavigatorWidth == 300 && saved.Tools.InspectorWidth == 280 && saved.Tools.BottomHeight == 220 && saved.Tools.ToolTab == BottomTool.Find && saved.RibbonTab == StudioRibbonTab.Epub && saved.Sources[ BookSide.Original ].Editor == EditorView.Code && saved.Sources[ BookSide.Revision ].Editor == EditorView.Split,
+            Check( saved is { Tools: { NavigatorWidth: 300, InspectorWidth: 280, BottomHeight: 220, ToolTab: BottomTool.Find }, RibbonTab: StudioRibbonTab.Epub } && saved.Sources[ BookSide.Original ].Editor == EditorView.Code && saved.Sources[ BookSide.Revision ].Editor == EditorView.Split,
                 $"Saved tools {saved.Tools.NavigatorWidth}/{saved.Tools.InspectorWidth}/{saved.Tools.BottomHeight}/tab{saved.Tools.ToolTab}, sources {saved.Sources[ BookSide.Original ].Editor}/{saved.Sources[ BookSide.Revision ].Editor}" );
             Execute( studio, "layout-edit" );
             Check( studio.State.Mode == WorkMode.Edit && !studio.BottomHost.IsVisible && host.RowDefinitions[ StudioWindow.DocumentToolRow ].Height.Value == 0 && host.RowDefinitions[ StudioWindow.DocumentToolDividerRow ].Height.Value == 0 && Find<TabControl>( studio, "StudioNavigator" ).SelectedIndex == 1 );
             Execute( studio, "layout-compare" );
-            Check( studio.State.Mode == WorkMode.Compare && !studio.State.ThreeWay && studio.State.NavigatorPinned && studio.State.InspectorPinned && studio.Body.ColumnDefinitions[ 0 ].Width.Value == 300 && studio.Body.ColumnDefinitions[ 4 ].Width.Value == 280 && studio.BottomHost.IsVisible && host.RowDefinitions[ StudioWindow.DocumentToolRow ].Height.Value == 220 && studio.State.RibbonTab == StudioRibbonTab.Epub );
+            Check( studio.State is { Mode: WorkMode.Compare, ThreeWay: false, NavigatorPinned: true, InspectorPinned: true } && studio.Body.ColumnDefinitions[ 0 ].Width.Value == 300 && studio.Body.ColumnDefinitions[ 4 ].Width.Value == 280 && studio.BottomHost.IsVisible && host.RowDefinitions[ StudioWindow.DocumentToolRow ].Height.Value == 220 && studio.State.RibbonTab == StudioRibbonTab.Epub );
             Check( Find<TabControl>( studio, "StudioInspectorTabs" ).SelectedIndex == 2 && Find<TabControl>( studio, "StudioToolTabs" ).SelectedIndex == 2 && studio.State.TwoWayPaneWeights.SequenceEqual( new[] { .35, .65 } ) && studio.State.StackedSplits[ BookSide.Revision ] && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).SplitRatio == .4 && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom == 1.3 );
             source = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-            Check( source.SelectionStart == 15 && source.SelectionLength == 5, "Code selection changed across layout presets" );
-            Check( buffer.Draft == draft && buffer.Modified && sibling.Draft == "<invalid" && sibling.Modified && Preserved( original, bytes ) && studio.Session.ChangeVersion == version + 1, "Layout applied or changed book drafts" );
+            Check( source is { SelectionStart: 15, SelectionLength: 5 }, "Code selection changed across layout presets" );
+            Check( buffer.Draft == draft && buffer.Modified && sibling is { Draft: "<invalid", Modified: true } && Preserved( original, bytes ) && studio.Session.ChangeVersion == version + 1, "Layout applied or changed book drafts" );
             ResizeStudio( studio, 980 );
             Check( studio.Body.ColumnDefinitions[ 0 ].Width.Value + studio.Body.ColumnDefinitions[ 4 ].Width.Value <= 478.01 && studio.EditorHost.Bounds.Width >= 470, "Pinned panels starved the editor" );
         } );
@@ -607,7 +614,7 @@ internal sealed partial class GuiSuite
             studio.PdfRenderer = new PdfPageCache( studio.Options.Pdf, ( _, page ) => PdfPng( 80 + page ) );
             Pump( studio.LoadLivePdfAsync( bytes, "layout.pdf" ) );
             Execute( studio, "sync-manual", "layout-pdf" );
-            Check( studio.State.ThreeWay && studio.State.InspectorHidden );
+            Check( studio.State is { ThreeWay: true, InspectorHidden: true } );
             studio.State.InspectorHidden = false;
             studio.State.InspectorPinned = true;
             studio.State.ThreeWayPaneWeights = [ .25, .45, .3 ];
@@ -620,9 +627,9 @@ internal sealed partial class GuiSuite
             Execute( studio, "layout-save" );
             var page = studio.Session.Project.PdfPage;
             Execute( studio, "layout-reset" );
-            Check( studio.State.ThreeWay && studio.State.InspectorHidden && !studio.State.InspectorPinned && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Editor == EditorView.Design && studio.State.LayoutPresets.ContainsKey( WorkspaceLayoutKind.PdfCompare ) );
+            Check( studio.State is { ThreeWay: true, InspectorHidden: true, InspectorPinned: false } && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Editor == EditorView.Design && studio.State.LayoutPresets.ContainsKey( WorkspaceLayoutKind.PdfCompare ) );
             Execute( studio, "layout-pdf" );
-            Check( !studio.State.InspectorHidden && studio.State.InspectorPinned && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Editor == EditorView.Code && studio.State.ThreeWayPaneWeights.SequenceEqual( new[] { .25, .45, .3 } ) && host.RowDefinitions[ StudioWindow.DocumentToolRow ].Height.Value == 210 && studio.State.PdfView.Zoom == zoom && studio.State.PdfView.NightColors && studio.Session.Project.PdfPage == page && studio.Session.Project.PdfContent.SequenceEqual( bytes ),
+            Check( studio.State is { InspectorHidden: false, InspectorPinned: true } && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Editor == EditorView.Code && studio.State.ThreeWayPaneWeights.SequenceEqual( new[] { .25, .45, .3 } ) && host.RowDefinitions[ StudioWindow.DocumentToolRow ].Height.Value == 210 && studio.State.PdfView.Zoom == zoom && studio.State.PdfView.NightColors && studio.Session.Project.PdfPage == page && studio.Session.Project.PdfContent.SequenceEqual( bytes ),
                 $"PDF restored hidden={studio.State.InspectorHidden}, pinned={studio.State.InspectorPinned}, source={studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Editor}, weights={string.Join( ",", studio.State.ThreeWayPaneWeights )}, tools={host.RowDefinitions[ StudioWindow.DocumentToolRow ].Height.Value}, zoom={studio.State.PdfView.Zoom}, night={studio.State.PdfView.NightColors}, page={studio.Session.Project.PdfPage}/{page}" );
             var path = Path.Combine( TempDirectory, "saved-workspace-layout.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
@@ -630,7 +637,7 @@ internal sealed partial class GuiSuite
             var reopened = OpenStudio( "edit" );
             reopened.PdfRenderer = new PdfPageCache( reopened.Options.Pdf, ( _, p ) => PdfPng( 80 + p ) );
             Pump( reopened.LoadProjectLiveAsync( path ) );
-            Check( reopened.State.ThreeWay && reopened.State.LayoutPresets.Count == 1 && reopened.State.InspectorPinned && !reopened.State.InspectorHidden && Find<TabControl>( reopened, "StudioToolTabs" ).SelectedIndex == 1 && ( ( Grid ) reopened.DocumentHost.Content! ).RowDefinitions[ StudioWindow.DocumentToolRow ].Height.Value == 210 && reopened.State.PdfView.Zoom == zoom && reopened.State.PdfView.NightColors && reopened.Session.Project.PdfContent.SequenceEqual( bytes ) );
+            Check( reopened.State is { ThreeWay: true, LayoutPresets.Count: 1, InspectorPinned: true, InspectorHidden: false } && Find<TabControl>( reopened, "StudioToolTabs" ).SelectedIndex == 1 && ( ( Grid ) reopened.DocumentHost.Content! ).RowDefinitions[ StudioWindow.DocumentToolRow ].Height.Value == 210 && reopened.State.PdfView.Zoom == zoom && reopened.State.PdfView.NightColors && reopened.Session.Project.PdfContent.SequenceEqual( bytes ) );
             Execute( reopened, "layout-edit" );
             Check( !reopened.BottomHost.IsVisible );
             Execute( reopened, "focus-find" );
@@ -677,12 +684,11 @@ internal sealed partial class GuiSuite
             var error = Find<TextBlock>( dialog, "StyleError" );
             var apply = Find<Button>( dialog, "StyleApply" );
             var color = Find<TextBox>( dialog, "Style-color" );
-            Avalonia.Media.Color Brush( Avalonia.Media.IBrush? brush ) => ( ( Avalonia.Media.ISolidColorBrush ) brush! ).Color;
             foreach ( var ( preference, name ) in new[]
-            {
-                ( AppearancePreference.Light, "light" ),
-                ( AppearancePreference.Dark, "dark" )
-            } )
+                     {
+                         ( AppearancePreference.Light, "light" ),
+                         ( AppearancePreference.Dark, "dark" )
+                     } )
             {
                 StudioAppearance.Show( preference );
                 Dispatcher.UIThread.RunJobs();
@@ -703,6 +709,8 @@ internal sealed partial class GuiSuite
             Check( buffer.Draft == draft && Preserved( book, bytes ) );
             dialog.Close();
             StudioAppearance.Show( AppearancePreference.Light );
+            return;
+            Avalonia.Media.Color Brush( Avalonia.Media.IBrush? brush ) => ( ( Avalonia.Media.ISolidColorBrush ) brush! ).Color;
         } );
         Test( "Shared UI palette reaches detached docking headers and real unsaved-project dialogs through live theme changes",
             () =>
@@ -727,7 +735,6 @@ internal sealed partial class GuiSuite
             var studio = OpenStudio( "edit" );
             var task = new StudioChoices().UnsavedProjectAsync( studio );
             var unsaved = studio.OwnedWindows.Single( window => window.Name == "StudioUnsavedDialog" );
-            Avalonia.Media.Color Brush( Avalonia.Media.IBrush? brush ) => ( ( Avalonia.Media.ISolidColorBrush ) brush! ).Color;
             foreach ( var preference in new[] { AppearancePreference.Light, AppearancePreference.Dark } )
             {
                 StudioAppearance.Show( preference );
@@ -742,6 +749,8 @@ internal sealed partial class GuiSuite
             Check( content.Parent is TabItem );
             host.Close();
             StudioAppearance.Show( AppearancePreference.Light );
+            return;
+            Avalonia.Media.Color Brush( Avalonia.Media.IBrush? brush ) => ( ( Avalonia.Media.ISolidColorBrush ) brush! ).Color;
         } );
     }
 

@@ -50,6 +50,7 @@ internal sealed class UnicodeInsertionDialog : StudioDialog
         input.TextChanged += ( _, _ ) => Update();
         choices.SelectionChanged += ( _, _ ) => Update();
         Filter();
+        return;
 
         static ViewChoice<string> Choice( char symbol, string name ) => new( symbol.ToString(), $"U+{( int ) symbol:X4}  {symbol} · {name}" );
         string? Selected() => string.IsNullOrWhiteSpace( input.Text ) ? ( choices.SelectedItem as ViewChoice<string> )?.Value : CodePoint( input.Text );
