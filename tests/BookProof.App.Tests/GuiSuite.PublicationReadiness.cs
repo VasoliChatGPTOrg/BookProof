@@ -45,7 +45,7 @@ internal sealed partial class GuiSuite
         Check( studio.Session.ChangeVersion == version && Preserved( studio.Session.Project.After!, baseline ) && studio.Session.Dirty == dirty, "Showing the dashboard changed the book" );
 
         // Settling the missing author runs the existing Metadata command, with its own form and undoable edit.
-        var missing = offered![ PublicationCheckKind.Creator ];
+        var missing = offered[ PublicationCheckKind.Creator ];
         Check( PublicationReadinessText.Command( missing ) == "metadata" && PublicationReadinessText.Command( offered[ PublicationCheckKind.Cover ] ) == "book-cover"
             && PublicationReadinessText.Command( offered[ PublicationCheckKind.Contents ] ) == "toc" && PublicationReadinessText.Command( offered[ PublicationCheckKind.Validation ] ) == "validation"
             && PublicationReadinessText.Command( offered[ PublicationCheckKind.Format ] ) is null,
