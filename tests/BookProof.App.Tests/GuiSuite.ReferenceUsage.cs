@@ -8,7 +8,8 @@ internal sealed partial class GuiSuite
     // locations ...; Exact anchor selection and navigation; distinguish absent provider from demo data, no fake Zotero
     // connection"; "Test local provider/import and offline states, multiple locators ..., original editor controls"):
     // the used sources are the project's own library and citations, each place with its own locator; a found place is
-    // opened in the real editor, a lost place says why, an empty library offers nothing, and nothing is changed.
+    // opened in the real editor, a lost place says why, an empty library offers nothing, the records are searched by
+    // their own fields and state their origin ("catalog search, item details"), and nothing is changed.
     private void ReferenceUsageChecks() => Test( "Used sources lists the project's library with the places that cite each record, opens a found place and states a lost one without changing the book",
         () =>
     {
@@ -82,12 +83,25 @@ internal sealed partial class GuiSuite
                 UiText.Format( UiText.ReferenceUsageLostRow, "book.xhtml", "(Kant, 1790)", UiText.ReferenceUsageMissing )
             ] ) && places.SelectedIndex == 0 && go.IsEnabled,
             "The places of the first record are not listed with locator and lost state: " + string.Join( " | ", Rows( places ) ) );
+        var details = Find<TextBlock>( dialog, "ReferenceUsageDetails" );
+        Check( details.Text == UiText.Format( UiText.ReferenceUsageOrigin, "bibtex", "kant.bib" ) && details.Text == ReferenceUsageText.Details( CitationLinkRecords[ 0 ] ),
+            "The chosen record does not state where it was imported from: " + details.Text );
         SaveCapture( dialog, "reference-usage-dialog.png" );
         places.SelectedIndex = 1;
         Check( !go.IsEnabled, "A lost place can be opened" );
         sources.SelectedIndex = 1;
         Check( Rows( places ).Length == 2 && Rows( places )[ 1 ] == UiText.Format( UiText.ReferenceUsageLocatorRow, UiText.Format( UiText.ReferenceUsageLocationRow, 2, "book.xhtml", "(Kant 1793, 12)" ), UiText.CitationLocatorChapter, "12" ) && go.IsEnabled,
             "Choosing another record did not list its places" );
+
+        // #467 "catalog search": the search narrows the records by their own fields and an unmatched search lists none.
+        var filter = Find<TextBox>( dialog, "ReferenceUsageFilter" );
+        filter.Text = "1793";
+        Check( Rows( sources ).SequenceEqual( [ ReferenceUsageText.Row( usage.References[ 1 ] ) ] ) && sources.SelectedIndex == 0 && Rows( places ).Length == 2 && go.IsEnabled,
+            "Searching for a date did not narrow the records to the one that states it" );
+        filter.Text = "no such source";
+        Check( Rows( sources ).Length == 0 && Rows( places ).Length == 0 && !go.IsEnabled && details.Text == "", "An unmatched search still lists a record or offers a place" );
+        filter.Text = "";
+        Check( Rows( sources ).Length == 2 && sources.SelectedIndex == 0, "Clearing the search did not bring every record back" );
 
         Check( studio.Session.ChangeVersion == version && ReferenceEquals( studio.Session.Project.Citations, library ), "Used sources changed the session or the library" );
         CloseKeepingDraft( studio, dialog, buffer, draft, baseline, "Used sources changed the book or the draft" );

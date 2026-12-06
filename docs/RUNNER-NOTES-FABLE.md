@@ -27,8 +27,8 @@ only if the remaining points ("Not done" in its section) are split into their ow
 | #463 Structure surface | `2c2a4b0`, `ed19c85` | Read-only overview of linked contents, spine and manifest; spine move checked against it. | Editing operations from the overview, a docked pane. |
 | #471 Regression | `266c131` | Command matrix, its CI ratchet, the refused-command check. | Most of the audit. |
 | #440 Dictionary | `08b2af5`, `5933ff5` | StarDict reader, language-aware look-up, look-up command with dialog and imported dictionaries. | Reading popup, ribbon/context-menu placement, online look-up. |
-| #467 Research layout | `8c60a4f` | Read-only Used sources overview with citing places. | Docked Research pane, catalog search, item details, exact text selection. |
-| #439 Ink | `1d9c032`, next push | Core model; drawing and erasing on Design blocks with pen, pencil, marker and eraser tools. | Ribbon placement, custom color and width, margin canvas, touch/stylus and tablet evidence, orphan list. |
+| #467 Research layout | `8c60a4f`, second slice below | Read-only Used sources overview with citing places, search of the records, origin and identifiers of the chosen record. | Docked Research pane, exact text selection, online catalog. |
+| #439 Ink | `1d9c032`, `93bf7e9`, `be021e0` | Core model; drawing and erasing on Design blocks with pen, pencil, marker and eraser tools. | Ribbon placement, custom color and width, margin canvas, touch/stylus and tablet evidence, orphan list. |
 
 ## 2026-12-05 — #439 Ink: anchored stroke model, eraser hit testing and undo (Core)
 
@@ -107,6 +107,16 @@ Not done from #467:
 - Catalog search and item details, notes/index/bibliography lists in the same surface.
 - Selecting the exact cited text range after navigation (the anchor element is opened), and following the caret.
 - Citation editing/Undo/export from the overview (the existing commands own these and are unchanged).
+
+### #467 second slice — catalog search and record details (2026-12-06)
+
+- `ReferenceUsage.Matching( filter )` (Core) narrows the records by creators, title, date, container, edition,
+  DOI/ISBN/ISSN and key, case-insensitively; an empty filter matches all.
+- The dialog has a search field (`ReferenceUsageFilter`) and a details line (`ReferenceUsageDetails`) with the
+  chosen record's kind, container, identifiers, language and import origin. Still read-only.
+- Local evidence: Core suite 603 passed; GUI filter "Used sources" 1 passed; capture `reference-usage-dialog.png`
+  inspected (search field, origin line, both lists); clones 0; tests/ci 89 OK.
+- Not done: docked Research pane, selecting the exact cited text after opening, online catalog search.
 
 ## 2026-12-05 — #440 Dictionary: offline lexical dictionaries and language-aware lookup (Core)
 

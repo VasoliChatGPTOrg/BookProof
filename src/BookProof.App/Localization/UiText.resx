@@ -10861,4 +10861,10 @@ Suggestion: {4}</value>
   <data name="InkNothingToErase" xml:space="preserve">
     <value>There is no ink stroke here to erase.</value>
   </data>
+  <data name="ReferenceUsageFilter" xml:space="preserve">
+    <value>Search the sources</value>
+  </data>
+  <data name="ReferenceUsageOrigin" xml:space="preserve">
+    <value>From {0}, library {1}</value>
+  </data>
 </root>

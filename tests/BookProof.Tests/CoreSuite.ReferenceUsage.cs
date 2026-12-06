@@ -5,7 +5,8 @@ internal sealed partial class CoreSuite
     // Issue #467 ("Reuse existing Zotero/CSL provider and citation model; catalog/search, item details, used sources and
     // linked document locations ...; Exact anchor selection and navigation; distinguish absent provider from demo data";
     // "Test ... multiple locators"): the usage of the project's own library lists every record with the places that cite
-    // it in reading order, keeps each place's own locator, states a place whose text is gone and changes nothing.
+    // it in reading order, keeps each place's own locator, states a place whose text is gone, searches the catalog by a
+    // record's own fields and changes nothing.
     private Task ReferenceUsageChecks() => Test( "Reference usage lists every library record with its citing places in reading order, their own locators and the places that are no longer found",
         async () =>
     {
@@ -44,6 +45,9 @@ internal sealed partial class CoreSuite
                 ( later.Id, CitationAnchorStatus.Resolved, 3 ), ( removed.Id, CitationAnchorStatus.Missing, null ), ( repeated.Id, CitationAnchorStatus.Ambiguous, ( int? ) null )
             ] ) && others[ 1 ].Occurrence.Anchor == removed.Anchor,
             "A place whose text is gone or repeated is not stated with its saved anchor: " + string.Join( ", ", others.Select( place => place.Status ) ) );
+        Check( usage.Matching( "  second WORK " ).Select( reference => reference.Item ).SequenceEqual( [ second ] ) && usage.Matching( "work" ).Length == 3 && usage.Matching( null ).Length == 3
+            && usage.Matching( "c" ).Select( reference => reference.Item ).SequenceEqual( [ second, unused ] ) && usage.Matching( "absent" ).IsEmpty,
+            "Searching the records does not match their title or key regardless of case" );
         Check( ReferenceUsage.Read( new(), book ) is { References.IsEmpty: true, Citations: 0, NotFound: 0, Used: 0 }, "An empty library is not an empty usage" );
         Check( SameResources( book, bytes ), "Reading the usage changed the book" );
     } );

@@ -24,6 +24,26 @@ public sealed record ReferenceUsage( ImmutableArray<UsedReference> References, i
 
     public int Unused => References.Length - Used;
 
+    /// <summary>
+    /// The records whose creators, title, date, container, identifiers or key contain <paramref name="filter"/>, in the
+    /// library's order; an empty filter matches every record.
+    /// </summary>
+    public ImmutableArray<UsedReference> Matching( string? filter )
+    {
+        if ( string.IsNullOrWhiteSpace( filter ) )
+            return References;
+        var sought = filter.Trim();
+        return [ .. References.Where( reference => SearchedText( reference.Item ).Any( text => text?.Contains( sought, StringComparison.CurrentCultureIgnoreCase ) == true ) ) ];
+    }
+
+    private static IEnumerable<string?> SearchedText( BibliographicItem item )
+    {
+        var metadata = item.Metadata;
+        return metadata.Creators
+            .SelectMany( creator => new[] { creator.Family, creator.Given, creator.Literal } )
+            .Concat( [ metadata.Title, metadata.Date, metadata.Container, metadata.Edition, metadata.Doi, metadata.Isbn, metadata.Issn, item.Key.Item ] );
+    }
+
     public static ReferenceUsage Read( CitationLibrary library, Book revision, CancellationToken cancellationToken = default )
     {
         var found = CitationReadingOrder.Of( library, revision, cancellationToken ).Occurrences

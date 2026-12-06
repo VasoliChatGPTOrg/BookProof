@@ -10861,4 +10861,10 @@ Predlog: {4}</value>
   <data name="InkNothingToErase" xml:space="preserve">
     <value>Ovde nema poteza mastila za brisanje.</value>
   </data>
+  <data name="ReferenceUsageFilter" xml:space="preserve">
+    <value>Pretraži izvore</value>
+  </data>
+  <data name="ReferenceUsageOrigin" xml:space="preserve">
+    <value>Iz {0}, biblioteka {1}</value>
+  </data>
 </root>
