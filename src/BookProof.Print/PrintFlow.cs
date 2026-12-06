@@ -78,7 +78,10 @@ internal sealed class PrintFlow
 
     internal ImmutableArray<PrintFinding> Findings { get; }
 
+    /// <param name="book">The snapshot of the book whose documents the flow joins.</param>
     /// <param name="styles">The profile's CSS settings, applied to the copies of the documents and stylesheets the flow is built from.</param>
+    /// <param name="additions">The front matter, notes and contents the profile adds to the flow.</param>
+    /// <param name="cancellationToken">Cancels the build.</param>
     internal static PrintFlow Build( BookSnapshot book, PrintStyles styles, Additions additions, CancellationToken cancellationToken )
     {
         var matter = additions.Matter;
