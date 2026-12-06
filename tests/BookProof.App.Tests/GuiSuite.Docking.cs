@@ -286,7 +286,7 @@ internal sealed partial class GuiSuite
         {
             var ( studio, original, bytes ) = OpenNavigationBooks();
             Execute( studio, "current-html", "view-code" );
-            var ( buffer, _, _ ) = ArrangeCodeDraft( studio, "book.xhtml", "<!-- unique-floating-needle -->" );
+            var ( buffer, _ ) = ArrangeCodeDraft( studio, "book.xhtml", "<!-- unique-floating-needle -->" );
             var field = Find<TextBox>( studio, "StudioFind" );
             var results = Find<ListBox>( studio, "StudioFindResults" );
             Pump( studio.ChangeToolDockAsync( "left", "find" ) );
@@ -363,7 +363,7 @@ internal sealed partial class GuiSuite
             Check( problems.ItemCount > 0 && ReferenceEquals( content, studio.ToolDock.ContentFor( "validation" ) ) );
             var path = Path.Combine( TempDirectory, "floating-shortcut-save.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
-            var buffer = AppendToDraft( studio, "book.xhtml", "<!-- floating shortcut save -->" );
+            AppendToDraft( studio, "book.xhtml", "<!-- floating shortcut save -->" );
             var window = studio.ToolDock.FloatingWindow( "validation" )!;
             window.KeyPress( Key.S, CommandKey, PhysicalKey.S, "s" );
             window.KeyRelease( Key.S, CommandKey, PhysicalKey.S, "s" );
@@ -540,7 +540,7 @@ internal sealed partial class GuiSuite
         {
             var ( studio, original, bytes ) = OpenNavigationBooks( "edit" );
             Execute( studio, "mode-edit", "current-html", "view-code" );
-            var ( buffer, _, draft ) = ArrangeCodeDraft( studio, "book.xhtml", "<!-- keep active draft -->", 12, 4 );
+            var ( buffer, draft ) = ArrangeCodeDraft( studio, "book.xhtml", "<!-- keep active draft -->", 12, 4 );
             var prompts = 0;
             studio.Answers.CloseDocument = _ =>
                     {

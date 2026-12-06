@@ -307,7 +307,7 @@ internal sealed partial class GuiSuite
         return buffer;
     }
 
-    private static ( SourceBuffer Buffer, AvaloniaEdit.TextEditor Editor, string Draft ) ArrangeCodeDraft( StudioWindow studio,
+    private static ( SourceBuffer Buffer, string Draft ) ArrangeCodeDraft( StudioWindow studio,
         string path, string suffix, int? selectionStart = null, int selectionLength = 0 )
     {
         var buffer = AppendToDraft( studio, path, suffix );
@@ -317,7 +317,7 @@ internal sealed partial class GuiSuite
             editor.Select( start, selectionLength );
         }
 
-        return ( buffer, editor, buffer.Draft );
+        return ( buffer, buffer.Draft );
     }
 
     private static void PlaceLinkBookCaret( StudioWindow studio, string mode, int offset )
