@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs.Source;
 
 /// <summary>Confirms the index term for the selected occurrence and names the index document and the entry's existing locators.</summary>
 internal sealed class IndexEntryDialog : StudioDialog

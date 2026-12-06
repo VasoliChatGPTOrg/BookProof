@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs.Source;
 
 /// <summary>Chooses a heading, figure, table or anchor of the book as the target of a link around the selected text.</summary>
 internal sealed class CrossReferenceDialog : StudioDialog
