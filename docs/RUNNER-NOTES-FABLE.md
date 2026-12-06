@@ -30,7 +30,34 @@ only if the remaining points ("Not done" in its section) are split into their ow
 | #467 Research layout | `8c60a4f`, second slice below | Read-only Used sources overview with citing places, search of the records, origin and identifiers of the chosen record, cited text selected on opening. | Docked Research pane, online catalog. |
 | #586 Nav/NCX link protection | section below | Ids that the EPUB nav, the NCX and documents outside a stage's scope point to are protected in HTML rules and automation stages, also inside a removed subtree. | Protecting the navigation document's own structure from rules; move/reorder operations (evaluation below). |
 | #599 Styles inventory | section below | Inventory reads valid stylesheet drafts; nested conditional rules at their own place with all conditions; navigation into drafts, refused for changed or invalid sources. | Draft-aware effect cascade, author vs user-named review, docked Styles surface, edits through style commands, capture approval. |
+| #580 TD-28 flaky GUI checks | section below | Cause per check traced to fixes already on main (`68a6a9d` TD-66/#520, `53233bf` #523); 16 loaded runs of each check, 0 failures. No code change. | Owner decision: close as fixed by those commits, or keep open for CI evidence over more builds. |
 | #439 Ink | `1d9c032`, `93bf7e9`, `be021e0` | Core model; drawing and erasing on Design blocks with pen, pencil, marker and eraser tools. | Ribbon placement, custom color and width, margin canvas, touch/stylus and tablet evidence, orphan list. |
+
+## 2026-12-06 — #580 TD-28: four GUI checks that failed intermittently under load
+
+- Labelled `runner: fable`. No code or test was changed for this issue.
+- Finding: the failures were reported on 2026-12-03; two fixes landed on main on 2026-12-04 that remove the causes.
+  - `68a6a9d` (TD-66, #520): automatic synchronization, which starts an interval after a caret or text change,
+    wrote its result to the global status and could replace the message of a command that had just finished.
+  - `53233bf` (#523, TD-67): a late layout pass reported the revealed Code viewport as the reader's own scroll and
+    replaced the caret as the synchronization leader.
+- Cause per check:
+  1. "Source structural commands retain reverse selections native Undo and unrelated drafts": it moves the caret and
+     then asserts the command's status ("selection changed", "invalid"); the automatic synchronization the caret
+     started could overwrite that status. Removed by `68a6a9d`.
+  2. "Previous Next change shortcuts cross files and scopes respect filters and never edit Code": the recorded failure
+     text is the synchronization result itself in place of "Last visible change". Removed by `68a6a9d`. The command
+     already awaits the change navigation it starts (`MoveLiveChangeAsync` awaits `SelectedChangeTask`).
+  3. "Manual synchronization aligns across resources only on demand and preserves leader focus": the stale viewport
+     reading replaced the caret target of the manual synchronization, as the message of `53233bf` states.
+  4. "Table commands protect Original invalid drafts and profile restrictions and discard changed dialog contexts":
+     named in the message of `68a6a9d` as failing intermittently for the status overwrite.
+- Evidence: each check run alone 16 times while three other copies and a complete GUI run loaded the machine:
+  16/16 passed for all four. The complete local runs recorded below since 2026-12-05 (684 to 689 checks) had no
+  failure of these checks. The cause attribution for checks 1 and 3 is from reading the test and the fix, not from
+  reproducing the failure with the fix reverted.
+- The issue asked for explicit waits; the fixes instead made the product's behaviour independent of the timing, so
+  no wait was added and no check was skipped or weakened.
 
 ## 2026-12-06 — #599 Draft-aware class inventory and exact nested rule places
 
