@@ -62,7 +62,7 @@ internal sealed partial class CoreSuite
             Check( filtered is { Removed: 5, Expanded: 0, NotExpanded: 0, Changed: true } && filtered.Text == expected, "The filtered stylesheet is not the source without the filtered declarations: " + filtered.Text );
 
             var untouched = new PrintStylePolicy( true, PrintStyleFilters.Padding, "widows", false ).Stylesheet( css );
-            Check( untouched is { Changed: false } && ReferenceEquals( untouched.Text, css ) is false && untouched.Text == css, "A stylesheet no filter names was changed" );
+            Check( untouched is { Changed: false } && !ReferenceEquals( untouched.Text, css ) && untouched.Text == css, "A stylesheet no filter names was changed" );
             Check( ReferenceEquals( PrintStylePolicy.KeepEverything.Stylesheet( css ).Text, css ), "A policy that changes nothing did not hand the stylesheet back as it is" );
             return Task.CompletedTask;
         } );
@@ -190,11 +190,11 @@ internal sealed partial class CoreSuite
             var layout = ( await service.RenderAsync( BookSnapshot.Capture( book ), extra ) ).Layout;
             var expected = await Pages( await PrintStyleBook( "p { font-size: 9pt; margin: 0 } h1 { color: #333 }", "h1 { margin-top: 40pt; font-size: 14pt } p { font-size: 15pt }", "" ), PrintStyleProfile( ( "sourceCss", true ) ) );
             Check( PrintPagesText( layout ) == expected, "The print-only CSS did not win over the book's stylesheets as a later stylesheet does" );
-            Check( layout.Findings.Select( finding => ( finding.Kind, finding.Message ) ).SequenceEqual( [
+            Check( layout.Findings.Select( reported => ( reported.Kind, reported.Message ) ).SequenceEqual( [
                 ( PrintFindingKind.StyleFilterNameIgnored, ErrorText.Format( ErrorText.PrintStylePropertyNameNotValid, "12px" ) ),
                 ( PrintFindingKind.PrintOnlyCssNotUsed, ErrorText.Format( ErrorText.PrintOnlyCssImportRefused, 2 ) ),
                 ( PrintFindingKind.PrintOnlyCssNotUsed, ErrorText.Format( ErrorText.PrintOnlyCssResourceRefused, 3, "background" ) ) ] ),
-                "The unused parts were not the layout's only findings, so something was loaded or went unreported: " + string.Join( " | ", layout.Findings.Select( finding => finding.Kind + ": " + finding.Message ) ) );
+                "The unused parts were not the layout's only findings, so something was loaded or went unreported: " + string.Join( " | ", layout.Findings.Select( reported => reported.Kind + ": " + reported.Message ) ) );
 
             var uncertain = ( await service.RenderAsync( BookSnapshot.Capture( await PrintStyleBook( "p { margin: var(--gap) 0 }", "", "" ) ), PrintStyleProfile( ( "expandCss", true ) ) ) ).Layout;
             Check( uncertain.Findings is [ { Kind: PrintFindingKind.ShorthandNotExpanded, DocumentPath: PrintStyleSheet } finding ]
