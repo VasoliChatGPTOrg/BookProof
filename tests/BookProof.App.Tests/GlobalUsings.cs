@@ -9,7 +9,6 @@ global using Avalonia.Input;
 global using Avalonia.Threading;
 global using Avalonia.VisualTree;
 global using Avalonia.Controls.Documents;
-global using Vipl.BookProof.App;
 global using Vipl.BookProof.Core;
 global using Vipl.BookProof.App.Startup;
 global using Vipl.BookProof.App.Localization;
