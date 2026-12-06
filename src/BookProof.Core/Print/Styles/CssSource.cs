@@ -9,8 +9,7 @@ namespace Vipl.BookProof.Core;
 /// <param name="ValueStart">The offset of the value without leading white space.</param>
 /// <param name="ValueEnd">The offset after the value without trailing white space; an importance mark is part of the value.</param>
 /// <param name="Descriptor">Whether the declaration stands in an at-rule that describes something other than an element's style, such as <c>@font-face</c> or <c>@page</c>.</param>
-/// <param name="Rule">The index, among the at-rules of the text, of the innermost at-rule the declaration stands in, or -1.</param>
-internal readonly record struct CssSourceDeclaration( int Start, int End, string Property, int ValueStart, int ValueEnd, bool Descriptor, int Rule );
+internal readonly record struct CssSourceDeclaration( int Start, int End, string Property, int ValueStart, int ValueEnd, bool Descriptor );
 
 /// <summary>An at-rule as CSS text holds it: its lower-case name without the at sign and the range of the whole rule.</summary>
 /// <param name="Parent">The index of the at-rule this one stands in, or -1.</param>
@@ -179,7 +178,7 @@ internal sealed class CssSource
             }
 
             _index = stop < _text.Length && _text[ stop ] == ';' ? stop + 1 : stop;
-            Declare( start, stop, descriptors, rule );
+            Declare( start, stop, descriptors );
         }
     }
 
@@ -187,7 +186,7 @@ internal sealed class CssSource
     private const char EscapeMark = '\\';
 
     /// <summary>Lists the declaration between two offsets; text without a property and a colon is not a declaration.</summary>
-    private void Declare( int start, int stop, bool descriptors, int rule )
+    private void Declare( int start, int stop, bool descriptors )
     {
         var colon = _text.IndexOf( ':', start, stop - start );
         if ( colon <= start || _text[ start .. colon ].TrimEnd() is not { Length: > 0 } property || ( property.Any( char.IsWhiteSpace ) && !property.Contains( EscapeMark ) ) )
@@ -204,7 +203,7 @@ internal sealed class CssSource
             valueEnd --;
         }
 
-        _declarations.Add( new( start, stop < _text.Length && _text[ stop ] == ';' ? stop + 1 : valueEnd, property, valueStart, valueEnd, descriptors, rule ) );
+        _declarations.Add( new( start, stop < _text.Length && _text[ stop ] == ';' ? stop + 1 : valueEnd, property, valueStart, valueEnd, descriptors ) );
     }
 
     /// <summary>The lower-case name of the at-rule a prelude starts, or null when the prelude starts no at-rule.</summary>
