@@ -1,6 +1,7 @@
-<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk" TreatAsLocalProperty="TargetFramework">
   <PropertyGroup>
     <Description>Build-time localization accessors and Avalonia styled-property registrations.</Description>
+    <!-- Keep the compiler-host target even when an IDE supplies TargetFramework as a global property. -->
     <TargetFramework>netstandard2.0</TargetFramework>
     <IsRoslynComponent>true</IsRoslynComponent>
     <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>

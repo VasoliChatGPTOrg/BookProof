@@ -1,6 +1,6 @@
 <Project>
   <PropertyGroup>
-    <TargetFramework>net11.0</TargetFramework>
+    <!-- Target frameworks are declared in each project, not inherited by mixed-framework IDE builds. -->
     <!-- Every first-party namespace starts with Vipl.; assembly, package and executable names do not change. -->
     <RootNamespace>Vipl.$(MSBuildProjectName)</RootNamespace>
     <PackageLicenseExpression>AGPL-3.0-only</PackageLicenseExpression>

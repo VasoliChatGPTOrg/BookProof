@@ -61,7 +61,7 @@ Native macOS launch verification is separate from successful cross-publication.
 
 Look here before writing a pattern again, and add a row when a pattern gets an
 owner. Open technical debt is tracked in the
-[code quality epic](https://github.com/VasoliChatGPTOrg/BookProof/issues/200).
+[code quality epic](https://github.com/VasoliChatGPTOrg/BookProof/issues/611).
 
 | Pattern | Owner | Commit |
 | --- | --- | --- |
@@ -157,5 +157,5 @@ delegate overloads.
 Owner-thread DOM serialization and the uninterruptible native PDF render
 are deliberate boundaries. The remaining risks include live DOM and
 workspace compatibility APIs and coordination across the desktop shell.
-[Technical debt](https://github.com/VasoliChatGPTOrg/BookProof/issues/200) ·
+[Technical debt](https://github.com/VasoliChatGPTOrg/BookProof/issues/611) ·
 [Verification](design/LOOP-STATUS.md)

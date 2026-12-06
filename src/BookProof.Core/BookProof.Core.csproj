@@ -1,10 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup><Description>EPUB editing, rendering, validation and optional source comparison.</Description></PropertyGroup>
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Description>EPUB editing, rendering, validation and optional source comparison.</Description>
+  </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="AngleSharp" Version="$(AngleSharpVersion)" />
     <PackageReference Include="AngleSharp.Css" Version="$(AngleSharpCssVersion)" />
     <PackageReference Include="DiffPlex" Version="$(DiffPlexVersion)" />
-    <ProjectReference Include="../BookProof.Generators/BookProof.Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../BookProof.Generators/BookProof.Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
     <EmbeddedResource Include="Print/PrintSettings.json" LogicalName="BookProof.PrintSettings.json" />
     <EmbeddedResource Include="Print/Paper/PaperFormats.json" LogicalName="BookProof.PaperFormats.json" />
     <EmbeddedResource Include="Print/Paper/DeviceProfiles.json" LogicalName="BookProof.DeviceProfiles.json" />
