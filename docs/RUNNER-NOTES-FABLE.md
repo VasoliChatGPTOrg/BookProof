@@ -31,7 +31,32 @@ only if the remaining points ("Not done" in its section) are split into their ow
 | #586 Nav/NCX link protection | section below | Ids that the EPUB nav, the NCX and documents outside a stage's scope point to are protected in HTML rules and automation stages, also inside a removed subtree. | Protecting the navigation document's own structure from rules; move/reorder operations (evaluation below). |
 | #599 Styles inventory | section below | Inventory reads valid stylesheet drafts; nested conditional rules at their own place with all conditions; navigation into drafts, refused for changed or invalid sources. | Draft-aware effect cascade, author vs user-named review, docked Styles surface, edits through style commands, capture approval. |
 | #580 TD-28 flaky GUI checks | section below | Cause per check traced to fixes already on main (`68a6a9d` TD-66/#520, `53233bf` #523); 16 loaded runs of each check, 0 failures. No code change. | Owner decision: close as fixed by those commits, or keep open for CI evidence over more builds. |
+| (no issue) Technical debt, epic #200 | `bafa4f0`, `1cbde2d` | Two findings fixed without a `TD-NN` issue: one owner for synchronous text-change reactions; shared capture helpers in GUI checks. | Owner may file TD issues after the fact and close them with these commits, or leave them as recorded here. |
 | #439 Ink | `1d9c032`, `93bf7e9`, `be021e0` | Core model; drawing and erasing on Design blocks with pen, pencil, marker and eraser tools. | Ribbon placement, custom color and width, margin canvas, touch/stylus and tablet evidence, orphan list. |
+
+## 2026-12-06 — Technical debt without an issue: text-change subscriptions and capture blocks
+
+Requested by the owner after the feature slices. No `TD-NN` issue was created
+(GitHub writes are kept minimal); both findings are recorded here instead.
+
+**`bafa4f0` One owner for synchronous text-change reactions.** Fifteen dialogs
+and panels each subscribed to `PropertyChanged`, filtered on
+`TextBox.TextProperty` and called their handler, because `TextChanged` is raised
+deferred. `StudioControls.WhenTextChanges( this TextBox, Action )` now owns that
+contract. Behaviour is unchanged. Application syntax tokens 933264 -> 933049,
+nonblank lines 123248 -> 123190, p95 tokens per line 26 unchanged.
+
+**`1cbde2d` Shared capture helpers in GUI checks (test-only, src unchanged).**
+Twenty-three checks carried their own copy of the `BOOKPROOF_CAPTURE_DIR` block.
+They call `SaveCapture( studio, file )` (as rendered),
+`SaveLaidOutCapture( studio, file )` or `SaveCapture( dialog, file )` (after a
+layout pass). No assertion, fixture or capture file name changed. Test syntax
+tokens 556260 -> 555064, nonblank lines 48678 -> 48580; duplicated test blocks
+453 -> 428 (25773 -> 24045 tokens). Seven irregular capture blocks stay as written.
+
+Local evidence: build 0 warnings; clone check exit 0; five of the touched checks
+run with a capture directory passed and wrote their PNG files. A full GUI run on
+the final tree is listed under "Full GUI suite runs" once it completes.
 
 ## 2026-12-06 — #580 TD-28: four GUI checks that failed intermittently under load
 
