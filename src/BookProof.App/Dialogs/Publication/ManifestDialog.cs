@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs.Publication;
 
 /// <summary>
 /// Lists every manifest item with its ID, href, media type and properties. IDs, media types and properties are edited in place; hrefs
