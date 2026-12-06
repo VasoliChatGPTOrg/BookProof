@@ -53,7 +53,7 @@ public sealed partial class StudioWindow
             string.Equals( finding.MatchText, active.MatchText, StringComparison.OrdinalIgnoreCase ) && OfferedAs( finding ) is not null;
 
         string? OfferedAs( ProofingDiagnostic finding ) => finding == active ? after
-            : finding.Replacements.FirstOrDefault( replacement => string.Equals( replacement, after, StringComparison.OrdinalIgnoreCase ) );
+            : finding.Replacements.FirstOrDefault( offered => string.Equals( offered, after, StringComparison.OrdinalIgnoreCase ) );
     } );
 
     /// <summary>Every listed finding with a suggestion; the list is the queue's scope narrowed by the kind and text filters.</summary>
