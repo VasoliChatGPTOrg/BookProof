@@ -334,7 +334,7 @@ internal sealed partial class GuiSuite
             Pump( studio.RefreshLiveAsync() );
             studio.UpdateLayout();
             using var frame = studio.CaptureRenderedFrame();
-            Check( frame is not null && studio.SearchCommandsFor( "source reference" ).Any() && ( ( Viewbox ) StudioControls.Glyph( "document" ) ).Child is Avalonia.Controls.Shapes.Path );
+            Check( frame is not null && studio.SearchCommandsFor( "source reference" ).Any() && StudioControls.Glyph( "document" ).Child is Avalonia.Controls.Shapes.Path );
             RunFind( studio, "judgement", 0 );
             Check( Find<ListBox>( studio, "StudioFindResults" ).ItemCount > 0 );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
