@@ -1,9 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/BookProof.Core/BookProof.Core.csproj" />
     <ProjectReference Include="../../src/BookProof.Print/BookProof.Print.csproj" />
-    <ProjectReference Include="../../src/BookProof.Generators/BookProof.Generators.csproj" />
+    <ProjectReference Include="../../src/BookProof.Generators/BookProof.Generators.csproj" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="$(RoslynVersion)" />
     <!-- CSL test styles: ieee.csl is the unmodified CSL repository style (CC BY-SA 3.0); see THIRD-PARTY-NOTICES.md. -->
     <EmbeddedResource Include="Fixtures/Csl/*.csl" LogicalName="BookProof.Tests.Csl.%(Filename)%(Extension)" />

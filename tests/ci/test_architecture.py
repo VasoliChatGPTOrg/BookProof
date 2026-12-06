@@ -24,6 +24,24 @@ class ArchitectureTests(unittest.TestCase):
             self.assertNotIn('using Vipl.BookProof.App', text, source.name)
             self.assertNotIn('using Avalonia', text, source.name)
 
+    def test_project_frameworks_are_explicit_and_generator_edges_are_pinned(self):
+        # #514: .NET 11 migration must retain the compiler-host target in IDE and CLI builds.
+        shared = ET.parse(ROOT / 'Directory.Build.props')
+        self.assertIsNone(shared.find('.//TargetFramework'))
+        generator = ET.parse(ROOT / 'src/BookProof.Generators/BookProof.Generators.csproj')
+        self.assertEqual('netstandard2.0', generator.findtext('.//TargetFramework'))
+        references = []
+        for directory in ('src', 'tests', 'tools'):
+            for path in sorted((ROOT / directory).glob('*/*.csproj')):
+                project = ET.parse(path)
+                self.assertTrue(project.findtext('.//TargetFramework') or project.findtext('.//TargetFrameworks'), path)
+                for reference in project.findall('.//ProjectReference'):
+                    if reference.get('Include', '').endswith('BookProof.Generators.csproj'):
+                        references.append(path)
+                        self.assertEqual('TargetFramework=netstandard2.0', reference.get('SetTargetFramework'), path)
+                        self.assertEqual('true', reference.get('SkipGetTargetFrameworkProperties'), path)
+        self.assertGreaterEqual(len(references), 4)
+
     def test_source_folders_group_components_without_collecting_unrelated_files(self):
         maximum_source_files = 12
         for root in (ROOT / 'src').iterdir():
