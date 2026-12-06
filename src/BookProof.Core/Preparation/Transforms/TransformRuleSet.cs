@@ -134,7 +134,7 @@ public sealed class TransformRuleSet : IEquatable<TransformRuleSet>
                 return index;
         }
 
-        throw new ArgumentException( "No rule has the id " + id, nameof( id ) );
+        throw new ArgumentException( ErrorText.Format( ErrorText.TransformRuleIdUnknown, id ), nameof( id ) );
     }
 
     private static void RequireStorable( TextTransformRule rule )
