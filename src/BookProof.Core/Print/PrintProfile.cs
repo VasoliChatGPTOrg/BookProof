@@ -191,5 +191,5 @@ public static class PrintProfiles
     internal static bool SameEntries<T>( ImmutableDictionary<string, T> left, ImmutableDictionary<string, T> right ) where T : IEquatable<T> =>
         left.Count == right.Count && left.All( entry => right.TryGetValue( entry.Key, out var value ) && value.Equals( entry.Value ) );
 
-    private static PrintSettingDefinition Definition( string key ) => PrintSettingRegistry.Find( key ) ?? throw new ArgumentException( "Unknown print setting: " + key, nameof( key ) );
+    private static PrintSettingDefinition Definition( string key ) => PrintSettingRegistry.Find( key ) ?? throw new ArgumentException( ErrorText.Format( ErrorText.PrintSettingUnknown, key ), nameof( key ) );
 }
