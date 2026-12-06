@@ -139,7 +139,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenRevision( LinkBook() );
-            var buffer = AppendToDraft( studio, "book.xhtml", "<!-- revision transaction -->" );
+            AppendToDraft( studio, "book.xhtml", "<!-- revision transaction -->" );
             Execute( studio, "apply-drafts" );
             var original = LinkBook();
             var bytes = Snapshot( original );
