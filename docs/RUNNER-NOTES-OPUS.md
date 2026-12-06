@@ -98,11 +98,19 @@ placeholder (see RUNNER-HANDOFF.md). TD-58 to TD-63 (#558–#563) were not start
 | #464 Findings table | `39350af6`, `a03611c0`, `abcebab8`, `2638ce50`, `51d93dd6`, `4bc2a0a0`, `37bbab9d`, `41b297f8` | One findings table for validation and proofing, with filter, context, a choice of suggestions, accept-all as one Undo step and a narrow-dock summary. Build 764; 14 owner-approved baselines. | Shared result registry; accessibility and correction integration. |
 | #470 Validation ribbon | `15bbcdc3`, `e271000b`, `39167ee7`, `7b1ca02f`, `0615b97b`, `9ee6e251`, `bd76eb96` | One Validation ribbon in every checking workspace, with previous and next problem, cancel, and category counts and filter. Build 764. | Shared result registry (with #464). |
 
-## 2026-12-06: stopped work on branches (not on main)
+## 2026-12-06: stopped work, merged to main unverified
 
-The owner stopped the runner on 2026-12-06 for a general inspection. The three pieces of work below are committed on
-their own branches and are **not** on main. None of them passed the full verification (full GUI suite and captures).
-Merge none of them on these notes alone.
+The owner stopped the runner on 2026-12-06 for a general inspection and deleted every branch except main. At the
+owner's request, the three pieces of work below were then cherry-picked onto main **without running any build or test**
+after the merge. The sections keep their former branch names.
+
+Conflicts resolved during the merge:
+- `GuiSuite.TransformRuleEditor.cs`: main had removed trailing `CloseTestSession` calls (`0a5f81fb`).
+- `scripts/test-clone-allowlist.json`: kept main's version, so the clone check may need `--write`.
+- `command-coverage.md`: the review rows from #451/#452 combined with the "not applied yet" rows from #443.
+- `CoreSuite.PrintRibbons.cs`: kept both checks.
+
+The first CI run on main is the first verification of the merged result.
 
 ### `claude/opus-451-452-preparation-review` (`39971e85`, on main `c7546e33`)
 
