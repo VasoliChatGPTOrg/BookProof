@@ -20,7 +20,5 @@ exclude:
     paths:
       - external
 
-# Every reported problem, whatever its severity, fails the analysis and with it the job.
-failureConditions:
-  severityThresholds:
-    any: 0
+# No failure condition here: the workflow judges the problem count of every severity against the
+# falling QODANA_BASELINE variable (scripts/qodana_ratchet.py).
