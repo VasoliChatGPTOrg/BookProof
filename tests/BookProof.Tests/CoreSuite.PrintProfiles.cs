@@ -425,7 +425,7 @@ internal sealed partial class CoreSuite
             };
             var presets = PrintProfileLibrary.Add( kept, PrintProfiles.Set( preset, "gutter", Of( 8m ) ), PrintProfileCollision.Replace );
             var copy = PrintProfileFile.Restore( WorkspaceState.Restore( project, null, null, false ).PrintProfile );
-            Check( presets[ 0 ].Values[ "gutter" ] == Of( 8m ) && PrintProfileLibrary.Remove( presets, "novel" ).IsEmpty && copy == preset && PrintProfileFile.Findings( copy! ).Length == 2,
+            Check( presets[ 0 ].Values[ "gutter" ] == Of( 8m ) && PrintProfileLibrary.Remove( presets, "novel" ).IsEmpty && copy == preset && PrintProfileFile.Findings( copy ).Length == 2,
                 "Replacing or removing the preset changed the project's copy, or the project dropped a field of a newer application" );
             var edited = PrintProfiles.Set( copy!, "gutter", Of( 10m ) );
             Check( kept[ 0 ].Values[ "gutter" ] == Of( 6m ) && edited.UnknownFields.Count == 1
