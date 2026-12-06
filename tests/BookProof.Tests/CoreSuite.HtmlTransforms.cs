@@ -71,7 +71,7 @@ internal sealed partial class CoreSuite
             var after = preview.AcceptAll().Single().After;
             Check( BodyOf( after ) == "\n<div class='box'>\n  <h2 class=\"lead\" epub:type='bridgehead' title=\"Lead\">One &amp; <b>two</b></h2>\n  <!-- note -->\n  tri<br class=\"a&amp;b\"/>\n  \n</div>\n<blockquote><p>Five</p></blockquote>\n",
                 "The accepted changes wrote other source than expected: " + BodyOf( after ) );
-            XDocument.Parse( after );
+            _ = XDocument.Parse( after );
             Check( preview.Resources.Single().Before == HtmlChapter( body ), "The preview changed the source it was given" );
 
             // Head elements and the body itself are never changed, and an operation that changes nothing is no change.
@@ -153,10 +153,10 @@ internal sealed partial class CoreSuite
                 [ ( "text/a.xhtml", "deep", "toc.ncx" ), ( "text/a.xhtml", "navonly", "nav.xhtml" ), ( "text/a.xhtml", "sp ace", "toc.ncx" ), ( "text/b.xhtml", "page1", "toc.ncx" ) ] ),
                 "The ids the navigation document and the NCX point to were not protected: " + string.Join( "; ", preview.Findings.Select( finding => ( finding.Path, finding.BrokenTarget, finding.LinkedFrom ) ) ) );
             var written = preview.AcceptAll();
-            Check( written.Select( file => file.Path ).SequenceEqual( [ "text/a.xhtml", "text/b.xhtml" ] )
+            Check( written.Select( change => change.Path ).SequenceEqual( [ "text/a.xhtml", "text/b.xhtml" ] )
                 && BodyOf( written[ 0 ].After ).Trim() == "<section id='outer'><div><p id='deep'>x</p></div></section><p id='sp ace'>y</p><p id='navonly'>z</p><p>w</p>"
                 && BodyOf( written[ 1 ].After ).Trim() == "<span id='page1'/><p>v</p>",
-                "The acceptable changes did not keep every navigation target: " + string.Join( " | ", written.Select( file => BodyOf( file.After ) ) ) );
+                "The acceptable changes did not keep every navigation target: " + string.Join( " | ", written.Select( change => BodyOf( change.After ) ) ) );
 
             // Without the NCX the same rules may take those ids away, so the protection is the reference's and not a general refusal.
             Check( HtmlTransformPipeline.Preview( rules, [ chapter, pages, nav ] ).Findings.Where( finding => finding.Blocked ).Select( finding => finding.BrokenTarget ).SequenceEqual( [ "navonly" ] ),
