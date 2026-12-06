@@ -647,7 +647,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             var view = studio.State.ViewFor( BookSide.Revision, "book.xhtml" );
             Check( view.Selection?.Direction == SelectionDirection.Backward && view.Selection.Anchor.SourceOffset == end && view.Selection.Active.SourceOffset == start && view.Position?.BlockIndex is not null );
-            var buffer = AppendToDraft( studio, "book.xhtml", "<!-- source update -->" );
+            AppendToDraft( studio, "book.xhtml", "<!-- source update -->" );
             Check( editor.Document.GetOffset( editor.TextArea.Selection.StartPosition.Location ) == end && editor.CaretOffset == start, "A shared buffer update reversed the selection anchor" );
             var path = Path.Combine( TempDirectory, "reverse-selection.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
@@ -684,10 +684,9 @@ internal sealed partial class GuiSuite
             var studio = OpenRevision( NavigationBook() );
             studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
             Execute( studio, "view-code" );
-            var editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
             var buffer = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "Target <span", "Pending target <span" ) );
-            editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
+            var editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
             editor.TextArea.Focus();
             var start = editor.Text.IndexOf( "inline anchor", StringComparison.Ordinal );
             var end = start + 6;
