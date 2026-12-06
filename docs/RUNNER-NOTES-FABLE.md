@@ -279,3 +279,6 @@ Open points:
 - 2026-12-05, commit `8c60a4f` (#440 look-up, #467 used sources): complete run, 688 GUI checks passed, 0 failed. The
   later commit (#439 ink, Core only) was verified with the Core suite (603 passed), `tests/ci` (89 OK) and the clone
   check; it changes no App code.
+- 2026-12-06, commit `6abbf4b` (#439 ink on Design blocks and in the Annotations panel, #467 search and details):
+  complete run, 689 GUI checks passed, 0 failed. `adc85d5` (#440 placement): GUI filter "ibbon" 45 passed and
+  "Design text menu" 1 passed.
