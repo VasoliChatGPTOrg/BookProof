@@ -142,7 +142,9 @@ internal sealed partial class CoreSuite
             {
                 Creators = default
             };
-            Check( Unset().Equals( Unset() ) && Unset().GetHashCode() == Unset().GetHashCode() && !Unset().Equals( new BibliographicMetadata() ),
+            var first = Unset();
+            var second = Unset();
+            Check( first.Equals( second ) && first.GetHashCode() == second.GetHashCode() && !first.Equals( new BibliographicMetadata() ),
                 "An unset creator list did not equal only another unset list" );
             return Task.CompletedTask;
         } );
