@@ -12,12 +12,12 @@ internal sealed partial class CoreSuite
             () =>
         {
             var changes = TypographyCheck.Check( TypographySource, 0, TypographySource.Length ).ToArray();
-            string Listed() => string.Join( " | ", changes.Select( change => $"{change.Description}:{change.Before}>{change.After}" ) );
-            Check( changes.Take( 4 ).Select( change => change.After ).SequenceEqual( [ "„", "“", "", "…" ] ), "Serbian findings were wrong: " + Listed() );
+            string ListedChanges() => string.Join( " | ", changes.Select( change => $"{change.Description}:{change.Before}>{change.After}" ) );
+            Check( changes.Take( 4 ).Select( change => change.After ).SequenceEqual( [ "„", "“", "", "…" ] ), "Serbian findings were wrong: " + ListedChanges() );
             Check( changes.Skip( 4 ).Take( 5 ).Select( change => change.After ).SequenceEqual( [ "’", "“", "”", " – ", " " ] ),
-                "English findings were wrong: " + Listed() );
+                "English findings were wrong: " + ListedChanges() );
             Check( changes.Skip( 9 ).Select( change => change.Description ).SequenceEqual( [ Vipl.BookProof.Core.Localization.ErrorText.TypographyMissingHardSpace, Vipl.BookProof.Core.Localization.ErrorText.TypographyMissingHardSpace ] ),
-                "French hard spaces were not reported: " + Listed() );
+                "French hard spaces were not reported: " + ListedChanges() );
             Check( changes.All( change => TypographySource.Substring( change.Start, change.Length ) == change.Before ) && !changes.Any( change => change.Before.Contains( "raw" ) ),
                 "A finding pointed outside its text or read preformatted text" );
 
