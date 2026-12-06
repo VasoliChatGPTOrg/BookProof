@@ -280,13 +280,13 @@ internal sealed partial class GuiSuite
                 var reached = studio.State.ViewFor( BookSide.Original, original.Documents[ 0 ].Path ).Reading!.Location;
                 var continuousPage = studio.Session.Project.PdfPage;
                 var shownShare = ScanPageShare( scan, continuousPage, BlockText( original, reached ) );
-                var pageTop = ( ( Control ) column.Children[ continuousPage - 1 ] ).Bounds.Y;
+                var pageTop = column.Children[ continuousPage - 1 ].Bounds.Y;
                 var viewport = column.GetVisualAncestors().OfType<ScrollViewer>().First();
                 Console.WriteLine( $"  Kant corpus: continuous scan shows page {continuousPage} for {name}, {shownShare:P0}" );
                 Check( shownShare >= KantCorpusPageShare && Math.Abs( viewport.Offset.Y - pageTop ) < viewport.Viewport.Height,
                     $"The continuous scan did not show page {continuousPage} for the passage: {shownShare:P0}, offset {viewport.Offset.Y} vs {pageTop}" );
                 WheelOver( studio, viewport );
-                viewport.Offset = new( 0, ( ( Control ) column.Children[ continuousPage + 4 ] ).Bounds.Y );
+                viewport.Offset = new( 0, column.Children[ continuousPage + 4 ].Bounds.Y );
                 Dispatcher.UIThread.RunJobs();
                 PumpCorpus( () => studio.SynchronizationTask );
                 var led = studio.State.ViewFor( BookSide.Original, original.Documents[ 0 ].Path ).Position!;
