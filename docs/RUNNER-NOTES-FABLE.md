@@ -294,3 +294,5 @@ Open points:
 - 2026-12-06, commit `6abbf4b` (#439 ink on Design blocks and in the Annotations panel, #467 search and details):
   complete run, 689 GUI checks passed, 0 failed. `adc85d5` (#440 placement): GUI filter "ibbon" 45 passed and
   "Design text menu" 1 passed.
+- 2026-12-06, commit `aaccee7` (#440 placement, #467 cited text selected): complete run, 689 GUI checks passed,
+  0 failed. `453ca20` (#440 online look-up): GUI filter "ictionar" 10 passed; Core suite 603 passed.
