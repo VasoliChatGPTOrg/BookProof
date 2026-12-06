@@ -132,7 +132,7 @@ internal sealed partial class GuiSuite
             var focused = studio.FocusManager.GetFocusedElement();
             WheelOver( studio, scroll );
             Dispatcher.UIThread.RunJobs();
-            Check( studio.State.ActiveSide == BookSide.Original && ReferenceEquals( studio.FocusManager?.GetFocusedElement(), focused ),
+            Check( studio.State.ActiveSide == BookSide.Original && ReferenceEquals( studio.FocusManager.GetFocusedElement(), focused ),
                 $"The wheel did not make the Original pane lead synchronization without moving focus: active {studio.State.ActiveSide}" );
             var target = studio.Views[ BookSide.Original ].DesignBlocks.Single( entry => entry.Key == ( "second.xhtml", 15 ) ).Value;
             scroll.Offset = new( 0, target.TranslatePoint( default, ( Control ) scroll.Content! )!.Value.Y );
