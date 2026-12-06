@@ -77,7 +77,7 @@ internal sealed partial class GuiSuite
         var shown = Find<ListBox>( dialog, "StyleInventoryEffect" );
         var open = Find<Button>( dialog, "StyleInventoryOpenRule" );
         var go = Find<Button>( dialog, "StyleInventoryGoToUse" );
-        Check( classes.ItemCount == offered!.Classes.Length && classes.SelectedItem?.ToString() == UiText.Format( UiText.StyleInventoryRow, UiText.StyleOriginAuthor, "prose", 3, 1 )
+        Check( classes.ItemCount == offered.Classes.Length && classes.SelectedItem?.ToString() == UiText.Format( UiText.StyleInventoryRow, UiText.StyleOriginAuthor, "prose", 3, 1 )
             && rules.ItemCount == 1 && rules.Items[ 0 ]!.ToString()!.Contains( "font-style: italic;", StringComparison.Ordinal ) && shown.Items.Any( item => item!.ToString()!.Contains( "font-style: italic", StringComparison.Ordinal ) )
             && open.IsEnabled && go.IsEnabled,
             "The dialog does not show the chosen class with its rule and effect" );
