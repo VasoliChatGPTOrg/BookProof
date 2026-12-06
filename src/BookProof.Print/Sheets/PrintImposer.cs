@@ -97,12 +97,11 @@ public static class PrintImposer
     {
         var pen = context.GetPen( PaintColor.Black );
         pen.Width = CropMarkWidthPoints;
-        foreach ( var x in ( ReadOnlySpan<double> ) [ block.X, block.X + block.Width ] )
+        // Each corner's marks point away from the block: left and top edges outward by -1, right and bottom by +1.
+        foreach ( var ( x, outwardX ) in ( ReadOnlySpan<( double, int )> ) [ ( block.X, - 1 ), ( block.X + block.Width, 1 ) ] )
         {
-            foreach ( var y in ( ReadOnlySpan<double> ) [ block.Y, block.Y + block.Height ] )
+            foreach ( var ( y, outwardY ) in ( ReadOnlySpan<( double, int )> ) [ ( block.Y, - 1 ), ( block.Y + block.Height, 1 ) ] )
             {
-                var outwardX = x == block.X ? - 1 : 1;
-                var outwardY = y == block.Y ? - 1 : 1;
                 canvas.DrawLine( pen, x + outwardX * CropMarkGapPoints, y, x + outwardX * ( CropMarkGapPoints + CropMarkLengthPoints ), y );
                 canvas.DrawLine( pen, x, y + outwardY * CropMarkGapPoints, x, y + outwardY * ( CropMarkGapPoints + CropMarkLengthPoints ) );
             }
