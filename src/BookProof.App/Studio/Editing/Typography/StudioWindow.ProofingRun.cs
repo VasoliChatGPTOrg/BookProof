@@ -40,6 +40,9 @@ public sealed partial class StudioWindow
         using var progress = new ProofingRunDialog( request.Label, request.Sources.Length );
         using var cancellation = CancellationTokenSource.CreateLinkedTokenSource( ct, progress.Dismissed );
         var token = cancellation.Token;
+
+        // Progress posts each count back to the UI thread that creates it, so the worker never touches the dialog.
+        IProgress<int> reporter = new Progress<int>( progress.Report );
         var showing = progress.ShowDialog( this );
         var language = request.Book.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value;
         try
@@ -66,8 +69,7 @@ public sealed partial class StudioWindow
                 token.ThrowIfCancellationRequested();
                 var inspected = ProofingRun.Inspect( source.Path, source.Text, source.Anchor, source.Active, language, settings, providers, token );
                 findings.AddRange( source.Included( inspected, finding => finding.Range ) );
-                var count = ++ completed;
-                Dispatcher.UIThread.Post( () => progress.Report( count ) );
+                reporter.Report( ++ completed );
             }
             token.ThrowIfCancellationRequested();
             return ( findings, providers );
