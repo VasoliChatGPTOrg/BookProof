@@ -11,15 +11,15 @@ internal sealed partial class CoreSuite
         await Test( "The style inventory lists named, author and undefined classes with their rules, places, conditions and uses across stylesheets",
             async () =>
             {
-                const string First = "styles/book.css", Second = "styles/extra.css";
+                const string first = "styles/book.css", second = "styles/extra.css";
 
                 var files = new Dictionary<string, string>
                 {
-                    [ First ] = "body { color: navy; }\np.note,\n.aside { text-align: justify; }\n.note { margin: 0 !important; }\n@media print {\n  .note { color: black; }\n}\na[href$='.note'] { color: red; }\n.broken { color: }\n",
-                    [ Second ] = ".aside > .note { font-style: italic; }\n",
+                    [ first ] = "body { color: navy; }\np.note,\n.aside { text-align: justify; }\n.note { margin: 0 !important; }\n@media print {\n  .note { color: black; }\n}\na[href$='.note'] { color: red; }\n.broken { color: }\n",
+                    [ second ] = ".aside > .note { font-style: italic; }\n",
                     [ "a.xhtml" ] = Page( "<style>\n.local { font-weight: bold; }\n</style>", "<p class='note'>Alpha</p><div class='aside'><p class='note local'>Beta</p></div>" ),
                     [ "b.xhtml" ] = Page( "", "<p class='note ghost'>Gamma</p><p>Delta</p>" ),
-                    [ "package.opf" ] = $"<package xmlns='http://www.idpf.org/2007/opf' version='3.0'><metadata/><manifest><item id='s1' href='{First}' media-type='text/css'/><item id='s2' href='{Second}' media-type='text/css'/>"
+                    [ "package.opf" ] = $"<package xmlns='http://www.idpf.org/2007/opf' version='3.0'><metadata/><manifest><item id='s1' href='{first}' media-type='text/css'/><item id='s2' href='{second}' media-type='text/css'/>"
                                         + "<item id='a' href='a.xhtml' media-type='application/xhtml+xml'/><item id='b' href='b.xhtml' media-type='application/xhtml+xml'/></manifest><spine><itemref idref='a'/><itemref idref='b'/></spine></package>"
                 };
                 var book = await EpubBook( "inventory.epub", "package.opf", files );
@@ -30,24 +30,24 @@ internal sealed partial class CoreSuite
                     "The classes are not listed once, defined before undefined: " + string.Join( ",", inventory.Select( entry => entry.ClassName ) ) );
                 var note = Entry( "note" );
                 Check( note is { Origin: StyleClassOrigin.Author, Uses: 3 } && note.Documents.SequenceEqual( [ "a.xhtml", "b.xhtml" ] )
-                                                                            && note.Rules.Select( rule => ( rule.Resource, rule.Line, rule.Condition ) ).SequenceEqual( [ ( First, 2, null ), ( First, 4, null ), ( First, 6, "@media print" ), ( Second, 1, null ) ] ),
+                                                                            && note.Rules.Select( rule => ( rule.Resource, rule.Line, rule.Condition ) ).SequenceEqual( [ ( first, 2, null ), ( first, 4, null ), ( first, 6, "@media print" ), ( second, 1, null ) ] ),
                     "The rules of .note are not listed at their places: " + string.Join( " | ", note.Rules.Select( rule => $"{rule.Resource}:{rule.Line} {rule.Condition} {rule.Selector}" ) ) );
-                Check( note.Rules[ 1 ].Declarations.All( declaration => declaration.Important ) && note.Rules[ 1 ].Declarations.Any( declaration => declaration.Property == "margin-top" ) && files[ First ][ note.Rules[ 1 ].Offset .. ].StartsWith( ".note { margin", StringComparison.Ordinal ),
+                Check( note.Rules[ 1 ].Declarations.All( declaration => declaration.Important ) && note.Rules[ 1 ].Declarations.Any( declaration => declaration.Property == "margin-top" ) && files[ first ][ note.Rules[ 1 ].Offset .. ].StartsWith( ".note { margin", StringComparison.Ordinal ),
                     "A rule does not state its declarations, as the cascade reads them, and the offset of its selector" );
 
                 // Issue #599 ("exact nested conditional rule locations", superseding the #466 slice that listed a nested rule at
                 // its group's condition): a rule inside conditional groups stands at its own selector and states every
                 // condition around it, and a rule after the group is still found at its own place.
-                Check( files[ First ][ note.Rules[ 2 ].Offset .. ].StartsWith( ".note { color: black", StringComparison.Ordinal ), "A rule inside a media group is not at its own selector" );
-                const string Nested = "@media screen {\n  .deep { color: red; }\n  @supports (display: grid) {\n    .deep { color: blue; }\n  }\n}\n.deep { color: green; }\n";
-                var deep = StyleInventory.Read( book, path => path == Second ? Nested : null ).Single( entry => entry.ClassName == "deep" );
-                Check( deep.Rules.Select( rule => ( rule.Line, rule.Condition, Nested[ rule.Offset .. ].Split( '}' )[ 0 ].Trim() ) ).SequenceEqual(
+                Check( files[ first ][ note.Rules[ 2 ].Offset .. ].StartsWith( ".note { color: black", StringComparison.Ordinal ), "A rule inside a media group is not at its own selector" );
+                const string nested = "@media screen {\n  .deep { color: red; }\n  @supports (display: grid) {\n    .deep { color: blue; }\n  }\n}\n.deep { color: green; }\n";
+                var deep = StyleInventory.Read( book, path => path == second ? nested : null ).Single( entry => entry.ClassName == "deep" );
+                Check( deep.Rules.Select( rule => ( rule.Line, rule.Condition, nested[ rule.Offset .. ].Split( '}' )[ 0 ].Trim() ) ).SequenceEqual(
                     [ ( 2, "@media screen", ".deep { color: red;" ), ( 4, "@media screen @supports (display: grid)", ".deep { color: blue;" ), ( 7, null, ".deep { color: green;" ) ] ),
                     "Nested conditional rules are not at their own places: " + string.Join( " | ", deep.Rules.Select( rule => $"{rule.Line} {rule.Condition}" ) ) );
 
                 // Issue #599 ("Inventory valid stylesheet drafts"): a stylesheet's draft source replaces its committed text, so
                 // the classes, rules and places are the draft's, and the committed bytes stay as they were.
-                Check( StyleInventory.Read( book, path => path == Second ? Nested : null ).All( entry => entry.ClassName != "aside" || entry.Rules.Length == 1 )
+                Check( StyleInventory.Read( book, path => path == second ? nested : null ).All( entry => entry.ClassName != "aside" || entry.Rules.Length == 1 )
                        && Entry( "aside" ).Rules.Length == 2 && inventory.All( entry => entry.ClassName != "deep" ),
                     "A stylesheet draft did not replace the committed rules of that stylesheet only" );
 
@@ -66,7 +66,7 @@ internal sealed partial class CoreSuite
                 // The effect of a class is the cascade of its first use: the winner, what it overrides, and what is inherited.
                 var effect = StyleInventory.Effect( book, "local" )!;
                 Check( effect.Use is { Path: "a.xhtml", Tag: "p", Excerpt: "Beta" } && Property( "margin-top" ).Declarations.Single( declaration => declaration.Applied ).Important
-                    && Property( "font-style" ).Declarations is [ { Selector: ".aside>.note", Origin: Second, Applied: true } ]
+                    && Property( "font-style" ).Declarations is [ { Selector: ".aside>.note", Origin: second, Applied: true } ]
                     && Property( "color" ) is { InheritedFrom: "body" } && Property( "font-weight" ).Declarations[ 0 ].Origin == "a.xhtml",
                     "The effect of .local is not the cascade of its first element: " + effect.Use + " " + string.Join( " | ",
                         effect.Properties.Select( property => property.Property + "=" + property.Specified + "@" + property.InheritedFrom + "#" + string.Join( ";", property.Declarations.Select( declaration => declaration.Selector + "<" + declaration.Origin + ( declaration.Applied ? "!" : "" ) ) ) ) ) );
@@ -80,7 +80,7 @@ internal sealed partial class CoreSuite
                     "The inventory did not follow the draft, or it changed the book" );
                 return;
 
-                static string Page( string head, string body ) => $"<html xmlns='http://www.w3.org/1999/xhtml'><head><title>t</title><link rel='stylesheet' href='{First}'/><link rel='stylesheet' href='{Second}'/>{head}</head><body>\n{body}\n</body></html>";
+                static string Page( string head, string body ) => $"<html xmlns='http://www.w3.org/1999/xhtml'><head><title>t</title><link rel='stylesheet' href='{first}'/><link rel='stylesheet' href='{second}'/>{head}</head><body>\n{body}\n</body></html>";
 
                 StyleClassEntry Entry( string name ) => inventory.Single( entry => entry.ClassName == name );
 

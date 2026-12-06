@@ -328,6 +328,8 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>Checks that a review command does not open without a Revision, so the read-only Original is never its target.</summary>
+    /// <param name="original">The book opened as the Original, with no Revision beside it.</param>
+    /// <param name="command">The review command that is executed.</param>
     /// <param name="unavailable">A command of the same review whose unavailability is checked, which may differ from the one executed.</param>
     private void CheckReviewNeedsRevision( Book original, string command, string unavailable )
     {

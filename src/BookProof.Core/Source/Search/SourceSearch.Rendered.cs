@@ -4,8 +4,11 @@ namespace Vipl.BookProof.Core;
 
 public static partial class SourceSearch
 {
-    public static SourceSearchResult FindRendered( IReadOnlyList<SourceSearchInput> documents, string query, IReadOnlyDictionary<BookSide, IReadOnlyDictionary<string, ImmutableArray<byte>>> resources, int limit = DefaultMatchLimit, SourceSearchOptions? options = null, CancellationToken ct = default ) =>
-        Search( query, limit, options, ( settings, pattern ) => FindInRenderedText( documents, query, resources, limit, settings, pattern, ct ) );
+    public static SourceSearchResult FindRendered( IReadOnlyList<SourceSearchInput> documents, string query, IReadOnlyDictionary<BookSide, IReadOnlyDictionary<string, ImmutableArray<byte>>> resources, int limit = DefaultMatchLimit, SourceSearchOptions? options = null, CancellationToken ct = default )
+    {
+        RequireMatchLimit( limit );
+        return Search( query, options, ( settings, pattern ) => FindInRenderedText( documents, query, resources, limit, settings, pattern, ct ) );
+    }
 
     private static SourceSearchResult FindInRenderedText( IReadOnlyList<SourceSearchInput> documents, string query, IReadOnlyDictionary<BookSide, IReadOnlyDictionary<string, ImmutableArray<byte>>> resources, int limit, SourceSearchOptions settings, Regex? pattern, CancellationToken ct )
     {

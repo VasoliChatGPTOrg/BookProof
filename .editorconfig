@@ -165,3 +165,8 @@ resharper_access_to_disposed_closure_highlighting = none
 # A test disposes a resource early to check what disposal does; the using declaration still owns it when a check
 # fails before that line.
 resharper_dispose_on_using_variable_highlighting = none
+
+# The samples are book data and stay byte for byte as written. Their EPUB structural semantics and DPUB-ARIA roles,
+# such as doc-pagebreak, are a vocabulary the HTML inspection does not know, so it cannot resolve those values.
+[samples/**]
+resharper_html_attribute_value_not_resolved_highlighting = none

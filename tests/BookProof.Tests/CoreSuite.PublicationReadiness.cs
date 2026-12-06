@@ -29,7 +29,7 @@ internal sealed partial class CoreSuite
 
     private async Task PublicationReadinessChecks()
     {
-        const string Complete = "<dc:title>Zapisi</dc:title><dc:language>sr</dc:language><dc:identifier id='id'>urn:isbn:9780000000002</dc:identifier><dc:creator>Ana Anić</dc:creator>";
+        const string complete = "<dc:title>Zapisi</dc:title><dc:language>sr</dc:language><dc:identifier id='id'>urn:isbn:9780000000002</dc:identifier><dc:creator>Ana Anić</dc:creator>";
 
         var profile = new ValidationProfile();
         var clean = new ValidationCheck( version: 1 );
@@ -40,7 +40,7 @@ internal sealed partial class CoreSuite
         await Test( "Publication readiness names the title, language, identifier, creator, cover and contents of a revision and lists what is missing as attention",
             async () =>
             {
-                var book = await PublicationBook( Complete, cover: true, navigation: true );
+                var book = await PublicationBook( complete, cover: true, navigation: true );
                 var before = ResourceBytes( book );
                 var ready = PublicationReadiness.Read( book, State( clean ), profile );
 
@@ -67,7 +67,7 @@ internal sealed partial class CoreSuite
         await Test( "Publication readiness blocks exactly where the export refuses and marks pending drafts and unsettled validation as attention",
             async () =>
             {
-                var book = await PublicationBook( Complete, cover: true, navigation: true );
+                var book = await PublicationBook( complete, cover: true, navigation: true );
                 var errors = new ValidationCheck( version: 1, findings: [ Finding( InspectionRow.ErrorSeverity ), Finding( InspectionRow.ErrorSeverity ), Finding( InspectionRow.WarningSeverity ) ] );
                 var warnings = new ValidationCheck( version: 1, findings: [ Finding( InspectionRow.WarningSeverity ) ] );
                 var failed = new ValidationCheck( version: 1, failure: "epubcheck stopped" );

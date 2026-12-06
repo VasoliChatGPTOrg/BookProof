@@ -318,7 +318,7 @@ internal sealed class PrintFlow
                 document.Path ) );
         }
         return section;
-        string? Stated( string name ) => body?.GetAttribute( name ) ?? root?.GetAttribute( name );
+        string? Stated( string name ) => body?.GetAttribute( name ) ?? root.GetAttribute( name );
     }
 
     /// <summary>
@@ -329,7 +329,7 @@ internal sealed class PrintFlow
     {
         var root = document.Dom.DocumentElement;
         var body = document.Dom.Body;
-        if ( root is null || body is null )
+        if ( body is null )
             return;
 
         var unique = document.Dom.All

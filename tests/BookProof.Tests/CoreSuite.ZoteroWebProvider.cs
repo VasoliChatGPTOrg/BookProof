@@ -131,7 +131,7 @@ internal sealed partial class CoreSuite
         }
     }
 
-    /// <summary>A web provider with <see cref="Key"/> over a new simulated API and a stepped clock; disposing it closes the transport.</summary>
+    /// <summary>A web provider with <paramref name="key"/> over a new simulated API and a stepped clock; disposing it closes the transport.</summary>
     private sealed class ZoteroWebFixture( string key = SimulatedZoteroWeb.ValidKey, ZoteroWebBackoff? backoff = null ) : IDisposable
     {
         internal SimulatedZoteroWeb Api { get; } = new();

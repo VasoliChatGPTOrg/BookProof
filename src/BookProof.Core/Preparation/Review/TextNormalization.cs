@@ -35,8 +35,11 @@ public sealed record TextNormalizationFinding( string Description, string? Warni
 /// </summary>
 public static class TextNormalization
 {
-    /// <summary>The proposed changes and kept places of <paramref name="kind"/> in every document of <paramref name="sources"/>, which stay as they are.</summary>
+    /// <summary>The proposed changes and kept places of the normalization <paramref name="options"/> names in every document of <paramref name="sources"/>, which stay as they are.</summary>
+    /// <param name="sources">The content documents to read; none of them is changed.</param>
+    /// <param name="options">Which normalization runs and which text it converts.</param>
     /// <param name="bookLanguage">The language of text that declares none, which smart punctuation follows.</param>
+    /// <param name="ct">Cancels the run.</param>
     /// <exception cref="BookOperationRefusedException">A document is not well-formed XHTML or the run lists too many changes; the message names the document.</exception>
     public static PreparationPreview<TextNormalizationOptions, TextNormalizationFinding> Preview( IEnumerable<TransformSource> sources, TextNormalizationOptions options, string? bookLanguage,
         CancellationToken ct = default ) => Preview( null, sources, options, bookLanguage, ct );

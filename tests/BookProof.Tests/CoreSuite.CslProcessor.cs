@@ -259,14 +259,14 @@ internal sealed partial class CoreSuite
                 SameText( RenderCsl( authorDate, [ CslClusterOf( "x", new CslCite( "pravopis" ) ) ], "sr-Cyrl-RS" ).Citations[ 0 ].Text, "(Pravopis na mreži, б. д.)" );
 
                 var dates = CslStyle.Parse( CslStyleSource( """<date variable="issued" form="text"/>""" ) );
-                const string Ranges = """
-                                      [{"id":"days","issued":{"date-parts":[[2024,2,3],[2024,2,5]]}},{"id":"months","issued":{"date-parts":[[2024,2,3],[2024,3,5]]}},
-                                       {"id":"years","issued":{"date-parts":[[2019],[2020]]}},{"id":"season","issued":{"date-parts":[[2021]],"season":3}}]
-                                      """;
+                const string rangeItems = """
+                                          [{"id":"days","issued":{"date-parts":[[2024,2,3],[2024,2,5]]}},{"id":"months","issued":{"date-parts":[[2024,2,3],[2024,3,5]]}},
+                                           {"id":"years","issued":{"date-parts":[[2019],[2020]]}},{"id":"season","issued":{"date-parts":[[2021]],"season":3}}]
+                                          """;
                 var ranges = new[] { "days", "months", "years", "season" }.Select( id => CslClusterOf( id, new CslCite( id ) ) ).ToArray();
-                SameTexts( RenderCsl( dates, ranges, "sr-Latn-RS", Ranges ).Citations.Select( citation => citation.Text ),
+                SameTexts( RenderCsl( dates, ranges, "sr-Latn-RS", rangeItems ).Citations.Select( citation => citation.Text ),
                     "3–5. februar 2024.", "3. februar–5. mart 2024.", "2019–2020.", "jesen 2021." );
-                SameTexts( RenderCsl( dates, ranges, "en-US", Ranges ).Citations.Select( citation => citation.Text ),
+                SameTexts( RenderCsl( dates, ranges, "en-US", rangeItems ).Citations.Select( citation => citation.Text ),
                     "February 3–5, 2024", "February 3–March 5, 2024", "2019–2020", "Autumn 2021" );
                 return Task.CompletedTask;
 
@@ -319,16 +319,16 @@ internal sealed partial class CoreSuite
         await Test( "CSL refuses hostile, oversized, recursive and malformed styles and locales",
             () =>
             {
-                const string Laughs = """
+                const string laughs = """
                                       <?xml version="1.0"?><!DOCTYPE style [<!ENTITY a "aaaaaaaaaa"><!ENTITY b "&a;&a;&a;&a;&a;&a;&a;&a;&a;&a;">]>
                                       <style xmlns="http://purl.org/net/xbiblio/csl" version="1.0"><citation><layout><text value="&b;"/></layout></citation></style>
                                       """;
-                const string External = """
+                const string external = """
                                         <?xml version="1.0"?><!DOCTYPE style [<!ENTITY secret SYSTEM "file:///etc/passwd">]>
                                         <style xmlns="http://purl.org/net/xbiblio/csl" version="1.0"><citation><layout><text value="&secret;"/></layout></citation></style>
                                         """;
-                CslRefused( () => CslStyle.Parse( Laughs ), ErrorText.CslStyleMalformed );
-                CslRefused( () => CslStyle.Parse( External ), ErrorText.CslStyleMalformed );
+                CslRefused( () => CslStyle.Parse( laughs ), ErrorText.CslStyleMalformed );
+                CslRefused( () => CslStyle.Parse( external ), ErrorText.CslStyleMalformed );
                 CslRefused( () => CslStyle.Parse( "<style" ), ErrorText.CslStyleMalformed );
                 CslRefused( () => CslStyle.Parse( "<style version='1.0'><citation><layout/></citation></style>" ), ErrorText.CslStyleMalformed );
                 CslRefused( () => CslStyle.Parse( new byte[] { 0x3c, 0xff, 0x3e } ), ErrorText.CslStyleMalformed );
@@ -351,13 +351,13 @@ internal sealed partial class CoreSuite
                 CslRefused( () => CslStyle.Parse( CslStyleSource( """<text macro="m0"/>""", macros: chain + $"""<macro name="m{CslLimits.MaximumMacroDepth + 1}"><text value="x"/></macro>""" ) ),
                     recursion );
 
-                const int FanOutLevels = 20;
-                var fanOut = string.Concat( Enumerable.Range( 0, FanOutLevels ).Select( index => $"""<macro name="f{index}"><text macro="f{index + 1}"/><text macro="f{index + 1}"/></macro>""" ) );
-                var explosive = CslStyle.Parse( CslStyleSource( """<text macro="f0"/>""", macros: fanOut + $"""<macro name="f{FanOutLevels}"><text value="x"/></macro>""" ) );
+                const int fanOutLevels = 20;
+                var fanOut = string.Concat( Enumerable.Range( 0, fanOutLevels ).Select( index => $"""<macro name="f{index}"><text macro="f{index + 1}"/><text macro="f{index + 1}"/></macro>""" ) );
+                var explosive = CslStyle.Parse( CslStyleSource( """<text macro="f0"/>""", macros: fanOut + $"""<macro name="f{fanOutLevels}"><text value="x"/></macro>""" ) );
                 CslRefused( () => RenderCsl( explosive, [ CslClusterOf( "c", new CslCite( "petrovic2020" ) ) ] ),
                     ErrorText.Format( ErrorText.CslRenderBudgetExceeded, CslLimits.MaximumRenderSteps ) );
 
-                CslRefused( () => CslLocale.Parse( External.Replace( "style", "locale", StringComparison.Ordinal ) ), ErrorText.CslLocaleMalformed );
+                CslRefused( () => CslLocale.Parse( external.Replace( "style", "locale", StringComparison.Ordinal ) ), ErrorText.CslLocaleMalformed );
                 CslRefused( () => CslLocale.Parse( """<locale xmlns="http://purl.org/net/xbiblio/csl" version="1.0"/>""" ), ErrorText.CslLocaleMalformed );
                 CslRefused( () => CslLocale.Parse( new string( ' ', CslLimits.MaximumLocaleCharacters + 1 ) ),
                     ErrorText.Format( ErrorText.CslLocaleTooLarge, CslLimits.MaximumLocaleCharacters ) );
@@ -435,12 +435,12 @@ internal sealed partial class CoreSuite
         await Test( "CSL output escapes markup from data and keeps only CSL rich-text formatting",
             () =>
             {
-                const string Hostile = """
+                const string hostile = """
                                        [{"id":"x","title":"<script>alert(1)</script> <i>Kurziv</i> & <span class=\"nocase\">iPhone</span> <b onclick=\"x\">b</b>\u0001 📖",
                                          "author":[{"literal":"Institut \"<img src=x>\""}]}]
                                        """;
                 var style = CslStyle.Parse( CslStyleSource( """<text variable="title" text-case="uppercase"/><names variable="author" prefix=" — "/>""" ) );
-                var citation = RenderCsl( style, [ CslClusterOf( "c", new CslCite( "x", Prefix: "<em>see</em> " ) ) ], json: Hostile ).Citations[ 0 ];
+                var citation = RenderCsl( style, [ CslClusterOf( "c", new CslCite( "x", Prefix: "<em>see</em> " ) ) ], json: hostile ).Citations[ 0 ];
                 SameText( citation.Xhtml, "&lt;em&gt;see&lt;/em&gt; &lt;SCRIPT&gt;ALERT(1)&lt;/SCRIPT&gt; <i>KURZIV</i> &amp; iPhone " +
                                           "&lt;B ONCLICK=&quot;X&quot;&gt;B&lt;/B&gt; 📖 — Institut &quot;&lt;img src=x&gt;&quot;" );
                 var fragment = XElement.Parse( "<p xmlns='http://www.w3.org/1999/xhtml'>" + citation.Xhtml + "</p>" );

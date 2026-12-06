@@ -65,7 +65,7 @@ public sealed partial class StudioWindow
             marker?.Label,
             marker?.Order,
             mapping?.Basis,
-            Anchor = mapping?.Anchor,
+            mapping?.Anchor,
             Session.Project.PageMapping.Offset
         },
             ValidationProfile.JsonOptions );

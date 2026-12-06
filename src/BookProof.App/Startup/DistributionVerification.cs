@@ -72,9 +72,9 @@ internal static class DistributionVerification
         var report = JsonSerializer.Serialize( new
         {
             Version = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion,
-            FileVersion = file.FileVersion,
+            file.FileVersion,
             Executable = process,
-            ApplicationDirectory = CrashReporting.ApplicationDirectory,
+            CrashReporting.ApplicationDirectory,
             ApplicationName = applicationName,
             ConfiguredPdfDpi = runtime.Options.Pdf.PreviewDpi,
             Changes = comparison.Changes.Count,

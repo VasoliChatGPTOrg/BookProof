@@ -53,8 +53,9 @@ public static class CssTransformPipeline
             internal InlineDeclaration? Declared( string property ) => Declarations.LastOrDefault( declaration => InlineStyle.SameProperty( declaration.Property, property ) );
 
             internal IEnumerable<Change> LastChanges( params string[] properties ) => properties
-                .Select( property => Changed.LastOrDefault( entry => InlineStyle.SameProperty( entry.Property, property ) ).Change )
-                .OfType<Change>()
+                .Select( property => Changed.FindLastIndex( entry => InlineStyle.SameProperty( entry.Property, property ) ) )
+                .Where( index => index >= 0 )
+                .Select( index => Changed[ index ].Change )
                 .Distinct();
         }
 

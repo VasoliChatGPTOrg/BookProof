@@ -52,7 +52,11 @@ public sealed class PreparationPreview<TOptions, TFinding> : ITransformPreview
     }
 
     /// <summary>Numbers the proposed changes in the order of their documents, then by source offset.</summary>
+    /// <param name="owner">The session whose Revision the preparation read, or null for a preview of loose sources.</param>
+    /// <param name="options">The options the preparation ran with.</param>
+    /// <param name="documents">The content documents the preparation read, in their order, each with its source before any change.</param>
     /// <param name="proposed">Each document's changes as source edits that are written together, with what the change is.</param>
+    /// <param name="notes">The places the preparation leaves as written, each with its reason.</param>
     /// <exception cref="BookOperationRefusedException">The run proposes more changes than one preview lists.</exception>
     internal static PreparationPreview<TOptions, TFinding> Create( EditingSession? owner, TOptions options, IEnumerable<PreparationDocument> documents,
         IEnumerable<( string Path, ImmutableArray<SourceCleanupChange> Edits, TFinding Finding )> proposed, IEnumerable<PreparationNote> notes )

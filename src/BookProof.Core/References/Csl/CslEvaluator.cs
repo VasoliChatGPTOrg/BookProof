@@ -105,7 +105,6 @@ internal sealed partial class CslEvaluator( CslStyle style, CslLocaleChain local
     internal IReadOnlyDictionary<string, string> YearSuffixes { get; set; } = new Dictionary<string, string>();
 
     private readonly CslNames _names = new();
-    private readonly CslDates _dates = new();
 
     /// <summary>A CSL "numeric" value: numbers with optional letter affixes, separated by hyphens, commas or ampersands.</summary>
     [ GeneratedRegex( @"^\s*[\p{L}]*\d+[\p{L}]*(?:\s*(?:[-–‐,&]|and)\s*[\p{L}]*\d+[\p{L}]*)*\s*$", RegexOptions.CultureInvariant ) ]

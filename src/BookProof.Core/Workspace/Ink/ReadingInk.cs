@@ -41,8 +41,6 @@ public static class ReadingInk
     /// <summary>The samples kept for one stroke; a longer stroke keeps evenly spaced samples and its two ends.</summary>
     public const int MaximumPoints = 2048;
 
-    private const int ColorLength = 7;
-
     /// <summary>
     /// A stroke anchored to the block whose source runs from <paramref name="blockStart"/> to <paramref name="blockEnd"/>.
     /// A single point is a dot. A stroke without points, without a block or with an unusable color or width is refused.

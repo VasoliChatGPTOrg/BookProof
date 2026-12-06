@@ -10,13 +10,16 @@ public static partial class SourceSearch
 {
     public static TimeSpan RegexTimeout { get; } = TimeSpan.FromMilliseconds( 250 );
 
+    /// <summary>The match limit both searches accept: one match or more.</summary>
+    /// <exception cref="ArgumentOutOfRangeException">The limit is below one.</exception>
+    private static void RequireMatchLimit( int limit ) => ArgumentOutOfRangeException.ThrowIfLessThan( limit, 1 );
+
     /// <summary>
-    /// Rejects a limit below one, resolves the options and pattern of the query and runs the search with them; an empty query
-    /// matches nothing, so the search does not run.
+    /// Resolves the options and pattern of the query and runs the search with them; an empty query matches nothing, so the
+    /// search does not run. Each entry point rejects a limit below one with <see cref="RequireMatchLimit"/> first.
     /// </summary>
-    private static SourceSearchResult Search( string query, int limit, SourceSearchOptions? options, Func<SourceSearchOptions, Regex?, SourceSearchResult> search )
+    private static SourceSearchResult Search( string query, SourceSearchOptions? options, Func<SourceSearchOptions, Regex?, SourceSearchResult> search )
     {
-        ArgumentOutOfRangeException.ThrowIfLessThan( limit, 1 );
         if ( query.Length == 0 )
             return new( [], false );
         var settings = options ?? new();

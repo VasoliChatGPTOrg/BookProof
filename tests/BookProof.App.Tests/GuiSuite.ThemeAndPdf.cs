@@ -408,7 +408,7 @@ internal sealed partial class GuiSuite
             Pump( command );
             Check( studio.State.PdfView.NightColors && calls == 1 && studio.PdfRenderer.CachedBytes == cached && studio.Session.Project.PdfPage == page && studio.State.PdfView.Zoom == zoom );
             Check( ReferenceEquals( source, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && source.IsKeyboardFocusWithin && buffer.Draft == draft && Preserved( book, baseline ) && studio.Session.Project.PdfContent.SequenceEqual( bytes ) );
-            Check( PdfPixel( ( Avalonia.Media.Imaging.Bitmap ) image.Source!, 1 ).Red <= 28 && Avalonia.Automation.AutomationProperties.GetName( image )!.Contains( "display only" ) && studio.Commands[ "pdf-night-colors" ].OfType<MenuItem>().Single().IsChecked == true );
+            Check( PdfPixel( ( Avalonia.Media.Imaging.Bitmap ) image.Source!, 1 ).Red <= 28 && Avalonia.Automation.AutomationProperties.GetName( image )!.Contains( "display only" ) && studio.Commands[ "pdf-night-colors" ].OfType<MenuItem>().Single().IsChecked );
             var item = studio.Commands[ "pdf-night-colors" ].OfType<MenuItem>().Single();
             item.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
             Pump( studio.PdfRenderTask );
@@ -419,7 +419,7 @@ internal sealed partial class GuiSuite
             Check( buffer.Draft == draft, "Menu changed the source draft" );
             Execute( studio, "pdf-night-colors" );
             ReopenProject( studio, "pdf-night.bookproof" );
-            Check( studio.State.PdfView.NightColors && studio.Session.Project.PdfContent.SequenceEqual( bytes ) && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == draft && studio.Commands[ "pdf-night-colors" ].OfType<MenuItem>().Single().IsChecked == true );
+            Check( studio.State.PdfView.NightColors && studio.Session.Project.PdfContent.SequenceEqual( bytes ) && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == draft && studio.Commands[ "pdf-night-colors" ].OfType<MenuItem>().Single().IsChecked );
             var regionDialogs = 0;
             studio.DialogAnswers.PdfRegion = region =>
                     {

@@ -35,9 +35,12 @@ public sealed class CssTransformRuleSet : ElementTransformRuleSet<CssTransformRu
         : base( rules,
             TransformRuleSet.MaximumTextLength,
             rule => rule.Selector.Length > TransformRuleSet.MaximumTextLength || rule.Operations.Length > CssStyleOperations.MaximumCount
-            || rule.Operations.Any( operation => operation is null || CssStyleOperations.Format( [ operation ] ).Length > TransformRuleSet.MaximumTextLength ) )
+            || rule.Operations.Any( IsMissingOrOverlong ) )
     {
     }
+
+    /// <summary>Whether an operation is absent or its text is longer than a rules file holds; a rule can be built with an absent one, whatever the annotations promise.</summary>
+    private static bool IsMissingOrOverlong( CssStyleOperation? operation ) => operation is null || CssStyleOperations.Format( [ operation ] ).Length > TransformRuleSet.MaximumTextLength;
 
     /// <summary>The set with <paramref name="rule"/> running at <paramref name="index"/>.</summary>
     public CssTransformRuleSet Insert( int index, CssTransformRule rule ) => new( Rules.Insert( index, rule ) );

@@ -28,8 +28,11 @@ public static partial class SourceSearch
     private const int ExcerptLead = 30;
     private const int RawExcerptLength = 100;
 
-    public static SourceSearchResult Find( IReadOnlyList<SourceSearchInput> documents, string query, int limit = DefaultMatchLimit, SourceSearchOptions? options = null, CancellationToken ct = default ) =>
-        Search( query, limit, options, ( settings, pattern ) => FindInSources( documents, query, limit, settings, pattern, ct ) );
+    public static SourceSearchResult Find( IReadOnlyList<SourceSearchInput> documents, string query, int limit = DefaultMatchLimit, SourceSearchOptions? options = null, CancellationToken ct = default )
+    {
+        RequireMatchLimit( limit );
+        return Search( query, options, ( settings, pattern ) => FindInSources( documents, query, limit, settings, pattern, ct ) );
+    }
 
     private static SourceSearchResult FindInSources( IReadOnlyList<SourceSearchInput> documents, string query, int limit, SourceSearchOptions settings, Regex? pattern, CancellationToken ct )
     {

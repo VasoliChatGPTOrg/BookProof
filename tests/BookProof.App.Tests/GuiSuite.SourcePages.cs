@@ -66,7 +66,7 @@ internal sealed partial class GuiSuite
         plain.CloseTestSession();
         return;
 
-        void Move( string command, string path, string id, string label, int place ) => NavigateTo( studio, command, path, id, UiText.Format( UiText.SourcePagePlace, label, place, 3 ) );
+        void Move( string command, string path, string id, string pageLabel, int place ) => NavigateTo( studio, command, path, id, UiText.Format( UiText.SourcePagePlace, pageLabel, place, 3 ) );
 
         int? Selected() => ( list.SelectedItem as ListBoxItem )?.Tag as int?;
     } );

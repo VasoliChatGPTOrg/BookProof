@@ -221,7 +221,6 @@ internal sealed partial class CoreSuite
                 Check( clean.SelectionStart == 0 && clean.SelectionEnd == after.GetDocumentSource( "book.xhtml" ).Length && clean is { SourceFontSize: 13, Zoom: 1, SplitRatio: .5 } );
                 Check( clean.Position is { Side: BookSide.Revision, Path: "book.xhtml", ElementId: null } && restored.Documents.Count == 1 );
                 Check( view is { SelectionEnd: int.MaxValue, SourceFontSize: Double.NaN }, "Restoration mutated live state" );
-                return;
             } );
         await Test( "Workspace retains a different current resource for each source",
             async () =>

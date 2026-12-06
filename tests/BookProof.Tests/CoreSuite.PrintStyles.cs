@@ -161,7 +161,6 @@ internal sealed partial class CoreSuite
         // inline/external CSS, filtering and byte identity"): the print engine lays the book out as if its style
         // attributes, style elements and linked stylesheets were the filtered ones and the print-only CSS came last, while
         // the book itself keeps every byte. Each expectation is the layout of a book written that way by hand.
-        var service = new BookPrintService();
         var book = await PrintStyleBook( "p { font-size: 9pt; margin: 0 } h1 { color: #333 }", "h1 { margin-top: 40pt; font-size: 14pt }", " style='font-size: 22pt; margin-left: 30pt'" );
 
         await Test( "A print lays the book out with the filtered style attributes, style elements and linked stylesheets, and leaves the book's bytes unchanged",

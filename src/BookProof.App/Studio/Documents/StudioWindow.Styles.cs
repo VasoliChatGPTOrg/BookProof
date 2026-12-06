@@ -94,7 +94,7 @@ public sealed partial class StudioWindow
         var content = Strip( false );
         var quick = Strip( true );
         return new( content, quick, [ .. commands ] );
-        Control Strip( bool quick ) => RibbonGallery.Create( StyleCards( styles, commands ), UiText.RibbonMoreStyles, flyout => ExpandedStyles( styles, flyout ), ClearGalleryPreview, quick );
+        Control Strip( bool forQuickAccess ) => RibbonGallery.Create( StyleCards( styles, commands ), UiText.RibbonMoreStyles, flyout => ExpandedStyles( styles, flyout ), ClearGalleryPreview, forQuickAccess );
     }
 
     /// <summary>One strip of style cards; every card applies its style, previews it on hover and offers the style's actions.</summary>

@@ -87,17 +87,17 @@ internal sealed partial class GuiSuite
 
         ReadingSettingsDialog Open( ReadingPreferences current, out Task<ReadingPreferences?> result )
         {
-            var dialog = Track( new ReadingSettingsDialog( current, book ) );
-            result = dialog.ShowDialog<ReadingPreferences?>( studio );
+            var opened = Track( new ReadingSettingsDialog( current, book ) );
+            result = opened.ShowDialog<ReadingPreferences?>( studio );
             Dispatcher.UIThread.RunJobs();
-            return dialog;
+            return opened;
         }
 
-        NumericUpDown Number( Window dialog, string label ) => dialog.GetVisualDescendants().OfType<NumericUpDown>().Single( input => AutomationProperties.GetName( input ) == label );
+        NumericUpDown Number( Window window, string label ) => window.GetVisualDescendants().OfType<NumericUpDown>().Single( input => AutomationProperties.GetName( input ) == label );
 
-        CheckBox Follows( Window dialog, string label ) => dialog.GetVisualDescendants().OfType<CheckBox>().Single( box => AutomationProperties.GetName( box ) == UiText.Format( UiText.TwoPartDetail, label, UiText.FollowBookCss ) );
+        CheckBox Follows( Window window, string label ) => window.GetVisualDescendants().OfType<CheckBox>().Single( box => AutomationProperties.GetName( box ) == UiText.Format( UiText.TwoPartDetail, label, UiText.FollowBookCss ) );
         string Shown( NumericUpDown input ) => input.GetVisualDescendants().OfType<TextBox>().Single().Text ?? "";
-        Button Primary( Window dialog ) => dialog.GetVisualDescendants().OfType<Button>().Single( button => button.IsDefault );
+        Button Primary( Window window ) => window.GetVisualDescendants().OfType<Button>().Single( button => button.IsDefault );
     } );
 
     private void SharedDialogShell() => Test( "Form dialogs share one shell: equal side insets, fields that scroll inside them, right-aligned Cancel and primary actions and Escape to cancel",

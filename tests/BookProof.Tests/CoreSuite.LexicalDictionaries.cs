@@ -202,17 +202,17 @@ internal sealed partial class CoreSuite
                 var general = await Load( "general", null, [ ( "sat", Text( "an abbreviation" ) ) ] );
                 ILexicalDictionary[] all = [ english, latin, cyrillic, general ];
 
-                const string Sentence = "Ljubav je; don’t — well-being, «књига»! 42";
+                const string sentence = "Ljubav je; don’t — well-being, «књига»! 42";
                 Check( At( "Ljubav" ) == "Ljubav" && At( "don" ) == "don’t" && At( "well" ) == "well-being" && At( "књига" ) == "књига" && At( "42" ) == "42"
-                       && LexicalLookup.WordAt( Sentence, Sentence.IndexOf( ';', StringComparison.Ordinal ) ) == "je" && At( "— ", 0 ) is null && LexicalLookup.WordAt( Sentence, - 1 ) is null
-                       && LexicalLookup.WordAt( Sentence, Sentence.Length ) == "42" && LexicalLookup.WordAt( "", 0 ) is null,
+                       && LexicalLookup.WordAt( sentence, sentence.IndexOf( ';', StringComparison.Ordinal ) ) == "je" && At( "— ", 0 ) is null && LexicalLookup.WordAt( sentence, - 1 ) is null
+                       && LexicalLookup.WordAt( sentence, sentence.Length ) == "42" && LexicalLookup.WordAt( "", 0 ) is null,
                     "The word at an offset is not the Unicode word with its inner apostrophe or hyphen" );
 
                 // In markup the caret or selection gives the word, never a tag or attribute name.
-                const string Markup = "<p class='note'>Prva <em>ljubav</em>, друга.</p>";
-                Check( LexicalLookup.WordInMarkup( Markup, In( "Prva" ), In( "Prva" ) ) == "Prva" && LexicalLookup.WordInMarkup( Markup, In( "</em>" ), In( "</em>" ) ) == "ljubav"
-                    && LexicalLookup.WordInMarkup( Markup, In( "class" ) + 2, In( "class" ) + 2 ) is null && LexicalLookup.WordInMarkup( Markup, In( "<em>" ), In( "</p>" ) ) == "ljubav"
-                    && LexicalLookup.WordInMarkup( Markup, In( "</p>" ), In( ", " ) ) == "друга" && LexicalLookup.WordInMarkup( Markup, 0, In( "Prva" ) ) is null && LexicalLookup.WordInMarkup( Markup, In( "em>" ) + 1, In( "em>" ) + 1 ) is null,
+                const string markup = "<p class='note'>Prva <em>ljubav</em>, друга.</p>";
+                Check( LexicalLookup.WordInMarkup( markup, In( "Prva" ), In( "Prva" ) ) == "Prva" && LexicalLookup.WordInMarkup( markup, In( "</em>" ), In( "</em>" ) ) == "ljubav"
+                    && LexicalLookup.WordInMarkup( markup, In( "class" ) + 2, In( "class" ) + 2 ) is null && LexicalLookup.WordInMarkup( markup, In( "<em>" ), In( "</p>" ) ) == "ljubav"
+                    && LexicalLookup.WordInMarkup( markup, In( "</p>" ), In( ", " ) ) == "друга" && LexicalLookup.WordInMarkup( markup, 0, In( "Prva" ) ) is null && LexicalLookup.WordInMarkup( markup, In( "em>" ) + 1, In( "em>" ) + 1 ) is null,
                     "The word of a caret or selection in markup is a tag name, or the first selected word is missed" );
 
                 // The same spelling is a different word in each language; only the dictionaries of the language answer.
@@ -249,8 +249,8 @@ internal sealed partial class CoreSuite
                 Task<StarDictDictionary> Load( string name, string? language, ( string Headword, byte[] Article )[] entries, ( string Form, int Index )[]? forms = null ) =>
                     StarDictDictionary.LoadAsync( WriteStarDict( folder, name, entries, forms: forms ), language );
 
-                string? At( string fragment, int inside = 1 ) => LexicalLookup.WordAt( Sentence, Sentence.IndexOf( fragment, StringComparison.Ordinal ) + inside );
-                int In( string fragment ) => Markup.IndexOf( fragment, StringComparison.Ordinal );
+                string? At( string fragment, int inside = 1 ) => LexicalLookup.WordAt( sentence, sentence.IndexOf( fragment, StringComparison.Ordinal ) + inside );
+                int In( string fragment ) => markup.IndexOf( fragment, StringComparison.Ordinal );
             } ) );
         return;
 
