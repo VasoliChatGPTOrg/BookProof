@@ -555,10 +555,10 @@ internal sealed partial class GuiSuite
             {
                 foreach ( var size in new[] { 16d, 20d, 24d } )
                 {
-                    var icon = ( Viewbox ) StudioControls.Glyph( id );
+                    var icon = StudioControls.Glyph( id );
                     icon.Width = icon.Height = size;
                     var path = ( Avalonia.Controls.Shapes.Path ) icon.Child!;
-                    var second = ( Avalonia.Controls.Shapes.Path ) ( ( Viewbox ) StudioControls.Glyph( id ) ).Child!;
+                    var second = ( Avalonia.Controls.Shapes.Path ) StudioControls.Glyph( id ).Child!;
                     Check( path.Data is Avalonia.Media.StreamGeometry && ReferenceEquals( path.Data, second.Data ) && path.Fill is null && path.StrokeThickness == 1.75 );
                     paths.Add( path );
                     panel.Children.Add( icon );
@@ -583,8 +583,8 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             gallery.UpdateLayout();
             Check( paths.Select( ( p, i ) => ReferenceEquals( p.Data, data[ i ] ) && ( ( Avalonia.Media.ISolidColorBrush ) p.Stroke! ).Color == Avalonia.Media.Color.Parse( "#E4E8EF" ) ).All( v => v ) );
-            Check( ReferenceEquals( ( ( Avalonia.Controls.Shapes.Path ) ( ( Viewbox ) StudioControls.Glyph( "unknown-icon" ) ).Child! ).Data,
-                ( ( Avalonia.Controls.Shapes.Path ) ( ( Viewbox ) StudioControls.Glyph( "document" ) ).Child! ).Data ) );
+            Check( ReferenceEquals( ( ( Avalonia.Controls.Shapes.Path ) StudioControls.Glyph( "unknown-icon" ).Child! ).Data,
+                ( ( Avalonia.Controls.Shapes.Path ) StudioControls.Glyph( "document" ).Child! ).Data ) );
             gallery.Close();
             StudioAppearance.Show( AppearancePreference.Light );
             studio.CloseTestSession();
@@ -608,7 +608,7 @@ internal sealed partial class GuiSuite
                 "disabled"
             } )
             {
-                var icon = ( Viewbox ) StudioControls.Glyph( "document", role == "normal" ? null : role );
+                var icon = StudioControls.Glyph( "document", role == "normal" ? null : role );
                 paths[ role ] = ( Avalonia.Controls.Shapes.Path ) icon.Child!;
                 panel.Children.Add( icon );
             }
