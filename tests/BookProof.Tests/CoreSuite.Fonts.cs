@@ -36,15 +36,15 @@ internal sealed partial class CoreSuite
             () =>
         {
             const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title></head><body><p>Alpha <em>beta</em> gamma <span class='bp-font-old keep'>Word</span></p></body></html>";
-            bool Replaces( string token ) => token.StartsWith( "bp-font-", StringComparison.Ordinal );
+            bool ReplacesFontToken( string token ) => token.StartsWith( "bp-font-", StringComparison.Ordinal );
             var start = source.IndexOf( "pha", StringComparison.Ordinal );
             var end = source.IndexOf( "beta", StringComparison.Ordinal ) + 2;
-            var wrapped = SourceInlineFormatting.ApplyClass( source, start, end, "bp-font-new", Replaces );
+            var wrapped = SourceInlineFormatting.ApplyClass( source, start, end, "bp-font-new", ReplacesFontToken );
             Check( wrapped.Text.Contains( "Al<span class=\"bp-font-new\">pha </span><em><span class=\"bp-font-new\">be</span>ta</em>", StringComparison.Ordinal )
                 && wrapped.Text[ wrapped.Anchor .. wrapped.Active ] == "pha </span><em><span class=\"bp-font-new\">be",
                 "The selected runs were not wrapped inside their marks: " + wrapped.Text );
             var word = source.IndexOf( "Word", StringComparison.Ordinal );
-            var replaced = SourceInlineFormatting.ApplyClass( source, word + 4, word, "bp-font-new", Replaces );
+            var replaced = SourceInlineFormatting.ApplyClass( source, word + 4, word, "bp-font-new", ReplacesFontToken );
             Check( replaced.Text.Contains( "<span class='keep bp-font-new'>Word</span>", StringComparison.Ordinal ) && replaced.Text[ replaced.Active .. replaced.Anchor ] == "Word",
                 "The covered span did not take the new font class in place of the old one: " + replaced.Text );
             return Task.CompletedTask;
