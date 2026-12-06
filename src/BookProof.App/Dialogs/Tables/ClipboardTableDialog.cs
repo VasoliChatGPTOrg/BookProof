@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs.Tables;
 
 /// <summary>Previews the copied table's size and first row and asks whether that row becomes column headers; Cancel inserts nothing.</summary>
 internal sealed class ClipboardTableDialog : StudioDialog
