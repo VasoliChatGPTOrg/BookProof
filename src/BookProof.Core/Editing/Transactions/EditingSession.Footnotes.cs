@@ -7,7 +7,7 @@ public sealed partial class EditingSession
     {
         RequireRevisionContent( buffer );
         var profile = Project.Profile;
-        return await FootnoteTransactionAsync( ( catalog, token ) => SourceFootnotes.Apply( catalog, buffer.Path, anchor, active, edit, profile, token ), ct ).ConfigureAwait( false );
+        return await FootnoteTransactionAsync( ( catalog, token ) => SourceFootnotes.Apply( catalog, buffer.Path, anchor, active, edit, profile, token ), ct );
     }
 
     /// <summary>Inserts a reference at the caret and a new endnote with its backlink in <paramref name="notesPath"/> as one Undo step.</summary>
@@ -57,7 +57,7 @@ public sealed partial class EditingSession
                 result = changes.Active;
             },
             ErrorText.FootnoteContextChanged,
-            ct ).ConfigureAwait( false );
+            ct );
         return result ?? throw new InvalidOperationException( ErrorText.FootnoteContextChanged );
     }
 
@@ -76,7 +76,7 @@ public sealed partial class EditingSession
                 changed = documents.Count;
             },
             ErrorText.FootnoteContextChanged,
-            ct ).ConfigureAwait( false );
+            ct );
         return changed;
     }
 }

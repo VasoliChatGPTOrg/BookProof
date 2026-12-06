@@ -114,8 +114,7 @@ public sealed partial class Book
                 throw new InvalidDataException( ErrorText.Format( ErrorText.DuplicateEPUBResource, key ) );
             }
 
-            var input = entry.Open();
-            await using var input1 = input.ConfigureAwait( false );
+            await using var input = entry.Open();
             using var memory = new MemoryStream();
             await input.CopyToAsync( memory, ct ).ConfigureAwait( false );
             Resources[ key ] = ImmutableCollectionsMarshal.AsImmutableArray( memory.ToArray() );

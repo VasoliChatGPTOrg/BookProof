@@ -41,7 +41,7 @@ public sealed partial class EditingSession
 
         var context = CaptureReviewContext( ct );
         var inputs = context.Inputs;
-        await Task.Run( () => ValidateReviewBatchAsync( inputs, preview, ct ), ct ).ConfigureAwait( false );
+        await Task.Run( () => ValidateReviewBatchAsync( inputs, preview, ct ), ct );
         ct.ThrowIfCancellationRequested();
         if ( !context.IsCurrent( this ) )
         {

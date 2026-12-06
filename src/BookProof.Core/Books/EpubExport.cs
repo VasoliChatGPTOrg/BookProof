@@ -25,8 +25,8 @@ public static class EpubExport
     {
         var inputs = protectedPaths.ToArray();
         var path = ValidateDestination( revision, destination, inputs );
-        var bytes = await revision.ExportBytesAsync( ct ).ConfigureAwait( false );
+        var bytes = await revision.ExportBytesAsync( ct );
         await OutputFile.WriteAsync( path, stream => stream.WriteAsync( bytes, ct ).AsTask(),
-            () => ValidateDestination( revision, path, inputs ), ct ).ConfigureAwait( false );
+            () => ValidateDestination( revision, path, inputs ), ct );
     }
 }

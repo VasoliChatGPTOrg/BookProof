@@ -11,7 +11,7 @@ public sealed partial class EditingSession
     public async Task<HtmlTransformPreview> PreviewHtmlTransformsAsync( HtmlTransformRuleSet rules, CancellationToken ct = default )
     {
         ArgumentNullException.ThrowIfNull( rules );
-        return await PreviewRevisionTransformsAsync( staged => HtmlTransformPipeline.Run( rules, ContentSources( staged ), HtmlTransformPipeline.NavigationSources( staged.Resources ), this, ct ), ct ).ConfigureAwait( false );
+        return await PreviewRevisionTransformsAsync( staged => HtmlTransformPipeline.Run( rules, ContentSources( staged ), HtmlTransformPipeline.NavigationSources( staged.Resources ), this, ct ), ct );
     }
 
     /// <summary>

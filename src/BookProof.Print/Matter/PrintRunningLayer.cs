@@ -56,7 +56,7 @@ internal sealed class PrintRunningLayer : IDisposable
         var layer = carrying.Length > 0 ? await LayerAsync( pages, carrying, source with
         {
             Settings = settings
-        } ).ConfigureAwait( false ) : null;
+        } ) : null;
         var sheetsMatch = layer is null || layer.Pages.Count == carrying.Length;
         if ( !headerFits || !footerFits || !sheetsMatch || ( layer is not null && Overflows( layer, carrying, source.Page ) ) )
         {
@@ -72,7 +72,7 @@ internal sealed class PrintRunningLayer : IDisposable
     {
         if ( _layer is not null && _layerPages.TryGetValue( pageIndex, out var layerPage ) )
         {
-            await _layer.PaintPageAsync( layerPage, canvas ).ConfigureAwait( false );
+            await _layer.PaintPageAsync( layerPage, canvas );
         }
     }
 
@@ -117,9 +117,9 @@ internal sealed class PrintRunningLayer : IDisposable
             MarginBottomPoints = 0,
             MarginLeftPoints = 0
         };
-        var layer = await HtmlDocument.LoadAsync( PrintRunningOverlay.Xhtml( pages, carrying, source.Page, source.Settings, source.Language ), source.Context, options ).ConfigureAwait( false );
+        var layer = await HtmlDocument.LoadAsync( PrintRunningOverlay.Xhtml( pages, carrying, source.Page, source.Settings, source.Language ), source.Context, options );
         using var measuring = PdfCanvas.CreateMeasuring( source.Context, layer.ContentArea );
-        await layer.LayoutAsync( measuring ).ConfigureAwait( false );
+        await layer.LayoutAsync( measuring );
         return layer;
     }
 }

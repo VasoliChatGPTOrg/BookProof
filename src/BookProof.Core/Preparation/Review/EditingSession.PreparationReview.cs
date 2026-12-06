@@ -13,7 +13,7 @@ public sealed partial class EditingSession
         CancellationToken ct = default )
     {
         ArgumentNullException.ThrowIfNull( options );
-        return await PreviewRevisionTransformsAsync( staged => TextNormalization.Preview( this, ContentSources( staged ), options, TextNormalization.BookLanguage( staged.Metadata ), ct ), ct ).ConfigureAwait( false );
+        return await PreviewRevisionTransformsAsync( staged => TextNormalization.Preview( this, ContentSources( staged ), options, TextNormalization.BookLanguage( staged.Metadata ), ct ), ct );
     }
 
     /// <summary>
@@ -25,7 +25,7 @@ public sealed partial class EditingSession
     public async Task<PreparationPreview<OcrHeuristicOptions, HeuristicProposal>> PreviewOcrHeuristicsAsync( OcrHeuristicOptions options, CancellationToken ct = default )
     {
         ArgumentNullException.ThrowIfNull( options );
-        return await PreviewRevisionTransformsAsync( staged => OcrHeuristicReview.Preview( this, OcrHeuristicInput.Capture( staged ), options, ct ), ct ).ConfigureAwait( false );
+        return await PreviewRevisionTransformsAsync( staged => OcrHeuristicReview.Preview( this, OcrHeuristicInput.Capture( staged ), options, ct ), ct );
     }
 
     /// <summary>

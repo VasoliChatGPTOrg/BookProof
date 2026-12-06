@@ -107,8 +107,7 @@ public sealed partial class ReviewProject
                 throw new InvalidDataException( ErrorText.Format( ErrorText.ARetainedProjectAttachmentConflictsWithACurrentEntry, name ) );
             }
 
-            var stream = archive.CreateEntry( name, compression ).Open();
-            await using var stream1 = stream.ConfigureAwait( false );
+            await using var stream = archive.CreateEntry( name, compression ).Open();
             await stream.WriteAsync( data, cancellationToken ).ConfigureAwait( false );
         }
 
@@ -190,8 +189,7 @@ public sealed partial class ReviewProject
                 return null;
 
             _consumed.Add( name );
-            var stream = entry.Open();
-            await using var stream1 = stream.ConfigureAwait( false );
+            await using var stream = entry.Open();
             using var memory = new MemoryStream();
             await stream.CopyToAsync( memory, cancellationToken ).ConfigureAwait( false );
             return memory.ToArray();

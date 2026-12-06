@@ -29,7 +29,7 @@ public sealed partial class EditingSession
                 await book.ReplaceDocumentSourceAsync( sourcePath, result.Text, token ).ConfigureAwait( false );
             },
             ErrorText.ImageContextChanged,
-            ct ).ConfigureAwait( false );
+            ct );
         return result ?? throw new InvalidOperationException( ErrorText.ImageContextChanged );
     }
 

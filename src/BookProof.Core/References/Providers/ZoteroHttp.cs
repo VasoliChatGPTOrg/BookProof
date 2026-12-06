@@ -67,8 +67,7 @@ internal static class ZoteroHttp
         limit.CancelAfter( timeout );
         try
         {
-            var body = await response.Content.ReadAsStreamAsync( limit.Token ).ConfigureAwait( false );
-            await using var body1 = body.ConfigureAwait( false );
+            await using var body = await response.Content.ReadAsStreamAsync( limit.Token ).ConfigureAwait( false );
             using var buffer = new MemoryStream();
             var chunk = new byte[ ReadChunkBytes ];
             int read;

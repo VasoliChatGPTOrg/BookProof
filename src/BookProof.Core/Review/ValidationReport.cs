@@ -171,7 +171,7 @@ public static class ValidationReportExport
             _ => JsonSerializer.SerializeToUtf8Bytes( report, ValidationReportJson.Default.ValidationReportDocument )
         };
         await OutputFile.WriteAsync( path, stream => stream.WriteAsync( bytes, ct ).AsTask(),
-            () => ValidateDestination( path, inputs ), ct ).ConfigureAwait( false );
+            () => ValidateDestination( path, inputs ), ct );
     }
 }
 

@@ -50,7 +50,7 @@ public sealed partial class EditingSession
                 };
                 return GeneratedStyleNormalization.Preview( inputs, layer, ct );
             },
-            ct ).ConfigureAwait( false );
+            ct );
         if ( result.Source.Text == source )
             return null;
         return new( new( path, source, result.Source.Text, result.Source.Stages ), stamp, buffer );

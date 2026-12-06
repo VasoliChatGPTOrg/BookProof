@@ -88,7 +88,7 @@ public static class PrintImposer
         }
 
         using var written = new MemoryStream();
-        await composer.SaveAsync( written, cancellationToken ).ConfigureAwait( false );
+        await composer.SaveAsync( written, cancellationToken );
         return new( plan, [ .. written.ToArray() ] );
     }
 

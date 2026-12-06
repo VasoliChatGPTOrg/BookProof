@@ -11,7 +11,7 @@ public sealed partial class EditingSession
     public async Task<TextTransformPreview> PreviewTextTransformsAsync( TransformRuleSet rules, CancellationToken ct = default )
     {
         ArgumentNullException.ThrowIfNull( rules );
-        return await PreviewRevisionTransformsAsync( staged => TransformPipeline.Run( rules, ContentSources( staged ), this, ct ), ct ).ConfigureAwait( false );
+        return await PreviewRevisionTransformsAsync( staged => TransformPipeline.Run( rules, ContentSources( staged ), this, ct ), ct );
     }
 
     /// <summary>
@@ -23,7 +23,7 @@ public sealed partial class EditingSession
     public async Task<ImmutableArray<SourceFileTransformation>> ApplyTextTransformsAsync( TextTransformPreview preview, IEnumerable<int>? accepted = null,
         CancellationToken ct = default )
     {
-        return await ApplyAcceptedTransformsAsync( preview, accepted, ct ).ConfigureAwait( false );
+        return await ApplyAcceptedTransformsAsync( preview, accepted, ct );
     }
 
     /// <summary>Every content document of a staged book as a transform source.</summary>
@@ -36,7 +36,7 @@ public sealed partial class EditingSession
         var drafts = CaptureRevisionDrafts( book );
         var snapshot = BookSnapshot.Capture( book, ct );
         var profile = Project.Profile;
-        var preview = await Task.Run( async () => run( await StageRevisionDraftsAsync( snapshot, drafts, profile, ct ).ConfigureAwait( false ) ), ct ).ConfigureAwait( false );
+        var preview = await Task.Run( async () => run( await StageRevisionDraftsAsync( snapshot, drafts, profile, ct ).ConfigureAwait( false ) ), ct );
         ct.ThrowIfCancellationRequested();
         return preview;
     }
@@ -51,11 +51,11 @@ public sealed partial class EditingSession
         }
 
         int[]? numbers = accepted is null ? null : [ .. accepted ];
-        var files = await Task.Run( () => numbers is null ? preview.AcceptAll( ct ) : preview.Accept( numbers, ct ), ct ).ConfigureAwait( false );
+        var files = await Task.Run( () => numbers is null ? preview.AcceptAll( ct ) : preview.Accept( numbers, ct ), ct );
         ct.ThrowIfCancellationRequested();
         if ( files.IsEmpty )
             return [];
-        await ApplySourceTransformationsAsync( files, ct ).ConfigureAwait( false );
+        await ApplySourceTransformationsAsync( files, ct );
         return files;
     }
 }

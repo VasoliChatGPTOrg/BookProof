@@ -85,13 +85,13 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
         {
             Drafts = [ .. buffers.Select( buffer => new TextResourceEdit( buffer.Path, buffer.Draft ) ) ]
         };
-        await _worker.WaitAsync( ct ).ConfigureAwait( false );
+        await _worker.WaitAsync( ct );
         AnalysisOutput output;
         try
         {
             if ( generation != _previewGeneration )
                 return null;
-            output = await Task.Run( () => AnalyzeAsync( input, ct ), ct ).ConfigureAwait( false );
+            output = await Task.Run( () => AnalyzeAsync( input, ct ), ct );
         }
         finally
         {
@@ -134,13 +134,13 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
         }
         var input = new AnalysisInput( original, revision, options, profile, version, originalChanged, compare, validate,
             Comparison, Validation, OriginalPages );
-        await _worker.WaitAsync( ct ).ConfigureAwait( false );
+        await _worker.WaitAsync( ct );
         AnalysisOutput computed;
         try
         {
             if ( generation != _generation )
                 return false;
-            computed = await Task.Run( () => AnalyzeAsync( input, ct ), ct ).ConfigureAwait( false );
+            computed = await Task.Run( () => AnalyzeAsync( input, ct ), ct );
         }
         finally
         {

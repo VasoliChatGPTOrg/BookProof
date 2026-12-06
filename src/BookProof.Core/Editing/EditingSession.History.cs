@@ -13,9 +13,9 @@ public sealed partial class EditingSession
 
     public int TrimmedHistoryCount => _history.Dropped;
 
-    public async Task UndoAsync( CancellationToken ct = default ) => await RestoreAsync( false, ct ).ConfigureAwait( false );
+    public async Task UndoAsync( CancellationToken ct = default ) => await RestoreAsync( false, ct );
 
-    public async Task RedoAsync( CancellationToken ct = default ) => await RestoreAsync( true, ct ).ConfigureAwait( false );
+    public async Task RedoAsync( CancellationToken ct = default ) => await RestoreAsync( true, ct );
 
     private async Task RestoreAsync( bool redo, CancellationToken ct )
     {
@@ -58,7 +58,7 @@ public sealed partial class EditingSession
 
         if ( previous.ReviewFlags.Length > 0 )
         {
-            await RestoreReviewFlagsAsync( previous, after, redo, ct ).ConfigureAwait( false );
+            await RestoreReviewFlagsAsync( previous, after, redo, ct );
             return;
         }
 
@@ -67,7 +67,7 @@ public sealed partial class EditingSession
         var decisions = CaptureReviewDecisions( ct, previous.Reviewed );
         var inputs = decisions.Inputs;
         var book = previous.Book;
-        var staged = await Task.Run( () => RestoreReviewedHistoryAsync( book, inputs, ct ), ct ).ConfigureAwait( false );
+        var staged = await Task.Run( () => RestoreReviewedHistoryAsync( book, inputs, ct ), ct );
         ct.ThrowIfCancellationRequested();
         RequireCurrentHistory( revision, version, decisions, previous.PreserveUnselectedDrafts );
 
@@ -126,7 +126,7 @@ public sealed partial class EditingSession
         var inputs = decisions.Inputs;
         var snapshot = Capture( after, ct );
         var book = snapshot.Book;
-        var retained = current.Count == 0 ? current : ( await Task.Run( () => RestoreReviewedHistoryAsync( book, inputs, ct ), ct ).ConfigureAwait( false ) ).Reviewed;
+        var retained = current.Count == 0 ? current : ( await Task.Run( () => RestoreReviewedHistoryAsync( book, inputs, ct ), ct ) ).Reviewed;
         ct.ThrowIfCancellationRequested();
         RequireCurrentHistory( revision, version, decisions );
         _history.Move( snapshot with

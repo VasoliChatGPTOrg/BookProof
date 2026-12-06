@@ -92,23 +92,23 @@ public sealed class BookPrintService
 
         var context = new BookRenderContext( book, flow.BaseUri, styles, fonts.GenericFonts );
         cancellationToken.ThrowIfCancellationRequested();
-        using var document = await HtmlDocument.LoadAsync( flow.Xhtml, context, options ).ConfigureAwait( false );
+        using var document = await HtmlDocument.LoadAsync( flow.Xhtml, context, options );
         cancellationToken.ThrowIfCancellationRequested();
         using ( var measuring = PdfCanvas.CreateMeasuring( context, document.ContentArea ) )
         {
-            await document.LayoutAsync( measuring ).ConfigureAwait( false );
+            await document.LayoutAsync( measuring );
         }
 
         var pages = Pages( document, flow.Anchors, cancellationToken );
         var listed = PrintContentsPages.Locate( document, flow.Contents, flow.ElementOrder );
         var pdfSettings = PrintPdfSettings.Read( profile );
-        using var layer = await PrintRunningLayer.LayOutAsync( new( running, page, output, listed, context, fonts.Css, language ), pages.Length, findings ).ConfigureAwait( false );
+        using var layer = await PrintRunningLayer.LayOutAsync( new( running, page, output, listed, context, fonts.Css, language ), pages.Length, findings );
         var runningPages = layer.Pages;
         pages = [ .. pages.Select( ( laidOut, index ) => laidOut with
         {
             Running = runningPages[ index ]
         } ) ];
-        var pdf = await WritePdfAsync( document, context, new( output, pdfSettings, contents.PdfOutline ? listed : [], layer, running.NumbersDifferFromPages ), cancellationToken ).ConfigureAwait( false );
+        var pdf = await WritePdfAsync( document, context, new( output, pdfSettings, contents.PdfOutline ? listed : [], layer, running.NumbersDifferFromPages ), cancellationToken );
         findings.AddRange( pdfSettings.NotApplied.Select( key => new PrintFinding( PrintFindingKind.PdfSettingNotApplied, ErrorText.Format( ErrorText.PrintPdfSettingNotApplied, key ) ) ) );
         findings.AddRange( EngineFindings( document, context, pages ) );
         findings.AddRange( styles.Findings() );
@@ -194,8 +194,8 @@ public sealed class BookPrintService
         {
             cancellationToken.ThrowIfCancellationRequested();
             var target = composer.AddPage( page.WidthPoints, page.HeightPoints );
-            await document.PaintPageAsync( page.Index, target.Canvas ).ConfigureAwait( false );
-            await running.PaintAsync( page.Index, target.Canvas ).ConfigureAwait( false );
+            await document.PaintPageAsync( page.Index, target.Canvas );
+            await running.PaintAsync( page.Index, target.Canvas );
             target.Finish();
         }
 
@@ -220,7 +220,7 @@ public sealed class BookPrintService
             } ) );
 
         using var output = new MemoryStream();
-        await composer.SaveAsync( output, cancellationToken ).ConfigureAwait( false );
+        await composer.SaveAsync( output, cancellationToken );
         return [ .. output.ToArray() ];
 
         static string? Stated( string field ) => field.Length > 0 ? field : null;

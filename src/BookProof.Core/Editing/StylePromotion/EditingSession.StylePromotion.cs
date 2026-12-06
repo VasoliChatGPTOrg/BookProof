@@ -65,7 +65,7 @@ public sealed partial class EditingSession
 
         var values = DirectFormatting.ValidateProperties( chosen );
         NamedStyle? created = null;
-        await StyleTransactionAsync( book => created = StyleSeeds.Create( book, seed, name, values ), ct ).ConfigureAwait( false );
+        await StyleTransactionAsync( book => created = StyleSeeds.Create( book, seed, name, values ), ct );
         return created!;
     }
 }
