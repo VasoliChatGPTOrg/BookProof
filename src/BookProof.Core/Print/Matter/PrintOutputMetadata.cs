@@ -52,11 +52,11 @@ public sealed partial record PrintOutputMetadata( string Title,
 
         string Field( string key, string inherited )
         {
-            var stated = PrintProfiles.Value( profile, key ).Text.Trim();
-            if ( stated.Length == 0 )
+            var value = PrintProfiles.Value( profile, key ).Text.Trim();
+            if ( value.Length == 0 )
                 return inherited;
             overridden.Add( key );
-            return stated;
+            return value;
         }
 
         IEnumerable<string> All( string name ) => metadata
