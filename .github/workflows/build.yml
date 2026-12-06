@@ -251,10 +251,10 @@ jobs:
           dotnet-version: '11.0.100'
       - name: Install pinned ReSharper command line tools
         run: dotnet tool install --tool-path "$RUNNER_TEMP/resharper" JetBrains.ReSharper.GlobalTools --version 2026.3.0.2 --allow-roll-forward
-      - name: Inspect entire solution at warning severity or higher
+      - name: Inspect entire solution at hint severity or higher
         run: |
           mkdir -p artifacts/inspectcode
-          "$RUNNER_TEMP/resharper/jb" inspectcode BookProof.slnx --build --swea --severity=WARNING --exclude='external/**;**/external/**' --format=Sarif --output=artifacts/inspectcode/inspectcode.sarif
+          "$RUNNER_TEMP/resharper/jb" inspectcode BookProof.slnx --build --swea --severity=HINT --exclude='external/**;**/external/**' --format=Sarif --output=artifacts/inspectcode/inspectcode.sarif
       - name: Retain InspectCode report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
@@ -268,9 +268,9 @@ jobs:
         with:
           sarif_file: artifacts/inspectcode/inspectcode.sarif
           category: inspectcode
-      - name: Fail for any reported warning or error
+      - name: Fail for any warning or error and for hints beyond the shrinking baseline
         if: ${{ !cancelled() }}
-        run: python3 scripts/check_sarif.py artifacts/inspectcode/inspectcode.sarif
+        run: python3 scripts/check_sarif.py --baseline scripts/inspectcode-baseline.json artifacts/inspectcode/inspectcode.sarif
 
   codeql:
     name: CodeQL (zero findings)
