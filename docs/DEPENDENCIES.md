@@ -39,6 +39,8 @@ Last checked: 3 December 2026.
 | actions/checkout, setup-dotnet, setup-python, upload-artifact | v7, v6, v7, v7 | v7.0.1, v6.1.0, v7.1.0, v7.0.2 | MIT | github.com/actions |
 | actions/setup-java, setup-node | v6, v7 | v6.3.0, v7.2.0 | MIT | github.com/actions |
 | JetBrains/qodana-action and the `jetbrains/qodana-dotnet` linter image (CI inspection only, not distributed) | v2026.3, 2026.3 | v2026.3.2 | Apache-2.0 action; the linter is a licensed JetBrains product that needs the `QODANA_TOKEN` secret | github.com/JetBrains/qodana-action |
+| JetBrains.ReSharper.GlobalTools (CI InspectCode only) | 2026.3.0.2 | 2026.3.0.2 | JetBrains CLI license; not distributed | nuget.org/packages/JetBrains.ReSharper.GlobalTools |
+| github/codeql-action (CI only) | v4 | v4 | MIT action; CodeQL CLI license applies | github.com/github/codeql-action |
 | Node.js (browser checks) | 26 | 26.14.0 LTS | MIT | nodejs.org |
 | Python (Windows packaging) | 3.15 | 3.15.2 | PSF-2.0 | actions/python-versions |
 | Java (Android build) | 21 (Microsoft OpenJDK) | 25 LTS | GPL-2.0 with Classpath Exception | setup-java |

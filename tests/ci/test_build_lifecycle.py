@@ -159,7 +159,7 @@ class ReleaseTests(unittest.TestCase):
         self.assertIn('id: verify-windows', verification)
         preview = workflow.split('- name: Publish Windows x64 download for manual testing', 1)[1]
         artifact = preview.split('- uses: actions/upload-artifact', 1)[1].split('\n  release:', 1)[0]
-        self.assertIn("needs.test.result == 'failure' && steps.verify-windows.outcome == 'success'", artifact)
+        self.assertIn("needs.checks.result == 'failure' && steps.verify-windows.outcome == 'success'", artifact)
         self.assertIn("steps.preview.outcome != 'success'", artifact)
         self.assertIn('path: artifacts/downloads/*', artifact)
 

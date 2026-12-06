@@ -173,8 +173,6 @@ jobs:
   browser:
     needs: [prepare, test]
     if: ${{ !cancelled() && needs.test.outputs.compiled == 'success' }}
-    permissions:
-      contents: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -226,28 +224,106 @@ jobs:
           name: BookProof-${{ needs.prepare.outputs.version }}-browser
           path: artifacts/browser/BookProof-*-browser.zip
           if-no-files-found: error
-      # The Pages branch also holds the design prototype, so only its app directory is replaced.
-      - name: Publish the site to GitHub Pages
-        if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.test.result == 'success' }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-          BUILD_VERSION: ${{ needs.prepare.outputs.version }}
+
+  # Independent runners, all analyzing the same event SHA (owner request, #543).
+  qodana:
+    uses: ./.github/workflows/qodana.yml
+    permissions:
+      contents: read
+      pull-requests: write
+      checks: write
+    secrets: inherit
+
+  inspectcode:
+    name: JetBrains InspectCode (zero warnings)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '11.0.100'
+      - name: Install pinned ReSharper command line tools
+        run: dotnet tool install --tool-path "$RUNNER_TEMP/resharper" JetBrains.ReSharper.GlobalTools --version 2026.3.0.2 --allow-roll-forward
+      - name: Inspect entire solution at warning severity or higher
         run: |
-          git clone --quiet --depth 1 --branch gh-pages "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" pages
-          rm -rf pages/app
-          cp -r artifacts/browser/site pages/app
-          cd pages
-          git add --all app
-          if git diff --cached --quiet; then
-            echo "The published site is already current."
-            exit 0
-          fi
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit --quiet -m "Publish BookProof ${BUILD_VERSION} browser build from ${GITHUB_SHA}"
-          git push --quiet origin gh-pages
+          mkdir -p artifacts/inspectcode
+          "$RUNNER_TEMP/resharper/jb" inspectcode BookProof.slnx --build --swea --severity=WARNING --exclude='external/**;**/external/**' --format=Sarif --output=artifacts/inspectcode/inspectcode.sarif
+      - name: Retain InspectCode report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: inspectcode-sarif
+          path: artifacts/inspectcode/*.sarif
+          if-no-files-found: error
+      - name: Upload InspectCode to GitHub code scanning
+        if: ${{ !cancelled() && hashFiles('artifacts/inspectcode/inspectcode.sarif') != '' }}
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: artifacts/inspectcode/inspectcode.sarif
+          category: inspectcode
+      - name: Fail for any reported warning or error
+        if: ${{ !cancelled() }}
+        run: python3 scripts/check_sarif.py artifacts/inspectcode/inspectcode.sarif
+
+  codeql:
+    name: CodeQL (zero findings)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '11.0.100'
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: csharp
+          build-mode: manual
+      - name: Build under CodeQL instrumentation
+        run: dotnet build BookProof.slnx -c Release -m:1
+      - name: Analyze C# code
+        uses: github/codeql-action/analyze@v4
+        with:
+          category: codeql-csharp
+          output: artifacts/codeql
+          upload: always
+      - name: Retain CodeQL report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: codeql-sarif
+          path: artifacts/codeql/*.sarif
+          if-no-files-found: error
+      - name: Fail for any CodeQL finding
+        if: ${{ !cancelled() }}
+        run: python3 scripts/check_sarif.py artifacts/codeql/*.sarif
+
+  checks:
+    name: Required pre-packaging checks
+    needs: [prepare, test, test-macos, browser, qodana, inspectcode, codeql]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every dependency to succeed
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: python3 -c 'import json, os, sys; results = json.loads(os.environ["RESULTS"]); failed = {k:v["result"] for k,v in results.items() if v["result"] != "success"}; print(failed); sys.exit(bool(failed))'
 
   prepare-release:
-    needs: [prepare, test]
+    needs: [prepare, checks]
     if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
     permissions:
       contents: write
@@ -266,17 +342,17 @@ jobs:
         run: python3 scripts/publish_release.py prepare
 
   desktop:
-    needs: [prepare, test, prepare-release]
+    needs: [prepare, test, checks, prepare-release]
     # A compiled build with failed checks still supplies one Windows executable for manual testing.
     if: >-
-      ${{ !cancelled() && needs.prepare.result == 'success' && needs.prepare-release.result != 'failure' &&
-          (needs.test.result == 'success' || (needs.test.result == 'failure' && needs.test.outputs.compiled == 'success')) }}
+      ${{ !cancelled() && needs.prepare.result == 'success' && (needs.checks.result == 'success' && needs.prepare-release.result != 'failure' ||
+           needs.checks.result == 'failure' && needs.test.outputs.compiled == 'success') }}
     permissions:
       contents: write
     strategy:
       fail-fast: false
       matrix:
-        rid: ${{ fromJSON(needs.test.result == 'failure' && '["win-x64"]' || needs.prepare.outputs.runtimes) }}
+        rid: ${{ fromJSON(needs.checks.result == 'failure' && '["win-x64"]' || needs.prepare.outputs.runtimes) }}
     runs-on: ${{ startsWith(matrix.rid, 'win-') && 'windows-latest' || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v7
@@ -350,7 +426,7 @@ jobs:
         run: python scripts/publish_release.py upload --runtime ${{ matrix.rid }} --directory artifacts/downloads
       - name: Publish Windows x64 download for manual testing
         id: preview
-        if: needs.test.result == 'failure' && github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+        if: needs.checks.result == 'failure' && github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
         env:
           GH_TOKEN: ${{ github.token }}
           BUILD_VERSION: ${{ needs.prepare.outputs.version }}
@@ -359,7 +435,7 @@ jobs:
         # A release API refusal must still leave a verified Windows download on the run.
         if: >-
           ${{ !cancelled() && needs.prepare-release.outputs.release_id == '' &&
-              ((needs.test.result == 'failure' && steps.verify-windows.outcome == 'success' && steps.preview.outcome != 'success') ||
+              ((needs.checks.result == 'failure' && steps.verify-windows.outcome == 'success' && steps.preview.outcome != 'success') ||
                (success() && github.event_name == 'workflow_dispatch' && steps.preview.outcome == 'skipped')) }}
         with:
           name: BookProof-${{ matrix.rid }}
@@ -369,8 +445,66 @@ jobs:
           compression-level: 0
           overwrite: true
 
+  quality-gate:
+    name: Quality Gate
+    needs: [checks, desktop, prepare-release]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require all checks and packages
+        env:
+          CHECKS: ${{ needs.checks.result }}
+          PACKAGES: ${{ needs.desktop.result }}
+          DRAFT: ${{ needs.prepare-release.result }}
+          EXPECT_DRAFT: ${{ github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) }}
+        run: |
+          test "$CHECKS" = success
+          test "$PACKAGES" = success
+          if [ "$EXPECT_DRAFT" = true ]; then
+            test "$DRAFT" = success
+          else
+            test "$DRAFT" = skipped
+          fi
+
+  publish-pages:
+    needs: [prepare, quality-gate]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: BookProof-${{ needs.prepare.outputs.version }}-browser
+          path: artifacts/browser
+      - name: Extract the verified browser package
+        run: |
+          mkdir -p artifacts/browser/site
+          unzip -q artifacts/browser/BookProof-*-browser.zip -d artifacts/browser/site
+      # The Pages branch also holds the design prototype, so only its app directory is replaced.
+      - name: Publish the site to GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          git clone --quiet --depth 1 --branch gh-pages "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" pages
+          rm -rf pages/app
+          cp -r artifacts/browser/site pages/app
+          cd pages
+          git add --all app
+          if git diff --cached --quiet; then
+            echo "The published site is already current."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit --quiet -m "Publish BookProof ${BUILD_VERSION} browser build from ${GITHUB_SHA}"
+          git push --quiet origin gh-pages
+
   release:
-    needs: [prepare, prepare-release, desktop]
+    needs: [prepare, prepare-release, desktop, quality-gate]
     # Also runs after a failed package so the incomplete draft is discarded.
     if: ${{ !cancelled() && needs.prepare-release.result == 'success' }}
     permissions:
@@ -385,5 +519,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RELEASE_ID: ${{ needs.prepare-release.outputs.release_id }}
           BUILD_VERSION: ${{ needs.prepare.outputs.version }}
-          PACKAGES_RESULT: ${{ needs.desktop.result }}
+          PACKAGES_RESULT: ${{ needs.quality-gate.result }}
         run: python3 scripts/publish_release.py publish

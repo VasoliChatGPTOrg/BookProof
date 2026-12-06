@@ -2,26 +2,22 @@
 # QODANA_BASELINE repository variable. The baseline only falls: a push to main or a manual run fails
 # unless it has at least 100 problems fewer than the last recorded count (or none, once fewer than 100
 # remain), and its count becomes the next baseline. A pull request may not exceed the baseline and
-# does not move it. https://www.jetbrains.com/help/qodana/github.html
+# (or a non-main ref) does not move it. Called only from build.yml.
+# https://www.jetbrains.com/help/qodana/github.html
 name: Qodana
 
 on:
-  workflow_dispatch:
-  pull_request:
-  push:
-    branches:
-      - main
+  workflow_call:
 
 permissions:
   contents: read
 
-# Runs are judged one after another, each against the baseline the previous one recorded.
-concurrency:
-  group: qodana-baseline
-  cancel-in-progress: false
-
+# Serialize baseline writers; other refs observe without moving the baseline.
 jobs:
   qodana:
+    concurrency:
+      group: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && 'qodana-baseline' || format('qodana-observe-{0}', github.ref) }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     permissions:
       # No fixes are pushed (push-fixes: none), so the contents stay read-only.
@@ -31,7 +27,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
           # BookProof.Print compiles external/PeachPDF.
           submodules: true
@@ -50,11 +45,17 @@ jobs:
           push-fixes: 'none'
       - name: Hold the problem count to the falling baseline
         id: baseline
-        run: >
-          python3 scripts/qodana_ratchet.py
-          --sarif "${{ runner.temp }}/qodana/results/qodana.sarif.json"
-          --baseline "${{ vars.QODANA_BASELINE }}"
-          --event "${{ github.event_name }}"
+        env:
+          BASELINE: ${{ vars.QODANA_BASELINE }}
+          GH_TOKEN: ${{ secrets.QODANA_BASELINE_TOKEN }}
+        run: |
+          event=pull_request
+          if [ "$GITHUB_REF" = refs/heads/main ] && [ "$GITHUB_EVENT_NAME" != pull_request ]; then
+            event="$GITHUB_EVENT_NAME"
+            # Read the live value after taking the writer lock.
+            BASELINE=$(gh variable list --repo "$GITHUB_REPOSITORY" --json name,value --jq '.[] | select(.name == "QODANA_BASELINE") | .value')
+          fi
+          python3 scripts/qodana_ratchet.py --sarif "${{ runner.temp }}/qodana/results/qodana.sarif.json" --baseline "$BASELINE" --event "$event"
       # GITHUB_TOKEN cannot write repository variables; QODANA_BASELINE_TOKEN is a token with
       # read and write access to this repository's Actions variables.
       - name: Record the new baseline
