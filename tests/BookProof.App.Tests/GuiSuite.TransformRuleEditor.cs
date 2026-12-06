@@ -21,7 +21,7 @@ internal sealed partial class GuiSuite
             var studio = OpenTransformBooks();
             var baseline = TransformBaseline( studio );
             ShowPreparationRibbon( studio );
-            var catalog = PrintRibbonCommands.Create().ToDictionary( command => command.Id );
+            var catalog = PrintRibbonCommands.Create().ToDictionary( entry => entry.Id );
             // Issue #455 (Transform rules CSS tab) and issue #456 (Transform rules HTML tab) supersede the wait #454 recorded
             // here for the CSS and HTML rules: both rule editors exist now, so no rule command waits for its kind of rule and
             // each is enabled for the open Revision like the text rules.
