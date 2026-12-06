@@ -53,6 +53,12 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
         return await dialog.ShowDialog<PreparationSelection<TextNormalizationOptions, TextNormalizationFinding>?>( owner );
     }
 
+    public async Task<PreparationSelection<OcrHeuristicOptions, HeuristicProposal>?> OcrHeuristicsAsync( Window owner, OcrHeuristicsRequest request )
+    {
+        using var dialog = new OcrHeuristicsDialog( request );
+        return await dialog.ShowDialog<PreparationSelection<OcrHeuristicOptions, HeuristicProposal>?>( owner );
+    }
+
     public Task<HistoryDirection?> HistoryAsync( Window owner, HistoryOverview overview ) => new HistoryDialog( overview ).ShowDialog<HistoryDirection?>( owner );
 
     public Task<StyleUse?> StyleUsageAsync( Window owner, string title, IReadOnlyList<StyleUsageEntry> usage, string? selectedStyleId )

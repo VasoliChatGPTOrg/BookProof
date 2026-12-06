@@ -48,6 +48,9 @@ internal abstract class PreparationReviewDialog<TOptions, TFinding> : TransformR
 
     private PreparationPreview<TOptions, TFinding> Preview => Selection!.Preview;
 
+    /// <summary>The kept preview while it was made with the options shown, else null.</summary>
+    protected PreparationPreview<TOptions, TFinding>? CurrentPreview => Selection is not null && PreviewCurrent ? Preview : null;
+
     protected override bool PreviewCurrent => EqualityComparer<TOptions>.Default.Equals( Preview.Options, Options );
 
     protected override string Summary => UiText.Format( UiText.PreparationSummary, Preview.Changes.Length, Preview.ChangedDocuments, Preview.Notes.Length );
@@ -63,7 +66,7 @@ internal abstract class PreparationReviewDialog<TOptions, TFinding> : TransformR
     protected override async Task<PreparationSelection<TOptions, TFinding>> PreviewAsync( CancellationToken ct ) =>
         PreparationSelection<TOptions, TFinding>.All( await _preview( Options, ct ) );
 
-    protected override void PreviewEnded() => ListNotes();
+    protected override void PreviewEnded() => ShowPreviewDetails();
 
     /// <summary>
     /// Lays the dialog out once the kind's own fields exist: its options above the places left as written on the left, and
@@ -94,19 +97,25 @@ internal abstract class PreparationReviewDialog<TOptions, TFinding> : TransformR
     /// <summary>Marks the kept preview stale, or current again, once an option changed; its places left as written follow it.</summary>
     protected void OptionsChanged()
     {
-        ListNotes();
+        ShowPreviewDetails();
         ShowReview();
     }
 
-    /// <summary>Lists the places the current preview left as written, or none while it is stale.</summary>
-    private void ListNotes()
+    /// <summary>
+    /// Shows what the current preview found beside its changes, or nothing while it is stale: the places it left as written,
+    /// and in a kind that extends it, what else the kind reports.
+    /// </summary>
+    protected virtual void ShowPreviewDetails()
     {
         _noteRows.Clear();
-        if ( Selection is null || !PreviewCurrent )
+        if ( CurrentPreview is not { } preview )
             return;
-        foreach ( var note in Preview.Notes )
+        foreach ( var note in preview.Notes )
         {
-            _noteRows.Add( UiText.Format( UiText.PreparationNoteRow, note.Path, Visible( note.Text ), note.Reason ) );
+            // A note about a whole document, such as one that cannot be read, has no text of its own to quote.
+            _noteRows.Add( note.Text.Length == 0
+                ? UiText.Format( UiText.PreparationDocumentNoteRow, note.Path, note.Reason )
+                : UiText.Format( UiText.PreparationNoteRow, note.Path, Visible( note.Text ), note.Reason ) );
         }
     }
 

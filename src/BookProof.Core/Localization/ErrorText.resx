@@ -1472,6 +1472,9 @@ AFTER
   <data name="HeuristicProposalsOverlap" xml:space="preserve">
     <value>The accepted heuristic proposals overlap. Run the heuristics again.</value>
   </data>
+  <data name="HeuristicDocumentUnreadable" xml:space="preserve">
+    <value>The document is not well-formed XHTML, so no heuristic read it and it stays as written.</value>
+  </data>
   <data name="HeuristicEvidenceOpenSentence" xml:space="preserve">
     <value>The first block ends without closing its sentence ({0}).</value>
   </data>

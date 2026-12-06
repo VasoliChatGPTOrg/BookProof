@@ -19,7 +19,7 @@ internal sealed partial class GuiSuite
             var studio = OpenTransformBooks();
             var first = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
             var ( original, revision, history ) = TransformBaseline( studio );
-            var ( dialog, command ) = OpenElementRuleEditor<CssRulesDialog>( studio, "print-css-rules" );
+            var ( dialog, command ) = OpenFromPreparationRibbon<CssRulesDialog>( studio, "print-css-rules" );
             CheckNewElementRule( dialog, "Pasusi", "CssRuleSelector" );
             Find<TextBox>( dialog, "CssRuleSelector" ).Text = "p";
             EnterRuleField( dialog, "CssRuleOperations", "text-align", CoreErrorText.Format( CoreErrorText.CssRuleOperationNotValid, "Pasusi", "text-align" ), "An unreadable operation was not named" );

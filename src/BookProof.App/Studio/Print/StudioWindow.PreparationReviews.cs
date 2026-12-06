@@ -2,7 +2,7 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private const string NormalizeTextCommand = "print-normalize-text";
+    private const string NormalizeTextCommand = "print-normalize-text", HeuristicsCommand = "print-heuristics";
 
     /// <summary>The print profile's output settings that suggest where a text normalization review starts.</summary>
     private const string TransliterateSetting = "transliterate", PunctuationSetting = "punctuation";
@@ -10,6 +10,7 @@ public sealed partial class StudioWindow
     private void RegisterPreparationReviewCommands()
     {
         _commandRouter.Register( NormalizeTextCommand, NormalizeTextAsync, RevisionUnavailable );
+        _commandRouter.Register( HeuristicsCommand, ReviewHeuristicsAsync, RevisionUnavailable );
     }
 
     /// <summary>
@@ -26,6 +27,20 @@ public sealed partial class StudioWindow
         if ( await Dialogs.TextNormalizationAsync( this, request ) is not { } choice )
             return null;
         return PreparationOutcome( session, choice, UiText.NormalizationApplied );
+    } );
+
+    /// <summary>
+    /// Opens the OCR heuristics review (#452) over the Revision, starting from the heuristics the print profile enables, so
+    /// every rule is off unless the profile switched heuristic processing and the rule on. Its previews change nothing; the
+    /// accepted proposals are written as one undoable step only while every document they change still reads as previewed.
+    /// </summary>
+    private Task ReviewHeuristicsAsync() => EditRulesAsync( HeuristicsCommand,
+        async ( session, _ ) =>
+    {
+        var request = new OcrHeuristicsRequest( OcrHeuristicOptions.FromProfile( PrintSettings.Profile ), ( chosen, ct ) => session.PreviewOcrHeuristicsAsync( chosen, ct ) );
+        if ( await Dialogs.OcrHeuristicsAsync( this, request ) is not { } choice )
+            return null;
+        return PreparationOutcome( session, choice, UiText.HeuristicsApplied );
     } );
 
     /// <summary>How a reviewed preparation's accepted changes are written: it keeps no rules of its own.</summary>

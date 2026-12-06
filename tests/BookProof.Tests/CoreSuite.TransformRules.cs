@@ -539,6 +539,40 @@ internal sealed partial class CoreSuite
         return new( session, original, revision, buffer, buffer.Draft, session.ChangeVersion );
     }
 
+    /// <summary>
+    /// Applies the accepted changes of a reviewed preparation over a session with one valid draft and checks that it wrote
+    /// exactly the given texts into a.xhtml and b.xhtml as one step after the draft's own, kept the Original, and that one Undo
+    /// restores both documents as the preview read them.
+    /// </summary>
+    private async Task CheckPreparationApplied<TOptions, TFinding>( DraftedSession drafted, PreparationPreview<TOptions, TFinding> preview, IEnumerable<int> accepted,
+        params ( string Path, string Text )[] expected )
+    {
+        var session = drafted.Session;
+        var written = await session.ApplyPreparationAsync( preview, accepted );
+        Check( written.Select( file => file.Path ).SequenceEqual( [ "a.xhtml", "b.xhtml" ] ) && expected.All( text => RevisionHolds( session, text.Path, text.Text ) ),
+            "Apply did not write exactly the accepted changes: " + session.Project.After!.GetDocumentSource( "a.xhtml" ) );
+        // The valid draft the preview read is committed as its own step first, so one Undo takes back exactly the preparation.
+        Check( OriginalKeptAfter( session, drafted.Original, 2 ), "Apply was not one step, or the Original changed" );
+        await session.UndoAsync();
+        Check( session.Project.After!.GetDocumentSource( "a.xhtml" ) == preview.Documents[ 0 ].Before && session.Project.After!.GetDocumentSource( "b.xhtml" ) == drafted.Draft
+            && session.CanUndo,
+            "Undo did not restore both documents as the preview read them in one step" );
+    }
+
+    /// <summary>Edits a document after a reviewed preparation's preview and checks that applying the preview is then refused with nothing written.</summary>
+    private async Task CheckStalePreparationRefused<TOptions, TFinding>( EditingSession session,
+        PreparationPreview<TOptions, TFinding> preview,
+        int[] accepted,
+        ( string Path, string Before, string After ) edit,
+        IReadOnlyDictionary<string, ImmutableArray<byte>> original,
+        IReadOnlyDictionary<string, ImmutableArray<byte>> revision )
+    {
+        var buffer = ReplaceRevisionDraftText( session, edit.Path, edit.Before, edit.After );
+        Check( await TransformRefusal( () => session.ApplyPreparationAsync( preview, accepted ) ) == ErrorText.SourceTransformationChanged && buffer.Modified
+            && !session.CanUndo && SameBooks( session, original, revision ),
+            "A preview of a document changed since was applied" );
+    }
+
     /// <summary>Whether the session's history holds the given number of steps and its Original still holds the captured resource bytes.</summary>
     private static bool OriginalKeptAfter( EditingSession session, IReadOnlyDictionary<string, ImmutableArray<byte>> original, int steps ) =>
         session.HistoryCount == steps && SameResources( original, session.Project.Before!.Resources.Snapshot() );

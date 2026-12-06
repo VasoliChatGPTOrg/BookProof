@@ -123,6 +123,7 @@ internal sealed partial class CoreSuite
         await DesignOriginChecks();
         await TypographyFindingChecks();
         await OcrHeuristicChecks();
+        await OcrHeuristicReviewChecks();
         await BookmarkChecks();
         await WorkspaceCatalogChecks();
         await FootnoteComparison();

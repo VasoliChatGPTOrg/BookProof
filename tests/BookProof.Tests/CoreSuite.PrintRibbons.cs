@@ -69,6 +69,12 @@ internal sealed partial class CoreSuite
             // Issue #456 (Transform rules HTML tab): the HTML rules command opens its rule editor since that kind of rule
             // exists; #454 and #455 listed it as waiting until then.
             Check( PrintRibbons.Find( "print-html-rules" ) is { Action: PrintRibbonAction.Rules, Issue: 456 }, "HTML rules does not open the HTML transform rule editor" );
+            // Issue #451 (explicit apply and Undo) and issue #452 (each rule reports locations and confidence, allow acceptance or
+            // rejection): Normalize book text and Heuristic processing open reviewed preparations that start from their category's
+            // settings; Heuristic processing opened its inspector category until the review existed (5d4d26fc, #442).
+            Check( PrintRibbons.Find( "print-normalize-text" ) is { Action: PrintRibbonAction.Review, Issue: 451, Category: PrintSettingCategory.TextNormalization, Key: null }
+                && PrintRibbons.Find( "print-heuristics" ) is { Action: PrintRibbonAction.Review, Issue: 452, Category: PrintSettingCategory.Heuristics, Key: null },
+                "Normalize book text or Heuristic processing does not open its review" );
             Check( new[] { "print-document", "print-compare", "print-compare-changes" }
                     .All( waiting.Contains )
                 // Issues #418 (PDF export) and #461 (preflight and its report): since the print engine is reachable from

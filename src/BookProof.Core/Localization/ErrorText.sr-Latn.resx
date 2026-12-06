@@ -1472,6 +1472,9 @@ POSLE
   <data name="HeuristicProposalsOverlap" xml:space="preserve">
     <value>Prihvaćeni heuristički predlozi se preklapaju. Ponovo pokrenite heuristike.</value>
   </data>
+  <data name="HeuristicDocumentUnreadable" xml:space="preserve">
+    <value>Dokument nije ispravan XHTML, pa ga nijedna heuristika nije pročitala i ostaje kako je napisan.</value>
+  </data>
   <data name="HeuristicEvidenceOpenSentence" xml:space="preserve">
     <value>Prvi blok se završava bez kraja rečenice ({0}).</value>
   </data>

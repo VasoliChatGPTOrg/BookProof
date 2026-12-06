@@ -19,12 +19,11 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenNormalizationBooks();
-            var ( book, first, second ) = TransformChapters( studio );
+            var ( first, second ) = TransformChapters( studio );
             var baseline = TransformBaseline( studio );
             ShowPreparationRibbon( studio );
             Check( studio.CommandUnavailable( "print-normalize-text" ) is null && studio.Commands[ "print-normalize-text" ].All( control => control.IsEnabled ),
                 "Normalize book text is not enabled for the open Revision" );
-            var version = studio.Session.ChangeVersion;
             var ( dialog, command ) = OpenTextDialog<TextNormalizationDialog>( studio, "print-normalize-text" );
             Check( Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.PreparationPreviewRequired && !Find<Button>( dialog, "TransformApply" ).IsEnabled
                 && Find<ComboBox>( dialog, "NormalizationKind" ).SelectedIndex == ( int ) TextNormalizationKind.LatinToCyrillic,
@@ -43,9 +42,7 @@ internal sealed partial class GuiSuite
                 "The preview did not list each Cyrillic word of both chapters: " + string.Join( " | ", ChangeRows( dialog ) ) );
             Check( NoteRows( dialog ).SequenceEqual( [ UiText.Format( UiText.PreparationNoteRow, "book.xhtml", "мысль", CoreErrorText.TransliterationOutsideAlphabet ) ] ),
                 "The foreign word was not listed as left as written with its reason" );
-            Check( Preserved( book, baseline.Revision ) && book.GetDocumentSource( "book.xhtml" ) == first && !studio.Session.HasDrafts && studio.Session.HistoryCount == baseline.History
-                && studio.Session.ChangeVersion == version,
-                "The preview changed the Revision, a draft or the history" );
+            Check( PreviewLeftUnchanged( studio, baseline ), "The preview changed the Revision, a draft or the history" );
             Check( Compares( dialog, "Љубав", "Ljubav",
                 UiText.Format( UiText.PreparationCompareChange, 1, transliteration, "book.xhtml", UiText.TransformChangeStateAccepted, UiText.NormalizationNoWarning ) ),
                 "The first change was not compared in its source with its note" );
@@ -60,8 +57,8 @@ internal sealed partial class GuiSuite
             Check( CompareMarked( dialog, "TransformCompareBefore" ) == "Шекспир</i>ова" && CompareMarked( dialog, "TransformCompareAfter" ) == "Šekspir</i>ova",
                 "The word split by markup was not compared as one change" );
 
-            var expected = ( Replaced( first, ( "Љубав и <i>Шекспир</i>ова драма", "Ljubav и <i>Šekspir</i>ova drama" ) ), Replaced( second, ( "Ђорђе чита", "Đorđe čita" ) ) );
-            CheckReviewApplied( studio, dialog, command, expected, baseline, UiText.Format( UiText.NormalizationApplied, 5, 2 ) );
+            CheckReviewApplied( studio, dialog, command, baseline, UiText.Format( UiText.NormalizationApplied, 5, 2 ),
+                [ ( "Љубав и <i>Шекспир</i>ова драма", "Ljubav и <i>Šekspir</i>ova drama" ) ], ( "Ђорђе чита", "Đorđe čita" ) );
             CheckApplyUndoRedo( studio, first, second );
             studio.CloseTestSession();
         } );
@@ -72,10 +69,7 @@ internal sealed partial class GuiSuite
         Test( "ASCII spelling warns on every change, another normalization makes the preview stale, and Cancel leaves the books, drafts and history as they were",
             () =>
         {
-            var studio = OpenNormalizationBooks();
-            var baseline = TransformBaseline( studio );
-            var ( dirty, version ) = ( studio.Session.Dirty, studio.Session.ChangeVersion );
-            var ( dialog, command ) = OpenTextDialog<TextNormalizationDialog>( studio, "print-normalize-text" );
+            var ( studio, baseline, dialog, command ) = OpenNormalizationReview();
             var kind = Find<ComboBox>( dialog, "NormalizationKind" );
             var unspecified = Find<CheckBox>( dialog, "NormalizationUnspecified" );
             Check( unspecified.IsEnabled && Find<TextBlock>( dialog, "NormalizationKindHelp" ).Text == UiText.NormalizationScriptHelp, "The script option or its help is not offered" );
@@ -92,14 +86,12 @@ internal sealed partial class GuiSuite
                 "ASCII spelling did not warn on each change or list the Cyrillic words: " + string.Join( " | ", ChangeRows( dialog ) ) );
 
             kind.SelectedIndex = ( int ) TextNormalizationKind.SmartPunctuation;
-            Check( Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.PreparationPreviewStale && !Find<Button>( dialog, "TransformApply" ).IsEnabled
-                && ChangeRows( dialog ).Length == 0 && NoteRows( dialog ).Length == 0,
+            Check( PreparationPreviewStale( dialog ) && NoteRows( dialog ).Length == 0,
                 "Another normalization left the earlier preview to apply" );
             kind.SelectedIndex = ( int ) TextNormalizationKind.AsciiFolding;
             Check( Find<Button>( dialog, "TransformApply" ).IsEnabled && ChangeRows( dialog ).Length == 2, "Choosing the previewed normalization again did not restore its preview" );
 
-            InvokeTextDialogButton( dialog, UiText.Cancel, command );
-            Check( ReviewLeftUnchanged( studio, baseline, dirty, version ), "Cancel changed a book, a draft, the dirty state or the history" );
+            CheckReviewCanceled( studio, dialog, command, baseline );
             studio.CloseTestSession();
         } );
 
@@ -109,18 +101,8 @@ internal sealed partial class GuiSuite
         Test( "Text normalization refuses an invalid draft and a chapter changed after the preview, and needs a Revision",
             () =>
         {
-            var studio = OpenNormalizationBooks();
-            var baseline = TransformBaseline( studio );
-            var ( dialog, command ) = OpenTextDialog<TextNormalizationDialog>( studio, "print-normalize-text" );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            var broken = buffer.Draft + "<broken>";
-            studio.Session.UpdateDraft( buffer, broken );
-            RunTransformDryRun( dialog );
-            Check( Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.Format( UiText.TransformDryRunRefused, CoreErrorText.Format( CoreErrorText.FixOrDiscardTheInvalidDraftOf, "book.xhtml" ) )
-                && !Find<Button>( dialog, "TransformApply" ).IsEnabled && buffer.Draft == broken && buffer.Error is not null,
-                "An invalid draft did not refuse the preview, or was changed: " + Find<TextBlock>( dialog, "TransformStatus" ).Text );
-
-            buffer.Discard();
+            var ( studio, baseline, dialog, command ) = OpenNormalizationReview();
+            CheckInvalidDraftRefusesPreview( studio, dialog, "book.xhtml" ).Discard();
             Find<ComboBox>( dialog, "NormalizationKind" ).SelectedIndex = ( int ) TextNormalizationKind.CyrillicToLatin;
             RunTransformDryRun( dialog );
             CheckStaleApplyRefused( studio, dialog, command, ( "Љубав", "Љубав моја" ), baseline );
@@ -130,6 +112,14 @@ internal sealed partial class GuiSuite
     }
 
     private StudioWindow OpenNormalizationBooks() => OpenBooks( NormalizationBook(), NormalizationBook() );
+
+    /// <summary>Opens the normalization books and the review over them, with the baseline the review must keep until Apply.</summary>
+    private ( StudioWindow Studio, ReviewBaseline Baseline, TextNormalizationDialog Dialog, Task Command ) OpenNormalizationReview()
+    {
+        var studio = OpenNormalizationBooks();
+        var ( baseline, dialog, command ) = OpenReview<TextNormalizationDialog>( studio, "print-normalize-text" );
+        return ( studio, baseline, dialog, command );
+    }
 
     /// <summary>The navigation book whose chapters hold Serbian Cyrillic with a word split by markup and a Russian word, and Serbian Latin.</summary>
     private Book NormalizationBook()

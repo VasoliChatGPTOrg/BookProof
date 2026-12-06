@@ -33,6 +33,9 @@ internal interface IStudioDialogs
     /// <summary>Reviews one text normalization of the Revision; the accepted changes of a current preview, or null when cancelled.</summary>
     Task<PreparationSelection<TextNormalizationOptions, TextNormalizationFinding>?> TextNormalizationAsync( Window owner, TextNormalizationRequest request );
 
+    /// <summary>Reviews the opt-in OCR heuristics over the Revision; the accepted proposals of a current preview, or null when cancelled.</summary>
+    Task<PreparationSelection<OcrHeuristicOptions, HeuristicProposal>?> OcrHeuristicsAsync( Window owner, OcrHeuristicsRequest request );
+
     Task<HistoryDirection?> HistoryAsync( Window owner, HistoryOverview overview );
 
     Task<StyleUse?> StyleUsageAsync( Window owner, string title, IReadOnlyList<StyleUsageEntry> usage, string? selectedStyleId );

@@ -80,15 +80,8 @@ internal sealed partial class CoreSuite
         Check( comparison.Before.Substring( comparison.BeforeChange.Offset, comparison.BeforeChange.Length ) == "Шекспир</i>ова"
             && comparison.After.Substring( comparison.AfterChange.Offset, comparison.AfterChange.Length ) == "Šekspir</i>ova" && !selection.Compare( 2, 0 ).Accepted,
             "The compare did not show the accepted change where the rejected one left its text" );
-        var written = await session.ApplyPreparationAsync( preview, selection.Accepted );
-        Check( written.Select( file => file.Path ).SequenceEqual( [ "a.xhtml", "b.xhtml" ] )
-            && RevisionHolds( session, "a.xhtml", "<p lang='sr'>Ljubav и <i>Šekspir</i>ova drama, мысль</p>" ) && RevisionHolds( session, "b.xhtml", "<p lang='sr'>Đorđe čita knjigu</p>" ),
-            "Apply did not write exactly the accepted changes: " + session.Project.After!.GetDocumentSource( "a.xhtml" ) );
-        // The valid draft the preview read is committed as its own step first, so one Undo takes back exactly the normalization.
-        Check( OriginalKeptAfter( session, drafted.Original, 2 ), "Apply was not one step, or the Original changed" );
-        await session.UndoAsync();
-        Check( session.Project.After!.GetDocumentSource( "a.xhtml" ) == preview.Documents[ 0 ].Before && session.Project.After!.GetDocumentSource( "b.xhtml" ) == draft && session.CanUndo,
-            "Undo did not restore both documents as the preview read them in one step" );
+        await CheckPreparationApplied( drafted, preview, selection.Accepted, ( "a.xhtml", "<p lang='sr'>Ljubav и <i>Šekspir</i>ova drama, мысль</p>" ),
+            ( "b.xhtml", "<p lang='sr'>Đorđe čita knjigu</p>" ) );
 
         var again = await session.PreviewTextNormalizationAsync( new( TextNormalizationKind.CyrillicToLatin ) );
         Check( again.Changes.Select( change => change.After ).SequenceEqual( preview.Changes.Select( change => change.After ) ), "The same Revision gave another preview" );
@@ -117,10 +110,7 @@ internal sealed partial class CoreSuite
             && await TransformCanceled( () => session.PreviewTextNormalizationAsync( new( TextNormalizationKind.AsciiFolding ), canceled ) ) && !session.CanUndo,
             "A cancelled preview or apply ran to its end" );
 
-        var buffer = ReplaceRevisionDraftText( session, "b.xhtml", "чита", "пише" );
-        Check( await TransformRefusal( () => session.ApplyPreparationAsync( preview, [ 1, 5 ] ) ) == ErrorText.SourceTransformationChanged && buffer.Modified
-            && !session.CanUndo && SameBooks( session, original, revision ),
-            "A preview of a document changed since was applied" );
+        await CheckStalePreparationRefused( session, preview, [ 1, 5 ], ( "b.xhtml", "чита", "пише" ), original, revision );
     }
 
     private async Task CheckUnknownDeclaredEncoding()

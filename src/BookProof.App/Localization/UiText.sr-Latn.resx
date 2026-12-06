@@ -9210,6 +9210,45 @@ Predlog: {4}</value>
   <data name="NormalizationApplied" xml:space="preserve">
     <value>Prihvaćene izmene normalizacije ({0}) primenjene su na dokumente revizije ({1}) kao jedan korak; „Opozovi“ ga poništava.</value>
   </data>
+  <data name="PreparationDocumentNoteRow" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="HeuristicsHelp" xml:space="preserve">
+    <value>Predlaže popravke OCR teksta u svakom sadržajnom dokumentu Revizije. Svako pravilo je isključeno dok ga ne uključite i predlaže izmenu samo tamo gde je dokazi podržavaju. Napomene, veze i smisleni prazni markeri ostaju. Pregled čita kopije Revizije i njenih ispravnih nacrta. Pregledajte svaki predlog sa dokazima, pa primenite prihvaćene kao jedan korak koji „Opozovi“ poništava. Original se nikad ne menja.</value>
+  </data>
+  <data name="HeuristicChangeKind" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="HeuristicChangeDetail" xml:space="preserve">
+    <value>{0}. Dokazi: {1}</value>
+  </data>
+  <data name="HeuristicEvidenceFor" xml:space="preserve">
+    <value>+ {0}</value>
+  </data>
+  <data name="HeuristicEvidenceAgainst" xml:space="preserve">
+    <value>− {0}</value>
+  </data>
+  <data name="HeuristicEvidenceSeparator" xml:space="preserve">
+    <value> </value>
+  </data>
+  <data name="HeuristicFindingSeparator" xml:space="preserve">
+    <value>; </value>
+  </data>
+  <data name="HeuristicRuleFound" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="HeuristicConfidenceHigh" xml:space="preserve">
+    <value>visoka pouzdanost</value>
+  </data>
+  <data name="HeuristicConfidenceMedium" xml:space="preserve">
+    <value>srednja pouzdanost</value>
+  </data>
+  <data name="HeuristicConfidenceLow" xml:space="preserve">
+    <value>niska pouzdanost</value>
+  </data>
+  <data name="HeuristicsApplied" xml:space="preserve">
+    <value>Prihvaćeni heuristički predlozi ({0}) primenjeni su na dokumente revizije ({1}) kao jedan korak; „Opozovi“ ga poništava.</value>
+  </data>
   <data name="PrintGroupProfile" xml:space="preserve">
     <value>Profil</value>
   </data>

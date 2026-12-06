@@ -184,7 +184,7 @@ public static class PrintRibbons
         Edit( "print-transliterate", NormalizationIssue, "transliterate" ),
         Reveal( "print-input-encoding", NormalizationIssue, "encoding" ),
         Reviews( "print-normalize-text", NormalizationIssue, PrintSettingCategory.TextNormalization ),
-        Open( "print-heuristics", HeuristicsIssue, PrintSettingCategory.Heuristics ),
+        Reviews( "print-heuristics", HeuristicsIssue, PrintSettingCategory.Heuristics ),
         Toggle( "print-heuristics-enable", HeuristicsIssue, "heuristics" ),
         Toggle( "print-unwrap-lines", HeuristicsIssue, "unwrap" ),
         Toggle( "print-dehyphenate", HeuristicsIssue, "dehyphenate" ),

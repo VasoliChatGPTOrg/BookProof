@@ -31,6 +31,7 @@ internal sealed partial class GuiSuite
         CapturePrintPageSetup();
         CaptureTransformRules();
         CaptureTextNormalization();
+        CaptureOcrHeuristics();
         CapturePrintProfileFindings();
         CaptureProofingFindings();
         CaptureCitationStyle();
@@ -166,6 +167,12 @@ internal sealed partial class GuiSuite
         Find<ComboBox>( dialog, "NormalizationKind" ).SelectedIndex = ( int ) TextNormalizationKind.CyrillicToLatin;
         RunTransformDryRun( dialog );
     }
+
+    // Issue #452 (actual screenshots per #399): the OCR heuristics review is rendered in every application theme after a preview
+    // of four rules over OCR damage in English and Serbian Cyrillic, with one join rejected and the heading proposal compared with
+    // its evidence, so a person can review the rules, their tuning and findings, the proposals and the compare.
+    private void CaptureOcrHeuristics() => Test( "The OCR heuristics review renders a preview of four rules with a rejected join and a compared heading in each application theme",
+        () => CaptureReviewDialog<OcrHeuristicsDialog>( OpenHeuristicBooks(), "print-heuristics", "ocr-heuristics", PreviewFixtureHeuristics, rejected: 2, selected: 3 ) );
 
     /// <summary>
     /// Renders a review dialog of the Print workspace in each application theme once <paramref name="preview"/> has run its

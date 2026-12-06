@@ -18,7 +18,7 @@ internal sealed partial class GuiSuite
         {
             var studio = OpenTransformBooks();
             var ( original, revision, history ) = TransformBaseline( studio );
-            var ( dialog, command ) = OpenElementRuleEditor<HtmlRulesDialog>( studio, "print-html-rules" );
+            var ( dialog, command ) = OpenFromPreparationRibbon<HtmlRulesDialog>( studio, "print-html-rules" );
             var first = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
             var second = studio.Session.Project.After!.GetDocumentSource( "second.xhtml" );
             CheckNewElementRule( dialog, "Citati", "HtmlRuleSelector" );

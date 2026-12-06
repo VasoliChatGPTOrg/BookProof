@@ -9210,6 +9210,45 @@ Suggestion: {4}</value>
   <data name="NormalizationApplied" xml:space="preserve">
     <value>Applied the accepted normalization changes ({0}) to the Revision’s documents ({1}) as one step; Undo reverses it.</value>
   </data>
+  <data name="PreparationDocumentNoteRow" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="HeuristicsHelp" xml:space="preserve">
+    <value>Proposes repairs of OCR text in every content document of the Revision. Each rule is off until you switch it on, and it proposes a change only where the evidence supports one. Notes, links and meaningful empty markers are kept. A preview reads copies of the Revision and its valid drafts. Review each proposal with its evidence, then apply the accepted ones as one step that Undo reverses. The Original is never changed.</value>
+  </data>
+  <data name="HeuristicChangeKind" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="HeuristicChangeDetail" xml:space="preserve">
+    <value>{0}. Evidence: {1}</value>
+  </data>
+  <data name="HeuristicEvidenceFor" xml:space="preserve">
+    <value>+ {0}</value>
+  </data>
+  <data name="HeuristicEvidenceAgainst" xml:space="preserve">
+    <value>− {0}</value>
+  </data>
+  <data name="HeuristicEvidenceSeparator" xml:space="preserve">
+    <value> </value>
+  </data>
+  <data name="HeuristicFindingSeparator" xml:space="preserve">
+    <value>; </value>
+  </data>
+  <data name="HeuristicRuleFound" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="HeuristicConfidenceHigh" xml:space="preserve">
+    <value>high confidence</value>
+  </data>
+  <data name="HeuristicConfidenceMedium" xml:space="preserve">
+    <value>medium confidence</value>
+  </data>
+  <data name="HeuristicConfidenceLow" xml:space="preserve">
+    <value>low confidence</value>
+  </data>
+  <data name="HeuristicsApplied" xml:space="preserve">
+    <value>Applied the accepted heuristic proposals ({0}) to the Revision’s documents ({1}) as one step; Undo reverses it.</value>
+  </data>
   <data name="PrintGroupProfile" xml:space="preserve">
     <value>Profile</value>
   </data>

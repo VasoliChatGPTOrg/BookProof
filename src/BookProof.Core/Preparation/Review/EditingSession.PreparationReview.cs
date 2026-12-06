@@ -17,6 +17,18 @@ public sealed partial class EditingSession
     }
 
     /// <summary>
+    /// Runs the enabled OCR heuristics (#452) over copies of the Revision's spine documents as they stand with their valid
+    /// drafts, with its other documents as the link sources whose targets every join keeps; the Revision, its drafts and the
+    /// history are left as they were. Every heuristic stays off unless <paramref name="options"/> enables it.
+    /// </summary>
+    /// <exception cref="BookOperationRefusedException">No Revision is open, a draft is invalid or conflicts, or the options cannot run.</exception>
+    public async Task<PreparationPreview<OcrHeuristicOptions, HeuristicProposal>> PreviewOcrHeuristicsAsync( OcrHeuristicOptions options, CancellationToken ct = default )
+    {
+        ArgumentNullException.ThrowIfNull( options );
+        return await PreviewRevisionTransformsAsync( staged => OcrHeuristicReview.Preview( this, OcrHeuristicInput.Capture( staged ), options, ct ), ct );
+    }
+
+    /// <summary>
     /// Writes the accepted changes of a reviewed preparation as one undoable step. The preview must come from this session,
     /// and every document it changes must still read as it did, or nothing is written.
     /// </summary>
