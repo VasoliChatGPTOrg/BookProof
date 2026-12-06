@@ -1,3 +1,5 @@
+using Avalonia.Controls.Primitives;
+
 namespace Vipl.BookProof.App.Dialogs.Formatting;
 
 internal sealed record ParagraphFormatField( string Property, string Label, string? Value, bool Mixed );
@@ -65,7 +67,7 @@ internal class CssPropertyDialog : StudioDialog
         {
             enabled.PropertyChanged += ( _, args ) =>
             {
-                if ( args.Property == CheckBox.IsCheckedProperty )
+                if ( args.Property == ToggleButton.IsCheckedProperty )
                 {
                     Refresh();
                 }
