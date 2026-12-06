@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs.Images;
 
 /// <summary>The image chosen as the cover, or a request to import a new image file for it.</summary>
 internal sealed record BookCoverChoice( string? Path, bool Import );
