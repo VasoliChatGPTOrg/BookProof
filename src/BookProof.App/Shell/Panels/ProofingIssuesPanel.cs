@@ -96,6 +96,11 @@ internal sealed class ProofingIssuesPanel
         };
     }
 
+    /// <param name="rows">The findings of the current check in queue order.</param>
+    /// <param name="active">The finding that is selected, or null when none is.</param>
+    /// <param name="chosen">The suggestion chosen for the selected finding, or null when none is.</param>
+    /// <param name="counter">The text that counts the findings.</param>
+    /// <param name="search">The filter text the queue shows.</param>
     /// <param name="scope">The checked scope's name, or null while no current check lists findings.</param>
     internal void Show( ImmutableArray<ProofingFindingRow> rows, ProofingDiagnostic? active, string? chosen, string counter, string search, string? scope )
     {
