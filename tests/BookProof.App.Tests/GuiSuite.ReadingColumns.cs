@@ -62,9 +62,7 @@ internal sealed partial class GuiSuite
         Find<ComboBox>( studio, "ReadingColumnsField" ).SelectedIndex = 1;
         Settle();
         Check( Columns().Length == 1 && Preserved( studio.Session.Project.After!, revision ), "One column did not restore the flow, or the book changed" );
-        studio.DialogAnswers.Reading = ( _, _ ) => Task.FromResult<ReadingPreferences?>( new() );
-        Execute( studio, "reading-settings" );
-        studio.CloseTestSession();
+        CloseFollowingBook( studio );
         return;
 
         void Settle()

@@ -5,6 +5,17 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    /// <summary>
+    /// Shared by the Reading ribbon (#441) and reading column (#434) tests: the reading preferences are the reader's, so following
+    /// the book again before closing leaves no trace for the next test.
+    /// </summary>
+    private static void CloseFollowingBook( StudioWindow studio )
+    {
+        studio.DialogAnswers.Reading = ( _, _ ) => Task.FromResult<ReadingPreferences?>( new() );
+        Execute( studio, "reading-settings" );
+        studio.CloseTestSession();
+    }
+
     // Issue #441 (V17 Reading and Annotations ribbons in the Reading workspace; compact two-row icon grids, direct font/spacing/
     // width/color/margin controls with active states; desktop, tablet and phone widths with no control overlap; no renderer or
     // annotation engine of their own): the ribbons place the existing reading, bookmark, source-page, dictionary, annotation and
@@ -84,10 +95,7 @@ internal sealed partial class GuiSuite
         Check( faults.Count == 0, string.Join( "; ", faults.Distinct().Take( 8 ) ) );
         Check( Preserved( studio.Session.Project.After!, revision ), "A reading ribbon command changed the book" );
 
-        // The preferences are the reader's; following the book again leaves no trace for the next test.
-        studio.DialogAnswers.Reading = ( _, _ ) => Task.FromResult<ReadingPreferences?>( new() );
-        Execute( studio, "reading-settings" );
-        studio.CloseTestSession();
+        CloseFollowingBook( studio );
         return;
         StudioRibbonTab[] Shown() => ShownRibbonTabs( studio );
 
