@@ -139,11 +139,10 @@ internal static class AnchoredTokenDiff
         {
             ct.ThrowIfCancellationRequested();
             var key = keys[ index ];
-            if ( !repeated.Contains( key ) && !positions.TryAdd( key, index ) )
-            {
-                positions.Remove( key );
-                repeated.Add( key );
-            }
+            if ( repeated.Contains( key ) || positions.TryAdd( key, index ) )
+                continue;
+            positions.Remove( key );
+            repeated.Add( key );
         }
 
         return positions;

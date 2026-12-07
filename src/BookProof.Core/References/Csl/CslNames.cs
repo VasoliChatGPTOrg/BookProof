@@ -24,7 +24,7 @@ internal sealed record CslNameOptions( string? And,
 /// Renders CSL names: name lists with their delimiters, "and", et al. and labels, name order and particles, initials, and the
 /// substitution of an empty names element.
 /// </summary>
-internal sealed class CslNames
+internal static class CslNames
 {
     private const string DefaultDelimiter = ", ";
     private const string DefaultDemotion = "display-and-sort";
@@ -35,9 +35,9 @@ internal sealed class CslNames
     private static bool IsRomanesque( char character ) => character < '܀' || character is >= '฀' and <= '๿' or >= 'Ḁ' and <= '⁯' ||
         !char.IsLetter( character );
 
-    internal CslResult Render( CslEvaluator evaluator, CslElement names, CslScope scope ) => Render( evaluator, names, scope, null );
+    internal static CslResult Render( CslEvaluator evaluator, CslElement names, CslScope scope ) => Render( evaluator, names, scope, null );
 
-    private CslResult Render( CslEvaluator evaluator, CslElement names, CslScope scope, CslElement? inheritedFrom )
+    private static CslResult Render( CslEvaluator evaluator, CslElement names, CslScope scope, CslElement? inheritedFrom )
     {
         var nameElement = names.Child( Elements.Name ) ?? inheritedFrom?.Child( Elements.Name );
         var etAl = names.Child( Elements.EtAl ) ?? inheritedFrom?.Child( Elements.EtAl );
@@ -94,12 +94,10 @@ internal sealed class CslNames
     /// <summary>A cite that suppresses its author renders nothing for its first names; otherwise the names element decorates its output.</summary>
     private static CslResult Finish( CslEvaluator evaluator, CslElement names, CslResult result, CslScope scope )
     {
-        if ( scope.SuppressAuthorPending )
-        {
-            scope.SuppressAuthorPending = false;
-            return CslResult.Empty( called: true );
-        }
-        return evaluator.Decorate( names, result, scope );
+        if ( !scope.SuppressAuthorPending )
+            return evaluator.Decorate( names, result, scope );
+        scope.SuppressAuthorPending = false;
+        return CslResult.Empty( called: true );
     }
 
     private static CslNameOptions Options( CslEvaluator evaluator, CslElement? name, CslScope scope )
@@ -181,11 +179,10 @@ internal sealed class CslNames
             }
         }
 
-        if ( nameElement is not null )
-        {
-            CslOutput.Format( output, nameElement );
-            CslOutput.Affix( output, nameElement[ "prefix" ], nameElement[ "suffix" ] );
-        }
+        if ( nameElement is null )
+            return output;
+        CslOutput.Format( output, nameElement );
+        CslOutput.Affix( output, nameElement[ "prefix" ], nameElement[ "suffix" ] );
         return output;
 
         bool Inverted( int index ) => scope.SortKey is not null || options.NameAsSortOrder == "all" || options.NameAsSortOrder == "first" && index == 0;
@@ -289,7 +286,7 @@ internal sealed class CslNames
     /// Initials of the given names: the first character (text element) of each name and of each hyphenated part, each followed by
     /// <paramref name="initializeWith"/>; hyphenated names keep the hyphen unless the style turns it off.
     /// </summary>
-    internal static string Initials( string given, string initializeWith, bool keepHyphen )
+    private static string Initials( string given, string initializeWith, bool keepHyphen )
     {
         var initials = new StringBuilder();
         foreach ( var word in given.Split( ' ', StringSplitOptions.RemoveEmptyEntries ) )

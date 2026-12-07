@@ -68,21 +68,20 @@ internal sealed class TextReview( string source )
             if ( ranges.Length != 1 )
                 return null;
             var range = ranges[ 0 ];
-            if ( stretch is { } current && current.Offset + current.Length == range.Offset )
+            switch ( stretch )
             {
-                stretch = current with
-                {
-                    Length = current.Length + range.Length
-                };
-            }
-            else if ( stretch is { } previous && range.Offset < previous.Offset + previous.Length )
-            {
-                return null;
-            }
-            else
-            {
-                Write();
-                stretch = range;
+                case { } current when current.Offset + current.Length == range.Offset:
+                    stretch = current with
+                    {
+                        Length = current.Length + range.Length
+                    };
+                    break;
+                case { } previous when range.Offset < previous.Offset + previous.Length:
+                    return null;
+                default:
+                    Write();
+                    stretch = range;
+                    break;
             }
             replacement.Append( piece.Text );
         }
@@ -91,13 +90,13 @@ internal sealed class TextReview( string source )
 
         void Write()
         {
-            if ( stretch is not { } written )
+            if ( stretch is null )
                 return;
-            var before = source.Substring( written.Offset, written.Length );
+            var before = source.Substring( stretch.Offset, stretch.Length );
             var after = XmlSyntax.EscapeText( replacement.ToString() );
             if ( after != before )
             {
-                edits.Add( new( written.Offset, written.Length, before, after, description )
+                edits.Add( new( stretch.Offset, stretch.Length, before, after, description )
                 {
                     Warning = warning
                 } );

@@ -12,18 +12,17 @@ internal static class ProjectedCoverage
             ProjectedValue<T>? merged = null;
             foreach ( var range in group.OrderBy( range => range.Start ) )
             {
-                if ( merged is { } previous && range.Start <= previous.Start + previous.Length )
+                switch ( merged )
                 {
-                    merged = previous with
-                    {
-                        Length = Math.Max( previous.Start + previous.Length, range.Start + range.Length ) - previous.Start
-                    };
-                    continue;
-                }
-
-                if ( merged is { } completed )
-                {
-                    result.Add( completed );
+                    case { } previous when range.Start <= previous.Start + previous.Length:
+                        merged = previous with
+                        {
+                            Length = Math.Max( previous.Start + previous.Length, range.Start + range.Length ) - previous.Start
+                        };
+                        continue;
+                    case { } completed:
+                        result.Add( completed );
+                        break;
                 }
 
                 merged = range;

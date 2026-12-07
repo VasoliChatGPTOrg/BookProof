@@ -172,9 +172,8 @@ public static partial class Inspector
         private static string MetadataText( Book book, string key ) => string.Join( "\n", book.Metadata.Where( item => item.Key == key ).Select( item => item.Value + " " + item.Attributes ) );
     }
 
-    private static List<( ContentDocument Doc, IElement Element )> FootnoteReferences( Book book ) => book.AllDocuments
-        .SelectMany( document => document.Dom.All.Where( Semantics.IsNoteRef ).Select( element => ( document, element ) ) )
-        .ToList();
+    private static List<( ContentDocument Doc, IElement Element )> FootnoteReferences( Book book ) =>
+        [ .. book.AllDocuments.SelectMany( document => document.Dom.All.Where( Semantics.IsNoteRef ).Select( element => ( document, element ) ) ) ];
 
     private static InspectionMessage ContextText( string before, string after ) =>
         new( nameof( ErrorText.InspectionSideBySideContext ), before, after );
@@ -184,6 +183,9 @@ public static partial class Inspector
     [ GeneratedRegex( @"\s+" ) ]
     private static partial Regex ExcerptWhitespace();
 
-    private static string Clip( string value ) => ExcerptWhitespace().Replace( value, " " ).Trim() is var t && t.Length > MaximumInspectionExcerpt
-        ? t[ .. MaximumInspectionExcerpt ] + "…" : t;
+    private static string Clip( string value )
+    {
+        var text = ExcerptWhitespace().Replace( value, " " ).Trim();
+        return text.Length > MaximumInspectionExcerpt ? text[ .. MaximumInspectionExcerpt ] + "…" : text;
+    }
 }

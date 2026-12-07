@@ -147,13 +147,12 @@ public static class SourceLint
         };
         var declared = Names( parser.ParseStyleSheet( css ) );
         var known = Names( Parser( includeUnknown: false ).ParseStyleSheet( css ) );
-        foreach ( var name in declared.Except( known ).Where( name => !name.StartsWith( '-' ) ) )
-        {
-            foreach ( Match use in Regex.Matches( css, $@"(?<![\w-]){Regex.Escape( name )}\s*:", RegexOptions.IgnoreCase ) )
-            {
-                findings.Add( At( draft, start + use.Index, name.Length, ErrorText.CssLintRule, ErrorText.Format( ErrorText.UnknownCssProperty, name ), SourceDiagnosticSeverity.Warning ) );
-            }
-        }
+        var unknown = declared
+            .Except( known )
+            .Where( name => !name.StartsWith( '-' ) )
+            .SelectMany( name => Regex.Matches( css, $@"(?<![\w-]){Regex.Escape( name )}\s*:", RegexOptions.IgnoreCase ),
+                ( name, use ) => At( draft, start + use.Index, name.Length, ErrorText.CssLintRule, ErrorText.Format( ErrorText.UnknownCssProperty, name ), SourceDiagnosticSeverity.Warning ) );
+        findings.AddRange( unknown );
     }
 
     private static CssParser Parser( bool includeUnknown ) => new( new CssParserOptions
@@ -175,13 +174,14 @@ public static class SourceLint
         {
             foreach ( var rule in rules )
             {
-                if ( rule is AngleSharp.Css.Dom.ICssStyleRule style )
+                switch ( rule )
                 {
-                    names.UnionWith( style.Style.Select( property => property.Name ) );
-                }
-                else if ( rule is AngleSharp.Css.Dom.ICssGroupingRule group )
-                {
-                    Visit( group.Rules );
+                    case AngleSharp.Css.Dom.ICssStyleRule style:
+                        names.UnionWith( style.Style.Select( property => property.Name ) );
+                        break;
+                    case AngleSharp.Css.Dom.ICssGroupingRule group:
+                        Visit( group.Rules );
+                        break;
                 }
             }
         }

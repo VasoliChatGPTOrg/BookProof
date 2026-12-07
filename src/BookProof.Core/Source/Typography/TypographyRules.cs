@@ -121,6 +121,7 @@ internal static class TypographyRules
         QuoteConvention.English => EnglishQuotes,
         QuoteConvention.LowHigh => LowHighQuotes,
         QuoteConvention.Guillemets => GuillemetQuotes,
+        QuoteConvention.LanguageDefault => throw new InvalidDataException( ErrorText.SelectQuoteConvention ),
         _ => throw new InvalidDataException( ErrorText.SelectQuoteConvention )
     };
 

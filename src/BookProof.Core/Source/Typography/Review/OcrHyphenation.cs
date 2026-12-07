@@ -11,10 +11,7 @@ internal sealed record OcrLineWrap( string Prefix, string Suffix, int Start, int
 /// <summary>Proposes OCR line joins separately from discretionary soft-hyphen removal.</summary>
 public static partial class OcrHyphenation
 {
-    private static readonly HashSet<string> CompoundPrefixes = new( StringComparer.OrdinalIgnoreCase )
-    {
-        "ex", "half", "non", "self", "vice", "well"
-    };
+    private static readonly HashSet<string> CompoundPrefixes = [ with( StringComparer.OrdinalIgnoreCase ), "ex", "half", "non", "self", "vice", "well" ];
 
     public static SourceCleanupPreview Preview( string source, int anchor, int active, bool softHyphens, CancellationToken ct = default )
     {

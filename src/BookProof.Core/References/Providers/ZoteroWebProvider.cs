@@ -29,16 +29,16 @@ public sealed record ZoteroWebBackoff( TimeSpan MaximumWait, int MaximumRetries,
 public sealed partial class ZoteroWebProvider : IReferenceProvider
 {
     /// <summary>The Zotero web API; requests go nowhere else, and a paging link to another address is not followed.</summary>
-    public static readonly Uri Endpoint = new( "https://api.zotero.org/" );
+    private static readonly Uri Endpoint = new( "https://api.zotero.org/" );
 
     /// <summary>How long one request may take before the API counts as not answering.</summary>
     private static readonly TimeSpan RequestTimeout = TimeSpan.FromSeconds( 30 );
 
     /// <summary>The most group libraries listed for one key.</summary>
-    public const int MaximumGroups = 500;
+    private const int MaximumGroups = 500;
 
     /// <summary>The most collections listed for one library.</summary>
-    public const int MaximumCollections = 5000;
+    private const int MaximumCollections = 5000;
 
     /// <summary>The most records of one result that can be paged through; a page beyond it is refused and totals are capped at it.</summary>
     public const int MaximumRecords = 100_000;
@@ -118,7 +118,7 @@ public sealed partial class ZoteroWebProvider : IReferenceProvider
             return libraries.ToImmutable();
         var all = granted.TryGetValue( AllGroups, out var every ) && every.Library;
         var groups = await ListAsync( "users/" + account.UserId.ToString( CultureInfo.InvariantCulture ) + "/groups?", MaximumGroups,
-            ( json, token ) => ZoteroItems.ReadGroups( json, token ), ct ).ConfigureAwait( false );
+            ZoteroItems.ReadGroups, ct ).ConfigureAwait( false );
         libraries.AddRange( groups.Where( group => all || granted.TryGetValue( group.Id[ ( group.Id.IndexOf( ':' ) + 1 ) .. ], out var access ) && access.Library ) );
         return libraries.ToImmutable();
     }
@@ -311,7 +311,9 @@ public sealed partial class ZoteroWebProvider : IReferenceProvider
     [ GeneratedRegex( "^[A-Za-z0-9]+$", RegexOptions.CultureInvariant, 100 ) ]
     private static partial Regex KeyForm();
 
-    [ GeneratedRegex( @"<([^<>\s]+)>\s*;\s*rel=""next""", RegexOptions.CultureInvariant, 100 ) ]
+    [ GeneratedRegex( """
+        <([^<>\s]+)>\s*;\s*rel="next"
+        """, RegexOptions.CultureInvariant, 100 ) ]
     private static partial Regex NextLink();
 
     private readonly record struct ZoteroAnswer( ReadOnlyMemory<byte> Json, int Total, Uri? Next );

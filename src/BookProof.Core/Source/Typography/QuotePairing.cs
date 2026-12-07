@@ -72,6 +72,7 @@ internal static class QuotePairing
                 case Role.Close:
                     Close( index, kind, true );
                     break;
+                case Role.Unclear:
                 default:
                     unresolved.Add( index );
                     break;

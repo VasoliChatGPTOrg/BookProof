@@ -20,35 +20,33 @@ public sealed partial class DesignDocument
         var logical = editingOffset - breaks.Count( run => run.End <= editingOffset );
         foreach ( var run in breaks )
         {
-            if ( run.Node is IElement tag && SourceStart( tag ) is { } opening && _xhtml is { } xhtml )
-            {
-                if ( editingOffset == run.Start )
-                    return ( logical, xhtml.CurrentOffset( opening ) );
-                if ( editingOffset == run.End )
-                    return ( logical, xhtml.CurrentOffset( xhtml.EndOf( opening ) ) );
-            }
+            if ( run.Node is not IElement tag || SourceStart( tag ) is not { } opening || _xhtml is null )
+                continue;
+            if ( editingOffset == run.Start )
+                return ( logical, _xhtml.CurrentOffset( opening ) );
+            if ( editingOffset == run.End )
+                return ( logical, _xhtml.CurrentOffset( _xhtml.EndOf( opening ) ) );
         }
         return ( logical, null );
     }
 
     public int EditingOffset( IElement element, int textOffset, int? sourceOffset ) => textOffset + EditingRuns( element ).Count( run =>
         run.Node is IElement tag && ( run.TextOffset < textOffset || run.TextOffset == textOffset &&
-            sourceOffset is { } limit && SourceStart( tag ) is { } opening && _xhtml is { } xhtml && xhtml.CurrentOffset( xhtml.EndOf( opening ) ) <= limit ) );
+            sourceOffset is { } limit && SourceStart( tag ) is { } opening && _xhtml?.CurrentOffset( _xhtml.EndOf( opening ) ) <= limit ) );
 
     public void ReplaceEditingText( IElement element, string value )
     {
         var runs = EditingRuns( element ).ToArray();
-        if ( runs.All( run => run.Node is IText ) || _xhtml is not { } xhtml )
+        if ( runs.All( run => run.Node is IText ) || _xhtml is null )
         {
             ReplaceBlockText( element, value );
             return;
         }
 
         var original = EditingText( element );
-        var changed = SourceBuffer.ChangedRange( original, value );
-        var start = changed.Offset;
-        var oldEnd = start + changed.Length + original.Length - value.Length;
-        var inserted = value.Substring( start, changed.Length );
+        var ( start, length ) = SourceBuffer.ChangedRange( original, value );
+        var oldEnd = start + length + original.Length - value.Length;
+        var inserted = value.Substring( start, length );
         // Choose an actual text node at the edit boundary first. An empty line instead gets a new node beside its break.
         var target = runs.FirstOrDefault( run => run.Node is IText && run.Start <= start && start <= run.End );
         if ( inserted.Length > 0 && target is null )
@@ -57,9 +55,9 @@ public sealed partial class DesignDocument
             var tag = ( IElement ) neighbor.Node;
             var startTag = SourceStart( tag )!.Value;
             var after = neighbor.End == start;
-            var node = _document.CreateTextNode( inserted );
+            var node = Document.CreateTextNode( inserted );
             tag.Parent!.InsertBefore( node, after ? tag.NextSibling : tag );
-            xhtml.SetText( element, node, inserted, after ? xhtml.EndOf( startTag ) : startTag );
+            _xhtml.SetText( element, node, inserted, after ? _xhtml.EndOf( startTag ) : startTag );
         }
 
         foreach ( var run in runs )
@@ -70,12 +68,12 @@ public sealed partial class DesignDocument
                 var first = Math.Clamp( start - run.Start, 0, run.Length );
                 var last = Math.Clamp( oldEnd - run.Start, first, run.Length );
                 var current = text.Data[ .. first ] + ( run == target ? inserted : "" ) + text.Data[ last .. ];
-                xhtml.SetText( element, text, current );
+                _xhtml.SetText( element, text, current );
                 text.Data = current;
             }
             else if ( overlaps && run.Node is IElement tag && SourceStart( tag ) is { } opening )
             {
-                xhtml.RemoveBreak( opening );
+                _xhtml.RemoveBreak( opening );
                 tag.Remove();
             }
         }

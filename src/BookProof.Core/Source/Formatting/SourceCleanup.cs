@@ -65,12 +65,9 @@ public static class SourceCleanup
     {
         SourceStructure.CheckRange( source, start, end, cancellationToken );
         var result = SourceCleanupPreview.Apply( source, Changes( source, options, start, end, cancellationToken ), cancellationToken );
-        if ( !TextEvents( source ).SequenceEqual( TextEvents( result.After ) ) )
-        {
-            throw new InvalidDataException( ErrorText.CleanupWouldChangeTextContentSourceWasRetained );
-        }
-
-        return result;
+        return !TextEvents( source ).SequenceEqual( TextEvents( result.After ) )
+            ? throw new InvalidDataException( ErrorText.CleanupWouldChangeTextContentSourceWasRetained )
+            : result;
     }
 
     private static IEnumerable<SourceCleanupChange> Changes( string source, SourceCleanupOptions options, int start, int end, CancellationToken cancellationToken )
@@ -93,11 +90,9 @@ public static class SourceCleanup
 
                 SourceCleanupChange RenameAt( int offset )
                 {
-                    if ( !source.AsSpan( offset ).StartsWith( element.Name, StringComparison.Ordinal ) )
-                    {
-                        throw new InvalidDataException( ErrorText.CannotLocateTheExactSourceTagCleanupWasCancelled );
-                    }
-                    return new( offset, element.Name.Length, element.Name, renamed, reason );
+                    return !source.AsSpan( offset ).StartsWith( element.Name, StringComparison.Ordinal )
+                        ? throw new InvalidDataException( ErrorText.CannotLocateTheExactSourceTagCleanupWasCancelled )
+                        : new( offset, element.Name.Length, element.Name, renamed, reason );
                 }
             }
 

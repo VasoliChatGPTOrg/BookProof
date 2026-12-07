@@ -8,7 +8,7 @@ public sealed partial class SpellingLexicons
     /// <summary>The terms are read twice, for the set and for the length index, so they arrive materialized.</summary>
     private sealed class Lexicon( IReadOnlyCollection<string> terms )
     {
-        internal HashSet<string> Terms { get; } = new( terms, StringComparer.OrdinalIgnoreCase );
+        internal HashSet<string> Terms { get; } = [ with( StringComparer.OrdinalIgnoreCase ), .. terms ];
         internal ILookup<int, string> ByLength { get; } = terms.Where( IsSingleWord ).Order( StringComparer.Ordinal ).ToLookup( term => term.Length );
     }
 
@@ -24,10 +24,8 @@ public sealed partial class SpellingLexicons
             StringComparer.OrdinalIgnoreCase );
 
     /// <summary>A language's terms from all of its imported dictionaries, each once regardless of case.</summary>
-    private static string[] DistinctTerms( IEnumerable<ProofingDictionaryImport> imports ) => imports
-        .SelectMany( item => item.Terms.Select( term => term.Text ) )
-        .Distinct( StringComparer.OrdinalIgnoreCase )
-        .ToArray();
+    private static string[] DistinctTerms( IEnumerable<ProofingDictionaryImport> imports ) =>
+        [ .. imports.SelectMany( item => item.Terms.Select( term => term.Text ) ).Distinct( StringComparer.OrdinalIgnoreCase ) ];
 
     [ GeneratedRegex( @"[\p{L}\p{M}\p{N}_]+(?:['’][\p{L}\p{M}\p{N}_]+)*", RegexOptions.CultureInvariant ) ]
     private static partial Regex Words();

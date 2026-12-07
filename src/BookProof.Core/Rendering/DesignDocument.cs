@@ -8,7 +8,6 @@ namespace Vipl.BookProof.Core;
 /// <summary>Local XHTML editing surface. Text operations retain existing inline nodes and IDs.</summary>
 public sealed partial class DesignDocument : IDisposable
 {
-    private readonly IDocument _document;
     private readonly Dictionary<int, int> _sourceEnds;
     private readonly DesignXhtmlSource? _xhtml;
     private readonly string _source;
@@ -16,9 +15,9 @@ public sealed partial class DesignDocument : IDisposable
 
     public IReadOnlyList<IElement> Blocks { get; }
 
-    public IElement? Body => _document.Body;
+    public IElement? Body => Document.Body;
 
-    internal IDocument Document => _document;
+    internal IDocument Document { get; }
 
     internal bool HasUnresolvedStylesheets { get; }
 
@@ -36,27 +35,26 @@ public sealed partial class DesignDocument : IDisposable
     private DesignDocument( string source, string? path, IReadOnlyDictionary<string, ImmutableArray<byte>>? resources )
     {
         _source = source;
-        _document = new HtmlParser( new HtmlParserOptions
+        Document = new HtmlParser( new HtmlParserOptions
         {
             IsKeepingSourceReferences = true
         }, BrowsingContext.New( CssEnvironment.Configuration ) ).ParseDocument( source );
         _sourceEnds = ReadSourceEnds( source, out _xhtml );
-        Blocks = GetBlocks( _document );
+        Blocks = GetBlocks( Document );
         EstimateBlockEnds();
-        if ( resources is not null && path is not null )
+        if ( resources is null || path is null )
+            return;
+        foreach ( var resource in Book.LocalStylesheetPaths( Document, path ) )
         {
-            foreach ( var resource in Book.LocalStylesheetPaths( _document, path ) )
-            {
-                if ( !resources.TryGetValue( resource, out var bytes ) )
-                    continue;
-                var style = _document.CreateElement( HtmlTags.Style );
-                style.SetAttribute( MarkupAttributes.DataBookproofInjected, resource );
-                style.TextContent = Book.Decode( bytes );
-                _document.Head?.AppendChild( style );
-                _injectedStylesheets.Add( style );
-            }
-            HasUnresolvedStylesheets = _document.QuerySelectorAll( HtmlGrammar.StylesheetLinks ).Length != _injectedStylesheets.Count;
+            if ( !resources.TryGetValue( resource, out var bytes ) )
+                continue;
+            var style = Document.CreateElement( HtmlTags.Style );
+            style.SetAttribute( MarkupAttributes.DataBookproofInjected, resource );
+            style.TextContent = Book.Decode( bytes );
+            Document.Head?.AppendChild( style );
+            _injectedStylesheets.Add( style );
         }
+        HasUnresolvedStylesheets = Document.QuerySelectorAll( HtmlGrammar.StylesheetLinks ).Length != _injectedStylesheets.Count;
     }
 
     /// <summary>
@@ -157,7 +155,7 @@ public sealed partial class DesignDocument : IDisposable
             if ( _xhtml is not null )
                 return _xhtml.Source;
 
-            using var clone = ( IDocument ) _document.Clone();
+            using var clone = ( IDocument ) Document.Clone();
             foreach ( var style in clone.QuerySelectorAll( HtmlGrammar.InjectedDecoration ) )
             {
                 style.Remove();
@@ -182,7 +180,7 @@ public sealed partial class DesignDocument : IDisposable
         return null;
     }
 
-    public IElement? ElementAtSourceOffset( int offset ) => _document.All
+    public IElement? ElementAtSourceOffset( int offset ) => Document.All
         .Where( e => SourceStart( e ) is { } start && start <= offset && _sourceEnds.TryGetValue( start, out var end ) && offset < end )
         .OrderByDescending( SourceStart ).FirstOrDefault()
         ?? ( BlockAtSourceOffset( offset ) is { } block ? Blocks[ block ] : null );
@@ -191,7 +189,7 @@ public sealed partial class DesignDocument : IDisposable
     {
         if ( sourceOffset is { } offset && BlockAtSourceOffset( offset ) is { } sourceBlock )
             return sourceBlock;
-        var target = string.IsNullOrEmpty( elementId ) ? null : _document.GetElementById( elementId );
+        var target = string.IsNullOrEmpty( elementId ) ? null : Document.GetElementById( elementId );
         return BlockContaining( Blocks, target );
     }
 
@@ -259,7 +257,7 @@ public sealed partial class DesignDocument : IDisposable
             element = Blocks[ index ];
             return true;
         }
-        element = _document.All.Count( e => e.Id == location.ElementId ) > 1 ? null : _document.GetElementById( location.ElementId );
+        element = Document.All.Count( e => e.Id == location.ElementId ) > 1 ? null : Document.GetElementById( location.ElementId );
         return element is not null;
     }
 
@@ -408,7 +406,7 @@ public sealed partial class DesignDocument : IDisposable
         }
         if ( nodes.Length == 0 )
         {
-            var text = _document.CreateTextNode( "" );
+            var text = Document.CreateTextNode( "" );
             SetText( text, value );
             element.AppendChild( text );
             return;
@@ -418,17 +416,18 @@ public sealed partial class DesignDocument : IDisposable
         foreach ( var node in nodes )
         {
             var length = node.Data.Length;
-            if ( removed == 0 && first && offset <= prefix && prefix <= offset + length )
+            switch ( removed )
             {
-                SetText( node, node.Data.Insert( prefix - offset, inserted ) );
-                first = false;
-            }
-            else if ( removed > 0 && offset < prefix + removed && offset + length > prefix )
-            {
-                var start = Math.Max( 0, prefix - offset );
-                var end = Math.Min( length, prefix + removed - offset );
-                SetText( node, node.Data[ .. start ] + ( first ? inserted : "" ) + node.Data[ end .. ] );
-                first = false;
+                case 0 when first && offset <= prefix && prefix <= offset + length:
+                    SetText( node, node.Data.Insert( prefix - offset, inserted ) );
+                    first = false;
+                    break;
+                case > 0 when offset < prefix + removed && offset + length > prefix:
+                    var start = Math.Max( 0, prefix - offset );
+                    var end = Math.Min( length, prefix + removed - offset );
+                    SetText( node, node.Data[ .. start ] + ( first ? inserted : "" ) + node.Data[ end .. ] );
+                    first = false;
+                    break;
             }
             offset += length;
         }
@@ -442,5 +441,5 @@ public sealed partial class DesignDocument : IDisposable
         }
     }
 
-    public void Dispose() => _document.Dispose();
+    public void Dispose() => Document.Dispose();
 }

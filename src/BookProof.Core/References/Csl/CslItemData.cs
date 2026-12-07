@@ -80,7 +80,7 @@ public sealed partial record CslItemData( string Id, string Type, ImmutableDicti
 
     public bool Equals( CslItemData? other ) => other is not null && Id == other.Id && Type == other.Type &&
         Same( Variables, other.Variables, string.Equals ) && Same( Dates, other.Dates, Equals ) &&
-        Same( Names, other.Names, ( left, right ) => ContentEquality.Same( left, right ) );
+        Same( Names, other.Names, ContentEquality.Same );
 
     public override int GetHashCode() => HashCode.Combine( Id, Type, Variables.Count, Names.Count, Dates.Count );
 
@@ -139,10 +139,8 @@ public sealed partial record CslItemData( string Id, string Type, ImmutableDicti
         var variables = ImmutableDictionary.CreateBuilder<string, string>( StringComparer.Ordinal );
         var names = ImmutableDictionary.CreateBuilder<string, ImmutableArray<CslName>>( StringComparer.Ordinal );
         var dates = ImmutableDictionary.CreateBuilder<string, CslDate>( StringComparer.Ordinal );
-        foreach ( var property in item.EnumerateObject() )
+        foreach ( var property in item.EnumerateObject().Where( property => property.Name is not ( "id" or "type" ) ) )
         {
-            if ( property.Name is "id" or "type" )
-                continue;
             switch ( property.Value.ValueKind )
             {
                 case JsonValueKind.String when property.Value.GetString()?.Trim() is { Length: > 0 } text:
@@ -156,6 +154,11 @@ public sealed partial record CslItemData( string Id, string Type, ImmutableDicti
                     break;
                 case JsonValueKind.Object when ReadDate( property.Value ) is { IsEmpty: false } date:
                     dates[ property.Name ] = date;
+                    break;
+                case JsonValueKind.Undefined:
+                case JsonValueKind.True:
+                case JsonValueKind.False:
+                case JsonValueKind.Null:
                     break;
             }
         }
@@ -231,9 +234,8 @@ public sealed partial record CslItemData( string Id, string Type, ImmutableDicti
             return null;
         var values = new int[ 3 ];
         var index = 0;
-        foreach ( var part in point.EnumerateArray() )
+        foreach ( var text in point.EnumerateArray().Select( DatePartText ) )
         {
-            var text = part.ValueKind == JsonValueKind.String ? part.GetString() : part.ValueKind == JsonValueKind.Number ? part.GetRawText() : null;
             if ( !int.TryParse( text, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out values[ index ] ) )
                 return null;
             index ++;
@@ -241,24 +243,28 @@ public sealed partial record CslItemData( string Id, string Type, ImmutableDicti
         return values[ 1 ] is < 0 or > 16 || values[ 2 ] is < 0 or > 31 ? null : new( values[ 0 ], values[ 1 ], values[ 2 ] );
     }
 
+    private static string? DatePartText( JsonElement part ) => part.ValueKind switch
+    {
+        JsonValueKind.String => part.GetString(),
+        JsonValueKind.Number => part.GetRawText(),
+        _ => null
+    };
+
     /// <summary>
     /// A date written as text: an ISO date or a range of two separated by a slash, a RIS date (year/month/day), or else the
     /// literal text.
     /// </summary>
-    internal static CslDate ParseRaw( string raw )
+    private static CslDate ParseRaw( string raw )
     {
         var text = raw.Trim();
         if ( RisDate().Match( text ) is { Success: true } ris )
             return new( [ new( Number( ris.Groups[ 1 ] ), Number( ris.Groups[ 2 ] ), Number( ris.Groups[ 3 ] ) ) ] );
         var ends = text.Split( '/' );
         var points = ends.Select( end => IsoDate().Match( end.Trim() ) ).ToArray();
-        if ( ends.Length is 1 or 2 && points.All( match => match.Success ) )
-        {
-            CslDatePoint[] parsed = [ .. points.Select( match => new CslDatePoint( Number( match.Groups[ 1 ] ), Number( match.Groups[ 2 ] ), Number( match.Groups[ 3 ] ) ) ) ];
-            if ( parsed.All( point => point.Month is >= 0 and <= 12 && point.Day is >= 0 and <= 31 ) )
-                return new( [ .. parsed ] );
-        }
-        return new( [], text );
+        if ( ends.Length is not ( 1 or 2 ) || !points.All( match => match.Success ) )
+            return new( [], text );
+        CslDatePoint[] parsed = [ .. points.Select( match => new CslDatePoint( Number( match.Groups[ 1 ] ), Number( match.Groups[ 2 ] ), Number( match.Groups[ 3 ] ) ) ) ];
+        return parsed.All( point => point.Month is >= 0 and <= 12 && point.Day is >= 0 and <= 31 ) ? new( [ .. parsed ] ) : new( [], text );
 
         static int Number( Group group ) => group.Success ? int.Parse( group.Value, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture ) : 0;
     }

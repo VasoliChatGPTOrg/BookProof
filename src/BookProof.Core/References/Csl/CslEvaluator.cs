@@ -25,7 +25,7 @@ internal sealed class CslScope( CslItemData item, CslCiteState? cite, CslElement
     /// <summary>The citation or bibliography element whose name options the names inherit.</summary>
     internal CslElement Context { get; } = context;
 
-    internal CancellationToken Ct { get; } = ct;
+    private CancellationToken Ct { get; } = ct;
     internal HashSet<string> Suppressed { get; } = new( StringComparer.Ordinal );
 
     /// <summary>Variables rendered while a substitute is evaluated, which the rest of the rendering then suppresses.</summary>
@@ -67,7 +67,7 @@ internal sealed class CslScope( CslItemData item, CslCiteState? cite, CslElement
 /// </summary>
 internal sealed class CslResult
 {
-    internal List<CslSegment> Segments { get; init; } = [];
+    internal List<CslSegment> Segments { get; private init; } = [];
     internal bool Called { get; set; }
     internal bool HasContent { get; set; }
 
@@ -88,7 +88,7 @@ internal sealed class CslResult
 }
 
 /// <summary>Renders the CSL rendering elements of one style and locale for an item, a cite or a sort key.</summary>
-internal sealed partial class CslEvaluator( CslStyle style, CslLocaleChain locale, CslFindingLog findings )
+internal sealed partial class CslEvaluator( CslStyle style, CslLocaleChain locale )
 {
     private const string DefaultLocatorLabel = Page;
     private const string EnDash = "–";
@@ -96,15 +96,12 @@ internal sealed partial class CslEvaluator( CslStyle style, CslLocaleChain local
 
     internal CslStyle Style { get; } = style;
     internal CslLocaleChain Locale { get; } = locale;
-    internal CslFindingLog Findings { get; } = findings;
 
     /// <summary>Citation numbers by item ID, in bibliography order.</summary>
     internal IReadOnlyDictionary<string, int> Numbers { get; set; } = new Dictionary<string, int>();
 
     /// <summary>Year suffixes by item ID, assigned to items whose first citations would otherwise render alike.</summary>
     internal IReadOnlyDictionary<string, string> YearSuffixes { get; set; } = new Dictionary<string, string>();
-
-    private readonly CslNames _names = new();
 
     /// <summary>A CSL "numeric" value: numbers with optional letter affixes, separated by hyphens, commas or ampersands.</summary>
     [ GeneratedRegex( @"^\s*[\p{L}]*\d+[\p{L}]*(?:\s*(?:[-–‐,&]|and)\s*[\p{L}]*\d+[\p{L}]*)*\s*$", RegexOptions.CultureInvariant ) ]
@@ -120,7 +117,7 @@ internal sealed partial class CslEvaluator( CslStyle style, CslLocaleChain local
     [ GeneratedRegex( @"\d+\s*(?:[-–‐,&]|and)\s*\d+", RegexOptions.CultureInvariant ) ]
     private static partial Regex Several();
 
-    internal static bool IsNumeric( string? value ) => value is not null && Numeric().IsMatch( value );
+    private static bool IsNumeric( string? value ) => value is not null && Numeric().IsMatch( value );
 
     /// <summary>
     /// The children rendered in order and joined by the delimiter, as a group, layout, macro or condition branch renders them. As
@@ -164,7 +161,7 @@ internal sealed partial class CslEvaluator( CslStyle style, CslLocaleChain local
             Elements.Number => NumberElement( element, scope ),
             Elements.Label => LabelElement( element, scope ),
             Elements.Date => CslDates.Render( this, element, scope ),
-            Elements.Names => _names.Render( this, element, scope ),
+            Elements.Names => CslNames.Render( this, element, scope ),
             Elements.Group => GroupElement( element, scope ),
             Elements.Choose => ChooseElement( element, scope ),
             _ => CslResult.Empty()
@@ -244,7 +241,7 @@ internal sealed partial class CslEvaluator( CslStyle style, CslLocaleChain local
         return name == Page || name == Locator && LocatorLabel( scope ) == Page ? PageRange( value ) : value;
     }
 
-    internal static string LocatorLabel( CslScope scope ) =>
+    private static string LocatorLabel( CslScope scope ) =>
         scope.Cite?.Cite.LocatorLabel is { Length: > 0 } label ? LocatorTerm( label ) : DefaultLocatorLabel;
 
     /// <summary>The term of a locator type; CSL JSON writes "sub-verbo" for the term "sub verbo".</summary>
@@ -261,13 +258,13 @@ internal sealed partial class CslEvaluator( CslStyle style, CslLocaleChain local
             var last = match.Groups[ 2 ].Value;
             if ( expanded && last.Length < first.Length )
             {
-                last = first[ .. ( first.Length - last.Length ) ] + last;
+                last = first[ .. ^ last.Length ] + last;
             }
             return first + delimiter + last;
         } );
     }
 
-    internal bool HasVariable( string name, CslScope scope ) => Variable( name, scope ) is not null ||
+    private bool HasVariable( string name, CslScope scope ) => Variable( name, scope ) is not null ||
         !scope.Suppressed.Contains( name ) && ( scope.Item.Names.TryGetValue( name, out var names ) && !names.IsEmpty ||
             scope.Item.Dates.TryGetValue( name, out var date ) && !date.IsEmpty );
 
@@ -276,13 +273,12 @@ internal sealed partial class CslEvaluator( CslStyle style, CslLocaleChain local
         if ( element[ "variable" ] is not { } variable || Variable( variable, scope ) is not { } value )
             return CslResult.Empty( called: true );
         scope.Rendered( variable );
-        if ( IsNumeric( value ) )
-        {
-            var form = element[ "form" ] ?? "numeric";
-            value = Digits().Replace( NumberRange().Replace( value, "$1" + EnDash + "$2" ), match => FormatNumber( match.Value, form ) );
-        }
-        return Decorate( element, CslResult.Of( [ new( value ) ], called: true, hasContent: true ), scope );
+        var text = IsNumeric( value ) ? FormatNumbers( value, element[ "form" ] ?? "numeric" ) : value;
+        return Decorate( element, CslResult.Of( [ new( text ) ], called: true, hasContent: true ), scope );
     }
+
+    private string FormatNumbers( string value, string form ) =>
+        Digits().Replace( NumberRange().Replace( value, "$1" + EnDash + "$2" ), match => FormatNumber( match.Value, form ) );
 
     private string FormatNumber( string digits, string form )
     {
@@ -348,9 +344,7 @@ internal sealed partial class CslEvaluator( CslStyle style, CslLocaleChain local
     private CslResult GroupElement( CslElement element, CslScope scope )
     {
         var children = Children( element.Children, scope, element[ "delimiter" ] );
-        if ( children is { Called: true, HasContent: false } )
-            return CslResult.Empty( called: true );
-        return Decorate( element, children, scope );
+        return children is { Called: true, HasContent: false } ? CslResult.Empty( called: true ) : Decorate( element, children, scope );
     }
 
     private CslResult ChooseElement( CslElement element, CslScope scope ) =>
@@ -363,14 +357,16 @@ internal sealed partial class CslEvaluator( CslStyle style, CslLocaleChain local
     /// <summary>Evaluates every condition of a branch and combines them by its match attribute (all, any or none).</summary>
     private bool Test( CslElement branch, CslScope scope )
     {
-        var results = new List<bool>();
-        results.AddRange( branch.List( "type" ).Select( type => scope.Item.Type == type ) );
-        results.AddRange( branch.List( "variable" ).Select( variable => HasVariable( variable, scope ) ) );
-        results.AddRange( branch.List( "is-numeric" ).Select( variable => IsNumeric( Variable( variable, scope ) ) ) );
-        results.AddRange( branch.List( "is-uncertain-date" ).Select( variable => scope.Item.Dates.GetValueOrDefault( variable )?.Circa ?? false ) );
-        results.AddRange( branch.List( "locator" ).Select( label => scope.Cite?.Cite.Locator is not null && LocatorLabel( scope ) == LocatorTerm( label ) ) );
-        results.AddRange( branch.List( "position" ).Select( position => IsAt( position, scope ) ) );
-        results.AddRange( branch.List( "disambiguate" ).Select( _ => false ) );
+        List<bool> results =
+        [
+            .. branch.List( "type" ).Select( type => scope.Item.Type == type ),
+            .. branch.List( "variable" ).Select( variable => HasVariable( variable, scope ) ),
+            .. branch.List( "is-numeric" ).Select( variable => IsNumeric( Variable( variable, scope ) ) ),
+            .. branch.List( "is-uncertain-date" ).Select( variable => scope.Item.Dates.GetValueOrDefault( variable )?.Circa ?? false ),
+            .. branch.List( "locator" ).Select( label => scope.Cite?.Cite.Locator is not null && LocatorLabel( scope ) == LocatorTerm( label ) ),
+            .. branch.List( "position" ).Select( position => IsAt( position, scope ) ),
+            .. branch.List( "disambiguate" ).Select( _ => false )
+        ];
         if ( results.Count == 0 )
             return false;
         return branch[ "match" ] switch

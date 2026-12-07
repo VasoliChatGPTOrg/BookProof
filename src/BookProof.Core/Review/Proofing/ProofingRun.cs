@@ -16,18 +16,18 @@ public sealed record ProofingDiagnostic( string Path, SourceTextRange Range, str
     public ImmutableArray<string> Alternatives { get; init; } = [];
 
     /// <summary>Every replacement on offer, the suggestion first; empty when the finding has no suggestion.</summary>
-    public ImmutableArray<string> Replacements => Suggestion is { } suggestion ? [ suggestion.After, .. Alternatives ] : [];
+    public ImmutableArray<string> Replacements => Suggestion is not null ? [ Suggestion.After, .. Alternatives ] : [];
 
     /// <summary>This finding with one of the replacements it offers as the suggestion to apply; the others stay its alternatives.</summary>
     public ProofingDiagnostic WithReplacement( string replacement )
     {
-        if ( Suggestion is not { } suggestion || !Replacements.Contains( replacement, StringComparer.Ordinal ) )
+        if ( Suggestion is null || !Replacements.Contains( replacement, StringComparer.Ordinal ) )
         {
             throw new ArgumentException( ErrorText.ProofingReplacementNotOffered, nameof( replacement ) );
         }
         return this with
         {
-            Suggestion = suggestion with
+            Suggestion = Suggestion with
             {
                 After = replacement
             },

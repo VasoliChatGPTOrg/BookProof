@@ -41,12 +41,9 @@ public static partial class SourceBreaks
         var block = markup( prefix );
         if ( container.Local == HtmlTags.Paragraph )
             return SplitParagraph( source, container, anchor, block, prefix );
-        if ( !HtmlGrammar.ThematicBreakParents.Contains( container.Local ) )
-        {
-            throw new InvalidDataException( placement.Misplaced );
-        }
-
-        return Insert( source, anchor, block );
+        return !HtmlGrammar.ThematicBreakParents.Contains( container.Local )
+            ? throw new InvalidDataException( placement.Misplaced )
+            : Insert( source, anchor, block );
     }
 
     private static SourceStructureResult SplitParagraph( string source, SourceElement paragraph, int caret, string block, string prefix )
@@ -68,6 +65,6 @@ public static partial class SourceBreaks
         return new( result, caret, caret );
     }
 
-    [ GeneratedRegex( @"\s+id\s*=\s*(""[^""]*""|'[^']*')" ) ]
+    [ GeneratedRegex( """\s+id\s*=\s*("[^"]*"|'[^']*')""" ) ]
     private static partial Regex IdAttribute();
 }

@@ -7,7 +7,7 @@ namespace Vipl.BookProof.Core;
 /// <summary>Reads the JSON the Zotero API returns, desktop or web, into provider-independent records.</summary>
 internal static class ZoteroItems
 {
-    internal const string Provider = "zotero";
+    private const string Provider = "zotero";
     private const string UserLibrary = "user";
     private const string GroupLibrary = "group";
 
@@ -31,7 +31,7 @@ internal static class ZoteroItems
     };
 
     /// <summary>Entries of a library that are not works to cite.</summary>
-    internal static readonly string[] NonBibliographicTypes = [ "attachment", "note", "annotation" ];
+    private static readonly string[] NonBibliographicTypes = [ "attachment", "note", "annotation" ];
 
     private static readonly string[] ContainerFields =
         [ "publicationTitle", "bookTitle", "proceedingsTitle", "encyclopediaTitle", "dictionaryTitle", "websiteTitle", "blogTitle", "forumTitle", "programTitle" ];
@@ -104,11 +104,10 @@ internal static class ZoteroItems
         {
             ct.ThrowIfCancellationRequested();
             var data = Property( element, "data" );
-            if ( Text( data, "key" ) is { Length: > 0 } key && Text( data, "name" ) is { Length: > 0 } name )
-            {
-                var count = Property( Property( element, "meta" ), "numItems" ) is { ValueKind: JsonValueKind.Number } items && items.TryGetInt32( out var number ) ? number : 0;
-                collections.Add( new( library, key, name, Text( data, "parentCollection" ), count ) );
-            }
+            if ( Text( data, "key" ) is not { Length: > 0 } key || Text( data, "name" ) is not { Length: > 0 } name )
+                continue;
+            var count = Property( Property( element, "meta" ), "numItems" ) is { ValueKind: JsonValueKind.Number } items && items.TryGetInt32( out var number ) ? number : 0;
+            collections.Add( new( library, key, name, Text( data, "parentCollection" ), count ) );
         }
 
         return collections.ToImmutable();
@@ -162,13 +161,12 @@ internal static class ZoteroItems
         {
             yield break;
         }
-        foreach ( var creator in creators.EnumerateArray() )
+        var candidates = creators.EnumerateArray()
+            .Select( creator => new BibliographicCreator( Text( creator, "creatorType" ) ?? "", Text( creator, "lastName" ), Text( creator, "firstName" ), Text( creator, "name" ) ) )
+            .Where( candidate => candidate.IsValid );
+        foreach ( var candidate in candidates )
         {
-            var candidate = new BibliographicCreator( Text( creator, "creatorType" ) ?? "", Text( creator, "lastName" ), Text( creator, "firstName" ), Text( creator, "name" ) );
-            if ( candidate.IsValid )
-            {
-                yield return candidate;
-            }
+            yield return candidate;
         }
     }
 

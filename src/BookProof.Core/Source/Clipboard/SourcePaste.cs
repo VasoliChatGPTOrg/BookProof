@@ -34,18 +34,22 @@ public static class SourcePaste
 
         SourceElement[] Path( int offset )
         {
-            if ( !runs.Any( run => run.Start <= offset && run.End >= offset ) )
+            if ( runs.Any( run => run.Start <= offset && run.End >= offset ) )
+                return Enclosing( offset );
+            if ( start != end )
             {
-                if ( start != end )
-                {
-                    throw new InvalidDataException( ErrorText.PasteRequiresParagraphText );
-                }
-                SourceStructure.PhrasingParent( elements, start, end, ErrorText.PasteRequiresParagraphText );
+                throw new InvalidDataException( ErrorText.PasteRequiresParagraphText );
             }
-            return elements.Where( element => !element.Empty && element.OpenEnd <= offset && element.CloseStart >= offset )
-                .OrderBy( element => element.Depth )
-                .ToArray();
+            SourceStructure.PhrasingParent( elements, start, end, ErrorText.PasteRequiresParagraphText );
+            return Enclosing( offset );
         }
+
+        SourceElement[] Enclosing( int offset ) =>
+        [
+            .. elements
+                .Where( element => !element.Empty && element.OpenEnd <= offset && element.CloseStart >= offset )
+                .OrderBy( element => element.Depth )
+        ];
     }
 
     private static string Opening( string source, SourceElement element, bool removeId )

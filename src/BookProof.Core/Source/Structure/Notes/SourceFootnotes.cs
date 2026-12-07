@@ -145,12 +145,9 @@ public static class SourceFootnotes
     /// <summary>Inserts a reference at the caret and a new endnote with its backlink in <paramref name="notesPath"/>, possibly another spine document.</summary>
     internal static FootnoteChanges CreateEndnote( FootnoteCatalog catalog, string path, int anchor, int active, FootnoteEdit edit, string notesPath, ValidationProfile profile, CancellationToken ct )
     {
-        if ( !catalog.Spine.Contains( notesPath ) )
-        {
-            throw new InvalidDataException( ErrorText.FootnoteTargetInvalid );
-        }
-
-        return Write( catalog, path, anchor, active, edit, profile, notesPath, ct );
+        return !catalog.Spine.Contains( notesPath )
+            ? throw new InvalidDataException( ErrorText.FootnoteTargetInvalid )
+            : Write( catalog, path, anchor, active, edit, profile, notesPath, ct );
     }
 
     /// <summary>
@@ -207,7 +204,7 @@ public static class SourceFootnotes
         note.Add( new XElement( note.Name.Namespace + HtmlTags.Paragraph, edit.Text ) );
         note.Add( Backlink( ( notesPath == path ? "" : SourceNavigation.Relative( notesPath, path ) ) + "#" + referenceId, edit.Backlink ) );
         var referenceEdit = ( anchor, 0, reference.ToString( SaveOptions.DisableFormatting ) );
-        var noteEdit = ( NoteInsertion( notesPath == path ? elements : SourceXml.Read( sources.Source( notesPath ), ct ).ToArray(), endnotes is not null ), 0,
+        var noteEdit = ( NoteInsertion( notesPath == path ? elements : [ .. SourceXml.Read( sources.Source( notesPath ), ct ) ], endnotes is not null ), 0,
             note.ToString( SaveOptions.DisableFormatting ) );
         List<TextResourceEdit> documents = [];
         string updated;
@@ -269,7 +266,7 @@ public static class SourceFootnotes
     private static ( XElement Reference, XElement Body, XElement[] Backlinks ) Contents( FootnoteSources sources, NoteContext context )
     {
         var body = sources.Element( context.Body );
-        return ( sources.Element( context.Reference ), body, Backlinks( sources, context, body ).ToArray() );
+        return ( sources.Element( context.Reference ), body, [ .. Backlinks( sources, context, body ) ] );
     }
 
     private static string BodyText( XElement body, XElement[] backlinks ) => string.Concat( body.DescendantNodes().OfType<XText>()

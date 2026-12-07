@@ -118,14 +118,12 @@ internal static class CslXml
         }
 
         var attributes = ImmutableDictionary.CreateBuilder<string, string>( StringComparer.Ordinal );
-        foreach ( var attribute in element.Attributes() )
+        var repeated = element.Attributes()
+            .Where( attribute => !attribute.IsNamespaceDeclaration )
+            .Any( attribute => !attributes.TryAdd( attribute.Name.LocalName, attribute.Value ) );
+        if ( repeated )
         {
-            if ( attribute.IsNamespaceDeclaration )
-                continue;
-            if ( !attributes.TryAdd( attribute.Name.LocalName, attribute.Value ) )
-            {
-                throw new InvalidDataException( malformed );
-            }
+            throw new InvalidDataException( malformed );
         }
 
         var children = ImmutableArray.CreateBuilder<CslElement>();

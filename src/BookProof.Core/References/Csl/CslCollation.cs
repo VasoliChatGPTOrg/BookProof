@@ -145,9 +145,9 @@ internal sealed class CslCollation
         [ 'ǌ' ] = "nj"
     }.ToFrozenDictionary();
 
-    internal static readonly CslCollation Root = new( null );
-    internal static readonly CslCollation SerbianLatin = new( Weights( LatinAlphabet, letter => CyrillicToLatin.FirstOrDefault( entry => entry.Value == letter ).Key ) );
-    internal static readonly CslCollation SerbianCyrillic = new( Weights( CyrillicAlphabet, letter => CyrillicToLatin[ letter ] ) );
+    private static readonly CslCollation Root = new( null );
+    private static readonly CslCollation SerbianLatin = new( Weights( LatinAlphabet, letter => CyrillicToLatin.FirstOrDefault( entry => entry.Value == letter ).Key ) );
+    private static readonly CslCollation SerbianCyrillic = new( Weights( CyrillicAlphabet, letter => CyrillicToLatin[ letter ] ) );
 
     /// <summary>Letters, including digraphs, with their primary weights; null for the root collation.</summary>
     private readonly FrozenDictionary<string, char>? _alphabet;
@@ -189,7 +189,7 @@ internal sealed class CslCollation
 
     private static string Secondary( string text ) => text.Normalize( NormalizationForm.FormC ).ToLowerInvariant();
 
-    internal string Primary( string text )
+    private string Primary( string text )
     {
         var source = Secondary( text );
         var key = new StringBuilder( source.Length );
@@ -246,7 +246,7 @@ internal sealed class CslCollation
         }
         else
         {
-            key.Append( OtherLetter ).Append( baseLetter == default ? character : baseLetter );
+            key.Append( OtherLetter ).Append( baseLetter == '\0' ? character : baseLetter );
         }
     }
 }

@@ -55,7 +55,6 @@ internal static class ComparedStyles
         return result;
     }
 
-    private static IElement[] Embedded( ContentDocument document ) => document.Dom.QuerySelectorAll( HtmlTags.Style )
-        .Where( element => !element.HasAttribute( MarkupAttributes.DataBookproofInjected ) )
-        .ToArray();
+    private static IElement[] Embedded( ContentDocument document ) =>
+        [ .. document.Dom.QuerySelectorAll( HtmlTags.Style ).Where( element => !element.HasAttribute( MarkupAttributes.DataBookproofInjected ) ) ];
 }

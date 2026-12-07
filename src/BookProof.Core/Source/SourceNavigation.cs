@@ -69,12 +69,11 @@ public static class SourceNavigation
         return result ?? throw new InvalidDataException( ErrorText.PlaceTheCaretInsideAnXMLElementOrTag );
         void Choose( SourceTagTarget target, int candidatePriority, int candidateSize )
         {
-            if ( candidatePriority < priority || candidatePriority == priority && candidateSize < size )
-            {
-                result = target;
-                priority = candidatePriority;
-                size = candidateSize;
-            }
+            if ( candidatePriority >= priority && ( candidatePriority != priority || candidateSize >= size ) )
+                return;
+            result = target;
+            priority = candidatePriority;
+            size = candidateSize;
         }
     }
 
@@ -103,12 +102,7 @@ public static class SourceNavigation
             throw new InvalidDataException( ErrorText.PlaceTheCaretInsideACompleteHrefSrcPoster );
         }
 
-        if ( hasBase )
-        {
-            throw new InvalidDataException( ErrorText.ThisSourceDeclaresABaseURIUseBookTo );
-        }
-
-        return found;
+        return hasBase ? throw new InvalidDataException( ErrorText.ThisSourceDeclaresABaseURIUseBookTo ) : found;
     }
 
     public static LocalSourceTarget Resolve( Book book, string from, string reference )
@@ -196,12 +190,7 @@ public static class SourceNavigation
             throw new InvalidDataException( ErrorText.PlaceTheCaretInsideACompleteLocalResourceReference );
         }
 
-        if ( hasBase )
-        {
-            throw new InvalidDataException( ErrorText.ThisSourceDeclaresABaseURIUseBookTo );
-        }
-
-        return found;
+        return hasBase ? throw new InvalidDataException( ErrorText.ThisSourceDeclaresABaseURIUseBookTo ) : found;
     }
 
     /// <summary>The resource reference whose value holds the caret in this element's start tag; a duplicated attribute is ambiguous.</summary>
@@ -222,13 +211,12 @@ public static class SourceNavigation
                 duplicate.Add( attribute.Name );
             }
 
-            if ( attribute.HasValue && caret >= attribute.ValueStart && caret <= attribute.ValueEnd && HtmlGrammar.ResourceReferenceAttributes.Contains( attribute.Name.Split( ':' ).Last().ToLowerInvariant() ) )
-            {
-                var raw = System.Net.WebUtility.HtmlDecode( source[ attribute.ValueStart .. attribute.ValueEnd ] );
-                candidate = new( element.GetAttribute( attribute.Name.ToLowerInvariant() ) ?? element.GetAttribute( attribute.Name ) ?? raw,
-                    new( attribute.ValueStart, attribute.ValueEnd - attribute.ValueStart ),
-                    attribute.Name );
-            }
+            if ( !attribute.HasValue || caret < attribute.ValueStart || caret > attribute.ValueEnd || !HtmlGrammar.ResourceReferenceAttributes.Contains( attribute.Name.Split( ':' ).Last().ToLowerInvariant() ) )
+                continue;
+            var raw = System.Net.WebUtility.HtmlDecode( source[ attribute.ValueStart .. attribute.ValueEnd ] );
+            candidate = new( element.GetAttribute( attribute.Name.ToLowerInvariant() ) ?? element.GetAttribute( attribute.Name ) ?? raw,
+                new( attribute.ValueStart, attribute.ValueEnd - attribute.ValueStart ),
+                attribute.Name );
         }
         if ( candidate is not null && duplicate.Contains( candidate.Kind ) )
         {
@@ -333,15 +321,11 @@ public static class SourceNavigation
             if ( import && ( index >= source.Length || source[ index ] is not ( '\'' or '"' ) ) )
                 continue;
             var value = ReadCssReferenceValue( source, ref index, !import );
-            if ( caret >= value.Start && caret <= value.End && value.Complete )
-            {
-                if ( value.Escaped )
-                {
-                    throw new InvalidDataException( ErrorText.CSSEscapedURLsRequireExplicitResourceNavigationInBook );
-                }
-
-                return new( source[ value.Start .. value.End ], new( value.Start, value.End - value.Start ), import ? CssRules.ImportRule : CssRules.UrlFunctionName );
-            }
+            if ( caret < value.Start || caret > value.End || !value.Complete )
+                continue;
+            return value.Escaped
+                ? throw new InvalidDataException( ErrorText.CSSEscapedURLsRequireExplicitResourceNavigationInBook )
+                : new( source[ value.Start .. value.End ], new( value.Start, value.End - value.Start ), import ? CssRules.ImportRule : CssRules.UrlFunctionName );
         }
         throw new InvalidDataException( ErrorText.PlaceTheCaretInsideACompleteCSSUrlOr );
     }
@@ -370,18 +354,17 @@ public static class SourceNavigation
             index ++;
         }
 
-        if ( parenthesized )
+        if ( !parenthesized )
+            return ( start, end, complete, escaped );
+        while ( index < source.Length && char.IsWhiteSpace( source[ index ] ) )
         {
-            while ( index < source.Length && char.IsWhiteSpace( source[ index ] ) )
-            {
-                index ++;
-            }
+            index ++;
+        }
 
-            complete &= index < source.Length && source[ index ] == ')';
-            if ( complete )
-            {
-                index ++;
-            }
+        complete &= index < source.Length && source[ index ] == ')';
+        if ( complete )
+        {
+            index ++;
         }
 
         return ( start, end, complete, escaped );

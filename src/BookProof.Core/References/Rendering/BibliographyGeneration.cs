@@ -51,11 +51,9 @@ public static partial class BibliographyGeneration
 
         var rendering = scope.Render( choice, ct );
         ImmutableArray<CslBibliographyEntry> entries = [ .. rendering.Bibliography.Where( entry => entry.Text.Length > 0 ) ];
-        if ( entries.IsEmpty )
-        {
-            throw new BookOperationRefusedException( ErrorText.BibliographyIsEmpty );
-        }
-        return new( trimmed, rendering.Language, entries, scope.Unresolved, rendering.Findings );
+        return entries.IsEmpty
+            ? throw new BookOperationRefusedException( ErrorText.BibliographyIsEmpty )
+            : new( trimmed, rendering.Language, entries, scope.Unresolved, rendering.Findings );
     }
 
     /// <summary>The path of the revision document that holds the generated bibliography, or null when the book has none.</summary>
@@ -95,11 +93,11 @@ public static partial class BibliographyGeneration
                 $"{MarkupAttributes.Role}=\"{BibliographySemantics.Role}\" {MarkupAttributes.DataBookproofGenerated}=\"{BibliographySemantics.Generated}\" " +
                 $"{MarkupAttributes.Lang}=\"{language}\" {MarkupAttributes.XmlLang}=\"{language}\">",
             $"<{HtmlTags.Heading2}>{XmlSyntax.EscapeText( bibliography.Heading )}</{HtmlTags.Heading2}>",
-            $"<{HtmlTags.Div} {MarkupAttributes.Class}=\"{BibliographySemantics.BodyClass}\">"
+            $"<{HtmlTags.Div} {MarkupAttributes.Class}=\"{BibliographySemantics.BodyClass}\">",
+            .. EntryParagraphs( bibliography.Entries, ids ).Select( entry => entry.Markup ),
+            $"</{HtmlTags.Div}>",
+            $"</{HtmlTags.Section}>"
         ];
-        lines.AddRange( EntryParagraphs( bibliography.Entries, ids ).Select( entry => entry.Markup ) );
-        lines.Add( $"</{HtmlTags.Div}>" );
-        lines.Add( $"</{HtmlTags.Section}>" );
         return string.Join( "\n", lines );
     }
 
@@ -109,12 +107,10 @@ public static partial class BibliographyGeneration
     /// </summary>
     private static IEnumerable<( string Id, CslBibliographyEntry Entry, string Markup )> EntryParagraphs( IEnumerable<CslBibliographyEntry> entries, HashSet<string> ids )
     {
-        foreach ( var entry in entries )
-        {
-            var id = Unique( EntryIdPrefix + Convert.ToHexStringLower( SHA256.HashData( Encoding.UTF8.GetBytes( entry.ItemId ) ).AsSpan( 0, EntryIdBytes ) ), ids );
-            yield return ( id, entry,
-                $"<{HtmlTags.Paragraph} {MarkupAttributes.Id}=\"{id}\" {MarkupAttributes.Class}=\"{BibliographySemantics.EntryClass}\">{entry.Xhtml}</{HtmlTags.Paragraph}>" );
-        }
+        return entries
+            .Select( entry => ( Entry: entry, Id: Unique( EntryIdPrefix + Convert.ToHexStringLower( SHA256.HashData( Encoding.UTF8.GetBytes( entry.ItemId ) ).AsSpan( 0, EntryIdBytes ) ), ids ) ) )
+            .Select( item => ( item.Id, item.Entry,
+                $"<{HtmlTags.Paragraph} {MarkupAttributes.Id}=\"{item.Id}\" {MarkupAttributes.Class}=\"{BibliographySemantics.EntryClass}\">{item.Entry.Xhtml}</{HtmlTags.Paragraph}>" ) );
     }
 
     /// <summary>The ID, or the ID with the first free numeric suffix; the result is reserved in <paramref name="ids"/>.</summary>

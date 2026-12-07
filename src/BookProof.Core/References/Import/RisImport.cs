@@ -15,7 +15,7 @@ internal static class RisImport
             ct.ThrowIfCancellationRequested();
             if ( string.IsNullOrWhiteSpace( line ) )
                 continue;
-            if ( line.Length < 5 || !line.AsSpan( 2, 3 ).SequenceEqual( "  -" ) )
+            if ( line.Length < 5 || line.AsSpan( 2, 3 ) is not "  -" )
             {
                 if ( fields is null )
                 {

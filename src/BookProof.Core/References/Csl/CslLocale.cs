@@ -68,17 +68,10 @@ public sealed class CslLocale
     internal bool? LimitDayOrdinalsToDayOne { get; }
     internal bool DefinesOrdinals { get; }
 
-    public static CslLocale Parse( ReadOnlyMemory<byte> utf8, CancellationToken ct = default ) =>
-        Parse( CslXml.Decode( utf8, CslLimits.MaximumLocaleCharacters, LocaleTooLarge, ErrorText.CslLocaleMalformed ), ct );
-
     public static CslLocale Parse( string xml, CancellationToken ct = default )
     {
         var root = CslXml.Read( xml, Elements.Locale, CslLimits.MaximumLocaleCharacters, LocaleTooLarge, ErrorText.CslLocaleMalformed, ct );
-        if ( string.IsNullOrWhiteSpace( root[ "lang" ] ) )
-        {
-            throw new InvalidDataException( ErrorText.CslLocaleMalformed );
-        }
-        return new( root );
+        return string.IsNullOrWhiteSpace( root[ "lang" ] ) ? throw new InvalidDataException( ErrorText.CslLocaleMalformed ) : new( root );
     }
 
     internal static CslLocale FromStyle( CslElement locale ) => new( locale );
@@ -160,11 +153,13 @@ internal sealed class CslLocaleChain
         var language = requested ?? style.DefaultLocale ?? CslLocale.BundledLanguages[ 0 ];
         var primary = language.Split( '-' )[ 0 ];
         var inline = style.Locales.Select( CslLocale.FromStyle ).ToArray();
-        var locales = new List<CslLocale>();
-        locales.AddRange( inline.Where( locale => string.Equals( locale.Language, language, StringComparison.OrdinalIgnoreCase ) ) );
-        locales.AddRange( inline.Where( locale => !string.Equals( language, primary, StringComparison.OrdinalIgnoreCase ) &&
-            string.Equals( locale.Language, primary, StringComparison.OrdinalIgnoreCase ) ) );
-        locales.AddRange( inline.Where( locale => locale.Language is null ) );
+        List<CslLocale> locales =
+        [
+            .. inline.Where( locale => string.Equals( locale.Language, language, StringComparison.OrdinalIgnoreCase ) ),
+            .. inline.Where( locale => !string.Equals( language, primary, StringComparison.OrdinalIgnoreCase ) &&
+                string.Equals( locale.Language, primary, StringComparison.OrdinalIgnoreCase ) ),
+            .. inline.Where( locale => locale.Language is null )
+        ];
 
         var exact = true;
         var bundled = supplied ?? CslLocale.ForLanguage( language, out exact );
@@ -190,11 +185,10 @@ internal sealed class CslLocaleChain
         {
             foreach ( var locale in _locales )
             {
-                if ( locale.TermsByName.TryGetValue( ( name, candidate ), out var variants ) )
-                {
-                    var term = variants.FirstOrDefault( variant => variant.GenderForm is null ) ?? variants[ 0 ];
-                    return plural ? term.Multiple : term.Single;
-                }
+                if ( !locale.TermsByName.TryGetValue( ( name, candidate ), out var variants ) )
+                    continue;
+                var term = variants.FirstOrDefault( variant => variant.GenderForm is null ) ?? variants[ 0 ];
+                return plural ? term.Multiple : term.Single;
             }
         }
         _findings.Add( CslFindingKind.MissingTerm, name + " (" + form + ")" );
@@ -220,18 +214,18 @@ internal sealed class CslLocaleChain
         return locale.TermsByName.TryGetValue( ( "ordinal", "long" ), out var general ) ? general[ 0 ].Single : "";
     }
 
-    internal string LongOrdinal( int number )
+    internal string LongOrdinal( int number ) =>
+        number is >= 1 and <= LongOrdinalLimit && LongOrdinalTerm( number ) is { } term ? term : number.ToString( CultureInfo.InvariantCulture ) + Ordinal( number );
+
+    private string? LongOrdinalTerm( int number )
     {
-        if ( number is >= 1 and <= LongOrdinalLimit )
+        var name = "long-ordinal-" + number.ToString( "00", CultureInfo.InvariantCulture );
+        foreach ( var locale in _locales )
         {
-            var name = "long-ordinal-" + number.ToString( "00", CultureInfo.InvariantCulture );
-            foreach ( var locale in _locales )
-            {
-                if ( locale.TermsByName.TryGetValue( ( name, "long" ), out var variants ) )
-                    return variants[ 0 ].Single;
-            }
+            if ( locale.TermsByName.TryGetValue( ( name, "long" ), out var variants ) )
+                return variants[ 0 ].Single;
         }
-        return number.ToString( CultureInfo.InvariantCulture ) + Ordinal( number );
+        return null;
     }
 
     private static string? OrdinalTerm( CslLocale locale, int termNumber, int number, int lastTwo, string defaultMatch )

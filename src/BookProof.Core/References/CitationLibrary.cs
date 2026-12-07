@@ -49,23 +49,18 @@ public sealed record CitationLibrary
         }
 
         var records = new HashSet<BibliographicKey>();
-        foreach ( var item in Items )
+        if ( Items.Any( item => item is not { Key.IsValid: true, Metadata.IsValid: true } || !records.Add( item.Key ) ) )
         {
-            if ( item is not { Key.IsValid: true, Metadata.IsValid: true } || !records.Add( item.Key ) )
-            {
-                throw new InvalidDataException( ErrorText.InvalidCitationLibrary );
-            }
+            throw new InvalidDataException( ErrorText.InvalidCitationLibrary );
         }
 
         var clusterIds = new HashSet<Guid>();
-        foreach ( var citation in Occurrences )
+        var invalid = Occurrences.Any( citation => citation is not { Anchor.IsValid: true } || citation.Id == Guid.Empty || !clusterIds.Add( citation.Id ) ||
+            !Enum.IsDefined( citation.Ownership ) || citation.Items.IsDefaultOrEmpty ||
+            citation.Items.Any( item => item is not { HasValidLocator: true } || !records.Contains( item.Key ) ) );
+        if ( invalid )
         {
-            if ( citation is not { Anchor.IsValid: true } || citation.Id == Guid.Empty || !clusterIds.Add( citation.Id ) ||
-                !Enum.IsDefined( citation.Ownership ) || citation.Items.IsDefaultOrEmpty ||
-                citation.Items.Any( item => item is not { HasValidLocator: true } || !records.Contains( item.Key ) ) )
-            {
-                throw new InvalidDataException( ErrorText.InvalidCitationLibrary );
-            }
+            throw new InvalidDataException( ErrorText.InvalidCitationLibrary );
         }
     }
 

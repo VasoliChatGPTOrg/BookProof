@@ -60,11 +60,9 @@ public static class ClipboardSanitizer
             Plain( root, value );
         }
         var formatted = root.Descendants().Any( element => element.Name.LocalName != HtmlTags.LineBreak );
-        if ( root.Descendants().Any( element => !profile.AllowedElements.Contains( element.Name.LocalName ) ) )
-        {
-            throw new InvalidDataException( ErrorText.ProfileDisallowsPaste );
-        }
-        return new( value, string.Concat( root.Nodes().Select( node => node.ToString( SaveOptions.DisableFormatting ) ) ), formatted );
+        return root.Descendants().Any( element => !profile.AllowedElements.Contains( element.Name.LocalName ) )
+            ? throw new InvalidDataException( ErrorText.ProfileDisallowsPaste )
+            : new( value, string.Concat( root.Nodes().Select( node => node.ToString( SaveOptions.DisableFormatting ) ) ), formatted );
     }
 
     private static void Plain( XElement parent, string text )
@@ -107,15 +105,14 @@ public static class ClipboardSanitizer
         if ( node is not IElement element || HtmlGrammar.IsExecutableElement( element.LocalName ) ||
             HtmlGrammar.DesignExcludedContainers.Contains( element.LocalName ) || element.LocalName is HtmlTags.Head or HtmlTags.Meta or HtmlTags.Link or HtmlTags.Base or HtmlTags.Noscript )
             return;
-        if ( element.LocalName == HtmlTags.Image )
+        switch ( element.LocalName )
         {
-            parent.Add( new XText( ValidText( element.GetAttribute( MarkupAttributes.Alt ) ?? "" ) ) );
-            return;
-        }
-        if ( element.LocalName == HtmlTags.LineBreak )
-        {
-            parent.Add( new XElement( parent.Name.Namespace + HtmlTags.LineBreak ) );
-            return;
+            case HtmlTags.Image:
+                parent.Add( new XText( ValidText( element.GetAttribute( MarkupAttributes.Alt ) ?? "" ) ) );
+                return;
+            case HtmlTags.LineBreak:
+                parent.Add( new XElement( parent.Name.Namespace + HtmlTags.LineBreak ) );
+                return;
         }
         var block = HtmlGrammar.ProjectionBlocks.Contains( element.LocalName ) || element.LocalName == HtmlTags.HorizontalRule;
         if ( block )

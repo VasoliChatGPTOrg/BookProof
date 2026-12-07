@@ -57,27 +57,26 @@ internal sealed class InspectionSourceIndex( Book book, BookSide side, Cancellat
         var originalOrder = original.Select( ( e, i ) => ( e, i ) ).ToDictionary( x => x.e, x => x.i );
         var parsedOrder = reparsed.Select( ( e, i ) => ( e, i ) ).ToDictionary( x => x.e, x => x.i );
         // HTML recovery or an unmatched serialized tree must never produce a fabricated exact range.
-        if ( original.Length == reparsed.Length && original.Zip( reparsed ).All( pair =>
+        if ( original.Length != reparsed.Length || !original.Zip( reparsed ).All( pair =>
             pair.First.LocalName == pair.Second.LocalName && pair.First.NamespaceUri == pair.Second.NamespaceUri &&
             ParentIndex( pair.First, originalOrder ) == ParentIndex( pair.Second, parsedOrder ) &&
             Attributes( pair.First ).SequenceEqual( Attributes( pair.Second ) ) ) )
+            return _documents[ doc.Path ] = ( resource, locations );
+        for ( var i = 0; i < original.Length; i ++ )
         {
-            for ( var i = 0; i < original.Length; i ++ )
+            cancellationToken.ThrowIfCancellationRequested();
+            if ( reparsed[ i ].SourceReference?.Position is not { } position )
+                continue;
+            var offset = position.Index;
+            if ( offset < 0 || offset >= source.Length || source[ offset ] != '<' )
+                continue;
+            locations[ original[ i ] ] = resource with
             {
-                cancellationToken.ThrowIfCancellationRequested();
-                if ( reparsed[ i ].SourceReference?.Position is not { } position )
-                    continue;
-                var offset = position.Index;
-                if ( offset < 0 || offset >= source.Length || source[ offset ] != '<' )
-                    continue;
-                locations[ original[ i ] ] = resource with
-                {
-                    Offset = offset,
-                    Length = SourceFormatting.TagEnd( source, offset ) - offset,
-                    Line = position.Line,
-                    Column = position.Column
-                };
-            }
+                Offset = offset,
+                Length = SourceFormatting.TagEnd( source, offset ) - offset,
+                Line = position.Line,
+                Column = position.Column
+            };
         }
         return _documents[ doc.Path ] = ( resource, locations );
     }

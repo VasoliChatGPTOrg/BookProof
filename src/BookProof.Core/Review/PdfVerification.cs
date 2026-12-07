@@ -15,10 +15,10 @@ public sealed record PdfVerification( string Fingerprint,
     DateTimeOffset RecordedAt,
     TextScope Scope = TextScope.MainText )
 {
-    public bool Matches( PdfVerification current ) => ( this with
+    public bool Matches( PdfVerification current ) => this with
     {
         RecordedAt = current.RecordedAt
-    } ) == current;
+    } == current;
 
     /// <summary>Whether this statement concerns the same change, by fingerprint or by its original-text location.</summary>
     internal bool SharesTarget( PdfVerification other ) => Fingerprint == other.Fingerprint

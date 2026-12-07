@@ -1,3 +1,4 @@
+using System.Buffers;
 using System.Collections.Frozen;
 using System.Globalization;
 using System.Text;
@@ -65,6 +66,7 @@ internal static class SerbianScript
 
     /// <summary>Combining accents of Serbian prosody that a letter keeps in the other script: grave, acute, circumflex, macron, double grave, inverted breve.</summary>
     private const string ProsodicAccents = "\u0300\u0301\u0302\u0304\u030F\u0311";
+    private static readonly SearchValues<char> ProsodicAccentValues = SearchValues.Create( ProsodicAccents );
 
     /// <summary>Words a lone capital looks through, in each direction, for a neighbour that shows the case of the text.</summary>
     private const int NeighbourWordLimit = 3;
@@ -146,7 +148,7 @@ internal static class SerbianScript
         var decomposed = grapheme.Normalize( NormalizationForm.FormD );
         if ( char.IsNumber( decomposed[ 0 ] ) || decomposed[ 0 ] == '_' )
             return grapheme;
-        if ( !LatinSpelling.TryGetValue( char.ToLowerInvariant( decomposed[ 0 ] ), out var spelling ) || decomposed.AsSpan( 1 ).ContainsAnyExcept( ProsodicAccents ) )
+        if ( !LatinSpelling.TryGetValue( char.ToLowerInvariant( decomposed[ 0 ] ), out var spelling ) || decomposed.AsSpan( 1 ).ContainsAnyExcept( ProsodicAccentValues ) )
             return null;
         if ( char.IsUpper( decomposed[ 0 ] ) )
         {
@@ -234,7 +236,7 @@ internal static class SerbianScript
     private static bool ReadsAsDigraph( string word, int position, out char letter, out bool ambiguous )
     {
         ambiguous = false;
-        letter = default;
+        letter = '\0';
         if ( position + 1 >= word.Length || !CyrillicOfDigraph.TryGetValue( word.AsSpan( position, 2 ), out letter ) )
             return false;
         var decided = DigraphExceptions
@@ -282,10 +284,13 @@ internal static class SerbianScript
                 }
                 index += step;
             }
-            if ( letters >= 2 )
-                return !lower;
-            if ( letters == 0 )
-                return null;
+            switch ( letters )
+            {
+                case >= 2:
+                    return !lower;
+                case 0:
+                    return null;
+            }
         }
         return null;
     }

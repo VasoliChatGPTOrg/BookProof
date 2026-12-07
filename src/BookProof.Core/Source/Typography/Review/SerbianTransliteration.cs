@@ -66,11 +66,10 @@ public static partial class SerbianTransliteration
             var start = word.Index;
             for ( var index = word.Index + 1; index < word.Index + word.Length; index ++ )
             {
-                if ( IsDigitLike( group.Text[ index - 1 ] ) != IsDigitLike( group.Text[ index ] ) && group.Separated( index ) )
-                {
-                    yield return ( start, index );
-                    start = index;
-                }
+                if ( IsDigitLike( group.Text[ index - 1 ] ) == IsDigitLike( group.Text[ index ] ) || !group.Separated( index ) )
+                    continue;
+                yield return ( start, index );
+                start = index;
             }
             yield return ( start, word.Index + word.Length );
         }

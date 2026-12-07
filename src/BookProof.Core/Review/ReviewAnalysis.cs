@@ -228,7 +228,7 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
         var time = DateTimeOffset.UtcNow;
         try
         {
-            issues = ( inspect?.Invoke( frozen ) ?? Inspect( frozen, cancellationToken ) ).ToArray();
+            issues = [ .. inspect?.Invoke( frozen ) ?? Inspect( frozen, cancellationToken ) ];
         }
         catch ( Exception error ) when ( error is not OperationCanceledException )
         {
@@ -244,7 +244,7 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
             ValidationReportSnapshot.Capture( after, before, frozen.Profile, input.Version, issues, failure, time ) );
     }
 
-    public static IEnumerable<InspectionRow> Inspect( ReviewProject project ) => Inspect( project, default );
+    public static IEnumerable<InspectionRow> Inspect( ReviewProject project ) => Inspect( project, CancellationToken.None );
 
     private static IEnumerable<InspectionRow> Inspect( ReviewProject project, CancellationToken cancellationToken )
     {

@@ -155,11 +155,10 @@ public sealed partial class TextProjection
             {
                 Visit( child, style, root );
             }
-            if ( isBlock )
-            {
-                Flush();
-                _blockKind = previousKind;
-            }
+            if ( !isBlock )
+                return;
+            Flush();
+            _blockKind = previousKind;
         }
 
         private bool Exclude( IElement element, IElement? root )
@@ -176,15 +175,14 @@ public sealed partial class TextProjection
                 AppendReference( element );
                 return true;
             }
-            if ( _readingNotes && element != root && Semantics.IsNote( element ) )
+            if ( !_readingNotes )
+                return IsHidden( element );
+            if ( element != root && Semantics.IsNote( element ) )
                 return true;
-            if ( _readingNotes && element.LocalName == HtmlTags.Anchor )
-            {
-                var target = Semantics.ResolveLink( book, Document, element.GetAttribute( MarkupAttributes.Href ) ?? "", out _ );
-                if ( Semantics.IsBacklink( element ) || target is not null && Semantics.IsNoteRef( target ) )
-                    return true;
-            }
-            return IsHidden( element );
+            if ( element.LocalName != HtmlTags.Anchor )
+                return IsHidden( element );
+            var target = Semantics.ResolveLink( book, Document, element.GetAttribute( MarkupAttributes.Href ) ?? "", out _ );
+            return Semantics.IsBacklink( element ) || target is not null && Semantics.IsNoteRef( target ) || IsHidden( element );
         }
 
         private void AppendPage( IElement element )

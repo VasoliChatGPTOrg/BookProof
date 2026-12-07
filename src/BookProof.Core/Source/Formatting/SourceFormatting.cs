@@ -54,24 +54,17 @@ public static partial class SourceFormatting
     {
         SourceStructure.CheckRange( source, start, end, ct );
         var eol = source.Contains( "\r\n", StringComparison.Ordinal ) ? "\r\n" : "\n";
-        var edits = new List<SourceFormatEdit>();
-        foreach ( var element in SourceXml.Read( source, ct ).Where( element => element.Start >= start && element.OpenEnd <= end ).OrderBy( element => element.Start ) )
-        {
-            var original = source[ element.Start .. element.OpenEnd ];
-            var edit = FormatOpeningTag( source, element, original, eol, options );
-            if ( original != edit.After )
-            {
-                edits.Add( edit );
-            }
-        }
+        var edits = SourceXml.Read( source, ct )
+            .Where( element => element.Start >= start && element.OpenEnd <= end )
+            .OrderBy( element => element.Start )
+            .Select( element => FormatOpeningTag( source, element, source[ element.Start .. element.OpenEnd ], eol, options ) )
+            .Where( edit => edit.Before != edit.After )
+            .ToList();
 
         var result = SourceText.ApplyEdits( source, edits.Select( edit => ( edit.Start, edit.Before.Length, edit.After ) ), ct );
-        if ( !Equivalent( source, result ) )
-        {
-            throw new InvalidDataException( ErrorText.FormattingWouldChangeXMLContentSourceWasRetained );
-        }
-
-        return new( result, edits.AsReadOnly() );
+        return !Equivalent( source, result )
+            ? throw new InvalidDataException( ErrorText.FormattingWouldChangeXMLContentSourceWasRetained )
+            : new( result, edits.AsReadOnly() );
     }
 
     private static SourceFormatEdit FormatOpeningTag( string source, SourceElement element, string original, string eol, SourceLineFormat? options )
@@ -124,21 +117,20 @@ public static partial class SourceFormatting
                 i = MarkerEnd( source, i, XmlSyntax.CommentStart, XmlSyntax.CommentEnd ) - 1;
                 continue;
             }
-            if ( c is '\'' or '"' )
+            switch ( c )
             {
-                quote = c;
-                continue;
+                case '\'' or '"':
+                    quote = c;
+                    continue;
+                case '[':
+                    brackets ++;
+                    break;
+                case ']':
+                    brackets --;
+                    break;
+                case '>' when brackets == 0:
+                    return i + 1;
             }
-            if ( c == '[' )
-            {
-                brackets ++;
-            }
-            else if ( c == ']' )
-            {
-                brackets --;
-            }
-            else if ( c == '>' && brackets == 0 )
-                return i + 1;
         }
         throw new InvalidDataException( ErrorText.AnXMLTagIsIncomplete );
     }
@@ -159,11 +151,10 @@ public static partial class SourceFormatting
                 if ( left.Name != right.Name || left.NamespaceURI != right.NamespaceURI || left.Value != right.Value )
                     return false;
             }
-            if ( count > 0 )
-            {
-                left.MoveToElement();
-                right.MoveToElement();
-            }
+            if ( count == 0 )
+                continue;
+            left.MoveToElement();
+            right.MoveToElement();
         }
         return !ReadEvent( right );
 

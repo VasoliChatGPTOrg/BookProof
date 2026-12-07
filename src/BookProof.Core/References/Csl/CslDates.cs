@@ -17,6 +17,9 @@ internal static class CslDates
     private const int ShortYearModulus = 100;
     private const int EraYearLimit = 1000;
 
+    private static readonly string[] PrefixAttribute = [ "prefix" ];
+    private static readonly string[] SuffixAttribute = [ "suffix" ];
+
     private static readonly string[] PartOrder = [ YearPart, MonthPart, DayPart ];
 
     internal static CslResult Render( CslEvaluator evaluator, CslElement element, CslScope scope )
@@ -68,11 +71,9 @@ internal static class CslDates
     private static List<CslSegment> Point( CslEvaluator evaluator, List<CslElement> parts, string? delimiter, CslDatePoint point, CslScope scope,
         bool dropFirstPrefix, bool dropLastSuffix )
     {
-        var rendered = new List<List<CslSegment>>();
-        for ( var index = 0; index < parts.Count; index ++ )
-        {
-            rendered.Add( Part( evaluator, parts[ index ], point, scope, dropFirstPrefix && index == 0, dropLastSuffix && index == parts.Count - 1 ) );
-        }
+        var rendered = parts
+            .Select( ( part, index ) => Part( evaluator, part, point, scope, dropFirstPrefix && index == 0, dropLastSuffix && index == parts.Count - 1 ) )
+            .ToList();
         return CslOutput.Join( rendered, delimiter );
     }
 
@@ -97,10 +98,12 @@ internal static class CslDates
         }
 
         var block = parts.GetRange( differing[ 0 ], differing.Length );
-        var range = new List<CslSegment>();
-        range.AddRange( Point( evaluator, block, delimiter, start, scope, false, true ) );
-        range.Add( new( rangeDelimiter ) );
-        range.AddRange( Point( evaluator, block, delimiter, end, scope, true, false ) );
+        List<CslSegment> range =
+        [
+            .. Point( evaluator, block, delimiter, start, scope, false, true ),
+            new( rangeDelimiter ),
+            .. Point( evaluator, block, delimiter, end, scope, true, false )
+        ];
         var before = Point( evaluator, parts.GetRange( 0, differing[ 0 ] ), delimiter, start, scope, false, false );
         var after = Point( evaluator, parts.GetRange( differing[ ^ 1 ] + 1, parts.Count - differing[ ^ 1 ] - 1 ), delimiter, start, scope, false, false );
         return CslOutput.Join( [ before, range, after ], delimiter );
@@ -121,7 +124,7 @@ internal static class CslDates
             return [];
         var adjusted = part with
         {
-            Attributes = part.Attributes.RemoveRange( [ .. dropPrefix ? new[] { "prefix" } : [], .. dropSuffix ? new[] { "suffix" } : [] ] )
+            Attributes = part.Attributes.RemoveRange( [ .. dropPrefix ? PrefixAttribute : [], .. dropSuffix ? SuffixAttribute : [] ] )
         };
         return evaluator.Decorate( adjusted, CslResult.Of( [ new( text ) ] ), scope ).Segments;
     }
@@ -130,36 +133,38 @@ internal static class CslDates
     {
         var text = form == "short" ? ( Math.Abs( year ) % ShortYearModulus ).ToString( "00", CultureInfo.InvariantCulture )
             : Math.Abs( year ).ToString( CultureInfo.InvariantCulture );
-        if ( year < 0 )
+        switch ( year )
         {
-            text += evaluator.Locale.Term( "bc" );
+            case < 0:
+                text += evaluator.Locale.Term( "bc" );
+                break;
+            case > 0 and < EraYearLimit:
+                text += evaluator.Locale.Term( "ad" );
+                break;
         }
-        else if ( year is > 0 and < EraYearLimit )
-        {
-            text += evaluator.Locale.Term( "ad" );
-        }
-        if ( !evaluator.Style.RendersYearSuffix && scope is { YearSuffixPlaced: false, SortKey: null } &&
-             evaluator.YearSuffixes.TryGetValue( scope.Item.Id, out var suffix ) )
-        {
-            scope.YearSuffixPlaced = true;
-            text += suffix;
-        }
-        return text;
+        if ( evaluator.Style.RendersYearSuffix || scope is not { YearSuffixPlaced: false, SortKey: null } ||
+             !evaluator.YearSuffixes.TryGetValue( scope.Item.Id, out var suffix ) )
+            return text;
+        scope.YearSuffixPlaced = true;
+        return text + suffix;
     }
 
     private static string Month( CslEvaluator evaluator, int month, string? form )
     {
-        if ( month >= FirstSeason )
-            return evaluator.Locale.Term( "season-" + ( month - FirstSeason + 1 ).ToString( "00", CultureInfo.InvariantCulture ) ) ?? "";
-        if ( month <= 0 )
-            return "";
-        return form switch
+        return month switch
         {
-            "numeric" => month.ToString( CultureInfo.InvariantCulture ),
-            "numeric-leading-zeros" => month.ToString( "00", CultureInfo.InvariantCulture ),
-            _ => evaluator.Locale.Term( "month-" + month.ToString( "00", CultureInfo.InvariantCulture ), form == "short" ? "short" : "long" ) ?? ""
+            >= FirstSeason => evaluator.Locale.Term( "season-" + ( month - FirstSeason + 1 ).ToString( "00", CultureInfo.InvariantCulture ) ) ?? "",
+            <= 0 => "",
+            _ => MonthOfYear( evaluator, month, form )
         };
     }
+
+    private static string MonthOfYear( CslEvaluator evaluator, int month, string? form ) => form switch
+    {
+        "numeric" => month.ToString( CultureInfo.InvariantCulture ),
+        "numeric-leading-zeros" => month.ToString( "00", CultureInfo.InvariantCulture ),
+        _ => evaluator.Locale.Term( "month-" + month.ToString( "00", CultureInfo.InvariantCulture ), form == "short" ? "short" : "long" ) ?? ""
+    };
 
     private static string Day( CslEvaluator evaluator, int day, string? form )
     {

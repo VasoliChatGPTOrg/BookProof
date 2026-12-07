@@ -17,7 +17,7 @@ public enum TypographyFindingRule
 public static partial class TypographyCheck
 {
     private const char NarrowHardSpace = '\u202F';
-    private static readonly HashSet<string> SkippedElements = new( [ HtmlTags.Script, HtmlTags.Style, "pre", "code" ], StringComparer.Ordinal );
+    private static readonly HashSet<string> SkippedElements = [ with( StringComparer.Ordinal ), HtmlTags.Script, HtmlTags.Style, "pre", "code" ];
 
     [ GeneratedRegex( @"(?<=\w)'(?=\w)|""|\.\.\.| - |[ \u00A0]+(?=[,.;:!?])|(?<=\w)(?=[;:!?])|(?<=\S)  +(?=\S)" ) ]
     private static partial Regex Candidates();
@@ -83,14 +83,11 @@ public static partial class TypographyCheck
         if ( value.Length == 0 )
             return french ? ( TypographyFindingRule.MissingHardSpace, NarrowHardSpace.ToString() ) : null;
         var next = match.Index + match.Length < text.Length ? text[ match.Index + match.Length ] : '\0';
-        if ( value.All( character => character is ' ' or ' ' ) && next is ',' or '.' or ';' or ':' or '!' or '?' )
-        {
-            if ( french && next is ';' or ':' or '!' or '?' )
-                return ( TypographyFindingRule.MissingHardSpace, NarrowHardSpace.ToString() );
-            return ( TypographyFindingRule.SpaceBeforePunctuation, "" );
-        }
-
-        return value.Trim( ' ' ).Length == 0 ? ( TypographyFindingRule.DoubleSpace, " " ) : null;
+        if ( !value.All( character => character is ' ' or ' ' ) || next is not ( ',' or '.' or ';' or ':' or '!' or '?' ) )
+            return value.Trim( ' ' ).Length == 0 ? ( TypographyFindingRule.DoubleSpace, " " ) : null;
+        if ( french && next is ';' or ':' or '!' or '?' )
+            return ( TypographyFindingRule.MissingHardSpace, NarrowHardSpace.ToString() );
+        return ( TypographyFindingRule.SpaceBeforePunctuation, "" );
     }
 
     /// <summary>The quotation mark the language uses: Serbian, Croatian, German and similar „…“, French «…», otherwise “…”.</summary>

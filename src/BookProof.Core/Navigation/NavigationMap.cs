@@ -112,23 +112,16 @@ public sealed partial class NavigationMap : IDisposable
                 Comparison = ComparisonEngine.Compare( _before.Book, _after.Book, options, ct );
             }
 
-            if ( _before is not null )
-            {
-                _before.Projection = Comparison?.Before ?? TextProjection.Build( _before.Book, options, ct );
-            }
-            if ( _after is not null )
-            {
-                _after.Projection = Comparison?.After ?? TextProjection.Build( _after.Book, options, ct );
-            }
+            _before?.Projection = Comparison?.Before ?? TextProjection.Build( _before.Book, options, ct );
+            _after?.Projection = Comparison?.After ?? TextProjection.Build( _after.Book, options, ct );
 
             // Notes can inherit page markers at another projection offset.
             OriginalPages = _before?.Projection.Pages.DistinctBy( page => ( page.Key, page.Order ) ).ToImmutableArray() ?? [];
-            if ( pdf is { HasText: true } )
+            if ( pdf is not { HasText: true } )
+                return;
+            foreach ( var source in new[] { _before, _after }.OfType<Source>() )
             {
-                foreach ( var source in new[] { _before, _after }.OfType<Source>() )
-                {
-                    source.PdfAlignment = PdfTextAlignment.Build( source.Projection, pdf, options, ct );
-                }
+                source.PdfAlignment = PdfTextAlignment.Build( source.Projection, pdf, options, ct );
             }
         }
         catch
@@ -146,7 +139,7 @@ public sealed partial class NavigationMap : IDisposable
 
     public PrintedSourcePage? SourcePageAt( DocumentLocation location )
     {
-        if ( Loaded( location ) is not ( var source, var model ) )
+        if ( Loaded( location ) is not var ( source, model ) )
             return null;
         if ( location.ElementId is { } id && model.Document.All.Count( e => e.Id == id ) != 1 )
             return null;
@@ -171,7 +164,7 @@ public sealed partial class NavigationMap : IDisposable
 
     public int? ProjectionOffset( DocumentLocation location )
     {
-        if ( Loaded( location ) is not ( var source, var model ) )
+        if ( Loaded( location ) is not var ( source, model ) )
             return null;
         var target = location.ElementId is { } id ? model.Document.All.Where( e => e.Id == id ).ToArray() : [];
         if ( target.Length > 1 || location.ElementId is not null && target.Length == 0 )
@@ -179,15 +172,14 @@ public sealed partial class NavigationMap : IDisposable
         if ( target.FirstOrDefault() is { } marker && Semantics.IsPage( marker ) )
             return source.Projection.Pages.FirstOrDefault( p => p.Key == location.Path + "#" + marker.Id )?.Position;
         var element = target.FirstOrDefault() ?? ( location.BlockIndex is { } index and >= 0 && index < model.Blocks.Count ? model.Blocks[ index ] : null );
-        if ( element is null && location.SourceOffset is { } raw )
+        switch ( element )
         {
-            var semantic = model.LocationAtSource( location.Side, location.Path, raw );
-            if ( semantic.BlockIndex is null )
+            case null when location.SourceOffset is { } raw:
+                var semantic = model.LocationAtSource( location.Side, location.Path, raw );
+                return semantic.BlockIndex is null ? null : ProjectionOffset( semantic );
+            case null:
                 return null;
-            return ProjectionOffset( semantic );
         }
-        if ( element is null )
-            return null;
         var offset = Math.Clamp( location.TextOffset, 0, element.TextContent.Length );
         var text = 0;
         int? nearest = null;
@@ -231,9 +223,7 @@ public sealed partial class NavigationMap : IDisposable
     public NavigationTarget? LocationAt( BookSide side, int offset, bool approximate = false, bool preferPrevious = false )
     {
         var source = For( side );
-        if ( source is null )
-            return null;
-        return LocationAtProjection( source.Projection, side, offset, approximate, preferPrevious );
+        return source is null ? null : LocationAtProjection( source.Projection, side, offset, approximate, preferPrevious );
     }
 
     private NavigationTarget? LocationAtProjection( TextProjection projection, BookSide side, int offset, bool approximate = false, bool preferPrevious = false )
@@ -262,13 +252,9 @@ public sealed partial class NavigationMap : IDisposable
             ( segment, block, approximate ) = ( nearest, BlockOf( nearest, blocks )!, true );
             offset = nearest.Start;
         }
-        var textOffset = 0;
-        foreach ( var node in DesignDocument.TextNodes( block ) )
-        {
-            if ( node == segment.Node )
-                break;
-            textOffset += node.Data.Length;
-        }
+        var textOffset = DesignDocument.TextNodes( block )
+            .TakeWhile( node => node != segment.Node )
+            .Sum( node => node.Data.Length );
         textOffset += Math.Clamp( offset - segment.Start, 0, segment.Length );
         var index = Enumerable.Range( 0, blocks.Count ).First( i => blocks[ i ] == block );
         var id = string.IsNullOrEmpty( block.Id ) ? null : block.Id;
@@ -313,9 +299,7 @@ public sealed partial class NavigationMap : IDisposable
     public NavigationRange? RangeAt( BookSide side, int offset, int length )
     {
         var source = For( side );
-        if ( source is null )
-            return null;
-        return RangeAt( source.Projection, side, offset, length );
+        return source is null ? null : RangeAt( source.Projection, side, offset, length );
     }
 
     public NavigationRange? RangeAt( TextProjection projection, BookSide side, int offset, int length )
@@ -362,7 +346,7 @@ public sealed partial class NavigationMap : IDisposable
     }
 
     public PageMarker[] PrintedPagesOn( int physicalPage, PageMapping mapping ) =>
-        OriginalPages.Where( marker => mapping.Resolve( marker, OriginalPages ) == physicalPage ).ToArray();
+        [ .. OriginalPages.Where( marker => mapping.Resolve( marker, OriginalPages ) == physicalPage ) ];
 
     public NavigationTarget? FromPdf( int physicalPage, PageMapping mapping, BookSide target ) =>
         PrintedPagesOn( physicalPage, mapping ) is [ var marker ] ? FromPrintedPage( marker, target ) : null;

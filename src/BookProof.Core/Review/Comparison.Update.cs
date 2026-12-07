@@ -19,7 +19,7 @@ public static partial class ComparisonEngine
             prefix ++;
         }
         if ( prefix == old.Count && prefix == next.Count )
-            return Build( left, right, options, previous.TokenHunks.ToList(), 0, ct );
+            return Build( left, right, options, [ .. previous.TokenHunks ], 0, ct );
         var suffix = 0;
         while ( suffix < old.Count - prefix && suffix < next.Count - prefix && old[ old.Count - 1 - suffix ].Key == next[ next.Count - 1 - suffix ].Key )
         {
@@ -35,11 +35,10 @@ public static partial class ComparisonEngine
             if ( cut < run.AfterIndex + UniqueAnchorTokens )
                 continue;
             var baseline = run.BeforeIndex + cut - run.AfterIndex;
-            if ( Unique( left.Tokens, baseline - UniqueAnchorTokens, UniqueAnchorTokens, ct ) && Unique( next, cut - UniqueAnchorTokens, UniqueAnchorTokens, ct ) )
-            {
-                start = ( baseline, cut );
-                break;
-            }
+            if ( !Unique( left.Tokens, baseline - UniqueAnchorTokens, UniqueAnchorTokens, ct ) || !Unique( next, cut - UniqueAnchorTokens, UniqueAnchorTokens, ct ) )
+                continue;
+            start = ( baseline, cut );
+            break;
         }
         foreach ( var run in previous.Matches )
         {
@@ -47,11 +46,10 @@ public static partial class ComparisonEngine
             if ( cut + UniqueAnchorTokens > run.AfterIndex + run.Count )
                 continue;
             var baseline = run.BeforeIndex + cut - run.AfterIndex;
-            if ( Unique( left.Tokens, baseline, UniqueAnchorTokens, ct ) && Unique( next, cut + delta, UniqueAnchorTokens, ct ) )
-            {
-                end = ( baseline, cut );
-                break;
-            }
+            if ( !Unique( left.Tokens, baseline, UniqueAnchorTokens, ct ) || !Unique( next, cut + delta, UniqueAnchorTokens, ct ) )
+                continue;
+            end = ( baseline, cut );
+            break;
         }
         if ( start is not { } a || end is not { } b || a.Before > b.Before || a.After > b.After )
             return CompareProjected( left, right, options, ct );

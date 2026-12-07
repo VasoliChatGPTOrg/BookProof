@@ -13,11 +13,9 @@ public sealed record AutocorrectRule( string Language, string Source, string Rep
         .Select( line =>
         {
             var fields = line.TrimEnd( '\r' ).Split( '\t' );
-            if ( fields.Length != 3 )
-            {
-                throw new InvalidDataException( ErrorText.AutocorrectListNeedsThreeColumns );
-            }
-            return new AutocorrectRule( fields[ 0 ], fields[ 1 ], fields[ 2 ] );
+            return fields.Length != 3
+                ? throw new InvalidDataException( ErrorText.AutocorrectListNeedsThreeColumns )
+                : new AutocorrectRule( fields[ 0 ], fields[ 1 ], fields[ 2 ] );
         } ) );
 
     public static List<AutocorrectRule> Validate( IEnumerable<AutocorrectRule> rules )
