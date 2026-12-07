@@ -100,7 +100,7 @@ public static class CssPagedMedia
 /// <summary>The keywords of <c>hyphens</c> and its prefixed forms: no hyphenation, breaks only where the text marks them, or automatic.</summary>
 public static class CssHyphens
 {
-    public const string None = "none";
+    private const string None = "none";
     public const string Manual = "manual";
     public const string Auto = "auto";
 
@@ -136,7 +136,7 @@ public static class CssLengths
     private const int MaximumScale = 12;
 
     /// <summary>An absolute length in whole micrometers, the nearest one; null for a relative length or any other value.</summary>
-    public static long? ToMicrometers( string value ) => Measured( value ) is ( var number, var ( micrometers, per ) )
+    public static long? ToMicrometers( string value ) => Measured( value ) is var ( number, ( micrometers, per ) )
         ? ( long ) Math.Round( number * micrometers / per, MidpointRounding.AwayFromZero )
         : null;
 
@@ -146,7 +146,7 @@ public static class CssLengths
     /// </summary>
     public static decimal? ToExact( string value, string unit )
     {
-        if ( Measured( value ) is not ( var number, var ( micrometers, per ) ) || number.Scale > MaximumScale || !UnitSizes.TryGetValue( unit, out var target ) )
+        if ( Measured( value ) is not var ( number, ( micrometers, per ) ) || number.Scale > MaximumScale || !UnitSizes.TryGetValue( unit, out var target ) )
             return null;
         var exact = number * micrometers * target.Per;
         var divisor = per * target.Micrometers;

@@ -90,7 +90,7 @@ public sealed partial class EditingSession
         // Optional cleanup is adopted only when every captured buffer remains current.
         var current = buffered.Length == Buffers.Count && buffered.All( entry => entry.Buffer.Revision == entry.Revision );
         var committed = current ? staged.Normalized : staged.Raw;
-        ImmutableArray<SourceFileTransformation> transformations = current ? staged.Transformations : [];
+        var transformations = current ? staged.Transformations : [];
         CommitRevision( snapshot,
             committed,
             () =>
@@ -129,12 +129,11 @@ public sealed partial class EditingSession
         }
 
         RefreshCleanBuffers( transformations );
-        if ( !transformations.IsDefaultOrEmpty )
+        if ( transformations.IsDefaultOrEmpty )
+            return;
+        foreach ( var transformation in transformations )
         {
-            foreach ( var transformation in transformations )
-            {
-                transformation.MapView( Workspace.ViewFor( BookSide.Revision, transformation.Path ) );
-            }
+            transformation.MapView( Workspace.ViewFor( BookSide.Revision, transformation.Path ) );
         }
     }
 

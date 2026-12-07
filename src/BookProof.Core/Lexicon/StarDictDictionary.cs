@@ -216,7 +216,7 @@ public sealed class StarDictDictionary : ILexicalDictionary
     private byte[] ReadArticle( Article article )
     {
         if ( _inflated is not null )
-            return article.Offset + article.Length <= _inflated.Length ? _inflated.AsSpan( ( int ) article.Offset, article.Length ).ToArray() : [];
+            return article.Offset + article.Length <= _inflated.Length ? [ .. _inflated.AsSpan( ( int ) article.Offset, article.Length ) ] : [];
         using var file = File.OpenRead( _articlesPath );
         if ( article.Offset + article.Length > file.Length )
             return [];

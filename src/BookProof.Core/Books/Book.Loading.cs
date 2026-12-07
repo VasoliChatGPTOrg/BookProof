@@ -96,7 +96,7 @@ public sealed partial class Book
 
     private async Task ReadArchiveAsync( CancellationToken ct )
     {
-        using var archive = new ZipArchive( new MemoryStream( Storage( OriginalContent ), writable: false ), ZipArchiveMode.Read );
+        await using var archive = new ZipArchive( new MemoryStream( Storage( OriginalContent ), writable: false ), ZipArchiveMode.Read );
         long total = 0;
         foreach ( var entry in archive.Entries )
         {
@@ -114,7 +114,7 @@ public sealed partial class Book
                 throw new InvalidDataException( ErrorText.Format( ErrorText.DuplicateEPUBResource, key ) );
             }
 
-            await using var input = entry.Open();
+            await using var input = await entry.OpenAsync( ct );
             using var memory = new MemoryStream();
             await input.CopyToAsync( memory, ct ).ConfigureAwait( false );
             Resources[ key ] = ImmutableCollectionsMarshal.AsImmutableArray( memory.ToArray() );

@@ -183,20 +183,23 @@ public static partial class StyleInventory
         {
             foreach ( var rule in rules )
             {
-                if ( rule is ICssStyleRule style && CssRules.Parsed( style ) )
+                switch ( rule )
                 {
-                    ( var index, cursor.Value ) = CssRules.SelectorPlace( style, css, cursor.Value );
-                    yield return Rule( style, resource, offset + index, lines + CssRules.LineAt( css, index ), condition );
-                }
-                else if ( rule is ICssGroupingRule group )
-                {
-                    var own = group.CssText.Split( '{' )[ 0 ].Trim();
-                    var opened = css.IndexOf( own, cursor.Value, StringComparison.Ordinal );
-                    cursor.Value = opened < 0 ? cursor.Value : opened + own.Length;
-                    foreach ( var nested in Within( group.Rules, condition is null ? own : condition + " " + own ) )
-                    {
-                        yield return nested;
-                    }
+                    case ICssStyleRule style when CssRules.Parsed( style ):
+                        ( var index, cursor.Value ) = CssRules.SelectorPlace( style, css, cursor.Value );
+                        yield return Rule( style, resource, offset + index, lines + CssRules.LineAt( css, index ), condition );
+                        break;
+
+                    case ICssGroupingRule group:
+                        var own = group.CssText.Split( '{' )[ 0 ].Trim();
+                        var opened = css.IndexOf( own, cursor.Value, StringComparison.Ordinal );
+                        cursor.Value = opened < 0 ? cursor.Value : opened + own.Length;
+                        foreach ( var nested in Within( group.Rules, condition is null ? own : condition + " " + own ) )
+                        {
+                            yield return nested;
+                        }
+
+                        break;
                 }
             }
         }

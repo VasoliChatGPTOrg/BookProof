@@ -49,7 +49,7 @@ internal static class StylePromotion
         var active = selection is null ? null : model.SourceOffsetAtLocation( selection.Active );
         SourceSpan? range = anchor is { } first && active is { } last && first != last ? new( Math.Min( first, last ), Math.Abs( last - first ) ) : null;
         var runs = allRuns.Where( run => run.Ancestors.Any( ancestor => blockStarts.Contains( ancestor.Start ) ) &&
-            ( range is not { } span || run.Start < span.Offset + span.Length && run.End > span.Offset ) ).ToArray();
+            ( range is null || run.Start < range.Offset + range.Length && run.End > range.Offset ) ).ToArray();
         var body = model.Body ?? throw new InvalidDataException( ErrorText.SelectAnXHTMLParagraph );
         var elements = body.QuerySelectorAll( "*" ).Prepend( body ).ToArray();
         var byOffset = new Dictionary<int, IElement>();
@@ -61,7 +61,7 @@ internal static class StylePromotion
             }
         }
 
-        return new( allRuns, runs, elements, byOffset, runs.SelectMany( run => run.Ancestors ).Select( element => element.Start ).ToHashSet(), range );
+        return new( allRuns, runs, elements, byOffset, [ .. runs.SelectMany( run => run.Ancestors ).Select( element => element.Start ) ], range );
     }
 
     private static ImmutableArray<StyleUpdateProperty> OfferedProperties( DesignDocument model, SelectedContent content, DirectStylesheet layer, string path )
@@ -72,21 +72,24 @@ internal static class StylePromotion
             .Distinct( StringComparer.Ordinal )
             .Order( StringComparer.Ordinal );
         var inspections = content.Runs.Select( run => CssInspection.Inspect( model, content.ByOffset[ run.Ancestors[ ^ 1 ].Start ], path ) ).ToArray();
-        return localProperties.Select( property => new StyleUpdateProperty( property,
+        return [ .. localProperties.Select( property => new StyleUpdateProperty( property,
             [ .. inspections.Select( inspection =>
         {
             var winner = inspection.FirstOrDefault( value => value.Property == property )?.Declarations.FirstOrDefault( declaration => declaration.Applied );
             return winner is not null && winner.Origin == layer.Path ? winner.Value : null;
-        } ).Distinct( StringComparer.Ordinal ).Order( StringComparer.Ordinal ) ] ) ).ToImmutableArray();
+        } ).Distinct( StringComparer.Ordinal ).Order( StringComparer.Ordinal ) ] ) ) ];
     }
 
-    private static ImmutableArray<int> CleanupElements( DesignDocument model, SelectedContent content, DirectStylesheet layer ) => content.Elements
-        .Select( ( element, ordinal ) => ( Element: element, Ordinal: ordinal, Offset: model.CurrentSourceOffset( element ) ) )
-        .Where( item => item.Offset is { } offset && content.Starts.Contains( offset ) &&
+    private static ImmutableArray<int> CleanupElements( DesignDocument model, SelectedContent content, DirectStylesheet layer ) =>
+    [
+        .. content.Elements
+            .Select( ( element, ordinal ) => ( Element: element, Ordinal: ordinal, Offset: model.CurrentSourceOffset( element ) ) )
+            .Where( item => item.Offset is { } offset && content.Starts.Contains( offset ) &&
             layer.PropertiesFor( item.Element.ClassList.ToArray() ).Count > 0 &&
             content.AllRuns.Where( run => run.Ancestors.Any( ancestor => ancestor.Start == offset ) ).All( run => content.Runs.Contains( run ) &&
                 ( content.Range is not { } range || run.Start >= range.Offset && run.End <= range.Offset + range.Length ) ) )
-        .Select( item => item.Ordinal ).ToImmutableArray();
+            .Select( item => item.Ordinal )
+    ];
 
     internal static Task ApplyAsync( Book book, StyleUpdateInputs inputs, ImmutableSortedDictionary<string, string> changes,
         ValidationProfile profile, CancellationToken ct )
@@ -117,13 +120,17 @@ internal static class StylePromotion
             foreach ( var element in model.Body?.QuerySelectorAll( style.Selector ).ToArray() ?? [] )
             {
                 var inspection = CssInspection.Inspect( model, element, document.Path );
-                foreach ( var property in properties )
+                if ( properties.FirstOrDefault( Conflicts ) is { } conflict )
+                {
+                    throw new InvalidDataException( ErrorText.Format( ErrorText.StyleUpdateCascadeConflict, conflict, document.Path ) );
+                }
+
+                continue;
+
+                bool Conflicts( string property )
                 {
                     var winner = inspection.FirstOrDefault( value => value.Property == property )?.Declarations.FirstOrDefault( declaration => declaration.Applied );
-                    if ( winner is null || winner.Origin != direct && ( winner.Origin != stylesheet || winner.Selector != style.Selector ) )
-                    {
-                        throw new InvalidDataException( ErrorText.Format( ErrorText.StyleUpdateCascadeConflict, property, document.Path ) );
-                    }
+                    return winner is null || winner.Origin != direct && ( winner.Origin != stylesheet || winner.Selector != style.Selector );
                 }
             }
         }

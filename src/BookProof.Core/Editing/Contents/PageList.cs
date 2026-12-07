@@ -121,7 +121,7 @@ public static partial class PageList
             return error.Message;
         }
 
-        if ( book.FindDocument( target.Path ) is not { } document || !book.Documents.Any( item => item.Path == target.Path ) )
+        if ( book.FindDocument( target.Path ) is not { } document || book.Documents.All( item => item.Path != target.Path ) )
             return ErrorText.Format( ErrorText.TableOfContentsTargetIsNotInTheSpine, target.Path );
         if ( target.Fragment is not { } fragment || document.Dom.GetElementById( fragment ) is not { } element )
             return ErrorText.Format( ErrorText.TableOfContentsFragmentIsMissing, target.Fragment ?? "", target.Path );

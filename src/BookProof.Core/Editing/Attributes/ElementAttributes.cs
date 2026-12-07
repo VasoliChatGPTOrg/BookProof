@@ -28,12 +28,9 @@ public static class ElementAttributes
     public static AttributeTarget Describe( string path, string source, int anchor, int active, CancellationToken ct = default )
     {
         var element = SourceXml.At( SourceXml.Read( source, ct ), anchor, active ) ?? throw new InvalidDataException( ErrorText.PlaceTheCaretInsideAnXMLElementOrTag );
-        if ( !element.InBody )
-        {
-            throw new InvalidDataException( ErrorText.SelectABodyElementToEditItsAttributes );
-        }
-
-        return new( path, element.Start, element.Name, Written( element ) );
+        return element.InBody
+            ? new( path, element.Start, element.Name, Written( element ) )
+            : throw new InvalidDataException( ErrorText.SelectABodyElementToEditItsAttributes );
     }
 
     /// <summary>Writes <paramref name="desired"/> as the element's attributes and updates references to a renamed ID.</summary>
@@ -192,13 +189,7 @@ public static class ElementAttributes
         }
     }
 
-    private static string Rewrite( string source, IEnumerable<SourceEdit> edits )
-    {
-        foreach ( var edit in edits.OrderByDescending( edit => edit.Start ) )
-        {
-            source = source[ .. edit.Start ] + edit.Text + source[ ( edit.Start + edit.Length ) .. ];
-        }
-
-        return source;
-    }
+    private static string Rewrite( string source, IEnumerable<SourceEdit> edits ) => edits
+        .OrderByDescending( edit => edit.Start )
+        .Aggregate( source, ( text, edit ) => text[ .. edit.Start ] + edit.Text + text[ ( edit.Start + edit.Length ) .. ] );
 }

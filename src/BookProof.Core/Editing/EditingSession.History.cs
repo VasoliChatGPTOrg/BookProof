@@ -113,12 +113,12 @@ public sealed partial class EditingSession
     {
         ct.ThrowIfCancellationRequested();
         var reviewedBefore = Project.Reviewed;
-        var inverse = previous.ReviewFlags.Select( flag => new ReviewFlag( flag.Fingerprint, reviewedBefore.Contains( flag.Fingerprint ) ) ).ToImmutableArray();
-        var current = reviewedBefore;
-        foreach ( var flag in previous.ReviewFlags )
+        var inverse = previous.ReviewFlags.Select( flag => flag with
         {
-            current = flag.Reviewed ? current.Add( flag.Fingerprint ) : current.Remove( flag.Fingerprint );
-        }
+            Reviewed = reviewedBefore.Contains( flag.Fingerprint )
+        } ).ToImmutableArray();
+        var current = previous.ReviewFlags.Aggregate( reviewedBefore,
+            ( reviewed, flag ) => flag.Reviewed ? reviewed.Add( flag.Fingerprint ) : reviewed.Remove( flag.Fingerprint ) );
 
         var version = ChangeVersion;
         var revision = BookRevision.Capture( after );

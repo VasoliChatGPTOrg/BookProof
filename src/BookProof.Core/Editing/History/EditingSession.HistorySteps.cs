@@ -32,18 +32,24 @@ public sealed partial class EditingSession
     {
         ct.ThrowIfCancellationRequested();
         var step = DescribeHistory( active, redo );
-        if ( step.Scope == HistoryScope.PendingDrafts )
+        switch ( step.Scope )
         {
-            throw new BookOperationRefusedException( DraftPolicy.HistoryBlocked( Buffers )! );
+            case HistoryScope.PendingDrafts:
+                throw new BookOperationRefusedException( DraftPolicy.HistoryBlocked( Buffers )! );
+
+            case HistoryScope.Draft when active is not null:
+                RestoreDraft( active, redo );
+                break;
+
+            case HistoryScope.Revision:
+                await RestoreAsync( redo, ct );
+                break;
+
+            case HistoryScope.None:
+            case HistoryScope.Draft:
+                break;
         }
-        if ( step.Scope == HistoryScope.Draft && active is not null )
-        {
-            RestoreDraft( active, redo );
-        }
-        else if ( step.Scope == HistoryScope.Revision )
-        {
-            await RestoreAsync( redo, ct );
-        }
+
         return step;
     }
 }

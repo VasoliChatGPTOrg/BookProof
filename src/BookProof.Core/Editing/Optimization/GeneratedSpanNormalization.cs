@@ -45,9 +45,8 @@ internal static class GeneratedSpanNormalization
         }
         var changes = new List<SourceCleanupChange>();
         var removed = new HashSet<int>();
-        foreach ( var element in unwrap )
+        foreach ( var written in unwrap.Select( element => byElement[ element ] ) )
         {
-            var written = byElement[ element ];
             removed.Add( written.Start );
             if ( written.Empty )
             {

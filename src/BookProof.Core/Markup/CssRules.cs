@@ -34,7 +34,7 @@ internal static class CssRules
     /// AngleSharp.Css keeps a rule whose selector it could not parse, without a selector or selector text, although its
     /// annotations declare both present. Such a rule matches nothing.
     /// </summary>
-    internal static bool Parsed( ICssStyleRule rule ) => rule is { Selector: { }, SelectorText.Length: > 0 };
+    internal static bool Parsed( ICssStyleRule rule ) => rule is { SelectorText.Length: > 0 };
 
     /// <summary>
     /// The parsed top-level style rules of a stylesheet in order, each with the offset of its selector in the stylesheet's

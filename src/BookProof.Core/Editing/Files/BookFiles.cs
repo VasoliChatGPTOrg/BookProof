@@ -20,10 +20,10 @@ public static partial class BookFiles
     [ GeneratedRegex( @"^[\p{L}\p{N}_-][\p{L}\p{N}._-]*$" ) ]
     private static partial Regex FileName();
 
-    [ GeneratedRegex( @"url\(\s*(?<quote>['""]?)(?<value>[^'""\)]+)\k<quote>\s*\)" ) ]
+    [ GeneratedRegex( """url\(\s*(?<quote>['"]?)(?<value>[^'"\)]+)\k<quote>\s*\)""" ) ]
     private static partial Regex CssUrl();
 
-    [ GeneratedRegex( @"@import\s+(?<quote>['""])(?<value>[^'""]+)\k<quote>" ) ]
+    [ GeneratedRegex( """@import\s+(?<quote>['"])(?<value>[^'"]+)\k<quote>""" ) ]
     private static partial Regex CssImport();
 
 
@@ -44,7 +44,7 @@ public static partial class BookFiles
 
         var path = NewPath( book, Folder( after ?? book.PackagePath! ), name );
         title = title.Trim().Length > 0 ? title.Trim() : throw new InvalidDataException( ErrorText.EnterADocumentTitle );
-        IEnumerable<string> stylesheets = after is null ? [] : References( book, after ).Where( reference => !reference.Css && IsStylesheet( book, reference.Target ) ).Select( reference => reference.Target ).Distinct();
+        var stylesheets = after is null ? [] : References( book, after ).Where( reference => !reference.Css && IsStylesheet( book, reference.Target ) ).Select( reference => reference.Target ).Distinct();
         var links = string.Concat( stylesheets.Select( stylesheet => $"<link rel=\"{StylesheetRelation}\" type=\"{EpubFormat.Css}\" href=\"{SecurityElement.Escape( Link( path, stylesheet ) )}\"/>" ) );
         var language = book.Metadata.FirstOrDefault( item => item.Name == EpubElements.Language )?.Value is { Length: > 0 } tag ? $" xml:lang=\"{SecurityElement.Escape( tag )}\" lang=\"{SecurityElement.Escape( tag )}\"" : "";
         var heading = SecurityElement.Escape( title );
@@ -121,12 +121,10 @@ public static partial class BookFiles
         book.Resources.Add( target, [ .. Encoding.UTF8.GetBytes( RepointHalf( paths, second, target, path, target, moved, kept ) ) ] );
         foreach ( var group in others.Where( reference => FragmentId( reference.Suffix ) is { } id && moved.Contains( id ) ).GroupBy( reference => reference.From ) )
         {
-            var text = book.GetResourceSource( group.Key );
-            foreach ( var reference in group.OrderByDescending( reference => reference.Start ) )
-            {
-                text = text[ .. reference.Start ] + SecurityElement.Escape( Link( reference.From, target ) + reference.Suffix ) + text[ ( reference.Start + reference.Length ) .. ];
-            }
-
+            var text = group
+                .OrderByDescending( reference => reference.Start )
+                .Aggregate( book.GetResourceSource( group.Key ),
+                    ( current, reference ) => current[ .. reference.Start ] + SecurityElement.Escape( Link( reference.From, target ) + reference.Suffix ) + current[ ( reference.Start + reference.Length ) .. ] );
             book.Resources[ group.Key ] = [ .. Encoding.UTF8.GetBytes( text ) ];
         }
 
@@ -156,12 +154,9 @@ public static partial class BookFiles
             }
         }
 
-        foreach ( var edit in edits.OrderByDescending( edit => edit.Start ) )
-        {
-            source = source[ .. edit.Start ] + SecurityElement.Escape( edit.Value ) + source[ ( edit.Start + edit.Length ) .. ];
-        }
-
-        return source;
+        return edits
+            .OrderByDescending( edit => edit.Start )
+            .Aggregate( source, ( text, edit ) => text[ .. edit.Start ] + SecurityElement.Escape( edit.Value ) + text[ ( edit.Start + edit.Length ) .. ] );
     }
 
     /// <summary>The split offset for a caret between top-level body blocks, or at the start or end of one; refuses anything else.</summary>

@@ -52,17 +52,16 @@ public sealed partial class EditingSession
             .Where( target => !Project.Reviewed.Contains( target.Change.Fingerprint ) )
             .Select( target => new ReviewFlag( target.Change.Fingerprint, false ) )
             .ToImmutableArray();
-        if ( flags.Length > 0 )
+        ReviewBatchResult result = new( flags.Length, preview.Targets.Length - flags.Length );
+        if ( flags.Length == 0 )
+            return result;
+        _history.Push( context.Checkpoint with
         {
-            _history.Push( context.Checkpoint with
-            {
-                ReviewFlags = flags
-            } );
-            Project.ReplaceReviewed( Project.Reviewed.Union( flags.Select( flag => flag.Fingerprint ) ) );
-            Touch();
-        }
-
-        return new( flags.Length, preview.Targets.Length - flags.Length );
+            ReviewFlags = flags
+        } );
+        Project.ReplaceReviewed( Project.Reviewed.Union( flags.Select( flag => flag.Fingerprint ) ) );
+        Touch();
+        return result;
     }
 
     private static async Task ValidateReviewBatchAsync( ReviewBooksSnapshot inputs, ReviewBatchPreview preview, CancellationToken ct )

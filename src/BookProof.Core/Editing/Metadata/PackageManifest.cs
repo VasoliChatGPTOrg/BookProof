@@ -34,7 +34,7 @@ public static class PackageManifest
     public static ImmutableArray<ManifestRow> Rows( IReadOnlyList<ManifestItem> items )
     {
         var repeated = RepeatedKeys.Of( items, item => item.Id );
-        var navigation = items.Count( item => HasNavigation( item ) );
+        var navigation = items.Count( HasNavigation );
         return [ .. items.Select( item => new ManifestRow( item, Problem( item, repeated, navigation ) ) ) ];
     }
 
@@ -129,24 +129,26 @@ public static class PackageManifest
     private static ManifestItem Item( Book book, XElement element )
     {
         var href = ( string? ) element.Attribute( MarkupAttributes.Href ) ?? "";
-        string? path = null;
-        if ( href.Length > 0 && !Book.IsRemote( href ) )
-        {
-            try
-            {
-                path = Book.ResolvePath( book.PackagePath!, href );
-            }
-            catch ( InvalidDataException )
-            {
-                path = null;
-            }
-        }
-
         return new( ( string? ) element.Attribute( MarkupAttributes.Id ) ?? "",
             href,
-            path,
+            ResolvedPath( book, href ),
             ( string? ) element.Attribute( MarkupAttributes.MediaType ) ?? "",
             ( string? ) element.Attribute( MarkupAttributes.Properties ) ?? "" );
+    }
+
+    /// <summary>The book path a local manifest reference names, or null for an empty, remote or unresolvable one.</summary>
+    private static string? ResolvedPath( Book book, string href )
+    {
+        if ( href.Length == 0 || Book.IsRemote( href ) )
+            return null;
+        try
+        {
+            return Book.ResolvePath( book.PackagePath!, href );
+        }
+        catch ( InvalidDataException )
+        {
+            return null;
+        }
     }
 
     private static XElement[] Items( XDocument package ) => [ .. EpubFormat.PackageChildren( package, EpubElements.Manifest ) ];

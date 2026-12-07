@@ -78,7 +78,7 @@ public sealed partial class SourceBuffer
             _historyBytes -= _history[ i ].Bytes;
             _history.RemoveAt( i );
         }
-        var edit = Difference( before, Draft, beforeXhtml, _requireXhtml, beforePreview, Error is null ? null : ValidPreview );
+        var edit = Difference( before, Draft, beforeXhtml, RequiresXhtml, beforePreview, Error is null ? null : ValidPreview );
         _history.Add( edit );
         _historyBytes += edit.Bytes;
         _historyPosition ++;
@@ -116,7 +116,7 @@ public sealed partial class SourceBuffer
         }
 
         Draft = Draft.Remove( edit.Offset, expected.Length ).Insert( edit.Offset, replacement );
-        _requireXhtml = redo ? edit.AfterXhtml : edit.BeforeXhtml;
+        RequiresXhtml = redo ? edit.AfterXhtml : edit.BeforeXhtml;
         if ( ( redo ? edit.AfterPreview : edit.BeforePreview ) is { } preview )
         {
             ValidPreview = preview;
@@ -134,7 +134,7 @@ public sealed partial class SourceBuffer
         ClearDraftHistory();
         if ( Draft != source )
         {
-            RecordDraftEdit( source, _requireXhtml, null );
+            RecordDraftEdit( source, RequiresXhtml, null );
         }
     }
 }
@@ -147,11 +147,6 @@ public sealed partial class EditingSession
 
     private bool RestoreDraft( SourceBuffer buffer, bool redo )
     {
-        if ( !Buffers.Contains( buffer ) )
-        {
-            throw new InvalidOperationException( ErrorText.BufferBelongsToAnotherSession );
-        }
-
-        return buffer.RestoreDraftHistory( redo );
+        return Buffers.Contains( buffer ) ? buffer.RestoreDraftHistory( redo ) : throw new InvalidOperationException( ErrorText.BufferBelongsToAnotherSession );
     }
 }

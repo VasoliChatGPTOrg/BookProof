@@ -133,7 +133,7 @@ public static class LexicalLookup
     }
 
     /// <summary>The dictionaries nearest to <paramref name="language"/>: those of its primary language, else those without a language.</summary>
-    public static ImmutableArray<ILexicalDictionary> Nearest( IEnumerable<ILexicalDictionary> dictionaries, string? language )
+    private static ImmutableArray<ILexicalDictionary> Nearest( IEnumerable<ILexicalDictionary> dictionaries, string? language )
     {
         var all = dictionaries.ToImmutableArray();
         if ( Primary( language ) is not { } primary )

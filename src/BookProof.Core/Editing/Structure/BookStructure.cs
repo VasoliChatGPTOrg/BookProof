@@ -25,7 +25,7 @@ public sealed record BookStructure( ImmutableArray<StructureNode> Contents, Immu
     private static readonly ImmutableHashSet<string> ContainerFiles = [ "mimetype" ];
     private const string ContainerFolder = "META-INF/";
 
-    public static BookStructure Empty { get; } = new( [], [], [] );
+    private static BookStructure Empty { get; } = new( [], [], [] );
 
     public IEnumerable<StructureNode> Nodes => Contents.Concat( Spine ).Concat( Manifest );
 

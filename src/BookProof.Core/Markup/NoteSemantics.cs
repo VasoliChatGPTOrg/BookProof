@@ -12,10 +12,10 @@ public static class NoteSemantics
     public const string ReferenceRole = "doc-noteref";
     public const string BacklinkRole = "doc-backlink";
     public const string BacklinkLabel = "↩";
-    public const string FootnoteCollection = "footnotes";
-    public const string EndnoteCollection = "endnotes";
-    public const string RearnoteCollection = "rearnotes";
-    public const string EndnoteCollectionRole = "doc-endnotes";
+    private const string FootnoteCollection = "footnotes";
+    private const string EndnoteCollection = "endnotes";
+    private const string RearnoteCollection = "rearnotes";
+    private const string EndnoteCollectionRole = "doc-endnotes";
 
     public static bool HasType( string? types, string type ) => ( types ?? "" ).Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries ).Contains( type, StringComparer.Ordinal );
 

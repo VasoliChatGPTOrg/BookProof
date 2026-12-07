@@ -90,12 +90,7 @@ public static class LanguageTag
             ReadVariants();
             ReadExtensions();
             ReadPrivateUse();
-            if ( _index != parts.Length )
-            {
-                throw Invalid();
-            }
-
-            return string.Join( '-', _canonical );
+            return _index == parts.Length ? string.Join( '-', _canonical ) : throw Invalid();
         }
 
         private void ReadLanguage()

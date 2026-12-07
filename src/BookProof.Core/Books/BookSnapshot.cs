@@ -10,32 +10,27 @@ namespace Vipl.BookProof.Core;
 /// </summary>
 public sealed class BookSnapshot
 {
-    private readonly string _name, _main;
-    private readonly ImmutableArray<string> _spine;
-    private readonly string? _sourcePath, _navigation;
+    private readonly string _main;
+    private readonly string? _sourcePath;
     private readonly bool _epub;
     private readonly ImmutableArray<byte> _original;
     private readonly ImmutableDictionary<string, ImmutableArray<byte>> _resources;
-    private readonly ImmutableArray<MetadataItem> _metadata;
     private readonly string[] _warnings;
     private readonly ClassReferenceIndex.Snapshot? _classReferences;
 
     internal IEnumerable<ImmutableArray<byte>> Assets => _resources.Values;
 
     /// <summary>The book's name, normally its file name.</summary>
-    public string Name => _name;
-
-    /// <summary>Whether the book is an EPUB; otherwise it is a single standalone document.</summary>
-    public bool IsEpub => _epub;
+    public string Name { get; }
 
     /// <summary>The paths of the content documents in reading order: the spine of an EPUB, or the one standalone document.</summary>
-    public ImmutableArray<string> ReadingOrder => _spine;
+    public ImmutableArray<string> ReadingOrder { get; }
 
     /// <summary>The book path of the EPUB navigation document, or null for a book without one.</summary>
-    public string? NavigationPath => _navigation;
+    public string? NavigationPath { get; }
 
     /// <summary>The package metadata of the revision.</summary>
-    public ImmutableArray<MetadataItem> Metadata => _metadata;
+    public ImmutableArray<MetadataItem> Metadata { get; }
 
     /// <summary>The bytes of the resource at the book path, as the revision holds it.</summary>
     public bool TryGetResource( string path, out ImmutableArray<byte> bytes ) => _resources.TryGetValue( path, out bytes );
@@ -46,16 +41,16 @@ public sealed class BookSnapshot
 
     private BookSnapshot( Book book, ImmutableDictionary<string, ImmutableArray<byte>> resources, CancellationToken ct )
     {
-        _name = book.Name;
+        Name = book.Name;
         _sourcePath = book.SourcePath;
         _epub = book.IsEpub;
         _original = book.OriginalContent;
         _main = book.IsEpub ? "" : book.Documents[ 0 ].Path;
-        _spine = [ .. book.Documents.Select( document => document.Path ) ];
+        ReadingOrder = [ .. book.Documents.Select( document => document.Path ) ];
         _resources = resources;
-        _metadata = book.Metadata;
-        _navigation = TableOfContents.NavigationPath( book );
-        _warnings = book.ImportWarnings.ToArray();
+        Metadata = book.Metadata;
+        NavigationPath = TableOfContents.NavigationPath( book );
+        _warnings = [ .. book.ImportWarnings ];
         _classReferences = book.CaptureClassReferences( resources, ct );
     }
 
@@ -69,12 +64,12 @@ public sealed class BookSnapshot
     {
         ct.ThrowIfCancellationRequested();
         if ( !_epub )
-            return _resources[ _main ].ToArray();
-        using var memory = new MemoryStream();
+            return [ .. _resources[ _main ] ];
+        await using var memory = new MemoryStream();
         using ( var archive = new ZipArchive( memory, ZipArchiveMode.Create, true ) )
         {
             var mime = archive.CreateEntry( EpubFormat.MimetypePath, CompressionLevel.NoCompression );
-            await using ( var stream = mime.Open() )
+            await using ( var stream = await mime.OpenAsync( ct ) )
             {
                 await stream.WriteAsync( Encoding.ASCII.GetBytes( EpubFormat.MimeType ), ct );
             }
@@ -84,7 +79,7 @@ public sealed class BookSnapshot
                 if ( path == EpubFormat.MimetypePath )
                     continue;
                 var entry = archive.CreateEntry( path, CompressionLevel.Optimal );
-                await using var stream = entry.Open();
+                await using var stream = await entry.OpenAsync( ct );
                 await stream.WriteAsync( bytes.AsMemory(), ct );
             }
         }
@@ -98,10 +93,10 @@ public sealed class BookSnapshot
     /// <param name="ct">Cancels the restore.</param>
     internal async Task<Book> RestoreAsync( bool preserveMetadata, CancellationToken ct )
     {
-        var book = await Book.RestoreSnapshotAsync( _name, _sourcePath, _epub, _main, _original, _resources, ct ).ConfigureAwait( false );
+        var book = await Book.RestoreSnapshotAsync( Name, _sourcePath, _epub, _main, _original, _resources, ct ).ConfigureAwait( false );
         if ( preserveMetadata )
         {
-            book.ReplaceMetadata( _metadata );
+            book.ReplaceMetadata( Metadata );
         }
         book.RestoreImportWarnings( _warnings );
         book.RestoreClassReferences( _classReferences );

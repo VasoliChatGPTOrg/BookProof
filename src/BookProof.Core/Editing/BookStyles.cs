@@ -123,12 +123,11 @@ public static partial class BookStyles
             var style = new NamedStyle( ClassStyleIdPrefix + token, token, tag, token, [] );
             foreach ( var selector in new[] { "." + NamedStyle.CssIdentifier( token ), style.Selector }.Distinct() )
             {
-                if ( rules.TryGetValue( selector, out var properties ) )
+                if ( !rules.TryGetValue( selector, out var properties ) )
+                    continue;
+                foreach ( var pair in properties )
                 {
-                    foreach ( var pair in properties )
-                    {
-                        style.Properties[ pair.Key ] = pair.Value;
-                    }
+                    style.Properties[ pair.Key ] = pair.Value;
                 }
             }
 
@@ -359,7 +358,7 @@ public static partial class BookStyles
         {
             throw new BookOperationRefusedException( ErrorText.OnlyUnusedUserStylesCanBeDeleted );
         }
-        var references = book.ClassReferences( default );
+        var references = book.ClassReferences( CancellationToken.None );
         if ( !references.UncertainResources.IsEmpty )
         {
             throw new BookOperationRefusedException( ErrorText.StyleUsageCannotBeVerified );
@@ -412,7 +411,7 @@ public static partial class BookStyles
     /// </summary>
     public static UnusedStyles FindUnused( Book book )
     {
-        var references = book.ClassReferences( default );
+        var references = book.ClassReferences( CancellationToken.None );
         var unused = ReadManaged( book ).Styles
             .Where( style => IsUserStyle( style ) && !CharacterStyles.Owns( style ) && !references.Counts.ContainsKey( style.ClassName ) )
             .Select( Copy );
@@ -580,7 +579,7 @@ public static partial class BookStyles
             {
                 throw new InvalidDataException( ErrorText.Format( ErrorText.TheNamedStylesCatalogIsDamaged, path ), ex );
             }
-            styles = styles.Select( Validate ).OrderBy( s => s.Id, StringComparer.Ordinal ).ToList();
+            styles = [ .. styles.Select( Validate ).OrderBy( s => s.Id, StringComparer.Ordinal ) ];
             if ( styles.Select( s => s.Id ).Distinct().Count() != styles.Count || styles.Select( s => s.ClassName ).Distinct().Count() != styles.Count || requireUnchanged && css != Serialize( styles, legacy ) )
             {
                 throw new InvalidDataException( ErrorText.Format( ErrorText.TheGeneratedNamedStylesheetWasChangedOutsideTheStyle, path ) );

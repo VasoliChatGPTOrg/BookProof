@@ -90,11 +90,13 @@ internal static class GeneratedStyleNormalization
         {
             stages.Add( stage );
             summary = summary.Add( counts );
-            generated = generated
-                .Where( start => !stage.Changes.Any( change => change.After.Length == 0
-                && change.Start <= start && start < change.Start + change.Length ) )
-                .Select( stage.MapOffset )
-                .ToHashSet();
+            generated =
+            [
+                .. generated
+                    .Where( start => !stage.Changes.Any( change => change.After.Length == 0
+                    && change.Start <= start && start < change.Start + change.Length ) )
+                    .Select( stage.MapOffset )
+            ];
         }
     }
 

@@ -276,17 +276,20 @@ public static partial class TableOfContents
         {
             // A level that an existing table already skipped is written one level deeper, so the list stays well formed.
             var depth = Math.Clamp( entry.Depth, 0, current + 1 );
-            if ( current >= 0 && depth > current )
+            switch ( current )
             {
-                markup.Append( Line( current ) ).Append( IndentUnit ).Append( '<' ).Append( HtmlTags.OrderedList ).Append( '>' );
-            }
-            else if ( current >= 0 )
-            {
-                markup.Append( "</" ).Append( HtmlTags.ListItem ).Append( '>' );
-                for ( ; current > depth; current -- )
-                {
-                    markup.Append( "</" ).Append( HtmlTags.OrderedList ).Append( "></" ).Append( HtmlTags.ListItem ).Append( '>' );
-                }
+                case >= 0 when depth > current:
+                    markup.Append( Line( current ) ).Append( IndentUnit ).Append( '<' ).Append( HtmlTags.OrderedList ).Append( '>' );
+                    break;
+
+                case >= 0:
+                    markup.Append( "</" ).Append( HtmlTags.ListItem ).Append( '>' );
+                    for ( ; current > depth; current -- )
+                    {
+                        markup.Append( "</" ).Append( HtmlTags.OrderedList ).Append( "></" ).Append( HtmlTags.ListItem ).Append( '>' );
+                    }
+
+                    break;
             }
 
             markup.Append( Line( depth ) ).Append( ItemMarkup( source, entry, entry.Origin is { } origin && origin < original.Length ? original[ origin ] : null ) );
@@ -296,10 +299,11 @@ public static partial class TableOfContents
         if ( current >= 0 )
         {
             markup.Append( "</" ).Append( HtmlTags.ListItem ).Append( '>' );
-            for ( ; current > 0; current -- )
-            {
-                markup.Append( "</" ).Append( HtmlTags.OrderedList ).Append( "></" ).Append( HtmlTags.ListItem ).Append( '>' );
-            }
+        }
+
+        for ( ; current > 0; current -- )
+        {
+            markup.Append( "</" ).Append( HtmlTags.OrderedList ).Append( "></" ).Append( HtmlTags.ListItem ).Append( '>' );
         }
 
         return markup.Append( '\n' ).Append( indent ).ToString();

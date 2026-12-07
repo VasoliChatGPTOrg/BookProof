@@ -138,7 +138,7 @@ internal sealed partial class DirectStylesheet( string path, DirectStyleCatalog 
         var result = new List<string>();
         foreach ( var token in classes )
         {
-            IReadOnlyDictionary<string, string>? properties = _byClass.TryGetValue( token, out var owned ) ? owned.Properties : legacy?.GetValueOrDefault( token );
+            var properties = _byClass.TryGetValue( token, out var owned ) ? owned.Properties : legacy?.GetValueOrDefault( token );
             if ( properties is null || !properties.Keys.Any( removed.Contains ) )
             {
                 result.Add( token );
@@ -163,7 +163,7 @@ internal sealed partial class DirectStylesheet( string path, DirectStyleCatalog 
     {
         try
         {
-            var catalog = Read( book, false, default )?.Catalog;
+            var catalog = Read( book, false, CancellationToken.None )?.Catalog;
             return catalog is null ? [] : catalog.Styles.Select( style => style.ClassName ).Append( catalog.ScopeClass ).ToImmutableHashSet( StringComparer.Ordinal );
         }
         catch ( InvalidDataException )
@@ -177,7 +177,7 @@ internal sealed partial class DirectStylesheet( string path, DirectStyleCatalog 
     {
         try
         {
-            var catalog = Read( book, true, default )?.Catalog;
+            var catalog = Read( book, true, CancellationToken.None )?.Catalog;
             if ( catalog is null )
                 return [];
             var classes = catalog.Styles.Where( style => style.Properties.Keys.All( profile.AllowedCssProperties.Contains ) )

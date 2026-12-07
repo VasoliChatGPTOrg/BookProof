@@ -213,20 +213,23 @@ public sealed partial class Book
         var parts = new List<string>();
         foreach ( var part in path.Split( '/' ) )
         {
-            if ( part is "" or "." )
-                continue;
-            if ( part == ".." )
+            switch ( part )
             {
-                if ( parts.Count == 0 )
-                {
-                    throw new InvalidDataException( ErrorText.ResourcePathEscapesTheBook );
-                }
+                case "" or ".":
+                    continue;
 
-                parts.RemoveAt( parts.Count - 1 );
-            }
-            else
-            {
-                parts.Add( part );
+                case "..":
+                    if ( parts.Count == 0 )
+                    {
+                        throw new InvalidDataException( ErrorText.ResourcePathEscapesTheBook );
+                    }
+
+                    parts.RemoveAt( parts.Count - 1 );
+                    break;
+
+                default:
+                    parts.Add( part );
+                    break;
             }
         }
         return string.Join( '/', parts );

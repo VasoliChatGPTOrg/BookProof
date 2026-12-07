@@ -60,9 +60,7 @@ public static class FigureList
         var body = elements.FirstOrDefault( element => element is { Local: HtmlTags.Body, Namespace: XmlNamespaces.Xhtml } )
             ?? throw new InvalidDataException( ErrorText.PlaceTheCaretInsideAnXHTMLElementOrSelect );
         var caret = Math.Max( anchor, active );
-        var block = elements
-            .Where( element => element.InBody && element.Depth == body.Depth + 1 && element.Start <= caret && element.End >= caret )
-            .LastOrDefault();
+        var block = elements.LastOrDefault( element => element.InBody && element.Depth == body.Depth + 1 && element.Start <= caret && element.End >= caret );
         var at = block?.End ?? body.CloseStart;
         var inserted = SourceText.ApplyEdits( source, [ ( at, 0, markup ) ], ct );
         return new( inserted, at, at + markup.Length );

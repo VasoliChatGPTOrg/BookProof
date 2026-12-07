@@ -7,9 +7,9 @@ namespace Vipl.BookProof.Core;
 public static class OnlineLexicalLookup
 {
     /// <summary>The edition used when the word has no language or its language tag is not a plain primary subtag.</summary>
-    public const string DefaultEdition = "en";
+    private const string DefaultEdition = "en";
 
-    public const string Host = "wiktionary.org";
+    private const string Host = "wiktionary.org";
 
     private const int ShortestSubtag = 2, LongestSubtag = 3;
 

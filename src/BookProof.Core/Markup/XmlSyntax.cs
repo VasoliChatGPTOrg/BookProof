@@ -17,7 +17,7 @@ internal static partial class XmlSyntax
 
     internal static string NormalizeEncoding( string source ) => XmlEncodingValue().Replace( source, "${1}utf-8" );
 
-    [ GeneratedRegex( @"(<\?xml\b[^>]*\bencoding\s*=\s*['""])[^'""]+", RegexOptions.IgnoreCase ) ]
+    [ GeneratedRegex( """(<\?xml\b[^>]*\bencoding\s*=\s*['"])[^'"]+""", RegexOptions.IgnoreCase ) ]
     private static partial Regex XmlEncodingValue();
 
     internal static string EscapeText( string value ) => value
