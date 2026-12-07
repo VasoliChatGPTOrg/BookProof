@@ -73,6 +73,8 @@ public sealed partial class StudioWindow
             case PrintOutputCommand.Report:
                 await SavePrintReportAsync( null );
                 break;
+            default:
+                throw new System.Diagnostics.UnreachableException();
         }
     }
 
