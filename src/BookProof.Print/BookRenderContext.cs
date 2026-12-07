@@ -60,7 +60,7 @@ internal sealed class BookRenderContext : PdfRenderContext
     internal static Uri ResourceUri( string path ) => new( BookBase, string.Join( '/', path.Split( '/' ).Select( Uri.EscapeDataString ) ) );
 
     /// <summary>The book path a resource address names, or null for an address outside the book.</summary>
-    internal static string? BookPath( Uri uri ) => uri.IsAbsoluteUri && BookBase.IsBaseOf( uri ) ? Uri.UnescapeDataString( uri.AbsolutePath.TrimStart( '/' ) ) : null;
+    private static string? BookPath( Uri uri ) => uri.IsAbsoluteUri && BookBase.IsBaseOf( uri ) ? Uri.UnescapeDataString( uri.AbsolutePath.TrimStart( '/' ) ) : null;
 
     /// <summary>An address as a person reads it: the book path of a resource of the book, otherwise the address itself.</summary>
     internal static string Describe( string address ) => Uri.TryCreate( address, UriKind.Absolute, out var uri ) && BookPath( uri ) is { } path ? path : address;
@@ -86,7 +86,7 @@ internal sealed class BookRenderContext : PdfRenderContext
         {
             [ ContentTypeHeader ] = [ mediaType ]
         };
-        return ValueTask.FromResult<RNetworkResponse?>( new( new MemoryStream( bytes.ToArray(), false ), headers ) );
+        return ValueTask.FromResult<RNetworkResponse?>( new( new MemoryStream( [ .. bytes ], false ), headers ) );
     }
 
     protected override Font? CreateSystemFallbackFontForCodepointInt( double size, PaintFontStyle style, double weight, double stretch, double? obliqueSkewSinus, Rune codepoint,

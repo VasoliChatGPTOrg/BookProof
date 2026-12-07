@@ -5,7 +5,7 @@ public sealed partial class WorkspaceState
     public IReadOnlyList<string> OpenDocumentPathsFor( BookSide side, Book book )
     {
         var html = book.AllDocuments.Select( document => document.Path ).ToHashSet( StringComparer.Ordinal );
-        var paths = ( OpenDocuments.GetValueOrDefault( side ) ?? book.Documents.Select( document => document.Path ).ToList() )
+        var paths = ( OpenDocuments.GetValueOrDefault( side ) ?? [ .. book.Documents.Select( document => document.Path ) ] )
             .Where( Available )
             .Distinct( StringComparer.Ordinal )
             .ToList();
@@ -128,14 +128,14 @@ public sealed partial class WorkspaceState
         var path = side == ActiveSide && Available( ActivePath ) ? ActivePath :
             ActiveResources.TryGetValue( side, out var saved ) && Available( saved ) ? saved :
             OpenDocuments.GetValueOrDefault( side )?.FirstOrDefault( Available ) ?? ( Available( ActivePath ) ? ActivePath : book.Documents is [ var first, .. ] ? first.Path : null );
-        if ( path is not null )
+        if ( path is null )
+            return null;
+        ActiveResources[ side ] = path;
+        if ( side == ActiveSide )
         {
-            ActiveResources[ side ] = path;
-            if ( side == ActiveSide )
-            {
-                ActivePath = path;
-            }
+            ActivePath = path;
         }
+
         return path;
         bool Available( string? candidate ) => Scope == BookViewScope.EntireEpub ? book.FindDocument( candidate ) is not null : IsTextResource( book, candidate );
     }

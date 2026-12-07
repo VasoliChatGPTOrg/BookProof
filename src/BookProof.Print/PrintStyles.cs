@@ -41,7 +41,7 @@ internal sealed class PrintStyles( PrintStylePolicy policy, PrintExtraCss printO
     internal string PrintOnlyCss => printOnly.Css;
 
     /// <summary>Whether a stylesheet of the book is read differently from how the book holds it.</summary>
-    internal bool ChangesStylesheets => policy.ChangesDeclarations;
+    private bool ChangesStylesheets => policy.ChangesDeclarations;
 
     /// <summary>Drops or filters the style attributes of a document the flow is built from.</summary>
     internal void ApplyToStyleAttributes( IDocument document, string path )

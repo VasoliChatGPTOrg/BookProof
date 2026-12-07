@@ -1,4 +1,5 @@
 using System.Collections.Frozen;
+using System.Diagnostics;
 using System.Globalization;
 using System.Text;
 using System.Text.Json;
@@ -51,7 +52,7 @@ public sealed record PrintProfileFinding( PrintProfileFindingKind Kind, string N
 public static class PrintProfileFile
 {
     public const string FormatName = "bookproof-print-profile";
-    public const int CurrentVersion = 1;
+    private const int CurrentVersion = 1;
     public const string FileExtension = ".bpprint";
 
     /// <summary>The largest file read; a profile with long stylesheets and many rules stays well below it.</summary>
@@ -302,9 +303,11 @@ public static class PrintProfileFile
                 writer.WritePropertyName( key );
                 writer.WriteRawValue( value.Number.ToString( CultureInfo.InvariantCulture ) );
                 break;
-            default:
+            case PrintValueKind.Text:
                 writer.WriteString( key, value.Text );
                 break;
+            default:
+                throw new UnreachableException();
         }
     }
 

@@ -46,7 +46,7 @@ public sealed record PrintFontStyle( string Css, PrintFontScale? Scale, Immutabl
     ];
 
     /// <summary>The Unicode ligature characters and the letters each stands for.</summary>
-    public static ImmutableArray<( char Ligature, string Letters )> UnicodeLigatures { get; } =
+    private static ImmutableArray<( char Ligature, string Letters )> UnicodeLigatures { get; } =
         [ ( 'ﬀ', "ff" ),
             ( 'ﬁ', "fi" ),
             ( 'ﬂ', "fl" ),
@@ -124,7 +124,7 @@ public sealed record PrintFontStyle( string Css, PrintFontScale? Scale, Immutabl
     private static bool IsGeneric( string family ) => GenericKeys.Any( generic => generic.Keyword == family );
 
     /// <summary>A family as CSS names it: a generic keyword as it is, any other name quoted.</summary>
-    private static string FamilyName( string family ) => IsGeneric( family ) ? family : "\"" + family.Replace( "\\", "\\\\", StringComparison.Ordinal ).Replace( "\"", "\\\"", StringComparison.Ordinal ) + "\"";
+    private static string FamilyName( string family ) => IsGeneric( family ) ? family : "\"" + family.Replace( "\\", @"\\", StringComparison.Ordinal ).Replace( "\"", "\\\"", StringComparison.Ordinal ) + "\"";
 
     private static string Points( decimal size ) => size.ToString( "0.####", CultureInfo.InvariantCulture ) + PointUnit;
 }

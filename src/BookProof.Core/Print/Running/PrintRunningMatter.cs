@@ -23,7 +23,8 @@ public readonly record struct PrintRunningPage( string Label, string Header, str
 /// </summary>
 public static partial class PrintRunningMatter
 {
-    public const string PageToken = "{page}", PagesToken = "{pages}", TitleToken = "{title}", AuthorToken = "{author}", SectionToken = "{section}";
+    public const string PageToken = "{page}", TitleToken = "{title}", SectionToken = "{section}";
+    private const string PagesToken = "{pages}", AuthorToken = "{author}";
 
     /// <summary>The characters a template uses between its parts, which do not stand alone at either end of a text.</summary>
     private const string Separators = " \t·•|/–—-:,";
@@ -80,10 +81,9 @@ public static partial class PrintRunningMatter
         var last = ( settings.NumberStart + Math.Max( pageCount - settings.UnnumberedPages, 1 ) - 1 ).ToString( CultureInfo.InvariantCulture );
         return [ .. labels.Select( ( label, index ) =>
         {
-            if ( label.Length == 0 )
-                return new PrintRunningPage( "", "", "" );
-
-            return new PrintRunningPage( label, Filled( settings.HeaderTemplate ), Filled( settings.FooterTemplate ) );
+            return label.Length == 0
+                ? new PrintRunningPage( "", "", "" )
+                : new( label, Filled( settings.HeaderTemplate ), Filled( settings.FooterTemplate ) );
 
             string Filled( string template ) => Trimmed( TokenPattern().Replace( template,
                 token => token.Value switch

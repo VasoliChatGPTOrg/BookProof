@@ -20,7 +20,7 @@ internal static class PrintRunningOverlay
     private const string PageClass = "p", HeaderClass = "h", FooterClass = "f";
 
     /// <summary>The height one line of running text needs in a margin, in points.</summary>
-    internal static double LinePoints => FontSizePoints * LineHeight;
+    private static double LinePoints => FontSizePoints * LineHeight;
 
     /// <summary>Whether the margins of both kinds of page have room for a line at the offset from the text area.</summary>
     internal static bool Fits( PrintPageStyle page, double offsetPoints, bool header ) => new[] { page.OddPage, page.EvenPage }

@@ -18,7 +18,7 @@ public sealed class CatalogAccessorGenerator : IIncrementalGenerator
 {
     private const string MetadataPrefix = "build_metadata.AdditionalFiles.";
     private static readonly Regex Identifier = new( "^[A-Z][A-Za-z0-9]*$" );
-    private static readonly HashSet<string> ReservedNames = new( StringComparer.Ordinal ) { "Get", "Format", "Resources" };
+    private static readonly HashSet<string> ReservedNames = [ with( StringComparer.Ordinal ), "Get", "Format", "Resources" ];
 
     public void Initialize( IncrementalGeneratorInitializationContext context )
     {

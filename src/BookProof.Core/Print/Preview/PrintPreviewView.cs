@@ -51,7 +51,7 @@ public static class PrintPreviewScale
     public const double PixelsPerPoint = 96.0 / 72;
 
     /// <summary>The stated percentages a zoom step moves between.</summary>
-    public static ImmutableArray<decimal> Steps { get; } = [ 10, 25, 50, 75, 100, 125, 150, 200, 300, 400, 600, 800 ];
+    private static ImmutableArray<decimal> Steps { get; } = [ 10, 25, 50, 75, 100, 125, 150, 200, 300, 400, 600, 800 ];
 
     /// <summary>A stated percentage within the limits of the preview.</summary>
     public static decimal Clamp( decimal percent ) => Math.Clamp( percent, MinimumPercent, MaximumPercent );
@@ -73,10 +73,18 @@ public static class PrintPreviewScale
     public static decimal Percent( PrintPreviewView view, double contentWidthPoints, double contentHeightPoints, double viewportWidth, double viewportHeight, double calibration = 1 )
     {
         ArgumentNullException.ThrowIfNull( view );
-        if ( view.Zoom == PrintPreviewZoom.ActualSize )
-            return ActualSizePercent;
-        if ( view.Zoom == PrintPreviewZoom.Custom )
-            return Clamp( view.ZoomPercent );
+        switch ( view.Zoom )
+        {
+            case PrintPreviewZoom.ActualSize:
+                return ActualSizePercent;
+
+            case PrintPreviewZoom.Custom:
+                return Clamp( view.ZoomPercent );
+
+            case PrintPreviewZoom.FitPage:
+                break;
+        }
+
         if ( contentWidthPoints <= 0 || contentHeightPoints <= 0 || viewportWidth <= 0 || viewportHeight <= 0 || calibration <= 0 )
             return ActualSizePercent;
 

@@ -47,7 +47,7 @@ public sealed class PrintPreviewPlan
     public PrintImpositionPlan Sheets { get; }
 
     /// <summary>Whether the book is bound on its right edge, so that its first page is a left-hand page.</summary>
-    public bool BoundRight { get; }
+    private bool BoundRight { get; }
 
     /// <param name="pageCount">The count of pages of the layout.</param>
     /// <param name="sheets">The plan of the sheets of the same layout.</param>

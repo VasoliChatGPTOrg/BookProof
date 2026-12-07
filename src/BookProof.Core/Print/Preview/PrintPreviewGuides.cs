@@ -3,9 +3,9 @@ namespace Vipl.BookProof.Core;
 /// <summary>A rectangle on a page or a sheet, in micrometres from the top-left corner.</summary>
 public readonly record struct PrintBox( long Left, long Top, long Width, long Height )
 {
-    public long Right => Left + Width;
+    private long Right => Left + Width;
 
-    public long Bottom => Top + Height;
+    private long Bottom => Top + Height;
 
     public bool IsEmpty => Width <= 0 || Height <= 0;
 
@@ -78,12 +78,11 @@ public static class PrintPreviewGuides
     public static PrintSheetGuides ForSide( PrintImpositionPlan plan, int side, long pageWidthMicrometers, long pageHeightMicrometers )
     {
         ArgumentNullException.ThrowIfNull( plan );
-        var settings = plan.Settings;
         var shown = plan.Sides[ side ];
-        var media = new PrintBox( 0, 0, settings.SheetWidthMicrometers, settings.SheetHeightMicrometers );
-        var hard = settings.HardMarginMicrometers;
+        var media = new PrintBox( 0, 0, plan.Settings.SheetWidthMicrometers, plan.Settings.SheetHeightMicrometers );
+        var hard = plan.Settings.HardMarginMicrometers;
         var printable = media.Inset( hard, hard, hard, hard );
-        var bleed = settings.BleedMicrometers;
+        var bleed = plan.Settings.BleedMicrometers;
 
         var pages = shown.Pages.Select( ( page, position ) =>
         {

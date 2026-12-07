@@ -61,7 +61,7 @@ public sealed record PrintSettingStatus( PrintSettingDefinition Definition, Reso
     public bool Overrides => Effective.Value != Inherited.Value;
 
     /// <summary>An explicit zero or an empty text, which a profile states to stop a value from being inherited.</summary>
-    public static bool IsEmpty( PrintSettingValue value ) => value.Kind switch
+    private static bool IsEmpty( PrintSettingValue value ) => value.Kind switch
     {
         PrintValueKind.Number => value.Number == 0,
         PrintValueKind.Text => value.Text.Length == 0,

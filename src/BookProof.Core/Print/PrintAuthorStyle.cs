@@ -154,7 +154,7 @@ public sealed class PrintAuthorStyle
 
         foreach ( var setting in TextSettings )
         {
-            if ( TextValue( setting, declarations ) is ( var value, var element ) )
+            if ( TextValue( setting, declarations ) is var ( value, element ) )
             {
                 State( values, setting.Key, value, element == AuthorElement.Paragraph ? PrintAuthorSource.ParagraphRule : PrintAuthorSource.StyleRule );
             }
@@ -345,11 +345,11 @@ public sealed class PrintAuthorStyle
     {
         private int _order;
 
-        public List<AuthorDeclaration> Root { get; } = [];
+        private List<AuthorDeclaration> Root { get; } = [];
 
-        public List<AuthorDeclaration> Body { get; } = [];
+        private List<AuthorDeclaration> Body { get; } = [];
 
-        public List<AuthorDeclaration> Paragraph { get; } = [];
+        private List<AuthorDeclaration> Paragraph { get; } = [];
 
         public List<AuthorDeclaration> Page { get; } = [];
 
@@ -395,7 +395,7 @@ public sealed class PrintAuthorStyle
         /// <summary>The root element, the body or the paragraph for each selector of the list that names exactly one of them, with that selector's specificity.</summary>
         private IEnumerable<( List<AuthorDeclaration> Into, Priority Specificity )> Targets( ISelector selector )
         {
-            IEnumerable<ISelector> list = selector is IMultiSelector and IEnumerable<ISelector> items ? items : [ selector ];
+            var list = selector is IMultiSelector and IEnumerable<ISelector> items ? items : [ selector ];
             foreach ( var item in list )
             {
                 var text = item.Text.Trim();

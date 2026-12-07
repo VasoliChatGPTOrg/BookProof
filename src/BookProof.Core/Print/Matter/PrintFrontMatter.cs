@@ -58,11 +58,7 @@ public sealed record PrintFrontMatter( bool OmitsSourceCover, ImmutableArray<Pri
 
         if ( details )
         {
-            Add( lines, PrintTitleLineKind.Detail, metadata.Publisher );
-            Add( lines, PrintTitleLineKind.Detail, metadata.Language );
-            Add( lines, PrintTitleLineKind.Detail, metadata.Isbn.Length > 0 ? IsbnLabel + metadata.Isbn : "" );
-            Add( lines, PrintTitleLineKind.Detail, metadata.SeriesIndex.Length > 0 && metadata.Series.Length > 0 ? metadata.Series + SeriesSeparator + metadata.SeriesIndex : metadata.Series );
-            Add( lines, PrintTitleLineKind.Detail, metadata.Description );
+            AddDetails( lines, metadata );
         }
 
         return new( mode is GeneratedTitlePage or Omit, lines.ToImmutable(), PrintProfiles.Value( profile, CoverFileKey ).Text.Trim().Length > 0 );
@@ -73,6 +69,16 @@ public sealed record PrintFrontMatter( bool OmitsSourceCover, ImmutableArray<Pri
     {
         ArgumentNullException.ThrowIfNull( document );
         return document.Body is { } body && string.IsNullOrWhiteSpace( body.TextContent ) && body.QuerySelectorAll( Images ).Length == 1;
+    }
+
+    /// <summary>The detail lines of the metadata page, each only when the output states it.</summary>
+    private static void AddDetails( ImmutableArray<PrintTitleLine>.Builder lines, PrintOutputMetadata metadata )
+    {
+        Add( lines, PrintTitleLineKind.Detail, metadata.Publisher );
+        Add( lines, PrintTitleLineKind.Detail, metadata.Language );
+        Add( lines, PrintTitleLineKind.Detail, metadata.Isbn.Length > 0 ? IsbnLabel + metadata.Isbn : "" );
+        Add( lines, PrintTitleLineKind.Detail, metadata.SeriesIndex.Length > 0 && metadata.Series.Length > 0 ? metadata.Series + SeriesSeparator + metadata.SeriesIndex : metadata.Series );
+        Add( lines, PrintTitleLineKind.Detail, metadata.Description );
     }
 
     private static void Add( ImmutableArray<PrintTitleLine>.Builder lines, PrintTitleLineKind kind, string text )

@@ -49,13 +49,10 @@ public sealed partial class WorkspaceState
                     SourceOffset = backward ? start : end
                 } );
             }
-            if ( selection.Anchor.SourceOffset is { } anchor && selection.Active.SourceOffset is { } activeOffset )
-            {
-                selectionStart = Math.Min( anchor, activeOffset );
-                selectionEnd = Math.Max( anchor, activeOffset );
-            }
 
-            return ( selection, selectionStart, selectionEnd );
+            return selection.Anchor.SourceOffset is { } anchor && selection.Active.SourceOffset is { } activeOffset
+                ? ( selection, Math.Min( anchor, activeOffset ), Math.Max( anchor, activeOffset ) )
+                : ( selection, selectionStart, selectionEnd );
         }
 
         internal ReadingPosition? Reading( ReadingPosition? reading ) => reading?.Location is { } location

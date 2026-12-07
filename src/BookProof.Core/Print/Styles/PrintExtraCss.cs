@@ -77,26 +77,21 @@ public sealed record PrintExtraCss( string Css, ImmutableArray<PrintStyleProblem
         if ( !source.Balanced )
             return new( "", [ new( PrintStyleProblemKind.NotClosed, 1, ErrorText.PrintOnlyCssNotClosed ) ] );
 
-        List<( int Start, int End, PrintStyleProblem Problem )> refused = [];
-        for ( var rule = 0; rule < source.AtRules.Length; rule ++ )
-        {
-            var atRule = source.AtRules[ rule ];
-            if ( Supported( source, rule ) )
-                continue;
-            var line = source.LineOf( atRule.Start );
-            refused.Add( ( atRule.Start, atRule.End, atRule.Name == ImportRule
-                ? new( PrintStyleProblemKind.Import, line, ErrorText.Format( ErrorText.PrintOnlyCssImportRefused, line ) )
-                : new( PrintStyleProblemKind.UnsupportedRule, line, ErrorText.Format( ErrorText.PrintOnlyCssRuleNotSupported, line, "@" + atRule.Name ) ) ) );
-        }
+        var atRules = source.AtRules;
+        List<( int Start, int End, PrintStyleProblem Problem )> refused =
+        [
+            .. Enumerable.Range( 0, atRules.Length )
+                .Where( rule => !Supported( atRules, rule ) )
+                .Select( rule => RefusedRule( atRules[ rule ], source.LineOf( atRules[ rule ].Start ) ) )
+        ];
 
         foreach ( var declaration in source.Declarations )
         {
-            if ( Refusal( css, declaration ) is { } kind )
-            {
-                var line = source.LineOf( declaration.Start );
-                refused.Add( ( declaration.Start, declaration.End, new( kind, line,
-                    ErrorText.Format( kind == PrintStyleProblemKind.Resource ? ErrorText.PrintOnlyCssResourceRefused : ErrorText.PrintOnlyCssScriptRefused, line, declaration.Property ) ) ) );
-            }
+            if ( Refusal( css, declaration ) is not { } kind )
+                continue;
+            var line = source.LineOf( declaration.Start );
+            refused.Add( ( declaration.Start, declaration.End, new( kind, line,
+                ErrorText.Format( kind == PrintStyleProblemKind.Resource ? ErrorText.PrintOnlyCssResourceRefused : ErrorText.PrintOnlyCssScriptRefused, line, declaration.Property ) ) ) );
         }
 
         // A refused rule takes what stands in it along, so a part inside a refused part is neither cut twice nor reported.
@@ -114,11 +109,16 @@ public sealed record PrintExtraCss( string Css, ImmutableArray<PrintStyleProblem
     }
 
     /// <summary>Whether an at-rule is one the print-only CSS takes: a supported rule, or a margin box inside a page rule.</summary>
-    private static bool Supported( CssSource source, int rule )
+    private static bool Supported( ImmutableArray<CssSourceAtRule> atRules, int rule )
     {
-        var atRule = source.AtRules[ rule ];
-        return SupportedRules.Contains( atRule.Name ) || ( atRule.Parent >= 0 && source.AtRules[ atRule.Parent ].Name == PageRule && !atRule.Name.Contains( '\\' ) && atRule.Name != ImportRule );
+        var atRule = atRules[ rule ];
+        return SupportedRules.Contains( atRule.Name ) || ( atRule.Parent >= 0 && atRules[ atRule.Parent ].Name == PageRule && !atRule.Name.Contains( '\\' ) && atRule.Name != ImportRule );
     }
+
+    /// <summary>The part an at-rule the print-only CSS does not take stands in, with the problem that reports it on its line.</summary>
+    private static ( int Start, int End, PrintStyleProblem Problem ) RefusedRule( CssSourceAtRule atRule, int line ) => ( atRule.Start, atRule.End, atRule.Name == ImportRule
+        ? new( PrintStyleProblemKind.Import, line, ErrorText.Format( ErrorText.PrintOnlyCssImportRefused, line ) )
+        : new( PrintStyleProblemKind.UnsupportedRule, line, ErrorText.Format( ErrorText.PrintOnlyCssRuleNotSupported, line, "@" + atRule.Name ) ) );
 
     /// <summary>Why a declaration is taken out, or null when it loads and runs nothing.</summary>
     private static PrintStyleProblemKind? Refusal( string css, CssSourceDeclaration declaration )
@@ -137,24 +137,26 @@ public sealed record PrintExtraCss( string Css, ImmutableArray<PrintStyleProblem
         for ( var index = 0; index < value.Length; index ++ )
         {
             var character = value[ index ];
-            if ( character == '/' && index + 1 < value.Length && value[ index + 1 ] == '*' )
+            switch ( character )
             {
-                var close = value.IndexOf( "*/", index + 2, StringComparison.Ordinal );
-                index = close < 0 ? value.Length : close + 1;
-            }
-            else if ( character is '"' or '\'' )
-            {
-                index ++;
-                while ( index < value.Length && value[ index ] != character )
-                {
-                    index += value[ index ] == '\\' ? 2 : 1;
-                }
+                case '/' when index + 1 < value.Length && value[ index + 1 ] == '*':
+                    var close = value.IndexOf( "*/", index + 2, StringComparison.Ordinal );
+                    index = close < 0 ? value.Length : close + 1;
+                    break;
 
-                result.Append( character ).Append( character );
-            }
-            else if ( !char.IsWhiteSpace( character ) )
-            {
-                result.Append( character );
+                case '"' or '\'':
+                    index ++;
+                    while ( index < value.Length && value[ index ] != character )
+                    {
+                        index += value[ index ] == '\\' ? 2 : 1;
+                    }
+
+                    result.Append( character ).Append( character );
+                    break;
+
+                case var visible when !char.IsWhiteSpace( visible ):
+                    result.Append( visible );
+                    break;
             }
         }
 

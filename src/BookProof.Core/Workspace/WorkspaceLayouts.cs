@@ -106,8 +106,8 @@ public static class WorkspaceLayouts
             RibbonCollapsed = value.RibbonCollapsed,
             RibbonTab = WorkspaceTabs.NormalizeRibbon( value.RibbonTab ),
             Tools = WorkspaceToolLayout.Normalize( value.Tools ),
-            TwoWayWeights = weights.SourcePaneWeights( 2 ).ToList(),
-            ThreeWayWeights = weights.SourcePaneWeights( 3 ).ToList()
+            TwoWayWeights = [ .. weights.SourcePaneWeights( 2 ) ],
+            ThreeWayWeights = [ .. weights.SourcePaneWeights( 3 ) ]
         };
         foreach ( var side in Enum.GetValues<BookSide>() )
         {

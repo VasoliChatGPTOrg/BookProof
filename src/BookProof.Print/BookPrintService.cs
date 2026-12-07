@@ -11,7 +11,7 @@ namespace Vipl.BookProof.Print;
 /// book's own CSS styles the text. What cannot be printed as the book states it is a finding of the layout, never
 /// dropped without a word. System fonts are embedded where the book names them or a character needs them.
 /// </summary>
-public sealed class BookPrintService
+public static class BookPrintService
 {
     /// <summary>The application named as the PDF's creator.</summary>
     private const string Creator = "BookProof";

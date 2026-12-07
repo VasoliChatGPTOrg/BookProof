@@ -55,7 +55,7 @@ public sealed class StyledPropertyGenerator : IIncrementalGenerator
             .Append( Indent ).Append( "{\n" );
         foreach ( var accessor in declaration.AccessorList!.Accessors )
         {
-            var modifiers = accessor.Modifiers.Count > 0 ? accessor.Modifiers.ToString() + " " : "";
+            var modifiers = accessor.Modifiers.Count > 0 ? accessor.Modifiers + " " : "";
             var body = accessor.IsKind( SyntaxKind.GetAccessorDeclaration ) ? "GetValue( " + field + " )" : "SetValue( " + field + ", value )";
             source.Append( Indent ).Append( Indent ).Append( modifiers ).Append( accessor.Keyword.Text ).Append( " => " ).Append( body ).Append( ";\n" );
         }

@@ -78,8 +78,7 @@ public sealed record PrintBreakStyle( bool Hyphenates, bool HyphenationFromBook,
 
         if ( PrintProfiles.Value( profile, LinearizeTablesKey ).Flag )
         {
-            rules.Add( PrintUserCss.Rule( LayoutTableSelector, CssProperties.Display, Block, true ) );
-            rules.Add( PrintUserCss.Rule( LayoutTableSelector, Width, CssVocabulary.Auto, true ) );
+            rules.AddRange( [ PrintUserCss.Rule( LayoutTableSelector, CssProperties.Display, Block, true ), PrintUserCss.Rule( LayoutTableSelector, Width, CssVocabulary.Auto, true ) ] );
         }
 
         return new( hyphenation.Value.Flag, hyphenation.Origin == PrintSettingOrigin.Document, string.Join( " ", rules ) );

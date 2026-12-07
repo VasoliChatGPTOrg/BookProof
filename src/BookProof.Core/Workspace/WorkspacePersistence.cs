@@ -188,7 +188,7 @@ public sealed partial class WorkspaceState
             DesignReadingResources[ side ] = designPath;
         }
 
-        OpenDocuments[ side ] = saved?.OpenDocuments.GetValueOrDefault( side )?.ToList() ?? book.Documents.Select( document => document.Path ).ToList();
+        OpenDocuments[ side ] = saved?.OpenDocuments.GetValueOrDefault( side )?.ToList() ?? [ .. book.Documents.Select( document => document.Path ) ];
         PinnedDocuments[ side ] = saved?.PinnedDocuments.GetValueOrDefault( side )?.OfType<string>().ToList() ?? [];
         ResourceFor( side, book );
         OpenDocumentPathsFor( side, book );
@@ -238,9 +238,9 @@ public sealed partial class WorkspaceState
         if ( count < 1 )
             return [];
         if ( values?.Count != count || values.Any( v => !double.IsFinite( v ) || v <= 0 || v > 1e6 ) )
-            return Enumerable.Repeat( 1d / count, count ).ToList();
+            return [ .. Enumerable.Repeat( 1d / count, count ) ];
         var total = values.Sum();
-        return values.Select( v => v / total ).ToList();
+        return [ .. values.Select( v => v / total ) ];
     }
 
     private static List<string> Fingerprints( IEnumerable<string>? saved ) => [ .. ( saved ?? [] ).Where( fingerprint => !string.IsNullOrEmpty( fingerprint ) ).Distinct( StringComparer.Ordinal ) ];

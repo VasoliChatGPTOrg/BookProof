@@ -15,12 +15,9 @@ public static class PrintOutputFiles
     /// <exception cref="InvalidDataException">The destination is not a PDF file.</exception>
     public static Task WritePdfAsync( ImmutableArray<byte> pdf, string destination, IEnumerable<string?> protectedPaths, CancellationToken ct = default )
     {
-        if ( pdf.IsDefaultOrEmpty )
-        {
-            throw new BookOperationRefusedException( ErrorText.ThePrintHasNothingToWrite );
-        }
-
-        return OutputFile.WriteBytesAsync( destination, PdfExtension, pdf.AsMemory(), protectedPaths, ErrorText.ChoosePrintPdfDestination, ErrorText.ThePrintPdfMustUseADifferentPath, ct );
+        return pdf.IsDefaultOrEmpty
+            ? throw new BookOperationRefusedException( ErrorText.ThePrintHasNothingToWrite )
+            : OutputFile.WriteBytesAsync( destination, PdfExtension, pdf.AsMemory(), protectedPaths, ErrorText.ChoosePrintPdfDestination, ErrorText.ThePrintPdfMustUseADifferentPath, ct );
     }
 
     /// <summary>Writes the text of a preflight report.</summary>

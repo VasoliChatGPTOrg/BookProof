@@ -114,7 +114,7 @@ public sealed partial class PrintStylePolicy
 
     /// <summary>Whether the policy changes any declaration it keeps; without that a stylesheet is used as the book holds it.</summary>
     /// <summary>How the book's absolute font sizes follow the profile's base size (#447); null where they stay as the book states them.</summary>
-    public PrintFontScale? FontScale { get; init; }
+    public PrintFontScale? FontScale { get; private init; }
 
     public bool ChangesDeclarations => Filters != PrintStyleFilters.None || !OtherProperties.IsEmpty || ExpandsShorthands || FontScale is not null;
 
@@ -187,7 +187,7 @@ public sealed partial class PrintStylePolicy
                 {
                     rescaled ++;
                     var written = text[ declaration.ValueStart .. declaration.ValueEnd ];
-                    var before = written[ .. ( written.Length - written.TrimStart().Length ) ];
+                    var before = written[ .. ^ written.TrimStart().Length ];
                     var after = written[ written.TrimEnd().Length .. ];
                     result.Remove( declaration.ValueStart, written.Length ).Insert( declaration.ValueStart, before + size + Importance( important ) + after );
                 }

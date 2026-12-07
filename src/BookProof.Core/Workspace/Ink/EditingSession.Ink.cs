@@ -18,7 +18,7 @@ public sealed partial class EditingSession
             return;
         if ( Project.After is { } revision )
         {
-            _history.Push( CaptureInk( revision, default ) );
+            _history.Push( CaptureInk( revision, CancellationToken.None ) );
         }
 
         Workspace.Ink = updated;

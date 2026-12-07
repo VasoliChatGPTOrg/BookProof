@@ -258,7 +258,12 @@ public sealed partial class WorkspaceState
     public List<double> TwoWayPaneWeights { get; set; } = [ 1, 1 ];
     public List<double> ThreeWayPaneWeights { get; set; } = [ 1, 1, 1 ];
 
-    public IReadOnlyList<double> SourcePaneWeights( int count ) => NormalizePaneWeights( count == 3 ? ThreeWayPaneWeights : count == 2 ? TwoWayPaneWeights : null, count );
+    public IReadOnlyList<double> SourcePaneWeights( int count ) => NormalizePaneWeights( count switch
+    {
+        3 => ThreeWayPaneWeights,
+        2 => TwoWayPaneWeights,
+        _ => null
+    }, count );
 
     public WorkspaceDockingState? Docking { get; set; }
     public WorkspaceToolLayout? ToolLayout { get; set; }

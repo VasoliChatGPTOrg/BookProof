@@ -17,19 +17,20 @@ internal sealed record PrintPageStyle( double WidthPoints, double HeightPoints, 
     internal static PrintPageStyle Resolve( PrintProfile profile, PrintAuthorStyle author, ImmutableArray<PrintFinding>.Builder findings )
     {
         var trim = PrintPageSizes.Trim( profile, author );
-        var preset = PrintMargins.Preset( profile );
-        if ( preset is null )
-        {
-            var stated = PrintProfiles.Value( profile, PrintMargins.SettingKey ).Text;
-            findings.Add( new( PrintFindingKind.UnknownMarginPreset, ErrorText.Format( ErrorText.ThePrintMarginPresetIsUnknown, stated, PrintMargins.Default.Id ) ) );
-            preset = PrintMargins.Default;
-        }
-
+        var preset = PrintMargins.Preset( profile ) ?? DefaultPreset( profile, findings );
         return new( Points( trim.WidthMicrometers ),
             Points( trim.HeightMicrometers ),
             PrintMargins.ForPage( preset, profile, true ),
             PrintMargins.ForPage( preset, profile, false ),
             PrintProfiles.Value( profile, DocumentMarginsKey ).Flag );
+    }
+
+    /// <summary>The default margins, with the finding that the profile states a preset nobody knows.</summary>
+    private static PrintMarginPreset DefaultPreset( PrintProfile profile, ImmutableArray<PrintFinding>.Builder findings )
+    {
+        var stated = PrintProfiles.Value( profile, PrintMargins.SettingKey ).Text;
+        findings.Add( new( PrintFindingKind.UnknownMarginPreset, ErrorText.Format( ErrorText.ThePrintMarginPresetIsUnknown, stated, PrintMargins.Default.Id ) ) );
+        return PrintMargins.Default;
     }
 
     /// <summary>The <c>@page</c> rules of the user stylesheet: the engine numbers pages from one, and its odd pages are the right-hand ones.</summary>

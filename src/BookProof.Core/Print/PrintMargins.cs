@@ -28,7 +28,7 @@ public static class PrintMargins
     /// <summary>The settings read here, by key.</summary>
     public static ImmutableArray<string> SettingKeys { get; } = [ SettingKey, GutterKey, BindingKey ];
 
-    public static ImmutableArray<PrintMarginPreset> Presets { get; } =
+    private static ImmutableArray<PrintMarginPreset> Presets { get; } =
     [
         new( "normal", 25_400, 25_400, 25_400, 25_400, false ),
         new( "narrow", 12_700, 12_700, 12_700, 12_700, false ),
@@ -44,7 +44,7 @@ public static class PrintMargins
     public static bool BoundRight( PrintProfile profile ) => PrintProfiles.Value( profile, BindingKey ).Text == RightBinding;
 
     /// <summary>The preset with this identifier, or null.</summary>
-    public static PrintMarginPreset? Find( string id ) => Presets.FirstOrDefault( preset => preset.Id == id );
+    private static PrintMarginPreset? Find( string id ) => Presets.FirstOrDefault( preset => preset.Id == id );
 
     /// <summary>The preset the profile names, or null when its <c>margin</c> setting names none of the presets.</summary>
     public static PrintMarginPreset? Preset( PrintProfile profile ) => Find( PrintProfiles.Value( profile, SettingKey ).Text );

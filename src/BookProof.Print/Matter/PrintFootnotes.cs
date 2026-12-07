@@ -11,14 +11,14 @@ namespace Vipl.BookProof.Print;
 internal static class PrintFootnotes
 {
     /// <summary>The attribute that marks a note the flow places at the foot of a page.</summary>
-    internal const string FootnoteAttribute = "data-bookproof-footnote";
+    private const string FootnoteAttribute = "data-bookproof-footnote";
 
     /// <summary>The style the flow gives the notes it places: the engine's footnotes without the engine's own numbers.</summary>
     internal const string Style = "[" + FootnoteAttribute + "] { float: footnote } [" + FootnoteAttribute + "]::footnote-call { content: \"\" } ["
         + FootnoteAttribute + "]::footnote-marker { content: \"\" }";
 
     /// <summary>The class of the element that holds the footnotes moved behind a document or behind the book.</summary>
-    internal const string CollectedClass = "bookproof-notes";
+    private const string CollectedClass = "bookproof-notes";
 
     /// <summary>The style of collected footnotes: set apart from the text they follow.</summary>
     internal const string CollectedStyle = "." + CollectedClass + " { margin-top: 2em }";

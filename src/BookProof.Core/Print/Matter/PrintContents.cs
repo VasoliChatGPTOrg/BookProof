@@ -29,7 +29,7 @@ public sealed record PrintContents( ImmutableArray<PrintContentsEntry> Entries, 
 
     private static readonly ImmutableArray<string> HeadingXPaths = [ .. HtmlGrammar.Headings.Select( heading => "//" + heading ) ];
 
-    public static PrintContents None { get; } = new( [], [] );
+    private static PrintContents None { get; } = new( [], [] );
 
     public static PrintContents Read( BookSnapshot book, PrintContentsSettings settings, CancellationToken ct = default )
     {
@@ -92,11 +92,8 @@ public sealed record PrintContents( ImmutableArray<PrintContentsEntry> Entries, 
             return entries;
         }
 
-        foreach ( var entry in TableOfContents.ReadEntries( source ) )
+        foreach ( var entry in TableOfContents.ReadEntries( source ).Where( entry => entry.Label.Length != 0 && entry.Href.Length != 0 && !Book.IsRemote( entry.Href ) ) )
         {
-            if ( entry.Label.Length == 0 || entry.Href.Length == 0 || Book.IsRemote( entry.Href ) )
-                continue;
-
             string path;
             try
             {

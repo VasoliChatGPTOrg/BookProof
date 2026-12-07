@@ -260,37 +260,37 @@ internal sealed class CssSource
         var index = _index;
         while ( index < _text.Length )
         {
-            var character = _text[ index ];
-            if ( character == '\\' )
+            switch ( _text[ index ] )
             {
-                index += 2;
-            }
-            else if ( StartsComment( index ) )
-            {
-                index = CommentEnd( index );
-            }
-            else if ( character is '"' or '\'' )
-            {
-                index = StringEnd( index );
-            }
-            else if ( character == '(' )
-            {
-                depth ++;
-                index ++;
-            }
-            else if ( character == ')' )
-            {
-                Balanced &= depth > 0;
-                depth = Math.Max( 0, depth - 1 );
-                index ++;
-            }
-            else if ( depth == 0 && stops.Contains( character, StringComparison.Ordinal ) )
-            {
-                return index;
-            }
-            else
-            {
-                index ++;
+                case '\\':
+                    index += 2;
+                    break;
+
+                case '/' when StartsComment( index ):
+                    index = CommentEnd( index );
+                    break;
+
+                case '"' or '\'':
+                    index = StringEnd( index );
+                    break;
+
+                case '(':
+                    depth ++;
+                    index ++;
+                    break;
+
+                case ')':
+                    Balanced &= depth > 0;
+                    depth = Math.Max( 0, depth - 1 );
+                    index ++;
+                    break;
+
+                case var stop when depth == 0 && stops.Contains( stop, StringComparison.Ordinal ):
+                    return index;
+
+                default:
+                    index ++;
+                    break;
             }
         }
 

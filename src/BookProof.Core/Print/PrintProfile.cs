@@ -60,7 +60,7 @@ public static class PrintProfiles
 {
     public const int MaximumNameLength = 60;
     public const int MaximumRules = 256;
-    public const int MaximumRuleTextLength = 4096;
+    private const int MaximumRuleTextLength = 4096;
 
     /// <summary>No field kept for a newer application.</summary>
     internal static readonly ImmutableDictionary<string, string> NoUnknownFields = ImmutableDictionary.Create<string, string>( StringComparer.Ordinal );
