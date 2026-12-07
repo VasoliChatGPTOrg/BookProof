@@ -35,13 +35,14 @@ public sealed partial class StudioWindow
         var data = new DataTransfer();
         data.Add( item );
         await clipboard.SetDataAsync( data );
-        if ( cut && CurrentDesignRange == range )
-        {
-            await ReplaceDesignRangeAsync( "" );
-        }
-        else if ( !cut )
+        if ( !cut )
         {
             GlobalStatus.Text = UiText.SelectionCopied;
+            return;
+        }
+        if ( CurrentDesignRange == range )
+        {
+            await ReplaceDesignRangeAsync( "" );
         }
     }
 }

@@ -39,11 +39,10 @@ public sealed partial class StudioWindow
         foreach ( var path in others )
         {
             var references = NoteReferences( book.FindDocument( path )?.Dom ).ToArray();
-            if ( ( forward ? references.FirstOrDefault() : references.LastOrDefault() ) is { } reference )
-            {
-                await GoToNoteAsync( book, buffer.Side, path, reference );
-                return;
-            }
+            if ( ( forward ? references.FirstOrDefault() : references.LastOrDefault() ) is not { } reference )
+                continue;
+            await GoToNoteAsync( book, buffer.Side, path, reference );
+            return;
         }
         GlobalStatus.Text = forward ? UiText.NoNextNote : UiText.NoPreviousNote;
     }

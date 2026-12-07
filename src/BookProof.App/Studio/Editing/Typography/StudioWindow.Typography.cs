@@ -26,13 +26,12 @@ public sealed partial class StudioWindow
         }
         var applied = await TransformContentAsync( input, ( _, anchor, active, _ ) => preview.Result( anchor, active ),
             UiText.Format( UiText.TypographyApplied, preview.Changes.Length ), Current );
-        if ( applied && OwnsSource( input.Source ) )
+        if ( !applied || !OwnsSource( input.Source ) )
+            return;
+        State.TypographyCorrections = preview.Options;
+        if ( resumeEditing )
         {
-            State.TypographyCorrections = preview.Options;
-            if ( resumeEditing )
-            {
-                ResumeContentParagraph( input.Source.Buffer );
-            }
+            ResumeContentParagraph( input.Source.Buffer );
         }
 
         return;
@@ -138,17 +137,19 @@ public sealed partial class StudioWindow
 
     private Task PreviewCaseAsync( string command ) => PreviewTextTransformAsync( command,
         UiText.RibbonChangeCase,
-        ( input, ct ) => CaseCommands
-            .Where( option => command == "change-case" || option.Id == command )
-            .Select( option => new ViewChoice<SourceCleanupPreview>(
-                SourceTextTransform.Preview( input.Source.Text,
-                    input.Range.Anchor,
-                    input.Range.Active,
-                    option.Mode,
-                    input.Source.Book.Metadata.FirstOrDefault( entry => entry.Name == "language" )?.Value,
-                    ct ),
-                option.Label ) )
-            .ToArray() );
+        ( input, ct ) =>
+        [
+            .. CaseCommands
+                .Where( option => command == "change-case" || option.Id == command )
+                .Select( option => new ViewChoice<SourceCleanupPreview>(
+                    SourceTextTransform.Preview( input.Source.Text,
+                        input.Range.Anchor,
+                        input.Range.Active,
+                        option.Mode,
+                        input.Source.Book.Metadata.FirstOrDefault( entry => entry.Name == "language" )?.Value,
+                        ct ),
+                    option.Label ) )
+        ] );
 
     private Task PreviewTextTransformAsync( string command, string title, Func<ContentSelection, CancellationToken, ViewChoice<SourceCleanupPreview>[]> plan, bool selectOccurrences = false ) =>
         RunContentDialogAsync( command,
@@ -183,13 +184,16 @@ public sealed partial class StudioWindow
         ( input, ct ) =>
         {
             var ( start, end, scope ) = ReviewTextScope( input );
-            return new[]
-            {
-                ( TextTransform.Compose, UiText.NormalizationCompose ), ( TextTransform.Decompose, UiText.NormalizationDecompose )
-            }
-                .Select( option => new ViewChoice<SourceCleanupPreview>(
-                    SourceTextTransform.Preview( input.Source.Text, start, end, option.Item1, ct: ct ),
-                    UiText.Format( UiText.TwoPartDetail, option.Item2, scope ) ) ).ToArray();
+            return
+            [
+                .. new[]
+                {
+                    ( TextTransform.Compose, UiText.NormalizationCompose ), ( TextTransform.Decompose, UiText.NormalizationDecompose )
+                }
+                    .Select( option => new ViewChoice<SourceCleanupPreview>(
+                        SourceTextTransform.Preview( input.Source.Text, start, end, option.Item1, ct: ct ),
+                        UiText.Format( UiText.TwoPartDetail, option.Item2, scope ) ) )
+            ];
         } );
 
     private Task PreviewLigaturesAsync() => PreviewTextTransformAsync( "expand-ligatures",
@@ -252,15 +256,17 @@ public sealed partial class StudioWindow
             var ( start, end, scope ) = ReviewTextScope( input );
             var includeUnspecified = input.Range.Anchor != input.Range.Active ||
                 input.Source.Book.Metadata.Any( item => item.Name == "language" && ( item.Value == "sr" || item.Value.StartsWith( "sr-", StringComparison.OrdinalIgnoreCase ) ) );
-            return new[]
-            {
-                ( Id: "transliterate-to-cyrillic", ToCyrillic: true, Caption: UiText.RibbonLatinCyrillic ),
-                ( Id: "transliterate-to-latin", ToCyrillic: false, Caption: UiText.RibbonCyrillicLatin )
-            }
-                .Where( option => command == "transliterate" || option.Id == command )
-                .Select( option => new ViewChoice<SourceCleanupPreview>( SerbianTransliteration.Preview( input.Source.Text, start, end, option.ToCyrillic, includeUnspecified, ct ),
-                    UiText.Format( UiText.TwoPartDetail, option.Caption, scope ) ) )
-                .ToArray();
+            return
+            [
+                .. new[]
+                {
+                    ( Id: "transliterate-to-cyrillic", ToCyrillic: true, Caption: UiText.RibbonLatinCyrillic ),
+                    ( Id: "transliterate-to-latin", ToCyrillic: false, Caption: UiText.RibbonCyrillicLatin )
+                }
+                    .Where( option => command == "transliterate" || option.Id == command )
+                    .Select( option => new ViewChoice<SourceCleanupPreview>( SerbianTransliteration.Preview( input.Source.Text, start, end, option.ToCyrillic, includeUnspecified, ct ),
+                        UiText.Format( UiText.TwoPartDetail, option.Caption, scope ) ) )
+            ];
         },
         selectOccurrences: true );
 

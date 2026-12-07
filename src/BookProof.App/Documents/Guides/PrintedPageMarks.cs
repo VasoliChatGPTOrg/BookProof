@@ -25,9 +25,8 @@ internal static class PrintedPageBreakPainter
         var labelSize = StudioLayout.Number( "PageBreak.LabelSize", host );
         var pen = new Pen( ink, StudioLayout.Number( "PageBreak.Thickness", host ) );
         var opacity = StudioLayout.Number( "PageBreak.Opacity", host );
-        foreach ( var ( position, label ) in breaks )
+        foreach ( var ( ( y, breakColumn, lineHeight ), label ) in breaks )
         {
-            var y = position.Top;
             // The line stays fainter than the text it crosses; the page label in the margin stays readable.
             using ( context.PushOpacity( opacity ) )
             {
@@ -40,9 +39,9 @@ internal static class PrintedPageBreakPainter
                     context.DrawLine( pen, new( columnLeft, y ), new( columnRight, y ) );
                 }
 
-                if ( position.Column is { } column )
+                if ( breakColumn is { } column )
                 {
-                    context.DrawLine( pen, new( column, y ), new( column, y + position.LineHeight ) );
+                    context.DrawLine( pen, new( column, y ), new( column, y + lineHeight ) );
                 }
             }
 

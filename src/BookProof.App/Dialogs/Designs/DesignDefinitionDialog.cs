@@ -78,7 +78,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
             TextWrapping = TextWrapping.Wrap,
             Classes = { "studio-file-error" }
         } );
-        _save = PrimaryButton( UiText.Save, () => Candidate() );
+        _save = PrimaryButton( UiText.Save, Candidate );
         var editor = new Grid
         {
             ColumnDefinitions = StudioLayout.Columns( "DesignDefinition.Columns" ),

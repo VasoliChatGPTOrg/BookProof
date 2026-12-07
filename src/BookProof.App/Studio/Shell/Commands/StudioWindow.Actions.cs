@@ -32,13 +32,14 @@ public sealed partial class StudioWindow
         {
             foreach ( var control in controls )
             {
-                if ( control is Button button )
+                switch ( control )
                 {
-                    button.Click += ( _, _ ) => StartCommand( id );
-                }
-                else if ( control is MenuItem menu )
-                {
-                    menu.Click += ( _, _ ) => StartCommand( id );
+                    case Button button:
+                        button.Click += ( _, _ ) => StartCommand( id );
+                        break;
+                    case MenuItem menu:
+                        menu.Click += ( _, _ ) => StartCommand( id );
+                        break;
                 }
             }
         }
@@ -87,13 +88,13 @@ public sealed partial class StudioWindow
         } );
         _navigation.Tree.SelectionChanged += ( _, _ ) => Events.Start( async () =>
         {
-            if ( !_rendering.Suppressed && _navigation.Tree.SelectedItem is TreeViewItem { Tag: ExplorerResource resource } )
+            if ( _rendering.Suppressed )
+                return;
+            if ( _navigation.Tree.SelectedItem is TreeViewItem { Tag: ExplorerResource resource } )
             {
                 ShowResourceInspection( resource );
                 return;
             }
-            if ( _rendering.Suppressed )
-                return;
             try
             {
                 await OpenExplorerLocationAsync( ( _navigation.Tree.SelectedItem as TreeViewItem )?.Tag );
@@ -284,33 +285,30 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = FileWriteInProgress ? UiText.AFileWriteIsInProgressNewEditsRemain : UiText.WaitForTheDocumentChangeToFinish;
             return;
         }
-        if ( id is "command-search" or "search-everywhere" )
+        switch ( id )
         {
-            await ShowCommandSearchAsync( id == "command-search" ? SearchCategory.Actions : SearchCategory.All );
-            return;
-        }
-        if ( id is "save" or "export" && FileCommandUnavailable( id ) is { } unavailable )
-        {
-            if ( BlockingFileIssue() is not null )
-            {
-                await ShowFileBlockAsync( unavailable );
-            }
-            else
-            {
-                GlobalStatus.Text = unavailable;
-            }
+            case "command-search" or "search-everywhere":
+                await ShowCommandSearchAsync( id == "command-search" ? SearchCategory.Actions : SearchCategory.All );
+                return;
+            case "save" or "export" when FileCommandUnavailable( id ) is { } unavailable:
+                if ( BlockingFileIssue() is not null )
+                {
+                    await ShowFileBlockAsync( unavailable );
+                }
+                else
+                {
+                    GlobalStatus.Text = unavailable;
+                }
 
-            return;
-        }
-        // Validation holds the command router while it runs, so its Cancel is handled here instead of waiting behind it.
-        if ( id == CancelValidationCommand )
-        {
-            if ( !CommandRefused( id ) )
-            {
-                CancelValidation();
-            }
+                return;
+            // Validation holds the command router while it runs, so its Cancel is handled here instead of waiting behind it.
+            case CancelValidationCommand:
+                if ( !CommandRefused( id ) )
+                {
+                    CancelValidation();
+                }
 
-            return;
+                return;
         }
         if ( CommandExecuting )
             return;
@@ -369,7 +367,7 @@ public sealed partial class StudioWindow
         RegisterStyleCommands();
         RegisterFindCommands();
         RegisterSynchronizationCommands();
-        _commandRouter.Register( "licenses", () => ShowLicensesAsync() );
+        _commandRouter.Register( "licenses", ShowLicensesAsync );
         _commandRouter.Register( "import-references", ImportReferencesAsync, () => OperatingSystem.IsBrowser() ? UiText.ReferenceImportDesktopOnly : null );
         _commandRouter.Register( "add-citation", AddCitationAsync, CitationRecordsUnavailable );
         _commandRouter.Register( "link-citation", LinkExistingCitationAsync, CitationRecordsUnavailable );

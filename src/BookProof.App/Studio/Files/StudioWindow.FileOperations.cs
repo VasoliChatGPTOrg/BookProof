@@ -157,10 +157,7 @@ public sealed partial class StudioWindow
                 Grid row => row.Children.OfType<StackPanel>().FirstOrDefault()?.Children.OfType<TextBlock>().LastOrDefault(),
                 _ => null
             };
-            if ( caption is not null )
-            {
-                caption.Text = label;
-            }
+            caption?.Text = label;
         }
     }
 
@@ -177,11 +174,10 @@ public sealed partial class StudioWindow
             editor.TextArea.Focus();
         }
 
-        if ( _closeAfterWrite && !_closed )
-        {
-            _closeAfterWrite = false;
-            Avalonia.Threading.Dispatcher.UIThread.Post( Close );
-        }
+        if ( !_closeAfterWrite || _closed )
+            return;
+        _closeAfterWrite = false;
+        Avalonia.Threading.Dispatcher.UIThread.Post( Close );
     }
 
     internal Task ExportRevisionToAsync( string path )
@@ -453,11 +449,10 @@ public sealed partial class StudioWindow
 
     private void FocusActiveCode()
     {
-        if ( State.ActivePath is { } active && Views[ State.ActiveSide ].Editors.TryGetValue( active, out var editor ) )
-        {
-            Activate();
-            editor.TextArea.Focus();
-        }
+        if ( State.ActivePath is not { } active || !Views[ State.ActiveSide ].Editors.TryGetValue( active, out var editor ) )
+            return;
+        Activate();
+        editor.TextArea.Focus();
     }
 
     private bool ReplacementSessionCurrent( EditingSession session )
@@ -706,13 +701,10 @@ public sealed partial class StudioWindow
         _commandRouter.Register( [ "remove-original-source", "remove-revision-source" ],
             id => RemoveBookAsync( RemovedSide( id ) ), id => BookRemovalUnavailable( RemovedSide( id ) ) );
         _commandRouter.Register( [ "open-original", "open-revision" ],
-            id =>
-        {
-            return ChooseBookSourceAsync( id == "open-original" ? BookSide.Original : BookSide.Revision );
-        } );
+            id => ChooseBookSourceAsync( id == "open-original" ? BookSide.Original : BookSide.Revision ) );
         _commandRouter.Register( "open-pdf", () => PickAndOpenAsync( UiText.OriginalPDF, [ FilePatterns.Pdf ], OpenPdfFromPathAsync ) );
-        _commandRouter.Register( "save", () => SaveLiveAsync(), () => FileCommandUnavailable( "save" ) );
-        _commandRouter.Register( "export", () => ExportLiveAsync(), () => FileCommandUnavailable( "export" ) );
+        _commandRouter.Register( "save", SaveLiveAsync, () => FileCommandUnavailable( "save" ) );
+        _commandRouter.Register( "export", ExportLiveAsync, () => FileCommandUnavailable( "export" ) );
         _commandRouter.Register( PublicationReadinessCommand, ShowPublicationReadinessAsync );
         _commandRouter.Register( "open-project", () => PickAndOpenAsync( UiText.OpenProject, [ FilePatterns.Project ],
             path => LoadProjectLiveAsync( path, confirmReplacement: true ) ) );

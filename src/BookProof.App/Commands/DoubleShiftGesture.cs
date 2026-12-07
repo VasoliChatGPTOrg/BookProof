@@ -22,11 +22,10 @@ internal sealed class DoubleShiftGesture( TimeSpan interval )
             return;
         }
 
-        if ( !_shiftDown )
-        {
-            _shiftDown = true;
-            _interrupted = false;
-        }
+        if ( _shiftDown )
+            return;
+        _shiftDown = true;
+        _interrupted = false;
     }
 
     /// <summary>True when this Shift release completes the second tap.</summary>

@@ -34,7 +34,7 @@ internal sealed class MetadataDialog : StudioDialog
             Pair( UiText.MetadataAuthor, _creator, UiText.MetadataLanguage, _language ),
             Labeled( UiText.MetadataIdentifier, _identifier ),
             Text( UiText.OtherMetadata, "muted" ) ],
-            PrimaryButton( UiText.ApplyMetadata, () => Candidate() ),
+            PrimaryButton( UiText.ApplyMetadata, Candidate ),
             others );
     }
 

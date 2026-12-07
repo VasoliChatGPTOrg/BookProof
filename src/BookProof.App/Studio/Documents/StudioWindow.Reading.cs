@@ -89,13 +89,12 @@ public sealed partial class StudioWindow
         {
             foreach ( var ( side, path ) in State.ReadingResources )
             {
-                if ( _syncReading.GetValueOrDefault( side ) && Session.BookFor( side ) is { } book && WorkspaceState.IsTextResource( book, path ) )
+                if ( !_syncReading.GetValueOrDefault( side ) || Session.BookFor( side ) is not { } book || !WorkspaceState.IsTextResource( book, path ) )
+                    continue;
+                State.ActiveResources[ side ] = path;
+                if ( State.ActiveSide == side )
                 {
-                    State.ActiveResources[ side ] = path;
-                    if ( State.ActiveSide == side )
-                    {
-                        State.ActivePath = path;
-                    }
+                    State.ActivePath = path;
                 }
             }
         }
@@ -152,11 +151,10 @@ public sealed partial class StudioWindow
             view.DesignReading = reading;
             State.DesignReadingResources[ side ] = path;
         }
-        if ( logical )
-        {
-            view.Reading = reading;
-            State.ReadingResources[ side ] = path;
-        }
+        if ( !logical )
+            return;
+        view.Reading = reading;
+        State.ReadingResources[ side ] = path;
     }
 
     private void CaptureDesignReading( BookSide side )
@@ -232,13 +230,12 @@ public sealed partial class StudioWindow
         var hit = editor.TextArea.TextView.GetPosition( new Point( x, offset + height * ReadingProbeFraction ) );
         var raw = hit is { } position && position.Line == line ? editor.Document.GetOffset( position.Line, position.Column ) : sourceLine.Offset;
         var sourceLocation = SourceLocation( buffer, raw );
-        if ( sourceLocation.BlockIndex is null && buffer.Error is null && Session.BookFor( side )?.FindDocument( buffer.Path ) is not null )
+        if ( sourceLocation.BlockIndex is not null || buffer.Error is not null || Session.BookFor( side )?.FindDocument( buffer.Path ) is null )
+            return new ReadingPosition( sourceLocation, offset % height / height );
+        var opening = SourceLocationModel( buffer ).Blocks.Select( DesignDocument.SourceStart ).FirstOrDefault( p => p >= raw && p <= sourceLine.EndOffset );
+        if ( opening is { } start )
         {
-            var opening = SourceLocationModel( buffer ).Blocks.Select( DesignDocument.SourceStart ).FirstOrDefault( p => p >= raw && p <= sourceLine.EndOffset );
-            if ( opening is { } start )
-            {
-                sourceLocation = SourceLocation( buffer, start );
-            }
+            sourceLocation = SourceLocation( buffer, start );
         }
         return new ReadingPosition( sourceLocation, offset % height / height );
     }

@@ -131,10 +131,12 @@ public sealed partial class StudioWindow
     private ( string Path, string Text )[] CaptureRevisionTextSources( Book book, string? path = null )
     {
         var drafts = Session.Buffers.Where( buffer => buffer.Side == BookSide.Revision ).ToDictionary( buffer => buffer.Path, StringComparer.Ordinal );
-        return book.AllDocuments
-            .Where( document => ( path is null || document.Path == path ) && drafts.GetValueOrDefault( document.Path )?.Error is null )
-            .Select( document => ( document.Path, drafts.GetValueOrDefault( document.Path )?.Draft ?? book.GetDocumentSource( document.Path ) ) )
-            .ToArray();
+        return
+        [
+            .. book.AllDocuments
+                .Where( document => ( path is null || document.Path == path ) && drafts.GetValueOrDefault( document.Path )?.Error is null )
+                .Select( document => ( document.Path, drafts.GetValueOrDefault( document.Path )?.Draft ?? book.GetDocumentSource( document.Path ) ) )
+        ];
     }
 
     /// <summary>The content selection for presentation only: reading it leaves pending navigation running.</summary>
@@ -182,7 +184,7 @@ public sealed partial class StudioWindow
     }
 
     private static DocumentSelection? DesignSelection( DocumentSelection? selection, DocumentLocation? position ) =>
-        selection ?? ( position is { } caret ? new( caret, caret ) : null );
+        selection ?? ( position is not null ? new( position, position ) : null );
 
     private bool SameDesignPoint( SourceBuffer buffer, DocumentLocation captured, DocumentLocation current )
     {

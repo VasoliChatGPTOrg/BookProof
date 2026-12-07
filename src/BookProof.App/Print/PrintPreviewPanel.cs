@@ -364,11 +364,12 @@ internal sealed class PrintPreviewPanel : Border, IDisposable
         var scale = UiText.Format( UiText.PrintPreviewScale, ShownPercent );
         _status.Text = string.Join( " · ", new[] { place, scale, Stale ? UiText.PrintPreviewUpdating : null }.OfType<string>() );
 
-        List<string> problems = [];
-        foreach ( var problem in ShownUnits.SelectMany( unit => GuideProblems( artifacts, unit.Unit ) ).Distinct() )
-        {
-            problems.Add( PrintProblemText.Of( problem ) );
-        }
+        List<string> problems =
+        [
+            .. ShownUnits.SelectMany( unit => GuideProblems( artifacts, unit.Unit ) )
+                .Distinct()
+                .Select( PrintProblemText.Of )
+        ];
 
         if ( View.Surface == PrintPreviewSurface.Pages && !artifacts.Sheets.Problems.IsEmpty )
         {

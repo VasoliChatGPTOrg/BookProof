@@ -28,11 +28,12 @@ public sealed partial class StudioWindow
             return UiText.NoChangesMatchTheCurrentFilters;
         if ( !_analysis.IsComparisonCurrent( Session.Project ) )
             return UiText.ReviewBatchChanged;
-        if ( scope == ReviewBatchScope.SelectedFile && ( _liveChange is null || LiveComparison.FileOf( _liveChange ) is null ) )
-            return UiText.ReviewBatchSelectFile;
-        if ( scope == ReviewBatchScope.SelectedChanges && SelectedVisibleChanges().IsEmpty )
-            return UiText.ReviewBatchSelectChanges;
-        return _liveChange is not null && _correction.After.Text != _liveChange.AfterText ? UiText.ReviewBatchPendingCorrection : null;
+        return scope switch
+        {
+            ReviewBatchScope.SelectedFile when _liveChange is null || LiveComparison.FileOf( _liveChange ) is null => UiText.ReviewBatchSelectFile,
+            ReviewBatchScope.SelectedChanges when SelectedVisibleChanges().IsEmpty => UiText.ReviewBatchSelectChanges,
+            _ => _liveChange is not null && _correction.After.Text != _liveChange.AfterText ? UiText.ReviewBatchPendingCorrection : null
+        };
     }
 
     private Task AcceptReviewBatchAsync( ReviewBatchScope scope ) => _reviewBatches.RunAsync( async work =>

@@ -8,7 +8,7 @@ namespace Vipl.BookProof.App.Files;
 /// </summary>
 internal sealed class CustomWorkspaceStore( string settingsPath )
 {
-    private static readonly object Gate = new();
+    private static readonly Lock Gate = new();
 
     internal ImmutableArray<CustomWorkspace> Read()
     {

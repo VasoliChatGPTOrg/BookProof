@@ -42,8 +42,7 @@ internal sealed class ProofingDictionariesPanel
 
     private static void Show( DictionarySection section, IReadOnlyList<ProofingTerm> terms )
     {
-        var old = section.Entries.ItemsSource as ViewChoice<ProofingTerm>[];
-        if ( old is null || old.Length != terms.Count || !old.Select( row => row.Value ).SequenceEqual( terms ) )
+        if ( section.Entries.ItemsSource is not ViewChoice<ProofingTerm>[] old || old.Length != terms.Count || !old.Select( row => row.Value ).SequenceEqual( terms ) )
         {
             var selected = ( section.Entries.SelectedItem as ViewChoice<ProofingTerm> )?.Value;
             var rows = terms.Select( entry => new ViewChoice<ProofingTerm>( entry, UiText.Format( UiText.TwoPartDetail, entry.Language, entry.Text ) ) ).ToArray();

@@ -19,7 +19,7 @@ internal static class CrashReporting
 
     private sealed record SavedReport( string Path, bool Terminating );
 
-    private static readonly object Gate = new();
+    private static readonly Lock Gate = new();
     private static readonly ConditionalWeakTable<Exception, SavedReport> Reports = new();
     private static readonly RepeatedErrorReports Repeats = new();
     private static int _installed, _dispatcherInstalled;

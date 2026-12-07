@@ -12,14 +12,14 @@ internal sealed class StyleOptimizationOptionsDialog : StudioDialog
         Classes.Add( "studio-style-optimization-options" );
         DialogOption<StyleOptimizationScope>[] scopes =
         [
-            .. ( selectionAvailable ? new[]
+            .. selectionAvailable ? new[]
             {
                 new DialogOption<StyleOptimizationScope>( StyleOptimizationScope.Selection, UiText.OptimizationSelection )
-            } : [] ),
-            .. ( currentAvailable ? new[]
+            } : [],
+            .. currentAvailable ? new[]
             {
                 new DialogOption<StyleOptimizationScope>( StyleOptimizationScope.CurrentHtml, UiText.OptimizationCurrentHtml )
-            } : [] ),
+            } : [],
             new( StyleOptimizationScope.EntireEpub, UiText.OptimizationEntireEpub )
         ];
         var scope = ChoiceField( "OptimizationScope", scopes, scopes[ 0 ].Value, UiText.OptimizationScope );

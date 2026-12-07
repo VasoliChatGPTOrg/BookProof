@@ -27,11 +27,10 @@ public sealed partial class StudioWindow
         var tabs = _document.Tools;
         tabs.SelectionChanged += ( _, e ) =>
         {
-            if ( ReferenceEquals( e.Source, tabs ) && ToolPaneSelected( "find" ) )
-            {
-                EnsureFindPaneSpace();
-                QueueFind( true );
-            }
+            if ( !ReferenceEquals( e.Source, tabs ) || !ToolPaneSelected( "find" ) )
+                return;
+            EnsureFindPaneSpace();
+            QueueFind( true );
         };
         _navigation.Changes.Filter.SelectionChanged += ( _, _ ) =>
         {
@@ -186,22 +185,22 @@ public sealed partial class StudioWindow
         var navigating = _navigatingFind.Enter();
         try
         {
-            if ( result.Target is SourceSearchMatch hit )
+            switch ( result.Target )
             {
-                await NavigateSourceMatchAsync( hit, _search.Current?.Books );
-                return;
-            }
-            if ( result.Target is TextChange change )
-            {
-                var current = _navigation.Changes.Results.Items.OfType<TextChange>().FirstOrDefault( c => c.Fingerprint == change.Fingerprint );
-                if ( current is null )
-                {
-                    QueueFind( true );
-                    GlobalStatus.Text = UiText.SearchResultsChangedRunFindAgain;
+                case SourceSearchMatch hit:
+                    await NavigateSourceMatchAsync( hit, _search.Current?.Books );
                     return;
-                }
-                await FocusToolAsync( WorkspaceDockingState.ChangesPane );
-                _navigation.Changes.Results.SelectedItem = current;
+                case TextChange change:
+                    var current = _navigation.Changes.Results.Items.OfType<TextChange>().FirstOrDefault( c => c.Fingerprint == change.Fingerprint );
+                    if ( current is null )
+                    {
+                        QueueFind( true );
+                        GlobalStatus.Text = UiText.SearchResultsChangedRunFindAgain;
+                        return;
+                    }
+                    await FocusToolAsync( WorkspaceDockingState.ChangesPane );
+                    _navigation.Changes.Results.SelectedItem = current;
+                    break;
             }
         }
         finally
@@ -258,7 +257,12 @@ public sealed partial class StudioWindow
             view.Editor = prior?.Editor ?? ( State.ActiveSide == side ? State.Editor : EditorView.Design );
             view.ActiveSubview = prior?.ActiveSubview ?? EditorView.Design;
         }
-        var renderer = view.Editor == EditorView.Code ? EditorView.Code : view.Editor == EditorView.Design ? EditorView.Design : view.ActiveSubview;
+        var renderer = view.Editor switch
+        {
+            EditorView.Code => EditorView.Code,
+            EditorView.Design => EditorView.Design,
+            _ => view.ActiveSubview
+        };
         await OpenExplorerLocationAsync( selection.Anchor );
         if ( buffer.Draft != hit.Document.Source )
             return;
@@ -356,10 +360,10 @@ public sealed partial class StudioWindow
         } );
         _commandRouter.Register( "find-next", () => MoveFindAsync( 1 ) );
         _commandRouter.Register( "find-previous", () => MoveFindAsync( - 1 ) );
-        _commandRouter.Register( "find-selected", () => NavigateFindResultAsync() );
+        _commandRouter.Register( "find-selected", NavigateFindResultAsync );
         _commandRouter.Register( "replace", () => PreviewFindReplacementAsync( false ) );
         _commandRouter.Register( "replace-all", () => PreviewFindReplacementAsync( true ) );
-        _commandRouter.Register( "undo-replacement", () => UndoFindReplacementAsync() );
+        _commandRouter.Register( "undo-replacement", UndoFindReplacementAsync );
     }
 
     private string EmptyFindStatus()

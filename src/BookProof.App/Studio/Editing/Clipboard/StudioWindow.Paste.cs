@@ -28,12 +28,10 @@ public sealed partial class StudioWindow
             ( source, _, _, ct ) =>
             {
                 var range = ContentTextRange( context.Selection );
-                if ( acrossBlocks )
-                {
-                    var reduced = SourceParagraphKeys.ReplaceAcrossBlocks( source, range.Anchor, range.Active, "", ct );
-                    return SourcePaste.Apply( reduced.Text, reduced.Anchor, reduced.Active, content, mode.Value, context.Profile, ct );
-                }
-                return SourcePaste.Apply( source, range.Anchor, range.Active, content, mode.Value, context.Profile, ct );
+                if ( !acrossBlocks )
+                    return SourcePaste.Apply( source, range.Anchor, range.Active, content, mode.Value, context.Profile, ct );
+                var reduced = SourceParagraphKeys.ReplaceAcrossBlocks( source, range.Anchor, range.Active, "", ct );
+                return SourcePaste.Apply( reduced.Text, reduced.Anchor, reduced.Active, content, mode.Value, context.Profile, ct );
             },
             UiText.PasteAddedToDraft,
             Current );

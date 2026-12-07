@@ -22,9 +22,7 @@ internal static class DockDropTargets
             return DockRegion.Bottom;
         if ( point.X < size.Width * LeftDropFraction )
             return DockRegion.Left;
-        if ( point.X > size.Width * RightDropFraction )
-            return DockRegion.Right;
-        return DockRegion.Bottom;
+        return point.X > size.Width * RightDropFraction ? DockRegion.Right : DockRegion.Bottom;
     }
 
     /// <summary>

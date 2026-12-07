@@ -10,17 +10,15 @@ internal sealed class PaperFavorites( string path )
 
     private readonly PreferenceStore<string[]> _store = new( path, [], normalize: Known );
 
-    internal string SettingsPath => _store.FilePath;
-
     internal bool Contains( string id ) => _store.Current.Contains( id, StringComparer.Ordinal );
 
-    /// <summary>Marks or unmarks a catalog format; returns false and keeps the favorites when they cannot be saved.</summary>
-    internal bool Set( string id, bool favorite )
+    /// <summary>Marks or unmarks a catalog format; the favorites stay as they were when they cannot be saved.</summary>
+    internal void Set( string id, bool favorite )
     {
         if ( Contains( id ) == favorite || PaperCatalog.Resolve( id ) is not { IsCustom: false } )
-            return true;
+            return;
         string[] changed = favorite ? [ .. _store.Current, id ] : [ .. _store.Current.Where( kept => kept != id ) ];
-        return _store.TryWrite( changed );
+        _store.TryWrite( changed );
     }
 
     private static string[] Known( string[] ids ) => [ .. ids.Where( id => PaperCatalog.Resolve( id ) is { IsCustom: false } ).Distinct( StringComparer.Ordinal ) ];

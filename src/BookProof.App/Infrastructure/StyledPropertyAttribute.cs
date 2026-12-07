@@ -6,7 +6,7 @@ namespace Vipl.BookProof.App.Infrastructure;
 /// itself as an owner of the property of the same name that type registered, keeping one property identity.
 /// Change handlers and layout invalidation stay in the control.
 /// </summary>
-[ AttributeUsage( AttributeTargets.Property, Inherited = false ) ]
+[ AttributeUsage( AttributeTargets.Property ) ]
 internal sealed class StyledPropertyAttribute( Type? registeredBy = null ) : Attribute
 {
     /// <summary>

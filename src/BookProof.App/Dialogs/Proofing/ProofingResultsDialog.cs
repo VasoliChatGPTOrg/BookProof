@@ -4,7 +4,7 @@ internal sealed class ProofingResultsDialog : FindingNavigationDialog<ProofingDi
 {
     internal ProofingResultsDialog( string scope, ProofingSettings settings, IReadOnlyList<ProofingDiagnostic> diagnostics,
         ProofingProviders? providers, string spellingDirectory )
-        : base( UiText.RibbonCheck, scope, Summary( settings, diagnostics.Count, providers, spellingDirectory ), diagnostics.Select( Row ).ToArray() )
+        : base( UiText.RibbonCheck, scope, Summary( settings, diagnostics.Count, providers, spellingDirectory ), [ .. diagnostics.Select( Row ) ] )
     {
     }
 

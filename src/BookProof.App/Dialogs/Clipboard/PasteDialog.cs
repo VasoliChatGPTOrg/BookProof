@@ -8,12 +8,11 @@ internal sealed class PasteDialog : StudioDialog
         Title = UiText.PasteWithOptions;
         SizeToContent = SizeToContent.Height;
         var modes = ChoiceField( "PasteMode",
-            new DialogOption<PasteMode>[]
-        {
-            new( PasteMode.PlainText, UiText.PastePlainText ),
-            new( PasteMode.SupportedFormatting, UiText.PasteSupportedFormatting ),
-            new( PasteMode.MatchTargetStyle, UiText.PasteMatchTargetStyle )
-        },
+            [
+                new( PasteMode.PlainText, UiText.PastePlainText ),
+                new( PasteMode.SupportedFormatting, UiText.PasteSupportedFormatting ),
+                new( PasteMode.MatchTargetStyle, UiText.PasteMatchTargetStyle )
+            ],
             PasteMode.MatchTargetStyle,
             UiText.PasteMode );
         var preview = TextField( "PastePreview", content.Text, UiText.PastePreview );

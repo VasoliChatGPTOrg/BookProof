@@ -31,15 +31,13 @@ public sealed partial class StudioWindow
     private readonly SuppressionScope _updatingStyleControls = new();
 
     /// <summary>The Styles panel's live list of the book's styles, with the commands its rows registered.</summary>
-    private readonly StackPanel _stylesPanelList = new()
+    internal StackPanel StylesPanelList { get; } = new()
     {
         Name = "StudioStylesPanelList",
         Classes = { "studio-styles-panel-list" }
     };
 
     private List<( string Id, Control Control )> _stylesPanelCommands = [];
-
-    internal StackPanel StylesPanelList => _stylesPanelList;
 
     /// <summary>Retires the previous gallery's command controls, including those built before actions were attached.</summary>
     private void ReplaceStyleGallery( IReadOnlyList<NamedStyle> styles )
@@ -68,7 +66,7 @@ public sealed partial class StudioWindow
 
         List<( string Id, Control Control )> commands = [];
         var usage = Session.Project.After is { } book ? StyleUsage.Counts( book, styles ) : null;
-        _stylesPanelList.Children.Clear();
+        StylesPanelList.Children.Clear();
         foreach ( var style in styles )
         {
             var command = SelectStyleCommand( style.Id );
@@ -82,7 +80,7 @@ public sealed partial class StudioWindow
             var uses = usage?.GetValueOrDefault( style.Id ) ?? 0;
             var count = Text( UiText.Format( UiText.StyleParagraphCount, uses ), "muted" );
             Avalonia.Automation.AutomationProperties.SetName( count, UiText.Format( UiText.StyleUsageDescription, name, uses ) );
-            _stylesPanelList.Children.Add( Row( button, count ) );
+            StylesPanelList.Children.Add( Row( button, count ) );
         }
 
         _stylesPanelCommands = commands;
@@ -209,15 +207,14 @@ public sealed partial class StudioWindow
         StyleSelection = selection;
         ActivateBookSource( buffer.Side, buffer.Path );
         var view = State.ViewFor( buffer.Side, buffer.Path );
-        if ( !preserveSelection && view.Position?.BlockIndex != index && Views[ buffer.Side ].TryGetDesignBlock( ( buffer.Path, index ), out var target ) && target.Tag is DocumentLocation location )
+        if ( preserveSelection || view.Position?.BlockIndex == index || !Views[ buffer.Side ].TryGetDesignBlock( ( buffer.Path, index ), out var target ) || target.Tag is not DocumentLocation location )
+            return;
+        view.Position = location with
         {
-            view.Position = location with
-            {
-                BlockIndex = index
-            };
-            view.Selection = new( view.Position, view.Position );
-            NavigationChanged( buffer.Side, false );
-        }
+            BlockIndex = index
+        };
+        view.Selection = new( view.Position, view.Position );
+        NavigationChanged( buffer.Side, false );
     }
 
     private void SelectCodeParagraph( SourceBuffer buffer, int offset )

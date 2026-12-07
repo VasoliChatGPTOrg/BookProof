@@ -28,11 +28,10 @@ internal static class ValidationStatusText
             _ => summary
         };
         var detail = Detail( state );
-        if ( state.Phase == ValidationPhase.Drafts && preview is not null )
-        {
-            summary = DraftSummary( preview );
-            detail += "\n" + summary;
-        }
+        if ( state.Phase != ValidationPhase.Drafts || preview is null )
+            return new( detail, summary, global, state.IsStale );
+        summary = DraftSummary( preview );
+        detail += "\n" + summary;
         return new( detail, summary, global, state.IsStale );
     }
 
@@ -60,16 +59,13 @@ internal static class ValidationStatusText
                 state.Check.Counts.Errors,
                 state.Check.Counts.Warnings )
         };
-        if ( state.Phase == ValidationPhase.Drafts )
+        detail += state.Phase switch
         {
-            detail += state.InvalidDrafts > 0
-                ? UiText.Format( UiText.ValidationInvalidDraftsSuffix, state.PendingDrafts, state.InvalidDrafts )
-                : UiText.Format( UiText.ValidationPendingDraftsSuffix, state.PendingDrafts );
-        }
-        else if ( state.Phase == ValidationPhase.Stale )
-        {
-            detail += UiText.ValidationStaleSuffix;
-        }
+            ValidationPhase.Drafts when state.InvalidDrafts > 0 => UiText.Format( UiText.ValidationInvalidDraftsSuffix, state.PendingDrafts, state.InvalidDrafts ),
+            ValidationPhase.Drafts => UiText.Format( UiText.ValidationPendingDraftsSuffix, state.PendingDrafts ),
+            ValidationPhase.Stale => UiText.ValidationStaleSuffix,
+            _ => ""
+        };
         return state.HasRevision ? detail + UiText.InternalValidationSuffix : detail;
     }
 
@@ -79,8 +75,8 @@ internal static class ValidationStatusText
             return UiText.ValidationFailedSummary;
         if ( !hasRevision )
             return UiText.NoRevisionValidatedCounts;
-        if ( check.Version < 0 )
-            return UiText.ValidationPending;
-        return UiText.Format( UiText.ValidationProblemCounts, check.Counts.Errors, check.Counts.Warnings, check.Counts.Suggestions );
+        return check.Version < 0
+            ? UiText.ValidationPending
+            : UiText.Format( UiText.ValidationProblemCounts, check.Counts.Errors, check.Counts.Warnings, check.Counts.Suggestions );
     }
 }

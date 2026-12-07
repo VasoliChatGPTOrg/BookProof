@@ -152,9 +152,9 @@ internal sealed class ZoteroLibraryDialog : StudioDialog, IDisposable
             return shown == 0 ? UiText.ZoteroLibraryEmpty : UiText.Format( UiText.ZoteroLibraryShowing, shown, total );
         if ( reading.Status is not ( ReferenceProviderStatus.Unauthorized or ReferenceProviderStatus.Throttled ) )
             return shown == 0 ? UiText.ZoteroLibraryOfflineEmpty : UiText.Format( UiText.ZoteroLibraryOffline, shown, total );
-        if ( shown == 0 )
-            return UiText.ZoteroLibraryNoRememberedMatch;
-        return UiText.Format( reading.Status == ReferenceProviderStatus.Throttled ? UiText.ZoteroLibraryThrottled : UiText.ZoteroLibraryRefused, shown, total );
+        return shown == 0
+            ? UiText.ZoteroLibraryNoRememberedMatch
+            : UiText.Format( reading.Status == ReferenceProviderStatus.Throttled ? UiText.ZoteroLibraryThrottled : UiText.ZoteroLibraryRefused, shown, total );
     }
 
     /// <summary>Type, creators, date, title and edition, then whether the record is already in the project.</summary>

@@ -22,7 +22,7 @@ internal sealed class UnicodeInsertionDialog : StudioDialog
         var choices = new ComboBox();
         var error = Text( UiText.InvalidUnicodeCodePoint );
         error.TextWrapping = TextWrapping.Wrap;
-        var insert = PrimaryButton( UiText.Insert, () => Selected() );
+        var insert = PrimaryButton( UiText.Insert, Selected );
         var symbols = new[]
         {
             Choice( '§', UiText.UnicodeSection ),

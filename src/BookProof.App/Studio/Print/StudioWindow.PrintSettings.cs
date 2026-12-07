@@ -8,9 +8,7 @@ public sealed partial class StudioWindow
     private static readonly PrintSettingCategory[] PreparationCategories =
         [ PrintSettingCategory.TextNormalization, PrintSettingCategory.Heuristics, PrintSettingCategory.StructureDetection ];
 
-    private PrintSettingsPanel? _printSettings;
-
-    internal PrintSettingsPanel PrintSettings => _printSettings ??= BuildPrintSettings();
+    internal PrintSettingsPanel PrintSettings => field ??= BuildPrintSettings();
 
     /// <summary>The project's print profile: the one its workspace state carries, or a new one that states nothing.</summary>
     private PrintProfile ProjectPrintProfile =>

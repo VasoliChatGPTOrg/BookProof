@@ -360,11 +360,10 @@ public sealed partial class DockWorkspace
                 return;
             var current = e.GetPosition( _grid );
             moved |= ExceedsDragThreshold( p, current );
-            if ( moved )
-            {
-                _grid.Opacity = DraggingOpacity;
-                ShowDropPreview( current );
-            }
+            if ( !moved )
+                return;
+            _grid.Opacity = DraggingOpacity;
+            ShowDropPreview( current );
         };
         handle.PointerReleased += ( _, e ) =>
         {
@@ -420,14 +419,12 @@ public sealed partial class DockWorkspace
             _regions[ pane.Region ].Items.Remove( pane.Tab );
             pane.Tab = null;
         }
-        if ( pane.Floating is not null )
-        {
-            var window = pane.Floating;
-            pane.Bounds = CaptureBounds( window );
-            pane.Floating = null;
-            window.Release( pane.Content );
-            window.Close();
-        }
+        if ( pane.Floating is not { } window )
+            return;
+        pane.Bounds = CaptureBounds( window );
+        pane.Floating = null;
+        window.Release( pane.Content );
+        window.Close();
     }
 
     private void Dock( Pane pane, DockRegion region, int? index = null )

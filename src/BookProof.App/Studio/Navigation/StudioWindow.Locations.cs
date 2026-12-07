@@ -21,21 +21,19 @@ public sealed partial class StudioWindow
 
     private void CaptureCodeSelection( SourceBuffer buffer, NativeCodeEditor editor, DocumentViewState state )
     {
-        var selection = SourceSelection.Capture( editor );
-        var active = Math.Clamp( selection.Active, 0, buffer.Draft.Length );
-        var anchor = selection.Anchor;
+        var ( anchor, captured ) = SourceSelection.Capture( editor );
+        var active = Math.Clamp( captured, 0, buffer.Draft.Length );
         var start = editor.SelectionStart;
         var end = start + editor.SelectionLength;
         state.SelectionStart = start;
         state.SelectionEnd = end;
         state.Selection = new( SourceLocation( buffer, anchor ), SourceLocation( buffer, active ) );
         state.Position = state.Selection.Active;
-        if ( editor.IsKeyboardFocusWithin )
-        {
-            LinkCodeSelection( buffer );
-            SuppressCaretViewportReads( buffer.Side );
-            NavigationChanged( buffer.Side, false );
-        }
+        if ( !editor.IsKeyboardFocusWithin )
+            return;
+        LinkCodeSelection( buffer );
+        SuppressCaretViewportReads( buffer.Side );
+        NavigationChanged( buffer.Side, false );
     }
 
     private int ResolveSourceOffset( SourceBuffer buffer, DocumentLocation? location, int fallback )

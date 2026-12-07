@@ -347,7 +347,6 @@ public sealed partial class StudioWindow : Window
     {
         var tabs = _document.Tools;
         tabs.Items.Add( _correction.Tab );
-        var problems = _problems;
         tabs.Items.Add( new TabItem
         {
             Header = UiText.Validation,
@@ -359,7 +358,7 @@ public sealed partial class StudioWindow : Window
                     VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
                     Content = new StackPanel
                     {
-                        Children = { _validation.Scope, BuildSourceDiagnostics(), problems }
+                        Children = { _validation.Scope, BuildSourceDiagnostics(), _problems }
                     }
                 } )
         } );
@@ -407,18 +406,7 @@ public sealed partial class StudioWindow : Window
         }
         if ( entire )
         {
-            text.Children.Add( Text( UiText.Format( UiText.PreviewChapterBoundary, "Text/Uvod.xhtml" ), "muted" ) );
-            text.Children.Add( new TextBlock
-            {
-                Text = Preview.NextHeading,
-                FontFamily = Serif,
-                Classes = { "studio-preview-heading" },
-                FontWeight = FontWeight.Bold
-            } );
-            foreach ( var paragraph in Preview.Paragraphs.Take( 3 ) )
-            {
-                text.Children.Add( PreviewParagraph( paragraph ) );
-            }
+            AddNextChapterPreview( text );
         }
         return new ScrollViewer
         {
@@ -430,6 +418,22 @@ public sealed partial class StudioWindow : Window
         };
     }
 
+    private static void AddNextChapterPreview( StackPanel text )
+    {
+        text.Children.Add( Text( UiText.Format( UiText.PreviewChapterBoundary, "Text/Uvod.xhtml" ), "muted" ) );
+        text.Children.Add( new TextBlock
+        {
+            Text = Preview.NextHeading,
+            FontFamily = Serif,
+            Classes = { "studio-preview-heading" },
+            FontWeight = FontWeight.Bold
+        } );
+        foreach ( var paragraph in Preview.Paragraphs.Take( 3 ) )
+        {
+            text.Children.Add( PreviewParagraph( paragraph ) );
+        }
+    }
+
     private static SelectableTextBlock PreviewParagraph( string paragraph ) => new()
     {
         Text = paragraph,
@@ -438,7 +442,7 @@ public sealed partial class StudioWindow : Window
         FontFamily = Serif
     };
 
-    private static TextBox CodePreview( bool original = false ) => new TextBox
+    private static TextBox CodePreview( bool original = false ) => new()
     {
         Text = original ? Preview.Source.Replace( Preview.RevisedWord, Preview.OriginalWord ) : Preview.Source,
         IsReadOnly = true,
@@ -449,7 +453,7 @@ public sealed partial class StudioWindow : Window
         TextWrapping = TextWrapping.NoWrap
     };
 
-    private Grid PdfPreview() => new Grid
+    private Grid PdfPreview() => new()
     {
         RowDefinitions = StudioLayout.Rows( "Preview.Pdf.Rows" ),
         Children =
@@ -477,7 +481,7 @@ public sealed partial class StudioWindow : Window
 
     internal Button Cmd( string id, string label, string? icon = null, bool primary = false, bool checkable = false )
     {
-        Button button = checkable ? new ToggleButton() : new Button();
+        var button = checkable ? new ToggleButton() : new Button();
         button.Tag = id;
         button.VerticalAlignment = VerticalAlignment.Center;
         button.Classes.Add( "studio-command-surface" );
@@ -498,11 +502,10 @@ public sealed partial class StudioWindow : Window
         Describe( button, label );
         ToolTip.SetTip( button, CommandTip( id, label ) );
         Track( id, button );
-        if ( _actionsAttached )
-        {
-            button.Click += ( _, _ ) => StartCommand( id );
-            Views.Register( () => Commands[ id ].Remove( button ) );
-        }
+        if ( !_actionsAttached )
+            return button;
+        button.Click += ( _, _ ) => StartCommand( id );
+        Views.Register( () => Commands[ id ].Remove( button ) );
         return button;
     }
 

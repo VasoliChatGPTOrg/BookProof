@@ -42,7 +42,7 @@ internal static partial class DictionaryLookupText
         Article( match.Entry ) );
 
     /// <summary>The article as plain text: markup is shown as its text and never interpreted.</summary>
-    internal static string Article( LexicalEntry entry ) => string.Join( "\n",
+    private static string Article( LexicalEntry entry ) => string.Join( "\n",
         entry.Parts
             .Select( part => part.Kind switch
             {
@@ -77,7 +77,7 @@ internal sealed class DictionaryLookupDialog : StudioDialog
     private readonly ListBox _results, _dictionaries;
     private readonly TextBlock _status;
 
-    internal LexicalLookupResult? Result { get; private set; }
+    private LexicalLookupResult? Result { get; set; }
 
     internal DictionaryLookupDialog( DictionaryLookupRequest request )
     {

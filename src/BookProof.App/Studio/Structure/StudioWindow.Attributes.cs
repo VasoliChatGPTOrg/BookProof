@@ -2,7 +2,7 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private void RegisterAttributeCommands() => _commandRouter.Register( "element-attributes", EditElementAttributesAsync, () => ContentEditingUnavailable() );
+    private void RegisterAttributeCommands() => _commandRouter.Register( "element-attributes", EditElementAttributesAsync, ContentEditingUnavailable );
 
     /// <summary>
     /// Edits the attributes of the element at the selection. Applying commits pending drafts with the change as one

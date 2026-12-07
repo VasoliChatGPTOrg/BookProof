@@ -48,11 +48,10 @@ internal sealed class DesignImages( Book? book, string documentPath ) : IDisposa
 
     private Task<Bitmap?> Get( string key, double scale, Func<Bitmap?> decode )
     {
-        if ( !_images.TryGetValue( ( key, scale ), out var image ) )
-        {
-            image = DecodeAsync( decode );
-            _images.Add( ( key, scale ), image );
-        }
+        if ( _images.TryGetValue( ( key, scale ), out var image ) )
+            return image;
+        image = DecodeAsync( decode );
+        _images.Add( ( key, scale ), image );
         return image;
     }
 

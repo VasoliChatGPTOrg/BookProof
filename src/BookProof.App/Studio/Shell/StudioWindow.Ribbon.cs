@@ -140,14 +140,15 @@ public sealed partial class StudioWindow
             var header = ( e.Source as Visual )?.GetSelfAndVisualAncestors().OfType<TabItem>().FirstOrDefault( t => Ribbon.Items.Contains( t ) );
             if ( header is null )
                 return;
-            if ( e.ClickCount == 1 && State.RibbonCollapsed )
+            switch ( e.ClickCount )
             {
-                PeekRibbon( true );
-            }
-            if ( e.ClickCount == 2 )
-            {
-                SetRibbonCollapsed( !State.RibbonCollapsed );
-                e.Handled = true;
+                case 1 when State.RibbonCollapsed:
+                    PeekRibbon( true );
+                    break;
+                case 2:
+                    SetRibbonCollapsed( !State.RibbonCollapsed );
+                    e.Handled = true;
+                    break;
             }
         },
             RoutingStrategies.Tunnel,

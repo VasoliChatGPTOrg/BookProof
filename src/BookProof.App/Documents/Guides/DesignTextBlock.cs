@@ -14,7 +14,7 @@ internal sealed partial class DesignTextBlock : SelectableTextBlock
     /// <summary>The reader's annotations on this block's text, as display ranges; drawing them never changes the text or its layout.</summary>
     internal IReadOnlyList<AnnotationMark> Annotations
     {
-        get => field;
+        get;
         set
         {
             field = value;
@@ -27,7 +27,7 @@ internal sealed partial class DesignTextBlock : SelectableTextBlock
     /// <summary>The reader's ink on this block, in the order it was drawn; drawing it never changes the text or its layout.</summary>
     internal IReadOnlyList<InkMark> Strokes
     {
-        get => field;
+        get;
         set
         {
             field = value;
@@ -43,7 +43,7 @@ internal sealed partial class DesignTextBlock : SelectableTextBlock
     /// </summary>
     internal bool TakesInk
     {
-        get => field;
+        get;
         set
         {
             if ( field == value )
@@ -65,12 +65,12 @@ internal sealed partial class DesignTextBlock : SelectableTextBlock
         using ( _releasingFocus.Enter() )
         {
             base.OnLostFocus( e );
-            if ( anchor != active && ( e.NewFocusedElement is null or TabItem || e.NewFocusedElement is Visual target &&
-                target.GetSelfAndVisualAncestors().Any( control => control is Button or SplitButton or MenuItem or ComboBox ) ) )
-            {
-                SetCurrentValue( SelectionStartProperty, anchor );
-                SetCurrentValue( SelectionEndProperty, active );
-            }
+            var keepsSelection = e.NewFocusedElement is null or TabItem || e.NewFocusedElement is Visual target &&
+                target.GetSelfAndVisualAncestors().Any( control => control is Button or SplitButton or MenuItem or ComboBox );
+            if ( anchor == active || !keepsSelection )
+                return;
+            SetCurrentValue( SelectionStartProperty, anchor );
+            SetCurrentValue( SelectionEndProperty, active );
         }
     }
 

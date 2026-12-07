@@ -21,7 +21,7 @@ internal sealed class PdfRegionDialog : StudioDialog
                 Minimum = 0,
                 Maximum = 100,
                 Value = ( decimal ) ( value * 100 ),
-                Increment = 1,
+                Increment = 1
             };
             Register( "Region" + key, field, UiText.Format( UiText.RegionPercentOfImage, label ) );
             fields[ key ] = field;

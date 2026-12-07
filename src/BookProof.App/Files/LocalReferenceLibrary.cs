@@ -27,7 +27,7 @@ internal sealed class LocalReferenceLibrary( string path )
         {
             using var source = File.OpenRead( path );
             var library = JsonSerializer.Deserialize<CitationLibrary>( source );
-            if ( library is null || library.Occurrences.IsDefaultOrEmpty == false || library.Style is not null )
+            if ( library is null || !library.Occurrences.IsDefaultOrEmpty || library.Style is not null )
             {
                 throw new InvalidDataException( UiText.LocalReferenceLibraryInvalid );
             }

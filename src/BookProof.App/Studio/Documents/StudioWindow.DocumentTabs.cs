@@ -146,23 +146,23 @@ public sealed partial class StudioWindow
                     GlobalStatus.Text = UiText.TheDocumentChangedWhileTheClosePromptWasOpen;
                     return;
                 }
-                if ( choice == ConfirmationChoice.Save )
+                switch ( choice )
                 {
-                    await SaveLiveAsync();
-                    if ( _closed || !ReferenceEquals( session, Session ) || session.Dirty || session.HasDrafts )
-                    {
-                        GlobalStatus.Text = UiText.TheProjectWasNotFullySavedTheDocumentRemains;
+                    case ConfirmationChoice.Save:
+                        await SaveLiveAsync();
+                        if ( _closed || !ReferenceEquals( session, Session ) || session.Dirty || session.HasDrafts )
+                        {
+                            GlobalStatus.Text = UiText.TheProjectWasNotFullySavedTheDocumentRemains;
+                            return;
+                        }
+                        break;
+                    case ConfirmationChoice.Discard:
+                        buffer.Discard();
+                        break;
+                    case ConfirmationChoice.Cancel:
+                    case ConfirmationChoice.Replace:
+                        GlobalStatus.Text = UiText.CloseDocumentCanceled;
                         return;
-                    }
-                }
-                else if ( choice == ConfirmationChoice.Discard )
-                {
-                    buffer.Discard();
-                }
-                else
-                {
-                    GlobalStatus.Text = UiText.CloseDocumentCanceled;
-                    return;
                 }
             }
             if ( session.BookFor( location.Side ) is not { } current || !State.CloseOpenDocument( current, location ) )

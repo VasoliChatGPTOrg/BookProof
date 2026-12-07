@@ -33,7 +33,7 @@ public sealed partial class StudioWindow
         switch ( pane )
         {
             case "styles":
-                actions.Children.Add( _stylesPanelList );
+                actions.Children.Add( StylesPanelList );
                 actions.Children.Add( Cmd( "new-style", UiText.NewStyle, "plus" ) );
                 actions.Children.Add( Cmd( "modify-style", UiText.ModifyStyle, "edit" ) );
                 actions.Children.Add( Cmd( "stylesheet", UiText.Stylesheet, "stylesheet" ) );
@@ -58,7 +58,7 @@ public sealed partial class StudioWindow
                 break;
                 string Title( string id ) => _ribbonGaps.GetValueOrDefault( id )?.Title ?? CommandTitle( id );
             case "source":
-                actions.Children.Add( _sourcePanelEditor );
+                actions.Children.Add( SourcePanelEditor );
                 actions.Children.Add( Cmd( "view-code", UiText.RibbonEditHtml, "code" ) );
                 actions.Children.Add( Cmd( "drafts", UiText.RibbonDrafts, "draft" ) );
                 break;

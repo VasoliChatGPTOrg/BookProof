@@ -116,7 +116,7 @@ internal sealed class SourceEditorFeatures : IBackgroundRenderer, IDisposable
         {
             if ( Manager.AllFoldings.Any() )
             {
-                _collapsed = Manager.AllFoldings.Where( fold => fold.IsFolded ).Select( fold => _editor.Document.CreateAnchor( fold.StartOffset ) ).ToList();
+                _collapsed = [ .. Manager.AllFoldings.Where( fold => fold.IsFolded ).Select( fold => _editor.Document.CreateAnchor( fold.StartOffset ) ) ];
             }
 
             Manager.Clear();
@@ -208,10 +208,7 @@ internal sealed class SourceEditorFeatures : IBackgroundRenderer, IDisposable
             var caretFold = header is null ? null : Manager.AllFoldings.FirstOrDefault( fold => fold.StartOffset == header.Offset );
             caretFold ??= Manager.AllFoldings.Where( fold => _editor.Document.GetLineByOffset( fold.StartOffset ).LineNumber == _editor.TextArea.Caret.Line ).OrderBy( fold => fold.EndOffset - fold.StartOffset ).FirstOrDefault()
                 ?? Manager.AllFoldings.Where( fold => caret >= fold.StartOffset && caret <= fold.EndOffset ).OrderBy( fold => fold.EndOffset - fold.StartOffset ).FirstOrDefault();
-            if ( caretFold is not null )
-            {
-                caretFold.IsFolded = !caretFold.IsFolded;
-            }
+            caretFold?.IsFolded = !caretFold.IsFolded;
         }
         else
         {
@@ -221,7 +218,7 @@ internal sealed class SourceEditorFeatures : IBackgroundRenderer, IDisposable
             }
         }
 
-        _collapsed = Manager.AllFoldings.Where( fold => fold.IsFolded ).Select( fold => _editor.Document.CreateAnchor( fold.StartOffset ) ).ToList();
+        _collapsed = [ .. Manager.AllFoldings.Where( fold => fold.IsFolded ).Select( fold => _editor.Document.CreateAnchor( fold.StartOffset ) ) ];
     }
 
     public void Draw( TextView textView, DrawingContext context )
@@ -264,17 +261,16 @@ internal sealed class SourceEditorFeatures : IBackgroundRenderer, IDisposable
                 }
             }
         }
-        if ( _view.SourceMatchBrackets && HasCurrentAnalysis && _analysis!.PairAt( _editor.CaretOffset ) is { } pair && Brush( "Studio.Accent" ) is { } accent )
+        if ( !_view.SourceMatchBrackets || !HasCurrentAnalysis || _analysis!.PairAt( _editor.CaretOffset ) is not { } pair || Brush( "Studio.Accent" ) is not { } accent )
+            return;
+        foreach ( var span in new[] { pair.Opening, pair.Closing } )
         {
-            foreach ( var span in new[] { pair.Opening, pair.Closing } )
+            foreach ( var rect in BackgroundGeometryBuilder.GetRectsForSegment( textView, new SimpleSegment( span.Offset, span.Length ) ) )
             {
-                foreach ( var rect in BackgroundGeometryBuilder.GetRectsForSegment( textView, new SimpleSegment( span.Offset, span.Length ) ) )
-                {
-                    if ( !rect.Intersects( visible ) )
-                        continue;
-                    context.DrawRectangle( null, new Pen( accent, 1.5 ), rect.Inflate( .5 ) );
-                    BracketRectanglesDrawn ++;
-                }
+                if ( !rect.Intersects( visible ) )
+                    continue;
+                context.DrawRectangle( null, new Pen( accent, 1.5 ), rect.Inflate( .5 ) );
+                BracketRectanglesDrawn ++;
             }
         }
 

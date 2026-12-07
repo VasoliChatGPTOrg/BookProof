@@ -6,7 +6,7 @@ internal sealed class OcrFindingsDialog : FindingNavigationDialog<DocumentLocati
         : base( UiText.RibbonOcrErrors,
             scope,
             findings.Count == 0 ? UiText.NoOcrFindings : UiText.OcrFindingsAreCandidates,
-            findings.Select( item => Row( item.Path, item.Finding ) ).ToArray() )
+            [ .. findings.Select( item => Row( item.Path, item.Finding ) ) ] )
     {
     }
 

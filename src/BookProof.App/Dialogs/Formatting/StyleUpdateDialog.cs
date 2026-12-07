@@ -8,6 +8,4 @@ internal sealed class StyleUpdateDialog( StyleUpdatePreview preview ) : CssPrope
         property.Mixed ? UiText.Format( UiText.MixedStylePropertyValues, property.Property,
             string.Join( ", ", property.Values.Select( value => value ?? UiText.Inherited ) ) ) : property.Property,
         property.Mixed ? null : property.Values[ 0 ],
-        property.Mixed ) ) ] )
-{
-}
+        property.Mixed ) ) ] );

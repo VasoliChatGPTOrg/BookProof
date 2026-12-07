@@ -267,7 +267,7 @@ public sealed partial class DocumentFlowPanel : Panel
         }
     }
 
-    private Rect? BoundsInPaper( Control? control ) => control is not null && control.TranslatePoint( default, this ) is { } origin
+    private Rect? BoundsInPaper( Control? control ) => control?.TranslatePoint( default, this ) is { } origin
         ? new( origin, control.Bounds.Size ) : null;
 
     /// <summary>
@@ -282,13 +282,11 @@ public sealed partial class DocumentFlowPanel : Panel
         if ( offset == 0 )
             return new( origin.Y - _paragraphGap / 2, null, 0 );
         var block = mark.Block is DeferredDesignParagraph deferred ? deferred.Child : mark.Block;
-        if ( EditableDesignParagraph.DisplayOf( block ) is { } display && display.TranslatePoint( default, this ) is { } text )
-        {
-            var length = DesignTextSelection.Length( display );
-            var line = display.TextLayout.HitTestTextPosition( DesignTextSelection.DisplayOffset( display, Math.Clamp( offset, 0, length ) ) );
-            return new( text.Y + display.Padding.Top + line.Top, text.X + display.Padding.Left + line.X, line.Height );
-        }
+        if ( EditableDesignParagraph.DisplayOf( block ) is not { } display || display.TranslatePoint( default, this ) is not { } text )
+            return new( origin.Y + mark.Block.Bounds.Height * Math.Clamp( offset / ( double ) Math.Max( 1, mark.BlockTextLength ), 0, 1 ), null, 0 );
 
-        return new( origin.Y + mark.Block.Bounds.Height * Math.Clamp( offset / ( double ) Math.Max( 1, mark.BlockTextLength ), 0, 1 ), null, 0 );
+        var length = DesignTextSelection.Length( display );
+        var line = display.TextLayout.HitTestTextPosition( DesignTextSelection.DisplayOffset( display, Math.Clamp( offset, 0, length ) ) );
+        return new( text.Y + display.Padding.Top + line.Top, text.X + display.Padding.Left + line.X, line.Height );
     }
 }

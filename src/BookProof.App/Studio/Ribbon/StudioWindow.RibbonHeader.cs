@@ -192,17 +192,17 @@ public sealed partial class StudioWindow
             {
                 _availableContexts.Add( StudioRibbonTab.Footnote );
             }
-            if ( element.LocalName == HtmlTags.Table )
+            switch ( element.LocalName )
             {
-                _availableContexts.Add( StudioRibbonTab.Table );
-            }
-            if ( element.LocalName is HtmlTags.Image or HtmlTags.Figure )
-            {
-                _availableContexts.Add( StudioRibbonTab.Image );
-            }
-            if ( element.LocalName == HtmlTags.Anchor && element.HasAttribute( MarkupAttributes.Href ) )
-            {
-                _availableContexts.Add( StudioRibbonTab.Link );
+                case HtmlTags.Table:
+                    _availableContexts.Add( StudioRibbonTab.Table );
+                    break;
+                case HtmlTags.Image or HtmlTags.Figure:
+                    _availableContexts.Add( StudioRibbonTab.Image );
+                    break;
+                case HtmlTags.Anchor when element.HasAttribute( MarkupAttributes.Href ):
+                    _availableContexts.Add( StudioRibbonTab.Link );
+                    break;
             }
         }
         foreach ( var tab in _contextTabs )

@@ -112,7 +112,7 @@ public sealed partial class StudioWindow
         var sourceOrder = queue.Request.Sources
             .Select( ( source, index ) => ( source.Path, index ) )
             .ToDictionary( item => item.Path, item => item.index, StringComparer.Ordinal );
-        IEnumerable<ProofingFindingRow> resolved = filter == ProofingFilter.Unresolved ? [] : queue.Resolved.Select( entry => new ProofingFindingRow( entry.Finding, entry.Status ) );
+        var resolved = filter == ProofingFilter.Unresolved ? [] : queue.Resolved.Select( entry => new ProofingFindingRow( entry.Finding, entry.Status ) );
         return [ .. queue.Findings
             .Select( finding => new ProofingFindingRow( finding, ProofingFindingStatus.Unresolved ) )
             .Concat( resolved )
@@ -217,7 +217,7 @@ public sealed partial class StudioWindow
             SourceOffset = finding.Range.Offset
         } );
         var end = finding.Range.Offset + finding.Range.Length;
-        if ( finding.Category is ( ProofingDiagnosticKind.Grammar or ProofingDiagnosticKind.Spelling ) && !ContentUsesCode && ReferenceEquals( queue, CurrentProofingQueue ) &&
+        if ( finding.Category is ProofingDiagnosticKind.Grammar or ProofingDiagnosticKind.Spelling && !ContentUsesCode && ReferenceEquals( queue, CurrentProofingQueue ) &&
             Session.FindBuffer( BookSide.Revision, finding.Path ) is { } buffer &&
             SourceLocation( buffer, finding.Range.Offset ).BlockIndex is { } block && SourceLocation( buffer, end ).BlockIndex == block )
         {

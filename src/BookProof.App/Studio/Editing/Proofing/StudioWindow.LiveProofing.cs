@@ -57,18 +57,17 @@ public sealed partial class StudioWindow
             var source = new ScopedProofingSource( buffer.Path, snapshot.Text, range.Offset, range.Offset + range.Length, exclusions );
             var providers = LoadProofingProviders( settings, ct );
             var findings = ProofingRun.Inspect( source.Path, source.Text, source.Anchor, source.Active, language, settings, providers, ct );
-            return ( source, source.Included( findings, finding => finding.Range ).ToArray(), providers );
+            return ( source, [ .. source.Included( findings, finding => finding.Range ) ], providers );
         }
     }
 
     private void StopLiveProofing()
     {
         _liveProofing.Cancel();
-        if ( _proofingQueue?.Live == true )
-        {
-            _proofingQueue = null;
-            _activeProofingIssue = null;
-        }
+        if ( _proofingQueue?.Live != true )
+            return;
+        _proofingQueue = null;
+        _activeProofingIssue = null;
     }
 
     private void UpdateLiveProofingStatus( int visible )

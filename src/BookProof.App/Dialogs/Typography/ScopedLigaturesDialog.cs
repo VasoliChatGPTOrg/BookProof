@@ -25,13 +25,15 @@ internal sealed class ScopedLigaturesDialog : StudioDialog
             Text( UiText.Format( UiText.TypographyProposedCount, findings.Length ) ) ], apply, choices );
         return;
 
-        SourceFileTransformation[] Selected() => choices.SelectedItems!.OfType<ViewChoice<Occurrence>>()
-            .GroupBy( row => row.Value.Path, StringComparer.Ordinal )
-            .Select( group =>
-            {
-                var preview = previews[ group.Key ].SelectChanges( group.Select( row => row.Value.Change.Start ).ToHashSet() );
-                return new SourceFileTransformation( group.Key, preview.Before, preview.After, [ preview ] );
-            } )
-            .ToArray();
+        SourceFileTransformation[] Selected() =>
+        [
+            .. choices.SelectedItems!.OfType<ViewChoice<Occurrence>>()
+                .GroupBy( row => row.Value.Path, StringComparer.Ordinal )
+                .Select( group =>
+                {
+                    var preview = previews[ group.Key ].SelectChanges( group.Select( row => row.Value.Change.Start ).ToHashSet() );
+                    return new SourceFileTransformation( group.Key, preview.Before, preview.After, [ preview ] );
+                } )
+        ];
     }
 }

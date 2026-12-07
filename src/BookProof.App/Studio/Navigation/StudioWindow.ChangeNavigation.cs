@@ -180,12 +180,10 @@ public sealed partial class StudioWindow
         var page = marker is null ? null : Session.Project.PageMapping.Resolve( marker, _liveBaselinePages );
         if ( page is not ( >= 1 and var mapped ) || mapped > _scan.PageCount )
             return false;
-        if ( mapped != Session.Project.PdfPage )
-        {
-            Session.ShowPdfPage( mapped );
-            await RenderLivePdfAsync();
-        }
-
+        if ( mapped == Session.Project.PdfPage )
+            return true;
+        Session.ShowPdfPage( mapped );
+        await RenderLivePdfAsync();
         return true;
     }
 

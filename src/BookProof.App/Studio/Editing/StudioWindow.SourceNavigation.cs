@@ -19,11 +19,13 @@ public sealed partial class StudioWindow
         if ( resource is null )
             return UiText.UseCodeOrSplitInATextualBookResource;
         var grammar = SourceSyntax.GrammarFor( resource );
-        if ( command == "source-match-tag" && grammar is not ( SourceGrammar.Xml or SourceGrammar.Xhtml ) || command == "source-match-bracket" && grammar == SourceGrammar.PlainText )
-            return UiText.MatchingTagsRequiresXMLOrXHTMLSource;
-        if ( command == "source-replace" && Session.Open( State.ActiveSide, State.ActivePath ).ReadOnly )
-            return UiText.ThisSourceIsReadOnlyUseFindToInspect;
-        return null;
+        return command switch
+        {
+            "source-match-tag" when grammar is not ( SourceGrammar.Xml or SourceGrammar.Xhtml ) => UiText.MatchingTagsRequiresXMLOrXHTMLSource,
+            "source-match-bracket" when grammar == SourceGrammar.PlainText => UiText.MatchingTagsRequiresXMLOrXHTMLSource,
+            "source-replace" when Session.Open( State.ActiveSide, State.ActivePath ).ReadOnly => UiText.ThisSourceIsReadOnlyUseFindToInspect,
+            _ => null
+        };
     }
 
     private void CancelSourceWork() => _sourceWork.Cancel();

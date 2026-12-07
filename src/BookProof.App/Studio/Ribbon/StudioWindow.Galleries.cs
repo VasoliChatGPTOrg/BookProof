@@ -395,22 +395,20 @@ public sealed partial class StudioWindow
             PreviewOn( button,
                 () =>
             {
-                if ( Views[ BookSide.Revision ].DesignFlow is { } flow )
+                if ( Views[ BookSide.Revision ].DesignFlow is not { } flow )
+                    return;
+                var brushes = colors.Select( Brush.Parse ).ToArray();
+                PreviewValue( flow, DocumentFlowPanel.PaperProperty, brushes[ 0 ] );
+                PreviewValue( flow, DocumentFlowPanel.ChangeAccentProperty, brushes[ 3 ] );
+                foreach ( var ( element, text ) in Views[ BookSide.Revision ].VisibleDesignText() )
                 {
-                    var brushes = colors.Select( color => Brush.Parse( color ) ).ToArray();
-                    PreviewValue( flow, DocumentFlowPanel.PaperProperty, brushes[ 0 ] );
-                    PreviewValue( flow, DocumentFlowPanel.ChangeAccentProperty, brushes[ 3 ] );
-                    foreach ( var ( element, text ) in Views[ BookSide.Revision ].VisibleDesignText() )
+                    var ink = HtmlGrammar.Headings.Contains( element.LocalName ) ? brushes[ 2 ] : brushes[ 1 ];
+                    PreviewValue( text, TextBlock.ForegroundProperty, ink );
+                    if ( element.QuerySelector( HtmlTags.Anchor ) is null || text.Inlines is not { } inlines )
+                        continue;
+                    foreach ( var inline in inlines.OfType<Avalonia.Controls.Documents.Run>().Where( run => run.TextDecorations == TextDecorations.Underline ) )
                     {
-                        var ink = HtmlGrammar.Headings.Contains( element.LocalName ) ? brushes[ 2 ] : brushes[ 1 ];
-                        PreviewValue( text, TextBlock.ForegroundProperty, ink );
-                        if ( element.QuerySelector( HtmlTags.Anchor ) is not null && text.Inlines is { } inlines )
-                        {
-                            foreach ( var inline in inlines.OfType<Avalonia.Controls.Documents.Run>().Where( run => run.TextDecorations == TextDecorations.Underline ) )
-                            {
-                                PreviewValue( inline, Avalonia.Controls.Documents.TextElement.ForegroundProperty, brushes[ 4 ] );
-                            }
-                        }
+                        PreviewValue( inline, Avalonia.Controls.Documents.TextElement.ForegroundProperty, brushes[ 4 ] );
                     }
                 }
             } );

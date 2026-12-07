@@ -111,11 +111,13 @@ internal sealed class ZoteroWebConnectionDialog : StudioDialog, IDisposable
         var wellFormed = ZoteroWebProvider.IsWellFormedKey( key );
         _connectButton.IsEnabled = wellFormed && !_checking;
         _key.IsEnabled = !_checking;
-        if ( !_checking && key.Length > 0 && !wellFormed )
+        if ( _checking )
+            return;
+        if ( key.Length > 0 && !wellFormed )
         {
             _status.Text = UiText.ZoteroWebKeyMalformedHint;
         }
-        else if ( !_checking && _status.Text == UiText.ZoteroWebKeyMalformedHint )
+        else if ( _status.Text == UiText.ZoteroWebKeyMalformedHint )
         {
             _status.Text = "";
         }

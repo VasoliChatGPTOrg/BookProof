@@ -89,7 +89,7 @@ internal sealed class PrintProfileFindings
     /// What a finding means here, with its place in the file: a refused value names its setting and the value as written,
     /// and says that the field inherits; a field this version does not know is kept unchanged.
     /// </summary>
-    internal static string Caption( PrintProfileFinding finding ) => finding.Setting is { } setting
+    private static string Caption( PrintProfileFinding finding ) => finding.Setting is { } setting
         ? UiText.Format( UiText.PrintSettingsFindingRefusedValue, PrintSettingText.Label( setting ), finding.Path, PrintSettingText.WrittenValue( finding.WrittenValue ) )
         : UiText.Format( finding.Kind == PrintProfileFindingKind.UnsupportedSetting ? UiText.PrintSettingsFindingUnsupportedSetting : UiText.PrintSettingsUnsupportedField,
             finding.Path );

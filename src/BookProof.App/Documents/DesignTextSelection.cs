@@ -49,14 +49,15 @@ internal static class DesignTextSelection
         var breaks = 0;
         foreach ( var inline in inlines )
         {
-            if ( inline is Run { Text: { } value } )
+            switch ( inline )
             {
-                text += value.Length;
-            }
-            else if ( inline is LineBreak )
-            {
-                yield return ( text, text + breaks );
-                breaks += Environment.NewLine.Length;
+                case Run { Text: { } value }:
+                    text += value.Length;
+                    break;
+                case LineBreak:
+                    yield return ( text, text + breaks );
+                    breaks += Environment.NewLine.Length;
+                    break;
             }
         }
     }

@@ -13,37 +13,45 @@ internal sealed class SearchInputCapture( EditingSession session, SearchRequest 
 
     internal CapturedSearch Capture()
     {
-        string target;
-        if ( request.Scope == FindScope.CurrentDocument )
+        var target = request.Scope switch
         {
-            var book = session.BookFor( request.Side );
-            if ( request.Pdf || book is null || request.Path is null )
-            {
-                throw new BookOperationRefusedException( UiText.CurrentDocumentSelectAnOriginalRevisionBookSourceFirst );
-            }
-
-            target = UiText.Format( UiText.FindCurrentDocumentTarget, request.Side, request.Path );
-            Add( request.Side, book, request.Path );
-        }
-        else if ( request.Scope == FindScope.LoadedBooks )
-        {
-            target = UiText.SearchLoadedBooks;
-            foreach ( var side in new[] { BookSide.Revision, BookSide.Original } )
-            {
-                if ( session.BookFor( side ) is { } book )
-                {
-                    AddResources( side, book );
-                }
-            }
-        }
-        else
-        {
-            var book = session.Project.After ?? throw new BookOperationRefusedException( UiText.RevisionEPUBOpenARevisionFirst );
-            target = UiText.Format( UiText.FindRevisionTarget, book.Name );
-            AddResources( BookSide.Revision, book );
-        }
-
+            FindScope.CurrentDocument => CaptureCurrentDocument(),
+            FindScope.LoadedBooks => CaptureLoadedBooks(),
+            _ => CaptureRevision()
+        };
         return new( [ .. _inputs ], _books.ToImmutableDictionary(), _resources.ToImmutableDictionary(), target, [ .. _skipped ] );
+    }
+
+    private string CaptureCurrentDocument()
+    {
+        var book = session.BookFor( request.Side );
+        if ( request.Pdf || book is null || request.Path is null )
+        {
+            throw new BookOperationRefusedException( UiText.CurrentDocumentSelectAnOriginalRevisionBookSourceFirst );
+        }
+
+        Add( request.Side, book, request.Path );
+        return UiText.Format( UiText.FindCurrentDocumentTarget, request.Side, request.Path );
+    }
+
+    private string CaptureLoadedBooks()
+    {
+        foreach ( var side in new[] { BookSide.Revision, BookSide.Original } )
+        {
+            if ( session.BookFor( side ) is { } book )
+            {
+                AddResources( side, book );
+            }
+        }
+
+        return UiText.SearchLoadedBooks;
+    }
+
+    private string CaptureRevision()
+    {
+        var book = session.Project.After ?? throw new BookOperationRefusedException( UiText.RevisionEPUBOpenARevisionFirst );
+        AddResources( BookSide.Revision, book );
+        return UiText.Format( UiText.FindRevisionTarget, book.Name );
     }
 
     private void AddResources( BookSide side, Book book )
@@ -61,14 +69,14 @@ internal sealed class SearchInputCapture( EditingSession session, SearchRequest 
             _books[ side ] = book;
             var buffer = session.FindBuffer( side, path );
             var document = book.FindDocument( path );
-            if ( request.Rendered && ( document is null || buffer?.Error is not null ) )
+            switch ( request.Rendered )
             {
-                _skipped.Add( UiText.Format( UiText.FindSkippedResource, path, document is null ? UiText.RenderedSearchRequiresContent : UiText.RenderedSearchInvalidDraft ) );
-                return;
-            }
-            if ( request.Rendered && !_resources.ContainsKey( side ) )
-            {
-                _resources[ side ] = book.Resources.Snapshot();
+                case true when document is null || buffer?.Error is not null:
+                    _skipped.Add( UiText.Format( UiText.FindSkippedResource, path, document is null ? UiText.RenderedSearchRequiresContent : UiText.RenderedSearchInvalidDraft ) );
+                    return;
+                case true when !_resources.ContainsKey( side ):
+                    _resources[ side ] = book.Resources.Snapshot();
+                    break;
             }
 
             _inputs.Add( new( side, path, buffer?.Draft ?? book.GetResourceSource( path ), !session.CanEditSource( side, path ) )

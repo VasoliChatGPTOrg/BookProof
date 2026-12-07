@@ -9,7 +9,6 @@ namespace Vipl.BookProof.App.Shell;
 internal sealed partial class FindingsColumns : Panel
 {
     private readonly Control[] _cells;
-    private readonly Control? _compact;
 
     /// <summary>The gap between two columns.</summary>
     [ StyledProperty ]
@@ -20,7 +19,7 @@ internal sealed partial class FindingsColumns : Panel
 
     internal IReadOnlyList<Control> Cells => _cells;
 
-    internal Control? Compact => _compact;
+    internal Control? Compact { get; }
 
     static FindingsColumns()
     {
@@ -30,13 +29,12 @@ internal sealed partial class FindingsColumns : Panel
     internal FindingsColumns( Control[] cells, Control? compact )
     {
         _cells = cells;
-        _compact = compact;
+        Compact = compact;
         Children.AddRange( cells );
-        if ( compact is not null )
-        {
-            compact.IsVisible = false;
-            Children.Add( compact );
-        }
+        if ( compact is null )
+            return;
+        compact.IsVisible = false;
+        Children.Add( compact );
     }
 
     /// <summary>The width the cells need side by side, or zero when a cell has no fixed width.</summary>
@@ -47,10 +45,10 @@ internal sealed partial class FindingsColumns : Panel
         ShowCompact( availableSize.Width < ColumnsWidth );
         if ( IsCompact )
         {
-            if ( _compact is null )
+            if ( Compact is null )
                 return default;
-            _compact.Measure( availableSize );
-            return _compact.DesiredSize;
+            Compact.Measure( availableSize );
+            return Compact.DesiredSize;
         }
 
         var width = Spacing * ( _cells.Length - 1 );
@@ -68,7 +66,7 @@ internal sealed partial class FindingsColumns : Panel
     {
         if ( IsCompact )
         {
-            _compact?.Arrange( new Rect( finalSize ) );
+            Compact?.Arrange( new Rect( finalSize ) );
             return finalSize;
         }
 
@@ -90,9 +88,6 @@ internal sealed partial class FindingsColumns : Panel
         {
             cell.IsVisible = !compact;
         }
-        if ( _compact is not null )
-        {
-            _compact.IsVisible = compact;
-        }
+        Compact?.IsVisible = compact;
     }
 }

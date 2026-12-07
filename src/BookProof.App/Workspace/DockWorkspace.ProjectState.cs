@@ -99,11 +99,10 @@ public sealed partial class DockWorkspace
             return;
         foreach ( var pane in _panes.Values )
         {
-            if ( pane.Floating is { } window )
-            {
-                PlaceFloatingWindow( window, CaptureBounds( window ), screens );
-                pane.Bounds = CaptureBounds( window );
-            }
+            if ( pane.Floating is not { } window )
+                continue;
+            PlaceFloatingWindow( window, CaptureBounds( window ), screens );
+            pane.Bounds = CaptureBounds( window );
         }
     }
 
@@ -217,12 +216,9 @@ public sealed partial class DockWorkspace
             }
         }
 
-        foreach ( var tabs in _regions.Values )
+        foreach ( var tabs in _regions.Values.Where( tabs => tabs.SelectedItem is not TabItem { IsVisible: true } ) )
         {
-            if ( tabs.SelectedItem is not TabItem { IsVisible: true } )
-            {
-                tabs.SelectedItem = tabs.Items.OfType<TabItem>().FirstOrDefault( tab => tab.IsVisible );
-            }
+            tabs.SelectedItem = tabs.Items.OfType<TabItem>().FirstOrDefault( tab => tab.IsVisible );
         }
     }
 }

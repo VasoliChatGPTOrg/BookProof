@@ -140,7 +140,7 @@ public sealed partial class StudioWindow
 
     private static void ShowChoice<T>( ComboBox box, IReadOnlyList<T> offered, T? selected, bool unlisted )
     {
-        IReadOnlyList<T> items = unlisted ? [ selected!, .. offered ] : offered;
+        var items = unlisted ? [ selected!, .. offered ] : offered;
         if ( box.ItemsSource is not IReadOnlyList<T> current || !current.SequenceEqual( items ) )
         {
             box.ItemsSource = items;

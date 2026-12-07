@@ -117,20 +117,19 @@ internal sealed class TableOfContentsDialog : StudioDialog
     private void Remove()
     {
         var index = Selected;
-        if ( index >= 0 )
+        if ( index < 0 )
+            return;
+        var depth = _entries[ index ].Depth;
+        _entries.RemoveAt( index );
+        for ( var child = index; child < _entries.Count && _entries[ child ].Depth > depth; child ++ )
         {
-            var depth = _entries[ index ].Depth;
-            _entries.RemoveAt( index );
-            for ( var child = index; child < _entries.Count && _entries[ child ].Depth > depth; child ++ )
+            _entries[ child ] = _entries[ child ] with
             {
-                _entries[ child ] = _entries[ child ] with
-                {
-                    Depth = _entries[ child ].Depth - 1
-                };
-            }
-
-            Refresh( Math.Min( index, _entries.Count - 1 ) );
+                Depth = _entries[ child ].Depth - 1
+            };
         }
+
+        Refresh( Math.Min( index, _entries.Count - 1 ) );
     }
 
     private void Move( int offset )
@@ -145,14 +144,13 @@ internal sealed class TableOfContentsDialog : StudioDialog
     private void Shift( int levels )
     {
         var index = Selected;
-        if ( index >= 0 )
+        if ( index < 0 )
+            return;
+        _entries[ index ] = _entries[ index ] with
         {
-            _entries[ index ] = _entries[ index ] with
-            {
-                Depth = Math.Max( 0, _entries[ index ].Depth + levels )
-            };
-            Refresh( index );
-        }
+            Depth = Math.Max( 0, _entries[ index ].Depth + levels )
+        };
+        Refresh( index );
     }
 
     private void EditSelected( Func<TocEntry, TocEntry> change )

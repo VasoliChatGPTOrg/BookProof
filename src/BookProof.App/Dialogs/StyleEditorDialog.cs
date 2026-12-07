@@ -86,7 +86,7 @@ internal sealed class StyleEditorDialog : StudioDialog
         form.Children.Add( Pair( UiText.FontFamily,
             FontField( UiText.FontFamily ),
             UiText.FontSizeWithUnits,
-            Stepped( CssProperties.FontSize, "1em", UiText.FontSizeWithUnits, ( value, larger ) => FontSizeSteps.Step( value, larger ) ) ) );
+            Stepped( CssProperties.FontSize, "1em", UiText.FontSizeWithUnits, FontSizeSteps.Step ) ) );
         form.Children.Add( Pair( UiText.Weight, Options( CssProperties.FontWeight, "normal", "bold", "400", "500", "600", "700" ), UiText.FontStyle, Options( CssProperties.FontStyle, "normal", "italic", "oblique" ) ) );
         form.Children.Add( Pair( UiText.TextColor, ColorField( CssProperties.Color, "#202020", UiText.TextColor ), UiText.Highlight, ColorField( CssProperties.BackgroundColor, "transparent", UiText.Highlight ) ) );
         form.Children.Add( Pair( UiText.Alignment,
@@ -256,11 +256,10 @@ internal sealed class StyleEditorDialog : StudioDialog
         };
         list.SelectionChanged += ( _, _ ) =>
         {
-            if ( !showing && list.SelectedItem is FontChoice choice )
-            {
-                field.Text = CharacterStyles.FamilyValue( choice.Family );
-                flyout.Hide();
-            }
+            if ( showing || list.SelectedItem is not FontChoice choice )
+                return;
+            field.Text = CharacterStyles.FamilyValue( choice.Family );
+            flyout.Hide();
         };
         var pick = Helper( "StyleFontPicker", UiText.ChooseFontFamily, Glyph( "chevron-down" ) );
         pick.Flyout = flyout;

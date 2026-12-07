@@ -19,7 +19,7 @@ internal sealed record ShortcutConvention( bool MacOS )
     internal bool IsHistoryKey( KeyModifiers modifiers, Key key, out bool redo )
     {
         redo = key == Key.Y || modifiers.HasFlag( KeyModifiers.Shift );
-        return IsCommand( modifiers ) && !modifiers.HasFlag( KeyModifiers.Alt ) && key is ( Key.Z or Key.Y );
+        return IsCommand( modifiers ) && !modifiers.HasFlag( KeyModifiers.Alt ) && key is Key.Z or Key.Y;
     }
 
     /// <summary>A shortcut in the platform's notation, for example Ctrl+Shift+P or ⇧⌘P.</summary>

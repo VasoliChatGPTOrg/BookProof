@@ -68,7 +68,6 @@ internal sealed class RibbonGroup : Border
     };
     private readonly TextBlock _shortLabel;
     private double _compactWidth;
-    private double _fullWidth;
 
     internal int Priority { get; }
     internal RibbonGroupSize Size { get; private set; }
@@ -102,9 +101,9 @@ internal sealed class RibbonGroup : Border
             {
                 Children = { Glyph( "chevron-down" ), _shortLabel }
             },
-            Classes = { "studio-ribbon-group-trigger" }
+            Classes = { "studio-ribbon-group-trigger" },
+            Flyout = _flyout
         };
-        _button.Flyout = _flyout;
         AutomationProperties.SetName( _button, label );
         ToolTip.SetTip( _button, label );
         _flyout.Opening += ( _, _ ) =>
@@ -115,11 +114,10 @@ internal sealed class RibbonGroup : Border
         _flyout.Closed += ( _, _ ) =>
         {
             _flyout.Content = null;
-            if ( Size != RibbonGroupSize.Collapsed )
-            {
-                _full.Classes.Set( "studio-ribbon-compact", Size == RibbonGroupSize.Compact );
-                Child = _full;
-            }
+            if ( Size == RibbonGroupSize.Collapsed )
+                return;
+            _full.Classes.Set( "studio-ribbon-compact", Size == RibbonGroupSize.Compact );
+            Child = _full;
         };
     }
 
@@ -159,25 +157,26 @@ internal sealed class RibbonGroup : Border
     {
         get
         {
-            if ( Size == RibbonGroupSize.Full || _fullWidth <= 0 )
-            {
-                var width = MeasureCommands();
-                if ( !LayoutValue.Unchanged( _fullWidth, width ) )
-                {
-                    _fullWidth = width;
-                    _compactWidth = 0;
-                }
-            }
-            return _fullWidth;
+            if ( Size != RibbonGroupSize.Full && field > 0 )
+                return field;
+            var width = MeasureCommands();
+            if ( LayoutValue.Unchanged( field, width ) )
+                return field;
+            field = width;
+            _compactWidth = 0;
+            return field;
         }
     }
 
-    internal double WidthFor( RibbonGroupSize size )
+    internal double WidthFor( RibbonGroupSize size ) => size switch
     {
-        if ( size == RibbonGroupSize.Full )
-            return FullWidth;
-        if ( size == RibbonGroupSize.Collapsed )
-            return Math.Min( FullWidth, Math.Max( StudioLayout.Number( "Ribbon.CollapsedGroupWidth", this ), CollapsedCaptionWidth() ) );
+        RibbonGroupSize.Full => FullWidth,
+        RibbonGroupSize.Collapsed => Math.Min( FullWidth, Math.Max( StudioLayout.Number( "Ribbon.CollapsedGroupWidth", this ), CollapsedCaptionWidth() ) ),
+        _ => CompactWidth()
+    };
+
+    private double CompactWidth()
+    {
         if ( _compactWidth > 0 )
             return _compactWidth;
         _full.Classes.Add( "studio-ribbon-compact" );

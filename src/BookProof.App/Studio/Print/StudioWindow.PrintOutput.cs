@@ -37,7 +37,7 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>The preflight of the current print for the surface the preview shows; null with the reason in the status when there is no print.</summary>
-    internal async Task<PrintPreflightReport?> PreflightPrintAsync()
+    private async Task<PrintPreflightReport?> PreflightPrintAsync()
     {
         if ( Refused( PrintPreviewUnavailable() ) )
             return null;
@@ -70,7 +70,7 @@ public sealed partial class StudioWindow
                 }
 
                 break;
-            default:
+            case PrintOutputCommand.Report:
                 await SavePrintReportAsync( null );
                 break;
         }

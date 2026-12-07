@@ -11,8 +11,6 @@ internal sealed record ReferenceSourceLibrary( ReferenceLibraryReader Reader, Re
 /// </summary>
 internal sealed class ReferenceProviders( ZoteroConnection desktop, ZoteroWebConnection web )
 {
-    internal ZoteroConnection Desktop => desktop;
-
     internal ZoteroWebConnection Web => web;
 
     /// <summary>Whether some source can be browsed: Zotero Desktop is connected, or a web key is in use.</summary>

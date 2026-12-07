@@ -65,18 +65,15 @@ internal sealed class DesignViewport : IDisposable
         {
             foreach ( var ( block, y ) in positions )
             {
-                if ( y + block.Bounds.Height >= start && y <= end )
-                {
-                    if ( block.Child is null )
-                    {
-                        block.Realize();
-                        changed = true;
-                    }
-                }
-                else
+                if ( !( y + block.Bounds.Height >= start && y <= end ) )
                 {
                     changed |= block.Retire();
+                    continue;
                 }
+                if ( block.Child is not null )
+                    continue;
+                block.Realize();
+                changed = true;
             }
             if ( changed )
             {

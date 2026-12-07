@@ -16,7 +16,6 @@ internal sealed record ProofingFindingRow( ProofingDiagnostic Finding, ProofingF
 internal sealed class ProofingIssuesPanel
 {
     private readonly TextBox _search;
-    private readonly ListBox _findings;
     private readonly TextBlock _count;
     private readonly TextBlock _basis;
     private readonly TextBlock _detail;
@@ -28,10 +27,7 @@ internal sealed class ProofingIssuesPanel
     internal Control Content { get; }
 
     /// <summary>The list of findings; selecting one makes it the active proofing issue.</summary>
-    internal ListBox Findings => _findings;
-
-    /// <summary>The text that visible findings must contain; the window applies it to the queue it navigates.</summary>
-    internal TextBox Search => _search;
+    internal ListBox Findings { get; }
 
     internal ProofingIssuesPanel( INameScope names, Control reveal, Action<ProofingDiagnostic?> select, Action<string> search,
         Func<ProofingDiagnostic, ProofingFindingContext?> context, Action<string> choose )
@@ -50,7 +46,7 @@ internal sealed class ProofingIssuesPanel
                 search( _search.Text ?? "" );
             }
         } );
-        _findings = RegisterControl( names,
+        Findings = RegisterControl( names,
             "StudioProofingIssues",
             new ListBox
             {
@@ -60,16 +56,16 @@ internal sealed class ProofingIssuesPanel
                 // place wrap in the narrow dock.
                 ItemTemplate = new FuncDataTemplate<ViewChoice<ProofingFindingRow>?>( ( row, _ ) => row is null ? new TextBlock() : FindingsTable.Row( TableRow( row.Value ), Glyph ) )
             } );
-        Describe( _findings, UiText.RibbonProofingIssuesPanel );
+        Describe( Findings, UiText.RibbonProofingIssuesPanel );
         _count = Text( "", "muted" );
         _basis = RegisterControl( names, "StudioProofingIssueBasis", WrappedText( "" ) );
         _basis.Classes.Add( "muted" );
         _detail = RegisterControl( names, "StudioProofingIssueDetail", WrappedText( "" ) );
-        _findings.SelectionChanged += ( _, _ ) =>
+        Findings.SelectionChanged += ( _, _ ) =>
         {
             if ( !_refreshing.Suppressed )
             {
-                select( ( _findings.SelectedItem as ViewChoice<ProofingFindingRow> )?.Value.Finding );
+                select( ( Findings.SelectedItem as ViewChoice<ProofingFindingRow> )?.Value.Finding );
             }
         };
         // The replacements the selected finding offers; the chosen one is what Replace and Replace all apply.
@@ -91,7 +87,7 @@ internal sealed class ProofingIssuesPanel
             Classes = { "studio-dialog-form" },
             Children =
             {
-                _count, _basis, _search, FindingsTable.Header(), _findings, _detail, _suggestionsCaption, _suggestions, reveal
+                _count, _basis, _search, FindingsTable.Header(), Findings, _detail, _suggestionsCaption, _suggestions, reveal
             }
         };
     }
@@ -112,16 +108,15 @@ internal sealed class ProofingIssuesPanel
             {
                 _search.Text = search;
             }
-            var previous = _findings.ItemsSource as ViewChoice<ProofingFindingRow>[];
-            if ( previous is null || !previous.Select( row => row.Value ).SequenceEqual( rows ) )
+            if ( Findings.ItemsSource is not ViewChoice<ProofingFindingRow>[] previous || !previous.Select( row => row.Value ).SequenceEqual( rows ) )
             {
-                _findings.ItemsSource = rows.Select( Row ).ToArray();
+                Findings.ItemsSource = rows.Select( Row ).ToArray();
             }
             var selected = active is null ? - 1 : rows.Select( row => row.Finding ).ToList().IndexOf( active );
-            _findings.SelectedIndex = selected;
+            Findings.SelectedIndex = selected;
             _count.Text = counter;
             _detail.Text = selected >= 0 ? Detail( rows[ selected ], chosen ) : UiText.ProofingSuggestionsEmpty;
-            ImmutableArray<string> offered = selected >= 0 && rows[ selected ].Status == ProofingFindingStatus.Unresolved ? rows[ selected ].Finding.Replacements : [];
+            var offered = selected >= 0 && rows[ selected ].Status == ProofingFindingStatus.Unresolved ? rows[ selected ].Finding.Replacements : [];
             if ( _suggestions.ItemsSource is not string[] listed || !listed.SequenceEqual( offered ) )
             {
                 _suggestions.ItemsSource = offered.ToArray();
@@ -145,7 +140,7 @@ internal sealed class ProofingIssuesPanel
         row.Finding.Evidence,
         UiText.Format( UiText.ProofingFindingLocation, row.Finding.Path, row.Finding.Range.Offset ) );
 
-    internal static string Caption( ProofingFindingStatus status ) => status switch
+    private static string Caption( ProofingFindingStatus status ) => status switch
     {
         ProofingFindingStatus.Accepted => UiText.ProofingStatusAccepted,
         ProofingFindingStatus.Ignored => UiText.ProofingStatusIgnored,

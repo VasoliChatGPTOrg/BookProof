@@ -10,9 +10,6 @@ internal sealed class EventWork( Action<Exception> report )
     /// <summary>Runs <paramref name="work"/> synchronously up to its first await, as an async handler would.</summary>
     internal void Start( Func<Task> work ) => _ = ObserveAsync( work );
 
-    /// <summary>An event handler that starts <paramref name="work"/> for each raised event.</summary>
-    internal EventHandler<T> Handler<T>( Func<T, Task> work ) => ( _, args ) => Start( () => work( args ) );
-
     private async Task ObserveAsync( Func<Task> work )
     {
         try

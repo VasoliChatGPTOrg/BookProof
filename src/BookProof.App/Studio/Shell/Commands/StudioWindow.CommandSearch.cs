@@ -231,19 +231,18 @@ public sealed partial class StudioWindow
         }
         SelectToolPane( pane );
         // Focusing the book panel by its resources command shows the resources; the contents have their own command.
-        if ( pane == BookPane )
+        switch ( pane )
         {
-            ShowBookView( true );
-        }
-
-        if ( pane == FindPane )
-        {
-            EnsureFindPaneSpace();
-            _findPanel.FocusQuery();
-        }
-        if ( pane == PdfAlignmentPane )
-        {
-            EnsurePdfAlignmentSpace();
+            case BookPane:
+                ShowBookView( true );
+                break;
+            case FindPane:
+                EnsureFindPaneSpace();
+                _findPanel.FocusQuery();
+                break;
+            case PdfAlignmentPane:
+                EnsurePdfAlignmentSpace();
+                break;
         }
 
         GlobalStatus.Text = UiText.Format( UiText.Opened, ToolTitle( pane ) );

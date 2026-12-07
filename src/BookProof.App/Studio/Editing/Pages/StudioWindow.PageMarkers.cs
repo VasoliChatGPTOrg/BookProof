@@ -72,11 +72,11 @@ public sealed partial class StudioWindow
 
     private void RegisterPageMarkerCommands()
     {
-        _commandRouter.Register( "insert-page", EditPageMarkerAsync, () => ContentEditingUnavailable() );
-        _commandRouter.Register( PageAutoIncrementCommand, InsertNextPageMarkerAsync, () => ContentEditingUnavailable() );
+        _commandRouter.Register( "insert-page", EditPageMarkerAsync, ContentEditingUnavailable );
+        _commandRouter.Register( PageAutoIncrementCommand, InsertNextPageMarkerAsync, ContentEditingUnavailable );
         _commandRouter.Register( PageFromPdfCommand, InsertPdfPageMarkerAsync, PageFromPdfUnavailable );
-        _commandRouter.Register( ThematicBreakCommand, InsertThematicBreakAsync, () => ContentEditingUnavailable() );
-        _commandRouter.Register( AnchorCommand, InsertAnchorAsync, () => ContentEditingUnavailable() );
+        _commandRouter.Register( ThematicBreakCommand, InsertThematicBreakAsync, ContentEditingUnavailable );
+        _commandRouter.Register( AnchorCommand, InsertAnchorAsync, ContentEditingUnavailable );
     }
 
     private const string AnchorCommand = "insert-anchor";

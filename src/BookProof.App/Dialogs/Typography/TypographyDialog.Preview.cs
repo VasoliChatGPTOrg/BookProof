@@ -11,14 +11,13 @@ internal sealed partial class TypographyDialog
         {
             input.PropertyChanged += ( _, args ) =>
             {
-                if ( args.Property == TextBox.TextProperty || args.Property == ToggleButton.IsCheckedProperty || args.Property == SelectingItemsControl.SelectedItemProperty )
-                {
-                    _work.Cancel();
-                    _result = null;
-                    _apply.IsEnabled = false;
-                    _changes.ItemsSource = null;
-                    _summary.Text = UiText.TypographyPreviewRequired;
-                }
+                if ( args.Property != TextBox.TextProperty && args.Property != ToggleButton.IsCheckedProperty && args.Property != SelectingItemsControl.SelectedItemProperty )
+                    return;
+                _work.Cancel();
+                _result = null;
+                _apply.IsEnabled = false;
+                _changes.ItemsSource = null;
+                _summary.Text = UiText.TypographyPreviewRequired;
             };
         }
     }

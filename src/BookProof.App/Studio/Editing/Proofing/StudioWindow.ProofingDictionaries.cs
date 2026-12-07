@@ -37,7 +37,7 @@ public sealed partial class StudioWindow
         if ( !Current() )
             return;
         var personal = command == "add-personal-word";
-        IReadOnlyList<ProofingTerm> dictionary = personal ? await _runtime.PersonalDictionary.RefreshAsync( work.Token ) : State.ProjectDictionary.ToArray();
+        var dictionary = personal ? await _runtime.PersonalDictionary.RefreshAsync( work.Token ) : State.ProjectDictionary.ToArray();
         if ( !Current() )
             return;
         var title = personal ? UiText.RibbonPersonalDictionary : UiText.RibbonProjectDictionary;
