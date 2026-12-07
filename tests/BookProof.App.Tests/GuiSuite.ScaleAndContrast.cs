@@ -28,10 +28,12 @@ internal sealed partial class GuiSuite
     private string[] ManifestIconIds()
     {
         using var manifest = System.Text.Json.JsonDocument.Parse( File.ReadAllText( Path.Combine( _repositoryRoot, "src/BookProof.App/Assets/Icons/icons.json" ) ) );
-        return manifest.RootElement.GetProperty( "icons" )
-            .EnumerateArray()
-            .Select( icon => icon.GetProperty( "id" ).GetString()! )
-            .ToArray();
+        return
+        [
+            .. manifest.RootElement.GetProperty( "icons" )
+                .EnumerateArray()
+                .Select( icon => icon.GetProperty( "id" ).GetString()! )
+        ];
     }
 
     private static PlatformColorValues HighContrastPlatform( PlatformThemeVariant brightness ) => new()

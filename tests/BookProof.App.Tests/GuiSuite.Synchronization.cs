@@ -260,15 +260,17 @@ internal sealed partial class GuiSuite
             Check( studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position?.BlockIndex == 2 && studio.State.PdfFocused, studio.GlobalStatus.Text! );
             Check( CommandMenuItems( studio, "sync-manual" ).All( item => item.IsChecked ) && CommandMenuItems( studio, "sync-pdf-revision" ).All( item => item.IsChecked ) );
             Check( pdfBytes.SequenceEqual( studio.Session.Project.PdfContent ) && !studio.Session.HasDrafts );
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
+            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is not { Length: > 0 } captures )
             {
-                Directory.CreateDirectory( captures );
-                Execute( studio, "sync" );
-                var button = studio.Commands[ "sync" ].OfType<Button>().Single( b => b.ContextMenu is not null );
-                Dispatcher.UIThread.RunJobs();
-                studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "synchronization-options.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
-                button.ContextMenu!.Close();
+                return;
             }
+
+            Directory.CreateDirectory( captures );
+            Execute( studio, "sync" );
+            var button = studio.Commands[ "sync" ].OfType<Button>().Single( b => b.ContextMenu is not null );
+            Dispatcher.UIThread.RunJobs();
+            studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "synchronization-options.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
+            button.ContextMenu!.Close();
         } );
 
         Test( "Selected change locates exact Code ranges in both sources Correction and Inspector without stealing focus",

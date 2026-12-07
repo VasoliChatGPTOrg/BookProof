@@ -192,7 +192,7 @@ internal sealed partial class GuiSuite
             "The editor header does not identify the book, resource and state" );
         var paneCommands = header.GetVisualDescendants().OfType<Button>()
             .Where( button => button.Classes.Contains( "studio-pane-command" ) )
-            .Select( button => AutomationProperties.GetName( button ) )
+            .Select( AutomationProperties.GetName )
             .ToArray();
         Check( paneCommands.SequenceEqual( [ UiText.RibbonStartComparison, UiText.MaximizeEditor ] ), "The editing header lacks its comparison and maximize commands: " + string.Join( ", ", paneCommands ) );
         Check( Left( "Book" ) < Left( "File" ) && Left( "File" ) < Left( "Role" ), "The header identity is out of order" );
@@ -200,7 +200,7 @@ internal sealed partial class GuiSuite
         var zoom = Find<Slider>( studio, "StudioZoom" );
         var before = zoom.Value;
         var steps = studio.GetVisualDescendants().OfType<Button>().Where( button => button.Classes.Contains( "studio-status-zoom-step" ) ).ToArray();
-        Check( steps.Length == 2 && steps.Select( step => AutomationProperties.GetName( step ) ).SequenceEqual( [ UiText.ZoomOut, UiText.ZoomIn ] ), "The zoom slider lacks its two named step buttons" );
+        Check( steps.Length == 2 && steps.Select( AutomationProperties.GetName ).SequenceEqual( [ UiText.ZoomOut, UiText.ZoomIn ] ), "The zoom slider lacks its two named step buttons" );
         steps[ 1 ].RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
         Dispatcher.UIThread.RunJobs();
         var enlarged = zoom.Value;
@@ -293,7 +293,7 @@ internal sealed partial class GuiSuite
         Dispatcher.UIThread.RunJobs();
         studio.UpdateLayout();
         var rows = recent.Children.OfType<Button>().Where( row => row.Classes.Contains( "studio-application-recent-item" ) ).ToArray();
-        Check( rows.Select( row => AutomationProperties.GetName( row ) ).Intersect( [ Path.GetFullPath( project ), Path.GetFullPath( epub ) ] ).Count() == 2, "Recent rows do not name their whole paths" );
+        Check( rows.Select( AutomationProperties.GetName ).Intersect( [ Path.GetFullPath( project ), Path.GetFullPath( epub ) ] ).Count() == 2, "Recent rows do not name their whole paths" );
         Check( rows.All( row => row.Bounds.Width <= recent.Bounds.Width + 1 && row.GetVisualDescendants().OfType<TextBlock>().All( label => label.Bounds.Right <= row.Bounds.Width + 1 ) ),
             "A long recent entry overflows its row" );
         studio.CloseTestSession();
@@ -447,13 +447,13 @@ internal sealed partial class GuiSuite
 
         var references = ( RibbonStrip ) SelectRibbonPage( studio, StudioRibbonTab.References ).Content!;
         string[] groups = [ UiText.RibbonNotes, UiText.RibbonCitations, UiText.RibbonBibliography, UiText.RibbonNavigation, UiText.RibbonCaptionsAndIndex, UiText.RibbonZotero ];
-        Check( references.Children.OfType<RibbonGroup>().Select( group => AutomationProperties.GetName( group ) ).SequenceEqual( groups ), "References groups differ from V8.2" );
+        Check( references.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName ).SequenceEqual( groups ), "References groups differ from V8.2" );
 
         // Existing note, navigation and index commands moved here with their identities; Insert keeps content, structure and links.
         string[] moved = [ "insert-footnote", "insert-endnote", "toc", "generate-toc", "insert-cross-reference", "insert-caption", "insert-index-entry" ];
         Check( moved.All( id => studio.Commands[ id ].Any( control => control.GetVisualAncestors().Contains( references ) ) ), "A moved command is not placed on References" );
         var insert = ( RibbonStrip ) SelectRibbonPage( studio, StudioRibbonTab.Insert ).Content!;
-        Check( insert.Children.OfType<RibbonGroup>().Select( group => AutomationProperties.GetName( group ) ).SequenceEqual( [ UiText.Content, UiText.Structure, UiText.RibbonLinks ] ),
+        Check( insert.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName ).SequenceEqual( [ UiText.Content, UiText.Structure, UiText.RibbonLinks ] ),
             "Insert groups differ from V8.2" );
 
         ( string Command, string Title, int Issue )[] missing =

@@ -145,7 +145,7 @@ internal sealed class GuiCaptureReport
     private static string? AccessibleName( Control control )
     {
         // The two halves of a split button speak with the name of the button they belong to.
-        for ( Control? speaker = control; speaker is not null; speaker = speaker.TemplatedParent as SplitButton )
+        for ( var speaker = control; speaker is not null; speaker = speaker.TemplatedParent as SplitButton )
         {
             string?[] candidates = [ AutomationProperties.GetName( speaker ), Text( speaker ), ToolTip.GetTip( speaker ) as string ];
             if ( candidates.FirstOrDefault( candidate => !string.IsNullOrWhiteSpace( candidate ) ) is { } name )

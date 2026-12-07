@@ -55,7 +55,12 @@ internal sealed partial class CoreSuite
         foreach ( var document in book.AllDocuments.ToArray() )
         {
             var source = book.GetDocumentSource( document.Path );
-            var replacement = document.Path == "a.xhtml" ? body : document.Path == "b.xhtml" ? otherBody : null;
+            var replacement = document.Path switch
+            {
+                "a.xhtml" => body,
+                "b.xhtml" => otherBody,
+                _ => null
+            };
             if ( replacement is not null )
             {
                 var start = source.IndexOf( '>', source.IndexOf( "<body", StringComparison.Ordinal ) ) + 1;

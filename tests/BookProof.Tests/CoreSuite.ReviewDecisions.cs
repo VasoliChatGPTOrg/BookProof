@@ -21,7 +21,7 @@ internal sealed partial class CoreSuite
                 Check( session.Project.Reviewed.SetEquals( expected ), "Correction lost unchanged decisions or kept the changed occurrence" );
                 var fresh = ComparisonEngine.Compare( session.Project.Before!, session.Project.After!, session.Project.Options );
                 Check( fresh.Changes.Last().AfterStart != comparison.Changes.Last().AfterStart, "The test did not shift later Revision offsets" );
-                Check( fresh.Changes.Where( change => expected.Contains( change.Fingerprint ) ).Count() == expected.Length, "An unchanged occurrence lost its stable fingerprint" );
+                Check( fresh.Changes.Count( change => expected.Contains( change.Fingerprint ) ) == expected.Length, "An unchanged occurrence lost its stable fingerprint" );
                 await session.UndoAsync();
                 Check( session.Project.Reviewed.SetEquals( comparison.Changes.Select( change => change.Fingerprint ) ), "Undo did not restore decisions for the restored text" );
                 await session.RedoAsync();

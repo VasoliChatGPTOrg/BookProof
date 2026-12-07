@@ -18,9 +18,11 @@ internal sealed partial class GuiSuite
         return captured;
     }
 
-    private static Border[] ChangeCards( StudioWindow studio ) => Find<ListBox>( studio, "StudioChanges" ).GetVisualDescendants().OfType<Border>()
-        .Where( border => border.Classes.Contains( "studio-change-card" ) )
-        .ToArray();
+    private static Border[] ChangeCards( StudioWindow studio ) =>
+    [
+        .. Find<ListBox>( studio, "StudioChanges" ).GetVisualDescendants().OfType<Border>()
+            .Where( border => border.Classes.Contains( "studio-change-card" ) )
+    ];
 
     private void ChangeTypeChecks()
     {

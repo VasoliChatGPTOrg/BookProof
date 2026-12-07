@@ -9,8 +9,8 @@ internal sealed partial class CoreSuite
         await Test( "Binary images and fonts are recognized by their bytes and replaced at their own path in one undoable step, and other formats, resources and unchanged bytes are refused",
             async () =>
             {
-                byte[] png = Convert.FromBase64String( "iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAIAAAA2iEnWAAAAEElEQVR4nGMwDi0HIgYUCgA9PgX7e7qCYAAAAABJRU5ErkJggg==" );
-                byte[] otherPng = Convert.FromBase64String( "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==" );
+                var png = Convert.FromBase64String( "iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAIAAAA2iEnWAAAAEElEQVR4nGMwDi0HIgYUCgA9PgX7e7qCYAAAAABJRU5ErkJggg==" );
+                var otherPng = Convert.FromBase64String( "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==" );
                 byte[] jpeg = [ 255, 216, 255, 224, 0, 16 ];
                 byte[] trueType = [ 0, 1, 0, 0, 0, 12 ];
                 byte[] woff2 = [ .. "wOF2"u8, 0, 1 ];

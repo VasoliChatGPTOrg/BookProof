@@ -555,7 +555,7 @@ internal sealed partial class CoreSuite
     /// exactly the given texts into a.xhtml and b.xhtml as one step after the draft's own, kept the Original, and that one Undo
     /// restores both documents as the preview read them.
     /// </summary>
-    private async Task CheckPreparationApplied<TOptions, TFinding>( DraftedSession drafted, PreparationPreview<TOptions, TFinding> preview, IEnumerable<int> accepted,
+    private static async Task CheckPreparationApplied<TOptions, TFinding>( DraftedSession drafted, PreparationPreview<TOptions, TFinding> preview, IEnumerable<int> accepted,
         params ( string Path, string Text )[] expected )
     {
         var session = drafted.Session;
@@ -571,7 +571,7 @@ internal sealed partial class CoreSuite
     }
 
     /// <summary>Edits a document after a reviewed preparation's preview and checks that applying the preview is then refused with nothing written.</summary>
-    private async Task CheckStalePreparationRefused<TOptions, TFinding>( EditingSession session,
+    private static async Task CheckStalePreparationRefused<TOptions, TFinding>( EditingSession session,
         PreparationPreview<TOptions, TFinding> preview,
         int[] accepted,
         ( string Path, string Before, string After ) edit,

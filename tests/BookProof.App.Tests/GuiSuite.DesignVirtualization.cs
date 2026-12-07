@@ -38,7 +38,7 @@ internal sealed partial class GuiSuite
                             var boundaries = flow.Children.OfType<TextBlock>()
                                 .Where( label => label.Classes.Contains( "studio-design-resource-boundary" ) )
                                 .Select( label => ( label.Tag as DocumentLocation )?.Path );
-                            Check( paths.All( resourcePath => boundaries.Contains( resourcePath ) ), "The whole-book view lost a resource boundary" );
+                            Check( paths.All( boundaries.Contains ), "The whole-book view lost a resource boundary" );
                         }
 
                         var entries = pane.DesignBlocks.Where( item => item.Key.Path == path ).ToArray();

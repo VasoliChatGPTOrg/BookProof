@@ -25,7 +25,7 @@ internal sealed partial class CoreSuite
                     var removed = SourceInlineFormatting.Toggle( applied.Text, applied.Anchor, applied.Active, format );
                     xml = XDocument.Parse( removed.Text, LoadOptions.PreserveWhitespace );
                     paragraph = xml.Descendants().Single( element => ( string? ) element.Attribute( "id" ) == "p" );
-                    Check( !paragraph.Descendants().Any( element => InlineFormats.ForTag( element.Name.LocalName ) == format ) );
+                    Check( paragraph.Descendants().All( element => InlineFormats.ForTag( element.Name.LocalName ) != format ) );
                     Check( xml.Descendants().Count( element => ( string? ) element.Attribute( "id" ) == "mark" ) == 1 );
                     Check( paragraph.Value == "Before A&😀B C after" );
                 }
@@ -86,7 +86,7 @@ internal sealed partial class CoreSuite
                 await session.ApplyDraftsAsync();
                 var reloaded = await Book.LoadBytesAsync( "formatted.epub", await session.Project.After!.ExportBytesAsync() );
                 Check( reloaded.GetDocumentSource( buffer.Path ) == result.Text );
-                Check( !Inspector.Inspect( reloaded, session.Project.Profile ).Any( row => row.Name == "Unapproved element" ),
+                Check( Inspector.Inspect( reloaded, session.Project.Profile ).All( row => row.Name != "Unapproved element" ),
                     "An XHTML namespace prefix changed the allowed element name" );
                 var foreign = result.Text.Replace( "<h:b>", "<h:b xmlns:h='urn:foreign'>", StringComparison.Ordinal );
                 await reloaded.ReplaceDocumentSourceAsync( buffer.Path, foreign );

@@ -126,7 +126,7 @@ internal sealed partial class CoreSuite
                        && Refusal( () => PrintProfileFile.Parse( "{ not a profile" ) ) == ErrorText.ThePrintProfileFileCannotBeRead
                        && Refusal( () => PrintProfileFile.Parse( new string( ' ', PrintProfileFile.MaximumCharacters + 1 ) ) ) == ErrorText.Format( ErrorText.ThePrintProfileFileIsTooLarge, PrintProfileFile.MaximumCharacters ),
                     "A newer, foreign, malformed or oversized file was read" );
-                var gutter = "{ \"format\": \"bookproof-print-profile\", \"version\": 1, \"id\": \"p\", \"name\": \"P\", \"settings\": { \"gutter\": GUTTER } }";
+                const string gutter = "{ \"format\": \"bookproof-print-profile\", \"version\": 1, \"id\": \"p\", \"name\": \"P\", \"settings\": { \"gutter\": GUTTER } }";
                 Check( PrintProfileFile.Parse( gutter.Replace( "GUTTER", "12.5", StringComparison.Ordinal ) ).Values[ "gutter" ] == Of( 12.5m )
                        && Refusal( () => PrintProfileFile.Parse( gutter.Replace( "\"name\": \"P\"", "\"name\": \"\"", StringComparison.Ordinal ) ) ).Length > 0
                        && Refusal( () => PrintProfileFile.Parse( gutter.Replace( "\"id\": \"p\"", "\"id\": \"../p\"", StringComparison.Ordinal ) ) ) == ErrorText.ThePrintProfileFileCannotBeRead,

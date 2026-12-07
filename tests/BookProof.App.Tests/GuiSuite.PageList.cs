@@ -28,7 +28,7 @@ internal sealed partial class GuiSuite
     {
         var studio = OpenRevision( ContentsBook() );
         var package = studio.Session.Project.After!.PackagePath!;
-        return ( studio, package, studio.Session.Project.After!.Resources[ package ].ToArray() );
+        return ( studio, package, [ .. studio.Session.Project.After!.Resources[ package ] ] );
     }
 
     private void PageListChecks()

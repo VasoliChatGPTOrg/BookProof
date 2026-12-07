@@ -12,7 +12,7 @@ internal sealed partial class CoreSuite
         var filler = string.Concat( Enumerable.Range( 1, 30 ).Select( number => $"<p>Red {number}.</p>" ) );
         var book = await PrintContentsBook( null, "<h1>Prva глава</h1>" + filler, "<h1>Druga glava</h1><p>Kraj.</p>" );
 
-        var title = "Štampa i „korice“";
+        const string title = "Štampa i „korice“";
 
         // Issue #459 ("header/footer presets/templates", "page/pages/title/author/section tokens", "skip/start numbering,
         // Roman front matter", "Distinguish historical labels, logical labels, physical sheet index", "no arbitrary JS";

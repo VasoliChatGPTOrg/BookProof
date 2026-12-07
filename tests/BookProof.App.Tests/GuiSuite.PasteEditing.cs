@@ -160,13 +160,14 @@ internal sealed partial class GuiSuite
         Check( xml.Descendants().Count( element => ( string? ) element.Attribute( "id" ) == "mark" ) == 1 );
         Check( !updated.Contains( "clipboard-id", StringComparison.Ordinal ) && !updated.Contains( "onclick", StringComparison.Ordinal ) );
         Check( studio.Session.Project.After!.GetDocumentSource( buffer.Path ) == before && clipboard.Reads == 1 );
-        if ( mode == PasteMode.MatchTargetStyle )
+        switch ( mode )
         {
-            Check( GuiListElement( xml, "mark" ).Value == "boNEWld" );
-        }
-        else if ( mode == PasteMode.SupportedFormatting )
-        {
-            Check( xml.Descendants().Single( element => element.Name.LocalName == "em" ).Value == "NEW" );
+            case PasteMode.MatchTargetStyle:
+                Check( GuiListElement( xml, "mark" ).Value == "boNEWld" );
+                break;
+            case PasteMode.SupportedFormatting:
+                Check( xml.Descendants().Single( element => element.Name.LocalName == "em" ).Value == "NEW" );
+                break;
         }
         Execute( studio, "undo" );
         Check( buffer.Draft == before );

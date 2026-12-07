@@ -72,30 +72,25 @@ internal sealed partial class GuiSuite
                 var editing = studio.ExecuteAsync( "insert-link" );
                 Pump( entered.Task );
                 var expected = buffer.Draft;
-                if ( change == "selection" )
+                switch ( change )
                 {
-                    code.CaretOffset ++;
-                }
-                else if ( change == "source" )
-                {
-                    expected += "<!-- newer edit -->";
-                    code.Text = expected;
-                }
-                else if ( change == "target" )
-                {
-                    var target = studio.Session.Open( BookSide.Revision, "second.xhtml" );
-                    studio.Session.UpdateDraft( target, target.Draft + "<!-- target changed -->" );
-                }
-                else if ( change == "profile" )
-                {
-                    ChangeProfile( studio, profile => profile with
-                    {
-                        AllowedAttributes = With( profile.AllowedAttributes, "data-link-test" )
-                    } );
-                }
-                else
-                {
-                    studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
+                    case "selection":
+                        code.CaretOffset ++;
+                        break;
+                    case "source":
+                        expected += "<!-- newer edit -->";
+                        code.Text = expected;
+                        break;
+                    case "target":
+                        var target = studio.Session.Open( BookSide.Revision, "second.xhtml" );
+                        studio.Session.UpdateDraft( target, target.Draft + "<!-- target changed -->" );
+                        break;
+                    case "profile":
+                        AllowAttribute( studio, "data-link-test" );
+                        break;
+                    default:
+                        studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
+                        break;
                 }
                 choice.SetResult( new( "#target" ) );
                 Pump( editing );
@@ -165,7 +160,7 @@ internal sealed partial class GuiSuite
         Execute( studio, "insert-link" );
         var removed = buffer.Draft;
         xml = XDocument.Parse( removed );
-        Check( !GuiListElement( xml, "a" ).Descendants().Any( element => element.Name.LocalName == "a" ) );
+        Check( GuiListElement( xml, "a" ).Descendants().All( element => element.Name.LocalName != "a" ) );
         Check( GuiListElement( xml, "mark" ).Name.LocalName == "strong" );
         Execute( studio, "undo" );
         Check( buffer.Draft == edited );

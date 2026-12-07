@@ -159,25 +159,21 @@ internal sealed partial class GuiSuite
                 var editing = studio.ExecuteAsync( "element-language" );
                 Pump( entered.Task );
                 var expected = source;
-                if ( change == "caret" )
+                switch ( change )
                 {
-                    editor.CaretOffset ++;
-                }
-                else if ( change == "profile" )
-                {
-                    ChangeProfile( studio, profile => profile with
-                    {
-                        AllowedAttributes = With( profile.AllowedAttributes, "data-language-test" )
-                    } );
-                }
-                else if ( change == "source" )
-                {
-                    expected = source + "<!-- newer typing -->";
-                    editor.Text = expected;
-                }
-                else
-                {
-                    studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
+                    case "caret":
+                        editor.CaretOffset ++;
+                        break;
+                    case "profile":
+                        AllowAttribute( studio, "data-language-test" );
+                        break;
+                    case "source":
+                        expected = source + "<!-- newer typing -->";
+                        editor.Text = expected;
+                        break;
+                    default:
+                        studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
+                        break;
                 }
 
                 pending.SetResult( new( LanguageMode.Tag, "sr-Latn" ) );
@@ -201,7 +197,7 @@ internal sealed partial class GuiSuite
             Check( buffer.Draft == source && studio.GlobalStatus.Text!.Contains( "profile" ) );
             studio.DialogAnswers.Language = _ => Task.FromResult<LanguageSetting?>( new( LanguageMode.Inherit ) );
             Execute( studio, "element-language" );
-            Check( !System.Xml.Linq.XDocument.Parse( buffer.Draft ).Descendants().Single( node => node.Name.LocalName == "p" ).Attributes().Any( attribute => attribute.Name.LocalName == "lang" ) );
+            Check( System.Xml.Linq.XDocument.Parse( buffer.Draft ).Descendants().Single( node => node.Name.LocalName == "p" ).Attributes().All( attribute => attribute.Name.LocalName != "lang" ) );
             var invoked = false;
             studio.DialogAnswers.Language = _ =>
                     {
@@ -660,20 +656,25 @@ internal sealed partial class GuiSuite
                 RewriteProjectJson( path,
                     node =>
                 {
-                    if ( field == "null-anchor" )
+                    switch ( field )
                     {
-                        node[ "Mapping" ]![ "Anchors" ] = new System.Text.Json.Nodes.JsonArray( ( System.Text.Json.Nodes.JsonNode? ) null );
-                    }
-                    else if ( field == "unknown-scope" )
-                    {
-                        node[ "Options" ]![ "Scope" ] = 999;
-                    }
-                    else
-                    {
-                        node[ "Profile" ]![ field ] = null;
+                        case "null-anchor":
+                            node[ "Mapping" ]![ "Anchors" ] = new System.Text.Json.Nodes.JsonArray( ( System.Text.Json.Nodes.JsonNode? ) null );
+                            break;
+                        case "unknown-scope":
+                            node[ "Options" ]![ "Scope" ] = 999;
+                            break;
+                        default:
+                            node[ "Profile" ]![ field ] = null;
+                            break;
                     }
                 } );
-                CheckCandidateRejected( field == "null-anchor" ? "calibration anchor" : field == "unknown-scope" ? "comparison scope" : field );
+                CheckCandidateRejected( field switch
+                {
+                    "null-anchor" => "calibration anchor",
+                    "unknown-scope" => "comparison scope",
+                    _ => field
+                } );
             }
             Pump( new ReviewProject
             {
@@ -896,7 +897,7 @@ internal sealed partial class GuiSuite
             studio.DialogAnswers.SourceLine = _ => Task.FromResult<SourceLineChoice?>( null );
             Execute( studio, "source-go-line" );
             Check( editor is { SelectionStart: 3, SelectionLength: 2 } && editor.Text == before );
-            var dialog = new SourceLineDialog( "book.xhtml", new[] { 10, 3 }, new( 1, 8 ) );
+            var dialog = new SourceLineDialog( "book.xhtml", [ 10, 3 ], new( 1, 8 ) );
             dialog.Show( studio );
             var line = Find<NumericUpDown>( dialog, "SourceGoLine" );
             var column = Find<NumericUpDown>( dialog, "SourceGoColumn" );

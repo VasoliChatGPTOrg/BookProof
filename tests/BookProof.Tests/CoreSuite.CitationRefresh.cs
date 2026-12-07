@@ -223,36 +223,36 @@ internal sealed partial class CoreSuite
 
                 var later = session.Open( BookSide.Revision, RefreshLater );
                 session.UpdateDraft( later, "<html><p>" );
-                await RefreshRefused( () => session.RefreshCitationsAsync( plan ), ErrorText.Format( ErrorText.FixOrDiscardTheInvalidDraftOf, RefreshLater ) );
+                await RefreshRefused( () => session.RefreshCitationsAsync( plan, CancellationToken.None ), ErrorText.Format( ErrorText.FixOrDiscardTheInvalidDraftOf, RefreshLater ) );
                 Check( later is { Draft: "<html><p>", Error: not null } && Unchanged(), "An invalid draft was replaced or the book changed" );
                 later.Discard();
                 session.UpdateDraft( buffer, buffer.Draft.Replace( "Second", "Next", StringComparison.Ordinal ) );
-                await RefreshRefused( () => session.RefreshCitationsAsync( plan ), ErrorText.Format( ErrorText.CitationRefreshDraftPending, InsertionChapter ) );
+                await RefreshRefused( () => session.RefreshCitationsAsync( plan, CancellationToken.None ), ErrorText.Format( ErrorText.CitationRefreshDraftPending, InsertionChapter ) );
                 Check( buffer.Draft.Contains( "Next", StringComparison.Ordinal ) && Unchanged(), "A pending draft of a rewritten document was lost or committed" );
                 buffer.Discard();
 
                 // A valid draft of a document the refresh does not rewrite becomes its own preceding step.
                 session.UpdateDraft( later, later.Draft.Replace( "Later", "Afterwards", StringComparison.Ordinal ) );
-                await session.RefreshCitationsAsync( plan );
+                await session.RefreshCitationsAsync( plan, CancellationToken.None );
                 Check( session.HistoryCount == history + 2 && session.Project.After!.GetDocumentSource( RefreshLater ).Contains( "Afterwards", StringComparison.Ordinal ) &&
                        plan.Paths.SequenceEqual( [ InsertionChapter ] ) && session.Project.After!.GetDocumentSource( InsertionChapter ) != sources[ InsertionChapter ] &&
                        CitationRefresh.Prepare( session.Project.Citations, session.Project.After! ).Changes.IsEmpty,
                     "The refresh did not keep the other draft as its own step" );
-                await session.UndoAsync();
+                await session.UndoAsync( CancellationToken.None );
                 Check( session.Project.After!.GetDocumentSource( InsertionChapter ) == sources[ InsertionChapter ] &&
                        session.Project.After!.GetDocumentSource( RefreshLater ).Contains( "Afterwards", StringComparison.Ordinal ) && session.Project.Citations.HasSameContent( library ),
                     "Undoing the refresh did not keep the preceding draft" );
 
                 var stale = CitationRefresh.Prepare( session.Project.Citations, session.Project.After! );
                 session.UpdateDraft( later, later.Draft.Replace( "Afterwards", "Then", StringComparison.Ordinal ) );
-                await session.ApplyDraftsAsync();
-                await RefreshRefused( () => session.RefreshCitationsAsync( stale ), ErrorText.CitationRefreshOutOfDate );
+                await session.ApplyDraftsAsync( CancellationToken.None );
+                await RefreshRefused( () => session.RefreshCitationsAsync( stale, CancellationToken.None ), ErrorText.CitationRefreshOutOfDate );
                 var current = CitationRefresh.Prepare( session.Project.Citations, session.Project.After! );
                 session.ChangeCitations( session.Project.Citations, session.Project.Citations with
                 {
                     StyleLocale = "sr-Latn-RS"
                 } );
-                await RefreshRefused( () => session.RefreshCitationsAsync( current ), ErrorText.CitationLibraryChanged );
+                await RefreshRefused( () => session.RefreshCitationsAsync( current, CancellationToken.None ), ErrorText.CitationLibraryChanged );
                 Check( session.Project.After!.GetDocumentSource( InsertionChapter ) == sources[ InsertionChapter ] && originalPreserved(),
                     "A refused stale refresh changed the chapter or the original" );
                 return;

@@ -66,11 +66,10 @@ internal static class GuiBaselineComparison
                     continue;
                 File.Copy( actualPath, Path.Combine( output, name + ".actual.png" ), true );
                 File.Copy( expectedPath, Path.Combine( output, name + ".expected.png" ), true );
-                if ( difference is not null )
-                {
-                    using var data = difference.Encode( SKEncodedImageFormat.Png, 100 );
-                    File.WriteAllBytes( Path.Combine( output, name + ".diff.png" ), data.ToArray() );
-                }
+                if ( difference is null )
+                    continue;
+                using var data = difference.Encode( SKEncodedImageFormat.Png, 100 );
+                File.WriteAllBytes( Path.Combine( output, name + ".diff.png" ), data.ToArray() );
             }
         }
 
@@ -124,17 +123,18 @@ internal static class GuiBaselineComparison
             return new( name, "match", differing, share, null );
         }
         difference = marked;
-        if ( share <= DifferingPixelLimit )
+        if ( share > DifferingPixelLimit )
         {
-            var width = Math.Min( RegionSize, expected.Width - region.X );
-            var height = Math.Min( RegionSize, expected.Height - region.Y );
-            return new( name,
-                "region",
-                differing,
-                share,
-                $"{region.Count} pixels differ beyond the channel tolerance of {ChannelTolerance} in the {width}x{height} region at ({region.X}, {region.Y}). The region allows {RegionDifferingPixelLimit}." );
+            return new( name, "pixels", differing, share, $"{differing} pixels ({share:P2}) differ beyond the tolerance of {ChannelTolerance} per channel." );
         }
-        return new( name, "pixels", differing, share, $"{differing} pixels ({share:P2}) differ beyond the tolerance of {ChannelTolerance} per channel." );
+
+        var width = Math.Min( RegionSize, expected.Width - region.X );
+        var height = Math.Min( RegionSize, expected.Height - region.Y );
+        return new( name,
+            "region",
+            differing,
+            share,
+            $"{region.Count} pixels differ beyond the channel tolerance of {ChannelTolerance} in the {width}x{height} region at ({region.X}, {region.Y}). The region allows {RegionDifferingPixelLimit}." );
     }
 
     private static ( int X, int Y, int Count ) LargestRegion( int[ , ] cells )

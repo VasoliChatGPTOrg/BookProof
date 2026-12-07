@@ -125,7 +125,7 @@ internal sealed partial class GuiSuite
                         AddSpineDocument( input, "long-chrome", path, "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Long path</title></head><body><p>Keep this draft intact.</p></body></html>" );
                         return await Book.LoadBytesAsync( name, await input.ExportBytesAsync() );
                     } ).GetAwaiter().GetResult();
-            var studio = OpenBooks( Task.Run( () => Book.LoadBytesAsync( "original-" + name, book.OriginalContent.ToArray() ) ).GetAwaiter().GetResult(), book, "edit" );
+            var studio = OpenBooks( Task.Run( () => Book.LoadBytesAsync( "original-" + name, [ .. book.OriginalContent ] ) ).GetAwaiter().GetResult(), book, "edit" );
             Execute( studio, "mode-edit" );
             studio.ActivateBookSource( BookSide.Revision, path );
             Execute( studio, "view-code" );
@@ -158,7 +158,7 @@ internal sealed partial class GuiSuite
                     var tree = Find<TreeView>( studio, "StudioBookTree" );
                     if ( tree.IsEffectivelyVisible )
                     {
-                        foreach ( var branch in TreeNodes( tree ).Where( item => item.Tag is string key && ( key == "Revision:root" || key == "Revision:group:Text" ) ) )
+                        foreach ( var branch in TreeNodes( tree ).Where( item => item.Tag is "Revision:root" or "Revision:group:Text" ) )
                         {
                             branch.IsExpanded = true;
                         }

@@ -73,25 +73,21 @@ internal sealed partial class GuiSuite
                 var editing = studio.ExecuteAsync( "insert-image" );
                 Pump( entered.Task );
                 var expected = source;
-                if ( change == "selection" )
+                switch ( change )
                 {
-                    code.CaretOffset ++;
-                }
-                else if ( change == "source" )
-                {
-                    expected += "<!-- newer source -->";
-                    code.Text = expected;
-                }
-                else if ( change == "profile" )
-                {
-                    ChangeProfile( studio, profile => profile with
-                    {
-                        AllowedAttributes = With( profile.AllowedAttributes, "data-image-test" )
-                    } );
-                }
-                else
-                {
-                    studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
+                    case "selection":
+                        code.CaretOffset ++;
+                        break;
+                    case "source":
+                        expected += "<!-- newer source -->";
+                        code.Text = expected;
+                        break;
+                    case "profile":
+                        AllowAttribute( studio, "data-image-test" );
+                        break;
+                    default:
+                        studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
+                        break;
                 }
                 choice.SetResult( new( new( "", "Image" ), GuiImageAsset() ) );
                 Pump( editing );
@@ -133,7 +129,7 @@ internal sealed partial class GuiSuite
             apply.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( editing );
             var choice = editing.GetAwaiter().GetResult();
-            Check( choice is { Asset: { Name: "import.png" }, Image: { Width: 12, Height: null, AlternativeText: "Read diagram", Description: "Detailed diagram" } } );
+            Check( choice is { Asset.Name: "import.png", Image: { Width: 12, Height: null, AlternativeText: "Read diagram", Description: "Detailed diagram" } } );
         } );
     }
 

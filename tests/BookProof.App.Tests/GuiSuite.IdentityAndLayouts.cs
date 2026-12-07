@@ -57,7 +57,7 @@ internal sealed partial class GuiSuite
             Check( Tabs( reopened ).SequenceEqual( new[] { "book.xhtml", "second.xhtml" } ) && reopened.State.OpenDocuments[ BookSide.Original ].SequenceEqual( new[] { "second.xhtml", "book.xhtml" } ) );
             reopened.CloseTestSession();
             return;
-            string[] Tabs( StudioWindow window ) => window.State.OpenDocumentPathsFor( window.State.ActiveSide, window.Session.BookFor( window.State.ActiveSide )! ).ToArray();
+            string[] Tabs( StudioWindow window ) => [ .. window.State.OpenDocumentPathsFor( window.State.ActiveSide, window.Session.BookFor( window.State.ActiveSide )! ) ];
         } );
 
         Test( "Accessible command names identify active Code Design and Split independently of tooltips and name focused source owners",
@@ -79,13 +79,15 @@ internal sealed partial class GuiSuite
                         Check( peer.GetName() == candidate + " view" + ( candidate == view ? " (active)" : "" ) && peer.GetHelpText().Contains( "preserve drafts" ) && peer.GetHelpText().Contains( "Active view." ) == ( candidate == view ) );
                     }
                 }
-                if ( view != EditorView.Design )
+                if ( view == EditorView.Design )
                 {
-                    var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-                    var peer = Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement( editor );
-                    var area = Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement( editor.TextArea );
-                    Check( peer.GetName() == "Revision source code · book.xhtml · Editable draft" && area.GetName() == peer.GetName() );
+                    continue;
                 }
+
+                var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+                var editorPeer = Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement( editor );
+                var area = Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement( editor.TextArea );
+                Check( editorPeer.GetName() == "Revision source code · book.xhtml · Editable draft" && area.GetName() == editorPeer.GetName() );
             }
             studio.ActivateBookSource( BookSide.Original, "book.xhtml" );
             Execute( studio, "view-code" );
@@ -150,7 +152,7 @@ internal sealed partial class GuiSuite
             Check( tab.Classes.Contains( "studio-draft" ) && ( ( TextBlock ) tab.Header! ).Text!.EndsWith( " ●", StringComparison.Ordinal ) && Avalonia.Automation.AutomationProperties.GetHelpText( tab )!.Contains( "Unapplied draft" ) );
             var sibling = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             studio.Session.UpdateDraft( sibling, "<invalid" );
-            Check( Header( BookSide.Revision ).Classes.Contains( "studio-active-source" ) && Header( BookSide.Revision ).BorderThickness.Bottom == 2 && Header( BookSide.Revision ).Classes.Contains( "studio-read-only" ) == false,
+            Check( Header( BookSide.Revision ).Classes.Contains( "studio-active-source" ) && Header( BookSide.Revision ).BorderThickness.Bottom == 2 && !Header( BookSide.Revision ).Classes.Contains( "studio-read-only" ),
                 $"Active revision classes {string.Join( ",", Header( BookSide.Revision ).Classes )}, border {Header( BookSide.Revision ).BorderThickness}" );
             Check( tab.Classes.Contains( "studio-draft" ) && Avalonia.Automation.AutomationProperties.GetHelpText( tab )!.Contains( "Invalid unapplied draft" ) );
             Execute( studio, "undo" );

@@ -295,7 +295,7 @@ internal sealed partial class CoreSuite
                     Page = - 10
                 };
                 var restored = WorkspaceState.Restore( session.Workspace, session.Project.Before, session.Project.After, true );
-                Check( restored.ViewFor( BookSide.Revision, "book.xhtml" ).Reading is { Fraction: 0, Location: { BlockIndex: null } } && restored.ViewFor( BookSide.Revision, "book.xhtml" ).SourceHorizontalOffset == 0 );
+                Check( restored.ViewFor( BookSide.Revision, "book.xhtml" ).Reading is { Fraction: 0, Location.BlockIndex: null } && restored.ViewFor( BookSide.Revision, "book.xhtml" ).SourceHorizontalOffset == 0 );
                 Check( restored.PdfView is { Zoom: 1, ViewportX: 0, ViewportY: 0, Page: 1 } && restored.ReadingResources[ BookSide.Original ] == "original.html" );
                 session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
                 Check( ReferenceEquals( original, session.Workspace.ViewFor( BookSide.Original, "original.html" ) ) && !session.Workspace.Documents.ContainsKey( "Revision:book.xhtml" ) && session.Workspace.ReadingResources[ BookSide.Original ] == "original.html" );
@@ -317,9 +317,12 @@ internal sealed partial class CoreSuite
                     {
                         var project = new ReviewProject
                         {
-                            After = book
+                            After = book,
+                            Workspace =
+                            {
+                                SyncGroup = group
+                            }
                         };
-                        project.Workspace.SyncGroup = group;
                         await project.SaveAsync( path );
                         var loaded = await ReviewProject.LoadAsync( path );
                         Check( loaded.Workspace.EffectiveSyncGroup == group );
@@ -433,7 +436,7 @@ internal sealed partial class CoreSuite
                 var revision = await MultiDocumentFixture( ( "first.html", "<p>First new text</p>" ), ( "second.html", "<p>Second new text</p>" ) );
                 using var map = new NavigationMap( NavigationInput.Capture( original, [] ), NavigationInput.Capture( revision, [] ) );
                 var range = map.RangeAt( BookSide.Revision, 0, map.Comparison!.After.Text.Length )!;
-                Check( range is { Start: { Path: "first.html" }, End: { Path: "first.html" }, Truncated: true } && range.End.SourceOffset > range.Start.SourceOffset );
+                Check( range is { Start.Path: "first.html", End.Path: "first.html", Truncated: true } && range.End.SourceOffset > range.Start.SourceOffset );
             } );
         // Issue #120 (CODE-12): a source element selection maps to its Design element and DOM inspection; this protects
         // inline IDs and the exact enclosing tag ranges.
@@ -498,7 +501,7 @@ internal sealed partial class CoreSuite
                     view.DesignReading = new( new( BookSide.Revision, "book.xhtml" ), double.PositiveInfinity );
                     project.Workspace.CodeReadingResources[ BookSide.Original ] = "missing.xhtml";
                     var clean = WorkspaceState.Restore( project.Workspace, null, book, false );
-                    Check( clean.ViewFor( BookSide.Revision, "book.xhtml" ).CodeReading is { Fraction: 0, Location: { BlockIndex: null } } && clean.ViewFor( BookSide.Revision, "book.xhtml" ).DesignReading?.Fraction == 0 );
+                    Check( clean.ViewFor( BookSide.Revision, "book.xhtml" ).CodeReading is { Fraction: 0, Location.BlockIndex: null } && clean.ViewFor( BookSide.Revision, "book.xhtml" ).DesignReading?.Fraction == 0 );
                     Check( !clean.CodeReadingResources.ContainsKey( BookSide.Original ) && new WorkspaceState().IsSplitScrollLinked( BookSide.Revision ) );
                 }
                 finally
@@ -559,7 +562,7 @@ internal sealed partial class CoreSuite
                 Check( numeric is { PdfPage: 5, Basis: PageMappingBasis.NumericFromAnchor, Anchor.MarkerKey: "a#first" } );
                 Check( ordinal is { PdfPage: 5, Basis: PageMappingBasis.OrdinalFromAnchor } && ordinal.AnchorMarker == pages[ 0 ] );
                 mapping.Calibrate( pages[ 1 ], 8 );
-                Check( mapping.Describe( pages[ 2 ], pages ) is { PdfPage: 9, AnchorMarker: { Key: "a#second" } } );
+                Check( mapping.Describe( pages[ 2 ], pages ) is { PdfPage: 9, AnchorMarker.Key: "a#second" } );
                 mapping.Anchors.RemoveAll( a => a.MarkerKey == pages[ 1 ].Key );
                 Check( mapping.Resolve( pages[ 2 ], pages ) == 5 );
                 mapping.Anchors.Clear();
@@ -706,7 +709,7 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var original = await Book.LoadBytesAsync( "loose.html",
-                    "<html><body><p>Alpha beta gamma.</p>Loose delta epsilon zeta.<p>Eta theta iota.</p></body></html>"u8.ToArray() );
+                    [ .. "<html><body><p>Alpha beta gamma.</p>Loose delta epsilon zeta.<p>Eta theta iota.</p></body></html>"u8 ] );
                 var revision = await ChapterBook( ( "one.xhtml",
                     "<p>Alpha beta gamma.</p><aside id='n1' role='doc-footnote'><p>A shown note.</p></aside><p>Delta epsilon zeta.</p><p>Eta theta iota.</p>" ) );
                 using var map = new NavigationMap( NavigationInput.Capture( original, [] ), NavigationInput.Capture( revision, [] ) );
@@ -743,16 +746,21 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var book = await Html( "<p>Reading preferences preserve source content.</p>" );
-                var workspace = new WorkspaceState();
-                workspace.Presentations[ BookSide.Revision ] = new()
+                var workspace = new WorkspaceState
                 {
-                    Width = 960,
-                    Height = 1200,
-                    Left = 60,
-                    Right = 70,
-                    Top = 40,
-                    Bottom = 50,
-                    FitToPane = false
+                    Presentations =
+                    {
+                        [ BookSide.Revision ] = new()
+                        {
+                            Width = 960,
+                            Height = 1200,
+                            Left = 60,
+                            Right = 70,
+                            Top = 40,
+                            Bottom = 50,
+                            FitToPane = false
+                        }
+                    }
                 };
                 var project = new ReviewProject
                 {

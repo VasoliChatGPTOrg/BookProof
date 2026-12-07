@@ -450,7 +450,7 @@ internal sealed partial class GuiSuite
             studio.Files.WriteRevision = null;
             Pump( studio.ExportRevisionToAsync( path ) );
             Check( studio.Commands[ "export" ].All( c => !c.Classes.Contains( "studio-file-error" ) && Avalonia.Automation.AutomationProperties.GetName( c ) == "Export EPUB" ) );
-            Check( !studio.Session.Dirty && File.ReadAllBytes( path ).Take( 2 ).SequenceEqual( new byte[] { 0x50, 0x4b } ) );
+            Check( !studio.Session.Dirty && File.ReadAllBytes( path ).Take( 2 ).SequenceEqual( [ .. "PK"u8 ] ) );
         } );
 
         Test( "Book explorer lists every resource and exposes original roles and real source navigation",
@@ -465,14 +465,14 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadBookAsync( BookSide.Original, Task.Run( () => Book.LoadBytesAsync( "baseline.epub", book.ExportBytesAsync().GetAwaiter().GetResult() ) ).GetAwaiter().GetResult() ) );
             var tree = Find<TreeView>( studio, "StudioBookTree" );
             var nodes = TreeNodes( tree ).ToArray();
-            var files = nodes.Where( n => n.Tag is ExplorerResource || n.Tag is DocumentLocation { SourceOffset: null } ).ToArray();
+            var files = nodes.Where( n => n.Tag is ExplorerResource or DocumentLocation { SourceOffset: null } ).ToArray();
             Check( files.Length == book.Resources.Count * 2 && files.Select( n => n.Tag ).Distinct().Count() == files.Length );
             foreach ( var group in Enum.GetValues<ResourceGroup>() )
             {
                 Check( nodes.Any( n => Equals( n.Tag, "Revision:group:" + group ) ) );
             }
 
-            Check( nodes.Where( n => n.Tag is ExplorerResource { Side: BookSide.Original } || n.Tag is DocumentLocation { Side: BookSide.Original, SourceOffset: null } ).All( n => Avalonia.Automation.AutomationProperties.GetName( n )?.Contains( "Read-only" ) == true ) );
+            Check( nodes.Where( n => n.Tag is ExplorerResource { Side: BookSide.Original } or DocumentLocation { Side: BookSide.Original, SourceOffset: null } ).All( n => Avalonia.Automation.AutomationProperties.GetName( n )?.Contains( "Read-only" ) == true ) );
             tree.SelectedItem = nodes.Single( n => n.Tag is DocumentLocation { Side: BookSide.Revision, Path: "reader.css", SourceOffset: null } );
             Dispatcher.UIThread.RunJobs();
             Check( studio.State is { ActivePath: "reader.css", Editor: EditorView.Code } && !studio.Views[ BookSide.Revision ].Editors[ "reader.css" ].IsReadOnly && studio.Views[ BookSide.Revision ].Editors[ "reader.css" ].SyntaxHighlighting.Name == "CSS" );
@@ -494,12 +494,12 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             var details = Find<SelectableTextBlock>( studio, "StudioResourceDetails" );
             Check( details.IsVisible && details.Text!.Contains( "image/png" ) && details.Text.Contains( "3 committed bytes" ) && studio.InspectorHost.IsVisible );
-            Check( studio.State.ActivePath == "book.xhtml" && ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && !studio.Session.Buffers.Any( b => b.Path == "cover.png" ) && buffer.Draft == draft );
+            Check( studio.State.ActivePath == "book.xhtml" && ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && studio.Session.Buffers.All( b => b.Path != "cover.png" ) && buffer.Draft == draft );
             Pump( studio.RefreshLiveAsync() );
             Check( tree.SelectedItem is TreeViewItem { Tag: ExplorerResource { Path: "cover.png" } } && details.IsVisible );
             tree.SelectedItem = TreeNodes( tree ).Single( n => n.Tag is DocumentLocation { Path: "invalid.css", SourceOffset: null } );
             Dispatcher.UIThread.RunJobs();
-            Check( studio.GlobalStatus.Text!.StartsWith( "Could not open resource:", StringComparison.Ordinal ) && studio.State.ActivePath == "book.xhtml" && buffer.Draft == draft && !studio.Session.Buffers.Any( b => b.Path == "invalid.css" ) );
+            Check( studio.GlobalStatus.Text!.StartsWith( "Could not open resource:", StringComparison.Ordinal ) && studio.State.ActivePath == "book.xhtml" && buffer.Draft == draft && studio.Session.Buffers.All( b => b.Path != "invalid.css" ) );
             SaveLaidOutCapture( studio, "resource-explorer.png" );
         } );
 

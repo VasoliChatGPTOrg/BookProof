@@ -372,7 +372,7 @@ internal sealed partial class CoreSuite
                 Check( SourceCompletion.Suggest( catalog, qualified, "Text/chapter.xhtml", qualified.Length )!.Entries.Single().Text == "h:strong" );
                 var many = catalog with
                 {
-                    Classes = Enumerable.Range( 0, 250 ).Select( i => "class-" + i ).ToArray()
+                    Classes = [ .. Enumerable.Range( 0, 250 ).Select( i => "class-" + i ) ]
                 };
                 const string large = header + "<p class='class-";
                 // Typing offers completion only where a tag, closing tag, attribute name or value starts.

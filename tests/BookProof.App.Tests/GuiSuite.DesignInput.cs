@@ -102,7 +102,7 @@ internal sealed partial class GuiSuite
             var source = XDocument.Parse( code.Text );
             Check( source.Descendants( xhtml + HtmlTags.Strong ).Single().Value == "čĐorđe и Његошђ", "Editing changed the strong span" );
             Check( source.Descendants( xhtml + HtmlTags.Emphasis ).Single().Value == "Џ", "Editing changed the remaining emphasis" );
-            Check( source.Descendants( xhtml + HtmlTags.LineBreak ).Count() == 0, "Cut left the selected line-break element in the paragraph" );
+            Check( !source.Descendants( xhtml + HtmlTags.LineBreak ).Any(), "Cut left the selected line-break element in the paragraph" );
             studio.CloseTestSession();
         } );
 

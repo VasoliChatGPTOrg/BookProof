@@ -198,7 +198,7 @@ internal sealed partial class CoreSuite
             } );
     }
 
-    private async Task CheckEpub3Ruleset()
+    private static async Task CheckEpub3Ruleset()
     {
         var session = await SourceSession();
         var book = session.Project.After!;
@@ -221,7 +221,7 @@ internal sealed partial class CoreSuite
         Check( issues.Any( issue => issue.Value.Contains( "nav property", StringComparison.Ordinal ) ) );
     }
 
-    private async Task CheckEpub2Ruleset()
+    private static async Task CheckEpub2Ruleset()
     {
         var session = await SourceSession();
         var book = session.Project.After!;
@@ -235,7 +235,7 @@ internal sealed partial class CoreSuite
         Check( wrong.Any( issue => issue.Source?.Path == "nav.xhtml" && issue.Name == "EPUB content compatibility" ) );
         var path = book.PackagePath!;
         var package = XDocument.Parse( Book.Decode( book.Resources[ path ] ) );
-        XNamespace opf = package.Root!.Name.Namespace;
+        var opf = package.Root!.Name.Namespace;
         package.Root.SetAttributeValue( "version", "2.0" );
         package.Root.Element( opf + "spine" )!.SetAttributeValue( "toc", "ncx" );
         package.Root.Element( opf + "manifest" )!.Add( new XElement( opf + "item",

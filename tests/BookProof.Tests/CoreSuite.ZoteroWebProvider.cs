@@ -17,7 +17,7 @@ internal sealed partial class CoreSuite
         internal const string AllGroupsKey = "AllGroups0000000000000001";
         internal const string NoAccessKey = "NoAccess00000000000000001";
         internal const int Records = 250;
-        internal const int ListingPage = 2;
+        private const int ListingPage = 2;
 
         internal sealed record Request( HttpMethod Method, Uri Address, string? Key, bool HasBody );
 
@@ -78,15 +78,16 @@ internal sealed partial class CoreSuite
         private static HttpResponseMessage Page( Uri address, string[] entries, int start, int limit )
         {
             var response = ZoteroAnswer( "[" + string.Join( ",", entries.Skip( start ).Take( limit ) ) + "]", entries.Length );
-            if ( start + limit < entries.Length )
+            if ( start + limit >= entries.Length )
             {
-                var next = new UriBuilder( address )
-                {
-                    Query = $"start={start + limit}&limit={limit}"
-                };
-                response.Headers.Add( "Link", $"<{next.Uri.AbsoluteUri}>; rel=\"next\", <{address.AbsoluteUri}>; rel=\"first\"" );
+                return response;
             }
 
+            var next = new UriBuilder( address )
+            {
+                Query = $"start={start + limit}&limit={limit}"
+            };
+            response.Headers.Add( "Link", $"<{next.Uri.AbsoluteUri}>; rel=\"next\", <{address.AbsoluteUri}>; rel=\"first\"" );
             return response;
         }
     }
@@ -350,7 +351,7 @@ internal sealed partial class CoreSuite
                 var read = fresh.ItemsAsync( new( "user:7001" ), waiting.Token );
                 for ( var spin = 0; spin < 200 && freshClock.Waits.Count == 0; spin ++ )
                 {
-                    await Task.Delay( 5 );
+                    await Task.Delay( 5, CancellationToken.None );
                 }
 
                 await waiting.CancelAsync();

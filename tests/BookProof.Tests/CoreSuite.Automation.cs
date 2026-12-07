@@ -87,22 +87,22 @@ internal sealed partial class CoreSuite
                     && SameBooks( session, before.Original, before.Revision ) && session.ChangeVersion == version && !session.CanUndo,
                     "A run canceled between stages ran on or changed the book" );
 
-                var foreign = await ( await CssSession() ).PreviewAutomationAsync( plan );
-                Check( await TransformRefusal( () => session.ApplyAutomationAsync( foreign ) ) == ErrorText.SourceTransformationChanged && !session.CanUndo, "Another session's preview was applied" );
+                var foreign = await ( await CssSession() ).PreviewAutomationAsync( plan, ct: CancellationToken.None );
+                Check( await TransformRefusal( () => session.ApplyAutomationAsync( foreign, ct: CancellationToken.None ) ) == ErrorText.SourceTransformationChanged && !session.CanUndo, "Another session's preview was applied" );
 
                 var steps = session.HistoryCount;
-                var files = await session.ApplyAutomationAsync( preview, [ 1, 3 ] );
+                var files = await session.ApplyAutomationAsync( preview, [ 1, 3 ], CancellationToken.None );
                 var written = session.Project.After!;
                 Check( written.GetDocumentSource( "a.xhtml" ).Contains( "<h2 class='title'>Alpha</h2>", StringComparison.Ordinal ) && written.GetDocumentSource( "b.xhtml" ).Contains( "<h2 class='title'>Beta</h2>", StringComparison.Ordinal ),
                     "The chosen stages were not written, or the stage left out was: " + written.GetDocumentSource( "a.xhtml" ) );
-                await StyledApplyWasOneUndoableStep( session, before, steps, files, () => session.ApplyAutomationAsync( preview ) );
+                await StyledApplyWasOneUndoableStep( session, before, steps, files, () => session.ApplyAutomationAsync( preview, ct: CancellationToken.None ) );
 
                 // A plan with a refused stage writes nothing at all, not even what its earlier stages would have changed.
                 var refused = await session.PreviewAutomationAsync( plan.With( 2, stage => stage with
                 {
                     Scope = [ "missing.xhtml" ]
-                } ) );
-                Check( await TransformRefusal( () => session.ApplyAutomationAsync( refused ) ) == refused.Refusal && refused.Refusal is not null
+                } ), ct: CancellationToken.None );
+                Check( await TransformRefusal( () => session.ApplyAutomationAsync( refused, ct: CancellationToken.None ) ) == refused.Refusal && refused.Refusal is not null
                     && SameResources( before.Revision, session.Project.After!.Resources.Snapshot() ),
                     "A plan with a refused stage was partly applied" );
             } );

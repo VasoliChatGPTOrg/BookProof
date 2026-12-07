@@ -113,7 +113,7 @@ internal sealed partial class CoreSuite
         await CheckStalePreparationRefused( session, preview, [ 1, 5 ], ( "b.xhtml", "чита", "пише" ), original, revision );
     }
 
-    private async Task CheckUnknownDeclaredEncoding()
+    private static async Task CheckUnknownDeclaredEncoding()
     {
         var bytes = "<?xml version='1.0' encoding='x-bookproof-unknown'?><html xmlns='http://www.w3.org/1999/xhtml'><body><p>a</p></body></html>"u8.ToArray();
         var previous = CultureInfo.CurrentUICulture;
@@ -147,7 +147,7 @@ internal sealed partial class CoreSuite
         ( "Cyrillic to Latin", ( text, ct ) => SerbianTransliteration.Preview( text, 0, text.Length, false, false, ct ) )
     ];
 
-    private Task CheckSerbianAlphabet()
+    private static Task CheckSerbianAlphabet()
     {
         const string cyrillic = "абвгдђежзијклљмнњопрстћуфхцчџш АБВГДЂЕЖЗИЈКЛЉМНЊОПРСТЋУФХЦЧЏШ";
         const string latin = "abvgdđežzijklljmnnjoprstćufhcčdžš ABVGDĐEŽZIJKLLJMNNJOPRSTĆUFHCČDŽŠ";
@@ -170,7 +170,7 @@ internal sealed partial class CoreSuite
         return Task.CompletedTask;
     }
 
-    private Task CheckDigraphBoundaries()
+    private static Task CheckDigraphBoundaries()
     {
         var source = XhtmlSource( "<p lang='sr-Latn'>nadživeti odživeti podžanr injekcija konjugacija konjunkcija Tanjug vanjezički " +
             "konj panj inje odžak nadžak vanjski nadžnjeti Vanja ljubav</p>" );
@@ -184,7 +184,7 @@ internal sealed partial class CoreSuite
         return Task.CompletedTask;
     }
 
-    private Task CheckTransliterationScope()
+    private static Task CheckTransliterationScope()
     {
         const string protectedText = " B92 Washington <code>ljubav</code> <kbd>nj</kbd> <samp>dž</samp> <var>lj</var> www.primer.rs/ljubav";
         var source = XhtmlSource( "<p lang='sr'>Luj XIV, Petar I je, Jovan M. Jovanović, I tada RAT I MIR. Reč<sup>1</sup>" + protectedText +
@@ -202,7 +202,7 @@ internal sealed partial class CoreSuite
         return Task.CompletedTask;
     }
 
-    private Task CheckTransliterationLanguages()
+    private static Task CheckTransliterationLanguages()
     {
         var latin = XhtmlSource( "<p lang='sr-Cyrl'>Ljubav</p><p lang='sr-Latn-RS'>ljubav</p><p lang='en'>ljubav</p><p>ljubav</p>" +
             "<p lang='sr'>Reč <span lang='en'>love</span> <span xml:lang='sr-Latn'>ljubav</span></p>" );
@@ -218,7 +218,7 @@ internal sealed partial class CoreSuite
         return Task.CompletedTask;
     }
 
-    private Task CheckSmartPunctuation()
+    private static Task CheckSmartPunctuation()
     {
         const string head = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>\"Naslov\" -- 'x'</title></head><body>";
         const string tail = "<p lang='sr'>Visok je 6\" i \"tek tako</p><p lang='ja'>\"x\" it's</p>";
@@ -243,7 +243,7 @@ internal sealed partial class CoreSuite
         return Task.CompletedTask;
     }
 
-    private async Task CheckNormalizationRepeatability()
+    private static async Task CheckNormalizationRepeatability()
     {
         var typographic = XhtmlSource( "<p lang='sr'>„Rekao je ‚da‘“ – i… — kraj ’90. «Fin» ‹x›</p>" );
         var plain = SourceTypography.PreviewPunctuation( typographic, 0, typographic.Length, PunctuationStyle.Plain );
@@ -269,7 +269,7 @@ internal sealed partial class CoreSuite
         }
     }
 
-    private Task CheckAsciiFolding()
+    private static Task CheckAsciiFolding()
     {
         var source = XhtmlSource( "<p lang='sr'>Đorđe ĐORĐE Šćepan Ærø Straße čovek <em>Ž</em>ivot ﬁne Ђорђе <code>đak</code> https://primer.rs/đak</p>" );
         var preview = SourceTextTransform.PreviewAsciiFolding( source, 0, source.Length );
@@ -281,11 +281,11 @@ internal sealed partial class CoreSuite
         return Task.CompletedTask;
     }
 
-    private Task CheckNormalizationBytes()
+    private static Task CheckNormalizationBytes()
     {
         const string head = "<?xml version='1.0' encoding='utf-8'?>\r\n<html xmlns='http://www.w3.org/1999/xhtml' lang='sr-Latn'>" +
             "<head><title>ljubav \"x\"</title></head>\r\n<body>";
-        var source = head + "<p class='ljubav' title=\"'dž'\">&#x161;uma &amp; <img alt='ljubav' src='a.png'/>njiva<!-- ljubav --> \"<b>reč</b>\"\r\n" +
+        const string source = head + "<p class='ljubav' title=\"'dž'\">&#x161;uma &amp; <img alt='ljubav' src='a.png'/>njiva<!-- ljubav --> \"<b>reč</b>\"\r\n" +
             "L<em>j</em>ubav Lju<!-- x -->bav</p></body></html>";
         var cyrillic = SerbianTransliteration.Preview( source, 0, source.Length, true, false );
         Check( cyrillic.After == head + "<p class='ljubav' title=\"'dž'\">шума &amp; <img alt='ljubav' src='a.png'/>њива<!-- ljubav --> \"<b>реч</b>\"\r\n" +

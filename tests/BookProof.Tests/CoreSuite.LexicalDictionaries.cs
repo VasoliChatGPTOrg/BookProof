@@ -168,24 +168,24 @@ internal sealed partial class CoreSuite
                     "A type sequence of two parts is not read" );
 
                 using var cancelled = new CancellationTokenSource();
-                cancelled.Cancel();
+                await cancelled.CancelAsync();
                 Check( Cancelled( () => english.Find( "bank", cancelled.Token ) ) && await RefusedAsync<OperationCanceledException>( () => StarDictDictionary.LoadAsync( Path.Combine( folder, "english.ifo" ), "en", cancelled.Token ) ),
                     "A cancelled lookup or load was not stopped" );
 
                 // Refusals name what is wrong and nothing is written to the folder.
                 var files = Directory.GetFiles( folder ).Order().ToArray();
-                Check( await Refuses<InvalidDataException>( () => StarDictDictionary.LoadAsync( Path.Combine( folder, "english.idx" ), "en" ), ErrorText.StarDictInfoFileExpected ), "A file that is not an .ifo was accepted" );
-                File.WriteAllText( Path.Combine( folder, "other.ifo" ), "Some other file\nversion=2.4.2\n" );
-                Check( await Refuses<InvalidDataException>( () => StarDictDictionary.LoadAsync( Path.Combine( folder, "other.ifo" ), "en" ), ErrorText.Format( ErrorText.StarDictInfoInvalid, "other.ifo" ) ),
+                Check( await Refuses<InvalidDataException>( () => StarDictDictionary.LoadAsync( Path.Combine( folder, "english.idx" ), "en", CancellationToken.None ), ErrorText.StarDictInfoFileExpected ), "A file that is not an .ifo was accepted" );
+                await File.WriteAllTextAsync( Path.Combine( folder, "other.ifo" ), "Some other file\nversion=2.4.2\n", CancellationToken.None );
+                Check( await Refuses<InvalidDataException>( () => StarDictDictionary.LoadAsync( Path.Combine( folder, "other.ifo" ), "en", CancellationToken.None ), ErrorText.Format( ErrorText.StarDictInfoInvalid, "other.ifo" ) ),
                     "A foreign information file was accepted" );
                 var old = WriteStarDict( folder, "old", [ ( "a", Text( "b" ) ) ], version: "1.0" );
-                Check( await Refuses<InvalidDataException>( () => StarDictDictionary.LoadAsync( old, "en" ), ErrorText.Format( ErrorText.StarDictVersionNotSupported, "1.0" ) ), "An unsupported version was accepted" );
+                Check( await Refuses<InvalidDataException>( () => StarDictDictionary.LoadAsync( old, "en", CancellationToken.None ), ErrorText.Format( ErrorText.StarDictVersionNotSupported, "1.0" ) ), "An unsupported version was accepted" );
                 var lonely = WriteStarDict( folder, "lonely", [ ( "a", Text( "b" ) ) ] );
                 File.Delete( Path.Combine( folder, "lonely.dict" ) );
-                Check( await Refuses<FileNotFoundException>( () => StarDictDictionary.LoadAsync( lonely, "en" ), ErrorText.Format( ErrorText.StarDictFileMissing, "lonely.dict.dz" ) ), "A dictionary without its articles was accepted" );
+                Check( await Refuses<FileNotFoundException>( () => StarDictDictionary.LoadAsync( lonely, "en", CancellationToken.None ), ErrorText.Format( ErrorText.StarDictFileMissing, "lonely.dict.dz" ) ), "A dictionary without its articles was accepted" );
                 var damaged = WriteStarDict( folder, "damaged", [ ( "a", Text( "b" ) ) ] );
-                File.WriteAllBytes( Path.Combine( folder, "damaged.idx" ), [ ( byte ) 'a', 0, 0, 0 ] );
-                Check( await Refuses<InvalidDataException>( () => StarDictDictionary.LoadAsync( damaged, "en" ), ErrorText.Format( ErrorText.StarDictIndexInvalid, "damaged.idx" ) ), "A truncated index was accepted" );
+                File.WriteAllBytes( Path.Combine( folder, "damaged.idx" ), "a\0\0\0"u8 );
+                Check( await Refuses<InvalidDataException>( () => StarDictDictionary.LoadAsync( damaged, "en", CancellationToken.None ), ErrorText.Format( ErrorText.StarDictIndexInvalid, "damaged.idx" ) ), "A truncated index was accepted" );
                 Check( files.All( File.Exists ), "Reading a dictionary removed one of its files" );
             } ) );
 
@@ -234,7 +234,7 @@ internal sealed partial class CoreSuite
                     && LexicalLookup.Find( all, "  sat ", "en" ) is { Status: LexicalLookupStatus.Found, Word: "sat" },
                     "A missing word, a missing dictionary and a missing word to look up are not told apart" );
                 using var cancelled = new CancellationTokenSource();
-                cancelled.Cancel();
+                await cancelled.CancelAsync();
                 Check( Cancelled( () => LexicalLookup.Find( all, "sat", "sr", cancelled.Token ) ), "A cancelled lookup was not stopped" );
 
                 // #440 "Optional explicit online lookup": the address carries only the word, in the edition of its language;
@@ -247,7 +247,7 @@ internal sealed partial class CoreSuite
                 return;
 
                 Task<StarDictDictionary> Load( string name, string? language, ( string Headword, byte[] Article )[] entries, ( string Form, int Index )[]? forms = null ) =>
-                    StarDictDictionary.LoadAsync( WriteStarDict( folder, name, entries, forms: forms ), language );
+                    StarDictDictionary.LoadAsync( WriteStarDict( folder, name, entries, forms: forms ), language, CancellationToken.None );
 
                 string? At( string fragment, int inside = 1 ) => LexicalLookup.WordAt( sentence, sentence.IndexOf( fragment, StringComparison.Ordinal ) + inside );
                 int In( string fragment ) => markup.IndexOf( fragment, StringComparison.Ordinal );

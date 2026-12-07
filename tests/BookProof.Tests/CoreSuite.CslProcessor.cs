@@ -286,7 +286,7 @@ internal sealed partial class CoreSuite
                 };
 
                 var expected = Snapshot( CslItemsFixture );
-                var reversed = "[" + string.Join( ",", System.Text.Json.JsonDocument.Parse( CslItemsFixture ).RootElement.EnumerateArray().Reverse()
+                var reversed = "[" + string.Join( ",", System.Text.Json.JsonElement.Parse( CslItemsFixture ).EnumerateArray().Reverse()
                     .Select( item => item.GetRawText() ) ) + "]";
                 var original = CultureInfo.CurrentCulture;
                 try
@@ -336,7 +336,7 @@ internal sealed partial class CoreSuite
                     ErrorText.Format( ErrorText.CslStyleVersion, "2.0" ) );
                 CslRefused( () => CslStyle.Parse( CslStyleSource( "" ) + new string( ' ', CslLimits.MaximumStyleCharacters ) ),
                     ErrorText.Format( ErrorText.CslStyleTooLarge, CslLimits.MaximumStyleCharacters ) );
-                var depth = CslLimits.MaximumElementDepth;
+                const int depth = CslLimits.MaximumElementDepth;
                 CslRefused( () => CslStyle.Parse( CslStyleSource( string.Concat( Enumerable.Repeat( "<group>", depth ) ) + string.Concat( Enumerable.Repeat( "</group>", depth ) ) ) ),
                     ErrorText.Format( ErrorText.CslDocumentTooComplex, CslLimits.MaximumElements, CslLimits.MaximumElementDepth ) );
                 CslRefused( () => CslStyle.Parse( """

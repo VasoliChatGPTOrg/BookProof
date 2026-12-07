@@ -277,7 +277,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "three-way" );
             var full = studio.EditorHost.GetVisualDescendants().OfType<PdfReferenceImage>().Single();
             Check( expander.IsExpanded && ReferenceEquals( full.Source, preview.Source ) );
-            studio.DialogAnswers.PdfRegion = region => Task.FromResult<PdfReferenceRegion?>( region );
+            studio.DialogAnswers.PdfRegion = Task.FromResult<PdfReferenceRegion?>;
             Execute( studio, "pdf-reference-region" );
             Check( preview.Region is not null && preview.Region == full.Region && studio.Session.Project.PdfVerifications.Count == 0 );
             Execute( studio, "pdf-previous" );
@@ -305,16 +305,17 @@ internal sealed partial class GuiSuite
             studio.PdfRenderer = new PdfPageCache( studio.Options.Pdf,
                 ( _, page ) =>
                     {
-                        if ( page == 2 && block )
+                        if ( page != 2 || !block )
                         {
-                            started.Set();
-                            if ( !release.Wait( TimeSpan.FromSeconds( 10 ) ) )
-                            {
-                                throw new TimeoutException( "Preview worker was not released" );
-                            }
-                            throw new IOException( "Preview render failure" );
+                            return PdfPng( 70 + page );
                         }
-                        return PdfPng( 70 + page );
+
+                        started.Set();
+                        if ( !release.Wait( TimeSpan.FromSeconds( 10 ) ) )
+                        {
+                            throw new TimeoutException( "Preview worker was not released" );
+                        }
+                        throw new IOException( "Preview render failure" );
                     } );
             Pump( studio.LoadLivePdfAsync( SampleBytes( "source.pdf" ), "preview-errors.pdf" ) );
             Check( preview.Source is not null );
@@ -431,7 +432,7 @@ internal sealed partial class GuiSuite
             Check( regionDialogs == 1 && studio.Session.Project.PdfRegions.Count == 1 && studio.State.PdfView.NightColors );
             image = studio.EditorHost.GetVisualDescendants().OfType<PdfReferenceImage>().Single();
             Check( Avalonia.Automation.AutomationProperties.GetHelpText( image )!.Contains( "Night colors" ) && Avalonia.Automation.AutomationProperties.GetHelpText( image )!.Contains( "Manual reference rectangle" ) );
-            Pump( studio.LoadLivePdfAsync( bytes.ToArray(), "replacement-scan.pdf" ) );
+            Pump( studio.LoadLivePdfAsync( [ .. bytes ], "replacement-scan.pdf" ) );
             Check( !studio.State.PdfView.NightColors && studio.Session.Project.PdfContent.SequenceEqual( bytes ) );
             studio.CloseTestSession();
         } );
@@ -444,13 +445,16 @@ internal sealed partial class GuiSuite
             using var gate = new ManualResetEventSlim();
             var entered = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
             studio.PdfRenderer.Dispose();
-            studio.PdfRenderer = new( studio.Options.Pdf, ( _, page ) =>
+            studio.PdfRenderer = new( studio.Options.Pdf,
+                ( _, page ) =>
                     {
-                        if ( page == 2 )
+                        if ( page != 2 )
                         {
-                            entered.TrySetResult();
-                            gate.Wait();
+                            return PdfColorPng();
                         }
+
+                        entered.TrySetResult();
+                        gate.Wait();
                         return PdfColorPng();
                     } );
             studio.PdfRenderer.Bind( studio.Session.Project.PdfContent );

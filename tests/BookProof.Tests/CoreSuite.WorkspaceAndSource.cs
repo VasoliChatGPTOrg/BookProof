@@ -89,14 +89,16 @@ internal sealed partial class CoreSuite
                 var source = project.After.GetDocumentSource( "book.xhtml" );
                 var analysis = new ReviewAnalysis( snapshot =>
                 {
-                    if ( Interlocked.Increment( ref calls ) == 1 )
+                    if ( Interlocked.Increment( ref calls ) != 1 )
                     {
-                        firstSource = snapshot.After!.GetDocumentSource( "book.xhtml" );
-                        entered.Set();
-                        if ( !release.Wait( TimeSpan.FromSeconds( 20 ) ) )
-                        {
-                            throw new TimeoutException();
-                        }
+                        return ReviewAnalysis.Inspect( snapshot );
+                    }
+
+                    firstSource = snapshot.After!.GetDocumentSource( "book.xhtml" );
+                    entered.Set();
+                    if ( !release.Wait( TimeSpan.FromSeconds( 20 ) ) )
+                    {
+                        throw new TimeoutException();
                     }
                     return ReviewAnalysis.Inspect( snapshot );
                 } );
@@ -383,8 +385,13 @@ internal sealed partial class CoreSuite
         await Test( "Future docking versions retain protected original project bytes and restore safe tool defaults",
             async () =>
             {
-                var project = new ReviewProject();
-                project.Workspace.Docking = WorkspaceDockingState.Normalize( null );
+                var project = new ReviewProject
+                {
+                    Workspace =
+                    {
+                        Docking = WorkspaceDockingState.Normalize( null )
+                    }
+                };
                 var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
                 try
                 {
@@ -432,27 +439,30 @@ internal sealed partial class CoreSuite
                 docking.Selected[ ToolDockRegion.Left ] = WorkspaceDockingState.FindPane;
                 var state = new WorkspaceState
                 {
-                    Docking = docking
-                };
-                state.LayoutPresets[ WorkspaceLayoutKind.Edit ] = new()
-                {
-                    InspectorPinned = true,
-                    RibbonCollapsed = true,
-                    RibbonTab = StudioRibbonTab.Styles,
-                    ThreeWayWeights = [ .5, .25, .25 ],
                     Docking = docking,
-                    Tools = new()
+                    LayoutPresets =
                     {
-                        BottomVisible = false,
-                        NavigatorTab = NavigatorTool.Book,
-                        InspectorTab = InspectorTab.Css
-                    },
-                    Sources =
-                    {
-                        [ BookSide.Revision ] = new()
+                        [ WorkspaceLayoutKind.Edit ] = new()
                         {
-                            Stacked = true,
-                            SplitRatio = .7
+                            InspectorPinned = true,
+                            RibbonCollapsed = true,
+                            RibbonTab = StudioRibbonTab.Styles,
+                            ThreeWayWeights = [ .5, .25, .25 ],
+                            Docking = docking,
+                            Tools = new()
+                            {
+                                BottomVisible = false,
+                                NavigatorTab = NavigatorTool.Book,
+                                InspectorTab = InspectorTab.Css
+                            },
+                            Sources =
+                            {
+                                [ BookSide.Revision ] = new()
+                                {
+                                    Stacked = true,
+                                    SplitRatio = .7
+                                }
+                            }
                         }
                     }
                 };
@@ -491,9 +501,12 @@ internal sealed partial class CoreSuite
                 {
                     Mode = WorkMode.Compare,
                     ActiveSide = BookSide.Original,
-                    ActivePath = null
+                    ActivePath = null,
+                    OpenDocuments =
+                    {
+                        [ BookSide.Original ] = []
+                    }
                 };
-                state.OpenDocuments[ BookSide.Original ] = [];
                 state.ViewFor( BookSide.Original, "closed.html" ).SelectionStart = 4;
                 state.ViewFor( BookSide.Original, "closed.html" ).SelectionEnd = 10;
                 var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
@@ -645,17 +658,17 @@ internal sealed partial class CoreSuite
                         var bytes = await RewriteProjectJson( path,
                             json =>
                             {
-                                if ( field == "null-anchor" )
+                                switch ( field )
                                 {
-                                    json[ "Mapping" ]![ "Anchors" ] = new System.Text.Json.Nodes.JsonArray( ( System.Text.Json.Nodes.JsonNode? ) null );
-                                }
-                                else if ( field == "unknown-scope" )
-                                {
-                                    json[ "Options" ]![ "Scope" ] = 999;
-                                }
-                                else
-                                {
-                                    json[ "Profile" ]![ field ] = null;
+                                    case "null-anchor":
+                                        json[ "Mapping" ]![ "Anchors" ] = new System.Text.Json.Nodes.JsonArray( ( System.Text.Json.Nodes.JsonNode? ) null );
+                                        break;
+                                    case "unknown-scope":
+                                        json[ "Options" ]![ "Scope" ] = 999;
+                                        break;
+                                    default:
+                                        json[ "Profile" ]![ field ] = null;
+                                        break;
                                 }
                             } );
                         var rejected = false;
@@ -665,7 +678,12 @@ internal sealed partial class CoreSuite
                         }
                         catch ( InvalidDataException ex )
                         {
-                            rejected = ex.Message.Contains( field == "null-anchor" ? "calibration anchor" : field == "unknown-scope" ? "comparison scope" : field ) && ex.Message.Contains( "not been opened or changed" );
+                            rejected = ex.Message.Contains( field switch
+                            {
+                                "null-anchor" => "calibration anchor",
+                                "unknown-scope" => "comparison scope",
+                                _ => field
+                            } ) && ex.Message.Contains( "not been opened or changed" );
                         }
                         Check( rejected && ( await File.ReadAllBytesAsync( path ) ).SequenceEqual( bytes ), field );
                     }
@@ -891,7 +909,7 @@ internal sealed partial class CoreSuite
                 }
                 Check( rejected );
                 var inherited = SourceLanguage.Preview( source, paragraph, new( LanguageMode.Inherit ), profile );
-                Check( !XDocument.Parse( inherited.After ).Descendants( ns + "p" ).Single().Attributes().Any( attribute => attribute.Name.LocalName == "lang" ) );
+                Check( XDocument.Parse( inherited.After ).Descendants( ns + "p" ).Single().Attributes().All( attribute => attribute.Name.LocalName != "lang" ) );
                 rejected = false;
                 try
                 {
@@ -1077,7 +1095,7 @@ internal sealed partial class CoreSuite
                         }
 
                         await using var zip = await ZipFile.OpenReadAsync( path );
-                        Check( zip.GetEntry( "before.bin" ) is not null == project.Before is not null && zip.GetEntry( "after.bin" ) is not null == project.After is not null && zip.GetEntry( "source.pdf" ) is not null == project.PdfContent.IsDefault == false,
+                        Check( zip.GetEntry( "before.bin" ) is not null == project.Before is not null && zip.GetEntry( "after.bin" ) is not null == project.After is not null && zip.GetEntry( "source.pdf" ) is not null != project.PdfContent.IsDefault,
                             name + " payloads" );
                     }
                 }
@@ -1121,41 +1139,35 @@ internal sealed partial class CoreSuite
                         var original = await RewriteProjectJson( path,
                             node =>
                             {
-                                if ( kind == "future" )
+                                switch ( kind )
                                 {
-                                    node[ "Version" ] = 999;
-                                }
-                                else if ( kind == "zero" )
-                                {
-                                    node[ "Version" ] = 0;
-                                }
-                                else if ( kind == "missing" )
-                                {
-                                    node.Remove( "Version" );
-                                }
-                                else if ( kind == "string" )
-                                {
-                                    node[ "Version" ] = "2";
-                                }
-                                else if ( kind == "null-state" )
-                                {
-                                    node[ "Profile" ] = null;
-                                }
-                                else if ( kind == "unknown-state" )
-                                {
-                                    node[ "Profile" ]![ "FutureRule" ] = true;
-                                }
-                                else if ( kind == "null-citations" )
-                                {
-                                    node[ "Citations" ] = null;
-                                }
-                                else if ( kind == "missing-citation-schema" )
-                                {
-                                    node[ "Citations" ]!.AsObject().Remove( "SchemaVersion" );
-                                }
-                                else if ( kind == "future-citation-schema" )
-                                {
-                                    node[ "Citations" ]![ "SchemaVersion" ] = CitationLibrary.CurrentVersion + 1;
+                                    case "future":
+                                        node[ "Version" ] = 999;
+                                        break;
+                                    case "zero":
+                                        node[ "Version" ] = 0;
+                                        break;
+                                    case "missing":
+                                        node.Remove( "Version" );
+                                        break;
+                                    case "string":
+                                        node[ "Version" ] = "2";
+                                        break;
+                                    case "null-state":
+                                        node[ "Profile" ] = null;
+                                        break;
+                                    case "unknown-state":
+                                        node[ "Profile" ]![ "FutureRule" ] = true;
+                                        break;
+                                    case "null-citations":
+                                        node[ "Citations" ] = null;
+                                        break;
+                                    case "missing-citation-schema":
+                                        node[ "Citations" ]!.AsObject().Remove( "SchemaVersion" );
+                                        break;
+                                    case "future-citation-schema":
+                                        node[ "Citations" ]![ "SchemaVersion" ] = CitationLibrary.CurrentVersion + 1;
+                                        break;
                                 }
                             },
                             json => kind switch
