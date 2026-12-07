@@ -6,12 +6,15 @@ internal sealed partial class GuiSuite
 {
     // Issue #434 (responsive reading columns with automatic or manual count; preserve the semantic anchor across resize; no
     // clipping; no source mutation): the continuous flow sets the blocks in columns that read column by column within a band of
-    // the viewport's height, the count follows the pane's width, and a resize brings the block read at the top back there.
+    // the viewport's height, the count follows the pane's width, a resize brings the block read at the top back there, and a
+    // printed page break is drawn across its own column only.
     private void ReadingColumnsFlow() => Test( "Reading columns follow the pane width automatically or by count, read column by column without overlap or clipping, keep the block at the top across a resize and leave the book unchanged",
         () =>
     {
-        var paragraphs = string.Concat( Enumerable.Range( 1, 60 ).Select( number => $"<p>Paragraph {number}: the reader follows this sentence across the columns of the page, line after line.</p>" ) );
-        var studio = OpenRevisionSource( $"<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Columns</title></head><body>{paragraphs}</body></html>" );
+        var paragraphs = string.Concat( Enumerable.Range( 1, 60 ).Select( number => number == 45
+            ? $"<p>Paragraph {number}: the printed page <span epub:type='pagebreak' role='doc-pagebreak' id='p45' aria-label='45'></span>turns here.</p>"
+            : $"<p>Paragraph {number}: the reader follows this sentence across the columns of the page, line after line.</p>" ) );
+        var studio = OpenRevisionSource( $"<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops' lang='en'><head><title>Columns</title></head><body>{paragraphs}</body></html>" );
         var revision = Snapshot( studio.Session.Project.After! );
         Execute( studio, "view-design", "workspace-reading" );
         ResizeStudio( studio, 1440 );
@@ -21,6 +24,13 @@ internal sealed partial class GuiSuite
         Check( Columns().Length >= 2, $"Automatic columns did not use the {Flow().Bounds.Width} DIP pane: {Columns().Length}" );
         CheckColumnLayout();
         SaveCapture( studio, "reading-columns-wide.png" );
+
+        // A printed page break spans only the column of the paragraph that holds it, not the whole paper.
+        var mark = Flow().PrintedMarks.Single();
+        var span = Flow().BreakPosition( mark )!.Value;
+        var item = Placed( mark.Item );
+        Check( span.Left is { } spanLeft && span.Right is { } spanRight && Math.Abs( spanLeft - item.Left ) < .5 && Math.Abs( spanRight - item.Right ) < .5,
+            $"The page break does not span its own column: {span.Left}-{span.Right} for {item}" );
 
         // A fixed count yields to a narrow pane, and a resize keeps the block that was read at the top of the viewport.
         Find<ComboBox>( studio, "ReadingColumnsField" ).SelectedIndex = 3;

@@ -124,6 +124,11 @@ public sealed partial class DocumentFlowPanel : Panel
         var pageGap = StudioLayout.Number( "Paper.SheetGap", this );
         // Columns widen a fitted paper up to one preferred text width per column; a fixed paper keeps its width and divides it.
         var columned = Flow == DocumentFlow.Continuous && ComparisonAlignment is null && settings.Columns != 1;
+        if ( !columned )
+        {
+            _columnLayout = null;
+        }
+
         var widest = columned && settings.FitToPane ? settings.Width * DocumentPresentation.MaximumColumns : settings.Width;
         var width = _sharedViewportWidth is { } shared
             ? Math.Min( settings.Width, Math.Max( 1, shared - spreadInset ) )
@@ -390,7 +395,21 @@ public sealed partial class DocumentFlowPanel : Panel
     /// Where a printed page break falls: in the paragraph gap above a block it opens, otherwise at the top of the rendered line
     /// that holds its text offset. A paragraph that is not realized places it by its share of the paragraph's text.
     /// </summary>
-    internal PrintedBreakPosition? BreakPosition( PrintedPageMark mark )
+    internal PrintedBreakPosition? BreakPosition( PrintedPageMark mark ) => InColumn( mark, TextBreakPosition( mark ) );
+
+    /// <summary>In reading columns a break spans the column of the flow item that holds it.</summary>
+    private PrintedBreakPosition? InColumn( PrintedPageMark mark, PrintedBreakPosition? position )
+    {
+        if ( position is not { } found || _columnLayout is not { Count: > 1 } || Children.IndexOf( mark.Item ) - DecoratorCount is var index && ( index < 0 || index >= _positions.Count ) )
+            return position;
+        return found with
+        {
+            Left = _positions[ index ].Left,
+            Right = _positions[ index ].Right
+        };
+    }
+
+    private PrintedBreakPosition? TextBreakPosition( PrintedPageMark mark )
     {
         if ( mark.Block.TranslatePoint( default, this ) is not { } origin )
             return null;
