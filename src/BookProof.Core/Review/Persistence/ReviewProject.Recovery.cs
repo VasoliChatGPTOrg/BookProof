@@ -7,41 +7,41 @@ public sealed partial class ReviewProject
     private static void RestoreWorkspace( ReviewProject project, string path, JsonElement? workspaceJson )
     {
         WorkspaceState? saved = null;
-        if ( workspaceJson is { ValueKind: JsonValueKind.Object } settings )
+        switch ( workspaceJson )
         {
-            try
-            {
-                // A workspace that gives null for a member its annotation excludes is invalid as a whole; a single
-                // unreadable bookmark, annotation or proofing entry is dropped by its entry list.
-                saved = settings.Deserialize<WorkspaceState>( ProjectReadOptions );
-                if ( saved?.Version != WorkspaceState.CurrentVersion )
+            case { ValueKind: JsonValueKind.Object } settings:
+                try
                 {
-                    project.LoadWarnings.Add( ErrorText.UnsupportedWorkspaceSettings );
+                    // A workspace that gives null for a member its annotation excludes is invalid as a whole; a single
+                    // unreadable bookmark, annotation or proofing entry is dropped by its entry list.
+                    saved = settings.Deserialize<WorkspaceState>( ProjectReadOptions );
+                    if ( saved?.Version != WorkspaceState.CurrentVersion )
+                    {
+                        project.LoadWarnings.Add( ErrorText.UnsupportedWorkspaceSettings );
+                    }
+                    else if ( saved.Docking is { } docking && ( docking.Version != WorkspaceDockingState.CurrentVersion || docking.Panes.Any( pane => !WorkspaceDockingState.KnownPane( pane.Key ) ) ) )
+                    {
+                        project.LoadWarnings.Add( ErrorText.UnsupportedDockingSettings );
+                    }
+                    else if ( saved.LayoutPresets.Any( item => !Enum.IsDefined( item.Key ) || item.Value is null || item.Value.Version != WorkspaceLayoutPreset.CurrentVersion || item.Value.Docking is { } layoutDocking && layoutDocking.Version != WorkspaceDockingState.CurrentVersion ) )
+                    {
+                        project.LoadWarnings.Add( ErrorText.UnsupportedSavedLayout );
+                    }
                 }
-                else if ( saved.Docking is { } docking && ( docking.Version != WorkspaceDockingState.CurrentVersion || docking.Panes.Any( pane => !WorkspaceDockingState.KnownPane( pane.Key ) ) ) )
+                catch ( JsonException )
                 {
-                    project.LoadWarnings.Add( ErrorText.UnsupportedDockingSettings );
+                    project.LoadWarnings.Add( ErrorText.InvalidWorkspaceSettings );
                 }
-                else if ( saved.LayoutPresets.Any( item => !Enum.IsDefined( item.Key ) || item.Value is null || item.Value.Version != WorkspaceLayoutPreset.CurrentVersion || item.Value.Docking is { } layoutDocking && layoutDocking.Version != WorkspaceDockingState.CurrentVersion ) )
-                {
-                    project.LoadWarnings.Add( ErrorText.UnsupportedSavedLayout );
-                }
-            }
-            catch ( JsonException )
-            {
+                break;
+            case { ValueKind: not JsonValueKind.Null }:
                 project.LoadWarnings.Add( ErrorText.InvalidWorkspaceSettings );
-            }
-        }
-        else if ( workspaceJson is { ValueKind: not JsonValueKind.Null } )
-        {
-            project.LoadWarnings.Add( ErrorText.InvalidWorkspaceSettings );
+                break;
         }
 
         project.ReplaceWorkspace( WorkspaceState.Restore( saved, project.Before, project.After, !project.PdfContent.IsDefault ) );
-        if ( project.LoadWarnings.Count > 0 )
-        {
-            project.CompatibilitySourcePath = OutputFile.ResolveLinks( Path.GetFullPath( path ) );
-            project.LoadWarnings.Add( ErrorText.CompatibilityCopyRequired );
-        }
+        if ( project.LoadWarnings.Count == 0 )
+            return;
+        project.CompatibilitySourcePath = OutputFile.ResolveLinks( Path.GetFullPath( path ) );
+        project.LoadWarnings.Add( ErrorText.CompatibilityCopyRequired );
     }
 }

@@ -60,7 +60,7 @@ public static class ComparisonReviewReports
             .ToArray();
         var listed = current.Select( row => row.Id ).ToHashSet( StringComparer.Ordinal );
         var gone = restored
-            .Where( fingerprint => listed.Add( fingerprint ) )
+            .Where( listed.Add )
             .Select( fingerprint => new ComparisonReviewRow( fingerprint, null, ChangeReviewStatus.Restored, null, null, null, null, null, null ) );
         ImmutableArray<ComparisonReviewRow> rows = [ .. current, .. gone ];
         return new( FormatName,

@@ -231,14 +231,13 @@ public static partial class FootnotePairing
         foreach ( var original in open.Originals )
         {
             ct.ThrowIfCancellationRequested();
-            foreach ( var revision in original.Words.Distinct().SelectMany( word => byWord[ word ] ).Distinct() )
-            {
-                var score = Similarity( original.Words, revision.Words );
-                if ( score >= MinimumSimilarity )
-                {
-                    candidates.Add( ( score, original, revision ) );
-                }
-            }
+            var similar = original.Words
+                .Distinct()
+                .SelectMany( word => byWord[ word ] )
+                .Distinct()
+                .Select( revision => ( Score: Similarity( original.Words, revision.Words ), original, revision ) )
+                .Where( candidate => candidate.Score >= MinimumSimilarity );
+            candidates.AddRange( similar );
         }
 
         foreach ( var ( _, original, revision ) in candidates.OrderByDescending( candidate => candidate.Score ) )
@@ -314,7 +313,7 @@ public static partial class FootnotePairing
             ct.ThrowIfCancellationRequested();
             foreach ( var body in document.Dom.All.Where( Semantics.IsNote ) )
             {
-                var linked = references.TryGetValue( body, out var found ) ? found : default;
+                var linked = references.GetValueOrDefault( body );
                 var text = NoteText( body );
                 notes.Add( new( document, body, linked.Document, linked.Element, linked.Element?.TextContent.Trim() ?? "", text )
                 {
@@ -365,15 +364,13 @@ public static partial class FootnotePairing
 
     private static IEnumerable<IText> TextBackwards( INode node )
     {
-        if ( node is IText text )
+        switch ( node )
         {
-            yield return text;
-            yield break;
-        }
-
-        if ( node is IElement element && Semantics.IsNote( element ) )
-        {
-            yield break;
+            case IText text:
+                yield return text;
+                yield break;
+            case IElement element when Semantics.IsNote( element ):
+                yield break;
         }
         for ( var child = node.LastChild; child is not null; child = child.PreviousSibling )
         {

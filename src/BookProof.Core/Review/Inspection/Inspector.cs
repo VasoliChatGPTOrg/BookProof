@@ -195,7 +195,7 @@ public static partial class Inspector
             if ( separator < 1 )
                 return name;
             var declaration = MarkupAttributes.Xmlns + ":" + name[ .. separator ];
-            for ( IElement? owner = element; owner is not null; owner = owner.ParentElement )
+            for ( var owner = element; owner is not null; owner = owner.ParentElement )
             {
                 if ( owner.GetAttribute( declaration ) is { } ns )
                     return ns == XmlNamespaces.Xhtml ? name[ ( separator + 1 ) .. ] : name;
@@ -236,80 +236,77 @@ public static partial class Inspector
                     Issue( InspectionRule.PageListTargetIsNotAPageMarker, internalHref, location );
                 }
             }
-            if ( e.LocalName == HtmlTags.Link && ( e.GetAttribute( MarkupAttributes.Rel ) ?? "" ).Contains( HtmlGrammar.StylesheetRelation ) && e.GetAttribute( MarkupAttributes.Href ) is { } href && !Book.IsRemote( href ) )
+            if ( e.LocalName != HtmlTags.Link || !( e.GetAttribute( MarkupAttributes.Rel ) ?? "" ).Contains( HtmlGrammar.StylesheetRelation ) || e.GetAttribute( MarkupAttributes.Href ) is not { } href || Book.IsRemote( href ) )
+                return;
+            var path = Book.ResolvePath( doc.Path, href );
+            if ( book.Resources.TryGetValue( path, out var bytes ) )
             {
-                var path = Book.ResolvePath( doc.Path, href );
-                if ( book.Resources.TryGetValue( path, out var bytes ) )
-                {
-                    _cssSources[ path ] = ( Book.Decode( bytes ), _sourceIndex.Resource( path ) );
-                }
-                else
-                {
-                    Issue( InspectionRule.MissingStylesheet, path, location, ErrorSeverity );
-                }
+                _cssSources[ path ] = ( Book.Decode( bytes ), _sourceIndex.Resource( path ) );
+            }
+            else
+            {
+                Issue( InspectionRule.MissingStylesheet, path, location, ErrorSeverity );
             }
         }
 
         private void InspectPage( IElement e, string location )
         {
-            if ( Semantics.IsPage( e ) )
+            if ( !Semantics.IsPage( e ) )
+                return;
+            var label = Semantics.PageLabel( e );
+            _pageLabels[ label ] = _pageLabels.GetValueOrDefault( label ) + 1;
+            if ( includeInventory )
             {
-                var label = Semantics.PageLabel( e );
-                _pageLabels[ label ] = _pageLabels.GetValueOrDefault( label ) + 1;
-                if ( includeInventory )
-                {
-                    _rows.Add( new InspectionRow( "Pages", $"{++ _pageNumber:000} · {label}", e.Id ?? "", location, Detail: e.OuterHtml ) );
-                }
-                if ( string.IsNullOrWhiteSpace( label ) )
-                {
-                    Issue( InspectionRule.PageLabelMissing, new InspectionMessage( nameof( ErrorText.InspectionMissingPageLabelHelp ) ), location, ErrorSeverity );
-                }
+                _rows.Add( new InspectionRow( "Pages", $"{++ _pageNumber:000} · {label}", e.Id ?? "", location, Detail: e.OuterHtml ) );
+            }
+            if ( string.IsNullOrWhiteSpace( label ) )
+            {
+                Issue( InspectionRule.PageLabelMissing, new InspectionMessage( nameof( ErrorText.InspectionMissingPageLabelHelp ) ), location, ErrorSeverity );
+            }
 
-                if ( string.IsNullOrEmpty( e.Id ) )
-                {
-                    Issue( InspectionRule.PageIdMissing, new InspectionMessage( nameof( ErrorText.InspectionMissingPageIdHelp ) ), location );
-                }
+            if ( string.IsNullOrEmpty( e.Id ) )
+            {
+                Issue( InspectionRule.PageIdMissing, new InspectionMessage( nameof( ErrorText.InspectionMissingPageIdHelp ) ), location );
             }
         }
 
         private void InspectFootnote( ContentDocument doc, IElement e, string location )
         {
-            if ( Semantics.IsNoteRef( e ) )
+            if ( !Semantics.IsNoteRef( e ) )
+                return;
+            var target = Semantics.ResolveLink( book, doc, e.GetAttribute( MarkupAttributes.Href ) ?? "", out var targetDoc );
+            if ( target is null || !Semantics.IsNote( target ) )
             {
-                var target = Semantics.ResolveLink( book, doc, e.GetAttribute( MarkupAttributes.Href ) ?? "", out var targetDoc );
-                if ( target is null || !Semantics.IsNote( target ) )
+                if ( e.GetAttribute( MarkupAttributes.Href ) is { } href )
                 {
-                    if ( e.GetAttribute( MarkupAttributes.Href ) is { } href )
-                    {
-                        Issue( InspectionRule.BrokenFootnoteReference, href, location, ErrorSeverity );
-                    }
-                    else
-                    {
-                        Issue( InspectionRule.BrokenFootnoteReference, new InspectionMessage( nameof( ErrorText.InspectionMissingHref ) ), location, ErrorSeverity );
-                    }
+                    Issue( InspectionRule.BrokenFootnoteReference, href, location, ErrorSeverity );
                 }
                 else
                 {
-                    _referenceTargets.Add( target );
-                    var backlinks = target.QuerySelectorAll( HtmlGrammar.LocalLinks ).Where( a =>
-                    {
-                        var resolved = Semantics.ResolveLink( book, targetDoc!, a.GetAttribute( MarkupAttributes.Href )!, out _ );
-                        return resolved == e;
-                    } ).ToList();
-                    if ( backlinks.Count == 0 )
-                    {
-                        Issue( InspectionRule.MissingFootnoteBacklink, new InspectionMessage( nameof( ErrorText.InspectionMissingFootnoteBacklinkHelp ) ), location );
-                    }
+                    Issue( InspectionRule.BrokenFootnoteReference, new InspectionMessage( nameof( ErrorText.InspectionMissingHref ) ), location, ErrorSeverity );
                 }
-                if ( includeInventory )
+            }
+            else
+            {
+                _referenceTargets.Add( target );
+                var backlinks = target.QuerySelectorAll( HtmlGrammar.LocalLinks ).Where( a =>
                 {
-                    _rows.Add( new InspectionRow( "Footnotes",
-                        $"{++ _noteNumber:000} · {e.TextContent.Trim()}",
-                        e.GetAttribute( MarkupAttributes.Href ) ?? "",
-                        location,
-                        target is null ? ErrorSeverity : InformationSeverity,
-                        $"REFERENCE\n{e.OuterHtml}\n\nNOTE\n{target?.TextContent}\n\nMARKUP\n{target?.OuterHtml}" ) );
+                    var resolved = Semantics.ResolveLink( book, targetDoc!, a.GetAttribute( MarkupAttributes.Href )!, out _ );
+                    return resolved == e;
+                } ).ToList();
+                if ( backlinks.Count == 0 )
+                {
+                    Issue( InspectionRule.MissingFootnoteBacklink, new InspectionMessage( nameof( ErrorText.InspectionMissingFootnoteBacklinkHelp ) ), location );
                 }
+            }
+            if ( includeInventory )
+            {
+                _rows.Add( new InspectionRow( "Footnotes",
+                    $"{++ _noteNumber:000} · {e.TextContent.Trim()}",
+                    e.GetAttribute( MarkupAttributes.Href ) ?? "",
+                    location,
+                    target is null ? ErrorSeverity : InformationSeverity,
+                    $"REFERENCE\n{e.OuterHtml}\n\nNOTE\n{target?.TextContent}\n\nMARKUP\n{target?.OuterHtml}" ) );
             }
         }
 
@@ -317,15 +314,14 @@ public static partial class Inspector
         {
             foreach ( var ( doc, note ) in _allNotes )
             {
-                if ( !_referenceTargets.Contains( note ) )
-                {
-                    var unnamed = new InspectionMessage( nameof( ErrorText.InspectionMissingId ) );
-                    Issue( InspectionRule.UnreferencedFootnote,
-                        note.Id ?? unnamed.Invariant(),
-                        doc.Path + "#" + note.Id,
-                        source: _sourceIndex.Element( doc, note ),
-                        caption: note.Id is null ? unnamed : null );
-                }
+                if ( _referenceTargets.Contains( note ) )
+                    continue;
+                var unnamed = new InspectionMessage( nameof( ErrorText.InspectionMissingId ) );
+                Issue( InspectionRule.UnreferencedFootnote,
+                    note.Id ?? unnamed.Invariant(),
+                    doc.Path + "#" + note.Id,
+                    source: _sourceIndex.Element( doc, note ),
+                    caption: note.Id is null ? unnamed : null );
             }
 
             foreach ( var ( label, count ) in _pageLabels.Where( x => x.Value > 1 ) )
@@ -408,10 +404,9 @@ public static partial class Inspector
         private void InspectStyles()
         {
             var parser = new CssParser();
-            foreach ( var ( source, entry ) in _cssSources )
+            foreach ( var ( source, ( css, issueSource ) ) in _cssSources )
             {
-                var css = entry.Css;
-                _issueSource = entry.Source;
+                _issueSource = issueSource;
                 if ( CssImport().IsMatch( css ) )
                 {
                     Issue( InspectionRule.CssImport, new InspectionMessage( nameof( ErrorText.InspectionCssImportHelp ) ), source );

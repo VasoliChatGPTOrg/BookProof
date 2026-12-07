@@ -28,7 +28,11 @@ public sealed record TextChange( int Number, int BeforeStart, int BeforeLength, 
 
     private string Summary => $"{Number:000} · {Kind} · " + Short( AfterText.Length > 0 ? AfterText : BeforeText );
 
-    private static string Short( string value ) => value.Replace( '\n', ' ' ).Trim() is var t && t.Length > SummaryExcerptLength ? t[ .. SummaryExcerptLength ] + "…" : t;
+    private static string Short( string value )
+    {
+        var text = value.Replace( '\n', ' ' ).Trim();
+        return text.Length > SummaryExcerptLength ? text[ .. SummaryExcerptLength ] + "…" : text;
+    }
 
     public override string ToString() => Summary;
 }
@@ -86,8 +90,8 @@ public static partial class ComparisonEngine
         var diffs = new Differ().CreateCustomDiffs( Region( left, l, lc ),
             Region( right, r, rc ),
             false,
-            text => TextProjection.Tokenize( text, options, ct ).Select( t => t.Key ).ToArray() );
-        return diffs.DiffBlocks.Select( b => new TokenHunk( l + b.DeleteStartA, b.DeleteCountA, r + b.InsertStartB, b.InsertCountB ) ).ToList();
+            text => [ .. TextProjection.Tokenize( text, options, ct ).Select( t => t.Key ) ] );
+        return [ .. diffs.DiffBlocks.Select( b => new TokenHunk( l + b.DeleteStartA, b.DeleteCountA, r + b.InsertStartB, b.InsertCountB ) ) ];
 
         string Region( TextProjection projection, int start, int count )
         {

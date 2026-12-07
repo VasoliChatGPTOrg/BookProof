@@ -45,7 +45,7 @@ public sealed record ProofingExclusion( string Path, int Start, int Length, stri
         {
             Add( before, after );
         }
-        return result.OrderBy( entry => entry.Path, StringComparer.Ordinal ).ThenBy( entry => entry.Start ).ToList();
+        return [ .. result.OrderBy( entry => entry.Path, StringComparer.Ordinal ).ThenBy( entry => entry.Start ) ];
 
         void Add( int start, int end )
         {

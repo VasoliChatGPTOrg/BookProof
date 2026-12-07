@@ -46,7 +46,7 @@ public sealed partial class ReviewProject
         return OutputFile.WriteAsync( path,
             async output =>
         {
-            using var archive = new ZipArchive( output, ZipArchiveMode.Create, leaveOpen: true );
+            await using var archive = new ZipArchive( output, ZipArchiveMode.Create, leaveOpen: true );
             var writer = new ProjectWriter( archive, cancellationToken );
             await writer.WriteAsync( ManifestEntry, json, CompressionLevel.Optimal ).ConfigureAwait( false );
             await writer.WriteBookAsync( OriginalEntries, before ).ConfigureAwait( false );
@@ -68,7 +68,7 @@ public sealed partial class ReviewProject
     public static async Task<ReviewProject> LoadAsync( string path, CancellationToken cancellationToken = default )
     {
         cancellationToken.ThrowIfCancellationRequested();
-        using var archive = ZipFile.OpenRead( path );
+        await using var archive = await ZipFile.OpenReadAsync( path, cancellationToken ).ConfigureAwait( false );
         var reader = new ProjectReader( archive, cancellationToken );
         reader.ValidateEntries();
         var json = await reader.ReadAsync( ManifestEntry ).ConfigureAwait( false ) ?? throw new InvalidDataException( ErrorText.NotABookProofProject );
@@ -107,7 +107,7 @@ public sealed partial class ReviewProject
                 throw new InvalidDataException( ErrorText.Format( ErrorText.ARetainedProjectAttachmentConflictsWithACurrentEntry, name ) );
             }
 
-            await using var stream = archive.CreateEntry( name, compression ).Open();
+            await using var stream = await archive.CreateEntry( name, compression ).OpenAsync( cancellationToken ).ConfigureAwait( false );
             await stream.WriteAsync( data, cancellationToken ).ConfigureAwait( false );
         }
 
@@ -132,7 +132,7 @@ public sealed partial class ReviewProject
         internal void ValidateEntries()
         {
             var names = new HashSet<string>( StringComparer.Ordinal );
-            long remaining = MaximumArchiveBytes;
+            var remaining = MaximumArchiveBytes;
             foreach ( var entry in archive.Entries )
             {
                 cancellationToken.ThrowIfCancellationRequested();
@@ -167,18 +167,17 @@ public sealed partial class ReviewProject
             }
 
             var book = await Book.LoadBytesAsync( name, bytes, ct: cancellationToken ).ConfigureAwait( false );
-            if ( !book.IsEpub )
+            if ( book.IsEpub )
+                return book;
+            foreach ( var entry in archive.Entries.Where( entry => entry.FullName.StartsWith( entries.Assets, StringComparison.Ordinal ) && !entry.FullName.EndsWith( '/' ) ) )
             {
-                foreach ( var entry in archive.Entries.Where( entry => entry.FullName.StartsWith( entries.Assets, StringComparison.Ordinal ) && !entry.FullName.EndsWith( '/' ) ) )
+                var resource = Book.NormalizePath( entry.FullName[ entries.Assets.Length .. ] );
+                if ( resource != book.Documents[ 0 ].Path )
                 {
-                    var resource = Book.NormalizePath( entry.FullName[ entries.Assets.Length .. ] );
-                    if ( resource != book.Documents[ 0 ].Path )
-                    {
-                        book.Resources[ resource ] = ImmutableCollectionsMarshal.AsImmutableArray( await ReadAsync( entry.FullName ).ConfigureAwait( false ) );
-                    }
+                    book.Resources[ resource ] = ImmutableCollectionsMarshal.AsImmutableArray( await ReadAsync( entry.FullName ).ConfigureAwait( false ) );
                 }
-                book.AttachStyles( cancellationToken );
             }
+            book.AttachStyles( cancellationToken );
             return book;
         }
 
@@ -189,7 +188,7 @@ public sealed partial class ReviewProject
                 return null;
 
             _consumed.Add( name );
-            await using var stream = entry.Open();
+            await using var stream = await entry.OpenAsync( cancellationToken ).ConfigureAwait( false );
             using var memory = new MemoryStream();
             await stream.CopyToAsync( memory, cancellationToken ).ConfigureAwait( false );
             return memory.ToArray();

@@ -25,10 +25,8 @@ public sealed record ChangeAssessment( ChangeAspect Aspect, ChangeEvidence Evide
         var words = false;
         foreach ( var text in new[] { change.BeforeText, change.AfterText } )
         {
-            foreach ( var rune in text.EnumerateRunes() )
+            foreach ( var rune in text.EnumerateRunes().Where( rune => !Rune.IsWhiteSpace( rune ) ) )
             {
-                if ( Rune.IsWhiteSpace( rune ) )
-                    continue;
                 any = true;
                 punctuation &= Rune.IsPunctuation( rune );
                 words |= Rune.IsLetterOrDigit( rune );

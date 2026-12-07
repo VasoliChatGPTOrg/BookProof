@@ -59,7 +59,7 @@ public sealed partial class ReviewProject
         }
         catch ( JsonException ex )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.ProjectManifestIsIncompatibleOrMalformedAtTheProject, ( ex.Path ?? "$" ) ), ex );
+            throw new InvalidDataException( ErrorText.Format( ErrorText.ProjectManifestIsIncompatibleOrMalformedAtTheProject, ex.Path ?? "$" ), ex );
         }
         if ( SavedEntries.HasNullEntry( manifest.Reviewed ) )
         {
