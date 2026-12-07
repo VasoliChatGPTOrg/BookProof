@@ -63,7 +63,7 @@ public static class TextNormalization
             documents.Add( new( source.Path, source.Source ) );
             changes.AddRange( PreparationPreview<TextNormalizationOptions, TextNormalizationFinding>.GroupSplitByMarkup( source.Source, preview.Changes )
                 .Select( edits => ( source.Path, edits, Finding( edits ) ) ) );
-            notes.AddRange( preview.Unchanged.Select( place => new PreparationNote( source.Path, place.Start, place.Before, place.Warning ?? place.Description ) ) );
+            notes.AddRange( preview.Unchanged.Select( place => new PreparationNote( source.Path, place.Before, place.Warning ?? place.Description ) ) );
         }
 
         return PreparationPreview<TextNormalizationOptions, TextNormalizationFinding>.Create( owner, options, documents, changes, notes );

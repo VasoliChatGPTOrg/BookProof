@@ -4,7 +4,7 @@ namespace Vipl.BookProof.Core;
 public sealed record PreparationDocument( string Path, string Before );
 
 /// <summary>A place a reviewed preparation leaves as written, such as a foreign word, with the reason.</summary>
-public sealed record PreparationNote( string Path, int Offset, string Text, string Reason );
+public sealed record PreparationNote( string Path, string Text, string Reason );
 
 /// <summary>
 /// One change a reviewed preparation proposes. Its source edits are written together: there is more than one only when
@@ -205,6 +205,6 @@ public sealed class PreparationSelection<TOptions, TFinding> : ITransformSelecti
         var length = IsAccepted( number ) ? change.After.Length : change.Before.Length;
         var ( before, beforeChange ) = TextTransformSelection.Excerpt( document.Before, change.Start, change.End, context );
         var ( shown, afterChange ) = TextTransformSelection.Excerpt( after, change.Start + shift, change.Start + shift + length, context );
-        return new( number, change.Path, IsAccepted( number ), before, beforeChange, shown, afterChange );
+        return new( change.Path, IsAccepted( number ), before, beforeChange, shown, afterChange );
     }
 }

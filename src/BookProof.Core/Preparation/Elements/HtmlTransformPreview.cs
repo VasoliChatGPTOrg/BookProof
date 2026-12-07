@@ -6,13 +6,12 @@ namespace Vipl.BookProof.Core;
 /// <summary>
 /// One structural change a dry run proposes: an operation of a rule on one element.
 /// </summary>
-/// <param name="Offset">The offset of the element's start tag in the resource's source.</param>
 /// <param name="Before">What stands where the element's start tag stands, before this change and after the earlier ones.</param>
 /// <param name="After">The same after this change; empty when the tags or the element go away.</param>
 /// <param name="BrokenTarget">The id this change would take away although a link points to it, or null; such a change cannot be accepted.</param>
 /// <param name="LinkedFrom">The document whose link points to <paramref name="BrokenTarget"/>.</param>
 /// <param name="DependsOn">The numbers of the earlier changes of the same element, which this change builds on.</param>
-public sealed record HtmlTransformFinding( int Number, string RuleId, string Path, string Element, int Offset, HtmlElementOperationKind Operation, string Before, string After,
+public sealed record HtmlTransformFinding( int Number, string RuleId, string Path, string Element, HtmlElementOperationKind Operation, string Before, string After,
     string? BrokenTarget, string? LinkedFrom, ImmutableArray<int> DependsOn ) : IElementTransformFinding<HtmlTransformFinding>
 {
     public bool Blocked => BrokenTarget is not null;
@@ -194,6 +193,6 @@ public sealed class HtmlTransformSelection : ITransformSelection<HtmlTransformSe
         ArgumentOutOfRangeException.ThrowIfLessThan( number, 1 );
         ArgumentOutOfRangeException.ThrowIfGreaterThan( number, ChangeCount );
         var ( before, after ) = Preview.Tag( number, IsAccepted );
-        return new( number, Preview.Findings[ number - 1 ].Path, IsAccepted( number ), before, new( 0, before.Length ), after, new( 0, after.Length ) );
+        return new( Preview.Findings[ number - 1 ].Path, IsAccepted( number ), before, new( 0, before.Length ), after, new( 0, after.Length ) );
     }
 }
