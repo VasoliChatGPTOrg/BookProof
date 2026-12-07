@@ -41,11 +41,10 @@ internal sealed class FootnoteSources : IDisposable
 
     internal XhtmlSourceEdit Tree( string path )
     {
-        if ( !_trees.TryGetValue( path, out var tree ) )
-        {
-            tree = new( Source( path ), _ct );
-            _trees.Add( path, tree );
-        }
+        if ( _trees.TryGetValue( path, out var tree ) )
+            return tree;
+        tree = new( Source( path ), _ct );
+        _trees.Add( path, tree );
         return tree;
     }
 
@@ -87,7 +86,7 @@ internal sealed class FootnoteSources : IDisposable
         }
     }
 
-    internal NoteLocation[] Incoming( NoteLocation note ) => References.Where( reference => Targets( reference.Path, reference.Span.Attribute( MarkupAttributes.Href, "" ), note ) ).ToArray();
+    internal NoteLocation[] Incoming( NoteLocation note ) => [ .. References.Where( reference => Targets( reference.Path, reference.Span.Attribute( MarkupAttributes.Href, "" ), note ) ) ];
 
     internal bool Matches( string from, string? href, string path, string id )
     {

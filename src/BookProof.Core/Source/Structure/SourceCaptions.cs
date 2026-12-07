@@ -58,11 +58,7 @@ public static class SourceCaptions
     private static XElement? Caption( XElement container )
     {
         var captions = container.Elements( CaptionName( container ) ).Take( 2 ).ToArray();
-        if ( captions.Length > 1 )
-        {
-            throw new InvalidDataException( ErrorText.CaptionIsAmbiguous );
-        }
-        return captions.FirstOrDefault();
+        return captions.Length > 1 ? throw new InvalidDataException( ErrorText.CaptionIsAmbiguous ) : captions.FirstOrDefault();
     }
 
     private static XName CaptionName( XElement container ) => container.Name.Namespace +

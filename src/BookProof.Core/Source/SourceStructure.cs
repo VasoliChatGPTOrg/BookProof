@@ -139,12 +139,9 @@ public static class SourceStructure
             throw new InvalidDataException( ErrorText.TheSourceSelectionIsOutOfDate );
         }
 
-        foreach ( var offset in new[] { anchor, active } )
+        if ( new[] { anchor, active }.Any( offset => SourceText.SplitsSurrogate( source, offset ) ) )
         {
-            if ( SourceText.SplitsSurrogate( source, offset ) )
-            {
-                throw new InvalidDataException( ErrorText.TheSelectionSplitsAUnicodeCharacter );
-            }
+            throw new InvalidDataException( ErrorText.TheSelectionSplitsAUnicodeCharacter );
         }
     }
 
@@ -162,7 +159,7 @@ public static class SourceStructure
     internal static SourceElement[] ReadRange( string source, int anchor, int active, CancellationToken ct )
     {
         CheckRange( source, anchor, active, ct );
-        return SourceXml.Read( source, ct ).ToArray();
+        return [ .. SourceXml.Read( source, ct ) ];
     }
 
     internal static SourceElement? FindBodyElement( string source, int anchor, int active, Func<SourceElement, bool> matches, CancellationToken ct ) =>
@@ -171,5 +168,5 @@ public static class SourceStructure
     private static SourceElement At( List<SourceElement> elements, int anchor, int active ) => SourceXml.At( elements, anchor, active )
         ?? throw new InvalidDataException( ErrorText.PlaceTheCaretInsideAnXHTMLElementOrSelect );
 
-    private static List<SourceElement> Elements( string source ) => SourceXml.Read( source ).ToList();
+    private static List<SourceElement> Elements( string source ) => [ .. SourceXml.Read( source ) ];
 }

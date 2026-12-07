@@ -43,10 +43,13 @@ public static partial class SourceParagraphKeys
             if ( atStart || caret == block.CloseStart )
                 return InsertBlock( source, block, atStart ? block.Start : block.End, HtmlTags.Paragraph );
         }
-        if ( block.Local == HtmlTags.DescriptionTerm && caret == block.CloseStart )
-            return InsertBlock( source, block, block.End, HtmlTags.DescriptionDetail );
-        if ( block.Local is HtmlTags.Caption or HtmlTags.FigureCaption )
-            return LineBreakAt( source, block, caret );
+        switch ( block.Local )
+        {
+            case HtmlTags.DescriptionTerm when caret == block.CloseStart:
+                return InsertBlock( source, block, block.End, HtmlTags.DescriptionDetail );
+            case HtmlTags.Caption or HtmlTags.FigureCaption:
+                return LineBreakAt( source, block, caret );
+        }
         if ( empty && ( block.Local == HtmlTags.Paragraph && parent.Local == HtmlTags.Blockquote ||
             block.Local == HtmlTags.DescriptionDetail && parent.Local == HtmlTags.DescriptionList ) &&
             IsLast( elements, parent, block ) && XmlSpaces( source.AsSpan( block.End, parent.CloseStart - block.End ) ) )
@@ -60,16 +63,13 @@ public static partial class SourceParagraphKeys
         {
             return SplitUnit( source, inline.Prepend( block ), caret );
         }
-        if ( HtmlGrammar.ContextParagraphContainers.Contains( block.Local ) )
-        {
-            if ( elements.Any( item => block.Depth < item.Depth && block.OpenEnd <= item.Start && item.End <= block.CloseStart &&
+        if ( !HtmlGrammar.ContextParagraphContainers.Contains( block.Local ) ||
+            elements.Any( item => block.Depth < item.Depth && block.OpenEnd <= item.Start && item.End <= block.CloseStart &&
                 ( HtmlGrammar.DesignBlocks.Contains( item.Local ) || HtmlGrammar.ContextParagraphContainers.Contains( item.Local ) ) ) )
-            {
-                throw Refused();
-            }
-            return WrapContainerText( source, block, inline, caret );
+        {
+            throw Refused();
         }
-        throw Refused();
+        return WrapContainerText( source, block, inline, caret );
     }
 
     private static SourceStructureResult BreakListItem( string source, SourceElement[] elements, SourceElement block, SourceElement[] inline, int caret,
@@ -87,9 +87,9 @@ public static partial class SourceParagraphKeys
             ? " " + MarkupAttributes.Start + "=\"" + siblings.Length.ToString( CultureInfo.InvariantCulture ) + "\"" : "";
         if ( empty && siblings.LastOrDefault() == item && XmlSpaces( source.AsSpan( item.End, list.CloseStart - item.End ) ) )
         {
-            if ( ParentOf( elements, list )?.Local == HtmlTags.ListItem )
-                return SourceLists.Apply( source, caret, caret, ListEdit.Outdent, ct );
-            return ExitEmpty( source, list, item, siblings.Length == 1 && list.AttributeCount == 0, stabilize );
+            return ParentOf( elements, list )?.Local == HtmlTags.ListItem
+                ? SourceLists.Apply( source, caret, caret, ListEdit.Outdent, ct )
+                : ExitEmpty( source, list, item, siblings.Length == 1 && list.AttributeCount == 0, stabilize );
         }
         var lineage = inline.Prepend( block );
         if ( item != block )
@@ -97,9 +97,7 @@ public static partial class SourceParagraphKeys
             lineage = lineage.Prepend( item );
         }
         var split = SplitUnit( source, lineage, caret );
-        if ( stabilize.Length == 0 )
-            return split;
-        return InsertAt( split.Text, list.OpenEnd - 1, stabilize, split.Active + stabilize.Length );
+        return stabilize.Length == 0 ? split : InsertAt( split.Text, list.OpenEnd - 1, stabilize, split.Active + stabilize.Length );
     }
 
     private static bool IsLast( SourceElement[] elements, SourceElement parent, SourceElement block ) =>
@@ -211,11 +209,10 @@ public static partial class SourceParagraphKeys
 
     private static string StartTag( string source, SourceElement element, string local, Func<SourceAttribute, bool> retain )
     {
-        var opening = source[ element.Start .. element.OpenEnd ];
-        foreach ( var attribute in element.Attributes.Where( item => !retain( item ) ).Reverse() )
-        {
-            opening = opening.Remove( attribute.Start - element.Start, attribute.End - attribute.Start );
-        }
+        var opening = element.Attributes
+            .Where( item => !retain( item ) )
+            .Reverse()
+            .Aggregate( source[ element.Start .. element.OpenEnd ], ( tag, attribute ) => tag.Remove( attribute.Start - element.Start, attribute.End - attribute.Start ) );
         var start = element.NameStart - element.Start;
         return opening.Remove( start, element.Name.Length ).Insert( start, NameIn( element, local ) );
     }

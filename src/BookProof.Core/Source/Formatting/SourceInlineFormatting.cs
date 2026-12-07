@@ -15,12 +15,10 @@ public static class SourceInlineFormatting
             InlineFormat.Subscript => InlineFormat.Superscript,
             _ => InlineFormat.None
         };
-        if ( conflicting != InlineFormat.None )
-        {
-            var cleared = Change( source, anchor, active, conflicting, true, ct );
-            return Change( cleared.Text, cleared.Anchor, cleared.Active, format, false, ct );
-        }
-        return Change( source, anchor, active, format, false, ct );
+        if ( conflicting == InlineFormat.None )
+            return Change( source, anchor, active, format, false, ct );
+        var cleared = Change( source, anchor, active, conflicting, true, ct );
+        return Change( cleared.Text, cleared.Anchor, cleared.Active, format, false, ct );
     }
 
     /// <summary>Copies the direct semantic marks at the first selected text character, or at a text caret.</summary>
@@ -44,15 +42,9 @@ public static class SourceInlineFormatting
         return ( common, present );
     }
 
-    public static SourceStructureResult Clear( string source, int anchor, int active, CancellationToken ct = default )
-    {
-        var result = new SourceStructureResult( source, anchor, active );
-        foreach ( var format in InlineFormats.Individual )
-        {
-            result = Change( result.Text, result.Anchor, result.Active, format, true, ct );
-        }
-        return result;
-    }
+    public static SourceStructureResult Clear( string source, int anchor, int active, CancellationToken ct = default ) =>
+        InlineFormats.Individual.Aggregate( new SourceStructureResult( source, anchor, active ),
+            ( result, format ) => Change( result.Text, result.Anchor, result.Active, format, true, ct ) );
 
     public static SourceStructureResult Paint( string source, int anchor, int active, InlineFormat formats, ValidationProfile profile, CancellationToken ct = default )
     {
@@ -66,12 +58,7 @@ public static class SourceInlineFormatting
         {
             throw new InvalidDataException( ErrorText.ProfileDisallowsInlineFormatting );
         }
-        var result = Clear( source, anchor, active, ct );
-        foreach ( var format in marks )
-        {
-            result = Toggle( result.Text, result.Anchor, result.Active, format, ct );
-        }
-        return result;
+        return marks.Aggregate( Clear( source, anchor, active, ct ), ( result, format ) => Toggle( result.Text, result.Anchor, result.Active, format, ct ) );
     }
 
     /// <summary>
@@ -197,8 +184,7 @@ public static class SourceInlineFormatting
     private static SourceElement? CoveredSpan( InlineRange range ) => range.Selected[ 0 ].Ancestors
         .Where( element => element is { Local: HtmlTags.Span, Namespace: XmlNamespaces.Xhtml, InBody: true } )
         .Where( span => range.Selected.All( run => run.Ancestors.Contains( span ) ) )
-        .Where( span => range.Runs.Where( run => run.Ancestors.Contains( span ) ).All( run => run.Start >= range.Start && run.End <= range.End ) )
-        .LastOrDefault();
+        .LastOrDefault( span => range.Runs.Where( run => run.Ancestors.Contains( span ) ).All( run => run.Start >= range.Start && run.End <= range.End ) );
 
     private static void ReplaceClasses( string source, SourceElement span, IReadOnlyList<string> classes,
         Func<IReadOnlyList<string>, IReadOnlyList<string>> rewrite, List<SourceCleanupChange> changes )

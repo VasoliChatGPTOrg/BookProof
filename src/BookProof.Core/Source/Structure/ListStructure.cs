@@ -18,11 +18,9 @@ internal static class ListStructure
     internal static XElement[] ItemsOf( XElement list )
     {
         var items = list.Elements().ToArray();
-        if ( items.Any( element => element.Name != Xhtml + HtmlTags.ListItem ) )
-        {
-            throw new InvalidDataException( ErrorText.ListContainsUnsupportedChildren );
-        }
-        return items;
+        return items.Any( element => element.Name != Xhtml + HtmlTags.ListItem )
+            ? throw new InvalidDataException( ErrorText.ListContainsUnsupportedChildren )
+            : items;
     }
 
     internal static XElement Create( XElement[] paragraphs, string tag )
@@ -142,18 +140,17 @@ internal static class ListStructure
     private static XElement NewList( XName name, long? start, bool reversed, string? type = null )
     {
         var list = new XElement( name );
-        if ( name.LocalName == HtmlTags.OrderedList )
+        if ( name.LocalName != HtmlTags.OrderedList )
+            return list;
+        if ( start is not null )
         {
-            if ( start is not null )
-            {
-                list.SetAttributeValue( MarkupAttributes.Start, start.Value.ToString( CultureInfo.InvariantCulture ) );
-            }
-            if ( reversed )
-            {
-                list.SetAttributeValue( MarkupAttributes.Reversed, "" );
-            }
-            list.SetAttributeValue( MarkupAttributes.Type, type );
+            list.SetAttributeValue( MarkupAttributes.Start, start.Value.ToString( CultureInfo.InvariantCulture ) );
         }
+        if ( reversed )
+        {
+            list.SetAttributeValue( MarkupAttributes.Reversed, "" );
+        }
+        list.SetAttributeValue( MarkupAttributes.Type, type );
         return list;
     }
 

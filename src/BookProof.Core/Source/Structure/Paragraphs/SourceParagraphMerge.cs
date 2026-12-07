@@ -7,7 +7,7 @@ public static partial class SourceParagraphKeys
         SourceStructure.CheckRange( source, blockStart, blockStart, ct );
         var elements = SourceXml.Read( source, ct ).ToArray();
         var block = elements.FirstOrDefault( item => item.Start == blockStart && item is { InBody: true, Namespace: XmlNamespaces.Xhtml } );
-        if ( block is null || block.Local is not ( HtmlTags.Paragraph or HtmlTags.ListItem ) || block.Empty )
+        if ( block?.Local is not ( HtmlTags.Paragraph or HtmlTags.ListItem ) || block.Empty )
         {
             throw new InvalidDataException( ErrorText.DesignParagraphMergeUnavailable );
         }

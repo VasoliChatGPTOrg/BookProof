@@ -20,21 +20,25 @@ internal static class ResourceSource
 
     internal static SourceDiagnostic? Diagnose( string source, ResourceSyntax syntax )
     {
-        if ( syntax == ResourceSyntax.Css )
-            return CssDiagnostic( source );
-        if ( syntax == ResourceSyntax.Xml )
+        switch ( syntax )
         {
-            try
-            {
-                using var reader = SourceText.ReadXml( source );
-                XDocument.Load( reader );
-            }
-            catch ( XmlException error )
-            {
-                return SourceDiagnostic.At( source, error.LineNumber, error.LinePosition, ErrorText.XmlSyntaxRule, error.Message );
-            }
+            case ResourceSyntax.Css:
+                return CssDiagnostic( source );
+            case ResourceSyntax.Xml:
+                try
+                {
+                    using var reader = SourceText.ReadXml( source );
+                    XDocument.Load( reader );
+                }
+                catch ( XmlException error )
+                {
+                    return SourceDiagnostic.At( source, error.LineNumber, error.LinePosition, ErrorText.XmlSyntaxRule, error.Message );
+                }
+                return null;
+            case ResourceSyntax.PlainText:
+            default:
+                return null;
         }
-        return null;
     }
 
     private static SourceDiagnostic? CssDiagnostic( string source )

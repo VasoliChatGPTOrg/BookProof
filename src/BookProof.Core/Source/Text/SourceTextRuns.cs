@@ -35,14 +35,14 @@ internal static class SourceTextRuns
             {
                 var next = source.IndexOf( '<', offset );
                 next = next < 0 ? source.Length : next;
-                runs.Add( new( offset, next, ancestors.ToArray() ) );
+                runs.Add( new( offset, next, [ .. ancestors ] ) );
                 offset = next;
                 continue;
             }
             var finish = SourceFormatting.TagEnd( source, offset );
-            if ( selection is { } range && ( range.Offset > offset && range.Offset < finish ||
-                range.Offset + range.Length > offset && range.Offset + range.Length < finish ||
-                source.AsSpan( offset ).StartsWith( XmlSyntax.CDataStart ) && offset < range.Offset + range.Length && finish > range.Offset ) )
+            if ( selection is not null && ( selection.Offset > offset && selection.Offset < finish ||
+                selection.Offset + selection.Length > offset && selection.Offset + selection.Length < finish ||
+                source.AsSpan( offset ).StartsWith( XmlSyntax.CDataStart ) && offset < selection.Offset + selection.Length && finish > selection.Offset ) )
             {
                 throw new InvalidDataException( ErrorText.InlineFormattingRequiresBodyText );
             }

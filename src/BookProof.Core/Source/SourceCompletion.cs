@@ -15,16 +15,17 @@ public sealed record SourceCompletionCatalog( string[] Elements, string[] Attrib
     {
         profile.ValidateConfiguration();
         var documents = book.AllDocuments.Where( d => d.Path != path ).ToArray();
-        return new( profile.AllowedElements.ToArray(),
-            profile.AllowedAttributes.ToArray(),
-            profile.AllowedClasses.Concat( documents.SelectMany( d => d.Dom.All ).SelectMany( e => e.ClassList ) ).Distinct( StringComparer.Ordinal ).ToArray(),
-            book.Resources.Keys.ToArray(),
-            documents.SelectMany( d => d.Dom.All.Where( e => !string.IsNullOrEmpty( e.Id ) ).Select( e => new CompletionTarget( d.Path, e.Id! ) ) ).ToArray(),
-            book.GetResourceCatalog()
-                .Where( r => r.Group == ResourceGroup.Styles )
-                .Select( r => Book.Decode( book.Resources[ r.Path ] ) )
-                .Concat( documents.SelectMany( d => d.Dom.All ).Where( e => e.LocalName == HtmlTags.Style ).Select( e => e.TextContent ) )
-                .ToArray(),
+        return new( [ .. profile.AllowedElements ],
+            [ .. profile.AllowedAttributes ],
+            [ .. profile.AllowedClasses.Concat( documents.SelectMany( d => d.Dom.All ).SelectMany( e => e.ClassList ) ).Distinct( StringComparer.Ordinal ) ],
+            [ .. book.Resources.Keys ],
+            [ .. documents.SelectMany( d => d.Dom.All.Where( e => !string.IsNullOrEmpty( e.Id ) ).Select( e => new CompletionTarget( d.Path, e.Id! ) ) ) ],
+            [
+                .. book.GetResourceCatalog()
+                    .Where( r => r.Group == ResourceGroup.Styles )
+                    .Select( r => Book.Decode( book.Resources[ r.Path ] ) )
+                    .Concat( documents.SelectMany( d => d.Dom.All ).Where( e => e.LocalName == HtmlTags.Style ).Select( e => e.TextContent ) )
+            ],
             IsStylesheet( book, path ) );
     }
 
@@ -63,13 +64,15 @@ public static partial class SourceCompletion
     [ GeneratedRegex( @"(?<name>[\p{L}_][\p{L}\p{N}_.:\-]*)\s*=\s*$", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: MatchTimeoutMilliseconds ) ]
     private static partial Regex AttributeAssignment();
 
-    [ GeneratedRegex( @"(?:^|\s)([\p{L}_][\p{L}\p{N}_.:\-]*)\s*=\s*(?:""[^""]*""|'[^']*')", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: MatchTimeoutMilliseconds ) ]
+    [ GeneratedRegex( """(?:^|\s)([\p{L}_][\p{L}\p{N}_.:\-]*)\s*=\s*(?:"[^"]*"|'[^']*')""", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: MatchTimeoutMilliseconds ) ]
     private static partial Regex ExistingAttribute();
 
-    [ GeneratedRegex( @"""[^""]*""|'[^']*'", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: MatchTimeoutMilliseconds ) ]
+    [ GeneratedRegex( """
+        "[^"]*"|'[^']*'
+        """, RegexOptions.CultureInvariant, matchTimeoutMilliseconds: MatchTimeoutMilliseconds ) ]
     private static partial Regex QuotedText();
 
-    [ GeneratedRegex( @"(?:^|\s)xmlns(?::(?<prefix>[\p{L}_][\p{L}\p{N}_.\-]*))?\s*=\s*(?:""(?<value>[^""]*)""|'(?<value>[^']*)')", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: MatchTimeoutMilliseconds ) ]
+    [ GeneratedRegex( """(?:^|\s)xmlns(?::(?<prefix>[\p{L}_][\p{L}\p{N}_.\-]*))?\s*=\s*(?:"(?<value>[^"]*)"|'(?<value>[^']*)')""", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: MatchTimeoutMilliseconds ) ]
     private static partial Regex NamespaceDeclaration();
 
     internal sealed record Scope( string Name, Dictionary<string, string> Namespaces );
@@ -375,7 +378,7 @@ public static partial class SourceCompletion
 
     private static SourceCompletionResult? SuggestAttributeName( SourceCompletionCatalog catalog, string source, int caret, int nameEnd, Dictionary<string, string> namespaces )
     {
-        if ( AttributeWord( source, caret, nameEnd ) is not ( var word, var wordEnd, var existing ) )
+        if ( AttributeWord( source, caret, nameEnd ) is not var ( word, wordEnd, existing ) )
             return null;
         var names = catalog.Attributes
             .Where( ValidName )

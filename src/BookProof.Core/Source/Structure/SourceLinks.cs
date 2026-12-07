@@ -13,11 +13,7 @@ public static class SourceLinks
         var link = ContainingLink( elements, anchor, active );
         if ( link is not null )
             return new( true, link.Attribute( MarkupAttributes.Href, "" ) ?? "" );
-        if ( anchor == active )
-        {
-            throw new InvalidDataException( ErrorText.SelectLinkTextOrExistingAnchor );
-        }
-        return new( false, "" );
+        return anchor == active ? throw new InvalidDataException( ErrorText.SelectLinkTextOrExistingAnchor ) : new( false, "" );
     }
 
     public static SourceStructureResult Apply( string source, int anchor, int active, LinkEdit edit, ValidationProfile profile, LinkTargets targets, string path, CancellationToken ct = default )
@@ -83,10 +79,7 @@ public static class SourceLinks
             {
                 changes.Add( Change( source, link.CloseStart + 2, link.Name.Length, name ) );
             }
-            foreach ( var attribute in link.Attributes.Except( retained ) )
-            {
-                changes.Add( Change( source, attribute.Start, attribute.End - attribute.Start, "" ) );
-            }
+            changes.AddRange( link.Attributes.Except( retained ).Select( attribute => Change( source, attribute.Start, attribute.End - attribute.Start, "" ) ) );
         }
         return ApplyChanges( source, anchor, active, changes, ct );
     }

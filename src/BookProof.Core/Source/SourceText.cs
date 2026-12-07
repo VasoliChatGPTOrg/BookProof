@@ -71,20 +71,21 @@ internal static class SourceText
                 ct.ThrowIfCancellationRequested();
             }
 
-            if ( source[ index ] == '\r' )
+            switch ( source[ index ] )
             {
-                if ( index + 1 < source.Length && source[ index + 1 ] == '\n' )
-                {
-                    index ++;
-                }
+                case '\r':
+                    if ( index + 1 < source.Length && source[ index + 1 ] == '\n' )
+                    {
+                        index ++;
+                    }
 
-                lines.Add( index + 1 );
-            }
-            else if ( source[ index ] == '\n' )
-            {
-                lines.Add( index + 1 );
+                    lines.Add( index + 1 );
+                    break;
+                case '\n':
+                    lines.Add( index + 1 );
+                    break;
             }
         }
-        return lines.ToArray();
+        return [ .. lines ];
     }
 }

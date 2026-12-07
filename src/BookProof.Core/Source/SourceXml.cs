@@ -77,16 +77,16 @@ internal static class SourceXml
                 {
                     stack.Push( element );
                 }
+                continue;
             }
-            else if ( reader.NodeType == XmlNodeType.EndElement )
+            if ( reader.NodeType != XmlNodeType.EndElement )
+                continue;
+            var start = Offset( reader, lines ) - 2;
+            yield return stack.Pop() with
             {
-                var start = Offset( reader, lines ) - 2;
-                yield return stack.Pop() with
-                {
-                    CloseStart = start,
-                    End = SourceFormatting.TagEnd( source, start )
-                };
-            }
+                CloseStart = start,
+                End = SourceFormatting.TagEnd( source, start )
+            };
         }
     }
 
@@ -133,7 +133,7 @@ internal static class SourceXml
             attributes.Add( new( reader.Name, reader.LocalName, reader.NamespaceURI, reader.Value, attributeStart, valueEnd + 1, valueStart, valueEnd - valueStart ) );
         }
         reader.MoveToElement();
-        return attributes.ToArray();
+        return [ .. attributes ];
     }
 
     private static int Offset( XmlReader reader, int[] lines )

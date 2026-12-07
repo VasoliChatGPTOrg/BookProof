@@ -99,15 +99,15 @@ public static partial class SourceIndex
     {
         var elements = SourceXml.Read( source, ct ).Where( element => element.InBody ).OrderBy( element => element.Start ).ToArray();
         var key = term.Normalize( NormalizationForm.FormC );
-        foreach ( var item in elements.Where( element => NoteSemantics.HasType( element.Types, EntryType ) ) )
-        {
-            var termElement = elements.FirstOrDefault( element => element.Start > item.Start && element.End <= item.End && NoteSemantics.HasType( element.Types, TermType ) );
-            if ( termElement is null || !string.Equals( Clean( source[ termElement.OpenEnd .. termElement.CloseStart ] ).Normalize( NormalizationForm.FormC ), key, StringComparison.OrdinalIgnoreCase ) )
-                continue;
-            return new( item, elements.Count( element => element.Start > item.Start && element.End <= item.End && NoteSemantics.HasType( element.Types, LocatorType ) ) );
-        }
+        return elements
+            .Where( element => NoteSemantics.HasType( element.Types, EntryType ) )
+            .Where( item => Within( item, TermType ).FirstOrDefault() is { } termElement &&
+                string.Equals( Clean( source[ termElement.OpenEnd .. termElement.CloseStart ] ).Normalize( NormalizationForm.FormC ), key, StringComparison.OrdinalIgnoreCase ) )
+            .Select( item => new IndexEntry( item, Within( item, LocatorType ).Count() ) )
+            .FirstOrDefault();
 
-        return null;
+        IEnumerable<SourceElement> Within( SourceElement item, string type ) =>
+            elements.Where( element => element.Start > item.Start && element.End <= item.End && NoteSemantics.HasType( element.Types, type ) );
     }
 
     /// <summary>Where a new entry goes: the end of the index's entry list, else the end of the index section, else the end of the body.</summary>
