@@ -234,6 +234,7 @@ internal sealed partial class GuiSuite : IDisposable
         SourceLintChecks();
         ReadingAnnotationChecks();
         AnnotationCommandChecks();
+        DocumentTabCommands();
         ReadingInkChecks();
         KantCorpusChecks();
         Console.WriteLine( $"\n{_passed} GUI checks passed; {_failed} failed." );
