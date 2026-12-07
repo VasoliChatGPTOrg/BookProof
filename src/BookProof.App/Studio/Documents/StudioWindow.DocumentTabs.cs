@@ -164,7 +164,7 @@ public sealed partial class StudioWindow
                         GlobalStatus.Text = UiText.CloseDocumentCanceled;
                         return;
                     default:
-                        break;
+                        throw new System.Diagnostics.UnreachableException();
                 }
             }
             if ( session.BookFor( location.Side ) is not { } current || !State.CloseOpenDocument( current, location ) )

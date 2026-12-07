@@ -74,7 +74,7 @@ public sealed partial class StudioWindow
                 await SavePrintReportAsync( null );
                 break;
             default:
-                break;
+                throw new System.Diagnostics.UnreachableException();
         }
     }
 

@@ -2,15 +2,17 @@
 
 A later owner request of the same day (#543) moves InspectCode to the hint level: a warning stays forbidden, and suggestions
 and hints are permitted up to one committed number, starting at 10,000, that may only shrink.
+Owner decision of 2026-12-07 (#543): once the count reaches zero, zero is hardcoded. The full inspection of main
+reached zero suggestions and hints on 2026-12-07, so the workflow now runs the gate without a baseline and any
+InspectCode finding fails the build; the committed baseline file is gone.
 """
-import json
 from pathlib import Path
 import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from check_sarif import BASELINE_KEY, findings, ratchet
+from check_sarif import findings, ratchet
 
 
 def sarif(results):
@@ -51,9 +53,10 @@ class InspectionRatchetTests(unittest.TestCase):
         problems, _ = ratchet([{'ruleId': 'A', 'level': 'warning'}], 5)
         self.assertEqual(1, len(problems))
 
-    def test_the_committed_baseline_is_a_number_no_higher_than_the_owners_starting_point(self):
-        baseline = json.loads((ROOT / 'scripts/inspectcode-baseline.json').read_text(encoding='utf-8'))
-        self.assertTrue(0 <= baseline[BASELINE_KEY] <= 10000)
+    # Superseded 2026-12-07 (#543): the shrinking baseline reached zero and zero is hardcoded, so no baseline file
+    # may bring a tolerance back.
+    def test_no_baseline_file_permits_any_hint(self):
+        self.assertFalse((ROOT / 'scripts/inspectcode-baseline.json').exists())
 
 
 class WorkflowGateTests(unittest.TestCase):
@@ -66,7 +69,9 @@ class WorkflowGateTests(unittest.TestCase):
         self.assertIn('PACKAGES_RESULT: ${{ needs.quality-gate.result }}', workflow)
         # The owner raised the inspection from WARNING to HINT with a shrinking baseline on 2026-12-06 (#543).
         self.assertIn('--severity=HINT', workflow)
-        self.assertIn('scripts/check_sarif.py --baseline scripts/inspectcode-baseline.json artifacts/inspectcode/inspectcode.sarif', workflow)
+        # Zero is hardcoded since 2026-12-07 (#543): the inspection report is checked without a baseline.
+        self.assertIn('scripts/check_sarif.py artifacts/inspectcode/inspectcode.sarif', workflow)
+        self.assertNotIn('check_sarif.py --baseline', workflow)
         self.assertIn('scripts/check_sarif.py artifacts/codeql/*.sarif', workflow)
         self.assertIn('uses: ./.github/workflows/qodana.yml', workflow)
         qodana = (ROOT / '.github/workflows/qodana.yml').read_text(encoding='utf-8')

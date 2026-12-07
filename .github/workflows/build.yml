@@ -279,9 +279,9 @@ jobs:
         with:
           sarif_file: artifacts/inspectcode/inspectcode.sarif
           category: inspectcode
-      - name: Fail for any warning or error and for hints beyond the shrinking baseline
+      - name: Fail for any finding, hints included
         if: ${{ !cancelled() }}
-        run: python3 scripts/check_sarif.py --baseline scripts/inspectcode-baseline.json artifacts/inspectcode/inspectcode.sarif
+        run: python3 scripts/check_sarif.py artifacts/inspectcode/inspectcode.sarif
 
   codeql:
     name: CodeQL (zero findings)

@@ -175,7 +175,7 @@ public sealed partial class StudioWindow
                     ShowBottomTools();
                     break;
                 default:
-                    break;
+                    throw new System.Diagnostics.UnreachableException();
             }
         }
         UpdateDockRegions();
