@@ -14,10 +14,11 @@ SPEC = importlib.util.spec_from_file_location('command_matrix', ROOT / 'scripts/
 command_matrix = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(command_matrix)
 
-# Commands that no test file names: 28 when the matrix was introduced (#471), 27 since `file-move-down` is tested.
+# Commands that no test file names: 28 when the matrix was introduced (#471), 27 since `file-move-down` is tested,
+# 18 since the annotation underline, edit, remove, show and margin commands are tested (#604).
 # The limit may only be lowered:
 # a new command needs a test that names it, and a newly tested command lowers the limit.
-UNTESTED_LIMIT = 27
+UNTESTED_LIMIT = 18
 
 
 class CommandMatrixTests(unittest.TestCase):

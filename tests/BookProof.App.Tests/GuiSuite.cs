@@ -233,6 +233,7 @@ internal sealed partial class GuiSuite : IDisposable
         AccessibilityAuditChecks();
         SourceLintChecks();
         ReadingAnnotationChecks();
+        AnnotationCommandChecks();
         ReadingInkChecks();
         KantCorpusChecks();
         Console.WriteLine( $"\n{_passed} GUI checks passed; {_failed} failed." );

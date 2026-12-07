@@ -72,4 +72,63 @@ internal sealed partial class GuiSuite
                 "The annotations or their margin did not survive reopening, or the book changed" );
         } );
     }
+
+    // Issue #604 (behavioral coverage for commands that no test named) of the #438 annotation requirements: an underline keeps
+    // its own default color, Edit turns a highlight with a note into a note and changes its color, the margin commands set and
+    // bound the note margins, Show hides and shows the marks, and Remove deletes one annotation as an Undo step; the book's
+    // bytes never change.
+    private void AnnotationCommandChecks() => Test( "Annotation underline, edit, remove, show and margin commands change only the project's annotations and their display, each as its own step",
+        () =>
+    {
+        var studio = OpenRevisionSource( AnnotatedSource );
+        var bytes = Snapshot( studio.Session.Project.After! );
+        AnnotateWord( studio, "beautiful", "annotate-underline" );
+        AnnotateWord( studio, "sublime", "annotate-highlight" );
+        Check( studio.State.Annotations.Select( annotation => ( annotation.Kind, annotation.Color ) ).SequenceEqual( [ ( AnnotationKind.Underline, "blue" ), ( AnnotationKind.Highlight, "yellow" ) ] ),
+            "Underline and highlight did not keep their default colors" );
+
+        // Edit asks for the note and color of the selected annotation; a highlight with a note becomes a note.
+        Execute( studio, "panel-annotations" );
+        var list = Find<ListBox>( studio, "StudioAnnotations" );
+        list.SelectedIndex = list.Items.Cast<ViewChoice<ReadingAnnotation>>().ToList().FindIndex( item => item.Value.Excerpt == "sublime" );
+        studio.DialogAnswers.AnnotationNote = ( excerpt, note, color ) =>
+            Task.FromResult<AnnotationNoteChoice?>( excerpt == "sublime" && note is null && color == "yellow" ? new( "See §29", "pink" ) : null );
+        Execute( studio, "annotation-edit" );
+        Check( studio.State.Annotations.Single( annotation => annotation.Excerpt == "sublime" ) is { Kind: AnnotationKind.Note, Note: "See §29", Color: "pink" },
+            "Edit did not turn the highlight into a pink note" );
+
+        // The margin commands choose the side and step the width within its bounds.
+        Execute( studio, "annotation-margin-both" );
+        Check( studio.State.AnnotationDisplay.Margin == AnnotationMargin.Both, "Both margins were not chosen" );
+        Execute( studio, "annotation-margin-right" );
+        var width = studio.State.AnnotationDisplay.MarginWidth;
+        Execute( studio, "annotation-margin-wider" );
+        Check( studio.State.AnnotationDisplay is { Margin: AnnotationMargin.Right } && studio.State.AnnotationDisplay.MarginWidth > width, "Wider did not widen the right margin" );
+        Execute( studio, "annotation-margin-narrower", "annotation-margin-narrower" );
+        Check( studio.State.AnnotationDisplay.MarginWidth < width, "Narrower did not narrow the margin" );
+        for ( var step = 0; step < 20; step ++ )
+        {
+            Execute( studio, "annotation-margin-narrower" );
+        }
+
+        Check( studio.State.AnnotationDisplay.MarginWidth == AnnotationDisplay.MinimumMarginWidth, "Narrower went past the minimum margin width" );
+        Execute( studio, "annotation-margin-none" );
+        Check( studio.State.AnnotationDisplay.Margin == AnnotationMargin.None, "No margin was not chosen" );
+
+        // Show hides the marks and shows them again without touching the annotations.
+        var kept = studio.State.Annotations;
+        Execute( studio, "annotations-show" );
+        Check( !studio.State.AnnotationDisplay.Shown && studio.State.Annotations == kept, "Show did not hide the marks, or it changed them" );
+        Execute( studio, "annotations-show" );
+        Check( studio.State.AnnotationDisplay.Shown, "Show did not show the marks again" );
+
+        // Remove deletes the selected annotation as one Undo step.
+        list.SelectedIndex = list.Items.Cast<ViewChoice<ReadingAnnotation>>().ToList().FindIndex( item => item.Value.Excerpt == "beautiful" );
+        var history = studio.Session.HistoryCount;
+        Execute( studio, "annotation-remove" );
+        Check( studio.State.Annotations.Single().Excerpt == "sublime" && studio.Session.HistoryCount == history + 1, "Remove did not delete the underline as one step" );
+        Execute( studio, "undo" );
+        Check( studio.State.Annotations.Length == 2 && Preserved( studio.Session.Project.After!, bytes ), "Undo did not restore the underline, or the book changed" );
+        studio.CloseTestSession();
+    } );
 }

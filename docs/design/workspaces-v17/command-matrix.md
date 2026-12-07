@@ -15,7 +15,7 @@ look, not proof of behaviour.
 - Registered by literal or constant: 273; registered from a table (the Handler column lists the files that name them): 56
 - Named by no window file (their identifiers are composed at run time from a prefix): 9
 - Placed in no ribbon, menu or workspace file (reachable through the command search and shortcuts): 73
-- Named by no test: 27
+- Named by no test: 18
 - Described by no coverage document: 51
 
 ### Commands named by no window file
@@ -24,7 +24,7 @@ look, not proof of behaviour.
 
 ### Commands named by no test
 
-`change-case`, `source-expand-folds`, `proof-grammar`, `previous-document-tab`, `next-document-tab`, `move-tab-left`, `move-tab-right`, `close-document`, `tool-docking`, `licenses`, `source-scope`, `annotate-underline`, `annotation-edit`, `annotation-remove`, `annotations-show`, `annotation-margin-none`, `annotation-margin-right`, `annotation-margin-both`, `annotation-margin-wider`, `annotation-margin-narrower`, `workspace-designer`, `problem-filter-warnings`, `problem-filter-suggestions`, `refresh-outline`, `theme-warm-light`, `interface-language-system`, `pdf-zoom-out`
+`change-case`, `source-expand-folds`, `proof-grammar`, `previous-document-tab`, `next-document-tab`, `move-tab-left`, `move-tab-right`, `close-document`, `tool-docking`, `licenses`, `source-scope`, `workspace-designer`, `problem-filter-warnings`, `problem-filter-suggestions`, `refresh-outline`, `theme-warm-light`, `interface-language-system`, `pdf-zoom-out`
 
 ### Commands described by no coverage document
 
@@ -168,22 +168,22 @@ look, not proof of behaviour.
 | `bookmark-go` | View | `StudioWindow.Bookmarks.cs` | — | `GuiSuite.Bookmarks.cs`<br>`GuiSuite.TypographyProofing.cs` | ribbon-v7.1, workspaces-v17 |
 | `bookmark-rename` | View | `StudioWindow.Bookmarks.cs` | — | `GuiSuite.Bookmarks.cs` | workspaces-v17 |
 | `annotate-highlight` | RibbonAnnotations | `StudioWindow.Annotations.cs` | `StudioWindow.ReadingRibbons.cs` | `GuiSuite.ReadingAnnotations.cs` | workspaces-v17 |
-| `annotate-underline` | RibbonAnnotations | `StudioWindow.Annotations.cs` | `StudioWindow.ReadingRibbons.cs` | — | workspaces-v17 |
+| `annotate-underline` | RibbonAnnotations | `StudioWindow.Annotations.cs` | `StudioWindow.ReadingRibbons.cs` | `GuiSuite.ReadingAnnotations.cs` | workspaces-v17 |
 | `annotate-note` | RibbonAnnotations | `StudioWindow.Annotations.cs` | `StudioWindow.ReadingRibbons.cs` | `GuiSuite.ReadingAnnotations.cs` | workspaces-v17 |
 | `ink-pen` | RibbonAnnotations | `StudioWindow.Ink.cs` | `StudioWindow.ReadingRibbons.cs` | `GuiSuite.ReadingInk.cs` | workspaces-v17 |
 | `ink-pencil` | RibbonAnnotations | `StudioWindow.Ink.cs` | `StudioWindow.ReadingRibbons.cs` | `GuiSuite.ReadingInk.cs` | workspaces-v17 |
 | `ink-marker` | RibbonAnnotations | `StudioWindow.Ink.cs` | `StudioWindow.ReadingRibbons.cs` | `GuiSuite.ReadingInk.cs` | workspaces-v17 |
 | `ink-eraser` | RibbonAnnotations | `StudioWindow.Ink.cs` | `StudioWindow.ReadingRibbons.cs` | `GuiSuite.ReadingInk.cs` | workspaces-v17 |
-| `annotation-edit` | RibbonAnnotations | `StudioWindow.Annotations.cs` | `StudioWindow.ReadingRibbons.cs` | — | workspaces-v17 |
-| `annotation-remove` | RibbonAnnotations | `StudioWindow.Annotations.cs` | `StudioWindow.ReadingRibbons.cs` | — | workspaces-v17 |
+| `annotation-edit` | RibbonAnnotations | `StudioWindow.Annotations.cs` | `StudioWindow.ReadingRibbons.cs` | `GuiSuite.ReadingAnnotations.cs` | workspaces-v17 |
+| `annotation-remove` | RibbonAnnotations | `StudioWindow.Annotations.cs` | `StudioWindow.ReadingRibbons.cs` | `GuiSuite.ReadingAnnotations.cs` | workspaces-v17 |
 | `annotation-go` | RibbonAnnotations | `StudioWindow.Annotations.cs` | — | `GuiSuite.ReadingAnnotations.cs` | workspaces-v17 |
-| `annotations-show` | RibbonAnnotations | `StudioWindow.Annotations.cs` | `StudioWindow.ReadingRibbons.cs` | — | workspaces-v17 |
-| `annotation-margin-none` | RibbonAnnotations | — | — | — | workspaces-v17 |
+| `annotations-show` | RibbonAnnotations | `StudioWindow.Annotations.cs` | `StudioWindow.ReadingRibbons.cs` | `GuiSuite.ReadingAnnotations.cs` | workspaces-v17 |
+| `annotation-margin-none` | RibbonAnnotations | — | — | `GuiSuite.ReadingAnnotations.cs` | workspaces-v17 |
 | `annotation-margin-left` | RibbonAnnotations | — | — | `GuiSuite.ReadingAnnotations.cs` | workspaces-v17 |
-| `annotation-margin-right` | RibbonAnnotations | — | — | — | workspaces-v17 |
-| `annotation-margin-both` | RibbonAnnotations | — | — | — | workspaces-v17 |
-| `annotation-margin-wider` | RibbonAnnotations | `StudioWindow.Annotations.cs` | — | — | workspaces-v17 |
-| `annotation-margin-narrower` | RibbonAnnotations | `StudioWindow.Annotations.cs` | — | — | workspaces-v17 |
+| `annotation-margin-right` | RibbonAnnotations | — | — | `GuiSuite.ReadingAnnotations.cs` | workspaces-v17 |
+| `annotation-margin-both` | RibbonAnnotations | — | — | `GuiSuite.ReadingAnnotations.cs` | workspaces-v17 |
+| `annotation-margin-wider` | RibbonAnnotations | `StudioWindow.Annotations.cs` | — | `GuiSuite.ReadingAnnotations.cs` | workspaces-v17 |
+| `annotation-margin-narrower` | RibbonAnnotations | `StudioWindow.Annotations.cs` | — | `GuiSuite.ReadingAnnotations.cs` | workspaces-v17 |
 | `source-page-previous` | View | `StudioWindow.SourcePages.cs` | `StudioWindow.ReadingRibbons.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.SourcePages.cs` | workspaces-v17 |
 | `source-page-next` | View | `StudioWindow.SourcePages.cs` | `StudioWindow.ReadingRibbons.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.SourcePages.cs` | workspaces-v17 |
 | `source-page-go` | View | `StudioWindow.SourcePages.cs` | `StudioWindow.ReadingRibbons.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.SourcePages.cs` | workspaces-v17 |
