@@ -310,12 +310,11 @@ internal sealed partial class GuiSuite
     // Shared by the comparison option and Compare/Edit tab tests: one owner for selecting a range in the Revision editor
     // of a resource and then focusing it, required by the duplicate-code gate (scripts/check_clones.py);
     // owner request 2026-12-06 to refactor instead of extending the test clone list.
-    private static AvaloniaEdit.TextEditor SelectRevisionCode( StudioWindow studio, string path, int start, int length )
+    private static void SelectRevisionCode( StudioWindow studio, string path, int start, int length )
     {
         var editor = studio.Views[ BookSide.Revision ].Editors[ path ];
         editor.Select( start, length );
         editor.TextArea.Focus();
-        return editor;
     }
 
     // Shared by the view continuity and DOM structure tests: one owner for opening the navigation book as the
