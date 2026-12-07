@@ -1,3 +1,4 @@
+using Avalonia.Media;
 using Avalonia.VisualTree;
 
 namespace Vipl.BookProof.App.Tests;
@@ -122,6 +123,13 @@ internal sealed partial class GuiSuite
         Check( book.TranslatePoint( default, studio )?.Y < 4, "The book does not start at the top of the clean screen: " + book.TranslatePoint( default, studio ) );
         SaveCapture( studio, "reading-clean.png" );
 
+        // A reading scheme colors the canvas around the paper, so the clean screen is one reading surface.
+        Execute( studio, "reading-sepia" );
+        studio.UpdateLayout();
+        Check( studio.Views[ BookSide.Revision ].DesignScroll!.Background is ISolidColorBrush { Color: var canvas } && canvas == ( ( ISolidColorBrush ) studio.FindResource( "Studio.Document.SepiaCanvas" )! ).Color,
+            "The sepia scheme did not color the canvas around the paper" );
+        SaveCapture( studio, "reading-clean-sepia.png" );
+
         // The top edge reveals the ribbon over the book; moving down past it hides the ribbon again.
         studio.MouseMove( new Point( 300, 2 ) );
         Dispatcher.UIThread.RunJobs();
@@ -138,6 +146,6 @@ internal sealed partial class GuiSuite
             "Escape did not restore the ribbon and panels" );
         Check( studio.State.ReadingResources.GetValueOrDefault( BookSide.Revision ) == reading && Preserved( studio.Session.Project.After!, revision ),
             "Clean screen moved the reading or changed the book" );
-        studio.CloseTestSession();
+        CloseFollowingBook( studio );
     } );
 }

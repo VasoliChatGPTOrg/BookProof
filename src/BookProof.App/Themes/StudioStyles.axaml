@@ -315,6 +315,10 @@
       <SolidColorBrush x:Key="Studio.Document.DarkPaper">#1F242C</SolidColorBrush>
       <SolidColorBrush x:Key="Studio.Document.DarkInk">#E4E8EF</SolidColorBrush>
       <SolidColorBrush x:Key="Studio.Document.DarkEdge">#465465</SolidColorBrush>
+      <!-- The canvas around the paper of a chosen reading scheme (#434), so a clean screen is one reading surface. -->
+      <SolidColorBrush x:Key="Studio.Document.LightCanvas">#EEF1F5</SolidColorBrush>
+      <SolidColorBrush x:Key="Studio.Document.SepiaCanvas">#E3D6B8</SolidColorBrush>
+      <SolidColorBrush x:Key="Studio.Document.DarkCanvas">#151A20</SolidColorBrush>
     </ResourceDictionary>
   </Styles.Resources>
   <!-- One keyboard focus ring for every control, in the accent color that keeps 3:1 in both themes. -->

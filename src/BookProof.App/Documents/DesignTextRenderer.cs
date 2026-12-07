@@ -31,6 +31,9 @@ internal sealed class DesignTextRenderer( Control theme,
 
     internal IBrush Paper => PaperBrush( "Paper" );
 
+    /// <summary>The canvas around the paper when the reader chose a reading scheme; otherwise the workspace's own background stays.</summary>
+    internal IBrush? Canvas => reading?.Scheme is ReadingScheme.Light or ReadingScheme.Sepia or ReadingScheme.Dark ? PaperBrush( "Canvas" ) : null;
+
     private bool ReaderColors => reading?.Scheme is ReadingScheme.Light or ReadingScheme.Sepia or ReadingScheme.Dark || darkPaper;
 
     private IBrush PaperBrush( string role )

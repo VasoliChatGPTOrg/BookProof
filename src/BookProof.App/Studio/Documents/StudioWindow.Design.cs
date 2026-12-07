@@ -63,6 +63,7 @@ public sealed partial class StudioWindow
         var scroll = new ScrollViewer
         {
             Content = flow,
+            Background = renderer.Canvas,
             HorizontalScrollBarVisibility = flow.Presentation.FitToPane ? Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled : Avalonia.Controls.Primitives.ScrollBarVisibility.Auto
         };
         if ( uniform is not null )
