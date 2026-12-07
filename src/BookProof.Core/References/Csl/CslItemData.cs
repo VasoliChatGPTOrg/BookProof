@@ -155,7 +155,10 @@ public sealed partial record CslItemData( string Id, string Type, ImmutableDicti
                 case JsonValueKind.Object when ReadDate( property.Value ) is { IsEmpty: false } date:
                     dates[ property.Name ] = date;
                     break;
-                default:
+                case JsonValueKind.Undefined:
+                case JsonValueKind.True:
+                case JsonValueKind.False:
+                case JsonValueKind.Null:
                     break;
             }
         }
