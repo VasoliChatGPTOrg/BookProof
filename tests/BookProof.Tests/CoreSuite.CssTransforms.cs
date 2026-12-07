@@ -301,7 +301,7 @@ internal sealed partial class CoreSuite
     /// original; #469 atomic apply, Undo and stale revision guard): one undoable step over both chapters, the Original and
     /// the stylesheet byte-identical, the same preview refused a second time, and undo restoring every Revision byte.
     /// </summary>
-    private async Task StyledApplyWasOneUndoableStep( EditingSession session,
+    private static async Task StyledApplyWasOneUndoableStep( EditingSession session,
         ( IReadOnlyDictionary<string, ImmutableArray<byte>> Original, IReadOnlyDictionary<string, ImmutableArray<byte>> Revision ) before,
         int steps,
         ImmutableArray<SourceFileTransformation> files,

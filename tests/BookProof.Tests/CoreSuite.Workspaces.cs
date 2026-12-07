@@ -58,18 +58,21 @@ internal sealed partial class CoreSuite
                 var saved = new WorkspaceState
                 {
                     Mode = WorkMode.Compare,
-                    Workspace = WorkspaceKind.Review
-                };
-                saved.Surfaces[ WorkspaceKind.Styles ] = new()
-                {
-                    RibbonTab = StudioRibbonTab.Review,
-                    Layout = WorkspaceLayoutKind.Edit,
-                    Preset = new()
-                };
-                saved.Surfaces[ ( WorkspaceKind ) 99 ] = new();
-                saved.Surfaces[ WorkspaceKind.Print ] = new()
-                {
-                    Layout = ( WorkspaceLayoutKind ) 99
+                    Workspace = WorkspaceKind.Review,
+                    Surfaces =
+                    {
+                        [ WorkspaceKind.Styles ] = new()
+                            {
+                                RibbonTab = StudioRibbonTab.Review,
+                                Layout = WorkspaceLayoutKind.Edit,
+                                Preset = new()
+                            },
+                        [ ( WorkspaceKind ) 99 ] = new(),
+                        [ WorkspaceKind.Print ] = new()
+                            {
+                                Layout = ( WorkspaceLayoutKind ) 99
+                            }
+                    }
                 };
                 // Without a revision nothing can be edited, so the stored editing workspace yields to Compare.
                 var restored = WorkspaceState.Restore( saved, null, null, false );

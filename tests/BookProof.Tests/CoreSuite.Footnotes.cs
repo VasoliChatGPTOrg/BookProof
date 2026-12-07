@@ -64,7 +64,7 @@ internal sealed partial class CoreSuite
                 Check( assessments.Single( entry => entry.Change.BeforeText.Contains( "sublime" ) ).Assessment.Aspect == ChangeAspect.MissingWords,
                     "Running text that no note holds was assessed as a moved footnote" );
                 var rows = ComparisonClassifier.Classify( comparison ).Observations;
-                Check( rows.Count( row => row.Evidence == ChangeEvidence.FootnoteMovedOutOfText ) >= 2 && rows.All( row => row.Excerpt.Contains( "explains" ) == false || row.Aspect == ChangeAspect.Footnote ),
+                Check( rows.Count( row => row.Evidence == ChangeEvidence.FootnoteMovedOutOfText ) >= 2 && rows.All( row => !row.Excerpt.Contains( "explains" ) || row.Aspect == ChangeAspect.Footnote ),
                     "The running-text note was not described as a moved footnote" );
 
                 var unmatched = await CompareChapters( "<p>Kant begins the critique.</p><p>He continues with taste.</p>", marked );

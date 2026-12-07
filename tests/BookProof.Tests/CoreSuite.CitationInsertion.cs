@@ -192,21 +192,21 @@ internal sealed partial class CoreSuite
                        && await InsertionRefused( () => session.InsertCitationAsync( buffer, start, start, CitationPlacement.AtCaret, items, library, CitationStyles.Bundled, cancelled.Token ) ),
                     "A cancelled description or insertion was not cancelled" );
                 Check( await InsertionRefused( () => session.InsertCitationAsync( session.Open( BookSide.Original, InsertionChapter ), start, start, CitationPlacement.AtCaret, items,
-                    library, CitationStyles.Bundled ) ),
+                    library, CitationStyles.Bundled, CancellationToken.None ) ),
                     "A citation was inserted into the read-only original" );
                 Check( session.HistoryCount == history && session.Project.After!.GetDocumentSource( InsertionChapter ) == source && session.Project.Citations.Occurrences.IsEmpty
                        && originalPreserved(), "A refused insertion changed the book, the original, the library or the history" );
 
                 await InsertCitation( session, buffer, start, start, items );
                 var inside = buffer.Draft.IndexOf( "(Kant,", StringComparison.Ordinal ) + 2;
-                Check( await InsertionRefused( () => session.InsertCitationAsync( buffer, inside, inside, CitationPlacement.AtCaret, items, session.Project.Citations, CitationStyles.Bundled ) )
-                       && await InsertionRefused( () => session.InsertCitationAsync( buffer, start, start, CitationPlacement.AtCaret, items, library, CitationStyles.Bundled ) ),
+                Check( await InsertionRefused( () => session.InsertCitationAsync( buffer, inside, inside, CitationPlacement.AtCaret, items, session.Project.Citations, CitationStyles.Bundled, CancellationToken.None ) )
+                       && await InsertionRefused( () => session.InsertCitationAsync( buffer, start, start, CitationPlacement.AtCaret, items, library, CitationStyles.Bundled, CancellationToken.None ) ),
                     "A citation was inserted inside another citation or from a library that changed since it was read" );
 
                 var committed = session.Project.After!.GetDocumentSource( InsertionChapter );
                 var invalid = committed.Replace( "</em>", "", StringComparison.Ordinal );
                 session.UpdateDraft( buffer, invalid );
-                Check( await InsertionRefused( () => session.InsertCitationAsync( buffer, start, start, CitationPlacement.AtCaret, items, session.Project.Citations, CitationStyles.Bundled ) )
+                Check( await InsertionRefused( () => session.InsertCitationAsync( buffer, start, start, CitationPlacement.AtCaret, items, session.Project.Citations, CitationStyles.Bundled, CancellationToken.None ) )
                        && buffer.Draft == invalid && buffer.Error is not null && session.Project.After!.GetDocumentSource( InsertionChapter ) == committed,
                     "An invalid draft was replaced or committed by a citation" );
 
@@ -217,7 +217,7 @@ internal sealed partial class CoreSuite
                 Check( session.HistoryCount == before + 2 && session.Project.Citations.Occurrences.Length == 2
                                                           && session.Project.After!.GetDocumentSource( InsertionChapter ).Contains( "linked draft", StringComparison.Ordinal ),
                     "A valid pending draft was not kept as its own step before the citation" );
-                await session.UndoAsync();
+                await session.UndoAsync( CancellationToken.None );
                 Check( session.Project.After!.GetDocumentSource( InsertionChapter ) == drafted && session.Project.Citations.Occurrences.Length == 1,
                     "Undoing the citation did not keep the preceding draft" );
             } );

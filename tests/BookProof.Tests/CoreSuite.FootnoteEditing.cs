@@ -150,16 +150,17 @@ internal sealed partial class CoreSuite
                     var buffer = session.Open( BookSide.Revision, "book.xhtml" );
                     var other = session.Open( BookSide.Revision, "chapters/next.xhtml" );
                     var caret = buffer.Draft.IndexOf( "Alpha", StringComparison.Ordinal );
-                    if ( refusal == "invalid" )
+                    switch ( refusal )
                     {
-                        session.UpdateDraft( other, "<html" );
-                    }
-                    if ( refusal == "profile" )
-                    {
-                        session.ChangeValidationProfile( session.Project.Profile with
-                        {
-                            AllowedAttributes = ValidationProfile.Set( [] )
-                        } );
+                        case "invalid":
+                            session.UpdateDraft( other, "<html" );
+                            break;
+                        case "profile":
+                            session.ChangeValidationProfile( session.Project.Profile with
+                            {
+                                AllowedAttributes = ValidationProfile.Set( [] )
+                            } );
+                            break;
                     }
                     var history = session.HistoryCount;
                     var rejected = false;

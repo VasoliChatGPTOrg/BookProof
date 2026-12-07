@@ -87,7 +87,7 @@ internal sealed partial class CoreSuite
         await Test( "Ambiguous and manually changed citation ranges are reported without changing the book", CitationUnresolved );
     }
 
-    private async Task CitationRoundTrip()
+    private static async Task CitationRoundTrip()
     {
         var original = await Html( "<p>Original</p>" );
         var revision = await CitationBook();
@@ -129,10 +129,10 @@ internal sealed partial class CoreSuite
             foreach ( var ( item, source ) in restored.Items.Zip( library.Items ) )
             {
                 Check( item.Version == source.Version && item.Metadata.Creators.SequenceEqual( source.Metadata.Creators ) );
-                Check( ( item.Metadata with
+                Check( item.Metadata with
                 {
                     Creators = source.Metadata.Creators
-                } ) == source.Metadata );
+                } == source.Metadata );
             }
             var exported = await Book.LoadBytesAsync( "plain.epub", await saved.After!.ExportBytesAsync() );
             var result = CitationAnchors.Resolve( exported, occurrence.Anchor );
@@ -147,7 +147,7 @@ internal sealed partial class CoreSuite
         }
     }
 
-    private async Task CitationValidation()
+    private static async Task CitationValidation()
     {
         var session = new EditingSession( new()
         {
@@ -218,7 +218,7 @@ internal sealed partial class CoreSuite
         Check( session.Project.Citations.Items.Length == 2 && buffer is { Draft: malformed, CanUndo: true } );
     }
 
-    private async Task CitationStructuralEdits()
+    private static async Task CitationStructuralEdits()
     {
         var session = new EditingSession( new()
         {
@@ -262,7 +262,7 @@ internal sealed partial class CoreSuite
         }
     }
 
-    private async Task CitationUnresolved()
+    private static async Task CitationUnresolved()
     {
         var anchor = CitedWorks().Occurrences.Single().Anchor;
         const string repeated = "<p id='ref'>x" + CitationQuote + CitationQuote + "</p>";

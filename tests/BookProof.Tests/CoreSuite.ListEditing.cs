@@ -52,7 +52,7 @@ internal sealed partial class CoreSuite
                 Check( xml.Descendants().Attributes( "id" ).Select( attribute => attribute.Value ).Distinct().Count() == 5 );
                 result = SourceLists.Apply( result.Text, result.Anchor, result.Active, ListEdit.Unordered );
                 xml = XDocument.Parse( result.Text, LoadOptions.PreserveWhitespace );
-                Check( ListElement( xml, "b" ).Name.LocalName == "p" && !xml.Descendants().Any( element => element.Name.LocalName == "ul" ) );
+                Check( ListElement( xml, "b" ).Name.LocalName == "p" && xml.Descendants().All( element => element.Name.LocalName != "ul" ) );
                 return Task.CompletedTask;
             } );
 

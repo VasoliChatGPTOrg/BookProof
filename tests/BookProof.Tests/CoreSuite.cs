@@ -146,7 +146,7 @@ internal sealed partial class CoreSuite
                     var inspection = Inspector.Inspect( book, new ValidationProfile() );
                     Check( inspection.Count( x => x.Category == "Footnotes" ) == 80 );
                     Check( inspection.Count( x => x.Category == "Pages" ) == 393 );
-                    Check( !inspection.Any( x => x.Name == "Broken footnote reference" ) );
+                    Check( inspection.All( x => x.Name != "Broken footnote reference" ) );
                     Check( ComparisonEngine.Compare( book, book, new CompareOptions( Scope: TextScope.All ) ).Changes.Count == 0 );
                     var bytes = await book.ExportBytesAsync();
                     var reload = await Book.LoadBytesAsync( "roundtrip.epub", bytes );
@@ -159,7 +159,7 @@ internal sealed partial class CoreSuite
         return _failed == 0 ? 0 : 1;
     }
 
-    async Task Test( string name, Func<Task> body )
+    private async Task Test( string name, Func<Task> body )
     {
         try
         {
@@ -174,7 +174,7 @@ internal sealed partial class CoreSuite
         }
     }
 
-    static void Check( bool condition, string message = "Assertion failed" )
+    private static void Check( bool condition, string message = "Assertion failed" )
     {
         if ( !condition )
         {
@@ -186,9 +186,9 @@ internal sealed partial class CoreSuite
     /// Parses the source, so markup that is not well-formed XML fails the test, and checks that its root is the html element.
     /// Issue #500 (TD-53): it replaces the parse calls whose result the tests dropped.
     /// </summary>
-    void CheckXhtmlDocument( string source ) => Check( XDocument.Parse( source ).Root?.Name.LocalName == HtmlTags.Html, "The source is not an XHTML document" );
+    private static void CheckXhtmlDocument( string source ) => Check( XDocument.Parse( source ).Root?.Name.LocalName == HtmlTags.Html, "The source is not an XHTML document" );
 
-    static Task<Book> Html( string body, string head = "", string name = "test.html" ) => Book.LoadBytesAsync( name, Encoding.UTF8.GetBytes( $"<html xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Test</title>{head}</head><body>{body}</body></html>" ) );
+    private static Task<Book> Html( string body, string head = "", string name = "test.html" ) => Book.LoadBytesAsync( name, Encoding.UTF8.GetBytes( $"<html xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Test</title>{head}</head><body>{body}</body></html>" ) );
 
     private static string XhtmlSource( string body ) => "<html xmlns='http://www.w3.org/1999/xhtml'><head><title></title></head><body>" + body + "</body></html>";
 
@@ -248,5 +248,5 @@ internal sealed partial class CoreSuite
         Check( false, "The operation should have stopped for its canceled token" );
     }
 
-    static Comparison Compare( Book a, Book b, TextScope scope = TextScope.MainText ) => ComparisonEngine.Compare( a, b, new CompareOptions( Scope: scope ) );
+    private static Comparison Compare( Book a, Book b, TextScope scope = TextScope.MainText ) => ComparisonEngine.Compare( a, b, new CompareOptions( Scope: scope ) );
 }

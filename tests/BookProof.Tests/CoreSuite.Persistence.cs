@@ -26,7 +26,7 @@ internal sealed partial class CoreSuite
                     };
                     html[ 0 ] = 0;
                     pdf[ 0 ] = 0;
-                    var replacement = await Book.LoadBytesAsync( "replacement.html", "<html><body><p>Replacement</p></body></html>"u8.ToArray() );
+                    var replacement = await Book.LoadBytesAsync( "replacement.html", [ .. "<html><body><p>Replacement</p></body></html>"u8 ] );
                     var session = new EditingSession( project );
 
                     var saving = project.SaveAsync( path );
@@ -160,19 +160,19 @@ internal sealed partial class CoreSuite
                         await RewriteProjectJson( path,
                             node =>
                             {
-                                if ( kind == "legacy" )
+                                switch ( kind )
                                 {
-                                    node[ "Version" ] = 1;
-                                    node.Remove( "Workspace" );
-                                    node.Remove( "Citations" );
-                                }
-                                else if ( kind == "future" )
-                                {
-                                    node[ "Workspace" ]![ "Version" ] = 999;
-                                }
-                                else
-                                {
-                                    node[ "Workspace" ]![ "Mode" ] = "unsupported-mode";
+                                    case "legacy":
+                                        node[ "Version" ] = 1;
+                                        node.Remove( "Workspace" );
+                                        node.Remove( "Citations" );
+                                        break;
+                                    case "future":
+                                        node[ "Workspace" ]![ "Version" ] = 999;
+                                        break;
+                                    default:
+                                        node[ "Workspace" ]![ "Mode" ] = "unsupported-mode";
+                                        break;
                                 }
                             } );
                         var loaded = await ReviewProject.LoadAsync( path );
@@ -220,7 +220,7 @@ internal sealed partial class CoreSuite
                 Check( restored is { Mode: WorkMode.Edit, ActiveSide: BookSide.Revision, ActivePath: "book.xhtml", PdfFocused: false } );
                 Check( clean.SelectionStart == 0 && clean.SelectionEnd == after.GetDocumentSource( "book.xhtml" ).Length && clean is { SourceFontSize: 13, Zoom: 1, SplitRatio: .5 } );
                 Check( clean.Position is { Side: BookSide.Revision, Path: "book.xhtml", ElementId: null } && restored.Documents.Count == 1 );
-                Check( view is { SelectionEnd: int.MaxValue, SourceFontSize: Double.NaN }, "Restoration mutated live state" );
+                Check( view is { SelectionEnd: int.MaxValue, SourceFontSize: double.NaN }, "Restoration mutated live state" );
             } );
         await Test( "Workspace retains a different current resource for each source",
             async () =>
@@ -231,9 +231,12 @@ internal sealed partial class CoreSuite
                 {
                     ActiveSide = BookSide.Original,
                     ActivePath = "original.html",
-                    Scope = BookViewScope.CurrentHtml
+                    Scope = BookViewScope.CurrentHtml,
+                    ActiveResources =
+                    {
+                        [ BookSide.Revision ] = "nav.xhtml"
+                    }
                 };
-                state.ActiveResources[ BookSide.Revision ] = "nav.xhtml";
                 var restored = WorkspaceState.Restore( state, before, after, false );
                 Check( restored.ResourceFor( BookSide.Revision, after ) == "nav.xhtml" && restored is { ActiveSide: BookSide.Original, ActivePath: "original.html" } );
                 restored.ActiveSide = BookSide.Revision;
@@ -389,11 +392,13 @@ internal sealed partial class CoreSuite
                 var delivered = false;
                 main.Changed += ( _, _ ) =>
                 {
-                    if ( !delivered && main.Baseline.Contains( "Captured main" ) )
+                    if ( delivered || !main.Baseline.Contains( "Captured main" ) )
                     {
-                        delivered = true;
-                        session.UpdateDraft( nav, newer );
+                        return;
                     }
+
+                    delivered = true;
+                    session.UpdateDraft( nav, newer );
                 };
                 await session.ApplyDraftsAsync();
                 Check( delivered && nav.Draft == newer && nav.Modified && session.Dirty );
@@ -599,11 +604,11 @@ internal sealed partial class CoreSuite
                 using var memory = new MemoryStream( await EpubBytes( "OPS/package.opf",
                     new Dictionary<string, byte[]>
                     {
-                        [ "OPS/package.opf" ] = "<package><metadata/><manifest><item id='a' href='a.xhtml' media-type='application/xhtml+xml'/><item id='b' href='b.xhtml' media-type='application/xhtml+xml'/><item id='nav' href='nav.xhtml' media-type='application/xhtml+xml'/><item id='style' href='strange-style' media-type='text/css'/><item id='image' href='strange-image' media-type='image/png'/><item id='font' href='strange-font' media-type='font/woff2'/></manifest><spine><itemref idref='b'/><itemref idref='a'/></spine></package>"u8.ToArray(),
-                        [ "OPS/a.xhtml" ] = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title></head><body><p>A</p></body></html>"u8.ToArray(),
-                        [ "OPS/b.xhtml" ] = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>B</title></head><body><p>B</p></body></html>"u8.ToArray(),
-                        [ "OPS/nav.xhtml" ] = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Navigation</title></head><body><p>Contents</p></body></html>"u8.ToArray(),
-                        [ "OPS/strange-style" ] = "p { color: #123456; }"u8.ToArray(),
+                        [ "OPS/package.opf" ] = [ .. "<package><metadata/><manifest><item id='a' href='a.xhtml' media-type='application/xhtml+xml'/><item id='b' href='b.xhtml' media-type='application/xhtml+xml'/><item id='nav' href='nav.xhtml' media-type='application/xhtml+xml'/><item id='style' href='strange-style' media-type='text/css'/><item id='image' href='strange-image' media-type='image/png'/><item id='font' href='strange-font' media-type='font/woff2'/></manifest><spine><itemref idref='b'/><itemref idref='a'/></spine></package>"u8 ],
+                        [ "OPS/a.xhtml" ] = [ .. "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title></head><body><p>A</p></body></html>"u8 ],
+                        [ "OPS/b.xhtml" ] = [ .. "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>B</title></head><body><p>B</p></body></html>"u8 ],
+                        [ "OPS/nav.xhtml" ] = [ .. "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Navigation</title></head><body><p>Contents</p></body></html>"u8 ],
+                        [ "OPS/strange-style" ] = [ .. "p { color: #123456; }"u8 ],
                         [ "OPS/strange-image" ] = [ 0xff, 0x89, 0 ],
                         [ "OPS/strange-font" ] = [ 0xff, 0, 1 ],
                         [ "OPS/unknown.bin" ] = [ 0xff, 0xfe, 0xff ]

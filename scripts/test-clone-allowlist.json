@@ -626,11 +626,6 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.LanguageAndSource.cs",
-    "tokens": 43,
-    "code": "[ L ] ! [ L ] = new System . Text . Json . Nodes . JsonArray ( ( System . Text . Json . Nodes . JsonNode ? ) null ) ; } else if ( field == L ) {"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.LanguageAndSource.cs",
     "tokens": 58,
     "code": "} ; Pump ( project . SaveAsync ( path ) ) ; RewriteProjectJson ( path , node => node [ L ] ! [ L ] = L ) ; var original = File . ReadAllBytes ( path ) ; var studio = OpenStudio ( L ) ; Pump ( studio . LoadProjectLiveAsync ( path ) ) ;"
   },
@@ -1758,11 +1753,6 @@
     "path": "tests/BookProof.Tests/CoreSuite.WorkspaceAndSource.cs",
     "tokens": 44,
     "code": ") ; var rejected = false ; try { await loaded . SaveAsync ( path ) ; } catch ( InvalidOperationException ) { rejected = true ; } Check ( rejected && ( await File . ReadAllBytesAsync ( path ) ) . SequenceEqual ("
-  },
-  {
-    "path": "tests/BookProof.Tests/CoreSuite.WorkspaceAndSource.cs",
-    "tokens": 43,
-    "code": "[ L ] ! [ L ] = new System . Text . Json . Nodes . JsonArray ( ( System . Text . Json . Nodes . JsonNode ? ) null ) ; } else if ( field == L ) {"
   },
   {
     "path": "tests/BookProof.Tests/CoreSuite.WorkspaceAndSource.cs",

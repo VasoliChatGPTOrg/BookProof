@@ -56,18 +56,18 @@ internal sealed partial class CoreSuite
                     var paragraph = ListElement( xml, "paragraph" );
                     Check( paragraph.Value == "ABoNEWldZ" && result.Anchor == result.Active );
                     Check( xml.Descendants().Count( element => ( string? ) element.Attribute( "id" ) == "keep" ) == 1 );
-                    Check( !xml.Descendants().Attributes( "id" ).Any( attribute => attribute.Value == "copied" ) );
-                    if ( mode == PasteMode.MatchTargetStyle )
+                    Check( xml.Descendants().Attributes( "id" ).All( attribute => attribute.Value != "copied" ) );
+                    switch ( mode )
                     {
-                        Check( ListElement( xml, "keep" ).Value == "BoNEWld" && paragraph.Elements().Count() == 1 );
-                    }
-                    else if ( mode == PasteMode.SupportedFormatting )
-                    {
-                        Check( paragraph.Elements().Single( element => element.Name.LocalName == "em" ).Value == "NEW" );
-                    }
-                    else
-                    {
-                        Check( paragraph.Nodes().OfType<XText>().Any( node => node.Value.Contains( "NEW", StringComparison.Ordinal ) ) );
+                        case PasteMode.MatchTargetStyle:
+                            Check( ListElement( xml, "keep" ).Value == "BoNEWld" && paragraph.Elements().Count() == 1 );
+                            break;
+                        case PasteMode.SupportedFormatting:
+                            Check( paragraph.Elements().Single( element => element.Name.LocalName == "em" ).Value == "NEW" );
+                            break;
+                        default:
+                            Check( paragraph.Nodes().OfType<XText>().Any( node => node.Value.Contains( "NEW", StringComparison.Ordinal ) ) );
+                            break;
                     }
                 }
                 return Task.CompletedTask;

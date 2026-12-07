@@ -32,7 +32,7 @@ internal sealed partial class CoreSuite
                 var rendered = SourceSearch.FindRendered( new[] { input }, "A bold & čĆ", resources );
                 var hit = rendered.Matches.Single();
                 Check( hit.Line == 2 && source.Substring( hit.Offset, hit.Length ) == "A <em>bold</em> &amp; čĆ" && hit.Excerpt.Contains( "A bold & čĆ" ) );
-                Check( hit.Selection is { Anchor.BlockIndex: { }, Active.BlockIndex: { } } selection && selection.Active.TextOffset - selection.Anchor.TextOffset == 11 && selection.Anchor.SourceOffset == hit.Offset && selection.Active.SourceOffset == hit.Offset + hit.Length );
+                Check( hit.Selection is { Anchor.BlockIndex: not null, Active.BlockIndex: not null } selection && selection.Active.TextOffset - selection.Anchor.TextOffset == 11 && selection.Anchor.SourceOffset == hit.Offset && selection.Active.SourceOffset == hit.Offset + hit.Length );
                 foreach ( var query in new[]
                          {
                              "AttributeNeedle",
@@ -227,12 +227,15 @@ internal sealed partial class CoreSuite
                 Check( a.Draft.EndsWith( "<!-- typing -->", StringComparison.Ordinal ) );
                 return;
 
-                SourceSearchMatch[] Hits() => SourceSearch.Find( new[]
-                    {
-                        new SourceSearchInput( BookSide.Revision, a.Path, a.Draft, false ),
-                        new SourceSearchInput( BookSide.Revision, b.Path, b.Draft, false )
-                    },
-                    "Needle" ).Matches.ToArray();
+                SourceSearchMatch[] Hits() =>
+                [
+                    .. SourceSearch.Find( new[]
+                        {
+                            new SourceSearchInput( BookSide.Revision, a.Path, a.Draft, false ),
+                            new SourceSearchInput( BookSide.Revision, b.Path, b.Draft, false )
+                        },
+                        "Needle" ).Matches
+                ];
             } );
         // Issue #159 (FIND-06): replacement preserves structure and produces clear errors; this protects the
         // tokenization it relies on, which keeps supplementary scalars and never normalizes isolated surrogate halves.

@@ -15,7 +15,7 @@ internal sealed partial class CoreSuite
         using var memory = new MemoryStream();
         await using ( var zip = new ZipArchive( memory, ZipArchiveMode.Create, true ) )
         {
-            await AddEntry( zip, "mimetype", "application/epub+zip"u8.ToArray() );
+            await AddEntry( zip, "mimetype", [ .. "application/epub+zip"u8 ] );
             await AddEntry( zip, "META-INF/container.xml", Encoding.UTF8.GetBytes( $"<container><rootfiles><rootfile full-path='{package}'/></rootfiles></container>" ) );
             foreach ( var ( path, content ) in files )
             {

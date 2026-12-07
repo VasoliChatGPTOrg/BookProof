@@ -85,7 +85,7 @@ internal sealed partial class CoreSuite
             CheckOcrHeuristicDrafts );
     }
 
-    private Task CheckOcrHeuristicSwitches()
+    private static Task CheckOcrHeuristicSwitches()
     {
         const string noisy = "<p>A line that runs on and</p><p>continues here.</p><p></p><p>* * *</p>";
         Check( !OcrHeuristicOptions.Disabled.AnyEnabled && OcrHeuristics.Analyze( HeuristicBook( ( "book.xhtml", noisy ) ), new() ) == OcrHeuristicResult.Empty,
@@ -111,7 +111,7 @@ internal sealed partial class CoreSuite
         return Task.CompletedTask;
     }
 
-    private async Task CheckOcrHeuristicsOnCleanBooks()
+    private static async Task CheckOcrHeuristicsOnCleanBooks()
     {
         foreach ( var name in new[] { "revision.epub", "original.html" } )
         {
@@ -218,7 +218,7 @@ internal sealed partial class CoreSuite
         var input = HeuristicBook( ( "book.xhtml", SceneBody ) );
         var invalid = ErrorText.Format( ErrorText.HeuristicSceneReplacementInvalid, OcrHeuristicOptions.MaximumSceneReplacementLength );
         Check( Refusal( () => OcrHeuristics.Analyze( input, new( SceneBreaks: true, SceneReplacement: new string( '*', OcrHeuristicOptions.MaximumSceneReplacementLength + 1 ) ) ) ) == invalid
-            && Refusal( () => OcrHeuristics.Analyze( input, new( SceneBreaks: true, SceneReplacement: "*\u0007*" ) ) ) == invalid
+            && Refusal( () => OcrHeuristics.Analyze( input, new( SceneBreaks: true, SceneReplacement: "*\a*" ) ) ) == invalid
             && Throws<ArgumentOutOfRangeException>( () => OcrHeuristics.Analyze( input, new( Unwrap: true, UnwrapFactor: 1.5 ) ) )
             && Throws<ArgumentException>( () => OcrHeuristics.Analyze( input, new( SceneBreaks: true, SceneBreakClass: "a\nb" ) ) ),
             "An invalid scene replacement, break class or unwrap factor was accepted" );
@@ -245,7 +245,7 @@ internal sealed partial class CoreSuite
         return Task.CompletedTask;
     }
 
-    private Task CheckOcrHeuristicAcceptance()
+    private static Task CheckOcrHeuristicAcceptance()
     {
         var input = HeuristicBook( ( "one.xhtml", UnwrapBody ), ( "two.xhtml", DehyphenationBody ), ( "three.xhtml", BlankBody ), ( "four.xhtml", SceneBody ),
             ( "five.xhtml", HeadingBody ), ( "six.xhtml", PrecedenceBody ) );
@@ -283,7 +283,7 @@ internal sealed partial class CoreSuite
         return Task.CompletedTask;
     }
 
-    private async Task CheckOcrHeuristicDrafts()
+    private static async Task CheckOcrHeuristicDrafts()
     {
         var chapters = await ChapterBook( ( "one.xhtml", "<p>The line runs on and</p>\n<p id='next'>continues in the next paragraph.</p>\n<p>Short and</p>\n<p>closed.</p>" ),
             ( "two.xhtml", "<p>Second chapter.</p>" ) );
@@ -324,7 +324,7 @@ internal sealed partial class CoreSuite
         OcrHeuristics.Analyze( HeuristicBook( ( "book.xhtml", body ) ), options ).Proposals;
 
     /// <summary>Checks that the proposals, each described as <paramref name="describe"/> reads it, are exactly the expected ones in order.</summary>
-    private void CheckListed<T>( string what, IEnumerable<HeuristicProposal> proposals, Func<HeuristicProposal, T> describe, T[] expected )
+    private static void CheckListed<T>( string what, IEnumerable<HeuristicProposal> proposals, Func<HeuristicProposal, T> describe, T[] expected )
     {
         var listed = proposals.Select( describe ).ToArray();
         Check( listed.SequenceEqual( expected ), $"The {what} were wrong: " + string.Join( " | ", listed ) );
@@ -341,7 +341,7 @@ internal sealed partial class CoreSuite
         .Aggregate( source, ( text, proposal ) => text[ .. proposal.Offset ] + proposal.After + text[ proposal.End .. ] );
 
     /// <summary>The document after accepting every proposal, which must differ from its source only inside their ranges.</summary>
-    private string AcceptAll( string body, ImmutableArray<HeuristicProposal> proposals )
+    private static string AcceptAll( string body, ImmutableArray<HeuristicProposal> proposals )
     {
         var source = NoteSource( body );
         var accepted = OcrHeuristics.Apply( new( "book.xhtml", source ), proposals );

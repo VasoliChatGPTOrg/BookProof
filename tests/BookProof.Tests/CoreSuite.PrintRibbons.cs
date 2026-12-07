@@ -27,33 +27,32 @@ internal sealed partial class CoreSuite
                         .Where( section => section.Rows.Length is 0 or > PrintRibbons.MaximumRows || section.Placements.GroupBy( placement => placement.Command ).Any( same => same.Count() > 1 ) )
                         .Select( section => $"{ribbon.Group}/{section.Section} has no grid, more than two rows or a command twice" ) );
                     faults.AddRange( ribbon.Categories
-                        .Where( category => !commands.Any( command => command.SettingCategory == category ) )
+                        .Where( category => commands.All( command => command.SettingCategory != category ) )
                         .Select( category => $"{ribbon.Group} reaches no setting of {category}" ) );
                     // A ribbon opens only its own group's categories; V17 also offers the conversion diagnostics in Preparation's review.
                     faults.AddRange( commands.Where( command => command.Action == PrintRibbonAction.Open && PrintSettingGroups.Of( command.Category!.Value ) != ribbon.Group && command.Id != "print-diagnostics" )
                         .Select( command => $"{ribbon.Group} opens {command.Category} of another group with {command.Id}" ) );
                 }
 
-                foreach ( var command in PrintRibbons.Commands )
-                {
-                    var setting = command.Setting;
-                    var sizes = placed.Where( placement => placement.Command == command.Id ).Select( placement => placement.Size ).Distinct().ToArray();
-                    var bound = command.Action switch
+                faults.AddRange( PrintRibbons.Commands
+                    .Where( command =>
                     {
-                        PrintRibbonAction.Edit => setting is { Kind: PrintSettingKind.Number or PrintSettingKind.Choice } && sizes is [ PrintRibbonSize.Field ],
-                        PrintRibbonAction.Choose => setting is { Kind: PrintSettingKind.Choice } && setting.Choices.Contains( command.Choice! ),
-                        PrintRibbonAction.Toggle => setting is { Kind: PrintSettingKind.Toggle },
-                        PrintRibbonAction.Reveal => setting is not null,
-                        PrintRibbonAction.Open => command.Category is not null && command.Key is null,
-                        PrintRibbonAction.Unavailable => command.Prerequisite != PrintRibbonPrerequisite.None && command.Key is null && command.Category is null,
-                        _ => command.Key is null || setting is not null
-                    };
-                    if ( !bound || command.Prerequisite != PrintRibbonPrerequisite.None != ( command.Action == PrintRibbonAction.Unavailable )
-                                || ( sizes.Contains( PrintRibbonSize.Field ) && command.Action != PrintRibbonAction.Edit ) )
-                    {
-                        faults.Add( command.Id + " is not bound as its action requires" );
-                    }
-                }
+                        var setting = command.Setting;
+                        var sizes = placed.Where( placement => placement.Command == command.Id ).Select( placement => placement.Size ).Distinct().ToArray();
+                        var bound = command.Action switch
+                        {
+                            PrintRibbonAction.Edit => setting is { Kind: PrintSettingKind.Number or PrintSettingKind.Choice } && sizes is [ PrintRibbonSize.Field ],
+                            PrintRibbonAction.Choose => setting is { Kind: PrintSettingKind.Choice } && setting.Choices.Contains( command.Choice! ),
+                            PrintRibbonAction.Toggle => setting is { Kind: PrintSettingKind.Toggle },
+                            PrintRibbonAction.Reveal => setting is not null,
+                            PrintRibbonAction.Open => command.Category is not null && command.Key is null,
+                            PrintRibbonAction.Unavailable => command.Prerequisite != PrintRibbonPrerequisite.None && command.Key is null && command.Category is null,
+                            _ => command.Key is null || setting is not null
+                        };
+                        return !bound || command.Prerequisite != PrintRibbonPrerequisite.None != ( command.Action == PrintRibbonAction.Unavailable )
+                                          || ( sizes.Contains( PrintRibbonSize.Field ) && command.Action != PrintRibbonAction.Edit );
+                    } )
+                    .Select( command => command.Id + " is not bound as its action requires" ) );
 
                 Check( faults.Count == 0, string.Join( "; ", faults.Take( 8 ) ) );
 

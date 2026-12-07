@@ -52,7 +52,7 @@ internal sealed partial class CoreSuite
         const string latin = "Neprestanim razgovorima o međunarodnim odnosima, najrazličitijim nepredvidljivostima, preduzetništvu, samoupravljanju i odgovornostima.";
         const string cyrillic = "Непрестаним разговорима о међународним односима, најразличитијим непредвидљивостима, предузетништву, самоуправљању и одговорностима.";
         const string english = "Internationalization characteristically demonstrates misunderstandings, responsibilities, interchangeability and counterproductive disproportionality.";
-        var words = $"<p>{latin} {latin}</p><p lang='sr-Cyrl' xml:lang='sr-Cyrl'>{cyrillic} {cyrillic}</p><p lang='en' xml:lang='en'>{english} {english}</p>";
+        const string words = $"<p>{latin} {latin}</p><p lang='sr-Cyrl' xml:lang='sr-Cyrl'>{cyrillic} {cyrillic}</p><p lang='en' xml:lang='en'>{english} {english}</p>";
         var multilingual = await PrintBodyBook( PrintBreakBase + " p { padding: 0 45pt }", "", words );
         var source = string.Concat( ( latin + latin + cyrillic + cyrillic + english + english ).Where( char.IsLetterOrDigit ) );
 

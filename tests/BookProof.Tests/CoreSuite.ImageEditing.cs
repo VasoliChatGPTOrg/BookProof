@@ -178,11 +178,11 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var bytes = Convert.FromBase64String( ImagePng );
-                var asset = ImageAsset.Create( "C:\\outside\\..\\a # %.jpeg", bytes );
+                var asset = ImageAsset.Create( @"C:\outside\..\a # %.jpeg", bytes );
                 var first = asset.Bytes[ 0 ];
                 bytes[ 0 ] = 0;
                 Check( asset.Bytes[ 0 ] == first && asset is { Name: "a.png", MediaType: "image/png" } );
-                SourceRejected( () => ImageAsset.Create( "script.svg", "<svg/>"u8.ToArray() ) );
+                SourceRejected( () => ImageAsset.Create( "script.svg", "<svg/>"u8 ) );
                 var session = await SourceSession();
                 var buffer = session.Open( BookSide.Revision, "book.xhtml" );
                 var book = session.Project.After;

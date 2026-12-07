@@ -337,7 +337,7 @@ internal sealed partial class CoreSuite
                     [ "notes.xhtml" ] = "<html xmlns:epub='http://www.idpf.org/2007/ops'><body><aside id='n' epub:type='footnote'><a href='main.xhtml#r'>1</a><p>Note text</p></aside></body></html>"
                 } );
                 Check( b.Documents.Count == 1 && b.AuxiliaryDocuments.Count == 1 );
-                Check( !Inspector.Inspect( b, new ValidationProfile() ).Any( x => x.Name == "Broken footnote reference" ) );
+                Check( Inspector.Inspect( b, new ValidationProfile() ).All( x => x.Name != "Broken footnote reference" ) );
                 var p = TextProjection.Build( b, new CompareOptions( Scope: TextScope.Footnotes ) );
                 Check( p.Text.Contains( "Note text" ) );
                 var token = p.Tokens.First( x => x.Value == "Note" );
