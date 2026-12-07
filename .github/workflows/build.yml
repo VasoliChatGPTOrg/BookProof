@@ -257,10 +257,15 @@ jobs:
         run: dotnet --list-runtimes
       - name: Install pinned ReSharper command line tools
         run: dotnet tool install --tool-path "$RUNNER_TEMP/resharper" JetBrains.ReSharper.GlobalTools --version 2026.3.0.2 --allow-roll-forward
+      # The tool's own build ran the generator project from several referencing projects at once and failed when two
+      # of them wrote BookProof.Generators.deps.json together (runs 791 and 792), so the solution is built first, in the
+      # Debug configuration the tool reads, and the inspection reuses that output.
+      - name: Build the solution for the inspection
+        run: dotnet build BookProof.slnx -c Debug
       - name: Inspect entire solution at hint severity or higher
         run: |
           mkdir -p artifacts/inspectcode
-          "$RUNNER_TEMP/resharper/jb" inspectcode BookProof.slnx --build --swea --severity=HINT --exclude='external/**;**/external/**' --format=Sarif --output=artifacts/inspectcode/inspectcode.sarif
+          "$RUNNER_TEMP/resharper/jb" inspectcode BookProof.slnx --no-build --swea --severity=HINT --exclude='external/**;**/external/**' --format=Sarif --output=artifacts/inspectcode/inspectcode.sarif
       - name: Retain InspectCode report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
