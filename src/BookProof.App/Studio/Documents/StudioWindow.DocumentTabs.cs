@@ -163,8 +163,6 @@ public sealed partial class StudioWindow
                     case ConfirmationChoice.Replace:
                         GlobalStatus.Text = UiText.CloseDocumentCanceled;
                         return;
-                    default:
-                        break;
                 }
             }
             if ( session.BookFor( location.Side ) is not { } current || !State.CloseOpenDocument( current, location ) )
