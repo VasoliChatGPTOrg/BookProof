@@ -178,8 +178,10 @@ resharper_not_accessed_positional_property_global_highlighting = none
 
 # C# accepts a named attribute argument only for a property with both accessors, and StyledPropertyGenerator reads
 # DefaultMember from the attribute's syntax at build time, so nothing calls its getter at run time.
+# RegisteredBy holds the constructor argument the generator reads from syntax; without it the parameter is unread.
 [src/BookProof.App/Infrastructure/StyledPropertyAttribute.cs]
 resharper_unused_auto_property_accessor_global_highlighting = none
+resharper_unused_member_global_highlighting = none
 
 # The navigators of an XPathDocument implement IXmlLineInfo through an internal framework type the inspection cannot
 # see, so it finds no type that is both an XPathNavigator and an IXmlLineInfo.
