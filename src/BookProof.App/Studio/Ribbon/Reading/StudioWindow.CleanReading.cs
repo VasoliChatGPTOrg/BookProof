@@ -4,7 +4,7 @@ using Avalonia.Interactivity;
 namespace Vipl.BookProof.App;
 
 /// <summary>
-/// Clean screen for reading (#434): the book alone, without the ribbon, panels, tools or status bar. Moving the pointer to the
+/// Clean screen for reading (#434): the book alone, without the ribbon, panels, tools, document tabs, pane headers or status bar. Moving the pointer to the
 /// top edge reveals the ribbon until the pointer leaves it again, and Escape or the same command restores the workspace as it
 /// was. Nothing about the book, the drafts or the reading position changes.
 /// </summary>
@@ -51,11 +51,30 @@ public sealed partial class StudioWindow
 
         // In clean screen the ribbon floats over the top of the book when revealed, so the reading text does not move.
         Grid.SetRow( Ribbon, clean ? 1 : 0 );
-        Shell.RowDefinitions[ 0 ].Height = clean ? new GridLength( 0 ) : GridLength.Auto;
+        CollapseRow( Shell.RowDefinitions[ 0 ], clean );
         Ribbon.IsVisible = !clean;
         _status.Root.IsVisible = !clean;
+        DocumentTabs.IsVisible = !clean;
+        CollapseRow( ( ( Grid ) DocumentHost.Content! ).RowDefinitions[ 0 ], clean );
+        Classes.Set( "studio-clean-reading", clean );
         ShowCommandToggle( CleanReadingCommand, clean );
         GlobalStatus.Text = clean ? UiText.CleanReadingShown : UiText.CleanReadingHidden;
+    }
+
+    private readonly Dictionary<RowDefinition, GridLength> _cleanRows = [];
+
+    /// <summary>Clean screen closes a chrome row and later gives it back the height it had.</summary>
+    private void CollapseRow( RowDefinition row, bool clean )
+    {
+        if ( clean )
+        {
+            _cleanRows[ row ] = row.Height;
+            row.Height = new GridLength( 0 );
+        }
+        else if ( _cleanRows.Remove( row, out var height ) )
+        {
+            row.Height = height;
+        }
     }
 
     /// <summary>The ribbon shows while the pointer is at the top edge or over the revealed ribbon, and hides when it moves away.</summary>

@@ -163,7 +163,21 @@ public sealed partial class StudioWindow
             Children = { heading }
         };
         Place( grid, content, 1 );
+        CollapseRowWith( grid.RowDefinitions[ 0 ], heading );
         return Surface( grid );
+    }
+
+    /// <summary>A header row takes no height while a style hides its header, as clean reading screen does (#434).</summary>
+    private static void CollapseRowWith( RowDefinition row, Control header )
+    {
+        var shown = row.Height;
+        header.PropertyChanged += ( _, change ) =>
+        {
+            if ( change.Property == IsVisibleProperty )
+            {
+                row.Height = header.IsVisible ? shown : new GridLength( 0 );
+            }
+        };
     }
 
     private static TextBlock SourceHeaderLabel( string value, string role )

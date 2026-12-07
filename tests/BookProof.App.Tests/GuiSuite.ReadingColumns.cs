@@ -101,7 +101,7 @@ internal sealed partial class GuiSuite
     } );
 
     // Issue #434 (clean mode hides chrome with a transient reveal; no source mutation; reading position kept): clean screen
-    // hides the ribbon, panels, tools and status bar, the top edge reveals the ribbon over the book until the pointer leaves it,
+    // hides the ribbon, panels, tools, document tabs, pane headers and status bar, the top edge reveals the ribbon over the book until the pointer leaves it,
     // and Escape restores the workspace with the same panels, reading position and book.
     private void CleanReadingScreen() => Test( "Clean screen hides the ribbon, panels and status bar, reveals the ribbon at the top edge and restores the workspace on Escape without moving the reading",
         () =>
@@ -115,8 +115,11 @@ internal sealed partial class GuiSuite
 
         Execute( studio, "reading-clean" );
         studio.UpdateLayout();
-        Check( studio.CleanReading && !studio.Ribbon.IsVisible && !studio.LeftHost.IsVisible && !studio.InspectorHost.IsVisible && studio.EditorMaximized,
-            "Clean screen kept the ribbon or a panel" );
+        Check( studio.CleanReading && !studio.Ribbon.IsVisible && !studio.LeftHost.IsVisible && !studio.InspectorHost.IsVisible && studio.EditorMaximized
+            && !studio.DocumentTabs.IsVisible && studio.EditorHost.GetVisualDescendants().OfType<Border>().Where( border => border.Classes.Contains( "studio-source" ) ).All( header => !header.IsEffectivelyVisible ),
+            "Clean screen kept the ribbon, a panel, the document tabs or a pane header" );
+        var book = studio.Views[ BookSide.Revision ].DesignScroll!;
+        Check( book.TranslatePoint( default, studio )?.Y < 4, "The book does not start at the top of the clean screen: " + book.TranslatePoint( default, studio ) );
         SaveCapture( studio, "reading-clean.png" );
 
         // The top edge reveals the ribbon over the book; moving down past it hides the ribbon again.
@@ -131,7 +134,7 @@ internal sealed partial class GuiSuite
         studio.KeyPress( Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
         Dispatcher.UIThread.RunJobs();
         studio.UpdateLayout();
-        Check( !studio.CleanReading && studio.Ribbon.IsVisible && !studio.EditorMaximized && studio.LeftHost.IsVisible == navigator,
+        Check( !studio.CleanReading && studio.Ribbon.IsVisible && studio.DocumentTabs.IsVisible && !studio.EditorMaximized && studio.LeftHost.IsVisible == navigator,
             "Escape did not restore the ribbon and panels" );
         Check( studio.State.ReadingResources.GetValueOrDefault( BookSide.Revision ) == reading && Preserved( studio.Session.Project.After!, revision ),
             "Clean screen moved the reading or changed the book" );
