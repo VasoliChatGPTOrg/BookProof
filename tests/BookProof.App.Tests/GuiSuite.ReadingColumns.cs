@@ -7,7 +7,7 @@ internal sealed partial class GuiSuite
     // Issue #434 (responsive reading columns with automatic or manual count; preserve the semantic anchor across resize; no
     // clipping; no source mutation): the continuous flow sets the blocks in columns that read column by column within a band of
     // the viewport's height, the count follows the pane's width, a resize brings the block read at the top back there, and a
-    // printed page break is drawn across its own column only.
+    // printed page break is drawn across its own column only, and a zoom change keeps the block read at the top.
     private void ReadingColumnsFlow() => Test( "Reading columns follow the pane width automatically or by count, read column by column without overlap or clipping, keep the block at the top across a resize and leave the book unchanged",
         () =>
     {
@@ -49,10 +49,21 @@ internal sealed partial class GuiSuite
         CheckColumnLayout();
         SaveCapture( studio, "reading-columns-narrow.png" );
 
+        // A larger zoom reflows the columns and keeps the same block at the top of the viewport.
+        Find<NumericUpDown>( studio, "ReadingScaleField" ).Value = 140;
+        Settle();
+        scroll = studio.Views[ BookSide.Revision ].DesignScroll!;
+        var kept = Blocks().Single( block => ( ( DocumentLocation ) block.Tag! ).BlockIndex == ( ( DocumentLocation ) anchor.Tag! ).BlockIndex );
+        Check( Math.Abs( scroll.Offset.Y - Placed( kept ).Top ) < Placed( kept ).Height,
+            $"Zooming lost the reader's place: offset {scroll.Offset.Y}, block at {Placed( kept ).Top}" );
+        CheckColumnLayout();
+
         // One column restores the ordinary flow; the book never changed.
         Find<ComboBox>( studio, "ReadingColumnsField" ).SelectedIndex = 1;
         Settle();
         Check( Columns().Length == 1 && Preserved( studio.Session.Project.After!, revision ), "One column did not restore the flow, or the book changed" );
+        studio.DialogAnswers.Reading = ( _, _ ) => Task.FromResult<ReadingPreferences?>( new() );
+        Execute( studio, "reading-settings" );
         studio.CloseTestSession();
         return;
 
