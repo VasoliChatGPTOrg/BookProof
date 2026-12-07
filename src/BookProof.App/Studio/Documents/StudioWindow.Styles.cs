@@ -340,7 +340,7 @@ public sealed partial class StudioWindow
         _inspector.Tag.Text = element.LocalName;
         _inspector.Structure.Text = UiText.Format( UiText.IDClass,
             string.Join( " › ", inspected.Ancestors<IElement>().Reverse().Select( e => e.LocalName ).Append( inspected.LocalName ) ),
-            ( inspected.Id ?? InspectorPanel.NoValue ),
+            inspected.Id ?? InspectorPanel.NoValue,
             inspected.ClassName );
         _inspector.Css.Text = string.Join( "\n", DesignDocument.Formatting( inspected ).OrderBy( p => p.Key, StringComparer.Ordinal ).Select( p => p.Key + ": " + p.Value + ";" ) );
         ShowDomStructure( selection.Side, selection.Path, model, inspected );

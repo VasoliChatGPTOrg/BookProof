@@ -89,14 +89,14 @@ internal sealed partial class TypographyDialog : StudioDialog, IDisposable
         } );
         preview.Click += ( _, _ ) => Events.Start( () => PreviewTask = PreviewAsync() );
         return FormFields( Pair( UiText.TypographyScope, _scope, UiText.TypographyLanguage, _language ),
-            StudioControls.Row( _smart, _quotes ),
+            Row( _smart, _quotes ),
             _bind,
             WrappedText( UiText.NonbreakingWords ),
             _words,
-            StudioControls.Row( _normalize, _remove ),
+            Row( _normalize, _remove ),
             WrappedText( UiText.OcrSubstitutionHelp ),
             _substitutions,
-            StudioControls.Row( preview, _summary ),
+            Row( preview, _summary ),
             _changes,
             _error );
     }

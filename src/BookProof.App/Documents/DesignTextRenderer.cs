@@ -55,9 +55,9 @@ internal sealed class DesignTextRenderer( Control theme,
             Guides = new( workspace?.ShowWhitespace == true, workspace?.ShowFormattingMarks == true, Ink ),
             FontFamily = presentation.Font switch
             {
-                ReadingFont.Serif => StudioControls.Serif,
+                ReadingFont.Serif => Serif,
                 ReadingFont.SansSerif => FontFamily.Default,
-                ReadingFont.Monospace => StudioControls.Mono,
+                ReadingFont.Monospace => Mono,
                 _ => StylePresentation.Font( Value( CssProperties.FontFamily ), bookFaces )
             },
             FontSize = Math.Max( 1, fontSize * zoom ),
@@ -87,8 +87,8 @@ internal sealed class DesignTextRenderer( Control theme,
         block.FontFamily = uniform.Font switch
         {
             ReadingFont.SansSerif => FontFamily.Default,
-            ReadingFont.Monospace => StudioControls.Mono,
-            _ => StudioControls.Serif
+            ReadingFont.Monospace => Mono,
+            _ => Serif
         };
         block.FontSize = uniform.FontPixels();
         block.LineHeight = block.FontSize * UniformLeading;

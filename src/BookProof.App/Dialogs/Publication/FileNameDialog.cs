@@ -21,11 +21,11 @@ internal sealed class FileNameDialog : StudioDialog
         var fields = new StackPanel
         {
             Classes = { "studio-dialog-panel" },
-            Children = { StudioControls.Labeled( UiText.FileName, _name ) }
+            Children = { Labeled( UiText.FileName, _name ) }
         };
         if ( _title is not null )
         {
-            fields.Children.Add( StudioControls.Labeled( UiText.DocumentTitle, _title ) );
+            fields.Children.Add( Labeled( UiText.DocumentTitle, _title ) );
         }
 
         Content = ScrollingForm( [ DialogTitle( request.Heading ), WrappedText( UiText.FileNameExplanation ) ], PrimaryButton( UiText.ApplyFileName, () => Candidate() ), fields );

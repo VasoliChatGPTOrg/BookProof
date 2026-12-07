@@ -64,11 +64,11 @@ internal sealed class SourceImageDialog : StudioDialog, IDisposable
         [ DialogTitle( UiText.InsertOrEditImage ), WrappedText( canSet ? UiText.ImageEditingHelp : UiText.ProfileDisallowsImagesHelp ), WrappedText( UiText.ImageImportCheckpointHelp ) ],
         _apply,
         FormFields( _resources,
-            StudioControls.Row( _import, _file ),
-            StudioControls.Text( UiText.ImageAlternativeText ),
+            Row( _import, _file ),
+            Text( UiText.ImageAlternativeText ),
             _alt,
             Pair( UiText.ImageWidthPixels, _width, UiText.ImageHeightPixels, _height ),
-            StudioControls.Text( UiText.ImageDescriptionTitle ),
+            Text( UiText.ImageDescriptionTitle ),
             _description,
             _status ) );
 

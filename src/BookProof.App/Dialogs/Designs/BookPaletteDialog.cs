@@ -19,11 +19,11 @@ internal sealed class BookPaletteDialog : StudioDialog
             Child = sample,
             Classes = { "studio-palette-sample" }
         };
-        StudioControls.Describe( preview, UiText.BookPalettePreview );
-        var heading = StudioControls.Text( UiText.GalleryChapterSample, "brand" );
-        var body = StudioControls.Text( UiText.GalleryBodySample );
+        Describe( preview, UiText.BookPalettePreview );
+        var heading = Text( UiText.GalleryChapterSample, "brand" );
+        var body = Text( UiText.GalleryBodySample );
         var accent = new Separator();
-        var link = StudioControls.Text( UiText.BookColorLink );
+        var link = Text( UiText.BookColorLink );
         link.TextDecorations = TextDecorations.Underline;
         sample.Children.AddRange( [ heading, body, accent, link ] );
         string[] roles = [ UiText.BookColorPaper, UiText.BookColorText, UiText.BookColorHeading, UiText.BookColorAccent, UiText.BookColorLink ];
@@ -33,13 +33,13 @@ internal sealed class BookPaletteDialog : StudioDialog
         };
         var inputs = roles.Select( ( label, index ) => TextField( "BookColor" + index, initial[ index ], label ) ).ToArray();
         var name = TextField( "BookPaletteName", UiText.CustomBookPalette, UiText.BookPaletteName );
-        var error = StudioControls.WrappedText( UiText.BookColorInvalid );
+        var error = WrappedText( UiText.BookColorInvalid );
         var apply = Register( "BookPaletteSave", PrimaryButton( UiText.SaveBookPalette, () => new BookDesignPalette( name.Text!.Trim(), [ .. inputs.Select( field => field.Text! ) ] ) ) );
-        fields.Children.Add( StudioControls.Row( StudioControls.Text( UiText.BookPaletteName ), name ) );
+        fields.Children.Add( Row( Text( UiText.BookPaletteName ), name ) );
         name.TextChanged += ( _, _ ) => Refresh();
         for ( var i = 0; i < inputs.Length; i ++ )
         {
-            fields.Children.Add( StudioControls.Row( StudioControls.Text( roles[ i ] ), inputs[ i ] ) );
+            fields.Children.Add( Row( Text( roles[ i ] ), inputs[ i ] ) );
             inputs[ i ].TextChanged += ( _, _ ) => Refresh();
         }
         fields.Children.AddRange( [ error, preview ] );

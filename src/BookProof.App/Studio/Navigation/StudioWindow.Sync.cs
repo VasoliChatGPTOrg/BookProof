@@ -537,7 +537,7 @@ public sealed partial class StudioWindow
                     }
                     var buffer = Session.Open( target.Location.Side, target.Location.Path );
                     var targetView = State.ViewFor( target.Location.Side, target.Location.Path );
-                    if ( buffer.Error is not null && ( targetView.Editor is EditorView.Code or EditorView.Split ) )
+                    if ( buffer.Error is not null && targetView.Editor is EditorView.Code or EditorView.Split )
                     {
                         messages.Add( UiText.Format( UiText.SyncRetainedInvalidDraft, SideCaption( target.Location.Side ) ) );
                         continue;

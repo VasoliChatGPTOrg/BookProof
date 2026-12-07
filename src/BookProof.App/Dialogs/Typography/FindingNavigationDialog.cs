@@ -12,10 +12,10 @@ internal class FindingNavigationDialog<T> : StudioDialog
             ItemsSource = findings,
             SelectedIndex = findings.Length > 0 ? 0 : - 1
         };
-        StudioControls.Describe( list, UiText.StyleUsageLocations );
+        Describe( list, UiText.StyleUsageLocations );
         var navigate = PrimaryButton( UiText.StyleUsageGoTo, () => list.SelectedItem is ViewChoice<T> choice ? choice.Value : null );
         navigate.IsEnabled = list.SelectedIndex >= 0;
         list.SelectionChanged += ( _, _ ) => navigate.IsEnabled = list.SelectedIndex >= 0;
-        Content = ScrollingForm( [ DialogTitle( title ), StudioControls.WrappedText( scope ), StudioControls.WrappedText( help ) ], navigate, list );
+        Content = ScrollingForm( [ DialogTitle( title ), WrappedText( scope ), WrappedText( help ) ], navigate, list );
     }
 }

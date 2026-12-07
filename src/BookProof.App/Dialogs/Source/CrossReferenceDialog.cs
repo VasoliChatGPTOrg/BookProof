@@ -12,6 +12,6 @@ internal sealed class CrossReferenceDialog : StudioDialog
         var choice = ChoiceField( "CrossReferenceTarget", options, targets is [ var first, .. ] ? first.Href : "", UiText.CrossReferenceTarget );
         var insert = Register( "CrossReferenceInsert", PrimaryButton( UiText.InsertCrossReference, () => ( choice.SelectedItem as DialogOption<string> )?.Value ) );
         insert.IsEnabled = options.Length > 0;
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( options.Length > 0 ? UiText.CrossReferenceHelp : UiText.NoCrossReferenceTargets ) ], insert, choice );
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( options.Length > 0 ? UiText.CrossReferenceHelp : UiText.NoCrossReferenceTargets ) ], insert, choice );
     }
 }

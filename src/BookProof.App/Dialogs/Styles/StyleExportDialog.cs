@@ -13,6 +13,6 @@ internal sealed class StyleExportDialog : StyleCatalogDialog
         var export = PrimaryButton( UiText.StyleLibraryExportAction, () => CheckedStyles( _choices ?? [] ) is { IsEmpty: false } ids ? ids : null );
         Register( "StyleExportConfirm", export );
         _choices = StyleCheckList( styles, BookStyles.IsUserStyle, "StyleExport-", export );
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.StyleLibraryExportHelp ) ], export, StyleCheckFields( _choices ) );
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.StyleLibraryExportHelp ) ], export, StyleCheckFields( _choices ) );
     }
 }

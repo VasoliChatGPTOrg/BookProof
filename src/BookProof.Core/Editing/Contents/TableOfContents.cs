@@ -161,7 +161,7 @@ public static partial class TableOfContents
         List<TocEntry> entries = [];
         foreach ( var ( entry, _ ) in merged )
         {
-            var depth = Math.Max( 0, entry.Depth == int.MaxValue ? ( entries.Count == 0 ? 0 : entries[ ^ 1 ].Depth ) : entry.Depth - shallowest );
+            var depth = Math.Max( 0, entry.Depth == int.MaxValue ? entries.Count == 0 ? 0 : entries[ ^ 1 ].Depth : entry.Depth - shallowest );
             entries.Add( entry with
             {
                 Depth = Math.Min( depth, entries.Count == 0 ? 0 : entries[ ^ 1 ].Depth + 1 )

@@ -10,7 +10,7 @@ internal sealed class AutocorrectOptionsDialog : StudioDialog
         var enabled = Option( "AutocorrectEnabled", UiText.AutocorrectEnabled, options.Enabled );
         var casing = Option( "AutocorrectCase", UiText.AutocorrectPreserveCase, options.PreserveCase );
         var punctuation = Option( "AutocorrectPunctuation", UiText.AutocorrectIncludePunctuation, options.IncludePunctuation );
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.AutocorrectOptionsHelp ) ],
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.AutocorrectOptionsHelp ) ],
             PrimaryButton( UiText.Apply, () => new AutocorrectOptions( enabled.IsChecked == true, casing.IsChecked == true, punctuation.IsChecked == true ) ),
             new StackPanel
             {

@@ -8,7 +8,7 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var ( book, session ) = await ContentsSession();
-                book.Resources[ "author.css" ] = [ .. Encoding.UTF8.GetBytes( "p { color: #7a2e1f; font-size: 1.1em; }" ) ];
+                book.Resources[ "author.css" ] = [ .. "p { color: #7a2e1f; font-size: 1.1em; }"u8 ];
                 await book.ReplaceDocumentSourceAsync( "a.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title><link rel='stylesheet' type='text/css' href='author.css'/></head><body><h1>A</h1><p id='detail'>Detail</p></body></html>" );
                 await session.ChangeBookThemeAsync( new( BookThemeOperation.Apply, BookThemes.Presets[ 2 ] ) );
                 await session.ChangeBookThemeAsync( new( BookThemeOperation.Apply, BookThemes.Presets[ 3 ] ) );

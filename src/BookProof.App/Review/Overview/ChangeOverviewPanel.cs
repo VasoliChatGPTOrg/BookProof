@@ -20,7 +20,7 @@ internal sealed class ChangeOverviewPanel : ToolPanel
         Place( tracks, Text( UiText.Revision, "muted" ), 1 );
         Map = Named( "StudioChangeOverview", new ChangeOverview( navigate ) );
         Place( tracks, Map, 0, 1 );
-        Grid.SetRowSpan( Map, 2 );
+        SetRowSpan( Map, 2 );
         Children.Add( tracks );
         _position = Named( "StudioChangeOverviewPosition", Text( UiText.ChangeOverviewEmpty, "muted" ) );
         _position.TextTrimming = TextTrimming.CharacterEllipsis;

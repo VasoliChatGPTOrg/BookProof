@@ -215,7 +215,7 @@ internal sealed class FindPanel : ToolPanel
             return false;
         using ( _settingResults.Enter() )
         {
-            Results.SelectedIndex = Results.SelectedIndex < 0 ? ( direction < 0 ? Results.ItemCount - 1 : 0 ) : ( Results.SelectedIndex + direction + Results.ItemCount ) % Results.ItemCount;
+            Results.SelectedIndex = Results.SelectedIndex < 0 ? direction < 0 ? Results.ItemCount - 1 : 0 : ( Results.SelectedIndex + direction + Results.ItemCount ) % Results.ItemCount;
         }
         return true;
     }

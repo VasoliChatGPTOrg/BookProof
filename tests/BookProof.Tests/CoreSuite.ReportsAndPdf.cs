@@ -242,7 +242,7 @@ internal sealed partial class CoreSuite
             new XAttribute( "id", "ncx" ), new XAttribute( "href", "toc.ncx" ), new XAttribute( "media-type", "application/x-dtbncx+xml" ) ) );
         book.Resources[ path ] = [ .. Encoding.UTF8.GetBytes( package.ToString() ) ];
         const string ncx = "toc.ncx";
-        book.Resources[ ncx ] = [ .. Encoding.UTF8.GetBytes( "<ncx xmlns='http://www.daisy.org/z3986/2005/ncx/'><navMap><navPoint id='a'><content src='book.xhtml'/></navPoint></navMap></ncx>" ) ];
+        book.Resources[ ncx ] = [ .. "<ncx xmlns='http://www.daisy.org/z3986/2005/ncx/'><navMap><navPoint id='a'><content src='book.xhtml'/></navPoint></navMap></ncx>"u8 ];
         Check( !Inspector.Inspect( book, profile ).Any( issue => issue.Name is "EPUB package version" or "EPUB navigation" ) );
     }
 }

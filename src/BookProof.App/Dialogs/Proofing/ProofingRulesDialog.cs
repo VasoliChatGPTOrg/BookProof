@@ -18,7 +18,7 @@ internal sealed class ProofingRulesDialog : StudioDialog
             Classes = { "studio-dialog-form" },
             Children = { language, rules }
         };
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.ProofingRulesHelp ) ],
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.ProofingRulesHelp ) ],
             PrimaryButton( UiText.Apply, () => settings.OrderBy( item => item.Rule ).ThenBy( item => item.Language, StringComparer.Ordinal ).ToArray() ),
             fields );
         language.SelectionChanged += ( _, _ ) => Refresh();
@@ -29,11 +29,11 @@ internal sealed class ProofingRulesDialog : StudioDialog
         {
             var tag = ( ( DialogOption<string?> ) language.SelectedItem! ).Value;
             rules.Children.Clear();
-            rules.Children.Add( StudioControls.Text( UiText.BuiltInOcrProvider ) );
+            rules.Children.Add( Text( UiText.BuiltInOcrProvider ) );
             Add( ProofingRuleKind.OcrLineWrap, UiText.PossibleOcrLineWrap );
             Add( ProofingRuleKind.OcrLookalike, UiText.PossibleOcrLookalike );
             Add( ProofingRuleKind.OcrRepetition, UiText.PossibleOcrRepetition );
-            rules.Children.Add( StudioControls.Text( UiText.TypographyGroup ) );
+            rules.Children.Add( Text( UiText.TypographyGroup ) );
             Add( ProofingRuleKind.PresentationLigature, UiText.ProofingLigatureRule );
             return;
 

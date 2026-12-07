@@ -621,7 +621,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Check( studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft.Contains( "Native editor draft" ) );
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "OCR error" ) );
-            studio.Session.Project.After.Resources[ "test.css" ] = [ .. System.Text.Encoding.UTF8.GetBytes( "p { font-weight: bold; }" ) ];
+            studio.Session.Project.After.Resources[ "test.css" ] = [ .. "p { font-weight: bold; }"u8 ];
             studio.State.ActiveSide = BookSide.Revision;
             studio.State.ActivePath = "test.css";
             studio.State.Scope = BookViewScope.CurrentHtml;

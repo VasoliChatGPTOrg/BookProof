@@ -238,7 +238,7 @@ internal sealed partial class CoreSuite
                 try
                 {
                     var pdf = Path.Combine( folder, "book.pdf" );
-                    ImmutableArray<byte> bytes = [ .. Encoding.ASCII.GetBytes( "%PDF-1.7 test" ) ];
+                    ImmutableArray<byte> bytes = [ .. "%PDF-1.7 test"u8 ];
                     await PrintOutputFiles.WritePdfAsync( bytes, pdf, [ null ] );
                     Check( ( await File.ReadAllBytesAsync( pdf ) ).SequenceEqual( bytes ) && Directory.GetFiles( folder ).Length == 1, "The PDF was not written whole, or a temporary file stayed" );
 

@@ -48,11 +48,11 @@ internal sealed class BookThemesDialog : StudioDialog
             Classes = { "studio-dialog-form" },
             Children =
             {
-                StudioControls.Text( UiText.AvailableBookThemes ), _themes, _summary,
-                StudioControls.Text( UiText.BookThemeName ), _name, _save, _delete, _preview
+                Text( UiText.AvailableBookThemes ), _themes, _summary,
+                Text( UiText.BookThemeName ), _name, _save, _delete, _preview
             }
         };
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.BookThemesExplanation ) ], _apply, fields );
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.BookThemesExplanation ) ], _apply, fields );
         _themes.SelectionChanged += ( _, _ ) => Refresh();
         _name.WhenTextChanges( () => _save.IsEnabled = !string.IsNullOrWhiteSpace( _name.Text ) );
         Refresh();

@@ -459,7 +459,7 @@ internal sealed partial class GuiSuite
             var book = Sample( "revision.epub" );
             book.Resources[ "cover.png" ] = [ 0xff, 0x89, 0 ];
             book.Resources[ "body.woff2" ] = [ 0xff, 0x80 ];
-            book.Resources[ "reader.css" ] = [ .. System.Text.Encoding.UTF8.GetBytes( "p { color: blue; }" ) ];
+            book.Resources[ "reader.css" ] = [ .. "p { color: blue; }"u8 ];
             var studio = OpenStudio();
             Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
             Pump( studio.LoadBookAsync( BookSide.Original, Task.Run( () => Book.LoadBytesAsync( "baseline.epub", book.ExportBytesAsync().GetAwaiter().GetResult() ) ).GetAwaiter().GetResult() ) );

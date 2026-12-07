@@ -240,7 +240,7 @@ public sealed partial class StudioWindow
                 sourceLocation = SourceLocation( buffer, start );
             }
         }
-        return new ReadingPosition( sourceLocation, ( offset % height ) / height );
+        return new ReadingPosition( sourceLocation, offset % height / height );
     }
 
     private ReadingPosition? LastRendererReading( BookSide side, EditorView renderer )

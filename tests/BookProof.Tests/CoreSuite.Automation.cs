@@ -102,7 +102,7 @@ internal sealed partial class CoreSuite
                 {
                     Scope = [ "missing.xhtml" ]
                 } ) );
-                Check( ( await TransformRefusal( () => session.ApplyAutomationAsync( refused ) ) ) == refused.Refusal && refused.Refusal is not null
+                Check( await TransformRefusal( () => session.ApplyAutomationAsync( refused ) ) == refused.Refusal && refused.Refusal is not null
                     && SameResources( before.Revision, session.Project.After!.Resources.Snapshot() ),
                     "A plan with a refused stage was partly applied" );
             } );

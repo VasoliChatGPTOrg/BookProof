@@ -98,7 +98,7 @@ internal sealed partial class GuiSuite
                 Check( current.Text == buffer.Draft && retired.Text == retainedText );
                 var version = studio.Session.ChangeVersion;
                 retired.Text = "<html>stale event</html>";
-                Check( buffer.Draft == draft + "<!-- current -->" && studio.Session.ChangeVersion == version && current.Text == buffer.Draft && ( buffer.Error is not null ) == invalid );
+                Check( buffer.Draft == draft + "<!-- current -->" && studio.Session.ChangeVersion == version && current.Text == buffer.Draft && buffer.Error is not null == invalid );
                 Execute( studio, "view-code" );
             }
             Check( Preserved( studio.Session.Project.Before!, originalBytes ) );

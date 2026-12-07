@@ -15,12 +15,12 @@ internal sealed class LanguageInventoryDialog : StudioDialog
         {
             ItemsSource = languages
         };
-        StudioControls.Describe( choose, UiText.Language );
+        Describe( choose, UiText.Language );
         var locations = new ListBox
         {
             Classes = { "studio-style-usage-uses" }
         };
-        StudioControls.Describe( locations, UiText.StyleUsageLocations );
+        Describe( locations, UiText.StyleUsageLocations );
         var go = PrimaryButton( UiText.StyleUsageGoTo, () => ( locations.SelectedItem as ViewChoice<ContentLanguageUse> )?.Value );
         var meta = UiText.Format( UiText.LanguageInventoryPackage, metadata.Count == 0 ? UiText.NotSpecified : string.Join( ", ", metadata ) );
         var summary = uses.Select( use => use.Language ).Where( language => !string.IsNullOrWhiteSpace( language ) ).Distinct( StringComparer.OrdinalIgnoreCase ).Count() > 1
@@ -28,11 +28,11 @@ internal sealed class LanguageInventoryDialog : StudioDialog
         var fields = new StackPanel
         {
             Classes = { "studio-dialog-form" },
-            Children = { StudioControls.WrappedText( meta ), StudioControls.WrappedText( summary ) }
+            Children = { WrappedText( meta ), WrappedText( summary ) }
         };
         if ( excluded > 0 )
         {
-            fields.Children.Add( StudioControls.WrappedText( UiText.Format( UiText.LanguageInventoryExcluded, excluded ) ) );
+            fields.Children.Add( WrappedText( UiText.Format( UiText.LanguageInventoryExcluded, excluded ) ) );
         }
         fields.Children.Add( choose );
         fields.Children.Add( locations );

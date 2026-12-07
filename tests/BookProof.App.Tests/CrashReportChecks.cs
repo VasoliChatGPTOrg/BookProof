@@ -138,7 +138,7 @@ internal static class CrashReportChecks
             throw new CheckFailedException( "Background thread hook did not record the failure." );
         }
 
-        if ( scenario == "task" ? ( process.ExitCode != 0 || !report.Contains( "Process terminating: False" ) ) : process.ExitCode == 0 )
+        if ( scenario == "task" ? process.ExitCode != 0 || !report.Contains( "Process terminating: False" ) : process.ExitCode == 0 )
         {
             throw new CheckFailedException( "Unexpected crash probe exit state: " + scenario + " " + process.ExitCode );
         }

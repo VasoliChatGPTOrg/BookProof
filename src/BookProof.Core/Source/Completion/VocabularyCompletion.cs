@@ -12,7 +12,7 @@ internal static partial class VocabularyCompletion
 {
     private const string TypeAttribute = "type";
 
-    [ GeneratedRegex( @"<(?:[\p{L}_][\p{L}\p{N}_.\-]*:)?item\s[^<>]*?\bid\s*=\s*(?:""(?<id>[^""]*)""|'(?<id>[^']*)')", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: SourceCompletion.MatchTimeoutMilliseconds ) ]
+    [ GeneratedRegex( @"<(?:[\p{L}_][\p{L}\p{N}_.\-]*:)?item\s[^<>]*?\bid\s*=\s*(?:""(?<id>[^""]*)""|'(?<id>[^']*)')", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: MatchTimeoutMilliseconds ) ]
     private static partial Regex ManifestItemId();
 
 

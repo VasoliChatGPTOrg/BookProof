@@ -14,6 +14,6 @@ internal sealed class IndexEntryDialog : StudioDialog
         var detail = target.ExistingEntry
             ? UiText.Format( UiText.IndexEntryExisting, target.IndexPath, target.Locators )
             : UiText.Format( UiText.IndexEntryNew, target.IndexPath );
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( detail ) ], add, term );
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( detail ) ], add, term );
     }
 }

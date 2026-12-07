@@ -55,7 +55,7 @@ internal sealed class SourceLineDialog : StudioDialog
             MaxLines = 1
         };
         Describe( file, path );
-        Content = ScrollingForm( [ file ], go, FormFields( StudioControls.Text( UiText.Line ), line, StudioControls.Text( UiText.Column ), column ) );
+        Content = ScrollingForm( [ file ], go, FormFields( Text( UiText.Line ), line, Text( UiText.Column ), column ) );
         Opened += ( _, _ ) => line.Focus();
     }
 }

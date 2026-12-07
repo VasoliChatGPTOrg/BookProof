@@ -28,7 +28,7 @@ internal sealed class SourceFormatOptionsDialog : StudioDialog
             Content = UiText.SourceFormattingReflow,
             IsChecked = current.Reflow
         };
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.SourceFormattingHelp ) ],
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.SourceFormattingHelp ) ],
             PrimaryButton( UiText.Preview,
                 () => new SourceLineFormat( ( int ) ( width.Value ?? current.Width ),
                     ( int ) ( indentation.Value ?? current.Indentation ), tabs.IsChecked == true, reflow.IsChecked == true ).Normalize() ),
@@ -37,7 +37,7 @@ internal sealed class SourceFormatOptionsDialog : StudioDialog
                 Classes = { "studio-dialog-form" },
                 Children =
                 {
-                    StudioControls.Text( UiText.SourceFormattingWidth ), width, StudioControls.Text( UiText.IndentationSizeInColumns ), indentation, tabs, reflow
+                    Text( UiText.SourceFormattingWidth ), width, Text( UiText.IndentationSizeInColumns ), indentation, tabs, reflow
                 }
             } );
     }

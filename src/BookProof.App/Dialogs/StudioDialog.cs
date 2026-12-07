@@ -131,7 +131,7 @@ internal class StudioDialog : Window
             Classes = { "studio-dialog-panel" }
         };
         top.Children.AddRange( heading );
-        var actions = StudioControls.Row( buttons );
+        var actions = Row( buttons );
         actions.Classes.Add( "studio-dialog-actions" );
         actions.Classes.Add( "studio-dialog-shell-actions" );
         var shell = new DockPanel
@@ -165,7 +165,7 @@ internal class StudioDialog : Window
     protected ListBox WrappedList( string name, string label ) => Register( name,
         new ListBox
         {
-            ItemTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<object?>( ( option, _ ) => StudioControls.WrappedText( option?.ToString() ?? "" ) ),
+            ItemTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<object?>( ( option, _ ) => WrappedText( option?.ToString() ?? "" ) ),
             [ ScrollViewer.HorizontalScrollBarVisibilityProperty ] = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled
         },
         label );
@@ -184,7 +184,7 @@ internal class StudioDialog : Window
         };
         for ( var column = 0; column < panes.Length; column ++ )
         {
-            Place( grid, StudioControls.Text( panes[ column ].Heading, "strong" ), column );
+            Place( grid, Text( panes[ column ].Heading, "strong" ), column );
             Place( grid, panes[ column ].Pane, column, 1 );
         }
 
@@ -231,7 +231,7 @@ internal class StudioDialog : Window
 
         Control Label( string text, Control field )
         {
-            StudioControls.NameField( field, text );
+            NameField( field, text );
             return new StackPanel
             {
                 Classes = { "studio-dialog-pair-field" },

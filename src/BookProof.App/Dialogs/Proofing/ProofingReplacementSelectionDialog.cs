@@ -18,7 +18,7 @@ internal sealed class ProofingReplacementSelectionDialog : StudioDialog
         list.SelectionChanged += ( _, _ ) => apply.IsEnabled = list.SelectedItems?.Count > 0;
         list.SelectAll();
         apply.IsEnabled = choices.Length > 0;
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( scope ),
-            StudioControls.Text( UiText.Format( UiText.TypographyProposedCount, choices.Length ) ) ], apply, list );
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( scope ),
+            Text( UiText.Format( UiText.TypographyProposedCount, choices.Length ) ) ], apply, list );
     }
 }

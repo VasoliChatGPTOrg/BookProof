@@ -24,16 +24,16 @@ internal sealed class MetadataDialog : StudioDialog
         };
         foreach ( var ( entry, field ) in _others )
         {
-            others.Children.Add( StudioControls.Labeled( entry.Name, field ?? ( Control ) WrappedText( UiText.Format( UiText.MetadataKeptUnchanged, entry.Value ) ) ) );
+            others.Children.Add( Labeled( entry.Name, field ?? ( Control ) WrappedText( UiText.Format( UiText.MetadataKeptUnchanged, entry.Value ) ) ) );
         }
 
         Content = ScrollingForm( [
             DialogTitle( Title ),
             WrappedText( UiText.MetadataExplanation ),
-            StudioControls.Labeled( UiText.MetadataTitle, _title ),
+            Labeled( UiText.MetadataTitle, _title ),
             Pair( UiText.MetadataAuthor, _creator, UiText.MetadataLanguage, _language ),
-            StudioControls.Labeled( UiText.MetadataIdentifier, _identifier ),
-            StudioControls.Text( UiText.OtherMetadata, "muted" ) ],
+            Labeled( UiText.MetadataIdentifier, _identifier ),
+            Text( UiText.OtherMetadata, "muted" ) ],
             PrimaryButton( UiText.ApplyMetadata, () => Candidate() ),
             others );
     }

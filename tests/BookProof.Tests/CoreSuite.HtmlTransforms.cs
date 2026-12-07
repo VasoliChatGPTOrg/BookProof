@@ -170,14 +170,14 @@ internal sealed partial class CoreSuite
                     Scope = [ "a.xhtml" ]
                 };
                 var resources = ImmutableDictionary<string, ImmutableArray<byte>>.Empty.Add( "toc.ncx",
-                    [ .. Encoding.UTF8.GetBytes( "<ncx xmlns='http://www.daisy.org/z3986/2005/ncx/'><navMap><navPoint id='n1'><content src='a.xhtml#n'/></navPoint></navMap></ncx>" ) ] );
+                    [ .. "<ncx xmlns='http://www.daisy.org/z3986/2005/ncx/'><navMap><navPoint id='n1'><content src='a.xhtml#n'/></navPoint></navMap></ncx>"u8 ] );
                 var staged = AutomationPipeline.Preview( new( [ stage ] ), book, resources );
                 Check( staged.Files is [ { Path: "a.xhtml" } file ] && BodyOf( file.After ).Trim() == "<p id='t'>x</p><p id='n'>y</p><p>z</p>", "A scoped stage took away an id that a document outside its scope or the NCX points to" );
 
                 // The session reads the NCX of the Revision itself and leaves it byte-identical.
                 var revision = await SpineBook( "navigation.epub", [ ( "a.xhtml", HtmlChapter( "<p id='t'>x</p><p id='f'>z</p>" ) ) ],
                     ( "nav.xhtml", HtmlChapter( "<nav xmlns:epub='http://www.idpf.org/2007/ops' epub:type='toc'><ol><li><a href='a.xhtml'>A</a></li></ol></nav>" ), "nav" ) );
-                ImmutableArray<byte> toc = [ .. Encoding.UTF8.GetBytes( "<ncx xmlns='http://www.daisy.org/z3986/2005/ncx/'><navMap><navPoint id='n1'><content src='a.xhtml#t'/></navPoint></navMap></ncx>" ) ];
+                ImmutableArray<byte> toc = [ .. "<ncx xmlns='http://www.daisy.org/z3986/2005/ncx/'><navMap><navPoint id='n1'><content src='a.xhtml#t'/></navPoint></navMap></ncx>"u8 ];
                 revision.Resources[ "toc.ncx" ] = toc;
                 var session = new EditingSession( new ReviewProject
                 {

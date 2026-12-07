@@ -48,7 +48,7 @@ internal sealed partial class CoreSuite
                         PrintRibbonAction.Unavailable => command.Prerequisite != PrintRibbonPrerequisite.None && command.Key is null && command.Category is null,
                         _ => command.Key is null || setting is not null
                     };
-                    if ( !bound || ( command.Prerequisite != PrintRibbonPrerequisite.None ) != ( command.Action == PrintRibbonAction.Unavailable )
+                    if ( !bound || command.Prerequisite != PrintRibbonPrerequisite.None != ( command.Action == PrintRibbonAction.Unavailable )
                                 || ( sizes.Contains( PrintRibbonSize.Field ) && command.Action != PrintRibbonAction.Edit ) )
                     {
                         faults.Add( command.Id + " is not bound as its action requires" );

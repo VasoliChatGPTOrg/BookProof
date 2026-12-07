@@ -18,8 +18,8 @@ internal sealed class ClipboardTableDialog : StudioDialog
         var insert = Register( "ClipboardTableInsert", PrimaryButton( UiText.InsertClipboardTable, () => header.IsChecked == true ) );
         var first = string.Join( " | ", table.Rows[ 0 ].Take( PreviewCells ) );
         Content = ScrollingForm( [ DialogTitle( Title ),
-            Register( "ClipboardTableSize", StudioControls.WrappedText( UiText.Format( UiText.ClipboardTableSize, table.Rows.Length, table.Columns ) ) ),
-            StudioControls.WrappedText( UiText.Format( UiText.ClipboardTableFirstRow, first ) ) ],
+            Register( "ClipboardTableSize", WrappedText( UiText.Format( UiText.ClipboardTableSize, table.Rows.Length, table.Columns ) ) ),
+            WrappedText( UiText.Format( UiText.ClipboardTableFirstRow, first ) ) ],
             insert,
             header );
     }

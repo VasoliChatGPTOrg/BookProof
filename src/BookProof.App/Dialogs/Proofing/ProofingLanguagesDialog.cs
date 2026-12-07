@@ -16,7 +16,7 @@ internal sealed class ProofingLanguagesDialog : StudioDialog
         {
             ItemsSource = rows
         };
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.ProofingLanguagesHelp ) ],
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.ProofingLanguagesHelp ) ],
             PrimaryButton( UiText.Apply, () => rows.Where( row => row.IsChecked != true ).Select( row => ( string ) row.Tag! ).ToArray() ),
             fields );
     }

@@ -11,7 +11,7 @@ internal sealed class FootnoteNumberingDialog : StudioDialog
         Title = UiText.RibbonRenumberFootnotes;
         Classes.Add( "studio-footnote-numbering-dialog" );
         var excluded = new HashSet<string>( StringComparer.Ordinal );
-        var summary = Register( "FootnoteNumberingSummary", StudioControls.WrappedText( string.Empty ) );
+        var summary = Register( "FootnoteNumberingSummary", WrappedText( string.Empty ) );
         var apply = PrimaryButton( UiText.RenumberFootnotesAction, () => excluded.ToImmutableHashSet( StringComparer.Ordinal ) );
         Register( "FootnoteNumberingApply", apply );
         var current = preview( excluded );
@@ -45,7 +45,7 @@ internal sealed class FootnoteNumberingDialog : StudioDialog
             Classes = { "studio-dialog-form" }
         };
         fields.Children.AddRange( rows );
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.FootnoteNumberingHelp ), summary ], apply, fields );
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.FootnoteNumberingHelp ), summary ], apply, fields );
         return;
 
         void Refresh()

@@ -70,7 +70,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
         {
             IsReadOnly = true,
             AcceptsReturn = true,
-            FontFamily = StudioControls.Mono,
+            FontFamily = Mono,
             Classes = { "studio-design-role-css" }
         }, UiText.GeneratedCSS );
         _error = Register( "DesignError", new TextBlock
@@ -91,7 +91,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
             Classes = { "studio-dialog-form" },
             Children =
             {
-                StudioControls.Text( UiText.BookThemeName ), _name, StudioControls.WrappedText( UiText.DesignRolesHelp ), editor, _error, _preview, StudioControls.Text( UiText.GeneratedCSS ), _css
+                Text( UiText.BookThemeName ), _name, WrappedText( UiText.DesignRolesHelp ), editor, _error, _preview, Text( UiText.GeneratedCSS ), _css
             }
         };
         Content = ScrollingForm( [ DialogTitle( Title ) ], _save, fields );
@@ -140,7 +140,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
                 Update();
             };
             _fields[ property ] = field;
-            _form.Children.Add( StudioControls.Labeled( label(), field ) );
+            _form.Children.Add( Labeled( label(), field ) );
         }
     }
 
@@ -248,7 +248,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
         {
             var style = theme.Styles.FirstOrDefault( style => style.Tag == tag ) ?? body;
             var properties = style.Properties;
-            var line = StudioControls.Text( text );
+            var line = Text( text );
             line.FontFamily = StylePresentation.Font( properties.GetValueOrDefault( CssProperties.FontFamily ) );
             line.FontSize = StylePresentation.Length( properties.GetValueOrDefault( CssProperties.FontSize ), 14 );
             line.FontWeight = StylePresentation.Weight( properties.GetValueOrDefault( CssProperties.FontWeight ) );

@@ -11,18 +11,18 @@ internal sealed class AnchorDialog : StudioDialog
         Classes.Add( "studio-rename-style-dialog" );
         SizeToContent = SizeToContent.Height;
         var name = TextField( "AnchorId", suggested, UiText.AnchorId );
-        var status = Register( "AnchorStatus", StudioControls.WrappedText( "" ) );
+        var status = Register( "AnchorStatus", WrappedText( "" ) );
         var insert = PrimaryButton( UiText.InsertAnchorAction, () => name.Text?.Trim() );
         Register( "AnchorInsert", insert );
 
         name.TextChanged += ( _, _ ) => Update();
         Update();
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.Format( UiText.AnchorHelp, path ) ) ],
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.Format( UiText.AnchorHelp, path ) ) ],
             insert,
             new StackPanel
             {
                 Classes = { "studio-dialog-form" },
-                Children = { StudioControls.Text( UiText.AnchorId ), name, status }
+                Children = { Text( UiText.AnchorId ), name, status }
             } );
         return;
 

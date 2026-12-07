@@ -47,7 +47,7 @@ public static partial class Inspector
 
         private void Issue( InspectionRule rule, string message, string location, string severity = WarningSeverity, InspectionSource? source = null, InspectionMessage? caption = null )
         {
-            var row = InspectionRow.ForRule( IssueCategory, rule, message, location, severity ) with
+            var row = ForRule( IssueCategory, rule, message, location, severity ) with
             {
                 Source = source ?? _issueSource ?? ( _issueDocument is not null && _issueElement is not null ? _sourceIndex.Element( _issueDocument, _issueElement ) : null ),
                 LocalizedValue = caption?.Localized()

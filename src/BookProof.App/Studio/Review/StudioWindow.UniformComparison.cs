@@ -41,7 +41,7 @@ public sealed partial class StudioWindow
             var panes = TextComparisonSides
                 .Select( side => ( Side: side, Scroll: Views[ side ].DesignScroll ) )
                 .Where( pane => pane.Scroll is { Viewport.Width: > 0, Content: DocumentFlowPanel { ComparisonAlignment: not null } } &&
-                    TopLevel.GetTopLevel( pane.Scroll ) is not null )
+                    GetTopLevel( pane.Scroll ) is not null )
                 .ToArray();
             if ( panes.Length == 0 )
                 return;

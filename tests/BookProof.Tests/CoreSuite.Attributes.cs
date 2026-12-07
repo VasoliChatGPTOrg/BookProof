@@ -198,7 +198,7 @@ internal sealed partial class CoreSuite
                 var after = await ContentsBook( ContentsNavigation );
                 await before.ReplaceDocumentSourceAsync( "b.xhtml", chapter );
                 await after.ReplaceDocumentSourceAsync( "b.xhtml", chapter.Replace( "<p>Two</p>", "<p>Two!</p>\n<p>Extra</p>", StringComparison.Ordinal ) );
-                after.Resources[ "style.css" ] = [ .. Encoding.UTF8.GetBytes( "p { margin: 0 }" ) ];
+                after.Resources[ "style.css" ] = [ .. "p { margin: 0 }"u8 ];
                 var files = SourceComparison.Compare( before, after );
                 CheckComparedFiles( files, [ ( "b.xhtml", "b.xhtml" ), ( null, "style.css" ) ], "Only the changed chapter and the added stylesheet should be listed: " );
                 Check( files[ 0 ].Lines.Select( line => ( line.Kind, line.BeforeLine, line.AfterLine ) ).SequenceEqual( new ( SourceLineKind, int?, int? )[]

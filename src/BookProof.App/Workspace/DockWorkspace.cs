@@ -359,7 +359,7 @@ public sealed partial class DockWorkspace
             if ( start is not { } p )
                 return;
             var current = e.GetPosition( _grid );
-            moved |= StudioControls.ExceedsDragThreshold( p, current );
+            moved |= ExceedsDragThreshold( p, current );
             if ( moved )
             {
                 _grid.Opacity = DraggingOpacity;

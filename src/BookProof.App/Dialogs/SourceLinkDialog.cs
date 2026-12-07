@@ -42,7 +42,7 @@ internal sealed class SourceLinkDialog : StudioDialog
         remove.Click += ( _, _ ) => Close( new LinkEdit( "", Remove: true ) );
         Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( request.CanSet ? UiText.LinkEditingHelp : UiText.ProfileDisallowsLinksHelp ) ],
             apply,
-            FormFields( StudioControls.Text( UiText.LinkReference ), href, targets ),
+            FormFields( Text( UiText.LinkReference ), href, targets ),
             remove );
         Opened += ( _, _ ) => href.Focus();
     }

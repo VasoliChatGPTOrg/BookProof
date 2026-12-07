@@ -102,7 +102,7 @@ internal sealed partial class GuiSuite
                 var a = Block( BookSide.Original, id );
                 var b = Block( BookSide.Revision, id );
                 return left.IsComparisonAnchor( a ) && right.IsComparisonAnchor( b ) &&
-                    Math.Abs( ( a.TranslatePoint( default, left )!.Value.Y ) - b.TranslatePoint( default, right )!.Value.Y ) < 1.1;
+                    Math.Abs( a.TranslatePoint( default, left )!.Value.Y - b.TranslatePoint( default, right )!.Value.Y ) < 1.1;
             } );
         }
     }

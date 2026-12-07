@@ -31,9 +31,9 @@ internal sealed class SourcePageDialog : StudioDialog
         };
         var origin = request.Set.Origin == SourcePageOrigin.PageList ? UiText.SourcePagesFromPageList : UiText.SourcePagesFromMarkers;
         var note = request.Set.Unresolved > 0 ? UiText.Format( UiText.TwoPartDetail, origin, UiText.Format( UiText.SourcePagesUnresolved, request.Set.Unresolved ) ) : origin;
-        Content = ScrollingForm( [ DialogTitle( Title ), Register( "SourcePageNote", StudioControls.WrappedText( note ) ) ],
+        Content = ScrollingForm( [ DialogTitle( Title ), Register( "SourcePageNote", WrappedText( note ) ) ],
             go,
-            FormFields( StudioControls.Text( UiText.SourcePageLabel ), label, list ) );
+            FormFields( Text( UiText.SourcePageLabel ), label, list ) );
         ShowMatchingPages();
         Opened += ( _, _ ) => label.Focus();
         return;

@@ -12,12 +12,12 @@ internal sealed class BookDesignImportDialog : StudioDialog
         List<Control> lines =
         [
             DialogTitle( Title ),
-            StudioControls.WrappedText( UiText.Format( UiText.BookDesignImportSummary, import.Design.Name, import.Design.Styles.Length ) ),
-            StudioControls.WrappedText( import.Palette is { } palette ? UiText.Format( UiText.BookDesignImportPalette, palette.Name ) : UiText.BookDesignImportNoPalette )
+            WrappedText( UiText.Format( UiText.BookDesignImportSummary, import.Design.Name, import.Design.Styles.Length ) ),
+            WrappedText( import.Palette is { } palette ? UiText.Format( UiText.BookDesignImportPalette, palette.Name ) : UiText.BookDesignImportNoPalette )
         ];
         if ( import.CollidedName is { } collided )
         {
-            lines.Add( Register( "BookDesignImportCollision", StudioControls.WrappedText( UiText.Format( UiText.BookDesignImportCollision, collided, import.Design.Name ) ) ) );
+            lines.Add( Register( "BookDesignImportCollision", WrappedText( UiText.Format( UiText.BookDesignImportCollision, collided, import.Design.Name ) ) ) );
         }
 
         Content = ScrollingForm( lines, confirm, new StackPanel() );

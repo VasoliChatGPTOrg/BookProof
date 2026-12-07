@@ -25,7 +25,7 @@ internal sealed class PdfRegionDialog : StudioDialog
             };
             Register( "Region" + key, field, UiText.Format( UiText.RegionPercentOfImage, label ) );
             fields[ key ] = field;
-            form.Children.Add( StudioControls.Row( new TextBlock
+            form.Children.Add( Row( new TextBlock
             {
                 Text = UiText.Format( UiText.RegionPercentLabel, label ),
                 Classes = { "studio-pdf-region-label" }

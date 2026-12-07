@@ -7,7 +7,7 @@ internal sealed partial class CoreSuite
     {
         var book = await ChapterBook( [
             ( "a.xhtml", body ?? "<p id='one' class='bp-body'>Alpha <strong id='meaning'>word</strong> tail.</p><p id='two' class='bp-body'>Other paragraph.</p>" ),
-            ( "b.xhtml", "<p id='three' class='bp-body'>Other file.</p>" ), .. ( additional ?? [] ) ] );
+            ( "b.xhtml", "<p id='three' class='bp-body'>Other file.</p>" ), .. additional ?? [] ] );
         if ( css.Length > 0 )
         {
             await book.ReplaceDocumentSourceAsync( "a.xhtml", book.GetDocumentSource( "a.xhtml" ).Replace( "</head>", "<style>" + css + "</style></head>", StringComparison.Ordinal ) );

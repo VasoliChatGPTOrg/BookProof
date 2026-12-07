@@ -16,12 +16,12 @@ internal abstract class RenameDialog : StudioDialog
         Register( controls.Confirm, rename );
         name.TextChanged += ( _, _ ) => Update();
         Update();
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( help ) ],
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( help ) ],
             rename,
             new StackPanel
             {
                 Classes = { "studio-dialog-form" },
-                Children = { StudioControls.Text( label ), name }
+                Children = { Text( label ), name }
             } );
         return;
         void Update() => rename.IsEnabled = !string.IsNullOrWhiteSpace( name.Text ) && name.Text.Trim() != current;

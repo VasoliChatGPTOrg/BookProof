@@ -65,7 +65,7 @@ internal abstract class CitationDialog : StudioDialog
         suppress.IsCheckedChanged += ( _, _ ) => Store();
         library.SelectionChanged += ( _, _ ) => Update();
         ShowCitedItems( 0 );
-        return [ cited, StudioControls.Row( [ up, down, remove ] ), StudioControls.Row( [ library, add ] ), locatorType, locatorValue, prefix, suffix, suppress ];
+        return [ cited, Row( [ up, down, remove ] ), Row( [ library, add ] ), locatorType, locatorValue, prefix, suffix, suppress ];
 
         void ShowCitedItems( int selected )
         {

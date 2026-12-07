@@ -63,7 +63,7 @@ public sealed partial class StudioWindow
         using ( _restoringPdf.Enter() )
         {
             await RenderLivePdfAsync();
-            if ( !_pdfRetired && ( bytes == Session.Project.PdfContent ) )
+            if ( !_pdfRetired && bytes == Session.Project.PdfContent )
             {
                 await RefreshLiveAsync( false );
             }

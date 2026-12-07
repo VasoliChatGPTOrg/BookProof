@@ -25,11 +25,11 @@ internal sealed class PageListDialog : StudioDialog
         _entries = [ .. request.Entries ];
         Title = UiText.RibbonPageList;
         Classes.Add( "studio-page-list-dialog" );
-        _summary = Register( "PageListSummary", StudioControls.WrappedText( string.Empty ) );
+        _summary = Register( "PageListSummary", WrappedText( string.Empty ) );
         _apply = Register( "PageListApply", PrimaryButton( UiText.ApplyPageList, () => _entries.ToImmutableArray() ) );
         var build = ActionButton( "PageListBuild", UiText.BuildPageListFromMarkers, () => Replace( _request.Markers ) );
         var add = ActionButton( "PageListAdd", UiText.AddPageListEntry, () => Replace( [ .. _entries, new PageListEntry( "", "" ) ] ) );
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.PageListHelp ), StudioControls.Row( build, add ), _summary ], _apply, _rows );
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.PageListHelp ), Row( build, add ), _summary ], _apply, _rows );
         Rebuild();
     }
 
@@ -68,10 +68,10 @@ internal sealed class PageListDialog : StudioDialog
                 _entries.RemoveAt( position );
                 Rebuild();
             } );
-            _rows.Children.Add( StudioControls.Row( label, target, remove ) );
+            _rows.Children.Add( Row( label, target, remove ) );
             if ( rows[ index ].Problem is { } problem )
             {
-                _rows.Children.Add( Register( "PageListProblem-" + index, StudioControls.WrappedText( problem ) ) );
+                _rows.Children.Add( Register( "PageListProblem-" + index, WrappedText( problem ) ) );
             }
         }
 

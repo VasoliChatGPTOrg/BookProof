@@ -31,7 +31,7 @@ internal sealed partial class GuiSuite
         var version = studio.Session.ChangeVersion;
         var dirty = studio.Session.Dirty;
         Show();
-        Check( offered is { } first && first.CanExport == ( studio.CommandUnavailable( "export" ) is null )
+        Check( offered is { } first && first.CanExport == studio.CommandUnavailable( "export" ) is null
             && first[ PublicationCheckKind.Title ] is { Level: PublicationCheckLevel.Ready, Value: "A small editorial test" } && first[ PublicationCheckKind.Language ].Value == "en"
             && first[ PublicationCheckKind.Identifier ].Value == "urn:bookproof:sample" && first[ PublicationCheckKind.Creator ] is { Level: PublicationCheckLevel.Attention, Finding: PublicationFinding.Missing }
             && first[ PublicationCheckKind.Drafts ].Finding == PublicationFinding.NoDrafts,

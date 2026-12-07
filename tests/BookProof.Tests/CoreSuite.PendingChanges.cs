@@ -31,7 +31,7 @@ internal sealed partial class CoreSuite
             {
                 var session = await SourceSession();
                 session.SetBook( BookSide.Original, await Sample( "original.html" ) );
-                session.Project.After!.Resources[ "state.css" ] = [ .. Encoding.UTF8.GetBytes( "p { color: black }" ) ];
+                session.Project.After!.Resources[ "state.css" ] = [ .. "p { color: black }"u8 ];
                 var first = session.Open( BookSide.Revision, "book.xhtml" );
                 var css = session.Open( BookSide.Revision, "state.css" );
                 var original = session.Open( BookSide.Original, session.Project.Before!.Documents[ 0 ].Path );

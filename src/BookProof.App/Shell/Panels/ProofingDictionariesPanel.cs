@@ -29,8 +29,8 @@ internal sealed class ProofingDictionariesPanel
             {
                 MaxHeight = StudioLayout.Number( "TypographyDialog.RulesHeight" )
             } );
-            StudioControls.Describe( list, label );
-            return new( StudioControls.Text( label ), list, label );
+            Describe( list, label );
+            return new( Text( label ), list, label );
         }
     }
 

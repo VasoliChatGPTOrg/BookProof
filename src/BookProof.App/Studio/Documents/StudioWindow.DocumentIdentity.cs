@@ -246,7 +246,7 @@ public sealed partial class StudioWindow
     private static FuncDataTemplate<string?> TreeChromeHeader( TreeView tree, int depth ) => new FuncDataTemplate<string?>( ( value, _ ) =>
     {
         var label = ChromeText( value ?? "" );
-        label.Bind( TextBlock.MaxWidthProperty,
+        label.Bind( MaxWidthProperty,
             new Binding( "Bounds.Width" )
             {
                 Source = tree,

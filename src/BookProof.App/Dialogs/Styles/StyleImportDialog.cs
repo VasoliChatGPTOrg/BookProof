@@ -22,11 +22,11 @@ internal sealed class StyleImportDialog : StudioDialog
         };
         foreach ( var ( entry, choice ) in entries.Zip( choices ) )
         {
-            rows.Children.Add( StudioControls.WrappedText( Describe( entry ) ) );
+            rows.Children.Add( WrappedText( Describe( entry ) ) );
             rows.Children.Add( choice );
         }
 
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.StyleImportHelp ) ], import, rows );
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.StyleImportHelp ) ], import, rows );
     }
 
     private static string ActionName( StyleImportAction action ) => action switch

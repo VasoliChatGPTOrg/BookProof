@@ -13,7 +13,7 @@ internal sealed class CitationEditDialog : CitationDialog
         List<CitationItem> items = [ .. occurrence.Items ];
         var save = Register( "CitationEditSave", PrimaryButton( UiText.Save, () => items.ToArray() ) );
         var editor = ClusterEditor( "CitationEdit", items, records, () => save.IsEnabled = CompleteCluster( items ) );
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.Format( UiText.CitationLinkSelectedText, occurrence.Anchor.Text, occurrence.Anchor.Path ) ) ],
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.Format( UiText.CitationLinkSelectedText, occurrence.Anchor.Text, occurrence.Anchor.Path ) ) ],
             save,
             FormFields( editor ) );
     }

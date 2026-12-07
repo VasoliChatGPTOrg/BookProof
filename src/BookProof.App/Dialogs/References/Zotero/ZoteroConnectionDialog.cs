@@ -9,8 +9,8 @@ internal sealed class ZoteroConnectionDialog : StudioDialog, IDisposable
     private readonly Func<CancellationToken, Task<ReferenceProviderState>> _check;
     private readonly CancellationTokenSource _closing = new();
     private bool _disposed;
-    private readonly TextBlock _status = StudioControls.WrappedText( UiText.ZoteroStatusChecking );
-    private readonly TextBlock _instructions = StudioControls.WrappedText( "" );
+    private readonly TextBlock _status = WrappedText( UiText.ZoteroStatusChecking );
+    private readonly TextBlock _instructions = WrappedText( "" );
     private readonly Button _connect;
     private readonly Button _again;
 
@@ -30,7 +30,7 @@ internal sealed class ZoteroConnectionDialog : StudioDialog, IDisposable
         _again = ActionButton( "ZoteroCheck", UiText.ZoteroCheckAgain, Check );
         var disconnect = ActionButton( "ZoteroDisconnect", UiText.ZoteroDisconnect, () => Close( false ) );
         disconnect.IsVisible = connected;
-        Content = ChoiceForm( [ DialogTitle( Title ), _status, _instructions, StudioControls.WrappedText( UiText.ZoteroReadOnlyNote ) ], null, _again, disconnect, CancelButton(), _connect );
+        Content = ChoiceForm( [ DialogTitle( Title ), _status, _instructions, WrappedText( UiText.ZoteroReadOnlyNote ) ], null, _again, disconnect, CancelButton(), _connect );
         Opened += ( _, _ ) => Check();
     }
 

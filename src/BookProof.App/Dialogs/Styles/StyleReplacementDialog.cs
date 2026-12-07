@@ -29,7 +29,7 @@ internal sealed class StyleReplacementDialog : StyleCatalogDialog
         {
             Classes = { "studio-style-replacement-matches" }
         }, UiText.StyleReplacementMatches );
-        var status = Register( "StyleReplacementStatus", StudioControls.WrappedText( "" ) );
+        var status = Register( "StyleReplacementStatus", WrappedText( "" ) );
         var replace = PrimaryButton( UiText.StyleReplacementAction, () => _choice );
         Register( "StyleReplacementReplace", replace );
 
@@ -39,15 +39,15 @@ internal sealed class StyleReplacementDialog : StyleCatalogDialog
         }
 
         Refresh();
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.StyleReplacementHelp ) ],
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.StyleReplacementHelp ) ],
             replace,
             new StackPanel
             {
                 Classes = { "studio-dialog-form" },
                 Children =
                 {
-                    StudioControls.Text( UiText.StyleReplacementSource ), source, StudioControls.Text( UiText.StyleReplacementTarget ), target,
-                    StudioControls.Text( UiText.OptimizationScope ), scope, matches, status
+                    Text( UiText.StyleReplacementSource ), source, Text( UiText.StyleReplacementTarget ), target,
+                    Text( UiText.OptimizationScope ), scope, matches, status
                 }
             } );
         return;

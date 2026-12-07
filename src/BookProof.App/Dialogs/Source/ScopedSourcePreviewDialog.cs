@@ -11,15 +11,15 @@ internal sealed class ScopedSourcePreviewDialog : StudioDialog
             ItemsSource = files.Select( file => UiText.Format( UiText.SourceScopeEditsInFile, file.Path, file.Stages.Sum( stage => stage.Changes.Count ) ) ).ToArray(),
             MaxHeight = StudioLayout.Number( "TypographyDialog.RulesHeight" )
         };
-        StudioControls.Describe( affected, UiText.OptimizationAffectedFiles );
+        Describe( affected, UiText.OptimizationAffectedFiles );
         var apply = PrimaryButton( UiText.Apply, () => true );
         apply.IsEnabled = files.Count > 0;
-        var headings = new List<Control> { DialogTitle( title ), StudioControls.WrappedText( scope ) };
+        var headings = new List<Control> { DialogTitle( title ), WrappedText( scope ) };
         if ( report is not null )
         {
-            headings.Add( StudioControls.WrappedText( report ) );
+            headings.Add( WrappedText( report ) );
         }
-        headings.Add( StudioControls.Text( UiText.OptimizationAffectedFiles ) );
+        headings.Add( Text( UiText.OptimizationAffectedFiles ) );
         Content = ScrollingForm( headings, apply, affected );
     }
 }

@@ -13,10 +13,10 @@ internal sealed class ProofingDictionaryImportDialog : StudioDialog
         Classes.Add( "studio-presentation-dialog" );
         var destination = ChoiceField( "DictionaryImportDestination", [ new( ProofingDictionaryScope.Project, UiText.RibbonProjectDictionary ),
             new( ProofingDictionaryScope.Personal, UiText.RibbonPersonalDictionary ) ], ProofingDictionaryScope.Project, UiText.ProofingDictionaryScope );
-        var duplicate = StudioControls.WrappedText( "" );
+        var duplicate = WrappedText( "" );
         var apply = PrimaryButton( UiText.RibbonImport, () => Scope() );
         destination.SelectionChanged += ( _, _ ) => Update();
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.Format( UiText.ProofingDictionaryImportSummary,
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.Format( UiText.ProofingDictionaryImportSummary,
             import.Language, import.Encoding, import.InputCount ) ) ],
             apply,
             new StackPanel

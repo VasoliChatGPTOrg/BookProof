@@ -7,7 +7,7 @@ internal sealed partial class GuiSuite
     {
         var book = await Book.LoadAsync( Path.Combine( _repositoryRoot, "samples/revision.epub" ) );
         AddSpineDocument( book, "second", "second.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Second</title></head><body>\n<h1 id='start'>Second chapter</h1>\n<h2 id='target-heading'>Target</h2>\n<p>Text.</p></body></html>" );
-        book.Resources[ "stray.css" ] = [ .. System.Text.Encoding.UTF8.GetBytes( "p { color: red; }" ) ];
+        book.Resources[ "stray.css" ] = [ .. "p { color: red; }"u8 ];
         return await WithNavigationAsync( book, "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Contents</title></head><body><nav epub:type='toc'><ol>"
                                                 + "<li><a href='book.xhtml'>First chapter</a></li><li><a href='second.xhtml'>Second chapter</a><ol><li><a href='second.xhtml#target-heading'>Target</a></li><li><a href='second.xhtml#lost'>Lost</a></li></ol></li>"
                                                 + "<li><a href='missing.xhtml'>Missing</a></li></ol></nav></body></html>" );

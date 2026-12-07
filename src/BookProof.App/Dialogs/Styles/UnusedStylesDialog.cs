@@ -20,11 +20,11 @@ internal sealed class UnusedStylesDialog : StyleCatalogDialog
         var remove = PrimaryButton( UiText.RemoveUnusedStylesAction, () => new UnusedStyleRemoval( CheckedStyles( _choices ?? [] ), uncertain ) );
         Register( "UnusedStylesRemove", remove );
         _choices = StyleCheckList( unused.Styles, _ => !uncertain, "UnusedStyle-", remove );
-        List<Control> heading = [ DialogTitle( Title ), StudioControls.WrappedText( UiText.UnusedStylesHelp ) ];
+        List<Control> heading = [ DialogTitle( Title ), WrappedText( UiText.UnusedStylesHelp ) ];
         if ( uncertain )
         {
             heading.Add( Register( "UnusedStylesUncertain",
-                StudioControls.WrappedText( UiText.Format( UiText.UnusedStylesUncertain, string.Join( ", ", unused.UncertainResources ) ) ) ) );
+                WrappedText( UiText.Format( UiText.UnusedStylesUncertain, string.Join( ", ", unused.UncertainResources ) ) ) ) );
         }
 
         Content = ScrollingForm( heading, remove, StyleCheckFields( _choices ) );

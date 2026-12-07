@@ -13,12 +13,12 @@ internal sealed class TocLevelDialog : StudioDialog
         DialogOption<int>[] levels = [ .. Enumerable.Range( 1, HtmlGrammar.Headings.Length ).Select( level => new DialogOption<int>( level, UiText.Format( UiText.TocHeadingLevels, level ) ) ) ];
         var level = ChoiceField( "TocDeepestLevel", levels, DefaultDeepestLevel, UiText.TocDeepestLevel );
         var preview = PrimaryButton( UiText.Preview, () => ( ( DialogOption<int> ) level.SelectedItem! ).Value );
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.TocGenerationHelp ) ],
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.TocGenerationHelp ) ],
             preview,
             new StackPanel
             {
                 Classes = { "studio-dialog-form" },
-                Children = { StudioControls.Text( UiText.TocDeepestLevel ), level }
+                Children = { Text( UiText.TocDeepestLevel ), level }
             } );
     }
 }

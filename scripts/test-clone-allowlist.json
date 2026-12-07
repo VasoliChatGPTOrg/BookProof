@@ -1295,11 +1295,6 @@
     "code": ") ; } ) ; await Test ( L , async ( ) => { var book = await Sample ( L ) ; await book . ReplaceDocumentSourceAsync ( L , L ) ; var session = new EditingSession ( new ReviewProject { After = book } ) ; var"
   },
   {
-    "path": "tests/BookProof.Tests/CoreSuite.Files.cs",
-    "tokens": 40,
-    "code": ") ; book . Resources [ L ] = [ .. Encoding . UTF8 . GetBytes ( L ) ] ; book . Resources [ L ] = [ .. Encoding . UTF8 . GetBytes ( L ) ] ;"
-  },
-  {
     "path": "tests/BookProof.Tests/CoreSuite.Fonts.cs",
     "tokens": 44,
     "code": "await Test ( L , async ( ) => { var book = await ContentsBook ( ContentsNavigation ) ; var session = new EditingSession ( new ReviewProject { After = book } ) ; var chapter = book . GetDocumentSource ( L ) ;"
@@ -1553,11 +1548,6 @@
     "path": "tests/BookProof.Tests/CoreSuite.Persistence.cs",
     "tokens": 45,
     "code": "} ) ; await Test ( L , async ( ) => { Encoding . RegisterProvider ( CodePagesEncodingProvider . Instance ) ; foreach ( var encoding in new [ ] { Encoding . GetEncoding ( L ) , Encoding . Unicode } ) { var"
-  },
-  {
-    "path": "tests/BookProof.Tests/CoreSuite.Persistence.cs",
-    "tokens": 40,
-    "code": ") ; book . Resources [ L ] = [ .. Encoding . UTF8 . GetBytes ( L ) ] ; book . Resources [ L ] = [ .. Encoding . UTF8 . GetBytes ( L ) ] ;"
   },
   {
     "path": "tests/BookProof.Tests/CoreSuite.ProfileChanges.cs",

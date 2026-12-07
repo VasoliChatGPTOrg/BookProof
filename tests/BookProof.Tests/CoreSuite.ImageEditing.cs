@@ -182,7 +182,7 @@ internal sealed partial class CoreSuite
                 var first = asset.Bytes[ 0 ];
                 bytes[ 0 ] = 0;
                 Check( asset.Bytes[ 0 ] == first && asset is { Name: "a.png", MediaType: "image/png" } );
-                SourceRejected( () => ImageAsset.Create( "script.svg", Encoding.UTF8.GetBytes( "<svg/>" ) ) );
+                SourceRejected( () => ImageAsset.Create( "script.svg", "<svg/>"u8.ToArray() ) );
                 var session = await SourceSession();
                 var buffer = session.Open( BookSide.Revision, "book.xhtml" );
                 var book = session.Project.After;

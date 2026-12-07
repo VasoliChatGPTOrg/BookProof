@@ -120,7 +120,7 @@ internal sealed class LanguageDialog : StudioDialog
     /// <summary>Common Serbian scripts fill the tag field and switch to an explicit tag.</summary>
     private StackPanel Shortcuts()
     {
-        var shortcuts = StudioControls.Row();
+        var shortcuts = Row();
         foreach ( var ( label, value ) in new[]
         {
             ( UiText.SerbianLatin, SerbianLatinTag ), ( UiText.SerbianCyrillic, SerbianCyrillicTag )

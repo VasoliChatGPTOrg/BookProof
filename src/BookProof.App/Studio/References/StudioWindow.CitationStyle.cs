@@ -36,7 +36,7 @@ public sealed partial class StudioWindow
     /// <summary>The bytes of a CSL file picked from the dialog, within the resource size limit; null when the reader cancels.</summary>
     private async Task<ImmutableArray<byte>?> ReadCitationStyleFileAsync( Window owner, CancellationToken ct )
     {
-        if ( TopLevel.GetTopLevel( owner ) is not { } top
+        if ( GetTopLevel( owner ) is not { } top
             || await Storage.PickAsync( top.StorageProvider, UiText.CitationStyleImport, [ CitationStylePattern ] ) is not { } path )
             return null;
         return await Storage.ReadResourceAsync( path, ct );

@@ -153,7 +153,7 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
     private void AddTableRow( Grid grid, IElement row, int index, int remaining, List<int> takenUntil )
     {
         var column = 0;
-        var cells = row.Children.Where( element => ( element.LocalName is HtmlTags.TableCell or HtmlTags.TableHeader ) && !DesignTextRenderer.IsHidden( element ) );
+        var cells = row.Children.Where( element => element.LocalName is HtmlTags.TableCell or HtmlTags.TableHeader && !DesignTextRenderer.IsHidden( element ) );
         foreach ( var cell in cells )
         {
             var width = Math.Clamp( Integer( cell, MarkupAttributes.Colspan ) ?? 1, 1, TableGeometry.MaximumColumnSpan );

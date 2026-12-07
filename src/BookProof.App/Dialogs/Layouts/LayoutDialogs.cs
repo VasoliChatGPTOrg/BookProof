@@ -17,7 +17,7 @@ internal sealed class LayoutNameDialog : StudioDialog
         Classes.Add( "studio-rename-style-dialog" );
         var name = TextField( "LayoutName", request.Renaming ?? "", UiText.LayoutName );
         name.MaxLength = NamedLayouts.MaximumNameLength;
-        var note = Register( "LayoutNameNote", StudioControls.WrappedText( "" ) );
+        var note = Register( "LayoutNameNote", WrappedText( "" ) );
         var confirm = PrimaryButton( renaming ? UiText.RibbonRename : UiText.Save, () => name.Text?.Trim() );
         Register( "LayoutNameConfirm", confirm );
 
@@ -28,7 +28,7 @@ internal sealed class LayoutNameDialog : StudioDialog
             new StackPanel
             {
                 Classes = { "studio-dialog-form" },
-                Children = { StudioControls.Text( UiText.LayoutName ), name, note }
+                Children = { Text( UiText.LayoutName ), name, note }
             } );
         return;
 
@@ -65,7 +65,7 @@ internal sealed class ManageLayoutsDialog : StudioDialog
         var list = Register( "ManagedLayouts", new ListBox(), UiText.ManageLayoutsTitle );
         var name = TextField( "ManagedLayoutName", "", UiText.LayoutName );
         name.MaxLength = NamedLayouts.MaximumNameLength;
-        var note = Register( "ManagedLayoutNote", StudioControls.WrappedText( "" ) );
+        var note = Register( "ManagedLayoutNote", WrappedText( "" ) );
 
         Button rename, duplicate, delete;
         rename = ActionButton( "ManagedLayoutRename",
@@ -105,7 +105,7 @@ internal sealed class ManageLayoutsDialog : StudioDialog
                 Classes = { "studio-dialog-form" },
                 Children =
                 {
-                    list, StudioControls.Text( UiText.LayoutName ), name, StudioControls.Row( rename, duplicate, delete )
+                    list, Text( UiText.LayoutName ), name, Row( rename, duplicate, delete )
                 }
             } );
         return;

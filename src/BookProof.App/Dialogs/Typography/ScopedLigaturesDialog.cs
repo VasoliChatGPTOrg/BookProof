@@ -16,13 +16,13 @@ internal sealed class ScopedLigaturesDialog : StudioDialog
             MaxHeight = StudioLayout.Number( "TypographyDialog.RulesHeight" ),
             SelectionMode = SelectionMode.Multiple | SelectionMode.Toggle
         };
-        StudioControls.Describe( choices, UiText.ChooseTextOccurrences );
+        Describe( choices, UiText.ChooseTextOccurrences );
         choices.SelectAll();
         var apply = PrimaryButton( UiText.Apply, Selected );
         apply.IsEnabled = findings.Length > 0;
         choices.SelectionChanged += ( _, _ ) => apply.IsEnabled = choices.SelectedItems!.Count > 0;
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( scope ),
-            StudioControls.Text( UiText.Format( UiText.TypographyProposedCount, findings.Length ) ) ], apply, choices );
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( scope ),
+            Text( UiText.Format( UiText.TypographyProposedCount, findings.Length ) ) ], apply, choices );
         return;
 
         SourceFileTransformation[] Selected() => choices.SelectedItems!.OfType<ViewChoice<Occurrence>>()

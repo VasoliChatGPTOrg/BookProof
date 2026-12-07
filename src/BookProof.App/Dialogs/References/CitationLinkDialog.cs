@@ -20,7 +20,7 @@ internal sealed class CitationLinkDialog : CitationDialog
         }, UiText.CitationLinkRecords );
         var ( locatorType, locatorValue ) = LocatorFields( "CitationLink" );
         var link = Register( "CitationLinkApply", PrimaryButton( UiText.LinkCitation, Result ) );
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.Format( UiText.CitationLinkSelectedText, target.Text, target.Path ) ) ],
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.Format( UiText.CitationLinkSelectedText, target.Text, target.Path ) ) ],
             link,
             FormFields( filter, list, locatorType, locatorValue ) );
 

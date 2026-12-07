@@ -56,7 +56,7 @@ internal sealed partial class CoreSuite
                 var session = await NoteSession( "<p><a href='#old-page'>Page</a>word<span id='old-page' role='doc-pagebreak' aria-label='1'></span>end</p>" );
                 var book = session.Project.After!;
                 await book.ReplaceDocumentSourceAsync( "chapters/next.xhtml", NoteSource( "<p><a href='../book.xhtml?x=1&amp;y=2#old-page'>Go</a><a href='https://example.org/book.xhtml#old-page'>External</a></p>" ) );
-                book.Resources[ "navigation.xml" ] = [ .. Encoding.UTF8.GetBytes( "<nav><content src='book.xhtml#old-page'/><a xmlns:xlink='http://www.w3.org/1999/xlink' xlink:href='book.xhtml#old-page'/></nav>" ) ];
+                book.Resources[ "navigation.xml" ] = [ .. "<nav><content src='book.xhtml#old-page'/><a xmlns:xlink='http://www.w3.org/1999/xlink' xlink:href='book.xhtml#old-page'/></nav>"u8 ];
                 var baseline = book.Resources.ToDictionary( entry => entry.Key, entry => entry.Value );
                 var buffer = session.Open( BookSide.Revision, "book.xhtml" );
                 var other = session.Open( BookSide.Revision, "chapters/next.xhtml" );

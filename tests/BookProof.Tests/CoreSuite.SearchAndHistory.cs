@@ -24,7 +24,7 @@ internal sealed partial class CoreSuite
                         {
                             {
                                 "styles/site.css",
-                                [ .. Encoding.UTF8.GetBytes( ".concealed { display: none; }" ) ]
+                                [ .. ".concealed { display: none; }"u8 ]
                             }
                         }
                     }

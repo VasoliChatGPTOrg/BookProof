@@ -61,7 +61,7 @@ public static partial class ComparisonEngine
         {
             AfterIndex = h.AfterIndex + delta
         } ) );
-        return Build( left, right, options, hunks, ( b.Before - a.Before ) + ( b.After + delta - a.After ), ct );
+        return Build( left, right, options, hunks, b.Before - a.Before + ( b.After + delta - a.After ), ct );
     }
 
     private static bool Unique( IReadOnlyList<TextToken> tokens, int start, int length, CancellationToken ct )

@@ -36,7 +36,7 @@ internal sealed partial class GuiSuite
         var menu = RequestedMenu( list );
         string?[] offered = [ .. menu.Items.Select( item => ( item as MenuItem )?.Tag as string ) ];
         Check( offered.SequenceEqual( [ "proof-issue-reveal", "replace-proof-issue", "ignore-once", "ignore-all", null, "add-project-word", "add-personal-word" ] )
-            && menu.Items.OfType<MenuItem>().All( item => item.IsEnabled == ( studio.CommandUnavailable( ( string ) item.Tag! ) is null ) && item.Header is string { Length: > 0 } ),
+            && menu.Items.OfType<MenuItem>().All( item => item.IsEnabled == studio.CommandUnavailable( ( string ) item.Tag! ) is null && item.Header is string { Length: > 0 } ),
             "The finding menu does not offer the proofing commands with their state: " + string.Join( "; ", offered ) );
         menu.Items.OfType<MenuItem>().First().RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
         Pump( studio.CommandTask );

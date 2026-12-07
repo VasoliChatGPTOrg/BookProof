@@ -29,9 +29,9 @@ internal sealed class PrintPreviewPanel : Border, IDisposable
         VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center
     };
 
-    private readonly TextBlock _status = StudioControls.Text( "", "muted" );
-    private readonly TextBlock _problems = StudioControls.Text( "", "print-preview-problems" );
-    private readonly TextBlock _message = StudioControls.Text( "", "muted" );
+    private readonly TextBlock _status = Text( "", "muted" );
+    private readonly TextBlock _problems = Text( "", "print-preview-problems" );
+    private readonly TextBlock _message = Text( "", "muted" );
     private readonly List<Task> _loads = [];
     private PrintProfile? _profile;
     private ImmutableArray<byte> _bound;
@@ -405,7 +405,7 @@ internal sealed class PrintPreviewPanel : Border, IDisposable
         {
             Children =
             {
-                image, StudioControls.Text( ( thumbnail.Unit + 1 ).ToString( System.Globalization.CultureInfo.CurrentCulture ), "muted" )
+                image, Text( ( thumbnail.Unit + 1 ).ToString( System.Globalization.CultureInfo.CurrentCulture ), "muted" )
             }
         };
         bool attached;

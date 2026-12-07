@@ -16,7 +16,7 @@ internal sealed partial class CoreSuite
                 var path = Path.Combine( Path.GetTempPath(), $"bookproof-{Guid.NewGuid():N}.bookproof" );
                 try
                 {
-                    var html = Encoding.UTF8.GetBytes( "<html><body><p>Captured original</p></body></html>" );
+                    var html = "<html><body><p>Captured original</p></body></html>"u8.ToArray();
                     var original = await Book.LoadBytesAsync( "original.html", html );
                     var pdf = new byte[] { 1, 2, 3 };
                     var project = new ReviewProject
@@ -26,7 +26,7 @@ internal sealed partial class CoreSuite
                     };
                     html[ 0 ] = 0;
                     pdf[ 0 ] = 0;
-                    var replacement = await Book.LoadBytesAsync( "replacement.html", Encoding.UTF8.GetBytes( "<html><body><p>Replacement</p></body></html>" ) );
+                    var replacement = await Book.LoadBytesAsync( "replacement.html", "<html><body><p>Replacement</p></body></html>"u8.ToArray() );
                     var session = new EditingSession( project );
 
                     var saving = project.SaveAsync( path );
@@ -248,7 +248,7 @@ internal sealed partial class CoreSuite
                 Check( Book.SourceEncodingName( legacy ) == "windows-1250" && Book.Decode( legacy ).Contains( "Encoding fixture" ) );
                 var utf16 = Encoding.Unicode.GetPreamble().Concat( Encoding.Unicode.GetBytes( "<html><body>UTF16 fixture</body></html>" ) ).ToArray();
                 Check( Book.SourceEncodingName( utf16 ) == "utf-16" && Book.Decode( utf16 ).Contains( "UTF16 fixture" ) );
-                var utf8 = Encoding.UTF8.GetPreamble().Concat( Encoding.UTF8.GetBytes( "<html><body>UTF8 fixture</body></html>" ) ).ToArray();
+                var utf8 = Encoding.UTF8.GetPreamble().Concat( "<html><body>UTF8 fixture</body></html>"u8.ToArray() ).ToArray();
                 Check( Book.SourceEncodingName( utf8 ) == "utf-8" && Book.Decode( utf8 ).Contains( "UTF8 fixture" ) );
                 return Task.CompletedTask;
             } );
@@ -599,11 +599,11 @@ internal sealed partial class CoreSuite
                 using var memory = new MemoryStream( await EpubBytes( "OPS/package.opf",
                     new Dictionary<string, byte[]>
                     {
-                        [ "OPS/package.opf" ] = Encoding.UTF8.GetBytes( "<package><metadata/><manifest><item id='a' href='a.xhtml' media-type='application/xhtml+xml'/><item id='b' href='b.xhtml' media-type='application/xhtml+xml'/><item id='nav' href='nav.xhtml' media-type='application/xhtml+xml'/><item id='style' href='strange-style' media-type='text/css'/><item id='image' href='strange-image' media-type='image/png'/><item id='font' href='strange-font' media-type='font/woff2'/></manifest><spine><itemref idref='b'/><itemref idref='a'/></spine></package>" ),
-                        [ "OPS/a.xhtml" ] = Encoding.UTF8.GetBytes( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title></head><body><p>A</p></body></html>" ),
-                        [ "OPS/b.xhtml" ] = Encoding.UTF8.GetBytes( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>B</title></head><body><p>B</p></body></html>" ),
-                        [ "OPS/nav.xhtml" ] = Encoding.UTF8.GetBytes( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Navigation</title></head><body><p>Contents</p></body></html>" ),
-                        [ "OPS/strange-style" ] = Encoding.UTF8.GetBytes( "p { color: #123456; }" ),
+                        [ "OPS/package.opf" ] = "<package><metadata/><manifest><item id='a' href='a.xhtml' media-type='application/xhtml+xml'/><item id='b' href='b.xhtml' media-type='application/xhtml+xml'/><item id='nav' href='nav.xhtml' media-type='application/xhtml+xml'/><item id='style' href='strange-style' media-type='text/css'/><item id='image' href='strange-image' media-type='image/png'/><item id='font' href='strange-font' media-type='font/woff2'/></manifest><spine><itemref idref='b'/><itemref idref='a'/></spine></package>"u8.ToArray(),
+                        [ "OPS/a.xhtml" ] = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title></head><body><p>A</p></body></html>"u8.ToArray(),
+                        [ "OPS/b.xhtml" ] = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>B</title></head><body><p>B</p></body></html>"u8.ToArray(),
+                        [ "OPS/nav.xhtml" ] = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Navigation</title></head><body><p>Contents</p></body></html>"u8.ToArray(),
+                        [ "OPS/strange-style" ] = "p { color: #123456; }"u8.ToArray(),
                         [ "OPS/strange-image" ] = [ 0xff, 0x89, 0 ],
                         [ "OPS/strange-font" ] = [ 0xff, 0, 1 ],
                         [ "OPS/unknown.bin" ] = [ 0xff, 0xfe, 0xff ]
@@ -644,9 +644,9 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var book = await Html( "<p>Body</p>" );
-                book.Resources[ "art.svg" ] = [ .. Encoding.UTF8.GetBytes( "<svg xmlns='http://www.w3.org/2000/svg'/>" ) ];
-                book.Resources[ "toc.ncx" ] = [ .. Encoding.UTF8.GetBytes( "<ncx/>" ) ];
-                book.Resources[ "data.xml" ] = [ .. Encoding.UTF8.GetBytes( "<data/>" ) ];
+                book.Resources[ "art.svg" ] = [ .. "<svg xmlns='http://www.w3.org/2000/svg'/>"u8 ];
+                book.Resources[ "toc.ncx" ] = [ .. "<ncx/>"u8 ];
+                book.Resources[ "data.xml" ] = [ .. "<data/>"u8 ];
                 book.Resources[ "blob.bin" ] = [ 0xff ];
                 Check( book.GetResource( "art.svg" ) is { MediaType: "image/svg+xml", Group: ResourceGroup.Images, IsText: true } );
                 Check( book.GetResource( "toc.ncx" ) is { MediaType: "application/x-dtbncx+xml", Group: ResourceGroup.Package, IsText: true } );
@@ -722,7 +722,7 @@ internal sealed partial class CoreSuite
                 var book = await Html( "<p>Short</p>" );
                 book.Resources[ "image.png" ] = [ 0xff, 0x80 ];
                 book.Resources[ "font.woff2" ] = [ 0x80, 0xff ];
-                book.Resources[ "main.css" ] = [ .. Encoding.UTF8.GetBytes( "p { color: blue; }" ) ];
+                book.Resources[ "main.css" ] = [ .. "p { color: blue; }"u8 ];
                 var projection = TextProjection.Build( book, new CompareOptions() );
                 TextEditor.Replace( projection, 0, 5, "Longer committed text" );
                 var catalog = book.GetResourceCatalog();

@@ -11,7 +11,7 @@ internal sealed class ProofingDictionaryExportDialog : StudioDialog
         var scope = ChoiceField( "DictionaryExportScope", [ new( ProofingDictionaryScope.Project, UiText.RibbonProjectDictionary ),
             new( ProofingDictionaryScope.Personal, UiText.RibbonPersonalDictionary ) ], ProofingDictionaryScope.Project, UiText.ProofingDictionaryScope );
         var languages = Register( "DictionaryExportLanguage", new ComboBox(), UiText.Language );
-        var summary = StudioControls.WrappedText( "" );
+        var summary = WrappedText( "" );
         var export = PrimaryButton( UiText.RibbonExport, () => languages.SelectedItem is string tag ? new ProofingDictionaryExportChoice( Scope(), tag ) : null );
         scope.SelectionChanged += ( _, _ ) => ShowLanguages();
         languages.SelectionChanged += ( _, _ ) => ShowCount();
@@ -22,7 +22,7 @@ internal sealed class ProofingDictionaryExportDialog : StudioDialog
                 Classes = { "studio-dialog-form" },
                 Children =
                 {
-                    StudioControls.Text( UiText.ProofingDictionaryScope ), scope, StudioControls.Text( UiText.Language ), languages, summary
+                    Text( UiText.ProofingDictionaryScope ), scope, Text( UiText.Language ), languages, summary
                 }
             } );
         ShowLanguages();

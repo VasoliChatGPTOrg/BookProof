@@ -16,7 +16,7 @@ internal sealed class BookCoverDialog : StudioDialog
         Register( "BookCoverApply", apply );
         apply.IsEnabled = options.Length > 0;
         var import = ActionButton( "BookCoverImport", UiText.ImportCoverImage, () => Close( new BookCoverChoice( null, true ) ) );
-        var current = StudioControls.WrappedText( state.Path is null ? UiText.BookHasNoCover : UiText.Format( UiText.CurrentBookCover, state.Path ) );
-        Content = ScrollingForm( [ DialogTitle( Title ), current, StudioControls.WrappedText( UiText.BookCoverHelp ) ], apply, StudioControls.Row( images, import ) );
+        var current = WrappedText( state.Path is null ? UiText.BookHasNoCover : UiText.Format( UiText.CurrentBookCover, state.Path ) );
+        Content = ScrollingForm( [ DialogTitle( Title ), current, WrappedText( UiText.BookCoverHelp ) ], apply, Row( images, import ) );
     }
 }

@@ -10,8 +10,8 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var book = await ContentsBook( ContentsNavigation );
-                book.Resources[ "style.css" ] = [ .. Encoding.UTF8.GetBytes( "@import 'base.css';\np { background: url(\"pic.png\"); }" ) ];
-                book.Resources[ "base.css" ] = [ .. Encoding.UTF8.GetBytes( "p { margin: 0; }" ) ];
+                book.Resources[ "style.css" ] = [ .. "@import 'base.css';\np { background: url(\"pic.png\"); }"u8 ];
+                book.Resources[ "base.css" ] = [ .. "p { margin: 0; }"u8 ];
                 book.Resources[ "pic.png" ] = [ .. Convert.FromBase64String( "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==" ) ];
                 await book.ReplaceDocumentSourceAsync( "a.xhtml",
                     "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title><link rel='stylesheet' href='style.css'/></head><body><h1>A</h1><p id='detail'>See <a href='b.xhtml#section'>B</a>.</p></body></html>" );

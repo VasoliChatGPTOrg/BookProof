@@ -20,7 +20,7 @@ internal sealed class UnicodeInsertionDialog : StudioDialog
             PlaceholderText = "U+00A7"
         };
         var choices = new ComboBox();
-        var error = StudioControls.Text( UiText.InvalidUnicodeCodePoint );
+        var error = Text( UiText.InvalidUnicodeCodePoint );
         error.TextWrapping = TextWrapping.Wrap;
         var insert = PrimaryButton( UiText.Insert, () => Selected() );
         var symbols = new[]
@@ -34,16 +34,16 @@ internal sealed class UnicodeInsertionDialog : StudioDialog
             Choice( '→', UiText.UnicodeRightArrow ),
             Choice( '•', UiText.UnicodeBullet )
         };
-        StudioControls.Describe( search, UiText.UnicodeSearch );
-        StudioControls.Describe( input, UiText.UnicodeCodePoint );
-        StudioControls.Describe( choices, UiText.RibbonSpecialCharacters );
+        Describe( search, UiText.UnicodeSearch );
+        Describe( input, UiText.UnicodeCodePoint );
+        Describe( choices, UiText.RibbonSpecialCharacters );
 
         Content = ScrollingForm( [ DialogTitle( Title ) ], insert, new StackPanel
         {
             Classes = { "studio-dialog-form" },
             Children =
             {
-                search, choices, StudioControls.Text( UiText.UnicodeCodePoint ), input, error
+                search, choices, Text( UiText.UnicodeCodePoint ), input, error
             }
         } );
         search.TextChanged += ( _, _ ) => Filter();

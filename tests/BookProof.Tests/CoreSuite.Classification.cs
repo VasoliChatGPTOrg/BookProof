@@ -116,8 +116,8 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var ( before, after ) = await ChapterPair( "<style>p { color:red }</style><p>Same text</p>", "<style>p { color:blue }</style><p>Same text</p>" );
-                before.Resources[ "style.css" ] = [ .. Encoding.UTF8.GetBytes( "p { margin:0 }" ) ];
-                after.Resources[ "style.css" ] = [ .. Encoding.UTF8.GetBytes( "p { margin: 0 }" ) ];
+                before.Resources[ "style.css" ] = [ .. "p { margin:0 }"u8 ];
+                after.Resources[ "style.css" ] = [ .. "p { margin: 0 }"u8 ];
                 var comparison = ComparisonEngine.Compare( before, after, new() );
                 var rows = ComparisonClassifier.Classify( comparison ).Observations;
                 Check( comparison.Changes.Count == 0, "Stylesheet bytes became an editable text hunk" );

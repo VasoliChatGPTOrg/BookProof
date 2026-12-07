@@ -10,7 +10,7 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var book = await Sample( "revision.epub" );
-                book.Resources[ "layout.css" ] = [ .. Encoding.UTF8.GetBytes( "body { text-align: right; line-height: 1.75; } p { margin-left: 12px; margin-right: 20px; text-indent: 8px; margin-top: 4px; margin-bottom: 9px; } span { line-height: 3; }" ) ];
+                book.Resources[ "layout.css" ] = [ .. "body { text-align: right; line-height: 1.75; } p { margin-left: 12px; margin-right: 20px; text-indent: 8px; margin-top: 4px; margin-bottom: 9px; } span { line-height: 3; }"u8 ];
                 const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Layout</title><link rel='stylesheet' href='layout.css'/></head><body><p id='a'>First <span>inline</span> paragraph</p></body></html>";
                 using var model = new DesignDocument( source, book, "book.xhtml" );
                 var values = ParagraphFormatting.Read( model, null, 0 );

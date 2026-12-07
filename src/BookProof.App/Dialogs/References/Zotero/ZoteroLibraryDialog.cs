@@ -16,7 +16,7 @@ internal sealed class ZoteroLibraryDialog : StudioDialog, IDisposable
     private readonly ComboBox _collection;
     private readonly TextBox _search;
     private readonly ListBox _records;
-    private readonly TextBlock _status = StudioControls.WrappedText( "" );
+    private readonly TextBlock _status = WrappedText( "" );
     private readonly Button _more;
     private readonly Button _add;
     private readonly List<BibliographicItem> _shown = [];

@@ -14,7 +14,7 @@ internal sealed class ZoteroWebConnectionDialog : StudioDialog, IDisposable
     private readonly Func<string, CancellationToken, Task<ReferenceProviderStatus>> _connect;
     private readonly CancellationTokenSource _closing = new();
     private readonly TextBox _key;
-    private readonly TextBlock _status = StudioControls.WrappedText( "" );
+    private readonly TextBlock _status = WrappedText( "" );
     private readonly Button _connectButton;
     private bool _checking;
     private bool _disposed;
@@ -39,10 +39,10 @@ internal sealed class ZoteroWebConnectionDialog : StudioDialog, IDisposable
             Classes = { "studio-primary" }
         }, UiText.ZoteroConnect );
         _connectButton.Click += ( _, _ ) => Connecting = ConnectAsync();
-        var storage = Register( "ZoteroWebStorage", StudioControls.WrappedText( keepsKeyAcrossSessions ? UiText.ZoteroWebStoredNote : UiText.ZoteroWebSessionOnlyNote ) );
+        var storage = Register( "ZoteroWebStorage", WrappedText( keepsKeyAcrossSessions ? UiText.ZoteroWebStoredNote : UiText.ZoteroWebSessionOnlyNote ) );
         Content = ChoiceForm(
-            [ DialogTitle( Title ), StudioControls.WrappedText( UiText.ZoteroWebInstructions ), StudioControls.Labeled( UiText.ZoteroWebKeyLabel, _key ), _status, storage,
-                StudioControls.WrappedText( UiText.ZoteroWebPrivacyNote ) ],
+            [ DialogTitle( Title ), WrappedText( UiText.ZoteroWebInstructions ), Labeled( UiText.ZoteroWebKeyLabel, _key ), _status, storage,
+                WrappedText( UiText.ZoteroWebPrivacyNote ) ],
             null,
             CancelButton(),
             _connectButton );

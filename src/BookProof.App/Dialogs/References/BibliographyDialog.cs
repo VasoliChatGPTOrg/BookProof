@@ -37,11 +37,11 @@ internal sealed class BibliographyDialog : StudioDialog
         };
         var fields = FormFields( headingLabel,
             heading,
-            Register( "BibliographySummary", StudioControls.WrappedText( summary ) ),
+            Register( "BibliographySummary", WrappedText( summary ) ),
             entriesTitle,
-            Register( "BibliographyEntries", StudioControls.WrappedText( string.Join( Environment.NewLine, entries ) ) ),
-            Register( "BibliographyFindings", StudioControls.WrappedText( CitationStyleDialog.FindingsText( preview.Findings ) ) ) );
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.Format( UiText.BibliographyIntro, style, path ) ) ], insert, fields );
+            Register( "BibliographyEntries", WrappedText( string.Join( Environment.NewLine, entries ) ) ),
+            Register( "BibliographyFindings", WrappedText( CitationStyleDialog.FindingsText( preview.Findings ) ) ) );
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.Format( UiText.BibliographyIntro, style, path ) ) ], insert, fields );
         heading.TextChanged += ( _, _ ) => insert.IsEnabled = heading.Text?.Trim() is { Length: > 0 and <= BibliographyGeneration.MaximumHeadingLength };
     }
 }

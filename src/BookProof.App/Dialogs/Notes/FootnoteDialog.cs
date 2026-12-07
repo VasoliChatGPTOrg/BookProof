@@ -27,7 +27,7 @@ internal sealed class FootnoteDialog : StudioDialog
             WrappedText( UiText.Format( UiText.FootnoteTargetContext, target.ReferencePath, target.NotePath, target.References ) )
             ],
             apply,
-            FormFields( StudioControls.Text( UiText.FootnoteReferenceLabel ), label, StudioControls.Text( UiText.FootnoteBodyText ), text,
-                StudioControls.Text( UiText.FootnoteBacklinkLabel ), backlink ) );
+            FormFields( Text( UiText.FootnoteReferenceLabel ), label, Text( UiText.FootnoteBodyText ), text,
+                Text( UiText.FootnoteBacklinkLabel ), backlink ) );
     }
 }

@@ -52,7 +52,7 @@ internal sealed partial class GuiSuite
         Check( ReferenceEquals( studio.Ribbon.SelectedItem, own ) && own.Header as string == "My tools" && Tabs().All( tab => tab.Tag is not StudioRibbonTab.Home )
             && Tabs().Count( tab => tab.Tag is StudioRibbonTab.Proofing or StudioRibbonTab.View ) == 2,
             "The header does not show the workspace's own tab beside only the built-in tabs it names: " + string.Join( ", ", Tabs().Select( tab => tab.Header ) ) );
-        Check( paste.Classes.Contains( "studio-ribbon-large" ) && studio.Commands[ "paste" ].Contains( paste ) && paste.IsEnabled == ( studio.CommandUnavailable( "paste" ) is null )
+        Check( paste.Classes.Contains( "studio-ribbon-large" ) && studio.Commands[ "paste" ].Contains( paste ) && paste.IsEnabled == studio.CommandUnavailable( "paste" ) is null
             && placed.Single( button => button.Classes.Contains( "studio-unresolved-command" ) ) is { IsEnabled: false } missing
             && ToolTip.GetTip( missing ) as string == UiText.Format( UiText.UnresolvedWorkspaceCommand, "future-command" ),
             "The placed commands are not the ribbon's own controls, or the unknown command is not shown disabled" );

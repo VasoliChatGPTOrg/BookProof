@@ -38,7 +38,7 @@ internal sealed class AttributesDialog : StudioDialog
         };
         foreach ( var ( attribute, value, remove ) in _written )
         {
-            fields.Children.Add( StudioControls.Labeled( attribute.Name, StudioControls.Row( value, remove ) ) );
+            fields.Children.Add( Labeled( attribute.Name, Row( value, remove ) ) );
         }
 
         fields.Children.Add( Pair( UiText.AddAttribute, _newName, UiText.NewAttributeValue, _newValue ) );

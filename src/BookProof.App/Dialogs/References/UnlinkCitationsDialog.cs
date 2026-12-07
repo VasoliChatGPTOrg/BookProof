@@ -15,10 +15,10 @@ internal sealed class UnlinkCitationsDialog : StudioDialog
         Classes.Add( "studio-presentation-dialog" );
         DialogOption<CitationUnlinkScope>[] options = [ .. scopes.Keys.Order().Select( scope => new DialogOption<CitationUnlinkScope>( scope, ScopeLabel( scope ) ) ) ];
         var scope = ChoiceField( "UnlinkCitationsScope", options, initial, UiText.UnlinkCitationsScope );
-        var summary = StudioControls.WrappedText( "" );
-        var listed = StudioControls.WrappedText( "" );
+        var summary = WrappedText( "" );
+        var listed = WrappedText( "" );
         var unlink = Register( "UnlinkCitationsApply", PrimaryButton( UiText.UnlinkCitations, () => Selected() ) );
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.UnlinkCitationsKeepsText ) ], unlink, FormFields( scope, summary, listed ) );
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.UnlinkCitationsKeepsText ) ], unlink, FormFields( scope, summary, listed ) );
         scope.SelectionChanged += ( _, _ ) => Update();
         Update();
         return;

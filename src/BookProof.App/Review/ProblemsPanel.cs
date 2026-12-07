@@ -203,7 +203,7 @@ internal sealed class ProblemsPanel : ToolPanel
         if ( _rows.Length == 0 )
             return null;
         var index = _list.SelectedIndex;
-        var next = index < 0 ? ( direction < 0 ? _rows.Length - 1 : 0 ) : ( index + direction + _rows.Length ) % _rows.Length;
+        var next = index < 0 ? direction < 0 ? _rows.Length - 1 : 0 : ( index + direction + _rows.Length ) % _rows.Length;
         _list.SelectedIndex = next;
         _list.ScrollIntoView( next );
         return _rows[ next ];

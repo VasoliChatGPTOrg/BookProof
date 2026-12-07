@@ -29,13 +29,13 @@ internal sealed class CitationRefreshDialog : StudioDialog
         var apply = Register( "CitationRefreshApply", PrimaryButton( UiText.RefreshCitationsApply, () => true ) );
         apply.IsEnabled = !plan.Changes.IsEmpty;
 
-        var fields = FormFields( Register( "CitationRefreshSummary", StudioControls.WrappedText( summary ) ),
+        var fields = FormFields( Register( "CitationRefreshSummary", WrappedText( summary ) ),
             SectionTitle( UiText.RefreshCitationsChanges ),
             changes,
             SectionTitle( UiText.RefreshCitationsKept ),
-            Register( "CitationRefreshKept", StudioControls.WrappedText( kept ) ),
-            Register( "CitationRefreshFindings", StudioControls.WrappedText( CitationStyleDialog.FindingsText( plan.Findings ) ) ) );
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.Format( UiText.RefreshCitationsIntro, plan.Style, plan.Language ) ) ], apply, fields );
+            Register( "CitationRefreshKept", WrappedText( kept ) ),
+            Register( "CitationRefreshFindings", WrappedText( CitationStyleDialog.FindingsText( plan.Findings ) ) ) );
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.Format( UiText.RefreshCitationsIntro, plan.Style, plan.Language ) ) ], apply, fields );
     }
 
     /// <summary>The text of a change as the list shows it and a screen reader reads it: its location, then the text before and after.</summary>
@@ -49,7 +49,7 @@ internal sealed class CitationRefreshDialog : StudioDialog
         var text = ChangeText( change );
         var item = new ListBoxItem
         {
-            Content = StudioControls.WrappedText( text )
+            Content = WrappedText( text )
         };
         AutomationProperties.SetName( item, text );
         return item;

@@ -343,7 +343,7 @@ internal sealed partial class CoreSuite
             {
                 var profile = new ValidationProfile();
                 var book = await Html( "<p class='book-class' id='other'>Book</p>" );
-                book.Resources[ "styles/site.css" ] = [ .. Encoding.UTF8.GetBytes( ".style-only { color: red; background: url('image.svg'); } /* .ghost {} */ @media screen { [title='.fake'] .nested { color: blue; } }" ) ];
+                book.Resources[ "styles/site.css" ] = [ .. ".style-only { color: red; background: url('image.svg'); } /* .ghost {} */ @media screen { [title='.fake'] .nested { color: blue; } }"u8 ];
                 var catalog = SourceCompletionCatalog.Capture( book, profile, "Text/chapter.xhtml" ) with
                 {
                     Paths = [ "Text/chapter.xhtml", "Images/cover & page.png", "Text/notes.xhtml" ],

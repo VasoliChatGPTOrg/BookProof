@@ -16,7 +16,7 @@ internal sealed class AnnotationNoteDialog : StudioDialog
         DialogOption<string>[] colors = [ .. ReadingAnnotations.Colors.Select( name => new DialogOption<string>( name, AnnotationColorLabel( name ) ) ) ];
         var choice = ChoiceField( "AnnotationNoteColor", colors, color, UiText.AnnotationColor );
         var save = Register( "AnnotationNoteSave", PrimaryButton( UiText.Save, () => new AnnotationNoteChoice( text.Text, ( ( DialogOption<string> ) choice.SelectedItem! ).Value ) ) );
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.Format( UiText.AnnotationNoteExcerpt, excerpt ) ) ], save, FormFields( text, choice ) );
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.Format( UiText.AnnotationNoteExcerpt, excerpt ) ) ], save, FormFields( text, choice ) );
     }
 
     internal static string AnnotationColorLabel( string color ) => color switch

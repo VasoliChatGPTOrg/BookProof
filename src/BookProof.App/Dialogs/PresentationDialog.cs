@@ -38,7 +38,7 @@ internal sealed class UniformComparisonDialog : StudioDialog
                 Classes = { "studio-dialog-form" },
                 Children =
                 {
-                    StudioControls.Text( UiText.ReadingFont ), font,
+                    Text( UiText.ReadingFont ), font,
                     Pair( UiText.UniformTypographyPointSize, size, UiText.UniformTypographyColumnWidth, width )
                 }
             } );
@@ -138,7 +138,7 @@ internal sealed class PresentationDialog : StudioDialog
             Content = form,
             HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled
         } );
-        StudioControls.Place( root, StudioControls.Row( reset, cancel, _apply ), 1 );
+        StudioControls.Place( root, Row( reset, cancel, _apply ), 1 );
         Content = root;
         foreach ( var field in _fields.Values )
         {

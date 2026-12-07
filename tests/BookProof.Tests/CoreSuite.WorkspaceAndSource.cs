@@ -1059,7 +1059,7 @@ internal sealed partial class CoreSuite
                                      ( project.After, loaded.After )
                                  } )
                         {
-                            Check( ( pair.Item1 is null ) == ( pair.Item2 is null ), name );
+                            Check( pair.Item1 is null == pair.Item2 is null, name );
                             if ( pair.Item1 is null )
                                 continue;
                             Check( pair.Item2!.Name == pair.Item1.Name && pair.Item2.IsEpub == pair.Item1.IsEpub && pair.Item2.SourcePath is null && pair.Item1.Resources.Count == pair.Item2.Resources.Count && pair.Item1.Resources.All( r => pair.Item2.Resources[ r.Key ].SequenceEqual( r.Value ) ),
@@ -1077,7 +1077,7 @@ internal sealed partial class CoreSuite
                         }
 
                         await using var zip = await ZipFile.OpenReadAsync( path );
-                        Check( ( zip.GetEntry( "before.bin" ) is not null ) == ( project.Before is not null ) && ( zip.GetEntry( "after.bin" ) is not null ) == ( project.After is not null ) && ( zip.GetEntry( "source.pdf" ) is not null ) == ( project.PdfContent.IsDefault == false ),
+                        Check( zip.GetEntry( "before.bin" ) is not null == project.Before is not null && zip.GetEntry( "after.bin" ) is not null == project.After is not null && zip.GetEntry( "source.pdf" ) is not null == project.PdfContent.IsDefault == false,
                             name + " payloads" );
                     }
                 }
@@ -1435,7 +1435,7 @@ internal sealed partial class CoreSuite
             {
                 var book = await Html( "<p id='a'>Text</p>" );
                 var path = book.AllDocuments.Single().Path;
-                book.Resources[ "folder/other file.xhtml" ] = [ .. Encoding.UTF8.GetBytes( "<r id='a b'/>" ) ];
+                book.Resources[ "folder/other file.xhtml" ] = [ .. "<r id='a b'/>"u8 ];
                 Check( SourceNavigation.Resolve( book, path, "#a" ) == new LocalSourceTarget( path, "a" ) );
                 Check( SourceNavigation.Resolve( book, path, "folder/other%20file.xhtml#a%20b" ) == new LocalSourceTarget( "folder/other file.xhtml", "a b" ) );
                 foreach ( var value in new[]

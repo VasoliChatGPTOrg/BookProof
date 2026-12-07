@@ -18,7 +18,7 @@ internal sealed class AutocorrectListDialog : StudioDialog
             AcceptsTab = true,
             Classes = { "studio-typography-rules" }
         }, Title );
-        var message = StudioControls.WrappedText( error ?? "" );
+        var message = WrappedText( error ?? "" );
         var save = PrimaryButton( UiText.Apply, () => _draft is null ? null : new AutocorrectListChoice( _draft ) );
         var import = ActionButton( "AutocorrectImport", UiText.RibbonImport, () =>
         {
@@ -27,7 +27,7 @@ internal sealed class AutocorrectListDialog : StudioDialog
                 Close( new AutocorrectListChoice( _draft, true ) );
             }
         } );
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.AutocorrectListHelp ) ], save,
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.AutocorrectListHelp ) ], save,
             new StackPanel
             {
                 Classes = { "studio-dialog-form" },

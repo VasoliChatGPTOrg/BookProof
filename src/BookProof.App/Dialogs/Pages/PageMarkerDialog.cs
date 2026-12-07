@@ -19,6 +19,6 @@ internal sealed class PageMarkerDialog : StudioDialog
         apply.Click += ( _, _ ) => Close( new PageMarkerEdit( label.Text ?? "", id.Text ?? "" ) );
         Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( canSet ? UiText.PageMarkerEditingHelp : UiText.ProfileDisallowsPageMarkerHelp ) ],
             apply,
-            FormFields( StudioControls.Text( UiText.PrintedPageLabel ), label, StudioControls.Text( UiText.PageMarkerElementId ), id ) );
+            FormFields( Text( UiText.PrintedPageLabel ), label, Text( UiText.PageMarkerElementId ), id ) );
     }
 }

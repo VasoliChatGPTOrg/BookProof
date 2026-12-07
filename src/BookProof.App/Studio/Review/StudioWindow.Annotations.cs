@@ -168,12 +168,12 @@ public sealed partial class StudioWindow
         {
             PlaceholderText = UiText.AnnotationFilter
         } );
-        StudioControls.Describe( _annotationFilter, UiText.AnnotationFilter );
+        Describe( _annotationFilter, UiText.AnnotationFilter );
         _annotationList = RegisterControl( _names, "StudioAnnotations", new ListBox
         {
             MaxHeight = StudioLayout.Number( "TypographyDialog.RulesHeight" )
         } );
-        StudioControls.Describe( _annotationList, UiText.RibbonAnnotations );
+        Describe( _annotationList, UiText.RibbonAnnotations );
         _annotationFilter.TextChanged += ( _, _ ) => ShowAnnotationList( SelectedAnnotation?.Id );
         _annotationList.SelectionChanged += ( _, _ ) => UpdateContentCommands();
         _annotationList.DoubleTapped += ( _, _ ) => _ = ExecuteCommandAsync( "annotation-go" );

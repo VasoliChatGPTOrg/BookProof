@@ -108,7 +108,7 @@ public sealed partial class StudioWindow
             return;
         }
         await ExecuteAsync( command );
-        if ( ( command is "view-code" or "view-split" ) && State.ActivePath is { } path && Views[ State.ActiveSide ].Editors.TryGetValue( path, out var editor ) )
+        if ( command is "view-code" or "view-split" && State.ActivePath is { } path && Views[ State.ActiveSide ].Editors.TryGetValue( path, out var editor ) )
         {
             editor.TextArea.Focus();
         }
@@ -214,7 +214,7 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.SearchEverywhereChangeHidden;
             return;
         }
-        await FocusToolAsync( WorkspaceDockingState.ChangesPane );
+        await FocusToolAsync( ChangesPane );
         _navigation.Changes.Results.SelectedItem = current;
         return;
         TextChange? Listed() => _navigation.Changes.Results.Items.OfType<TextChange>().FirstOrDefault( listed => listed.Fingerprint == change.Fingerprint );

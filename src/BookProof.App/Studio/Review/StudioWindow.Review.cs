@@ -281,7 +281,7 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.NoChangesMatchTheCurrentFilters;
             return;
         }
-        var next = list.SelectedIndex < 0 ? ( delta < 0 ? list.ItemCount - 1 : 0 ) : Math.Clamp( list.SelectedIndex + delta, 0, list.ItemCount - 1 );
+        var next = list.SelectedIndex < 0 ? delta < 0 ? list.ItemCount - 1 : 0 : Math.Clamp( list.SelectedIndex + delta, 0, list.ItemCount - 1 );
         if ( next == list.SelectedIndex )
         {
             GlobalStatus.Text = delta < 0 ? UiText.FirstVisibleChange : UiText.LastVisibleChange;

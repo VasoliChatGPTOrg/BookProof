@@ -289,7 +289,7 @@ public sealed partial class StudioWindow
             await ShowCommandSearchAsync( id == "command-search" ? SearchCategory.Actions : SearchCategory.All );
             return;
         }
-        if ( ( id is "save" or "export" ) && FileCommandUnavailable( id ) is { } unavailable )
+        if ( id is "save" or "export" && FileCommandUnavailable( id ) is { } unavailable )
         {
             if ( BlockingFileIssue() is not null )
             {

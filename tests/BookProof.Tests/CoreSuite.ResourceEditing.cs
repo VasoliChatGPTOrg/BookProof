@@ -173,7 +173,7 @@ internal sealed partial class CoreSuite
         package.Descendants( ns + "manifest" ).Single().Add( new XElement( ns + "item",
             new XAttribute( "id", "theme" ), new XAttribute( "href", "theme.css" ), new XAttribute( "media-type", "text/css" ) ) );
         book.Resources[ "book.opf" ] = [ .. Encoding.UTF8.GetBytes( package.ToString() ) ];
-        book.Resources[ "theme.css" ] = [ .. Encoding.UTF8.GetBytes( "p { font-size: 18px; }\n" ) ];
+        book.Resources[ "theme.css" ] = [ .. "p { font-size: 18px; }\n"u8 ];
         book.Resources[ "asset.bin" ] = [ 0, 127, 255 ];
         await book.ReplaceDocumentSourceAsync( "book.xhtml", book.GetDocumentSource( "book.xhtml" )
             .Replace( "</head>", "<link rel='stylesheet' href='theme.css'/></head>", StringComparison.Ordinal ) );

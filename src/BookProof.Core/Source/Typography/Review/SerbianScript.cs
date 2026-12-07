@@ -199,7 +199,7 @@ internal static class SerbianScript
     /// Љубав is Ljubav. A capital standing alone, such as the initial in Љ. Ристић, follows the nearest neighbouring word of two letters.
     /// </summary>
     internal static string CapitalSpelling( string spelling, string text, int start, int end ) =>
-        ( NeighbourLetterIsCapital( text, start, end ) ?? InCapitals( text, start, end ) )
+        NeighbourLetterIsCapital( text, start, end ) ?? InCapitals( text, start, end )
             ? spelling.ToUpperInvariant()
             : char.ToUpperInvariant( spelling[ 0 ] ) + spelling[ 1 .. ];
 

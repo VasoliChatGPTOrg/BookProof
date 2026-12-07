@@ -18,23 +18,23 @@ internal sealed class ProofingSettingsDialog : StudioDialog
         var spelling = Check( "ProofingSpellingEnabled", UiText.RibbonSpelling, current.CheckSpelling );
         var grammar = Check( "ProofingGrammarEnabled", UiText.RibbonGrammar, current.CheckGrammar );
         var typography = Check( "ProofingTypographyEnabled", UiText.TypographyGroup, current.CheckTypography );
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.ProofingSettingsProjectScope ) ],
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.ProofingSettingsProjectScope ) ],
             PrimaryButton( UiText.Apply, Selected ),
             new StackPanel
             {
                 Classes = { "studio-dialog-form" },
                 Children =
                 {
-                    StudioControls.Text( UiText.ProofingDefaultScope ),
+                    Text( UiText.ProofingDefaultScope ),
                     scope,
-                    StudioControls.Text( UiText.ProofingOcrProvider ),
+                    Text( UiText.ProofingOcrProvider ),
                     provider,
-                    StudioControls.Text( UiText.ProofingChecksInRun ),
+                    Text( UiText.ProofingChecksInRun ),
                     ocr,
                     spelling,
                     grammar,
                     typography,
-                    StudioControls.WrappedText( UiText.ProofingProviderAvailability )
+                    WrappedText( UiText.ProofingProviderAvailability )
                 }
             } );
         return;

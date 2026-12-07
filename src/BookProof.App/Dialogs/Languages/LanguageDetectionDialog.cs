@@ -22,6 +22,6 @@ internal sealed class LanguageDetectionDialog : StudioDialog
             : confidence;
         var apply = PrimaryButton( UiText.Apply, () => result.Tag );
         apply.IsEnabled = canApply && result.Tag is not null;
-        Content = ScrollingForm( [ DialogTitle( Title ) ], apply, StudioControls.WrappedText( details ) );
+        Content = ScrollingForm( [ DialogTitle( Title ) ], apply, WrappedText( details ) );
     }
 }

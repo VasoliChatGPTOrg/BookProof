@@ -61,14 +61,14 @@ internal static class FontCatalog
             if ( IsInstalled( family ) )
                 return new FontFamily( family );
         }
-        return StudioControls.Serif;
+        return Serif;
     }
 
     private static FontFamily? Generic( string family ) => family.ToLowerInvariant() switch
     {
         CssFontFamilies.SansSerif or CssFontFamilies.SystemUi => FontFamily.Default,
-        CssFontFamilies.Monospace => StudioControls.Mono,
-        CssFontFamilies.Serif or CssFontFamilies.Cursive or CssFontFamilies.Fantasy => StudioControls.Serif,
+        CssFontFamilies.Monospace => Mono,
+        CssFontFamilies.Serif or CssFontFamilies.Cursive or CssFontFamilies.Fantasy => Serif,
         _ => null
     };
 }

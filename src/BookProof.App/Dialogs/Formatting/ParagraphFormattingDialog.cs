@@ -25,7 +25,7 @@ internal class CssPropertyDialog : StudioDialog
         Classes.Add( "studio-paragraph-formatting-dialog" );
         Title = title;
         CanResize = true;
-        _error = Register( "ParagraphFormattingError", StudioControls.WrappedText( "" ) );
+        _error = Register( "ParagraphFormattingError", WrappedText( "" ) );
         var fields = new StackPanel
         {
             Classes = { "studio-paragraph-property-fields" }
@@ -62,7 +62,7 @@ internal class CssPropertyDialog : StudioDialog
         _error.Classes.Add( "studio-error" );
         fields.Children.Add( _error );
         _apply = Register( "ParagraphFormattingApply", PrimaryButton( applyLabel, Result ), applyLabel );
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( help ) ], _apply, fields );
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( help ) ], _apply, fields );
         foreach ( var ( enabled, value ) in _fields.Values )
         {
             enabled.PropertyChanged += ( _, args ) =>

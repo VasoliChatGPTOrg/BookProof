@@ -40,7 +40,7 @@ internal sealed class ComparisonDetailsDialog : StudioDialog
                 DialogTitle( UiText.ChangeTypes ),
                 WrappedText( UiText.ChangeTypesHelp ),
                 WrappedText( UiText.Format( UiText.ChangeTypesSummary, report.Observations.Length, ChangeTypeText.Scope( report.Options.Scope ) ) ),
-                StudioControls.Labeled( UiText.ChangeTypeFilter, _filter )
+                Labeled( UiText.ChangeTypeFilter, _filter )
             ],
             new DockPanel
             {

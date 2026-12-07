@@ -75,7 +75,7 @@ internal sealed class TableOfContentsDialog : StudioDialog
             [
                 DialogTitle( Title ),
                 WrappedText( UiText.TableOfContentsExplanation ),
-                StudioControls.Row( ActionButton( "ContentsAdd", UiText.AddContentsEntry, Add ),
+                Row( ActionButton( "ContentsAdd", UiText.AddContentsEntry, Add ),
                     ActionButton( "ContentsRemove", UiText.RemoveContentsEntry, Remove ),
                     ActionButton( "ContentsUp", UiText.MoveContentsEntryUp, () => Move( - 1 ) ),
                     ActionButton( "ContentsDown", UiText.MoveContentsEntryDown, () => Move( 1 ) ),
@@ -199,13 +199,13 @@ internal sealed class TableOfContentsDialog : StudioDialog
             Margin = new( row.Entry.Depth * StudioLayout.Number( "ContentsDialog.LevelIndent", this ), 0, 0, 0 ),
             Children =
             {
-                StudioControls.Text( row.Entry.Label.Length > 0 ? row.Entry.Label : UiText.ContentsEntryWithoutLabel ),
-                StudioControls.Text( row.BeforePreviousInSpine ? UiText.Format( UiText.ContentsRowBeforePrevious, details ) : details, "muted" )
+                Text( row.Entry.Label.Length > 0 ? row.Entry.Label : UiText.ContentsEntryWithoutLabel ),
+                Text( row.BeforePreviousInSpine ? UiText.Format( UiText.ContentsRowBeforePrevious, details ) : details, "muted" )
             }
         };
         if ( row.Problem is { } problem )
         {
-            view.Children.Add( StudioControls.Text( problem, row.Blocking ? "danger" : "muted" ) );
+            view.Children.Add( Text( problem, row.Blocking ? "danger" : "muted" ) );
         }
 
         AutomationProperties.SetName( view, UiText.Format( UiText.ContentsRowAccessibleName, row.Entry.Label, row.Entry.Depth + 1, details, row.Problem ?? "" ) );

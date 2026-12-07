@@ -32,7 +32,7 @@ public sealed partial class StudioWindow
             "script-sub" => InlineFormat.Subscript,
             _ => InlineFormat.Strikethrough
         };
-        if ( ( format is InlineFormat.Superscript or InlineFormat.Subscript ) && !Session.Project.Profile.AllowedElements.Contains( command == "script-super" ? HtmlTags.Superscript : HtmlTags.Subscript ) )
+        if ( format is InlineFormat.Superscript or InlineFormat.Subscript && !Session.Project.Profile.AllowedElements.Contains( command == "script-super" ? HtmlTags.Superscript : HtmlTags.Subscript ) )
         {
             throw new InvalidDataException( Core.Localization.ErrorText.ProfileDisallowsInlineFormatting );
         }

@@ -84,7 +84,7 @@ internal sealed class RibbonGroup : Border
             RowDefinitions = StudioLayout.Rows( "Ribbon.GroupRows" )
         };
         _full.Children.Add( commands );
-        var caption = StudioControls.Text( label, "ribbon-group-label" );
+        var caption = Text( label, "ribbon-group-label" );
         caption.Classes.Add( "studio-muted" );
         caption.HorizontalAlignment = HorizontalAlignment.Center;
         Grid.SetRow( caption, 1 );
@@ -92,7 +92,7 @@ internal sealed class RibbonGroup : Border
         Child = _full;
 
         // A collapsed group keeps its whole caption: it wraps onto a second line instead of ending in an ellipsis.
-        _shortLabel = StudioControls.Text( label );
+        _shortLabel = Text( label );
         _shortLabel.TextWrapping = TextWrapping.Wrap;
         _shortLabel.TextAlignment = TextAlignment.Center;
         _shortLabel.MaxLines = CollapsedCaptionLines;
@@ -100,7 +100,7 @@ internal sealed class RibbonGroup : Border
         {
             Content = new StackPanel
             {
-                Children = { StudioControls.Glyph( "chevron-down" ), _shortLabel }
+                Children = { Glyph( "chevron-down" ), _shortLabel }
             },
             Classes = { "studio-ribbon-group-trigger" }
         };
@@ -135,7 +135,7 @@ internal sealed class RibbonGroup : Border
         if ( _collapsedCaptionWidth > 0 )
             return _collapsedCaptionWidth;
         var caption = _shortLabel.Text ?? "";
-        var probe = StudioControls.Text( caption );
+        var probe = Text( caption );
 
         var longestWord = caption.Split( ' ', StringSplitOptions.RemoveEmptyEntries ).Select( Measured ).DefaultIfEmpty( 0 ).Max();
         var whole = Measured( caption );

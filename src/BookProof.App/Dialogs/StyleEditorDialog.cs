@@ -100,17 +100,17 @@ internal sealed class StyleEditorDialog : StudioDialog
         {
             Text = UiText.TheJudgementOfTasteANamedStyleKeepsYour,
             TextWrapping = TextWrapping.Wrap,
-            FontFamily = StudioControls.Serif
+            FontFamily = Serif
         } );
         _css = Register( "StyleCssPreview", new TextBox
         {
             IsReadOnly = true,
             AcceptsReturn = true,
-            FontFamily = StudioControls.Mono,
+            FontFamily = Mono,
             Classes = { "studio-style-editor-css-preview" },
             TextWrapping = TextWrapping.NoWrap
         } );
-        StudioControls.NameField( _css, UiText.GeneratedCSS );
+        NameField( _css, UiText.GeneratedCSS );
         _inheritance = Register( "StyleInheritance", new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
@@ -208,14 +208,14 @@ internal sealed class StyleEditorDialog : StudioDialog
     /// <summary>A field with its helper buttons at the right edge; the field keeps the label's accessible name.</summary>
     private static Grid WithHelpers( TextBox field, string label, params Control[] helpers )
     {
-        StudioControls.NameField( field, label );
+        NameField( field, label );
         var row = new Grid
         {
             ColumnDefinitions = new( "*,Auto" ),
             Classes = { "studio-style-editor-field" },
             Children = { field }
         };
-        var buttons = StudioControls.Row( helpers );
+        var buttons = Row( helpers );
         buttons.Classes.Add( "studio-style-editor-helpers" );
         StudioControls.Place( row, buttons, 0, 1 );
         return row;
@@ -262,7 +262,7 @@ internal sealed class StyleEditorDialog : StudioDialog
                 flyout.Hide();
             }
         };
-        var pick = Helper( "StyleFontPicker", UiText.ChooseFontFamily, StudioControls.Glyph( "chevron-down" ) );
+        var pick = Helper( "StyleFontPicker", UiText.ChooseFontFamily, Glyph( "chevron-down" ) );
         pick.Flyout = flyout;
         return WithHelpers( field, label, pick );
     }
@@ -277,7 +277,7 @@ internal sealed class StyleEditorDialog : StudioDialog
         Button Step( bool larger )
         {
             var caption = UiText.Format( larger ? UiText.IncreaseValue : UiText.DecreaseValue, label );
-            var button = Helper( $"Style-{property}-{( larger ? "up" : "down" )}", caption, larger ? StudioControls.Glyph( "chevron-up" ) : StudioControls.Glyph( "chevron-down" ) );
+            var button = Helper( $"Style-{property}-{( larger ? "up" : "down" )}", caption, larger ? Glyph( "chevron-up" ) : Glyph( "chevron-down" ) );
             button.Click += ( _, _ ) => field.Text = step( field.Text, larger );
             return button;
         }
@@ -314,10 +314,10 @@ internal sealed class StyleEditorDialog : StudioDialog
         }
 
         // A blank field inherits from the book; a highlight can also be removed outright.
-        Offer( UiText.Inherit, "", StudioControls.Text( UiText.Inherit ) );
+        Offer( UiText.Inherit, "", Text( UiText.Inherit ) );
         if ( property == CssProperties.BackgroundColor )
         {
-            Offer( UiText.HighlightNone, "transparent", StudioControls.Text( UiText.HighlightNone ) );
+            Offer( UiText.HighlightNone, "transparent", Text( UiText.HighlightNone ) );
         }
 
         var pick = Helper( "Style-" + property + "-picker", UiText.Format( UiText.ChooseColorFor, label ), sample );
@@ -333,7 +333,7 @@ internal sealed class StyleEditorDialog : StudioDialog
                 Tag = value,
                 Classes = { "studio-style-editor-color" }
             };
-            StudioControls.Describe( choice, caption );
+            Describe( choice, caption );
             ToolTip.SetTip( choice, caption );
             choice.Click += ( _, _ ) =>
             {

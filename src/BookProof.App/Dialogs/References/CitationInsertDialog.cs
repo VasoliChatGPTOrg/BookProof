@@ -19,27 +19,27 @@ internal sealed class CitationInsertDialog : CitationDialog
             ? [ new( CitationPlacement.AtCaret, UiText.CitationKeepSelection ), new( CitationPlacement.ReplaceSelection, UiText.CitationReplaceSelection ) ]
             : [ new( CitationPlacement.AtCaret, UiText.CitationKeepSelection ) ];
         var placement = ChoiceField( "CitationInsertPlacement", placements, CitationPlacement.AtCaret, UiText.CitationPlacement );
-        var preview = Register( "CitationInsertPreview", StudioControls.WrappedText( "" ), UiText.CitationPreview );
+        var preview = Register( "CitationInsertPreview", WrappedText( "" ), UiText.CitationPreview );
         var insert = Register( "CitationInsertApply", PrimaryButton( UiText.InsertCitation,
             () => new CitationInsertChoice( [ .. items ], ( ( DialogOption<CitationPlacement> ) placement.SelectedItem! ).Value ) ) );
         var editor = ClusterEditor( "CitationInsert", items, context.Records, Update );
         List<Control> fields = [ .. editor ];
         if ( context.LeftOut > 0 )
         {
-            fields.Add( Register( "CitationInsertLeftOut", StudioControls.WrappedText( UiText.Format( UiText.CitationsLeftOut, context.LeftOut ) ) ) );
+            fields.Add( Register( "CitationInsertLeftOut", WrappedText( UiText.Format( UiText.CitationsLeftOut, context.LeftOut ) ) ) );
         }
         if ( context.SelectedText.Length > 0 )
         {
-            fields.InsertRange( 0, [ StudioControls.WrappedText( UiText.Format( UiText.CitationSelectedText, context.SelectedText ) ), placement ] );
+            fields.InsertRange( 0, [ WrappedText( UiText.Format( UiText.CitationSelectedText, context.SelectedText ) ), placement ] );
             if ( context.ReplaceRefusal is { } refusal )
             {
-                fields.Insert( 2, StudioControls.WrappedText( refusal ) );
+                fields.Insert( 2, WrappedText( refusal ) );
             }
         }
 
         // The preview stays above the scrolling fields, so every edit shows its rendering without scrolling.
         Content = ScrollingForm( [ DialogTitle( Title ),
-            StudioControls.WrappedText( UiText.Format( UiText.CitationInsertionPoint, context.Path, context.Language ) ),
+            WrappedText( UiText.Format( UiText.CitationInsertionPoint, context.Path, context.Language ) ),
             new TextBlock
                 {
                     Text = UiText.CitationPreview,

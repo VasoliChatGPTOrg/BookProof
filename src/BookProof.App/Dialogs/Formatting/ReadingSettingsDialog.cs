@@ -90,12 +90,12 @@ internal sealed class ReadingSettingsDialog : StudioDialog
         {
             var row = fields.RowDefinitions.Count;
             fields.RowDefinitions.Add( new( GridLength.Auto ) );
-            StudioControls.Describe( field, label );
-            fields.Children.Add( StudioControls.At( StudioControls.Text( label ), row ) );
-            fields.Children.Add( StudioControls.At( field, row, 1 ) );
+            Describe( field, label );
+            fields.Children.Add( At( Text( label ), row ) );
+            fields.Children.Add( At( field, row, 1 ) );
             if ( state is not null )
             {
-                fields.Children.Add( StudioControls.At( state, row, 2 ) );
+                fields.Children.Add( At( state, row, 2 ) );
             }
         }
 
@@ -129,7 +129,7 @@ internal sealed class ReadingSettingsDialog : StudioDialog
                 Content = UiText.FollowBookCss,
                 IsChecked = current is null
             };
-            StudioControls.Describe( follows, UiText.Format( UiText.TwoPartDetail, label, UiText.FollowBookCss ) );
+            Describe( follows, UiText.Format( UiText.TwoPartDetail, label, UiText.FollowBookCss ) );
             var restoring = false;
 
             // An edited value is the reader's own; following the book again shows the book's value.
@@ -219,6 +219,6 @@ internal sealed class RibbonColorDialog : StudioDialog
             }
         };
         SizeToContent = SizeToContent.WidthAndHeight;
-        Content = ScrollingForm( [ DialogTitle( Title ) ], apply, StudioControls.Row( swatch, input ) );
+        Content = ScrollingForm( [ DialogTitle( Title ) ], apply, Row( swatch, input ) );
     }
 }

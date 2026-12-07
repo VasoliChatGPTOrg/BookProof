@@ -58,7 +58,7 @@ internal sealed class SourceComparisonDialog : StudioDialog
                 DialogTitle( Title ),
                 WrappedText( UiText.SourceComparisonExplanation ),
                 _file,
-                StudioControls.Row( _sideBySide,
+                Row( _sideBySide,
                     inline,
                     ActionButton( "SourceComparisonPreviousFile", UiText.PreviousFile, () => MoveFile( - 1 ) ),
                     ActionButton( "SourceComparisonNextFile", UiText.NextFile, () => MoveFile( 1 ) ),

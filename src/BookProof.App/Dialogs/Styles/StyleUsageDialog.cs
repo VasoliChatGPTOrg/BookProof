@@ -18,7 +18,7 @@ internal sealed class StyleUsageDialog : StudioDialog
         {
             Classes = { "studio-style-usage-uses" }
         }, UiText.StyleUsageLocations );
-        var empty = StudioControls.Text( UiText.StyleUsageNone, "muted" );
+        var empty = Text( UiText.StyleUsageNone, "muted" );
         var go = PrimaryButton( UiText.StyleUsageGoTo, () => ( uses.SelectedItem as DialogOption<StyleUse> )?.Value );
         Register( "StyleUsageGoTo", go );
         styles.SelectionChanged += ( _, _ ) =>
@@ -37,7 +37,7 @@ internal sealed class StyleUsageDialog : StudioDialog
             }
         };
         styles.SelectedIndex = Math.Max( 0, usage.ToList().FindIndex( entry => entry.Style.Id == selectedStyleId ) );
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.StyleUsageHelp ) ], go,
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.StyleUsageHelp ) ], go,
             new StackPanel
             {
                 Classes = { "studio-dialog-form" },

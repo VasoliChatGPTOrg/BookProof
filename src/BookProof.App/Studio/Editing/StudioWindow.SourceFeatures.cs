@@ -198,14 +198,14 @@ public sealed partial class StudioWindow
     {
         var bindings = new[]
         {
-            editor.Bind( TextEditor.BackgroundProperty, this.GetResourceObservable( "Studio.Editor.Background" ) ),
-            editor.Bind( TextEditor.ForegroundProperty, this.GetResourceObservable( "Studio.Editor.Foreground" ) ),
+            editor.Bind( BackgroundProperty, this.GetResourceObservable( "Studio.Editor.Background" ) ),
+            editor.Bind( ForegroundProperty, this.GetResourceObservable( "Studio.Editor.Foreground" ) ),
             editor.Bind( TextEditor.LineNumbersForegroundProperty, this.GetResourceObservable( "Studio.Muted" ) ),
             editor.Bind( TextEditor.SearchResultsBrushProperty, this.GetResourceObservable( "Studio.Editor.Search" ) ),
             editor.TextArea.TextView.Bind( TextView.LinkTextForegroundBrushProperty, this.GetResourceObservable( "Studio.Syntax.Keyword" ) ),
             editor.TextArea.TextView.Bind( TextView.NonPrintableCharacterBrushProperty, this.GetResourceObservable( "Studio.Muted" ) ),
-            editor.TextArea.Bind( TextArea.BackgroundProperty, this.GetResourceObservable( "Studio.Editor.Background" ) ),
-            editor.TextArea.Bind( TextArea.ForegroundProperty, this.GetResourceObservable( "Studio.Editor.Foreground" ) ),
+            editor.TextArea.Bind( BackgroundProperty, this.GetResourceObservable( "Studio.Editor.Background" ) ),
+            editor.TextArea.Bind( ForegroundProperty, this.GetResourceObservable( "Studio.Editor.Foreground" ) ),
             editor.TextArea.Bind( TextArea.CaretBrushProperty, this.GetResourceObservable( "Studio.Editor.Caret" ) ),
             editor.TextArea.Bind( TextArea.SelectionBrushProperty, this.GetResourceObservable( "Studio.Editor.Selection" ) ),
             editor.TextArea.Bind( TextArea.SelectionForegroundProperty, this.GetResourceObservable( "Studio.Editor.SelectionInk" ) ),

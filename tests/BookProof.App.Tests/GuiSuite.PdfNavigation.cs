@@ -293,7 +293,7 @@ internal sealed partial class GuiSuite
             var view = studio.State.PdfView;
             try
             {
-                Pump( studio.LoadLivePdfAsync( System.Text.Encoding.ASCII.GetBytes( "This is not a PDF." ), "broken.pdf" ) );
+                Pump( studio.LoadLivePdfAsync( "This is not a PDF."u8.ToArray(), "broken.pdf" ) );
                 throw new CheckFailedException( "Accepted an invalid PDF" );
             }
             catch ( Exception ex ) when ( ex is not CheckFailedException )
@@ -701,7 +701,7 @@ internal sealed partial class GuiSuite
 
                             if ( editor != "view-code" )
                             {
-                                var block = studio.EditorHost.GetVisualDescendants().OfType<Grid>().First( c => c.Tag is DocumentLocation { Side: BookSide.Revision } location && location.Path == path && ( ( target == "page" || target == "aux-text" ) ? location.ElementId == "aux-text" : location.ElementId == target ) );
+                                var block = studio.EditorHost.GetVisualDescendants().OfType<Grid>().First( c => c.Tag is DocumentLocation { Side: BookSide.Revision } location && location.Path == path && ( target == "page" || target == "aux-text" ? location.ElementId == "aux-text" : location.ElementId == target ) );
                                 var scroll = block.GetVisualAncestors().OfType<ScrollViewer>().First();
                                 var y = block.TranslatePoint( default, scroll )!.Value.Y;
                                 Check( y >= - 2 && y < scroll.Bounds.Height, $"Hidden target {target}: {y} / {scroll.Bounds.Height}" );

@@ -195,7 +195,7 @@ internal sealed partial class CoreSuite
                                          """;
                 CslRefused( () => CitationStyleCatalog.Import( Encoding.UTF8.GetBytes( dependent ) ), ErrorText.Format( ErrorText.CslStyleDependent, ApaStyleId ) );
                 CslRefused( () => CitationStyleCatalog.Import( new byte[] { 0x3c, 0xff, 0xfe } ), ErrorText.CslStyleMalformed );
-                CslRefused( () => CitationStyleCatalog.Import( Encoding.UTF8.GetBytes( "<style><citation>" ) ), ErrorText.CslStyleMalformed );
+                CslRefused( () => CitationStyleCatalog.Import( "<style><citation>"u8.ToArray() ), ErrorText.CslStyleMalformed );
                 CslRefused( () => CitationStyleCatalog.Import( new byte[ CslLimits.MaximumStyleCharacters * 3 + 1 ] ),
                     ErrorText.Format( ErrorText.CslStyleTooLarge, CslLimits.MaximumStyleCharacters ) );
 

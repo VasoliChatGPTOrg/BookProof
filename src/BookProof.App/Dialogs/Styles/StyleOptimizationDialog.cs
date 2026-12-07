@@ -34,14 +34,14 @@ internal sealed class StyleOptimizationOptionsDialog : StudioDialog
         var preview = PrimaryButton( UiText.Preview, () => new StyleOptimizationSettings(
             ( ( DialogOption<StyleOptimizationScope> ) scope.SelectedItem! ).Value,
             ( ( DialogOption<StyleOptimizationMode> ) mode.SelectedItem! ).Value ) );
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.OptimizationExplanation ) ],
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.OptimizationExplanation ) ],
             preview,
             new StackPanel
             {
                 Classes = { "studio-dialog-form" },
                 Children =
                 {
-                    StudioControls.Text( UiText.OptimizationScope ), scope, StudioControls.Text( UiText.OptimizationMode ), mode
+                    Text( UiText.OptimizationScope ), scope, Text( UiText.OptimizationMode ), mode
                 }
             } );
     }
@@ -90,8 +90,8 @@ internal sealed class StyleOptimizationPreviewDialog : StudioDialog
         var counts = UiText.Format( UiText.OptimizationSummary, summary.Properties, summary.RemovedSpans, summary.MergedSpans,
             summary.Rules, summary.Consolidated, summary.Skipped );
         var notices = string.Join( "\n", preview.Notices.Select( notice => notice.Path.Length == 0 ? notice.Message : notice.Path + ": " + notice.Message ) );
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( counts ),
-            StudioControls.WrappedText( refactor ? UiText.OptimizationRefactorApproval : UiText.OptimizationPreviewExplanation ) ],
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( counts ),
+            WrappedText( refactor ? UiText.OptimizationRefactorApproval : UiText.OptimizationPreviewExplanation ) ],
             _apply,
             new StackPanel
             {
@@ -101,13 +101,13 @@ internal sealed class StyleOptimizationPreviewDialog : StudioDialog
                     _suggestions,
                     _name,
                     _css,
-                    StudioControls.Text( UiText.OptimizationAffectedFiles ),
+                    Text( UiText.OptimizationAffectedFiles ),
                     _files,
-                    StudioControls.Text( UiText.OptimizationBefore ),
+                    Text( UiText.OptimizationBefore ),
                     _before,
-                    StudioControls.Text( UiText.OptimizationAfter ),
+                    Text( UiText.OptimizationAfter ),
                     _after,
-                    StudioControls.WrappedText( notices )
+                    WrappedText( notices )
                 }
             } );
         _suggestions.SelectionChanged += ( _, _ ) => RefreshFiles();

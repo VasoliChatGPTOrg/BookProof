@@ -28,7 +28,7 @@ internal static class SyncPlanner
                 : map.Map( location!, side );
             if ( target is null )
             {
-                messages.Add( UiText.Format( UiText.SyncNoTargetAnchor, StudioControls.SideCaption( side ) ) );
+                messages.Add( UiText.Format( UiText.SyncNoTargetAnchor, SideCaption( side ) ) );
             }
             else
             {

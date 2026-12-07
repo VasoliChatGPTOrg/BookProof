@@ -381,7 +381,7 @@ internal sealed partial class CoreSuite
                         Library = "group:88"
                     }
                 };
-                var imported = ReferenceImport.Parse( "kant.bib", "file", Encoding.UTF8.GetBytes( "@book{KANT1781, title = {Kritik der reinen Vernunft}, author = {Kant, Immanuel}, year = {1781}}" ) );
+                var imported = ReferenceImport.Parse( "kant.bib", "file", "@book{KANT1781, title = {Kritik der reinen Vernunft}, author = {Kant, Immanuel}, year = {1781}}"u8.ToArray() );
                 var distinct = new ReferenceImport( [ otherLibrary, .. imported.Items ], 0 ).Preview( project );
                 Check( distinct is { Added.Length: 2, Duplicates: 0, Conflicts: 0 } && distinct.Added.Select( item => item.Key.Provider ).SequenceEqual( [ "zotero", "bibtex" ] ),
                     "An item of another library or an imported file with the same title merged with the Zotero record" );

@@ -12,7 +12,7 @@ internal sealed class TextChoiceDialog : StudioDialog
             ItemsSource = options,
             SelectedIndex = 0
         };
-        StudioControls.Describe( choice, title );
+        Describe( choice, title );
         Content = ScrollingForm( [ DialogTitle( title ) ], PrimaryButton( apply, () => ( choice.SelectedItem as ViewChoice<string> )?.Value ), choice );
     }
 }

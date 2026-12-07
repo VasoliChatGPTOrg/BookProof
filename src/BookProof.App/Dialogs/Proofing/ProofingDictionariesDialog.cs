@@ -19,7 +19,7 @@ internal sealed class ProofingDictionariesDialog : StudioDialog
         }, UiText.RibbonDictionaries );
         var language = TextField( "DictionaryLanguage", "", UiText.Language );
         var term = TextField( "DictionaryTerm", "", UiText.ProofingDictionaryTerm );
-        var status = StudioControls.WrappedText( "" );
+        var status = WrappedText( "" );
         var update = ActionButton( "DictionaryUpdate", UiText.ProofingDictionaryUpdate, UpdateEntry );
         _remove = ActionButton( "DictionaryRemove", UiText.ProofingDictionaryRemove, RemoveEntry );
         var add = ActionButton( "DictionaryNew",
@@ -32,15 +32,15 @@ internal sealed class ProofingDictionariesDialog : StudioDialog
             status.Text = "";
             term.Focus();
         } );
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.ProofingProviderDictionariesReadOnly ) ],
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.ProofingProviderDictionariesReadOnly ) ],
             PrimaryButton( UiText.Apply, () => new ProofingDictionariesEdit( lists[ 0 ].ToArray(), lists[ 1 ].ToArray() ) ),
             new StackPanel
             {
                 Classes = { "studio-dialog-form" },
                 Children =
                 {
-                    scope, entries, StudioControls.Text( UiText.Language ), language,
-                    StudioControls.Text( UiText.ProofingDictionaryTerm ), term, status, StudioControls.Row( add, update, _remove )
+                    scope, entries, Text( UiText.Language ), language,
+                    Text( UiText.ProofingDictionaryTerm ), term, status, Row( add, update, _remove )
                 }
             } );
         scope.SelectionChanged += ( _, _ ) => Refresh();

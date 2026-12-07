@@ -77,7 +77,7 @@ internal sealed partial class GuiSuite
             studio.UpdateLayout();
             Check( ReferenceEquals( RequestedMenu( list ), menu ), "The list did not open its own menu" );
             string[] offered = [ "accept", "restore", "focus-correction", "skip-change", "mark-unresolved", "batch-selected" ];
-            Check( menu.Items.OfType<MenuItem>().Count() == offered.Length && offered.All( id => Item( id ).IsEnabled == ( studio.CommandUnavailable( id ) is null ) ),
+            Check( menu.Items.OfType<MenuItem>().Count() == offered.Length && offered.All( id => Item( id ).IsEnabled == studio.CommandUnavailable( id ) is null ),
                 "The difference menu does not offer the review commands with their availability: " + string.Join( "; ", offered.Select( id => $"{id} {Item( id ).IsEnabled}" ) ) );
             Check( !Item( "mark-unresolved" ).IsEnabled && ToolTip.GetTip( Item( "mark-unresolved" ) ) as string == studio.CommandUnavailable( "mark-unresolved" ), "A decision that does not apply is offered or does not say why" );
             Check( Item( "skip-change" ).Header as string == UiText.RibbonSkipChange && Item( "skip-change" ).IsEnabled, "Skip is not offered on a pending difference" );

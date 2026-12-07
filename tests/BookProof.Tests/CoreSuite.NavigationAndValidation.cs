@@ -52,7 +52,7 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var book = await Html( "<p id='same'>😀 First</p>\r\n<p id='same' data-special='x>y'>Second</p><p hidden='hidden'>Hidden</p>", "<link rel='stylesheet' href='rules.css'/>" );
-                book.Resources[ "rules.css" ] = [ .. Encoding.UTF8.GetBytes( "p{display:none;position:absolute}" ) ];
+                book.Resources[ "rules.css" ] = [ .. "p{display:none;position:absolute}"u8 ];
                 book.AttachStyles();
                 var source = book.Documents[ 0 ].Serialize();
                 var rows = Inspector.Inspect( book, new ValidationProfile() );
@@ -706,7 +706,7 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var original = await Book.LoadBytesAsync( "loose.html",
-                    Encoding.UTF8.GetBytes( "<html><body><p>Alpha beta gamma.</p>Loose delta epsilon zeta.<p>Eta theta iota.</p></body></html>" ) );
+                    "<html><body><p>Alpha beta gamma.</p>Loose delta epsilon zeta.<p>Eta theta iota.</p></body></html>"u8.ToArray() );
                 var revision = await ChapterBook( ( "one.xhtml",
                     "<p>Alpha beta gamma.</p><aside id='n1' role='doc-footnote'><p>A shown note.</p></aside><p>Delta epsilon zeta.</p><p>Eta theta iota.</p>" ) );
                 using var map = new NavigationMap( NavigationInput.Capture( original, [] ), NavigationInput.Capture( revision, [] ) );

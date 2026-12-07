@@ -27,12 +27,12 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
     private readonly TextBox _search;
     private readonly ListBox _list;
     private readonly ComboBox _locale;
-    private readonly TextBlock _details = StudioControls.WrappedText( "" );
-    private readonly TextBlock _problem = StudioControls.WrappedText( "" );
-    private readonly TextBlock _citationsHeading = StudioControls.WrappedText( "" );
-    private readonly TextBlock _citationText = StudioControls.WrappedText( "" );
-    private readonly TextBlock _bibliographyText = StudioControls.WrappedText( "" );
-    private readonly TextBlock _findings = StudioControls.WrappedText( "" );
+    private readonly TextBlock _details = WrappedText( "" );
+    private readonly TextBlock _problem = WrappedText( "" );
+    private readonly TextBlock _citationsHeading = WrappedText( "" );
+    private readonly TextBlock _citationText = WrappedText( "" );
+    private readonly TextBlock _bibliographyText = WrappedText( "" );
+    private readonly TextBlock _findings = WrappedText( "" );
     private readonly Button _use;
     private bool _showing;
 
@@ -70,7 +70,7 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
             new ListBox
             {
                 Classes = { "studio-citation-style-list" },
-                ItemTemplate = new FuncDataTemplate<ViewChoice<CitationStyleOption>?>( ( row, _ ) => StudioControls.WrappedText( row?.Caption ?? "" ) )
+                ItemTemplate = new FuncDataTemplate<ViewChoice<CitationStyleOption>?>( ( row, _ ) => WrappedText( row?.Caption ?? "" ) )
             },
             UiText.CitationStyleList );
         var import = ActionButton( "CitationStyleImport", UiText.CitationStyleImport, () => Importing = ImportAsync() );

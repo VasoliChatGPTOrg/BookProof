@@ -38,7 +38,7 @@ internal sealed partial class CoreSuite
                 foreach ( var ( profile, author, rule, lineHeight, declares ) in cases )
                 {
                     var style = PrintParagraphStyle.Read( profile, author );
-                    Check( style.LineHeightRule == rule && style.LineHeight == lineHeight && style.Css.Contains( "line-height" ) == ( declares.Length > 0 ) && style.Css.StartsWith( declares, StringComparison.Ordinal ),
+                    Check( style.LineHeightRule == rule && style.LineHeight == lineHeight && style.Css.Contains( "line-height" ) == declares.Length > 0 && style.Css.StartsWith( declares, StringComparison.Ordinal ),
                         $"The line height of [{string.Join( ", ", profile.Values.Select( value => value.Key + "=" + value.Value ) )}] is not {rule} {lineHeight}: {style.LineHeightRule} {style.LineHeight} / {style.Css}" );
                 }
 

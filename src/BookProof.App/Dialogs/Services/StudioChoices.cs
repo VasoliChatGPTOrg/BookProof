@@ -12,7 +12,7 @@ internal sealed class StudioChoices : IStudioChoices
         new ConfirmationDialog( "StudioCloseDocumentDialog",
             "studio-close-document-dialog",
             UiText.CloseDocument,
-            UiText.Format( UiText.ThisDocumentHasAnUnappliedDraftSaveProjectIncludes, StudioControls.SideCaption( location.Side ), location.Path ),
+            UiText.Format( UiText.ThisDocumentHasAnUnappliedDraftSaveProjectIncludes, SideCaption( location.Side ), location.Path ),
             ( UiText.SaveProjectThenClose, ConfirmationChoice.Save ),
             ( UiText.DiscardThisDraft, ConfirmationChoice.Discard ),
             fixedHeight: true ).ShowDialog<ConfirmationChoice>( owner );

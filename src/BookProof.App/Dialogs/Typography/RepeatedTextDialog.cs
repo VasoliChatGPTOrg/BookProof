@@ -11,8 +11,8 @@ internal sealed class RepeatedTextDialog : StudioDialog
         {
             Classes = { "studio-style-usage-uses" }
         };
-        StudioControls.Describe( list, UiText.StyleUsageLocations );
-        var summary = StudioControls.Text( "" );
+        Describe( list, UiText.StyleUsageLocations );
+        var summary = Text( "" );
         var first = ActionButton( "RepeatedFirst", UiText.RepeatedTextGoToFirst, () => Close( Selected()?.First ) );
         var dismiss = ActionButton( "RepeatedDismiss", UiText.RepeatedTextDismiss, () =>
         {
@@ -23,12 +23,12 @@ internal sealed class RepeatedTextDialog : StudioDialog
             }
         } );
         var go = PrimaryButton( UiText.RepeatedTextGoToRepeat, () => Selected()?.Repeated );
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( scope ) ],
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( scope ) ],
             go,
             new StackPanel
             {
                 Classes = { "studio-dialog-form" },
-                Children = { summary, list, StudioControls.Row( first, dismiss ) }
+                Children = { summary, list, Row( first, dismiss ) }
             } );
         list.SelectionChanged += ( _, _ ) => UpdateActions();
         Refresh();

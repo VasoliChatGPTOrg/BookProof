@@ -154,7 +154,7 @@ public sealed partial class Book
                 _importWarnings.Add( ErrorText.Format( ErrorText.MissingSpineDocument, path ) );
                 continue;
             }
-            if ( ( ( string? ) resource.Attribute( MarkupAttributes.MediaType ) ) is not ( EpubFormat.Xhtml or EpubFormat.Html ) )
+            if ( ( string? ) resource.Attribute( MarkupAttributes.MediaType ) is not ( EpubFormat.Xhtml or EpubFormat.Html ) )
                 continue;
             await AddDocumentAsync( path, Decode( content ), ct ).ConfigureAwait( false );
         }
@@ -166,7 +166,7 @@ public sealed partial class Book
         foreach ( var item in manifest.Values )
         {
             ct.ThrowIfCancellationRequested();
-            if ( ( ( string? ) item.Attribute( MarkupAttributes.MediaType ) ) is not ( EpubFormat.Xhtml or EpubFormat.Html ) )
+            if ( ( string? ) item.Attribute( MarkupAttributes.MediaType ) is not ( EpubFormat.Xhtml or EpubFormat.Html ) )
                 continue;
             var path = ResolvePath( PackagePath, ( string? ) item.Attribute( MarkupAttributes.Href ) ?? "" );
             if ( !seen.Add( path ) || !Resources.TryGetValue( path, out var content ) )

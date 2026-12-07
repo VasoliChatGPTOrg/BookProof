@@ -25,19 +25,19 @@ internal sealed class StyleMergeDialog : StyleCatalogDialog
         {
             Classes = { "studio-dialog-form" }
         };
-        var status = Register( "StyleMergeStatus", StudioControls.WrappedText( "" ) );
+        var status = Register( "StyleMergeStatus", WrappedText( "" ) );
         var merge = PrimaryButton( UiText.StyleMergeAction, () => _choice );
         Register( "StyleMergeMerge", merge );
         CheckBox[] boxes;
 
         survivor.SelectionChanged += ( _, _ ) => Rebuild();
         Rebuild();
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.StyleMergeHelp ), StudioControls.Text( UiText.StyleMergeSurvivor ), survivor ],
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.StyleMergeHelp ), Text( UiText.StyleMergeSurvivor ), survivor ],
             merge,
             new StackPanel
             {
                 Classes = { "studio-dialog-form" },
-                Children = { StudioControls.Text( UiText.StyleMergeMembers ), merged, status }
+                Children = { Text( UiText.StyleMergeMembers ), merged, status }
             } );
         return;
 

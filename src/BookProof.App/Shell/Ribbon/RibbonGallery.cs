@@ -26,11 +26,11 @@ internal static class RibbonGallery
             PlacementGravity = Avalonia.Controls.Primitives.PopupPositioning.PopupGravity.BottomRight,
             FlyoutPresenterClasses = { "studio-gallery-flyout" }
         };
-        var previous = Arrow( UiText.RibbonPreviousGalleryItems, StudioControls.Glyph( "chevron-up" ) );
+        var previous = Arrow( UiText.RibbonPreviousGalleryItems, Glyph( "chevron-up" ) );
         previous.Classes.Add( "studio-gallery-page" );
-        var next = Arrow( UiText.RibbonNextGalleryItems, StudioControls.Glyph( "chevron-down" ) );
+        var next = Arrow( UiText.RibbonNextGalleryItems, Glyph( "chevron-down" ) );
         next.Classes.Add( "studio-gallery-page" );
-        var more = Arrow( title, StudioControls.Glyph( "gallery-expand" ) );
+        var more = Arrow( title, Glyph( "gallery-expand" ) );
         more.Classes.Add( "studio-gallery-more" );
         more.Tag = menu;
         more.Click += ( _, _ ) => menu.ShowAt( viewport );
@@ -42,7 +42,7 @@ internal static class RibbonGallery
         };
         previous.Click += ( _, _ ) => viewport.Offset = new( Math.Max( 0, viewport.Offset.X - viewport.Viewport.Width ), 0 );
         next.Click += ( _, _ ) => viewport.Offset = new( Math.Min( Math.Max( 0, viewport.Extent.Width - viewport.Viewport.Width ), viewport.Offset.X + viewport.Viewport.Width ), 0 );
-        return StudioControls.Row( viewport, new StackPanel
+        return Row( viewport, new StackPanel
         {
             Classes = { "studio-gallery-navigation" },
             Children = { previous, next, more }
@@ -56,7 +56,7 @@ internal static class RibbonGallery
             Content = glyph,
             Classes = { "studio-gallery-arrow", "studio-command" }
         };
-        StudioControls.Describe( button, caption );
+        Describe( button, caption );
         return button;
     }
 }

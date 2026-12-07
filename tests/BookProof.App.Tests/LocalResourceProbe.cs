@@ -25,7 +25,7 @@ internal sealed class LocalResourceProbe : IDisposable
 
     private async Task AcceptAsync()
     {
-        var response = Encoding.ASCII.GetBytes( "HTTP/1.1 200 OK\r\nContent-Length: 2\r\nContent-Type: text/css\r\nConnection: close\r\n\r\n  " );
+        var response = "HTTP/1.1 200 OK\r\nContent-Length: 2\r\nContent-Type: text/css\r\nConnection: close\r\n\r\n  "u8.ToArray();
         try
         {
             while ( !_stop.IsCancellationRequested )

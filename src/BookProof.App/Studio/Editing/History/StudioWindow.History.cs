@@ -11,9 +11,9 @@ public sealed partial class StudioWindow
         Classes = { "studio-history-panel" }
     };
 
-    private readonly TextBlock _historySummary = StudioControls.Text( string.Empty );
-    private readonly TextBlock _historyUndoTarget = StudioControls.Text( string.Empty );
-    private readonly TextBlock _historyRedoTarget = StudioControls.Text( string.Empty );
+    private readonly TextBlock _historySummary = Text( string.Empty );
+    private readonly TextBlock _historyUndoTarget = Text( string.Empty );
+    private readonly TextBlock _historyRedoTarget = Text( string.Empty );
     private readonly ListBox _historyDrafts = new()
     {
         Classes = { "studio-history-drafts" }

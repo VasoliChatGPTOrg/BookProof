@@ -25,12 +25,12 @@ internal sealed class ProofingIgnoreDialog : StudioDialog
         all.IsEnabled = rows.Length > 0;
         list.SelectionChanged += ( _, _ ) => UpdateSelection();
         UpdateSelection();
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( rows.Length == 0 ? UiText.NoProofingIgnoreRules : UiText.ProofingIgnoreListHelp ) ],
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( rows.Length == 0 ? UiText.NoProofingIgnoreRules : UiText.ProofingIgnoreListHelp ) ],
             reveal,
             new StackPanel
             {
                 Classes = { "studio-dialog-form" },
-                Children = { list, StudioControls.Row( remove, all ) }
+                Children = { list, Row( remove, all ) }
             } );
         return;
 

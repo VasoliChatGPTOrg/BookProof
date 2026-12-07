@@ -41,7 +41,7 @@ internal sealed class ProofingIssuesPanel
         {
             PlaceholderText = UiText.FilterProofingIssues
         } );
-        StudioControls.Describe( _search, UiText.FilterProofingIssues, UiText.FilterProofingIssuesHelp );
+        Describe( _search, UiText.FilterProofingIssues, UiText.FilterProofingIssuesHelp );
         // The text property changes at once; TextChanged would follow only after the next layout pass.
         _search.WhenTextChanges( () =>
         {
@@ -60,11 +60,11 @@ internal sealed class ProofingIssuesPanel
                 // place wrap in the narrow dock.
                 ItemTemplate = new FuncDataTemplate<ViewChoice<ProofingFindingRow>?>( ( row, _ ) => row is null ? new TextBlock() : FindingsTable.Row( TableRow( row.Value ), Glyph ) )
             } );
-        StudioControls.Describe( _findings, UiText.RibbonProofingIssuesPanel );
+        Describe( _findings, UiText.RibbonProofingIssuesPanel );
         _count = Text( "", "muted" );
-        _basis = RegisterControl( names, "StudioProofingIssueBasis", StudioControls.WrappedText( "" ) );
+        _basis = RegisterControl( names, "StudioProofingIssueBasis", WrappedText( "" ) );
         _basis.Classes.Add( "muted" );
-        _detail = RegisterControl( names, "StudioProofingIssueDetail", StudioControls.WrappedText( "" ) );
+        _detail = RegisterControl( names, "StudioProofingIssueDetail", WrappedText( "" ) );
         _findings.SelectionChanged += ( _, _ ) =>
         {
             if ( !_refreshing.Suppressed )
@@ -78,7 +78,7 @@ internal sealed class ProofingIssuesPanel
             Classes = { "studio-style-usage-uses" },
             IsVisible = false
         } );
-        StudioControls.Describe( _suggestions, UiText.ProofingSuggestionChoices, UiText.ProofingSuggestionChoicesHelp );
+        Describe( _suggestions, UiText.ProofingSuggestionChoices, UiText.ProofingSuggestionChoicesHelp );
         _suggestions.SelectionChanged += ( _, _ ) =>
         {
             if ( !_refreshing.Suppressed && _suggestions.SelectedItem is string replacement )

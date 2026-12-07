@@ -115,7 +115,7 @@ internal sealed partial class CoreSuite
                 } );
                 var book = session.Project.After!;
                 const string collision = "Styles/bookproof-themes.json";
-                book.Resources[ collision ] = [ .. Encoding.UTF8.GetBytes( "{\"author\":true}" ) ];
+                book.Resources[ collision ] = [ .. "{\"author\":true}"u8 ];
                 var theme = BookThemes.Capture( book, "Saved styles" );
                 await session.ChangeBookThemeAsync( new( BookThemeOperation.Save, theme ) );
                 Check( session.Project.After!.Resources[ collision ].SequenceEqual( book.Resources[ collision ] )

@@ -93,7 +93,7 @@ public sealed record PrintImpositionPlan( PrintImpositionSettings Settings, Immu
         var left = ( Settings.SheetWidthMicrometers - across * pageWidthMicrometers ) / 2 + position * pageWidthMicrometers;
 
         // The fold is between the two pages of a side: the left page moves right, the right page left.
-        var towardsFold = across == 2 ? ( position == 0 ? side.CreepMicrometers : - side.CreepMicrometers ) : 0;
+        var towardsFold = across == 2 ? position == 0 ? side.CreepMicrometers : - side.CreepMicrometers : 0;
         return new( left + towardsFold, ( Settings.SheetHeightMicrometers - pageHeightMicrometers ) / 2 );
     }
 

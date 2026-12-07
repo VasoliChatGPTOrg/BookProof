@@ -80,7 +80,7 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
         _search = TextField( "WorkspaceDesignerSearch", "", UiText.SearchCommands );
         _search.PlaceholderText = UiText.SearchCommands;
         _catalog = Register( "WorkspaceDesignerCatalog", new ListBox(), UiText.CommandCatalog );
-        _error = Register( "WorkspaceDesignerError", StudioControls.WrappedText( "" ) );
+        _error = Register( "WorkspaceDesignerError", WrappedText( "" ) );
         _error.Classes.Add( "studio-error" );
 
         var addTab = ActionButton( "WorkspaceDesignerAddTab", UiText.AddRibbonTab, () => Edit( () => Selecting( CustomRibbonEditing.AddTab( _workspace, UiText.NewRibbonTabName ) ) ) );
@@ -142,10 +142,10 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
             Classes = { "studio-workspace-designer-column" },
             Children =
             {
-                Docked( StudioControls.Text( UiText.WorkspaceOwnTabs, "strong" ), Dock.Top ),
-                Docked( StudioControls.Row( _moveUp, _moveDown, _remove, _undoButton ), Dock.Bottom ),
+                Docked( Text( UiText.WorkspaceOwnTabs, "strong" ), Dock.Top ),
+                Docked( Row( _moveUp, _moveDown, _remove, _undoButton ), Dock.Bottom ),
                 Docked( Pair( UiText.WorkspaceEntryName, _entryName, UiText.CommandSize, _size ), Dock.Bottom ),
-                Docked( StudioControls.Row( addTab, _addGroup ), Dock.Bottom ),
+                Docked( Row( addTab, _addGroup ), Dock.Bottom ),
                 _structure
             }
         };
@@ -154,9 +154,9 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
             Classes = { "studio-workspace-designer-column" },
             Children =
             {
-                Docked( StudioControls.Text( UiText.CommandCatalog, "strong" ), Dock.Top ),
+                Docked( Text( UiText.CommandCatalog, "strong" ), Dock.Top ),
                 Docked( _search, Dock.Top ),
-                Docked( StudioControls.Row( _addCommand ), Dock.Bottom ),
+                Docked( Row( _addCommand ), Dock.Bottom ),
                 _catalog
             }
         };

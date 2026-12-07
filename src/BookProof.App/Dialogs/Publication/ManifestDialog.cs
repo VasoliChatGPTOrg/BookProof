@@ -16,9 +16,9 @@ internal sealed class ManifestDialog : StudioDialog
         _items = [ .. form.Items ];
         Title = UiText.RibbonManifest;
         Classes.Add( "studio-manifest-dialog" );
-        _summary = Register( "ManifestSummary", StudioControls.WrappedText( string.Empty ) );
+        _summary = Register( "ManifestSummary", WrappedText( string.Empty ) );
         _apply = Register( "ManifestApply", PrimaryButton( UiText.ApplyManifest, () => _items.ToImmutableArray() ) );
-        _problems = [ .. _items.Select( ( _, index ) => Register( "ManifestProblem-" + index, StudioControls.WrappedText( string.Empty ) ) ) ];
+        _problems = [ .. _items.Select( ( _, index ) => Register( "ManifestProblem-" + index, WrappedText( string.Empty ) ) ) ];
         var fields = new StackPanel
         {
             Classes = { "studio-dialog-form" }
@@ -29,7 +29,7 @@ internal sealed class ManifestDialog : StudioDialog
             fields.Children.Add( _problems[ index ] );
         }
 
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.ManifestHelp ), _summary ], _apply, fields );
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.ManifestHelp ), _summary ], _apply, fields );
         Validate();
     }
 
@@ -37,12 +37,12 @@ internal sealed class ManifestDialog : StudioDialog
     {
         var item = _items[ index ];
 
-        return StudioControls.Row(
+        return Row(
             Field( "ManifestId", item.Id, UiText.ManifestId, ( entry, text ) => entry with
             {
                 Id = text
             } ),
-            StudioControls.Text( item.Href, "muted" ),
+            Text( item.Href, "muted" ),
             Field( "ManifestMediaType", item.MediaType, UiText.ManifestMediaType, ( entry, text ) => entry with
             {
                 MediaType = text

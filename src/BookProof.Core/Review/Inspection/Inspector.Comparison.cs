@@ -50,7 +50,7 @@ public static partial class Inspector
                     ? exact : _right.Pages.FirstOrDefault( candidate => candidate.Label == page.Label && !used.Contains( candidate ) );
                 if ( match is null )
                 {
-                    _rows.Add( InspectionRow.ForRule( ChangeCategory, InspectionRule.PageMarkerRemoved, page.Label, page.Key, ErrorSeverity ) with
+                    _rows.Add( ForRule( ChangeCategory, InspectionRule.PageMarkerRemoved, page.Label, page.Key, ErrorSeverity ) with
                     {
                         Source = _beforeSource.Page( page )
                     } );
@@ -61,7 +61,7 @@ public static partial class Inspector
             }
             foreach ( var page in _right.Pages.Where( page => !used.Contains( page ) ) )
             {
-                _rows.Add( InspectionRow.ForRule( ChangeCategory, InspectionRule.PageMarkerAdded, page.Label, page.Key, WarningSeverity ) with
+                _rows.Add( ForRule( ChangeCategory, InspectionRule.PageMarkerAdded, page.Label, page.Key, WarningSeverity ) with
                 {
                     Source = _afterSource.Page( page )
                 } );
@@ -72,7 +72,7 @@ public static partial class Inspector
         {
             if ( match.Label != page.Label )
             {
-                _rows.Add( InspectionRow.ForRule( ChangeCategory, InspectionRule.PageLabelChanged, $"{page.Label} → {match.Label}", page.Key, ErrorSeverity ) with
+                _rows.Add( ForRule( ChangeCategory, InspectionRule.PageLabelChanged, $"{page.Label} → {match.Label}", page.Key, ErrorSeverity ) with
                 {
                     Source = _afterSource.Page( match )
                 } );
@@ -83,7 +83,7 @@ public static partial class Inspector
             if ( beforeContext == afterContext )
                 return;
             var message = new InspectionMessage( nameof( ErrorText.InspectionPageContextHelp ), page.Label );
-            _rows.Add( InspectionRow.ForRule( ChangeCategory, InspectionRule.PageContextChanged, message.Invariant(), page.Key,
+            _rows.Add( ForRule( ChangeCategory, InspectionRule.PageContextChanged, message.Invariant(), page.Key,
                 WarningSeverity, ContextText( beforeContext, afterContext ) ) with
             {
                 Source = _afterSource.Page( match ),
@@ -101,9 +101,9 @@ public static partial class Inspector
             var resultRefs = FootnoteReferences( after );
             var beforeNotes = before.AllDocuments.Sum( document => document.Dom.All.Count( Semantics.IsNote ) );
             var afterNotes = after.AllDocuments.Sum( document => document.Dom.All.Count( Semantics.IsNote ) );
-            _rows.Add( InspectionRow.ForRule( ChangeCategory, InspectionRule.FootnoteReferences, $"{sourceRefs.Count} → {resultRefs.Count}", WholeBook,
+            _rows.Add( ForRule( ChangeCategory, InspectionRule.FootnoteReferences, $"{sourceRefs.Count} → {resultRefs.Count}", WholeBook,
                 sourceRefs.Count == resultRefs.Count ? InformationSeverity : ErrorSeverity ) );
-            _rows.Add( InspectionRow.ForRule( ChangeCategory, InspectionRule.FootnoteBodies, $"{beforeNotes} → {afterNotes}", WholeBook, beforeNotes == afterNotes ? InformationSeverity : ErrorSeverity ) );
+            _rows.Add( ForRule( ChangeCategory, InspectionRule.FootnoteBodies, $"{beforeNotes} → {afterNotes}", WholeBook, beforeNotes == afterNotes ? InformationSeverity : ErrorSeverity ) );
             var pairs = FootnotePairing.Pair( _left, _right, cancellationToken );
             foreach ( var pair in pairs )
             {
@@ -140,7 +140,7 @@ public static partial class Inspector
             {
                 if ( !changes.HasFlag( change ) )
                     return;
-                _rows.Add( InspectionRow.ForRule( ChangeCategory, rule, value, location, severity, detail ) with
+                _rows.Add( ForRule( ChangeCategory, rule, value, location, severity, detail ) with
                 {
                     Source = source
                 } );

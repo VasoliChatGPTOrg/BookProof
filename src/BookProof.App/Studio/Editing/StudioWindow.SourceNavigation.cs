@@ -146,7 +146,7 @@ public sealed partial class StudioWindow
         if ( !OwnsSource( target ) || !target.DraftUnchanged || !Views[ context.Buffer.Side ].Editors.TryGetValue( destination.Path, out var targetEditor ) )
             return;
         SelectSourceRange( targetEditor, target.Buffer, range );
-        GlobalStatus.Text = UiText.Format( UiText.LocalReferenceOpened, context.Buffer.Side, destination.Path, ( destination.Fragment is null ? "" : " #" + destination.Fragment ) );
+        GlobalStatus.Text = UiText.Format( UiText.LocalReferenceOpened, context.Buffer.Side, destination.Path, destination.Fragment is null ? "" : " #" + destination.Fragment );
     }
 
     private void SelectSourceRange( NativeCodeEditor editor, SourceBuffer buffer, SourceSpan range )

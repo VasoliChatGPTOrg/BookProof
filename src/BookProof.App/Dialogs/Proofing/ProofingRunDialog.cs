@@ -20,7 +20,7 @@ internal sealed class ProofingRunDialog : StudioDialog, IDisposable
         {
             Maximum = Math.Max( files, 1 )
         }, UiText.ProofingRunning );
-        Content = ChoiceForm( [ DialogTitle( Title ), StudioControls.WrappedText( scope ), _progress ], null, CancelButton() );
+        Content = ChoiceForm( [ DialogTitle( Title ), WrappedText( scope ), _progress ], null, CancelButton() );
     }
 
     /// <summary>Cancelled when the person closes the dialog before the run finished.</summary>
