@@ -63,9 +63,15 @@ public sealed partial class StudioWindow
         var scroll = new ScrollViewer
         {
             Content = flow,
-            Background = renderer.Canvas,
             HorizontalScrollBarVisibility = flow.Presentation.FitToPane ? Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled : Avalonia.Controls.Primitives.ScrollBarVisibility.Auto
         };
+        // A reading scheme colors the canvas (#434); without one the theme's own, hit-testable background stays, so the wheel
+        // over the margin beside the paper still reaches this pane.
+        if ( renderer.Canvas is { } canvas )
+        {
+            scroll.Background = canvas;
+        }
+
         if ( uniform is not null )
         {
             scroll.VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Visible;
