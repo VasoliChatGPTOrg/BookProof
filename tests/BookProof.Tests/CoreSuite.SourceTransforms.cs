@@ -356,7 +356,7 @@ internal sealed partial class CoreSuite
                 Check( range.End - range.Start == 6 );
                 Check( At( "<p></|>" )!.Entries.Single().Text == "p" );
                 Check( At( "<p id='p' cl|ass='x'>" )!.Entries.Single().Text == "class" );
-                Check( !At( "<p id='p' |>" )!.Entries.Any( e => e.Text == "id" ) );
+                Check( !At( "<p id='p' |>" )!.Entries.Select( e => e.Text ).Contains( "id" ) );
                 Check( At( "<p class='bo|'>" )!.Entries.Any( e => e.Text == "book-class" ) );
                 Check( At( "<p class='body-text style-|'>" )!.Entries.Single().Text == "style-only" );
                 Check( !At( "<p class='|'>" )!.Entries.Any( e => e.Text is "svg" or "ghost" or "fake" ) );
