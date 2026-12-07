@@ -200,7 +200,7 @@ internal sealed partial class CoreSuite
     // Shared by the source comparison and split comparison tests: one owner for checking which files a source comparison
     // lists as before/after pairs, with the listed paths appended to the test's own failure message. Same gate and owner
     // request as above.
-    private static void CheckComparedFiles( IEnumerable<SourceFileComparison> files, ( string? Before, string? After )[] expected, string message ) =>
+    private static void CheckComparedFiles( IReadOnlyList<SourceFileComparison> files, ( string? Before, string? After )[] expected, string message ) =>
         Check( files.Select( file => ( file.BeforePath, file.AfterPath ) ).SequenceEqual( expected ),
             message + string.Join( ", ", files.Select( file => file.Path ) ) );
 

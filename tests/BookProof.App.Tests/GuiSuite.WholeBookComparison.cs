@@ -36,7 +36,7 @@ internal sealed partial class GuiSuite
             var studio = OpenComparison( NavigationBook(), NavigationBook() );
             var buffer = AppendToDraft( studio, "second.xhtml", "<broken>" );
             var draft = buffer.Draft;
-            var editor = SelectRevisionCode( studio, "book.xhtml", 12, 4 );
+            SelectRevisionCode( studio, "book.xhtml", 12, 4 );
             Execute( studio, "mode-edit", "current-html" );
             Check( studio.DocumentTabs.Items.OfType<TabItem>().All( tab => tab.Tag is DocumentLocation ), "Edit lost its resource tabs" );
             Check( studio.Views[ BookSide.Revision ].Editors.Count == 1 && studio.State.Scope == BookViewScope.CurrentHtml, "Edit lost its current-resource scope" );

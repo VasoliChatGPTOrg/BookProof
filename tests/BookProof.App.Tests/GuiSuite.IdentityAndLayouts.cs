@@ -309,7 +309,7 @@ internal sealed partial class GuiSuite
             var other = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             studio.Session.UpdateDraft( other, "<invalid" );
             var draft = buffer.Draft;
-            var editor = SelectRevisionCode( studio, "book.xhtml", 12, 4 );
+            SelectRevisionCode( studio, "book.xhtml", 12, 4 );
             var scope = studio.State.Scope;
             var flow = studio.State.Flow;
             Check( Option( "ignore-whitespace" ).IsChecked && Option( "ignore-soft-hyphens" ).IsChecked && !Option( "include-hidden" ).IsChecked && Option( "ignore-soft-hyphens" ).ToggleType == MenuItemToggleType.CheckBox );
@@ -323,7 +323,7 @@ internal sealed partial class GuiSuite
             Check( !studio.Session.Project.Options.IgnoreWhitespace && !Option( "ignore-whitespace" ).IsChecked && list.ItemCount > 0 );
             Execute( studio, "ignore-whitespace" );
             Check( list.ItemCount == 0 && Option( "ignore-whitespace" ).IsChecked );
-            editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+            var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             Check( editor is { SelectionStart: 12, SelectionLength: 4 } && buffer.Draft == draft && other is { Draft: "<invalid", Modified: true } && before.Resources.All( r => r.Value.SequenceEqual( original[ r.Key ] ) ) && after.GetDocumentSource( "book.xhtml" ) == changed && studio.State.Scope == scope && studio.State.Flow == flow );
             var help = Avalonia.Automation.AutomationProperties.GetHelpText( Find<MenuItem>( studio, "StudioComparisonOptions" ) )!;
             Check( help.Contains( "Ignore whitespace: On" ) && help.Contains( "Ignore soft hyphens: On" ) && help.Contains( "pending drafts are not compared" ) && help.Contains( "Hidden text: Excluded" ) );

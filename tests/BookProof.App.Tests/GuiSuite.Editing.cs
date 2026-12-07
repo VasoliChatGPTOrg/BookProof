@@ -172,14 +172,13 @@ internal sealed partial class GuiSuite
             Pump( studio.SelectedChangeTask );
             var selected = ( TextChange ) list.SelectedItem!;
             Execute( studio, "reviewed" );
-            var buffer = RewriteDraft( studio, "second.xhtml", "Paragraph twenty:", "Paragraph thirty:" );
+            RewriteDraft( studio, "second.xhtml", "Paragraph twenty:", "Paragraph thirty:" );
             Check( Find<TextBlock>( studio, "StudioChangeCount" ).Text!.Contains( "drafts pending" ) && ( ( TextChange ) list.SelectedItem! ).Fingerprint == selected.Fingerprint );
             Execute( studio, "apply-drafts" );
             var retained = ( TextChange ) list.SelectedItem!;
             Check( retained.BeforeStart == selected.BeforeStart && retained.BeforeText == selected.BeforeText && retained.Fingerprint != selected.Fingerprint && !studio.Session.Project.Reviewed.Contains( retained.Fingerprint ) );
             Check( !Find<TextBlock>( studio, "StudioChangeCount" ).Text!.Contains( "drafts pending" ) );
-            buffer = studio.Session.Open( BookSide.Revision, "second.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "Paragraph thirty:", "Paragraph 20:" ) );
+            RewriteDraft( studio, "second.xhtml", "Paragraph thirty:", "Paragraph 20:" );
             Execute( studio, "apply-drafts" );
             Check( list is { ItemCount: 1, SelectedItem: null } && Find<TextBlock>( studio, "StudioCorrectionCaption" ).Text == "No selected change", studio.GlobalStatus.Text! );
             Check( bytes.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );

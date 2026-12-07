@@ -653,7 +653,6 @@ internal sealed partial class GuiSuite
             var path = Path.Combine( TempDirectory, "incompatible-candidate.bookproof" );
             Pump( candidate.SaveAsync( path ) );
             RewriteProjectJson( path, node => node[ "Version" ] = 999 );
-            var rejected = false;
             CheckCandidateRejected( "versions 1 and 2" );
             foreach ( var field in new[] { "AllowedCssProperties", "null-anchor", "unknown-scope" } )
             {
@@ -681,7 +680,7 @@ internal sealed partial class GuiSuite
                 After = candidate.After,
                 PdfContent = [ 1, 2, 3 ]
             }.SaveAsync( path ) );
-            rejected = false;
+            var rejected = false;
             try
             {
                 Pump( studio.LoadProjectLiveAsync( path, confirmReplacement: true ) );
