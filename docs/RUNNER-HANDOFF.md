@@ -60,7 +60,9 @@ at HINT level; what is not wanted is configured off with a reason, not left to h
   highlighting (8), unknown attribute (2), missing `lang` (1), taint rules
   CommandInjection (6, likely the crash probe in `CrashReportChecks.cs`) and
   XPathInjection (4, user-authored structure XPath by design), a protected
-  member in a sealed class, two nullable warnings and four Roslyn CA rules. The
+  member in a sealed class, two nullable warnings and four Roslyn CA rules.
+  `qodana.yaml` now excludes `samples`, `docs/design` and the upstream CSL
+  locale files with reasons, which should cover most markup findings. The
   SARIF artifact cannot be downloaded here; the Qodana Cloud report link is in
   the job log.
 - **Next.** Start a CI run on main; if InspectCode reports findings, fix them from

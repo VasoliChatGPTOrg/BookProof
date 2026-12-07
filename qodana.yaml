@@ -17,11 +17,17 @@ bootstrap: curl -fsSL https://dot.net/v1/dotnet-install.sh | bash -s -- --jsonfi
 profile:
   name: qodana.recommended
 
-# Third-party sources are inspected in their own repository.
+# Third-party sources are inspected in their own repository. samples holds input books for tests and demos,
+# deliberately imperfect (OCR errors, EPUB vocabulary such as epub:type and doc-pagebreak) and compared byte for
+# byte; docs/design holds approved design mock-ups that are not shipped; the CSL locale files are upstream
+# Citation Style Language data embedded unchanged.
 exclude:
   - name: All
     paths:
       - external
+      - samples
+      - docs/design
+      - src/BookProof.Core/References/Csl/Locales
 
 # No failure condition here: the workflow judges the problem count of every severity against the
 # falling QODANA_BASELINE variable (scripts/qodana_ratchet.py).
