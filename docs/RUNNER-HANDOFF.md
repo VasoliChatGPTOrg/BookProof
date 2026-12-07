@@ -8,6 +8,54 @@ StudioWindow is the only production UI. Commit and push each completed change.
 
 ## Current state
 
+### 7 December inspection runner handoff (TD-43, #543)
+
+Main at handoff: `0028dafb`. The owner asked for zero JetBrains InspectCode findings
+at HINT level; what is not wanted is configured off with a reason, not left to hint.
+
+- **Gate.** CI job `inspectcode` in `.github/workflows/build.yml` builds the
+  solution in Debug first (the tool's own `--build` raced on
+  `BookProof.Generators.deps.json`, runs 791/792), then runs `jb inspectcode
+  --no-build --swea --severity=HINT`. `scripts/check_sarif.py` fails on any
+  warning or error and on more notes than
+  `scripts/inspectcode-baseline.json` permits (now 41; lower it on every
+  measurement, never raise it). Owner instruction: clear well below a threshold,
+  never land exactly on it.
+- **Progress.** Notes fell 1458 → 1063 → 41 with 0 warnings in the full local run
+  of `9e2ba971`; `68243c52` then fixed the 53 findings that run reported (41
+  notes, 12 warnings). Not yet measured after `68243c52`; the next CI run
+  is the first full measurement. The CI SARIF artifact cannot be downloaded from
+  this cloud environment (artifact host blocked); its log prints counts per rule.
+- **Deliberate exceptions** live in `.editorconfig` as file-scoped sections with
+  their reasons (JSON/`Enum.Parse` catalogs, the styled property attribute, the
+  single-view `TopLevel` qualifier, XPath line info, owner sets, `CslStyle.Parse`,
+  `TransformPipeline.Walk`). Target-typed `new()` is pinned there as well.
+- **Known traps.** StudioWindow sources also compile into
+  `src/BookProof.SingleView` (outside the solution): inherited `TopLevel` members
+  and usings that only the desktop project provides break it, so always build
+  `tests/BookProof.SingleView.Tests` too. Never add `ConfigureAwait( false )` in
+  App or tests (Rider's automatic pass broke 16 GUI tests; `bc52600e`,
+  `c56e2fba`, `ae74cd12`). Enum `switch` statements must name every value and
+  keep a `default` section, or the inspection reports them.
+- **Verification on main.** Local: Release build and single-view build with 0
+  warnings, format and clone gates clean, Core 612/612 at `68243c52`. Full local
+  GUI suite on the merged area passes (`9e2ba971`): 697/701, of which three were
+  repaired in `88b244b6` (#441 put View commands on the Reading ribbon too) and
+  one ("Review selected changes…") fails only under heavy load and passes alone.
+  Not run in full after `68243c52`; filtered GUI checks for its areas were run
+  at handoff.
+- **CI.** Actions does not start for this runner's pushes; the owner starts runs.
+  Build 793 (`0a658f2e`) passed tests, CodeQL and Qodana, failed only InspectCode
+  on one test warning (fixed in `1a438072`). Build 794 (`199af93d`, the #441
+  push) failed the three ribbon-ambiguity GUI tests fixed in `88b244b6`. No run
+  has tested `0028dafb` yet.
+- **Qodana.** `scripts/qodana_ratchet.py` requires a fall of 100 problems per
+  counted run from the `QODANA_BASELINE` variable; build 793 passed it. The
+  inspection passes since then should keep it falling, unverified.
+- **Next.** Start a CI run on main; if InspectCode reports findings, fix them from
+  the log and lower the baseline to the measured count. Then continue the open
+  TD issues in #611. All work is on main; the area branches were local only.
+
 ### 6 December final runner reconciliation
 
 Latest inspected source: `7df327bc004fd623255f2472fa693dc664f79655`. [Fable archive](https://github.com/VasoliChatGPTOrg/BookProof/blob/7df327bc004fd623255f2472fa693dc664f79655/docs/RUNNER-NOTES-FABLE.md) · [Opus archive](https://github.com/VasoliChatGPTOrg/BookProof/blob/7df327bc004fd623255f2472fa693dc664f79655/docs/RUNNER-NOTES-OPUS.md). These are immutable snapshots; new evidence belongs in the current runner notes and linked issues.
