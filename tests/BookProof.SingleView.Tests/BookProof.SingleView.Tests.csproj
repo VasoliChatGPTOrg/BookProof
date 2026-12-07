@@ -13,5 +13,6 @@
     <Using Include="Avalonia.Controls" />
     <Using Include="Avalonia.Headless" />
     <Using Include="Avalonia.VisualTree" />
+    <Using Include="System.Runtime.Versioning" />
   </ItemGroup>
 </Project>
