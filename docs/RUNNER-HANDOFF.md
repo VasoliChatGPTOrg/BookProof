@@ -10,22 +10,20 @@ StudioWindow is the only production UI. Commit and push each completed change.
 
 ### 7 December inspection runner handoff (TD-43, #543)
 
-Main at handoff: `0028dafb`. The owner asked for zero JetBrains InspectCode findings
+Main at handoff: `4afc1062` or later. The owner asked for zero JetBrains InspectCode findings
 at HINT level; what is not wanted is configured off with a reason, not left to hint.
 
 - **Gate.** CI job `inspectcode` in `.github/workflows/build.yml` builds the
   solution in Debug first (the tool's own `--build` raced on
   `BookProof.Generators.deps.json`, runs 791/792), then runs `jb inspectcode
   --no-build --swea --severity=HINT`. `scripts/check_sarif.py` fails on any
-  warning or error and on more notes than
-  `scripts/inspectcode-baseline.json` permits (now 41; lower it on every
-  measurement, never raise it). Owner instruction: clear well below a threshold,
-  never land exactly on it.
-- **Progress.** Notes fell 1458 → 1063 → 41 with 0 warnings in the full local run
-  of `9e2ba971`; `68243c52` then fixed the 53 findings that run reported (41
-  notes, 12 warnings). Not yet measured after `68243c52`; the next CI run
-  is the first full measurement. The CI SARIF artifact cannot be downloaded from
-  this cloud environment (artifact host blocked); its log prints counts per rule.
+  finding at all: the shrinking baseline reached zero on 2026-12-07 and, by
+  owner decision, zero is now hardcoded (no baseline file; `4afc1062`, #543).
+- **Progress.** Notes fell 1458 → 1063 → 41 → 0. The full local run of
+  `0872b43c` reported 0 notes and three empty-default warnings, fixed in
+  `4afc1062`. No CI run has measured it yet. The CI SARIF artifact cannot be
+  downloaded from this cloud environment (artifact host blocked); its log
+  prints counts per rule.
 - **Deliberate exceptions** live in `.editorconfig` as file-scoped sections with
   their reasons (JSON/`Enum.Parse` catalogs, the styled property attribute, the
   single-view `TopLevel` qualifier, XPath line info, owner sets, `CslStyle.Parse`,
