@@ -106,28 +106,27 @@ internal sealed class CommandPaletteWindow : StudioDialog, IDisposable
 
     private void HandleKeyDown( KeyEventArgs e )
     {
-        if ( e.Key == Key.Escape )
+        switch ( e.Key )
         {
-            e.Handled = true;
-            Close();
-        }
-        else if ( e.Key == Key.Enter )
-        {
-            e.Handled = true;
-            Choose();
-        }
-        else if ( Categories is not null && e.Key == Key.Tab && e.KeyModifiers.HasFlag( KeyModifiers.Control ) )
-        {
-            // Ctrl+Tab moves between categories without leaving the query, as the category strip's arrows do.
-            e.Handled = true;
-            var count = Categories.ItemCount;
-            Categories.SelectedIndex = ( Categories.SelectedIndex + ( e.KeyModifiers.HasFlag( KeyModifiers.Shift ) ? count - 1 : 1 ) ) % count;
-        }
-        else if ( Query.IsKeyboardFocusWithin && e.Key is Key.Down or Key.Up )
-        {
-            e.Handled = true;
-            Results.Focus();
-            Results.SelectedIndex = Math.Clamp( Results.SelectedIndex + ( e.Key == Key.Down ? 1 : - 1 ), 0, Math.Max( 0, Results.ItemCount - 1 ) );
+            case Key.Escape:
+                e.Handled = true;
+                Close();
+                break;
+            case Key.Enter:
+                e.Handled = true;
+                Choose();
+                break;
+            case Key.Tab when Categories is not null && e.KeyModifiers.HasFlag( KeyModifiers.Control ):
+                // Ctrl+Tab moves between categories without leaving the query, as the category strip's arrows do.
+                e.Handled = true;
+                var count = Categories.ItemCount;
+                Categories.SelectedIndex = ( Categories.SelectedIndex + ( e.KeyModifiers.HasFlag( KeyModifiers.Shift ) ? count - 1 : 1 ) ) % count;
+                break;
+            case Key.Down or Key.Up when Query.IsKeyboardFocusWithin:
+                e.Handled = true;
+                Results.Focus();
+                Results.SelectedIndex = Math.Clamp( Results.SelectedIndex + ( e.Key == Key.Down ? 1 : - 1 ), 0, Math.Max( 0, Results.ItemCount - 1 ) );
+                break;
         }
     }
 
@@ -136,7 +135,7 @@ internal sealed class CommandPaletteWindow : StudioDialog, IDisposable
     {
         var query = Query.Text ?? "";
         var category = Category;
-        IReadOnlyList<CommandMatch> commands = category switch
+        var commands = category switch
         {
             SearchCategory.Actions => _commands( query ),
             SearchCategory.All when query.Length == 0 => _commands( query ),
@@ -227,7 +226,7 @@ internal sealed class CommandPaletteWindow : StudioDialog, IDisposable
             ColumnDefinitions = new( "Auto,*,Auto" ),
             Classes = { "studio-command-palette-row" }
         };
-        var glyph = icon is { } id ? Glyph( id ) : new Viewbox();
+        var glyph = icon is not null ? Glyph( icon ) : new Viewbox();
         glyph.Classes.Add( "studio-command-palette-icon" );
         row.Children.Add( glyph );
         row.Classes.Set( "studio-command-unavailable", unavailable );

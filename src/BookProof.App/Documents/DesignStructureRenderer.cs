@@ -77,9 +77,7 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
     {
         if ( !paragraphs.TryGetValue( element, out var paragraph ) )
             return Children( element );
-        if ( paragraph is null )
-            return [];
-        return new[] { paragraph }.Concat( EmbeddedContent( element ) );
+        return paragraph is null ? [] : new[] { paragraph }.Concat( EmbeddedContent( element ) );
     }
 
     private IEnumerable<Control> EmbeddedContent( IElement parent )
@@ -110,19 +108,18 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
         for ( var index = 0; index < items.Length; index ++ )
         {
             var item = items[ index ];
-            if ( !DesignTextRenderer.IsHidden( item ) )
+            if ( DesignTextRenderer.IsHidden( item ) )
+                continue;
+            var row = new Grid
             {
-                var row = new Grid
-                {
-                    ColumnDefinitions = new( "Auto,*" ),
-                    Classes = { "studio-design-list-item", DocumentFlowPanel.BoundaryClass }
-                };
-                row.Children.Add( Text( ordered ? ordinals[ index ].ToString( CultureInfo.InvariantCulture ) + "." : ListBullet ) );
-                var content = Stack( Content( item ) );
-                Grid.SetColumn( content, 1 );
-                row.Children.Add( content );
-                yield return row;
-            }
+                ColumnDefinitions = new( "Auto,*" ),
+                Classes = { "studio-design-list-item", DocumentFlowPanel.BoundaryClass }
+            };
+            row.Children.Add( Text( ordered ? ordinals[ index ].ToString( CultureInfo.InvariantCulture ) + "." : ListBullet ) );
+            var content = Stack( Content( item ) );
+            Grid.SetColumn( content, 1 );
+            row.Children.Add( content );
+            yield return row;
         }
     }
 
@@ -214,16 +211,15 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
         ToolTip.SetTip( host, element.GetAttribute( MarkupAttributes.Title ) ?? UiText.EditImageHelp );
         host.Click += ( _, args ) =>
         {
-            if ( ReferenceEquals( args.Source, host ) )
+            if ( !ReferenceEquals( args.Source, host ) )
+                return;
+            if ( inlineSvg )
             {
-                if ( inlineSvg )
-                {
-                    openCode( element );
-                }
-                else
-                {
-                    selectImage( element );
-                }
+                openCode( element );
+            }
+            else
+            {
+                selectImage( element );
             }
         };
         host.Loaded += ( _, _ ) => events.Start( async () =>

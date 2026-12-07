@@ -95,7 +95,7 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
         _moveDown = ActionButton( "WorkspaceDesignerMoveDown", UiText.MoveEntryLater, () => Move( 1 ) );
         _remove = ActionButton( "WorkspaceDesignerRemove", UiText.RibbonDelete, () => Edit( () => _selected is { } at ? CustomRibbonEditing.Remove( _workspace, at ) : null ) );
         _undoButton = ActionButton( "WorkspaceDesignerUndo", UiText.Undo, Undo );
-        _save = Register( "WorkspaceDesignerSave", PrimaryButton( UiText.Save, () => Candidate() ) );
+        _save = Register( "WorkspaceDesignerSave", PrimaryButton( UiText.Save, Candidate ) );
 
         _structure.SelectionChanged += ( _, _ ) =>
         {
@@ -201,7 +201,7 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
         edit is { } done ? ( done.Workspace, done.Selected ) : null;
 
     /// <summary>Carries a dragged entry to the place of the entry it was released on; a drop that does not apply changes nothing.</summary>
-    internal void DropEntry( RibbonEntry from, RibbonEntry onto ) => Edit( () => Selecting( CustomRibbonEditing.Drop( _workspace, from, onto ) ) );
+    private void DropEntry( RibbonEntry from, RibbonEntry onto ) => Edit( () => Selecting( CustomRibbonEditing.Drop( _workspace, from, onto ) ) );
 
     /// <summary>The entry whose row is under the pointer, wherever the press that started the drag was captured.</summary>
     private RibbonEntry? EntryAt( Avalonia.Input.PointerEventArgs pointer ) =>

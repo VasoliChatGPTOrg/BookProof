@@ -142,26 +142,23 @@ internal sealed class DesignTextRenderer( Control theme,
 
         void Append( INode node )
         {
-            if ( node is IText text )
+            switch ( node )
             {
-                var direct = markDirect && text.Data.Length > 0 && DirectFormattingMarks.IsDirect( text, element );
-                directRanges += direct ? 1 : 0;
-                AddText( target,
-                    text,
-                    InlineTypography( text, element, UsesUniformTypography ),
-                    fonts?.Of( text ) ?? default,
-                    positions,
-                    direct ? StylePresentation.MergeDecorations( display.TextDecorations, DirectFormattingMark() ) : display.TextDecorations );
-                return;
-            }
-            if ( node is IElement el )
-            {
-                if ( SkipsInlineContent( el ) )
+                case IText text:
+                    var direct = markDirect && text.Data.Length > 0 && DirectFormattingMarks.IsDirect( text, element );
+                    directRanges += direct ? 1 : 0;
+                    AddText( target,
+                        text,
+                        InlineTypography( text, element, UsesUniformTypography ),
+                        fonts?.Of( text ) ?? default,
+                        positions,
+                        direct ? StylePresentation.MergeDecorations( display.TextDecorations, DirectFormattingMark() ) : display.TextDecorations );
                     return;
-                if ( el.LocalName == HtmlTags.LineBreak )
-                {
+                case IElement el when SkipsInlineContent( el ):
+                    return;
+                case IElement el when el.LocalName == HtmlTags.LineBreak:
                     target.Add( new LineBreak() );
-                }
+                    break;
             }
             foreach ( var child in node.ChildNodes )
             {
@@ -324,9 +321,9 @@ internal sealed class DesignTextRenderer( Control theme,
         {
             var run = new Run( content )
             {
-                BaselineAlignment = typography.Baseline
+                BaselineAlignment = typography.Baseline,
+                TextDecorations = StylePresentation.MergeDecorations( inheritedDecorations, typography.Decorations )
             };
-            run.TextDecorations = StylePresentation.MergeDecorations( inheritedDecorations, typography.Decorations );
             if ( typography.Weight is { } weight )
             {
                 run.FontWeight = weight;

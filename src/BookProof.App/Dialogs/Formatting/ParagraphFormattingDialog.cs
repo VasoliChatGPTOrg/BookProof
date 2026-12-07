@@ -110,6 +110,4 @@ internal class CssPropertyDialog : StudioDialog
 
 internal sealed class ParagraphFormattingDialog( ParagraphFormatRequest request ) : CssPropertyDialog(
     UiText.DirectParagraphFormatting, UiText.Format( UiText.DirectParagraphFormattingHelp, request.Paragraphs ),
-    UiText.ApplyToSelectedParagraphs, request.Fields )
-{
-}
+    UiText.ApplyToSelectedParagraphs, request.Fields );

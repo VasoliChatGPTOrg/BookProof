@@ -18,7 +18,7 @@ public sealed partial class DocumentFlowPanel
 
     internal ( AnnotationMargin Side, double Width ) NoteMargin
     {
-        get => field;
+        get;
         set
         {
             field = value;

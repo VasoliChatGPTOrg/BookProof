@@ -14,14 +14,12 @@ internal sealed class BookFontCollection( Uri key ) : FontCollectionBase
     internal bool TryAdd( string family, ImmutableArray<byte> bytes )
     {
         // The platform typeface keeps reading its tables from the stream, so the stream lives as long as the face.
-        var stream = new MemoryStream( bytes.ToArray(), false );
-        if ( !TryAddGlyphTypeface( stream, out var face ) )
-        {
-            stream.Dispose();
-            return false;
-        }
+        var stream = new MemoryStream( [ .. bytes ], false );
         // The face is listed under the family its file names as well; Design asks only for the CSS family.
-        return face.FamilyName == family || TryAddGlyphTypeface( family, new FontCollectionKey( face.Style, face.Weight, face.Stretch ), face );
+        if ( TryAddGlyphTypeface( stream, out var face ) )
+            return face.FamilyName == family || TryAddGlyphTypeface( family, new FontCollectionKey( face.Style, face.Weight, face.Stretch ), face );
+        stream.Dispose();
+        return false;
     }
 }
 
@@ -73,11 +71,7 @@ internal static class BookFontFaces
         if ( Collections.TryGetValue( key, out var registered ) )
             return registered;
         var collection = new BookFontCollection( new Uri( key ) );
-        var loaded = false;
-        foreach ( var file in files )
-        {
-            loaded |= collection.TryAdd( family, file );
-        }
+        var loaded = files.Aggregate( false, ( any, file ) => any | collection.TryAdd( family, file ) );
         if ( loaded )
         {
             FontManager.Current.AddFontCollection( collection );

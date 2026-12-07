@@ -9,7 +9,7 @@ internal sealed class LanguageInventoryDialog : StudioDialog
         var languages = uses
             .GroupBy( use => string.IsNullOrWhiteSpace( use.Language ) ? UiText.NotSpecified : use.Language!, StringComparer.OrdinalIgnoreCase )
             .OrderBy( group => group.Key, StringComparer.CurrentCultureIgnoreCase )
-            .Select( group => new ViewChoice<ContentLanguageUse[]>( group.ToArray(), UiText.Format( UiText.LanguageInventoryCount, group.Key, group.Count() ) ) )
+            .Select( group => new ViewChoice<ContentLanguageUse[]>( [ .. group ], UiText.Format( UiText.LanguageInventoryCount, group.Key, group.Count() ) ) )
             .ToArray();
         var choose = new ComboBox
         {

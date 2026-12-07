@@ -98,11 +98,10 @@ internal sealed class SourceColumnLayout : IDisposable
         Explain( divider, UiText.SourceColumnDividerHelp );
         divider.KeyDown += ( _, e ) =>
         {
-            if ( e.Key == Key.Home )
-            {
-                Balance();
-                e.Handled = true;
-            }
+            if ( e.Key != Key.Home )
+                return;
+            Balance();
+            e.Handled = true;
         };
         divider.DoubleTapped += ( _, e ) =>
         {

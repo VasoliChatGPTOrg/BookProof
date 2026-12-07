@@ -14,7 +14,6 @@ internal abstract class TransformReviewDialog<TSelection> : StudioDialog, IDispo
     where TSelection : class, ITransformSelection<TSelection>
 {
     private readonly LatestOperation _work = new();
-    private readonly Button _apply;
     private readonly Button _accept, _reject, _acceptAll, _rejectAll;
     private readonly TextBlock _status = new()
     {
@@ -47,12 +46,12 @@ internal abstract class TransformReviewDialog<TSelection> : StudioDialog, IDispo
         _reject = ActionButton( "TransformReject", UiText.TransformReject, () => DecideSelected( false ) );
         _acceptAll = ActionButton( "TransformAcceptAll", UiText.TransformAcceptAll, () => Choose( selection => selection.WithAll( true ) ) );
         _rejectAll = ActionButton( "TransformRejectAll", UiText.TransformRejectAll, () => Choose( selection => selection.WithAll( false ) ) );
-        _apply = PrimaryButton( UiText.TransformApply, Choice );
-        Register( "TransformApply", _apply, UiText.TransformApply );
+        ApplyButton = PrimaryButton( UiText.TransformApply, Choice );
+        Register( "TransformApply", ApplyButton, UiText.TransformApply );
     }
 
     /// <summary>The button that returns the accepted changes; it is enabled only for accepted changes of a current dry run.</summary>
-    protected Button ApplyButton => _apply;
+    protected Button ApplyButton { get; }
 
     /// <summary>The dry run in progress, if any; a test or a closing dialog waits for it.</summary>
     internal Task PreviewTask { get; private set; } = Task.CompletedTask;
@@ -242,17 +241,16 @@ internal abstract class TransformReviewDialog<TSelection> : StudioDialog, IDispo
         }
 
         _status.Text = _work.IsRunning ? PreviewRunning
-            : _refusal is not null ? _refusal
-            : Selection is null ? PreviewRequired
+            : _refusal ?? ( Selection is null ? PreviewRequired
             : !current ? PreviewStale
-            : Summary;
+            : Summary );
         _status.Classes.Set( "studio-file-error", _refusal is not null );
         var reviewing = current && !_work.IsRunning;
         _acceptedCount.Text = reviewing ? UiText.Format( UiText.TransformAcceptedCount, Selection!.Accepted.Count, count ) : "";
         var chosen = reviewing && _changes.SelectedItem is ViewChoice<int>;
         _accept.IsEnabled = _reject.IsEnabled = chosen;
         _acceptAll.IsEnabled = _rejectAll.IsEnabled = reviewing && count > 0;
-        _apply.IsEnabled = reviewing && Selection!.Accepted.Count > 0;
+        ApplyButton.IsEnabled = reviewing && Selection!.Accepted.Count > 0;
     }
 
     /// <summary>Accepts or rejects the selected change; the changes it reads, or that read it, follow it, and their rows say so.</summary>
@@ -307,14 +305,14 @@ internal abstract class TransformReviewDialog<TSelection> : StudioDialog, IDispo
     private static void Show( SelectableTextBlock text, SourceTextRange? changed, string source, string mark = "" )
     {
         var inlines = new InlineCollection();
-        if ( changed is { } range )
+        if ( changed is not null )
         {
-            inlines.Add( new Run( source[ .. range.Offset ] ) );
-            inlines.Add( new Run( source.Substring( range.Offset, range.Length ) )
+            inlines.Add( new Run( source[ .. changed.Offset ] ) );
+            inlines.Add( new Run( source.Substring( changed.Offset, changed.Length ) )
             {
                 Classes = { mark }
             } );
-            inlines.Add( new Run( source[ ( range.Offset + range.Length ) .. ] ) );
+            inlines.Add( new Run( source[ ( changed.Offset + changed.Length ) .. ] ) );
         }
 
         text.Inlines = inlines;

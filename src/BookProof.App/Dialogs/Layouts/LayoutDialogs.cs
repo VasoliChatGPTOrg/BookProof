@@ -67,8 +67,7 @@ internal sealed class ManageLayoutsDialog : StudioDialog
         name.MaxLength = NamedLayouts.MaximumNameLength;
         var note = Register( "ManagedLayoutNote", WrappedText( "" ) );
 
-        Button rename, duplicate, delete;
-        rename = ActionButton( "ManagedLayoutRename",
+        var rename = ActionButton( "ManagedLayoutRename",
             UiText.RibbonRename,
             () =>
         {
@@ -76,13 +75,13 @@ internal sealed class ManageLayoutsDialog : StudioDialog
             _layouts = NamedLayouts.Rename( _layouts, Selected()!, renamed );
             ShowLayouts( renamed );
         } );
-        duplicate = ActionButton( "ManagedLayoutDuplicate", UiText.DuplicateStyle, () =>
+        var duplicate = ActionButton( "ManagedLayoutDuplicate", UiText.DuplicateStyle, () =>
         {
             var source = Selected()!;
             _layouts = NamedLayouts.Duplicate( _layouts, reserved, source );
             ShowLayouts( source );
         } );
-        delete = ActionButton( "ManagedLayoutDelete", UiText.RibbonDelete, () =>
+        var delete = ActionButton( "ManagedLayoutDelete", UiText.RibbonDelete, () =>
         {
             _layouts = NamedLayouts.Delete( _layouts, Selected()! );
             ShowLayouts( null );

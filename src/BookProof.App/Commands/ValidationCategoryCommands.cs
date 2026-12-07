@@ -26,13 +26,10 @@ internal static class ValidationCategoryCommands
     /// <summary>Whether <paramref name="id"/> is a category command, and the family it lists.</summary>
     internal static bool TryFind( string id, out ValidationRuleFamily? family )
     {
-        foreach ( var command in Commands )
+        foreach ( var command in Commands.Where( command => command.Id == id ) )
         {
-            if ( command.Id == id )
-            {
-                family = command.Family;
-                return true;
-            }
+            family = command.Family;
+            return true;
         }
         family = null;
         return false;

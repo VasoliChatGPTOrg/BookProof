@@ -80,7 +80,10 @@ internal sealed class CssRulesDialog : OrderedRulesDialog<CssTransformRule, CssT
 
     protected override IEnumerable<TransformRuleProblem> Problems() => new CssTransformRuleSet( Rules ).Validate()
         .Select( problem => _unreadable.TryGetValue( problem.RuleId, out var piece )
-            ? new TransformRuleProblem( problem.RuleId, Core.Localization.ErrorText.Format( Core.Localization.ErrorText.CssRuleOperationNotValid, Rules.First( rule => rule.Id == problem.RuleId ).Name, piece ) )
+            ? problem with
+            {
+                Message = Core.Localization.ErrorText.Format( Core.Localization.ErrorText.CssRuleOperationNotValid, Rules.First( rule => rule.Id == problem.RuleId ).Name, piece )
+            }
             : problem );
 
     protected override void Fill( CssTransformRule rule )

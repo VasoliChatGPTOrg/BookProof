@@ -40,21 +40,19 @@ internal sealed partial class TypographyDialog : StudioDialog, IDisposable
         Title = UiText.TypographyCorrections;
         var options = request.Options;
         _scope = ChoiceField( "TypographyScope",
-            new DialogOption<TypographyScope>[]
-        {
-            new( TypographyScope.Selection, UiText.SelectedText ),
-            new( TypographyScope.CurrentHtml, UiText.CurrentHtml )
-        },
+            [
+                new( TypographyScope.Selection, UiText.SelectedText ),
+                new( TypographyScope.CurrentHtml, UiText.CurrentHtml )
+            ],
             request.Anchor == request.Active ? TypographyScope.CurrentHtml : options.Scope,
             UiText.TypographyScope );
         _quotes = ChoiceField( "TypographyQuotes",
-            new DialogOption<QuoteConvention>[]
-        {
-            new( QuoteConvention.LanguageDefault, UiText.QuotesFromLanguage ),
-            new( QuoteConvention.English, UiText.EnglishQuotes ),
-            new( QuoteConvention.LowHigh, UiText.LowHighQuotes ),
-            new( QuoteConvention.Guillemets, UiText.GuillemetQuotes )
-        },
+            [
+                new( QuoteConvention.LanguageDefault, UiText.QuotesFromLanguage ),
+                new( QuoteConvention.English, UiText.EnglishQuotes ),
+                new( QuoteConvention.LowHigh, UiText.LowHighQuotes ),
+                new( QuoteConvention.Guillemets, UiText.GuillemetQuotes )
+            ],
             options.Quotes,
             UiText.QuoteConvention );
         _language = TextField( "TypographyLanguage", options.Language.Length > 0 ? options.Language : request.Language ?? "", UiText.TypographyLanguage );

@@ -273,7 +273,7 @@ internal abstract class OrderedRulesDialog<TRule, TSelection> : TransformReviewD
     /// shows the selected rule's problem. <paramref name="fill"/> also loads the selected rule into the editor, which an edit
     /// made in the editor itself does not, so the field being typed in keeps its caret.
     /// </summary>
-    protected void ShowRules( bool fill )
+    private void ShowRules( bool fill )
     {
         var problems = Problems().ToDictionary( problem => problem.RuleId, problem => problem.Message, StringComparer.Ordinal );
         var current = Selection is not null && PreviewCurrent;

@@ -20,10 +20,10 @@ internal sealed class StyleReplacementDialog : StyleCatalogDialog
         var source = ChoiceField( "StyleReplacementSource", options, styles.FirstOrDefault( style => style.Id == catalog.SelectedStyleId ) ?? styles[ 0 ], UiText.StyleReplacementSource );
         var target = ChoiceField( "StyleReplacementTarget", options, styles.FirstOrDefault( style => style.Id != ( ( DialogOption<NamedStyle> ) source.SelectedItem! ).Value.Id ) ?? styles[ 0 ], UiText.StyleReplacementTarget );
         DialogOption<string?>[] scopes = [ new( null, UiText.OptimizationEntireEpub ),
-            .. ( activePath is null ? [] : new[]
+            .. activePath is null ? [] : new[]
 {
     new DialogOption<string?>( activePath, UiText.Format( UiText.StyleReplacementDocument, activePath ) )
-} ) ];
+} ];
         var scope = ChoiceField( "StyleReplacementScope", scopes, null, UiText.OptimizationScope );
         var matches = Register( "StyleReplacementMatches", new ListBox
         {

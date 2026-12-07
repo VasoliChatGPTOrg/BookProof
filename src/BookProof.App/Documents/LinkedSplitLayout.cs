@@ -96,11 +96,10 @@ internal sealed class LinkedSplitLayout : IDisposable
         };
         divider.KeyDown += ( _, e ) =>
         {
-            if ( e.Key == Key.Home )
-            {
-                Balance();
-                e.Handled = true;
-            }
+            if ( e.Key != Key.Home )
+                return;
+            Balance();
+            e.Handled = true;
         };
         return divider;
     }

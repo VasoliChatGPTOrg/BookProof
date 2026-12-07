@@ -5,7 +5,7 @@ internal sealed record ProofingDictionariesEdit( ProofingTerm[] Project, Proofin
 internal sealed class ProofingDictionariesDialog : StudioDialog
 {
     /// <summary>The remove button, which the selection enables; it exists once the constructor created it.</summary>
-    private Button? _remove;
+    private readonly Button? _remove;
 
     internal ProofingDictionariesDialog( IReadOnlyList<ProofingTerm> project, IReadOnlyList<ProofingTerm> personal )
     {
@@ -33,7 +33,7 @@ internal sealed class ProofingDictionariesDialog : StudioDialog
             term.Focus();
         } );
         Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.ProofingProviderDictionariesReadOnly ) ],
-            PrimaryButton( UiText.Apply, () => new ProofingDictionariesEdit( lists[ 0 ].ToArray(), lists[ 1 ].ToArray() ) ),
+            PrimaryButton( UiText.Apply, () => new ProofingDictionariesEdit( [ .. lists[ 0 ] ], [ .. lists[ 1 ] ] ) ),
             new StackPanel
             {
                 Classes = { "studio-dialog-form" },
@@ -69,10 +69,7 @@ internal sealed class ProofingDictionariesDialog : StudioDialog
             var selected = Selected();
             language.Text = selected?.Language ?? "";
             term.Text = selected?.Text ?? "";
-            if ( _remove is not null )
-            {
-                _remove.IsEnabled = selected is not null;
-            }
+            _remove?.IsEnabled = selected is not null;
 
             status.Text = "";
         }
@@ -104,11 +101,10 @@ internal sealed class ProofingDictionariesDialog : StudioDialog
 
         void RemoveEntry()
         {
-            if ( Selected() is { } selected )
-            {
-                Current().Remove( selected );
-                Refresh();
-            }
+            if ( Selected() is not { } selected )
+                return;
+            Current().Remove( selected );
+            Refresh();
         }
     }
 }

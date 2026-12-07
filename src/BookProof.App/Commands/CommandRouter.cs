@@ -181,10 +181,15 @@ internal sealed class CommandRouter( Func<string?> unavailable )
         var command = ShortcutConvention.Current.IsCommand( key.KeyModifiers );
         if ( command && !key.KeyModifiers.HasFlag( KeyModifiers.Alt ) && !source )
         {
-            if ( key.Key == Key.Y )
-                return "redo";
-            if ( key.Key == Key.K && key.KeyModifiers == ShortcutConvention.Current.CommandKey || key.Key == Key.Q && !ShortcutConvention.Current.MacOS || key.Key == Key.P && key.KeyModifiers.HasFlag( KeyModifiers.Shift ) )
-                return "command-search";
+            switch ( key.Key )
+            {
+                case Key.Y:
+                    return "redo";
+                case Key.K when key.KeyModifiers == ShortcutConvention.Current.CommandKey:
+                case Key.Q when !ShortcutConvention.Current.MacOS:
+                case Key.P when key.KeyModifiers.HasFlag( KeyModifiers.Shift ):
+                    return "command-search";
+            }
         }
         var scope = source ? ShortcutScope.Source : ShortcutScope.Workspace;
         return StudioCommandCatalog.Definitions.FirstOrDefault( definition =>

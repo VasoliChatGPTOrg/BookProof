@@ -22,7 +22,7 @@ internal static class TableEditingCommands
         new( "table-split-cell", TableOperation.SplitCell, UiText.RibbonSplitCell )
     ];
 
-    internal static ImmutableArray<CommandDefinition> Definitions { get; } = Actions.Select( action => new CommandDefinition( action.Id, action.Title, UiText.Table, Icon: "table" ) ).ToImmutableArray();
+    internal static ImmutableArray<CommandDefinition> Definitions { get; } = [ .. Actions.Select( action => new CommandDefinition( action.Id, action.Title, UiText.Table, Icon: "table" ) ) ];
 
     internal static IEnumerable<string> Ids => Actions.Select( action => action.Id );
 }

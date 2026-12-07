@@ -28,7 +28,7 @@ internal sealed class FileNameDialog : StudioDialog
             fields.Children.Add( Labeled( UiText.DocumentTitle, _title ) );
         }
 
-        Content = ScrollingForm( [ DialogTitle( request.Heading ), WrappedText( UiText.FileNameExplanation ) ], PrimaryButton( UiText.ApplyFileName, () => Candidate() ), fields );
+        Content = ScrollingForm( [ DialogTitle( request.Heading ), WrappedText( UiText.FileNameExplanation ) ], PrimaryButton( UiText.ApplyFileName, Candidate ), fields );
     }
 
     internal FileNameChoice Candidate() => new( _name.Text ?? "", _title?.Text );

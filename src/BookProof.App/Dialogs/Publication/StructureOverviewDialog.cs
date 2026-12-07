@@ -16,7 +16,8 @@ internal sealed record StructureOverviewChoice( StructureNode? Node, string? Com
 /// </summary>
 internal sealed class StructureOverviewDialog : StudioDialog
 {
-    internal const string EditContentsCommand = "toc", EditManifestCommand = "edit-manifest";
+    private const string EditContentsCommand = "toc";
+    internal const string EditManifestCommand = "edit-manifest";
 
     private readonly StructureOverviewRequest _request;
     private readonly Dictionary<StructureNodeKind, ListBox> _lists = [];

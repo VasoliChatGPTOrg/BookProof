@@ -11,7 +11,7 @@ internal abstract class CitationDialog : StudioDialog
 
     protected static string? LocatorOf( ComboBox type ) => ( type.SelectedItem as DialogOption<string?> )?.Value;
 
-    protected void ShowLocator( ComboBox type, string? locator ) => type.SelectedItem = _locators.First( option => option.Value == locator );
+    private void ShowLocator( ComboBox type, string? locator ) => type.SelectedItem = _locators.First( option => option.Value == locator );
 
     /// <summary>Whether every cited record has either no locator or a locator with a value, and at least one record is cited.</summary>
     protected static bool CompleteCluster( IReadOnlyCollection<CitationItem> items ) =>
@@ -65,7 +65,7 @@ internal abstract class CitationDialog : StudioDialog
         suppress.IsCheckedChanged += ( _, _ ) => Store();
         library.SelectionChanged += ( _, _ ) => Update();
         ShowCitedItems( 0 );
-        return [ cited, Row( [ up, down, remove ] ), Row( [ library, add ] ), locatorType, locatorValue, prefix, suffix, suppress ];
+        return [ cited, Row( up, down, remove ), Row( library, add ), locatorType, locatorValue, prefix, suffix, suppress ];
 
         void ShowCitedItems( int selected )
         {
@@ -125,7 +125,7 @@ internal abstract class CitationDialog : StudioDialog
 
         void Add()
         {
-            if ( library.SelectedItem is not ViewChoice<BibliographicItem> { } choice || items.Any( item => item.Key == choice.Value.Key ) )
+            if ( library.SelectedItem is not ViewChoice<BibliographicItem> choice || items.Any( item => item.Key == choice.Value.Key ) )
                 return;
             items.Add( new( choice.Value.Key ) );
             ShowCitedItems( items.Count - 1 );

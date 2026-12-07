@@ -16,11 +16,10 @@ internal sealed class RepeatedTextDialog : StudioDialog
         var first = ActionButton( "RepeatedFirst", UiText.RepeatedTextGoToFirst, () => Close( Selected()?.First ) );
         var dismiss = ActionButton( "RepeatedDismiss", UiText.RepeatedTextDismiss, () =>
         {
-            if ( Selected() is { } finding )
-            {
-                remaining.Remove( finding );
-                Refresh();
-            }
+            if ( Selected() is not { } finding )
+                return;
+            remaining.Remove( finding );
+            Refresh();
         } );
         var go = PrimaryButton( UiText.RepeatedTextGoToRepeat, () => Selected()?.Repeated );
         Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( scope ) ],

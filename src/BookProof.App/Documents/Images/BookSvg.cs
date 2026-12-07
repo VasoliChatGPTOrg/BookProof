@@ -21,8 +21,9 @@ internal static partial class BookSvg
     private static readonly XNamespace Svg = XmlNamespaces.Svg;
     private static readonly XNamespace Xlink = XmlNamespaces.Xlink;
 
-    private static readonly HashSet<string> Elements = new( StringComparer.Ordinal )
-    {
+    private static readonly HashSet<string> Elements =
+    [
+        with( StringComparer.Ordinal ),
         "svg",
         "g",
         "defs",
@@ -48,10 +49,11 @@ internal static partial class BookSvg
         "pattern",
         "marker",
         "style"
-    };
+    ];
 
-    private static readonly HashSet<string> Attributes = new( StringComparer.Ordinal )
-    {
+    private static readonly HashSet<string> Attributes =
+    [
+        with( StringComparer.Ordinal ),
         "id",
         "class",
         "style",
@@ -130,14 +132,14 @@ internal static partial class BookSvg
         "letter-spacing",
         "word-spacing",
         "space"
-    };
+    ];
 
     // The function name is matched in either case without IgnoreCase, which the generator cannot combine with the quote
     // backreference; the identifier class already admits both cases.
     [ GeneratedRegex( @"[Uu][Rr][Ll]\s*\(\s*(['""]?)#([a-zA-Z0-9_.:-]+)\1\s*\)", RegexOptions.CultureInvariant ) ]
     private static partial Regex LocalPaint();
 
-    [ GeneratedRegex( @"^[a-zA-Z0-9_.:-]+$", RegexOptions.CultureInvariant ) ]
+    [ GeneratedRegex( "^[a-zA-Z0-9_.:-]+$", RegexOptions.CultureInvariant ) ]
     private static partial Regex LocalId();
 
     internal static Bitmap? Render( string xml, string path, string? fragment, IReadOnlyDictionary<string, ImmutableArray<byte>> resources, double scale )
@@ -161,9 +163,7 @@ internal static partial class BookSvg
             clean.Save( stream, SaveOptions.DisableFormatting );
             stream.Position = 0;
             using var svg = new SKSvg();
-            if ( svg.Load( stream ) is not { } picture )
-                return null;
-            return Rasterize( picture, scale );
+            return svg.Load( stream ) is { } picture ? Rasterize( picture, scale ) : null;
         }
         catch ( Exception error ) when ( error is XmlException or ArgumentException or InvalidOperationException or IOException or InvalidDataException or NotSupportedException or FormatException )
         {
@@ -235,13 +235,14 @@ internal static partial class BookSvg
             }
             foreach ( var node in element.Nodes() )
             {
-                if ( node is XElement child )
+                switch ( node )
                 {
-                    target.Add( Copy( child, depth + 1 ) );
-                }
-                else if ( node is XText text )
-                {
-                    target.Add( new XText( text.Value ) );
+                    case XElement child:
+                        target.Add( Copy( child, depth + 1 ) );
+                        break;
+                    case XText text:
+                        target.Add( new XText( text.Value ) );
+                        break;
                 }
             }
             return target;
@@ -261,7 +262,7 @@ internal static partial class BookSvg
         if ( Book.IsRemote( link ) || link.StartsWith( '/' ) || Uri.TryCreate( link, UriKind.Absolute, out _ ) ||
             !resources.TryGetValue( Book.ResolvePath( path, link ), out var bytes ) || bytes.IsDefaultOrEmpty || bytes.Length > MaximumRasterBytes )
             return null;
-        using var stream = new MemoryStream( bytes.ToArray(), writable: false );
+        using var stream = new MemoryStream( [ .. bytes ], writable: false );
         using var codec = SKCodec.Create( stream );
         if ( codec is null || ( long ) codec.Info.Width * codec.Info.Height > MaximumDecodedPixels )
             return null;
@@ -303,7 +304,7 @@ internal static partial class BookSvg
 
     private static bool ShowFragment( XElement svg, string fragment )
     {
-        if ( !svg.Descendants().Any( element => ( string? ) element.Attribute( "id" ) == fragment ) )
+        if ( svg.Descendants().All( element => ( string? ) element.Attribute( "id" ) != fragment ) )
             return ( string? ) svg.Attribute( "id" ) == fragment;
         // The defs element receives copies of the children, which still belong to the svg until ReplaceNodes removes them.
         var defs = new XElement( Svg + "defs", svg.Elements() );

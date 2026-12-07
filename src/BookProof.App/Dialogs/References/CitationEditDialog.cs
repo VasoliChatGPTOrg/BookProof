@@ -11,7 +11,7 @@ internal sealed class CitationEditDialog : CitationDialog
         Title = UiText.RibbonEditCitation;
         Classes.Add( "studio-presentation-dialog" );
         List<CitationItem> items = [ .. occurrence.Items ];
-        var save = Register( "CitationEditSave", PrimaryButton( UiText.Save, () => items.ToArray() ) );
+        var save = Register( "CitationEditSave", PrimaryButton( UiText.Save, items.ToArray ) );
         var editor = ClusterEditor( "CitationEdit", items, records, () => save.IsEnabled = CompleteCluster( items ) );
         Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.Format( UiText.CitationLinkSelectedText, occurrence.Anchor.Text, occurrence.Anchor.Path ) ) ],
             save,
