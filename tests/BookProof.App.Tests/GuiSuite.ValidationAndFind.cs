@@ -306,6 +306,18 @@ internal sealed partial class GuiSuite
             Execute( studio, "problem-next" );
             Pump( studio.ProblemNavigationTask );
             Check( list.SelectedItem is InspectionRow { Level: FindingLevel.Error } && ReferenceEquals( list.SelectedItem, list.Items[ 0 ] ), "Next problem does not follow the ribbon's filter" );
+            // Issue #604 (commands no test named): the warning and suggestion filters select their own level in the panel.
+            foreach ( var ( command, index, level ) in new[]
+            {
+                ( "problem-filter-warnings", 2, FindingLevel.Warning ), ( "problem-filter-suggestions", 3, FindingLevel.Suggestion )
+            } )
+            {
+                Execute( studio, command );
+                Check( filter.SelectedIndex == index && list.Items.OfType<InspectionRow>().All( row => row.Level == level )
+                    && list.ItemCount == analysis.Validation.Issues.Count( issue => issue.Level == level ),
+                    command + " did not list only its own severity" );
+            }
+
             Execute( studio, "problem-filter-all" );
             Check( filter.SelectedIndex == 0 && list.ItemCount == analysis.Validation.Issues.Length, "Every severity was not listed again" );
 

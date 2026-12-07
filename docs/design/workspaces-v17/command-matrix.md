@@ -15,7 +15,7 @@ look, not proof of behaviour.
 - Registered by literal or constant: 273; registered from a table (the Handler column lists the files that name them): 56
 - Named by no window file (their identifiers are composed at run time from a prefix): 9
 - Placed in no ribbon, menu or workspace file (reachable through the command search and shortcuts): 73
-- Named by no test: 13
+- Named by no test: 7
 - Described by no coverage document: 51
 
 ### Commands named by no window file
@@ -24,7 +24,7 @@ look, not proof of behaviour.
 
 ### Commands named by no test
 
-`change-case`, `source-expand-folds`, `proof-grammar`, `tool-docking`, `licenses`, `source-scope`, `workspace-designer`, `problem-filter-warnings`, `problem-filter-suggestions`, `refresh-outline`, `theme-warm-light`, `interface-language-system`, `pdf-zoom-out`
+`change-case`, `proof-grammar`, `tool-docking`, `licenses`, `source-scope`, `workspace-designer`, `refresh-outline`
 
 ### Commands described by no coverage document
 
@@ -92,7 +92,7 @@ look, not proof of behaviour.
 | `insert-soft-hyphen` | Edit | `StudioWindow.Typography.cs` | `SourceContextMenu.cs` | `GuiSuite.Typography.cs` | — |
 | `source-toggle-fold` | Source | `StudioWindow.SourceEditing.cs` | `SourceContextMenu.cs` | `GuiSuite.LanguageAndSource.cs` | — |
 | `source-collapse-folds` | Source | `StudioWindow.SourceEditing.cs` | `SourceContextMenu.cs` | `GuiSuite.LanguageAndSource.cs` | — |
-| `source-expand-folds` | Source | `StudioWindow.SourceEditing.cs` | `SourceContextMenu.cs` | — | — |
+| `source-expand-folds` | Source | `StudioWindow.SourceEditing.cs` | `SourceContextMenu.cs` | `GuiSuite.LanguageAndSource.cs` | — |
 | `source-match-bracket` | Source | `StudioWindow.SourceEditing.cs` | `SourceContextMenu.cs` | `GuiSuite.LanguageAndSource.cs`<br>`GuiSuite.ShellAndSources.cs` | — |
 | `source-go-line` | Source | `StudioWindow.SourceEditing.cs` | `SourceContextMenu.cs`<br>`StudioWindow.ContextualRibbon.cs` | `GuiSuite.LanguageAndSource.cs` | ribbon-v7.1 |
 | `source-match-tag` | Source | `StudioWindow.SourceEditing.cs` | `SourceContextMenu.cs` | `GuiSuite.LanguageAndSource.cs` | — |
@@ -308,8 +308,8 @@ look, not proof of behaviour.
 | `problem-next` | EPUB | `StudioWindow.Problems.cs` | `StudioWindow.WorkspaceRibbon.cs`<br>`StudioWindow.ValidationRibbon.cs` | `GuiSuite.ValidationAndFind.cs` | ribbon-v7.1, workspaces-v17 |
 | `problem-filter-all` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
 | `problem-filter-errors` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
-| `problem-filter-warnings` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | — | workspaces-v17 |
-| `problem-filter-suggestions` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | — | workspaces-v17 |
+| `problem-filter-warnings` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
+| `problem-filter-suggestions` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
 | `validation-epubcheck` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
 | `validation-cancel` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.ValidationAndFind.cs` | ribbon-v7.1, workspaces-v17 |
 | `replace-resource` | EPUB | `StudioWindow.ResourceInspection.cs` | `StudioWindow.DesignContextMenu.cs` | `GuiSuite.ResourceReplacement.cs` | — |
@@ -353,10 +353,10 @@ look, not proof of behaviour.
 | `theme-light` | Appearance | `StudioWindow.CommandMenus.cs` | `StudioWindow.CommandMenus.cs` | `GuiSuite.Contrast.cs`<br>`GuiSuite.Editing.cs`<br>`GuiSuite.FindAndHistory.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.LanguageAndSource.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.RibbonCaptures.cs`<br>`GuiSuite.ShellAndSources.cs`<br>`GuiSuite.ThemeAndPdf.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `theme-dark` | Appearance | `StudioWindow.CommandMenus.cs` | `StudioWindow.CommandMenus.cs` | `GuiSuite.BookThemes.cs`<br>`GuiSuite.Contrast.cs`<br>`GuiSuite.Editing.cs`<br>`GuiSuite.FindAndHistory.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.LanguageAndSource.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.ShellAndSources.cs`<br>`GuiSuite.ThemeAndPdf.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `theme-graphite` | Appearance | — | — | `GuiSuite.ReferencesRibbon.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `theme-warm-light` | Appearance | — | — | — | ribbon-v7.1, ribbon-v8.2 |
+| `theme-warm-light` | Appearance | — | — | `GuiSuite.ReferencesRibbon.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `theme-system` | Appearance | `StudioWindow.CommandMenus.cs` | `StudioWindow.CommandMenus.cs` | `GuiSuite.Editing.cs`<br>`GuiSuite.ThemeAndPdf.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `paper-theme` | Appearance | `StudioWindow.WorkspaceLayout.cs` | `StudioWindow.RibbonControls.cs` | `GuiSuite.Editing.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.ThemeAndPdf.cs`<br>`WorkspaceCapture.cs` | — |
-| `interface-language-system` | InterfaceLanguageTitle | `StudioWindow.InterfaceLanguage.cs` | `StudioWindow.CommandMenus.cs` | — | ribbon-v7.1 |
+| `interface-language-system` | InterfaceLanguageTitle | `StudioWindow.InterfaceLanguage.cs` | `StudioWindow.CommandMenus.cs` | `GuiSuite.InterfaceLanguage.cs` | ribbon-v7.1 |
 | `interface-language-english` | InterfaceLanguageTitle | `StudioWindow.InterfaceLanguage.cs` | `StudioWindow.CommandMenus.cs` | `GuiSuite.InterfaceLanguage.cs`<br>`GuiSuite.KantWorkflows.cs` | ribbon-v7.1 |
 | `interface-language-serbian` | InterfaceLanguageTitle | `StudioWindow.InterfaceLanguage.cs` | `StudioWindow.CommandMenus.cs` | `GuiSuite.InterfaceLanguage.cs`<br>`GuiSuite.KantWorkflows.cs` | ribbon-v7.1 |
 | `collapse-ribbon` | View | `StudioWindow.WorkspaceLayout.cs` | `StudioWindow.Ribbon.cs` | `GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.ShellAndSources.cs` | ribbon-v7.1 |
@@ -367,7 +367,7 @@ look, not proof of behaviour.
 | `pdf-continuous` | PDF | `StudioWindow.Pdf.cs` | `StudioWindow.RibbonControls.cs` | `GuiSuite.KantCorpus.cs`<br>`GuiSuite.PdfContinuous.cs` | — |
 | `sync-smooth` | Sync | `StudioWindow.Sync.cs` | — | `GuiSuite.DividerSync.cs`<br>`GuiSuite.SmoothSync.cs` | ribbon-v7.1 |
 | `pdf-zoom-in` | PDF | `StudioWindow.Pdf.cs` | — | `GuiSuite.CitationInsertion.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.ShellAndSources.cs` | — |
-| `pdf-zoom-out` | PDF | `StudioWindow.Pdf.cs` | — | — | — |
+| `pdf-zoom-out` | PDF | `StudioWindow.Pdf.cs` | — | `GuiSuite.ReviewAndPresentation.cs` | — |
 | `pdf-retry` | PDF | `StudioWindow.Pdf.cs` | — | `GuiSuite.PdfNavigation.cs`<br>`GuiSuite.ThemeAndPdf.cs` | — |
 | `set-anchor` | PDF | `StudioWindow.Pdf.cs` | — | `GuiSuite.PdfNavigation.cs`<br>`GuiSuite.ReviewAndPresentation.cs` | — |
 | `remove-anchor` | PDF | `StudioWindow.Pdf.cs` | — | `GuiSuite.PdfNavigation.cs` | — |

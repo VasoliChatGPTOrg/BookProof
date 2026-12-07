@@ -365,8 +365,15 @@ internal sealed partial class GuiSuite
             Check( headers.Contains( "ORIGINAL PDF" ) && headers.Contains( studio.Session.Project.Before!.IsEpub ? UiText.OriginalEpubSourceHeader : UiText.OriginalOcrSourceHeader ) && headers.Contains( UiText.CurrentEpubSourceHeader ) );
             SaveCapture( studio, "live-three-way.png" );
             var currentPage = studio.Session.Project.PdfPage;
+            var zoom = studio.State.PdfView.Zoom;
             ClickCommandButton( studio, "pdf-zoom-in" );
             Check( studio.Session.Project.PdfPage == currentPage && studio.Session.Project.PdfContent.SequenceEqual( pdf ) );
+            // Issue #604 (commands no test named): zoom out steps the scan back without changing its page or bytes.
+            var zoomedIn = studio.State.PdfView.Zoom;
+            ClickCommandButton( studio, "pdf-zoom-out" );
+            Check( zoomedIn > zoom && studio.State.PdfView.Zoom < zoomedIn && studio.Session.Project.PdfPage == currentPage && studio.Session.Project.PdfContent.SequenceEqual( pdf ),
+                $"PDF zoom did not step in and out: {zoom} → {zoomedIn} → {studio.State.PdfView.Zoom}" );
+            ClickCommandButton( studio, "pdf-zoom-in" );
             studio.ActivatePdfSource();
             var editor = studio.State.Editor;
             Execute( studio, "view-code" );

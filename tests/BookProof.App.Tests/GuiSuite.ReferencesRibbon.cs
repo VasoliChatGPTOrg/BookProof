@@ -324,6 +324,9 @@ internal sealed partial class GuiSuite
         Check( Marked().SequenceEqual( [ StudioThemes.Choices.Single( choice => choice.Preference == before ).Command ] ), "The gallery does not mark exactly the theme in use: " + string.Join( ",", Marked() ) );
         Execute( studio, "theme-graphite" );
         Check( Marked().SequenceEqual( [ "theme-graphite" ] ) && Shown( UiText.ApplicationTheme ) == UiText.Caption( AppearancePreference.Graphite ), "Choosing a theme did not move the mark and the shown value" );
+        // Issue #604 (commands no test named): the warm light theme is chosen and marked the same way.
+        Execute( studio, "theme-warm-light" );
+        Check( Marked().SequenceEqual( [ "theme-warm-light" ] ) && Shown( UiText.ApplicationTheme ) == UiText.Caption( AppearancePreference.WarmLight ), "Warm light was not chosen and marked" );
         Execute( studio, StudioThemes.Choices.Single( choice => choice.Preference == before ).Command );
 
         var reading = Shown( UiText.RibbonReadingStyle );

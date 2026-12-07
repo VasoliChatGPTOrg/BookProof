@@ -407,6 +407,10 @@ internal sealed partial class GuiSuite
             Pump( features.UpdateNow() );
             Execute( studio, "source-collapse-folds" );
             Check( features.Manager.AllFoldings.All( fold => fold.IsFolded ) );
+            // Issue #604 (commands no test named): expanding opens every fold, and collapsing again restores this step's state.
+            Execute( studio, "source-expand-folds" );
+            Check( features.Manager.AllFoldings.Any() && features.Manager.AllFoldings.All( fold => !fold.IsFolded ), "Expand all did not open every fold" );
+            Execute( studio, "source-collapse-folds" );
             studio.DialogAnswers.SourceLine = _ => Task.FromResult<SourceLineChoice?>( new( 5, 1 ) );
             Execute( studio, "source-go-line" );
             Check( editor.TextArea.Caret.Line == 5 && features.Manager.GetFoldingsContaining( editor.CaretOffset ).All( fold => !fold.IsFolded ) );

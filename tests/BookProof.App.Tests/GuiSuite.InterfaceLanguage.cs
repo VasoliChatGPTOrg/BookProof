@@ -58,7 +58,15 @@ internal sealed partial class GuiSuite
                     && ReferenceEquals( english.Session, session ) && buffer.Draft == draft,
                     "The workspace did not return to English with its draft" );
                 Check( OceanPalette( english ) == englishOcean, $"The preset palette caption stayed in Serbian: {OceanPalette( english )}" );
-                english.CloseTestSession();
+
+                // Issue #604 (commands no test named): System saves the choice to follow the operating system and keeps the
+                // workspace, whichever language that resolves to on the test machine.
+                Execute( english, "interface-language-system" );
+                var system = english.Successor ?? english;
+                Pump( system.AdoptionTask );
+                Check( setting.Saved == InterfaceLanguage.System && ReferenceEquals( system.Session, session ) && buffer.Draft == draft,
+                    "Choosing System did not save it or lost the workspace" );
+                system.CloseTestSession();
             } );
             return;
             string Home( StudioWindow window ) => ( string ) window.Ribbon.Items.OfType<TabItem>().Single( item => item.Tag is StudioRibbonTab.Home ).Header!;
