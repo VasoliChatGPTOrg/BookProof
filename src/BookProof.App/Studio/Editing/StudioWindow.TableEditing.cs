@@ -115,7 +115,7 @@ public sealed partial class StudioWindow
     private void RegisterTableCommands()
     {
         _commandRouter.Register( "list-of-figures", GenerateFigureListAsync, ContentEditingUnavailable );
-        _commandRouter.Register( TableEditingCommands.Ids.ToArray(), EditTableCommandAsync, _ => ContentEditingUnavailable() );
+        _commandRouter.Register( [ .. TableEditingCommands.Ids ], EditTableCommandAsync, _ => ContentEditingUnavailable() );
         _commandRouter.Register( "insert-caption", EditCaptionAsync, () => ContentEditingUnavailable() ??
             ( RibbonElementIsInside( HtmlTags.Table ) || RibbonElementIsInside( HtmlTags.Figure ) ? null : UiText.SelectMatchingDocumentObject ) );
         _commandRouter.Register( "table-delete",

@@ -69,7 +69,7 @@ public sealed partial class StudioWindow
         }
     }
 
-    private void RegisterInlineFormattingCommands() => _commandRouter.Register( InlineCommandIds.ToArray(), ToggleInlineFormattingAsync, _ => InlineFormattingUnavailable() );
+    private void RegisterInlineFormattingCommands() => _commandRouter.Register( [ .. InlineCommandIds ], ToggleInlineFormattingAsync, _ => InlineFormattingUnavailable() );
 
     private void AttachInlineFormattingShortcuts()
     {

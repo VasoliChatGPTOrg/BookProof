@@ -68,7 +68,7 @@ public sealed partial class StudioWindow
                 source.Text,
                 selection?.Range.Anchor ?? 0,
                 selection?.Range.Active ?? source.Text.Length,
-                State.ProofingExclusions.Where( exclusion => exclusion.Path == source.Path ).ToArray() ) )
+                [ .. State.ProofingExclusions.Where( exclusion => exclusion.Path == source.Path ) ] ) )
             .ToArray();
         var label = scope switch
         {

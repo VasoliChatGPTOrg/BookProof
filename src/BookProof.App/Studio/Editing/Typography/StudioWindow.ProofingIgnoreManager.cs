@@ -15,7 +15,7 @@ public sealed partial class StudioWindow
                 ReferenceEquals( session, _ignoredOccurrenceSession ) ? _ignoredOccurrences.Select( item => new IgnoreEntry(
                     UiText.Format( UiText.ProofingTemporaryIgnore, item.Finding.Evidence, item.Finding.Path, item.Finding.Range.Offset ), Occurrence: item ) ) : [] )
             .ToArray();
-        var dialog = new ProofingIgnoreDialog( entries.Select( entry => entry.Caption ).ToArray() );
+        var dialog = new ProofingIgnoreDialog( [ .. entries.Select( entry => entry.Caption ) ] );
         if ( await dialog.ShowDialog<ProofingIgnoreChoice?>( this ) is not { } choice || !isCurrent() )
             return;
         var selected = choice.Index >= 0 && choice.Index < entries.Length ? entries[ choice.Index ] : null;
@@ -67,7 +67,7 @@ public sealed partial class StudioWindow
     {
         var sources = CaptureRevisionTextSources( book, entry.Occurrence?.Finding.Path ?? entry.Rule?.Path );
         var defaultLanguage = book.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value;
-        var found = await Task.Run( () => Find(), ct );
+        var found = await Task.Run( Find, ct );
         if ( !current() )
             return;
         if ( found is null )
@@ -83,13 +83,13 @@ public sealed partial class StudioWindow
 
         ProofingDiagnostic? Find()
         {
-            if ( entry.Occurrence is { } occurrence )
+            if ( entry.Occurrence is not { } occurrence )
             {
-                var source = sources.FirstOrDefault().Text;
-                return source is not null && ProofingContext( source, occurrence.Finding.Range ) == occurrence.Context ? occurrence.Finding : null;
+                return sources.SelectMany( source => ProofingRun.Inspect( source.Path, source.Text, 0, source.Text.Length, defaultLanguage, new(), ct: ct ) )
+                    .FirstOrDefault( finding => entry.Rule!.Matches( finding ) );
             }
-            return sources.SelectMany( source => ProofingRun.Inspect( source.Path, source.Text, 0, source.Text.Length, defaultLanguage, new(), ct: ct ) )
-                .FirstOrDefault( finding => entry.Rule!.Matches( finding ) );
+            var source = sources.FirstOrDefault().Text;
+            return source is not null && ProofingContext( source, occurrence.Finding.Range ) == occurrence.Context ? occurrence.Finding : null;
         }
     }
 

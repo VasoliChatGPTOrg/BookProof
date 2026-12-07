@@ -23,10 +23,8 @@ public sealed partial class StudioWindow
     {
         var options = new TextNormalizationOptions( SuggestedNormalization( PrintSettings.Profile ),
             TextNormalization.IsSerbian( TextNormalization.BookLanguage( session.Project.After!.Metadata ) ) );
-        var request = new TextNormalizationRequest( options, ( chosen, ct ) => session.PreviewTextNormalizationAsync( chosen, ct ) );
-        if ( await Dialogs.TextNormalizationAsync( this, request ) is not { } choice )
-            return null;
-        return PreparationOutcome( session, choice, UiText.NormalizationApplied );
+        var request = new TextNormalizationRequest( options, session.PreviewTextNormalizationAsync );
+        return await Dialogs.TextNormalizationAsync( this, request ) is { } choice ? PreparationOutcome( session, choice, UiText.NormalizationApplied ) : null;
     } );
 
     /// <summary>
@@ -37,10 +35,8 @@ public sealed partial class StudioWindow
     private Task ReviewHeuristicsAsync() => EditRulesAsync( HeuristicsCommand,
         async ( session, _ ) =>
     {
-        var request = new OcrHeuristicsRequest( OcrHeuristicOptions.FromProfile( PrintSettings.Profile ), ( chosen, ct ) => session.PreviewOcrHeuristicsAsync( chosen, ct ) );
-        if ( await Dialogs.OcrHeuristicsAsync( this, request ) is not { } choice )
-            return null;
-        return PreparationOutcome( session, choice, UiText.HeuristicsApplied );
+        var request = new OcrHeuristicsRequest( OcrHeuristicOptions.FromProfile( PrintSettings.Profile ), session.PreviewOcrHeuristicsAsync );
+        return await Dialogs.OcrHeuristicsAsync( this, request ) is { } choice ? PreparationOutcome( session, choice, UiText.HeuristicsApplied ) : null;
     } );
 
     /// <summary>How a reviewed preparation's accepted changes are written: it keeps no rules of its own.</summary>

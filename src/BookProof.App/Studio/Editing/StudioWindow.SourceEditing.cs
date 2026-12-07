@@ -133,7 +133,7 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = UiText.Format( UiText.SourceStructureUpdatedInTheActiveDraft, UndoShortcut );
     }
 
-    private void AttachSourceContextMenu( AvaloniaEdit.TextEditor editor, SourceBuffer buffer, SourceGrammar grammar ) =>
+    private void AttachSourceContextMenu( NativeEditor editor, SourceBuffer buffer, SourceGrammar grammar ) =>
         editor.ContextMenu = SourceContextMenu.Create( editor,
             grammar,
             menu => AddDocumentHistoryMenu( menu, buffer, EditorView.Code ),
@@ -191,7 +191,7 @@ public sealed partial class StudioWindow
     /// Offers completion after a typed character that opens a tag, a closing tag or an attribute name or value. Typing
     /// in prose, comments or a read-only source, composed input and an open popup (which filters itself) start nothing.
     /// </summary>
-    private void OfferCompletionWhileTyping( AvaloniaEdit.TextEditor editor, SourceBuffer buffer, string? typed )
+    private void OfferCompletionWhileTyping( NativeEditor editor, SourceBuffer buffer, string? typed )
     {
         if ( State.ManualCompletionOnly || typed is not { Length: 1 } || ActiveSourceCompletion is not null || editor.IsReadOnly )
             return;
@@ -279,7 +279,7 @@ public sealed partial class StudioWindow
         }
     }
 
-    private void AttachSourceCompletion( AvaloniaEdit.TextEditor editor, SourceBuffer buffer )
+    private void AttachSourceCompletion( NativeEditor editor, SourceBuffer buffer )
     {
         editor.TextArea.TextEntered += ( _, e ) => OfferCompletionWhileTyping( editor, buffer, e.Text );
         editor.AddHandler( KeyDownEvent,

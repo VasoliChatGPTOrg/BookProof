@@ -92,11 +92,10 @@ public sealed partial class StudioWindow
             {
                 var id = ( string ) item.Tag!;
                 ReadAvailability( item );
-                if ( RibbonChoiceState( id ) is { } selected )
-                {
-                    item.ToggleType = IndependentChoice( id ) ? MenuItemToggleType.CheckBox : MenuItemToggleType.Radio;
-                    item.IsChecked = selected;
-                }
+                if ( RibbonChoiceState( id ) is not { } selected )
+                    continue;
+                item.ToggleType = IndependentChoice( id ) ? MenuItemToggleType.CheckBox : MenuItemToggleType.Radio;
+                item.IsChecked = selected;
             }
         };
         return menu;

@@ -126,12 +126,10 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>A workspace opened for the first time starts from the arrangement its definition names.</summary>
-    private Task OpenDefaultSurfaceAsync( WorkspaceDescriptor descriptor )
-    {
-        if ( descriptor.Mode == WorkMode.Compare )
-            return ChangeWorkspaceLayoutAsync( State.ThreeWay && WorkspaceLayoutUnavailable( "layout-pdf" ) is null ? "layout-pdf" : "layout-compare" );
-        return OpenEditingArrangementAsync( EditingArrangements.First( entry => entry.Arrangement == descriptor.Arrangement ).Command );
-    }
+    private Task OpenDefaultSurfaceAsync( WorkspaceDescriptor descriptor ) =>
+        descriptor.Mode == WorkMode.Compare
+            ? ChangeWorkspaceLayoutAsync( State.ThreeWay && WorkspaceLayoutUnavailable( "layout-pdf" ) is null ? "layout-pdf" : "layout-compare" )
+            : OpenEditingArrangementAsync( EditingArrangements.First( entry => entry.Arrangement == descriptor.Arrangement ).Command );
 
     private void RegisterWorkspaces()
     {

@@ -26,12 +26,10 @@ public sealed partial class StudioWindow
             ToggleType = toggle
         };
         Track( id, item );
-        if ( _actionsAttached )
-        {
-            item.Click += ( _, _ ) => StartCommand( id );
-            Views.Register( () => Commands[ id ].Remove( item ) );
-        }
-
+        if ( !_actionsAttached )
+            return item;
+        item.Click += ( _, _ ) => StartCommand( id );
+        Views.Register( () => Commands[ id ].Remove( item ) );
         return item;
     }
 
@@ -288,7 +286,6 @@ public sealed partial class StudioWindow
     private bool _syncWaiting;
     private string? _syncDetail;
     private readonly Dictionary<BookSide, bool> _syncReading = [];
-    private Task<NavigationMap>? _navigationMapBuild;
     private readonly LatestOperation _navigationMapWork = new();
     private NavigationInput? _navigationBefore, _navigationAfter;
     private PdfTextLayer? _navigationPdf;
@@ -317,17 +314,17 @@ public sealed partial class StudioWindow
     {
         if ( _rendering.Suppressed || _restoringLocations.Suppressed || _capturingWorkspaceReading.Suppressed || _synchronizing.Suppressed || _applyingChangeNavigation.Suppressed || _closed || FileWriteInProgress || ActiveSyncPane != PaneFor( side ) )
             return;
-        if ( !reading && !explicitReveal )
+        switch ( reading )
         {
-            _bookRevealReads.Remove( side );
+            case false when !explicitReveal:
+                _bookRevealReads.Remove( side );
+                break;
+            case true when _bookRevealReads.Contains( side ):
+            // Reflow/caret visibility can emit scroll events while an explicit change is loading.
+            // Actual pointer input cancels that navigation at the source pane boundary instead.
+            case true when !SelectedChangeTask.IsCompleted && _changeWork.IsRunning:
+                return;
         }
-
-        if ( reading && _bookRevealReads.Contains( side ) )
-            return;
-        // Reflow/caret visibility can emit scroll events while an explicit change is loading.
-        // Actual pointer input cancels that navigation at the source pane boundary instead.
-        if ( reading && !SelectedChangeTask.IsCompleted && _changeWork.IsRunning )
-            return;
         CancelChangeNavigation();
         _syncReading[ side ] = reading;
         SynchronizeIfLocked();
@@ -344,14 +341,13 @@ public sealed partial class StudioWindow
 
     private void SynchronizeIfLocked()
     {
-        if ( State is { EffectiveSyncMode: SynchronizationMode.Locked, SyncScrolling: true } && SyncUnavailable() is null )
-        {
-            // While the reader keeps scrolling, the waiting synchronization takes the latest reading when its interval ends,
-            // so followers move at that pace during the scroll instead of only after it stops.
-            if ( _syncWaiting && !SynchronizationTask.IsCompleted )
-                return;
-            StartSynchronization( false );
-        }
+        if ( State is not { EffectiveSyncMode: SynchronizationMode.Locked, SyncScrolling: true } || SyncUnavailable() is not null )
+            return;
+        // While the reader keeps scrolling, the waiting synchronization takes the latest reading when its interval ends,
+        // so followers move at that pace during the scroll instead of only after it stops.
+        if ( _syncWaiting && !SynchronizationTask.IsCompleted )
+            return;
+        StartSynchronization( false );
     }
 
     private Task StartSynchronization( bool manual )
@@ -386,7 +382,7 @@ public sealed partial class StudioWindow
             }
 
             var map = await build.WaitAsync( ct );
-            if ( ReferenceEquals( build, _navigationMapBuild ) )
+            if ( ReferenceEquals( build, NavigationMapBuild ) )
                 return map;
         }
     }
@@ -396,7 +392,7 @@ public sealed partial class StudioWindow
         var before = Capture( BookSide.Original );
         var after = Capture( BookSide.Revision );
         var pdf = _pdfText;
-        if ( _navigationMapBuild is { IsFaulted: false, IsCanceled: false } current && SameNavigationInput( before, _navigationBefore ) && SameNavigationInput( after, _navigationAfter )
+        if ( NavigationMapBuild is { IsFaulted: false, IsCanceled: false } current && SameNavigationInput( before, _navigationBefore ) && SameNavigationInput( after, _navigationAfter )
             && ReferenceEquals( pdf, _navigationPdf ) )
             return current;
         RetireNavigationMap();
@@ -404,17 +400,17 @@ public sealed partial class StudioWindow
         _navigationBefore = before;
         _navigationAfter = after;
         _navigationPdf = pdf;
-        return _navigationMapBuild = Task.Run( () => new NavigationMap( before, after, pdf, work ), work );
+        return NavigationMapBuild = Task.Run( () => new NavigationMap( before, after, pdf, work ), work );
         NavigationInput? Capture( BookSide side ) => Session.BookFor( side ) is { } book ? NavigationInput.Capture( book, Session.Buffers.Where( b => b.Side == side ) ) : null;
     }
 
     /// <summary>The navigation map build that synchronization currently waits for, if any.</summary>
-    internal Task<NavigationMap>? NavigationMapBuild => _navigationMapBuild;
+    internal Task<NavigationMap>? NavigationMapBuild { get; private set; }
 
     /// <summary>Cancels the current map build and disposes its map once the build has finished; callers waiting for it build again.</summary>
     private void RetireNavigationMap()
     {
-        if ( _navigationMapBuild is not { } build )
+        if ( NavigationMapBuild is not { } build )
             return;
         _navigationMapWork.Cancel();
         _ = build.ContinueWith( finished =>
@@ -427,7 +423,7 @@ public sealed partial class StudioWindow
             CancellationToken.None,
             TaskContinuationOptions.ExecuteSynchronously,
             TaskScheduler.Default );
-        _navigationMapBuild = null;
+        NavigationMapBuild = null;
         _navigationBefore = _navigationAfter = null;
         _navigationPdf = null;
     }

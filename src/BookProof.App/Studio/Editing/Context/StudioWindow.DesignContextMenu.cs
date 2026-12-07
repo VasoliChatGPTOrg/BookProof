@@ -88,12 +88,11 @@ public sealed partial class StudioWindow
                 var shown = group.HasTarget?.Invoke() ?? true;
                 divider.IsVisible = shown;
                 submenu?.IsVisible = shown;
-                if ( submenu is null )
+                if ( submenu is not null )
+                    continue;
+                foreach ( var ( item, _ ) in items )
                 {
-                    foreach ( var ( item, _ ) in items )
-                    {
-                        item.IsVisible = shown;
-                    }
+                    item.IsVisible = shown;
                 }
             }
         };

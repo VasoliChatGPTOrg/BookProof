@@ -154,18 +154,20 @@ public sealed partial class StudioWindow
         var range = Session.BookFor( bookmark.Side )?.FindResource( bookmark.Path ) is { IsText: true }
             ? BookBookmarks.Resolve( bookmark, Session.Open( bookmark.Side, bookmark.Path ).Draft )
             : new( BookmarkState.Missing, 0, 0 );
-        if ( range.State == BookmarkState.Missing )
+        switch ( range.State )
         {
-            GlobalStatus.Text = UiText.Format( UiText.BookmarkTargetMissing, bookmark.Label, bookmark.Path );
-            return;
-        }
-
-        if ( range.State == BookmarkState.Moved )
-        {
-            ChangeBookmarks( () => State.Bookmarks[ State.Bookmarks.FindIndex( item => item.Id == bookmark.Id ) ] = bookmark with
-            {
-                Offset = range.Offset
-            }, bookmark.Id );
+            case BookmarkState.Missing:
+                GlobalStatus.Text = UiText.Format( UiText.BookmarkTargetMissing, bookmark.Label, bookmark.Path );
+                return;
+            case BookmarkState.Moved:
+                ChangeBookmarks( () => State.Bookmarks[ State.Bookmarks.FindIndex( item => item.Id == bookmark.Id ) ] = bookmark with
+                {
+                    Offset = range.Offset
+                }, bookmark.Id );
+                break;
+            case BookmarkState.Exact:
+            case BookmarkState.Ambiguous:
+                break;
         }
 
         await OpenExplorerLocationAsync( new DocumentLocation( bookmark.Side, bookmark.Path )

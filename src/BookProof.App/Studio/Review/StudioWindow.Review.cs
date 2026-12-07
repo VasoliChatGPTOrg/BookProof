@@ -201,14 +201,15 @@ public sealed partial class StudioWindow
     {
         foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
         {
-            if ( control is MenuItem item )
+            switch ( control )
             {
-                item.ToggleType = MenuItemToggleType.CheckBox;
-                item.IsChecked = isChecked == true;
-            }
-            else if ( control is Avalonia.Controls.Primitives.ToggleButton toggle )
-            {
-                toggle.IsChecked = isChecked;
+                case MenuItem item:
+                    item.ToggleType = MenuItemToggleType.CheckBox;
+                    item.IsChecked = isChecked == true;
+                    break;
+                case Avalonia.Controls.Primitives.ToggleButton toggle:
+                    toggle.IsChecked = isChecked;
+                    break;
             }
             if ( tip is not null )
             {

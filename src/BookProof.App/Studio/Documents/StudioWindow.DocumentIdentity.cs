@@ -220,11 +220,10 @@ public sealed partial class StudioWindow
         var editable = Session.Project.After?.AllDocuments.Select( document => document.Path ).ToHashSet( StringComparer.Ordinal ) ?? [];
         foreach ( var tab in DocumentTabs.Items.OfType<TabItem>() )
         {
-            if ( tab.Tag is DocumentLocation location )
-            {
-                var buffer = buffers.GetValueOrDefault( ( location.Side, location.Path ) );
-                UpdateDocumentTabState( tab, buffer, buffer?.ReadOnly ?? ( location.Side == BookSide.Original || !editable.Contains( location.Path ) ) );
-            }
+            if ( tab.Tag is not DocumentLocation location )
+                continue;
+            var buffer = buffers.GetValueOrDefault( ( location.Side, location.Path ) );
+            UpdateDocumentTabState( tab, buffer, buffer?.ReadOnly ?? ( location.Side == BookSide.Original || !editable.Contains( location.Path ) ) );
         }
     }
 
@@ -243,7 +242,7 @@ public sealed partial class StudioWindow
         return tab;
     }
 
-    private static FuncDataTemplate<string?> TreeChromeHeader( TreeView tree, int depth ) => new FuncDataTemplate<string?>( ( value, _ ) =>
+    private static FuncDataTemplate<string?> TreeChromeHeader( TreeView tree, int depth ) => new( ( value, _ ) =>
     {
         var label = ChromeText( value ?? "" );
         label.Bind( MaxWidthProperty,

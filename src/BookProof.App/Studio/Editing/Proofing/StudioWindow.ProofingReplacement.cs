@@ -114,7 +114,7 @@ public sealed partial class StudioWindow
         {
             Book = book,
             Version = Session.ChangeVersion,
-            Sources = request.Sources.Select( source => Map( source, byPath.GetValueOrDefault( source.Path ) ) ).ToArray()
+            Sources = [ .. request.Sources.Select( source => Map( source, byPath.GetValueOrDefault( source.Path ) ) ) ]
         };
         var language = book.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value;
         var remaining = queue.Findings.Where( finding => !byPath.ContainsKey( finding.Path ) ).ToArray();
@@ -126,21 +126,20 @@ public sealed partial class StudioWindow
             .Concat( remaining )
             .ToLookup( finding => finding.Path, StringComparer.Ordinal ),
             ct );
-        if ( CurrentProofingQueueRequest( updated ) )
-        {
-            // The accepted findings, and those resolved before, stay listed at their ranges in the corrected text.
-            ImmutableArray<ResolvedProofingFinding> resolved = [ .. queue.Resolved
-                .Concat( findings.Select( finding => new ResolvedProofingFinding( finding, ProofingFindingStatus.Accepted ) ) )
-                .Select( entry => entry with
-                {
-                    Finding = MapRange( entry.Finding, byPath.GetValueOrDefault( entry.Finding.Path ) )
-                } ) ];
-            SetProofingResults( updated, queue.Settings, updated.Sources.SelectMany( source => recounted[ source.Path ] ).ToArray(), providers: queue.Providers,
-                resolved: resolved );
-            await RefreshLiveAsync( false );
-            GlobalStatus.Text = UiText.Format( UiText.ProofingReplacementsApplied, findings.Count );
-        }
+        if ( !CurrentProofingQueueRequest( updated ) )
+            return;
 
+        // The accepted findings, and those resolved before, stay listed at their ranges in the corrected text.
+        ImmutableArray<ResolvedProofingFinding> resolved = [ .. queue.Resolved
+            .Concat( findings.Select( finding => new ResolvedProofingFinding( finding, ProofingFindingStatus.Accepted ) ) )
+            .Select( entry => entry with
+            {
+                Finding = MapRange( entry.Finding, byPath.GetValueOrDefault( entry.Finding.Path ) )
+            } ) ];
+        SetProofingResults( updated, queue.Settings, updated.Sources.SelectMany( source => recounted[ source.Path ] ).ToArray(), providers: queue.Providers,
+            resolved: resolved );
+        await RefreshLiveAsync( false );
+        GlobalStatus.Text = UiText.Format( UiText.ProofingReplacementsApplied, findings.Count );
         return;
 
         static ProofingDiagnostic MapRange( ProofingDiagnostic finding, SourceFileTransformation? change )

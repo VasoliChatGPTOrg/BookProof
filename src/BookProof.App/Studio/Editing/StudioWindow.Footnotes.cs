@@ -159,9 +159,9 @@ public sealed partial class StudioWindow
     private void RegisterFootnoteCommands()
     {
         _commandRouter.Register( "footnote-renumber", RenumberFootnotesAsync, RevisionUnavailable );
-        _commandRouter.Register( "insert-footnote", EditFootnoteAsync, () => ContentEditingUnavailable() );
-        _commandRouter.Register( "insert-endnote", InsertEndnoteAsync, () => ContentEditingUnavailable() );
-        _commandRouter.Register( "insert-index-entry", AddIndexEntryAsync, () => ContentEditingUnavailable() );
+        _commandRouter.Register( "insert-footnote", EditFootnoteAsync, ContentEditingUnavailable );
+        _commandRouter.Register( "insert-endnote", InsertEndnoteAsync, ContentEditingUnavailable );
+        _commandRouter.Register( "insert-index-entry", AddIndexEntryAsync, ContentEditingUnavailable );
         _commandRouter.Register( "insert-index", RegenerateIndexAsync, ContentEditingUnavailable );
         _commandRouter.Register( "footnote-remove", RemoveFootnoteAsync, () => ContextUnavailable( StudioRibbonTab.Footnote ) ?? ContentEditingUnavailable() );
     }

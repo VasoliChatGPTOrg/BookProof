@@ -15,7 +15,7 @@ public sealed partial class StudioWindow
     private void RegisterScopedSourceCommands()
     {
         _commandRouter.Register( "source-scope", SelectSourceScopeAsync, ContentEditingUnavailable );
-        _commandRouter.Register( SourceScopes.Select( option => option.Value ).ToArray(), SetSourceScope, _ => ContentEditingUnavailable() );
+        _commandRouter.Register( [ .. SourceScopes.Select( option => option.Value ) ], SetSourceScope, _ => ContentEditingUnavailable() );
     }
 
     private async Task SelectSourceScopeAsync()
@@ -67,7 +67,7 @@ public sealed partial class StudioWindow
         var report = format is null ? null : UiText.Format( UiText.SourceFormattingLongLines,
             previews.Sum( change => SourceFormatting.CountLongLines( change.After, format ) ), format.Width );
         var preview = new ScopedSourcePreviewDialog( title, SourceScopes.Single( option => option.Value == scope ).Caption, changes, report );
-        if ( await preview.ShowDialog<bool>( this ) != true )
+        if ( !await preview.ShowDialog<bool>( this ) )
             return;
         if ( !Current() )
         {

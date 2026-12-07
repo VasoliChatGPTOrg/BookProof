@@ -112,20 +112,20 @@ public sealed partial class StudioWindow
             var state = PrintSettingText.Status( status );
             foreach ( var editor in Commands.GetValueOrDefault( command.Id ) ?? [] )
             {
-                if ( editor is NumericUpDown number && number.Value != shown.Number )
+                switch ( editor )
                 {
-                    number.Value = shown.Number;
-                }
-                else if ( editor is ComboBox choice )
-                {
-                    choice.SelectedItem = choice.Items.OfType<ViewChoice<string>>().FirstOrDefault( option => option.Value == shown.Text );
+                    case NumericUpDown number when number.Value != shown.Number:
+                        number.Value = shown.Number;
+                        break;
+                    case ComboBox choice:
+                        choice.SelectedItem = choice.Items.OfType<ViewChoice<string>>().FirstOrDefault( option => option.Value == shown.Text );
+                        break;
                 }
 
-                if ( editor is NumericUpDown or ComboBox )
-                {
-                    AutomationProperties.SetItemStatus( editor, state );
-                    ToolTip.SetTip( editor, UiText.Format( UiText.TwoPartDetail, PrintSettingText.LabelWithUnit( definition ), state ) );
-                }
+                if ( editor is not ( NumericUpDown or ComboBox ) )
+                    continue;
+                AutomationProperties.SetItemStatus( editor, state );
+                ToolTip.SetTip( editor, UiText.Format( UiText.TwoPartDetail, PrintSettingText.LabelWithUnit( definition ), state ) );
             }
         }
     }

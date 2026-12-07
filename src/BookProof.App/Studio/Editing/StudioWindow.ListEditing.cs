@@ -63,14 +63,16 @@ public sealed partial class StudioWindow
         {
             end --;
         }
-        return blocks
-            .Skip( start )
-            .Take( end - start + 1 )
-            .Select( item => item.Ancestors<IElement>()
-            .FirstOrDefault( parent => parent is { NamespaceUri: XmlNamespaces.Xhtml, LocalName: HtmlTags.OrderedList or HtmlTags.UnorderedList } )?.LocalName )
-            .Distinct( StringComparer.Ordinal )
-            .ToArray();
+        return
+        [
+            .. blocks
+                .Skip( start )
+                .Take( end - start + 1 )
+                .Select( item => item.Ancestors<IElement>()
+                    .FirstOrDefault( parent => parent is { NamespaceUri: XmlNamespaces.Xhtml, LocalName: HtmlTags.OrderedList or HtmlTags.UnorderedList } )?.LocalName )
+                .Distinct( StringComparer.Ordinal )
+        ];
     }
 
-    private void RegisterListCommands() => _commandRouter.Register( ListCommandIds.ToArray(), EditListAsync, _ => ContentEditingUnavailable() );
+    private void RegisterListCommands() => _commandRouter.Register( [ .. ListCommandIds ], EditListAsync, _ => ContentEditingUnavailable() );
 }

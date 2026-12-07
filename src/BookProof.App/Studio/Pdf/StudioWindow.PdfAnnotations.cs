@@ -87,9 +87,9 @@ public sealed partial class StudioWindow
 
     internal PdfVerification? CurrentPdfVerification()
     {
-        if ( _liveChange is null )
-            return null;
-        return Session.Project.PdfVerifications.LastOrDefault( v => v.Fingerprint == _liveChange.Fingerprint && VerificationContext( v.Page ) is { } context && v.Matches( context ) );
+        return _liveChange is null
+            ? null
+            : Session.Project.PdfVerifications.LastOrDefault( v => v.Fingerprint == _liveChange.Fingerprint && VerificationContext( v.Page ) is { } context && v.Matches( context ) );
     }
 
     private bool HasStalePdfVerification()

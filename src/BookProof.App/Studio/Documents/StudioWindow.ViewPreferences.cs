@@ -9,7 +9,7 @@ public sealed partial class StudioWindow
     private const string SourceWordWrapCommand = "source-word-wrap";
 
     private string? SourceWordWrapUnavailable() =>
-        !PdfFocused && State.Editor is ( EditorView.Code or EditorView.Split ) && State.ActivePath is { } path &&
+        !PdfFocused && State.Editor is EditorView.Code or EditorView.Split && State.ActivePath is { } path &&
         Views[ State.ActiveSide ].Editors.ContainsKey( path ) ? null : UiText.SelectATextualBookResourceFirst;
 
     private void ToggleSourceWordWrap()

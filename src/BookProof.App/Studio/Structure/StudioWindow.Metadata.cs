@@ -61,7 +61,7 @@ public sealed partial class StudioWindow
         ImageAsset? asset = null;
         if ( choice.Import )
         {
-            if ( await Storage.PickAsync( StorageProvider, UiText.ImportCoverImage, ImageAsset.FilePatterns.ToArray() ) is not { } file )
+            if ( await Storage.PickAsync( StorageProvider, UiText.ImportCoverImage, [ .. ImageAsset.FilePatterns ] ) is not { } file )
                 return;
             asset = await Storage.ReadImageAsync( file, CancellationToken.None );
         }

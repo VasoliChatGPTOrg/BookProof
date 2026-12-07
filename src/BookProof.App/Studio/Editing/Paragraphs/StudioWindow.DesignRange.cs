@@ -123,29 +123,37 @@ public sealed partial class StudioWindow
 
         if ( ShortcutConvention.Current.IsCommand( args.KeyModifiers ) && !args.KeyModifiers.HasFlag( KeyModifiers.Shift ) )
         {
-            var command = args.Key switch
-            {
-                Key.C => "copy",
-                Key.X => "cut",
-                _ => null
-            };
-            if ( command is not null && AcrossDesignBlocks( range ) )
-            {
+            await CopyOrCutDesignRangeAsync( range, args );
+            return;
+        }
+
+        switch ( args )
+        {
+            case { Key: Key.Enter, KeyModifiers: KeyModifiers.None or KeyModifiers.Shift }:
                 args.Handled = true;
-                await ExecuteAsync( command );
-            }
+                var soft = args.KeyModifiers == KeyModifiers.Shift;
+                await EditDesignRangeAsync( ( source, start, end, token ) => SourceParagraphKeys.Break( source, start, end, soft, token ) );
+                break;
+            case { KeyModifiers: KeyModifiers.None, Key: Key.Back or Key.Delete }:
+                args.Handled = true;
+                await ReplaceDesignRangeAsync( "" );
+                break;
         }
-        else if ( args is { Key: Key.Enter, KeyModifiers: KeyModifiers.None or KeyModifiers.Shift } )
+    }
+
+    /// <summary>Runs the copy or cut command for its key when the range spans blocks.</summary>
+    private async Task CopyOrCutDesignRangeAsync( DocumentSelection range, KeyEventArgs args )
+    {
+        var command = args.Key switch
         {
-            args.Handled = true;
-            var soft = args.KeyModifiers == KeyModifiers.Shift;
-            await EditDesignRangeAsync( ( source, start, end, token ) => SourceParagraphKeys.Break( source, start, end, soft, token ) );
-        }
-        else if ( args is { KeyModifiers: KeyModifiers.None, Key: Key.Back or Key.Delete } )
-        {
-            args.Handled = true;
-            await ReplaceDesignRangeAsync( "" );
-        }
+            Key.C => "copy",
+            Key.X => "cut",
+            _ => null
+        };
+        if ( command is null || !AcrossDesignBlocks( range ) )
+            return;
+        args.Handled = true;
+        await ExecuteAsync( command );
     }
 
     private async Task DesignRangeTextInputAsync( TextInputEventArgs args )
@@ -164,28 +172,26 @@ public sealed partial class StudioWindow
             return null;
         foreach ( var visual in target.GetSelfAndVisualAncestors().TakeWhile( item => !ReferenceEquals( item, scroll ) ) )
         {
-            if ( visual is SelectableTextBlock { Tag: DocumentLocation location } display &&
-                scroll.TranslatePoint( clamped, display ) is { } relative )
+            switch ( visual )
             {
-                return location with
-                {
-                    TextOffset = DesignTextSelection.TextOffsetAt( display, relative ),
-                    SourceOffset = null
-                };
-            }
-            if ( visual is EditableDesignParagraph { Tag: DocumentLocation editing, Editor.IsVisible: true } paragraph && paragraph.Editor.GetVisualDescendants().OfType<TextPresenter>().FirstOrDefault() is { } presenter &&
-                 scroll.TranslatePoint( clamped, presenter ) is { } editPoint && Session.FindBuffer( side, editing.Path ) is { } buffer )
-            {
-                var model = SourceLocationModel( buffer );
-                if ( editing.BlockIndex is { } index && index < model.Blocks.Count )
-                {
+                case SelectableTextBlock { Tag: DocumentLocation location } display when scroll.TranslatePoint( clamped, display ) is { } relative:
+                    return location with
+                    {
+                        TextOffset = DesignTextSelection.TextOffsetAt( display, relative ),
+                        SourceOffset = null
+                    };
+                case EditableDesignParagraph { Tag: DocumentLocation editing, Editor.IsVisible: true } paragraph
+                    when paragraph.Editor.GetVisualDescendants().OfType<TextPresenter>().FirstOrDefault() is { } presenter &&
+                        scroll.TranslatePoint( clamped, presenter ) is { } editPoint && Session.FindBuffer( side, editing.Path ) is { } buffer:
+                    var model = SourceLocationModel( buffer );
+                    if ( editing.BlockIndex is not { } index || index >= model.Blocks.Count )
+                        continue;
                     var position = model.EditingPosition( model.Blocks[ index ], presenter.TextLayout.HitTestPoint( editPoint ).TextPosition );
                     return editing with
                     {
                         TextOffset = position.TextOffset,
                         SourceOffset = position.SourceOffset
                     };
-                }
             }
         }
         return null;

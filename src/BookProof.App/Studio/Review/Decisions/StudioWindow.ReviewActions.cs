@@ -45,22 +45,22 @@ public sealed partial class StudioWindow
         if ( !work.IsCurrent || _closed || !ReferenceEquals( session, Session ) || session.ChangeVersion != version )
             return;
 
-        if ( action == ChangeReviewAction.AcceptRevision )
+        switch ( action )
         {
-            GlobalStatus.Text = result.DecisionChanged ? UiText.RevisionAccepted : UiText.RevisionAlreadyReviewed;
-            if ( _liveChange?.Fingerprint != change.Fingerprint )
-            {
+            case ChangeReviewAction.AcceptRevision:
+                GlobalStatus.Text = result.DecisionChanged ? UiText.RevisionAccepted : UiText.RevisionAlreadyReviewed;
+                if ( _liveChange?.Fingerprint == change.Fingerprint )
+                    return;
                 QueueSelectedChange();
                 await SelectedChangeTask;
-            }
-
-            return;
-        }
-
-        if ( action == ChangeReviewAction.RestoreOriginal && result.ContentChanged && !State.RestoredChanges.Contains( change.Fingerprint ) )
-        {
-            State.RestoredChanges.Add( change.Fingerprint );
-            FilterLiveChanges();
+                return;
+            case ChangeReviewAction.RestoreOriginal when result.ContentChanged && !State.RestoredChanges.Contains( change.Fingerprint ):
+                State.RestoredChanges.Add( change.Fingerprint );
+                FilterLiveChanges();
+                break;
+            case ChangeReviewAction.RestoreOriginal:
+            case ChangeReviewAction.ApplyCorrection:
+                break;
         }
 
         GlobalStatus.Text = action == ChangeReviewAction.RestoreOriginal ? UiText.OriginalTextRestored :

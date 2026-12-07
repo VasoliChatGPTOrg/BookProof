@@ -8,7 +8,7 @@ public sealed partial class StudioWindow
     {
         var formatting = ParagraphFormatting.Read( model, State.ViewFor( selection.Side, selection.Path ).Selection, selection.Index );
         // One paragraph has one cascade to explain; several only say where their values differ.
-        ImmutableArray<CssPropertyInspection> cascade = formatting.Count == 1 ? CssInspection.Inspect( model, inspected, selection.Path ) : [];
+        var cascade = formatting.Count == 1 ? CssInspection.Inspect( model, inspected, selection.Path ) : [];
         var characters = formatting.Count == 1 ? WithAuthoredFontSize( inspected, cascade ) : null;
         _inspectedCharacters = characters;
         ShowSelectionCharacters( Session.BookFor( selection.Side ), Shown( CssProperties.FontFamily ), Shown( CssProperties.FontSize ) );

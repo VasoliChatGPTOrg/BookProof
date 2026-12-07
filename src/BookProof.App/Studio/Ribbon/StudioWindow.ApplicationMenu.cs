@@ -37,13 +37,12 @@ public sealed partial class StudioWindow
             }
 
             // Settings open their own choices and close the Application section.
-            if ( caption == UiText.MenuApplication )
-            {
-                var settings = WithCommandMenu( Cmd( "settings", UiText.Settings, "settings" ),
-                    SettingsChoices() );
-                settings.Classes.Add( "studio-application-command" );
-                actions.Children.Add( settings );
-            }
+            if ( caption != UiText.MenuApplication )
+                continue;
+            var settings = WithCommandMenu( Cmd( "settings", UiText.Settings, "settings" ),
+                SettingsChoices() );
+            settings.Classes.Add( "studio-application-command" );
+            actions.Children.Add( settings );
         }
 
         var recent = new StackPanel
@@ -190,7 +189,7 @@ public sealed partial class StudioWindow
             }
         },
             () => _liveProjectPath is null ? UiText.NoSavedProject : null );
-        _commandRouter.Register( "project-properties", () => ShowProjectPropertiesAsync(), () => HasProject ? null : UiText.NoBookSelected );
+        _commandRouter.Register( "project-properties", ShowProjectPropertiesAsync, () => HasProject ? null : UiText.NoBookSelected );
         _commandRouter.RegisterPrefix( "recent:",
             async id =>
         {
@@ -213,9 +212,14 @@ public sealed partial class StudioWindow
         var session = Session;
         if ( !await ConfirmLiveReplacementAsync() || !ReplacementSessionCurrent( session ) )
             return;
-        var project = new ReviewProject();
-        project.Workspace.Mode = WorkMode.Edit;
-        project.Workspace.RibbonTab = StudioRibbonTab.Home;
+        var project = new ReviewProject
+        {
+            Workspace =
+            {
+                Mode = WorkMode.Edit,
+                RibbonTab = StudioRibbonTab.Home
+            }
+        };
         await PresentWorkspaceAsync( () => AdoptProject( project, null ), () => RefreshLiveAsync(), UpdateFileCommands );
     }
 

@@ -41,9 +41,9 @@ public sealed partial class StudioWindow
     /// <summary>Opens the word's online page at the user's request; only the word and its language are in the address.</summary>
     private async Task<string> OpenOnlineLookupAsync( string word, string? language )
     {
-        if ( OnlineLexicalLookup.Address( word, language ) is not { } address )
-            return UiText.DictionaryLookupNoWord;
-        return UiText.Format( await ExternalLinks.OpenAsync( TopLevel.GetTopLevel( this )!, address ) ? UiText.DictionaryLookupOnlineOpened : UiText.DictionaryLookupOnlineFailed, address.Host );
+        return OnlineLexicalLookup.Address( word, language ) is { } address
+            ? UiText.Format( await ExternalLinks.OpenAsync( TopLevel.GetTopLevel( this )!, address ) ? UiText.DictionaryLookupOnlineOpened : UiText.DictionaryLookupOnlineFailed, address.Host )
+            : UiText.DictionaryLookupNoWord;
     }
 
     private static string RemoveLexicalDictionary( LexicalDictionaryLibrary library, string? path )

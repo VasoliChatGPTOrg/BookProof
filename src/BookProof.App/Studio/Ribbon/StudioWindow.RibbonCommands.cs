@@ -147,13 +147,12 @@ public sealed partial class StudioWindow
         ShowActiveLayoutName();
         foreach ( var gap in _ribbonGaps.Values )
         {
-            if ( Commands.TryGetValue( gap.Id, out var controls ) )
+            if ( !Commands.TryGetValue( gap.Id, out var controls ) )
+                continue;
+            var enabled = CommandUnavailable( gap.Id ) is null;
+            foreach ( var control in controls )
             {
-                var enabled = CommandUnavailable( gap.Id ) is null;
-                foreach ( var control in controls )
-                {
-                    control.IsEnabled = enabled;
-                }
+                control.IsEnabled = enabled;
             }
         }
         ShowCommandToggle( "proof-live", State.Proofing.Live );

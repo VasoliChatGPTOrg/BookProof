@@ -65,7 +65,7 @@ public sealed partial class StudioWindow
 
     private void RegisterLinkCommands()
     {
-        _commandRouter.Register( "insert-link", EditLinkAsync, () => ContentEditingUnavailable() );
-        _commandRouter.Register( "insert-cross-reference", InsertCrossReferenceAsync, () => ContentEditingUnavailable() );
+        _commandRouter.Register( "insert-link", EditLinkAsync, ContentEditingUnavailable );
+        _commandRouter.Register( "insert-cross-reference", InsertCrossReferenceAsync, ContentEditingUnavailable );
     }
 }

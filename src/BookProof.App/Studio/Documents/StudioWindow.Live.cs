@@ -225,15 +225,11 @@ public sealed partial class StudioWindow
             panes.Add( LivePdfPane() );
         }
         BookSide[] order = State is { Mode: WorkMode.Compare, TextPanesSwapped: true } ? [ BookSide.Revision, BookSide.Original ] : [ BookSide.Original, BookSide.Revision ];
-        foreach ( var side in order )
-        {
-            if ( State.Mode == WorkMode.Edit && ( side == BookSide.Original || !hasRevision ) )
-                continue;
+        panes.AddRange( order
+            .Where( side => State.Mode != WorkMode.Edit || side != BookSide.Original && hasRevision )
             // A reference out of view stays attached and compared; only its pane is left out.
-            if ( side == BookSide.Original && triple && !State.OriginalPaneShown )
-                continue;
-            panes.Add( LivePane( side ) );
-        }
+            .Where( side => side != BookSide.Original || !triple || State.OriginalPaneShown )
+            .Select( LivePane ) );
 
         // The Print workspace shows the print of the revision beside it.
         _printPreviewPaneShown = PrintPreviewOffered && panes.Count == 1;
@@ -282,14 +278,12 @@ public sealed partial class StudioWindow
         var title = State.Mode == WorkMode.Edit ? UiText.CurrentEpubTitle
             : side == BookSide.Revision ? UiText.CurrentEpubSourceHeader
             : book?.IsEpub != false ? UiText.OriginalEpubSourceHeader : UiText.OriginalOcrSourceHeader;
-        if ( book is null )
-        {
-            var original = side == BookSide.Original;
-            var source = original ? UiText.OriginalSourceName : UiText.RevisionSourceName;
-            return SourcePane( BookSourceKind( side ), title, UiText.Format( UiText.NoLoaded, source ),
-                Cmd( original ? "open-original" : "open-revision", UiText.Format( UiText.Open, source ), "document" ) );
-        }
-        return Views.Render( side, () => BuildBookPane( side, title ) );
+        if ( book is not null )
+            return Views.Render( side, () => BuildBookPane( side, title ) );
+        var original = side == BookSide.Original;
+        var source = original ? UiText.OriginalSourceName : UiText.RevisionSourceName;
+        return SourcePane( BookSourceKind( side ), title, UiText.Format( UiText.NoLoaded, source ),
+            Cmd( original ? "open-original" : "open-revision", UiText.Format( UiText.Open, source ), "document" ) );
     }
 
     private Control BuildBookPane( BookSide side, string title )
@@ -312,7 +306,7 @@ public sealed partial class StudioWindow
                 .ToArray()
             : [ Session.Open( side, path ) ];
         var presentation = State.ViewFor( side, path ).Editor ?? EditorView.Design;
-        Control view = presentation switch
+        var view = presentation switch
         {
             EditorView.Code => LiveCodeDocuments( buffers ),
             EditorView.Split => LiveSplit( buffers ),

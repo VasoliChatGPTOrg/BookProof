@@ -5,7 +5,7 @@ namespace Vipl.BookProof.App;
 public sealed partial class StudioWindow
 {
     /// <summary>The History panel's live view of the same snapshot the History dialog shows.</summary>
-    private readonly StackPanel _historyPanel = new()
+    internal StackPanel HistoryPanel { get; } = new()
     {
         Name = "StudioHistoryPanel",
         Classes = { "studio-history-panel" }
@@ -19,8 +19,6 @@ public sealed partial class StudioWindow
         Classes = { "studio-history-drafts" }
     };
 
-    internal StackPanel HistoryPanel => _historyPanel;
-
     private StackPanel HistoryPanelContent()
     {
         foreach ( var text in new[] { _historySummary, _historyUndoTarget, _historyRedoTarget } )
@@ -29,12 +27,12 @@ public sealed partial class StudioWindow
         }
 
         AutomationProperties.SetName( _historyDrafts, UiText.DraftHistory );
-        _historyPanel.Children.AddRange( [ _historySummary,
+        HistoryPanel.Children.AddRange( [ _historySummary,
             Row( Text( UiText.Undo ), _historyUndoTarget ),
             Row( Text( UiText.Redo ), _historyRedoTarget ),
             _historyDrafts,
             Row( Cmd( "undo", UiText.Undo, "undo" ), Cmd( "redo", UiText.Redo, "redo" ), Cmd( "history", UiText.History, "history" ) ) ] );
-        return _historyPanel;
+        return HistoryPanel;
     }
 
     /// <summary>Shows the current history in the panel; edits, undo, redo and draft changes refresh it with the history commands.</summary>
