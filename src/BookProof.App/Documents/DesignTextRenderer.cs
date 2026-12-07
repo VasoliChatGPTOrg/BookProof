@@ -156,7 +156,7 @@ internal sealed class DesignTextRenderer( Control theme,
                     return;
                 case IElement el when SkipsInlineContent( el ):
                     return;
-                case IElement el when el.LocalName == HtmlTags.LineBreak:
+                case IElement { LocalName: HtmlTags.LineBreak }:
                     target.Add( new LineBreak() );
                     break;
             }

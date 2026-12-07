@@ -245,8 +245,8 @@ internal sealed partial class GuiSuite
         } );
 
         // The partially corrected HTML is broken from about its middle, so its scan alignment is checked before it.
-        ( string Name, double[] Shares )[] followed = [ ( KantCorpus[ 0 ].Name, [ .3 ] ), ( KantCorpus[ 1 ].Name, [ .3, .7 ] ) ];
-        foreach ( var ( name, shares ) in followed )
+        ( string Name, double[] Shares )[] aligned = [ ( KantCorpus[ 0 ].Name, [ .3 ] ), ( KantCorpus[ 1 ].Name, [ .3, .7 ] ) ];
+        foreach ( var ( name, shares ) in aligned )
         {
             Test( $"Kant corpus: the scan and {name} follow each other by the scan's text layer",
                 () =>

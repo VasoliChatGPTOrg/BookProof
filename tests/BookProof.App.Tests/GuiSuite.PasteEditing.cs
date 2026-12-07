@@ -168,6 +168,9 @@ internal sealed partial class GuiSuite
             case PasteMode.SupportedFormatting:
                 Check( xml.Descendants().Single( element => element.Name.LocalName == "em" ).Value == "NEW" );
                 break;
+            case PasteMode.PlainText:
+            default:
+                break;
         }
         Execute( studio, "undo" );
         Check( buffer.Draft == before );

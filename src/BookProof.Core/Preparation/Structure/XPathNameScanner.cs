@@ -128,6 +128,7 @@ internal static class XPathNameScanner
                 case TokenKind.NodeType:
                 case TokenKind.FunctionName:
                 case TokenKind.AxisName:
+                default:
                     break;
             }
 

@@ -277,7 +277,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "three-way" );
             var full = studio.EditorHost.GetVisualDescendants().OfType<PdfReferenceImage>().Single();
             Check( expander.IsExpanded && ReferenceEquals( full.Source, preview.Source ) );
-            studio.DialogAnswers.PdfRegion = Task.FromResult<PdfReferenceRegion?>;
+            studio.DialogAnswers.PdfRegion = ScriptedDialogs.Unchanged;
             Execute( studio, "pdf-reference-region" );
             Check( preview.Region is not null && preview.Region == full.Region && studio.Session.Project.PdfVerifications.Count == 0 );
             Execute( studio, "pdf-previous" );

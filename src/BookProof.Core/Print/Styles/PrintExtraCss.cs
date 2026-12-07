@@ -154,8 +154,12 @@ public sealed record PrintExtraCss( string Css, ImmutableArray<PrintStyleProblem
                     result.Append( character ).Append( character );
                     break;
 
-                case var visible when !char.IsWhiteSpace( visible ):
-                    result.Append( visible );
+                default:
+                    if ( !char.IsWhiteSpace( character ) )
+                    {
+                        result.Append( character );
+                    }
+
                     break;
             }
         }

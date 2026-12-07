@@ -1,8 +1,5 @@
 using Avalonia.Controls.Primitives;
-using Avalonia.LogicalTree;
 using Avalonia.Media;
-using Avalonia.Automation;
-using Vipl.BookProof.App.Shell.Ribbon;
 
 namespace Vipl.BookProof.App.Tests;
 

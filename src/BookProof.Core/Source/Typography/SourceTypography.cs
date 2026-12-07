@@ -70,6 +70,7 @@ public static class SourceTypography
                     ReviewSmart( review, group, addresses, group.Language.Length > 0 ? group.Language : LanguageTag.NormalizeOrNull( fallbackLanguage ) ?? "" );
                     break;
                 case PunctuationStyle.Preserve:
+                default:
                     break;
             }
         }

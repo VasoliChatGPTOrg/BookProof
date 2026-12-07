@@ -66,7 +66,7 @@ public sealed class BookSnapshot
         if ( !_epub )
             return [ .. _resources[ _main ] ];
         await using var memory = new MemoryStream();
-        using ( var archive = new ZipArchive( memory, ZipArchiveMode.Create, true ) )
+        await using ( var archive = new ZipArchive( memory, ZipArchiveMode.Create, true ) )
         {
             var mime = archive.CreateEntry( EpubFormat.MimetypePath, CompressionLevel.NoCompression );
             await using ( var stream = await mime.OpenAsync( ct ) )

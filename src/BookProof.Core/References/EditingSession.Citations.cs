@@ -154,12 +154,7 @@ public sealed partial class EditingSession
         var moved = ChangedAnchors( expected, updated )
             .Select( anchor => ( Anchor: anchor, Resolved: CitationAnchors.Resolve( revision, anchor ) ) )
             .Any( entry => entry.Resolved.Status != CitationAnchorStatus.Resolved || entry.Resolved.Path != entry.Anchor.Path || entry.Resolved.Start != entry.Anchor.Start );
-        if ( moved )
-        {
-            throw new BookOperationRefusedException( ErrorText.CitationAnchorChanged );
-        }
-
-        return updated;
+        return moved ? throw new BookOperationRefusedException( ErrorText.CitationAnchorChanged ) : updated;
     }
 
     private static IEnumerable<CitationAnchor> ChangedAnchors( CitationLibrary expected, CitationLibrary updated )

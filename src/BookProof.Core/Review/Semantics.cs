@@ -63,8 +63,11 @@ public sealed class PageMapping
             .Where( x => x.p is not null && x.p.Order <= marker.Order )
             .OrderByDescending( x => x.p!.Order ).FirstOrDefault();
         if ( anchor.p is null )
+        {
             return int.TryParse( marker.Label, out var printed ) ? Result( ( long ) printed + Offset, PageMappingBasis.Offset, null, null ) :
                 new( null, PageMappingBasis.Unresolved, null, null, ErrorText.NonnumericLabelRequiresCalibration );
+        }
+
         if ( pages.Where( p => p.Key == anchor.p.Key ).Select( p => p.Order ).Distinct().Count() != 1 || Anchors.Count( a => a.MarkerKey == anchor.p.Key ) != 1 )
             return new( null, PageMappingBasis.Unresolved, anchor.a, anchor.p, ErrorText.CalibrationAnchorAmbiguous );
         if ( marker.Key == anchor.p.Key )

@@ -76,7 +76,7 @@ internal sealed class TextReview( string source )
                         Length = current.Length + range.Length
                     };
                     break;
-                case { } previous when range.Offset < previous.Offset + previous.Length:
+                case not null when range.Offset < stretch.Offset + stretch.Length:
                     return null;
                 default:
                     Write();

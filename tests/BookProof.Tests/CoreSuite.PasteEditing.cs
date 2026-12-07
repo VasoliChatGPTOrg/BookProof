@@ -65,6 +65,7 @@ internal sealed partial class CoreSuite
                         case PasteMode.SupportedFormatting:
                             Check( paragraph.Elements().Single( element => element.Name.LocalName == "em" ).Value == "NEW" );
                             break;
+                        case PasteMode.PlainText:
                         default:
                             Check( paragraph.Nodes().OfType<XText>().Any( node => node.Value.Contains( "NEW", StringComparison.Ordinal ) ) );
                             break;

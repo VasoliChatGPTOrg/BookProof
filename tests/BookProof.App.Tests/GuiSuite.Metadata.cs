@@ -37,7 +37,7 @@ internal sealed partial class GuiSuite
                 && studio.Session.ChangeVersion == version && Written() == package,
                 "Cancel changed the metadata or the form was incomplete" );
 
-            studio.DialogAnswers.Metadata = Task.FromResult<MetadataForm?>;
+            studio.DialogAnswers.Metadata = ScriptedDialogs.Unchanged;
             Execute( studio, "metadata" );
             Check( studio.GlobalStatus.Text == UiText.MetadataUnchanged && studio.Session.ChangeVersion == version, "An unchanged form was applied" );
 

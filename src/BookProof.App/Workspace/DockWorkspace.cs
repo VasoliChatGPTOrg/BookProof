@@ -85,7 +85,7 @@ public sealed partial class DockWorkspace
 
     public event Action<string, bool>? PinChanged;
 
-    public Func<bool>? CanModifyLayout { get; set; }
+    public Func<bool>? CanModifyLayout { get; init; }
 
     public Control ContentFor( string id ) => _panes[ id ].Content;
 

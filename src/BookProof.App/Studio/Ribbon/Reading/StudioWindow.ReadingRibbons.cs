@@ -1,5 +1,3 @@
-using Vipl.BookProof.App.Dialogs.Notes;
-
 namespace Vipl.BookProof.App;
 
 /// <summary>
@@ -163,7 +161,7 @@ public sealed partial class StudioWindow
         return ReadingChoiceField( "ReadingFontField",
             UiText.Font,
             "typography",
-            fonts.Select( font => new ViewChoice<ReadingFont>( font.Font, font.Label ) ).ToArray(),
+            [ .. fonts.Select( font => new ViewChoice<ReadingFont>( font.Font, font.Label ) ) ],
             () => _runtime.Reading.Current.Font,
             font => _ = ChooseReadingAsync( _runtime.Reading.Current with
             {
@@ -210,6 +208,10 @@ public sealed partial class StudioWindow
 
     private void ShowReadingField( Action show )
     {
+        _choiceValueUpdates.Add( Shown );
+        Shown();
+        return;
+
         void Shown()
         {
             using ( _showingReadingFields.Enter() )
@@ -217,9 +219,6 @@ public sealed partial class StudioWindow
                 show();
             }
         }
-
-        _choiceValueUpdates.Add( Shown );
-        Shown();
     }
 
     /// <summary>A color swatch that makes the next highlight, underline or note in that color.</summary>
@@ -293,13 +292,11 @@ public sealed partial class StudioWindow
         var documents = Session.BookFor( side )!.Documents;
         var reading = State.ReadingResources.GetValueOrDefault( side ) ?? State.ActivePath;
         var index = documents.Select( document => document.Path ).ToList().IndexOf( reading ?? "" ) + direction;
-        if ( index < 0 || index >= documents.Count )
-        {
-            GlobalStatus.Text = direction < 0 ? UiText.ReadAtFirstChapter : UiText.ReadAtLastChapter;
-            return Task.CompletedTask;
-        }
+        if ( index >= 0 && index < documents.Count )
+            return OpenExplorerLocationAsync( new DocumentLocation( side, documents[ index ].Path ) );
 
-        return OpenExplorerLocationAsync( new DocumentLocation( side, documents[ index ].Path ) );
+        GlobalStatus.Text = direction < 0 ? UiText.ReadAtFirstChapter : UiText.ReadAtLastChapter;
+        return Task.CompletedTask;
     }
 
     /// <summary>Scrolls the reading view by one screen; the reading position follows as for any scroll.</summary>

@@ -110,23 +110,23 @@ public static partial class AccessibilityAudit
     private static AccessibilityFinding? Check( string path, string source, SourceElement[] elements, SourceElement element )
     {
         var src = element.Attribute( MarkupAttributes.Src, "" ) ?? element.Local;
-        switch ( element )
+        return element switch
         {
-            case { Local: HtmlTags.Image, Namespace: XmlNamespaces.Xhtml } when element.Attribute( MarkupAttributes.Alt, "" ) is null && !Hidden( element ):
-                return Finding( AccessibilityRule.ImageWithoutAlternative, AccessibilitySeverity.Error, src );
-            case { Local: HtmlTags.Svg, Namespace: XmlNamespaces.Svg } when !Hidden( element ) && !Named( element ) &&
+            { Local: HtmlTags.Image, Namespace: XmlNamespaces.Xhtml } when element.Attribute( MarkupAttributes.Alt, "" ) is null && !Hidden( element ) =>
+                Finding( AccessibilityRule.ImageWithoutAlternative, AccessibilitySeverity.Error, src ),
+            { Local: HtmlTags.Svg, Namespace: XmlNamespaces.Svg } when !Hidden( element ) && !Named( element ) &&
                 !elements.Any( child => child.Local == HtmlTags.Title && child.Start > element.Start && child.End <= element.End && Text( source, child ).Length > 0 ) &&
-                !elements.Any( parent => parent.Local == HtmlTags.Svg && parent.Start < element.Start && parent.End >= element.End ):
-                return Finding( AccessibilityRule.SvgWithoutName, AccessibilitySeverity.Warning, HtmlTags.Svg );
-            case { Local: HtmlTags.Anchor } when element.Attribute( MarkupAttributes.Href, "" ) is not null && !element.Empty && !Hidden( element ) &&
+                !elements.Any( parent => parent.Local == HtmlTags.Svg && parent.Start < element.Start && parent.End >= element.End ) =>
+                Finding( AccessibilityRule.SvgWithoutName, AccessibilitySeverity.Warning, HtmlTags.Svg ),
+            { Local: HtmlTags.Anchor } when element.Attribute( MarkupAttributes.Href, "" ) is not null && !element.Empty && !Hidden( element ) &&
                 Text( source, element ).Length == 0 && !Named( element ) &&
-                !elements.Any( child => child.Local == HtmlTags.Image && child.Start > element.Start && child.End <= element.End && !string.IsNullOrWhiteSpace( child.Attribute( MarkupAttributes.Alt, "" ) ) ):
-                return Finding( AccessibilityRule.LinkWithoutText, AccessibilitySeverity.Error, element.Attribute( MarkupAttributes.Href, "" )! );
-            case { Local: HtmlTags.Table } when !Hidden( element ) &&
-                !elements.Any( cell => cell.Local == HtmlTags.TableHeader && cell.Start > element.Start && cell.End <= element.End ):
-                return Finding( AccessibilityRule.TableWithoutHeaders, AccessibilitySeverity.Warning, HtmlTags.Table );
-        }
-        return null;
+                !elements.Any( child => child.Local == HtmlTags.Image && child.Start > element.Start && child.End <= element.End && !string.IsNullOrWhiteSpace( child.Attribute( MarkupAttributes.Alt, "" ) ) ) =>
+                Finding( AccessibilityRule.LinkWithoutText, AccessibilitySeverity.Error, element.Attribute( MarkupAttributes.Href, "" )! ),
+            { Local: HtmlTags.Table } when !Hidden( element ) &&
+                !elements.Any( cell => cell.Local == HtmlTags.TableHeader && cell.Start > element.Start && cell.End <= element.End ) =>
+                Finding( AccessibilityRule.TableWithoutHeaders, AccessibilitySeverity.Warning, HtmlTags.Table ),
+            _ => null
+        };
 
         AccessibilityFinding Finding( AccessibilityRule rule, AccessibilitySeverity severity, string evidence ) =>
             new( rule, severity, path, element.Start, element.OpenEnd - element.Start, evidence );

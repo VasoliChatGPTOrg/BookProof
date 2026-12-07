@@ -54,11 +54,9 @@ public static class SourceInlineFormatting
             throw new InvalidDataException( ErrorText.UnknownInlineFormatting );
         }
         var marks = InlineFormats.Individual.Where( format => formats.HasFlag( format ) ).ToArray();
-        if ( marks.Any( format => !profile.AllowedElements.Contains( InlineFormats.TagFor( format ) ) ) )
-        {
-            throw new InvalidDataException( ErrorText.ProfileDisallowsInlineFormatting );
-        }
-        return marks.Aggregate( Clear( source, anchor, active, ct ), ( result, format ) => Toggle( result.Text, result.Anchor, result.Active, format, ct ) );
+        return marks.Any( format => !profile.AllowedElements.Contains( InlineFormats.TagFor( format ) ) )
+            ? throw new InvalidDataException( ErrorText.ProfileDisallowsInlineFormatting )
+            : marks.Aggregate( Clear( source, anchor, active, ct ), ( result, format ) => Toggle( result.Text, result.Anchor, result.Active, format, ct ) );
     }
 
     /// <summary>

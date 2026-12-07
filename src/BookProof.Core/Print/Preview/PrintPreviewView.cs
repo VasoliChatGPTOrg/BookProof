@@ -82,6 +82,7 @@ public static class PrintPreviewScale
                 return Clamp( view.ZoomPercent );
 
             case PrintPreviewZoom.FitPage:
+            default:
                 break;
         }
 

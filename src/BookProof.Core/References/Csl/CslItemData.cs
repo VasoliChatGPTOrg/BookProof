@@ -159,6 +159,7 @@ public sealed partial record CslItemData( string Id, string Type, ImmutableDicti
                 case JsonValueKind.True:
                 case JsonValueKind.False:
                 case JsonValueKind.Null:
+                default:
                     break;
             }
         }

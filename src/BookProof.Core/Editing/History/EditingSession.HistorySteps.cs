@@ -47,6 +47,7 @@ public sealed partial class EditingSession
 
             case HistoryScope.None:
             case HistoryScope.Draft:
+            default:
                 break;
         }
 

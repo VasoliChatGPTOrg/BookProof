@@ -241,7 +241,7 @@ internal sealed partial class GuiSuite
             } );
             Execute( studio, "pdf-reference-region" );
             Check( image.Region is null && studio.Session.Project.PdfRegions.Count == 0 );
-            studio.DialogAnswers.PdfRegion = Task.FromResult<PdfReferenceRegion?>;
+            studio.DialogAnswers.PdfRegion = ScriptedDialogs.Unchanged;
             Execute( studio, "pdf-reference-region" );
             Check( image.Region is not null );
             Pump( studio.LoadLivePdfAsync( [ .. bytes ], "replacement.pdf" ) );

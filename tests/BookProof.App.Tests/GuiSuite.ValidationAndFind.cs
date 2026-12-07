@@ -855,11 +855,9 @@ internal sealed partial class GuiSuite
             }
 
             Entered.Set();
-            if ( !Release.Wait( TimeSpan.FromSeconds( ReleaseSeconds ) ) )
-            {
-                throw new TimeoutException( "Validation was not released." );
-            }
-            return ReviewAnalysis.Inspect( project );
+            return Release.Wait( TimeSpan.FromSeconds( ReleaseSeconds ) )
+                ? ReviewAnalysis.Inspect( project )
+                : throw new TimeoutException( "Validation was not released." );
         } );
 
         internal ManualResetEventSlim Entered { get; } = new();

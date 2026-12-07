@@ -55,7 +55,7 @@ internal sealed partial class CoreSuite
     private static Task<EditingSession> NormalizationSession() => ChapterSession( ( "a.xhtml", "<p lang='sr'>Љубав</p>" ),
         ( "a.xhtml", "<p lang='sr'>Љубав и <i>Шекспир</i>ова драма, мысль</p>" ), ( "b.xhtml", "<p lang='sr'>Ђорђе чита</p>" ) );
 
-    private async Task CheckRevisionNormalization()
+    private static async Task CheckRevisionNormalization()
     {
         var drafted = await WithRevisionDraft( NormalizationSession(), "b.xhtml", "чита", "чита књигу" );
         var ( session, draft ) = ( drafted.Session, drafted.Draft );
@@ -87,7 +87,7 @@ internal sealed partial class CoreSuite
         Check( again.Changes.Select( change => change.After ).SequenceEqual( preview.Changes.Select( change => change.After ) ), "The same Revision gave another preview" );
     }
 
-    private async Task CheckRevisionNormalizationRefusals()
+    private static async Task CheckRevisionNormalizationRefusals()
     {
         var session = await NormalizationSession();
         var ( original, revision ) = BookSnapshots( session );

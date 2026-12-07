@@ -609,6 +609,7 @@ internal sealed class PrintSettingsPanel
             case PrintSettingKind.LongText:
             case PrintSettingKind.Margins:
             case PrintSettingKind.File:
+            default:
                 break;
         }
 

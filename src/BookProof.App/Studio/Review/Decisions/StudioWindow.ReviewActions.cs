@@ -60,6 +60,7 @@ public sealed partial class StudioWindow
                 break;
             case ChangeReviewAction.RestoreOriginal:
             case ChangeReviewAction.ApplyCorrection:
+            default:
                 break;
         }
 

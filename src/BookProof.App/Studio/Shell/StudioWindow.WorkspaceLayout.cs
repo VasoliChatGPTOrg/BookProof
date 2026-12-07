@@ -124,6 +124,7 @@ public sealed partial class StudioWindow
 
                 break;
             case DockRegion.Bottom:
+            default:
                 break;
         }
         UpdateDockRegions();
@@ -172,6 +173,8 @@ public sealed partial class StudioWindow
                     break;
                 case DockRegion.Bottom:
                     ShowBottomTools();
+                    break;
+                default:
                     break;
             }
         }

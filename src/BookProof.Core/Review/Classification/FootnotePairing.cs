@@ -311,19 +311,23 @@ public static partial class FootnotePairing
         foreach ( var document in book.AllDocuments )
         {
             ct.ThrowIfCancellationRequested();
-            foreach ( var body in document.Dom.All.Where( Semantics.IsNote ) )
-            {
-                var linked = references.GetValueOrDefault( body );
-                var text = NoteText( body );
-                notes.Add( new( document, body, linked.Document, linked.Element, linked.Element?.TextContent.Trim() ?? "", text )
-                {
-                    Words = WordsOf( text ),
-                    Place = PlaceOf( body )
-                } );
-            }
+            notes.AddRange( document.Dom.All
+                .Where( Semantics.IsNote )
+                .Select( body => Footnote( document, body ) ) );
         }
 
         return notes;
+
+        BookFootnote Footnote( ContentDocument document, IElement body )
+        {
+            var linked = references.GetValueOrDefault( body );
+            var text = NoteText( body );
+            return new( document, body, linked.Document, linked.Element, linked.Element?.TextContent.Trim() ?? "", text )
+            {
+                Words = WordsOf( text ),
+                Place = PlaceOf( body )
+            };
+        }
     }
 
     /// <summary>The note's text without the backlinks that return to its reference.</summary>

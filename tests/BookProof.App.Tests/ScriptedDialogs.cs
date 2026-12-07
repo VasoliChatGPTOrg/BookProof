@@ -8,6 +8,9 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 {
     private readonly StudioDialogs _native = new( storage );
 
+    /// <summary>The answer of an editor that is confirmed exactly as it was offered.</summary>
+    internal static Task<T?> Unchanged<T>( T offered ) where T : class => Task.FromResult<T?>( offered );
+
     internal Func<string, Task<SourceCleanupPreview?>>? Cleanup { get; set; }
     internal Func<bool, Task<string?>>? SourceTag { get; set; }
     internal Func<LinkDialogRequest, Task<LinkEdit?>>? Link { get; set; }

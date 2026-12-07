@@ -40,6 +40,10 @@ internal sealed class ScriptedZoteroWeb : HttpMessageHandler
                 var busy = Json( "Service unavailable", HttpStatusCode.ServiceUnavailable );
                 busy.Headers.Add( "Retry-After", ThrottledSeconds.ToString( CultureInfo.InvariantCulture ) );
                 return Task.FromResult( busy );
+            case Answer.Library:
+            case Answer.Refused:
+            default:
+                break;
         }
 
         if ( State == Answer.Refused || key != ValidKey )

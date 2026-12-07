@@ -168,6 +168,7 @@ public sealed partial class StudioWindow
                 break;
             case BookmarkState.Exact:
             case BookmarkState.Ambiguous:
+            default:
                 break;
         }
 

@@ -32,7 +32,7 @@ internal sealed partial class CoreSuite
     private static Task<EditingSession> HeuristicSession() =>
         ChapterSession( ( "a.xhtml", "<p>Original</p>" ), ( "a.xhtml", FirstHeuristicChapter ), ( "b.xhtml", SecondHeuristicChapter ) );
 
-    private async Task CheckRevisionHeuristics()
+    private static async Task CheckRevisionHeuristics()
     {
         var drafted = await WithRevisionDraft( HeuristicSession(), "b.xhtml", "began.", "began at dawn." );
         var session = drafted.Session;
@@ -65,7 +65,7 @@ internal sealed partial class CoreSuite
             ( "a.xhtml", "<p>* * *</p>" ), ( "b.xhtml", "<h1>CHAPTER 3</h1>" ), ( "b.xhtml", "began at dawn.</p>\n<p>The second" ) );
     }
 
-    private async Task CheckRevisionHeuristicRefusals()
+    private static async Task CheckRevisionHeuristicRefusals()
     {
         var session = await HeuristicSession();
         var ( original, revision ) = BookSnapshots( session );

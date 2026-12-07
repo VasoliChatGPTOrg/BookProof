@@ -96,11 +96,7 @@ internal sealed partial class CoreSuite
 
                     firstSource = snapshot.After!.GetDocumentSource( "book.xhtml" );
                     entered.Set();
-                    if ( !release.Wait( TimeSpan.FromSeconds( 20 ) ) )
-                    {
-                        throw new TimeoutException();
-                    }
-                    return ReviewAnalysis.Inspect( snapshot );
+                    return release.Wait( TimeSpan.FromSeconds( 20 ) ) ? ReviewAnalysis.Inspect( snapshot ) : throw new TimeoutException();
                 } );
                 var old = analysis.PrepareAsync( project, 1 );
                 Check( await Task.Run( () => entered.Wait( TimeSpan.FromSeconds( 20 ) ) ) );

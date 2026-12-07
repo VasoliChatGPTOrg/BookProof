@@ -28,20 +28,22 @@ public sealed partial class WorkspaceState
 
         internal ( DocumentSelection Value, int Start, int End ) Selection( DocumentViewState view, DocumentLocation? position )
         {
-            DocumentSelection? selection = null;
-            if ( view.Selection is { Anchor: { } savedAnchor, Active: { } savedActive } && savedAnchor.Side == Side && savedActive.Side == Side && savedAnchor.Path == Path && savedActive.Path == Path )
-            {
-                selection = new( Location( savedAnchor )!, Location( savedActive )! );
-            }
-
             var selectionStart = Math.Clamp( view.SelectionStart, 0, Source.Length );
             var selectionEnd = Math.Clamp( view.SelectionEnd, 0, Source.Length );
-            if ( selection is null )
+            var selection = view.Selection is { Anchor: { } savedAnchor, Active: { } savedActive } && savedAnchor.Side == Side && savedActive.Side == Side && savedAnchor.Path == Path && savedActive.Path == Path
+                ? new( Location( savedAnchor )!, Location( savedActive )! )
+                : SelectionOfOffsets();
+
+            return selection.Anchor.SourceOffset is { } anchor && selection.Active.SourceOffset is { } activeOffset
+                ? ( selection, Math.Min( anchor, activeOffset ), Math.Max( anchor, activeOffset ) )
+                : ( selection, selectionStart, selectionEnd );
+
+            DocumentSelection SelectionOfOffsets()
             {
                 var start = Math.Min( selectionStart, selectionEnd );
                 var end = Math.Max( selectionStart, selectionEnd );
                 var backward = position?.SourceOffset == start && start < end;
-                selection = new( new( Side, Path )
+                return new( new( Side, Path )
                 {
                     SourceOffset = backward ? end : start
                 }, new( Side, Path )
@@ -49,10 +51,6 @@ public sealed partial class WorkspaceState
                     SourceOffset = backward ? start : end
                 } );
             }
-
-            return selection.Anchor.SourceOffset is { } anchor && selection.Active.SourceOffset is { } activeOffset
-                ? ( selection, Math.Min( anchor, activeOffset ), Math.Max( anchor, activeOffset ) )
-                : ( selection, selectionStart, selectionEnd );
         }
 
         internal ReadingPosition? Reading( ReadingPosition? reading ) => reading?.Location is { } location

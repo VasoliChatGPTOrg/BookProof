@@ -122,7 +122,7 @@ internal sealed partial class CoreSuite
         }
     }
 
-    private Task CheckOcrUnwrap()
+    private static Task CheckOcrUnwrap()
     {
         var joins = Proposals( UnwrapBody, Only( HeuristicRule.Unwrap ) );
         CheckListed( "joins",
@@ -151,7 +151,7 @@ internal sealed partial class CoreSuite
         return Task.CompletedTask;
     }
 
-    private Task CheckOcrDehyphenation()
+    private static Task CheckOcrDehyphenation()
     {
         var source = NoteSource( DehyphenationBody );
         var words = Proposals( DehyphenationBody, Only( HeuristicRule.Dehyphenate ) );
@@ -184,7 +184,7 @@ internal sealed partial class CoreSuite
         return Task.CompletedTask;
     }
 
-    private Task CheckOcrBlankParagraphs()
+    private static Task CheckOcrBlankParagraphs()
     {
         var blanks = Proposals( BlankBody, Only( HeuristicRule.BlankParagraphs ) );
         CheckListed( "removable blanks",
@@ -202,7 +202,7 @@ internal sealed partial class CoreSuite
         return Task.CompletedTask;
     }
 
-    private Task CheckOcrSceneBreaks()
+    private static Task CheckOcrSceneBreaks()
     {
         var breaks = Proposals( SceneBody, Only( HeuristicRule.SceneBreaks ) );
         CheckListed( "scene breaks",
@@ -225,7 +225,7 @@ internal sealed partial class CoreSuite
         return Task.CompletedTask;
     }
 
-    private Task CheckOcrHeadings()
+    private static Task CheckOcrHeadings()
     {
         var headings = Proposals( HeadingBody, Only( HeuristicRule.Headings ) );
         CheckListed( "headings",
