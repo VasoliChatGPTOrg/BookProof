@@ -61,13 +61,16 @@ public static class SourceTypography
         {
             ct.ThrowIfCancellationRequested();
             var addresses = group.Addresses();
-            if ( style == PunctuationStyle.Plain )
+            switch ( style )
             {
-                ReviewEach( review, group, addresses, TypographyRules.PlainPunctuation( group.Text ), _ => ErrorText.PlainPunctuationChange );
-            }
-            else if ( style == PunctuationStyle.Smart )
-            {
-                ReviewSmart( review, group, addresses, group.Language.Length > 0 ? group.Language : LanguageTag.NormalizeOrNull( fallbackLanguage ) ?? "" );
+                case PunctuationStyle.Plain:
+                    ReviewEach( review, group, addresses, TypographyRules.PlainPunctuation( group.Text ), _ => ErrorText.PlainPunctuationChange );
+                    break;
+                case PunctuationStyle.Smart:
+                    ReviewSmart( review, group, addresses, group.Language.Length > 0 ? group.Language : LanguageTag.NormalizeOrNull( fallbackLanguage ) ?? "" );
+                    break;
+                case PunctuationStyle.Preserve:
+                    break;
             }
         }
         return review.Preview( ct );
