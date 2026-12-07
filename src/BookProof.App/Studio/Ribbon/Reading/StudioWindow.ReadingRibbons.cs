@@ -16,7 +16,7 @@ public sealed partial class StudioWindow
         UiText.RibbonReading,
         Group( UiText.RibbonNavigation,
             0,
-            RibbonLarge( "maximize-editor", UiText.RibbonCleanScreen, "fit-width" ),
+            RibbonLarge( CleanReadingCommand, UiText.RibbonCleanScreen, "fit-width" ),
             Column( Row( IconCommand( "toggle-panel:book", UiText.Contents, "tree" ),
                 IconCommand( "focus-find", UiText.FindInEPUB, "search" ),
                 IconCommand( "read-first", UiText.ReadFirst, "first" ),

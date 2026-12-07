@@ -167,6 +167,7 @@ internal static class StudioCommandCatalog
         new( "source-page-go", UiText.GoToSourcePage, UiText.View, Icon: "page-anchor" ),
         new( "contents-back", UiText.ContentsBack, UiText.View, Icon: "previous" ),
         new( "contents-forward", UiText.ContentsForward, UiText.View, Icon: "next" ),
+        new( "reading-clean", UiText.RibbonCleanScreen, UiText.RibbonReading, Icon: "fit-width" ),
         new( "read-first", UiText.ReadFirst, UiText.RibbonReading, Icon: "first" ),
         new( "read-last", UiText.ReadLast, UiText.RibbonReading, Icon: "last" ),
         new( "read-previous-screen", UiText.ReadPreviousScreen, UiText.RibbonReading, Icon: "chevron-up" ),

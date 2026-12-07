@@ -89,6 +89,7 @@ internal sealed partial class GuiSuite : IDisposable
         PrintRibbons();
         ReadingRibbons();
         ReadingColumnsFlow();
+        CleanReadingScreen();
         PrintRibbonFields();
         PrintPreviewChecks();
         PrintOutputChecks();

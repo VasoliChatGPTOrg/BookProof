@@ -103,7 +103,8 @@ The ribbon places the existing commands above and gives the reading preferences 
 
 | Group / control | Stable ID | Eligibility | Production owner | Status and issue |
 | --- | --- | --- | --- | --- |
-| Navigation / Clean screen, Contents, Find | `maximize-editor`, `toggle-panel:book`, `focus-find` | As their owners | `StudioWindow.ReadingRibbons` | Implemented, #441 |
+| Navigation / Clean screen: hides the ribbon, panels, tools and status bar; the top edge reveals the ribbon over the book; Escape restores | `reading-clean` | Always | `StudioWindow.CleanReading` | Implemented, [#434](https://github.com/VasoliChatGPTOrg/BookProof/issues/434) |
+| Navigation / Contents, Find | `toggle-panel:book`, `focus-find` | As their owners | `StudioWindow.ReadingRibbons` | Implemented, #441 |
 | Navigation / Beginning, End of book | `read-first`, `read-last` | The reading side has spine documents | `StudioWindow.ReadingRibbons` | Implemented, #441 |
 | Navigation / Previous, Next screen | `read-previous-screen`, `read-next-screen` | As above; says so when no reading view is open | `StudioWindow.ReadingRibbons` | Implemented, #441 |
 | Navigation / Previous, Next chapter | `read-previous-chapter`, `read-next-chapter` | As above; at either end of the spine it says so and stays | `StudioWindow.ReadingRibbons` | Implemented, #441 |

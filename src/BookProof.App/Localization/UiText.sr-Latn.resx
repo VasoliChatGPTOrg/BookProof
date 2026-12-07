@@ -11080,4 +11080,10 @@ Predlog: {4}</value>
   <data name="ReadingOneColumn" xml:space="preserve">
     <value>Jedna kolona</value>
   </data>
+  <data name="CleanReadingShown" xml:space="preserve">
+    <value>Čist ekran: pomerite pokazivač do gornje ivice za traku; Escape vraća radni prostor.</value>
+  </data>
+  <data name="CleanReadingHidden" xml:space="preserve">
+    <value>Radni prostor je ponovo prikazan.</value>
+  </data>
 </root>

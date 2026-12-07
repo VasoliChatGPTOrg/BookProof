@@ -99,4 +99,42 @@ internal sealed partial class GuiSuite
             }
         }
     } );
+
+    // Issue #434 (clean mode hides chrome with a transient reveal; no source mutation; reading position kept): clean screen
+    // hides the ribbon, panels, tools and status bar, the top edge reveals the ribbon over the book until the pointer leaves it,
+    // and Escape restores the workspace with the same panels, reading position and book.
+    private void CleanReadingScreen() => Test( "Clean screen hides the ribbon, panels and status bar, reveals the ribbon at the top edge and restores the workspace on Escape without moving the reading",
+        () =>
+    {
+        var studio = OpenRevisionSource( AnnotatedSource );
+        var revision = Snapshot( studio.Session.Project.After! );
+        Execute( studio, "view-design", "workspace-reading" );
+        ResizeStudio( studio, 1280 );
+        var navigator = studio.LeftHost.IsVisible;
+        var reading = studio.State.ReadingResources.GetValueOrDefault( BookSide.Revision );
+
+        Execute( studio, "reading-clean" );
+        studio.UpdateLayout();
+        Check( studio.CleanReading && !studio.Ribbon.IsVisible && !studio.LeftHost.IsVisible && !studio.InspectorHost.IsVisible && studio.EditorMaximized,
+            "Clean screen kept the ribbon or a panel" );
+        SaveCapture( studio, "reading-clean.png" );
+
+        // The top edge reveals the ribbon over the book; moving down past it hides the ribbon again.
+        studio.MouseMove( new Point( 300, 2 ) );
+        Dispatcher.UIThread.RunJobs();
+        studio.UpdateLayout();
+        Check( studio.CleanRibbonRevealed, "The top edge did not reveal the ribbon" );
+        studio.MouseMove( new Point( 300, studio.Ribbon.Bounds.Bottom + 80 ) );
+        Dispatcher.UIThread.RunJobs();
+        Check( !studio.Ribbon.IsVisible, "The ribbon stayed after the pointer left it" );
+
+        studio.KeyPress( Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
+        Dispatcher.UIThread.RunJobs();
+        studio.UpdateLayout();
+        Check( !studio.CleanReading && studio.Ribbon.IsVisible && !studio.EditorMaximized && studio.LeftHost.IsVisible == navigator,
+            "Escape did not restore the ribbon and panels" );
+        Check( studio.State.ReadingResources.GetValueOrDefault( BookSide.Revision ) == reading && Preserved( studio.Session.Project.After!, revision ),
+            "Clean screen moved the reading or changed the book" );
+        studio.CloseTestSession();
+    } );
 }

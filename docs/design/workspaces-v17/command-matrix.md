@@ -11,8 +11,8 @@ look, not proof of behaviour.
 
 ## Summary
 
-- Commands in the catalog: 337
-- Registered by literal or constant: 272; registered from a table (the Handler column lists the files that name them): 56
+- Commands in the catalog: 338
+- Registered by literal or constant: 273; registered from a table (the Handler column lists the files that name them): 56
 - Named by no window file (their identifiers are composed at run time from a prefix): 9
 - Placed in no ribbon, menu or workspace file (reachable through the command search and shortcuts): 73
 - Named by no test: 27
@@ -189,6 +189,7 @@ look, not proof of behaviour.
 | `source-page-go` | View | `StudioWindow.SourcePages.cs` | `StudioWindow.ReadingRibbons.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.SourcePages.cs` | workspaces-v17 |
 | `contents-back` | View | `StudioWindow.BookContents.cs` | `StudioWindow.ReadingRibbons.cs` | `GuiSuite.BookContents.cs` | workspaces-v17 |
 | `contents-forward` | View | `StudioWindow.BookContents.cs` | `StudioWindow.ReadingRibbons.cs` | `GuiSuite.BookContents.cs` | workspaces-v17 |
+| `reading-clean` | RibbonReading | `StudioWindow.CleanReading.cs` | `StudioWindow.CleanReading.cs` | `GuiSuite.ReadingColumns.cs` | workspaces-v17 |
 | `read-first` | RibbonReading | `StudioWindow.ReadingRibbons.cs` | `StudioWindow.ReadingRibbons.cs` | `GuiSuite.ReadingRibbons.cs` | workspaces-v17 |
 | `read-last` | RibbonReading | `StudioWindow.ReadingRibbons.cs` | `StudioWindow.ReadingRibbons.cs` | `GuiSuite.ReadingRibbons.cs` | workspaces-v17 |
 | `read-previous-screen` | RibbonReading | `StudioWindow.ReadingRibbons.cs` | `StudioWindow.ReadingRibbons.cs` | `GuiSuite.ReadingRibbons.cs` | workspaces-v17 |
@@ -221,7 +222,7 @@ look, not proof of behaviour.
 | `export` | File | `StudioWindow.FileOperations.cs` | `StudioWindow.ApplicationMenu.cs` | `GuiSuite.DraftCommits.cs`<br>`GuiSuite.FileCommands.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.PublicationReadiness.cs`<br>`GuiSuite.ReferencesRibbon.cs`<br>`GuiSuite.SearchEverywhere.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`GuiSuite.ValidationProfile.cs` | ribbon-v7.1 |
 | `publication-readiness` | File | `StudioWindow.FileOperations.cs` | — | `GuiSuite.PublicationReadiness.cs` | workspaces-v17 |
 | `mode-edit` | Workspace | `StudioWindow.WorkspaceLayout.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.ConfigurationAndStatus.cs`<br>`GuiSuite.Contrast.cs`<br>`GuiSuite.Docking.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.Keyboard.cs`<br>`GuiSuite.OcrDifferences.cs`<br>`GuiSuite.PdfNavigation.cs`<br>`GuiSuite.ReferenceSources.cs`<br>`GuiSuite.ReferencesRibbon.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.RibbonCaptures.cs`<br>`GuiSuite.ScaleAndContrast.cs`<br>`GuiSuite.ShellAndSources.cs`<br>`GuiSuite.SkinMetrics.cs`<br>`GuiSuite.SourceComparison.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`GuiSuite.WholeBookComparison.cs`<br>`GuiSuite.Workspaces.cs`<br>`WorkspaceCapture.cs` | ribbon-v7.1, ribbon-v8.2, workspaces-v17 |
-| `maximize-editor` | Workspace | `StudioWindow.RibbonCommands.cs` | `StudioWindow.ReadingRibbons.cs`<br>`StudioWindow.RibbonCommands.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.ReferencesRibbon.cs` | ribbon-v8.2, workspaces-v17 |
+| `maximize-editor` | Workspace | `StudioWindow.RibbonCommands.cs` | `StudioWindow.RibbonCommands.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.ReferencesRibbon.cs` | ribbon-v8.2 |
 | `mode-compare` | Workspace | `StudioWindow.WorkspaceLayout.cs` | `StudioWindow.ApplicationMenu.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.Contrast.cs`<br>`GuiSuite.FileCommands.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.InterfaceLanguage.cs`<br>`GuiSuite.KantCorpus.cs`<br>`GuiSuite.KantWorkflows.cs`<br>`GuiSuite.PdfNavigation.cs`<br>`GuiSuite.ReferencesRibbon.cs`<br>`GuiSuite.ScaleAndContrast.cs`<br>`GuiSuite.SearchEverywhere.cs`<br>`GuiSuite.ShellAndSources.cs`<br>`GuiSuite.SkinMetrics.cs`<br>`GuiSuite.SourceComparison.cs`<br>`GuiSuite.ThemeAndPdf.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`GuiSuite.WholeBookComparison.cs`<br>`GuiSuite.Workspaces.cs`<br>`WorkspaceCapture.cs` | ribbon-v8.2, workspaces-v17 |
 | `workspace-edit` | Workspace | `StudioWindow.Workspaces.cs` | `StudioWindow.Workspaces.cs` | `GuiSuite.CustomWorkspaces.cs`<br>`GuiSuite.PrintPreview.cs`<br>`GuiSuite.PrintRibbons.cs`<br>`GuiSuite.PrintSettings.cs`<br>`GuiSuite.RibbonCaptures.cs`<br>`GuiSuite.ZoteroWebConnection.cs` | workspaces-v17 |
 | `workspace-compare` | Workspace | `StudioWindow.Workspaces.cs` | `StudioWindow.Workspaces.cs` | `GuiSuite.Workspaces.cs` | workspaces-v17 |
