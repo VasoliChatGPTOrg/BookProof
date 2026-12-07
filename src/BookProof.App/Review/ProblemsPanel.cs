@@ -117,11 +117,10 @@ internal sealed class ProblemsPanel : ToolPanel
     {
         _list.KeyDown += ( _, args ) =>
         {
-            if ( args.Key == Key.Enter )
-            {
-                args.Handled = true;
-                Navigate();
-            }
+            if ( args.Key != Key.Enter )
+                return;
+            args.Handled = true;
+            Navigate();
         };
         _list.DoubleTapped += ( _, args ) =>
         {
@@ -233,10 +232,12 @@ internal sealed class ProblemsPanel : ToolPanel
         var selected = _list.SelectedItem as InspectionRow;
         var level = Filter;
         var family = Category;
-        _rows = _check.Issues
-            .Where( row => ( level is null || row.Level == level ) && ( family is null || row.Family == family ) )
-            .OrderBy( row => row.Level )
-            .ToArray();
+        _rows =
+        [
+            .. _check.Issues
+                .Where( row => ( level is null || row.Level == level ) && ( family is null || row.Family == family ) )
+                .OrderBy( row => row.Level )
+        ];
         using ( _setting.Enter() )
         {
             _list.SelectedItem = null;

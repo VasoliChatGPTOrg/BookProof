@@ -73,17 +73,20 @@ internal sealed class FindPanel : ToolPanel
         _query.Classes.Add( "studio-find-field" );
         _replacement.Classes.Add( "studio-find-field" );
         ToolTip.SetTip( _replacement, UiText.ReplacementIsLiteralTextRegexCaptureContextSubstitutionsAre );
-        _options = new[]
-        {
-            ( "StudioFindMatchCase", UiText.MatchCase ),
-            ( "StudioFindWholeWord", UiText.WholeWord ),
-            ( "StudioFindRegex", UiText.RegularExpressionDotNet )
-        }
-            .Select( item => Named( item.Item1, new MenuItem
+        _options =
+        [
+            .. new[]
             {
-                Header = item.Item2,
-                ToggleType = MenuItemToggleType.CheckBox
-            } ) ).ToArray();
+                ( "StudioFindMatchCase", UiText.MatchCase ),
+                ( "StudioFindWholeWord", UiText.WholeWord ),
+                ( "StudioFindRegex", UiText.RegularExpressionDotNet )
+            }
+                .Select( item => Named( item.Item1, new MenuItem
+                {
+                    Header = item.Item2,
+                    ToggleType = MenuItemToggleType.CheckBox
+                } ) )
+        ];
         var menu = new ContextMenu();
         foreach ( var option in _options )
         {
@@ -156,11 +159,10 @@ internal sealed class FindPanel : ToolPanel
         };
         _query.KeyDown += ( _, e ) =>
         {
-            if ( e.Key == Key.Enter )
-            {
-                e.Handled = true;
-                execute( "find-next" );
-            }
+            if ( e.Key != Key.Enter )
+                return;
+            e.Handled = true;
+            execute( "find-next" );
         };
     }
 

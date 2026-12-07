@@ -18,17 +18,18 @@ internal sealed class WorkspaceClipboard : IWorkspaceClipboard
         foreach ( var format in data.Formats.Where( format => format.Identifier is "text/html" or "HTML Format" or "public.html" ) )
         {
             ct.ThrowIfCancellationRequested();
-            if ( format is DataFormat<string> characters )
+            switch ( format )
             {
-                html = await data.TryGetValueAsync( characters );
-            }
-            else if ( format is DataFormat<byte[]> binary )
-            {
-                var bytes = await data.TryGetValueAsync( binary );
-                if ( bytes is not null )
-                {
-                    html = Encoding.UTF8.GetString( bytes ).TrimEnd( '\0' );
-                }
+                case DataFormat<string> characters:
+                    html = await data.TryGetValueAsync( characters );
+                    break;
+                case DataFormat<byte[]> binary:
+                    var bytes = await data.TryGetValueAsync( binary );
+                    if ( bytes is not null )
+                    {
+                        html = Encoding.UTF8.GetString( bytes ).TrimEnd( '\0' );
+                    }
+                    break;
             }
             if ( html is not null )
                 break;

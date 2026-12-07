@@ -16,9 +16,9 @@ internal sealed record ReviewQueueCursor( ImmutableArray<string> Following, Immu
     internal TextChange? After( IReadOnlyList<TextChange> visible, TextChange? retained )
     {
         var current = visible.ToDictionary( change => change.Fingerprint, StringComparer.Ordinal );
-        return Following.Select( fingerprint => current.GetValueOrDefault( fingerprint ) ).OfType<TextChange>().FirstOrDefault()
+        return Following.Select( current.GetValueOrDefault ).OfType<TextChange>().FirstOrDefault()
             ?? retained
-            ?? Preceding.Select( fingerprint => current.GetValueOrDefault( fingerprint ) ).OfType<TextChange>().FirstOrDefault()
+            ?? Preceding.Select( current.GetValueOrDefault ).OfType<TextChange>().FirstOrDefault()
             ?? ( visible is [ .., var last ] ? last : null );
     }
 }

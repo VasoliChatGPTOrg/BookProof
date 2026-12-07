@@ -106,23 +106,23 @@ internal sealed class CommandPaletteWindow : StudioDialog, IDisposable
 
     private void HandleKeyDown( KeyEventArgs e )
     {
-        switch ( e.Key )
+        switch ( e )
         {
-            case Key.Escape:
+            case { Key: Key.Escape }:
                 e.Handled = true;
                 Close();
                 break;
-            case Key.Enter:
+            case { Key: Key.Enter }:
                 e.Handled = true;
                 Choose();
                 break;
-            case Key.Tab when Categories is not null && e.KeyModifiers.HasFlag( KeyModifiers.Control ):
+            case { Key: Key.Tab } when Categories is not null && e.KeyModifiers.HasFlag( KeyModifiers.Control ):
                 // Ctrl+Tab moves between categories without leaving the query, as the category strip's arrows do.
                 e.Handled = true;
                 var count = Categories.ItemCount;
                 Categories.SelectedIndex = ( Categories.SelectedIndex + ( e.KeyModifiers.HasFlag( KeyModifiers.Shift ) ? count - 1 : 1 ) ) % count;
                 break;
-            case Key.Down or Key.Up when Query.IsKeyboardFocusWithin:
+            case { Key: Key.Down or Key.Up } when Query.IsKeyboardFocusWithin:
                 e.Handled = true;
                 Results.Focus();
                 Results.SelectedIndex = Math.Clamp( Results.SelectedIndex + ( e.Key == Key.Down ? 1 : - 1 ), 0, Math.Max( 0, Results.ItemCount - 1 ) );

@@ -54,11 +54,10 @@ internal sealed class ChangeOverviewData
             var state = entry.Reviewed ? reviewed : pending;
             state[ start ] ++;
             state[ end ] --;
-            if ( range.End > range.Start )
-            {
-                spans[ start ] ++;
-                spans[ end ] --;
-            }
+            if ( !( range.End > range.Start ) )
+                continue;
+            spans[ start ] ++;
+            spans[ end ] --;
         }
 
         var result = ImmutableArray.CreateBuilder<OverviewBand>();

@@ -16,7 +16,7 @@ public enum InterfaceLanguage
 internal sealed class InterfaceLanguageSetting( string settingsPath )
 {
     /// <summary>The operating system's interface culture as it was before any choice applied, which System returns to.</summary>
-    private readonly CultureInfo _system = CultureInfo.CurrentUICulture;
+    private CultureInfo SystemCulture { get; } = CultureInfo.CurrentUICulture;
 
     internal const string EnglishTag = "en";
     internal const string SerbianLatinTag = "sr-Latn-RS";
@@ -55,7 +55,7 @@ internal sealed class InterfaceLanguageSetting( string settingsPath )
     }
 
     /// <summary>The interface culture the saved language selects on this system.</summary>
-    internal CultureInfo SavedCulture => Culture( Saved, _system );
+    internal CultureInfo SavedCulture => Culture( Saved, SystemCulture );
 
     /// <summary>Applies the saved language to the interface culture of this process.</summary>
     internal void Apply()

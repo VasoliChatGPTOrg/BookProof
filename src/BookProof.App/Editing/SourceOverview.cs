@@ -57,19 +57,16 @@ internal sealed partial class SourceOverview : Control, IDisposable
 
     private void Refresh( object? sender, EventArgs args )
     {
-        if ( Dispatcher.UIThread.CheckAccess() )
-        {
-            if ( !_disposed )
-            {
-                UpdateDescription();
-                InvalidateMeasure();
-                InvalidateVisual();
-            }
-        }
-        else
+        if ( !Dispatcher.UIThread.CheckAccess() )
         {
             Dispatcher.UIThread.Post( () => Refresh( sender, args ) );
+            return;
         }
+        if ( _disposed )
+            return;
+        UpdateDescription();
+        InvalidateMeasure();
+        InvalidateVisual();
     }
 
     private void UpdateDescription()

@@ -74,8 +74,10 @@ internal sealed class ChangesPanel : ToolPanel
             }
 
             Results.ScrollIntoView( change );
-        } );
-        _overview.IsVisible = !mockup;
+        } )
+        {
+            IsVisible = !mockup
+        };
         Place( this, _overview, 3 );
         Results.SelectionChanged += ( _, _ ) => UpdateOverviewSelection();
         Place( this, Results, 4 );
@@ -153,14 +155,25 @@ internal sealed class ChangesPanel : ToolPanel
             } );
         }
 
-        var text = change.Category == ChangeKind.Added ? change.AfterText : change.Category == ChangeKind.Removed ? change.BeforeText : change.BeforeText + " → " + change.AfterText;
+        var text = change.Category switch
+        {
+            ChangeKind.Added => change.AfterText,
+            ChangeKind.Removed => change.BeforeText,
+            _ => change.BeforeText + " → " + change.AfterText
+        };
+        var icon = change.Category switch
+        {
+            ChangeKind.Added => "plus",
+            ChangeKind.Removed => "reject",
+            _ => "edit"
+        };
         var reviewed = _reviewedChanges.Contains( change.Fingerprint );
         var skipped = !reviewed && _skippedChanges.Contains( change.Fingerprint );
         var state = reviewed ? UiText.ChangeReviewedState : skipped ? UiText.ChangeSkippedState : UiText.ChangePendingState;
         var border = new Border
         {
             Classes = { "studio-change-card" },
-            Child = Row( _glyph( change.Category == ChangeKind.Added ? "plus" : change.Category == ChangeKind.Removed ? "reject" : "edit" ),
+            Child = Row( _glyph( icon ),
                 new StackPanel
                 {
                     Classes = { "studio-change-row" },
@@ -252,7 +265,7 @@ internal sealed class ChangesPanel : ToolPanel
         _changeGroupHeaders.Clear();
         if ( groupByFile )
         {
-            visible = visible.OrderBy( ChangeFile, StringComparer.Ordinal ).ThenBy( c => c.Number ).ToList();
+            visible = [ .. visible.OrderBy( ChangeFile, StringComparer.Ordinal ).ThenBy( c => c.Number ) ];
             foreach ( var group in visible.GroupBy( ChangeFile ) )
             {
                 var count = group.Count();

@@ -239,11 +239,10 @@ internal sealed class PdfContinuousView : IDisposable
         _pending.GetValueOrDefault( page )?.Cancel();
         _pending.Remove( page );
 
-        if ( _images[ page - 1 ].Source is IDisposable raster )
-        {
-            _images[ page - 1 ].Source = null;
-            raster.Dispose();
-        }
+        if ( _images[ page - 1 ].Source is not IDisposable raster )
+            return;
+        _images[ page - 1 ].Source = null;
+        raster.Dispose();
     }
 
     public void Dispose()

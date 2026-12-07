@@ -11,7 +11,7 @@ internal static class PrintSettingText
     private const string SettingPrefix = "PrintSetting", HelpSuffix = "Help", ChoicePrefix = "PrintChoice", CategoryPrefix = "PrintSettingsCategory";
 
     /// <summary>The longest written value the inspector quotes; a longer one ends in an ellipsis.</summary>
-    internal const int QuotedValueLength = 60;
+    private const int QuotedValueLength = 60;
 
     internal static string Label( PrintSettingDefinition definition ) => UiText.Lookup( SettingKey( definition ) );
 
@@ -112,29 +112,29 @@ internal static class PrintSettingText
     {
         var definition = status.Definition;
         var effective = Value( definition, status.Effective.Value );
-        if ( status.ProfileYields )
+        if ( !status.ProfileYields )
         {
-            var stated = Value( definition, status.ProfileValue ?? status.Effective.Value );
-            return status.Kind == PrintSettingStatusKind.Device
-                ? UiText.Format( UiText.PrintSettingStateYieldsToDevice, effective, ToggleLabel( definition.YieldsToDeviceWhen ), stated )
-                : UiText.Format( UiText.PrintSettingStateYieldsToBookCss, effective, ToggleLabel( definition.YieldsToDocumentWhen ), stated );
+            return status.Kind switch
+            {
+                PrintSettingStatusKind.Default => UiText.Format( UiText.PrintSettingStateInherited, effective ),
+                PrintSettingStatusKind.BookCss => UiText.Format( UiText.PrintSettingStateFromBookCss, effective, Source( status.BookCss?.Source ?? PrintAuthorSource.StyleRule ) ),
+                PrintSettingStatusKind.Device => UiText.Format( UiText.PrintSettingStateFromDevice, effective ),
+                PrintSettingStatusKind.ExplicitEmpty => UiText.Format( UiText.PrintSettingStateExplicitEmpty, Inherited( status ) ),
+                _ when !status.Overrides => UiText.PrintSettingStateStated,
+                _ when status.Inherited.Origin == PrintSettingOrigin.Document
+                    => UiText.Format( UiText.PrintSettingStateOverridesBookCss, Value( definition, status.Inherited.Value ) ),
+                _ => UiText.Format( UiText.PrintSettingStateChanged, Value( definition, status.Inherited.Value ) )
+            };
         }
 
-        return status.Kind switch
-        {
-            PrintSettingStatusKind.Default => UiText.Format( UiText.PrintSettingStateInherited, effective ),
-            PrintSettingStatusKind.BookCss => UiText.Format( UiText.PrintSettingStateFromBookCss, effective, Source( status.BookCss?.Source ?? PrintAuthorSource.StyleRule ) ),
-            PrintSettingStatusKind.Device => UiText.Format( UiText.PrintSettingStateFromDevice, effective ),
-            PrintSettingStatusKind.ExplicitEmpty => UiText.Format( UiText.PrintSettingStateExplicitEmpty, Inherited( status ) ),
-            _ when !status.Overrides => UiText.PrintSettingStateStated,
-            _ when status.Inherited.Origin == PrintSettingOrigin.Document
-                => UiText.Format( UiText.PrintSettingStateOverridesBookCss, Value( definition, status.Inherited.Value ) ),
-            _ => UiText.Format( UiText.PrintSettingStateChanged, Value( definition, status.Inherited.Value ) )
-        };
+        var stated = Value( definition, status.ProfileValue ?? status.Effective.Value );
+        return status.Kind == PrintSettingStatusKind.Device
+            ? UiText.Format( UiText.PrintSettingStateYieldsToDevice, effective, ToggleLabel( definition.YieldsToDeviceWhen ), stated )
+            : UiText.Format( UiText.PrintSettingStateYieldsToBookCss, effective, ToggleLabel( definition.YieldsToDocumentWhen ), stated );
     }
 
     /// <summary>What the setting would inherit without the profile's value, and from where.</summary>
-    internal static string Inherited( PrintSettingStatus status )
+    private static string Inherited( PrintSettingStatus status )
     {
         var inherited = Value( status.Definition, status.Inherited.Value );
         return status.Inherited.Origin switch
@@ -177,7 +177,7 @@ internal static class PrintSettingText
     };
 
     /// <summary>A catalog format by its name, or a custom one by its dimensions in <paramref name="unit"/>.</summary>
-    internal static string PaperName( PaperFormat format, PaperUnit unit ) =>
+    private static string PaperName( PaperFormat format, PaperUnit unit ) =>
         format.IsCustom ? UiText.Format( UiText.PaperCustomName, Size( format, unit ) ) : format.Name;
 
     /// <summary>A format as a picker lists it: its name, dimensions in <paramref name="unit"/>, standard, and whether it is historical or a favorite.</summary>

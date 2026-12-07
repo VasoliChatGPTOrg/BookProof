@@ -36,7 +36,6 @@ internal sealed class PrintSettingsPanel
     private readonly Dictionary<string, PaperPicker> _paperPickers = new( StringComparer.Ordinal );
     private readonly PaperFavorites _paperFavorites;
     private readonly PrintProfileHistory _history = new();
-    private readonly PrintProfileFindings _findings;
     private string _listedQuery = "";
     private readonly StackPanel _fields;
     private readonly SuppressionScope _showing = new();
@@ -81,7 +80,7 @@ internal sealed class PrintSettingsPanel
         Status.Classes.Add( "studio-muted" );
         BookStyle = RegisterControl( names, "StudioPrintSettingsBookStyle", WrappedText( "" ) );
         BookStyle.Classes.Add( "studio-muted" );
-        _findings = new( names, ( setting, focus ) => Reveal( setting.Category, setting.Key, focus ) );
+        Findings = new( names, ( setting, focus ) => Reveal( setting.Category, setting.Key, focus ) );
         _fields = RegisterControl( names, "StudioPrintSettingsFields", new StackPanel
         {
             Classes = { "studio-print-settings-fields" }
@@ -108,11 +107,10 @@ internal sealed class PrintSettingsPanel
         ModifiedOnly.IsCheckedChanged += ( _, _ ) => Render();
         Group.SelectionChanged += ( _, _ ) =>
         {
-            if ( !_showing.Suppressed && Group.SelectedItem is ViewChoice<PrintSettingGroup> chosen && chosen.Value != ShownGroup )
-            {
-                SelectCategory( PrintSettingGroups.Categories( chosen.Value ).First() );
-                Render();
-            }
+            if ( _showing.Suppressed || Group.SelectedItem is not ViewChoice<PrintSettingGroup> chosen || chosen.Value == ShownGroup )
+                return;
+            SelectCategory( PrintSettingGroups.Categories( chosen.Value ).First() );
+            Render();
         };
         Category.SelectionChanged += ( _, _ ) => Render();
         ResetCategory.Click += ( _, _ ) => Commit( PrintProfiles.Reset( Profile, ShownCategory ), UiText.Format( UiText.PrintSettingsResetField, PrintSettingText.Category( ShownCategory ) ) );
@@ -142,7 +140,7 @@ internal sealed class PrintSettingsPanel
             Classes = { "studio-inspector-detail", "studio-print-settings" },
             Children =
             {
-                top, Group, Category, Status, BookStyle, _findings.Root, _fields, resets
+                top, Group, Category, Status, BookStyle, Findings.Root, _fields, resets
             }
         };
         Root.AddHandler( InputElement.KeyDownEvent, HistoryKeyDown );
@@ -178,10 +176,10 @@ internal sealed class PrintSettingsPanel
     internal IReadOnlyList<string> ShownKeys => [ .. _rows.Keys ];
 
     /// <summary>What the profile keeps without applying, as the inspector lists it.</summary>
-    internal PrintProfileFindings Findings => _findings;
+    internal PrintProfileFindings Findings { get; }
 
     /// <summary>The places of the fields the profile keeps without applying, as the inspector lists them.</summary>
-    internal IReadOnlyList<string> FindingsShown => _findings.Root.IsVisible ? [ .. _findings.Shown.Select( finding => finding.Path ) ] : [];
+    internal IReadOnlyList<string> FindingsShown => Findings.Root.IsVisible ? [ .. Findings.Shown.Select( finding => finding.Path ) ] : [];
 
     internal Control? Editor( string key ) => _rows.GetValueOrDefault( key )?.Editor;
 
@@ -315,16 +313,17 @@ internal sealed class PrintSettingsPanel
     {
         if ( e.KeyModifiers != KeyModifiers.None )
             return;
-        if ( e.Key == Key.Escape && ListedQuery.Length > 0 )
+        switch ( e )
         {
-            Search.Text = "";
-            e.Handled = true;
-        }
-        else if ( e.Key == Key.Enter && _rows.Values.FirstOrDefault() is { } first )
-        {
-            first.Editor.BringIntoView();
-            ( PaperPickerOf( first.Definition.Key )?.Formats ?? first.Editor ).Focus( NavigationMethod.Tab );
-            e.Handled = true;
+            case { Key: Key.Escape } when ListedQuery.Length > 0:
+                Search.Text = "";
+                e.Handled = true;
+                break;
+            case { Key: Key.Enter } when _rows.Values.FirstOrDefault() is { } first:
+                first.Editor.BringIntoView();
+                ( PaperPickerOf( first.Definition.Key )?.Formats ?? first.Editor ).Focus( NavigationMethod.Tab );
+                e.Handled = true;
+                break;
         }
     }
 
@@ -484,7 +483,7 @@ internal sealed class PrintSettingsPanel
             BookStyle.Text += " " + UiText.Format( UiText.PrintSettingsBookCssTooLarge, _bookStyle.TooLargeStylesheets, PrintAuthorStyle.MaximumStylesheetLength );
         }
 
-        _findings.Show( Profile );
+        Findings.Show( Profile );
         ResetCategory.IsEnabled = Category.IsEnabled && StatesAny( [ ShownCategory ] );
         ResetGroup.IsEnabled = Category.IsEnabled && StatesAny( PrintSettingGroups.Categories( ShownGroup ) );
         Describe( ResetCategory, UiText.Format( UiText.PrintSettingsResetField, PrintSettingText.Category( ShownCategory ) ) );
@@ -531,8 +530,13 @@ internal sealed class PrintSettingsPanel
         var problems = WrappedText( "" );
         problems.Name = "PrintSettingProblems_" + definition.Key;
         problems.Classes.Add( "studio-error" );
-        var row = new Row( definition, editor, Text( "", "muted" ), problems, reset, shown );
-        row.State.TextWrapping = TextWrapping.Wrap;
+        var row = new Row( definition, editor, Text( "", "muted" ), problems, reset, shown )
+        {
+            State =
+            {
+                TextWrapping = TextWrapping.Wrap
+            }
+        };
         _rows[ definition.Key ] = row;
         ShowState( row );
         var line = new Grid
@@ -553,13 +557,11 @@ internal sealed class PrintSettingsPanel
         field.Children.Add( line );
         field.Children.Add( row.State );
         field.Children.Add( row.Problems );
-        if ( PrintSettingText.Help( definition ) is { } help )
-        {
-            var explained = WrappedText( help );
-            explained.Classes.Add( "studio-muted" );
-            field.Children.Add( explained );
-        }
-
+        if ( PrintSettingText.Help( definition ) is not { } help )
+            return field;
+        var explained = WrappedText( help );
+        explained.Classes.Add( "studio-muted" );
+        field.Children.Add( explained );
         return field;
     }
 
@@ -603,22 +605,28 @@ internal sealed class PrintSettingsPanel
                 var paper = new PaperPicker( value.Text, unit, _paperFavorites, stated => State( definition, stated ) );
                 _paperPickers[ definition.Key ] = paper;
                 return paper.Root;
-            default:
-                var text = new TextBox
-                {
-                    Text = value.Text,
-                    AcceptsReturn = definition.Kind == PrintSettingKind.LongText,
-                    TextWrapping = definition.Kind == PrintSettingKind.LongText ? TextWrapping.Wrap : TextWrapping.NoWrap,
-                    MaxLength = PrintSettingDefinition.MaximumTextLength
-                };
-                if ( definition.Kind == PrintSettingKind.LongText )
-                {
-                    text.Classes.Add( "studio-print-setting-long" );
-                }
-
-                text.TextChanged += ( _, _ ) => State( definition, PrintSettingValue.Of( text.Text ?? "" ) );
-                return text;
+            case PrintSettingKind.Text:
+            case PrintSettingKind.LongText:
+            case PrintSettingKind.Margins:
+            case PrintSettingKind.File:
+                break;
         }
+
+        // Every other kind is edited as the text the profile writes.
+        var text = new TextBox
+        {
+            Text = value.Text,
+            AcceptsReturn = definition.Kind == PrintSettingKind.LongText,
+            TextWrapping = definition.Kind == PrintSettingKind.LongText ? TextWrapping.Wrap : TextWrapping.NoWrap,
+            MaxLength = PrintSettingDefinition.MaximumTextLength
+        };
+        if ( definition.Kind == PrintSettingKind.LongText )
+        {
+            text.Classes.Add( "studio-print-setting-long" );
+        }
+
+        text.TextChanged += ( _, _ ) => State( definition, PrintSettingValue.Of( text.Text ?? "" ) );
+        return text;
     }
 
     private ComboBox ChoiceBox( PrintSettingDefinition definition, IEnumerable<ViewChoice<string>> options, PrintSettingValue value )

@@ -20,11 +20,10 @@ internal static class KeyboardEscape
         if ( focus.GetFocusedElement() is not Visual focused || !KeepsTab( focused ) )
             return;
         var direction = e.KeyModifiers.HasFlag( KeyModifiers.Shift ) ? NavigationDirection.Previous : NavigationDirection.Next;
-        if ( focus.FindNextElement( direction ) is InputElement next )
-        {
-            next.Focus( NavigationMethod.Tab );
-            e.Handled = true;
-        }
+        if ( focus.FindNextElement( direction ) is not InputElement next )
+            return;
+        next.Focus( NavigationMethod.Tab );
+        e.Handled = true;
     }
 
     private static bool KeepsTab( Visual focused ) => focused is TextBox { AcceptsTab: true } || focused.GetSelfAndVisualAncestors().OfType<SourceTextArea>().Any();
