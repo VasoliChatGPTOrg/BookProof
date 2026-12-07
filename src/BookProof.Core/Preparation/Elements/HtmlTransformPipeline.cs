@@ -161,7 +161,7 @@ public static class HtmlTransformPipeline
         /// </summary>
         private ( string Id, string LinkedFrom )? LostTarget( string path, SourceElement element, IEnumerable<SourceElement> all, HtmlElementEdit edit, HtmlElementOperation operation )
         {
-            IEnumerable<string?> ids = operation.Kind switch
+            var ids = operation.Kind switch
             {
                 HtmlElementOperationKind.Remove => all.Where( inner => inner.Start >= element.Start && inner.End <= element.End ).OrderBy( inner => inner.Start ).Select( inner => inner.Id ),
                 HtmlElementOperationKind.Unwrap => [ edit.Attribute( MarkupAttributes.Id ) ],

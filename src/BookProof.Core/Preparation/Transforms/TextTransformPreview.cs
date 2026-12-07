@@ -50,20 +50,18 @@ public sealed class TextTransformPreview : ITransformPreview
     {
         get
         {
-            if ( field.IsDefault )
+            if ( !field.IsDefault )
+                return field;
+            var readers = Findings.Select( _ => new List<int>() ).ToArray();
+            foreach ( var finding in Findings )
             {
-                var readers = Findings.Select( _ => new List<int>() ).ToArray();
-                foreach ( var finding in Findings )
+                foreach ( var earlier in finding.DependsOn )
                 {
-                    foreach ( var earlier in finding.DependsOn )
-                    {
-                        readers[ earlier - 1 ].Add( finding.Number );
-                    }
+                    readers[ earlier - 1 ].Add( finding.Number );
                 }
-
-                field = [ .. readers.Select( later => later.ToImmutableArray() ) ];
             }
 
+            field = [ .. readers.Select( later => later.ToImmutableArray() ) ];
             return field;
         }
     }

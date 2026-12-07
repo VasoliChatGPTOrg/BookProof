@@ -10,7 +10,7 @@ public sealed record TransformSource( string Path, string Source );
 /// The changes of one dry run a reviewer accepts, for any kind of rule. A selection can always be applied as it stands,
 /// because accepting or rejecting a change takes the changes linked to it along; each edit returns a new selection.
 /// </summary>
-public interface ITransformSelection<TSelection>
+public interface ITransformSelection<out TSelection>
     where TSelection : ITransformSelection<TSelection>
 {
     /// <summary>The numbers of the accepted changes, in preview order.</summary>
@@ -79,12 +79,7 @@ public static class TransformPipeline
         ArgumentNullException.ThrowIfNull( documents );
         ImmutableArray<TransformSource> sources = [ .. documents ];
         var paths = sources.Select( document => document.Path ).ToHashSet( StringComparer.Ordinal );
-        if ( paths.Count != sources.Length )
-        {
-            throw new ArgumentException( ErrorText.TransformDocumentPathRepeated, nameof( documents ) );
-        }
-
-        return ( sources, paths );
+        return paths.Count == sources.Length ? ( sources, paths ) : throw new ArgumentException( ErrorText.TransformDocumentPathRepeated, nameof( documents ) );
     }
 
     /// <summary>Refuses a rule that lists a path which is not among the documents of the dry run.</summary>
@@ -123,7 +118,7 @@ public static class TransformPipeline
     /// Which changes of a preview a list of numbers accepts. A number outside the preview is a caller's error, and an
     /// accepted change that reads a change left out is refused with the message both kinds of preview name it by.
     /// </summary>
-    internal static bool[] Accepted( IEnumerable<int> numbers, int count, Func<int, ImmutableArray<int>> dependsOn, string needsEarlierChange )
+    private static bool[] Accepted( IEnumerable<int> numbers, int count, Func<int, ImmutableArray<int>> dependsOn, string needsEarlierChange )
     {
         ArgumentNullException.ThrowIfNull( numbers );
         var accepted = new bool[ count ];

@@ -27,7 +27,7 @@ internal sealed class HeadingSurvey( IReadOnlyDictionary<HeadingKind, int> exist
 internal static partial class HeadingHeuristic
 {
     /// <summary>A heading is a line, not a sentence; longer blocks are body text.</summary>
-    internal const int MaximumHeadingLength = 60;
+    private const int MaximumHeadingLength = 60;
 
     private const int HighestLevel = 1;
 

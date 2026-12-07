@@ -42,17 +42,6 @@ public sealed class CssTransformRuleSet : ElementTransformRuleSet<CssTransformRu
     /// <summary>Whether an operation is absent or its text is longer than a rules file holds; a rule can be built with an absent one, whatever the annotations promise.</summary>
     private static bool IsMissingOrOverlong( CssStyleOperation? operation ) => operation is null || CssStyleOperations.Format( [ operation ] ).Length > TransformRuleSet.MaximumTextLength;
 
-    /// <summary>The set with <paramref name="rule"/> running at <paramref name="index"/>.</summary>
-    public CssTransformRuleSet Insert( int index, CssTransformRule rule ) => new( Rules.Insert( index, rule ) );
-
-    public CssTransformRuleSet Remove( string id ) => new( Rules.RemoveAll( rule => rule.Id == id ) );
-
-    /// <summary>Moves a rule so that it runs at <paramref name="index"/> of the resulting order.</summary>
-    public CssTransformRuleSet Move( string id, int index ) => Find( id ) is { } rule ? Remove( id ).Insert( index, rule ) : this;
-
-    /// <summary>Replaces the rule with the same id, keeping its place in the order.</summary>
-    public CssTransformRuleSet Replace( CssTransformRule rule ) => new( Rules.Select( existing => existing.Id == rule.Id ? rule : existing ) );
-
     private protected override string? ProblemOf( CssTransformRule rule ) => Problem( rule );
 
     /// <summary>Why a rule cannot run, in the interface language and naming the rule, or null when it can.</summary>

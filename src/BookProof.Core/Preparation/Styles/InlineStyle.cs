@@ -65,9 +65,9 @@ internal static class InlineStyle
     internal static ( string Value, bool Important ) SplitImportance( string text )
     {
         var value = text.Trim();
-        if ( !value.EndsWith( ImportantMark, StringComparison.OrdinalIgnoreCase ) )
-            return ( value, false );
-        return ( value[ .. ^ ImportantMark.Length ].TrimEnd(), true );
+        return value.EndsWith( ImportantMark, StringComparison.OrdinalIgnoreCase )
+            ? ( value[ .. ^ ImportantMark.Length ].TrimEnd(), true )
+            : ( value, false );
     }
 
     /// <summary>
@@ -132,27 +132,35 @@ internal static class InlineStyle
             if ( _escaped )
             {
                 _escaped = false;
+                return;
             }
-            else if ( character == '\\' )
+
+            if ( character == '\\' )
             {
                 _escaped = true;
+                return;
             }
-            else if ( _quote != '\0' )
+
+            if ( _quote != '\0' )
             {
                 _quote = character == _quote ? '\0' : _quote;
+                return;
             }
-            else if ( character is '"' or '\'' )
+
+            switch ( character )
             {
-                _quote = character;
-            }
-            else if ( character == '(' )
-            {
-                _depth ++;
-            }
-            else if ( character == ')' )
-            {
-                _closedTooOften |= _depth == 0;
-                _depth = Math.Max( 0, _depth - 1 );
+                case '"' or '\'':
+                    _quote = character;
+                    break;
+
+                case '(':
+                    _depth ++;
+                    break;
+
+                case ')':
+                    _closedTooOften |= _depth == 0;
+                    _depth = Math.Max( 0, _depth - 1 );
+                    break;
             }
         }
     }

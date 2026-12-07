@@ -97,13 +97,13 @@ public sealed class CssTransformPreview : ElementTransformPreview<CssTransformRu
             }
         }
 
-        if ( declarations.SequenceEqual( styled.Original ) || XhtmlStyleAttribute.Edit( tag, 0, InlineStyle.Serialize( declarations ) ) is not { } edit )
+        if ( !declarations.SequenceEqual( styled.Original ) && XhtmlStyleAttribute.Edit( tag, 0, InlineStyle.Serialize( declarations ) ) is { } edit )
         {
-            var style = XhtmlStyleAttribute.Edit( tag, 0, "" ) is { } own ? new SourceTextRange( own.Start, own.Length ) : new( tag.Length - 1, 0 );
-            return ( tag, style, tag, style );
+            return ( tag, new( edit.Start, edit.Length ), tag.Remove( edit.Start, edit.Length ).Insert( edit.Start, edit.Replacement ), new( edit.Start, edit.Replacement.Length ) );
         }
 
-        return ( tag, new( edit.Start, edit.Length ), tag.Remove( edit.Start, edit.Length ).Insert( edit.Start, edit.Replacement ), new( edit.Start, edit.Replacement.Length ) );
+        var style = XhtmlStyleAttribute.Edit( tag, 0, "" ) is { } own ? new SourceTextRange( own.Start, own.Length ) : new( tag.Length - 1, 0 );
+        return ( tag, style, tag, style );
     }
 
     private ImmutableArray<SourceFileTransformation> Write( bool[] accepted, CancellationToken ct )
@@ -221,7 +221,7 @@ public sealed class CssTransformSelection : ITransformSelection<CssTransformSele
     public static CssTransformSelection All( CssTransformPreview preview ) => new( preview, [ .. preview.Findings.Select( finding => finding.Number ) ] );
 
     /// <summary>No change accepted.</summary>
-    public static CssTransformSelection None( CssTransformPreview preview ) => new( preview, [] );
+    private static CssTransformSelection None( CssTransformPreview preview ) => new( preview, [] );
 
     public bool IsAccepted( int number ) => Accepted.Contains( number );
 

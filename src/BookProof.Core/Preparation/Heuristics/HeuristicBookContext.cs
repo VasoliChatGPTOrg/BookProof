@@ -10,7 +10,7 @@ namespace Vipl.BookProof.Core;
 internal sealed class HeuristicBookContext
 {
     /// <summary>Fewer blocks than this give no meaningful median line length.</summary>
-    internal const int MinimumLengthSample = 5;
+    private const int MinimumLengthSample = 5;
 
     private readonly HashSet<( string Path, string Id )> _targets = [];
     private readonly Dictionary<string, int> _words = new( StringComparer.Ordinal );
@@ -63,13 +63,11 @@ internal sealed class HeuristicBookContext
     internal double? ReferenceLength( string path ) => _medians.TryGetValue( path, out var median ) ? median : _bookMedian;
 
     /// <summary>A word as the lexicon counts it: composed, lower case, with one hyphen and one apostrophe character.</summary>
-    internal static string NormalizeWord( string word )
+    private static string NormalizeWord( string word )
     {
         var normalized = new StringBuilder( word.Length );
-        foreach ( var character in word.Normalize( NormalizationForm.FormC ) )
+        foreach ( var character in word.Normalize( NormalizationForm.FormC ).Where( character => char.GetUnicodeCategory( character ) != UnicodeCategory.Format ) )
         {
-            if ( char.GetUnicodeCategory( character ) == UnicodeCategory.Format )
-                continue;
             normalized.Append( character switch
             {
                 _ when HeuristicWords.IsHyphen( character ) => '-',
@@ -130,13 +128,9 @@ internal sealed class HeuristicBookContext
 
     private void AddWords( HeuristicDocumentModel document )
     {
-        foreach ( var block in document.Blocks )
+        foreach ( var key in document.Blocks.SelectMany( HeuristicWords.Read ).Select( NormalizeWord ) )
         {
-            foreach ( var word in HeuristicWords.Read( block ) )
-            {
-                var key = NormalizeWord( word );
-                _words[ key ] = _words.GetValueOrDefault( key ) + 1;
-            }
+            _words[ key ] = _words.GetValueOrDefault( key ) + 1;
         }
     }
 

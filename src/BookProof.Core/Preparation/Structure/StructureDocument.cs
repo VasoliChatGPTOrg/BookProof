@@ -154,11 +154,10 @@ internal sealed class StructureDocument
             return;
         do
         {
-            if ( child.NodeType == XPathNodeType.Element )
-            {
-                var position = positions[ child.LocalName ] = positions.GetValueOrDefault( child.LocalName ) + 1;
-                _steps[ StartTag( child ) ] = string.Create( CultureInfo.InvariantCulture, $"{child.LocalName}[{position}]" );
-            }
+            if ( child.NodeType != XPathNodeType.Element )
+                continue;
+            var position = positions[ child.LocalName ] = positions.GetValueOrDefault( child.LocalName ) + 1;
+            _steps[ StartTag( child ) ] = string.Create( CultureInfo.InvariantCulture, $"{child.LocalName}[{position}]" );
         }
         while ( child.MoveToNext() );
     }

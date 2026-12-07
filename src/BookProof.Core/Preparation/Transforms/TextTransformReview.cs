@@ -70,7 +70,7 @@ public sealed class TextTransformSelection : ITransformSelection<TextTransformSe
         int[] accepted = [ .. Accepted.Where( change => Preview.Findings[ change - 1 ].Path == finding.Path ) ];
         var written = accepted.Length == 0 ? [] : Preview.Accept( accepted, ct );
         var after = written.IsEmpty ? resource.Before : written[ 0 ].After;
-        IReadOnlyList<SourceCleanupChange> changes = written.IsEmpty ? [] : written[ 0 ].Stages[ 0 ].Changes;
+        var changes = written.IsEmpty ? [] : written[ 0 ].Stages[ 0 ].Changes;
 
         var ( start, end, shift, growth ) = ( anchor.Offset, anchor.Offset + anchor.Length, 0, 0 );
         foreach ( var change in changes )

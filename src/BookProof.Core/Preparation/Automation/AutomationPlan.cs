@@ -18,7 +18,7 @@ public sealed record AutomationStage
         Kind = kind;
     }
 
-    public string Name { get; init; }
+    public string Name { get; }
 
     public AutomationStageKind Kind { get; }
 
@@ -59,8 +59,6 @@ public sealed record AutomationPlan( ImmutableArray<AutomationStage> Stages )
 {
     /// <summary>The most stages a plan may hold.</summary>
     public const int MaximumStages = 64;
-
-    public static AutomationPlan Empty { get; } = new( [] );
 
     /// <summary>The plan with the stage at <paramref name="from"/> standing at <paramref name="to"/>.</summary>
     public AutomationPlan Moved( int from, int to )

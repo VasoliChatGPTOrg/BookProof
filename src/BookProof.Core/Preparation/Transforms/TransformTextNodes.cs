@@ -40,13 +40,9 @@ internal static class TransformTextNodes
 {
     internal static IEnumerable<TransformTextNode> Read( string source, CancellationToken ct )
     {
-        foreach ( var run in SourceTextRuns.Scan( source, ct ) )
-        {
-            if ( run.End > run.Start && Readable( run ) )
-            {
-                yield return Decode( source, run.Start, run.End, ct );
-            }
-        }
+        return SourceTextRuns.Scan( source, ct )
+            .Where( run => run.End > run.Start && Readable( run ) )
+            .Select( run => Decode( source, run.Start, run.End, ct ) );
     }
 
     private static bool Readable( SourceTextRun run ) =>

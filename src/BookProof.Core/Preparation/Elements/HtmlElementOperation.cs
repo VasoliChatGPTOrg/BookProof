@@ -38,7 +38,7 @@ public sealed record HtmlElementOperation( HtmlElementOperationKind Kind, string
 public static partial class HtmlElementOperations
 {
     /// <summary>The longest attribute value an operation writes.</summary>
-    public const int MaximumValueLength = 1024;
+    private const int MaximumValueLength = 1024;
 
     private const string RenameWords = "rename to ", WrapWords = "wrap in ", UnwrapWord = "unwrap", RemoveWord = "remove", SetWord = "set ", UnsetWord = "unset ";
 
@@ -63,7 +63,7 @@ public static partial class HtmlElementOperations
     [ GeneratedRegex( "^[a-z][a-z0-9]*$" ) ]
     private static partial Regex ElementName();
 
-    [ GeneratedRegex( @"^(?:[A-Za-z_][A-Za-z0-9_.-]*:)?[A-Za-z_][A-Za-z0-9_.-]*$" ) ]
+    [ GeneratedRegex( "^(?:[A-Za-z_][A-Za-z0-9_.-]*:)?[A-Za-z_][A-Za-z0-9_.-]*$" ) ]
     private static partial Regex AttributeName();
 
     /// <summary>A scheme, a protocol-relative reference or a control character: none of them names a resource of the book.</summary>
@@ -71,14 +71,14 @@ public static partial class HtmlElementOperations
     private static partial Regex RemoteReference();
 
     /// <summary>Whether a rule may create an element of this name: a lower-case XHTML name that neither runs nor loads anything.</summary>
-    public static bool IsElementName( string name ) => ElementName().IsMatch( name ) && !RefusedElements.Contains( name );
+    private static bool IsElementName( string name ) => ElementName().IsMatch( name ) && !RefusedElements.Contains( name );
 
     /// <summary>Whether a rule may write or remove an attribute of this name.</summary>
-    public static bool IsAttributeName( string name ) => AttributeName().IsMatch( name ) && !RefusedAttributes.Contains( name )
+    private static bool IsAttributeName( string name ) => AttributeName().IsMatch( name ) && !RefusedAttributes.Contains( name )
         && !name.StartsWith( EventHandlerPrefix, StringComparison.OrdinalIgnoreCase ) && !name.StartsWith( "xmlns:", StringComparison.OrdinalIgnoreCase );
 
     /// <summary>Whether an operation names what its kind needs and writes nothing that runs or loads.</summary>
-    public static bool IsValid( HtmlElementOperation operation ) => operation is { Name: not null, Value: not null } && Enum.IsDefined( operation.Kind ) && operation.Kind switch
+    public static bool IsValid( HtmlElementOperation operation ) => Enum.IsDefined( operation.Kind ) && operation.Kind switch
     {
         HtmlElementOperationKind.Rename or HtmlElementOperationKind.Wrap => IsElementName( operation.Name ),
         HtmlElementOperationKind.RemoveAttribute => IsAttributeName( operation.Name ),

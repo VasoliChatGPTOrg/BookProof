@@ -64,7 +64,7 @@ public sealed record OutputMark( StructureMatch Element, bool Chapter, bool Rule
             _ => OutputBreak.None
         };
         var outputBreak = chapterBreak == OutputBreak.None && breakBefore ? OutputBreak.Page : chapterBreak;
-        return new( element, chapter, chapter && mark is ( ChapterMark.Rule or ChapterMark.Both ), outputBreak );
+        return new( element, chapter, chapter && mark is ChapterMark.Rule or ChapterMark.Both, outputBreak );
     }
 }
 

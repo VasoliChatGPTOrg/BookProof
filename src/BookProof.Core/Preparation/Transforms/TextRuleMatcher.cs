@@ -185,19 +185,22 @@ internal sealed class TextRuleMatcher
     private static Substitution Read( string replacement, int index, Regex pattern )
     {
         var next = index + 1 < replacement.Length ? replacement[ index + 1 ] : '\0';
-        if ( next == '$' )
-            return new( LiteralDollar, 2, true );
-        if ( next == '&' )
-            return new( 0, 2, true );
-        if ( char.IsAsciiDigit( next ) )
+        switch ( next )
         {
-            var end = index + 1;
-            while ( end < replacement.Length && char.IsAsciiDigit( replacement[ end ] ) )
-            {
-                end ++;
-            }
+            case '$':
+                return new( LiteralDollar, 2, true );
 
-            return Group( replacement[ ( index + 1 ) .. end ], end - index );
+            case '&':
+                return new( 0, 2, true );
+
+            case >= '0' and <= '9':
+                var end = index + 1;
+                while ( end < replacement.Length && char.IsAsciiDigit( replacement[ end ] ) )
+                {
+                    end ++;
+                }
+
+                return Group( replacement[ ( index + 1 ) .. end ], end - index );
         }
 
         if ( next == '{' && replacement.IndexOf( '}', index + 2 ) is var close and > 0 )

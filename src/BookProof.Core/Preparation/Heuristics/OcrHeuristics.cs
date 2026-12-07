@@ -82,11 +82,10 @@ public static class OcrHeuristics
         var context = HeuristicBookContext.Collect( options, documents, input.LinkSources, unreadable.Count > 0, ct );
         var headings = options.DetectHeadings ? HeadingHeuristic.Survey( documents ) : null;
         var proposals = ImmutableArray.CreateBuilder<HeuristicProposal>();
-        foreach ( var document in documents )
+        foreach ( var candidates in documents.Select( document => Precedence
+            .Where( options.Enables )
+            .SelectMany( rule => Propose( rule, document, context, headings, ct ) ) ) )
         {
-            var candidates = Precedence
-                .Where( options.Enables )
-                .SelectMany( rule => Propose( rule, document, context, headings, ct ) );
             proposals.AddRange( Resolve( candidates ) );
         }
 

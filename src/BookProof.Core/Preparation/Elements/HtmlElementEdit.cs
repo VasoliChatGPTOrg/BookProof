@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Text;
 
 namespace Vipl.BookProof.Core;
@@ -16,7 +17,7 @@ internal sealed class HtmlElementEdit( SourceElement element, string source )
     internal SourceElement Element { get; } = element;
 
     /// <summary>Whether the element's tags are gone and its content stays.</summary>
-    internal bool Unwrapped { get; private set; }
+    private bool Unwrapped { get; set; }
 
     /// <summary>Whether the element is gone with its content.</summary>
     internal bool Removed { get; private set; }
@@ -49,9 +50,11 @@ internal sealed class HtmlElementEdit( SourceElement element, string source )
             case HtmlElementOperationKind.SetAttribute:
                 _attributes.Add( ( operation.Name, operation.Value ) );
                 break;
-            default:
+            case HtmlElementOperationKind.RemoveAttribute:
                 _attributes.Add( ( operation.Name, null ) );
                 break;
+            default:
+                throw new UnreachableException();
         }
     }
 
@@ -66,7 +69,7 @@ internal sealed class HtmlElementEdit( SourceElement element, string source )
     internal string Open() => Removed ? "" : string.Concat( Enumerable.Reverse( _wrappers ).Select( wrapper => "<" + wrapper + ">" ) ) + ( Unwrapped ? "" : StartTag() );
 
     /// <summary>What stands where the end tag stood, or after an empty element: the end tag unless unwrapped, and the wrappers' end tags.</summary>
-    internal string Close() => Removed ? "" : ( Unwrapped || Element.Empty ? "" : "</" + _name + ">" ) + string.Concat( _wrappers.Select( wrapper => "</" + wrapper + ">" ) );
+    private string Close() => Removed ? "" : ( Unwrapped || Element.Empty ? "" : "</" + _name + ">" ) + string.Concat( _wrappers.Select( wrapper => "</" + wrapper + ">" ) );
 
     /// <summary>The source replacements that leave the element as it stands now; none when nothing changed.</summary>
     internal IEnumerable<( int Start, int Length, string Text )> Replacements()

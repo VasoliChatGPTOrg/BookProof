@@ -113,26 +113,22 @@ public static class CssTransformPipeline
         private static ( ImmutableArray<string> Removes, InlineDeclaration? Sets )? Planned( IReadOnlyList<InlineDeclaration> declarations, CssStyleOperation operation )
         {
             var declared = declarations.LastOrDefault( declaration => InlineStyle.SameProperty( declaration.Property, operation.Property ) );
-            switch ( operation.Kind )
+            return operation.Kind switch
             {
-                case CssStyleOperationKind.Set:
-                    return declared is not null && declared.Value == operation.Value && declared.Important == operation.Important
-                        && declarations.Count( declaration => InlineStyle.SameProperty( declaration.Property, operation.Property ) ) == 1
-                        ? null
-                        : ( [], new( declared?.Property ?? operation.Property, operation.Value, operation.Important ) );
-                case CssStyleOperationKind.Remove:
-                    return declared is null ? null : ( [ operation.Property ], null );
-                case CssStyleOperationKind.RenameProperty:
-                    return declared is null ? null : ( [ operation.Property ], declared with
-                    {
-                        Property = operation.Replacement
-                    } );
-                default:
-                    return declared is null || !SameValue( declared.Value, operation.Value ) || declared.Value == operation.Replacement ? null : ( [], declared with
-                    {
-                        Value = operation.Replacement
-                    } );
-            }
+                CssStyleOperationKind.Set => declared is not null && declared.Value == operation.Value && declared.Important == operation.Important
+                    && declarations.Count( declaration => InlineStyle.SameProperty( declaration.Property, operation.Property ) ) == 1
+                    ? null
+                    : ( [], new( declared?.Property ?? operation.Property, operation.Value, operation.Important ) ),
+                CssStyleOperationKind.Remove => declared is null ? null : ( [ operation.Property ], null ),
+                CssStyleOperationKind.RenameProperty => declared is null ? null : ( [ operation.Property ], declared with
+                {
+                    Property = operation.Replacement
+                } ),
+                _ => declared is null || !SameValue( declared.Value, operation.Value ) || declared.Value == operation.Replacement ? null : ( [], declared with
+                {
+                    Value = operation.Replacement
+                } )
+            };
         }
 
         /// <summary>Whether two values read the same: letter case and the amount of white space do not tell values apart.</summary>

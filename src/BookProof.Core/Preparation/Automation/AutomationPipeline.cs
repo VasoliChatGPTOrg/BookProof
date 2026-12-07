@@ -1,3 +1,5 @@
+using System.Diagnostics;
+
 namespace Vipl.BookProof.Core;
 
 /// <summary>
@@ -31,11 +33,11 @@ public sealed class AutomationPreview : ITransformPreview
         _resources = resources;
     }
 
-    internal EditingSession? Owner { get; }
+    private EditingSession? Owner { get; }
 
     EditingSession? ITransformPreview.Owner => Owner;
 
-    public AutomationPlan Plan { get; }
+    private AutomationPlan Plan { get; }
 
     public ImmutableArray<AutomationStageResult> Stages { get; }
 
@@ -142,7 +144,7 @@ public static class AutomationPipeline
         // The stage reads the documents as the stages before it left them, in the order of the book.
         TransformSource[] sources = [ .. documents
             .Where( document => stage.Scope.IsEmpty || stage.Scope.Contains( document.Path ) )
-            .Select( document => new TransformSource( document.Path, current[ document.Path ] ) ) ];
+            .Select( AsItStands ) ];
         switch ( stage.Kind )
         {
             case AutomationStageKind.Css:
@@ -152,13 +154,20 @@ public static class AutomationPipeline
                 // Documents outside the stage's scope and the book's NCX still point into the documents it changes (#586).
                 TransformSource[] references = [ .. documents
                     .Where( document => sources.All( source => source.Path != document.Path ) )
-                    .Select( document => new TransformSource( document.Path, current[ document.Path ] ) ),
+                    .Select( AsItStands ),
                     .. HtmlTransformPipeline.NavigationSources( resources ) ];
                 var elements = HtmlTransformPipeline.Run( stage.HtmlRules!, sources, references, null, ct );
                 return ( elements.Findings.Length, elements.AcceptAll( ct ) );
-            default:
+            case AutomationStageKind.Text:
                 var text = TransformPipeline.Run( stage.TextRules!, sources, null, ct );
                 return ( text.Findings.Length, text.AcceptAll( ct ) );
+            default:
+                throw new UnreachableException();
         }
+
+        TransformSource AsItStands( TransformSource document ) => document with
+        {
+            Source = current[ document.Path ]
+        };
     }
 }

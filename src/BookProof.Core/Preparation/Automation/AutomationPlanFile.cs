@@ -11,7 +11,7 @@ namespace Vipl.BookProof.Core;
 public static class AutomationPlanFile
 {
     public const string FormatName = "bookproof-automation-plan";
-    public const int CurrentVersion = 1;
+    private const int CurrentVersion = 1;
 
     private const string FormatMember = "format", VersionMember = "version", StagesMember = "stages", NameMember = "name", KindMember = "kind", EnabledMember = "enabled",
         ScopeMember = "scope", RulesMember = "rules";
@@ -110,12 +110,9 @@ public static class AutomationPlanFile
             throw new InvalidDataException( ErrorText.Format( ErrorText.UnsupportedAutomationPlanVersion, number ) );
         }
 
-        if ( stages.GetArrayLength() > AutomationPlan.MaximumStages )
-        {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.AutomationPlanHasTooManyStages, AutomationPlan.MaximumStages ) );
-        }
-
-        return [ .. stages.EnumerateArray() ];
+        return stages.GetArrayLength() > AutomationPlan.MaximumStages
+            ? throw new InvalidDataException( ErrorText.Format( ErrorText.AutomationPlanHasTooManyStages, AutomationPlan.MaximumStages ) )
+            : [ .. stages.EnumerateArray() ];
     }
 
     private static AutomationStage Read( JsonElement entry )

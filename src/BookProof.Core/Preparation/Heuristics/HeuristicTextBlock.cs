@@ -181,7 +181,7 @@ internal static class HeuristicWords
     internal const char SoftHyphen = '­';
 
     /// <summary>The hyphen-minus, the hyphen and the non-breaking hyphen.</summary>
-    internal const string Hyphens = "-‐‑";
+    private const string Hyphens = "-‐‑";
 
     internal static bool IsHyphen( char character ) => Hyphens.Contains( character );
 
@@ -207,11 +207,14 @@ internal static class HeuristicWords
                 continue;
             }
 
-            if ( start >= 0 && index < text.Length && JoinsWord( block, index ) )
-                continue;
-            if ( start >= 0 )
+            switch ( start )
             {
-                yield return text[ start .. index ];
+                case >= 0 when index < text.Length && JoinsWord( block, index ):
+                    continue;
+
+                case >= 0:
+                    yield return text[ start .. index ];
+                    break;
             }
 
             start = - 1;

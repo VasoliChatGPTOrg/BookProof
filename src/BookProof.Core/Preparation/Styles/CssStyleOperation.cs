@@ -39,17 +39,17 @@ public static partial class CssStyleOperations
 
     private const string RemoveWord = "remove", RenameWord = "rename", ReplaceWord = "replace", ToWord = " to ", WithWord = " with ";
 
-    [ GeneratedRegex( @"^(?:--[A-Za-z0-9_-]+|-?[A-Za-z_][A-Za-z0-9_-]*)$" ) ]
+    [ GeneratedRegex( "^(?:--[A-Za-z0-9_-]+|-?[A-Za-z_][A-Za-z0-9_-]*)$" ) ]
     private static partial Regex PropertyName();
 
     /// <summary>A url() that names a scheme or a host, an expression() or an at-rule: none of them belongs in a declared value.</summary>
     [ GeneratedRegex( @"url\(\s*['""]?\s*(?:[a-z][a-z0-9+.-]*:|//)|expression\s*\(|@import|[{}<>]", RegexOptions.IgnoreCase ) ]
     private static partial Regex UnsafeValue();
 
-    public static bool IsPropertyName( string name ) => PropertyName().IsMatch( name );
+    private static bool IsPropertyName( string name ) => PropertyName().IsMatch( name );
 
     /// <summary>Whether a value can be declared: it is not empty, its quotes and parentheses close, and it loads and runs nothing.</summary>
-    public static bool IsSafeValue( string value ) => value.Trim().Length > 0 && InlineStyle.IsBalanced( value ) && !UnsafeValue().IsMatch( value ) && !value.Contains( ';' );
+    private static bool IsSafeValue( string value ) => value.Trim().Length > 0 && InlineStyle.IsBalanced( value ) && !UnsafeValue().IsMatch( value ) && !value.Contains( ';' );
 
     /// <summary>The operations a line of text states, in order, or null with the piece that cannot be read.</summary>
     public static ImmutableArray<CssStyleOperation>? Parse( string text, out string? unreadable )

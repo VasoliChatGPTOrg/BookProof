@@ -81,12 +81,9 @@ public sealed class StructureXPath
         }
 
         var all = Compile( scan.Qualified, expression, namespaces );
-        if ( all.ReturnType != XPathResultType.NodeSet )
-        {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.XPathExpressionNotNodeSet, expression ) );
-        }
-
-        return new( expression, scan.Qualified, all, Compile( "(" + scan.Qualified + ")[1]", expression, namespaces ) );
+        return all.ReturnType == XPathResultType.NodeSet
+            ? new( expression, scan.Qualified, all, Compile( "(" + scan.Qualified + ")[1]", expression, namespaces ) )
+            : throw new InvalidDataException( ErrorText.Format( ErrorText.XPathExpressionNotNodeSet, expression ) );
     }
 
     /// <summary>

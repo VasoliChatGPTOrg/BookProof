@@ -17,7 +17,7 @@ public sealed record TransformScope( TransformScopeKind Kind, ImmutableArray<str
 {
     public static TransformScope AllContentDocuments { get; } = new( TransformScopeKind.AllContentDocuments, [] );
 
-    public ImmutableArray<string> Paths { get; init; } = Paths.IsDefault ? [] : Paths;
+    public ImmutableArray<string> Paths { get; } = Paths.IsDefault ? [] : Paths;
 
     public static TransformScope Listed( IEnumerable<string> paths ) => new( TransformScopeKind.ListedResources, [ .. paths ] );
 

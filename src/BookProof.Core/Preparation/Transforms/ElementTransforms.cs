@@ -84,7 +84,7 @@ public abstract class ElementTransformRuleSet<TRule>
 }
 
 /// <summary>A change a dry run of element rules proposes, which its preview numbers once every rule has run.</summary>
-public interface IElementTransformFinding<TFinding> : ITransformFinding
+public interface IElementTransformFinding<out TFinding> : ITransformFinding
 {
     /// <summary>The finding with its number and the numbers of the earlier changes it builds on.</summary>
     TFinding Numbered( int number, ImmutableArray<int> dependsOn );
@@ -101,7 +101,7 @@ internal sealed record ElementTransformResult<TFinding, TStep>( ImmutableArray<T
 public abstract class ElementTransformPreview<TRules, TFinding> : ITransformPreview
     where TFinding : IElementTransformFinding<TFinding>
 {
-    internal EditingSession? Owner { get; }
+    private EditingSession? Owner { get; }
 
     EditingSession? ITransformPreview.Owner => Owner;
 

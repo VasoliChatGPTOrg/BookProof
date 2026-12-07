@@ -25,7 +25,7 @@ public sealed record OcrHeuristicOptions( bool Unwrap = false,
     /// <summary>The print profile's default, just below the median line length.</summary>
     public const double DefaultUnwrapFactor = 0.4;
 
-    public const string DefaultSceneBreakClass = "scene-break";
+    private const string DefaultSceneBreakClass = "scene-break";
 
     /// <summary>A scene break marker is a short ornament, not a passage.</summary>
     public const int MaximumSceneReplacementLength = 32;
@@ -78,7 +78,7 @@ public sealed record OcrHeuristicOptions( bool Unwrap = false,
     /// <exception cref="InvalidDataException">The scene break replacement is too long or holds a control character.</exception>
     internal void Validate()
     {
-        if ( !( UnwrapFactor is >= 0 and <= 1 ) )
+        if ( UnwrapFactor is not ( >= 0 and <= 1 ) )
         {
             throw new ArgumentOutOfRangeException( nameof( UnwrapFactor ), UnwrapFactor, null );
         }

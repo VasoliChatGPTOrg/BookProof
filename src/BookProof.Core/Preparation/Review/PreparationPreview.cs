@@ -26,7 +26,7 @@ public sealed record PreparationChange<TFinding>( int Number, string Path, Immut
 /// </summary>
 public sealed class PreparationPreview<TOptions, TFinding> : ITransformPreview
 {
-    internal EditingSession? Owner { get; }
+    private EditingSession? Owner { get; }
 
     EditingSession? ITransformPreview.Owner => Owner;
 

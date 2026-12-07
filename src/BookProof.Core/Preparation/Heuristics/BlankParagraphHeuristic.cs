@@ -13,7 +13,7 @@ namespace Vipl.BookProof.Core;
 internal static class BlankParagraphHeuristic
 {
     /// <summary>Blanks between at least this share of neighbouring text paragraphs are separators, not meaningful breaks.</summary>
-    internal const double SeparatorShare = 0.5;
+    private const double SeparatorShare = 0.5;
 
     internal static IEnumerable<HeuristicProposal> Propose( HeuristicDocumentModel document, CancellationToken ct )
     {
