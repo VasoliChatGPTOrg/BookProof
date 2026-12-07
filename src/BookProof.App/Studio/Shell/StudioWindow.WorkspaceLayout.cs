@@ -310,7 +310,7 @@ public sealed partial class StudioWindow
             menu.Items.Add( parent );
         }
         Control anchor = Commands[ "tool-docking" ].OfType<Button>().First();
-        if ( GetTopLevel( anchor ) is null )
+        if ( TopLevel.GetTopLevel( anchor ) is null )
         {
             anchor = GlobalStatus;
         }

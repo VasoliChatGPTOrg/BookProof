@@ -185,3 +185,8 @@ resharper_unused_auto_property_accessor_global_highlighting = none
 # see, so it finds no type that is both an XPathNavigator and an IXmlLineInfo.
 [src/BookProof.Core/Preparation/Structure/StructureDocument.cs]
 resharper_suspicious_type_conversion_global_highlighting = none
+
+# StudioWindow is a Window in the desktop application and a plain control in the single-view build (TD-45), where it
+# does not inherit TopLevel's static members, so these files must name TopLevel although the desktop build inherits it.
+[src/BookProof.App/Studio/**/StudioWindow.{DictionaryLookup,UniformComparison,CommandMenus,WorkspaceLayout,CitationStyle}.cs]
+resharper_arrange_static_member_qualifier_highlighting = none
