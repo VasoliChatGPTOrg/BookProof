@@ -823,7 +823,7 @@ public sealed partial class StudioWindow
     private void RegisterDocumentTabCommands()
     {
         _commandRouter.Register( [ "previous-document-tab", "next-document-tab" ],
-            id => SelectAdjacentDocumentTab( id == "previous-document-tab" ? - 1 : 1 ),
+            id => SelectAdjacentDocumentTabAsync( id == "previous-document-tab" ? - 1 : 1 ),
             _ => DocumentTabs.ItemCount > 1 ? null : UiText.OpenAnotherDocumentToSwitchTabs );
         _commandRouter.Register( [ "move-tab-left", "move-tab-right" ],
             async id =>

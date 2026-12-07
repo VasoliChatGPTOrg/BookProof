@@ -41,14 +41,30 @@ public sealed partial class StudioWindow
         UpdateDocumentTabStates();
     }
 
-    /// <summary>Selects the previous or next open document tab, wrapping around; the selection opens that document.</summary>
-    private void SelectAdjacentDocumentTab( int direction )
+    /// <summary>
+    /// Opens the document of the tab before or after the active document's, wrapping around. It counts from the active
+    /// document, not from the selected tab, which can still name an earlier document after Design opens another one (#619).
+    /// </summary>
+    private async Task SelectAdjacentDocumentTabAsync( int direction )
     {
         var tabs = DocumentTabs.Items.OfType<TabItem>().ToArray();
         if ( tabs.Length < 2 )
             return;
-        var index = Array.IndexOf( tabs, DocumentTabs.SelectedItem as TabItem );
-        DocumentTabs.SelectedItem = tabs[ ( index + direction + tabs.Length ) % tabs.Length ];
+        var index = Array.FindIndex( tabs, tab => tab.Tag is DocumentLocation location && location.Side == State.ActiveSide && location.Path == State.ActivePath );
+        if ( index < 0 )
+        {
+            index = Array.IndexOf( tabs, DocumentTabs.SelectedItem as TabItem );
+        }
+
+        var target = tabs[ ( index + direction + tabs.Length ) % tabs.Length ];
+        if ( target.Tag is not DocumentLocation location )
+        {
+            DocumentTabs.SelectedItem = target;
+            return;
+        }
+
+        ActivateBookSource( location.Side, location.Path );
+        await RefreshLiveAsync();
     }
 
     private void AttachDocumentTabActions()

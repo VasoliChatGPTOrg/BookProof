@@ -5,7 +5,8 @@ internal sealed partial class GuiSuite
     // Issue #604 (behavioral coverage for commands that no test named): the document tab commands of the shared registry, which
     // other tests reached only through their shortcuts. Previous and next select the adjacent tab and wrap around, move left and
     // right reorder the active tab, close closes it, and with one tab left switching says why; the book and drafts never change.
-    // It runs in Code: in Design with the current-HTML scope previous/next does not switch yet (#619).
+    // Issue #619: previous and next also switch in Design with the current-HTML scope, where the selected tab could still name
+    // the earlier document and previous counted from it.
     private void DocumentTabCommands() => Test( "Document tab commands select adjacent tabs with wrap-around, reorder and close the active tab and explain why one tab cannot switch",
         () =>
     {
@@ -32,6 +33,16 @@ internal sealed partial class GuiSuite
         Check( studio.CommandUnavailable( "next-document-tab" ) == UiText.OpenAnotherDocumentToSwitchTabs, "One tab does not say why it cannot switch" );
         Check( BookUntouched( studio, revision ), "A tab command changed the book or left a draft" );
         studio.CloseTestSession();
+
+        // Issue #619: in Design with the current-HTML scope previous and next switch documents as they do in Code.
+        var design = OpenTwoDocumentTabs();
+        Execute( design, "previous-document-tab" );
+        Settle( design );
+        Check( design.State is { ActivePath: "book.xhtml", Editor: EditorView.Design }, "Previous tab did not switch in Design: " + design.State.ActivePath );
+        Execute( design, "previous-document-tab" );
+        Settle( design );
+        Check( design.State.ActivePath == "second.xhtml", "Previous tab did not wrap around in Design: " + design.State.ActivePath );
+        design.CloseTestSession();
         return;
 
         string[] Tabs() => [ .. studio.DocumentTabs.Items.OfType<TabItem>().Select( tab => ( ( DocumentLocation ) tab.Tag! ).Path ) ];
