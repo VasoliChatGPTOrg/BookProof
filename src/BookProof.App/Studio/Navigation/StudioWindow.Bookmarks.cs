@@ -13,6 +13,7 @@ public sealed partial class StudioWindow
     private void RegisterBookmarkCommands()
     {
         RegisterAnnotationCommands();
+        RegisterReadingRibbonCommands();
         _commandRouter.Register( "bookmark-add", AddBookmark, BookmarkSourceUnavailable );
         _commandRouter.Register( "bookmark-remove", RemoveSelectedBookmark, SelectedBookmarkUnavailable );
         _commandRouter.Register( "bookmark-go", GoToSelectedBookmarkAsync, SelectedBookmarkUnavailable );

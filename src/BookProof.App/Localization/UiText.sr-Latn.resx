@@ -11011,4 +11011,61 @@ Predlog: {4}</value>
   <data name="DictionaryLookupOnlineFailed" xml:space="preserve">
     <value>Pregledač nije mogao da se otvori za {0}; ništa nije poslato.</value>
   </data>
+  <data name="AnnotationMarginSide" xml:space="preserve">
+    <value>Margine za beleške</value>
+  </data>
+  <data name="AnnotationMarginWidth" xml:space="preserve">
+    <value>Širina margine za beleške</value>
+  </data>
+  <data name="ReadAtFirstChapter" xml:space="preserve">
+    <value>Ovo je prvo poglavlje knjige.</value>
+  </data>
+  <data name="ReadAtLastChapter" xml:space="preserve">
+    <value>Ovo je poslednje poglavlje knjige.</value>
+  </data>
+  <data name="ReadFirst" xml:space="preserve">
+    <value>Početak knjige</value>
+  </data>
+  <data name="ReadLast" xml:space="preserve">
+    <value>Kraj knjige</value>
+  </data>
+  <data name="ReadNextChapter" xml:space="preserve">
+    <value>Sledeće poglavlje</value>
+  </data>
+  <data name="ReadPreviousChapter" xml:space="preserve">
+    <value>Prethodno poglavlje</value>
+  </data>
+  <data name="ReadNextScreen" xml:space="preserve">
+    <value>Sledeći ekran</value>
+  </data>
+  <data name="ReadPreviousScreen" xml:space="preserve">
+    <value>Prethodni ekran</value>
+  </data>
+  <data name="ReadOpenDesignFirst" xml:space="preserve">
+    <value>Najpre otvorite prikaz za čitanje nekog dokumenta.</value>
+  </data>
+  <data name="RibbonChapters" xml:space="preserve">
+    <value>Poglavlja</value>
+  </data>
+  <data name="RibbonCleanScreen" xml:space="preserve">
+    <value>Čist ekran</value>
+  </data>
+  <data name="RibbonDraw" xml:space="preserve">
+    <value>Crtanje</value>
+  </data>
+  <data name="RibbonFlow" xml:space="preserve">
+    <value>Tok teksta</value>
+  </data>
+  <data name="RibbonMargins" xml:space="preserve">
+    <value>Margine</value>
+  </data>
+  <data name="RibbonReviewMarks" xml:space="preserve">
+    <value>Pregled</value>
+  </data>
+  <data name="RibbonSourcePages" xml:space="preserve">
+    <value>Strane izvora</value>
+  </data>
+  <data name="RibbonTextMarks" xml:space="preserve">
+    <value>Oznake teksta</value>
+  </data>
 </root>

@@ -25,6 +25,9 @@ public sealed record ReadingAnnotation( string Id, AnnotationKind Kind, string C
 /// <summary>Display options of the reader's annotations, saved with the project.</summary>
 public sealed record AnnotationDisplay( bool Shown = true, AnnotationMargin Margin = AnnotationMargin.Right, double MarginWidth = AnnotationDisplay.DefaultMarginWidth )
 {
+    /// <summary>The color the next highlight or note is made in; an underline keeps its own default unless one is chosen.</summary>
+    public string? Color { get; init; }
+
     private const double DefaultMarginWidth = 180;
     public const double MinimumMarginWidth = 80;
     public const double MaximumMarginWidth = 480;
@@ -32,7 +35,8 @@ public sealed record AnnotationDisplay( bool Shown = true, AnnotationMargin Marg
     internal static AnnotationDisplay Restore( AnnotationDisplay? saved ) => saved is null ? new() : saved with
     {
         Margin = Enum.IsDefined( saved.Margin ) ? saved.Margin : AnnotationMargin.Right,
-        MarginWidth = double.IsFinite( saved.MarginWidth ) ? Math.Clamp( saved.MarginWidth, MinimumMarginWidth, MaximumMarginWidth ) : DefaultMarginWidth
+        MarginWidth = double.IsFinite( saved.MarginWidth ) ? Math.Clamp( saved.MarginWidth, MinimumMarginWidth, MaximumMarginWidth ) : DefaultMarginWidth,
+        Color = saved.Color is { } color && ReadingAnnotations.Colors.Contains( color ) ? color : null
     };
 }
 

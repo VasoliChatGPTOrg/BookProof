@@ -419,6 +419,7 @@
       <x:Double x:Key="Studio.Layout.StyleEditor.Helper.Size">28</x:Double>
       <Thickness x:Key="Studio.Layout.StyleEditor.Helper.Padding">5,2</Thickness>
       <x:Double x:Key="Studio.Layout.StyleEditor.Swatch.Size">16</x:Double>
+      <x:Double x:Key="Studio.Layout.Ribbon.Swatch.Size">16</x:Double>
       <x:Double x:Key="Studio.Layout.StyleEditor.Palette.MaxWidth">190</x:Double>
       <x:Double x:Key="Studio.Layout.StyleEditor.Fonts.MaxHeight">320</x:Double>
       <x:Double x:Key="Studio.Layout.StyleEditor.Fonts.MinWidth">240</x:Double>
@@ -1351,6 +1352,18 @@
     <Setter Property="Height" Value="{DynamicResource Studio.Layout.StyleEditor.Swatch.Size}" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Line}" />
+  </Style>
+  <!-- An annotation color swatch of the Annotations ribbon; the color the next mark is made in is outlined in the accent. -->
+  <Style Selector="Window.studio Border.studio-annotation-swatch">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.Ribbon.Swatch.Size}" />
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.Ribbon.Swatch.Size}" />
+    <Setter Property="CornerRadius" Value="2" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Line}" />
+  </Style>
+  <Style Selector="Window.studio ToggleButton:checked Border.studio-annotation-swatch">
+    <Setter Property="BorderThickness" Value="2" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
   </Style>
   <Style Selector="Window.studio WrapPanel.studio-style-editor-palette">
     <Setter Property="MaxWidth" Value="{DynamicResource Studio.Layout.StyleEditor.Palette.MaxWidth}" />

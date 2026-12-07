@@ -87,6 +87,7 @@ internal sealed partial class GuiSuite : IDisposable
         CustomWorkspaceWorkflow();
         WorkspaceDesignerWorkflow();
         PrintRibbons();
+        ReadingRibbons();
         PrintRibbonFields();
         PrintPreviewChecks();
         PrintOutputChecks();

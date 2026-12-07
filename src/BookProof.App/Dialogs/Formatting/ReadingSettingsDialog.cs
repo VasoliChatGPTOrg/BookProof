@@ -6,9 +6,6 @@ namespace Vipl.BookProof.App.Dialogs.Formatting;
 /// </summary>
 internal sealed class ReadingSettingsDialog : StudioDialog
 {
-    // The line height a book gets when its CSS names none.
-    private const double BookLeading = 1.5;
-
     private readonly List<Action> _followBook = [];
 
     internal ReadingSettingsDialog( ReadingPreferences value, DocumentPresentation? book = null )
@@ -38,7 +35,7 @@ internal sealed class ReadingSettingsDialog : StudioDialog
             ( ReadingFont.SansSerif, UiText.ReadingSans ),
             ( ReadingFont.Monospace, UiText.ReadingMono ) );
         var scale = Field( UiText.Zoom, value.Scale, 1d, ( .8, "80%" ), ( 1d, "100%" ), ( 1.2, "120%" ), ( 1.5, "150%" ), ( 2d, "200%" ) );
-        var leading = Number( UiText.LineSpacing, value.Leading, BookLeading, 1, 3, .1m, "0.0" );
+        var leading = Number( UiText.LineSpacing, value.Leading, ReadingPreferences.BookLeading, 1, 3, .1m, "0.0" );
         var width = Number( UiText.PaperWidth, value.Width, bookPaper.Width, DocumentPresentation.MinimumDimension, DocumentPresentation.MaximumWidth, 10, "0" );
         var margin = Number( UiText.ReadingMargins, value.Margin, bookPaper.Left, 0, 150, 5, "0" );
         var alignment = Field( UiText.Alignment,

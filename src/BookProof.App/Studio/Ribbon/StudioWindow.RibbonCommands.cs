@@ -160,6 +160,7 @@ public sealed partial class StudioWindow
         ShowCommandToggle( "small-caps", SmallCapsShown );
         ShowInspectorTableActions();
         ShowChoiceValues();
+        ShowReadingToggles();
         var count = Session.Buffers.Count( b => b.Modified );
         _status.ShowDrafts( count );
         foreach ( var button in ( Commands.GetValueOrDefault( "drafts" ) ?? [] ).OfType<Button>() )
