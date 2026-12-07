@@ -32,13 +32,14 @@ internal sealed class ScriptedZoteroWeb : HttpMessageHandler
         cancellationToken.ThrowIfCancellationRequested();
         var key = request.Headers.TryGetValues( "Zotero-API-Key", out var keys ) ? keys.Single() : null;
         Requests.Add( ( request.Method, request.RequestUri!, key ) );
-        if ( State == Answer.Offline )
-            return Task.FromException<HttpResponseMessage>( new HttpRequestException( "No such host is known." ) );
-        if ( State == Answer.Throttled )
+        switch ( State )
         {
-            var busy = Json( "Service unavailable", HttpStatusCode.ServiceUnavailable );
-            busy.Headers.Add( "Retry-After", ThrottledSeconds.ToString( CultureInfo.InvariantCulture ) );
-            return Task.FromResult( busy );
+            case Answer.Offline:
+                return Task.FromException<HttpResponseMessage>( new HttpRequestException( "No such host is known." ) );
+            case Answer.Throttled:
+                var busy = Json( "Service unavailable", HttpStatusCode.ServiceUnavailable );
+                busy.Headers.Add( "Retry-After", ThrottledSeconds.ToString( CultureInfo.InvariantCulture ) );
+                return Task.FromResult( busy );
         }
 
         if ( State == Answer.Refused || key != ValidKey )

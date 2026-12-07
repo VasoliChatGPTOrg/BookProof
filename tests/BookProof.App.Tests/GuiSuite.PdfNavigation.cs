@@ -117,7 +117,7 @@ internal sealed partial class GuiSuite
             {
                 Pump( studio.ExecuteAsync( flow ) );
                 var tree = Find<TreeView>( studio, "StudioBookTree" );
-                var page = TreeNodes( tree ).Single( n => n.Header is string and "EPUB page vii" );
+                var page = TreeNodes( tree ).Single( n => n.Header is "EPUB page vii" );
                 Check( Avalonia.Automation.AutomationProperties.GetName( page )!.Contains( "EPUB page vii" ) );
                 tree.SelectedItem = page;
                 Dispatcher.UIThread.RunJobs();
@@ -293,14 +293,14 @@ internal sealed partial class GuiSuite
             var view = studio.State.PdfView;
             try
             {
-                Pump( studio.LoadLivePdfAsync( "This is not a PDF."u8.ToArray(), "broken.pdf" ) );
+                Pump( studio.LoadLivePdfAsync( [ .. "This is not a PDF."u8 ], "broken.pdf" ) );
                 throw new CheckFailedException( "Accepted an invalid PDF" );
             }
             catch ( Exception ex ) when ( ex is not CheckFailedException )
             {
             }
             Check( bytes == studio.Session.Project.PdfContent && studio.Session.Project.PdfName == name && ReferenceEquals( mapping, studio.Session.Project.PageMapping ) && studio.State.PdfView == view && Math.Abs( viewport.Offset.Y - y ) < 2 );
-            Pump( studio.LoadLivePdfAsync( bytes.ToArray(), "replacement.pdf" ) );
+            Pump( studio.LoadLivePdfAsync( [ .. bytes ], "replacement.pdf" ) );
             studio.UpdateLayout();
             viewport = studio.EditorHost.GetVisualDescendants().OfType<ScrollViewer>().Single( s => s.Content is Image );
             Check( studio.Session.Project is { PdfName: "replacement.pdf", PdfPage: 1, PageMapping: { Offset: 0, Anchors.Count: 0 } } );
@@ -350,7 +350,7 @@ internal sealed partial class GuiSuite
                         }
 
                         returned[ page ] = true;
-                        return Enumerable.Repeat( bytes[ 0 ], page == 4 ? 24 : 8 ).ToArray();
+                        return [ .. Enumerable.Repeat( bytes[ 0 ], page == 4 ? 24 : 8 ) ];
                     } );
             cache.Bind( [ 1 ] );
             var first = cache.GetAsync( 1 );
@@ -422,14 +422,14 @@ internal sealed partial class GuiSuite
                             Interlocked.Exchange( ref onUi, 1 );
                         }
 
-                        if ( page == 3 )
+                        switch ( page )
                         {
-                            entered.TrySetResult();
-                            gate.Wait();
-                        }
-                        if ( page == 2 && Interlocked.Increment( ref attempts ) == 1 )
-                        {
-                            throw new InvalidDataException( "Simulated page decode failure" );
+                            case 3:
+                                entered.TrySetResult();
+                                gate.Wait();
+                                break;
+                            case 2 when Interlocked.Increment( ref attempts ) == 1:
+                                throw new InvalidDataException( "Simulated page decode failure" );
                         }
 
                         return PdfPng( 20 + page );
@@ -483,18 +483,20 @@ internal sealed partial class GuiSuite
             studio.PdfRenderer = new( studio.Options.Pdf,
                 ( bytes, page ) =>
                     {
-                        if ( page == 2 )
+                        if ( page != 2 )
                         {
-                            if ( bytes == original )
-                            {
-                                oldEntered.TrySetResult();
-                                oldGate.Wait();
-                            }
-                            else
-                            {
-                                closeEntered.TrySetResult();
-                                closeGate.Wait();
-                            }
+                            return PdfPng( ( bytes == original ? 30 : 40 ) + page );
+                        }
+
+                        if ( bytes == original )
+                        {
+                            oldEntered.TrySetResult();
+                            oldGate.Wait();
+                        }
+                        else
+                        {
+                            closeEntered.TrySetResult();
+                            closeGate.Wait();
                         }
                         return PdfPng( ( bytes == original ? 30 : 40 ) + page );
                     } );
@@ -666,13 +668,19 @@ internal sealed partial class GuiSuite
             var studio = OpenRevision( book );
             foreach ( var editor in new[] { "view-design", "view-code", "view-split" } )
             {
+                var editorView = editor switch
+                {
+                    "view-code" => EditorView.Code,
+                    "view-split" => EditorView.Split,
+                    _ => EditorView.Design
+                };
                 foreach ( var scope in new[] { "current-html", "entire-epub" } )
                 {
                     foreach ( var flow in new[] { "pages", "continuous" } )
                     {
                         foreach ( var document in book.AllDocuments )
                         {
-                            studio.State.ViewFor( BookSide.Revision, document.Path ).Editor = editor == "view-code" ? EditorView.Code : editor == "view-split" ? EditorView.Split : EditorView.Design;
+                            studio.State.ViewFor( BookSide.Revision, document.Path ).Editor = editorView;
                         }
 
                         studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
@@ -692,20 +700,22 @@ internal sealed partial class GuiSuite
                             studio.UpdateLayout();
                             PumpPosition( studio );
                             var path = target == "target-heading" ? "second.xhtml" : "nav.xhtml";
-                            Check( studio.State.ActivePath == path && studio.State.Scope == ( scope == "entire-epub" ? BookViewScope.EntireEpub : BookViewScope.CurrentHtml ) && studio.State.Editor == ( editor == "view-code" ? EditorView.Code : editor == "view-split" ? EditorView.Split : EditorView.Design ),
+                            Check( studio.State.ActivePath == path && studio.State.Scope == ( scope == "entire-epub" ? BookViewScope.EntireEpub : BookViewScope.CurrentHtml ) && studio.State.Editor == editorView,
                                 $"{editor}/{scope}/{flow}/{target}: {studio.GlobalStatus.Text}" );
                             if ( target == "page" )
                             {
                                 Check( studio.PositionStatus.Text!.Contains( "EPUB p. ix" ) && studio.PositionStatus.Text.Contains( "¶2" ), studio.PositionStatus.Text! );
                             }
 
-                            if ( editor != "view-code" )
+                            if ( editor == "view-code" )
                             {
-                                var block = studio.EditorHost.GetVisualDescendants().OfType<Grid>().First( c => c.Tag is DocumentLocation { Side: BookSide.Revision } location && location.Path == path && ( target == "page" || target == "aux-text" ? location.ElementId == "aux-text" : location.ElementId == target ) );
-                                var scroll = block.GetVisualAncestors().OfType<ScrollViewer>().First();
-                                var y = block.TranslatePoint( default, scroll )!.Value.Y;
-                                Check( y >= - 2 && y < scroll.Bounds.Height, $"Hidden target {target}: {y} / {scroll.Bounds.Height}" );
+                                continue;
                             }
+
+                            var block = studio.EditorHost.GetVisualDescendants().OfType<Grid>().First( c => c.Tag is DocumentLocation { Side: BookSide.Revision } location && location.Path == path && ( target is "page" or "aux-text" ? location.ElementId == "aux-text" : location.ElementId == target ) );
+                            var scroll = block.GetVisualAncestors().OfType<ScrollViewer>().First();
+                            var y = block.TranslatePoint( default, scroll )!.Value.Y;
+                            Check( y >= - 2 && y < scroll.Bounds.Height, $"Hidden target {target}: {y} / {scroll.Bounds.Height}" );
                         }
                     }
                 }

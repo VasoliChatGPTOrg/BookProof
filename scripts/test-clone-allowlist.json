@@ -196,13 +196,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
-    "tokens": 67,
-    "code": ") ; Check ( image . Region is null && studio . Session . Project . PdfRegions . Count == L ) ; studio . DialogAnswers . PdfRegion = current => Task . FromResult < PdfReferenceRegion ? > ( current with { X = L , Y = L , Width = L , Height = L } ) ; Execute ( studio , L ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
-    "tokens": 40,
-    "code": ") ; Check ( image . Region is null && studio . Session . Project . PdfRegions . Count == L ) ; studio . DialogAnswers . PdfRegion = current => Task . FromResult < PdfReferenceRegion ? > ( current"
+    "tokens": 46,
+    "code": ") ; studio . DialogAnswers . PdfRegion = current => Task . FromResult < PdfReferenceRegion ? > ( current with { X = L , Y = L , Width = L , Height = L } ) ; Execute ( studio , L ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
@@ -556,11 +551,6 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ImageEditing.cs",
-    "tokens": 84,
-    "code": "; if ( change == L ) { code . CaretOffset ++ ; } else if ( change == L ) { expected += L ; code . Text = expected ; } else if ( change == L ) { ChangeProfile ( studio , profile => profile with { AllowedAttributes = With ( profile . AllowedAttributes , L ) } ) ; } else { studio . ActivateBookSource ( BookSide . Revision , L ) ; } choice . SetResult ( new ("
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ImageEditing.cs",
     "tokens": 67,
     "code": "( string mode ) { var studio = OpenStudio ( L ) ; var original = LinkBook ( ) ; var baseline = Snapshot ( original ) ; Pump ( studio . LoadBookAsync ( BookSide . Original , original ) ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , LinkBook ( ) ) ) ; PlaceLinkBookCaret ( studio , mode , L ) ;"
   },
@@ -658,16 +648,6 @@
     "path": "tests/BookProof.App.Tests/GuiSuite.LinkEditing.cs",
     "tokens": 46,
     "code": ") ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( LinkBook ( ) ) ; Execute ( studio , L ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.LinkEditing.cs",
-    "tokens": 41,
-    "code": "; if ( change == L ) { code . CaretOffset ++ ; } else if ( change == L ) { expected += L ; code . Text = expected ; } else if ( change == L ) {"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.LinkEditing.cs",
-    "tokens": 53,
-    "code": "; } else if ( change == L ) { ChangeProfile ( studio , profile => profile with { AllowedAttributes = With ( profile . AllowedAttributes , L ) } ) ; } else { studio . ActivateBookSource ( BookSide . Revision , L ) ; } choice . SetResult ( new ("
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.LinkEditing.cs",

@@ -17,10 +17,12 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>The Design text runs drawn with the dotted direct formatting underline, in reading order.</summary>
-    private static string[] DirectFormattingRuns( StudioWindow studio ) => RevisionDesignRuns( studio )
-        .Where( run => run.TextDecorations?.Any( decoration => decoration.StrokeDashArray is { Count: > 0 } ) == true )
-        .Select( run => run.Text ?? "" )
-        .ToArray();
+    private static string[] DirectFormattingRuns( StudioWindow studio ) =>
+    [
+        .. RevisionDesignRuns( studio )
+            .Where( run => run.TextDecorations?.Any( decoration => decoration.StrokeDashArray is { Count: > 0 } ) == true )
+            .Select( run => run.Text ?? "" )
+    ];
 
     private void EditingGuides()
     {

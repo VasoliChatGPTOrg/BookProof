@@ -89,7 +89,7 @@ internal sealed partial class GuiSuite
             var ( dialog, command ) = OpenTextDialog<TransformRulesDialog>( studio, "print-text-rules" );
             Check( Find<ListBox>( dialog, "TransformRuleList" ).ItemCount == 0 && RuleProblem( dialog ) == UiText.TransformRuleNone, "The editor did not start without rules" );
             AddTransformRule( dialog, "Crtice", "--", "—" );
-            AddTransformRule( dialog, "Razmaci", "\\s—\\s", "\u2009—\u2009", regex: true );
+            AddTransformRule( dialog, "Razmaci", @"\s—\s", "\u2009—\u2009", regex: true );
             AddTransformRule( dialog, "Đorđe", "Djordje", "Đorđe" );
             AddTransformRule( dialog, "Navodnici", "„([^“]*)“", "«$1»", regex: true );
 
@@ -397,7 +397,7 @@ internal sealed partial class GuiSuite
         && CompareMarked( dialog, "TransformCompareAfter" ) == after && Find<TextBlock>( dialog, "TransformCompareNote" ).Text == note;
 
     /// <summary>Opens the dialog of a Preparation command, such as a rule editor or a review, from the ribbon, where the command is enabled for the open Revision.</summary>
-    private ( TDialog Dialog, Task Command ) OpenFromPreparationRibbon<TDialog>( StudioWindow studio, string command )
+    private static ( TDialog Dialog, Task Command ) OpenFromPreparationRibbon<TDialog>( StudioWindow studio, string command )
         where TDialog : Window
     {
         ShowPreparationRibbon( studio );

@@ -177,7 +177,7 @@ internal sealed partial class GuiSuite
     }
 
     private static ProofingDiagnostic[] ReadProofingCandidates( ProofingResultsDialog dialog ) =>
-        dialog.GetVisualDescendants().OfType<ListBox>().Single().Items.OfType<ViewChoice<ProofingDiagnostic>>().Select( row => row.Value ).ToArray();
+        [ .. dialog.GetVisualDescendants().OfType<ListBox>().Single().Items.OfType<ViewChoice<ProofingDiagnostic>>().Select( row => row.Value ) ];
 
     private void CheckIgnoreMatchingProofingIssues()
     {

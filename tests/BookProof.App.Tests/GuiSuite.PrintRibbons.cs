@@ -231,13 +231,14 @@ internal sealed partial class GuiSuite
     {
         foreach ( var editor in studio.Commands[ id ] )
         {
-            if ( editor is NumericUpDown number )
+            switch ( editor )
             {
-                number.Value = value.Number;
-            }
-            else if ( editor is ComboBox choice )
-            {
-                choice.SelectedItem = choice.Items.OfType<ViewChoice<string>>().Single( option => option.Value == value.Text );
+                case NumericUpDown number:
+                    number.Value = value.Number;
+                    break;
+                case ComboBox choice:
+                    choice.SelectedItem = choice.Items.OfType<ViewChoice<string>>().Single( option => option.Value == value.Text );
+                    break;
             }
         }
 

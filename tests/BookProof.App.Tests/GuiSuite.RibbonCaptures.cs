@@ -150,7 +150,7 @@ internal sealed partial class GuiSuite
     private static void DryRunCaptureRules( TransformRulesDialog dialog )
     {
         EnterTransformRule( dialog, "Crtice", "--", "—" );
-        AddTransformRule( dialog, "Razmaci oko crte", "\\s—\\s", "\u2009—\u2009", regex: true );
+        AddTransformRule( dialog, "Razmaci oko crte", @"\s—\s", "\u2009—\u2009", regex: true );
         AddTransformRule( dialog, "Navodnici", "„([^“]*)“", "«$1»", regex: true );
         RunTransformDryRun( dialog );
     }
@@ -241,17 +241,10 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>Every group of every visible ribbon tab at a window width, with the tab it belongs to shown.</summary>
-    private static IEnumerable<( StudioRibbonTab Tab, RibbonGroup Group )> RibbonGroupsAt( StudioWindow studio, double width )
-    {
-        foreach ( var tab in ShowEachRibbonTab( studio, width ) )
-        {
-            var strip = ( RibbonStrip ) ( ( TabItem ) studio.Ribbon.SelectedItem! ).Content!;
-            foreach ( var group in strip.Children.OfType<RibbonGroup>() )
-            {
-                yield return ( tab, group );
-            }
-        }
-    }
+    private static IEnumerable<( StudioRibbonTab Tab, RibbonGroup Group )> RibbonGroupsAt( StudioWindow studio, double width ) =>
+        ShowEachRibbonTab( studio, width )
+            .SelectMany( _ => ( ( RibbonStrip ) ( ( TabItem ) studio.Ribbon.SelectedItem! ).Content! ).Children.OfType<RibbonGroup>(),
+                ( tab, group ) => ( tab, group ) );
 
     /// <summary>The differently named buttons among <paramref name="buttons"/> that draw the same glyph, one entry per glyph.</summary>
     private static IEnumerable<string> SharedGlyphs( IEnumerable<Button> buttons ) => buttons

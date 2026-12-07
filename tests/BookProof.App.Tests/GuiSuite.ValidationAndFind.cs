@@ -162,7 +162,7 @@ internal sealed partial class GuiSuite
             studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "id='duplicate'>Two", "id='unique'>Two", StringComparison.Ordinal ) );
             Execute( studio, "apply-drafts" );
             Check( !scope.Classes.Contains( "studio-validation-stale" ) && scope.Text!.Contains( "project version " + studio.Session.ChangeVersion ) && !scope.Text.Contains( "Drafts not validated" ) );
-            Check( !Find<ListBox>( studio, "StudioProblems" ).Items.OfType<InspectionRow>().Any( row => row.Name == "Duplicate ID" )
+            Check( Find<ListBox>( studio, "StudioProblems" ).Items.OfType<InspectionRow>().All( row => row.Name != "Duplicate ID" )
                 && studio.Commands[ "export" ].All( command => command.IsEnabled ),
                 "Repaired drafts did not receive fresh validation" );
         } );
@@ -248,12 +248,14 @@ internal sealed partial class GuiSuite
                 Execute( studio, "problem-next" );
                 Pump( studio.ProblemNavigationTask );
                 Check( ReferenceEquals( list.SelectedItem, expected ), "Next problem must select the listed problems in order" );
-                if ( expected.Source is { Offset: { } offset } exact )
+                if ( expected.Source is not { Offset: { } offset } exact )
                 {
-                    var editor = studio.Views[ BookSide.Revision ].Editors[ exact.Path ];
-                    Check( studio.State.ActivePath == exact.Path && editor.SelectionStart == offset && editor.SelectionLength == exact.Length,
-                        "Next problem must open the exact source of " + expected.Name );
+                    continue;
                 }
+
+                var editor = studio.Views[ BookSide.Revision ].Editors[ exact.Path ];
+                Check( studio.State.ActivePath == exact.Path && editor.SelectionStart == offset && editor.SelectionLength == exact.Length,
+                    "Next problem must open the exact source of " + expected.Name );
             }
 
             Execute( studio, "problem-next" );
@@ -527,7 +529,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var original = Sample( "revision.epub" );
-            var revision = Task.Run( () => Book.LoadBytesAsync( "changed.epub", original.OriginalContent.ToArray() ) ).GetAwaiter().GetResult();
+            var revision = Task.Run( () => Book.LoadBytesAsync( "changed.epub", [ .. original.OriginalContent ] ) ).GetAwaiter().GetResult();
             var document = revision.Documents[ 0 ];
             document.Dom.QuerySelectorAll( "[role='doc-pagebreak']" ).First().Remove();
             Check( document.Dirty );
@@ -847,13 +849,15 @@ internal sealed partial class GuiSuite
 
         internal ValidationGate() => Analysis = new( project =>
         {
-            if ( Volatile.Read( ref _blocked ) == 1 )
+            if ( Volatile.Read( ref _blocked ) != 1 )
             {
-                Entered.Set();
-                if ( !Release.Wait( TimeSpan.FromSeconds( ReleaseSeconds ) ) )
-                {
-                    throw new TimeoutException( "Validation was not released." );
-                }
+                return ReviewAnalysis.Inspect( project );
+            }
+
+            Entered.Set();
+            if ( !Release.Wait( TimeSpan.FromSeconds( ReleaseSeconds ) ) )
+            {
+                throw new TimeoutException( "Validation was not released." );
             }
             return ReviewAnalysis.Inspect( project );
         } );

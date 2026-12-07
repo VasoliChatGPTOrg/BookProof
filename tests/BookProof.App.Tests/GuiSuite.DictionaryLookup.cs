@@ -176,7 +176,7 @@ internal sealed partial class GuiSuite
         // A dictionary whose file is gone is listed as unreadable when the application starts again; removing forgets it and deletes nothing.
         LexicalDictionaries Restarted()
         {
-            var loading = new LexicalDictionaryLibrary( studio.Lexicon.SettingsPath ).LoadAsync( default );
+            var loading = new LexicalDictionaryLibrary( studio.Lexicon.SettingsPath ).LoadAsync( CancellationToken.None );
             Pump( loading );
             return loading.Result;
         }

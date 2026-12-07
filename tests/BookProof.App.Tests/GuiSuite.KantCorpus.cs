@@ -103,7 +103,7 @@ internal sealed partial class GuiSuite
         var load = studio.LoadLivePdfAsync( pdf, KantCorpus[ 2 ].Name );
         PumpCorpus( () => load );
         PumpCorpus( () => studio.PdfTextTask );
-        return ( studio, original, revision, PdfTextReader.Read( [ .. pdf ], default ) );
+        return ( studio, original, revision, PdfTextReader.Read( [ .. pdf ], CancellationToken.None ) );
     }
 
     /// <summary>The share of a passage's longer words that occur on a scan page or the pages beside it.</summary>
@@ -245,10 +245,8 @@ internal sealed partial class GuiSuite
         } );
 
         // The partially corrected HTML is broken from about its middle, so its scan alignment is checked before it.
-        foreach ( var ( name, shares ) in new[]
-        {
-            ( KantCorpus[ 0 ].Name, new[] { .3 } ), ( KantCorpus[ 1 ].Name, new[] { .3, .7 } )
-        } )
+        ( string Name, double[] Shares )[] followed = [ ( KantCorpus[ 0 ].Name, [ .3 ] ), ( KantCorpus[ 1 ].Name, [ .3, .7 ] ) ];
+        foreach ( var ( name, shares ) in followed )
         {
             Test( $"Kant corpus: the scan and {name} follow each other by the scan's text layer",
                 () =>

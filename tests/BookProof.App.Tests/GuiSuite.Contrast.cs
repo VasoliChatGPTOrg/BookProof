@@ -192,17 +192,18 @@ internal sealed partial class GuiSuite
             if ( !visual.IsEffectivelyVisible || visual.Bounds.Width < 1 || visual.Bounds.Height < 1 || visual.GetVisualAncestors().Any( IsBookContent ) )
                 continue;
             var enabled = visual is not InputElement input || input.IsEffectivelyEnabled;
-            if ( visual is TextBlock text )
+            switch ( visual )
             {
-                foreach ( var failure in TextContrastFailures( text, enabled, minimums ) )
-                {
-                    yield return failure;
-                }
-            }
-            else if ( visual is Avalonia.Controls.Shapes.Path { Stroke: ISolidColorBrush stroke } icon && icon.Classes.Contains( "studio-icon" ) &&
-                ContrastFailure( icon, stroke.Color, enabled ? minimums.Graphic : minimums.Disabled, "icon" ) is { } iconFailure )
-            {
-                yield return iconFailure;
+                case TextBlock text:
+                    foreach ( var failure in TextContrastFailures( text, enabled, minimums ) )
+                    {
+                        yield return failure;
+                    }
+                    break;
+                case Avalonia.Controls.Shapes.Path { Stroke: ISolidColorBrush stroke } icon when icon.Classes.Contains( "studio-icon" ) &&
+                    ContrastFailure( icon, stroke.Color, enabled ? minimums.Graphic : minimums.Disabled, "icon" ) is { } iconFailure:
+                    yield return iconFailure;
+                    break;
             }
         }
     }

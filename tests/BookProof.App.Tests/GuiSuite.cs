@@ -299,6 +299,13 @@ internal sealed partial class GuiSuite : IDisposable
 
     private static IReadOnlySet<string> With( IReadOnlySet<string> names, string name ) => ValidationProfile.Set( names.Append( name ) );
 
+    // Shared by the link, image and language editing tests, which each change the profile while their dialog is open: one
+    // owner for allowing one more attribute, required by the duplicate-code gate (scripts/check_clones.py).
+    private static void AllowAttribute( StudioWindow studio, string attribute ) => ChangeProfile( studio, profile => profile with
+    {
+        AllowedAttributes = With( profile.AllowedAttributes, attribute )
+    } );
+
     private static void Execute( StudioWindow studio, params string[] commands )
     {
         foreach ( var command in commands )
@@ -401,9 +408,9 @@ internal sealed partial class GuiSuite : IDisposable
         return studio;
     }
 
-    T Find<T>( string name ) where T : Control => Find<T>( FixtureWindow, name );
+    private T Find<T>( string name ) where T : Control => Find<T>( FixtureWindow, name );
 
-    static void Check( bool condition, string message = "Assertion failed" )
+    private static void Check( bool condition, string message = "Assertion failed" )
     {
         if ( !condition )
         {
@@ -411,7 +418,7 @@ internal sealed partial class GuiSuite : IDisposable
         }
     }
 
-    static IEnumerable<TreeViewItem> TreeNodes( ItemsControl parent )
+    private static IEnumerable<TreeViewItem> TreeNodes( ItemsControl parent )
     {
         foreach ( var node in parent.Items.OfType<TreeViewItem>() )
         {
@@ -496,7 +503,7 @@ internal sealed partial class GuiSuite : IDisposable
         return await Book.LoadBytesAsync( book.Name, await book.ExportBytesAsync() );
     }
 
-    Book NavigationBook() => Task.Run( async () =>
+    private Book NavigationBook() => Task.Run( async () =>
     {
         var book = await Book.LoadAsync( Path.Combine( _repositoryRoot, "samples/revision.epub" ) );
         var paragraphs = string.Join( "\n", Enumerable.Range( 0, 45 ).Select( i => $"<p>Paragraph {i}: Enough text to place the target beyond the initial viewport.</p>" ) );
@@ -504,7 +511,7 @@ internal sealed partial class GuiSuite : IDisposable
         return await WithNavigationAsync( book, "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Contents</title></head><body><h1 id='toc-heading'>Contents</h1><nav id='contents'><ol><li><a href='second.xhtml#target-heading'>Second chapter</a></li></ol></nav></body></html>" );
     } ).GetAwaiter().GetResult();
 
-    static void PumpPosition( StudioWindow studio )
+    private static void PumpPosition( StudioWindow studio )
     {
         for ( var i = 0; i < 20; i ++ )
         {
@@ -534,13 +541,13 @@ internal sealed partial class GuiSuite : IDisposable
         return scroll.Offset.Y - origin + ( outer ? editor.VerticalOffset : 0 );
     }
 
-    static void ScrollSource( AvaloniaEdit.TextEditor editor, double y )
+    private static void ScrollSource( AvaloniaEdit.TextEditor editor, double y )
     {
         var ( scroll, origin, _ ) = SourceViewport( editor );
         scroll.Offset = new( scroll.Offset.X, origin + y );
     }
 
-    static byte[] PdfPng( int width )
+    private static byte[] PdfPng( int width )
     {
         using var bitmap = new SkiaSharp.SKBitmap( width, 40 );
         using var canvas = new SkiaSharp.SKCanvas( bitmap );
@@ -549,7 +556,7 @@ internal sealed partial class GuiSuite : IDisposable
         return encoded.ToArray();
     }
 
-    static byte[] PdfColorPng()
+    private static byte[] PdfColorPng()
     {
         using var bitmap = new SkiaSharp.SKBitmap( 4, 1 );
         bitmap.SetPixel( 0, 0, SkiaSharp.SKColors.Black );
@@ -560,7 +567,7 @@ internal sealed partial class GuiSuite : IDisposable
         return data.ToArray();
     }
 
-    static SkiaSharp.SKColor PdfPixel( Avalonia.Media.Imaging.Bitmap bitmap, int x )
+    private static SkiaSharp.SKColor PdfPixel( Avalonia.Media.Imaging.Bitmap bitmap, int x )
     {
         using var stream = new MemoryStream();
         bitmap.Save( stream, Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
@@ -568,7 +575,7 @@ internal sealed partial class GuiSuite : IDisposable
         return decoded.GetPixel( x, 0 );
     }
 
-    static void RunFind( StudioWindow studio, string query, int scope )
+    private static void RunFind( StudioWindow studio, string query, int scope )
     {
         Execute( studio, "find" );
         Find<ComboBox>( studio, "StudioFindScope" ).SelectedIndex = scope;
@@ -577,7 +584,7 @@ internal sealed partial class GuiSuite : IDisposable
         Execute( studio, "find-run" );
     }
 
-    void Test( string name, Action body )
+    private void Test( string name, Action body )
     {
         var filter = Environment.GetEnvironmentVariable( "BOOKPROOF_TEST_FILTER" );
         if ( !string.IsNullOrWhiteSpace( filter ) && !name.Contains( filter, StringComparison.OrdinalIgnoreCase ) )
@@ -605,9 +612,9 @@ internal sealed partial class GuiSuite : IDisposable
         }
     }
 
-    static void Pump( Task task ) => Pump( () => task );
+    private static void Pump( Task task ) => Pump( () => task );
 
-    static void Pump( Func<Task> currentTask )
+    private static void Pump( Func<Task> currentTask )
     {
         var watch = System.Diagnostics.Stopwatch.StartNew();
         while ( watch.Elapsed < TimeSpan.FromSeconds( 20 ) )
@@ -626,7 +633,7 @@ internal sealed partial class GuiSuite : IDisposable
         throw new TimeoutException( "UI task did not complete" );
     }
 
-    static void Settle( StudioWindow studio )
+    private static void Settle( StudioWindow studio )
     {
         Dispatcher.UIThread.RunJobs();
         Pump( studio.CommandTask );
@@ -636,7 +643,7 @@ internal sealed partial class GuiSuite : IDisposable
         Dispatcher.UIThread.RunJobs();
     }
 
-    static void WaitForUi( Func<bool> ready, Func<string>? describeState = null )
+    private static void WaitForUi( Func<bool> ready, Func<string>? describeState = null )
     {
         var watch = System.Diagnostics.Stopwatch.StartNew();
         while ( !ready() && watch.Elapsed < TimeSpan.FromSeconds( 20 ) )

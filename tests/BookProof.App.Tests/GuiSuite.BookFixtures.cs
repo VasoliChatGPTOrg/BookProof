@@ -52,13 +52,14 @@ internal sealed partial class GuiSuite
     {
         var strip = ( Shell.Ribbon.RibbonStrip ) tab.Content!;
         var group = strip.Children.OfType<Shell.Ribbon.RibbonGroup>().Single( item => Avalonia.Automation.AutomationProperties.GetName( item ) == caption );
-        if ( group.Child is Button { Flyout: Flyout menu } trigger )
+        if ( group.Child is not Button { Flyout: Flyout menu } trigger )
         {
-            menu.ShowAt( trigger );
-            Dispatcher.UIThread.RunJobs();
-            return ( Control ) menu.Content!;
+            return group.Child!;
         }
-        return group.Child!;
+
+        menu.ShowAt( trigger );
+        Dispatcher.UIThread.RunJobs();
+        return ( Control ) menu.Content!;
     }
 
     /// <summary>The card of one named style in the Styles tab gallery strip.</summary>
@@ -420,6 +421,6 @@ internal sealed partial class GuiSuite
     private static ( StackPanel Row, Button[] Buttons ) ShellActions( Window dialog )
     {
         var actions = dialog.GetVisualDescendants().OfType<StackPanel>().Single( panel => panel.Classes.Contains( "studio-dialog-shell-actions" ) );
-        return ( actions, actions.Children.OfType<Button>().ToArray() );
+        return ( actions, [ .. actions.Children.OfType<Button>() ] );
     }
 }

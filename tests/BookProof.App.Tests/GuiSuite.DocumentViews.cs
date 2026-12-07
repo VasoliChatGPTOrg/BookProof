@@ -56,7 +56,7 @@ internal sealed partial class GuiSuite
 
             Control Build( SourceBuffer buffer )
             {
-                var editor = new AvaloniaEdit.TextEditor()
+                var editor = new AvaloniaEdit.TextEditor
                 {
                     Text = buffer.Draft
                 };
@@ -182,7 +182,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var themeHost = new Border();
-            var editor = new AvaloniaEdit.TextEditor()
+            var editor = new AvaloniaEdit.TextEditor
             {
                 Text = "<root>\n  <section>\n    <p>Text</p>\n  </section>\n</root>"
             };

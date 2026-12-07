@@ -329,7 +329,7 @@ internal sealed partial class GuiSuite
             studio.ActivateBookSource( BookSide.Original, "book.xhtml" );
             RunFind( studio, "title", 0 );
             Execute( studio, "find-next", "replace" );
-            Check( studio.GlobalStatus.Text!.Contains( "only for editable revision" ) && !studio.OwnedWindows.Any( w => w.Name == "StudioReplacementPreview" ) );
+            Check( studio.GlobalStatus.Text!.Contains( "only for editable revision" ) && studio.OwnedWindows.All( w => w.Name != "StudioReplacementPreview" ) );
             studio.CloseTestSession();
         } );
 
@@ -370,7 +370,7 @@ internal sealed partial class GuiSuite
             RunFind( studio, "Target (inline)", 0 );
             Find<TextBox>( studio, "StudioReplace" ).Text = "$1";
             Execute( studio, "replace-all" );
-            Check( studio.GlobalStatus.Text!.Contains( "substitutions are not supported" ) && buffer.Draft == source && !studio.OwnedWindows.Any( w => w.Name == "StudioReplacementPreview" ) );
+            Check( studio.GlobalStatus.Text!.Contains( "substitutions are not supported" ) && buffer.Draft == source && studio.OwnedWindows.All( w => w.Name != "StudioReplacementPreview" ) );
             Find<MenuItem>( studio, "StudioFindRegex" ).IsChecked = false;
             studio.Session.UpdateDraft( buffer, source.Replace( "Target ", "EndFile" ).Replace( "<span hidden='hidden'>Hidden</span><em id='inline'>inline</em> &amp; text", "" ) );
             var second = studio.Session.Open( BookSide.Revision, "second.xhtml" );

@@ -95,7 +95,7 @@ internal sealed partial class GuiSuite
             var key = Find<TextBox>( dialog, "ZoteroWebKey" );
             var connect = Find<Button>( dialog, "ZoteroWebConnect" );
             var status = Find<TextBlock>( dialog, "ZoteroWebStatus" );
-            Check( key.PasswordChar != default && connect is { IsEnabled: false, IsDefault: true } && Find<TextBlock>( dialog, "ZoteroWebStorage" ).Text == UiText.ZoteroWebSessionOnlyNote
+            Check( key.PasswordChar != '\0' && connect is { IsEnabled: false, IsDefault: true } && Find<TextBlock>( dialog, "ZoteroWebStorage" ).Text == UiText.ZoteroWebSessionOnlyNote
                    && AutomationProperties.GetName( key ) == UiText.ZoteroWebKeyLabel && ShellActions( dialog ).Buttons.Last() == connect && ShellActions( dialog ).Buttons.First().IsCancel,
                 "The key field, its storage note or the dialog's keyboard actions are wrong" );
             key.Text = "not a key!";

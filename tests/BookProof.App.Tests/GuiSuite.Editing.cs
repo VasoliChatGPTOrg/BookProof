@@ -241,10 +241,10 @@ internal sealed partial class GuiSuite
             } );
             Execute( studio, "pdf-reference-region" );
             Check( image.Region is null && studio.Session.Project.PdfRegions.Count == 0 );
-            studio.DialogAnswers.PdfRegion = current => Task.FromResult<PdfReferenceRegion?>( current );
+            studio.DialogAnswers.PdfRegion = Task.FromResult<PdfReferenceRegion?>;
             Execute( studio, "pdf-reference-region" );
             Check( image.Region is not null );
-            Pump( studio.LoadLivePdfAsync( bytes.ToArray(), "replacement.pdf" ) );
+            Pump( studio.LoadLivePdfAsync( [ .. bytes ], "replacement.pdf" ) );
             Check( studio.Session.Project.PdfRegions.Count == 0 && bytes.SequenceEqual( studio.Session.Project.PdfContent ) );
         } );
 
@@ -290,7 +290,7 @@ internal sealed partial class GuiSuite
             Pump( studio.SaveProjectToAsync( path ) );
             Pump( studio.LoadProjectLiveAsync( path ) );
             Check( studio.CurrentPdfVerification() == proof && Find<TextBlock>( studio, "StudioSelectedChangeDetails" ).Text!.Contains( "Manually verified" ) );
-            Pump( studio.LoadLivePdfAsync( pdf.ToArray(), "replacement.pdf" ) );
+            Pump( studio.LoadLivePdfAsync( [ .. pdf ], "replacement.pdf" ) );
             Check( studio.Session.Project.PdfVerifications.Count == 0 && studio.CurrentPdfVerification() is null && pdf.SequenceEqual( studio.Session.Project.PdfContent ) && reviewed.SequenceEqual( studio.Session.Project.Reviewed ) );
         } );
 
@@ -377,8 +377,10 @@ internal sealed partial class GuiSuite
             var other = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             studio.Session.UpdateDraft( other, other.Draft + "<!-- unrelated -->" );
             var preserved = other.Draft;
-            var dialog = new SourceCleanupDialog( source );
-            dialog.Width = 680;
+            var dialog = new SourceCleanupDialog( source )
+            {
+                Width = 680
+            };
             dialog.Show( studio );
             dialog.UpdateLayout();
             var boxes = dialog.GetVisualDescendants().OfType<TextBox>().Where( b => b.IsReadOnly ).ToArray();
@@ -636,7 +638,12 @@ internal sealed partial class GuiSuite
                 var theme = tokens.RootElement.GetProperty( key );
                 foreach ( var ( role, path ) in paths )
                 {
-                    var token = role == "normal" ? "foreground" : role == "selected" ? "accent" : role;
+                    var token = role switch
+                    {
+                        "normal" => "foreground",
+                        "selected" => "accent",
+                        _ => role
+                    };
                     Check( ( ( Avalonia.Media.ISolidColorBrush ) path.Stroke! ).Color == Avalonia.Media.Color.Parse( theme.GetProperty( token ).GetString()! ),
                         key + " " + role );
                 }

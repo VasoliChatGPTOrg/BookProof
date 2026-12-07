@@ -35,11 +35,13 @@ internal sealed partial class GuiSuite
         var comparison = ComparisonEngine.Compare( studio.Session.Project.Before!, studio.Session.Project.After!, new() );
         var length = Math.Max( 1, comparison.Before.Text.Length );
         var positions = comparison.Changes.ToDictionary( change => change.Fingerprint, change => change.BeforeStart / ( double ) length );
-        return Find<ListBox>( studio, "StudioChanges" ).Items
-            .OfType<TextChange>()
-            .Where( change => positions.ContainsKey( change.Fingerprint ) )
-            .Select( change => ( change, positions[ change.Fingerprint ] ) )
-            .ToArray();
+        return
+        [
+            .. Find<ListBox>( studio, "StudioChanges" ).Items
+                .OfType<TextChange>()
+                .Where( change => positions.ContainsKey( change.Fingerprint ) )
+                .Select( change => ( change, positions[ change.Fingerprint ] ) )
+        ];
     }
 
     /// <summary>Marks the changes nearest to each review share Reviewed, verifies each on the shown scan page and returns their fingerprints.</summary>
