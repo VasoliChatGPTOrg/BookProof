@@ -249,11 +249,11 @@ internal sealed partial class GuiSuite
             var studio = OpenRevision( Sample( "revision.epub" ) );
             ResizeStudio( studio, 980 );
             Check( !studio.LeftHost.IsVisible && !studio.InspectorHost.IsVisible );
-            ClickCommandButton( studio, "toggle-panel:book" );
+            ClickCommandButton( studio, "toggle-panel:book", StudioRibbonTab.View );
             Check( studio.LeftHost.IsVisible && studio.State.NavigatorPinned && Find<TabControl>( studio, "StudioNavigator" ).SelectedIndex == 1 );
             var path = Path.Combine( TempDirectory, "responsive-panels.bookproof" );
             Pump( studio.SaveProjectToAsync( path ) );
-            ClickCommandButton( studio, "toggle-panel:inspector" );
+            ClickCommandButton( studio, "toggle-panel:inspector", StudioRibbonTab.View );
             Check( studio.InspectorHost.IsVisible && studio.State.InspectorPinned );
             studio.Commands[ "auto-panels" ].OfType<MenuItem>().First().RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
             Dispatcher.UIThread.RunJobs();

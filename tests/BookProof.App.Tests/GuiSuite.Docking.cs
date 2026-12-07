@@ -47,7 +47,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "toggle-panel:validation" );
             Check( dock.IsHidden( "validation" ) && !Marked( "validation" ), "The toggle did not hide the floating panel" );
             return;
-            Button Toggle( string pane ) => studio.Commands[ "toggle-panel:" + pane ].OfType<Button>().Single();
+            Button Toggle( string pane ) => CommandControls<Button>( studio, "toggle-panel:" + pane, StudioRibbonTab.View ).Single();
             bool Marked( string pane ) => Toggle( pane ).Classes.Contains( "studio-panel-shown" );
         } );
         Test( "Inspector content renders in the single pane dock before and after redocking",

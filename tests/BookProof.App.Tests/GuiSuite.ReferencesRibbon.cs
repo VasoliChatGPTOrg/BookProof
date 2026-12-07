@@ -333,7 +333,7 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
         return;
 
-        Avalonia.Controls.Primitives.ToggleButton Option( string id ) => studio.Commands[ id ].OfType<Avalonia.Controls.Primitives.ToggleButton>().Single( option => option.Classes.Contains( "studio-ribbon-check" ) );
+        Avalonia.Controls.Primitives.ToggleButton Option( string id ) => CommandControls<Avalonia.Controls.Primitives.ToggleButton>( studio, id, StudioRibbonTab.View ).Single( option => option.Classes.Contains( "studio-ribbon-check" ) );
 
         // The appearance choices read like drop-down lists: their label and the value in use.
         string Shown( string label ) => studio.Ribbon.GetVisualDescendants().OfType<Button>()

@@ -245,10 +245,23 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>Clicks the single button of a command, as a pointer would, and runs the work it queues.</summary>
-    private static void ClickCommandButton( StudioWindow studio, string id )
+    private static void ClickCommandButton( StudioWindow studio, string id, StudioRibbonTab? ribbon = null )
     {
-        studio.Commands[ id ].OfType<Button>().Single().RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        CommandControls<Button>( studio, id, ribbon ).Single().RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
         Dispatcher.UIThread.RunJobs();
+    }
+
+    // Issue #441 (Reading and Annotations ribbons, 199af93d) places panel toggles and display options on the Reading
+    // ribbon as well, so a command can own one control per ribbon. Tests written for one ribbon's control name that
+    // ribbon here; without a ribbon every control of the command is returned, as before.
+    private static IEnumerable<T> CommandControls<T>( StudioWindow studio, string id, StudioRibbonTab? ribbon = null )
+        where T : Control
+    {
+        var controls = studio.Commands[ id ].OfType<T>();
+        if ( ribbon is not { } kind )
+            return controls;
+        var tab = RibbonTab( studio, kind );
+        return controls.Where( control => control.GetLogicalAncestors().Contains( tab ) );
     }
 
     /// <summary>Second chapters in locked synchronization with the Revision Code editor that leads them.</summary>
