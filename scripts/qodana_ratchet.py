@@ -2,10 +2,12 @@
 """Hold the Qodana problem count to a baseline that only falls, by a required step on every counted run.
 
 The baseline is the count the last passing run recorded (the QODANA_BASELINE repository variable). A counted run
-(a push to main or a manual run) passes only when its count is at most the baseline minus the step, or zero once
-fewer problems than one step remain; its count then becomes the next baseline, so a larger fall still leaves the
-next run owing a full step. A pull request does not move the baseline and passes when it does not exceed it.
-The first run, with no baseline recorded, only records its count.
+(a push to main or a manual run) passes only when its count is at most the baseline minus the step; its count then
+becomes the next baseline, so a larger fall still leaves the next run owing a full step. The step never asks for
+fewer than TOLERATED problems: up to that many do not fail the build, but every one of them is reported as a
+problem that must be fixed (owner decision of 2026-12-07). A pull request does not move the baseline and passes
+when it exceeds neither the baseline nor the tolerance. The first run, with no baseline recorded, only records its
+count.
 
     python3 scripts/qodana_ratchet.py --sarif qodana.sarif.json --baseline "$QODANA_BASELINE" --event push
 """
@@ -15,6 +17,8 @@ import os
 from pathlib import Path
 
 REQUIRED_STEP = 100
+# Problems that do not fail the build yet must still be fixed: each run reports them as owed work.
+TOLERATED = 10
 OBSERVING_EVENTS = ('pull_request',)
 
 
@@ -33,21 +37,27 @@ def parse_baseline(text):
     return int(text)
 
 
-def judge(count, baseline, event, step=REQUIRED_STEP):
+def judge(count, baseline, event, step=REQUIRED_STEP, tolerated=TOLERATED):
     """Return (passed, next baseline or None when it stays, explanation)."""
+    owed = f' {count} tolerated problems must still be fixed.' if 0 < count <= tolerated else ''
     if baseline is None:
         if event in OBSERVING_EVENTS:
-            return True, None, f'{count} problems; no baseline is recorded yet and a pull request does not record one.'
-        return True, count, f'{count} problems recorded as the first baseline.'
+            return True, None, f'{count} problems; no baseline is recorded yet and a pull request does not record one.{owed}'
+        return True, count, f'{count} problems recorded as the first baseline.{owed}'
     if event in OBSERVING_EVENTS:
-        passed = count <= baseline
-        return passed, None, f'{count} problems against the baseline {baseline}; a pull request may not exceed it.'
-    allowed = max(0, baseline - step)
+        passed = count <= max(baseline, tolerated)
+        return passed, None, f'{count} problems against the baseline {baseline}; a pull request may not exceed it.{owed}'
+    allowed = max(tolerated, baseline - step)
     if count > allowed:
         return False, None, (f'{count} problems; the baseline {baseline} requires at most {allowed} '
-                             f'(a fall of at least {min(step, baseline)}).')
-    return True, count, f'{count} problems, down from {baseline}; the next run must reach {max(0, count - step)}.'
+                             f'(a fall of at least {baseline - allowed}).')
+    recorded = count if count <= baseline else None
+    return True, recorded, f'{count} problems, down from {baseline}; the next run must reach {max(tolerated, count - step)}.{owed}'
 
+
+def owes_fixes(count, tolerated=TOLERATED):
+    """Tolerated problems pass the build but remain required work."""
+    return 0 < count <= tolerated
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -59,6 +69,8 @@ def main():
     count = problem_count(json.loads(args.sarif.read_text(encoding='utf-8')))
     passed, recorded, explanation = judge(count, parse_baseline(args.baseline), args.event)
     print(('Qodana baseline: ' if passed else '::error::Qodana baseline: ') + explanation)
+    if passed and owes_fixes(count):
+        print(f'::warning::Qodana: {count} tolerated problems remain; they do not fail the build but must be fixed.')
 
     if output := os.environ.get('GITHUB_OUTPUT'):
         with open(output, 'a', encoding='utf-8') as file:

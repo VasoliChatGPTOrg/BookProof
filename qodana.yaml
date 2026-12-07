@@ -8,8 +8,11 @@ dotnet:
   solution: BookProof.slnx
   configuration: Release
 
-# The linter image does not carry the SDK that global.json pins.
-bootstrap: curl -fsSL https://dot.net/v1/dotnet-install.sh | bash -s -- --jsonfile /data/project/global.json -i /usr/share/dotnet
+# The linter image does not carry the SDK that global.json pins. Qodana does not build the solution, so the
+# source generators (localization accessors and styled properties) are built first so that the analysis sees the
+# generated members. Build 794 reported 103 compiler errors in its sanity check, 24 missing styled property fields
+# and 12 redundant partial modifiers, which matches absent generator output; unconfirmed until the next run.
+bootstrap: curl -fsSL https://dot.net/v1/dotnet-install.sh | bash -s -- --jsonfile /data/project/global.json -i /usr/share/dotnet && /usr/share/dotnet/dotnet build /data/project/src/BookProof.Generators/BookProof.Generators.csproj -c Release
 
 profile:
   name: qodana.recommended

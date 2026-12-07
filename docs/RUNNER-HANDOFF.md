@@ -50,12 +50,19 @@ at HINT level; what is not wanted is configured off with a reason, not left to h
   push) failed the three ribbon-ambiguity GUI tests fixed in `88b244b6`. No run
   has tested `0028dafb` yet.
 - **Qodana.** `scripts/qodana_ratchet.py` requires a fall of 100 problems per
-  counted run from the `QODANA_BASELINE` variable (1128 after build 793). Build
-  794 (`199af93d`, before the area passes) counted 1138 and failed it; main
-  removes about a thousand of the same findings, unverified by Qodana. Once
-  fewer than 100 problems remain, the script requires zero on the next counted
-  run, so every later run fails until Qodana reports none; the owner decides
-  whether that policy stays.
+  counted run from the `QODANA_BASELINE` variable (1128 after build 793; build
+  794 on `199af93d` counted 1138 and failed). Owner decision 2026-12-07: the goal
+  is zero; up to 10 problems pass the build but are printed as a warning and
+  remain mandatory to fix. `qodana.yaml` now builds the source generators in
+  its bootstrap, since 794's sanity check (103 compiler errors) and its missing
+  styled property fields (24) and redundant partial modifiers (12) suggest it ran
+  without generator output; unconfirmed. Findings only Qodana reports: XML/HTML
+  highlighting (8), unknown attribute (2), missing `lang` (1), taint rules
+  CommandInjection (6, likely the crash probe in `CrashReportChecks.cs`) and
+  XPathInjection (4, user-authored structure XPath by design), a protected
+  member in a sealed class, two nullable warnings and four Roslyn CA rules. The
+  SARIF artifact cannot be downloaded here; the Qodana Cloud report link is in
+  the job log.
 - **Next.** Start a CI run on main; if InspectCode reports findings, fix them from
   the log and lower the baseline to the measured count. Then continue the open
   TD issues in #611. All work is on main; the area branches were local only.
