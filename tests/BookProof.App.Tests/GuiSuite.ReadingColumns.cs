@@ -1,0 +1,83 @@
+using Avalonia.VisualTree;
+
+namespace Vipl.BookProof.App.Tests;
+
+internal sealed partial class GuiSuite
+{
+    // Issue #434 (responsive reading columns with automatic or manual count; preserve the semantic anchor across resize; no
+    // clipping; no source mutation): the continuous flow sets the blocks in columns that read column by column within a band of
+    // the viewport's height, the count follows the pane's width, and a resize brings the block read at the top back there.
+    private void ReadingColumnsFlow() => Test( "Reading columns follow the pane width automatically or by count, read column by column without overlap or clipping, keep the block at the top across a resize and leave the book unchanged",
+        () =>
+    {
+        var paragraphs = string.Concat( Enumerable.Range( 1, 60 ).Select( number => $"<p>Paragraph {number}: the reader follows this sentence across the columns of the page, line after line.</p>" ) );
+        var studio = OpenRevisionSource( $"<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Columns</title></head><body>{paragraphs}</body></html>" );
+        var revision = Snapshot( studio.Session.Project.After! );
+        Execute( studio, "view-design", "workspace-reading" );
+        ResizeStudio( studio, 1440 );
+        Find<ComboBox>( studio, "ReadingColumnsField" ).SelectedIndex = 0;
+        Settle();
+        Check( studio.State.Flow == DocumentFlow.Continuous, "Choosing columns did not show the continuous flow" );
+        Check( Columns().Length >= 2, $"Automatic columns did not use the {Flow().Bounds.Width} DIP pane: {Columns().Length}" );
+        CheckColumnLayout();
+        SaveCapture( studio, "reading-columns-wide.png" );
+
+        // A fixed count yields to a narrow pane, and a resize keeps the block that was read at the top of the viewport.
+        Find<ComboBox>( studio, "ReadingColumnsField" ).SelectedIndex = 3;
+        Settle();
+        var scroll = studio.Views[ BookSide.Revision ].DesignScroll!;
+        // The anchor opens a column band, so it is the first block in reading order at the top of the viewport.
+        var left = Columns().Min();
+        var anchor = Blocks().Skip( 20 ).First( block => Math.Round( Placed( block ).Left ) == left );
+        scroll.Offset = scroll.Offset.WithY( Placed( anchor ).Top );
+        Settle();
+        Check( Math.Abs( scroll.Offset.Y - Placed( anchor ).Top ) < 1, "The test could not place the anchor block at the top" );
+        ResizeStudio( studio, 640 );
+        Settle();
+        Check( Columns().Length < 3 && Math.Abs( scroll.Offset.Y - Placed( anchor ).Top ) < 1,
+            $"A narrow pane kept three columns or lost the reader's place: {Columns().Length} columns, offset {scroll.Offset.Y}, anchor at {Placed( anchor ).Top}" );
+        CheckColumnLayout();
+        SaveCapture( studio, "reading-columns-narrow.png" );
+
+        // One column restores the ordinary flow; the book never changed.
+        Find<ComboBox>( studio, "ReadingColumnsField" ).SelectedIndex = 1;
+        Settle();
+        Check( Columns().Length == 1 && Preserved( studio.Session.Project.After!, revision ), "One column did not restore the flow, or the book changed" );
+        studio.CloseTestSession();
+        return;
+
+        void Settle()
+        {
+            for ( var pass = 0; pass < 3; pass ++ )
+            {
+                studio.UpdateLayout();
+                Dispatcher.UIThread.RunJobs();
+            }
+        }
+
+        DocumentFlowPanel Flow() => ( DocumentFlowPanel ) studio.Views[ BookSide.Revision ].DesignScroll!.Content!;
+
+        List<Control> Blocks() => [ .. studio.Views[ BookSide.Revision ].DesignBlocks
+            .Where( entry => entry.Value.GetVisualAncestors().Contains( Flow() ) )
+            .OrderBy( entry => entry.Key.Index )
+            .Select( entry => entry.Value ) ];
+
+        Rect Placed( Control block ) => new( block.TranslatePoint( default, Flow() ) ?? default, block.Bounds.Size );
+
+        double[] Columns() => [ .. Blocks().Select( block => Math.Round( Placed( block ).Left ) ).Distinct() ];
+
+        void CheckColumnLayout()
+        {
+            var placed = Blocks().Select( Placed ).ToArray();
+            var width = Flow().Bounds.Width;
+            for ( var index = 0; index < placed.Length; index ++ )
+            {
+                var bounds = placed[ index ];
+                Check( bounds.Left >= 0 && bounds.Right <= width + .5, $"Block {index} is clipped: {bounds}" );
+                Check( placed.Skip( index + 1 ).All( other => !other.Intersects( bounds.Deflate( 1 ) ) ), $"Block {index} overlaps another" );
+                Check( index == 0 || bounds.Top > placed[ index - 1 ].Top || bounds.Left > placed[ index - 1 ].Left,
+                    $"Block {index} does not follow block {index - 1} in reading order" );
+            }
+        }
+    } );
+}

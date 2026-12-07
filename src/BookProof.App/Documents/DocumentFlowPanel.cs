@@ -1,3 +1,4 @@
+using Avalonia.Threading;
 using Avalonia.VisualTree;
 using System.Globalization;
 using Vipl.BookProof.App.Shell.Geometry;
@@ -109,6 +110,7 @@ public sealed partial class DocumentFlowPanel : Panel
 
     protected override Size MeasureOverride( Size availableSize )
     {
+        var anchor = ReadingAnchor();
         _papers.Clear();
         _sheetLabels.Clear();
         _positions.Clear();
@@ -120,9 +122,12 @@ public sealed partial class DocumentFlowPanel : Panel
         var footer = StudioLayout.Number( "Paper.FooterHeight", this );
         var paragraphGap = _paragraphGap = StudioLayout.Number( "Paper.ParagraphGap", this );
         var pageGap = StudioLayout.Number( "Paper.SheetGap", this );
+        // Columns widen a fitted paper up to one preferred text width per column; a fixed paper keeps its width and divides it.
+        var columned = Flow == DocumentFlow.Continuous && ComparisonAlignment is null && settings.Columns != 1;
+        var widest = columned && settings.FitToPane ? settings.Width * DocumentPresentation.MaximumColumns : settings.Width;
         var width = _sharedViewportWidth is { } shared
             ? Math.Min( settings.Width, Math.Max( 1, shared - spreadInset ) )
-            : settings.FitToPane ? Math.Min( settings.Width, Math.Max( minimumFitWidth, double.IsFinite( availableSize.Width ) ? availableSize.Width - spreadInset : settings.Width ) ) : settings.Width;
+            : settings.FitToPane ? Math.Min( widest, Math.Max( minimumFitWidth, double.IsFinite( availableSize.Width ) ? availableSize.Width - spreadInset : settings.Width ) ) : settings.Width;
         var notes = LeftNoteMargin + RightNoteMargin;
         var viewport = double.IsFinite( availableSize.Width ) ? Math.Max( width + spreadInset + notes, availableSize.Width ) : width + spreadInset + notes;
         var left = LeftNoteMargin + ( viewport - notes - width ) / 2;
@@ -137,6 +142,21 @@ public sealed partial class DocumentFlowPanel : Panel
         var start = outerInset;
         var cursor = start + insetTop;
         _sheetLabels.Add( null );
+        if ( columned && ReadingColumnsFor( settings.Columns, width - insetLeft - insetRight, cursor, outerInset * 2 + insetTop + insetBottom, pageHeight ) is { } columns )
+        {
+            foreach ( var child in Children.Skip( DecoratorCount ) )
+            {
+                child.Measure( new Size( columns.ColumnWidth, double.PositiveInfinity ) );
+                _positions.Add( columns.Place( child.DesiredSize.Height ) );
+            }
+
+            KeepReadingAnchor( anchor, ( columns.Count, columns.ColumnWidth ) );
+
+            var columnsHeight = Math.Max( StudioLayout.Number( "Paper.MinimumContinuousHeight", this ), columns.Bottom - start + insetBottom );
+            _papers.Add( new Rect( left, start, width, columnsHeight ) );
+            return new Size( viewport, start + columnsHeight + outerInset );
+        }
+
         foreach ( var child in Children.Skip( DecoratorCount ) )
         {
             child.Measure( new Size( width - insetLeft - insetRight, double.PositiveInfinity ) );
@@ -158,6 +178,12 @@ public sealed partial class DocumentFlowPanel : Panel
             _positions.Add( new Rect( _columnLeft, cursor, width - insetLeft - insetRight, h ) );
             cursor += h + paragraphGap;
         }
+        if ( columned )
+        {
+            // A pane too narrow for two columns still reflows the reading columns, so the reader's place is kept as well.
+            KeepReadingAnchor( anchor, ( 1, width - insetLeft - insetRight ) );
+        }
+
         var lastHeight = Flow == DocumentFlow.Pages ? SheetHeight( start, cursor ) : Math.Max( StudioLayout.Number( "Paper.MinimumContinuousHeight", this ), cursor - start + insetBottom );
         _papers.Add( new Rect( left, start, width, lastHeight ) );
         var alignmentHeight = ComparisonAlignment?.Apply( _positions, _papers ) ?? 0;
@@ -165,6 +191,91 @@ public sealed partial class DocumentFlowPanel : Panel
 
         // A printed page holds all of its content, however tall, and is never shorter than the presentation's sheet.
         double SheetHeight( double top, double end ) => Math.Max( pageHeight, end - top + insetBottom + footer );
+    }
+
+    /// <summary>
+    /// The reading columns of a continuous flow, or none when the text width holds only one. A band is as tall as the reading
+    /// viewport less the paper's insets, so a full band reads without scrolling; before the viewport is known it is one sheet.
+    /// </summary>
+    private ReadingColumns? ReadingColumnsFor( int requested, double textWidth, double top, double insets, double sheetHeight )
+    {
+        var gap = StudioLayout.Number( "Paper.ColumnGap", this );
+        var count = ReadingColumns.CountFor( requested, textWidth, gap, DocumentPresentation.MinimumDimension, StudioLayout.Number( "Paper.AutomaticColumnWidth", this ) );
+        if ( count == 1 )
+            return null;
+        var viewport = _readingViewport?.Viewport.Height ?? 0;
+        var band = viewport > insets ? viewport - insets : sheetHeight;
+        return ReadingColumns.Start( count, _columnLeft, textWidth, gap, top, band, _paragraphGap );
+    }
+
+    private ScrollViewer? _readingViewport;
+
+    /// <summary>The column count and width of the last column layout; a different one moves the reading text.</summary>
+    private ( int Count, double Width )? _columnLayout;
+
+    private ( int Index, double Fraction )? _pendingAnchor;
+
+    /// <summary>
+    /// The first flow item in reading order that shows at the top of the viewport, and how far into it the viewport starts.
+    /// In columns a later column's block can stand higher than an earlier one's, so reading order decides, not height.
+    /// </summary>
+    private ( int Index, double Fraction )? ReadingAnchor()
+    {
+        if ( _readingViewport is not { } scroll || _positions.Count == 0 )
+            return null;
+        var top = scroll.Offset.Y;
+        var bottom = top + scroll.Viewport.Height;
+        var index = _positions.FindIndex( position => position.Bottom > top && position.Top < bottom );
+        return index < 0 ? null : ( index, Math.Clamp( ( top - _positions[ index ].Top ) / Math.Max( 1, _positions[ index ].Height ), 0, 1 ) );
+    }
+
+    /// <summary>
+    /// When a new width changes the columns, the block that was read at the top of the viewport is brought back there, so a
+    /// resize keeps the reader's place rather than the scroll distance.
+    /// </summary>
+    private void KeepReadingAnchor( ( int Index, double Fraction )? anchor, ( int Count, double Width ) layout )
+    {
+        // A resize can lay the columns out several times before the anchor is restored; the first anchor is the reader's.
+        if ( _pendingAnchor is null && _columnLayout is { } previous && ( previous.Count != layout.Count || !LayoutValue.Unchanged( previous.Width, layout.Width ) )
+            && anchor is { } kept && kept.Index < _positions.Count )
+        {
+            _pendingAnchor = kept;
+        }
+
+        _columnLayout = layout;
+    }
+
+    private void RestoreReadingAnchor()
+    {
+        if ( _pendingAnchor is not { } anchor || _readingViewport is not { } scroll || anchor.Index >= _positions.Count )
+            return;
+        _pendingAnchor = null;
+        var position = _positions[ anchor.Index ];
+        scroll.Offset = scroll.Offset.WithY( Math.Max( 0, position.Top + anchor.Fraction * position.Height ) );
+    }
+
+    protected override void OnAttachedToVisualTree( VisualTreeAttachmentEventArgs e )
+    {
+        base.OnAttachedToVisualTree( e );
+        _readingViewport = this.FindAncestorOfType<ScrollViewer>();
+        _readingViewport?.PropertyChanged += OnReadingViewportChanged;
+    }
+
+    protected override void OnDetachedFromVisualTree( VisualTreeAttachmentEventArgs e )
+    {
+        _readingViewport?.PropertyChanged -= OnReadingViewportChanged;
+        _readingViewport = null;
+        base.OnDetachedFromVisualTree( e );
+    }
+
+    /// <summary>Column bands follow the viewport's height, so a taller or shorter window lays the columns out again.</summary>
+    private void OnReadingViewportChanged( object? sender, AvaloniaPropertyChangedEventArgs change )
+    {
+        if ( change.Property == ScrollViewer.ViewportProperty && change.GetOldValue<Size>().Height is var old && !LayoutValue.Unchanged( old, change.GetNewValue<Size>().Height )
+            && Flow == DocumentFlow.Continuous && Presentation.Columns != 1 )
+        {
+            InvalidateMeasure();
+        }
     }
 
     /// <summary>The flow items that hold a printed page marker, with the first one's label; only the Pages flow starts a sheet at them.</summary>
@@ -192,6 +303,11 @@ public sealed partial class DocumentFlowPanel : Panel
         _boundaries.InvalidateVisual();
 
         _backdrop.InvalidateVisual();
+        if ( _pendingAnchor is not null )
+        {
+            Dispatcher.UIThread.Post( RestoreReadingAnchor, DispatcherPriority.Loaded );
+        }
+
         return finalSize;
     }
 

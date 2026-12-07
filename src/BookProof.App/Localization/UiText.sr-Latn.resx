@@ -11068,4 +11068,16 @@ Predlog: {4}</value>
   <data name="RibbonTextMarks" xml:space="preserve">
     <value>Oznake teksta</value>
   </data>
+  <data name="ReadingColumns" xml:space="preserve">
+    <value>Kolone</value>
+  </data>
+  <data name="ReadingColumnsAutomatic" xml:space="preserve">
+    <value>Automatske kolone</value>
+  </data>
+  <data name="ReadingColumnsCount" xml:space="preserve">
+    <value>Kolona: {0}</value>
+  </data>
+  <data name="ReadingOneColumn" xml:space="preserve">
+    <value>Jedna kolona</value>
+  </data>
 </root>

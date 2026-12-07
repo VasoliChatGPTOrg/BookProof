@@ -68,7 +68,7 @@ public sealed partial class StudioWindow
                 {
                     Width = value
                 } ),
-                IconCommand( "reading-fit-width", UiText.FitWidth, "fit-width" ) ) ),
+                Row( ReadingColumnsField(), IconCommand( "reading-fit-width", UiText.FitWidth, "fit-width" ) ) ) ),
         Group( UiText.RibbonSourcePages,
             3,
             Column( RibbonCheck( "toggle-page-markers", UiText.RibbonPageMarkers ),
@@ -152,6 +152,34 @@ public sealed partial class StudioWindow
         var field = Row( Glyph( icon ), number );
         field.Classes.Add( "studio-print-field" );
         return field;
+    }
+
+    /// <summary>The text columns of the continuous reading flow: automatic, or one to four (#434).</summary>
+    private Control ReadingColumnsField()
+    {
+        ViewChoice<int>[] columns =
+        [
+            new( DocumentPresentation.AutomaticColumns, UiText.ReadingColumnsAutomatic ),
+            .. Enumerable.Range( 1, DocumentPresentation.MaximumColumns ).Select( count => new ViewChoice<int>( count, count == 1 ? UiText.ReadingOneColumn : UiText.Format( UiText.ReadingColumnsCount, count ) ) )
+        ];
+        return ReadingChoiceField( "ReadingColumnsField",
+            UiText.ReadingColumns,
+            "print-columns",
+            columns,
+            () => _runtime.Reading.Current.Columns ?? 1,
+            count =>
+            {
+                // Columns belong to the continuous flow; printed sheets keep one column.
+                if ( count != 1 )
+                {
+                    State.Flow = DocumentFlow.Continuous;
+                }
+
+                _ = ChooseReadingAsync( _runtime.Reading.Current with
+                {
+                    Columns = count == 1 ? null : count
+                } );
+            } );
     }
 
     private Control ReadingFontField()

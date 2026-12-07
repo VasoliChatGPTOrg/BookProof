@@ -11068,4 +11068,16 @@ Suggestion: {4}</value>
   <data name="RibbonTextMarks" xml:space="preserve">
     <value>Text marks</value>
   </data>
+  <data name="ReadingColumns" xml:space="preserve">
+    <value>Columns</value>
+  </data>
+  <data name="ReadingColumnsAutomatic" xml:space="preserve">
+    <value>Automatic columns</value>
+  </data>
+  <data name="ReadingColumnsCount" xml:space="preserve">
+    <value>{0} columns</value>
+  </data>
+  <data name="ReadingOneColumn" xml:space="preserve">
+    <value>One column</value>
+  </data>
 </root>
