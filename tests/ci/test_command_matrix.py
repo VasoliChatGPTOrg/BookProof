@@ -23,6 +23,10 @@ SPEC.loader.exec_module(command_matrix)
 # a new command needs a test that names it, and a newly tested command lowers the limit.
 UNTESTED_LIMIT = 0
 
+# Commands that no coverage document describes: 51 when #604 audited them, none since its table of commands outside the
+# workspace tables names each with its handler and test. The limit may only be lowered.
+UNDESCRIBED_LIMIT = 0
+
 
 class CommandMatrixTests(unittest.TestCase):
     @classmethod
@@ -43,6 +47,11 @@ class CommandMatrixTests(unittest.TestCase):
         # #471 "screenshot fixtures and tests": a command added to the catalog comes with a test that names it.
         untested = [row['id'] for row in self.rows if not row['tests']]
         self.assertLessEqual(len(untested), UNTESTED_LIMIT, 'Commands named by no test: ' + ', '.join(untested))
+
+    def test_commands_described_by_no_coverage_document_do_not_grow(self):
+        # #604 "update coverage docs with concrete test identifiers": a new command is described where it is placed.
+        undescribed = [row['id'] for row in self.rows if not row['coverage']]
+        self.assertLessEqual(len(undescribed), UNDESCRIBED_LIMIT, 'Commands described by no coverage document: ' + ', '.join(undescribed))
 
     def test_the_rendered_matrix_lists_every_command_once(self):
         text = command_matrix.render()

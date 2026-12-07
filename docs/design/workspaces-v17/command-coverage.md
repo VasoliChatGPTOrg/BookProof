@@ -468,3 +468,63 @@ and ciceros. `PrintPageSizes` resolves the trim (profile, then the book's CSS, t
 device-sized document) and the sheet, which never follows a device. The
 mockup's `meta_*` keys are `metaTitle`, `metaAuthorSort` and so on. Regression: `CoreSuite.PrintProfiles`,
 `CoreSuite.PrintPrecedence`, `CoreSuite.PaperCatalog`, `GuiSuite.PrintSettings` and `GuiSuite.PrintProfileFindings`.
+
+## Commands outside the workspace tables
+
+Commands of the shared registry that the V17 tables above do not place ([#604](https://github.com/VasoliChatGPTOrg/BookProof/issues/604)).
+Each row names the handler and the GUI test that runs the command by its identifier and checks its effect; the
+[command matrix](command-matrix.md) lists every test file that names it.
+
+| Category | Stable ID | Handler | Test |
+| --- | --- | --- | --- |
+| Edit | `insert-nbsp` | `StudioWindow.Typography.cs` | `GuiSuite.Typography.cs`: “Typography protects Original invalid drafts and newer source while keeping cancellation free of history” |
+| Edit | `insert-soft-hyphen` | `StudioWindow.Typography.cs` | `GuiSuite.Typography.cs`: “Typography protects Original invalid drafts and newer source while keeping cancellation free of history” |
+| Edit | `history` | `StudioWindow.History.cs` | `GuiSuite.SkinMetrics.cs`: “Source, insertion and preview dialogs share the dialog shell with right-aligned actions around scrolling fields or a preview”; checks the History dialog's shell; its undo and redo steps are TransactionalHistory's |
+| Source | `source-toggle-fold` | `StudioWindow.SourceEditing.cs` | `GuiSuite.LanguageAndSource.cs`: “Source layout folding wrapping indentation and matching stay view-local and reveal targets without applying drafts” |
+| Source | `source-collapse-folds` | `StudioWindow.SourceEditing.cs` | `GuiSuite.LanguageAndSource.cs`: “Source layout folding wrapping indentation and matching stay view-local and reveal targets without applying drafts” |
+| Source | `source-expand-folds` | `StudioWindow.SourceEditing.cs` | `GuiSuite.LanguageAndSource.cs`: “Source layout folding wrapping indentation and matching stay view-local and reveal targets without applying drafts” |
+| Source | `source-match-bracket` | `StudioWindow.SourceEditing.cs` | `GuiSuite.LanguageAndSource.cs`: “Code context menu orders history, copy, navigation, folding and transforms and runs commands on the activated surface” |
+| Source | `source-match-tag` | `StudioWindow.SourceEditing.cs` | `GuiSuite.LanguageAndSource.cs`: “Source navigation keyboard line dialog tag pairing and raw Find retain exact drafts and reject stale carets” |
+| Source | `source-open-reference` | `StudioWindow.SourceEditing.cs` | `GuiSuite.InertPreview.cs`: “Design, Split and Entire EPUB previews keep frames, media, srcset, SVG, refresh, base, handler and executable-URL content inert and local, and validation reports it” |
+| Source | `source-replace` | `StudioWindow.SourceEditing.cs` | `GuiSuite.LanguageAndSource.cs`: “Source layout CSS folds and keyboard bracket navigation retain editable resource preferences”; checks its availability with and without a valid draft; the replacement itself is in the Find tests |
+| Documents | `previous-document-tab` | `StudioWindow.WorkspaceLayout.cs` | `GuiSuite.DocumentTabCommands.cs`: “Document tab commands select adjacent tabs with wrap-around, reorder and close the active tab and explain why one tab cannot switch” |
+| Documents | `next-document-tab` | `StudioWindow.WorkspaceLayout.cs` | `GuiSuite.DocumentTabCommands.cs`: “Document tab commands select adjacent tabs with wrap-around, reorder and close the active tab and explain why one tab cannot switch” |
+| Documents | `move-tab-left` | `StudioWindow.WorkspaceLayout.cs` | `GuiSuite.DocumentTabCommands.cs`: “Document tab commands select adjacent tabs with wrap-around, reorder and close the active tab and explain why one tab cannot switch” |
+| Documents | `move-tab-right` | `StudioWindow.WorkspaceLayout.cs` | `GuiSuite.DocumentTabCommands.cs`: “Document tab commands select adjacent tabs with wrap-around, reorder and close the active tab and explain why one tab cannot switch” |
+| Validation | `show-blocking-error` | `StudioWindow.FileOperations.cs` | `GuiSuite.FileCommands.cs`: “Blocked Save and Export navigate inactive invalid drafts without applying any source or writing files” |
+| PDF | `pdf-night-colors` | `StudioWindow.Pdf.cs` | `GuiSuite.ThemeAndPdf.cs`: “Inspector PDF preview shares the current raster retains collapsed state and leaves Edit source drafts intact” |
+| PDF | `pdf-reference-region` | `StudioWindow.Pdf.cs` | `GuiSuite.Editing.cs`: “PDF reference rectangles require explicit coordinates follow zoom and never imply verification” |
+| PDF | `pdf-clear-region` | `StudioWindow.Pdf.cs` | `GuiSuite.Editing.cs`: “PDF reference rectangles require explicit coordinates follow zoom and never imply verification” |
+| PDF | `pdf-previous` | `StudioWindow.Pdf.cs` | `GuiSuite.Editing.cs`: “PDF reference rectangles require explicit coordinates follow zoom and never imply verification” |
+| PDF | `pdf-next` | `StudioWindow.Pdf.cs` | `GuiSuite.Editing.cs`: “PDF reference rectangles require explicit coordinates follow zoom and never imply verification” |
+| PDF | `pdf-fit` | `StudioWindow.Pdf.cs` | `GuiSuite.Editing.cs`: “PDF reference rectangles require explicit coordinates follow zoom and never imply verification” |
+| PDF | `pdf-fit-page` | `StudioWindow.Pdf.cs` | `GuiSuite.ReviewAndPresentation.cs`: “PDF page controls navigate and fit the source without changing its bytes” |
+| PDF | `pdf-continuous` | `StudioWindow.Pdf.cs` | `GuiSuite.KantCorpus.cs`: “Kant corpus: the final EPUB opens a sheet at each printed page marker and its break changes against the intermediate HTML are their own kinds” |
+| PDF | `pdf-zoom-in` | `StudioWindow.Pdf.cs` | `GuiSuite.CitationInsertion.cs`: “Add citation refuses the Original, the PDF and an invalid draft and discards a dialog whose caret moved, keeping the Original bytes”; also stepped in and out with pdf-zoom-out in “Three-way workspace renders a full PDF pane with independent controls” |
+| PDF | `pdf-zoom-out` | `StudioWindow.Pdf.cs` | `GuiSuite.ReviewAndPresentation.cs`: “Three-way workspace renders a full PDF pane with independent controls” |
+| PDF | `pdf-retry` | `StudioWindow.Pdf.cs` | `GuiSuite.PdfNavigation.cs`: “Slow PDF rendering keeps Code editable rejects stale pages and offers a page-specific retry” |
+| PDF | `set-anchor` | `StudioWindow.Pdf.cs` | `GuiSuite.PdfNavigation.cs`: “Position status distinguishes printed labels editor sheets physical PDF and paragraph context” |
+| PDF | `remove-anchor` | `StudioWindow.Pdf.cs` | `GuiSuite.PdfNavigation.cs`: “PDF anchor manager selects adjusts removes and reopens piecewise calibration without moving source views” |
+| PDF | `reset-anchors` | `StudioWindow.Pdf.cs` | `GuiSuite.ReviewAndPresentation.cs`: “PDF alignment follows page markers, offsets and calibrated anchors” |
+| Help | `licenses` | `StudioWindow.Actions.cs` | `GuiSuite.ShellCommandCoverage.cs`: “Licenses, tool docking, refresh outline and the Workspace Designer run from the command registry without changing the book” |
+| EPUB | `source-wrap` | `StudioWindow.SourceEditing.cs` | `GuiSuite.Editing.cs`: “Source structural commands retain reverse selections native Undo and unrelated drafts” |
+| EPUB | `source-unwrap` | `StudioWindow.SourceEditing.cs` | `GuiSuite.Editing.cs`: “Source structural commands retain reverse selections native Undo and unrelated drafts” |
+| EPUB | `source-rename` | `StudioWindow.SourceEditing.cs` | `GuiSuite.Editing.cs`: “Source structural commands retain reverse selections native Undo and unrelated drafts” |
+| EPUB | `replace-resource` | `StudioWindow.ResourceInspection.cs` | `GuiSuite.ResourceReplacement.cs`: “The inspector previews committed images and fonts, and Replace swaps a revision image or font for a file of its format in one undoable step while Original resources stay read-only” |
+| Compare | `group-changes-file` | `StudioWindow.Review.cs` | `GuiSuite.Editing.cs`: “File grouping and review filters retain a visible change and search full resource paths” |
+| View | `reset-document-view` | `StudioWindow.ViewPreferences.cs` | `GuiSuite.DesignStructure.cs`: “Neutral proofing and reading fonts preserve the book typography and draft” |
+| View | `page-breaks-zigzag` | `StudioWindow.ViewPreferences.cs` | `GuiSuite.PageBreaks.cs`: “Pages open a sheet at each of the book's printed page markers, which continuous flows draw as zigzag or plain lines” |
+| View | `page-breaks-line` | `StudioWindow.ViewPreferences.cs` | `GuiSuite.PageBreaks.cs`: “Pages open a sheet at each of the book's printed page markers, which continuous flows draw as zigzag or plain lines” |
+| View | `page-breaks-hidden` | `StudioWindow.ViewPreferences.cs` | `GuiSuite.PageBreaks.cs`: “Pages open a sheet at each of the book's printed page markers, which continuous flows draw as zigzag or plain lines” |
+| View | `current-html` | `StudioWindow.ViewPreferences.cs` | `GuiSuite.ContextMenus.cs`: “Dragging a tool panel shades the edge or tab group it would dock into, names it, and a release docks there without changing a draft” |
+| View | `entire-epub` | `StudioWindow.ViewPreferences.cs` | `GuiSuite.DesignVirtualization.cs`: “Large Design books recycle paragraphs and retain selections in both flows and resource scopes” |
+| View | `ruler` | `StudioWindow.ViewPreferences.cs` | `GuiSuite.Editing.cs`: “EPUB export excludes theme paper ruler source fonts and all document presentation preferences” |
+| Panels | `hide-inspector` | `StudioWindow.WorkspaceLayout.cs` | `GuiSuite.BookContents.cs`: “Named layouts are saved with the preferences, listed in the picker, applied without touching drafts, protected from built-in names and managed” |
+| Panels | `focus-changes` | — | `GuiSuite.Docking.cs`: “View panel toggles follow each panel's visibility, hide visible panels where they are docked and show hidden ones”; checks that no window control is named after it; the command focuses the Changes panel |
+| Panels | `refresh-outline` | `StudioWindow.WorkspaceLayout.cs` | `GuiSuite.ShellCommandCoverage.cs`: “Licenses, tool docking, refresh outline and the Workspace Designer run from the command registry without changing the book” |
+| Panels | `focus-inspector` | — | `GuiSuite.Docking.cs`: “Inspector content renders in the single pane dock before and after redocking” |
+| Panels | `focus-pdf-alignment` | — | `GuiSuite.DropDownChoices.cs`: “Picking from an open drop-down whose choice rebuilds the box's own items closes the popup before the rebuild and keeps the choice” |
+| Synchronization | `split-scroll-link` | `StudioWindow.ViewPreferences.cs` | `GuiSuite.DividerSync.cs`: “The sync control in the middle of the divider syncs now, shows and switches the lock and opens the synchronization options” |
+| Workspace | `layout-save-as` | `StudioWindow.NamedLayouts.cs` | `GuiSuite.BookContents.cs`: “Named layouts are saved with the preferences, listed in the picker, applied without touching drafts, protected from built-in names and managed” |
+| Workspace | `layout-manage` | `StudioWindow.NamedLayouts.cs` | `GuiSuite.BookContents.cs`: “Named layouts are saved with the preferences, listed in the picker, applied without touching drafts, protected from built-in names and managed” |
+| Appearance | `paper-theme` | `StudioWindow.WorkspaceLayout.cs` | `GuiSuite.Editing.cs`: “EPUB export excludes theme paper ruler source fonts and all document presentation preferences” |
