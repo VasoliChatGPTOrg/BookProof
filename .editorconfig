@@ -204,3 +204,8 @@ resharper_unused_member_global_highlighting = none
 # Walk takes the node count for its range check alone, so that the check has one owner instead of five call sites.
 [src/BookProof.Core/Preparation/Transforms/TransformPipeline.cs]
 resharper_parameter_only_used_for_precondition_check_global_highlighting = none
+
+# CslStyle.Parse over bytes returns the style like its other overloads; its one caller is the test that expects it to
+# refuse a damaged style, which has no result to read.
+[src/BookProof.Core/References/Csl/CslStyle.cs]
+resharper_unused_method_return_value_global_highlighting = none
