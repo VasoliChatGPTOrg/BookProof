@@ -32,7 +32,7 @@ public sealed partial class DesignDocument
 
     public int EditingOffset( IElement element, int textOffset, int? sourceOffset ) => textOffset + EditingRuns( element ).Count( run =>
         run.Node is IElement tag && ( run.TextOffset < textOffset || run.TextOffset == textOffset &&
-            sourceOffset is { } limit && SourceStart( tag ) is { } opening && _xhtml is not null && _xhtml.CurrentOffset( _xhtml.EndOf( opening ) ) <= limit ) );
+            sourceOffset is { } limit && SourceStart( tag ) is { } opening && _xhtml?.CurrentOffset( _xhtml.EndOf( opening ) ) <= limit ) );
 
     public void ReplaceEditingText( IElement element, string value )
     {
