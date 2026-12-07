@@ -95,17 +95,38 @@ The reading contents and the bookmarks belong to every workspace. Navigation nev
 | Break the reading flow at source page markers | — | — | — | Missing; follows the reflow surface, [#434](https://github.com/VasoliChatGPTOrg/BookProof/issues/434) |
 | Bookmarks panel / Rename bookmark | `bookmark-rename` | A bookmark is selected | `StudioWindow.Bookmarks` | Implemented, #437 |
 
+### Reading ribbon
+
+The Reading workspace opens on its Reading ribbon, with Annotations and View; the header keeps its tab order, so both follow View.
+The ribbon places the existing commands above and gives the reading preferences direct fields; it renders nothing of its own
+([#441](https://github.com/VasoliChatGPTOrg/BookProof/issues/441)).
+
+| Group / control | Stable ID | Eligibility | Production owner | Status and issue |
+| --- | --- | --- | --- | --- |
+| Navigation / Clean screen, Contents, Find | `maximize-editor`, `toggle-panel:book`, `focus-find` | As their owners | `StudioWindow.ReadingRibbons` | Implemented, #441 |
+| Navigation / Beginning, End of book | `read-first`, `read-last` | The reading side has spine documents | `StudioWindow.ReadingRibbons` | Implemented, #441 |
+| Navigation / Previous, Next screen | `read-previous-screen`, `read-next-screen` | As above; says so when no reading view is open | `StudioWindow.ReadingRibbons` | Implemented, #441 |
+| Navigation / Previous, Next chapter | `read-previous-chapter`, `read-next-chapter` | As above; at either end of the spine it says so and stays | `StudioWindow.ReadingRibbons` | Implemented, #441 |
+| Chapters / Back, Forward, Add bookmark, Bookmarks | `contents-back`, `contents-forward`, `bookmark-add`, `toggle-panel:bookmarks` | As their owners | `StudioWindow.ReadingRibbons` | Implemented, #441 |
+| Typography / Reading style, Font, Zoom, Line spacing, Justify, Reading settings | `reading-justify`, `reading-settings` (fields `ReadingFontField`, `ReadingScaleField`, `ReadingLeadingField`) | Always; local reading preferences | `StudioWindow.ReadingRibbons`, `ReadingPreferences` | Implemented, #441 |
+| Flow / Text width, Fit width | `reading-fit-width` (field `ReadingWidthField`) | Always | `StudioWindow.ReadingRibbons` | Implemented, #441; columns wait for the reflow surface, #434 |
+| Source pages / Page markers, Previous, Go to, Next | `toggle-page-markers`, `source-page-previous`, `source-page-go`, `source-page-next` | As above | `StudioWindow.SourcePages` | Implemented, #435, placed by #441 |
+| Dictionaries / Look up word | `dictionary-lookup` | As in the Validation ribbon table | `StudioWindow.DictionaryLookup` | Implemented, #440, placed by #441 |
+
 ## Annotations
 
 Annotations belong to the project, never to the book's markup: each change is one Undo step and the book's bytes stay as they are.
-Their dedicated ribbon is [#441](https://github.com/VasoliChatGPTOrg/BookProof/issues/441); until then the commands are in the shared
-registry, Search Everywhere and the annotations tool.
+The Annotations ribbon of the Reading workspace ([#441](https://github.com/VasoliChatGPTOrg/BookProof/issues/441)) places these
+commands beside the shared registry, Search Everywhere and the annotations tool.
 
 | Group / control | Stable ID | Eligibility | Production owner | Status and issue |
 | --- | --- | --- | --- | --- |
 | Text marks / Highlight, Underline, Add note (note and color) | `annotate-highlight`, `annotate-underline`, `annotate-note` | Text is selected in an open resource | `StudioWindow.Annotations`, `Core/Workspace/ReadingAnnotations`, `EditingSession.ChangeAnnotations` | Implemented, [#438](https://github.com/VasoliChatGPTOrg/BookProof/issues/438) |
 | Annotations tool / search, state (moved, ambiguous, missing), Go to, Edit, Remove, Show | `panel-annotations`, `annotation-go`, `annotation-edit`, `annotation-remove`, `annotations-show` | An annotation is selected | `StudioWindow.Annotations` | Implemented, #438 |
 | Margins / none, left, right, both, wider, narrower | `annotation-margin-none`, `annotation-margin-left`, `annotation-margin-right`, `annotation-margin-both`, `annotation-margin-wider`, `annotation-margin-narrower` | Always | `DocumentFlowPanel.Notes` | Implemented, #438 |
+| Annotations ribbon / Color swatches: the color of the next highlight, underline or note | `annotation-color:yellow`, `annotation-color:green`, `annotation-color:blue`, `annotation-color:pink` | Always; saved with the project's annotation display | `StudioWindow.ReadingRibbons`, `AnnotationDisplay.Color` | Implemented, #441 |
+| Annotations ribbon / Margins: side and width fields | fields `AnnotationMarginSideField`, `AnnotationMarginWidthField` | Always | `StudioWindow.ReadingRibbons` | Implemented, #441 |
+| Annotations ribbon / Draw, Review: pen, pencil, marker, eraser, Show, Undo, bookmarks | `ink-pen`, `ink-pencil`, `ink-marker`, `ink-eraser`, `annotations-show`, `undo`, `bookmark-add`, `toggle-panel:bookmarks` | As their owners | `StudioWindow.ReadingRibbons` | Implemented, #441 |
 
 ## Accessibility
 
@@ -163,9 +184,9 @@ design decision). The complete list of commands with handlers, placements and te
 | --- | --- | --- | --- | --- |
 | `publication-readiness` | Publication readiness | Always; states a missing EPUB revision | `Core/Publishing/PublicationReadiness`, `StudioWindow.Publication`, `PublicationReadinessDialog` | Implemented: checks that block exactly where the export refuses; settles a check or exports through the existing commands, [#465](https://github.com/VasoliChatGPTOrg/BookProof/issues/465) |
 | `structure-overview` | Structure overview | An EPUB revision without a package draft | `Core/Editing/Structure/BookStructure`, `StudioWindow.Contents`, `StructureOverviewDialog` | Implemented read-only: linked contents, spine and manifest nodes with broken references; editing stays with `toc` and `edit-manifest`, [#463](https://github.com/VasoliChatGPTOrg/BookProof/issues/463) |
-| `dictionary-lookup` | Look up word in dictionary | An XHTML source without an invalid draft | `Core/Lexicon` (`LexicalLookup`, `StarDictDictionary`), `App/Lexicon` (`LexicalDictionaryLibrary`, `DictionaryLookupDialog`), `StudioWindow.DictionaryLookup` | Implemented read-only (#440): word and language at the caret, imported StarDict dictionaries with attribution, missing word/dictionary/unreadable file states; command search only, no ribbon or context-menu entry yet |
+| `dictionary-lookup` | Look up word in dictionary | An XHTML source without an invalid draft | `Core/Lexicon` (`LexicalLookup`, `StarDictDictionary`), `App/Lexicon` (`LexicalDictionaryLibrary`, `DictionaryLookupDialog`), `StudioWindow.DictionaryLookup` | Implemented read-only (#440): word and language at the caret, imported StarDict dictionaries with attribution, missing word/dictionary/unreadable file states; in the Reading ribbon (#441), the Design context menu and command search |
 | `reference-usage` | Used sources | A revision with a project bibliographic library | `Core/References/ReferenceUsage`, `StudioWindow.ReferenceUsage`, `ReferenceUsageDialog` | Implemented read-only (#467): the project's own records with the places that cite each in reading order, their locators and lost places; opens a found place at its anchor element; command search only, no docked Research pane yet |
-| `ink-pen`, `ink-pencil`, `ink-marker`, `ink-eraser` | Draw with pen / pencil / marker, Erase ink strokes | An XHTML document is selected | `Core/Workspace/Ink/ReadingInk`, `StudioWindow.Ink`, `DesignTextBlock`, `InkMark` | Implemented (#439) for Design blocks with fixed brush presets: pointer strokes anchored to the block, whole-stroke eraser, one Undo step each, saved with the project; offered in the Annotations panel and command search — no ribbon tools, custom color or width, margin canvas between blocks or touch/stylus evidence yet |
+| `ink-pen`, `ink-pencil`, `ink-marker`, `ink-eraser` | Draw with pen / pencil / marker, Erase ink strokes | An XHTML document is selected | `Core/Workspace/Ink/ReadingInk`, `StudioWindow.Ink`, `DesignTextBlock`, `InkMark` | Implemented (#439) for Design blocks with fixed brush presets: pointer strokes anchored to the block, whole-stroke eraser, one Undo step each, saved with the project; offered in the Annotations ribbon (#441), panel and command search — no custom color or width, margin canvas between blocks or touch/stylus evidence yet |
 
 ## Ribbon editor
 

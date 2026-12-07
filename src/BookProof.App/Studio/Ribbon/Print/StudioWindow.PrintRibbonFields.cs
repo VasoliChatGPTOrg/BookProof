@@ -83,9 +83,9 @@ public sealed partial class StudioWindow
             FontFamily = choice.FontFamily,
             FontWeight = choice.FontWeight
         };
-        var widest = choice.Items.OfType<ViewChoice<string>>().Max( option =>
+        var widest = choice.Items.Select( option => option?.ToString() ?? "" ).Max( caption =>
         {
-            probe.Text = option.Caption;
+            probe.Text = caption;
             probe.Measure( Size.Infinity );
             return probe.DesiredSize.Width;
         } );

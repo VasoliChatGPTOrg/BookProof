@@ -13,6 +13,9 @@ internal sealed record ReadingPreferences( ReadingScheme Scheme = ReadingScheme.
     double? Margin = null,
     TextAlignment? Alignment = null )
 {
+    /// <summary>The line height a book gets when its CSS names none, shown while the reading preferences follow the book.</summary>
+    internal const double BookLeading = 1.5;
+
     internal DocumentPresentation ApplyTo( DocumentPresentation original )
     {
         var paper = DocumentPresentation.Normalize( original );

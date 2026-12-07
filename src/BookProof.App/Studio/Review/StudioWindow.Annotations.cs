@@ -61,7 +61,7 @@ public sealed partial class StudioWindow
         var buffer = input.Source.Buffer;
         var expected = State.Annotations;
         var annotation = ReadingAnnotations.Create( kind,
-            kind == AnnotationKind.Underline ? "blue" : "yellow",
+            State.AnnotationDisplay.Color ?? ( kind == AnnotationKind.Underline ? "blue" : "yellow" ),
             buffer.Side,
             buffer.Path,
             input.Source.Text,

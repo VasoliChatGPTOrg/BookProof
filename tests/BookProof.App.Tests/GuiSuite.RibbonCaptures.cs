@@ -1,3 +1,4 @@
+using Avalonia.LogicalTree;
 using Vipl.BookProof.App.Shell.Ribbon;
 using Avalonia.Automation;
 using Avalonia.Media.Imaging;
@@ -249,6 +250,38 @@ internal sealed partial class GuiSuite
             foreach ( var group in strip.Children.OfType<RibbonGroup>() )
             {
                 yield return ( tab, group );
+            }
+        }
+    }
+
+    /// <summary>The ribbon tabs the header shows, in its order.</summary>
+    private static StudioRibbonTab[] ShownRibbonTabs( StudioWindow studio ) =>
+        [ .. studio.Ribbon.Items.OfType<TabItem>().Where( tab => tab.IsVisible ).Select( tab => tab.Tag ).OfType<StudioRibbonTab>() ];
+
+    /// <summary>
+    /// Shared by the print ribbon (#442) and Reading ribbon (#441) tests: at one window width, adds to <paramref name="faults"/> each
+    /// group of <paramref name="tabs"/> that runs past the ribbon, each chosen control without an accessible name (or tooltip, when
+    /// required) and each glyph that two icon commands of a group share, and returns the chosen controls it saw.
+    /// </summary>
+    private static IEnumerable<Control> RibbonGroupFaultsAt( StudioWindow studio, double width, Func<StudioRibbonTab, bool> tabs, Func<Control, bool> chosen, bool tooltips,
+        List<string> faults )
+    {
+        foreach ( var ( tab, group ) in RibbonGroupsAt( studio, width ).Where( entry => tabs( entry.Tab ) ) )
+        {
+            var where = $"{tab}/{AutomationProperties.GetName( group )} at {width}";
+            var strip = ( RibbonStrip ) group.Parent!;
+            if ( group.IsVisible && group.Bounds.Right > strip.Bounds.Width + 0.5 )
+            {
+                faults.Add( where + " runs past the ribbon" );
+            }
+
+            var controls = group.GetLogicalDescendants().OfType<Control>().Where( chosen ).ToArray();
+            faults.AddRange( controls.Where( control => string.IsNullOrWhiteSpace( AutomationProperties.GetName( control ) ) || tooltips && ToolTip.GetTip( control ) is null )
+                .Select( control => where + ": " + ( control.Tag ?? control.Name ) + " has no accessible name or tooltip" ) );
+            faults.AddRange( SharedGlyphs( controls.OfType<Button>().Where( button => button.Classes.Contains( "studio-icon-command" ) ) ).Select( same => where + ": one glyph for " + same ) );
+            foreach ( var control in controls )
+            {
+                yield return control;
             }
         }
     }

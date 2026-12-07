@@ -37,21 +37,8 @@ internal sealed partial class GuiSuite
         var faults = new List<string>();
         foreach ( var width in new[] { 1440d, 1024d, 800d, 480d } )
         {
-            foreach ( var ( tab, group ) in RibbonGroupsAt( studio, width ).Where( entry => PrintRibbonTabs.Contains( entry.Tab ) ) )
-            {
-                var where = $"{tab}/{AutomationProperties.GetName( group )} at {width}";
-                var strip = ( RibbonStrip ) group.Parent!;
-                if ( group.IsVisible && group.Bounds.Right > strip.Bounds.Width + 0.5 )
-                {
-                    faults.Add( where + " runs past the ribbon" );
-                }
-
-                var controls = group.GetLogicalDescendants().OfType<Control>().Where( control => control.Tag is string id && id.StartsWith( "print-", StringComparison.Ordinal ) ).ToArray();
-                placed.UnionWith( controls.Select( control => ( string ) control.Tag! ) );
-                faults.AddRange( controls.Where( control => string.IsNullOrWhiteSpace( AutomationProperties.GetName( control ) ) || ToolTip.GetTip( control ) is null )
-                    .Select( control => where + ": " + control.Tag + " has no accessible name or tooltip" ) );
-                faults.AddRange( SharedGlyphs( controls.OfType<Button>().Where( button => button.Classes.Contains( "studio-icon-command" ) ) ).Select( same => where + ": one glyph for " + same ) );
-            }
+            placed.UnionWith( RibbonGroupFaultsAt( studio, width, PrintRibbonTabs.Contains, control => control.Tag is string id && id.StartsWith( "print-", StringComparison.Ordinal ), true, faults )
+                .Select( control => ( string ) control.Tag! ) );
         }
 
         Check( faults.Count == 0, string.Join( "; ", faults.Distinct().Take( 8 ) ) );
@@ -106,7 +93,7 @@ internal sealed partial class GuiSuite
         Check( !Shown().Intersect( PrintRibbonTabs ).Any() && Shown().Contains( StudioRibbonTab.Home ), "The print ribbons stayed in the Edit workspace" );
         studio.CloseTestSession();
         return;
-        StudioRibbonTab[] Shown() => [ .. studio.Ribbon.Items.OfType<TabItem>().Where( tab => tab.IsVisible ).Select( tab => tab.Tag ).OfType<StudioRibbonTab>() ];
+        StudioRibbonTab[] Shown() => ShownRibbonTabs( studio );
     } );
 
     // Issue #442 (direct access to common settings, advanced settings via inspector; consistent units/current values):
