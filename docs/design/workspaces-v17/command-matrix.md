@@ -15,7 +15,7 @@ look, not proof of behaviour.
 - Registered by literal or constant: 273; registered from a table (the Handler column lists the files that name them): 56
 - Named by no window file (their identifiers are composed at run time from a prefix): 9
 - Placed in no ribbon, menu or workspace file (reachable through the command search and shortcuts): 73
-- Named by no test: 7
+- Named by no test: 0
 - Described by no coverage document: 51
 
 ### Commands named by no window file
@@ -24,7 +24,7 @@ look, not proof of behaviour.
 
 ### Commands named by no test
 
-`change-case`, `proof-grammar`, `tool-docking`, `licenses`, `source-scope`, `workspace-designer`, `refresh-outline`
+None.
 
 ### Commands described by no coverage document
 
@@ -83,7 +83,7 @@ look, not proof of behaviour.
 | `cleanup-ligatures` | Review | `StudioWindow.Typography.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.TextTransforms.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `script-sub` | Font | `StudioWindow.InlineFormatting.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.InlineFormatting.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `script-super` | Font | `StudioWindow.InlineFormatting.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.InlineFormatting.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `change-case` | TypographyGroup | `StudioWindow.Typography.cs` | `StudioWindow.AuthoringRibbon.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | — | ribbon-v7.1 |
+| `change-case` | TypographyGroup | `StudioWindow.Typography.cs` | `StudioWindow.AuthoringRibbon.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.TextTransforms.cs` | ribbon-v7.1 |
 | `insert-symbol` | TypographyGroup | `StudioWindow.Typography.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.Typography.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `insert-dash` | TypographyGroup | `StudioWindow.Typography.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.Typography.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `dash-variants` | TypographyGroup | `StudioWindow.Typography.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.HomeTypography.cs` | ribbon-v8.2 |
@@ -104,7 +104,7 @@ look, not proof of behaviour.
 | `proof-no-language` | Review | `StudioWindow.Typography.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.TextTransforms.cs` | ribbon-v7.1 |
 | `proof-ocr` | Review | `StudioWindow.Typography.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.TextTransforms.cs` | ribbon-v7.1 |
 | `proof-spelling` | Review | `StudioWindow.Typography.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.LanguageProofing.cs` | ribbon-v7.1 |
-| `proof-grammar` | Review | `StudioWindow.Typography.cs` | `StudioWindow.WorkspaceRibbon.cs` | — | ribbon-v7.1 |
+| `proof-grammar` | Review | `StudioWindow.Typography.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.TextTransforms.cs` | ribbon-v7.1 |
 | `proof-typography` | Review | `StudioWindow.Typography.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.TypographyProofing.cs` | ribbon-v7.1 |
 | `proof-options` | Review | `StudioWindow.Typography.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.TextTransforms.cs` | ribbon-v7.1 |
 | `proof-live` | Review | `StudioWindow.Typography.cs` | `StudioWindow.RibbonCommands.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.LiveProofing.cs` | ribbon-v7.1 |
@@ -139,13 +139,13 @@ look, not proof of behaviour.
 | `move-tab-left` | Documents | `StudioWindow.WorkspaceLayout.cs` | — | `GuiSuite.DocumentTabCommands.cs` | — |
 | `move-tab-right` | Documents | `StudioWindow.WorkspaceLayout.cs` | — | `GuiSuite.DocumentTabCommands.cs` | — |
 | `close-document` | Documents | `StudioWindow.WorkspaceLayout.cs` | — | `GuiSuite.DocumentTabCommands.cs` | ribbon-v8.2 |
-| `tool-docking` | Panels | `StudioWindow.WorkspaceLayout.cs` | `StudioWindow.WorkspaceRibbon.cs` | — | ribbon-v7.1, ribbon-v8.2 |
+| `tool-docking` | Panels | `StudioWindow.WorkspaceLayout.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.ShellCommandCoverage.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `report` | EPUB | `StudioWindow.FileOperations.cs` | `PrintRibbonCommands.cs`<br>`StudioWindow.AuthoringRibbon.cs`<br>`StudioWindow.ValidationRibbon.cs` | `GuiSuite.FindAndHistory.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`CoreSuite.PrintPreview.cs` | ribbon-v7.1, workspaces-v17 |
 | `show-blocking-error` | Validation | `StudioWindow.FileOperations.cs` | — | `GuiSuite.FileCommands.cs` | — |
 | `pdf-night-colors` | PDF | `StudioWindow.Pdf.cs` | — | `GuiSuite.ThemeAndPdf.cs`<br>`WorkspaceCapture.cs` | — |
-| `licenses` | Help | `StudioWindow.Actions.cs` | — | — | — |
+| `licenses` | Help | `StudioWindow.Actions.cs` | — | `GuiSuite.ShellCommandCoverage.cs` | — |
 | `format-source` | EPUB | `StudioWindow.SourceEditing.cs` | `SourceContextMenu.cs`<br>`StudioWindow.ContextualRibbon.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.Editing.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.SourceScope.cs` | ribbon-v7.1 |
-| `source-scope` | EPUB | `StudioWindow.ScopedSource.cs` | — | — | ribbon-v7.1 |
+| `source-scope` | EPUB | `StudioWindow.ScopedSource.cs` | — | `GuiSuite.SourceScope.cs` | ribbon-v7.1 |
 | `clean-html` | EPUB | `StudioWindow.SourceEditing.cs` | `SourceContextMenu.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.Editing.cs`<br>`GuiSuite.SourceScope.cs` | ribbon-v7.1 |
 | `source-complete` | EPUB | `StudioWindow.SourceEditing.cs` | `SourceContextMenu.cs` | `GuiSuite.FindAndHistory.cs`<br>`GuiSuite.TypingCompletion.cs` | ribbon-v7.1 |
 | `source-wrap` | EPUB | `StudioWindow.SourceEditing.cs` | `SourceContextMenu.cs` | `GuiSuite.Editing.cs`<br>`GuiSuite.ValidationProfile.cs` | — |
@@ -224,7 +224,7 @@ look, not proof of behaviour.
 | `mode-edit` | Workspace | `StudioWindow.WorkspaceLayout.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.ConfigurationAndStatus.cs`<br>`GuiSuite.Contrast.cs`<br>`GuiSuite.Docking.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.Keyboard.cs`<br>`GuiSuite.OcrDifferences.cs`<br>`GuiSuite.PdfNavigation.cs`<br>`GuiSuite.ReferenceSources.cs`<br>`GuiSuite.ReferencesRibbon.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.RibbonCaptures.cs`<br>`GuiSuite.ScaleAndContrast.cs`<br>`GuiSuite.ShellAndSources.cs`<br>`GuiSuite.SkinMetrics.cs`<br>`GuiSuite.SourceComparison.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`GuiSuite.WholeBookComparison.cs`<br>`GuiSuite.Workspaces.cs`<br>`WorkspaceCapture.cs` | ribbon-v7.1, ribbon-v8.2, workspaces-v17 |
 | `maximize-editor` | Workspace | `StudioWindow.RibbonCommands.cs` | `StudioWindow.RibbonCommands.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.ReferencesRibbon.cs` | ribbon-v8.2 |
 | `mode-compare` | Workspace | `StudioWindow.WorkspaceLayout.cs` | `StudioWindow.ApplicationMenu.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.Contrast.cs`<br>`GuiSuite.FileCommands.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.InterfaceLanguage.cs`<br>`GuiSuite.KantCorpus.cs`<br>`GuiSuite.KantWorkflows.cs`<br>`GuiSuite.PdfNavigation.cs`<br>`GuiSuite.ReferencesRibbon.cs`<br>`GuiSuite.ScaleAndContrast.cs`<br>`GuiSuite.SearchEverywhere.cs`<br>`GuiSuite.ShellAndSources.cs`<br>`GuiSuite.SkinMetrics.cs`<br>`GuiSuite.SourceComparison.cs`<br>`GuiSuite.ThemeAndPdf.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`GuiSuite.WholeBookComparison.cs`<br>`GuiSuite.Workspaces.cs`<br>`WorkspaceCapture.cs` | ribbon-v8.2, workspaces-v17 |
-| `workspace-edit` | Workspace | `StudioWindow.Workspaces.cs` | `StudioWindow.Workspaces.cs` | `GuiSuite.CustomWorkspaces.cs`<br>`GuiSuite.PrintPreview.cs`<br>`GuiSuite.PrintRibbons.cs`<br>`GuiSuite.PrintSettings.cs`<br>`GuiSuite.RibbonCaptures.cs`<br>`GuiSuite.ZoteroWebConnection.cs` | workspaces-v17 |
+| `workspace-edit` | Workspace | `StudioWindow.Workspaces.cs` | `StudioWindow.Workspaces.cs` | `GuiSuite.CustomWorkspaces.cs`<br>`GuiSuite.PrintPreview.cs`<br>`GuiSuite.PrintRibbons.cs`<br>`GuiSuite.PrintSettings.cs`<br>`GuiSuite.RibbonCaptures.cs`<br>`GuiSuite.ShellCommandCoverage.cs`<br>`GuiSuite.ZoteroWebConnection.cs` | workspaces-v17 |
 | `workspace-compare` | Workspace | `StudioWindow.Workspaces.cs` | `StudioWindow.Workspaces.cs` | `GuiSuite.Workspaces.cs` | workspaces-v17 |
 | `workspace-reading` | Workspace | `StudioWindow.Workspaces.cs` | `StudioWindow.Workspaces.cs` | `GuiSuite.Bookmarks.cs`<br>`GuiSuite.ReadingColumns.cs`<br>`GuiSuite.ReadingRibbons.cs`<br>`GuiSuite.ZoteroWebConnection.cs` | workspaces-v17 |
 | `workspace-print` | Workspace | `StudioWindow.Workspaces.cs` | `StudioWindow.Workspaces.cs` | `GuiSuite.PrintOutput.cs`<br>`GuiSuite.PrintPreview.cs`<br>`GuiSuite.PrintProfileFindings.cs`<br>`GuiSuite.PrintRibbons.cs`<br>`GuiSuite.PrintSettings.cs`<br>`GuiSuite.RibbonCaptures.cs`<br>`GuiSuite.TransformRuleEditor.cs`<br>`GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
@@ -235,7 +235,7 @@ look, not proof of behaviour.
 | `workspace-references` | Workspace | `StudioWindow.Workspaces.cs` | `StudioWindow.Workspaces.cs` | `GuiSuite.ZoteroWebConnection.cs` | workspaces-v17 |
 | `workspace-accessibility` | Workspace | `StudioWindow.Workspaces.cs` | `StudioWindow.Workspaces.cs` | `GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
 | `workspace-automation` | Workspace | `StudioWindow.Workspaces.cs` | `StudioWindow.Workspaces.cs` | `GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
-| `workspace-designer` | Workspace | `StudioWindow.Workspaces.cs` | `StudioWindow.Workspaces.cs` | — | workspaces-v17 |
+| `workspace-designer` | Workspace | `StudioWindow.Workspaces.cs` | `StudioWindow.Workspaces.cs` | `GuiSuite.ShellCommandCoverage.cs` | workspaces-v17 |
 | `two-way` | Compare | `StudioWindow.WorkspaceLayout.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.GeneratedLists.cs`<br>`GuiSuite.LayoutReport.cs`<br>`GuiSuite.PdfNavigation.cs`<br>`GuiSuite.ReferencesRibbon.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.RibbonCaptures.cs`<br>`GuiSuite.Synchronization.cs`<br>`GuiSuite.UniformComparison.cs`<br>`WorkspaceCapture.cs` | ribbon-v7.1, workspaces-v17 |
 | `swap-text-panes` | Compare | `StudioWindow.RibbonCommands.cs` | `StudioWindow.RibbonCommands.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.GeneratedLists.cs` | ribbon-v8.2 |
 | `reference-original` | Compare | `StudioWindow.ReferenceSources.cs` | — | `GuiSuite.ReferenceSources.cs` | workspaces-v17 |
@@ -343,7 +343,7 @@ look, not proof of behaviour.
 | `workspace-customize` | Workspace | `StudioWindow.CustomWorkspaces.cs` | `StudioWindow.CustomWorkspaces.cs` | `GuiSuite.CustomWorkspaces.cs`<br>`GuiSuite.ReferencesRibbon.cs` | workspaces-v17 |
 | `workspace-import` | Workspace | `StudioWindow.CustomWorkspaces.cs` | `StudioWindow.CustomWorkspaces.cs` | `GuiSuite.CustomWorkspaces.cs`<br>`GuiSuite.ReferencesRibbon.cs` | workspaces-v17 |
 | `workspace-export` | Workspace | `StudioWindow.CustomWorkspaces.cs` | `StudioWindow.CustomWorkspaces.cs` | `GuiSuite.CustomWorkspaces.cs`<br>`GuiSuite.ReferencesRibbon.cs` | workspaces-v17 |
-| `refresh-outline` | Panels | `StudioWindow.WorkspaceLayout.cs` | — | — | — |
+| `refresh-outline` | Panels | `StudioWindow.WorkspaceLayout.cs` | — | `GuiSuite.ShellCommandCoverage.cs` | — |
 | `focus-inspector` | Panels | — | — | `GuiSuite.Docking.cs`<br>`GuiSuite.PdfNavigation.cs` | — |
 | `focus-correction` | Panels | `StudioWindow.ChangeMenu.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `StudioWindow.ChangeMenu.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.Docking.cs`<br>`GuiSuite.SkippedChanges.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `focus-validation` | Panels | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.ProofingIssuesPanel.cs`<br>`GuiSuite.ValidationAndFind.cs` | workspaces-v17 |

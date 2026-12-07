@@ -318,11 +318,8 @@ public sealed partial class StudioWindow
             }
             menu.Items.Add( parent );
         }
-        Control anchor = Commands[ "tool-docking" ].OfType<Button>().First();
-        if ( TopLevel.GetTopLevel( anchor ) is null )
-        {
-            anchor = GlobalStatus;
-        }
+        // The ribbon places Tool docking in a menu, so the command search can run it with no button to open at (#604).
+        Control anchor = ( Control? ) Commands[ "tool-docking" ].OfType<Button>().FirstOrDefault( button => TopLevel.GetTopLevel( button ) is not null ) ?? GlobalStatus;
 
         anchor.ContextMenu = menu;
         menu.Open( anchor );

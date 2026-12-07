@@ -11,6 +11,9 @@ internal sealed partial class GuiSuite
         {
             ( "Case preview converts German sharp S with backward selection and one Undo",
                 "<p lang='de'><em>Stra</em>ße</p>", "Stra", "ße", "case-upper", "STRASSE", false ),
+            // Issue #604 (commands no test named): Change case offers every case; its first preview, sentence case, applies.
+            ( "Change case previews every case and applies the first, sentence case, in one Undo",
+                "<p>mixed CASE text</p>", "mixed", "text", "change-case", "Mixed case text", false ),
             ( "Unicode normalization previews selected author text and removes no markup",
                 "<p>c\u030cita</p>", "c\u030c", "ita", "cleanup-unicode", "čita", false ),
             ( "Ligature preview converts only the selected occurrence and preserves discretionary characters",
@@ -258,6 +261,15 @@ internal sealed partial class GuiSuite
         Check( candidates.Single().Value.Range.Offset == text.IndexOf( 'ﬃ', StringComparison.Ordinal ) );
         InvokeTextDialogButton( dialog, UiText.Cancel, command );
         Check( studio.Session.ChangeVersion == originalVersion && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == text );
+
+        // Issue #604 (commands no test named): Check grammar runs only the grammar provider, so the typography finding is not
+        // listed and the missing French grammar is still reported; the book stays unchanged.
+        var ( grammar, grammarCommand ) = OpenTextDialog<ProofingResultsDialog>( studio, "proof-grammar" );
+        Check( grammar.GetVisualDescendants().OfType<TextBlock>().Any( block => block.Text?.Contains( UiText.Format( UiText.GrammarProofingUnavailable, "fr" ), StringComparison.Ordinal ) == true )
+            && grammar.GetVisualDescendants().OfType<ListBox>().Single().Items.OfType<ViewChoice<ProofingDiagnostic>>().All( finding => finding.Value.Kind == ProofingDiagnosticKind.Grammar ),
+            "Check grammar did not run only the grammar provider" );
+        InvokeTextDialogButton( grammar, UiText.Cancel, grammarCommand );
+        Check( studio.Session.ChangeVersion == originalVersion && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == text, "Check grammar changed the book" );
         studio.CloseTestSession();
     }
 

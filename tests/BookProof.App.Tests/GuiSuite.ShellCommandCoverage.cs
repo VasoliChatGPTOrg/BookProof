@@ -1,0 +1,44 @@
+using Avalonia.LogicalTree;
+
+namespace Vipl.BookProof.App.Tests;
+
+internal sealed partial class GuiSuite
+{
+    // Issue #604 (behavioral coverage for commands that no test named): shell commands of the shared registry. Licenses shows
+    // every bundled notice read-only, tool docking offers the dock actions of every tool pane, refresh outline rebuilds the book
+    // outline from the drafts and says so, and the Workspace Designer is a workspace like the others; none changes the book.
+    private void ShellCommandCoverage() => Test( "Licenses, tool docking, refresh outline and the Workspace Designer run from the command registry without changing the book",
+        () =>
+    {
+        var studio = OpenRevision( NavigationBook() );
+        var revision = Snapshot( studio.Session.Project.After! );
+
+        var showing = studio.ExecuteAsync( "licenses" );
+        WaitForUi( () => studio.OwnedWindows.Any( window => window.Classes.Contains( "studio-licenses-dialog" ) ) || showing.IsCompleted );
+        var licenses = studio.OwnedWindows.Single( window => window.Classes.Contains( "studio-licenses-dialog" ) );
+        var notices = licenses.GetLogicalDescendants().OfType<TabItem>().Select( tab => tab.Content ).OfType<TextBox>().ToArray();
+        Check( notices.Length == BundledAssets.LicenseNames.Length && notices.All( notice => notice.IsReadOnly && !string.IsNullOrWhiteSpace( notice.Text ) ),
+            "Licenses did not show every bundled notice read-only" );
+        licenses.Close();
+        Pump( showing );
+
+        Execute( studio, "tool-docking" );
+        // The menu opens at a shown Tool docking button, or at the status bar: the ribbon only places the command in a menu, and
+        // before this test the command threw when it found no button.
+        var panes = studio.ToolDock!.PaneIds.Count();
+        var menus = studio.Commands[ "tool-docking" ].Append( studio.GlobalStatus ).Select( control => control.ContextMenu ).OfType<ContextMenu>().ToArray();
+        var docking = menus.FirstOrDefault( menu => menu.Items.Count == panes );
+        Check( docking is not null && docking.Items.OfType<MenuItem>().All( pane => pane.Items.Count > 0 ),
+            "Tool docking did not offer the dock actions of every tool pane" );
+        docking!.Close();
+
+        Execute( studio, "refresh-outline" );
+        Check( studio.GlobalStatus.Text == UiText.BookOutlineRefreshedFromCurrentDrafts, "Refresh outline did not report the refresh" );
+
+        Execute( studio, "workspace-designer" );
+        Check( studio.State.ActiveWorkspace == WorkspaceKind.Designer, "The Workspace Designer did not open" );
+        Execute( studio, "workspace-edit" );
+        Check( studio.State.ActiveWorkspace == WorkspaceKind.Edit && BookUntouched( studio, revision ), "Leaving the designer did not return to editing, or the book changed" );
+        studio.CloseTestSession();
+    } );
+}
