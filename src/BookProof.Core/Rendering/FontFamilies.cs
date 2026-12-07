@@ -11,7 +11,7 @@ public sealed record BookFont( string Family, ImmutableArray<string> Resources )
 /// <summary>Reads CSS font-family lists and the font families a book's stylesheets declare.</summary>
 public static partial class FontFamilies
 {
-    [ GeneratedRegex( @"url\(\s*[""']?([^""')]+)[""']?\s*\)", RegexOptions.IgnoreCase ) ]
+    [ GeneratedRegex( """url\(\s*["']?([^"')]+)["']?\s*\)""", RegexOptions.IgnoreCase ) ]
     private static partial Regex SourceUrl();
 
     /// <summary>The families of a CSS font-family value in priority order, unquoted, with an unquoted name's inner whitespace collapsed.</summary>
@@ -37,18 +37,18 @@ public static partial class FontFamilies
                 }
                 continue;
             }
-            if ( character is '"' or '\'' )
+            switch ( character )
             {
-                quote = character;
-                quoted = true;
-            }
-            else if ( character == ',' )
-            {
-                Add();
-            }
-            else
-            {
-                name.Append( character );
+                case '"' or '\'':
+                    quote = character;
+                    quoted = true;
+                    break;
+                case ',':
+                    Add();
+                    break;
+                default:
+                    name.Append( character );
+                    break;
             }
         }
         Add();

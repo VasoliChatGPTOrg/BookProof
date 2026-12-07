@@ -19,10 +19,7 @@ public sealed partial class TextProjection
             var end = Math.Min( token.End, segment.Start + segment.Length );
             if ( start >= end )
                 continue;
-            foreach ( var value in values( segment ) )
-            {
-                ranges.Add( new( start - token.Start, end - start, value ) );
-            }
+            ranges.AddRange( values( segment ).Select( value => new ProjectedValue<T>( start - token.Start, end - start, value ) ) );
         }
 
         return ProjectedCoverage.Merge( ranges );
