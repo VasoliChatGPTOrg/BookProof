@@ -8,10 +8,10 @@ namespace Vipl.BookProof.Core;
 public sealed record CitationScope( ImmutableArray<CslItemData> Items, ImmutableArray<CitationOccurrence> Occurrences, int Unresolved )
 {
     /// <summary>The most citations a style preview renders.</summary>
-    public const int PreviewCitations = 8;
+    private const int PreviewCitations = 8;
 
     /// <summary>The most library records a preview lists when the book cites none.</summary>
-    public const int PreviewRecords = 8;
+    private const int PreviewRecords = 8;
 
     /// <summary>The citations in <see cref="CitationReadingOrder"/> and the records they cite, each once, in the order first cited.</summary>
     public static CitationScope Collect( CitationLibrary library, Book revision, CancellationToken ct = default ) =>

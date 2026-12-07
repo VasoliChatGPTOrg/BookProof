@@ -81,12 +81,9 @@ public sealed class ZoteroLocalProvider : IReferenceProvider
     {
         using var response = await SendAsync( path, ct ).ConfigureAwait( false );
         var status = StatusOf( response );
-        if ( status != ReferenceProviderStatus.Connected )
-        {
-            throw new ReferenceProviderException( status, ErrorText.ReferenceProviderInvalidResponse );
-        }
-
-        return ( await ZoteroHttp.ReadBodyAsync( response, RequestTimeout, ErrorText.ReferenceProviderNotRunning, ct ).ConfigureAwait( false ), ZoteroHttp.Total( response ) );
+        return status != ReferenceProviderStatus.Connected
+            ? throw new ReferenceProviderException( status, ErrorText.ReferenceProviderInvalidResponse )
+            : ( await ZoteroHttp.ReadBodyAsync( response, RequestTimeout, ErrorText.ReferenceProviderNotRunning, ct ).ConfigureAwait( false ), ZoteroHttp.Total( response ) );
     }
 
     /// <summary>What an API response says about the provider: closed to other applications, another API version, or readable.</summary>

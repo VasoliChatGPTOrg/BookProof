@@ -198,11 +198,10 @@ public static class CitationRefresh
 
         RefreshedDocument Document( string path )
         {
-            if ( !documents.TryGetValue( path, out var document ) )
-            {
-                document = new( path, revision.GetDocumentSource( path ), ct );
-                documents[ path ] = document;
-            }
+            if ( documents.TryGetValue( path, out var document ) )
+                return document;
+            document = new( path, revision.GetDocumentSource( path ), ct );
+            documents[ path ] = document;
             return document;
         }
     }

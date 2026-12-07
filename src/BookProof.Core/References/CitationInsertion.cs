@@ -22,7 +22,7 @@ internal sealed record CitationInsertionPlan( string Source, SourceStructureResu
 /// </summary>
 internal sealed record EnclosingCitation( int Index, CitationOccurrence Occurrence, int CaretOffset, int SelectionStart, int SelectionEnd )
 {
-    internal int TextEnd => Occurrence.Anchor.Start + Occurrence.Anchor.Text.Length;
+    private int TextEnd => Occurrence.Anchor.Start + Occurrence.Anchor.Text.Length;
 
     internal bool HoldsCaret => Occurrence.Ownership == CitationOwnership.Generated || Occurrence.Anchor.Start < CaretOffset && CaretOffset < TextEnd;
 
@@ -102,9 +102,9 @@ public sealed class CitationInsertionContext
             throw new InvalidDataException( ErrorText.ActiveProfileDisallowsCitation );
         }
         var replace = placement == CitationPlacement.ReplaceSelection;
-        if ( replace && ReplaceRefusal is { } refusal )
+        if ( replace && ReplaceRefusal is not null )
         {
-            throw new InvalidDataException( refusal );
+            throw new InvalidDataException( ReplaceRefusal );
         }
 
         var id = Guid.NewGuid();
@@ -163,12 +163,9 @@ public sealed class CitationInsertionContext
             Language = Language
         }, ct );
         var citation = rendering.Citations.Single( entry => entry.ClusterId == cluster.Id );
-        if ( string.IsNullOrWhiteSpace( citation.Text ) )
-        {
-            throw new InvalidDataException( ErrorText.CitationRendersNoText );
-        }
-
-        return new( citation.Xhtml, citation.Text, rendering.Findings );
+        return string.IsNullOrWhiteSpace( citation.Text )
+            ? throw new InvalidDataException( ErrorText.CitationRendersNoText )
+            : new( citation.Xhtml, citation.Text, rendering.Findings );
     }
 }
 

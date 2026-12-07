@@ -67,11 +67,9 @@ public static class CslProcessor
         {
             throw new InvalidDataException( ErrorText.Format( ErrorText.CslTooManyItems, CslLimits.MaximumItems ) );
         }
-        if ( request.Clusters.Sum( cluster => ( long ) cluster.Cites.Length ) > CslLimits.MaximumCites )
-        {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.CslTooManyCites, CslLimits.MaximumCites ) );
-        }
-        return new CslRun( request, ct ).Render();
+        return request.Clusters.Sum( cluster => ( long ) cluster.Cites.Length ) > CslLimits.MaximumCites
+            ? throw new InvalidDataException( ErrorText.Format( ErrorText.CslTooManyCites, CslLimits.MaximumCites ) )
+            : new CslRun( request, ct ).Render();
     }
 
     /// <summary>The state of one rendering request.</summary>
@@ -96,17 +94,14 @@ public static class CslProcessor
             _request = request;
             _style = request.Style;
             _ct = ct;
-            foreach ( var item in request.Items )
+            if ( request.Items.FirstOrDefault( item => !_items.TryAdd( item.Id, item ) ) is { } repeated )
             {
-                if ( !_items.TryAdd( item.Id, item ) )
-                {
-                    throw new InvalidDataException( ErrorText.Format( ErrorText.CslDuplicateItem, item.Id ) );
-                }
+                throw new InvalidDataException( ErrorText.Format( ErrorText.CslDuplicateItem, repeated.Id ) );
             }
             _findings.AddRange( _style.Findings );
             _locale = CslLocaleChain.Build( _style, request.Language, request.Locale, _findings );
             _collation = CslCollation.For( _locale.Language );
-            _evaluator = new( _style, _locale, _findings );
+            _evaluator = new( _style, _locale );
         }
 
         internal CslRendering Render()
@@ -132,7 +127,7 @@ public static class CslProcessor
             _evaluator.Numbers = Numbering( bibliography );
             if ( _style.Citation.IsTrue( "disambiguate-add-year-suffix" ) )
             {
-                _evaluator.YearSuffixes = YearSuffixes( bibliography.Where( cited.Contains ).ToList() );
+                _evaluator.YearSuffixes = YearSuffixes( [ .. bibliography.Where( cited.Contains ) ] );
             }
 
             var citations = RenderClusters();
@@ -301,7 +296,7 @@ public static class CslProcessor
                 {
                     states = SortCites( states, sort );
                 }
-                var segments = Collapse( states, states.Select( WithAffixes ).ToList(), layout[ "delimiter" ] );
+                var segments = Collapse( states, [ .. states.Select( WithAffixes ) ], layout[ "delimiter" ] );
                 if ( states.Count > 0 && CslOutput.IsEmpty( segments ) )
                 {
                     _findings.Add( CslFindingKind.EmptyOutput, cluster.Id );
@@ -326,9 +321,7 @@ public static class CslProcessor
         private List<CslSegment> WithAffixes( CslCiteState state )
         {
             var segments = Cite( state );
-            if ( CslOutput.IsEmpty( segments ) )
-                return segments;
-            return [ .. CslOutput.RichText( state.Cite.Prefix ?? "" ), .. segments, .. CslOutput.RichText( state.Cite.Suffix ?? "" ) ];
+            return CslOutput.IsEmpty( segments ) ? segments : [ .. CslOutput.RichText( state.Cite.Prefix ?? "" ), .. segments, .. CslOutput.RichText( state.Cite.Suffix ?? "" ) ];
         }
 
         /// <summary>

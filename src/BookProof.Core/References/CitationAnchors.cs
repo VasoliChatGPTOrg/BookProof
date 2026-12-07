@@ -121,15 +121,14 @@ public static class CitationAnchors
     {
         var quote = anchor.Text;
         var start = anchor.Start;
-        if ( start > text.Length - quote.Length || !text.AsSpan( start, quote.Length ).SequenceEqual( quote ) )
-        {
-            start = text.IndexOf( quote, StringComparison.Ordinal );
-            if ( start < 0 )
-                return new( CitationAnchorStatus.TextChanged );
-            if ( text.IndexOf( quote, start + 1, StringComparison.Ordinal ) >= 0 )
-                return new( CitationAnchorStatus.Ambiguous );
-        }
+        if ( start <= text.Length - quote.Length && text.AsSpan( start, quote.Length ).SequenceEqual( quote ) )
+            return new( CitationAnchorStatus.Resolved, path, anchor.ElementId, start, quote.Length );
 
+        start = text.IndexOf( quote, StringComparison.Ordinal );
+        if ( start < 0 )
+            return new( CitationAnchorStatus.TextChanged );
+        if ( text.IndexOf( quote, start + 1, StringComparison.Ordinal ) >= 0 )
+            return new( CitationAnchorStatus.Ambiguous );
         return new( CitationAnchorStatus.Resolved, path, anchor.ElementId, start, quote.Length );
     }
 }

@@ -114,12 +114,9 @@ public sealed class CslStyle
 
         var depths = new Dictionary<string, int>( StringComparer.Ordinal );
         var active = new HashSet<string>( StringComparer.Ordinal );
-        foreach ( var name in macros.Keys.Order( StringComparer.Ordinal ) )
+        if ( macros.Keys.Order( StringComparer.Ordinal ).Any( name => Depth( name ) > CslLimits.MaximumMacroDepth ) )
         {
-            if ( Depth( name ) > CslLimits.MaximumMacroDepth )
-            {
-                throw new InvalidDataException( ErrorText.Format( ErrorText.CslStyleMacroDepth, CslLimits.MaximumMacroDepth ) );
-            }
+            throw new InvalidDataException( ErrorText.Format( ErrorText.CslStyleMacroDepth, CslLimits.MaximumMacroDepth ) );
         }
 
         return;

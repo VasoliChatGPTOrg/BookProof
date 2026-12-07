@@ -14,16 +14,13 @@ public sealed partial class EditingSession
         if ( expected.HasSameContent( updated ) )
             return;
         var revision = Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionFirst );
-        foreach ( var anchor in ChangedAnchors( expected, updated ) )
+        if ( ChangedAnchors( expected, updated ).Any( anchor => FindBuffer( BookSide.Revision, anchor.Path )?.Modified == true ) )
         {
-            if ( FindBuffer( BookSide.Revision, anchor.Path )?.Modified == true )
-            {
-                throw new BookOperationRefusedException( ErrorText.CitationAnchorDraftPending );
-            }
+            throw new BookOperationRefusedException( ErrorText.CitationAnchorDraftPending );
         }
 
         ValidateCitations( expected, updated, revision );
-        _history.Push( CaptureCitations( revision, default ) );
+        _history.Push( CaptureCitations( revision, CancellationToken.None ) );
         Project.ReplaceCitations( updated );
         Touch();
     }
@@ -154,13 +151,12 @@ public sealed partial class EditingSession
     private static CitationLibrary ValidateCitations( CitationLibrary expected, CitationLibrary updated, Book revision )
     {
         updated.Validate();
-        foreach ( var anchor in ChangedAnchors( expected, updated ) )
+        var moved = ChangedAnchors( expected, updated )
+            .Select( anchor => ( Anchor: anchor, Resolved: CitationAnchors.Resolve( revision, anchor ) ) )
+            .Any( entry => entry.Resolved.Status != CitationAnchorStatus.Resolved || entry.Resolved.Path != entry.Anchor.Path || entry.Resolved.Start != entry.Anchor.Start );
+        if ( moved )
         {
-            var resolved = CitationAnchors.Resolve( revision, anchor );
-            if ( resolved.Status != CitationAnchorStatus.Resolved || resolved.Path != anchor.Path || resolved.Start != anchor.Start )
-            {
-                throw new BookOperationRefusedException( ErrorText.CitationAnchorChanged );
-            }
+            throw new BookOperationRefusedException( ErrorText.CitationAnchorChanged );
         }
 
         return updated;

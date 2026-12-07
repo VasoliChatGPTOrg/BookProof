@@ -9,13 +9,13 @@ namespace Vipl.BookProof.Core;
 internal static class ZoteroHttp
 {
     /// <summary>The version of the Zotero API both providers read.</summary>
-    internal const int ApiVersion = 3;
+    private const int ApiVersion = 3;
 
     /// <summary>The largest response read; a page of records is far smaller.</summary>
-    internal const int MaximumResponseBytes = 16 * 1024 * 1024;
+    private const int MaximumResponseBytes = 16 * 1024 * 1024;
 
     internal const string ApiVersionHeader = "Zotero-API-Version";
-    internal const string TotalHeader = "Total-Results";
+    private const string TotalHeader = "Total-Results";
 
     private const int ReadChunkBytes = 81920;
 

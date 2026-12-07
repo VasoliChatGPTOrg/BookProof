@@ -147,23 +147,24 @@ public sealed class CitationReadingOrder
     /// </summary>
     private static int TextPosition( Book revision, string path, string id, int start, Dictionary<string, Dictionary<string, int>> textStarts )
     {
-        if ( !textStarts.TryGetValue( path, out var starts ) )
+        if ( textStarts.TryGetValue( path, out var starts ) )
+            return starts[ id ] + start;
+
+        starts = new( StringComparer.Ordinal );
+        var offset = 0;
+        foreach ( var node in revision.FindDocument( path )!.Dom.Descendants() )
         {
-            starts = new( StringComparer.Ordinal );
-            var offset = 0;
-            foreach ( var node in revision.FindDocument( path )!.Dom.Descendants() )
+            switch ( node )
             {
-                if ( node is IElement { Id: { Length: > 0 } elementId } )
-                {
+                case IElement { Id: { Length: > 0 } elementId }:
                     starts.TryAdd( elementId, offset );
-                }
-                else if ( node is IText text )
-                {
+                    break;
+                case IText text:
                     offset += text.Data.Length;
-                }
+                    break;
             }
-            textStarts[ path ] = starts;
         }
+        textStarts[ path ] = starts;
         return starts[ id ] + start;
     }
 }
