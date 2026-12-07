@@ -411,6 +411,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "source-expand-folds" );
             Check( features.Manager.AllFoldings.Any() && features.Manager.AllFoldings.All( fold => !fold.IsFolded ), "Expand all did not open every fold" );
             Execute( studio, "source-collapse-folds" );
+            Check( features.Manager.AllFoldings.All( fold => fold.IsFolded ), "Collapse all did not fold every region again" );
             studio.DialogAnswers.SourceLine = _ => Task.FromResult<SourceLineChoice?>( new( 5, 1 ) );
             Execute( studio, "source-go-line" );
             Check( editor.TextArea.Caret.Line == 5 && features.Manager.GetFoldingsContaining( editor.CaretOffset ).All( fold => !fold.IsFolded ) );
