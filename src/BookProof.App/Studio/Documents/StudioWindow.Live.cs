@@ -306,13 +306,13 @@ public sealed partial class StudioWindow
                 .ToArray()
             : [ Session.Open( side, path ) ];
         var presentation = State.ViewFor( side, path ).Editor ?? EditorView.Design;
-        var view = presentation switch
+        var view = WithFloatingDocument( buffers, () => presentation switch
         {
             EditorView.Code => LiveCodeDocuments( buffers ),
             EditorView.Split => LiveSplit( buffers ),
             _ => LiveDesignDocuments( buffers )
-        };
-        var pane = SourcePane( BookSourceKind( side ), title, path, WithDocumentSplit( view, buffers ), bookSide: side );
+        } );
+        var pane = SourcePane( BookSourceKind( side ), title, path, view, bookSide: side );
         pane.AddHandler( PointerPressedEvent,
             ( _, _ ) =>
         {

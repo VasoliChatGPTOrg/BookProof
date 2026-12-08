@@ -11107,4 +11107,22 @@ Suggestion: {4}</value>
   <data name="SecondViewIdentity" xml:space="preserve">
     <value>Second view: {0} {1}, same draft</value>
   </data>
+  <data name="SelectAnOpenBookDocumentToFloat" xml:space="preserve">
+    <value>Select an open book document to float.</value>
+  </data>
+  <data name="NoDocumentIsFloating" xml:space="preserve">
+    <value>No document is in its own window.</value>
+  </data>
+  <data name="DocumentFloated" xml:space="preserve">
+    <value>{0} is shown in its own window.</value>
+  </data>
+  <data name="DocumentRedocked" xml:space="preserve">
+    <value>{0} is back in the document pane.</value>
+  </data>
+  <data name="DocumentShownInItsOwnWindow" xml:space="preserve">
+    <value>{0} is shown in its own window. Redock returns it here.</value>
+  </data>
+  <data name="RedockDocument" xml:space="preserve">
+    <value>Redock</value>
+  </data>
 </root>

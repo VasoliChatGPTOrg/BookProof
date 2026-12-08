@@ -15,7 +15,6 @@ internal static class RibbonGaps
 {
     internal static RibbonGap[] Create() =>
     [
-        new( "float-document", UiText.FloatDocument, UiText.Workspace, RibbonEligibility.Book, 424 ),
         new( "bibliography-settings", UiText.RibbonBibliographySettings, UiText.RibbonReferences, RibbonEligibility.Book, 392 )
     ];
 }

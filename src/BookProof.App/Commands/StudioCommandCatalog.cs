@@ -204,6 +204,8 @@ internal static class StudioCommandCatalog
         new( "split-document-right", UiText.SplitRight, UiText.Workspace, Icon: "split" ),
         new( "split-document-down", UiText.SplitDown, UiText.Workspace, Icon: "split" ),
         new( "close-document-split", UiText.CloseSecondView, UiText.Workspace, Icon: "close" ),
+        new( "float-document", UiText.FloatDocument, UiText.Workspace, Icon: "document" ),
+        new( "redock-document", UiText.RedockDocument, UiText.Workspace, Icon: "dock" ),
         new( "mode-compare", UiText.CompareMode, UiText.Workspace, Icon: "compare" ),
         new( "workspace-edit", UiText.Format( UiText.WorkspaceCommandTitle, UiText.WorkspaceEditTitle ), UiText.Workspace, Icon: "edit" ),
         new( "workspace-compare", UiText.Format( UiText.WorkspaceCommandTitle, UiText.WorkspaceCompareTitle ), UiText.Workspace, Icon: "compare" ),

@@ -291,6 +291,9 @@ public sealed partial class WorkspaceState
     /// at most one document is split at a time.
     /// </summary>
     public DocumentSplitView? DocumentSplit { get; set; }
+
+    /// <summary>The open document shown in its own window instead of the document pane, with that window's bounds (#579).</summary>
+    public FloatingDocumentView? FloatingDocument { get; set; }
     public Dictionary<BookSide, string> ActiveResources { get; init; } = [];
     public Dictionary<BookSide, string> ReadingResources { get; init; } = [];
     public Dictionary<BookSide, string> CodeReadingResources { get; init; } = [];
@@ -339,3 +342,9 @@ public enum DocumentSplitOrientation
 
 /// <summary>A document shown in two views of the same draft, and where the second view stands.</summary>
 public sealed record DocumentSplitView( BookSide Side, string Path, DocumentSplitOrientation Orientation );
+
+/// <summary>A document floated into its own window, and where that window stood when it last moved.</summary>
+public sealed record FloatingDocumentView( BookSide Side, string Path )
+{
+    public FloatingToolBounds? Bounds { get; init; }
+}

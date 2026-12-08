@@ -198,6 +198,14 @@ public sealed partial class WorkspaceState
         {
             DocumentSplit = split;
         }
+
+        if ( saved?.FloatingDocument is { } floating && floating.Side == side && floating.Path is { } floatingPath && open.Contains( floatingPath, StringComparer.Ordinal ) )
+        {
+            FloatingDocument = floating with
+            {
+                Bounds = floating.Bounds is null ? null : WorkspaceDockingState.NormalizeBounds( floating.Bounds )
+            };
+        }
     }
 
     private static DocumentViewState RestoreDocumentView( DocumentViewState view, BookSide side, Book book, string path )

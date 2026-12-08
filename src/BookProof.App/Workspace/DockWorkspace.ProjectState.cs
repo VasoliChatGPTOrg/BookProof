@@ -62,36 +62,12 @@ public sealed partial class DockWorkspace
         }
     }
 
-    private IReadOnlyList<MonitorWorkArea> WorkAreas() => _owner.Screens.All.Select( screen => new MonitorWorkArea( screen.WorkingArea.X, screen.WorkingArea.Y, screen.WorkingArea.Width, screen.WorkingArea.Height, screen.Scaling ) ).ToArray();
+    private IReadOnlyList<MonitorWorkArea> WorkAreas() => FloatingWindowPlacement.WorkAreas( _owner );
 
-    private static FloatingToolBounds CaptureBounds( Window window ) => new()
-    {
-        HasPosition = true,
-        X = window.Position.X,
-        Y = window.Position.Y,
-        Width = window.ClientSize.Width > 0 ? window.ClientSize.Width : window.Width,
-        Height = window.ClientSize.Height > 0 ? window.ClientSize.Height : window.Height,
-        Scale = window.RenderScaling
-    };
+    private static FloatingToolBounds CaptureBounds( Window window ) => FloatingWindowPlacement.Capture( window );
 
-    private void PlaceFloatingWindow( Window window, FloatingToolBounds? saved, IReadOnlyList<MonitorWorkArea>? screens = null )
-    {
-        var bounds = WorkspaceDockingState.NormalizeBounds( saved );
-        if ( !bounds.HasPosition )
-        {
-            bounds.Width = StudioLayout.Floating( window, nameof( Window.Width ) );
-            bounds.Height = StudioLayout.Floating( window, nameof( Window.Height ) );
-            bounds.X = _owner.Position.X + Math.Max( 0, ( _owner.Bounds.Width - bounds.Width ) / 2 ) * _owner.RenderScaling;
-            bounds.Y = _owner.Position.Y + Math.Max( 0, ( _owner.Bounds.Height - bounds.Height ) / 2 ) * _owner.RenderScaling;
-        }
-        bounds = WorkspaceDockingState.KeepReachable( bounds, screens ?? WorkAreas() );
-        window.WindowStartupLocation = WindowStartupLocation.Manual;
-        window.MinWidth = Math.Min( StudioLayout.Floating( window, nameof( Window.MinWidth ) ), bounds.Width );
-        window.MinHeight = Math.Min( StudioLayout.Floating( window, nameof( Window.MinHeight ) ), bounds.Height );
-        window.Width = bounds.Width;
-        window.Height = bounds.Height;
-        window.Position = new( ( int ) Math.Round( bounds.X ), ( int ) Math.Round( bounds.Y ) );
-    }
+    private void PlaceFloatingWindow( Window window, FloatingToolBounds? saved, IReadOnlyList<MonitorWorkArea>? screens = null ) =>
+        FloatingWindowPlacement.Place( window, _owner, saved, screens ?? WorkAreas() );
 
     public void EnsureFloatingReachable( IReadOnlyList<MonitorWorkArea>? screens = null )
     {

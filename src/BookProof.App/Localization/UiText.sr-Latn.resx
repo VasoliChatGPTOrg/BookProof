@@ -11107,4 +11107,22 @@ Predlog: {4}</value>
   <data name="SecondViewIdentity" xml:space="preserve">
     <value>Drugi prikaz: {0} {1}, isti nacrt</value>
   </data>
+  <data name="SelectAnOpenBookDocumentToFloat" xml:space="preserve">
+    <value>Izaberite otvoren dokument knjige koji će dobiti svoj prozor.</value>
+  </data>
+  <data name="NoDocumentIsFloating" xml:space="preserve">
+    <value>Nijedan dokument nije u svom prozoru.</value>
+  </data>
+  <data name="DocumentFloated" xml:space="preserve">
+    <value>{0} je prikazan u svom prozoru.</value>
+  </data>
+  <data name="DocumentRedocked" xml:space="preserve">
+    <value>{0} je vraćen u okno dokumenata.</value>
+  </data>
+  <data name="DocumentShownInItsOwnWindow" xml:space="preserve">
+    <value>{0} je prikazan u svom prozoru. Vrati ga ovde vraća u okno.</value>
+  </data>
+  <data name="RedockDocument" xml:space="preserve">
+    <value>Vrati u okno</value>
+  </data>
 </root>

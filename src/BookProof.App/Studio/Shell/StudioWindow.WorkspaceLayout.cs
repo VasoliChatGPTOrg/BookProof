@@ -359,6 +359,7 @@ public sealed partial class StudioWindow
 
     private void CaptureToolDockState()
     {
+        CaptureFloatingDocumentBounds();
         if ( ToolDock is not null && !_restoringDockLayout.Suppressed && !_restoringToolLayout.Suppressed )
         {
             State.Docking = ToolDock.CaptureProjectState();

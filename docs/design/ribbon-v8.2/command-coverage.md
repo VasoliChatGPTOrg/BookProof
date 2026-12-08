@@ -65,7 +65,8 @@ scanned PDF pane has none. The status bar no longer repeats them; View keeps its
 | Tab menu / Pin tab | `pin-document-tab` | Book | `StudioWindow.DocumentTabs` | Implemented, #422 |
 | Tab menu / Split right, Split down | `split-document-right`, `split-document-down` | An open book document in Edit | `StudioWindow.DocumentSplit`, `WorkspaceState.DocumentSplit` | Implemented, [#578](https://github.com/VasoliChatGPTOrg/BookProof/issues/578) (#423): a second Code view of the same draft and history, its own caret and scroll, saved with the workspace; `DocumentSplitViews` (GuiSuite.DocumentSplit.cs). The second view is Code only; one document is split at a time, in the current-HTML scope |
 | Second view header / Close second view | `close-document-split` | A document is split | `StudioWindow.DocumentSplit` | Implemented, #578; closing the document also ends its split |
-| Tab menu / Float | `float-document` | Book | `RibbonGaps` | Missing, #424 |
+| Tab menu / Float | `float-document` | An open book document in Edit | `StudioWindow.FloatingDocument`, `WorkspaceState.FloatingDocument` | Implemented, [#579](https://github.com/VasoliChatGPTOrg/BookProof/issues/579) (#424): the document moves into its own window owned by the workspace, which edits the same draft and history; the pane says where it is; bounds saved and kept within the monitors' work areas; an in-app panel on single-view platforms; `FloatingDocumentWindow` (GuiSuite.DocumentSplit.cs). The window's view is Code; redocking by dragging is not implemented |
+| Floating window header, document pane / Redock | `redock-document` | A document floats | `StudioWindow.FloatingDocument` | Implemented, #579; closing the window also redocks |
 
 ## Difference list
 
