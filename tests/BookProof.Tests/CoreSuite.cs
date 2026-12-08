@@ -115,6 +115,7 @@ internal sealed partial class CoreSuite
         await BookStructureChecks();
         await LexicalDictionaryChecks();
         await HtmlTransformChecks();
+        await HtmlMoveChecks();
         await ClipboardTableChecks();
         await EndnoteChecks();
         await CrossReferenceChecks();

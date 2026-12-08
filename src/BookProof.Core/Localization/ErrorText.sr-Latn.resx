@@ -2324,4 +2324,7 @@ POSLE
   <data name="PrintSettingUnknown" xml:space="preserve">
     <value>Nepoznato podešavanje štampe: {0}</value>
   </data>
+  <data name="HtmlMoveRefused" xml:space="preserve">
+    <value>Premeštanje ne može da se upiše: neki dokument ga odbija ili ništa ne bi bilo premešteno.</value>
+  </data>
 </root>

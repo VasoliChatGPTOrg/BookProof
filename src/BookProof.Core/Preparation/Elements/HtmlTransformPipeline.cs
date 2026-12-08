@@ -143,7 +143,7 @@ public static class HtmlTransformPipeline
                     var finding = new HtmlTransformFinding( 0,
                         changes.Rules[ rule ].Id,
                         source.Path,
-                        Label( element ),
+                        DocumentSelectors.Label( element ),
                         operation.Kind,
                         before,
                         changed.Edit.Open(),
@@ -172,36 +172,6 @@ public static class HtmlTransformPipeline
                 .Where( id => linkTargets.ContainsKey( ( path, id ) ) )
                 .Select( id => ( ( string, string )? ) ( id, linkTargets[ ( path, id ) ] ) )
                 .FirstOrDefault();
-        }
-
-        /// <summary>An element's name with its id and classes, as Structure shows elements.</summary>
-        private static string Label( SourceElement element )
-        {
-            var label = element.Name + ( element.Id is { Length: > 0 } id ? "#" + id : "" );
-            return element.Attribute( MarkupAttributes.Class, "" ) is { } classes
-                ? label + string.Concat( classes.Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries ).Select( name => "." + name ) )
-                : label;
-        }
-    }
-
-    /// <summary>The selectors of both kinds over one document; each reader is built on first use and nothing is loaded.</summary>
-    private sealed class DocumentSelectors( TransformSource source )
-    {
-        private DesignDocument? _model;
-        private StructureDocument? _structure;
-
-        /// <summary>The offsets of the start tags of the elements a rule selects, in document order.</summary>
-        internal IEnumerable<int> Select( HtmlTransformRule rule ) => ( rule.UsesXPath ? ByXPath( rule.Selector ) : BySelector( rule.Selector ) ).Distinct().Order();
-
-        private IEnumerable<int> BySelector( string selector ) => ( _model ??= new( source.Source ) ).Document.QuerySelectorAll( selector )
-            .Select( DesignDocument.SourceStart )
-            .OfType<int>();
-
-        private IEnumerable<int> ByXPath( string expression )
-        {
-            List<StructureDocumentProblem> unreadable = [];
-            _structure ??= StructureDocument.Read( new( source.Path, source.Source ), unreadable ) ?? throw new InvalidDataException( unreadable[ 0 ].Message );
-            return [ .. StructureXPath.Parse( expression ).SelectElements( _structure.Root ).Select( element => _structure.Describe( element ).SourceOffset ) ];
         }
     }
 }

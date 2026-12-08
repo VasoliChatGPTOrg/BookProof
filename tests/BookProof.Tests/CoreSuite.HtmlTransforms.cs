@@ -305,10 +305,19 @@ internal sealed partial class CoreSuite
                 Check( files.Single().Path == "b.xhtml" && RevisionHolds( session, "b.xhtml", "<h3>Beta -- two</h3>" ) && RevisionHolds( session, "a.xhtml", "<p>Alpha -- one</p>" )
                        && OriginalKeptAfter( session, original, 1 ),
                     "The accepted change was not written as one step, or the Original changed" );
-                Check( await TransformRefusal( () => session.ApplyHtmlTransformsAsync( preview, ct: CancellationToken.None ) ) == ErrorText.SourceTransformationChanged && session.HistoryCount == 1, "A stale preview was applied again" );
-                await session.UndoAsync( CancellationToken.None );
-                Check( SameResources( revision, session.Project.After!.Resources.Snapshot() ), "Undo did not restore every Revision byte" );
+                await CheckStaleThenUndone( session, () => session.ApplyHtmlTransformsAsync( preview, ct: CancellationToken.None ), revision );
             } );
+    }
+
+    /// <summary>
+    /// Shared by the HTML transform (#456) and element move (#601) session tests: applying the same plan again is refused as stale
+    /// with the one written step kept, and one Undo restores every Revision byte.
+    /// </summary>
+    private static async Task CheckStaleThenUndone( EditingSession session, Func<Task> applyAgain, IReadOnlyDictionary<string, ImmutableArray<byte>> revision )
+    {
+        Check( await TransformRefusal( applyAgain ) == ErrorText.SourceTransformationChanged && session.HistoryCount == 1, "A stale plan was applied again" );
+        await session.UndoAsync( CancellationToken.None );
+        Check( SameResources( revision, session.Project.After!.Resources.Snapshot() ), "Undo did not restore every Revision byte" );
     }
 
     private static string HtmlChapter( string body ) =>

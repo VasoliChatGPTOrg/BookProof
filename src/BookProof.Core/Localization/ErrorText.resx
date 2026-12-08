@@ -2324,4 +2324,7 @@ AFTER
   <data name="PrintSettingUnknown" xml:space="preserve">
     <value>Unknown print setting: {0}</value>
   </data>
+  <data name="HtmlMoveRefused" xml:space="preserve">
+    <value>The move cannot be written: a document refuses it or nothing would move.</value>
+  </data>
 </root>
