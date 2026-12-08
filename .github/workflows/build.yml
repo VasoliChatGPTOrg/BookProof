@@ -273,7 +273,7 @@ jobs:
       - name: Identify the inspection cache inputs
         id: inspect-cache
         env:
-          INPUT_HASH: ${{ hashFiles('BookProof.slnx', 'global.json', 'Directory.Build.props', '.editorconfig', 'BookProof.slnx.DotSettings', 'src/**/*.csproj', 'tests/**/*.csproj', 'src/**/GlobalUsings.cs', 'src/BookProof.App/Themes/StudioClasses.cs') }}
+          INPUT_HASH: ${{ hashFiles('BookProof.slnx', 'global.json', 'Directory.Build.props', '.editorconfig', 'BookProof.slnx.DotSettings', 'src/**/*.csproj', 'tests/**/*.csproj', 'src/**/*.csproj.DotSettings', 'src/**/GlobalUsings.cs', 'src/BookProof.App/Themes/StudioClasses.cs') }}
         run: echo "prefix=inspectcode-2026.3.0.2-v2-$INPUT_HASH-" >> "$GITHUB_OUTPUT"
       - name: Restore the inspection caches
         uses: actions/cache/restore@v5

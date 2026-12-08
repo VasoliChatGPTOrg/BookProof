@@ -93,7 +93,7 @@ class WorkflowGateTests(unittest.TestCase):
         workflow = (ROOT / '.github/workflows/build.yml').read_text(encoding='utf-8')
         job = workflow[workflow.index('  inspectcode:'):workflow.index('  codeql:')]
         inputs = next(line for line in job.splitlines() if 'INPUT_HASH: ' in line)
-        for path in ('BookProof.slnx', 'Directory.Build.props', 'src/**/*.csproj', 'src/**/GlobalUsings.cs',
+        for path in ('BookProof.slnx', 'Directory.Build.props', 'src/**/*.csproj', 'src/**/*.csproj.DotSettings', 'src/**/GlobalUsings.cs',
                      'src/BookProof.App/Themes/StudioClasses.cs'):
             self.assertIn(f"'{path}'", inputs)
         self.assertIn('restore-keys: ${{ steps.inspect-cache.outputs.prefix }}', job)
